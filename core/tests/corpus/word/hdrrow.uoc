@@ -1,0 +1,364 @@
+uo-corpus 1
+
+=== hr-fits-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@@ 54 0
+<w:r>
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 53 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="4000" w:type="dxa"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:tblHeader/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">cabecalho Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+@@ 55 2
+<w:widowControl w:val="0"/>
+@@ 59 1
+<w:t xml:space="preserve">seg 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">seg 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">seg 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">seg 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">seg 5 Hxg</w:t>
+@@ 62 0
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 739.06 = = = enchimento53Hxg
+l 751.66 = 157.22 = cabecalhoHxg
+l 764.26 = 134.08 = seg1Hxg
+page 595.32 841.92
+l 81.12 = 157.22 = cabecalhoHxg
+l 93.86 = 134.08 = seg2Hxg
+l 106.46 = = = seg3Hxg
+l 119.18 = = = seg4Hxg
+l 131.78 = = = seg5Hxg
+l 144.38 = 125.4 = FimHxg
+
+=== hr-fits-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hr-fits-c11
+--- !office = hr-fits-c11
+
+=== hr-fits-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hr-fits-c11
+--- !office < hr-fits-c11
+@@ 56 2
+l 751.66 90.5 162.62 = cabecalhoHxg
+l 764.26 = 139.48 = seg1Hxg
+@@ 59 2
+l 81.12 = 162.62 = cabecalhoHxg
+l 93.86 = 139.48 = seg2Hxg
+@@ 64 1
+l 144.38 85.1 125.4 = FimHxg
+
+=== hr-one-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < hr-fits-c11
+@@ 269 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 54 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < hr-fits-c15
+@@ 56 2
+l 751.66 = = = enchimento54Hxg
+l 764.26 = 157.22 = cabecalhoHxg
+@@ 59 6
+l 81.12 = = = cabecalhoHxg
+l 93.86 = 134.08 = seg1Hxg
+l 106.46 = = = seg2Hxg
+l 119.18 = = = seg3Hxg
+l 131.78 = = = seg4Hxg
+l 144.38 = = = seg5Hxg
+l 157.1 = 125.4 = FimHxg
+
+=== hr-one-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hr-one-c11
+--- !office = hr-one-c11
+
+=== hr-one-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hr-one-c11
+--- !office < hr-one-c11
+@@ 57 1
+@@ 59 2
+l 81.12 90.5 162.62 = cabecalhoHxg
+l 93.86 = 139.48 = seg1Hxg
+@@ 65 1
+l 157.1 85.1 125.4 = FimHxg
+
+=== hr-two-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < hr-fits-c11
+@@ 286 1
+<w:t xml:space="preserve">cab um Hxg</w:t>
+@+ 287 5
+@+ 277 9
+<w:t xml:space="preserve">cab dois Hxg</w:t>
+--- !office < hr-one-c15
+@@ 56 1
+l 751.66 = 143.16 = cabumHxg
+l 764.26 = 148.09 = cabdoisHxg
+@@ 58 7
+l 81.12 = 143.16 = cabumHxg
+l 93.86 = 148.09 = cabdoisHxg
+l 106.46 = 134.08 = seg1Hxg
+l 119.18 = = = seg2Hxg
+l 131.78 = = = seg3Hxg
+l 144.38 = = = seg4Hxg
+l 157.1 = = = seg5Hxg
+l 169.7 = 125.4 = FimHxg
+
+=== hr-two-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hr-two-c11
+--- !office = hr-two-c11
+
+=== hr-two-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hr-two-c11
+--- !office < hr-two-c11
+@@ 56 2
+@@ 59 3
+l 81.12 90.5 148.56 = cabumHxg
+l 93.86 = 153.49 = cabdoisHxg
+l 106.46 = 139.48 = seg1Hxg
+@@ 66 1
+l 169.7 85.1 125.4 = FimHxg

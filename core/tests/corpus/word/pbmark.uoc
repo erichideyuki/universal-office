@@ -1,0 +1,137 @@
+uo-corpus 1
+
+=== pbm-alone-c11-split
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:splitPgBreakAndParaMark/>
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Primeira Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:br w:type="page"/>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Segunda pagina Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Mais Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 148.09 11.04 PrimeiraHxg
+page 595.32 841.92
+l 93.86 = 187.22 = SegundapaginaHxg
+l 106.46 = 130.32 = MaisHxg
+
+=== pbm-alone-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = pbm-alone-c11-split
+--- !office < pbm-alone-c11-split
+@@ 5 2
+l = = 187.22 = SegundapaginaHxg
+l 93.86 = 130.32 = MaisHxg
+
+=== pbm-alone-c14-split
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-2
+@@ 6 0
+<w:splitPgBreakAndParaMark/>
+--- word/document.xml = pbm-alone-c11-split
+--- !office = pbm-alone-c11-split
+
+=== pbm-alone-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = pbm-alone-c11-split
+--- !office = pbm-alone-c11
+
+=== pbm-alone-c15-split
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:splitPgBreakAndParaMark/>
+--- word/document.xml = pbm-alone-c11-split
+--- !office = pbm-alone-c11
+
+=== pbm-alone-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pbm-alone-c11-split
+--- !office = pbm-alone-c11
+
+=== pbm-end-c11-split
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = pbm-alone-c11-split
+--- word/document.xml < pbm-alone-c11-split
+@@ 8 2
+--- !office = pbm-alone-c11-split
+
+=== pbm-end-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = pbm-end-c11-split
+--- !office = pbm-alone-c11
+
+=== pbm-end-c14-split
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = pbm-alone-c14-split
+--- word/document.xml = pbm-end-c11-split
+--- !office = pbm-alone-c11-split
+
+=== pbm-end-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = pbm-end-c11-split
+--- !office = pbm-alone-c11
+
+=== pbm-end-c15-split
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = pbm-alone-c15-split
+--- word/document.xml = pbm-end-c11-split
+--- !office = pbm-alone-c11
+
+=== pbm-end-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pbm-end-c11-split
+--- !office = pbm-alone-c11

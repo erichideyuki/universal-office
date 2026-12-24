@@ -1,0 +1,277 @@
+uo-corpus 1
+
+=== to-clipattr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 315
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>254000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2540000" cy="609600"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="7" name="caixa"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2540000" cy="609600"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 327 5
+@@ 333 5
+<w:t xml:space="preserve">Linha 1 inventada Hxg</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Linha 2 inventada Hxg</w:t>
+@@ 355 5
+@@ 361 5
+<w:t xml:space="preserve">Linha 3 inventada Hxg</w:t>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">Linha 4 inventada Hxg</w:t>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">Linha 5 inventada Hxg</w:t>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Linha 6 inventada Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Linha 7 inventada Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Linha 8 inventada Hxg</w:t>
+@@ 438 12
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t" anchorCtr="0" vertOverflow="clip">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 105.02 92.54 201.37 = Linha1inventadaHxg
+l 117.74 = = = Linha2inventadaHxg
+l 130.34 = = = Linha3inventadaHxg
+l 142.94 = = = Linha4inventadaHxg
+l 155.66 = = = Linha5inventadaHxg
+l 168.26 = = = Linha6inventadaHxg
+l 180.98 = = = Linha7inventadaHxg
+l 193.58 = = = Linha8inventadaHxg
+o path 84.55 90.35 285.55 139.35 /000000
+
+=== to-emf-in
+--- word/media/image1.emf : base64
+AQAAAGwAAAAAAAAAAAAAAJABAACMAAAAAAAAAAAAAABAKQAAcA4AACBFTUYAAAEAxAEAAAcAAAACAAAAAAAAAAAAAAAAAAAA6AMAAOgDAAAIAQAACAEA
+AAAAAAAAAAAAAAAAAEAHBABABwQAUgAAAGgAAAABAAAA7v///wAAAAAAAAAAAAAAAJABAAAAAAAAAAAAAEEAcgBpAGEAbAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAADAAAAAEAAAAYAAAADAAAAAAAAAASAAAADAAAAAEAAABUAAAAuAAAAAoAAABk
+AAAAvgAAAHgAAAABAAAAAACAPwAAgD8KAAAAeAAAABIAAABMAAAAAAAAAAAAAAAAAAAA//////////9wAAAAUgBvAHQAdQBsAG8AIABlAHgAZQBtAHAA
+bABvAC4AdAB4AHQACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAADgAA
+ABQAAAAAAAAAEAAAABQAAAA=
+--- [Content_Types].xml = @[Content_Types].xml-8
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-11
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-clipattr
+@@ 15 1
+<wp:extent cx="2540000" cy="1524000"/>
+@@ 26 1
+<a:ext cx="2540000" cy="1524000"/>
+@@ 52 26
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="1270000" cy="444500"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:docPr id="1" name="Figura 1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="Figura 1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+@+ 24 2
+<a:ext cx="1270000" cy="444500"/>
+@+ 27 4
+</pic:spPr>
+</pic:pic>
+@+ 86 2
+</wp:inline>
+</w:drawing>
+@@ 82 1
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t" anchorCtr="0">
+--- !office < to-clipattr
+@@ 7 7
+l 154.25 95 138.73 4.5 Rotuloexemplo.txt
+o path 84.55 90.35 285.55 211.35 /000000
+o form 95.36 151.02 138.73 155.14 92.5:120:192.5:155
+
+=== to-emf-over
+--- word/media/image1.emf = to-emf-in
+--- [Content_Types].xml = @[Content_Types].xml-8
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-11
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-emf-in
+@@ 15 1
+<wp:extent cx="2540000" cy="609600"/>
+@@ 26 1
+<a:ext cx="2540000" cy="609600"/>
+@@ 48 0
+@+ 99 4
+<w:t xml:space="preserve">Linha 3 inventada Hxg</w:t>
+@+ 99 4
+<w:t xml:space="preserve">Linha 4 inventada Hxg</w:t>
+--- !office < to-clipattr
+@@ 9 4
+
+=== to-fits
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-emf-over
+@@ 15 1
+<wp:extent cx="2540000" cy="1524000"/>
+@@ 26 1
+<a:ext cx="2540000" cy="1524000"/>
+@@ 58 36
+--- !office < to-emf-over
+@@ 8 2
+l 143.06 = = = Linha4inventadaHxg
+o path 84.55 90.35 285.55 211.35 /000000
+
+=== to-lines-h40
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-clipattr
+@@ 15 1
+<wp:extent cx="2540000" cy="508000"/>
+@@ 26 1
+<a:ext cx="2540000" cy="508000"/>
+@@ 82 1
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t" anchorCtr="0">
+--- !office < to-clipattr
+@@ 13 1
+o path 84.55 90.35 285.55 131.35 /000000
+
+=== to-lines-h44
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-lines-h40
+@@ 15 1
+<wp:extent cx="2540000" cy="558800"/>
+@@ 26 1
+<a:ext cx="2540000" cy="558800"/>
+--- !office < to-lines-h40
+@@ 13 1
+o path 84.55 90.35 285.55 135.35 /000000
+
+=== to-lines-h48
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-lines-h44
+@@ 15 1
+<wp:extent cx="2540000" cy="609600"/>
+@@ 26 1
+<a:ext cx="2540000" cy="609600"/>
+--- !office = to-clipattr
+
+=== to-lines-h52
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-lines-h48
+@@ 15 1
+<wp:extent cx="2540000" cy="660400"/>
+@@ 26 1
+<a:ext cx="2540000" cy="660400"/>
+--- !office < to-lines-h44
+@@ 13 1
+o path 84.55 90.35 285.55 143.35 /000000
+
+=== to-lines-h56
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-lines-h52
+@@ 15 1
+<wp:extent cx="2540000" cy="711200"/>
+@@ 26 1
+<a:ext cx="2540000" cy="711200"/>
+--- !office < to-lines-h52
+@@ 13 1
+o path 84.55 90.35 285.55 147.35 /000000
+
+=== to-overflowattr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-lines-h48
+@@ 82 1
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t" anchorCtr="0" vertOverflow="overflow">
+--- !office = to-clipattr

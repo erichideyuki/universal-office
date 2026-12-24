@@ -1,0 +1,274 @@
+uo-corpus 1
+
+=== fsep-a0-top728
+--- word/footnotes.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:footnote w:type="separator" w:id="-1">
+<w:p>
+<w:pPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:separator/>
+</w:r>
+</w:p>
+</w:footnote>
+<w:footnote w:type="continuationSeparator" w:id="0">
+@+ 4 5
+<w:continuationSeparator/>
+@+ 10 3
+<w:footnote w:id="1">
+<w:p>
+<w:pPr>
+<w:pStyle w:val="FootnoteText"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rStyle w:val="FootnoteReference"/>
+</w:rPr>
+<w:footnoteRef/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Nota curta.</w:t>
+@+ 20 3
+</w:footnotes>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml < @styles.xml-9
+@@ 14 1
+<w:spacing w:after="200" w:line="276" w:lineRule="auto"/>
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="FootnoteText">
+<w:name w:val="footnote text"/>
+<w:basedOn w:val="Normal"/>
+@+ 47 3
+<w:rPr>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:styleId="FootnoteReference">
+<w:name w:val="footnote reference"/>
+<w:rPr>
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 395
+<w:spacing w:after="0" w:line="13143" w:lineRule="exact"/>
+@@ 403 5
+<w:t xml:space="preserve">topo Hxg</w:t>
+@@ 412 2
+@@ 417 5
+<w:t xml:space="preserve">Referencia</w:t>
+@@ 423 7
+@@ 432 2
+<w:rStyle w:val="FootnoteReference"/>
+@@ 435 1
+<w:footnoteReference w:id="1"/>
+@@ 437 7
+@@ 445 5
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 596.59 85.1 128.56 11.04 topoHxg
+l 738.46 = 137.92 = Referencia
+l 734.5 138.26 140.86 6.96 1
+l 738.46 145.22 164.05 11.04 Hxg
+l 765.94 85.1 87.52 6.48 1
+l 768.94 91.46 139.44 9.96 Notacurta.
+o path 85.1 754.42 229.12 755.02
+page 595.32 841.92
+l 81.24 85.1 141.25 11.04 DepoisHxg
+l 105.86 = 125.4 = FimHxg
+
+=== fsep-a0-top731
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-a0-top728
+@@ 6 1
+<w:spacing w:after="0" w:line="13203" w:lineRule="exact"/>
+--- !office < fsep-a0-top728
+@@ 3 4
+l 598.99 85.1 128.56 11.04 topoHxg
+l 741.46 = 137.92 = Referencia
+l 737.5 138.26 140.86 6.96 1
+l 741.46 145.22 164.05 11.04 Hxg
+
+=== fsep-a0-top733
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-a0-top731
+@@ 6 1
+<w:spacing w:after="0" w:line="13250" w:lineRule="exact"/>
+--- !office
+look
+page 595.32 841.92
+l 600.91 85.1 128.56 11.04 topoHxg
+page 595.32 841.92
+l 81.12 = 137.92 = Referencia
+l 77.16 138.26 140.86 6.96 1
+l 81.12 145.22 164.05 11.04 Hxg
+l 95.9 85.1 141.25 = DepoisHxg
+l 120.38 = 125.4 = FimHxg
+l 765.94 = 87.52 6.48 1
+l 768.94 91.46 139.44 9.96 Notacurta.
+o path 85.1 754.42 229.12 755.02
+
+=== fsep-folga
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-a0-top728
+@@ 13 3
+--- !office < fsep-a0-top733
+@@ 3 1
+l 596.59 85.1 128.56 11.04 topoHxg
+@@ 5 5
+l 81.24 = 137.92 = Referencia
+l 77.28 138.26 140.86 6.96 1
+l 81.24 145.22 164.05 11.04 Hxg
+l 105.86 85.1 141.25 = DepoisHxg
+l 130.46 = 125.4 = FimHxg
+
+=== fsep-normal
+--- word/footnotes.xml < fsep-a0-top728
+@@ 5 3
+@@ 15 3
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-a0-top733
+@@ 13 3
+--- !office < fsep-folga
+@@ 3 1
+l 600.91 85.1 128.56 11.04 topoHxg
+
+=== fsep-simples
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fsep-normal
+--- !office = fsep-normal
+
+=== fsep-top716
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-normal
+@@ 6 1
+<w:spacing w:after="0" w:line="12903" w:lineRule="exact"/>
+--- !office < fsep-a0-top731
+@@ 3 4
+l 586.99 85.1 128.56 11.04 topoHxg
+l 726.58 = 137.92 = Referencia
+l 722.62 138.26 140.86 6.96 1
+l 726.58 145.22 164.05 11.04 Hxg
+
+=== fsep-top718
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-top716
+@@ 6 1
+<w:spacing w:after="0" w:line="12943" w:lineRule="exact"/>
+--- !office < fsep-top716
+@@ 3 4
+l 588.55 85.1 128.56 11.04 topoHxg
+l 728.5 = 137.92 = Referencia
+l 724.54 138.26 140.86 6.96 1
+l 728.5 145.22 164.05 11.04 Hxg
+
+=== fsep-top720
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-top718
+@@ 6 1
+<w:spacing w:after="0" w:line="12983" w:lineRule="exact"/>
+--- !office < fsep-top718
+@@ 3 4
+l 590.23 85.1 128.56 11.04 topoHxg
+l 730.54 = 137.92 = Referencia
+l 726.58 138.26 140.86 6.96 1
+l 730.54 145.22 164.05 11.04 Hxg
+
+=== fsep-top722
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-top720
+@@ 6 1
+<w:spacing w:after="0" w:line="13023" w:lineRule="exact"/>
+--- !office < fsep-top720
+@@ 3 4
+l 591.79 85.1 128.56 11.04 topoHxg
+l 732.58 = 137.92 = Referencia
+l 728.62 138.26 140.86 6.96 1
+l 732.58 145.22 164.05 11.04 Hxg
+
+=== fsep-top724
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-top722
+@@ 6 1
+<w:spacing w:after="0" w:line="13063" w:lineRule="exact"/>
+--- !office < fsep-normal
+@@ 3 1
+l 593.35 85.1 128.56 11.04 topoHxg
+
+=== fsep-top726
+--- word/footnotes.xml = fsep-a0-top728
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = fsep-a0-top728
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsep-top724
+@@ 6 1
+<w:spacing w:after="0" w:line="13103" w:lineRule="exact"/>
+--- !office < fsep-top724
+@@ 3 1
+l 595.03 85.1 128.56 11.04 topoHxg

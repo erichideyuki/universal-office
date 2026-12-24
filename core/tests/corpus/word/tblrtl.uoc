@@ -1,0 +1,530 @@
+uo-corpus 1
+
+=== hmerge
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 4 378
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="0000FF"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="1500"/>
+<w:gridCol w:w="2500"/>
+<w:gridCol w:w="3500"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1500" w:type="dxa"/>
+<w:hMerge w:val="restart"/>
+</w:tcPr>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">Ini</w:t>
+@@ 396 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+<w:hMerge/>
+</w:tcPr>
+@@ 397 5
+@@ 403 5
+@@ 410 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3500" w:type="dxa"/>
+</w:tcPr>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Depois</w:t>
+@@ 424 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1500" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">L2C1</w:t>
+@@ 438 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+</w:tcPr>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">L2C2</w:t>
+@@ 452 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3500" w:type="dxa"/>
+</w:tcPr>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">L2C3</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Separador.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.72 91.94 325.78 11.04 IniDepois
+l 94.82 = 317.81 = L2C1L2C2L2C3
+l 108.02 85.1 138.68 = Separador.
+o path 85.1 70.8 286.36 71.28
+o path 286.37 = 286.85 =
+o path 286.85 = 461.26 =
+o path 461.26 = 462.22 =
+o path 85.1 71.28 88.1 84.02 FF0000
+o path 286.37 = 286.85 =
+o path 461.26 = 462.22 = 0000FF
+o path 85.1 84.02 88.1 84.5 FF0000
+o path 88.1 = 161.42 =
+o path 161.42 = 161.9 =
+o path 161.9 = 286.36 =
+@+ 7 2
+o path 461.26 = 462.22 = 0000FF
+o path 85.1 84.5 88.1 97.22 FF0000
+o path = 97.22 161.42 97.7
+o path 161.42 84.5 161.9 97.22
+o path = 97.22 = 97.7
+o path 161.9 = 286.36 =
+o path 286.37 84.5 286.85 97.22
+o path = 97.22 = 97.7
+o path 286.85 = 461.26 =
+o path 461.26 84.5 462.22 97.22 0000FF
+o path = 97.22 = 97.7
+
+=== hrule-auto
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hmerge
+@@ 24 0
+<w:trPr>
+<w:trHeight w:val="1200" w:hRule="auto"/>
+</w:trPr>
+@@ 27 1
+@@ 31 1
+<w:t xml:space="preserve">L1C1</w:t>
+@@ 38 1
+@@ 42 0
+<w:t xml:space="preserve">L1C2</w:t>
+@@ 51 1
+<w:t xml:space="preserve">L1C3</w:t>
+@@ 57 0
+<w:trPr>
+<w:trHeight w:val="1200"/>
+</w:trPr>
+@@ 84 0
+@+ 52 5
+<w:trPr>
+<w:trHeight w:val="1200" w:hRule="exact"/>
+</w:trPr>
+@+ 57 6
+<w:t xml:space="preserve">L3C1</w:t>
+@+ 64 9
+<w:t xml:space="preserve">L3C2</w:t>
+@+ 74 9
+<w:t xml:space="preserve">L3C3</w:t>
+@+ 52 11
+<w:t xml:space="preserve">L4C1</w:t>
+@+ 64 9
+<w:t xml:space="preserve">L4C2</w:t>
+@+ 74 9
+<w:t xml:space="preserve">L4C3</w:t>
+--- !office < hmerge
+@@ 3 4
+l 81.72 91.94 317.81 11.04 L1C1L1C2L1C3
+l 94.82 = = = L2C1L2C2L2C3
+l 155.3 = = = L3C1L3C2L3C3
+l 215.3 = = = L4C1L4C2L4C3
+l 228.5 85.1 138.68 = Separador.
+o path 85.1 70.8 161.42 71.28
+@+ 15 2
+@@ 11 0
+o path 161.42 = 161.9 =
+@@ 20 4
+o path 85.1 84.5 88.1 144.5 FF0000
+o path 161.42 = 161.9 =
+@+ 11 2
+o path 85.1 144.5 88.1 144.98 FF0000
+@+ 14 2
+@@ 25 2
+o path 286.37 = 286.85 =
+@@ 28 2
+o path 461.26 = 462.22 = 0000FF
+o path 85.1 144.98 88.1 204.5 FF0000
+o path 161.42 = 161.9 =
+@+ 11 2
+o path 85.1 204.5 88.1 204.98 FF0000
+@+ 14 6
+o path 85.1 204.98 88.1 217.7 FF0000
+o path = 217.7 161.42 218.18
+o path 161.42 204.98 161.9 217.7
+o path = 217.7 = 218.18
+o path 161.9 = 286.36 =
+o path 286.37 204.98 286.85 217.7
+o path = 217.7 = 218.18
+o path 286.85 = 461.26 =
+o path 461.26 204.98 462.22 217.7 0000FF
+o path = 217.7 = 218.18
+
+=== rtl-basic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hmerge
+@@ 6 0
+<w:bidiVisual/>
+@@ 7 0
+<w:tblInd w:w="720" w:type="dxa"/>
+@@ 27 1
+@@ 31 1
+<w:t xml:space="preserve">L1C1</w:t>
+@@ 38 1
+@@ 42 0
+<w:t xml:space="preserve">L1C2</w:t>
+@@ 51 1
+<w:t xml:space="preserve">L1C3</w:t>
+@+ 52 42
+@+ 4 3
+<w:tblInd w:w="720" w:type="dxa"/>
+@+ 7 20
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">L1C1</w:t>
+@+ 64 9
+<w:t xml:space="preserve">L1C2</w:t>
+@+ 74 9
+<w:t xml:space="preserve">L1C3</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.72 102.86 427.19 11.04 L1C3L1C2L1C1
+l 94.82 = = = L2C3L2C2L2C1
+l 108.02 85.1 138.68 = Separador.
+l 121.1 127.94 353.83 = L1C1L1C2L1C3
+l 134.3 = = = L2C1L2C2L2C3
+l 147.38 85.1 138.68 = Separador.
+o path 97.1 70.8 272.32 71.28
+o path 272.33 = 272.81 =
+o path 272.81 = 397.39 =
+o path 397.39 = 397.87 =
+o path 397.87 = 471.21 =
+o path 471.22 = 474.22 =
+o path 97.1 71.28 98.06 84.02 0000FF
+o path 272.33 = 272.81 =
+o path 397.39 = 397.87 =
+o path 471.22 = 474.22 = FF0000
+o path 97.1 84.02 98.06 84.5 0000FF
+o path 98.06 = 272.32 =
+@+ 10 4
+o path 471.22 = 474.22 = FF0000
+o path 97.1 84.5 98.06 97.22 0000FF
+o path = 97.22 272.32 97.7
+o path 272.33 84.5 272.81 97.22
+o path = 97.22 = 97.7
+o path 272.81 = 397.39 =
+o path 397.39 84.5 397.87 97.22
+o path = 97.22 = 97.7
+o path 397.87 = 471.21 =
+o path 471.22 84.5 474.22 97.22 FF0000
+o path = 97.22 = 97.7
+o path 121.1 110.3 197.44 110.78
+o path 197.45 = 197.93 =
+o path 197.93 = 322.39 =
+o path 322.39 = 322.87 =
+o path 322.87 = 497.25 =
+o path 497.26 = 498.22 =
+o path 121.1 110.78 124.1 123.5 FF0000
+o path 197.45 = 197.93 =
+o path 322.39 = 322.87 =
+o path 497.26 = 498.22 = 0000FF
+o path 121.1 123.5 124.1 123.98 FF0000
+o path 124.1 = 197.44 =
+@+ 37 4
+o path 497.26 = 498.22 = 0000FF
+o path 121.1 123.98 124.1 136.58 FF0000
+o path = 136.58 197.44 137.06
+o path 197.45 123.98 197.93 136.58
+o path = 136.58 = 137.06
+o path 197.93 = 322.39 =
+o path 322.39 123.98 322.87 136.58
+o path = 136.58 = 137.06
+o path 322.87 = 497.25 =
+o path 497.26 123.98 498.22 136.58 0000FF
+o path = 136.58 = 137.06
+
+=== rtl-merge
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtl-basic
+@@ 8 91
+<w:tblInd w:w="360" w:type="dxa"/>
+@@ 118 11
+<w:tcW w:w="4000" w:type="dxa"/>
+<w:gridSpan w:val="2"/>
+@@ 132 1
+<w:t xml:space="preserve">Mesclada</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.72 120.86 342.68 11.04 L1C3Mesclada
+l 94.82 = 445.19 = L2C3L2C2L2C1
+l 108.02 85.1 138.68 = Separador.
+o path 115.1 70.8 290.32 71.28
+o path 290.33 = 290.81 =
+o path 290.81 = 489.22 =
+o path 489.22 = 492.22 =
+o path 115.1 71.28 116.06 84.02 0000FF
+o path 290.33 = 290.81 =
+o path 489.22 = 492.22 = FF0000
+o path 115.1 84.02 116.06 84.5 0000FF
+o path 116.06 = 290.32 =
+o path 290.33 = 290.81 =
+o path 290.81 = 415.39 =
+o path 415.39 = 415.87 =
+o path 415.87 = 489.21 =
+o path 489.22 = 492.22 = FF0000
+o path 115.1 84.5 116.06 97.22 0000FF
+o path = 97.22 290.32 97.7
+o path 290.33 84.5 290.81 97.22
+o path = 97.22 = 97.7
+o path 290.81 = 415.39 =
+o path 415.39 84.5 415.87 97.22
+o path = 97.22 = 97.7
+o path 415.87 = 489.21 =
+o path 489.22 84.5 492.22 97.22 FF0000
+o path = 97.22 = 97.7
+
+=== rtl-noind
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtl-basic
+@@ 8 91
+--- !office
+look
+page 595.32 841.92
+l 81.72 138.86 463.22 11.04 L1C3L1C2L1C1
+l 94.82 = = = L2C3L2C2L2C1
+l 108.02 85.1 138.68 = Separador.
+o path 133.1 70.8 308.32 71.28
+o path 308.33 = 308.81 =
+o path 308.81 = 433.39 =
+o path 433.39 = 433.87 =
+o path 433.87 = 507.21 =
+o path 507.22 = 510.22 =
+o path 133.1 71.28 134.06 84.02 0000FF
+o path 308.33 = 308.81 =
+o path 433.39 = 433.87 =
+o path 507.22 = 510.22 = FF0000
+o path 133.1 84.02 134.06 84.5 0000FF
+o path 134.06 = 308.32 =
+@+ 7 4
+o path 507.22 = 510.22 = FF0000
+o path 133.1 84.5 134.06 97.22 0000FF
+o path = 97.22 308.32 97.7
+o path 308.33 84.5 308.81 97.22
+o path = 97.22 = 97.7
+o path 308.81 = 433.39 =
+o path 433.39 84.5 433.87 97.22
+o path = 97.22 = 97.7
+o path 433.87 = 507.21 =
+o path 507.22 84.5 510.22 97.22 FF0000
+o path = 97.22 = 97.7
+
+=== vdir-raros
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hrule-auto
+@@ 19 3
+<w:gridCol w:w="1200"/>
+<w:gridCol w:w="6000"/>
+@@ 25 1
+<w:trHeight w:val="1500"/>
+@@ 29 1
+<w:tcW w:w="1200" w:type="dxa"/>
+<w:textDirection w:val="tbLrV"/>
+@@ 33 1
+<w:t xml:space="preserve">                        </w:t>
+@@ 39 1
+<w:tcW w:w="6000" w:type="dxa"/>
+@@ 43 1
+<w:t xml:space="preserve">direcao tbLrV</w:t>
+@@ 47 4
+</w:tr>
+</w:tbl>
+@@ 53 1
+<w:t xml:space="preserve">Separador.</w:t>
+@@ 56 2
+@+ 4 15
+<w:gridCol w:w="1200"/>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+@@ 60 1
+<w:trHeight w:val="1500"/>
+@@ 64 1
+<w:tcW w:w="1200" w:type="dxa"/>
+<w:textDirection w:val="tbRlV"/>
+@@ 68 1
+<w:t xml:space="preserve">                        </w:t>
+@@ 74 1
+<w:tcW w:w="6000" w:type="dxa"/>
+@@ 78 1
+<w:t xml:space="preserve">direcao tbRlV</w:t>
+@@ 82 4
+</w:tr>
+</w:tbl>
+@@ 88 1
+<w:t xml:space="preserve">Separador.</w:t>
+@@ 91 2
+@+ 4 15
+<w:gridCol w:w="1200"/>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+@@ 95 1
+<w:trHeight w:val="1500"/>
+@@ 99 1
+<w:tcW w:w="1200" w:type="dxa"/>
+<w:textDirection w:val="lr"/>
+@@ 103 1
+<w:t xml:space="preserve">                        </w:t>
+@@ 109 1
+<w:tcW w:w="6000" w:type="dxa"/>
+@@ 113 1
+<w:t xml:space="preserve">direcao lr</w:t>
+@@ 117 0
+@+ 159 7
+@+ 4 15
+<w:gridCol w:w="1200"/>
+<w:gridCol w:w="6000"/>
+@+ 22 3
+<w:trHeight w:val="1500"/>
+</w:trPr>
+@@ 119 1
+<w:tcW w:w="1200" w:type="dxa"/>
+<w:textDirection w:val="rl"/>
+@@ 123 1
+<w:t xml:space="preserve">                        </w:t>
+@@ 127 2
+@@ 131 1
+<w:tcW w:w="6000" w:type="dxa"/>
+@@ 135 1
+<w:t xml:space="preserve">direcao rl</w:t>
+@@ 139 0
+@+ 159 7
+@+ 4 15
+<w:gridCol w:w="1200"/>
+<w:gridCol w:w="6000"/>
+@+ 22 3
+<w:trHeight w:val="1500"/>
+</w:trPr>
+@@ 141 1
+<w:tcW w:w="1200" w:type="dxa"/>
+<w:textDirection w:val="lrTbV"/>
+@@ 145 1
+<w:t xml:space="preserve">                        </w:t>
+@@ 151 1
+<w:tcW w:w="6000" w:type="dxa"/>
+@@ 155 1
+<w:t xml:space="preserve">direcao lrTbV</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.72 151.94 217.4 11.04 direcaotbLrV
+l 157.22 85.1 138.68 = Separador.
+l 170.3 151.94 218 = direcaotbRlV
+l 245.78 85.1 138.68 = Separador.
+l 258.98 151.94 197.42 = direcaolr
+l 334.49 85.1 138.68 = Separador.
+l 347.69 151.94 196.56 = direcaorl
+l 423.17 85.1 138.68 = Separador.
+l 436.37 151.94 217.43 = direcaolrTbV
+l 511.87 85.1 138.68 = Separador.
+o path 85.1 70.8 146.42 71.28
+o path 146.42 = 146.9 =
+o path 146.9 = 446.25 =
+o path 446.26 = 447.22 =
+o path 85.1 71.28 88.1 146.42 FF0000
+o path = 146.42 146.42 146.9
+o path 146.42 71.28 146.9 146.42
+o path = 146.42 = 146.9
+o path 146.9 = 446.25 =
+o path 446.26 71.28 447.22 146.42 0000FF
+o path = 146.42 = 146.9
+o path 85.1 159.5 146.42 159.98
+@+ 14 3
+o path 85.1 159.98 88.1 234.98 FF0000
+o path = 234.98 146.42 235.46
+o path 146.42 159.98 146.9 234.98
+o path = 234.98 = 235.46
+o path 146.9 = 446.25 =
+o path 446.26 159.98 447.22 234.98 0000FF
+o path = 234.98 = 235.46
+o path 85.1 248.18 146.42 248.66
+@+ 25 3
+o path 85.1 248.67 88.1 323.69 FF0000
+o path = 323.69 146.42 324.17
+o path 146.42 248.67 146.9 323.69
+o path = 323.69 = 324.17
+o path 146.9 = 446.25 =
+o path 446.26 248.67 447.22 323.69 0000FF
+o path = 323.69 = 324.17
+o path 85.1 336.89 146.42 337.37
+@+ 36 3
+o path 85.1 337.37 88.1 412.37 FF0000
+o path = 412.37 146.42 412.85
+o path 146.42 337.37 146.9 412.37
+o path = 412.37 = 412.85
+o path 146.9 = 446.25 =
+o path 446.26 337.37 447.22 412.37 0000FF
+o path = 412.37 = 412.85
+o path 85.1 425.45 146.42 425.93
+@+ 47 3
+o path 85.1 425.93 88.1 501.07 FF0000
+o path = 501.07 146.42 501.55
+o path 146.42 425.93 146.9 501.07
+o path = 501.07 = 501.55
+o path 146.9 = 446.25 =
+o path 446.26 425.93 447.22 501.07 0000FF
+o path = 501.07 = 501.55

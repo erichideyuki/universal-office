@@ -1,0 +1,658 @@
+uo-corpus 1
+
+=== text
+@ ext odt
+--- mimetype
+application/vnd.oasis.opendocument.text
+--- content.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+<office:automatic-styles>
+</office:automatic-styles>
+<office:body>
+<office:text>
+<text:p text:style-name="Standard">Um parágrafo simples.</text:p>
+<text:p text:style-name="Standard">Dois  espaços:<text:s text:c="3"/>três a mais.</text:p>
+<text:p text:style-name="Standard">Coluna<text:tab/>depois da tabulação<text:line-break/>e outra linha.</text:p>
+<text:p text:style-name="Standard">
+</text:p>
+<text:p text:style-name="Standard">A &amp; B &lt; C</text:p>
+</office:text>
+</office:body>
+</office:document-content>
+--- styles.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+<office:styles>
+<style:default-style style:family="paragraph">
+<style:text-properties style:font-name="Liberation Serif" fo:font-family="'Liberation Serif'" fo:font-size="12pt" fo:language="pt" fo:country="BR"/>
+</style:default-style>
+<style:style style:name="Standard" style:family="paragraph" style:class="text"/>
+</office:styles>
+<office:automatic-styles>
+<style:page-layout style:name="pm1">
+<style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" style:print-orientation="portrait" fo:margin-top="2cm" fo:margin-bottom="2cm" fo:margin-left="2cm" fo:margin-right="2cm"/>
+</style:page-layout>
+</office:automatic-styles>
+<office:master-styles>
+<style:master-page style:name="Standard" style:page-layout-name="pm1"/>
+</office:master-styles>
+</office:document-styles>
+--- META-INF/manifest.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3">
+<manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/>
+<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>
+<manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>
+</manifest:manifest>
+--- !expected
+t Um parágrafo simples.
+p style=Standard
+r 21; font=Liberation Serif; font-cs=~; sz=24
+t Dois espaços:   três a mais.
+p style=Standard
+r 28; font=Liberation Serif; font-cs=~; sz=24
+t Coluna	depois da tabulação\\ne outra linha.
+p style=Standard
+r 41; font=Liberation Serif; font-cs=~; sz=24
+t\s
+p style=Standard
+t A & B < C
+p style=Standard
+r 9; font=Liberation Serif; font-cs=~; sz=24
+sect 0; margins=1134/1134/1134/1134/~/~/~; page=~/~
+
+=== characters
+@ ext odt
+--- mimetype = text
+--- content.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+<office:automatic-styles>
+<style:style style:name="T1" style:family="text">
+<style:text-properties fo:font-weight="bold"/>
+</style:style>
+<style:style style:name="T2" style:family="text">
+<style:text-properties fo:font-style="italic"/>
+</style:style>
+<style:style style:name="T3" style:family="text">
+<style:text-properties style:text-underline-style="solid" style:text-underline-width="auto"/>
+</style:style>
+<style:style style:name="T4" style:family="text">
+<style:text-properties style:text-line-through-style="solid"/>
+</style:style>
+<style:style style:name="T5" style:family="text">
+<style:text-properties fo:color="#ff0000" fo:font-size="14pt" style:font-name="Liberation Sans" fo:font-family="'Liberation Sans'"/>
+</style:style>
+<style:style style:name="T6" style:family="text">
+<style:text-properties fo:background-color="#ffff00"/>
+</style:style>
+<style:style style:name="T7" style:family="text">
+<style:text-properties style:text-position="sub 58%"/>
+</style:style>
+<style:style style:name="T8" style:family="text">
+<style:text-properties style:text-position="super 58%"/>
+</style:style>
+<style:style style:name="T9" style:family="text">
+<style:text-properties fo:font-variant="small-caps"/>
+</style:style>
+<style:style style:name="T10" style:family="text">
+<style:text-properties fo:text-transform="uppercase"/>
+</style:style>
+</office:automatic-styles>
+<office:body>
+<office:text>
+<text:p text:style-name="Standard">normal <text:span text:style-name="T1">negrito</text:span> <text:span text:style-name="T2">itálico</text:span> <text:span text:style-name="T3">sublinhado</text:span> <text:span text:style-name="T4">riscado</text:span>
+</text:p>
+<text:p text:style-name="Standard">
+<text:span text:style-name="T5">vermelho 14</text:span> <text:span text:style-name="T6">marca</text:span> H<text:span text:style-name="T7">2</text:span>O x<text:span text:style-name="T8">2</text:span>
+@+ 38 2
+<text:span text:style-name="T9">Versalete</text:span> <text:span text:style-name="T10">maiúsculas</text:span> <text:span text:style-name="T2">a <text:span text:style-name="T1">b</text:span> c</text:span>
+</text:p>
+</office:text>
+</office:body>
+</office:document-content>
+--- styles.xml = text
+--- META-INF/manifest.xml = text
+--- !expected
+t normal negrito itálico sublinhado riscado
+p style=Standard
+r 7; font=Liberation Serif; font-cs=~; sz=24
+r 7; font=Liberation Serif; font-cs=~; sz=24; b=1
+r 1; font=Liberation Serif; font-cs=~; sz=24
+r 7; font=Liberation Serif; font-cs=~; sz=24; i=1
+r 1; font=Liberation Serif; font-cs=~; sz=24
+r 10; font=Liberation Serif; font-cs=~; sz=24; u=single
+r 1; font=Liberation Serif; font-cs=~; sz=24
+r 7; font=Liberation Serif; font-cs=~; sz=24; strike=1
+t vermelho 14 marca H2O x2
+p style=Standard
+r 11; font=Liberation Sans; font-cs=~; sz=28; color=FF0000
+r 1; font=Liberation Serif; font-cs=~; sz=24
+r 5; font=Liberation Serif; font-cs=~; sz=24; shd=FFFF00
+r 2; font=Liberation Serif; font-cs=~; sz=24
+r 1; font=Liberation Serif; font-cs=~; sz=24; vert=subscript
+r 3; font=Liberation Serif; font-cs=~; sz=24
+r 1; font=Liberation Serif; font-cs=~; sz=24; vert=superscript
+t Versalete maiúsculas a b c
+p style=Standard
+r 9; font=Liberation Serif; font-cs=~; sz=24; smallCaps=1
+r 1; font=Liberation Serif; font-cs=~; sz=24
+r 10; font=Liberation Serif; font-cs=~; sz=24; caps=1
+r 1; font=Liberation Serif; font-cs=~; sz=24
+r 2; font=Liberation Serif; font-cs=~; sz=24; i=1
+r 1; font=Liberation Serif; font-cs=~; sz=24; b=1; i=1
+r 2; font=Liberation Serif; font-cs=~; sz=24; i=1
+sect 0; margins=1134/1134/1134/1134/~/~/~; page=~/~
+
+=== paragraphs
+@ ext odt
+--- mimetype = text
+--- content.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+<office:automatic-styles>
+<style:style style:name="P1" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:text-align="center"/>
+</style:style>
+<style:style style:name="P2" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:text-align="end"/>
+</style:style>
+<style:style style:name="P3" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:text-align="justify"/>
+</style:style>
+<style:style style:name="P4" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:margin-left="1cm" fo:margin-right="2cm" fo:text-indent="0.5cm"/>
+</style:style>
+<style:style style:name="P5" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:margin-left="1cm" fo:text-indent="-1cm"/>
+</style:style>
+<style:style style:name="P6" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:margin-top="12pt" fo:margin-bottom="6pt"/>
+</style:style>
+<style:style style:name="P7" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:line-height="150%"/>
+</style:style>
+<style:style style:name="P8" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:background-color="#ffeecc" fo:border="1pt solid #336699"/>
+</style:style>
+<style:style style:name="P9" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:break-before="page"/>
+</style:style>
+</office:automatic-styles>
+<office:body>
+<office:text>
+<text:p text:style-name="P1">ao centro</text:p>
+<text:p text:style-name="P2">à direita</text:p>
+<text:p text:style-name="P3">justificado</text:p>
+<text:p text:style-name="P4">recuado</text:p>
+<text:p text:style-name="P5">deslocado</text:p>
+<text:p text:style-name="P6">espaçado</text:p>
+<text:p text:style-name="P7">entrelinha e meia</text:p>
+<text:p text:style-name="P8">sombreado com borda</text:p>
+<text:p text:style-name="P9">em outra página</text:p>
+</office:text>
+</office:body>
+</office:document-content>
+--- styles.xml = text
+--- META-INF/manifest.xml = text
+--- !expected
+t ao centro
+p jc=center; style=Standard
+r 9; font=Liberation Serif; font-cs=~; sz=24
+t à direita
+p jc=right; style=Standard
+r 9; font=Liberation Serif; font-cs=~; sz=24
+t justificado
+p jc=both; style=Standard
+r 11; font=Liberation Serif; font-cs=~; sz=24
+t recuado
+p left=567; right=1134; first=283; style=Standard
+r 7; font=Liberation Serif; font-cs=~; sz=24
+t deslocado
+p left=567; first=-567; style=Standard
+r 9; font=Liberation Serif; font-cs=~; sz=24
+t espaçado
+p before=240; after=120; style=Standard
+r 8; font=Liberation Serif; font-cs=~; sz=24
+t entrelinha e meia
+p line=360/auto; style=Standard
+r 17; font=Liberation Serif; font-cs=~; sz=24
+t sombreado com borda
+p border-bottom=single/8; border-left=single/8; border-right=single/8; border-top=single/8; shd=FFEECC; style=Standard
+r 19; font=Liberation Serif; font-cs=~; sz=24
+t em outra página
+p pageBreakBefore=1; style=Standard
+r 15; font=Liberation Serif; font-cs=~; sz=24
+sect 0; margins=1134/1134/1134/1134/~/~/~; page=~/~
+
+=== styles
+@ ext odt
+--- mimetype = text
+--- content.xml < text
+@@ 7 6
+<text:h text:style-name="Heading_20_1" text:outline-level="1">Título um</text:h>
+<text:p text:style-name="Text_20_body">Corpo do texto.</text:p>
+<text:h text:style-name="Heading_20_2" text:outline-level="2">Título dois</text:h>
+<text:p text:style-name="Quotations">Citação dentro do corpo.</text:p>
+--- styles.xml < text
+@@ 8 0
+<style:style style:name="Heading" style:family="paragraph" style:parent-style-name="Standard">
+<style:paragraph-properties fo:margin-top="12pt" fo:margin-bottom="6pt" fo:keep-with-next="always"/>
+<style:text-properties fo:font-family="'Liberation Sans'" fo:font-size="14pt"/>
+</style:style>
+<style:style style:name="Heading_20_1" style:family="paragraph" style:display-name="Heading 1" style:parent-style-name="Heading" style:default-outline-level="1">
+<style:text-properties fo:font-size="18pt" fo:font-weight="bold"/>
+</style:style>
+<style:style style:name="Heading_20_2" style:family="paragraph" style:display-name="Heading 2" style:parent-style-name="Heading" style:default-outline-level="2">
+<style:text-properties fo:font-size="16pt" fo:font-weight="bold"/>
+</style:style>
+<style:style style:name="Text_20_body" style:family="paragraph" style:display-name="Text body" style:parent-style-name="Standard">
+<style:paragraph-properties fo:margin-bottom="7pt"/>
+</style:style>
+<style:style style:name="Quotations" style:family="paragraph" style:parent-style-name="Text_20_body">
+<style:paragraph-properties fo:margin-left="1cm" fo:margin-right="1cm"/>
+<style:text-properties fo:font-style="italic"/>
+</style:style>
+--- META-INF/manifest.xml = text
+--- !expected
+t Título um
+p before=240; after=120; keepNext=1; outline=0; style=Heading 1
+r 9; font=Liberation Sans; font-cs=~; b=1; sz=36
+t Corpo do texto.
+p after=140; style=Text body
+r 15; font=Liberation Serif; font-cs=~; sz=24
+t Título dois
+p before=240; after=120; keepNext=1; outline=1; style=Heading 2
+r 11; font=Liberation Sans; font-cs=~; b=1; sz=32
+t Citação dentro do corpo.
+p after=140; left=567; right=567; style=Quotations
+r 24; font=Liberation Serif; font-cs=~; sz=24; i=1
+sect 0; margins=1134/1134/1134/1134/~/~/~; page=~/~
+
+=== lists
+@ ext odt
+--- mimetype = text
+--- content.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" office:version="1.3">
+<office:automatic-styles>
+<text:list-style style:name="L1">
+<text:list-level-style-bullet text:level="1" text:bullet-char="•">
+<style:list-level-properties text:space-before="0.635cm" text:min-label-width="0.635cm"/>
+</text:list-level-style-bullet>
+<text:list-level-style-bullet text:level="2" text:bullet-char="◦">
+<style:list-level-properties text:space-before="1.27cm" text:min-label-width="0.635cm"/>
+</text:list-level-style-bullet>
+<text:list-level-style-bullet text:level="3" text:bullet-char="▪">
+<style:list-level-properties text:space-before="1.905cm" text:min-label-width="0.635cm"/>
+</text:list-level-style-bullet>
+</text:list-style>
+<text:list-style style:name="L2">
+<text:list-level-style-number text:level="1" style:num-suffix="." style:num-format="1"/>
+<text:list-level-style-number text:level="2" style:num-suffix=")" style:num-format="a"/>
+</text:list-style>
+</office:automatic-styles>
+<office:body>
+<office:text>
+<text:list text:style-name="L1">
+<text:list-item>
+<text:p text:style-name="Standard">primeiro</text:p>
+</text:list-item>
+<text:list-item>
+<text:p text:style-name="Standard">segundo</text:p>
+<text:list>
+<text:list-item>
+<text:p text:style-name="Standard">dentro</text:p>
+@+ 25 2
+<text:p text:style-name="Standard">dentro ainda</text:p>
+</text:list-item>
+</text:list>
+@+ 31 2
+<text:p text:style-name="Standard">terceiro</text:p>
+@+ 34 2
+<text:p text:style-name="Standard">entre as listas</text:p>
+<text:list text:style-name="L2">
+<text:list-item>
+<text:p text:style-name="Standard">um</text:p>
+@+ 36 2
+<text:p text:style-name="Standard">dois</text:p>
+@+ 28 2
+<text:p text:style-name="Standard">letra a</text:p>
+@+ 45 2
+<text:p text:style-name="Standard">letra b</text:p>
+@+ 34 4
+<text:p text:style-name="Standard">três</text:p>
+@+ 54 2
+</office:text>
+</office:body>
+</office:document-content>
+--- styles.xml = text
+--- META-INF/manifest.xml = text
+--- !expected
+t primeiro
+p num=bullet|•|0|1; left=720; first=-360; style=Standard
+r 8; font=Liberation Serif; font-cs=~; sz=24
+t segundo
+p num=bullet|•|0|1; left=720; first=-360; style=Standard
+r 7; font=Liberation Serif; font-cs=~; sz=24
+t dentro
+p num=bullet|◦|1|1; left=1080; first=-360; style=Standard
+r 6; font=Liberation Serif; font-cs=~; sz=24
+t dentro ainda
+p num=bullet|◦|1|1; left=1080; first=-360; style=Standard
+r 12; font=Liberation Serif; font-cs=~; sz=24
+t terceiro
+@+ 2 2
+t entre as listas
+p style=Standard
+r 15; font=Liberation Serif; font-cs=~; sz=24
+t um
+p num=decimal|%1.|0|1; style=Standard
+r 2; font=Liberation Serif; font-cs=~; sz=24
+t dois
+p num=decimal|%1.|0|1; style=Standard
+r 4; font=Liberation Serif; font-cs=~; sz=24
+t letra a
+p num=lowerLetter|%2)|1|1; style=Standard
+r 7; font=Liberation Serif; font-cs=~; sz=24
+t letra b
+@+ 26 2
+t três
+@+ 23 2
+sect 0; margins=1134/1134/1134/1134/~/~/~; page=~/~
+
+=== table
+@ ext odt
+--- mimetype = text
+--- content.xml < paragraphs
+@@ 4 14
+<style:style style:name="Ta" style:family="table">
+<style:table-properties style:width="17cm" table:align="margins"/>
+@@ 19 2
+<style:style style:name="Ta.A" style:family="table-column">
+<style:table-column-properties style:column-width="5cm"/>
+@@ 22 2
+<style:style style:name="Ta.B" style:family="table-column">
+<style:table-column-properties style:column-width="12cm"/>
+@@ 25 2
+<style:style style:name="Ta.A1" style:family="table-cell">
+<style:table-cell-properties fo:padding="0.097cm" fo:border="0.5pt solid #000000"/>
+@@ 28 2
+<style:style style:name="Ta.H1" style:family="table-cell">
+<style:table-cell-properties fo:background-color="#ddeeff" style:vertical-align="middle" fo:border="0.5pt solid #000000"/>
+@@ 34 9
+<text:p text:style-name="Standard">antes</text:p>
+<table:table table:name="Ta" table:style-name="Ta">
+<table:table-column table:style-name="Ta.A"/>
+<table:table-column table:style-name="Ta.B"/>
+<table:table-row>
+<table:table-cell table:style-name="Ta.H1" office:value-type="string">
+<text:p text:style-name="Standard">Nome</text:p>
+</table:table-cell>
+<table:table-cell table:style-name="Ta.H1" office:value-type="string">
+<text:p text:style-name="Standard">Descrição</text:p>
+</table:table-cell>
+</table:table-row>
+<table:table-row>
+<table:table-cell table:style-name="Ta.A1" office:value-type="string">
+<text:p text:style-name="Standard">a</text:p>
+</table:table-cell>
+<table:table-cell table:style-name="Ta.A1" office:value-type="string">
+<text:p text:style-name="Standard">primeira linha</text:p>
+<text:p text:style-name="Standard">segunda linha</text:p>
+</table:table-cell>
+</table:table-row>
+</table:table>
+<text:p text:style-name="Standard">depois</text:p>
+--- styles.xml = text
+--- META-INF/manifest.xml = text
+--- !expected
+t antes
+p style=Standard
+r 5; font=Liberation Serif; font-cs=~; sz=24
+tbl 0; rows=2; w=9638/dxa
+row 0.0
+cell 0.0.0; w=2835; fill=DDEEFF; valign=center; top=single/4; bottom=single/4; left=single/4; right=single/4
+t Nome
+p style=Standard
+r 4; font=Liberation Serif; font-cs=~; sz=24
+cell 0.0.1; w=6803; fill=DDEEFF; valign=center; top=single/4; bottom=single/4; left=single/4; right=single/4
+t Descrição
+p style=Standard
+r 9; font=Liberation Serif; font-cs=~; sz=24
+row 0.1
+cell 0.1.0; w=2835; top=single/4; bottom=single/4; left=single/4; right=single/4
+t a
+p style=Standard
+r 1; font=Liberation Serif; font-cs=~; sz=24
+cell 0.1.1; w=6803; top=single/4; bottom=single/4; left=single/4; right=single/4
+t primeira linha
+p style=Standard
+r 14; font=Liberation Serif; font-cs=~; sz=24
+t segunda linha
+p style=Standard
+r 13; font=Liberation Serif; font-cs=~; sz=24
+t depois
+p style=Standard
+r 6; font=Liberation Serif; font-cs=~; sz=24
+sect 0; margins=1134/1134/1134/1134/~/~/~; page=~/~
+
+=== table-merged
+@ ext odt
+--- mimetype = text
+--- content.xml < table
+@@ 22 1
+@@ 24 2
+<table:table-column table:style-name="Ta.A" table:number-columns-repeated="3"/>
+@@ 27 2
+<table:table-cell table:style-name="Ta.A1" table:number-columns-spanned="2" office:value-type="string">
+<text:p text:style-name="Standard">duas colunas</text:p>
+@@ 30 2
+<table:covered-table-cell/>
+<table:table-cell table:style-name="Ta.A1" office:value-type="string">
+<text:p text:style-name="Standard">c</text:p>
+@@ 35 0
+<table:table-cell table:style-name="Ta.A1" table:number-rows-spanned="2" office:value-type="string">
+<text:p text:style-name="Standard">duas linhas</text:p>
+</table:table-cell>
+@@ 36 1
+<text:p text:style-name="Standard">e</text:p>
+@@ 39 2
+<text:p text:style-name="Standard">f</text:p>
+@@ 43 0
+<table:table-row>
+<table:covered-table-cell/>
+<table:table-cell table:style-name="Ta.A1" office:value-type="string">
+<text:p text:style-name="Standard">g</text:p>
+@+ 37 2
+<text:p text:style-name="Standard">h</text:p>
+@+ 41 2
+@@ 44 1
+<text:p text:style-name="Standard">fim</text:p>
+--- styles.xml = text
+--- META-INF/manifest.xml = text
+--- !expected
+tbl 0; rows=3; w=8505/dxa
+row 0.0
+cell 0.0.0; w=5669; span=2; top=single/4; bottom=single/4; left=single/4; right=single/4
+t duas colunas
+p style=Standard
+r 12; font=Liberation Serif; font-cs=~; sz=24
+cell 0.0.1; w=2835; top=single/4; bottom=single/4; left=single/4; right=single/4
+t c
+p style=Standard
+r 1; font=Liberation Serif; font-cs=~; sz=24
+row 0.1
+cell 0.1.0; w=2835; merge=restart; top=single/4; bottom=single/4; left=single/4; right=single/4
+t duas linhas
+p style=Standard
+r 11; font=Liberation Serif; font-cs=~; sz=24
+cell 0.1.1; w=2835; top=single/4; bottom=single/4; left=single/4; right=single/4
+t e
+@+ 9 2
+cell 0.1.2; w=2835; top=single/4; bottom=single/4; left=single/4; right=single/4
+t f
+@+ 18 2
+row 0.2
+cell 0.2.0; w=2835; merge=continue; top=single/4; bottom=single/4; left=single/4; right=single/4
+t\s
+p style=~
+cell 0.2.1; w=2835; top=single/4; bottom=single/4; left=single/4; right=single/4
+t g
+@+ 22 2
+cell 0.2.2; w=2835; top=single/4; bottom=single/4; left=single/4; right=single/4
+t h
+@+ 30 2
+t fim
+p style=Standard
+r 3; font=Liberation Serif; font-cs=~; sz=24
+sect 0; margins=1134/1134/1134/1134/~/~/~; page=~/~
+
+=== image
+@ ext odt
+--- mimetype = text
+--- content.xml < table
+@@ 4 15
+@@ 22 22
+<text:p text:style-name="Standard">Figura: <draw:frame draw:name="i1" text:anchor-type="as-char" svg:width="4cm" svg:height="3cm">
+<draw:image xlink:href="Pictures/a.png" xlink:type="simple"/>
+</draw:frame> na linha.</text:p>
+--- styles.xml = text
+--- Pictures/a.png : base64
+iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR42mP4zwAE/xkgFAAb8gP9PpddpAAAAABJRU5ErkJggg==
+--- META-INF/manifest.xml = text
+--- !expected < table
+@@ 1 23
+t Figura: ￼ na linha.
+@@ 25 1
+r 8; font=Liberation Serif; font-cs=~; sz=24
+r 1; font=~; font-cs=~; sz=~
+r 10; font=Liberation Serif; font-cs=~; sz=24
+img 0; size=113/85; floats=0
+
+=== notes
+@ ext odt
+--- mimetype = text
+--- content.xml < image
+@@ 7 4
+<text:p text:style-name="Standard">Com nota<text:note text:id="ftn1" text:note-class="footnote">
+<text:note-citation>1</text:note-citation>
+<text:note-body>
+<text:p>Texto da nota de rodapé.</text:p>
+</text:note-body>
+</text:note> e com nota de fim<text:note text:id="edn1" text:note-class="endnote">
+<text:note-citation>i</text:note-citation>
+<text:note-body>
+<text:p>Texto da nota de fim.</text:p>
+</text:note-body>
+</text:note>.</text:p>
+<text:p text:style-name="Standard">Um <office:annotation>
+<dc:creator>Ana</dc:creator>
+<dc:date>2026-01-15T10:00:00</dc:date>
+<text:p>Um comentário.</text:p>
+</office:annotation>comentário.</text:p>
+--- styles.xml = text
+--- META-INF/manifest.xml = text
+--- !expected
+t Com nota† e com nota de fim†.
+p style=Standard
+r 8; font=Liberation Serif; font-cs=~; sz=24
+r 1; font=~; font-cs=~; sz=~; vert=~
+r 18; font=Liberation Serif; font-cs=~; sz=24
+r 1; font=~; font-cs=~; sz=~; vert=~
+r 1; font=Liberation Serif; font-cs=~; sz=24
+t Um comentário.
+p style=Standard
+r 14; font=Liberation Serif; font-cs=~; sz=24
+sect 0; margins=1134/1134/1134/1134/~/~/~; page=~/~
+story footnotes/0
+t Texto da nota de rodapé.
+p style=~
+r 24; font=~; font-cs=~; sz=~
+story endnotes/0
+t Texto da nota de fim.
+p style=~
+r 21; font=~; font-cs=~; sz=~
+story comments/0
+t Um comentário.
+p style=~
+r 14; font=~; font-cs=~; sz=~
+
+=== links
+@ ext odt
+--- mimetype = text
+--- content.xml < text
+@@ 7 3
+<text:p text:style-name="Standard">Veja <text:a xlink:type="simple" xlink:href="https://example.com/">o sítio</text:a> ou <text:a xlink:type="simple" xlink:href="#fim">o fim</text:a>.</text:p>
+@@ 11 2
+<text:bookmark text:name="fim"/>Aqui é o fim.</text:p>
+--- styles.xml = text
+--- META-INF/manifest.xml = text
+--- !expected < table
+@@ 1 1
+t Veja o sítio ou o fim.
+@@ 4 5
+r 7; font=Liberation Serif; font-cs=~; sz=24; color=~; u=~
+@@ 10 8
+r 5; font=Liberation Serif; font-cs=~; sz=24; color=~; u=~
+@@ 19 5
+field 0; code=HYPERLINK
+field 1; code=HYPERLINK
+t Aqui é o fim.
+@@ 26 3
+
+=== page
+@ ext odt
+--- mimetype = text
+--- content.xml < links
+@@ 7 3
+<text:p text:style-name="Standard">Página deitada de duas margens.</text:p>
+--- styles.xml < text
+@@ 11 1
+<style:page-layout-properties fo:page-width="29.7cm" fo:page-height="21cm" style:print-orientation="landscape" fo:margin-top="2cm" fo:margin-bottom="2cm" fo:margin-left="3cm" fo:margin-right="2cm"/>
+@@ 15 1
+<style:master-page style:name="Standard" style:page-layout-name="pm1">
+<style:header>
+<text:p text:style-name="Standard">Cabeçalho</text:p>
+</style:header>
+<style:footer>
+<text:p text:style-name="Standard">Página <text:page-number text:select-page="current">1</text:page-number>
+</text:p>
+</style:footer>
+</style:master-page>
+--- META-INF/manifest.xml = text
+--- !expected
+t Página deitada de duas margens.
+p style=Standard
+r 31; font=Liberation Serif; font-cs=~; sz=24
+sect 0; margins=1134/1134/1134/1701/~/~/~; orient=landscape; page=16838/11906
+story s0/footer/default
+t Página 1
+p style=Standard
+r 8; font=Liberation Serif; font-cs=~; sz=24
+field 0; code=PAGE
+story s0/header/default
+t Cabeçalho
+p style=Standard
+r 9; font=Liberation Serif; font-cs=~; sz=24
+
+=== text-box
+@ ext odt
+--- mimetype = text
+--- content.xml < page
+@@ 7 1
+<text:p text:style-name="Standard">Antes <draw:frame draw:name="q1" text:anchor-type="paragraph" svg:x="8cm" svg:y="1cm" svg:width="5cm" svg:height="2cm">
+<draw:text-box>
+<text:p text:style-name="Standard">Texto no quadro.</text:p>
+</draw:text-box>
+</draw:frame>depois.</text:p>
+--- styles.xml = text
+--- META-INF/manifest.xml = text
+--- !expected < image
+@@ 1 7
+t Antes ￼depois.
+@@ 10 0
+r 1; font=~; font-cs=~; sz=~
+r 7; font=Liberation Serif; font-cs=~; sz=24
+box 0; text=Texto no quadro.

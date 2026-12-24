@@ -1,0 +1,897 @@
+uo-corpus 1
+
+=== b5-allcell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-7
+@@ 6 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 32 4
+@@ 37 1
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@@ 41 0
+<w:r>
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="3000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+@@ 42 1
+<w:keepNext/>
+@@ 45 1
+<w:t xml:space="preserve">zero A1 Hxg</w:t>
+@@ 50 2
+<w:keepNext/>
+@@ 54 1
+<w:t xml:space="preserve">zero A2 Hxg</w:t>
+@@ 57 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">zero B Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="5000"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">alta A Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">alta B Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+@@ 58 1
+@@ 60 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.31 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = 133.99 = TituloHxg
+page 595.32 841.92
+l 81.72 90.74 150.62 = zeroA1Hxg
+l 94.34 = = = zeroA2Hxg
+l 81.72 240.77 294.53 = zeroBHxg
+l 107.54 90.74 290.95 = altaAHxgaltaBHxg
+l 358.01 85.1 125.43 = FimHxg
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+o path 235.61 = 385.15 =
+o path 385.15 = 385.63 =
+o path = = = =
+o path 85.1 71.28 85.58 96.62
+o path 235.13 = 235.61 =
+o path 385.15 = 385.63 =
+o path 85.1 96.62 85.58 97.1
+@+ 52 4
+o path 85.1 97.11 85.58 347.21
+o path = 347.21 = 347.69
+@+ 51 2
+o path 235.13 97.11 235.61 347.21
+o path = 347.21 = 347.69
+o path 235.61 = 385.15 =
+o path 385.15 97.11 385.63 347.21
+@+ 66 2
+
+=== b5-bothcells
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b5-allcell
+@@ 235 9
+<w:t xml:space="preserve">zero A Hxg</w:t>
+@@ 252 0
+@+ 239 3
+--- !office < b5-allcell
+@@ 45 5
+l 81.72 90.74 294.53 = zeroAHxgzeroBHxg
+l 94.82 = 290.95 = altaAHxgaltaBHxg
+l 345.41 85.1 125.43 = FimHxg
+@@ 57 1
+o path 85.1 71.28 85.58 84.02
+@@ 60 1
+o path 85.1 84.02 85.58 84.5
+@@ 65 2
+o path 85.1 84.51 85.58 334.61
+o path = 334.61 = 335.09
+@@ 69 2
+o path 235.13 84.51 235.61 334.61
+o path = 334.61 = 335.09
+@@ 72 2
+o path 385.15 84.51 385.63 334.61
+o path = 334.61 = 335.09
+
+=== b5-first
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b5-bothcells
+@@ 244 3
+--- !office = b5-bothcells
+
+=== b5-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b5-first
+@@ 231 3
+--- !office < b5-bothcells
+@@ 44 5
+l 600.31 90.74 294.53 = zeroAHxgzeroBHxg
+o path 85.1 589.51 85.58 589.99
+@@ 55 4
+o path 85.1 589.99 85.58 602.71
+o path = 602.71 = 603.19
+o path = = = =
+@@ 60 0
+o path 235.13 589.99 235.61 602.71
+o path = 602.71 = 603.19
+o path 235.61 = 385.15 =
+o path 385.15 589.99 385.63 602.71
+o path = 602.71 = 603.19
+o path = = = =
+page 595.32 841.92
+l 81.72 = 290.95 = altaAHxgaltaBHxg
+l 332.21 85.1 125.43 = FimHxg
+@+ 48 3
+@@ 63 2
+@@ 66 0
+o path 85.1 71.28 85.58 321.41
+o path = 321.41 = 321.89
+o path = = = =
+@@ 67 2
+o path 235.13 71.28 235.61 321.41
+o path = 321.41 = 321.89
+@@ 70 2
+o path 385.15 71.28 385.63 321.41
+o path = 321.41 = 321.89
+
+=== b5-para1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b5-allcell
+@@ 239 3
+--- !office = b5-allcell
+
+=== b5-para2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b5-allcell
+@@ 231 3
+--- !office < b5-none
+@@ 44 1
+l 600.31 90.74 150.62 = zeroA1Hxg
+l 613.03 = = = zeroA2Hxg
+l 600.31 240.77 294.53 = zeroBHxg
+@@ 52 2
+o path 85.1 589.99 85.58 615.31
+o path = 615.31 = 615.79
+@@ 56 2
+o path 235.13 589.99 235.61 615.31
+o path = 615.31 = 615.79
+@@ 59 2
+o path 385.15 589.99 385.63 615.31
+o path = 615.31 = 615.79
+@@ 63 1
+l 81.72 90.74 290.95 = altaAHxgaltaBHxg
+
+=== b5-second
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b5-bothcells
+@@ 231 3
+--- !office = b5-none
+
+=== kn-cell1-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < b5-second
+@@ 201 5
+@@ 232 1
+<w:t xml:space="preserve">linhaA um Hxg</w:t>
+@@ 241 0
+<w:r>
+<w:t xml:space="preserve">linhaA dois Hxg</w:t>
+@+ 246 5
+@+ 264 5
+@@ 245 1
+<w:t xml:space="preserve">linhaK A Hxg</w:t>
+@+ 261 9
+<w:t xml:space="preserve">linhaK B Hxg</w:t>
+--- !office < b5-bothcells
+@@ 42 2
+l 574.51 = 133.99 = TituloHxg
+l 587.71 = 310.85 = linhaAumHxglinhaAdoisHxg
+o path 79.46 576.91 79.94 577.39
+o path = = = =
+o path 79.94 = 229.48 =
+o path 229.49 = 229.97 =
+o path 229.97 = 379.51 =
+o path 379.51 = 379.99 =
+o path = = = =
+o path 79.46 577.39 79.94 589.99
+o path = 589.99 = 590.47
+o path = = = =
+o path 79.94 = 229.48 =
+o path 229.49 577.39 229.97 589.99
+o path = 589.99 = 590.47
+o path 229.97 = 379.51 =
+o path 379.51 577.39 379.99 589.99
+o path = 589.99 = 590.47
+o path = = = =
+@@ 45 4
+l 81.72 = 298.01 = linhaKAHxglinhaKBHxg
+l 94.82 = 285.31 = altaAHxgaltaBHxg
+l 345.41 = 125.43 = FimHxg
+o path 79.46 70.8 79.94 71.28
+@@ 50 4
+o path 79.94 = 229.48 =
+o path 229.49 = 229.97 =
+o path 229.97 = 379.51 =
+o path 379.51 = 379.99 =
+@@ 55 9
+o path 79.46 71.28 79.94 84.02
+o path 229.49 = 229.97 =
+o path 379.51 = 379.99 =
+o path 79.46 84.02 79.94 84.5
+o path 79.94 = 229.48 =
+o path 229.49 = 229.97 =
+o path 229.97 = 379.51 =
+o path 379.51 = 379.99 =
+o path 79.46 84.51 79.94 334.61
+@@ 66 2
+o path 79.94 = 229.48 =
+o path 229.49 84.51 229.97 334.61
+@@ 69 2
+o path 229.97 = 379.51 =
+o path 379.51 84.51 379.99 334.61
+
+=== kn-cell1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kn-cell1-c14
+--- !office < b5-bothcells
+@@ 42 2
+l 574.51 = 133.99 = TituloHxg
+l 587.71 90.74 316.49 = linhaAumHxglinhaAdoisHxg
+o path 85.1 576.91 85.58 577.39
+@+ 49 6
+o path 85.1 577.39 85.58 589.99
+o path = 589.99 = 590.47
+@+ 65 2
+o path 235.13 577.39 235.61 589.99
+o path = 589.99 = 590.47
+o path 235.61 = 385.15 =
+o path 385.15 577.39 385.63 589.99
+o path = 589.99 = 590.47
+o path = = = =
+@@ 45 1
+l 81.72 = 303.65 = linhaKAHxglinhaKBHxg
+
+=== kn-cell2-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kn-cell1-c14
+@@ 248 3
+@@ 261 0
+@+ 248 3
+--- !office < kn-cell1-c14
+@@ 44 0
+l 600.79 = 298.01 = linhaKAHxglinhaKBHxg
+@@ 52 1
+@+ 73 2
+o path 79.46 589.99 79.94 590.47
+@+ 76 4
+o path 79.46 590.47 79.94 603.19
+o path = 603.19 = 603.67
+@@ 55 2
+o path 229.49 590.47 229.97 603.19
+o path = 603.19 = 603.67
+@@ 58 2
+o path 379.51 590.47 379.99 603.19
+o path = 603.19 = 603.67
+@@ 62 3
+l 81.72 = 285.31 = altaAHxgaltaBHxg
+l 332.21 = 125.43 = FimHxg
+@@ 72 10
+o path 79.46 71.28 79.94 321.41
+o path = 321.41 = 321.89
+@@ 84 2
+o path 229.49 71.28 229.97 321.41
+o path = 321.41 = 321.89
+@@ 87 2
+o path 379.51 71.28 379.99 321.41
+o path = 321.41 = 321.89
+
+=== kn-cell2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kn-cell2-c14
+--- !office < b5-none
+@@ 42 4
+l 574.51 = 133.99 = TituloHxg
+l 587.71 90.74 316.49 = linhaAumHxglinhaAdoisHxg
+l 600.79 = 303.65 = linhaKAHxglinhaKBHxg
+o path 85.1 576.91 85.58 577.39
+@@ 52 2
+o path 85.1 577.39 85.58 589.99
+o path 235.13 = 235.61 =
+o path 385.15 = 385.63 =
+o path 85.1 589.99 85.58 590.47
+@+ 67 4
+o path 85.1 590.47 85.58 603.19
+o path = 603.19 = 603.67
+@@ 56 2
+o path 235.13 590.47 235.61 603.19
+o path = 603.19 = 603.67
+@@ 59 2
+o path 385.15 590.47 385.63 603.19
+o path = 603.19 = 603.67
+
+=== kn-empty-first
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-cell1-c14
+@@ 251 0
+</w:p>
+<w:p>
+--- !office < kn-cell1
+@@ 62 3
+l 94.34 = 153.63 = linhaKAHxg
+l 81.72 240.77 303.65 = linhaKBHxg
+l 107.54 90.74 290.95 = altaAHxgaltaBHxg
+l 358.01 85.1 125.43 = FimHxg
+@@ 72 1
+o path 85.1 71.28 85.58 96.62
+@@ 75 1
+o path 85.1 96.62 85.58 97.1
+@@ 80 2
+o path 85.1 97.11 85.58 347.21
+o path = 347.21 = 347.69
+@@ 84 2
+o path 235.13 97.11 235.61 347.21
+o path = 347.21 = 347.69
+@@ 87 2
+o path 385.15 97.11 385.63 347.21
+o path = 347.21 = 347.69
+
+=== kn-gridbefore-kn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-cell2-c14
+@@ 243 10
+<w:trPr>
+<w:gridBefore w:val="1"/>
+<w:wBefore w:w="3000" w:type="dxa"/>
+</w:trPr>
+--- !office < kn-cell1
+@@ 62 2
+l 81.72 240.77 303.65 = linhaKBHxg
+l 94.82 90.74 290.95 = altaAHxgaltaBHxg
+@@ 65 1
+o path 235.13 70.8 235.61 71.28
+@@ 67 2
+@@ 72 2
+o path 235.13 71.28 235.61 84.02
+@@ 76 0
+o path = = = =
+
+=== kn-gridbefore-none
+@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-gridbefore-kn
+@@ 252 3
+--- !office < kn-cell2
+@@ 44 1
+l 600.79 240.77 303.65 = linhaKBHxg
+@@ 56 0
+o path = = = =
+@@ 60 4
+@@ 66 0
+o path = = = =
+@@ 71 1
+l 81.72 90.74 290.95 = altaAHxgaltaBHxg
+
+=== kn-nested-after
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-cell1-c14
+@@ 247 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="2000" w:type="dxa"/>
+@+ 207 10
+<w:gridCol w:w="2000"/>
+@+ 219 4
+<w:tcW w:w="2000" w:type="dxa"/>
+</w:tcPr>
+@@ 248 0
+<w:r>
+<w:t xml:space="preserve">aninhada Hxg</w:t>
+@+ 288 6
+@@ 252 1
+<w:t xml:space="preserve">linhaK depois Hxg</w:t>
+--- !office < kn-gridbefore-none
+@@ 44 0
+l 601.39 96.38 163.64 = aninhadaHxg
+l 614.47 90.74 178.71 = linhaKdepoisHxg
+@@ 55 1
+o path 90.74 590.47 91.22 590.95
+@@ 57 0
+o path 91.22 = 190.73 =
+o path 190.73 = 191.21 =
+o path = = = =
+o path 90.74 590.95 91.22 603.67
+o path = 603.67 = 604.15
+o path = = = =
+o path 91.22 = 190.73 =
+o path 190.73 590.95 191.21 603.67
+o path = 603.67 = 604.15
+o path = = = =
+o path 85.1 589.99 85.58 590.47
+@@ 61 2
+o path 85.1 590.47 85.58 616.87
+o path = 616.87 = 617.35
+@@ 64 0
+o path 85.58 = 235.12 =
+o path 235.13 590.47 235.61 616.87
+o path = 616.87 = 617.35
+@@ 65 2
+o path 385.15 590.47 385.63 616.87
+o path = 616.87 = 617.35
+
+=== kn-nested-kn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-nested-after
+@@ 268 0
+@+ 276 3
+@@ 276 3
+--- !office < kn-empty-first
+@@ 62 1
+l 82.2 96.38 163.64 = aninhadaHxg
+l 95.3 90.74 178.71 = linhaKdepoisHxg
+@@ 64 2
+l 108.5 90.74 290.95 = altaAHxgaltaBHxg
+l 358.97 85.1 125.43 = FimHxg
+o path 90.74 71.4 91.22 71.88
+o path = = = =
+o path 91.22 = 190.73 =
+o path 190.73 = 191.21 =
+o path = = = =
+o path 90.74 71.88 91.22 84.5
+o path = 84.5 = 84.98
+o path = = = =
+o path 91.22 = 190.73 =
+o path 190.73 71.88 191.21 84.5
+o path = 84.5 = 84.98
+o path = = = =
+@@ 73 1
+o path 85.1 71.28 85.58 97.7
+@@ 76 1
+o path 85.1 97.7 85.58 98.18
+@@ 81 2
+o path 85.1 98.19 85.58 348.17
+o path = 348.17 = 348.65
+@@ 85 2
+o path 235.13 98.19 235.61 348.17
+o path = 348.17 = 348.65
+@@ 88 2
+o path 385.15 98.19 385.63 348.17
+o path = 348.17 = 348.65
+
+=== kn-p1of3-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kn-cell1-c14
+@@ 252 1
+<w:t xml:space="preserve">linhaK p1 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">linhaK p2 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">linhaK p3 Hxg</w:t>
+--- !office < kn-cell1-c14
+@@ 62 3
+l 81.72 = 152.91 = linhaKp1Hxg
+l 94.34 = = = linhaKp2Hxg
+l 106.94 = = = linhaKp3Hxg
+l 81.72 235.13 298.01 = linhaKBHxg
+l 120.14 85.1 285.31 = altaAHxgaltaBHxg
+l 370.61 = 125.43 = FimHxg
+@@ 72 1
+o path 79.46 71.28 79.94 109.34
+@@ 75 1
+o path 79.46 109.34 79.94 109.82
+@@ 80 2
+o path 79.46 109.83 79.94 359.81
+o path = 359.81 = 360.29
+@@ 84 2
+o path 229.49 109.83 229.97 359.81
+o path = 359.81 = 360.29
+@@ 87 2
+o path 379.51 109.83 379.99 359.81
+o path = 359.81 = 360.29
+
+=== kn-p1of3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kn-p1of3-c14
+--- !office < kn-empty-first
+@@ 62 1
+l 81.72 = 158.55 = linhaKp1Hxg
+l 94.34 = = = linhaKp2Hxg
+l 106.94 = = = linhaKp3Hxg
+@@ 64 2
+l 120.14 90.74 290.95 = altaAHxgaltaBHxg
+l 370.61 85.1 125.43 = FimHxg
+@@ 73 1
+o path 85.1 71.28 85.58 109.34
+@@ 76 1
+o path 85.1 109.34 85.58 109.82
+@@ 81 2
+o path 85.1 109.83 85.58 359.81
+o path = 359.81 = 360.29
+@@ 85 2
+o path 235.13 109.83 235.61 359.81
+o path = 359.81 = 360.29
+@@ 88 2
+o path 385.15 109.83 385.63 359.81
+o path = 359.81 = 360.29
+
+=== kn-p2of3-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kn-p1of3-c14
+@@ 248 3
+@@ 256 0
+@+ 248 3
+--- !office < kn-cell2-c14
+@@ 44 1
+l 600.79 = 152.91 = linhaKp1Hxg
+l 613.51 = = = linhaKp2Hxg
+l 626.14 = = = linhaKp3Hxg
+l 600.79 235.13 298.01 = linhaKBHxg
+@@ 60 2
+o path 79.46 590.48 79.94 628.54
+o path = 628.54 = 629.02
+@@ 64 2
+o path 229.49 590.48 229.97 628.54
+o path = 628.54 = 629.02
+@@ 67 2
+o path 379.51 590.48 379.99 628.54
+o path = 628.54 = 629.02
+@@ 71 1
+l 81.72 85.1 285.31 = altaAHxgaltaBHxg
+
+=== kn-p2of3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kn-p2of3-c14
+--- !office < kn-nested-after
+@@ 44 2
+l 600.79 = 158.55 = linhaKp1Hxg
+l 613.51 = = = linhaKp2Hxg
+l 626.14 = = = linhaKp3Hxg
+@@ 57 12
+@@ 74 2
+o path 85.1 590.48 85.58 628.54
+o path = 628.54 = 629.02
+@@ 78 2
+o path 235.13 590.48 235.61 628.54
+o path = 628.54 = 629.02
+@@ 81 2
+o path 385.15 590.48 385.63 628.54
+o path = 628.54 = 629.02
+
+=== kn-p3of3-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kn-p2of3-c14
+@@ 253 3
+@@ 261 0
+@+ 253 3
+--- !office = kn-p2of3-c14
+
+=== kn-p3of3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kn-p3of3-c14
+--- !office = kn-p2of3
+
+=== kn-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-3
+@@ 61 1
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="ComKN">
+<w:name w:val="ComKN"/>
+<w:basedOn w:val="Normal"/>
+<w:qFormat/>
+<w:pPr>
+<w:keepNext/>
+</w:pPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-cell1-c14
+@@ 249 1
+<w:pStyle w:val="ComKN"/>
+--- !office = kn-cell1
+
+=== kn-vmcont-cell2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-cell2-c14
+@@ 224 0
+<w:vMerge w:val="restart"/>
+@@ 246 0
+<w:vMerge/>
+@@ 248 3
+--- !office < kn-gridbefore-none
+@@ 56 2
+@@ 61 1
+o path 85.1 590.47 85.58 603.19
+@@ 64 0
+o path 85.58 = 235.12 =
+@+ 61 2
+
+=== kn-vmcont-kn
+@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-vmcont-cell2
+@@ 250 0
+@+ 257 3
+@@ 257 3
+--- !office < kn-cell1
+@@ 62 2
+l 81.72 240.77 303.65 = linhaKBHxg
+l 94.82 90.74 290.95 = altaAHxgaltaBHxg
+
+=== kn-vmrestart-kn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kn-vmcont-kn
+@@ 227 0
+@+ 250 3
+@@ 250 3
+--- !office = kn-vmcont-cell2

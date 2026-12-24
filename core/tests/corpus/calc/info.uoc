@@ -1,0 +1,507 @@
+uo-corpus 1
+
+=== ISBLANK
+--- !cases
+num	=ISBLANK(1)	FALSE
+zero	=ISBLANK(0)	FALSE
+neg	=ISBLANK(-2.5)	FALSE
+big	=ISBLANK(100000000000000000000)	FALSE
+text	=ISBLANK("a")	FALSE
+empty	=ISBLANK("")	FALSE
+numtext	=ISBLANK("1")	FALSE
+t	=ISBLANK(TRUE)	FALSE
+f	=ISBLANK(FALSE)	FALSE
+na	=ISBLANK(#N/A)	FALSE
+div0	=ISBLANK(#DIV/0!)	FALSE
+value	=ISBLANK(#VALUE!)	FALSE
+ref	=ISBLANK(#REF!)	FALSE
+name	=ISBLANK(#NAME?)	FALSE
+num_err	=ISBLANK(#NUM!)	FALSE
+null_err	=ISBLANK(#NULL!)	FALSE
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISBLANK(A1)	FALSE
+refA2	=ISBLANK(A2)	FALSE
+refA3	=ISBLANK(A3)	FALSE
+refA4	=ISBLANK(A4)	FALSE
+refA5	=ISBLANK(A5)	FALSE
+refA6	=ISBLANK(A6)	TRUE	'#
+refA7	=ISBLANK(A7)	FALSE
+:cells
+arr	=ISBLANK({1,"a",TRUE;#N/A,"",-3})	{FALSE,FALSE,FALSE;FALSE,FALSE,FALSE}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISBLANK(A1:A7)	{FALSE;FALSE;FALSE;FALSE;FALSE;TRUE;FALSE}
+range-legacy C3 legacy	=ISBLANK(A1:A7)	FALSE	=ISBLANK(@A1:A7)
+range-legacy-miss C20 legacy	=ISBLANK(A1:A7)	FALSE	=ISBLANK(@A1:A7)
+row-range	=ISBLANK(A1:B1)	{FALSE,FALSE}
+
+=== ISERR
+--- !cases
+num	=ISERR(1)	FALSE
+zero	=ISERR(0)	FALSE
+neg	=ISERR(-2.5)	FALSE
+big	=ISERR(100000000000000000000)	FALSE
+text	=ISERR("a")	FALSE
+empty	=ISERR("")	FALSE
+numtext	=ISERR("1")	FALSE
+t	=ISERR(TRUE)	FALSE
+f	=ISERR(FALSE)	FALSE
+na	=ISERR(#N/A)	FALSE
+div0	=ISERR(#DIV/0!)	TRUE	'#
+value	=ISERR(#VALUE!)	TRUE	'#
+ref	=ISERR(#REF!)	TRUE	'#
+name	=ISERR(#NAME?)	TRUE	'#
+num_err	=ISERR(#NUM!)	TRUE	'#
+null_err	=ISERR(#NULL!)	TRUE	'#
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISERR(A1)	FALSE
+refA2	=ISERR(A2)	FALSE
+refA3	=ISERR(A3)	FALSE
+refA4	=ISERR(A4)	FALSE
+refA5	=ISERR(A5)	FALSE
+refA6	=ISERR(A6)	FALSE
+refA7	=ISERR(A7)	TRUE	'#
+:cells
+arr	=ISERR({1,"a",TRUE;#N/A,"",-3})	{FALSE,FALSE,FALSE;FALSE,FALSE,FALSE}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISERR(A1:A7)	{FALSE;FALSE;FALSE;FALSE;FALSE;FALSE;TRUE}
+range-legacy C3 legacy	=ISERR(A1:A7)	FALSE	=ISERR(@A1:A7)
+range-legacy-miss C20 legacy	=ISERR(A1:A7)	TRUE	'#	=ISERR(@A1:A7)
+row-range	=ISERR(A1:B1)	{FALSE,FALSE}
+
+=== ISERROR
+--- !cases
+num	=ISERROR(1)	FALSE
+zero	=ISERROR(0)	FALSE
+neg	=ISERROR(-2.5)	FALSE
+big	=ISERROR(100000000000000000000)	FALSE
+text	=ISERROR("a")	FALSE
+empty	=ISERROR("")	FALSE
+numtext	=ISERROR("1")	FALSE
+t	=ISERROR(TRUE)	FALSE
+f	=ISERROR(FALSE)	FALSE
+na	=ISERROR(#N/A)	TRUE	'#
+div0	=ISERROR(#DIV/0!)	TRUE	'#
+value	=ISERROR(#VALUE!)	TRUE	'#
+ref	=ISERROR(#REF!)	TRUE	'#
+name	=ISERROR(#NAME?)	TRUE	'#
+num_err	=ISERROR(#NUM!)	TRUE	'#
+null_err	=ISERROR(#NULL!)	TRUE	'#
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISERROR(A1)	FALSE
+refA2	=ISERROR(A2)	FALSE
+refA3	=ISERROR(A3)	FALSE
+refA4	=ISERROR(A4)	TRUE	'#
+refA5	=ISERROR(A5)	FALSE
+refA6	=ISERROR(A6)	FALSE
+refA7	=ISERROR(A7)	TRUE	'#
+:cells
+arr	=ISERROR({1,"a",TRUE;#N/A,"",-3})	{FALSE,FALSE,FALSE;TRUE,FALSE,FALSE}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISERROR(A1:A7)	{FALSE;FALSE;FALSE;TRUE;FALSE;FALSE;TRUE}
+range-legacy C3 legacy	=ISERROR(A1:A7)	FALSE	=ISERROR(@A1:A7)
+range-legacy-miss C20 legacy	=ISERROR(A1:A7)	TRUE	'#	=ISERROR(@A1:A7)
+row-range	=ISERROR(A1:B1)	{FALSE,FALSE}
+
+=== ISNA
+--- !cases
+num	=ISNA(1)	FALSE
+zero	=ISNA(0)	FALSE
+neg	=ISNA(-2.5)	FALSE
+big	=ISNA(100000000000000000000)	FALSE
+text	=ISNA("a")	FALSE
+empty	=ISNA("")	FALSE
+numtext	=ISNA("1")	FALSE
+t	=ISNA(TRUE)	FALSE
+f	=ISNA(FALSE)	FALSE
+na	=ISNA(#N/A)	TRUE	'#
+div0	=ISNA(#DIV/0!)	FALSE
+value	=ISNA(#VALUE!)	FALSE
+ref	=ISNA(#REF!)	FALSE
+name	=ISNA(#NAME?)	FALSE
+num_err	=ISNA(#NUM!)	FALSE
+null_err	=ISNA(#NULL!)	FALSE
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISNA(A1)	FALSE
+refA2	=ISNA(A2)	FALSE
+refA3	=ISNA(A3)	FALSE
+refA4	=ISNA(A4)	TRUE	'#
+refA5	=ISNA(A5)	FALSE
+refA6	=ISNA(A6)	FALSE
+refA7	=ISNA(A7)	FALSE
+:cells
+arr	=ISNA({1,"a",TRUE;#N/A,"",-3})	{FALSE,FALSE,FALSE;TRUE,FALSE,FALSE}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISNA(A1:A7)	{FALSE;FALSE;FALSE;TRUE;FALSE;FALSE;FALSE}
+range-legacy C3 legacy	=ISNA(A1:A7)	FALSE	=ISNA(@A1:A7)
+range-legacy-miss C20 legacy	=ISNA(A1:A7)	FALSE	=ISNA(@A1:A7)
+row-range	=ISNA(A1:B1)	{FALSE,FALSE}
+
+=== ISTEXT
+--- !cases
+num	=ISTEXT(1)	FALSE
+zero	=ISTEXT(0)	FALSE
+neg	=ISTEXT(-2.5)	FALSE
+big	=ISTEXT(100000000000000000000)	FALSE
+text	=ISTEXT("a")	TRUE	'#
+empty	=ISTEXT("")	TRUE	'#
+numtext	=ISTEXT("1")	TRUE	'#
+t	=ISTEXT(TRUE)	FALSE
+f	=ISTEXT(FALSE)	FALSE
+na	=ISTEXT(#N/A)	FALSE
+div0	=ISTEXT(#DIV/0!)	FALSE
+value	=ISTEXT(#VALUE!)	FALSE
+ref	=ISTEXT(#REF!)	FALSE
+name	=ISTEXT(#NAME?)	FALSE
+num_err	=ISTEXT(#NUM!)	FALSE
+null_err	=ISTEXT(#NULL!)	FALSE
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISTEXT(A1)	FALSE
+refA2	=ISTEXT(A2)	TRUE	'#
+refA3	=ISTEXT(A3)	FALSE
+refA4	=ISTEXT(A4)	FALSE
+refA5	=ISTEXT(A5)	TRUE	'#
+refA6	=ISTEXT(A6)	FALSE
+refA7	=ISTEXT(A7)	FALSE
+:cells
+arr	=ISTEXT({1,"a",TRUE;#N/A,"",-3})	{FALSE,TRUE,FALSE;FALSE,TRUE,FALSE}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISTEXT(A1:A7)	{FALSE;TRUE;FALSE;FALSE;TRUE;FALSE;FALSE}
+range-legacy C3 legacy	=ISTEXT(A1:A7)	FALSE	=ISTEXT(@A1:A7)
+range-legacy-miss C20 legacy	=ISTEXT(A1:A7)	FALSE	=ISTEXT(@A1:A7)
+row-range	=ISTEXT(A1:B1)	{FALSE,FALSE}
+
+=== ISNONTEXT
+--- !cases
+num	=ISNONTEXT(1)	TRUE	'#
+zero	=ISNONTEXT(0)	TRUE	'#
+neg	=ISNONTEXT(-2.5)	TRUE	'#
+big	=ISNONTEXT(100000000000000000000)	TRUE	'#
+text	=ISNONTEXT("a")	FALSE
+empty	=ISNONTEXT("")	FALSE
+numtext	=ISNONTEXT("1")	FALSE
+t	=ISNONTEXT(TRUE)	TRUE	'#
+f	=ISNONTEXT(FALSE)	TRUE	'#
+na	=ISNONTEXT(#N/A)	TRUE	'#
+div0	=ISNONTEXT(#DIV/0!)	TRUE	'#
+value	=ISNONTEXT(#VALUE!)	TRUE	'#
+ref	=ISNONTEXT(#REF!)	TRUE	'#
+name	=ISNONTEXT(#NAME?)	TRUE	'#
+num_err	=ISNONTEXT(#NUM!)	TRUE	'#
+null_err	=ISNONTEXT(#NULL!)	TRUE	'#
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISNONTEXT(A1)	TRUE	'#
+refA2	=ISNONTEXT(A2)	FALSE
+refA3	=ISNONTEXT(A3)	TRUE	'#
+refA4	=ISNONTEXT(A4)	TRUE	'#
+refA5	=ISNONTEXT(A5)	FALSE
+refA6	=ISNONTEXT(A6)	TRUE	'#
+refA7	=ISNONTEXT(A7)	TRUE	'#
+:cells
+arr	=ISNONTEXT({1,"a",TRUE;#N/A,"",-3})	{TRUE,FALSE,TRUE;TRUE,FALSE,TRUE}	'#
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISNONTEXT(A1:A7)	{TRUE;FALSE;TRUE;TRUE;FALSE;TRUE;TRUE}	'#
+range-legacy C3 legacy	=ISNONTEXT(A1:A7)	TRUE	'#	=ISNONTEXT(@A1:A7)
+range-legacy-miss C20 legacy	=ISNONTEXT(A1:A7)	TRUE	'#	=ISNONTEXT(@A1:A7)
+row-range	=ISNONTEXT(A1:B1)	{TRUE,TRUE}	'#
+
+=== ISNUMBER
+--- !cases
+num	=ISNUMBER(1)	TRUE	'#
+zero	=ISNUMBER(0)	TRUE	'#
+neg	=ISNUMBER(-2.5)	TRUE	'#
+big	=ISNUMBER(100000000000000000000)	TRUE	'#
+text	=ISNUMBER("a")	FALSE
+empty	=ISNUMBER("")	FALSE
+numtext	=ISNUMBER("1")	FALSE
+t	=ISNUMBER(TRUE)	FALSE
+f	=ISNUMBER(FALSE)	FALSE
+na	=ISNUMBER(#N/A)	FALSE
+div0	=ISNUMBER(#DIV/0!)	FALSE
+value	=ISNUMBER(#VALUE!)	FALSE
+ref	=ISNUMBER(#REF!)	FALSE
+name	=ISNUMBER(#NAME?)	FALSE
+num_err	=ISNUMBER(#NUM!)	FALSE
+null_err	=ISNUMBER(#NULL!)	FALSE
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISNUMBER(A1)	TRUE	'#
+refA2	=ISNUMBER(A2)	FALSE
+refA3	=ISNUMBER(A3)	FALSE
+refA4	=ISNUMBER(A4)	FALSE
+refA5	=ISNUMBER(A5)	FALSE
+refA6	=ISNUMBER(A6)	FALSE
+refA7	=ISNUMBER(A7)	FALSE
+:cells
+arr	=ISNUMBER({1,"a",TRUE;#N/A,"",-3})	{TRUE,FALSE,FALSE;FALSE,FALSE,TRUE}	'#
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISNUMBER(A1:A7)	{TRUE;FALSE;FALSE;FALSE;FALSE;FALSE;FALSE}	'#
+range-legacy C3 legacy	=ISNUMBER(A1:A7)	FALSE	=ISNUMBER(@A1:A7)
+range-legacy-miss C20 legacy	=ISNUMBER(A1:A7)	FALSE	=ISNUMBER(@A1:A7)
+row-range	=ISNUMBER(A1:B1)	{TRUE,TRUE}	'#
+
+=== ISLOGICAL
+--- !cases
+num	=ISLOGICAL(1)	FALSE
+zero	=ISLOGICAL(0)	FALSE
+neg	=ISLOGICAL(-2.5)	FALSE
+big	=ISLOGICAL(100000000000000000000)	FALSE
+text	=ISLOGICAL("a")	FALSE
+empty	=ISLOGICAL("")	FALSE
+numtext	=ISLOGICAL("1")	FALSE
+t	=ISLOGICAL(TRUE)	TRUE	'#
+f	=ISLOGICAL(FALSE)	TRUE	'#
+na	=ISLOGICAL(#N/A)	FALSE
+div0	=ISLOGICAL(#DIV/0!)	FALSE
+value	=ISLOGICAL(#VALUE!)	FALSE
+ref	=ISLOGICAL(#REF!)	FALSE
+name	=ISLOGICAL(#NAME?)	FALSE
+num_err	=ISLOGICAL(#NUM!)	FALSE
+null_err	=ISLOGICAL(#NULL!)	FALSE
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISLOGICAL(A1)	FALSE
+refA2	=ISLOGICAL(A2)	FALSE
+refA3	=ISLOGICAL(A3)	TRUE	'#
+refA4	=ISLOGICAL(A4)	FALSE
+refA5	=ISLOGICAL(A5)	FALSE
+refA6	=ISLOGICAL(A6)	FALSE
+refA7	=ISLOGICAL(A7)	FALSE
+:cells
+arr	=ISLOGICAL({1,"a",TRUE;#N/A,"",-3})	{FALSE,FALSE,TRUE;FALSE,FALSE,FALSE}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISLOGICAL(A1:A7)	{FALSE;FALSE;TRUE;FALSE;FALSE;FALSE;FALSE}
+range-legacy C3 legacy	=ISLOGICAL(A1:A7)	TRUE	'#	=ISLOGICAL(@A1:A7)
+range-legacy-miss C20 legacy	=ISLOGICAL(A1:A7)	FALSE	=ISLOGICAL(@A1:A7)
+row-range	=ISLOGICAL(A1:B1)	{FALSE,FALSE}
+
+=== ISEVEN
+--- !cases
+num	=ISEVEN(1)	FALSE
+zero	=ISEVEN(0)	TRUE	'#
+neg	=ISEVEN(-2.5)	TRUE	'#
+big	=ISEVEN(100000000000000000000)	TRUE	'#
+text	=ISEVEN("a")	#VALUE!
+empty	=ISEVEN("")	#VALUE!
+numtext	=ISEVEN("1")	FALSE
+t	=ISEVEN(TRUE)	#VALUE!
+f	=ISEVEN(FALSE)	#VALUE!
+na	=ISEVEN(#N/A)	#N/A
+div0	=ISEVEN(#DIV/0!)	#DIV/0!
+value	=ISEVEN(#VALUE!)	#VALUE!
+ref	=ISEVEN(#REF!)	#REF!
+name	=ISEVEN(#NAME?)	#NAME?
+num_err	=ISEVEN(#NUM!)	#NUM!
+null_err	=ISEVEN(#NULL!)	#NULL!
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISEVEN(A1)	FALSE
+refA2	=ISEVEN(A2)	#VALUE!
+refA3	=ISEVEN(A3)	#VALUE!
+refA4	=ISEVEN(A4)	#N/A
+refA5	=ISEVEN(A5)	TRUE	'#
+refA6	=ISEVEN(A6)	TRUE	'#
+refA7	=ISEVEN(A7)	#DIV/0!
+:cells
+arr	=ISEVEN({1,"a",TRUE;#N/A,"",-3})	{FALSE,#VALUE!,#VALUE!;#N/A,#VALUE!,FALSE}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISEVEN(A1:A7)	#VALUE!
+range-legacy C3 legacy	=ISEVEN(A1:A7)	#VALUE!
+range-legacy-miss C20 legacy	=ISEVEN(A1:A7)	#VALUE!
+row-range	=ISEVEN(A1:B1)	#VALUE!
+:cells
+x29	=ISEVEN(2.9)	TRUE	'#
+x29~2	=ISEVEN(-2.9)	TRUE	'#
+x31	=ISEVEN(-3.1)	FALSE
+x1000000000000000	=ISEVEN(1000000000000000)	TRUE	'#
+x05	=ISEVEN(0.5)	TRUE	'#
+x05~2	=ISEVEN(-0.5)	TRUE	'#
+xs3	=ISEVEN("3")	FALSE
+xs122024	=ISEVEN("1/2/2024")	FALSE
+xsabc	=ISEVEN("abc")	#VALUE!
+x4294967297	=ISEVEN(4294967297)	FALSE
+x1e300	=ISEVEN(-1E-300)	TRUE	'#
+
+=== ISODD
+--- !cases
+num	=ISODD(1)	TRUE	'#
+zero	=ISODD(0)	FALSE
+neg	=ISODD(-2.5)	FALSE
+big	=ISODD(100000000000000000000)	FALSE
+text	=ISODD("a")	#VALUE!
+empty	=ISODD("")	#VALUE!
+numtext	=ISODD("1")	TRUE	'#
+t	=ISODD(TRUE)	#VALUE!
+f	=ISODD(FALSE)	#VALUE!
+na	=ISODD(#N/A)	#N/A
+div0	=ISODD(#DIV/0!)	#DIV/0!
+value	=ISODD(#VALUE!)	#VALUE!
+ref	=ISODD(#REF!)	#REF!
+name	=ISODD(#NAME?)	#NAME?
+num_err	=ISODD(#NUM!)	#NUM!
+null_err	=ISODD(#NULL!)	#NULL!
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=ISODD(A1)	TRUE	'#
+refA2	=ISODD(A2)	#VALUE!
+refA3	=ISODD(A3)	#VALUE!
+refA4	=ISODD(A4)	#N/A
+refA5	=ISODD(A5)	FALSE
+refA6	=ISODD(A6)	FALSE
+refA7	=ISODD(A7)	#DIV/0!
+:cells
+arr	=ISODD({1,"a",TRUE;#N/A,"",-3})	{TRUE,#VALUE!,#VALUE!;#N/A,#VALUE!,TRUE}	'#
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=ISODD(A1:A7)	#VALUE!
+range-legacy C3 legacy	=ISODD(A1:A7)	#VALUE!
+range-legacy-miss C20 legacy	=ISODD(A1:A7)	#VALUE!
+row-range	=ISODD(A1:B1)	#VALUE!
+:cells
+x29	=ISODD(2.9)	FALSE
+x29~2	=ISODD(-2.9)	FALSE
+x31	=ISODD(-3.1)	TRUE	'#
+x1000000000000000	=ISODD(1000000000000000)	FALSE
+x05	=ISODD(0.5)	FALSE
+x05~2	=ISODD(-0.5)	FALSE
+xs3	=ISODD("3")	TRUE	'#
+xs122024	=ISODD("1/2/2024")	TRUE	'#
+xsabc	=ISODD("abc")	#VALUE!
+x4294967297	=ISODD(4294967297)	TRUE	'#
+x1e300	=ISODD(-1E-300)	FALSE
+
+=== N
+--- !cases
+num	=N(1)	1
+zero	=N(0)	0
+neg	=N(-2.5)	-2.5
+big	=N(100000000000000000000)	100000000000000000000	'1E+20
+text	=N("a")	0
+empty	=N("")	0
+numtext	=N("1")	0
+t	=N(TRUE)	1
+f	=N(FALSE)	0
+na	=N(#N/A)	#N/A
+div0	=N(#DIV/0!)	#DIV/0!
+value	=N(#VALUE!)	#VALUE!
+ref	=N(#REF!)	#REF!
+name	=N(#NAME?)	#NAME?
+num_err	=N(#NUM!)	#NUM!
+null_err	=N(#NULL!)	#NULL!
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=N(A1)	1
+refA2	=N(A2)	0
+refA3	=N(A3)	1
+refA4	=N(A4)	#N/A
+refA5	=N(A5)	0
+refA6	=N(A6)	0
+refA7	=N(A7)	#DIV/0!
+:cells
+arr	=N({1,"a",TRUE;#N/A,"",-3})	{1,0,1;#N/A,0,-3}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=N(A1:A7)	1
+range-legacy C3 legacy	=N(A1:A7)	1
+range-legacy-miss C20 legacy	=N(A1:A7)	1
+row-range	=N(A1:B1)	1
+
+=== T
+--- !cases
+num	=T(1)	""
+zero	=T(0)	""
+neg	=T(-2.5)	""
+big	=T(100000000000000000000)	""
+text	=T("a")	"a"
+empty	=T("")	""
+numtext	=T("1")	"1"
+t	=T(TRUE)	""
+f	=T(FALSE)	""
+na	=T(#N/A)	#N/A
+div0	=T(#DIV/0!)	#DIV/0!
+value	=T(#VALUE!)	#VALUE!
+ref	=T(#REF!)	#REF!
+name	=T(#NAME?)	#NAME?
+num_err	=T(#NUM!)	#NUM!
+null_err	=T(#NULL!)	#NULL!
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=T(A1)	""
+refA2	=T(A2)	"x"
+refA3	=T(A3)	""
+refA4	=T(A4)	#N/A
+refA5	=T(A5)	"2"
+refA6	=T(A6)	""
+refA7	=T(A7)	#DIV/0!
+:cells
+arr	=T({1,"a",TRUE;#N/A,"",-3})	{"","a","";#N/A,"",""}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=T(A1:A7)	""
+range-legacy C3 legacy	=T(A1:A7)	""
+range-legacy-miss C20 legacy	=T(A1:A7)	""
+row-range	=T(A1:B1)	""
+
+=== TYPE
+--- !cases
+num	=TYPE(1)	1
+zero	=TYPE(0)	1
+neg	=TYPE(-2.5)	1
+big	=TYPE(100000000000000000000)	1
+text	=TYPE("a")	2
+empty	=TYPE("")	2
+numtext	=TYPE("1")	2
+t	=TYPE(TRUE)	4
+f	=TYPE(FALSE)	4
+na	=TYPE(#N/A)	16
+div0	=TYPE(#DIV/0!)	16
+value	=TYPE(#VALUE!)	16
+ref	=TYPE(#REF!)	16
+name	=TYPE(#NAME?)	16
+num_err	=TYPE(#NUM!)	16
+null_err	=TYPE(#NULL!)	16
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+refA1	=TYPE(A1)	1
+refA2	=TYPE(A2)	2
+refA3	=TYPE(A3)	4
+refA4	=TYPE(A4)	16
+refA5	=TYPE(A5)	2
+refA6	=TYPE(A6)	1
+refA7	=TYPE(A7)	16
+:cells
+arr	=TYPE({1,"a",TRUE;#N/A,"",-3})	64
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+range	=TYPE(A1:A7)	64
+range-legacy C3 legacy	=TYPE(A1:A7)	4	=TYPE(@A1:A7)
+range-legacy-miss C20 legacy	=TYPE(A1:A7)	16	=TYPE(@A1:A7)
+row-range	=TYPE(A1:B1)	64
+:cells
+union-blank	=TYPE(A1)	1
+
+=== ERROR.TYPE
+--- !cases
+errortype-num	=ERROR.TYPE(1)	#N/A
+errortype-zero	=ERROR.TYPE(0)	#N/A
+errortype-neg	=ERROR.TYPE(-2.5)	#N/A
+errortype-big	=ERROR.TYPE(100000000000000000000)	#N/A
+errortype-text	=ERROR.TYPE("a")	#N/A
+errortype-empty	=ERROR.TYPE("")	#N/A
+errortype-numtext	=ERROR.TYPE("1")	#N/A
+errortype-t	=ERROR.TYPE(TRUE)	#N/A
+errortype-f	=ERROR.TYPE(FALSE)	#N/A
+errortype-na	=ERROR.TYPE(#N/A)	7
+errortype-div0	=ERROR.TYPE(#DIV/0!)	2
+errortype-value	=ERROR.TYPE(#VALUE!)	3
+errortype-ref	=ERROR.TYPE(#REF!)	4
+errortype-name	=ERROR.TYPE(#NAME?)	5
+errortype-num_err	=ERROR.TYPE(#NUM!)	6
+errortype-null_err	=ERROR.TYPE(#NULL!)	1
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+errortype-refA1	=ERROR.TYPE(A1)	#N/A
+errortype-refA2	=ERROR.TYPE(A2)	#N/A
+errortype-refA3	=ERROR.TYPE(A3)	#N/A
+errortype-refA4	=ERROR.TYPE(A4)	7
+errortype-refA5	=ERROR.TYPE(A5)	#N/A
+errortype-refA6	=ERROR.TYPE(A6)	#N/A
+errortype-refA7	=ERROR.TYPE(A7)	2
+:cells
+errortype-arr	=ERROR.TYPE({1,"a",TRUE;#N/A,"",-3})	{#N/A,#N/A,#N/A;7,#N/A,#N/A}
+:cells	A1:B3	1,3.7;"x",-4;TRUE,"abc"	A4:A5	#N/A;"2"	A7	#DIV/0!
+errortype-range	=ERROR.TYPE(A1:A7)	{#N/A;#N/A;#N/A;7;#N/A;#N/A;2}
+errortype-range-legacy C3 legacy	=ERROR.TYPE(A1:A7)	#N/A	=ERROR.TYPE(@A1:A7)
+errortype-range-legacy-miss C20 legacy	=ERROR.TYPE(A1:A7)	3	=ERROR.TYPE(@A1:A7)
+errortype-row-range	=ERROR.TYPE(A1:B1)	{#N/A,#N/A}
+
+=== NA
+--- !cases
+na	=NA()	#N/A

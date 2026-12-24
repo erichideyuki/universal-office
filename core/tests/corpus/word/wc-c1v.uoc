@@ -1,0 +1,117 @@
+uo-corpus 1
+
+=== c1x-wingdings-150
+--- word/fontTable.xml < @fontTable.xml-1
+@@ 15 0
+<w:font w:name="Wingdings">
+<w:panose1 w:val="05000000000000000000"/>
+<w:charset w:val="02"/>
+<w:family w:val="auto"/>
+@+ 13 2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-31
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 201
+<w:t xml:space="preserve">Plain line 1 Hxg</w:t>
+@@ 215 5
+@@ 221 5
+<w:t xml:space="preserve">Plain line 2 Hxg</w:t>
+@@ 229 5
+@@ 235 5
+<w:t xml:space="preserve">Plain line 3 Hxg</w:t>
+@@ 243 5
+@@ 249 5
+<w:t xml:space="preserve">Plain line 4 Hxg</w:t>
+@@ 257 5
+@@ 263 5
+<w:t xml:space="preserve">Run 1 Hxg </w:t>
+@@ 269 7
+@@ 278 2
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 281 1
+<w:t xml:space="preserve"></w:t>
+@@ 285 5
+@@ 291 5
+<w:t xml:space="preserve">Run 2 Hxg </w:t>
+@@ 297 7
+@@ 306 2
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 309 1
+<w:t xml:space="preserve"></w:t>
+@@ 313 5
+@@ 319 5
+<w:t xml:space="preserve">Run 3 Hxg </w:t>
+@@ 325 7
+@@ 334 2
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 337 1
+<w:t xml:space="preserve"></w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Run 4 Hxg </w:t>
+@@ 353 7
+@@ 362 2
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 365 1
+<w:t xml:space="preserve"></w:t>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">Run 5 Hxg </w:t>
+@@ 381 7
+@@ 390 2
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 393 1
+<w:t xml:space="preserve"></w:t>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Run 6 Hxg </w:t>
+@@ 409 7
+@@ 418 2
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 421 1
+<w:t xml:space="preserve"></w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Plain line 1 Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">Plain line 2 Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Plain line 3 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Plain line 4 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 152.85 11.04 Plainline1Hxg
+l 101.42 = = = Plainline2Hxg
+l 121.58 = = = Plainline3Hxg
+l 141.74 = = = Plainline4Hxg
+l 169.46 = 154.99 20.04 Run1Hxg⚫•
+l 202.7 = = = Run2Hxg⚫•
+l 236.06 = = = Run3Hxg⚫•
+l 269.33 = = = Run4Hxg⚫•
+l 302.69 = = = Run5Hxg⚫•
+l 335.93 = = = Run6Hxg⚫•
+l 361.73 = 152.85 11.04 Plainline1Hxg
+l 381.77 = = = Plainline2Hxg
+l 401.93 = = = Plainline3Hxg
+l 422.09 = = = Plainline4Hxg

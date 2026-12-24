@@ -1,0 +1,389 @@
+uo-corpus 1
+
+=== b27-deep-first-ovr
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+<w:multiLevelType w:val="multilevel"/>
+@@ 8 0
+<w:suff w:val="space"/>
+@@ 14 0
+<w:lvl w:ilvl="1">
+@+ 6 2
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1.%2."/>
+@+ 9 2
+<w:ind w:left="1080" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="2">
+@+ 6 2
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1.%2.%3."/>
+@+ 9 2
+<w:ind w:left="1440" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="3">
+@+ 6 2
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1.%2.%3.%4."/>
+@+ 9 2
+<w:ind w:left="1800" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="4">
+@+ 6 2
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1.%2.%3.%4.%5."/>
+@+ 9 2
+<w:ind w:left="2160" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="5">
+@+ 6 2
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1.%2.%3.%4.%5.%6."/>
+@+ 9 2
+<w:ind w:left="2520" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="6">
+@+ 6 2
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1.%2.%3.%4.%5.%6.%7."/>
+@+ 9 2
+<w:ind w:left="2880" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="7">
+@+ 6 2
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1.%2.%3.%4.%5.%6.%7.%8."/>
+@+ 9 2
+<w:ind w:left="3240" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="8">
+@+ 6 2
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1.%2.%3.%4.%5.%6.%7.%8.%9."/>
+@+ 9 2
+<w:ind w:left="3600" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+@@ 17 0
+<w:lvlOverride w:ilvl="0">
+<w:startOverride w:val="4"/>
+</w:lvlOverride>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 451
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 459 5
+<w:t xml:space="preserve">fundo a Hxg</w:t>
+@@ 468 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 473 5
+<w:t xml:space="preserve">topo Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 121.1 201.15 11.04 1.1.fundoaHxg
+l 93.86 103.1 158.83 = 4.topoHxg
+
+=== b27-deep-first
+--- word/numbering.xml < b27-deep-first-ovr
+@@ 98 3
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b27-deep-first-ovr
+@@ 18 0
+@+ 7 5
+<w:t xml:space="preserve">fundo b Hxg</w:t>
+@+ 13 5
+@@ 24 0
+@+ 13 5
+@+ 7 5
+<w:t xml:space="preserve">fundo c Hxg</w:t>
+--- !office < b27-deep-first-ovr
+@@ 4 1
+l 93.86 = = = 1.2.fundobHxg
+l 106.46 103.1 158.83 = 2.topoHxg
+l 119.18 121.1 200.55 = 2.1.fundocHxg
+
+=== b27-lgl-letter
+--- word/numbering.xml < b27-deep-first
+@@ 7 1
+<w:numFmt w:val="upperRoman"/>
+@@ 17 1
+<w:numFmt w:val="lowerLetter"/>
+<w:isLgl/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b27-deep-first
+@@ 7 1
+<w:ilvl w:val="0"/>
+@@ 12 1
+<w:t xml:space="preserve">um Hxg</w:t>
+@@ 23 12
+<w:t xml:space="preserve">um.um Hxg</w:t>
+@@ 45 1
+<w:t xml:space="preserve">um.dois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 149.56 11.04 I.umHxg
+l 93.86 121.1 198.13 = 1.1.um.umHxg
+l 106.46 = 202.95 = 1.2.um.doisHxg
+
+=== b27-lgl-own
+--- word/numbering.xml < b27-lgl-letter
+@@ 17 1
+<w:numFmt w:val="upperRoman"/>
+@@ 20 1
+<w:lvlText w:val="%2)"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b27-lgl-letter
+--- !office < b27-lgl-letter
+@@ 4 2
+l 93.86 121.1 189.61 = 1)um.umHxg
+l 106.46 = 194.43 = 2)um.doisHxg
+
+=== b27-lgl-roman
+--- word/numbering.xml < b27-lgl-letter
+@@ 17 1
+<w:numFmt w:val="decimal"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b27-lgl-letter
+@@ 29 0
+@+ 7 5
+<w:t xml:space="preserve">dois Hxg</w:t>
+@+ 24 5
+@@ 34 1
+<w:t xml:space="preserve">dois.um Hxg</w:t>
+@+ 24 5
+<w:ilvl w:val="2"/>
+@+ 30 4
+<w:t xml:space="preserve">nivel3 Hxg</w:t>
+--- !office < b27-lgl-letter
+@@ 5 1
+l 106.46 103.1 157.48 = II.doisHxg
+l 119.18 121.1 202.95 = 2.1.dois.umHxg
+l 131.78 139.1 220.4 = II.1.1.nivel3Hxg
+
+=== b27-lgl-zero
+--- word/numbering.xml < b27-lgl-roman
+@@ 7 1
+<w:numFmt w:val="decimalZero"/>
+@@ 17 1
+<w:numFmt w:val="upperLetter"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b27-lgl-roman
+@@ 26 33
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 158.8 11.04 01.umHxg
+l 93.86 121.1 204.25 = 01.1.um.umHxg
+
+=== b27-ovr-again
+--- word/numbering.xml < b27-deep-first-ovr
+@@ 98 0
+</w:num>
+<w:num w:numId="2">
+<w:abstractNumId w:val="1"/>
+@@ 99 1
+<w:startOverride w:val="5"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b27-deep-first-ovr
+@@ 7 1
+<w:ilvl w:val="0"/>
+@@ 12 1
+<w:t xml:space="preserve">n1 a Hxg</w:t>
+@@ 23 1
+<w:t xml:space="preserve">n1 b Hxg</w:t>
+@+ 13 6
+<w:numId w:val="2"/>
+@+ 20 3
+<w:t xml:space="preserve">n2 a Hxg</w:t>
+@+ 13 6
+<w:numId w:val="2"/>
+@+ 20 3
+<w:t xml:space="preserve">n2 b Hxg</w:t>
+@+ 13 10
+<w:t xml:space="preserve">n1 c Hxg</w:t>
+@+ 13 6
+<w:numId w:val="2"/>
+@+ 20 3
+<w:t xml:space="preserve">n2 c Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 158.83 11.04 1.n1aHxg
+l 93.86 = = = 2.n1bHxg
+l 106.46 = = = 5.n2aHxg
+l 119.18 = = = 6.n2bHxg
+l 131.78 = 158.2 = 7.n1cHxg
+l 144.38 = = = 8.n2cHxg
+
+=== b27-ovr-lvl1
+--- word/numbering.xml < b27-ovr-again
+@@ 101 2
+<w:lvlOverride w:ilvl="1">
+<w:startOverride w:val="7"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b27-ovr-again
+@@ 29 1
+<w:ilvl w:val="1"/>
+@@ 34 1
+<w:t xml:space="preserve">n2 sub Hxg</w:t>
+@@ 45 12
+<w:t xml:space="preserve">n2 top Hxg</w:t>
+@@ 62 1
+<w:ilvl w:val="1"/>
+@@ 67 1
+<w:t xml:space="preserve">n2 sub2 Hxg</w:t>
+--- !office < b27-ovr-again
+@@ 5 4
+l 106.46 121.1 197.56 = 2.7.n2subHxg
+l 119.18 103.1 167.91 = 3.n2topHxg
+l 131.78 121.1 203.71 = 3.7.n2sub2Hxg
+
+=== b27-ovr-shared
+--- word/numbering.xml < b27-ovr-again
+@@ 102 1
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="1">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="2">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="3">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="4">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="5">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="6">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="7">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="8">
+<w:startOverride w:val="1"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b27-deep-first
+@@ 7 1
+<w:ilvl w:val="0"/>
+@@ 12 1
+<w:t xml:space="preserve">cap um Hxg</w:t>
+@@ 18 1
+<w:ilvl w:val="0"/>
+@@ 23 0
+<w:t xml:space="preserve">cap dois Hxg</w:t>
+@+ 35 5
+<w:ilvl w:val="4"/>
+<w:numId w:val="2"/>
+@+ 9 9
+<w:ilvl w:val="4"/>
+<w:numId w:val="2"/>
+@+ 42 3
+@@ 34 1
+<w:t xml:space="preserve">cap tres Hxg</w:t>
+@@ 45 1
+<w:t xml:space="preserve">sub Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 173.43 11.04 1.capumHxg
+l 93.86 = 178.36 = 2.capdoisHxg
+l 106.46 175.1 282.78 = 2.1.1.1.1.fundoaHxg
+l 119.18 = = = 2.1.1.1.2.fundobHxg
+l 131.78 103.1 176.58 = 3.captresHxg
+l 144.38 121.1 182.2 = 3.1.subHxg
+
+=== b27-ovr0
+--- word/numbering.xml < b27-ovr-shared
+@@ 98 3
+@@ 102 1
+<w:startOverride w:val="0"/>
+@@ 105 1
+<w:startOverride w:val="0"/>
+@@ 108 1
+<w:startOverride w:val="0"/>
+@@ 111 1
+<w:startOverride w:val="0"/>
+@@ 114 1
+<w:startOverride w:val="0"/>
+@@ 117 1
+<w:startOverride w:val="0"/>
+@@ 120 1
+<w:startOverride w:val="0"/>
+@@ 123 1
+<w:startOverride w:val="0"/>
+@@ 126 1
+<w:startOverride w:val="0"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b27-ovr-shared
+@@ 12 34
+<w:t xml:space="preserve">a Hxg</w:t>
+@@ 56 1
+<w:t xml:space="preserve">b Hxg</w:t>
+@@ 67 1
+<w:t xml:space="preserve">c Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 143.47 11.04 0.aHxg
+l 93.86 = = = 1.bHxg
+l 106.46 121.1 169.96 = 1.0.cHxg

@@ -1,0 +1,611 @@
+uo-corpus 1
+
+=== fin-fmt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 369
+<w:t xml:space="preserve">Texto </w:t>
+@@ 381 7
+@@ 390 13
+<w:b/>
+<w:sz w:val="32"/>
+<w:rPrChange w:id="23" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+@@ 404 2
+<w:i/>
+@@ 407 13
+</w:rPrChange>
+@@ 421 1
+<w:t>formatado</w:t>
+@@ 423 7
+@@ 431 5
+<w:t xml:space="preserve"> depois.</w:t>
+@@ 440 13
+<w:jc w:val="center"/>
+<w:ind w:left="1440"/>
+<w:pPrChange w:id="24" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 454 3
+<w:jc w:val="right"/>
+@@ 458 13
+</w:pPrChange>
+@@ 473 5
+<w:t xml:space="preserve">Os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável.</w:t>
+--- !office
+page 595.32 841.92
+l 85.82 85.1 231.48 15.96 Textoformatadodepois.
+l 99.62 157.82 509.06 11.04 Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 112.22 169.34 497.38 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 124.94 302.45 363.95 = responsável.
+
+=== fin-list
+--- word/numbering.xml = @numbering.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 381
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 389 5
+<w:t xml:space="preserve">Item um.</w:t>
+@@ 398 5
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 404 2
+<w:del w:id="17" w:author="Ana" w:date="2024-03-05T10:20:00Z"/>
+@@ 407 8
+@@ 416 0
+<w:del w:id="16" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+@@ 417 5
+<w:delText xml:space="preserve">Item dois excluido.</w:delText>
+@@ 423 0
+</w:del>
+@@ 426 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 431 5
+<w:t xml:space="preserve">Item tres.</w:t>
+@@ 440 5
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 446 2
+<w:ins w:id="19" w:author="Bruno" w:date="2024-03-05T10:20:00Z"/>
+@@ 449 8
+@@ 458 0
+<w:ins w:id="18" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 459 5
+<w:t xml:space="preserve">Item novo inserido.</w:t>
+@@ 465 0
+</w:ins>
+@@ 468 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 473 5
+<w:t xml:space="preserve">Item quatro.</w:t>
+--- !office
+page 595.32 841.92
+l 81.12 103.1 163 11.04 1.Itemum.
+l 93.86 = 166 = 2.Itemtres.
+l 106.46 = 213.15 = 3.Itemnovoinserido.
+l 119.18 = 178.83 = 4.Itemquatro.
+
+=== fin-marks
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fin-list
+@@ 6 4
+<w:jc w:val="center"/>
+<w:rPr>
+<w:del w:id="10" w:author="Ana" w:date="2024-03-05T10:20:00Z"/>
+</w:rPr>
+@@ 12 1
+<w:t xml:space="preserve">Primeiro com marca excluida e texto que vai para o seguinte. </w:t>
+@@ 17 4
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Seguinte ao da marca excluida.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Separador.</w:t>
+@+ 40 4
+@@ 22 1
+<w:del w:id="12" w:author="Bruno" w:date="2024-03-05T10:20:00Z"/>
+@@ 25 1
+<w:del w:id="11" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 27 1
+<w:delText xml:space="preserve">Todo excluido com a marca.</w:delText>
+@@ 32 0
+<w:r>
+<w:t xml:space="preserve">Depois do paragrafo todo excluido.</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 33 4
+<w:rPr>
+<w:ins w:id="13" w:author="Carla" w:date="2024-03-05T10:20:00Z"/>
+</w:rPr>
+@@ 39 1
+<w:t xml:space="preserve">Marca inserida aqui</w:t>
+@@ 44 4
+@@ 49 1
+<w:ins w:id="15" w:author="Carla" w:date="2024-03-05T10:20:00Z"/>
+@@ 52 1
+<w:ins w:id="14" w:author="Carla" w:date="2024-03-05T10:20:00Z">
+@@ 54 1
+<w:t xml:space="preserve">Paragrafo novo inserido.</w:t>
+@@ 59 6
+@@ 66 1
+<w:t xml:space="preserve">Volta ao texto comum.</w:t>
+--- !office
+page 595.32 841.92
+l 81.12 101.06 509.84 11.04 Primeirocommarcaexcluidaetextoquevaiparaoseguinte.Seguinteaodamarca
+l 93.86 466.9 509.34 = excluida.
+l 106.46 85.1 138.68 = Separador.
+l 119.18 = 254.82 = Depoisdoparagrafotodoexcluido.
+l 131.78 = 180.51 = Marcainseridaaqui
+l 144.38 = 204.05 = Paragrafonovoinserido.
+l 157.1 = 193.61 = Voltaaotextocomum.
+
+=== fin-move
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fin-fmt
+@@ 5 3
+<w:moveFromRangeStart w:id="25" w:author="Davi" w:date="2024-03-05T10:20:00Z" w:name="m1"/>
+<w:moveFrom w:id="26" w:author="Davi" w:date="2024-03-05T10:20:00Z">
+@@ 9 10
+<w:t>Frase que mudou de lugar.</w:t>
+@@ 20 0
+</w:moveFrom>
+<w:moveFromRangeEnd w:id="25"/>
+@@ 21 1
+<w:t xml:space="preserve"> Resto do primeiro.</w:t>
+@@ 25 9
+@@ 35 1
+<w:t xml:space="preserve">Destino: </w:t>
+@@ 37 0
+<w:moveToRangeStart w:id="27" w:author="Davi" w:date="2024-03-05T10:20:00Z" w:name="m1"/>
+<w:moveTo w:id="28" w:author="Davi" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:t>Frase que mudou de lugar.</w:t>
+</w:r>
+</w:moveTo>
+<w:moveToRangeEnd w:id="27"/>
+--- !office
+page 595.32 841.92
+l 81.12 88.22 177.03 11.04 Restodoprimeiro.
+l 93.86 85.1 259.62 = Destino:Frasequemudoudelugar.
+
+=== fin-table
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fin-marks
+@@ 5 6
+@@ 12 1
+<w:t xml:space="preserve">Antes da tabela.</w:t>
+@@ 15 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4"/>
+<w:left w:val="single" w:sz="4"/>
+<w:bottom w:val="single" w:sz="4"/>
+<w:right w:val="single" w:sz="4"/>
+<w:insideH w:val="single" w:sz="4"/>
+<w:insideV w:val="single" w:sz="4"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 16 3
+@@ 20 1
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo.</w:t>
+@@ 22 0
+<w:del w:id="20" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:delText xml:space="preserve"> Em à período dados contrato procedimento os de.</w:delText>
+</w:r>
+</w:del>
+@@ 23 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 24 0
+<w:ins w:id="21" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 25 1
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@@ 27 0
+</w:ins>
+@@ 28 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 31 1
+<w:del w:id="22" w:author="Ana" w:date="2024-03-05T10:20:00Z"/>
+@@ 34 1
+@@ 36 7
+<w:t xml:space="preserve">Celula com marca excluida </w:t>
+@@ 46 5
+@@ 52 1
+<w:t xml:space="preserve">e o seguinte.</w:t>
+@@ 55 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 56 6
+@@ 63 1
+<w:t xml:space="preserve">Comum.</w:t>
+@@ 65 1
+@@ 67 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 69 1
+<w:t xml:space="preserve">Depois da tabela.</w:t>
+--- !office
+page 595.32 841.92
+l 81.12 85.1 163.78 11.04 Antesdatabela.
+l 94.34 90.74 248.11 = Comregistroúltimotécnicaserá
+l 106.94 = 243.86 = clienteumaquerelatórioprazo.
+l 94.34 290.69 472.01 = Umaquerelatórioprazoatendimento
+l 106.94 = 460.24 = informaçãoasemàperíododados
+l 119.66 = 332.63 = contrato.
+l 132.74 90.74 240.95 = Celulacommarcaexcluidaeo
+l 145.46 = 134.48 = seguinte.
+l 132.74 290.69 331.32 = Comum.
+l 158.54 85.1 169.9 = Depoisdatabela.
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 285.16 =
+o path 285.17 = 285.65 =
+o path 285.65 = 485.14 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 84.02 85.58 121.94
+o path 285.17 = 285.65 =
+o path 485.14 = 485.62 =
+o path 85.1 121.94 85.58 122.42
+@+ 14 4
+o path 85.1 122.42 85.58 147.74
+o path = 147.74 = 148.22
+@+ 13 2
+o path 285.17 122.42 285.65 147.74
+o path = 147.74 = 148.22
+o path 285.65 = 485.14 =
+o path 485.14 122.42 485.62 147.74
+@+ 28 2
+
+=== fin-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:del w:id="1" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:delText xml:space="preserve">Inicio excluido </w:delText>
+</w:r>
+</w:del>
+<w:r>
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+</w:r>
+<w:ins w:id="2" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:t xml:space="preserve"> trecho inserido no meio do paragrafo</w:t>
+</w:r>
+</w:ins>
+<w:r>
+<w:t xml:space="preserve"> Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+</w:r>
+<w:del w:id="3" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:delText xml:space="preserve"> Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:delText>
+</w:r>
+</w:del>
+<w:r>
+<w:t xml:space="preserve"> Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+</w:r>
+<w:del w:id="4" w:author="Carla" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:delText xml:space="preserve"> palavras finais excluidas no fim do paragrafo</w:delText>
+</w:r>
+</w:del>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes </w:t>
+</w:r>
+<w:del w:id="5" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:delText xml:space="preserve">X</w:delText>
+</w:r>
+</w:del>
+<w:ins w:id="6" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:t xml:space="preserve">Y</w:t>
+</w:r>
+</w:ins>
+<w:r>
+<w:t xml:space="preserve"> depois </w:t>
+</w:r>
+<w:del w:id="7" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:delText xml:space="preserve">troca</w:delText>
+</w:r>
+</w:del>
+<w:ins w:id="8" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:t xml:space="preserve">substituicao</w:t>
+</w:r>
+</w:ins>
+<w:r>
+<w:t xml:space="preserve">.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:del w:id="9" w:author="Davi" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:delText xml:space="preserve">Paragrafo inteiro excluido mas com a marca de paragrafo mantida.</w:delText>
+</w:r>
+</w:del>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+page 595.32 841.92
+l 81.12 85.1 471.26 11.04 Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 93.86 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 493.69 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 119.18 = 509.66 = trechoinseridonomeiodoparagrafoAprovaçãogestãocontroleresponsávelconforme
+l 131.78 = 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 144.38 = 183.9 = informaçãoasemà.
+l 157.1 = 509.81 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 182.42 = 509.62 = atendimentoinformaçãoas.Qualidadeaprovaçãogestãocontroleresponsável
+l 195.02 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 207.62 = 224.1 = informaçãoasemàperíodo.
+l 220.34 = 458.34 = Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 232.94 = 153.94 = procedimento.
+l 245.66 = 222.36 = AntesYdepoissubstituicao.
+
+=== mk-marks
+@ revisions all
+@ why engine: the strike and the underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word, whatever the font
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fin-marks
+@@ 8 1
+<w:del w:id="38" w:author="Ana" w:date="2024-03-05T10:20:00Z"/>
+@@ 31 1
+<w:del w:id="40" w:author="Bruno" w:date="2024-03-05T10:20:00Z"/>
+@@ 34 1
+<w:del w:id="39" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 48 1
+<w:ins w:id="41" w:author="Carla" w:date="2024-03-05T10:20:00Z"/>
+@@ 58 1
+<w:ins w:id="43" w:author="Carla" w:date="2024-03-05T10:20:00Z"/>
+@@ 61 1
+<w:ins w:id="42" w:author="Carla" w:date="2024-03-05T10:20:00Z">
+--- !office
+page 595.32 841.92
+l 81.12 148.46 445.87 11.04 Primeirocommarcaexcluidaetextoquevaiparaoseguinte.
+l 93.86 356.23 509.24 = Seguinteaodamarcaexcluida.
+l 106.46 85.1 138.68 = Separador.
+l 119.18 = 222.41 = Todoexcluidocomamarca.
+l 131.78 = 254.82 = Depoisdoparagrafotodoexcluido.
+l 144.38 = 180.51 = Marcainseridaaqui
+l 157.1 = 204.05 = Paragrafonovoinserido.
+l 169.7 = 193.61 = Voltaaotextocomum.
+o path 85.1 116.3 223.36 116.9
+o path = 158.3 205 159.14
+o path 48.96 70.8 49.68 83.54
+o path = 108.86 = 121.46
+o path = 134.06 = 159.38
+
+=== mk-move
+@ revisions all
+@ why engine: the strike and the underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word, whatever the font
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fin-move
+@@ 5 2
+<w:moveFromRangeStart w:id="51" w:author="Davi" w:date="2024-03-05T10:20:00Z" w:name="m1"/>
+<w:moveFrom w:id="52" w:author="Davi" w:date="2024-03-05T10:20:00Z">
+@@ 11 1
+<w:moveFromRangeEnd w:id="51"/>
+@@ 20 2
+<w:moveToRangeStart w:id="53" w:author="Davi" w:date="2024-03-05T10:20:00Z" w:name="m1"/>
+<w:moveTo w:id="54" w:author="Davi" w:date="2024-03-05T10:20:00Z">
+@@ 26 1
+<w:moveToRangeEnd w:id="53"/>
+--- !office
+page 595.32 841.92
+l 81.12 85.1 309.18 11.04 Frasequemudoudelugar.Restodoprimeiro.
+l 93.86 = 259.62 = Destino:Frasequemudoudelugar.
+o path 85.1 78.84 217.24 79.44
+o path = 77.64 = 78.24
+o path 128.66 94.34 260.56 94.82
+o path = 95.78 = 96.26
+o path 48.96 70.8 49.68 96.14
+
+=== mk-table
+@ revisions all
+@ why engine: the strike and the underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word, whatever the font
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fin-table
+@@ 35 1
+<w:del w:id="48" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+@@ 47 1
+<w:ins w:id="49" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 63 1
+<w:del w:id="50" w:author="Ana" w:date="2024-03-05T10:20:00Z"/>
+--- !office < fin-table
+@@ 4 1
+l 106.94 = 273.31 = clienteumaquerelatórioprazo.Emà
+l 119.66 = 273.18 = períododadoscontratoprocedimento
+l 132.26 = 119.86 = osde.
+@@ 8 4
+l 145.46 90.74 222.42 = Celulacommarcaexcluida
+l 158.06 = 152.84 = eoseguinte.
+l 145.46 290.69 331.32 = Comum.
+l 171.26 85.1 169.9 = Depoisdatabela.
+o path 244.97 104.06 273.65 104.66
+o path 90.74 116.78 273.64 117.38
+o path = 129.38 120.74 129.98
+o path 290.69 95.54 472.42 96.38
+o path = 108.14 460.78 108.98
+o path = 120.86 333.55 121.7
+@@ 19 1
+o path 85.1 84.02 85.58 134.66
+@@ 22 1
+o path 85.1 134.66 85.58 135.14
+@@ 27 2
+o path 85.1 135.14 85.58 160.46
+o path = 160.46 = 160.94
+@@ 31 2
+o path 285.17 135.14 285.65 160.46
+o path = 160.46 = 160.94
+@@ 34 2
+o path 485.14 135.14 485.62 160.46
+o path = 160.46 = 160.94
+@@ 37 0
+o path 48.96 84.02 49.68 147.74
+
+=== mk-text
+@ revisions all
+@ why engine: the strike and the underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word, whatever the font
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fin-text
+@@ 5 1
+<w:del w:id="29" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+@@ 13 1
+<w:ins w:id="30" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 29 1
+<w:del w:id="31" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+@@ 42 1
+<w:del w:id="32" w:author="Carla" w:date="2024-03-05T10:20:00Z">
+@@ 52 1
+<w:del w:id="33" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+@@ 57 1
+<w:ins w:id="34" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+@@ 65 1
+<w:del w:id="35" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 70 1
+<w:ins w:id="36" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+@@ 80 1
+<w:del w:id="37" w:author="Davi" w:date="2024-03-05T10:20:00Z">
+--- !office
+page 595.32 841.92
+l 81.12 85.1 493.3 11.04 InicioexcluidoEmpresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 93.86 = 499.28 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 106.46 = 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 119.18 = 458.98 = informação.trechoinseridonomeiodoparagrafoAprovaçãogestãocontrole
+l 131.78 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 144.38 = 247.48 = atendimentoinformaçãoasemà.
+l 157.1 = 509.81 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 182.42 = 509.99 = atendimentoinformaçãoas.Registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 195.02 = 510.04 = atendimentoinformaçãoasemàperíododadoscontratoprocedimento.Qualidade
+l 207.62 = 509.72 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 220.34 = 441.91 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo.
+l 232.94 = 458.34 = Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 245.66 = 375.26 = procedimento.palavrasfinaisexcluidasnofimdoparagrafo
+l 258.26 = 254.28 = AntesXYdepoistrocasubstituicao.
+l 271.01 = 410.08 = Paragrafointeiroexcluidomascomamarcadeparagrafomantida.
+o path 85.1 78.24 157.34 78.84
+o path 142.58 120.38 325.51 121.22
+o path 220.37 179.54 510.34 180.14
+o path 85.1 192.14 454.77 192.74
+o path 154.82 242.78 375.67 243.38
+o path 123.74 259.46 131.06 260.3
+o path 194.09 = 252.17 =
+o path 116.42 255.38 123.74 255.98
+o path 169.58 = 194.08 =
+o path 85.1 268.13 411.19 268.73
+o path 48.96 70.8 49.68 83.54
+o path = 108.86 = 121.46
+o path = 172.1 = 197.3
+o path = 235.35 = 273.29

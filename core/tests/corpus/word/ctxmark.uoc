@@ -1,0 +1,89 @@
+uo-corpus 1
+
+=== cm-ctx-mark16
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-9
+@@ 14 1
+<w:spacing w:after="160" w:line="360" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 395
+<w:spacing w:before="240"/>
+@@ 403 5
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 412 5
+<w:spacing w:before="240"/>
+<w:contextualSpacing/>
+@@ 418 2
+<w:sz w:val="16"/>
+@@ 421 8
+@@ 431 5
+<w:t xml:space="preserve">titulo Hxg</w:t>
+@@ 440 3
+<w:spacing w:before="240"/>
+@@ 445 5
+<w:t xml:space="preserve">segundo Hxg</w:t>
+@@ 454 3
+<w:spacing w:before="240"/>
+@@ 459 5
+<w:t xml:space="preserve">terceiro Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 93.26 85.1 135.25 11.04 AntesHxg
+l 120.14 = 130.35 = tituloHxg
+l 143.18 = 149.3 = segundoHxg
+l 174.14 = 143.75 = terceiroHxg
+l 201.26 = 125.4 = FimHxg
+
+=== cm-ctx-mark26
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cm-ctx-mark16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cm-ctx-mark16
+@@ 17 1
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+--- !office = cm-ctx-mark16
+
+=== cm-ctx
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cm-ctx-mark16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cm-ctx-mark26
+@@ 16 4
+--- !office = cm-ctx-mark16
+
+=== cm-mark26
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cm-ctx-mark16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cm-ctx-mark26
+@@ 15 1
+--- !office < cm-ctx-mark16
+@@ 4 4
+l 124.22 = 130.35 = tituloHxg
+l 155.18 = 149.3 = segundoHxg
+l 186.14 = 143.75 = terceiroHxg
+l 213.26 = 125.4 = FimHxg
+
+=== cm-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cm-ctx-mark16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cm-mark26
+@@ 15 4
+--- !office = cm-mark26

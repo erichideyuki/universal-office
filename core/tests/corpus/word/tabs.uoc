@@ -1,0 +1,590 @@
+uo-corpus 1
+
+=== tabs-beyond-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 369
+<w:t xml:space="preserve">Inicio Hxg</w:t>
+@@ 384 3
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="9100"/>
+</w:tabs>
+@@ 389 5
+<w:t xml:space="preserve">1. Capitulo um</w:t>
+@@ 395 7
+@@ 403 5
+<w:tab/>
+@@ 409 7
+@@ 417 5
+<w:t xml:space="preserve">3</w:t>
+@@ 426 3
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="9100"/>
+</w:tabs>
+@@ 431 5
+<w:t xml:space="preserve">2. Capitulo com titulo comprido Hxg</w:t>
+@@ 437 7
+@@ 445 5
+<w:tab/>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">12</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 132.75 11.04 InicioHxg
+l 93.86 = 539.74 = 1.Capituloum.........................................................................................................................3
+l 106.46 = 539.65 = 2.CapitulocomtitulocompridoHxg......................................................................................12
+l 119.18 = 125.4 = FimHxg
+
+=== tabs-beyond-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tabs-beyond-c14
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 132.75 11.04 InicioHxg
+l 93.86 = 509.86 = 1.Capituloum...............................................................................................................3
+l 106.46 = 509.77 = 2.CapitulocomtitulocompridoHxg............................................................................12
+l 119.18 = 125.4 = FimHxg
+
+=== tabs-cell-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < tabs-beyond-c14
+@@ 6 1
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 9 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="4000" w:type="dxa"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 10 5
+@@ 16 1
+<w:t xml:space="preserve">celula com texto</w:t>
+@@ 22 1
+<w:tab/>
+@@ 24 0
+@+ 34 4
+<w:tab/>
+@+ 33 5
+<w:t xml:space="preserve">X Hxg</w:t>
+</w:r>
+@@ 25 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 26 0
+<w:r>
+<w:t xml:space="preserve">______________________________</w:t>
+@+ 33 5
+<w:t xml:space="preserve">___ Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+@@ 28 1
+<w:tab w:val="left" w:pos="1500"/>
+@@ 32 1
+<w:t xml:space="preserve">custom</w:t>
+@@ 38 1
+<w:tab/>
+@@ 40 0
+@+ 34 4
+<w:t xml:space="preserve">Y Hxg</w:t>
+</w:r>
+@@ 41 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 43 1
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 = 156.83 = celulacomtexto
+l 103.22 155.9 182.36 = XHxg
+l 114.74 85.1 251.86 = ______________________________
+l 126.26 120.5 156.91 = ___Hxg
+l 137.66 85.1 253.19 = customYHxg
+l 149.18 = 136.03 = DepoisHxg
+
+=== tabs-cell-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tabs-cell-c11
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 90.5 162.23 = celulacomtexto
+l 103.22 161.3 187.76 = XHxg
+l 114.74 90.5 257.26 = ______________________________
+l 126.26 125.9 162.31 = ___Hxg
+l 137.66 90.5 258.59 = customYHxg
+l 149.18 85.1 136.03 = DepoisHxg
+
+=== tabs-overflow-c14
+@ why engine: text wider than a centred or right tab stop allows starts at the margin in Word 2010 mode, to the left of it in ours
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tabs-cell-c11
+@@ 6 1
+<w:t xml:space="preserve">Inicio Hxg</w:t>
+@@ 9 12
+@@ 22 0
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="left"/>
+</w:pPr>
+@@ 23 1
+<w:t xml:space="preserve">left1</w:t>
+@@ 29 0
+@+ 41 3
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">left2</w:t>
+</w:r>
+<w:r>
+@@ 35 0
+@+ 41 3
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">left3</w:t>
+</w:r>
+<w:r>
+@@ 41 0
+<w:tab/>
+</w:r>
+<w:r>
+@@ 44 7
+@@ 52 0
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="left"/>
+</w:pPr>
+@@ 53 1
+<w:t xml:space="preserve">left4</w:t>
+@@ 59 1
+<w:tab/>
+@@ 61 0
+@+ 34 9
+@@ 62 7
+@@ 72 1
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+@@ 74 0
+<w:jc w:val="left"/>
+@@ 76 1
+<w:t xml:space="preserve">left6</w:t>
+@@ 88 0
+@+ 32 12
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="left"/>
+</w:pPr>
+@+ 25 16
+<w:tab/>
+</w:r>
+<w:r>
+@@ 91 3
+@@ 95 0
+<w:pPr>
+<w:jc w:val="left"/>
+</w:pPr>
+@@ 96 1
+<w:t xml:space="preserve">sem paradas</w:t>
+@+ 24 17
+@+ 26 15
+@+ 29 12
+<w:t xml:space="preserve">Z Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">center1</w:t>
+@+ 36 8
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">center2</w:t>
+@+ 33 11
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">center3</w:t>
+@+ 30 14
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">center4</w:t>
+@+ 27 17
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">center6</w:t>
+@+ 24 17
+@+ 38 6
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="center"/>
+</w:pPr>
+@+ 25 16
+@+ 85 6
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">sem paradas</w:t>
+@+ 24 17
+@+ 26 15
+@+ 29 12
+<w:t xml:space="preserve">Z Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">right1</w:t>
+@+ 36 8
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">right2</w:t>
+@+ 33 11
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">right3</w:t>
+@+ 30 14
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">right4</w:t>
+@+ 27 17
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">right6</w:t>
+@+ 24 17
+@+ 38 6
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="right"/>
+</w:pPr>
+@+ 25 16
+@+ 85 6
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">sem paradas</w:t>
+@+ 24 17
+@+ 26 15
+@+ 29 12
+<w:t xml:space="preserve">Z Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">both1</w:t>
+@+ 36 8
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">both2</w:t>
+@+ 33 11
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">both3</w:t>
+@+ 30 14
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">both4</w:t>
+@+ 27 17
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">both6</w:t>
+@+ 24 17
+@+ 38 6
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:jc w:val="both"/>
+</w:pPr>
+@+ 25 16
+@+ 85 6
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">sem paradas</w:t>
+@+ 24 17
+@+ 26 15
+@+ 29 12
+<w:t xml:space="preserve">Z Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 128.22 9.96 InicioHxg
+l 91.7 = 310.67 = left1XHxg
+l 103.22 = 509.56 = left2XHxg
+l 114.74 = 571.84 = left3XHxg
+l 126.26 = 607.26 = left4XHxg
+l 137.66 = 678.06 = left6XHxg
+l 149.18 651.6 = = YHxg
+l 160.7 85.1 142.34 = semparadas
+l 172.22 191.33 217.3 = ZHxg
+l 183.74 184.46 410.05 = center1XHxg
+l 195.14 85.1 509.56 = center2XHxg
+l 206.66 = 571.84 = center3XHxg
+l 218.18 = 607.26 = center4XHxg
+l 229.7 = 678.06 = center6XHxg
+l 241.22 651.6 = = YHxg
+l 252.74 85.22 142.46 = semparadas
+l 264.17 337.51 363.48 = ZHxg
+l 275.69 283.97 509.56 = right1XHxg
+l 287.21 85.1 = = right2XHxg
+l 298.73 = 571.84 = right3XHxg
+l 310.25 = 607.26 = right4XHxg
+l 321.77 = 678.06 = right6XHxg
+l 333.17 651.6 = = YHxg
+l 344.69 85.46 142.7 = semparadas
+l 356.21 483.7 509.67 = ZHxg
+l 367.73 85.1 310.67 = both1XHxg
+l 379.25 = 509.56 = both2XHxg
+l 390.77 = 571.84 = both3XHxg
+l 402.17 = 607.26 = both4XHxg
+l 413.69 = 678.06 = both6XHxg
+l 425.21 651.6 = = YHxg
+l 436.73 85.1 142.34 = semparadas
+l 448.27 191.33 217.3 = ZHxg
+
+=== tabs-overflow-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tabs-overflow-c14
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 128.22 9.96 InicioHxg
+l 91.7 = 310.67 = left1XHxg
+l 103.22 = 509.56 = left2XHxg
+l 114.74 = 103.5 = left3
+l 126.26 284.21 310.67 = XHxg
+l 137.66 85.1 103.47 = left4
+l 149.18 483.1 509.56 = XHxg
+l 160.7 85.1 103.49 = left6
+l 183.74 483.1 509.56 = XHxg
+l 218.18 = = = YHxg
+l 229.7 85.1 142.34 = semparadas
+l 241.22 191.33 217.3 = ZHxg
+l 252.74 184.46 410.05 = center1XHxg
+l 264.17 85.1 509.56 = center2XHxg
+l 275.69 = 117.88 = center3
+l 287.21 383.59 410.05 = XHxg
+l 298.73 85.1 117.85 = center4
+l 310.25 483.1 509.56 = XHxg
+l 321.77 85.1 117.87 = center6
+l 344.69 483.1 509.56 = XHxg
+l 379.25 = = = YHxg
+l 390.77 85.22 142.46 = semparadas
+l 402.17 337.51 363.48 = ZHxg
+l 413.69 283.97 509.56 = right1XHxg
+l 425.21 85.1 = = right2XHxg
+l 436.73 = 109.51 = right3
+l 448.27 483.1 509.56 = XHxg
+l 459.67 85.1 109.48 = right4
+l 471.19 483.1 509.56 = XHxg
+l 482.71 85.1 109.5 = right6
+l 505.75 483.1 509.56 = XHxg
+l 540.19 = = = YHxg
+l 551.71 85.46 142.7 = semparadas
+l 563.23 483.7 509.67 = ZHxg
+l 574.75 85.1 310.67 = both1XHxg
+l 586.27 = 509.56 = both2XHxg
+l 597.67 = 109.62 = both3
+l 609.19 284.21 310.67 = XHxg
+l 620.74 85.1 109.59 = both4
+l 632.26 483.1 509.56 = XHxg
+l 643.78 85.1 109.61 = both6
+l 666.7 483.1 509.56 = XHxg
+l 701.26 = = = YHxg
+l 712.78 85.1 142.34 = semparadas
+l 724.18 191.33 217.3 = ZHxg

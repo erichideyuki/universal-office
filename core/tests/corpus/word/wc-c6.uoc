@@ -1,0 +1,93 @@
+uo-corpus 1
+
+=== c6-symbol
+--- word/fontTable.xml < @fontTable.xml-1
+@@ 15 0
+<w:font w:name="Symbol">
+<w:panose1 w:val="05050102010706020507"/>
+<w:charset w:val="02"/>
+@+ 12 3
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 313
+<w:t xml:space="preserve">Before Hxg</w:t>
+@@ 327 5
+@@ 333 5
+<w:t xml:space="preserve">A </w:t>
+@@ 339 7
+@@ 348 2
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 351 1
+<w:t xml:space="preserve"></w:t>
+@@ 353 7
+@@ 361 5
+<w:t xml:space="preserve"> Z</w:t>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">B </w:t>
+@@ 381 7
+@@ 390 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 393 1
+<w:sym w:font="Symbol" w:char="F0B7"/>
+@@ 395 7
+@@ 404 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 407 1
+<w:sym w:font="Symbol" w:char="F061"/>
+@@ 409 7
+@@ 417 5
+<w:t xml:space="preserve"> Z</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">C </w:t>
+@@ 437 7
+@@ 446 2
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 449 1
+<w:t xml:space="preserve">abg</w:t>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve"> Z</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">After Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 98.3 = 155.91 14.04 A••••••Z
+l 115.46 = 116.43 = B••Z
+l 132.62 = 123.27 = C•••Z
+l 146.18 = 126.93 11.04 AfterHxg
+
+=== c6-zz
+--- word/fontTable.xml < c6-symbol
+@@ 15 1
+<w:font w:name="ZzSymbolFont">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c6-symbol
+@@ 15 1
+<w:rFonts w:ascii="ZzSymbolFont" w:hAnsi="ZzSymbolFont" w:cs="ZzSymbolFont"/>
+@@ 34 1
+<w:sym w:font="ZzSymbolFont" w:char="F0B7"/>
+@@ 41 1
+<w:sym w:font="ZzSymbolFont" w:char="F061"/>
+@@ 53 1
+<w:rFonts w:ascii="ZzSymbolFont" w:hAnsi="ZzSymbolFont" w:cs="ZzSymbolFont"/>
+--- !office = c6-symbol

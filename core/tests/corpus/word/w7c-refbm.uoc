@@ -1,0 +1,487 @@
+uo-corpus 1
+
+=== rb-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">antes</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">na </w:t>
+</w:r>
+<w:bookmarkStart w:id="1" w:name="bmD"/>
+<w:r>
+<w:t xml:space="preserve">celula</w:t>
+</w:r>
+<w:bookmarkEnd w:id="1"/>
+<w:r>
+<w:t xml:space="preserve"> fim</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">outra </w:t>
+</w:r>
+<w:bookmarkStart w:id="2" w:name="bmE"/>
+<w:r>
+<w:t xml:space="preserve">sem fim</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">depois</w:t>
+@+ 33 4
+<w:t xml:space="preserve">REF=[</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> REF bmD </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">CACHED</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">]</w:t>
+@+ 50 4
+<w:t xml:space="preserve">PAGEREF=[</w:t>
+@+ 55 5
+<w:instrText xml:space="preserve"> PAGEREF bmD </w:instrText>
+@+ 61 16
+<w:t xml:space="preserve">REFE=[</w:t>
+@+ 78 5
+<w:instrText xml:space="preserve"> REF bmE </w:instrText>
+@+ 84 16
+<w:t xml:space="preserve">PAGEREFE=[</w:t>
+@+ 101 5
+<w:instrText xml:space="preserve"> PAGEREF bmE </w:instrText>
+@+ 107 14
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 93.86 90.5 151.64 = nacelulafim
+l 106.46 = 156.41 = outrasemfim
+l 119.18 85.1 117.11 = depois
+l 131.78 = 147.63 = REF=[celula]
+l 144.38 = 155.67 = PAGEREF=[1]
+l 157.1 = 345.2 = REFE=[Erro!Fontedereferêncianãoencontrada.] 6,36b
+l 169.7 = 307.26 = PAGEREFE=[Erro!Indicadornãodefinido.] 10,26b
+
+=== rb-endfirst
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-cell
+@@ 6 23
+<w:t xml:space="preserve">antes </w:t>
+@@ 32 10
+<w:t xml:space="preserve">meio </w:t>
+@@ 43 5
+<w:bookmarkStart w:id="1" w:name="bmC"/>
+@@ 60 1
+<w:instrText xml:space="preserve"> REF bmC </w:instrText>
+@@ 83 47
+<w:instrText xml:space="preserve"> PAGEREF bmC </w:instrText>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 174.09 11.04 antesmeiodepois
+l 93.86 = 337.88 = REF=[Erro!Fontedereferêncianãoencontrada.] 5,36b
+l 106.46 = 299.94 = PAGEREF=[Erro!Indicadornãodefinido.] 9,26b
+
+=== rb-header
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 13
+<w:t xml:space="preserve">cab </w:t>
+@@ 19 0
+<w:bookmarkStart w:id="9" w:name="bmH"/>
+@@ 20 1
+<w:t xml:space="preserve">alvo</w:t>
+@@ 22 0
+<w:bookmarkEnd w:id="9"/>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-endfirst
+@@ 6 9
+<w:t xml:space="preserve">corpo</w:t>
+@@ 25 24
+<w:instrText xml:space="preserve"> REF bmH </w:instrText>
+@@ 64 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 125.7 11.04 cabalvo
+l 81.12 = 112.25 = corpo
+l 93.86 = 139.11 = REF=[alvo]
+
+=== rb-missing
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-header
+@@ 6 1
+<w:t xml:space="preserve">nada</w:t>
+@@ 17 1
+<w:instrText xml:space="preserve"> REF bmZ \\h </w:instrText>
+@@ 32 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">PAGEREF=[</w:t>
+@+ 12 5
+<w:instrText xml:space="preserve"> PAGEREF bmZ \\h </w:instrText>
+@+ 18 14
+<w:p>
+<w:r>
+<w:t xml:space="preserve">NOTEREF=[</w:t>
+@+ 12 5
+<w:instrText xml:space="preserve"> NOTEREF bmZ \\h </w:instrText>
+@+ 18 14
+<w:p>
+<w:r>
+<w:t xml:space="preserve">REFN=[</w:t>
+@+ 12 5
+<w:instrText xml:space="preserve"> REF bmZ \\n </w:instrText>
+@+ 18 14
+<w:p>
+<w:r>
+<w:t xml:space="preserve">REFP=[</w:t>
+@+ 12 5
+<w:instrText xml:space="preserve"> REF bmZ \\p </w:instrText>
+@+ 18 14
+@@ 33 1
+--- !office < rb-endfirst
+@@ 3 1
+l 81.12 85.1 109.6 11.04 nada
+@@ 6 0
+l 119.18 = 299.82 = NOTEREF=[Erro!Indicadornãodefinido.] 9,26b
+l 131.78 = 345.8 = REFN=[Erro!Fontedereferêncianãoencontrada.] 6,36b
+l 144.38 = 345.2 = REFP=[Erro!Fontedereferêncianãoencontrada.] 6,36b
+
+=== rb-multi
+@ why engine: a REF of several paragraphs keeps the bold of its last piece in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-endfirst
+@@ 8 1
+<w:bookmarkStart w:id="1" w:name="bmB"/>
+@@ 10 1
+<w:t xml:space="preserve">primeira parte</w:t>
+@@ 12 1
+</w:p>
+<w:p>
+@@ 14 1
+<w:t xml:space="preserve">segunda </w:t>
+@@ 16 0
+<w:r>
+<w:rPr>
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">parte</w:t>
+@+ 7 3
+<w:t xml:space="preserve"> fora</w:t>
+</w:r>
+@@ 25 1
+<w:instrText xml:space="preserve"> REF bmB \\h </w:instrText>
+@@ 48 1
+<w:instrText xml:space="preserve"> PAGEREF bmB \\h </w:instrText>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 182.5 11.04 antesprimeiraparte
+l 93.86 = 179.41 = segundapartefora 7,5b
+l 106.46 = 184.09 = REF=[primeiraparte
+l 119.18 = 159.63 = segundaparte] 7,5b
+l 131.78 = 155.67 = PAGEREF=[1]
+
+=== rb-multi3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-header
+@@ 6 1
+<w:t xml:space="preserve">zero </w:t>
+@@ 8 0
+<w:bookmarkStart w:id="1" w:name="bmM"/>
+<w:r>
+<w:t xml:space="preserve">um</w:t>
+</w:r>
+@@ 11 0
+<w:t xml:space="preserve">dois</w:t>
+@+ 7 4
+<w:t xml:space="preserve">tres</w:t>
+</w:r>
+<w:bookmarkEnd w:id="1"/>
+<w:r>
+<w:t xml:space="preserve"> quatro</w:t>
+@+ 7 4
+@@ 17 1
+<w:instrText xml:space="preserve"> REF bmM </w:instrText>
+@@ 33 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 124.15 11.04 zeroum
+l 93.86 = 104.87 = dois
+l 106.46 = 137.3 = tresquatro
+l 119.18 = 131.25 = REF=[um
+l 131.78 = 104.87 = dois
+l 144.38 = 105.75 = tres]
+
+=== rb-styleref
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-3
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Ttulo1">
+<w:name w:val="heading 1"/>
+<w:basedOn w:val="Normal"/>
+<w:qFormat/>
+<w:pPr>
+<w:keepNext/>
+<w:outlineLvl w:val="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="32"/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-multi3
+@@ 6 19
+<w:t xml:space="preserve">texto</w:t>
+@@ 29 1
+<w:t xml:space="preserve">STYLEREF=[</w:t>
+@@ 35 1
+<w:instrText xml:space="preserve"> STYLEREF 1 </w:instrText>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 108.62 11.04 texto
+l 93.86 = 486.59 = STYLEREF=[Erro!Nenhumtextocomoestiloespecificadofoiencontradono 10,b
+l 106.46 = 149.79 = documento.] 10b
+
+=== rb-txbx
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-cell
+@@ 6 16
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>3810000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>1016000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1905000" cy="762000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1905000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx id="1">
+<w:txbxContent>
+@@ 26 1
+<w:bookmarkStart w:id="1" w:name="bmT"/>
+@@ 28 1
+<w:t xml:space="preserve">caixa</w:t>
+@@ 31 3
+@@ 35 7
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 43 5
+@@ 49 1
+<w:t xml:space="preserve">ancora</w:t>
+@@ 60 1
+<w:instrText xml:space="preserve"> REF bmT </w:instrText>
+@@ 83 47
+<w:instrText xml:space="preserve"> PAGEREF bmT </w:instrText>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 118.82 11.04 ancora
+l 93.86 = 144.63 = REF=[caixa]
+l 106.46 = 155.67 = PAGEREF=[1]
+l 94.34 307.49 348.55 = nacaixa
+o path 299.5 79.5 450.5 140.5 /000000
+
+=== rb-unterm-p2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-missing
+@@ 6 28
+@@ 40 1
+<w:instrText xml:space="preserve"> PAGEREF bmP </w:instrText>
+@@ 57 1
+<w:t xml:space="preserve">REF=[</w:t>
+@@ 63 1
+<w:instrText xml:space="preserve"> REF bmP </w:instrText>
+@@ 80 19
+<w:br w:type="page"/>
+@@ 103 16
+<w:t xml:space="preserve">pagina dois </w:t>
+@@ 120 0
+<w:bookmarkStart w:id="1" w:name="bmP"/>
+@@ 121 1
+<w:t xml:space="preserve">alvo</w:t>
+--- !office < rb-missing
+@@ 3 1
+l 81.12 85.1 299.94 11.04 PAGEREF=[Erro!Indicadornãodefinido.] 9,26b
+@@ 5 4
+page 595.32 841.92
+l 81.12 = 164.22 = paginadoisalvo
+
+=== rb-unterm
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rb-missing
+@@ 6 1
+<w:t xml:space="preserve">antes </w:t>
+@@ 8 0
+<w:bookmarkStart w:id="1" w:name="bmA"/>
+<w:r>
+<w:t xml:space="preserve">alvo sem fim</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> resto do paragrafo</w:t>
+</w:r>
+@@ 11 0
+<w:t xml:space="preserve">outro paragrafo</w:t>
+@+ 99 4
+@@ 17 1
+<w:instrText xml:space="preserve"> REF bmA \\h </w:instrText>
+@@ 40 1
+<w:instrText xml:space="preserve"> PAGEREF bmA \\h </w:instrText>
+@@ 57 1
+<w:t xml:space="preserve">REFN=[</w:t>
+@@ 63 1
+<w:instrText xml:space="preserve"> REF bmA \\n </w:instrText>
+@@ 80 1
+<w:t xml:space="preserve">REFP=[</w:t>
+@@ 86 1
+<w:instrText xml:space="preserve"> REF bmA \\p </w:instrText>
+@@ 103 1
+<w:t xml:space="preserve">PAGEREFP=[</w:t>
+@@ 109 1
+<w:instrText xml:space="preserve"> PAGEREF bmA \\p </w:instrText>
+@+ 87 16
+<w:t xml:space="preserve">REFW=[</w:t>
+@+ 104 5
+<w:instrText xml:space="preserve"> REF bmA \\w </w:instrText>
+@+ 87 16
+<w:t xml:space="preserve">REFR=[</w:t>
+@+ 104 5
+<w:instrText xml:space="preserve"> REF bmA \\r </w:instrText>
+@+ 41 22
+<w:instrText xml:space="preserve"> NOTEREF bmA \\h </w:instrText>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 269.36 11.04 antesalvosemfimrestodoparagrafo
+l 93.86 = 159.94 = outroparagrafo
+l 106.46 = 337.88 = REF=[Erro!Fontedereferêncianãoencontrada.] 5,36b
+l 119.18 = 299.94 = PAGEREF=[Erro!Indicadornãodefinido.] 9,26b
+l 131.78 = 345.8 = REFN=[Erro!Fontedereferêncianãoencontrada.] 6,36b
+l 144.38 = 345.2 = REFP=[Erro!Fontedereferêncianãoencontrada.] 6,36b
+l 157.1 = 307.26 = PAGEREFP=[Erro!Indicadornãodefinido.] 10,26b
+l 169.7 = 348.2 = REFW=[Erro!Fontedereferêncianãoencontrada.] 6,36b
+l 182.42 = 345.8 = REFR=[Erro!Fontedereferêncianãoencontrada.] 6,36b
+l 195.02 = 299.82 = NOTEREF=[Erro!Indicadornãodefinido.] 9,26b

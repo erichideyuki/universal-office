@@ -1,0 +1,536 @@
+uo-corpus 1
+
+=== keeplines
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@@ 54 0
+<w:r>
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 54 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 55 2
+<w:keepLines/>
+@@ 59 1
+<w:t xml:space="preserve">junto 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">junto 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">junto 3</w:t>
+<w:br/>
+<w:t xml:space="preserve">junto 4</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 739.06 = = = enchimento53Hxg
+l 751.66 = = = enchimento54Hxg
+page 595.32 841.92
+l 81.12 = 116.19 = junto1
+l 93.86 = 117.63 = junto2
+l 106.46 = 117.72 = junto3
+l 119.18 = 117.68 = junto4
+l 131.78 = 173.18 = enchimento1Hxg
+l 144.38 = = = enchimento2Hxg
+
+=== keepnext-chain
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < keeplines
+@@ 276 1
+<w:keepNext/>
+@@ 279 5
+<w:t xml:space="preserve">Titulo A</w:t>
+@+ 272 4
+<w:keepNext/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Titulo B</w:t>
+@+ 291 4
+<w:t xml:space="preserve">corpo 1</w:t>
+@@ 285 1
+<w:t xml:space="preserve">corpo 2</w:t>
+--- !office < keeplines
+@@ 58 4
+l 81.12 = 122.44 = TituloA
+l 93.86 = 121.85 = TituloB
+l 106.46 = 119.94 = corpo1
+l 119.18 = 121.37 = corpo2
+
+=== keepnext
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < keepnext-chain
+@@ 275 3
+@@ 279 1
+<w:t xml:space="preserve">enchimento 55 Hxg</w:t>
+@@ 287 1
+<w:t xml:space="preserve">Titulo com keepNext</w:t>
+@@ 295 0
+<w:br/>
+<w:t xml:space="preserve">corpo 3</w:t>
+--- !office < keepnext-chain
+@@ 57 0
+l 764.26 = = = enchimento55Hxg
+@@ 58 4
+l 81.12 = 185.42 = TitulocomkeepNext
+l 93.86 = 119.94 = corpo1
+l 106.46 = 121.37 = corpo2
+l 119.18 = 121.46 = corpo3
+
+=== long-para
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < keepnext-chain
+@@ 205 70
+@@ 276 9
+<w:jc w:val="both"/>
+@@ 287 8
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = 509.81 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 599.83 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 612.55 = 509.77 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 625.18 = 509.76 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 637.78 = 509.78 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 650.5 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 663.1 = 509.81 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 675.82 = 509.61 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 688.42 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 701.02 = 509.97 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 713.74 = 509.82 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 726.34 = 509.72 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 739.06 = 510.02 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 751.66 = 509.81 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 764.26 = 509.54 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+page 595.32 841.92
+l 81.12 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 93.86 = 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 106.46 = 509.82 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 119.18 = 509.74 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 131.78 = 509.97 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 144.38 = 509.81 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 157.1 = 509.59 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 169.7 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 182.42 = 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 195.02 = 509.91 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 207.62 = 509.72 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 220.34 = 509.97 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 232.94 = 509.98 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 245.66 = 509.54 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 258.26 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 271.01 = 510.07 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 283.61 = 509.82 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 296.21 = 509.72 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 308.93 = 510.15 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 321.53 = 430.19 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 334.25 = 173.18 = enchimento1Hxg
+l 346.85 = = = enchimento2Hxg
+
+=== manual-before
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < long-para
+@@ 21 176
+<w:t xml:space="preserve">fim pagina 1</w:t>
+@@ 198 2
+@@ 201 1
+<w:br w:type="page"/>
+@@ 206 1
+<w:spacing w:before="240"/>
+@@ 209 1
+<w:t xml:space="preserve">topo apos br com antes Hxg</w:t>
+--- !office < keepnext
+@@ 6 52
+l 119.18 = 143.08 = fimpagina1
+@@ 59 6
+l 81.12 = 221.97 = topoaposbrcomantesHxg
+l 93.86 = 173.18 = enchimento1Hxg
+l 106.46 = = = enchimento2Hxg
+
+=== natural-before
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < keepnext
+@@ 280 3
+@@ 284 1
+<w:t xml:space="preserve">enchimento 56 Hxg</w:t>
+@@ 288 0
+<w:pPr>
+<w:spacing w:before="240"/>
+</w:pPr>
+@@ 289 5
+<w:t xml:space="preserve">topo com antes 12pt Hxg</w:t>
+@@ 304 0
+@+ 12 5
+--- !office < keepnext
+@@ 59 6
+l 81.12 = = = enchimento56Hxg
+l 105.86 = 206.73 = topocomantes12ptHxg
+l 118.46 = 173.18 = enchimento1Hxg
+l 131.18 = = = enchimento2Hxg
+l 143.78 = = = enchimento3Hxg
+
+=== widow-default-a
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < natural-before
+@@ 281 9
+<w:t xml:space="preserve">tres linhas 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">tres linhas 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">tres linhas 3</w:t>
+@@ 300 5
+--- !office < natural-before
+@@ 59 5
+l 81.12 = 142.43 = treslinhas1
+l 93.86 = 143.87 = treslinhas2
+l 106.46 = 143.96 = treslinhas3
+l 119.18 = 173.18 = enchimento1Hxg
+l 131.78 = = = enchimento2Hxg
+
+=== widow-default-b
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < widow-default-a
+@@ 276 5
+--- !office < widow-default-a
+@@ 57 1
+
+=== widow-default-c
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < widow-default-a
+@@ 281 3
+<w:t xml:space="preserve">duas linhas 1</w:t>
+@@ 285 1
+<w:t xml:space="preserve">duas linhas 2</w:t>
+--- !office < widow-default-a
+@@ 59 5
+l 81.12 = 148 = duaslinhas1
+l 93.86 = 149.43 = duaslinhas2
+l 106.46 = 173.18 = enchimento1Hxg
+l 119.18 = = = enchimento2Hxg
+
+=== widow-off-a
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < widow-default-a
+@@ 280 0
+<w:pPr>
+<w:widowControl w:val="0"/>
+</w:pPr>
+--- !office = widow-default-a
+
+=== widow-off-b
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < widow-off-a
+@@ 275 5
+--- !office < widow-default-c
+@@ 57 1
+l 764.26 = 142.43 = treslinhas1
+@@ 59 2
+l 81.12 = 143.87 = treslinhas2
+l 93.86 = 143.96 = treslinhas3
+
+=== widow-off-c
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < widow-default-c
+@@ 280 0
+<w:pPr>
+<w:widowControl w:val="0"/>
+</w:pPr>
+--- !office = widow-default-c
+
+=== widow-on-a
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < widow-off-a
+@@ 281 1
+<w:widowControl/>
+--- !office = widow-default-a
+
+=== widow-on-b
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < widow-on-a
+@@ 275 5
+--- !office = widow-default-b
+
+=== widow-on-c
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < widow-off-c
+@@ 281 1
+<w:widowControl/>
+--- !office = widow-default-c
+
+=== widow-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = widow-default-a
+--- !office = widow-default-a

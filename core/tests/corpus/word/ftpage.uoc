@@ -1,0 +1,757 @@
+uo-corpus 1
+
+=== fpg-overflow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">pagina1 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">pagina1 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">pagina1 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">pagina1 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">pagina1 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">pagina1 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">pagina1 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">pagina1 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">pagina1 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">pagina1 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">pagina1 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">pagina1 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">pagina1 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">pagina1 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">pagina1 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">pagina1 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">pagina1 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">pagina1 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">pagina1 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">pagina1 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">pagina1 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">pagina1 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">pagina1 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">pagina1 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">pagina1 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">pagina1 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">pagina1 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">pagina1 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">pagina1 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">pagina1 30 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">pagina1 31 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">pagina1 32 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">pagina1 33 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">pagina1 34 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">pagina1 35 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">pagina1 36 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">pagina1 37 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">pagina1 38 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">pagina1 39 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">pagina1 40 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">pagina1 41 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">pagina1 42 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">pagina1 43 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">pagina1 44 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">pagina1 45 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">pagina1 46 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">pagina1 47 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">pagina1 48 Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">pagina1 49 Hxg</w:t>
+@+ 242 4
+<w:t xml:space="preserve">pagina1 50 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">pagina1 51 Hxg</w:t>
+@+ 252 4
+<w:t xml:space="preserve">pagina1 52 Hxg</w:t>
+@+ 257 4
+<w:t xml:space="preserve">pagina1 53 Hxg</w:t>
+@+ 262 4
+<w:t xml:space="preserve">pagina1 54 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">pagina1 55 Hxg</w:t>
+@+ 272 4
+<w:t xml:space="preserve">texto 1 Hxg</w:t>
+@+ 277 4
+<w:t xml:space="preserve">texto 2 Hxg</w:t>
+@+ 282 4
+<w:t xml:space="preserve">texto 3 Hxg</w:t>
+@+ 287 4
+<w:t xml:space="preserve">texto 4 Hxg</w:t>
+@+ 292 4
+<w:t xml:space="preserve">texto 5 Hxg</w:t>
+@+ 297 4
+<w:t xml:space="preserve">texto 6 Hxg</w:t>
+@+ 302 4
+<w:t xml:space="preserve">texto 7 Hxg</w:t>
+@+ 307 4
+<w:t xml:space="preserve">texto 8 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="page" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="1727"/>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">celula 1 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 335 7
+<w:t xml:space="preserve">celula 2 Hxg</w:t>
+@+ 343 11
+<w:t xml:space="preserve">celula 3 Hxg</w:t>
+@+ 355 11
+<w:t xml:space="preserve">celula 4 Hxg</w:t>
+@+ 367 11
+<w:t xml:space="preserve">celula 5 Hxg</w:t>
+@+ 379 11
+<w:t xml:space="preserve">celula 6 Hxg</w:t>
+@+ 391 11
+<w:t xml:space="preserve">celula 7 Hxg</w:t>
+@+ 403 11
+<w:t xml:space="preserve">celula 8 Hxg</w:t>
+@+ 415 11
+<w:t xml:space="preserve">celula 9 Hxg</w:t>
+@+ 427 11
+<w:t xml:space="preserve">celula 10 Hxg</w:t>
+@+ 439 11
+<w:t xml:space="preserve">celula 11 Hxg</w:t>
+@+ 451 11
+<w:t xml:space="preserve">celula 12 Hxg</w:t>
+@+ 463 11
+<w:t xml:space="preserve">celula 13 Hxg</w:t>
+@+ 475 11
+<w:t xml:space="preserve">celula 14 Hxg</w:t>
+@+ 487 11
+<w:t xml:space="preserve">celula 15 Hxg</w:t>
+@+ 499 11
+<w:t xml:space="preserve">celula 16 Hxg</w:t>
+@+ 511 11
+<w:t xml:space="preserve">celula 17 Hxg</w:t>
+@+ 523 11
+<w:t xml:space="preserve">celula 18 Hxg</w:t>
+@+ 535 11
+<w:t xml:space="preserve">celula 19 Hxg</w:t>
+@+ 547 11
+<w:t xml:space="preserve">celula 20 Hxg</w:t>
+@+ 559 11
+<w:t xml:space="preserve">celula 21 Hxg</w:t>
+@+ 571 11
+<w:t xml:space="preserve">celula 22 Hxg</w:t>
+@+ 583 11
+<w:t xml:space="preserve">celula 23 Hxg</w:t>
+@+ 595 11
+<w:t xml:space="preserve">celula 24 Hxg</w:t>
+@+ 607 11
+<w:t xml:space="preserve">celula 25 Hxg</w:t>
+@+ 619 11
+<w:t xml:space="preserve">celula 26 Hxg</w:t>
+@+ 631 11
+<w:t xml:space="preserve">celula 27 Hxg</w:t>
+@+ 643 11
+<w:t xml:space="preserve">celula 28 Hxg</w:t>
+@+ 655 11
+<w:t xml:space="preserve">celula 29 Hxg</w:t>
+@+ 667 11
+<w:t xml:space="preserve">celula 30 Hxg</w:t>
+@+ 679 11
+<w:t xml:space="preserve">celula 31 Hxg</w:t>
+@+ 691 11
+<w:t xml:space="preserve">celula 32 Hxg</w:t>
+@+ 703 11
+<w:t xml:space="preserve">celula 33 Hxg</w:t>
+@+ 715 11
+<w:t xml:space="preserve">celula 34 Hxg</w:t>
+@+ 727 11
+<w:t xml:space="preserve">celula 35 Hxg</w:t>
+@+ 739 11
+<w:t xml:space="preserve">celula 36 Hxg</w:t>
+@+ 751 11
+<w:t xml:space="preserve">celula 37 Hxg</w:t>
+@+ 763 11
+<w:t xml:space="preserve">celula 38 Hxg</w:t>
+@+ 775 11
+<w:t xml:space="preserve">celula 39 Hxg</w:t>
+@+ 787 11
+<w:t xml:space="preserve">celula 40 Hxg</w:t>
+@+ 799 11
+<w:t xml:space="preserve">celula 41 Hxg</w:t>
+@+ 811 11
+<w:t xml:space="preserve">celula 42 Hxg</w:t>
+@+ 823 11
+<w:t xml:space="preserve">celula 43 Hxg</w:t>
+@+ 835 11
+<w:t xml:space="preserve">celula 44 Hxg</w:t>
+@+ 847 11
+<w:t xml:space="preserve">celula 45 Hxg</w:t>
+@+ 859 11
+<w:t xml:space="preserve">celula 46 Hxg</w:t>
+@+ 871 11
+<w:t xml:space="preserve">celula 47 Hxg</w:t>
+@+ 883 11
+<w:t xml:space="preserve">celula 48 Hxg</w:t>
+@+ 895 11
+<w:t xml:space="preserve">celula 49 Hxg</w:t>
+@+ 907 11
+<w:t xml:space="preserve">celula 50 Hxg</w:t>
+@+ 919 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">ancora Hxg</w:t>
+@+ 312 4
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 155.42 11.04 pagina11Hxg
+l 93.86 = = = pagina12Hxg
+l 106.46 = = = pagina13Hxg
+l 119.18 = = = pagina14Hxg
+l 131.78 = = = pagina15Hxg
+l 144.38 = = = pagina16Hxg
+l 157.1 = = = pagina17Hxg
+l 169.7 = = = pagina18Hxg
+l 182.42 = = = pagina19Hxg
+l 195.02 = 161.53 = pagina110Hxg
+l 207.62 = = = pagina111Hxg
+l 220.34 = = = pagina112Hxg
+l 232.94 = = = pagina113Hxg
+l 245.66 = = = pagina114Hxg
+l 258.26 = = = pagina115Hxg
+l 271.01 = = = pagina116Hxg
+l 283.61 = = = pagina117Hxg
+l 296.21 = = = pagina118Hxg
+l 308.93 = = = pagina119Hxg
+l 321.53 = = = pagina120Hxg
+l 334.25 = = = pagina121Hxg
+l 346.85 = = = pagina122Hxg
+l 359.45 = = = pagina123Hxg
+l 372.17 = = = pagina124Hxg
+l 384.77 = = = pagina125Hxg
+l 397.49 = = = pagina126Hxg
+l 410.09 = = = pagina127Hxg
+l 422.69 = = = pagina128Hxg
+l 435.41 = = = pagina129Hxg
+l 448.03 = = = pagina130Hxg
+l 460.75 = = = pagina131Hxg
+l 473.35 = = = pagina132Hxg
+l 485.95 = = = pagina133Hxg
+l 498.67 = = = pagina134Hxg
+l 511.27 = = = pagina135Hxg
+l 523.99 = = = pagina136Hxg
+l 536.59 = = = pagina137Hxg
+l 549.31 = = = pagina138Hxg
+l 561.91 = = = pagina139Hxg
+l 574.51 = = = pagina140Hxg
+l 587.23 = = = pagina141Hxg
+l 599.83 = = = pagina142Hxg
+l 612.55 = = = pagina143Hxg
+l 625.18 = = = pagina144Hxg
+l 637.78 = = = pagina145Hxg
+l 650.5 = = = pagina146Hxg
+l 663.1 = = = pagina147Hxg
+l 675.82 = = = pagina148Hxg
+l 688.42 = = = pagina149Hxg
+l 701.02 = = = pagina150Hxg
+l 713.74 = = = pagina151Hxg
+l 726.34 = = = pagina152Hxg
+l 739.06 = = = pagina153Hxg
+l 751.66 = = = pagina154Hxg
+l 764.26 = = = pagina155Hxg
+page 595.32 841.92
+l 81.12 = 140.18 = texto1Hxg
+l 93.86 = = = texto2Hxg
+l 106.46 = = = texto3Hxg
+l 119.18 = = = texto4Hxg
+l 131.78 = = = texto5Hxg
+l 144.38 = = = texto6Hxg
+l 157.1 = = = texto7Hxg
+l 169.7 = = = texto8Hxg
+page 595.32 841.92
+l 81.12 = 140.77 = ancoraHxg
+l 754.66 = 141.25 = DepoisHxg
+l 97.1 103.1 162.97 = celula1Hxg
+l 110.3 = = = celula2Hxg
+l 123.38 = = = celula3Hxg
+l 136.58 = = = celula4Hxg
+l 149.78 = = = celula5Hxg
+l 162.86 = = = celula6Hxg
+l 176.06 = = = celula7Hxg
+l 189.14 = = = celula8Hxg
+l 202.34 = = = celula9Hxg
+l 215.54 = 169.09 = celula10Hxg
+l 228.62 = = = celula11Hxg
+l 241.82 = = = celula12Hxg
+l 254.9 = = = celula13Hxg
+l 268.13 = = = celula14Hxg
+l 281.21 = = = celula15Hxg
+l 294.41 = = = celula16Hxg
+l 307.61 = = = celula17Hxg
+l 320.69 = = = celula18Hxg
+l 333.89 = = = celula19Hxg
+l 346.97 = = = celula20Hxg
+l 360.17 = = = celula21Hxg
+l 373.25 = = = celula22Hxg
+l 386.45 = = = celula23Hxg
+l 399.65 = = = celula24Hxg
+l 412.73 = = = celula25Hxg
+l 425.93 = = = celula26Hxg
+l 439.01 = = = celula27Hxg
+l 452.23 = = = celula28Hxg
+l 465.31 = = = celula29Hxg
+l 478.51 = = = celula30Hxg
+l 491.71 = = = celula31Hxg
+l 504.79 = = = celula32Hxg
+l 517.99 = = = celula33Hxg
+l 531.07 = = = celula34Hxg
+l 544.27 = = = celula35Hxg
+l 557.35 = = = celula36Hxg
+l 570.55 = = = celula37Hxg
+l 583.75 = = = celula38Hxg
+l 596.83 = = = celula39Hxg
+l 610.03 = = = celula40Hxg
+l 623.14 = = = celula41Hxg
+l 636.34 = = = celula42Hxg
+l 649.42 = = = celula43Hxg
+l 662.62 = = = celula44Hxg
+l 675.82 = = = celula45Hxg
+l 688.9 = = = celula46Hxg
+l 702.1 = = = celula47Hxg
+l 715.18 = = = celula48Hxg
+l 728.38 = = = celula49Hxg
+l 741.46 = = = celula50Hxg
+o path 97.46 86.3 97.94 86.78
+o path = = = =
+o path 97.94 = 497.49 =
+o path 497.5 = 497.98 =
+o path = = = =
+o path 97.46 86.78 97.94 99.5
+o path 497.5 = 497.98 =
+o path 97.46 99.5 97.94 99.98
+@+ 122 2
+o path 97.46 99.98 97.94 112.58
+o path 497.5 = 497.98 =
+o path 97.46 112.58 97.94 113.06
+@+ 128 2
+o path 97.46 113.06 97.94 125.78
+o path 497.5 = 497.98 =
+o path 97.46 125.78 97.94 126.26
+@+ 133 2
+o path 97.46 126.26 97.94 138.86
+o path 497.5 = 497.98 =
+o path 97.46 138.86 97.94 139.34
+@+ 138 2
+o path 97.46 139.34 97.94 152.06
+o path 497.5 = 497.98 =
+o path 97.46 152.06 97.94 152.54
+@+ 143 2
+o path 97.46 152.54 97.94 165.26
+o path 497.5 = 497.98 =
+o path 97.46 165.26 97.94 165.74
+@+ 148 2
+o path 97.46 165.74 97.94 178.34
+o path 497.5 = 497.98 =
+o path 97.46 178.34 97.94 178.82
+@+ 153 2
+o path 97.46 178.82 97.94 191.54
+o path 497.5 = 497.98 =
+o path 97.46 191.54 97.94 192.02
+@+ 158 2
+o path 97.46 192.02 97.94 204.62
+o path 497.5 = 497.98 =
+o path 97.46 204.62 97.94 205.1
+@+ 163 2
+o path 97.46 205.1 97.94 217.82
+o path 497.5 = 497.98 =
+o path 97.46 217.82 97.94 218.3
+@+ 168 2
+o path 97.46 218.3 97.94 230.9
+o path 497.5 = 497.98 =
+o path 97.46 230.9 97.94 231.38
+@+ 173 2
+o path 97.46 231.38 97.94 244.1
+o path 497.5 = 497.98 =
+o path 97.46 244.1 97.94 244.58
+@+ 178 2
+o path 97.46 244.58 97.94 257.3
+o path 497.5 = 497.98 =
+o path 97.46 257.3 97.94 257.78
+@+ 183 2
+o path 97.46 257.79 97.94 270.41
+o path 497.5 = 497.98 =
+o path 97.46 270.41 97.94 270.89
+@+ 188 2
+o path 97.46 270.89 97.94 283.61
+o path 497.5 = 497.98 =
+o path 97.46 283.61 97.94 284.09
+@+ 193 2
+o path 97.46 284.09 97.94 296.69
+o path 497.5 = 497.98 =
+o path 97.46 296.69 97.94 297.17
+@+ 198 2
+o path 97.46 297.17 97.94 309.89
+o path 497.5 = 497.98 =
+o path 97.46 309.89 97.94 310.37
+@+ 203 2
+o path 97.46 310.37 97.94 323.09
+o path 497.5 = 497.98 =
+o path 97.46 323.09 97.94 323.57
+@+ 208 2
+o path 97.46 323.57 97.94 336.17
+o path 497.5 = 497.98 =
+o path 97.46 336.17 97.94 336.65
+@+ 213 2
+o path 97.46 336.65 97.94 349.37
+o path 497.5 = 497.98 =
+o path 97.46 349.37 97.94 349.85
+@+ 218 2
+o path 97.46 349.85 97.94 362.45
+o path 497.5 = 497.98 =
+o path 97.46 362.45 97.94 362.93
+@+ 223 2
+o path 97.46 362.93 97.94 375.65
+o path 497.5 = 497.98 =
+o path 97.46 375.65 97.94 376.13
+@+ 228 2
+o path 97.46 376.13 97.94 388.73
+o path 497.5 = 497.98 =
+o path 97.46 388.73 97.94 389.21
+@+ 233 2
+o path 97.46 389.21 97.94 401.93
+o path 497.5 = 497.98 =
+o path 97.46 401.93 97.94 402.41
+@+ 238 2
+o path 97.46 402.41 97.94 415.13
+o path 497.5 = 497.98 =
+o path 97.46 415.13 97.94 415.61
+@+ 243 2
+o path 97.46 415.61 97.94 428.21
+o path 497.5 = 497.98 =
+o path 97.46 428.21 97.94 428.69
+@+ 248 2
+o path 97.46 428.69 97.94 441.43
+o path 497.5 = 497.98 =
+o path 97.46 441.43 97.94 441.91
+@+ 253 2
+o path 97.46 441.91 97.94 454.51
+o path 497.5 = 497.98 =
+o path 97.46 454.51 97.94 454.99
+@+ 258 2
+o path 97.46 454.99 97.94 467.71
+o path 497.5 = 497.98 =
+o path 97.46 467.71 97.94 468.19
+@+ 263 2
+o path 97.46 468.19 97.94 480.79
+o path 497.5 = 497.98 =
+o path 97.46 480.79 97.94 481.27
+@+ 268 2
+o path 97.46 481.27 97.94 493.99
+o path 497.5 = 497.98 =
+o path 97.46 493.99 97.94 494.47
+@+ 273 2
+o path 97.46 494.47 97.94 507.19
+o path 497.5 = 497.98 =
+o path 97.46 507.19 97.94 507.67
+@+ 278 2
+o path 97.46 507.67 97.94 520.27
+o path 497.5 = 497.98 =
+o path 97.46 520.27 97.94 520.75
+@+ 283 2
+o path 97.46 520.75 97.94 533.47
+o path 497.5 = 497.98 =
+o path 97.46 533.47 97.94 533.95
+@+ 288 2
+o path 97.46 533.95 97.94 546.55
+o path 497.5 = 497.98 =
+o path 97.46 546.55 97.94 547.03
+@+ 293 2
+o path 97.46 547.03 97.94 559.75
+o path 497.5 = 497.98 =
+o path 97.46 559.75 97.94 560.23
+@+ 298 2
+o path 97.46 560.23 97.94 572.83
+o path 497.5 = 497.98 =
+o path 97.46 572.83 97.94 573.31
+@+ 303 2
+o path 97.46 573.31 97.94 586.03
+o path 497.5 = 497.98 =
+o path 97.46 586.03 97.94 586.51
+@+ 308 2
+o path 97.46 586.51 97.94 599.23
+o path 497.5 = 497.98 =
+o path 97.46 599.23 97.94 599.71
+@+ 313 2
+o path 97.46 599.71 97.94 612.31
+o path 497.5 = 497.98 =
+o path 97.46 612.31 97.94 612.79
+@+ 318 2
+o path 97.46 612.8 97.94 625.54
+o path 497.5 = 497.98 =
+o path 97.46 625.54 97.94 626.02
+@+ 323 2
+o path 97.46 626.02 97.94 638.62
+o path 497.5 = 497.98 =
+o path 97.46 638.62 97.94 639.1
+@+ 328 2
+o path 97.46 639.1 97.94 651.82
+o path 497.5 = 497.98 =
+o path 97.46 651.82 97.94 652.3
+@+ 333 2
+o path 97.46 652.3 97.94 664.9
+o path 497.5 = 497.98 =
+o path 97.46 664.9 97.94 665.38
+@+ 338 2
+o path 97.46 665.38 97.94 678.1
+o path 497.5 = 497.98 =
+o path 97.46 678.1 97.94 678.58
+@+ 343 2
+o path 97.46 678.58 97.94 691.3
+o path 497.5 = 497.98 =
+o path 97.46 691.3 97.94 691.78
+@+ 348 2
+o path 97.46 691.78 97.94 704.38
+o path 497.5 = 497.98 =
+o path 97.46 704.38 97.94 704.86
+@+ 353 2
+o path 97.46 704.86 97.94 717.58
+o path 497.5 = 497.98 =
+o path 97.46 717.58 97.94 718.06
+@+ 358 2
+o path 97.46 718.06 97.94 730.66
+o path 497.5 = 497.98 =
+o path 97.46 730.66 97.94 731.14
+@+ 363 2
+o path 97.46 731.14 97.94 743.86
+o path = 743.86 = 744.34
+@+ 121 2
+o path 497.5 731.14 497.98 743.86
+@+ 371 2
+
+=== fpg-p1-tall
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fpg-overflow
+@@ 6 275
+@@ 294 25
+@@ 811 120
+--- !office < fpg-overflow
+@@ 3 67
+l 81.12 85.1 140.18 11.04 texto1Hxg
+l 623.14 = = = texto2Hxg
+l 635.86 = = = texto3Hxg
+l 648.46 = 140.77 = ancoraHxg
+l 661.18 = 141.25 = DepoisHxg
+@@ 110 10
+@@ 321 51
+o path = 612.31 = 612.79
+@@ 374 2
+o path 497.5 599.71 497.98 612.31
+o path = 612.31 = 612.79
+
+=== fpg-short-late
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fpg-overflow
+@@ 319 21
+@@ 342 421
+<w:t xml:space="preserve">texto 9 Hxg</w:t>
+@@ 765 7
+@@ 774 1
+<w:t xml:space="preserve">texto 10 Hxg</w:t>
+@@ 777 7
+@@ 786 1
+<w:t xml:space="preserve">texto 11 Hxg</w:t>
+@@ 789 7
+@@ 798 1
+<w:t xml:space="preserve">texto 12 Hxg</w:t>
+@@ 801 7
+@@ 810 1
+<w:t xml:space="preserve">texto 13 Hxg</w:t>
+@@ 813 7
+@@ 822 1
+<w:t xml:space="preserve">texto 14 Hxg</w:t>
+@@ 825 7
+@@ 834 1
+<w:t xml:space="preserve">texto 15 Hxg</w:t>
+@@ 837 7
+@@ 846 1
+<w:t xml:space="preserve">texto 16 Hxg</w:t>
+@@ 849 7
+@@ 858 1
+<w:t xml:space="preserve">texto 17 Hxg</w:t>
+@@ 861 7
+@@ 870 1
+<w:t xml:space="preserve">texto 18 Hxg</w:t>
+@@ 873 7
+@@ 882 1
+<w:t xml:space="preserve">texto 19 Hxg</w:t>
+@@ 885 7
+@@ 894 1
+<w:t xml:space="preserve">texto 20 Hxg</w:t>
+@@ 897 2
+@+ 319 16
+@@ 906 1
+<w:t xml:space="preserve">celula 1 Hxg</w:t>
+@@ 918 1
+<w:t xml:space="preserve">celula 2 Hxg</w:t>
+@@ 930 1
+<w:t xml:space="preserve">celula 3 Hxg</w:t>
+--- !office < fpg-overflow
+@@ 60 10
+l 136.58 = = = texto2Hxg
+l 149.18 = = = texto3Hxg
+l 161.9 = = = texto4Hxg
+l 174.5 = = = texto5Hxg
+l 187.22 = = = texto6Hxg
+l 199.82 = = = texto7Hxg
+l 212.54 = = = texto8Hxg
+l 225.14 = = = texto9Hxg
+l 237.74 = 146.28 = texto10Hxg
+l 250.46 = = = texto11Hxg
+l 263.09 = = = texto12Hxg
+l 275.81 = = = texto13Hxg
+l 288.41 = = = texto14Hxg
+l 301.01 = = = texto15Hxg
+l 313.73 = = = texto16Hxg
+l 326.33 = = = texto17Hxg
+l 339.05 = = = texto18Hxg
+l 351.65 = = = texto19Hxg
+l 364.25 = = = texto20Hxg
+l 376.97 = 140.77 = ancoraHxg
+l 389.57 = 141.25 = DepoisHxg
+@@ 73 47
+@@ 136 236
+o path = 125.78 = 126.26
+@@ 374 2
+o path 497.5 113.06 497.98 125.78
+o path = 125.78 = 126.26
+
+=== fpg-short
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fpg-short-late
+@@ 319 60
+--- !office < fpg-short-late
+@@ 67 14
+l 225.14 = 140.77 = ancoraHxg
+l 237.74 = 141.25 = DepoisHxg
+
+=== fpg-tall
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fpg-overflow
+@@ 815 120
+--- !office < fpg-overflow
+@@ 60 10
+l 623.14 = = = texto2Hxg
+l 635.86 = = = texto3Hxg
+l 648.46 = = = texto4Hxg
+l 661.18 = = = texto5Hxg
+l 673.78 = = = texto6Hxg
+l 686.38 = = = texto7Hxg
+l 699.1 = = = texto8Hxg
+l 711.7 = 140.77 = ancoraHxg
+l 724.42 = 141.25 = DepoisHxg
+@@ 110 10
+@@ 321 51
+o path = 612.31 = 612.79
+@@ 374 2
+o path 497.5 599.71 497.98 612.31
+o path = 612.31 = 612.79

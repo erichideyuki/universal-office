@@ -1,0 +1,101 @@
+uo-corpus 1
+
+=== sb-13600
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 423
+<w:spacing w:line="13600" w:lineRule="exact"/>
+@@ 431 5
+<w:t xml:space="preserve">Espaco Hxg</w:t>
+@@ 438 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5000" w:type="dxa"/>
+<w:tblInd w:w="1000" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="5000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5000" w:type="dxa"/>
+</w:tcPr>
+@@ 440 3
+<w:pBdr>
+<w:bottom w:val="single" w:sz="12" w:space="1" w:color="auto"/>
+</w:pBdr>
+@@ 445 5
+<w:t xml:space="preserve">Assinatura Hxg</w:t>
+@@ 454 3
+<w:jc w:val="center"/>
+@@ 459 5
+<w:t xml:space="preserve">Nome inventado Hxg</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 614.95 85.1 143.8 11.04 EspacoHxg
+l 761.26 140.42 214.43 = AssinaturaHxg
+o path 138.98 764.5 381.07 765.94
+page 595.32 841.92
+l 81.12 208.61 310.7 = NomeinventadoHxg
+l 93.86 85.1 141.25 = DepoisHxg
+
+=== sb-13700
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sb-13600
+@@ 6 1
+<w:spacing w:line="13700" w:lineRule="exact"/>
+--- !office < sb-13600
+@@ 3 3
+l 618.94 85.1 143.8 11.04 EspacoHxg
+l 766.3 140.42 214.43 = AssinaturaHxg
+o path 138.98 769.54 381.07 770.98
+
+=== sb-13720
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sb-13700
+@@ 6 1
+<w:spacing w:line="13720" w:lineRule="exact"/>
+--- !office
+look
+page 595.32 841.92
+l 619.78 85.1 143.8 11.04 EspacoHxg
+page 595.32 841.92
+l 81.12 140.42 214.43 = AssinaturaHxg
+l 96.38 208.61 310.7 = NomeinventadoHxg
+l 108.98 85.1 141.25 = DepoisHxg
+o path 138.98 84.5 381.07 85.94
+
+=== sb-13748
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sb-13720
+@@ 6 1
+<w:spacing w:line="13748" w:lineRule="exact"/>
+--- !office < sb-13720
+@@ 3 1
+l 620.86 85.1 143.8 11.04 EspacoHxg

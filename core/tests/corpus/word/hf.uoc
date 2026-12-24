@@ -1,0 +1,742 @@
+uo-corpus 1
+
+=== ftr-tall
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">rodape 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">rodape 2 Hxg</w:t>
+@+ 6 4
+<w:t xml:space="preserve">rodape 3 Hxg</w:t>
+@+ 11 4
+<w:t xml:space="preserve">rodape 4 Hxg</w:t>
+@+ 16 4
+<w:t xml:space="preserve">rodape 5 Hxg</w:t>
+@+ 21 4
+<w:t xml:space="preserve">rodape 6 Hxg</w:t>
+@+ 26 4
+<w:t xml:space="preserve">rodape 7 Hxg</w:t>
+@+ 31 4
+<w:t xml:space="preserve">rodape 8 Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">corpo 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">corpo 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">corpo 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">corpo 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">corpo 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">corpo 6 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">corpo 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 54 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 55 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 56 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 57 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 58 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 59 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 60 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1000" w:left="1701" w:header="708" w:footer="500" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 726.1 85.1 150.48 11.04 rodape1Hxg
+l 738.82 = = = rodape2Hxg
+l 751.42 = = = rodape3Hxg
+l 764.02 = = = rodape4Hxg
+l 776.74 = = = rodape5Hxg
+l 789.34 = = = rodape6Hxg
+l 802.08 = = = rodape7Hxg
+l 814.68 = = = rodape8Hxg
+l 81.12 = 143.76 = corpo1Hxg
+l 93.86 = = = corpo2Hxg
+l 106.46 = = = corpo3Hxg
+l 119.18 = = = corpo4Hxg
+l 131.78 = = = corpo5Hxg
+l 144.38 = = = corpo6Hxg
+l 157.1 = = = corpo7Hxg
+l 169.7 = = = corpo8Hxg
+l 182.42 = = = corpo9Hxg
+l 195.02 = 149.89 = corpo10Hxg
+l 207.62 = = = corpo11Hxg
+l 220.34 = = = corpo12Hxg
+l 232.94 = = = corpo13Hxg
+l 245.66 = = = corpo14Hxg
+l 258.26 = = = corpo15Hxg
+l 271.01 = = = corpo16Hxg
+l 283.61 = = = corpo17Hxg
+l 296.21 = = = corpo18Hxg
+l 308.93 = = = corpo19Hxg
+l 321.53 = = = corpo20Hxg
+l 334.25 = = = corpo21Hxg
+l 346.85 = = = corpo22Hxg
+l 359.45 = = = corpo23Hxg
+l 372.17 = = = corpo24Hxg
+l 384.77 = = = corpo25Hxg
+l 397.49 = = = corpo26Hxg
+l 410.09 = = = corpo27Hxg
+l 422.69 = = = corpo28Hxg
+l 435.41 = = = corpo29Hxg
+l 448.03 = = = corpo30Hxg
+l 460.75 = = = corpo31Hxg
+l 473.35 = = = corpo32Hxg
+l 485.95 = = = corpo33Hxg
+l 498.67 = = = corpo34Hxg
+l 511.27 = = = corpo35Hxg
+l 523.99 = = = corpo36Hxg
+l 536.59 = = = corpo37Hxg
+l 549.31 = = = corpo38Hxg
+l 561.91 = = = corpo39Hxg
+l 574.51 = = = corpo40Hxg
+l 587.23 = = = corpo41Hxg
+l 599.83 = = = corpo42Hxg
+l 612.55 = = = corpo43Hxg
+l 625.18 = = = corpo44Hxg
+l 637.78 = = = corpo45Hxg
+l 650.5 = = = corpo46Hxg
+l 663.1 = = = corpo47Hxg
+l 675.82 = = = corpo48Hxg
+l 688.42 = = = corpo49Hxg
+l 701.02 = = = corpo50Hxg
+page 595.32 841.92
+l 726.1 = 150.48 = rodape1Hxg
+@+ 4 7
+l 81.12 = 149.89 = corpo51Hxg
+l 93.86 = = = corpo52Hxg
+l 106.46 = = = corpo53Hxg
+l 119.18 = = = corpo54Hxg
+l 131.78 = = = corpo55Hxg
+l 144.38 = = = corpo56Hxg
+l 157.1 = = = corpo57Hxg
+l 169.7 = = = corpo58Hxg
+l 182.42 = = = corpo59Hxg
+l 195.02 = = = corpo60Hxg
+
+=== hdr-img-60-1417
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 16
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="1524000" cy="762000"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">corpo linha 1 Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">corpo linha 2 Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">corpo linha 3 Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">corpo linha 4 Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">corpo linha 5 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">corpo linha 6 Hxg</w:t>
+@@ 481 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office
+look
+page 595.32 841.92
+l 105.74 85.1 170.03 11.04 corpolinha1Hxg
+l 118.34 = = = corpolinha2Hxg
+l 131.06 = = = corpolinha3Hxg
+l 143.66 = = = corpolinha4Hxg
+l 156.38 = = = corpolinha5Hxg
+l 168.98 = = = corpolinha6Hxg
+o image 85.05 35.4 205.05 95.4
+
+=== hdr-img-60-600
+--- word/headerdefault.xml = hdr-img-60-1417
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hdr-img-60-1417
+@@ 37 1
+<w:pgMar w:top="600" w:right="1701" w:bottom="1417" w:left="1701" w:header="300" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 85.34 85.1 170.03 11.04 corpolinha1Hxg
+l 97.94 = = = corpolinha2Hxg
+l 110.66 = = = corpolinha3Hxg
+l 123.26 = = = corpolinha4Hxg
+l 135.98 = = = corpolinha5Hxg
+l 148.58 = = = corpolinha6Hxg
+o image 85.05 15 205.05 75
+
+=== hdr-img-60-after-1417
+--- word/headerdefault.xml < hdr-img-60-1417
+@@ 4 0
+<w:pPr>
+<w:spacing w:after="240"/>
+</w:pPr>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-1417
+--- !office
+look
+page 595.32 841.92
+l 117.74 85.1 170.03 11.04 corpolinha1Hxg
+l 130.34 = = = corpolinha2Hxg
+l 143.06 = = = corpolinha3Hxg
+l 155.66 = = = corpolinha4Hxg
+l 168.38 = = = corpolinha5Hxg
+l 180.98 = = = corpolinha6Hxg
+o image 85.05 35.4 205.05 95.4
+
+=== hdr-img-60-after-600
+--- word/headerdefault.xml = hdr-img-60-after-1417
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-600
+--- !office
+look
+page 595.32 841.92
+l 97.34 85.1 170.03 11.04 corpolinha1Hxg
+l 109.94 = = = corpolinha2Hxg
+l 122.66 = = = corpolinha3Hxg
+l 135.26 = = = corpolinha4Hxg
+l 147.98 = = = corpolinha5Hxg
+l 160.58 = = = corpolinha6Hxg
+o image 85.05 15 205.05 75
+
+=== hdr-img-60-empty-1417
+--- word/headerdefault.xml < hdr-img-60-after-1417
+@@ 4 3
+</w:p>
+<w:p>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-1417
+--- !office
+look
+page 595.32 841.92
+l 118.34 85.1 170.03 11.04 corpolinha1Hxg
+l 131.06 = = = corpolinha2Hxg
+l 143.66 = = = corpolinha3Hxg
+l 156.38 = = = corpolinha4Hxg
+l 168.98 = = = corpolinha5Hxg
+l 181.58 = = = corpolinha6Hxg
+o image 85.05 48.05 205.05 108.05
+
+=== hdr-img-60-empty-600
+--- word/headerdefault.xml = hdr-img-60-empty-1417
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-600
+--- !office
+look
+page 595.32 841.92
+l 97.94 85.1 170.03 11.04 corpolinha1Hxg
+l 110.66 = = = corpolinha2Hxg
+l 123.26 = = = corpolinha3Hxg
+l 135.98 = = = corpolinha4Hxg
+l 148.58 = = = corpolinha5Hxg
+l 161.18 = = = corpolinha6Hxg
+o image 85.05 27.65 205.05 87.65
+
+=== hdr-img-60-trailing-empty-1417
+--- word/headerdefault.xml < hdr-img-60-1417
+@@ 38 0
+<w:p>
+</w:p>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-1417
+--- !office < hdr-img-60-empty-1417
+@@ 9 1
+o image 85.05 35.4 205.05 95.4
+
+=== hdr-img-60-trailing-empty-600
+--- word/headerdefault.xml = hdr-img-60-trailing-empty-1417
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-600
+--- !office < hdr-img-60-empty-600
+@@ 9 1
+o image 85.05 15 205.05 75
+
+=== hdr-text-after-1417
+--- word/headerdefault.xml < hdr-img-60-after-1417
+@@ 5 1
+<w:spacing w:after="200"/>
+@@ 8 31
+<w:t xml:space="preserve">cab 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="200"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cab 2 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="200"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cab 3 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="200"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cab 4 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="200"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cab 5 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="200"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cab 6 Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-1417
+--- !office
+look
+page 595.32 841.92
+l 45.84 85.1 134.08 11.04 cab1Hxg
+l 68.52 = = = cab2Hxg
+l 91.1 = = = cab3Hxg
+l 113.78 = = = cab4Hxg
+l 136.46 = = = cab5Hxg
+l 159.14 = = = cab6Hxg
+l 181.58 = 170.03 = corpolinha1Hxg
+l 194.3 = = = corpolinha2Hxg
+l 206.9 = = = corpolinha3Hxg
+l 219.62 = = = corpolinha4Hxg
+l 232.22 = = = corpolinha5Hxg
+l 244.82 = = = corpolinha6Hxg
+
+=== hdr-text-after-600
+--- word/headerdefault.xml = hdr-text-after-1417
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-600
+--- !office
+look
+page 595.32 841.92
+l 25.44 85.1 134.08 11.04 cab1Hxg
+l 48.12 = = = cab2Hxg
+l 70.68 = = = cab3Hxg
+l 93.38 = = = cab4Hxg
+l 116.06 = = = cab5Hxg
+l 138.74 = = = cab6Hxg
+l 161.18 = 170.03 = corpolinha1Hxg
+l 173.9 = = = corpolinha2Hxg
+l 186.5 = = = corpolinha3Hxg
+l 199.22 = = = corpolinha4Hxg
+l 211.82 = = = corpolinha5Hxg
+l 224.42 = = = corpolinha6Hxg
+
+=== hdr-text-short-1417
+--- word/headerdefault.xml < hdr-img-60-1417
+@@ 5 31
+<w:t xml:space="preserve">Cabecalho curto Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-1417
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 187.19 11.04 CabecalhocurtoHxg
+l 81.12 = 170.03 = corpolinha1Hxg
+l 93.86 = = = corpolinha2Hxg
+l 106.46 = = = corpolinha3Hxg
+l 119.18 = = = corpolinha4Hxg
+l 131.78 = = = corpolinha5Hxg
+l 144.38 = = = corpolinha6Hxg
+
+=== hdr-text-short-600
+--- word/headerdefault.xml = hdr-text-short-1417
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-600
+--- !office
+look
+page 595.32 841.92
+l 25.32 85.1 187.19 11.04 CabecalhocurtoHxg
+l 40.32 = 170.03 = corpolinha1Hxg
+l 52.92 = = = corpolinha2Hxg
+l 65.64 = = = corpolinha3Hxg
+l 78.24 = = = corpolinha4Hxg
+l 90.98 = = = corpolinha5Hxg
+l 103.58 = = = corpolinha6Hxg
+
+=== hdr-text-tall-1417
+--- word/headerdefault.xml < hdr-text-after-1417
+@@ 4 3
+@@ 8 1
+<w:t xml:space="preserve">cabecalho 1 Hxg</w:t>
+@@ 12 3
+@@ 16 1
+<w:t xml:space="preserve">cabecalho 2 Hxg</w:t>
+@@ 20 3
+@@ 24 1
+<w:t xml:space="preserve">cabecalho 3 Hxg</w:t>
+@@ 28 3
+@@ 32 1
+<w:t xml:space="preserve">cabecalho 4 Hxg</w:t>
+@@ 36 3
+@@ 40 1
+<w:t xml:space="preserve">cabecalho 5 Hxg</w:t>
+@@ 44 3
+@@ 48 1
+<w:t xml:space="preserve">cabecalho 6 Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-1417
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 166.48 11.04 cabecalho1Hxg
+l 58.32 = = = cabecalho2Hxg
+l 71.04 = = = cabecalho3Hxg
+l 83.66 = = = cabecalho4Hxg
+l 96.38 = = = cabecalho5Hxg
+l 108.98 = = = cabecalho6Hxg
+l 121.58 = 170.03 = corpolinha1Hxg
+l 134.3 = = = corpolinha2Hxg
+l 146.9 = = = corpolinha3Hxg
+l 159.62 = = = corpolinha4Hxg
+l 172.22 = = = corpolinha5Hxg
+l 184.82 = = = corpolinha6Hxg
+
+=== hdr-text-tall-600
+--- word/headerdefault.xml = hdr-text-tall-1417
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hdr-img-60-1417
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hdr-img-60-600
+--- !office
+look
+page 595.32 841.92
+l 25.32 85.1 166.48 11.04 cabecalho1Hxg
+l 37.92 = = = cabecalho2Hxg
+l 50.64 = = = cabecalho3Hxg
+l 63.24 = = = cabecalho4Hxg
+l 75.96 = = = cabecalho5Hxg
+l 88.58 = = = cabecalho6Hxg
+l 101.18 = 170.03 = corpolinha1Hxg
+l 113.9 = = = corpolinha2Hxg
+l 126.5 = = = corpolinha3Hxg
+l 139.22 = = = corpolinha4Hxg
+l 151.82 = = = corpolinha5Hxg
+l 164.42 = = = corpolinha6Hxg
+
+=== hf-inherit
+--- word/headerdefault.xml < hdr-text-short-1417
+@@ 5 1
+<w:t xml:space="preserve">Cabecalho padrao Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- word/footerdefault.xml < ftr-tall
+@@ 5 36
+<w:t xml:space="preserve">Rodape padrao Hxg</w:t>
+--- word/_rels/footerdefault.xml.rels = ftr-tall
+--- word/footerfirst.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Rodape primeira Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerfirst.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 12 0
+<Override PartName="/word/footerfirst.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 7 0
+<Relationship Id="rId_footer_first" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footerfirst.xml"/>
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hdr-img-60-1417
+@@ 6 6
+<w:t xml:space="preserve">Secao um Hxg</w:t>
+@@ 15 3
+<w:pPr>
+@+ 34 2
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@+ 36 3
+</w:sectPr>
+</w:pPr>
+@@ 21 1
+<w:t xml:space="preserve">Secao dois sem referencias Hxg</w:t>
+@@ 25 3
+<w:pPr>
+<w:sectPr>
+@+ 36 3
+</w:sectPr>
+</w:pPr>
+@@ 31 1
+<w:t xml:space="preserve">Secao tres so rodape first Hxg</w:t>
+@@ 34 2
+<w:sectPr w:rsidR="00000001">
+<w:footerReference w:type="first" r:id="rId_footer_first"/>
+@@ 39 1
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 197.05 11.04 CabecalhopadraoHxg
+l 804.24 = 183.01 = RodapepadraoHxg
+l 81.12 = 156.61 = SecaoumHxg
+page 595.32 841.92
+l 45.72 = 197.05 = CabecalhopadraoHxg
+l 804.24 = 183.01 = RodapepadraoHxg
+l 81.12 = 242.76 = SecaodoissemreferenciasHxg
+@+ 6 3
+l 81.12 = 232.4 = SecaotressorodapefirstHxg

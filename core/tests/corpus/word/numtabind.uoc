@@ -1,0 +1,110 @@
+uo-corpus 1
+
+=== nti-c11-flag
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 0
+<w:nsid w:val="1A2B3C01"/>
+@@ 7 0
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="•"/>
+@+ 9 2
+<w:ind w:left="1004" w:hanging="360"/>
+@+ 12 3
+<w:abstractNum w:abstractNumId="2">
+<w:nsid w:val="1A2B3C02"/>
+@+ 4 3
+@@ 11 1
+<w:ind w:left="1004" w:hanging="360"/>
+@@ 17 0
+</w:num>
+<w:num w:numId="2">
+<w:abstractNumId w:val="2"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:doNotUseIndentAsNumberingTabStop/>
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 412 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 417 5
+<w:t xml:space="preserve">Os documentos acima devem ser legiveis Hxg</w:t>
+@@ 426 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:ind w:hanging="720"/>
+@@ 431 5
+<w:t xml:space="preserve">Os documentos acima devem ser legiveis Hxg</w:t>
+@@ 440 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="2"/>
+</w:numPr>
+@@ 445 5
+<w:t xml:space="preserve">Os documentos acima devem ser legiveis Hxg</w:t>
+@@ 454 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="2"/>
+</w:numPr>
+<w:ind w:hanging="720"/>
+@@ 459 5
+<w:t xml:space="preserve">Os documentos acima devem ser legiveis Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 117.26 360.67 = •OsdocumentosacimadevemserlegiveisHxg
+l 106.46 99.26 345.91 = •OsdocumentosacimadevemserlegiveisHxg
+l 119.18 117.26 360.67 = 1.OsdocumentosacimadevemserlegiveisHxg
+l 131.78 99.26 345.91 = 2.OsdocumentosacimadevemserlegiveisHxg
+l 144.38 85.1 141.25 = DepoisHxg
+
+=== nti-c11
+--- word/numbering.xml = nti-c11-flag
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = nti-c11-flag
+--- !office < nti-c11-flag
+@@ 5 3
+l 106.46 99.26 = = •OsdocumentosacimadevemserlegiveisHxg
+l 119.18 117.26 = = 1.OsdocumentosacimadevemserlegiveisHxg
+l 131.78 99.26 = = 2.OsdocumentosacimadevemserlegiveisHxg
+
+=== nti-c15-flag
+--- word/numbering.xml = nti-c11-flag
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:doNotUseIndentAsNumberingTabStop/>
+--- word/document.xml = nti-c11-flag
+--- !office = nti-c11
+
+=== nti-c15
+--- word/numbering.xml = nti-c11-flag
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = nti-c11-flag
+--- !office = nti-c11

@@ -1,0 +1,125 @@
+uo-corpus 1
+
+=== ib-alone
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOI6jlBNhrVPKp5VPOo5gHWDACqZJ//rZrZWwAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 439
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="2540000" cy="1270000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:docPr id="5" name="img5"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="img5"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2540000" cy="1270000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 139.66 12 AntesHxg
+l 195.98 = 129 = FimHxg
+o image 85.05 84.65 285.05 184.65
+
+=== ib-auto
+--- word/media/image1.png = ib-alone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ib-alone
+@@ 10 0
+<w:pPr>
+<w:spacing w:before="100" w:beforeAutospacing="1" w:after="100" w:afterAutospacing="1" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+@@ 15 1
+<wp:docPr id="3" name="img3"/>
+@@ 20 1
+<pic:cNvPr id="3" name="img3"/>
+@@ 43 0
+</w:r>
+<w:r>
+<w:br/>
+</w:r>
+<w:r>
+<w:br/>
+</w:r>
+@+ 10 5
+<wp:docPr id="4" name="img4"/>
+@+ 16 4
+<pic:cNvPr id="4" name="img4"/>
+@+ 21 23
+<w:r>
+<w:br/>
+</w:r>
+<w:r>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">texto depois Hxg</w:t>
+--- !office < ib-alone
+@@ 4 2
+l 337.61 = 173.74 = textodepoisHxg
+l 365.33 = 129 = FimHxg
+o image 85.05 98.65 285.05 198.65
+o image = 212.45 = 312.45
+
+=== ib-plain
+--- word/media/image1.png = ib-alone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ib-auto
+@@ 10 3
+@@ 18 1
+<wp:docPr id="1" name="img1"/>
+@@ 23 1
+<pic:cNvPr id="1" name="img1"/>
+@@ 58 1
+<wp:docPr id="2" name="img2"/>
+@@ 63 1
+<pic:cNvPr id="2" name="img2"/>
+--- !office < ib-alone
+@@ 4 1
+l 323.57 = 173.74 = textodepoisHxg
+l 337.37 = 129 = FimHxg
+@@ 6 0
+o image = 198.45 = 298.45

@@ -1,0 +1,1412 @@
+uo-corpus 1
+
+=== rp-auto-bd8
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2000" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+</w:tcBorders>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">r0 a Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 19 13
+<w:t xml:space="preserve">r0 b Hxg</w:t>
+@+ 33 16
+<w:t xml:space="preserve">r0 c Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 18 14
+<w:t xml:space="preserve">r1 a Hxg</w:t>
+@+ 50 16
+<w:t xml:space="preserve">r1 b Hxg</w:t>
+@+ 86 16
+<w:t xml:space="preserve">r1 c Hxg</w:t>
+@+ 67 18
+<w:t xml:space="preserve">r2 a Hxg</w:t>
+@+ 103 16
+<w:t xml:space="preserve">r2 b Hxg</w:t>
+@+ 139 16
+<w:t xml:space="preserve">r2 c Hxg</w:t>
+@+ 120 18
+<w:t xml:space="preserve">r3 a Hxg</w:t>
+@+ 156 16
+<w:t xml:space="preserve">r3 b Hxg</w:t>
+@+ 192 16
+<w:t xml:space="preserve">r3 c Hxg</w:t>
+@+ 173 18
+<w:t xml:space="preserve">r4 a Hxg</w:t>
+@+ 209 16
+<w:t xml:space="preserve">r4 b Hxg</w:t>
+@+ 245 16
+<w:t xml:space="preserve">r4 c Hxg</w:t>
+@+ 226 18
+<w:t xml:space="preserve">r5 a Hxg</w:t>
+@+ 262 16
+<w:t xml:space="preserve">r5 b Hxg</w:t>
+@+ 298 16
+<w:t xml:space="preserve">r5 c Hxg</w:t>
+@+ 279 18
+<w:t xml:space="preserve">r6 a Hxg</w:t>
+@+ 315 16
+<w:t xml:space="preserve">r6 b Hxg</w:t>
+@+ 351 16
+<w:t xml:space="preserve">r6 c Hxg</w:t>
+@+ 332 18
+<w:t xml:space="preserve">r7 a Hxg</w:t>
+@+ 368 16
+<w:t xml:space="preserve">r7 b Hxg</w:t>
+@+ 404 16
+<w:t xml:space="preserve">r7 c Hxg</w:t>
+@+ 385 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 92.06 90.5 319.78 8.04 r0aHxgr0bHxgr0cHxg
+l 102.26 = = = r1aHxgr1bHxgr1cHxg
+l 112.46 = = = r2aHxgr2bHxgr2cHxg
+l 122.66 = = = r3aHxgr3bHxgr3cHxg
+l 132.86 = = = r4aHxgr4bHxgr4cHxg
+l 143.06 = = = r5aHxgr5bHxgr5cHxg
+l 153.26 = = = r6aHxgr6bHxgr6cHxg
+l 163.46 = = = r7aHxgr7bHxgr7cHxg
+l 176.42 85.1 141.25 11.04 DepoisHxg
+o path 85.1 83.54 185.09 84.5
+o path 185.09 = 186.05 =
+o path 186.05 = 285.17 =
+o path 285.17 = 286.13 =
+o path 286.13 = 385.15 =
+o path 85.1 93.74 185.09 94.7
+@+ 14 4
+o path 85.1 103.94 185.09 104.9
+@+ 19 4
+o path 85.1 114.14 185.09 115.1
+@+ 24 4
+o path 85.1 124.34 185.09 125.3
+@+ 29 4
+o path 85.1 134.54 185.09 135.5
+@+ 34 4
+o path 85.1 144.74 185.09 145.7
+@+ 39 4
+o path 85.1 154.94 185.09 155.9
+@+ 44 4
+o path 84.38 165.14 185.08 166.1
+o path 184.34 = 185.32 =
+o path 185.33 = 285.17 =
+o path 284.45 = 285.41 =
+o path 285.41 = 385.15 =
+
+=== rp-min-bd12
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rp-auto-bd8
+@@ 19 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 23 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 40 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 57 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 72 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 76 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 93 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 110 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 125 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 129 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 146 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 163 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 178 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 182 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 199 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 216 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 231 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 235 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 252 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 269 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 284 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 288 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 305 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 322 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 337 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 341 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 358 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 375 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 390 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 394 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 411 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 428 2
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 92.54 90.5 319.78 8.04 r0aHxgr0bHxgr0cHxg
+l 109.82 = = = r1aHxgr1bHxgr1cHxg
+l 126.98 = = = r2aHxgr2bHxgr2cHxg
+l 144.26 = = = r3aHxgr3bHxgr3cHxg
+l 161.54 = = = r4aHxgr4bHxgr4cHxg
+l 178.82 = = = r5aHxgr5bHxgr5cHxg
+l 195.98 = = = r6aHxgr6bHxgr6cHxg
+l 213.26 = = = r7aHxgr7bHxgr7cHxg
+l 233.3 85.1 141.25 11.04 DepoisHxg
+o path 85.1 83.54 185.09 84.98
+o path 185.09 = 186.53 =
+o path 186.53 = 285.17 =
+o path 285.17 = 286.61 =
+o path 286.61 = 385.15 =
+o path 85.1 100.82 185.09 102.26
+@+ 14 4
+o path 85.1 117.98 185.09 119.42
+@+ 19 4
+o path 85.1 135.26 185.09 136.7
+@+ 24 4
+o path 85.1 152.54 185.09 153.98
+@+ 29 4
+o path 85.1 169.82 185.09 171.26
+@+ 34 4
+o path 85.1 186.98 185.09 188.42
+@+ 39 4
+o path 85.1 204.26 185.09 205.7
+@+ 44 4
+o path 84.38 221.54 185.08 222.98
+o path 184.34 = 185.8 =
+o path 185.81 = 285.17 =
+o path 284.45 = 285.89 =
+o path 285.89 = 385.15 =
+
+=== rp-min-bd4
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rp-min-bd12
+@@ 26 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 43 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 60 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 82 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 99 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 116 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 138 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 155 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 172 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 194 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 211 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 228 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 250 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 267 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 284 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 306 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 323 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 340 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 362 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 379 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 396 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 418 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 435 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 452 2
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 91.58 90.5 319.78 8.04 r0aHxgr0bHxgr0cHxg
+l 107.78 = = = r1aHxgr1bHxgr1cHxg
+l 123.98 = = = r2aHxgr2bHxgr2cHxg
+l 140.3 = = = r3aHxgr3bHxgr3cHxg
+l 156.5 = = = r4aHxgr4bHxgr4cHxg
+l 172.82 = = = r5aHxgr5bHxgr5cHxg
+l 189.02 = = = r6aHxgr6bHxgr6cHxg
+l 205.34 = = = r7aHxgr7bHxgr7cHxg
+l 224.3 85.1 141.25 11.04 DepoisHxg
+o path 85.1 83.54 185.09 84.02
+o path 185.09 = 185.57 =
+o path 185.57 = 285.17 =
+o path 285.17 = 285.65 =
+o path 285.65 = 385.15 =
+o path 85.1 99.74 185.09 100.22
+@+ 14 4
+o path 85.1 116.06 185.09 116.54
+@+ 19 4
+o path 85.1 132.26 185.09 132.74
+@+ 24 4
+o path 85.1 148.46 185.09 148.94
+@+ 29 4
+o path 85.1 164.78 185.09 165.26
+@+ 34 4
+o path 85.1 180.98 185.09 181.46
+@+ 39 4
+o path 85.1 197.3 185.09 197.78
+@+ 44 4
+o path 84.38 213.5 185.08 213.98
+o path 184.34 = 184.82 =
+o path 184.82 = 285.16 =
+o path 284.45 = 284.93 =
+o path 284.93 = 385.15 =
+
+=== rp-min-bd8-center
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rp-auto-bd8
+@@ 19 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 26 0
+<w:vAlign w:val="center"/>
+@@ 43 0
+<w:vAlign w:val="center"/>
+@@ 60 0
+<w:vAlign w:val="center"/>
+@@ 72 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 79 0
+<w:vAlign w:val="center"/>
+@@ 96 0
+<w:vAlign w:val="center"/>
+@@ 113 0
+<w:vAlign w:val="center"/>
+@@ 125 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 132 0
+<w:vAlign w:val="center"/>
+@@ 149 0
+<w:vAlign w:val="center"/>
+@@ 166 0
+<w:vAlign w:val="center"/>
+@@ 178 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 185 0
+<w:vAlign w:val="center"/>
+@@ 202 0
+<w:vAlign w:val="center"/>
+@@ 219 0
+<w:vAlign w:val="center"/>
+@@ 231 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 238 0
+<w:vAlign w:val="center"/>
+@@ 255 0
+<w:vAlign w:val="center"/>
+@@ 272 0
+<w:vAlign w:val="center"/>
+@@ 284 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 291 0
+<w:vAlign w:val="center"/>
+@@ 308 0
+<w:vAlign w:val="center"/>
+@@ 325 0
+<w:vAlign w:val="center"/>
+@@ 337 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 344 0
+<w:vAlign w:val="center"/>
+@@ 361 0
+<w:vAlign w:val="center"/>
+@@ 378 0
+<w:vAlign w:val="center"/>
+@@ 390 0
+<w:trPr>
+<w:trHeight w:val="315"/>
+</w:trPr>
+@@ 397 0
+<w:vAlign w:val="center"/>
+@@ 414 0
+<w:vAlign w:val="center"/>
+@@ 431 0
+<w:vAlign w:val="center"/>
+--- !office < rp-auto-bd8
+@@ 4 9
+l 95.3 90.5 319.78 8.04 r0aHxgr0bHxgr0cHxg
+l 112.1 = = = r1aHxgr1bHxgr1cHxg
+l 128.78 = = = r2aHxgr2bHxgr2cHxg
+l 145.58 = = = r3aHxgr3bHxgr3cHxg
+l 162.26 = = = r4aHxgr4bHxgr4cHxg
+l 179.06 = = = r5aHxgr5bHxgr5cHxg
+l 195.86 = = = r6aHxgr6bHxgr6cHxg
+l 212.54 = = = r7aHxgr7bHxgr7cHxg
+l 228.86 85.1 141.25 11.04 DepoisHxg
+@@ 18 1
+o path 85.1 100.22 185.09 101.18
+@@ 23 1
+o path 85.1 117.02 185.09 117.98
+@@ 28 1
+o path 85.1 133.82 185.09 134.78
+@@ 33 1
+o path 85.1 150.5 185.09 151.46
+@@ 38 1
+o path 85.1 167.3 185.09 168.26
+@@ 43 1
+o path 85.1 183.98 185.09 184.94
+@@ 48 1
+o path 85.1 200.78 185.09 201.74
+@@ 53 1
+o path 84.38 217.58 185.08 218.54
+
+=== rp-min-bd8-hidemark
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rp-min-bd8-center
+@@ 30 0
+<w:hideMark/>
+@@ 48 0
+<w:hideMark/>
+@@ 66 0
+<w:hideMark/>
+@@ 89 0
+<w:hideMark/>
+@@ 107 0
+<w:hideMark/>
+@@ 125 0
+<w:hideMark/>
+@@ 148 0
+<w:hideMark/>
+@@ 166 0
+<w:hideMark/>
+@@ 184 0
+<w:hideMark/>
+@@ 207 0
+<w:hideMark/>
+@@ 225 0
+<w:hideMark/>
+@@ 243 0
+<w:hideMark/>
+@@ 266 0
+<w:hideMark/>
+@@ 284 0
+<w:hideMark/>
+@@ 302 0
+<w:hideMark/>
+@@ 325 0
+<w:hideMark/>
+@@ 343 0
+<w:hideMark/>
+@@ 361 0
+<w:hideMark/>
+@@ 384 0
+<w:hideMark/>
+@@ 402 0
+<w:hideMark/>
+@@ 420 0
+<w:hideMark/>
+@@ 443 0
+<w:hideMark/>
+@@ 461 0
+<w:hideMark/>
+@@ 479 0
+<w:hideMark/>
+--- !office = rp-min-bd8-center
+
+=== rp-min-bd8
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rp-min-bd8-hidemark
+@@ 29 2
+@@ 48 2
+@@ 67 2
+@@ 91 2
+@@ 110 2
+@@ 129 2
+@@ 153 2
+@@ 172 2
+@@ 191 2
+@@ 215 2
+@@ 234 2
+@@ 253 2
+@@ 277 2
+@@ 296 2
+@@ 315 2
+@@ 339 2
+@@ 358 2
+@@ 377 2
+@@ 401 2
+@@ 420 2
+@@ 439 2
+@@ 463 2
+@@ 482 2
+@@ 501 2
+--- !office < rp-min-bd8-center
+@@ 4 8
+l 92.06 90.5 319.78 8.04 r0aHxgr0bHxgr0cHxg
+l 108.74 = = = r1aHxgr1bHxgr1cHxg
+l 125.54 = = = r2aHxgr2bHxgr2cHxg
+l 142.34 = = = r3aHxgr3bHxgr3cHxg
+l 159.02 = = = r4aHxgr4bHxgr4cHxg
+l 175.82 = = = r5aHxgr5bHxgr5cHxg
+l 192.5 = = = r6aHxgr6bHxgr6cHxg
+l 209.3 = = = r7aHxgr7bHxgr7cHxg
+
+=== rp-min-nobd
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rp-min-bd8
+@@ 25 4
+@@ 42 4
+@@ 59 4
+@@ 81 4
+@@ 98 4
+@@ 115 4
+@@ 137 4
+@@ 154 4
+@@ 171 4
+@@ 193 4
+@@ 210 4
+@@ 227 4
+@@ 249 4
+@@ 266 4
+@@ 283 4
+@@ 305 4
+@@ 322 4
+@@ 339 4
+@@ 361 4
+@@ 378 4
+@@ 395 4
+@@ 417 4
+@@ 434 4
+@@ 451 4
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 90.98 90.5 319.78 8.04 r0aHxgr0bHxgr0cHxg
+l 106.82 = = = r1aHxgr1bHxgr1cHxg
+l 122.54 = = = r2aHxgr2bHxgr2cHxg
+l 138.26 = = = r3aHxgr3bHxgr3cHxg
+l 153.98 = = = r4aHxgr4bHxgr4cHxg
+l 169.82 = = = r5aHxgr5bHxgr5cHxg
+l 185.54 = = = r6aHxgr6bHxgr6cHxg
+l 201.26 = = = r7aHxgr7bHxgr7cHxg
+l 219.86 85.1 141.25 11.04 DepoisHxg
+
+=== rp-min-topnil
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rp-min-bd8
+@@ 26 1
+<w:top w:val="nil"/>
+@@ 43 1
+<w:top w:val="nil"/>
+@@ 60 1
+<w:top w:val="nil"/>
+@@ 82 1
+<w:top w:val="nil"/>
+@@ 99 1
+<w:top w:val="nil"/>
+@@ 116 1
+<w:top w:val="nil"/>
+@@ 138 1
+<w:top w:val="nil"/>
+@@ 155 1
+<w:top w:val="nil"/>
+@@ 172 1
+<w:top w:val="nil"/>
+@@ 194 1
+<w:top w:val="nil"/>
+@@ 211 1
+<w:top w:val="nil"/>
+@@ 228 1
+<w:top w:val="nil"/>
+@@ 250 1
+<w:top w:val="nil"/>
+@@ 267 1
+<w:top w:val="nil"/>
+@@ 284 1
+<w:top w:val="nil"/>
+@@ 306 1
+<w:top w:val="nil"/>
+@@ 323 1
+<w:top w:val="nil"/>
+@@ 340 1
+<w:top w:val="nil"/>
+@@ 362 1
+<w:top w:val="nil"/>
+@@ 379 1
+<w:top w:val="nil"/>
+@@ 396 1
+<w:top w:val="nil"/>
+@@ 418 1
+<w:top w:val="nil"/>
+@@ 435 1
+<w:top w:val="nil"/>
+@@ 452 1
+<w:top w:val="nil"/>
+--- !office < rp-min-bd8
+@@ 4 15
+l 90.98 90.5 319.78 8.04 r0aHxgr0bHxgr0cHxg
+l 107.78 = = = r1aHxgr1bHxgr1cHxg
+l 124.58 = = = r2aHxgr2bHxgr2cHxg
+l 141.26 = = = r3aHxgr3bHxgr3cHxg
+l 158.06 = = = r4aHxgr4bHxgr4cHxg
+l 174.74 = = = r5aHxgr5bHxgr5cHxg
+l 191.54 = = = r6aHxgr6bHxgr6cHxg
+l 208.34 = = = r7aHxgr7bHxgr7cHxg
+l 227.78 85.1 141.25 11.04 DepoisHxg
+o path 85.1 99.26 185.09 100.22
+@@ 23 1
+o path 85.1 116.06 185.09 117.02
+@@ 28 1
+o path 85.1 132.74 185.09 133.7
+@@ 33 1
+o path 85.1 149.54 185.09 150.5
+@@ 38 1
+o path 85.1 166.22 185.09 167.18
+@@ 43 1
+o path 85.1 183.02 185.09 183.98
+@@ 48 1
+o path 85.1 199.82 185.09 200.78
+@@ 53 1
+o path 84.38 216.5 185.08 217.46
+
+=== rp-sched-nomerge
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rp-min-bd8-hidemark
+@@ 11 1
+<w:tblW w:w="8720" w:type="dxa"/>
+<w:tblInd w:w="872" w:type="dxa"/>
+<w:tblCellMar>
+<w:left w:w="70" w:type="dxa"/>
+<w:right w:w="70" w:type="dxa"/>
+</w:tblCellMar>
+@@ 14 3
+<w:gridCol w:w="1020"/>
+<w:gridCol w:w="1540"/>
+<w:gridCol w:w="1540"/>
+<w:gridCol w:w="1540"/>
+<w:gridCol w:w="1540"/>
+<w:gridCol w:w="1540"/>
+@@ 24 1
+<w:tcW w:w="1020" w:type="dxa"/>
+@@ 27 0
+<w:left w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 28 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 33 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 35 0
+<w:b/>
+@@ 37 1
+<w:t xml:space="preserve"> </w:t>
+@@ 43 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 46 0
+<w:left w:val="nil"/>
+@@ 47 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 52 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 54 0
+<w:b/>
+@@ 56 1
+<w:t xml:space="preserve">Coluna 1</w:t>
+@@ 62 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 65 0
+<w:left w:val="nil"/>
+@@ 66 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 71 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 73 0
+<w:b/>
+@@ 75 1
+<w:t xml:space="preserve">Coluna 2</w:t>
+@@ 79 5
+@@ 86 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 89 0
+<w:left w:val="nil"/>
+@@ 90 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 95 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 97 0
+<w:b/>
+@@ 99 1
+<w:t xml:space="preserve">Coluna 3</w:t>
+@@ 105 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 108 0
+<w:left w:val="nil"/>
+@@ 109 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 114 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 116 0
+<w:b/>
+@@ 118 1
+<w:t xml:space="preserve">Coluna 4</w:t>
+@@ 124 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 127 0
+<w:left w:val="nil"/>
+@@ 128 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 133 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 135 0
+<w:b/>
+@@ 137 1
+<w:t xml:space="preserve">Coluna 5</w:t>
+@@ 148 1
+<w:tcW w:w="1020" w:type="dxa"/>
+@@ 150 2
+<w:top w:val="nil"/>
+<w:left w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 157 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 159 0
+<w:b/>
+@@ 161 1
+<w:t xml:space="preserve">Bloco</w:t>
+@@ 167 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 169 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 171 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 176 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 178 0
+<w:b/>
+@@ 180 1
+<w:t xml:space="preserve">item 1</w:t>
+@@ 186 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 188 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 190 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 195 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 197 0
+<w:b/>
+@@ 199 1
+<w:t xml:space="preserve">item 2</w:t>
+@@ 203 5
+@@ 210 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 212 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 214 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 219 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 221 0
+<w:b/>
+@@ 223 1
+<w:t xml:space="preserve">item 3</w:t>
+@@ 229 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 231 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 233 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 238 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 240 0
+<w:b/>
+@@ 242 1
+<w:t xml:space="preserve">item 4</w:t>
+@@ 248 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 250 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 252 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 257 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 259 0
+<w:b/>
+@@ 261 1
+<w:t xml:space="preserve">item 5</w:t>
+@@ 272 1
+<w:tcW w:w="1020" w:type="dxa"/>
+@@ 274 1
+<w:top w:val="nil"/>
+<w:left w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 276 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 281 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 283 0
+<w:b/>
+@@ 285 1
+<w:t xml:space="preserve">outro 1</w:t>
+@@ 291 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 293 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 295 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 300 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 302 0
+<w:b/>
+@@ 304 1
+<w:t xml:space="preserve">outro 2</w:t>
+@@ 310 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 312 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 314 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 319 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 321 0
+<w:b/>
+@@ 323 1
+<w:t xml:space="preserve">outro 3</w:t>
+@@ 327 0
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">outro 4</w:t>
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">outro 5</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@@ 334 1
+<w:tcW w:w="1020" w:type="dxa"/>
+@@ 336 1
+<w:top w:val="nil"/>
+<w:left w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 338 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 343 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 345 0
+<w:b/>
+@@ 347 1
+<w:t xml:space="preserve">mais 1</w:t>
+@@ 353 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 355 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 357 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 362 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 364 0
+<w:b/>
+@@ 366 1
+<w:t xml:space="preserve">mais 2</w:t>
+@@ 372 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 374 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 376 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 381 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 383 0
+<w:b/>
+@@ 385 1
+<w:t xml:space="preserve">mais 3</w:t>
+@@ 389 0
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">mais 4</w:t>
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">mais 5</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@@ 396 1
+<w:tcW w:w="1020" w:type="dxa"/>
+@@ 398 1
+<w:top w:val="nil"/>
+<w:left w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">Outro</w:t>
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 400 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 405 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 407 0
+<w:b/>
+@@ 409 1
+<w:t xml:space="preserve">fim 1</w:t>
+@@ 415 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 417 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 419 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 424 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 426 0
+<w:b/>
+@@ 428 1
+<w:t xml:space="preserve">fim 2</w:t>
+@@ 434 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 436 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 438 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 443 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 445 0
+<w:b/>
+@@ 447 1
+<w:t xml:space="preserve">fim 3</w:t>
+@@ 451 0
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">fim 4</w:t>
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">fim 5</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@@ 458 1
+<w:tcW w:w="1020" w:type="dxa"/>
+@@ 460 1
+<w:top w:val="nil"/>
+<w:left w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 462 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 467 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 469 0
+<w:b/>
+@@ 471 1
+<w:t xml:space="preserve">ultimo 1</w:t>
+@@ 477 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 479 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 481 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 486 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 488 0
+<w:b/>
+@@ 490 1
+<w:t xml:space="preserve">ultimo 2</w:t>
+@@ 496 1
+<w:tcW w:w="1540" w:type="dxa"/>
+@@ 498 1
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+@@ 500 0
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 505 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 507 0
+<w:b/>
+@@ 509 1
+<w:t xml:space="preserve">ultimo 3</w:t>
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">ultimo 4</w:t>
+@+ 491 5
+<w:tcW w:w="1540" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@+ 500 5
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:b/>
+@+ 507 2
+<w:t xml:space="preserve">ultimo 5</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 95.3 201.65 543.36 8.04 Coluna1Coluna2Coluna3Coluna4Coluna5 b
+l 112.1 143.54 538.19 = Blocoitem1item2item3item4item5 b
+l 128.78 205.01 540.12 = outro1outro2outro3outro4outro5 b
+l 145.58 206.09 538.91 = mais1mais2mais3mais4mais5 b
+l 162.26 143.78 535.91 = Outrofim1fim2fim3fim4fim5 b
+l 179.06 203.21 541.92 = ultimo1ultimo2ultimo3ultimo4ultimo5 b
+l 195.38 85.1 141.25 11.04 DepoisHxg
+o path 128.78 83.54 129.74 84.5
+o path = = = =
+o path 129.74 = 179.78 =
+o path 179.78 = 180.74 =
+o path 180.74 = 256.72 =
+o path 256.73 = 257.69 =
+o path 257.69 = 333.79 =
+o path 333.79 = 334.75 =
+o path 334.75 = 410.83 =
+o path 410.83 = 411.79 =
+o path 411.79 = 487.77 =
+o path 487.78 = 488.74 =
+o path 488.74 = 564.84 =
+o path 564.84 = 565.8 =
+o path = = = =
+o path 128.78 84.5 129.74 100.22
+o path 179.78 = 180.74 =
+o path 256.73 = 257.69 =
+o path 333.79 = 334.75 =
+o path 410.83 = 411.79 =
+o path 487.78 = 488.74 =
+o path 564.84 = 565.8 =
+o path 128.78 100.22 129.74 101.18
+@+ 13 12
+o path 128.78 101.18 129.74 117.02
+@+ 27 6
+o path 128.78 117.02 129.74 117.98
+@+ 35 11
+o path 128.78 117.98 129.74 133.82
+@+ 47 6
+o path 128.78 133.82 129.74 134.78
+@+ 54 11
+o path 128.78 134.78 129.74 150.5
+@+ 66 6
+o path 128.78 150.5 129.74 151.46
+@+ 73 11
+o path 128.78 151.46 129.74 167.3
+@+ 85 6
+o path 128.78 167.3 129.74 168.26
+@+ 92 11
+o path 128.78 168.26 129.74 184.1
+o path 179.78 = 180.74 =
+o path = 184.1 = 185.06
+o path = = = =
+o path 180.74 = 256.72 =
+o path 256.73 168.26 257.69 184.1
+o path = 184.1 = 185.06
+o path 257.69 = 333.79 =
+o path 333.79 168.26 334.75 184.1
+o path = 184.1 = 185.06
+o path 334.75 = 410.83 =
+o path 410.83 168.26 411.79 184.1
+o path = 184.1 = 185.06
+o path 411.79 = 487.77 =
+o path 487.78 168.26 488.74 184.1
+o path = 184.1 = 185.06
+o path 488.74 = 564.84 =
+o path 564.84 168.26 565.8 184.1
+@+ 124 2

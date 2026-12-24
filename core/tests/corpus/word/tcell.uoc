@@ -1,0 +1,477 @@
+uo-corpus 1
+
+=== tc-full
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-9
+@@ 14 1
+<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>
+@@ 61 1
+<w:style w:type="table" w:customStyle="1" w:styleId="TabelaTeste">
+<w:name w:val="Tabela Teste"/>
+<w:basedOn w:val="TableNormal"/>
+<w:tblPr>
+<w:tblStyleRowBandSize w:val="1"/>
+<w:tblStyleColBandSize w:val="1"/>
+<w:tblCellMar>
+<w:top w:w="110" w:type="dxa"/>
+<w:left w:w="110" w:type="dxa"/>
+<w:bottom w:w="110" w:type="dxa"/>
+<w:right w:w="110" w:type="dxa"/>
+@+ 40 3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 12
+@@ 18 420
+<w:tbl>
+<w:tblPr>
+<w:tblStyle w:val="TabelaTeste"/>
+<w:tblW w:w="8800" w:type="dxa"/>
+<w:tblInd w:w="0" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="nil"/>
+<w:insideH w:val="nil"/>
+<w:insideV w:val="nil"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+<w:tblLook w:val="0600" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="1" w:noVBand="1"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8800"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="520"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8800" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+<w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+<w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+</w:tcBorders>
+<w:tcMar>
+<w:top w:w="110" w:type="dxa"/>
+<w:left w:w="110" w:type="dxa"/>
+<w:bottom w:w="110" w:type="dxa"/>
+<w:right w:w="110" w:type="dxa"/>
+</w:tcMar>
+</w:tcPr>
+@@ 440 5
+<w:spacing w:line="240" w:lineRule="auto"/>
+<w:ind w:right="-30"/>
+<w:jc w:val="center"/>
+@@ 446 2
+<w:b/>
+<w:sz w:val="24"/>
+@@ 449 8
+@@ 460 2
+<w:b/>
+<w:sz w:val="24"/>
+@@ 463 1
+<w:t xml:space="preserve">TITULO DE TESTE EM CAIXA Hxg</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 102.98 209.57 402.04 12 TITULODETESTEEMCAIXAHxg b
+l 134.18 85.1 141.25 11.04 DepoisHxg
+o path 85.1 85.46 85.82 91.7
+o path = = = 86.18
+o path 85.82 = 525.21 =
+o path 525.22 = 525.94 91.7
+o path = = = 86.18
+o path 85.1 91.7 85.82 123.14
+o path = 123.14 = 123.86
+o path = = = =
+o path 85.82 = 525.21 =
+o path 525.22 91.7 525.94 123.14
+@+ 11 2
+
+=== tc-noborders
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tc-full
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tc-full
+@@ 32 6
+--- !office
+look
+page 595.32 841.92
+l 102.14 209.21 401.68 12 TITULODETESTEEMCAIXAHxg b
+l 132.74 85.1 141.25 11.04 DepoisHxg
+
+=== tc-noindr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tc-full
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tc-full
+@@ 48 1
+--- !office < tc-full
+@@ 3 1
+l 102.98 208.85 401.32 12 TITULODETESTEEMCAIXAHxg b
+
+=== tc-noline
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tc-full
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tc-full
+@@ 47 1
+--- !office = tc-full
+
+=== tc-nostyle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tc-full
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tc-full
+@@ 8 1
+--- !office = tc-full
+
+=== tc-notcmar
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tc-full
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tc-full
+@@ 38 6
+--- !office = tc-full
+
+=== tc-notrh
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tc-full
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tc-full
+@@ 26 3
+--- !office < tc-full
+@@ 4 1
+l 122.06 85.1 141.25 11.04 DepoisHxg
+@@ 10 2
+o path 85.1 91.7 85.82 111.02
+o path = 111.02 = 111.74
+@@ 14 2
+o path 525.22 91.7 525.94 111.02
+o path = 111.02 = 111.74
+
+=== tcm-0-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tc-nostyle
+@@ 5 0
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+@@ 8 2
+<w:tblW w:w="6000" w:type="dxa"/>
+@@ 11 6
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 18 2
+@@ 22 1
+<w:gridCol w:w="6000"/>
+@@ 26 1
+<w:trHeight w:val="0"/>
+@@ 30 7
+<w:tcW w:w="6000" w:type="dxa"/>
+@@ 38 4
+<w:top w:w="100" w:type="dxa"/>
+<w:bottom w:w="100" w:type="dxa"/>
+@@ 45 9
+@@ 55 5
+<w:t xml:space="preserve">Celula Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 99.38 90.74 143.8 = CelulaHxg
+l 117.5 85.1 141.25 = DepoisHxg
+o path 85.1 83.54 85.58 89.06
+o path = = = 84.02
+o path 85.58 = 385.15 =
+o path 385.15 = 385.63 89.06
+o path = = = 84.02
+o path 85.1 89.06 85.58 106.7
+o path = 106.7 = 107.18
+o path = = = =
+o path 85.58 = 385.15 =
+o path 385.15 89.06 385.63 106.7
+@+ 12 2
+
+=== tcm-200-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-0-100
+@@ 26 1
+<w:trHeight w:val="200"/>
+--- !office = tcm-0-100
+
+=== tcm-400-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-200-100
+@@ 26 1
+<w:trHeight w:val="400"/>
+--- !office < tcm-0-100
+@@ 5 1
+l 124.82 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 89.06 85.58 114.02
+o path = 114.02 = 114.5
+@@ 15 2
+o path 385.15 89.06 385.63 114.02
+o path = 114.02 = 114.5
+
+=== tcm-520-0-200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-400-100
+@@ 26 1
+<w:trHeight w:val="520"/>
+@@ 32 2
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="200" w:type="dxa"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 90.74 143.8 = CelulaHxg
+l 130.82 85.1 141.25 = DepoisHxg
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 385.15 =
+o path 385.15 = 385.63 =
+o path = = = =
+o path 85.1 84.02 85.58 120.02
+o path = 120.02 = 120.5
+@+ 7 2
+o path 385.15 84.02 385.63 120.02
+@+ 12 2
+
+=== tcm-520-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-520-0-200
+@@ 33 1
+<w:bottom w:w="0" w:type="dxa"/>
+--- !office < tcm-520-0-200
+@@ 5 1
+l 120.86 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 84.02 85.58 110.06
+o path = 110.06 = 110.54
+@@ 15 2
+o path 385.15 84.02 385.63 110.06
+o path = 110.06 = 110.54
+
+=== tcm-520-100-exact
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-400-100
+@@ 26 1
+<w:trHeight w:val="520" w:hRule="exact"/>
+--- !office < tcm-400-100
+@@ 5 1
+l 125.3 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 89.06 85.58 114.5
+o path = 114.5 = 114.98
+@@ 15 2
+o path 385.15 89.06 385.63 114.5
+o path = 114.5 = 114.98
+
+=== tcm-520-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-520-100-exact
+@@ 26 1
+<w:trHeight w:val="520"/>
+--- !office < tcm-520-100-exact
+@@ 5 1
+l 130.82 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 89.06 85.58 120.02
+o path = 120.02 = 120.5
+@@ 15 2
+o path 385.15 89.06 385.63 120.02
+o path = 120.02 = 120.5
+
+=== tcm-520-200-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-520-0
+@@ 32 1
+<w:top w:w="200" w:type="dxa"/>
+--- !office < tcm-520-100
+@@ 4 1
+l 104.3 90.74 143.8 = CelulaHxg
+@@ 6 1
+o path 85.1 83.54 85.58 94.1
+@@ 9 1
+o path 385.15 = 385.63 94.1
+@@ 11 1
+o path 85.1 94.1 85.58 120.02
+@@ 15 1
+o path 385.15 94.1 385.63 120.02
+
+=== tcm-520-200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-520-0-200
+@@ 32 1
+<w:top w:w="200" w:type="dxa"/>
+--- !office < tcm-520-200-0
+@@ 5 1
+l 140.78 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 94.1 85.58 129.98
+o path = 129.98 = 130.46
+@@ 15 2
+o path 385.15 94.1 385.63 129.98
+o path = 129.98 = 130.46
+
+=== tcx-520-0-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-520-0
+@@ 26 1
+<w:trHeight w:val="520" w:hRule="exact"/>
+--- !office < tcm-520-0
+@@ 5 1
+l 120.38 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 84.02 85.58 109.58
+o path = 109.58 = 110.06
+@@ 15 2
+o path 385.15 84.02 385.63 109.58
+o path = 109.58 = 110.06
+
+=== tcx-520-0-200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcx-520-0-0
+@@ 33 1
+<w:bottom w:w="200" w:type="dxa"/>
+--- !office < tcx-520-0-0
+@@ 5 1
+l 130.34 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 84.02 85.58 119.54
+o path = 119.54 = 120.02
+@@ 15 2
+o path 385.15 84.02 385.63 119.54
+o path = 119.54 = 120.02
+
+=== tcx-520-200-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcx-520-0-0
+@@ 32 1
+<w:top w:w="200" w:type="dxa"/>
+--- !office < tcm-520-200
+@@ 5 1
+l 120.38 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 94.1 85.58 109.58
+o path = 109.58 = 110.06
+@@ 15 2
+o path 385.15 94.1 385.63 109.58
+o path = 109.58 = 110.06
+
+=== tcx-520-200-200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcx-520-0-200
+@@ 32 1
+<w:top w:w="200" w:type="dxa"/>
+--- !office < tcx-520-200-0
+@@ 5 1
+l 130.34 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 94.1 85.58 119.54
+o path = 119.54 = 120.02
+@@ 15 2
+o path 385.15 94.1 385.63 119.54
+o path = 119.54 = 120.02
+
+=== tcx-800-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tcm-520-100
+@@ 26 1
+<w:trHeight w:val="800" w:hRule="exact"/>
+--- !office < tcm-520-100
+@@ 5 1
+l 139.34 85.1 141.25 = DepoisHxg
+@@ 11 2
+o path 85.1 89.06 85.58 128.54
+o path = 128.54 = 129.02
+@@ 15 2
+o path 385.15 89.06 385.63 128.54
+o path = 128.54 = 129.02

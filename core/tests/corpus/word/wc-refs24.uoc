@@ -1,0 +1,224 @@
+uo-corpus 1
+
+=== b24-en-US
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+<w:multiLevelType w:val="multilevel"/>
+@@ 12 0
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="1">
+<w:start w:val="1"/>
+<w:numFmt w:val="lowerLetter"/>
+<w:lvlText w:val="%2)"/>
+@+ 9 2
+<w:ind w:left="1080" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="2">
+<w:start w:val="1"/>
+<w:numFmt w:val="lowerRoman"/>
+<w:lvlText w:val="%3."/>
+@+ 9 2
+<w:ind w:left="1440" w:hanging="360"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">topo r=</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> REF alvo \\r \\h </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>C?</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> n=</w:t>
+@+ 7 5
+<w:instrText xml:space="preserve"> REF alvo \\n \\h </w:instrText>
+@+ 13 11
+<w:t xml:space="preserve"> w=</w:t>
+@+ 25 5
+<w:instrText xml:space="preserve"> REF alvo \\w \\h </w:instrText>
+@+ 31 11
+<w:t xml:space="preserve"> p=</w:t>
+@+ 43 5
+<w:instrText xml:space="preserve"> REF alvo \\p \\h </w:instrText>
+@+ 49 11
+<w:t xml:space="preserve"> Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">um Hxg</w:t>
+@+ 79 5
+<w:ilvl w:val="1"/>
+@+ 85 4
+<w:t xml:space="preserve">letra a Hxg</w:t>
+@+ 90 5
+<w:ilvl w:val="2"/>
+@+ 96 3
+<w:bookmarkStart w:id="1" w:name="alvo"/>
+<w:r>
+<w:t xml:space="preserve">Alvo Hxg</w:t>
+</w:r>
+<w:bookmarkEnd w:id="1"/>
+@+ 102 8
+<w:r>
+<w:t xml:space="preserve">irmao r=</w:t>
+@+ 7 77
+@+ 95 5
+<w:t xml:space="preserve">letra b r=</w:t>
+@+ 7 82
+<w:t xml:space="preserve">dois r=</w:t>
+@+ 208 75
+<w:r>
+<w:t xml:space="preserve">fim r=</w:t>
+@+ 291 74
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 264.32 11.04 topor=1.a)in=iw=1.a)ip=belowHxg
+l 93.86 103.1 158.44 = 1.umHxg
+l 106.46 121.1 191.66 = a)letraaHxg
+l 119.18 139.1 200.47 = i.AlvoHxg
+l 131.78 = 324.68 = ii.irmaor=in=iw=1.a)ip=aboveHxg
+l 144.38 121.1 319.64 = b)letrabr=a)in=iw=1.a)ip=aboveHxg
+l 157.1 103.1 300.32 = 2.doisr=1.a)in=iw=1.a)ip=aboveHxg
+l 169.7 85.1 258.8 = fimr=1.a)in=iw=1.a)ip=aboveHxg
+
+=== b24-es-ES
+--- word/numbering.xml = b24-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-18
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b24-en-US
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 301.64 11.04 topor=1.a)in=iw=1.a)ip=másadelanteHxg
+l 93.86 103.1 158.44 = 1.umHxg
+l 106.46 121.1 191.66 = a)letraaHxg
+l 119.18 139.1 200.47 = i.AlvoHxg
+l 131.78 = 343.06 = ii.irmaor=in=iw=1.a)ip=másatrásHxg
+l 144.38 121.1 337.9 = b)letrabr=a)in=iw=1.a)ip=másatrásHxg
+l 157.1 103.1 318.56 = 2.doisr=1.a)in=iw=1.a)ip=másatrásHxg
+l 169.7 85.1 277.16 = fimr=1.a)in=iw=1.a)ip=másatrásHxg
+
+=== b24-pt-BR
+--- word/numbering.xml = b24-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b24-en-US
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 268.04 11.04 topor=1.a)in=iw=1.a)ip=abaixoHxg
+l 93.86 103.1 158.44 = 1.umHxg
+l 106.46 121.1 191.66 = a)letraaHxg
+l 119.18 139.1 200.47 = i.AlvoHxg
+l 131.78 = 324.08 = ii.irmaor=in=iw=1.a)ip=acimaHxg
+l 144.38 121.1 319.04 = b)letrabr=a)in=iw=1.a)ip=acimaHxg
+l 157.1 103.1 299.72 = 2.doisr=1.a)in=iw=1.a)ip=acimaHxg
+l 169.7 85.1 258.2 = fimr=1.a)in=iw=1.a)ip=acimaHxg
+
+=== ref-num
+--- word/numbering.xml < b24-en-US
+@@ 3 1
+<w:abstractNum w:abstractNumId="0">
+@@ 11 1
+<w:ind w:left="360" w:hanging="360"/>
+@@ 20 10
+<w:ind w:left="720" w:hanging="360"/>
+@@ 34 1
+<w:abstractNumId w:val="0"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b24-en-US
+@@ 5 77
+@@ 89 24
+<w:t xml:space="preserve">Item um</w:t>
+@@ 114 1
+@@ 119 1
+<w:ilvl w:val="0"/>
+@@ 124 73
+<w:t xml:space="preserve">Item dois</w:t>
+@@ 207 73
+<w:t xml:space="preserve">Sub um</w:t>
+@@ 285 1
+<w:ilvl w:val="1"/>
+@@ 289 72
+<w:bookmarkStart w:id="1" w:name="sub"/>
+@@ 362 1
+<w:t xml:space="preserve">Sub dois</w:t>
+@@ 364 0
+<w:bookmarkEnd w:id="1"/>
+@@ 367 1
+<w:t xml:space="preserve">n=</w:t>
+@@ 373 1
+<w:instrText xml:space="preserve"> REF sub \\n \\h </w:instrText>
+@@ 379 1
+<w:t xml:space="preserve">N?</w:t>
+@@ 385 1
+<w:t xml:space="preserve"> r=</w:t>
+@@ 391 1
+<w:instrText xml:space="preserve"> REF sub \\r \\h </w:instrText>
+@@ 397 1
+<w:t xml:space="preserve">R?</w:t>
+@@ 409 1
+<w:instrText xml:space="preserve"> REF sub \\w \\h </w:instrText>
+@@ 415 1
+<w:t xml:space="preserve">W?</w:t>
+@@ 421 1
+<w:t xml:space="preserve"> d=</w:t>
+@@ 427 1
+<w:instrText xml:space="preserve"> REF sub \\w \\h \\d "-" </w:instrText>
+@@ 433 1
+<w:t xml:space="preserve">D?</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 142.15 11.04 1.Itemum
+l 93.86 = 147.39 = 2.Itemdois
+l 106.46 103.1 158.4 = a)Subum
+l 119.18 = 163.5 = b)Subdois
+l 131.78 85.1 226.96 = n=b)r=b)w=2.b)d=2.-b)Hxg

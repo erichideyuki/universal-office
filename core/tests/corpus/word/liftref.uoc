@@ -1,0 +1,410 @@
+uo-corpus 1
+
+=== lr-lift-b0
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGPQqDhBNhrVPKp5VPOo5gHWDACuOTKfvz9oXwAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">Antes 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">Antes 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">Antes 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">Antes 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Antes 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">Antes 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">Antes 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Antes 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">Antes 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">Antes 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">Antes 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">Antes 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">Antes 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">Antes 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">Antes 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">Antes 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">Antes 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">Antes 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">Antes 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">Antes 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">Antes 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">Antes 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">Antes 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">Antes 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">Antes 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">Antes 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">Antes 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">Antes 30 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">Antes 31 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">Antes 32 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">Antes 33 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">Antes 34 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">Antes 35 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">Antes 36 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">Antes 37 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">Antes 38 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">Antes 39 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">Antes 40 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">Antes 41 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">Antes 42 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">Antes 43 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">Antes 44 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">Antes 45 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">Antes 46 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">Antes 47 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">Antes 48 Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">Antes 49 Hxg</w:t>
+@+ 242 4
+<w:t xml:space="preserve">Antes 50 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:before="0"/>
+</w:pPr>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658254" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:align>left</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>304800</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="254000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapTopAndBottom/>
+<wp:docPr id="14" name="obj14"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="14" name="obj14"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="254000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658255" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 261 2
+<wp:align>right</wp:align>
+@+ 264 2
+<wp:posOffset>762000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="762000" cy="127000"/>
+@+ 269 2
+<wp:docPr id="15" name="obj15"/>
+@+ 272 4
+<pic:cNvPr id="15" name="obj15"/>
+@+ 277 11
+<a:ext cx="762000" cy="127000"/>
+@+ 289 11
+</w:p>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Sonda Hxg</w:t>
+@+ 341 4
+<w:t xml:space="preserve">Antes 99 Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 144.36 11.04 Antes1Hxg
+l 93.86 = = = Antes2Hxg
+l 106.46 = = = Antes3Hxg
+l 119.18 = = = Antes4Hxg
+l 131.78 = = = Antes5Hxg
+l 144.38 = = = Antes6Hxg
+l 157.1 = = = Antes7Hxg
+l 169.7 = = = Antes8Hxg
+l 182.42 = = = Antes9Hxg
+l 195.02 = 150.48 = Antes10Hxg
+l 207.62 = = = Antes11Hxg
+l 220.34 = = = Antes12Hxg
+l 232.94 = = = Antes13Hxg
+l 245.66 = = = Antes14Hxg
+l 258.26 = = = Antes15Hxg
+l 271.01 = = = Antes16Hxg
+l 283.61 = = = Antes17Hxg
+l 296.21 = = = Antes18Hxg
+l 308.93 = = = Antes19Hxg
+l 321.53 = = = Antes20Hxg
+l 334.25 = = = Antes21Hxg
+l 346.85 = = = Antes22Hxg
+l 359.45 = = = Antes23Hxg
+l 372.17 = = = Antes24Hxg
+l 384.77 = = = Antes25Hxg
+l 397.49 = = = Antes26Hxg
+l 410.09 = = = Antes27Hxg
+l 422.69 = = = Antes28Hxg
+l 435.41 = = = Antes29Hxg
+l 448.03 = = = Antes30Hxg
+l 460.75 = = = Antes31Hxg
+l 473.35 = = = Antes32Hxg
+l 485.95 = = = Antes33Hxg
+l 498.67 = = = Antes34Hxg
+l 511.27 = = = Antes35Hxg
+l 523.99 = = = Antes36Hxg
+l 536.59 = = = Antes37Hxg
+l 549.31 = = = Antes38Hxg
+l 561.91 = = = Antes39Hxg
+l 574.51 = = = Antes40Hxg
+l 587.23 = = = Antes41Hxg
+l 599.83 = = = Antes42Hxg
+l 612.55 = = = Antes43Hxg
+l 625.18 = = = Antes44Hxg
+l 637.78 = = = Antes45Hxg
+l 650.5 = = = Antes46Hxg
+l 663.1 = = = Antes47Hxg
+l 675.82 = = = Antes48Hxg
+l 688.42 = = = Antes49Hxg
+l 701.02 = = = Antes50Hxg
+l 723.58 = 124.28 8.04 SondaHxg
+l 757.66 = 150.48 11.04 Antes99Hxg
+o image 85.05 727.3 205.05 747.3
+o image 450.25 761.05 510.25 771.05
+
+=== lr-lift-b10
+--- word/media/image1.png = lr-lift-b0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lr-lift-b0
+@@ 256 1
+<w:spacing w:before="200"/>
+@@ 260 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658250" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 271 1
+<wp:docPr id="10" name="obj10"/>
+@@ 276 1
+<pic:cNvPr id="10" name="obj10"/>
+@@ 302 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658251" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 313 1
+<wp:docPr id="11" name="obj11"/>
+@@ 318 1
+<pic:cNvPr id="11" name="obj11"/>
+--- !office < lr-lift-b0
+@@ 53 2
+l 754.9 = 124.28 8.04 SondaHxg
+@@ 57 0
+page 595.32 841.92
+l 81.12 = 150.48 11.04 Antes99Hxg
+
+=== lr-mark11
+--- word/media/image1.png = lr-lift-b0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lr-lift-b10
+@@ 255 3
+@@ 260 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658258" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 271 1
+<wp:docPr id="18" name="obj18"/>
+@@ 276 1
+<pic:cNvPr id="18" name="obj18"/>
+@@ 289 42
+--- !office < lr-lift-b0
+@@ 56 1
+
+=== lr-mark8
+--- word/media/image1.png = lr-lift-b0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lr-mark11
+@@ 257 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658259" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 268 1
+<wp:docPr id="19" name="obj19"/>
+@@ 273 1
+<pic:cNvPr id="19" name="obj19"/>
+@@ 299 0
+<w:pPr>
+@+ 300 3
+</w:pPr>
+--- !office = lr-mark11
+
+=== lr-sect
+--- word/media/image1.png = lr-lift-b0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lr-lift-b10
+@@ 260 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658256" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 271 1
+<wp:docPr id="16" name="obj16"/>
+@@ 276 1
+<pic:cNvPr id="16" name="obj16"/>
+@@ 302 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658257" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 313 1
+<wp:docPr id="17" name="obj17"/>
+@@ 318 1
+<pic:cNvPr id="17" name="obj17"/>
+@@ 344 0
+<w:pPr>
+@+ 345 3
+</w:pPr>
+@@ 352 0
+<w:pPr>
+@+ 345 3
+@+ 356 6
+</w:pPr>
+</w:p>
+<w:p>
+@@ 353 1
+<w:t xml:space="preserve">Secao dois Hxg</w:t>
+--- !office < lr-lift-b10
+@@ 57 1
+l 81.12 = 161.53 11.04 SecaodoisHxg
+
+=== lr-stay-b0
+--- word/media/image1.png = lr-lift-b0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lr-sect
+@@ 256 1
+<w:spacing w:before="0"/>
+@@ 308 1
+<wp:posOffset>381000</wp:posOffset>
+@@ 344 5
+@@ 357 13
+@@ 371 1
+<w:t xml:space="preserve">Antes 99 Hxg</w:t>
+--- !office < lr-mark11
+@@ 56 0
+o image 450.25 733.3 510.25 743.3
+
+=== lr-stay-b10
+--- word/media/image1.png = lr-lift-b0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lr-stay-b0
+@@ 256 1
+<w:spacing w:before="200"/>
+@@ 260 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658252" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 271 1
+<wp:docPr id="12" name="obj12"/>
+@@ 276 1
+<pic:cNvPr id="12" name="obj12"/>
+@@ 302 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658253" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 313 1
+<wp:docPr id="13" name="obj13"/>
+@@ 318 1
+<pic:cNvPr id="13" name="obj13"/>
+--- !office < lr-stay-b0
+@@ 53 2
+l 754.9 = 124.28 8.04 SondaHxg
+l 766.9 = 150.48 11.04 Antes99Hxg

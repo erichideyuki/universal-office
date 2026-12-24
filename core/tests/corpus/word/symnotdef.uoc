@@ -1,0 +1,176 @@
+uo-corpus 1
+
+=== sn-arial
+@ needs-font Tahoma
+@ why Word makes a picture of the box of a character that no font has; ours is the text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 143
+<w:ind w:right="4319"/>
+@@ 152 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 155 1
+<w:t xml:space="preserve">Entrada</w:t>
+@@ 157 7
+@@ 166 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 169 1
+<w:sym w:font="Arial" w:char="F0A0"/>
+@@ 171 7
+@@ 180 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 183 1
+<w:t xml:space="preserve"> nas tabelas de cada lago do vale segue abaixo</w:t>
+@@ 188 3
+<w:ind w:right="4269"/>
+@@ 194 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 197 1
+<w:t xml:space="preserve">Entrada</w:t>
+@@ 199 7
+@@ 208 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 211 1
+<w:sym w:font="Arial" w:char="F0A0"/>
+@@ 213 7
+@@ 222 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 225 1
+<w:t xml:space="preserve"> nas tabelas de cada lago do vale segue abaixo</w:t>
+@@ 230 3
+<w:ind w:right="4319"/>
+@@ 236 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 239 1
+<w:t xml:space="preserve">Entrada</w:t>
+@@ 241 7
+@@ 250 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 253 1
+<w:sym w:font="Times New Roman" w:char="F041"/>
+@@ 255 7
+@@ 264 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 267 1
+<w:t xml:space="preserve"> nas tabelas de cada lago do vale segue abaixo</w:t>
+@@ 272 3
+<w:ind w:right="4269"/>
+@@ 278 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 281 1
+<w:t xml:space="preserve">Entrada</w:t>
+@@ 283 7
+@@ 292 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 295 1
+<w:sym w:font="Times New Roman" w:char="F041"/>
+@@ 297 7
+@@ 306 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 309 1
+<w:t xml:space="preserve"> nas tabelas de cada lago do vale segue abaixo</w:t>
+@@ 314 3
+<w:ind w:right="2491"/>
+@@ 320 2
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 323 1
+<w:t xml:space="preserve">Entrada</w:t>
+@@ 325 7
+@@ 334 2
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 337 1
+<w:sym w:font="Arial" w:char="F0F0"/>
+@@ 339 7
+@@ 348 2
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 351 1
+<w:t xml:space="preserve"> nas tabelas de cada lago do vale segue abaixo</w:t>
+@@ 356 3
+<w:ind w:right="2441"/>
+@@ 362 2
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 365 1
+<w:t xml:space="preserve">Entrada</w:t>
+@@ 367 7
+@@ 376 2
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 379 1
+<w:sym w:font="Arial" w:char="F0F0"/>
+@@ 381 7
+@@ 390 2
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 393 1
+<w:t xml:space="preserve"> nas tabelas de cada lago do vale segue abaixo</w:t>
+@@ 398 3
+<w:ind w:right="4879"/>
+@@ 404 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 407 1
+<w:t xml:space="preserve">Entrada</w:t>
+@@ 409 7
+@@ 418 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 421 1
+<w:sym w:font="Wingdings" w:char="F0A7"/>
+@@ 423 7
+@@ 432 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 435 1
+<w:t xml:space="preserve"> nas tabelas de cada lago do vale segue abaixo</w:t>
+@@ 440 3
+<w:ind w:right="4829"/>
+@@ 446 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 449 1
+<w:t xml:space="preserve">Entrada</w:t>
+@@ 451 7
+@@ 460 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 463 1
+<w:sym w:font="Wingdings" w:char="F0A7"/>
+@@ 465 7
+@@ 474 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 477 1
+<w:t xml:space="preserve"> nas tabelas de cada lago do vale segue abaixo</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 272.27 11.04 Entrada•nastabelasdecadalagodo
+l 93.86 = 173.51 = valesegueabaixo
+l 106.46 = 295.51 = Entrada•nastabelasdecadalagodovale
+l 119.18 = 150.24 = segueabaixo
+l 131.78 = 272.49 = Entrada•nastabelasdecadalagodo
+l 144.5 = 173.51 = valesegueabaixo
+l 157.1 = 295.72 = Entrada•nastabelasdecadalagodovale
+l 169.82 = 150.24 = segueabaixo
+l 188.18 = 353.25 15.96 Entrada•nastabelasdecadalagodo
+l 207.5 = 210.73 = valesegueabaixo
+l 226.94 = 386.65 = Entrada•nastabelasdecadalagodovale
+l 246.26 = 177.18 = segueabaixo
+l 259.82 = 246.19 11.04 Entrada•nastabelasdecadalagodo
+l 272.45 = 163.02 = valesegueabaixo
+l 285.05 = 267.35 = Entrada•nastabelasdecadalagodovale
+l 297.77 = 141.94 = segueabaixo
+o image 123.74 71.16 140.06 83.52
+o image = 96.5 = 108.86
+o image 123.62 121.94 140.9 134.18
+o image = 147.26 = 159.5
+o image 139.82 173.9 163.82 191.78
+o image = 212.66 = 230.54

@@ -1,0 +1,1730 @@
+uo-corpus 1
+
+=== ws-a-fr-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 440 3
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="200" w:y="1"/>
+@@ 445 5
+<w:t xml:space="preserve">Moldura Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 215.09 505.09 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 106.46 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 119.18 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 131.78 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 144.38 85.1 503.51 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 157.1 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 169.7 = 448.64 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 182.42 = 125.4 = FimHxg
+l 93.98 95.06 156.87 = MolduraHxg
+
+=== ws-a-fr-l12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l10
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="240" w:y="1"/>
+--- !office < ws-a-fr-l10
+@@ 4 1
+l 93.86 217.01 507.01 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 96.98 158.79 = MolduraHxg
+
+=== ws-a-fr-l14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l12
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="280" w:y="1"/>
+--- !office < ws-a-fr-l12
+@@ 4 1
+l 93.86 219.05 509.05 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 99.02 160.83 = MolduraHxg
+
+=== ws-a-fr-l16
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l14
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="320" w:y="1"/>
+--- !office < ws-a-fr-l14
+@@ 4 4
+l 93.86 221.09 501.95 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 106.46 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 119.18 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 131.78 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 10 1
+l 169.7 = 485.49 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 101.06 162.86 = MolduraHxg
+
+=== ws-a-fr-l17
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l16
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="340" w:y="1"/>
+--- !office < ws-a-fr-l16
+@@ 4 1
+l 93.86 222.05 502.91 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 102.02 163.82 = MolduraHxg
+
+=== ws-a-fr-l18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l17
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="360" w:y="1"/>
+--- !office < ws-a-fr-l17
+@@ 4 1
+l 93.86 223.01 503.87 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 102.98 164.78 = MolduraHxg
+
+=== ws-a-fr-l19
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l18
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="380" w:y="1"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 504.95 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 106.46 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 119.18 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 131.78 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 144.38 = 503.51 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 157.1 = = = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 169.7 = 412.04 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 182.42 = 125.4 = FimHxg
+l 93.98 104.06 165.86 = MolduraHxg
+
+=== ws-a-fr-l20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l19
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="400" w:y="1"/>
+--- !office < ws-a-fr-l19
+@@ 4 1
+l 93.86 = 505.91 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 105.02 166.82 = MolduraHxg
+
+=== ws-a-fr-l21
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l20
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="420" w:y="1"/>
+--- !office < ws-a-fr-l20
+@@ 4 1
+l 93.86 = 506.87 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 105.98 167.78 = MolduraHxg
+
+=== ws-a-fr-l22
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l21
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="440" w:y="1"/>
+--- !office < ws-a-fr-l21
+@@ 4 1
+l 93.86 = 507.95 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 107.06 168.86 = MolduraHxg
+
+=== ws-a-fr-l8
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l22
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="160" w:y="1"/>
+--- !office < ws-a-fr-l14
+@@ 4 1
+l 93.86 213.05 503.05 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 93.02 154.83 = MolduraHxg
+
+=== ws-a-fr-r10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-l8
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5904" w:y="1"/>
+--- !office < ws-a-fr-l8
+@@ 4 1
+l 93.86 = 375.1 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 8 1
+l 144.38 = 503.51 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 380.23 442.03 = MolduraHxg
+
+=== ws-a-fr-r12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r10
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5864" w:y="1"/>
+--- !office < ws-a-fr-r10
+@@ 12 1
+l 93.98 378.31 440.11 = MolduraHxg
+
+=== ws-a-fr-r14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r12
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5824" w:y="1"/>
+--- !office < ws-a-fr-r12
+@@ 12 1
+l 93.98 376.27 438.07 = MolduraHxg
+
+=== ws-a-fr-r16
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r14
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5784" w:y="1"/>
+--- !office < ws-a-fr-l18
+@@ 4 1
+l 93.86 = 365.96 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 8 1
+l 144.38 = 503.51 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 374.23 436.03 = MolduraHxg
+
+=== ws-a-fr-r17
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r16
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5764" w:y="1"/>
+--- !office < ws-a-fr-r16
+@@ 12 1
+l 93.98 373.27 435.07 = MolduraHxg
+
+=== ws-a-fr-r18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r17
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5744" w:y="1"/>
+--- !office < ws-a-fr-l22
+@@ 4 1
+l 93.86 = 507.22 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 372.31 434.11 = MolduraHxg
+
+=== ws-a-fr-r19
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r18
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5724" w:y="1"/>
+--- !office < ws-a-fr-r18
+@@ 4 1
+l 93.86 = 506.14 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 371.23 433.03 = MolduraHxg
+
+=== ws-a-fr-r20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r19
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5704" w:y="1"/>
+--- !office < ws-a-fr-r19
+@@ 4 1
+l 93.86 = 505.18 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 370.27 432.07 = MolduraHxg
+
+=== ws-a-fr-r21
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r20
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5684" w:y="1"/>
+--- !office < ws-a-fr-r20
+@@ 4 1
+l 93.86 = 504.22 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 369.31 431.11 = MolduraHxg
+
+=== ws-a-fr-r22
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r21
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5664" w:y="1"/>
+--- !office < ws-a-fr-r21
+@@ 4 1
+l 93.86 = 503.14 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+l 93.98 368.23 430.03 = MolduraHxg
+
+=== ws-a-fr-r8
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r22
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5944" w:y="1"/>
+--- !office < ws-a-fr-r14
+@@ 12 1
+l 93.98 382.27 444.07 = MolduraHxg
+
+=== ws-a-pic-l10
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r8
+@@ 10 3
+@@ 14 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>127000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>12700</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="482600"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="5" name="obj"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="obj"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="482600"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 16 2
+--- !office < ws-a-fr-l10
+@@ 12 1
+o image 95.05 84.5 215.05 122.5
+
+=== ws-a-pic-l12
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l10
+@@ 15 1
+<wp:posOffset>152400</wp:posOffset>
+--- !office < ws-a-pic-l10
+@@ 4 1
+l 93.86 217.13 507.13 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+o image 97.05 84.5 217.05 122.5
+
+=== ws-a-pic-l14
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l12
+@@ 15 1
+<wp:posOffset>177800</wp:posOffset>
+--- !office < ws-a-fr-l14
+@@ 12 1
+o image 99.05 84.5 219.05 122.5
+
+=== ws-a-pic-l16
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l14
+@@ 15 1
+<wp:posOffset>203200</wp:posOffset>
+--- !office < ws-a-fr-l16
+@@ 12 1
+o image 101.05 84.5 221.05 122.5
+
+=== ws-a-pic-l17
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l16
+@@ 15 1
+<wp:posOffset>215900</wp:posOffset>
+--- !office < ws-a-fr-l17
+@@ 12 1
+o image 102.05 84.5 222.05 122.5
+
+=== ws-a-pic-l18
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l17
+@@ 15 1
+<wp:posOffset>228600</wp:posOffset>
+--- !office < ws-a-fr-r22
+@@ 4 1
+l 93.86 = 503.99 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+o image 103.05 84.5 223.05 122.5
+
+=== ws-a-pic-l19
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l18
+@@ 15 1
+<wp:posOffset>241300</wp:posOffset>
+--- !office < ws-a-fr-l19
+@@ 12 1
+o image 104.05 84.5 224.05 122.5
+
+=== ws-a-pic-l20
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l19
+@@ 15 1
+<wp:posOffset>254000</wp:posOffset>
+--- !office < ws-a-fr-l20
+@@ 12 1
+o image 105.05 84.5 225.05 122.5
+
+=== ws-a-pic-l21
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l20
+@@ 15 1
+<wp:posOffset>266700</wp:posOffset>
+--- !office < ws-a-pic-l20
+@@ 4 1
+l 93.86 = 506.99 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+o image 106.05 84.5 226.05 122.5
+
+=== ws-a-pic-l22
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l21
+@@ 15 1
+<wp:posOffset>279400</wp:posOffset>
+--- !office < ws-a-fr-l22
+@@ 12 1
+o image 107.05 84.5 227.05 122.5
+
+=== ws-a-pic-l8
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l22
+@@ 15 1
+<wp:posOffset>101600</wp:posOffset>
+--- !office < ws-a-fr-l8
+@@ 12 1
+o image 93.05 84.5 213.05 122.5
+
+=== ws-a-pic-r10
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-l8
+@@ 15 1
+<wp:posOffset>3749040</wp:posOffset>
+--- !office < ws-a-fr-r8
+@@ 12 1
+o image 380.25 84.5 500.25 122.5
+
+=== ws-a-pic-r12
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r10
+@@ 15 1
+<wp:posOffset>3723640</wp:posOffset>
+--- !office < ws-a-pic-r10
+@@ 12 1
+o image 378.25 84.5 498.25 122.5
+
+=== ws-a-pic-r14
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r12
+@@ 15 1
+<wp:posOffset>3698240</wp:posOffset>
+--- !office < ws-a-pic-r12
+@@ 12 1
+o image 376.25 84.5 496.25 122.5
+
+=== ws-a-pic-r16
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r14
+@@ 15 1
+<wp:posOffset>3672840</wp:posOffset>
+--- !office < ws-a-fr-r17
+@@ 12 1
+o image 374.25 84.5 494.25 122.5
+
+=== ws-a-pic-r17
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r16
+@@ 15 1
+<wp:posOffset>3660140</wp:posOffset>
+--- !office < ws-a-pic-r16
+@@ 12 1
+o image 373.25 84.5 493.25 122.5
+
+=== ws-a-pic-r18
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r17
+@@ 15 1
+<wp:posOffset>3647440</wp:posOffset>
+--- !office < ws-a-fr-r18
+@@ 12 1
+o image 372.25 84.5 492.25 122.5
+
+=== ws-a-pic-r19
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r18
+@@ 15 1
+<wp:posOffset>3634740</wp:posOffset>
+--- !office < ws-a-pic-r18
+@@ 4 1
+l 93.86 = 506.26 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+o image 371.25 84.5 491.25 122.5
+
+=== ws-a-pic-r20
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r19
+@@ 15 1
+<wp:posOffset>3622040</wp:posOffset>
+--- !office < ws-a-fr-r20
+@@ 12 1
+o image 370.25 84.5 490.25 122.5
+
+=== ws-a-pic-r21
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r20
+@@ 15 1
+<wp:posOffset>3609340</wp:posOffset>
+--- !office < ws-a-fr-r21
+@@ 12 1
+o image 369.25 84.5 489.25 122.5
+
+=== ws-a-pic-r22
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r21
+@@ 15 1
+<wp:posOffset>3596640</wp:posOffset>
+--- !office < ws-a-pic-r21
+@@ 4 1
+l 93.86 = 503.26 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+@@ 12 1
+o image 368.25 84.5 488.25 122.5
+
+=== ws-a-pic-r8
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r22
+@@ 15 1
+<wp:posOffset>3774440</wp:posOffset>
+--- !office < ws-a-pic-r14
+@@ 12 1
+o image 382.25 84.5 502.25 122.5
+
+=== ws-fr-l12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-fr-r8
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="240" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 217.01 502.29 = Nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 106.46 = 484.07 = paraqualidadeaprovaçãogestãocontroleresponsável
+l 119.18 = 501.57 = conformecomregistroúltimotécnicaseráclienteumaque
+l 131.78 = 490.55 = relatórioprazoatendimentoinformaçãoasemàperíodo
+l 144.38 85.1 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 157.1 = 488.85 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 182.42 = 469.98 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 195.02 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 207.62 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 220.34 = 506.2 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 232.94 = 485.9 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação.
+l 245.66 = 125.4 = FimHxg
+l 93.98 96.98 158.79 = MolduraHxg
+
+=== ws-fr-l18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-l12
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="360" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 223.01 503.3 = Técnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 505.13 = informaçãoasemàperíododadoscontratoprocedimento
+l 119.18 = 496.02 = osdeéempresasegurançaoperaçãonãodocumentoo
+l 131.78 = 493.96 = análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 144.38 85.1 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 157.1 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 169.7 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 182.42 = 451.04 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 195.02 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 207.62 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 220.34 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 232.94 = 472.82 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 245.66 = 156.27 = registroúltimo.
+l 258.26 = 125.4 = FimHxg
+l 93.98 102.98 164.78 = MolduraHxg
+
+=== ws-fr-l24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-l18
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="480" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">É empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 500.56 = Éempresasegurançaoperaçãonãodocumentooanálise
+l 106.46 229.01 462.17 = serviçoáreaexecuçãoprocessoparaqualidade
+l 119.18 = 493.16 = aprovaçãogestãocontroleresponsávelconformecom
+l 131.78 = 483.48 = registroúltimotécnicaseráclienteumaquerelatório
+l 144.38 85.1 500.58 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 157.1 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 169.7 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 182.42 = 506.19 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 195.02 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 207.62 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 220.34 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 232.94 = 455.8 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 245.66 = 183.91 = procedimentoosde.
+l 258.26 = 125.4 = FimHxg
+l 93.98 108.98 170.78 = MolduraHxg
+
+=== ws-fr-l30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-l24
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="600" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 235.01 500.57 = Conformecomregistroúltimotécnicaseráclienteuma
+l 106.46 85.1 508.55 = querelatórioprazoatendimentoinformaçãoasemàperíodo
+l 119.18 235.01 462.14 = dadoscontratoprocedimentoosdeéempresa
+l 131.78 = 498.8 = segurançaoperaçãonãodocumentooanáliseserviço
+l 144.38 85.1 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 157.1 = 506.68 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 169.7 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 182.42 = 493.31 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 195.02 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 207.62 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 220.34 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 232.94 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 245.66 = 146.61 = responsável.
+l 258.26 = 125.4 = FimHxg
+l 93.98 114.98 176.78 = MolduraHxg
+
+=== ws-fr-l36
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-l30
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="720" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 241.01 491.87 = Contratoprocedimentoosdeéempresasegurança
+l 106.46 = 475.49 = operaçãonãodocumentooanáliseserviçoárea
+l 119.18 = 501.83 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 131.78 = 486.9 = controleresponsávelconformecomregistroúltimo
+l 144.38 85.1 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 157.1 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 169.7 = 488.85 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 182.42 = 505.38 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 195.02 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 207.62 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 220.34 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 232.94 = 506.03 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 245.66 = 185.1 = emàperíododados.
+l 258.26 = 125.4 = FimHxg
+l 93.98 120.98 182.78 = MolduraHxg
+
+=== ws-fr-l48
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-l36
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="960" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+--- !office < ws-fr-l36
+@@ 4 5
+l 93.86 = 474.63 = Emàperíododadoscontratoprocedimentoosdeé
+l 106.46 = 478.86 = empresasegurançaoperaçãonãodocumentooanálise
+l 119.18 = 502.78 = serviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 131.78 = 498.9 = gestãocontroleresponsávelconformecomregistroúltimo
+l 144.38 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+@@ 11 1
+l 182.42 = 505.3 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+@@ 15 4
+l 232.94 = 508.33 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas.
+l 245.66 = 125.4 = FimHxg
+l 93.98 132.98 194.78 = MolduraHxg
+
+=== ws-fr-l6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-l48
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="120" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 211.01 508.46 = Querelatórioprazoatendimentoinformaçãoasemàperíodo
+l 106.46 = 492.49 = dadoscontratoprocedimentoosdeéempresasegurança
+l 119.18 = 495.7 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 131.78 = 463.73 = processoparaqualidadeaprovaçãogestãocontrole
+l 144.38 85.1 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 169.7 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 182.42 = 472.92 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 195.02 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 207.62 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 220.34 = 477.55 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 232.94 = 491.29 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma.
+l 245.66 = 125.4 = FimHxg
+l 93.98 90.98 152.79 = MolduraHxg
+
+=== ws-fr-l72
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-l6
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="1440" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 504 = Clienteumaquerelatórioprazoatendimentoinformaçãoas
+l 106.46 = 504.14 = emàperíododadoscontratoprocedimentoosdeéempresa
+l 119.18 = 486.46 = segurançaoperaçãonãodocumentooanáliseserviço
+l 131.78 = 501.84 = áreaexecuçãoprocessoparaqualidadeaprovação
+l 144.38 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 157.1 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 169.7 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 182.42 = 475.28 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 195.02 = 506.68 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 207.62 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 220.34 = 493.35 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 232.94 = 486.4 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá.
+l 245.66 = 125.4 = FimHxg
+l 93.98 156.98 218.78 = MolduraHxg
+
+=== ws-fr-r12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-l72
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5864" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+--- !office < ws-fr-l24
+@@ 4 5
+l 93.86 = 362.29 = Procedimentoosdeéempresasegurançaoperaçãonão
+l 106.46 = 372.24 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 119.18 = 376.44 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 131.78 = 363.48 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 144.38 = 500.58 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+@@ 11 1
+l 182.42 = 506.12 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+@@ 14 5
+l 220.34 = 488.99 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 232.94 = 458.32 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato.
+l 245.66 = 125.4 = FimHxg
+l 93.98 378.31 440.11 = MolduraHxg
+
+=== ws-fr-r18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-r12
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5744" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 369.68 = Gestãocontroleresponsávelconformecomregistroúltimo
+l 106.46 = 361.69 = técnicaseráclienteumaquerelatórioprazoatendimento
+l 119.18 = 503.57 = informaçãoasemàperíododadoscontratoprocedimentoos
+l 131.78 = 343.35 = deéempresasegurançaoperaçãonãodocumentoo
+l 144.38 = 488.85 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 157.1 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.7 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 182.42 = 469.94 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 207.62 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 220.34 = 505.03 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 232.94 = 479.92 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 245.66 = 125.4 = FimHxg
+l 93.98 372.31 434.11 = MolduraHxg
+
+=== ws-fr-r24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-r18
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5624" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">À período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em.</w:t>
+--- !office < ws-fr-l48
+@@ 4 4
+l 93.86 = 363.11 = Àperíododadoscontratoprocedimentoosdeéempresa
+l 106.46 = 507.97 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 119.18 = 345.92 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 131.78 = 331 = controleresponsávelconformecomregistroúltimo
+@@ 15 3
+l 232.94 = 505.94 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 245.66 = 102.55 = em.
+l 258.26 = 125.4 = FimHxg
+l 93.98 366.31 428.11 = MolduraHxg
+
+=== ws-fr-r30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-r24
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5504" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 339.02 = Processoparaqualidadeaprovaçãogestãocontrole
+l 106.46 = 351.17 = responsávelconformecomregistroúltimotécnicaserá
+l 119.18 = 509.7 = clienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 131.78 = 315.84 = àperíododadoscontratoprocedimentoosdeé
+l 144.38 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 157.1 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 169.7 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 182.42 = 505.05 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 195.02 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 207.62 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 220.34 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 232.94 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 245.66 = 159.45 = áreaexecução.
+l 258.26 = 125.4 = FimHxg
+l 93.98 360.31 422.11 = MolduraHxg
+
+=== ws-fr-r36
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-r30
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5384" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 319.56 = Atendimentoinformaçãoasemàperíododados
+l 106.46 = 333.57 = contratoprocedimentoosdeéempresasegurança
+l 119.18 = 319.58 = operaçãonãodocumentooanáliseserviçoárea
+l 131.78 = 345.92 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 144.38 = 474.08 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 157.1 = 504.04 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 169.7 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 182.42 = 472.86 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 195.02 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 207.62 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 220.34 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 232.94 = 488.75 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 245.66 = 178.99 = querelatórioprazo.
+l 258.26 = 125.4 = FimHxg
+l 93.98 354.31 416.11 = MolduraHxg
+
+=== ws-fr-r48
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-r36
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5144" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+--- !office < ws-fr-r36
+@@ 4 4
+l 93.86 = 486.48 = Umaquerelatórioprazoatendimentoinformaçãoasemà
+l 106.46 = 504.87 = períododadoscontratoprocedimentoosdeéempresa
+l 119.18 = 496.9 = segurançaoperaçãonãodocumentooanáliseserviço
+l 131.78 = 495.08 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+@@ 11 1
+l 182.42 = 472.93 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+@@ 14 5
+l 220.34 = 477.55 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 232.94 = 466.82 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente.
+l 245.66 = 125.4 = FimHxg
+l 93.98 342.31 404.11 = MolduraHxg
+
+=== ws-fr-r6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-r48
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="5984" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 365.93 = Comregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 348.83 = prazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 382.72 = contratoprocedimentoosdeéempresasegurançaoperação
+l 131.78 = 368.47 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 144.38 = 497.45 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 157.1 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 169.7 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 182.42 = 488.96 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 195.02 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 207.62 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 220.34 = 469.95 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 232.94 = 451.72 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconforme.
+l 245.66 = 125.4 = FimHxg
+l 93.98 384.31 446.11 = MolduraHxg
+
+=== ws-fr-r72
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-fr-r6
+@@ 11 1
+<w:framePr w:w="2400" w:h="760" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:x="4664" w:y="1"/>
+@@ 19 1
+<w:t xml:space="preserve">Responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 497.27 = Responsávelconformecomregistroúltimotécnicaserá
+l 106.46 = 507.11 = clienteumaquerelatórioprazoatendimentoinformaçãoas
+l 119.18 = 505.31 = emàperíododadoscontratoprocedimentoosdeéempresa
+l 131.78 = 497.89 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 499.28 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 157.1 = 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 169.7 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 182.42 = 493.3 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 195.02 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 207.62 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 220.34 = 508.7 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 232.94 = 453.5 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+l 245.66 = 125.4 = FimHxg
+l 93.98 318.31 380.11 = MolduraHxg
+
+=== ws-pic-l12
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-a-pic-r8
+@@ 15 1
+<wp:posOffset>152400</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+--- !office < ws-fr-r30
+@@ 4 5
+l 93.86 217.13 479.18 = Execuçãoprocessoparaqualidadeaprovaçãogestão
+l 106.46 = 501 = controleresponsávelconformecomregistroúltimotécnica
+l 119.18 = 455.78 = seráclienteumaquerelatórioprazoatendimento
+l 131.78 = 499.25 = informaçãoasemàperíododadoscontratoprocedimento
+l 144.38 85.1 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+@@ 11 1
+l 182.42 = 505.01 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+@@ 15 2
+l 232.94 = 503.5 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 245.66 = 109.3 = área.
+@@ 18 1
+o image 97.05 84.5 217.05 122.5
+
+=== ws-pic-l18
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l12
+@@ 15 1
+<wp:posOffset>228600</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório.</w:t>
+--- !office < ws-fr-l6
+@@ 4 4
+l 93.86 223.13 488.03 = Prazoatendimentoinformaçãoasemàperíododados
+l 106.46 = 471.6 = contratoprocedimentoosdeéempresasegurança
+l 119.18 = 507.82 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 131.78 = 475.85 = processoparaqualidadeaprovaçãogestãocontrole
+@@ 11 1
+l 182.42 = 472.88 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+@@ 14 4
+l 220.34 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 232.94 = 488.73 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 245.66 = 148.41 = querelatório.
+l 258.26 = 125.4 = FimHxg
+o image 103.05 84.5 223.05 122.5
+
+=== ws-pic-l24
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l18
+@@ 15 1
+<wp:posOffset>304800</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">O análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 500.08 = Oanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 106.46 229.13 493.28 = aprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 483.6 = registroúltimotécnicaseráclienteumaquerelatório
+l 131.78 = 492.85 = prazoatendimentoinformaçãoasemàperíododados
+l 144.38 85.1 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 157.1 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 182.42 = 470.01 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 195.02 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 207.62 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 220.34 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 232.94 = 504.88 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 245.66 = 141.68 = documento.
+l 258.26 = 125.4 = FimHxg
+o image 109.05 84.5 229.05 122.5
+
+=== ws-pic-l30
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l24
+@@ 15 1
+<wp:posOffset>381000</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será.</w:t>
+--- !office < ws-fr-l18
+@@ 4 4
+l 93.86 235.13 509.3 = Clienteumaquerelatórioprazoatendimentoinformação
+l 106.46 85.1 465.87 = asemàperíododadoscontratoprocedimentoosdeé
+l 119.18 235.13 506.68 = empresasegurançaoperaçãonãodocumentooanálise
+l 131.78 = 468.29 = serviçoáreaexecuçãoprocessoparaqualidade
+@@ 11 1
+l 182.42 = 451.11 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+@@ 15 2
+l 232.94 = 472.89 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 245.66 = 218.65 = registroúltimotécnicaserá.
+@@ 18 1
+o image 115.05 84.5 235.05 122.5
+
+=== ws-pic-l36
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l30
+@@ 15 1
+<wp:posOffset>457200</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 241.13 506.91 = Segurançaoperaçãonãodocumentooanáliseserviço
+l 106.46 85.1 501.95 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 119.18 241.13 487.02 = controleresponsávelconformecomregistroúltimo
+l 131.78 85.1 479.78 = técnicaseráclienteumaquerelatórioprazoatendimento
+l 144.38 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 157.1 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 169.7 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 182.42 = 472.53 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 195.02 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 207.62 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 220.34 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 232.94 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 245.66 = 130.05 = empresa.
+l 258.26 = 125.4 = FimHxg
+o image 121.05 84.5 241.05 122.5
+
+=== ws-pic-l48
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l36
+@@ 15 1
+<wp:posOffset>609600</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+--- !office < ws-fr-l24
+@@ 4 5
+l 93.86 = 487.03 = Osdeéempresasegurançaoperaçãonãodocumentoo
+l 106.46 = 486.29 = análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 119.18 253.13 493.71 = aprovaçãogestãocontroleresponsávelconforme
+l 131.78 85.1 507.6 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 144.38 = 500.58 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+@@ 11 1
+l 182.42 = 506.18 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+@@ 16 1
+l 245.66 = 153.94 = procedimento.
+@@ 18 1
+o image 133.05 84.5 253.05 122.5
+
+=== ws-pic-l6
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l48
+@@ 15 1
+<wp:posOffset>76200</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+--- !office < ws-fr-l48
+@@ 4 7
+l 93.86 211.13 507.31 = Emàperíododadoscontratoprocedimentoosdeéempresa
+l 106.46 = 500.07 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 119.18 = 471.95 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 131.78 = 495 = controleresponsávelconformecomregistroúltimotécnica
+l 144.38 85.1 496.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 157.1 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 169.7 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+@@ 17 1
+o image 91.05 84.5 211.05 122.5
+
+=== ws-pic-l72
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l6
+@@ 15 1
+<wp:posOffset>914400</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 501.76 = Informaçãoasemàperíododadoscontratoprocedimentoos
+l 106.46 = 502.98 = deéempresasegurançaoperaçãonãodocumentooanálise
+l 119.18 = 501.96 = serviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 131.78 = 490.75 = gestãocontroleresponsávelconformecomregistro
+l 144.38 = 493.8 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 157.1 = 477.24 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 169.7 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 182.42 = 488.94 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 195.02 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 207.62 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 220.34 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 232.94 = 509.05 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento.
+l 245.66 = 125.4 = FimHxg
+o image 157.05 84.5 277.05 122.5
+
+=== ws-pic-mid-just
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l72
+@@ 10 0
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+@@ 15 1
+<wp:posOffset>1778000</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">As em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 509.9 = Asemàperíododadoscontratoprocedimentoosdeé
+l 106.46 = 509.86 = empresasegurançaoperaçãonãodocumentoo
+l 119.18 = 509.94 = análiseserviçoáreaexecuçãoprocessopara
+l 131.78 = 509.83 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 144.38 = 509.87 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 157.1 = 509.84 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 169.7 = 510 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 182.42 = 509.97 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 195.02 = 509.74 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 207.62 = 509.9 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 220.34 = 510.16 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 232.94 = 454.05 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 245.66 = 125.4 = FimHxg
+o image 225.05 84.5 345.05 122.5
+
+=== ws-pic-mid-largest
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-mid-just
+@@ 10 3
+@@ 25 1
+<wp:wrapSquare wrapText="largest"/>
+@@ 56 1
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 345.07 462.69 = Umaquerelatórioprazo
+l 106.46 = 504.87 = atendimentoinformaçãoasemà
+l 119.18 = 457.91 = períododadoscontrato
+l 131.78 = 496.36 = procedimentoosdeéempresa
+l 144.38 85.1 496.74 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 157.1 = 472.4 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 169.7 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 182.42 = 503.65 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 195.02 = 488.85 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 207.62 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 220.34 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 232.94 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 245.66 = 472.88 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 258.26 = 253.43 = registroúltimotécnicaserácliente.
+l 271.01 = 125.4 = FimHxg
+o image 225.05 84.5 345.05 122.5
+
+=== ws-pic-mid-left
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-mid-largest
+@@ 22 1
+<wp:wrapSquare wrapText="left"/>
+--- !office < ws-fr-r30
+@@ 4 5
+l 93.86 = 202.72 = Umaquerelatórioprazo
+l 106.46 = 217.35 = atendimentoinformaçãoas
+l 119.18 = 182.57 = emàperíododados
+l 131.78 = 224.19 = contratoprocedimentoosde
+l 144.38 = 479.04 = éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+@@ 11 1
+l 182.42 = 504.93 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+@@ 13 1
+l 207.62 = 488.78 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+@@ 16 3
+l 245.66 = 475.23 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 258.26 = 326.27 = conformecomregistroúltimotécnicaserácliente.
+l 271.01 = 125.4 = FimHxg
+o image 225.05 84.5 345.05 122.5
+
+=== ws-pic-mid-right
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-mid-left
+@@ 22 1
+<wp:wrapSquare wrapText="right"/>
+--- !office = ws-pic-mid-largest
+
+=== ws-pic-r12
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-l72
+@@ 15 1
+<wp:posOffset>3723640</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 372.18 = Operaçãonãodocumentooanáliseserviçoáreaexecução
+l 106.46 = 337.82 = processoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 351.17 = responsávelconformecomregistroúltimotécnicaserá
+l 131.78 = 371.47 = clienteumaquerelatórioprazoatendimentoinformaçãoas
+l 144.38 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 157.1 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 169.7 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 182.42 = 455.99 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 195.02 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 207.62 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 220.34 = 506.94 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 232.94 = 509.15 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança.
+l 245.66 = 125.4 = FimHxg
+o image 378.25 84.5 498.25 122.5
+
+=== ws-pic-r18
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-r12
+@@ 15 1
+<wp:posOffset>3647440</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro.</w:t>
+--- !office < ws-fr-r6
+@@ 4 4
+l 93.86 = 332.29 = Últimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 = 361.07 = atendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 = 361.1 = procedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 347.13 = documentooanáliseserviçoáreaexecuçãoprocesso
+@@ 11 1
+l 182.42 = 488.98 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+@@ 14 4
+l 220.34 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 232.94 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 245.66 = 123.9 = registro.
+l 258.26 = 125.4 = FimHxg
+o image 372.25 84.5 492.25 122.5
+
+=== ws-pic-r24
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-r18
+@@ 15 1
+<wp:posOffset>3571240</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">De é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os.</w:t>
+--- !office < ws-pic-l48
+@@ 4 4
+l 93.86 = 345.31 = Deéempresasegurançaoperaçãonãodocumentoo
+l 106.46 = 356.06 = análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 119.18 = 349.26 = aprovaçãogestãocontroleresponsávelconformecom
+l 131.78 = 339.58 = registroúltimotécnicaseráclienteumaquerelatório
+@@ 11 1
+l 182.42 = 506.19 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+@@ 16 1
+l 245.66 = 168.56 = procedimentoos.
+@@ 18 1
+o image 366.25 84.5 486.25 122.5
+
+=== ws-pic-r30
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-r24
+@@ 15 1
+<wp:posOffset>3495040</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+--- !office < ws-fr-r18
+@@ 4 5
+l 93.86 = 355.48 = Responsávelconformecomregistroúltimotécnicaserá
+l 106.46 = 509.7 = clienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 119.18 = 315.84 = àperíododadoscontratoprocedimentoosdeé
+l 131.78 = 356.65 = empresasegurançaoperaçãonãodocumentooanálise
+l 144.38 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+@@ 11 1
+l 182.42 = 469.99 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+@@ 14 4
+l 220.34 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 232.94 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 245.66 = 162.43 = gestãocontrole.
+l 258.26 = 125.4 = FimHxg
+o image 360.25 84.5 480.25 122.5
+
+=== ws-pic-r36
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-r30
+@@ 15 1
+<wp:posOffset>3418840</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período.</w:t>
+--- !office < ws-pic-l6
+@@ 4 5
+l 93.86 = 314.04 = Dadoscontratoprocedimentoosdeéempresa
+l 106.46 = 495.97 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 119.18 = 345.92 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 131.78 = 508.81 = controleresponsávelconformecomregistroúltimotécnica
+l 144.38 = 496.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+@@ 11 1
+l 182.42 = 505.32 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+@@ 15 3
+l 232.94 = 505.99 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 245.66 = 152.13 = emàperíodo.
+l 258.26 = 125.4 = FimHxg
+o image 354.25 84.5 474.25 122.5
+
+=== ws-pic-r48
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-mid-just
+@@ 10 3
+@@ 18 1
+<wp:posOffset>3266440</wp:posOffset>
+--- !office < ws-pic-l72
+@@ 4 6
+l 93.86 = 468.03 = Asemàperíododadoscontratoprocedimentoosdeé
+l 106.46 = 496.71 = empresasegurançaoperaçãonãodocumentooanálise
+l 119.18 = 318.27 = serviçoáreaexecuçãoprocessoparaqualidade
+l 131.78 = 482.49 = aprovaçãogestãocontroleresponsávelconformecom
+l 144.38 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 157.1 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+@@ 11 1
+l 182.42 = 488.96 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+@@ 15 3
+l 232.94 = 506.7 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 245.66 = 141.68 = informação.
+l 258.26 = 125.4 = FimHxg
+o image 342.25 84.5 462.25 122.5
+
+=== ws-pic-r6
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-mid-right
+@@ 15 1
+<wp:posOffset>3799840</wp:posOffset>
+@@ 22 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office < ws-fr-r48
+@@ 4 4
+l 93.86 = 365.92 = Umaquerelatórioprazoatendimentoinformaçãoasemà
+l 106.46 = 352.4 = períododadoscontratoprocedimentoosdeéempresa
+l 119.18 = 374.04 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 131.78 = 345.92 = execuçãoprocessoparaqualidadeaprovaçãogestão
+@@ 17 1
+o image 384.25 84.5 504.25 122.5
+
+=== ws-pic-r72
+--- word/media/image1.png = ws-a-pic-l10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ws-pic-r6
+@@ 15 1
+<wp:posOffset>2961640</wp:posOffset>
+@@ 53 1
+<w:t xml:space="preserve">Será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica.</w:t>
+--- !office < ws-pic-l30
+@@ 4 5
+l 93.86 = 498.65 = Seráclienteumaquerelatórioprazoatendimento
+l 106.46 = 504.66 = informaçãoasemàperíododadoscontratoprocedimento
+l 119.18 = 501.65 = osdeéempresasegurançaoperaçãonãodocumentoo
+l 131.78 = 485.57 = análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 144.38 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+@@ 11 1
+l 182.42 = 451.05 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+@@ 15 2
+l 232.94 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 245.66 = 194.19 = registroúltimotécnica.
+@@ 18 1
+o image 318.25 84.5 438.25 122.5

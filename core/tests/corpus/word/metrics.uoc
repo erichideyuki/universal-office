@@ -1,0 +1,3601 @@
+uo-corpus 1
+
+=== kern-aptos
+@ needs-font Aptos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-14
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 15 393
+<w:t xml:space="preserve">AVATAR Tomada WAVE Yo! Ta Te Vo Fe LT AT AY &quot;Wa&quot; P. V. To.</w:t>
+@@ 411 5
+@@ 420 0
+<w:kern w:val="2"/>
+@@ 421 1
+<w:t xml:space="preserve">AVATAR Tomada WAVE Yo! Ta Te Vo Fe LT AT AY &quot;Wa&quot; P. V. To.</w:t>
+@@ 425 5
+@@ 434 0
+<w:kern w:val="56"/>
+@@ 435 1
+<w:t xml:space="preserve">AVATAR Tomada WAVE Yo! Ta Te Vo Fe LT AT AY &quot;Wa&quot; P. V. To.</w:t>
+@@ 439 5
+@@ 446 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 449 1
+<w:t xml:space="preserve">AVATAR Tomada WAVE Yo! Ta Te Vo Fe LT AT AY &quot;Wa&quot; P. V. To.</w:t>
+@@ 453 5
+@@ 460 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+<w:kern w:val="2"/>
+@@ 463 1
+<w:t xml:space="preserve">AVATAR Tomada WAVE Yo! Ta Te Vo Fe LT AT AY &quot;Wa&quot; P. V. To.</w:t>
+@@ 467 5
+@@ 474 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+<w:kern w:val="56"/>
+@@ 477 1
+<w:t xml:space="preserve">AVATAR Tomada WAVE Yo! Ta Te Vo Fe LT AT AY &quot;Wa&quot; P. V. To.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 374.37 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 94.58 = 362.19 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 108.02 = 374.37 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 133.7 = 481.63 24 AVATARTomadaWAVEYo!TaTeVoFe
+l 162.98 = 313.7 = LTATAY"Wa"P.V.To.
+l 192.26 = 495.72 = AVATARTomadaWAVEYo!TaTeVoFeLT
+l 221.66 = 273.96 = ATAY"Wa"P.V.To.
+l 250.94 = 481.63 = AVATARTomadaWAVEYo!TaTeVoFe
+l 280.25 = 313.7 = LTATAY"Wa"P.V.To.
+
+=== kern-arial-narrow
+@ needs-font Arial Narrow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-8
+@@ 6 1
+<w:rFonts w:ascii="Arial Narrow" w:hAnsi="Arial Narrow" w:cs="Arial Narrow"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 355.46 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 93.86 = 340.09 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 106.46 = 355.46 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 131.18 = 482.74 24 AVATARTomadaWAVEYo!TaTeVoFeLT
+l 158.66 = 271.42 = ATAY"Wa"P.V.To.
+l 186.26 = 490.56 = AVATARTomadaWAVEYo!TaTeVoFeLTAT
+l 213.74 = 231.34 = AY"Wa"P.V.To.
+l 241.34 = 482.74 = AVATARTomadaWAVEYo!TaTeVoFeLT
+l 268.85 = 271.42 = ATAY"Wa"P.V.To.
+
+=== kern-arial-nova-light
+@ needs-font Arial Nova Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < kern-arial-narrow
+@@ 6 1
+<w:rFonts w:ascii="Arial Nova Light" w:hAnsi="Arial Nova Light" w:cs="Arial Nova Light"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.6 85.1 393.2 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 94.94 = 376.31 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 108.26 = 393.2 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 134.3 = 507.6 24 AVATARTomadaWAVEYo!TaTeVoFe
+l 163.34 = 327.58 = LTATAY"Wa"P.V.To.
+l 192.38 = 487.25 = AVATARTomadaWAVEYo!TaTeVoFe
+l 221.42 = 311.06 = LTATAY"Wa"P.V.To.
+l 250.34 = 507.6 = AVATARTomadaWAVEYo!TaTeVoFe
+l 279.41 = 327.58 = LTATAY"Wa"P.V.To.
+
+=== kern-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 414.7 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 93.86 = 395.82 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 106.46 = 414.7 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 131.42 = 500.28 24 AVATARTomadaWAVEYo!TaTeVo
+l 159.02 = 381.53 = FeLTATAY"Wa"P.V.To.
+l 186.62 = 477.34 = AVATARTomadaWAVEYo!TaTeVo
+l 214.22 = 362.95 = FeLTATAY"Wa"P.V.To.
+l 241.82 = 500.28 = AVATARTomadaWAVEYo!TaTeVo
+l 269.45 = 381.53 = FeLTATAY"Wa"P.V.To.
+
+=== kern-calibri-light
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 362.87 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 94.7 = 348.81 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 108.14 = 362.87 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 133.94 = 492.55 24 AVATARTomadaWAVEYo!TaTeVoFeLT
+l 163.22 = 278.14 = ATAY"Wa"P.V.To.
+l 192.5 = 502.7 = AVATARTomadaWAVEYo!TaTeVoFeLTAT
+l 221.9 = 237.22 = AY"Wa"P.V.To.
+l 251.18 = 492.55 = AVATARTomadaWAVEYo!TaTeVoFeLT
+l 280.49 = 278.14 = ATAY"Wa"P.V.To.
+
+=== kern-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 367.25 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 94.7 = 353.07 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 108.14 = 367.25 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 133.94 = 498.1 24 AVATARTomadaWAVEYo!TaTeVoFeLT
+l 163.22 = 282.29 = ATAY"Wa"P.V.To.
+l 192.5 = 508.08 = AVATARTomadaWAVEYo!TaTeVoFeLTAT
+l 221.9 = 241.01 = AY"Wa"P.V.To.
+l 251.18 = 498.1 = AVATARTomadaWAVEYo!TaTeVoFeLT
+l 280.49 = 282.29 = ATAY"Wa"P.V.To.
+
+=== kern-cambria
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 385.22 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 94.22 = 369.11 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 107.06 = 385.22 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 132.38 = 495.53 24 AVATARTomadaWAVEYo!TaTeVoFe
+l 160.46 = 323.06 = LTATAY"Wa"P.V.To.
+l 188.66 = 505.56 = AVATARTomadaWAVEYo!TaTeVoFeLT
+l 216.74 = 278.14 = ATAY"Wa"P.V.To.
+l 244.94 = 495.53 = AVATARTomadaWAVEYo!TaTeVoFe
+l 273.05 = 323.06 = LTATAY"Wa"P.V.To.
+
+=== kern-century-gothic
+@ needs-font Century Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-33
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.84 85.1 413.36 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 95.42 = = = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 108.86 = = = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 135.5 = 508.58 24 AVATARTomadaWAVEYo!TaTeVo
+l 164.9 = 369.65 = FeLTATAY"Wa"P.V.To.
+l 194.3 = 508.58 = AVATARTomadaWAVEYo!TaTeVo
+l 223.7 = 369.65 = FeLTATAY"Wa"P.V.To.
+l 253.1 = 508.58 = AVATARTomadaWAVEYo!TaTeVo
+l 282.65 = 369.65 = FeLTATAY"Wa"P.V.To.
+
+=== kern-courier-new
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-24
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.92 85.1 465.44 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 92.42 = = = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 104.9 = = = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 128.3 = 486.46 24 AVATARTomadaWAVEYo!TaTe
+l 155.42 = 497.3 = VoFeLTATAY"Wa"P.V.To.
+l 182.66 = 486.46 = AVATARTomadaWAVEYo!TaTe
+l 209.78 = 497.3 = VoFeLTATAY"Wa"P.V.To.
+l 237.02 = 486.46 = AVATARTomadaWAVEYo!TaTe
+l 264.17 = 497.3 = VoFeLTATAY"Wa"P.V.To.
+
+=== kern-garamond
+@ needs-font Garamond
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < kern-arial-nova-light
+@@ 6 1
+<w:rFonts w:ascii="Garamond" w:hAnsi="Garamond" w:cs="Garamond"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 80.28 85.1 393.51 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 92.78 = 377.83 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 105.14 = 393.51 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 128.66 = 502.32 24 AVATARTomadaWAVEYo!TaTeVoFe
+l 155.66 = 334.2 = LTATAY"Wa"P.V.To.
+l 182.66 = 482.59 = AVATARTomadaWAVEYo!TaTeVoFe
+l 209.66 = 319.56 = LTATAY"Wa"P.V.To.
+l 236.66 = 502.32 = AVATARTomadaWAVEYo!TaTeVoFe
+l 263.69 = 334.2 = LTATAY"Wa"P.V.To.
+
+=== kern-georgia
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-17
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 80.88 85.1 406.78 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 93.5 = 406.8 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 105.98 = 406.78 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 130.34 = 491.02 24 AVATARTomadaWAVEYo!TaTeVo
+l 157.58 = 374.21 = FeLTATAY"Wa"P.V.To.
+l 184.82 = 491.02 = AVATARTomadaWAVEYo!TaTeVo
+l 212.18 = 374.21 = FeLTATAY"Wa"P.V.To.
+l 239.42 = 491.02 = AVATARTomadaWAVEYo!TaTeVo
+l 266.69 = 374.21 = FeLTATAY"Wa"P.V.To.
+
+=== kern-lato
+@ needs-font Lato
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < kern-garamond
+@@ 6 1
+<w:rFonts w:ascii="Lato" w:hAnsi="Lato" w:cs="Lato"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.6 85.1 404.7 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 94.82 = 383.25 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 108.02 = 404.7 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 134.06 = 488.9 24 AVATARTomadaWAVEYo!TaTeVo
+l 162.86 = 371.04 = FeLTATAY"Wa"P.V.To.
+l 191.66 = 494.64 = AVATARTomadaWAVEYo!TaTeVoFe
+l 220.46 = 318.82 = LTATAY"Wa"P.V.To.
+l 249.26 = 488.9 = AVATARTomadaWAVEYo!TaTeVo
+l 278.09 = 371.04 = FeLTATAY"Wa"P.V.To.
+
+=== kern-open-sans
+@ needs-font Open Sans
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < kern-lato
+@@ 6 1
+<w:rFonts w:ascii="Open Sans" w:hAnsi="Open Sans" w:cs="Open Sans"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 82.56 85.1 399.27 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 97.58 = 388.32 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 112.58 = 399.27 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 141.5 = 482.09 24 AVATARTomadaWAVEYo!TaTeVo
+l 174.14 = 366.1 = FeLTATAY"Wa"P.V.To.
+l 206.9 = 500.26 = AVATARTomadaWAVEYo!TaTeVoFe
+l 239.54 = 324.14 = LTATAY"Wa"P.V.To.
+l 272.21 = 482.09 = AVATARTomadaWAVEYo!TaTeVo
+l 304.97 = 366.1 = FeLTATAY"Wa"P.V.To.
+
+=== kern-segoe-ui
+@ needs-font Segoe UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-13
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 82.68 85.1 393.09 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 97.34 = 380.26 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 111.98 = 393.09 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 140.66 = 506.38 24 AVATARTomadaWAVEYo!TaTeVoFe
+l 172.58 = 327.89 = LTATAY"Wa"P.V.To.
+l 204.5 = 486.62 = AVATARTomadaWAVEYo!TaTeVoFe
+l 236.42 = 319.68 = LTATAY"Wa"P.V.To.
+l 268.37 = 506.38 = AVATARTomadaWAVEYo!TaTeVoFe
+l 300.29 = 327.89 = LTATAY"Wa"P.V.To.
+
+=== kern-tahoma
+@ needs-font Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-19
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.84 85.1 402.15 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 95.18 = 388.35 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 108.38 = 402.15 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 134.66 = 480.84 24 AVATARTomadaWAVEYo!TaTeVo
+l 163.7 = 373.08 = FeLTATAY"Wa"P.V.To.
+l 192.62 = 497.64 = AVATARTomadaWAVEYo!TaTeVoFe
+l 221.66 = 326.11 = LTATAY"Wa"P.V.To.
+l 250.58 = 480.84 = AVATARTomadaWAVEYo!TaTeVo
+l 279.53 = 373.08 = FeLTATAY"Wa"P.V.To.
+
+=== kern-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 405.24 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 93.74 = 381.54 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 106.34 = 405.24 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 131.3 = 488.14 24 AVATARTomadaWAVEYo!TaTeVo
+l 158.9 = 373.51 = FeLTATAY"Wa"P.V.To.
+l 186.5 = 488.18 = AVATARTomadaWAVEYo!TaTeVoFe
+l 214.1 = 321.94 = LTATAY"Wa"P.V.To.
+l 241.7 = 488.14 = AVATARTomadaWAVEYo!TaTeVo
+l 269.33 = 373.51 = FeLTATAY"Wa"P.V.To.
+
+=== kern-trebuchet-ms
+@ needs-font Trebuchet MS
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < kern-open-sans
+@@ 6 1
+<w:rFonts w:ascii="Trebuchet MS" w:hAnsi="Trebuchet MS" w:cs="Trebuchet MS"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 397.98 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 93.98 = 373.89 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 106.7 = 397.98 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 131.78 = 507.91 24 AVATARTomadaWAVEYo!TaTeVoFe
+l 159.62 = 336.89 = LTATAY"Wa"P.V.To.
+l 187.46 = 479.47 = AVATARTomadaWAVEYo!TaTeVoFe
+l 215.3 = 312.74 = LTATAY"Wa"P.V.To.
+l 243.26 = 507.91 = AVATARTomadaWAVEYo!TaTeVoFe
+l 271.13 = 336.89 = LTATAY"Wa"P.V.To.
+
+=== kern-verdana
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-7
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.84 85.1 439.64 11.04 AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 95.3 = 425.06 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 108.62 = 439.64 = AVATARTomadaWAVEYo!TaTeVoFeLTATAY"Wa"P.V.To.
+l 135.14 = 488.5 24 AVATARTomadaWAVEYo!TaTe
+l 164.3 = 445.8 = VoFeLTATAY"Wa"P.V.To.
+l 193.46 = 473.47 = AVATARTomadaWAVEYo!TaTe
+l 222.62 = 428.88 = VoFeLTATAY"Wa"P.V.To.
+l 251.78 = 488.5 = AVATARTomadaWAVEYo!TaTe
+l 280.97 = 445.8 = VoFeLTATAY"Wa"P.V.To.
+
+=== lh-aptos
+@ needs-font Aptos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-14
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kern-aptos
+@@ 7 0
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 8pt linha 1 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 8pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 8pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 8pt linha 4 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 9pt linha 1 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 9pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 9pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 9pt linha 4 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10pt linha 1 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10pt linha 4 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10.5pt linha 1 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10.5pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10.5pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10.5pt linha 4 ÁÇÉ</w:t>
+@+ 50 5
+@@ 10 1
+<w:t xml:space="preserve">Hxg 11pt linha 1 ÁÇÉ</w:t>
+@@ 18 1
+@@ 20 1
+<w:t xml:space="preserve">Hxg 11pt linha 2 ÁÇÉ</w:t>
+@@ 28 1
+@@ 30 1
+<w:t xml:space="preserve">Hxg 11pt linha 3 ÁÇÉ</w:t>
+@@ 36 2
+@+ 26 2
+@@ 39 1
+<w:t xml:space="preserve">Hxg 11pt linha 4 ÁÇÉ</w:t>
+@@ 45 3
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 49 1
+<w:t xml:space="preserve">Hxg 12pt linha 1 ÁÇÉ</w:t>
+@@ 55 3
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 59 1
+<w:t xml:space="preserve">Hxg 12pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 12pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 12pt linha 4 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 14pt linha 1 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 14pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 14pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 14pt linha 4 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 16pt linha 1 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 16pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 16pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 16pt linha 4 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 20pt linha 1 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 20pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 20pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 20pt linha 4 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 28pt linha 1 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 28pt linha 2 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 28pt linha 3 ÁÇÉ</w:t>
+@+ 50 5
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 28pt linha 4 ÁÇÉ</w:t>
+--- !office
+look
+page 595.32 841.92
+l 78.24 85.1 151.74 8.04 Hxg8ptlinha1ÁÇÉ
+l 88.1 = = = Hxg8ptlinha2ÁÇÉ
+l 97.82 = = = Hxg8ptlinha3ÁÇÉ
+l 107.66 = = = Hxg8ptlinha4ÁÇÉ
+l 118.34 = 159.85 9 Hxg9ptlinha1ÁÇÉ
+l 129.38 = = = Hxg9ptlinha2ÁÇÉ
+l 140.42 = = = Hxg9ptlinha3ÁÇÉ
+l 151.34 = = = Hxg9ptlinha4ÁÇÉ
+l 163.34 = 173.45 9.96 Hxg10ptlinha1ÁÇÉ
+l 175.58 = = = Hxg10ptlinha2ÁÇÉ
+l 187.7 = = = Hxg10ptlinha3ÁÇÉ
+l 199.94 = = = Hxg10ptlinha4ÁÇÉ
+l 212.54 = 186.73 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 225.38 = = = Hxg10.5ptlinha2ÁÇÉ
+l 238.1 = = = Hxg10.5ptlinha3ÁÇÉ
+l 250.94 = = = Hxg10.5ptlinha4ÁÇÉ
+l 264.29 = 182.52 11.04 Hxg11ptlinha1ÁÇÉ
+l 277.73 = = = Hxg11ptlinha2ÁÇÉ
+l 291.17 = = = Hxg11ptlinha3ÁÇÉ
+l 304.61 = = = Hxg11ptlinha4ÁÇÉ
+l 319.01 = 191.21 12 Hxg12ptlinha1ÁÇÉ
+l 333.65 = = = Hxg12ptlinha2ÁÇÉ
+l 348.29 = = = Hxg12ptlinha3ÁÇÉ
+l 362.93 = = = Hxg12ptlinha4ÁÇÉ
+l 379.37 = 209.02 14.04 Hxg14ptlinha1ÁÇÉ
+l 396.53 = = = Hxg14ptlinha2ÁÇÉ
+l 413.57 = = = Hxg14ptlinha3ÁÇÉ
+l 430.61 = = = Hxg14ptlinha4ÁÇÉ
+l 449.71 = 226.67 15.96 Hxg16ptlinha1ÁÇÉ
+l 469.15 = = = Hxg16ptlinha2ÁÇÉ
+l 488.71 = = = Hxg16ptlinha3ÁÇÉ
+l 508.27 = = = Hxg16ptlinha4ÁÇÉ
+l 531.55 = 262.22 20.04 Hxg20ptlinha1ÁÇÉ
+l 555.91 = = = Hxg20ptlinha2ÁÇÉ
+l 580.39 = = = Hxg20ptlinha3ÁÇÉ
+l 604.75 = = = Hxg20ptlinha4ÁÇÉ
+l 636.82 = 332.86 27.96 Hxg28ptlinha1ÁÇÉ
+l 670.9 = = = Hxg28ptlinha2ÁÇÉ
+l 705.1 = = = Hxg28ptlinha3ÁÇÉ
+l 739.3 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-arial-narrow
+@ needs-font Arial Narrow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-arial-narrow
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.24 85.1 143.83 8.04 Hxg8ptlinha1ÁÇÉ
+l 87.5 = = = Hxg8ptlinha2ÁÇÉ
+l 96.62 = = = Hxg8ptlinha3ÁÇÉ
+l 105.86 = = = Hxg8ptlinha4ÁÇÉ
+l 115.94 = 151.06 9 Hxg9ptlinha1ÁÇÉ
+l 126.26 = = = Hxg9ptlinha2ÁÇÉ
+l 136.7 = = = Hxg9ptlinha3ÁÇÉ
+l 147.02 = = = Hxg9ptlinha4ÁÇÉ
+l 158.18 = 162.93 9.96 Hxg10ptlinha1ÁÇÉ
+l 169.7 = = = Hxg10ptlinha2ÁÇÉ
+l 181.22 = = = Hxg10ptlinha3ÁÇÉ
+l 192.62 = = = Hxg10ptlinha4ÁÇÉ
+l 204.62 = 174.31 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 216.74 = = = Hxg10.5ptlinha2ÁÇÉ
+l 228.74 = = = Hxg10.5ptlinha3ÁÇÉ
+l 240.74 = = = Hxg10.5ptlinha4ÁÇÉ
+l 253.34 = 170.92 11.04 Hxg11ptlinha1ÁÇÉ
+l 265.97 = = = Hxg11ptlinha2ÁÇÉ
+l 278.57 = = = Hxg11ptlinha3ÁÇÉ
+l 291.17 = = = Hxg11ptlinha4ÁÇÉ
+l 304.73 = 178.67 12 Hxg12ptlinha1ÁÇÉ
+l 318.53 = = = Hxg12ptlinha2ÁÇÉ
+l 332.33 = = = Hxg12ptlinha3ÁÇÉ
+l 346.01 = = = Hxg12ptlinha4ÁÇÉ
+l 361.61 = 194.28 14.04 Hxg14ptlinha1ÁÇÉ
+l 377.69 = = = Hxg14ptlinha2ÁÇÉ
+l 393.77 = = = Hxg14ptlinha3ÁÇÉ
+l 409.85 = = = Hxg14ptlinha4ÁÇÉ
+l 427.85 = 209.85 15.96 Hxg16ptlinha1ÁÇÉ
+l 446.23 = = = Hxg16ptlinha2ÁÇÉ
+l 464.59 = = = Hxg16ptlinha3ÁÇÉ
+l 482.95 = = = Hxg16ptlinha4ÁÇÉ
+l 505.03 = 241.14 20.04 Hxg20ptlinha1ÁÇÉ
+l 527.95 = = = Hxg20ptlinha2ÁÇÉ
+l 550.87 = = = Hxg20ptlinha3ÁÇÉ
+l 573.91 = = = Hxg20ptlinha4ÁÇÉ
+l 604.39 = 303.28 27.96 Hxg28ptlinha1ÁÇÉ
+l 636.46 = = = Hxg28ptlinha2ÁÇÉ
+l 668.62 = = = Hxg28ptlinha3ÁÇÉ
+l 700.78 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-arial-nova-light
+@ needs-font Arial Nova Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-arial-nova-light
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.72 85.1 154.01 8.04 Hxg8ptlinha1ÁÇÉ
+l 88.46 = = = Hxg8ptlinha2ÁÇÉ
+l 98.06 = = = Hxg8ptlinha3ÁÇÉ
+l 107.78 = = = Hxg8ptlinha4ÁÇÉ
+l 118.46 = 162.58 9 Hxg9ptlinha1ÁÇÉ
+l 129.26 = = = Hxg9ptlinha2ÁÇÉ
+l 140.18 = = = Hxg9ptlinha3ÁÇÉ
+l 151.1 = = = Hxg9ptlinha4ÁÇÉ
+l 162.98 = 176.62 9.96 Hxg10ptlinha1ÁÇÉ
+l 174.98 = = = Hxg10ptlinha2ÁÇÉ
+l 187.1 = = = Hxg10ptlinha3ÁÇÉ
+l 199.22 = = = Hxg10ptlinha4ÁÇÉ
+l 211.82 = 190.19 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 224.54 = = = Hxg10.5ptlinha2ÁÇÉ
+l 237.14 = = = Hxg10.5ptlinha3ÁÇÉ
+l 249.86 = = = Hxg10.5ptlinha4ÁÇÉ
+l 263.09 = 186.01 11.04 Hxg11ptlinha1ÁÇÉ
+l 276.41 = = = Hxg11ptlinha2ÁÇÉ
+l 289.73 = = = Hxg11ptlinha3ÁÇÉ
+l 303.05 = = = Hxg11ptlinha4ÁÇÉ
+l 317.33 = 195.13 12 Hxg12ptlinha1ÁÇÉ
+l 331.85 = = = Hxg12ptlinha2ÁÇÉ
+l 346.37 = = = Hxg12ptlinha3ÁÇÉ
+l 360.89 = = = Hxg12ptlinha4ÁÇÉ
+l 377.45 = 213.39 14.04 Hxg14ptlinha1ÁÇÉ
+l 394.37 = = = Hxg14ptlinha2ÁÇÉ
+l 411.29 = = = Hxg14ptlinha3ÁÇÉ
+l 428.21 = = = Hxg14ptlinha4ÁÇÉ
+l 447.07 = 231.62 15.96 Hxg16ptlinha1ÁÇÉ
+l 466.39 = = = Hxg16ptlinha2ÁÇÉ
+l 485.71 = = = Hxg16ptlinha3ÁÇÉ
+l 505.15 = = = Hxg16ptlinha4ÁÇÉ
+l 528.43 = 268.49 20.04 Hxg20ptlinha1ÁÇÉ
+l 552.55 = = = Hxg20ptlinha2ÁÇÉ
+l 576.79 = = = Hxg20ptlinha3ÁÇÉ
+l 600.91 = = = Hxg20ptlinha4ÁÇÉ
+l 632.98 = 341.69 27.96 Hxg28ptlinha1ÁÇÉ
+l 666.94 = = = Hxg28ptlinha2ÁÇÉ
+l 700.78 = = = Hxg28ptlinha3ÁÇÉ
+l 734.62 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 156.69 8.04 Hxg8ptlinha1ÁÇÉ
+l 87.62 = = = Hxg8ptlinha2ÁÇÉ
+l 96.74 = = = Hxg8ptlinha3ÁÇÉ
+l 105.98 = = = Hxg8ptlinha4ÁÇÉ
+l 116.06 = 165.67 9 Hxg9ptlinha1ÁÇÉ
+l 126.38 = = = Hxg9ptlinha2ÁÇÉ
+l 136.82 = = = Hxg9ptlinha3ÁÇÉ
+l 147.14 = = = Hxg9ptlinha4ÁÇÉ
+l 158.42 = 180.07 9.96 Hxg10ptlinha1ÁÇÉ
+l 169.94 = = = Hxg10ptlinha2ÁÇÉ
+l 181.46 = = = Hxg10ptlinha3ÁÇÉ
+l 192.86 = = = Hxg10ptlinha4ÁÇÉ
+l 204.86 = 193.79 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 216.98 = = = Hxg10.5ptlinha2ÁÇÉ
+l 228.98 = = = Hxg10.5ptlinha3ÁÇÉ
+l 241.1 = = = Hxg10.5ptlinha4ÁÇÉ
+l 253.7 = 189.76 11.04 Hxg11ptlinha1ÁÇÉ
+l 266.33 = = = Hxg11ptlinha2ÁÇÉ
+l 279.05 = = = Hxg11ptlinha3ÁÇÉ
+l 291.65 = = = Hxg11ptlinha4ÁÇÉ
+l 305.21 = 199.19 12 Hxg12ptlinha1ÁÇÉ
+l 319.01 = = = Hxg12ptlinha2ÁÇÉ
+l 332.81 = = = Hxg12ptlinha3ÁÇÉ
+l 346.61 = = = Hxg12ptlinha4ÁÇÉ
+l 362.21 = 218.2 14.04 Hxg14ptlinha1ÁÇÉ
+l 378.41 = = = Hxg14ptlinha2ÁÇÉ
+l 394.49 = = = Hxg14ptlinha3ÁÇÉ
+l 410.57 = = = Hxg14ptlinha4ÁÇÉ
+l 428.57 = 237.12 15.96 Hxg16ptlinha1ÁÇÉ
+l 446.95 = = = Hxg16ptlinha2ÁÇÉ
+l 465.43 = = = Hxg16ptlinha3ÁÇÉ
+l 483.79 = = = Hxg16ptlinha4ÁÇÉ
+l 505.99 = 275.34 20.04 Hxg20ptlinha1ÁÇÉ
+l 529.03 = = = Hxg20ptlinha2ÁÇÉ
+l 551.95 = = = Hxg20ptlinha3ÁÇÉ
+l 574.99 = = = Hxg20ptlinha4ÁÇÉ
+l 605.47 = 351.14 27.96 Hxg28ptlinha1ÁÇÉ
+l 637.66 = = = Hxg28ptlinha2ÁÇÉ
+l 669.94 = = = Hxg28ptlinha3ÁÇÉ
+l 702.1 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-calibri-light
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 147.2 8.04 Hxg8ptlinha1ÁÇÉ
+l 88.22 = = = Hxg8ptlinha2ÁÇÉ
+l 97.94 = = = Hxg8ptlinha3ÁÇÉ
+l 107.78 = = = Hxg8ptlinha4ÁÇÉ
+l 118.46 = 154.85 9 Hxg9ptlinha1ÁÇÉ
+l 129.5 = = = Hxg9ptlinha2ÁÇÉ
+l 140.54 = = = Hxg9ptlinha3ÁÇÉ
+l 151.46 = = = Hxg9ptlinha4ÁÇÉ
+l 163.46 = 167.45 9.96 Hxg10ptlinha1ÁÇÉ
+l 175.7 = = = Hxg10ptlinha2ÁÇÉ
+l 187.82 = = = Hxg10ptlinha3ÁÇÉ
+l 200.06 = = = Hxg10ptlinha4ÁÇÉ
+l 212.78 = 179.83 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 225.62 = = = Hxg10.5ptlinha2ÁÇÉ
+l 238.34 = = = Hxg10.5ptlinha3ÁÇÉ
+l 251.18 = = = Hxg10.5ptlinha4ÁÇÉ
+l 264.41 = 176.1 11.04 Hxg11ptlinha1ÁÇÉ
+l 277.85 = = = Hxg11ptlinha2ÁÇÉ
+l 291.29 = = = Hxg11ptlinha3ÁÇÉ
+l 304.73 = = = Hxg11ptlinha4ÁÇÉ
+l 319.13 = 184.28 12 Hxg12ptlinha1ÁÇÉ
+l 333.77 = = = Hxg12ptlinha2ÁÇÉ
+l 348.41 = = = Hxg12ptlinha3ÁÇÉ
+l 363.05 = = = Hxg12ptlinha4ÁÇÉ
+l 379.61 = 200.79 14.04 Hxg14ptlinha1ÁÇÉ
+l 396.77 = = = Hxg14ptlinha2ÁÇÉ
+l 413.81 = = = Hxg14ptlinha3ÁÇÉ
+l 430.85 = = = Hxg14ptlinha4ÁÇÉ
+l 449.95 = 217.22 15.96 Hxg16ptlinha1ÁÇÉ
+l 469.39 = = = Hxg16ptlinha2ÁÇÉ
+l 488.95 = = = Hxg16ptlinha3ÁÇÉ
+l 508.51 = = = Hxg16ptlinha4ÁÇÉ
+l 531.79 = 250.47 20.04 Hxg20ptlinha1ÁÇÉ
+l 556.15 = = = Hxg20ptlinha2ÁÇÉ
+l 580.63 = = = Hxg20ptlinha3ÁÇÉ
+l 604.99 = = = Hxg20ptlinha4ÁÇÉ
+l 637.18 = 316.17 27.96 Hxg28ptlinha1ÁÇÉ
+l 671.26 = = = Hxg28ptlinha2ÁÇÉ
+l 705.46 = = = Hxg28ptlinha3ÁÇÉ
+l 739.66 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office < lh-calibri-light
+@@ 3 1
+l 78.36 85.1 147.87 8.04 Hxg8ptlinha1ÁÇÉ
+@@ 7 1
+l 118.46 = 155.49 9 Hxg9ptlinha1ÁÇÉ
+@@ 11 1
+l 163.46 = 168.5 9.96 Hxg10ptlinha1ÁÇÉ
+@@ 15 1
+l 212.78 = 180.86 10.56 Hxg10.5ptlinha1ÁÇÉ
+@@ 19 1
+l 264.41 = 177.03 11.04 Hxg11ptlinha1ÁÇÉ
+@@ 23 1
+l 319.13 = 185.32 12 Hxg12ptlinha1ÁÇÉ
+@@ 27 1
+l 379.61 = 202.07 14.04 Hxg14ptlinha1ÁÇÉ
+@@ 31 1
+l 449.95 = 218.58 15.96 Hxg16ptlinha1ÁÇÉ
+@@ 35 1
+l 531.79 = 252.12 20.04 Hxg20ptlinha1ÁÇÉ
+@@ 39 1
+l 637.18 = 318.65 27.96 Hxg28ptlinha1ÁÇÉ
+
+=== lh-cambria
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 152.36 8.04 Hxg8ptlinha1ÁÇÉ
+l 87.86 = = = Hxg8ptlinha2ÁÇÉ
+l 97.22 = = = Hxg8ptlinha3ÁÇÉ
+l 106.58 = = = Hxg8ptlinha4ÁÇÉ
+l 116.9 = 160.76 9 Hxg9ptlinha1ÁÇÉ
+l 127.46 = = = Hxg9ptlinha2ÁÇÉ
+l 138.02 = = = Hxg9ptlinha3ÁÇÉ
+l 148.58 = = = Hxg9ptlinha4ÁÇÉ
+l 159.98 = 174.48 9.96 Hxg10ptlinha1ÁÇÉ
+l 171.74 = = = Hxg10ptlinha2ÁÇÉ
+l 183.5 = = = Hxg10ptlinha3ÁÇÉ
+l 195.26 = = = Hxg10ptlinha4ÁÇÉ
+l 207.5 = 187.16 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 219.86 = = = Hxg10.5ptlinha2ÁÇÉ
+l 232.1 = = = Hxg10.5ptlinha3ÁÇÉ
+l 244.46 = = = Hxg10.5ptlinha4ÁÇÉ
+l 257.18 = 183.67 11.04 Hxg11ptlinha1ÁÇÉ
+l 270.05 = = = Hxg11ptlinha2ÁÇÉ
+l 283.01 = = = Hxg11ptlinha3ÁÇÉ
+l 295.85 = = = Hxg11ptlinha4ÁÇÉ
+l 309.77 = 192.36 12 Hxg12ptlinha1ÁÇÉ
+l 323.81 = = = Hxg12ptlinha2ÁÇÉ
+l 337.85 = = = Hxg12ptlinha3ÁÇÉ
+l 351.89 = = = Hxg12ptlinha4ÁÇÉ
+l 367.85 = 210.43 14.04 Hxg14ptlinha1ÁÇÉ
+l 384.29 = = = Hxg14ptlinha2ÁÇÉ
+l 400.73 = = = Hxg14ptlinha3ÁÇÉ
+l 417.17 = = = Hxg14ptlinha4ÁÇÉ
+l 435.53 = 228.2 15.96 Hxg16ptlinha1ÁÇÉ
+l 454.27 = = = Hxg16ptlinha2ÁÇÉ
+l 472.99 = = = Hxg16ptlinha3ÁÇÉ
+l 491.83 = = = Hxg16ptlinha4ÁÇÉ
+l 514.27 = 264.34 20.04 Hxg20ptlinha1ÁÇÉ
+l 537.67 = = = Hxg20ptlinha2ÁÇÉ
+l 561.19 = = = Hxg20ptlinha3ÁÇÉ
+l 584.59 = = = Hxg20ptlinha4ÁÇÉ
+l 615.67 = 335.77 27.96 Hxg28ptlinha1ÁÇÉ
+l 648.58 = = = Hxg28ptlinha2ÁÇÉ
+l 681.34 = = = Hxg28ptlinha3ÁÇÉ
+l 714.22 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-century-gothic
+@ needs-font Century Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-33
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.84 85.1 160.6 8.04 Hxg8ptlinha1ÁÇÉ
+l 88.7 = = = Hxg8ptlinha2ÁÇÉ
+l 98.54 = = = Hxg8ptlinha3ÁÇÉ
+l 108.26 = = = Hxg8ptlinha4ÁÇÉ
+l 119.06 = 170.06 9 Hxg9ptlinha1ÁÇÉ
+l 130.1 = = = Hxg9ptlinha2ÁÇÉ
+l 141.14 = = = Hxg9ptlinha3ÁÇÉ
+l 152.18 = = = Hxg9ptlinha4ÁÇÉ
+l 164.3 = 184.78 9.96 Hxg10ptlinha1ÁÇÉ
+l 176.54 = = = Hxg10ptlinha2ÁÇÉ
+l 188.9 = = = Hxg10ptlinha3ÁÇÉ
+l 201.14 = = = Hxg10ptlinha4ÁÇÉ
+l 213.86 = 198.72 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 226.7 = = = Hxg10.5ptlinha2ÁÇÉ
+l 239.54 = = = Hxg10.5ptlinha3ÁÇÉ
+l 252.5 = = = Hxg10.5ptlinha4ÁÇÉ
+l 265.85 = 194.96 11.04 Hxg11ptlinha1ÁÇÉ
+l 279.29 = = = Hxg11ptlinha2ÁÇÉ
+l 292.85 = = = Hxg11ptlinha3ÁÇÉ
+l 306.29 = = = Hxg11ptlinha4ÁÇÉ
+l 320.81 = 204.77 12 Hxg12ptlinha1ÁÇÉ
+l 335.57 = = = Hxg12ptlinha2ÁÇÉ
+l 350.21 = = = Hxg12ptlinha3ÁÇÉ
+l 364.97 = = = Hxg12ptlinha4ÁÇÉ
+l 381.65 = 224.97 14.04 Hxg14ptlinha1ÁÇÉ
+l 398.81 = = = Hxg14ptlinha2ÁÇÉ
+l 415.97 = = = Hxg14ptlinha3ÁÇÉ
+l 433.13 = = = Hxg14ptlinha4ÁÇÉ
+l 452.35 = 244.7 15.96 Hxg16ptlinha1ÁÇÉ
+l 472.03 = = = Hxg16ptlinha2ÁÇÉ
+l 491.59 = = = Hxg16ptlinha3ÁÇÉ
+l 511.27 = = = Hxg16ptlinha4ÁÇÉ
+l 534.79 = 284.8 20.04 Hxg20ptlinha1ÁÇÉ
+l 559.27 = = = Hxg20ptlinha2ÁÇÉ
+l 583.87 = = = Hxg20ptlinha3ÁÇÉ
+l 608.35 = = = Hxg20ptlinha4ÁÇÉ
+l 641.02 = 364.45 27.96 Hxg28ptlinha1ÁÇÉ
+l 675.46 = = = Hxg28ptlinha2ÁÇÉ
+l 709.78 = = = Hxg28ptlinha3ÁÇÉ
+l 744.1 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-courier-new
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-24
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 77.52 85.1 175.71 8.04 Hxg8ptlinha1ÁÇÉ
+l 86.54 = = = Hxg8ptlinha2ÁÇÉ
+l 95.66 = = = Hxg8ptlinha3ÁÇÉ
+l 104.78 = = = Hxg8ptlinha4ÁÇÉ
+l 114.5 = 187.01 9 Hxg9ptlinha1ÁÇÉ
+l 124.7 = = = Hxg9ptlinha2ÁÇÉ
+l 134.9 = = = Hxg9ptlinha3ÁÇÉ
+l 145.1 = = = Hxg9ptlinha4ÁÇÉ
+l 156.14 = 204.31 9.96 Hxg10ptlinha1ÁÇÉ
+l 167.54 = = = Hxg10ptlinha2ÁÇÉ
+l 178.82 = = = Hxg10ptlinha3ÁÇÉ
+l 190.22 = = = Hxg10ptlinha4ÁÇÉ
+l 201.98 = 223.08 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 213.86 = = = Hxg10.5ptlinha2ÁÇÉ
+l 225.74 = = = Hxg10.5ptlinha3ÁÇÉ
+l 237.62 = = = Hxg10.5ptlinha4ÁÇÉ
+l 249.86 = 216.28 11.04 Hxg11ptlinha1ÁÇÉ
+l 262.37 = = = Hxg11ptlinha2ÁÇÉ
+l 274.85 = = = Hxg11ptlinha3ÁÇÉ
+l 287.33 = = = Hxg11ptlinha4ÁÇÉ
+l 300.65 = 228.18 12 Hxg12ptlinha1ÁÇÉ
+l 314.21 = = = Hxg12ptlinha2ÁÇÉ
+l 327.77 = = = Hxg12ptlinha3ÁÇÉ
+l 341.45 = = = Hxg12ptlinha4ÁÇÉ
+l 356.69 = 252.05 14.04 Hxg14ptlinha1ÁÇÉ
+l 372.53 = = = Hxg14ptlinha2ÁÇÉ
+l 388.37 = = = Hxg14ptlinha3ÁÇÉ
+l 404.21 = = = Hxg14ptlinha4ÁÇÉ
+l 421.85 = 275.85 15.96 Hxg16ptlinha1ÁÇÉ
+l 439.99 = = = Hxg16ptlinha2ÁÇÉ
+l 458.11 = = = Hxg16ptlinha3ÁÇÉ
+l 476.23 = = = Hxg16ptlinha4ÁÇÉ
+l 497.71 = 323.58 20.04 Hxg20ptlinha1ÁÇÉ
+l 520.27 = = = Hxg20ptlinha2ÁÇÉ
+l 542.95 = = = Hxg20ptlinha3ÁÇÉ
+l 565.63 = = = Hxg20ptlinha4ÁÇÉ
+l 594.91 = 418.93 27.96 Hxg28ptlinha1ÁÇÉ
+l 626.62 = = = Hxg28ptlinha2ÁÇÉ
+l 658.42 = = = Hxg28ptlinha3ÁÇÉ
+l 690.1 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-garamond
+@ needs-font Garamond
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-garamond
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 77.64 85.1 151.12 8.04 Hxg8ptlinha1ÁÇÉ
+l 86.66 = = = Hxg8ptlinha2ÁÇÉ
+l 95.66 = = = Hxg8ptlinha3ÁÇÉ
+l 104.66 = = = Hxg8ptlinha4ÁÇÉ
+l 114.5 = 159.25 9 Hxg9ptlinha1ÁÇÉ
+l 124.7 = = = Hxg9ptlinha2ÁÇÉ
+l 134.78 = = = Hxg9ptlinha3ÁÇÉ
+l 144.98 = = = Hxg9ptlinha4ÁÇÉ
+l 156.02 = 171.99 9.96 Hxg10ptlinha1ÁÇÉ
+l 167.18 = = = Hxg10ptlinha2ÁÇÉ
+l 178.46 = = = Hxg10ptlinha3ÁÇÉ
+l 189.74 = = = Hxg10ptlinha4ÁÇÉ
+l 201.38 = 183.8 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 213.14 = = = Hxg10.5ptlinha2ÁÇÉ
+l 225.02 = = = Hxg10.5ptlinha3ÁÇÉ
+l 236.78 = = = Hxg10.5ptlinha4ÁÇÉ
+l 249.14 = 181.01 11.04 Hxg11ptlinha1ÁÇÉ
+l 261.5 = = = Hxg11ptlinha2ÁÇÉ
+l 273.89 = = = Hxg11ptlinha3ÁÇÉ
+l 286.25 = = = Hxg11ptlinha4ÁÇÉ
+l 299.57 = 189.62 12 Hxg12ptlinha1ÁÇÉ
+l 313.01 = = = Hxg12ptlinha2ÁÇÉ
+l 326.57 = = = Hxg12ptlinha3ÁÇÉ
+l 340.01 = = = Hxg12ptlinha4ÁÇÉ
+l 355.13 = 206.99 14.04 Hxg14ptlinha1ÁÇÉ
+l 370.85 = = = Hxg14ptlinha2ÁÇÉ
+l 386.69 = = = Hxg14ptlinha3ÁÇÉ
+l 402.41 = = = Hxg14ptlinha4ÁÇÉ
+l 419.93 = 224.37 15.96 Hxg16ptlinha1ÁÇÉ
+l 437.93 = = = Hxg16ptlinha2ÁÇÉ
+l 455.95 = = = Hxg16ptlinha3ÁÇÉ
+l 473.95 = = = Hxg16ptlinha4ÁÇÉ
+l 495.43 = 259.33 20.04 Hxg20ptlinha1ÁÇÉ
+l 517.87 = = = Hxg20ptlinha2ÁÇÉ
+l 540.43 = = = Hxg20ptlinha3ÁÇÉ
+l 562.87 = = = Hxg20ptlinha4ÁÇÉ
+l 592.39 = 328.55 27.96 Hxg28ptlinha1ÁÇÉ
+l 623.86 = = = Hxg28ptlinha2ÁÇÉ
+l 655.42 = = = Hxg28ptlinha3ÁÇÉ
+l 686.86 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-georgia
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-17
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.12 85.1 156.62 8.04 Hxg8ptlinha1ÁÇÉ
+l 87.26 = 157.71 = Hxg8ptlinha2ÁÇÉ
+l 96.38 = 157.58 = Hxg8ptlinha3ÁÇÉ
+l 105.38 = 157.7 = Hxg8ptlinha4ÁÇÉ
+l 115.46 = 165.18 9 Hxg9ptlinha1ÁÇÉ
+l 125.78 = 166.24 = Hxg9ptlinha2ÁÇÉ
+l 135.98 = 166.25 = Hxg9ptlinha3ÁÇÉ
+l 146.18 = 166.37 = Hxg9ptlinha4ÁÇÉ
+l 157.34 = 178.8 9.96 Hxg10ptlinha1ÁÇÉ
+l 168.74 = 180.11 = Hxg10ptlinha2ÁÇÉ
+l 180.02 = 180 = Hxg10ptlinha3ÁÇÉ
+l 191.42 = 180.12 = Hxg10ptlinha4ÁÇÉ
+l 203.18 = 192.05 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 215.06 = 193.37 = Hxg10.5ptlinha2ÁÇÉ
+l 227.06 = 193.35 = Hxg10.5ptlinha3ÁÇÉ
+l 238.94 = 193.49 = Hxg10.5ptlinha4ÁÇÉ
+l 251.42 = 186.35 11.04 Hxg11ptlinha1ÁÇÉ
+l 263.93 = 187.78 = Hxg11ptlinha2ÁÇÉ
+l 276.41 = = = Hxg11ptlinha3ÁÇÉ
+l 288.89 = 187.88 = Hxg11ptlinha4ÁÇÉ
+l 302.33 = 196.92 12 Hxg12ptlinha1ÁÇÉ
+l 316.01 = 198.46 = Hxg12ptlinha2ÁÇÉ
+l 329.57 = 198.37 = Hxg12ptlinha3ÁÇÉ
+l 343.25 = 198.56 = Hxg12ptlinha4ÁÇÉ
+l 358.61 = 215.84 14.04 Hxg14ptlinha1ÁÇÉ
+l 374.57 = 217.66 = Hxg14ptlinha2ÁÇÉ
+l 390.41 = 217.53 = Hxg14ptlinha3ÁÇÉ
+l 406.37 = 217.67 = Hxg14ptlinha4ÁÇÉ
+l 424.13 = 234.28 15.96 Hxg16ptlinha1ÁÇÉ
+l 442.39 = 236.34 = Hxg16ptlinha2ÁÇÉ
+l 460.51 = 236.21 = Hxg16ptlinha3ÁÇÉ
+l 478.75 = 236.45 = Hxg16ptlinha4ÁÇÉ
+l 500.59 = 275.36 20.04 Hxg20ptlinha1ÁÇÉ
+l 523.27 = 277.87 = Hxg20ptlinha2ÁÇÉ
+l 546.07 = 277.73 = Hxg20ptlinha3ÁÇÉ
+l 568.75 = 277.99 = Hxg20ptlinha4ÁÇÉ
+l 598.87 = 350.89 27.96 Hxg28ptlinha1ÁÇÉ
+l 630.7 = 354.47 = Hxg28ptlinha2ÁÇÉ
+l 662.5 = 354.25 = Hxg28ptlinha3ÁÇÉ
+l 694.3 = 354.55 = Hxg28ptlinha4ÁÇÉ
+
+=== lh-lato
+@ needs-font Lato
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-lato
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.72 85.1 155.99 8.04 Hxg8ptlinha1ÁÇÉ
+l 88.34 = = = Hxg8ptlinha2ÁÇÉ
+l 97.94 = = = Hxg8ptlinha3ÁÇÉ
+l 107.54 = = = Hxg8ptlinha4ÁÇÉ
+l 118.1 = 164.77 9 Hxg9ptlinha1ÁÇÉ
+l 128.9 = = = Hxg9ptlinha2ÁÇÉ
+l 139.7 = = = Hxg9ptlinha3ÁÇÉ
+l 150.5 = = = Hxg9ptlinha4ÁÇÉ
+l 162.26 = 179.27 9.96 Hxg10ptlinha1ÁÇÉ
+l 174.26 = = = Hxg10ptlinha2ÁÇÉ
+l 186.26 = = = Hxg10ptlinha3ÁÇÉ
+l 198.26 = = = Hxg10ptlinha4ÁÇÉ
+l 210.74 = 192.77 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 223.34 = = = Hxg10.5ptlinha2ÁÇÉ
+l 235.94 = = = Hxg10.5ptlinha3ÁÇÉ
+l 248.54 = = = Hxg10.5ptlinha4ÁÇÉ
+l 261.65 = 188.86 11.04 Hxg11ptlinha1ÁÇÉ
+l 274.85 = = = Hxg11ptlinha2ÁÇÉ
+l 288.05 = = = Hxg11ptlinha3ÁÇÉ
+l 301.25 = = = Hxg11ptlinha4ÁÇÉ
+l 315.53 = 198.32 12 Hxg12ptlinha1ÁÇÉ
+l 329.93 = = = Hxg12ptlinha2ÁÇÉ
+l 344.33 = = = Hxg12ptlinha3ÁÇÉ
+l 358.73 = = = Hxg12ptlinha4ÁÇÉ
+l 375.05 = 217.15 14.04 Hxg14ptlinha1ÁÇÉ
+l 391.85 = = = Hxg14ptlinha2ÁÇÉ
+l 408.65 = = = Hxg14ptlinha3ÁÇÉ
+l 425.45 = = = Hxg14ptlinha4ÁÇÉ
+l 444.31 = 235.88 15.96 Hxg16ptlinha1ÁÇÉ
+l 463.51 = = = Hxg16ptlinha2ÁÇÉ
+l 482.71 = = = Hxg16ptlinha3ÁÇÉ
+l 501.91 = = = Hxg16ptlinha4ÁÇÉ
+l 524.95 = 273.82 20.04 Hxg20ptlinha1ÁÇÉ
+l 548.95 = = = Hxg20ptlinha2ÁÇÉ
+l 572.95 = = = Hxg20ptlinha3ÁÇÉ
+l 596.95 = = = Hxg20ptlinha4ÁÇÉ
+l 628.9 = 349.05 27.96 Hxg28ptlinha1ÁÇÉ
+l 662.5 = = = Hxg28ptlinha2ÁÇÉ
+l 696.1 = = = Hxg28ptlinha3ÁÇÉ
+l 729.7 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-open-sans
+@ needs-font Open Sans
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-open-sans
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.32 85.1 157.13 8.04 Hxg8ptlinha1ÁÇÉ
+l 90.26 = = = Hxg8ptlinha2ÁÇÉ
+l 101.18 = = = Hxg8ptlinha3ÁÇÉ
+l 112.1 = = = Hxg8ptlinha4ÁÇÉ
+l 124.1 = 166.21 9 Hxg9ptlinha1ÁÇÉ
+l 136.34 = = = Hxg9ptlinha2ÁÇÉ
+l 148.58 = = = Hxg9ptlinha3ÁÇÉ
+l 160.82 = = = Hxg9ptlinha4ÁÇÉ
+l 174.14 = 180.68 9.96 Hxg10ptlinha1ÁÇÉ
+l 187.82 = = = Hxg10ptlinha2ÁÇÉ
+l 201.38 = = = Hxg10ptlinha3ÁÇÉ
+l 215.06 = = = Hxg10ptlinha4ÁÇÉ
+l 229.1 = 194.6 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 243.38 = = = Hxg10.5ptlinha2ÁÇÉ
+l 257.66 = = = Hxg10.5ptlinha3ÁÇÉ
+l 272.09 = = = Hxg10.5ptlinha4ÁÇÉ
+l 286.97 = 190.64 11.04 Hxg11ptlinha1ÁÇÉ
+l 301.85 = = = Hxg11ptlinha2ÁÇÉ
+l 316.85 = = = Hxg11ptlinha3ÁÇÉ
+l 331.85 = = = Hxg11ptlinha4ÁÇÉ
+l 347.93 = 199.88 12 Hxg12ptlinha1ÁÇÉ
+l 364.25 = = = Hxg12ptlinha2ÁÇÉ
+l 380.57 = = = Hxg12ptlinha3ÁÇÉ
+l 397.01 = = = Hxg12ptlinha4ÁÇÉ
+l 415.49 = 219.21 14.04 Hxg14ptlinha1ÁÇÉ
+l 434.57 = = = Hxg14ptlinha2ÁÇÉ
+l 453.55 = = = Hxg14ptlinha3ÁÇÉ
+l 472.63 = = = Hxg14ptlinha4ÁÇÉ
+l 493.87 = 238.26 15.96 Hxg16ptlinha1ÁÇÉ
+l 515.59 = = = Hxg16ptlinha2ÁÇÉ
+l 537.43 = = = Hxg16ptlinha3ÁÇÉ
+l 559.27 = = = Hxg16ptlinha4ÁÇÉ
+l 585.31 = 276.69 20.04 Hxg20ptlinha1ÁÇÉ
+l 612.55 = = = Hxg20ptlinha2ÁÇÉ
+l 639.7 = = = Hxg20ptlinha3ÁÇÉ
+l 666.94 = = = Hxg20ptlinha4ÁÇÉ
+l 702.82 = 353.21 27.96 Hxg28ptlinha1ÁÇÉ
+l 740.98 = = = Hxg28ptlinha2ÁÇÉ
+page 595.32 841.92
+l 100.82 = = = Hxg28ptlinha3ÁÇÉ
+l 138.98 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-segoe-ui
+@ needs-font Segoe UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-13
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.44 85.1 154.92 8.04 Hxg8ptlinha1ÁÇÉ
+l 90.14 = = = Hxg8ptlinha2ÁÇÉ
+l 100.7 = = = Hxg8ptlinha3ÁÇÉ
+l 111.38 = = = Hxg8ptlinha4ÁÇÉ
+l 123.14 = 163.37 9 Hxg9ptlinha1ÁÇÉ
+l 135.14 = = = Hxg9ptlinha2ÁÇÉ
+l 147.02 = = = Hxg9ptlinha3ÁÇÉ
+l 159.02 = = = Hxg9ptlinha4ÁÇÉ
+l 172.1 = 177.34 9.96 Hxg10ptlinha1ÁÇÉ
+l 185.42 = = = Hxg10ptlinha2ÁÇÉ
+l 198.74 = = = Hxg10ptlinha3ÁÇÉ
+l 211.94 = = = Hxg10ptlinha4ÁÇÉ
+l 225.74 = 190.2 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 239.78 = = = Hxg10.5ptlinha2ÁÇÉ
+l 253.7 = = = Hxg10.5ptlinha3ÁÇÉ
+l 267.77 = = = Hxg10.5ptlinha4ÁÇÉ
+l 282.29 = 186.91 11.04 Hxg11ptlinha1ÁÇÉ
+l 296.93 = = = Hxg11ptlinha2ÁÇÉ
+l 311.57 = = = Hxg11ptlinha3ÁÇÉ
+l 326.21 = = = Hxg11ptlinha4ÁÇÉ
+l 341.93 = 196.09 12 Hxg12ptlinha1ÁÇÉ
+l 357.89 = = = Hxg12ptlinha2ÁÇÉ
+l 373.85 = = = Hxg12ptlinha3ÁÇÉ
+l 389.81 = = = Hxg12ptlinha4ÁÇÉ
+l 407.93 = 214.59 14.04 Hxg14ptlinha1ÁÇÉ
+l 426.53 = = = Hxg14ptlinha2ÁÇÉ
+l 445.15 = = = Hxg14ptlinha3ÁÇÉ
+l 463.75 = = = Hxg14ptlinha4ÁÇÉ
+l 484.51 = 232.97 15.96 Hxg16ptlinha1ÁÇÉ
+l 505.87 = = = Hxg16ptlinha2ÁÇÉ
+l 527.11 = = = Hxg16ptlinha3ÁÇÉ
+l 548.35 = = = Hxg16ptlinha4ÁÇÉ
+l 573.91 = 270.17 20.04 Hxg20ptlinha1ÁÇÉ
+l 600.55 = = = Hxg20ptlinha2ÁÇÉ
+l 627.22 = = = Hxg20ptlinha3ÁÇÉ
+l 653.86 = = = Hxg20ptlinha4ÁÇÉ
+l 689.14 = 344.01 27.96 Hxg28ptlinha1ÁÇÉ
+l 726.34 = = = Hxg28ptlinha2ÁÇÉ
+l 763.54 = = = Hxg28ptlinha3ÁÇÉ
+page 595.32 841.92
+l 101.06 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-tahoma
+@ needs-font Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-19
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.72 85.1 155.34 8.04 Hxg8ptlinha1ÁÇÉ
+l 88.46 = = = Hxg8ptlinha2ÁÇÉ
+l 98.06 = = = Hxg8ptlinha3ÁÇÉ
+l 107.78 = = = Hxg8ptlinha4ÁÇÉ
+l 118.58 = 164 9 Hxg9ptlinha1ÁÇÉ
+l 129.38 = = = Hxg9ptlinha2ÁÇÉ
+l 140.3 = = = Hxg9ptlinha3ÁÇÉ
+l 151.1 = = = Hxg9ptlinha4ÁÇÉ
+l 162.98 = 178.14 9.96 Hxg10ptlinha1ÁÇÉ
+l 175.1 = = = Hxg10ptlinha2ÁÇÉ
+l 187.1 = = = Hxg10ptlinha3ÁÇÉ
+l 199.22 = = = Hxg10ptlinha4ÁÇÉ
+l 211.7 = 192.02 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 224.42 = = = Hxg10.5ptlinha2ÁÇÉ
+l 237.14 = = = Hxg10.5ptlinha3ÁÇÉ
+l 249.74 = = = Hxg10.5ptlinha4ÁÇÉ
+l 262.97 = 187.74 11.04 Hxg11ptlinha1ÁÇÉ
+l 276.17 = = = Hxg11ptlinha2ÁÇÉ
+l 289.49 = = = Hxg11ptlinha3ÁÇÉ
+l 302.81 = = = Hxg11ptlinha4ÁÇÉ
+l 316.97 = 197.02 12 Hxg12ptlinha1ÁÇÉ
+l 331.49 = = = Hxg12ptlinha2ÁÇÉ
+l 346.01 = = = Hxg12ptlinha3ÁÇÉ
+l 360.53 = = = Hxg12ptlinha4ÁÇÉ
+l 376.97 = 215.59 14.04 Hxg14ptlinha1ÁÇÉ
+l 393.89 = = = Hxg14ptlinha2ÁÇÉ
+l 410.81 = = = Hxg14ptlinha3ÁÇÉ
+l 427.73 = = = Hxg14ptlinha4ÁÇÉ
+l 446.59 = 234.19 15.96 Hxg16ptlinha1ÁÇÉ
+l 465.91 = = = Hxg16ptlinha2ÁÇÉ
+l 485.23 = = = Hxg16ptlinha3ÁÇÉ
+l 504.55 = = = Hxg16ptlinha4ÁÇÉ
+l 527.95 = 271.64 20.04 Hxg20ptlinha1ÁÇÉ
+l 552.07 = = = Hxg20ptlinha2ÁÇÉ
+l 576.19 = = = Hxg20ptlinha3ÁÇÉ
+l 600.31 = = = Hxg20ptlinha4ÁÇÉ
+l 632.5 = 346.17 27.96 Hxg28ptlinha1ÁÇÉ
+l 666.34 = = = Hxg28ptlinha2ÁÇÉ
+l 700.06 = = = Hxg28ptlinha3ÁÇÉ
+l 733.9 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office < lh-arial
+@@ 3 1
+l 78.36 85.1 153.02 8.04 Hxg8ptlinha1ÁÇÉ
+@@ 7 1
+l 116.06 = 161.51 9 Hxg9ptlinha1ÁÇÉ
+@@ 11 1
+l 158.42 = 174.75 9.96 Hxg10ptlinha1ÁÇÉ
+@@ 15 1
+l 204.86 = 187.3 10.56 Hxg10.5ptlinha1ÁÇÉ
+@@ 19 9
+l 253.58 = 183.98 11.04 Hxg11ptlinha1ÁÇÉ
+l 266.21 = = = Hxg11ptlinha2ÁÇÉ
+l 278.93 = = = Hxg11ptlinha3ÁÇÉ
+l 291.53 = = = Hxg11ptlinha4ÁÇÉ
+l 305.09 = 192.82 12 Hxg12ptlinha1ÁÇÉ
+l 318.89 = = = Hxg12ptlinha2ÁÇÉ
+l 332.69 = = = Hxg12ptlinha3ÁÇÉ
+l 346.49 = = = Hxg12ptlinha4ÁÇÉ
+l 362.21 = 210.71 14.04 Hxg14ptlinha1ÁÇÉ
+@@ 31 12
+l 428.45 = 228.55 15.96 Hxg16ptlinha1ÁÇÉ
+l 446.83 = = = Hxg16ptlinha2ÁÇÉ
+l 465.31 = = = Hxg16ptlinha3ÁÇÉ
+l 483.67 = = = Hxg16ptlinha4ÁÇÉ
+l 505.87 = 264.7 20.04 Hxg20ptlinha1ÁÇÉ
+l 528.91 = = = Hxg20ptlinha2ÁÇÉ
+l 551.83 = = = Hxg20ptlinha3ÁÇÉ
+l 574.87 = = = Hxg20ptlinha4ÁÇÉ
+l 605.35 = 336.21 27.96 Hxg28ptlinha1ÁÇÉ
+l 637.54 = = = Hxg28ptlinha2ÁÇÉ
+l 669.82 = = = Hxg28ptlinha3ÁÇÉ
+l 701.98 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-trebuchet-ms
+@ needs-font Trebuchet MS
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-trebuchet-ms
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.24 85.1 155.2 8.04 Hxg8ptlinha1ÁÇÉ
+l 87.62 = = = Hxg8ptlinha2ÁÇÉ
+l 96.86 = = = Hxg8ptlinha3ÁÇÉ
+l 106.22 = = = Hxg8ptlinha4ÁÇÉ
+l 116.42 = 163.82 9 Hxg9ptlinha1ÁÇÉ
+l 126.86 = = = Hxg9ptlinha2ÁÇÉ
+l 137.3 = = = Hxg9ptlinha3ÁÇÉ
+l 147.74 = = = Hxg9ptlinha4ÁÇÉ
+l 159.14 = 177.7 9.96 Hxg10ptlinha1ÁÇÉ
+l 170.78 = = = Hxg10ptlinha2ÁÇÉ
+l 182.42 = = = Hxg10ptlinha3ÁÇÉ
+l 193.94 = = = Hxg10ptlinha4ÁÇÉ
+l 206.18 = 191.97 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 218.42 = = = Hxg10.5ptlinha2ÁÇÉ
+l 230.54 = = = Hxg10.5ptlinha3ÁÇÉ
+l 242.78 = = = Hxg10.5ptlinha4ÁÇÉ
+l 255.38 = 187.17 11.04 Hxg11ptlinha1ÁÇÉ
+l 268.13 = = = Hxg11ptlinha2ÁÇÉ
+l 280.97 = = = Hxg11ptlinha3ÁÇÉ
+l 293.69 = = = Hxg11ptlinha4ÁÇÉ
+l 307.49 = 196.37 12 Hxg12ptlinha1ÁÇÉ
+l 321.41 = = = Hxg12ptlinha2ÁÇÉ
+l 335.33 = = = Hxg12ptlinha3ÁÇÉ
+l 349.25 = = = Hxg12ptlinha4ÁÇÉ
+l 364.97 = 214.97 14.04 Hxg14ptlinha1ÁÇÉ
+l 381.29 = = = Hxg14ptlinha2ÁÇÉ
+l 397.49 = = = Hxg14ptlinha3ÁÇÉ
+l 413.69 = = = Hxg14ptlinha4ÁÇÉ
+l 431.93 = 233.37 15.96 Hxg16ptlinha1ÁÇÉ
+l 450.55 = = = Hxg16ptlinha2ÁÇÉ
+l 469.03 = = = Hxg16ptlinha3ÁÇÉ
+l 487.63 = = = Hxg16ptlinha4ÁÇÉ
+l 510.07 = 270.63 20.04 Hxg20ptlinha1ÁÇÉ
+l 533.23 = = = Hxg20ptlinha2ÁÇÉ
+l 556.51 = = = Hxg20ptlinha3ÁÇÉ
+l 579.67 = = = Hxg20ptlinha4ÁÇÉ
+l 610.39 = 344.68 27.96 Hxg28ptlinha1ÁÇÉ
+l 642.94 = = = Hxg28ptlinha2ÁÇÉ
+l 675.46 = = = Hxg28ptlinha3ÁÇÉ
+l 707.98 = = = Hxg28ptlinha4ÁÇÉ
+
+=== lh-verdana
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-7
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lh-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.84 85.1 165.53 8.04 Hxg8ptlinha1ÁÇÉ
+l 88.58 = = = Hxg8ptlinha2ÁÇÉ
+l 98.3 = = = Hxg8ptlinha3ÁÇÉ
+l 108.02 = = = Hxg8ptlinha4ÁÇÉ
+l 118.82 = 175.33 9 Hxg9ptlinha1ÁÇÉ
+l 129.74 = = = Hxg9ptlinha2ÁÇÉ
+l 140.66 = = = Hxg9ptlinha3ÁÇÉ
+l 151.58 = = = Hxg9ptlinha4ÁÇÉ
+l 163.58 = 191.59 9.96 Hxg10ptlinha1ÁÇÉ
+l 175.7 = = = Hxg10ptlinha2ÁÇÉ
+l 187.94 = = = Hxg10ptlinha3ÁÇÉ
+l 200.06 = = = Hxg10ptlinha4ÁÇÉ
+l 212.66 = 207.71 10.56 Hxg10.5ptlinha1ÁÇÉ
+l 225.5 = = = Hxg10.5ptlinha2ÁÇÉ
+l 238.22 = = = Hxg10.5ptlinha3ÁÇÉ
+l 250.94 = = = Hxg10.5ptlinha4ÁÇÉ
+l 264.29 = 202.58 11.04 Hxg11ptlinha1ÁÇÉ
+l 277.61 = = = Hxg11ptlinha2ÁÇÉ
+l 290.93 = = = Hxg11ptlinha3ÁÇÉ
+l 304.37 = = = Hxg11ptlinha4ÁÇÉ
+l 318.77 = 213.05 12 Hxg12ptlinha1ÁÇÉ
+l 333.29 = = = Hxg12ptlinha2ÁÇÉ
+l 347.93 = = = Hxg12ptlinha3ÁÇÉ
+l 362.45 = = = Hxg12ptlinha4ÁÇÉ
+l 379.13 = 234.52 14.04 Hxg14ptlinha1ÁÇÉ
+l 396.17 = = = Hxg14ptlinha2ÁÇÉ
+l 413.21 = = = Hxg14ptlinha3ÁÇÉ
+l 430.13 = = = Hxg14ptlinha4ÁÇÉ
+l 449.11 = 255.67 15.96 Hxg16ptlinha1ÁÇÉ
+l 468.67 = = = Hxg16ptlinha2ÁÇÉ
+l 488.11 = = = Hxg16ptlinha3ÁÇÉ
+l 507.55 = = = Hxg16ptlinha4ÁÇÉ
+l 530.95 = 298.47 20.04 Hxg20ptlinha1ÁÇÉ
+l 555.31 = = = Hxg20ptlinha2ÁÇÉ
+l 579.55 = = = Hxg20ptlinha3ÁÇÉ
+l 603.91 = = = Hxg20ptlinha4ÁÇÉ
+l 636.22 = 383.72 27.96 Hxg28ptlinha1ÁÇÉ
+l 670.3 = = = Hxg28ptlinha2ÁÇÉ
+l 704.38 = = = Hxg28ptlinha3ÁÇÉ
+l 738.34 = = = Hxg28ptlinha4ÁÇÉ
+
+=== rule-aptos
+@ needs-font Aptos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-14
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 101
+<w:spacing w:line="276" w:lineRule="auto"/>
+@@ 109 5
+<w:t xml:space="preserve">1.15 — linha 1 Hxg</w:t>
+@@ 118 3
+<w:spacing w:line="276" w:lineRule="auto"/>
+@@ 123 5
+<w:t xml:space="preserve">1.15 — linha 2 Hxg</w:t>
+@@ 132 3
+<w:spacing w:line="276" w:lineRule="auto"/>
+@@ 137 5
+<w:t xml:space="preserve">1.15 — linha 3 Hxg</w:t>
+@@ 146 3
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 151 5
+<w:t xml:space="preserve">1.5 — linha 1 Hxg</w:t>
+@@ 160 3
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 165 5
+<w:t xml:space="preserve">1.5 — linha 2 Hxg</w:t>
+@@ 174 3
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 179 5
+<w:t xml:space="preserve">1.5 — linha 3 Hxg</w:t>
+@@ 188 3
+<w:spacing w:line="480" w:lineRule="auto"/>
+@@ 193 5
+<w:t xml:space="preserve">duplo — linha 1 Hxg</w:t>
+@@ 202 3
+<w:spacing w:line="480" w:lineRule="auto"/>
+@@ 207 5
+<w:t xml:space="preserve">duplo — linha 2 Hxg</w:t>
+@@ 216 3
+<w:spacing w:line="480" w:lineRule="auto"/>
+@@ 221 5
+<w:t xml:space="preserve">duplo — linha 3 Hxg</w:t>
+@@ 230 3
+<w:spacing w:line="300" w:lineRule="exact"/>
+@@ 235 5
+<w:t xml:space="preserve">exato 15pt — linha 1 Hxg</w:t>
+@@ 244 3
+<w:spacing w:line="300" w:lineRule="exact"/>
+@@ 249 5
+<w:t xml:space="preserve">exato 15pt — linha 2 Hxg</w:t>
+@@ 258 3
+<w:spacing w:line="300" w:lineRule="exact"/>
+@@ 263 5
+<w:t xml:space="preserve">exato 15pt — linha 3 Hxg</w:t>
+@@ 272 3
+<w:spacing w:line="200" w:lineRule="exact"/>
+@@ 277 5
+<w:t xml:space="preserve">exato 10pt — linha 1 Hxg</w:t>
+@@ 286 3
+<w:spacing w:line="200" w:lineRule="exact"/>
+@@ 291 5
+<w:t xml:space="preserve">exato 10pt — linha 2 Hxg</w:t>
+@@ 300 3
+<w:spacing w:line="200" w:lineRule="exact"/>
+@@ 305 5
+<w:t xml:space="preserve">exato 10pt — linha 3 Hxg</w:t>
+@@ 314 3
+<w:spacing w:line="360" w:lineRule="atLeast"/>
+@@ 319 5
+<w:t xml:space="preserve">min 18pt — linha 1 Hxg</w:t>
+@@ 328 3
+<w:spacing w:line="360" w:lineRule="atLeast"/>
+@@ 333 5
+<w:t xml:space="preserve">min 18pt — linha 2 Hxg</w:t>
+@@ 342 3
+<w:spacing w:line="360" w:lineRule="atLeast"/>
+@@ 347 5
+<w:t xml:space="preserve">min 18pt — linha 3 Hxg</w:t>
+@@ 356 3
+<w:spacing w:line="120" w:lineRule="atLeast"/>
+@@ 361 5
+<w:t xml:space="preserve">min 6pt — linha 1 Hxg</w:t>
+@@ 370 3
+<w:spacing w:line="120" w:lineRule="atLeast"/>
+@@ 375 5
+<w:t xml:space="preserve">min 6pt — linha 2 Hxg</w:t>
+@@ 384 3
+<w:spacing w:line="120" w:lineRule="atLeast"/>
+@@ 389 5
+<w:t xml:space="preserve">min 6pt — linha 3 Hxg</w:t>
+@@ 398 3
+<w:spacing w:before="240" w:after="120"/>
+@@ 403 5
+<w:t xml:space="preserve">antes 12 depois 6 — linha 1 Hxg</w:t>
+@@ 412 3
+<w:spacing w:before="240" w:after="120"/>
+@@ 417 5
+<w:t xml:space="preserve">antes 12 depois 6 — linha 2 Hxg</w:t>
+@@ 426 3
+<w:spacing w:before="240" w:after="120"/>
+@@ 431 5
+<w:t xml:space="preserve">antes 12 depois 6 — linha 3 Hxg</w:t>
+@@ 440 3
+<w:spacing w:before="100" w:beforeAutospacing="1" w:after="100" w:afterAutospacing="1"/>
+@@ 445 5
+<w:t xml:space="preserve">autospacing — linha 1 Hxg</w:t>
+@@ 454 3
+<w:spacing w:before="100" w:beforeAutospacing="1" w:after="100" w:afterAutospacing="1"/>
+@@ 459 5
+<w:t xml:space="preserve">autospacing — linha 2 Hxg</w:t>
+@@ 468 3
+<w:spacing w:before="100" w:beforeAutospacing="1" w:after="100" w:afterAutospacing="1"/>
+@@ 473 5
+<w:t xml:space="preserve">autospacing — linha 3 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 172.12 11.04 1.15-linha1Hxg
+l 96.62 = = = 1.15-linha2Hxg
+l 112.1 = = = 1.15-linha3Hxg
+l 127.46 = 166.23 = 1.5-linha1Hxg
+l 147.62 = = = 1.5-linha2Hxg
+l 167.78 = = = 1.5-linha3Hxg
+l 187.94 = 178.83 = duplo-linha1Hxg
+l 214.82 = = = duplo-linha2Hxg
+l 241.7 = = = duplo-linha3Hxg
+l 270.17 = 201.16 = exato15pt-linha1Hxg
+l 285.17 = = = exato15pt-linha2Hxg
+l 300.17 = = = exato15pt-linha3Hxg
+l 311.21 = = = exato10pt-linha1Hxg
+l 321.29 = = = exato10pt-linha2Hxg
+l 331.25 = = = exato10pt-linha3Hxg
+l 348.05 = 193.11 = min18pt-linha1Hxg
+l 366.05 = = = min18pt-linha2Hxg
+l 384.05 = = = min18pt-linha3Hxg
+l 397.49 = 187.23 = min6pt-linha1Hxg
+l 410.93 = = = min6pt-linha2Hxg
+l 424.37 = = = min6pt-linha3Hxg
+l 449.83 = 234.51 = antes12depois6-linha1Hxg
+l 475.27 = = = antes12depois6-linha2Hxg
+l 500.71 = = = antes12depois6-linha3Hxg
+l 528.19 = 210.05 = autospacing-linha1Hxg
+l 555.55 = = = autospacing-linha2Hxg
+l 583.03 = = = autospacing-linha3Hxg
+
+=== rule-arial-narrow
+@ needs-font Arial Narrow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-arial-narrow
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 161.27 11.04 1.15-linha1Hxg
+l 95.66 = = = 1.15-linha2Hxg
+l 110.18 = = = 1.15-linha3Hxg
+l 124.7 = 156.34 = 1.5-linha1Hxg
+l 143.66 = = = 1.5-linha2Hxg
+l 162.62 = = = 1.5-linha3Hxg
+l 181.58 = 165.8 = duplo-linha1Hxg
+l 206.78 = = = duplo-linha2Hxg
+l 231.98 = = = duplo-linha3Hxg
+l 258.98 = 185.86 = exato15pt-linha1Hxg
+l 274.01 = = = exato15pt-linha2Hxg
+l 289.01 = = = exato15pt-linha3Hxg
+l 300.05 = = = exato10pt-linha1Hxg
+l 310.01 = = = exato10pt-linha2Hxg
+l 319.97 = = = exato10pt-linha3Hxg
+l 337.73 = 178.3 = min18pt-linha1Hxg
+l 355.73 = = = min18pt-linha2Hxg
+l 373.73 = = = min18pt-linha3Hxg
+l 386.33 = 173.37 = min6pt-linha1Hxg
+l 398.93 = = = min6pt-linha2Hxg
+l 411.53 = = = min6pt-linha3Hxg
+l 436.13 = 214.89 = antes12depois6-linha1Hxg
+l 460.75 = = = antes12depois6-linha2Hxg
+l 485.47 = = = antes12depois6-linha3Hxg
+l 512.11 = 192.46 = autospacing-linha1Hxg
+l 538.63 = = = autospacing-linha2Hxg
+l 565.27 = = = autospacing-linha3Hxg
+
+=== rule-arial-nova-light
+@ needs-font Arial Nova Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-arial-nova-light
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.6 85.1 175.37 11.04 1.15-linha1Hxg
+l 96.98 = = = 1.15-linha2Hxg
+l 112.22 = = = 1.15-linha3Hxg
+l 127.58 = 169.25 = 1.5-linha1Hxg
+l 147.5 = = = 1.5-linha2Hxg
+l 167.54 = = = 1.5-linha3Hxg
+l 187.46 = 180.06 = duplo-linha1Hxg
+l 214.1 = = = duplo-linha2Hxg
+l 240.62 = = = duplo-linha3Hxg
+l 268.49 = 204.3 = exato15pt-linha1Hxg
+l 283.49 = = = exato15pt-linha2Hxg
+l 298.49 = = = exato15pt-linha3Hxg
+l 309.53 = = = exato10pt-linha1Hxg
+l 319.49 = = = exato10pt-linha2Hxg
+l 329.57 = = = exato10pt-linha3Hxg
+l 346.97 = 195.29 = min18pt-linha1Hxg
+l 364.97 = = = min18pt-linha2Hxg
+l 382.97 = = = min18pt-linha3Hxg
+l 396.29 = 189.18 = min6pt-linha1Hxg
+l 409.61 = = = min6pt-linha2Hxg
+l 422.93 = = = min6pt-linha3Hxg
+l 448.27 = 238.05 = antes12depois6-linha1Hxg
+l 473.59 = = = antes12depois6-linha2Hxg
+l 498.79 = = = antes12depois6-linha3Hxg
+l 526.15 = 211.62 = autospacing-linha1Hxg
+l 553.39 = = = autospacing-linha2Hxg
+l 580.75 = = = autospacing-linha3Hxg
+
+=== rule-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 178.08 11.04 1.15-linha1Hxg
+l 95.78 = = = 1.15-linha2Hxg
+l 110.3 = = = 1.15-linha3Hxg
+l 124.82 = 171.96 = 1.5-linha1Hxg
+l 143.78 = = = 1.5-linha2Hxg
+l 162.74 = = = 1.5-linha3Hxg
+l 181.82 = 183.6 = duplo-linha1Hxg
+l 207.14 = = = duplo-linha2Hxg
+l 232.46 = = = duplo-linha3Hxg
+l 259.34 = 207.84 = exato15pt-linha1Hxg
+l 274.37 = = = exato15pt-linha2Hxg
+l 289.37 = = = exato15pt-linha3Hxg
+l 300.41 = = = exato10pt-linha1Hxg
+l 310.37 = = = exato10pt-linha2Hxg
+l 320.45 = = = exato10pt-linha3Hxg
+l 338.09 = 198.84 = min18pt-linha1Hxg
+l 356.09 = = = min18pt-linha2Hxg
+l 374.09 = = = min18pt-linha3Hxg
+l 386.69 = 192.72 = min6pt-linha1Hxg
+l 399.29 = = = min6pt-linha2Hxg
+l 412.01 = = = min6pt-linha3Hxg
+l 436.61 = 243.51 = antes12depois6-linha1Hxg
+l 461.23 = = = antes12depois6-linha2Hxg
+l 485.95 = = = antes12depois6-linha3Hxg
+l 512.59 = 215.89 = autospacing-linha1Hxg
+l 539.23 = = = autospacing-linha2Hxg
+l 565.87 = = = autospacing-linha3Hxg
+
+=== rule-calibri-light
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 167.74 11.04 1.15-linha1Hxg
+l 96.74 = = = 1.15-linha2Hxg
+l 112.22 = = = 1.15-linha3Hxg
+l 127.58 = 162.22 = 1.5-linha1Hxg
+l 147.74 = = = 1.5-linha2Hxg
+l 167.9 = = = 1.5-linha3Hxg
+l 188.06 = 173.62 = duplo-linha1Hxg
+l 214.94 = = = duplo-linha2Hxg
+l 241.82 = = = duplo-linha3Hxg
+l 270.17 = 195.85 = exato15pt-linha1Hxg
+l 285.17 = = = exato15pt-linha2Hxg
+l 300.17 = = = exato15pt-linha3Hxg
+l 311.21 = = = exato10pt-linha1Hxg
+l 321.29 = = = exato10pt-linha2Hxg
+l 331.25 = = = exato10pt-linha3Hxg
+l 348.17 = 188.14 = min18pt-linha1Hxg
+l 366.17 = = = min18pt-linha2Hxg
+l 384.17 = = = min18pt-linha3Hxg
+l 397.61 = 182.63 = min6pt-linha1Hxg
+l 411.05 = = = min6pt-linha2Hxg
+l 424.49 = = = min6pt-linha3Hxg
+l 449.95 = 226.09 = antes12depois6-linha1Hxg
+l 475.39 = = = antes12depois6-linha2Hxg
+l 500.83 = = = antes12depois6-linha3Hxg
+l 528.31 = 201.7 = autospacing-linha1Hxg
+l 555.67 = = = autospacing-linha2Hxg
+l 583.15 = = = autospacing-linha3Hxg
+
+=== rule-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office < rule-calibri-light
+@@ 3 1
+l 81.24 85.1 168.58 11.04 1.15-linha1Hxg
+@@ 6 1
+l 127.58 = 163.06 = 1.5-linha1Hxg
+@@ 9 1
+l 188.06 = 174.68 = duplo-linha1Hxg
+@@ 12 1
+l 270.17 = 197.15 = exato15pt-linha1Hxg
+@@ 18 1
+l 348.17 = 189.2 = min18pt-linha1Hxg
+@@ 21 1
+l 397.61 = 183.7 = min6pt-linha1Hxg
+@@ 24 1
+l 449.95 = 227.38 = antes12depois6-linha1Hxg
+@@ 27 1
+l 528.31 = 203.14 = autospacing-linha1Hxg
+
+=== rule-cambria
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.36 85.1 174.3 11.04 1.15-linha1Hxg
+l 96.26 = = = 1.15-linha2Hxg
+l 111.14 = = = 1.15-linha3Hxg
+l 125.78 = 168.18 = 1.5-linha1Hxg
+l 145.1 = = = 1.5-linha2Hxg
+l 164.54 = = = 1.5-linha3Hxg
+l 183.98 = 180.9 = duplo-linha1Hxg
+l 209.78 = = = duplo-linha2Hxg
+l 235.58 = = = duplo-linha3Hxg
+l 262.85 = 203.8 = exato15pt-linha1Hxg
+l 277.85 = = = exato15pt-linha2Hxg
+l 292.85 = = = exato15pt-linha3Hxg
+l 303.89 = = = exato10pt-linha1Hxg
+l 313.85 = = = exato10pt-linha2Hxg
+l 323.81 = = = exato10pt-linha3Hxg
+l 341.45 = 196.51 = min18pt-linha1Hxg
+l 359.45 = = = min18pt-linha2Hxg
+l 377.45 = = = min18pt-linha3Hxg
+l 390.29 = 190.39 = min6pt-linha1Hxg
+l 403.13 = = = min6pt-linha2Hxg
+l 416.09 = = = min6pt-linha3Hxg
+l 440.95 = 235.88 = antes12depois6-linha1Hxg
+l 465.79 = = = antes12depois6-linha2Hxg
+l 490.75 = = = antes12depois6-linha3Hxg
+l 517.63 = 210.43 = autospacing-linha1Hxg
+l 544.51 = = = autospacing-linha2Hxg
+l 571.39 = = = autospacing-linha3Hxg
+
+=== rule-century-gothic
+@ needs-font Century Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-33
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.84 85.1 180.54 11.04 1.15-linha1Hxg
+l 97.46 = = = 1.15-linha2Hxg
+l 112.94 = = = 1.15-linha3Hxg
+l 128.54 = 174.42 = 1.5-linha1Hxg
+l 148.82 = = = 1.5-linha2Hxg
+l 168.98 = = = 1.5-linha3Hxg
+l 189.26 = 190.39 = duplo-linha1Hxg
+l 216.26 = = = duplo-linha2Hxg
+l 243.14 = = = duplo-linha3Hxg
+l 271.01 = 216.56 = exato15pt-linha1Hxg
+l 286.01 = = = exato15pt-linha2Hxg
+l 301.01 = = = exato15pt-linha3Hxg
+l 312.05 = = = exato10pt-linha1Hxg
+l 322.13 = = = exato10pt-linha2Hxg
+l 332.09 = = = exato10pt-linha3Hxg
+l 349.61 = 204.9 = min18pt-linha1Hxg
+l 367.61 = = = min18pt-linha2Hxg
+l 385.61 = = = min18pt-linha3Hxg
+l 399.05 = 198.78 = min6pt-linha1Hxg
+l 412.61 = = = min6pt-linha2Hxg
+l 426.05 = = = min6pt-linha3Hxg
+l 451.51 = 251.85 = antes12depois6-linha1Hxg
+l 477.07 = = = antes12depois6-linha2Hxg
+l 502.51 = = = antes12depois6-linha3Hxg
+l 530.11 = 227.11 = autospacing-linha1Hxg
+l 557.47 = = = autospacing-linha2Hxg
+l 584.95 = = = autospacing-linha3Hxg
+
+=== rule-courier-new
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-24
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.92 85.1 203.5 11.04 1.15-linha1Hxg
+l 94.34 = = = 1.15-linha2Hxg
+l 108.62 = = = 1.15-linha3Hxg
+l 123.02 = 196.9 = 1.5-linha1Hxg
+l 141.62 = = = 1.5-linha2Hxg
+l 160.34 = = = 1.5-linha3Hxg
+l 179.06 = 210.1 = duplo-linha1Hxg
+l 204.02 = = = duplo-linha2Hxg
+l 228.86 = = = duplo-linha3Hxg
+l 256.7 = 243.1 = exato15pt-linha1Hxg
+l 271.73 = = = exato15pt-linha2Hxg
+l 286.73 = = = exato15pt-linha3Hxg
+l 297.77 = = = exato10pt-linha1Hxg
+l 307.73 = = = exato10pt-linha2Hxg
+l 317.81 = = = exato10pt-linha3Hxg
+l 334.37 = 229.9 = min18pt-linha1Hxg
+l 352.37 = = = min18pt-linha2Hxg
+l 370.37 = = = min18pt-linha3Hxg
+l 382.85 = 223.3 = min6pt-linha1Hxg
+l 395.33 = = = min6pt-linha2Hxg
+l 407.81 = = = min6pt-linha3Hxg
+l 432.29 = 289.33 = antes12depois6-linha1Hxg
+l 456.67 = = = antes12depois6-linha2Hxg
+l 481.15 = = = antes12depois6-linha3Hxg
+l 507.67 = 249.7 = autospacing-linha1Hxg
+l 534.07 = = = autospacing-linha2Hxg
+l 560.59 = = = autospacing-linha3Hxg
+
+=== rule-garamond
+@ needs-font Garamond
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-garamond
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 80.4 85.1 169.53 11.04 1.15-linha1Hxg
+l 94.7 = = = 1.15-linha2Hxg
+l 108.98 = = = 1.15-linha3Hxg
+l 123.02 = 164.37 = 1.5-linha1Hxg
+l 141.62 = = = 1.5-linha2Hxg
+l 160.22 = = = 1.5-linha3Hxg
+l 178.7 = 176.24 = duplo-linha1Hxg
+l 203.54 = = = duplo-linha2Hxg
+l 228.26 = = = duplo-linha3Hxg
+l 255.5 = 196.4 = exato15pt-linha1Hxg
+l 270.53 = = = exato15pt-linha2Hxg
+l 285.53 = = = exato15pt-linha3Hxg
+l 296.57 = = = exato10pt-linha1Hxg
+l 306.53 = = = exato10pt-linha2Hxg
+l 316.61 = = = exato10pt-linha3Hxg
+l 333.65 = 190.17 = min18pt-linha1Hxg
+l 351.65 = = = min18pt-linha2Hxg
+l 369.65 = = = min18pt-linha3Hxg
+l 382.01 = 185.01 = min6pt-linha1Hxg
+l 394.37 = = = min6pt-linha2Hxg
+l 406.73 = = = min6pt-linha3Hxg
+l 431.09 = 224.96 = antes12depois6-linha1Hxg
+l 455.59 = = = antes12depois6-linha2Hxg
+l 479.95 = = = antes12depois6-linha3Hxg
+l 506.35 = 202.04 = autospacing-linha1Hxg
+l 532.63 = = = autospacing-linha2Hxg
+l 559.03 = = = autospacing-linha3Hxg
+
+=== rule-georgia
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-17
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 80.88 85.1 172.95 11.04 1.15-linha1Hxg
+l 95.3 = 174.26 = 1.15-linha2Hxg
+l 109.7 = 174.27 = 1.15-linha3Hxg
+l 124.1 = 168.13 = 1.5-linha1Hxg
+l 142.82 = 169.57 = 1.5-linha2Hxg
+l 161.54 = 169.58 = 1.5-linha3Hxg
+l 180.26 = 182.64 = duplo-linha1Hxg
+l 205.34 = 184.09 = duplo-linha2Hxg
+l 230.3 = 183.98 = duplo-linha3Hxg
+l 257.18 = 204.14 = exato15pt-linha1Hxg
+l 272.21 = 205.45 = exato15pt-linha2Hxg
+l 287.21 = 205.46 = exato15pt-linha3Hxg
+l 298.25 = 205.1 = exato10pt-linha1Hxg
+l 308.33 = 206.41 = exato10pt-linha2Hxg
+l 318.29 = 206.42 = exato10pt-linha3Hxg
+l 335.81 = 198.15 = min18pt-linha1Hxg
+l 353.81 = 199.46 = min18pt-linha2Hxg
+l 371.81 = 199.47 = min18pt-linha3Hxg
+l 384.29 = 193.1 = min6pt-linha1Hxg
+l 396.89 = 194.41 = min6pt-linha2Hxg
+l 409.37 = 194.42 = min6pt-linha3Hxg
+l 433.85 = 237.51 = antes12depois6-linha1Hxg
+l 458.35 = 238.82 = antes12depois6-linha2Hxg
+l 482.83 = 238.83 = antes12depois6-linha3Hxg
+l 509.35 = 213.13 = autospacing-linha1Hxg
+l 535.87 = 214.45 = autospacing-linha2Hxg
+l 562.39 = 214.46 = autospacing-linha3Hxg
+
+=== rule-lato
+@ needs-font Lato
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-lato
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.6 85.1 175.61 11.04 1.15-linha1Hxg
+l 96.86 = = = 1.15-linha2Hxg
+l 111.98 = = = 1.15-linha3Hxg
+l 127.22 = 169.25 = 1.5-linha1Hxg
+l 147.02 = = = 1.5-linha2Hxg
+l 166.82 = = = 1.5-linha3Hxg
+l 186.62 = 181.13 = duplo-linha1Hxg
+l 213.02 = = = duplo-linha2Hxg
+l 239.42 = = = duplo-linha3Hxg
+l 267.05 = 206.45 = exato15pt-linha1Hxg
+l 282.05 = = = exato15pt-linha2Hxg
+l 297.05 = = = exato15pt-linha3Hxg
+l 308.09 = = = exato10pt-linha1Hxg
+l 318.05 = = = exato10pt-linha2Hxg
+l 328.13 = = = exato10pt-linha3Hxg
+l 345.65 = 197.35 = min18pt-linha1Hxg
+l 363.65 = = = min18pt-linha2Hxg
+l 381.65 = = = min18pt-linha3Hxg
+l 394.85 = 190.97 = min6pt-linha1Hxg
+l 408.05 = = = min6pt-linha2Hxg
+l 421.25 = = = min6pt-linha3Hxg
+l 446.47 = 239.36 = antes12depois6-linha1Hxg
+l 471.67 = = = antes12depois6-linha2Hxg
+l 496.87 = = = antes12depois6-linha3Hxg
+l 524.11 = 211.75 = autospacing-linha1Hxg
+l 551.23 = = = autospacing-linha2Hxg
+l 578.47 = = = autospacing-linha3Hxg
+
+=== rule-open-sans
+@ needs-font Open Sans
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-open-sans
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 82.56 85.1 180.63 11.04 1.15-linha1Hxg
+l 99.86 = = = 1.15-linha2Hxg
+l 117.14 = = = 1.15-linha3Hxg
+l 134.3 = 174.28 = 1.5-linha1Hxg
+l 156.74 = = = 1.5-linha2Hxg
+l 179.3 = = = 1.5-linha3Hxg
+l 201.74 = 188.44 = duplo-linha1Hxg
+l 231.74 = = = duplo-linha2Hxg
+l 261.65 = = = duplo-linha3Hxg
+l 291.89 = 213.26 = exato15pt-linha1Hxg
+l 306.89 = = = exato15pt-linha2Hxg
+l 321.89 = = = exato15pt-linha3Hxg
+l 332.93 = = = exato10pt-linha1Hxg
+l 342.89 = = = exato10pt-linha2Hxg
+l 352.97 = = = exato10pt-linha3Hxg
+l 369.65 = 204.63 = min18pt-linha1Hxg
+l 387.65 = = = min18pt-linha2Hxg
+l 405.65 = = = min18pt-linha3Hxg
+l 420.65 = 198.27 = min6pt-linha1Hxg
+l 435.65 = = = min6pt-linha2Hxg
+l 450.55 = = = min6pt-linha3Hxg
+l 477.55 = 248.7 = antes12depois6-linha1Hxg
+l 504.55 = = = antes12depois6-linha2Hxg
+l 531.55 = = = antes12depois6-linha3Hxg
+l 560.59 = 220.97 = autospacing-linha1Hxg
+l 589.51 = = = autospacing-linha2Hxg
+l 618.58 = = = autospacing-linha3Hxg
+
+=== rule-segoe-ui
+@ needs-font Segoe UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-13
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 82.68 85.1 176.15 11.04 1.15-linha1Hxg
+l 99.62 = = = 1.15-linha2Hxg
+l 116.42 = = = 1.15-linha3Hxg
+l 133.22 = 170.3 = 1.5-linha1Hxg
+l 155.18 = = = 1.5-linha2Hxg
+l 177.14 = = = 1.5-linha3Hxg
+l 199.1 = 184.34 = duplo-linha1Hxg
+l 228.38 = = = duplo-linha2Hxg
+l 257.54 = = = duplo-linha3Hxg
+l 286.97 = 207.59 = exato15pt-linha1Hxg
+l 301.97 = = = exato15pt-linha2Hxg
+l 316.97 = = = exato15pt-linha3Hxg
+l 328.01 = = = exato10pt-linha1Hxg
+l 338.09 = = = exato10pt-linha2Hxg
+l 348.05 = = = exato10pt-linha3Hxg
+l 365.21 = 199.43 = min18pt-linha1Hxg
+l 383.21 = = = min18pt-linha2Hxg
+l 401.21 = = = min18pt-linha3Hxg
+l 415.85 = 193.58 = min6pt-linha1Hxg
+l 430.49 = = = min6pt-linha2Hxg
+l 445.15 = = = min6pt-linha3Hxg
+l 471.79 = 241.37 = antes12depois6-linha1Hxg
+l 498.43 = = = antes12depois6-linha2Hxg
+l 525.07 = = = antes12depois6-linha3Hxg
+l 553.75 = 215.15 = autospacing-linha1Hxg
+l 582.31 = = = autospacing-linha2Hxg
+l 610.99 = = = autospacing-linha3Hxg
+
+=== rule-tahoma
+@ needs-font Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-19
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.84 85.1 177.58 11.04 1.15-linha1Hxg
+l 97.22 = = = 1.15-linha2Hxg
+l 112.46 = = = 1.15-linha3Hxg
+l 127.7 = 171.58 = 1.5-linha1Hxg
+l 147.62 = = = 1.5-linha2Hxg
+l 167.54 = = = 1.5-linha3Hxg
+l 187.46 = 182.98 = duplo-linha1Hxg
+l 213.98 = = = duplo-linha2Hxg
+l 240.62 = = = duplo-linha3Hxg
+l 268.13 = 208.06 = exato15pt-linha1Hxg
+l 283.13 = = = exato15pt-linha2Hxg
+l 298.13 = = = exato15pt-linha3Hxg
+l 309.17 = = = exato10pt-linha1Hxg
+l 319.13 = = = exato10pt-linha2Hxg
+l 329.21 = = = exato10pt-linha3Hxg
+l 346.85 = 199.3 = min18pt-linha1Hxg
+l 364.85 = = = min18pt-linha2Hxg
+l 382.85 = = = min18pt-linha3Hxg
+l 396.17 = 193.3 = min6pt-linha1Hxg
+l 409.37 = = = min6pt-linha2Hxg
+l 422.69 = = = min6pt-linha3Hxg
+l 448.03 = 242.17 = antes12depois6-linha1Hxg
+l 473.23 = = = antes12depois6-linha2Hxg
+l 498.55 = = = antes12depois6-linha3Hxg
+l 525.91 = 214.42 = autospacing-linha1Hxg
+l 553.15 = = = autospacing-linha2Hxg
+l 580.39 = = = autospacing-linha3Hxg
+
+=== rule-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office < rule-arial
+@@ 3 1
+l 81.12 85.1 172.76 11.04 1.15-linha1Hxg
+@@ 6 1
+l 124.82 = 167.25 = 1.5-linha1Hxg
+@@ 9 4
+l 181.7 = 178.5 = duplo-linha1Hxg
+l 207.02 = = = duplo-linha2Hxg
+l 232.34 = = = duplo-linha3Hxg
+l 259.34 = 199.64 = exato15pt-linha1Hxg
+@@ 18 7
+l 337.97 = 192.92 = min18pt-linha1Hxg
+l 355.97 = = = min18pt-linha2Hxg
+l 373.97 = = = min18pt-linha3Hxg
+l 386.57 = 187.41 = min6pt-linha1Hxg
+l 399.17 = = = min6pt-linha2Hxg
+l 411.89 = = = min6pt-linha3Hxg
+l 436.61 = 229.5 = antes12depois6-linha1Hxg
+@@ 27 1
+l 512.59 = 205.98 = autospacing-linha1Hxg
+
+=== rule-trebuchet-ms
+@ needs-font Trebuchet MS
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-trebuchet-ms
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 175.77 11.04 1.15-linha1Hxg
+l 95.9 = = = 1.15-linha2Hxg
+l 110.54 = = = 1.15-linha3Hxg
+l 125.42 = 170.01 = 1.5-linha1Hxg
+l 144.5 = = = 1.5-linha2Hxg
+l 163.7 = = = 1.5-linha3Hxg
+l 182.9 = 181.89 = duplo-linha1Hxg
+l 208.34 = = = duplo-linha2Hxg
+l 233.9 = = = duplo-linha3Hxg
+l 261.02 = 207.33 = exato15pt-linha1Hxg
+l 276.05 = = = exato15pt-linha2Hxg
+l 291.05 = = = exato15pt-linha3Hxg
+l 302.09 = = = exato10pt-linha1Hxg
+l 312.17 = = = exato10pt-linha2Hxg
+l 322.13 = = = exato10pt-linha3Hxg
+l 339.65 = 198.09 = min18pt-linha1Hxg
+l 357.65 = = = min18pt-linha2Hxg
+l 375.65 = = = min18pt-linha3Hxg
+l 388.37 = 192.33 = min6pt-linha1Hxg
+l 401.21 = = = min6pt-linha2Hxg
+l 413.93 = = = min6pt-linha3Hxg
+l 438.77 = 240 = antes12depois6-linha1Hxg
+l 463.51 = = = antes12depois6-linha2Hxg
+l 488.23 = = = antes12depois6-linha3Hxg
+l 515.11 = 212.83 = autospacing-linha1Hxg
+l 541.87 = = = autospacing-linha2Hxg
+l 568.63 = = = autospacing-linha3Hxg
+
+=== rule-verdana
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-7
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rule-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.84 85.1 190.81 11.04 1.15-linha1Hxg
+l 97.34 = = = 1.15-linha2Hxg
+l 112.7 = = = 1.15-linha3Hxg
+l 128.06 = 183.85 = 1.5-linha1Hxg
+l 148.1 = = = 1.5-linha2Hxg
+l 168.14 = = = 1.5-linha3Hxg
+l 188.3 = 196.09 = duplo-linha1Hxg
+l 215.06 = = = duplo-linha2Hxg
+l 241.82 = = = duplo-linha3Hxg
+l 269.45 = 225.49 = exato15pt-linha1Hxg
+l 284.45 = = = exato15pt-linha2Hxg
+l 299.45 = = = exato15pt-linha3Hxg
+l 310.49 = = = exato10pt-linha1Hxg
+l 320.45 = = = exato10pt-linha2Hxg
+l 330.41 = = = exato10pt-linha3Hxg
+l 348.17 = 215.53 = min18pt-linha1Hxg
+l 366.17 = = = min18pt-linha2Hxg
+l 384.17 = = = min18pt-linha3Hxg
+l 397.49 = 208.45 = min6pt-linha1Hxg
+l 410.81 = = = min6pt-linha2Hxg
+l 424.13 = = = min6pt-linha3Hxg
+l 449.59 = 264.28 = antes12depois6-linha1Hxg
+l 474.91 = = = antes12depois6-linha2Hxg
+l 500.35 = = = antes12depois6-linha3Hxg
+l 527.71 = 232.09 = autospacing-linha1Hxg
+l 555.07 = = = autospacing-linha2Hxg
+l 582.43 = = = autospacing-linha3Hxg
+
+=== wrap-aptos
+@ needs-font Aptos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-14
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="120"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+</w:rPr>
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação.</w:t>
+</w:r>
+</w:p>
+@+ 4 9
+<w:t xml:space="preserve">Os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório.</w:t>
+@+ 14 11
+<w:t xml:space="preserve">As em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro.</w:t>
+@+ 26 8
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@+ 36 12
+</w:rPr>
+<w:t xml:space="preserve">Não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+@+ 50 11
+<w:t xml:space="preserve">Procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@+ 62 8
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 60 10
+@+ 82 3
+@+ 73 12
+<w:t xml:space="preserve">Execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 79.32 85.1 486.94 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 90.38 = 487.22 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 101.3 = 503.07 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 112.34 = 493.8 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 123.38 = 453.78 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 140.3 = 476.98 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 151.22 = 509.03 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 162.26 = 486.1 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 173.18 = 493.92 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 184.22 = 462.11 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 201.14 = 481.74 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 212.18 = 493.47 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 223.22 = 494.12 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 234.14 = 496.44 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 245.18 = 467.49 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 264.05 = 504.49 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 277.49 = 499.24 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 290.81 = 509.21 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 304.25 = 488.63 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 317.69 = 503.07 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 331.13 = 457.81 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 350.57 = 487.14 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 364.01 = 500.77 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 377.45 = 508.84 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 390.89 = 478.84 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 404.33 = 501.3 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 417.77 = 487.28 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 437.09 = 490.21 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 450.55 = 463.4 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 463.99 = 498.68 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 477.43 = 492.76 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 490.87 = 480.36 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 504.31 = 509.32 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 517.75 = 129.22 = umaque.
+l 538.15 = 466.37 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 552.79 = 485.08 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 567.43 = 486.16 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 582.07 = 457.2 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 596.71 = 499.8 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 611.35 = 490.69 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 626.02 = 384.11 = umaquerelatórioprazoatendimentoinformaçãoasemà.
+l 646.66 = 487.27 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 661.3 = 471.42 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 675.94 = 501.56 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 690.58 = 501.05 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 705.34 = 461.6 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 719.98 = 472.16 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 734.62 = 392.84 = conformecomregistroúltimotécnicaseráclienteumaque.
+page 595.32 841.92
+l 82.08 = 472.52 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 96.74 = 467.48 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 111.5 = 494.02 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 126.14 = 490.41 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 140.78 = 497.15 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 155.42 = 458.04 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 170.06 = 419.34 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-arial-narrow
+@ needs-font Arial Narrow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-arial-narrow
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 491.53 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 89.54 = 489.46 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 99.98 = 483.73 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 110.3 = 493.74 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 120.62 = 154.92 = qualidadeaprovação.
+l 136.94 = 490.36 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 147.26 = 500.53 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 157.58 = 488.75 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 167.9 = 508.8 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 178.22 = 127.57 = querelatório.
+l 194.54 = 489.57 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 204.86 = 508.8 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 215.18 = 506.71 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 225.5 = 505.42 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 235.82 = 111.24 = registro.
+l 254.06 = 497.01 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 266.69 = 507.35 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 279.41 = 505.66 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 292.01 = 490.55 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 304.61 = 499.48 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 323.21 = 490.01 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 335.81 = 481.7 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 348.53 = 488.67 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 361.13 = 470.82 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 373.73 = 481.7 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 386.33 = 166.13 = informaçãoasemà.
+l 404.93 = 491.02 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 417.65 = 493.33 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 430.25 = 457.97 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 442.87 = 490.06 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 455.47 = 493.33 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 468.07 = 170.68 = seráclienteumaque.
+l 487.63 = 488.81 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 501.43 = 498.49 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 515.23 = 470.43 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 528.91 = 498.43 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 542.71 = 494.59 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 556.51 = 314.99 = querelatórioprazoatendimentoinformaçãoasemà.
+l 576.31 = 482.72 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 589.99 = 476.48 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 603.79 = 486.3 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 617.59 = 495.35 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 631.42 = 501.42 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 645.22 = 341.77 = conformecomregistroúltimotécnicaseráclienteumaque.
+l 664.9 = 477.59 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 678.7 = 485.86 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 692.5 = 495.81 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 706.18 = 501.42 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 719.98 = 461.84 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 733.78 = 366.43 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-arial-nova-light
+@ needs-font Arial Nova Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-arial-nova-light
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.68 85.1 484.65 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 90.62 = 486.69 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 101.54 = 498.71 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 112.34 = 492.54 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 123.26 = 452.69 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 140.18 = 479.31 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 150.98 = 504.8 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 161.9 = 483.22 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 172.82 = 493.93 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 183.74 = 457.02 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 200.54 = 482.82 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 211.46 = 491.66 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 222.38 = 489.74 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 233.18 = 496.07 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 244.1 = 465.42 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 262.97 = 506.17 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 276.29 = 498.89 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 289.61 = 502.84 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 302.93 = 486.45 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 316.13 = 503.06 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 329.45 = 455.15 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 348.77 = 486.41 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 362.09 = 496.29 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 375.41 = 504.27 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 388.73 = 480.11 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 402.05 = 499.07 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 415.37 = 481.58 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 434.57 = 489.86 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 447.91 = 462 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 461.23 = 493.01 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 474.55 = 492.12 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 487.87 = 479.38 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 501.19 = 505.1 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 514.51 = 128.39 = umaque.
+l 534.79 = 464.98 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 549.19 = 506.24 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 563.71 = 491.66 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 578.23 = 493.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 592.75 = 465.53 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 607.27 = 495.77 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 621.82 = 332.65 = relatórioprazoatendimentoinformaçãoasemà.
+l 642.34 = 487.06 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 656.86 = 471.68 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 671.38 = 495.85 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 685.9 = 497.45 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 700.42 = 462.71 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 714.94 = 470.12 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 729.46 = 388.42 = conformecomregistroúltimotécnicaseráclienteumaque.
+l 749.98 = 470.83 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 764.5 = 462.79 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+page 595.32 841.92
+l 82.56 = 490.92 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 97.1 = 490.44 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 111.62 = 494.45 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 126.14 = 452.7 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 140.66 = 417.01 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 498.66 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 89.66 = 500.7 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 99.98 = 477.48 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 110.3 = 497.19 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 120.62 = 463.16 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 131.06 = 128.89 = aprovação.
+l 147.38 = 493.25 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 157.7 = 501.15 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 168.02 = 477.35 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 178.46 = 500.7 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 188.78 = 477.19 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 199.1 = 119.41 = relatório.
+l 215.42 = 495.73 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 225.86 = 506.15 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 236.18 = 504.48 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 246.5 = 489.24 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 256.82 = 498.25 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 275.21 = 499.3 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 287.81 = 498.76 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 300.41 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 313.13 = 455.83 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 325.73 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 338.45 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 351.05 = 196.59 = conformecomregistro.
+l 369.65 = 500.68 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 382.37 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 394.97 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 407.69 = 503.57 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 420.29 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 432.89 = 506.68 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 445.63 = 183.9 = informaçãoasemà.
+l 464.23 = 504.69 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 476.95 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 489.55 = 506.68 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 502.15 = 506.61 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 514.87 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 527.47 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 540.19 = 164.96 = clienteumaque.
+l 559.75 = 478.57 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 573.55 = 493.19 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 587.35 = 497.93 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 601.15 = 468.85 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 614.95 = 453.25 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 628.78 = 493.19 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 642.58 = 456.7 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 662.38 = 501.32 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 676.18 = 484.09 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 689.98 = 463.34 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 703.78 = 466.25 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 717.58 = 500 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 731.38 = 484.09 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 745.18 = 466.16 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+page 595.32 841.92
+l 82.08 = 484.39 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 95.9 = 475.38 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 109.7 = 504.55 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 123.5 = 504.99 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 137.3 = 507.61 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 151.1 = 465.29 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 164.9 = 428.14 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-calibri-light
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.44 85.1 496.48 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 90.5 = 488.45 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 101.42 = 480.73 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 112.46 = 498.57 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 123.5 = 323.07 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 140.42 = 485.15 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 151.34 = 497.57 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 162.38 = 496.86 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 173.3 = 475.22 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 184.34 = 333.69 = conformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 201.26 = 483.08 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 212.3 = 508.42 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 223.34 = 506.16 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 234.26 = 483.94 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 245.3 = 312.84 = aprovaçãogestãocontroleresponsávelconformecomregistro.
+l 264.17 = 476.86 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 277.61 = 506.9 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 290.93 = 469.37 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 304.37 = 477.54 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 317.81 = 497.44 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 331.25 = 363.49 = aprovaçãogestãocontroleresponsávelconformecomregistro.
+l 350.69 = 487.62 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 364.13 = 508.81 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 377.57 = 477.79 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 391.01 = 497.44 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 404.45 = 501.51 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 417.89 = 320.6 = querelatórioprazoatendimentoinformaçãoasemà.
+l 437.21 = 483.09 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 450.67 = 478.54 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 464.11 = 495.68 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 477.55 = 501.3 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 490.99 = 500.12 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 504.43 = 348.37 = conformecomregistroúltimotécnicaseráclienteumaque.
+l 524.83 = 489.56 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 539.47 = 507.92 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 554.11 = 505.52 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 568.75 = 496.56 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 583.39 = 506.71 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 598.03 = 495.37 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 618.7 = 495.43 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 633.34 = 464.96 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 647.98 = 508.75 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 662.74 = 499.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 677.38 = 482.95 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 692.02 = 480.3 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 706.66 = 164.69 = clienteumaque.
+l 727.3 = 490.9 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 741.94 = 459.23 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 756.58 = 499.82 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+page 595.32 841.92
+l 82.2 = 482.95 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 96.86 = 480.3 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 111.62 = 470.53 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 126.26 = 228.31 = contratoprocedimentoosde.
+
+=== wrap-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.44 85.1 500.85 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 90.5 = 492.68 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 101.42 = 485.02 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 112.46 = 502.7 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 123.5 = 326.11 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 140.42 = 489.27 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 151.34 = 501.93 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 162.38 = 501.28 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 173.3 = 479.65 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 184.34 = 336.56 = conformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 201.26 = 487.2 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 212.3 = 487.03 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 223.34 = 482.69 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 234.26 = 503.6 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 245.3 = 353.55 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 264.17 = 480.91 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 277.61 = 471.84 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 290.93 = 486.17 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 304.37 = 509.29 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 317.81 = 502.06 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 331.25 = 366.66 = aprovaçãogestãocontroleresponsávelconformecomregistro.
+l 350.69 = 492.55 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 364.13 = 486.17 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 377.57 = 509.52 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 391.01 = 502.06 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 404.45 = 506.29 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 417.89 = 323.5 = querelatórioprazoatendimentoinformaçãoasemà.
+l 437.21 = 487.34 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 450.67 = 482.9 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 464.11 = 500.5 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 477.55 = 505.51 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 490.99 = 505.21 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 504.43 = 351.17 = conformecomregistroúltimotécnicaseráclienteumaque.
+l 524.83 = 494.29 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 539.47 = 490.82 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 554.11 = 459.98 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 568.75 = 499.83 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 583.39 = 469.4 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 598.03 = 447.52 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 612.67 = 248.88 = atendimentoinformaçãoasemà.
+l 633.34 = 499.6 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 647.98 = 469.4 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 662.74 = 447.52 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 677.38 = 472.99 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 692.02 = 509.66 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 706.66 = 499.57 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 721.3 = 226.68 = técnicaseráclienteumaque.
+l 741.94 = 495.43 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 756.58 = 463.56 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+page 595.32 841.92
+l 82.2 = 504.05 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 96.86 = 487.64 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 111.62 = 484.51 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 126.26 = 475.33 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 140.9 = 229.81 = contratoprocedimentoosde.
+
+=== wrap-cambria
+@ why font: Caladea is in 1/1000 em, and its rounded metrics add up to 0.4 pt over a page of Cambria
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.32 85.1 481.8 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 89.9 = 475.18 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 100.46 = 497.1 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 111.02 = 486.6 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 121.58 = 442.75 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 138.14 = 504.7 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 148.7 = 496.86 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 159.26 = 486.79 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 169.82 = 501.91 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 180.38 = 395.71 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 196.94 = 501.71 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 207.5 = 504.85 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 217.94 = 499.14 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 228.5 = 500.19 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 239.06 = 384.62 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 257.54 = 495.23 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 270.53 = 487.34 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 283.37 = 504.41 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 296.33 = 482.68 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 309.17 = 489.47 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 322.13 = 451.44 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 340.97 = 508.68 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 353.93 = 504.41 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 366.77 = 482.7 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 379.73 = 489.47 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 392.57 = 482.54 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 405.41 = 447.96 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 424.37 = 503.22 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 437.21 = 499.7 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 450.19 = 493.9 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 463.03 = 481.23 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 475.99 = 487.34 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 488.83 = 462.91 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 508.75 = 455.29 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 522.79 = 503.11 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 536.83 = 491.18 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 550.87 = 483.57 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 565.03 = 500.03 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 579.07 = 496.91 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 593.11 = 285.94 = prazoatendimentoinformaçãoasemà.
+l 613.15 = 476.14 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 627.34 = 461.33 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 641.38 = 496.91 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 655.42 = 494.97 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 669.46 = 501.35 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 683.62 = 487.68 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 697.66 = 311.14 = registroúltimotécnicaseráclienteumaque.
+l 717.7 = 462.14 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 731.74 = 464.2 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 745.9 = 486.79 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 759.94 = 477.69 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+page 595.32 841.92
+l 82.2 = 487.68 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 96.38 = 456.35 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 110.42 = 412.57 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-century-gothic
+@ needs-font Century Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-33
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.8 85.1 449.24 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 90.86 = 492.47 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 101.9 = 490.01 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 112.94 = 492.83 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 123.98 = 502.69 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 135.02 = 396.08 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 152.06 = 476.81 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 163.1 = 505.34 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 174.14 = 497.73 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 185.18 = 476.88 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 196.22 = 478.19 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 207.26 = 385.6 = conformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 224.3 = 486.07 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 235.34 = 481.23 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 246.38 = 503.99 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 257.42 = 481.96 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 268.49 = 464.1 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 279.53 = 413.43 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 298.61 = 493.16 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 312.05 = 487.77 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 325.49 = 483.56 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 339.05 = 496.89 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 352.49 = 492.56 = asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 366.05 = 487.77 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 379.49 = 486.45 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 398.93 = 491.03 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 412.49 = 504.36 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 425.93 = 507.84 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 439.49 = 483.87 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 452.95 = 464.96 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 466.39 = 504.36 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 479.95 = 465.47 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 499.39 = 473.12 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 512.83 = 492.38 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 526.39 = 492.21 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 539.83 = 502.52 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 553.39 = 474.09 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 566.83 = 492.38 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 580.27 = 492.21 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 593.83 = 108.77 = que.
+l 614.35 = 463 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 629.02 = 474.18 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 643.78 = 507.85 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 658.54 = 480.41 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 673.18 = 494.82 = empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 687.94 = 461.92 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 702.58 = 504.04 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 717.34 = 373.01 = relatórioprazoatendimentoinformaçãoasemà.
+l 738.1 = 508.32 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 752.74 = 485.5 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 767.5 = 500.16 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+page 595.32 841.92
+l 82.92 = 468.88 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 97.7 = 479.3 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 112.34 = 493.16 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 127.1 = 505.58 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 141.86 = 343.94 = registroúltimotécnicaseráclienteumaque.
+l 162.5 = 460.6 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 177.26 = 504.04 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 191.9 = 459.64 = relatórioprazoatendimentoinformaçãoasemàperíododados
+l 206.66 = 479.4 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 221.3 = 499.52 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 236.06 = 493.91 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 250.82 = 495.53 = técnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 265.61 = 400.76 = asemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-courier-new
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-24
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.24 85.1 500.26 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 88.46 = 467.81 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 98.66 = = = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 108.86 = 457.04 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 119.06 = 457.06 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 129.26 = 467.81 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 139.46 = 385.48 = serviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 155.66 = 467.98 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 165.86 = 462.29 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 176.06 = 478.66 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 186.26 = 484.04 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 196.46 = 473.26 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 206.66 = 484.64 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 216.86 = 380.08 = registroúltimotécnicaseráclienteumaquerelatório.
+l 233.06 = 505.66 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 243.26 = 457.01 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 253.46 = 484.18 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 263.69 = 489.49 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 273.89 = 505.66 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 284.09 = 462.46 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 294.29 = 315.28 = controleresponsávelconformecomregistro.
+l 312.05 = 473.89 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresa
+l 324.53 = 506.74 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 337.01 = 486.73 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 349.49 = 460.48 = conformecomregistroúltimotécnicaseráclienteumaque
+l 361.97 = 480.01 = relatórioprazoatendimentoinformaçãoasemàperíododados
+l 374.45 = 480.34 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 386.81 = 447.49 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 399.29 = 481.05 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 411.77 = 142.04 = registro.
+l 430.25 = 473.89 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 442.75 = 481.05 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 455.23 = 480.34 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 467.71 = 434.14 = atendimentoinformaçãoasemàperíododadoscontrato
+l 480.07 = 500.17 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 492.55 = 500.14 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 505.03 = 506.89 = gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 517.51 = 493.21 = seráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 529.99 = 115.64 = emà.
+l 548.47 = 500.14 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 560.83 = = = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 573.31 = 506.89 = gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 585.79 = 493.21 = seráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 598.27 = 454.09 = emàperíododadoscontratoprocedimentoosdeéempresa
+l 610.75 = 506.74 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 623.26 = 486.73 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 635.74 = 465.44 = conformecomregistroúltimotécnicaseráclienteumaque.
+l 654.94 = 509.21 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 668.62 = 487.38 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 682.18 = 501.85 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 695.74 = 509.05 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 709.42 = 451.48 = procedimentoosdeéempresasegurançaoperaçãonão
+l 722.98 = 480.41 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 736.54 = 487.38 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 750.1 = 501.85 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 763.78 = 348.8 = prazoatendimentoinformaçãoasemà.
+page 595.32 841.92
+l 80.76 = 451.45 = Procedimentoosdeéempresasegurançaoperaçãonão
+l 94.46 = 480.41 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 108.02 = 487.38 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 121.58 = 501.85 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 135.26 = 509.1 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 148.82 = 451.45 = procedimentoosdeéempresasegurançaoperaçãonão
+l 162.38 = 480.41 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 175.94 = 487.38 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 189.62 = 435.2 = comregistroúltimotécnicaseráclienteumaque.
+l 209.18 = 501.78 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 222.74 = 466.01 = responsávelconformecomregistroúltimotécnicaserá
+l 236.42 = 494.29 = clienteumaquerelatórioprazoatendimentoinformaçãoas
+l 249.98 = 487.61 = emàperíododadoscontratoprocedimentoosdeéempresa
+l 263.57 = 480.43 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 277.13 = 501.78 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 290.81 = 466.01 = responsávelconformecomregistroúltimotécnicaserá
+l 304.37 = 494.29 = clienteumaquerelatórioprazoatendimentoinformaçãoas
+l 317.93 = 420.8 = emàperíododadoscontratoprocedimentoosde.
+
+=== wrap-garamond
+@ needs-font Garamond
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-garamond
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 78.48 85.1 478.54 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 88.7 = 497.79 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 98.78 = 501.77 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 108.98 = 477.79 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 119.18 = 241.65 = execuçãoprocessoparaqualidadeaprovação.
+l 135.14 = 502.53 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 145.34 = 486.89 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 155.42 = 504.54 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 165.5 = 488.75 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 175.82 = 214.94 = técnicaseráclienteumaquerelatório.
+l 191.78 = 508.21 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 201.98 = 488.1 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 212.06 = 501.52 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 222.14 = 497.79 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 232.46 = 209.74 = responsávelconformecomregistro.
+l 250.22 = 458.89 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 262.61 = 485.69 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 274.97 = 508.91 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 287.33 = 507.12 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 299.81 = 485.69 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 312.17 = 237.64 = responsávelconformecomregistro.
+l 330.53 = 507.09 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 342.89 = 508.73 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 355.25 = 507.25 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 367.61 = 485.69 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 379.97 = 508.73 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 392.33 = 169.78 = informaçãoasemà.
+l 410.81 = 504.7 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 423.17 = 484.43 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 435.53 = 474.12 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 447.91 = 501.75 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 460.27 = 495.57 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 472.63 = 235.89 = últimotécnicaseráclienteumaque.
+l 491.95 = 503.71 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 505.39 = 498.22 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 518.95 = 480.85 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 532.39 = 505.99 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 545.95 = 489.32 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 559.51 = 407 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 578.95 = 497.81 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 592.39 = 494.75 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 605.95 = 503.99 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 619.42 = 459.98 = àperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 632.98 = 480.32 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 646.54 = 458.45 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 665.98 = 497.63 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 679.42 = 503.71 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 692.98 = 459.98 = àperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 706.42 = 480.32 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 719.98 = 498.22 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 733.54 = 475.06 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-georgia
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-17
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.08 85.1 494.8 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 89.42 = 485.95 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 99.62 = 508.17 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 109.82 = 498.71 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 120.02 = 452.43 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 136.34 = 475.75 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 146.54 = 496.31 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 156.74 = 509.5 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 166.94 = 492.78 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 177.14 = 467.52 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 193.46 = 484.41 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 203.66 = 493.25 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 213.86 = 502.88 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 224.06 = 497.83 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 234.26 = 467.75 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 252.38 = 507.02 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 264.89 = 497.74 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 277.37 = 471.88 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 289.85 = 503.58 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 302.33 = 490.45 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 314.81 = 506.41 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 333.41 = 486.76 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 345.89 = 505.51 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 358.37 = 503.52 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 370.85 = 490.49 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 383.33 = 503.75 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 395.81 = 494.61 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 414.41 = 490.97 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 426.89 = 461.37 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 439.37 = 507.6 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 451.87 = 496.33 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 464.35 = 479.3 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 476.83 = 478.46 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 489.31 = 164.34 = clienteumaque.
+l 508.75 = 466.33 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 522.43 = 489.22 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 535.99 = 494.28 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 549.67 = 457.35 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 563.35 = 498.6 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 576.91 = 494.87 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 590.59 = 390.41 = umaquerelatórioprazoatendimentoinformaçãoasemà.
+l 610.27 = 487.85 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 623.86 = 470.26 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 637.54 = 508.69 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 651.1 = 507.59 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 664.78 = 462.12 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 678.46 = 469.78 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 692.14 = 397.34 = conformecomregistroúltimotécnicaseráclienteumaque.
+l 711.7 = 471.83 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 725.38 = 475.45 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 738.94 = 499.45 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 752.62 = 488.4 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 766.18 = 497.84 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+page 595.32 841.92
+l 81.84 = 467.14 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 95.54 = 422.82 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-lato
+@ needs-font Lato
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-lato
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.68 85.1 493.99 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 90.5 = 486.65 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 101.3 = 508.04 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 112.1 = 498.12 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 122.9 = 453.78 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 139.7 = 478.68 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 150.5 = 495.09 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 161.3 = 509.24 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 172.1 = 494.06 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 182.9 = 466.54 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 199.7 = 486.96 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 210.5 = 494.9 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 221.3 = 499.8 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 232.1 = 499.17 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 242.9 = 469.68 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 261.65 = 509.43 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 274.85 = 500.05 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 288.05 = 470.69 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 301.25 = 501.46 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 314.45 = 494.06 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 327.65 = 507.13 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 346.85 = 488.41 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 360.05 = 505.21 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 373.25 = 501.43 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 386.45 = 494.08 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 399.65 = 504.67 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 412.85 = 490.81 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 432.05 = 492.89 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 445.27 = 463.44 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 458.47 = 505.01 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 471.67 = 496.38 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 484.87 = 480.83 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 498.07 = 478.59 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 511.27 = 163.69 = clienteumaque.
+l 531.55 = 467.34 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 545.95 = 489.34 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 560.35 = 491.6 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 574.75 = 459.7 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 589.15 = 499.92 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 603.55 = 495.13 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 617.98 = 387.44 = umaquerelatórioprazoatendimentoinformaçãoasemà.
+l 638.38 = 489.44 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 652.78 = 473.08 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 667.18 = 506.47 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 681.58 = 506.83 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 695.98 = 463.1 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 710.38 = 472.01 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 724.78 = 395.69 = conformecomregistroúltimotécnicaseráclienteumaque.
+l 745.18 = 472.49 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 759.58 = 473.06 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+page 595.32 841.92
+l 82.68 = 499.92 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 97.1 = 490.56 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 111.5 = 498.97 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 125.9 = 463.75 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 140.3 = 423.04 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-open-sans
+@ needs-font Open Sans
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-open-sans
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 80.4 85.1 503.97 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 92.78 = 493.71 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 105.02 = 503.16 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 117.26 = 503.07 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 129.5 = 493.71 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 141.74 = 174.73 = qualidadeaprovação.
+l 159.98 = 507.48 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 172.22 = 502.84 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 184.58 = 503.3 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 196.82 = 493.71 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 209.06 = 502.84 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 221.3 = 162.5 = umaquerelatório.
+l 239.54 = 508.54 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 251.78 = 488.55 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 264.05 = 503.52 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 276.29 = 507.92 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 288.65 = 488.55 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 300.89 = 182.98 = conformecomregistro.
+l 321.29 = 467.28 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 336.29 = 456.14 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 351.17 = 495.2 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 366.17 = 482.42 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 381.17 = 497.5 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 396.17 = 493.33 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 411.17 = 351.8 = gestãocontroleresponsávelconformecomregistro.
+l 432.17 = 460.75 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 447.07 = 505.03 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 462.07 = 496.12 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 477.07 = 491.74 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 492.07 = 504.25 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 507.07 = 498.47 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 522.07 = 289.29 = prazoatendimentoinformaçãoasemà.
+l 542.95 = 483.79 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 557.95 = 465.5 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 572.95 = 498.47 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 587.95 = 500.78 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 602.95 = 509.33 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 617.98 = 491.96 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 632.98 = 311.82 = registroúltimotécnicaseráclienteumaque.
+l 654.94 = 494.81 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 671.38 = 473.74 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 687.7 = 508.61 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 704.02 = 464.59 = àperíododadoscontratoprocedimentoosdeéempresasegurança
+l 720.34 = 489.92 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 736.66 = 493.4 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+page 595.32 841.92
+l 83.66 = 444.13 = últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 100.1 = 197.86 = informaçãoasemà.
+l 122.42 = 477.62 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 138.74 = 492.73 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 155.06 = 481.56 = controleresponsávelconformecomregistroúltimotécnicaserácliente
+l 171.38 = 493.51 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 187.82 = 450.42 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 204.14 = 468.79 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 220.46 = 473.74 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 236.78 = 246.82 = técnicaseráclienteumaque.
+l 259.1 = 499.62 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 275.45 = 500.21 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 291.89 = 503.38 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 308.21 = 492.29 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 324.53 = 499.74 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 340.85 = 500.21 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 357.17 = 503.38 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 373.61 = 101.45 = de.
+
+=== wrap-segoe-ui
+@ needs-font Segoe UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-13
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 80.52 85.1 500.84 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 92.54 = 492.24 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 104.54 = 476.29 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 116.42 = 498.5 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 128.42 = 501.36 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 146.42 = 483.07 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 158.42 = 499.88 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 170.3 = 480.13 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 182.3 = 492.24 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 194.3 = 476.13 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 206.3 = 119.96 = relatório.
+l 224.18 = 494.26 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 236.18 = 498.63 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 248.18 = 505.85 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 260.18 = 505.61 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 272.21 = 473.77 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 292.25 = 495.87 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 306.89 = 491.03 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 321.53 = 509.9 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 336.17 = 508.25 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 350.81 = 499.19 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 365.45 = 469.37 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 380.09 = 124.35 = registro.
+l 400.73 = 493 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 415.37 = 509.9 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 430.01 = 508.26 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 444.67 = 499.19 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 459.31 = 469.37 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 473.95 = 507.32 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 488.59 = 110.79 = emà.
+l 509.11 = 498.63 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 523.75 = 467.39 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 538.39 = 445 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 553.03 = 472.05 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 567.67 = 507.46 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 582.31 = 497.81 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 596.95 = 224.53 = técnicaseráclienteumaque.
+l 618.7 = 471.82 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 634.66 = 493.14 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 650.62 = 497.69 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 666.58 = 466.12 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 682.54 = 504.66 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 698.5 = 498.1 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 714.46 = 392.32 = umaquerelatórioprazoatendimentoinformaçãoasemà.
+l 736.42 = 495.79 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 752.38 = 476.68 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+page 595.32 841.92
+l 83.78 = 462.35 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 99.74 = 468.64 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 115.7 = 496.03 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 131.66 = 476.82 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 147.62 = 464.76 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 169.58 = 475.76 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 185.54 = 477.42 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 201.5 = 506.86 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 217.46 = 495.1 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 233.42 = 504.17 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 249.38 = 467.9 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 265.49 = 428.82 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-tahoma
+@ needs-font Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-19
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.92 85.1 497.99 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 90.74 = 492.9 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 101.66 = 475.61 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 112.58 = 495.94 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 123.5 = 501.93 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 140.3 = 485.11 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 151.1 = 498.66 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 162.02 = 477.05 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 172.82 = 492.9 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 183.74 = 475.38 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 194.66 = 119.83 = relatório.
+l 211.46 = 491.98 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 222.26 = 498.96 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 233.18 = 504.76 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 243.98 = 504.91 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 254.9 = 472.75 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 273.65 = 494.17 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 286.97 = 491.55 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 300.29 = 509.29 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 313.49 = 503.88 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 326.81 = 501.62 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 340.13 = 467.35 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 353.45 = 124.36 = registro.
+l 372.65 = 492.74 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 385.97 = 509.29 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 399.17 = 503.87 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 412.49 = 501.62 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 425.81 = 508.15 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 439.13 = 496.94 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 458.35 = 497.99 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 471.67 = 467.87 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 484.87 = 508.2 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 498.19 = 502.47 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 511.39 = 486.09 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 524.71 = 481.16 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 538.03 = 164.92 = clienteumaque.
+l 558.19 = 471.42 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 572.71 = 490.91 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 587.23 = 497.17 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 601.75 = 464.77 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 616.15 = 504.92 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 630.7 = 497.41 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 645.22 = 392.72 = umaquerelatórioprazoatendimentoinformaçãoasemà.
+l 665.62 = 495.06 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 680.14 = 476.93 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 694.66 = 462.43 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 709.06 = 465.91 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 723.58 = 495.06 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 738.1 = 476.93 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 752.62 = 465.31 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+page 595.32 841.92
+l 82.8 = 475.68 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 97.34 = 476.32 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 111.86 = 503.89 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 126.26 = 496.99 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 140.78 = 501.88 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 155.3 = 467.09 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 169.82 = 426.43 = informaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 487.55 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 89.66 = 481 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 99.98 = 474.19 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 110.3 = 487.97 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 120.62 = 320.76 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 137.06 = 478.15 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 147.38 = 491.94 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.7 = 485.73 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 168.02 = 506.13 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 178.46 = 294.03 = comregistroúltimotécnicaseráclienteumaquerelatório.
+l 194.78 = 502.6 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 205.1 = 502.78 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 215.42 = 496.41 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 225.86 = 488.08 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 236.18 = 270.31 = gestãocontroleresponsávelconformecomregistro.
+l 254.3 = 468.02 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 266.93 = 500.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 279.65 = 465.18 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 292.25 = 467.47 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 304.97 = 490.54 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 317.69 = 359.45 = aprovaçãogestãocontroleresponsávelconformecomregistro.
+l 336.29 = 482.67 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 348.89 = 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 361.49 = 467.66 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 374.21 = 490.54 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 386.81 = 497.05 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 399.65 = 315.92 = querelatórioprazoatendimentoinformaçãoasemà.
+l 418.13 = 475.3 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 430.73 = 509.19 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 443.47 = 489.63 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 456.07 = 486.02 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 468.79 = 506.85 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 481.51 = 300.66 = comregistroúltimotécnicaseráclienteumaque.
+l 500.95 = 484.98 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 514.75 = 502.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 528.55 = 509.35 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 542.35 = 474.66 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 556.15 = 500.15 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 569.95 = 488.93 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 589.75 = 487.27 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 603.55 = 507.34 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 617.35 = 453.1 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 631.18 = 490.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 644.98 = 476.47 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 658.78 = 475.78 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 672.58 = 163.08 = clienteumaque.
+l 692.38 = 486.54 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 706.18 = 453.1 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 719.98 = 490.85 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 733.78 = 476.49 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 747.58 = 475.78 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+page 595.32 841.92
+l 81.96 = 505.63 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 95.78 = 181.07 = procedimentoosde.
+
+=== wrap-trebuchet-ms
+@ needs-font Trebuchet MS
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = kern-trebuchet-ms
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 505.33 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 89.78 = 497.14 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 100.22 = 484 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 110.66 = 503.88 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 121.1 = 506.67 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 137.54 = 487.42 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 147.98 = 508.3 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 158.42 = 484.94 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 168.86 = 497.14 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 179.3 = 483.8 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 189.74 = 122.23 = relatório.
+l 206.18 = 494.61 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 216.62 = 505.15 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 227.18 = 482.42 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 237.62 = 491.11 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 248.06 = 493.48 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 258.5 = 118.26 = registro.
+l 276.89 = 497.46 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 289.61 = 496.51 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 302.45 = 497.21 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 315.17 = 463.53 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 328.01 = 501.86 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 340.73 = 473.14 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 353.45 = 199.64 = conformecomregistro.
+l 372.29 = 497.46 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 385.01 = 497.21 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 397.85 = 463.5 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 410.57 = 501.95 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 423.41 = 473.14 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 436.13 = 454.84 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 448.99 = 250.47 = atendimentoinformaçãoasemà.
+l 467.71 = 501.86 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 480.43 = 473.14 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 493.27 = 454.84 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 505.99 = 475.54 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 518.83 = 466.28 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 531.55 = 472.13 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 544.39 = 307.31 = registroúltimotécnicaseráclienteumaque.
+l 564.07 = 476.17 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 577.99 = 499.68 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 591.91 = 506.87 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 605.83 = 467.79 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 619.78 = 452.08 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 633.82 = 499.68 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 647.74 = 465.74 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 667.66 = 498.14 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 681.58 = 483.12 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 695.5 = 471.02 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 709.42 = 474.59 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 723.34 = 498.13 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 737.26 = 483.12 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 751.3 = 474.4 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+page 595.32 841.92
+l 82.08 = 480.52 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 96.14 = 488.33 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 110.06 = 500.38 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 123.98 = 457.07 = éempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 137.9 = 480.64 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 151.82 = 488.33 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 165.74 = 503.75 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde.
+
+=== wrap-verdana
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-7
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = wrap-aptos
+--- !office
+look
+page 595.32 841.92
+l 79.8 85.1 454.64 9 Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 90.86 = 492.79 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 101.78 = 486.78 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 112.7 = 505.38 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 123.62 = 508.01 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 134.54 = 384.95 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 151.46 = 474.84 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 162.38 = 479.98 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 173.42 = 504.77 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 184.34 = 505.66 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 195.26 = 477.25 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 206.18 = 395.31 = conformecomregistroúltimotécnicaseráclienteumaquerelatório.
+l 223.1 = 485.71 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 234.02 = 477.59 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 245.06 = 489.41 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 255.98 = 470.9 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 266.93 = 503.37 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 277.85 = 416.21 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 296.81 = 496.39 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 310.25 = 484.27 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 323.57 = 486.74 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 336.89 = 505.53 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 350.33 = 495.45 = asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 363.65 = 484.27 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 377.09 = 489.96 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 396.41 = 488.94 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 409.73 = 468.26 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 423.17 = 503.85 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 436.49 = 458.16 = àperíododadoscontratoprocedimentoosdeéempresasegurança
+l 449.95 = 484.27 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 463.27 = 486.74 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 476.59 = 505.46 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 490.03 = 131.67 = asemà.
+l 509.35 = 470.32 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 522.79 = 489.15 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 536.11 = 504.86 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 549.43 = 507.95 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 562.87 = 470.55 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 576.19 = 489.15 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 589.63 = 504.86 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 602.95 = 108.17 = que.
+l 623.38 = 462.62 12 Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 638.02 = 471.91 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 652.54 = 442.68 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 667.18 = 427.28 = atendimentoinformaçãoasemàperíododadoscontrato
+l 681.7 = 505.37 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 696.34 = 481.31 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 710.86 = 482.54 = gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 725.5 = 494.87 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 740.14 = 95.18 = à.
+page 595.32 841.92
+l 82.92 = 505.06 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 97.46 = 481.31 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 112.1 = 482.54 = gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 126.74 = 506.56 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 141.26 = 480.42 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 155.9 = 489.77 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 170.42 = 503.34 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 185.06 = 353.87 = registroúltimotécnicaseráclienteumaque.
+l 205.58 = 455.3 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 220.22 = 489.61 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 234.74 = 491.81 = querelatórioprazoatendimentoinformaçãoasemàperíododados
+l 249.38 = 477 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 263.93 = 497.73 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 278.57 = 502.62 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 293.09 = 501.24 = técnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 307.73 = 402.62 = asemàperíododadoscontratoprocedimentoosde.

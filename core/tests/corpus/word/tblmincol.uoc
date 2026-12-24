@@ -1,0 +1,676 @@
+uo-corpus 1
+
+=== tmc-fixa
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Margem 100 grade frac corpo 11</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="9029.0" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2904.747345130857"/>
+<w:gridCol w:w="57.64116985376807"/>
+<w:gridCol w:w="5720.764465892766"/>
+<w:gridCol w:w="57.64116985376807"/>
+<w:gridCol w:w="57.64116985376807"/>
+@+ 26 2
+@+ 28 2
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:gridSpan w:val="6"/>
+<w:tcMar>
+<w:left w:w="100" w:type="dxa"/>
+<w:right w:w="100" w:type="dxa"/>
+</w:tcMar>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Celula larga com texto que ocupa varias linhas para medir a largura util da primeira celula</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+@+ 37 6
+@+ 46 10
+@+ 46 12
+</w:tr>
+</w:tbl>
+<w:p>
+@+ 8 36
+<w:t xml:space="preserve">Outra celula larga com texto que ocupa varias linhas para medir a largura</w:t>
+@+ 45 11
+<w:r>
+<w:t xml:space="preserve">a</w:t>
+@+ 45 21
+<w:r>
+<w:t xml:space="preserve">b</w:t>
+</w:r>
+@+ 76 6
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Margem 100 grade frac corpo 20</w:t>
+@+ 7 36
+<w:pPr>
+<w:rPr>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+@+ 201 4
+@+ 44 12
+@+ 200 6
+@+ 213 16
+@+ 213 18
+@+ 78 38
+@+ 200 11
+@+ 117 12
+@+ 301 11
+@+ 130 12
+@+ 239 22
+@+ 330 5
+@+ 153 10
+<w:t xml:space="preserve">Margem 100 grade int corpo 11</w:t>
+@+ 164 16
+<w:gridCol w:w="2905"/>
+<w:gridCol w:w="58"/>
+<w:gridCol w:w="5721"/>
+<w:gridCol w:w="58"/>
+<w:gridCol w:w="58"/>
+@+ 404 2
+@+ 406 2
+@+ 32 64
+@+ 401 21
+@+ 117 46
+<w:t xml:space="preserve">Margem 100 grade int corpo 20</w:t>
+@+ 385 36
+@+ 200 81
+@+ 558 31
+@+ 312 72
+<w:t xml:space="preserve">Margem 0 grade frac corpo 11</w:t>
+@+ 164 31
+<w:left w:w="0" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+@+ 418 11
+@+ 794 5
+@+ 802 10
+@+ 802 12
+@+ 263 33
+@+ 794 6
+@+ 690 7
+@+ 867 6
+@+ 713 7
+@+ 817 15
+@+ 530 11
+<w:t xml:space="preserve">Margem 0 grade frac corpo 20</w:t>
+@+ 763 36
+@+ 578 18
+@+ 951 11
+@+ 969 16
+@+ 969 18
+@+ 834 38
+@+ 679 18
+@+ 1052 16
+@+ 886 12
+@+ 995 22
+@+ 747 15
+<w:t xml:space="preserve">Margem 0 grade int corpo 11</w:t>
+@+ 542 31
+@+ 794 58
+@+ 1157 21
+@+ 873 46
+<w:t xml:space="preserve">Margem 0 grade int corpo 20</w:t>
+@+ 1141 36
+@+ 956 81
+@+ 1314 31
+@+ 1068 72
+<w:t xml:space="preserve">Margem 200 grade frac corpo 11</w:t>
+@+ 920 31
+<w:left w:w="200" w:type="dxa"/>
+<w:right w:w="200" w:type="dxa"/>
+@+ 1174 11
+@+ 1550 5
+@+ 1558 10
+@+ 1558 12
+@+ 1019 33
+@+ 1550 6
+@+ 1446 7
+@+ 1623 6
+@+ 1469 7
+@+ 1573 15
+@+ 1286 11
+<w:t xml:space="preserve">Margem 200 grade frac corpo 20</w:t>
+@+ 1519 36
+@+ 1334 18
+@+ 1707 11
+@+ 1725 16
+@+ 1725 18
+@+ 1590 38
+@+ 1435 18
+@+ 1808 16
+@+ 1642 12
+@+ 1751 22
+@+ 1503 15
+<w:t xml:space="preserve">Margem 200 grade int corpo 11</w:t>
+@+ 1298 31
+@+ 1550 58
+@+ 1913 21
+@+ 1629 46
+<w:t xml:space="preserve">Margem 200 grade int corpo 20</w:t>
+@+ 1897 36
+@+ 1712 81
+@+ 2070 31
+@+ 1824 70
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 243.37 11.04 Margem100gradefraccorpo11
+l 94.34 90.38 495.49 = Celulalargacomtextoqueocupavariaslinhasparamediralargurautildaprimeira
+l 106.94 = 118.62 = celula
+l 133.34 = 536.55 = Outracelulalargacomtextoqueocupavariaslinhasparamediralarguraab
+l 159.14 85.1 244.86 = Margem100gradefraccorpo20
+l 180.74 90.38 446.47 20.04 Celulalargacomtextoqueocupavarias
+l 203.66 = 464.23 = linhasparamediralargurautildaprimeira
+l 226.7 = 141.83 = celula
+l 263.33 = 497.68 = Outracelulalargacomtextoqueocupavarias
+l 286.37 = 327.54 = linhasparamediralargura
+l 263.33 508.9 541.18 = ab
+l 314.09 85.1 236.64 11.04 Margem100gradeintcorpo11
+l 327.17 90.38 495.49 = Celulalargacomtextoqueocupavariaslinhasparamediralargurautildaprimeira
+l 339.89 = 118.62 = celula
+l 366.17 = 536.55 = Outracelulalargacomtextoqueocupavariaslinhasparamediralarguraab
+l 391.97 85.1 238.13 = Margem100gradeintcorpo20
+l 413.57 90.38 446.47 20.04 Celulalargacomtextoqueocupavarias
+l 436.61 = 464.23 = linhasparamediralargurautildaprimeira
+l 459.55 = 141.83 = celula
+l 496.27 = 497.68 = Outracelulalargacomtextoqueocupavarias
+l 519.19 = 327.54 = linhasparamediralargura
+l 496.27 508.9 541.18 = ab
+l 546.91 85.1 231.12 11.04 Margem0gradefraccorpo11
+l 560.11 85.58 522.36 = Celulalargacomtextoqueocupavariaslinhasparamediralargurautildaprimeiracelula
+l 586.39 = 539.91 = Outracelulalargacomtextoqueocupavariaslinhasparamediralarguraab
+l 612.19 85.1 232.61 = Margem0gradefraccorpo20
+l 633.82 85.58 499.39 20.04 Celulalargacomtextoqueocupavariaslinhas
+l 656.86 = 459.25 = paramediralargurautildaprimeiracelula
+l 693.46 = 492.88 = Outracelulalargacomtextoqueocupavarias
+l 716.5 = 322.74 = linhasparamediralargura
+l 693.46 528.58 544.54 = ab
+l 744.1 85.1 224.38 11.04 Margem0gradeintcorpo11
+l 757.3 85.58 522.36 = Celulalargacomtextoqueocupavariaslinhasparamediralargurautildaprimeiracelula
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 503.61 =
+o path 503.62 = 504.1 =
+o path 504.1 = 514.66 =
+o path 514.66 = 515.14 =
+o path 515.14 = 525.7 =
+o path 525.7 = 526.18 =
+o path 526.18 = 536.62 =
+o path 536.62 = 537.1 =
+o path = = = =
+o path 85.1 84.02 85.58 109.34
+o path = 109.34 = 109.82
+@+ 37 2
+o path 503.62 84.02 504.1 109.34
+o path = 109.34 = 109.82
+o path 504.1 = 514.66 =
+o path 514.66 84.02 515.14 109.34
+o path = 109.34 = 109.82
+o path 515.14 = 525.7 =
+o path 525.7 84.02 526.18 109.34
+o path = 109.34 = 109.82
+o path 526.18 = 536.62 =
+o path 536.62 84.02 537.1 109.34
+@+ 48 2
+o path 85.1 122.42 85.58 122.9
+@+ 37 10
+o path 85.1 122.9 85.58 135.62
+o path = 135.62 = 136.1
+@+ 64 2
+o path 503.62 122.9 504.1 135.62
+o path = 135.62 = 136.1
+o path 504.1 = 514.66 =
+o path 514.66 122.9 515.14 135.62
+o path = 135.62 = 136.1
+o path 515.14 = 525.7 =
+o path 525.7 122.9 526.18 135.62
+o path = 135.62 = 136.1
+o path 526.18 = 536.62 =
+o path 536.62 122.9 537.1 135.62
+@+ 75 2
+o path 85.1 161.42 85.58 161.9
+@+ 64 10
+o path 85.1 161.9 85.58 230.9
+o path = 230.9 = 231.38
+@+ 91 2
+o path 503.62 161.9 504.1 230.9
+o path = 230.9 = 231.38
+o path 504.1 = 514.66 =
+o path 514.66 161.9 515.14 230.9
+o path = 230.9 = 231.38
+o path 515.14 = 525.7 =
+o path 525.7 161.9 526.18 230.9
+o path = 230.9 = 231.38
+o path 526.18 = 536.62 =
+o path 536.62 161.9 537.1 230.9
+@+ 102 2
+o path 85.1 244.1 85.58 244.58
+@+ 91 10
+o path 85.1 244.59 85.58 290.57
+o path = 290.57 = 291.05
+@+ 118 2
+o path 503.62 244.59 504.1 290.57
+o path = 290.57 = 291.05
+o path 504.1 = 514.66 =
+o path 514.66 244.59 515.14 290.57
+o path = 290.57 = 291.05
+o path 515.14 = 525.7 =
+o path 525.7 244.59 526.18 290.57
+o path = 290.57 = 291.05
+o path 526.18 = 536.62 =
+o path 536.62 244.59 537.1 290.57
+@+ 129 2
+o path 85.1 316.37 85.58 316.85
+@+ 118 10
+o path 85.1 316.85 85.58 342.17
+o path = 342.17 = 342.65
+@+ 145 2
+o path 503.62 316.85 504.1 342.17
+o path = 342.17 = 342.65
+o path 504.1 = 514.66 =
+o path 514.66 316.85 515.14 342.17
+o path = 342.17 = 342.65
+o path 515.14 = 525.7 =
+o path 525.7 316.85 526.18 342.17
+o path = 342.17 = 342.65
+o path 526.18 = 536.62 =
+o path 536.62 316.85 537.1 342.17
+@+ 156 2
+o path 85.1 355.37 85.58 355.85
+@+ 145 10
+o path 85.1 355.85 85.58 368.45
+o path = 368.45 = 368.93
+@+ 172 2
+o path 503.62 355.85 504.1 368.45
+o path = 368.45 = 368.93
+o path 504.1 = 514.66 =
+o path 514.66 355.85 515.14 368.45
+o path = 368.45 = 368.93
+o path 515.14 = 525.7 =
+o path 525.7 355.85 526.18 368.45
+o path = 368.45 = 368.93
+o path 526.18 = 536.62 =
+o path 536.62 355.85 537.1 368.45
+@+ 183 2
+o path 85.1 394.25 85.58 394.73
+@+ 172 10
+o path 85.1 394.73 85.58 463.75
+o path = 463.75 = 464.23
+@+ 199 2
+o path 503.62 394.73 504.1 463.75
+o path = 463.75 = 464.23
+o path 504.1 = 514.66 =
+o path 514.66 394.73 515.14 463.75
+o path = 463.75 = 464.23
+o path 515.14 = 525.7 =
+o path 525.7 394.73 526.18 463.75
+o path = 463.75 = 464.23
+o path 526.18 = 536.62 =
+o path 536.62 394.73 537.1 463.75
+@+ 210 2
+o path 85.1 476.95 85.58 477.43
+@+ 199 10
+o path 85.1 477.43 85.58 523.51
+o path = 523.51 = 523.99
+@+ 226 2
+o path 503.62 477.43 504.1 523.51
+o path = 523.51 = 523.99
+o path 504.1 = 514.66 =
+o path 514.66 477.43 515.14 523.51
+o path = 523.51 = 523.99
+o path 515.14 = 525.7 =
+o path 525.7 477.43 526.18 523.51
+o path = 523.51 = 523.99
+o path 526.18 = 536.62 =
+o path 536.62 477.43 537.1 523.51
+@+ 237 2
+o path 85.1 549.19 85.58 549.67
+o path = = = =
+o path 85.58 = 528.09 =
+o path 528.1 = 528.58 =
+o path 528.58 = 530.98 =
+o path 530.98 = 531.46 =
+o path 531.46 = 533.74 =
+o path 533.74 = 534.22 =
+o path 534.22 = 536.62 =
+@+ 234 2
+o path 85.1 549.67 85.58 562.39
+o path = 562.39 = 562.87
+@+ 253 2
+o path 528.1 549.67 528.58 562.39
+o path = 562.39 = 562.87
+o path 528.58 = 530.98 =
+o path 530.98 549.67 531.46 562.39
+o path = 562.39 = 562.87
+o path 531.46 = 533.74 =
+o path 533.74 549.67 534.22 562.39
+o path = 562.39 = 562.87
+o path 534.22 = 536.62 =
+o path 536.62 549.67 537.1 562.39
+@+ 264 2
+o path 85.1 575.47 85.58 575.95
+@+ 253 10
+o path 85.1 575.95 85.58 588.67
+o path = 588.67 = 589.15
+@+ 280 2
+o path 528.1 575.95 528.58 588.67
+o path = 588.67 = 589.15
+o path 528.58 = 530.98 =
+o path 530.98 575.95 531.46 588.67
+o path = 588.67 = 589.15
+o path 531.46 = 533.74 =
+o path 533.74 575.95 534.22 588.67
+o path = 588.67 = 589.15
+o path 534.22 = 536.62 =
+o path 536.62 575.95 537.1 588.67
+@+ 291 2
+o path 85.1 614.47 85.58 614.95
+@+ 280 10
+o path 85.1 614.96 85.58 661.06
+o path = 661.06 = 661.54
+@+ 307 2
+o path 528.1 614.96 528.58 661.06
+o path = 661.06 = 661.54
+o path 528.58 = 530.98 =
+o path 530.98 614.96 531.46 661.06
+o path = 661.06 = 661.54
+o path 531.46 = 533.74 =
+o path 533.74 614.96 534.22 661.06
+o path = 661.06 = 661.54
+o path 534.22 = 536.62 =
+o path 536.62 614.96 537.1 661.06
+@+ 318 2
+o path 85.1 674.14 85.58 674.62
+@+ 307 10
+o path 85.1 674.62 85.58 720.7
+o path = 720.7 = 721.18
+@+ 334 2
+o path 528.1 674.62 528.58 720.7
+o path = 720.7 = 721.18
+o path 528.58 = 530.98 =
+o path 530.98 674.62 531.46 720.7
+o path = 720.7 = 721.18
+o path 531.46 = 533.74 =
+o path 533.74 674.62 534.22 720.7
+o path = 720.7 = 721.18
+o path 534.22 = 536.62 =
+o path 536.62 674.62 537.1 720.7
+@+ 345 2
+o path 85.1 746.5 85.58 746.98
+o path = = = =
+o path 85.58 = 527.97 =
+o path 527.98 = 528.46 =
+o path 528.46 = 530.86 =
+o path 530.86 = 531.34 =
+o path 531.34 = 533.74 =
+@+ 340 4
+o path 85.1 746.98 85.58 759.58
+o path = 759.58 = 760.06
+@+ 361 2
+o path 527.98 746.98 528.46 759.58
+o path = 759.58 = 760.06
+o path 528.46 = 530.86 =
+o path 530.86 746.98 531.34 759.58
+o path = 759.58 = 760.06
+o path 531.34 = 533.74 =
+o path 533.74 746.98 534.22 759.58
+o path = 759.58 = 760.06
+o path 534.22 = 536.62 =
+o path 536.62 746.98 537.1 759.58
+@+ 372 2
+page 595.32 841.92
+l 94.34 = 539.91 = Outracelulalargacomtextoqueocupavariaslinhasparamediralarguraab
+l 120.14 85.1 225.88 = Margem0gradeintcorpo20
+l 141.74 85.58 499.39 20.04 Celulalargacomtextoqueocupavariaslinhas
+l 164.78 = 459.25 = paramediralargurautildaprimeiracelula
+l 201.38 = 492.88 = Outracelulalargacomtextoqueocupavarias
+l 224.42 = 322.74 = linhasparamediralargura
+l 201.38 528.46 544.54 = ab
+l 252.02 85.1 243.37 11.04 Margem200gradefraccorpo11
+l 265.25 95.3 457.48 = Celulalargacomtextoqueocupavariaslinhasparamediralargurautilda
+l 277.85 = 166.37 = primeiracelula
+l 304.25 = 531.51 = Outracelulalargacomtextoqueocupavariaslinhasparamediralarguraab
+l 330.05 85.1 244.86 = Margem200gradefraccorpo20
+l 351.65 95.3 451.39 20.04 Celulalargacomtextoqueocupavarias
+l 374.57 = 391.29 = linhasparamediralargurautilda
+l 397.61 = 224.46 = primeiracelula
+l 434.21 = 443.68 = Outracelulalargacomtextoqueocupa
+l 457.27 = 391.35 = variaslinhasparamediralargura
+l 434.21 483.82 536.14 = ab
+l 484.99 85.1 236.64 11.04 Margem200gradeintcorpo11
+l 498.07 95.3 457.48 = Celulalargacomtextoqueocupavariaslinhasparamediralargurautilda
+l 510.79 = 166.37 = primeiracelula
+l 537.07 = 531.51 = Outracelulalargacomtextoqueocupavariaslinhasparamediralarguraab
+l 562.87 85.1 238.13 = Margem200gradeintcorpo20
+l 584.47 95.3 451.39 20.04 Celulalargacomtextoqueocupavarias
+l 607.51 = 391.29 = linhasparamediralargurautilda
+l 630.46 = 224.46 = primeiracelula
+l 667.18 = 443.68 = Outracelulalargacomtextoqueocupa
+l 690.1 = 391.35 = variaslinhasparamediralargura
+l 667.18 483.82 536.14 = ab
+@+ 36 2
+@+ 362 9
+o path 85.1 84.02 85.58 96.74
+o path = 96.74 = 97.22
+@+ 418 2
+o path 527.98 84.02 528.46 96.74
+o path = 96.74 = 97.22
+o path 528.46 = 530.86 =
+o path 530.86 84.02 531.34 96.74
+o path = 96.74 = 97.22
+o path 531.34 = 533.74 =
+o path 533.74 84.02 534.22 96.74
+o path = 96.74 = 97.22
+o path 534.22 = 536.62 =
+o path 536.62 84.02 537.1 96.74
+@+ 429 2
+@+ 63 2
+@+ 419 9
+o path 85.1 122.9 85.58 168.98
+o path = 168.98 = 169.46
+@+ 445 2
+o path 527.98 122.9 528.46 168.98
+o path = 168.98 = 169.46
+o path 528.46 = 530.86 =
+o path 530.86 122.9 531.34 168.98
+o path = 168.98 = 169.46
+o path 531.34 = 533.74 =
+o path 533.74 122.9 534.22 168.98
+o path = 168.98 = 169.46
+o path 534.22 = 536.62 =
+o path 536.62 122.9 537.1 168.98
+@+ 456 2
+o path 85.1 182.06 85.58 182.54
+@+ 445 10
+o path 85.1 182.54 85.58 228.62
+o path = 228.62 = 229.1
+@+ 472 2
+o path 527.98 182.54 528.46 228.62
+o path = 228.62 = 229.1
+o path 528.46 = 530.86 =
+o path 530.86 182.54 531.34 228.62
+o path = 228.62 = 229.1
+o path 531.34 = 533.74 =
+o path 533.74 182.54 534.22 228.62
+o path = 228.62 = 229.1
+o path 534.22 = 536.62 =
+o path 536.62 182.54 537.1 228.62
+@+ 483 2
+o path 85.1 254.42 85.58 254.9
+o path = = = =
+o path 85.58 = 473.61 =
+o path 473.62 = 474.1 =
+o path 474.1 = 494.62 =
+o path 494.62 = 495.1 =
+o path 495.1 = 515.62 =
+o path 515.62 = 516.1 =
+o path 516.1 = 536.62 =
+@+ 480 2
+o path 85.1 254.91 85.58 280.25
+o path = 280.25 = 280.73
+@+ 499 2
+o path 473.62 254.91 474.1 280.25
+o path = 280.25 = 280.73
+o path 474.1 = 494.62 =
+o path 494.62 254.91 495.1 280.25
+o path = 280.25 = 280.73
+o path 495.1 = 515.62 =
+o path 515.62 254.91 516.1 280.25
+o path = 280.25 = 280.73
+o path 516.1 = 536.62 =
+o path 536.62 254.91 537.1 280.25
+@+ 510 2
+o path 85.1 293.33 85.58 293.81
+@+ 499 10
+o path 85.1 293.81 85.58 306.53
+o path = 306.53 = 307.01
+@+ 526 2
+o path 473.62 293.81 474.1 306.53
+o path = 306.53 = 307.01
+o path 474.1 = 494.62 =
+o path 494.62 293.81 495.1 306.53
+o path = 306.53 = 307.01
+o path 495.1 = 515.62 =
+o path 515.62 293.81 516.1 306.53
+o path = 306.53 = 307.01
+o path 516.1 = 536.62 =
+o path 536.62 293.81 537.1 306.53
+@+ 537 2
+o path 85.1 332.33 85.58 332.81
+@+ 526 10
+o path 85.1 332.81 85.58 401.81
+o path = 401.81 = 402.29
+@+ 553 2
+o path 473.62 332.81 474.1 401.81
+o path = 401.81 = 402.29
+o path 474.1 = 494.62 =
+o path 494.62 332.81 495.1 401.81
+o path = 401.81 = 402.29
+o path 495.1 = 515.62 =
+o path 515.62 332.81 516.1 401.81
+o path = 401.81 = 402.29
+o path 516.1 = 536.62 =
+o path 536.62 332.81 537.1 401.81
+@+ 564 2
+o path 85.1 415.01 85.58 415.49
+@+ 553 10
+o path 85.1 415.49 85.58 461.47
+o path = 461.47 = 461.95
+@+ 580 2
+o path 473.62 415.49 474.1 461.47
+o path = 461.47 = 461.95
+o path 474.1 = 494.62 =
+o path 494.62 415.49 495.1 461.47
+o path = 461.47 = 461.95
+o path 495.1 = 515.62 =
+o path 515.62 415.49 516.1 461.47
+o path = 461.47 = 461.95
+o path 516.1 = 536.62 =
+o path 536.62 415.49 537.1 461.47
+@+ 591 2
+o path 85.1 487.27 85.58 487.75
+@+ 580 10
+o path 85.1 487.75 85.58 513.07
+o path = 513.07 = 513.55
+@+ 607 2
+o path 473.62 487.75 474.1 513.07
+o path = 513.07 = 513.55
+o path 474.1 = 494.62 =
+o path 494.62 487.75 495.1 513.07
+o path = 513.07 = 513.55
+o path 495.1 = 515.62 =
+o path 515.62 487.75 516.1 513.07
+o path = 513.07 = 513.55
+o path 516.1 = 536.62 =
+o path 536.62 487.75 537.1 513.07
+@+ 618 2
+o path 85.1 526.27 85.58 526.75
+@+ 607 10
+o path 85.1 526.75 85.58 539.35
+o path = 539.35 = 539.83
+@+ 634 2
+o path 473.62 526.75 474.1 539.35
+o path = 539.35 = 539.83
+o path 474.1 = 494.62 =
+o path 494.62 526.75 495.1 539.35
+o path = 539.35 = 539.83
+o path 495.1 = 515.62 =
+o path 515.62 526.75 516.1 539.35
+o path = 539.35 = 539.83
+o path 516.1 = 536.62 =
+o path 536.62 526.75 537.1 539.35
+@+ 645 2
+o path 85.1 565.15 85.58 565.63
+@+ 634 10
+o path 85.1 565.64 85.58 634.78
+o path = 634.78 = 635.26
+@+ 661 2
+o path 473.62 565.64 474.1 634.78
+o path = 634.78 = 635.26
+o path 474.1 = 494.62 =
+o path 494.62 565.64 495.1 634.78
+o path = 634.78 = 635.26
+o path 495.1 = 515.62 =
+o path 515.62 565.64 516.1 634.78
+o path = 634.78 = 635.26
+o path 516.1 = 536.62 =
+o path 536.62 565.64 537.1 634.78
+@+ 672 2
+o path 85.1 647.86 85.58 648.34
+@+ 661 10
+o path 85.1 648.34 85.58 694.42
+o path = 694.42 = 694.9
+@+ 688 2
+o path 473.62 648.34 474.1 694.42
+o path = 694.42 = 694.9
+o path 474.1 = 494.62 =
+o path 494.62 648.34 495.1 694.42
+o path = 694.42 = 694.9
+o path 495.1 = 515.62 =
+o path 515.62 648.34 516.1 694.42
+o path = 694.42 = 694.9
+o path 516.1 = 536.62 =
+o path 536.62 648.34 537.1 694.42
+@+ 699 2

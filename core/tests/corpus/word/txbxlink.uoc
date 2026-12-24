@@ -1,0 +1,1082 @@
+uo-corpus 1
+
+=== lk-anchor
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1143000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>2540000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2540000" cy="1143000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2540000" cy="1143000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx id="1">
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+@+ 44 4
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 2
+<wp:posOffset>4191000</wp:posOffset>
+@+ 11 4
+<wp:extent cx="1905000" cy="2540000"/>
+@+ 16 2
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+@+ 19 8
+<a:ext cx="1905000" cy="2540000"/>
+@+ 28 11
+<wps:linkedTxbx id="1" seq="1"/>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="ctr" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@+ 59 12
+<w:t xml:space="preserve">Ancora do texto principal.</w:t>
+@+ 49 4
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 208.24 11.04 Ancoradotextoprincipal.
+l 93.86 = 471.26 = Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 106.46 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 493.69 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 214.22 97.46 246.32 = Análiseserviçoáreaexecução
+l 226.82 = 272.14 = processoparaqualidadeaprovação
+l 239.54 = 234.23 = gestãocontroleresponsável
+l 252.14 = 276.8 = conformecomregistroúltimotécnica
+l 264.77 = 272.56 = seráclienteumaquerelatórioprazo
+l 214.22 337.51 469.76 = atendimentoinformaçãoas
+l 226.82 = 434.97 = emàperíododados
+l 239.54 = 379.45 = contrato.
+l 252.14 = 448.38 = Registroúltimotécnica
+l 264.77 = 439.28 = seráclienteumaque
+l 277.49 = 471.06 = relatórioprazoatendimento
+l 290.09 = 433.73 = informaçãoasemà
+l 302.81 = 450.35 = períododadoscontrato
+l 315.41 = 443.01 = procedimentoosdeé
+l 328.01 = 434.36 = empresasegurança
+l 340.73 = 471.12 = operaçãonãodocumentoo
+l 353.33 = 437.51 = análiseserviçoárea.
+l 366.05 = 441.88 = Qualidadeaprovação
+l 378.65 = 412.42 = gestãocontrole
+l 391.25 = 468.85 = responsávelconformecom
+l 403.97 = 468.49 = registroúltimotécnicaserá
+l 416.57 = 457.66 = clienteumaquerelatório
+l 429.29 = 428.29 = prazoatendimento
+l 441.91 = 433.73 = informaçãoasemà
+l 454.51 = 450.35 = períododadoscontrato
+l 467.23 = 443.01 = procedimentoosdeé
+l 479.83 = 436.94 = empresasegurança.
+o path 89.5 199.5 290.5 290.5 /000000
+o path 329.5 = 480.5 400.5 =
+
+=== lk-basic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-anchor
+@@ 80 1
+<wp:extent cx="1905000" cy="1651000"/>
+@@ 92 1
+<a:ext cx="1905000" cy="1651000"/>
+@@ 105 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+--- !office < lk-anchor
+@@ 35 1
+o path 329.5 = 480.5 330.5 =
+
+=== lk-fits
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-basic
+@@ 43 11
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+--- !office < lk-basic
+@@ 10 24
+l 252.26 = 145.53 = conforme.
+
+=== lk-id0
+@ why engine: a linked text box with id 0 shows the text that does not fit in the first one; Word shows nothing
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-basic
+@@ 39 1
+<wps:txbx id="0">
+@@ 104 1
+<wps:linkedTxbx id="0" seq="1"/>
+--- !office < lk-fits
+@@ 7 4
+
+=== lk-insets
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-basic
+@@ 58 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="254000" tIns="152400" rIns="50800" bIns="25400" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 105 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 208.24 11.04 Ancoradotextoprincipal.
+l 93.86 = 471.26 = Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 106.46 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 493.69 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 222.62 110.3 259.15 = Análiseserviçoáreaexecução
+l 235.22 = 284.97 = processoparaqualidadeaprovação
+l 247.94 = 247.06 = gestãocontroleresponsável
+l 260.54 = 251.78 = conformecomregistroúltimo
+l 273.17 = 249.88 = técnicaseráclienteumaque
+l 210.62 330.31 463.86 = relatórioprazoatendimento
+l 223.22 = 466.79 = informaçãoasemàperíodo
+l 235.94 = 405.27 = dadoscontrato.
+l 248.54 = 465.64 = Registroúltimotécnicaserá
+l 261.14 = 450.46 = clienteumaquerelatório
+l 273.89 = 478.56 = prazoatendimentoinformação
+l 286.49 = 442.53 = asemàperíododados
+l 299.21 = 478.61 = contratoprocedimentoosdeé
+l 311.81 = 476.06 = empresasegurançaoperação
+l 324.41 = 452.73 = nãodocumentooanálise
+l 337.13 = 392.4 = serviçoárea.
+l 349.73 = 470.67 = Qualidadeaprovaçãogestão
+l 362.45 = 431.22 = controleresponsável
+l 375.05 = 471.79 = conformecomregistroúltimo
+l 387.65 = 469.89 = técnicaseráclienteumaque
+l 400.37 = 463.86 = relatórioprazoatendimento
+l 412.97 = 466.79 = informaçãoasemàperíodo
+l 425.69 = 472.46 = dadoscontratoprocedimento
+l 438.29 = 468.83 = osdeéempresasegurança.
+o path 89.5 199.5 290.5 290.5 /000000
+o path 329.5 = 480.5 330.5 =
+
+=== lk-keepnext
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-basic
+@@ 43 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@@ 47 0
+<w:pPr>
+<w:keepNext/>
+</w:pPr>
+@@ 48 1
+<w:t xml:space="preserve">Titulo preso ao proximo</w:t>
+@@ 53 1
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+--- !office < lk-basic
+@@ 12 18
+l 277.49 = 257.27 = atendimentoinformaçãoasemà
+l 214.22 337.51 450.35 = períododadoscontrato
+l 226.82 = 443.01 = procedimentoosdeé
+l 239.54 = 434.36 = empresasegurança
+l 252.14 = 471.12 = operaçãonãodocumentoo
+l 264.77 = 434.97 = análiseserviçoárea
+l 277.49 = 457.04 = execuçãoprocessopara
+l 290.09 = 439.38 = qualidadeaprovação
+l 302.81 = 412.42 = gestãocontrole
+l 315.41 = 468.85 = responsávelconformecom
+l 328.01 = 468.49 = registroúltimotécnicaserá
+l 340.73 = 457.66 = clienteumaquerelatório
+l 353.33 = 428.3 = prazoatendimento
+l 366.05 = 433.73 = informaçãoasemà
+l 378.65 = 452.76 = períododadoscontrato.
+l 391.25 = 452.15 = Titulopresoaoproximo
+l 403.97 = 448.38 = Registroúltimotécnica
+l 416.57 = 439.28 = seráclienteumaque
+l 429.29 = 471.06 = relatórioprazoatendimento
+@@ 33 1
+l 479.83 = 434.36 = empresasegurança
+l 492.55 = 471.12 = operaçãonãodocumentoo
+l 505.15 = 437.51 = análiseserviçoárea.
+
+=== lk-nowidow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-keepnext
+@@ 15 1
+<wp:extent cx="2540000" cy="1270000"/>
+@@ 27 1
+<a:ext cx="2540000" cy="1270000"/>
+@@ 42 0
+<w:pPr>
+<w:widowControl w:val="0"/>
+</w:pPr>
+@@ 43 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em.</w:t>
+@@ 48 1
+<w:widowControl w:val="0"/>
+@@ 51 1
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento.</w:t>
+@@ 55 0
+<w:pPr>
+<w:widowControl w:val="0"/>
+</w:pPr>
+@@ 56 1
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os.</w:t>
+@+ 44 4
+<w:widowControl w:val="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo.</w:t>
+--- !office < lk-keepnext
+@@ 12 8
+l 277.49 = 250.59 = atendimentoinformaçãoasem.
+l 290.09 = 267.72 = Registroúltimotécnicaserácliente
+l 214.22 337.51 453.35 = umaquerelatórioprazo
+l 226.82 = 469.76 = atendimentoinformaçãoas
+l 239.54 = 434.97 = emàperíododados
+l 252.14 = 461.22 = contratoprocedimentoos
+l 264.77 = 458.83 = deéempresasegurança
+l 277.49 = 464.43 = operaçãonãodocumento.
+l 290.09 = 441.88 = Qualidadeaprovação
+@@ 24 1
+l 353.33 = 428.29 = prazoatendimento
+@@ 26 12
+l 378.65 = 450.35 = períododadoscontrato
+l 391.25 = 420.96 = procedimentoos.
+l 403.97 = 431.39 = Querelatórioprazo
+l 416.57 = 469.76 = atendimentoinformaçãoas
+l 429.29 = 434.97 = emàperíododados
+l 441.91 = 461.22 = contratoprocedimentoos
+l 454.51 = 458.83 = deéempresasegurança
+l 467.23 = 471.12 = operaçãonãodocumentoo
+l 479.83 = 434.97 = análiseserviçoárea
+l 492.55 = 434.41 = execuçãoprocesso.
+o path 89.5 199.5 290.5 300.5 /000000
+
+=== lk-order
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-basic
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 10 1
+<wp:posOffset>4191000</wp:posOffset>
+@@ 15 1
+<wp:extent cx="1905000" cy="1651000"/>
+@@ 18 1
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+@@ 27 1
+<a:ext cx="1905000" cy="1651000"/>
+@@ 39 19
+<wps:linkedTxbx id="1" seq="1"/>
+@@ 72 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 75 1
+<wp:posOffset>1143000</wp:posOffset>
+@@ 80 1
+<wp:extent cx="2540000" cy="1143000"/>
+@@ 83 1
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+@@ 92 1
+<a:ext cx="2540000" cy="1143000"/>
+@@ 104 1
+@+ 39 19
+--- !office = lk-basic
+
+=== lk-page
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-basic
+@@ 43 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 48 1
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@@ 53 1
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+@@ 56 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma.</w:t>
+</w:r>
+</w:p>
+@@ 71 0
+@+ 118 8
+<w:p>
+<w:r>
+<w:br w:type="page"/>
+@+ 119 4
+@@ 75 1
+<wp:posOffset>1524000</wp:posOffset>
+@@ 78 1
+<wp:posOffset>1905000</wp:posOffset>
+@@ 80 1
+<wp:extent cx="3048000" cy="1905000"/>
+@@ 92 1
+<a:ext cx="3048000" cy="1905000"/>
+@@ 118 1
+<w:t xml:space="preserve">Ancora na pagina dois.</w:t>
+@@ 123 1
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+--- !office < lk-keepnext
+@@ 13 24
+@@ 38 1
+page 595.32 841.92
+l 81.12 85.1 196.76 = Ancoranapaginadois.
+l 93.86 = 485.17 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 106.46 = 401.46 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 164.18 127.46 349.08 = períododadoscontratoprocedimentoosdeé
+l 176.78 = 352.16 = empresasegurançaoperaçãonãodocumento
+l 189.5 = 135.69 = o.
+l 202.1 = 343.55 = Registroúltimotécnicaseráclienteumaque
+l 214.82 = 351.24 = relatórioprazoatendimentoinformaçãoasem
+l 227.42 = 349.07 = àperíododadoscontratoprocedimentoosde
+l 240.14 = 303.93 = éempresasegurançaoperaçãonão
+l 252.74 = 341.83 = documentooanáliseserviçoáreaexecução
+l 265.37 = 338.13 = processoparaqualidadeaprovaçãogestão
+l 278.09 = 303.78 = controleresponsávelconformecom.
+l 290.69 = 309.98 = Qualidadeaprovaçãogestãocontrole
+l 303.41 = 331.32 = responsávelconformecomregistroúltimo
+l 316.01 = 340.48 = técnicaseráclienteumaquerelatórioprazo
+l 328.61 = 327.63 = atendimentoinformaçãoasemàperíodo
+l 341.33 = 308.79 = dadoscontratoprocedimentoosdeé
+l 353.93 = 352.16 = empresasegurançaoperaçãonãodocumento
+l 366.65 = 332.07 = oanáliseserviçoáreaexecuçãoprocesso
+l 379.25 = 151.66 = para.
+l 391.85 = 342.4 = Querelatórioprazoatendimentoinformação
+l 404.57 = 352.1 = asemàperíododadoscontratoprocedimento
+l 417.17 = 333.91 = osdeéempresasegurançaoperaçãonão
+l 429.89 = 341.83 = documentooanáliseserviçoáreaexecução
+l 442.51 = 338.13 = processoparaqualidadeaprovaçãogestão
+l 455.11 = 341.08 = controleresponsávelconformecomregistro
+l 467.83 = 280.6 = últimotécnicaseráclienteuma.
+o path 119.5 149.5 360.5 300.5 /000000
+
+=== lk-split
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-keepnext
+@@ 42 0
+<w:pPr>
+<w:spacing w:before="240" w:after="240"/>
+<w:ind w:firstLine="720"/>
+<w:jc w:val="both"/>
+</w:pPr>
+@@ 43 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo.</w:t>
+@@ 48 1
+<w:spacing w:before="240" w:after="240"/>
+<w:ind w:firstLine="720"/>
+<w:jc w:val="both"/>
+@@ 51 1
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@@ 55 0
+<w:pPr>
+<w:spacing w:before="240" w:after="240"/>
+<w:ind w:firstLine="720"/>
+<w:jc w:val="both"/>
+</w:pPr>
+@@ 56 1
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 208.24 11.04 Ancoradotextoprincipal.
+l 93.86 = 471.26 = Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 106.46 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 493.69 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 226.22 133.46 282.19 = Análiseserviçoáreaexecução
+l 238.82 97.46 282.33 = processoparaqualidadeaprovação
+l 251.54 = 282.27 = gestãocontroleresponsávelconforme
+l 264.17 = 282.2 = comregistroúltimotécnicaserá
+l 276.77 = 282.28 = clienteumaquerelatórioprazo
+l 214.22 337.51 472.25 = atendimentoinformaçãoas
+l 226.82 = 472.18 = emàperíododados
+l 239.54 = 472.28 = contratoprocedimentoos
+l 252.14 = 472.15 = deéempresasegurança
+l 264.77 = 472.23 = operaçãonãodocumentoo
+l 277.49 = 472.16 = análiseserviçoárea
+l 290.09 = 434.41 = execuçãoprocesso.
+l 314.81 373.51 472.31 = Registroúltimo
+l 327.41 337.51 472.22 = técnicaseráclienteuma
+l 340.01 = = = querelatórioprazo
+l 352.73 = 472.25 = atendimentoinformaçãoas
+l 365.33 = 472.18 = emàperíododados
+l 378.05 = 472.28 = contratoprocedimentoos
+l 390.65 = 472.15 = deéempresasegurança
+l 403.25 = 472.23 = operaçãonãodocumentoo
+l 415.97 = 472.16 = análiseserviçoárea
+l 428.57 = 472.12 = execuçãoprocessopara
+l 441.31 = 472.25 = qualidadeaprovação
+l 453.91 = 472.22 = gestãocontrole
+l 466.51 = 471.97 = responsávelconformecom
+l 479.23 = 472.05 = registroúltimotécnicaserá
+l 491.83 = 371.42 = cliente.
+l 516.55 373.51 423.25 = Qualidade
+l 529.15 337.51 472.18 = aprovaçãogestãocontrole
+l 541.87 = 471.97 = responsávelconformecom
+l 554.47 = 472.05 = registroúltimotécnicaserá
+l 567.07 = 472.2 = clienteumaquerelatório
+l 579.79 = 472.19 = prazoatendimento
+l 592.39 = = = informaçãoasemàperíodo
+l 605.11 = 472.23 = dadoscontrato
+l 617.74 = 472.14 = procedimentoosdeé
+l 630.34 = 472.16 = empresasegurança
+l 643.06 = 472.23 = operaçãonãodocumentoo
+l 655.66 = 472.22 = análiseserviçoárea
+l 668.38 = 472.12 = execuçãoprocessopara
+l 680.98 = 472.25 = qualidadeaprovação
+l 693.58 = 472.21 = gestãocontrole
+l 706.3 = 399.01 = responsável.
+o path 89.5 199.5 290.5 290.5 /000000
+o path 329.5 = 480.5 330.5 =
+
+=== lk-table
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-basic
+@@ 43 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@@ 46 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+</w:tblBorders>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="1300"/>
+<w:gridCol w:w="1300"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+@@ 48 1
+<w:t xml:space="preserve">Linha 1</w:t>
+@@ 51 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+@@ 53 1
+<w:t xml:space="preserve">Com registro último.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 2</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Em à período.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 3</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Uma que relatório.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 4</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Os de é.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 5</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">As em à.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 6</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Não documento o.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 7</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Procedimento os de.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 8</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1300" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Execução processo para.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 208.24 11.04 Ancoradotextoprincipal.
+l 93.86 = 471.26 = Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 106.46 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 493.69 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 214.22 97.46 246.32 = Análiseserviçoáreaexecução
+l 226.82 = 272.14 = processoparaqualidadeaprovação
+l 239.54 = 234.23 = gestãocontroleresponsável
+l 252.14 = 276.8 = conformecomregistroúltimotécnica
+l 264.77 = 155.82 = serácliente.
+l 214.7 343.15 461.76 = Linha1Comregistro
+l 227.3 399.07 430.58 = último.
+l 240.5 343.15 424.41 = Linha2Emà
+l 253.1 399.07 438.48 = período.
+l 266.33 343.15 443.38 = Linha3Umaque
+l 278.93 399.07 441.01 = relatório.
+l 292.13 343.15 439.82 = Linha4Osdeé.
+l 305.21 = 441.62 = Linha5Asemà.
+l 318.41 = 418.85 = Linha6Não
+l 331.01 399.07 464.9 = documentoo.
+l 344.21 343.15 466.7 = Linha7Procedimento
+l 356.81 399.07 428.18 = osde.
+l 370.01 343.15 447.06 = Linha8Execução
+l 382.61 399.07 443.45 = processo
+l 395.33 = 423.27 = para.
+l 408.41 337.51 441.88 = Qualidadeaprovação
+l 421.13 = 412.42 = gestãocontrole
+l 433.73 = 468.85 = responsávelconformecom
+l 446.47 = 468.49 = registroúltimotécnicaserá
+l 459.07 = 371.42 = cliente.
+o path 89.5 199.5 290.5 290.5 /000000
+o path 329.5 = 480.5 330.5 =
+o path 337.51 203.9 337.99 204.38
+o path = = = =
+o path 337.99 = 393.43 =
+o path 393.43 = 393.91 =
+o path 393.91 = 472.17 =
+o path 472.18 = 472.66 =
+o path = = = =
+o path 337.51 204.38 337.99 229.7
+o path 393.43 = 393.91 =
+o path 472.18 = 472.66 =
+o path 337.51 229.7 337.99 230.18
+@+ 36 4
+o path 337.51 230.18 337.99 255.5
+@+ 42 2
+o path 337.51 255.5 337.99 255.98
+@+ 45 4
+o path 337.51 255.99 337.99 281.33
+@+ 50 2
+o path 337.51 281.33 337.99 281.81
+@+ 53 4
+o path 337.51 281.81 337.99 294.41
+@+ 58 2
+o path 337.51 294.41 337.99 294.89
+@+ 61 4
+o path 337.51 294.89 337.99 307.61
+@+ 66 2
+o path 337.51 307.61 337.99 308.09
+@+ 69 4
+o path 337.51 308.09 337.99 333.41
+@+ 74 2
+o path 337.51 333.41 337.99 333.89
+@+ 77 4
+o path 337.51 333.89 337.99 359.21
+@+ 82 2
+o path 337.51 359.21 337.99 359.69
+@+ 85 4
+o path 337.51 359.69 337.99 397.61
+o path = 397.61 = 398.09
+@+ 35 2
+o path 393.43 359.69 393.91 397.61
+o path = 397.61 = 398.09
+o path 393.91 = 472.17 =
+o path 472.18 359.69 472.66 397.61
+@+ 98 2
+
+=== lk-table2
+@ why engine: a table in a linked text box is 9 pt narrower than Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-table
+@@ 43 1
+<w:t xml:space="preserve">Tabela:</w:t>
+@@ 239 1
+@+ 217 5
+@@ 242 1
+<w:t xml:space="preserve">Linha 9</w:t>
+@@ 245 0
+@+ 227 7
+<w:t xml:space="preserve">Operação não documento.</w:t>
+@+ 213 11
+<w:t xml:space="preserve">Linha 10</w:t>
+@+ 225 9
+<w:t xml:space="preserve">Controle responsável conforme.</w:t>
+@+ 213 11
+<w:t xml:space="preserve">Linha 11</w:t>
+@+ 225 9
+<w:t xml:space="preserve">Área execução processo.</w:t>
+@+ 213 11
+<w:t xml:space="preserve">Linha 12</w:t>
+@+ 225 9
+<w:t xml:space="preserve">Técnica será cliente.</w:t>
+@+ 235 5
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 208.24 11.04 Ancoradotextoprincipal.
+l 93.86 = 471.26 = Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 106.46 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 493.69 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 214.22 97.46 133.18 = Tabela:
+l 227.3 103.1 230.83 = Linha1Comregistro
+l 240.02 168.14 199.65 = último.
+l 253.1 103.1 193.48 = Linha2Emà
+l 265.85 168.14 207.55 = período.
+l 214.7 343.15 452.5 = Linha3Umaque
+l 227.3 408.19 450.13 = relatório.
+l 240.5 343.15 448.94 = Linha4Osdeé.
+l 253.58 = 450.74 = Linha5Asemà.
+l 266.81 = 427.97 = Linha6Não
+l 279.41 408.19 474.02 = documentoo.
+l 292.61 343.15 475.82 = Linha7Procedimento
+l 305.21 408.19 437.3 = osde.
+l 318.41 343.15 456.18 = Linha8Execução
+l 331.01 408.19 452.57 = processo
+l 343.73 = 432.39 = para.
+l 356.81 343.15 456.27 = Linha9Operação
+l 369.53 408.19 426.16 = não
+l 382.13 = 464.77 = documento.
+l 395.33 343.15 449.38 = Linha10Controle
+l 407.93 408.19 466.87 = responsável
+l 420.65 = 456.26 = conforme.
+l 433.73 343.15 431.03 = Linha11Área
+l 446.47 408.19 454.97 = execução
+l 459.07 = 454.93 = processo.
+l 472.27 343.15 470.85 = Linha12Técnicaserá
+l 484.87 408.19 442.1 = cliente.
+o path 89.5 199.5 290.5 290.5 /000000
+o path 97.46 216.5 97.94 216.98
+o path = = = =
+o path 97.94 = 162.5 =
+o path 162.5 = 162.98 =
+o path 162.98 = 241.24 =
+o path 241.25 = 241.73 =
+o path = = = =
+o path 97.46 216.98 97.94 242.3
+o path 162.5 = 162.98 =
+o path 241.25 = 241.73 =
+o path 97.46 242.3 97.94 242.78
+@+ 37 4
+o path 97.46 242.79 97.94 268.13
+o path = 268.13 = 268.61
+@+ 36 2
+o path 162.5 242.79 162.98 268.13
+o path = 268.13 = 268.61
+o path 162.98 = 241.24 =
+o path 241.25 242.79 241.73 268.13
+@+ 51 2
+o path 329.5 199.5 480.5 330.5 /000000
+o path 337.51 203.9 337.99 204.38
+o path = = = =
+o path 337.99 = 402.55 =
+o path 402.55 = 403.03 =
+o path 403.03 = 481.29 =
+o path 481.3 = 481.78 =
+o path = = = =
+o path 337.51 204.38 337.99 229.7
+o path 402.55 = 403.03 =
+o path 481.3 = 481.78 =
+o path 337.51 229.7 337.99 230.18
+@+ 63 4
+o path 337.51 230.18 337.99 242.78
+@+ 69 2
+o path 337.51 242.78 337.99 243.26
+@+ 72 4
+o path 337.51 243.26 337.99 255.98
+@+ 77 2
+o path 337.51 255.98 337.99 256.46
+@+ 80 4
+o path 337.51 256.47 337.99 281.81
+@+ 85 2
+o path 337.51 281.81 337.99 282.29
+@+ 88 4
+o path 337.51 282.29 337.99 307.61
+@+ 93 2
+o path 337.51 307.61 337.99 308.09
+@+ 96 4
+o path 337.51 308.09 337.99 346.01
+@+ 101 2
+o path 337.51 346.01 337.99 346.49
+@+ 104 4
+o path 337.51 346.49 337.99 384.53
+@+ 109 2
+o path 337.51 384.53 337.99 385.01
+@+ 112 4
+o path 337.51 385.01 337.99 422.93
+@+ 117 2
+o path 337.51 422.93 337.99 423.41
+@+ 120 4
+o path 337.51 423.41 337.99 461.35
+@+ 125 2
+o path 337.51 461.35 337.99 461.83
+@+ 128 4
+o path 337.51 461.83 337.99 487.27
+o path = 487.27 = 487.75
+@+ 62 2
+o path 402.55 461.83 403.03 487.27
+o path = 487.27 = 487.75
+o path 403.03 = 481.29 =
+o path 481.3 461.83 481.78 487.27
+@+ 141 2
+
+=== lk-three
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-page
+@@ 61 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@+ 139 4
+<w:t xml:space="preserve">Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+</w:r>
+</w:p>
+@@ 76 15
+@@ 95 1
+<wp:posOffset>4191000</wp:posOffset>
+@@ 98 1
+<wp:posOffset>2540000</wp:posOffset>
+@@ 100 1
+<wp:extent cx="1905000" cy="1651000"/>
+@@ 112 1
+<a:ext cx="1905000" cy="1651000"/>
+@@ 138 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251661312" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 5
+<wp:posOffset>5080000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="3302000" cy="762000"/>
+@+ 101 2
+<wp:docPr id="103" name="Caixa de Texto 3"/>
+@+ 104 8
+<a:ext cx="3302000" cy="762000"/>
+@+ 113 11
+<wps:linkedTxbx id="1" seq="2"/>
+@+ 125 11
+@@ 140 0
+@+ 75 3
+@@ 143 1
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 208.24 11.04 Ancoradotextoprincipal.
+l 93.86 = 471.26 = Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 106.46 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 493.69 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 214.22 97.46 246.32 = Análiseserviçoáreaexecução
+l 226.82 = 272.14 = processoparaqualidadeaprovação
+l 239.54 = 234.23 = gestãocontroleresponsável
+l 252.14 = 276.8 = conformecomregistroúltimotécnica
+l 264.77 = 272.56 = seráclienteumaquerelatórioprazo
+l 277.49 = 257.27 = atendimentoinformaçãoasemà
+l 214.22 337.51 450.35 = períododadoscontrato
+l 226.82 = 443.01 = procedimentoosdeé
+l 239.54 = 434.36 = empresasegurança
+l 252.14 = 461.91 = operaçãonãodocumento
+l 264.77 = 345.74 = o.
+l 277.49 = 448.38 = Registroúltimotécnica
+l 290.09 = 439.28 = seráclienteumaque
+l 302.81 = 471.06 = relatórioprazoatendimento
+l 315.41 = 433.73 = informaçãoasemà
+l 414.17 97.46 319.08 = períododadoscontratoprocedimentoosdeé
+l 426.89 = 331.37 = empresasegurançaoperaçãonãodocumentoo
+l 439.49 = 317.88 = análiseserviçoáreaexecuçãoprocessopara
+l 452.23 = 339.47 = qualidadeaprovaçãogestãocontroleresponsável
+l 464.83 = 169.27 = conformecom.
+l 477.43 = 279.99 = Qualidadeaprovaçãogestãocontrole
+l 490.15 = 338.94 = responsávelconformecomregistroúltimotécnica
+l 502.75 = 336.12 = seráclienteumaquerelatórioprazoatendimento
+l 515.47 = 309.85 = informaçãoasemàperíododadoscontrato
+l 528.07 = 303.11 = procedimentoosdeéempresasegurança
+l 540.67 = 332.01 = operaçãonãodocumentooanáliseserviçoárea
+l 553.39 = 219.42 = execuçãoprocessopara.
+l 565.99 = 327 = Querelatórioprazoatendimentoinformaçãoas
+l 578.71 = 337.42 = emàperíododadoscontratoprocedimentoosde
+l 591.31 = 340.49 = éempresasegurançaoperaçãonãodocumentoo
+l 604.03 = 317.88 = análiseserviçoáreaexecuçãoprocessopara
+l 616.63 = 339.47 = qualidadeaprovaçãogestãocontroleresponsável
+l 629.26 = 336.18 = conformecomregistroúltimotécnicaserácliente
+l 641.98 = 121.05 = uma.
+l 654.58 = 335.43 = Comregistroúltimotécnicaseráclienteumaque
+l 667.3 = 330.64 = relatórioprazoatendimentoinformaçãoasemà
+l 679.9 = 319.08 = períododadoscontratoprocedimentoosdeé
+l 692.5 = 331.37 = empresasegurançaoperaçãonãodocumentoo
+l 705.22 = 317.88 = análiseserviçoáreaexecuçãoprocessopara
+l 717.82 = 339.5 = qualidadeaprovaçãogestãocontroleresponsável
+l 730.54 = 145.53 = conforme.
+l 743.14 = 338.62 = Emàperíododadoscontratoprocedimentoosde
+l 755.74 = 340.49 = éempresasegurançaoperaçãonãodocumentoo
+l 768.46 = 317.88 = análiseserviçoáreaexecuçãoprocessopara
+l 781.06 = 339.47 = qualidadeaprovaçãogestãocontroleresponsável
+l 793.78 = 336.07 = conformecomregistroúltimotécnicaserácliente
+l 806.4 = 334.52 = umaquerelatórioprazoatendimentoinformação
+l 819 = 111.23 = as.
+o path 89.5 199.5 290.5 290.5 /000000
+o path 329.5 = 480.5 330.5 =
+o path 89.5 399.5 350.5 460.5 =
+
+=== lk-widow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lk-nowidow
+@@ 43 1
+<w:widowControl/>
+@@ 51 1
+<w:widowControl/>
+@@ 59 1
+<w:widowControl/>
+@@ 67 1
+<w:widowControl/>
+--- !office < lk-nowidow
+@@ 13 24
+l 214.22 337.51 448.38 = Registroúltimotécnica
+l 226.82 = 439.28 = seráclienteumaque
+l 239.54 = 471.06 = relatórioprazoatendimento
+l 252.14 = 433.73 = informaçãoasemà
+l 264.77 = 450.35 = períododadoscontrato
+l 277.49 = 443.01 = procedimentoosdeé
+l 290.09 = 434.36 = empresasegurança
+l 302.81 = 464.43 = operaçãonãodocumento.
+l 315.41 = 441.88 = Qualidadeaprovação
+l 328.01 = 412.42 = gestãocontrole
+l 340.73 = 468.85 = responsávelconformecom
+l 353.33 = 468.49 = registroúltimotécnicaserá
+l 366.05 = 457.66 = clienteumaquerelatório
+l 378.65 = 428.29 = prazoatendimento
+l 391.25 = 433.73 = informaçãoasemà
+l 403.97 = 450.35 = períododadoscontrato
+l 416.57 = 420.96 = procedimentoos.
+l 429.29 = 431.39 = Querelatórioprazo
+l 441.91 = 469.76 = atendimentoinformaçãoas
+l 454.51 = 434.97 = emàperíododados
+l 467.23 = 461.22 = contratoprocedimentoos
+l 479.83 = 458.83 = deéempresasegurança
+l 492.55 = 471.12 = operaçãonãodocumentoo
+l 505.15 = 434.97 = análiseserviçoárea
+l 517.87 = 434.41 = execuçãoprocesso.

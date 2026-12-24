@@ -1,0 +1,272 @@
+uo-corpus 1
+
+=== grid-calibri-after
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 257
+<w:t xml:space="preserve">Inicio Hxg</w:t>
+@@ 271 5
+@@ 277 5
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+@@ 285 5
+@@ 292 2
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 295 1
+<w:t xml:space="preserve">Grande 20pt Hxg</w:t>
+@@ 299 5
+@@ 306 2
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+@@ 309 1
+<w:t xml:space="preserve">Grande 28pt Hxg</w:t>
+@@ 314 3
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 319 5
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 328 3
+<w:spacing w:line="300" w:lineRule="exact"/>
+@@ 333 5
+<w:t xml:space="preserve">Exata 15pt Hxg</w:t>
+@@ 342 3
+<w:spacing w:line="300" w:lineRule="exact"/>
+@@ 347 5
+<w:t xml:space="preserve">Exata 15pt b Hxg</w:t>
+@@ 356 3
+<w:spacing w:line="200" w:lineRule="atLeast"/>
+@@ 361 5
+<w:t xml:space="preserve">Minima 10pt Hxg</w:t>
+@@ 370 3
+<w:spacing w:line="500" w:lineRule="atLeast"/>
+@@ 375 5
+<w:t xml:space="preserve">Minima 25pt Hxg</w:t>
+@@ 384 3
+<w:spacing w:before="120" w:after="180"/>
+@@ 389 5
+<w:t xml:space="preserve">Antes 6 depois 9 Hxg</w:t>
+@@ 398 3
+<w:snapToGrid w:val="0"/>
+@@ 403 5
+<w:t xml:space="preserve">Sem grade Hxg</w:t>
+@@ 412 3
+<w:snapToGrid w:val="0"/>
+@@ 417 5
+<w:t xml:space="preserve">Sem grade b Hxg</w:t>
+@@ 424 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="5000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5000" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">celula A Hxg</w:t>
+@@ 438 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5000" w:type="dxa"/>
+</w:tcPr>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">celula B Hxg</w:t>
+@@ 452 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 453 5
+@@ 460 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+@@ 463 1
+<w:t xml:space="preserve">Pequeno 8pt Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+@@ 484 1
+<w:docGrid w:type="lines" w:linePitch="360"/>
+--- !office
+look
+page 595.32 841.92
+l 84.26 85.1 128.25 11.04 InicioHxg
+l 111.74 = 507.49 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 131.18 = 507.41 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 150.62 = 496.33 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 170.06 = 499.38 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 189.38 = 399.79 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 228.26 = 221.8 20.04 Grande20ptHxg
+l 275.09 = 276.21 27.96 Grande28ptHxg
+l 308.69 = 506.3 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 335.69 = 477.98 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 362.69 = 469.45 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 389.69 = 210.63 = operaçãonãodocumentoo.
+l 419.45 = 151.63 = Exata15ptHxg
+l 442.51 = 159.92 = Exata15ptbHxg
+l 466.15 = 161.57 = Minima10ptHxg
+l 499.15 = = = Minima25ptHxg
+l 525.91 = 178.04 = Antes6depois9Hxg
+l 551.35 = 151.51 = SemgradeHxg
+l 573.79 = 159.8 = SemgradebHxg
+l 596.83 90.5 144.71 = celulaAHxg
+l 619.78 = 144.31 = celulaBHxg
+l 644.86 85.1 140.6 8.04 Pequeno8ptHxg
+l 673.3 = 120.56 11.04 FimHxg
+o path 85.1 585.91 335.11 586.39
+o path = 608.83 = 609.31
+o path 84.38 631.9 = 632.38
+
+=== grid-chars360-c15
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < grid-calibri-after
+@@ 151 1
+<w:docGrid w:type="linesAndChars" w:linePitch="360" w:charSpace="0"/>
+--- !office
+look
+page 595.32 841.92
+l 83.9 85.1 132.75 11.04 InicioHxg
+l 101.9 = 485.17 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 119.9 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 137.9 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 155.9 = 450.95 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 173.9 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 191.9 = 247.48 = atendimentoinformaçãoasemà.
+l 222.14 = 236.15 20.04 Grande20ptHxg
+l 261.02 = 296.37 27.96 Grande28ptHxg
+l 286.37 = 490.04 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 313.37 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 340.37 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 367.37 = 321.43 = empresasegurançaoperaçãonãodocumentoo.
+l 388.85 = 159.71 = Exata15ptHxg
+l 403.85 = 168.82 = Exata15ptbHxg
+l 419.93 = 167.02 = Minima10ptHxg
+l 444.91 = = = Minima25ptHxg
+l 469.03 = 188.98 = Antes6depois9Hxg
+l 493.27 = 160.94 = SemgradeHxg
+l 505.87 = 170.02 = SemgradebHxg
+l 519.07 90.5 151.58 = celulaAHxg
+l 532.15 = = = celulaBHxg
+l 547.03 85.1 146.47 8.04 Pequeno8ptHxg
+l 566.11 = 125.4 11.04 FimHxg
+o path 85.1 508.27 335.11 508.75
+o path = 521.35 = 521.83
+o path 84.38 534.55 = 535.03
+
+=== grid-lines312-c11
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < grid-chars360-c15
+@@ 151 1
+<w:docGrid w:type="lines" w:linePitch="312"/>
+--- !office
+look
+page 595.32 841.92
+l 82.68 85.1 132.75 11.04 InicioHxg
+l 98.3 = 485.17 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 113.9 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 129.5 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 145.1 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 160.7 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 176.3 = 247.48 = atendimentoinformaçãoasemà.
+l 202.94 = 236.15 20.04 Grande20ptHxg
+l 244.82 = 296.37 27.96 Grande28ptHxg
+l 273.77 = 490.04 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 297.17 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 320.57 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 343.97 = 321.42 = empresasegurançaoperaçãonãodocumentoo.
+l 363.65 = 159.71 = Exata15ptHxg
+l 378.65 = 168.82 = Exata15ptbHxg
+l 393.53 = 167.02 = Minima10ptHxg
+l 418.49 = = = Minima25ptHxg
+l 440.23 = 188.98 = Antes6depois9Hxg
+l 463.27 = 160.94 = SemgradeHxg
+l 475.87 = 170.02 = SemgradebHxg
+l 489.07 = 146.18 = celulaAHxg
+l 502.15 = = = celulaBHxg
+l 515.83 = 146.47 8.04 Pequeno8ptHxg
+l 532.51 = 125.4 11.04 FimHxg
+o path 79.7 478.27 329.71 478.75
+o path = 491.35 = 491.83
+o path 78.98 504.55 = 505.03
+
+=== grid-lines312-c15
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = grid-lines312-c11
+--- !office < grid-lines312-c11
+@@ 7 1
+l 145.1 = 450.95 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+@@ 15 1
+l 343.97 = 321.43 = empresasegurançaoperaçãonãodocumentoo.
+@@ 23 1
+l 489.07 90.5 151.58 = celulaAHxg
+@@ 25 1
+l 515.83 85.1 146.47 8.04 Pequeno8ptHxg
+@@ 27 1
+o path 85.1 478.27 335.11 478.75
+@@ 29 1
+o path 84.38 504.55 = 505.03
+
+=== grid-lines360-c11
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = grid-calibri-after
+--- !office < grid-chars360-c15
+@@ 7 1
+l 155.9 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+@@ 15 1
+l 367.37 = 321.42 = empresasegurançaoperaçãonãodocumentoo.
+@@ 23 1
+l 519.07 = 146.18 = celulaAHxg
+@@ 25 1
+l 547.03 = 146.47 8.04 Pequeno8ptHxg
+@@ 27 1
+o path 79.7 508.27 329.71 508.75
+@@ 29 1
+o path 78.98 534.55 = 535.03
+
+=== grid-lines360-c15
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = grid-calibri-after
+--- !office = grid-chars360-c15

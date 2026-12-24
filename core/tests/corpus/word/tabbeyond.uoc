@@ -1,0 +1,264 @@
+uo-corpus 1
+
+=== tb-end-cust-full-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 440 3
+<w:tabs>
+<w:tab w:val="left" w:pos="13388"/>
+</w:tabs>
+@@ 445 5
+<w:t xml:space="preserve">Texto inventado que enche quase a linha inteira ate perto da margem Hxg</w:t>
+@@ 451 7
+@@ 459 5
+<w:tab/>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 446.2 = TextoinventadoqueenchequasealinhainteiraatepertodamargemHxg
+l 106.46 = 141.25 = DepoisHxg
+
+=== tb-end-cust-full-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-end-cust-full-c14
+--- !office < tb-end-cust-full-c14
+@@ 5 1
+l 119.18 = 141.25 = DepoisHxg
+
+=== tb-end-def-full-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-end-cust-full-c14
+@@ 10 5
+--- !office = tb-end-cust-full-c14
+
+=== tb-end-def-full-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-end-def-full-c14
+--- !office = tb-end-cust-full-c14
+
+=== tb-end-default-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-end-def-full-c14
+@@ 11 1
+<w:t xml:space="preserve">Curto Hxg. </w:t>
+--- !office < tb-end-cust-full-c14
+@@ 4 1
+l 93.86 = 136.76 = CurtoHxg.
+
+=== tb-end-default-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-end-default-c14
+--- !office = tb-end-default-c14
+
+=== tb-end-far-2tabs-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-end-cust-full-c14
+@@ 16 1
+<w:t xml:space="preserve">Curto Hxg. </w:t>
+</w:r>
+<w:r>
+<w:tab/>
+--- !office = tb-end-default-c14
+
+=== tb-end-far-2tabs-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-end-far-2tabs-c14
+--- !office < tb-end-default-c14
+@@ 5 1
+l 131.78 = 141.25 = DepoisHxg
+
+=== tb-end-far-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-end-far-2tabs-c14
+@@ 12 0
+<w:tab w:val="left" w:pos="747"/>
+<w:tab w:val="left" w:pos="1506"/>
+@@ 17 3
+--- !office = tb-end-default-c14
+
+=== tb-end-far-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-end-far-c14
+--- !office = tb-end-default-c14
+
+=== tb-end-far-long-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-end-far-2tabs-c14
+@@ 16 4
+<w:t xml:space="preserve">Texto inventado do paragrafo que ocupa a primeira linha inteira e continua um pouco Hxg. </w:t>
+--- !office < tb-end-cust-full-c15
+@@ 4 1
+l 93.86 = 499.32 = Textoinventadodoparagrafoqueocupaaprimeiralinhainteiraecontinuaumpouco
+l 106.46 = 106.79 = Hxg.
+
+=== tb-end-far-long-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-end-far-long-c14
+--- !office < tb-end-far-long-c14
+@@ 6 1
+l 131.78 = 141.25 = DepoisHxg
+
+=== tb-end-near-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-end-far-c14
+@@ 12 3
+<w:tab w:val="left" w:pos="8800"/>
+--- !office = tb-end-default-c14
+
+=== tb-end-near-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-end-near-c14
+--- !office < tb-end-far-long-c14
+@@ 4 2
+l 93.86 = 136.76 = CurtoHxg.
+
+=== tb-end-right-far-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-end-near-c14
+@@ 12 1
+<w:tab w:val="right" w:pos="13388"/>
+--- !office = tb-end-default-c14
+
+=== tb-end-right-far-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-end-right-far-c14
+--- !office = tb-end-default-c14
+
+=== tb-mid-far-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-end-far-2tabs-c14
+@@ 22 1
+<w:t xml:space="preserve">Depois do tab</w:t>
+--- !office < tb-end-default-c14
+@@ 4 1
+l 93.86 = 822.19 = CurtoHxg.Depoisdotab
+
+=== tb-mid-far-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-mid-far-c14
+--- !office < tb-end-far-2tabs-c15
+@@ 5 0
+l 119.18 = 152.71 = Depoisdotab
+
+=== tb-start-far-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-mid-far-c14
+@@ 16 3
+--- !office < tb-mid-far-c15
+@@ 4 3
+l 93.86 754.58 822.19 = Depoisdotab
+l 106.46 85.1 141.25 = DepoisHxg
+
+=== tb-start-far-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-start-far-c14
+--- !office < tb-end-near-c15
+@@ 4 1
+l 106.46 = 152.71 = Depoisdotab
+
+=== tb-start-far-end-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tb-start-far-c14
+@@ 18 3
+--- !office < tb-mid-far-c14
+@@ 4 1
+
+=== tb-start-far-end-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tb-start-far-end-c14
+--- !office = tb-start-far-end-c14

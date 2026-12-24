@@ -1,0 +1,484 @@
+uo-corpus 1
+
+=== om-11
+@ needs-font Cambria Math
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha antes da primeira equacao</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<m:oMathPara xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+<m:oMath>
+<m:f>
+<m:fPr>
+<m:ctrlPr>
+<w:rPr>
+<w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>
+<w:iCs/>
+</w:rPr>
+</m:ctrlPr>
+</m:fPr>
+<m:num>
+<m:r>
+<m:rPr>
+<m:sty m:val="p"/>
+</m:rPr>
+@+ 18 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+</w:rPr>
+<m:t xml:space="preserve">ÁREA ÚTIL</m:t>
+</m:r>
+</m:num>
+<m:den>
+@+ 25 9
+<m:t xml:space="preserve">ÁREA TOTAL DO TERRENO</m:t>
+</m:r>
+</m:den>
+</m:f>
+<m:r>
+@+ 42 5
+<m:t xml:space="preserve">=</m:t>
+</m:r>
+@+ 38 9
+<m:t xml:space="preserve">TAXA DE OCUPAÇÃO</m:t>
+</m:r>
+</m:oMath>
+</m:oMathPara>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha entre as equacoes do teste</w:t>
+@+ 7 4
+<w:ind w:firstLine="284"/>
+@+ 12 22
+<m:t xml:space="preserve">7,5g</m:t>
+@+ 35 12
+<m:t xml:space="preserve">30,125g</m:t>
+@+ 48 9
+<m:t xml:space="preserve">=0,2490</m:t>
+@+ 69 11
+@+ 81 22
+<m:t xml:space="preserve">LARGURA MAIOR AQUI</m:t>
+@+ 104 12
+<m:t xml:space="preserve">AB</m:t>
+@+ 48 12
+@+ 178 5
+<m:t xml:space="preserve">x</m:t>
+@+ 127 14
+@+ 185 6
+<m:t xml:space="preserve">a</m:t>
+@+ 184 7
+@+ 183 8
+<m:t xml:space="preserve">b+c</m:t>
+@+ 192 20
+<m:t xml:space="preserve">y</m:t>
+@+ 213 15
+<m:t xml:space="preserve">2x−1</m:t>
+@+ 127 33
+<m:t xml:space="preserve">VALOR TAXADO</m:t>
+@+ 161 12
+<m:t xml:space="preserve">AVALIAÇÃO</m:t>
+@+ 48 20
+<m:t xml:space="preserve">LTDA YOTTA</m:t>
+@+ 266 6
+<w:t xml:space="preserve">Linha depois da ultima equacao</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 230.21 11.04 Linhaantesdaprimeiraequacao
+l 95.3 214.85 267.21 = ÁREAÚTIL
+l 111.98 176.54 305.17 = ÁREATOTALDOTERRENO
+l 103.7 308.81 418.38 = =TAXADEOCUPAÇÃO
+l 122.54 85.1 231.52 = Linhaentreasequacoesdoteste
+l 134.78 264.29 284.16 = 7,5g
+l 150.62 255.17 293.28 = 30,125g
+l 143.18 296.33 339.81 = =0,2490
+l 163.34 85.1 231.52 = Linhaentreasequacoesdoteste
+l 175.34 232.37 341.99 = LARGURAMAIORAQUI
+l 191.18 280.61 293.54 = AB
+l 183.74 345.55 353.22 = =
+l 201.5 85.1 231.52 = Linhaentreasequacoesdoteste
+l 214.94 284.45 311.81 = =+
+l 227.78 85.1 231.52 = Linhaentreasequacoesdoteste
+l 241.22 281.09 322.97 = =2-1
+l 254.06 85.1 231.52 = Linhaentreasequacoesdoteste
+l 266.09 220.97 297.25 = VALORTAXADO
+l 282.41 230.93 287.33 = AVALIAÇÃO
+l 274.49 300.89 374.52 = =LTDAYOTTA
+l 295.01 85.1 225.9 = Linhadepoisdaultimaequacao
+o path 176.54 100.22 305.68 100.94
+o path 255.17 139.7 293.33 140.42
+o path 232.37 180.26 342.55 180.98
+o path 220.97 271.01 297.77 271.73
+
+=== om-12-kern
+@ needs-font Cambria Math
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-2
+@@ 7 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < om-11
+@@ 31 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 44 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 54 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 65 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 100 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 113 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 123 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 157 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 170 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 180 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 188 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 209 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 217 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 225 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 246 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 254 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 262 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 296 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 309 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 319 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 330 2
+<w:kern w:val="2"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 243.34 12 Linhaantesdaprimeiraequacao
+l 97.7 208.49 265.23 = ÁREAÚTIL
+l 115.82 167.3 306.23 = ÁREATOTALDOTERRENO
+l 106.82 310.13 427.45 = =TAXADEOCUPAÇÃO
+l 127.22 85.1 244.94 = Linhaentreasequacoesdoteste
+l 140.54 261.17 282.83 = 7,5g
+l 157.7 251.21 292.67 = 30,125g
+l 149.66 296.21 343.4 = =0,2490
+l 171.74 85.1 244.94 = Linhaentreasequacoesdoteste
+l 184.82 226.73 345.74 = LARGURAMAIORAQUI
+l 201.98 279.17 293.23 = AB
+l 193.94 349.75 358.09 = =
+l 213.38 85.1 244.94 = Linhaentreasequacoesdoteste
+l 228.02 283.25 313.06 = =+
+l 242.06 85.1 244.94 = Linhaentreasequacoesdoteste
+l 256.7 279.53 325.22 = =2-1
+l 270.77 85.1 244.94 = Linhaentreasequacoesdoteste
+l 283.85 216.65 297.6 = VALORTAXADO
+l 301.61 227.45 286.66 = AVALIAÇÃO
+l 292.97 301.73 378.72 = =LTDAYOTTA
+l 315.41 85.1 238.63 = Linhadepoisdaultimaequacao
+o path 167.3 102.98 306.76 103.82
+o path 251.21 145.82 292.85 146.66
+o path 226.73 190.1 346.39 190.94
+o path 216.65 289.13 298.37 289.97
+
+=== om-12-sp-br
+@ needs-font Cambria Math
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < om-12-kern
+@@ 14 1
+<w:spacing w:after="160" w:line="278" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < om-12-kern
+@@ 31 1
+@@ 45 1
+@@ 56 1
+@@ 68 1
+@@ 104 1
+@@ 118 1
+@@ 129 1
+@@ 135 0
+@+ 344 5
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>
+</w:rPr>
+<w:br/>
+</m:r>
+@@ 164 1
+@@ 178 1
+@@ 189 1
+@@ 198 1
+@@ 220 1
+@@ 229 1
+@@ 238 1
+@@ 260 1
+@@ 269 1
+@@ 278 1
+@@ 313 1
+@@ 327 1
+@@ 338 1
+@@ 350 1
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 243.34 12 Linhaantesdaprimeiraequacao
+l 108.02 207.53 264.27 = ÁREAÚTIL
+l 126.14 165.62 305.75 = ÁREATOTALDOTERRENO
+l 117.14 309.77 429.12 = =TAXADEOCUPAÇÃO
+l 147.74 85.1 244.94 = Linhaentreasequacoesdoteste
+l 171.38 261.17 282.83 = 7,5g
+l 188.54 251.21 292.67 = 30,125g
+l 180.5 296.21 343.4 = =0,2490
+l 229.82 85.1 244.94 = Linhaentreasequacoesdoteste
+l 253.22 226.49 345.86 = LARGURAMAIORAQUI
+l 270.41 279.17 293.23 = AB
+l 262.37 349.99 358.33 = =
+l 292.01 85.1 244.94 = Linhaentreasequacoesdoteste
+l 316.97 283.25 313.06 = =+
+l 341.21 85.1 244.94 = Linhaentreasequacoesdoteste
+l 366.17 279.53 325.22 = =2-1
+l 390.53 85.1 244.94 = Linhaentreasequacoesdoteste
+l 413.93 214.01 297.01 = VALORTAXADO
+l 431.69 224.81 286.05 = AVALIAÇÃO
+l 423.05 301.13 381.24 = =LTDAYOTTA
+l 455.71 85.1 238.63 = Linhadepoisdaultimaequacao
+o path 165.62 113.3 306.52 114.14
+o path 251.21 176.66 292.85 177.5
+o path 226.49 258.5 346.63 259.34
+o path 214.01 419.21 297.77 420.05
+
+=== om-12-sp
+@ needs-font Cambria Math
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = om-12-sp-br
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < om-12-sp-br
+@@ 128 9
+--- !office < om-12-sp-br
+@@ 11 13
+l 212.78 85.1 244.94 = Linhaentreasequacoesdoteste
+l 236.3 226.49 345.86 = LARGURAMAIORAQUI
+l 253.46 279.17 293.23 = AB
+l 245.42 349.99 358.33 = =
+l 274.97 85.1 244.94 = Linhaentreasequacoesdoteste
+l 299.93 283.25 313.06 = =+
+l 324.29 85.1 244.94 = Linhaentreasequacoesdoteste
+l 349.25 279.53 325.22 = =2-1
+l 373.49 85.1 244.94 = Linhaentreasequacoesdoteste
+l 397.01 214.01 297.01 = VALORTAXADO
+l 414.77 224.81 286.05 = AVALIAÇÃO
+l 406.13 301.13 381.24 = =LTDAYOTTA
+l 438.77 85.1 238.63 = Linhadepoisdaultimaequacao
+@@ 26 2
+o path 226.49 241.58 346.63 242.42
+o path 214.01 402.29 297.77 403.13
+
+=== om-12
+@ needs-font Cambria Math
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = om-12-kern
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = om-12-sp
+--- !office < om-12-kern
+@@ 4 3
+l 97.7 207.53 264.27 = ÁREAÚTIL
+l 115.82 165.62 305.75 = ÁREATOTALDOTERRENO
+l 106.82 309.77 429.12 = =TAXADEOCUPAÇÃO
+@@ 12 1
+l 184.82 226.49 345.86 = LARGURAMAIORAQUI
+@@ 14 1
+l 193.94 349.99 358.33 = =
+@@ 20 3
+l 283.85 214.01 297.01 = VALORTAXADO
+l 301.61 224.81 286.05 = AVALIAÇÃO
+l 292.97 301.13 381.24 = =LTDAYOTTA
+@@ 24 1
+o path 165.62 102.98 306.52 103.82
+@@ 26 2
+o path 226.49 190.1 346.63 190.94
+o path 214.01 289.13 297.77 289.97
+
+=== om-16
+@ needs-font Cambria Math
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < om-12-kern
+@@ 7 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < om-12-sp
+@@ 31 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 44 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 54 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 65 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 100 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 113 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 123 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 157 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 170 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 180 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 188 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 209 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 217 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 225 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 246 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 254 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 262 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 296 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 309 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 319 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 330 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+--- !office
+look
+page 595.32 841.92
+l 86.06 85.1 295.89 15.96 Linhaantesdaprimeiraequacao
+l 106.7 177.38 253.1 = ÁREAÚTIL
+l 130.82 121.58 308.41 = ÁREATOTALDOTERRENO
+l 118.82 313.87 472.85 = =TAXADEOCUPAÇÃO
+l 146.06 85.1 297.88 = Linhaentreasequacoesdoteste
+l 163.94 248.93 277.79 = 7,5g
+l 186.86 235.73 291.11 = 30,125g
+l 176.06 295.73 358.79 = =0,2490
+l 205.34 85.1 297.88 = Linhaentreasequacoesdoteste
+l 222.86 202.73 361.89 = LARGURAMAIORAQUI
+l 245.78 272.93 291.7 = AB
+l 234.98 367.39 378.48 = =
+l 260.9 85.1 297.88 = Linhaentreasequacoesdoteste
+l 280.49 278.45 318.13 = =+
+l 299.21 85.1 297.88 = Linhaentreasequacoesdoteste
+l 318.77 273.53 334.43 = =2-1
+l 337.49 85.1 297.88 = Linhaentreasequacoesdoteste
+l 354.89 186.17 296.82 = VALORTAXADO
+l 378.53 200.57 282.27 = AVALIAÇÃO
+l 367.01 302.33 409.25 = =LTDAYOTTA
+l 397.01 85.1 289.6 = Linhadepoisdaultimaequacao
+o path 121.58 113.78 309.4 114.86
+o path 235.73 171.02 291.17 172.1
+o path 202.73 229.94 362.95 231.02
+o path 186.17 361.97 297.89 363.05

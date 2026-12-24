@@ -1,0 +1,1750 @@
+uo-corpus 1
+
+=== ul-dash
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 12 254
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+@@ 267 1
+<w:t xml:space="preserve">Antes </w:t>
+@@ 269 7
+@@ 278 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+<w:u w:val="dash"/>
+@@ 281 1
+<w:t xml:space="preserve">sublinhado dez Hxg</w:t>
+@@ 283 7
+@@ 292 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+@@ 295 1
+<w:t xml:space="preserve"> depois</w:t>
+@@ 299 5
+@@ 306 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 308 0
+<w:u w:val="dash"/>
+@@ 309 1
+<w:t xml:space="preserve">Onze com espacos no fim  </w:t>
+@@ 311 7
+@@ 320 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 323 1
+<w:t xml:space="preserve">x</w:t>
+@@ 327 5
+@@ 334 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+<w:u w:val="dash" w:color="FF0000"/>
+@@ 337 1
+<w:t xml:space="preserve">Vinte e quatro Hxg</w:t>
+@@ 341 5
+@@ 348 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+<w:u w:val="dash" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 351 1
+<w:t xml:space="preserve">Tema </w:t>
+@@ 353 7
+@@ 362 2
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+<w:u w:val="dash"/>
+@@ 365 1
+<w:t xml:space="preserve">Times</w:t>
+@@ 369 5
+@@ 376 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 378 0
+<w:u w:val="dash"/>
+@@ 379 1
+<w:t xml:space="preserve">Misto </w:t>
+@@ 381 7
+@@ 390 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+<w:u w:val="dash"/>
+@@ 393 1
+<w:t xml:space="preserve">GRANDE </w:t>
+@@ 395 7
+@@ 404 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 406 0
+<w:u w:val="dash"/>
+@@ 407 1
+<w:t xml:space="preserve">fim</w:t>
+@@ 411 5
+@@ 418 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w:u w:val="dash"/>
+@@ 421 1
+<w:t xml:space="preserve">Base </w:t>
+@@ 423 7
+@@ 432 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w:u w:val="dash"/>
+<w:vertAlign w:val="superscript"/>
+@@ 435 1
+<w:t xml:space="preserve">sobre</w:t>
+@@ 437 7
+@@ 446 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w:u w:val="dash"/>
+@@ 449 1
+<w:t xml:space="preserve"> meio </w:t>
+@@ 451 7
+@@ 460 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w:u w:val="dash"/>
+<w:vertAlign w:val="subscript"/>
+@@ 463 1
+<w:t xml:space="preserve">sub</w:t>
+@@ 465 7
+@@ 474 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w:u w:val="dash"/>
+@@ 477 1
+<w:t xml:space="preserve"> fim</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 232.98 9.96 AntessublinhadodezHxgdepois
+l 98.66 = 223.89 11.04 Onzecomespacosnofimx
+l 129.62 = 282.29 24 VinteequatroHxg
+l 153.86 = 159.3 14.04 TemaTimes
+l 185.3 = 237.85 24 MistoGRANDEfim
+l 213.26 = 125.33 18 Base
+l 206.78 131.06 159.31 11.52 sobre
+l 213.26 164.78 255.33 18 meiosubfim
+o path 113.3 81.24 117.26 81.96
+o path 119.18 = 123.14 =
+o path 125.06 = 129.02 =
+o path 130.94 = 134.9 =
+o path 136.82 = 140.78 =
+o path 142.7 = 146.66 =
+o path 148.58 = 152.54 =
+o path 154.46 = 158.42 =
+o path 160.34 = 164.3 =
+o path 166.22 = 170.18 =
+o path 172.1 = 176.06 =
+o path 177.98 = 181.94 =
+o path 183.86 = 187.84 =
+o path 189.77 = 193.73 =
+o path 195.65 = 199.61 =
+o path 85.1 99.86 89.06 100.7
+o path 90.98 = 94.94 =
+o path 96.86 = 100.82 =
+o path 102.74 = 106.7 =
+o path 108.62 = 112.58 =
+o path 114.5 = 118.46 =
+o path 120.38 = 124.34 =
+o path 126.26 = 130.22 =
+o path 132.14 = 136.1 =
+o path 138.02 = 141.98 =
+o path 143.9 = 147.86 =
+o path 149.78 = 153.74 =
+o path 155.66 = 159.62 =
+o path 161.54 = 165.5 =
+o path 167.42 = 171.38 =
+o path 173.3 = 177.26 =
+o path 179.18 = 183.14 =
+o path 185.09 = 189.05 =
+o path 190.97 = 194.93 =
+o path 196.85 = 200.81 =
+o path 202.73 = 206.69 =
+o path 208.61 = 212.57 =
+o path 214.49 = 218.45 =
+o path 85.1 132.14 89.06 133.94 FF0000
+o path 90.98 = 94.94 = =
+o path 96.86 = 100.82 = =
+o path 102.74 = 106.7 = =
+o path 108.62 = 112.58 = =
+o path 114.5 = 118.46 = =
+o path 120.38 = 124.34 = =
+o path 126.26 = 130.22 = =
+o path 132.14 = 136.1 = =
+o path 138.02 = 141.98 = =
+o path 143.9 = 147.86 = =
+o path 149.78 = 153.74 = =
+o path 155.66 = 159.62 = =
+o path 161.54 = 165.5 = =
+o path 167.42 = 171.38 = =
+o path 173.3 = 177.26 = =
+o path 179.18 = 183.14 = =
+o path 185.09 = 189.05 = =
+o path 190.97 = 194.93 = =
+o path 196.85 = 200.81 = =
+o path 202.73 = 206.69 = =
+o path 208.61 = 212.57 = =
+o path 214.49 = 218.45 = =
+o path 220.37 = 224.33 = =
+o path 226.25 = 230.21 = =
+o path 232.13 = 236.09 = =
+o path 238.01 = 241.97 = =
+o path 243.89 = 247.85 = =
+o path 249.77 = 253.73 = =
+o path 255.65 = 259.61 = =
+o path 261.53 = 265.49 = =
+o path 267.41 = 271.37 = =
+o path 273.29 = 277.25 = =
+o path 279.17 = 283.13 = =
+o path 85.1 155.3 89.06 156.26 BF4E14
+@+ 50 6
+o path 124.82 = 128.78 =
+o path 130.7 = 134.66 =
+o path 136.58 = 140.54 =
+o path 142.46 = 146.42 =
+o path 148.34 = 152.3 =
+o path 154.22 = 158.18 =
+o path 85.1 187.46 89.06 189.02
+@+ 27 22
+o path 220.37 = 224.33 =
+o path 226.25 = 230.21 =
+o path 232.13 = 236.09 =
+o path 238.01 = 238.49 =
+o path 85.1 215.18 89.06 216.5
+@+ 97 20
+o path 208.61 = 208.97 =
+o path 208.97 216.02 212.93 216.86
+o path 214.85 = 218.81 =
+o path 220.73 = 224.69 =
+o path 226.61 = 227.45 =
+o path 227.45 215.18 231.41 216.5
+o path 233.33 = 237.29 =
+o path 239.21 = 243.17 =
+o path 245.09 = 249.05 =
+o path 250.97 = 254.93 =
+
+=== ul-dashDotDotHeavy
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dash
+@@ 18 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 37 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 56 1
+<w:u w:val="dashDotDotHeavy" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dashDotDotHeavy" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 87 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 96 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 105 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 116 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 125 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 135 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 144 1
+<w:u w:val="dashDotDotHeavy"/>
+@@ 154 1
+<w:u w:val="dashDotDotHeavy"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 232.98 9.96 AntessublinhadodezHxgdepois
+l 98.66 = 223.89 11.04 Onzecomespacosnofimx
+l 129.62 = 282.29 24 VinteequatroHxg
+l 153.86 = 159.3 14.04 TemaTimes
+l 185.3 = 237.85 24 MistoGRANDEfim
+l 213.26 = 125.33 18 Base
+l 206.78 131.06 159.31 11.52 sobre
+l 213.26 164.78 255.33 18 meiosubfim
+o path 113.3 80.64 115.46 81.96
+o path 116.18 = 116.9 =
+o path 117.62 = 118.34 =
+o path 119.06 = 121.22 =
+o path 121.94 = 122.66 =
+o path 123.38 = 124.1 =
+o path 124.82 = 126.98 =
+o path 127.7 = 128.42 =
+o path 129.14 = 129.86 =
+o path 130.58 = 132.74 =
+o path 133.46 = 134.18 =
+o path 134.9 = 135.62 =
+o path 136.34 = 138.5 =
+o path 139.22 = 139.94 =
+o path 140.66 = 141.38 =
+o path 142.1 = 144.26 =
+o path 144.98 = 145.7 =
+o path 146.42 = 147.14 =
+o path 147.86 = 150.02 =
+o path 150.74 = 151.46 =
+o path 152.18 = 152.9 =
+o path 153.62 = 155.78 =
+o path 156.5 = 157.22 =
+o path 157.94 = 158.66 =
+o path 159.38 = 161.54 =
+o path 162.26 = 162.98 =
+o path 163.7 = 164.42 =
+o path 165.14 = 167.3 =
+o path 168.02 = 168.74 =
+o path 169.46 = 170.18 =
+o path 170.9 = 173.06 =
+o path 173.78 = 174.5 =
+o path 175.22 = 175.94 =
+o path 176.66 = 178.82 =
+o path 179.54 = 180.26 =
+o path 180.98 = 181.7 =
+o path 182.42 = 184.58 =
+o path 185.33 = 186.05 =
+o path 186.77 = 187.49 =
+o path 188.21 = 190.37 =
+o path 191.09 = 191.81 =
+o path 192.53 = 193.25 =
+o path 193.97 = 196.13 =
+o path 196.85 = 197.57 =
+o path 198.29 = 199.01 =
+o path 199.73 = 201.17 =
+o path 85.1 99.14 87.26 100.58
+o path 87.98 = 88.7 =
+o path 89.42 = 90.14 =
+o path 90.86 = 93.02 =
+o path 93.74 = 94.46 =
+o path 95.18 = 95.9 =
+o path 96.62 = 98.78 =
+o path 99.5 = 100.22 =
+o path 100.94 = 101.66 =
+o path 102.38 = 104.54 =
+o path 105.26 = 105.98 =
+o path 106.7 = 107.42 =
+o path 108.14 = 110.3 =
+o path 111.02 = 111.74 =
+o path 112.46 = 113.18 =
+o path 113.9 = 116.06 =
+o path 116.78 = 117.5 =
+o path 118.22 = 118.94 =
+o path 119.66 = 121.82 =
+o path 122.54 = 123.26 =
+o path 123.98 = 124.7 =
+o path 125.42 = 127.58 =
+o path 128.3 = 129.02 =
+o path 129.74 = 130.46 =
+o path 131.18 = 133.34 =
+o path 134.06 = 134.78 =
+o path 135.5 = 136.22 =
+o path 136.94 = 139.1 =
+o path 139.82 = 140.54 =
+o path 141.26 = 141.98 =
+o path 142.7 = 144.86 =
+o path 145.58 = 146.3 =
+o path 147.02 = 147.74 =
+o path 148.46 = 150.62 =
+o path 151.34 = 152.06 =
+o path 152.78 = 153.5 =
+o path 154.22 = 156.38 =
+o path 157.1 = 157.82 =
+o path 158.54 = 159.26 =
+o path 159.98 = 162.14 =
+o path 162.86 = 163.58 =
+o path 164.3 = 165.02 =
+o path 165.74 = 167.9 =
+o path 168.62 = 169.34 =
+o path 170.06 = 170.78 =
+o path 171.5 = 173.66 =
+o path 174.38 = 175.1 =
+o path 175.82 = 176.54 =
+o path 177.26 = 179.42 =
+o path 180.14 = 180.86 =
+o path 181.58 = 182.3 =
+o path 183.02 = 185.2 =
+o path 185.93 = 186.65 =
+o path 187.37 = 188.09 =
+o path 188.81 = 190.97 =
+o path 191.69 = 192.41 =
+o path 193.13 = 193.85 =
+o path 194.57 = 196.73 =
+o path 197.45 = 198.17 =
+o path 198.89 = 199.61 =
+o path 200.33 = 202.49 =
+o path 203.21 = 203.93 =
+o path 204.65 = 205.37 =
+o path 206.09 = 208.25 =
+o path 208.97 = 209.69 =
+o path 210.41 = 211.13 =
+o path 211.85 = 214.01 =
+o path 214.73 = 215.45 =
+o path 216.17 = 216.89 =
+o path 217.61 = 218.45 =
+o path 85.1 130.94 87.26 132.98 FF0000
+o path 87.98 = 88.7 = =
+o path 89.42 = 90.14 = =
+o path 90.86 = 93.02 = =
+o path 93.74 = 94.46 = =
+o path 95.18 = 95.9 = =
+o path 96.62 = 98.78 = =
+o path 99.5 = 100.22 = =
+o path 100.94 = 101.66 = =
+o path 102.38 = 104.54 = =
+o path 105.26 = 105.98 = =
+o path 106.7 = 107.42 = =
+o path 108.14 = 110.3 = =
+o path 111.02 = 111.74 = =
+o path 112.46 = 113.18 = =
+o path 113.9 = 116.06 = =
+o path 116.78 = 117.5 = =
+o path 118.22 = 118.94 = =
+o path 119.66 = 121.82 = =
+o path 122.54 = 123.26 = =
+o path 123.98 = 124.7 = =
+o path 125.42 = 127.58 = =
+o path 128.3 = 129.02 = =
+o path 129.74 = 130.46 = =
+o path 131.18 = 133.34 = =
+o path 134.06 = 134.78 = =
+o path 135.5 = 136.22 = =
+o path 136.94 = 139.1 = =
+o path 139.82 = 140.54 = =
+o path 141.26 = 141.98 = =
+o path 142.7 = 144.86 = =
+o path 145.58 = 146.3 = =
+o path 147.02 = 147.74 = =
+o path 148.46 = 150.62 = =
+o path 151.34 = 152.06 = =
+o path 152.78 = 153.5 = =
+o path 154.22 = 156.38 = =
+o path 157.1 = 157.82 = =
+o path 158.54 = 159.26 = =
+o path 159.98 = 162.14 = =
+o path 162.86 = 163.58 = =
+o path 164.3 = 165.02 = =
+o path 165.74 = 167.9 = =
+o path 168.62 = 169.34 = =
+o path 170.06 = 170.78 = =
+o path 171.5 = 173.66 = =
+o path 174.38 = 175.1 = =
+o path 175.82 = 176.54 = =
+o path 177.26 = 179.42 = =
+o path 180.14 = 180.86 = =
+o path 181.58 = 182.3 = =
+o path 183.02 = 185.2 = =
+o path 185.93 = 186.65 = =
+o path 187.37 = 188.09 = =
+o path 188.81 = 190.97 = =
+o path 191.69 = 192.41 = =
+o path 193.13 = 193.85 = =
+o path 194.57 = 196.73 = =
+o path 197.45 = 198.17 = =
+o path 198.89 = 199.61 = =
+o path 200.33 = 202.49 = =
+o path 203.21 = 203.93 = =
+o path 204.65 = 205.37 = =
+o path 206.09 = 208.25 = =
+o path 208.97 = 209.69 = =
+o path 210.41 = 211.13 = =
+o path 211.85 = 214.01 = =
+o path 214.73 = 215.45 = =
+o path 216.17 = 216.89 = =
+o path 217.61 = 219.77 = =
+o path 220.49 = 221.21 = =
+o path 221.93 = 222.65 = =
+o path 223.37 = 225.53 = =
+o path 226.25 = 226.97 = =
+o path 227.69 = 228.41 = =
+o path 229.13 = 231.29 = =
+o path 232.01 = 232.73 = =
+o path 233.45 = 234.17 = =
+o path 234.89 = 237.05 = =
+o path 237.77 = 238.49 = =
+o path 239.21 = 239.93 = =
+o path 240.65 = 242.81 = =
+o path 243.53 = 244.25 = =
+o path 244.97 = 245.69 = =
+o path 246.41 = 248.57 = =
+o path 249.29 = 250.01 = =
+o path 250.73 = 251.45 = =
+o path 252.17 = 254.33 = =
+o path 255.05 = 255.77 = =
+o path 256.49 = 257.21 = =
+o path 257.93 = 260.09 = =
+o path 260.81 = 261.53 = =
+o path 262.25 = 262.97 = =
+o path 263.69 = 265.85 = =
+o path 266.57 = 267.29 = =
+o path 268.01 = 268.73 = =
+o path 269.45 = 271.61 = =
+o path 272.33 = 273.05 = =
+o path 273.77 = 274.49 = =
+o path 275.21 = 277.37 = =
+o path 278.09 = 278.81 = =
+o path 279.53 = 280.25 = =
+o path 280.97 = 283.13 = =
+o path 283.85 = 283.97 = =
+o path 85.1 154.58 87.26 156.02 BF4E14
+@+ 128 20
+@+ 17 18
+o path 159.38 = 159.74 =
+o path 85.1 186.38 87.26 188.3
+@+ 58 68
+o path 217.61 = 219.77 =
+o path 220.49 = 221.21 =
+o path 221.93 = 222.65 =
+o path 223.37 = 225.53 =
+o path 226.25 = 226.97 =
+o path 227.69 = 228.41 =
+o path 229.13 = 231.29 =
+o path 232.01 = 232.73 =
+o path 233.45 = 234.17 =
+o path 234.89 = 237.05 =
+o path 237.77 = 238.49 =
+o path 85.1 214.22 87.26 215.9
+@+ 272 63
+o path 208.97 215.42 211.13 216.86
+o path 211.85 = 212.57 =
+o path 213.29 = 214.01 =
+o path 214.73 = 216.89 =
+o path 217.61 = 218.33 =
+o path 219.05 = 219.77 =
+o path 220.49 = 222.65 =
+o path 223.37 = 224.09 =
+o path 224.81 = 225.53 =
+o path 226.25 = 227.45 =
+o path 227.45 214.22 229.61 215.9
+o path 230.33 = 231.05 =
+o path 231.77 = 232.49 =
+o path 233.21 = 235.37 =
+o path 236.09 = 236.81 =
+o path 237.53 = 238.25 =
+o path 238.97 = 241.13 =
+o path 241.85 = 242.57 =
+o path 243.29 = 244.01 =
+o path 244.73 = 246.89 =
+o path 247.61 = 248.33 =
+o path 249.05 = 249.77 =
+o path 250.49 = 252.65 =
+o path 253.37 = 254.09 =
+o path 254.81 = 255.53 =
+o path 256.25 = 256.49 =
+
+=== ul-dashDotHeavy
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dashDotDotHeavy
+@@ 18 1
+<w:u w:val="dashDotHeavy"/>
+@@ 37 1
+<w:u w:val="dashDotHeavy"/>
+@@ 56 1
+<w:u w:val="dashDotHeavy" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dashDotHeavy" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dashDotHeavy"/>
+@@ 87 1
+<w:u w:val="dashDotHeavy"/>
+@@ 96 1
+<w:u w:val="dashDotHeavy"/>
+@@ 105 1
+<w:u w:val="dashDotHeavy"/>
+@@ 116 1
+<w:u w:val="dashDotHeavy"/>
+@@ 125 1
+<w:u w:val="dashDotHeavy"/>
+@@ 135 1
+<w:u w:val="dashDotHeavy"/>
+@@ 144 1
+<w:u w:val="dashDotHeavy"/>
+@@ 154 1
+<w:u w:val="dashDotHeavy"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 232.98 9.96 AntessublinhadodezHxgdepois
+l 98.66 = 223.89 11.04 Onzecomespacosnofimx
+l 129.62 = 282.29 24 VinteequatroHxg
+l 153.86 = 159.3 14.04 TemaTimes
+l 185.3 = 237.85 24 MistoGRANDEfim
+l 213.26 = 125.33 18 Base
+l 206.78 131.06 159.31 11.52 sobre
+l 213.26 164.78 255.33 18 meiosubfim
+o path 113.3 80.64 116.3 81.96
+o path 117.26 = 118.22 =
+o path 119.18 = 122.18 =
+o path 123.14 = 124.1 =
+o path 125.06 = 128.06 =
+o path 129.02 = 129.98 =
+o path 130.94 = 133.94 =
+o path 134.9 = 135.86 =
+o path 136.82 = 139.82 =
+o path 140.78 = 141.74 =
+o path 142.7 = 145.7 =
+o path 146.66 = 147.62 =
+o path 148.58 = 151.58 =
+o path 152.54 = 153.5 =
+o path 154.46 = 157.46 =
+o path 158.42 = 159.38 =
+o path 160.34 = 163.34 =
+o path 164.3 = 165.26 =
+o path 166.22 = 169.22 =
+o path 170.18 = 171.14 =
+o path 172.1 = 175.1 =
+o path 176.06 = 177.02 =
+o path 177.98 = 180.98 =
+o path 181.94 = 182.9 =
+o path 183.86 = 186.88 =
+o path 187.85 = 188.81 =
+o path 189.77 = 192.77 =
+o path 193.73 = 194.69 =
+o path 195.65 = 198.65 =
+o path 199.61 = 200.57 =
+o path 85.1 99.14 88.1 100.58
+o path 89.06 = 90.02 =
+o path 90.98 = 93.98 =
+o path 94.94 = 95.9 =
+o path 96.86 = 99.86 =
+o path 100.82 = 101.78 =
+o path 102.74 = 105.74 =
+o path 106.7 = 107.66 =
+o path 108.62 = 111.62 =
+o path 112.58 = 113.54 =
+o path 114.5 = 117.5 =
+o path 118.46 = 119.42 =
+o path 120.38 = 123.38 =
+o path 124.34 = 125.3 =
+o path 126.26 = 129.26 =
+o path 130.22 = 131.18 =
+o path 132.14 = 135.14 =
+o path 136.1 = 137.06 =
+o path 138.02 = 141.02 =
+o path 141.98 = 142.94 =
+o path 143.9 = 146.9 =
+o path 147.86 = 148.82 =
+o path 149.78 = 152.78 =
+o path 153.74 = 154.7 =
+o path 155.66 = 158.66 =
+o path 159.62 = 160.58 =
+o path 161.54 = 164.54 =
+o path 165.5 = 166.46 =
+o path 167.42 = 170.42 =
+o path 171.38 = 172.34 =
+o path 173.3 = 176.3 =
+o path 177.26 = 178.22 =
+o path 179.18 = 182.18 =
+o path 183.14 = 184.1 =
+o path 185.09 = 188.09 =
+o path 189.05 = 190.01 =
+o path 190.97 = 193.97 =
+o path 194.93 = 195.89 =
+o path 196.85 = 199.85 =
+o path 200.81 = 201.77 =
+o path 202.73 = 205.73 =
+o path 206.69 = 207.65 =
+o path 208.61 = 211.61 =
+o path 212.57 = 213.53 =
+o path 214.49 = 217.49 =
+o path 85.1 130.94 88.1 132.98 FF0000
+o path 89.06 = 90.02 = =
+o path 90.98 = 93.98 = =
+o path 94.94 = 95.9 = =
+o path 96.86 = 99.86 = =
+o path 100.82 = 101.78 = =
+o path 102.74 = 105.74 = =
+o path 106.7 = 107.66 = =
+o path 108.62 = 111.62 = =
+o path 112.58 = 113.54 = =
+o path 114.5 = 117.5 = =
+o path 118.46 = 119.42 = =
+o path 120.38 = 123.38 = =
+o path 124.34 = 125.3 = =
+o path 126.26 = 129.26 = =
+o path 130.22 = 131.18 = =
+o path 132.14 = 135.14 = =
+o path 136.1 = 137.06 = =
+o path 138.02 = 141.02 = =
+o path 141.98 = 142.94 = =
+o path 143.9 = 146.9 = =
+o path 147.86 = 148.82 = =
+o path 149.78 = 152.78 = =
+o path 153.74 = 154.7 = =
+o path 155.66 = 158.66 = =
+o path 159.62 = 160.58 = =
+o path 161.54 = 164.54 = =
+o path 165.5 = 166.46 = =
+o path 167.42 = 170.42 = =
+o path 171.38 = 172.34 = =
+o path 173.3 = 176.3 = =
+o path 177.26 = 178.22 = =
+o path 179.18 = 182.18 = =
+o path 183.14 = 184.1 = =
+o path 185.09 = 188.09 = =
+o path 189.05 = 190.01 = =
+o path 190.97 = 193.97 = =
+o path 194.93 = 195.89 = =
+o path 196.85 = 199.85 = =
+o path 200.81 = 201.77 = =
+o path 202.73 = 205.73 = =
+o path 206.69 = 207.65 = =
+o path 208.61 = 211.61 = =
+o path 212.57 = 213.53 = =
+o path 214.49 = 217.49 = =
+o path 218.45 = 219.41 = =
+o path 220.37 = 223.37 = =
+o path 224.33 = 225.29 = =
+o path 226.25 = 229.25 = =
+o path 230.21 = 231.17 = =
+o path 232.13 = 235.13 = =
+o path 236.09 = 237.05 = =
+o path 238.01 = 241.01 = =
+o path 241.97 = 242.93 = =
+o path 243.89 = 246.89 = =
+o path 247.85 = 248.81 = =
+o path 249.77 = 252.77 = =
+o path 253.73 = 254.69 = =
+o path 255.65 = 258.65 = =
+o path 259.61 = 260.57 = =
+o path 261.53 = 264.53 = =
+o path 265.49 = 266.45 = =
+o path 267.41 = 270.41 = =
+o path 271.37 = 272.33 = =
+o path 273.29 = 276.29 = =
+o path 277.25 = 278.21 = =
+o path 279.17 = 282.17 = =
+o path 283.13 = 283.97 = =
+o path 85.1 154.58 88.1 156.02 BF4E14
+@+ 87 12
+o path 124.34 = 124.82 = =
+o path 124.82 = 127.82 =
+o path 128.78 = 129.74 =
+o path 130.7 = 133.7 =
+o path 134.66 = 135.62 =
+o path 136.58 = 139.58 =
+o path 140.54 = 141.5 =
+o path 142.46 = 145.46 =
+o path 146.42 = 147.38 =
+o path 148.34 = 151.34 =
+o path 152.3 = 153.26 =
+o path 154.22 = 157.22 =
+o path 158.18 = 159.14 =
+o path 85.1 186.38 88.1 188.3
+@+ 42 44
+o path 218.45 = 219.41 =
+o path 220.37 = 223.37 =
+o path 224.33 = 225.29 =
+o path 226.25 = 229.25 =
+o path 230.21 = 231.17 =
+o path 232.13 = 235.13 =
+o path 236.09 = 237.05 =
+o path 238.01 = 238.49 =
+o path 85.1 214.22 88.1 215.9
+@+ 181 41
+o path 208.61 = 208.97 =
+o path 208.97 215.42 211.97 216.86
+o path 212.93 = 213.89 =
+o path 214.85 = 217.85 =
+o path 218.81 = 219.77 =
+o path 220.73 = 223.73 =
+o path 224.69 = 225.65 =
+o path 226.61 = 227.45 =
+o path 227.45 214.22 230.45 215.9
+o path 231.41 = 232.37 =
+o path 233.33 = 236.33 =
+o path 237.29 = 238.25 =
+o path 239.21 = 242.21 =
+o path 243.17 = 244.13 =
+o path 245.09 = 248.09 =
+o path 249.05 = 250.01 =
+o path 250.97 = 253.97 =
+o path 254.93 = 255.89 =
+
+=== ul-dashLong
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dashDotHeavy
+@@ 18 1
+<w:u w:val="dashLong"/>
+@@ 37 1
+<w:u w:val="dashLong"/>
+@@ 56 1
+<w:u w:val="dashLong" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dashLong" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dashLong"/>
+@@ 87 1
+<w:u w:val="dashLong"/>
+@@ 96 1
+<w:u w:val="dashLong"/>
+@@ 105 1
+<w:u w:val="dashLong"/>
+@@ 116 1
+<w:u w:val="dashLong"/>
+@@ 125 1
+<w:u w:val="dashLong"/>
+@@ 135 1
+<w:u w:val="dashLong"/>
+@@ 144 1
+<w:u w:val="dashLong"/>
+@@ 154 1
+<w:u w:val="dashLong"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 232.98 9.96 AntessublinhadodezHxgdepois
+l 98.66 = 223.89 11.04 Onzecomespacosnofimx
+l 129.62 = 282.29 24 VinteequatroHxg
+l 153.86 = 159.3 14.04 TemaTimes
+l 185.3 = 237.85 24 MistoGRANDEfim
+l 213.26 = 125.33 18 Base
+l 206.78 131.06 159.31 11.52 sobre
+l 213.26 164.78 255.33 18 meiosubfim
+o path 113.3 81.24 121.22 81.96
+o path 125.18 = 133.1 =
+o path 137.06 = 144.98 =
+o path 148.94 = 156.86 =
+o path 160.82 = 168.74 =
+o path 172.7 = 180.62 =
+o path 184.58 = 192.52 =
+o path 196.49 = 201.17 =
+o path 85.1 99.86 93.02 100.7
+o path 96.98 = 104.9 =
+o path 108.86 = 116.78 =
+o path 120.74 = 128.66 =
+o path 132.62 = 140.54 =
+o path 144.5 = 152.42 =
+o path 156.38 = 164.3 =
+o path 168.26 = 176.18 =
+o path 180.14 = 188.08 =
+o path 192.05 = 199.97 =
+o path 203.93 = 211.85 =
+o path 215.81 = 218.45 =
+o path 85.1 132.14 93.02 133.94 FF0000
+o path 96.98 = 104.9 = =
+o path 108.86 = 116.78 = =
+o path 120.74 = 128.66 = =
+o path 132.62 = 140.54 = =
+o path 144.5 = 152.42 = =
+o path 156.38 = 164.3 = =
+o path 168.26 = 176.18 = =
+o path 180.14 = 188.08 = =
+o path 192.05 = 199.97 = =
+o path 203.93 = 211.85 = =
+o path 215.81 = 223.73 = =
+o path 227.69 = 235.61 = =
+o path 239.57 = 247.49 = =
+o path 251.45 = 259.37 = =
+o path 263.33 = 271.25 = =
+o path 275.21 = 283.13 = =
+o path 85.1 155.3 93.02 156.26 BF4E14
+@+ 32 2
+o path 120.74 = 124.82 = =
+o path 124.82 = 132.74 =
+o path 136.7 = 144.62 =
+o path 148.58 = 156.5 =
+o path 85.1 187.46 93.02 189.02
+@+ 20 10
+o path 215.81 = 223.73 =
+o path 227.69 = 235.61 =
+o path 85.1 215.18 93.02 216.5
+@+ 56 9
+o path 203.93 = 208.97 =
+o path 208.97 216.02 216.89 216.86
+o path 220.85 = 227.45 =
+o path 227.45 215.18 235.37 216.5
+o path 239.33 = 247.25 =
+o path 251.21 = 256.49 =
+
+=== ul-dashLongHeavy
+@ why harness: the gap of the pattern is as wide as the one that joins two pieces of a rule, so the pieces are cut in other places
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dashLong
+@@ 18 1
+<w:u w:val="dashLongHeavy"/>
+@@ 37 1
+<w:u w:val="dashLongHeavy"/>
+@@ 56 1
+<w:u w:val="dashLongHeavy" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dashLongHeavy" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dashLongHeavy"/>
+@@ 87 1
+<w:u w:val="dashLongHeavy"/>
+@@ 96 1
+<w:u w:val="dashLongHeavy"/>
+@@ 105 1
+<w:u w:val="dashLongHeavy"/>
+@@ 116 1
+<w:u w:val="dashLongHeavy"/>
+@@ 125 1
+<w:u w:val="dashLongHeavy"/>
+@@ 135 1
+<w:u w:val="dashLongHeavy"/>
+@@ 144 1
+<w:u w:val="dashLongHeavy"/>
+@@ 154 1
+<w:u w:val="dashLongHeavy"/>
+--- !office < ul-dashLong
+@@ 11 1
+o path 113.3 80.64 121.22 81.96
+@@ 19 1
+o path 85.1 99.14 93.02 100.58
+@@ 31 1
+o path 85.1 130.94 93.02 132.98 FF0000
+@@ 48 1
+o path 85.1 154.58 93.02 156.02 BF4E14
+@@ 55 1
+o path 85.1 186.38 93.02 188.3
+@@ 68 1
+o path 85.1 214.22 93.02 215.9
+@@ 79 1
+o path 208.97 215.42 216.89 216.86
+@@ 81 1
+o path 227.45 214.22 235.37 215.9
+
+=== ul-dashedHeavy
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dashLongHeavy
+@@ 18 1
+<w:u w:val="dashedHeavy"/>
+@@ 37 1
+<w:u w:val="dashedHeavy"/>
+@@ 56 1
+<w:u w:val="dashedHeavy" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dashedHeavy" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dashedHeavy"/>
+@@ 87 1
+<w:u w:val="dashedHeavy"/>
+@@ 96 1
+<w:u w:val="dashedHeavy"/>
+@@ 105 1
+<w:u w:val="dashedHeavy"/>
+@@ 116 1
+<w:u w:val="dashedHeavy"/>
+@@ 125 1
+<w:u w:val="dashedHeavy"/>
+@@ 135 1
+<w:u w:val="dashedHeavy"/>
+@@ 144 1
+<w:u w:val="dashedHeavy"/>
+@@ 154 1
+<w:u w:val="dashedHeavy"/>
+--- !office < ul-dash
+@@ 11 1
+o path 113.3 80.64 117.26 81.96
+@@ 26 1
+o path 85.1 99.14 89.06 100.58
+@@ 49 1
+o path 85.1 130.94 89.06 132.98 FF0000
+@@ 83 1
+o path 85.1 154.58 89.06 156.02 BF4E14
+@@ 96 1
+o path 85.1 186.38 89.06 188.3
+@@ 123 1
+o path 85.1 214.22 89.06 215.9
+@@ 145 1
+o path 208.97 215.42 212.93 216.86
+@@ 149 1
+o path 227.45 214.22 231.41 215.9
+
+=== ul-dotDash
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dashedHeavy
+@@ 18 1
+<w:u w:val="dotDash"/>
+@@ 37 1
+<w:u w:val="dotDash"/>
+@@ 56 1
+<w:u w:val="dotDash" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dotDash" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dotDash"/>
+@@ 87 1
+<w:u w:val="dotDash"/>
+@@ 96 1
+<w:u w:val="dotDash"/>
+@@ 105 1
+<w:u w:val="dotDash"/>
+@@ 116 1
+<w:u w:val="dotDash"/>
+@@ 125 1
+<w:u w:val="dotDash"/>
+@@ 135 1
+<w:u w:val="dotDash"/>
+@@ 144 1
+<w:u w:val="dotDash"/>
+@@ 154 1
+<w:u w:val="dotDash"/>
+--- !office < ul-dashDotHeavy
+@@ 11 1
+o path 113.3 81.24 116.3 81.96
+@@ 41 1
+o path 85.1 99.86 88.1 100.7
+@@ 86 1
+o path 85.1 132.14 88.1 133.94 FF0000
+@@ 154 1
+o path 85.1 155.3 88.1 156.26 BF4E14
+@@ 180 1
+o path 85.1 187.46 88.1 189.02
+@@ 233 1
+o path 85.1 215.18 88.1 216.5
+@@ 276 1
+o path 208.97 216.02 211.97 216.86
+@@ 283 1
+o path 227.45 215.18 230.45 216.5
+
+=== ul-dotDotDash
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dotDash
+@@ 18 1
+<w:u w:val="dotDotDash"/>
+@@ 37 1
+<w:u w:val="dotDotDash"/>
+@@ 56 1
+<w:u w:val="dotDotDash" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dotDotDash" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dotDotDash"/>
+@@ 87 1
+<w:u w:val="dotDotDash"/>
+@@ 96 1
+<w:u w:val="dotDotDash"/>
+@@ 105 1
+<w:u w:val="dotDotDash"/>
+@@ 116 1
+<w:u w:val="dotDotDash"/>
+@@ 125 1
+<w:u w:val="dotDotDash"/>
+@@ 135 1
+<w:u w:val="dotDotDash"/>
+@@ 144 1
+<w:u w:val="dotDotDash"/>
+@@ 154 1
+<w:u w:val="dotDotDash"/>
+--- !office < ul-dashDotDotHeavy
+@@ 11 1
+o path 113.3 81.24 115.46 81.96
+@@ 57 1
+o path 85.1 99.86 87.26 100.7
+@@ 127 1
+o path 85.1 132.14 87.26 133.94 FF0000
+@@ 231 1
+o path 85.1 155.3 87.26 156.26 BF4E14
+@@ 271 1
+o path 85.1 187.46 87.26 189.02
+@@ 351 1
+o path 85.1 215.18 87.26 216.5
+@@ 415 1
+o path 208.97 216.02 211.13 216.86
+@@ 425 1
+o path 227.45 215.18 229.61 216.5
+
+=== ul-dotted
+@ why harness: the gap of the pattern is as wide as the one that joins two pieces of a rule, so the pieces are cut in other places
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dotDotDash
+@@ 18 1
+<w:u w:val="dotted"/>
+@@ 37 1
+<w:u w:val="dotted"/>
+@@ 56 1
+<w:u w:val="dotted" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dotted" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dotted"/>
+@@ 87 1
+<w:u w:val="dotted"/>
+@@ 96 1
+<w:u w:val="dotted"/>
+@@ 105 1
+<w:u w:val="dotted"/>
+@@ 116 1
+<w:u w:val="dotted"/>
+@@ 125 1
+<w:u w:val="dotted"/>
+@@ 135 1
+<w:u w:val="dotted"/>
+@@ 144 1
+<w:u w:val="dotted"/>
+@@ 154 1
+<w:u w:val="dotted"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 232.98 9.96 AntessublinhadodezHxgdepois
+l 98.66 = 223.89 11.04 Onzecomespacosnofimx
+l 129.62 = 282.29 24 VinteequatroHxg
+l 153.86 = 159.3 14.04 TemaTimes
+l 185.3 = 237.85 24 MistoGRANDEfim
+l 213.26 = 125.33 18 Base
+l 206.78 131.06 159.31 11.52 sobre
+l 213.26 164.78 255.33 18 meiosubfim
+o path 113.3 81.24 114.74 81.96
+o path 116.18 = 117.62 =
+o path 119.06 = 120.5 =
+o path 121.94 = 123.38 =
+o path 124.82 = 126.26 =
+o path 127.7 = 129.14 =
+o path 130.58 = 132.02 =
+o path 133.46 = 134.9 =
+o path 136.34 = 137.78 =
+o path 139.22 = 140.66 =
+o path 142.1 = 143.54 =
+o path 144.98 = 146.42 =
+o path 147.86 = 149.3 =
+o path 150.74 = 152.18 =
+o path 153.62 = 155.06 =
+o path 156.5 = 157.94 =
+o path 159.38 = 160.82 =
+o path 162.26 = 163.7 =
+o path 165.14 = 166.58 =
+o path 168.02 = 169.46 =
+o path 170.9 = 172.34 =
+o path 173.78 = 175.22 =
+o path 176.66 = 178.1 =
+o path 179.54 = 180.98 =
+o path 182.42 = 183.86 =
+o path 185.33 = 186.77 =
+o path 188.21 = 189.65 =
+o path 191.09 = 192.53 =
+o path 193.97 = 195.41 =
+o path 196.85 = 198.29 =
+o path 199.73 = 201.17 =
+o path 85.1 99.86 86.54 100.7
+o path 87.98 = 89.42 =
+o path 90.86 = 92.3 =
+o path 93.74 = 95.18 =
+o path 96.62 = 98.06 =
+o path 99.5 = 100.94 =
+o path 102.38 = 103.82 =
+o path 105.26 = 106.7 =
+o path 108.14 = 109.58 =
+o path 111.02 = 112.46 =
+o path 113.9 = 115.34 =
+o path 116.78 = 118.22 =
+o path 119.66 = 121.1 =
+o path 122.54 = 123.98 =
+o path 125.42 = 126.86 =
+o path 128.3 = 129.74 =
+o path 131.18 = 132.62 =
+o path 134.06 = 135.5 =
+o path 136.94 = 138.38 =
+o path 139.82 = 141.26 =
+o path 142.7 = 144.14 =
+o path 145.58 = 147.02 =
+o path 148.46 = 149.9 =
+o path 151.34 = 152.78 =
+o path 154.22 = 155.66 =
+o path 157.1 = 158.54 =
+o path 159.98 = 161.42 =
+o path 162.86 = 164.3 =
+o path 165.74 = 167.18 =
+o path 168.62 = 170.06 =
+o path 171.5 = 172.94 =
+o path 174.38 = 175.82 =
+o path 177.26 = 178.7 =
+o path 180.14 = 181.58 =
+o path 183.02 = 184.46 =
+o path 185.93 = 187.37 =
+o path 188.81 = 190.25 =
+o path 191.69 = 193.13 =
+o path 194.57 = 196.01 =
+o path 197.45 = 198.89 =
+o path 200.33 = 201.77 =
+o path 203.21 = 204.65 =
+o path 206.09 = 207.53 =
+o path 208.97 = 210.41 =
+o path 211.85 = 213.29 =
+o path 214.73 = 216.17 =
+o path 217.61 = 218.45 =
+o path 85.1 132.14 86.54 133.94 FF0000
+o path 87.98 = 89.42 = =
+o path 90.86 = 92.3 = =
+o path 93.74 = 95.18 = =
+o path 96.62 = 98.06 = =
+o path 99.5 = 100.94 = =
+o path 102.38 = 103.82 = =
+o path 105.26 = 106.7 = =
+o path 108.14 = 109.58 = =
+o path 111.02 = 112.46 = =
+o path 113.9 = 115.34 = =
+o path 116.78 = 118.22 = =
+o path 119.66 = 121.1 = =
+o path 122.54 = 123.98 = =
+o path 125.42 = 126.86 = =
+o path 128.3 = 129.74 = =
+o path 131.18 = 132.62 = =
+o path 134.06 = 135.5 = =
+o path 136.94 = 138.38 = =
+o path 139.82 = 141.26 = =
+o path 142.7 = 144.14 = =
+o path 145.58 = 147.02 = =
+o path 148.46 = 149.9 = =
+o path 151.34 = 152.78 = =
+o path 154.22 = 155.66 = =
+o path 157.1 = 158.54 = =
+o path 159.98 = 161.42 = =
+o path 162.86 = 164.3 = =
+o path 165.74 = 167.18 = =
+o path 168.62 = 170.06 = =
+o path 171.5 = 172.94 = =
+o path 174.38 = 175.82 = =
+o path 177.26 = 178.7 = =
+o path 180.14 = 181.58 = =
+o path 183.02 = 184.46 = =
+o path 185.93 = 187.37 = =
+o path 188.81 = 190.25 = =
+o path 191.69 = 193.13 = =
+o path 194.57 = 196.01 = =
+o path 197.45 = 198.89 = =
+o path 200.33 = 201.77 = =
+o path 203.21 = 204.65 = =
+o path 206.09 = 207.53 = =
+o path 208.97 = 210.41 = =
+o path 211.85 = 213.29 = =
+o path 214.73 = 216.17 = =
+o path 217.61 = 219.05 = =
+o path 220.49 = 221.93 = =
+o path 223.37 = 224.81 = =
+o path 226.25 = 227.69 = =
+o path 229.13 = 230.57 = =
+o path 232.01 = 233.45 = =
+o path 234.89 = 236.33 = =
+o path 237.77 = 239.21 = =
+o path 240.65 = 242.09 = =
+o path 243.53 = 244.97 = =
+o path 246.41 = 247.85 = =
+o path 249.29 = 250.73 = =
+o path 252.17 = 253.61 = =
+o path 255.05 = 256.49 = =
+o path 257.93 = 259.37 = =
+o path 260.81 = 262.25 = =
+o path 263.69 = 265.13 = =
+o path 266.57 = 268.01 = =
+o path 269.45 = 270.89 = =
+o path 272.33 = 273.77 = =
+o path 275.21 = 276.65 = =
+o path 278.09 = 279.53 = =
+o path 280.97 = 282.41 = =
+o path 283.85 = 283.97 = =
+o path 85.1 155.3 86.54 156.26 BF4E14
+@+ 90 13
+@+ 15 12
+o path 159.38 = 159.74 =
+o path 85.1 187.46 86.54 189.02
+@+ 43 45
+o path 217.61 = 219.05 =
+o path 220.49 = 221.93 =
+o path 223.37 = 224.81 =
+o path 226.25 = 227.69 =
+o path 229.13 = 230.57 =
+o path 232.01 = 233.45 =
+o path 234.89 = 236.33 =
+o path 237.77 = 238.49 =
+o path 85.1 215.18 86.54 216.5
+@+ 187 42
+o path 208.97 216.02 210.41 216.86
+@+ 230 5
+o path 226.25 = 227.45 =
+o path 227.45 215.18 228.89 216.5
+o path 230.33 = 231.77 =
+o path 233.21 = 234.65 =
+o path 236.09 = 237.53 =
+o path 238.97 = 240.41 =
+o path 241.85 = 243.29 =
+o path 244.73 = 246.17 =
+o path 247.61 = 249.05 =
+o path 250.49 = 251.93 =
+o path 253.37 = 254.81 =
+o path 256.25 = 256.49 =
+
+=== ul-dottedHeavy
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dotted
+@@ 18 1
+<w:u w:val="dottedHeavy"/>
+@@ 37 1
+<w:u w:val="dottedHeavy"/>
+@@ 56 1
+<w:u w:val="dottedHeavy" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="dottedHeavy" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="dottedHeavy"/>
+@@ 87 1
+<w:u w:val="dottedHeavy"/>
+@@ 96 1
+<w:u w:val="dottedHeavy"/>
+@@ 105 1
+<w:u w:val="dottedHeavy"/>
+@@ 116 1
+<w:u w:val="dottedHeavy"/>
+@@ 125 1
+<w:u w:val="dottedHeavy"/>
+@@ 135 1
+<w:u w:val="dottedHeavy"/>
+@@ 144 1
+<w:u w:val="dottedHeavy"/>
+@@ 154 1
+<w:u w:val="dottedHeavy"/>
+--- !office < ul-dotted
+@@ 11 1
+o path 113.3 80.64 114.74 81.96
+@@ 42 1
+o path 85.1 99.14 86.54 100.58
+@@ 89 1
+o path 85.1 130.94 86.54 132.98 FF0000
+@@ 159 1
+o path 85.1 154.58 86.54 156.02 BF4E14
+@@ 186 1
+o path 85.1 186.38 86.54 188.3
+@@ 240 1
+o path 85.1 214.22 86.54 215.9
+@@ 283 1
+o path 208.97 215.42 210.41 216.86
+@@ 290 1
+o path 227.45 214.22 228.89 215.9
+
+=== ul-double
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-dottedHeavy
+@@ 18 1
+<w:u w:val="double"/>
+@@ 37 1
+<w:u w:val="double"/>
+@@ 56 1
+<w:u w:val="double" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="double" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="double"/>
+@@ 87 1
+<w:u w:val="double"/>
+@@ 96 1
+<w:u w:val="double"/>
+@@ 105 1
+<w:u w:val="double"/>
+@@ 116 1
+<w:u w:val="double"/>
+@@ 125 1
+<w:u w:val="double"/>
+@@ 135 1
+<w:u w:val="double"/>
+@@ 144 1
+<w:u w:val="double"/>
+@@ 154 1
+<w:u w:val="double"/>
+--- !office < ul-dashLongHeavy
+@@ 11 73
+o path 113.3 80.64 201.16 81
+o path = 81.96 = 82.32
+o path 85.1 99.14 218.44 99.62
+o path = 100.58 = 101.06
+o path = 130.94 283.96 131.9 FF0000
+o path = 132.98 = 133.94 =
+o path = 154.58 124.82 155.06 BF4E14
+o path = 156.02 = 156.5 =
+o path 124.82 154.58 159.74 155.06
+o path = 156.02 = 156.5
+o path 85.1 186.38 238.48 187.22
+o path = 188.3 = 189.14
+o path = 214.22 208.96 214.94
+o path = 215.9 = 216.62
+o path 208.97 215.42 227.45 215.9
+o path = 216.86 = 217.34
+o path 227.45 214.22 256.49 214.94
+o path = 215.9 = 216.62
+
+=== ul-single
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-double
+@@ 18 1
+<w:u w:val="single"/>
+@@ 37 1
+<w:u w:val="single"/>
+@@ 56 1
+<w:u w:val="single" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="single" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="single"/>
+@@ 87 1
+<w:u w:val="single"/>
+@@ 96 1
+<w:u w:val="single"/>
+@@ 105 1
+<w:u w:val="single"/>
+@@ 116 1
+<w:u w:val="single"/>
+@@ 125 1
+<w:u w:val="single"/>
+@@ 135 1
+<w:u w:val="single"/>
+@@ 144 1
+<w:u w:val="single"/>
+@@ 154 1
+<w:u w:val="single"/>
+--- !office < ul-double
+@@ 11 18
+o path 113.3 81.24 201.16 81.96
+o path 85.1 99.86 218.44 100.7
+o path = 132.14 283.96 133.94 FF0000
+o path = 155.3 124.82 156.26 BF4E14
+o path 124.82 = 159.74 =
+o path 85.1 187.46 238.48 189.02
+o path = 215.18 208.96 216.5
+o path 208.97 216.02 227.45 216.86
+o path 227.45 215.18 256.49 216.5
+
+=== ul-thick
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-single
+@@ 18 1
+<w:u w:val="thick"/>
+@@ 37 1
+<w:u w:val="thick"/>
+@@ 56 1
+<w:u w:val="thick" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="thick" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="thick"/>
+@@ 87 1
+<w:u w:val="thick"/>
+@@ 96 1
+<w:u w:val="thick"/>
+@@ 105 1
+<w:u w:val="thick"/>
+@@ 116 1
+<w:u w:val="thick"/>
+@@ 125 1
+<w:u w:val="thick"/>
+@@ 135 1
+<w:u w:val="thick"/>
+@@ 144 1
+<w:u w:val="thick"/>
+@@ 154 1
+<w:u w:val="thick"/>
+--- !office < ul-single
+@@ 11 4
+o path 113.3 80.64 201.16 81.96
+o path 85.1 99.14 218.44 100.58
+o path = 130.94 283.96 132.98 FF0000
+o path = 154.58 124.82 156.02 BF4E14
+@@ 16 4
+o path 85.1 186.38 238.48 188.3
+o path = 214.22 208.96 215.9
+o path 208.97 215.42 227.45 216.86
+o path 227.45 214.22 256.49 215.9
+
+=== ul-wave
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-thick
+@@ 18 1
+<w:u w:val="wave"/>
+@@ 37 1
+<w:u w:val="wave"/>
+@@ 56 1
+<w:u w:val="wave" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="wave" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="wave"/>
+@@ 87 1
+<w:u w:val="wave"/>
+@@ 96 1
+<w:u w:val="wave"/>
+@@ 105 1
+<w:u w:val="wave"/>
+@@ 116 1
+<w:u w:val="wave"/>
+@@ 125 1
+<w:u w:val="wave"/>
+@@ 135 1
+<w:u w:val="wave"/>
+@@ 144 1
+<w:u w:val="wave"/>
+@@ 154 1
+<w:u w:val="wave"/>
+--- !office < ul-thick
+@@ 11 9
+o path 112.97 80.4 188.78 81.69 /000000
+o path 188.12 = 201.5 81.7 =
+o path 84.77 98.9 159.96 100.32 =
+o path 159.29 98.81 218.78 100.31 =
+o path 84.77 130.7 159.96 132.6 /FF0000
+o path 159.28 130.6 235.59 = =
+o path 234.91 130.53 284.31 132.5 =
+o path 84.77 154.24 125.16 155.66 /BF4E14
+o path 124.49 154.25 160.07 = /000000
+o path 84.77 186.14 159.96 187.92 =
+o path 159.28 186.04 235.59 = =
+o path 234.91 186.01 238.83 187.82 =
+o path 84.77 213.98 159.96 215.64 =
+o path 159.28 = 209.28 = =
+o path 208.63 215.18 227.79 216.65 =
+o path 227.11 213.98 256.83 215.68 =
+
+=== ul-wavyDouble
+@ why harness: Word cuts a wave into pieces of 75 pt, and what pdfium adds around each for its stroke is not the same above and at the sides
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-wave
+@@ 18 1
+<w:u w:val="wavyDouble"/>
+@@ 37 1
+<w:u w:val="wavyDouble"/>
+@@ 56 1
+<w:u w:val="wavyDouble" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="wavyDouble" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="wavyDouble"/>
+@@ 87 1
+<w:u w:val="wavyDouble"/>
+@@ 96 1
+<w:u w:val="wavyDouble"/>
+@@ 105 1
+<w:u w:val="wavyDouble"/>
+@@ 116 1
+<w:u w:val="wavyDouble"/>
+@@ 125 1
+<w:u w:val="wavyDouble"/>
+@@ 135 1
+<w:u w:val="wavyDouble"/>
+@@ 144 1
+<w:u w:val="wavyDouble"/>
+@@ 154 1
+<w:u w:val="wavyDouble"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 232.98 9.96 AntessublinhadodezHxgdepois
+l 98.66 = 223.89 11.04 Onzecomespacosnofimx
+l 129.62 = 282.29 24 VinteequatroHxg
+l 153.86 = 159.3 14.04 TemaTimes
+l 185.3 = 237.85 24 MistoGRANDEfim
+l 213.26 = 125.33 18 Base
+l 206.78 131.06 159.31 11.52 sobre
+l 213.26 164.78 255.33 18 meiosubfim
+o path 113 80.4 188.73 81.16 /000000
+o path 188.17 = 201.46 = =
+o path 113 80.88 188.73 81.64 =
+o path 188.17 = 201.46 = =
+o path 84.86 98.9 159.91 99.67 =
+o path 159.33 98.86 218.73 = =
+o path 84.86 99.5 159.91 100.27 =
+o path 159.33 99.46 218.73 = =
+o path 84.86 130.7 159.94 131.74 /FF0000
+o path 159.31 130.63 235.56 131.73 =
+o path 234.94 130.6 284.28 131.66 =
+o path 84.86 131.54 159.94 132.58 =
+o path 159.31 131.47 235.56 132.57 =
+o path 234.94 131.44 284.28 132.5 =
+o path 84.86 154.27 125.13 155.18 /BF4E14
+o path = 154.87 = 155.78 =
+o path 124.52 154.28 160.26 155.34 /000000
+o path = 154.88 = 155.94 =
+o path 84.86 186.14 159.92 187.04 =
+o path 159.32 186.08 235.55 = =
+o path 234.94 186.07 238.77 186.98 =
+o path 84.86 186.86 159.92 187.76 =
+o path 159.32 186.8 235.55 = =
+o path 234.94 186.79 238.77 187.7 =
+o path 84.86 213.98 159.92 214.88 =
+o path 159.32 213.83 209.46 = =
+o path 84.86 214.7 159.92 215.6 =
+o path 159.32 214.55 209.46 = =
+o path 208.67 215.12 227.73 215.95 =
+o path = 215.72 = 216.55 =
+o path 227.15 213.98 256.8 214.86 =
+o path = 214.7 = 215.58 =
+
+=== ul-wavyHeavy
+@ why harness: Word cuts a wave into pieces of 75 pt, and what pdfium adds around each for its stroke is not the same above and at the sides
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-wavyDouble
+@@ 18 1
+<w:u w:val="wavyHeavy"/>
+@@ 37 1
+<w:u w:val="wavyHeavy"/>
+@@ 56 1
+<w:u w:val="wavyHeavy" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="wavyHeavy" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="wavyHeavy"/>
+@@ 87 1
+<w:u w:val="wavyHeavy"/>
+@@ 96 1
+<w:u w:val="wavyHeavy"/>
+@@ 105 1
+<w:u w:val="wavyHeavy"/>
+@@ 116 1
+<w:u w:val="wavyHeavy"/>
+@@ 125 1
+<w:u w:val="wavyHeavy"/>
+@@ 135 1
+<w:u w:val="wavyHeavy"/>
+@@ 144 1
+<w:u w:val="wavyHeavy"/>
+@@ 154 1
+<w:u w:val="wavyHeavy"/>
+--- !office < ul-thick
+@@ 11 9
+o path 111.96 79.54 189.75 82.66 /000000
+o path 187.14 79.56 202.49 82.67 =
+o path 83.75 98.18 160.96 101.32 =
+o path 158.29 97.81 219.78 101.31 =
+o path 83.75 129.98 160.97 133.61 /FF0000
+o path 158.26 129.58 236.61 133.62 =
+o path 233.9 129.59 285.32 133.22 =
+o path 83.75 153.23 126.17 156.38 /BF4E14
+o path 123.49 153.24 161.07 = /000000
+o path 83.75 185.42 160.98 188.94 =
+o path 158.27 185.02 236.61 188.93 =
+o path 233.89 = 239.85 188.58 =
+o path 83.75 213.26 160.98 216.66 =
+o path 158.27 = 210.22 216.65 =
+o path 207.62 214.19 228.8 217.51 =
+o path 226.09 213.22 257.85 216.53 =
+
+=== ul-words
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ul-wavyHeavy
+@@ 18 1
+<w:u w:val="words"/>
+@@ 37 1
+<w:u w:val="words"/>
+@@ 56 1
+<w:u w:val="words" w:color="FF0000"/>
+@@ 67 1
+<w:u w:val="words" w:color="E97132" w:themeColor="accent2" w:themeShade="BF"/>
+@@ 76 1
+<w:u w:val="words"/>
+@@ 87 1
+<w:u w:val="words"/>
+@@ 96 1
+<w:u w:val="words"/>
+@@ 105 1
+<w:u w:val="words"/>
+@@ 116 1
+<w:u w:val="words"/>
+@@ 125 1
+<w:u w:val="words"/>
+@@ 135 1
+<w:u w:val="words"/>
+@@ 144 1
+<w:u w:val="words"/>
+@@ 154 1
+<w:u w:val="words"/>
+--- !office < ul-single
+@@ 5 1
+l 129.62 = 282.43 24 VinteequatroHxg
+@@ 11 7
+o path 113.3 81.24 161.78 81.96
+o path 164.54 = 180.62 =
+o path 183.38 = 201.16 =
+o path 85.1 99.86 111.5 100.7
+o path 114.5 = 135.26 =
+o path 138.38 = 179.3 =
+o path 182.42 = 194.68 =
+o path 197.69 = 212.33 =
+o path 85.1 132.14 139.7 133.94 FF0000
+o path 146.42 = 159.74 = =
+o path 166.46 = 234.64 = =
+o path 241.37 = 283.97 = =
+o path 85.1 155.3 120.98 156.38 BF4E14
+o path 124.82 155.42 159.74 156.14
+o path 85.1 186.5 111.38 187.34
+o path 114.5 187.82 217.12 189.62
+o path 223.85 186.5 238.49 187.34
+o path 85.1 215.18 126.02 216.5
+o path 131.06 207.98 159.74 208.82
+o path 164.78 215.18 203.92 216.5
+@@ 19 1
+o path 232.49 215.18 256.49 216.5

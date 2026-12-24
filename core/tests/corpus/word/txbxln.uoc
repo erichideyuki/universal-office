@@ -1,0 +1,290 @@
+uo-corpus 1
+
+=== tl-arial
+--- word/theme/theme1.xml < @theme1.xml-2
+@@ 1 2
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="T">
+@@ 4 1
+<a:clrScheme name="C">
+@@ 12 1
+<a:srgbClr val="44546A"/>
+@@ 15 1
+<a:srgbClr val="E7E6E6"/>
+@@ 18 1
+<a:srgbClr val="4472C4"/>
+@@ 21 1
+<a:srgbClr val="ED7D31"/>
+@@ 24 1
+<a:srgbClr val="A5A5A5"/>
+@@ 27 1
+<a:srgbClr val="FFC000"/>
+@@ 30 1
+<a:srgbClr val="5B9BD5"/>
+@@ 33 1
+<a:srgbClr val="70AD47"/>
+@@ 36 1
+<a:srgbClr val="0563C1"/>
+@@ 39 1
+<a:srgbClr val="954F72"/>
+@@ 42 1
+<a:fontScheme name="F">
+@@ 44 1
+<a:latin typeface="Arial"/>
+@@ 47 47
+@@ 96 1
+<a:latin typeface="Arial"/>
+@@ 99 47
+@@ 148 1
+<a:fmtScheme name="M">
+@@ 153 52
+@+ 247 4
+@+ 248 2
+@@ 207 1
+<a:ln w="9525">
+@@ 211 2
+@@ 214 1
+<a:ln w="25400">
+@@ 218 2
+@@ 221 1
+<a:ln w="38100">
+@@ 225 2
+@@ 237 7
+<a:effectLst/>
+@@ 251 4
+<a:schemeClr val="phClr"/>
+@@ 256 27
+@+ 247 3
+@@ 286 27
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 10 2
+<Override PartName="/word/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 5 2
+<Relationship Id="rId_theme" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1270000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>762000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="3810000" cy="508000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="10" name="caixa 0"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="3810000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:style>
+<a:lnRef idx="2">
+<a:schemeClr val="accent1">
+<a:shade val="15000"/>
+</a:schemeClr>
+</a:lnRef>
+<a:fillRef idx="1">
+<a:schemeClr val="accent1"/>
+</a:fillRef>
+<a:effectRef idx="0">
+<a:schemeClr val="accent1"/>
+</a:effectRef>
+<a:fontRef idx="minor">
+<a:schemeClr val="lt1"/>
+</a:fontRef>
+</wps:style>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:pPr>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">Caixa 0 texto curto</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Ancora 0</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658241" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 5
+<wp:posOffset>1524000</wp:posOffset>
+@+ 14 4
+<wp:docPr id="11" name="caixa 1"/>
+@+ 19 37
+<w:jc w:val="right"/>
+@+ 57 5
+<w:t xml:space="preserve">Caixa 1 texto curto</w:t>
+@+ 63 14
+<w:t xml:space="preserve">Ancora 1</w:t>
+@+ 78 5
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658242" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 84 5
+<wp:posOffset>2286000</wp:posOffset>
+@+ 90 4
+<wp:docPr id="12" name="caixa 2"/>
+@+ 95 17
+@+ 52 10
+<w:t xml:space="preserve">Caixa 2 texto curto</w:t>
+@+ 139 14
+<w:t xml:space="preserve">Ancora 2</w:t>
+@+ 154 5
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658243" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 160 5
+<wp:posOffset>3048000</wp:posOffset>
+@+ 166 4
+<wp:docPr id="13" name="caixa 3"/>
+@+ 171 21
+@+ 132 6
+<w:t xml:space="preserve">Caixa 3 texto curto</w:t>
+@+ 199 14
+<w:t xml:space="preserve">Ancora 3</w:t>
+@+ 214 5
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658244" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 220 5
+<wp:posOffset>3810000</wp:posOffset>
+@+ 226 4
+<wp:docPr id="14" name="caixa 4"/>
+@+ 231 13
+@+ 35 27
+<w:t xml:space="preserve">Caixa 4 texto curto</w:t>
+@+ 259 14
+<w:t xml:space="preserve">Ancora 4</w:t>
+@+ 274 5
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658245" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 280 5
+<wp:posOffset>4572000</wp:posOffset>
+@+ 286 4
+<wp:docPr id="15" name="caixa 5"/>
+@+ 291 34
+@+ 252 6
+<w:t xml:space="preserve">Caixa 5 texto curto</w:t>
+@+ 332 14
+<w:t xml:space="preserve">Ancora 5</w:t>
+@+ 347 5
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658246" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 353 5
+<wp:posOffset>5334000</wp:posOffset>
+@+ 359 4
+<wp:docPr id="16" name="caixa 6"/>
+@+ 364 13
+<a:ln w="25400">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+@+ 186 12
+<w:t xml:space="preserve">Caixa 6 texto curto</w:t>
+@+ 405 14
+<w:t xml:space="preserve">Ancora 6</w:t>
+@+ 420 5
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658247" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 426 5
+<wp:posOffset>6096000</wp:posOffset>
+@+ 432 4
+<wp:docPr id="17" name="caixa 7"/>
+@+ 437 23
+@+ 398 6
+<w:t xml:space="preserve">Caixa 7 texto curto</w:t>
+@+ 467 14
+<w:t xml:space="preserve">Ancora 7</w:t>
+@+ 482 5
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658248" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 488 5
+<wp:posOffset>6858000</wp:posOffset>
+@+ 494 4
+<wp:docPr id="18" name="caixa 8"/>
+@+ 499 14
+@+ 185 13
+<w:t xml:space="preserve">Caixa 8 texto curto</w:t>
+@+ 529 14
+<w:t xml:space="preserve">Ancora 8</w:t>
+@+ 544 5
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658249" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 550 5
+<wp:posOffset>7620000</wp:posOffset>
+@+ 556 4
+<wp:docPr id="19" name="caixa 9"/>
+@+ 561 21
+@+ 522 6
+<w:t xml:space="preserve">Caixa 9 texto curto</w:t>
+@+ 589 14
+<w:t xml:space="preserve">Ancora 9</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 128.71 11.04 Ancora0
+l 93.86 = 127.22 = Ancora1
+l 106.46 = 128.66 = Ancora2
+l 119.18 = 128.75 = Ancora3
+l 131.78 = 128.71 = Ancora4
+l 144.38 = 128.8 = Ancora5
+l 157.1 = 128.73 = Ancora6
+l 169.7 = 128.75 = Ancora7
+l 182.42 = 128.76 = Ancora8
+l 195.02 = = = Ancora9
+l 75 108.26 199.63 = Caixa0textocurto
+l 135.02 300.17 391.54 = Caixa1textocurto
+l 193.94 107.18 198.55 = Caixa2textocurto
+l 253.94 301.13 392.5 = Caixa3textocurto
+l 315.05 108.26 199.63 = Caixa4textocurto
+l 375.05 300.17 391.54 = Caixa5textocurto
+l 435.05 108.26 199.63 = Caixa6textocurto
+l 495.07 300.17 391.54 = Caixa7textocurto
+l 555.07 108.26 199.63 = Caixa8textocurto
+l 615.07 300.17 391.54 = Caixa9textocurto
+o path 98 298 402 342 /172C51
+o path = 358 = 402 =
+o path = 418 = 462 /999999
+o path = 478 = 522 =

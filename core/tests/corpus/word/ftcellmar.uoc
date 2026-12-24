@@ -1,0 +1,362 @@
+uo-corpus 1
+
+=== fm-center-asym-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="200"/>
+<w:tblW w:w="4000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblCellMar>
+<w:left w:w="300" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">cel 11 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 31 6
+<w:t xml:space="preserve">cel 12 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 30 7
+<w:t xml:space="preserve">cel 21 Hxg</w:t>
+@+ 38 9
+<w:t xml:space="preserve">cel 22 Hxg</w:t>
+@+ 48 4
+</w:tbl>
+<w:p>
+<w:pPr>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+</w:r>
+</w:p>
+@+ 75 5
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 465.54 = Empresasegurançaoperaçãonão
+l 106.46 = 495.93 = documentooanáliseserviçoárea
+l 119.18 = 470.88 = execuçãoprocessoparaqualidade
+l 131.78 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 144.38 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 157.1 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 169.7 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 182.42 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 195.02 = 205.32 = atendimentoinformação.
+l 207.62 = 485.17 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 220.34 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 232.94 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 245.66 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 258.26 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 271.01 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 283.61 = 233.37 = empresasegurançaoperação.
+l 104.3 206.21 357.52 = cel11Hxgcel12Hxg
+l 117.5 = = = cel21Hxgcel22Hxg
+o path 190.97 93.5 191.45 93.98
+o path = = = =
+o path 191.45 = 290.93 =
+o path 290.93 = 291.41 =
+o path 291.41 = 391.03 =
+o path 391.03 = 391.51 =
+o path = = = =
+o path 190.97 93.98 191.45 106.7
+o path 290.93 = 291.41 =
+o path 391.03 = 391.51 =
+o path 190.97 106.7 191.45 107.18
+@+ 24 4
+o path 190.97 107.18 191.45 119.78
+o path = 119.78 = 120.26
+@+ 23 2
+o path 290.93 107.18 291.41 119.78
+o path = 119.78 = 120.26
+o path 291.41 = 391.03 =
+o path 391.03 107.18 391.51 119.78
+@+ 38 2
+
+=== fm-center-asym-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = fm-center-asym-c11
+--- !office = fm-center-asym-c11
+
+=== fm-center-narrow-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fm-center-asym-c11
+@@ 22 2
+<w:left w:w="70" w:type="dxa"/>
+<w:right w:w="70" w:type="dxa"/>
+--- !office < fm-center-asym-c11
+@@ 4 3
+l 93.86 = 472.14 = Empresasegurançaoperaçãonão
+l 106.46 = 464.62 = documentooanáliseserviçoárea
+l 119.18 = 477.48 = execuçãoprocessoparaqualidade
+@@ 20 1
+l 104.3 201.17 352.6 = cel11Hxgcel12Hxg
+@@ 22 1
+o path 197.45 93.5 197.93 93.98
+@@ 24 4
+o path 197.93 = 297.41 =
+o path 297.41 = 297.89 =
+o path 297.89 = 397.51 =
+o path 397.51 = 397.99 =
+@@ 29 9
+o path 197.45 93.98 197.93 106.7
+o path 297.41 = 297.89 =
+o path 397.51 = 397.99 =
+o path 197.45 106.7 197.93 107.18
+o path 197.93 = 297.41 =
+o path 297.41 = 297.89 =
+o path 297.89 = 397.51 =
+o path 397.51 = 397.99 =
+o path 197.45 107.18 197.93 119.78
+@@ 40 2
+o path 197.93 = 297.41 =
+o path 297.41 107.18 297.89 119.78
+@@ 43 2
+o path 297.89 = 397.51 =
+o path 397.51 107.18 397.99 119.78
+
+=== fm-center-narrow-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = fm-center-narrow-c11
+--- !office = fm-center-narrow-c11
+
+=== fm-center-wide-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fm-center-narrow-c11
+@@ 12 1
+<w:tblW w:w="10000" w:type="dxa"/>
+@@ 27 2
+<w:gridCol w:w="5000"/>
+<w:gridCol w:w="5000"/>
+@@ 33 1
+<w:tcW w:w="5000" w:type="dxa"/>
+@@ 43 1
+<w:tcW w:w="5000" w:type="dxa"/>
+@@ 55 1
+<w:tcW w:w="5000" w:type="dxa"/>
+@@ 65 1
+<w:tcW w:w="5000" w:type="dxa"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 130.58 = 471.26 = Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 143.3 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 155.9 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 168.62 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 181.22 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 193.94 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 206.54 = 300.12 = querelatórioprazoatendimentoinformação.
+l 219.14 = 485.17 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 231.86 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 244.46 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 257.18 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 269.81 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 282.41 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 295.13 = 233.37 = empresasegurançaoperação.
+l 104.3 51.12 352.6 = cel11Hxgcel12Hxg
+l 117.5 = = = cel21Hxgcel22Hxg
+o path 47.4 93.5 47.88 93.98
+o path = = = =
+o path 47.88 = 297.41 =
+o path 297.41 = 297.89 =
+o path 297.89 = 547.54 =
+o path 547.54 = 548.02 =
+o path = = = =
+o path 47.4 93.98 47.88 106.7
+o path 297.41 = 297.89 =
+o path 547.54 = 548.02 =
+o path 47.4 106.7 47.88 107.18
+@+ 22 4
+o path 47.4 107.18 47.88 119.78
+o path = 119.78 = 120.26
+@+ 21 2
+o path 297.41 107.18 297.89 119.78
+o path = 119.78 = 120.26
+o path 297.89 = 547.54 =
+o path 547.54 107.18 548.02 119.78
+@+ 36 2
+
+=== fm-center-wide-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = fm-center-wide-c11
+--- !office = fm-center-wide-c11
+
+=== fm-left-x-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fm-center-asym-c11
+@@ 11 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="400" w:tblpY="200"/>
+--- !office < fm-center-narrow-c11
+@@ 4 4
+l 93.86 297.41 465.96 = Empresasegurançaoperaçãonão
+l 106.46 = 461.59 = documentooanáliseserviçoárea
+l 119.18 = 467.6 = execuçãoprocessoparaqualidade
+l 131.78 85.1 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+@@ 20 1
+l 104.3 105.02 256.36 = cel11Hxgcel12Hxg
+@@ 22 1
+o path 89.78 93.5 90.26 93.98
+@@ 24 4
+o path 90.26 = 189.77 =
+o path 189.77 = 190.25 =
+o path 190.25 = 289.85 =
+o path 289.85 = 290.33 =
+@@ 29 9
+o path 89.78 93.98 90.26 106.7
+o path 189.77 = 190.25 =
+o path 289.85 = 290.33 =
+o path 89.78 106.7 90.26 107.18
+o path 90.26 = 189.77 =
+o path 189.77 = 190.25 =
+o path 190.25 = 289.85 =
+o path 289.85 = 290.33 =
+o path 89.78 107.18 90.26 119.78
+@@ 40 2
+o path 90.26 = 189.77 =
+o path 189.77 107.18 190.25 119.78
+@@ 43 2
+o path 190.25 = 289.85 =
+o path 289.85 107.18 290.33 119.78
+
+=== fm-left-x-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = fm-left-x-c11
+--- !office = fm-left-x-c11
+
+=== fm-right-narrow-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fm-center-narrow-c11
+@@ 11 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="right" w:tblpY="200"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 253.65 = Empresasegurançaoperaçãonão
+l 106.46 = 299.48 = documentooanáliseserviçoáreaexecução
+l 119.18 = 295.77 = processoparaqualidadeaprovaçãogestão
+l 131.78 = 474.08 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 144.38 = 504.04 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 157.1 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 169.7 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 182.42 = 493.97 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 195.02 = 485.17 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 207.62 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 220.34 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 232.94 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 245.66 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 258.26 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 271.01 = 233.37 = empresasegurançaoperação.
+l 104.3 317.35 468.66 = cel11Hxgcel12Hxg
+l 117.5 = = = cel21Hxgcel22Hxg
+o path 313.63 93.5 314.11 93.98
+o path = = = =
+o path 314.11 = 413.59 =
+o path 413.59 = 414.07 =
+o path 414.07 = 513.69 =
+o path 513.7 = 514.18 =
+o path = = = =
+o path 313.63 93.98 314.11 106.7
+o path 413.59 = 414.07 =
+o path 513.7 = 514.18 =
+o path 313.63 106.7 314.11 107.18
+@+ 23 4
+o path 313.63 107.18 314.11 119.78
+o path = 119.78 = 120.26
+@+ 22 2
+o path 413.59 107.18 414.07 119.78
+o path = 119.78 = 120.26
+o path 414.07 = 513.69 =
+o path 513.7 107.18 514.18 119.78
+@+ 37 2
+
+=== fm-right-narrow-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = fm-right-narrow-c11
+--- !office = fm-right-narrow-c11

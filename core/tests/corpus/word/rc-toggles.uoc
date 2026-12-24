@@ -1,0 +1,543 @@
+uo-corpus 1
+
+=== tg-b
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:pPr>
+<w:pStyle w:val="Liga"/>
+</w:pPr>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Estilo ligado Teste</w:t>
+</w:r>
+</w:p>
+@+ 4 5
+<w:t xml:space="preserve">Estilo ligado, trecho </w:t>
+</w:r>
+<w:r w:rsidRPr="00A1B2C3">
+<w:rPr>
+<w:b w:val="0"/>
+</w:rPr>
+<w:t xml:space="preserve">desligado Teste </w:t>
+@+ 18 2
+<w:t xml:space="preserve">ligado</w:t>
+@+ 10 3
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Normal </w:t>
+@+ 18 3
+<w:rStyle w:val="LigaC"/>
+</w:rPr>
+<w:t xml:space="preserve">caractere Teste </w:t>
+@+ 32 3
+<w:b w:val="false"/>
+</w:rPr>
+<w:t xml:space="preserve">false </w:t>
+@+ 38 2
+<w:t xml:space="preserve">depois</w:t>
+@+ 10 7
+@+ 34 3
+<w:t xml:space="preserve">Dois estilos </w:t>
+@+ 44 2
+<w:t xml:space="preserve">fim</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml < @styles.xml-34
+@@ 51 0
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Liga">
+<w:name w:val="Liga"/>
+<w:basedOn w:val="Normal"/>
+<w:rPr>
+<w:b/>
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="LigaC">
+<w:name w:val="LigaC"/>
+<w:rPr>
+<w:b/>
+</w:rPr>
+</w:style>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 167.19 11.04 EstiloligadoTeste b
+l 103.82 = 277.37 = Estiloligado,trechodesligadoTesteligado 19b,14,b
+l 126.26 = 246.1 = NormalcaractereTestefalsedepois 6,14b
+l 148.82 = 152.69 = Doisestilosfim 11,b
+l 171.26 = 142.72 = Fimdoteste.
+
+=== tg-caps
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-b
+@@ 21 1
+<w:caps w:val="0"/>
+@@ 41 1
+<w:caps w:val="false"/>
+--- word/styles.xml < tg-b
+@@ 55 1
+<w:caps/>
+@@ 61 1
+<w:caps/>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 181.32 11.04 ESTILOLIGADOTESTE
+l 103.82 = 303.57 = ESTILOLIGADO,TRECHOdesligadoTesteLIGADO
+l 126.26 = 257.62 = NormalCARACTERETESTEfalsedepois
+l 148.82 = 154.46 = DoisestilosFIM
+l 171.26 = 142.72 = Fimdoteste.
+
+=== tg-dstrike
+@ why engine: the strikeout hangs from yStrikeoutPosition in Word; ours stands on it, 0.7 pt higher
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-caps
+@@ 21 1
+<w:dstrike w:val="0"/>
+@@ 41 1
+<w:dstrike w:val="false"/>
+--- word/styles.xml < tg-caps
+@@ 55 1
+<w:dstrike/>
+@@ 61 1
+<w:dstrike/>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 165.18 11.04 EstiloligadoTeste
+l 103.82 = 274.42 = Estiloligado,trechodesligadoTesteligado
+l 126.26 = 245.13 = NormalcaractereTestefalsedepois
+l 148.82 = 152.05 = Doisestilosfim
+l 171.26 = 142.72 = Fimdoteste.
+o path 85.1 79.2 165.62 79.92
+o path = 77.76 = 78.48
+o path = 101.78 175.94 102.5
+o path = 100.34 = 101.06
+o path 247.85 101.78 274.85 102.5
+o path = 100.34 = 101.06
+o path 120.98 124.22 192.4 124.94
+o path = 122.78 = 123.5
+o path 85.1 146.78 152.78 147.5
+o path = 145.34 = 146.06
+
+=== tg-emboss
+@ why engine: emboss is not drawn (Word: the text in 999999 over black copies, which the extraction leaves out)
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-dstrike
+@@ 21 1
+<w:emboss w:val="0"/>
+@@ 41 1
+<w:emboss w:val="false"/>
+--- word/styles.xml < tg-dstrike
+@@ 55 1
+<w:emboss/>
+@@ 61 1
+<w:emboss/>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 165.19 11.04 EstiloligadoTeste #999999
+l 103.82 = 274.42 = Estiloligado,trechodesligadoTesteligado 19#999999,14,#999999
+l 126.26 = 245.13 = NormalcaractereTestefalsedepois 6,14#999999
+l 148.82 = 152.05 = Doisestilosfim 11,#999999
+l 171.26 = 142.72 = Fimdoteste.
+
+=== tg-i
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-emboss
+@@ 21 1
+<w:i w:val="0"/>
+@@ 41 1
+<w:i w:val="false"/>
+--- word/styles.xml < tg-emboss
+@@ 55 1
+<w:i/>
+@@ 61 1
+<w:i/>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 165.43 11.04 EstiloligadoTeste i
+l 103.82 = 274.85 = Estiloligado,trechodesligadoTesteligado 19i,14,i
+l 126.26 = 244.77 = NormalcaractereTestefalsedepois 6,14i
+l 148.82 = 152.17 = Doisestilosfim 11,i
+l 171.26 = 142.72 = Fimdoteste.
+
+=== tg-imprint
+@ why engine: imprint is not drawn (Word: the text in 999999 over black copies, which the extraction leaves out)
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-i
+@@ 21 1
+<w:imprint w:val="0"/>
+@@ 41 1
+<w:imprint w:val="false"/>
+--- word/styles.xml < tg-i
+@@ 55 1
+<w:imprint/>
+@@ 61 1
+<w:imprint/>
+--- word/settings.xml = @settings.xml-11
+--- !office = tg-emboss
+
+=== tg-outline
+@ why engine: w:outline is drawn as plain text (Word draws the outlines of the glyphs)
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-imprint
+@@ 21 1
+<w:outline w:val="0"/>
+@@ 41 1
+<w:outline w:val="false"/>
+--- word/styles.xml < tg-imprint
+@@ 55 1
+<w:outline/>
+@@ 61 1
+<w:outline/>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 103.82 175.94 244.82 11.04 desligadoTeste
+l 126.26 85.1 245.13 = Normalfalsedepois
+l 148.82 = 135.27 = Doisestilos
+l 171.26 = 142.72 = Fimdoteste.
+o path 85.92 74.14 90.04 81.38 /000000
+o path 90.84 75.82 94.48 81.5 =
+o path 94.92 74.76 98.32 81.58 =
+o path 99.12 73.9 100.48 81.38 =
+o path 101.76 73.68 102.88 = =
+o path 103.88 75.82 109.04 81.5 =
+o path 112.56 73.68 113.68 81.38 =
+o path 114.96 73.9 116.32 = =
+o path 117 75.82 121.96 83.3 =
+o path 122.4 = 126.64 81.5 =
+o path 127.68 73.66 132.4 = =
+o path 133.4 75.82 138.56 = =
+o path 141.48 74.28 146.92 81.38 =
+o path 147.12 75.82 151.84 81.5 =
+o path 152.64 = 156.28 = =
+o path 156.6 74.76 160.12 81.7 =
+o path 160.56 75.82 165.28 81.5 =
+o path 85.92 96.72 90.04 103.96 =
+o path 90.84 98.52 94.48 104.08 =
+o path 94.92 97.34 98.32 = =
+o path 99.12 96.4 100.48 103.96 =
+o path 101.76 96.24 102.88 = =
+o path 103.92 98.52 109 104.08 =
+o path 112.56 96.24 113.68 103.96 =
+o path 114.96 96.48 116.32 = =
+o path 117 98.52 121.96 105.88 =
+o path 122.4 = 126.64 104.08 =
+o path 127.68 96.36 132.4 = =
+o path 133.44 98.52 138.52 = =
+o path 139.08 102.62 141.16 105.9 =
+o path 144.12 97.34 147.64 104.08 =
+o path 148.56 98.52 151.6 103.96 =
+o path 152.04 = 156.76 104.08 =
+o path 157.56 = 161.68 = =
+o path 162.6 96.24 167.08 104.16 =
+o path 167.88 98.52 172.96 104.08 =
+o path 248.55 96.24 249.67 103.96 =
+o path 250.95 96.48 252.31 = =
+o path 252.99 98.52 257.95 105.88 =
+o path 258.39 = 262.63 104.08 =
+o path 263.67 96.36 268.39 = =
+o path 269.43 98.52 274.51 = =
+o path 121.32 120.96 125.44 126.52 =
+o path 126 120.82 130.24 = =
+o path 131.64 120.64 134.68 126.4 =
+o path 135.12 120.82 139.36 126.52 =
+o path 140.4 120.96 144.52 = =
+o path 144.6 119.78 148.12 = =
+o path 148.68 120.83 153.4 = =
+o path 154.56 120.64 157.6 126.4 =
+o path 158.04 120.83 162.76 126.52 =
+o path 165.6 119.3 171.04 126.4 =
+o path 171.36 120.83 176.08 126.52 =
+o path 176.76 120.81 180.4 = =
+o path 180.72 119.64 184.24 = =
+o path 184.8 120.83 189.55 = =
+o path 138.36 141.07 141.88 148.96 =
+o path 142.2 141.48 143.56 = =
+o path 144.72 143.4 152.2 149.16 =
+
+=== tg-shadow
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-outline
+@@ 21 1
+<w:shadow w:val="0"/>
+@@ 41 1
+<w:shadow w:val="false"/>
+--- word/styles.xml < tg-outline
+@@ 55 1
+<w:shadow/>
+@@ 61 1
+<w:shadow/>
+--- word/settings.xml = @settings.xml-11
+--- !office < tg-dstrike
+@@ 3 1
+l 81.24 85.1 165.19 11.04 EstiloligadoTeste
+@@ 8 10
+
+=== tg-smallCaps
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-shadow
+@@ 21 1
+<w:smallCaps w:val="0"/>
+@@ 41 1
+<w:smallCaps w:val="false"/>
+--- word/styles.xml < tg-shadow
+@@ 55 1
+<w:smallCaps/>
+@@ 61 1
+<w:smallCaps/>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 165.8 11.04 ESTILOLIGADOTESTE
+l 103.82 = 278.33 = ESTILOLIGADO,TRECHOdesligadoTesteLIGADO
+l 126.26 = 243.45 = NormalCARACTERETESTEfalsedepois
+l 148.82 = 151.54 = DoisestilosFIM
+l 171.26 = 142.72 = Fimdoteste.
+
+=== tg-strike
+@ why engine: the strikeout hangs from yStrikeoutPosition in Word; ours stands on it, 0.7 pt higher
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-smallCaps
+@@ 21 1
+<w:strike w:val="0"/>
+@@ 41 1
+<w:strike w:val="false"/>
+--- word/styles.xml < tg-smallCaps
+@@ 55 1
+<w:strike/>
+@@ 61 1
+<w:strike/>
+--- word/settings.xml = @settings.xml-11
+--- !office < tg-dstrike
+@@ 8 10
+o path 85.1 78.48 165.62 79.2
+o path = 101.06 175.94 101.78
+o path 247.85 = 274.85 =
+o path 120.98 123.5 192.4 124.22
+o path 138.26 146.06 152.78 146.78
+
+=== tg-vanish
+@ why engine: w:vanish in both the paragraph and the character style is a toggle, so the text is seen
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-strike
+@@ 21 1
+<w:vanish w:val="0"/>
+@@ 41 1
+<w:vanish w:val="false"/>
+--- word/styles.xml < tg-strike
+@@ 55 1
+<w:vanish/>
+@@ 61 1
+<w:vanish/>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 245.62 11.04 desligadoTesteNormalfalsedepois
+l 103.82 = 195.62 = DoisestilosFimdoteste.
+
+=== tv-bdr
+@ why engine: a border around characters makes the line higher (0.4 pt before it, 0.7 pt after) and moves its text by its width
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tg-vanish
+@@ 5 3
+@@ 9 9
+<w:t xml:space="preserve">Antes </w:t>
+@@ 21 1
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 23 9
+<w:t xml:space="preserve">caixa de texto</w:t>
+@@ 34 4
+<w:t xml:space="preserve"> meio </w:t>
+@@ 41 1
+<w:bdr w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+@@ 43 4
+<w:t xml:space="preserve">sem caixa</w:t>
+@@ 50 3
+@@ 54 7
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.72 85.1 246.67 11.04 Antescaixadetextomeiosemcaixa
+l 104.9 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 119.42 = 413.1 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.
+l 141.86 = 142.72 = Fimdoteste.
+o path 113.3 70.8 113.78 71.28
+o path = = = =
+o path 113.78 = 175.82 =
+o path 175.82 = 176.3 =
+o path = = = =
+o path 113.3 71.28 113.78 84.74
+o path 175.82 = 176.3 =
+o path 113.3 84.74 113.78 85.22
+@+ 8 4
+
+=== tv-effect-none
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tv-bdr
+@@ 10 1
+<w:effect w:val="none"/>
+@@ 12 4
+<w:t xml:space="preserve">Trecho marcado </w:t>
+@@ 18 4
+<w:t xml:space="preserve">depois</w:t>
+@@ 26 1
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 217.78 11.04 AntesTrechomarcadodepois
+l 103.82 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 118.34 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 132.74 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 147.26 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+l 169.82 = 142.72 = Fimdoteste.
+
+=== tv-em-none
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tv-effect-none
+@@ 10 1
+<w:em w:val="none"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = tv-effect-none
+
+=== tv-highlight-none
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tv-em-none
+@@ 10 1
+<w:highlight w:val="none"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = tv-effect-none
+
+=== tv-highlight-yellow
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tv-highlight-none
+@@ 10 1
+<w:highlight w:val="yellow"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < tv-effect-none
+@@ 9 0
+o path 113.3 70.8 188.56 84.38 FFFF00
+
+=== tv-specvanish
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tv-highlight-yellow
+@@ 5 4
+<w:pPr>
+@@ 10 1
+<w:vanish/>
+<w:specVanish/>
+@@ 12 2
+</w:pPr>
+@@ 15 1
+<w:t xml:space="preserve">Titulo oculto na linha. </w:t>
+@@ 20 1
+<w:t xml:space="preserve">Continua no mesmo paragrafo.</w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 323.05 11.04 Tituloocultonalinha.Continuanomesmoparagrafo.
+l 103.82 = 142.72 = Fimdoteste.
+
+=== tv-themeshade
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tv-bdr
+@@ 6 3
+@@ 10 1
+<w:color w:val="2F5496" w:themeColor="accent1" w:themeShade="BF"/>
+@@ 12 4
+<w:t xml:space="preserve">Sombra </w:t>
+@@ 19 1
+<w:color w:val="8EAADB" w:themeColor="accent1" w:themeTint="99"/>
+@@ 21 1
+<w:t xml:space="preserve">Tinta </w:t>
+@@ 23 2
+@@ 26 1
+<w:rPr>
+<w:color w:val="auto"/>
+</w:rPr>
+<w:t xml:space="preserve">Auto</w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < tv-specvanish
+@@ 3 1
+l 81.24 85.1 168.43 11.04 SombraTintaAuto 6#0F4761,5#45B0E1
+
+=== tv-vertAlign-baseline
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tv-highlight-yellow
+@@ 10 1
+<w:vertAlign w:val="baseline"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = tv-effect-none

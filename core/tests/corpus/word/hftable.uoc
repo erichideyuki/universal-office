@@ -1,0 +1,515 @@
+uo-corpus 1
+
+=== hft-ftr-below-nobefore
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="1737"/>
+<w:tblW w:w="8500" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8500"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">rod 1 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 19 7
+<w:t xml:space="preserve">rod 2 Hxg</w:t>
+@+ 27 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">ancora Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">corpo 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">corpo 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">corpo 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">corpo 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">corpo 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">corpo 6 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">corpo 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 54 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 55 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 56 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 57 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 58 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 59 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 60 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 61 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 62 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 63 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 64 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 65 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 66 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 67 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 68 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 69 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 70 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="2497" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 714.82 85.1 140.77 11.04 ancoraHxg
+l 802.2 90.62 137.63 = rod1Hxg
+l 815.4 = = = rod2Hxg
+l 81.12 85.1 143.76 = corpo1Hxg
+l 93.86 = = = corpo2Hxg
+l 106.46 = = = corpo3Hxg
+l 119.18 = = = corpo4Hxg
+l 131.78 = = = corpo5Hxg
+l 144.38 = = = corpo6Hxg
+l 157.1 = = = corpo7Hxg
+l 169.7 = = = corpo8Hxg
+l 182.42 = = = corpo9Hxg
+l 195.02 = 149.89 = corpo10Hxg
+l 207.62 = = = corpo11Hxg
+l 220.34 = = = corpo12Hxg
+l 232.94 = = = corpo13Hxg
+l 245.66 = = = corpo14Hxg
+l 258.26 = = = corpo15Hxg
+l 271.01 = = = corpo16Hxg
+l 283.61 = = = corpo17Hxg
+l 296.21 = = = corpo18Hxg
+l 308.93 = = = corpo19Hxg
+l 321.53 = = = corpo20Hxg
+l 334.25 = = = corpo21Hxg
+l 346.85 = = = corpo22Hxg
+l 359.45 = = = corpo23Hxg
+l 372.17 = = = corpo24Hxg
+l 384.77 = = = corpo25Hxg
+l 397.49 = = = corpo26Hxg
+l 410.09 = = = corpo27Hxg
+l 422.69 = = = corpo28Hxg
+l 435.41 = = = corpo29Hxg
+l 448.03 = = = corpo30Hxg
+l 460.75 = = = corpo31Hxg
+l 473.35 = = = corpo32Hxg
+l 485.95 = = = corpo33Hxg
+l 498.67 = = = corpo34Hxg
+l 511.27 = = = corpo35Hxg
+l 523.99 = = = corpo36Hxg
+l 536.59 = = = corpo37Hxg
+l 549.31 = = = corpo38Hxg
+l 561.91 = = = corpo39Hxg
+l 574.51 = = = corpo40Hxg
+l 587.23 = = = corpo41Hxg
+l 599.83 = = = corpo42Hxg
+l 612.55 = = = corpo43Hxg
+l 625.18 = = = corpo44Hxg
+l 637.78 = = = corpo45Hxg
+l 650.5 = = = corpo46Hxg
+l 663.1 = = = corpo47Hxg
+l 675.82 = = = corpo48Hxg
+l 688.42 = = = corpo49Hxg
+l 701.02 = = = corpo50Hxg
+o path 84.86 791.38 85.34 791.86
+o path = = = =
+o path 85.34 = 509.97 =
+o path 509.98 = 510.46 =
+o path = = = =
+o path 84.86 791.86 85.34 804.48
+o path 509.98 = 510.46 =
+o path 84.86 804.48 85.34 804.96
+@+ 58 2
+o path 84.86 804.96 85.34 817.68
+o path = 817.68 = 818.16
+@+ 57 2
+o path 509.98 804.96 510.46 817.68
+@+ 67 2
+page 595.32 841.92
+l 714.82 = 140.77 = ancoraHxg
+@+ 4 2
+l 81.12 85.1 149.89 = corpo51Hxg
+l 93.86 = = = corpo52Hxg
+l 106.46 = = = corpo53Hxg
+l 119.18 = = = corpo54Hxg
+l 131.78 = = = corpo55Hxg
+l 144.38 = = = corpo56Hxg
+l 157.1 = = = corpo57Hxg
+l 169.7 = = = corpo58Hxg
+l 182.42 = = = corpo59Hxg
+l 195.02 = = = corpo60Hxg
+l 207.62 = = = corpo61Hxg
+l 220.34 = = = corpo62Hxg
+l 232.94 = = = corpo63Hxg
+l 245.66 = = = corpo64Hxg
+l 258.26 = = = corpo65Hxg
+l 271.01 = = = corpo66Hxg
+l 283.61 = = = corpo67Hxg
+l 296.21 = = = corpo68Hxg
+l 308.93 = = = corpo69Hxg
+l 321.53 = = = corpo70Hxg
+@+ 56 17
+
+=== hft-ftr-below
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- word/footerdefault.xml < hft-ftr-below-nobefore
+@@ 45 3
+<w:pPr>
+<w:spacing w:before="120"/>
+</w:pPr>
+--- word/_rels/footerdefault.xml.rels = hft-ftr-below-nobefore
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hft-ftr-below-nobefore
+--- !office < hft-ftr-below-nobefore
+@@ 3 3
+l 796.2 90.62 137.63 11.04 rod1Hxg
+l 809.4 = = = rod2Hxg
+@@ 55 2
+o path 84.86 785.38 85.34 785.86
+@@ 61 1
+o path 84.86 785.86 85.34 798.48
+@@ 63 1
+o path 84.86 798.48 85.34 798.96
+@@ 66 2
+o path 84.86 798.96 85.34 811.68
+o path = 811.68 = 812.16
+@@ 70 2
+o path 509.98 798.96 510.46 811.68
+o path = 811.68 = 812.16
+@@ 74 24
+l 796.2 90.62 137.63 = rod1Hxg
+l 809.4 = = = rod2Hxg
+l 81.12 85.1 149.89 = corpo50Hxg
+l 93.86 = = = corpo51Hxg
+l 106.46 = = = corpo52Hxg
+l 119.18 = = = corpo53Hxg
+l 131.78 = = = corpo54Hxg
+l 144.38 = = = corpo55Hxg
+l 157.1 = = = corpo56Hxg
+l 169.7 = = = corpo57Hxg
+l 182.42 = = = corpo58Hxg
+l 195.02 = = = corpo59Hxg
+l 207.62 = = = corpo60Hxg
+l 220.34 = = = corpo61Hxg
+l 232.94 = = = corpo62Hxg
+l 245.66 = = = corpo63Hxg
+l 258.26 = = = corpo64Hxg
+l 271.01 = = = corpo65Hxg
+l 283.61 = = = corpo66Hxg
+l 296.21 = = = corpo67Hxg
+l 308.93 = = = corpo68Hxg
+l 321.53 = = = corpo69Hxg
+l 334.25 = = = corpo70Hxg
+o path 84.86 785.38 85.34 785.86
+@@ 102 1
+o path 84.86 785.86 85.34 798.48
+@@ 104 1
+o path 84.86 798.48 85.34 798.96
+@@ 107 2
+o path 84.86 798.96 85.34 811.68
+o path = 811.68 = 812.16
+@@ 111 2
+o path 509.98 798.96 510.46 811.68
+o path = 811.68 = 812.16
+
+=== hft-hdr-after
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 3 0
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="182"/>
+<w:tblW w:w="8500" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8500"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8500" w:type="dxa"/>
+</w:tcPr>
+@@ 5 7
+<w:t xml:space="preserve">cab 1 Hxg</w:t>
+@@ 13 0
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+@@ 14 1
+<w:t xml:space="preserve">cab 2 Hxg</w:t>
+@@ 16 0
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+@@ 17 1
+<w:t xml:space="preserve">depois um Hxg</w:t>
+@@ 19 0
+</w:p>
+<w:p>
+@@ 20 1
+<w:t xml:space="preserve">depois dois Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hft-ftr-below-nobefore
+@@ 54 300
+@@ 355 1
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+@@ 357 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.6 85.1 157.8 11.04 depoisumHxg
+l 94.34 = 162.73 = depoisdoisHxg
+l 55.32 90.62 139.6 = cab1Hxg
+l 68.52 = = = cab2Hxg
+l 106.94 85.1 143.76 = corpo1Hxg
+l 119.54 = = = corpo2Hxg
+l 132.26 = = = corpo3Hxg
+l 144.86 = = = corpo4Hxg
+l 157.58 = = = corpo5Hxg
+l 170.18 = = = corpo6Hxg
+l 182.78 = = = corpo7Hxg
+l 195.5 = = = corpo8Hxg
+l 208.1 = = = corpo9Hxg
+l 220.82 = 149.89 = corpo10Hxg
+o path 84.86 44.52 85.34 45
+o path = = = =
+o path 85.34 = 509.97 =
+o path 509.98 = 510.46 =
+o path = = = =
+o path 84.86 45 85.34 57.6
+o path 509.98 = 510.46 =
+o path 84.86 57.6 85.34 58.08
+@+ 19 2
+o path 84.86 58.08 85.34 70.8
+o path = 70.8 = 71.28
+@+ 18 2
+o path 509.98 58.08 510.46 70.8
+@+ 28 2
+
+=== hft-hdr-mid
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- word/headerdefault.xml < hft-hdr-after
+@@ 3 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">antes Hxg</w:t>
+</w:r>
+</w:p>
+@@ 5 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="100"/>
+@@ 46 6
+<w:t xml:space="preserve">depois Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = hft-hdr-after
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hft-hdr-after
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 134.08 11.04 antesHxg
+l 90.14 = 139.45 = depoisHxg
+l 63.84 90.62 139.6 = cab1Hxg
+l 77.04 = = = cab2Hxg
+l 102.86 85.1 143.76 = corpo1Hxg
+l 115.46 = = = corpo2Hxg
+l 128.18 = = = corpo3Hxg
+l 140.78 = = = corpo4Hxg
+l 153.38 = = = corpo5Hxg
+l 166.1 = = = corpo6Hxg
+l 178.7 = = = corpo7Hxg
+l 191.42 = = = corpo8Hxg
+l 204.02 = = = corpo9Hxg
+l 216.62 = 149.89 = corpo10Hxg
+o path 84.86 53.04 85.34 53.52
+o path = = = =
+o path 85.34 = 509.97 =
+o path 509.98 = 510.46 =
+o path = = = =
+o path 84.86 53.52 85.34 66.24
+o path 509.98 = 510.46 =
+o path 84.86 66.24 85.34 66.72
+@+ 19 2
+o path 84.86 66.72 85.34 79.32
+o path = 79.32 = 79.8
+@+ 18 2
+o path 509.98 66.72 510.46 79.32
+@+ 28 2

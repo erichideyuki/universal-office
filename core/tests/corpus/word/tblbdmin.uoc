@@ -1,0 +1,314 @@
+uo-corpus 1
+
+=== tbm-pct-m0
+@ why engine: the side borders of a table with 6 pt borders are cut between two rows, and an autofit column is up to 3 pt narrower
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5000" w:type="pct"/>
+<w:tblCellMar>
+<w:left w:w="0" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+<w:tblBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="nil"/>
+<w:insideH w:val="nil"/>
+<w:insideV w:val="nil"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="1700"/>
+<w:gridCol w:w="3400"/>
+<w:gridCol w:w="3400"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1000" w:type="pct"/>
+<w:tcBorders>
+@+ 12 4
+</w:tcBorders>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">____________________</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2000" w:type="pct"/>
+@+ 29 9
+<w:t xml:space="preserve">Bcoluna</w:t>
+@+ 39 15
+<w:t xml:space="preserve">Ccoluna</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+</w:p>
+@+ 4 34
+<w:t xml:space="preserve">________________________</w:t>
+@+ 39 66
+<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@+ 34 13
+@+ 179 7
+@+ 128 9
+@+ 195 7
+@+ 144 42
+@+ 112 9
+@+ 195 58
+<w:left w:val="single" w:sz="24" w:space="0" w:color="000000"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="single" w:sz="24" w:space="0" w:color="000000"/>
+@+ 182 13
+@+ 327 7
+@+ 276 9
+@+ 343 7
+@+ 292 42
+@+ 260 9
+@+ 343 58
+<w:left w:val="single" w:sz="48" w:space="0" w:color="000000"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="single" w:sz="48" w:space="0" w:color="000000"/>
+@+ 330 13
+@+ 475 7
+@+ 424 9
+@+ 491 7
+@+ 440 42
+@+ 408 9
+@+ 491 60
+@+ 33 72
+@+ 623 7
+@+ 112 67
+@+ 753 2
+@+ 477 14
+@+ 713 65
+@+ 704 69
+@+ 625 14
+@+ 697 7
+@+ 54 67
+@+ 935 31
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 398.75 11.04 ____________________BcolunaCcoluna
+l 106.46 = 410.99 = ________________________BcolunaCcoluna
+l 131.78 85.58 399.35 = ____________________BcolunaCcoluna
+l 157.1 = 411.47 = ________________________BcolunaCcoluna
+l 182.42 88.1 401.75 = ____________________BcolunaCcoluna
+l 207.62 = 413.99 = ________________________BcolunaCcoluna
+l 232.94 91.1 404.75 = ____________________BcolunaCcoluna
+l 258.26 = 416.99 = ________________________BcolunaCcoluna
+l 283.61 = 401.75 = ____________________BcolunaCcoluna
+l 308.93 = 413.99 = ________________________BcolunaCcoluna
+l 334.25 85.1 400.31 = ____________________BcolunaCcoluna
+l 359.45 = 412.55 = ________________________BcolunaCcoluna
+l 384.77 = 400.31 = ____________________BcolunaCcoluna
+l 410.09 = 412.55 = ________________________BcolunaCcoluna
+o path 85.1 121.46 85.58 134.06
+o path 208.01 = 208.49 =
+o path 358.99 = 359.47 =
+o path 509.86 = 510.34 =
+o path 85.1 146.78 85.58 159.38
+o path 232.49 = 232.97 =
+o path 371.11 = 371.59 =
+o path 509.86 = 510.34 =
+o path 85.1 172.1 88.1 184.7
+o path 210.53 = 213.53 =
+o path 358.87 = 361.87 =
+o path 507.34 = 510.34 =
+o path 85.1 197.3 88.1 210.02
+o path 234.89 = 237.89 =
+o path 371.11 = 374.11 =
+o path 507.34 = 510.34 =
+o path 85.1 222.62 91.1 235.34
+o path 213.53 = 219.53 =
+o path 358.99 = 364.99 =
+o path 504.34 = 510.34 =
+o path 85.1 247.94 91.1 260.66
+o path 238.01 = 244.01 =
+o path 371.11 = 377.11 =
+o path 504.34 = 510.34 =
+o path 85.1 273.29 91.1 285.89
+o path = 298.61 = 311.21
+o path 207.53 323.93 213.53 336.53
+o path 232.01 349.13 238.01 361.85
+o path 207.53 374.45 213.53 387.17
+o path 232.01 399.77 238.01 412.37
+
+=== tbm-pct-m40
+@ why engine: the side borders of a table with 6 pt borders are cut between two rows, and an autofit column is up to 3 pt narrower
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tbm-pct-m0
+@@ 8 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 82 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 156 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 230 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 304 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 378 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 452 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 526 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 600 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 674 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 748 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 822 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 896 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+@@ 970 2
+<w:left w:w="40" w:type="dxa"/>
+<w:right w:w="40" w:type="dxa"/>
+--- !office < tbm-pct-m0
+@@ 3 6
+l 81.12 87.02 402.83 11.04 ____________________BcolunaCcoluna
+l 106.46 = 414.95 = ________________________BcolunaCcoluna
+l 131.78 87.38 402.83 = ____________________BcolunaCcoluna
+l 157.1 = 414.95 = ________________________BcolunaCcoluna
+l 182.42 88.58 402.83 = ____________________BcolunaCcoluna
+l 207.62 = 414.95 = ________________________BcolunaCcoluna
+@@ 11 6
+l 283.61 = 404.27 = ____________________BcolunaCcoluna
+l 308.93 = 416.51 = ________________________BcolunaCcoluna
+l 334.25 87.02 402.83 = ____________________BcolunaCcoluna
+l 359.45 = 414.95 = ________________________BcolunaCcoluna
+l 384.77 = 402.83 = ____________________BcolunaCcoluna
+l 410.09 = 414.95 = ________________________BcolunaCcoluna
+@@ 18 2
+o path 211.49 = 211.97 =
+o path 360.67 = 361.15 =
+@@ 22 2
+o path 235.97 = 236.45 =
+o path 372.91 = 373.39 =
+@@ 26 2
+o path 211.49 = 214.49 =
+o path 359.35 = 362.35 =
+@@ 30 2
+o path 235.97 = 238.97 =
+o path 371.59 = 374.59 =
+@@ 43 4
+o path 208.49 323.93 214.49 336.53
+o path 232.97 349.13 238.97 361.85
+o path 208.49 374.45 214.49 387.17
+o path 232.97 399.77 238.97 412.37
+
+=== tbm-pct
+@ why engine: the side borders of a table with 6 pt borders are cut between two rows, and an autofit column is up to 3 pt narrower
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tbm-pct-m40
+@@ 7 4
+@@ 81 4
+@@ 155 4
+@@ 229 4
+@@ 303 4
+@@ 377 4
+@@ 451 4
+@@ 525 4
+@@ 599 4
+@@ 673 4
+@@ 747 4
+@@ 821 4
+@@ 895 4
+@@ 969 4
+--- !office
+look
+page 595.32 841.92
+l 81.12 90.5 409.55 11.04 ____________________BcolunaCcoluna
+l 106.46 = 421.79 = ________________________BcolunaCcoluna
+l 131.78 90.74 409.55 = ____________________BcolunaCcoluna
+l 157.1 = 421.79 = ________________________BcolunaCcoluna
+l 182.42 91.94 409.55 = ____________________BcolunaCcoluna
+l 207.62 = 421.79 = ________________________BcolunaCcoluna
+l 232.94 93.5 409.55 = ____________________BcolunaCcoluna
+l 258.26 = 421.79 = ________________________BcolunaCcoluna
+l 283.61 = 411.11 = ____________________BcolunaCcoluna
+l 308.93 = 423.35 = ________________________BcolunaCcoluna
+l 334.25 90.5 409.55 = ____________________BcolunaCcoluna
+l 359.45 = 421.79 = ________________________BcolunaCcoluna
+l 384.77 = 409.55 = ____________________BcolunaCcoluna
+l 410.09 = 421.79 = ________________________BcolunaCcoluna
+o path 85.1 121.46 85.58 134.06
+o path 218.33 = 218.81 =
+o path 364.15 = 364.63 =
+o path 509.86 = 510.34 =
+o path 85.1 146.78 85.58 159.38
+o path 242.81 = 243.29 =
+o path 376.27 = 376.75 =
+o path 509.86 = 510.34 =
+o path 85.1 172.1 88.1 184.7
+o path 218.33 = 221.33 =
+o path 362.83 = 365.83 =
+o path 507.34 = 510.34 =
+o path 85.1 197.3 88.1 210.02
+o path 242.69 = 245.69 =
+o path 374.95 = 377.95 =
+o path 507.34 = 510.34 =
+o path 85.1 222.62 91.1 235.34
+o path 218.33 = 224.33 =
+o path 361.39 = 367.39 =
+o path 504.34 = 510.34 =
+o path 85.1 247.94 91.1 260.66
+o path 242.81 = 248.81 =
+o path 373.51 = 379.51 =
+o path 504.34 = 510.34 =
+o path 85.1 273.29 91.1 285.89
+o path = 298.61 = 311.21
+o path 215.33 323.93 221.33 336.53
+o path 239.81 349.13 245.81 361.85
+o path 215.33 374.45 221.33 387.17
+o path 239.81 399.77 245.81 412.37

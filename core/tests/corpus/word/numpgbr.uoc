@@ -1,0 +1,113 @@
+uo-corpus 1
+
+=== lead-14
+--- word/numbering.xml = @numbering.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-2
+@@ 6 395
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 403 5
+<w:t xml:space="preserve">Primeiro Hxg</w:t>
+@@ 412 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 417 5
+<w:t xml:space="preserve">Segundo Hxg</w:t>
+@@ 426 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 431 5
+<w:br w:type="page"/>
+@@ 437 7
+@@ 445 5
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 454 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 459 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 184.08 11.04 1.PrimeiroHxg
+l 93.86 = 187.1 = 2.SegundoHxg
+page 595.32 841.92
+l 81.12 = 170.67 = 3.TextoHxg
+l 93.86 = 177.25 = 4.DepoisHxg
+l 106.46 85.1 125.4 = FimHxg
+
+=== lead-15
+--- word/numbering.xml = @numbering.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lead-14
+--- !office = lead-14
+
+=== only-14
+--- word/numbering.xml = @numbering.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < lead-14
+@@ 36 3
+--- !office < lead-14
+@@ 6 3
+l 81.12 = 177.25 = 4.DepoisHxg
+l 93.86 85.1 125.4 = FimHxg
+
+=== only-15
+--- word/numbering.xml = @numbering.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = only-14
+--- !office = only-14
+
+=== trail-14
+--- word/numbering.xml = @numbering.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < only-14
+@@ 34 0
+<w:t xml:space="preserve">Texto Hxg</w:t>
+</w:r>
+<w:r>
+--- !office < only-14
+@@ 5 0
+l 106.46 = 170.67 = 3.TextoHxg
+
+=== trail-15
+--- word/numbering.xml = @numbering.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = trail-14
+--- !office = trail-14

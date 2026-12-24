@@ -1,0 +1,302 @@
+uo-corpus 1
+
+=== tw11-only
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">Marca 11 Hxg</w:t>
+@@ 28 1
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">Marca 12 Hxg</w:t>
+@@ 50 1
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">Marca 13 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@+ 46 4
+<w:t xml:space="preserve">Marca 14 Hxg</w:t>
+@+ 46 4
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@+ 46 4
+<w:t xml:space="preserve">Marca 24 Hxg</w:t>
+@+ 46 4
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@+ 46 4
+<w:t xml:space="preserve">Marca 25 Hxg</w:t>
+@+ 46 4
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@+ 46 4
+<w:t xml:space="preserve">Marca 26 Hxg</w:t>
+@+ 46 4
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@+ 46 4
+<w:t xml:space="preserve">Marca 30 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 4
+<w:pgSz w:w="12240" w:h="15840"/>
+<w:pgMar w:top="851" w:right="1701" w:bottom="851" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 612 792
+l 67.56 85.1 154.14 12 Marca11Hxg
+l 95.18 = = = Marca12Hxg
+l 136.58 = = = Marca13Hxg
+l 177.86 = = = Marca14Hxg
+l 219.26 = = = Marca24Hxg
+l 274.49 = = = Marca25Hxg
+l 329.69 = = = Marca26Hxg
+l 384.89 = = = Marca30Hxg
+
+=== tw11-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < tw11-only
+@@ 6 1
+<w:t xml:space="preserve">ab</w:t>
+@@ 21 1
+<w:t xml:space="preserve">Depois texto 10 Hxg</w:t>
+@@ 26 1
+<w:t xml:space="preserve">ab</w:t>
+@@ 42 1
+<w:t xml:space="preserve">Depois texto 11 Hxg</w:t>
+@@ 47 1
+<w:t xml:space="preserve">ab</w:t>
+@@ 64 1
+<w:t xml:space="preserve">Depois texto 12 Hxg</w:t>
+@@ 69 0
+<w:t xml:space="preserve">ab</w:t>
+@@ 87 1
+<w:t xml:space="preserve">Depois texto 14 Hxg</w:t>
+@@ 92 2
+<w:t xml:space="preserve">ab</w:t>
+@@ 120 1
+<w:t xml:space="preserve">Depois texto 22 Hxg</w:t>
+@@ 124 0
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 135 15
+@@ 154 1
+<w:t xml:space="preserve">Direita 10 Hxg</w:t>
+@@ 158 0
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 171 14
+@@ 189 1
+<w:t xml:space="preserve">Direita 12 Hxg</w:t>
+@@ 193 0
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 207 3
+@+ 224 4
+<w:t xml:space="preserve">Direita 13 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+@@ 228 1
+<w:t xml:space="preserve">Direita 14 Hxg</w:t>
+--- !office
+look
+page 612 792
+l 53.76 85.1 95.96 12 ab
+l 67.56 = 184.48 = Depoistexto10Hxg
+l 81.38 = 95.96 = ab
+l 95.18 = 184.48 = Depoistexto11Hxg
+l 108.98 = 95.96 = ab
+l 122.78 = 184.48 = Depoistexto12Hxg
+l 136.58 = 95.96 = ab
+l 164.06 = 184.48 = Depoistexto14Hxg
+l 177.86 = 95.96 = ab
+l 205.46 = 184.48 = Depoistexto22Hxg
+l 233.06 = 156.78 = Direita10Hxg
+l 260.69 = = = Direita12Hxg
+l 302.09 = = = Direita13Hxg
+l 343.49 = = = Direita14Hxg
+
+=== tw15-only
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tw11-only
+--- !office = tw11-only
+
+=== tw15-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tw11-text
+--- !office = tw11-text

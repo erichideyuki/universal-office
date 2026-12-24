@@ -1,0 +1,1471 @@
+uo-corpus 1
+
+=== de-DE
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr/>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="datetime"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="254000"/>
+<a:ext cx="7620000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000001}" type="datetime">
+<a:rPr lang="de-DE"/>
+<a:t>x</a:t>
+</a:fld>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="datetime1"/>
+@+ 14 5
+<a:off x="508000" y="685800"/>
+@+ 20 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000002}" type="datetime1">
+@+ 34 8
+<p:cNvPr id="4" name="datetime2"/>
+@+ 43 5
+<a:off x="508000" y="1117600"/>
+@+ 49 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000003}" type="datetime2">
+@+ 63 8
+<p:cNvPr id="5" name="datetime3"/>
+@+ 72 5
+<a:off x="508000" y="1549400"/>
+@+ 78 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000004}" type="datetime3">
+@+ 92 8
+<p:cNvPr id="6" name="datetime4"/>
+@+ 101 5
+<a:off x="508000" y="1981200"/>
+@+ 107 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000005}" type="datetime4">
+@+ 121 8
+<p:cNvPr id="7" name="datetime5"/>
+@+ 130 5
+<a:off x="508000" y="2413000"/>
+@+ 136 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000006}" type="datetime5">
+@+ 150 8
+<p:cNvPr id="8" name="datetime6"/>
+@+ 159 5
+<a:off x="508000" y="2844800"/>
+@+ 165 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000007}" type="datetime6">
+@+ 179 8
+<p:cNvPr id="9" name="datetime7"/>
+@+ 188 5
+<a:off x="508000" y="3276600"/>
+@+ 194 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000008}" type="datetime7">
+@+ 208 8
+<p:cNvPr id="10" name="datetime8"/>
+@+ 217 5
+<a:off x="508000" y="3708400"/>
+@+ 223 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-000000000009}" type="datetime8">
+@+ 237 8
+<p:cNvPr id="11" name="datetime9"/>
+@+ 246 5
+<a:off x="508000" y="4140200"/>
+@+ 252 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-00000000000A}" type="datetime9">
+@+ 266 8
+<p:cNvPr id="12" name="datetime10"/>
+@+ 275 5
+<a:off x="508000" y="4572000"/>
+@+ 281 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-00000000000B}" type="datetime10">
+@+ 295 8
+<p:cNvPr id="13" name="datetime11"/>
+@+ 304 5
+<a:off x="508000" y="5003800"/>
+@+ 310 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-00000000000C}" type="datetime11">
+@+ 324 8
+<p:cNvPr id="14" name="datetime12"/>
+@+ 333 5
+<a:off x="508000" y="5435600"/>
+@+ 339 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-00000000000D}" type="datetime12">
+@+ 353 8
+<p:cNvPr id="15" name="datetime13"/>
+@+ 362 5
+<a:off x="508000" y="5867400"/>
+@+ 368 13
+<a:fld id="{B5F6A4C1-0000-4000-8000-00000000000E}" type="datetime13">
+@+ 382 6
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060354
+only dates
+d datetime 18.11.2026
+d datetime1 18.11.2026
+d datetime2 Mittwoch, 18. November 2026
+d datetime3 18/11/26
+d datetime4 18. November 2026
+d datetime5 26-11-18
+d datetime6 November 26
+d datetime7 Nov-26
+d datetime8 18.11.2026 06:03
+d datetime9 18.11.2026 06:03:54
+d datetime10 06:03
+d datetime11 06:03:54
+d datetime12 6:03
+d datetime13 6:03:54
+
+=== en-GB
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < de-DE
+@@ 34 1
+<a:rPr lang="en-GB"/>
+@@ 63 1
+<a:rPr lang="en-GB"/>
+@@ 92 1
+<a:rPr lang="en-GB"/>
+@@ 121 1
+<a:rPr lang="en-GB"/>
+@@ 150 1
+<a:rPr lang="en-GB"/>
+@@ 179 1
+<a:rPr lang="en-GB"/>
+@@ 208 1
+<a:rPr lang="en-GB"/>
+@@ 237 1
+<a:rPr lang="en-GB"/>
+@@ 266 1
+<a:rPr lang="en-GB"/>
+@@ 295 1
+<a:rPr lang="en-GB"/>
+@@ 324 1
+<a:rPr lang="en-GB"/>
+@@ 353 1
+<a:rPr lang="en-GB"/>
+@@ 382 1
+<a:rPr lang="en-GB"/>
+@@ 411 1
+<a:rPr lang="en-GB"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060355
+only dates
+d datetime 18/11/2026
+d datetime1 18/11/2026
+d datetime2 Wednesday, 18 November 2026
+d datetime3 18 November, 2026
+d datetime4 18 November 2026
+d datetime5 18-Nov-26
+d datetime6 November 26
+d datetime7 Nov-26
+d datetime8 18/11/2026 06:03
+d datetime9 18/11/2026 06:03:55
+d datetime10 06:03
+d datetime11 06:03:55
+d datetime12 6:03 AM
+d datetime13 6:03:55 AM
+
+=== en-US
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < en-GB
+@@ 34 1
+<a:rPr lang="en-US"/>
+@@ 63 1
+<a:rPr lang="en-US"/>
+@@ 92 1
+<a:rPr lang="en-US"/>
+@@ 121 1
+<a:rPr lang="en-US"/>
+@@ 150 1
+<a:rPr lang="en-US"/>
+@@ 179 1
+<a:rPr lang="en-US"/>
+@@ 208 1
+<a:rPr lang="en-US"/>
+@@ 237 1
+<a:rPr lang="en-US"/>
+@@ 266 1
+<a:rPr lang="en-US"/>
+@@ 295 1
+<a:rPr lang="en-US"/>
+@@ 324 1
+<a:rPr lang="en-US"/>
+@@ 353 1
+<a:rPr lang="en-US"/>
+@@ 382 1
+<a:rPr lang="en-US"/>
+@@ 411 1
+<a:rPr lang="en-US"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < en-GB
+@@ 3 5
+d datetime 11/18/2026
+d datetime1 11/18/2026
+d datetime2 Wednesday, November 18, 2026
+d datetime3 18 November 2026
+d datetime4 November 18, 2026
+@@ 11 2
+d datetime8 11/18/2026 6:03 AM
+d datetime9 11/18/2026 6:03:55 AM
+
+=== es-ES
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < en-US
+@@ 34 1
+<a:rPr lang="es-ES"/>
+@@ 63 1
+<a:rPr lang="es-ES"/>
+@@ 92 1
+<a:rPr lang="es-ES"/>
+@@ 121 1
+<a:rPr lang="es-ES"/>
+@@ 150 1
+<a:rPr lang="es-ES"/>
+@@ 179 1
+<a:rPr lang="es-ES"/>
+@@ 208 1
+<a:rPr lang="es-ES"/>
+@@ 237 1
+<a:rPr lang="es-ES"/>
+@@ 266 1
+<a:rPr lang="es-ES"/>
+@@ 295 1
+<a:rPr lang="es-ES"/>
+@@ 324 1
+<a:rPr lang="es-ES"/>
+@@ 353 1
+<a:rPr lang="es-ES"/>
+@@ 382 1
+<a:rPr lang="es-ES"/>
+@@ 411 1
+<a:rPr lang="es-ES"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060356
+only dates
+d datetime 18/11/2026
+d datetime1 18/11/2026
+d datetime2 miércoles, 18 de noviembre de 2026
+d datetime3 18.11.26
+d datetime4 18 de noviembre de 2026
+d datetime5 18-nov.-26
+d datetime6 noviembre de 2026
+d datetime7 nov.-26
+d datetime8 18/11/2026 6:03
+d datetime9 18/11/2026 6:03:56
+d datetime10 06:03
+d datetime11 06:03:56
+d datetime12 6:03
+d datetime13 6:03:56
+
+=== es-MX
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < es-ES
+@@ 34 1
+<a:rPr lang="es-MX"/>
+@@ 63 1
+<a:rPr lang="es-MX"/>
+@@ 92 1
+<a:rPr lang="es-MX"/>
+@@ 121 1
+<a:rPr lang="es-MX"/>
+@@ 150 1
+<a:rPr lang="es-MX"/>
+@@ 179 1
+<a:rPr lang="es-MX"/>
+@@ 208 1
+<a:rPr lang="es-MX"/>
+@@ 237 1
+<a:rPr lang="es-MX"/>
+@@ 266 1
+<a:rPr lang="es-MX"/>
+@@ 295 1
+<a:rPr lang="es-MX"/>
+@@ 324 1
+<a:rPr lang="es-MX"/>
+@@ 353 1
+<a:rPr lang="es-MX"/>
+@@ 382 1
+<a:rPr lang="es-MX"/>
+@@ 411 1
+<a:rPr lang="es-MX"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < es-ES
+@@ 1 1
+clock 20261118060357
+@@ 11 2
+d datetime8 18/11/2026 06:03 a. m.
+d datetime9 18/11/2026 06:03:57 a. m.
+@@ 14 3
+d datetime11 06:03:57
+d datetime12 6:03 a. m.
+d datetime13 6:03:57 a. m.
+
+=== fr-FR
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < es-MX
+@@ 34 1
+<a:rPr lang="fr-FR"/>
+@@ 63 1
+<a:rPr lang="fr-FR"/>
+@@ 92 1
+<a:rPr lang="fr-FR"/>
+@@ 121 1
+<a:rPr lang="fr-FR"/>
+@@ 150 1
+<a:rPr lang="fr-FR"/>
+@@ 179 1
+<a:rPr lang="fr-FR"/>
+@@ 208 1
+<a:rPr lang="fr-FR"/>
+@@ 237 1
+<a:rPr lang="fr-FR"/>
+@@ 266 1
+<a:rPr lang="fr-FR"/>
+@@ 295 1
+<a:rPr lang="fr-FR"/>
+@@ 324 1
+<a:rPr lang="fr-FR"/>
+@@ 353 1
+<a:rPr lang="fr-FR"/>
+@@ 382 1
+<a:rPr lang="fr-FR"/>
+@@ 411 1
+<a:rPr lang="fr-FR"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < es-ES
+@@ 1 1
+clock 20261118060358
+@@ 5 1
+d datetime2 mercredi 18 novembre 2026
+@@ 7 1
+d datetime4 18 novembre 2026
+@@ 9 1
+d datetime6 novembre 26
+@@ 11 2
+d datetime8 18/11/2026 06:03
+d datetime9 18/11/2026 06:03:58
+@@ 14 1
+d datetime11 06:03:58
+@@ 16 1
+d datetime13 6:03:58
+
+=== it-IT
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < fr-FR
+@@ 34 1
+<a:rPr lang="it-IT"/>
+@@ 63 1
+<a:rPr lang="it-IT"/>
+@@ 92 1
+<a:rPr lang="it-IT"/>
+@@ 121 1
+<a:rPr lang="it-IT"/>
+@@ 150 1
+<a:rPr lang="it-IT"/>
+@@ 179 1
+<a:rPr lang="it-IT"/>
+@@ 208 1
+<a:rPr lang="it-IT"/>
+@@ 237 1
+<a:rPr lang="it-IT"/>
+@@ 266 1
+<a:rPr lang="it-IT"/>
+@@ 295 1
+<a:rPr lang="it-IT"/>
+@@ 324 1
+<a:rPr lang="it-IT"/>
+@@ 353 1
+<a:rPr lang="it-IT"/>
+@@ 382 1
+<a:rPr lang="it-IT"/>
+@@ 411 1
+<a:rPr lang="it-IT"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < fr-FR
+@@ 5 2
+d datetime2 mercoledì 18 novembre 2026
+d datetime3 nov. ’26
+@@ 8 3
+d datetime5 18-11.-26
+d datetime6 novembre ’26
+d datetime7 nov-26
+
+=== ja-JP
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < it-IT
+@@ 34 1
+<a:rPr lang="ja-JP"/>
+@@ 63 1
+<a:rPr lang="ja-JP"/>
+@@ 92 1
+<a:rPr lang="ja-JP"/>
+@@ 121 1
+<a:rPr lang="ja-JP"/>
+@@ 150 1
+<a:rPr lang="ja-JP"/>
+@@ 179 1
+<a:rPr lang="ja-JP"/>
+@@ 208 1
+<a:rPr lang="ja-JP"/>
+@@ 237 1
+<a:rPr lang="ja-JP"/>
+@@ 266 1
+<a:rPr lang="ja-JP"/>
+@@ 295 1
+<a:rPr lang="ja-JP"/>
+@@ 324 1
+<a:rPr lang="ja-JP"/>
+@@ 353 1
+<a:rPr lang="ja-JP"/>
+@@ 382 1
+<a:rPr lang="ja-JP"/>
+@@ 411 1
+<a:rPr lang="ja-JP"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060359
+only dates
+d datetime 18/11/2026
+d datetime1 18/11/2026
+d datetime2 quarta-feira, 18 de novembro de 2026
+d datetime3 令和8年11月18日
+d datetime4 2026年11月18日
+d datetime5 18-nov-26
+d datetime6 令和8年11月
+d datetime7 令和八年十一月十八日
+d datetime8 26/11/18 6時3分
+d datetime9 26/11/18 6時3分59秒
+d datetime10 06:03
+d datetime11 06:03:59
+d datetime12 6時3分
+d datetime13 6時3分59秒
+
+=== ko-KR
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ja-JP
+@@ 34 1
+<a:rPr lang="ko-KR"/>
+@@ 63 1
+<a:rPr lang="ko-KR"/>
+@@ 92 1
+<a:rPr lang="ko-KR"/>
+@@ 121 1
+<a:rPr lang="ko-KR"/>
+@@ 150 1
+<a:rPr lang="ko-KR"/>
+@@ 179 1
+<a:rPr lang="ko-KR"/>
+@@ 208 1
+<a:rPr lang="ko-KR"/>
+@@ 237 1
+<a:rPr lang="ko-KR"/>
+@@ 266 1
+<a:rPr lang="ko-KR"/>
+@@ 295 1
+<a:rPr lang="ko-KR"/>
+@@ 324 1
+<a:rPr lang="ko-KR"/>
+@@ 353 1
+<a:rPr lang="ko-KR"/>
+@@ 382 1
+<a:rPr lang="ko-KR"/>
+@@ 411 1
+<a:rPr lang="ko-KR"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060400
+only dates
+d datetime 18/11/2026
+d datetime1 18/11/2026
+d datetime2 2026년 11월 18일 수요일
+d datetime3 단기 4359년 11월 18일
+d datetime4 2026년 11월 18일
+d datetime5 18-nov-26
+d datetime6 2026년 11월
+d datetime7 단기 4359년 11월
+d datetime8 18/11/2026 06:04
+d datetime9 18/11/2026 06:04:00
+d datetime10 06:04
+d datetime11 06:04:00
+d datetime12 오전 6시 4분
+d datetime13 오전 6시 4분 0초
+
+=== nl-NL
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ko-KR
+@@ 34 1
+<a:rPr lang="nl-NL"/>
+@@ 63 1
+<a:rPr lang="nl-NL"/>
+@@ 92 1
+<a:rPr lang="nl-NL"/>
+@@ 121 1
+<a:rPr lang="nl-NL"/>
+@@ 150 1
+<a:rPr lang="nl-NL"/>
+@@ 179 1
+<a:rPr lang="nl-NL"/>
+@@ 208 1
+<a:rPr lang="nl-NL"/>
+@@ 237 1
+<a:rPr lang="nl-NL"/>
+@@ 266 1
+<a:rPr lang="nl-NL"/>
+@@ 295 1
+<a:rPr lang="nl-NL"/>
+@@ 324 1
+<a:rPr lang="nl-NL"/>
+@@ 353 1
+<a:rPr lang="nl-NL"/>
+@@ 382 1
+<a:rPr lang="nl-NL"/>
+@@ 411 1
+<a:rPr lang="nl-NL"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060401
+only dates
+d datetime 18-11-2026
+d datetime1 18-11-2026
+d datetime2 woensdag 18 november 2026
+d datetime3 18/11/26
+d datetime4 18 november 2026
+d datetime5 18-nov-26
+d datetime6 november ’26
+d datetime7 nov-26
+d datetime8 18-11-2026 06:04
+d datetime9 18-11-2026 06:04:01
+d datetime10 06:04
+d datetime11 06:04:01
+d datetime12 6:04
+d datetime13 6:04:01
+
+=== none
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < nl-NL
+@@ 34 1
+<a:rPr/>
+@@ 63 1
+<a:rPr/>
+@@ 92 1
+<a:rPr/>
+@@ 121 1
+<a:rPr/>
+@@ 150 1
+<a:rPr/>
+@@ 179 1
+<a:rPr/>
+@@ 208 1
+<a:rPr/>
+@@ 237 1
+<a:rPr/>
+@@ 266 1
+<a:rPr/>
+@@ 295 1
+<a:rPr/>
+@@ 324 1
+<a:rPr/>
+@@ 353 1
+<a:rPr/>
+@@ 382 1
+<a:rPr/>
+@@ 411 1
+<a:rPr/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060402
+only dates
+d datetime 18/11/2026
+d datetime1 18/11/2026
+d datetime2 quarta-feira, 18 de novembro de 2026
+d datetime3 18.11.26
+d datetime4 18 de novembro de 2026
+d datetime5 18-nov-26
+d datetime6 novembro de 26
+d datetime7 nov-26
+d datetime8 18/11/2026 06:04
+d datetime9 18/11/2026 06:04:02
+d datetime10 06:04
+d datetime11 06:04:02
+d datetime12 6:04
+d datetime13 6:04:02
+
+=== pl-PL
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < none
+@@ 34 1
+<a:rPr lang="pl-PL"/>
+@@ 63 1
+<a:rPr lang="pl-PL"/>
+@@ 92 1
+<a:rPr lang="pl-PL"/>
+@@ 121 1
+<a:rPr lang="pl-PL"/>
+@@ 150 1
+<a:rPr lang="pl-PL"/>
+@@ 179 1
+<a:rPr lang="pl-PL"/>
+@@ 208 1
+<a:rPr lang="pl-PL"/>
+@@ 237 1
+<a:rPr lang="pl-PL"/>
+@@ 266 1
+<a:rPr lang="pl-PL"/>
+@@ 295 1
+<a:rPr lang="pl-PL"/>
+@@ 324 1
+<a:rPr lang="pl-PL"/>
+@@ 353 1
+<a:rPr lang="pl-PL"/>
+@@ 382 1
+<a:rPr lang="pl-PL"/>
+@@ 411 1
+<a:rPr lang="pl-PL"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060403
+only dates
+d datetime 18.11.2026
+d datetime1 18.11.2026
+d datetime2 środa, 18 listopada 2026
+d datetime3 18/11/26
+d datetime4 18 listopada 2026
+d datetime5 18-lis-26
+d datetime6 listopad 26
+d datetime7 lis-26
+d datetime8 18.11.2026 06:04
+d datetime9 18.11.2026 06:04:03
+d datetime10 06:04
+d datetime11 06:04:03
+d datetime12 6:04 AM
+d datetime13 6:04:03 AM
+
+=== pt-BR
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < pl-PL
+@@ 34 1
+<a:rPr lang="pt-BR"/>
+@@ 63 1
+<a:rPr lang="pt-BR"/>
+@@ 92 1
+<a:rPr lang="pt-BR"/>
+@@ 121 1
+<a:rPr lang="pt-BR"/>
+@@ 150 1
+<a:rPr lang="pt-BR"/>
+@@ 179 1
+<a:rPr lang="pt-BR"/>
+@@ 208 1
+<a:rPr lang="pt-BR"/>
+@@ 237 1
+<a:rPr lang="pt-BR"/>
+@@ 266 1
+<a:rPr lang="pt-BR"/>
+@@ 295 1
+<a:rPr lang="pt-BR"/>
+@@ 324 1
+<a:rPr lang="pt-BR"/>
+@@ 353 1
+<a:rPr lang="pt-BR"/>
+@@ 382 1
+<a:rPr lang="pt-BR"/>
+@@ 411 1
+<a:rPr lang="pt-BR"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < none
+@@ 1 1
+clock 20261118060404
+@@ 12 1
+d datetime9 18/11/2026 06:04:04
+@@ 14 1
+d datetime11 06:04:04
+@@ 16 1
+d datetime13 6:04:04
+
+=== pt-PT
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < pt-BR
+@@ 34 1
+<a:rPr lang="pt-PT"/>
+@@ 63 1
+<a:rPr lang="pt-PT"/>
+@@ 92 1
+<a:rPr lang="pt-PT"/>
+@@ 121 1
+<a:rPr lang="pt-PT"/>
+@@ 150 1
+<a:rPr lang="pt-PT"/>
+@@ 179 1
+<a:rPr lang="pt-PT"/>
+@@ 208 1
+<a:rPr lang="pt-PT"/>
+@@ 237 1
+<a:rPr lang="pt-PT"/>
+@@ 266 1
+<a:rPr lang="pt-PT"/>
+@@ 295 1
+<a:rPr lang="pt-PT"/>
+@@ 324 1
+<a:rPr lang="pt-PT"/>
+@@ 353 1
+<a:rPr lang="pt-PT"/>
+@@ 382 1
+<a:rPr lang="pt-PT"/>
+@@ 411 1
+<a:rPr lang="pt-PT"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < pt-BR
+@@ 1 1
+clock 20261118060405
+@@ 12 1
+d datetime9 18/11/2026 06:04:05
+@@ 14 1
+d datetime11 06:04:05
+@@ 16 1
+d datetime13 6:04:05
+
+=== ru-RU
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < pt-PT
+@@ 34 1
+<a:rPr lang="ru-RU"/>
+@@ 63 1
+<a:rPr lang="ru-RU"/>
+@@ 92 1
+<a:rPr lang="ru-RU"/>
+@@ 121 1
+<a:rPr lang="ru-RU"/>
+@@ 150 1
+<a:rPr lang="ru-RU"/>
+@@ 179 1
+<a:rPr lang="ru-RU"/>
+@@ 208 1
+<a:rPr lang="ru-RU"/>
+@@ 237 1
+<a:rPr lang="ru-RU"/>
+@@ 266 1
+<a:rPr lang="ru-RU"/>
+@@ 295 1
+<a:rPr lang="ru-RU"/>
+@@ 324 1
+<a:rPr lang="ru-RU"/>
+@@ 353 1
+<a:rPr lang="ru-RU"/>
+@@ 382 1
+<a:rPr lang="ru-RU"/>
+@@ 411 1
+<a:rPr lang="ru-RU"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060406
+only dates
+d datetime 18.11.2026
+d datetime1 18.11.2026
+d datetime2 среда, 18 ноября 2026 г.
+d datetime3 18/11/26
+d datetime4 18 ноября 2026 г.
+d datetime5 18-ноя-26
+d datetime6 ноябрь 26
+d datetime7 ноя-26
+d datetime8 18.11.2026 6:04
+d datetime9 18.11.2026 6:04:06
+d datetime10 06:04
+d datetime11 06:04:06
+d datetime12 6:04
+d datetime13 6:04:06
+
+=== sv-SE
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ru-RU
+@@ 34 1
+<a:rPr lang="sv-SE"/>
+@@ 63 1
+<a:rPr lang="sv-SE"/>
+@@ 92 1
+<a:rPr lang="sv-SE"/>
+@@ 121 1
+<a:rPr lang="sv-SE"/>
+@@ 150 1
+<a:rPr lang="sv-SE"/>
+@@ 179 1
+<a:rPr lang="sv-SE"/>
+@@ 208 1
+<a:rPr lang="sv-SE"/>
+@@ 237 1
+<a:rPr lang="sv-SE"/>
+@@ 266 1
+<a:rPr lang="sv-SE"/>
+@@ 295 1
+<a:rPr lang="sv-SE"/>
+@@ 324 1
+<a:rPr lang="sv-SE"/>
+@@ 353 1
+<a:rPr lang="sv-SE"/>
+@@ 382 1
+<a:rPr lang="sv-SE"/>
+@@ 411 1
+<a:rPr lang="sv-SE"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060407
+only dates
+d datetime 2026-11-18
+d datetime1 2026-11-18
+d datetime2 onsdag den 18 november 2026
+d datetime3 26-11-18
+d datetime4 18 november 2026
+d datetime5 18 nov -26
+d datetime6 november 2026
+d datetime7 den 18 november 2026
+d datetime8 2026-11-18 06:04
+d datetime9 26-11-18 06:04
+d datetime10 06:04
+d datetime11 06:04:07
+d datetime12 6.04
+d datetime13 6.04
+
+=== zh-CN
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = de-DE
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < sv-SE
+@@ 34 1
+<a:rPr lang="zh-CN"/>
+@@ 63 1
+<a:rPr lang="zh-CN"/>
+@@ 92 1
+<a:rPr lang="zh-CN"/>
+@@ 121 1
+<a:rPr lang="zh-CN"/>
+@@ 150 1
+<a:rPr lang="zh-CN"/>
+@@ 179 1
+<a:rPr lang="zh-CN"/>
+@@ 208 1
+<a:rPr lang="zh-CN"/>
+@@ 237 1
+<a:rPr lang="zh-CN"/>
+@@ 266 1
+<a:rPr lang="zh-CN"/>
+@@ 295 1
+<a:rPr lang="zh-CN"/>
+@@ 324 1
+<a:rPr lang="zh-CN"/>
+@@ 353 1
+<a:rPr lang="zh-CN"/>
+@@ 382 1
+<a:rPr lang="zh-CN"/>
+@@ 411 1
+<a:rPr lang="zh-CN"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261118060407
+only dates
+d datetime 18/11/2026
+d datetime1 18/11/2026
+d datetime2 2026年11月18日
+d datetime3 18.11.26
+d datetime4 2026年11月18日星期三
+d datetime5 18-nov-26
+d datetime6 2026年11月
+d datetime7 nov-26
+d datetime8 2026年11月18日6时4分
+d datetime9 18/11/2026 06:04:07
+d datetime10 06:04
+d datetime11 06:04:07
+d datetime12 上午6时4分
+d datetime13 上午6时4分7秒

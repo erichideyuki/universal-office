@@ -1,0 +1,722 @@
+uo-corpus 1
+
+=== ft2-anchor-before-small
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 327
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 342 5
+@@ 348 2
+<w:b/>
+<w:sz w:val="26"/>
+@@ 351 8
+@@ 360 7
+@@ 368 0
+<w:tbl>
+<w:tblPr>
+<w:tblStyle w:val="TableGrid"/>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpY="-46"/>
+<w:tblW w:w="0" w:type="auto"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8494"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8494" w:type="dxa"/>
+</w:tcPr>
+@@ 369 12
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">T1 primeira Hxg</w:t>
+@@ 397 12
+@@ 412 3
+<w:spacing w:after="120"/>
+@@ 417 5
+<w:t xml:space="preserve">T1 segunda Hxg</w:t>
+@@ 425 12
+@@ 438 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 440 5
+<w:spacing w:before="60"/>
+@@ 446 2
+<w:b/>
+<w:sz w:val="26"/>
+@@ 449 8
+@@ 458 7
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 222.02 = 141.25 = DepoisHxg
+l 137.78 90.74 168.34 = T1primeiraHxg
+l 163.1 = 170.89 = T1segundaHxg
+o path 85.1 114.38 85.58 114.86
+o path = = = =
+o path 85.58 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 114.86 85.58 184.1
+o path = 184.1 = 184.58
+@+ 8 2
+o path 509.86 114.86 510.34 184.1
+@+ 13 2
+
+=== ft2-anchor-before
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-anchor-before-small
+@@ 55 1
+<w:spacing w:before="240"/>
+--- !office < ft2-anchor-before-small
+@@ 4 1
+l 231.02 = 141.25 = DepoisHxg
+
+=== ft2-form-nohl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-anchor-before
+@@ 6 1
+@+ 56 3
+<w:szCs w:val="26"/>
+</w:rPr>
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+@@ 14 0
+<w:szCs w:val="26"/>
+@@ 32 0
+<w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+</w:pPr>
+@@ 34 0
+<w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+</w:pPr>
+@@ 35 1
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+<w:t xml:space="preserve">Bom dia, cliente Hxg</w:t>
+@@ 39 0
+<w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+</w:pPr>
+@@ 43 0
+<w:jc w:val="both"/>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+@@ 45 1
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+<w:t xml:space="preserve">Texto de resposta numero um Hxg</w:t>
+@@ 49 0
+@+ 41 2
+<w:jc w:val="both"/>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+<w:t xml:space="preserve">Assinatura Hxg</w:t>
+</w:r>
+@@ 50 0
+@+ 40 3
+<w:jc w:val="both"/>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+@+ 59 4
+<w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+@+ 59 3
+@@ 55 1
+@@ 59 0
+<w:szCs w:val="26"/>
+@+ 14 18
+<w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+@+ 59 4
+<w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+<w:t xml:space="preserve">Bom dia, cliente Hxg</w:t>
+@+ 7 5
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+@+ 59 4
+@+ 41 2
+<w:jc w:val="both"/>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+<w:t xml:space="preserve">Texto de resposta numero um Hxg</w:t>
+@+ 7 4
+<w:spacing w:after="120"/>
+<w:jc w:val="both"/>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+<w:t xml:space="preserve">Assinatura Hxg</w:t>
+@+ 7 4
+<w:spacing w:after="120"/>
+<w:jc w:val="both"/>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+@+ 59 4
+<w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+@+ 59 3
+@+ 50 5
+@+ 56 3
+<w:szCs w:val="26"/>
+@+ 59 4
+@+ 10 4
+<w:szCs w:val="26"/>
+--- !office
+look
+page 595.32 841.92
+l 83.16 85.1 139.28 12.96 TituloHxg b
+l 448.03 = 134.83 11.04 DepoisHxg
+l 129.02 90.74 198.03 12.96 Bomdia,clienteHxg
+l 160.82 = 272.18 = TextoderespostanumeroumHxg
+l 182.66 = 168.66 = AssinaturaHxg
+l 288.53 = 198.03 = Bomdia,clienteHxg
+l 320.33 = 272.18 = TextoderespostanumeroumHxg
+l 342.17 = 168.66 = AssinaturaHxg
+o path 85.1 100.34 85.58 100.82
+o path = = = =
+o path 85.58 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 100.82 85.58 229.94
+o path = 229.94 = 230.42
+@+ 12 2
+o path 509.86 100.82 510.34 229.94
+@+ 17 2
+o path 85.1 259.82 85.58 260.3
+@+ 12 4
+o path 85.1 260.31 85.58 389.45
+o path = 389.45 = 389.93
+@+ 24 2
+o path 509.86 260.31 510.34 389.45
+@+ 29 2
+
+=== ft2-form-one
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-form-nohl
+@@ 129 118
+<w:highlight w:val="lightGray"/>
+--- !office < ft2-form-nohl
+@@ 4 1
+l 272.57 = 134.83 11.04 DepoisHxg
+@@ 8 3
+@@ 22 12
+
+=== ft2-form
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-form-one
+@@ 133 0
+@+ 23 111
+@+ 124 9
+--- !office = ft2-form-nohl
+
+=== ft2-formx-after160
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft2-form-one
+--- !office < ft2-form-one
+@@ 4 5
+l 284.45 = 134.83 11.04 DepoisHxg
+l 147.5 90.74 198.03 12.96 Bomdia,clienteHxg
+l 179.3 = 272.18 = TextoderespostanumeroumHxg
+l 201.14 = 168.66 = AssinaturaHxg
+o path 85.1 118.82 85.58 119.3
+@@ 13 2
+o path 85.1 119.3 85.58 248.42
+o path = 248.42 = 248.9
+@@ 17 2
+o path 509.86 119.3 510.34 248.42
+o path = 248.42 = 248.9
+
+=== ft2-formx-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft2-form-one
+--- !office
+look
+page 595.32 841.92
+l 83.04 85.1 147.74 12.96 TituloHxg b
+l 262.37 = 141.25 11.04 DepoisHxg
+l 126.14 90.74 209 12.96 Bomdia,clienteHxg
+l 156.02 = 289.86 = TextoderespostanumeroumHxg
+l 177.02 = 177.94 = AssinaturaHxg
+o path 85.1 98.42 85.58 98.9
+o path = = = =
+o path 85.58 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 98.9 85.58 221.66
+o path = 221.66 = 222.14
+@+ 9 2
+o path 509.86 98.9 510.34 221.66
+@+ 14 2
+
+=== ft2-formx-endtext
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-form-one
+@@ 102 18
+--- !office < ft2-form-one
+@@ 4 1
+l 234.86 = 134.83 11.04 DepoisHxg
+@@ 13 2
+o path 85.1 100.82 85.58 192.14
+o path = 192.14 = 192.62
+@@ 17 2
+o path 509.86 100.82 510.34 192.14
+o path = 192.14 = 192.62
+
+=== ft2-formx-noempty-before
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-form-one
+@@ 14 9
+--- !office
+look
+page 595.32 841.92
+l 226.94 85.1 139.28 12.96 TituloHxg b
+l 256.7 = 134.83 11.04 DepoisHxg
+l 113.18 90.74 198.03 12.96 Bomdia,clienteHxg
+l 144.86 = 272.18 = TextoderespostanumeroumHxg
+l 166.82 = 168.66 = AssinaturaHxg
+o path 85.1 84.38 85.58 84.86
+o path = = = =
+o path 85.58 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 84.86 85.58 214.1
+o path = 214.1 = 214.58
+@+ 9 2
+o path 509.86 84.86 510.34 214.1
+@+ 14 2
+
+=== ft2-formx-plainanchor
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-form-one
+@@ 124 8
+--- !office < ft2-form-one
+@@ 4 1
+l 270.17 = 134.83 11.04 DepoisHxg
+
+=== ft2-one-y-46
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-anchor-before
+@@ 55 1
+--- !office < ft2-anchor-before
+@@ 4 1
+l 219.02 = 141.25 = DepoisHxg
+
+=== ft2-one-y0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-one-y-46
+@@ 20 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpY="0"/>
+--- !office < ft2-one-y-46
+@@ 4 4
+l 221.3 = 141.25 = DepoisHxg
+l 140.18 90.74 168.34 = T1primeiraHxg
+l 165.38 = 170.89 = T1segundaHxg
+o path 85.1 116.66 85.58 117.14
+@@ 12 2
+o path 85.1 117.14 85.58 186.38
+o path = 186.38 = 186.86
+@@ 16 2
+o path 509.86 117.14 510.34 186.38
+o path = 186.38 = 186.86
+
+=== ft2-one-y200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-one-y0
+@@ 20 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpY="200"/>
+--- !office < ft2-one-y0
+@@ 4 4
+l 231.38 = 141.25 = DepoisHxg
+l 150.14 90.74 168.34 = T1primeiraHxg
+l 175.46 = 170.89 = T1segundaHxg
+o path 85.1 126.62 85.58 127.1
+@@ 12 2
+o path 85.1 127.1 85.58 196.46
+o path = 196.46 = 196.94
+@@ 16 2
+o path 509.86 127.1 510.34 196.46
+o path = 196.46 = 196.94
+
+=== ft2-prev-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-one-y200
+@@ 11 4
+<w:spacing w:after="300"/>
+@@ 16 0
+<w:r>
+<w:t xml:space="preserve">outro Hxg</w:t>
+</w:r>
+@@ 54 6
+<w:r>
+<w:t xml:space="preserve">ancora Hxg</w:t>
+</w:r>
+--- !office < ft2-one-y200
+@@ 4 4
+l 102.98 = 132.11 = outroHxg
+l 211.7 = 140.77 = ancoraHxg
+l 233.42 = 141.25 = DepoisHxg
+l 154.58 90.74 168.34 = T1primeiraHxg
+l 179.9 = 170.89 = T1segundaHxg
+o path 85.1 131.18 85.58 131.66
+@@ 12 2
+o path 85.1 131.66 85.58 200.9
+o path = 200.9 = 201.38
+@@ 16 2
+o path 509.86 131.66 510.34 200.9
+o path = 200.9 = 201.38
+
+=== ft2-two-gap2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-one-y-46
+@@ 62 0
+@+ 10 25
+<w:t xml:space="preserve">T2 primeira Hxg</w:t>
+@+ 36 9
+<w:t xml:space="preserve">T2 segunda Hxg</w:t>
+@+ 46 16
+--- !office < ft2-one-y-46
+@@ 4 1
+l 335.33 = 141.25 = DepoisHxg
+@@ 7 0
+l 254.06 = 168.34 = T2primeiraHxg
+l 279.41 = 170.89 = T2segundaHxg
+@@ 18 0
+o path = = = =
+o path 85.1 230.54 85.58 231.02
+@+ 8 4
+o path 85.1 231.03 85.58 300.41
+o path = 300.41 = 300.89
+@+ 14 2
+o path 509.86 231.03 510.34 300.41
+o path = 300.41 = 300.89
+
+=== ft2-two-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-two-gap2
+@@ 9 8
+@@ 54 14
+<w:r>
+<w:t xml:space="preserve">ancora um Hxg</w:t>
+</w:r>
+@@ 106 6
+<w:r>
+<w:t xml:space="preserve">ancora dois Hxg</w:t>
+</w:r>
+--- !office < ft2-two-gap2
+@@ 4 6
+l 170.78 = 159.11 = ancoraumHxg
+l 260.42 = 163.92 = ancoradoisHxg
+l 282.05 = 141.25 = DepoisHxg
+l 113.66 90.74 168.34 = T1primeiraHxg
+l 138.98 = 170.89 = T1segundaHxg
+l 203.3 = 168.34 = T2primeiraHxg
+l 228.62 = 170.89 = T2segundaHxg
+o path 85.1 90.26 85.58 90.74
+@@ 14 2
+o path 85.1 90.74 85.58 159.98
+o path = 159.98 = 160.46
+@@ 18 2
+o path 509.86 90.74 510.34 159.98
+o path = 159.98 = 160.46
+@@ 21 1
+o path 85.1 179.78 85.58 180.26
+@@ 26 2
+o path 85.1 180.26 85.58 249.62
+o path = 249.62 = 250.1
+@@ 30 2
+o path 509.86 180.26 510.34 249.62
+o path = 249.62 = 250.1
+
+=== ft2-two-y-46
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-two-gap2
+@@ 61 8
+--- !office < ft2-two-gap2
+@@ 4 1
+l 311.21 = 141.25 = DepoisHxg
+@@ 7 2
+l 229.94 = 168.34 = T2primeiraHxg
+l 255.14 = 170.89 = T2segundaHxg
+@@ 21 1
+o path 85.1 206.42 85.58 206.9
+@@ 26 2
+o path 85.1 206.91 85.58 276.17
+o path = 276.17 = 276.65
+@@ 30 2
+o path 509.86 206.91 510.34 276.17
+o path = 276.17 = 276.65
+
+=== ft2-two-y0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-one-y0
+@@ 61 0
+@+ 17 18
+<w:t xml:space="preserve">T2 primeira Hxg</w:t>
+@+ 36 9
+<w:t xml:space="preserve">T2 segunda Hxg</w:t>
+@+ 46 15
+--- !office < ft2-one-y0
+@@ 4 1
+l 315.77 = 141.25 = DepoisHxg
+@@ 7 0
+l 234.5 = 168.34 = T2primeiraHxg
+l 259.82 = 170.89 = T2segundaHxg
+@@ 18 0
+o path = = = =
+o path 85.1 210.98 85.58 211.46
+@+ 8 4
+o path 85.1 211.47 85.58 280.85
+o path = 280.85 = 281.33
+@+ 14 2
+o path 509.86 211.47 510.34 280.85
+o path = 280.85 = 281.33
+
+=== ft2-two-y200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-one-y200
+@@ 61 0
+@+ 17 18
+<w:t xml:space="preserve">T2 primeira Hxg</w:t>
+@+ 36 9
+<w:t xml:space="preserve">T2 segunda Hxg</w:t>
+@+ 46 15
+--- !office < ft2-one-y200
+@@ 4 1
+l 335.81 = 141.25 = DepoisHxg
+@@ 7 0
+l 254.54 = 168.34 = T2primeiraHxg
+l 279.77 = 170.89 = T2segundaHxg
+@@ 18 0
+o path = = = =
+o path 85.1 231.02 85.58 231.5
+@+ 8 4
+o path 85.1 231.51 85.58 300.77
+o path = 300.77 = 301.25
+@+ 14 2
+o path 509.86 231.51 510.34 300.77
+o path = 300.77 = 301.25
+
+=== img-tb-before0
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGM4oaFBNhrVPKp5VPOo5gHWDAC24bWQMKk6ZAAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft2-prev-text
+@@ 11 32
+<w:spacing w:before="0"/>
+@@ 45 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:align>center</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2540000" cy="635000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapTopAndBottom/>
+<wp:docPr id="7" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="7" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2540000" cy="635000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 47 7
+--- !office < ft2-two-y200
+@@ 4 29
+l 152.9 = 140.77 = ancoraHxg
+l 174.5 = 141.25 = DepoisHxg
+o image 197.65 92.5 397.65 142.5
+
+=== img-tb-before240
+--- word/media/image1.png = img-tb-before0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < img-tb-before0
+@@ 11 1
+<w:spacing w:before="240"/>
+--- !office < img-tb-before0
+@@ 4 2
+l 156.98 = 140.77 = ancoraHxg
+l 178.46 = 141.25 = DepoisHxg
+
+=== img-tb-before60
+--- word/media/image1.png = img-tb-before0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < img-tb-before240
+@@ 11 1
+<w:spacing w:before="60"/>
+--- !office = img-tb-before0

@@ -1,0 +1,744 @@
+uo-corpus 1
+
+=== caret-ara-rtl
+@ needs-font Arial, Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-5
+@@ 7 3
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+<w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 465
+<w:bidi/>
+@@ 474 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+<w:rtl/>
+@@ 477 1
+<w:t xml:space="preserve">سلام لا عليكم</w:t>
+@@ 482 1
+<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/>
+--- !edges
+463.66 523.55
+
+=== caret-mixed-ltr
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < caret-ara-rtl
+@@ 6 1
+@@ 10 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 13 0
+</w:rPr>
+<w:t xml:space="preserve">ab </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@+ 11 2
+@@ 15 1
+<w:t xml:space="preserve">שלום עולם</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@+ 11 2
+</w:rPr>
+<w:t xml:space="preserve"> cd</w:t>
+--- !edges
+72.02 158
+
+=== caret-mixed-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < caret-mixed-ltr
+@@ 6 0
+<w:bidi/>
+@@ 12 0
+<w:rtl/>
+@@ 13 1
+<w:t xml:space="preserve">שלום </w:t>
+@@ 20 1
+@@ 22 1
+<w:t xml:space="preserve">abc</w:t>
+@@ 29 0
+<w:rtl/>
+@@ 30 1
+<w:t xml:space="preserve"> 123 עולם</w:t>
+--- !edges
+423.56 523.58
+
+=== ind-first-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < caret-mixed-rtl
+@@ 7 0
+<w:ind w:firstLine="720"/>
+@@ 15 18
+<w:t xml:space="preserve">זהו משפט בעברית שממשיך עוד ועוד כדי למלא כמה שורות בדף, עם מילים רבות נוספות שמאריכות את הפסקה עד שהיא נשברת לשלוש שורות לפחות בעמוד.</w:t>
+--- !edges
+69.63 487.4
+200.09 523.53
+
+=== ind-hang-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ind-first-rtl
+@@ 7 1
+<w:ind w:left="1440" w:hanging="720"/>
+--- !edges
+69.63 487.4
+128.07 451.51
+
+=== ind-left-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ind-hang-rtl
+@@ 7 1
+<w:ind w:left="1440"/>
+--- !edges
+69.03 451.4
+92.79 451.43
+
+=== ind-right-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ind-left-rtl
+@@ 7 1
+<w:ind w:right="2880"/>
+--- !edges
+216.29 523.42
+225.65 523.5
+387.44 523.46
+
+=== ind-start-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ind-right-rtl
+@@ 7 1
+<w:ind w:start="1440" w:end="720"/>
+--- !edges
+127.35 451.4
+133.94 451.43
+352.04 451.56
+
+=== jc-both-ara-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ind-start-rtl
+@@ 7 1
+<w:jc w:val="both"/>
+@@ 16 1
+<w:t xml:space="preserve">هذه جملة طويلة باللغة العربية تستمر وتستمر لكي تملأ عدة أسطر في الصفحة، مع كلمات كثيرة إضافية تطيل الفقرة حتى تنكسر إلى ثلاثة أسطر على الأقل في الصفحة.</w:t>
+--- !edges
+68.78 523.42
+247.6 523.43
+
+=== jc-both-heb-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ind-start-rtl
+@@ 7 1
+<w:jc w:val="both"/>
+--- !edges
+68.79 523.4
+200.09 523.53
+
+=== jc-both-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < caret-mixed-ltr
+@@ 6 0
+<w:bidi/>
+<w:jc w:val="both"/>
+@@ 12 8
+@@ 23 8
+--- !edges
+470.97 523.58
+
+=== jc-center-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-both-rtl
+@@ 7 1
+<w:jc w:val="center"/>
+--- !edges
+271.6 324.21
+
+=== jc-distribute-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-center-rtl
+@@ 7 1
+<w:jc w:val="distribute"/>
+--- !edges
+72.14 523.58
+
+=== jc-end-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-distribute-rtl
+@@ 7 1
+<w:jc w:val="end"/>
+--- !edges
+72.14 124.75
+
+=== jc-left-ltr-heb
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-end-rtl
+@@ 6 2
+<w:jc w:val="right"/>
+--- !edges
+470.85 523.46
+
+=== jc-left-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-end-rtl
+@@ 7 1
+<w:jc w:val="left"/>
+--- !edges = jc-both-rtl
+
+=== jc-low-kashida-ara-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-both-ara-rtl
+@@ 7 1
+<w:jc w:val="lowKashida"/>
+--- !edges
+68.78 523.42
+247.01 523.43
+
+=== jc-none-ara-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-low-kashida-ara-rtl
+@@ 7 1
+--- !edges
+71.06 523.42
+247.6 523.43
+
+=== jc-none-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-left-rtl
+@@ 7 1
+--- !edges = jc-both-rtl
+
+=== jc-right-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-left-ltr-heb
+@@ 6 0
+<w:bidi/>
+--- !edges = jc-end-rtl
+
+=== jc-start-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-right-rtl
+@@ 7 1
+<w:jc w:val="start"/>
+--- !edges = jc-both-rtl
+
+=== list-bullet-rtl
+@ needs-font Times New Roman
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+<w:multiLevelType w:val="hybridMultilevel"/>\n
+@@ 9 1
+<w:lvlJc w:val="left"/>\n
+@@ 13 0
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+</w:rPr>
+@@ 14 1
+</w:abstractNum>\n
+<w:abstractNum w:abstractNumId="2">
+<w:multiLevelType w:val="hybridMultilevel"/>\n
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="-"/>
+<w:lvlJc w:val="left"/>\n
+@+ 10 3
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+</w:rPr>
+</w:lvl>
+</w:abstractNum>\n
+@@ 17 0
+</w:num>
+<w:num w:numId="2">
+<w:abstractNumId w:val="2"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-start-rtl
+@@ 7 1
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="2"/>
+</w:numPr>
+@@ 16 1
+<w:t xml:space="preserve">פריט ראשון</w:t>
+--- !edges
+431.35 505.41
+
+=== list-num-rtl
+@ needs-font Times New Roman
+--- word/numbering.xml = list-bullet-rtl
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < list-bullet-rtl
+@@ 9 1
+<w:numId w:val="1"/>
+@@ 20 0
+</w:r>
+</w:p>
+@+ 4 5
+<w:numId w:val="1"/>
+@+ 10 9
+<w:t xml:space="preserve">פריט שני</w:t>
+--- !edges
+431.35 505.6
+444.33 505.6
+
+=== list-num-wrap-rtl
+@ needs-font Times New Roman
+--- word/numbering.xml = list-bullet-rtl
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-both-heb-rtl
+@@ 7 1
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+--- !edges
+69.63 505.6
+164.07 487.51
+
+=== mixed-brackets-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-none-rtl
+@@ 15 1
+<w:t xml:space="preserve">שלום (עולם) [א] סוף.</w:t>
+--- !edges
+418.16 523.56
+
+=== mixed-ltr
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < caret-mixed-ltr
+@@ 13 1
+<w:t xml:space="preserve">abc </w:t>
+@@ 30 1
+<w:t xml:space="preserve"> def</w:t>
+--- !edges
+72.02 168.98
+
+=== mixed-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < caret-mixed-rtl
+@@ 23 1
+<w:t xml:space="preserve">abc def</w:t>
+@@ 32 1
+<w:t xml:space="preserve"> עולם 123 סוף</w:t>
+--- !edges
+381.79 523.58
+
+=== mixed-wrap-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jc-both-rtl
+@@ 16 1
+<w:t xml:space="preserve">פתיחה בעברית </w:t>
+</w:r>
+@+ 9 5
+</w:rPr>
+<w:t xml:space="preserve">and a long English phrase that keeps going across the end of the line and on</w:t>
+</w:r>
+@+ 9 7
+<w:t xml:space="preserve"> ושוב עברית עד הסוף של הפסקה הזאת, עם עוד מילים.</w:t>
+--- !edges
+72.14 523.47
+202.25 523.48
+
+=== shape-ara-arial
+@ needs-font Arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mixed-brackets-rtl
+@@ 10 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 15 1
+<w:t xml:space="preserve">بسم الله الرحمن الرحيم لا إله سلام عليكم</w:t>
+--- !edges
+345.32 523.46
+
+=== shape-ara-big
+@ needs-font Arial, Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-ara-arial
+@@ 11 2
+<w:sz w:val="400"/>
+<w:szCs w:val="400"/>
+@@ 15 1
+<w:t xml:space="preserve">بسم لا مُحَمَّد</w:t>
+--- !edges
+80.94 523.51
+192.34 523.55
+
+=== shape-ara-split-run
+@ needs-font Arial, Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-ara-arial
+@@ 15 1
+<w:t xml:space="preserve">سل</w:t>
+</w:r>
+@+ 8 3
+<w:color w:val="FF0000"/>
+@+ 11 4
+<w:t xml:space="preserve">ا</w:t>
+</w:r>
+@+ 8 7
+<w:t xml:space="preserve">م</w:t>
+--- !edges
+503.02 523.55
+
+=== shape-ara-tashkeel-arial
+@ needs-font Arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-ara-arial
+@@ 15 1
+<w:t xml:space="preserve">مُحَمَّدٌ رَسُولُ اللَّهِ</w:t>
+--- !edges
+453.94 523.55
+
+=== shape-ara-tnr
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-ara-arial
+@@ 10 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- !edges
+347.95 523.46
+
+=== shape-deva
+@ needs-font Nirmala UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mixed-ltr
+@@ 9 18
+<w:rFonts w:ascii="Nirmala UI" w:hAnsi="Nirmala UI" w:cs="Nirmala UI"/>
+@@ 29 0
+<w:lang w:val="hi-IN" w:bidi="hi-IN"/>
+@@ 30 1
+<w:t xml:space="preserve">क्षत्रिय हिन्दी किताब कर्म</w:t>
+--- !edges
+72.02 200.3
+
+=== shape-fa-zwnj
+@ needs-font Arial, Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-ara-tashkeel-arial
+@@ 14 0
+<w:lang w:val="fa-IR" w:bidi="fa-IR"/>
+@@ 15 1
+<w:t xml:space="preserve">می‌خواهم کتاب</w:t>
+--- !edges
+456.34 523.55
+
+=== shape-heb-points
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-ara-tnr
+@@ 15 1
+<w:t xml:space="preserve">בְּרֵאשִׁית בָּרָא אֱלֹהִים</w:t>
+--- !edges
+427.63 523.54
+
+=== shape-thai
+@ needs-font Leelawadee UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-deva
+@@ 9 1
+<w:rFonts w:ascii="Leelawadee UI" w:hAnsi="Leelawadee UI" w:cs="Leelawadee UI"/>
+@@ 12 1
+<w:lang w:val="th-TH" w:bidi="th-TH"/>
+@@ 14 1
+<w:t xml:space="preserve">สวัสดีครับ ภาษาไทย น้ำ</w:t>
+--- !edges
+72.02 196.46
+
+=== tab-center-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-heb-points
+@@ 7 0
+<w:tabs>
+<w:tab w:val="center" w:pos="4320"/>
+</w:tabs>
+@@ 15 1
+<w:t xml:space="preserve">אבג</w:t>
+<w:tab/>
+<w:t xml:space="preserve">דהו זחט</w:t>
+--- !edges
+288.89 523.57
+
+=== tab-decimal-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-center-rtl
+@@ 8 1
+<w:tab w:val="decimal" w:pos="4320"/>
+@@ 20 1
+</w:r>
+@+ 11 7
+<w:t xml:space="preserve">123.45</w:t>
+--- !edges
+268.97 523.57
+
+=== tab-default-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-heb-points
+@@ 15 1
+<w:t xml:space="preserve">א</w:t>
+<w:tab/>
+<w:t xml:space="preserve">בב</w:t>
+<w:tab/>
+<w:t xml:space="preserve">גגג</w:t>
+<w:tab/>
+<w:t xml:space="preserve">סוף</w:t>
+--- !edges
+400.39 523.57
+
+=== tab-latin-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-decimal-rtl
+@@ 8 1
+<w:tab w:val="left" w:pos="2880"/>
+@@ 16 1
+@@ 18 1
+<w:t xml:space="preserve">abc</w:t>
+@@ 20 9
+<w:t xml:space="preserve">def</w:t>
+--- !edges
+361.63 523.65
+
+=== tab-left-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-decimal-rtl
+@@ 8 1
+<w:tab w:val="left" w:pos="2880"/>
+@@ 20 9
+<w:t xml:space="preserve">דהו</w:t>
+--- !edges
+363.19 523.57
+
+=== tab-right-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-left-rtl
+@@ 8 1
+<w:tab w:val="right" w:pos="5760"/>
+--- !edges
+235.49 523.57
+
+=== wrap-deva
+@ needs-font Nirmala UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-deva
+@@ 14 1
+<w:t xml:space="preserve">यह एक लंबा हिन्दी वाक्य है जो कई पंक्तियों में फैला हुआ है ताकि हम देख सकें कि शब्दों के बीच पंक्ति कहाँ टूटती है और संयुक्ताक्षर क्षत्रिय तथा कर्म कैसे दिखते हैं।</w:t>
+--- !edges
+72.02 512.31
+72.02 497.61
+
+=== wrap-thai
+@ needs-font Leelawadee UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = caret-ara-rtl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shape-thai
+@@ 14 1
+<w:t xml:space="preserve">ภาษาไทยเป็นภาษาที่ไม่มีการเว้นวรรคระหว่างคำซึ่งทำให้การตัดบรรทัดต้องใช้พจนานุกรมเพื่อหาขอบเขตของคำในประโยคที่ยาวมากและต่อเนื่องไปเรื่อยๆจนกว่าจะขึ้นบรรทัดใหม่หลายครั้งในย่อหน้านี้</w:t>
+--- !edges
+72.02 521.9
+72.02 517.57
+72.02 188.78

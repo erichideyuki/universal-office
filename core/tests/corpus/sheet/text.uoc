@@ -1,0 +1,2350 @@
+uo-corpus 1
+
+=== formats
+@ ext xlsx
+--- [Content_Types].xml < @[Content_Types].xml-8
+@@ 5 6
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+--- _rels/.rels < @.rels-5
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+--- xl/workbook.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets>
+<sheet name="Oracle" sheetId="1" r:id="rId1"/>
+</sheets>
+</workbook>
+--- xl/_rels/workbook.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>
+--- xl/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="56">
+<numFmt numFmtId="164" formatCode="0"/>
+<numFmt numFmtId="165" formatCode="0.00"/>
+<numFmt numFmtId="166" formatCode="0.00"/>
+<numFmt numFmtId="167" formatCode="0"/>
+<numFmt numFmtId="168" formatCode="0"/>
+<numFmt numFmtId="169" formatCode="0"/>
+<numFmt numFmtId="170" formatCode="0.00"/>
+<numFmt numFmtId="171" formatCode="#,##0"/>
+<numFmt numFmtId="172" formatCode="#,##0.00"/>
+<numFmt numFmtId="173" formatCode="#,##0.00"/>
+<numFmt numFmtId="174" formatCode="#,##0.00"/>
+<numFmt numFmtId="175" formatCode="0.00"/>
+<numFmt numFmtId="176" formatCode="0.00"/>
+<numFmt numFmtId="177" formatCode="#,##0.00"/>
+<numFmt numFmtId="178" formatCode="0%"/>
+<numFmt numFmtId="179" formatCode="0.00%"/>
+<numFmt numFmtId="180" formatCode="0%"/>
+<numFmt numFmtId="181" formatCode="0.0%"/>
+<numFmt numFmtId="182" formatCode="&quot;R$&quot;#,##0.00"/>
+<numFmt numFmtId="183" formatCode="$#,##0.00"/>
+<numFmt numFmtId="184" formatCode="$#,##0.00"/>
+<numFmt numFmtId="185" formatCode="_-&quot;R$&quot;* #,##0.00_-;-&quot;R$&quot;* #,##0.00_-;_-&quot;R$&quot;* &quot;-&quot;??_-;_-@_-"/>
+<numFmt numFmtId="186" formatCode="0.00;[Red]-0.00"/>
+<numFmt numFmtId="187" formatCode="0.00;[Red]-0.00"/>
+<numFmt numFmtId="188" formatCode="#,##0;(#,##0)"/>
+<numFmt numFmtId="189" formatCode="#,##0;(#,##0)"/>
+<numFmt numFmtId="190" formatCode="&quot;pos&quot;;&quot;neg&quot;;&quot;zero&quot;"/>
+<numFmt numFmtId="191" formatCode="&quot;pos&quot;;&quot;neg&quot;;&quot;zero&quot;"/>
+<numFmt numFmtId="192" formatCode="0.0;-0.0;&quot;--&quot;"/>
+<numFmt numFmtId="193" formatCode="0.00E+00"/>
+<numFmt numFmtId="194" formatCode="0.00E+00"/>
+<numFmt numFmtId="195" formatCode="##0.0E+0"/>
+<numFmt numFmtId="196" formatCode="# ?/?"/>
+<numFmt numFmtId="197" formatCode="# ?/?"/>
+<numFmt numFmtId="198" formatCode="# ??/??"/>
+<numFmt numFmtId="199" formatCode="0.00_);(0.00)"/>
+<numFmt numFmtId="200" formatCode="0&quot;x&quot;"/>
+<numFmt numFmtId="201" formatCode="m/d/yyyy"/>
+<numFmt numFmtId="202" formatCode="d/m/yyyy"/>
+<numFmt numFmtId="203" formatCode="dd/mm/yyyy"/>
+<numFmt numFmtId="204" formatCode="mmm"/>
+<numFmt numFmtId="205" formatCode="mmmm"/>
+<numFmt numFmtId="206" formatCode="ddd"/>
+<numFmt numFmtId="207" formatCode="dddd"/>
+<numFmt numFmtId="208" formatCode="d-mmm-yy"/>
+<numFmt numFmtId="209" formatCode="yyyy-mm-dd"/>
+<numFmt numFmtId="210" formatCode="mmm-yy"/>
+<numFmt numFmtId="211" formatCode="d-mmm"/>
+<numFmt numFmtId="212" formatCode="h:mm"/>
+<numFmt numFmtId="213" formatCode="h:mm:ss"/>
+<numFmt numFmtId="214" formatCode="h:mm AM/PM"/>
+<numFmt numFmtId="215" formatCode="hh:mm:ss AM/PM"/>
+<numFmt numFmtId="216" formatCode="m/d/yyyy h:mm"/>
+<numFmt numFmtId="217" formatCode="[h]:mm"/>
+<numFmt numFmtId="218" formatCode="mm/dd/yyyy hh:mm:ss"/>
+<numFmt numFmtId="219" formatCode="h:mm:ss AM/PM"/>
+</numFmts>
+<fonts count="1">
+<font>
+<sz val="11"/>
+<name val="Calibri"/>
+</font>
+</fonts>
+<fills count="1">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+</fills>
+<borders count="1">
+<border/>
+</borders>
+<cellStyleXfs count="1">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+</cellStyleXfs>
+<cellXfs count="75">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+@+ 80 2
+@+ 80 4
+@+ 81 7
+<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="168" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="169" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="170" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="171" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="172" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="173" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="174" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="175" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="176" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="177" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="178" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="179" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="180" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="181" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="182" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="183" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="184" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="185" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="186" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="187" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="188" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="189" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="190" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="191" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="192" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="193" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="194" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="195" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="196" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="197" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="198" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="199" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="200" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="201" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="202" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="203" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="204" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="205" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="206" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="207" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="208" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="209" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="210" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="211" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="212" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="213" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="214" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="215" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="216" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="217" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="218" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="219" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+</cellXfs>
+</styleSheet>
+--- xl/worksheets/sheet1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<cols>
+<col min="1" max="1" width="40" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1">
+<c r="A1" s="1">
+<v>0</v>
+</c>
+</row>
+<row r="2">
+<c r="A2" s="2">
+<v>42</v>
+</c>
+</row>
+<row r="3">
+<c r="A3" s="3">
+<v>-42</v>
+</c>
+</row>
+<row r="4">
+<c r="A4" s="4">
+<v>3.14159</v>
+</c>
+</row>
+<row r="5">
+<c r="A5" s="5">
+<v>1234567.89</v>
+</c>
+</row>
+<row r="6">
+<c r="A6" s="6">
+<v>0.000123</v>
+</c>
+</row>
+<row r="7">
+<c r="A7" s="7">
+<v>123456789012</v>
+</c>
+</row>
+<row r="8">
+<c r="A8" s="8">
+<v>1234567890123456</v>
+</c>
+</row>
+<row r="9">
+<c r="A9" s="9">
+<v>0.1</v>
+</c>
+</row>
+<row r="10">
+<c r="A10" s="10">
+<v>1e-10</v>
+</c>
+</row>
+<row r="11">
+<c r="A11" s="11">
+<v>100000000000000000000</v>
+</c>
+</row>
+<row r="12">
+<c r="A12" s="12">
+<v>0.6666666666666666</v>
+</c>
+</row>
+<row r="13">
+<c r="A13" s="13">
+<v>-0.5</v>
+</c>
+</row>
+<row r="14">
+<c r="A14" s="14">
+<v>100000000</v>
+</c>
+</row>
+<row r="15">
+<c r="A15" s="15">
+<v>999999999999</v>
+</c>
+</row>
+<row r="16">
+<c r="A16" s="16">
+<v>1234.5</v>
+</c>
+</row>
+<row r="17">
+<c r="A17" s="17">
+@+ 84 3
+<row r="18">
+<c r="A18" s="18">
+<v>1234.567</v>
+</c>
+</row>
+<row r="19">
+<c r="A19" s="19">
+<v>0.5</v>
+</c>
+</row>
+<row r="20">
+<c r="A20" s="20">
+<v>2.5</v>
+</c>
+</row>
+<row r="21">
+<c r="A21" s="21">
+<v>3.5</v>
+</c>
+</row>
+<row r="22">
+<c r="A22" s="22">
+<v>-1234.567</v>
+</c>
+</row>
+<row r="23">
+<c r="A23" s="23">
+<v>1234567.891</v>
+</c>
+</row>
+<row r="24">
+<c r="A24" s="24">
+@+ 119 3
+<row r="25">
+<c r="A25" s="25">
+<v>-1234567.891</v>
+</c>
+</row>
+<row r="26">
+<c r="A26" s="26">
+<v>0</v>
+</c>
+</row>
+<row r="27">
+<c r="A27" s="27">
+<v>0.005</v>
+</c>
+</row>
+<row r="28">
+<c r="A28" s="28">
+<v>0.004</v>
+</c>
+</row>
+<row r="29">
+<c r="A29" s="29">
+@+ 89 3
+<row r="30">
+<c r="A30" s="30">
+<v>0.1234</v>
+</c>
+</row>
+<row r="31">
+<c r="A31" s="31">
+@+ 154 3
+<row r="32">
+<c r="A32" s="32">
+<v>1</v>
+</c>
+</row>
+<row r="33">
+<c r="A33" s="33">
+<v>-0.05</v>
+</c>
+</row>
+<row r="34">
+<c r="A34" s="34">
+@+ 149 3
+<row r="35">
+<c r="A35" s="35">
+@+ 174 3
+<row r="36">
+<c r="A36" s="36">
+<v>-1234.5</v>
+</c>
+</row>
+<row r="37">
+<c r="A37" s="37">
+@+ 179 3
+<row r="38">
+<c r="A38" s="38">
+<v>100</v>
+</c>
+</row>
+<row r="39">
+<c r="A39" s="39">
+<v>-100</v>
+</c>
+</row>
+<row r="40">
+<c r="A40" s="40">
+<v>5</v>
+</c>
+</row>
+<row r="41">
+<c r="A41" s="41">
+<v>-5</v>
+</c>
+</row>
+<row r="42">
+<c r="A42" s="42">
+<v>0</v>
+</c>
+</row>
+<row r="43">
+<c r="A43" s="43">
+<v>-7</v>
+</c>
+</row>
+<row r="44">
+<c r="A44" s="44">
+<v>0</v>
+</c>
+</row>
+<row r="45">
+<c r="A45" s="45">
+<v>12345.678</v>
+</c>
+</row>
+<row r="46">
+<c r="A46" s="46">
+<v>0.00012345</v>
+</c>
+</row>
+<row r="47">
+<c r="A47" s="47">
+@+ 229 3
+<row r="48">
+<c r="A48" s="48">
+<v>0.5</v>
+</c>
+</row>
+<row r="49">
+<c r="A49" s="49">
+<v>2.25</v>
+</c>
+</row>
+<row r="50">
+<c r="A50" s="50">
+<v>0.333</v>
+</c>
+</row>
+<row r="51">
+<c r="A51" s="51" t="inlineStr">
+<is>
+<t xml:space="preserve">hello</t>
+</is>
+</c>
+</row>
+<row r="52">
+<c r="A52" s="52" t="inlineStr">
+@+ 259 5
+<row r="53">
+<c r="A53" s="53">
+<v>42</v>
+</c>
+</row>
+<row r="54">
+<c r="A54" s="54">
+<v>12.3</v>
+</c>
+</row>
+<row r="55">
+<c r="A55" s="55">
+<v>5</v>
+</c>
+</row>
+<row r="56">
+<c r="A56" s="56">
+<v>45838</v>
+</c>
+</row>
+<row r="57">
+<c r="A57" s="57">
+@+ 288 3
+<row r="58">
+<c r="A58" s="58">
+@+ 293 3
+<row r="59">
+<c r="A59" s="59">
+@+ 298 3
+<row r="60">
+<c r="A60" s="60">
+@+ 303 3
+<row r="61">
+<c r="A61" s="61">
+@+ 308 3
+<row r="62">
+<c r="A62" s="62">
+@+ 313 3
+<row r="63">
+<c r="A63" s="63">
+@+ 318 3
+<row r="64">
+<c r="A64" s="64">
+@+ 323 3
+<row r="65">
+<c r="A65" s="65">
+@+ 328 3
+<row r="66">
+<c r="A66" s="66">
+@+ 333 3
+<row r="67">
+<c r="A67" s="67">
+<v>45838.5</v>
+</c>
+</row>
+<row r="68">
+<c r="A68" s="68">
+@+ 343 3
+<row r="69">
+<c r="A69" s="69">
+<v>45838.776389</v>
+</c>
+</row>
+<row r="70">
+<c r="A70" s="70">
+@+ 353 3
+<row r="71">
+<c r="A71" s="71">
+@+ 358 3
+<row r="72">
+<c r="A72" s="72">
+<v>1.5</v>
+</c>
+</row>
+<row r="73">
+<c r="A73" s="73">
+<v>45838.25</v>
+</c>
+</row>
+<row r="74">
+<c r="A74" s="74">
+<v>0.751</v>
+</c>
+</row>
+</sheetData>
+</worksheet>
+--- !steps
+> open
+A1	?	t:0
+A2	?	t:42
+A3	?	t:-42
+A4	?	t:3,14159
+A5	?	t:1234567,89
+A6	?	t:0,000123
+A7	?	t:1,23457E+11
+A8	?	t:1,23457E+15
+A9	?	t:0,1
+A10	?	t:1E-10
+A11	?	t:1E+20
+A12	?	t:0,666666667
+A13	?	t:-0,5
+A14	?	t:100000000
+A15	?	t:1E+12
+A16	?	t:1235
+A17	?	t:1234,50
+A18	?	t:1234,57
+A19	?	t:1
+A20	?	t:3
+A21	?	t:4
+A22	?	t:-1234,57
+A23	?	t:1.234.568
+A24	?	t:1.234.567,89
+A25	?	t:-1.234.567,89
+A26	?	t:0,00
+A27	?	t:0,01
+A28	?	t:0,00
+A29	?	t:1.234,50
+A30	?	t:12%
+A31	?	t:12,34%
+A32	?	t:100%
+A33	?	t:-5,0%
+A34	?	t:R$1.234,50
+A35	?	t:$1.234,50
+A36	?	t:-$1.234,50
+A37	?	t: R$                                                                    1.234,50\s
+A38	?	t:100,00
+A39	?	t:-100,00
+A40	?	t:5
+A41	?	t:(5)
+A42	?	t:zero
+A43	?	t:neg
+A44	?	t:--
+A45	?	t:1,23E+04
+A46	?	t:1,23E-04
+A47	?	t:12,3E+3
+A48	?	t: 1/2
+A49	?	t:2 1/4
+A50	?	t:  1/3\s
+A51	?	t:hello
+A52	?	t:hello
+A53	?	t:42
+A54	?	t:12,30\s
+A55	?	t:5x
+A56	?	t:6/30/2025
+A57	?	t:30/6/2025
+A58	?	t:30/06/2025
+A59	?	t:jun
+A60	?	t:junho
+A61	?	t:seg
+A62	?	t:segunda-feira
+A63	?	t:30-jun-25
+A64	?	t:2025-06-30
+A65	?	t:jun-25
+A66	?	t:30-jun
+A67	?	t:12:00
+A68	?	t:12:00:00
+A69	?	t:6:38 PM
+A70	?	t:06:38:00 PM
+A71	?	t:6/30/2025 18:38
+A72	?	t:36:00
+A73	?	t:06/30/2025 06:00:00
+A74	?	t:6:01:26 PM
+
+=== right-to-left
+@ why the print has no cell indent yet; a line past the left edge of the page starts where it is cut
+@ ext xlsx
+--- xl/worksheets/sheet1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="18"/>
+<cols>
+<col min="1" max="1" width="12" customWidth="1"/>
+<col min="2" max="2" width="12" customWidth="1"/>
+<col min="3" max="3" width="30" customWidth="1"/>
+<col min="4" max="4" width="12" customWidth="1"/>
+<col min="5" max="5" width="12" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1">
+<c r="C1" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">שלום עולם</t>
+</is>
+</c>
+</row>
+<row r="2">
+<c r="C2" s="1" t="inlineStr">
+@+ 17 5
+<row r="3">
+<c r="C3" s="2" t="inlineStr">
+@+ 24 5
+<row r="4">
+<c r="C4" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">Hello world</t>
+</is>
+</c>
+</row>
+<row r="5">
+<c r="C5" s="0" t="inlineStr">
+@+ 38 5
+<row r="6">
+<c r="C6" s="1">
+<v>12345</v>
+</c>
+</row>
+<row r="7">
+<c r="C7" s="0">
+@+ 52 3
+<row r="8">
+<c r="C8" s="3" t="inlineStr">
+@+ 31 5
+<row r="9">
+<c r="C9" s="4" t="inlineStr">
+@+ 62 5
+<row r="10">
+<c r="C10" s="5" t="inlineStr">
+@+ 69 5
+<row r="11">
+<c r="C11" s="6" t="inlineStr">
+@+ 76 5
+<row r="12">
+<c r="C12" s="7" t="inlineStr">
+@+ 83 5
+<row r="13">
+<c r="C13" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</t>
+</is>
+</c>
+</row>
+<row r="14">
+<c r="C14" s="0" t="inlineStr">
+@+ 97 5
+<row r="15">
+<c r="C15" s="2" t="inlineStr">
+@+ 104 5
+<row r="16">
+<c r="C16" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do</t>
+</is>
+</c>
+</row>
+<row r="17">
+<c r="C17" s="0" t="inlineStr">
+@+ 118 5
+<row r="18">
+<c r="C18" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">שלום abc 123 (x).</t>
+</is>
+</c>
+</row>
+<row r="19">
+<c r="C19" s="0" t="inlineStr">
+@+ 132 5
+<row r="20">
+<c r="C20" s="2" t="inlineStr">
+@+ 139 5
+<row r="21">
+<c r="C21" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">abc!</t>
+</is>
+</c>
+</row>
+<row r="22">
+<c r="C22" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">abc (x) def.</t>
+</is>
+</c>
+</row>
+<row r="23">
+<c r="C23" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">123 abc</t>
+</is>
+</c>
+</row>
+<row r="24" ht="60" customHeight="1">
+<c r="C24" s="8" t="inlineStr">
+@+ 111 5
+<row r="25" ht="60" customHeight="1">
+<c r="C25" s="9" t="inlineStr">
+@+ 174 5
+<row r="26">
+<c r="C26" s="10" t="inlineStr">
+@+ 90 5
+<row r="27">
+<c r="C27" s="11" t="inlineStr">
+@+ 188 5
+<row r="28">
+<c r="C28" s="12" t="inlineStr">
+<is>
+<t xml:space="preserve">X</t>
+</is>
+</c>
+</row>
+<row r="29">
+<c r="C29" s="4" t="inlineStr">
+@+ 202 5
+<row r="30">
+<c r="C30" s="3">
+@+ 57 3
+<row r="31">
+<c r="C31" s="1">
+<v>-5.5</v>
+</c>
+</row>
+<row r="32">
+<c r="C32" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">abc שלום</t>
+</is>
+</c>
+</row>
+<row r="33">
+<c r="C33" s="1" t="inlineStr">
+@+ 226 5
+<row r="34">
+<c r="C34" s="2" t="inlineStr">
+<is>
+<t xml:space="preserve">שלום abc</t>
+</is>
+</c>
+</row>
+<row r="35">
+<c r="C35" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">123 שלום</t>
+</is>
+</c>
+</row>
+<row r="36">
+<c r="C36" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">(שלום)</t>
+</is>
+</c>
+</row>
+<row r="37">
+<c r="C37" s="0" t="inlineStr">
+@+ 153 5
+<row r="38">
+<c r="C38" s="2" t="inlineStr">
+<is>
+<t xml:space="preserve">abc שלום!</t>
+</is>
+</c>
+</row>
+<row r="39">
+<c r="C39" s="1" t="inlineStr">
+@+ 268 5
+<row r="40">
+<c r="C40" s="0" t="inlineStr">
+@+ 275 5
+</sheetData>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="8" orientation="landscape"/>
+</worksheet>
+--- xl/worksheets/sheet2.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetViews>
+<sheetView rightToLeft="1" workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="18"/>
+<cols>
+<col min="1" max="1" width="12" customWidth="1"/>
+<col min="2" max="2" width="12" customWidth="1"/>
+<col min="3" max="3" width="30" customWidth="1"/>
+<col min="4" max="4" width="12" customWidth="1"/>
+<col min="5" max="5" width="12" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1">
+<c r="C1" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">שלום עולם</t>
+</is>
+</c>
+</row>
+<row r="2">
+<c r="C2" s="1" t="inlineStr">
+@+ 17 5
+<row r="3">
+<c r="C3" s="2" t="inlineStr">
+@+ 24 5
+<row r="4">
+<c r="C4" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">Hello world</t>
+</is>
+</c>
+</row>
+<row r="5">
+<c r="C5" s="0" t="inlineStr">
+@+ 38 5
+<row r="6">
+<c r="C6" s="1">
+<v>12345</v>
+</c>
+</row>
+<row r="7">
+<c r="C7" s="0">
+@+ 52 3
+<row r="8">
+<c r="C8" s="3" t="inlineStr">
+@+ 31 5
+<row r="9">
+<c r="C9" s="4" t="inlineStr">
+@+ 62 5
+<row r="10">
+<c r="C10" s="5" t="inlineStr">
+@+ 69 5
+<row r="11">
+<c r="C11" s="6" t="inlineStr">
+@+ 76 5
+<row r="12">
+<c r="C12" s="7" t="inlineStr">
+@+ 83 5
+<row r="13">
+<c r="C13" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</t>
+</is>
+</c>
+</row>
+<row r="14">
+<c r="C14" s="0" t="inlineStr">
+@+ 97 5
+<row r="15">
+<c r="C15" s="2" t="inlineStr">
+@+ 104 5
+<row r="16">
+<c r="C16" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do</t>
+</is>
+</c>
+</row>
+<row r="17">
+<c r="C17" s="0" t="inlineStr">
+@+ 118 5
+<row r="18">
+<c r="C18" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">שלום abc 123 (x).</t>
+</is>
+</c>
+</row>
+<row r="19">
+<c r="C19" s="0" t="inlineStr">
+@+ 132 5
+<row r="20">
+<c r="C20" s="2" t="inlineStr">
+@+ 139 5
+<row r="21">
+<c r="C21" s="1" t="inlineStr">
+<is>
+<t xml:space="preserve">abc!</t>
+</is>
+</c>
+</row>
+<row r="22">
+<c r="C22" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">abc (x) def.</t>
+</is>
+</c>
+</row>
+<row r="23">
+<c r="C23" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">123 abc</t>
+</is>
+</c>
+</row>
+<row r="24" ht="60" customHeight="1">
+<c r="C24" s="8" t="inlineStr">
+@+ 111 5
+<row r="25" ht="60" customHeight="1">
+<c r="C25" s="9" t="inlineStr">
+@+ 174 5
+<row r="26">
+<c r="C26" s="10" t="inlineStr">
+@+ 90 5
+<row r="27">
+<c r="C27" s="11" t="inlineStr">
+@+ 188 5
+<row r="28">
+<c r="C28" s="12" t="inlineStr">
+<is>
+<t xml:space="preserve">X</t>
+</is>
+</c>
+</row>
+<row r="29">
+<c r="C29" s="4" t="inlineStr">
+@+ 202 5
+<row r="30">
+<c r="C30" s="3">
+@+ 57 3
+<row r="31">
+<c r="C31" s="1">
+<v>-5.5</v>
+</c>
+</row>
+<row r="32">
+<c r="C32" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">abc שלום</t>
+</is>
+</c>
+</row>
+<row r="33">
+<c r="C33" s="1" t="inlineStr">
+@+ 226 5
+<row r="34">
+<c r="C34" s="2" t="inlineStr">
+<is>
+<t xml:space="preserve">שלום abc</t>
+</is>
+</c>
+</row>
+<row r="35">
+<c r="C35" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">123 שלום</t>
+</is>
+</c>
+</row>
+<row r="36">
+<c r="C36" s="0" t="inlineStr">
+<is>
+<t xml:space="preserve">(שלום)</t>
+</is>
+</c>
+</row>
+<row r="37">
+<c r="C37" s="0" t="inlineStr">
+@+ 153 5
+<row r="38">
+<c r="C38" s="2" t="inlineStr">
+<is>
+<t xml:space="preserve">abc שלום!</t>
+</is>
+</c>
+</row>
+<row r="39">
+<c r="C39" s="1" t="inlineStr">
+@+ 268 5
+<row r="40">
+<c r="C40" s="0" t="inlineStr">
+@+ 275 5
+</sheetData>
+<pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>
+<pageSetup paperSize="8" orientation="landscape"/>
+</worksheet>
+--- xl/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="1">
+<font>
+<sz val="14"/>
+<name val="Liberation Serif"/>
+<family val="1"/>
+</font>
+</fonts>
+<fills count="2">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+</fills>
+<borders count="1">
+<border>
+<left/>
+<right/>
+<top/>
+<bottom/>
+<diagonal/>
+</border>
+</borders>
+<cellStyleXfs count="1">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+</cellStyleXfs>
+<cellXfs count="13">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1">
+<alignment readingOrder="2"/>
+</xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1">
+<alignment readingOrder="1"/>
+@+ 34 2
+<alignment horizontal="left" readingOrder="2"/>
+@+ 37 2
+<alignment horizontal="right" readingOrder="1"/>
+@+ 40 2
+<alignment horizontal="left" readingOrder="2" indent="2"/>
+@+ 43 2
+<alignment horizontal="right" readingOrder="2" indent="2"/>
+@+ 46 2
+<alignment horizontal="left" indent="2"/>
+@+ 49 2
+<alignment readingOrder="2" wrapText="1"/>
+@+ 52 2
+<alignment wrapText="1"/>
+@+ 55 2
+<alignment horizontal="center" readingOrder="2"/>
+@+ 58 2
+<alignment horizontal="right" readingOrder="2"/>
+@+ 61 2
+<alignment horizontal="left" readingOrder="1"/>
+</xf>
+</cellXfs>
+<cellStyles count="1">
+<cellStyle name="Normal" xfId="0" builtinId="0"/>
+</cellStyles>
+</styleSheet>
+--- xl/workbook.xml < formats
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 4 1
+<sheet name="ltr" sheetId="1" r:id="rId1"/>
+<sheet name="rtl" sheetId="2" r:id="rId2"/>
+--- xl/_rels/workbook.xml.rels < formats
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 4 1
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+--- _rels/.rels = @.rels-5
+--- [Content_Types].xml < formats
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 6 1
+@@ 8 0
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+--- !order
+1!C1	R8..0	x:357.26
+1!C2	R8..0	x:357.26
+1!C3	R8..0	x:357.26
+1!C4	L0..10	x:208.7
+1!C5	L0..10	x:208.7
+1!C6		x:381.17
+1!C7		x:381.17
+1!C8	R8..0	x:208.7
+1!C9	R8..0	x:357.26
+1!C10	R8..0	x:229.58
+1!C11	R8..0	x:336.38
+1!C12	R8..0	x:229.58
+1!C13	R66..0	x:-11.04
+1!C14	R66..0	x:-11.04
+1!C15	R66..0	x:-11.04
+1!C16	L0..60	x:208.7
+1!C17	L0..60	x:208.7
+1!C18	R16 L5..15 R4..0	x:316.46
+1!C19	R16 L5..15 R4..0	x:316.46
+1!C20	R3..0 L4..16	x:316.47
+1!C21	R3 L0..2	x:208.7
+1!C22	L0..11	x:208.7
+1!C23	L0..6	x:208.7
+1!C24	R29..0	x:229.34
+1!C24	@30 R57..30	x:237.39
+1!C24	@58 R66..58	x:356.07
+1!C25	R29..0	x:229.34
+1!C25	@30 R57..30	x:237.39
+1!C25	@58 R66..58	x:356.07
+1!C26	R8..0	x:283.46
+1!C27	R8..0	x:357.26
+1!C28	L0	x:208.7
+1!C29	L0	x:406.37
+1!C30		x:208.7
+1!C31		x:394.25
+1!C32	L0..3 R7..4	x:208.7
+1!C33	R7..3 L0..2	x:208.71
+1!C34	R3..0 L4..7	x:364.59
+1!C35	L0..3 R7..4	x:362.9
+1!C36	L0 R4..1 L5	x:208.7
+1!C37	L0..3	x:208.7
+1!C38	L0..3 R7..4 L8	x:208.7
+1!C39	R8..3 L0..2	x:208.7
+1!C40	L0..3 R7..4 L8	x:208.7
+2!C1	R8..0	x:922.66
+2!C2	R8..0	x:922.66
+2!C3	R8..0	x:922.66
+2!C4	L0..10	x:774.07
+2!C5	L0..10	x:774.07
+2!C6		x:946.54
+2!C7		x:946.54
+2!C8	R8..0	x:774.07
+2!C9	R8..0	x:922.66
+2!C10	R8..0	x:794.95
+2!C11	R8..0	x:901.78
+2!C12	R8..0	x:794.95
+2!C13	R66..0	x:554.33
+2!C14	R66..0	x:554.33
+2!C15	R66..0	x:554.33
+2!C16	L0..60	x:774.07
+2!C17	L0..60	x:774.07
+2!C18	R16 L5..15 R4..0	x:881.86
+2!C19	R16 L5..15 R4..0	x:881.86
+2!C20	R3..0 L4..16	x:881.86
+2!C21	R3 L0..2	x:774.07
+2!C22	L0..11	x:774.07
+2!C23	L0..6	x:774.07
+2!C24	R29..0	x:794.47
+2!C24	@30 R57..30	x:802.52
+2!C24	@58 R66..58	x:921.22
+2!C25	R29..0	x:794.47
+2!C25	@30 R57..30	x:802.52
+2!C25	@58 R66..58	x:921.22
+2!C26	R8..0	x:847.87
+2!C27	R8..0	x:922.66
+2!C28	L0	x:774.07
+2!C29	L0	x:971.74
+2!C30		x:774.07
+2!C31		x:959.62
+2!C32	L0..3 R7..4	x:774.07
+2!C33	R7..3 L0..2	x:774.07
+2!C34	R3..0 L4..7	x:929.98
+2!C35	L0..3 R7..4	x:928.3
+2!C36	L0 R4..1 L5	x:774.07
+2!C37	L0..3	x:774.07
+2!C38	L0..3 R7..4 L8	x:774.07
+2!C39	R8..3 L0..2	x:774.07
+2!C40	L0..3 R7..4 L8	x:774.07
+
+=== bidi
+@ ext xlsx
+--- [Content_Types].xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet4.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet5.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet6.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet7.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet8.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet9.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet10.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet11.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet12.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet13.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet14.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet15.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet16.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet17.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet18.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet19.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet20.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet21.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet22.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet23.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet24.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet25.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet26.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet27.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet28.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet29.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet30.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet31.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet32.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/worksheets/sheet33.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+<Override PartName="/xl/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
+<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
+</Types>
+--- _rels/.rels = @.rels-6
+--- xl/workbook.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x15 xr xr6 xr10 xr2" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr6="http://schemas.microsoft.com/office/spreadsheetml/2016/revision6" xmlns:xr10="http://schemas.microsoft.com/office/spreadsheetml/2016/revision10" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2">
+<fileVersion appName="xl" lastEdited="7" lowestEdited="7" rupBuild="30625"/>
+<workbookPr defaultThemeVersion="202300"/>
+<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+<mc:Choice Requires="x15">
+<x15ac:absPath url="C:\\docs\\" xmlns:x15ac="http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac"/>
+</mc:Choice>
+</mc:AlternateContent>
+<xr:revisionPtr revIDLastSave="0" documentId="8_{E0014A14-CBFC-4A56-BEF3-10B4AF5B3800}" xr6:coauthVersionLast="47" xr6:coauthVersionMax="47" xr10:uidLastSave="{00000000-0000-0000-0000-000000000000}"/>
+<bookViews>
+<workbookView xWindow="180" yWindow="315" windowWidth="28800" windowHeight="15345" firstSheet="22" activeTab="32" xr2:uid="{1D2B3149-A365-42CE-BB6A-17E9896F9749}"/>
+</bookViews>
+<sheets>
+<sheet name="c1" sheetId="1" r:id="rId1"/>
+<sheet name="c2" sheetId="2" r:id="rId2"/>
+<sheet name="c3" sheetId="3" r:id="rId3"/>
+<sheet name="c4" sheetId="4" r:id="rId4"/>
+<sheet name="c5" sheetId="5" r:id="rId5"/>
+<sheet name="c6" sheetId="6" r:id="rId6"/>
+<sheet name="c7" sheetId="7" r:id="rId7"/>
+<sheet name="c8" sheetId="8" r:id="rId8"/>
+<sheet name="c9" sheetId="9" r:id="rId9"/>
+<sheet name="c10" sheetId="10" r:id="rId10"/>
+<sheet name="c11" sheetId="11" r:id="rId11"/>
+<sheet name="c12" sheetId="12" r:id="rId12"/>
+<sheet name="c13" sheetId="13" r:id="rId13"/>
+<sheet name="c14" sheetId="14" r:id="rId14"/>
+<sheet name="c15" sheetId="15" r:id="rId15"/>
+<sheet name="c16" sheetId="16" r:id="rId16"/>
+<sheet name="c17" sheetId="17" r:id="rId17"/>
+<sheet name="c18" sheetId="18" r:id="rId18"/>
+<sheet name="c19" sheetId="19" r:id="rId19"/>
+<sheet name="c20" sheetId="20" r:id="rId20"/>
+<sheet name="c21" sheetId="21" r:id="rId21"/>
+<sheet name="c22" sheetId="22" r:id="rId22"/>
+<sheet name="c23" sheetId="23" r:id="rId23"/>
+<sheet name="c24" sheetId="24" r:id="rId24"/>
+<sheet name="c25" sheetId="25" r:id="rId25"/>
+<sheet name="c26" sheetId="26" r:id="rId26"/>
+<sheet name="c27" sheetId="27" r:id="rId27"/>
+<sheet name="c28" sheetId="28" r:id="rId28"/>
+<sheet name="c29" sheetId="29" r:id="rId29"/>
+<sheet name="c30" sheetId="30" r:id="rId30"/>
+<sheet name="c31" sheetId="31" r:id="rId31"/>
+<sheet name="c32" sheetId="32" r:id="rId32"/>
+<sheet name="c33" sheetId="33" r:id="rId33"/>
+</sheets>
+<calcPr calcId="191029"/>
+<extLst>
+<ext uri="{140A7094-0E35-4892-8432-C4D2E57EDEB5}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main">
+<x15:workbookPr chartTrackingRefBase="1"/>
+</ext>
+<ext uri="{B58B0392-4F1F-4190-BB64-5DF3571DCE5F}" xmlns:xcalcf="http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures">
+<xcalcf:calcFeatures>
+<xcalcf:feature name="microsoft.com:RD"/>
+<xcalcf:feature name="microsoft.com:Single"/>
+<xcalcf:feature name="microsoft.com:FV"/>
+<xcalcf:feature name="microsoft.com:CNMTM"/>
+<xcalcf:feature name="microsoft.com:LET_WF"/>
+<xcalcf:feature name="microsoft.com:LAMBDA_WF"/>
+<xcalcf:feature name="microsoft.com:ARRAYTEXT_WF"/>
+</xcalcf:calcFeatures>
+</ext>
+<ext uri="{D14903EA-33C4-47F7-8F05-3474C54BE107}" xmlns:xlwcv="http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion">
+<xlwcv:version setVersion="2"/>
+</ext>
+</extLst>
+</workbook>
+--- xl/_rels/workbook.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId13" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet13.xml"/>
+<Relationship Id="rId18" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet18.xml"/>
+<Relationship Id="rId26" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet26.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>
+<Relationship Id="rId21" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet21.xml"/>
+<Relationship Id="rId34" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+<Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet7.xml"/>
+<Relationship Id="rId12" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet12.xml"/>
+<Relationship Id="rId17" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet17.xml"/>
+<Relationship Id="rId25" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet25.xml"/>
+<Relationship Id="rId33" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet33.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+<Relationship Id="rId16" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet16.xml"/>
+<Relationship Id="rId20" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet20.xml"/>
+<Relationship Id="rId29" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet29.xml"/>
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet6.xml"/>
+<Relationship Id="rId11" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet11.xml"/>
+<Relationship Id="rId24" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet24.xml"/>
+<Relationship Id="rId32" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet32.xml"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet5.xml"/>
+<Relationship Id="rId15" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet15.xml"/>
+<Relationship Id="rId23" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet23.xml"/>
+<Relationship Id="rId28" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet28.xml"/>
+<Relationship Id="rId36" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>
+<Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet10.xml"/>
+<Relationship Id="rId19" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet19.xml"/>
+<Relationship Id="rId31" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet31.xml"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet4.xml"/>
+<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet9.xml"/>
+<Relationship Id="rId14" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet14.xml"/>
+<Relationship Id="rId22" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet22.xml"/>
+<Relationship Id="rId27" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet27.xml"/>
+<Relationship Id="rId30" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet30.xml"/>
+<Relationship Id="rId35" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet8.xml"/>
+</Relationships>
+--- xl/worksheets/sheet4.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{2A59945D-06D1-4881-A66A-C3479CD9204B}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="3" t="s">
+<v>2</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet5.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{D1997B63-9E5F-4C85-89BF-56955967AB9B}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="2" t="s">
+<v>2</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet6.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{D7B18963-0B7F-4CEF-9835-9F3D2E3AA1B4}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>3</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet7.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{687455A4-0E0A-4B12-BC9E-E79E65056FC3}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="2" t="s">
+<v>3</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet8.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{8FEA2D11-1BD4-49E8-A220-CEEC69CA3E93}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>4</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet9.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{FF0B9C42-A46D-463D-9696-BA6F3548CF75}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="2" t="s">
+<v>4</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet10.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{40A7B2A7-22A0-4B40-A66F-CB247F83B34C}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>5</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet11.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{4D8A9ACB-5C27-4C10-8D02-0A898F13C5B3}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>6</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet12.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{D1A11F75-B93F-40AC-8002-5F249AC3DE95}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>7</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet13.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{3C8469BD-06FE-4415-B257-042135D8CD56}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>8</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet14.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{9A19696A-5383-41D2-AD9C-7BDF00B04173}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>9</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet15.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{1D97C99C-A899-4525-87B7-07787991D389}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>10</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet16.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{6F2561DF-B266-4AD6-9F54-472221E9AE63}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>11</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet17.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{6BBC4084-6003-4A54-B033-E2B0229B4EF3}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>12</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet18.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{C9A6E57D-650B-4B03-88D4-49E11509D38F}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>13</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet19.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{76BEE008-FA6A-4D4E-AC58-B86B277F7541}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>14</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet20.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{1B83C865-00CF-4152-8A85-29FA102E3D2A}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>15</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet21.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{BCA45A86-AE43-4354-AB37-B3786D33DD57}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>16</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet22.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{DE7D1113-BAF9-4D37-BF1A-81531DEE4486}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="3" t="s">
+<v>17</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet23.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{83462830-4712-4897-BD50-A4C5BEC3A2AF}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>18</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet24.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{E1FF8D99-14AF-4856-8F2D-BC796E6FDFB9}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>19</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet25.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{5275FC87-947A-4509-8B26-B75816AE9A93}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>20</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet26.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{09A90583-7A40-4BA6-8631-707CF74B3FFB}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>21</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet27.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{5F540969-6BAE-4EBD-B53A-12A116A3D417}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="3" t="s">
+<v>22</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet28.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{4F1940CA-CFDE-4E3A-A316-C401611C4AE7}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>23</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet29.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{0E613134-3D2C-41DE-8E5B-2238F9D6303D}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>24</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet30.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{8F55B31C-49E2-4BCC-BA31-9E5E61CFE46D}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="3" t="s">
+<v>25</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{0F364955-2AF5-4371-BB6A-2D4DDDB53D0E}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>0</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet32.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{64991B56-7B9C-4F87-B614-46A26182436B}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="60.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="112.5" x14ac:dyDescent="0.3">
+<c r="A1" s="4" t="s">
+<v>27</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet33.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{EC602B81-0E46-4404-AAF3-897C5ABEE641}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView tabSelected="1" workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>28</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/theme/theme1.xml = @theme1.xml-2
+--- xl/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac x16r2 xr" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:x16r2="http://schemas.microsoft.com/office/spreadsheetml/2015/02/main" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision">
+<fonts count="2" x14ac:knownFonts="1">
+<font>
+<sz val="11"/>
+<color theme="1"/>
+<name val="Aptos Narrow"/>
+<family val="2"/>
+<scheme val="minor"/>
+</font>
+<font>
+<sz val="14"/>
+<color theme="1"/>
+<name val="Times New Roman"/>
+<family val="1"/>
+</font>
+</fonts>
+<fills count="2">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+</fills>
+<borders count="1">
+<border>
+<left/>
+<right/>
+<top/>
+<bottom/>
+<diagonal/>
+</border>
+</borders>
+<cellStyleXfs count="1">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+</cellStyleXfs>
+<cellXfs count="5">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="49" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyAlignment="1">
+<alignment readingOrder="2"/>
+</xf>
+<xf numFmtId="49" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyAlignment="1"/>
+<xf numFmtId="49" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyAlignment="1">
+<alignment readingOrder="1"/>
+</xf>
+<xf numFmtId="49" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyAlignment="1">
+<alignment wrapText="1" readingOrder="2"/>
+</xf>
+</cellXfs>
+<cellStyles count="1">
+<cellStyle name="Normal" xfId="0" builtinId="0"/>
+</cellStyles>
+<dxfs count="0"/>
+<tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/>
+<extLst>
+<ext uri="{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main">
+<x14:slicerStyles defaultSlicerStyle="SlicerStyleLight1"/>
+</ext>
+<ext uri="{9260A510-F301-46a8-8635-F512D64BE5F5}" xmlns:x15="http://schemas.microsoft.com/office/spreadsheetml/2010/11/main">
+<x15:timelineStyles defaultTimelineStyle="TimeSlicerStyleLight1"/>
+</ext>
+</extLst>
+</styleSheet>
+--- xl/worksheets/sheet31.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{F2A72BAD-7D4F-4387-AD26-CDA8658FC1CF}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>26</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet2.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{55D42513-0697-4697-AB9B-84C4E04DE322}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="2" t="s">
+<v>0</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/worksheets/sheet3.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac xr xr2 xr3" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac" xmlns:xr="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" xmlns:xr2="http://schemas.microsoft.com/office/spreadsheetml/2015/revision2" xmlns:xr3="http://schemas.microsoft.com/office/spreadsheetml/2016/revision3" xr:uid="{3CD6B3D9-7B9A-45F7-B23D-2F1D3AE5294E}">
+<dimension ref="A1"/>
+<sheetViews>
+<sheetView workbookViewId="0"/>
+</sheetViews>
+<sheetFormatPr defaultRowHeight="15" x14ac:dyDescent="0.25"/>
+<cols>
+<col min="1" max="1" width="80.7109375" customWidth="1"/>
+</cols>
+<sheetData>
+<row r="1" spans="1:1" ht="18.75" x14ac:dyDescent="0.3">
+<c r="A1" s="1" t="s">
+<v>1</v>
+</c>
+</row>
+</sheetData>
+<pageMargins left="0.511811024" right="0.511811024" top="0.78740157499999996" bottom="0.78740157499999996" header="0.31496062000000002" footer="0.31496062000000002"/>
+</worksheet>
+--- xl/sharedStrings.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="33" uniqueCount="29">
+<si>
+<t>שלום עולם, זה טקסט בעברית.</t>
+</si>
+<si>
+<t>مرحبا بالعالم، هذا نص عربي.</t>
+</si>
+<si>
+<t>The word שלום עולם is Hebrew.</t>
+</si>
+<si>
+<t>זה English phrase בתוך משפט.</t>
+</si>
+<si>
+<t>Hello world.</t>
+</si>
+<si>
+<t>המחיר 1,234.56 היום</t>
+</si>
+<si>
+<t>המחיר 12/05/2026 היום</t>
+</si>
+<si>
+<t>המחיר 5% היום</t>
+</si>
+<si>
+<t>המחיר +972-3-555-1234 היום</t>
+</si>
+<si>
+<t>המחיר -5 היום</t>
+</si>
+<si>
+<t>السعر 1,234.56 اليوم</t>
+</si>
+<si>
+<t>السعر ١٬٢٣٤٫٥٦ ريال</t>
+</si>
+<si>
+<t>قیمت ۱,۲۳۴.۵۶ ریال</t>
+</si>
+<si>
+<t>שלום (abc) עולם</t>
+</si>
+<si>
+<t>x [א(ב]ג) y</t>
+</si>
+<si>
+<t>שלום (abc עולם</t>
+</si>
+<si>
+<t>שלום «abc» עולם ‹x› סוף</t>
+</si>
+<si>
+<t>x (א) ב y</t>
+</si>
+<si>
+<t>א (b) c ד</t>
+</si>
+<si>
+<t>המחיר הוא 1,234.56 ש"ח (abc) English 5% סוף.</t>
+</si>
+<si>
+<t>א (b) 12 ד</t>
+</si>
+<si>
+<t>שלום ‪abc, def‬ עולם</t>
+</si>
+<si>
+<t>abc ‮xyz 123‬ def</t>
+</si>
+<si>
+<t>שלום abc!‎ עולם</t>
+</si>
+<si>
+<t>שלום ⁦abc, def⁩ עולם</t>
+</si>
+<si>
+<t>abc ⁨שלום abc⁩ def</t>
+</si>
+<si>
+<t>שלום	abc	123</t>
+</si>
+<si>
+<t>זהו משפט ארוך מאוד בעברית שכולל מילים באנגלית like this example ומספרים כמו 1,234.56 ו 10:30 כדי לבדוק את שבירת השורות. המשפט ממשיך עם עוד מילים (and some English in brackets) ועוד טקסט בעברית עד שהפסקה מתפרשת על כמה שורות בדף. עוד משפט אחד קצר בסוף, with a final English clause that wraps.</t>
+</si>
+<si>
+<t>שלום (abc)ּ עולם</t>
+</si>
+</sst>
+--- docProps/app.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
+<Application>Microsoft Excel</Application>
+<DocSecurity>0</DocSecurity>
+<ScaleCrop>false</ScaleCrop>
+<HeadingPairs>
+<vt:vector size="2" baseType="variant">
+<vt:variant>
+<vt:lpstr>Planilhas</vt:lpstr>
+</vt:variant>
+<vt:variant>
+<vt:i4>33</vt:i4>
+</vt:variant>
+</vt:vector>
+</HeadingPairs>
+<TitlesOfParts>
+<vt:vector size="33" baseType="lpstr">
+<vt:lpstr>c1</vt:lpstr>
+<vt:lpstr>c2</vt:lpstr>
+<vt:lpstr>c3</vt:lpstr>
+<vt:lpstr>c4</vt:lpstr>
+<vt:lpstr>c5</vt:lpstr>
+<vt:lpstr>c6</vt:lpstr>
+<vt:lpstr>c7</vt:lpstr>
+<vt:lpstr>c8</vt:lpstr>
+<vt:lpstr>c9</vt:lpstr>
+<vt:lpstr>c10</vt:lpstr>
+<vt:lpstr>c11</vt:lpstr>
+<vt:lpstr>c12</vt:lpstr>
+<vt:lpstr>c13</vt:lpstr>
+<vt:lpstr>c14</vt:lpstr>
+<vt:lpstr>c15</vt:lpstr>
+<vt:lpstr>c16</vt:lpstr>
+<vt:lpstr>c17</vt:lpstr>
+<vt:lpstr>c18</vt:lpstr>
+<vt:lpstr>c19</vt:lpstr>
+<vt:lpstr>c20</vt:lpstr>
+<vt:lpstr>c21</vt:lpstr>
+<vt:lpstr>c22</vt:lpstr>
+<vt:lpstr>c23</vt:lpstr>
+<vt:lpstr>c24</vt:lpstr>
+<vt:lpstr>c25</vt:lpstr>
+<vt:lpstr>c26</vt:lpstr>
+<vt:lpstr>c27</vt:lpstr>
+<vt:lpstr>c28</vt:lpstr>
+<vt:lpstr>c29</vt:lpstr>
+<vt:lpstr>c30</vt:lpstr>
+<vt:lpstr>c31</vt:lpstr>
+<vt:lpstr>c32</vt:lpstr>
+<vt:lpstr>c33</vt:lpstr>
+</vt:vector>
+</TitlesOfParts>
+<Company>
+</Company>
+<LinksUpToDate>false</LinksUpToDate>
+<SharedDoc>false</SharedDoc>
+<HyperlinksChanged>false</HyperlinksChanged>
+<AppVersion>16.0300</AppVersion>
+</Properties>
+--- docProps/core.xml < @core.xml-1
+@@ 3 2
+@@ 7 3
+<dcterms:created xsi:type="dcterms:W3CDTF">2026-12-11T23:22:26Z</dcterms:created>
+<dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-11T23:22:29Z</dcterms:modified>
+--- !order
+1!A1	R25..0
+2!A1	R25..0
+3!A1	R26..0
+4!A1	L0..8 R17..9 L18..28
+5!A1	L0..8 R17..9 L18..28
+6!A1	R27..17 L3..16 R2..0
+7!A1	R27..17 L3..16 R2..0
+8!A1	R11 L0..10
+9!A1	L0..11
+10!A1	R18..14 L6..13 R5..0
+11!A1	R20..16 L6..15 R5..0
+12!A1	R12..8 L6..7 R5..0
+13!A1	R25..21 L7..20 R6..0
+14!A1	R12..8 L7 R6..0
+15!A1	R19..14 L6..13 R5..0
+16!A1	R18..14 L6..13 R5..0
+17!A1	R17..13 L5..12 R4..0
+18!A1	R14..9 L6..8 R5..0	m:9,5
+19!A1	L10 R9..1 L0	m:8,6,4,2
+20!A1	R13..9 L6..8 R5..0	m:5
+21!A1	R22..18 L17 R16..9 L6..8 R5..0	m:18,16,9,5
+22!A1	L0..1 R6..2 L7..8	m:4,2
+23!A1	R8..7 L2..6 R1..0	p:2,4
+24!A1	R43..39 L23..38 R22..18 L10..17 R9..0	p:23,27
+25!A1	R9..8 L2..7 R1..0	p:2,4
+26!A1	R19..15 L6..13 R4..0
+27!A1	L0..3 R11..5 L13..16
+28!A1	R14..10 L5..8 R4..0
+29!A1	R19..15 L6..13 R4..0
+30!A1	L0..3 R8..5 L9..12 L14..17
+31!A1	L9..11 L5..7 R8 R4..0
+32!A1	R55 L46..54 R45..0
+32!A1	@56 R111..92 L87..91 R86..84 L76..83 R75..63 L56..62
+32!A1	@112 R165 L146..164 R145..112	m:145
+32!A1	@166 R222..174 L166..173	m:174
+32!A1	@223 R283 L251..282 R250..223
+32!A1	@284 R289 L284..288
+33!A1	R15..9 L6..8 R5..0	m:9,5
+
+=== fallback-fonts
+--- !faces
+Calibri	sans	Segoe UI Historic	ܣܘܪܝܐ
+Calibri	sans	MV Boli	ދިވެހ
+Calibri	sans	Nirmala UI	हिन्दीবাংলਪੰਜਾਬੀગુજરાતીଓଡ଼ିଆதமிழ்తెలుగಕನ್ಡമലയാളംසිංහල
+Calibri	sans	Tahoma	ภาษไทย
+Calibri	sans	Leelawadee UI	ພາສລວភាសខ្មែរ
+Calibri	sans	Microsoft Himalaya	བོད་ཡིག
+Calibri	sans	Myanmar Text	မြန်ာ
+Calibri	sans	Ebrima	አማርኛ
+Calibri	sans	Gadugi	ᏣᎳᎩᐃᓄᒃᑎᑐᑦ
+Calibri	sans	Mongolian Baiti	ᠮᠣᠩᠭᠯ
+Calibri	sans	Microsoft Yi Baiti	ꆈꌠꉙ
+Calibri	sans	MS Gothic	漢字中文ひらがなカタナ，。「」ＡＢＣ
+Calibri	sans	Malgun Gothic	한국어
+Calibri	sans	Microsoft JhengHei	ㄅㄆㄇ
+Calibri	sans	Segoe UI Emoji	😀🎉
+Calibri	sans	Segoe UI Symbol	★☎✓♠
+Calibri	sans	Cambria Math	⇒𝐀𝑥𝔸
+Times New Roman	serif	Segoe UI Historic	ܣܘܪܝܐ
+Times New Roman	serif	MV Boli	ދިވެހ
+Times New Roman	serif	Nirmala UI	हिन्दीবাংলਪੰਜਾਬੀગુજરાતીଓଡ଼ିଆதமிழ்తెలుగಕನ್ಡമലയാളംසිංහල
+Times New Roman	serif	Tahoma	ภาษไทย
+Times New Roman	serif	Leelawadee UI	ພາສລວភាសខ្មែរ
+Times New Roman	serif	Microsoft Himalaya	བོད་ཡིག
+Times New Roman	serif	Myanmar Text	မြန်ာ
+Times New Roman	serif	Sylfaen	ქართული
+Times New Roman	serif	Ebrima	አማርኛ
+Times New Roman	serif	Gadugi	ᏣᎳᎩᐃᓄᒃᑎᑐᑦ
+Times New Roman	serif	Mongolian Baiti	ᠮᠣᠩᠭᠯ
+Times New Roman	serif	Microsoft Yi Baiti	ꆈꌠꉙ
+Times New Roman	serif	Yu Gothic	漢字中文ひらがなカタナ，。「」ＡＢＣ
+Times New Roman	serif	Malgun Gothic	한국어
+Times New Roman	serif	SimSun	ㄅㄆㄇ
+Times New Roman	serif	Segoe UI Emoji	😀🎉
+Times New Roman	serif	Segoe UI Symbol	★☎✓
+Times New Roman	serif	Cambria Math	⇒𝐀𝑥𝔸
+Arial	sans	Segoe UI Historic	ܣܘܪܝܐ
+Arial	sans	MV Boli	ދިވެހ
+Arial	sans	Nirmala UI	हिन्दीবাংলਪੰਜਾਬੀગુજરાતીଓଡ଼ିଆதமிழ்తెలుగಕನ್ಡമലയാളംසිංහල
+Arial	sans	Tahoma	ภาษไทย
+Arial	sans	Leelawadee UI	ພາສລວភាសខ្មែរ
+Arial	sans	Microsoft Himalaya	བོད་ཡིག
+Arial	sans	Myanmar Text	မြန်ာ
+Arial	sans	Sylfaen	ქართული
+Arial	sans	Ebrima	አማርኛ
+Arial	sans	Gadugi	ᏣᎳᎩᐃᓄᒃᑎᑐᑦ
+Arial	sans	Mongolian Baiti	ᠮᠣᠩᠭᠯ
+Arial	sans	Microsoft Yi Baiti	ꆈꌠꉙ
+Arial	sans	MS Gothic	漢字中文ひらがなカタナ，。「」ＡＢＣ
+Arial	sans	Malgun Gothic	한국어
+Arial	sans	Microsoft JhengHei	ㄅㄆㄇ
+Arial	sans	Segoe UI Emoji	😀🎉
+Arial	sans	Segoe UI Symbol	★☎✓
+Arial	sans	Cambria Math	⇒𝐀𝑥𝔸
+Aptos	sans	Arial	عربيעברית
+Aptos	sans	Segoe UI Historic	ܣܘܪܝܐ
+Aptos	sans	MV Boli	ދިވެހ
+Aptos	sans	Nirmala UI	हिन्दीবাংলਪੰਜਾਬੀગુજરાતીଓଡ଼ିଆதமிழ்తెలుగಕನ್ಡമലയാളംසිංහල
+Aptos	sans	Tahoma	ภาษไทย
+Aptos	sans	Leelawadee UI	ພາສລວភាសខ្មែរ
+Aptos	sans	Microsoft Himalaya	བོད་ཡིག
+Aptos	sans	Myanmar Text	မြန်ာ
+Aptos	sans	Sylfaen	ქართულიՀայերն
+Aptos	sans	Ebrima	አማርኛ
+Aptos	sans	Gadugi	ᏣᎳᎩᐃᓄᒃᑎᑐᑦ
+Aptos	sans	Mongolian Baiti	ᠮᠣᠩᠭᠯ
+Aptos	sans	Microsoft Yi Baiti	ꆈꌠꉙ
+Aptos	sans	MS Gothic	漢字中文ひらがなカタナ，。「」ＡＢＣ
+Aptos	sans	Malgun Gothic	한국어
+Aptos	sans	Microsoft JhengHei	ㄅㄆㄇ
+Aptos	sans	Segoe UI Emoji	😀🎉
+Aptos	sans	Segoe UI Symbol	★☎♠
+Aptos	sans	Cambria Math	⇒𝐀𝑥𝔸
+Cambria	serif	Times New Roman	عربيעברית
+Cambria	serif	Segoe UI Historic	ܣܘܪܝܐ
+Cambria	serif	MV Boli	ދިވެހ
+Cambria	serif	Nirmala UI	हिन्दीবাংলਪੰਜਾਬੀગુજરાતીଓଡ଼ିଆதமிழ்తెలుగಕನ್ಡമലയാളംසිංහල
+Cambria	serif	Tahoma	ภาษไทย
+Cambria	serif	Leelawadee UI	ພາສລວភាសខ្មែរ
+Cambria	serif	Microsoft Himalaya	བོད་ཡིག
+Cambria	serif	Myanmar Text	မြန်ာ
+Cambria	serif	Sylfaen	ქართული
+Cambria	serif	Ebrima	አማርኛ
+Cambria	serif	Gadugi	ᏣᎳᎩᐃᓄᒃᑎᑐᑦ
+Cambria	serif	Mongolian Baiti	ᠮᠣᠩᠭᠯ
+Cambria	serif	Microsoft Yi Baiti	ꆈꌠꉙ
+Cambria	serif	Yu Gothic	漢字中文ひらがなカタナ，。「」ＡＢＣ
+Cambria	serif	Malgun Gothic	한국어
+Cambria	serif	SimSun	ㄅㄆㄇ
+Cambria	serif	Segoe UI Emoji	😀🎉
+Cambria	serif	Segoe UI Symbol	★☎✓
+Georgia	serif	Times New Roman	عربيעברית←→
+Georgia	serif	Segoe UI Historic	ܣܘܪܝܐ
+Georgia	serif	MV Boli	ދިވެހ
+Georgia	serif	Nirmala UI	हिन्दीবাংলਪੰਜਾਬੀગુજરાતીଓଡ଼ିଆதமிழ்తెలుగಕನ್ಡമലയാളംසිංහල
+Georgia	serif	Tahoma	ภาษไทย
+Georgia	serif	Leelawadee UI	ພາສລວភាសខ្មែរ
+Georgia	serif	Microsoft Himalaya	བོད་ཡིག
+Georgia	serif	Myanmar Text	မြန်ာ
+Georgia	serif	Sylfaen	ქართულიՀայերն
+Georgia	serif	Ebrima	አማርኛ
+Georgia	serif	Gadugi	ᏣᎳᎩᐃᓄᒃᑎᑐᑦ
+Georgia	serif	Mongolian Baiti	ᠮᠣᠩᠭᠯ
+Georgia	serif	Microsoft Yi Baiti	ꆈꌠꉙ
+Georgia	serif	Yu Gothic	漢字中文ひらがなカタナ，。「」ＡＢＣ
+Georgia	serif	Malgun Gothic	한국어
+Georgia	serif	SimSun	ㄅㄆㄇ
+Georgia	serif	Segoe UI Emoji	😀🎉
+Georgia	serif	Segoe UI Symbol	★☎✓♠
+Georgia	serif	Cambria Math	⇒𝐀𝑥𝔸

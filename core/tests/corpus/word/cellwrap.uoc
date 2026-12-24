@@ -1,0 +1,699 @@
+uo-corpus 1
+
+=== cw-auto-fit-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 383
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 396 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="900"/>
+<w:gridCol w:w="7000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="900" w:type="dxa"/>
+</w:tcPr>
+@@ 397 5
+@@ 403 7
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251660000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="rightMargin">
+<wp:align>right</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="444500" cy="444500"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="7" name="caixa"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="444500" cy="444500"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Selo de classificacao inventado</w:t>
+@@ 424 12
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="none" lIns="0" tIns="0" rIns="63500" bIns="0" anchor="t" anchorCtr="0">
+<a:spAutoFit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 437 7
+@@ 445 5
+<w:t xml:space="preserve">Codigo</w:t>
+@@ 452 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="7000" w:type="dxa"/>
+</w:tcPr>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Outra coluna Hxg</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 = 215.75 = CodigoOutracolunaHxg
+l 107.54 = 141.25 = DepoisHxg
+l 94.34 -33.36 119.83 = Selodeclassificacaoinventado
+o path 79.46 83.54 79.94 84.02
+o path = = = =
+o path 79.94 = 125.18 =
+o path 125.18 = 125.66 =
+o path 125.66 = 475.29 =
+o path 475.3 = 475.78 =
+o path = = = =
+o path 79.46 84.02 79.94 96.74
+o path = 96.74 = 97.22
+@+ 8 2
+o path 125.18 84.02 125.66 96.74
+o path = 96.74 = 97.22
+o path 125.66 = 475.29 =
+o path 475.3 84.02 475.78 96.74
+@+ 15 2
+
+=== cw-auto-fit-none-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-auto-fit-none-c14
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 90.74 221.39 = CodigoOutracolunaHxg
+l 107.54 85.1 141.25 = DepoisHxg
+l 94.34 -27.72 125.47 = Selodeclassificacaoinventado
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 130.82 =
+o path 130.82 = 131.3 =
+o path 131.3 = 480.93 =
+o path 480.94 = 481.42 =
+o path = = = =
+o path 85.1 84.02 85.58 96.74
+o path = 96.74 = 97.22
+@+ 8 2
+o path 130.82 84.02 131.3 96.74
+o path = 96.74 = 97.22
+o path 131.3 = 480.93 =
+o path 480.94 84.02 481.42 96.74
+@+ 15 2
+
+=== cw-auto-fit-square-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-auto-fit-none-c14
+@@ 43 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 106.94 = 119.53 = Codigo
+l 94.34 254.45 339.38 = OutracolunaHxg
+l 120.14 85.1 141.25 = DepoisHxg
+l 94.34 90.26 243.46 = Selodeclassificacaoinventado
+o path 79.46 83.54 79.94 84.02
+o path = = = =
+o path 79.94 = 248.8 =
+o path 248.81 = 249.29 =
+o path 249.29 = 515.5 =
+o path 515.5 = 515.98 =
+o path = = = =
+o path 79.46 84.02 79.94 109.34
+o path = 109.34 = 109.82
+@+ 9 2
+o path 248.81 84.02 249.29 109.34
+o path = 109.34 = 109.82
+o path 249.29 = 515.5 =
+o path 515.5 84.02 515.98 109.34
+@+ 16 2
+
+=== cw-auto-fit-square-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-auto-fit-square-c14
+--- !office < cw-auto-fit-square-c14
+@@ 4 2
+l 106.94 90.74 125.17 = Codigo
+l 94.34 260.09 345.02 = OutracolunaHxg
+@@ 7 2
+l 94.34 95.9 249.1 = Selodeclassificacaoinventado
+o path 85.1 83.54 85.58 84.02
+@@ 10 4
+o path 85.58 = 254.44 =
+o path 254.45 = 254.93 =
+o path 254.93 = 509.86 =
+o path 509.86 = 510.34 =
+@@ 15 1
+o path 85.1 84.02 85.58 109.34
+@@ 18 2
+o path 85.58 = 254.44 =
+o path 254.45 84.02 254.93 109.34
+@@ 21 2
+o path 254.93 = 509.86 =
+o path 509.86 84.02 510.34 109.34
+
+=== cw-auto-wide-square-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-auto-fit-square-c14
+@@ 35 1
+<wp:positionH relativeFrom="column">
+@@ 41 1
+<wp:extent cx="1905000" cy="254000"/>
+@@ 52 1
+<a:ext cx="1905000" cy="254000"/>
+@@ 66 1
+<w:t xml:space="preserve">Caixa Hxg</w:t>
+@@ 71 2
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 114.38 = 119.53 = Codigo
+l 94.34 245.93 330.86 = OutracolunaHxg
+l 127.46 85.1 141.25 = DepoisHxg
+l 94.34 = 135.16 = CaixaHxg
+o path 79.46 83.54 79.94 84.02
+o path = = = =
+o path 79.94 = 240.28 =
+o path 240.29 = 240.77 =
+o path 240.77 = 515.5 =
+o path 515.5 = 515.98 =
+o path = = = =
+o path 79.46 84.02 79.94 116.66
+o path = 116.66 = 117.14
+@+ 9 2
+o path 240.29 84.02 240.77 116.66
+o path = 116.66 = 117.14
+o path 240.77 = 515.5 =
+o path 515.5 84.02 515.98 116.66
+@+ 16 2
+
+=== cw-auto-wide-square-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-auto-wide-square-c14
+--- !office < cw-auto-wide-square-c14
+@@ 4 2
+l 114.38 90.74 125.17 = Codigo
+l 94.34 251.57 336.5 = OutracolunaHxg
+@@ 7 2
+l 94.46 90.74 140.8 = CaixaHxg
+o path 85.1 83.54 85.58 84.02
+@@ 10 4
+o path 85.58 = 245.92 =
+o path 245.93 = 246.41 =
+o path 246.41 = 509.86 =
+o path 509.86 = 510.34 =
+@@ 15 1
+o path 85.1 84.02 85.58 116.66
+@@ 18 2
+o path 85.58 = 245.92 =
+o path 245.93 84.02 246.41 116.66
+@@ 21 2
+o path 246.41 = 509.86 =
+o path 509.86 84.02 510.34 116.66
+
+=== cw-grow-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-auto-wide-square-c14
+@@ 11 1
+<w:tblW w:w="8000" w:type="dxa"/>
+@@ 20 0
+<w:tblLayout w:type="fixed"/>
+@@ 22 2
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="4000"/>
+@@ 28 1
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 41 1
+<wp:extent cx="762000" cy="508000"/>
+@@ 43 1
+<wp:wrapNone/>
+@@ 52 1
+<a:ext cx="762000" cy="508000"/>
+@@ 81 1
+<w:t xml:space="preserve">Curta Hxg</w:t>
+@@ 87 1
+<w:tcW w:w="4000" w:type="dxa"/>
+--- !office < cw-auto-fit-none-c14
+@@ 4 1
+l 94.34 = 369.98 = CurtaHxgOutracolunaHxg
+@@ 6 1
+l 94.34 214.25 264.31 = CaixaHxg
+@@ 9 4
+o path 79.94 = 279.52 =
+o path 279.53 = 280.01 =
+o path 280.01 = 479.5 =
+o path 479.5 = 479.98 =
+@@ 17 2
+o path 79.94 = 279.52 =
+o path 279.53 84.02 280.01 96.74
+@@ 20 2
+o path 280.01 = 479.5 =
+o path 479.5 84.02 479.98 96.74
+
+=== cw-grow-none-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-grow-none-c14
+--- !office < cw-auto-fit-none-c15
+@@ 4 1
+l 94.34 90.74 375.62 = CurtaHxgOutracolunaHxg
+@@ 6 1
+l 94.34 219.89 269.95 = CaixaHxg
+@@ 9 4
+o path 85.58 = 285.16 =
+o path 285.17 = 285.65 =
+o path 285.65 = 485.14 =
+o path 485.14 = 485.62 =
+@@ 17 2
+o path 85.58 = 285.16 =
+o path 285.17 84.02 285.65 96.74
+@@ 20 2
+o path 285.65 = 485.14 =
+o path 485.14 84.02 485.62 96.74
+
+=== cw-grow-square-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-grow-none-c14
+@@ 44 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office < cw-grow-none-c14
+@@ 5 1
+l 134.78 = 141.25 = DepoisHxg
+@@ 14 2
+o path 79.46 84.02 79.94 123.98
+o path = 123.98 = 124.46
+@@ 18 2
+o path 279.53 84.02 280.01 123.98
+o path = 123.98 = 124.46
+@@ 21 2
+o path 479.5 84.02 479.98 123.98
+o path = 123.98 = 124.46
+
+=== cw-grow-square-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-grow-square-c14
+--- !office < cw-grow-none-c15
+@@ 5 1
+l 134.78 85.1 141.25 = DepoisHxg
+@@ 14 2
+o path 85.1 84.02 85.58 123.98
+o path = 123.98 = 124.46
+@@ 18 2
+o path 285.17 84.02 285.65 123.98
+o path = 123.98 = 124.46
+@@ 21 2
+o path 485.14 84.02 485.62 123.98
+o path = 123.98 = 124.46
+
+=== cw-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-grow-none-c14
+@@ 42 1
+<wp:extent cx="1016000" cy="381000"/>
+@@ 53 1
+<a:ext cx="1016000" cy="381000"/>
+@@ 82 1
+<w:t xml:space="preserve">Texto inventado da celula que quebra em varias linhas ao lado da caixa ancorada nela mesma</w:t>
+--- !office < cw-grow-square-c14
+@@ 4 3
+l 94.34 = 268.84 = Textoinventadodacelulaquequebra
+l 106.94 = 247.35 = emvariaslinhasaoladodacaixa
+l 119.66 = 193.59 = ancoradanelamesma
+l 94.34 285.05 369.98 = OutracolunaHxg
+l 132.74 85.1 141.25 = DepoisHxg
+l 94.46 194.33 244.39 = CaixaHxg
+@@ 14 2
+o path 79.46 84.02 79.94 121.94
+o path = 121.94 = 122.42
+@@ 18 2
+o path 279.53 84.02 280.01 121.94
+o path = 121.94 = 122.42
+@@ 21 2
+o path 479.5 84.02 479.98 121.94
+o path = 121.94 = 122.42
+
+=== cw-none-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-none-c14
+--- !office < cw-grow-square-c15
+@@ 4 3
+l 94.34 90.74 274.48 = Textoinventadodacelulaquequebra
+l 106.94 = 252.99 = emvariaslinhasaoladodacaixa
+l 119.66 = 199.23 = ancoradanelamesma
+l 94.34 290.69 375.62 = OutracolunaHxg
+l 132.74 85.1 141.25 = DepoisHxg
+l 94.34 199.97 250.03 = CaixaHxg
+@@ 14 2
+o path 85.1 84.02 85.58 121.94
+o path = 121.94 = 122.42
+@@ 18 2
+o path 285.17 84.02 285.65 121.94
+o path = 121.94 = 122.42
+@@ 21 2
+o path 485.14 84.02 485.62 121.94
+o path = 121.94 = 122.42
+
+=== cw-pct-fit-square-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-auto-fit-square-c14
+@@ 11 1
+<w:tblW w:w="5000" w:type="pct"/>
+--- !office = cw-auto-fit-square-c14
+
+=== cw-pct-fit-square-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-pct-fit-square-c14
+--- !office = cw-auto-fit-square-c15
+
+=== cw-square-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-none-c14
+@@ 44 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office < cw-none-c14
+@@ 4 3
+l 94.34 = 178.36 = Textoinventadoda
+l 106.94 = 190.32 = celulaquequebraem
+l 119.66 = 185.02 = variaslinhasaolado
+l 132.26 = 237.61 = dacaixaancoradanelamesma
+@@ 8 1
+l 145.46 85.1 141.25 = DepoisHxg
+@@ 17 2
+o path 79.46 84.02 79.94 134.66
+o path = 134.66 = 135.14
+@@ 21 2
+o path 279.53 84.02 280.01 134.66
+o path = 134.66 = 135.14
+@@ 24 2
+o path 479.5 84.02 479.98 134.66
+o path = 134.66 = 135.14
+
+=== cw-square-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-square-c14
+--- !office < cw-none-c15
+@@ 4 3
+l 94.34 90.74 184 = Textoinventadoda
+l 106.94 = 195.96 = celulaquequebraem
+l 119.66 = 190.66 = variaslinhasaolado
+l 132.26 = 243.25 = dacaixaancoradanelamesma
+@@ 8 1
+l 145.46 85.1 141.25 = DepoisHxg
+@@ 17 2
+o path 85.1 84.02 85.58 134.66
+o path = 134.66 = 135.14
+@@ 21 2
+o path 285.17 84.02 285.65 134.66
+o path = 134.66 = 135.14
+@@ 24 2
+o path 485.14 84.02 485.62 134.66
+o path = 134.66 = 135.14
+
+=== cw-square-rmargin-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-square-c14
+@@ 36 1
+<wp:positionH relativeFrom="rightMargin">
+--- !office < cw-square-c14
+@@ 10 1
+l 94.46 199.49 249.55 = CaixaHxg
+
+=== cw-square-rmargin-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-square-rmargin-c14
+--- !office < cw-square-c15
+@@ 10 1
+l 94.34 205.13 255.19 = CaixaHxg
+
+=== cw-tb-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-square-c14
+@@ 44 1
+<wp:wrapTopAndBottom/>
+--- !office < cw-square-c14
+@@ 4 4
+l 124.34 = 268.84 = Textoinventadodacelulaquequebra
+l 136.94 = 247.35 = emvariaslinhasaoladodacaixa
+l 149.66 = 193.59 = ancoradanelamesma
+@@ 9 1
+l 162.74 85.1 141.25 = DepoisHxg
+@@ 18 2
+o path 79.46 84.02 79.94 151.94
+o path = 151.94 = 152.42
+@@ 22 2
+o path 279.53 84.02 280.01 151.94
+o path = 151.94 = 152.42
+@@ 25 2
+o path 479.5 84.02 479.98 151.94
+o path = 151.94 = 152.42
+
+=== cw-tb-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-tb-c14
+--- !office < cw-square-c15
+@@ 4 4
+l 124.34 90.74 274.48 = Textoinventadodacelulaquequebra
+l 136.94 = 252.99 = emvariaslinhasaoladodacaixa
+l 149.66 = 199.23 = ancoradanelamesma
+@@ 9 1
+l 162.74 85.1 141.25 = DepoisHxg
+@@ 18 2
+o path 85.1 84.02 85.58 151.94
+o path = 151.94 = 152.42
+@@ 22 2
+o path 285.17 84.02 285.65 151.94
+o path = 151.94 = 152.42
+@@ 25 2
+o path 485.14 84.02 485.62 151.94
+o path = 151.94 = 152.42
+
+=== cw-vb-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-grow-none-c14
+@@ 27 0
+<w:trPr>
+<w:trHeight w:val="1200"/>
+</w:trPr>
+@@ 30 0
+<w:vAlign w:val="bottom"/>
+@@ 82 1
+<w:t xml:space="preserve">Base Hxg</w:t>
+--- !office < cw-tb-c14
+@@ 4 3
+l 114.38 = 132.13 = BaseHxg
+@@ 8 2
+l 154.82 85.1 141.25 = DepoisHxg
+l 114.38 214.25 264.31 = CaixaHxg
+@@ 17 2
+o path 79.46 84.02 79.94 144.02
+o path = 144.02 = 144.5
+@@ 21 2
+o path 279.53 84.02 280.01 144.02
+o path = 144.02 = 144.5
+@@ 24 2
+o path 479.5 84.02 479.98 144.02
+o path = 144.02 = 144.5
+
+=== cw-vb-none-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-vb-none-c14
+--- !office < cw-tb-c15
+@@ 4 3
+l 114.38 90.74 137.77 = BaseHxg
+@@ 8 2
+l 154.82 85.1 141.25 = DepoisHxg
+l 114.38 219.89 269.95 = CaixaHxg
+@@ 17 2
+o path 85.1 84.02 85.58 144.02
+o path = 144.02 = 144.5
+@@ 21 2
+o path 285.17 84.02 285.65 144.02
+o path = 144.02 = 144.5
+@@ 24 2
+o path 485.14 84.02 485.62 144.02
+o path = 144.02 = 144.5
+
+=== cw-vc-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-vb-none-c14
+@@ 33 1
+<w:vAlign w:val="center"/>
+@@ 86 1
+<w:t xml:space="preserve">Meio Hxg</w:t>
+--- !office < cw-vb-none-c14
+@@ 4 1
+l 104.3 = 130.95 = MeioHxg
+@@ 7 1
+l 104.3 214.25 264.31 = CaixaHxg
+
+=== cw-vc-none-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-vc-none-c14
+--- !office < cw-vb-none-c15
+@@ 4 1
+l 104.3 90.74 136.59 = MeioHxg
+@@ 7 1
+l 104.3 219.89 269.95 = CaixaHxg
+
+=== cw-vc-square-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < cw-vc-none-c14
+@@ 48 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office = cw-vc-none-c14
+
+=== cw-vc-square-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cw-vc-square-c14
+--- !office = cw-vc-none-c15

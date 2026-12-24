@@ -1,0 +1,120 @@
+uo-corpus 1
+
+=== frs-direct-sup
+--- word/footnotes.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:footnote w:type="separator" w:id="-1">
+<w:p>
+<w:pPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:separator/>
+</w:r>
+</w:p>
+</w:footnote>
+<w:footnote w:type="continuationSeparator" w:id="0">
+@+ 4 5
+<w:continuationSeparator/>
+@+ 10 3
+<w:footnote w:id="1">
+<w:p>
+<w:pPr>
+<w:pStyle w:val="FootnoteText"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+<w:footnoteRef/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Nota.</w:t>
+@+ 20 3
+</w:footnotes>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="FootnoteText">
+<w:name w:val="footnote text"/>
+<w:basedOn w:val="Normal"/>
+@+ 47 3
+<w:rPr>
+@+ 7 2
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:styleId="FootnoteReference">
+<w:name w:val="footnote reference"/>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes</w:t>
+@@ 437 7
+@@ 446 2
+<w:vertAlign w:val="superscript"/>
+@@ 449 1
+<w:footnoteReference w:id="1"/>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 112.86 11.04 Antes
+l 77.16 113.18 115.78 6.96 1
+l 81.12 120.14 138.97 11.04 Hxg
+l 93.86 85.1 125.4 = FimHxg
+l 765.94 = 87.52 6.48 1
+l 768.94 91.46 114.36 9.96 Nota.
+o path 85.1 754.42 229.12 755.02
+
+=== frs-nostyle
+--- word/footnotes.xml < frs-direct-sup
+@@ 30 1
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = frs-direct-sup
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < frs-direct-sup
+@@ 10 1
+--- !office < frs-direct-sup
+@@ 3 6
+l 81.12 85.1 141.25 11.04 Antes1Hxg
+l 93.86 = 125.4 = FimHxg
+l 768.94 = 116.28 9.96 1Nota.
+
+=== frs-style-nosup
+--- word/footnotes.xml < frs-nostyle
+@@ 30 0
+<w:rStyle w:val="FootnoteReference"/>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = frs-direct-sup
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < frs-nostyle
+@@ 10 0
+<w:rStyle w:val="FootnoteReference"/>
+--- !office = frs-nostyle
+
+=== frs-style-sup
+--- word/footnotes.xml = frs-style-nosup
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = frs-style-nosup
+--- !office = frs-direct-sup

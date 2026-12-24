@@ -1,0 +1,5093 @@
+uo-corpus 1
+
+=== replace-part
+--- !steps
+> open
+> set	A1	abc
+A1	'abc
+> set	A2	aXc
+A2	'aXc
+> set	A3	ac
+A3	'ac
+> set	A4	abbc
+A4	'abbc
+> set	A5	a*c
+A5	'a*c
+> set	A6	a?c
+A6	'a?c
+> set	A7	a~c
+A7	'a~c
+> set	A8	a~*c
+A8	'a~*c
+> set	A9	x𐐀y
+A9	'x𐐀y
+> set	A10	xéy
+A10	'xéy
+> set	A11	XÉY
+A11	'XÉY
+> set	A12	a(b)c(d)e
+A12	'a(b)c(d)e
+> set	A13	banana
+A13	'banana
+> set	A14	abcabc
+A14	'abcabc
+> set	A15	~
+A15	'~
+> set	A16	a~
+A16	'a~
+> set	A17	*
+A17	'*
+> set	A18	?
+A18	'?
+> set	A19	a\\nb
+A19	'a\\nb
+> set	A20	İstanbul
+A20	'İstanbul
+> set	A21	ab
+A21	'ab
+> set	A22	aaa
+A22	'aaa
+> set	A23	x𐐀𐐀y
+A23	'x𐐀𐐀y
+> set	A24	é
+A24	'é
+> set	A25	~~
+A25	'~~
+> set	A26	a~b
+A26	'a~b
+> set	A27	AbC
+A27	'AbC
+> set	A28	x�y
+A28	'x�y
+> set	A29	a~?c
+A29	'a~?c
+> set	A30	b
+A30	'b
+> set	A31	aab
+A31	'aab
+> set	A32	abxbc
+A32	'abxbc
+> set	A33	abcabxd
+A33	'abcabxd
+> set	A34	a*b*c
+A34	'a*b*c
+> set	A35	xaaab
+A35	'xaaab
+> replace	part	a*c	{}
+A1	'{}
+A2	'{}
+A3	'{}
+A4	'{}
+A5	'{}
+A6	'{}
+A7	'{}
+A8	'{}
+A12	'{}(d)e
+A14	'{}{}
+A27	'{}
+A29	'{}
+A32	'{}
+A33	'{}abxd
+A34	'{}
+> replace	part	a?c	{}
+A1	'{}
+A2	'{}
+A5	'{}
+A6	'{}
+A7	'{}
+A14	'{}{}
+A27	'{}
+A33	'{}abxd
+> replace	part	a??c	{}
+A4	'{}
+A8	'{}
+A29	'{}
+> replace	part	*	{}
+@+ 73 8
+A9	'{}
+A10	'{}
+A11	'{}
+A12	'{}
+A13	'{}
+A14	'{}
+A15	'{}
+A16	'{}
+A17	'{}
+A18	'{}
+A19	'{}
+A20	'{}
+A21	'{}
+A22	'{}
+A23	'{}
+A24	'{}
+A25	'{}
+A26	'{}
+A27	'{}
+A28	'{}
+A29	'{}
+A30	'{}
+A31	'{}
+A32	'{}
+A33	'{}
+A34	'{}
+A35	'{}
+> replace	part	?	{}
+A1	'{}{}{}
+A2	'{}{}{}
+A3	'{}{}
+A4	'{}{}{}{}
+A5	'{}{}{}
+A6	'{}{}{}
+A7	'{}{}{}
+A8	'{}{}{}{}
+A9	'{}{}{}{}
+A10	'{}{}{}
+A11	'{}{}{}
+A12	'{}{}{}{}{}{}{}{}{}
+A13	'{}{}{}{}{}{}
+A14	'{}{}{}{}{}{}
+A15	'{}
+A16	'{}{}
+A17	'{}
+A18	'{}
+A19	'{}{}{}
+A20	'{}{}{}{}{}{}{}{}
+A21	'{}{}
+A22	'{}{}{}
+A23	'{}{}{}{}{}{}
+A24	'{}{}
+A25	'{}{}
+A26	'{}{}{}
+A27	'{}{}{}
+A28	'{}{}{}
+A29	'{}{}{}{}
+A30	'{}
+A31	'{}{}{}
+A32	'{}{}{}{}{}
+A33	'{}{}{}{}{}{}{}
+A34	'{}{}{}{}{}
+A35	'{}{}{}{}{}
+> replace	part	??	{}
+A1	'{}c
+A2	'{}c
+A3	'{}
+A4	'{}{}
+A5	'{}c
+A6	'{}c
+A7	'{}c
+A8	'{}{}
+A9	'{}{}
+A10	'{}y
+A11	'{}Y
+A12	'{}{}{}{}e
+A13	'{}{}{}
+A14	'{}{}{}
+A16	'{}
+A19	'{}b
+A20	'{}{}{}{}
+A21	'{}
+A22	'{}a
+A23	'{}{}{}
+A24	'{}
+A25	'{}
+A26	'{}b
+A27	'{}C
+A28	'{}y
+A29	'{}{}
+A31	'{}b
+A32	'{}{}c
+A33	'{}{}{}d
+A34	'{}{}c
+A35	'{}{}b
+> replace	part	a*	{}
+@+ 102 8
+A12	'{}
+A13	'b{}
+A14	'{}
+A16	'{}
+A19	'{}
+A20	'İst{}
+A21	'{}
+A22	'{}
+A26	'{}
+A27	'{}
+A29	'{}
+@+ 132 4
+A35	'x{}
+> replace	part	*c	{}
+@+ 73 15
+> replace	part	*b*	{}
+A1	'{}
+A4	'{}
+@+ 113 3
+@+ 120 3
+A26	'{}
+A27	'{}
+@+ 131 6
+> replace	part	~*	{}
+A5	'a{}c
+A8	'a~{}c
+A17	'{}
+A34	'a{}b{}c
+> replace	part	~?	{}
+A6	'a{}c
+A18	'{}
+A29	'a~{}c
+> replace	part	~~	{}
+A7	'a{}c
+A8	'a{}*c
+A15	'{}
+A16	'a{}
+A25	'{}{}
+A26	'a{}b
+A29	'a{}?c
+> replace	part	~	{}
+> replace	part	a~	{}
+A1	'{}bc
+A2	'{}Xc
+A3	'{}c
+A4	'{}bbc
+A5	'{}*c
+A6	'{}?c
+A7	'{}~c
+A8	'{}~*c
+A12	'{}(b)c(d)e
+A13	'b{}n{}n{}
+A14	'{}bc{}bc
+A16	'{}~
+A19	'{}\\nb
+A20	'İst{}nbul
+A21	'{}b
+A22	'{}{}{}
+A26	'{}~b
+A27	'{}bC
+A29	'{}~?c
+A31	'{}{}b
+A32	'{}bxbc
+A33	'{}bc{}bxd
+A34	'{}*b*c
+A35	'x{}{}{}b
+> replace	part	a~c	{}
+A3	'{}
+> replace	part	a~~c	{}
+A7	'{}
+> replace	part	a~*c	{}
+A5	'{}
+> replace	part	~a	{}
+@+ 282 24
+> replace	part	a~b	{}
+A1	'{}c
+A4	'{}bc
+A14	'{}c{}c
+A21	'{}
+A27	'{}C
+A31	'a{}
+A32	'{}xbc
+A33	'{}c{}xd
+A35	'xaa{}
+> replace	part	x?y	{}
+A10	'{}
+A11	'{}
+A28	'{}
+> replace	part	x??y	{}
+A9	'{}
+> replace	part	x*y	{}
+@+ 110 3
+A23	'{}
+A28	'{}
+> replace	part	(*)	{}
+A12	'a{}c{}e
+> replace	part	b*c	{}
+A1	'a{}
+A4	'a{}
+A12	'a({}(d)e
+A14	'a{}a{}
+A27	'A{}
+A32	'a{}
+A33	'a{}abxd
+A34	'a*{}
+> replace	part	an*a	{}
+A13	'b{}na
+> replace	part	a*a	{}
+A13	'b{}na
+A14	'{}bc
+A22	'{}a
+A31	'{}b
+A33	'{}bxd
+A35	'x{}ab
+> replace	part	?a	{}
+A13	'{}{}{}
+A14	'ab{}bc
+A20	'İs{}nbul
+A22	'{}a
+A31	'{}b
+A33	'ab{}bxd
+A35	'{}{}b
+> replace	part	a?	{}
+@+ 174 3
+A4	'{}bc
+@+ 178 3
+A8	'{}*c
+A12	'{}b)c(d)e
+A13	'b{}{}a
+A14	'{}c{}c
+A16	'{}
+A19	'{}b
+A20	'İst{}bul
+A21	'{}
+A22	'{}a
+A26	'{}b
+A27	'{}C
+A29	'{}?c
+A31	'{}b
+@+ 344 2
+A34	'{}b*c
+A35	'x{}{}
+> replace	part	*a	{}
+@+ 313 9
+A13	'{}{}{}
+A14	'{}{}bc
+A16	'{}~
+A19	'{}\\nb
+A20	'{}nbul
+@+ 327 7
+A33	'{}{}bxd
+A34	'{}*b*c
+A35	'{}{}{}b
+> replace	part	a**c	{}
+@+ 231 15
+> replace	part	*?	{}
+@+ 138 35
+> replace	part	?*	{}
+@+ 102 35
+> replace	part	ABC	{}
+A1	'{}
+@+ 94 3
+> replace	part	a?C	{}
+@+ 89 8
+> replace	part	~*~?	{}
+> replace	part	a?b	{}
+A4	'{}c
+A12	'{})c(d)e
+A19	'{}
+A20	'İst{}ul
+A26	'{}
+A31	'{}
+A34	'{}*c
+A35	'xa{}
+> replace	part	a*b	{}
+A1	'{}c
+A4	'{}bc
+A12	'{})c(d)e
+A14	'{}c{}c
+A19	'{}
+A20	'İst{}ul
+A21	'{}
+A26	'{}
+A27	'{}C
+A31	'{}
+@+ 408 2
+A34	'{}*c
+A35	'x{}
+> replace	part	X?Y	{}
+@+ 348 3
+> replace	part	i*	{}
+> replace	part	e?	{}
+A24	'{}
+> replace	part	*~	{}
+@+ 490 35
+> replace	part	a~?c	{}
+A6	'{}
+> replace	part	b?	{}
+A1	'a{}
+A4	'a{}c
+A12	'a({}c(d)e
+A13	'{}nana
+A14	'a{}a{}
+A20	'İstan{}l
+A27	'A{}
+A32	'a{}{}
+A33	'a{}a{}d
+A34	'a*{}c
+> replace	part	a*~	{}
+@+ 206 24
+> replace	part	a~~	{}
+A7	'{}c
+A8	'{}*c
+A16	'{}
+A26	'{}b
+A29	'{}?c
+> replace	part	x?	{}
+A2	'a{}
+A9	'{}�y
+A10	'{}y
+A11	'{}Y
+A23	'{}�𐐀y
+A28	'{}y
+A32	'ab{}c
+A33	'abcab{}
+A35	'{}aab
+> replace	part	b	{}
+A1	'a{}c
+A4	'a{}{}c
+A12	'a({})c(d)e
+A13	'{}anana
+A14	'a{}ca{}c
+A19	'a\\n{}
+A20	'İstan{}ul
+A21	'a{}
+A26	'a~{}
+A27	'A{}C
+A30	'{}
+A31	'aa{}
+A32	'a{}x{}c
+A33	'a{}ca{}xd
+A34	'a*{}*c
+A35	'xaaa{}
+> replace	part	*ab	{}
+A1	'{}c
+A4	'{}bc
+A14	'{}{}c
+A21	'{}
+@+ 558 3
+A33	'{}{}xd
+A35	'{}
+> replace	part	a*bc	{}
+A1	'{}
+A4	'{}
+A14	'{}{}
+A27	'{}
+A32	'{}
+A33	'{}abxd
+> replace	part	a*b?d	{}
+A33	'{}
+> replace	part	?*?	{}
+@+ 174 31
+> replace	part	*?*	{}
+@+ 572 35
+> replace	part	a*?	{}
+@+ 388 24
+> replace	part	*~*	{}
+A5	'{}c
+A8	'{}c
+A17	'{}
+A34	'{}{}c
+> replace	part	a*a*b	{}
+A14	'{}c
+A31	'{}
+A33	'{}xd
+A35	'x{}
+> replace	part	x*a?b	{}
+A35	'{}
+
+=== replace-part-case
+--- !steps < replace-part
+@@ 72 1
+> replace	part case	a*c	{}
+@@ 83 1
+@@ 88 1
+> replace	part case	a?c	{}
+@@ 95 1
+@@ 97 1
+> replace	part case	a??c	{}
+@@ 101 1
+> replace	part case	*	{}
+@@ 137 1
+> replace	part case	?	{}
+@@ 173 1
+> replace	part case	??	{}
+@@ 205 1
+> replace	part case	a*	{}
+@@ 223 1
+@@ 230 1
+> replace	part case	*c	{}
+@@ 241 1
+@@ 246 1
+> replace	part case	*b*	{}
+@@ 263 1
+> replace	part case	~*	{}
+@@ 268 1
+> replace	part case	~?	{}
+@@ 272 1
+> replace	part case	~~	{}
+@@ 280 2
+> replace	part case	~	{}
+> replace	part case	a~	{}
+@@ 299 1
+@@ 306 1
+> replace	part case	a~c	{}
+@@ 308 1
+> replace	part case	a~~c	{}
+@@ 310 1
+> replace	part case	a~*c	{}
+@@ 312 1
+> replace	part case	~a	{}
+@@ 330 1
+@@ 337 1
+> replace	part case	a~b	{}
+@@ 342 1
+@@ 347 1
+> replace	part case	x?y	{}
+@@ 349 1
+@@ 351 1
+> replace	part case	x??y	{}
+@@ 353 1
+> replace	part case	x*y	{}
+@@ 356 1
+@@ 359 1
+> replace	part case	(*)	{}
+@@ 361 1
+> replace	part case	b*c	{}
+@@ 366 1
+@@ 370 1
+> replace	part case	an*a	{}
+@@ 372 1
+> replace	part case	a*a	{}
+@@ 379 1
+> replace	part case	?a	{}
+@@ 387 1
+> replace	part case	a?	{}
+@@ 405 1
+@@ 412 1
+> replace	part case	*a	{}
+@@ 430 1
+@@ 437 1
+> replace	part case	a**c	{}
+@@ 448 1
+@@ 453 1
+> replace	part case	*?	{}
+@@ 489 1
+> replace	part case	?*	{}
+@@ 525 16
+> replace	part case	ABC	{}
+> replace	part case	a?C	{}
+> replace	part case	~*~?	{}
+> replace	part case	a?b	{}
+@@ 549 1
+> replace	part case	a*b	{}
+@@ 558 1
+@@ 564 2
+> replace	part case	X?Y	{}
+@@ 567 3
+> replace	part case	i*	{}
+> replace	part case	e?	{}
+@@ 571 1
+> replace	part case	*~	{}
+@@ 607 1
+> replace	part case	a~?c	{}
+@@ 609 1
+> replace	part case	b?	{}
+@@ 620 1
+> replace	part case	a*~	{}
+@@ 638 1
+@@ 645 1
+> replace	part case	a~~	{}
+@@ 651 2
+> replace	part case	x?	{}
+@@ 655 1
+@@ 661 1
+> replace	part case	b	{}
+@@ 678 1
+> replace	part case	*ab	{}
+@@ 683 1
+@@ 688 1
+> replace	part case	a*bc	{}
+@@ 692 1
+@@ 695 1
+> replace	part case	a*b?d	{}
+@@ 697 1
+> replace	part case	?*?	{}
+@@ 729 1
+> replace	part case	*?*	{}
+@@ 765 1
+> replace	part case	a*?	{}
+@@ 783 1
+@@ 790 1
+> replace	part case	*~*	{}
+@@ 795 1
+> replace	part case	a*a*b	{}
+@@ 800 1
+> replace	part case	x*a?b	{}
+
+=== find-part
+@ why for a lone ~ Excel stops at the cell the search starts from
+--- !steps
+> open
+> set	A1	abc
+A1	'abc
+> set	A2	aXc
+A2	'aXc
+> set	A3	ac
+A3	'ac
+> set	A4	abbc
+A4	'abbc
+> set	A5	a*c
+A5	'a*c
+> set	A6	a?c
+A6	'a?c
+> set	A7	a~c
+A7	'a~c
+> set	A8	a~*c
+A8	'a~*c
+> set	A9	x𐐀y
+A9	'x𐐀y
+> set	A10	xéy
+A10	'xéy
+> set	A11	XÉY
+A11	'XÉY
+> set	A12	a(b)c(d)e
+A12	'a(b)c(d)e
+> set	A13	banana
+A13	'banana
+> set	A14	abcabc
+A14	'abcabc
+> set	A15	~
+A15	'~
+> set	A16	a~
+A16	'a~
+> set	A17	*
+A17	'*
+> set	A18	?
+A18	'?
+> set	A19	a\\nb
+A19	'a\\nb
+> set	A20	İstanbul
+A20	'İstanbul
+> set	A21	ab
+A21	'ab
+> set	A22	aaa
+A22	'aaa
+> set	A23	x𐐀𐐀y
+A23	'x𐐀𐐀y
+> set	A24	é
+A24	'é
+> set	A25	~~
+A25	'~~
+> set	A26	a~b
+A26	'a~b
+> set	A27	AbC
+A27	'AbC
+> set	A28	x�y
+A28	'x�y
+> set	A29	a~?c
+A29	'a~?c
+> set	A30	b
+A30	'b
+> set	A31	aab
+A31	'aab
+> set	A32	abxbc
+A32	'abxbc
+> set	A33	abcabxd
+A33	'abcabxd
+> set	A34	a*b*c
+A34	'a*b*c
+> set	A35	xaaab
+A35	'xaaab
+> find	part	A35	a*c
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A14 A27 A29 A32 A33 A34
+> find	part	A35	a?c
+\= A1 A2 A5 A6 A7 A14 A27 A33
+> find	part	A35	a??c
+\= A4 A8 A29
+> find	part	A35	*
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35
+> find	part	A35	?
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35
+> find	part	A35	??
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A16 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A31 A32 A33 A34 A35
+> find	part	A35	a*
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A13 A14 A16 A19 A20 A21 A22 A26 A27 A29 A31 A32 A33 A34 A35
+> find	part	A35	*c
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A14 A27 A29 A32 A33 A34
+> find	part	A35	*b*
+\= A1 A4 A12 A13 A14 A19 A20 A21 A26 A27 A30 A31 A32 A33 A34 A35
+> find	part	A35	~*
+\= A5 A8 A17 A34
+> find	part	A35	~?
+\= A6 A18 A29
+> find	part	A35	~~
+\= A7 A8 A15 A16 A25 A26 A29
+> find	part	A35	~
+\= A35
+> find	part	A35	a~
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A13 A14 A16 A19 A20 A21 A22 A26 A27 A29 A31 A32 A33 A34 A35
+> find	part	A35	a~c
+\= A3
+> find	part	A35	a~~c
+\= A7
+> find	part	A35	a~*c
+\= A5
+> find	part	A35	~a
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A13 A14 A16 A19 A20 A21 A22 A26 A27 A29 A31 A32 A33 A34 A35
+> find	part	A35	a~b
+\= A1 A4 A14 A21 A27 A31 A32 A33 A35
+> find	part	A35	x?y
+\= A10 A11 A28
+> find	part	A35	x??y
+\= A9
+> find	part	A35	x*y
+\= A9 A10 A11 A23 A28
+> find	part	A35	(*)
+\= A12
+> find	part	A35	b*c
+\= A1 A4 A12 A14 A27 A32 A33 A34
+> find	part	A35	an*a
+\= A13
+> find	part	A35	a*a
+\= A13 A14 A22 A31 A33 A35
+> find	part	A35	?a
+\= A13 A14 A20 A22 A31 A33 A35
+> find	part	A35	a?
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A13 A14 A16 A19 A20 A21 A22 A26 A27 A29 A31 A32 A33 A34 A35
+> find	part	A35	*a
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A13 A14 A16 A19 A20 A21 A22 A26 A27 A29 A31 A32 A33 A34 A35
+> find	part	A35	a**c
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A14 A27 A29 A32 A33 A34
+> find	part	A35	*?
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35
+> find	part	A35	?*
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35
+> find	part	A35	ABC
+\= A1 A14 A27 A33
+> find	part	A35	a?C
+\= A1 A2 A5 A6 A7 A14 A27 A33
+> find	part	A35	~*~?
+\=\s
+> find	part	A35	a?b
+\= A4 A12 A19 A20 A26 A31 A34 A35
+> find	part	A35	a*b
+\= A1 A4 A12 A14 A19 A20 A21 A26 A27 A31 A32 A33 A34 A35
+> find	part	A35	X?Y
+\= A10 A11 A28
+> find	part	A35	i*
+\=\s
+> find	part	A35	e?
+\= A24
+> find	part	A35	*~
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35
+> find	part	A35	a~?c
+\= A6
+> find	part	A35	b?
+\= A1 A4 A12 A13 A14 A20 A27 A32 A33 A34
+> find	part	A35	a*~
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A13 A14 A16 A19 A20 A21 A22 A26 A27 A29 A31 A32 A33 A34 A35
+> find	part	A35	a~~
+\= A7 A8 A16 A26 A29
+> find	part	A35	x?
+\= A2 A9 A10 A11 A23 A28 A32 A33 A35
+> find	part	A35	b
+\= A1 A4 A12 A13 A14 A19 A20 A21 A26 A27 A30 A31 A32 A33 A34 A35
+> find	part	A35	*ab
+\= A1 A4 A14 A21 A27 A31 A32 A33 A35
+> find	part	A35	a*bc
+\= A1 A4 A14 A27 A32 A33
+> find	part	A35	a*b?d
+\= A33
+> find	part	A35	?*?
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A16 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A31 A32 A33 A34 A35
+> find	part	A35	*?*
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35
+> find	part	A35	a*?
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A13 A14 A16 A19 A20 A21 A22 A26 A27 A29 A31 A32 A33 A34 A35
+> find	part	A35	*~*
+\= A5 A8 A17 A34
+> find	part	A35	a*a*b
+\= A14 A31 A33 A35
+> find	part	A35	x*a?b
+\= A35
+
+=== replace-whole
+--- !steps < replace-part
+@@ 72 1
+> replace	whole	a*c	{}
+@@ 81 2
+A14	'{}
+@@ 86 1
+@@ 88 1
+> replace	whole	a?c	{}
+@@ 94 1
+@@ 96 2
+> replace	whole	a??c	{}
+@@ 101 1
+> replace	whole	*	{}
+@@ 137 15
+> replace	whole	?	{}
+@@ 153 1
+@@ 156 11
+@@ 168 8
+> replace	whole	??	{}
+@@ 177 11
+@@ 189 2
+@@ 192 2
+@@ 196 10
+> replace	whole	a*	{}
+@@ 215 1
+@@ 219 1
+@@ 229 2
+> replace	whole	*c	{}
+@@ 239 2
+A14	'{}
+@@ 244 1
+@@ 246 1
+> replace	whole	*b*	{}
+@@ 263 3
+> replace	whole	~*	{}
+@@ 267 3
+> replace	whole	~?	{}
+@@ 271 4
+> replace	whole	~~	{}
+@@ 276 31
+> replace	whole	~	{}
+> replace	whole	a~	{}
+> replace	whole	a~c	{}
+@@ 308 1
+> replace	whole	a~~c	{}
+@@ 310 1
+> replace	whole	a~*c	{}
+@@ 312 29
+> replace	whole	~a	{}
+> replace	whole	a~b	{}
+@@ 342 6
+> replace	whole	x?y	{}
+@@ 351 1
+> replace	whole	x??y	{}
+@@ 353 1
+> replace	whole	x*y	{}
+@@ 359 31
+> replace	whole	(*)	{}
+> replace	whole	b*c	{}
+> replace	whole	an*a	{}
+> replace	whole	a*a	{}
+A22	'{}
+> replace	whole	?a	{}
+> replace	whole	a?	{}
+@@ 391 8
+@@ 400 2
+@@ 403 35
+> replace	whole	*a	{}
+A13	'{}
+A22	'{}
+> replace	whole	a**c	{}
+@@ 446 2
+A14	'{}
+@@ 451 1
+@@ 453 15
+> replace	whole	*?	{}
+@+ 730 14
+@@ 469 1
+A16	'{}
+@@ 472 11
+@+ 748 11
+@@ 484 6
+@+ 760 5
+> replace	whole	?*	{}
+@@ 525 1
+> replace	whole	ABC	{}
+@@ 527 1
+@@ 529 2
+> replace	whole	a?C	{}
+@@ 536 1
+@@ 538 5
+> replace	whole	~*~?	{}
+> replace	whole	a?b	{}
+@@ 544 1
+@@ 547 7
+> replace	whole	a*b	{}
+@@ 555 1
+@@ 558 1
+@@ 560 5
+> replace	whole	X?Y	{}
+@@ 568 2
+> replace	whole	i*	{}
+> replace	whole	e?	{}
+@@ 571 1
+> replace	whole	*~	{}
+@@ 607 1
+> replace	whole	a~?c	{}
+@@ 609 12
+> replace	whole	b?	{}
+> replace	whole	a*~	{}
+@@ 630 1
+@@ 634 1
+@@ 644 4
+> replace	whole	a~~	{}
+@@ 649 23
+> replace	whole	x?	{}
+> replace	whole	b	{}
+@@ 673 9
+> replace	whole	*ab	{}
+@@ 683 1
+@@ 685 2
+@@ 688 1
+> replace	whole	a*bc	{}
+@@ 691 1
+A14	'{}
+@@ 694 2
+> replace	whole	a*b?d	{}
+@@ 697 3
+> replace	whole	?*?	{}
+A1	'{}
+A2	'{}
+@@ 701 11
+@+ 733 11
+@@ 713 2
+A19	'{}
+A20	'{}
+@@ 716 2
+A22	'{}
+A23	'{}
+@@ 720 10
+@+ 755 4
+@+ 760 5
+> replace	whole	*?*	{}
+@@ 765 3
+> replace	whole	a*?	{}
+A1	'{}
+A2	'{}
+@@ 769 8
+@+ 624 6
+A14	'{}
+@@ 778 2
+A19	'{}
+@@ 781 12
+@+ 636 8
+> replace	whole	*~*	{}
+@@ 794 3
+> replace	whole	a*a*b	{}
+@@ 798 3
+> replace	whole	x*a?b	{}
+
+=== replace-whole-case
+--- !steps < replace-whole
+@@ 72 1
+> replace	whole case	a*c	{}
+@@ 82 1
+@@ 86 1
+> replace	whole case	a?c	{}
+@@ 92 2
+> replace	whole case	a??c	{}
+@@ 97 1
+> replace	whole case	*	{}
+@@ 133 1
+> replace	whole case	?	{}
+@@ 138 1
+> replace	whole case	??	{}
+@@ 144 1
+> replace	whole case	a*	{}
+@@ 160 1
+@@ 166 1
+> replace	whole case	*c	{}
+@@ 176 1
+@@ 180 1
+> replace	whole case	*b*	{}
+@@ 197 1
+> replace	whole case	~*	{}
+@@ 199 1
+> replace	whole case	~?	{}
+@@ 201 1
+> replace	whole case	~~	{}
+@@ 203 3
+> replace	whole case	~	{}
+> replace	whole case	a~	{}
+> replace	whole case	a~c	{}
+@@ 207 1
+> replace	whole case	a~~c	{}
+@@ 209 1
+> replace	whole case	a~*c	{}
+@@ 211 2
+> replace	whole case	~a	{}
+> replace	whole case	a~b	{}
+@@ 214 1
+> replace	whole case	x?y	{}
+@@ 216 1
+@@ 218 1
+> replace	whole case	x??y	{}
+@@ 220 1
+> replace	whole case	x*y	{}
+@@ 223 1
+@@ 226 4
+> replace	whole case	(*)	{}
+> replace	whole case	b*c	{}
+> replace	whole case	an*a	{}
+> replace	whole case	a*a	{}
+@@ 231 2
+> replace	whole case	?a	{}
+> replace	whole case	a?	{}
+@@ 236 1
+> replace	whole case	*a	{}
+@@ 239 1
+> replace	whole case	a**c	{}
+@@ 249 1
+@@ 253 1
+> replace	whole case	*?	{}
+@@ 289 1
+> replace	whole case	?*	{}
+@@ 325 12
+> replace	whole case	ABC	{}
+> replace	whole case	a?C	{}
+> replace	whole case	~*~?	{}
+> replace	whole case	a?b	{}
+@@ 340 1
+> replace	whole case	a*b	{}
+@@ 345 2
+> replace	whole case	X?Y	{}
+@@ 348 3
+> replace	whole case	i*	{}
+> replace	whole case	e?	{}
+@@ 352 1
+> replace	whole case	*~	{}
+@@ 388 1
+> replace	whole case	a~?c	{}
+@@ 390 2
+> replace	whole case	b?	{}
+> replace	whole case	a*~	{}
+@@ 407 1
+@@ 413 1
+> replace	whole case	a~~	{}
+@@ 415 2
+> replace	whole case	x?	{}
+> replace	whole case	b	{}
+@@ 418 1
+> replace	whole case	*ab	{}
+@@ 422 1
+> replace	whole case	a*bc	{}
+@@ 426 1
+@@ 428 1
+> replace	whole case	a*b?d	{}
+@@ 430 1
+> replace	whole case	?*?	{}
+@@ 462 1
+> replace	whole case	*?*	{}
+@@ 498 1
+> replace	whole case	a*?	{}
+@@ 514 1
+@@ 520 1
+> replace	whole case	*~*	{}
+@@ 522 1
+> replace	whole case	a*a*b	{}
+@@ 524 1
+> replace	whole case	x*a?b	{}
+
+=== find-whole
+@ why for a lone ~ Excel stops at the cell the search starts from
+--- !steps < find-part
+@@ 72 5
+> find	whole	A35	a*c
+\= A1 A2 A3 A4 A5 A6 A7 A8 A14 A27 A29 A32 A34
+> find	whole	A35	a?c
+\= A1 A2 A5 A6 A7 A27
+> find	whole	A35	a??c
+@@ 78 3
+> find	whole	A35	*
+@@ 82 7
+> find	whole	A35	?
+\= A15 A17 A18 A30
+> find	whole	A35	??
+\= A3 A16 A21 A24 A25
+> find	whole	A35	a*
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A14 A16 A19 A21 A22 A26 A27 A29 A31 A32 A33 A34
+> find	whole	A35	*c
+\= A1 A2 A3 A4 A5 A6 A7 A8 A14 A27 A29 A32 A34
+> find	whole	A35	*b*
+@@ 90 7
+> find	whole	A35	~*
+\= A17
+> find	whole	A35	~?
+\= A18
+> find	whole	A35	~~
+\= A15
+> find	whole	A35	~
+@@ 98 3
+> find	whole	A35	a~
+\=\s
+> find	whole	A35	a~c
+@@ 102 1
+> find	whole	A35	a~~c
+@@ 104 1
+> find	whole	A35	a~*c
+@@ 106 5
+> find	whole	A35	~a
+\=\s
+> find	whole	A35	a~b
+\= A21
+> find	whole	A35	x?y
+@@ 112 1
+> find	whole	A35	x??y
+@@ 114 1
+> find	whole	A35	x*y
+@@ 116 17
+> find	whole	A35	(*)
+\=\s
+> find	whole	A35	b*c
+\=\s
+> find	whole	A35	an*a
+\=\s
+> find	whole	A35	a*a
+\= A22
+> find	whole	A35	?a
+\=\s
+> find	whole	A35	a?
+\= A3 A16 A21
+> find	whole	A35	*a
+\= A13 A22
+> find	whole	A35	a**c
+\= A1 A2 A3 A4 A5 A6 A7 A8 A14 A27 A29 A32 A34
+> find	whole	A35	*?
+@@ 134 1
+> find	whole	A35	?*
+@@ 136 5
+> find	whole	A35	ABC
+\= A1 A27
+> find	whole	A35	a?C
+\= A1 A2 A5 A6 A7 A27
+> find	whole	A35	~*~?
+@@ 142 5
+> find	whole	A35	a?b
+\= A19 A26 A31
+> find	whole	A35	a*b
+\= A19 A21 A26 A31
+> find	whole	A35	X?Y
+@@ 148 1
+> find	whole	A35	i*
+@@ 150 1
+> find	whole	A35	e?
+@@ 152 1
+> find	whole	A35	*~
+@@ 154 1
+> find	whole	A35	a~?c
+@@ 156 15
+> find	whole	A35	b?
+\=\s
+> find	whole	A35	a*~
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A14 A16 A19 A21 A22 A26 A27 A29 A31 A32 A33 A34
+> find	whole	A35	a~~
+\= A16
+> find	whole	A35	x?
+\=\s
+> find	whole	A35	b
+\= A30
+> find	whole	A35	*ab
+\= A21 A31 A35
+> find	whole	A35	a*bc
+\= A1 A4 A14 A27 A32
+> find	whole	A35	a*b?d
+@@ 172 1
+> find	whole	A35	?*?
+@@ 174 1
+> find	whole	A35	*?*
+@@ 176 7
+> find	whole	A35	a*?
+\= A1 A2 A3 A4 A5 A6 A7 A8 A12 A14 A16 A19 A21 A22 A26 A27 A29 A31 A32 A33 A34
+> find	whole	A35	*~*
+\= A17
+> find	whole	A35	a*a*b
+\= A31
+> find	whole	A35	x*a?b
+
+=== replace-literal
+--- !steps < find-whole
+@@ 72 112
+> replace	part	b	*
+A1	'a*c
+A4	'a**c
+A12	'a(*)c(d)e
+A13	'*anana
+A14	'a*ca*c
+A19	'a\\n*
+A20	'İstan*ul
+A21	'a*
+A26	'a~*
+A27	'A*C
+A30	'*
+A31	'aa*
+A32	'a*x*c
+A33	'a*ca*xd
+A34	'a***c
+A35	'xaaa*
+> replace	part	b	~*
+A1	'a~*c
+A4	'a~*~*c
+A12	'a(~*)c(d)e
+A13	'~*anana
+A14	'a~*ca~*c
+A19	'a\\n~*
+A20	'İstan~*ul
+A21	'a~*
+A26	'a~~*
+A27	'A~*C
+A30	'~*
+A31	'aa~*
+A32	'a~*x~*c
+A33	'a~*ca~*xd
+A34	'a*~**c
+A35	'xaaa~*
+> replace	part	b	?
+A1	'a?c
+A4	'a??c
+A12	'a(?)c(d)e
+A13	'?anana
+A14	'a?ca?c
+A19	'a\\n?
+A20	'İstan?ul
+A21	'a?
+A26	'a~?
+A27	'A?C
+A30	'?
+A31	'aa?
+A32	'a?x?c
+A33	'a?ca?xd
+A34	'a*?*c
+A35	'xaaa?
+> replace	part	b	~
+A1	'a~c
+A4	'a~~c
+A12	'a(~)c(d)e
+A13	'~anana
+A14	'a~ca~c
+A19	'a\\n~
+A20	'İstan~ul
+A21	'a~
+A26	'a~~
+A27	'A~C
+A30	'~
+A31	'aa~
+A32	'a~x~c
+A33	'a~ca~xd
+A34	'a*~*c
+A35	'xaaa~
+> replace	part	b	~~
+A1	'a~~c
+A4	'a~~~~c
+A12	'a(~~)c(d)e
+A13	'~~anana
+A14	'a~~ca~~c
+A19	'a\\n~~
+A20	'İstan~~ul
+A21	'a~~
+A26	'a~~~
+A27	'A~~C
+A30	'~~
+A31	'aa~~
+A32	'a~~x~~c
+A33	'a~~ca~~xd
+A34	'a*~~*c
+A35	'xaaa~~
+> replace	part	a*c	[*]
+A1	'[*]
+A2	'[*]
+A3	'[*]
+A4	'[*]
+A5	'[*]
+A6	'[*]
+A7	'[*]
+A8	'[*]
+A12	'[*](d)e
+A14	'[*][*]
+A27	'[*]
+A29	'[*]
+A32	'[*]
+A33	'[*]abxd
+A34	'[*]
+> replace	part	?	#
+A1	'###
+A2	'###
+A3	'##
+A4	'####
+A5	'###
+A6	'###
+A7	'###
+A8	'####
+A9	'####
+A10	'###
+A11	'###
+A12	'#########
+A13	'######
+A14	'######
+A15	'#
+A16	'##
+A17	'#
+A18	'#
+A19	'###
+A20	'########
+A21	'##
+A22	'###
+A23	'######
+A24	'##
+A25	'##
+A26	'###
+A27	'###
+A28	'###
+A29	'####
+A30	'#
+A31	'###
+A32	'#####
+A33	'#######
+A34	'#####
+A35	'#####
+> replace	part	*
+A1
+A2
+A3
+A4
+A5
+A6
+A7
+A8
+A9
+A10
+A11
+A12
+A13
+A14
+A15
+A16
+A17
+A18
+A19
+A20
+A21
+A22
+A23
+A24
+A25
+A26
+A27
+A28
+A29
+A30
+A31
+A32
+A33
+A34
+A35
+> replace	part	b*
+A1	'a
+A4	'a
+A12	'a(
+A13
+A14	'a
+A19	'a\\n
+A20	'İstan
+A21	'a
+A26	'a~
+A27	'A
+A30
+A31	'aa
+A32	'a
+A33	'a
+A34	'a*
+A35	'xaaa
+
+=== replace-tilde
+--- !steps
+> open
+> set	A1	*
+A1	'*
+> set	A2	a*
+A2	'a*
+> set	A3	a*c
+A3	'a*c
+> set	A4	*a
+A4	'*a
+> set	A5	a*b*c
+A5	'a*b*c
+> set	A6	a**c
+A6	'a**c
+> set	A7	~
+A7	'~
+> set	A8	a~
+A8	'a~
+> set	A9	a~c
+A9	'a~c
+> set	A10	?
+A10	'?
+> set	A11	a?
+A11	'a?
+> set	A12	a?b?c
+A12	'a?b?c
+> set	A13	**
+A13	'**
+> set	A14	a~b~c
+A14	'a~b~c
+> set	A15	ab
+A15	'ab
+> set	A16	a*b
+A16	'a*b
+> set	A17	xa*b*c
+A17	'xa*b*c
+> replace	part	*~*	{}
+A1	'{}
+A2	'{}
+A3	'{}c
+A4	'{}a
+A5	'{}{}c
+A6	'{}{}c
+A13	'{}{}
+A16	'{}b
+A17	'{}{}c
+> replace	part	*~?	{}
+A10	'{}
+A11	'{}
+A12	'{}{}c
+> replace	part	*~~	{}
+A7	'{}
+A8	'{}
+A9	'{}c
+A14	'{}{}c
+> replace	part	x*~*	{}
+A17	'{}b*c
+> replace	part	*~*c	{}
+A3	'{}
+A5	'{}
+A6	'{}
+A17	'{}
+> replace	part	*~*~*	{}
+A6	'{}c
+A13	'{}
+> replace	part	?~*	{}
+A2	'{}
+A3	'{}c
+A5	'{}{}c
+A6	'{}*c
+A13	'{}
+A16	'{}b
+A17	'x{}{}c
+> replace	part	a~*	{}
+A2	'{}
+A3	'{}c
+A5	'{}b*c
+A6	'{}*c
+A16	'{}b
+A17	'x{}b*c
+> replace	part	*a~*	{}
+@+ 74 5
+A17	'{}b*c
+> replace	part	*b~*	{}
+A5	'{}c
+A17	'{}c
+> replace	part	a*~*	{}
+@+ 74 6
+> replace	part	*~*b	{}
+A5	'{}*c
+A16	'{}
+A17	'{}*c
+> replace	part	**~*	{}
+@+ 37 9
+> replace	part	*?~*	{}
+@+ 66 6
+A17	'{}{}c
+> replace	part	~**	{}
+A1	'{}
+A2	'a{}
+A3	'a{}
+A4	'{}
+A5	'a{}
+A6	'a{}
+A13	'{}
+A16	'a{}
+A17	'xa{}
+> replace	whole	*~*	{}
+A1	'{}
+A2	'{}
+A13	'{}
+> replace	whole	*~?	{}
+A10	'{}
+A11	'{}
+> replace	whole	*~~	{}
+A7	'{}
+A8	'{}
+> replace	whole	x*~*	{}
+> replace	whole	*~*c	{}
+@+ 58 4
+> replace	whole	*~*~*	{}
+A13	'{}
+> replace	whole	?~*	{}
+A2	'{}
+A13	'{}
+> replace	whole	a~*	{}
+A2	'{}
+> replace	whole	*a~*	{}
+A2	'{}
+> replace	whole	*b~*	{}
+> replace	whole	a*~*	{}
+A2	'{}
+> replace	whole	*~*b	{}
+A16	'{}
+> replace	whole	**~*	{}
+@+ 130 3
+> replace	whole	*?~*	{}
+A2	'{}
+A13	'{}
+> replace	whole	~**	{}
+A1	'{}
+A4	'{}
+A13	'{}
+
+=== case
+--- !steps
+> open
+> set	A1	İstanbul
+A1	'İstanbul
+> set	A2	ISTANBUL
+A2	'ISTANBUL
+> set	A3	istanbul
+A3	'istanbul
+> set	A4	ıstanbul
+A4	'ıstanbul
+> set	A5	i̇x
+A5	'i̇x
+> set	A6	Straße
+A6	'Straße
+> set	A7	STRASSE
+A7	'STRASSE
+> set	A8	ΣΑΣ
+A8	'ΣΑΣ
+> set	A9	σας
+A9	'σας
+> set	A10	ǅ
+A10	'ǅ
+> set	A11	ǆ
+A11	'ǆ
+> set	A12	Ǆ
+A12	'Ǆ
+> set	A13	Éa
+A13	'Éa
+> set	A14	éa
+A14	'éa
+> set	A15	éa
+A15	'éa
+> set	A16	Ａｂ
+A16	'Ａｂ
+> set	A17	ab
+A17	'ab
+> set	A18	K
+A18	'K
+> set	A19	Kk
+A19	'Kk
+> set	A20	ſ
+A20	'ſ
+> set	A21	ﬃ
+A21	'ﬃ
+> set	A22	ffi
+A22	'ffi
+> set	A23	Å
+A23	'Å
+> set	A24	å
+A24	'å
+> set	A25	Å
+A25	'Å
+> set	A26	𐐀
+A26	'𐐀
+> set	A27	𐐨
+A27	'𐐨
+> set	A28	Ⓐ
+A28	'Ⓐ
+> set	A29	ⓐ
+A29	'ⓐ
+> set	A30	Ꭰ
+A30	'Ꭰ
+> set	A31	ꭰ
+A31	'ꭰ
+> set	A32	ǈ
+A32	'ǈ
+> set	A33	ǉ
+A33	'ǉ
+> replace	part	i	{}
+A2	'{}STANBUL
+A3	'{}stanbul
+A5	'{}̇x
+A22	'ff{}
+> replace	part	I	{}
+@+ 69 4
+> replace	part	İ	{}
+A1	'{}stanbul
+> replace	part	ı	{}
+A4	'{}stanbul
+> replace	part	i̇	{}
+A5	'{}x
+> replace	part	ß	{}
+A6	'Stra{}e
+> replace	part	ss	{}
+A7	'STRA{}E
+> replace	part	SS	{}
+A7	'STRA{}E
+> replace	part	σ	{}
+A8	'{}Α{}
+A9	'{}α{}
+> replace	part	ς	{}
+A8	'{}Α{}
+A9	'{}α{}
+> replace	part	Σ	{}
+A8	'{}Α{}
+A9	'{}α{}
+> replace	part	ǅ	{}
+A10	'{}
+A11	'{}
+A12	'{}
+> replace	part	ǆ	{}
+@+ 100 3
+> replace	part	é	{}
+A13	'{}a
+A14	'{}a
+> replace	part	e	{}
+A6	'Straß{}
+A7	'STRASS{}
+A15	'{}́a
+> replace	part	É	{}
+A13	'{}a
+A14	'{}a
+> replace	part	ａ	{}
+A16	'{}ｂ
+> replace	part	a	{}
+A1	'İst{}nbul
+A2	'IST{}NBUL
+A3	'ist{}nbul
+A4	'ıst{}nbul
+A6	'Str{}ße
+A7	'STR{}SSE
+A13	'É{}
+A14	'é{}
+A15	'é{}
+A17	'{}b
+> replace	part	A	{}
+@+ 120 10
+> replace	part	k	{}
+A18	'{}
+A19	'{}{}
+> replace	part	K	{}
+A18	'{}
+A19	'{}{}
+> replace	part	s	{}
+A1	'İ{}tanbul
+A2	'I{}TANBUL
+A3	'i{}tanbul
+A4	'ı{}tanbul
+A6	'{}traße
+A7	'{}TRA{}{}E
+> replace	part	ſ	{}
+A20	'{}
+> replace	part	ffi	{}
+A22	'{}
+> replace	part	ﬃ	{}
+A21	'{}
+> replace	part	å	{}
+A23	'{}
+A24	'{}
+A25	'{}
+> replace	part	Å	{}
+@+ 161 3
+> replace	part	𐐨	{}
+A27	'{}
+> replace	part	𐐀	{}
+A26	'{}
+> replace	part	ⓐ	{}
+A28	'{}
+A29	'{}
+> replace	part	Ⓐ	{}
+A28	'{}
+A29	'{}
+> replace	part	ꭰ	{}
+A31	'{}
+> replace	part	Ꭰ	{}
+A30	'{}
+> replace	part	ǈ	{}
+A32	'{}
+A33	'{}
+> replace	part	istanbul	{}
+A2	'{}
+A3	'{}
+> replace	part	İSTANBUL	{}
+A1	'{}
+> replace	part	ISTANBUL	{}
+A2	'{}
+A3	'{}
+> replace	part	straße	{}
+A6	'{}
+> replace	part	STRASSE	{}
+A7	'{}
+> replace	whole	i	{}
+> replace	whole	I	{}
+> replace	whole	İ	{}
+> replace	whole	ı	{}
+> replace	whole	i̇	{}
+> replace	whole	ß	{}
+> replace	whole	ss	{}
+> replace	whole	SS	{}
+> replace	whole	σ	{}
+> replace	whole	ς	{}
+> replace	whole	Σ	{}
+> replace	whole	ǅ	{}
+@+ 104 3
+> replace	whole	ǆ	{}
+@+ 209 3
+> replace	whole	é	{}
+> replace	whole	e	{}
+> replace	whole	É	{}
+> replace	whole	ａ	{}
+> replace	whole	a	{}
+> replace	whole	A	{}
+> replace	whole	k	{}
+A18	'{}
+> replace	whole	K	{}
+A18	'{}
+> replace	whole	s	{}
+> replace	whole	ſ	{}
+A20	'{}
+> replace	whole	ffi	{}
+A22	'{}
+> replace	whole	ﬃ	{}
+A21	'{}
+> replace	whole	å	{}
+@+ 165 3
+> replace	whole	Å	{}
+@+ 234 3
+> replace	whole	𐐨	{}
+A27	'{}
+> replace	whole	𐐀	{}
+A26	'{}
+> replace	whole	ⓐ	{}
+A28	'{}
+A29	'{}
+> replace	whole	Ⓐ	{}
+A28	'{}
+A29	'{}
+> replace	whole	ꭰ	{}
+A31	'{}
+> replace	whole	Ꭰ	{}
+A30	'{}
+> replace	whole	ǈ	{}
+A32	'{}
+A33	'{}
+> replace	whole	istanbul	{}
+A2	'{}
+A3	'{}
+> replace	whole	İSTANBUL	{}
+A1	'{}
+> replace	whole	ISTANBUL	{}
+A2	'{}
+A3	'{}
+> replace	whole	straße	{}
+A6	'{}
+> replace	whole	STRASSE	{}
+A7	'{}
+
+=== find-values
+--- !steps
+> open
+> set	A1	1234,5
+> set	A2	15/01/2025
+> set	A3	=A1*2
+> set	A4	="abc"&"def"
+> set	A5	50%
+> set	A6	VERDADEIRO
+> set	A7	=SOMA(A1;A3)
+> set	A8	12345
+> set	A9	1*5
+> set	A10	-7,25
+A1	1234.5	b:1234,5
+A2	45672
+A3	2469	b:=A1*2
+A4	'abcdef	b:="abc"&"def"
+A5	0.5
+A6	TRUE	b:VERDADEIRO
+A7	3703.5	b:=SOMA(A1;A3)
+A8	12345	b:12345
+A9	'1*5	b:1*5
+A10	-7.25	b:-7,25
+> find	part	A10	1*5
+\= A1 A2 A8 A9
+> find	part	A10	1?3*
+\= A1 A8
+> find	part	A10	*,5
+\= A1
+> find	part	A10	*.5
+\=\s
+> find	part	A10	1.234*
+\=\s
+> find	part	A10	1234,5
+\= A1
+> find	part	A10	1234.5
+\=\s
+> find	part	A10	*2025
+\= A2
+> find	part	A10	15/*
+\= A2
+> find	part	A10	=*
+\= A3 A4 A7
+> find	part	A10	A1*
+\= A3 A7
+> find	part	A10	*A1*
+\= A3 A7
+> find	part	A10	SOMA*
+\= A7
+> find	part	A10	SUM*
+\=\s
+> find	part	A10	*def
+\= A4
+> find	part	A10	abc*
+\= A4
+> find	part	A10	50%
+\= A5
+> find	part	A10	0,5
+\=\s
+> find	part	A10	*%
+\= A5
+> find	part	A10	VERD*
+\= A6
+> find	part	A10	TRUE
+\=\s
+> find	part	A10	-7*
+\= A10
+> find	part	A10	2469
+\=\s
+> find	part	A10	12?45
+\= A8
+> find	part	A10	?2345
+\= A8
+> find	part	A10	*
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10
+> find	part	A10	45672
+\=\s
+> find	part	A10	*;*
+\= A7
+> find	part	A10	*,*
+\= A1 A10
+> find	whole	A10	1*5
+\= A1 A2 A8 A9
+> find	whole	A10	1?3*
+\= A1 A8
+> find	whole	A10	*,5
+\= A1
+> find	whole	A10	*.5
+\=\s
+> find	whole	A10	1.234*
+\=\s
+> find	whole	A10	1234,5
+\= A1
+> find	whole	A10	1234.5
+\=\s
+> find	whole	A10	*2025
+\= A2
+> find	whole	A10	15/*
+\= A2
+> find	whole	A10	=*
+\= A3 A4 A7
+> find	whole	A10	A1*
+\=\s
+> find	whole	A10	*A1*
+\= A3 A7
+> find	whole	A10	SOMA*
+\=\s
+> find	whole	A10	SUM*
+\=\s
+> find	whole	A10	*def
+\=\s
+> find	whole	A10	abc*
+\=\s
+> find	whole	A10	50%
+\= A5
+> find	whole	A10	0,5
+\=\s
+> find	whole	A10	*%
+\= A5
+> find	whole	A10	VERD*
+\= A6
+> find	whole	A10	TRUE
+\=\s
+> find	whole	A10	-7*
+\= A10
+> find	whole	A10	2469
+\=\s
+> find	whole	A10	12?45
+\= A8
+> find	whole	A10	?2345
+\= A8
+> find	whole	A10	*
+\= A1 A2 A3 A4 A5 A6 A7 A8 A9 A10
+> find	whole	A10	45672
+\=\s
+> find	whole	A10	*;*
+\= A7
+> find	whole	A10	*,*
+\= A1 A10
+> find	part values	A10	1*5	A1 A2 A6 A7
+\= A8 A9
+> find	part values	A10	1?3*	A1 A2 A6 A7
+\= A8
+> find	part values	A10	*,5	A1 A2 A6 A7
+\=\s
+> find	part values	A10	*.5	A1 A2 A6 A7
+\=\s
+> find	part values	A10	1.234*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	1234,5	A1 A2 A6 A7
+\=\s
+> find	part values	A10	1234.5	A1 A2 A6 A7
+\=\s
+> find	part values	A10	*2025	A1 A2 A6 A7
+\=\s
+> find	part values	A10	15/*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	=*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	A1*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	*A1*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	SOMA*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	SUM*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	*def	A1 A2 A6 A7
+\= A4
+> find	part values	A10	abc*	A1 A2 A6 A7
+\= A4
+> find	part values	A10	50%	A1 A2 A6 A7
+\= A5
+> find	part values	A10	0,5	A1 A2 A6 A7
+\=\s
+> find	part values	A10	*%	A1 A2 A6 A7
+\= A5
+> find	part values	A10	VERD*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	TRUE	A1 A2 A6 A7
+\=\s
+> find	part values	A10	-7*	A1 A2 A6 A7
+\= A10
+> find	part values	A10	2469	A1 A2 A6 A7
+\= A3
+> find	part values	A10	12?45	A1 A2 A6 A7
+\= A8
+> find	part values	A10	?2345	A1 A2 A6 A7
+\= A8
+> find	part values	A10	*	A1 A2 A6 A7
+\= A3 A4 A5 A8 A9 A10
+> find	part values	A10	45672	A1 A2 A6 A7
+\=\s
+> find	part values	A10	*;*	A1 A2 A6 A7
+\=\s
+> find	part values	A10	*,*	A1 A2 A6 A7
+\= A10
+> find	whole values	A10	1*5	A1 A2 A6 A7
+\= A8 A9
+> find	whole values	A10	1?3*	A1 A2 A6 A7
+\= A8
+> find	whole values	A10	*,5	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	*.5	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	1.234*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	1234,5	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	1234.5	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	*2025	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	15/*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	=*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	A1*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	*A1*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	SOMA*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	SUM*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	*def	A1 A2 A6 A7
+\= A4
+> find	whole values	A10	abc*	A1 A2 A6 A7
+\= A4
+> find	whole values	A10	50%	A1 A2 A6 A7
+\= A5
+> find	whole values	A10	0,5	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	*%	A1 A2 A6 A7
+\= A5
+> find	whole values	A10	VERD*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	TRUE	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	-7*	A1 A2 A6 A7
+\= A10
+> find	whole values	A10	2469	A1 A2 A6 A7
+\= A3
+> find	whole values	A10	12?45	A1 A2 A6 A7
+\= A8
+> find	whole values	A10	?2345	A1 A2 A6 A7
+\= A8
+> find	whole values	A10	*	A1 A2 A6 A7
+\= A3 A4 A5 A8 A9 A10
+> find	whole values	A10	45672	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	*;*	A1 A2 A6 A7
+\=\s
+> find	whole values	A10	*,*	A1 A2 A6 A7
+\= A10
+
+=== replace-values
+--- !steps < find-values
+@@ 22 232
+> replace	part	1*5	{}
+A1	'{}
+A2	'{}/0{}
+A3	#VALUE!	b:=A1*2
+A7	#VALUE!	b:=SOMA(A1;A3)
+A8	'{}
+A9	'{}
+> replace	whole	1*5	{}
+A1	'{}
+A2	'{}
+A3	#VALUE!	b:=A1*2
+A7	#VALUE!	b:=SOMA(A1;A3)
+A8	'{}
+A9	'{}
+> replace	part	SOMA	MÁXIMO
+A7	2469	b:=MÁXIMO(A1;A3)
+> replace	whole	SOMA	MÁXIMO
+> replace	part	SUM	MAX
+> replace	whole	SUM	MAX
+> replace	part	1234,5	99
+A1	99
+A3	198	b:=A1*2
+A7	297	b:=SOMA(A1;A3)
+> replace	whole	1234,5	99
+A1	99
+A3	198	b:=A1*2
+A7	297	b:=SOMA(A1;A3)
+> replace	part	1234.5	99
+> replace	whole	1234.5	99
+> replace	part	/2025	/2026
+A2	46037
+> replace	whole	/2025	/2026
+> replace	part	2	9
+A1	1934.5
+A2	2627936
+A3	17410.5	b:=A1*9
+A7	19345	b:=SOMA(A1;A3)
+A8	19345
+A10	-7.95
+> replace	whole	2	9
+> replace	part	A?	B1
+A3	0	b:=B1*2
+A4	'B1cdef	b:="B1c"&"def"
+A6	'VERDB1EIRO
+A7	1234.5	b:=SOMA(A1;A3)
+> replace	whole	A?	B1
+> replace	part	*	x
+A1	'x
+A2	'x
+A3	'x
+A4	'x
+A5	'x
+A6	'x
+A7	'x
+A8	'x
+A9	'x
+A10	'x
+> replace	whole	*	x
+A1	'x
+A2	'x
+A3	'x
+A4	'x
+A5	'x
+A6	'x
+A7	'x
+A8	'x
+A9	'x
+A10	'x
+
+=== case-pairs
+--- !steps
+> open
+> fold	0041	+0061
+> fold	0061	+0041
+> fold	0042	+0062
+> fold	0062	+0042
+> fold	0043	+0063
+> fold	0063	+0043
+> fold	0044	+0064
+> fold	0064	+0044
+> fold	0045	+0065
+> fold	0065	+0045
+> fold	0046	+0066
+> fold	0066	+0046
+> fold	0047	+0067
+> fold	0067	+0047
+> fold	0048	+0068
+> fold	0068	+0048
+> fold	0049	+0069 -0131
+> fold	0069	+0049 -0131
+> fold	0131	-0049 -0069
+> fold	004A	+006A
+> fold	006A	+004A
+> fold	004B	+006B +212A
+> fold	006B	+004B +212A
+> fold	212A	+004B +006B
+> fold	004C	+006C
+> fold	006C	+004C
+> fold	004D	+006D
+> fold	006D	+004D
+> fold	004E	+006E
+> fold	006E	+004E
+> fold	004F	+006F
+> fold	006F	+004F
+> fold	0050	+0070
+> fold	0070	+0050
+> fold	0051	+0071
+> fold	0071	+0051
+> fold	0052	+0072
+> fold	0072	+0052
+> fold	0053	+0073 -017F
+> fold	0073	+0053 -017F
+> fold	017F	-0053 -0073
+> fold	0054	+0074
+> fold	0074	+0054
+> fold	0055	+0075
+> fold	0075	+0055
+> fold	0056	+0076
+> fold	0076	+0056
+> fold	0057	+0077
+> fold	0077	+0057
+> fold	0058	+0078
+> fold	0078	+0058
+> fold	0059	+0079
+> fold	0079	+0059
+> fold	005A	+007A
+> fold	007A	+005A
+> fold	00B5	-039C -03BC
+> fold	039C	-00B5 +03BC
+> fold	03BC	-00B5 +039C
+> fold	00C0	+00E0
+> fold	00E0	+00C0
+> fold	00C1	+00E1
+> fold	00E1	+00C1
+> fold	00C2	+00E2
+> fold	00E2	+00C2
+> fold	00C3	+00E3
+> fold	00E3	+00C3
+> fold	00C4	+00E4
+> fold	00E4	+00C4
+> fold	00C5	+00E5 +212B
+> fold	00E5	+00C5 +212B
+> fold	212B	+00C5 +00E5
+> fold	00C6	+00E6
+> fold	00E6	+00C6
+> fold	00C7	+00E7
+> fold	00E7	+00C7
+> fold	00C8	+00E8
+> fold	00E8	+00C8
+> fold	00C9	+00E9
+> fold	00E9	+00C9
+> fold	00CA	+00EA
+> fold	00EA	+00CA
+> fold	00CB	+00EB
+> fold	00EB	+00CB
+> fold	00CC	+00EC
+> fold	00EC	+00CC
+> fold	00CD	+00ED
+> fold	00ED	+00CD
+> fold	00CE	+00EE
+> fold	00EE	+00CE
+> fold	00CF	+00EF
+> fold	00EF	+00CF
+> fold	00D0	+00F0
+> fold	00F0	+00D0
+> fold	00D1	+00F1
+> fold	00F1	+00D1
+> fold	00D2	+00F2
+> fold	00F2	+00D2
+> fold	00D3	+00F3
+> fold	00F3	+00D3
+> fold	00D4	+00F4
+> fold	00F4	+00D4
+> fold	00D5	+00F5
+> fold	00F5	+00D5
+> fold	00D6	+00F6
+> fold	00F6	+00D6
+> fold	00D8	+00F8
+> fold	00F8	+00D8
+> fold	00D9	+00F9
+> fold	00F9	+00D9
+> fold	00DA	+00FA
+> fold	00FA	+00DA
+> fold	00DB	+00FB
+> fold	00FB	+00DB
+> fold	00DC	+00FC
+> fold	00FC	+00DC
+> fold	00DD	+00FD
+> fold	00FD	+00DD
+> fold	00DE	+00FE
+> fold	00FE	+00DE
+> fold	00DF	+1E9E
+> fold	1E9E	+00DF
+> fold	00FF	+0178
+> fold	0178	+00FF
+> fold	0100	+0101
+> fold	0101	+0100
+> fold	0102	+0103
+> fold	0103	+0102
+> fold	0104	+0105
+> fold	0105	+0104
+> fold	0106	+0107
+> fold	0107	+0106
+> fold	0108	+0109
+> fold	0109	+0108
+> fold	010A	+010B
+> fold	010B	+010A
+> fold	010C	+010D
+> fold	010D	+010C
+> fold	010E	+010F
+> fold	010F	+010E
+> fold	0110	+0111
+> fold	0111	+0110
+> fold	0112	+0113
+> fold	0113	+0112
+> fold	0114	+0115
+> fold	0115	+0114
+> fold	0116	+0117
+> fold	0117	+0116
+> fold	0118	+0119
+> fold	0119	+0118
+> fold	011A	+011B
+> fold	011B	+011A
+> fold	011C	+011D
+> fold	011D	+011C
+> fold	011E	+011F
+> fold	011F	+011E
+> fold	0120	+0121
+> fold	0121	+0120
+> fold	0122	+0123
+> fold	0123	+0122
+> fold	0124	+0125
+> fold	0125	+0124
+> fold	0126	+0127
+> fold	0127	+0126
+> fold	0128	+0129
+> fold	0129	+0128
+> fold	012A	+012B
+> fold	012B	+012A
+> fold	012C	+012D
+> fold	012D	+012C
+> fold	012E	+012F
+> fold	012F	+012E
+> fold	0132	+0133
+> fold	0133	+0132
+> fold	0134	+0135
+> fold	0135	+0134
+> fold	0136	+0137
+> fold	0137	+0136
+> fold	0139	+013A
+> fold	013A	+0139
+> fold	013B	+013C
+> fold	013C	+013B
+> fold	013D	+013E
+> fold	013E	+013D
+> fold	013F	+0140
+> fold	0140	+013F
+> fold	0141	+0142
+> fold	0142	+0141
+> fold	0143	+0144
+> fold	0144	+0143
+> fold	0145	+0146
+> fold	0146	+0145
+> fold	0147	+0148
+> fold	0148	+0147
+> fold	014A	+014B
+> fold	014B	+014A
+> fold	014C	+014D
+> fold	014D	+014C
+> fold	014E	+014F
+> fold	014F	+014E
+> fold	0150	+0151
+> fold	0151	+0150
+> fold	0152	+0153
+> fold	0153	+0152
+> fold	0154	+0155
+> fold	0155	+0154
+> fold	0156	+0157
+> fold	0157	+0156
+> fold	0158	+0159
+> fold	0159	+0158
+> fold	015A	+015B
+> fold	015B	+015A
+> fold	015C	+015D
+> fold	015D	+015C
+> fold	015E	+015F
+> fold	015F	+015E
+> fold	0160	+0161
+> fold	0161	+0160
+> fold	0162	+0163
+> fold	0163	+0162
+> fold	0164	+0165
+> fold	0165	+0164
+> fold	0166	+0167
+> fold	0167	+0166
+> fold	0168	+0169
+> fold	0169	+0168
+> fold	016A	+016B
+> fold	016B	+016A
+> fold	016C	+016D
+> fold	016D	+016C
+> fold	016E	+016F
+> fold	016F	+016E
+> fold	0170	+0171
+> fold	0171	+0170
+> fold	0172	+0173
+> fold	0173	+0172
+> fold	0174	+0175
+> fold	0175	+0174
+> fold	0176	+0177
+> fold	0177	+0176
+> fold	0179	+017A
+> fold	017A	+0179
+> fold	017B	+017C
+> fold	017C	+017B
+> fold	017D	+017E
+> fold	017E	+017D
+> fold	0180	+0243
+> fold	0243	+0180
+> fold	0181	+0253
+> fold	0253	+0181
+> fold	0182	+0183
+> fold	0183	+0182
+> fold	0184	+0185
+> fold	0185	+0184
+> fold	0186	+0254
+> fold	0254	+0186
+> fold	0187	+0188
+> fold	0188	+0187
+> fold	0189	+0256
+> fold	0256	+0189
+> fold	018A	+0257
+> fold	0257	+018A
+> fold	018B	+018C
+> fold	018C	+018B
+> fold	018E	+01DD
+> fold	01DD	+018E
+> fold	018F	+0259
+> fold	0259	+018F
+> fold	0190	+025B
+> fold	025B	+0190
+> fold	0191	+0192
+> fold	0192	+0191
+> fold	0193	+0260
+> fold	0260	+0193
+> fold	0194	+0263
+> fold	0263	+0194
+> fold	0195	+01F6
+> fold	01F6	+0195
+> fold	0196	+0269
+> fold	0269	+0196
+> fold	0197	+0268
+> fold	0268	+0197
+> fold	0198	+0199
+> fold	0199	+0198
+> fold	019A	+023D
+> fold	023D	+019A
+> fold	019B	-A7DC
+> fold	A7DC	-019B
+> fold	019C	+026F
+> fold	026F	+019C
+> fold	019D	+0272
+> fold	0272	+019D
+> fold	019E	+0220
+> fold	0220	+019E
+> fold	019F	+0275
+> fold	0275	+019F
+> fold	01A0	+01A1
+> fold	01A1	+01A0
+> fold	01A2	+01A3
+> fold	01A3	+01A2
+> fold	01A4	+01A5
+> fold	01A5	+01A4
+> fold	01A6	+0280
+> fold	0280	+01A6
+> fold	01A7	+01A8
+> fold	01A8	+01A7
+> fold	01A9	+0283
+> fold	0283	+01A9
+> fold	01AC	+01AD
+> fold	01AD	+01AC
+> fold	01AE	+0288
+> fold	0288	+01AE
+> fold	01AF	+01B0
+> fold	01B0	+01AF
+> fold	01B1	+028A
+> fold	028A	+01B1
+> fold	01B2	+028B
+> fold	028B	+01B2
+> fold	01B3	+01B4
+> fold	01B4	+01B3
+> fold	01B5	+01B6
+> fold	01B6	+01B5
+> fold	01B7	+0292
+> fold	0292	+01B7
+> fold	01B8	+01B9
+> fold	01B9	+01B8
+> fold	01BC	+01BD
+> fold	01BD	+01BC
+> fold	01BF	+01F7
+> fold	01F7	+01BF
+> fold	01C4	+01C5 +01C6
+> fold	01C5	+01C4 +01C6
+> fold	01C6	+01C4 +01C5
+> fold	01C7	+01C8 +01C9
+> fold	01C8	+01C7 +01C9
+> fold	01C9	+01C7 +01C8
+> fold	01CA	+01CB +01CC
+> fold	01CB	+01CA +01CC
+> fold	01CC	+01CA +01CB
+> fold	01CD	+01CE
+> fold	01CE	+01CD
+> fold	01CF	+01D0
+> fold	01D0	+01CF
+> fold	01D1	+01D2
+> fold	01D2	+01D1
+> fold	01D3	+01D4
+> fold	01D4	+01D3
+> fold	01D5	+01D6
+> fold	01D6	+01D5
+> fold	01D7	+01D8
+> fold	01D8	+01D7
+> fold	01D9	+01DA
+> fold	01DA	+01D9
+> fold	01DB	+01DC
+> fold	01DC	+01DB
+> fold	01DE	+01DF
+> fold	01DF	+01DE
+> fold	01E0	+01E1
+> fold	01E1	+01E0
+> fold	01E2	+01E3
+> fold	01E3	+01E2
+> fold	01E4	+01E5
+> fold	01E5	+01E4
+> fold	01E6	+01E7
+> fold	01E7	+01E6
+> fold	01E8	+01E9
+> fold	01E9	+01E8
+> fold	01EA	+01EB
+> fold	01EB	+01EA
+> fold	01EC	+01ED
+> fold	01ED	+01EC
+> fold	01EE	+01EF
+> fold	01EF	+01EE
+> fold	01F1	+01F2 +01F3
+> fold	01F2	+01F1 +01F3
+> fold	01F3	+01F1 +01F2
+> fold	01F4	+01F5
+> fold	01F5	+01F4
+> fold	01F8	+01F9
+> fold	01F9	+01F8
+> fold	01FA	+01FB
+> fold	01FB	+01FA
+> fold	01FC	+01FD
+> fold	01FD	+01FC
+> fold	01FE	+01FF
+> fold	01FF	+01FE
+> fold	0200	+0201
+> fold	0201	+0200
+> fold	0202	+0203
+> fold	0203	+0202
+> fold	0204	+0205
+> fold	0205	+0204
+> fold	0206	+0207
+> fold	0207	+0206
+> fold	0208	+0209
+> fold	0209	+0208
+> fold	020A	+020B
+> fold	020B	+020A
+> fold	020C	+020D
+> fold	020D	+020C
+> fold	020E	+020F
+> fold	020F	+020E
+> fold	0210	+0211
+> fold	0211	+0210
+> fold	0212	+0213
+> fold	0213	+0212
+> fold	0214	+0215
+> fold	0215	+0214
+> fold	0216	+0217
+> fold	0217	+0216
+> fold	0218	+0219
+> fold	0219	+0218
+> fold	021A	+021B
+> fold	021B	+021A
+> fold	021C	+021D
+> fold	021D	+021C
+> fold	021E	+021F
+> fold	021F	+021E
+> fold	0222	+0223
+> fold	0223	+0222
+> fold	0224	+0225
+> fold	0225	+0224
+> fold	0226	+0227
+> fold	0227	+0226
+> fold	0228	+0229
+> fold	0229	+0228
+> fold	022A	+022B
+> fold	022B	+022A
+> fold	022C	+022D
+> fold	022D	+022C
+> fold	022E	+022F
+> fold	022F	+022E
+> fold	0230	+0231
+> fold	0231	+0230
+> fold	0232	+0233
+> fold	0233	+0232
+> fold	023A	+2C65
+> fold	2C65	+023A
+> fold	023B	+023C
+> fold	023C	+023B
+> fold	023E	+2C66
+> fold	2C66	+023E
+> fold	023F	+2C7E
+> fold	2C7E	+023F
+> fold	0240	+2C7F
+> fold	2C7F	+0240
+> fold	0241	+0242
+> fold	0242	+0241
+> fold	0244	+0289
+> fold	0289	+0244
+> fold	0245	+028C
+> fold	028C	+0245
+> fold	0246	+0247
+> fold	0247	+0246
+> fold	0248	+0249
+> fold	0249	+0248
+> fold	024A	+024B
+> fold	024B	+024A
+> fold	024C	+024D
+> fold	024D	+024C
+> fold	024E	+024F
+> fold	024F	+024E
+> fold	0250	+2C6F
+> fold	2C6F	+0250
+> fold	0251	+2C6D
+> fold	2C6D	+0251
+> fold	0252	-2C70
+> fold	2C70	-0252
+> fold	025C	-A7AB
+> fold	A7AB	-025C
+> fold	0261	-A7AC
+> fold	A7AC	-0261
+> fold	0264	-A7CB
+> fold	A7CB	-0264
+> fold	0265	-A78D
+> fold	A78D	-0265
+> fold	0266	-A7AA
+> fold	A7AA	-0266
+> fold	026A	-A7AE
+> fold	A7AE	-026A
+> fold	026B	+2C62
+> fold	2C62	+026B
+> fold	026C	-A7AD
+> fold	A7AD	-026C
+> fold	0271	+2C6E
+> fold	2C6E	+0271
+> fold	027D	+2C64
+> fold	2C64	+027D
+> fold	0282	-A7C5
+> fold	A7C5	-0282
+> fold	0287	-A7B1
+> fold	A7B1	-0287
+> fold	029D	-A7B2
+> fold	A7B2	-029D
+> fold	029E	-A7B0
+> fold	A7B0	-029E
+> fold	0345	-0399 -03B9 -1FBE
+> fold	0399	-0345 +03B9 +1FBE
+> fold	03B9	-0345 +0399 +1FBE
+> fold	1FBE	-0345 +0399 +03B9
+> fold	0370	+0371
+> fold	0371	+0370
+> fold	0372	+0373
+> fold	0373	+0372
+> fold	0376	+0377
+> fold	0377	+0376
+> fold	037B	+03FD
+> fold	03FD	+037B
+> fold	037C	+03FE
+> fold	03FE	+037C
+> fold	037D	+03FF
+> fold	03FF	+037D
+> fold	037F	-03F3
+> fold	03F3	-037F
+> fold	0386	+03AC
+> fold	03AC	+0386
+> fold	0388	+03AD
+> fold	03AD	+0388
+> fold	0389	+03AE
+> fold	03AE	+0389
+> fold	038A	+03AF
+> fold	03AF	+038A
+> fold	038C	+03CC
+> fold	03CC	+038C
+> fold	038E	+03CD
+> fold	03CD	+038E
+> fold	038F	+03CE
+> fold	03CE	+038F
+> fold	0391	+03B1
+> fold	03B1	+0391
+> fold	0392	+03B2 -03D0
+> fold	03B2	+0392 -03D0
+> fold	03D0	-0392 -03B2
+> fold	0393	+03B3
+> fold	03B3	+0393
+> fold	0394	+03B4
+> fold	03B4	+0394
+> fold	0395	+03B5 +03F5
+> fold	03B5	+0395 +03F5
+> fold	03F5	+0395 +03B5
+> fold	0396	+03B6
+> fold	03B6	+0396
+> fold	0397	+03B7
+> fold	03B7	+0397
+> fold	0398	+03B8 -03D1 -03F4
+> fold	03B8	+0398 -03D1 -03F4
+> fold	03D1	-0398 -03B8 +03F4
+> fold	03F4	-0398 -03B8 +03D1
+> fold	039A	+03BA -03F0
+> fold	03BA	+039A -03F0
+> fold	03F0	-039A -03BA
+> fold	039B	+03BB
+> fold	03BB	+039B
+> fold	039D	+03BD
+> fold	03BD	+039D
+> fold	039E	+03BE
+> fold	03BE	+039E
+> fold	039F	+03BF
+> fold	03BF	+039F
+> fold	03A0	+03C0 -03D6
+> fold	03C0	+03A0 -03D6
+> fold	03D6	-03A0 -03C0
+> fold	03A1	+03C1 -03F1
+> fold	03C1	+03A1 -03F1
+> fold	03F1	-03A1 -03C1
+> fold	03A3	+03C2 +03C3
+> fold	03C2	+03A3 +03C3
+> fold	03C3	+03A3 +03C2
+> fold	03A4	+03C4
+> fold	03C4	+03A4
+> fold	03A5	+03C5
+> fold	03C5	+03A5
+> fold	03A6	+03C6 -03D5
+> fold	03C6	+03A6 -03D5
+> fold	03D5	-03A6 -03C6
+> fold	03A7	+03C7
+> fold	03C7	+03A7
+> fold	03A8	+03C8
+> fold	03C8	+03A8
+> fold	03A9	+03C9 +2126
+> fold	03C9	+03A9 +2126
+> fold	2126	+03A9 +03C9
+> fold	03AA	+03CA
+> fold	03CA	+03AA
+> fold	03AB	+03CB
+> fold	03CB	+03AB
+> fold	03CF	+03D7
+> fold	03D7	+03CF
+> fold	03D8	+03D9
+> fold	03D9	+03D8
+> fold	03DA	+03DB
+> fold	03DB	+03DA
+> fold	03DC	+03DD
+> fold	03DD	+03DC
+> fold	03DE	+03DF
+> fold	03DF	+03DE
+> fold	03E0	+03E1
+> fold	03E1	+03E0
+> fold	03E2	+03E3
+> fold	03E3	+03E2
+> fold	03E4	+03E5
+> fold	03E5	+03E4
+> fold	03E6	+03E7
+> fold	03E7	+03E6
+> fold	03E8	+03E9
+> fold	03E9	+03E8
+> fold	03EA	+03EB
+> fold	03EB	+03EA
+> fold	03EC	+03ED
+> fold	03ED	+03EC
+> fold	03EE	+03EF
+> fold	03EF	+03EE
+> fold	03F2	+03F9
+> fold	03F9	+03F2
+> fold	03F7	+03F8
+> fold	03F8	+03F7
+> fold	03FA	+03FB
+> fold	03FB	+03FA
+> fold	0400	+0450
+> fold	0450	+0400
+> fold	0401	+0451
+> fold	0451	+0401
+> fold	0402	+0452
+> fold	0452	+0402
+> fold	0403	+0453
+> fold	0453	+0403
+> fold	0404	+0454
+> fold	0454	+0404
+> fold	0405	+0455
+> fold	0455	+0405
+> fold	0406	+0456
+> fold	0456	+0406
+> fold	0407	+0457
+> fold	0457	+0407
+> fold	0408	+0458
+> fold	0458	+0408
+> fold	0409	+0459
+> fold	0459	+0409
+> fold	040A	+045A
+> fold	045A	+040A
+> fold	040B	+045B
+> fold	045B	+040B
+> fold	040C	+045C
+> fold	045C	+040C
+> fold	040D	+045D
+> fold	045D	+040D
+> fold	040E	+045E
+> fold	045E	+040E
+> fold	040F	+045F
+> fold	045F	+040F
+> fold	0410	+0430
+> fold	0430	+0410
+> fold	0411	+0431
+> fold	0431	+0411
+> fold	0412	+0432 -1C80
+> fold	0432	+0412 -1C80
+> fold	1C80	-0412 -0432
+> fold	0413	+0433
+> fold	0433	+0413
+> fold	0414	+0434 -1C81
+> fold	0434	+0414 -1C81
+> fold	1C81	-0414 -0434
+> fold	0415	+0435
+> fold	0435	+0415
+> fold	0416	+0436
+> fold	0436	+0416
+> fold	0417	+0437
+> fold	0437	+0417
+> fold	0418	+0438
+> fold	0438	+0418
+> fold	0419	+0439
+> fold	0439	+0419
+> fold	041A	+043A
+> fold	043A	+041A
+> fold	041B	+043B
+> fold	043B	+041B
+> fold	041C	+043C
+> fold	043C	+041C
+> fold	041D	+043D
+> fold	043D	+041D
+> fold	041E	+043E -1C82
+> fold	043E	+041E -1C82
+> fold	1C82	-041E -043E
+> fold	041F	+043F
+> fold	043F	+041F
+> fold	0420	+0440
+> fold	0440	+0420
+> fold	0421	+0441 -1C83
+> fold	0441	+0421 -1C83
+> fold	1C83	-0421 -0441
+> fold	0422	+0442 -1C84 -1C85
+> fold	0442	+0422 -1C84 -1C85
+> fold	1C84	-0422 -0442 +1C85
+> fold	1C85	-0422 -0442 +1C84
+> fold	0423	+0443
+> fold	0443	+0423
+> fold	0424	+0444
+> fold	0444	+0424
+> fold	0425	+0445
+> fold	0445	+0425
+> fold	0426	+0446
+> fold	0446	+0426
+> fold	0427	+0447
+> fold	0447	+0427
+> fold	0428	+0448
+> fold	0448	+0428
+> fold	0429	+0449
+> fold	0449	+0429
+> fold	042A	+044A -1C86
+> fold	044A	+042A -1C86
+> fold	1C86	-042A -044A
+> fold	042B	+044B
+> fold	044B	+042B
+> fold	042C	+044C
+> fold	044C	+042C
+> fold	042D	+044D
+> fold	044D	+042D
+> fold	042E	+044E
+> fold	044E	+042E
+> fold	042F	+044F
+> fold	044F	+042F
+> fold	0460	+0461
+> fold	0461	+0460
+> fold	0462	+0463 -1C87
+> fold	0463	+0462 -1C87
+> fold	1C87	-0462 -0463
+> fold	0464	+0465
+> fold	0465	+0464
+> fold	0466	+0467
+> fold	0467	+0466
+> fold	0468	+0469
+> fold	0469	+0468
+> fold	046A	+046B
+> fold	046B	+046A
+> fold	046C	+046D
+> fold	046D	+046C
+> fold	046E	+046F
+> fold	046F	+046E
+> fold	0470	+0471
+> fold	0471	+0470
+> fold	0472	+0473
+> fold	0473	+0472
+> fold	0474	+0475
+> fold	0475	+0474
+> fold	0476	+0477
+> fold	0477	+0476
+> fold	0478	+0479
+> fold	0479	+0478
+> fold	047A	+047B
+> fold	047B	+047A
+> fold	047C	+047D
+> fold	047D	+047C
+> fold	047E	+047F
+> fold	047F	+047E
+> fold	0480	+0481
+> fold	0481	+0480
+> fold	048A	+048B
+> fold	048B	+048A
+> fold	048C	+048D
+> fold	048D	+048C
+> fold	048E	+048F
+> fold	048F	+048E
+> fold	0490	+0491
+> fold	0491	+0490
+> fold	0492	+0493
+> fold	0493	+0492
+> fold	0494	+0495
+> fold	0495	+0494
+> fold	0496	+0497
+> fold	0497	+0496
+> fold	0498	+0499
+> fold	0499	+0498
+> fold	049A	+049B
+> fold	049B	+049A
+> fold	049C	+049D
+> fold	049D	+049C
+> fold	049E	+049F
+> fold	049F	+049E
+> fold	04A0	+04A1
+> fold	04A1	+04A0
+> fold	04A2	+04A3
+> fold	04A3	+04A2
+> fold	04A4	+04A5
+> fold	04A5	+04A4
+> fold	04A6	+04A7
+> fold	04A7	+04A6
+> fold	04A8	+04A9
+> fold	04A9	+04A8
+> fold	04AA	+04AB
+> fold	04AB	+04AA
+> fold	04AC	+04AD
+> fold	04AD	+04AC
+> fold	04AE	+04AF
+> fold	04AF	+04AE
+> fold	04B0	+04B1
+> fold	04B1	+04B0
+> fold	04B2	+04B3
+> fold	04B3	+04B2
+> fold	04B4	+04B5
+> fold	04B5	+04B4
+> fold	04B6	+04B7
+> fold	04B7	+04B6
+> fold	04B8	+04B9
+> fold	04B9	+04B8
+> fold	04BA	+04BB
+> fold	04BB	+04BA
+> fold	04BC	+04BD
+> fold	04BD	+04BC
+> fold	04BE	+04BF
+> fold	04BF	+04BE
+> fold	04C0	+04CF
+> fold	04CF	+04C0
+> fold	04C1	+04C2
+> fold	04C2	+04C1
+> fold	04C3	+04C4
+> fold	04C4	+04C3
+> fold	04C5	+04C6
+> fold	04C6	+04C5
+> fold	04C7	+04C8
+> fold	04C8	+04C7
+> fold	04C9	+04CA
+> fold	04CA	+04C9
+> fold	04CB	+04CC
+> fold	04CC	+04CB
+> fold	04CD	+04CE
+> fold	04CE	+04CD
+> fold	04D0	+04D1
+> fold	04D1	+04D0
+> fold	04D2	+04D3
+> fold	04D3	+04D2
+> fold	04D4	+04D5
+> fold	04D5	+04D4
+> fold	04D6	+04D7
+> fold	04D7	+04D6
+> fold	04D8	+04D9
+> fold	04D9	+04D8
+> fold	04DA	+04DB
+> fold	04DB	+04DA
+> fold	04DC	+04DD
+> fold	04DD	+04DC
+> fold	04DE	+04DF
+> fold	04DF	+04DE
+> fold	04E0	+04E1
+> fold	04E1	+04E0
+> fold	04E2	+04E3
+> fold	04E3	+04E2
+> fold	04E4	+04E5
+> fold	04E5	+04E4
+> fold	04E6	+04E7
+> fold	04E7	+04E6
+> fold	04E8	+04E9
+> fold	04E9	+04E8
+> fold	04EA	+04EB
+> fold	04EB	+04EA
+> fold	04EC	+04ED
+> fold	04ED	+04EC
+> fold	04EE	+04EF
+> fold	04EF	+04EE
+> fold	04F0	+04F1
+> fold	04F1	+04F0
+> fold	04F2	+04F3
+> fold	04F3	+04F2
+> fold	04F4	+04F5
+> fold	04F5	+04F4
+> fold	04F6	+04F7
+> fold	04F7	+04F6
+> fold	04F8	+04F9
+> fold	04F9	+04F8
+> fold	04FA	+04FB
+> fold	04FB	+04FA
+> fold	04FC	+04FD
+> fold	04FD	+04FC
+> fold	04FE	+04FF
+> fold	04FF	+04FE
+> fold	0500	+0501
+> fold	0501	+0500
+> fold	0502	+0503
+> fold	0503	+0502
+> fold	0504	+0505
+> fold	0505	+0504
+> fold	0506	+0507
+> fold	0507	+0506
+> fold	0508	+0509
+> fold	0509	+0508
+> fold	050A	+050B
+> fold	050B	+050A
+> fold	050C	+050D
+> fold	050D	+050C
+> fold	050E	+050F
+> fold	050F	+050E
+> fold	0510	+0511
+> fold	0511	+0510
+> fold	0512	+0513
+> fold	0513	+0512
+> fold	0514	+0515
+> fold	0515	+0514
+> fold	0516	+0517
+> fold	0517	+0516
+> fold	0518	+0519
+> fold	0519	+0518
+> fold	051A	+051B
+> fold	051B	+051A
+> fold	051C	+051D
+> fold	051D	+051C
+> fold	051E	+051F
+> fold	051F	+051E
+> fold	0520	+0521
+> fold	0521	+0520
+> fold	0522	+0523
+> fold	0523	+0522
+> fold	0524	+0525
+> fold	0525	+0524
+> fold	0526	+0527
+> fold	0527	+0526
+> fold	0528	+0529
+> fold	0529	+0528
+> fold	052A	+052B
+> fold	052B	+052A
+> fold	052C	+052D
+> fold	052D	+052C
+> fold	052E	+052F
+> fold	052F	+052E
+> fold	0531	+0561
+> fold	0561	+0531
+> fold	0532	+0562
+> fold	0562	+0532
+> fold	0533	+0563
+> fold	0563	+0533
+> fold	0534	+0564
+> fold	0564	+0534
+> fold	0535	+0565
+> fold	0565	+0535
+> fold	0536	+0566
+> fold	0566	+0536
+> fold	0537	+0567
+> fold	0567	+0537
+> fold	0538	+0568
+> fold	0568	+0538
+> fold	0539	+0569
+> fold	0569	+0539
+> fold	053A	+056A
+> fold	056A	+053A
+> fold	053B	+056B
+> fold	056B	+053B
+> fold	053C	+056C
+> fold	056C	+053C
+> fold	053D	+056D
+> fold	056D	+053D
+> fold	053E	+056E
+> fold	056E	+053E
+> fold	053F	+056F
+> fold	056F	+053F
+> fold	0540	+0570
+> fold	0570	+0540
+> fold	0541	+0571
+> fold	0571	+0541
+> fold	0542	+0572
+> fold	0572	+0542
+> fold	0543	+0573
+> fold	0573	+0543
+> fold	0544	+0574
+> fold	0574	+0544
+> fold	0545	+0575
+> fold	0575	+0545
+> fold	0546	+0576
+> fold	0576	+0546
+> fold	0547	+0577
+> fold	0577	+0547
+> fold	0548	+0578
+> fold	0578	+0548
+> fold	0549	+0579
+> fold	0579	+0549
+> fold	054A	+057A
+> fold	057A	+054A
+> fold	054B	+057B
+> fold	057B	+054B
+> fold	054C	+057C
+> fold	057C	+054C
+> fold	054D	+057D
+> fold	057D	+054D
+> fold	054E	+057E
+> fold	057E	+054E
+> fold	054F	+057F
+> fold	057F	+054F
+> fold	0550	+0580
+> fold	0580	+0550
+> fold	0551	+0581
+> fold	0581	+0551
+> fold	0552	+0582
+> fold	0582	+0552
+> fold	0553	+0583
+> fold	0583	+0553
+> fold	0554	+0584
+> fold	0584	+0554
+> fold	0555	+0585
+> fold	0585	+0555
+> fold	0556	+0586
+> fold	0586	+0556
+> fold	10A0	+2D00
+> fold	2D00	+10A0
+> fold	10A1	+2D01
+> fold	2D01	+10A1
+> fold	10A2	+2D02
+> fold	2D02	+10A2
+> fold	10A3	+2D03
+> fold	2D03	+10A3
+> fold	10A4	+2D04
+> fold	2D04	+10A4
+> fold	10A5	+2D05
+> fold	2D05	+10A5
+> fold	10A6	+2D06
+> fold	2D06	+10A6
+> fold	10A7	+2D07
+> fold	2D07	+10A7
+> fold	10A8	+2D08
+> fold	2D08	+10A8
+> fold	10A9	+2D09
+> fold	2D09	+10A9
+> fold	10AA	+2D0A
+> fold	2D0A	+10AA
+> fold	10AB	+2D0B
+> fold	2D0B	+10AB
+> fold	10AC	+2D0C
+> fold	2D0C	+10AC
+> fold	10AD	+2D0D
+> fold	2D0D	+10AD
+> fold	10AE	+2D0E
+> fold	2D0E	+10AE
+> fold	10AF	+2D0F
+> fold	2D0F	+10AF
+> fold	10B0	+2D10
+> fold	2D10	+10B0
+> fold	10B1	+2D11
+> fold	2D11	+10B1
+> fold	10B2	+2D12
+> fold	2D12	+10B2
+> fold	10B3	+2D13
+> fold	2D13	+10B3
+> fold	10B4	+2D14
+> fold	2D14	+10B4
+> fold	10B5	+2D15
+> fold	2D15	+10B5
+> fold	10B6	+2D16
+> fold	2D16	+10B6
+> fold	10B7	+2D17
+> fold	2D17	+10B7
+> fold	10B8	+2D18
+> fold	2D18	+10B8
+> fold	10B9	+2D19
+> fold	2D19	+10B9
+> fold	10BA	+2D1A
+> fold	2D1A	+10BA
+> fold	10BB	+2D1B
+> fold	2D1B	+10BB
+> fold	10BC	+2D1C
+> fold	2D1C	+10BC
+> fold	10BD	+2D1D
+> fold	2D1D	+10BD
+> fold	10BE	+2D1E
+> fold	2D1E	+10BE
+> fold	10BF	+2D1F
+> fold	2D1F	+10BF
+> fold	10C0	+2D20
+> fold	2D20	+10C0
+> fold	10C1	+2D21
+> fold	2D21	+10C1
+> fold	10C2	+2D22
+> fold	2D22	+10C2
+> fold	10C3	+2D23
+> fold	2D23	+10C3
+> fold	10C4	+2D24
+> fold	2D24	+10C4
+> fold	10C5	+2D25
+> fold	2D25	+10C5
+> fold	10C7	+2D27
+> fold	2D27	+10C7
+> fold	10CD	+2D2D
+> fold	2D2D	+10CD
+> fold	10D0	-1C90
+> fold	1C90	-10D0
+> fold	10D1	-1C91
+> fold	1C91	-10D1
+> fold	10D2	-1C92
+> fold	1C92	-10D2
+> fold	10D3	-1C93
+> fold	1C93	-10D3
+> fold	10D4	-1C94
+> fold	1C94	-10D4
+> fold	10D5	-1C95
+> fold	1C95	-10D5
+> fold	10D6	-1C96
+> fold	1C96	-10D6
+> fold	10D7	-1C97
+> fold	1C97	-10D7
+> fold	10D8	-1C98
+> fold	1C98	-10D8
+> fold	10D9	-1C99
+> fold	1C99	-10D9
+> fold	10DA	-1C9A
+> fold	1C9A	-10DA
+> fold	10DB	-1C9B
+> fold	1C9B	-10DB
+> fold	10DC	-1C9C
+> fold	1C9C	-10DC
+> fold	10DD	-1C9D
+> fold	1C9D	-10DD
+> fold	10DE	-1C9E
+> fold	1C9E	-10DE
+> fold	10DF	-1C9F
+> fold	1C9F	-10DF
+> fold	10E0	-1CA0
+> fold	1CA0	-10E0
+> fold	10E1	-1CA1
+> fold	1CA1	-10E1
+> fold	10E2	-1CA2
+> fold	1CA2	-10E2
+> fold	10E3	-1CA3
+> fold	1CA3	-10E3
+> fold	10E4	-1CA4
+> fold	1CA4	-10E4
+> fold	10E5	-1CA5
+> fold	1CA5	-10E5
+> fold	10E6	-1CA6
+> fold	1CA6	-10E6
+> fold	10E7	-1CA7
+> fold	1CA7	-10E7
+> fold	10E8	-1CA8
+> fold	1CA8	-10E8
+> fold	10E9	-1CA9
+> fold	1CA9	-10E9
+> fold	10EA	-1CAA
+> fold	1CAA	-10EA
+> fold	10EB	-1CAB
+> fold	1CAB	-10EB
+> fold	10EC	-1CAC
+> fold	1CAC	-10EC
+> fold	10ED	-1CAD
+> fold	1CAD	-10ED
+> fold	10EE	-1CAE
+> fold	1CAE	-10EE
+> fold	10EF	-1CAF
+> fold	1CAF	-10EF
+> fold	10F0	-1CB0
+> fold	1CB0	-10F0
+> fold	10F1	-1CB1
+> fold	1CB1	-10F1
+> fold	10F2	-1CB2
+> fold	1CB2	-10F2
+> fold	10F3	-1CB3
+> fold	1CB3	-10F3
+> fold	10F4	-1CB4
+> fold	1CB4	-10F4
+> fold	10F5	-1CB5
+> fold	1CB5	-10F5
+> fold	10F6	-1CB6
+> fold	1CB6	-10F6
+> fold	10F7	-1CB7
+> fold	1CB7	-10F7
+> fold	10F8	-1CB8
+> fold	1CB8	-10F8
+> fold	10F9	-1CB9
+> fold	1CB9	-10F9
+> fold	10FA	-1CBA
+> fold	1CBA	-10FA
+> fold	10FD	+1CBD
+> fold	1CBD	+10FD
+> fold	10FE	+1CBE
+> fold	1CBE	+10FE
+> fold	10FF	+1CBF
+> fold	1CBF	+10FF
+> fold	13A0	-AB70
+> fold	AB70	-13A0
+> fold	13A1	-AB71
+> fold	AB71	-13A1
+> fold	13A2	-AB72
+> fold	AB72	-13A2
+> fold	13A3	-AB73
+> fold	AB73	-13A3
+> fold	13A4	-AB74
+> fold	AB74	-13A4
+> fold	13A5	-AB75
+> fold	AB75	-13A5
+> fold	13A6	-AB76
+> fold	AB76	-13A6
+> fold	13A7	-AB77
+> fold	AB77	-13A7
+> fold	13A8	-AB78
+> fold	AB78	-13A8
+> fold	13A9	-AB79
+> fold	AB79	-13A9
+> fold	13AA	-AB7A
+> fold	AB7A	-13AA
+> fold	13AB	-AB7B
+> fold	AB7B	-13AB
+> fold	13AC	-AB7C
+> fold	AB7C	-13AC
+> fold	13AD	-AB7D
+> fold	AB7D	-13AD
+> fold	13AE	-AB7E
+> fold	AB7E	-13AE
+> fold	13AF	-AB7F
+> fold	AB7F	-13AF
+> fold	13B0	-AB80
+> fold	AB80	-13B0
+> fold	13B1	-AB81
+> fold	AB81	-13B1
+> fold	13B2	-AB82
+> fold	AB82	-13B2
+> fold	13B3	-AB83
+> fold	AB83	-13B3
+> fold	13B4	-AB84
+> fold	AB84	-13B4
+> fold	13B5	-AB85
+> fold	AB85	-13B5
+> fold	13B6	-AB86
+> fold	AB86	-13B6
+> fold	13B7	-AB87
+> fold	AB87	-13B7
+> fold	13B8	-AB88
+> fold	AB88	-13B8
+> fold	13B9	-AB89
+> fold	AB89	-13B9
+> fold	13BA	-AB8A
+> fold	AB8A	-13BA
+> fold	13BB	-AB8B
+> fold	AB8B	-13BB
+> fold	13BC	-AB8C
+> fold	AB8C	-13BC
+> fold	13BD	-AB8D
+> fold	AB8D	-13BD
+> fold	13BE	-AB8E
+> fold	AB8E	-13BE
+> fold	13BF	-AB8F
+> fold	AB8F	-13BF
+> fold	13C0	-AB90
+> fold	AB90	-13C0
+> fold	13C1	-AB91
+> fold	AB91	-13C1
+> fold	13C2	-AB92
+> fold	AB92	-13C2
+> fold	13C3	-AB93
+> fold	AB93	-13C3
+> fold	13C4	-AB94
+> fold	AB94	-13C4
+> fold	13C5	-AB95
+> fold	AB95	-13C5
+> fold	13C6	-AB96
+> fold	AB96	-13C6
+> fold	13C7	-AB97
+> fold	AB97	-13C7
+> fold	13C8	-AB98
+> fold	AB98	-13C8
+> fold	13C9	-AB99
+> fold	AB99	-13C9
+> fold	13CA	-AB9A
+> fold	AB9A	-13CA
+> fold	13CB	-AB9B
+> fold	AB9B	-13CB
+> fold	13CC	-AB9C
+> fold	AB9C	-13CC
+> fold	13CD	-AB9D
+> fold	AB9D	-13CD
+> fold	13CE	-AB9E
+> fold	AB9E	-13CE
+> fold	13CF	-AB9F
+> fold	AB9F	-13CF
+> fold	13D0	-ABA0
+> fold	ABA0	-13D0
+> fold	13D1	-ABA1
+> fold	ABA1	-13D1
+> fold	13D2	-ABA2
+> fold	ABA2	-13D2
+> fold	13D3	-ABA3
+> fold	ABA3	-13D3
+> fold	13D4	-ABA4
+> fold	ABA4	-13D4
+> fold	13D5	-ABA5
+> fold	ABA5	-13D5
+> fold	13D6	-ABA6
+> fold	ABA6	-13D6
+> fold	13D7	-ABA7
+> fold	ABA7	-13D7
+> fold	13D8	-ABA8
+> fold	ABA8	-13D8
+> fold	13D9	-ABA9
+> fold	ABA9	-13D9
+> fold	13DA	-ABAA
+> fold	ABAA	-13DA
+> fold	13DB	-ABAB
+> fold	ABAB	-13DB
+> fold	13DC	-ABAC
+> fold	ABAC	-13DC
+> fold	13DD	-ABAD
+> fold	ABAD	-13DD
+> fold	13DE	-ABAE
+> fold	ABAE	-13DE
+> fold	13DF	-ABAF
+> fold	ABAF	-13DF
+> fold	13E0	-ABB0
+> fold	ABB0	-13E0
+> fold	13E1	-ABB1
+> fold	ABB1	-13E1
+> fold	13E2	-ABB2
+> fold	ABB2	-13E2
+> fold	13E3	-ABB3
+> fold	ABB3	-13E3
+> fold	13E4	-ABB4
+> fold	ABB4	-13E4
+> fold	13E5	-ABB5
+> fold	ABB5	-13E5
+> fold	13E6	-ABB6
+> fold	ABB6	-13E6
+> fold	13E7	-ABB7
+> fold	ABB7	-13E7
+> fold	13E8	-ABB8
+> fold	ABB8	-13E8
+> fold	13E9	-ABB9
+> fold	ABB9	-13E9
+> fold	13EA	-ABBA
+> fold	ABBA	-13EA
+> fold	13EB	-ABBB
+> fold	ABBB	-13EB
+> fold	13EC	-ABBC
+> fold	ABBC	-13EC
+> fold	13ED	-ABBD
+> fold	ABBD	-13ED
+> fold	13EE	-ABBE
+> fold	ABBE	-13EE
+> fold	13EF	-ABBF
+> fold	ABBF	-13EF
+> fold	13F0	-13F8
+> fold	13F8	-13F0
+> fold	13F1	-13F9
+> fold	13F9	-13F1
+> fold	13F2	-13FA
+> fold	13FA	-13F2
+> fold	13F3	-13FB
+> fold	13FB	-13F3
+> fold	13F4	-13FC
+> fold	13FC	-13F4
+> fold	13F5	+13FD
+> fold	13FD	+13F5
+> fold	1C88	-A64A -A64B
+> fold	A64A	-1C88 +A64B
+> fold	A64B	-1C88 +A64A
+> fold	1C89	+1C8A
+> fold	1C8A	+1C89
+> fold	1D79	+A77D
+> fold	A77D	+1D79
+> fold	1D7D	+2C63
+> fold	2C63	+1D7D
+> fold	1D8E	-A7C6
+> fold	A7C6	-1D8E
+> fold	1E00	+1E01
+> fold	1E01	+1E00
+> fold	1E02	+1E03
+> fold	1E03	+1E02
+> fold	1E04	+1E05
+> fold	1E05	+1E04
+> fold	1E06	+1E07
+> fold	1E07	+1E06
+> fold	1E08	+1E09
+> fold	1E09	+1E08
+> fold	1E0A	+1E0B
+> fold	1E0B	+1E0A
+> fold	1E0C	+1E0D
+> fold	1E0D	+1E0C
+> fold	1E0E	+1E0F
+> fold	1E0F	+1E0E
+> fold	1E10	+1E11
+> fold	1E11	+1E10
+> fold	1E12	+1E13
+> fold	1E13	+1E12
+> fold	1E14	+1E15
+> fold	1E15	+1E14
+> fold	1E16	+1E17
+> fold	1E17	+1E16
+> fold	1E18	+1E19
+> fold	1E19	+1E18
+> fold	1E1A	+1E1B
+> fold	1E1B	+1E1A
+> fold	1E1C	+1E1D
+> fold	1E1D	+1E1C
+> fold	1E1E	+1E1F
+> fold	1E1F	+1E1E
+> fold	1E20	+1E21
+> fold	1E21	+1E20
+> fold	1E22	+1E23
+> fold	1E23	+1E22
+> fold	1E24	+1E25
+> fold	1E25	+1E24
+> fold	1E26	+1E27
+> fold	1E27	+1E26
+> fold	1E28	+1E29
+> fold	1E29	+1E28
+> fold	1E2A	+1E2B
+> fold	1E2B	+1E2A
+> fold	1E2C	+1E2D
+> fold	1E2D	+1E2C
+> fold	1E2E	+1E2F
+> fold	1E2F	+1E2E
+> fold	1E30	+1E31
+> fold	1E31	+1E30
+> fold	1E32	+1E33
+> fold	1E33	+1E32
+> fold	1E34	+1E35
+> fold	1E35	+1E34
+> fold	1E36	+1E37
+> fold	1E37	+1E36
+> fold	1E38	+1E39
+> fold	1E39	+1E38
+> fold	1E3A	+1E3B
+> fold	1E3B	+1E3A
+> fold	1E3C	+1E3D
+> fold	1E3D	+1E3C
+> fold	1E3E	+1E3F
+> fold	1E3F	+1E3E
+> fold	1E40	+1E41
+> fold	1E41	+1E40
+> fold	1E42	+1E43
+> fold	1E43	+1E42
+> fold	1E44	+1E45
+> fold	1E45	+1E44
+> fold	1E46	+1E47
+> fold	1E47	+1E46
+> fold	1E48	+1E49
+> fold	1E49	+1E48
+> fold	1E4A	+1E4B
+> fold	1E4B	+1E4A
+> fold	1E4C	+1E4D
+> fold	1E4D	+1E4C
+> fold	1E4E	+1E4F
+> fold	1E4F	+1E4E
+> fold	1E50	+1E51
+> fold	1E51	+1E50
+> fold	1E52	+1E53
+> fold	1E53	+1E52
+> fold	1E54	+1E55
+> fold	1E55	+1E54
+> fold	1E56	+1E57
+> fold	1E57	+1E56
+> fold	1E58	+1E59
+> fold	1E59	+1E58
+> fold	1E5A	+1E5B
+> fold	1E5B	+1E5A
+> fold	1E5C	+1E5D
+> fold	1E5D	+1E5C
+> fold	1E5E	+1E5F
+> fold	1E5F	+1E5E
+> fold	1E60	+1E61 -1E9B
+> fold	1E61	+1E60 -1E9B
+> fold	1E9B	-1E60 -1E61
+> fold	1E62	+1E63
+> fold	1E63	+1E62
+> fold	1E64	+1E65
+> fold	1E65	+1E64
+> fold	1E66	+1E67
+> fold	1E67	+1E66
+> fold	1E68	+1E69
+> fold	1E69	+1E68
+> fold	1E6A	+1E6B
+> fold	1E6B	+1E6A
+> fold	1E6C	+1E6D
+> fold	1E6D	+1E6C
+> fold	1E6E	+1E6F
+> fold	1E6F	+1E6E
+> fold	1E70	+1E71
+> fold	1E71	+1E70
+> fold	1E72	+1E73
+> fold	1E73	+1E72
+> fold	1E74	+1E75
+> fold	1E75	+1E74
+> fold	1E76	+1E77
+> fold	1E77	+1E76
+> fold	1E78	+1E79
+> fold	1E79	+1E78
+> fold	1E7A	+1E7B
+> fold	1E7B	+1E7A
+> fold	1E7C	+1E7D
+> fold	1E7D	+1E7C
+> fold	1E7E	+1E7F
+> fold	1E7F	+1E7E
+> fold	1E80	+1E81
+> fold	1E81	+1E80
+> fold	1E82	+1E83
+> fold	1E83	+1E82
+> fold	1E84	+1E85
+> fold	1E85	+1E84
+> fold	1E86	+1E87
+> fold	1E87	+1E86
+> fold	1E88	+1E89
+> fold	1E89	+1E88
+> fold	1E8A	+1E8B
+> fold	1E8B	+1E8A
+> fold	1E8C	+1E8D
+> fold	1E8D	+1E8C
+> fold	1E8E	+1E8F
+> fold	1E8F	+1E8E
+> fold	1E90	+1E91
+> fold	1E91	+1E90
+> fold	1E92	+1E93
+> fold	1E93	+1E92
+> fold	1E94	+1E95
+> fold	1E95	+1E94
+> fold	1EA0	+1EA1
+> fold	1EA1	+1EA0
+> fold	1EA2	+1EA3
+> fold	1EA3	+1EA2
+> fold	1EA4	+1EA5
+> fold	1EA5	+1EA4
+> fold	1EA6	+1EA7
+> fold	1EA7	+1EA6
+> fold	1EA8	+1EA9
+> fold	1EA9	+1EA8
+> fold	1EAA	+1EAB
+> fold	1EAB	+1EAA
+> fold	1EAC	+1EAD
+> fold	1EAD	+1EAC
+> fold	1EAE	+1EAF
+> fold	1EAF	+1EAE
+> fold	1EB0	+1EB1
+> fold	1EB1	+1EB0
+> fold	1EB2	+1EB3
+> fold	1EB3	+1EB2
+> fold	1EB4	+1EB5
+> fold	1EB5	+1EB4
+> fold	1EB6	+1EB7
+> fold	1EB7	+1EB6
+> fold	1EB8	+1EB9
+> fold	1EB9	+1EB8
+> fold	1EBA	+1EBB
+> fold	1EBB	+1EBA
+> fold	1EBC	+1EBD
+> fold	1EBD	+1EBC
+> fold	1EBE	+1EBF
+> fold	1EBF	+1EBE
+> fold	1EC0	+1EC1
+> fold	1EC1	+1EC0
+> fold	1EC2	+1EC3
+> fold	1EC3	+1EC2
+> fold	1EC4	+1EC5
+> fold	1EC5	+1EC4
+> fold	1EC6	+1EC7
+> fold	1EC7	+1EC6
+> fold	1EC8	+1EC9
+> fold	1EC9	+1EC8
+> fold	1ECA	+1ECB
+> fold	1ECB	+1ECA
+> fold	1ECC	+1ECD
+> fold	1ECD	+1ECC
+> fold	1ECE	+1ECF
+> fold	1ECF	+1ECE
+> fold	1ED0	+1ED1
+> fold	1ED1	+1ED0
+> fold	1ED2	+1ED3
+> fold	1ED3	+1ED2
+> fold	1ED4	+1ED5
+> fold	1ED5	+1ED4
+> fold	1ED6	+1ED7
+> fold	1ED7	+1ED6
+> fold	1ED8	+1ED9
+> fold	1ED9	+1ED8
+> fold	1EDA	+1EDB
+> fold	1EDB	+1EDA
+> fold	1EDC	+1EDD
+> fold	1EDD	+1EDC
+> fold	1EDE	+1EDF
+> fold	1EDF	+1EDE
+> fold	1EE0	+1EE1
+> fold	1EE1	+1EE0
+> fold	1EE2	+1EE3
+> fold	1EE3	+1EE2
+> fold	1EE4	+1EE5
+> fold	1EE5	+1EE4
+> fold	1EE6	+1EE7
+> fold	1EE7	+1EE6
+> fold	1EE8	+1EE9
+> fold	1EE9	+1EE8
+> fold	1EEA	+1EEB
+> fold	1EEB	+1EEA
+> fold	1EEC	+1EED
+> fold	1EED	+1EEC
+> fold	1EEE	+1EEF
+> fold	1EEF	+1EEE
+> fold	1EF0	+1EF1
+> fold	1EF1	+1EF0
+> fold	1EF2	+1EF3
+> fold	1EF3	+1EF2
+> fold	1EF4	+1EF5
+> fold	1EF5	+1EF4
+> fold	1EF6	+1EF7
+> fold	1EF7	+1EF6
+> fold	1EF8	+1EF9
+> fold	1EF9	+1EF8
+> fold	1EFA	+1EFB
+> fold	1EFB	+1EFA
+> fold	1EFC	+1EFD
+> fold	1EFD	+1EFC
+> fold	1EFE	+1EFF
+> fold	1EFF	+1EFE
+> fold	1F00	+1F08
+> fold	1F08	+1F00
+> fold	1F01	+1F09
+> fold	1F09	+1F01
+> fold	1F02	+1F0A
+> fold	1F0A	+1F02
+> fold	1F03	+1F0B
+> fold	1F0B	+1F03
+> fold	1F04	+1F0C
+> fold	1F0C	+1F04
+> fold	1F05	+1F0D
+> fold	1F0D	+1F05
+> fold	1F06	+1F0E
+> fold	1F0E	+1F06
+> fold	1F07	+1F0F
+> fold	1F0F	+1F07
+> fold	1F10	+1F18
+> fold	1F18	+1F10
+> fold	1F11	+1F19
+> fold	1F19	+1F11
+> fold	1F12	+1F1A
+> fold	1F1A	+1F12
+> fold	1F13	+1F1B
+> fold	1F1B	+1F13
+> fold	1F14	+1F1C
+> fold	1F1C	+1F14
+> fold	1F15	+1F1D
+> fold	1F1D	+1F15
+> fold	1F20	+1F28
+> fold	1F28	+1F20
+> fold	1F21	+1F29
+> fold	1F29	+1F21
+> fold	1F22	+1F2A
+> fold	1F2A	+1F22
+> fold	1F23	+1F2B
+> fold	1F2B	+1F23
+> fold	1F24	+1F2C
+> fold	1F2C	+1F24
+> fold	1F25	+1F2D
+> fold	1F2D	+1F25
+> fold	1F26	+1F2E
+> fold	1F2E	+1F26
+> fold	1F27	+1F2F
+> fold	1F2F	+1F27
+> fold	1F30	+1F38
+> fold	1F38	+1F30
+> fold	1F31	+1F39
+> fold	1F39	+1F31
+> fold	1F32	+1F3A
+> fold	1F3A	+1F32
+> fold	1F33	+1F3B
+> fold	1F3B	+1F33
+> fold	1F34	+1F3C
+> fold	1F3C	+1F34
+> fold	1F35	+1F3D
+> fold	1F3D	+1F35
+> fold	1F36	+1F3E
+> fold	1F3E	+1F36
+> fold	1F37	+1F3F
+> fold	1F3F	+1F37
+> fold	1F40	+1F48
+> fold	1F48	+1F40
+> fold	1F41	+1F49
+> fold	1F49	+1F41
+> fold	1F42	+1F4A
+> fold	1F4A	+1F42
+> fold	1F43	+1F4B
+> fold	1F4B	+1F43
+> fold	1F44	+1F4C
+> fold	1F4C	+1F44
+> fold	1F45	+1F4D
+> fold	1F4D	+1F45
+> fold	1F51	+1F59
+> fold	1F59	+1F51
+> fold	1F53	+1F5B
+> fold	1F5B	+1F53
+> fold	1F55	+1F5D
+> fold	1F5D	+1F55
+> fold	1F57	+1F5F
+> fold	1F5F	+1F57
+> fold	1F60	+1F68
+> fold	1F68	+1F60
+> fold	1F61	+1F69
+> fold	1F69	+1F61
+> fold	1F62	+1F6A
+> fold	1F6A	+1F62
+> fold	1F63	+1F6B
+> fold	1F6B	+1F63
+> fold	1F64	+1F6C
+> fold	1F6C	+1F64
+> fold	1F65	+1F6D
+> fold	1F6D	+1F65
+> fold	1F66	+1F6E
+> fold	1F6E	+1F66
+> fold	1F67	+1F6F
+> fold	1F6F	+1F67
+> fold	1F70	+1FBA
+> fold	1FBA	+1F70
+> fold	1F71	+1FBB
+> fold	1FBB	+1F71
+> fold	1F72	+1FC8
+> fold	1FC8	+1F72
+> fold	1F73	+1FC9
+> fold	1FC9	+1F73
+> fold	1F74	+1FCA
+> fold	1FCA	+1F74
+> fold	1F75	+1FCB
+> fold	1FCB	+1F75
+> fold	1F76	+1FDA
+> fold	1FDA	+1F76
+> fold	1F77	+1FDB
+> fold	1FDB	+1F77
+> fold	1F78	+1FF8
+> fold	1FF8	+1F78
+> fold	1F79	+1FF9
+> fold	1FF9	+1F79
+> fold	1F7A	+1FEA
+> fold	1FEA	+1F7A
+> fold	1F7B	+1FEB
+> fold	1FEB	+1F7B
+> fold	1F7C	+1FFA
+> fold	1FFA	+1F7C
+> fold	1F7D	+1FFB
+> fold	1FFB	+1F7D
+> fold	1F80	+1F88
+> fold	1F88	+1F80
+> fold	1F81	+1F89
+> fold	1F89	+1F81
+> fold	1F82	+1F8A
+> fold	1F8A	+1F82
+> fold	1F83	+1F8B
+> fold	1F8B	+1F83
+> fold	1F84	+1F8C
+> fold	1F8C	+1F84
+> fold	1F85	+1F8D
+> fold	1F8D	+1F85
+> fold	1F86	+1F8E
+> fold	1F8E	+1F86
+> fold	1F87	+1F8F
+> fold	1F8F	+1F87
+> fold	1F90	+1F98
+> fold	1F98	+1F90
+> fold	1F91	+1F99
+> fold	1F99	+1F91
+> fold	1F92	+1F9A
+> fold	1F9A	+1F92
+> fold	1F93	+1F9B
+> fold	1F9B	+1F93
+> fold	1F94	+1F9C
+> fold	1F9C	+1F94
+> fold	1F95	+1F9D
+> fold	1F9D	+1F95
+> fold	1F96	+1F9E
+> fold	1F9E	+1F96
+> fold	1F97	+1F9F
+> fold	1F9F	+1F97
+> fold	1FA0	+1FA8
+> fold	1FA8	+1FA0
+> fold	1FA1	+1FA9
+> fold	1FA9	+1FA1
+> fold	1FA2	+1FAA
+> fold	1FAA	+1FA2
+> fold	1FA3	+1FAB
+> fold	1FAB	+1FA3
+> fold	1FA4	+1FAC
+> fold	1FAC	+1FA4
+> fold	1FA5	+1FAD
+> fold	1FAD	+1FA5
+> fold	1FA6	+1FAE
+> fold	1FAE	+1FA6
+> fold	1FA7	+1FAF
+> fold	1FAF	+1FA7
+> fold	1FB0	+1FB8
+> fold	1FB8	+1FB0
+> fold	1FB1	+1FB9
+> fold	1FB9	+1FB1
+> fold	1FB3	+1FBC
+> fold	1FBC	+1FB3
+> fold	1FC3	+1FCC
+> fold	1FCC	+1FC3
+> fold	1FD0	+1FD8
+> fold	1FD8	+1FD0
+> fold	1FD1	+1FD9
+> fold	1FD9	+1FD1
+> fold	1FE0	+1FE8
+> fold	1FE8	+1FE0
+> fold	1FE1	+1FE9
+> fold	1FE9	+1FE1
+> fold	1FE5	+1FEC
+> fold	1FEC	+1FE5
+> fold	1FF3	+1FFC
+> fold	1FFC	+1FF3
+> fold	2132	+214E
+> fold	214E	+2132
+> fold	2160	+2170
+> fold	2170	+2160
+> fold	2161	+2171
+> fold	2171	+2161
+> fold	2162	+2172
+> fold	2172	+2162
+> fold	2163	+2173
+> fold	2173	+2163
+> fold	2164	+2174
+> fold	2174	+2164
+> fold	2165	+2175
+> fold	2175	+2165
+> fold	2166	+2176
+> fold	2176	+2166
+> fold	2167	+2177
+> fold	2177	+2167
+> fold	2168	+2178
+> fold	2178	+2168
+> fold	2169	+2179
+> fold	2179	+2169
+> fold	216A	+217A
+> fold	217A	+216A
+> fold	216B	+217B
+> fold	217B	+216B
+> fold	216C	+217C
+> fold	217C	+216C
+> fold	216D	+217D
+> fold	217D	+216D
+> fold	216E	+217E
+> fold	217E	+216E
+> fold	216F	+217F
+> fold	217F	+216F
+> fold	2183	+2184
+> fold	2184	+2183
+> fold	24B6	+24D0
+> fold	24D0	+24B6
+> fold	24B7	+24D1
+> fold	24D1	+24B7
+> fold	24B8	+24D2
+> fold	24D2	+24B8
+> fold	24B9	+24D3
+> fold	24D3	+24B9
+> fold	24BA	+24D4
+> fold	24D4	+24BA
+> fold	24BB	+24D5
+> fold	24D5	+24BB
+> fold	24BC	+24D6
+> fold	24D6	+24BC
+> fold	24BD	+24D7
+> fold	24D7	+24BD
+> fold	24BE	+24D8
+> fold	24D8	+24BE
+> fold	24BF	+24D9
+> fold	24D9	+24BF
+> fold	24C0	+24DA
+> fold	24DA	+24C0
+> fold	24C1	+24DB
+> fold	24DB	+24C1
+> fold	24C2	+24DC
+> fold	24DC	+24C2
+> fold	24C3	+24DD
+> fold	24DD	+24C3
+> fold	24C4	+24DE
+> fold	24DE	+24C4
+> fold	24C5	+24DF
+> fold	24DF	+24C5
+> fold	24C6	+24E0
+> fold	24E0	+24C6
+> fold	24C7	+24E1
+> fold	24E1	+24C7
+> fold	24C8	+24E2
+> fold	24E2	+24C8
+> fold	24C9	+24E3
+> fold	24E3	+24C9
+> fold	24CA	+24E4
+> fold	24E4	+24CA
+> fold	24CB	+24E5
+> fold	24E5	+24CB
+> fold	24CC	+24E6
+> fold	24E6	+24CC
+> fold	24CD	+24E7
+> fold	24E7	+24CD
+> fold	24CE	+24E8
+> fold	24E8	+24CE
+> fold	24CF	+24E9
+> fold	24E9	+24CF
+> fold	2C00	+2C30
+> fold	2C30	+2C00
+> fold	2C01	+2C31
+> fold	2C31	+2C01
+> fold	2C02	+2C32
+> fold	2C32	+2C02
+> fold	2C03	+2C33
+> fold	2C33	+2C03
+> fold	2C04	+2C34
+> fold	2C34	+2C04
+> fold	2C05	+2C35
+> fold	2C35	+2C05
+> fold	2C06	+2C36
+> fold	2C36	+2C06
+> fold	2C07	+2C37
+> fold	2C37	+2C07
+> fold	2C08	+2C38
+> fold	2C38	+2C08
+> fold	2C09	+2C39
+> fold	2C39	+2C09
+> fold	2C0A	+2C3A
+> fold	2C3A	+2C0A
+> fold	2C0B	+2C3B
+> fold	2C3B	+2C0B
+> fold	2C0C	+2C3C
+> fold	2C3C	+2C0C
+> fold	2C0D	+2C3D
+> fold	2C3D	+2C0D
+> fold	2C0E	+2C3E
+> fold	2C3E	+2C0E
+> fold	2C0F	+2C3F
+> fold	2C3F	+2C0F
+> fold	2C10	+2C40
+> fold	2C40	+2C10
+> fold	2C11	+2C41
+> fold	2C41	+2C11
+> fold	2C12	+2C42
+> fold	2C42	+2C12
+> fold	2C13	+2C43
+> fold	2C43	+2C13
+> fold	2C14	+2C44
+> fold	2C44	+2C14
+> fold	2C15	+2C45
+> fold	2C45	+2C15
+> fold	2C16	+2C46
+> fold	2C46	+2C16
+> fold	2C17	+2C47
+> fold	2C47	+2C17
+> fold	2C18	+2C48
+> fold	2C48	+2C18
+> fold	2C19	+2C49
+> fold	2C49	+2C19
+> fold	2C1A	+2C4A
+> fold	2C4A	+2C1A
+> fold	2C1B	+2C4B
+> fold	2C4B	+2C1B
+> fold	2C1C	+2C4C
+> fold	2C4C	+2C1C
+> fold	2C1D	+2C4D
+> fold	2C4D	+2C1D
+> fold	2C1E	+2C4E
+> fold	2C4E	+2C1E
+> fold	2C1F	+2C4F
+> fold	2C4F	+2C1F
+> fold	2C20	+2C50
+> fold	2C50	+2C20
+> fold	2C21	+2C51
+> fold	2C51	+2C21
+> fold	2C22	+2C52
+> fold	2C52	+2C22
+> fold	2C23	+2C53
+> fold	2C53	+2C23
+> fold	2C24	+2C54
+> fold	2C54	+2C24
+> fold	2C25	+2C55
+> fold	2C55	+2C25
+> fold	2C26	+2C56
+> fold	2C56	+2C26
+> fold	2C27	+2C57
+> fold	2C57	+2C27
+> fold	2C28	+2C58
+> fold	2C58	+2C28
+> fold	2C29	+2C59
+> fold	2C59	+2C29
+> fold	2C2A	+2C5A
+> fold	2C5A	+2C2A
+> fold	2C2B	+2C5B
+> fold	2C5B	+2C2B
+> fold	2C2C	+2C5C
+> fold	2C5C	+2C2C
+> fold	2C2D	+2C5D
+> fold	2C5D	+2C2D
+> fold	2C2E	+2C5E
+> fold	2C5E	+2C2E
+> fold	2C2F	+2C5F
+> fold	2C5F	+2C2F
+> fold	2C60	+2C61
+> fold	2C61	+2C60
+> fold	2C67	+2C68
+> fold	2C68	+2C67
+> fold	2C69	+2C6A
+> fold	2C6A	+2C69
+> fold	2C6B	+2C6C
+> fold	2C6C	+2C6B
+> fold	2C72	+2C73
+> fold	2C73	+2C72
+> fold	2C75	+2C76
+> fold	2C76	+2C75
+> fold	2C80	+2C81
+> fold	2C81	+2C80
+> fold	2C82	+2C83
+> fold	2C83	+2C82
+> fold	2C84	+2C85
+> fold	2C85	+2C84
+> fold	2C86	+2C87
+> fold	2C87	+2C86
+> fold	2C88	+2C89
+> fold	2C89	+2C88
+> fold	2C8A	+2C8B
+> fold	2C8B	+2C8A
+> fold	2C8C	+2C8D
+> fold	2C8D	+2C8C
+> fold	2C8E	+2C8F
+> fold	2C8F	+2C8E
+> fold	2C90	+2C91
+> fold	2C91	+2C90
+> fold	2C92	+2C93
+> fold	2C93	+2C92
+> fold	2C94	+2C95
+> fold	2C95	+2C94
+> fold	2C96	+2C97
+> fold	2C97	+2C96
+> fold	2C98	+2C99
+> fold	2C99	+2C98
+> fold	2C9A	+2C9B
+> fold	2C9B	+2C9A
+> fold	2C9C	+2C9D
+> fold	2C9D	+2C9C
+> fold	2C9E	+2C9F
+> fold	2C9F	+2C9E
+> fold	2CA0	+2CA1
+> fold	2CA1	+2CA0
+> fold	2CA2	+2CA3
+> fold	2CA3	+2CA2
+> fold	2CA4	+2CA5
+> fold	2CA5	+2CA4
+> fold	2CA6	+2CA7
+> fold	2CA7	+2CA6
+> fold	2CA8	+2CA9
+> fold	2CA9	+2CA8
+> fold	2CAA	+2CAB
+> fold	2CAB	+2CAA
+> fold	2CAC	+2CAD
+> fold	2CAD	+2CAC
+> fold	2CAE	+2CAF
+> fold	2CAF	+2CAE
+> fold	2CB0	+2CB1
+> fold	2CB1	+2CB0
+> fold	2CB2	+2CB3
+> fold	2CB3	+2CB2
+> fold	2CB4	+2CB5
+> fold	2CB5	+2CB4
+> fold	2CB6	+2CB7
+> fold	2CB7	+2CB6
+> fold	2CB8	+2CB9
+> fold	2CB9	+2CB8
+> fold	2CBA	+2CBB
+> fold	2CBB	+2CBA
+> fold	2CBC	+2CBD
+> fold	2CBD	+2CBC
+> fold	2CBE	+2CBF
+> fold	2CBF	+2CBE
+> fold	2CC0	+2CC1
+> fold	2CC1	+2CC0
+> fold	2CC2	+2CC3
+> fold	2CC3	+2CC2
+> fold	2CC4	+2CC5
+> fold	2CC5	+2CC4
+> fold	2CC6	+2CC7
+> fold	2CC7	+2CC6
+> fold	2CC8	+2CC9
+> fold	2CC9	+2CC8
+> fold	2CCA	+2CCB
+> fold	2CCB	+2CCA
+> fold	2CCC	+2CCD
+> fold	2CCD	+2CCC
+> fold	2CCE	+2CCF
+> fold	2CCF	+2CCE
+> fold	2CD0	+2CD1
+> fold	2CD1	+2CD0
+> fold	2CD2	+2CD3
+> fold	2CD3	+2CD2
+> fold	2CD4	+2CD5
+> fold	2CD5	+2CD4
+> fold	2CD6	+2CD7
+> fold	2CD7	+2CD6
+> fold	2CD8	+2CD9
+> fold	2CD9	+2CD8
+> fold	2CDA	+2CDB
+> fold	2CDB	+2CDA
+> fold	2CDC	+2CDD
+> fold	2CDD	+2CDC
+> fold	2CDE	+2CDF
+> fold	2CDF	+2CDE
+> fold	2CE0	+2CE1
+> fold	2CE1	+2CE0
+> fold	2CE2	+2CE3
+> fold	2CE3	+2CE2
+> fold	2CEB	+2CEC
+> fold	2CEC	+2CEB
+> fold	2CED	+2CEE
+> fold	2CEE	+2CED
+> fold	2CF2	+2CF3
+> fold	2CF3	+2CF2
+> fold	A640	+A641
+> fold	A641	+A640
+> fold	A642	+A643
+> fold	A643	+A642
+> fold	A644	+A645
+> fold	A645	+A644
+> fold	A646	+A647
+> fold	A647	+A646
+> fold	A648	+A649
+> fold	A649	+A648
+> fold	A64C	+A64D
+> fold	A64D	+A64C
+> fold	A64E	+A64F
+> fold	A64F	+A64E
+> fold	A650	+A651
+> fold	A651	+A650
+> fold	A652	+A653
+> fold	A653	+A652
+> fold	A654	+A655
+> fold	A655	+A654
+> fold	A656	+A657
+> fold	A657	+A656
+> fold	A658	+A659
+> fold	A659	+A658
+> fold	A65A	+A65B
+> fold	A65B	+A65A
+> fold	A65C	+A65D
+> fold	A65D	+A65C
+> fold	A65E	+A65F
+> fold	A65F	+A65E
+> fold	A660	+A661
+> fold	A661	+A660
+> fold	A662	+A663
+> fold	A663	+A662
+> fold	A664	+A665
+> fold	A665	+A664
+> fold	A666	+A667
+> fold	A667	+A666
+> fold	A668	+A669
+> fold	A669	+A668
+> fold	A66A	+A66B
+> fold	A66B	+A66A
+> fold	A66C	+A66D
+> fold	A66D	+A66C
+> fold	A680	+A681
+> fold	A681	+A680
+> fold	A682	+A683
+> fold	A683	+A682
+> fold	A684	+A685
+> fold	A685	+A684
+> fold	A686	+A687
+> fold	A687	+A686
+> fold	A688	+A689
+> fold	A689	+A688
+> fold	A68A	+A68B
+> fold	A68B	+A68A
+> fold	A68C	+A68D
+> fold	A68D	+A68C
+> fold	A68E	+A68F
+> fold	A68F	+A68E
+> fold	A690	+A691
+> fold	A691	+A690
+> fold	A692	+A693
+> fold	A693	+A692
+> fold	A694	+A695
+> fold	A695	+A694
+> fold	A696	+A697
+> fold	A697	+A696
+> fold	A698	+A699
+> fold	A699	+A698
+> fold	A69A	+A69B
+> fold	A69B	+A69A
+> fold	A722	+A723
+> fold	A723	+A722
+> fold	A724	+A725
+> fold	A725	+A724
+> fold	A726	+A727
+> fold	A727	+A726
+> fold	A728	+A729
+> fold	A729	+A728
+> fold	A72A	+A72B
+> fold	A72B	+A72A
+> fold	A72C	+A72D
+> fold	A72D	+A72C
+> fold	A72E	+A72F
+> fold	A72F	+A72E
+> fold	A732	+A733
+> fold	A733	+A732
+> fold	A734	+A735
+> fold	A735	+A734
+> fold	A736	+A737
+> fold	A737	+A736
+> fold	A738	+A739
+> fold	A739	+A738
+> fold	A73A	+A73B
+> fold	A73B	+A73A
+> fold	A73C	+A73D
+> fold	A73D	+A73C
+> fold	A73E	+A73F
+> fold	A73F	+A73E
+> fold	A740	+A741
+> fold	A741	+A740
+> fold	A742	+A743
+> fold	A743	+A742
+> fold	A744	+A745
+> fold	A745	+A744
+> fold	A746	+A747
+> fold	A747	+A746
+> fold	A748	+A749
+> fold	A749	+A748
+> fold	A74A	+A74B
+> fold	A74B	+A74A
+> fold	A74C	+A74D
+> fold	A74D	+A74C
+> fold	A74E	+A74F
+> fold	A74F	+A74E
+> fold	A750	+A751
+> fold	A751	+A750
+> fold	A752	+A753
+> fold	A753	+A752
+> fold	A754	+A755
+> fold	A755	+A754
+> fold	A756	+A757
+> fold	A757	+A756
+> fold	A758	+A759
+> fold	A759	+A758
+> fold	A75A	+A75B
+> fold	A75B	+A75A
+> fold	A75C	+A75D
+> fold	A75D	+A75C
+> fold	A75E	+A75F
+> fold	A75F	+A75E
+> fold	A760	+A761
+> fold	A761	+A760
+> fold	A762	+A763
+> fold	A763	+A762
+> fold	A764	+A765
+> fold	A765	+A764
+> fold	A766	+A767
+> fold	A767	+A766
+> fold	A768	+A769
+> fold	A769	+A768
+> fold	A76A	+A76B
+> fold	A76B	+A76A
+> fold	A76C	+A76D
+> fold	A76D	+A76C
+> fold	A76E	+A76F
+> fold	A76F	+A76E
+> fold	A779	+A77A
+> fold	A77A	+A779
+> fold	A77B	+A77C
+> fold	A77C	+A77B
+> fold	A77E	+A77F
+> fold	A77F	+A77E
+> fold	A780	+A781
+> fold	A781	+A780
+> fold	A782	+A783
+> fold	A783	+A782
+> fold	A784	+A785
+> fold	A785	+A784
+> fold	A786	+A787
+> fold	A787	+A786
+> fold	A78B	+A78C
+> fold	A78C	+A78B
+> fold	A790	+A791
+> fold	A791	+A790
+> fold	A792	+A793
+> fold	A793	+A792
+> fold	A794	+A7C4
+> fold	A7C4	+A794
+> fold	A796	+A797
+> fold	A797	+A796
+> fold	A798	+A799
+> fold	A799	+A798
+> fold	A79A	+A79B
+> fold	A79B	+A79A
+> fold	A79C	+A79D
+> fold	A79D	+A79C
+> fold	A79E	+A79F
+> fold	A79F	+A79E
+> fold	A7A0	+A7A1
+> fold	A7A1	+A7A0
+> fold	A7A2	+A7A3
+> fold	A7A3	+A7A2
+> fold	A7A4	+A7A5
+> fold	A7A5	+A7A4
+> fold	A7A6	+A7A7
+> fold	A7A7	+A7A6
+> fold	A7A8	+A7A9
+> fold	A7A9	+A7A8
+> fold	A7B3	+AB53
+> fold	AB53	+A7B3
+> fold	A7B4	+A7B5
+> fold	A7B5	+A7B4
+> fold	A7B6	+A7B7
+> fold	A7B7	+A7B6
+> fold	A7B8	+A7B9
+> fold	A7B9	+A7B8
+> fold	A7BA	+A7BB
+> fold	A7BB	+A7BA
+> fold	A7BC	+A7BD
+> fold	A7BD	+A7BC
+> fold	A7BE	+A7BF
+> fold	A7BF	+A7BE
+> fold	A7C0	+A7C1
+> fold	A7C1	+A7C0
+> fold	A7C2	+A7C3
+> fold	A7C3	+A7C2
+> fold	A7C7	+A7C8
+> fold	A7C8	+A7C7
+> fold	A7C9	+A7CA
+> fold	A7CA	+A7C9
+> fold	A7CC	+A7CD
+> fold	A7CD	+A7CC
+> fold	A7CE	+A7CF
+> fold	A7CF	+A7CE
+> fold	A7D0	+A7D1
+> fold	A7D1	+A7D0
+> fold	A7D2	+A7D3
+> fold	A7D3	+A7D2
+> fold	A7D4	+A7D5
+> fold	A7D5	+A7D4
+> fold	A7D6	+A7D7
+> fold	A7D7	+A7D6
+> fold	A7D8	+A7D9
+> fold	A7D9	+A7D8
+> fold	A7DA	+A7DB
+> fold	A7DB	+A7DA
+> fold	A7F5	+A7F6
+> fold	A7F6	+A7F5
+> fold	FF21	+FF41
+> fold	FF41	+FF21
+> fold	FF22	+FF42
+> fold	FF42	+FF22
+> fold	FF23	+FF43
+> fold	FF43	+FF23
+> fold	FF24	+FF44
+> fold	FF44	+FF24
+> fold	FF25	+FF45
+> fold	FF45	+FF25
+> fold	FF26	+FF46
+> fold	FF46	+FF26
+> fold	FF27	+FF47
+> fold	FF47	+FF27
+> fold	FF28	+FF48
+> fold	FF48	+FF28
+> fold	FF29	+FF49
+> fold	FF49	+FF29
+> fold	FF2A	+FF4A
+> fold	FF4A	+FF2A
+> fold	FF2B	+FF4B
+> fold	FF4B	+FF2B
+> fold	FF2C	+FF4C
+> fold	FF4C	+FF2C
+> fold	FF2D	+FF4D
+> fold	FF4D	+FF2D
+> fold	FF2E	+FF4E
+> fold	FF4E	+FF2E
+> fold	FF2F	+FF4F
+> fold	FF4F	+FF2F
+> fold	FF30	+FF50
+> fold	FF50	+FF30
+> fold	FF31	+FF51
+> fold	FF51	+FF31
+> fold	FF32	+FF52
+> fold	FF52	+FF32
+> fold	FF33	+FF53
+> fold	FF53	+FF33
+> fold	FF34	+FF54
+> fold	FF54	+FF34
+> fold	FF35	+FF55
+> fold	FF55	+FF35
+> fold	FF36	+FF56
+> fold	FF56	+FF36
+> fold	FF37	+FF57
+> fold	FF57	+FF37
+> fold	FF38	+FF58
+> fold	FF58	+FF38
+> fold	FF39	+FF59
+> fold	FF59	+FF39
+> fold	FF3A	+FF5A
+> fold	FF5A	+FF3A
+> fold	10400	-10428
+> fold	10428	-10400
+> fold	10401	-10429
+> fold	10429	-10401
+> fold	10402	-1042A
+> fold	1042A	-10402
+> fold	10403	-1042B
+> fold	1042B	-10403
+> fold	10404	-1042C
+> fold	1042C	-10404
+> fold	10405	-1042D
+> fold	1042D	-10405
+> fold	10406	-1042E
+> fold	1042E	-10406
+> fold	10407	-1042F
+> fold	1042F	-10407
+> fold	10408	-10430
+> fold	10430	-10408
+> fold	10409	-10431
+> fold	10431	-10409
+> fold	1040A	-10432
+> fold	10432	-1040A
+> fold	1040B	-10433
+> fold	10433	-1040B
+> fold	1040C	-10434
+> fold	10434	-1040C
+> fold	1040D	-10435
+> fold	10435	-1040D
+> fold	1040E	-10436
+> fold	10436	-1040E
+> fold	1040F	-10437
+> fold	10437	-1040F
+> fold	10410	-10438
+> fold	10438	-10410
+> fold	10411	-10439
+> fold	10439	-10411
+> fold	10412	-1043A
+> fold	1043A	-10412
+> fold	10413	-1043B
+> fold	1043B	-10413
+> fold	10414	-1043C
+> fold	1043C	-10414
+> fold	10415	-1043D
+> fold	1043D	-10415
+> fold	10416	-1043E
+> fold	1043E	-10416
+> fold	10417	-1043F
+> fold	1043F	-10417
+> fold	10418	-10440
+> fold	10440	-10418
+> fold	10419	-10441
+> fold	10441	-10419
+> fold	1041A	-10442
+> fold	10442	-1041A
+> fold	1041B	-10443
+> fold	10443	-1041B
+> fold	1041C	-10444
+> fold	10444	-1041C
+> fold	1041D	-10445
+> fold	10445	-1041D
+> fold	1041E	-10446
+> fold	10446	-1041E
+> fold	1041F	-10447
+> fold	10447	-1041F
+> fold	10420	-10448
+> fold	10448	-10420
+> fold	10421	-10449
+> fold	10449	-10421
+> fold	10422	-1044A
+> fold	1044A	-10422
+> fold	10423	-1044B
+> fold	1044B	-10423
+> fold	10424	-1044C
+> fold	1044C	-10424
+> fold	10425	-1044D
+> fold	1044D	-10425
+> fold	10426	-1044E
+> fold	1044E	-10426
+> fold	10427	-1044F
+> fold	1044F	-10427
+> fold	104B0	-104D8
+> fold	104D8	-104B0
+> fold	104B1	-104D9
+> fold	104D9	-104B1
+> fold	104B2	-104DA
+> fold	104DA	-104B2
+> fold	104B3	-104DB
+> fold	104DB	-104B3
+> fold	104B4	-104DC
+> fold	104DC	-104B4
+> fold	104B5	-104DD
+> fold	104DD	-104B5
+> fold	104B6	-104DE
+> fold	104DE	-104B6
+> fold	104B7	-104DF
+> fold	104DF	-104B7
+> fold	104B8	-104E0
+> fold	104E0	-104B8
+> fold	104B9	-104E1
+> fold	104E1	-104B9
+> fold	104BA	-104E2
+> fold	104E2	-104BA
+> fold	104BB	-104E3
+> fold	104E3	-104BB
+> fold	104BC	-104E4
+> fold	104E4	-104BC
+> fold	104BD	-104E5
+> fold	104E5	-104BD
+> fold	104BE	-104E6
+> fold	104E6	-104BE
+> fold	104BF	-104E7
+> fold	104E7	-104BF
+> fold	104C0	-104E8
+> fold	104E8	-104C0
+> fold	104C1	-104E9
+> fold	104E9	-104C1
+> fold	104C2	-104EA
+> fold	104EA	-104C2
+> fold	104C3	-104EB
+> fold	104EB	-104C3
+> fold	104C4	-104EC
+> fold	104EC	-104C4
+> fold	104C5	-104ED
+> fold	104ED	-104C5
+> fold	104C6	-104EE
+> fold	104EE	-104C6
+> fold	104C7	-104EF
+> fold	104EF	-104C7
+> fold	104C8	-104F0
+> fold	104F0	-104C8
+> fold	104C9	-104F1
+> fold	104F1	-104C9
+> fold	104CA	-104F2
+> fold	104F2	-104CA
+> fold	104CB	-104F3
+> fold	104F3	-104CB
+> fold	104CC	-104F4
+> fold	104F4	-104CC
+> fold	104CD	-104F5
+> fold	104F5	-104CD
+> fold	104CE	-104F6
+> fold	104F6	-104CE
+> fold	104CF	-104F7
+> fold	104F7	-104CF
+> fold	104D0	-104F8
+> fold	104F8	-104D0
+> fold	104D1	-104F9
+> fold	104F9	-104D1
+> fold	104D2	-104FA
+> fold	104FA	-104D2
+> fold	104D3	-104FB
+> fold	104FB	-104D3
+> fold	10570	-10597
+> fold	10597	-10570
+> fold	10571	-10598
+> fold	10598	-10571
+> fold	10572	-10599
+> fold	10599	-10572
+> fold	10573	-1059A
+> fold	1059A	-10573
+> fold	10574	-1059B
+> fold	1059B	-10574
+> fold	10575	-1059C
+> fold	1059C	-10575
+> fold	10576	-1059D
+> fold	1059D	-10576
+> fold	10577	-1059E
+> fold	1059E	-10577
+> fold	10578	-1059F
+> fold	1059F	-10578
+> fold	10579	-105A0
+> fold	105A0	-10579
+> fold	1057A	-105A1
+> fold	105A1	-1057A
+> fold	1057C	-105A3
+> fold	105A3	-1057C
+> fold	1057D	-105A4
+> fold	105A4	-1057D
+> fold	1057E	-105A5
+> fold	105A5	-1057E
+> fold	1057F	-105A6
+> fold	105A6	-1057F
+> fold	10580	-105A7
+> fold	105A7	-10580
+> fold	10581	-105A8
+> fold	105A8	-10581
+> fold	10582	-105A9
+> fold	105A9	-10582
+> fold	10583	-105AA
+> fold	105AA	-10583
+> fold	10584	-105AB
+> fold	105AB	-10584
+> fold	10585	-105AC
+> fold	105AC	-10585
+> fold	10586	-105AD
+> fold	105AD	-10586
+> fold	10587	-105AE
+> fold	105AE	-10587
+> fold	10588	-105AF
+> fold	105AF	-10588
+> fold	10589	-105B0
+> fold	105B0	-10589
+> fold	1058A	-105B1
+> fold	105B1	-1058A
+> fold	1058C	-105B3
+> fold	105B3	-1058C
+> fold	1058D	-105B4
+> fold	105B4	-1058D
+> fold	1058E	-105B5
+> fold	105B5	-1058E
+> fold	1058F	-105B6
+> fold	105B6	-1058F
+> fold	10590	-105B7
+> fold	105B7	-10590
+> fold	10591	-105B8
+> fold	105B8	-10591
+> fold	10592	-105B9
+> fold	105B9	-10592
+> fold	10594	-105BB
+> fold	105BB	-10594
+> fold	10595	-105BC
+> fold	105BC	-10595
+> fold	10C80	-10CC0
+> fold	10CC0	-10C80
+> fold	10C81	-10CC1
+> fold	10CC1	-10C81
+> fold	10C82	-10CC2
+> fold	10CC2	-10C82
+> fold	10C83	-10CC3
+> fold	10CC3	-10C83
+> fold	10C84	-10CC4
+> fold	10CC4	-10C84
+> fold	10C85	-10CC5
+> fold	10CC5	-10C85
+> fold	10C86	-10CC6
+> fold	10CC6	-10C86
+> fold	10C87	-10CC7
+> fold	10CC7	-10C87
+> fold	10C88	-10CC8
+> fold	10CC8	-10C88
+> fold	10C89	-10CC9
+> fold	10CC9	-10C89
+> fold	10C8A	-10CCA
+> fold	10CCA	-10C8A
+> fold	10C8B	-10CCB
+> fold	10CCB	-10C8B
+> fold	10C8C	-10CCC
+> fold	10CCC	-10C8C
+> fold	10C8D	-10CCD
+> fold	10CCD	-10C8D
+> fold	10C8E	-10CCE
+> fold	10CCE	-10C8E
+> fold	10C8F	-10CCF
+> fold	10CCF	-10C8F
+> fold	10C90	-10CD0
+> fold	10CD0	-10C90
+> fold	10C91	-10CD1
+> fold	10CD1	-10C91
+> fold	10C92	-10CD2
+> fold	10CD2	-10C92
+> fold	10C93	-10CD3
+> fold	10CD3	-10C93
+> fold	10C94	-10CD4
+> fold	10CD4	-10C94
+> fold	10C95	-10CD5
+> fold	10CD5	-10C95
+> fold	10C96	-10CD6
+> fold	10CD6	-10C96
+> fold	10C97	-10CD7
+> fold	10CD7	-10C97
+> fold	10C98	-10CD8
+> fold	10CD8	-10C98
+> fold	10C99	-10CD9
+> fold	10CD9	-10C99
+> fold	10C9A	-10CDA
+> fold	10CDA	-10C9A
+> fold	10C9B	-10CDB
+> fold	10CDB	-10C9B
+> fold	10C9C	-10CDC
+> fold	10CDC	-10C9C
+> fold	10C9D	-10CDD
+> fold	10CDD	-10C9D
+> fold	10C9E	-10CDE
+> fold	10CDE	-10C9E
+> fold	10C9F	-10CDF
+> fold	10CDF	-10C9F
+> fold	10CA0	-10CE0
+> fold	10CE0	-10CA0
+> fold	10CA1	-10CE1
+> fold	10CE1	-10CA1
+> fold	10CA2	-10CE2
+> fold	10CE2	-10CA2
+> fold	10CA3	-10CE3
+> fold	10CE3	-10CA3
+> fold	10CA4	-10CE4
+> fold	10CE4	-10CA4
+> fold	10CA5	-10CE5
+> fold	10CE5	-10CA5
+> fold	10CA6	-10CE6
+> fold	10CE6	-10CA6
+> fold	10CA7	-10CE7
+> fold	10CE7	-10CA7
+> fold	10CA8	-10CE8
+> fold	10CE8	-10CA8
+> fold	10CA9	-10CE9
+> fold	10CE9	-10CA9
+> fold	10CAA	-10CEA
+> fold	10CEA	-10CAA
+> fold	10CAB	-10CEB
+> fold	10CEB	-10CAB
+> fold	10CAC	-10CEC
+> fold	10CEC	-10CAC
+> fold	10CAD	-10CED
+> fold	10CED	-10CAD
+> fold	10CAE	-10CEE
+> fold	10CEE	-10CAE
+> fold	10CAF	-10CEF
+> fold	10CEF	-10CAF
+> fold	10CB0	-10CF0
+> fold	10CF0	-10CB0
+> fold	10CB1	-10CF1
+> fold	10CF1	-10CB1
+> fold	10CB2	-10CF2
+> fold	10CF2	-10CB2
+> fold	10D50	-10D70
+> fold	10D70	-10D50
+> fold	10D51	-10D71
+> fold	10D71	-10D51
+> fold	10D52	-10D72
+> fold	10D72	-10D52
+> fold	10D53	-10D73
+> fold	10D73	-10D53
+> fold	10D54	-10D74
+> fold	10D74	-10D54
+> fold	10D55	-10D75
+> fold	10D75	-10D55
+> fold	10D56	-10D76
+> fold	10D76	-10D56
+> fold	10D57	-10D77
+> fold	10D77	-10D57
+> fold	10D58	-10D78
+> fold	10D78	-10D58
+> fold	10D59	-10D79
+> fold	10D79	-10D59
+> fold	10D5A	-10D7A
+> fold	10D7A	-10D5A
+> fold	10D5B	-10D7B
+> fold	10D7B	-10D5B
+> fold	10D5C	-10D7C
+> fold	10D7C	-10D5C
+> fold	10D5D	-10D7D
+> fold	10D7D	-10D5D
+> fold	10D5E	-10D7E
+> fold	10D7E	-10D5E
+> fold	10D5F	-10D7F
+> fold	10D7F	-10D5F
+> fold	10D60	-10D80
+> fold	10D80	-10D60
+> fold	10D61	-10D81
+> fold	10D81	-10D61
+> fold	10D62	-10D82
+> fold	10D82	-10D62
+> fold	10D63	-10D83
+> fold	10D83	-10D63
+> fold	10D64	-10D84
+> fold	10D84	-10D64
+> fold	10D65	-10D85
+> fold	10D85	-10D65
+> fold	118A0	-118C0
+> fold	118C0	-118A0
+> fold	118A1	-118C1
+> fold	118C1	-118A1
+> fold	118A2	-118C2
+> fold	118C2	-118A2
+> fold	118A3	-118C3
+> fold	118C3	-118A3
+> fold	118A4	-118C4
+> fold	118C4	-118A4
+> fold	118A5	-118C5
+> fold	118C5	-118A5
+> fold	118A6	-118C6
+> fold	118C6	-118A6
+> fold	118A7	-118C7
+> fold	118C7	-118A7
+> fold	118A8	-118C8
+> fold	118C8	-118A8
+> fold	118A9	-118C9
+> fold	118C9	-118A9
+> fold	118AA	-118CA
+> fold	118CA	-118AA
+> fold	118AB	-118CB
+> fold	118CB	-118AB
+> fold	118AC	-118CC
+> fold	118CC	-118AC
+> fold	118AD	-118CD
+> fold	118CD	-118AD
+> fold	118AE	-118CE
+> fold	118CE	-118AE
+> fold	118AF	-118CF
+> fold	118CF	-118AF
+> fold	118B0	-118D0
+> fold	118D0	-118B0
+> fold	118B1	-118D1
+> fold	118D1	-118B1
+> fold	118B2	-118D2
+> fold	118D2	-118B2
+> fold	118B3	-118D3
+> fold	118D3	-118B3
+> fold	118B4	-118D4
+> fold	118D4	-118B4
+> fold	118B5	-118D5
+> fold	118D5	-118B5
+> fold	118B6	-118D6
+> fold	118D6	-118B6
+> fold	118B7	-118D7
+> fold	118D7	-118B7
+> fold	118B8	-118D8
+> fold	118D8	-118B8
+> fold	118B9	-118D9
+> fold	118D9	-118B9
+> fold	118BA	-118DA
+> fold	118DA	-118BA
+> fold	118BB	-118DB
+> fold	118DB	-118BB
+> fold	118BC	-118DC
+> fold	118DC	-118BC
+> fold	118BD	-118DD
+> fold	118DD	-118BD
+> fold	118BE	-118DE
+> fold	118DE	-118BE
+> fold	118BF	-118DF
+> fold	118DF	-118BF
+> fold	16E40	-16E60
+> fold	16E60	-16E40
+> fold	16E41	-16E61
+> fold	16E61	-16E41
+> fold	16E42	-16E62
+> fold	16E62	-16E42
+> fold	16E43	-16E63
+> fold	16E63	-16E43
+> fold	16E44	-16E64
+> fold	16E64	-16E44
+> fold	16E45	-16E65
+> fold	16E65	-16E45
+> fold	16E46	-16E66
+> fold	16E66	-16E46
+> fold	16E47	-16E67
+> fold	16E67	-16E47
+> fold	16E48	-16E68
+> fold	16E68	-16E48
+> fold	16E49	-16E69
+> fold	16E69	-16E49
+> fold	16E4A	-16E6A
+> fold	16E6A	-16E4A
+> fold	16E4B	-16E6B
+> fold	16E6B	-16E4B
+> fold	16E4C	-16E6C
+> fold	16E6C	-16E4C
+> fold	16E4D	-16E6D
+> fold	16E6D	-16E4D
+> fold	16E4E	-16E6E
+> fold	16E6E	-16E4E
+> fold	16E4F	-16E6F
+> fold	16E6F	-16E4F
+> fold	16E50	-16E70
+> fold	16E70	-16E50
+> fold	16E51	-16E71
+> fold	16E71	-16E51
+> fold	16E52	-16E72
+> fold	16E72	-16E52
+> fold	16E53	-16E73
+> fold	16E73	-16E53
+> fold	16E54	-16E74
+> fold	16E74	-16E54
+> fold	16E55	-16E75
+> fold	16E75	-16E55
+> fold	16E56	-16E76
+> fold	16E76	-16E56
+> fold	16E57	-16E77
+> fold	16E77	-16E57
+> fold	16E58	-16E78
+> fold	16E78	-16E58
+> fold	16E59	-16E79
+> fold	16E79	-16E59
+> fold	16E5A	-16E7A
+> fold	16E7A	-16E5A
+> fold	16E5B	-16E7B
+> fold	16E7B	-16E5B
+> fold	16E5C	-16E7C
+> fold	16E7C	-16E5C
+> fold	16E5D	-16E7D
+> fold	16E7D	-16E5D
+> fold	16E5E	-16E7E
+> fold	16E7E	-16E5E
+> fold	16E5F	-16E7F
+> fold	16E7F	-16E5F
+> fold	16EA0	-16EBB
+> fold	16EBB	-16EA0
+> fold	16EA1	-16EBC
+> fold	16EBC	-16EA1
+> fold	16EA2	-16EBD
+> fold	16EBD	-16EA2
+> fold	16EA3	-16EBE
+> fold	16EBE	-16EA3
+> fold	16EA4	-16EBF
+> fold	16EBF	-16EA4
+> fold	16EA5	-16EC0
+> fold	16EC0	-16EA5
+> fold	16EA6	-16EC1
+> fold	16EC1	-16EA6
+> fold	16EA7	-16EC2
+> fold	16EC2	-16EA7
+> fold	16EA8	-16EC3
+> fold	16EC3	-16EA8
+> fold	16EA9	-16EC4
+> fold	16EC4	-16EA9
+> fold	16EAA	-16EC5
+> fold	16EC5	-16EAA
+> fold	16EAB	-16EC6
+> fold	16EC6	-16EAB
+> fold	16EAC	-16EC7
+> fold	16EC7	-16EAC
+> fold	16EAD	-16EC8
+> fold	16EC8	-16EAD
+> fold	16EAE	-16EC9
+> fold	16EC9	-16EAE
+> fold	16EAF	-16ECA
+> fold	16ECA	-16EAF
+> fold	16EB0	-16ECB
+> fold	16ECB	-16EB0
+> fold	16EB1	-16ECC
+> fold	16ECC	-16EB1
+> fold	16EB2	-16ECD
+> fold	16ECD	-16EB2
+> fold	16EB3	-16ECE
+> fold	16ECE	-16EB3
+> fold	16EB4	-16ECF
+> fold	16ECF	-16EB4
+> fold	16EB5	-16ED0
+> fold	16ED0	-16EB5
+> fold	16EB6	-16ED1
+> fold	16ED1	-16EB6
+> fold	16EB7	-16ED2
+> fold	16ED2	-16EB7
+> fold	16EB8	-16ED3
+> fold	16ED3	-16EB8
+> fold	1E900	-1E922
+> fold	1E922	-1E900
+> fold	1E901	-1E923
+> fold	1E923	-1E901
+> fold	1E902	-1E924
+> fold	1E924	-1E902
+> fold	1E903	-1E925
+> fold	1E925	-1E903
+> fold	1E904	-1E926
+> fold	1E926	-1E904
+> fold	1E905	-1E927
+> fold	1E927	-1E905
+> fold	1E906	-1E928
+> fold	1E928	-1E906
+> fold	1E907	-1E929
+> fold	1E929	-1E907
+> fold	1E908	-1E92A
+> fold	1E92A	-1E908
+> fold	1E909	-1E92B
+> fold	1E92B	-1E909
+> fold	1E90A	-1E92C
+> fold	1E92C	-1E90A
+> fold	1E90B	-1E92D
+> fold	1E92D	-1E90B
+> fold	1E90C	-1E92E
+> fold	1E92E	-1E90C
+> fold	1E90D	-1E92F
+> fold	1E92F	-1E90D
+> fold	1E90E	-1E930
+> fold	1E930	-1E90E
+> fold	1E90F	-1E931
+> fold	1E931	-1E90F
+> fold	1E910	-1E932
+> fold	1E932	-1E910
+> fold	1E911	-1E933
+> fold	1E933	-1E911
+> fold	1E912	-1E934
+> fold	1E934	-1E912
+> fold	1E913	-1E935
+> fold	1E935	-1E913
+> fold	1E914	-1E936
+> fold	1E936	-1E914
+> fold	1E915	-1E937
+> fold	1E937	-1E915
+> fold	1E916	-1E938
+> fold	1E938	-1E916
+> fold	1E917	-1E939
+> fold	1E939	-1E917
+> fold	1E918	-1E93A
+> fold	1E93A	-1E918
+> fold	1E919	-1E93B
+> fold	1E93B	-1E919
+> fold	1E91A	-1E93C
+> fold	1E93C	-1E91A
+> fold	1E91B	-1E93D
+> fold	1E93D	-1E91B
+> fold	1E91C	-1E93E
+> fold	1E93E	-1E91C
+> fold	1E91D	-1E93F
+> fold	1E93F	-1E91D
+> fold	1E91E	-1E940
+> fold	1E940	-1E91E
+> fold	1E91F	-1E941
+> fold	1E941	-1E91F
+> fold	1E920	-1E942
+> fold	1E942	-1E920
+> fold	1E921	-1E943
+> fold	1E943	-1E921

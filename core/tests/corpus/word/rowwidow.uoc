@@ -1,0 +1,1075 @@
+uo-corpus 1
+
+=== bw-c11-k4-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">corpo 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">corpo 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">corpo 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">corpo 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">corpo 5 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = 143.76 = corpo1Hxg
+l 739.06 = = = corpo2Hxg
+l 751.66 = = = corpo3Hxg
+page 595.32 841.92
+l 81.12 = = = corpo4Hxg
+l 93.86 = = = corpo5Hxg
+l 106.46 = 125.4 = FimHxg
+
+=== bw-c11-k4-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < bw-c11-k4-def
+@@ 260 0
+<w:pPr>
+<w:widowControl/>
+</w:pPr>
+--- !office = bw-c11-k4-def
+
+=== bw-c14-k4-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = bw-c11-k4-def
+--- !office = bw-c11-k4-def
+
+=== bw-c14-k4-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = bw-c11-k4-on
+--- !office = bw-c11-k4-def
+
+=== rw-1c-k1-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bw-c11-k4-def
+@@ 261 1
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+@+ 270 4
+<w:t xml:space="preserve">enchimento 53 Hxg</w:t>
+@+ 270 4
+<w:t xml:space="preserve">enchimento 54 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="4000" w:type="dxa"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">cel 1 Hxg</w:t>
+@@ 263 1
+<w:t xml:space="preserve">cel 2 Hxg</w:t>
+@@ 265 1
+<w:t xml:space="preserve">cel 3 Hxg</w:t>
+@@ 267 1
+<w:t xml:space="preserve">cel 4 Hxg</w:t>
+@@ 269 1
+<w:t xml:space="preserve">cel 5 Hxg</w:t>
+@@ 272 0
+</w:tc>
+</w:tr>
+</w:tbl>
+--- !office < bw-c11-k4-def
+@@ 54 3
+l 726.34 = = = enchimento52Hxg
+l 739.06 = = = enchimento53Hxg
+l 751.66 = = = enchimento54Hxg
+@@ 58 3
+l 81.12 90.5 135.76 = cel1Hxg
+l 93.86 = = = cel2Hxg
+l 106.46 = = = cel3Hxg
+l 119.18 = = = cel4Hxg
+l 131.78 = = = cel5Hxg
+l 144.38 85.1 125.4 = FimHxg
+
+=== rw-1c-k1-off
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k1-def
+@@ 287 0
+<w:pPr>
+<w:widowControl w:val="0"/>
+</w:pPr>
+--- !office < rw-1c-k1-def
+@@ 57 0
+l 764.26 90.5 135.76 = cel1Hxg
+@@ 58 6
+l 81.12 = = = cel2Hxg
+l 93.86 = = = cel3Hxg
+l 106.46 = = = cel4Hxg
+l 119.18 = = = cel5Hxg
+l 131.78 85.1 125.4 = FimHxg
+
+=== rw-1c-k1-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k1-off
+@@ 288 1
+<w:widowControl/>
+--- !office = rw-1c-k1-def
+
+=== rw-1c-k2-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k1-def
+@@ 269 5
+--- !office < rw-1c-k1-off
+@@ 56 2
+l 751.66 90.5 135.76 = cel1Hxg
+l 764.26 = = = cel2Hxg
+@@ 59 5
+l 81.12 = = = cel3Hxg
+l 93.86 = = = cel4Hxg
+l 106.46 = = = cel5Hxg
+l 119.18 85.1 125.4 = FimHxg
+
+=== rw-1c-k2-off
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k1-off
+@@ 269 5
+--- !office = rw-1c-k2-def
+
+=== rw-1c-k2-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k1-on
+@@ 269 5
+--- !office = rw-1c-k2-def
+
+=== rw-1c-k3-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k2-def
+@@ 264 5
+--- !office < rw-1c-k2-def
+@@ 55 3
+l 739.06 90.5 135.76 = cel1Hxg
+l 751.66 = = = cel2Hxg
+l 764.26 = = = cel3Hxg
+@@ 59 4
+l 81.12 = = = cel4Hxg
+l 93.86 = = = cel5Hxg
+l 106.46 85.1 125.4 = FimHxg
+
+=== rw-1c-k3-off
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k2-off
+@@ 264 5
+--- !office = rw-1c-k3-def
+
+=== rw-1c-k3-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k2-on
+@@ 264 5
+--- !office = rw-1c-k3-def
+
+=== rw-1c-k4-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k3-def
+@@ 259 5
+--- !office < rw-1c-k3-def
+@@ 54 4
+l 726.34 90.5 135.76 = cel1Hxg
+l 739.06 = = = cel2Hxg
+l 751.66 = = = cel3Hxg
+
+=== rw-1c-k4-off
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k3-off
+@@ 259 5
+--- !office < rw-1c-k4-def
+@@ 57 0
+l 764.26 = = = cel4Hxg
+@@ 58 3
+l 81.12 = = = cel5Hxg
+l 93.86 85.1 125.4 = FimHxg
+
+=== rw-1c-k4-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k3-on
+@@ 259 5
+--- !office = rw-1c-k4-def
+
+=== rw-1c2p-k3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k3-def
+@@ 278 5
+<w:t xml:space="preserve">solta a Hxg</w:t>
+@+ 257 4
+<w:t xml:space="preserve">solta b Hxg</w:t>
+@+ 257 4
+<w:t xml:space="preserve">tres 1 Hxg</w:t>
+@@ 284 1
+<w:t xml:space="preserve">tres 2 Hxg</w:t>
+@@ 286 1
+<w:t xml:space="preserve">tres 3 Hxg</w:t>
+--- !office < rw-1c-k2-def
+@@ 55 3
+l 739.06 90.5 144.96 = soltaaHxg
+l 751.66 = = = soltabHxg
+@@ 59 3
+l 81.12 = 140.05 = tres1Hxg
+l 93.86 = = = tres2Hxg
+l 106.46 = = = tres3Hxg
+
+=== rw-1c2p-k4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c2p-k3
+@@ 259 5
+--- !office < rw-1c2p-k3
+@@ 54 3
+l 726.34 90.5 144.96 = soltaaHxg
+l 739.06 = = = soltabHxg
+
+=== rw-2c-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k3-def
+@@ 266 1
+<w:tblW w:w="8000" w:type="dxa"/>
+@@ 270 0
+<w:gridCol w:w="4000"/>
+@@ 278 1
+<w:t xml:space="preserve">esq 1 Hxg</w:t>
+@@ 280 1
+<w:t xml:space="preserve">esq 2 Hxg</w:t>
+@@ 282 1
+<w:t xml:space="preserve">esq 3 Hxg</w:t>
+@@ 284 1
+<w:t xml:space="preserve">esq 4 Hxg</w:t>
+@@ 286 1
+<w:t xml:space="preserve">esq 5 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 272 6
+<w:t xml:space="preserve">dir 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">dir 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">dir 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">dir 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">dir 5 Hxg</w:t>
+--- !office < rw-1c-k3-def
+@@ 55 3
+l 739.06 90.5 139.48 = esq1Hxg
+l 751.66 = = = esq2Hxg
+l 764.26 = = = esq3Hxg
+l 739.06 290.45 333.89 = dir1Hxg
+l 751.66 = = = dir2Hxg
+l 764.26 = = = dir3Hxg
+@@ 59 2
+l 81.12 90.5 139.48 = esq4Hxg
+l 93.86 = = = esq5Hxg
+l 81.12 290.45 333.89 = dir4Hxg
+l 93.86 = = = dir5Hxg
+
+=== rw-2c-mixed
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-2c-both
+@@ 297 0
+<w:t xml:space="preserve">topo dir Hxg</w:t>
+@+ 257 4
+<w:t xml:space="preserve">meio dir Hxg</w:t>
+@+ 257 4
+@@ 304 2
+--- !office < rw-2c-both
+@@ 58 3
+l 739.06 290.45 349.12 = topodirHxg
+l 751.66 = 351.62 = meiodirHxg
+@@ 64 3
+l 81.12 290.45 333.89 = dir1Hxg
+l 93.86 = = = dir2Hxg
+l 106.46 = = = dir3Hxg
+l 119.18 = = = dir4Hxg
+l 131.78 85.1 125.4 = FimHxg
+
+=== rw-2c-orph1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-2c-both
+@@ 264 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 53 Hxg</w:t>
+@+ 257 4
+<w:t xml:space="preserve">enchimento 54 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 279 9
+<w:t xml:space="preserve">so uma Hxg</w:t>
+--- !office < rw-1c-k1-def
+@@ 58 5
+l 81.12 90.5 333.89 = soumaHxgdir1Hxg
+l 93.86 290.45 = = dir2Hxg
+l 106.46 = = = dir3Hxg
+l 119.18 = = = dir4Hxg
+l 131.78 = = = dir5Hxg
+
+=== rw-2c-orph3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-2c-orph1
+@@ 289 1
+<w:t xml:space="preserve">a1 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">a2 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">a3 Hxg</w:t>
+--- !office < rw-2c-orph1
+@@ 58 2
+l 81.12 90.5 124.69 = a1Hxg
+l 93.86 = = = a2Hxg
+l 106.46 = = = a3Hxg
+l 81.12 290.45 333.89 = dir1Hxg
+l 93.86 = = = dir2Hxg
+
+=== rw-2c-tall
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-2c-orph3
+@@ 269 5
+@@ 309 9
+<w:rPr>
+<w:sz w:val="56"/>
+</w:rPr>
+<w:t xml:space="preserve">Alta Hxg</w:t>
+--- !office < rw-2c-orph3
+@@ 56 1
+@@ 61 6
+l 97.1 290.45 394.29 27.96 AltaHxg
+l 119.18 85.1 125.4 11.04 FimHxg
+
+=== rw-after120
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k2-on
+@@ 283 1
+<w:spacing w:after="120"/>
+@@ 289 6
+--- !office < rw-1c-k1-def
+@@ 56 1
+@@ 60 4
+l 112.46 85.1 125.4 = FimHxg
+
+=== rw-after480
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-after120
+@@ 283 1
+<w:spacing w:after="480"/>
+--- !office < rw-after120
+@@ 59 1
+l 130.46 85.1 125.4 = FimHxg
+
+=== rw-c11-after120
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = rw-after120
+--- !office < rw-1c-k1-off
+@@ 56 2
+l 751.66 = 130.36 = cel1Hxg
+@@ 60 4
+l 99.86 = 125.4 = FimHxg
+
+=== rw-c11-after5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < rw-1c-k4-on
+@@ 254 5
+@@ 273 1
+<w:spacing w:after="120"/>
+--- !office < rw-c11-after120
+@@ 53 4
+l 713.74 = 130.36 = cel1Hxg
+l 726.34 = = = cel2Hxg
+l 739.06 = = = cel3Hxg
+l 751.66 = = = cel4Hxg
+@@ 58 1
+l 81.12 = = = cel5Hxg
+
+=== rw-c11-k1-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = rw-1c-k1-def
+--- !office < rw-1c-k1-off
+@@ 57 1
+l 764.26 = 130.36 = cel1Hxg
+@@ 63 1
+l 131.78 = 125.4 = FimHxg
+
+=== rw-c11-k1-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = rw-1c-k1-on
+--- !office = rw-c11-k1-def
+
+=== rw-c11-k4-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = rw-1c-k4-def
+--- !office < rw-1c-k4-off
+@@ 54 1
+l 726.34 = 130.36 = cel1Hxg
+@@ 60 1
+l 93.86 = 125.4 = FimHxg
+
+=== rw-c11-k4-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = rw-1c-k4-on
+--- !office = rw-c11-k4-def
+
+=== rw-c11-midafter
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < rw-1c-k2-off
+@@ 283 0
+<w:spacing w:after="240"/>
+@@ 286 3
+<w:t xml:space="preserve">pa 1 Hxg</w:t>
+@@ 290 1
+<w:t xml:space="preserve">pa 2 Hxg</w:t>
+</w:r>
+</w:p>
+@+ 281 5
+<w:t xml:space="preserve">pb 1 Hxg</w:t>
+@@ 292 1
+<w:t xml:space="preserve">pb 2 Hxg</w:t>
+@@ 294 1
+<w:t xml:space="preserve">pb 3 Hxg</w:t>
+--- !office < rw-c11-k1-def
+@@ 56 2
+l 751.66 = 128.56 = pa1Hxg
+@@ 59 5
+l 81.12 = = = pa2Hxg
+l 105.86 = = = pb1Hxg
+l 118.46 = = = pb2Hxg
+l 131.18 = = = pb3Hxg
+l 143.78 = 125.4 = FimHxg
+
+=== rw-c11-orph3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < rw-2c-orph3
+@@ 308 0
+<w:pPr>
+<w:widowControl/>
+</w:pPr>
+--- !office < rw-1c-k1-off
+@@ 57 1
+l 764.26 = 328.49 = a1Hxgdir1Hxg
+@@ 59 4
+l 81.12 = 119.29 = a2Hxg
+l 93.86 = = = a3Hxg
+l 81.12 285.05 328.49 = dir2Hxg
+l 93.86 = = = dir3Hxg
+l 106.46 = = = dir4Hxg
+l 119.18 = = = dir5Hxg
+
+=== rw-c11-tall
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = rw-2c-tall
+--- !office < rw-2c-tall
+@@ 57 1
+l 81.12 = 119.29 = a1Hxg
+@@ 60 1
+l 97.1 285.05 388.89 27.96 AltaHxg
+
+=== rw-c14-after120
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-after120
+--- !office = rw-c11-after120
+
+=== rw-c14-after5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-c11-after5
+--- !office = rw-c11-after5
+
+=== rw-c14-gapcut
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < rw-c11-midafter
+@@ 244 0
+@+ 269 12
+@@ 245 0
+<w:pPr>
+<w:spacing w:before="240" w:after="120"/>
+</w:pPr>
+@@ 246 1
+<w:t xml:space="preserve">par 1 Hxg</w:t>
+@@ 250 0
+<w:pPr>
+<w:spacing w:before="240" w:after="120"/>
+</w:pPr>
+@@ 251 1
+<w:t xml:space="preserve">par 2 Hxg</w:t>
+@@ 255 0
+<w:pPr>
+<w:spacing w:before="240" w:after="120"/>
+</w:pPr>
+@@ 256 1
+<w:t xml:space="preserve">par 3 Hxg</w:t>
+@@ 260 0
+<w:pPr>
+<w:spacing w:before="240" w:after="120"/>
+</w:pPr>
+@@ 261 1
+<w:t xml:space="preserve">par 4 Hxg</w:t>
+@@ 265 0
+<w:pPr>
+<w:spacing w:before="240" w:after="120"/>
+</w:pPr>
+@@ 266 1
+<w:t xml:space="preserve">par 5 Hxg</w:t>
+@@ 269 12
+@@ 283 2
+<w:spacing w:before="240" w:after="120"/>
+@@ 287 3
+<w:t xml:space="preserve">par 6 Hxg</w:t>
+@@ 294 1
+<w:spacing w:before="240" w:after="120"/>
+@@ 297 5
+<w:t xml:space="preserve">par 7 Hxg</w:t>
+@+ 290 4
+<w:spacing w:before="240" w:after="120"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">par 8 Hxg</w:t>
+--- !office < rw-c11-tall
+@@ 51 5
+l 700.42 = 132.11 = par1Hxg
+l 725.02 = = = par2Hxg
+l 749.74 = = = par3Hxg
+@@ 57 5
+l 87.14 = = = par4Hxg
+l 111.86 = = = par5Hxg
+l 136.46 = = = par6Hxg
+l 161.18 = = = par7Hxg
+l 185.78 = = = par8Hxg
+l 204.38 = 125.4 = FimHxg
+
+=== rw-c14-gapwidow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < rw-1c2p-k4
+@@ 254 5
+@@ 273 6
+<w:t xml:space="preserve">solta Hxg</w:t>
+@@ 282 0
+<w:pPr>
+<w:spacing w:before="240" w:after="120"/>
+</w:pPr>
+--- !office < rw-c11-after5
+@@ 53 4
+l 713.74 = 130.36 = soltaHxg
+l 738.34 = 134.65 = tres1Hxg
+l 751.06 = = = tres2Hxg
+@@ 58 1
+l 81.12 = = = tres3Hxg
+
+=== rw-c14-k1-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-1c-k1-def
+--- !office = rw-c11-k1-def
+
+=== rw-c14-k1-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-1c-k1-on
+--- !office = rw-c11-k1-def
+
+=== rw-c14-k4-def
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-1c-k4-def
+--- !office = rw-c11-k4-def
+
+=== rw-c14-k4-on
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-1c-k4-on
+--- !office = rw-c11-k4-def
+
+=== rw-c14-midafter
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-c11-midafter
+--- !office = rw-c11-midafter
+
+=== rw-c14-orph3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-c11-orph3
+--- !office = rw-c11-orph3
+
+=== rw-c14-tall
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = rw-2c-tall
+--- !office = rw-c11-tall
+
+=== rw-c15-after5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rw-c11-after5
+--- !office < rw-1c-k4-def
+@@ 53 4
+l 713.74 90.5 135.76 = cel1Hxg
+l 726.34 = = = cel2Hxg
+l 739.06 = = = cel3Hxg
+@@ 60 1
+l 112.46 85.1 125.4 = FimHxg
+
+=== rw-c15-gapcut
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rw-c14-gapcut
+--- !office < rw-c14-gapcut
+@@ 51 1
+l 700.42 90.5 137.51 = par1Hxg
+@@ 60 1
+l 204.38 85.1 125.4 = FimHxg
+
+=== rw-c15-gapwidow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rw-c14-gapwidow
+--- !office < rw-c15-after5
+@@ 53 3
+l 713.74 90.5 135.76 = soltaHxg
+@@ 57 3
+l 93.14 = 140.05 = tres1Hxg
+l 105.86 = = = tres2Hxg
+l 118.46 = = = tres3Hxg
+l 137.18 85.1 125.4 = FimHxg
+
+=== rw-c15-midafter
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = rw-c11-midafter
+--- !office < rw-c11-midafter
+@@ 56 1
+l 751.66 90.5 133.96 = pa1Hxg
+@@ 62 1
+l 143.78 85.1 125.4 = FimHxg
+
+=== rw-first-alone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-1c-k1-on
+@@ 287 0
+<w:r>
+<w:t xml:space="preserve">linha zero Hxg</w:t>
+@+ 300 4
+@+ 281 6
+@@ 288 1
+<w:widowControl w:val="0"/>
+@@ 291 1
+<w:t xml:space="preserve">seg 1 Hxg</w:t>
+@@ 293 1
+<w:t xml:space="preserve">seg 2 Hxg</w:t>
+@@ 295 1
+<w:t xml:space="preserve">seg 3 Hxg</w:t>
+@@ 297 1
+<w:t xml:space="preserve">seg 4 Hxg</w:t>
+@@ 299 1
+<w:t xml:space="preserve">seg 5 Hxg</w:t>
+--- !office < rw-2c-orph3
+@@ 57 0
+l 764.26 90.5 160.22 = linhazeroHxg
+@@ 58 8
+l 81.12 = 139.48 = seg1Hxg
+l 93.86 = = = seg2Hxg
+l 106.46 = = = seg3Hxg
+l 119.18 = = = seg4Hxg
+l 131.78 = = = seg5Hxg
+
+=== rw-marb
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-after480
+@@ 272 0
+<w:tblCellMar>
+<w:bottom w:w="200" w:type="dxa"/>
+</w:tblCellMar>
+@@ 282 3
+--- !office < rw-after480
+@@ 59 1
+l 116.54 85.1 125.4 = FimHxg
+
+=== rw-mid-alone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rw-first-alone
+@@ 264 0
+@+ 274 12
+@@ 266 1
+<w:t xml:space="preserve">r0 Hxg</w:t>
+@@ 269 0
+@+ 291 7
+@@ 271 1
+<w:t xml:space="preserve">r1 Hxg</w:t>
+@@ 274 7
+</w:tc>
+</w:tr>
+@@ 288 1
+<w:t xml:space="preserve">r2 Hxg</w:t>
+--- !office < rw-first-alone
+@@ 55 3
+l 739.06 90.5 122.31 = r0Hxg
+l 751.66 = = = r1Hxg
+l 764.26 = = = r2Hxg

@@ -1,0 +1,3 @@
+# The conformance corpus is read by line; its diffs are text
+*.uoc text eol=lf
+core/tests/corpus/expected.tsv text eol=lf

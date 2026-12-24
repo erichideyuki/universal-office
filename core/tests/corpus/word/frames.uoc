@@ -1,0 +1,541 @@
+uo-corpus 1
+
+=== fr-body-auto-long
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 411
+<w:t xml:space="preserve">Primeiro paragrafo Hxg</w:t>
+@@ 426 3
+<w:framePr w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:x="1" w:y="1"/>
+@@ 431 5
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@@ 441 2
+@@ 445 5
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 469 2
+@@ 473 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 198.22 11.04 PrimeiroparagrafoHxg
+l 144.5 = 509.81 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 157.1 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.82 = 509.77 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 182.42 = 509.76 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 195.14 = 509.78 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 207.74 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 220.34 = 509.81 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 233.06 = 453.5 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+l 245.66 = 141.25 = DepoisHxg
+l 258.38 = 509.91 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 271.01 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 283.61 = 509.76 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 296.33 = 509.61 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 308.93 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 321.65 = 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 334.25 = 509.84 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 346.85 = 461.95 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.58 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 119.18 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 131.78 = 328.14 = aprovaçãogestãocontroleresponsávelconforme.
+
+=== fr-body-auto
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-auto-long
+@@ 14 1
+<w:t xml:space="preserve">Moldura Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 198.22 11.04 PrimeiroparagrafoHxg
+l 93.86 147.5 509.76 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 106.46 = 509.93 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 119.18 85.1 509.88 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 509.81 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 144.38 = 509.54 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 157.1 = 509.94 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 169.7 = 510.03 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 182.42 = 509.82 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 195.02 = 216.8 = aprovaçãogestãocontrole.
+l 207.62 = 141.25 = DepoisHxg
+l 220.34 = 509.91 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 232.94 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 245.66 = 509.76 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 258.26 = 509.61 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 271.01 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 283.61 = 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 296.21 = 509.84 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 308.93 = 461.95 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 93.86 = 146.91 = MolduraHxg
+
+=== fr-body-border
+@ why engine: the text next to a frame with a border starts 3.3 pt further right in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-auto
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:x="1" w:y="1"/>
+<w:pBdr>
+<w:top w:val="single" w:sz="6" w:space="1" w:color="auto"/>
+<w:left w:val="single" w:sz="6" w:space="1" w:color="auto"/>
+<w:bottom w:val="single" w:sz="6" w:space="1" w:color="auto"/>
+<w:right w:val="single" w:sz="6" w:space="1" w:color="auto"/>
+</w:pBdr>
+@@ 14 1
+<w:t xml:space="preserve">Moldura com borda Hxg</w:t>
+--- !office < fr-body-auto
+@@ 4 9
+l 93.86 208.37 509.91 = Análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 106.46 = 509.95 = aprovaçãogestãocontroleresponsávelconformecomregistro
+l 119.18 85.1 509.68 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 131.78 = 509.91 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 144.38 = 509.97 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 157.1 = 509.84 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 169.7 = 509.99 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 182.42 = 509.95 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 340.38 = processoparaqualidadeaprovaçãogestãocontrole.
+@@ 22 1
+l 95.66 = 201.82 = MolduracombordaHxg
+o path 81.98 83.66 82.7 84.38
+o path = = = =
+o path 82.7 = 207.52 =
+o path 207.53 = 208.25 =
+o path = = = =
+o path 81.98 99.02 82.7 99.74
+o path = = = =
+o path 82.7 = 207.52 =
+o path 207.53 = 208.25 =
+o path = = = =
+o path 81.98 84.38 82.7 99.02
+o path 207.53 = 208.25 =
+
+=== fr-body-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-border
+@@ 11 7
+<w:framePr w:w="3000" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:xAlign="center" w:y="1"/>
+@@ 20 1
+<w:t xml:space="preserve">Moldura centro Hxg</w:t>
+--- !office < fr-body-auto
+@@ 4 9
+l 93.86 = 509.8 = Análiseserviçoáreaexecuçãoprocessopara
+l 106.46 = 509.55 = qualidadeaprovaçãogestãocontroleresponsável
+l 119.18 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 131.78 = 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 144.38 = 509.82 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 157.1 = 509.74 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 169.7 = 509.97 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 182.42 = 509.82 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 195.02 = 415.71 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+@@ 22 1
+l 93.86 222.65 318.05 = MolduracentroHxg
+
+=== fr-body-defaults
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-center
+@@ 11 1
+<w:framePr w:w="2400" w:x="1500" w:y="600"/>
+@@ 14 1
+<w:t xml:space="preserve">Moldura sem ancoras Hxg</w:t>
+--- !office < fr-body-center
+@@ 4 9
+l 93.86 = 509.81 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 106.46 = 509.68 = responsávelconformecomregistroúltimotécnicaserá
+l 119.18 = 509.87 = clienteumaquerelatórioprazoatendimentoinformaçãoas
+l 131.78 = 509.69 = emàperíododadoscontratoprocedimentoosdeéempresa
+l 144.38 = 509.77 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 157.1 = 509.78 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 169.7 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 182.42 = 509.81 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 195.02 = 453.5 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+@@ 22 1
+l 111.14 159.98 265.37 = Moldurasemancoras
+l 123.74 = 178.81 = Hxg
+
+=== fr-body-hatleast
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-defaults
+@@ 11 1
+<w:framePr w:w="2400" w:h="1200" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:x="1" w:y="1"/>
+@@ 14 1
+<w:t xml:space="preserve">Moldura alta Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 198.22 11.04 PrimeiroparagrafoHxg
+l 93.86 205.13 509.93 = Análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 106.46 = 509.97 = aprovaçãogestãocontroleresponsávelconformecomregistro
+l 119.18 = 510 = últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 131.78 = 509.99 = informaçãoasemàperíododadoscontratoprocedimentoos
+l 144.38 = 509.92 = deéempresasegurançaoperaçãonãodocumentooanálise
+l 157.1 85.1 509.61 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 169.7 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 182.42 = 510.03 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 195.02 = 509.82 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 207.62 = 216.8 = aprovaçãogestãocontrole.
+l 220.34 = 141.25 = DepoisHxg
+l 232.94 = 509.91 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 245.66 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 258.26 = 509.76 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 271.01 = 509.61 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 283.61 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 296.21 = 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 308.93 = 509.84 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 321.53 = 461.95 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 93.86 = 167.66 = MolduraaltaHxg
+
+=== fr-body-hexact
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-hatleast
+@@ 11 1
+<w:framePr w:w="2400" w:h="1200" w:hRule="exact" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:x="1" w:y="1"/>
+--- !office = fr-body-hatleast
+
+=== fr-body-left
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-border
+@@ 12 6
+@@ 20 1
+<w:t xml:space="preserve">Moldura curta Hxg</w:t>
+--- !office < fr-body-border
+@@ 4 2
+l 93.86 205.13 509.93 = Análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 106.46 = 509.97 = aprovaçãogestãocontroleresponsávelconformecomregistro
+@@ 22 13
+l 93.86 = 174.37 = MolduracurtaHxg
+
+=== fr-body-margin-right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-left
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="margin" w:hAnchor="margin" w:xAlign="right" w:y="2000"/>
+@@ 14 1
+<w:t xml:space="preserve">Moldura a direita Hxg</w:t>
+--- !office < fr-body-defaults
+@@ 5 8
+l 106.46 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 509.77 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 131.78 = 509.76 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 144.38 = 509.78 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 157.1 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 169.7 = 389.91 = contratoprocedimentoosdeéempresasegurançaoperação
+l 182.42 = 389.87 = nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 195.02 = 267.66 = qualidadeaprovaçãogestãocontrole.
+@@ 22 2
+l 181.1 390.31 494.17 = MolduraadireitaHxg
+
+=== fr-body-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-auto
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="none" w:vAnchor="text" w:hAnchor="text" w:x="1" w:y="1"/>
+--- !office < fr-body-margin-right
+@@ 10 13
+l 169.7 = 509.81 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 182.42 = 453.5 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+l 195.02 = 141.25 = DepoisHxg
+l 207.62 = 509.91 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 220.34 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 232.94 = 509.76 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 245.66 = 509.61 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 258.26 = 509.8 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 271.01 = 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 283.61 = 509.84 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 296.21 = 461.95 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 93.86 = 146.91 = MolduraHxg
+
+=== fr-body-notbeside
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-none
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="notBeside" w:vAnchor="text" w:hAnchor="text" w:x="1" w:y="1"/>
+--- !office < fr-body-defaults
+@@ 4 5
+l 106.58 = 509.81 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 131.78 = 509.77 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 144.5 = 509.76 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+@@ 10 1
+l 169.82 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+@@ 12 2
+l 195.14 = 453.5 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+l 207.74 = 141.25 = DepoisHxg
+@@ 15 1
+l 233.06 = 509.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+@@ 17 1
+l 258.38 = 509.61 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+@@ 20 1
+l 296.33 = 509.84 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+@@ 22 2
+l 93.86 = 146.91 = MolduraHxg
+
+=== fr-body-page
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-notbeside
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="page" w:hAnchor="page" w:x="3000" w:y="5000"/>
+@@ 14 1
+<w:t xml:space="preserve">Moldura na pagina Hxg</w:t>
+--- !office < fr-body-none
+@@ 17 5
+l 258.26 = 509.93 = conformecomregistroúltimotécnicaseráclienteumaque
+l 271.01 = 510.02 = relatórioprazoatendimentoinformaçãoasemàperíodo
+l 283.61 = 510.17 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 296.21 = 509.82 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 308.93 = 329.15 = responsávelconformecomregistroúltimotécnica.
+l 260.3 150.02 263.16 = MolduranapaginaHxg
+
+=== fr-body-space
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-page
+@@ 11 1
+<w:framePr w:w="2400" w:hSpace="284" w:vSpace="142" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:xAlign="right" w:y="1"/>
+@@ 14 1
+<w:t xml:space="preserve">Moldura com folga Hxg</w:t>
+--- !office < fr-body-left
+@@ 4 4
+l 93.86 = 375.6 = Análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 106.46 = 375.37 = aprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 509.81 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 131.78 = 509.75 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+@@ 9 1
+l 157.1 = 509.83 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+@@ 22 1
+l 93.86 390.31 502.83 = MolduracomfolgaHxg
+
+=== fr-body-two
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-left
+@@ 14 1
+<w:t xml:space="preserve">Moldura linha um Hxg</w:t>
+@+ 7 7
+<w:t xml:space="preserve">Moldura linha dois Hxg</w:t>
+--- !office < fr-body-center
+@@ 4 4
+l 93.86 205.13 509.93 = Análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 106.46 = 509.97 = aprovaçãogestãocontroleresponsávelconformecomregistro
+l 119.18 = 510 = últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 131.78 85.1 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+@@ 9 1
+l 157.1 = 509.72 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+@@ 22 1
+l 93.86 = 191.51 = MolduralinhaumHxg
+l 106.58 = 196.32 = MolduralinhadoisHxg
+
+=== fr-body-yoff
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fr-body-two
+@@ 11 9
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:x="1" w:y="700"/>
+@@ 22 1
+<w:t xml:space="preserve">Moldura abaixo Hxg</w:t>
+--- !office < fr-body-space
+@@ 4 6
+l 93.86 = 509.81 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 106.46 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 205.13 509.99 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 510.04 = procedimentoosdeéempresasegurançaoperaçãonão
+l 144.38 85.1 509.97 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 157.1 = 509.82 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+@@ 22 1
+l 128.78 = 182.27 = MolduraabaixoHxg
+
+=== fr-hdr-last
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 13
+<w:t xml:space="preserve">Texto do cabecalho Hxg</w:t>
+@@ 19 0
+</w:p>
+<w:p>
+<w:pPr>
+<w:framePr w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:xAlign="right" w:y="1"/>
+</w:pPr>
+@@ 20 1
+<w:t xml:space="preserve">Pag 1</w:t>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-3
+@@ 6 1
+<w:t xml:space="preserve">Corpo 1 Hxg</w:t>
+@@ 10 4
+@@ 15 1
+<w:t xml:space="preserve">Corpo 2 Hxg</w:t>
+@@ 19 3
+@@ 23 1
+<w:t xml:space="preserve">Corpo 3 Hxg</w:t>
+@@ 27 11
+@@ 39 1
+<w:t xml:space="preserve">Corpo 4 Hxg</w:t>
+@@ 44 1
+<w:t xml:space="preserve">Corpo 5 Hxg</w:t>
+@@ 48 4
+@@ 53 1
+<w:t xml:space="preserve">Corpo 6 Hxg</w:t>
+@@ 57 3
+@@ 61 1
+<w:t xml:space="preserve">Corpo 7 Hxg</w:t>
+@@ 65 4
+@@ 70 1
+<w:t xml:space="preserve">Corpo 8 Hxg</w:t>
+@@ 76 2
+<w:pgMar w:top="1134" w:right="1701" w:bottom="1417" w:left="1701" w:header="567" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 37.68 85.1 192.1 9.96 TextodocabecalhoHxg
+l 49.2 484.18 508.4 = Pag1
+l 66 85.1 140.45 = Corpo1Hxg
+l 77.52 = = = Corpo2Hxg
+l 89.06 = = = Corpo3Hxg
+l 100.58 = = = Corpo4Hxg
+l 112.1 = = = Corpo5Hxg
+l 123.5 = = = Corpo6Hxg
+l 135.02 = = = Corpo7Hxg
+l 146.54 = = = Corpo8Hxg
+
+=== fr-hdr-left
+--- word/headerdefault.xml < fr-hdr-last
+@@ 4 0
+<w:pPr>
+<w:framePr w:w="2000" w:wrap="around" w:vAnchor="text" w:hAnchor="margin" w:y="1"/>
+</w:pPr>
+@@ 5 1
+<w:t xml:space="preserve">Moldura Hxg</w:t>
+@@ 9 3
+@@ 13 1
+<w:t xml:space="preserve">Texto do cabecalho Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = fr-hdr-last
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fr-hdr-last
+--- !office < fr-hdr-last
+@@ 3 3
+l 37.68 85.1 292.09 9.96 MolduraHxgTextodocabecalhoHxg
+l 66 = 140.45 = Corpo1Hxg
+
+=== fr-hdr-pgnum
+--- word/headerdefault.xml < fr-hdr-last
+@@ 4 0
+@+ 9 3
+@@ 5 1
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">1/2</w:t>
+@@ 10 1
+<w:ind w:right="360"/>
+<w:jc w:val="right"/>
+@@ 13 1
+<w:rPr>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">Cabecalho Hxg</w:t>
+@@ 15 0
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+</w:p>
+<w:p>
+<w:pPr>
+<w:ind w:right="360"/>
+</w:pPr>
+--- word/_rels/headerdefault.xml.rels = fr-hdr-last
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fr-hdr-last
+--- !office
+look
+page 595.32 841.92
+l 43.2 393.19 491.92 15.96 CabecalhoHxg
+l 35.88 499.18 509.94 8.04 1/2
+l 85.58 85.1 147.54 12 Corpo1Hxg
+l 99.38 = = = Corpo2Hxg
+l 113.18 = = = Corpo3Hxg
+l 126.98 = = = Corpo4Hxg
+l 140.78 = = = Corpo5Hxg
+l 154.46 = = = Corpo6Hxg
+l 168.26 = = = Corpo7Hxg
+l 182.06 = = = Corpo8Hxg

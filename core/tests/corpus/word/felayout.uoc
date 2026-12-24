@@ -1,0 +1,170 @@
+uo-corpus 1
+
+=== fe0-arial-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 5
+@@ 12 420
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+@@ 433 1
+@@ 435 8
+@@ 446 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+@@ 447 1
+@@ 449 1
+<w:t xml:space="preserve">As em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@@ 454 5
+@@ 460 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="36"/>
+@@ 463 8
+@@ 474 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="36"/>
+@@ 477 1
+<w:t xml:space="preserve">Técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 499.3 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 93.86 = 498.76 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 106.46 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 119.18 = 300.04 = querelatórioprazoatendimentoinformação.
+l 138.26 = 439.43 18 Técnicaseráclienteumaquerelatórioprazo
+l 159.02 = 466.54 = atendimentoinformaçãoasemàperíododados
+l 179.66 = 491.47 = contratoprocedimentoosdeéempresasegurança
+l 200.42 = 468.36 = operaçãonãodocumentooanáliseserviçoárea
+l 221.06 = 452.63 = execuçãoprocessoparaqualidadeaprovação
+l 241.7 = 493.6 = gestãocontroleresponsávelconformecomregistro
+l 262.49 = 136.46 = último.
+
+=== fe0-arial-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fe0-arial-arial
+@@ 7 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 13 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 22 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 28 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+--- !office = fe0-arial-arial
+
+=== fe0-arial-simsun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fe0-arial-none
+@@ 7 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="SimSun"/>
+@@ 13 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="SimSun"/>
+@@ 22 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="SimSun"/>
+@@ 28 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="SimSun"/>
+--- !office = fe0-arial-arial
+
+=== fe0-cambria-msmincho
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fe0-arial-simsun
+@@ 7 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria" w:eastAsia="MS Mincho"/>
+@@ 13 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria" w:eastAsia="MS Mincho"/>
+@@ 22 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria" w:eastAsia="MS Mincho"/>
+@@ 28 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria" w:eastAsia="MS Mincho"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 495.23 11.04 Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 94.22 = 487.34 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 107.06 = 504.41 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 120.02 = 232.01 = prazoatendimentoinformação.
+l 139.58 = 425.21 18 Técnicaseráclienteumaquerelatórioprazo
+l 160.7 = 449.1 = atendimentoinformaçãoasemàperíododados
+l 181.82 = 471.65 = contratoprocedimentoosdeéempresasegurança
+l 202.94 = 447.34 = operaçãonãodocumentooanáliseserviçoárea
+l 224.06 = 483.79 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 245.06 = 482.44 = controleresponsávelconformecomregistroúltimo.
+
+=== fe0-cambria-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fe0-cambria-msmincho
+@@ 7 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 13 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 22 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 28 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+--- !office = fe0-cambria-msmincho
+
+=== fe1-arial-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:useFELayout/>
+--- word/document.xml = fe0-arial-arial
+--- !office = fe0-arial-arial
+
+=== fe1-arial-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fe1-arial-arial
+--- word/document.xml = fe0-arial-none
+--- !office = fe0-arial-arial
+
+=== fe1-arial-simsun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fe1-arial-arial
+--- word/document.xml = fe0-arial-simsun
+--- !office = fe0-arial-arial
+
+=== fe1-cambria-msmincho
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = fe1-arial-arial
+--- word/document.xml = fe0-cambria-msmincho
+--- !office = fe0-cambria-msmincho
+
+=== fe1-cambria-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = fe1-arial-arial
+--- word/document.xml = fe0-cambria-none
+--- !office = fe0-cambria-msmincho

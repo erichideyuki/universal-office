@@ -1,0 +1,448 @@
+uo-corpus 1
+
+=== ft-body-midtab
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 411
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Texto</w:t>
+@@ 437 7
+@@ 446 2
+<w:sz w:val="40"/>
+@@ 449 1
+<w:tab/>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 = 137.6 = TextoHxg
+l 103.22 = 136.03 = DepoisHxg
+
+=== ft-body-tabfirst
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-body-midtab
+@@ 11 3
+@@ 20 1
+<w:t xml:space="preserve">Hxg depois</w:t>
+--- !office < ft-body-midtab
+@@ 4 2
+l 91.7 120.5 169.95 = Hxgdepois
+l 103.22 85.1 136.03 = DepoisHxg
+
+=== ft-body-tabs2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-body-midtab
+@@ 10 0
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+<w:jc w:val="center"/>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+</w:pPr>
+@@ 11 1
+@+ 14 4
+@@ 20 1
+@+ 14 3
+<w:fldChar w:fldCharType="begin"/>
+@+ 12 5
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+@+ 12 5
+<w:fldChar w:fldCharType="separate"/>
+@+ 12 5
+<w:t>1</w:t>
+@+ 12 5
+<w:fldChar w:fldCharType="end"/>
+--- !office < ft-body-tabfirst
+@@ 4 2
+l 101.18 499.18 506.65 20.04 1
+l 114.74 85.1 136.03 9.96 DepoisHxg
+
+=== ft-body-tabs6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-body-tabs2
+@@ 37 0
+@+ 25 12
+@+ 25 12
+--- !office < ft-body-tabs2
+@@ 4 2
+l 147.14 499.18 506.65 20.04 1
+l 160.7 85.1 136.03 9.96 DepoisHxg
+
+=== ft-body-tabsonly
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-body-tabs6
+@@ 57 30
+--- !office < ft-body-tabs6
+@@ 4 2
+l 146.9 = 136.03 = DepoisHxg
+
+=== ft-body-wraptab
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-body-midtab
+@@ 11 1
+<w:t xml:space="preserve">palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra fim</w:t>
+@@ 20 1
+<w:t xml:space="preserve">segunda linha Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 = 488.57 = palavrapalavrapalavrapalavrapalavrapalavrapalavrapalavrapalavrapalavrapalavrafim
+l 103.22 120.5 202.46 = segundalinhaHxg
+l 114.74 85.1 136.03 = DepoisHxg
+
+=== ft-none6
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+<w:jc w:val="center"/>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+@+ 11 3
+<w:t xml:space="preserve">Rodape linha um Hxg</w:t>
+</w:r>
+</w:p>
+@+ 3 16
+<w:t xml:space="preserve">linha dois Hxg</w:t>
+@+ 20 16
+<w:sz w:val="22"/>
+</w:rPr>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251666432" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>2730500</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>101600</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2159000" cy="558800"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="9" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="9" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2159000" cy="558800"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@+ 39 14
+@+ 98 13
+@+ 40 15
+<w:sz w:val="20"/>
+</w:rPr>
+<w:tab/>
+</w:r>
+@+ 137 6
+@+ 137 12
+@+ 143 16
+<w:fldChar w:fldCharType="begin"/>
+@+ 172 5
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+@+ 178 5
+<w:fldChar w:fldCharType="separate"/>
+@+ 184 5
+<w:t>1</w:t>
+@+ 190 5
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGM4UWFDNhrVPKp5VPOo5gHWDAD97VHfmRR3eAAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-body-wraptab
+@@ 6 20
+<w:t xml:space="preserve">Corpo Hxg</w:t>
+@@ 29 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+--- !office
+look
+page 595.32 841.92
+l 733.66 259.25 335.72 8.04 RodapelinhaumHxg
+l 742.78 272.57 322.42 = linhadoisHxg
+l 804.48 504.82 508.54 9.96 1
+l 80.16 85.1 132.07 = CorpoHxg
+o image 215 752.4 385 796.4
+
+=== ft-poly1
+--- word/footerdefault.xml < ft-none6
+@@ 68 1
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="3000" y="0"/>
+<wp:lineTo x="0" y="5000"/>
+<wp:lineTo x="0" y="15000"/>
+<wp:lineTo x="4000" y="19000"/>
+<wp:lineTo x="17600" y="19000"/>
+<wp:lineTo x="21600" y="15000"/>
+<wp:lineTo x="21600" y="5000"/>
+<wp:lineTo x="18600" y="0"/>
+<wp:lineTo x="3000" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+@@ 137 30
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office
+look
+page 595.32 841.92
+l 756.58 259.25 335.72 8.04 RodapelinhaumHxg
+l 765.82 272.57 322.42 = linhadoisHxg
+l 804.48 200.57 204.29 9.96 1
+l 80.16 85.1 132.07 = CorpoHxg
+o image 215 775.4 385 819.4
+
+=== ft-poly2
+--- word/footerdefault.xml < ft-poly1
+@@ 159 0
+@+ 153 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office
+look
+page 595.32 841.92
+l 745.18 259.25 335.72 8.04 RodapelinhaumHxg
+l 754.3 272.57 322.42 = linhadoisHxg
+l 804.48 202.61 206.33 9.96 1
+l 80.16 85.1 132.07 = CorpoHxg
+o image 215 763.9 385 807.9
+
+=== ft-poly3
+--- word/footerdefault.xml < ft-poly2
+@@ 165 0
+@+ 159 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office < ft-none6
+@@ 5 1
+l 804.48 399.91 403.63 9.96 1
+
+=== ft-poly4
+--- word/footerdefault.xml < ft-poly3
+@@ 171 0
+@+ 165 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office = ft-none6
+
+=== ft-poly5
+--- word/footerdefault.xml < ft-poly4
+@@ 177 0
+@+ 171 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office < ft-poly3
+@@ 3 2
+l 722.14 259.25 335.72 8.04 RodapelinhaumHxg
+l 731.38 272.57 322.42 = linhadoisHxg
+@@ 7 1
+o image 215 740.91 385 784.91
+
+=== ft-poly6-front
+--- word/footerdefault.xml < ft-poly5
+@@ 58 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251666432" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 149 0
+@+ 173 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office < ft-poly5
+@@ 5 1
+l 804.48 504.82 508.54 9.96 1
+
+=== ft-poly6
+--- word/footerdefault.xml < ft-poly5
+@@ 183 0
+@+ 177 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office = ft-poly6-front
+
+=== ft-poly7
+--- word/footerdefault.xml < ft-poly6
+@@ 189 0
+@+ 183 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office < ft-poly5
+@@ 3 2
+l 710.62 259.25 335.72 8.04 RodapelinhaumHxg
+l 719.86 272.57 322.42 = linhadoisHxg
+@@ 7 1
+o image 215 729.41 385 773.41
+
+=== ft-poly8
+--- word/footerdefault.xml < ft-poly7
+@@ 195 0
+@+ 189 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office < ft-poly7
+@@ 5 1
+l 804.48 504.82 508.54 9.96 1
+
+=== ft-poly9
+--- word/footerdefault.xml < ft-poly8
+@@ 201 0
+@+ 195 6
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office < ft-poly7
+@@ 3 2
+l 699.1 259.25 335.72 8.04 RodapelinhaumHxg
+l 708.34 272.57 322.42 = linhadoisHxg
+@@ 7 1
+o image 215 717.91 385 761.91
+
+=== ft-rect6
+--- word/footerdefault.xml < ft-poly6
+@@ 70 9
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = ft-none6
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-none6
+--- !office = ft-poly7

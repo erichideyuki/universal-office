@@ -1,0 +1,439 @@
+uo-corpus 1
+
+=== to-auto
+@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2840"/>
+<w:gridCol w:w="1528"/>
+<w:gridCol w:w="1380"/>
+<w:gridCol w:w="2053"/>
+<w:gridCol w:w="2053"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="0" w:type="auto"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Ação / Melhoria</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 29 6
+<w:t xml:space="preserve">Responsável</w:t>
+@+ 36 9
+<w:t xml:space="preserve">Prazo</w:t>
+@+ 46 9
+<w:t xml:space="preserve">Necessidade de Mudança</w:t>
+@+ 56 9
+<w:t xml:space="preserve">Recursos</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 28 7
+<w:t xml:space="preserve">________________________________________</w:t>
+@+ 66 9
+<w:t xml:space="preserve">____________________</w:t>
+@+ 88 9
+<w:t xml:space="preserve">____/____/________</w:t>
+@+ 98 9
+<w:t xml:space="preserve">____________________________</w:t>
+@+ 108 10
+@+ 76 52
+@+ 128 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16841"/>
+<w:pgMar w:top="1417" w:right="1021" w:bottom="964" w:left="1021" w:header="624" w:footer="301" w:gutter="0"/>
+<w:cols w:space="708"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 842.04
+l 80.18 51 96.3 9.96 AntesHxg
+l 92.18 56.64 414.34 = Ação/MelhoriaResponsávelPrazoNecessidadede
+l 103.7 343.15 383.77 = Mudança
+l 92.18 446.38 488.17 = Recursos
+l 115.7 56.64 184.56 = _______________________
+l 127.22 = 151.14 = _________________
+l 115.7 199.61 260.76 = ___________
+l 127.22 = 249.64 = _________
+l 115.7 276.29 331.84 = ____/____/_
+l 127.22 = 315.15 = _______
+l 115.7 343.15 432.11 = ________________
+l 127.22 = 409.84 = ____________
+l 115.7 446.38 535.34 = ________________
+l 127.22 = 513.07 = ____________
+l 139.22 56.64 184.56 = _______________________
+l 150.74 = 151.14 = _________________
+l 139.22 199.61 260.76 = ___________
+l 150.74 = 249.64 = _________
+l 139.22 276.29 331.84 = ____/____/_
+l 150.74 = 315.15 = _______
+l 139.22 343.15 432.11 = ________________
+l 150.74 = 409.84 = ____________
+l 139.22 446.38 535.34 = ________________
+l 150.74 = 513.07 = ____________
+l 162.74 51 87.4 = FimHxg
+o path 51 82.34 51.48 82.82
+o path = = = =
+o path 51.48 = 193.85 =
+o path 193.85 = 194.33 =
+o path 194.33 = 270.65 =
+o path 270.65 = 271.13 =
+o path 271.13 = 337.51 =
+o path 337.51 = 337.99 =
+o path 337.99 = 440.61 =
+o path 440.62 = 441.1 =
+o path 441.1 = 543.82 =
+o path 543.82 = 544.3 =
+o path = = = =
+o path 51 82.82 51.48 105.86
+o path 193.85 = 194.33 =
+o path 270.65 = 271.13 =
+o path 337.51 = 337.99 =
+o path 440.62 = 441.1 =
+o path 543.82 = 544.3 =
+o path 51 105.86 51.48 106.34
+@+ 30 10
+o path 51 106.34 51.48 129.38
+@+ 42 5
+o path 51 129.38 51.48 129.86
+@+ 48 10
+o path 51 129.86 51.48 152.9
+o path = 152.9 = 153.38
+@+ 29 2
+o path 193.85 129.86 194.33 152.9
+o path = 152.9 = 153.38
+o path 194.33 = 270.65 =
+o path 270.65 129.86 271.13 152.9
+o path = 152.9 = 153.38
+o path 271.13 = 337.51 =
+o path 337.51 129.86 337.99 152.9
+o path = 152.9 = 153.38
+o path 337.99 = 440.61 =
+o path 440.62 129.86 441.1 152.9
+o path = 152.9 = 153.38
+o path 441.1 = 543.82 =
+o path 543.82 129.86 544.3 152.9
+@+ 76 2
+
+=== to-dxa-12000
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-auto
+@@ 11 1
+<w:tblW w:w="12000" w:type="dxa"/>
+--- !office
+look
+page 595.32 842.04
+l 80.18 51 96.3 9.96 AntesHxg
+l 92.18 56.64 632.61 = Ação/MelhoriaResponsávelPrazoNecessidadedeMudança
+l 104.18 = 673.17 = ________________________________________________________________/____/____________________________________
+l 116.18 = = = ________________________________________________________________/____/____________________________________
+l 128.18 51 87.4 = FimHxg
+o path 51 82.34 51.48 82.82
+o path = = = =
+o path 51.48 = 284.33 =
+o path 284.33 = 284.81 =
+o path 284.81 = 406.39 =
+o path 406.39 = 406.87 =
+o path 406.87 = 511.77 =
+o path 511.78 = 512.26 =
+o path 512.26 = 678.36 =
+o path 51 82.82 51.48 94.34
+o path 284.33 = 284.81 =
+o path 406.39 = 406.87 =
+o path 511.78 = 512.26 =
+o path 51 94.34 51.48 94.82
+@+ 10 7
+o path 51 94.82 51.48 106.34
+@+ 18 3
+o path 51 106.34 51.48 106.82
+@+ 22 7
+o path 51 106.82 51.48 118.34
+o path = 118.34 = 118.82
+@+ 9 2
+o path 284.33 106.82 284.81 118.34
+o path = 118.34 = 118.82
+o path 284.81 = 406.39 =
+o path 406.39 106.82 406.87 118.34
+o path = 118.34 = 118.82
+o path 406.87 = 511.77 =
+o path 511.78 106.82 512.26 118.34
+o path = 118.34 = 118.82
+o path 512.26 = 678.36 =
+
+=== to-dxa-9000
+@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-dxa-12000
+@@ 11 1
+<w:tblW w:w="9000" w:type="dxa"/>
+--- !office = to-auto
+
+=== to-dxa-9864
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-dxa-9000
+@@ 11 1
+<w:tblW w:w="9864" w:type="dxa"/>
+--- !office = to-dxa-12000
+
+=== to-pct-80
+@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-dxa-9864
+@@ 11 1
+<w:tblW w:w="4000" w:type="pct"/>
+--- !office = to-auto
+
+=== to-pct-fits
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-pct-80
+@@ 11 1
+<w:tblW w:w="5000" w:type="pct"/>
+@@ 87 1
+<w:t xml:space="preserve">________</w:t>
+@@ 97 1
+<w:t xml:space="preserve">________</w:t>
+@@ 107 1
+<w:t xml:space="preserve">____/___</w:t>
+@@ 117 1
+<w:t xml:space="preserve">________</w:t>
+@@ 127 1
+<w:t xml:space="preserve">________</w:t>
+@@ 139 1
+<w:t xml:space="preserve">________</w:t>
+@@ 149 1
+<w:t xml:space="preserve">________</w:t>
+@@ 159 1
+<w:t xml:space="preserve">____/___</w:t>
+@@ 169 1
+<w:t xml:space="preserve">________</w:t>
+@@ 179 1
+<w:t xml:space="preserve">________</w:t>
+--- !office
+look
+page 595.32 842.04
+l 80.18 51 96.3 9.96 AntesHxg
+l 92.18 56.64 520.21 = Ação/MelhoriaResponsávelPrazoNecessidadedeMudançaRecursos
+l 104.18 = 522.91 = ____________________/___________________
+l 116.18 = = = ____________________/___________________
+l 128.18 51 87.4 = FimHxg
+o path 51 82.34 51.48 82.82
+o path = = = =
+o path 51.48 = 154.34 =
+o path 154.34 = 154.82 =
+o path 154.82 = 242.56 =
+o path 242.57 = 243.05 =
+o path 243.05 = 310.13 =
+o path 310.13 = 310.61 =
+o path 310.61 = 472.66 =
+o path 472.66 = 473.14 =
+o path 473.14 = 543.82 =
+o path 543.82 = 544.3 =
+o path = = = =
+o path 51 82.82 51.48 94.34
+o path 154.34 = 154.82 =
+o path 242.57 = 243.05 =
+o path 310.13 = 310.61 =
+o path 472.66 = 473.14 =
+o path 543.82 = 544.3 =
+o path 51 94.34 51.48 94.82
+@+ 10 10
+o path 51 94.82 51.48 106.34
+@+ 22 5
+o path 51 106.34 51.48 106.82
+@+ 28 10
+o path 51 106.82 51.48 118.34
+o path = 118.34 = 118.82
+@+ 9 2
+o path 154.34 106.82 154.82 118.34
+o path = 118.34 = 118.82
+o path 154.82 = 242.56 =
+o path 242.57 106.82 243.05 118.34
+o path = 118.34 = 118.82
+o path 243.05 = 310.13 =
+o path 310.13 106.82 310.61 118.34
+o path = 118.34 = 118.82
+o path 310.61 = 472.66 =
+o path 472.66 106.82 473.14 118.34
+o path = 118.34 = 118.82
+o path 473.14 = 543.82 =
+o path 543.82 106.82 544.3 118.34
+@+ 56 2
+
+=== to-pct-letters
+@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-pct-fits
+@@ 87 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 97 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 107 1
+<w:t xml:space="preserve">mmmm/mmmm/mmmmmmmm</w:t>
+@@ 117 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 127 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 139 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 149 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 159 1
+<w:t xml:space="preserve">mmmm/mmmm/mmmmmmmm</w:t>
+@@ 169 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 179 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+--- !office
+look
+page 595.32 842.04
+l 80.18 51 96.3 9.96 AntesHxg
+l 92.18 56.64 413.86 = Ação/MelhoriaResponsávelPrazoNecessidadede
+l 103.7 342.67 383.29 = Mudança
+l 92.18 446.14 487.93 = Recursos
+l 115.7 56.64 180.88 = mmmmmmmmmmmmmmm
+l 127.22 = = = mmmmmmmmmmmmmmm
+l 138.74 = 139.17 = mmmmmmmmmm
+l 115.7 199.85 257.43 = mmmmmmm
+l 127.22 = = = mmmmmmm
+l 138.74 = 249.13 = mmmmmm
+l 115.7 276.77 328.81 = mmmm/mm
+l 127.22 = = = mm/mmmm
+l 138.74 = 309.38 = mmmm
+l 115.7 342.67 433.57 = mmmmmmmmmmm
+l 127.22 = = = mmmmmmmmmmm
+l 138.74 = 391.95 = mmmmmm
+l 115.7 446.14 537.04 = mmmmmmmmmmm
+l 127.22 = = = mmmmmmmmmmm
+l 138.74 = 495.42 = mmmmmm
+l 150.74 56.64 180.88 = mmmmmmmmmmmmmmm
+l 162.26 = = = mmmmmmmmmmmmmmm
+l 173.66 = 139.17 = mmmmmmmmmm
+l 150.74 199.85 257.43 = mmmmmmm
+l 162.26 = = = mmmmmmm
+l 173.66 = 249.13 = mmmmmm
+l 150.74 276.77 328.81 = mmmm/mm
+l 162.26 = = = mm/mmmm
+l 173.66 = 309.38 = mmmm
+l 150.74 342.67 433.57 = mmmmmmmmmmm
+l 162.26 = = = mmmmmmmmmmm
+l 173.66 = 391.95 = mmmmmm
+l 150.74 446.14 537.04 = mmmmmmmmmmm
+l 162.26 = = = mmmmmmmmmmm
+l 173.66 = 495.42 = mmmmmm
+l 185.66 51 87.4 = FimHxg
+o path 51 82.34 51.48 82.82
+o path = = = =
+o path 51.48 = 194.09 =
+o path 194.09 = 194.57 =
+o path 194.57 = 271.01 =
+o path 271.01 = 271.49 =
+o path 271.49 = 337.03 =
+o path 337.03 = 337.51 =
+o path 337.51 = 440.37 =
+o path 440.38 = 440.86 =
+o path 440.86 = 543.82 =
+o path 543.82 = 544.3 =
+o path = = = =
+o path 51 82.82 51.48 105.86
+o path 194.09 = 194.57 =
+o path 271.01 = 271.49 =
+o path 337.03 = 337.51 =
+o path 440.38 = 440.86 =
+o path 543.82 = 544.3 =
+o path 51 105.86 51.48 106.34
+@+ 40 10
+o path 51 106.34 51.48 140.9
+@+ 52 5
+o path 51 140.9 51.48 141.38
+@+ 58 10
+o path 51 141.38 51.48 175.94
+o path = 175.94 = 176.42
+@+ 39 2
+o path 194.09 141.38 194.57 175.94
+o path = 175.94 = 176.42
+o path 194.57 = 271.01 =
+o path 271.01 141.38 271.49 175.94
+o path = 175.94 = 176.42
+o path 271.49 = 337.03 =
+o path 337.03 141.38 337.51 175.94
+o path = 175.94 = 176.42
+o path 337.51 = 440.37 =
+o path 440.38 141.38 440.86 175.94
+o path = 175.94 = 176.42
+o path 440.86 = 543.82 =
+o path 543.82 141.38 544.3 175.94
+@+ 86 2
+
+=== to-pct
+@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < to-pct-80
+@@ 11 1
+<w:tblW w:w="5000" w:type="pct"/>
+--- !office = to-auto

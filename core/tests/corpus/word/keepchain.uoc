@@ -1,0 +1,320 @@
+uo-corpus 1
+
+=== kc-head-1kn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 32 0
+<w:r>
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 33 10
+<w:keepNext/>
+@@ 45 1
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+@@ 48 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="3000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 50 1
+<w:t xml:space="preserve">linha zero Hxg</w:t>
+@@ 53 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 55 2
+<w:keepNext/>
+@@ 59 1
+<w:t xml:space="preserve">linha um Hxg</w:t>
+@@ 62 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="5000"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">linha alta Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = 133.96 = TituloHxg
+l 600.31 90.74 160.46 = linhazeroHxg
+o path 85.1 589.51 85.58 589.99
+o path = = = =
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+o path = = = =
+o path 85.1 589.99 85.58 602.71
+o path = 602.71 = 603.19
+@+ 46 2
+o path 235.13 589.99 235.61 602.71
+@+ 51 2
+page 595.32 841.92
+l 81.72 = 154.31 = linhaumHxg
+l 94.82 = 156.75 = linhaaltaHxg
+l 345.41 85.1 125.4 = FimHxg
+o path 85.1 70.8 85.58 71.28
+@+ 46 4
+o path 85.1 71.28 85.58 84.02
+o path 235.13 = 235.61 =
+o path 85.1 84.02 85.58 84.5
+@+ 63 2
+o path 85.1 84.51 85.58 334.61
+o path = 334.61 = 335.09
+@+ 62 2
+o path 235.13 84.51 235.61 334.61
+@+ 72 2
+
+=== kc-head-2kn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kc-head-1kn
+@@ 233 0
+@+ 245 3
+--- !office < kc-head-1kn
+@@ 43 3
+page 595.32 841.92
+l 81.12 = 133.96 = TituloHxg
+l 94.34 90.74 160.46 = linhazeroHxg
+l 107.54 = 154.31 = linhaumHxg
+l 120.62 = 156.75 = linhaaltaHxg
+l 371.21 85.1 125.4 = FimHxg
+o path 85.1 83.54 85.58 84.02
+@@ 50 13
+o path 85.1 84.02 85.58 96.62
+o path 235.13 = 235.61 =
+o path 85.1 96.62 85.58 97.1
+@@ 65 2
+o path 85.1 97.1 85.58 109.82
+@@ 68 1
+o path 85.1 109.82 85.58 110.3
+@@ 71 2
+o path 85.1 110.31 85.58 360.41
+o path = 360.41 = 360.89
+@@ 75 2
+o path 235.13 110.31 235.61 360.41
+o path = 360.41 = 360.89
+
+=== kc-head-3kn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kc-head-2kn
+@@ 195 10
+@@ 253 0
+@+ 238 14
+<w:t xml:space="preserve">linha dois Hxg</w:t>
+--- !office < kc-head-2kn
+@@ 41 2
+@@ 47 2
+l 120.62 = 159.13 = linhadoisHxg
+l 133.82 = 156.75 = linhaaltaHxg
+l 384.29 85.1 125.4 = FimHxg
+@@ 64 2
+o path 85.1 110.3 85.58 123.02
+o path 235.13 = 235.61 =
+o path 85.1 123.02 85.58 123.5
+@+ 62 2
+o path 85.1 123.51 85.58 373.49
+o path = 373.49 = 373.97
+@@ 68 2
+o path 235.13 123.51 235.61 373.49
+o path = 373.49 = 373.97
+
+=== kc-nohead-2kn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kc-head-2kn
+@@ 205 3
+@@ 209 1
+<w:t xml:space="preserve">Solto Hxg</w:t>
+--- !office < kc-head-1kn
+@@ 43 14
+l 587.23 = 132.16 = SoltoHxg
+@@ 58 3
+l 81.72 90.74 160.46 = linhazeroHxg
+l 94.82 = 154.31 = linhaumHxg
+l 108.02 = 156.75 = linhaaltaHxg
+l 358.49 85.1 125.4 = FimHxg
+@@ 71 2
+o path 85.1 84.5 85.58 97.22
+o path 235.13 = 235.61 =
+o path 85.1 97.22 85.58 97.7
+@+ 69 2
+o path 85.1 97.71 85.58 347.69
+o path = 347.69 = 348.17
+@@ 75 2
+o path 235.13 97.71 235.61 347.69
+o path = 347.69 = 348.17

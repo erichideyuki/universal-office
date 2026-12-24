@@ -1,0 +1,718 @@
+uo-corpus 1
+
+=== pt-mid-nk
+--- word/numbering.xml < @numbering.xml-1
+@@ 3 1
+<w:abstractNum w:abstractNumId="0">
+<w:nsid w:val="1A2B3C4D"/>
+@@ 6 1
+<w:start w:val="8"/>
+@@ 16 1
+<w:abstractNumId w:val="0"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml < @styles.xml-4
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Tit2">
+<w:name w:val="heading 2"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:pPr>
+<w:keepNext/>
+<w:keepLines/>
+<w:spacing w:before="40"/>
+<w:outlineLvl w:val="1"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 355
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 370 3
+<w:pStyle w:val="Tit2"/>
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:before="0" w:line="360" w:lineRule="auto"/>
+@@ 376 2
+<w:sz w:val="24"/>
+@@ 379 1
+<w:t xml:space="preserve">Cronograma Hxg</w:t>
+@@ 382 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="9000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4500"/>
+<w:gridCol w:w="4500"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4500" w:type="dxa"/>
+</w:tcPr>
+@@ 384 3
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 389 5
+<w:t xml:space="preserve">Celula 0 Hxg</w:t>
+@@ 396 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4500" w:type="dxa"/>
+</w:tcPr>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Outra Hxg</w:t>
+@@ 410 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4500" w:type="dxa"/>
+</w:tcPr>
+@@ 412 3
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 417 5
+<w:t xml:space="preserve">Celula 1 Hxg</w:t>
+@@ 424 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4500" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Outra Hxg</w:t>
+@@ 438 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4500" w:type="dxa"/>
+</w:tcPr>
+@@ 440 3
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 445 5
+<w:t xml:space="preserve">Celula 2 Hxg</w:t>
+@@ 452 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4500" w:type="dxa"/>
+</w:tcPr>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Outra Hxg</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 94.58 103.1 211.62 12.96 8.CronogramaHxg
+l 113.9 90.74 360.6 9.96 Celula0HxgOutraHxg
+l 131.66 = = = Celula1HxgOutraHxg
+l 149.42 = = = Celula2HxgOutraHxg
+l 167.06 85.1 136.03 = DepoisHxg
+o path 85.1 104.06 85.58 104.54
+o path = = = =
+o path 85.58 = 310.12 =
+o path 310.13 = 310.61 =
+o path 310.61 = 535.18 =
+o path 535.18 = 535.66 =
+o path = = = =
+o path 85.1 104.54 85.58 121.7
+o path 310.13 = 310.61 =
+o path 535.18 = 535.66 =
+o path 85.1 121.7 85.58 122.18
+@+ 11 4
+o path 85.1 122.18 85.58 139.46
+@+ 17 2
+o path 85.1 139.46 85.58 139.94
+@+ 20 4
+o path 85.1 139.94 85.58 157.22
+o path = 157.22 = 157.7
+@+ 10 2
+o path 310.13 139.94 310.61 157.22
+o path = 157.22 = 157.7
+o path 310.61 = 535.18 =
+o path 535.18 139.94 535.66 157.22
+@+ 33 2
+
+=== pt-mid-nx
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-mid-nk
+@@ 11 1
+<w:pStyle w:val="Normal"/>
+--- !office < pt-mid-nk
+@@ 4 6
+l 93.62 103.1 211.62 12 8.CronogramaHxg
+l 112.94 90.74 360.6 9.96 Celula0HxgOutraHxg
+l 130.7 = = = Celula1HxgOutraHxg
+l 148.46 = = = Celula2HxgOutraHxg
+l 166.1 85.1 136.03 = DepoisHxg
+o path 85.1 103.1 85.58 103.58
+@@ 16 1
+o path 85.1 103.58 85.58 120.86
+@@ 19 1
+o path 85.1 120.86 85.58 121.34
+@@ 24 1
+o path 85.1 121.34 85.58 138.62
+@@ 27 1
+o path 85.1 138.62 85.58 139.1
+@@ 32 2
+o path 85.1 139.1 85.58 156.38
+o path = 156.38 = 156.86
+@@ 36 2
+o path 310.13 139.1 310.61 156.38
+o path = 156.38 = 156.86
+@@ 39 2
+o path 535.18 139.1 535.66 156.38
+o path = 156.38 = 156.86
+
+=== pt-mid-xk
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-mid-nk
+@@ 12 4
+--- !office < pt-mid-nx
+@@ 4 1
+l 93.62 = 175.62 12 CronogramaHxg
+
+=== pt-mid-xx
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-mid-nx
+@@ 12 4
+--- !office = pt-mid-xk
+
+=== pt-push-44
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-mid-nk
+@@ 6 1
+<w:t xml:space="preserve">Linha 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 4 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 5 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 6 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 7 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 8 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 9 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 10 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 11 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 12 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 13 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 14 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 15 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 16 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 17 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 18 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 19 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 20 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 21 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 22 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 23 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 24 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 25 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 26 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 27 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 28 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 29 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 30 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 31 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 32 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 33 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 34 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 35 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 36 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 37 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 38 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 39 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 40 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 41 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 42 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 43 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 44 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 137.69 9.96 Linha1Hxg
+l 91.7 = = = Linha2Hxg
+l 103.22 = = = Linha3Hxg
+l 114.74 = = = Linha4Hxg
+l 126.26 = = = Linha5Hxg
+l 137.66 = = = Linha6Hxg
+l 149.18 = = = Linha7Hxg
+l 160.7 = = = Linha8Hxg
+l 172.22 = = = Linha9Hxg
+l 183.74 = 143.21 = Linha10Hxg
+l 195.14 = = = Linha11Hxg
+l 206.66 = = = Linha12Hxg
+l 218.18 = = = Linha13Hxg
+l 229.7 = = = Linha14Hxg
+l 241.22 = = = Linha15Hxg
+l 252.74 = = = Linha16Hxg
+l 264.17 = = = Linha17Hxg
+l 275.69 = = = Linha18Hxg
+l 287.21 = = = Linha19Hxg
+l 298.73 = = = Linha20Hxg
+l 310.25 = = = Linha21Hxg
+l 321.77 = = = Linha22Hxg
+l 333.17 = = = Linha23Hxg
+l 344.69 = = = Linha24Hxg
+l 356.21 = = = Linha25Hxg
+l 367.73 = = = Linha26Hxg
+l 379.25 = = = Linha27Hxg
+l 390.77 = = = Linha28Hxg
+l 402.17 = = = Linha29Hxg
+l 413.69 = = = Linha30Hxg
+l 425.21 = = = Linha31Hxg
+l 436.73 = = = Linha32Hxg
+l 448.27 = = = Linha33Hxg
+l 459.67 = = = Linha34Hxg
+l 471.19 = = = Linha35Hxg
+l 482.71 = = = Linha36Hxg
+l 494.23 = = = Linha37Hxg
+l 505.75 = = = Linha38Hxg
+l 517.27 = = = Linha39Hxg
+l 528.67 = = = Linha40Hxg
+l 540.19 = = = Linha41Hxg
+l 551.71 = = = Linha42Hxg
+l 563.23 = = = Linha43Hxg
+l 574.75 = = = Linha44Hxg
+l 589.15 103.1 211.62 12.96 8.CronogramaHxg
+l 608.35 90.74 360.6 9.96 Celula0HxgOutraHxg
+l 626.14 = = = Celula1HxgOutraHxg
+l 643.9 = = = Celula2HxgOutraHxg
+l 661.66 85.1 136.03 = DepoisHxg
+o path 85.1 598.51 85.58 598.99
+o path = = = =
+o path 85.58 = 310.12 =
+o path 310.13 = 310.61 =
+o path 310.61 = 535.18 =
+o path 535.18 = 535.66 =
+o path = = = =
+o path 85.1 598.99 85.58 616.27
+o path 310.13 = 310.61 =
+o path 535.18 = 535.66 =
+o path 85.1 616.27 85.58 616.75
+@+ 54 4
+o path 85.1 616.76 85.58 634.06
+@+ 60 2
+o path 85.1 634.06 85.58 634.54
+@+ 63 4
+o path 85.1 634.54 85.58 651.82
+o path = 651.82 = 652.3
+@+ 53 2
+o path 310.13 634.54 310.61 651.82
+o path = 651.82 = 652.3
+o path 310.61 = 535.18 =
+o path 535.18 634.54 535.66 651.82
+@+ 76 2
+
+=== pt-push-46
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-push-44
+@@ 225 0
+<w:r>
+<w:t xml:space="preserve">Linha 45 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">Linha 46 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+--- !office < pt-push-44
+@@ 47 6
+l 586.27 = = = Linha45Hxg
+l 597.67 = = = Linha46Hxg
+l 612.07 103.1 211.62 12.96 8.CronogramaHxg
+l 631.42 90.74 360.6 9.96 Celula0HxgOutraHxg
+l 649.18 = = = Celula1HxgOutraHxg
+l 666.94 = = = Celula2HxgOutraHxg
+l 684.58 85.1 136.03 = DepoisHxg
+o path 85.1 621.58 85.58 622.06
+@@ 59 1
+o path 85.1 622.06 85.58 639.34
+@@ 62 1
+o path 85.1 639.34 85.58 639.82
+@@ 67 1
+o path 85.1 639.82 85.58 656.98
+@@ 70 1
+o path 85.1 656.98 85.58 657.46
+@@ 75 2
+o path 85.1 657.46 85.58 674.86
+o path = 674.86 = 675.34
+@@ 79 2
+o path 310.13 657.46 310.61 674.86
+o path = 674.86 = 675.34
+@@ 82 2
+o path 535.18 657.46 535.66 674.86
+o path = 674.86 = 675.34
+
+=== pt-push-48
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-push-46
+@@ 235 0
+<w:r>
+<w:t xml:space="preserve">Linha 47 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">Linha 48 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+--- !office < pt-push-46
+@@ 49 6
+l 609.19 = = = Linha47Hxg
+l 620.74 = = = Linha48Hxg
+l 635.14 103.1 211.62 12.96 8.CronogramaHxg
+l 654.34 90.74 360.6 9.96 Celula0HxgOutraHxg
+l 672.1 = = = Celula1HxgOutraHxg
+l 689.86 = = = Celula2HxgOutraHxg
+l 707.62 85.1 136.03 = DepoisHxg
+o path 85.1 644.5 85.58 644.98
+@@ 61 1
+o path 85.1 644.98 85.58 662.26
+@@ 64 1
+o path 85.1 662.26 85.58 662.74
+@@ 69 1
+o path 85.1 662.74 85.58 680.02
+@@ 72 1
+o path 85.1 680.02 85.58 680.5
+@@ 77 2
+o path 85.1 680.5 85.58 697.78
+o path = 697.78 = 698.26
+@@ 81 2
+o path 310.13 680.5 310.61 697.78
+o path = 697.78 = 698.26
+@@ 84 2
+o path 535.18 680.5 535.66 697.78
+o path = 697.78 = 698.26
+
+=== pt-top-nk
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-mid-nk
+@@ 10 0
+<w:r>
+<w:t xml:space="preserve">Pagina Hxg</w:t>
+</w:r>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+--- !office < pt-mid-xk
+@@ 4 6
+l 91.7 = 136.02 = PaginaHxg
+page 595.32 841.92
+l 83.04 103.1 211.62 12.96 8.CronogramaHxg
+l 102.38 90.74 360.6 9.96 Celula0HxgOutraHxg
+l 120.14 = = = Celula1HxgOutraHxg
+l 137.9 = = = Celula2HxgOutraHxg
+l 155.54 85.1 136.03 = DepoisHxg
+o path 85.1 92.54 85.58 93.02
+@@ 16 1
+o path 85.1 93.02 85.58 110.3
+@@ 19 1
+o path 85.1 110.3 85.58 110.78
+@@ 24 1
+o path 85.1 110.78 85.58 128.06
+@@ 27 1
+o path 85.1 128.06 85.58 128.54
+@@ 32 2
+o path 85.1 128.54 85.58 145.82
+o path = 145.82 = 146.3
+@@ 36 2
+o path 310.13 128.54 310.61 145.82
+o path = 145.82 = 146.3
+@@ 39 2
+o path 535.18 128.54 535.66 145.82
+o path = 145.82 = 146.3
+
+=== pt-top-nx
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-top-nk
+@@ 19 1
+<w:pStyle w:val="Normal"/>
+--- !office < pt-top-nk
+@@ 6 6
+l 82.08 103.1 211.62 12 8.CronogramaHxg
+l 101.42 90.74 360.6 9.96 Celula0HxgOutraHxg
+l 119.18 = = = Celula1HxgOutraHxg
+l 136.94 = = = Celula2HxgOutraHxg
+l 154.7 85.1 136.03 = DepoisHxg
+o path 85.1 91.58 85.58 92.06
+@@ 18 1
+o path 85.1 92.06 85.58 109.34
+@@ 21 1
+o path 85.1 109.34 85.58 109.82
+@@ 26 1
+o path 85.1 109.82 85.58 127.1
+@@ 29 1
+o path 85.1 127.1 85.58 127.58
+@@ 34 2
+o path 85.1 127.58 85.58 144.86
+o path = 144.86 = 145.34
+@@ 38 2
+o path 310.13 127.58 310.61 144.86
+o path = 144.86 = 145.34
+@@ 41 2
+o path 535.18 127.58 535.66 144.86
+o path = 144.86 = 145.34
+
+=== pt-top-xk
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-top-nk
+@@ 20 4
+--- !office < pt-top-nx
+@@ 6 1
+l 82.08 = 175.62 12 CronogramaHxg
+
+=== pt-top-xx
+--- word/numbering.xml = pt-mid-nk
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = pt-mid-nk
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pt-top-nx
+@@ 20 4
+--- !office = pt-top-xk

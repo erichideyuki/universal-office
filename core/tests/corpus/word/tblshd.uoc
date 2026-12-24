@@ -1,0 +1,240 @@
+uo-corpus 1
+
+=== ts-cellsp
+@ why engine: automatic text turns white only on a darker fill in Word than in ours
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 61 1
+<w:style w:type="table" w:styleId="TShd">
+<w:name w:val="TShd"/>
+<w:tblPr>
+<w:shd w:val="clear" w:color="auto" w:fill="00B050"/>
+</w:tblPr>
+</w:style>
+<w:style w:type="table" w:styleId="TShdFirst">
+<w:name w:val="TShdFirst"/>
+<w:tblStylePr w:type="firstRow">
+<w:tblPr>
+<w:shd w:val="clear" w:color="auto" w:fill="FF0000"/>
+</w:tblPr>
+</w:tblStylePr>
+</w:style>
+<w:style w:type="table" w:styleId="TShdFirstCell">
+<w:name w:val="TShdFirstCell"/>
+<w:tblStylePr w:type="firstRow">
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="FF0000"/>
+</w:tcPr>
+</w:tblStylePr>
+</w:style>
+<w:style w:type="table" w:styleId="TShdCell">
+<w:name w:val="TShdCell"/>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="00B050"/>
+</w:tcPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 438 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:shd w:val="clear" w:color="auto" w:fill="00B050"/>
+<w:tblCellSpacing w:w="100" w:type="dxa"/>
+<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">linha 1</w:t>
+@@ 452 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+<w:shd w:val="clear" w:color="auto" w:fill="FF0000"/>
+</w:tcPr>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">linha 2</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 101.66 100.46 128.03 = linha1
+l 123.26 = 129.32 = linha2
+l 144.74 85.1 121.51 = FimHxg
+o path 85.1 82.32 385.15 92.3 00B050
+o path = 103.82 = 108.86 =
+o path = 92.3 95.06 103.82 =
+o path 375.19 = 385.15 = =
+o path 95.06 113.9 375.07 125.42 FF0000
+o path 100.46 = 369.67 = =
+o path 85.1 108.86 385.15 113.9 00B050
+o path = 125.42 = 135.38 =
+o path = 113.9 95.06 125.42 =
+o path 375.19 = 385.15 = =
+
+=== ts-cond-cell
+@ why engine: automatic text turns white only on a darker fill in Word than in ours
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-cellsp
+@@ 11 0
+<w:tblStyle w:val="TShdFirstCell"/>
+@@ 12 2
+@@ 35 1
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 = 112.67 = linha1
+l 103.22 = 113.97 = linha2
+l 114.74 = 121.51 = FimHxg
+o path 85.1 82.32 385.15 93.86 FF0000
+o path = = = = =
+
+=== ts-cond-tbl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-cond-cell
+@@ 11 1
+<w:tblStyle w:val="TShdFirst"/>
+--- !office < ts-cond-cell
+@@ 7 2
+
+=== ts-mixed
+@ why engine: automatic text turns white only on a darker fill in Word than in ours
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-cellsp
+@@ 12 2
+<w:shd w:val="clear" w:color="auto" w:fill="002060"/>
+@@ 23 0
+<w:shd w:val="clear" w:color="auto" w:fill="002060"/>
+@@ 35 1
+@@ 40 0
+@+ 27 12
+<w:t xml:space="preserve">linha 3</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 90.5 118.07 = linha1 #FFFFFF
+l 103.22 = 119.37 = linha2
+l 114.74 = 119.45 = linha3
+l 126.26 85.1 121.51 = FimHxg
+o path 85.1 82.32 385.15 93.86 002060
+o path 90.5 = 379.75 = =
+o path 85.1 105.38 385.15 116.9 FF0000
+o path 90.5 = 379.75 = =
+
+=== ts-only-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < ts-cellsp
+@@ 13 1
+@@ 35 1
+--- !office = ts-cond-tbl
+
+=== ts-only
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ts-only-c11
+--- !office < ts-mixed
+@@ 4 1
+l 91.7 90.5 118.07 = linha1
+@@ 6 6
+l 114.74 85.1 121.51 = FimHxg
+
+=== ts-pct
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-only-c11
+@@ 12 1
+<w:shd w:val="pct25" w:color="000000" w:fill="FFFF00"/>
+@@ 34 0
+<w:shd w:val="clear" w:color="auto" w:fill="00B0F0"/>
+--- !office < ts-only
+@@ 7 0
+o path 85.1 93.86 385.15 105.38 00B0F0
+o path 90.5 = 379.75 = =
+
+=== ts-solid
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-pct
+@@ 12 1
+<w:shd w:val="solid" w:color="FF0000" w:fill="auto"/>
+@@ 26 13
+--- !office < ts-pct
+@@ 5 4
+l 103.22 85.1 121.51 = FimHxg
+
+=== ts-style-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-cond-tbl
+@@ 11 1
+<w:tblStyle w:val="TShdCell"/>
+--- !office < ts-cond-cell
+@@ 7 1
+o path 85.1 82.32 385.15 93.86 00B050
+o path = = = = =
+o path = 93.86 = 105.38 =
+
+=== ts-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ts-cellsp
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-style-cell
+@@ 11 1
+<w:tblStyle w:val="TShd"/>
+--- !office = ts-cond-tbl

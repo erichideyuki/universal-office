@@ -1,0 +1,503 @@
+uo-corpus 1
+
+=== ks-chain-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-7
+@@ 6 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 32 0
+<w:r>
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 33 2
+<w:keepNext/>
+<w:keepLines/>
+@@ 37 1
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+@@ 41 0
+</w:p>
+<w:p>
+@@ 42 1
+<w:keepNext/>
+@@ 45 1
+<w:t xml:space="preserve">longo 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 10 Hxg</w:t>
+@@ 50 2
+<w:keepNext/>
+@@ 53 0
+</w:p>
+<w:p>
+@@ 54 1
+<w:t xml:space="preserve">depois 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">depois 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">depois 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">depois 4 Hxg</w:t>
+@@ 57 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@+ 24 4
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 58 1
+@@ 60 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = 133.96 = TituloHxg
+l 663.1 = 143.2 = longo1Hxg
+l 675.82 = = = longo2Hxg
+l 688.42 = = = longo3Hxg
+l 701.02 = = = longo4Hxg
+l 713.74 = = = longo5Hxg
+l 726.34 = = = longo6Hxg
+l 739.06 = = = longo7Hxg
+l 751.66 = = = longo8Hxg
+page 595.32 841.92
+l 81.12 = = = longo9Hxg
+l 93.86 = 149.29 = longo10Hxg
+l 119.18 = 148.72 = depois1Hxg
+l 131.78 = = = depois2Hxg
+l 144.38 = = = depois3Hxg
+l 157.1 = = = depois4Hxg
+l 169.7 = 173.18 = enchimento1Hxg
+l 182.42 = = = enchimento2Hxg
+
+=== ks-chain
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-chain-c14
+--- !office = ks-chain-c14
+
+=== ks-k10-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ks-chain-c14
+@@ 225 4
+@@ 230 1
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@@ 234 2
+@@ 262 5
+@@ 273 2
+--- !office < ks-chain-c14
+@@ 47 9
+l 637.78 = = = enchimento45Hxg
+@@ 57 8
+l 81.12 = 143.2 = longo1Hxg
+l 93.86 = = = longo2Hxg
+l 106.46 = = = longo3Hxg
+l 119.18 = = = longo4Hxg
+l 131.78 = = = longo5Hxg
+l 144.38 = = = longo6Hxg
+l 157.1 = = = longo7Hxg
+l 169.7 = = = longo8Hxg
+l 182.42 = = = longo9Hxg
+l 195.02 = 149.29 = longo10Hxg
+l 207.62 = 148.72 = depois1Hxg
+l 220.34 = = = depois2Hxg
+l 232.94 = = = depois3Hxg
+l 245.66 = 173.18 = enchimento1Hxg
+l 258.26 = = = enchimento2Hxg
+
+=== ks-k10-off-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ks-k10-c14
+@@ 232 0
+<w:widowControl w:val="0"/>
+@@ 256 0
+<w:pPr>
+<w:widowControl w:val="0"/>
+</w:pPr>
+--- !office = ks-k10-c14
+
+=== ks-k10-off
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-k10-off-c14
+--- !office < ks-k10-c14
+@@ 48 0
+l 650.5 = 143.2 = longo1Hxg
+l 663.1 = = = longo2Hxg
+l 675.82 = = = longo3Hxg
+l 688.42 = = = longo4Hxg
+l 701.02 = = = longo5Hxg
+l 713.74 = = = longo6Hxg
+l 726.34 = = = longo7Hxg
+l 739.06 = = = longo8Hxg
+l 751.66 = = = longo9Hxg
+@@ 49 15
+l 81.12 = 149.29 = longo10Hxg
+l 93.86 = 148.72 = depois1Hxg
+l 106.46 = = = depois2Hxg
+l 119.18 = = = depois3Hxg
+l 131.78 = 173.18 = enchimento1Hxg
+l 144.38 = = = enchimento2Hxg
+
+=== ks-k10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-k10-c14
+--- !office < ks-k10-off
+@@ 56 1
+@@ 58 6
+l 81.12 = = = longo9Hxg
+l 93.86 = 149.29 = longo10Hxg
+l 106.46 = 148.72 = depois1Hxg
+l 119.18 = = = depois2Hxg
+l 131.78 = = = depois3Hxg
+l 144.38 = 173.18 = enchimento1Hxg
+l 157.1 = = = enchimento2Hxg
+
+=== ks-k3-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ks-k10-c14
+@@ 230 0
+<w:r>
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+--- !office < ks-k10
+@@ 48 8
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 739.06 = 143.2 = longo1Hxg
+l 751.66 = = = longo2Hxg
+l 764.26 = = = longo3Hxg
+@@ 57 7
+l 81.12 = = = longo4Hxg
+l 93.86 = = = longo5Hxg
+l 106.46 = = = longo6Hxg
+l 119.18 = = = longo7Hxg
+l 131.78 = = = longo8Hxg
+l 144.38 = = = longo9Hxg
+l 157.1 = 149.29 = longo10Hxg
+l 169.7 = 148.72 = depois1Hxg
+l 182.42 = = = depois2Hxg
+l 195.02 = = = depois3Hxg
+l 207.62 = 173.18 = enchimento1Hxg
+l 220.34 = = = enchimento2Hxg
+
+=== ks-k3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-k3-c14
+--- !office = ks-k3-c14
+
+=== ks-k7-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ks-k3-c14
+@@ 245 20
+--- !office < ks-k3-c14
+@@ 51 7
+l 688.42 = 143.2 = longo1Hxg
+l 701.02 = = = longo2Hxg
+l 713.74 = = = longo3Hxg
+l 726.34 = = = longo4Hxg
+l 739.06 = = = longo5Hxg
+l 751.66 = = = longo6Hxg
+l 764.26 = = = longo7Hxg
+@@ 59 12
+l 81.12 = = = longo8Hxg
+l 93.86 = = = longo9Hxg
+l 106.46 = 149.29 = longo10Hxg
+l 119.18 = 148.72 = depois1Hxg
+l 131.78 = = = depois2Hxg
+l 144.38 = = = depois3Hxg
+l 157.1 = 173.18 = enchimento1Hxg
+l 169.7 = = = enchimento2Hxg
+
+=== ks-k7
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-k7-c14
+--- !office = ks-k7-c14
+
+=== ks-k9-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ks-k7-c14
+@@ 235 10
+--- !office < ks-chain-c14
+@@ 47 1
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+@@ 59 6
+l 106.46 = 148.72 = depois1Hxg
+l 119.18 = = = depois2Hxg
+l 131.78 = = = depois3Hxg
+l 144.38 = 173.18 = enchimento1Hxg
+l 157.1 = = = enchimento2Hxg
+
+=== ks-k9-off-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ks-k10-off-c14
+@@ 230 0
+<w:r>
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+--- !office < ks-k9-c14
+@@ 57 0
+l 764.26 = = = longo9Hxg
+@@ 58 7
+l 81.12 = 149.29 = longo10Hxg
+l 93.86 = 148.72 = depois1Hxg
+l 106.46 = = = depois2Hxg
+l 119.18 = = = depois3Hxg
+l 131.78 = 173.18 = enchimento1Hxg
+l 144.38 = = = enchimento2Hxg
+
+=== ks-k9-off
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-k9-off-c14
+--- !office = ks-k9-off-c14
+
+=== ks-k9
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-k9-c14
+--- !office = ks-k9-c14
+
+=== ks-kl-k7-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ks-k7-c14
+@@ 247 0
+<w:keepLines/>
+--- !office < ks-k10-c14
+@@ 48 0
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+
+=== ks-kl-k7
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-kl-k7-c14
+--- !office = ks-kl-k7-c14

@@ -1,0 +1,699 @@
+uo-corpus 1
+
+=== charsind-grid
+@ why engine: the character grid: 0.8 to 1 pt off at the end of the line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:ind w:firstLineChars="200" w:firstLine="420"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg fl200 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:ind w:firstLineChars="100"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg fl100 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 10 4
+<w:ind w:firstLineChars="150" w:firstLine="1000"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg fl150 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 18 4
+<w:ind w:firstLineChars="0" w:firstLine="420"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg fl0 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 26 4
+<w:ind w:leftChars="300" w:left="630"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg left300 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 34 4
+<w:ind w:left="1440" w:hangingChars="200" w:hanging="300"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg hang200 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 42 4
+<w:ind w:leftChars="300" w:left="630" w:hangingChars="100" w:hanging="210"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg leftc300 hang e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 50 4
+<w:ind w:leftChars="100" w:hangingChars="200"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg leftc100 hang200 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 58 4
+<w:ind w:leftChars="-100"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg leftneg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 66 4
+<w:ind w:left="720" w:firstLineChars="200"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg left twips fl e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 74 4
+<w:ind w:leftChars="200" w:firstLine="360"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg leftc fl twips e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 82 4
+<w:jc w:val="right"/>
+<w:ind w:rightChars="400" w:right="100"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg right400 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 90 4
+<w:ind w:firstLineChars="200"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">linha um do paragrafo Hxg run20 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 99 5
+@+ 106 4
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">linha um do paragrafo Hxg mark20 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 99 8
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">pequeno </w:t>
+</w:r>
+@+ 105 5
+<w:t xml:space="preserve">linha um do paragrafo Hxg then20 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+@+ 123 4
+<w:ind w:leftChars="200"/>
+@+ 104 6
+<w:t xml:space="preserve">linha um do paragrafo Hxg left run20 e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:type="linesAndChars" w:linePitch="360" w:charSpace="4096"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !glyphs
+page
+linhaumdoparagrafoHxgfl200easegundalinhaquecontinuabastante 109.1 347 346 684 671 981 672 1329 671 1030 671 623 491 623 610 492 622 431 1041 779 576 957 443 346 659 659 1006 994 969 527 647 622 671 684 671 982 346 347 683 671 982 671 671 994 563 683 672 479 346 684 671 981 672 634 527 467 623 671 467
+paraquebrarcomfolganofimdacolunaaqui 85.1 672 622 479 982 671 671 659 672 479 635 825 563 684 1329 431 683 347 622 970 671 1030 430 347 1329 684 969 563 683 347 683 672 969 635 683 671
+linhaumdoparagrafoHxgfl100easegundalinhaquecontinuabastante 97.1 347 347 683 671 982 671 1329 672 1030 671 622 492 622 611 491 623 430 1041 780 575 957 443 347 659 659 1005 994 969 527 647 623 671 683 671 982 347 346 684 671 981 672 671 993 563 684 671 479 347 683 671 982 671 635 526 467 623 671 467
+paraquebrarcomfolganofimdacolunaaqui 85.1 672 622 479 982 671 671 659 672 479 635 825 563 684 1329 431 683 347 622 970 671 1030 430 347 1329 684 969 563 683 347 683 672 969 635 683 671
+linhaumdoparagrafoHxgfl150easegundalinhaquecontinuabastante 103.1 347 346 684 671 981 672 1329 671 1030 671 623 491 623 610 492 622 431 1041 779 576 957 443 346 659 659 1006 994 969 527 647 622 671 684 671 982 346 347 683 671 982 671 671 994 563 683 672 479 346 684 671 981 672 634 527 467 623 671 467
+paraquebrarcomfolganofimdacolunaaqui 85.1 672 622 479 982 671 671 659 672 479 635 825 563 684 1329 431 683 347 622 970 671 1030 430 347 1329 684 969 563 683 347 683 672 969 635 683 671
+linhaumdoparagrafoHxgfl0easegundalinhaquecontinuabastante 106.1 347 346 684 671 981 672 1329 671 1030 671 623 491 623 610 492 622 431 1041 779 576 957 443 346 1006 994 969 526 660 610 683 672 671 981 347 359 671 671 982 671 671 994 563 694 671 467 347 683 672 981 671 623 527 479 622 672 467
+paraquebrarcomfolganofimdacolunaaqui 85.1 672 622 479 982 671 671 659 672 479 635 825 563 684 1329 431 683 347 622 970 671 1030 430 347 1329 684 969 563 683 347 683 672 969 635 683 671
+linhaumdoparagrafoHxgleft300easegundalinhaquecontinua 121.1 347 346 684 671 981 672 1329 671 1030 671 623 491 623 610 492 622 431 1041 779 576 957 346 660 430 467 659 659 1006 994 969 527 647 622 671 684 671 969 359 347 683 671 970 683 671 994 563 683 672 479 346 684 671
+bastanteparaquebrarcomfolganofimdacolunaaqui 121.1 671 623 527 466 635 672 467 993 684 622 479 982 671 671 659 672 479 622 838 563 684 1329 430 684 347 610 969 671 1031 442 347 1329 671 970 575 683 347 671 671 982 622 684 671
+linhaumdoparagrafoHxghang200easegundalinhaquecontinuabastante 85.1 347 347 683 671 982 671 1329 672 1030 671 622 492 622 611 491 623 430 1041 780 575 969 672 622 684 610 659 659 1006 994 969 527 647 622 684 671 671 981 347 359 671 671 982 671 671 994 563 694 672 467 358 672 683 969 672 622 527 479 623 671 467
+paraquebrarcomfolganofimdacolunaaqui 109.1 671 623 479 982 671 671 659 671 479 635 826 563 683 1330 430 684 346 623 969 671 1030 431 347 1329 683 970 563 683 347 683 671 970 634 684 671
+linhaumdoparagrafoHxgleftc300hangeasegundalinhaque 121.1 347 346 684 671 981 672 1329 671 1030 671 623 491 623 610 492 622 431 1041 779 576 957 346 660 430 467 563 659 659 1006 671 635 671 958 993 982 526 647 611 683 671 671 982 347 358 672 671 981 684 671
+continuabastanteparaquebrarcomfolganofimdacolunaaqui 133.1 563 683 672 467 346 684 671 969 684 622 527 467 635 671 467 994 683 622 492 969 671 672 659 671 479 635 826 563 683 1329 431 683 347 610 982 683 1030 431 346 1330 671 969 563 684 346 684 671 981 623 683 672
+linhaumdoparagrafoHxgleftc100hang200easegundalinhaquecontinua 97.1 347 347 683 671 982 671 1329 672 1030 671 622 492 622 611 491 623 430 1041 780 575 957 347 659 431 467 562 660 659 1005 672 634 672 610 659 659 1006 994 969 527 647 610 683 672 683 969 359 347 683 671 970 683 671 1006 563 684 671 467 346 684 671
+bastanteparaquebrarcomfolganofimdacolunaaqui 121.1 671 623 527 466 635 672 467 993 684 622 479 982 671 671 659 672 479 622 838 563 684 1329 430 684 347 610 969 671 1031 442 347 1329 671 970 575 683 347 671 671 982 622 684 671
+linhaumdoparagrafoHxgleftnegeasegundalinhaquecontinuabastantepara 73.1 347 347 683 671 982 671 1329 672 1030 671 622 492 622 611 491 623 430 1041 780 575 957 347 659 431 466 672 659 957 994 969 526 660 610 683 684 671 969 359 347 683 671 970 683 671 994 563 683 672 479 346 684 671 982 671 622 527 467 635 671 467 994 683 623 479
+quebrarcomfolganofimdacolunaaqui 73.1 672 671 647 683 479 623 826 563 683 1329 431 683 359 611 969 671 1042 431 347 1329 671 969 563 684 359 671 683 969 623 683 672
+linhaumdoparagrafoHxglefttwipsfleasegundalinhaque 145.1 347 346 684 671 981 672 1329 671 1030 671 623 491 623 610 492 622 431 1041 779 576 957 346 660 430 814 467 886 359 671 874 442 694 993 969 539 647 611 671 683 672 981 347 346 684 671 981 672 671
+continuabastanteparaquebrarcomfolganofimdacolunaaqui 121.1 563 683 672 467 346 684 671 969 684 622 527 467 635 671 467 994 683 622 492 969 671 672 659 671 479 635 826 563 683 1329 431 683 347 610 982 683 1030 431 346 1330 671 969 563 684 346 684 671 981 623 683 672
+linhaumdoparagrafoHxgleftcfltwipseasegundalinhaque 127.1 347 346 684 671 981 672 1329 671 1030 671 623 491 623 610 492 622 431 1041 779 576 957 346 660 430 467 910 442 694 467 886 347 683 874 993 982 526 647 611 683 671 671 982 347 358 672 671 981 672 671
+continuabastanteparaquebrarcomfolganofimdacolunaaqui 109.1 563 683 672 467 346 684 671 969 684 622 527 467 635 671 467 994 683 622 492 969 671 672 659 671 479 635 826 563 683 1329 431 683 347 610 982 683 1030 431 346 1330 671 969 563 684 346 684 671 981 623 683 672
+linhaumdoparagrafoHxgright400easegundalinhaquecontinua 97.22 347 347 683 671 982 671 1329 672 1030 671 622 492 622 611 491 623 430 1041 780 575 957 491 347 623 671 467 659 659 1006 994 969 526 647 623 683 672 671 981 347 359 671 671 982 671 671 994 563 694 671 467 359 672 683
+bastanteparaquebrarcomfolganofimdacolunaaqui 163.94 671 623 527 466 635 672 466 994 684 622 479 982 671 671 659 672 479 622 838 563 684 1329 430 684 346 611 969 671 1031 442 347 1329 671 970 575 683 347 671 671 982 623 683 671
+linhaumdoparagrafoHxgrun20ea 127.1 549 549 1150 1151 1603 1162 2239 1150 1712 1150 1054 789 1055 1042 789 1054 718 1699 1343 970 1591 789 1151 1150 1114 1664 1639
+segundalinhaquecontinuabastantepara 85.1 874 1090 1042 1151 1150 1150 1603 562 549 1150 1150 1603 1151 1150 1639 946 1150 1151 765 550 1162 1150 1603 1151 1054 873 766 1054 1150 766 1651 1150 1055 789
+quebrarcomfolganofimdacolunaaqui 85.1 1151 1150 1090 1150 790 1054 1339 946 1162 2251 705 1150 549 1042 1604 1150 1699 718 549 2250 1151 1603 946 1150 549 1150 1151 1603 1054 1162 1151
+linhaumdoparagrafoHxgmark20easegundalinhaquecontinua 109.1 347 346 684 671 981 672 1329 671 1030 671 623 491 623 610 492 622 431 1041 779 576 957 982 623 479 599 659 1005 994 969 527 659 610 684 683 671 970 359 346 684 671 969 684 671 993 563 684 671 479 347 683 671
+bastanteparaquebrarcomfolganofimdacolunaaqui 85.1 672 622 527 467 635 671 467 994 683 623 479 981 671 672 659 671 479 623 838 563 683 1329 431 683 347 610 970 671 1030 443 346 1330 671 969 575 684 346 672 671 981 623 683 672
+pequenolinhaumdoparagrafoHxgthen20ea 103.1 515 492 527 515 492 527 808 561 549 1150 1151 1603 1150 2251 1150 1699 1151 1054 789 1055 1042 789 1054 718 1711 1343 958 1591 765 1151 1090 1150 1114 1664 1639
+@+ 27 2
+page
+linhaumdoparagrafoHxgleftrun20ea 109.1 549 549 1151 1150 1603 1162 2239 1150 1712 1150 1054 790 1054 1042 789 1054 718 1699 1343 970 1591 549 1090 706 1314 790 1150 1150 1115 1663 1651
+segundalinhaquecontinuabastantepara 109.1 874 1090 1042 1150 1151 1150 1603 561 549 1151 1150 1603 1150 1151 1639 946 1150 1150 766 549 1162 1151 1603 1150 1054 874 766 1054 1150 765 1652 1150 1054 790
+quebrarcomfolganofimdacolunaaqui 109.1 1150 1151 1090 1150 790 1054 1338 946 1163 2250 706 1150 549 1042 1603 1151 1699 717 549 2251 1150 1603 946 1151 549 1150 1150 1604 1054 1162 1150
+--- !office
+look
+page 595.32 841.92
+l 83.54 109.1 504.51 11.04 linhaumdoparagrafoHxgfl200easegundalinhaquecontinuabastante
+l 101.54 85.1 330.64 = paraquebrarcomfolganofimdacolunaaqui
+l 119.54 97.1 492.51 = linhaumdoparagrafoHxgfl100easegundalinhaquecontinuabastante
+l 137.54 85.1 330.64 = paraquebrarcomfolganofimdacolunaaqui
+l 155.54 103.1 498.51 = linhaumdoparagrafoHxgfl150easegundalinhaquecontinuabastante
+l 173.54 85.1 330.64 = paraquebrarcomfolganofimdacolunaaqui
+l 191.54 106.1 488.32 = linhaumdoparagrafoHxgfl0easegundalinhaquecontinuabastante
+l 209.54 85.1 330.64 = paraquebrarcomfolganofimdacolunaaqui
+l 227.54 121.1 476.74 = linhaumdoparagrafoHxgleft300easegundalinhaquecontinua
+l 245.54 = 417.18 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 263.57 85.1 498.61 = linhaumdoparagrafoHxghang200easegundalinhaquecontinuabastante
+l 281.57 109.1 354.64 = paraquebrarcomfolganofimdacolunaaqui
+l 299.57 121.1 461.41 = linhaumdoparagrafoHxgleftc300hangeasegundalinhaque
+l 317.57 133.1 479.98 = continuabastanteparaquebrarcomfolganofimdacolunaaqui
+l 335.57 97.1 507.49 = linhaumdoparagrafoHxgleftc100hang200easegundalinhaquecontinua
+l 353.57 121.1 417.18 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 371.57 73.1 506.71 = linhaumdoparagrafoHxgleftnegeasegundalinhaquecontinuabastantepara
+l 389.57 = 290.98 = quebrarcomfolganofimdacolunaaqui
+l 407.57 145.1 474.47 = linhaumdoparagrafoHxglefttwipsfleasegundalinhaque
+l 425.57 121.1 467.98 = continuabastanteparaquebrarcomfolganofimdacolunaaqui
+l 443.59 127.1 462.1 = linhaumdoparagrafoHxgleftcfltwipseasegundalinhaque
+l 461.59 109.1 455.98 = continuabastanteparaquebrarcomfolganofimdacolunaaqui
+l 479.59 97.22 459.93 = linhaumdoparagrafoHxgright400easegundalinhaquecontinua
+l 497.59 163.94 460.02 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 527.71 127.1 455.72 20.04 linhaumdoparagrafoHxgrun20ea
+l 563.71 85.1 462.96 = segundalinhaquecontinuabastantepara
+l 599.71 = 450.27 = quebrarcomfolganofimdacolunaaqui
+l 623.62 109.1 466.07 11.04 linhaumdoparagrafoHxgmark20easegundalinhaquecontinua
+l 641.62 85.1 381.19 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 671.74 103.1 481.14 20.04 pequenolinhaumdoparagrafoHxgthen20ea
+l 707.74 85.1 462.96 = segundalinhaquecontinuabastantepara
+l 743.74 = 450.27 = quebrarcomfolganofimdacolunaaqui
+page 595.32 841.92
+l 95.66 109.1 474.43 = linhaumdoparagrafoHxgleftrun20ea
+l 131.66 = 486.95 = segundalinhaquecontinuabastantepara
+l 167.66 = 474.27 = quebrarcomfolganofimdacolunaaqui
+
+=== charsind-lat
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < charsind-grid
+@@ 160 1
+<w:docGrid w:linePitch="360"/>
+--- !glyphs
+page
+linhaumdoparagrafoHxgfl200easegundalinhaquecontinuabastanteparaquebrar 107.06 254 250 577 576 778 580 1135 579 825 580 529 385 524 516 385 529 337 822 688 478 756 337 254 560 553 812 792 782 431 550 520 574 576 577 778 254 254 574 576 778 580 574 790 469 587 576 370 254 576 577 778 580 528 418 370 528 580 370 789 580 529 385 774 579 563 550 580 385 526
+comfolganofimdacolunaaqui 85.1 467 578 1136 327 587 254 514 779 579 824 336 254 1125 580 778 457 588 254 574 576 778 529 580 573
+linhaumdoparagrafoHxgfl100easegundalinhaquecontinuabastanteparaquebrarcom 96.14 254 251 576 576 779 579 1135 580 825 579 529 385 525 515 386 528 337 823 687 478 757 336 254 560 553 813 791 782 432 549 520 574 577 576 778 254 254 574 576 779 579 574 790 469 587 577 369 254 577 576 778 580 529 417 370 529 579 370 789 580 529 385 774 580 563 550 579 385 526 635 457 587
+folganofimdacolunaaqui 85.1 337 586 254 515 778 580 823 337 254 1125 579 779 457 587 254 574 576 779 529 579 573
+linhaumdoparagrafoHxgfl150easegundalinhaquecontinuabastanteparaquebrar 101.66 254 250 577 576 778 580 1135 580 824 580 529 385 524 516 385 529 337 822 688 478 756 337 254 560 553 812 792 781 432 550 520 574 576 577 778 254 254 574 576 778 580 574 790 469 587 576 370 254 576 577 778 580 528 418 370 528 580 370 789 580 529 385 774 579 563 550 580 385 526
+comfolganofimdacolunaaqui 85.1 467 578 1136 327 587 254 514 779 579 824 336 254 1125 580 778 457 588 254 574 576 778 529 580 573
+linhaumdoparagrafoHxgfl0easegundalinhaquecontinuabastanteparaquebrarcom 106.1 254 250 577 576 778 580 1135 580 824 580 529 385 524 516 385 529 337 822 688 478 756 337 254 812 792 778 432 553 516 576 576 577 778 254 254 574 576 778 580 574 792 456 587 576 370 254 576 577 778 580 528 432 370 529 575 360 802 577 528 386 778 575 577 539 577 385 529 631 469 577
+folganofimdacolunaaqui 85.1 337 586 254 515 778 580 823 337 254 1125 579 779 457 587 254 574 576 779 529 579 573
+linhaumdoparagrafoHxgleft300easegundalinhaquecontinuabastantepara 118.1 254 250 577 576 778 580 1135 580 824 580 529 385 524 516 385 529 337 822 688 478 756 254 550 337 370 554 563 801 803 768 432 554 516 576 576 577 778 254 254 574 576 778 566 576 803 467 588 564 370 254 576 577 778 579 529 432 370 529 575 370 791 580 529 385
+quebrarcomfolganofimdacolunaaqui 118.1 576 577 549 580 385 526 635 467 578 1136 327 587 254 515 778 565 837 337 241 1136 567 778 467 590 254 574 576 778 529 580 573
+linhaumdoparagrafoHxghang200easegundalinhaquecontinuabastanteparaquebrar 85.1 254 251 576 576 779 579 1135 580 825 579 529 385 525 515 386 528 337 823 687 478 757 576 529 575 516 563 563 802 803 765 432 554 515 577 576 576 779 254 253 575 576 768 576 577 802 467 589 576 370 254 576 576 779 579 529 417 370 529 580 369 790 580 528 370 778 580 574 550 580 385 525
+comfolganofimdacolunaaqui 107.06 467 577 1136 327 587 254 515 778 580 823 337 254 1125 580 778 457 587 254 574 577 778 529 579 573
+linhaumdoparagrafoHxgleftc300hangeasegundalinhaquecontinuabastantepara 118.1 254 250 577 576 778 580 1135 580 824 580 529 385 524 516 385 529 337 822 688 478 756 254 550 337 370 466 555 552 812 580 529 574 765 802 769 431 555 515 577 576 576 779 241 254 574 576 779 579 574 803 467 589 576 370 254 576 576 778 580 529 417 370 529 579 370 790 579 529 385
+quebrarcomfolganofimdacolunaaqui 129.14 576 577 549 580 385 526 635 467 578 1136 327 587 254 515 778 565 837 337 242 1136 566 778 467 590 254 574 576 778 529 580 573
+linhaumdoparagrafoHxgleftc100hang200easegundalinhaquecontinuabastantepara 96.14 254 251 576 576 779 579 1135 580 825 579 529 385 525 515 386 528 337 823 687 478 757 254 549 337 370 467 554 552 813 579 529 574 516 563 552 802 803 778 422 550 520 574 576 576 779 254 254 574 576 778 580 574 803 467 588 564 370 254 576 576 779 579 529 432 358 528 576 369 803 580 529 385
+quebrarcomfolganofimdacolunaaqui 118.1 576 577 549 580 385 526 635 467 578 1136 327 587 254 515 778 565 837 337 241 1136 567 778 467 590 254 574 576 778 529 580 573
+linhaumdoparagrafoHxgleftnegeasegundalinhaquecontinuabastanteparaquebrarcom 74.06 254 251 576 576 779 579 1135 580 825 579 529 385 525 515 386 528 337 823 687 478 757 254 549 337 370 580 549 766 792 782 419 550 520 574 576 577 778 254 254 574 576 779 579 574 803 467 588 564 370 254 576 577 778 580 528 432 370 529 575 370 791 580 529 385 764 576 577 549 580 385 526 635 467 578
+folganofimdacolunaaqui 74.06 337 586 254 515 778 580 823 337 254 1125 579 779 457 587 254 574 576 779 529 579 573
+linhaumdoparagrafoHxglefttwipsfleasegundalinhaquecontinuabastante 143.06 254 250 577 576 778 580 1135 579 825 580 529 385 524 516 385 529 337 822 688 478 756 254 550 337 622 360 790 254 579 681 337 491 803 778 422 550 520 574 576 576 779 254 254 574 576 778 580 574 802 467 589 564 370 254 576 576 779 579 529 432 370 528 576 360
+paraquebrarcomfolganofimdacolunaaqui 121.1 576 529 385 779 575 576 550 580 385 525 635 457 588 1125 336 589 254 514 778 566 827 336 254 1136 577 778 458 587 254 574 577 778 529 579 573
+linhaumdoparagrafoHxgleftcfltwipseasegundalinhaquecontinuabastantepara 125.06 254 250 577 576 778 580 1135 579 825 580 529 385 524 516 385 529 337 822 688 478 756 254 550 337 370 720 337 492 369 793 254 574 672 803 768 432 550 520 574 576 576 779 254 239 576 577 778 580 574 802 467 589 576 370 254 576 576 779 579 529 417 370 529 580 370 779 576 529 385
+quebrarcomfolganofimdacolunaaqui 107.06 576 577 549 580 385 526 635 467 578 1136 327 587 254 515 778 565 837 337 241 1137 566 778 467 590 254 574 576 778 529 580 573
+linhaumdoparagrafoHxgright400easegundalinhaquecontinuabastantepara 102.02 254 250 577 576 778 580 1135 579 825 580 529 385 524 516 385 529 337 822 688 478 756 386 253 513 576 370 565 552 813 791 782 431 550 520 574 577 576 778 254 254 574 576 769 576 576 803 467 589 576 370 254 576 576 778 580 529 417 370 529 579 370 790 579 529 370
+quebrarcomfolganofimdacolunaaqui 285.41 576 577 549 580 385 526 635 467 578 1136 327 587 254 515 778 565 837 337 242 1135 567 778 467 590 254 574 576 778 529 580 573
+linhaumdoparagrafoHxgrun20easegunda 125.06 461 451 1052 1058 1413 1058 2040 1052 1509 1052 946 699 960 944 700 960 611 1509 1248 854 1403 699 1040 1052 1022 1461 1451 1405 784 998 943 1047 1052 1052
+linhaquecontinuabastanteparaquebrarcomfolga 85.1 461 451 1052 1058 1413 1052 1053 1438 848 1056 1058 672 444 1053 1058 1404 1053 959 784 671 960 1046 672 1451 1046 960 699 1413 1052 1058 984 1052 700 959 1141 847 1049 2054 611 1056 455 944
+nofimdacolunaaqui 85.1 1053 1512 612 461 2044 1056 1401 853 1056 445 1044 1053 1418 960 1044 1053
+linhaumdoparagrafoHxgmark20easegundalinhaquecontinuabastanteparaquebrar 107.06 254 250 577 576 778 580 1135 579 825 580 529 385 524 516 385 529 337 822 688 478 756 887 529 385 490 563 802 802 769 431 555 515 576 577 576 778 254 254 574 576 779 565 576 803 467 588 565 369 254 577 576 778 580 529 431 370 529 575 370 792 579 529 385 764 576 577 550 579 385 526
+comfolganofimdacolunaaqui 85.1 467 578 1136 327 587 254 514 779 579 824 336 254 1125 580 778 457 588 254 574 576 778 529 580 573
+pequenolinhaumdoparagrafoHxgthen20ea 101.06 422 394 422 418 397 422 597 461 451 1052 1058 1413 1058 2054 1042 1509 1056 960 700 944 943 700 960 611 1509 1248 856 1403 671 1044 998 1052 1010 1475 1437
+segundalinhaquecontinuabastanteparaquebrar 85.1 784 998 944 1052 1052 1052 1413 461 453 1044 1052 1413 1052 1052 1443 848 1056 1058 671 445 1052 1058 1401 1052 960 776 671 960 1052 671 1451 1052 960 700 1398 1045 1052 998 1052 699 960
+comfolganofimdacolunaaqui 85.1 848 1056 2054 611 1057 460 944 1403 1056 1497 611 447 2054 1053 1404 848 1056 461 1052 1058 1401 952 1052 1058
+linhaumdoparagrafoHxgleftrun20easegunda 107.06 461 451 1052 1058 1413 1058 2040 1052 1509 1052 946 699 960 944 700 960 611 1509 1248 854 1403 461 992 599 1124 700 1052 1052 1016 1461 1451 1418 784 980 936 1052 1058 1052
+linhaquecontinuabastanteparaquebrarcom 107.06 461 451 1052 1058 1413 1052 1052 1439 848 1056 1058 671 445 1052 1058 1405 1052 960 784 671 960 1046 671 1451 1046 960 700 1412 1053 1058 984 1052 699 960 1140 848 1048
+folganofimdacolunaaqui 107.06 611 1056 461 944 1413 1052 1509 611 455 2054 1052 1403 854 1056 461 1038 1052 1419 948 1052 1058
+--- !office
+look
+page 595.32 841.92
+l 81.24 107.06 494.29 11.04 linhaumdoparagrafoHxgfl200easegundalinhaquecontinuabastanteparaquebrar
+l 94.7 85.1 227.29 = comfolganofimdacolunaaqui
+l 108.14 96.14 504.65 = linhaumdoparagrafoHxgfl100easegundalinhaquecontinuabastanteparaquebrarcom
+l 121.58 85.1 205.57 = folganofimdacolunaaqui
+l 135.02 101.66 488.89 = linhaumdoparagrafoHxgfl150easegundalinhaquecontinuabastanteparaquebrar
+l 148.46 85.1 227.29 = comfolganofimdacolunaaqui
+l 161.9 106.1 503.45 = linhaumdoparagrafoHxgfl0easegundalinhaquecontinuabastanteparaquebrarcom
+l 175.34 85.1 205.57 = folganofimdacolunaaqui
+l 188.66 118.1 475.86 = linhaumdoparagrafoHxgleft300easegundalinhaquecontinuabastantepara
+l 202.1 = 298.54 = quebrarcomfolganofimdacolunaaqui
+l 215.54 85.1 488.4 = linhaumdoparagrafoHxghang200easegundalinhaquecontinuabastanteparaquebrar
+l 228.98 107.06 249.24 = comfolganofimdacolunaaqui
+l 242.42 118.1 505.01 = linhaumdoparagrafoHxgleftc300hangeasegundalinhaquecontinuabastantepara
+l 255.86 129.14 309.58 = quebrarcomfolganofimdacolunaaqui
+l 269.33 96.14 499.82 = linhaumdoparagrafoHxgleftc100hang200easegundalinhaquecontinuabastantepara
+l 282.77 118.1 298.54 = quebrarcomfolganofimdacolunaaqui
+l 296.21 74.06 491.48 = linhaumdoparagrafoHxgleftnegeasegundalinhaquecontinuabastanteparaquebrarcom
+l 309.65 = 194.53 = folganofimdacolunaaqui
+l 322.97 143.06 496.72 = linhaumdoparagrafoHxglefttwipsfleasegundalinhaquecontinuabastante
+l 336.41 121.1 324.21 = paraquebrarcomfolganofimdacolunaaqui
+l 349.85 125.06 505.6 = linhaumdoparagrafoHxgleftcfltwipseasegundalinhaquecontinuabastantepara
+l 363.29 107.06 287.5 = quebrarcomfolganofimdacolunaaqui
+l 376.73 102.02 465.62 = linhaumdoparagrafoHxgright400easegundalinhaquecontinuabastantepara
+l 390.17 285.41 465.85 = quebrarcomfolganofimdacolunaaqui
+l 412.13 125.06 493.27 20.04 linhaumdoparagrafoHxgrun20easegunda
+l 436.49 85.1 505.92 = linhaquecontinuabastanteparaquebrarcomfolga
+l 460.99 = 259.23 = nofimdacolunaaqui
+l 476.83 107.06 505.68 11.04 linhaumdoparagrafoHxgmark20easegundalinhaquecontinuabastanteparaquebrar
+l 490.27 85.1 227.29 = comfolganofimdacolunaaqui
+l 512.23 101.06 436.89 20.04 pequenolinhaumdoparagrafoHxgthen20ea
+l 536.71 85.1 495.32 = segundalinhaquecontinuabastanteparaquebrar
+l 561.07 = 343.52 = comfolganofimdacolunaaqui
+l 585.43 107.06 507.1 = linhaumdoparagrafoHxgleftrun20easegunda
+l 609.91 = 483.05 = linhaquecontinuabastanteparaquebrarcom
+l 634.3 = 326.14 = folganofimdacolunaaqui
+
+=== charsind-normal14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-8
+@@ 6 1
+<w:rFonts w:ascii="Carlito" w:hAnsi="Carlito" w:cs="Carlito"/>
+@@ 21 0
+<w:rPr>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = charsind-lat
+--- !glyphs
+page
+linhaumdoparagrafoHxgfl200easegundalinhaquecontinua 113.06 323 323 737 737 990 730 1438 731 1057 742 659 490 673 661 490 663 420 1057 875 608 978 428 323 712 706 1020 1008 984 549 699 661 731 731 743 984 323 313 743 742 972 743 742 996 598 731 743 470 311 742 732
+bastanteparaquebrarcomfolganofimdacolunaaqui 85.1 743 673 549 470 660 742 471 1005 743 660 490 989 729 743 699 729 490 662 808 594 734 1438 428 740 323 657 984 731 1058 428 314 1438 743 971 599 739 316 743 743 984 660 731 743
+linhaumdoparagrafoHxgfl100easegundalinhaquecontinua 99.14 323 323 737 737 990 730 1438 731 1058 741 660 490 672 662 490 662 420 1057 875 608 979 428 323 712 706 1019 1008 984 549 700 661 730 731 743 984 323 313 743 743 971 743 743 995 598 732 742 471 310 743 731
+bastanteparaquebrarcomfolganofimdacolunaaqui 85.1 743 673 549 470 660 742 471 1005 743 660 490 989 729 743 699 729 490 662 808 594 734 1438 428 740 323 657 984 731 1058 428 314 1438 743 971 599 739 316 743 743 984 660 731 743
+linhaumdoparagrafoHxgfl150easegundalinhaquecontinua 106.1 323 323 737 737 990 730 1438 731 1057 742 659 491 672 661 490 663 420 1057 875 608 978 428 323 712 706 1020 1008 984 549 699 661 731 731 743 984 323 313 743 742 972 743 742 996 598 731 743 470 311 742 732
+bastanteparaquebrarcomfolganofimdacolunaaqui 85.1 743 673 549 470 660 742 471 1005 743 660 490 989 729 743 699 729 490 662 808 594 734 1438 428 740 323 657 984 731 1058 428 314 1438 743 971 599 739 316 743 743 984 660 731 743
+linhaumdoparagrafoHxgfl0easegundalinhaquecontinuabastante 106.1 323 323 737 737 990 730 1438 731 1057 742 659 491 672 661 490 663 420 1057 875 608 978 428 323 1022 1008 985 549 699 661 730 743 731 972 323 323 744 731 985 731 743 1008 598 731 743 471 310 731 743 984 732 672 549 471 672 743 470
+paraquebrarcomfolganofimdacolunaaqui 85.1 743 673 490 973 742 743 684 742 491 662 807 594 735 1437 420 740 316 661 983 743 1057 428 315 1437 743 972 598 740 316 731 743 984 660 743 731
+linhaumdoparagrafoHxgleft300easegundalinhaquecontinua 127.1 323 323 737 737 990 730 1438 731 1057 742 660 490 672 661 490 663 420 1057 875 608 978 323 695 428 471 712 706 1019 1008 984 549 700 661 741 732 742 985 322 313 732 743 984 731 743 1008 588 740 747 471 310 743 731
+bastanteparaquebrarcomfolganofimdacolunaaqui 127.1 743 672 549 470 660 743 471 1005 742 660 490 990 729 742 700 728 490 663 807 594 735 1437 428 740 323 657 985 731 1057 429 314 1438 742 972 598 740 316 743 742 984 660 732 743
+linhaumdoparagrafoHxghang200easegundalinhaquecontinua 85.1 323 323 737 737 990 730 1438 731 1058 741 660 490 672 662 490 662 420 1057 875 608 979 739 660 743 661 707 711 1017 1008 984 549 699 662 741 731 743 984 323 313 732 743 984 731 743 1008 588 740 747 456 323 737 738
+bastanteparaquebrarcomfolganofimdacolunaaqui 113.06 743 672 549 470 660 743 470 1006 743 659 490 990 729 742 700 728 490 663 807 594 735 1437 429 739 323 657 985 731 1057 428 315 1438 742 972 598 740 316 743 742 984 660 732 743
+linhaumdoparagrafoHxgleftc300hangeasegundalinhaque 127.1 323 323 737 737 990 730 1438 731 1057 742 660 490 672 661 490 663 420 1057 875 608 978 323 695 428 460 598 711 705 1019 743 673 731 972 1008 984 549 699 661 742 731 743 984 323 313 743 731 985 731 743
+continuabastanteparaquebrarcomfolganofimdacolunaaqui 141.14 598 732 742 471 310 743 742 972 743 672 549 471 659 743 470 1006 742 660 490 990 737 746 683 743 480 673 807 584 740 1442 420 740 327 661 970 743 1057 429 314 1426 743 984 598 732 323 737 737 990 657 743 742
+linhaumdoparagrafoHxgleftc100hang200easegundalinhaque 99.14 323 323 737 737 990 730 1438 731 1058 741 660 490 672 662 490 662 420 1057 875 608 979 322 695 429 459 598 712 705 1019 743 672 732 661 706 712 1016 1008 985 549 699 661 741 743 743 984 323 313 732 742 984 743 743
+continuabastanteparaquebrarcomfolganofimdacolunaaqui 127.1 598 732 742 471 310 743 742 972 743 672 549 471 659 743 470 1006 742 660 490 990 737 746 683 743 480 673 807 584 740 1442 420 740 327 661 970 743 1057 429 314 1426 743 984 598 732 323 737 737 990 657 743 742
+linhaumdoparagrafoHxgleftnegeasegundalinhaquecontinuabastante 71.06 323 323 737 737 990 730 1438 731 1058 741 660 490 672 662 490 662 420 1057 875 608 979 322 695 429 459 743 699 969 1008 984 549 699 661 742 731 743 984 323 313 731 743 984 732 743 1008 588 740 747 470 310 743 732 984 743 672 549 470 660 743 470
+paraquebrarcomfolganofimdacolunaaqui 71.06 743 673 490 973 742 743 684 742 491 662 807 594 735 1437 420 740 316 661 983 743 1057 428 315 1437 743 972 598 740 316 731 743 984 660 743 731
+linhaumdoparagrafoHxglefttwipsfleasegundalinhaque 149.06 323 323 737 737 990 730 1438 731 1057 742 660 490 672 661 490 663 420 1057 875 608 978 323 695 428 788 465 1004 316 742 867 418 636 1008 984 549 699 662 730 742 732 984 323 323 737 737 976 743 742
+continuabastanteparaquebrarcomfolganofimdacolunaaqui 121.1 598 732 742 471 310 743 742 972 743 672 549 470 660 743 470 1006 742 660 490 990 737 746 683 743 480 673 807 584 740 1442 420 740 327 661 970 743 1057 429 314 1426 743 984 598 732 323 737 737 990 657 743 742
+linhaumdoparagrafoHxgleftcfltwipseasegundalinhaque 131.06 323 323 737 737 990 730 1438 731 1057 742 660 490 672 661 490 663 420 1057 875 608 978 323 695 428 460 909 429 637 470 1004 315 742 867 994 984 549 699 661 730 743 743 984 323 313 731 743 984 732 743
+continuabastanteparaquebrarcomfolganofimdacolunaaqui 113.06 598 732 742 471 310 743 742 972 743 672 549 470 660 743 470 1006 742 660 490 990 737 746 683 743 480 673 807 584 740 1442 420 740 327 661 970 743 1057 429 314 1426 743 984 598 732 323 737 737 990 657 743 742
+linhaumdoparagrafoHxgright400easegundalinhaque 125.66 323 323 737 737 990 730 1438 731 1057 742 660 490 672 661 490 663 420 1057 875 608 978 490 323 649 743 470 706 712 1016 1008 985 549 699 661 741 732 743 984 323 313 731 743 984 732 742
+continuabastanteparaquebrarcomfolganofimdacolunaaqui 88.82 599 731 743 470 310 743 743 971 743 673 549 470 660 743 470 1005 743 660 490 990 737 745 684 743 480 672 807 585 739 1442 420 740 327 662 970 742 1058 428 314 1427 743 984 598 731 323 737 737 990 657 743 743
+linhaumdoparagrafoHxgrun20easegunda 125.06 461 451 1052 1058 1413 1058 2040 1052 1509 1052 946 699 960 944 700 960 611 1509 1248 854 1403 699 1040 1052 1022 1461 1451 1405 784 998 943 1047 1052 1052
+linhaquecontinuabastanteparaquebrarcomfolga 85.1 461 451 1052 1058 1413 1052 1053 1438 848 1056 1058 672 444 1053 1058 1404 1053 959 784 671 960 1046 672 1451 1046 960 699 1413 1052 1058 984 1052 700 959 1141 847 1049 2054 611 1056 455 944
+nofimdacolunaaqui 85.1 1053 1512 612 461 2044 1056 1401 853 1056 445 1044 1053 1418 960 1044 1053
+linhaumdoparagrafoHxgmark20easegundalinhaquecontinua 113.06 323 323 737 737 990 730 1438 731 1057 742 659 490 673 661 490 663 420 1057 875 608 978 1122 664 490 639 708 1019 1008 984 549 699 662 741 731 743 984 323 313 732 743 984 731 743 1008 588 740 747 470 311 742 732
+bastanteparaquebrarcomfolganofimdacolunaaqui 85.1 743 673 549 470 660 742 471 1005 743 660 490 989 729 743 699 729 490 662 808 594 734 1438 428 740 323 657 984 731 1058 428 314 1438 743 971 599 739 316 743 743 984 660 731 743
+pequenolinhaumdoparagrafoHxgthen20ea 101.06 422 394 422 418 397 422 597 461 451 1052 1058 1413 1058 2054 1042 1509 1056 960 700 944 943 700 960 611 1509 1248 856 1403 671 1044 998 1052 1010 1475 1437
+segundalinhaquecontinuabastanteparaquebrar 85.1 784 998 944 1052 1052 1052 1413 461 453 1044 1052 1413 1052 1052 1443 848 1056 1058 671 445 1052 1058 1401 1052 960 776 671 960 1052 671 1451 1052 960 700 1398 1045 1052 998 1052 699 960
+comfolganofimdacolunaaqui 85.1 848 1056 2054 611 1057 460 944 1403 1056 1497 611 447 2054 1053 1404 848 1056 461 1052 1058 1401 952 1052 1058
+linhaumdoparagrafoHxgleftrun20ea 113.06 461 451 1052 1058 1413 1058 2040 1052 1509 1052 946 699 960 944 700 960 611 1509 1248 854 1403 461 992 599 1124 700 1052 1052 1016 1461 1451
+segundalinhaquecontinuabastantepara 113.06 784 998 943 1053 1052 1052 1413 460 453 1044 1053 1412 1052 1053 1442 848 1056 1058 672 445 1052 1058 1401 1052 960 775 671 960 1052 672 1451 1052 960 699
+quebrarcomfolganofimdacolunaaqui 113.06 1052 1058 998 1052 700 960 1136 854 1056 2040 599 1056 461 944 1413 1056 1497 611 461 2048 1056 1393 848 1056 461 1052 1058 1401 960 1052 1052
+--- !office
+look
+page 595.32 841.92
+l 84.14 113.06 474.53 14.04 linhaumdoparagrafoHxgfl200easegundalinhaquecontinua
+l 101.3 85.1 396.48 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 118.34 99.14 460.62 = linhaumdoparagrafoHxgfl100easegundalinhaquecontinua
+l 135.5 85.1 396.48 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 152.54 106.1 467.57 = linhaumdoparagrafoHxgfl150easegundalinhaquecontinua
+l 169.58 85.1 396.48 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 186.74 106.1 506.98 = linhaumdoparagrafoHxgfl0easegundalinhaquecontinuabastante
+l 203.78 85.1 343.31 = paraquebrarcomfolganofimdacolunaaqui
+l 220.94 127.1 500.4 = linhaumdoparagrafoHxgleft300easegundalinhaquecontinua
+l 237.98 = 438.48 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 255.14 85.1 467.23 = linhaumdoparagrafoHxghang200easegundalinhaquecontinua
+l 272.21 113.06 424.44 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 289.25 127.1 484.67 = linhaumdoparagrafoHxgleftc300hangeasegundalinhaque
+l 306.41 141.14 505.72 = continuabastanteparaquebrarcomfolganofimdacolunaaqui
+l 323.45 99.14 478.18 = linhaumdoparagrafoHxgleftc100hang200easegundalinhaque
+l 340.61 127.1 491.68 = continuabastanteparaquebrarcomfolganofimdacolunaaqui
+l 357.65 71.06 497.51 = linhaumdoparagrafoHxgleftnegeasegundalinhaquecontinuabastante
+l 374.69 = 329.27 = paraquebrarcomfolganofimdacolunaaqui
+l 391.85 149.06 492.89 = linhaumdoparagrafoHxglefttwipsfleasegundalinhaque
+l 408.89 121.1 485.68 = continuabastanteparaquebrarcomfolganofimdacolunaaqui
+l 426.05 131.06 480.7 = linhaumdoparagrafoHxgleftcfltwipseasegundalinhaque
+l 443.11 113.06 477.64 = continuabastanteparaquebrarcomfolganofimdacolunaaqui
+l 460.27 125.66 453.75 = linhaumdoparagrafoHxgright400easegundalinhaque
+l 477.31 88.82 453.4 = continuabastanteparaquebrarcomfolganofimdacolunaaqui
+l 499.99 125.06 493.27 20.04 linhaumdoparagrafoHxgrun20easegunda
+l 524.47 85.1 505.92 = linhaquecontinuabastanteparaquebrarcomfolga
+l 548.83 = 259.23 = nofimdacolunaaqui
+l 567.67 113.06 489.23 14.04 linhaumdoparagrafoHxgmark20easegundalinhaquecontinua
+l 584.71 85.1 396.48 = bastanteparaquebrarcomfolganofimdacolunaaqui
+l 607.51 101.06 436.89 20.04 pequenolinhaumdoparagrafoHxgthen20ea
+l 631.9 85.1 495.32 = segundalinhaquecontinuabastanteparaquebrar
+l 656.26 = 343.52 = comfolganofimdacolunaaqui
+l 680.74 113.06 440.29 = linhaumdoparagrafoHxgleftrun20ea
+l 705.1 = 453 = segundalinhaquecontinuabastantepara
+l 729.58 = 440.95 = quebrarcomfolganofimdacolunaaqui
+
+=== charsind-style
+--- [Content_Types].xml < @[Content_Types].xml-14
+@@ 7 1
+--- _rels/.rels = @.rels-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">a SC ref linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="SC"/>
+@+ 6 3
+<w:t xml:space="preserve">b SC ref linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 10 6
+<w:ind w:left="1440"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">c SC + left1440 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 19 6
+<w:ind w:left="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">d SC + left0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 29 6
+<w:ind w:firstLine="720"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">e SC + firstLine720 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 39 6
+<w:ind w:hanging="720"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">f SC + hanging720 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 49 4
+<w:pStyle w:val="SH"/>
+@+ 15 3
+<w:t xml:space="preserve">g SH ref linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 59 6
+@+ 55 3
+<w:t xml:space="preserve">h SH + hanging720 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 68 6
+@+ 25 3
+<w:t xml:space="preserve">i SH + left1440 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 78 4
+<w:pStyle w:val="SR"/>
+<w:spacing w:after="0"/>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">j SR ref linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 88 6
+<w:ind w:right="1440"/>
+@+ 94 3
+<w:t xml:space="preserve">k SR + right1440 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 98 4
+<w:pStyle w:val="ST"/>
+@+ 64 3
+<w:t xml:space="preserve">l ST ref linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 109 6
+<w:ind w:leftChars="300"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">m ST + leftChars300 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 118 6
+<w:ind w:firstLineChars="100"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">n ST + firstLineChars100 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 49 6
+<w:ind w:leftChars="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">o SC + leftChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 138 6
+<w:ind w:leftChars="0" w:left="1440"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">p SC + left1440 leftChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 148 4
+<w:pStyle w:val="SC2"/>
+@+ 143 4
+<w:t xml:space="preserve">q SC2 + leftChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 158 4
+<w:pStyle w:val="SL"/>
+@+ 163 4
+<w:t xml:space="preserve">r SL + leftChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 168 4
+<w:pStyle w:val="SF"/>
+<w:spacing w:after="0"/>
+<w:ind w:firstLineChars="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">s SF + firstLineChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 178 4
+<w:pStyle w:val="SR2"/>
+<w:spacing w:after="0"/>
+<w:ind w:rightChars="0"/>
+@+ 105 3
+<w:t xml:space="preserve">t SR2 + rightChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 188 4
+<w:pStyle w:val="SH2"/>
+<w:spacing w:after="0"/>
+<w:ind w:hangingChars="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">u SH2 + hangingChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 199 4
+<w:pStyle w:val="SN"/>
+@+ 173 4
+<w:t xml:space="preserve">v SN + leftChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 209 4
+<w:pStyle w:val="SB"/>
+@+ 214 4
+<w:t xml:space="preserve">w SB 20pt + leftChars0 linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+@+ 219 4
+@+ 224 4
+<w:t xml:space="preserve">x direct leftChars0 only linha um do paragrafo Hxg e a segunda linha que continua bastante para quebrar com folga no fim da coluna aqui e mais</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:docDefaults>
+<w:rPrDefault>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="pt-BR" w:eastAsia="en-US" w:bidi="ar-SA"/>
+</w:rPr>
+</w:rPrDefault>
+<w:pPrDefault>
+<w:pPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+</w:pPrDefault>
+</w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+<w:name w:val="Normal"/>
+<w:qFormat/>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SC">
+<w:name w:val="SC"/>
+<w:basedOn w:val="Normal"/>
+<w:qFormat/>
+<w:pPr>
+<w:ind w:leftChars="300" w:firstLineChars="200"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SH">
+<w:name w:val="SH"/>
+@+ 24 3
+<w:ind w:leftChars="300" w:hangingChars="200"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SR">
+<w:name w:val="SR"/>
+@+ 32 3
+<w:ind w:rightChars="1000"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="ST">
+<w:name w:val="ST"/>
+@+ 40 3
+<w:ind w:left="1440" w:firstLine="720"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SC2">
+<w:name w:val="SC2"/>
+@+ 48 3
+<w:ind w:leftChars="300" w:left="1440"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SL">
+<w:name w:val="SL"/>
+@+ 56 3
+<w:ind w:leftChars="150"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SF">
+<w:name w:val="SF"/>
+@+ 64 3
+<w:ind w:firstLineChars="200"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SR2">
+<w:name w:val="SR2"/>
+@+ 40 6
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SH2">
+<w:name w:val="SH2"/>
+@+ 32 6
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SN">
+<w:name w:val="SN"/>
+@+ 88 3
+<w:ind w:leftChars="777"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="SB">
+<w:name w:val="SB"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:ind w:leftChars="300"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="40"/>
+</w:rPr>
+</w:style>
+</w:styles>
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 3 4
+<Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+--- !glyphs
+page
+aSCreflinhaumdoparagrafoHxgeasegundalinhaquecontinuabastanteparaquebrarcom 85.1 779 506 838 386 550 588 254 250 577 576 778 566 1136 566 837 579 529 386 524 516 372 528 337 835 688 478 756 802 769 431 550 520 574 576 577 778 254 254 574 576 779 579 574 803 467 588 564 370 254 577 576 778 580 529 431 370 529 575 370 791 580 529 385 764 576 577 550 579 385 526 635 467 578
+folganofimdacolunaaquiemais 85.1 337 586 254 515 778 580 823 337 254 1125 579 779 457 587 254 574 576 779 529 579 573 504 792 887 529 254
+bSCreflinhaumdoparagrafoHxgeasegundalinhaquecontinuabastantepara 140.06 826 506 838 386 550 589 254 251 576 576 779 565 1136 579 825 580 529 385 524 516 372 529 336 835 688 478 756 803 768 432 550 519 575 576 576 778 254 254 574 577 778 580 574 802 467 589 564 370 254 576 576 779 579 529 432 369 529 575 370 792 579 529 385
+quebrarcomfolganofimdacolunaaquiemais 118.1 576 577 549 580 385 526 635 467 578 1136 327 587 254 515 778 565 837 337 241 1136 567 778 467 590 254 574 576 778 529 580 573 492 792 886 529 254
+cSC+left1440linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante 140.06 719 506 838 803 240 549 337 361 563 552 563 813 254 253 576 576 778 566 1136 566 826 579 529 385 525 515 386 528 337 834 688 478 754 802 769 431 555 515 576 577 576 765 254 254 575 576 779 579 574 803 467 588 565 369 254 577 576 778 580 529 431 370 529 575 360
+paraquebrarcomfolganofimdacolunaaquiemais 118.1 576 529 385 779 575 576 550 580 385 525 635 457 588 1125 336 589 254 514 778 566 827 336 254 1136 577 778 458 587 254 574 577 778 529 579 573 504 780 887 529 253
+dSC+left0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante 140.06 826 506 838 803 254 550 327 369 815 254 254 575 577 778 565 1136 566 837 580 514 386 528 514 385 529 337 833 688 478 756 803 768 432 550 520 574 576 576 779 254 253 575 576 778 580 574 802 467 589 564 370 254 576 576 779 579 529 432 370 528 576 360
+paraquebrarcomfolganofimdacolunaaquiemais 118.1 576 529 385 779 575 576 550 580 385 525 635 457 588 1125 336 589 254 514 778 566 827 336 254 1136 577 778 458 587 254 574 577 778 529 579 573 504 780 887 529 253
+eSC+firstLine720linhaumdoparagrafoHxgeasegundalinhaquecontinua 140.06 803 506 838 790 336 254 386 431 370 468 254 562 550 554 563 802 253 254 576 576 778 580 1135 566 837 579 529 386 524 516 385 529 322 837 688 478 766 791 782 420 549 520 574 577 576 778 254 254 574 577 778 579 575 802 467 589 576 370 254 576 576
+bastanteparaquebrarcomfolganofimdacolunaaquiemais 118.1 576 529 432 370 528 580 370 803 576 529 385 763 579 576 549 580 385 526 635 457 576 1125 337 588 254 514 779 565 837 337 241 1136 580 778 457 588 254 574 576 778 529 580 560 504 792 887 529 254
+fSC+hanging720linhaumdoparagrafoHxgeasegundalinhaquecontinua 140.06 586 507 838 801 580 529 574 516 253 575 515 552 563 813 253 254 576 576 778 566 1125 579 836 579 529 385 525 515 386 529 322 837 688 478 756 802 779 421 550 520 562 576 577 778 254 254 574 576 779 579 574 803 467 588 577 369 254 577 576
+bastanteparaquebrarcomfolganofimdacolunaaquiemais 118.1 576 529 432 370 528 580 370 803 576 529 385 763 579 576 549 580 385 526 635 457 576 1125 337 588 254 514 779 565 837 337 241 1136 580 778 457 588 254 574 576 778 529 580 560 504 792 887 529 254
+gSHreflinhaumdoparagrafoHxgeasegundalinhaquecontinuabastantepara 118.1 765 507 933 385 552 586 254 254 574 576 779 579 1124 580 835 580 529 370 529 515 385 529 337 834 687 478 757 802 769 431 550 520 574 576 577 778 254 254 574 576 779 579 574 803 467 588 564 370 254 576 577 778 580 529 431 370 529 575 370 791 580 529 385
+quebrarcomfolganofimdacolunaaquiemais 140.06 576 577 549 580 385 526 635 467 578 1136 327 587 254 515 778 565 837 337 241 1137 566 778 467 590 254 574 576 778 529 580 573 492 792 886 529 254
+hSH+hanging720linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante 118.1 826 507 932 803 580 528 574 516 254 574 516 563 552 812 254 254 575 576 779 565 1136 566 837 580 529 385 524 516 385 529 322 837 688 478 766 792 781 420 550 520 574 576 576 779 254 254 574 576 778 580 574 803 467 588 576 370 254 576 577 778 580 514 432 369 529 580 370
+paraquebrarcomfolganofimdacolunaaquiemais 140.06 576 529 385 779 575 576 550 580 385 525 635 457 588 1125 336 589 254 514 778 566 827 336 254 1136 577 778 458 587 254 574 577 778 529 579 573 504 780 887 529 254
+iSH+left1440linhaumdoparagrafoHxgeasegundalinhaquecontinuabastantepara 118.1 503 507 932 803 254 549 327 370 554 563 552 813 254 254 575 576 778 566 1136 579 815 576 529 385 529 514 385 529 336 834 688 478 756 803 778 422 549 520 574 577 576 768 254 251 576 577 778 579 575 802 467 589 576 370 254 576 576 779 579 529 417 370 529 579 358 803 576 529 385
+quebrarcomfolganofimdacolunaaquiemais 140.06 576 577 549 580 385 526 635 467 578 1136 327 587 254 515 778 565 837 337 241 1137 566 778 467 590 254 574 576 778 529 580 573 492 792 886 529 254
+jSRreflinhaumdoparagrafoHxgeasegundalinhaquecontinua 106.7 513 507 849 385 552 587 253 254 574 577 778 565 1136 567 837 579 529 385 525 515 372 529 337 834 688 478 756 803 769 431 550 520 574 576 577 778 254 254 574 576 779 579 574 803 467 588 564 370 254 576 577
+bastanteparaquebrarcomfolganofimdacolunaaquiemais 123.74 576 529 432 370 528 580 370 803 576 529 385 763 579 576 549 580 385 526 635 457 576 1125 337 588 254 514 779 565 837 337 241 1136 580 778 457 588 254 574 576 778 529 580 560 504 793 886 529 254
+kSR+right1440linhaumdoparagrafoHxgeasegundalinhaque 107.54 755 507 849 789 386 253 516 576 370 554 563 552 813 254 254 575 576 779 565 1136 566 837 580 528 386 524 516 385 529 322 837 688 478 756 803 778 422 550 519 575 576 576 779 253 254 574 577 778 580 574
+continuabastanteparaquebrarcomfolganofimdacolunaaquie 105.14 467 588 577 370 253 577 576 778 580 529 431 370 529 563 370 803 579 529 385 762 580 575 550 579 386 525 635 457 587 1125 337 588 254 515 778 565 837 337 242 1136 579 768 456 587 254 574 576 778 529 580 573 503
+mais 379.51 887 528 254
+lSTreflinhaumdoparagrafoHxgeasegundalinhaquecontinua 193.13 503 507 787 386 552 586 254 254 574 576 778 566 1136 566 837 579 529 385 525 515 372 529 337 835 687 478 757 802 769 431 550 520 574 577 576 778 254 254 574 576 779 579 574 803 467 588 565 369 254 577 576
+bastanteparaquebrarcomfolganofimdacolunaaquiemais 157.1 576 529 432 370 528 580 370 803 576 529 385 763 579 576 549 580 385 526 635 457 576 1125 337 588 254 514 779 565 837 337 241 1136 580 778 457 588 254 574 576 778 529 580 560 504 792 887 529 254
+mST+leftChars300linhaumdoparagrafoHxgeasegundalinhaquecontinua 154.1 1136 507 777 803 254 541 336 370 588 580 526 385 418 563 552 813 254 254 575 576 779 565 1136 566 837 580 528 386 524 516 385 529 322 837 688 478 766 791 782 420 549 520 574 577 576 778 254 254 574 577 778 579 575 802 467 589 576 370 254 576 576
+bastanteparaquebrarcomfolganofimdacolunaaquiemais 118.1 576 529 432 370 528 580 370 803 576 529 385 763 579 576 549 580 385 526 635 457 576 1125 337 588 254 514 779 565 837 337 241 1136 580 778 457 588 254 574 576 778 529 580 560 504 792 887 529 254
+nST+firstLineChars100linhaumdoparagrafoHxgeasegundalinhaque 168.14 826 507 790 803 336 254 381 420 370 469 254 574 550 588 580 528 370 432 552 563 812 254 254 563 577 778 580 1134 567 837 579 529 385 525 515 386 528 323 837 687 478 757 791 778 432 553 516 576 577 576 778 254 254 574 576 779 579 574
+continuabastanteparaquebrarcomfolganofimdacolunaaquiemais 157.1 467 588 577 370 254 576 576 778 580 529 431 370 529 563 370 803 579 529 385 762 580 575 550 579 386 525 635 457 587 1125 337 588 254 515 778 565 837 337 242 1136 579 768 456 587 254 574 576 778 529 580 573 503 793 886 529 254
+oSC+leftChars0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante 122.06 837 507 828 802 254 550 337 359 589 575 529 385 432 799 254 254 575 577 778 579 1125 577 837 579 529 385 525 515 385 529 337 822 688 478 766 792 782 419 550 520 574 576 577 778 254 254 574 576 778 580 574 803 467 588 564 370 254 576 577 778 580 528 432 358 529 575 370
+paraquebrarcomfolganofimdacolunaaquiemais 100.1 576 529 385 779 575 576 550 580 385 525 635 457 588 1125 336 589 254 514 778 566 827 336 254 1136 577 778 458 587 254 574 577 778 529 579 573 504 780 887 529 253
+pSC+left1440leftChars0linhaumdoparagrafoHxgeasegundalinha 179.06 826 506 838 803 254 550 327 369 555 563 552 812 254 550 327 370 588 580 528 381 420 812 254 241 576 577 778 579 1135 580 825 579 529 385 525 515 386 528 337 823 687 478 767 791 782 431 550 520 574 577 576 778 254 254 574 576
+quecontinuabastanteparaquebrarcomfolganofimdacolunaaquiemais 157.1 576 577 802 467 589 576 370 254 576 576 779 579 529 417 370 529 580 369 790 579 529 370 778 580 574 550 579 386 525 635 457 587 1125 337 589 253 515 778 566 836 337 242 1125 579 779 467 588 254 574 576 779 528 580 573 493 791 887 528 254
+qSC2+leftChars0linhaumdoparagrafoHxgeasegundalinhaquecontinua 157.1 826 507 588 811 792 254 550 336 374 588 575 529 385 419 812 254 254 575 577 778 565 1125 580 835 580 529 385 525 515 385 529 323 836 688 478 757 802 778 422 550 520 562 576 576 779 254 254 574 576 778 580 574 803 467 588 576 370 254 576 577
+bastanteparaquebrarcomfolganofimdacolunaaquiemais 157.1 576 529 432 370 528 580 370 803 576 529 385 763 579 576 549 580 385 526 635 457 576 1125 337 588 254 514 779 565 837 337 241 1136 580 778 457 588 254 574 576 778 529 580 560 504 792 887 529 254
+rSL+leftChars0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastantepara 92.66 635 507 718 789 254 550 336 373 589 575 529 385 419 812 254 254 575 577 778 565 1136 566 837 580 529 385 524 516 385 529 322 837 688 478 756 803 778 422 550 520 574 576 576 779 254 254 574 576 778 580 574 803 456 587 576 370 254 576 576 779 579 529 432 370 515 577 369 803 580 528 386
+quebrarcomfolganofimdacolunaaquiemais 92.66 577 576 550 579 386 525 635 467 579 1136 326 588 254 514 778 566 836 337 242 1136 566 779 467 589 254 574 576 779 529 579 573 493 791 887 528 254
+sSF+firstLineChars0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante 95.06 682 506 756 803 337 254 381 419 370 469 254 574 550 589 579 529 381 419 813 254 254 575 576 769 576 1136 579 825 580 529 385 524 516 385 529 337 822 688 478 766 792 781 432 540 515 577 576 576 779 254 253 575 576 778 580 574 802 467 589 576 370 254 576 576 779 565 529 432 369 529 580 370
+paraquebrarcomfolganofimdacolunaaquiemais 85.1 577 529 385 778 575 577 549 580 385 526 635 457 587 1125 337 588 254 515 778 565 827 337 254 1136 576 778 458 588 254 574 576 778 529 580 573 503 781 886 529 254
+tSR2+rightChars0linhaumdoparagrafoHxgeasegundalinhaquecontinua 113.06 623 506 600 801 803 385 254 512 577 370 588 580 528 381 420 812 254 254 575 577 778 565 1136 567 836 580 529 385 525 515 385 529 323 836 688 478 766 792 782 419 550 520 574 576 577 778 254 254 574 576 778 580 574 803 467 588 576 370 254 576 577
+bastanteparaquebrarcomfolganofimdacolunaaquiemais 183.74 576 529 432 370 528 580 370 803 576 529 385 763 579 576 549 580 385 526 635 457 576 1125 337 588 254 514 779 565 837 337 241 1136 580 778 457 588 254 574 576 778 529 580 560 504 792 887 529 254
+uSH2+hangingChars0linhaumdoparagrafoHxgeasegundalinhaquecontinua 118.1 826 507 683 812 803 580 528 575 515 254 574 516 588 575 529 385 432 799 254 254 575 577 778 580 1134 567 837 579 529 385 525 515 386 528 323 837 687 478 757 802 769 431 550 520 574 577 576 778 254 254 574 576 779 579 574 803 467 588 564 370 254 577 576
+bastanteparaquebrarcomfolganofimdacolunaaquiemais 128.06 576 529 432 370 528 580 370 803 576 529 385 763 579 576 549 580 385 526 635 457 576 1125 337 588 254 514 779 565 837 337 241 1136 580 778 457 588 254 574 576 778 529 580 560 504 793 886 529 254
+vSN+leftChars0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante 123.98 753 507 957 802 243 550 337 372 588 575 529 386 418 813 253 254 576 576 778 565 1127 576 837 579 529 385 525 515 386 528 337 823 687 478 767 791 782 419 550 520 574 576 577 778 254 254 574 576 779 579 574 803 467 588 564 370 254 576 577 778 580 529 431 358 529 575 370
+paraquebrarcomfolganofimdacolunaaquiemais 123.98 576 529 385 779 575 576 550 580 385 525 635 457 588 1125 336 589 254 514 778 566 827 336 254 1136 577 778 458 587 254 574 577 778 529 579 573 504 780 887 529 253
+wSB20pt+leftChars0linhaumdoparagrafoHxg 100.1 1886 920 1543 1016 1008 1052 1130 1451 461 998 595 671 1068 1053 960 699 783 1469 461 461 1038 1052 1413 1040 2055 1052 1509 1052 960 693 960 944 699 960 601 1509 1249 868
+easegundalinhaquecontinuabastantepara 100.1 1451 1413 783 998 934 1052 1052 1052 1413 461 455 1044 1052 1419 1044 1052 1445 848 1056 1058 671 445 1052 1052 1413 1052 960 784 671 948 1052 672 1444 1053 960 687
+quebrarcomfolganofimdacolunaaquiemais 100.1 1052 1058 998 1052 700 960 1136 854 1056 2040 599 1056 461 944 1413 1056 1497 611 461 2048 1056 1393 848 1056 461 1052 1058 1401 960 1052 1052 914 1436 1602 960 450
+page
+xdirectleftChars0onlylinhaumdoparagrafoHxgeasegundalinhaquecontinuabastante 85.1 731 576 255 385 550 467 609 254 550 336 373 589 575 529 385 419 802 588 576 254 740 253 254 576 576 778 580 1135 566 837 579 529 386 524 516 385 529 322 837 688 478 756 802 769 431 550 520 574 577 576 778 254 254 574 576 779 579 574 803 467 588 565 369 254 577 576 778 580 529 431 370 529 575 370
+paraquebrarcomfolganofimdacolunaaquiemais 85.1 577 529 385 778 575 577 549 580 385 526 635 457 587 1125 337 588 254 515 778 565 827 337 254 1136 576 778 458 588 254 574 576 778 529 580 573 503 781 886 529 254
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 504.78 11.04 aSCreflinhaumdoparagrafoHxgeasegundalinhaquecontinuabastanteparaquebrarcom
+l 94.7 = 237.18 = folganofimdacolunaaquiemais
+l 108.14 140.06 500.32 = bSCreflinhaumdoparagrafoHxgeasegundalinhaquecontinuabastantepara
+l 121.58 118.1 330.02 = quebrarcomfolganofimdacolunaaquiemais
+l 135.02 140.06 509.24 = cSC+left1440linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante
+l 148.46 118.1 352.7 = paraquebrarcomfolganofimdacolunaaquiemais
+l 161.9 140.06 493.79 = dSC+left0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante
+l 175.34 118.1 352.7 = paraquebrarcomfolganofimdacolunaaquiemais
+l 188.66 140.06 483.83 = eSC+firstLine720linhaumdoparagrafoHxgeasegundalinhaquecontinua
+l 202.1 118.1 394.34 = bastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 215.54 140.06 480.94 = fSC+hanging720linhaumdoparagrafoHxgeasegundalinhaquecontinua
+l 228.98 118.1 394.34 = bastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 242.42 = 478.84 = gSHreflinhaumdoparagrafoHxgeasegundalinhaquecontinuabastantepara
+l 255.86 140.06 351.98 = quebrarcomfolganofimdacolunaaquiemais
+l 269.33 118.1 504.46 = hSH+hanging720linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante
+l 282.77 140.06 374.66 = paraquebrarcomfolganofimdacolunaaquiemais
+l 296.21 118.1 508.57 = iSH+left1440linhaumdoparagrafoHxgeasegundalinhaquecontinuabastantepara
+l 309.65 140.06 351.98 = quebrarcomfolganofimdacolunaaquiemais
+l 322.97 106.7 399.46 = jSRreflinhaumdoparagrafoHxgeasegundalinhaquecontinua
+l 336.41 123.74 399.98 = bastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 349.85 107.54 399.72 = kSR+right1440linhaumdoparagrafoHxgeasegundalinhaque
+l 363.29 105.14 = = continuabastanteparaquebrarcomfolganofimdacolunaaquie
+l 376.73 379.51 400.08 = mais
+l 390.17 193.13 485.17 = lSTreflinhaumdoparagrafoHxgeasegundalinhaquecontinua
+l 403.61 157.1 433.34 = bastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 417.05 154.1 504.56 = mST+leftChars300linhaumdoparagrafoHxgeasegundalinhaquecontinua
+l 430.49 118.1 394.34 = bastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 443.95 168.14 495.1 = nST+firstLineChars100linhaumdoparagrafoHxgeasegundalinhaque
+l 457.27 157.1 475.21 = continuabastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 470.71 122.06 500.86 = oSC+leftChars0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante
+l 484.15 100.1 334.7 = paraquebrarcomfolganofimdacolunaaquiemais
+l 497.59 179.06 494.41 = pSC+left1440leftChars0linhaumdoparagrafoHxgeasegundalinha
+l 511.03 157.1 494.65 = quecontinuabastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 524.47 = 499.43 = qSC2+leftChars0linhaumdoparagrafoHxgeasegundalinhaquecontinua
+l 537.91 = 433.34 = bastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 551.35 92.66 490.69 = rSL+leftChars0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastantepara
+l 564.79 = 304.59 = quebrarcomfolganofimdacolunaaquiemais
+l 578.23 95.06 492.71 = sSF+firstLineChars0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante
+l 591.55 85.1 319.7 = paraquebrarcomfolganofimdacolunaaquiemais
+l 604.99 113.06 459.44 = tSR2+rightChars0linhaumdoparagrafoHxgeasegundalinhaquecontinua
+l 618.46 183.74 459.98 = bastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 631.9 118.1 481.9 = uSH2+hangingChars0linhaumdoparagrafoHxgeasegundalinhaquecontinua
+l 645.34 128.06 404.3 = bastanteparaquebrarcomfolganofimdacolunaaquiemais
+l 658.78 123.98 503.12 = vSN+leftChars0linhaumdoparagrafoHxgeasegundalinhaquecontinuabastante
+l 672.22 = 358.58 = paraquebrarcomfolganofimdacolunaaquiemais
+l 694.18 100.1 502.34 20.04 wSB20pt+leftChars0linhaumdoparagrafoHxg
+l 718.54 = 468.21 = easegundalinhaquecontinuabastantepara
+l 743.02 = 485.17 = quebrarcomfolganofimdacolunaaquiemais
+page 595.32 841.92
+l 81.24 85.1 491.62 11.04 xdirectleftChars0onlylinhaumdoparagrafoHxgeasegundalinhaquecontinuabastante
+l 94.7 = 319.7 = paraquebrarcomfolganofimdacolunaaquiemais

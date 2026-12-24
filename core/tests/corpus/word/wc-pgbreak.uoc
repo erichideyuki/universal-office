@@ -1,0 +1,589 @@
+uo-corpus 1
+
+=== a15-br-alone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 423
+<w:spacing w:before="0" w:after="200"/>
+@@ 431 5
+<w:t xml:space="preserve">Primeiro Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:br w:type="page"/>
+@@ 454 3
+<w:spacing w:before="480" w:after="0"/>
+@@ 459 5
+<w:t xml:space="preserve">Segundo Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Terceiro Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 142.66 11.04 PrimeiroHxg
+page 595.32 841.92
+l = = 143.02 = SegundoHxg
+l 94.7 = 141.2 = TerceiroHxg
+
+=== a15-br-end-p1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a15-br-alone
+@@ 11 2
+--- !office = a15-br-alone
+
+=== a15-br-in-p2-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a15-br-end-p1
+@@ 11 3
+@@ 17 1
+<w:spacing w:before="120" w:after="0"/>
+@@ 19 0
+@+ 11 3
+--- !office = a15-br-alone
+
+=== a15-br-in-p2-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < a15-br-end-p1
+@@ 11 3
+@@ 19 0
+@+ 11 3
+--- !office < a15-br-alone
+@@ 5 2
+l 95.3 = 143.02 = SegundoHxg
+l 108.74 = 141.2 = TerceiroHxg
+
+=== a15-br-in-p2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a15-br-in-p2-c14
+--- !office = a15-br-alone
+
+=== a15-br-mid
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a15-br-in-p2-c14
+@@ 17 0
+<w:t xml:space="preserve">Antes da quebra Hxg</w:t>
+</w:r>
+<w:r>
+--- !office < a15-br-alone
+@@ 4 0
+l 118.7 = 177.67 = AntesdaquebraHxg
+@@ 5 1
+l 81.24 = 143.02 = SegundoHxg
+
+=== a15-br-p1after0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < a15-br-in-p2-c14
+@@ 6 1
+<w:spacing w:before="0" w:after="0"/>
+--- !office < a15-br-in-p2-c14
+@@ 5 2
+l 105.26 = 143.02 = SegundoHxg
+l 118.7 = 141.2 = TerceiroHxg
+
+=== a15-br-p1after0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a15-br-p1after0-c14
+--- !office = a15-br-alone
+
+=== a15-pbb
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a15-br-mid
+@@ 14 0
+<w:pageBreakBefore/>
+@@ 16 6
+--- !office = a15-br-alone
+
+=== p15-b240a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a15-br-p1after0-c14
+@@ 5 3
+@@ 9 1
+<w:t xml:space="preserve">Texto da primeira pagina Hxg</w:t>
+@@ 14 1
+<w:spacing w:before="240" w:after="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 228.73 11.04 TextodaprimeirapaginaHxg
+page 595.32 841.92
+l = = 151.13 = SegundoHxg
+l 93.86 = 147.54 = TerceiroHxg
+
+=== p15-b240a60-bm
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p15-b240a0
+@@ 11 1
+<w:spacing w:before="240" w:after="60"/>
+@@ 16 0
+<w:bookmarkStart w:id="1" w:name="_Toc1"/>
+@@ 19 0
+<w:bookmarkEnd w:id="1"/>
+--- !office < p15-b240a0
+@@ 6 1
+l 96.86 = 147.54 = TerceiroHxg
+
+=== p15-b240a60-num
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+<w:multiLevelType w:val="multilevel"/>
+@@ 11 1
+<w:ind w:left="360" w:hanging="360"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p15-b240a60-bm
+@@ 11 0
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 16 1
+@@ 20 1
+--- !office < p15-b240a60-bm
+@@ 5 1
+l = = 169.13 = 1.SegundoHxg
+
+=== p15-b240a60
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p15-b240a60-num
+@@ 11 4
+--- !office = p15-b240a60-bm
+
+=== p15-b480a60
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p15-b240a60
+@@ 11 1
+<w:spacing w:before="480" w:after="60"/>
+--- !office = p15-b240a60-bm
+
+=== p15-base-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a15-br-in-p2-c14
+--- !office = a15-br-alone
+
+=== p15-base
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a15-br-in-p2-c14
+--- !office < p15-b240a0
+@@ 3 1
+l 81.24 85.1 148.12 11.04 PrimeiroHxg
+
+=== p15-samerun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p15-b240a60
+@@ 15 3
+<w:t>Segundo Hxg</w:t>
+--- !office = p15-b240a60-bm
+
+=== p15-tocref-notoc-ls
+--- word/numbering.xml = p15-b240a60-num
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p15-b240a60-num
+@@ 20 0
+<w:bookmarkStart w:id="1" w:name="_Toc1"/>
+@@ 21 1
+<w:t xml:space="preserve">Capitulo A Hxg</w:t>
+@@ 23 0
+<w:bookmarkEnd w:id="1"/>
+@@ 26 1
+<w:t xml:space="preserve">Corpo A Hxg</w:t>
+@+ 7 10
+<w:bookmarkStart w:id="2" w:name="_Toc2"/>
+@+ 17 4
+<w:t xml:space="preserve">Capitulo B Hxg</w:t>
+</w:r>
+<w:bookmarkEnd w:id="2"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo B Hxg</w:t>
+@+ 7 4
+@+ 15 5
+<w:bookmarkStart w:id="3" w:name="_Toc3"/>
+<w:r>
+<w:t xml:space="preserve">Capitulo C Hxg</w:t>
+</w:r>
+<w:bookmarkEnd w:id="3"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo C Hxg</w:t>
+@+ 7 11
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+@+ 17 3
+<w:bookmarkStart w:id="4" w:name="_Toc4"/>
+<w:r>
+<w:t xml:space="preserve">Capitulo D Hxg</w:t>
+</w:r>
+<w:bookmarkEnd w:id="4"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo D Hxg</w:t>
+@+ 7 10
+<w:bookmarkStart w:id="5" w:name="_Toc5"/>
+@+ 17 2
+<w:t>Capitulo E Hxg</w:t>
+</w:r>
+<w:bookmarkEnd w:id="5"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo E Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 228.73 11.04 TextodaprimeirapaginaHxg
+page 595.32 841.92
+l = = 175.83 = 1.CapituloAHxg
+l 96.86 = 147.51 = CorpoAHxg
+page 595.32 841.92
+l 81.12 = 175.83 = 2.CapituloBHxg
+l 96.86 = 147.51 = CorpoBHxg
+page 595.32 841.92
+l 81.12 = 158.46 = CapituloCHxg
+l 96.86 = 148.11 = CorpoCHxg
+l 121.46 = 153.28 = 3.AntesHxg
+page 595.32 841.92
+l 81.12 103.1 176.46 = CapituloDHxg
+l 96.86 85.1 148.11 = CorpoDHxg
+page 595.32 841.92
+l 81.12 = 175.83 = 4.CapituloEHxg
+l 96.86 = 147.51 = CorpoEHxg
+
+=== p15-tocref-notoc
+--- word/numbering.xml = p15-b240a60-num
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = p15-tocref-notoc-ls
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 228.7 11.04 TextodaprimeirapaginaHxg
+page 595.32 841.92
+l = = 175.8 = 1.CapituloAHxg
+l 96.86 = 147.48 = CorpoAHxg
+page 595.32 841.92
+l 81.12 = 175.8 = 2.CapituloBHxg
+l 96.86 = 147.48 = CorpoBHxg
+page 595.32 841.92
+l 81.12 = 158.43 = CapituloCHxg
+l 96.86 = 148.08 = CorpoCHxg
+l 121.46 = 153.24 = 3.AntesHxg
+page 595.32 841.92
+l 81.12 103.1 176.43 = CapituloDHxg
+l 96.86 85.1 148.08 = CorpoDHxg
+page 595.32 841.92
+l 81.12 = 175.8 = 4.CapituloEHxg
+l 96.86 = 147.48 = CorpoEHxg
+
+=== p15-tocref
+--- word/numbering.xml = p15-b240a60-num
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p15-tocref-notoc-ls
+@@ 5 0
+<w:pPr>
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8494"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+@+ 21 3
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGEREF _Toc1 \\h </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>99</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+@+ 94 4
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8494"/>
+</w:tabs>
+</w:pPr>
+@+ 43 3
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGEREF _Toc2 \\h </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>99</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+@+ 94 4
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8494"/>
+</w:tabs>
+</w:pPr>
+@+ 61 3
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGEREF _Toc3 \\h </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>99</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+@+ 94 4
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8494"/>
+</w:tabs>
+</w:pPr>
+@+ 86 3
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGEREF _Toc4 \\h </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>99</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+@+ 94 4
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8494"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Capitulo E Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGEREF _Toc5 \\h </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>99</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+<w:p>
+--- !office < p15-tocref-notoc
+@@ 3 1
+l 81.12 85.1 509.29 11.04 CapituloAHxg..............................................................................................................2
+l 93.86 = 509.38 = CapituloBHxg..............................................................................................................3
+l 106.46 = 509.35 = CapituloCHxg..............................................................................................................4
+l 119.18 = 509.44 = CapituloDHxg..............................................................................................................5
+l 131.78 = 509.37 = CapituloEHxg..............................................................................................................6
+l 144.38 = 228.7 = TextodaprimeirapaginaHxg
+@@ 5 1
+l 81.12 = 175.8 = 1.CapituloAHxg
+
+=== p2-a15-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = a15-br-in-p2-c14
+--- !office < p15-base
+@@ 5 2
+l 95.18 = 151.13 = SegundoHxg
+l 107.78 = 147.54 = TerceiroHxg
+
+=== p2-a15-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = a15-br-in-p2-c14
+--- !office = p2-a15-c11
+
+=== p2-tocref-c11
+--- word/numbering.xml = p15-b240a60-num
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = p15-tocref
+--- !office < p15-tocref
+@@ 10 2
+l 93.14 = 175.8 = 1.CapituloAHxg
+l 108.86 = 147.48 = CorpoAHxg
+@@ 13 2
+l 93.14 = 175.8 = 2.CapituloBHxg
+l 108.86 = 147.48 = CorpoBHxg
+@@ 16 3
+l 93.14 = 158.43 = CapituloCHxg
+l 108.86 = 148.08 = CorpoCHxg
+l 133.46 = 153.24 = 3.AntesHxg
+@@ 23 2
+l 93.14 = 175.8 = 4.CapituloEHxg
+l 108.86 = 147.48 = CorpoEHxg
+
+=== p2-tocref-c14
+--- word/numbering.xml = p15-b240a60-num
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = p15-tocref
+--- !office = p2-tocref-c11
+
+=== p5-first-br-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < a15-br-p1after0-c14
+@@ 6 8
+@@ 20 1
+<w:t xml:space="preserve">Primeiro Hxg</w:t>
+@@ 25 1
+<w:t xml:space="preserve">Segundo Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+page 595.32 841.92
+l 105.14 85.1 148.12 11.04 PrimeiroHxg
+l 117.86 = 151.13 = SegundoHxg
+
+=== p5-first-br-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = p5-first-br-c14
+--- !office < p5-first-br-c14
+@@ 4 2
+l 81.12 85.1 148.12 11.04 PrimeiroHxg
+l 93.86 = 151.13 = SegundoHxg

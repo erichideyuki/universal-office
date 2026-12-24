@@ -1,0 +1,424 @@
+uo-corpus 1
+
+=== jlead-pos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 7 2
+@@ 11 383
+<w:t xml:space="preserve">Rótulo:</w:t>
+@@ 395 7
+@@ 403 5
+<w:tab/>
+@@ 409 7
+@@ 417 5
+<w:t xml:space="preserve"> Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@@ 427 2
+@@ 431 5
+<w:t xml:space="preserve">Rótulo:</w:t>
+@@ 437 7
+@@ 445 5
+<w:tab/>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">  Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+@@ 469 2
+@@ 473 5
+<w:t xml:space="preserve">   Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.85 11.04 Rótulo:Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 93.86 = 509.82 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 509.76 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 119.18 = 509.97 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 131.78 = 510 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 144.38 = 259.73 = últimotécnicaseráclienteumaque.
+l 157.1 = 509.88 = Rótulo:Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 169.7 = 509.86 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 182.42 = 509.82 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 195.02 = 509.78 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 207.62 = 509.97 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 220.34 = 183.91 = procedimentoosde.
+l 232.94 94.34 509.78 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 245.66 85.1 509.86 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 258.26 = 509.91 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 271.01 = 509.83 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 283.61 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 296.21 = 238.23 = atendimentoinformaçãoasem.
+
+=== jlead-sweep
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jlead-pos
+@@ 7 0
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5029"/>
+@@ 15 1
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@@ 21 0
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5031"/>
+@@ 29 1
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@@ 35 0
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5033"/>
+@@ 37 1
+@+ 23 6
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5035"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5037"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5039"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5041"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5043"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5045"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3824"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3826"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3828"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3830"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3832"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3834"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3836"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3838"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3840"/>
+@+ 21 8
+<w:t xml:space="preserve"> ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4968"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4970"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4972"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4974"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4976"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4978"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4980"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4982"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="4984"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3763"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3765"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3767"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3769"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3771"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3773"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3775"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3777"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+@+ 30 5
+<w:tabs>
+<w:tab w:val="left" w:pos="1418"/>
+</w:tabs>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="3779"/>
+@+ 21 8
+<w:t xml:space="preserve">  ab ab ab ab ab ab ab ab ab ab de fim da linha seguinte</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 258.56 11.04 Rótulo:ababababababde
+l 93.86 = 185.63 = fimdalinhaseguinte
+l 106.46 = 258.43 = Rótulo:ababababababde
+l 119.18 = 185.63 = fimdalinhaseguinte
+l 131.78 = 258.29 = Rótulo:ababababababde
+l 144.38 = 185.63 = fimdalinhaseguinte
+l 157.1 = 258.31 = Rótulo:ababababababde
+l 169.7 = 185.63 = fimdalinhaseguinte
+l 182.42 = 258.15 = Rótulo:abababababab
+l 195.02 = 200.89 = defimdalinhaseguinte
+l 207.62 = 258.03 = Rótulo:abababababab
+l 220.34 = 200.89 = defimdalinhaseguinte
+l 232.94 = 257.9 = Rótulo:abababababab
+l 245.66 = 200.89 = defimdalinhaseguinte
+l 258.26 = 257.78 = Rótulo:abababababab
+l 271.01 = 200.89 = defimdalinhaseguinte
+l 283.61 = 257.67 = Rótulo:abababababab
+l 296.21 = 200.89 = defimdalinhaseguinte
+l 308.93 = 318.81 = Rótulo:ababababababababababde
+l 321.53 = 185.63 = fimdalinhaseguinte
+l 334.25 = 318.69 = Rótulo:ababababababababababde
+l 346.85 = 185.63 = fimdalinhaseguinte
+l 359.45 = 318.68 = Rótulo:ababababababababababde
+l 372.17 = 185.63 = fimdalinhaseguinte
+l 384.77 = 318.45 = Rótulo:ababababababababababde
+l 397.49 = 185.63 = fimdalinhaseguinte
+l 410.09 = 318.34 = Rótulo:abababababababababab
+l 422.69 = 200.89 = defimdalinhaseguinte
+l 435.41 = 318.23 = Rótulo:abababababababababab
+l 448.03 = 200.89 = defimdalinhaseguinte
+l 460.75 = 318.22 = Rótulo:abababababababababab
+l 473.35 = 200.89 = defimdalinhaseguinte
+l 485.95 = 317.97 = Rótulo:abababababababababab
+l 498.67 = 200.89 = defimdalinhaseguinte
+l 511.27 = 317.85 = Rótulo:abababababababababab
+l 523.99 = 200.89 = defimdalinhaseguinte
+l 536.59 = 261.68 = Rótulo:ababababababde
+l 549.31 = 185.63 = fimdalinhaseguinte
+l 561.91 = 261.55 = Rótulo:ababababababde
+l 574.51 = 185.63 = fimdalinhaseguinte
+l 587.23 = 261.43 = Rótulo:ababababababde
+l 599.83 = 185.63 = fimdalinhaseguinte
+l 612.55 = 261.31 = Rótulo:ababababababde
+l 625.18 = 185.63 = fimdalinhaseguinte
+l 637.78 = 261.15 = Rótulo:abababababab
+l 650.5 = 200.89 = defimdalinhaseguinte
+l 663.1 = 261.02 = Rótulo:abababababab
+l 675.82 = 200.89 = defimdalinhaseguinte
+l 688.42 = 261.02 = Rótulo:abababababab
+l 701.02 = 200.89 = defimdalinhaseguinte
+l 713.74 = 260.9 = Rótulo:abababababab
+l 726.34 = 200.89 = defimdalinhaseguinte
+l 739.06 = 260.78 = Rótulo:abababababab
+l 751.66 = 200.89 = defimdalinhaseguinte
+page 595.32 841.92
+l 81.12 = 321.93 = Rótulo:ababababababababababde
+l 93.86 = 185.63 = fimdalinhaseguinte
+l 106.46 = 321.81 = Rótulo:ababababababababababde
+l 119.18 = 185.63 = fimdalinhaseguinte
+l 131.78 = 321.69 = Rótulo:ababababababababababde
+l 144.38 = 185.63 = fimdalinhaseguinte
+l 157.1 = 321.45 = Rótulo:ababababababababababde
+l 169.7 = 185.63 = fimdalinhaseguinte
+l 182.42 = 321.34 = Rótulo:abababababababababab
+l 195.02 = 200.89 = defimdalinhaseguinte
+l 207.62 = 321.34 = Rótulo:abababababababababab
+l 220.34 = 200.89 = defimdalinhaseguinte
+l 232.94 = 321.21 = Rótulo:abababababababababab
+l 245.66 = 200.89 = defimdalinhaseguinte
+l 258.26 = 320.97 = Rótulo:abababababababababab
+l 271.01 = 200.89 = defimdalinhaseguinte
+l 283.61 = 320.97 = Rótulo:abababababababababab
+l 296.21 = 200.89 = defimdalinhaseguinte

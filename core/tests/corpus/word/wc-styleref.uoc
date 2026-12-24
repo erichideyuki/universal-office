@@ -1,0 +1,764 @@
+uo-corpus 1
+
+=== b21-body
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-3
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Ttulo1">
+<w:name w:val="heading 1"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:uiPriority w:val="9"/>
+<w:qFormat/>
+<w:pPr>
+<w:keepNext/>
+<w:outlineLvl w:val="0"/>
+</w:pPr>
+<w:rPr>
+<w:b/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo2">
+<w:name w:val="heading 2"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:uiPriority w:val="9"/>
+<w:qFormat/>
+<w:pPr>
+<w:keepNext/>
+<w:outlineLvl w:val="1"/>
+</w:pPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="Destaque">
+<w:name w:val="Destaque"/>
+<w:rPr>
+<w:i/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 241
+<w:pStyle w:val="Ttulo1"/>
+@@ 249 5
+<w:t xml:space="preserve">Capitulo A</w:t>
+@@ 257 5
+@@ 263 5
+<w:t xml:space="preserve">texto Hxg</w:t>
+@@ 271 5
+@@ 277 5
+<w:br w:type="page"/>
+@@ 285 5
+@@ 291 5
+<w:t xml:space="preserve">nome </w:t>
+@@ 297 7
+@@ 305 5
+<w:fldChar w:fldCharType="begin"/>
+@@ 311 7
+@@ 319 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;heading 1&quot; </w:instrText>
+@@ 325 7
+@@ 333 5
+<w:fldChar w:fldCharType="separate"/>
+@@ 339 7
+@@ 347 5
+<w:t>CACHEX</w:t>
+@@ 353 7
+@@ 361 5
+<w:fldChar w:fldCharType="end"/>
+@@ 367 7
+@@ 375 5
+<w:t xml:space="preserve"> num </w:t>
+@@ 381 7
+@@ 389 5
+<w:fldChar w:fldCharType="begin"/>
+@@ 395 7
+@@ 403 5
+<w:instrText xml:space="preserve"> STYLEREF 1 </w:instrText>
+@@ 409 7
+@@ 417 5
+<w:fldChar w:fldCharType="separate"/>
+@@ 423 7
+@@ 431 5
+<w:t>CACHEY</w:t>
+@@ 437 7
+@@ 445 5
+<w:fldChar w:fldCharType="end"/>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 468 3
+<w:pStyle w:val="Ttulo1"/>
+@@ 473 5
+<w:t xml:space="preserve">Capitulo B</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 139.92 11.04 CapituloA b
+l 93.86 = 130.95 = textoHxg
+page 595.32 841.92
+l 81.12 = 498.88 = nomeErro!UseaguiaPáginaInicialparaaplicarheading1aotextoquedeverá 4,b
+l 93.86 = 260 = apareceraqui.numCapituloAHxg 13b
+l 106.46 = 139.71 = CapituloB b
+
+=== b21-char
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF Destaque </w:instrText>
+@@ 17 1
+<w:t>CACHEX</w:t>
+@@ 21 0
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = b21-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b21-body
+@@ 14 1
+<w:t xml:space="preserve">texto a1 Hxg</w:t>
+@@ 18 0
+@+ 64 3
+@@ 19 1
+<w:t xml:space="preserve">Capitulo B</w:t>
+@@ 24 4
+<w:t xml:space="preserve">texto b1 Hxg</w:t>
+@@ 29 0
+</w:p>
+<w:p>
+@@ 30 1
+<w:br w:type="page"/>
+@@ 32 0
+</w:p>
+<w:p>
+@@ 33 1
+<w:t xml:space="preserve">texto p2 Hxg</w:t>
+@@ 35 0
+</w:p>
+<w:p>
+@@ 36 1
+<w:t xml:space="preserve">corpo x</w:t>
+@@ 38 0
+</w:p>
+<w:p>
+@@ 39 1
+<w:br w:type="page"/>
+@@ 41 0
+</w:p>
+<w:p>
+@@ 42 1
+<w:t xml:space="preserve">texto p3 Hxg</w:t>
+@@ 44 0
+@+ 62 5
+@@ 45 1
+<w:t xml:space="preserve">Capitulo C</w:t>
+@@ 47 0
+</w:p>
+<w:p>
+@@ 48 1
+<w:t xml:space="preserve">texto c1 Hxg</w:t>
+@@ 50 0
+</w:p>
+<w:p>
+@@ 51 1
+<w:br w:type="page"/>
+@@ 53 0
+</w:p>
+<w:p>
+@@ 54 1
+<w:t xml:space="preserve">antes </w:t>
+@@ 57 1
+<w:rPr>
+<w:rStyle w:val="Destaque"/>
+</w:rPr>
+<w:t>Marca Um</w:t>
+@@ 60 1
+<w:t xml:space="preserve"> depois Hxg</w:t>
+@@ 65 1
+<w:pStyle w:val="Ttulo2"/>
+@@ 68 1
+<w:t xml:space="preserve">Secao D</w:t>
+@@ 71 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">fim Hxg</w:t>
+</w:r>
+</w:p>
+@@ 72 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 181.13 11.04 CabMarcaUmHxg
+l 81.12 = 139.92 = CapituloA b
+l 93.86 = 146.31 = textoa1Hxg
+l 106.46 = 139.71 = CapituloB b
+l 119.18 = 146.31 = textob1Hxg
+page 595.32 841.92
+l 45.72 = 181.13 = CabMarcaUmHxg
+l 81.12 = 146.31 = textop2Hxg
+l 93.86 = 121.22 = corpox
+@+ 8 2
+l 81.12 = 146.31 = textop3Hxg
+l 93.86 = 139.91 = CapituloC b
+l 106.46 = 145.74 = textoc1Hxg
+@+ 12 2
+l 81.12 = 223.25 = antesMarcaUmdepoisHxg 5,7i
+l 93.86 = 126.84 = SecaoD
+l 106.46 = 121.82 = fimHxg
+
+=== b21-h2
+--- word/headerdefault.xml < b21-char
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;heading 2&quot; </w:instrText>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = b21-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b21-char
+--- !office < b21-char
+@@ 3 1
+l 45.72 85.1 491.55 11.04 CabErro!UseaguiaPáginaInicialparaaplicarheading2aotextoquedeverá 3,b
+l 58.32 = 181.73 = apareceraqui.Hxg 13b
+@@ 9 1
+l 45.72 = 491.53 = CabErro!UseaguiaPáginaInicialparaaplicarheading2aotextoquedeverá 3,b
+l 58.32 = 181.73 = apareceraqui.Hxg 13b
+@@ 13 1
+l 45.72 = 491.53 = CabErro!UseaguiaPáginaInicialparaaplicarheading2aotextoquedeverá 3,b
+l 58.32 = 181.73 = apareceraqui.Hxg 13b
+@@ 18 1
+l 45.72 = 491.53 = CabErro!UseaguiaPáginaInicialparaaplicarheading2aotextoquedeverá 3,b
+l 58.32 = 181.73 = apareceraqui.Hxg 13b
+
+=== b21-name-l
+--- word/headerdefault.xml < b21-h2
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;heading 1&quot; \\l </w:instrText>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = b21-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b21-char
+--- !office < b21-h2
+@@ 3 1
+l 45.72 85.1 491.55 11.04 CabErro!UseaguiaPáginaInicialparaaplicarheading1aotextoquedeverá 3,b
+@@ 10 1
+l 45.72 = 491.53 = CabErro!UseaguiaPáginaInicialparaaplicarheading1aotextoquedeverá 3,b
+@@ 15 1
+l 45.72 = 491.53 = CabErro!UseaguiaPáginaInicialparaaplicarheading1aotextoquedeverá 3,b
+@@ 21 1
+l 45.72 = 491.53 = CabErro!UseaguiaPáginaInicialparaaplicarheading1aotextoquedeverá 3,b
+
+=== b21-name
+--- word/headerdefault.xml < b21-name-l
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;heading 1&quot; </w:instrText>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = b21-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b21-char
+--- !office = b21-name-l
+
+=== b21-num-l
+--- word/headerdefault.xml < b21-name
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF 1 \\l </w:instrText>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = b21-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b21-char
+--- !office < b21-char
+@@ 3 1
+l 45.72 85.1 181.13 11.04 CabCapituloBHxg
+@@ 9 1
+l 45.72 = 181.13 = CabCapituloBHxg
+@@ 13 1
+l 45.72 = 181.73 = CabCapituloCHxg
+@@ 18 1
+l 45.72 = 181.73 = CabCapituloCHxg
+
+=== b21-num
+--- word/headerdefault.xml < b21-num-l
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF 1 </w:instrText>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = b21-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b21-char
+--- !office < b21-num-l
+@@ 3 1
+l 45.72 85.1 181.13 11.04 CabCapituloAHxg
+
+=== b21-ptname
+--- word/headerdefault.xml < b21-num
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;Título 1&quot; </w:instrText>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = b21-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b21-char
+--- !office = b21-num
+
+=== b21-upper
+--- word/headerdefault.xml < b21-ptname
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;heading 1&quot; \\* Upper </w:instrText>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = b21-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b21-char
+--- !office = b21-name-l
+
+=== sr-body
+--- word/numbering.xml < @numbering.xml-1
+@@ 3 2
+<w:abstractNum w:abstractNumId="0">
+<w:multiLevelType w:val="multilevel"/>
+@@ 8 0
+<w:pStyle w:val="Ttulo1"/>
+@@ 11 1
+<w:ind w:left="432" w:hanging="432"/>
+@@ 14 0
+<w:lvl w:ilvl="1">
+<w:start w:val="1"/>
+<w:numFmt w:val="lowerLetter"/>
+<w:lvlText w:val="%1.%2"/>
+@+ 9 2
+<w:ind w:left="576" w:hanging="576"/>
+</w:pPr>
+</w:lvl>
+@@ 16 1
+<w:abstractNumId w:val="0"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml < b21-body
+@@ 69 0
+<w:numPr>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 85 0
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="MeuEstilo">
+<w:name w:val="Meu Estilo"/>
+<w:aliases w:val="Cap,Apelido"/>
+<w:basedOn w:val="Normal"/>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="EstiloVazio">
+<w:name w:val="Estilo Vazio"/>
+<w:basedOn w:val="Normal"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b21-body
+@@ 24 1
+<w:t xml:space="preserve">n1= </w:t>
+@@ 30 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;Título 1&quot; </w:instrText>
+@@ 36 1
+<w:t>CX</w:t>
+@@ 42 1
+<w:t xml:space="preserve"> n2= </w:t>
+@@ 48 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;Meu Estilo&quot; </w:instrText>
+@@ 54 1
+<w:t>CX</w:t>
+@@ 60 0
+<w:t xml:space="preserve"> n3= </w:t>
+@+ 43 5
+<w:instrText xml:space="preserve"> STYLEREF Destaque </w:instrText>
+@+ 49 5
+<w:t>CX</w:t>
+@+ 55 5
+<w:t xml:space="preserve"> n4= </w:t>
+@+ 43 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Inexistente&quot; </w:instrText>
+@+ 49 5
+<w:t>CX</w:t>
+@+ 55 5
+<w:t xml:space="preserve"> n5= </w:t>
+@+ 43 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Título 2&quot; </w:instrText>
+@+ 49 5
+<w:t>CX</w:t>
+@+ 55 5
+@@ 65 1
+<w:pStyle w:val="MeuEstilo"/>
+@@ 68 1
+<w:t xml:space="preserve">Paragrafo Meu</w:t>
+@+ 20 4
+<w:t xml:space="preserve">x </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rStyle w:val="Destaque"/>
+</w:rPr>
+<w:t>Marca Dois</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 161.51 11.04 1.CapituloA b
+l 93.86 = 130.95 = textoHxg
+page 595.32 841.92
+l 81.12 = 483.98 = n1=CapituloAn2=ParagrafoMeun3=MarcaDoisn4=Erro!UseaguiaPágina 42,b
+l 93.86 = 475.76 = InicialparaaplicarInexistenteaotextoquedeveráapareceraqui.n5=Erro! 58b,3,b
+l 106.46 = 478.81 = Nenhumtextocomoestiloespecificadofoiencontradonodocumento.Hxg 58b
+l 119.18 = 157.23 = ParagrafoMeu
+l 131.78 = 149.03 = xMarcaDois 1,i
+
+=== sr-n
+--- word/headerdefault.xml < b21-upper
+@@ 5 1
+<w:t xml:space="preserve">n0= </w:t>
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;Título 2&quot; </w:instrText>
+@@ 17 1
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n1= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Título 3&quot; </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n2= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Inexistente&quot; </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n3= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;título 1&quot; </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n4= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Titulo 1&quot; </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n5= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Heading 1&quot; </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n6= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF Ttulo1 </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n7= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Meu Estilo&quot; </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n8= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Estilo Vazio&quot; </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n9= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;meu estilo&quot; </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n10= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF Cap </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n11= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF 2 </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+@+ 18 8
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n12= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> STYLEREF 3 </w:instrText>
+@+ 12 5
+<w:t>CX</w:t>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">rodape </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> STYLEREF &quot;Título 2&quot; </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>CX</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- word/numbering.xml = sr-body
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 12 0
+<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 7 0
+<Relationship Id="rIdNumbering" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+--- word/styles.xml = sr-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b21-char
+@@ 42 1
+<w:br w:type="page"/>
+@@ 47 1
+<w:t xml:space="preserve">texto p3 Hxg</w:t>
+@@ 51 0
+<w:pPr>
+<w:pStyle w:val="MeuEstilo"/>
+</w:pPr>
+@@ 52 1
+<w:t xml:space="preserve">Paragrafo Meu</w:t>
+@@ 88 3
+@@ 92 5
+@@ 102 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+<w:pgSz w:w="11906" w:h="31680"/>
+--- !office
+look
+page 595.32 1584
+l 45.72 85.1 507.09 11.04 n0=Erro!Nenhumtextocomoestiloespecificadofoiencontradonodocumento. 3,b
+l 58.32 = 103.97 = Hxg
+l 71.04 = 477.88 = n1=Erro!UseaguiaPáginaInicialparaaplicarTítulo3aotextoquedeverá 3,b
+l 83.64 = 181.73 = apareceraqui.Hxg 13b
+l 96.36 = 496.34 = n2=Erro!UseaguiaPáginaInicialparaaplicarInexistenteaotextoquedeverá 3,b
+l 108.96 = 181.73 = apareceraqui.Hxg 13b
+l 121.56 = 179.57 = n3=CapituloAHxg
+l 134.28 = 477.88 = n4=Erro!UseaguiaPáginaInicialparaaplicarTitulo1aotextoquedeverá 3,b
+l 146.88 = 181.73 = apareceraqui.Hxg 13b
+l 159.62 = 491.45 = n5=Erro!UseaguiaPáginaInicialparaaplicarHeading1aotextoquedeverá 3,b
+l 172.22 = 181.73 = apareceraqui.Hxg 13b
+l 184.82 = 471.76 = n6=Erro!UseaguiaPáginaInicialparaaplicarTtulo1aotextoquedeverá 3,b
+l 197.54 = 181.73 = apareceraqui.Hxg 13b
+l 210.14 = 201.68 = n7=ParagrafoMeuHxg
+l 222.86 = 507.07 = n8=Erro!Nenhumtextocomoestiloespecificadofoiencontradonodocumento. 3,b
+l 235.46 = 103.97 = Hxg
+l 248.18 = 201.68 = n9=ParagrafoMeuHxg
+l 260.78 = 207.68 = n10=ParagrafoMeuHxg
+l 273.38 = 448.19 = n11=Erro!Nenhumtextocomoestiloespecificadofoiencontradono 4,b
+l 286.1 = 169.49 = documento.Hxg 10b
+l 298.7 = 448.19 = n12=Erro!Nenhumtextocomoestiloespecificadofoiencontradono 4,b
+l 311.42 = 169.49 = documento.Hxg 10b
+l 1533.72 = 457.57 = rodapeErro!Nenhumtextocomoestiloespecificadofoiencontradono 6,b
+l 1546.44 = 169.49 = documento.Hxg 10b
+l 324.02 = 161.51 = 1.CapituloA b
+l 336.62 = 146.31 = textoa1Hxg
+l 349.34 = 161.3 = 2.CapituloB b
+l 361.94 = 146.31 = textob1Hxg
+page 595.32 1584
+l 45.72 = 507.07 = n0=Erro!Nenhumtextocomoestiloespecificadofoiencontradonodocumento. 3,b
+@+ 4 3
+l 96.36 = 496.36 = n2=Erro!UseaguiaPáginaInicialparaaplicarInexistenteaotextoquedeverá 3,b
+l 108.96 = 181.73 = apareceraqui.Hxg 13b
+l 121.56 = 179.57 = n3=CapituloBHxg
+@+ 10 4
+l 184.82 = 471.75 = n6=Erro!UseaguiaPáginaInicialparaaplicarTtulo1aotextoquedeverá 3,b
+@+ 15 6
+l 273.38 = 448.2 = n11=Erro!Nenhumtextocomoestiloespecificadofoiencontradono 4,b
+@+ 22 5
+l 324.02 = 146.31 = textop2Hxg
+@+ 31 5
+@+ 7 2
+l 121.56 = 180.17 = n3=CapituloCHxg
+@+ 39 2
+l 159.62 = 491.47 = n5=Erro!UseaguiaPáginaInicialparaaplicarHeading1aotextoquedeverá 3,b
+@+ 42 8
+@+ 21 6
+l 324.02 = 146.31 = textop3Hxg
+l 336.62 = 157.23 = ParagrafoMeu
+l 349.34 = 161.5 = 3.CapituloC b
+l 361.94 = 145.74 = textoc1Hxg
+@+ 57 3
+l 71.04 = 477.9 = n1=Erro!UseaguiaPáginaInicialparaaplicarTítulo3aotextoquedeverá 3,b
+@+ 61 6
+@+ 41 5
+l 222.86 = 507.09 = n8=Erro!Nenhumtextocomoestiloespecificadofoiencontradonodocumento. 3,b
+@+ 73 9
+l 324.02 = 223.25 = antesMarcaUmdepoisHxg 5,7i
+l 336.62 = 121.82 = fimHxg
+
+=== sr-s
+--- word/headerdefault.xml < sr-n
+@@ 5 47
+<w:t xml:space="preserve">s0= </w:t>
+@@ 57 1
+<w:instrText xml:space="preserve"> STYLEREF 1 </w:instrText>
+@@ 74 1
+<w:t xml:space="preserve">s1= </w:t>
+@@ 80 1
+<w:instrText xml:space="preserve"> STYLEREF 1 \\n </w:instrText>
+@@ 97 1
+<w:t xml:space="preserve">s2= </w:t>
+@@ 103 1
+<w:instrText xml:space="preserve"> STYLEREF 1 \\r </w:instrText>
+@@ 120 1
+<w:t xml:space="preserve">s3= </w:t>
+@@ 126 1
+<w:instrText xml:space="preserve"> STYLEREF 1 \\w </w:instrText>
+@@ 143 1
+<w:t xml:space="preserve">s4= </w:t>
+@@ 149 1
+<w:instrText xml:space="preserve"> STYLEREF 1 \\s </w:instrText>
+@@ 166 1
+<w:t xml:space="preserve">s5= </w:t>
+@@ 172 1
+<w:instrText xml:space="preserve"> STYLEREF 1 \\l \\n </w:instrText>
+@@ 189 1
+<w:t xml:space="preserve">s6= </w:t>
+@@ 195 1
+<w:instrText xml:space="preserve"> STYLEREF 1 \\t </w:instrText>
+@@ 212 1
+<w:t xml:space="preserve">s7= </w:t>
+@@ 218 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;Título 1&quot; \\n </w:instrText>
+@@ 235 1
+<w:t xml:space="preserve">s8= </w:t>
+@@ 241 1
+<w:instrText xml:space="preserve"> STYLEREF &quot;Meu Estilo&quot; \\l </w:instrText>
+@@ 258 1
+<w:t xml:space="preserve">s9= </w:t>
+@@ 264 1
+<w:instrText xml:space="preserve"> STYLEREF Destaque \\l </w:instrText>
+@@ 281 1
+<w:t xml:space="preserve">s10= </w:t>
+@@ 287 1
+<w:instrText xml:space="preserve"> STYLEREF 1 \\p </w:instrText>
+--- word/_rels/headerdefault.xml.rels = b21-char
+--- word/footerdefault.xml < sr-n
+@@ 11 1
+<w:instrText xml:space="preserve"> STYLEREF 1 </w:instrText>
+--- word/_rels/footerdefault.xml.rels = sr-n
+--- word/numbering.xml = sr-body
+--- [Content_Types].xml = sr-n
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = sr-n
+--- word/styles.xml = sr-body
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sr-n
+--- !office
+look
+page 595.32 1584
+l 45.72 85.1 178.97 11.04 s0=CapituloAHxg
+l 58.32 = 134.33 = s1=1Hxg
+l 71.04 = = = s2=1Hxg
+l 83.64 = = = s3=1Hxg
+l 96.36 = = = s4=1Hxg
+l 108.96 = = = s5=2Hxg
+l 121.56 = 178.97 = s6=CapituloAHxg
+l 134.28 = 134.33 = s7=1Hxg
+l 146.88 = 201.08 = s8=ParagrafoMeuHxg
+l 159.62 = 178.97 = s9=MarcaUmHxg
+l 172.22 = 185.09 = s10=CapituloAHxg
+l 1546.44 = 195.2 = rodapeCapituloAHxg
+l 184.82 = 161.51 = 1.CapituloA b
+l 197.54 = 146.31 = textoa1Hxg
+l 210.14 = 161.3 = 2.CapituloB b
+l 222.86 = 146.31 = textob1Hxg
+page 595.32 1584
+l 45.72 = 178.97 = s0=CapituloBHxg
+l 58.32 = 134.33 = s1=2Hxg
+l 71.04 = = = s2=2Hxg
+l 83.64 = = = s3=2Hxg
+l 96.36 = = = s4=2Hxg
+l 108.96 = = = s5=2Hxg
+l 121.56 = 178.97 = s6=CapituloBHxg
+l 134.28 = 134.33 = s7=2Hxg
+@+ 11 2
+l 172.22 = 185.09 = s10=CapituloBHxg
+l 1546.44 = 195.2 = rodapeCapituloBHxg
+l 184.82 = 146.31 = textop2Hxg
+page 595.32 1584
+l 45.72 = 179.57 = s0=CapituloCHxg
+l 58.32 = 134.33 = s1=3Hxg
+l 71.04 = = = s2=3Hxg
+l 83.64 = = = s3=3Hxg
+l 96.36 = = = s4=3Hxg
+l 108.96 = = = s5=3Hxg
+l 121.56 = 179.57 = s6=CapituloCHxg
+l 134.28 = 134.33 = s7=3Hxg
+@+ 28 2
+l 172.22 = 185.69 = s10=CapituloCHxg
+l 1546.44 = 195.8 = rodapeCapituloCHxg
+l 184.82 = 146.31 = textop3Hxg
+l 197.54 = 157.23 = ParagrafoMeu
+l 210.14 = 161.5 = 3.CapituloC b
+l 222.86 = 145.74 = textoc1Hxg
+@+ 33 13
+l 184.82 = 223.25 = antesMarcaUmdepoisHxg 5,7i
+l 197.54 = 121.82 = fimHxg

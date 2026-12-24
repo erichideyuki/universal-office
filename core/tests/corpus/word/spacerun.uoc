@@ -1,0 +1,118 @@
+uo-corpus 1
+
+=== spacerun-just
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica. x</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">                                                                                </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">, resto do texto Hxg</w:t>
+</w:r>
+</w:p>
+@+ 4 5
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica. x </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">    </w:t>
+@+ 10 5
+<w:t xml:space="preserve"> </w:t>
+@+ 13 13
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Texto1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+@+ 24 11
+<w:fldChar w:fldCharType="end"/>
+@+ 33 35
+@+ 71 30
+@+ 104 9
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 509.9 11.04 Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 94.7 = 172.49 = ,restodotextoHxg
+l 108.14 = 509.9 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 121.58 = 172.49 = ,restodotextoHxg
+l 135.02 = 481.25 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 148.46 90.62 177.91 = ,restodotextoHxg
+l 161.9 85.1 481.25 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 175.34 = 172.49 = ,restodotextoHxg
+l 188.66 = 509.9 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 202.1 = 172.49 = ,restodotextoHxg
+
+=== spacerun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < spacerun-just
+@@ 5 3
+@@ 19 3
+@@ 39 3
+@@ 78 3
+@@ 85 23
+<w:t xml:space="preserve">                              </w:t>
+@@ 114 3
+@@ 121 11
+<w:t xml:space="preserve">    </w:t>
+@@ 134 1
+<w:t xml:space="preserve">, resto do texto Hxg Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@@ 136 0
+</w:p>
+<w:p>
+@@ 137 1
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à. </w:t>
+@@ 140 1
+<w:t xml:space="preserve">      </w:t>
+@@ 143 1
+<w:t xml:space="preserve"> fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 441.81 11.04 Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 94.7 = 172.49 = ,restodotextoHxg
+l 108.14 = 441.81 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 121.58 = 172.49 = ,restodotextoHxg
+l 135.02 = 441.81 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 148.46 90.62 177.91 = ,restodotextoHxg
+l 161.9 85.1 441.81 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x
+l 175.34 = 172.49 = ,restodotextoHxg
+l 188.66 = 508.46 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.x,restodo
+l 202.1 = 495.81 = textoHxgAnáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 215.54 = 186.62 = responsávelconforme.
+l 228.98 = 505.26 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 242.42 = 118.88 = fimHxg

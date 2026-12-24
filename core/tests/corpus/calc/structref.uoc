@@ -1,0 +1,26 @@
+uo-corpus 1
+
+=== colon
+--- !cases
+:cells	A1:C4	"A",":","B";1,2,3;4,5,6;7,8,9
+:table	Tbl	A1:C4
+1	=SUM(Tbl[[:]])	15	=SUM(Tbl[:])	~=SOMA(Tbl[:])
+2	=COLUMNS(Tbl[[:]])	1	=COLUMNS(Tbl[:])	~=COLS(Tbl[:])
+3	=ROWS(Tbl[[:]])	3	=ROWS(Tbl[:])	~=LINS(Tbl[:])
+4	=SUM(Tbl[:])	15
+5	=COLUMNS(Tbl[:])	1
+6	=SUM(Tbl[[#Data],[:]])	15	~=SOMA(Tbl[[#Dados];[:]])
+7	=COLUMNS(Tbl[[#All],[:]])	1	~=COLS(Tbl[[#Tudo];[:]])
+8	=ROWS(Tbl[[#All],[:]])	4	~=LINS(Tbl[[#Tudo];[:]])
+9	=SUM(Tbl[[A]:[:]])	27
+10	=COLUMNS(Tbl[[A]:[:]])	2
+11	=SUM(Tbl[[:]:[B]])	33
+12	=COLUMNS(Tbl[[:]:[B]])	2
+13	=SUM(Tbl[[#Headers],[:]])	0	~=SOMA(Tbl[[#Cabeçalhos];[:]])
+14	=Tbl[[#Headers],[:]]	":"	~=Tbl[[#Cabeçalhos];[:]]
+15	=SUM(Tbl)	45
+16	=COLUMNS(Tbl[])	3	=COLUMNS(Tbl)	~=COLS(Tbl)
+17	=SUM(Tbl[B])	18
+18	=SUM(Tbl[[B]])	18	=SUM(Tbl[B])	~=SOMA(Tbl[B])
+19 E3	=Tbl[@[:]]	5
+20 E3	=Tbl[@:]	refused

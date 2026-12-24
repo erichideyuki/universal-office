@@ -1,0 +1,732 @@
+uo-corpus 1
+
+=== cp-body-1
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAACgAAAAMCAIAAACfoWgaAAAAG0lEQVR4nGM4ISc3IGjU4lGLRy0etXjUYqIRABqE55CdTIhvAAAAAElFTkSuQmCC
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Antes 0</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="4303" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+<w:tblCellMar>
+<w:top w:w="14" w:type="dxa"/>
+<w:left w:w="0" w:type="dxa"/>
+<w:bottom w:w="25" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2303"/>
+<w:gridCol w:w="2000"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="341"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2303" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:spacing w:after="100"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="1" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>179705</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>-385445</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1280160" cy="386715"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="1" name="Img 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="0" name="i"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1280160" cy="386715"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2000" w:type="dxa"/>
+</w:tcPr>
+@+ 4 5
+<w:t xml:space="preserve">K0</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+@+ 93 5
+<w:t xml:space="preserve">Depois 0</w:t>
+</w:r>
+</w:p>
+@+ 104 5
+<w:t xml:space="preserve">Antes 1</w:t>
+@+ 10 44
+<wp:extent cx="381000" cy="254000"/>
+@+ 55 20
+<a:ext cx="381000" cy="254000"/>
+@+ 76 22
+<w:t xml:space="preserve">K1</w:t>
+@+ 99 10
+<w:t xml:space="preserve">Depois 1</w:t>
+@+ 110 7
+<w:t xml:space="preserve">Antes 2</w:t>
+@+ 118 42
+<wp:posOffset>-190500</wp:posOffset>
+@+ 53 45
+<w:t xml:space="preserve">K2</w:t>
+@+ 207 10
+<w:t xml:space="preserve">Depois 2</w:t>
+@+ 218 7
+<w:t xml:space="preserve">Antes 3</w:t>
+@+ 226 44
+@+ 162 44
+<w:t xml:space="preserve">K3</w:t>
+@+ 315 10
+<w:t xml:space="preserve">Depois 3</w:t>
+@+ 326 7
+<w:t xml:space="preserve">Antes 4</w:t>
+@+ 334 42
+<wp:posOffset>0</wp:posOffset>
+@+ 269 45
+<w:t xml:space="preserve">K4</w:t>
+@+ 423 10
+<w:t xml:space="preserve">Depois 4</w:t>
+@+ 434 7
+<w:t xml:space="preserve">Antes 5</w:t>
+@+ 442 44
+@+ 378 44
+<w:t xml:space="preserve">K5</w:t>
+@+ 531 10
+<w:t xml:space="preserve">Depois 5</w:t>
+@+ 542 7
+<w:t xml:space="preserve">Antes 6</w:t>
+@+ 550 42
+<wp:posOffset>63500</wp:posOffset>
+@+ 485 45
+<w:t xml:space="preserve">K6</w:t>
+@+ 639 10
+<w:t xml:space="preserve">Depois 6</w:t>
+@+ 650 7
+<w:t xml:space="preserve">Antes 7</w:t>
+@+ 658 44
+@+ 594 44
+<w:t xml:space="preserve">K7</w:t>
+@+ 747 10
+<w:t xml:space="preserve">Depois 7</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 118.48 11.04 Antes0
+l 96.98 200.21 211.18 = K0
+l 148.7 85.1 123.5 = Depois0
+l 163.22 = 118.27 = Antes1
+l 178.82 200.21 210.97 = K1
+l 200.66 85.1 123.29 = Depois1
+l 215.06 = 118.25 = Antes2
+l 230.78 200.21 210.95 = K2
+l 282.53 85.1 123.27 = Depois2
+l 297.05 = 118.19 = Antes3
+l 312.65 200.21 210.89 = K3
+l 334.49 85.1 123.21 = Depois3
+l 348.89 = 118.54 = Antes4
+l 364.61 200.21 211.25 = K4
+l 416.33 85.1 123.57 = Depois4
+l 430.85 = 118.21 = Antes5
+l 446.47 200.21 210.92 = K5
+l 468.31 85.1 123.24 = Depois5
+l 482.83 = 118.42 = Antes6
+l 498.43 200.21 211.13 = K6
+l 555.19 85.1 123.45 = Depois6
+l 569.59 = 118.35 = Antes7
+l 585.31 200.21 211.05 = K7
+l 612.07 85.1 123.37 = Depois7
+o path 85.1 85.34 200.32 85.82
+o path 200.33 = 200.81 =
+o path 200.81 = 300.29 =
+o path 84.38 137.78 200.32 138.26
+o path 199.61 = 200.09 =
+o path 200.09 = 300.29 =
+o path 85.1 167.18 200.32 167.66
+@+ 28 2
+o path 84.38 189.74 200.32 190.22
+@+ 31 2
+o path 85.1 219.14 200.32 219.62
+@+ 34 2
+o path 84.38 271.61 200.32 272.09
+@+ 37 2
+o path 85.1 301.01 200.32 301.49
+@+ 40 2
+o path 84.38 323.57 200.32 324.05
+@+ 43 2
+o path 85.1 352.97 200.32 353.45
+@+ 46 2
+o path 84.38 405.41 200.32 405.89
+@+ 49 2
+o path 85.1 434.81 200.32 435.29
+@+ 52 2
+o path 84.38 457.39 200.32 457.87
+@+ 55 2
+o path 85.1 486.79 200.32 487.27
+@+ 58 2
+o path 84.38 544.27 200.32 544.75
+@+ 61 2
+o path 85.1 573.67 200.32 574.15
+@+ 64 2
+o path 84.38 601.15 200.32 601.63
+@+ 67 2
+o image 99.2 86.54 200 116.99
+o image = 168.41 129.2 188.41
+o image = 220.34 200 250.79
+o image = 302.22 129.2 322.22
+o image = 354.15 200 384.6
+o image = 436.02 129.2 456.02
+o image = 492.95 200 523.4
+o image = 579.82 129.2 599.82
+
+=== cp-body-2
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- word/media/image1.png = cp-body-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cp-body-1
+@@ 9 1
+<w:t xml:space="preserve">Antes 8</w:t>
+@@ 41 1
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+@@ 98 1
+<w:t xml:space="preserve">K8</w:t>
+@@ 109 1
+<w:t xml:space="preserve">Depois 8</w:t>
+@@ 117 1
+<w:t xml:space="preserve">Antes 9</w:t>
+@@ 149 1
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+@@ 206 1
+<w:t xml:space="preserve">K9</w:t>
+@@ 217 1
+<w:t xml:space="preserve">Depois 9</w:t>
+@@ 225 1
+<w:t xml:space="preserve">Antes 10</w:t>
+@@ 257 1
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+@@ 314 1
+<w:t xml:space="preserve">K10</w:t>
+@@ 325 1
+<w:t xml:space="preserve">Depois 10</w:t>
+@@ 333 1
+<w:t xml:space="preserve">Antes 11</w:t>
+@@ 365 1
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+@@ 422 1
+<w:t xml:space="preserve">K11</w:t>
+@@ 433 1
+<w:t xml:space="preserve">Depois 11</w:t>
+@@ 441 1
+<w:t xml:space="preserve">Antes 12</w:t>
+@@ 473 1
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+@@ 530 1
+<w:t xml:space="preserve">K12</w:t>
+@@ 541 1
+<w:t xml:space="preserve">Depois 12</w:t>
+@@ 549 1
+<w:t xml:space="preserve">Antes 13</w:t>
+@@ 581 1
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+@@ 638 1
+<w:t xml:space="preserve">K13</w:t>
+@@ 649 1
+<w:t xml:space="preserve">Depois 13</w:t>
+@@ 657 1
+<w:t xml:space="preserve">Antes 14</w:t>
+@@ 689 1
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+@@ 746 1
+<w:t xml:space="preserve">K14</w:t>
+@@ 757 1
+<w:t xml:space="preserve">Depois 14</w:t>
+@@ 765 1
+<w:t xml:space="preserve">Antes 15</w:t>
+@@ 797 1
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+@@ 854 1
+<w:t xml:space="preserve">K15</w:t>
+@@ 865 1
+<w:t xml:space="preserve">Depois 15</w:t>
+--- !office < cp-body-1
+@@ 3 24
+l 81.24 85.1 118.41 11.04 Antes8
+l 96.98 200.21 211.11 = K8
+l 143.66 85.1 123.43 = Depois8
+l 158.18 = 118.3 = Antes9
+l 173.9 200.21 211 = K9
+l 195.62 85.1 123.32 = Depois9
+l 210.14 = 124.03 = Antes10
+l 225.86 200.21 216.81 = K10
+l 272.57 85.1 129.05 = Depois10
+l 286.97 = 123.82 = Antes11
+l 302.69 200.21 216.6 = K11
+l 324.41 85.1 128.84 = Depois11
+l 338.93 = 123.8 = Antes12
+l 354.65 200.21 216.58 = K12
+l 401.33 85.1 128.82 = Depois12
+l 415.85 = 123.74 = Antes13
+l 431.45 200.21 216.53 = K13
+l 453.31 85.1 128.77 = Depois13
+l 467.83 = 124.1 = Antes14
+l 483.43 200.21 216.88 = K14
+l 535.15 85.1 129.12 = Depois14
+l 549.67 = 123.77 = Antes15
+l 565.39 200.21 216.55 = K15
+l 592.03 85.1 128.79 = Depois15
+@@ 30 1
+o path 84.38 132.74 200.32 133.22
+@@ 33 1
+o path 85.1 162.26 200.32 162.74
+@@ 36 1
+o path 84.38 184.7 200.32 185.18
+@@ 39 1
+o path 85.1 214.22 200.32 214.7
+@@ 42 1
+o path 84.38 261.65 200.32 262.13
+@@ 45 1
+o path 85.1 291.05 200.32 291.53
+@@ 48 1
+o path 84.38 313.49 200.32 313.97
+@@ 51 1
+o path 85.1 343.01 200.32 343.49
+@@ 54 1
+o path 84.38 390.41 200.32 390.89
+@@ 57 1
+o path 85.1 419.81 200.32 420.29
+@@ 60 1
+o path 84.38 442.39 200.32 442.87
+@@ 63 1
+o path 85.1 471.79 200.32 472.27
+@@ 66 1
+o path 84.38 524.23 200.32 524.71
+@@ 69 1
+o path 85.1 553.75 200.32 554.23
+@@ 72 1
+o path 84.38 581.11 200.32 581.59
+@@ 76 7
+o image = 163.41 129.2 183.41
+o image = 215.34 200 245.79
+o image = 292.22 129.2 312.22
+o image = 344.15 200 374.6
+o image = 421.02 129.2 441.02
+o image = 477.95 200 508.4
+o image = 559.82 129.2 579.82
+
+=== cp-hdr-cont0
+@ why engine: the columns of a table fitted to its pictures are 0.4 pt off
+--- word/headerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="10348" w:type="dxa"/>
+<w:tblInd w:w="137" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+<w:tblCellMar>
+<w:top w:w="14" w:type="dxa"/>
+<w:left w:w="0" w:type="dxa"/>
+<w:bottom w:w="25" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2303"/>
+<w:gridCol w:w="435"/>
+<w:gridCol w:w="3429"/>
+<w:gridCol w:w="21"/>
+<w:gridCol w:w="252"/>
+<w:gridCol w:w="1498"/>
+<w:gridCol w:w="2410"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="341"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2303" w:type="dxa"/>
+<w:vMerge w:val="restart"/>
+<w:vAlign w:val="center"/>
+<w:tcBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+</w:tcBorders>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:spacing w:after="100" w:afterAutospacing="1"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="1" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>179705</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>-385445</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1280160" cy="386715"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="1" name="Img 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="0" name="i"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1280160" cy="386715"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="435" w:type="dxa"/>
+<w:vMerge w:val="restart"/>
+@+ 33 9
+<w:spacing w:after="0"/>
+</w:pPr>
+@+ 88 4
+<w:tcW w:w="3429" w:type="dxa"/>
+@+ 31 11
+<w:spacing w:after="0"/>
+@+ 43 3
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Titulo Fixo</w:t>
+@+ 87 5
+<w:tcW w:w="21" w:type="dxa"/>
+@+ 93 16
+<w:tcW w:w="252" w:type="dxa"/>
+@+ 137 16
+<w:tcW w:w="3908" w:type="dxa"/>
+<w:gridSpan w:val="2"/>
+@+ 111 14
+<w:t xml:space="preserve">Campo Alfa</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="440"/>
+@+ 27 4
+<w:vMerge/>
+@+ 155 15
+<w:tcW w:w="435" w:type="dxa"/>
+@+ 198 16
+<w:tcW w:w="3429" w:type="dxa"/>
+@+ 215 16
+<w:tcW w:w="21" w:type="dxa"/>
+@+ 232 16
+<w:tcW w:w="252" w:type="dxa"/>
+@+ 249 16
+<w:tcW w:w="1498" w:type="dxa"/>
+@+ 172 10
+@+ 183 3
+<w:t xml:space="preserve">Rev 01</w:t>
+@+ 131 5
+<w:tcW w:w="2410" w:type="dxa"/>
+@+ 283 13
+<w:t xml:space="preserve">Data 31/07</w:t>
+@+ 187 4
+</w:tbl>
+<w:p/>
+</w:hdr>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = cp-body-1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-7
+@@ 6 40
+<w:t xml:space="preserve">Corpo primeira linha Hxg</w:t>
+@@ 49 4
+@@ 54 1
+<w:t xml:space="preserve">Corpo segunda linha Hxg</w:t>
+@@ 60 1
+<w:pgMar w:top="567" w:right="851" w:bottom="567" w:left="567" w:header="709" w:footer="709" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 63.48 225.53 289.65 14.04 TituloFixo
+l 48.36 429.55 480.35 11.04 CampoAlfa
+l 68.04 380.11 517.31 = Rev01Data31/07
+l 116.3 28.32 139.39 = CorpoprimeiralinhaHxg
+l 138.74 = 138.92 = CorposegundalinhaHxg
+o path 35.16 35.4 35.64 36.6
+o path = = = 35.88
+o path 35.64 = 150.26 =
+o path 150.26 35.88 150.74 36.6
+o path = 35.4 = 35.88
+o path 150.74 = 171.98 =
+o path 171.98 35.88 172.46 36.6
+o path = 35.4 = 35.88
+o path 172.46 = 343.27 =
+o path 343.27 35.88 343.75 36.6
+o path = 35.4 = 35.88
+o path 343.75 = 344.83 =
+o path 344.83 35.88 345.31 36.6
+o path = 35.4 = 35.88
+o path 345.31 = 357.43 =
+o path 357.43 35.88 357.91 36.6
+o path = 35.4 = 35.88
+o path 357.91 = 552.69 =
+o path 552.7 = 553.18 36.6
+o path = = = 35.88
+o path 35.16 36.6 35.64 54.96
+o path 150.26 = 150.74 =
+o path 171.98 = 172.46 =
+o path 343.27 = 343.75 =
+o path 344.83 = 345.31 =
+o path 357.43 = 357.91 =
+o path 552.7 = 553.18 =
+o path 35.16 54.96 35.64 56.16
+@+ 29 5
+o path 357.91 = 432.31 55.44
+o path 432.31 55.44 432.79 56.16
+o path = 54.96 = 55.44
+o path 432.79 = 552.69 =
+o path 552.7 = 553.18 56.16
+o path 35.16 56.16 35.64 82.92
+o path = 82.92 = 83.4
+o path = = = =
+o path 35.64 = 150.26 =
+o path 150.26 56.16 150.74 82.92
+o path = 82.92 = 83.4
+o path 150.74 = 171.98 =
+o path 171.98 56.16 172.46 82.92
+o path = 82.92 = 83.4
+o path 172.46 = 343.27 =
+o path 343.27 56.16 343.75 82.92
+o path = 82.92 = 83.4
+o path 343.75 = 344.83 =
+o path 344.83 56.16 345.31 82.92
+o path = 82.92 = 83.4
+o path 345.31 = 357.43 =
+o path 357.43 56.16 357.91 82.92
+o path = 82.92 = 83.4
+o path 357.91 = 432.31 =
+o path 432.31 56.16 432.79 82.92
+o path = 82.92 = 83.4
+o path 432.79 = 552.69 =
+o path 552.7 56.16 553.18 82.92
+@+ 47 2
+o image 49.4 36.65 150.2 67.1
+
+=== cp-hdr-full
+@ why engine: the columns of a table fitted to its pictures are 0.4 pt off
+--- word/headerdefault.xml < cp-hdr-cont0
+@@ 206 5
+<w:p/>
+@@ 223 5
+<w:p/>
+@@ 240 5
+<w:p/>
+@@ 257 5
+<w:p/>
+@@ 274 5
+<w:p/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = cp-body-1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cp-hdr-cont0
+--- !office = cp-hdr-cont0
+
+=== cp-hdr-noauto
+@ why engine: the columns of a table fitted to its pictures are 0.4 pt off
+--- word/headerdefault.xml < cp-hdr-full
+@@ 42 1
+<w:spacing w:after="100"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = cp-body-1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cp-hdr-cont0
+--- !office < cp-hdr-cont0
+@@ 3 1
+l 66 225.53 289.65 14.04 TituloFixo
+@@ 5 3
+l 70.56 380.11 517.31 = Rev01Data31/07
+l 121.34 28.32 139.39 = CorpoprimeiralinhaHxg
+l 143.78 = 138.92 = CorposegundalinhaHxg
+@@ 46 2
+o path 35.16 56.16 35.64 87.86
+o path = 87.86 = 88.34
+@@ 50 2
+o path 150.26 56.16 150.74 87.86
+o path = 87.86 = 88.34
+@@ 53 2
+o path 171.98 56.16 172.46 87.86
+o path = 87.86 = 88.34
+@@ 56 2
+o path 343.27 56.16 343.75 87.86
+o path = 87.86 = 88.34
+@@ 59 2
+o path 344.83 56.16 345.31 87.86
+o path = 87.86 = 88.34
+@@ 62 2
+o path 357.43 56.16 357.91 87.86
+o path = 87.86 = 88.34
+@@ 65 2
+o path 432.31 56.16 432.79 87.86
+o path = 87.86 = 88.34
+@@ 68 2
+o path 552.7 56.16 553.18 87.86
+o path = 87.86 = 88.34
+
+=== cp-hdr-noimg
+@ why engine: the columns of a table fitted to its pictures are 0.4 pt off
+--- word/headerdefault.xml < cp-hdr-full
+@@ 45 43
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = cp-body-1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cp-hdr-cont0
+--- !office < cp-hdr-noauto
+@@ 3 1
+l 62.04 225.53 289.65 14.04 TituloFixo
+@@ 5 3
+l 66.6 380.11 517.31 = Rev01Data31/07
+l 113.3 28.32 139.39 = CorpoprimeiralinhaHxg
+l 135.86 = 138.92 = CorposegundalinhaHxg
+@@ 46 2
+o path 35.16 56.16 35.64 79.92
+o path = 79.92 = 80.4
+@@ 50 2
+o path 150.26 56.16 150.74 79.92
+o path = 79.92 = 80.4
+@@ 53 2
+o path 171.98 56.16 172.46 79.92
+o path = 79.92 = 80.4
+@@ 56 2
+o path 343.27 56.16 343.75 79.92
+o path = 79.92 = 80.4
+@@ 59 2
+o path 344.83 56.16 345.31 79.92
+o path = 79.92 = 80.4
+@@ 62 2
+o path 357.43 56.16 357.91 79.92
+o path = 79.92 = 80.4
+@@ 65 2
+o path 432.31 56.16 432.79 79.92
+o path = 79.92 = 80.4
+@@ 68 2
+o path 552.7 56.16 553.18 79.92
+o path = 79.92 = 80.4
+@@ 71 1

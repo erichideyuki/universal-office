@@ -1,0 +1,877 @@
+uo-corpus 1
+
+=== fn-basic
+--- word/footnotes.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:footnote w:type="separator" w:id="-1">
+<w:p>
+<w:pPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:separator/>
+</w:r>
+</w:p>
+</w:footnote>
+<w:footnote w:type="continuationSeparator" w:id="0">
+@+ 4 5
+<w:continuationSeparator/>
+@+ 10 3
+<w:footnote w:id="1">
+<w:p>
+<w:pPr>
+<w:pStyle w:val="FootnoteText"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rStyle w:val="FootnoteReference"/>
+</w:rPr>
+<w:footnoteRef/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Nota um curta.</w:t>
+@+ 20 3
+<w:footnote w:id="2">
+@+ 24 11
+<w:t xml:space="preserve"> Nota dois com um texto mais longo que deve ocupar mais de uma linha no pe da pagina para medir a quebra e a entrelinha da nota de rodape.</w:t>
+@+ 36 3
+<w:footnote w:id="3">
+@+ 40 11
+<w:t xml:space="preserve"> Nota tres.</w:t>
+@+ 52 3
+</w:footnotes>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 299
+<w:t xml:space="preserve">Primeira referencia</w:t>
+@@ 311 7
+@@ 320 2
+<w:rStyle w:val="FootnoteReference"/>
+@@ 323 1
+<w:footnoteReference w:id="1"/>
+@@ 325 7
+@@ 333 5
+<w:t xml:space="preserve"> no texto Hxg</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Segunda</w:t>
+@@ 353 7
+@@ 362 2
+<w:rStyle w:val="FootnoteReference"/>
+@@ 365 1
+<w:footnoteReference w:id="2"/>
+@@ 367 7
+@@ 375 5
+<w:t xml:space="preserve"> e terceira</w:t>
+@@ 381 7
+@@ 390 2
+<w:rStyle w:val="FootnoteReference"/>
+@@ 393 1
+<w:footnoteReference w:id="3"/>
+@@ 395 7
+@@ 403 5
+<w:t xml:space="preserve"> referencias Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">corpo 1 Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">corpo 2 Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">corpo 3 Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">corpo 4 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">corpo 5 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 177.6 11.04 Primeirareferencia
+l 77.16 177.98 180.58 6.96 1
+l 81.12 184.94 246.13 11.04 notextoHxg
+l 93.86 85.1 128.72 = Segunda
+l 89.9 129.14 132.64 6.96 2
+l 93.86 136.1 181.6 11.04 eterceira
+l 89.9 181.94 185.5 6.96 3
+l 93.86 188.93 265.24 11.04 referenciasHxg
+l 106.46 85.1 143.76 = corpo1Hxg
+l 119.18 = = = corpo2Hxg
+l 131.78 = = = corpo3Hxg
+l 144.38 = = = corpo4Hxg
+l 157.1 = = = corpo5Hxg
+l 731.5 = 87.52 6.48 1
+l 734.5 91.46 156.11 9.96 Notaumcurta.
+l 743.02 85.1 88.36 6.48 2
+l 746.02 91.46 505.43 9.96 Notadoiscomumtextomaislongoquedeveocuparmaisdeumalinhanopedapaginapara
+l 757.54 85.1 301.4 = mediraquebraeaentrelinhadanotaderodape.
+l 765.94 = 88.42 6.48 3
+l 768.94 91.46 133.88 9.96 Notatres.
+o path 85.1 719.98 229.12 720.58
+
+=== fn-cell-late
+--- word/footnotes.xml < fn-basic
+@@ 35 33
+<w:t xml:space="preserve"> Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa Nota longa </w:t>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 1 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 121 6
+<w:t xml:space="preserve">Valor 1</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 120 7
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+@+ 128 9
+<w:t xml:space="preserve">Valor 2</w:t>
+@+ 138 11
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+@+ 150 9
+<w:t xml:space="preserve">Valor 3</w:t>
+@+ 160 11
+<w:t xml:space="preserve">Linha 4 Hxg</w:t>
+@+ 172 9
+<w:t xml:space="preserve">Valor 4</w:t>
+@+ 182 11
+<w:t xml:space="preserve">Linha 5 Hxg</w:t>
+@+ 194 9
+<w:t xml:space="preserve">Valor 5</w:t>
+@+ 204 11
+<w:t xml:space="preserve">Linha 6 Hxg</w:t>
+@+ 216 9
+<w:t xml:space="preserve">Valor 6</w:t>
+@+ 226 11
+<w:t xml:space="preserve">Linha 7 Hxg</w:t>
+@+ 238 9
+<w:t xml:space="preserve">Valor 7</w:t>
+@+ 248 11
+<w:t xml:space="preserve">Linha 8 Hxg</w:t>
+@+ 260 9
+<w:t xml:space="preserve">Valor 8</w:t>
+@+ 270 11
+<w:t xml:space="preserve">Linha 9 Hxg</w:t>
+@+ 282 9
+<w:t xml:space="preserve">Valor 9</w:t>
+@+ 292 11
+<w:t xml:space="preserve">Linha 10 Hxg</w:t>
+@+ 304 9
+<w:t xml:space="preserve">Valor 10</w:t>
+@+ 314 11
+<w:t xml:space="preserve">Linha 11 Hxg</w:t>
+@+ 326 9
+<w:t xml:space="preserve">Valor 11</w:t>
+@+ 336 11
+<w:t xml:space="preserve">Linha 12 Hxg</w:t>
+@+ 348 9
+<w:t xml:space="preserve">Valor 12</w:t>
+@+ 358 11
+<w:t xml:space="preserve">Linha 13 Hxg</w:t>
+@+ 370 9
+<w:t xml:space="preserve">Valor 13</w:t>
+@+ 380 11
+<w:t xml:space="preserve">Linha 14 Hxg</w:t>
+@+ 392 9
+<w:t xml:space="preserve">Valor 14</w:t>
+@+ 402 11
+<w:t xml:space="preserve">Linha 15 Hxg</w:t>
+@+ 414 9
+<w:t xml:space="preserve">Valor 15</w:t>
+@+ 424 11
+<w:t xml:space="preserve">Linha 16 Hxg</w:t>
+@+ 436 9
+<w:t xml:space="preserve">Valor 16</w:t>
+@+ 446 11
+<w:t xml:space="preserve">Linha 17 Hxg</w:t>
+@+ 458 9
+<w:t xml:space="preserve">Valor 17</w:t>
+@+ 468 11
+<w:t xml:space="preserve">Linha 18 Hxg</w:t>
+@+ 480 9
+<w:t xml:space="preserve">Valor 18</w:t>
+@+ 490 11
+<w:t xml:space="preserve">Linha 19 Hxg</w:t>
+@+ 502 9
+<w:t xml:space="preserve">Valor 19</w:t>
+@+ 512 11
+<w:t xml:space="preserve">Linha 20 Hxg</w:t>
+@+ 524 9
+<w:t xml:space="preserve">Valor 20</w:t>
+@+ 534 11
+<w:t xml:space="preserve">Linha 21 Hxg</w:t>
+@+ 546 9
+<w:t xml:space="preserve">Valor 21</w:t>
+@+ 556 11
+<w:t xml:space="preserve">Linha 22 Hxg</w:t>
+@+ 568 9
+<w:t xml:space="preserve">Valor 22</w:t>
+@+ 578 11
+<w:t xml:space="preserve">Linha 23 Hxg</w:t>
+@+ 590 9
+<w:t xml:space="preserve">Valor 23</w:t>
+@+ 600 11
+<w:t xml:space="preserve">Linha 24 Hxg</w:t>
+@+ 612 9
+<w:t xml:space="preserve">Valor 24</w:t>
+@+ 622 11
+<w:t xml:space="preserve">Linha 25 Hxg</w:t>
+@+ 634 9
+<w:t xml:space="preserve">Valor 25</w:t>
+@+ 644 11
+<w:t xml:space="preserve">Linha 26 Hxg</w:t>
+@+ 656 9
+<w:t xml:space="preserve">Valor 26</w:t>
+@+ 666 11
+<w:t xml:space="preserve">Linha 27 Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rStyle w:val="FootnoteReference"/>
+</w:rPr>
+<w:footnoteReference w:id="1"/>
+@+ 678 9
+<w:t xml:space="preserve">Valor 27</w:t>
+@+ 688 11
+<w:t xml:space="preserve">Linha 28 Hxg</w:t>
+@+ 706 9
+<w:t xml:space="preserve">Valor 28</w:t>
+@+ 716 11
+<w:t xml:space="preserve">Linha 29 Hxg</w:t>
+@+ 728 9
+<w:t xml:space="preserve">Valor 29</w:t>
+@+ 738 11
+<w:t xml:space="preserve">Linha 30 Hxg</w:t>
+@+ 750 9
+<w:t xml:space="preserve">Valor 30</w:t>
+@+ 760 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.73 90.74 323.6 = Linha1HxgValor1
+l 347.81 = 325.04 = Linha2HxgValor2
+l 361.01 = 325.12 = Linha3HxgValor3
+l 374.09 = 325.09 = Linha4HxgValor4
+l 387.29 = 325.18 = Linha5HxgValor5
+l 400.49 = 325.11 = Linha6HxgValor6
+l 413.57 = 325.12 = Linha7HxgValor7
+l 426.77 = 325.13 = Linha8HxgValor8
+l 439.87 = = = Linha9HxgValor9
+l 453.07 = 331.23 = Linha10HxgValor10
+l 466.15 = 329.74 = Linha11HxgValor11
+l 479.35 = 331.17 = Linha12HxgValor12
+l 492.55 = 331.26 = Linha13HxgValor13
+l 505.63 = 331.23 = Linha14HxgValor14
+l 518.83 = 331.32 = Linha15HxgValor15
+l 531.91 = 331.25 = Linha16HxgValor16
+l 545.11 = 331.26 = Linha17HxgValor17
+l 558.31 = 331.27 = Linha18HxgValor18
+l 571.39 = = = Linha19HxgValor19
+l 584.59 = 331.23 = Linha20HxgValor20
+l 597.67 = 329.74 = Linha21HxgValor21
+l 610.87 = 331.17 = Linha22HxgValor22
+l 623.98 = 331.26 = Linha23HxgValor23
+l 637.18 = 331.23 = Linha24HxgValor24
+l 650.38 = 331.32 = Linha25HxgValor25
+l 663.46 = 331.25 = Linha26HxgValor26
+l 676.66 = 154.93 = Linha27Hxg
+l 672.7 155.54 158.14 6.96 1
+l 676.66 290.69 331.26 11.04 Valor27
+l 689.74 90.74 331.27 = Linha28HxgValor28
+l 702.94 = = = Linha29HxgValor29
+l 731.5 85.1 87.52 6.48 1
+l 734.5 91.46 497.05 9.96 NotalongaNotalongaNotalongaNotalongaNotalongaNotalongaNotalongaNotalonga
+l 746.02 85.1 490.7 = NotalongaNotalongaNotalongaNotalongaNotalongaNotalongaNotalongaNotalonga
+l 757.54 = 491.09 = NotalongaNotalongaNotalongaNotalongaNotalongaNotalongaNotalongaNotalonga
+l 768.94 = 388.42 = NotalongaNotalongaNotalongaNotalongaNotalongaNotalonga
+o path 85.1 323.93 85.58 324.41
+o path = = = =
+o path 85.58 = 285.16 =
+o path 285.17 = 285.65 =
+o path 285.65 = 485.14 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 324.41 85.58 337.01
+o path 285.17 = 285.65 =
+o path 485.14 = 485.62 =
+o path 85.1 337.01 85.58 337.49
+@+ 61 4
+o path 85.1 337.49 85.58 350.21
+@+ 67 2
+o path 85.1 350.21 85.58 350.69
+@+ 70 4
+o path 85.1 350.69 85.58 363.29
+@+ 75 2
+o path 85.1 363.29 85.58 363.77
+@+ 78 4
+o path 85.1 363.77 85.58 376.49
+@+ 83 2
+o path 85.1 376.49 85.58 376.97
+@+ 86 4
+o path 85.1 376.97 85.58 389.57
+@+ 91 2
+o path 85.1 389.57 85.58 390.05
+@+ 94 4
+o path 85.1 390.05 85.58 402.77
+@+ 99 2
+o path 85.1 402.77 85.58 403.25
+@+ 102 4
+o path 85.1 403.25 85.58 415.97
+@+ 107 2
+o path 85.1 415.97 85.58 416.45
+@+ 110 4
+o path 85.1 416.45 85.58 429.05
+@+ 115 2
+o path 85.1 429.05 85.58 429.53
+@+ 118 4
+o path 85.1 429.53 85.58 442.27
+@+ 123 2
+o path 85.1 442.27 85.58 442.75
+@+ 126 4
+o path 85.1 442.75 85.58 455.35
+@+ 131 2
+o path 85.1 455.35 85.58 455.83
+@+ 134 4
+o path 85.1 455.83 85.58 468.55
+@+ 139 2
+o path 85.1 468.55 85.58 469.03
+@+ 142 4
+o path 85.1 469.03 85.58 481.63
+@+ 147 2
+o path 85.1 481.63 85.58 482.11
+@+ 150 4
+o path 85.1 482.11 85.58 494.83
+@+ 155 2
+o path 85.1 494.83 85.58 495.31
+@+ 158 4
+o path 85.1 495.31 85.58 508.03
+@+ 163 2
+o path 85.1 508.03 85.58 508.51
+@+ 166 4
+o path 85.1 508.51 85.58 521.11
+@+ 171 2
+o path 85.1 521.11 85.58 521.59
+@+ 174 4
+o path 85.1 521.59 85.58 534.31
+@+ 179 2
+o path 85.1 534.31 85.58 534.79
+@+ 182 4
+o path 85.1 534.79 85.58 547.39
+@+ 187 2
+o path 85.1 547.39 85.58 547.87
+@+ 190 4
+o path 85.1 547.87 85.58 560.59
+@+ 195 2
+o path 85.1 560.59 85.58 561.07
+@+ 198 4
+o path 85.1 561.07 85.58 573.67
+@+ 203 2
+o path 85.1 573.67 85.58 574.15
+@+ 206 4
+o path 85.1 574.15 85.58 586.87
+@+ 211 2
+o path 85.1 586.87 85.58 587.35
+@+ 214 4
+o path 85.1 587.35 85.58 600.07
+@+ 219 2
+o path 85.1 600.07 85.58 600.55
+@+ 222 4
+o path 85.1 600.55 85.58 613.15
+@+ 227 2
+o path 85.1 613.15 85.58 613.63
+@+ 230 4
+o path 85.1 613.64 85.58 626.38
+@+ 235 2
+o path 85.1 626.38 85.58 626.86
+@+ 238 4
+o path 85.1 626.86 85.58 639.46
+@+ 243 2
+o path 85.1 639.46 85.58 639.94
+@+ 246 4
+o path 85.1 639.94 85.58 652.66
+@+ 251 2
+o path 85.1 652.66 85.58 653.14
+@+ 254 4
+o path 85.1 653.14 85.58 665.86
+@+ 259 2
+o path 85.1 665.86 85.58 666.34
+@+ 262 4
+o path 85.1 666.34 85.58 678.94
+@+ 267 2
+o path 85.1 678.94 85.58 679.42
+@+ 270 4
+o path 85.1 679.42 85.58 692.14
+@+ 275 2
+o path 85.1 692.14 85.58 692.62
+@+ 278 4
+o path 85.1 692.62 85.58 705.22
+o path = 705.22 = 705.7
+@+ 60 2
+o path 285.17 692.62 285.65 705.22
+o path = 705.22 = 705.7
+o path 285.65 = 485.14 =
+o path 485.14 692.62 485.62 705.22
+@+ 291 2
+o path 85.1 719.98 229.12 720.58
+page 595.32 841.92
+l 81.72 90.74 331.23 11.04 Linha30HxgValor30
+l 94.82 85.1 125.4 = FimHxg
+o path = 70.8 85.58 71.28
+@+ 60 6
+o path 85.1 71.28 85.58 84.02
+o path = 84.02 = 84.5
+@+ 305 2
+o path 285.17 71.28 285.65 84.02
+o path = 84.02 = 84.5
+o path 285.65 = 485.14 =
+o path 485.14 71.28 485.62 84.02
+@+ 312 2
+
+=== fn-cell
+--- word/footnotes.xml < fn-basic
+@@ 35 1
+<w:t xml:space="preserve"> Nota da celula tres.</w:t>
+@@ 51 17
+<w:t xml:space="preserve"> Nota da celula cinco, um pouco mais longa para ocupar duas linhas no pe da pagina quando a largura acabar.</w:t>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fn-cell-late
+@@ 6 96
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 127 353
+<w:t xml:space="preserve">Celula 1 A</w:t>
+@@ 481 7
+@@ 489 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 493 2
+@@ 501 1
+<w:t xml:space="preserve">Celula 1 B</w:t>
+@@ 503 7
+@@ 511 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 523 1
+<w:t xml:space="preserve">Celula 2 A</w:t>
+@@ 525 7
+@@ 533 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 537 2
+@@ 545 1
+<w:t xml:space="preserve">Celula 2 B</w:t>
+@@ 547 7
+@@ 555 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 567 11
+<w:t xml:space="preserve">Celula 3 A</w:t>
+@@ 579 9
+@@ 589 1
+@+ 702 4
+@@ 591 7
+@@ 599 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 603 2
+@@ 611 1
+<w:t xml:space="preserve">Celula 3 B</w:t>
+@@ 613 7
+@@ 621 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 633 1
+<w:t xml:space="preserve">Celula 4 A</w:t>
+@@ 635 7
+@@ 643 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 647 2
+@@ 655 1
+<w:t xml:space="preserve">Celula 4 B</w:t>
+@@ 657 7
+@@ 665 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 677 1
+<w:t xml:space="preserve">Celula 5 A</w:t>
+@@ 679 7
+@@ 687 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 691 2
+@@ 699 1
+<w:t xml:space="preserve">Celula 5 B</w:t>
+@@ 705 1
+<w:footnoteReference w:id="2"/>
+@@ 707 7
+@@ 715 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 727 1
+<w:t xml:space="preserve">Celula 6 A</w:t>
+@@ 729 7
+@@ 737 1
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 741 2
+@@ 749 1
+<w:t xml:space="preserve">Celula 6 B</w:t>
+@@ 751 0
+<w:r>
+<w:t xml:space="preserve"> Hxg</w:t>
+</w:r>
+@@ 753 4
+</w:tr>
+</w:tbl>
+@@ 759 1
+<w:t xml:space="preserve">depois 1 Hxg</w:t>
+@@ 762 7
+@@ 771 1
+<w:t xml:space="preserve">depois 2 Hxg</w:t>
+@@ 774 5
+@@ 781 1
+<w:t xml:space="preserve">depois 3 Hxg</w:t>
+@@ 784 3
+@@ 789 1
+<w:t xml:space="preserve">depois 4 Hxg</w:t>
+--- !office < fn-cell-late
+@@ 3 57
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 90.74 363.39 = Celula1AHxgCelula1BHxg
+l 107.54 = = = Celula2AHxgCelula2BHxg
+l 120.62 = 141.55 = Celula3A
+l 116.66 141.5 144.1 6.96 1
+l 120.62 148.46 363.39 11.04 HxgCelula3BHxg
+l 133.82 90.74 = = Celula4AHxgCelula4BHxg
+l 146.9 = 340.9 = Celula5AHxgCelula5B
+l 142.94 341.47 344.97 6.96 2
+l 146.9 348.43 367.26 11.04 Hxg
+l 160.1 90.74 363.39 = Celula6AHxgCelula6BHxg
+l 173.18 85.1 148.72 = depois1Hxg
+l 185.9 = = = depois2Hxg
+l 198.5 = = = depois3Hxg
+l 211.22 = = = depois4Hxg
+l 743.02 = 87.52 6.48 1
+l 746.02 91.46 176.56 9.96 Notadacelulatres.
+l 754.54 85.1 88.36 6.48 2
+l 757.54 91.46 501.53 9.96 Notadacelulacinco,umpoucomaislongaparaocuparduaslinhasnopedapaginaquando
+l 768.94 85.1 159.67 = alarguraacabar.
+o path 85.1 83.54 85.58 84.02
+@@ 66 185
+o path 85.1 84.02 85.58 96.62
+@@ 253 1
+o path 85.1 96.62 85.58 97.1
+@@ 258 1
+o path 85.1 97.1 85.58 109.82
+@@ 261 1
+o path 85.1 109.82 85.58 110.3
+@@ 266 1
+o path 85.1 110.3 85.58 123.02
+@@ 269 1
+o path 85.1 123.02 85.58 123.5
+@@ 274 1
+o path 85.1 123.5 85.58 136.1
+@@ 277 1
+o path 85.1 136.1 85.58 136.58
+@@ 282 5
+o path 85.1 136.58 85.58 149.3
+@@ 288 1
+@@ 290 16
+o path 85.1 149.3 85.58 149.78
+@@ 310 3
+o path 85.1 149.78 85.58 162.38
+o path = 162.38 = 162.86
+@@ 315 2
+o path 285.17 149.78 285.65 162.38
+o path = 162.38 = 162.86
+@@ 318 2
+o path 485.14 149.78 485.62 162.38
+o path = 162.38 = 162.86
+@@ 321 0
+o path 85.1 731.5 229.12 732.1
+
+=== fn-late
+--- word/footnotes.xml = fn-cell-late
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fn-cell-late
+@@ 104 21
+@@ 127 209
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@@ 338 7
+@@ 347 1
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@@ 350 5
+@@ 357 1
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@@ 360 7
+@@ 369 1
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@@ 372 5
+@@ 379 1
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@@ 382 7
+@@ 391 1
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@@ 394 5
+@@ 401 1
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@@ 404 7
+@@ 413 1
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@@ 416 5
+@@ 423 1
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@@ 426 7
+@@ 435 1
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@@ 438 5
+@@ 445 1
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@@ 448 7
+@@ 457 1
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@@ 460 5
+@@ 467 1
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@@ 470 7
+@@ 479 1
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@@ 482 5
+@@ 489 1
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@@ 492 7
+@@ 501 1
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@@ 504 5
+@@ 511 1
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@@ 514 7
+@@ 523 1
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@@ 526 5
+@@ 533 1
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@@ 536 7
+@@ 545 1
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@@ 548 5
+@@ 555 1
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@@ 558 7
+@@ 567 1
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@@ 570 5
+@@ 577 1
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@@ 580 7
+@@ 589 1
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@@ 592 5
+@@ 599 1
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@@ 602 7
+@@ 611 1
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@@ 614 5
+@@ 621 1
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@@ 624 7
+@@ 633 1
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@@ 636 5
+@@ 643 1
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@@ 646 7
+@@ 655 1
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@@ 658 5
+@@ 665 1
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@@ 668 7
+@@ 677 1
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+@@ 680 5
+@@ 687 1
+<w:t xml:space="preserve">enchimento 53 Hxg</w:t>
+@@ 690 7
+@@ 699 1
+<w:t xml:space="preserve">Referencia tardia</w:t>
+@@ 707 7
+@@ 715 35
+<w:t xml:space="preserve"> Hxg</w:t>
+@@ 752 5
+@@ 759 1
+<w:t xml:space="preserve">depois 1 Hxg</w:t>
+@@ 762 7
+@@ 771 1
+<w:t xml:space="preserve">depois 2 Hxg</w:t>
+@@ 774 5
+@@ 781 1
+<w:t xml:space="preserve">depois 3 Hxg</w:t>
+@@ 784 3
+@@ 789 1
+<w:t xml:space="preserve">depois 4 Hxg</w:t>
+--- !office < fn-cell-late
+@@ 23 32
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 739.06 = = = enchimento53Hxg
+page 595.32 841.92
+l 81.12 = 168.51 = Referenciatardia
+l 77.16 168.86 171.46 6.96 1
+l 81.12 175.82 194.65 11.04 Hxg
+l 93.86 85.1 148.72 = depois1Hxg
+l 106.46 = = = depois2Hxg
+l 119.18 = = = depois3Hxg
+l 131.78 = = = depois4Hxg
+l 731.5 = 87.52 6.48 1
+@@ 59 241
+@@ 301 20

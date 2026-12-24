@@ -1,0 +1,37 @@
+[package]
+name = "uo-conformance"
+description = "The conformance suite of the UniversalOffice Rust core: the documents of core/tests/corpus (kept as text) run through the engines and compared with what Word, Excel and PowerPoint made of them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "conformance"
+path = "src/main.rs"
+test = false
+
+[lib]
+doctest = false
+
+[dependencies]
+uo-testkit = { path = "../uo-testkit" }
+uo-opc = { path = "../uo-opc" }
+uo-jsnum = { path = "../uo-jsnum" }
+uo-render = { path = "../uo-render" }
+uo-fonts = { path = "../uo-fonts", features = ["hyphen-data", "system"] }
+uo-docx = { path = "../uo-docx", features = ["doc", "odf", "export", "session"] }
+uo-pdf = { path = "../uo-pdf" }
+uo-calc = { path = "../uo-calc" }
+uo-numfmt = { path = "../uo-numfmt" }
+uo-dml-render = { path = "../uo-dml-render" }
+uo-image = { path = "../uo-image" }
+uo-pptx = { path = "../uo-pptx", features = ["edit", "export", "pdf", "ppt", "shape"] }
+uo-xlsx = { path = "../uo-xlsx", features = ["calc", "edit", "export", "save", "shape", "xls"] }
+uo-docx-layout = { path = "../uo-docx-layout" }
+uo-text = { path = "../uo-text" }
+
+[lints]
+workspace = true

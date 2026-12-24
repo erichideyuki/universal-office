@@ -1,0 +1,1321 @@
+uo-corpus 1
+
+=== kl-all
+@ needs-font Open Sans, Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+<w:ind w:right="1904"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:kern w:val="2"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+<w14:ligatures w14:val="all"/>
+</w:rPr>
+<w:t xml:space="preserve">AVAVA Wave Yoyo Tatoo Value Ray Trave Yawn Travy LTA PAVA Wary ToYo AVAVA Wave Yoyo Tatoo Value FIM linha seguinte</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:right="1844"/>
+@+ 8 15
+<w:ind w:right="1784"/>
+@+ 24 15
+<w:ind w:right="1724"/>
+@+ 40 15
+<w:ind w:right="1664"/>
+@+ 56 15
+<w:ind w:right="1604"/>
+@+ 72 15
+<w:ind w:right="1544"/>
+@+ 88 15
+<w:ind w:right="1484"/>
+@+ 104 15
+<w:ind w:right="1424"/>
+@+ 120 15
+<w:ind w:right="1364"/>
+@+ 136 15
+<w:ind w:right="1304"/>
+@+ 152 15
+<w:ind w:right="1244"/>
+@+ 168 15
+<w:ind w:right="1184"/>
+@+ 184 15
+<w:ind w:right="1124"/>
+@+ 200 15
+<w:ind w:right="1064"/>
+@+ 216 15
+<w:ind w:right="1004"/>
+@+ 232 15
+<w:ind w:right="944"/>
+@+ 248 15
+<w:ind w:right="884"/>
+@+ 264 15
+<w:ind w:right="824"/>
+@+ 280 15
+<w:ind w:right="764"/>
+@+ 296 15
+<w:ind w:right="704"/>
+@+ 312 15
+<w:ind w:right="644"/>
+@+ 328 15
+<w:ind w:right="584"/>
+@+ 344 15
+<w:ind w:right="524"/>
+@+ 360 15
+<w:ind w:right="464"/>
+@+ 376 15
+<w:ind w:right="404"/>
+@+ 392 15
+<w:ind w:right="344"/>
+@+ 408 15
+<w:ind w:right="284"/>
+@+ 424 15
+<w:ind w:right="224"/>
+@+ 440 15
+<w:ind w:right="164"/>
+@+ 456 15
+<w:ind w:right="104"/>
+@+ 472 15
+@+ 7 4
+<w:rFonts w:ascii="Open Sans" w:hAnsi="Open Sans" w:cs="Open Sans"/>
+<w:kern w:val="2"/>
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@+ 15 12
+@+ 507 12
+@+ 39 4
+@+ 523 12
+@+ 55 4
+@+ 539 12
+@+ 71 4
+@+ 555 12
+@+ 87 4
+@+ 571 12
+@+ 103 4
+@+ 587 12
+@+ 119 4
+@+ 603 12
+@+ 135 4
+@+ 619 12
+@+ 151 4
+@+ 635 12
+@+ 167 4
+@+ 651 12
+@+ 183 4
+@+ 667 12
+@+ 199 4
+@+ 683 12
+@+ 215 4
+@+ 699 12
+@+ 231 4
+@+ 715 12
+@+ 247 4
+@+ 731 12
+@+ 263 4
+@+ 747 12
+@+ 279 4
+@+ 763 12
+@+ 295 4
+@+ 779 12
+@+ 311 4
+@+ 795 12
+@+ 327 4
+@+ 811 12
+@+ 343 4
+@+ 827 12
+@+ 359 4
+@+ 843 12
+@+ 375 4
+@+ 859 12
+@+ 391 4
+@+ 875 12
+@+ 407 4
+@+ 891 12
+@+ 423 4
+@+ 907 12
+@+ 439 4
+@+ 923 12
+@+ 455 4
+@+ 939 12
+@+ 471 4
+@+ 955 12
+@+ 487 4
+@+ 971 12
+@+ 503 4
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 12 15
+@+ 1003 12
+@+ 535 4
+@+ 1019 12
+@+ 551 4
+@+ 1035 12
+@+ 567 4
+@+ 1051 12
+@+ 583 4
+@+ 1067 12
+@+ 599 4
+@+ 1083 12
+@+ 615 4
+@+ 1099 12
+@+ 631 4
+@+ 1115 12
+@+ 647 4
+@+ 1131 12
+@+ 663 4
+@+ 1147 12
+@+ 679 4
+@+ 1163 12
+@+ 695 4
+@+ 1179 12
+@+ 711 4
+@+ 1195 12
+@+ 727 4
+@+ 1211 12
+@+ 743 4
+@+ 1227 12
+@+ 759 4
+@+ 1243 12
+@+ 775 4
+@+ 1259 12
+@+ 791 4
+@+ 1275 12
+@+ 807 4
+@+ 1291 12
+@+ 823 4
+@+ 1307 12
+@+ 839 4
+@+ 1323 12
+@+ 855 4
+@+ 1339 12
+@+ 871 4
+@+ 1355 12
+@+ 887 4
+@+ 1371 12
+@+ 903 4
+@+ 1387 12
+@+ 919 4
+@+ 1403 12
+@+ 935 4
+@+ 1419 12
+@+ 951 4
+@+ 1435 12
+@+ 967 4
+@+ 1451 12
+@+ 983 4
+@+ 1467 12
+@+ 999 4
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:kern w:val="2"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@+ 1007 12
+@+ 1499 12
+@+ 1031 4
+@+ 1515 12
+@+ 1047 4
+@+ 1531 12
+@+ 1063 4
+@+ 1547 12
+@+ 1079 4
+@+ 1563 12
+@+ 1095 4
+@+ 1579 12
+@+ 1111 4
+@+ 1595 12
+@+ 1127 4
+@+ 1611 12
+@+ 1143 4
+@+ 1627 12
+@+ 1159 4
+@+ 1643 12
+@+ 1175 4
+@+ 1659 12
+@+ 1191 4
+@+ 1675 12
+@+ 1207 4
+@+ 1691 12
+@+ 1223 4
+@+ 1707 12
+@+ 1239 4
+@+ 1723 12
+@+ 1255 4
+@+ 1739 12
+@+ 1271 4
+@+ 1755 12
+@+ 1287 4
+@+ 1771 12
+@+ 1303 4
+@+ 1787 12
+@+ 1319 4
+@+ 1803 12
+@+ 1335 4
+@+ 1819 12
+@+ 1351 4
+@+ 1835 12
+@+ 1367 4
+@+ 1851 12
+@+ 1383 4
+@+ 1867 12
+@+ 1399 4
+@+ 1883 12
+@+ 1415 4
+@+ 1899 12
+@+ 1431 4
+@+ 1915 12
+@+ 1447 4
+@+ 1931 12
+@+ 1463 4
+@+ 1947 12
+@+ 1479 4
+@+ 1963 9
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.88 85.1 397.93 9.96 AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWary
+l 93.02 = 332.62 = ToYoAVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 105.02 = 397.93 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWary
+l 117.14 = 332.62 = ToYoAVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 129.14 = 397.93 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWary
+l 141.26 = 332.62 = ToYoAVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 153.38 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 165.38 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 177.5 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 189.5 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 201.62 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 213.62 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 225.74 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 237.86 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 249.86 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 262.01 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 274.01 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 286.13 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 298.25 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 310.25 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 322.37 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 334.37 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 346.49 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 358.49 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 370.61 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 382.73 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 394.73 = 423.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 406.85 = 306.98 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 418.85 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 430.97 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 443.11 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 455.11 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 467.23 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 479.23 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 491.35 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 503.47 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 515.47 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 527.59 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 539.59 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 551.71 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 563.71 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 575.83 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 587.95 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 599.95 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 612.07 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 624.1 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 636.22 = 456.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 648.34 = 274 = WaveYoyoTatooValueFIMlinhaseguinte
+l 660.34 = 483.97 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 672.46 = 246.32 = YoyoTatooValueFIMlinhaseguinte
+l 684.46 = 483.97 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 696.58 = 246.32 = YoyoTatooValueFIMlinhaseguinte
+l 708.58 = 483.97 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 720.7 = 246.32 = YoyoTatooValueFIMlinhaseguinte
+l 732.82 = 483.97 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 744.82 = 246.32 = YoyoTatooValueFIMlinhaseguinte
+l 756.94 = 483.97 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 768.94 = 246.32 = YoyoTatooValueFIMlinhaseguinte
+page 595.32 841.92
+l 80.88 = 483.97 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 93.02 = 246.32 = YoyoTatooValueFIMlinhaseguinte
+l 105.02 = 483.97 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 117.14 = 246.32 = YoyoTatooValueFIMlinhaseguinte
+l 128.78 = 394.38 9 AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 141.02 = 290.92 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 153.26 = 394.38 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 165.5 = 290.92 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 177.74 = 394.38 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 189.98 = 290.92 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 202.34 = 394.38 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 214.58 = 290.92 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 226.82 = 425.12 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 239.06 = 260.83 = WaveYoyoTatooValueFIMlinhaseguinte
+l 251.3 = 425.12 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 263.57 = 260.83 = WaveYoyoTatooValueFIMlinhaseguinte
+l 275.81 = 425.12 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 288.17 = 260.83 = WaveYoyoTatooValueFIMlinhaseguinte
+l 300.41 = 425.12 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 312.65 = 260.83 = WaveYoyoTatooValueFIMlinhaseguinte
+l 324.89 = 425.12 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 337.13 = 260.83 = WaveYoyoTatooValueFIMlinhaseguinte
+l 349.37 = 425.12 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 361.61 = 260.83 = WaveYoyoTatooValueFIMlinhaseguinte
+l 373.85 = 425.12 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 386.21 = 260.83 = WaveYoyoTatooValueFIMlinhaseguinte
+l 398.45 = 425.12 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 410.69 = 260.83 = WaveYoyoTatooValueFIMlinhaseguinte
+l 422.93 = 449.9 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 435.17 = 235.53 = YoyoTatooValueFIMlinhaseguinte
+l 447.43 = 449.9 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 459.67 = 235.53 = YoyoTatooValueFIMlinhaseguinte
+l 472.03 = 449.9 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 484.27 = 235.53 = YoyoTatooValueFIMlinhaseguinte
+l 496.51 = 449.9 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 508.75 = 235.53 = YoyoTatooValueFIMlinhaseguinte
+l 520.99 = 449.9 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 533.23 = 235.53 = YoyoTatooValueFIMlinhaseguinte
+l 545.47 = 449.9 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 557.83 = 235.53 = YoyoTatooValueFIMlinhaseguinte
+l 570.07 = 449.9 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 582.31 = 235.53 = YoyoTatooValueFIMlinhaseguinte
+l 594.55 = 449.9 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 606.79 = 235.53 = YoyoTatooValueFIMlinhaseguinte
+l 619.06 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 631.3 = 212.85 = TatooValueFIMlinhaseguinte
+l 643.54 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 655.9 = 212.85 = TatooValueFIMlinhaseguinte
+l 668.14 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 680.38 = 212.85 = TatooValueFIMlinhaseguinte
+l 692.62 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 704.86 = 212.85 = TatooValueFIMlinhaseguinte
+l 717.1 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 729.34 = 212.85 = TatooValueFIMlinhaseguinte
+l 741.7 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 753.94 = 212.85 = TatooValueFIMlinhaseguinte
+page 595.32 841.92
+l 80.4 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 92.78 = 212.85 = TatooValueFIMlinhaseguinte
+l 105.02 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 117.26 = 212.85 = TatooValueFIMlinhaseguinte
+l 129.5 = 472.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 141.74 = 212.85 = TatooValueFIMlinhaseguinte
+l 153.98 = 498.94 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyoTatoo
+l 166.22 = 186.47 = ValueFIMlinhaseguinte
+l 178.58 = 498.94 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyoTatoo
+l 190.82 = 186.47 = ValueFIMlinhaseguinte
+l 202.82 = 395.55 9.96 AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWary
+l 214.22 = 330.1 = ToYoAVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 225.74 = 395.55 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWary
+l 237.26 = 330.1 = ToYoAVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 248.78 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 260.3 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 271.85 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 283.25 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 294.77 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 306.29 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 317.81 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 329.33 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 340.85 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 352.25 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 363.77 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 375.29 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 386.81 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 398.33 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 409.73 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 421.25 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 432.77 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 444.31 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 455.83 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 467.35 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 478.75 = 419.85 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 490.27 = 305.96 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 501.79 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 513.31 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 524.83 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 536.35 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 547.75 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 559.27 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 570.79 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 582.31 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 593.83 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 605.23 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 616.75 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 628.3 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 639.82 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 651.34 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 662.86 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 674.26 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 685.78 = 452.88 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 697.3 = 273.34 = WaveYoyoTatooValueFIMlinhaseguinte
+l 708.82 = 479.78 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 720.34 = 245.56 = YoyoTatooValueFIMlinhaseguinte
+l 731.86 = 479.78 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 743.26 = 245.56 = YoyoTatooValueFIMlinhaseguinte
+l 754.78 = 479.78 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 766.3 = 245.56 = YoyoTatooValueFIMlinhaseguinte
+page 595.32 841.92
+l 80.16 = 479.78 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 91.7 = 245.56 = YoyoTatooValueFIMlinhaseguinte
+l 103.22 = 479.78 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 114.74 = 245.56 = YoyoTatooValueFIMlinhaseguinte
+l 126.26 = 479.78 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 137.66 = 245.56 = YoyoTatooValueFIMlinhaseguinte
+l 149.18 = 479.78 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 160.7 = 245.56 = YoyoTatooValueFIMlinhaseguinte
+l 172.22 = 479.78 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 183.74 = 245.56 = YoyoTatooValueFIMlinhaseguinte
+l 195.14 = 504.28 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 206.66 = 221.1 = TatooValueFIMlinhaseguinte
+l 219.26 = 407.52 11.04 AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 232.7 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 246.14 = 407.52 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 259.58 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 273.05 = 407.52 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 286.49 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 299.93 = 407.52 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 313.37 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 326.69 = 407.52 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 340.13 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 353.57 = 407.52 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 367.01 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 380.45 = 407.52 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 393.89 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 407.33 = 407.52 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 420.77 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 434.21 = 407.52 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 447.55 = 304.01 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 460.99 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 474.43 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 487.87 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 501.31 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 514.75 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 528.19 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 541.63 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 555.07 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 568.51 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 581.83 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 595.27 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 608.71 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 622.18 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 635.62 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 649.06 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 662.5 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 675.94 = 439.95 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 689.38 = 271.97 = WaveYoyoTatooValueFIMlinhaseguinte
+l 702.82 = 466.92 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 716.14 = 244.61 = YoyoTatooValueFIMlinhaseguinte
+l 729.58 = 466.92 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 743.02 = 244.61 = YoyoTatooValueFIMlinhaseguinte
+page 595.32 841.92
+l 81.24 = 466.92 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 94.7 = 244.61 = YoyoTatooValueFIMlinhaseguinte
+l 108.14 = 466.92 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 121.58 = 244.61 = YoyoTatooValueFIMlinhaseguinte
+l 135.02 = 466.92 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 148.46 = 244.61 = YoyoTatooValueFIMlinhaseguinte
+l 161.9 = 466.92 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 175.34 = 244.61 = YoyoTatooValueFIMlinhaseguinte
+l 188.66 = 466.92 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 202.1 = 244.61 = YoyoTatooValueFIMlinhaseguinte
+l 215.54 = 466.92 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 228.98 = 244.61 = YoyoTatooValueFIMlinhaseguinte
+l 242.42 = 490.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 255.86 = 221.08 = TatooValueFIMlinhaseguinte
+l 269.33 = 490.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 282.77 = 221.08 = TatooValueFIMlinhaseguinte
+l 296.21 = 490.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 309.65 = 221.08 = TatooValueFIMlinhaseguinte
+l 322.97 = 490.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 336.41 = 221.08 = TatooValueFIMlinhaseguinte
+l 349.85 = 490.33 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 363.29 = 221.08 = TatooValueFIMlinhaseguinte
+
+=== kl-none
+@ needs-font Open Sans, Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kl-all
+@@ 15 1
+<w14:ligatures w14:val="none"/>
+@@ 31 1
+<w14:ligatures w14:val="none"/>
+@@ 47 1
+<w14:ligatures w14:val="none"/>
+@@ 63 1
+<w14:ligatures w14:val="none"/>
+@@ 79 1
+<w14:ligatures w14:val="none"/>
+@@ 95 1
+<w14:ligatures w14:val="none"/>
+@@ 111 1
+<w14:ligatures w14:val="none"/>
+@@ 127 1
+<w14:ligatures w14:val="none"/>
+@@ 143 1
+<w14:ligatures w14:val="none"/>
+@@ 159 1
+<w14:ligatures w14:val="none"/>
+@@ 175 1
+<w14:ligatures w14:val="none"/>
+@@ 191 1
+<w14:ligatures w14:val="none"/>
+@@ 207 1
+<w14:ligatures w14:val="none"/>
+@@ 223 1
+<w14:ligatures w14:val="none"/>
+@@ 239 1
+<w14:ligatures w14:val="none"/>
+@@ 255 1
+<w14:ligatures w14:val="none"/>
+@@ 271 1
+<w14:ligatures w14:val="none"/>
+@@ 287 1
+<w14:ligatures w14:val="none"/>
+@@ 303 1
+<w14:ligatures w14:val="none"/>
+@@ 319 1
+<w14:ligatures w14:val="none"/>
+@@ 335 1
+<w14:ligatures w14:val="none"/>
+@@ 351 1
+<w14:ligatures w14:val="none"/>
+@@ 367 1
+<w14:ligatures w14:val="none"/>
+@@ 383 1
+<w14:ligatures w14:val="none"/>
+@@ 399 1
+<w14:ligatures w14:val="none"/>
+@@ 415 1
+<w14:ligatures w14:val="none"/>
+@@ 431 1
+<w14:ligatures w14:val="none"/>
+@@ 447 1
+<w14:ligatures w14:val="none"/>
+@@ 463 1
+<w14:ligatures w14:val="none"/>
+@@ 479 1
+<w14:ligatures w14:val="none"/>
+@@ 495 1
+<w14:ligatures w14:val="none"/>
+@@ 511 1
+<w14:ligatures w14:val="none"/>
+@@ 527 1
+<w14:ligatures w14:val="none"/>
+@@ 543 1
+<w14:ligatures w14:val="none"/>
+@@ 559 1
+<w14:ligatures w14:val="none"/>
+@@ 575 1
+<w14:ligatures w14:val="none"/>
+@@ 591 1
+<w14:ligatures w14:val="none"/>
+@@ 607 1
+<w14:ligatures w14:val="none"/>
+@@ 623 1
+<w14:ligatures w14:val="none"/>
+@@ 639 1
+<w14:ligatures w14:val="none"/>
+@@ 655 1
+<w14:ligatures w14:val="none"/>
+@@ 671 1
+<w14:ligatures w14:val="none"/>
+@@ 687 1
+<w14:ligatures w14:val="none"/>
+@@ 703 1
+<w14:ligatures w14:val="none"/>
+@@ 719 1
+<w14:ligatures w14:val="none"/>
+@@ 735 1
+<w14:ligatures w14:val="none"/>
+@@ 751 1
+<w14:ligatures w14:val="none"/>
+@@ 767 1
+<w14:ligatures w14:val="none"/>
+@@ 783 1
+<w14:ligatures w14:val="none"/>
+@@ 799 1
+<w14:ligatures w14:val="none"/>
+@@ 815 1
+<w14:ligatures w14:val="none"/>
+@@ 831 1
+<w14:ligatures w14:val="none"/>
+@@ 847 1
+<w14:ligatures w14:val="none"/>
+@@ 863 1
+<w14:ligatures w14:val="none"/>
+@@ 879 1
+<w14:ligatures w14:val="none"/>
+@@ 895 1
+<w14:ligatures w14:val="none"/>
+@@ 911 1
+<w14:ligatures w14:val="none"/>
+@@ 927 1
+<w14:ligatures w14:val="none"/>
+@@ 943 1
+<w14:ligatures w14:val="none"/>
+@@ 959 1
+<w14:ligatures w14:val="none"/>
+@@ 975 1
+<w14:ligatures w14:val="none"/>
+@@ 991 1
+<w14:ligatures w14:val="none"/>
+@@ 1007 1
+<w14:ligatures w14:val="none"/>
+@@ 1023 1
+<w14:ligatures w14:val="none"/>
+@@ 1039 1
+<w14:ligatures w14:val="none"/>
+@@ 1055 1
+<w14:ligatures w14:val="none"/>
+@@ 1071 1
+<w14:ligatures w14:val="none"/>
+@@ 1087 1
+<w14:ligatures w14:val="none"/>
+@@ 1103 1
+<w14:ligatures w14:val="none"/>
+@@ 1119 1
+<w14:ligatures w14:val="none"/>
+@@ 1135 1
+<w14:ligatures w14:val="none"/>
+@@ 1151 1
+<w14:ligatures w14:val="none"/>
+@@ 1167 1
+<w14:ligatures w14:val="none"/>
+@@ 1183 1
+<w14:ligatures w14:val="none"/>
+@@ 1199 1
+<w14:ligatures w14:val="none"/>
+@@ 1215 1
+<w14:ligatures w14:val="none"/>
+@@ 1231 1
+<w14:ligatures w14:val="none"/>
+@@ 1247 1
+<w14:ligatures w14:val="none"/>
+@@ 1263 1
+<w14:ligatures w14:val="none"/>
+@@ 1279 1
+<w14:ligatures w14:val="none"/>
+@@ 1295 1
+<w14:ligatures w14:val="none"/>
+@@ 1311 1
+<w14:ligatures w14:val="none"/>
+@@ 1327 1
+<w14:ligatures w14:val="none"/>
+@@ 1343 1
+<w14:ligatures w14:val="none"/>
+@@ 1359 1
+<w14:ligatures w14:val="none"/>
+@@ 1375 1
+<w14:ligatures w14:val="none"/>
+@@ 1391 1
+<w14:ligatures w14:val="none"/>
+@@ 1407 1
+<w14:ligatures w14:val="none"/>
+@@ 1423 1
+<w14:ligatures w14:val="none"/>
+@@ 1439 1
+<w14:ligatures w14:val="none"/>
+@@ 1455 1
+<w14:ligatures w14:val="none"/>
+@@ 1471 1
+<w14:ligatures w14:val="none"/>
+@@ 1487 1
+<w14:ligatures w14:val="none"/>
+@@ 1503 1
+<w14:ligatures w14:val="none"/>
+@@ 1519 1
+<w14:ligatures w14:val="none"/>
+@@ 1535 1
+<w14:ligatures w14:val="none"/>
+@@ 1551 1
+<w14:ligatures w14:val="none"/>
+@@ 1567 1
+<w14:ligatures w14:val="none"/>
+@@ 1583 1
+<w14:ligatures w14:val="none"/>
+@@ 1599 1
+<w14:ligatures w14:val="none"/>
+@@ 1615 1
+<w14:ligatures w14:val="none"/>
+@@ 1631 1
+<w14:ligatures w14:val="none"/>
+@@ 1647 1
+<w14:ligatures w14:val="none"/>
+@@ 1663 1
+<w14:ligatures w14:val="none"/>
+@@ 1679 1
+<w14:ligatures w14:val="none"/>
+@@ 1695 1
+<w14:ligatures w14:val="none"/>
+@@ 1711 1
+<w14:ligatures w14:val="none"/>
+@@ 1727 1
+<w14:ligatures w14:val="none"/>
+@@ 1743 1
+<w14:ligatures w14:val="none"/>
+@@ 1759 1
+<w14:ligatures w14:val="none"/>
+@@ 1775 1
+<w14:ligatures w14:val="none"/>
+@@ 1791 1
+<w14:ligatures w14:val="none"/>
+@@ 1807 1
+<w14:ligatures w14:val="none"/>
+@@ 1823 1
+<w14:ligatures w14:val="none"/>
+@@ 1839 1
+<w14:ligatures w14:val="none"/>
+@@ 1855 1
+<w14:ligatures w14:val="none"/>
+@@ 1871 1
+<w14:ligatures w14:val="none"/>
+@@ 1887 1
+<w14:ligatures w14:val="none"/>
+@@ 1903 1
+<w14:ligatures w14:val="none"/>
+@@ 1919 1
+<w14:ligatures w14:val="none"/>
+@@ 1935 1
+<w14:ligatures w14:val="none"/>
+@@ 1951 1
+<w14:ligatures w14:val="none"/>
+@@ 1967 1
+<w14:ligatures w14:val="none"/>
+@@ 1983 1
+<w14:ligatures w14:val="none"/>
+--- !office < kl-all
+@@ 3 58
+l 80.88 85.1 412.27 9.96 AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 93.02 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 105.02 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 117.14 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 129.14 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 141.26 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 153.38 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 165.38 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 177.5 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 189.5 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 201.62 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 213.62 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 225.74 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 237.86 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 249.86 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 262.01 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 274.01 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 286.13 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 298.25 = 412.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 310.25 = 303.18 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 322.37 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 334.37 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 346.49 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 358.49 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 370.61 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 382.73 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 394.73 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 406.85 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 418.85 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 430.97 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 443.11 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 455.11 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 467.23 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 479.23 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 491.35 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 503.47 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 515.47 = 444.71 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 527.59 = 271.14 = WaveYoyoTatooValueFIMlinhaseguinte
+l 539.59 = 471.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 551.71 = 244.06 = YoyoTatooValueFIMlinhaseguinte
+l 563.71 = 471.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 575.83 = 244.06 = YoyoTatooValueFIMlinhaseguinte
+l 587.95 = 471.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 599.95 = 244.06 = YoyoTatooValueFIMlinhaseguinte
+l 612.07 = 471.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 624.1 = 244.06 = YoyoTatooValueFIMlinhaseguinte
+l 636.22 = 471.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 648.34 = 244.06 = YoyoTatooValueFIMlinhaseguinte
+l 660.34 = 471.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 672.46 = 244.06 = YoyoTatooValueFIMlinhaseguinte
+l 684.46 = 471.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 696.58 = 244.06 = YoyoTatooValueFIMlinhaseguinte
+l 708.58 = 471.27 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 720.7 = 244.06 = YoyoTatooValueFIMlinhaseguinte
+l 732.82 = 495.28 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 744.82 = 220.17 = TatooValueFIMlinhaseguinte
+l 756.94 = 495.28 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 768.94 = 220.17 = TatooValueFIMlinhaseguinte
+@@ 62 56
+l 80.88 = 495.28 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 93.02 = 220.17 = TatooValueFIMlinhaseguinte
+l 105.02 = 495.28 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 117.14 = 220.17 = TatooValueFIMlinhaseguinte
+l 128.78 = 386.39 9 AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYo
+l 141.02 = 287.94 = AVAVAWaveYoyoTatooValueFIMlinhaseguinte
+l 153.26 = 415.59 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 165.5 = 259.25 = WaveYoyoTatooValueFIMlinhaseguinte
+l 177.74 = 415.59 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 189.98 = 259.25 = WaveYoyoTatooValueFIMlinhaseguinte
+l 202.34 = 415.59 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 214.58 = 259.25 = WaveYoyoTatooValueFIMlinhaseguinte
+l 226.82 = 415.59 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 239.06 = 259.25 = WaveYoyoTatooValueFIMlinhaseguinte
+l 251.3 = 415.59 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 263.57 = 259.25 = WaveYoyoTatooValueFIMlinhaseguinte
+l 275.81 = 415.59 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 288.17 = 259.25 = WaveYoyoTatooValueFIMlinhaseguinte
+l 300.41 = 415.59 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 312.65 = 259.25 = WaveYoyoTatooValueFIMlinhaseguinte
+l 324.89 = 415.59 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVA
+l 337.13 = 259.25 = WaveYoyoTatooValueFIMlinhaseguinte
+l 349.37 = 440.14 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 361.61 = 234.2 = YoyoTatooValueFIMlinhaseguinte
+l 373.85 = 440.14 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 386.21 = 234.2 = YoyoTatooValueFIMlinhaseguinte
+l 398.45 = 440.14 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 410.69 = 234.2 = YoyoTatooValueFIMlinhaseguinte
+l 422.93 = 440.14 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 435.17 = 234.2 = YoyoTatooValueFIMlinhaseguinte
+l 447.43 = 440.14 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 459.67 = 234.2 = YoyoTatooValueFIMlinhaseguinte
+l 472.03 = 440.14 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 484.27 = 234.2 = YoyoTatooValueFIMlinhaseguinte
+l 496.51 = 440.14 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWave
+l 508.75 = 234.2 = YoyoTatooValueFIMlinhaseguinte
+l 520.99 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 533.23 = 212.01 = TatooValueFIMlinhaseguinte
+l 545.47 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 557.83 = 212.01 = TatooValueFIMlinhaseguinte
+l 570.07 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 582.31 = 212.01 = TatooValueFIMlinhaseguinte
+l 594.55 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 606.79 = 212.01 = TatooValueFIMlinhaseguinte
+l 619.06 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 631.3 = 212.01 = TatooValueFIMlinhaseguinte
+l 643.54 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 655.9 = 212.01 = TatooValueFIMlinhaseguinte
+l 668.14 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 680.38 = 212.01 = TatooValueFIMlinhaseguinte
+l 692.62 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 704.86 = 212.01 = TatooValueFIMlinhaseguinte
+l 717.1 = 462.05 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyo
+l 729.34 = 212.01 = TatooValueFIMlinhaseguinte
+l 741.7 = 487.84 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyoTatoo
+l 753.94 = 186.47 = ValueFIMlinhaseguinte
+@@ 119 7
+l 80.4 = 487.84 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyoTatoo
+l 92.78 = 186.47 = ValueFIMlinhaseguinte
+l 105.02 = 487.84 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyoTatoo
+l 117.26 = 186.47 = ValueFIMlinhaseguinte
+l 129.5 = 487.84 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyoTatoo
+l 141.74 = 186.47 = ValueFIMlinhaseguinte
+l 153.98 = 487.84 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyoTatoo
+@@ 127 1
+l 178.58 = 487.84 = AVAVAWaveYoyoTatooValueRayTraveYawnTravyLTAPAVAWaryToYoAVAVAWaveYoyoTatoo
+
+=== kl-sem
+@ needs-font Open Sans, Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kl-none
+@@ 15 1
+@@ 31 1
+@@ 47 1
+@@ 63 1
+@@ 79 1
+@@ 95 1
+@@ 111 1
+@@ 127 1
+@@ 143 1
+@@ 159 1
+@@ 175 1
+@@ 191 1
+@@ 207 1
+@@ 223 1
+@@ 239 1
+@@ 255 1
+@@ 271 1
+@@ 287 1
+@@ 303 1
+@@ 319 1
+@@ 335 1
+@@ 351 1
+@@ 367 1
+@@ 383 1
+@@ 399 1
+@@ 415 1
+@@ 431 1
+@@ 447 1
+@@ 463 1
+@@ 479 1
+@@ 495 1
+@@ 511 1
+@@ 527 1
+@@ 543 1
+@@ 559 1
+@@ 575 1
+@@ 591 1
+@@ 607 1
+@@ 623 1
+@@ 639 1
+@@ 655 1
+@@ 671 1
+@@ 687 1
+@@ 703 1
+@@ 719 1
+@@ 735 1
+@@ 751 1
+@@ 767 1
+@@ 783 1
+@@ 799 1
+@@ 815 1
+@@ 831 1
+@@ 847 1
+@@ 863 1
+@@ 879 1
+@@ 895 1
+@@ 911 1
+@@ 927 1
+@@ 943 1
+@@ 959 1
+@@ 975 1
+@@ 991 1
+@@ 1007 1
+@@ 1023 1
+@@ 1039 1
+@@ 1055 1
+@@ 1071 1
+@@ 1087 1
+@@ 1103 1
+@@ 1119 1
+@@ 1135 1
+@@ 1151 1
+@@ 1167 1
+@@ 1183 1
+@@ 1199 1
+@@ 1215 1
+@@ 1231 1
+@@ 1247 1
+@@ 1263 1
+@@ 1279 1
+@@ 1295 1
+@@ 1311 1
+@@ 1327 1
+@@ 1343 1
+@@ 1359 1
+@@ 1375 1
+@@ 1391 1
+@@ 1407 1
+@@ 1423 1
+@@ 1439 1
+@@ 1455 1
+@@ 1471 1
+@@ 1487 1
+@@ 1503 1
+@@ 1519 1
+@@ 1535 1
+@@ 1551 1
+@@ 1567 1
+@@ 1583 1
+@@ 1599 1
+@@ 1615 1
+@@ 1631 1
+@@ 1647 1
+@@ 1663 1
+@@ 1679 1
+@@ 1695 1
+@@ 1711 1
+@@ 1727 1
+@@ 1743 1
+@@ 1759 1
+@@ 1775 1
+@@ 1791 1
+@@ 1807 1
+@@ 1823 1
+@@ 1839 1
+@@ 1855 1
+@@ 1871 1
+@@ 1887 1
+@@ 1903 1
+@@ 1919 1
+@@ 1935 1
+@@ 1951 1
+@@ 1967 1
+@@ 1983 1
+--- !office = kl-none
+
+=== kl-std
+@ needs-font Open Sans, Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < kl-sem
+@@ 15 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 30 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 45 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 60 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 75 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 90 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 105 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 120 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 135 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 150 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 165 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 180 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 195 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 210 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 225 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 240 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 255 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 270 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 285 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 300 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 315 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 330 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 345 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 360 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 375 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 390 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 405 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 420 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 435 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 450 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 465 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 480 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 495 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 510 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 525 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 540 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 555 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 570 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 585 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 600 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 615 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 630 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 645 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 660 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 675 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 690 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 705 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 720 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 735 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 750 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 765 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 780 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 795 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 810 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 825 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 840 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 855 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 870 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 885 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 900 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 915 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 930 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 945 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 960 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 975 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 990 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1005 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1020 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1035 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1050 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1065 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1080 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1095 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1110 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1125 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1140 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1155 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1170 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1185 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1200 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1215 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1230 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1245 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1260 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1275 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1290 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1305 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1320 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1335 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1350 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1365 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1380 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1395 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1410 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1425 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1440 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1455 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1470 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1485 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1500 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1515 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1530 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1545 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1560 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1575 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1590 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1605 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1620 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1635 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1650 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1665 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1680 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1695 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1710 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1725 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1740 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1755 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1770 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1785 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1800 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1815 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1830 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1845 0
+<w14:ligatures w14:val="standardContextual"/>
+@@ 1860 0
+<w14:ligatures w14:val="standardContextual"/>
+--- !office = kl-all

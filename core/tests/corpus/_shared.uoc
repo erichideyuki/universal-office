@@ -1,0 +1,2818 @@
+uo-corpus 1
+
+=== .rels-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>
+
+=== .rels-2
+--- part < .rels-1
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+
+=== .rels-3
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
+</Relationships>
+
+=== .rels-4
+--- part < .rels-3
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+@@ 3 0
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
+@@ 4 2
+
+=== .rels-5
+--- part < .rels-3
+@@ 3 3
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+
+=== .rels-6
+--- part < .rels-5
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+@@ 3 0
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>
+
+=== [Content_Types].xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Default Extension="png" ContentType="image/png"/>
+<Default Extension="jpeg" ContentType="image/jpeg"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>
+</Types>
+
+=== [Content_Types].xml-10
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="jpeg" ContentType="image/jpeg"/>
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+<Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/>
+<Override PartName="/ppt/viewProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.viewProps+xml"/>
+<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+<Override PartName="/ppt/tableStyles.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout3.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout4.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout5.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout6.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout7.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout8.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout9.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout10.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/ppt/slideLayouts/slideLayout11.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+<Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+</Types>
+
+=== [Content_Types].xml-11
+--- part < [Content_Types].xml-10
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 3 1
+@@ 6 4
+<Default Extension="png" ContentType="image/png"/>
+@@ 11 1
+<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+@@ 15 9
+@@ 25 0
+<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+<Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/>
+<Override PartName="/ppt/tableStyles.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml"/>
+<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>
+<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>
+
+=== [Content_Types].xml-12
+--- part < [Content_Types].xml-11
+@@ 12 0
+<Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+
+=== [Content_Types].xml-13
+--- part < [Content_Types].xml-12
+@@ 13 0
+<Override PartName="/ppt/slides/slide3.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+
+=== [Content_Types].xml-14
+--- part < [Content_Types].xml-1
+@@ 5 2
+
+=== [Content_Types].xml-2
+--- part < [Content_Types].xml-1
+@@ 10 0
+<Override PartName="/word/headerdefault.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+
+=== [Content_Types].xml-3
+--- part < [Content_Types].xml-2
+@@ 10 1
+<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
+
+=== [Content_Types].xml-4
+--- part < [Content_Types].xml-3
+@@ 10 1
+<Override PartName="/word/footerdefault.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+
+=== [Content_Types].xml-5
+--- part < [Content_Types].xml-4
+@@ 10 1
+<Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/>
+
+=== [Content_Types].xml-6
+--- part < [Content_Types].xml-5
+@@ 10 1
+<Override PartName="/word/footnotes.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footnotes+xml"/>
+
+=== [Content_Types].xml-7
+--- part < [Content_Types].xml-4
+@@ 10 0
+<Override PartName="/word/headerdefault.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+
+=== [Content_Types].xml-8
+--- part < [Content_Types].xml-1
+@@ 5 0
+<Default Extension="emf" ContentType="image/x-emf"/>
+
+=== [Content_Types].xml-9
+--- part < [Content_Types].xml-1
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 6 1
+
+=== app.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">
+<Application>UniversalOffice generator</Application>
+<PresentationFormat>Custom</PresentationFormat>
+<Slides>1</Slides>
+<AppVersion>12.0000</AppVersion>
+</Properties>
+
+=== app.xml-2
+--- part < app.xml-1
+@@ 6 1
+<AppVersion>14.0000</AppVersion>
+
+=== app.xml-3
+--- part < app.xml-2
+@@ 6 1
+<AppVersion>16.0000</AppVersion>
+
+=== app.xml-4
+--- part < app.xml-2
+@@ 5 1
+<Slides>2</Slides>
+
+=== app.xml-5
+--- part < app.xml-1
+@@ 5 1
+<Slides>2</Slides>
+
+=== app.xml-6
+--- part < app.xml-4
+@@ 5 1
+<Slides>3</Slides>
+
+=== core.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<dc:title>
+</dc:title>
+<dc:creator>Author</dc:creator>
+<cp:lastModifiedBy>Author</cp:lastModifiedBy>
+<cp:revision>1</cp:revision>
+<dcterms:created xsi:type="dcterms:W3CDTF">2026-11-18T08:53:14Z</dcterms:created>
+<dcterms:modified xsi:type="dcterms:W3CDTF">2026-11-18T08:53:14Z</dcterms:modified>
+</cp:coreProperties>
+
+=== document.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+<w:ind w:right="0"/>
+<w:spacing w:after="0"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+</w:rPr>
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm mmmm mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+</w:r>
+</w:p>
+@+ 4 14
+@+ 4 28
+@+ 4 56
+@+ 88 17
+<w:ind w:right="2"/>
+@+ 120 13
+<w:ind w:right="6"/>
+@+ 134 13
+<w:ind w:right="10"/>
+@+ 148 13
+<w:ind w:right="14"/>
+@+ 162 13
+<w:ind w:right="18"/>
+@+ 176 13
+<w:ind w:right="22"/>
+@+ 190 13
+<w:ind w:right="26"/>
+@+ 204 13
+<w:ind w:right="30"/>
+@+ 218 13
+<w:ind w:right="34"/>
+@+ 232 13
+<w:ind w:right="38"/>
+@+ 246 13
+<w:ind w:right="42"/>
+@+ 260 13
+<w:ind w:right="46"/>
+@+ 274 13
+<w:ind w:right="50"/>
+@+ 288 13
+<w:ind w:right="54"/>
+@+ 302 13
+<w:ind w:right="58"/>
+@+ 316 13
+<w:ind w:right="62"/>
+@+ 330 13
+<w:ind w:right="66"/>
+@+ 344 13
+<w:ind w:right="70"/>
+@+ 358 13
+<w:ind w:right="74"/>
+@+ 372 13
+<w:ind w:right="78"/>
+@+ 386 13
+<w:ind w:right="82"/>
+@+ 400 13
+<w:ind w:right="86"/>
+@+ 414 13
+<w:ind w:right="90"/>
+@+ 428 13
+<w:ind w:right="94"/>
+@+ 442 13
+<w:ind w:right="98"/>
+@+ 456 13
+<w:ind w:right="102"/>
+@+ 470 13
+<w:ind w:right="106"/>
+@+ 484 13
+<w:ind w:right="110"/>
+@+ 498 13
+<w:ind w:right="114"/>
+@+ 512 13
+<w:ind w:right="118"/>
+@+ 526 13
+<w:ind w:right="122"/>
+@+ 540 13
+<w:ind w:right="126"/>
+@+ 554 13
+<w:ind w:right="130"/>
+@+ 568 13
+<w:ind w:right="134"/>
+@+ 582 13
+<w:ind w:right="138"/>
+@+ 596 13
+<w:ind w:right="142"/>
+@+ 610 13
+<w:ind w:right="146"/>
+@+ 624 13
+<w:ind w:right="150"/>
+@+ 638 13
+<w:ind w:right="154"/>
+@+ 652 13
+<w:ind w:right="158"/>
+@+ 666 13
+<w:ind w:right="162"/>
+@+ 680 13
+<w:ind w:right="166"/>
+@+ 694 13
+<w:ind w:right="170"/>
+@+ 708 13
+<w:ind w:right="174"/>
+@+ 722 13
+<w:ind w:right="178"/>
+@+ 736 13
+<w:ind w:right="182"/>
+@+ 750 13
+<w:ind w:right="186"/>
+@+ 764 13
+<w:ind w:right="190"/>
+@+ 778 13
+<w:ind w:right="194"/>
+@+ 792 13
+<w:ind w:right="198"/>
+@+ 806 13
+<w:ind w:right="202"/>
+@+ 820 13
+<w:ind w:right="206"/>
+@+ 834 13
+<w:ind w:right="210"/>
+@+ 848 13
+<w:ind w:right="214"/>
+@+ 862 13
+<w:ind w:right="218"/>
+@+ 876 13
+<w:ind w:right="222"/>
+@+ 890 10
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+
+=== document.xml-2
+--- part < document.xml-1
+@@ 7 435
+<w:ind w:right="4148"/>
+@@ 449 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 455 1
+<w:ind w:right="4152"/>
+@@ 463 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 469 1
+<w:ind w:right="4156"/>
+@@ 477 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 483 1
+<w:ind w:right="4160"/>
+@@ 491 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 497 1
+<w:ind w:right="4164"/>
+@@ 505 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 511 1
+<w:ind w:right="4168"/>
+@@ 519 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 525 1
+<w:ind w:right="4172"/>
+@@ 533 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 539 1
+<w:ind w:right="4176"/>
+@@ 547 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 553 1
+<w:ind w:right="4180"/>
+@@ 561 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 567 1
+<w:ind w:right="4184"/>
+@@ 575 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 581 1
+<w:ind w:right="4188"/>
+@@ 589 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 595 1
+<w:ind w:right="4192"/>
+@@ 603 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 609 1
+<w:ind w:right="4196"/>
+@@ 617 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 623 1
+<w:ind w:right="4200"/>
+@@ 631 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 637 1
+<w:ind w:right="4204"/>
+@@ 645 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 651 1
+<w:ind w:right="4208"/>
+@@ 659 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 665 1
+<w:ind w:right="4212"/>
+@@ 673 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 679 1
+<w:ind w:right="4216"/>
+@@ 687 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 693 1
+<w:ind w:right="4220"/>
+@@ 701 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 707 1
+<w:ind w:right="4224"/>
+@@ 715 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 721 1
+<w:ind w:right="4228"/>
+@@ 729 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 735 1
+<w:ind w:right="4232"/>
+@@ 743 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 749 1
+<w:ind w:right="4236"/>
+@@ 757 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 763 1
+<w:ind w:right="4240"/>
+@@ 771 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 777 1
+<w:ind w:right="4244"/>
+@@ 785 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 791 1
+<w:ind w:right="4248"/>
+@@ 799 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 805 1
+<w:ind w:right="4252"/>
+@@ 813 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 819 1
+<w:ind w:right="4256"/>
+@@ 827 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 833 1
+<w:ind w:right="4260"/>
+@@ 841 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 847 1
+<w:ind w:right="4264"/>
+@@ 855 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 861 1
+<w:ind w:right="4268"/>
+@@ 869 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 875 1
+<w:ind w:right="4272"/>
+@@ 883 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 889 1
+<w:ind w:right="4276"/>
+@@ 897 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+@@ 903 1
+<w:ind w:right="4280"/>
+@@ 911 1
+<w:t xml:space="preserve">mmmm mmmm mmmm mmmm mmmm FIM segunda linha que continua</w:t>
+
+=== document.xml-3
+--- part < document.xml-2
+@@ 5 5
+@@ 11 369
+<w:t xml:space="preserve">pagina 1 Hxg</w:t>
+@@ 384 3
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+@@ 389 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@@ 398 3
+<w:pageBreakBefore/>
+@@ 403 5
+<w:t xml:space="preserve">pagina 2 Hxg</w:t>
+@@ 412 3
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+<w:sectPr>
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+@+ 483 3
+@@ 417 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">pagina 3 Hxg</w:t>
+@@ 440 3
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+@@ 445 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@@ 454 3
+<w:pageBreakBefore/>
+@@ 459 5
+<w:t xml:space="preserve">pagina 4 Hxg</w:t>
+@@ 468 3
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+@@ 473 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@@ 481 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+@@ 482 1
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:pgNumType w:start="2"/>
+
+=== document.xml-4
+--- part < document.xml-3
+@@ 13 17
+@@ 44 1
+<w:t xml:space="preserve">pagina 2 Hxg</w:t>
+@@ 61 1
+<w:t xml:space="preserve">pagina 3 Hxg</w:t>
+@@ 77 1
+<w:pgNumType w:start="1"/>
+
+=== document.xml-5
+--- part < document.xml-4
+@@ 60 1
+<w:pgNumType w:start="2"/>
+
+=== document.xml-6
+--- part < document.xml-4
+@@ 17 0
+<w:pgNumType w:start="1"/>
+@@ 34 0
+@+ 56 8
+@@ 40 3
+
+=== document.xml-7
+--- part < document.xml-5
+@@ 17 0
+<w:pgNumType w:start="2"/>
+@@ 60 1
+
+=== document.xml.rels-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="rIdSettings" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>
+
+=== document.xml.rels-10
+--- part < document.xml.rels-1
+@@ 5 0
+<Relationship Id="rId_footer_default" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footerdefault.xml"/>
+<Relationship Id="rIdImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>
+
+=== document.xml.rels-11
+--- part < document.xml.rels-10
+@@ 5 2
+<Relationship Id="rIdImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.emf"/>
+
+=== document.xml.rels-12
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>
+
+=== document.xml.rels-13
+--- part < document.xml.rels-12
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+=== document.xml.rels-2
+--- part < document.xml.rels-10
+@@ 5 1
+
+=== document.xml.rels-3
+--- part < document.xml.rels-2
+@@ 5 1
+<Relationship Id="rIdNumbering" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+
+=== document.xml.rels-4
+--- part < document.xml.rels-3
+@@ 5 1
+<Relationship Id="rId_header_default" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headerdefault.xml"/>
+
+=== document.xml.rels-5
+--- part < document.xml.rels-4
+@@ 5 1
+<Relationship Id="rId_fontTable" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>
+
+=== document.xml.rels-6
+--- part < document.xml.rels-10
+@@ 6 1
+
+=== document.xml.rels-7
+--- part < document.xml.rels-4
+@@ 6 0
+<Relationship Id="rIdImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>
+
+=== document.xml.rels-8
+--- part < document.xml.rels-7
+@@ 5 2
+<Relationship Id="rId_footnotes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes" Target="footnotes.xml"/>
+
+=== document.xml.rels-9
+--- part < document.xml.rels-7
+@@ 6 1
+<Relationship Id="rId_footer_default" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footerdefault.xml"/>
+
+=== fontTable.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:font w:name="Calibri">
+<w:panose1 w:val="020F0502020204030204"/>
+<w:charset w:val="00"/>
+<w:family w:val="swiss"/>
+<w:pitch w:val="variable"/>
+</w:font>
+<w:font w:name="Times New Roman">
+<w:panose1 w:val="02020603050405020304"/>
+<w:charset w:val="00"/>
+<w:family w:val="roman"/>
+@+ 7 2
+</w:fonts>
+
+=== fontTable.xml-2
+--- part < fontTable.xml-1
+@@ 3 3
+<w:font w:name="MS PGothic">
+<w:charset w:val="80"/>
+@@ 7 6
+
+=== footerdefault.xml.rels-1
+--- part < document.xml.rels-7
+@@ 3 3
+
+=== headerdefault.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Cab </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>1</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:hdr>
+
+=== numbering.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:abstractNum w:abstractNumId="1">
+<w:multiLevelType w:val="hybridMultilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="1"/>
+<w:numFmt w:val="decimal"/>
+<w:lvlText w:val="%1."/>
+<w:lvlJc w:val="left"/>
+<w:pPr>
+<w:ind w:left="720" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+</w:abstractNum>
+<w:num w:numId="1">
+<w:abstractNumId w:val="1"/>
+</w:num>
+</w:numbering>
+
+=== presProps.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<p:presentationPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:extLst>
+<p:ext uri="{E76CE94A-603C-4142-B9EB-6D1370010A27}">
+<p14:discardImageEditData xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="0"/>
+</p:ext>
+<p:ext uri="{D31A062A-798A-4329-ABDD-BBA856620510}">
+<p14:defaultImageDpi xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="32767"/>
+</p:ext>
+<p:ext uri="{FD5EFAAD-0ECE-453E-9831-46B23BE46B34}">
+<p15:chartTrackingRefBased xmlns:p15="http://schemas.microsoft.com/office/powerpoint/2012/main" val="1"/>
+</p:ext>
+</p:extLst>
+</p:presentationPr>
+
+=== presProps.xml-2
+--- part < presProps.xml-1
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 3 11
+
+=== presProps.xml-3
+--- part < presProps.xml-2
+@@ 3 0
+<p:showPr>
+<p:present/>
+<p:sldRg st="1" end="2"/>
+</p:showPr>
+
+=== presentation.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" saveSubsetFonts="1">
+<p:sldMasterIdLst>
+<p:sldMasterId id="2147483648" r:id="rId1"/>
+</p:sldMasterIdLst>
+<p:sldIdLst>
+<p:sldId id="256" r:id="rId2"/>
+</p:sldIdLst>
+<p:sldSz cx="12192000" cy="6858000"/>
+<p:notesSz cx="6858000" cy="9144000"/>
+<p:defaultTextStyle>
+<a:defPPr>
+<a:defRPr lang="en-US"/>
+</a:defPPr>
+<a:lvl1pPr marL="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:defRPr sz="1800" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+</a:defRPr>
+</a:lvl1pPr>
+</p:defaultTextStyle>
+</p:presentation>
+
+=== presentation.xml-2
+--- part < presentation.xml-1
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+@@ 7 1
+<p:sldId id="256" r:id="rS1"/>
+@@ 13 1
+<a:defRPr lang="pt-BR"/>
+@@ 25 0
+<a:lvl2pPr marL="457200" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 16 8
+</a:lvl2pPr>
+<a:lvl3pPr marL="914400" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 16 8
+</a:lvl3pPr>
+<a:lvl4pPr marL="1371600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 16 8
+</a:lvl4pPr>
+<a:lvl5pPr marL="1828800" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 16 8
+</a:lvl5pPr>
+<a:lvl6pPr marL="2286000" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 16 8
+</a:lvl6pPr>
+<a:lvl7pPr marL="2743200" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 16 8
+</a:lvl7pPr>
+<a:lvl8pPr marL="3200400" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 16 8
+</a:lvl8pPr>
+<a:lvl9pPr marL="3657600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 16 8
+</a:lvl9pPr>
+
+=== presentation.xml-3
+--- part < presentation.xml-1
+@@ 9 1
+<p:sldSz cx="10972800" cy="6858000" type="custom"/>
+
+=== presentation.xml-4
+--- part < presentation.xml-3
+@@ 9 1
+<p:sldSz cx="9144000" cy="6858000" type="screen4x3"/>
+
+=== presentation.xml-5
+--- part < presentation.xml-1
+@@ 8 0
+<p:sldId id="257" r:id="rId3"/>
+
+=== presentation.xml-6
+--- part < presentation.xml-4
+@@ 9 1
+<p:sldSz cx="6858000" cy="9144000" type="custom"/>
+
+=== presentation.xml-7
+--- part < presentation.xml-6
+@@ 9 1
+<p:sldSz cx="9144000" cy="5143500"/>
+
+=== presentation.xml.rels-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles" Target="tableStyles.xml"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+</Relationships>
+
+=== presentation.xml.rels-2
+--- part < presentation.xml.rels-1
+@@ 5 3
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles" Target="tableStyles.xml"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+
+=== presentation.xml.rels-3
+--- part < presentation.xml.rels-1
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+@@ 3 2
+@@ 6 1
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles" Target="tableStyles.xml"/>
+@@ 8 0
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/viewProps" Target="viewProps.xml"/>
+<Relationship Id="rS1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>
+
+=== presentation.xml.rels-4
+--- part < presentation.xml.rels-2
+@@ 6 3
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide3.xml"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles" Target="tableStyles.xml"/>
+<Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+
+=== settings.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:defaultTabStop w:val="708"/>
+<w:characterSpacingControl w:val="doNotCompress"/>
+<w:compat>
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
+</w:compat>
+</w:settings>
+
+=== settings.xml-10
+--- part < settings.xml-1
+@@ 3 0
+<w:mirrorMargins/>
+
+=== settings.xml-11
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:zoom w:percent="100"/>
+<w:proofState w:spelling="clean" w:grammar="clean"/>
+<w:defaultTabStop w:val="708"/>
+<w:hyphenationZone w:val="425"/>
+<w:characterSpacingControl w:val="doNotCompress"/>
+<w:compat>
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
+<w:compatSetting w:name="overrideTableStyleFontSizeAndJustification" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+<w:compatSetting w:name="enableOpenTypeFeatures" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+<w:compatSetting w:name="doNotFlipMirrorIndents" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+</w:compat>
+<m:mathPr>
+<m:mathFont m:val="Cambria Math"/>
+<m:brkBin m:val="before"/>
+<m:brkBinSub m:val="--"/>
+<m:smallFrac m:val="0"/>
+<m:dispDef/>
+<m:lMargin m:val="0"/>
+<m:rMargin m:val="0"/>
+<m:defJc m:val="centerGroup"/>
+<m:wrapIndent m:val="1440"/>
+<m:intLim m:val="subSup"/>
+<m:naryLim m:val="undOvr"/>
+</m:mathPr>
+<w:themeFontLang w:val="pt-BR"/>
+<w:clrSchemeMapping w:bg1="light1" w:t1="dark1" w:bg2="light2" w:t2="dark2" w:accent1="accent1" w:accent2="accent2" w:accent3="accent3" w:accent4="accent4" w:accent5="accent5" w:accent6="accent6" w:hyperlink="hyperlink" w:followedHyperlink="followedHyperlink"/>
+<w:decimalSymbol w:val=","/>
+<w:listSeparator w:val=";"/>
+</w:settings>
+
+=== settings.xml-2
+--- part < settings.xml-1
+@@ 6 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="14"/>
+
+=== settings.xml-3
+--- part < settings.xml-2
+@@ 6 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="11"/>
+
+=== settings.xml-4
+--- part < settings.xml-3
+@@ 6 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="12"/>
+
+=== settings.xml-5
+--- part < settings.xml-1
+@@ 4 0
+<w:autoHyphenation/>
+<w:hyphenationZone w:val="1"/>
+
+=== settings.xml-6
+--- part < settings.xml-5
+@@ 5 1
+
+=== settings.xml-7
+--- part < settings.xml-3
+@@ 4 1
+<w:characterSpacingControl w:val="compressPunctuation"/>
+
+=== settings.xml-8
+--- part < settings.xml-2
+@@ 4 1
+<w:characterSpacingControl w:val="compressPunctuation"/>
+
+=== settings.xml-9
+--- part < settings.xml-2
+@@ 3 0
+<w:mirrorMargins/>
+
+=== slide1.xml.rels-1
+--- part < presentation.xml.rels-4
+@@ 3 7
+<Relationship Id="rLay" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout7.xml"/>
+
+=== slide1.xml.rels-2
+--- part < slide1.xml.rels-1
+@@ 3 1
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout3.xml"/>
+
+=== slideLayout1.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="title" preserve="1">
+<p:cSld name="Title Slide">
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="Placeholder 2"/>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="ctrTitle"/>
+</p:nvPr>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="609600" y="2057400"/>
+<a:ext cx="10972800" cy="1371600"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+<p:txBody>
+<a:bodyPr/>
+<a:lstStyle/>
+<a:p>
+<a:endParaRPr lang="en-US"/>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="Placeholder 3"/>
+@+ 21 4
+<p:ph type="subTitle" idx="1"/>
+@+ 26 4
+<a:off x="609600" y="3771900"/>
+<a:ext cx="10972800" cy="1028700"/>
+@+ 32 13
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sldLayout>
+
+=== slideLayout1.xml-2
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="title" preserve="1">
+<p:cSld name="Slide de Título">
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="Título 1">
+<a:extLst>
+<a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{0C3D1D92-ADA3-D0D5-3AE7-85D5ED3ED5D8}"/>
+</a:ext>
+</a:extLst>
+</p:cNvPr>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="ctrTitle"/>
+</p:nvPr>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="1524000" y="1122363"/>
+<a:ext cx="9144000" cy="2387600"/>
+</a:xfrm>
+</p:spPr>
+<p:txBody>
+<a:bodyPr anchor="b"/>
+<a:lstStyle>
+<a:lvl1pPr algn="ctr">
+<a:defRPr sz="6000"/>
+</a:lvl1pPr>
+</a:lstStyle>
+<a:p>
+<a:r>
+<a:rPr lang="pt-BR"/>
+<a:t>Clique para editar o título Mestre</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="Subtítulo 2">
+@+ 21 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{8038D134-A59B-E495-1321-9BE9921DE954}"/>
+@+ 24 7
+<p:ph type="subTitle" idx="1"/>
+@+ 32 4
+<a:off x="1524000" y="3602038"/>
+<a:ext cx="9144000" cy="1655762"/>
+@+ 38 3
+<a:bodyPr/>
+<a:lstStyle>
+<a:lvl1pPr marL="0" indent="0" algn="ctr">
+<a:buNone/>
+<a:defRPr sz="2400"/>
+</a:lvl1pPr>
+<a:lvl2pPr marL="457200" indent="0" algn="ctr">
+<a:buNone/>
+<a:defRPr sz="2000"/>
+</a:lvl2pPr>
+<a:lvl3pPr marL="914400" indent="0" algn="ctr">
+<a:buNone/>
+<a:defRPr sz="1800"/>
+</a:lvl3pPr>
+<a:lvl4pPr marL="1371600" indent="0" algn="ctr">
+<a:buNone/>
+<a:defRPr sz="1600"/>
+</a:lvl4pPr>
+<a:lvl5pPr marL="1828800" indent="0" algn="ctr">
+@+ 93 2
+</a:lvl5pPr>
+<a:lvl6pPr marL="2286000" indent="0" algn="ctr">
+@+ 97 2
+</a:lvl6pPr>
+<a:lvl7pPr marL="2743200" indent="0" algn="ctr">
+@+ 101 2
+</a:lvl7pPr>
+<a:lvl8pPr marL="3200400" indent="0" algn="ctr">
+@+ 105 2
+</a:lvl8pPr>
+<a:lvl9pPr marL="3657600" indent="0" algn="ctr">
+@+ 109 2
+</a:lvl9pPr>
+@+ 46 4
+<a:t>Clique para editar o estilo do subtítulo Mestre</a:t>
+@+ 51 6
+<p:cNvPr id="4" name="Espaço Reservado para Data 3">
+@+ 58 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{6EA27A3D-FB32-7680-E2E1-C6968350D71B}"/>
+@+ 61 7
+<p:ph type="dt" sz="half" idx="10"/>
+</p:nvPr>
+</p:nvSpPr>
+<p:spPr/>
+<p:txBody>
+<a:bodyPr/>
+<a:lstStyle/>
+<a:p>
+<a:fld id="{4742E070-39A5-47CF-AB87-A071D25EEDC3}" type="datetimeFigureOut">
+<a:rPr lang="pt-BR" smtClean="0"/>
+<a:t>18/11/2026</a:t>
+</a:fld>
+<a:endParaRPr lang="pt-BR"/>
+@+ 122 5
+<p:cNvPr id="5" name="Espaço Reservado para Rodapé 4">
+@+ 128 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{013A94E6-4494-94AD-D480-7809B7846EF6}"/>
+@+ 131 7
+<p:ph type="ftr" sz="quarter" idx="11"/>
+@+ 139 7
+@+ 150 6
+<p:cNvPr id="6" name="Espaço Reservado para Número de Slide 5">
+@+ 157 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{C06423B1-7A11-B3AD-4FC1-15D942B01A6B}"/>
+@+ 160 7
+<p:ph type="sldNum" sz="quarter" idx="12"/>
+@+ 168 7
+<a:fld id="{DBBA9DE4-E0E5-4311-BA1C-2D00743E4BFE}" type="slidenum">
+<a:rPr lang="pt-BR" smtClean="0"/>
+<a:t>‹nº›</a:t>
+@+ 149 5
+</p:spTree>
+<p:extLst>
+<p:ext uri="{BB962C8B-B14F-4D97-AF65-F5344CB8AC3E}">
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="2939135134"/>
+</p:ext>
+</p:extLst>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sldLayout>
+
+=== slideLayout1.xml-3
+--- part < slideLayout1.xml-1
+@@ 30 2
+<a:off x="342900" y="2743200"/>
+<a:ext cx="6172200" cy="1828800"/>
+@@ 57 2
+<a:off x="342900" y="5029200"/>
+<a:ext cx="6172200" cy="1371600"/>
+
+=== slideLayout1.xml-4
+--- part < slideLayout1.xml-3
+@@ 30 2
+<a:off x="548640" y="2057400"/>
+<a:ext cx="9875520" cy="1371600"/>
+@@ 57 2
+<a:off x="548640" y="3771900"/>
+<a:ext cx="9875520" cy="1028700"/>
+
+=== slideLayout1.xml-5
+--- part < slideLayout1.xml-4
+@@ 2 1
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="title" preserve="1" showMasterSp="0">
+@@ 30 2
+<a:off x="457200" y="2057400"/>
+<a:ext cx="8229600" cy="1371600"/>
+@@ 57 2
+<a:off x="457200" y="3771900"/>
+<a:ext cx="8229600" cy="1028700"/>
+
+=== slideLayout1.xml-6
+--- part < slideLayout1.xml-4
+@@ 30 2
+<a:off x="457200" y="1543050"/>
+<a:ext cx="8229600" cy="1028700"/>
+@@ 57 2
+<a:off x="457200" y="2828925"/>
+<a:ext cx="8229600" cy="771525"/>
+@@ 75 1
+<a:overrideClrMapping bg1="dk1" tx1="lt1" bg2="dk2" tx2="lt2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+
+=== slideLayout1.xml-7
+--- part < slideLayout1.xml-4
+@@ 30 2
+<a:off x="457200" y="2057400"/>
+<a:ext cx="8229600" cy="1371600"/>
+@@ 57 2
+<a:off x="457200" y="3771900"/>
+<a:ext cx="8229600" cy="1028700"/>
+
+=== slideLayout10.xml-1
+--- part < slideLayout1.xml-2
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="vertTx" preserve="1">
+<p:cSld name="Título e Texto Vertical">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{9DE59F5E-C9B8-85F2-D356-2424DB389847}"/>
+@@ 31 1
+<p:ph type="title"/>
+@@ 34 6
+<p:spPr/>
+@@ 41 6
+@+ 197 2
+@@ 57 1
+<p:cNvPr id="3" name="Espaço Reservado para Texto Vertical 2">
+@@ 60 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{1F683011-8ABA-C466-2B9E-EA1840F43A23}"/>
+@@ 68 1
+<p:ph type="body" orient="vert" idx="1"/>
+@@ 71 6
+<p:spPr/>
+@@ 78 39
+<a:bodyPr vert="eaVert"/>
+<a:lstStyle/>
+@@ 118 0
+<a:pPr lvl="0"/>
+@@ 120 1
+<a:t>Clique para editar os estilos de texto Mestres</a:t>
+@@ 123 0
+<a:p>
+<a:pPr lvl="1"/>
+@+ 118 2
+<a:t>Segundo nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="2"/>
+@+ 118 2
+<a:t>Terceiro nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="3"/>
+@+ 118 2
+<a:t>Quarto nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="4"/>
+@+ 118 2
+<a:t>Quinto nível</a:t>
+</a:r>
+</a:p>
+@@ 130 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{647E8218-18AC-AC26-E55E-85932D546F80}"/>
+@@ 159 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{2C180AEB-5893-2584-F6AD-7714FAB4A16A}"/>
+@@ 184 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{75135EBB-1052-A717-DCD6-6718474B4CD3}"/>
+@@ 211 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="1578148260"/>
+
+=== slideLayout11.xml-1
+--- part < slideLayout10.xml-1
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="vertTitleAndTx" preserve="1">
+<p:cSld name="Texto e Título Vertical">
+@@ 20 1
+<p:cNvPr id="2" name="Título Vertical 1">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{A76ADDB6-1B4E-CE12-4A8E-B07079E9F432}"/>
+@@ 31 1
+<p:ph type="title" orient="vert"/>
+@@ 34 1
+<p:spPr>
+<a:xfrm>
+<a:off x="8724900" y="365125"/>
+<a:ext cx="2628900" cy="5811838"/>
+</a:xfrm>
+</p:spPr>
+@@ 36 1
+<a:bodyPr vert="eaVert"/>
+@@ 51 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{C807FB53-49EC-A719-CF0C-7AE85E197957}"/>
+@@ 62 1
+<p:spPr>
+<a:xfrm>
+<a:off x="838200" y="365125"/>
+<a:ext cx="7734300" cy="5811838"/>
+</a:xfrm>
+</p:spPr>
+@@ 108 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{1109B9A9-7E84-967A-0125-024402EF7CB9}"/>
+@@ 137 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{7FE9CB77-70F7-78CB-A136-AC6D0111F492}"/>
+@@ 162 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{75E2D8FF-99FE-C36F-FAEA-04D108B9C8E1}"/>
+@@ 189 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="1878542212"/>
+
+=== slideLayout11.xml.rels-1
+--- part < presentation.xml.rels-3
+@@ 3 6
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+
+=== slideLayout2.xml-1
+--- part < slideLayout1.xml-7
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="obj" preserve="1">
+<p:cSld name="Title and Content">
+@@ 25 1
+<p:ph type="title"/>
+@@ 29 7
+@@ 52 1
+<p:ph idx="1"/>
+@@ 56 7
+
+=== slideLayout2.xml-2
+--- part < slideLayout10.xml-1
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="obj" preserve="1">
+<p:cSld name="Título e Conteúdo">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{E1E71299-65D0-2219-AF25-F7DBB0171676}"/>
+@@ 48 1
+<p:cNvPr id="3" name="Espaço Reservado para Conteúdo 2">
+@@ 51 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{75D570D3-FDE8-F651-24D1-F6D95C4B323A}"/>
+@@ 59 1
+<p:ph idx="1"/>
+@@ 64 1
+<a:bodyPr/>
+@@ 108 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{86C42201-4EF4-760A-9499-A5213BD9C520}"/>
+@@ 137 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{F46E97E0-50BC-8F86-FBEB-5BB318BF060C}"/>
+@@ 162 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{FACAC56C-01A6-3852-D564-4A75FC717BA7}"/>
+@@ 189 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="3569747491"/>
+
+=== slideLayout2.xml-3
+--- part < slideLayout2.xml-1
+@@ 61 1
+<a:overrideClrMapping bg1="dk1" tx1="lt1" bg2="dk2" tx2="lt2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+
+=== slideLayout3.xml-1
+--- part < slideLayout1.xml-2
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="secHead" preserve="1">
+<p:cSld name="Cabeçalho da Seção">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{C0FA97F2-3DF2-2145-42BA-955862EBDB70}"/>
+@@ 31 1
+<p:ph type="title"/>
+@@ 36 2
+<a:off x="831850" y="1709738"/>
+<a:ext cx="10515600" cy="2852737"/>
+@@ 43 1
+<a:lvl1pPr>
+@@ 57 1
+<p:cNvPr id="3" name="Espaço Reservado para Texto 2">
+@@ 60 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{05E4DED6-E17F-31B0-7E0F-C7B45B63D5E9}"/>
+@@ 68 1
+<p:ph type="body" idx="1"/>
+@@ 73 2
+<a:off x="831850" y="4589463"/>
+<a:ext cx="10515600" cy="1500187"/>
+@@ 80 1
+<a:lvl1pPr marL="0" indent="0">
+@@ 82 1
+<a:defRPr sz="2400">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 84 1
+<a:lvl2pPr marL="457200" indent="0">
+@@ 86 1
+<a:defRPr sz="2000">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 88 1
+<a:lvl3pPr marL="914400" indent="0">
+@@ 90 1
+<a:defRPr sz="1800">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 92 1
+<a:lvl4pPr marL="1371600" indent="0">
+@@ 94 1
+<a:defRPr sz="1600">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 96 1
+<a:lvl5pPr marL="1828800" indent="0">
+@@ 98 1
+<a:defRPr sz="1600">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 100 1
+<a:lvl6pPr marL="2286000" indent="0">
+@@ 102 1
+<a:defRPr sz="1600">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 104 1
+<a:lvl7pPr marL="2743200" indent="0">
+@@ 106 1
+<a:defRPr sz="1600">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 108 1
+<a:lvl8pPr marL="3200400" indent="0">
+@@ 110 1
+<a:defRPr sz="1600">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 112 1
+<a:lvl9pPr marL="3657600" indent="0">
+@@ 114 1
+<a:defRPr sz="1600">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+@@ 118 0
+<a:pPr lvl="0"/>
+@@ 120 1
+<a:t>Clique para editar os estilos de texto Mestres</a:t>
+@@ 130 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{DC9ED80E-AA5E-32E4-AB27-29A42A8995C0}"/>
+@@ 159 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{8E3B4C55-47A3-3B68-C075-761249EF5D3F}"/>
+@@ 184 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{94BC957C-3A77-9801-CB72-0700E96ED280}"/>
+@@ 211 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="1729361032"/>
+
+=== slideLayout3.xml-2
+--- part < slideLayout1.xml-7
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="twoObj" preserve="1">
+<p:cSld name="Two Content">
+@@ 25 1
+<p:ph type="title"/>
+@@ 29 0
+@+ 36 16
+<p:ph sz="half" idx="1"/>
+@+ 53 3
+@@ 30 2
+<a:off x="342900" y="2286000"/>
+<a:ext cx="2948940" cy="5943600"/>
+@@ 47 1
+<p:cNvPr id="4" name="Placeholder 4"/>
+@@ 52 1
+<p:ph sz="half" idx="2"/>
+@@ 57 2
+<a:off x="3566160" y="2286000"/>
+<a:ext cx="2948940" cy="5943600"/>
+
+=== slideLayout3.xml-3
+--- part < slideLayout3.xml-2
+@@ 50 2
+<a:off x="457200" y="1714500"/>
+<a:ext cx="3931920" cy="4457700"/>
+@@ 77 2
+<a:off x="4754880" y="1714500"/>
+<a:ext cx="3931920" cy="4457700"/>
+
+=== slideLayout3.xml-4
+--- part < slideLayout3.xml-3
+@@ 50 2
+<a:off x="548640" y="1714500"/>
+<a:ext cx="4718304" cy="4457700"/>
+@@ 77 2
+<a:off x="5705856" y="1714500"/>
+<a:ext cx="4718304" cy="4457700"/>
+
+=== slideLayout3.xml-5
+--- part < slideLayout3.xml-4
+@@ 50 2
+<a:off x="609600" y="1714500"/>
+<a:ext cx="5242560" cy="4457700"/>
+@@ 77 2
+<a:off x="6339840" y="1714500"/>
+<a:ext cx="5242560" cy="4457700"/>
+
+=== slideLayout3.xml-6
+--- part < slideLayout3.xml-5
+@@ 50 2
+<a:off x="457200" y="1285875"/>
+<a:ext cx="3931920" cy="3343275"/>
+@@ 77 2
+<a:off x="4754880" y="1285875"/>
+<a:ext cx="3931920" cy="3343275"/>
+
+=== slideLayout3.xml.rels-1
+--- part < slideLayout11.xml.rels-1
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+
+=== slideLayout4.xml-1
+--- part < slideLayout2.xml-2
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="twoObj" preserve="1">
+<p:cSld name="Duas Partes de Conteúdo">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{F1556821-E63D-F694-01E7-8036AF8742A2}"/>
+@@ 51 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{D1AA4327-DB3C-EB52-646D-9ACF9583A471}"/>
+@@ 59 1
+<p:ph sz="half" idx="1"/>
+@@ 62 1
+<p:spPr>
+<a:xfrm>
+<a:off x="838200" y="1825625"/>
+<a:ext cx="5181600" cy="4351338"/>
+</a:xfrm>
+</p:spPr>
+@@ 105 1
+<p:cNvPr id="4" name="Espaço Reservado para Conteúdo 3">
+@@ 108 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{792D56C9-660A-3B03-E770-D71E5B147BF7}"/>
+@@ 116 0
+<p:ph sz="half" idx="2"/>
+</p:nvPr>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="6172200" y="1825625"/>
+<a:ext cx="5181600" cy="4351338"/>
+</a:xfrm>
+</p:spPr>
+@+ 63 42
+<p:cNvPr id="5" name="Espaço Reservado para Data 4">
+@+ 160 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{0BA21F22-4A6A-E68F-A3F6-505294E7EE8A}"/>
+@+ 163 7
+@@ 134 1
+<p:cNvPr id="6" name="Espaço Reservado para Rodapé 5">
+@@ 137 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{D9D4D522-284A-BCB0-41DA-5DAD618A121B}"/>
+@@ 159 1
+<p:cNvPr id="7" name="Espaço Reservado para Número de Slide 6">
+@@ 162 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{60403405-2536-4619-6DC5-77417402D2B9}"/>
+@@ 189 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="2575974307"/>
+
+=== slideLayout4.xml-2
+--- part < slideLayout3.xml-6
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="titleOnly" preserve="1">
+<p:cSld name="Title Only">
+@@ 29 54
+
+=== slideLayout5.xml-1
+--- part < slideLayout3.xml-1
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="twoTxTwoObj" preserve="1">
+<p:cSld name="Comparação">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{8192B6AA-567C-F376-E2BB-D7101B745166}"/>
+@@ 36 2
+<a:off x="839788" y="365125"/>
+<a:ext cx="10515600" cy="1325563"/>
+@@ 41 0
+@+ 252 3
+@+ 48 12
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{39D7CB43-053D-BF6B-896F-A7FE3EF8E778}"/>
+@+ 61 12
+<a:off x="839788" y="1681163"/>
+<a:ext cx="5157787" cy="823912"/>
+@+ 75 3
+@@ 43 2
+@+ 80 2
+<a:defRPr sz="2400" b="1"/>
+@@ 46 0
+@+ 90 2
+<a:defRPr sz="2000" b="1"/>
+@+ 99 3
+<a:defRPr sz="1800" b="1"/>
+@+ 109 3
+<a:defRPr sz="1600" b="1"/>
+@+ 119 3
+<a:defRPr sz="1600" b="1"/>
+@+ 129 3
+<a:defRPr sz="1600" b="1"/>
+@+ 139 3
+<a:defRPr sz="1600" b="1"/>
+@+ 149 3
+<a:defRPr sz="1600" b="1"/>
+@+ 159 3
+<a:defRPr sz="1600" b="1"/>
+</a:lvl9pPr>
+@@ 48 0
+<a:pPr lvl="0"/>
+@@ 50 1
+<a:t>Clique para editar os estilos de texto Mestres</a:t>
+@@ 57 1
+<p:cNvPr id="4" name="Espaço Reservado para Conteúdo 3">
+@@ 60 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{AC204742-75B8-E02D-2761-BAFB3FAC6162}"/>
+@@ 68 1
+<p:ph sz="half" idx="2"/>
+@@ 73 2
+<a:off x="839788" y="2505075"/>
+<a:ext cx="5157787" cy="3684588"/>
+@@ 79 0
+<a:lstStyle/>
+@+ 171 7
+<a:p>
+<a:pPr lvl="1"/>
+@+ 173 2
+<a:t>Segundo nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="2"/>
+@+ 173 2
+<a:t>Terceiro nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="3"/>
+@+ 173 2
+<a:t>Quarto nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="4"/>
+@+ 173 2
+<a:t>Quinto nível</a:t>
+@+ 176 6
+<p:cNvPr id="5" name="Espaço Reservado para Texto 4">
+@+ 237 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{F4B27FDF-62AE-5616-7CAA-2E644D30845E}"/>
+@+ 240 7
+<p:ph type="body" sz="quarter" idx="3"/>
+@+ 69 4
+<a:off x="6172200" y="1681163"/>
+<a:ext cx="5183188" cy="823912"/>
+@+ 38 4
+@@ 82 7
+<a:defRPr sz="2400" b="1"/>
+@@ 92 7
+<a:defRPr sz="2000" b="1"/>
+@@ 102 7
+<a:defRPr sz="1800" b="1"/>
+@@ 112 7
+<a:defRPr sz="1600" b="1"/>
+@@ 122 7
+<a:defRPr sz="1600" b="1"/>
+@@ 132 7
+<a:defRPr sz="1600" b="1"/>
+@@ 142 7
+<a:defRPr sz="1600" b="1"/>
+@@ 152 7
+<a:defRPr sz="1600" b="1"/>
+@@ 162 7
+<a:defRPr sz="1600" b="1"/>
+@@ 182 1
+<p:cNvPr id="6" name="Espaço Reservado para Conteúdo 5">
+@@ 185 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{5E4F5FDB-F785-1E96-D154-D5222C265F4F}"/>
+@@ 193 0
+<p:ph sz="quarter" idx="4"/>
+@+ 69 4
+<a:off x="6172200" y="2505075"/>
+<a:ext cx="5183188" cy="3684588"/>
+@+ 75 4
+<a:lstStyle/>
+@+ 171 7
+<a:p>
+<a:pPr lvl="1"/>
+@+ 173 2
+<a:t>Segundo nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="2"/>
+@+ 173 2
+<a:t>Terceiro nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="3"/>
+@+ 173 2
+<a:t>Quarto nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="4"/>
+@+ 173 2
+<a:t>Quinto nível</a:t>
+@+ 176 6
+<p:cNvPr id="7" name="Espaço Reservado para Data 6">
+@+ 237 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{B4C1197D-C430-B228-7FAF-E10144935E4B}"/>
+@+ 240 7
+@@ 211 1
+<p:cNvPr id="8" name="Espaço Reservado para Rodapé 7">
+@@ 214 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{712FD72E-1C80-B22C-F05C-A11003F174B3}"/>
+@@ 236 1
+<p:cNvPr id="9" name="Espaço Reservado para Número de Slide 8">
+@@ 239 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{76E6AFF6-5E38-9121-2A20-EF9AE4DBE2D0}"/>
+@@ 266 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="3127765808"/>
+
+=== slideLayout6.xml-1
+--- part < slideLayout2.xml-2
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="titleOnly" preserve="1">
+<p:cSld name="Somente Título">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{F316ECF2-C6D3-C37A-86FC-78A2AD124E59}"/>
+@@ 48 58
+<p:cNvPr id="3" name="Espaço Reservado para Data 2">
+@@ 108 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{6AABD197-FABB-CE4C-A81D-C40605BD5FF1}"/>
+@@ 134 1
+<p:cNvPr id="4" name="Espaço Reservado para Rodapé 3">
+@@ 137 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{FCE4F2A3-3583-8B25-D82D-2312E852D6D3}"/>
+@@ 159 1
+<p:cNvPr id="5" name="Espaço Reservado para Número de Slide 4">
+@@ 162 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{0D6CF6C2-F71C-A35C-3AE3-B8FCE727B4BB}"/>
+@@ 189 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="135977317"/>
+
+=== slideLayout7.xml-1
+--- part < slideLayout6.xml-1
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">
+<p:cSld name="Em Branco">
+@@ 20 29
+<p:cNvPr id="2" name="Espaço Reservado para Data 1">
+@@ 51 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{C7CC8677-3F02-7126-9100-267DA96C0376}"/>
+@@ 77 1
+<p:cNvPr id="3" name="Espaço Reservado para Rodapé 2">
+@@ 80 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{F6FB7F7A-E996-178B-B571-C242FCD50CBA}"/>
+@@ 102 1
+<p:cNvPr id="4" name="Espaço Reservado para Número de Slide 3">
+@@ 105 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{940EBD4E-C74F-6B74-B25E-3441147663A3}"/>
+@@ 132 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="2109166585"/>
+
+=== slideLayout8.xml-1
+--- part < slideLayout5.xml-1
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="objTx" preserve="1">
+<p:cSld name="Conteúdo com Legenda">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{5447F1B3-A48E-5943-2087-046261687851}"/>
+@@ 36 2
+<a:off x="839788" y="457200"/>
+<a:ext cx="3932237" cy="1600200"/>
+@@ 41 2
+@+ 207 2
+<a:lvl1pPr>
+<a:defRPr sz="3200"/>
+</a:lvl1pPr>
+</a:lstStyle>
+@@ 53 1
+<p:cNvPr id="3" name="Espaço Reservado para Conteúdo 2">
+@@ 56 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{D28419FA-8B42-4198-29E8-51608E21A613}"/>
+@@ 64 1
+<p:ph idx="1"/>
+@@ 69 2
+<a:off x="5183188" y="987425"/>
+<a:ext cx="6172200" cy="4873625"/>
+@@ 74 1
+<a:bodyPr/>
+@@ 76 3
+<a:lvl1pPr>
+<a:defRPr sz="3200"/>
+@@ 80 3
+<a:lvl2pPr>
+<a:defRPr sz="2800"/>
+@@ 84 3
+<a:lvl3pPr>
+<a:defRPr sz="2400"/>
+@@ 88 3
+<a:lvl4pPr>
+<a:defRPr sz="2000"/>
+@@ 92 3
+<a:lvl5pPr>
+<a:defRPr sz="2000"/>
+@@ 96 3
+<a:lvl6pPr>
+<a:defRPr sz="2000"/>
+@@ 100 3
+<a:lvl7pPr>
+<a:defRPr sz="2000"/>
+@@ 104 3
+<a:lvl8pPr>
+<a:defRPr sz="2000"/>
+@@ 108 3
+<a:lvl9pPr>
+<a:defRPr sz="2000"/>
+@@ 120 27
+@@ 148 7
+@@ 186 1
+<p:cNvPr id="4" name="Espaço Reservado para Texto 3">
+@@ 189 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{4CC21B94-810F-7061-AFE5-9084F985C4FC}"/>
+@@ 197 1
+<p:ph type="body" sz="half" idx="2"/>
+@@ 202 2
+<a:off x="839788" y="2057400"/>
+<a:ext cx="3932237" cy="3811588"/>
+@@ 207 1
+<a:bodyPr/>
+@@ 211 1
+<a:defRPr sz="1600"/>
+@@ 215 1
+<a:defRPr sz="1400"/>
+@@ 219 1
+<a:defRPr sz="1200"/>
+@@ 223 1
+<a:defRPr sz="1000"/>
+@@ 227 1
+<a:defRPr sz="1000"/>
+@@ 231 1
+<a:defRPr sz="1000"/>
+@@ 235 1
+<a:defRPr sz="1000"/>
+@@ 239 1
+<a:defRPr sz="1000"/>
+@@ 243 1
+<a:defRPr sz="1000"/>
+@@ 257 63
+<p:cNvPr id="5" name="Espaço Reservado para Data 4">
+@@ 322 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{7B1D3D74-928D-9ADC-44B4-B9203DB303DB}"/>
+@@ 348 1
+<p:cNvPr id="6" name="Espaço Reservado para Rodapé 5">
+@@ 351 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{1DB42790-E391-05FE-96DA-1997F69A3FE9}"/>
+@@ 373 1
+<p:cNvPr id="7" name="Espaço Reservado para Número de Slide 6">
+@@ 376 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{92400237-CAE5-EEE5-B892-808D5C7369AC}"/>
+@@ 403 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="40933360"/>
+
+=== slideLayout9.xml-1
+--- part < slideLayout8.xml-1
+@@ 2 2
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="picTx" preserve="1">
+<p:cSld name="Imagem com Legenda">
+@@ 23 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{90C78D21-0A62-C865-36C6-879387F80D68}"/>
+@@ 57 1
+<p:cNvPr id="3" name="Espaço Reservado para Imagem 2">
+@@ 60 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{A0895ACF-4783-C8DF-2E9F-3267896EAFC4}"/>
+@@ 65 1
+<a:spLocks noGrp="1" noChangeAspect="1"/>
+@@ 68 1
+<p:ph type="pic" idx="1"/>
+@@ 80 1
+@+ 170 2
+@@ 83 1
+@+ 174 2
+@@ 86 1
+@+ 178 2
+@@ 89 1
+@+ 182 2
+@@ 92 1
+@+ 186 2
+@@ 95 1
+@+ 190 2
+@@ 98 1
+@+ 194 2
+@@ 101 1
+@+ 198 2
+@@ 104 1
+@+ 202 2
+@@ 109 33
+<a:endParaRPr lang="pt-BR"/>
+@@ 150 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{FF95BDA6-2933-7A18-E7A7-DE135D78B7A6}"/>
+@@ 221 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{AC0F2AF2-9436-8A51-6B36-11A169694354}"/>
+@@ 250 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{6AB27EB1-B8B8-A3AF-D70B-5F8BC24D847F}"/>
+@@ 275 1
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{715688FA-1E3E-7D0F-449E-51F616CD2AF5}"/>
+@@ 302 1
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="1806046993"/>
+
+=== slideMaster1.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:bg>
+<p:bgRef idx="1001">
+<a:schemeClr val="bg1"/>
+</p:bgRef>
+</p:bg>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="Espaço Reservado para Título 1">
+<a:extLst>
+<a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}">
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{22C41896-0F8A-C813-3FAA-0231C9777DF2}"/>
+</a:ext>
+</a:extLst>
+</p:cNvPr>
+<p:cNvSpPr>
+<a:spLocks noGrp="1"/>
+</p:cNvSpPr>
+<p:nvPr>
+<p:ph type="title"/>
+</p:nvPr>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="838200" y="365125"/>
+<a:ext cx="10515600" cy="1325563"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</p:spPr>
+<p:txBody>
+<a:bodyPr vert="horz" lIns="91440" tIns="45720" rIns="91440" bIns="45720" rtlCol="0" anchor="ctr">
+<a:normAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr lang="pt-BR"/>
+<a:t>Clique para editar o título Mestre</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="Espaço Reservado para Texto 2">
+@+ 26 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{107068AC-2DBA-3E83-E1D4-D38D333FBAA8}"/>
+@+ 29 7
+<p:ph type="body" idx="1"/>
+@+ 37 4
+<a:off x="838200" y="1825625"/>
+<a:ext cx="10515600" cy="4351338"/>
+@+ 43 6
+<a:bodyPr vert="horz" lIns="91440" tIns="45720" rIns="91440" bIns="45720" rtlCol="0">
+@+ 50 4
+<a:pPr lvl="0"/>
+@+ 54 2
+<a:t>Clique para editar os estilos de texto Mestres</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="1"/>
+@+ 93 2
+<a:t>Segundo nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="2"/>
+@+ 100 2
+<a:t>Terceiro nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="3"/>
+@+ 107 2
+<a:t>Quarto nível</a:t>
+</a:r>
+</a:p>
+<a:p>
+<a:pPr lvl="4"/>
+@+ 114 2
+<a:t>Quinto nível</a:t>
+@+ 57 6
+<p:cNvPr id="4" name="Espaço Reservado para Data 3">
+@+ 64 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{7C7431B0-C7C7-348B-2549-C40346A17BBB}"/>
+@+ 67 7
+<p:ph type="dt" sz="half" idx="2"/>
+@+ 75 4
+<a:off x="838200" y="6356350"/>
+<a:ext cx="2743200" cy="365125"/>
+@+ 81 6
+<a:bodyPr vert="horz" lIns="91440" tIns="45720" rIns="91440" bIns="45720" rtlCol="0" anchor="ctr"/>
+<a:lstStyle>
+<a:lvl1pPr algn="l">
+<a:defRPr sz="1200">
+<a:solidFill>
+<a:schemeClr val="tx1">
+<a:tint val="82000"/>
+</a:schemeClr>
+</a:solidFill>
+</a:defRPr>
+</a:lvl1pPr>
+</a:lstStyle>
+<a:p>
+<a:fld id="{4742E070-39A5-47CF-AB87-A071D25EEDC3}" type="datetimeFigureOut">
+<a:rPr lang="pt-BR" smtClean="0"/>
+<a:t>18/11/2026</a:t>
+</a:fld>
+<a:endParaRPr lang="pt-BR"/>
+@+ 125 5
+<p:cNvPr id="5" name="Espaço Reservado para Rodapé 4">
+@+ 131 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{3EF534B9-0FEA-05BA-3412-13CEE56523D9}"/>
+@+ 134 7
+<p:ph type="ftr" sz="quarter" idx="3"/>
+@+ 142 4
+<a:off x="4038600" y="6356350"/>
+<a:ext cx="4114800" cy="365125"/>
+@+ 148 8
+<a:lvl1pPr algn="ctr">
+@+ 157 10
+@+ 171 6
+<p:cNvPr id="6" name="Espaço Reservado para Número de Slide 5">
+@+ 178 2
+<a16:creationId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" id="{75FF0B66-1F9E-D9F5-7471-5E039553415C}"/>
+@+ 181 7
+<p:ph type="sldNum" sz="quarter" idx="4"/>
+@+ 189 4
+<a:off x="8610600" y="6356350"/>
+@+ 147 9
+<a:lvl1pPr algn="r">
+@+ 204 10
+<a:fld id="{DBBA9DE4-E0E5-4311-BA1C-2D00743E4BFE}" type="slidenum">
+<a:rPr lang="pt-BR" smtClean="0"/>
+<a:t>‹nº›</a:t>
+@+ 170 5
+</p:spTree>
+<p:extLst>
+<p:ext uri="{BB962C8B-B14F-4D97-AF65-F5344CB8AC3E}">
+<p14:creationId xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="1735002669"/>
+</p:ext>
+</p:extLst>
+</p:cSld>
+<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+<p:sldLayoutIdLst>
+<p:sldLayoutId id="2147483649" r:id="rId1"/>
+<p:sldLayoutId id="2147483650" r:id="rId2"/>
+<p:sldLayoutId id="2147483651" r:id="rId3"/>
+<p:sldLayoutId id="2147483652" r:id="rId4"/>
+<p:sldLayoutId id="2147483653" r:id="rId5"/>
+<p:sldLayoutId id="2147483654" r:id="rId6"/>
+<p:sldLayoutId id="2147483655" r:id="rId7"/>
+<p:sldLayoutId id="2147483656" r:id="rId8"/>
+<p:sldLayoutId id="2147483657" r:id="rId9"/>
+<p:sldLayoutId id="2147483658" r:id="rId10"/>
+<p:sldLayoutId id="2147483659" r:id="rId11"/>
+</p:sldLayoutIdLst>
+<p:txStyles>
+<p:titleStyle>
+<a:lvl1pPr algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+<a:lnSpc>
+<a:spcPct val="90000"/>
+</a:lnSpc>
+<a:spcBef>
+<a:spcPct val="0"/>
+</a:spcBef>
+<a:buNone/>
+<a:defRPr sz="4400" kern="1200">
+<a:solidFill>
+<a:schemeClr val="tx1"/>
+</a:solidFill>
+<a:latin typeface="+mj-lt"/>
+<a:ea typeface="+mj-ea"/>
+<a:cs typeface="+mj-cs"/>
+@+ 253 2
+</p:titleStyle>
+<p:bodyStyle>
+<a:lvl1pPr marL="228600" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 289 4
+<a:spcPts val="1000"/>
+</a:spcBef>
+<a:buFont typeface="Arial" panose="020B0604020202020204" pitchFamily="34" charset="0"/>
+<a:buChar char="•"/>
+<a:defRPr sz="2800" kern="1200">
+@+ 297 3
+<a:latin typeface="+mn-lt"/>
+<a:ea typeface="+mn-ea"/>
+<a:cs typeface="+mn-cs"/>
+@+ 303 2
+<a:lvl2pPr marL="685800" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 308 4
+<a:spcPts val="500"/>
+@+ 313 3
+<a:defRPr sz="2400" kern="1200">
+@+ 317 7
+</a:lvl2pPr>
+<a:lvl3pPr marL="1143000" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 326 8
+<a:defRPr sz="2000" kern="1200">
+@+ 335 7
+</a:lvl3pPr>
+<a:lvl4pPr marL="1600200" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 344 8
+<a:defRPr sz="1800" kern="1200">
+@+ 353 7
+</a:lvl4pPr>
+<a:lvl5pPr marL="2057400" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 362 16
+</a:lvl5pPr>
+<a:lvl6pPr marL="2514600" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 380 16
+</a:lvl6pPr>
+<a:lvl7pPr marL="2971800" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 398 16
+</a:lvl7pPr>
+<a:lvl8pPr marL="3429000" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 416 16
+</a:lvl8pPr>
+<a:lvl9pPr marL="3886200" indent="-228600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 434 16
+</a:lvl9pPr>
+</p:bodyStyle>
+<p:otherStyle>
+<a:defPPr>
+<a:defRPr lang="pt-BR"/>
+</a:defPPr>
+<a:lvl1pPr marL="0" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 460 8
+</a:lvl1pPr>
+<a:lvl2pPr marL="457200" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 475 8
+</a:lvl2pPr>
+<a:lvl3pPr marL="914400" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 485 8
+</a:lvl3pPr>
+<a:lvl4pPr marL="1371600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 370 9
+<a:lvl5pPr marL="1828800" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 388 9
+<a:lvl6pPr marL="2286000" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 406 9
+<a:lvl7pPr marL="2743200" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 424 9
+<a:lvl8pPr marL="3200400" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 442 9
+<a:lvl9pPr marL="3657600" algn="l" defTabSz="914400" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1">
+@+ 460 9
+</p:otherStyle>
+</p:txStyles>
+</p:sldMaster>
+
+=== slideMaster1.xml.rels-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout8.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout3.xml"/>
+<Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout7.xml"/>
+<Relationship Id="rId12" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout2.xml"/>
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout6.xml"/>
+<Relationship Id="rId11" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout11.xml"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout5.xml"/>
+<Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout10.xml"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout4.xml"/>
+<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout9.xml"/>
+</Relationships>
+
+=== slideMaster1.xml.rels-2
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout2.xml"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout3.xml"/>
+</Relationships>
+
+=== slideMaster1.xml.rels-3
+--- part < slideMaster1.xml.rels-2
+@@ 7 0
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout4.xml"/>
+
+=== styles.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:docDefaults>
+<w:rPrDefault>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="pt-BR" w:eastAsia="en-US" w:bidi="ar-SA"/>
+</w:rPr>
+</w:rPrDefault>
+<w:pPrDefault>
+<w:pPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+</w:pPrDefault>
+</w:docDefaults>\n
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+<w:name w:val="Normal"/>
+<w:qFormat/>
+</w:style>\n
+<w:style w:type="character" w:default="1" w:styleId="DefaultParagraphFont">
+<w:name w:val="Default Paragraph Font"/>
+<w:uiPriority w:val="1"/>
+<w:semiHidden/>
+<w:unhideWhenUsed/>
+</w:style>\n
+<w:style w:type="table" w:default="1" w:styleId="TableNormal">
+<w:name w:val="Normal Table"/>
+<w:uiPriority w:val="99"/>
+@+ 25 2
+<w:tblPr>
+<w:tblInd w:w="0" w:type="dxa"/>
+<w:tblCellMar>
+<w:top w:w="0" w:type="dxa"/>
+<w:left w:w="108" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+</w:style>\n
+<w:style w:type="table" w:styleId="TableGrid">
+<w:name w:val="Table Grid"/>
+<w:basedOn w:val="TableNormal"/>
+<w:uiPriority w:val="39"/>
+@+ 13 3
+<w:tblPr>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+</w:style>\n
+\n
+</w:styles>
+
+=== styles.xml-10
+--- part < styles.xml-1
+@@ 6 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+
+=== styles.xml-11
+--- part < styles.xml-10
+@@ 6 1
+<w:rFonts w:ascii="Carlito" w:hAnsi="Carlito" w:cs="Carlito"/>
+
+=== styles.xml-12
+--- part < styles.xml-11
+@@ 6 1
+<w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:cs="Liberation Sans"/>
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/>
+
+=== styles.xml-13
+--- part < styles.xml-11
+@@ 6 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+
+=== styles.xml-14
+--- part < styles.xml-13
+@@ 6 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:cs="Aptos"/>
+
+=== styles.xml-15
+--- part < styles.xml-1
+@@ 7 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+
+=== styles.xml-16
+--- part < styles.xml-1
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="FootnoteText">
+<w:name w:val="footnote text"/>
+<w:basedOn w:val="Normal"/>
+@+ 47 3
+<w:rPr>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:styleId="FootnoteReference">
+<w:name w:val="footnote reference"/>
+<w:rPr>
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+</w:style>\n
+
+=== styles.xml-17
+--- part < styles.xml-14
+@@ 6 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+
+=== styles.xml-18
+--- part < styles.xml-12
+@@ 9 1
+<w:lang w:val="es-ES" w:eastAsia="en-US" w:bidi="ar-SA"/>
+
+=== styles.xml-19
+--- part < styles.xml-17
+@@ 6 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+
+=== styles.xml-2
+--- part < styles.xml-19
+@@ 6 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+
+=== styles.xml-20
+--- part < styles.xml-2
+@@ 6 3
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+
+=== styles.xml-21
+--- part < styles.xml-2
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="MS Mincho" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 9 1
+<w:lang w:val="pt-BR" w:eastAsia="zh-CN" w:bidi="ar-SA"/>
+
+=== styles.xml-22
+--- part < styles.xml-15
+@@ 7 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+
+=== styles.xml-23
+--- part < styles.xml-2
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/>
+
+=== styles.xml-24
+--- part < styles.xml-2
+@@ 6 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+
+=== styles.xml-25
+--- part < styles.xml-21
+@@ 9 1
+<w:lang w:val="pt-BR" w:eastAsia="ja-JP" w:bidi="ar-SA"/>
+
+=== styles.xml-26
+--- part < styles.xml-25
+@@ 9 1
+<w:lang w:val="pt-BR" w:eastAsia="ko-KR" w:bidi="ar-SA"/>
+
+=== styles.xml-27
+--- part < styles.xml-26
+@@ 9 1
+<w:lang w:val="pt-BR" w:eastAsia="pt-BR" w:bidi="ar-SA"/>
+
+=== styles.xml-28
+--- part < styles.xml-22
+@@ 7 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+
+=== styles.xml-29
+--- part < styles.xml-1
+@@ 14 1
+<w:spacing w:after="120" w:line="240" w:lineRule="auto"/>
+
+=== styles.xml-3
+--- part < styles.xml-18
+@@ 9 1
+<w:lang w:val="pt-BR" w:eastAsia="en-US" w:bidi="ar-SA"/>
+
+=== styles.xml-30
+--- part < styles.xml-29
+@@ 14 1
+<w:spacing w:after="160" w:line="240" w:lineRule="auto"/>
+
+=== styles.xml-31
+--- part < styles.xml-23
+@@ 14 1
+<w:spacing w:after="0" w:line="360" w:lineRule="auto"/>
+
+=== styles.xml-32
+--- part < styles.xml-2
+@@ 14 1
+<w:spacing w:after="120" w:line="240" w:lineRule="auto"/>
+
+=== styles.xml-33
+--- part < styles.xml-3
+@@ 6 1
+<w:rFonts w:ascii="Century Gothic" w:hAnsi="Century Gothic" w:cs="Century Gothic"/>
+
+=== styles.xml-34
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:docDefaults>
+<w:rPrDefault>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Times New Roman"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="pt-BR" w:eastAsia="en-US" w:bidi="ar-SA"/>
+</w:rPr>
+</w:rPrDefault>
+<w:pPrDefault>
+<w:pPr>
+<w:spacing w:after="160" w:line="259" w:lineRule="auto"/>
+</w:pPr>
+</w:pPrDefault>
+</w:docDefaults>
+<w:latentStyles w:defLockedState="0" w:defUIPriority="99" w:defSemiHidden="0" w:defUnhideWhenUsed="0" w:defQFormat="0" w:count="376">
+<w:lsdException w:name="Normal" w:uiPriority="0" w:qFormat="1"/>
+<w:lsdException w:name="heading 1" w:uiPriority="9" w:qFormat="1"/>
+<w:lsdException w:name="toc 1" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+</w:latentStyles>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+<w:name w:val="Normal"/>
+<w:qFormat/>
+</w:style>
+<w:style w:type="character" w:default="1" w:styleId="Fontepargpadro">
+<w:name w:val="Default Paragraph Font"/>
+<w:uiPriority w:val="1"/>
+<w:semiHidden/>
+</w:style>
+<w:style w:type="table" w:default="1" w:styleId="Tabelanormal">
+<w:name w:val="Normal Table"/>
+<w:uiPriority w:val="99"/>
+<w:semiHidden/>
+<w:tblPr>
+<w:tblInd w:w="0" w:type="dxa"/>
+<w:tblCellMar>
+<w:top w:w="0" w:type="dxa"/>
+<w:left w:w="108" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+</w:style>
+<w:style w:type="numbering" w:default="1" w:styleId="Semlista">
+<w:name w:val="No List"/>
+@+ 34 2
+</w:style>
+</w:styles>
+
+=== styles.xml-4
+--- part < styles.xml-16
+@@ 7 2
+@+ 68 2
+@@ 61 17
+\n
+
+=== styles.xml-5
+--- part < styles.xml-20
+@@ 7 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+
+=== styles.xml-6
+--- part < styles.xml-32
+@@ 14 1
+<w:spacing w:after="160" w:line="259" w:lineRule="auto"/>
+
+=== styles.xml-7
+--- part < styles.xml-5
+@@ 6 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+
+=== styles.xml-8
+--- part < styles.xml-7
+@@ 6 1
+<w:rFonts w:ascii="Calibri Light" w:hAnsi="Calibri Light" w:cs="Calibri Light"/>
+
+=== styles.xml-9
+--- part < styles.xml-6
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+
+=== theme1.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Tema do Office">
+<a:themeElements>
+<a:clrScheme name="Office">
+<a:dk1>
+<a:sysClr val="windowText" lastClr="000000"/>
+</a:dk1>
+<a:lt1>
+<a:sysClr val="window" lastClr="FFFFFF"/>
+</a:lt1>
+<a:dk2>
+<a:srgbClr val="0E2841"/>
+</a:dk2>
+<a:lt2>
+<a:srgbClr val="E8E8E8"/>
+</a:lt2>
+<a:accent1>
+<a:srgbClr val="156082"/>
+</a:accent1>
+<a:accent2>
+<a:srgbClr val="E97132"/>
+</a:accent2>
+<a:accent3>
+<a:srgbClr val="196B24"/>
+</a:accent3>
+<a:accent4>
+<a:srgbClr val="0F9ED5"/>
+</a:accent4>
+<a:accent5>
+<a:srgbClr val="A02B93"/>
+</a:accent5>
+<a:accent6>
+<a:srgbClr val="4EA72E"/>
+</a:accent6>
+<a:hlink>
+<a:srgbClr val="467886"/>
+</a:hlink>
+<a:folHlink>
+<a:srgbClr val="96607D"/>
+</a:folHlink>
+</a:clrScheme>
+<a:fontScheme name="Office">
+<a:majorFont>
+<a:latin typeface="Aptos Display" panose="02110004020202020204"/>
+<a:ea typeface=""/>
+<a:cs typeface=""/>
+<a:font script="Jpan" typeface="游ゴシック Light"/>
+<a:font script="Hang" typeface="맑은 고딕"/>
+<a:font script="Hans" typeface="等线 Light"/>
+<a:font script="Hant" typeface="新細明體"/>
+<a:font script="Arab" typeface="Times New Roman"/>
+<a:font script="Hebr" typeface="Times New Roman"/>
+<a:font script="Thai" typeface="Angsana New"/>
+<a:font script="Ethi" typeface="Nyala"/>
+<a:font script="Beng" typeface="Vrinda"/>
+<a:font script="Gujr" typeface="Shruti"/>
+<a:font script="Khmr" typeface="MoolBoran"/>
+<a:font script="Knda" typeface="Tunga"/>
+<a:font script="Guru" typeface="Raavi"/>
+<a:font script="Cans" typeface="Euphemia"/>
+<a:font script="Cher" typeface="Plantagenet Cherokee"/>
+<a:font script="Yiii" typeface="Microsoft Yi Baiti"/>
+<a:font script="Tibt" typeface="Microsoft Himalaya"/>
+<a:font script="Thaa" typeface="MV Boli"/>
+<a:font script="Deva" typeface="Mangal"/>
+<a:font script="Telu" typeface="Gautami"/>
+<a:font script="Taml" typeface="Latha"/>
+<a:font script="Syrc" typeface="Estrangelo Edessa"/>
+<a:font script="Orya" typeface="Kalinga"/>
+<a:font script="Mlym" typeface="Kartika"/>
+<a:font script="Laoo" typeface="DokChampa"/>
+<a:font script="Sinh" typeface="Iskoola Pota"/>
+<a:font script="Mong" typeface="Mongolian Baiti"/>
+<a:font script="Viet" typeface="Times New Roman"/>
+<a:font script="Uigh" typeface="Microsoft Uighur"/>
+<a:font script="Geor" typeface="Sylfaen"/>
+<a:font script="Armn" typeface="Arial"/>
+<a:font script="Bugi" typeface="Leelawadee UI"/>
+<a:font script="Bopo" typeface="Microsoft JhengHei"/>
+<a:font script="Java" typeface="Javanese Text"/>
+<a:font script="Lisu" typeface="Segoe UI"/>
+<a:font script="Mymr" typeface="Myanmar Text"/>
+<a:font script="Nkoo" typeface="Ebrima"/>
+<a:font script="Olck" typeface="Nirmala UI"/>
+<a:font script="Osma" typeface="Ebrima"/>
+<a:font script="Phag" typeface="Phagspa"/>
+<a:font script="Syrn" typeface="Estrangelo Edessa"/>
+<a:font script="Syrj" typeface="Estrangelo Edessa"/>
+<a:font script="Syre" typeface="Estrangelo Edessa"/>
+<a:font script="Sora" typeface="Nirmala UI"/>
+<a:font script="Tale" typeface="Microsoft Tai Le"/>
+<a:font script="Talu" typeface="Microsoft New Tai Lue"/>
+<a:font script="Tfng" typeface="Ebrima"/>
+</a:majorFont>
+<a:minorFont>
+<a:latin typeface="Aptos" panose="02110004020202020204"/>
+@+ 45 2
+<a:font script="Jpan" typeface="游ゴシック"/>
+<a:font script="Hang" typeface="맑은 고딕"/>
+<a:font script="Hans" typeface="等线"/>
+<a:font script="Hant" typeface="新細明體"/>
+<a:font script="Arab" typeface="Arial"/>
+<a:font script="Hebr" typeface="Arial"/>
+<a:font script="Thai" typeface="Cordia New"/>
+@+ 54 3
+<a:font script="Khmr" typeface="DaunPenh"/>
+@+ 58 16
+<a:font script="Viet" typeface="Arial"/>
+@+ 75 19
+</a:minorFont>
+</a:fontScheme>
+<a:fmtScheme name="Office">
+<a:fillStyleLst>
+<a:solidFill>
+<a:schemeClr val="phClr"/>
+</a:solidFill>
+<a:gradFill rotWithShape="1">
+<a:gsLst>
+<a:gs pos="0">
+<a:schemeClr val="phClr">
+<a:lumMod val="110000"/>
+<a:satMod val="105000"/>
+<a:tint val="67000"/>
+</a:schemeClr>
+</a:gs>
+<a:gs pos="50000">
+<a:schemeClr val="phClr">
+<a:lumMod val="105000"/>
+<a:satMod val="103000"/>
+<a:tint val="73000"/>
+</a:schemeClr>
+</a:gs>
+<a:gs pos="100000">
+@+ 163 2
+<a:satMod val="109000"/>
+<a:tint val="81000"/>
+</a:schemeClr>
+</a:gs>
+</a:gsLst>
+<a:lin ang="5400000" scaled="0"/>
+</a:gradFill>
+@+ 153 4
+<a:satMod val="103000"/>
+<a:lumMod val="102000"/>
+<a:tint val="94000"/>
+@+ 160 4
+<a:satMod val="110000"/>
+<a:lumMod val="100000"/>
+<a:shade val="100000"/>
+@+ 167 4
+<a:lumMod val="99000"/>
+<a:satMod val="120000"/>
+<a:shade val="78000"/>
+@+ 174 5
+</a:fillStyleLst>
+<a:lnStyleLst>
+<a:ln w="12700" cap="flat" cmpd="sng" algn="ctr">
+@+ 150 3
+<a:prstDash val="solid"/>
+<a:miter lim="800000"/>
+</a:ln>
+<a:ln w="19050" cap="flat" cmpd="sng" algn="ctr">
+@+ 208 6
+<a:ln w="25400" cap="flat" cmpd="sng" algn="ctr">
+@+ 215 6
+</a:lnStyleLst>
+<a:effectStyleLst>
+<a:effectStyle>
+<a:effectLst/>
+</a:effectStyle>
+@+ 230 3
+<a:effectStyle>
+<a:effectLst>
+<a:outerShdw blurRad="57150" dist="19050" dir="5400000" algn="ctr" rotWithShape="0">
+<a:srgbClr val="000000">
+<a:alpha val="63000"/>
+</a:srgbClr>
+</a:outerShdw>
+</a:effectLst>
+</a:effectStyle>
+</a:effectStyleLst>
+<a:bgFillStyleLst>
+@+ 222 3
+<a:solidFill>
+<a:schemeClr val="phClr">
+<a:tint val="95000"/>
+<a:satMod val="170000"/>
+</a:schemeClr>
+@+ 152 5
+<a:tint val="93000"/>
+<a:satMod val="150000"/>
+<a:shade val="98000"/>
+<a:lumMod val="102000"/>
+@+ 186 4
+<a:tint val="98000"/>
+<a:satMod val="130000"/>
+<a:shade val="90000"/>
+<a:lumMod val="103000"/>
+@+ 193 4
+<a:shade val="63000"/>
+<a:satMod val="120000"/>
+@+ 200 5
+</a:bgFillStyleLst>
+</a:fmtScheme>
+</a:themeElements>
+<a:objectDefaults>
+<a:lnDef>
+<a:spPr/>
+<a:bodyPr/>
+<a:lstStyle/>
+<a:style>
+<a:lnRef idx="2">
+<a:schemeClr val="accent1"/>
+</a:lnRef>
+<a:fillRef idx="0">
+<a:schemeClr val="accent1"/>
+</a:fillRef>
+<a:effectRef idx="1">
+<a:schemeClr val="accent1"/>
+</a:effectRef>
+<a:fontRef idx="minor">
+<a:schemeClr val="tx1"/>
+</a:fontRef>
+</a:style>
+</a:lnDef>
+</a:objectDefaults>
+<a:extraClrSchemeLst/>
+<a:extLst>
+<a:ext uri="{05A4C25C-085E-4340-85A3-A5531E510DB2}">
+<thm15:themeFamily xmlns:thm15="http://schemas.microsoft.com/office/thememl/2012/main" name="Office Theme" id="{2E142A2C-CD16-42D6-873A-C26D2A0506FA}" vid="{1BDDFF52-6CD6-40A5-AB3C-68EB2F1E4D0A}"/>
+</a:ext>
+</a:extLst>
+</a:theme>
+
+=== theme1.xml-2
+--- part < theme1.xml-1
+@@ 53 1
+<a:font script="Thai" typeface="Tahoma"/>
+@@ 96 1
+<a:latin typeface="Aptos Narrow" panose="02110004020202020204"/>
+@@ 105 1
+<a:font script="Thai" typeface="Tahoma"/>
+
+=== viewProps.xml-1
+--- part
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<p:viewPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:gridSpacing cx="72008" cy="72008"/>
+</p:viewPr>

@@ -139,6 +139,12 @@ turn them into the Rust tables. New rules are measured in the reference applicat
 land in the crate with its test, and are recorded in the crate's module record
 (`core/docs/modules/`).
 
+What Office answered stays in the repository as text: `core/tests/corpus/` holds the
+documents and the answers, `cargo conformance` (from `core/`) compares the engines with
+them in seconds on any machine, and CI does the same. A comparison with Office starts
+there: `tools/conformance/office.mjs` asks Office about the documents of a group, stores
+the answer and deletes the files it made (`core/tests/corpus/README.md`).
+
 ## Web components (npm)
 
 All packages ship with the SAME version (currently 0.11.0), including the NuGet ones.

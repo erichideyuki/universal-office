@@ -1,0 +1,486 @@
+uo-corpus 1
+
+=== b26-en-US
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+<w:multiLevelType w:val="multilevel"/>
+@@ 7 2
+<w:numFmt w:val="cardinalText"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@@ 15 0
+<w:abstractNum w:abstractNumId="2">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="21"/>
+<w:numFmt w:val="cardinalText"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="3">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="112"/>
+<w:numFmt w:val="cardinalText"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="4">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="1000"/>
+<w:numFmt w:val="cardinalText"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="5">
+<w:multiLevelType w:val="multilevel"/>
+@+ 5 2
+<w:numFmt w:val="ordinalText"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="6">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="21"/>
+<w:numFmt w:val="ordinalText"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="7">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="112"/>
+<w:numFmt w:val="ordinalText"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="8">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="1000"/>
+<w:numFmt w:val="ordinalText"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="9">
+<w:multiLevelType w:val="multilevel"/>
+@+ 5 2
+<w:numFmt w:val="ordinal"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="10">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="21"/>
+<w:numFmt w:val="ordinal"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="11">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="112"/>
+<w:numFmt w:val="ordinal"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+<w:abstractNum w:abstractNumId="12">
+<w:multiLevelType w:val="multilevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="1000"/>
+<w:numFmt w:val="ordinal"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1"/>
+@+ 9 6
+@@ 17 0
+</w:num>
+<w:num w:numId="2">
+<w:abstractNumId w:val="2"/>
+</w:num>
+<w:num w:numId="3">
+<w:abstractNumId w:val="3"/>
+</w:num>
+<w:num w:numId="4">
+<w:abstractNumId w:val="4"/>
+</w:num>
+<w:num w:numId="5">
+<w:abstractNumId w:val="5"/>
+</w:num>
+<w:num w:numId="6">
+<w:abstractNumId w:val="6"/>
+</w:num>
+<w:num w:numId="7">
+<w:abstractNumId w:val="7"/>
+</w:num>
+<w:num w:numId="8">
+<w:abstractNumId w:val="8"/>
+</w:num>
+<w:num w:numId="9">
+<w:abstractNumId w:val="9"/>
+</w:num>
+<w:num w:numId="10">
+<w:abstractNumId w:val="10"/>
+</w:num>
+<w:num w:numId="11">
+<w:abstractNumId w:val="11"/>
+</w:num>
+<w:num w:numId="12">
+<w:abstractNumId w:val="12"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 311
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 319 5
+<w:t xml:space="preserve">car1 Hxg</w:t>
+@@ 328 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="2"/>
+</w:numPr>
+@@ 333 5
+<w:t xml:space="preserve">car21 Hxg</w:t>
+@@ 342 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="3"/>
+</w:numPr>
+@@ 347 5
+<w:t xml:space="preserve">car112 Hxg</w:t>
+@@ 356 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="4"/>
+</w:numPr>
+@@ 361 5
+<w:t xml:space="preserve">car1000 Hxg</w:t>
+@@ 370 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="5"/>
+</w:numPr>
+@@ 375 5
+<w:t xml:space="preserve">ord1 Hxg</w:t>
+@@ 384 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="6"/>
+</w:numPr>
+@@ 389 5
+<w:t xml:space="preserve">ord21 Hxg</w:t>
+@@ 398 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="7"/>
+</w:numPr>
+@@ 403 5
+<w:t xml:space="preserve">ord112 Hxg</w:t>
+@@ 412 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="8"/>
+</w:numPr>
+@@ 417 5
+<w:t xml:space="preserve">ord1000 Hxg</w:t>
+@@ 426 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="9"/>
+</w:numPr>
+@@ 431 5
+<w:t xml:space="preserve">ord1 Hxg</w:t>
+@@ 440 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="10"/>
+</w:numPr>
+@@ 445 5
+<w:t xml:space="preserve">ord21 Hxg</w:t>
+@@ 454 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="11"/>
+</w:numPr>
+@@ 459 5
+<w:t xml:space="preserve">ord112 Hxg</w:t>
+@@ 468 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="12"/>
+</w:numPr>
+@@ 473 5
+<w:t xml:space="preserve">ord1000 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 170.43 11.04 Onecar1Hxg
+l 93.86 = 213.16 = Twenty-onecar21Hxg
+l 106.46 = 260.39 = Onehundredtwelvecar112Hxg
+l 119.18 = 237.04 = Onethousandcar1000Hxg
+l 131.78 = 171.64 = Firstord1Hxg
+l 144.38 = 213.2 = Twenty-firstord21Hxg
+l 157.1 = 261.55 = Onehundredtwelfthord112Hxg
+l 169.7 = 246.91 = Onethousandthord1000Hxg
+l 182.42 = 164.92 = 1stord1Hxg
+l 195.02 = 177.2 = 21stord21Hxg
+l 207.62 = 190 = 112thord112Hxg
+l 220.34 = 202.27 = 1000thord1000Hxg
+
+=== b26-es-ES
+--- word/numbering.xml = b26-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-18
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b26-en-US
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 169.83 11.04 Unocar1Hxg
+l 93.86 = 201.64 = Veintiunocar21Hxg
+l 106.46 = 220.64 = Cientodocecar112Hxg
+l 119.18 = 182.08 = Milcar1000Hxg
+l 131.78 = 188.68 = Primeroord1Hxg
+l 144.38 = 242.03 = Vigésimoprimeroord21Hxg
+l 157.1 = 271.99 = Centésimoduodécimoord112Hxg
+l 169.7 = 211.99 = Milésimoord1000Hxg
+l 182.42 = 160.36 = 1ºord1Hxg
+l 195.02 = 172.64 = 21ºord21Hxg
+l 207.62 = 184.84 = 112ºord112Hxg
+l 220.34 = 197.11 = 1000ºord1000Hxg
+
+=== b26-lvlrpr-en-US
+--- word/numbering.xml < b26-en-US
+@@ 11 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 24 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 37 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 50 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 63 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 76 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 89 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 102 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 115 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 128 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 141 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 154 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b26-en-US
+--- !office < b26-es-ES
+@@ 3 3
+l 81.12 103.1 166.71 11.04 Umcar1Hxg
+l 93.86 = 208.36 = Vinteeumcar21Hxg
+l 106.46 = 227.36 = Centoedozecar112Hxg
+@@ 7 3
+l 131.78 = 191.2 = Primeiroord1Hxg
+l 144.38 = 244.43 = Vigésimoprimeiroord21Hxg
+l 157.1 = 298.87 = Centésimodécimosegundoord112Hxg
+
+=== b26-mark-en-US
+--- word/numbering.xml = b26-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b26-en-US
+@@ 10 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 21 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 32 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 43 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 54 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 65 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 76 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 87 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 98 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 109 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 120 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 131 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+--- !office = b26-en-US
+
+=== b26-mark-es-ES
+--- word/numbering.xml = b26-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b26-mark-en-US
+@@ 11 1
+<w:lang w:val="es-ES"/>
+@@ 25 1
+<w:lang w:val="es-ES"/>
+@@ 39 1
+<w:lang w:val="es-ES"/>
+@@ 53 1
+<w:lang w:val="es-ES"/>
+@@ 67 1
+<w:lang w:val="es-ES"/>
+@@ 81 1
+<w:lang w:val="es-ES"/>
+@@ 95 1
+<w:lang w:val="es-ES"/>
+@@ 109 1
+<w:lang w:val="es-ES"/>
+@@ 123 1
+<w:lang w:val="es-ES"/>
+@@ 137 1
+<w:lang w:val="es-ES"/>
+@@ 151 1
+<w:lang w:val="es-ES"/>
+@@ 165 1
+<w:lang w:val="es-ES"/>
+--- !office = b26-es-ES
+
+=== b26-pt-BR
+--- word/numbering.xml = b26-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b26-en-US
+--- !office = b26-lvlrpr-en-US
+
+=== b26-run-en-US
+--- word/numbering.xml = b26-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b26-mark-en-US
+@@ 10 0
+</w:pPr>
+<w:r>
+@@ 13 2
+@@ 24 0
+</w:pPr>
+<w:r>
+@@ 27 2
+@@ 38 0
+</w:pPr>
+<w:r>
+@@ 41 2
+@@ 52 0
+</w:pPr>
+<w:r>
+@@ 55 2
+@@ 66 0
+</w:pPr>
+<w:r>
+@@ 69 2
+@@ 80 0
+</w:pPr>
+<w:r>
+@@ 83 2
+@@ 94 0
+</w:pPr>
+<w:r>
+@@ 97 2
+@@ 108 0
+</w:pPr>
+<w:r>
+@@ 111 2
+@@ 122 0
+</w:pPr>
+<w:r>
+@@ 125 2
+@@ 136 0
+</w:pPr>
+<w:r>
+@@ 139 2
+@@ 150 0
+</w:pPr>
+<w:r>
+@@ 153 2
+@@ 164 0
+</w:pPr>
+<w:r>
+@@ 167 2
+--- !office = b26-lvlrpr-en-US

@@ -1,0 +1,1659 @@
+uo-corpus 1
+
+=== hm-en14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-2
+@@ 4 0
+<w:autoHyphenation/>
+<w:hyphenationZone w:val="1"/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="0" w:right="9647"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">10        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+<w:t xml:space="preserve">contradictory</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:left="0" w:right="9580"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">11        </w:t>
+@+ 11 11
+<w:ind w:left="0" w:right="9488"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">12        </w:t>
+@+ 26 11
+<w:ind w:left="0" w:right="9366"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">13        </w:t>
+@+ 41 11
+<w:ind w:left="0" w:right="9268"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">14        </w:t>
+@+ 56 11
+<w:ind w:left="0" w:right="9188"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">15        </w:t>
+@+ 71 11
+<w:ind w:left="0" w:right="9109"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">16        </w:t>
+@+ 86 11
+<w:ind w:left="0" w:right="9017"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">17        </w:t>
+@+ 101 11
+<w:ind w:left="0" w:right="8926"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">18        </w:t>
+@+ 116 11
+<w:ind w:left="0" w:right="8834"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">19        </w:t>
+@+ 131 11
+<w:ind w:left="0" w:right="9635"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">20        </w:t>
+@+ 146 5
+<w:t xml:space="preserve">exceptionally</w:t>
+@+ 152 5
+<w:ind w:left="0" w:right="9512"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">21        </w:t>
+@+ 161 11
+<w:ind w:left="0" w:right="9415"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">22        </w:t>
+@+ 176 11
+<w:ind w:left="0" w:right="9347"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">23        </w:t>
+@+ 191 11
+@+ 67 3
+<w:t xml:space="preserve">24        </w:t>
+@+ 206 11
+<w:ind w:left="0" w:right="9158"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">25        </w:t>
+@+ 221 11
+<w:ind w:left="0" w:right="9035"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">26        </w:t>
+@+ 236 11
+<w:ind w:left="0" w:right="8938"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">27        </w:t>
+@+ 251 11
+<w:ind w:left="0" w:right="8876"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">28        </w:t>
+@+ 266 11
+<w:ind w:left="0" w:right="8809"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">29        </w:t>
+@+ 281 11
+<w:ind w:left="0" w:right="9622"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">30        </w:t>
+@+ 296 5
+<w:t xml:space="preserve">unconditional</w:t>
+@+ 302 5
+<w:ind w:left="0" w:right="9500"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">31        </w:t>
+@+ 311 11
+<w:ind w:left="0" w:right="9378"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">32        </w:t>
+@+ 326 11
+<w:ind w:left="0" w:right="9280"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">33        </w:t>
+@+ 341 11
+<w:ind w:left="0" w:right="9219"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">34        </w:t>
+@+ 356 11
+<w:ind w:left="0" w:right="9164"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">35        </w:t>
+@+ 371 11
+<w:ind w:left="0" w:right="9084"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">36        </w:t>
+@+ 386 11
+<w:ind w:left="0" w:right="8974"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">37        </w:t>
+@+ 401 11
+<w:ind w:left="0" w:right="8852"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">38        </w:t>
+@+ 416 11
+<w:ind w:left="0" w:right="8766"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">39        </w:t>
+@+ 431 11
+<w:ind w:left="0" w:right="9684"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">40        </w:t>
+@+ 446 5
+<w:t xml:space="preserve">participation</w:t>
+@+ 452 5
+<w:ind w:left="0" w:right="9617"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">41        </w:t>
+@+ 461 11
+<w:ind w:left="0" w:right="9543"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">42        </w:t>
+@+ 476 11
+<w:ind w:left="0" w:right="9464"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">43        </w:t>
+@+ 491 11
+@+ 337 3
+<w:t xml:space="preserve">44        </w:t>
+@+ 506 11
+@+ 217 3
+<w:t xml:space="preserve">45        </w:t>
+@+ 521 11
+<w:ind w:left="0" w:right="9170"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">46        </w:t>
+@+ 536 11
+<w:ind w:left="0" w:right="9103"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">47        </w:t>
+@+ 551 11
+<w:ind w:left="0" w:right="9023"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">48        </w:t>
+@+ 566 11
+<w:ind w:left="0" w:right="8913"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">49        </w:t>
+@+ 581 11
+@+ 457 3
+<w:t xml:space="preserve">50        </w:t>
+@+ 596 5
+<w:t xml:space="preserve">technological</w:t>
+@+ 602 5
+<w:ind w:left="0" w:right="9561"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">51        </w:t>
+@+ 611 11
+<w:ind w:left="0" w:right="9439"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">52        </w:t>
+@+ 626 11
+<w:ind w:left="0" w:right="9341"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">53        </w:t>
+@+ 641 11
+<w:ind w:left="0" w:right="9256"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">54        </w:t>
+@+ 656 11
+<w:ind w:left="0" w:right="9145"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">55        </w:t>
+@+ 671 11
+<w:ind w:left="0" w:right="9048"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">56        </w:t>
+@+ 686 11
+<w:ind w:left="0" w:right="8968"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">57        </w:t>
+@+ 701 11
+<w:ind w:left="0" w:right="8864"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">58        </w:t>
+@+ 716 11
+<w:ind w:left="0" w:right="8779"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">59        </w:t>
+@+ 731 8
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="0" w:footer="0" w:gutter="0"/>
+<w:cols w:space="708"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 40.07 11.04 10
+l 51.36 = 72.97 = contradic
+l 63.96 = 46.67 = tory
+l 78.6 = 82.22 = 11con
+l 91.34 = 73.54 = tradictory
+l 105.98 = 82.22 = 12con
+l 118.58 = 73.54 = tradictory
+l 133.22 = 82.22 = 13con
+l 145.94 = 73.54 = tradictory
+l 160.58 = 95.32 = 14contra
+l 173.18 = 60.71 = dictory
+l 187.82 = 95.32 = 15contra
+l 200.42 = 60.71 = dictory
+l 215.18 = 95.32 = 16contra
+l 227.78 = 60.71 = dictory
+l 242.42 = 109.71 = 17contradic
+l 255.02 = 46.67 = tory
+l 269.81 = 109.71 = 18contradic
+l 282.41 = 46.67 = tory
+l 297.05 = 118.53 = 19contradicto
+l 309.65 = 37.46 = ry
+l 324.29 = 76.76 = 20ex
+l 337.01 = 80.17 = ceptionally
+l 351.65 = 76.76 = 21ex
+l 364.25 = 80.17 = ceptionally
+l 378.89 = 76.76 = 22ex
+l 391.61 = 80.17 = ceptionally
+l 406.25 = 94.05 = 23excep
+l 418.85 = 62.41 = tionally
+l 433.49 = 94.05 = 24excep
+l 446.23 = 62.41 = tionally
+l 460.87 = 94.05 = 25excep
+l 473.47 = 62.41 = tionally
+l 488.11 = 94.05 = 26excep
+l 500.83 = 62.41 = tionally
+l 515.47 = 111.49 = 27exception
+l 528.07 = 44.66 = ally
+l 542.71 = 111.49 = 28exception
+l 555.43 = 44.66 = ally
+l 570.07 = 120.03 = 29exceptional
+l 582.67 = 36.14 = ly
+l 597.31 = 76.7 = 30un
+l 610.03 = 80.17 = conditional
+l 624.7 = 76.7 = 31un
+l 637.3 = 80.17 = conditional
+l 651.94 = 76.7 = 32un
+l 664.66 = 80.17 = conditional
+l 679.3 = 94.46 = 33uncon
+l 691.9 = 62.41 = ditional
+l 706.54 = 94.46 = 34uncon
+l 719.26 = 62.41 = ditional
+l 733.9 = 102.91 = 35uncondi
+l 746.5 = 53.89 = tional
+l 761.14 = 102.91 = 36uncondi
+l 773.86 = 53.89 = tional
+l 788.5 = 102.91 = 37uncondi
+l 801.12 = 53.89 = tional
+page 595.32 841.92
+l 38.64 = 102.91 = 38uncondi
+l 51.36 = 53.89 = tional
+l 66 = 120.62 = 39uncondition
+l 78.6 = 36.12 = al
+l 93.26 = 40.07 = 40
+l 105.98 = 69.51 = participa
+l 118.58 = 45.34 = tion
+l 133.22 = 81.14 = 41par
+l 145.94 = 71.01 = ticipation
+l 160.58 = 81.14 = 42par
+l 173.18 = 71.01 = ticipation
+l 187.82 = 81.14 = 43par
+l 200.42 = 71.01 = ticipation
+l 215.18 = 91.94 = 44partic
+l 227.78 = 59.98 = ipation
+l 242.42 = 93.74 = 45partici
+l 255.02 = 57.59 = pation
+l 269.81 = 93.74 = 46partici
+l 282.41 = 57.59 = pation
+l 297.05 = 106.25 = 47participa
+l 309.65 = 45.34 = tion
+l 324.29 = 106.25 = 48participa
+l 337.01 = 45.34 = tion
+l 351.65 = 106.25 = 49participa
+l 364.25 = 45.34 = tion
+l 378.89 = 40.07 = 50
+l 391.61 = 75.37 = technolog
+l 404.21 = 44.05 = ical
+l 418.85 = 38.58 = 51
+l 431.57 = 77.78 = technologi
+l 444.19 = 41.66 = cal
+l 458.83 = 85.22 = 52tech
+l 471.55 = 70.93 = nological
+l 486.19 = 85.22 = 53tech
+l 498.79 = 70.93 = nological
+l 513.43 = 97.81 = 54techno
+l 526.15 = 58.69 = logical
+l 540.79 = 97.81 = 55techno
+l 553.39 = 58.69 = logical
+l 568.03 = 97.81 = 56techno
+l 580.75 = 58.69 = logical
+l 595.39 = 112.12 = 57technolog
+l 607.99 = 44.05 = ical
+l 622.66 = 114.52 = 58technologi
+l 635.38 = 41.66 = cal
+l 650.02 = 114.52 = 59technologi
+l 662.62 = 41.66 = cal
+
+=== hm-en15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml < hm-en14
+@@ 7 1
+<w:ind w:left="0" w:right="9672"/>
+@@ 37 1
+<w:ind w:left="0" w:right="9513"/>
+@@ 52 1
+<w:ind w:left="0" w:right="9415"/>
+@@ 67 1
+<w:ind w:left="0" w:right="9292"/>
+@@ 82 1
+<w:ind w:left="0" w:right="9207"/>
+@@ 97 1
+<w:ind w:left="0" w:right="9127"/>
+@@ 112 1
+<w:ind w:left="0" w:right="9042"/>
+@@ 127 1
+<w:ind w:left="0" w:right="8950"/>
+@@ 142 1
+<w:ind w:left="0" w:right="8852"/>
+@@ 157 1
+<w:ind w:left="0" w:right="9678"/>
+@@ 172 1
+<w:ind w:left="0" w:right="9562"/>
+@@ 187 1
+<w:ind w:left="0" w:right="9439"/>
+@@ 217 1
+<w:ind w:left="0" w:right="9292"/>
+@@ 232 1
+<w:ind w:left="0" w:right="9207"/>
+@@ 247 1
+<w:ind w:left="0" w:right="9084"/>
+@@ 262 1
+<w:ind w:left="0" w:right="8962"/>
+@@ 292 1
+<w:ind w:left="0" w:right="8828"/>
+@@ 307 1
+<w:ind w:left="0" w:right="9665"/>
+@@ 322 1
+<w:ind w:left="0" w:right="9549"/>
+@@ 337 1
+<w:ind w:left="0" w:right="9427"/>
+@@ 352 1
+<w:ind w:left="0" w:right="9304"/>
+@@ 397 1
+<w:ind w:left="0" w:right="9109"/>
+@@ 412 1
+<w:ind w:left="0" w:right="9023"/>
+@@ 427 1
+<w:ind w:left="0" w:right="8901"/>
+@@ 442 1
+<w:ind w:left="0" w:right="8791"/>
+@@ 487 1
+<w:ind w:left="0" w:right="9562"/>
+@@ 502 1
+<w:ind w:left="0" w:right="9482"/>
+@@ 517 1
+<w:ind w:left="0" w:right="9403"/>
+@@ 532 1
+<w:ind w:left="0" w:right="9317"/>
+@@ 547 1
+<w:ind w:left="0" w:right="9195"/>
+@@ 577 1
+<w:ind w:left="0" w:right="9048"/>
+@@ 592 1
+<w:ind w:left="0" w:right="8962"/>
+@@ 607 1
+<w:ind w:left="0" w:right="9727"/>
+@@ 622 1
+<w:ind w:left="0" w:right="9610"/>
+@@ 637 1
+<w:ind w:left="0" w:right="9488"/>
+@@ 652 1
+<w:ind w:left="0" w:right="9366"/>
+@@ 667 1
+<w:ind w:left="0" w:right="9280"/>
+@@ 682 1
+<w:ind w:left="0" w:right="9194"/>
+@@ 697 1
+<w:ind w:left="0" w:right="9072"/>
+@@ 712 1
+<w:ind w:left="0" w:right="8986"/>
+@@ 727 1
+<w:ind w:left="0" w:right="8907"/>
+@@ 742 1
+<w:ind w:left="0" w:right="8803"/>
+--- !office < hm-en14
+@@ 22 2
+l 297.05 = 109.71 = 19contradic
+l 309.65 = 46.67 = tory
+@@ 42 2
+l 570.07 = 111.49 = 29exception
+l 582.67 = 44.66 = ally
+@@ 63 2
+l 66 = 102.91 = 39uncondi
+l 78.6 = 53.89 = tional
+
+=== hm-es14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = hm-en14
+--- word/document.xml < hm-en14
+@@ 7 1
+<w:ind w:left="0" w:right="9659"/>
+@@ 14 1
+<w:lang w:val="es-ES"/>
+@@ 16 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 22 1
+<w:ind w:left="0" w:right="9537"/>
+@@ 29 1
+<w:lang w:val="es-ES"/>
+@@ 31 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 37 1
+<w:ind w:left="0" w:right="9439"/>
+@@ 44 1
+<w:lang w:val="es-ES"/>
+@@ 46 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 52 1
+<w:ind w:left="0" w:right="9341"/>
+@@ 59 1
+<w:lang w:val="es-ES"/>
+@@ 61 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 67 1
+<w:ind w:left="0" w:right="9219"/>
+@@ 74 1
+<w:lang w:val="es-ES"/>
+@@ 76 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 82 1
+<w:ind w:left="0" w:right="9096"/>
+@@ 89 1
+<w:lang w:val="es-ES"/>
+@@ 91 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 97 1
+<w:ind w:left="0" w:right="8974"/>
+@@ 104 1
+<w:lang w:val="es-ES"/>
+@@ 106 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 112 1
+<w:ind w:left="0" w:right="8858"/>
+@@ 119 1
+<w:lang w:val="es-ES"/>
+@@ 121 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 127 1
+<w:ind w:left="0" w:right="8742"/>
+@@ 134 1
+<w:lang w:val="es-ES"/>
+@@ 136 1
+<w:t xml:space="preserve">preparándose</w:t>
+@@ 142 1
+<w:ind w:left="0" w:right="9720"/>
+@@ 149 1
+<w:lang w:val="es-ES"/>
+@@ 151 1
+<w:t xml:space="preserve">divinamente</w:t>
+@@ 164 1
+<w:lang w:val="es-ES"/>
+@@ 166 1
+<w:t xml:space="preserve">divinamente</w:t>
+@@ 172 1
+<w:ind w:left="0" w:right="9525"/>
+@@ 179 1
+<w:lang w:val="es-ES"/>
+@@ 181 1
+<w:t xml:space="preserve">divinamente</w:t>
+@@ 187 1
+<w:ind w:left="0" w:right="9372"/>
+@@ 194 1
+<w:lang w:val="es-ES"/>
+@@ 196 1
+<w:t xml:space="preserve">divinamente</w:t>
+@@ 202 1
+<w:ind w:left="0" w:right="9219"/>
+@@ 209 1
+<w:lang w:val="es-ES"/>
+@@ 211 1
+<w:t xml:space="preserve">divinamente</w:t>
+@@ 217 1
+<w:ind w:left="0" w:right="9097"/>
+@@ 224 1
+<w:lang w:val="es-ES"/>
+@@ 226 1
+<w:t xml:space="preserve">divinamente</w:t>
+@@ 232 1
+<w:ind w:left="0" w:right="8999"/>
+@@ 239 1
+<w:lang w:val="es-ES"/>
+@@ 241 1
+<w:t xml:space="preserve">divinamente</w:t>
+@@ 247 1
+<w:ind w:left="0" w:right="8907"/>
+@@ 254 1
+<w:lang w:val="es-ES"/>
+@@ 256 1
+<w:t xml:space="preserve">divinamente</w:t>
+@@ 262 1
+<w:ind w:left="0" w:right="9622"/>
+@@ 269 1
+<w:lang w:val="es-ES"/>
+@@ 271 1
+<w:t xml:space="preserve">observadora</w:t>
+@@ 277 1
+<w:ind w:left="0" w:right="9525"/>
+@@ 284 1
+<w:lang w:val="es-ES"/>
+@@ 286 1
+<w:t xml:space="preserve">observadora</w:t>
+@@ 292 1
+<w:ind w:left="0" w:right="9433"/>
+@@ 299 1
+<w:lang w:val="es-ES"/>
+@@ 301 1
+<w:t xml:space="preserve">observadora</w:t>
+@@ 307 1
+<w:ind w:left="0" w:right="9317"/>
+@@ 314 1
+<w:lang w:val="es-ES"/>
+@@ 316 1
+<w:t xml:space="preserve">observadora</w:t>
+@@ 322 1
+<w:ind w:left="0" w:right="9194"/>
+@@ 329 1
+<w:lang w:val="es-ES"/>
+@@ 331 1
+<w:t xml:space="preserve">observadora</w:t>
+@@ 337 1
+<w:ind w:left="0" w:right="9072"/>
+@@ 344 1
+<w:lang w:val="es-ES"/>
+@@ 346 1
+<w:t xml:space="preserve">observadora</w:t>
+@@ 352 1
+<w:ind w:left="0" w:right="8974"/>
+@@ 359 1
+<w:lang w:val="es-ES"/>
+@@ 361 1
+<w:t xml:space="preserve">observadora</w:t>
+@@ 367 1
+<w:ind w:left="0" w:right="8876"/>
+@@ 374 1
+<w:lang w:val="es-ES"/>
+@@ 376 1
+<w:t xml:space="preserve">observadora</w:t>
+@@ 382 1
+<w:ind w:left="0" w:right="9574"/>
+@@ 389 1
+<w:lang w:val="es-ES"/>
+@@ 391 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 397 1
+<w:ind w:left="0" w:right="9488"/>
+@@ 404 1
+<w:lang w:val="es-ES"/>
+@@ 406 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 412 1
+<w:ind w:left="0" w:right="9402"/>
+@@ 419 1
+<w:lang w:val="es-ES"/>
+@@ 421 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 427 1
+<w:ind w:left="0" w:right="9323"/>
+@@ 434 1
+<w:lang w:val="es-ES"/>
+@@ 436 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 442 1
+<w:ind w:left="0" w:right="9244"/>
+@@ 449 1
+<w:lang w:val="es-ES"/>
+@@ 451 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 457 1
+<w:ind w:left="0" w:right="9176"/>
+@@ 464 1
+<w:lang w:val="es-ES"/>
+@@ 466 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 472 1
+<w:ind w:left="0" w:right="9085"/>
+@@ 479 1
+<w:lang w:val="es-ES"/>
+@@ 481 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 487 1
+<w:ind w:left="0" w:right="8962"/>
+@@ 494 1
+<w:lang w:val="es-ES"/>
+@@ 496 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 502 1
+<w:ind w:left="0" w:right="8840"/>
+@@ 509 1
+<w:lang w:val="es-ES"/>
+@@ 511 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 517 1
+<w:ind w:left="0" w:right="8742"/>
+@@ 524 1
+<w:lang w:val="es-ES"/>
+@@ 526 1
+<w:t xml:space="preserve">administrador</w:t>
+@@ 532 1
+<w:ind w:left="0" w:right="9647"/>
+@@ 539 1
+<w:lang w:val="es-ES"/>
+@@ 541 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 547 1
+<w:ind w:left="0" w:right="9561"/>
+@@ 554 1
+<w:lang w:val="es-ES"/>
+@@ 556 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 562 1
+<w:ind w:left="0" w:right="9476"/>
+@@ 569 1
+<w:lang w:val="es-ES"/>
+@@ 571 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 577 1
+<w:ind w:left="0" w:right="9378"/>
+@@ 584 1
+<w:lang w:val="es-ES"/>
+@@ 586 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 592 1
+<w:ind w:left="0" w:right="9262"/>
+@@ 599 1
+<w:lang w:val="es-ES"/>
+@@ 601 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 607 1
+<w:ind w:left="0" w:right="9170"/>
+@@ 614 1
+<w:lang w:val="es-ES"/>
+@@ 616 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 622 1
+<w:ind w:left="0" w:right="9085"/>
+@@ 629 1
+<w:lang w:val="es-ES"/>
+@@ 631 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 637 1
+<w:ind w:left="0" w:right="8974"/>
+@@ 644 1
+<w:lang w:val="es-ES"/>
+@@ 646 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 652 1
+<w:ind w:left="0" w:right="8852"/>
+@@ 659 1
+<w:lang w:val="es-ES"/>
+@@ 661 1
+<w:t xml:space="preserve">declaraciones</w:t>
+@@ 667 1
+<w:ind w:left="0" w:right="8736"/>
+@@ 674 76
+<w:lang w:val="es-ES"/>
+@@ 751 1
+<w:t xml:space="preserve">declaraciones</w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 40.07 11.04 10
+l 51.36 = 71.74 = preparán
+l 63.96 = 51.77 = dose
+l 78.6 = 80.57 = 11pre
+l 91.34 = 79.97 = parándose
+l 105.98 = 80.57 = 12pre
+l 118.58 = 79.97 = parándose
+l 133.22 = 92.81 = 13prepa
+l 145.94 = 67.72 = rándose
+l 160.58 = 92.81 = 14prepa
+l 173.18 = 67.72 = rándose
+l 187.82 = 92.81 = 15prepa
+l 200.42 = 67.72 = rándose
+l 215.18 = 108.46 = 16preparán
+l 227.78 = 51.77 = dose
+l 242.42 = 108.46 = 17preparán
+l 255.02 = 51.77 = dose
+l 269.81 = 121.09 = 18preparándo
+l 282.41 = 39.53 = se
+l 297.05 = 73.02 = 19di
+l 309.65 = 78.75 = vinamente
+l 324.29 = 73.02 = 20di
+l 337.01 = 78.75 = vinamente
+l 351.65 = 80.93 = 21divi
+l 364.25 = 70.84 = namente
+l 378.89 = 80.93 = 22divi
+l 391.61 = 70.84 = namente
+l 406.25 = 93.44 = 23divina
+l 418.85 = 58.59 = mente
+l 433.49 = 93.44 = 24divina
+l 446.23 = 58.59 = mente
+l 460.87 = 93.44 = 25divina
+l 473.47 = 58.59 = mente
+l 488.11 = 114.61 = 26divinamen
+l 500.83 = 37.13 = te
+l 515.47 = 77.01 = 27ob
+l 528.07 = 76.94 = servadora
+l 542.71 = 77.01 = 28ob
+l 555.43 = 76.94 = servadora
+l 570.07 = 77.01 = 29ob
+l 582.67 = 76.94 = servadora
+l 597.31 = 92.77 = 30obser
+l 610.03 = 61.57 = vadora
+l 624.7 = 92.77 = 31obser
+l 637.3 = 61.57 = vadora
+l 651.94 = 103.85 = 32observa
+l 664.66 = 49.95 = dora
+l 679.3 = 103.85 = 33observa
+l 691.9 = 49.95 = dora
+l 706.54 = 116.14 = 34observado
+l 719.26 = 37.71 = ra
+l 733.9 = 76.67 = 35ad
+l 746.5 = 82.88 = ministrador
+l 761.14 = 76.67 = 36ad
+l 773.86 = 82.88 = ministrador
+l 788.5 = 88.24 = 37admi
+l 801.12 = 71.4 = nistrador
+page 595.32 841.92
+l 38.64 = 88.24 = 38admi
+l 51.36 = 71.4 = nistrador
+l 66 = 88.24 = 39admi
+l 78.6 = 71.4 = nistrador
+l 93.26 = 102.54 = 40adminis
+l 105.98 = 57.21 = trador
+l 120.62 = 102.54 = 41adminis
+l 133.22 = 57.21 = trador
+l 147.86 = 102.54 = 42adminis
+l 160.58 = 57.21 = trador
+l 175.22 = 115.47 = 43administra
+l 187.82 = 44.39 = dor
+l 202.46 = 115.47 = 44administra
+l 215.18 = 44.39 = dor
+l 229.82 = 77.01 = 45de
+l 242.42 = 83.59 = claraciones
+l 257.06 = 77.01 = 46de
+l 269.81 = 83.59 = claraciones
+l 284.45 = 77.01 = 47de
+l 297.05 = 83.59 = claraciones
+l 311.69 = 91.02 = 48decla
+l 324.29 = 69.54 = raciones
+l 339.05 = 91.02 = 49decla
+l 351.65 = 69.54 = raciones
+l 366.29 = 100.72 = 50declara
+l 378.89 = 59.71 = ciones
+l 393.65 = 100.72 = 51declara
+l 406.25 = 59.71 = ciones
+l 420.89 = 100.72 = 52declara
+l 433.49 = 59.71 = ciones
+l 448.15 = 114.82 = 53declaracio
+l 460.87 = 45.65 = nes
+l 475.51 = 114.82 = 54declaracio
+l 488.11 = 45.65 = nes
+
+=== hm-es15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml < hm-es14
+@@ 7 1
+<w:ind w:left="0" w:right="9708"/>
+@@ 22 1
+<w:ind w:left="0" w:right="9586"/>
+@@ 37 1
+<w:ind w:left="0" w:right="9464"/>
+@@ 52 1
+<w:ind w:left="0" w:right="9366"/>
+@@ 67 1
+<w:ind w:left="0" w:right="9268"/>
+@@ 82 1
+<w:ind w:left="0" w:right="9146"/>
+@@ 97 1
+<w:ind w:left="0" w:right="9023"/>
+@@ 112 1
+<w:ind w:left="0" w:right="8901"/>
+@@ 127 1
+<w:ind w:left="0" w:right="8785"/>
+@@ 142 1
+<w:ind w:left="0" w:right="9739"/>
+@@ 157 1
+<w:ind w:left="0" w:right="9659"/>
+@@ 172 1
+<w:ind w:left="0" w:right="9574"/>
+@@ 187 1
+<w:ind w:left="0" w:right="9451"/>
+@@ 202 1
+<w:ind w:left="0" w:right="9299"/>
+@@ 217 1
+<w:ind w:left="0" w:right="9146"/>
+@@ 232 1
+<w:ind w:left="0" w:right="9023"/>
+@@ 247 1
+<w:ind w:left="0" w:right="8932"/>
+@@ 262 1
+<w:ind w:left="0" w:right="9665"/>
+@@ 277 1
+<w:ind w:left="0" w:right="9549"/>
+@@ 292 1
+<w:ind w:left="0" w:right="9451"/>
+@@ 307 1
+<w:ind w:left="0" w:right="9360"/>
+@@ 322 1
+<w:ind w:left="0" w:right="9244"/>
+@@ 337 1
+<w:ind w:left="0" w:right="9121"/>
+@@ 352 1
+<w:ind w:left="0" w:right="8999"/>
+@@ 367 1
+<w:ind w:left="0" w:right="8901"/>
+@@ 382 1
+<w:ind w:left="0" w:right="9629"/>
+@@ 397 1
+<w:ind w:left="0" w:right="9513"/>
+@@ 412 1
+<w:ind w:left="0" w:right="9427"/>
+@@ 427 1
+<w:ind w:left="0" w:right="9341"/>
+@@ 442 1
+<w:ind w:left="0" w:right="9262"/>
+@@ 472 1
+<w:ind w:left="0" w:right="9109"/>
+@@ 487 1
+<w:ind w:left="0" w:right="9011"/>
+@@ 502 1
+<w:ind w:left="0" w:right="8889"/>
+@@ 517 1
+<w:ind w:left="0" w:right="8767"/>
+@@ 532 1
+<w:ind w:left="0" w:right="9665"/>
+@@ 547 1
+<w:ind w:left="0" w:right="9586"/>
+@@ 562 1
+<w:ind w:left="0" w:right="9500"/>
+@@ 577 1
+<w:ind w:left="0" w:right="9402"/>
+@@ 592 1
+<w:ind w:left="0" w:right="9305"/>
+@@ 607 1
+<w:ind w:left="0" w:right="9188"/>
+@@ 622 1
+<w:ind w:left="0" w:right="9109"/>
+@@ 637 1
+<w:ind w:left="0" w:right="9023"/>
+@@ 652 1
+<w:ind w:left="0" w:right="8901"/>
+@@ 667 1
+<w:ind w:left="0" w:right="8779"/>
+--- !office < hm-es14
+@@ 20 2
+l 269.81 = 108.46 = 18preparán
+l 282.41 = 51.77 = dose
+@@ 36 2
+l 488.11 = 93.44 = 26divina
+l 500.83 = 58.59 = mente
+@@ 52 2
+l 706.54 = 103.85 = 34observa
+l 719.26 = 49.95 = dora
+@@ 76 19
+l 242.42 = 65.84 = claracio
+l 255.02 = 45.65 = nes
+l 269.81 = 77.01 = 46de
+l 282.41 = 83.59 = claraciones
+l 297.05 = 77.01 = 47de
+l 309.65 = 83.59 = claraciones
+l 324.29 = 91.02 = 48decla
+l 337.01 = 69.54 = raciones
+l 351.65 = 91.02 = 49decla
+l 364.25 = 69.54 = raciones
+l 378.89 = 100.72 = 50declara
+l 391.61 = 59.71 = ciones
+l 406.25 = 100.72 = 51declara
+l 418.85 = 59.71 = ciones
+l 433.49 = 100.72 = 52declara
+l 446.23 = 59.71 = ciones
+l 460.87 = 114.82 = 53declaracio
+l 473.47 = 45.65 = nes
+l 488.11 = 114.82 = 54declaracio
+l 500.83 = 45.65 = nes
+
+=== hm-pt14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = hm-en14
+--- word/document.xml < hm-en15
+@@ 7 1
+<w:ind w:left="0" w:right="9696"/>
+@@ 14 1
+<w:lang w:val="pt-BR"/>
+@@ 16 1
+<w:t xml:space="preserve">cidade</w:t>
+@@ 22 1
+<w:ind w:left="0" w:right="9574"/>
+@@ 29 1
+<w:lang w:val="pt-BR"/>
+@@ 31 1
+<w:t xml:space="preserve">cidade</w:t>
+@@ 37 1
+<w:ind w:left="0" w:right="9451"/>
+@@ 44 1
+<w:lang w:val="pt-BR"/>
+@@ 46 1
+<w:t xml:space="preserve">cidade</w:t>
+@@ 52 1
+<w:ind w:left="0" w:right="9622"/>
+@@ 59 1
+<w:lang w:val="pt-BR"/>
+@@ 61 1
+<w:t xml:space="preserve">sapato</w:t>
+@@ 67 1
+<w:ind w:left="0" w:right="9525"/>
+@@ 74 1
+<w:lang w:val="pt-BR"/>
+@@ 76 1
+<w:t xml:space="preserve">sapato</w:t>
+@@ 82 1
+<w:ind w:left="0" w:right="9433"/>
+@@ 89 1
+<w:lang w:val="pt-BR"/>
+@@ 91 1
+<w:t xml:space="preserve">sapato</w:t>
+@@ 97 1
+<w:ind w:left="0" w:right="9616"/>
+@@ 104 1
+<w:lang w:val="pt-BR"/>
+@@ 106 1
+<w:t xml:space="preserve">abacate</w:t>
+@@ 112 1
+<w:ind w:left="0" w:right="9500"/>
+@@ 119 1
+<w:lang w:val="pt-BR"/>
+@@ 121 1
+<w:t xml:space="preserve">abacate</w:t>
+@@ 127 1
+<w:ind w:left="0" w:right="9402"/>
+@@ 134 1
+<w:lang w:val="pt-BR"/>
+@@ 136 1
+<w:t xml:space="preserve">abacate</w:t>
+@@ 142 1
+<w:ind w:left="0" w:right="9311"/>
+@@ 149 1
+<w:lang w:val="pt-BR"/>
+@@ 151 1
+<w:t xml:space="preserve">abacate</w:t>
+@@ 157 1
+<w:ind w:left="0" w:right="9696"/>
+@@ 164 1
+<w:lang w:val="pt-BR"/>
+@@ 166 1
+<w:t xml:space="preserve">carro</w:t>
+@@ 172 1
+<w:ind w:left="0" w:right="9598"/>
+@@ 179 1
+<w:lang w:val="pt-BR"/>
+@@ 181 1
+<w:t xml:space="preserve">carro</w:t>
+@@ 187 1
+<w:ind w:left="0" w:right="9629"/>
+@@ 194 1
+<w:lang w:val="pt-BR"/>
+@@ 196 1
+<w:t xml:space="preserve">chave</w:t>
+@@ 202 1
+<w:ind w:left="0" w:right="9512"/>
+@@ 209 1
+<w:lang w:val="pt-BR"/>
+@@ 211 1
+<w:t xml:space="preserve">chave</w:t>
+@@ 217 1
+<w:ind w:left="0" w:right="9806"/>
+@@ 224 1
+<w:lang w:val="pt-BR"/>
+@@ 226 1
+<w:t xml:space="preserve">filho</w:t>
+@@ 232 1
+<w:ind w:left="0" w:right="9696"/>
+@@ 239 1
+<w:lang w:val="pt-BR"/>
+@@ 241 1
+<w:t xml:space="preserve">filho</w:t>
+@@ 247 1
+<w:ind w:left="0" w:right="9684"/>
+@@ 254 1
+<w:lang w:val="pt-BR"/>
+@@ 256 1
+<w:t xml:space="preserve">ninho</w:t>
+@@ 262 1
+<w:ind w:left="0" w:right="9561"/>
+@@ 269 1
+<w:lang w:val="pt-BR"/>
+@@ 271 1
+<w:t xml:space="preserve">ninho</w:t>
+@@ 277 1
+<w:ind w:left="0" w:right="9635"/>
+@@ 284 1
+<w:lang w:val="pt-BR"/>
+@@ 286 1
+<w:t xml:space="preserve">guerra</w:t>
+@@ 292 1
+<w:ind w:left="0" w:right="9561"/>
+@@ 299 1
+<w:lang w:val="pt-BR"/>
+@@ 301 1
+<w:t xml:space="preserve">guerra</w:t>
+@@ 307 1
+<w:ind w:left="0" w:right="9464"/>
+@@ 314 1
+<w:lang w:val="pt-BR"/>
+@@ 316 1
+<w:t xml:space="preserve">guerra</w:t>
+@@ 322 1
+<w:ind w:left="0" w:right="9629"/>
+@@ 329 1
+<w:lang w:val="pt-BR"/>
+@@ 331 1
+<w:t xml:space="preserve">pássaro</w:t>
+@@ 337 1
+<w:ind w:left="0" w:right="9512"/>
+@@ 344 1
+<w:lang w:val="pt-BR"/>
+@@ 346 1
+<w:t xml:space="preserve">pássaro</w:t>
+@@ 352 1
+<w:ind w:left="0" w:right="9415"/>
+@@ 359 1
+<w:lang w:val="pt-BR"/>
+@@ 361 1
+<w:t xml:space="preserve">pássaro</w:t>
+@@ 367 1
+<w:ind w:left="0" w:right="9317"/>
+@@ 374 1
+<w:lang w:val="pt-BR"/>
+@@ 376 1
+<w:t xml:space="preserve">pássaro</w:t>
+@@ 382 1
+<w:ind w:left="0" w:right="9635"/>
+@@ 389 1
+<w:lang w:val="pt-BR"/>
+@@ 391 1
+<w:t xml:space="preserve">exceção</w:t>
+@@ 397 1
+<w:ind w:left="0" w:right="9519"/>
+@@ 404 1
+<w:lang w:val="pt-BR"/>
+@@ 406 1
+<w:t xml:space="preserve">exceção</w:t>
+@@ 412 1
+<w:ind w:left="0" w:right="9402"/>
+@@ 419 1
+<w:lang w:val="pt-BR"/>
+@@ 421 1
+<w:t xml:space="preserve">exceção</w:t>
+@@ 427 1
+<w:ind w:left="0" w:right="9280"/>
+@@ 434 1
+<w:lang w:val="pt-BR"/>
+@@ 436 1
+<w:t xml:space="preserve">exceção</w:t>
+@@ 442 1
+<w:ind w:left="0" w:right="9690"/>
+@@ 449 1
+<w:lang w:val="pt-BR"/>
+@@ 451 1
+<w:t xml:space="preserve">psicologia</w:t>
+@@ 457 1
+<w:ind w:left="0" w:right="9586"/>
+@@ 464 1
+<w:lang w:val="pt-BR"/>
+@@ 466 1
+<w:t xml:space="preserve">psicologia</w:t>
+@@ 472 1
+<w:ind w:left="0" w:right="9488"/>
+@@ 479 1
+<w:lang w:val="pt-BR"/>
+@@ 481 1
+<w:t xml:space="preserve">psicologia</w:t>
+@@ 487 1
+<w:ind w:left="0" w:right="9402"/>
+@@ 494 1
+<w:lang w:val="pt-BR"/>
+@@ 496 1
+<w:t xml:space="preserve">psicologia</w:t>
+@@ 502 1
+<w:ind w:left="0" w:right="9292"/>
+@@ 509 1
+<w:lang w:val="pt-BR"/>
+@@ 511 1
+<w:t xml:space="preserve">psicologia</w:t>
+@@ 517 1
+<w:ind w:left="0" w:right="9195"/>
+@@ 524 1
+<w:lang w:val="pt-BR"/>
+@@ 526 1
+<w:t xml:space="preserve">psicologia</w:t>
+@@ 532 1
+<w:ind w:left="0" w:right="9109"/>
+@@ 539 1
+<w:lang w:val="pt-BR"/>
+@@ 541 1
+<w:t xml:space="preserve">psicologia</w:t>
+@@ 547 1
+<w:ind w:left="0" w:right="9622"/>
+@@ 554 1
+<w:lang w:val="pt-BR"/>
+@@ 556 1
+<w:t xml:space="preserve">advogado</w:t>
+@@ 562 1
+<w:ind w:left="0" w:right="9500"/>
+@@ 569 1
+<w:lang w:val="pt-BR"/>
+@@ 571 1
+<w:t xml:space="preserve">advogado</w:t>
+@@ 577 1
+<w:ind w:left="0" w:right="9378"/>
+@@ 584 1
+<w:lang w:val="pt-BR"/>
+@@ 586 1
+<w:t xml:space="preserve">advogado</w:t>
+@@ 592 1
+<w:ind w:left="0" w:right="9255"/>
+@@ 599 1
+<w:lang w:val="pt-BR"/>
+@@ 601 1
+<w:t xml:space="preserve">advogado</w:t>
+@@ 607 1
+<w:ind w:left="0" w:right="9133"/>
+@@ 614 1
+<w:lang w:val="pt-BR"/>
+@@ 616 1
+<w:t xml:space="preserve">advogado</w:t>
+@@ 622 1
+<w:ind w:left="0" w:right="9659"/>
+@@ 629 1
+<w:lang w:val="pt-BR"/>
+@@ 631 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@@ 637 1
+<w:ind w:left="0" w:right="9537"/>
+@@ 644 1
+<w:lang w:val="pt-BR"/>
+@@ 646 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@@ 652 1
+<w:ind w:left="0" w:right="9414"/>
+@@ 659 1
+<w:lang w:val="pt-BR"/>
+@@ 661 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@@ 667 1
+<w:ind w:left="0" w:right="9317"/>
+@@ 674 1
+<w:lang w:val="pt-BR"/>
+@@ 676 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@@ 682 1
+<w:ind w:left="0" w:right="9256"/>
+@@ 689 1
+<w:lang w:val="pt-BR"/>
+@@ 691 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@@ 697 1
+<w:ind w:left="0" w:right="9207"/>
+@@ 704 1
+<w:lang w:val="pt-BR"/>
+@@ 706 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@@ 712 1
+<w:ind w:left="0" w:right="9133"/>
+@@ 719 1
+<w:lang w:val="pt-BR"/>
+@@ 721 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@@ 727 1
+<w:ind w:left="0" w:right="9023"/>
+@@ 734 1
+<w:lang w:val="pt-BR"/>
+@@ 736 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@@ 742 1
+<w:ind w:left="0" w:right="8901"/>
+@@ 749 1
+<w:lang w:val="pt-BR"/>
+@@ 751 1
+<w:t xml:space="preserve">probabilidade</w:t>
+@+ 737 5
+<w:ind w:left="0" w:right="8778"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">60        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">probabilidade</w:t>
+@+ 737 5
+<w:ind w:left="0" w:right="9659"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">61        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">organização</w:t>
+@+ 737 5
+<w:ind w:left="0" w:right="9537"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">62        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">organização</w:t>
+@+ 182 8
+<w:t xml:space="preserve">63        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">organização</w:t>
+@+ 737 5
+<w:ind w:left="0" w:right="9360"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">64        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">organização</w:t>
+@+ 737 5
+<w:ind w:left="0" w:right="9256"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">65        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">organização</w:t>
+@+ 737 5
+<w:ind w:left="0" w:right="9139"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">66        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">organização</w:t>
+@+ 407 8
+<w:t xml:space="preserve">67        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">organização</w:t>
+@+ 422 8
+<w:t xml:space="preserve">68        </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+<w:t xml:space="preserve">organização</w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 72.4 11.04 10ci
+l 51.36 = 52.37 = dade
+l 66 = 72.4 = 11ci
+l 78.6 = 52.37 = dade
+l 93.26 = 84.91 = 12cida
+l 105.98 = 40.13 = de
+l 120.62 = 76.38 = 13sa
+l 133.22 = 49.41 = pato
+l 147.86 = 76.38 = 14sa
+l 160.58 = 49.41 = pato
+l 175.22 = 88.62 = 15sapa
+l 187.82 = 37.17 = to
+l 202.46 = 40.09 = 16
+l 215.18 = 67.13 = abacate
+l 229.82 = 83.1 = 17aba
+l 242.42 = 48.73 = cate
+l 257.06 = 83.1 = 18aba
+l 269.81 = 48.73 = cate
+l 284.45 = 94.76 = 19abaca
+l 297.05 = 37.13 = te
+l 311.69 = 40.07 = 20
+l 324.29 = 53.12 = carro
+l 339.05 = 80.53 = 21car
+l 351.65 = 37.77 = ro
+l 366.29 = 40.01 = 22
+l 378.89 = 57.29 = chave
+l 393.65 = 82.52 = 23cha
+l 406.25 = 39.53 = ve
+l 420.89 = 69.88 = 24fi
+l 433.49 = 42.58 = lho
+l 448.15 = 69.88 = 25fi
+l 460.87 = 42.58 = lho
+l 475.51 = 73.02 = 26ni
+l 488.11 = 46.29 = nho
+l 502.75 = 73.02 = 27ni
+l 515.47 = 46.29 = nho
+l 530.11 = 40.11 = 28
+l 542.71 = 59.78 = guerra
+l 557.35 = 40.11 = 29
+l 570.07 = 59.78 = guerra
+l 584.71 = 87.25 = 30guer
+l 597.31 = 37.71 = ra
+l 611.95 = 38.58 = 31
+l 624.7 = 67.15 = pássaro
+l 639.34 = 82.52 = 32pás
+l 651.94 = 49.38 = saro
+l 666.58 = 82.52 = 33pás
+l 679.3 = 49.38 = saro
+l 693.94 = 94.02 = 34pássa
+l 706.54 = 37.77 = ro
+l 721.18 = 76.76 = 35ex
+l 733.9 = 57.33 = ceção
+l 748.54 = 76.76 = 36ex
+l 761.14 = 57.33 = ceção
+l 775.78 = 87.9 = 37exce
+l 788.5 = 45.71 = ção
+page 595.32 841.92
+l 38.64 = 87.9 = 38exce
+l 51.36 = 45.71 = ção
+l 66 = 40.11 = 39
+l 78.6 = 76.72 = psicologia
+l 93.26 = 78.54 = 40psi
+l 105.98 = 62.68 = cologia
+l 120.62 = 78.54 = 41psi
+l 133.22 = 62.68 = cologia
+l 147.86 = 90.48 = 42psico
+l 160.58 = 51.03 = logia
+l 175.22 = 90.48 = 43psico
+l 187.82 = 51.03 = logia
+l 202.46 = 99 = 44psicolo
+l 215.18 = 42.52 = gia
+l 229.82 = 99 = 45psicolo
+l 242.42 = 42.52 = gia
+l 257.06 = 76.67 = 46ad
+l 269.81 = 64.06 = vogado
+l 284.45 = 76.67 = 47ad
+l 297.05 = 64.06 = vogado
+l 311.69 = 88.68 = 48advo
+l 324.29 = 52.41 = gado
+l 339.05 = 88.68 = 49advo
+l 351.65 = 52.41 = gado
+l 366.29 = 100.74 = 50advoga
+l 378.89 = 40.17 = do
+l 393.65 = 38.58 = 51
+l 406.25 = 69.13 = probabili
+l 418.85 = 52.37 = dade
+l 433.49 = 80.62 = 52pro
+l 446.23 = 77.94 = babilidade
+l 460.87 = 80.62 = 53pro
+l 473.47 = 77.94 = babilidade
+l 488.11 = 92.81 = 54proba
+l 500.83 = 65.7 = bilidade
+l 515.47 = 92.81 = 55proba
+l 528.07 = 65.7 = bilidade
+l 542.71 = 101.08 = 56probabi
+l 555.43 = 57.18 = lidade
+l 570.07 = 101.08 = 57probabi
+l 582.67 = 57.18 = lidade
+l 597.31 = 105.87 = 58probabili
+l 610.03 = 52.37 = dade
+l 624.7 = 105.87 = 59probabili
+l 637.3 = 52.37 = dade
+l 651.94 = 118.37 = 60probabilida
+l 664.66 = 40.13 = de
+l 679.3 = 75.01 = 61or
+l 691.9 = 78.1 = ganização
+l 706.54 = 75.01 = 62or
+l 719.26 = 78.1 = ganização
+l 733.9 = 86.7 = 63orga
+l 746.5 = 65.86 = nização
+l 761.14 = 86.7 = 64orga
+l 773.86 = 65.86 = nização
+l 788.5 = 94.97 = 65organi
+l 801.12 = 57.33 = zação
+page 595.32 841.92
+l 38.64 = 94.97 = 66organi
+l 51.36 = 57.33 = zação
+l 66 = 106.85 = 67organiza
+l 78.6 = 45.71 = ção
+l 93.26 = 106.85 = 68organiza
+l 105.98 = 45.71 = ção
+
+=== hm-pt15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml < hm-pt14
+@@ 7 1
+<w:ind w:left="0" w:right="9745"/>
+@@ 22 1
+<w:ind w:left="0" w:right="9623"/>
+@@ 37 1
+<w:ind w:left="0" w:right="9500"/>
+@@ 52 1
+<w:ind w:left="0" w:right="9672"/>
+@@ 67 1
+<w:ind w:left="0" w:right="9549"/>
+@@ 82 1
+<w:ind w:left="0" w:right="9457"/>
+@@ 97 1
+<w:ind w:left="0" w:right="9659"/>
+@@ 112 1
+<w:ind w:left="0" w:right="9543"/>
+@@ 127 1
+<w:ind w:left="0" w:right="9427"/>
+@@ 142 1
+<w:ind w:left="0" w:right="9335"/>
+@@ 172 1
+<w:ind w:left="0" w:right="9623"/>
+@@ 187 1
+<w:ind w:left="0" w:right="9672"/>
+@@ 202 1
+<w:ind w:left="0" w:right="9555"/>
+@@ 217 1
+<w:ind w:left="0" w:right="9831"/>
+@@ 232 1
+<w:ind w:left="0" w:right="9745"/>
+@@ 247 1
+<w:ind w:left="0" w:right="9733"/>
+@@ 262 1
+<w:ind w:left="0" w:right="9610"/>
+@@ 277 1
+<w:ind w:left="0" w:right="9659"/>
+@@ 307 1
+<w:ind w:left="0" w:right="9488"/>
+@@ 322 1
+<w:ind w:left="0" w:right="9665"/>
+@@ 337 1
+<w:ind w:left="0" w:right="9555"/>
+@@ 352 1
+<w:ind w:left="0" w:right="9439"/>
+@@ 367 1
+<w:ind w:left="0" w:right="9341"/>
+@@ 382 1
+<w:ind w:left="0" w:right="9678"/>
+@@ 397 1
+<w:ind w:left="0" w:right="9562"/>
+@@ 412 1
+<w:ind w:left="0" w:right="9445"/>
+@@ 427 1
+<w:ind w:left="0" w:right="9329"/>
+@@ 442 1
+<w:ind w:left="0" w:right="9708"/>
+@@ 457 1
+<w:ind w:left="0" w:right="9629"/>
+@@ 472 1
+<w:ind w:left="0" w:right="9513"/>
+@@ 487 1
+<w:ind w:left="0" w:right="9427"/>
+@@ 502 1
+<w:ind w:left="0" w:right="9341"/>
+@@ 517 1
+<w:ind w:left="0" w:right="9219"/>
+@@ 532 1
+<w:ind w:left="0" w:right="9133"/>
+@@ 547 1
+<w:ind w:left="0" w:right="9665"/>
+@@ 562 1
+<w:ind w:left="0" w:right="9549"/>
+@@ 577 1
+<w:ind w:left="0" w:right="9427"/>
+@@ 592 1
+<w:ind w:left="0" w:right="9304"/>
+@@ 607 1
+<w:ind w:left="0" w:right="9182"/>
+@@ 622 1
+<w:ind w:left="0" w:right="9708"/>
+@@ 637 1
+<w:ind w:left="0" w:right="9586"/>
+@@ 652 1
+<w:ind w:left="0" w:right="9464"/>
+@@ 667 1
+<w:ind w:left="0" w:right="9341"/>
+@@ 712 1
+<w:ind w:left="0" w:right="9158"/>
+@@ 727 1
+<w:ind w:left="0" w:right="9072"/>
+@@ 742 1
+<w:ind w:left="0" w:right="8950"/>
+@@ 757 1
+<w:ind w:left="0" w:right="8828"/>
+@@ 772 1
+<w:ind w:left="0" w:right="9708"/>
+@@ 787 1
+<w:ind w:left="0" w:right="9586"/>
+@@ 802 1
+<w:ind w:left="0" w:right="9464"/>
+@@ 817 1
+<w:ind w:left="0" w:right="9378"/>
+@@ 832 1
+<w:ind w:left="0" w:right="9298"/>
+@@ 847 1
+<w:ind w:left="0" w:right="9182"/>
+@@ 862 1
+<w:ind w:left="0" w:right="9066"/>
+@@ 877 1
+<w:ind w:left="0" w:right="8950"/>
+--- !office < hm-pt14
+@@ 7 2
+l 93.26 = 72.4 = 12ci
+l 105.98 = 52.37 = dade
+@@ 13 2
+l 175.22 = 76.38 = 15sa
+l 187.82 = 49.41 = pato
+@@ 21 2
+l 284.45 = 83.1 = 19aba
+l 297.05 = 48.73 = cate
+@@ 25 2
+l 339.05 = 38.58 = 21
+l 351.65 = 53.12 = carro
+@@ 29 2
+l 393.65 = 40.1 = 23
+l 406.25 = 57.29 = chave
+@@ 43 2
+l 584.71 = 40.07 = 30
+l 597.31 = 59.78 = guerra
+@@ 51 2
+l 693.94 = 82.52 = 34pás
+l 706.54 = 49.38 = saro
+@@ 84 2
+l 366.29 = 88.68 = 50advo
+l 378.89 = 52.41 = gado
+@@ 105 2
+l 651.94 = 105.87 = 60probabili
+l 664.66 = 52.37 = dade

@@ -1,0 +1,1159 @@
+uo-corpus 1
+
+=== chap-colon
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Pagina </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>1</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- word/numbering.xml < @numbering.xml-1
+@@ 3 2
+<w:abstractNum w:abstractNumId="0">
+<w:multiLevelType w:val="multilevel"/>
+@@ 8 1
+<w:pStyle w:val="Ttulo1"/>
+<w:lvlText w:val="%1"/>
+@@ 11 1
+<w:ind w:left="432" w:hanging="432"/>
+@@ 14 0
+<w:lvl w:ilvl="1">
+@+ 6 2
+<w:pStyle w:val="Ttulo2"/>
+<w:lvlText w:val="%1.%2"/>
+@+ 9 2
+<w:ind w:left="576" w:hanging="576"/>
+</w:pPr>
+</w:lvl>
+@@ 16 1
+<w:abstractNumId w:val="0"/>
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 12 0
+<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 7 0
+<Relationship Id="rIdNumbering" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Ttulo1">
+<w:name w:val="heading 1"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:qFormat/>
+<w:pPr>
+<w:keepNext/>
+<w:numPr>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:before="240" w:after="120"/>
+<w:outlineLvl w:val="0"/>
+</w:pPr>
+<w:rPr>
+<w:b/>
+<w:sz w:val="32"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo2">
+<w:name w:val="heading 2"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:qFormat/>
+<w:pPr>
+<w:keepNext/>
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:before="120"/>
+<w:outlineLvl w:val="1"/>
+</w:pPr>
+<w:rPr>
+<w:b/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 325
+<w:pStyle w:val="Ttulo1"/>
+@@ 333 5
+<w:t xml:space="preserve">Primeiro capitulo Hxg</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é.</w:t>
+@@ 355 5
+@@ 361 5
+<w:br w:type="page"/>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade.</w:t>
+@@ 384 3
+<w:pStyle w:val="Ttulo1"/>
+@@ 389 5
+<w:t xml:space="preserve">Segundo capitulo Hxg</w:t>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 411 5
+@@ 417 5
+<w:br w:type="page"/>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@@ 439 5
+@@ 445 5
+<w:br w:type="page"/>
+@@ 454 3
+<w:pStyle w:val="Ttulo1"/>
+@@ 459 5
+<w:t xml:space="preserve">Terceiro capitulo Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+@@ 481 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 483 0
+<w:pgNumType w:chapStyle="1" w:chapSep="colon"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 121.71 11.04 Cab1:1
+l 804.24 271.37 322.02 = Pagina1:1
+l 97.82 85.1 270.91 15.96 1PrimeirocapituloHxg b
+l 117.62 = 471.26 11.04 Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 130.22 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 142.94 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 155.54 = 336.69 = emàperíododadoscontratoprocedimentoosdeé.
+page 595.32 841.92
+l 45.72 = 123.14 = Cab2:2
+l 804.24 271.37 323.45 = Pagina2:2
+l 81.12 85.1 485.17 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 93.86 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 106.46 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 119.18 = 320.81 = serviçoáreaexecuçãoprocessoparaqualidade.
+l 148.46 = 274.39 15.96 2SegundocapituloHxg b
+l 168.14 = 490.04 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 180.86 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 193.46 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 206.18 = 321.43 = empresasegurançaoperaçãonãodocumentoo.
+page 595.32 841.92
+l 45.72 = 123.23 = Cab2:3
+l 804.24 271.37 323.54 = Pagina2:3
+l 81.12 85.1 495.69 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 93.86 = 498.11 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 106.46 = 498.76 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 119.18 = 297.48 = gestãocontroleresponsávelconformecom.
+page 595.32 841.92
+l 45.72 = 123.2 = Cab3:4
+l 804.24 271.37 323.51 = Pagina3:4
+l 85.82 85.1 269.12 15.96 3TerceirocapituloHxg b
+l 105.62 = 474.78 11.04 Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 118.22 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 130.94 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 143.54 = 307.96 = análiseserviçoáreaexecuçãoprocessopara.
+
+=== chap-emdash
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml = chap-colon
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < chap-colon
+@@ 73 1
+<w:pgNumType w:fmt="lowerLetter" w:chapStyle="1" w:chapSep="emDash"/>
+--- !office < chap-colon
+@@ 3 2
+l 45.72 85.1 131.21 11.04 Cab1-a
+l 804.24 267.41 327.58 = Pagina1-a
+@@ 11 2
+l 45.72 = 131.23 = Cab2-b
+l 804.24 267.41 327.6 = Pagina2-b
+@@ 23 2
+l 45.72 = 130.96 = Cab2-c
+l 804.24 267.77 327.69 = Pagina2-c
+@@ 30 2
+l 45.72 = 130.88 = Cab3-d
+l 804.24 267.41 327.25 = Pagina3-d
+
+=== chap-endash
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml = chap-colon
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < chap-emdash
+@@ 73 1
+<w:pgNumType w:chapStyle="1" w:chapSep="enDash"/>
+--- !office < chap-emdash
+@@ 3 2
+l 45.72 85.1 124.74 11.04 Cab1-1
+l 804.24 269.81 323.51 = Pagina1-1
+@@ 11 2
+l 45.72 = 126.17 = Cab2-2
+l 804.24 269.81 324.94 = Pagina2-2
+@@ 23 2
+l 45.72 = 126.26 = Cab2-3
+l 804.24 269.81 325.03 = Pagina2-3
+@@ 30 2
+l 45.72 = 126.23 = Cab3-4
+l 804.24 269.81 325 = Pagina3-4
+
+=== chap-h2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml = chap-colon
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < chap-endash
+@@ 5 3
+@@ 9 5
+@@ 23 5
+@@ 32 1
+<w:t xml:space="preserve">Primeiro capitulo Hxg</w:t>
+@@ 37 1
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade.</w:t>
+@@ 41 0
+<w:pPr>
+<w:pStyle w:val="Ttulo2"/>
+</w:pPr>
+@@ 42 1
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 47 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 56 3
+@@ 60 6
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@@ 73 1
+<w:pgNumType w:chapStyle="2"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 131.58 11.04 Cab1.1-1
+l 804.24 266.45 326.99 = Pagina1.1-1
+l 81.12 85.1 471.26 = Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 93.86 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 119.18 = 336.69 = emàperíododadoscontratoprocedimentoosdeé.
+page 595.32 841.92
+l 45.72 = 133.01 = Cab1.1-2
+l 804.24 266.45 328.42 = Pagina1.1-2
+l 85.82 85.1 270.91 15.96 1PrimeirocapituloHxg b
+l 105.62 = 485.17 11.04 Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 118.22 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 130.94 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 143.54 = 320.81 = serviçoáreaexecuçãoprocessoparaqualidade.
+l 162.14 = 169.51 = 1.1SecaoHxg b
+l 174.86 = 490.04 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 187.46 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 200.18 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 212.78 = 321.43 = empresasegurançaoperaçãonãodocumentoo.
+page 595.32 841.92
+l 45.72 = 133.1 = Cab1.1-3
+l 804.24 266.45 328.51 = Pagina1.1-3
+l 81.12 85.1 495.69 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 93.86 = 498.11 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 106.46 = 498.76 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 119.18 = 297.48 = gestãocontroleresponsávelconformecom.
+
+=== chap-hyphen
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml = chap-colon
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < chap-endash
+@@ 73 1
+<w:pgNumType w:chapStyle="1"/>
+--- !office < chap-endash
+@@ 3 2
+l 45.72 85.1 122.34 11.04 Cab1-1
+l 804.24 271.13 322.43 = Pagina1-1
+@@ 11 2
+l 45.72 = 123.77 = Cab2-2
+l 804.24 271.13 323.86 = Pagina2-2
+@@ 23 2
+l 45.72 = 123.86 = Cab2-3
+l 804.24 271.13 323.95 = Pagina2-3
+@@ 30 2
+l 45.72 = 123.83 = Cab3-4
+l 804.24 271.13 323.92 = Pagina3-4
+
+=== chap-late
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml = chap-colon
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < chap-h2
+@@ 55 1
+<w:pgNumType w:chapStyle="1"/>
+--- !office < chap-h2
+@@ 3 2
+l 45.72 85.1 122.34 11.04 Cab1-1
+l 804.24 271.13 322.43 = Pagina1-1
+@@ 10 2
+l 45.72 = 123.77 = Cab1-2
+l 804.24 271.13 323.86 = Pagina1-2
+@@ 23 2
+l 45.72 = 123.86 = Cab1-3
+l 804.24 271.13 323.95 = Pagina1-3
+
+=== chap-nonum
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml < chap-colon
+@@ 68 3
+@@ 86 4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = chap-hyphen
+--- !office < chap-hyphen
+@@ 3 3
+l 45.72 85.1 112.5 11.04 Cab1
+l 804.24 275.93 317.39 = Pagina1
+l 97.82 85.1 249.32 15.96 PrimeirocapituloHxg b
+@@ 11 2
+l 45.72 = 113.93 = Cab2
+l 804.24 275.93 318.82 = Pagina2
+@@ 17 1
+l 148.46 = 252.8 15.96 SegundocapituloHxg b
+@@ 23 2
+l 45.72 = 114.02 = Cab3
+l 804.24 275.93 318.91 = Pagina3
+@@ 30 3
+l 45.72 = 113.99 = Cab4
+l 804.24 275.93 318.88 = Pagina4
+l 85.82 85.1 247.53 15.96 TerceirocapituloHxg b
+
+=== chap-period
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml = chap-colon
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < chap-hyphen
+@@ 73 1
+<w:pgNumType w:chapStyle="1" w:chapSep="period"/>
+--- !office < chap-hyphen
+@@ 3 2
+l 45.72 85.1 121.71 11.04 Cab1.1
+l 804.24 271.37 322.02 = Pagina1.1
+@@ 11 2
+l 45.72 = 123.14 = Cab2.2
+l 804.24 271.37 323.45 = Pagina2.2
+@@ 23 2
+l 45.72 = 123.23 = Cab2.3
+l 804.24 271.37 323.54 = Pagina2.3
+@@ 30 2
+l 45.72 = 123.2 = Cab3.4
+l 804.24 271.37 323.51 = Pagina3.4
+
+=== chap-roman
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml < chap-colon
+@@ 7 1
+<w:numFmt w:val="upperRoman"/>
+@@ 9 1
+<w:lvlText w:val="Capitulo %1"/>
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = chap-hyphen
+--- !office < chap-period
+@@ 3 3
+l 45.72 85.1 119.34 11.04 CabI-1
+l 804.24 272.57 320.87 = PaginaI-1
+l 97.82 85.1 355.54 15.96 CapituloIPrimeirocapituloHxg b
+@@ 11 2
+l 45.72 = 123.77 = CabII-2
+l 804.24 271.13 323.86 = PaginaII-2
+@@ 17 1
+l 148.46 = 359.02 15.96 CapituloIISegundocapituloHxg b
+@@ 23 2
+l 45.72 = 123.86 = CabII-3
+l 804.24 271.13 323.95 = PaginaII-3
+@@ 30 3
+l 45.72 = 126.95 = CabIII-4
+l 804.24 269.57 325.48 = PaginaIII-4
+l 85.82 85.1 353.75 15.96 CapituloIIITerceirocapituloHxg b
+
+=== chap-start5
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml < chap-colon
+@@ 6 1
+<w:start w:val="5"/>
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = chap-late
+--- !office < chap-late
+@@ 3 2
+l 45.72 85.1 122.34 11.04 Cab5-1
+l 804.24 271.13 322.43 = Pagina5-1
+@@ 10 3
+l 45.72 = 123.77 = Cab5-2
+l 804.24 271.13 323.86 = Pagina5-2
+l 85.82 85.1 270.91 15.96 5PrimeirocapituloHxg b
+@@ 17 1
+l 162.14 = 169.51 = 5.1SecaoHxg b
+@@ 23 2
+l 45.72 = 123.86 = Cab5-3
+l 804.24 271.13 323.95 = Pagina5-3
+
+=== chap-two
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/numbering.xml = chap-colon
+--- [Content_Types].xml = chap-colon
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = chap-colon
+--- word/styles.xml = chap-colon
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < chap-hyphen
+@@ 41 0
+@+ 56 3
+@@ 42 1
+<w:t xml:space="preserve">Terceiro capitulo Hxg</w:t>
+@@ 53 8
+--- !office < chap-hyphen
+@@ 11 2
+l 45.72 = 123.77 = Cab3-2
+l 804.24 271.13 323.86 = Pagina3-2
+@@ 22 7
+l 235.46 = 269.12 15.96 3TerceirocapituloHxg b
+l 255.14 = 495.69 11.04 Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 267.89 = 498.11 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 280.49 = 498.76 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 293.21 = 297.48 = gestãocontroleresponsávelconformecom.
+@@ 30 7
+l 45.72 = 123.86 = Cab3-3
+l 804.24 271.13 323.95 = Pagina3-3
+l 81.12 85.1 474.78 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 93.86 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 106.46 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 119.18 = 307.96 = análiseserviçoáreaexecuçãoprocessopara.
+
+=== dist-2cm
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 16
+<w:t xml:space="preserve">Cab 2cm Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml < chap-colon
+@@ 4 3
+@@ 8 10
+<w:t xml:space="preserve">Rodape linha 1 Hxg</w:t>
+@@ 19 0
+</w:p>
+<w:p>
+@@ 20 1
+<w:t xml:space="preserve">Rodape linha 2 Hxg</w:t>
+@@ 22 0
+</w:p>
+<w:p>
+@@ 23 1
+<w:t xml:space="preserve">Rodape linha 3 Hxg</w:t>
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < chap-late
+@@ 6 32
+<w:t xml:space="preserve">Pagina 1 Hxg. Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@@ 47 1
+<w:t xml:space="preserve">Pagina 2 Hxg. Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@@ 54 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="1134" w:footer="850" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 66.96 85.1 151.08 11.04 Cab2cmHxg
+l 771.82 = 181.1 = Rodapelinha1Hxg
+l 784.54 = = = Rodapelinha2Hxg
+l 797.16 = = = Rodapelinha3Hxg
+l 81.12 = 493.3 = Pagina1Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 93.86 = 499.28 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 106.46 = 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 119.18 = 141.68 = informação.
+page 595.32 841.92
+l 66.96 = 151.08 = Cab2cmHxg
+@+ 4 3
+l 81.12 = 495.06 = Pagina2Hxg.Aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 93.86 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 106.46 = 418.1 = dadoscontratoprocedimentoosdeéempresasegurançaoperação.
+
+=== dist-big
+--- word/headerdefault.xml < dist-2cm
+@@ 5 1
+<w:t xml:space="preserve">Cab longe Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml < dist-2cm
+@@ 5 11
+<w:t xml:space="preserve">Rod longe Hxg</w:t>
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < dist-2cm
+@@ 23 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="2500" w:footer="2200" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 135.38 85.1 157.21 11.04 CablongeHxg
+l 729.7 = = = RodlongeHxg
+l 147.98 = 493.3 = Pagina1Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 160.58 = 499.28 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 173.3 = 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 185.9 = 141.68 = informação.
+page 595.32 841.92
+l 135.38 = 157.21 = CablongeHxg
+l 729.7 = = = RodlongeHxg
+l 147.98 = 495.06 = Pagina2Hxg.Aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 160.58 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 173.3 = 418.1 = dadoscontratoprocedimentoosdeéempresasegurançaoperação.
+
+=== dist-small
+--- word/headerdefault.xml < dist-big
+@@ 5 1
+<w:t xml:space="preserve">Cab perto Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/footerdefault.xml < dist-big
+@@ 5 1
+<w:t xml:space="preserve">Rod perto Hxg</w:t>
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < dist-big
+@@ 23 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="200" w:footer="150" w:gutter="0"/>
+--- !office < dist-2cm
+@@ 3 4
+l 20.28 85.1 155.38 11.04 CabpertoHxg
+l 832.2 = = = RodpertoHxg
+@@ 12 4
+l 20.28 = 155.38 = CabpertoHxg
+l 832.2 = = = RodpertoHxg
+
+=== eo-even
+--- word/headerdefault.xml < dist-small
+@@ 5 1
+<w:t xml:space="preserve">Cab impar Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/headereven.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Cab par Hxg</w:t>
+</w:r>
+</w:p>
+</w:hdr>
+--- word/_rels/headereven.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- word/footerdefault.xml < dist-small
+@@ 5 1
+<w:t xml:space="preserve">Rod impar Hxg</w:t>
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/footereven.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Rod par Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footereven.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml < chap-colon
+@@ 11 0
+<Override PartName="/word/headereven.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+@@ 12 1
+<Override PartName="/word/footereven.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < chap-colon
+@@ 6 0
+<Relationship Id="rId_header_even" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headereven.xml"/>
+@@ 7 1
+<Relationship Id="rId_footer_even" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footereven.xml"/>
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-1
+@@ 5 0
+<w:evenAndOddHeaders/>
+--- word/document.xml < dist-small
+@@ 19 0
+@+ 9 7
+<w:t xml:space="preserve">Pagina 3 Hxg. Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@+ 7 9
+<w:t xml:space="preserve">Pagina 4 Hxg. Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+</w:r>
+</w:p>
+@@ 21 0
+<w:headerReference w:type="even" r:id="rId_header_even"/>
+@@ 22 0
+<w:footerReference w:type="even" r:id="rId_footer_even"/>
+@@ 23 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office < dist-small
+@@ 3 2
+l 45.72 85.1 157.79 11.04 CabimparHxg
+l 804.24 = = = RodimparHxg
+@@ 10 2
+l 45.72 = 146.28 = CabparHxg
+l 804.24 = = = RodparHxg
+@@ 15 0
+page 595.32 841.92
+l 45.72 = 157.79 = CabimparHxg
+l 804.24 = = = RodimparHxg
+l 81.12 = 484.06 = Pagina3Hxg.Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 93.86 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 106.46 = 458.32 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato.
+page 595.32 841.92
+l 45.72 = 146.28 = CabparHxg
+l 804.24 = = = RodparHxg
+l 81.12 = 446.72 = Pagina4Hxg.Registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 93.86 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 106.46 = 422.29 = empresasegurançaoperaçãonãodocumentooanáliseserviçoárea.
+
+=== eo-noeven
+--- word/headerdefault.xml = eo-even
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = eo-even
+--- word/document.xml < eo-even
+@@ 29 10
+@@ 41 3
+--- !office < eo-even
+@@ 4 1
+@@ 10 2
+@@ 17 1
+@@ 21 6
+
+=== eo-start2
+--- word/headerdefault.xml = eo-even
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/headereven.xml = eo-even
+--- word/_rels/headereven.xml.rels = eo-even
+--- [Content_Types].xml < eo-even
+@@ 12 2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < eo-even
+@@ 7 2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = eo-even
+--- word/document.xml < eo-even
+@@ 29 10
+@@ 42 2
+@@ 46 0
+<w:pgNumType w:start="2"/>
+--- !office < eo-noeven
+@@ 3 1
+l 45.72 85.1 146.28 11.04 CabparHxg
+@@ 9 0
+l 45.72 = 157.79 = CabimparHxg
+@@ 13 1
+l 45.72 = 146.28 = CabparHxg
+
+=== eo-tp
+--- word/headerdefault.xml = eo-even
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/headereven.xml = eo-even
+--- word/_rels/headereven.xml.rels = eo-even
+--- word/headerfirst.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Cab primeira Hxg</w:t>
+</w:r>
+</w:p>
+</w:hdr>
+--- word/_rels/headerfirst.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml < eo-start2
+@@ 12 0
+<Override PartName="/word/headerfirst.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < eo-start2
+@@ 7 0
+<Relationship Id="rId_header_first" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headerfirst.xml"/>
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = eo-even
+--- word/document.xml < eo-even
+@@ 42 2
+<w:headerReference w:type="first" r:id="rId_header_first"/>
+@@ 46 0
+<w:titlePg/>
+--- !office < eo-even
+@@ 3 2
+l 45.72 85.1 170.02 11.04 CabprimeiraHxg
+@@ 11 1
+@@ 17 1
+@@ 23 1
+
+=== fmt-dash
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eo-even
+@@ 29 10
+@@ 40 2
+@@ 43 1
+@@ 46 0
+<w:pgNumType w:fmt="numberInDash"/>
+--- !office < eo-start2
+@@ 3 2
+l 804.24 269.21 325.84 11.04 Pagina-1-
+l 81.12 85.1 493.3 = Pagina1Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+@@ 9 2
+l 804.24 269.21 325.84 = Pagina-2-
+l 81.12 85.1 495.06 = Pagina2Hxg.Aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+@@ 14 2
+l 804.24 269.21 325.84 = Pagina-3-
+l 81.12 85.1 484.06 = Pagina3Hxg.Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+
+=== fmt-lletter
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fmt-dash
+@@ 33 1
+<w:pgNumType w:fmt="lowerLetter" w:start="26"/>
+--- !office < fmt-dash
+@@ 3 1
+l 804.24 276.29 318.92 11.04 Paginaz
+@@ 9 1
+l 804.24 272.93 322.04 = Paginaaa
+@@ 14 1
+l 804.24 272.93 322.06 = Paginabb
+
+=== fmt-lroman
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fmt-lletter
+@@ 33 1
+<w:pgNumType w:fmt="lowerRoman" w:start="3"/>
+--- !office < fmt-lletter
+@@ 3 1
+l 804.24 275.33 319.17 11.04 Paginaiii
+@@ 9 1
+l 804.24 275.09 320.22 = Paginaiv
+@@ 14 1
+l 804.24 276.29 319.02 = Paginav
+
+=== fmt-start0
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fmt-lroman
+@@ 33 1
+<w:pgNumType w:start="0"/>
+--- !office < fmt-lroman
+@@ 3 1
+l 804.24 275.93 318.88 11.04 Pagina0
+@@ 9 1
+l 804.24 275.93 317.39 = Pagina1
+@@ 14 1
+l 804.24 275.93 318.82 = Pagina2
+
+=== fmt-uletter
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fmt-start0
+@@ 33 1
+<w:pgNumType w:fmt="upperLetter"/>
+--- !office < fmt-start0
+@@ 3 1
+l 804.24 275.33 320.04 11.04 PaginaA
+@@ 9 1
+l 804.24 275.33 319.45 = PaginaB
+@@ 14 1
+l 804.24 275.09 319.97 = PaginaC
+
+=== fmt-uroman
+--- word/footerdefault.xml = chap-colon
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fmt-uletter
+@@ 33 1
+<w:pgNumType w:fmt="upperRoman"/>
+--- !office < fmt-uletter
+@@ 3 1
+l 804.24 277.49 316.91 11.04 PaginaI
+@@ 9 1
+l 804.24 275.93 318.47 = PaginaII
+@@ 14 1
+l 804.24 274.49 320.02 = PaginaIII
+
+=== ln-first-none
+--- word/headerdefault.xml < eo-even
+@@ 5 1
+<w:t xml:space="preserve">Cab S1 padrao Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eo-tp
+@@ 6 1
+<w:t xml:space="preserve">S1 1 Hxg. Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@@ 16 1
+<w:t xml:space="preserve">S1 2 Hxg. Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@@ 20 0
+<w:pPr>
+@+ 39 2
+@+ 43 2
+@+ 46 3
+</w:pPr>
+@@ 21 1
+<w:t xml:space="preserve">Fim da secao Hxg</w:t>
+@@ 26 1
+<w:t xml:space="preserve">S2 1 Hxg. Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@@ 36 1
+<w:t xml:space="preserve">S2 2 Hxg. Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@@ 39 4
+<w:sectPr w:rsidR="00000001">
+--- !office < fmt-uroman
+@@ 3 2
+l 45.72 85.1 181.09 11.04 CabS1padraoHxg
+l 81.12 = 472.39 = S11Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+@@ 9 2
+l 45.72 = 181.09 = CabS1padraoHxg
+l 81.12 = 474.19 = S12Hxg.Aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+@@ 13 0
+l 119.18 = 173.19 = FimdasecaoHxg
+@@ 14 4
+l 81.12 = 472.39 = S21Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+@+ 5 4
+l 45.72 = 181.09 = CabS1padraoHxg
+l 81.12 = 474.19 = S22Hxg.Aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+@+ 11 2
+
+=== ln-inherit-first
+--- word/headerdefault.xml = ln-first-none
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/headerfirst.xml < eo-tp
+@@ 5 1
+<w:t xml:space="preserve">Cab S1 primeira Hxg</w:t>
+--- word/_rels/headerfirst.xml.rels = eo-tp
+--- word/footerdefault.xml < eo-even
+@@ 5 1
+<w:t xml:space="preserve">Rod S1 Hxg</w:t>
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 11 0
+<Override PartName="/word/headerfirst.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 6 0
+<Relationship Id="rId_header_first" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headerfirst.xml"/>
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ln-first-none
+@@ 23 0
+<w:headerReference w:type="first" r:id="rId_header_first"/>
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 25 0
+<w:titlePg/>
+--- !office < ln-first-none
+@@ 3 1
+l 45.72 85.1 186.61 11.04 CabS1primeiraHxg
+@@ 10 0
+l 804.24 = 143.79 = RodS1Hxg
+@@ 15 0
+l 45.72 = 186.61 = CabS1primeiraHxg
+@@ 21 0
+l 804.24 = 143.79 = RodS1Hxg
+
+=== ln-own-default
+--- word/headerdefault.xml = ln-first-none
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/headerfirst.xml = ln-inherit-first
+--- word/_rels/headerfirst.xml.rels = eo-tp
+--- word/headers2.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Cab S2 proprio Hxg</w:t>
+</w:r>
+</w:p>
+</w:hdr>
+--- word/_rels/headers2.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- word/footerdefault.xml = ln-inherit-first
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml < ln-inherit-first
+@@ 12 0
+<Override PartName="/word/headers2.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < ln-inherit-first
+@@ 7 0
+<Relationship Id="rId_header_s2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headers2.xml"/>
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ln-inherit-first
+@@ 52 0
+<w:headerReference w:type="default" r:id="rId_header_s2"/>
+--- !office < ln-inherit-first
+@@ 22 1
+l 45.72 = 181.09 = CabS2proprioHxg
+
+=== ptab-dots
+--- word/footerdefault.xml < chap-colon
+@@ 4 3
+@@ 8 1
+<w:t xml:space="preserve">Titulo</w:t>
+</w:r>
+<w:r>
+<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="dot"/>
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fmt-uroman
+@@ 9 20
+@@ 33 1
+--- !office < eo-noeven
+@@ 3 1
+l 804.24 85.1 508.34 11.04 Titulo.............................................................................................................................1
+@@ 8 9
+
+=== ptab-indent
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 4 3
+<w:pPr>
+<w:ind w:left="720" w:right="1440"/>
+</w:pPr>
+@@ 8 1
+<w:t xml:space="preserve">Esq</w:t>
+@@ 11 1
+<w:ptab w:relativeTo="indent" w:alignment="center" w:leader="none"/>
+@@ 14 1
+<w:t xml:space="preserve">Centro</w:t>
+@@ 17 1
+<w:ptab w:relativeTo="indent" w:alignment="right" w:leader="none"/>
+@@ 20 1
+<w:t xml:space="preserve">Dir Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eo-noeven
+@@ 9 20
+--- !office < fmt-uroman
+@@ 3 1
+l 45.72 121.1 437.56 11.04 EsqCentroDirHxg
+@@ 8 10
+
+=== ptab-margin
+--- word/headerdefault.xml < ptab-indent
+@@ 4 3
+@@ 11 1
+<w:ptab w:relativeTo="margin" w:alignment="center" w:leader="none"/>
+@@ 17 1
+<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/>
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ptab-indent
+--- !office < ptab-dots
+@@ 3 1
+l 45.72 85.1 509.59 11.04 EsqCentroDirHxg
+
+=== tp-first
+--- word/headerdefault.xml < ln-first-none
+@@ 5 1
+<w:t xml:space="preserve">Cab padrao Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- word/headerfirst.xml = eo-tp
+--- word/_rels/headerfirst.xml.rels = eo-tp
+--- word/footerdefault.xml < ln-inherit-first
+@@ 5 1
+<w:t xml:space="preserve">Rod padrao Hxg</w:t>
+--- word/_rels/footerdefault.xml.rels = chap-colon
+--- word/footerfirst.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Rod primeira Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerfirst.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml < ln-inherit-first
+@@ 13 0
+<Override PartName="/word/footerfirst.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < ln-inherit-first
+@@ 8 0
+<Relationship Id="rId_footer_first" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footerfirst.xml"/>
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eo-tp
+@@ 29 10
+@@ 41 1
+@@ 43 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+<w:footerReference w:type="first" r:id="rId_footer_first"/>
+--- !office < eo-tp
+@@ 4 0
+l 804.24 = = = RodprimeiraHxg
+@@ 9 1
+l 45.72 = 164.65 = CabpadraoHxg
+l 804.24 = = = RodpadraoHxg
+@@ 14 1
+l 45.72 = 164.65 = CabpadraoHxg
+l 804.24 = = = RodpadraoHxg
+@@ 18 5
+
+=== tp-nofirst
+--- word/headerdefault.xml = tp-first
+--- word/_rels/headerdefault.xml.rels = chap-colon
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tp-first
+@@ 19 10
+@@ 31 3
+--- !office < tp-first
+@@ 3 3
+l 81.12 85.1 493.3 11.04 Pagina1Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+@@ 11 1
+@@ 15 6

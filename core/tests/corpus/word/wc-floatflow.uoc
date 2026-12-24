@@ -1,0 +1,1139 @@
+uo-corpus 1
+
+=== b10-line-end
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 242 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">longa 1 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 2 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 3 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 4 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 5 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 6 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 7 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 8 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 9 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 10 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 11 Hxg</w:t>
+<w:br/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">longa 12 Hxg</w:t>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>3175000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="line">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="508000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Caixa Hxg</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@+ 252 4
+<w:t xml:space="preserve">depois 1 Hxg</w:t>
+@+ 356 4
+<w:t xml:space="preserve">depois 2 Hxg</w:t>
+@+ 361 4
+<w:t xml:space="preserve">depois 3 Hxg</w:t>
+@+ 366 4
+<w:t xml:space="preserve">depois 4 Hxg</w:t>
+@+ 371 4
+<w:t xml:space="preserve">depois 5 Hxg</w:t>
+@+ 376 4
+<w:t xml:space="preserve">depois 6 Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.31 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = 143.23 = longa1Hxg
+l 726.34 = = = longa2Hxg
+l 739.06 = = = longa3Hxg
+l 751.66 = = = longa4Hxg
+l 764.26 = = = longa5Hxg
+page 595.32 841.92
+l 81.12 = = = longa6Hxg
+l 93.86 = = = longa7Hxg
+l 106.46 = = = longa8Hxg
+l 119.18 = = = longa9Hxg
+l 131.78 = 149.32 = longa10Hxg
+l 144.38 = = = longa11Hxg
+l 157.1 = = = longa12Hxg
+l 169.7 = 148.75 = depois1Hxg
+l 182.42 = = = depois2Hxg
+l 195.02 = = = depois3Hxg
+l 207.62 = = = depois4Hxg
+l 220.34 = = = depois5Hxg
+l 232.94 = = = depois6Hxg
+l 157.34 335.35 385.44 = CaixaHxg
+o path 334.55 146.24 455.55 187.24 /000000
+
+=== b10-margin-end
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-line-end
+@@ 309 2
+<wp:positionV relativeFrom="margin">
+<wp:posOffset>3810000</wp:posOffset>
+--- !office < b10-line-end
+@@ 72 2
+l 381.53 335.35 385.44 = CaixaHxg
+o path 334.55 370.35 455.55 411.35 /000000
+
+=== b10-page-end
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-margin-end
+@@ 309 2
+<wp:positionV relativeFrom="page">
+<wp:posOffset>5080000</wp:posOffset>
+@@ 314 1
+<wp:wrapNone/>
+--- !office < b10-margin-end
+@@ 72 2
+l 410.57 335.35 385.44 = CaixaHxg
+o path 334.55 399.5 455.55 440.5 /000000
+
+=== b10-para-end-20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-margin-end
+@@ 309 2
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>254000</wp:posOffset>
+--- !office < b10-page-end
+@@ 60 6
+l 93.86 = 499.8 = longa7Hxglonga8
+l 106.46 = 499.76 = Hxglonga9
+l 119.18 = 505.98 = Hxglonga10
+l 131.78 = 505.87 = Hxglonga11
+l 144.38 = 103.97 = Hxg
+l 157.1 = 149.32 = longa12Hxg
+@@ 72 2
+l 101.42 335.35 385.44 = CaixaHxg
+o path 334.55 90.35 455.55 131.35 /000000
+
+=== b10-para-end-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-para-end-20
+@@ 310 1
+<wp:posOffset>0</wp:posOffset>
+@@ 314 1
+<wp:wrapNone/>
+--- !office < b10-page-end
+@@ 72 2
+l 81.48 335.35 385.44 = CaixaHxg
+o path 334.55 70.35 455.55 111.35 /000000
+
+=== b10-para-end
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-para-end-20
+@@ 310 1
+<wp:posOffset>0</wp:posOffset>
+--- !office < b10-para-end-none
+@@ 59 6
+l 81.12 = 499.72 = longa6Hxglonga7
+l 93.86 = 499.8 = Hxglonga8
+l 106.46 = 499.76 = Hxglonga9
+l 119.18 = 505.98 = Hxglonga10
+l 131.78 = 103.97 = Hxg
+l 144.38 = 149.32 = longa11Hxg
+
+=== b10-para-mid
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-para-end
+@@ 292 11
+@@ 356 0
+@+ 290 11
+--- !office = b10-para-end
+
+=== b10-para-start
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-para-mid
+@@ 256 36
+@@ 345 0
+</w:r>
+@+ 255 35
+--- !office < b10-para-end-none
+@@ 53 5
+l 713.74 = 499.72 = longa1Hxglonga2
+l 726.34 = 499.79 = Hxglonga3
+l 739.06 = 499.95 = Hxglonga4
+l 751.66 = 499.81 = Hxglonga5
+l 764.26 = 103.97 = Hxg
+l 713.98 335.35 385.44 = CaixaHxg
+o path 334.55 702.8 455.55 743.8 /000000
+@@ 59 1
+l 81.12 85.1 143.23 = longa6Hxg
+@@ 72 2
+
+=== b10x-col-line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-line-end
+@@ 306 2
+<wp:positionH relativeFrom="column">
+<wp:posOffset>254000</wp:posOffset>
+@@ 391 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < b10-para-end-none
+@@ 58 2
+l 81.12 315.43 373.56 = longa6Hxg
+@@ 63 1
+l 131.78 = 379.65 = longa10Hxg
+@@ 65 9
+l 157.1 464.5 506.22 = longa12
+l 169.7 = 483.37 = Hxg
+l 182.42 = 505.61 = depois1
+l 195.02 = 483.37 = Hxg
+l 207.62 315.43 379.08 = depois2Hxg
+l 220.34 = = = depois3Hxg
+l 232.94 = = = depois4Hxg
+l 245.66 = = = depois5Hxg
+l 258.26 = = = depois6Hxg
+l 157.34 335.71 385.8 = CaixaHxg
+o path 334.85 146.24 455.85 187.24 /000000
+
+=== b10x-col
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10x-col-line
+@@ 309 1
+<wp:positionV relativeFrom="paragraph">
+--- !office < b10x-col-line
+@@ 58 11
+l 81.12 464.5 500.15 = longa6
+l 93.86 = 483.37 = Hxg
+l 106.46 = 500.08 = longa7
+l 119.18 = 483.37 = Hxg
+l 131.78 315.43 373.56 = longa8Hxg
+l 144.38 = = = longa9Hxg
+l 157.1 = 379.65 = longa10Hxg
+l 169.7 = = = longa11Hxg
+l 182.42 = = = longa12Hxg
+l 195.02 = 379.08 = depois1Hxg
+l 207.62 = = = depois2Hxg
+@@ 73 2
+l 81.48 335.71 385.8 = CaixaHxg
+o path 334.85 70.35 455.85 111.35 /000000
+
+=== b10x-line-same-20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-para-end-20
+@@ 31 250
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+@@ 284 1
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@@ 288 1
+<w:t xml:space="preserve">linha 3 Hxg</w:t>
+@@ 292 1
+<w:t xml:space="preserve">linha 4 Hxg</w:t>
+@@ 296 1
+<w:t xml:space="preserve">linha 5 Hxg</w:t>
+@@ 300 1
+<w:t xml:space="preserve">linha 6 Hxg</w:t>
+@@ 309 1
+<wp:positionV relativeFrom="line">
+--- !office < b10x-col
+@@ 8 67
+l 144.38 = 139.48 = linha1Hxg
+l 157.1 = = = linha2Hxg
+l 169.7 = = = linha3Hxg
+l 182.42 = = = linha4Hxg
+l 195.02 = = = linha5Hxg
+l 207.62 = = = linha6Hxg
+l 220.34 = 148.75 = depois1Hxg
+l 232.94 = = = depois2Hxg
+l 245.66 = = = depois3Hxg
+l 258.26 = = = depois4Hxg
+l 271.01 = = = depois5Hxg
+l 283.61 = = = depois6Hxg
+l 227.9 335.35 385.44 = CaixaHxg
+o path 334.55 216.84 455.55 257.84 /000000
+
+=== b10x-line-same
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10x-line-same-20
+@@ 61 1
+<wp:posOffset>0</wp:posOffset>
+--- !office < b10x-line-same-20
+@@ 20 2
+l 207.98 335.35 385.44 = CaixaHxg
+o path 334.55 196.84 455.55 237.84 /000000
+
+=== b10x-para-same
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10x-line-same
+@@ 60 1
+<wp:positionV relativeFrom="paragraph">
+--- !office < b10x-line-same
+@@ 8 6
+l 144.38 = 495.97 = linha1Hxglinha2
+l 157.1 = 496.03 = Hxglinha3
+l 169.7 = 496.2 = Hxglinha4
+l 182.42 = 496.06 = Hxglinha5
+l 195.02 = 103.97 = Hxg
+l 207.62 = 139.48 = linha6Hxg
+@@ 20 2
+l 144.74 335.35 385.44 = CaixaHxg
+o path 334.55 133.59 455.55 174.59 /000000
+
+=== b11-sq-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b10-para-start
+@@ 16 216
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 236 1
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@@ 241 1
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+@@ 246 1
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma.</w:t>
+@@ 251 1
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@@ 260 1
+<wp:posOffset>0</wp:posOffset>
+@@ 265 1
+<wp:extent cx="2540000" cy="508000"/>
+@@ 277 1
+<a:ext cx="2540000" cy="508000"/>
+@@ 311 60
+<w:t xml:space="preserve">Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+@@ 375 1
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@@ 380 1
+<w:t xml:space="preserve">Os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+@@ 385 1
+<w:t xml:space="preserve">As em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = 490.01 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 505.05 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 131.78 = 469.8 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 144.38 = 321.39 = empresasegurançaoperaçãonãodocumentoo.
+l 157.1 = 495.64 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 169.7 = 498.06 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 182.42 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 195.02 = 297.44 = gestãocontroleresponsávelconformecom.
+l 207.62 = 474.73 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 220.34 = 501.61 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 232.94 = 503.59 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 245.66 = 307.91 = análiseserviçoáreaexecuçãoprocessopara.
+l 258.26 = 458.29 = Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 271.01 = 503.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 283.61 = 475.18 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 296.21 = 350.79 = conformecomregistroúltimotécnicaseráclienteuma.
+l 308.93 = 460 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 321.53 = 507.04 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 334.25 = 493.18 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 346.85 = 328.1 = aprovaçãogestãocontroleresponsávelconforme.
+l 359.45 294.05 505.19 = Emàperíododadoscontratoprocedimento
+l 372.17 = 500.44 = osdeéempresasegurançaoperaçãonão
+l 384.77 = 508.37 = documentooanáliseserviçoáreaexecução
+l 397.49 = 504.66 = processoparaqualidadeaprovaçãogestão
+l 410.09 85.1 474.04 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 422.69 = 293.21 = relatórioprazoatendimentoinformaçãoas.
+l 435.41 = 482.03 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 448.03 = 503.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 460.75 = 475.18 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 473.35 = 326.33 = conformecomregistroúltimotécnicaserácliente.
+l 485.95 = 461.82 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 498.67 = 499.25 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 511.27 = 457.55 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 523.99 = 369.78 = informaçãoasemàperíododadoscontratoprocedimento.
+l 536.59 = 499.25 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 549.31 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 561.91 = 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 574.51 = 300 = querelatórioprazoatendimentoinformação.
+l 359.81 85.34 135.43 = CaixaHxg
+o path 84.55 348.63 285.55 389.63 /000000
+
+=== b11-sq-120
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b11-sq-0
+@@ 48 1
+<wp:posOffset>-1524000</wp:posOffset>
+@@ 50 1
+<wp:extent cx="2540000" cy="1016000"/>
+@@ 62 1
+<a:ext cx="2540000" cy="1016000"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = 490.01 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 505.05 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 131.78 = 469.8 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 144.38 = 321.39 = empresasegurançaoperaçãonãodocumentoo.
+l 157.1 = 495.64 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 169.7 = 498.06 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 182.42 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 195.02 = 297.44 = gestãocontroleresponsávelconformecom.
+l 207.62 = 474.73 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 220.34 = 501.61 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 232.94 294.05 475.35 = dadoscontratoprocedimentoosdeé
+l 245.66 = 461.23 = empresasegurançaoperaçãonão
+l 258.26 = 508.37 = documentooanáliseserviçoáreaexecução
+l 271.01 = 365.81 = processopara.
+l 283.61 = 508.93 = Querelatórioprazoatendimentoinformação
+l 296.21 = 448.94 = asemàperíododadoscontrato
+l 308.93 = 500.16 = procedimentoosdeéempresasegurança
+l 321.53 85.1 493.18 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 334.25 = 484.43 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 346.85 = 143.42 = clienteuma.
+l 359.45 = 460 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 372.17 = 507.04 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 384.77 = 493.18 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 397.49 = 328.1 = aprovaçãogestãocontroleresponsávelconforme.
+l 410.09 = 506.07 = Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 422.69 = 477.38 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 435.41 = 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 448.03 = 314.63 = querelatórioprazoatendimentoinformaçãoas.
+l 460.75 = 482.03 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 473.35 = 503.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 485.95 = 475.18 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 498.67 = 326.33 = conformecomregistroúltimotécnicaserácliente.
+l 511.27 = 461.82 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 523.99 = 499.25 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 536.59 = 457.55 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 549.31 = 369.78 = informaçãoasemàperíododadoscontratoprocedimento.
+l 561.91 = 499.25 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 574.51 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 587.23 = 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 599.83 = 300 = querelatórioprazoatendimentoinformação.
+l 239.9 85.34 135.43 = CaixaHxg
+o path 84.55 228.63 285.55 309.63 /000000
+
+=== b11-sq-60
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b11-sq-0
+@@ 48 1
+<wp:posOffset>-762000</wp:posOffset>
+--- !office < b11-sq-0
+@@ 20 11
+l 296.21 294.05 498.3 = conformecomregistroúltimotécnicaserá
+l 308.93 = 352.36 = clienteuma.
+l 321.53 = 486.17 = Comregistroúltimotécnicaserácliente
+l 334.25 = 473.53 = umaquerelatórioprazoatendimento
+l 346.85 85.1 507.04 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 359.45 = 493.18 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 372.17 = 328.06 = aprovaçãogestãocontroleresponsávelconforme.
+l 384.77 = 506.07 = Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 397.49 = 477.38 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 410.09 = 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 422.69 = 314.63 = querelatórioprazoatendimentoinformaçãoas.
+@@ 43 2
+l 299.81 85.34 135.43 = CaixaHxg
+o path 84.55 288.63 285.55 329.63 /000000
+
+=== b11-tb-60
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b11-sq-60
+@@ 52 1
+<wp:wrapTopAndBottom/>
+--- !office < b11-sq-60
+@@ 20 23
+l 339.53 = 350.68 = conformecomregistroúltimotécnicaseráclienteuma.
+l 352.13 = 460 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 364.85 = 507.04 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 377.45 = 493.18 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 390.05 = 328.1 = aprovaçãogestãocontroleresponsávelconforme.
+l 402.77 = 506.07 = Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 415.37 = 477.38 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 428.09 = 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 440.71 = 314.63 = querelatórioprazoatendimentoinformaçãoas.
+l 453.31 = 482.03 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 466.03 = 503.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 478.63 = 475.18 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 491.35 = 326.33 = conformecomregistroúltimotécnicaserácliente.
+l 503.95 = 461.82 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 516.55 = 499.25 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 529.27 = 457.55 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 541.87 = 369.78 = informaçãoasemàperíododadoscontratoprocedimento.
+l 554.59 = 499.25 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 567.19 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 579.79 = 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 592.51 = 300 = querelatórioprazoatendimentoinformação.
+
+=== b11x-line-60
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b11-sq-60
+@@ 47 1
+<wp:positionV relativeFrom="line">
+--- !office = b11-sq-60
+
+=== b11x-push
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b11-sq-60
+@@ 16 0
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 107 4
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.31 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = 490.01 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 485.95 = 505.05 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 498.67 = 469.8 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 511.27 = 321.39 = empresasegurançaoperaçãonãodocumentoo.
+l 523.99 = 495.64 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 536.59 = 498.06 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 549.31 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 561.91 = 297.44 = gestãocontroleresponsávelconformecom.
+l 574.51 = 474.73 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 587.23 = 501.61 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 599.83 = 503.59 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 612.55 = 307.91 = análiseserviçoáreaexecuçãoprocessopara.
+l 625.18 = 458.29 = Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 637.78 = 503.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 650.5 = 475.18 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 663.1 294.05 498.3 = conformecomregistroúltimotécnicaserá
+l 675.82 = 352.36 = clienteuma.
+l 688.42 = 486.17 = Comregistroúltimotécnicaserácliente
+l 701.02 = 473.53 = umaquerelatórioprazoatendimento
+l 713.74 85.1 507.04 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 726.34 = 493.18 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 739.06 = 328.06 = aprovaçãogestãocontroleresponsávelconforme.
+l 751.66 = 506.07 = Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 764.26 = 477.38 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 666.58 85.34 135.43 = CaixaHxg
+o path 84.55 655.45 285.55 696.45 /000000
+page 595.32 841.92
+l 81.12 85.1 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 93.86 = 314.59 = querelatórioprazoatendimentoinformaçãoas.
+l 106.46 = 482.03 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 = 503.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 131.78 = 475.18 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 144.38 = 326.33 = conformecomregistroúltimotécnicaserácliente.
+l 157.1 = 461.82 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 169.7 = 499.25 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 182.42 = 457.55 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 195.02 = 369.78 = informaçãoasemàperíododadoscontratoprocedimento.
+l 207.62 = 499.25 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 220.34 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 232.94 = 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 245.66 = 300 = querelatórioprazoatendimentoinformação.
+
+=== b11x-push2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b11x-push
+@@ 161 0
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 252 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 252 4
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.31 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = 490.01 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 511.27 = 505.05 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 523.99 = 469.8 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 536.59 = 321.39 = empresasegurançaoperaçãonãodocumentoo.
+l 549.31 = 495.64 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 561.91 = 498.06 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 574.51 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 587.23 = 297.44 = gestãocontroleresponsávelconformecom.
+l 599.83 = 474.73 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 612.55 = 501.61 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 625.18 = 503.59 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 637.78 = 307.91 = análiseserviçoáreaexecuçãoprocessopara.
+l 650.5 = 458.29 = Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 663.1 = 503.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 675.82 = 475.18 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 688.42 = 350.79 = conformecomregistroúltimotécnicaseráclienteuma.
+l 701.02 = 460 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 713.74 = 507.04 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 726.34 = 493.18 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 739.06 = 328.1 = aprovaçãogestãocontroleresponsávelconforme.
+page 595.32 841.92
+l 81.12 294.05 505.19 = Emàperíododadoscontratoprocedimento
+l 93.86 = 500.44 = osdeéempresasegurançaoperaçãonão
+l 106.46 = 508.37 = documentooanáliseserviçoáreaexecução
+l 119.18 = 504.66 = processoparaqualidadeaprovaçãogestão
+l 131.78 85.1 474.04 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 144.38 = 293.21 = relatórioprazoatendimentoinformaçãoas.
+l 157.1 = 482.03 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 169.7 = 503.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 182.42 = 475.18 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 195.02 = 326.33 = conformecomregistroúltimotécnicaserácliente.
+l 207.62 = 461.82 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 220.34 = 499.25 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 232.94 = 457.55 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 245.66 = 369.78 = informaçãoasemàperíododadoscontratoprocedimento.
+l 258.26 = 499.25 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 271.01 = 498.71 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 283.61 = 489.18 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 296.21 = 300 = querelatórioprazoatendimentoinformação.
+l 81.48 85.34 135.43 = CaixaHxg
+o path 84.55 70.35 285.55 111.35 /000000
+
+=== b11x-two
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b11-sq-60
+@@ 36 5
+@@ 48 1
+<wp:posOffset>-508000</wp:posOffset>
+@@ 50 1
+<wp:extent cx="1905000" cy="381000"/>
+@@ 62 1
+<a:ext cx="1905000" cy="381000"/>
+@@ 96 0
+@+ 36 5
+@@ 105 0
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 43 2
+<wp:posOffset>3175000</wp:posOffset>
+@+ 46 2
+<wp:posOffset>-1016000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1905000" cy="381000"/>
+@+ 51 2
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+@+ 54 8
+<a:ext cx="1905000" cy="381000"/>
+@+ 63 15
+<w:t xml:space="preserve">Outra Hxg</w:t>
+@+ 79 16
+--- !office < b11-sq-120
+@@ 15 18
+l 232.94 = 503.59 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 245.66 = 307.91 = análiseserviçoáreaexecuçãoprocessopara.
+l 258.26 244.13 501.68 = Querelatórioprazoatendimentoinformaçãoasemà
+l 271.01 = 465.71 = períododadoscontratoprocedimentoosdeé
+l 283.61 = 477.98 = empresasegurançaoperaçãonãodocumentoo
+l 296.21 = 465.01 = análiseserviçoáreaexecuçãoprocessopara
+l 308.93 85.1 472.34 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 321.53 = 205.82 = técnicaseráclienteuma.
+l 334.25 = 460 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 346.85 = 507.04 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 359.45 = 493.18 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 372.17 = 328.1 = aprovaçãogestãocontroleresponsávelconforme.
+l 384.77 = 506.07 = Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 397.49 = 299.42 = documentooanáliseserviçoáreaexecução
+l 410.09 = 295.71 = processoparaqualidadeaprovaçãogestão
+l 422.69 = 298.67 = controleresponsávelconformecomregistro
+l 435.41 = 299.98 = últimotécnicaseráclienteumaquerelatório
+l 448.03 = 250.44 = prazoatendimentoinformaçãoas.
+@@ 45 2
+l 269.33 85.34 135.43 = CaixaHxg
+l 406.37 335.35 384.94 = OutraHxg
+o path 84.55 258.03 235.55 289.03 /000000
+o path 334.55 395.12 485.55 426.12 =
+
+=== bx-b10-line-end-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = b10-line-end
+--- !office < b10-line-end
+@@ 72 1
+l 157.46 335.35 385.44 = CaixaHxg
+
+=== bx-b10-line-end-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = b10-line-end
+--- !office = bx-b10-line-end-c12
+
+=== bx-b10-para-end-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = b10-para-end
+--- !office < b10-para-end
+@@ 72 1
+l 81.6 335.35 385.44 = CaixaHxg
+
+=== bx-b10-para-end-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = b10-para-end
+--- !office = bx-b10-para-end-c12
+
+=== bx-b11-sq-60-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = b11-sq-60
+--- !office < b11-sq-60
+@@ 8 1
+l 144.38 = 321.37 = empresasegurançaoperaçãonãodocumentoo.
+@@ 12 1
+l 195.02 = 297.43 = gestãocontroleresponsávelconformecom.
+@@ 16 1
+l 245.66 = 307.9 = análiseserviçoáreaexecuçãoprocessopara.
+@@ 30 1
+l 422.69 = 314.59 = querelatórioprazoatendimentoinformaçãoas.
+@@ 34 1
+l 473.35 = 326.23 = conformecomregistroúltimotécnicaserácliente.
+@@ 38 1
+l 523.99 = 369.69 = informaçãoasemàperíododadoscontratoprocedimento.
+@@ 42 3
+l 574.51 = 299.98 = querelatórioprazoatendimentoinformação.
+l 299.93 85.34 135.43 = CaixaHxg
+o path 84.55 288.65 285.55 329.65 /000000
+
+=== bx-b11-sq-60-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = b11-sq-60
+--- !office = bx-b11-sq-60-c12

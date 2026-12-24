@@ -11,3 +11,4 @@ jobs:
         with:
           node-version: 20
       - run: node tools/fonts/check-fonts.mjs
+      - run: node --test tools/fonts/uoc-fonts.test.mjs

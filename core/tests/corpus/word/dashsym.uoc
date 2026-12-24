@@ -1,0 +1,2074 @@
+uo-corpus 1
+
+=== ds-emdash
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="2241"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—_def fim</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:left="0" w:right="2098"/>
+@+ 8 8
+<w:ind w:left="0" w:right="1955"/>
+@+ 17 8
+<w:ind w:left="0" w:right="1811"/>
+@+ 26 8
+<w:ind w:left="0" w:right="1668"/>
+@+ 35 8
+<w:ind w:left="0" w:right="1525"/>
+@+ 44 8
+<w:ind w:left="0" w:right="2248"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—(def fim</w:t>
+@+ 56 5
+<w:ind w:left="0" w:right="2112"/>
+@+ 62 8
+<w:ind w:left="0" w:right="1976"/>
+@+ 71 8
+<w:ind w:left="0" w:right="1839"/>
+@+ 80 8
+<w:ind w:left="0" w:right="1703"/>
+@+ 89 8
+<w:ind w:left="0" w:right="1567"/>
+@+ 98 8
+<w:ind w:left="0" w:right="2247"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—&quot;def fim</w:t>
+@+ 110 5
+<w:ind w:left="0" w:right="2111"/>
+@+ 116 8
+<w:ind w:left="0" w:right="1974"/>
+@+ 125 8
+<w:ind w:left="0" w:right="1837"/>
+@+ 134 8
+<w:ind w:left="0" w:right="1700"/>
+@+ 143 8
+<w:ind w:left="0" w:right="1563"/>
+@+ 152 8
+<w:ind w:left="0" w:right="2250"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—.def fim</w:t>
+@+ 164 5
+<w:ind w:left="0" w:right="2115"/>
+@+ 170 8
+<w:ind w:left="0" w:right="1981"/>
+@+ 179 8
+<w:ind w:left="0" w:right="1846"/>
+@+ 188 8
+<w:ind w:left="0" w:right="1712"/>
+@+ 197 8
+<w:ind w:left="0" w:right="1577"/>
+@+ 206 8
+@+ 169 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—/def fim</w:t>
+@+ 173 8
+@+ 226 6
+@+ 187 3
+@+ 235 6
+@+ 196 3
+@+ 244 6
+@+ 205 3
+@+ 253 6
+@+ 214 3
+@+ 262 6
+@+ 223 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—,def fim</w:t>
+@+ 227 8
+@+ 280 6
+@+ 241 3
+@+ 289 6
+@+ 250 3
+@+ 298 6
+@+ 259 3
+@+ 307 6
+@+ 268 3
+@+ 316 6
+@+ 277 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—;def fim</w:t>
+@+ 281 8
+@+ 334 6
+@+ 295 3
+@+ 343 6
+@+ 304 3
+@+ 352 6
+@+ 313 3
+@+ 361 6
+@+ 322 3
+@+ 370 6
+@+ 331 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—:def fim</w:t>
+@+ 335 8
+@+ 388 6
+@+ 349 3
+@+ 397 6
+@+ 358 3
+@+ 406 6
+@+ 367 3
+@+ 415 6
+@+ 376 3
+@+ 424 6
+@+ 61 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—)def fim</w:t>
+@+ 65 8
+@+ 442 6
+@+ 79 3
+@+ 451 6
+@+ 88 3
+@+ 460 6
+@+ 97 3
+@+ 469 6
+@+ 106 3
+@+ 478 6
+@+ 385 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—!def fim</w:t>
+@+ 389 8
+@+ 496 6
+@+ 403 3
+@+ 505 6
+@+ 412 3
+@+ 514 6
+@+ 421 3
+@+ 523 6
+@+ 430 3
+@+ 532 6
+@+ 7 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—?def fim</w:t>
+@+ 11 8
+@+ 550 6
+@+ 25 3
+@+ 559 6
+@+ 34 3
+@+ 568 6
+@+ 43 3
+@+ 577 6
+@+ 52 3
+@+ 586 6
+<w:ind w:left="0" w:right="2231"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—%def fim</w:t>
+@+ 596 5
+<w:ind w:left="0" w:right="2077"/>
+@+ 602 8
+<w:ind w:left="0" w:right="1923"/>
+@+ 611 8
+<w:ind w:left="0" w:right="1769"/>
+@+ 620 8
+<w:ind w:left="0" w:right="1616"/>
+@+ 629 8
+<w:ind w:left="0" w:right="1462"/>
+@+ 638 8
+<w:ind w:left="0" w:right="2240"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—+def fim</w:t>
+@+ 650 5
+<w:ind w:left="0" w:right="2096"/>
+@+ 656 8
+<w:ind w:left="0" w:right="1952"/>
+@+ 665 8
+<w:ind w:left="0" w:right="1808"/>
+@+ 674 8
+<w:ind w:left="0" w:right="1664"/>
+@+ 683 8
+<w:ind w:left="0" w:right="1520"/>
+@+ 692 8
+<w:ind w:left="0" w:right="2238"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—&amp;def fim</w:t>
+@+ 704 5
+<w:ind w:left="0" w:right="2091"/>
+@+ 710 8
+<w:ind w:left="0" w:right="1944"/>
+@+ 719 8
+<w:ind w:left="0" w:right="1797"/>
+@+ 728 8
+<w:ind w:left="0" w:right="1651"/>
+@+ 737 8
+<w:ind w:left="0" w:right="1504"/>
+@+ 746 8
+@+ 655 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—=def fim</w:t>
+@+ 659 8
+@+ 766 6
+@+ 673 3
+@+ 775 6
+@+ 682 3
+@+ 784 6
+@+ 691 3
+@+ 793 6
+@+ 700 3
+@+ 802 6
+@+ 547 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—#def fim</w:t>
+@+ 551 8
+@+ 820 6
+@+ 565 3
+@+ 829 6
+@+ 574 3
+@+ 838 6
+@+ 583 3
+@+ 847 6
+@+ 592 3
+@+ 856 6
+@+ 817 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—$def fim</w:t>
+@+ 821 8
+@+ 874 6
+@+ 835 3
+@+ 883 6
+@+ 844 3
+@+ 892 6
+@+ 853 3
+@+ 901 6
+@+ 862 3
+@+ 910 6
+@+ 871 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—§def fim</w:t>
+@+ 875 8
+@+ 928 6
+@+ 889 3
+@+ 937 6
+@+ 898 3
+@+ 946 6
+@+ 907 3
+@+ 955 6
+@+ 916 3
+@+ 964 6
+<w:ind w:left="0" w:right="2246"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—°def fim</w:t>
+@+ 974 5
+<w:ind w:left="0" w:right="2108"/>
+@+ 980 8
+<w:ind w:left="0" w:right="1969"/>
+@+ 989 8
+<w:ind w:left="0" w:right="1831"/>
+@+ 998 8
+<w:ind w:left="0" w:right="1693"/>
+@+ 1007 8
+<w:ind w:left="0" w:right="1554"/>
+@+ 1016 8
+@+ 925 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—«def fim</w:t>
+@+ 929 8
+@+ 1036 6
+@+ 943 3
+@+ 1045 6
+@+ 952 3
+@+ 1054 6
+@+ 961 3
+@+ 1063 6
+@+ 970 3
+@+ 1072 6
+@+ 439 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—“def fim</w:t>
+@+ 1082 5
+@+ 448 3
+@+ 1090 6
+@+ 457 3
+@+ 1099 6
+@+ 466 3
+@+ 1108 6
+@+ 475 3
+@+ 1117 6
+@+ 484 3
+@+ 1126 6
+<w:ind w:left="0" w:right="2252"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—’def fim</w:t>
+@+ 1136 5
+<w:ind w:left="0" w:right="2119"/>
+@+ 1142 8
+<w:ind w:left="0" w:right="1986"/>
+@+ 1151 8
+<w:ind w:left="0" w:right="1853"/>
+@+ 1160 8
+<w:ind w:left="0" w:right="1721"/>
+@+ 1169 8
+<w:ind w:left="0" w:right="1588"/>
+@+ 1178 8
+<w:ind w:left="0" w:right="2253"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—'def fim</w:t>
+@+ 1190 5
+<w:ind w:left="0" w:right="2121"/>
+@+ 1196 8
+<w:ind w:left="0" w:right="1989"/>
+@+ 1205 8
+<w:ind w:left="0" w:right="1857"/>
+@+ 1214 8
+<w:ind w:left="0" w:right="1725"/>
+@+ 1223 8
+<w:ind w:left="0" w:right="1594"/>
+@+ 1232 8
+@+ 493 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—[def fim</w:t>
+@+ 1244 5
+@+ 502 3
+@+ 1252 6
+@+ 511 3
+@+ 1261 6
+@+ 520 3
+@+ 1270 6
+@+ 529 3
+@+ 1279 6
+@+ 538 3
+@+ 1288 6
+@+ 979 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—*def fim</w:t>
+@+ 983 8
+@+ 1306 6
+<w:ind w:left="0" w:right="1970"/>
+@+ 1313 8
+<w:ind w:left="0" w:right="1832"/>
+@+ 1322 8
+<w:ind w:left="0" w:right="1694"/>
+@+ 1331 8
+<w:ind w:left="0" w:right="1556"/>
+@+ 1340 8
+@+ 1087 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—²def fim</w:t>
+@+ 1091 8
+@+ 1360 6
+@+ 1105 3
+@+ 1369 6
+@+ 1114 3
+@+ 1378 6
+@+ 1123 3
+@+ 1387 6
+@+ 1132 3
+@+ 1396 6
+@+ 1357 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc—•def fim</w:t>
+@+ 1406 5
+@+ 124 3
+@+ 1414 6
+@+ 133 3
+@+ 1423 6
+@+ 142 3
+@+ 1432 6
+@+ 151 3
+@+ 1441 6
+<w:ind w:left="0" w:right="1564"/>
+@+ 1448 5
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 387.63 11.04 abababababababababababababababababababab
+l 93.86 = 152.37 = abc-_deffim
+l 106.46 = 387.63 = abababababababababababababababababababab
+l 119.18 = 152.37 = abc-_deffim
+l 131.78 = 387.63 = abababababababababababababababababababab
+l 144.38 = 152.37 = abc-_deffim
+l 157.1 = 419.95 = abababababababababababababababababababababc-
+l 169.7 = 123.59 = _deffim
+l 182.42 = 419.95 = abababababababababababababababababababababc-
+l 195.02 = 123.59 = _deffim
+l 207.62 = 419.95 = abababababababababababababababababababababc-
+l 220.34 = 123.59 = _deffim
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 149.85 = abc-(deffim
+l 258.26 = 387.63 = abababababababababababababababababababab
+l 271.01 = 149.85 = abc-(deffim
+l 283.61 = 387.63 = abababababababababababababababababababab
+l 296.21 = 149.85 = abc-(deffim
+l 308.93 = 387.63 = abababababababababababababababababababab
+l 321.53 = 149.85 = abc-(deffim
+l 334.25 = 419.95 = abababababababababababababababababababababc-
+l 346.85 = 121.17 = (deffim
+l 359.45 = 419.95 = abababababababababababababababababababababc-
+l 372.17 = 121.17 = (deffim
+l 384.77 = 387.63 = abababababababababababababababababababab
+l 397.49 = 150.09 = abc-"deffim
+l 410.09 = 387.63 = abababababababababababababababababababab
+l 422.69 = 150.09 = abc-"deffim
+l 435.41 = 387.63 = abababababababababababababababababababab
+l 448.03 = 150.09 = abc-"deffim
+l 460.75 = 387.63 = abababababababababababababababababababab
+l 473.35 = 150.09 = abc-"deffim
+l 485.95 = 419.95 = abababababababababababababababababababababc-
+l 498.67 = 121.41 = "deffim
+l 511.27 = 419.95 = abababababababababababababababababababababc-
+l 523.99 = 121.41 = "deffim
+l 536.59 = 387.63 = abababababababababababababababababababab
+l 549.31 = 149.25 = abc-.deffim
+l 561.91 = 387.63 = abababababababababababababababababababab
+l 574.51 = 149.25 = abc-.deffim
+l 587.23 = 387.63 = abababababababababababababababababababab
+l 599.83 = 149.25 = abc-.deffim
+l 612.55 = 387.63 = abababababababababababababababababababab
+l 625.18 = 149.25 = abc-.deffim
+l 637.78 = 419.95 = abababababababababababababababababababababc-
+l 650.5 = 120.58 = .deffim
+l 663.1 = 419.95 = abababababababababababababababababababababc-
+l 675.82 = 120.58 = .deffim
+l 688.42 = 387.63 = abababababababababababababababababababab
+l 701.02 = 149.25 = abc-/deffim
+l 713.74 = 387.63 = abababababababababababababababababababab
+l 726.34 = 149.25 = abc-/deffim
+l 739.06 = 387.63 = abababababababababababababababababababab
+l 751.66 = 149.25 = abc-/deffim
+page 595.32 841.92
+l 81.12 = 387.63 = abababababababababababababababababababab
+l 93.86 = 149.25 = abc-/deffim
+l 106.46 = 419.95 = abababababababababababababababababababababc-
+l 119.18 = 120.58 = /deffim
+l 131.78 = 419.95 = abababababababababababababababababababababc-
+l 144.38 = 120.58 = /deffim
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 149.25 = abc-,deffim
+l 182.42 = 387.63 = abababababababababababababababababababab
+l 195.02 = 149.25 = abc-,deffim
+l 207.62 = 387.63 = abababababababababababababababababababab
+l 220.34 = 149.25 = abc-,deffim
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 149.25 = abc-,deffim
+l 258.26 = 419.95 = abababababababababababababababababababababc-
+l 271.01 = 120.58 = ,deffim
+l 283.61 = 419.95 = abababababababababababababababababababababc-
+l 296.21 = 120.58 = ,deffim
+l 308.93 = 387.63 = abababababababababababababababababababab
+l 321.53 = 149.25 = abc-;deffim
+l 334.25 = 387.63 = abababababababababababababababababababab
+l 346.85 = 149.25 = abc-;deffim
+l 359.45 = 387.63 = abababababababababababababababababababab
+l 372.17 = 149.25 = abc-;deffim
+l 384.77 = 387.63 = abababababababababababababababababababab
+l 397.49 = 149.25 = abc-;deffim
+l 410.09 = 419.95 = abababababababababababababababababababababc-
+l 422.69 = 120.58 = ;deffim
+l 435.41 = 419.95 = abababababababababababababababababababababc-
+l 448.03 = 120.58 = ;deffim
+l 460.75 = 387.63 = abababababababababababababababababababab
+l 473.35 = 149.25 = abc-:deffim
+l 485.95 = 387.63 = abababababababababababababababababababab
+l 498.67 = 149.25 = abc-:deffim
+l 511.27 = 387.63 = abababababababababababababababababababab
+l 523.99 = 149.25 = abc-:deffim
+l 536.59 = 387.63 = abababababababababababababababababababab
+l 549.31 = 149.25 = abc-:deffim
+l 561.91 = 419.95 = abababababababababababababababababababababc-
+l 574.51 = 120.58 = :deffim
+l 587.23 = 419.95 = abababababababababababababababababababababc-
+l 599.83 = 120.58 = :deffim
+l 612.55 = 387.63 = abababababababababababababababababababab
+l 625.18 = 149.85 = abc-)deffim
+l 637.78 = 387.63 = abababababababababababababababababababab
+l 650.5 = 149.85 = abc-)deffim
+l 663.1 = 387.63 = abababababababababababababababababababab
+l 675.82 = 149.85 = abc-)deffim
+l 688.42 = 387.63 = abababababababababababababababababababab
+l 701.02 = 149.85 = abc-)deffim
+l 713.74 = 419.95 = abababababababababababababababababababababc-
+l 726.34 = 121.17 = )deffim
+l 739.06 = 419.95 = abababababababababababababababababababababc-
+l 751.66 = 121.17 = )deffim
+@+ 57 2
+l 93.86 = 149.25 = abc-!deffim
+l 106.46 = 387.63 = abababababababababababababababababababab
+l 119.18 = 149.25 = abc-!deffim
+l 131.78 = 387.63 = abababababababababababababababababababab
+l 144.38 = 149.25 = abc-!deffim
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 149.25 = abc-!deffim
+l 182.42 = 419.95 = abababababababababababababababababababababc-
+l 195.02 = 120.58 = !deffim
+l 207.62 = 419.95 = abababababababababababababababababababababc-
+l 220.34 = 120.58 = !deffim
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 152.37 = abc-?deffim
+l 258.26 = 387.63 = abababababababababababababababababababab
+l 271.01 = 152.37 = abc-?deffim
+l 283.61 = 387.63 = abababababababababababababababababababab
+l 296.21 = 152.37 = abc-?deffim
+l 308.93 = 419.95 = abababababababababababababababababababababc-
+l 321.53 = 123.59 = ?deffim
+l 334.25 = 419.95 = abababababababababababababababababababababc-
+l 346.85 = 123.59 = ?deffim
+l 359.45 = 419.95 = abababababababababababababababababababababc-
+l 372.17 = 123.59 = ?deffim
+l 384.77 = 387.63 = abababababababababababababababababababab
+l 397.49 = 155.97 = abc-%deffim
+l 410.09 = 387.63 = abababababababababababababababababababab
+l 422.69 = 155.97 = abc-%deffim
+l 435.41 = 387.63 = abababababababababababababababababababab
+l 448.03 = 155.97 = abc-%deffim
+l 460.75 = 419.95 = abababababababababababababababababababababc-
+l 473.35 = 127.3 = %deffim
+l 485.95 = 419.95 = abababababababababababababababababababababc-
+l 498.67 = 127.3 = %deffim
+l 511.27 = 419.95 = abababababababababababababababababababababc-
+l 523.99 = 127.3 = %deffim
+l 536.59 = 387.63 = abababababababababababababababababababab
+l 549.31 = 152.62 = abc-+deffim
+l 561.91 = 387.63 = abababababababababababababababababababab
+l 574.51 = 152.62 = abc-+deffim
+l 587.23 = 387.63 = abababababababababababababababababababab
+l 599.83 = 152.62 = abc-+deffim
+l 612.55 = 419.95 = abababababababababababababababababababababc-
+l 625.18 = 123.93 = +deffim
+l 637.78 = 419.95 = abababababababababababababababababababababc-
+l 650.5 = 123.93 = +deffim
+l 663.1 = 419.95 = abababababababababababababababababababababc-
+l 675.82 = 123.93 = +deffim
+l 688.42 = 387.63 = abababababababababababababababababababab
+l 701.02 = 153.58 = abc-&deffim
+l 713.74 = 387.63 = abababababababababababababababababababab
+l 726.34 = 153.58 = abc-&deffim
+l 739.06 = 387.63 = abababababababababababababababababababab
+l 751.66 = 153.58 = abc-&deffim
+page 595.32 841.92
+l 81.12 = 419.95 = abababababababababababababababababababababc-
+l 93.86 = 124.78 = &deffim
+l 106.46 = 419.95 = abababababababababababababababababababababc-
+l 119.18 = 124.78 = &deffim
+l 131.78 = 419.95 = abababababababababababababababababababababc-
+l 144.38 = 124.78 = &deffim
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 152.62 = abc-=deffim
+l 182.42 = 387.63 = abababababababababababababababababababab
+l 195.02 = 152.62 = abc-=deffim
+l 207.62 = 387.63 = abababababababababababababababababababab
+l 220.34 = 152.62 = abc-=deffim
+l 232.94 = 419.95 = abababababababababababababababababababababc-
+l 245.66 = 123.93 = =deffim
+l 258.26 = 419.95 = abababababababababababababababababababababc-
+l 271.01 = 123.93 = =deffim
+l 283.61 = 419.95 = abababababababababababababababababababababc-
+l 296.21 = 123.93 = =deffim
+l 308.93 = 387.63 = abababababababababababababababababababab
+l 321.53 = 152.37 = abc-#deffim
+l 334.25 = 387.63 = abababababababababababababababababababab
+l 346.85 = 152.37 = abc-#deffim
+l 359.45 = 387.63 = abababababababababababababababababababab
+l 372.17 = 152.37 = abc-#deffim
+l 384.77 = 419.95 = abababababababababababababababababababababc-
+l 397.49 = 123.59 = #deffim
+l 410.09 = 419.95 = abababababababababababababababababababababc-
+l 422.69 = 123.59 = #deffim
+l 435.41 = 419.95 = abababababababababababababababababababababc-
+l 448.03 = 123.59 = #deffim
+l 460.75 = 387.63 = abababababababababababababababababababab
+l 473.35 = 152.37 = abc-$deffim
+l 485.95 = 387.63 = abababababababababababababababababababab
+l 498.67 = 152.37 = abc-$deffim
+l 511.27 = 387.63 = abababababababababababababababababababab
+l 523.99 = 152.37 = abc-$deffim
+l 536.59 = 419.95 = abababababababababababababababababababababc-
+l 549.31 = 123.59 = $deffim
+l 561.91 = 419.95 = abababababababababababababababababababababc-
+l 574.51 = 123.59 = $deffim
+l 587.23 = 419.95 = abababababababababababababababababababababc-
+l 599.83 = 123.59 = $deffim
+l 612.55 = 387.63 = abababababababababababababababababababab
+l 625.18 = 152.37 = abc-•deffim
+l 637.78 = 387.63 = abababababababababababababababababababab
+l 650.5 = 152.37 = abc-•deffim
+l 663.1 = 387.63 = abababababababababababababababababababab
+l 675.82 = 152.37 = abc-•deffim
+l 688.42 = 419.95 = abababababababababababababababababababababc-
+l 701.02 = 123.59 = •deffim
+l 713.74 = 419.95 = abababababababababababababababababababababc-
+l 726.34 = 123.59 = •deffim
+l 739.06 = 419.95 = abababababababababababababababababababababc-
+l 751.66 = 123.59 = •deffim
+@+ 112 2
+l 93.86 = 150.59 = abc-°deffim
+l 106.46 = 387.63 = abababababababababababababababababababab
+l 119.18 = 150.59 = abc-°deffim
+l 131.78 = 387.63 = abababababababababababababababababababab
+l 144.38 = 150.59 = abc-°deffim
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 150.59 = abc-°deffim
+l 182.42 = 419.95 = abababababababababababababababababababababc-
+l 195.02 = 121.89 = °deffim
+l 207.62 = 419.95 = abababababababababababababababababababababc-
+l 220.34 = 121.89 = °deffim
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 152.37 = abc-«deffim
+l 258.26 = 387.63 = abababababababababababababababababababab
+l 271.01 = 152.37 = abc-«deffim
+l 283.61 = 387.63 = abababababababababababababababababababab
+l 296.21 = 152.37 = abc-«deffim
+l 308.93 = 419.95 = abababababababababababababababababababababc-
+l 321.53 = 123.59 = «deffim
+l 334.25 = 419.95 = abababababababababababababababababababababc-
+l 346.85 = 123.59 = «deffim
+l 359.45 = 419.95 = abababababababababababababababababababababc-
+l 372.17 = 123.59 = «deffim
+l 384.77 = 387.63 = abababababababababababababababababababab
+l 397.49 = 149.85 = abc-"deffim
+l 410.09 = 387.63 = abababababababababababababababababababab
+l 422.69 = 149.85 = abc-"deffim
+l 435.41 = 387.63 = abababababababababababababababababababab
+l 448.03 = 149.85 = abc-"deffim
+l 460.75 = 387.63 = abababababababababababababababababababab
+l 473.35 = 149.85 = abc-"deffim
+l 485.95 = 419.95 = abababababababababababababababababababababc-
+l 498.67 = 121.17 = "deffim
+l 511.27 = 419.95 = abababababababababababababababababababababc-
+l 523.99 = 121.17 = "deffim
+l 536.59 = 387.63 = abababababababababababababababababababab
+l 549.31 = 148.65 = abc-'deffim
+l 561.91 = 387.63 = abababababababababababababababababababab
+l 574.51 = 148.65 = abc-'deffim
+l 587.23 = 387.63 = abababababababababababababababababababab
+l 599.83 = 148.65 = abc-'deffim
+l 612.55 = 387.63 = abababababababababababababababababababab
+l 625.18 = 148.65 = abc-'deffim
+l 637.78 = 419.95 = abababababababababababababababababababababc-
+l 650.5 = 119.86 = 'deffim
+l 663.1 = 419.95 = abababababababababababababababababababababc-
+l 675.82 = 119.86 = 'deffim
+l 688.42 = 387.63 = abababababababababababababababababababab
+l 701.02 = 148.29 = abc-'deffim
+l 713.74 = 387.63 = abababababababababababababababababababab
+l 726.34 = 148.29 = abc-'deffim
+l 739.06 = 387.63 = abababababababababababababababababababab
+l 751.66 = 148.29 = abc-'deffim
+@+ 222 2
+l 93.86 = 148.29 = abc-'deffim
+l 106.46 = 419.95 = abababababababababababababababababababababc-
+l 119.18 = 119.62 = 'deffim
+l 131.78 = 419.95 = abababababababababababababababababababababc-
+l 144.38 = 119.62 = 'deffim
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 149.25 = abc-[deffim
+l 182.42 = 387.63 = abababababababababababababababababababab
+l 195.02 = 149.25 = abc-[deffim
+l 207.62 = 387.63 = abababababababababababababababababababab
+l 220.34 = 149.25 = abc-[deffim
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 149.25 = abc-[deffim
+l 258.26 = 419.95 = abababababababababababababababababababababc-
+l 271.01 = 120.58 = [deffim
+l 283.61 = 419.95 = abababababababababababababababababababababc-
+l 296.21 = 120.58 = [deffim
+l 308.93 = 387.63 = abababababababababababababababababababab
+l 321.53 = 150.46 = abc-*deffim
+l 334.25 = 387.63 = abababababababababababababababababababab
+l 346.85 = 150.46 = abc-*deffim
+l 359.45 = 387.63 = abababababababababababababababababababab
+l 372.17 = 150.46 = abc-*deffim
+l 384.77 = 387.63 = abababababababababababababababababababab
+l 397.49 = 150.46 = abc-*deffim
+l 410.09 = 419.95 = abababababababababababababababababababababc-
+l 422.69 = 121.78 = *deffim
+l 435.41 = 419.95 = abababababababababababababababababababababc-
+l 448.03 = 121.78 = *deffim
+l 460.75 = 387.63 = abababababababababababababababababababab
+l 473.35 = 149.85 = abc-²deffim
+l 485.95 = 387.63 = abababababababababababababababababababab
+l 498.67 = 149.85 = abc-²deffim
+l 511.27 = 387.63 = abababababababababababababababababababab
+l 523.99 = 149.85 = abc-²deffim
+l 536.59 = 387.63 = abababababababababababababababababababab
+l 549.31 = 149.85 = abc-²deffim
+l 561.91 = 419.95 = abababababababababababababababababababababc-
+l 574.51 = 121.17 = ²deffim
+l 587.23 = 419.95 = abababababababababababababababababababababc-
+l 599.83 = 121.17 = ²deffim
+l 612.55 = 387.63 = abababababababababababababababababababab
+l 625.18 = 150.09 = abc-•deffim
+l 637.78 = 387.63 = abababababababababababababababababababab
+l 650.5 = 150.09 = abc-•deffim
+l 663.1 = 387.63 = abababababababababababababababababababab
+l 675.82 = 150.09 = abc-•deffim
+l 688.42 = 387.63 = abababababababababababababababababababab
+l 701.02 = 150.09 = abc-•deffim
+l 713.74 = 419.95 = abababababababababababababababababababababc-
+l 726.34 = 121.3 = •deffim
+l 739.06 = 419.95 = abababababababababababababababababababababc-
+l 751.66 = 121.3 = •deffim
+
+=== ds-endash
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="2255"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–_def fim</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:left="0" w:right="2126"/>
+@+ 8 8
+<w:ind w:left="0" w:right="1996"/>
+@+ 17 8
+<w:ind w:left="0" w:right="1867"/>
+@+ 26 8
+<w:ind w:left="0" w:right="1738"/>
+@+ 35 8
+<w:ind w:left="0" w:right="1608"/>
+@+ 44 8
+<w:ind w:left="0" w:right="2262"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–(def fim</w:t>
+@+ 56 5
+<w:ind w:left="0" w:right="2140"/>
+@+ 62 8
+<w:ind w:left="0" w:right="2017"/>
+@+ 71 8
+<w:ind w:left="0" w:right="1895"/>
+@+ 80 8
+<w:ind w:left="0" w:right="1773"/>
+@+ 89 8
+<w:ind w:left="0" w:right="1651"/>
+@+ 98 8
+<w:ind w:left="0" w:right="2261"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–&quot;def fim</w:t>
+@+ 110 5
+<w:ind w:left="0" w:right="2138"/>
+@+ 116 8
+<w:ind w:left="0" w:right="2015"/>
+@+ 125 8
+<w:ind w:left="0" w:right="1892"/>
+@+ 134 8
+<w:ind w:left="0" w:right="1769"/>
+@+ 143 8
+<w:ind w:left="0" w:right="1646"/>
+@+ 152 8
+<w:ind w:left="0" w:right="2264"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–.def fim</w:t>
+@+ 164 5
+<w:ind w:left="0" w:right="2143"/>
+@+ 170 8
+<w:ind w:left="0" w:right="2023"/>
+@+ 179 8
+<w:ind w:left="0" w:right="1902"/>
+@+ 188 8
+<w:ind w:left="0" w:right="1782"/>
+@+ 197 8
+<w:ind w:left="0" w:right="1661"/>
+@+ 206 8
+@+ 169 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–/def fim</w:t>
+@+ 173 8
+@+ 226 6
+@+ 187 3
+@+ 235 6
+@+ 196 3
+@+ 244 6
+@+ 205 3
+@+ 253 6
+@+ 214 3
+@+ 262 6
+@+ 223 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–,def fim</w:t>
+@+ 227 8
+@+ 280 6
+@+ 241 3
+@+ 289 6
+@+ 250 3
+@+ 298 6
+@+ 259 3
+@+ 307 6
+@+ 268 3
+@+ 316 6
+@+ 277 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–;def fim</w:t>
+@+ 281 8
+@+ 334 6
+@+ 295 3
+@+ 343 6
+@+ 304 3
+@+ 352 6
+@+ 313 3
+@+ 361 6
+@+ 322 3
+@+ 370 6
+@+ 331 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–:def fim</w:t>
+@+ 335 8
+@+ 388 6
+@+ 349 3
+@+ 397 6
+@+ 358 3
+@+ 406 6
+@+ 367 3
+@+ 415 6
+@+ 376 3
+@+ 424 6
+@+ 61 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–)def fim</w:t>
+@+ 65 8
+@+ 442 6
+@+ 79 3
+@+ 451 6
+@+ 88 3
+@+ 460 6
+@+ 97 3
+@+ 469 6
+@+ 106 3
+@+ 478 6
+@+ 385 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–!def fim</w:t>
+@+ 389 8
+@+ 496 6
+@+ 403 3
+@+ 505 6
+@+ 412 3
+@+ 514 6
+@+ 421 3
+@+ 523 6
+@+ 430 3
+@+ 532 6
+@+ 7 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–?def fim</w:t>
+@+ 11 8
+@+ 550 6
+@+ 25 3
+@+ 559 6
+@+ 34 3
+@+ 568 6
+@+ 43 3
+@+ 577 6
+@+ 52 3
+@+ 586 6
+<w:ind w:left="0" w:right="2245"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–%def fim</w:t>
+@+ 596 5
+<w:ind w:left="0" w:right="2105"/>
+@+ 602 8
+<w:ind w:left="0" w:right="1965"/>
+@+ 611 8
+<w:ind w:left="0" w:right="1825"/>
+@+ 620 8
+<w:ind w:left="0" w:right="1685"/>
+@+ 629 8
+<w:ind w:left="0" w:right="1546"/>
+@+ 638 8
+<w:ind w:left="0" w:right="2254"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–+def fim</w:t>
+@+ 650 5
+<w:ind w:left="0" w:right="2124"/>
+@+ 656 8
+<w:ind w:left="0" w:right="1994"/>
+@+ 665 8
+<w:ind w:left="0" w:right="1864"/>
+@+ 674 8
+<w:ind w:left="0" w:right="1733"/>
+@+ 683 8
+<w:ind w:left="0" w:right="1603"/>
+@+ 692 8
+<w:ind w:left="0" w:right="2252"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–&amp;def fim</w:t>
+@+ 704 5
+<w:ind w:left="0" w:right="2119"/>
+@+ 710 8
+<w:ind w:left="0" w:right="1986"/>
+@+ 719 8
+<w:ind w:left="0" w:right="1853"/>
+@+ 728 8
+<w:ind w:left="0" w:right="1720"/>
+@+ 737 8
+<w:ind w:left="0" w:right="1588"/>
+@+ 746 8
+@+ 655 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–=def fim</w:t>
+@+ 659 8
+@+ 766 6
+@+ 673 3
+@+ 775 6
+@+ 682 3
+@+ 784 6
+@+ 691 3
+@+ 793 6
+@+ 700 3
+@+ 802 6
+@+ 547 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–#def fim</w:t>
+@+ 551 8
+@+ 820 6
+@+ 565 3
+@+ 829 6
+@+ 574 3
+@+ 838 6
+@+ 583 3
+@+ 847 6
+@+ 592 3
+@+ 856 6
+@+ 817 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–$def fim</w:t>
+@+ 821 8
+@+ 874 6
+@+ 835 3
+@+ 883 6
+@+ 844 3
+@+ 892 6
+@+ 853 3
+@+ 901 6
+@+ 862 3
+@+ 910 6
+@+ 871 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–§def fim</w:t>
+@+ 875 8
+@+ 928 6
+@+ 889 3
+@+ 937 6
+@+ 898 3
+@+ 946 6
+@+ 907 3
+@+ 955 6
+@+ 916 3
+@+ 964 6
+<w:ind w:left="0" w:right="2260"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–°def fim</w:t>
+@+ 974 5
+<w:ind w:left="0" w:right="2136"/>
+@+ 980 8
+<w:ind w:left="0" w:right="2011"/>
+@+ 989 8
+<w:ind w:left="0" w:right="1887"/>
+@+ 998 8
+<w:ind w:left="0" w:right="1762"/>
+@+ 1007 8
+<w:ind w:left="0" w:right="1638"/>
+@+ 1016 8
+@+ 925 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–«def fim</w:t>
+@+ 929 8
+@+ 1036 6
+@+ 943 3
+@+ 1045 6
+@+ 952 3
+@+ 1054 6
+@+ 961 3
+@+ 1063 6
+@+ 970 3
+@+ 1072 6
+@+ 439 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–“def fim</w:t>
+@+ 1082 5
+@+ 448 3
+@+ 1090 6
+@+ 457 3
+@+ 1099 6
+@+ 466 3
+@+ 1108 6
+@+ 475 3
+@+ 1117 6
+@+ 484 3
+@+ 1126 6
+<w:ind w:left="0" w:right="2266"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–’def fim</w:t>
+@+ 1136 5
+<w:ind w:left="0" w:right="2147"/>
+@+ 1142 8
+<w:ind w:left="0" w:right="2028"/>
+@+ 1151 8
+<w:ind w:left="0" w:right="1909"/>
+@+ 1160 8
+<w:ind w:left="0" w:right="1790"/>
+@+ 1169 8
+<w:ind w:left="0" w:right="1671"/>
+@+ 1178 8
+<w:ind w:left="0" w:right="2267"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–'def fim</w:t>
+@+ 1190 5
+<w:ind w:left="0" w:right="2149"/>
+@+ 1196 8
+<w:ind w:left="0" w:right="2031"/>
+@+ 1205 8
+<w:ind w:left="0" w:right="1913"/>
+@+ 1214 8
+<w:ind w:left="0" w:right="1795"/>
+@+ 1223 8
+<w:ind w:left="0" w:right="1677"/>
+@+ 1232 8
+@+ 493 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–[def fim</w:t>
+@+ 1244 5
+@+ 502 3
+@+ 1252 6
+@+ 511 3
+@+ 1261 6
+@+ 520 3
+@+ 1270 6
+@+ 529 3
+@+ 1279 6
+@+ 538 3
+@+ 1288 6
+@+ 979 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–*def fim</w:t>
+@+ 983 8
+@+ 1306 6
+<w:ind w:left="0" w:right="2012"/>
+@+ 1313 8
+<w:ind w:left="0" w:right="1888"/>
+@+ 1322 8
+<w:ind w:left="0" w:right="1764"/>
+@+ 1331 8
+<w:ind w:left="0" w:right="1640"/>
+@+ 1340 8
+@+ 1087 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–²def fim</w:t>
+@+ 1091 8
+@+ 1360 6
+@+ 1105 3
+@+ 1369 6
+@+ 1114 3
+@+ 1378 6
+@+ 1123 3
+@+ 1387 6
+@+ 1132 3
+@+ 1396 6
+@+ 1357 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc–•def fim</w:t>
+@+ 1406 5
+<w:ind w:left="0" w:right="2139"/>
+@+ 1412 8
+<w:ind w:left="0" w:right="2016"/>
+@+ 1421 8
+<w:ind w:left="0" w:right="1893"/>
+@+ 1430 8
+<w:ind w:left="0" w:right="1770"/>
+@+ 1439 8
+<w:ind w:left="0" w:right="1647"/>
+@+ 1448 5
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office < ds-emdash
+@@ 4 1
+l 93.86 = 147.47 = abc-_deffim
+@@ 6 1
+l 119.18 = 147.47 = abc-_deffim
+@@ 8 2
+l 144.38 = 147.47 = abc-_deffim
+l 157.1 = 415.15 = abababababababababababababababababababababc-
+@@ 11 1
+l 182.42 = 415.15 = abababababababababababababababababababababc-
+@@ 13 1
+l 207.62 = 415.15 = abababababababababababababababababababababc-
+@@ 16 1
+l 245.66 = 144.94 = abc-(deffim
+@@ 18 1
+l 271.01 = 144.94 = abc-(deffim
+@@ 20 4
+l 296.21 = 144.94 = abc-(deffim
+l 308.93 = 415.15 = abababababababababababababababababababababc-
+l 321.53 = 121.17 = (deffim
+l 334.25 = 415.15 = abababababababababababababababababababababc-
+@@ 25 1
+l 359.45 = 415.15 = abababababababababababababababababababababc-
+@@ 28 1
+l 397.49 = 145.18 = abc-"deffim
+@@ 30 1
+l 422.69 = 145.18 = abc-"deffim
+@@ 32 4
+l 448.03 = 145.18 = abc-"deffim
+l 460.75 = 415.15 = abababababababababababababababababababababc-
+l 473.35 = 121.41 = "deffim
+l 485.95 = 415.15 = abababababababababababababababababababababc-
+@@ 37 1
+l 511.27 = 415.15 = abababababababababababababababababababababc-
+@@ 40 1
+l 549.31 = 144.34 = abc-.deffim
+@@ 42 1
+l 574.51 = 144.34 = abc-.deffim
+@@ 44 4
+l 599.83 = 144.34 = abc-.deffim
+l 612.55 = 415.15 = abababababababababababababababababababababc-
+l 625.18 = 120.58 = .deffim
+l 637.78 = 415.15 = abababababababababababababababababababababc-
+@@ 49 1
+l 663.1 = 415.15 = abababababababababababababababababababababc-
+@@ 52 1
+l 701.02 = 144.34 = abc-/deffim
+@@ 54 1
+l 726.34 = 144.34 = abc-/deffim
+@@ 56 1
+l 751.66 = 144.34 = abc-/deffim
+@@ 58 3
+l 81.12 = 415.15 = abababababababababababababababababababababc-
+l 93.86 = 120.58 = /deffim
+l 106.46 = 415.15 = abababababababababababababababababababababc-
+@@ 62 1
+l 131.78 = 415.15 = abababababababababababababababababababababc-
+@@ 65 1
+l 169.7 = 144.34 = abc-,deffim
+@@ 67 1
+l 195.02 = 144.34 = abc-,deffim
+@@ 69 4
+l 220.34 = 144.34 = abc-,deffim
+l 232.94 = 415.15 = abababababababababababababababababababababc-
+l 245.66 = 120.58 = ,deffim
+l 258.26 = 415.15 = abababababababababababababababababababababc-
+@@ 74 1
+l 283.61 = 415.15 = abababababababababababababababababababababc-
+@@ 77 1
+l 321.53 = 144.34 = abc-;deffim
+@@ 79 1
+l 346.85 = 144.34 = abc-;deffim
+@@ 81 4
+l 372.17 = 144.34 = abc-;deffim
+l 384.77 = 415.15 = abababababababababababababababababababababc-
+l 397.49 = 120.58 = ;deffim
+l 410.09 = 415.15 = abababababababababababababababababababababc-
+@@ 86 1
+l 435.41 = 415.15 = abababababababababababababababababababababc-
+@@ 89 1
+l 473.35 = 144.34 = abc-:deffim
+@@ 91 1
+l 498.67 = 144.34 = abc-:deffim
+@@ 93 4
+l 523.99 = 144.34 = abc-:deffim
+l 536.59 = 415.15 = abababababababababababababababababababababc-
+l 549.31 = 120.58 = :deffim
+l 561.91 = 415.15 = abababababababababababababababababababababc-
+@@ 98 1
+l 587.23 = 415.15 = abababababababababababababababababababababc-
+@@ 101 1
+l 625.18 = 144.94 = abc-)deffim
+@@ 103 1
+l 650.5 = 144.94 = abc-)deffim
+@@ 105 4
+l 675.82 = 144.94 = abc-)deffim
+l 688.42 = 415.15 = abababababababababababababababababababababc-
+l 701.02 = 121.17 = )deffim
+l 713.74 = 415.15 = abababababababababababababababababababababc-
+@@ 110 1
+l 739.06 = 415.15 = abababababababababababababababababababababc-
+@@ 114 1
+l 93.86 = 144.34 = abc-!deffim
+@@ 116 1
+l 119.18 = 144.34 = abc-!deffim
+@@ 118 4
+l 144.38 = 144.34 = abc-!deffim
+l 157.1 = 415.15 = abababababababababababababababababababababc-
+l 169.7 = 120.58 = !deffim
+l 182.42 = 415.15 = abababababababababababababababababababababc-
+@@ 123 1
+l 207.62 = 415.15 = abababababababababababababababababababababc-
+@@ 126 1
+l 245.66 = 147.47 = abc-?deffim
+@@ 128 1
+l 271.01 = 147.47 = abc-?deffim
+@@ 130 2
+l 296.21 = 147.47 = abc-?deffim
+l 308.93 = 415.15 = abababababababababababababababababababababc-
+@@ 133 1
+l 334.25 = 415.15 = abababababababababababababababababababababc-
+@@ 135 1
+l 359.45 = 415.15 = abababababababababababababababababababababc-
+@@ 138 1
+l 397.49 = 151.06 = abc-%deffim
+@@ 140 1
+l 422.69 = 151.06 = abc-%deffim
+@@ 142 2
+l 448.03 = 151.06 = abc-%deffim
+l 460.75 = 415.15 = abababababababababababababababababababababc-
+@@ 145 1
+l 485.95 = 415.15 = abababababababababababababababababababababc-
+@@ 147 1
+l 511.27 = 415.15 = abababababababababababababababababababababc-
+@@ 150 1
+l 549.31 = 147.7 = abc-+deffim
+@@ 152 1
+l 574.51 = 147.7 = abc-+deffim
+@@ 154 2
+l 599.83 = 147.7 = abc-+deffim
+l 612.55 = 415.15 = abababababababababababababababababababababc-
+@@ 157 1
+l 637.78 = 415.15 = abababababababababababababababababababababc-
+@@ 159 1
+l 663.1 = 415.15 = abababababababababababababababababababababc-
+@@ 162 1
+l 701.02 = 148.66 = abc-&deffim
+@@ 164 1
+l 726.34 = 148.66 = abc-&deffim
+@@ 166 1
+l 751.66 = 148.66 = abc-&deffim
+@@ 168 1
+l 81.12 = 415.15 = abababababababababababababababababababababc-
+@@ 170 1
+l 106.46 = 415.15 = abababababababababababababababababababababc-
+@@ 172 1
+l 131.78 = 415.15 = abababababababababababababababababababababc-
+@@ 175 1
+l 169.7 = 147.7 = abc-=deffim
+@@ 177 1
+l 195.02 = 147.7 = abc-=deffim
+@@ 179 2
+l 220.34 = 147.7 = abc-=deffim
+l 232.94 = 415.15 = abababababababababababababababababababababc-
+@@ 182 1
+l 258.26 = 415.15 = abababababababababababababababababababababc-
+@@ 184 1
+l 283.61 = 415.15 = abababababababababababababababababababababc-
+@@ 187 1
+l 321.53 = 147.47 = abc-#deffim
+@@ 189 1
+l 346.85 = 147.47 = abc-#deffim
+@@ 191 2
+l 372.17 = 147.47 = abc-#deffim
+l 384.77 = 415.15 = abababababababababababababababababababababc-
+@@ 194 1
+l 410.09 = 415.15 = abababababababababababababababababababababc-
+@@ 196 1
+l 435.41 = 415.15 = abababababababababababababababababababababc-
+@@ 199 1
+l 473.35 = 147.47 = abc-$deffim
+@@ 201 1
+l 498.67 = 147.47 = abc-$deffim
+@@ 203 2
+l 523.99 = 147.47 = abc-$deffim
+l 536.59 = 415.15 = abababababababababababababababababababababc-
+@@ 206 1
+l 561.91 = 415.15 = abababababababababababababababababababababc-
+@@ 208 1
+l 587.23 = 415.15 = abababababababababababababababababababababc-
+@@ 211 1
+l 625.18 = 147.47 = abc-•deffim
+@@ 213 1
+l 650.5 = 147.47 = abc-•deffim
+@@ 215 2
+l 675.82 = 147.47 = abc-•deffim
+l 688.42 = 415.15 = abababababababababababababababababababababc-
+@@ 218 1
+l 713.74 = 415.15 = abababababababababababababababababababababc-
+@@ 220 1
+l 739.06 = 415.15 = abababababababababababababababababababababc-
+@@ 224 1
+l 93.86 = 145.78 = abc-°deffim
+@@ 226 1
+l 119.18 = 145.78 = abc-°deffim
+@@ 228 4
+l 144.38 = 145.78 = abc-°deffim
+l 157.1 = 415.15 = abababababababababababababababababababababc-
+l 169.7 = 121.89 = °deffim
+l 182.42 = 415.15 = abababababababababababababababababababababc-
+@@ 233 1
+l 207.62 = 415.15 = abababababababababababababababababababababc-
+@@ 236 1
+l 245.66 = 147.47 = abc-«deffim
+@@ 238 1
+l 271.01 = 147.47 = abc-«deffim
+@@ 240 2
+l 296.21 = 147.47 = abc-«deffim
+l 308.93 = 415.15 = abababababababababababababababababababababc-
+@@ 243 1
+l 334.25 = 415.15 = abababababababababababababababababababababc-
+@@ 245 1
+l 359.45 = 415.15 = abababababababababababababababababababababc-
+@@ 248 1
+l 397.49 = 144.94 = abc-"deffim
+@@ 250 1
+l 422.69 = 144.94 = abc-"deffim
+@@ 252 4
+l 448.03 = 144.94 = abc-"deffim
+l 460.75 = 415.15 = abababababababababababababababababababababc-
+l 473.35 = 121.17 = "deffim
+l 485.95 = 415.15 = abababababababababababababababababababababc-
+@@ 257 1
+l 511.27 = 415.15 = abababababababababababababababababababababc-
+@@ 260 1
+l 549.31 = 143.73 = abc-'deffim
+@@ 262 1
+l 574.51 = 143.73 = abc-'deffim
+@@ 264 4
+l 599.83 = 143.73 = abc-'deffim
+l 612.55 = 415.15 = abababababababababababababababababababababc-
+l 625.18 = 119.86 = 'deffim
+l 637.78 = 415.15 = abababababababababababababababababababababc-
+@@ 269 1
+l 663.1 = 415.15 = abababababababababababababababababababababc-
+@@ 272 1
+l 701.02 = 143.38 = abc-'deffim
+@@ 274 1
+l 726.34 = 143.38 = abc-'deffim
+@@ 276 1
+l 751.66 = 143.38 = abc-'deffim
+@@ 279 2
+l 93.86 = 143.38 = abc-'deffim
+l 106.46 = 415.15 = abababababababababababababababababababababc-
+@@ 282 1
+l 131.78 = 415.15 = abababababababababababababababababababababc-
+@@ 285 1
+l 169.7 = 144.34 = abc-[deffim
+@@ 287 1
+l 195.02 = 144.34 = abc-[deffim
+@@ 289 4
+l 220.34 = 144.34 = abc-[deffim
+l 232.94 = 415.15 = abababababababababababababababababababababc-
+l 245.66 = 120.58 = [deffim
+l 258.26 = 415.15 = abababababababababababababababababababababc-
+@@ 294 1
+l 283.61 = 415.15 = abababababababababababababababababababababc-
+@@ 297 1
+l 321.53 = 145.65 = abc-*deffim
+@@ 299 1
+l 346.85 = 145.65 = abc-*deffim
+@@ 301 4
+l 372.17 = 145.65 = abc-*deffim
+l 384.77 = 415.15 = abababababababababababababababababababababc-
+l 397.49 = 121.78 = *deffim
+l 410.09 = 415.15 = abababababababababababababababababababababc-
+@@ 306 1
+l 435.41 = 415.15 = abababababababababababababababababababababc-
+@@ 309 1
+l 473.35 = 144.94 = abc-²deffim
+@@ 311 1
+l 498.67 = 144.94 = abc-²deffim
+@@ 313 4
+l 523.99 = 144.94 = abc-²deffim
+l 536.59 = 415.15 = abababababababababababababababababababababc-
+l 549.31 = 121.17 = ²deffim
+l 561.91 = 415.15 = abababababababababababababababababababababc-
+@@ 318 1
+l 587.23 = 415.15 = abababababababababababababababababababababc-
+@@ 321 1
+l 625.18 = 145.18 = abc-•deffim
+@@ 323 1
+l 650.5 = 145.18 = abc-•deffim
+@@ 325 4
+l 675.82 = 145.18 = abc-•deffim
+l 688.42 = 415.15 = abababababababababababababababababababababc-
+l 701.02 = 121.3 = •deffim
+l 713.74 = 415.15 = abababababababababababababababababababababc-
+@@ 330 1
+l 739.06 = 415.15 = abababababababababababababababababababababc-
+
+=== ds-hifen
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="2262"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-_def fim</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:left="0" w:right="2140"/>
+@+ 8 8
+<w:ind w:left="0" w:right="2017"/>
+@+ 17 8
+<w:ind w:left="0" w:right="1895"/>
+@+ 26 8
+<w:ind w:left="0" w:right="1773"/>
+@+ 35 8
+<w:ind w:left="0" w:right="1651"/>
+@+ 44 8
+<w:ind w:left="0" w:right="2269"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-(def fim</w:t>
+@+ 56 5
+<w:ind w:left="0" w:right="2154"/>
+@+ 62 8
+<w:ind w:left="0" w:right="2039"/>
+@+ 71 8
+<w:ind w:left="0" w:right="1923"/>
+@+ 80 8
+<w:ind w:left="0" w:right="1808"/>
+@+ 89 8
+<w:ind w:left="0" w:right="1693"/>
+@+ 98 8
+<w:ind w:left="0" w:right="2268"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-&quot;def fim</w:t>
+@+ 110 5
+<w:ind w:left="0" w:right="2152"/>
+@+ 116 8
+<w:ind w:left="0" w:right="2036"/>
+@+ 125 8
+<w:ind w:left="0" w:right="1920"/>
+@+ 134 8
+<w:ind w:left="0" w:right="1804"/>
+@+ 143 8
+<w:ind w:left="0" w:right="1688"/>
+@+ 152 8
+<w:ind w:left="0" w:right="2271"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-.def fim</w:t>
+@+ 164 5
+<w:ind w:left="0" w:right="2157"/>
+@+ 170 8
+<w:ind w:left="0" w:right="2044"/>
+@+ 179 8
+<w:ind w:left="0" w:right="1930"/>
+@+ 188 8
+<w:ind w:left="0" w:right="1817"/>
+@+ 197 8
+<w:ind w:left="0" w:right="1703"/>
+@+ 206 8
+@+ 169 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-/def fim</w:t>
+@+ 173 8
+@+ 226 6
+@+ 187 3
+@+ 235 6
+@+ 196 3
+@+ 244 6
+@+ 205 3
+@+ 253 6
+@+ 214 3
+@+ 262 6
+@+ 223 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-,def fim</w:t>
+@+ 227 8
+@+ 280 6
+@+ 241 3
+@+ 289 6
+@+ 250 3
+@+ 298 6
+@+ 259 3
+@+ 307 6
+@+ 268 3
+@+ 316 6
+@+ 277 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-;def fim</w:t>
+@+ 281 8
+@+ 334 6
+@+ 295 3
+@+ 343 6
+@+ 304 3
+@+ 352 6
+@+ 313 3
+@+ 361 6
+@+ 322 3
+@+ 370 6
+@+ 331 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-:def fim</w:t>
+@+ 335 8
+@+ 388 6
+@+ 349 3
+@+ 397 6
+@+ 358 3
+@+ 406 6
+@+ 367 3
+@+ 415 6
+@+ 376 3
+@+ 424 6
+@+ 61 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-)def fim</w:t>
+@+ 65 8
+@+ 442 6
+@+ 79 3
+@+ 451 6
+@+ 88 3
+@+ 460 6
+@+ 97 3
+@+ 469 6
+@+ 106 3
+@+ 478 6
+@+ 385 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-!def fim</w:t>
+@+ 389 8
+@+ 496 6
+@+ 403 3
+@+ 505 6
+@+ 412 3
+@+ 514 6
+@+ 421 3
+@+ 523 6
+@+ 430 3
+@+ 532 6
+@+ 7 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-?def fim</w:t>
+@+ 11 8
+@+ 550 6
+@+ 25 3
+@+ 559 6
+@+ 34 3
+@+ 568 6
+@+ 43 3
+@+ 577 6
+@+ 52 3
+@+ 586 6
+<w:ind w:left="0" w:right="2252"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-%def fim</w:t>
+@+ 596 5
+<w:ind w:left="0" w:right="2119"/>
+@+ 602 8
+<w:ind w:left="0" w:right="1986"/>
+@+ 611 8
+<w:ind w:left="0" w:right="1853"/>
+@+ 620 8
+<w:ind w:left="0" w:right="1721"/>
+@+ 629 8
+<w:ind w:left="0" w:right="1588"/>
+@+ 638 8
+<w:ind w:left="0" w:right="2261"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-+def fim</w:t>
+@+ 650 5
+<w:ind w:left="0" w:right="2138"/>
+@+ 656 8
+<w:ind w:left="0" w:right="2015"/>
+@+ 665 8
+<w:ind w:left="0" w:right="1892"/>
+@+ 674 8
+<w:ind w:left="0" w:right="1768"/>
+@+ 683 8
+<w:ind w:left="0" w:right="1645"/>
+@+ 692 8
+<w:ind w:left="0" w:right="2259"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-&amp;def fim</w:t>
+@+ 704 5
+<w:ind w:left="0" w:right="2133"/>
+@+ 710 8
+<w:ind w:left="0" w:right="2007"/>
+@+ 719 8
+<w:ind w:left="0" w:right="1881"/>
+@+ 728 8
+<w:ind w:left="0" w:right="1755"/>
+@+ 737 8
+<w:ind w:left="0" w:right="1630"/>
+@+ 746 8
+@+ 655 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-=def fim</w:t>
+@+ 659 8
+@+ 766 6
+@+ 673 3
+@+ 775 6
+@+ 682 3
+@+ 784 6
+@+ 691 3
+@+ 793 6
+@+ 700 3
+@+ 802 6
+@+ 547 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-#def fim</w:t>
+@+ 551 8
+@+ 820 6
+@+ 565 3
+@+ 829 6
+@+ 574 3
+@+ 838 6
+@+ 583 3
+@+ 847 6
+@+ 592 3
+@+ 856 6
+@+ 817 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-$def fim</w:t>
+@+ 821 8
+@+ 874 6
+@+ 835 3
+@+ 883 6
+@+ 844 3
+@+ 892 6
+@+ 853 3
+@+ 901 6
+@+ 862 3
+@+ 910 6
+@+ 871 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-§def fim</w:t>
+@+ 875 8
+@+ 928 6
+@+ 889 3
+@+ 937 6
+@+ 898 3
+@+ 946 6
+@+ 907 3
+@+ 955 6
+@+ 916 3
+@+ 964 6
+<w:ind w:left="0" w:right="2267"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-°def fim</w:t>
+@+ 974 5
+<w:ind w:left="0" w:right="2150"/>
+@+ 980 8
+<w:ind w:left="0" w:right="2032"/>
+@+ 989 8
+<w:ind w:left="0" w:right="1915"/>
+@+ 998 8
+<w:ind w:left="0" w:right="1797"/>
+@+ 1007 8
+<w:ind w:left="0" w:right="1680"/>
+@+ 1016 8
+@+ 925 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-«def fim</w:t>
+@+ 929 8
+@+ 1036 6
+@+ 943 3
+@+ 1045 6
+@+ 952 3
+@+ 1054 6
+@+ 961 3
+@+ 1063 6
+@+ 970 3
+@+ 1072 6
+@+ 439 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-“def fim</w:t>
+@+ 1082 5
+@+ 448 3
+@+ 1090 6
+@+ 457 3
+@+ 1099 6
+@+ 466 3
+@+ 1108 6
+@+ 475 3
+@+ 1117 6
+@+ 484 3
+@+ 1126 6
+<w:ind w:left="0" w:right="2273"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-’def fim</w:t>
+@+ 1136 5
+<w:ind w:left="0" w:right="2161"/>
+@+ 1142 8
+<w:ind w:left="0" w:right="2049"/>
+@+ 1151 8
+<w:ind w:left="0" w:right="1937"/>
+@+ 1160 8
+<w:ind w:left="0" w:right="1825"/>
+@+ 1169 8
+<w:ind w:left="0" w:right="1714"/>
+@+ 1178 8
+<w:ind w:left="0" w:right="2274"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-'def fim</w:t>
+@+ 1190 5
+<w:ind w:left="0" w:right="2163"/>
+@+ 1196 8
+<w:ind w:left="0" w:right="2052"/>
+@+ 1205 8
+<w:ind w:left="0" w:right="1941"/>
+@+ 1214 8
+<w:ind w:left="0" w:right="1830"/>
+@+ 1223 8
+<w:ind w:left="0" w:right="1719"/>
+@+ 1232 8
+@+ 493 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-[def fim</w:t>
+@+ 1244 5
+@+ 502 3
+@+ 1252 6
+@+ 511 3
+@+ 1261 6
+@+ 520 3
+@+ 1270 6
+@+ 529 3
+@+ 1279 6
+@+ 538 3
+@+ 1288 6
+@+ 979 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-*def fim</w:t>
+@+ 983 8
+@+ 1306 6
+<w:ind w:left="0" w:right="2033"/>
+@+ 1313 8
+<w:ind w:left="0" w:right="1916"/>
+@+ 1322 8
+<w:ind w:left="0" w:right="1799"/>
+@+ 1331 8
+<w:ind w:left="0" w:right="1682"/>
+@+ 1340 8
+@+ 1087 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-²def fim</w:t>
+@+ 1091 8
+@+ 1360 6
+@+ 1105 3
+@+ 1369 6
+@+ 1114 3
+@+ 1378 6
+@+ 1123 3
+@+ 1387 6
+@+ 1132 3
+@+ 1396 6
+@+ 1357 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc-•def fim</w:t>
+@+ 1406 5
+<w:ind w:left="0" w:right="2153"/>
+@+ 1412 8
+<w:ind w:left="0" w:right="2037"/>
+@+ 1421 8
+<w:ind w:left="0" w:right="1921"/>
+@+ 1430 8
+<w:ind w:left="0" w:right="1805"/>
+@+ 1439 8
+<w:ind w:left="0" w:right="1689"/>
+@+ 1448 5
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office < ds-endash
+@@ 4 1
+l 93.86 = 144.94 = abc-_deffim
+@@ 6 1
+l 119.18 = 144.94 = abc-_deffim
+@@ 8 2
+l 144.38 = 144.94 = abc-_deffim
+l 157.1 = 412.24 = abababababababababababababababababababababc-
+@@ 11 1
+l 182.42 = 412.24 = abababababababababababababababababababababc-
+@@ 13 1
+l 207.62 = 412.24 = abababababababababababababababababababababc-
+@@ 16 1
+l 245.66 = 142.53 = abc-(deffim
+@@ 18 1
+l 271.01 = 142.53 = abc-(deffim
+@@ 20 2
+l 296.21 = 142.53 = abc-(deffim
+l 308.93 = 412.24 = abababababababababababababababababababababc-
+@@ 23 1
+l 334.25 = 412.24 = abababababababababababababababababababababc-
+@@ 25 1
+l 359.45 = 412.24 = abababababababababababababababababababababc-
+@@ 28 1
+l 397.49 = 142.77 = abc-"deffim
+@@ 30 1
+l 422.69 = 142.77 = abc-"deffim
+@@ 32 2
+l 448.03 = 142.77 = abc-"deffim
+l 460.75 = 412.24 = abababababababababababababababababababababc-
+@@ 35 1
+l 485.95 = 412.24 = abababababababababababababababababababababc-
+@@ 37 1
+l 511.27 = 412.24 = abababababababababababababababababababababc-
+@@ 40 1
+l 549.31 = 141.93 = abc-.deffim
+@@ 42 1
+l 574.51 = 141.93 = abc-.deffim
+@@ 44 2
+l 599.83 = 141.93 = abc-.deffim
+l 612.55 = 412.24 = abababababababababababababababababababababc-
+@@ 47 1
+l 637.78 = 412.24 = abababababababababababababababababababababc-
+@@ 49 1
+l 663.1 = 412.24 = abababababababababababababababababababababc-
+@@ 52 1
+l 701.02 = 141.93 = abc-/deffim
+@@ 54 1
+l 726.34 = 141.93 = abc-/deffim
+@@ 56 1
+l 751.66 = 141.93 = abc-/deffim
+@@ 58 1
+l 81.12 = 412.24 = abababababababababababababababababababababc-
+@@ 60 1
+l 106.46 = 412.24 = abababababababababababababababababababababc-
+@@ 62 1
+l 131.78 = 412.24 = abababababababababababababababababababababc-
+@@ 65 1
+l 169.7 = 141.93 = abc-,deffim
+@@ 67 1
+l 195.02 = 141.93 = abc-,deffim
+@@ 69 2
+l 220.34 = 141.93 = abc-,deffim
+l 232.94 = 412.24 = abababababababababababababababababababababc-
+@@ 72 1
+l 258.26 = 412.24 = abababababababababababababababababababababc-
+@@ 74 1
+l 283.61 = 412.24 = abababababababababababababababababababababc-
+@@ 77 1
+l 321.53 = 141.93 = abc-;deffim
+@@ 79 1
+l 346.85 = 141.93 = abc-;deffim
+@@ 81 2
+l 372.17 = 141.93 = abc-;deffim
+l 384.77 = 412.24 = abababababababababababababababababababababc-
+@@ 84 1
+l 410.09 = 412.24 = abababababababababababababababababababababc-
+@@ 86 1
+l 435.41 = 412.24 = abababababababababababababababababababababc-
+@@ 89 1
+l 473.35 = 141.93 = abc-:deffim
+@@ 91 1
+l 498.67 = 141.93 = abc-:deffim
+@@ 93 2
+l 523.99 = 141.93 = abc-:deffim
+l 536.59 = 412.24 = abababababababababababababababababababababc-
+@@ 96 1
+l 561.91 = 412.24 = abababababababababababababababababababababc-
+@@ 98 1
+l 587.23 = 412.24 = abababababababababababababababababababababc-
+@@ 101 1
+l 625.18 = 142.53 = abc-)deffim
+@@ 103 1
+l 650.5 = 142.53 = abc-)deffim
+@@ 105 2
+l 675.82 = 142.53 = abc-)deffim
+l 688.42 = 412.24 = abababababababababababababababababababababc-
+@@ 108 1
+l 713.74 = 412.24 = abababababababababababababababababababababc-
+@@ 110 1
+l 739.06 = 412.24 = abababababababababababababababababababababc-
+@@ 114 1
+l 93.86 = 141.93 = abc-!deffim
+@@ 116 1
+l 119.18 = 141.93 = abc-!deffim
+@@ 118 2
+l 144.38 = 141.93 = abc-!deffim
+l 157.1 = 412.24 = abababababababababababababababababababababc-
+@@ 121 1
+l 182.42 = 412.24 = abababababababababababababababababababababc-
+@@ 123 1
+l 207.62 = 412.24 = abababababababababababababababababababababc-
+@@ 126 1
+l 245.66 = 144.94 = abc-?deffim
+@@ 128 1
+l 271.01 = 144.94 = abc-?deffim
+@@ 130 2
+l 296.21 = 144.94 = abc-?deffim
+l 308.93 = 412.24 = abababababababababababababababababababababc-
+@@ 133 1
+l 334.25 = 412.24 = abababababababababababababababababababababc-
+@@ 135 1
+l 359.45 = 412.24 = abababababababababababababababababababababc-
+@@ 138 1
+l 397.49 = 148.65 = abc-%deffim
+@@ 140 1
+l 422.69 = 148.65 = abc-%deffim
+@@ 142 2
+l 448.03 = 148.65 = abc-%deffim
+l 460.75 = 412.24 = abababababababababababababababababababababc-
+@@ 145 1
+l 485.95 = 412.24 = abababababababababababababababababababababc-
+@@ 147 1
+l 511.27 = 412.24 = abababababababababababababababababababababc-
+@@ 150 1
+l 549.31 = 145.3 = abc-+deffim
+@@ 152 1
+l 574.51 = 145.3 = abc-+deffim
+@@ 154 2
+l 599.83 = 145.3 = abc-+deffim
+l 612.55 = 412.24 = abababababababababababababababababababababc-
+@@ 157 1
+l 637.78 = 412.24 = abababababababababababababababababababababc-
+@@ 159 1
+l 663.1 = 412.24 = abababababababababababababababababababababc-
+@@ 162 1
+l 701.02 = 146.26 = abc-&deffim
+@@ 164 1
+l 726.34 = 146.26 = abc-&deffim
+@@ 166 1
+l 751.66 = 146.26 = abc-&deffim
+@@ 168 1
+l 81.12 = 412.24 = abababababababababababababababababababababc-
+@@ 170 1
+l 106.46 = 412.24 = abababababababababababababababababababababc-
+@@ 172 1
+l 131.78 = 412.24 = abababababababababababababababababababababc-
+@@ 175 1
+l 169.7 = 145.3 = abc-=deffim
+@@ 177 1
+l 195.02 = 145.3 = abc-=deffim
+@@ 179 2
+l 220.34 = 145.3 = abc-=deffim
+l 232.94 = 412.24 = abababababababababababababababababababababc-
+@@ 182 1
+l 258.26 = 412.24 = abababababababababababababababababababababc-
+@@ 184 1
+l 283.61 = 412.24 = abababababababababababababababababababababc-
+@@ 187 1
+l 321.53 = 144.94 = abc-#deffim
+@@ 189 1
+l 346.85 = 144.94 = abc-#deffim
+@@ 191 2
+l 372.17 = 144.94 = abc-#deffim
+l 384.77 = 412.24 = abababababababababababababababababababababc-
+@@ 194 1
+l 410.09 = 412.24 = abababababababababababababababababababababc-
+@@ 196 1
+l 435.41 = 412.24 = abababababababababababababababababababababc-
+@@ 199 1
+l 473.35 = 144.94 = abc-$deffim
+@@ 201 1
+l 498.67 = 144.94 = abc-$deffim
+@@ 203 2
+l 523.99 = 144.94 = abc-$deffim
+l 536.59 = 412.24 = abababababababababababababababababababababc-
+@@ 206 1
+l 561.91 = 412.24 = abababababababababababababababababababababc-
+@@ 208 1
+l 587.23 = 412.24 = abababababababababababababababababababababc-
+@@ 211 1
+l 625.18 = 144.94 = abc-•deffim
+@@ 213 1
+l 650.5 = 144.94 = abc-•deffim
+@@ 215 2
+l 675.82 = 144.94 = abc-•deffim
+l 688.42 = 412.24 = abababababababababababababababababababababc-
+@@ 218 1
+l 713.74 = 412.24 = abababababababababababababababababababababc-
+@@ 220 1
+l 739.06 = 412.24 = abababababababababababababababababababababc-
+@@ 224 1
+l 93.86 = 143.25 = abc-°deffim
+@@ 226 1
+l 119.18 = 143.25 = abc-°deffim
+@@ 228 2
+l 144.38 = 143.25 = abc-°deffim
+l 157.1 = 412.24 = abababababababababababababababababababababc-
+@@ 231 1
+l 182.42 = 412.24 = abababababababababababababababababababababc-
+@@ 233 1
+l 207.62 = 412.24 = abababababababababababababababababababababc-
+@@ 236 1
+l 245.66 = 144.94 = abc-«deffim
+@@ 238 1
+l 271.01 = 144.94 = abc-«deffim
+@@ 240 2
+l 296.21 = 144.94 = abc-«deffim
+l 308.93 = 412.24 = abababababababababababababababababababababc-
+@@ 243 1
+l 334.25 = 412.24 = abababababababababababababababababababababc-
+@@ 245 1
+l 359.45 = 412.24 = abababababababababababababababababababababc-
+@@ 248 1
+l 397.49 = 142.53 = abc-"deffim
+@@ 250 1
+l 422.69 = 142.53 = abc-"deffim
+@@ 252 2
+l 448.03 = 142.53 = abc-"deffim
+l 460.75 = 412.24 = abababababababababababababababababababababc-
+@@ 255 1
+l 485.95 = 412.24 = abababababababababababababababababababababc-
+@@ 257 1
+l 511.27 = 412.24 = abababababababababababababababababababababc-
+@@ 260 1
+l 549.31 = 141.33 = abc-'deffim
+@@ 262 1
+l 574.51 = 141.33 = abc-'deffim
+@@ 264 2
+l 599.83 = 141.33 = abc-'deffim
+l 612.55 = 412.24 = abababababababababababababababababababababc-
+@@ 267 1
+l 637.78 = 412.24 = abababababababababababababababababababababc-
+@@ 269 1
+l 663.1 = 412.24 = abababababababababababababababababababababc-
+@@ 272 1
+l 701.02 = 140.97 = abc-'deffim
+@@ 274 1
+l 726.34 = 140.97 = abc-'deffim
+@@ 276 1
+l 751.66 = 140.97 = abc-'deffim
+@@ 278 3
+l 81.12 = 412.24 = abababababababababababababababababababababc-
+l 93.86 = 119.62 = 'deffim
+l 106.46 = 412.24 = abababababababababababababababababababababc-
+@@ 282 1
+l 131.78 = 412.24 = abababababababababababababababababababababc-
+@@ 285 1
+l 169.7 = 141.93 = abc-[deffim
+@@ 287 1
+l 195.02 = 141.93 = abc-[deffim
+@@ 289 2
+l 220.34 = 141.93 = abc-[deffim
+l 232.94 = 412.24 = abababababababababababababababababababababc-
+@@ 292 1
+l 258.26 = 412.24 = abababababababababababababababababababababc-
+@@ 294 1
+l 283.61 = 412.24 = abababababababababababababababababababababc-
+@@ 297 1
+l 321.53 = 143.13 = abc-*deffim
+@@ 299 1
+l 346.85 = 143.13 = abc-*deffim
+@@ 301 2
+l 372.17 = 143.13 = abc-*deffim
+l 384.77 = 412.24 = abababababababababababababababababababababc-
+@@ 304 1
+l 410.09 = 412.24 = abababababababababababababababababababababc-
+@@ 306 1
+l 435.41 = 412.24 = abababababababababababababababababababababc-
+@@ 309 1
+l 473.35 = 142.53 = abc-²deffim
+@@ 311 1
+l 498.67 = 142.53 = abc-²deffim
+@@ 313 2
+l 523.99 = 142.53 = abc-²deffim
+l 536.59 = 412.24 = abababababababababababababababababababababc-
+@@ 316 1
+l 561.91 = 412.24 = abababababababababababababababababababababc-
+@@ 318 1
+l 587.23 = 412.24 = abababababababababababababababababababababc-
+@@ 321 1
+l 625.18 = 142.77 = abc-•deffim
+@@ 323 1
+l 650.5 = 142.77 = abc-•deffim
+@@ 325 2
+l 675.82 = 142.77 = abc-•deffim
+l 688.42 = 412.24 = abababababababababababababababababababababc-
+@@ 328 1
+l 713.74 = 412.24 = abababababababababababababababababababababc-
+@@ 330 1
+l 739.06 = 412.24 = abababababababababababababababababababababc-

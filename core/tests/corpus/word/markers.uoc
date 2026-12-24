@@ -1,0 +1,419 @@
+uo-corpus 1
+
+=== mk-arial-symbol22-l240
+@ revisions all
+--- word/numbering.xml < @numbering.xml-1
+@@ 7 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val=""/>
+@@ 13 0
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:hint="default"/>
+<w:sz w:val="22"/>
+</w:rPr>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 395
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 403 5
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 412 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 417 5
+<w:t xml:space="preserve">item 1 Hxg</w:t>
+@@ 426 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 431 5
+<w:t xml:space="preserve">item 2 Hxg</w:t>
+@@ 440 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 445 5
+<w:t xml:space="preserve">item 3 Hxg</w:t>
+@@ 454 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 459 5
+<w:t xml:space="preserve">item 4 Hxg</w:t>
+@@ 468 3
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.58 103.1 173.02 = •item1Hxg
+l 108.02 = = = •item2Hxg
+l 121.46 = = = •item3Hxg
+l 134.78 = = = •item4Hxg
+l 147.38 85.1 141.25 = DepoisHxg
+
+=== mk-arial-symbol22-l259
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol22-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mk-arial-symbol22-l240
+@@ 6 1
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+@@ 18 1
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+@@ 30 1
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+@@ 42 1
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+@@ 54 1
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+@@ 62 1
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 135.25 11.04 AntesHxg
+l 95.66 103.1 173.02 = •item1Hxg
+l 110.06 = = = •item2Hxg
+l 124.46 = = = •item3Hxg
+l 138.86 = = = •item4Hxg
+l 152.54 85.1 141.25 = DepoisHxg
+
+=== mk-arial-symbol22-l360
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol22-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mk-arial-symbol22-l259
+@@ 6 1
+<w:spacing w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 18 1
+<w:spacing w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 30 1
+<w:spacing w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 42 1
+<w:spacing w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 54 1
+<w:spacing w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 62 1
+<w:spacing w:after="0" w:line="360" w:lineRule="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 100.94 103.1 173.02 = •item1Hxg
+l 120.62 = = = •item2Hxg
+l 140.3 = = = •item3Hxg
+l 159.98 = = = •item4Hxg
+l 179.06 85.1 141.25 = DepoisHxg
+
+=== mk-arial-symbol32-l240
+@ revisions all
+--- word/numbering.xml < mk-arial-symbol22-l240
+@@ 15 1
+<w:sz w:val="32"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l240
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 99.62 103.1 173.02 15.96 •item1Hxg
+l 117.98 = = = •item2Hxg
+l 136.46 = = = •item3Hxg
+l 154.82 = = = •item4Hxg
+l 167.54 85.1 141.25 11.04 DepoisHxg
+
+=== mk-arial-symbol32-l259
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l259
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 135.25 11.04 AntesHxg
+l 100.7 103.1 173.02 15.96 •item1Hxg
+l 120.14 = = = •item2Hxg
+l 139.58 = = = •item3Hxg
+l 159.02 = = = •item4Hxg
+l 172.58 85.1 141.25 11.04 DepoisHxg
+
+=== mk-arial-symbol32-l360
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l360
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 105.98 103.1 173.02 15.96 •item1Hxg
+l 130.7 = = = •item2Hxg
+l 155.42 = = = •item3Hxg
+l 180.14 = = = •item4Hxg
+l 199.1 85.1 141.25 11.04 DepoisHxg
+
+=== mk-arial-wingdings32-l240
+@ revisions all
+--- word/numbering.xml < mk-arial-symbol32-l240
+@@ 14 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:hint="default"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l240
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 97.94 103.1 173.02 15.96 •item1Hxg
+l 114.62 = = = •item2Hxg
+l 131.3 = = = •item3Hxg
+l 148.1 = = = •item4Hxg
+l 160.7 85.1 141.25 11.04 DepoisHxg
+
+=== mk-arial-wingdings32-l259
+@ revisions all
+--- word/numbering.xml = mk-arial-wingdings32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l259
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 135.25 11.04 AntesHxg
+l 99.02 103.1 173.02 15.96 •item1Hxg
+l 116.78 = = = •item2Hxg
+l 134.42 = = = •item3Hxg
+l 152.18 = = = •item4Hxg
+l 165.86 85.1 141.25 11.04 DepoisHxg
+
+=== mk-arial-wingdings32-l360
+@ revisions all
+--- word/numbering.xml = mk-arial-wingdings32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l360
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 104.3 103.1 173.02 15.96 •item1Hxg
+l 127.34 = = = •item2Hxg
+l 150.38 = = = •item3Hxg
+l 173.3 = = = •item4Hxg
+l 192.26 85.1 141.25 11.04 DepoisHxg
+
+=== mk-calibri-symbol22-l240
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol22-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l240
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 95.3 103.1 168.67 = •item1Hxg
+l 109.34 = = = •item2Hxg
+l 123.38 = = = •item3Hxg
+l 137.3 = = = •item4Hxg
+l 150.74 85.1 134.83 = DepoisHxg
+
+=== mk-calibri-symbol22-l259
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol22-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l259
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 96.38 103.1 168.67 = •item1Hxg
+l 111.5 = = = •item2Hxg
+l 126.5 = = = •item3Hxg
+l 141.62 = = = •item4Hxg
+l 156.14 85.1 134.83 = DepoisHxg
+
+=== mk-calibri-symbol22-l360
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol22-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l360
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 102.02 103.1 168.67 = •item1Hxg
+l 122.78 = = = •item2Hxg
+l 143.54 = = = •item3Hxg
+l 164.18 = = = •item4Hxg
+l 184.34 85.1 134.83 = DepoisHxg
+
+=== mk-calibri-symbol32-l240
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l240
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 100.34 103.1 168.67 15.96 •item1Hxg
+l 119.42 = = = •item2Hxg
+l 138.38 = = = •item3Hxg
+l 157.46 = = = •item4Hxg
+l 170.9 85.1 134.83 11.04 DepoisHxg
+
+=== mk-calibri-symbol32-l259
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l259
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 101.42 103.1 168.67 15.96 •item1Hxg
+l 121.58 = = = •item2Hxg
+l 141.62 = = = •item3Hxg
+l 161.78 = = = •item4Hxg
+l 176.18 85.1 134.83 11.04 DepoisHxg
+
+=== mk-calibri-symbol32-l360
+@ revisions all
+--- word/numbering.xml = mk-arial-symbol32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l360
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 107.06 103.1 168.67 15.96 •item1Hxg
+l 132.86 = = = •item2Hxg
+l 158.54 = = = •item3Hxg
+l 184.34 = = = •item4Hxg
+l 204.5 85.1 134.83 11.04 DepoisHxg
+
+=== mk-calibri-wingdings32-l240
+@ revisions all
+--- word/numbering.xml = mk-arial-wingdings32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l240
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 98.66 103.1 168.67 15.96 •item1Hxg
+l 116.06 = = = •item2Hxg
+l 133.34 = = = •item3Hxg
+l 150.74 = = = •item4Hxg
+l 164.06 85.1 134.83 11.04 DepoisHxg
+
+=== mk-calibri-wingdings32-l259
+@ revisions all
+--- word/numbering.xml = mk-arial-wingdings32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l259
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 99.74 103.1 168.67 15.96 •item1Hxg
+l 118.22 = = = •item2Hxg
+l 136.58 = = = •item3Hxg
+l 154.94 = = = •item4Hxg
+l 169.46 85.1 134.83 11.04 DepoisHxg
+
+=== mk-calibri-wingdings32-l360
+@ revisions all
+--- word/numbering.xml = mk-arial-wingdings32-l240
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mk-arial-symbol22-l360
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 105.38 103.1 168.67 15.96 •item1Hxg
+l 129.5 = = = •item2Hxg
+l 153.5 = = = •item3Hxg
+l 177.62 = = = •item4Hxg
+l 197.66 85.1 134.83 11.04 DepoisHxg

@@ -1,0 +1,642 @@
+uo-corpus 1
+
+=== hz-center15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < @document.xml-2
+@@ 6 269
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10227"/>
+@@ 277 5
+<w:t xml:space="preserve">12 filhotinho fim</w:t>
+@@ 286 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10147"/>
+@@ 291 5
+<w:t xml:space="preserve">12 filhotinho fim</w:t>
+@@ 300 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10111"/>
+@@ 305 5
+<w:t xml:space="preserve">12 filhotinho fim</w:t>
+@@ 314 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10101"/>
+@@ 319 5
+<w:t xml:space="preserve">12 filhotinho fim</w:t>
+@@ 328 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10057"/>
+@@ 333 5
+<w:t xml:space="preserve">12 filhotinho fim</w:t>
+@@ 342 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10227"/>
+@@ 347 5
+<w:t xml:space="preserve">ab  filhotinho fim</w:t>
+@@ 356 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10147"/>
+@@ 361 5
+<w:t xml:space="preserve">ab  filhotinho fim</w:t>
+@@ 370 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10111"/>
+@@ 375 5
+<w:t xml:space="preserve">ab  filhotinho fim</w:t>
+@@ 384 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10101"/>
+@@ 389 5
+<w:t xml:space="preserve">ab  filhotinho fim</w:t>
+@@ 398 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10057"/>
+@@ 403 5
+<w:t xml:space="preserve">ab  filhotinho fim</w:t>
+@@ 412 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="10057"/>
+@@ 417 5
+<w:t xml:space="preserve">WW filhotinho fim</w:t>
+@@ 426 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="9977"/>
+@@ 431 5
+<w:t xml:space="preserve">WW filhotinho fim</w:t>
+@@ 440 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="9941"/>
+@@ 445 5
+<w:t xml:space="preserve">WW filhotinho fim</w:t>
+@@ 454 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="9931"/>
+@@ 459 5
+<w:t xml:space="preserve">WW filhotinho fim</w:t>
+@@ 468 3
+<w:spacing w:after="80"/>
+<w:jc w:val="center"/>
+<w:ind w:left="0" w:right="9887"/>
+@@ 473 5
+<w:t xml:space="preserve">WW filhotinho fim</w:t>
+@@ 482 1
+<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="0" w:footer="0" w:gutter="0"/>
+@@ 484 1
+--- !office
+look
+page 595.32 841.92
+l 38.64 35.76 47.43 11.04 12
+l 51.36 30 49.77 = filho
+l 63.96 = 53.48 = tinho
+l 76.68 34.56 48.56 = fim
+l 93.26 37.8 49.47 = 12
+l 105.98 29.16 54.12 = filhoti
+l 118.58 34.68 52.65 = nho
+l 131.3 36.6 50.6 = fim
+l 147.86 38.64 50.31 = 12
+l 160.58 30.12 55.08 = filhoti
+l 173.18 35.64 53.61 = nho
+l 185.9 37.44 51.44 = fim
+l 202.46 32.88 53.05 = 12fi
+l 215.18 33.12 52.57 = lhoti
+l 227.78 35.88 53.85 = nho
+l 240.5 37.8 51.8 = fim
+l 257.06 33.96 54.13 = 12fi
+l 269.81 34.2 53.65 = lhoti
+l 282.41 36.96 54.93 = nho
+l 295.13 38.88 52.88 = fim
+l 311.69 35.76 47.58 = ab
+l 324.29 30 49.77 = filho
+l 337.01 = 53.48 = tinho
+l 349.73 34.56 48.56 = fim
+l 366.29 37.8 49.62 = ab
+l 378.89 29.16 54.12 = filhoti
+l 391.61 34.68 52.65 = nho
+l 404.33 36.6 50.6 = fim
+l 420.89 38.64 50.46 = ab
+l 433.49 30.12 55.08 = filhoti
+l 446.23 35.64 53.61 = nho
+l 458.95 37.44 51.44 = fim
+l 475.51 31.32 54.49 = abfi
+l 488.11 33.12 52.57 = lhoti
+l 500.83 35.88 53.85 = nho
+l 513.55 37.8 51.8 = fim
+l 530.11 32.4 55.57 = abfi
+l 542.71 34.2 53.65 = lhoti
+l 555.43 36.96 54.93 = nho
+l 568.15 38.88 52.88 = fim
+l 584.71 35.76 56.5 = WW
+l 597.31 31.44 56.4 = filhoti
+l 610.03 36.96 54.93 = nho
+l 622.78 38.88 52.88 = fim
+l 639.34 37.68 58.42 = WW
+l 651.94 33.48 58.44 = filhoti
+l 664.78 30.12 65.6 = nhofim
+l 681.22 38.64 59.38 = WW
+l 693.94 34.32 59.28 = filhoti
+l 706.66 30.96 66.44 = nhofim
+l 723.22 32.76 61.44 = WWfi
+l 735.82 30 68.12 = lhotinho
+l 748.66 42 56 = fim
+l 765.22 33.96 62.64 = WWfi
+l 777.82 31.2 69.32 = lhotinho
+l 790.54 43.08 57.08 = fim
+
+=== hz-just15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hz-center15
+@@ 7 32
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="9536"/>
+@@ 41 1
+<w:t xml:space="preserve">ab ab ab ab filhotinho fim</w:t>
+@@ 47 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="9525"/>
+@@ 51 1
+<w:t xml:space="preserve">ab ab ab ab filhotinho fim</w:t>
+@@ 57 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="9514"/>
+@@ 61 1
+<w:t xml:space="preserve">ab ab ab ab filhotinho fim</w:t>
+@@ 67 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="9500"/>
+@@ 71 1
+<w:t xml:space="preserve">ab ab ab ab filhotinho fim</w:t>
+@@ 77 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="8215"/>
+@@ 81 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab filhotinho fim</w:t>
+@@ 87 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="8190"/>
+@@ 91 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab filhotinho fim</w:t>
+@@ 97 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="8164"/>
+@@ 101 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab filhotinho fim</w:t>
+@@ 107 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="8130"/>
+@@ 111 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab filhotinho fim</w:t>
+@@ 117 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="5573"/>
+@@ 121 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab filhotinho fim</w:t>
+@@ 127 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="5518"/>
+@@ 131 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab filhotinho fim</w:t>
+@@ 137 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="5463"/>
+@@ 141 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab filhotinho fim</w:t>
+@@ 147 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="5390"/>
+@@ 151 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab filhotinho fim</w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 89.79 11.04 abababab
+l 51.48 = 89.46 = filhotinhofim
+l 67.92 = 90.4 = abababab
+l 80.76 = 89.46 = filhotinhofim
+l 97.34 = 90.88 = abababab
+l 110.06 = 89.46 = filhotinhofim
+l 126.62 = 91.61 = abababab
+l 139.34 = 89.46 = filhotinhofim
+l 155.9 = 155.72 = abababababababab
+l 168.62 = 89.46 = filhotinhofim
+l 185.18 = 156.96 = abababababababab
+l 197.9 = 89.46 = filhotinhofim
+l 214.46 = 154.37 = ababababababababfi
+l 227.3 = 83.95 = lhotinhofim
+l 243.74 = 156.02 = ababababababababfi
+l 256.58 = 83.95 = lhotinhofim
+l 273.05 = 287.65 = abababababababababababababababab
+l 285.89 = 89.46 = filhotinhofim
+l 302.45 = 290.56 = abababababababababababababababab
+l 315.17 = 89.46 = filhotinhofim
+l 331.73 = 289.85 = ababababababababababababababababfilho
+l 344.45 = 69.2 = tinhofim
+l 361.01 = 293.34 = ababababababababababababababababfilho
+l 373.73 = 69.2 = tinhofim
+
+=== hz-left15-z720
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-6
+@@ 5 0
+<w:hyphenationZone w:val="720"/>
+--- word/document.xml < hz-center15
+@@ 7 1
+<w:jc w:val="left"/>
+@@ 17 1
+<w:jc w:val="left"/>
+@@ 27 1
+<w:jc w:val="left"/>
+@@ 37 1
+<w:jc w:val="left"/>
+@@ 47 1
+<w:jc w:val="left"/>
+@@ 57 1
+<w:jc w:val="left"/>
+@@ 67 1
+<w:jc w:val="left"/>
+@@ 77 1
+<w:jc w:val="left"/>
+@@ 87 1
+<w:jc w:val="left"/>
+@@ 97 1
+<w:jc w:val="left"/>
+@@ 107 1
+<w:jc w:val="left"/>
+@@ 117 1
+<w:jc w:val="left"/>
+@@ 127 1
+<w:jc w:val="left"/>
+@@ 137 1
+<w:jc w:val="left"/>
+@@ 147 1
+<w:jc w:val="left"/>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 39.99 11.04 12
+l 51.36 = 48.09 = filho
+l 63.96 = 51.8 = tinho
+l 76.68 = 42.32 = fim
+l 93.26 = 39.99 = 12
+l 105.98 = 53.28 = filhoti
+l 118.58 = 46.29 = nho
+l 131.3 = 42.32 = fim
+l 147.86 = 39.99 = 12
+l 160.58 = 53.28 = filhoti
+l 173.18 = 46.29 = nho
+l 185.9 = 42.32 = fim
+l 202.46 = 48.49 = 12fi
+l 215.18 = 47.77 = lhoti
+l 227.78 = 46.29 = nho
+l 240.5 = 42.32 = fim
+l 257.06 = 48.49 = 12fi
+l 269.81 = 47.77 = lhoti
+l 282.41 = 46.29 = nho
+l 295.13 = 42.32 = fim
+l 311.69 = 40.14 = ab
+l 324.29 = 48.09 = filho
+l 337.01 = 51.8 = tinho
+l 349.73 = 42.32 = fim
+l 366.29 = 40.14 = ab
+l 378.89 = 53.28 = filhoti
+l 391.61 = 46.29 = nho
+l 404.33 = 42.32 = fim
+l 420.89 = 40.14 = ab
+l 433.49 = 53.28 = filhoti
+l 446.23 = 46.29 = nho
+l 458.95 = 42.32 = fim
+l 475.51 = 51.49 = abfi
+l 488.11 = 47.77 = lhoti
+l 500.83 = 46.29 = nho
+l 513.55 = 42.32 = fim
+l 530.11 = 51.49 = abfi
+l 542.71 = 47.77 = lhoti
+l 555.43 = 46.29 = nho
+l 568.15 = 42.32 = fim
+l 584.71 = 49.06 = WW
+l 597.31 = 53.28 = filhoti
+l 610.03 = 46.29 = nho
+l 622.78 = 42.32 = fim
+l 639.34 = 49.06 = WW
+l 651.94 = 53.28 = filhoti
+l 664.78 = 63.8 = nhofim
+l 681.22 = 49.06 = WW
+l 693.94 = 53.28 = filhoti
+l 706.66 = 63.8 = nhofim
+l 723.22 = 57 = WWfi
+l 735.82 = 66.44 = lhotinho
+l 748.66 = 42.32 = fim
+l 765.22 = 57 = WWfi
+l 777.82 = 66.44 = lhotinho
+l 790.54 = 42.32 = fim
+
+=== hz-left15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml = hz-left15-z720
+--- !office = hz-left15-z720
+
+=== hz-long14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-2
+@@ 4 0
+<w:autoHyphenation/>
+<w:hyphenationZone w:val="360"/>
+--- word/document.xml < hz-just15
+@@ 7 92
+<w:ind w:left="0" w:right="9872"/>
+@@ 101 1
+<w:t xml:space="preserve">extraordinariamente responsabilidade desenvolvimento</w:t>
+@@ 107 2
+<w:ind w:left="0" w:right="9472"/>
+@@ 111 1
+<w:t xml:space="preserve">extraordinariamente responsabilidade desenvolvimento</w:t>
+@@ 117 2
+<w:ind w:left="0" w:right="9072"/>
+@@ 121 1
+<w:t xml:space="preserve">extraordinariamente responsabilidade desenvolvimento</w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 62.74 11.04 extraor
+l 51.36 = 60.87 = dinaria
+l 63.96 = 58.59 = mente
+l 76.56 = 61.31 = respon
+l 89.3 = 65.08 = sabilida
+l 101.9 = 55.5 = dede
+l 114.62 = 59.42 = senvol
+l 127.34 = 66.55 = vimento
+l 143.9 = 82.96 = extraordina
+l 156.5 = 70.82 = riamente
+l 169.22 = 86.29 = responsabili
+l 181.82 = 85.2 = dadedesen
+l 194.54 = 80.59 = volvimento
+l 211.1 = 95.17 = extraordinaria
+l 223.82 = 106.8 = menteresponsa
+l 236.42 = 98.51 = bilidadedesen
+l 249.14 = 80.59 = volvimento
+
+=== hz-long15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml = hz-long14
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 62.74 11.04 extraor
+l 51.36 = 60.87 = dinaria
+l 63.96 = 58.59 = mente
+l 76.56 = 61.31 = respon
+l 89.3 = 52.57 = sabili
+l 101.9 = 52.37 = dade
+l 114.62 = 57.6 = desen
+l 127.22 = 49.58 = volvi
+l 140.06 = 58.64 = mento
+l 156.5 = 88.8 = extraordinari
+l 169.22 = 83.08 = amenteres
+l 181.82 = 70.95 = ponsabili
+l 194.42 = 85.2 = dadedesen
+l 207.26 = 80.59 = volvimento
+l 223.82 = 95.17 = extraordinaria
+l 236.42 = 106.8 = menteresponsa
+l 249.02 = 98.51 = bilidadedesen
+l 261.89 = 80.59 = volvimento
+
+=== hz-right15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hz-left15-z720
+@@ 7 1
+<w:jc w:val="right"/>
+@@ 17 1
+<w:jc w:val="right"/>
+@@ 27 1
+<w:jc w:val="right"/>
+@@ 37 1
+<w:jc w:val="right"/>
+@@ 47 1
+<w:jc w:val="right"/>
+@@ 57 1
+<w:jc w:val="right"/>
+@@ 67 1
+<w:jc w:val="right"/>
+@@ 77 1
+<w:jc w:val="right"/>
+@@ 87 1
+<w:jc w:val="right"/>
+@@ 97 1
+<w:jc w:val="right"/>
+@@ 107 1
+<w:jc w:val="right"/>
+@@ 117 1
+<w:jc w:val="right"/>
+@@ 127 1
+<w:jc w:val="right"/>
+@@ 137 1
+<w:jc w:val="right"/>
+@@ 147 1
+<w:jc w:val="right"/>
+--- !office
+look
+page 595.32 841.92
+l 38.64 43.32 54.99 11.04 12
+l 51.36 31.68 51.45 = filho
+l 63.96 = 55.16 = tinho
+l 76.68 40.92 54.92 = fim
+l 93.26 47.28 58.95 = 12
+l 105.98 30.12 55.08 = filhoti
+l 118.58 41.16 59.13 = nho
+l 131.3 44.88 58.88 = fim
+l 147.86 49.08 60.75 = 12
+l 160.58 31.92 56.88 = filhoti
+l 173.18 42.96 60.93 = nho
+l 185.9 46.68 60.68 = fim
+l 202.46 37.44 57.61 = 12fi
+l 215.18 38.04 57.49 = lhoti
+l 227.78 43.56 61.53 = nho
+l 240.5 47.28 61.28 = fim
+l 257.06 39.6 59.77 = 12fi
+l 269.81 40.2 59.65 = lhoti
+l 282.41 45.72 63.69 = nho
+l 295.13 49.44 63.44 = fim
+l 311.69 43.32 55.14 = ab
+l 324.29 31.68 51.45 = filho
+l 337.01 = 55.16 = tinho
+l 349.73 40.92 54.92 = fim
+l 366.29 47.28 59.1 = ab
+l 378.89 30.12 55.08 = filhoti
+l 391.61 41.16 59.13 = nho
+l 404.33 44.88 58.88 = fim
+l 420.89 49.08 60.9 = ab
+l 433.49 31.92 56.88 = filhoti
+l 446.23 42.96 60.93 = nho
+l 458.95 46.68 60.68 = fim
+l 475.51 34.44 57.61 = abfi
+l 488.11 38.04 57.49 = lhoti
+l 500.83 43.56 61.53 = nho
+l 513.55 47.28 61.28 = fim
+l 530.11 36.6 59.77 = abfi
+l 542.71 40.2 59.65 = lhoti
+l 555.43 45.72 63.69 = nho
+l 568.15 49.44 63.44 = fim
+l 584.71 43.2 63.94 = WW
+l 597.31 34.68 59.64 = filhoti
+l 610.03 45.72 63.69 = nho
+l 622.78 49.44 63.44 = fim
+l 639.34 47.16 67.9 = WW
+l 651.94 38.64 63.6 = filhoti
+l 664.78 31.92 67.4 = nhofim
+l 681.22 48.96 69.7 = WW
+l 693.94 40.44 65.4 = filhoti
+l 706.66 33.72 69.2 = nhofim
+l 723.22 37.32 66 = WWfi
+l 735.82 31.8 69.92 = lhotinho
+l 748.66 55.68 69.68 = fim
+l 765.22 39.6 68.28 = WWfi
+l 777.82 34.08 72.2 = lhotinho
+l 790.54 57.96 71.96 = fim
+
+=== hz-zone12-default
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-4
+@@ 4 0
+<w:autoHyphenation/>
+--- word/document.xml < hz-left15-z720
+@@ 8 11
+<w:ind w:left="0" w:right="10146"/>
+@@ 48 1
+<w:ind w:left="0" w:right="10066"/>
+@@ 58 11
+<w:ind w:left="0" w:right="10085"/>
+@@ 78 1
+<w:ind w:left="0" w:right="10050"/>
+@@ 88 1
+<w:ind w:left="0" w:right="10040"/>
+@@ 98 1
+<w:ind w:left="0" w:right="10005"/>
+@@ 102 50
+--- !office < hz-left15-z720
+@@ 15 2
+l 202.46 = 39.99 = 12
+l 215.18 = 53.28 = filhoti
+@@ 19 2
+l 257.06 = 40.14 = ab
+l 269.81 = 53.28 = filhoti
+@@ 24 35
+l 324.29 = 53.28 = filhoti
+l 337.13 = 63.8 = nhofim
+l 353.69 = 40.14 = ab
+l 366.29 = 53.28 = filhoti
+l 379.01 = 63.8 = nhofim
+l 395.57 = 40.14 = ab
+l 408.29 = 53.28 = filhoti
+l 421.01 = 63.8 = nhofim
+
+=== hz-zone14-360
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = hz-long14
+--- word/document.xml = hz-zone12-default
+--- !office < hz-zone12-default
+@@ 11 2
+l 147.86 = 48.49 = 12fi
+l 160.58 = 47.77 = lhoti
+@@ 15 2
+l 202.46 = 48.49 = 12fi
+l 215.18 = 47.77 = lhoti
+@@ 26 2
+l 353.69 = 51.49 = abfi
+l 366.29 = 47.77 = lhoti
+@@ 29 2
+l 395.57 = 51.49 = abfi
+l 408.29 = 47.77 = lhoti
+
+=== hz-zone14-720
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < hz-long14
+@@ 5 1
+<w:hyphenationZone w:val="720"/>
+--- word/document.xml < hz-zone12-default
+@@ 8 1
+<w:ind w:left="0" w:right="9786"/>
+@@ 18 1
+<w:ind w:left="0" w:right="9751"/>
+@@ 28 1
+<w:ind w:left="0" w:right="9741"/>
+@@ 38 1
+<w:ind w:left="0" w:right="9706"/>
+@@ 48 1
+<w:ind w:left="0" w:right="9725"/>
+@@ 58 1
+<w:ind w:left="0" w:right="9690"/>
+@@ 68 1
+<w:ind w:left="0" w:right="9680"/>
+@@ 78 1
+<w:ind w:left="0" w:right="9645"/>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 39.99 11.04 12
+l 51.36 = 71.95 = filhotinho
+l 64.08 = 42.32 = fim
+l 80.64 = 39.99 = 12
+l 93.26 = 71.95 = filhotinho
+l 106.1 = 42.32 = fim
+l 122.54 = 68.64 = 12filhoti
+l 135.38 = 63.8 = nhofim
+l 151.94 = 68.64 = 12filhoti
+l 164.66 = 63.8 = nhofim
+l 181.22 = 40.14 = ab
+l 193.82 = 71.95 = filhotinho
+l 206.54 = 42.32 = fim
+l 223.1 = 40.14 = ab
+l 235.82 = 71.95 = filhotinho
+l 248.54 = 42.32 = fim
+l 265.13 = 71.64 = abfilhoti
+l 277.85 = 63.8 = nhofim
+l 294.41 = 71.64 = abfilhoti
+l 307.13 = 63.8 = nhofim

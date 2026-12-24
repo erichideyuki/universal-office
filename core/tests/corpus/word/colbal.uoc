@@ -1,0 +1,376 @@
+uo-corpus 1
+
+=== cb-3col-long
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 412 3
+@+ 480 4
+</w:sectPr>
+@@ 416 7
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@@ 440 3
+<w:sectPr>
+<w:type w:val="continuous"/>
+@+ 481 2
+<w:cols w:num="3" w:space="708"/>
+</w:sectPr>
+@@ 444 7
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+@@ 481 0
+<w:type w:val="continuous"/>
+@@ 484 1
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 126.08 9 AntesHxg
+l 89.66 = 199.82 = Qualidadeaprovaçãogestão
+l 99.98 = 167.49 = controleresponsável
+l 110.3 = 200.8 = conformecomregistroúltimo
+l 120.62 = 199.31 = técnicaseráclienteumaque
+l 131.06 = 194.27 = relatórioprazoatendimento
+l 141.38 = 196.82 = informaçãoasemàperíodo
+l 151.7 = 201.36 = dadoscontratoprocedimento
+l 162.02 = 196.31 = osdeéempresasegurança
+l 172.46 = 194.29 = operaçãonãodocumentoo
+l 182.78 = 164.83 = análiseserviçoárea
+l 193.1 = 182.74 = execuçãoprocessopara
+l 203.42 = 197.78 = qualidadeaprovaçãogestão
+l 213.86 = 167.49 = controleresponsável
+l 224.18 = 200.8 = conformecomregistroúltimo
+l 89.66 238.61 352.82 = técnicaseráclienteumaque
+l 99.98 = 347.78 = relatórioprazoatendimento
+l 110.3 = 350.33 = informaçãoasemàperíodo
+l 120.62 = 354.86 = dadoscontratoprocedimento
+l 131.06 = 349.81 = osdeéempresasegurança
+l 141.38 = 347.87 = operaçãonãodocumentoo
+l 151.7 = 318.25 = análiseserviçoárea
+l 162.02 = 336.25 = execuçãoprocessopara
+l 172.46 = 351.29 = qualidadeaprovaçãogestão
+l 182.78 = 321 = controleresponsável
+l 193.1 = 354.3 = conformecomregistroúltimo
+l 203.42 = 352.82 = técnicaseráclienteumaque
+l 213.86 = 347.78 = relatórioprazoatendimento
+l 224.18 = 350.33 = informaçãoasemàperíodo
+l 89.66 392.11 508.36 = dadoscontratoprocedimento
+l 99.98 = 503.31 = osdeéempresasegurança
+l 110.3 = 501.3 = operaçãonãodocumentoo
+l 120.62 = 471.75 = análiseserviçoárea
+l 131.06 = 489.75 = execuçãoprocessopara
+l 141.38 = 504.79 = qualidadeaprovaçãogestão
+l 151.7 = 474.5 = controleresponsável
+l 162.02 = 507.8 = conformecomregistroúltimo
+l 172.46 = 506.32 = técnicaseráclienteumaque
+l 182.78 = 501.28 = relatórioprazoatendimento
+l 193.1 = 503.83 = informaçãoasemàperíodo
+l 203.42 = 508.45 = dadoscontratoprocedimento
+l 213.86 = 505.44 = osdeéempresasegurança.
+l 234.5 85.1 131.11 = DepoisHxg
+l 244.82 = 118.04 = FimHxg
+
+=== cb-3col-short-7
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-3col-long
+@@ 20 1
+<w:t xml:space="preserve">Item 1 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">Item 2 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">Item 3 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">Item 4 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">Item 5 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">Item 6 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">Item 7 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 126.08 9 AntesHxg
+l 89.66 = 128.11 = Item1Hxg
+l 99.98 = = = Item2Hxg
+l 110.3 = = = Item3Hxg
+l 89.66 238.61 281.61 = Item4Hxg
+l 99.98 = = = Item5Hxg
+l 110.3 = = = Item6Hxg
+l 89.66 392.11 435.11 = Item7Hxg
+l 120.62 85.1 131.11 = DepoisHxg
+l 131.06 = 118.04 = FimHxg
+
+=== cb-empty-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-3col-long
+@@ 19 3
+@@ 29 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < cb-3col-short-7
+@@ 4 9
+l 99.98 = 131.11 = DepoisHxg
+l 110.3 = 118.04 = FimHxg
+
+=== cb-empty-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-empty-1
+@@ 21 0
+</w:p>
+<w:p>
+--- !office = cb-empty-1
+
+=== cb-empty-3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-empty-1
+@@ 21 0
+@+ 17 4
+--- !office < cb-empty-1
+@@ 4 2
+l 110.3 = 131.11 = DepoisHxg
+l 120.62 = 118.04 = FimHxg
+
+=== cb-empty-4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-empty-2
+@@ 23 0
+@+ 19 4
+--- !office = cb-empty-3
+
+=== cb-empty-5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-empty-3
+@@ 25 0
+@+ 21 4
+--- !office < cb-3col-short-7
+@@ 4 8
+l 120.62 = 131.11 = DepoisHxg
+
+=== cb-empty-7
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-empty-5
+@@ 29 0
+@+ 25 4
+--- !office < cb-empty-5
+@@ 4 2
+l 131.06 = 131.11 = DepoisHxg
+l 141.38 = 118.04 = FimHxg
+
+=== cb-last-short-6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-3col-short-7
+@@ 48 7
+@@ 59 19
+<w:cols w:num="2" w:space="708"/>
+--- !office < cb-3col-short-7
+@@ 7 6
+l 120.62 = = = Item4Hxg
+l 131.06 = = = Item5Hxg
+l 141.38 = = = Item6Hxg
+
+=== cb-long-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-empty-5
+@@ 19 8
+<w:r>
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade.</w:t>
+</w:r>
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 126.08 9 AntesHxg
+l 89.66 = 242.46 = Aprovaçãogestãocontroleresponsável
+l 99.98 = 251.81 = conformecomregistroúltimotécnicaserá
+l 110.3 = 260.24 = clienteumaquerelatórioprazoatendimento
+l 120.62 = 258.79 = informaçãoasemàperíododadoscontrato
+l 131.06 = 253.24 = procedimentoosdeéempresasegurança
+l 141.38 = 276.83 = operaçãonãodocumentooanáliseserviçoárea
+l 151.7 = 268.86 = execuçãoprocessoparaqualidadeaprovação
+l 162.02 = 256.59 = gestãocontroleresponsávelconformecom
+l 172.46 = 258.28 = registroúltimotécnicaseráclienteumaque
+l 182.78 = 275.64 = relatórioprazoatendimentoinformaçãoasemà
+l 89.66 315.43 496.65 = períododadoscontratoprocedimentoosdeé
+l 99.98 = 506.85 = empresasegurançaoperaçãonãodocumentoo
+l 110.3 = 495.54 = análiseserviçoáreaexecuçãoprocessopara
+l 120.62 = 462.59 = qualidadeaprovaçãogestãocontrole
+l 131.06 = 482.07 = responsávelconformecomregistroúltimo
+l 141.38 = 489.6 = técnicaseráclienteumaquerelatórioprazo
+l 151.7 = 506.01 = atendimentoinformaçãoasemàperíododados
+l 162.02 = 474.09 = contratoprocedimentoosdeéempresa
+l 172.46 = 500.12 = segurançaoperaçãonãodocumentooanálise
+l 182.78 = 508.14 = serviçoáreaexecuçãoprocessoparaqualidade.
+l 193.1 85.1 131.11 = DepoisHxg
+l 203.42 = 118.04 = FimHxg
+
+=== cb-long-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-long-1
+@@ 20 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+@+ 36 4
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 126.08 9 AntesHxg
+l 89.66 = 266.2 = Análiseserviçoáreaexecuçãoprocessopara
+l 99.98 = 232.26 = qualidadeaprovaçãogestãocontrole
+l 110.3 = 251.75 = responsávelconformecomregistroúltimo
+l 120.62 = 259.27 = técnicaseráclienteumaquerelatórioprazo
+l 131.06 = 275.69 = atendimentoinformaçãoasemàperíododados
+l 141.38 = 243.76 = contratoprocedimentoosdeéempresa
+l 151.7 = 269.81 = segurançaoperaçãonãodocumentooanálise
+l 162.02 = 275.7 = serviçoáreaexecuçãoprocessoparaqualidade
+l 172.46 = 241.48 = aprovaçãogestãocontroleresponsável
+l 182.78 = 251.81 = conformecomregistroúltimotécnicaserá
+l 193.1 = 260.24 = clienteumaquerelatórioprazoatendimento
+l 203.42 = 258.79 = informaçãoasemàperíododadoscontrato
+l 89.66 315.43 483.61 = procedimentoosdeéempresasegurança
+l 99.98 = 507.16 = operaçãonãodocumentooanáliseserviçoárea
+l 110.3 = 499.16 = execuçãoprocessoparaqualidadeaprovação
+l 120.62 = 378.75 = gestãocontrole.
+l 131.06 = 492.08 = Registroúltimotécnicaseráclienteumaque
+l 141.38 = 505.97 = relatórioprazoatendimentoinformaçãoasemà
+l 151.7 = 496.65 = períododadoscontratoprocedimentoosdeé
+l 162.02 = 506.63 = empresasegurançaoperaçãonãodocumentoo
+l 172.46 = 495.54 = análiseserviçoáreaexecuçãoprocessopara
+l 182.78 = 462.77 = qualidadeaprovaçãogestãocontrole
+l 193.1 = 425.17 = responsávelconformecom.
+l 213.86 85.1 131.11 = DepoisHxg
+l 224.18 = 118.04 = FimHxg
+
+=== cb-short-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-3col-short-7
+@@ 29 25
+@@ 59 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < cb-empty-1
+@@ 4 0
+l 89.66 = 358.43 = Item1HxgItem2Hxg
+
+=== cb-short-3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-3col-short-7
+@@ 34 20
+@@ 59 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < cb-last-short-6
+@@ 6 4
+l 89.66 315.43 358.43 = Item3Hxg
+l 110.3 85.1 131.11 = DepoisHxg
+l 120.62 = 118.04 = FimHxg
+
+=== cb-short-5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-3col-short-7
+@@ 44 10
+@@ 59 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < cb-3col-short-7
+@@ 7 1
+l 89.66 315.43 358.43 = Item4Hxg
+@@ 9 2
+
+=== cb-short-6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-3col-short-7
+@@ 49 5
+@@ 59 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < cb-short-5
+@@ 9 0
+l 110.3 = = = Item6Hxg
+
+=== cb-short-9
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-3col-short-7
+@@ 54 0
+<w:r>
+<w:t xml:space="preserve">Item 8 Hxg</w:t>
+@+ 66 4
+<w:t xml:space="preserve">Item 9 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 59 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < cb-last-short-6
+@@ 9 1
+l 89.66 315.43 358.43 = Item6Hxg
+l 99.98 = = = Item7Hxg
+l 110.3 = = = Item8Hxg
+l 120.62 = = = Item9Hxg
+l 141.38 85.1 131.11 = DepoisHxg
+l 151.7 = 118.04 = FimHxg

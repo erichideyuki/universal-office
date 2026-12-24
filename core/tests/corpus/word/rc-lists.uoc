@@ -1,0 +1,280 @@
+uo-corpus 1
+
+=== ls-numtab
+--- [Content_Types].xml < @[Content_Types].xml-3
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 6 1
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels < @document.xml.rels-12
+@@ 5 0
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:pPr>
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+</w:pPr>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Item 0</w:t>
+</w:r>
+</w:p>
+@+ 4 8
+<w:t xml:space="preserve">Item 1</w:t>
+@+ 13 10
+<w:t xml:space="preserve">Item 2</w:t>
+@+ 24 3
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml < @settings.xml-11
+@@ 9 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="12"/>
+--- word/numbering.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:abstractNum w:abstractNumId="0" w:restartNumberingAfterBreak="0">
+<w:nsid w:val="00000001"/>
+<w:multiLevelType w:val="multilevel"/>
+<w:tmpl w:val="1A2B3C4D"/>
+<w:lvl w:ilvl="0" w:tplc="0416000F">
+<w:start w:val="1"/>
+<w:numFmt w:val="upperLetter"/>
+<w:lvlText w:val="%1)"/>
+<w:lvlJc w:val="left"/>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="num" w:pos="1500"/>
+</w:tabs>
+<w:ind w:left="720" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+</w:abstractNum>
+<w:num w:numId="1">
+<w:abstractNumId w:val="0"/>
+</w:num>
+</w:numbering>
+--- !office
+look
+page 595.32 841.92
+l 81.24 103.1 149.56 11.04 A)Item0
+l 103.82 = 149.35 = B)Item1
+l 126.26 = 149.33 = C)Item2
+l 148.82 85.1 142.72 = Fimdoteste.
+
+=== ls-stylelink
+--- [Content_Types].xml = ls-numtab
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = ls-numtab
+--- word/document.xml < ls-numtab
+@@ 8 1
+<w:numId w:val="2"/>
+@@ 12 1
+<w:t xml:space="preserve">Nivel 0</w:t>
+@@ 18 2
+<w:ilvl w:val="1"/>
+<w:numId w:val="2"/>
+@@ 23 1
+<w:t xml:space="preserve">Nivel 1</w:t>
+@@ 29 0
+<w:ilvl w:val="1"/>
+<w:numId w:val="2"/>
+@+ 31 3
+<w:t xml:space="preserve">Nivel 1</w:t>
+@+ 24 5
+<w:ilvl w:val="2"/>
+<w:numId w:val="2"/>
+@+ 31 3
+<w:t xml:space="preserve">Nivel 2</w:t>
+@+ 24 5
+@@ 30 1
+<w:numId w:val="2"/>
+@@ 34 1
+<w:t xml:space="preserve">Nivel 0</w:t>
+@+ 24 5
+<w:ilvl w:val="1"/>
+<w:numId w:val="2"/>
+@+ 31 3
+<w:t xml:space="preserve">Nivel 1</w:t>
+--- word/styles.xml < @styles.xml-34
+@@ 51 0
+<w:style w:type="numbering" w:customStyle="1" w:styleId="ListaA">
+<w:name w:val="ListaA"/>
+<w:pPr>
+<w:numPr>
+<w:numId w:val="1"/>
+</w:numPr>
+</w:pPr>
+</w:style>
+--- word/settings.xml = @settings.xml-11
+--- word/numbering.xml < ls-numtab
+@@ 7 0
+<w:styleLink w:val="ListaA"/>
+@@ 9 2
+<w:numFmt w:val="decimal"/>
+<w:lvlText w:val="%1."/>
+@@ 13 3
+@@ 19 0
+<w:lvl w:ilvl="1" w:tplc="0416000F">
+<w:start w:val="1"/>
+<w:numFmt w:val="decimal"/>
+<w:lvlText w:val="%1.%2."/>
+@+ 11 2
+<w:ind w:left="1080" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="2" w:tplc="0416000F">
+<w:start w:val="1"/>
+<w:numFmt w:val="lowerRoman"/>
+<w:lvlText w:val="%3)"/>
+@+ 11 2
+<w:ind w:left="1800" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+@@ 20 0
+<w:abstractNum w:abstractNumId="1" w:restartNumberingAfterBreak="0">
+<w:nsid w:val="00000002"/>
+<w:multiLevelType w:val="multilevel"/>
+<w:tmpl w:val="5D6E7F80"/>
+<w:numStyleLink w:val="ListaA"/>
+</w:abstractNum>
+@@ 22 0
+</w:num>
+<w:num w:numId="2">
+<w:abstractNumId w:val="1"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 103.1 151.38 11.04 1.Nivel0
+l 103.82 121.1 169.17 = 1.1.Nivel1
+l 126.26 = = = 1.2.Nivel1
+l 148.82 157.1 205.15 = i)Nivel2
+l 171.26 103.1 151.38 = 2.Nivel0
+l 193.82 121.1 169.17 = 2.1.Nivel1
+l 216.26 85.1 142.72 = Fimdoteste.
+
+=== ls-suff-nothing-120
+--- [Content_Types].xml = ls-numtab
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = ls-numtab
+--- word/document.xml < ls-numtab
+@@ 12 12
+<w:t xml:space="preserve">Item 0 O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+@@ 34 1
+<w:t xml:space="preserve">Item 1 O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/numbering.xml < ls-stylelink
+@@ 7 1
+@@ 11 19
+<w:suff w:val="nothing"/>
+<w:lvlText w:val="Item %1:"/>
+@@ 32 1
+<w:ind w:left="900" w:hanging="120"/>
+@@ 36 6
+@@ 44 3
+--- !office
+look
+page 595.32 841.92
+l 81.24 124.1 497.69 11.04 Item1:Item0Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+l 95.78 130.1 503.22 = tardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamasavesque
+l 110.3 = 163.25 = voltam.
+l 132.74 124.1 497.69 = Item2:Item1Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+l 147.26 130.1 503.22 = tardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamasavesque
+l 161.78 = 163.25 = voltam.
+l 184.22 85.1 142.72 = Fimdoteste.
+
+=== ls-suff-nothing-360
+--- [Content_Types].xml = ls-numtab
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = ls-numtab
+--- word/document.xml = ls-suff-nothing-120
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/numbering.xml < ls-suff-nothing-120
+@@ 14 1
+<w:ind w:left="900" w:hanging="360"/>
+--- !office < ls-suff-nothing-120
+@@ 3 1
+l 81.24 112.1 485.69 11.04 Item1:Item0Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+@@ 6 1
+l 132.74 112.1 485.69 = Item2:Item1Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+
+=== ls-suff-space-120
+--- [Content_Types].xml = ls-numtab
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = ls-numtab
+--- word/document.xml = ls-suff-nothing-120
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/numbering.xml < ls-suff-nothing-120
+@@ 10 1
+<w:suff w:val="space"/>
+--- !office < ls-suff-nothing-360
+@@ 3 1
+l 81.24 124.1 500.81 11.04 Item1:Item0Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+@@ 6 1
+l 132.74 124.1 500.81 = Item2:Item1Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+
+=== ls-suff-space-360
+--- [Content_Types].xml = ls-numtab
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = ls-numtab
+--- word/document.xml = ls-suff-nothing-120
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/numbering.xml < ls-suff-nothing-360
+@@ 10 1
+<w:suff w:val="space"/>
+--- !office < ls-suff-space-120
+@@ 3 1
+l 81.24 112.1 488.81 11.04 Item1:Item0Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+@@ 6 1
+l 132.74 112.1 488.81 = Item2:Item1Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+
+=== ls-suff-tab-120
+--- [Content_Types].xml = ls-numtab
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = ls-numtab
+--- word/document.xml = ls-suff-nothing-120
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/numbering.xml < ls-suff-space-120
+@@ 10 1
+<w:suff w:val="tab"/>
+--- !office < ls-suff-space-360
+@@ 3 1
+l 81.24 124.1 497.81 11.04 Item1:Item0Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+@@ 6 1
+l 132.74 124.1 497.81 = Item2:Item1Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+
+=== ls-suff-tab-360
+--- [Content_Types].xml = ls-numtab
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = ls-numtab
+--- word/document.xml = ls-suff-nothing-120
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/numbering.xml < ls-suff-space-360
+@@ 10 1
+<w:suff w:val="tab"/>
+--- !office < ls-suff-tab-120
+@@ 3 1
+l 81.24 112.1 497.81 11.04 Item1:Item0Obarcoazulcruzaolagodevagarenquantooventomudadeladoea
+@@ 6 1
+l 132.74 112.1 497.81 = Item2:Item1Obarcoazulcruzaolagodevagarenquantooventomudadeladoea

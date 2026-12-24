@@ -1,0 +1,1773 @@
+uo-corpus 1
+
+=== vmea-malgun-gothic
+@ needs-font Malgun Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Malgun Gothic" w:eastAsia="Malgun Gothic" w:hAnsi="Malgun Gothic"/>
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 8 0</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 3</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 4</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 5</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 6</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 7</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 8</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 9</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 10</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 11</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 12</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 13</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 14</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 15</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 16</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 17</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 18</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 19</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 20</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 21</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 22</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 23</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 24</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 25</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 26</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 27</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 28</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 29</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 8 30</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pageBreakBefore/>
+</w:pPr>
+@+ 5 3
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 10 0</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 3</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 4</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 5</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 6</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 7</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 8</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 9</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 10</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 11</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 12</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 13</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 14</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 15</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 16</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 17</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 18</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 19</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 20</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 21</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 22</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 23</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 24</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 25</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 26</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 27</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 28</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 29</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 10 30</w:t>
+@+ 72 9
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 11 0</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 3</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 4</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 5</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 6</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 7</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 8</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 9</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 10</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 11</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 12</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 13</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 14</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 15</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 16</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 17</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 18</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 19</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 20</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 21</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 22</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 23</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 24</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 25</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 26</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 27</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 28</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 29</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 11 30</w:t>
+@+ 145 9
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 12 0</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 3</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 4</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 5</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 6</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 7</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 8</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 9</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 10</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 11</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 12</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 13</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 14</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 15</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 16</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 17</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 18</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 19</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 20</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 21</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 22</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 23</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 24</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 25</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 26</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 27</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 28</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 29</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 12 30</w:t>
+@+ 218 9
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 14 0</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 3</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 4</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 5</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 6</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 7</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 8</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 9</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 10</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 11</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 12</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 13</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 14</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 15</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 16</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 17</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 18</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 19</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 20</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 21</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 22</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 23</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 24</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 25</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 26</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 27</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 28</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 29</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 14 30</w:t>
+@+ 291 9
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">Hxg 24 0</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 3</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 4</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 5</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 6</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 7</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 8</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 9</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 24 10</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 113.64 8.04 Hxg80
+l 95.06 = 112.36 = Hxg81
+l 108.86 = 113.47 = Hxg82
+l 122.66 = 113.4 = Hxg83
+l 136.58 = 113.71 = Hxg84
+l 150.38 = 113.41 = Hxg85
+l 164.18 = 113.65 = Hxg86
+l 178.1 = 113.59 = Hxg87
+l 191.9 = 113.65 = Hxg88
+l 205.7 = 113.57 = Hxg89
+l 219.5 = 117.96 = Hxg810
+l 233.42 = 116.68 = Hxg811
+l 247.22 = 117.79 = Hxg812
+l 261.02 = 117.71 = Hxg813
+l 274.97 = 118.03 = Hxg814
+l 288.77 = 117.73 = Hxg815
+l 302.57 = 117.96 = Hxg816
+l 316.49 = 117.91 = Hxg817
+l 330.29 = 117.96 = Hxg818
+l 344.09 = 117.89 = Hxg819
+l 357.89 = 117.96 = Hxg820
+l 371.81 = 116.68 = Hxg821
+l 385.61 = 117.79 = Hxg822
+l 399.41 = 117.71 = Hxg823
+l 413.33 = 118.03 = Hxg824
+l 427.13 = 117.73 = Hxg825
+l 440.95 = 117.96 = Hxg826
+l 454.87 = 117.91 = Hxg827
+l 468.67 = 117.96 = Hxg828
+l 482.47 = 117.89 = Hxg829
+l 496.27 = 117.96 = Hxg830
+page 595.32 841.92
+l 83.66 = 126.05 9.96 Hxg100
+l 101.06 = 124.47 = Hxg101
+l 118.34 = 125.84 = Hxg102
+l 135.62 = 125.75 = Hxg103
+l 152.9 = 126.14 = Hxg104
+l 170.18 = 125.77 = Hxg105
+l 187.46 = 126.06 = Hxg106
+l 204.74 = 125.99 = Hxg107
+l 222.02 = 126.06 = Hxg108
+l 239.42 = 125.97 = Hxg109
+l 256.7 = 131.54 = Hxg1010
+l 274.01 = 129.95 = Hxg1011
+l 291.29 = 131.33 = Hxg1012
+l 308.57 = 131.24 = Hxg1013
+l 325.85 = 131.63 = Hxg1014
+l 343.13 = 131.26 = Hxg1015
+l 360.41 = 131.55 = Hxg1016
+l 377.81 = 131.48 = Hxg1017
+l 395.09 = 131.55 = Hxg1018
+l 412.37 = 131.46 = Hxg1019
+l 429.65 = 131.54 = Hxg1020
+l 446.95 = 129.95 = Hxg1021
+l 464.23 = 131.33 = Hxg1022
+l 481.51 = 131.24 = Hxg1023
+l 498.79 = 131.63 = Hxg1024
+l 516.19 = 131.26 = Hxg1025
+l 533.47 = 131.55 = Hxg1026
+l 550.75 = 131.48 = Hxg1027
+l 568.03 = 131.55 = Hxg1028
+l 585.31 = 131.46 = Hxg1029
+l 602.59 = 131.54 = Hxg1030
+page 595.32 841.92
+l 85.1 = 130.28 11.04 Hxg110
+l 104.06 = 128.52 = Hxg111
+l 123.14 = 130.05 = Hxg112
+l 142.22 = 129.95 = Hxg113
+l 161.18 = 130.38 = Hxg114
+l 180.26 = 129.97 = Hxg115
+l 199.22 = 130.29 = Hxg116
+l 218.3 = 130.21 = Hxg117
+l 237.26 = 130.29 = Hxg118
+l 256.34 = 130.19 = Hxg119
+l 275.33 = 136.38 = Hxg1110
+l 294.41 = 134.63 = Hxg1111
+l 313.37 = 136.15 = Hxg1112
+l 332.45 = 136.05 = Hxg1113
+l 351.41 = 136.48 = Hxg1114
+l 370.49 = 136.08 = Hxg1115
+l 389.57 = 136.4 = Hxg1116
+l 408.53 = 136.32 = Hxg1117
+l 427.61 = 136.4 = Hxg1118
+l 446.59 = 136.3 = Hxg1119
+l 465.67 = 136.38 = Hxg1120
+l 484.63 = 134.63 = Hxg1121
+l 503.71 = 136.15 = Hxg1122
+l 522.67 = 136.05 = Hxg1123
+l 541.75 = 136.48 = Hxg1124
+l 560.71 = 136.08 = Hxg1125
+l 579.79 = 136.4 = Hxg1126
+l 598.75 = 136.32 = Hxg1127
+l 617.86 = 136.4 = Hxg1128
+l 636.94 = 136.3 = Hxg1129
+l 655.9 = 136.38 = Hxg1130
+page 595.32 841.92
+l 86.3 = 134.38 12 Hxg120
+l 107.06 = 132.47 = Hxg121
+l 127.82 = 134.12 = Hxg122
+l 148.58 = 134.02 = Hxg123
+l 169.34 = 134.48 = Hxg124
+l 190.1 = 134.04 = Hxg125
+l 210.86 = 134.39 = Hxg126
+l 231.62 = 134.3 = Hxg127
+l 252.38 = 134.39 = Hxg128
+l 273.17 = 134.28 = Hxg129
+l 293.93 = 140.99 = Hxg1210
+l 314.69 = 139.08 = Hxg1211
+l 335.45 = 140.74 = Hxg1212
+l 356.21 = 140.63 = Hxg1213
+l 376.97 = 141.1 = Hxg1214
+l 397.73 = 140.65 = Hxg1215
+l 418.49 = 141 = Hxg1216
+l 439.25 = 140.92 = Hxg1217
+l 459.91 = 141 = Hxg1218
+l 480.67 = 140.89 = Hxg1219
+l 501.43 = 140.99 = Hxg1220
+l 522.19 = 139.08 = Hxg1221
+l 542.95 = 140.74 = Hxg1222
+l 563.71 = 140.63 = Hxg1223
+l 584.47 = 141.1 = Hxg1224
+l 605.23 = 140.65 = Hxg1225
+l 626.02 = 141 = Hxg1226
+l 646.78 = 140.92 = Hxg1227
+l 667.54 = 141 = Hxg1228
+l 688.3 = 140.89 = Hxg1229
+l 709.06 = 140.99 = Hxg1230
+page 595.32 841.92
+l 88.94 = 142.53 14.04 Hxg140
+l 113.18 = 140.3 = Hxg141
+l 137.42 = 142.23 = Hxg142
+l 161.66 = 142.11 = Hxg143
+l 185.78 = 142.65 = Hxg144
+l 210.02 = 142.13 = Hxg145
+l 234.26 = 142.54 = Hxg146
+l 258.5 = 142.44 = Hxg147
+l 282.65 = 142.54 = Hxg148
+l 306.89 = 142.42 = Hxg149
+l 331.13 = 150.18 = Hxg1410
+l 355.37 = 147.95 = Hxg1411
+l 379.49 = 149.88 = Hxg1412
+l 403.73 = 149.76 = Hxg1413
+l 427.97 = 150.31 = Hxg1414
+l 452.23 = 149.79 = Hxg1415
+l 476.47 = 150.19 = Hxg1416
+l 500.59 = 150.1 = Hxg1417
+l 524.83 = 150.19 = Hxg1418
+l 549.07 = 150.07 = Hxg1419
+l 573.31 = 150.18 = Hxg1420
+l 597.43 = 147.95 = Hxg1421
+l 621.7 = 149.88 = Hxg1422
+l 645.94 = 149.76 = Hxg1423
+l 670.18 = 150.31 = Hxg1424
+l 694.42 = 149.79 = Hxg1425
+l 718.54 = 150.19 = Hxg1426
+l 742.78 = 150.1 = Hxg1427
+page 595.32 841.92
+l 88.94 = 150.19 = Hxg1428
+l 113.18 = 150.07 = Hxg1429
+l 137.42 = 150.18 = Hxg1430
+page 595.32 841.92
+l 101.78 = 183.46 24 Hxg240
+l 143.3 = 179.64 = Hxg241
+l 184.82 = 182.95 = Hxg242
+l 226.34 = 182.74 = Hxg243
+l 267.89 = 183.67 = Hxg244
+l 309.41 = 182.78 = Hxg245
+l 350.93 = 183.48 = Hxg246
+l 392.45 = 183.31 = Hxg247
+l 433.97 = 183.48 = Hxg248
+l 475.39 = 183.26 = Hxg249
+l 516.91 = 196.75 = Hxg2410
+
+=== vmea-microsoft-yahei
+@ needs-font Microsoft YaHei
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmea-malgun-gothic
+@@ 7 1
+<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>
+@@ 80 1
+<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>
+@@ 153 1
+<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>
+@@ 226 1
+<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>
+@@ 299 1
+<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>
+@@ 372 1
+<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>
+--- !office
+look
+page 595.32 841.92
+l 80.88 85.1 114.39 8.04 Hxg80
+l 94.7 = 113.03 = Hxg81
+l 108.38 = 114.32 = Hxg82
+l 122.06 = 114.14 = Hxg83
+l 135.86 = 114.59 = Hxg84
+l 149.54 = 114.17 = Hxg85
+l 163.34 = 114.4 = Hxg86
+l 177.02 = 114.33 = Hxg87
+l 190.7 = 114.36 = Hxg88
+l 204.5 = 114.32 = Hxg89
+l 218.18 = 119.11 = Hxg810
+l 231.86 = 117.74 = Hxg811
+l 245.66 = 119.03 = Hxg812
+l 259.34 = 118.86 = Hxg813
+l 273.05 = 119.3 = Hxg814
+l 286.85 = 118.88 = Hxg815
+l 300.53 = 119.11 = Hxg816
+l 314.21 = 119.04 = Hxg817
+l 328.01 = 119.07 = Hxg818
+l 341.69 = 119.03 = Hxg819
+l 355.49 = 119.11 = Hxg820
+l 369.17 = 117.74 = Hxg821
+l 382.85 = 119.03 = Hxg822
+l 396.65 = 118.86 = Hxg823
+l 410.33 = 119.3 = Hxg824
+l 424.01 = 118.88 = Hxg825
+l 437.81 = 119.11 = Hxg826
+l 451.51 = 119.04 = Hxg827
+l 465.19 = 119.07 = Hxg828
+l 478.99 = 119.03 = Hxg829
+l 492.67 = 119.11 = Hxg830
+page 595.32 841.92
+l 83.4 = 127.3 9.96 Hxg100
+l 100.58 = 125.61 = Hxg101
+l 117.74 = 127.21 = Hxg102
+l 134.9 = 127 = Hxg103
+l 152.06 = 127.54 = Hxg104
+l 169.22 = 127.03 = Hxg105
+l 186.38 = 127.31 = Hxg106
+l 203.54 = 127.22 = Hxg107
+l 220.7 = 127.26 = Hxg108
+l 237.86 = 127.21 = Hxg109
+l 255.02 = 133.17 = Hxg1010
+l 272.21 = 131.48 = Hxg1011
+l 289.37 = 133.08 = Hxg1012
+l 306.53 = 132.86 = Hxg1013
+l 323.69 = 133.41 = Hxg1014
+l 340.85 = 132.89 = Hxg1015
+l 357.89 = 133.18 = Hxg1016
+l 375.05 = 133.09 = Hxg1017
+l 392.21 = 133.13 = Hxg1018
+l 409.37 = 133.08 = Hxg1019
+l 426.53 = 133.17 = Hxg1020
+l 443.71 = 131.48 = Hxg1021
+l 460.87 = 133.08 = Hxg1022
+l 478.03 = 132.86 = Hxg1023
+l 495.19 = 133.41 = Hxg1024
+l 512.35 = 132.89 = Hxg1025
+l 529.51 = 133.18 = Hxg1026
+l 546.67 = 133.09 = Hxg1027
+l 563.83 = 133.13 = Hxg1028
+l 580.99 = 133.08 = Hxg1029
+l 598.15 = 133.17 = Hxg1030
+page 595.32 841.92
+l 84.62 = 131.77 11.04 Hxg110
+l 103.58 = 129.89 = Hxg111
+l 122.42 = 131.67 = Hxg112
+l 141.26 = 131.43 = Hxg113
+l 160.1 = 132.04 = Hxg114
+l 179.06 = 131.46 = Hxg115
+l 197.9 = 131.78 = Hxg116
+l 216.74 = 131.68 = Hxg117
+l 235.58 = 131.73 = Hxg118
+l 254.54 = 131.67 = Hxg119
+l 273.41 = 138.13 = Hxg1110
+l 292.25 = 136.25 = Hxg1111
+l 311.09 = 138.03 = Hxg1112
+l 330.05 = 137.79 = Hxg1113
+l 348.89 = 138.39 = Hxg1114
+l 367.73 = 137.82 = Hxg1115
+l 386.57 = 138.14 = Hxg1116
+l 405.41 = 138.04 = Hxg1117
+l 424.37 = 138.08 = Hxg1118
+l 443.23 = 138.03 = Hxg1119
+l 462.07 = 138.13 = Hxg1120
+l 480.91 = 136.25 = Hxg1121
+l 499.87 = 138.03 = Hxg1122
+l 518.71 = 137.79 = Hxg1123
+l 537.55 = 138.39 = Hxg1124
+l 556.39 = 137.82 = Hxg1125
+l 575.35 = 138.14 = Hxg1126
+l 594.19 = 138.04 = Hxg1127
+l 613.03 = 138.08 = Hxg1128
+l 631.9 = 138.03 = Hxg1129
+l 650.86 = 138.13 = Hxg1130
+page 595.32 841.92
+l 85.94 = 135.85 12 Hxg120
+l 106.46 = 133.81 = Hxg121
+l 127.1 = 135.74 = Hxg122
+l 147.74 = 135.48 = Hxg123
+l 168.26 = 136.14 = Hxg124
+l 188.9 = 135.52 = Hxg125
+l 209.42 = 135.86 = Hxg126
+l 230.06 = 135.76 = Hxg127
+l 250.58 = 135.8 = Hxg128
+l 271.25 = 135.74 = Hxg129
+l 291.77 = 142.92 = Hxg1210
+l 312.41 = 140.88 = Hxg1211
+l 332.93 = 142.81 = Hxg1212
+l 353.57 = 142.55 = Hxg1213
+l 374.09 = 143.21 = Hxg1214
+l 394.73 = 142.58 = Hxg1215
+l 415.25 = 142.93 = Hxg1216
+l 435.89 = 142.82 = Hxg1217
+l 456.55 = 142.87 = Hxg1218
+l 477.07 = 142.81 = Hxg1219
+l 497.71 = 142.92 = Hxg1220
+l 518.23 = 140.88 = Hxg1221
+l 538.87 = 142.81 = Hxg1222
+l 559.39 = 142.55 = Hxg1223
+l 580.03 = 143.21 = Hxg1224
+l 600.55 = 142.58 = Hxg1225
+l 621.22 = 142.93 = Hxg1226
+l 641.74 = 142.82 = Hxg1227
+l 662.38 = 142.87 = Hxg1228
+l 682.9 = 142.81 = Hxg1229
+l 703.54 = 142.92 = Hxg1230
+page 595.32 841.92
+l 88.34 = 144.31 14.04 Hxg140
+l 112.46 = 141.92 = Hxg141
+l 136.46 = 144.18 = Hxg142
+l 160.46 = 143.88 = Hxg143
+l 184.46 = 144.65 = Hxg144
+l 208.46 = 143.92 = Hxg145
+l 232.46 = 144.32 = Hxg146
+l 256.46 = 144.2 = Hxg147
+l 280.49 = 144.25 = Hxg148
+l 304.61 = 144.18 = Hxg149
+l 328.61 = 152.58 = Hxg1410
+l 352.61 = 150.19 = Hxg1411
+l 376.61 = 152.45 = Hxg1412
+l 400.61 = 152.14 = Hxg1413
+l 424.61 = 152.92 = Hxg1414
+l 448.63 = 152.19 = Hxg1415
+l 472.63 = 152.59 = Hxg1416
+l 496.63 = 152.47 = Hxg1417
+l 520.75 = 152.52 = Hxg1418
+l 544.75 = 152.45 = Hxg1419
+l 568.75 = 152.58 = Hxg1420
+l 592.75 = 150.19 = Hxg1421
+l 616.75 = 152.45 = Hxg1422
+l 640.78 = 152.14 = Hxg1423
+l 664.78 = 152.92 = Hxg1424
+l 688.78 = 152.19 = Hxg1425
+l 712.9 = 152.59 = Hxg1426
+l 736.9 = 152.47 = Hxg1427
+l 760.9 = 152.52 = Hxg1428
+page 595.32 841.92
+l 88.34 = 152.45 = Hxg1429
+l 112.46 = 152.58 = Hxg1430
+page 595.32 841.92
+l 100.94 = 186.46 24 Hxg240
+l 142.1 = 182.38 = Hxg241
+l 183.38 = 186.24 = Hxg242
+l 224.54 = 185.71 = Hxg243
+l 265.73 = 187.03 = Hxg244
+l 306.89 = 185.78 = Hxg245
+l 348.05 = 186.48 = Hxg246
+l 389.21 = 186.26 = Hxg247
+l 430.37 = 186.36 = Hxg248
+l 471.55 = 186.24 = Hxg249
+l 512.71 = 200.59 = Hxg2410
+
+=== vmea-ms-gothic
+@ needs-font MS Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmea-microsoft-yahei
+@@ 7 1
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic"/>
+@@ 80 1
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic"/>
+@@ 153 1
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic"/>
+@@ 226 1
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic"/>
+@@ 299 1
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic"/>
+@@ 372 1
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic"/>
+--- !office
+look
+page 595.32 841.92
+l 78.84 85.1 112.8 8.04 Hxg80
+l 89.3 = 111.55 = Hxg81
+l 99.62 = 112.67 = Hxg82
+l 110.06 = 112.64 = Hxg83
+l 120.38 = 112.83 = Hxg84
+l 130.82 = 112.64 = Hxg85
+l 141.14 = 112.67 = Hxg86
+l 151.58 = 112.58 = Hxg87
+l 161.9 = 112.71 = Hxg88
+l 172.34 = 112.64 = Hxg89
+l 182.66 = 116.87 = Hxg810
+l 192.98 = 115.62 = Hxg811
+l 203.42 = 116.74 = Hxg812
+l 213.74 = 116.71 = Hxg813
+l 224.18 = 116.9 = Hxg814
+l 234.5 = 116.71 = Hxg815
+l 244.94 = 116.74 = Hxg816
+l 255.26 = 116.65 = Hxg817
+l 265.73 = 116.77 = Hxg818
+l 276.05 = 116.71 = Hxg819
+l 286.49 = 116.87 = Hxg820
+l 296.81 = 115.62 = Hxg821
+l 307.25 = 116.74 = Hxg822
+l 317.57 = 116.71 = Hxg823
+l 327.89 = 116.9 = Hxg824
+l 338.33 = 116.71 = Hxg825
+l 348.65 = 116.74 = Hxg826
+l 359.09 = 116.65 = Hxg827
+l 369.41 = 116.77 = Hxg828
+l 379.85 = 116.71 = Hxg829
+l 390.17 = 116.87 = Hxg830
+page 595.32 841.92
+l 80.88 = 124.69 9.96 Hxg100
+l 93.86 = 123.13 = Hxg101
+l 106.94 = 124.53 = Hxg102
+l 119.9 = 124.49 = Hxg103
+l 132.86 = 124.72 = Hxg104
+l 145.82 = 124.49 = Hxg105
+l 158.78 = 124.53 = Hxg106
+l 171.74 = 124.42 = Hxg107
+l 184.7 = 124.57 = Hxg108
+l 197.66 = 124.49 = Hxg109
+l 210.62 = 129.71 = Hxg1010
+l 223.58 = 128.16 = Hxg1011
+l 236.54 = 129.56 = Hxg1012
+l 249.5 = 129.52 = Hxg1013
+l 262.49 = 129.75 = Hxg1014
+l 275.57 = 129.52 = Hxg1015
+l 288.53 = 129.56 = Hxg1016
+l 301.49 = 129.45 = Hxg1017
+l 314.45 = 129.6 = Hxg1018
+l 327.41 = 129.52 = Hxg1019
+l 340.37 = 129.71 = Hxg1020
+l 353.33 = 128.16 = Hxg1021
+l 366.29 = 129.56 = Hxg1022
+l 379.25 = 129.52 = Hxg1023
+l 392.21 = 129.75 = Hxg1024
+l 405.17 = 129.52 = Hxg1025
+l 418.13 = 129.56 = Hxg1026
+l 431.09 = 129.45 = Hxg1027
+l 444.07 = 129.6 = Hxg1028
+l 457.15 = 129.52 = Hxg1029
+l 470.11 = 129.71 = Hxg1030
+page 595.32 841.92
+l 81.96 = 128.83 11.04 Hxg110
+l 96.26 = 127.11 = Hxg111
+l 110.54 = 128.66 = Hxg112
+l 124.82 = 128.61 = Hxg113
+l 139.1 = 128.88 = Hxg114
+l 153.38 = 128.61 = Hxg115
+l 167.66 = 128.66 = Hxg116
+l 181.82 = 128.54 = Hxg117
+l 196.1 = 128.7 = Hxg118
+l 210.38 = 128.61 = Hxg119
+l 224.66 = 134.35 = Hxg1110
+l 238.94 = 132.63 = Hxg1111
+l 253.22 = 134.18 = Hxg1112
+l 267.53 = 134.13 = Hxg1113
+l 281.81 = 134.4 = Hxg1114
+l 296.09 = 134.13 = Hxg1115
+l 310.25 = 134.18 = Hxg1116
+l 324.53 = 134.06 = Hxg1117
+l 338.81 = 134.22 = Hxg1118
+l 353.09 = 134.13 = Hxg1119
+l 367.37 = 134.35 = Hxg1120
+l 381.65 = 132.63 = Hxg1121
+l 395.93 = 134.18 = Hxg1122
+l 410.21 = 134.13 = Hxg1123
+l 424.37 = 134.4 = Hxg1124
+l 438.65 = 134.13 = Hxg1125
+l 452.95 = 134.18 = Hxg1126
+l 467.23 = 134.06 = Hxg1127
+l 481.51 = 134.22 = Hxg1128
+l 495.79 = 134.13 = Hxg1129
+l 510.07 = 134.35 = Hxg1130
+page 595.32 841.92
+l 82.92 = 132.64 12 Hxg120
+l 98.54 = 130.76 = Hxg121
+l 114.02 = 132.44 = Hxg122
+l 129.62 = 132.4 = Hxg123
+l 145.22 = 132.68 = Hxg124
+l 160.82 = 132.4 = Hxg125
+l 176.3 = 132.44 = Hxg126
+l 191.9 = 132.31 = Hxg127
+l 207.5 = 132.49 = Hxg128
+l 222.98 = 132.4 = Hxg129
+l 238.58 = 138.64 = Hxg1210
+l 254.18 = 136.76 = Hxg1211
+l 269.69 = 138.44 = Hxg1212
+l 285.29 = 138.4 = Hxg1213
+l 300.89 = 138.68 = Hxg1214
+l 316.37 = 138.4 = Hxg1215
+l 331.97 = 138.44 = Hxg1216
+l 347.57 = 138.31 = Hxg1217
+l 363.05 = 138.49 = Hxg1218
+l 378.65 = 138.4 = Hxg1219
+l 394.25 = 138.64 = Hxg1220
+l 409.85 = 136.76 = Hxg1221
+l 425.33 = 138.44 = Hxg1222
+l 440.95 = 138.4 = Hxg1223
+l 456.55 = 138.68 = Hxg1224
+l 472.03 = 138.4 = Hxg1225
+l 487.63 = 138.44 = Hxg1226
+l 503.23 = 138.31 = Hxg1227
+l 518.71 = 138.49 = Hxg1228
+l 534.31 = 138.4 = Hxg1229
+l 549.91 = 138.64 = Hxg1230
+page 595.32 841.92
+l 84.86 = 140.62 14.04 Hxg140
+l 103.1 = 138.43 = Hxg141
+l 121.22 = 140.39 = Hxg142
+l 139.34 = 140.34 = Hxg143
+l 157.58 = 140.67 = Hxg144
+l 175.7 = 140.34 = Hxg145
+l 193.82 = 140.39 = Hxg146
+l 212.06 = 140.24 = Hxg147
+l 230.18 = 140.45 = Hxg148
+l 248.3 = 140.34 = Hxg149
+l 266.45 = 147.58 = Hxg1410
+l 284.69 = 145.39 = Hxg1411
+l 302.81 = 147.36 = Hxg1412
+l 320.93 = 147.3 = Hxg1413
+l 339.17 = 147.64 = Hxg1414
+l 357.29 = 147.3 = Hxg1415
+l 375.41 = 147.36 = Hxg1416
+l 393.65 = 147.2 = Hxg1417
+l 411.77 = 147.41 = Hxg1418
+l 429.89 = 147.3 = Hxg1419
+l 448.03 = 147.58 = Hxg1420
+l 466.27 = 145.39 = Hxg1421
+l 484.39 = 147.36 = Hxg1422
+l 502.51 = 147.3 = Hxg1423
+l 520.75 = 147.64 = Hxg1424
+l 538.87 = 147.3 = Hxg1425
+l 556.99 = 147.36 = Hxg1426
+l 575.23 = 147.2 = Hxg1427
+l 593.35 = 147.41 = Hxg1428
+l 611.47 = 147.3 = Hxg1429
+l 629.62 = 147.58 = Hxg1430
+page 595.32 841.92
+l 94.94 = 180.17 24 Hxg240
+l 126.14 = 176.42 = Hxg241
+l 157.22 = 179.78 = Hxg242
+l 188.42 = 179.69 = Hxg243
+l 219.5 = 180.26 = Hxg244
+l 250.58 = 179.69 = Hxg245
+l 281.81 = 179.78 = Hxg246
+l 312.89 = 179.52 = Hxg247
+l 343.97 = 179.88 = Hxg248
+l 375.17 = 179.69 = Hxg249
+l 406.25 = 192.17 = Hxg2410
+
+=== vmea-ms-mincho
+@ needs-font MS Mincho
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmea-ms-gothic
+@@ 7 1
+<w:rFonts w:ascii="MS Mincho" w:eastAsia="MS Mincho" w:hAnsi="MS Mincho"/>
+@@ 80 1
+<w:rFonts w:ascii="MS Mincho" w:eastAsia="MS Mincho" w:hAnsi="MS Mincho"/>
+@@ 153 1
+<w:rFonts w:ascii="MS Mincho" w:eastAsia="MS Mincho" w:hAnsi="MS Mincho"/>
+@@ 226 1
+<w:rFonts w:ascii="MS Mincho" w:eastAsia="MS Mincho" w:hAnsi="MS Mincho"/>
+@@ 299 1
+<w:rFonts w:ascii="MS Mincho" w:eastAsia="MS Mincho" w:hAnsi="MS Mincho"/>
+@@ 372 1
+<w:rFonts w:ascii="MS Mincho" w:eastAsia="MS Mincho" w:hAnsi="MS Mincho"/>
+--- !office
+look
+page 595.32 841.92
+l 78.84 85.1 112.71 8.04 Hxg80
+l 89.3 = 112.3 = Hxg81
+l 99.62 = 112.62 = Hxg82
+l 110.06 = = = Hxg83
+l 120.38 = 112.83 = Hxg84
+l 130.82 = 112.62 = Hxg85
+l 141.14 = 112.71 = Hxg86
+l 151.58 = 112.64 = Hxg87
+l 161.9 = = = Hxg88
+l 172.34 = 112.67 = Hxg89
+l 182.66 = 116.77 = Hxg810
+l 192.98 = 116.36 = Hxg811
+l 203.42 = 116.69 = Hxg812
+l 213.74 = = = Hxg813
+l 224.18 = 116.9 = Hxg814
+l 234.5 = 116.69 = Hxg815
+l 244.94 = 116.77 = Hxg816
+l 255.26 = 116.71 = Hxg817
+l 265.73 = = = Hxg818
+l 276.05 = 116.74 = Hxg819
+l 286.49 = 116.77 = Hxg820
+l 296.81 = 116.36 = Hxg821
+l 307.25 = 116.69 = Hxg822
+l 317.57 = = = Hxg823
+l 327.89 = 116.9 = Hxg824
+l 338.33 = 116.69 = Hxg825
+l 348.65 = 116.77 = Hxg826
+l 359.09 = 116.71 = Hxg827
+l 369.41 = = = Hxg828
+l 379.85 = 116.74 = Hxg829
+l 390.17 = 116.77 = Hxg830
+page 595.32 841.92
+l 80.88 = 124.57 9.96 Hxg100
+l 93.86 = 124.06 = Hxg101
+l 106.94 = 124.46 = Hxg102
+l 119.9 = = = Hxg103
+l 132.86 = 124.72 = Hxg104
+l 145.82 = 124.46 = Hxg105
+l 158.78 = 124.57 = Hxg106
+l 171.74 = 124.49 = Hxg107
+l 184.7 = = = Hxg108
+l 197.66 = 124.53 = Hxg109
+l 210.62 = 129.6 = Hxg1010
+l 223.58 = 129.09 = Hxg1011
+l 236.54 = 129.49 = Hxg1012
+l 249.5 = = = Hxg1013
+l 262.49 = 129.75 = Hxg1014
+l 275.57 = 129.49 = Hxg1015
+l 288.53 = 129.6 = Hxg1016
+l 301.49 = 129.52 = Hxg1017
+l 314.45 = = = Hxg1018
+l 327.41 = 129.56 = Hxg1019
+l 340.37 = 129.6 = Hxg1020
+l 353.33 = 129.09 = Hxg1021
+l 366.29 = 129.49 = Hxg1022
+l 379.25 = = = Hxg1023
+l 392.21 = 129.75 = Hxg1024
+l 405.17 = 129.49 = Hxg1025
+l 418.13 = 129.6 = Hxg1026
+l 431.09 = 129.52 = Hxg1027
+l 444.07 = = = Hxg1028
+l 457.15 = 129.56 = Hxg1029
+l 470.11 = 129.6 = Hxg1030
+page 595.32 841.92
+l 81.96 = 128.7 11.04 Hxg110
+l 96.26 = 128.14 = Hxg111
+l 110.54 = 128.58 = Hxg112
+l 124.82 = = = Hxg113
+l 139.1 = 128.88 = Hxg114
+l 153.38 = 128.58 = Hxg115
+l 167.66 = 128.7 = Hxg116
+l 181.82 = 128.61 = Hxg117
+l 196.1 = = = Hxg118
+l 210.38 = 128.66 = Hxg119
+l 224.66 = 134.22 = Hxg1110
+l 238.94 = 133.66 = Hxg1111
+l 253.22 = 134.1 = Hxg1112
+l 267.53 = = = Hxg1113
+l 281.81 = 134.4 = Hxg1114
+l 296.09 = 134.1 = Hxg1115
+l 310.25 = 134.22 = Hxg1116
+l 324.53 = 134.13 = Hxg1117
+l 338.81 = = = Hxg1118
+l 353.09 = 134.18 = Hxg1119
+l 367.37 = 134.22 = Hxg1120
+l 381.65 = 133.66 = Hxg1121
+l 395.93 = 134.1 = Hxg1122
+l 410.21 = = = Hxg1123
+l 424.37 = 134.4 = Hxg1124
+l 438.65 = 134.1 = Hxg1125
+l 452.95 = 134.22 = Hxg1126
+l 467.23 = 134.13 = Hxg1127
+l 481.51 = = = Hxg1128
+l 495.79 = 134.18 = Hxg1129
+l 510.07 = 134.22 = Hxg1130
+page 595.32 841.92
+l 82.92 = 132.49 12 Hxg120
+l 98.54 = 131.88 = Hxg121
+l 114.02 = 132.36 = Hxg122
+l 129.62 = = = Hxg123
+l 145.22 = 132.68 = Hxg124
+l 160.82 = 132.36 = Hxg125
+l 176.3 = 132.49 = Hxg126
+l 191.9 = 132.4 = Hxg127
+l 207.5 = = = Hxg128
+l 222.98 = 132.44 = Hxg129
+l 238.58 = 138.49 = Hxg1210
+l 254.18 = 137.88 = Hxg1211
+l 269.69 = 138.36 = Hxg1212
+l 285.29 = = = Hxg1213
+l 300.89 = 138.68 = Hxg1214
+l 316.37 = 138.36 = Hxg1215
+l 331.97 = 138.49 = Hxg1216
+l 347.57 = 138.4 = Hxg1217
+l 363.05 = = = Hxg1218
+l 378.65 = 138.44 = Hxg1219
+l 394.25 = 138.49 = Hxg1220
+l 409.85 = 137.88 = Hxg1221
+l 425.33 = 138.36 = Hxg1222
+l 440.95 = = = Hxg1223
+l 456.55 = 138.68 = Hxg1224
+l 472.03 = 138.36 = Hxg1225
+l 487.63 = 138.49 = Hxg1226
+l 503.23 = 138.4 = Hxg1227
+l 518.71 = = = Hxg1228
+l 534.31 = 138.44 = Hxg1229
+l 549.91 = 138.49 = Hxg1230
+page 595.32 841.92
+l 84.86 = 140.45 14.04 Hxg140
+l 103.1 = 139.73 = Hxg141
+l 121.22 = 140.3 = Hxg142
+l 139.34 = = = Hxg143
+l 157.58 = 140.67 = Hxg144
+l 175.7 = 140.3 = Hxg145
+l 193.82 = 140.45 = Hxg146
+l 212.06 = 140.34 = Hxg147
+l 230.18 = = = Hxg148
+l 248.3 = 140.39 = Hxg149
+l 266.45 = 147.41 = Hxg1410
+l 284.69 = 146.7 = Hxg1411
+l 302.81 = 147.26 = Hxg1412
+l 320.93 = = = Hxg1413
+l 339.17 = 147.64 = Hxg1414
+l 357.29 = 147.26 = Hxg1415
+l 375.41 = 147.41 = Hxg1416
+l 393.65 = 147.3 = Hxg1417
+l 411.77 = = = Hxg1418
+l 429.89 = 147.36 = Hxg1419
+l 448.03 = 147.41 = Hxg1420
+l 466.27 = 146.7 = Hxg1421
+l 484.39 = 147.26 = Hxg1422
+l 502.51 = = = Hxg1423
+l 520.75 = 147.64 = Hxg1424
+l 538.87 = 147.26 = Hxg1425
+l 556.99 = 147.41 = Hxg1426
+l 575.23 = 147.3 = Hxg1427
+l 593.35 = = = Hxg1428
+l 611.47 = 147.36 = Hxg1429
+l 629.62 = 147.41 = Hxg1430
+page 595.32 841.92
+l 94.94 = 179.88 24 Hxg240
+l 126.14 = 178.66 = Hxg241
+l 157.22 = 179.62 = Hxg242
+l 188.42 = = = Hxg243
+l 219.5 = 180.26 = Hxg244
+l 250.58 = 179.62 = Hxg245
+l 281.81 = 179.88 = Hxg246
+l 312.89 = 179.69 = Hxg247
+l 343.97 = = = Hxg248
+l 375.17 = 179.78 = Hxg249
+l 406.25 = 191.88 = Hxg2410
+
+=== vmea-ms-pgothic
+@ needs-font MS PGothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmea-ms-mincho
+@@ 7 1
+<w:rFonts w:ascii="MS PGothic" w:eastAsia="MS PGothic" w:hAnsi="MS PGothic"/>
+@@ 80 1
+<w:rFonts w:ascii="MS PGothic" w:eastAsia="MS PGothic" w:hAnsi="MS PGothic"/>
+@@ 153 1
+<w:rFonts w:ascii="MS PGothic" w:eastAsia="MS PGothic" w:hAnsi="MS PGothic"/>
+@@ 226 1
+<w:rFonts w:ascii="MS PGothic" w:eastAsia="MS PGothic" w:hAnsi="MS PGothic"/>
+@@ 299 1
+<w:rFonts w:ascii="MS PGothic" w:eastAsia="MS PGothic" w:hAnsi="MS PGothic"/>
+@@ 372 1
+<w:rFonts w:ascii="MS PGothic" w:eastAsia="MS PGothic" w:hAnsi="MS PGothic"/>
+--- !office
+look
+page 595.32 841.92
+l 78.84 85.1 110.19 8.04 Hxg80
+l 89.3 = 108.97 = Hxg81
+l 99.62 = 110.06 = Hxg82
+l 110.06 = = = Hxg83
+l 120.38 = 110.22 = Hxg84
+l 130.82 = 110.06 = Hxg85
+l 141.14 = 110.03 = Hxg86
+l 151.58 = 109.97 = Hxg87
+l 161.9 = 110.09 = Hxg88
+l 172.34 = 110.03 = Hxg89
+l 182.66 = 114.26 = Hxg810
+l 192.98 = 113.03 = Hxg811
+l 203.42 = 114.13 = Hxg812
+l 213.74 = = = Hxg813
+l 224.18 = 114.29 = Hxg814
+l 234.5 = 114.13 = Hxg815
+l 244.94 = 114.1 = Hxg816
+l 255.26 = 114.04 = Hxg817
+l 265.73 = 114.16 = Hxg818
+l 276.05 = 114.1 = Hxg819
+l 286.49 = 114.26 = Hxg820
+l 296.81 = 113.03 = Hxg821
+l 307.25 = 114.13 = Hxg822
+l 317.57 = = = Hxg823
+l 327.89 = 114.29 = Hxg824
+l 338.33 = 114.13 = Hxg825
+l 348.65 = 114.1 = Hxg826
+l 359.09 = 114.04 = Hxg827
+l 369.41 = 114.16 = Hxg828
+l 379.85 = 114.1 = Hxg829
+l 390.17 = 114.26 = Hxg830
+page 595.32 841.92
+l 80.88 = 121.38 9.96 Hxg100
+l 93.86 = 119.86 = Hxg101
+l 106.94 = 121.22 = Hxg102
+l 119.9 = = = Hxg103
+l 132.86 = 121.42 = Hxg104
+l 145.82 = 121.22 = Hxg105
+l 158.78 = 121.18 = Hxg106
+l 171.74 = 121.11 = Hxg107
+l 184.7 = 121.26 = Hxg108
+l 197.66 = 121.18 = Hxg109
+l 210.62 = 126.41 = Hxg1010
+l 223.58 = 124.89 = Hxg1011
+l 236.54 = 126.25 = Hxg1012
+l 249.5 = = = Hxg1013
+l 262.49 = 126.45 = Hxg1014
+l 275.57 = 126.25 = Hxg1015
+l 288.53 = 126.21 = Hxg1016
+l 301.49 = 126.14 = Hxg1017
+l 314.45 = 126.29 = Hxg1018
+l 327.41 = 126.21 = Hxg1019
+l 340.37 = 126.41 = Hxg1020
+l 353.33 = 124.89 = Hxg1021
+l 366.29 = 126.25 = Hxg1022
+l 379.25 = = = Hxg1023
+l 392.21 = 126.45 = Hxg1024
+l 405.17 = 126.25 = Hxg1025
+l 418.13 = 126.21 = Hxg1026
+l 431.09 = 126.14 = Hxg1027
+l 444.07 = 126.29 = Hxg1028
+l 457.15 = 126.21 = Hxg1029
+l 470.11 = 126.41 = Hxg1030
+page 595.32 841.92
+l 81.96 = 125.18 11.04 Hxg110
+l 96.26 = 123.5 = Hxg111
+l 110.54 = 125 = Hxg112
+l 124.82 = = = Hxg113
+l 139.1 = 125.22 = Hxg114
+l 153.38 = 125 = Hxg115
+l 167.66 = 124.96 = Hxg116
+l 181.82 = 124.88 = Hxg117
+l 196.1 = 125.05 = Hxg118
+l 210.38 = 124.96 = Hxg119
+l 224.66 = 130.7 = Hxg1110
+l 238.94 = 129.02 = Hxg1111
+l 253.22 = 130.52 = Hxg1112
+l 267.53 = = = Hxg1113
+l 281.81 = 130.74 = Hxg1114
+l 296.09 = 130.52 = Hxg1115
+l 310.25 = 130.48 = Hxg1116
+l 324.53 = 130.4 = Hxg1117
+l 338.81 = 130.57 = Hxg1118
+l 353.09 = 130.48 = Hxg1119
+l 367.37 = 130.7 = Hxg1120
+l 381.65 = 129.02 = Hxg1121
+l 395.93 = 130.52 = Hxg1122
+l 410.21 = = = Hxg1123
+l 424.37 = 130.74 = Hxg1124
+l 438.65 = 130.52 = Hxg1125
+l 452.95 = 130.48 = Hxg1126
+l 467.23 = 130.4 = Hxg1127
+l 481.51 = 130.57 = Hxg1128
+l 495.79 = 130.48 = Hxg1129
+l 510.07 = 130.7 = Hxg1130
+page 595.32 841.92
+l 82.92 = 128.83 12 Hxg120
+l 98.54 = 127.01 = Hxg121
+l 114.02 = 128.64 = Hxg122
+l 129.62 = = = Hxg123
+l 145.22 = 128.88 = Hxg124
+l 160.82 = 128.64 = Hxg125
+l 176.3 = 128.59 = Hxg126
+l 191.9 = 128.51 = Hxg127
+l 207.5 = 128.69 = Hxg128
+l 222.98 = 128.59 = Hxg129
+l 238.58 = 134.83 = Hxg1210
+l 254.18 = 133.01 = Hxg1211
+l 269.69 = 134.64 = Hxg1212
+l 285.29 = = = Hxg1213
+l 300.89 = 134.88 = Hxg1214
+l 316.37 = 134.64 = Hxg1215
+l 331.97 = 134.59 = Hxg1216
+l 347.57 = 134.51 = Hxg1217
+l 363.05 = 134.69 = Hxg1218
+l 378.65 = 134.59 = Hxg1219
+l 394.25 = 134.83 = Hxg1220
+l 409.85 = 133.01 = Hxg1221
+l 425.33 = 134.64 = Hxg1222
+l 440.95 = = = Hxg1223
+l 456.55 = 134.88 = Hxg1224
+l 472.03 = 134.64 = Hxg1225
+l 487.63 = 134.59 = Hxg1226
+l 503.23 = 134.51 = Hxg1227
+l 518.71 = 134.69 = Hxg1228
+l 534.31 = 134.59 = Hxg1229
+l 549.91 = 134.83 = Hxg1230
+page 595.32 841.92
+l 84.86 = 136.01 14.04 Hxg140
+l 103.1 = 133.88 = Hxg141
+l 121.22 = 135.79 = Hxg142
+l 139.34 = = = Hxg143
+l 157.58 = 136.07 = Hxg144
+l 175.7 = 135.79 = Hxg145
+l 193.82 = 135.73 = Hxg146
+l 212.06 = 135.63 = Hxg147
+l 230.18 = 135.84 = Hxg148
+l 248.3 = 135.73 = Hxg149
+l 266.45 = 143.08 = Hxg1410
+l 284.69 = 140.94 = Hxg1411
+l 302.81 = 142.85 = Hxg1412
+l 320.93 = = = Hxg1413
+l 339.17 = 143.13 = Hxg1414
+l 357.29 = 142.85 = Hxg1415
+l 375.41 = 142.79 = Hxg1416
+l 393.65 = 142.7 = Hxg1417
+l 411.77 = 142.91 = Hxg1418
+l 429.89 = 142.79 = Hxg1419
+l 448.03 = 143.08 = Hxg1420
+l 466.27 = 140.94 = Hxg1421
+l 484.39 = 142.85 = Hxg1422
+l 502.51 = = = Hxg1423
+l 520.75 = 143.13 = Hxg1424
+l 538.87 = 142.85 = Hxg1425
+l 556.99 = 142.79 = Hxg1426
+l 575.23 = 142.7 = Hxg1427
+l 593.35 = 142.91 = Hxg1428
+l 611.47 = 142.79 = Hxg1429
+l 629.62 = 143.08 = Hxg1430
+page 595.32 841.92
+l 94.94 = 172.34 24 Hxg240
+l 126.14 = 168.7 = Hxg241
+l 157.22 = 171.96 = Hxg242
+l 188.42 = = = Hxg243
+l 219.5 = 172.44 = Hxg244
+l 250.58 = 171.96 = Hxg245
+l 281.81 = 171.86 = Hxg246
+l 312.89 = 171.7 = Hxg247
+l 343.97 = 172.06 = Hxg248
+l 375.17 = 171.86 = Hxg249
+l 406.25 = 184.34 = Hxg2410
+
+=== vmea-ms-ui-gothic
+@ needs-font MS UI Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmea-ms-pgothic
+@@ 7 1
+<w:rFonts w:ascii="MS UI Gothic" w:eastAsia="MS UI Gothic" w:hAnsi="MS UI Gothic"/>
+@@ 80 1
+<w:rFonts w:ascii="MS UI Gothic" w:eastAsia="MS UI Gothic" w:hAnsi="MS UI Gothic"/>
+@@ 153 1
+<w:rFonts w:ascii="MS UI Gothic" w:eastAsia="MS UI Gothic" w:hAnsi="MS UI Gothic"/>
+@@ 226 1
+<w:rFonts w:ascii="MS UI Gothic" w:eastAsia="MS UI Gothic" w:hAnsi="MS UI Gothic"/>
+@@ 299 1
+<w:rFonts w:ascii="MS UI Gothic" w:eastAsia="MS UI Gothic" w:hAnsi="MS UI Gothic"/>
+@@ 372 1
+<w:rFonts w:ascii="MS UI Gothic" w:eastAsia="MS UI Gothic" w:hAnsi="MS UI Gothic"/>
+--- !office = vmea-ms-pgothic
+
+=== vmea-segoe-ui-symbol
+@ needs-font Segoe UI Symbol
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmea-ms-ui-gothic
+@@ 7 1
+<w:rFonts w:ascii="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol"/>
+@@ 80 1
+<w:rFonts w:ascii="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol"/>
+@@ 153 1
+<w:rFonts w:ascii="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol"/>
+@@ 226 1
+<w:rFonts w:ascii="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol"/>
+@@ 299 1
+<w:rFonts w:ascii="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol"/>
+@@ 372 1
+<w:rFonts w:ascii="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol"/>
+--- !office
+look
+page 595.32 841.92
+l 79.44 85.1 111.89 8.04 Hxg80
+l 90.14 = 110.74 = Hxg81
+l 100.7 = 111.79 = Hxg82
+l 111.38 = 111.63 = Hxg83
+l 122.06 = 111.95 = Hxg84
+l 132.62 = 111.69 = Hxg85
+l 143.3 = 111.9 = Hxg86
+l 153.98 = 111.85 = Hxg87
+l 164.54 = 111.89 = Hxg88
+l 175.22 = 111.83 = Hxg89
+l 185.9 = 116.23 = Hxg810
+l 196.46 = 115.07 = Hxg811
+l 207.14 = 116.12 = Hxg812
+l 217.82 = 115.96 = Hxg813
+l 228.38 = 116.28 = Hxg814
+l 239.06 = 116.03 = Hxg815
+l 249.74 = 116.23 = Hxg816
+l 260.42 = 116.19 = Hxg817
+l 271.01 = 116.23 = Hxg818
+l 281.69 = 116.16 = Hxg819
+l 292.37 = 116.23 = Hxg820
+l 302.93 = 115.07 = Hxg821
+l 313.61 = 116.12 = Hxg822
+l 324.29 = 115.96 = Hxg823
+l 334.85 = 116.28 = Hxg824
+l 345.53 = 116.03 = Hxg825
+l 356.21 = 116.23 = Hxg826
+l 366.77 = 116.19 = Hxg827
+l 377.45 = 116.23 = Hxg828
+l 388.13 = 116.16 = Hxg829
+l 398.69 = 116.23 = Hxg830
+page 595.32 841.92
+l 81.6 = 123.86 9.96 Hxg100
+l 94.94 = 122.42 = Hxg101
+l 108.26 = 123.73 = Hxg102
+l 121.58 = 123.53 = Hxg103
+l 134.9 = 123.93 = Hxg104
+l 148.1 = 123.61 = Hxg105
+l 161.42 = 123.87 = Hxg106
+l 174.74 = 123.81 = Hxg107
+l 188.06 = 123.86 = Hxg108
+l 201.38 = 123.78 = Hxg109
+l 214.7 = 129.25 = Hxg1010
+l 227.9 = 127.81 = Hxg1011
+l 241.22 = 129.12 = Hxg1012
+l 254.54 = 128.92 = Hxg1013
+l 267.89 = 129.32 = Hxg1014
+l 281.21 = 129 = Hxg1015
+l 294.53 = 129.26 = Hxg1016
+l 307.85 = 129.2 = Hxg1017
+l 321.05 = 129.25 = Hxg1018
+l 334.37 = 129.17 = Hxg1019
+l 347.69 = 129.25 = Hxg1020
+l 361.01 = 127.81 = Hxg1021
+l 374.33 = 129.12 = Hxg1022
+l 387.65 = 128.92 = Hxg1023
+l 400.85 = 129.32 = Hxg1024
+l 414.17 = 129 = Hxg1025
+l 427.49 = 129.26 = Hxg1026
+l 440.83 = 129.2 = Hxg1027
+l 454.15 = 129.25 = Hxg1028
+l 467.47 = 129.17 = Hxg1029
+l 480.67 = 129.25 = Hxg1030
+page 595.32 841.92
+l 82.68 = 127.94 11.04 Hxg110
+l 97.34 = 126.35 = Hxg111
+l 111.98 = 127.8 = Hxg112
+l 126.62 = 127.57 = Hxg113
+l 141.26 = 128.02 = Hxg114
+l 155.9 = 127.66 = Hxg115
+l 170.54 = 127.95 = Hxg116
+l 185.18 = 127.88 = Hxg117
+l 199.82 = 127.94 = Hxg118
+l 214.46 = 127.85 = Hxg119
+l 229.1 = 133.79 = Hxg1110
+l 243.74 = 132.2 = Hxg1111
+l 258.26 = 133.65 = Hxg1112
+l 272.93 = 133.43 = Hxg1113
+l 287.57 = 133.87 = Hxg1114
+l 302.21 = 133.51 = Hxg1115
+l 316.85 = 133.8 = Hxg1116
+l 331.49 = 133.74 = Hxg1117
+l 346.13 = 133.79 = Hxg1118
+l 360.77 = 133.7 = Hxg1119
+l 375.41 = 133.79 = Hxg1120
+l 390.05 = 132.2 = Hxg1121
+l 404.69 = 133.65 = Hxg1122
+l 419.33 = 133.43 = Hxg1123
+l 433.97 = 133.87 = Hxg1124
+l 448.51 = 133.51 = Hxg1125
+l 463.15 = 133.8 = Hxg1126
+l 477.79 = 133.74 = Hxg1127
+l 492.43 = 133.79 = Hxg1128
+l 507.07 = 133.7 = Hxg1129
+l 521.71 = 133.79 = Hxg1130
+page 595.32 841.92
+l 83.78 = 131.64 12 Hxg120
+l 99.74 = 129.91 = Hxg121
+l 115.7 = 131.48 = Hxg122
+l 131.66 = 131.24 = Hxg123
+l 147.62 = 131.72 = Hxg124
+l 163.58 = 131.34 = Hxg125
+l 179.54 = 131.65 = Hxg126
+l 195.5 = 131.58 = Hxg127
+l 211.46 = 131.64 = Hxg128
+l 227.42 = 131.54 = Hxg129
+l 243.38 = 138.11 = Hxg1210
+l 259.46 = 136.38 = Hxg1211
+l 275.45 = 137.95 = Hxg1212
+l 291.41 = 137.71 = Hxg1213
+l 307.37 = 138.19 = Hxg1214
+l 323.33 = 137.81 = Hxg1215
+l 339.29 = 138.12 = Hxg1216
+l 355.25 = 138.05 = Hxg1217
+l 371.21 = 138.11 = Hxg1218
+l 387.17 = 138.01 = Hxg1219
+l 403.13 = 138.11 = Hxg1220
+l 419.09 = 136.38 = Hxg1221
+l 435.05 = 137.95 = Hxg1222
+l 451.03 = 137.71 = Hxg1223
+l 466.99 = 138.19 = Hxg1224
+l 482.95 = 137.81 = Hxg1225
+l 498.91 = 138.12 = Hxg1226
+l 514.87 = 138.05 = Hxg1227
+l 530.83 = 138.11 = Hxg1228
+l 546.79 = 138.01 = Hxg1229
+l 562.75 = 138.11 = Hxg1230
+page 595.32 841.92
+l 85.94 = 139.61 14.04 Hxg140
+l 104.66 = 137.59 = Hxg141
+l 123.26 = 139.42 = Hxg142
+l 141.86 = 139.14 = Hxg143
+l 160.46 = 139.71 = Hxg144
+l 179.06 = 139.26 = Hxg145
+l 197.66 = 139.62 = Hxg146
+l 216.38 = 139.54 = Hxg147
+l 234.98 = 139.61 = Hxg148
+l 253.58 = 139.49 = Hxg149
+l 272.21 = 147.17 = Hxg1410
+l 290.81 = 145.15 = Hxg1411
+l 309.53 = 146.99 = Hxg1412
+l 328.13 = 146.71 = Hxg1413
+l 346.73 = 147.27 = Hxg1414
+l 365.33 = 146.82 = Hxg1415
+l 383.93 = 147.19 = Hxg1416
+l 402.53 = 147.1 = Hxg1417
+l 421.25 = 147.17 = Hxg1418
+l 439.87 = 147.06 = Hxg1419
+l 458.47 = 147.17 = Hxg1420
+l 477.07 = 145.15 = Hxg1421
+l 495.67 = 146.99 = Hxg1422
+l 514.27 = 146.71 = Hxg1423
+l 532.99 = 147.27 = Hxg1424
+l 551.59 = 146.82 = Hxg1425
+l 570.19 = 147.19 = Hxg1426
+l 588.79 = 147.1 = Hxg1427
+l 607.39 = 147.17 = Hxg1428
+l 626.14 = 147.06 = Hxg1429
+l 644.74 = 147.17 = Hxg1430
+page 595.32 841.92
+l 96.74 = 178.37 24 Hxg240
+l 128.66 = 174.91 = Hxg241
+l 160.58 = 178.06 = Hxg242
+l 192.5 = 177.58 = Hxg243
+l 224.42 = 178.54 = Hxg244
+l 256.34 = 177.77 = Hxg245
+l 288.41 = 178.39 = Hxg246
+l 320.33 = 178.25 = Hxg247
+l 352.25 = 178.37 = Hxg248
+l 384.17 = 178.18 = Hxg249
+l 416.09 = 191.21 = Hxg2410
+
+=== vmea-simsun
+@ needs-font SimSun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmea-segoe-ui-symbol
+@@ 7 1
+<w:rFonts w:ascii="SimSun" w:eastAsia="SimSun" w:hAnsi="SimSun"/>
+@@ 80 1
+<w:rFonts w:ascii="SimSun" w:eastAsia="SimSun" w:hAnsi="SimSun"/>
+@@ 153 1
+<w:rFonts w:ascii="SimSun" w:eastAsia="SimSun" w:hAnsi="SimSun"/>
+@@ 226 1
+<w:rFonts w:ascii="SimSun" w:eastAsia="SimSun" w:hAnsi="SimSun"/>
+@@ 299 1
+<w:rFonts w:ascii="SimSun" w:eastAsia="SimSun" w:hAnsi="SimSun"/>
+@@ 372 1
+<w:rFonts w:ascii="SimSun" w:eastAsia="SimSun" w:hAnsi="SimSun"/>
+--- !office = vmea-ms-mincho
+
+=== vmea-yu-gothic
+@ needs-font Yu Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmea-simsun
+@@ 7 1
+<w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic"/>
+@@ 80 1
+<w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic"/>
+@@ 153 1
+<w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic"/>
+@@ 226 1
+<w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic"/>
+@@ 299 1
+<w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic"/>
+@@ 372 1
+<w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic"/>
+--- !office
+look
+page 595.32 841.92
+l 80.28 85.1 112.46 8.04 Hxg80
+l 93.62 = 112.17 = Hxg81
+l 107.06 = 112.35 = Hxg82
+l 120.5 = 112.41 = Hxg83
+l 133.82 = 112.56 = Hxg84
+l 147.26 = 112.36 = Hxg85
+l 160.58 = 112.44 = Hxg86
+l 174.02 = 112.38 = Hxg87
+l 187.34 = 112.5 = Hxg88
+l 200.78 = 112.38 = Hxg89
+l 214.1 = 116.89 = Hxg810
+l 227.54 = 116.6 = Hxg811
+l 240.86 = 116.78 = Hxg812
+l 254.3 = 116.84 = Hxg813
+l 267.65 = 116.99 = Hxg814
+l 281.09 = 116.79 = Hxg815
+l 294.41 = 116.87 = Hxg816
+l 307.85 = 116.81 = Hxg817
+l 321.17 = 116.93 = Hxg818
+l 334.61 = 116.81 = Hxg819
+l 347.93 = 116.89 = Hxg820
+l 361.37 = 116.6 = Hxg821
+l 374.69 = 116.78 = Hxg822
+l 388.13 = 116.84 = Hxg823
+l 401.57 = 116.99 = Hxg824
+l 414.89 = 116.79 = Hxg825
+l 428.33 = 116.87 = Hxg826
+l 441.67 = 116.81 = Hxg827
+l 455.11 = 116.93 = Hxg828
+l 468.43 = 116.81 = Hxg829
+l 481.87 = 116.89 = Hxg830
+page 595.32 841.92
+l 82.56 = 124.64 9.96 Hxg100
+l 99.38 = 124.29 = Hxg101
+l 116.06 = 124.51 = Hxg102
+l 132.86 = 124.58 = Hxg103
+l 149.54 = 124.76 = Hxg104
+l 166.22 = 124.52 = Hxg105
+l 183.02 = 124.62 = Hxg106
+l 199.7 = 124.55 = Hxg107
+l 216.5 = 124.69 = Hxg108
+l 233.18 = 124.54 = Hxg109
+l 249.86 = 130.17 = Hxg1010
+l 266.69 = 129.82 = Hxg1011
+l 283.37 = 130.04 = Hxg1012
+l 300.17 = 130.11 = Hxg1013
+l 316.85 = 130.3 = Hxg1014
+l 333.53 = 130.05 = Hxg1015
+l 350.33 = 130.15 = Hxg1016
+l 367.01 = 130.08 = Hxg1017
+l 383.81 = 130.22 = Hxg1018
+l 400.49 = 130.07 = Hxg1019
+l 417.29 = 130.17 = Hxg1020
+l 433.97 = 129.82 = Hxg1021
+l 450.67 = 130.04 = Hxg1022
+l 467.47 = 130.11 = Hxg1023
+l 484.15 = 130.3 = Hxg1024
+l 500.95 = 130.05 = Hxg1025
+l 517.63 = 130.15 = Hxg1026
+l 534.31 = 130.08 = Hxg1027
+l 551.11 = 130.22 = Hxg1028
+l 567.79 = 130.07 = Hxg1029
+l 584.59 = 130.17 = Hxg1030
+page 595.32 841.92
+l 83.78 = 128.69 11.04 Hxg110
+l 102.26 = 128.3 = Hxg111
+l 120.62 = 128.55 = Hxg112
+l 138.98 = 128.62 = Hxg113
+l 157.46 = 128.83 = Hxg114
+l 175.82 = 128.56 = Hxg115
+l 194.18 = 128.67 = Hxg116
+l 212.66 = 128.59 = Hxg117
+l 231.02 = 128.75 = Hxg118
+l 249.5 = 128.58 = Hxg119
+l 267.89 = 134.83 = Hxg1110
+l 286.25 = 134.44 = Hxg1111
+l 304.73 = 134.68 = Hxg1112
+l 323.09 = 134.76 = Hxg1113
+l 341.45 = 134.97 = Hxg1114
+l 359.93 = 134.7 = Hxg1115
+l 378.29 = 134.81 = Hxg1116
+l 396.65 = 134.73 = Hxg1117
+l 415.13 = 134.88 = Hxg1118
+l 433.49 = 134.72 = Hxg1119
+l 451.87 = 134.83 = Hxg1120
+l 470.35 = 134.44 = Hxg1121
+l 488.71 = 134.68 = Hxg1122
+l 507.07 = 134.76 = Hxg1123
+l 525.55 = 134.97 = Hxg1124
+l 543.91 = 134.7 = Hxg1125
+l 562.27 = 134.81 = Hxg1126
+l 580.75 = 134.73 = Hxg1127
+l 599.11 = 134.88 = Hxg1128
+l 617.47 = 134.72 = Hxg1129
+l 635.98 = 134.83 = Hxg1130
+page 595.32 841.92
+l 84.98 = 132.6 12 Hxg120
+l 105.14 = 132.18 = Hxg121
+l 125.18 = 132.44 = Hxg122
+l 145.22 = 132.53 = Hxg123
+l 165.38 = 132.76 = Hxg124
+l 185.42 = 132.46 = Hxg125
+l 205.46 = 132.58 = Hxg126
+l 225.5 = 132.49 = Hxg127
+l 245.66 = 132.66 = Hxg128
+l 265.73 = 132.48 = Hxg129
+l 285.77 = 139.31 = Hxg1210
+l 305.93 = 138.89 = Hxg1211
+l 325.97 = 139.15 = Hxg1212
+l 346.01 = 139.24 = Hxg1213
+l 366.05 = 139.46 = Hxg1214
+l 386.21 = 139.16 = Hxg1215
+l 406.25 = 139.28 = Hxg1216
+l 426.29 = 139.2 = Hxg1217
+l 446.47 = 139.37 = Hxg1218
+l 466.51 = 139.19 = Hxg1219
+l 486.55 = 139.31 = Hxg1220
+l 506.59 = 138.89 = Hxg1221
+l 526.75 = 139.15 = Hxg1222
+l 546.79 = 139.24 = Hxg1223
+l 566.83 = 139.46 = Hxg1224
+l 586.99 = 139.16 = Hxg1225
+l 607.03 = 139.28 = Hxg1226
+l 627.1 = 139.2 = Hxg1227
+l 647.14 = 139.37 = Hxg1228
+l 667.3 = 139.19 = Hxg1229
+l 687.34 = 139.31 = Hxg1230
+page 595.32 841.92
+l 87.26 = 140.49 14.04 Hxg140
+l 110.78 = 140 = Hxg141
+l 134.18 = 140.31 = Hxg142
+l 157.58 = 140.41 = Hxg143
+l 180.98 = 140.67 = Hxg144
+l 204.38 = 140.32 = Hxg145
+l 227.78 = 140.46 = Hxg146
+l 251.3 = 140.37 = Hxg147
+l 274.73 = 140.56 = Hxg148
+l 298.13 = 140.35 = Hxg149
+l 321.53 = 148.3 = Hxg1410
+l 344.93 = 147.81 = Hxg1411
+l 368.33 = 148.12 = Hxg1412
+l 391.85 = 148.21 = Hxg1413
+l 415.25 = 148.48 = Hxg1414
+l 438.65 = 148.13 = Hxg1415
+l 462.07 = 148.27 = Hxg1416
+l 485.47 = 148.17 = Hxg1417
+l 508.87 = 148.37 = Hxg1418
+l 532.39 = 148.16 = Hxg1419
+l 555.79 = 148.3 = Hxg1420
+l 579.19 = 147.81 = Hxg1421
+l 602.59 = 148.12 = Hxg1422
+l 626.02 = 148.21 = Hxg1423
+l 649.42 = 148.48 = Hxg1424
+l 672.94 = 148.13 = Hxg1425
+l 696.34 = 148.27 = Hxg1426
+l 719.74 = 148.17 = Hxg1427
+l 743.14 = 148.37 = Hxg1428
+page 595.32 841.92
+l 87.26 = 148.16 = Hxg1429
+l 110.78 = 148.3 = Hxg1430
+page 595.32 841.92
+l 99.14 = 180.1 24 Hxg240
+l 139.34 = 179.26 = Hxg241
+l 179.42 = 179.78 = Hxg242
+l 219.62 = 179.95 = Hxg243
+l 259.7 = 180.41 = Hxg244
+l 299.93 = 179.81 = Hxg245
+l 340.01 = 180.05 = Hxg246
+l 380.21 = 179.88 = Hxg247
+l 420.41 = 180.22 = Hxg248
+l 460.51 = 179.86 = Hxg249
+l 500.71 = 193.37 = Hxg2410

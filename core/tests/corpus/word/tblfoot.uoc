@@ -1,0 +1,446 @@
+uo-corpus 1
+
+=== tbf-row-multi
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>-762000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="7556500" cy="914400"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="5" name="obj"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="obj"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="7556500" cy="914400"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Rodape Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGM4ceIZ2WhU86jmUc2jmgdYMwD0C9iO13ax4gAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">celula 1 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">celula 2 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">celula 3 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">celula 4 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">celula 5 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">celula 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">celula 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">celula 8 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 804.24 85.1 145.6 11.04 RodapeHxg
+l 81.12 = 173.18 = enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.9 90.74 150.61 = celula1Hxg
+l 701.62 = = = celula2Hxg
+l 714.22 = = = celula3Hxg
+o image 0 721.85 595 793.85
+o path 85.1 678.1 85.58 678.58
+o path = = = =
+o path 85.58 = 385.15 =
+o path 385.15 = 385.63 =
+o path = = = =
+o path 85.1 678.58 85.58 716.62
+o path = 716.62 = 717.1
+@+ 57 2
+o path 385.15 678.58 385.63 716.62
+@+ 62 2
+page 595.32 841.92
+l 804.24 85.1 145.6 = RodapeHxg
+l 81.72 90.74 150.61 = celula4Hxg
+l 94.34 = = = celula5Hxg
+l 106.94 = = = celula6Hxg
+l 119.66 = = = celula7Hxg
+l 132.26 = = = celula8Hxg
+l 145.46 85.1 141.25 = DepoisHxg
+o image 0 721.85 595 793.85
+o path 85.1 70.8 85.58 71.28
+@+ 57 4
+o path 85.1 71.28 85.58 134.66
+o path = 134.66 = 135.14
+@+ 78 2
+o path 385.15 71.28 385.63 134.66
+@+ 83 2
+
+=== tbf-rows
+--- word/footerdefault.xml = tbf-row-multi
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tbf-row-multi
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tbf-row-multi
+@@ 266 1
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+@@ 269 0
+</w:tc>
+</w:tr>
+@+ 259 5
+@@ 271 1
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@@ 274 0
+</w:tc>
+</w:tr>
+@+ 259 5
+@@ 276 1
+<w:t xml:space="preserve">linha 3 Hxg</w:t>
+@@ 279 0
+</w:tc>
+</w:tr>
+@+ 259 5
+@@ 281 1
+<w:t xml:space="preserve">linha 4 Hxg</w:t>
+@@ 284 0
+</w:tc>
+</w:tr>
+@+ 259 5
+@@ 286 1
+<w:t xml:space="preserve">linha 5 Hxg</w:t>
+@@ 289 0
+</w:tc>
+</w:tr>
+@+ 259 5
+@@ 291 1
+<w:t xml:space="preserve">linha 6 Hxg</w:t>
+@@ 294 0
+</w:tc>
+</w:tr>
+@+ 259 5
+@@ 296 1
+<w:t xml:space="preserve">linha 7 Hxg</w:t>
+@@ 299 0
+</w:tc>
+</w:tr>
+@+ 259 5
+@@ 301 1
+<w:t xml:space="preserve">linha 8 Hxg</w:t>
+--- !office < tbf-row-multi
+@@ 52 3
+l 688.9 90.74 145.08 = linha1Hxg
+l 702.1 = = = linha2Hxg
+l 715.18 = = = linha3Hxg
+@@ 61 2
+o path 85.1 678.58 85.58 691.3
+o path 385.15 = 385.63 =
+o path 85.1 691.3 85.58 691.78
+@+ 79 2
+o path 85.1 691.78 85.58 704.38
+o path 385.15 = 385.63 =
+o path 85.1 704.38 85.58 704.86
+@+ 79 2
+o path 85.1 704.86 85.58 717.58
+o path = 717.58 = 718.06
+@@ 65 2
+o path 385.15 704.86 385.63 717.58
+o path = 717.58 = 718.06
+@@ 70 6
+l 81.72 90.74 145.08 = linha4Hxg
+l 94.82 = = = linha5Hxg
+l 108.02 = = = linha6Hxg
+l 121.1 = = = linha7Hxg
+l 134.3 = = = linha8Hxg
+l 147.38 85.1 141.25 = DepoisHxg
+@@ 82 2
+o path 85.1 71.28 85.58 84.02
+o path 385.15 = 385.63 =
+o path 85.1 84.02 85.58 84.5
+@+ 79 2
+o path 85.1 84.5 85.58 97.22
+o path 385.15 = 385.63 =
+o path 85.1 97.22 85.58 97.7
+@+ 79 2
+o path 85.1 97.7 85.58 110.3
+o path 385.15 = 385.63 =
+o path 85.1 110.3 85.58 110.78
+@+ 79 2
+o path 85.1 110.78 85.58 123.5
+o path 385.15 = 385.63 =
+o path 85.1 123.5 85.58 123.98
+@+ 79 2
+o path 85.1 123.98 85.58 136.58
+o path = 136.58 = 137.06
+@@ 86 2
+o path 385.15 123.98 385.63 136.58
+o path = 136.58 = 137.06
+
+=== tbf-text
+--- word/footerdefault.xml = tbf-row-multi
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tbf-row-multi
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tbf-row-multi
+@@ 244 20
+@@ 266 1
+<w:t xml:space="preserve">texto 1 Hxg</w:t>
+@@ 271 1
+<w:t xml:space="preserve">texto 2 Hxg</w:t>
+@@ 276 1
+<w:t xml:space="preserve">texto 3 Hxg</w:t>
+@@ 281 1
+<w:t xml:space="preserve">texto 4 Hxg</w:t>
+@@ 286 1
+<w:t xml:space="preserve">texto 5 Hxg</w:t>
+@@ 291 1
+<w:t xml:space="preserve">texto 6 Hxg</w:t>
+@@ 296 1
+<w:t xml:space="preserve">texto 7 Hxg</w:t>
+@@ 301 1
+<w:t xml:space="preserve">texto 8 Hxg</w:t>
+@@ 304 3
+--- !office < tbf-rows
+@@ 52 3
+l 688.42 = 140.18 = texto1Hxg
+l 701.02 = = = texto2Hxg
+l 713.74 = = = texto3Hxg
+@@ 56 22
+@@ 79 40
+l 804.24 = 145.6 = RodapeHxg
+l 81.12 = 140.18 = texto4Hxg
+l 93.86 = = = texto5Hxg
+l 106.46 = = = texto6Hxg
+l 119.18 = = = texto7Hxg
+l 131.78 = = = texto8Hxg
+l 144.38 = 141.25 = DepoisHxg
+o image = = = =

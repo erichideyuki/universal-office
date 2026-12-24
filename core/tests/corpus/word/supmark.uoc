@@ -1,0 +1,137 @@
+uo-corpus 1
+
+=== sm-ar-sub-l240
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 355
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 370 5
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 376 2
+<w:vertAlign w:val="subscript"/>
+@@ 379 8
+@@ 388 7
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 412 5
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 418 2
+<w:vertAlign w:val="subscript"/>
+@@ 421 8
+@@ 430 7
+@@ 440 5
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@@ 446 2
+<w:vertAlign w:val="subscript"/>
+@@ 449 8
+@@ 458 7
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 83.9 85.1 148.8 14.04 AntesHxg
+l 116.18 = 143.41 = MeioHxg
+l 164.42 = 156.6 = DepoisHxg
+
+=== sm-ar-sub-l276
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = sm-ar-sub-l240
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sm-ar-sub-l240
+@@ 11 1
+<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>
+@@ 24 1
+<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>
+@@ 32 1
+<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>
+--- !office < sm-ar-sub-l240
+@@ 4 2
+l 118.58 = 143.41 = MeioHxg
+l 171.74 = 156.6 = DepoisHxg
+
+=== sm-ar-sup-l240
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = sm-ar-sub-l240
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sm-ar-sub-l240
+@@ 13 1
+<w:vertAlign w:val="superscript"/>
+@@ 26 1
+<w:vertAlign w:val="superscript"/>
+@@ 34 1
+<w:vertAlign w:val="superscript"/>
+--- !office = sm-ar-sub-l240
+
+=== sm-ar-sup-l276
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = sm-ar-sub-l240
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sm-ar-sub-l276
+@@ 13 1
+<w:vertAlign w:val="superscript"/>
+@@ 26 1
+<w:vertAlign w:val="superscript"/>
+@@ 34 1
+<w:vertAlign w:val="superscript"/>
+--- !office = sm-ar-sub-l276
+
+=== sm-cl-sub-l240
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sm-ar-sub-l240
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.12 11.04 AntesHxg
+l 108.14 = 126.85 = MeioHxg
+l 148.46 = 134.18 = DepoisHxg
+
+=== sm-cl-sub-l276
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sm-ar-sub-l276
+--- !office < sm-cl-sub-l240
+@@ 4 2
+l 110.18 = 126.85 = MeioHxg
+l 154.46 = 134.18 = DepoisHxg
+
+=== sm-cl-sup-l240
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sm-ar-sup-l240
+--- !office = sm-cl-sub-l240
+
+=== sm-cl-sup-l276
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sm-ar-sup-l276
+--- !office = sm-cl-sub-l276

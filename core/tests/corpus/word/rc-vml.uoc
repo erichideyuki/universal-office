@@ -1,0 +1,281 @@
+uo-corpus 1
+
+=== vm-gradient
+@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:r>
+<w:pict>
+<v:shapetype id="_x0000_t202" coordsize="21600,21600" o:spt="202" path="m,l,21600r21600,l21600,xe">
+<v:stroke joinstyle="miter"/>
+<v:path gradientshapeok="t" o:connecttype="rect"/>
+</v:shapetype>
+<v:shape id="_x0000_s1026" type="#_x0000_t202" alt="caixa" style="position:absolute;margin-left:100pt;margin-top:20pt;width:140pt;height:60pt;z-index:251659264;mso-position-horizontal-relative:text;mso-position-vertical-relative:text;mso-wrap-style:square" fillcolor="#fff">
+<v:fill color2="#8eaadb" angle="-45" focus="100%" type="gradient"/>
+<v:shadow on="t" opacity=".5" color="#000" offset="3pt,3pt"/>
+<v:textbox style="mso-fit-shape-to-text:f">
+<w:txbxContent>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Texto na caixa VML</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</v:textbox>
+<w10:wrap type="square" anchorx="margin"/>
+</v:shape>
+</w:pict>
+</w:r>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+</w:r>
+</w:p>
+@+ 16 2
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+@+ 29 4
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 500.01 = pedrasclarasdamargem,ondedoismeninoscontam
+l 110.3 = 486.73 = asavesquevoltam.Obarcoazulcruzaolagodevagar
+l 124.82 = 494.8 = enquantooventomudadeladoeatardecaisobreas
+l 139.22 = 500.01 = pedrasclarasdamargem,ondedoismeninoscontam
+l 153.74 = 486.73 = asavesquevoltam.Obarcoazulcruzaolagodevagar
+l 168.26 = 488.65 = enquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedois
+l 182.78 = 249.62 = meninoscontamasavesquevoltam.
+l 205.22 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 219.74 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 234.26 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 248.66 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+l 271.25 = 142.72 = Fimdoteste.
+l 105.26 192.65 279.02 = TextonacaixaVML
+o path 188.05 93.85 328.05 153.85 000000%128
+o path 185.05 90.85 325.05 150.85 FFFFFF
+o path 184.3 90.1 325.8 151.6 /000000
+
+=== vm-group
+@ why engine: the paragraph after a VML group with square wrap starts 0.8 pt lower
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < vm-gradient
+@@ 7 0
+<v:group id="_x0000_s1030" style="position:absolute;margin-left:60pt;margin-top:10pt;width:200pt;height:80pt;z-index:251661312" coordorigin="1000,1000" coordsize="4000,1600">
+<v:rect id="_x0000_s1031" style="position:absolute;left:1000;top:1000;width:2000;height:800" fillcolor="#8eaadb"/>
+@@ 11 4
+<v:shape id="_x0000_s1032" type="#_x0000_t202" style="position:absolute;left:3000;top:1400;width:2000;height:1200">
+<v:textbox>
+@@ 18 1
+<w:t xml:space="preserve">No grupo</w:t>
+@@ 23 1
+@@ 25 0
+<w10:wrap type="topAndBottom"/>
+</v:group>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 172.1 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 186.5 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 201.02 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 215.54 = 502.26 = ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoo
+l 230.06 = 475.36 = ventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninos
+l 244.46 = 208.61 = contamasavesquevoltam.
+l 267.05 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 281.57 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 295.97 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 310.49 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+l 333.05 = 142.72 = Fimdoteste.
+l 115.34 252.65 293.97 = Nogrupo
+o path 145.05 80.85 245.05 120.85 8EAADB
+o path 144.3 80.1 245.8 121.6 /000000
+o path 245.05 100.85 345.05 160.85 FFFFFF
+o path 244.3 100.1 345.8 161.6 /000000
+
+=== vm-hr
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < vm-group
+@@ 7 19
+<v:rect id="_x0000_i1025" style="width:0;height:1.5pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0" stroked="f"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 95.78 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 110.3 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 124.82 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 139.22 = 502.26 = ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoo
+l 153.74 = 475.36 = ventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninos
+l 168.26 = 208.61 = contamasavesquevoltam.
+l 190.7 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 205.22 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 219.74 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 234.26 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+l 256.7 = 142.72 = Fimdoteste.
+o path 85.1 80.15 510.25 81.7 A0A0A0
+o path = 80.16 85.34 80.4 =
+o path = = = = =
+o path 85.34 = 510.09 = =
+o path 510.1 = 510.34 = E3E3E3
+o path = = = = A0A0A0
+o path 85.1 80.4 85.34 81.48 =
+o path 510.1 = 510.34 = E3E3E3
+o path 85.1 81.48 85.34 81.72 A0A0A0
+o path = = = = E3E3E3
+o path 85.34 = 510.09 = =
+o path 510.1 = 510.34 = =
+o path = = = = =
+
+=== vm-line
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < vm-hr
+@@ 7 1
+<v:line id="_x0000_s1028" style="position:absolute;z-index:251660288" from="10pt,30pt" to="300pt,30pt" strokecolor="#c00000" strokeweight="1.5pt"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 110.3 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 124.82 = 502.26 = ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoo
+l 139.22 = 475.36 = ventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninos
+l 153.74 = 208.61 = contamasavesquevoltam.
+l 176.3 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 190.7 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 205.22 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 219.74 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+l 242.18 = 142.72 = Fimdoteste.
+o path 93.55 99.35 386.55 102.35 /C00000
+
+=== vm-path
+@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < vm-gradient
+@@ 7 16
+<v:shape id="_x0000_s1029" style="position:absolute;margin-left:100pt;margin-top:20pt;width:140pt;height:60pt;z-index:251659264;mso-position-horizontal-relative:text;mso-position-vertical-relative:text" coordsize="100,100" path="m50,l100,100,,100xe" fillcolor="#c5e0b3">
+<v:path arrowok="t"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < vm-gradient
+@@ 4 5
+l 95.78 = 498.45 = pedrasclarasdamargem,ondedoismeninoscontam
+l 110.3 = 485.17 = asavesquevoltam.Obarcoazulcruzaolagodevagar
+l 124.82 = 493.24 = enquantooventomudadeladoeatardecaisobreas
+l 139.22 = 498.45 = pedrasclarasdamargem,ondedoismeninoscontam
+l 153.74 = 485.17 = asavesquevoltam.Obarcoazulcruzaolagodevagar
+@@ 16 4
+o path 185.05 90.85 325.05 150.85 C5E0B3
+o path 183.02 89.79 327.08 151.6 /000000
+
+=== vm-rect-nofill
+@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < vm-path
+@@ 7 2
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:20pt;width:140pt;height:60pt;z-index:251659264;mso-position-horizontal-relative:text;mso-position-vertical-relative:text" filled="f" stroked="f">
+@@ 10 1
+</v:rect>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < vm-path
+@@ 4 5
+l 95.78 = 509.51 = pedrasclarasdamargem,ondedoismeninoscontamas
+l 110.3 = 473.89 = avesquevoltam.Obarcoazulcruzaolagodevagar
+l 124.82 = 491.8 = enquantooventomudadeladoeatardecaisobreas
+l 139.22 = 509.51 = pedrasclarasdamargem,ondedoismeninoscontamas
+l 153.74 = 473.89 = avesquevoltam.Obarcoazulcruzaolagodevagar
+@@ 16 2
+
+=== vm-rect
+@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < vm-rect-nofill
+@@ 7 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:20pt;width:140pt;height:60pt;z-index:251659264;mso-position-horizontal-relative:text;mso-position-vertical-relative:text" fillcolor="#ffe599" strokecolor="#7f6000" strokeweight="2pt">
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < vm-path
+@@ 16 2
+o path 185.05 90.85 325.05 150.85 FFE599
+o path 183.05 88.85 327.05 152.85 /7F6000
+
+=== vm-textbox-fit
+@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < vm-gradient
+@@ 11 4
+<v:shape id="_x0000_s1026" type="#_x0000_t202" alt="caixa" style="position:absolute;margin-left:100pt;margin-top:20pt;width:140pt;height:60pt;z-index:251659264;mso-position-horizontal-relative:text;mso-position-vertical-relative:text;mso-wrap-style:square" strokeweight=".5pt">
+<v:textbox style="mso-fit-shape-to-text:t">
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < vm-hr
+@@ 3 6
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 497.73 = pedrasclarasdamargem,ondedoismeninoscontam
+l 110.3 = 484.45 = asavesquevoltam.Obarcoazulcruzaolagodevagar
+l 124.82 = 492.52 = enquantooventomudadeladoeatardecaisobreas
+l 139.22 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 153.74 = 501.69 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 168.26 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+@@ 14 13
+l 105.14 192.53 278.9 = TextonacaixaVML
+o path 185.05 90.85 325.05 121.05 FFFFFF
+o path 184.55 90.35 325.55 121.55 /000000
+
+=== vm-textbox
+@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < vm-gradient
+@@ 11 3
+<v:shape id="_x0000_s1026" type="#_x0000_t202" alt="caixa" style="position:absolute;margin-left:100pt;margin-top:20pt;width:140pt;height:60pt;z-index:251659264;mso-position-horizontal-relative:text;mso-position-vertical-relative:text;mso-wrap-style:square" strokecolor="#1f3864" strokeweight="1.5pt">
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < vm-gradient
+@@ 4 5
+l 95.78 = 497.73 = pedrasclarasdamargem,ondedoismeninoscontam
+l 110.3 = 484.45 = asavesquevoltam.Obarcoazulcruzaolagodevagar
+l 124.82 = 492.52 = enquantooventomudadeladoeatardecaisobreas
+l 139.22 = 497.73 = pedrasclarasdamargem,ondedoismeninoscontam
+l 153.74 = 484.45 = asavesquevoltam.Obarcoazulcruzaolagodevagar
+@@ 16 2
+l 105.62 193.01 279.38 = TextonacaixaVML
+@@ 19 1
+o path 183.55 89.35 326.55 152.35 /1F3864

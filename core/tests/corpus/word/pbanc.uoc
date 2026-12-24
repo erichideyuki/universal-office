@@ -1,0 +1,248 @@
+uo-corpus 1
+
+=== pa14-parnone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 369
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 384 2
+@@ 389 5
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 395 7
+@@ 403 5
+<w:br w:type="page"/>
+@@ 409 7
+@@ 417 7
+<mc:AlternateContent>
+<mc:Choice Requires="wps">
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="7" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>4100000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>100000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1200000" cy="381000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="7" name="Caixa"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1200000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 426 2
+@@ 431 5
+<w:t xml:space="preserve">Par</w:t>
+@@ 438 12
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0"/>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</mc:Choice>
+</mc:AlternateContent>
+@@ 454 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 459 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Mais Hxg</w:t>
+@@ 482 1
+<w:pgMar w:top="1000" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 60.36 85.1 135.25 11.04 AntesHxg
+l 72.96 = 134.67 = TextoHxg
+l 81.12 323.11 340.4 = Par
+o path 322.3 70 417.75 101 /000000
+page 595.32 841.92
+l 60.36 85.1 141.25 = DepoisHxg
+l 72.96 = 130.32 = MaisHxg
+
+=== pa14-parsq
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < pa14-parnone
+@@ 23 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="8" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 26 1
+<wp:posOffset>4400000</wp:posOffset>
+@@ 33 2
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="8" name="Caixa"/>
+@@ 62 1
+<w:t xml:space="preserve">Sq</w:t>
+--- !office < pa14-parnone
+@@ 5 2
+l 81.12 346.75 359.41 = Sq
+o path 345.95 70 441.4 101 /000000
+
+=== pa14-pgnone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < pa14-parnone
+@@ 23 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="6" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 26 1
+<wp:posOffset>3800000</wp:posOffset>
+@@ 28 2
+<wp:positionV relativeFrom="page">
+<wp:posOffset>9000000</wp:posOffset>
+@@ 34 1
+<wp:docPr id="6" name="Caixa"/>
+@@ 62 1
+<w:t xml:space="preserve">Pg</w:t>
+--- !office < pa14-parsq
+@@ 5 2
+l 719.26 299.45 312.17 = Pg
+o path 298.7 708.15 394.15 739.15 /000000
+
+=== pa14-two
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < pa14-pgnone
+@@ 23 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="9" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 26 1
+<wp:posOffset>4700000</wp:posOffset>
+@@ 34 1
+<wp:docPr id="9" name="Caixa"/>
+@@ 62 1
+<w:t xml:space="preserve">Aa</w:t>
+@+ 63 13
+@+ 19 4
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="10" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 24 2
+<wp:posOffset>5000000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>200000</wp:posOffset>
+@+ 30 4
+<wp:docPr id="10" name="Caixa"/>
+@+ 35 27
+<w:t xml:space="preserve">Bb</w:t>
+--- !office < pa14-pgnone
+@@ 5 2
+l 719.26 370.39 383.38 = Aa
+l 88.94 394.03 407.04 = Bb
+o path 369.55 708.15 465 739.15 /000000
+o path 393.2 77.85 488.65 108.85 =
+
+=== pa15-parnone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pa14-parnone
+@@ 23 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 26 1
+<wp:posOffset>2600000</wp:posOffset>
+@@ 34 1
+<wp:docPr id="2" name="Caixa"/>
+--- !office < pa14-two
+@@ 5 4
+l 81.24 205.01 222.3 = Par
+o path 204.2 70 299.65 101 /000000
+
+=== pa15-parsq
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pa14-parsq
+@@ 23 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="3" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 26 1
+<wp:posOffset>2900000</wp:posOffset>
+@@ 34 1
+<wp:docPr id="3" name="Caixa"/>
+--- !office < pa15-parnone
+@@ 5 2
+l 81.24 228.65 241.31 = Sq
+o path 227.8 70 323.25 101 /000000
+
+=== pa15-pgnone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pa14-pgnone
+@@ 23 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="1" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 26 1
+<wp:posOffset>2300000</wp:posOffset>
+@@ 34 1
+<wp:docPr id="1" name="Caixa"/>
+--- !office < pa15-parsq
+@@ 5 2
+l 719.38 181.34 194.06 = Pg
+o path 180.6 708.15 276.05 739.15 /000000
+
+=== pa15-two
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pa14-two
+@@ 23 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="4" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 26 1
+<wp:posOffset>3200000</wp:posOffset>
+@@ 34 1
+<wp:docPr id="4" name="Caixa"/>
+@@ 80 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="5" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 83 1
+<wp:posOffset>3500000</wp:posOffset>
+@@ 91 1
+<wp:docPr id="5" name="Caixa"/>
+--- !office < pa15-pgnone
+@@ 5 2
+l 719.38 252.29 265.28 = Aa
+l 89.06 275.81 288.82 = Bb
+o path 251.45 708.15 346.9 739.15 /000000
+o path 275.05 77.85 370.5 108.85 =

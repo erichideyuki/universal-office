@@ -1,0 +1,929 @@
+uo-corpus 1
+
+=== lc-body-2l-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">antes</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">paragrafo com duas caixas </w:t>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>50038</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>29972</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1320800" cy="461010"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1320800" cy="461010"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx id="1">
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@+ 12 3
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 16 5
+<wp:posOffset>571500</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1320800" cy="1524000"/>
+@+ 24 2
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+@+ 27 8
+<a:ext cx="1320800" cy="1524000"/>
+@+ 36 11
+<wps:linkedTxbx id="1" seq="1"/>
+@+ 56 12
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+@+ 115 4
+@+ 117 6
+<w:r>
+<w:t xml:space="preserve">depois</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 93.86 202.01 333.7 = paragrafocomduascaixas
+l 182.42 = 234.01 = depois
+l 99.98 96.38 169.35 = Registroúltimo
+l 112.7 = 155.78 = técnicaserá
+l 142.7 = 173.64 = clienteumaque
+l 155.3 = 166.36 = relatórioprazo
+l 168.02 = 156.64 = atendimento
+l 180.62 = 183.19 = informaçãoasem
+l 193.34 = 175.66 = àperíododados
+l 205.94 = 135.75 = contrato
+l 218.54 = 177.44 = procedimentoos
+l 231.26 = 163.82 = deéempresa
+l 243.86 = 147.9 = segurança
+l 256.58 = 163.4 = operaçãonão
+l 269.21 = 159.64 = documentoo
+l 281.81 = 168.76 = análiseserviço
+l 294.53 = 168.19 = áreaexecução
+l 307.13 = 166.22 = processopara
+l 319.85 = 143.58 = qualidade
+l 332.45 = 183.54 = aprovaçãogestão
+l 345.05 = 135.15 = controle
+l 357.77 = 155.09 = responsável
+l 370.37 = 165.45 = conformecom
+l 383.09 = 165.12 = registroúltimo
+l 395.69 = 155.78 = técnicaserá
+l 408.29 = 173.64 = clienteumaque
+l 421.01 = 166.36 = relatórioprazo
+l 433.61 = 156.64 = atendimento
+l 446.35 = 183.19 = informaçãoasem
+l 458.95 = 175.66 = àperíododados
+l 471.67 = 135.75 = contrato
+l 484.27 = 177.44 = procedimentoos
+l 496.87 = 110.69 = de.
+o path 88.45 85.35 193.45 122.65 /000000
+o path = 128 = 249 =
+
+=== lc-body-2l
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-body-2l-c12
+--- !office < lc-body-2l-c12
+@@ 27 1
+l 383.09 = 165.13 = registroúltimo
+
+=== lc-body-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-body-2l-c12
+@@ 23 1
+<wp:extent cx="1320800" cy="299974"/>
+@@ 35 1
+<a:ext cx="1320800" cy="299974"/>
+@@ 51 1
+<w:t xml:space="preserve">primeira caixa com um texto longo que continua na segunda caixa encadeada</w:t>
+@@ 76 1
+<wp:posOffset>499999</wp:posOffset>
+@@ 78 1
+<wp:extent cx="1320800" cy="400050"/>
+@@ 90 1
+<a:ext cx="1320800" cy="400050"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 93.86 202.01 333.7 = paragrafocomduascaixas
+l 182.42 85.1 117.11 = depois
+l 99.98 96.38 164.91 = primeiracaixa
+l 137.06 = 162.02 = comumtexto
+l 149.66 = 144.28 = longoque
+l 162.38 = 153.38 = continuana
+l 174.98 = 167.45 = segundacaixa
+l 187.58 = 150.91 = encadeada
+o path 88.45 85.35 193.45 109.95 /000000
+o path = 122.35 = 154.85 =
+
+=== lc-body-long-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-body-2l-c12
+@@ 23 1
+<wp:extent cx="1320800" cy="299974"/>
+@@ 35 1
+<a:ext cx="1320800" cy="299974"/>
+@@ 76 1
+<wp:posOffset>499999</wp:posOffset>
+@@ 78 1
+<wp:extent cx="1320800" cy="1905000"/>
+@@ 90 1
+<a:ext cx="1320800" cy="1905000"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 93.86 202.01 333.7 = paragrafocomduascaixas
+l 182.42 = 234.01 = depois
+l 99.98 96.38 169.35 = Registroúltimo
+l 137.06 = 155.78 = técnicaserá
+l 149.66 = 173.64 = clienteumaque
+l 162.38 = 166.36 = relatórioprazo
+l 174.98 = 156.64 = atendimento
+l 187.58 = 183.19 = informaçãoasem
+l 200.3 = 175.66 = àperíododados
+l 212.9 = 135.75 = contrato
+l 225.62 = 177.44 = procedimentoos
+l 238.22 = 163.82 = deéempresa
+l 250.94 = 147.9 = segurança
+l 263.57 = 163.4 = operaçãonão
+l 276.17 = 159.64 = documentoo
+l 288.89 = 168.76 = análiseserviço
+l 301.49 = 168.19 = áreaexecução
+l 314.21 = 166.22 = processopara
+l 326.81 = 143.58 = qualidade
+l 339.41 = 183.54 = aprovaçãogestão
+l 352.13 = 135.15 = controle
+l 364.73 = 155.09 = responsável
+l 377.45 = 165.45 = conformecom
+l 390.05 = 165.12 = registroúltimo
+l 402.65 = 155.78 = técnicaserá
+l 415.37 = 173.64 = clienteumaque
+l 427.97 = 166.36 = relatórioprazo
+l 440.71 = 156.64 = atendimento
+l 453.31 = 183.19 = informaçãoasem
+l 465.91 = 175.66 = àperíododados
+l 478.63 = 135.75 = contrato
+l 491.23 = 177.44 = procedimentoos
+l 503.95 = 110.69 = de.
+o path 88.45 85.35 193.45 109.95 /000000
+o path = 122.35 = 273.35 =
+
+=== lc-body-long
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-body-long-c12
+--- !office = lc-body-long-c12
+
+=== lc-body
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-body-c12
+--- !office = lc-body-c12
+
+=== lc-cell-2l-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-body-2l-c12
+@@ 9 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4252"/>
+<w:gridCol w:w="4252"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4252" w:type="dxa"/>
+</w:tcPr>
+@@ 11 1
+<w:t xml:space="preserve">celula com duas caixas </w:t>
+@@ 128 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4252" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">celula 01</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 94.34 202.01 281.16 = celulacomduas
+l 106.94 = 232.83 = caixas
+l 94.34 297.65 341.16 = celula01
+l 259.82 85.1 117.11 = depois
+l 100.58 96.38 169.35 = Registroúltimo
+l 113.18 = 155.78 = técnicaserá
+l 143.18 = 173.64 = clienteumaque
+l 155.78 = 166.36 = relatórioprazo
+l 168.5 = 156.64 = atendimento
+l 181.1 = 183.19 = informaçãoasem
+l 193.82 = 175.66 = àperíododados
+l 206.42 = 135.75 = contrato
+l 219.14 = 177.44 = procedimentoos
+l 231.74 = 163.82 = deéempresa
+l 244.34 = 147.9 = segurança
+l 257.06 = 163.4 = operaçãonão
+l 269.69 = 159.64 = documentoo
+l 282.41 = 168.76 = análiseserviço
+l 295.01 = 168.19 = áreaexecução
+l 307.61 = 166.22 = processopara
+l 320.33 = 143.58 = qualidade
+l 332.93 = 183.54 = aprovaçãogestão
+l 345.65 = 135.15 = controle
+l 358.25 = 155.09 = responsável
+l 370.85 = 165.45 = conformecom
+l 383.57 = 165.12 = registroúltimo
+l 396.17 = 155.78 = técnicaserá
+l 408.89 = 173.64 = clienteumaque
+l 421.49 = 166.36 = relatórioprazo
+l 434.09 = 156.64 = atendimento
+l 446.83 = 183.19 = informaçãoasem
+l 459.43 = 175.66 = àperíododados
+l 472.15 = 135.75 = contrato
+l 484.75 = 177.44 = procedimentoos
+l 497.47 = 110.69 = de.
+o path 79.46 83.54 79.94 84.02
+o path = = = =
+o path 79.94 = 292.12 =
+o path 292.13 = 292.61 =
+o path 292.61 = 504.7 =
+o path 504.7 = 505.18 =
+o path = = = =
+o path 79.46 84.02 79.94 249.02
+o path = 249.02 = 249.5
+@+ 40 2
+o path 292.13 84.02 292.61 249.02
+o path = 249.02 = 249.5
+o path 292.61 = 504.7 =
+o path 504.7 84.02 505.18 249.02
+@+ 47 2
+o path 88.45 85.85 193.45 123.15 /000000
+o path = 128.5 = 249.5 =
+
+=== lc-cell-2l
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-cell-2l-c12
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 94.34 207.65 286.8 = celulacomduas
+l 106.94 = 238.47 = caixas
+l 94.34 303.17 346.68 = celula01
+l 259.82 85.1 117.11 = depois
+l 100.58 102.02 174.98 = Registroúltimo
+l 113.18 = 161.42 = técnicaserá
+l 143.18 = 179.28 = clienteumaque
+l 155.78 = 171.99 = relatórioprazo
+l 168.5 = 162.28 = atendimento
+l 181.1 = 188.83 = informaçãoasem
+l 193.82 = 181.3 = àperíododados
+l 206.42 = 141.39 = contrato
+l 219.14 = 183.08 = procedimentoos
+l 231.74 = 169.45 = deéempresa
+l 244.34 = 153.53 = segurança
+l 257.06 = 169.03 = operaçãonão
+l 269.69 = 165.28 = documentoo
+l 282.41 = 174.4 = análiseserviço
+l 295.01 = 173.82 = áreaexecução
+l 307.61 = 171.86 = processopara
+l 320.33 = 149.22 = qualidade
+l 332.93 = 189.18 = aprovaçãogestão
+l 345.65 = 140.78 = controle
+l 358.25 = 160.73 = responsável
+l 370.85 = 171.09 = conformecom
+l 383.57 = 170.77 = registroúltimo
+l 396.17 = 161.42 = técnicaserá
+l 408.89 = 179.28 = clienteumaque
+l 421.49 = 171.99 = relatórioprazo
+l 434.09 = 162.28 = atendimento
+l 446.83 = 188.83 = informaçãoasem
+l 459.43 = 181.3 = àperíododados
+l 472.15 = 141.39 = contrato
+l 484.75 = 183.08 = procedimentoos
+l 497.47 = 116.32 = de.
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 84.02 85.58 249.02
+o path = 249.02 = 249.5
+@+ 40 2
+o path 297.53 84.02 298.01 249.02
+o path = 249.02 = 249.5
+o path 298.01 = 509.86 =
+o path 509.86 84.02 510.34 249.02
+@+ 47 2
+o path 94.1 85.85 199.1 123.15 /000000
+o path = 128.5 = 249.5 =
+
+=== lc-cell-2p-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-cell-2l-c12
+@@ 45 1
+<wp:extent cx="1320800" cy="299974"/>
+@@ 57 1
+<a:ext cx="1320800" cy="299974"/>
+@@ 73 1
+<w:t xml:space="preserve">curto</w:t>
+@@ 76 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">primeira caixa com um texto longo que continua na segunda caixa encadeada</w:t>
+</w:r>
+</w:p>
+@@ 98 1
+<wp:posOffset>499999</wp:posOffset>
+@@ 100 1
+<wp:extent cx="1320800" cy="400050"/>
+@@ 112 1
+<a:ext cx="1320800" cy="400050"/>
+--- !office < lc-cell-2l-c12
+@@ 7 32
+l 195.98 85.1 117.11 = depois
+l 100.58 96.38 120.53 = curto
+l 137.54 = 164.91 = primeiracaixa
+l 150.14 = 162.02 = comumtexto
+l 162.86 = 144.28 = longoque
+l 175.46 = 153.38 = continuana
+l 188.18 = 167.45 = segundacaixa
+l 200.78 = 150.91 = encadeada
+@@ 46 2
+o path 79.46 84.02 79.94 185.18
+o path = 185.18 = 185.66
+@@ 50 2
+o path 292.13 84.02 292.61 185.18
+o path = 185.18 = 185.66
+@@ 53 2
+o path 504.7 84.02 505.18 185.18
+o path = 185.18 = 185.66
+@@ 56 2
+o path 88.45 85.85 193.45 110.45 /000000
+o path = 122.85 = 155.35 =
+
+=== lc-cell-2p
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-cell-2p-c12
+--- !office < lc-cell-2l
+@@ 7 32
+l 195.98 85.1 117.11 = depois
+l 100.58 102.02 126.16 = curto
+l 137.54 = 170.55 = primeiracaixa
+l 150.14 = 167.65 = comumtexto
+l 162.86 = 149.91 = longoque
+l 175.46 = 159.02 = continuana
+l 188.18 = 173.08 = segundacaixa
+l 200.78 = 156.55 = encadeada
+@@ 46 2
+o path 85.1 84.02 85.58 185.18
+o path = 185.18 = 185.66
+@@ 50 2
+o path 297.53 84.02 298.01 185.18
+o path = 185.18 = 185.66
+@@ 53 2
+o path 509.86 84.02 510.34 185.18
+o path = 185.18 = 185.66
+@@ 56 2
+o path 94.1 85.85 199.1 110.45 /000000
+o path = 122.85 = 155.35 =
+
+=== lc-cell-3-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-cell-2l-c12
+@@ 45 1
+<wp:extent cx="1320800" cy="299974"/>
+@@ 57 1
+<a:ext cx="1320800" cy="299974"/>
+@@ 98 1
+<wp:posOffset>499999</wp:posOffset>
+@@ 100 1
+<wp:extent cx="1320800" cy="299974"/>
+@@ 112 1
+<a:ext cx="1320800" cy="299974"/>
+@@ 125 0
+@+ 78 14
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251661312" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 93 5
+<wp:posOffset>889000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1320800" cy="762000"/>
+@+ 101 2
+<wp:docPr id="103" name="Caixa de Texto 3"/>
+@+ 104 8
+<a:ext cx="1320800" cy="762000"/>
+@+ 113 11
+<wps:linkedTxbx id="1" seq="2"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 94.34 202.01 281.16 = celulacomduas
+l 106.94 = 232.83 = caixas
+l 94.34 297.65 341.16 = celula01
+l 224.78 85.1 117.11 = depois
+l 100.58 96.38 169.35 = Registroúltimo
+l 137.54 = 155.78 = técnicaserá
+l 168.14 = 173.64 = clienteumaque
+l 180.86 = 166.36 = relatórioprazo
+l 193.46 = 156.64 = atendimento
+l 206.18 = 183.19 = informaçãoasem
+l 218.78 = 175.66 = àperíododados
+l 231.38 = 135.75 = contrato
+l 244.1 = 177.44 = procedimentoos
+l 256.7 = 163.82 = deéempresa
+l 269.45 = 147.9 = segurança
+l 282.05 = 163.4 = operaçãonão
+l 294.65 = 159.64 = documentoo
+l 307.37 = 168.76 = análiseserviço
+l 319.97 = 168.19 = áreaexecução
+l 332.69 = 166.22 = processopara
+l 345.29 = 143.58 = qualidade
+l 358.01 = 183.54 = aprovaçãogestão
+l 370.61 = 135.15 = controle
+l 383.21 = 155.09 = responsável
+l 395.93 = 165.45 = conformecom
+l 408.53 = 165.12 = registroúltimo
+l 421.25 = 155.78 = técnicaserá
+l 433.85 = 173.64 = clienteumaque
+l 446.47 = 166.36 = relatórioprazo
+l 459.19 = 156.64 = atendimento
+l 471.79 = 183.19 = informaçãoasem
+l 484.51 = 175.66 = àperíododados
+l 497.11 = 135.75 = contrato
+l 509.71 = 177.44 = procedimentoos
+l 522.43 = 110.69 = de.
+o path 79.46 83.54 79.94 84.02
+o path = = = =
+o path 79.94 = 292.12 =
+o path 292.13 = 292.61 =
+o path 292.61 = 504.7 =
+o path 504.7 = 505.18 =
+o path = = = =
+o path 79.46 84.02 79.94 213.98
+o path = 213.98 = 214.46
+@+ 40 2
+o path 292.13 84.02 292.61 213.98
+o path = 213.98 = 214.46
+o path 292.61 = 504.7 =
+o path 504.7 84.02 505.18 213.98
+@+ 47 2
+o path 88.45 85.85 193.45 110.45 /000000
+o path = 122.85 = 147.45 =
+o path = 153.5 = 214.5 =
+
+=== lc-cell-3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-cell-3-c12
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 94.34 207.65 286.8 = celulacomduas
+l 106.94 = 238.47 = caixas
+l 94.34 303.17 346.68 = celula01
+l 224.78 85.1 117.11 = depois
+l 100.58 102.02 174.98 = Registroúltimo
+l 137.54 = 161.42 = técnicaserá
+l 168.14 = 179.28 = clienteumaque
+l 180.86 = 171.99 = relatórioprazo
+l 193.46 = 162.28 = atendimento
+l 206.18 = 188.83 = informaçãoasem
+l 218.78 = 181.3 = àperíododados
+l 231.38 = 141.39 = contrato
+l 244.1 = 183.08 = procedimentoos
+l 256.7 = 169.45 = deéempresa
+l 269.45 = 153.53 = segurança
+l 282.05 = 169.03 = operaçãonão
+l 294.65 = 165.28 = documentoo
+l 307.37 = 174.4 = análiseserviço
+l 319.97 = 173.82 = áreaexecução
+l 332.69 = 171.86 = processopara
+l 345.29 = 149.22 = qualidade
+l 358.01 = 189.18 = aprovaçãogestão
+l 370.61 = 140.78 = controle
+l 383.21 = 160.73 = responsável
+l 395.93 = 171.09 = conformecom
+l 408.53 = 170.77 = registroúltimo
+l 421.25 = 161.42 = técnicaserá
+l 433.85 = 179.28 = clienteumaque
+l 446.47 = 171.99 = relatórioprazo
+l 459.19 = 162.28 = atendimento
+l 471.79 = 188.83 = informaçãoasem
+l 484.51 = 181.3 = àperíododados
+l 497.11 = 141.39 = contrato
+l 509.71 = 183.08 = procedimentoos
+l 522.43 = 116.32 = de.
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 84.02 85.58 213.98
+o path = 213.98 = 214.46
+@+ 40 2
+o path 297.53 84.02 298.01 213.98
+o path = 213.98 = 214.46
+o path 298.01 = 509.86 =
+o path 509.86 84.02 510.34 213.98
+@+ 47 2
+o path 94.1 85.85 199.1 110.45 /000000
+o path = 122.85 = 147.45 =
+o path = 153.5 = 214.5 =
+
+=== lc-cell-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-cell-2p-c12
+@@ 73 5
+--- !office < lc-cell-2p-c12
+@@ 8 7
+l 100.58 96.38 164.91 = primeiracaixa
+l 137.54 = 162.02 = comumtexto
+l 150.14 = 144.28 = longoque
+l 162.86 = 153.38 = continuana
+l 175.46 = 167.45 = segundacaixa
+l 188.18 = 150.91 = encadeada
+
+=== lc-cell-lic0-c12
+@ why engine: in mode 12, the table does not go to the right of a text box of its own cell with layoutInCell 0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-cell-c12
+@@ 37 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="0" allowOverlap="1">
+@@ 92 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="0" allowOverlap="1">
+--- !office < lc-body-c12
+@@ 4 2
+l 94.34 202.01 405.5 = celulacomduascaixascelula01
+l 183.38 85.1 117.11 = depois
+@@ 12 0
+o path 196.37 83.54 196.85 84.02
+o path = = = =
+o path 196.85 = 356.35 =
+o path 356.35 = 356.83 =
+o path 356.83 = 515.49 =
+o path 515.5 = 515.98 =
+o path = = = =
+o path 196.37 84.02 196.85 172.58
+o path = 172.58 = 173.06
+o path = = = =
+o path 196.85 = 356.35 =
+o path 356.35 84.02 356.83 172.58
+o path = 172.58 = 173.06
+o path 356.83 = 515.49 =
+o path 515.5 84.02 515.98 172.58
+o path = 172.58 = 173.06
+o path = = = =
+
+=== lc-cell-lic0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-cell-lic0-c12
+--- !office < lc-cell-2p
+@@ 6 1
+l 94.34 303.05 346.56 = celula01
+@@ 8 7
+l 100.58 102.02 170.55 = primeiracaixa
+l 137.54 = 167.65 = comumtexto
+l 150.14 = 149.91 = longoque
+l 162.86 = 159.02 = continuana
+l 175.46 = 173.08 = segundacaixa
+l 188.18 = 156.55 = encadeada
+
+=== lc-cell-long-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-cell-3-c12
+@@ 100 1
+<wp:extent cx="1320800" cy="1905000"/>
+@@ 112 1
+<a:ext cx="1320800" cy="1905000"/>
+@@ 125 47
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 94.34 202.01 281.16 = celulacomduas
+l 106.94 = 232.83 = caixas
+l 94.34 297.65 341.16 = celula01
+l 284.21 85.1 117.11 = depois
+l 100.58 96.38 169.35 = Registroúltimo
+l 137.54 = 155.78 = técnicaserá
+l 150.14 = 173.64 = clienteumaque
+l 162.86 = 166.36 = relatórioprazo
+l 175.46 = 156.64 = atendimento
+l 188.18 = 183.19 = informaçãoasem
+l 200.78 = 175.66 = àperíododados
+l 213.38 = 135.75 = contrato
+l 226.1 = 177.44 = procedimentoos
+l 238.7 = 163.82 = deéempresa
+l 251.42 = 147.9 = segurança
+l 264.05 = 163.4 = operaçãonão
+l 276.65 = 159.64 = documentoo
+l 289.37 = 168.76 = análiseserviço
+l 301.97 = 168.19 = áreaexecução
+l 314.69 = 166.22 = processopara
+l 327.29 = 143.58 = qualidade
+l 340.01 = 183.54 = aprovaçãogestão
+l 352.61 = 135.15 = controle
+l 365.21 = 155.09 = responsável
+l 377.93 = 165.45 = conformecom
+l 390.53 = 165.12 = registroúltimo
+l 403.25 = 155.78 = técnicaserá
+l 415.85 = 173.64 = clienteumaque
+l 428.45 = 166.36 = relatórioprazo
+l 441.19 = 156.64 = atendimento
+l 453.79 = 183.19 = informaçãoasem
+l 466.51 = 175.66 = àperíododados
+l 479.11 = 135.75 = contrato
+l 491.71 = 177.44 = procedimentoos
+l 504.43 = 110.69 = de.
+o path 79.46 83.54 79.94 84.02
+o path = = = =
+o path 79.94 = 292.12 =
+o path 292.13 = 292.61 =
+o path 292.61 = 504.7 =
+o path 504.7 = 505.18 =
+o path = = = =
+o path 79.46 84.03 79.94 273.41
+o path = 273.41 = 273.89
+@+ 40 2
+o path 292.13 84.03 292.61 273.41
+o path = 273.41 = 273.89
+o path 292.61 = 504.7 =
+o path 504.7 84.03 505.18 273.41
+@+ 47 2
+o path 88.45 85.85 193.45 110.45 /000000
+o path = 122.85 = 273.85 =
+
+=== lc-cell-long
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-cell-long-c12
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 94.34 207.65 286.8 = celulacomduas
+l 106.94 = 238.47 = caixas
+l 94.34 303.17 346.68 = celula01
+l 284.21 85.1 117.11 = depois
+l 100.58 102.02 174.98 = Registroúltimo
+l 137.54 = 161.42 = técnicaserá
+l 150.14 = 179.28 = clienteumaque
+l 162.86 = 171.99 = relatórioprazo
+l 175.46 = 162.28 = atendimento
+l 188.18 = 188.83 = informaçãoasem
+l 200.78 = 181.3 = àperíododados
+l 213.38 = 141.39 = contrato
+l 226.1 = 183.08 = procedimentoos
+l 238.7 = 169.45 = deéempresa
+l 251.42 = 153.53 = segurança
+l 264.05 = 169.03 = operaçãonão
+l 276.65 = 165.28 = documentoo
+l 289.37 = 174.4 = análiseserviço
+l 301.97 = 173.82 = áreaexecução
+l 314.69 = 171.86 = processopara
+l 327.29 = 149.22 = qualidade
+l 340.01 = 189.18 = aprovaçãogestão
+l 352.61 = 140.78 = controle
+l 365.21 = 160.73 = responsável
+l 377.93 = 171.09 = conformecom
+l 390.53 = 170.76 = registroúltimo
+l 403.25 = 161.42 = técnicaserá
+l 415.85 = 179.28 = clienteumaque
+l 428.45 = 171.99 = relatórioprazo
+l 441.19 = 162.28 = atendimento
+l 453.79 = 188.83 = informaçãoasem
+l 466.51 = 181.3 = àperíododados
+l 479.11 = 141.39 = contrato
+l 491.71 = 183.08 = procedimentoos
+l 504.43 = 116.32 = de.
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 84.03 85.58 273.41
+o path = 273.41 = 273.89
+@+ 40 2
+o path 297.53 84.03 298.01 273.41
+o path = 273.41 = 273.89
+o path 298.01 = 509.86 =
+o path 509.86 84.03 510.34 273.41
+@+ 47 2
+o path 94.1 85.85 199.1 110.45 /000000
+o path = 122.85 = 273.85 =
+
+=== lc-cell-nowc-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-cell-c12
+@@ 72 0
+<w:pPr>
+<w:widowControl w:val="0"/>
+</w:pPr>
+--- !office = lc-cell-c12
+
+=== lc-cell-nowc
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-cell-nowc-c12
+--- !office < lc-cell-lic0
+@@ 6 1
+l 94.34 303.17 346.68 = celula01
+
+=== lc-cell-tiny-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < lc-cell-c12
+@@ 45 1
+<wp:extent cx="1320800" cy="127000"/>
+@@ 57 1
+<a:ext cx="1320800" cy="127000"/>
+--- !office < lc-cell-c12
+@@ 5 1
+l 106.94 85.1 115.93 = caixas
+@@ 31 1
+o path 88.45 85.85 193.45 96.85 /000000
+
+=== lc-cell-tiny
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-cell-tiny-c12
+--- !office < lc-cell-nowc
+@@ 5 1
+l 106.94 90.74 121.57 = caixas
+@@ 31 1
+o path 94.1 85.85 199.1 96.85 /000000
+
+=== lc-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lc-cell-c12
+--- !office = lc-cell-nowc

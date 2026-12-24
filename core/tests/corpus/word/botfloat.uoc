@@ -1,0 +1,174 @@
+uo-corpus 1
+
+=== bf-behind
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:line="15424" w:lineRule="exact"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">topo Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:rPr>
+<w:sz w:val="11"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658241" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>4445000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>118745</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="381000" cy="147320"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapTopAndBottom/>
+<wp:docPr id="1" name="r1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="381000" cy="147320"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="808080"/>
+</a:solidFill>
+</wps:spPr>
+<wps:bodyPr/>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658242" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 21 2
+<wp:posOffset>4953000</wp:posOffset>
+@+ 24 7
+<wp:docPr id="2" name="r2"/>
+@+ 32 25
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658243" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 58 2
+<wp:posOffset>5461000</wp:posOffset>
+@+ 61 7
+<wp:docPr id="3" name="r3"/>
+@+ 69 25
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658244" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 21 5
+<wp:posOffset>379095</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="63500" cy="68580"/>
+@+ 103 2
+<wp:docPr id="4" name="r4"/>
+@+ 106 7
+<a:ext cx="63500" cy="68580"/>
+@+ 114 17
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658245" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 58 5
+@+ 137 5
+<wp:docPr id="5" name="r5"/>
+@+ 143 25
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658246" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 95 5
+@+ 174 5
+<wp:docPr id="6" name="r6"/>
+@+ 180 23
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:before="4"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="9"/>
+</w:rPr>
+<w:t xml:space="preserve">pequeno</w:t>
+@+ 239 4
+<w:sectPr>
+<w:type w:val="continuous"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="500" w:right="1701" w:bottom="280" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+@+ 246 3
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Secao dois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+@+ 256 5
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 642.1 85.1 128.56 11.04 topoHxg
+o path 350 805.55 380 817.15 808080
+o path 390 = 420 = =
+o path 430 = 460 = =
+o path 350 822.5 355 827.9 =
+o path 390 = 395 = =
+o path 430 = 435 = =
+page 595.32 841.92
+l 29.16 = 102.59 4.56 pequeno
+page 595.32 841.92
+l 35.28 = 161.53 11.04 SecaodoisHxg
+
+=== bf-front
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-behind
+@@ 20 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658247" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="7" name="r7"/>
+@@ 57 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658248" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 68 1
+<wp:docPr id="8" name="r8"/>
+@@ 94 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658249" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 105 1
+<wp:docPr id="9" name="r9"/>
+@@ 131 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658250" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 142 1
+<wp:docPr id="10" name="r10"/>
+@@ 168 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658251" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 179 1
+<wp:docPr id="11" name="r11"/>
+@@ 205 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658252" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 216 1
+<wp:docPr id="12" name="r12"/>
+--- !office = bf-behind

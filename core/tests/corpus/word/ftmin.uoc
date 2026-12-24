@@ -1,0 +1,428 @@
+uo-corpus 1
+
+=== ftm-body
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 242 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@+ 252 4
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="563"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2000" w:type="dxa"/>
+<w:vAlign w:val="center"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Coluna A</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+@+ 287 10
+<w:t xml:space="preserve">Coluna B</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="543"/>
+@+ 283 14
+<w:t xml:space="preserve">valor 1</w:t>
+@+ 298 16
+<w:t xml:space="preserve">texto inventado</w:t>
+@+ 315 4
+</w:tbl>
+<w:p>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 746.14 118.82 351.43 8.04 ColunaAColunaB
+o path 85.1 728.74 85.58 729.22
+o path = = = =
+o path 85.58 = 185.09 =
+o path 185.09 = 185.57 =
+o path 185.57 = 485.14 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 729.22 85.58 757.42
+o path = 757.42 = 757.9
+@+ 57 2
+o path 185.09 729.22 185.57 757.42
+o path = 757.42 = 757.9
+o path 185.57 = 485.14 =
+o path 485.14 729.22 485.62 757.42
+@+ 64 2
+page 595.32 841.92
+l 87.86 123.26 362.26 = valor1textoinventado
+l 121.94 85.1 141.25 11.04 DepoisHxg
+o path 85.1 70.8 85.58 71.28
+@+ 57 6
+o path 85.1 71.28 85.58 98.54
+o path = 98.54 = 99.02
+@+ 77 2
+o path 185.09 71.28 185.57 98.54
+o path = 98.54 = 99.02
+o path 185.57 = 485.14 =
+o path 485.14 71.28 485.62 98.54
+@+ 84 2
+
+=== ftm-min47
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ftm-body
+@@ 239 25
+@@ 266 0
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="960"/>
+--- !office < ftm-body
+@@ 50 27
+l 688.42 = 141.25 = DepoisHxg
+l 730.9 131.18 363.79 8.04 ColunaAColunaB
+l 759.1 135.62 374.64 = valor1textoinventado
+o path 97.46 713.5 97.94 713.98
+@@ 78 4
+o path 97.94 = 197.45 =
+o path 197.45 = 197.93 =
+o path 197.93 = 497.5 =
+o path 497.5 = 497.98 =
+@@ 83 2
+o path 97.46 713.98 97.94 742.06
+o path 197.45 = 197.93 =
+o path 497.5 = 497.98 =
+o path 97.46 742.06 97.94 742.54
+o path 97.94 = 197.45 =
+o path 197.45 = 197.93 =
+o path 197.93 = 497.5 =
+o path 497.5 = 497.98 =
+o path 97.46 742.54 97.94 769.78
+o path = 769.78 = 770.26
+@@ 86 6
+o path 97.94 = 197.45 =
+o path 197.45 742.54 197.93 769.78
+o path = 769.78 = 770.26
+o path 197.93 = 497.5 =
+o path 497.5 742.54 497.98 769.78
+o path = 769.78 = 770.26
+
+=== ftm-min48
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ftm-min47
+@@ 239 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftm-min47
+@@ 50 4
+l 675.82 = = = enchimento48Hxg
+l 743.62 131.18 363.79 8.04 ColunaAColunaB
+o path 97.46 726.1 97.94 726.58
+@@ 60 4
+o path 97.46 726.58 97.94 754.78
+o path = 754.78 = 755.26
+o path = = = =
+@@ 65 0
+o path 197.45 726.58 197.93 754.78
+o path = 754.78 = 755.26
+o path 197.93 = 497.5 =
+o path 497.5 726.58 497.98 754.78
+o path = 754.78 = 755.26
+o path = = = =
+page 595.32 841.92
+l 121.94 85.1 141.25 11.04 DepoisHxg
+l 87.86 135.62 374.64 8.04 valor1textoinventado
+o path 97.46 70.8 97.94 71.28
+@+ 70 2
+@@ 68 2
+@@ 71 0
+o path 97.46 71.28 97.94 98.54
+o path = 98.54 = 99.02
+o path = = = =
+@@ 72 2
+o path 197.45 71.28 197.93 98.54
+o path = 98.54 = 99.02
+@@ 75 2
+o path 497.5 71.28 497.98 98.54
+o path = 98.54 = 99.02
+
+=== ftm-min49
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ftm-min48
+@@ 244 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftm-min48
+@@ 51 2
+l 688.42 = = = enchimento49Hxg
+l 756.22 131.18 363.79 8.04 ColunaAColunaB
+o path 97.46 738.7 97.94 739.18
+@@ 59 2
+o path 97.46 739.18 97.94 767.38
+o path = 767.38 = 767.86
+@@ 63 2
+o path 197.45 739.18 197.93 767.38
+o path = 767.38 = 767.86
+@@ 66 2
+o path 497.5 739.18 497.98 767.38
+o path = 767.38 = 767.86
+
+=== ftm-none52
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ftm-body
+@@ 266 0
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="960"/>
+@@ 281 3
+@@ 320 3
+--- !office < ftm-min49
+@@ 52 2
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+page 595.32 841.92
+l 93.86 = 141.25 = DepoisHxg
+l 126.86 131.18 363.79 8.04 ColunaAColunaB
+l 136.58 135.62 374.64 = valor1textoinventado
+o path 97.46 118.82 97.94 119.3
+@@ 60 15
+o path 97.46 119.3 97.94 128.54
+o path 197.45 = 197.93 =
+o path 497.5 = 497.98 =
+o path 97.46 128.54 97.94 129.02
+@@ 79 3
+o path 97.46 129.02 97.94 138.26
+o path = 138.26 = 138.74
+@@ 84 2
+o path 197.45 129.02 197.93 138.26
+o path = 138.26 = 138.74
+@@ 87 2
+o path 497.5 129.02 497.98 138.26
+o path = 138.26 = 138.74

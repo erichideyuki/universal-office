@@ -1,0 +1,685 @@
+uo-corpus 1
+
+=== cb-emptysect-1col
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-2
+@@ 7 2
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 383
+<w:t xml:space="preserve">Antes da secao Hxg</w:t>
+@@ 398 3
+<w:spacing w:line="286" w:lineRule="auto"/>
+<w:sectPr>
+<w:pgSz w:w="11900" w:h="16838"/>
+<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="0" w:footer="0" w:gutter="0"/>
+<w:cols w:space="0"/>
+</w:sectPr>
+@@ 402 7
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Proxima secao Hxg</w:t>
+@@ 426 0
+<w:spacing w:line="282" w:lineRule="auto"/>
+@@ 427 4
+@@ 433 1
+@@ 435 8
+@@ 447 1
+@@ 449 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+@@ 454 3
+<w:sectPr>
+<w:type w:val="continuous"/>
+<w:pgSz w:w="11900" w:h="16838"/>
+<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="0" w:footer="0" w:gutter="0"/>
+<w:cols w:space="0"/>
+</w:sectPr>
+@@ 458 7
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 594.96 841.92
+l 81.6 72.02 150.27 9.96 AntesdasecaoHxg
+l 93.74 = 147.9 = ProximasecaoHxg
+l 106.82 = 522.05 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 122.66 = 522.36 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 138.38 = 522.54 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 154.22 = 447.35 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+page 595.32 841.92
+l 80.4 85.1 130.13 9.96 DepoisHxg
+
+=== cb-emptysect-2col
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-1col
+@@ 20 0
+<w:pPr>
+<w:spacing w:line="196" w:lineRule="exact"/>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+<w:sz w:val="24"/>
+</w:rPr>
+</w:pPr>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:line="0" w:lineRule="atLeast"/>
+<w:ind w:left="320"/>
+</w:pPr>
+@@ 21 1
+<w:t xml:space="preserve">IV.</w:t>
+@@ 26 0
+<w:spacing w:line="196" w:lineRule="exact"/>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+<w:sz w:val="24"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:br w:type="column"/>
+@+ 37 4
+@@ 45 1
+<w:cols w:num="2" w:space="0" w:equalWidth="0">
+<w:col w:w="660" w:space="360"/>
+<w:col w:w="8006"/>
+</w:cols>
+--- !office
+look
+page 594.96 841.92
+l 81.6 72.02 150.27 9.96 AntesdasecaoHxg
+l 103.58 87.98 522.76 11.04 IV.Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 120.26 123.02 522.82 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 135.98 = 522.4 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 151.82 = 522.34 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 167.54 = 290.66 = qualidadeaprovaçãogestãocontrole.
+page 595.32 841.92
+l 80.4 85.1 130.13 9.96 DepoisHxg
+
+=== cb-emptysect-after-sp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-1col
+@@ 5 0
+<w:pPr>
+<w:spacing w:after="400"/>
+</w:pPr>
+@@ 11 1
+@@ 20 0
+<w:pPr>
+<w:spacing w:before="100"/>
+</w:pPr>
+--- !office
+look
+page 594.96 841.92
+l 81.48 72.02 150.27 9.96 AntesdasecaoHxg
+l 118.7 = 147.9 = ProximasecaoHxg
+l 131.9 = 522.05 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 147.62 = 522.36 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 163.46 = 522.54 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 179.18 = 447.35 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+page 595.32 841.92
+l 80.4 85.1 130.13 9.96 DepoisHxg
+
+=== cb-emptysect-aftertbl-c11
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < cb-emptysect-1col
+@@ 6 1
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 9 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="5000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5000" w:type="dxa"/>
+</w:tcPr>
+@@ 10 0
+<w:r>
+<w:t xml:space="preserve">Celula Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+@@ 11 1
+--- !office
+look
+page 594.96 841.92
+l 81.6 72.02 112.5 9.96 AntesHxg
+l 94.34 = 114.08 = CelulaHxg
+l 107.06 = 147.9 = ProximasecaoHxg
+l 120.14 = 522.05 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 135.86 = 522.36 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 151.58 = 522.29 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 167.42 = 447.35 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+o path 66.62 84.26 316.63 84.74
+o path 65.9 96.98 = 97.46
+page 595.32 841.92
+l 80.4 85.1 130.13 9.96 DepoisHxg
+
+=== cb-emptysect-aftertbl-c14
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = cb-emptysect-aftertbl-c11
+--- !office = cb-emptysect-aftertbl-c11
+
+=== cb-emptysect-aftertbl
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cb-emptysect-aftertbl-c11
+--- !office
+look
+page 594.96 841.92
+l 81.6 72.02 112.5 9.96 AntesHxg
+l 94.34 77.42 119.48 = CelulaHxg
+l 119.18 72.02 147.9 = ProximasecaoHxg
+l 132.26 = 522.05 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 148.1 = 522.36 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 163.82 = 522.54 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 179.66 = 447.35 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+o path 72.02 84.26 322.03 84.74
+o path 71.3 96.98 = 97.46
+page 595.32 841.92
+l 80.4 85.1 130.13 9.96 DepoisHxg
+
+=== cb-emptysect-before-big
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-after-sp
+@@ 6 1
+<w:spacing w:after="100"/>
+@@ 23 1
+<w:spacing w:before="400"/>
+--- !office = cb-emptysect-after-sp
+
+=== cb-emptysect-big
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-1col
+@@ 11 1
+<w:rPr>
+<w:sz w:val="48"/>
+</w:rPr>
+--- !office = cb-emptysect-1col
+
+=== cb-emptysect-spacing
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-big
+@@ 11 3
+<w:spacing w:before="240" w:after="480"/>
+--- !office = cb-emptysect-1col
+
+=== cb-end-of-num
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-2col
+@@ 5 5
+@@ 11 1
+@@ 18 9
+@+ 5 3
+@@ 29 4
+@@ 36 9
+--- !office
+look
+page 594.96 841.92
+l 81.6 72.02 150.27 9.96 AntesdasecaoHxg
+l 93.74 = 81.96 = IV.
+l 106.82 123.02 522.76 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 122.66 = 522.82 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 138.38 = 522.4 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 154.22 = 522.34 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 169.94 = 290.66 = qualidadeaprovaçãogestãocontrole.
+page 595.32 841.92
+l 80.4 85.1 130.13 9.96 DepoisHxg
+
+=== cb-exact-mark
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-2col
+@@ 5 5
+@@ 11 1
+@@ 18 0
+@+ 5 3
+@@ 21 1
+<w:spacing w:line="213" w:lineRule="exact"/>
+@@ 31 1
+<w:ind w:left="440"/>
+@@ 39 1
+<w:spacing w:line="213" w:lineRule="exact"/>
+--- !office
+look
+page 594.96 841.92
+l 81.6 72.02 150.27 9.96 AntesdasecaoHxg
+l 104.42 93.98 522.76 11.04 IV.Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 121.1 123.02 522.82 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 136.82 = 522.4 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 152.66 = 522.34 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 168.38 = 290.66 = qualidadeaprovaçãogestãocontrole.
+page 595.32 841.92
+l 80.4 85.1 130.13 9.96 DepoisHxg
+
+=== cb-onecol-alone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-2col
+@@ 6 29
+<w:t xml:space="preserve">Primeira Hxg</w:t>
+@@ 38 7
+@@ 50 7
+@@ 58 4
+<w:t xml:space="preserve">Segunda pagina Hxg</w:t>
+@@ 65 13
+@@ 79 1
+<w:t xml:space="preserve">Mais Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.4 85.1 136.65 9.96 PrimeiraHxg
+page 595.32 841.92
+l 92.66 = 166.47 = SegundapaginaHxg
+l 104.9 = 121.87 = MaisHxg
+
+=== cb-onecol-end
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-onecol-alone
+@@ 8 2
+--- !office = cb-onecol-alone
+
+=== cb-par-sp-empty-text-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < cb-emptysect-aftertbl-c11
+@@ 9 16
+@@ 27 1
+<w:t xml:space="preserve">Paragrafo Hxg</w:t>
+@@ 30 3
+@@ 35 0
+<w:spacing w:before="120" w:after="120"/>
+@@ 43 3
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 49 5
+<w:spacing w:before="120" w:after="120"/>
+@@ 56 4
+<w:t xml:space="preserve">Texto depois Hxg</w:t>
+--- !office < cb-emptysect-aftertbl
+@@ 4 8
+l 93.74 = 128.7 = ParagrafoHxg
+l 124.22 = 141.15 = TextodepoisHxg
+@@ 13 1
+l 80.4 85.1 130.13 = DepoisHxg
+
+=== cb-par-sp-empty-text-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = cb-par-sp-empty-text-c11
+--- !office = cb-par-sp-empty-text-c11
+
+=== cb-par-sp-empty-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cb-par-sp-empty-text-c11
+--- !office = cb-par-sp-empty-text-c11
+
+=== cb-plain-mark
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-exact-mark
+@@ 17 13
+@@ 35 7
+--- !office = cb-end-of-num
+
+=== cb-seq-a0-e00-t6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-par-sp-empty-text-c11
+@@ 10 0
+<w:pPr>
+<w:spacing w:before="0" w:after="0"/>
+</w:pPr>
+@@ 16 1
+@@ 26 1
+<w:spacing w:before="0" w:after="0"/>
+@@ 31 1
+<w:spacing w:before="120" w:after="0"/>
+--- !office = cb-par-sp-empty-text-c11
+
+=== cb-seq-a0-e06-t0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-seq-a0-e00-t6
+@@ 28 1
+<w:spacing w:before="0" w:after="120"/>
+@@ 33 1
+<w:spacing w:before="0" w:after="0"/>
+--- !office = cb-par-sp-empty-text-c11
+
+=== cb-seq-a0-e60-t0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-seq-a0-e06-t0
+@@ 28 1
+<w:spacing w:before="120" w:after="0"/>
+--- !office = cb-par-sp-empty-text-c11
+
+=== cb-seq-a0-e66-t0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-seq-a0-e60-t0
+@@ 28 1
+<w:spacing w:before="120" w:after="120"/>
+--- !office < cb-par-sp-empty-text-c11
+@@ 5 1
+l 130.22 = 141.15 = TextodepoisHxg
+
+=== cb-seq-a10-e00-t0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-seq-a0-e66-t0
+@@ 11 1
+<w:spacing w:before="0" w:after="200"/>
+@@ 28 1
+<w:spacing w:before="0" w:after="0"/>
+--- !office < cb-seq-a0-e66-t0
+@@ 4 2
+l 93.86 = 128.7 = ParagrafoHxg
+l 128.18 = 141.15 = TextodepoisHxg
+
+=== cb-seq-a10-e66-t6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-seq-a0-e66-t0
+@@ 11 1
+<w:spacing w:before="0" w:after="200"/>
+@@ 33 1
+<w:spacing w:before="120" w:after="0"/>
+--- !office < cb-seq-a10-e00-t0
+@@ 5 1
+l 140.18 = 141.15 = TextodepoisHxg
+
+=== cb-sig2col-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < cb-exact-mark
+@@ 6 5
+<w:spacing w:before="240" w:after="240"/>
+@@ 13 1
+<w:t xml:space="preserve">Local e data Hxg</w:t>
+@@ 18 5
+<w:spacing w:before="240" w:after="240"/>
+@@ 27 2
+<w:spacing w:before="240" w:after="240"/>
+@+ 6 5
+@@ 30 3
+@@ 36 5
+<w:spacing w:before="240" w:after="240"/>
+@@ 43 1
+<w:t xml:space="preserve">Assinatura um Hxg</w:t>
+@@ 48 5
+<w:spacing w:before="240" w:after="240"/>
+@@ 55 4
+<w:t xml:space="preserve">Empresa Hxg</w:t>
+@@ 63 0
+<w:spacing w:before="240" w:after="240"/>
+@@ 68 2
+<w:col w:w="4000" w:space="660"/>
+<w:col w:w="4000"/>
+--- !office < cb-seq-a10-e66-t6
+@@ 3 3
+l 93.62 72.02 137.68 9.96 LocaledataHxg
+l 141.98 = 147.61 = AssinaturaumHxg
+l 166.22 = 124.49 = EmpresaHxg
+
+=== cb-sig2col-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cb-sig2col-c11
+--- !office = cb-sig2col-c11
+
+=== cb-tbl-sp-empty-text-c11
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < cb-emptysect-aftertbl-c11
+@@ 35 0
+<w:spacing w:before="120" w:after="120"/>
+@@ 43 3
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 49 5
+<w:spacing w:before="120" w:after="120"/>
+@@ 56 4
+<w:t xml:space="preserve">Texto depois Hxg</w:t>
+--- !office < cb-emptysect-aftertbl-c11
+@@ 5 5
+l 125.3 = 141.15 = TextodepoisHxg
+@@ 13 1
+l 80.4 85.1 130.13 = DepoisHxg
+
+=== cb-tbl-sp-empty-text-c14
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = cb-tbl-sp-empty-text-c11
+--- !office = cb-tbl-sp-empty-text-c11
+
+=== cb-tbl-sp-empty-text
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = cb-tbl-sp-empty-text-c11
+--- !office < cb-emptysect-aftertbl
+@@ 5 5
+l 149.42 72.02 141.15 = TextodepoisHxg
+@@ 13 1
+l 80.4 85.1 130.13 = DepoisHxg
+
+=== cb-tbl-sp-text
+@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-tbl-sp-empty-text-c11
+@@ 47 5
+--- !office < cb-tbl-sp-empty-text
+@@ 5 1
+l 131.3 72.02 141.15 = TextodepoisHxg
+
+=== cb-text-after
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-end-of-num
+@@ 23 0
+<w:r>
+<w:t xml:space="preserve">Texto na coluna larga Hxg</w:t>
+</w:r>
+--- !office < cb-end-of-num
+@@ 4 1
+l 93.74 = 226.92 = IV.TextonacolunalargaHxg
+
+=== cb-textsect-2col
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-2col
+@@ 5 5
+@@ 18 0
+<w:r>
+<w:t xml:space="preserve">Com texto Hxg</w:t>
+</w:r>
+--- !office < cb-text-after
+@@ 3 4
+l 81.6 72.02 131.21 9.96 ComtextoHxg
+l 105.98 87.98 522.76 11.04 IV.Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 122.54 123.02 522.82 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+@@ 8 1
+l 154.1 = 522.34 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+
+=== cb-textsect-after-sp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-emptysect-after-sp
+@@ 5 3
+@@ 9 1
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 14 0
+<w:spacing w:after="400"/>
+@@ 20 0
+<w:r>
+<w:t xml:space="preserve">Com texto Hxg</w:t>
+</w:r>
+--- !office
+look
+page 594.96 841.92
+l 81.6 72.02 112.5 9.96 AntesHxg
+l 93.74 = 131.21 = ComtextoHxg
+l 126.02 = 147.9 = ProximasecaoHxg
+l 139.1 = 522.05 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 154.82 = 522.36 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 170.66 = 522.54 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 186.38 = 447.35 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+page 595.32 841.92
+l 80.4 85.1 130.13 9.96 DepoisHxg
+
+=== cb-textsect-before-big
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-textsect-after-sp
+@@ 11 1
+<w:spacing w:after="100"/>
+@@ 24 1
+<w:spacing w:before="400"/>
+--- !office = cb-textsect-after-sp
+
+=== pb-onecol-end
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = cb-emptysect-1col
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cb-onecol-end
+@@ 9 1
+<w:br w:type="page"/>
+--- !office < cb-onecol-alone
+@@ 5 2
+l = = 166.47 = SegundapaginaHxg
+l 92.66 = 121.87 = MaisHxg

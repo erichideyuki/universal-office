@@ -1,0 +1,1627 @@
+uo-corpus 1
+
+=== ara-in-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-5
+@@ 7 3
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+<w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 5
+@@ 12 450
+<w:sz w:val="12"/>
+<w:szCs w:val="12"/>
+@@ 463 8
+@@ 474 2
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 477 1
+<w:t xml:space="preserve">The words مرحبا بالعالم are Arabic.</w:t>
+@@ 482 1
+<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/>
+--- !order
+ThewordsملاعلابابحرمareArabic.
+
+=== ara-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ara-in-ltr
+@@ 6 0
+<w:bidi/>
+@@ 16 0
+<w:rtl/>
+@@ 17 1
+<w:t xml:space="preserve">مرحبا بالعالم، هذا نص عربي.</w:t>
+--- !order
+.يبرعصناذه،ملاعلابابحرم
+
+=== ara-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ara-rtl-rtlrun
+@@ 17 1
+--- !order
+يبرعصناذه،ملاعلابابحرم.
+
+=== bdo-ltr-in-rtl
+@ why engine: the bidirectional order inside w:bdo and w:dir that go against the paragraph
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ara-rtl
+@@ 18 1
+<w:t xml:space="preserve">שלום </w:t>
+</w:r>
+<w:bdo w:val="ltr">
+@+ 12 6
+<w:t xml:space="preserve">עולם</w:t>
+</w:r>
+</w:bdo>
+@+ 12 6
+<w:t xml:space="preserve"> סוף</w:t>
+--- !order
+םולשעולםףוס
+
+=== bdo-rtl-in-ltr
+@ why engine: the bidirectional order inside w:bdo and w:dir that go against the paragraph
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bdo-ltr-in-rtl
+@@ 6 1
+@@ 18 1
+<w:t xml:space="preserve">abc </w:t>
+@@ 20 1
+<w:bdo w:val="rtl">
+@@ 27 1
+<w:t xml:space="preserve">xyz</w:t>
+@@ 36 1
+<w:t xml:space="preserve"> def</w:t>
+--- !order
+abczyxdef
+
+=== br-angle-curly-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ara-rtl-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">א &lt;b&gt; ג {c} ד [e] ה</w:t>
+--- !order
+ה]e[ד}c{ג>b<א
+
+=== br-angle-curly-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-angle-curly-rtl-rtlrun
+@@ 17 1
+--- !order
+א<b>ג{c}ד[e]ה
+
+=== br-crossed-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ara-in-ltr
+@@ 17 1
+<w:t xml:space="preserve">x [א(ב]ג) y</w:t>
+--- !order
+xג]ב(א[)y
+
+=== br-crossed-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-crossed-ltr
+@@ 6 0
+<w:bidi/>
+@@ 16 0
+<w:rtl/>
+--- !order
+y)ג]ב(א[x
+
+=== br-crossed-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-crossed-rtl-rtlrun
+@@ 17 1
+--- !order = br-crossed-ltr
+
+=== br-guillemets-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-crossed-rtl-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">שלום «abc» עולם ‹x› סוף</w:t>
+--- !order
+ףוס›x‹םלוע»abc«םולש
+
+=== br-guillemets-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-guillemets-rtl-rtlrun
+@@ 17 1
+--- !order
+םולש«abc»םלוע‹x›ףוס
+
+=== br-heb-in-latin-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-crossed-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc (שלום) def</w:t>
+--- !order
+abc(םולש)def
+
+=== br-heb-in-latin-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-heb-in-latin-ltr
+@@ 6 0
+<w:bidi/>
+--- !order = br-heb-in-latin-ltr
+
+=== br-latin-in-heb-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-heb-in-latin-ltr
+@@ 17 1
+<w:t xml:space="preserve">שלום (abc) עולם</w:t>
+--- !order
+םולש(abc)םלוע
+
+=== br-latin-in-heb-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-latin-in-heb-ltr
+@@ 6 0
+<w:bidi/>
+@@ 16 0
+<w:rtl/>
+--- !order
+םלוע)abc(םולש
+
+=== br-latin-in-heb-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-latin-in-heb-rtl-rtlrun
+@@ 17 1
+--- !order = br-latin-in-heb-ltr
+
+=== br-latin-only-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-latin-in-heb-rtl
+@@ 18 1
+<w:t xml:space="preserve">abc (def) שלום</w:t>
+--- !order
+abc(def)םולש
+
+=== br-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-latin-in-heb-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc שלום</w:t>
+<w:br/>
+<w:t xml:space="preserve">עולם def</w:t>
+--- !order
+abcםולש
+םלועdef
+
+=== br-nested-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-latin-only-rtl
+@@ 18 1
+<w:t xml:space="preserve">שלום (a [ב] c) עולם</w:t>
+--- !order
+םולש(a[ב]c)םלוע
+
+=== br-next-strong-digits-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-latin-in-heb-rtl-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">א (b) 12 ד</w:t>
+--- !order
+ד(b)12א
+
+=== br-next-strong-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-ltr
+@@ 17 3
+<w:t xml:space="preserve">x (א) ב y</w:t>
+--- !order
+xב)א(y
+
+=== br-next-strong-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-next-strong-digits-rtl
+@@ 19 1
+<w:t xml:space="preserve">א (b) c ד</w:t>
+--- !order
+ד(b)cא
+
+=== br-probe-heb-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-next-strong-rtl
+@@ 19 1
+<w:t xml:space="preserve">המחיר הוא 1,234.56 ש&quot;ח (abc) English 5% סוף.</w:t>
+--- !order
+.ףוס(abc)English5%ח"ש1,234.56אוהריחמה
+
+=== br-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-probe-heb-rtl
+@@ 19 1
+<w:t xml:space="preserve">שלום abc</w:t>
+<w:br/>
+<w:t xml:space="preserve">def עולם</w:t>
+--- !order = br-ltr
+
+=== br-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-rtl-rtlrun
+@@ 17 1
+--- !order
+םולשabc
+defםלוע
+
+=== br-unmatched-close-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-rtl
+@@ 18 3
+<w:t xml:space="preserve">שלום abc) עולם</w:t>
+--- !order
+םולשabc)םלוע
+
+=== br-unmatched-open-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-rtl-rtlrun
+@@ 19 3
+<w:t xml:space="preserve">שלום (abc עולם</w:t>
+--- !order
+םלועabc(םולש
+
+=== br-unmatched-open-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-unmatched-open-rtl-rtlrun
+@@ 17 1
+--- !order
+םולש(abcםלוע
+
+=== csrun-digits-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-next-strong-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc </w:t>
+</w:r>
+@+ 11 3
+<w:cs/>
+@+ 14 3
+<w:t xml:space="preserve">123</w:t>
+</w:r>
+@+ 11 6
+<w:t xml:space="preserve"> def</w:t>
+--- !order
+abc123def
+
+=== ctl-alm
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-next-strong-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc ؜1,234 def</w:t>
+--- !order
+abc1,234def
+
+=== ctl-depth-overflow
+@ why engine: more bidirectional embeddings than Unicode allows
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-alm
+@@ 17 1
+<w:t xml:space="preserve">a ‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪‫‪שלום abc‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬‬ end</w:t>
+--- !order
+a
+abcםולשend
+
+=== ctl-fsi-l
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-unmatched-open-rtl
+@@ 18 1
+<w:t xml:space="preserve">שלום ⁨abc גדול⁩ עולם</w:t>
+--- !order
+םולשabcםלועלודג
+
+=== ctl-fsi-r
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-depth-overflow
+@@ 17 1
+<w:t xml:space="preserve">abc ⁨שלום abc⁩ def</w:t>
+--- !order
+abcםולשabcdef
+
+=== ctl-isolate-in-embed
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-fsi-l
+@@ 18 1
+<w:t xml:space="preserve">שלום ‪abc ⁧גדה⁩ def‬ עולם</w:t>
+--- !order
+םולשabcהדגdefםלוע
+
+=== ctl-lre-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-unmatched-open-rtl-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">שלום ‪abc, def‬ עולם</w:t>
+--- !order
+םלועabc,defםולש
+
+=== ctl-lre
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-lre-rtlrun
+@@ 17 1
+--- !order
+םולשabc,defםלוע
+
+=== ctl-lri-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-lre-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">שלום ⁦abc, def⁩ עולם</w:t>
+--- !order = ctl-lre-rtlrun
+
+=== ctl-lri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-lri-rtlrun
+@@ 17 1
+--- !order = ctl-lre
+
+=== ctl-lrm
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-lri
+@@ 18 1
+<w:t xml:space="preserve">שלום abc!‎ עולם</w:t>
+--- !order
+םולשabc!םלוע
+
+=== ctl-lro
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-fsi-r
+@@ 17 1
+<w:t xml:space="preserve">abc ‭שלום עולם‬ def</w:t>
+--- !order
+abcשלוםעולםdef
+
+=== ctl-nested
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-lro
+@@ 17 1
+<w:t xml:space="preserve">abc ‫שלום ‪def ‫גדה‬‬‬ xyz</w:t>
+--- !order
+abcdefהדגםולשxyz
+
+=== ctl-rle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-nested
+@@ 17 1
+<w:t xml:space="preserve">abc ‫שלום, 123‬ def</w:t>
+--- !order
+abc123,םולשdef
+
+=== ctl-rli
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-rle
+@@ 17 1
+<w:t xml:space="preserve">abc ⁧שלום, 123⁩ def</w:t>
+--- !order = ctl-rle
+
+=== ctl-rlm
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-rli
+@@ 17 1
+<w:t xml:space="preserve">abc שלום!‏ def</w:t>
+--- !order
+abc!םולשdef
+
+=== ctl-rlo
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-rlm
+@@ 17 1
+<w:t xml:space="preserve">abc ‮xyz 123‬ def</w:t>
+--- !order
+abc321zyxdef
+
+=== ctl-unmatched
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-rlo
+@@ 17 1
+<w:t xml:space="preserve">abc ⁩ שלום ‬ def</w:t>
+--- !order
+abcםולשdef
+
+=== digits-arabic-indic-cs
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-lrm
+@@ 18 1
+<w:t xml:space="preserve">السعر ١,٢٣٤.٥٦ ريال</w:t>
+--- !order
+لاير١,٢٣٤.٥٦رعسلا
+
+=== digits-arabic-indic-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-unmatched
+@@ 17 1
+<w:t xml:space="preserve">abc ١٢٣ def</w:t>
+--- !order
+abc١٢٣def
+
+=== digits-arabic-indic-sep
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < digits-arabic-indic-cs
+@@ 18 1
+<w:t xml:space="preserve">السعر ١٬٢٣٤٫٥٦ ريال</w:t>
+--- !order
+لاير١٬٢٣٤٫٥٦رعسلا
+
+=== digits-persian-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < digits-arabic-indic-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc ۱۲۳ def</w:t>
+--- !order
+abc۱۲۳def
+
+=== digits-persian
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < digits-arabic-indic-sep
+@@ 18 1
+<w:t xml:space="preserve">قیمت ۱,۲۳۴.۵۶ ریال</w:t>
+--- !order
+لایر۱,۲۳۴.۵۶تمیق
+
+=== dir-ltr-in-rtl
+@ why engine: the bidirectional order inside w:bdo and w:dir that go against the paragraph
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < digits-persian
+@@ 18 1
+<w:t xml:space="preserve">שלום </w:t>
+</w:r>
+<w:dir w:val="ltr">
+@+ 12 6
+<w:t xml:space="preserve">עולם, abc</w:t>
+</w:r>
+</w:dir>
+@+ 12 6
+<w:t xml:space="preserve"> סוף</w:t>
+--- !order
+םולשםלוע,abcףוס
+
+=== dir-rtl-in-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < csrun-digits-ltr
+@@ 19 0
+<w:dir w:val="rtl">
+@@ 22 1
+@@ 26 1
+<w:t xml:space="preserve">xyz, 123</w:t>
+@@ 28 0
+</w:dir>
+--- !order
+abcxyz,123def
+
+=== en-after-al-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < digits-persian-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc ب 123, 45 def</w:t>
+--- !order
+abc45,123بdef
+
+=== en-end-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < digits-persian
+@@ 18 1
+<w:t xml:space="preserve">שלום world!</w:t>
+--- !order
+םולשworld!
+
+=== en-in-ara-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < en-end-rtl
+@@ 18 1
+<w:t xml:space="preserve">هذا English phrase في جملة.</w:t>
+--- !order
+اذهEnglishphraseةلمجيف.
+
+=== en-in-heb-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ctl-lri-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">זה English phrase בתוך משפט.</w:t>
+--- !order
+.טפשמךותבEnglishphraseהז
+
+=== en-in-heb-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < en-in-heb-rtl-rtlrun
+@@ 17 1
+--- !order
+הזEnglishphraseטפשמךותב.
+
+=== en-only-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < en-in-heb-rtl
+@@ 18 1
+<w:t xml:space="preserve">Hello world.</w:t>
+--- !order
+Helloworld.
+
+=== field-page-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < en-after-al-ltr
+@@ 17 1
+<w:t xml:space="preserve">Page </w:t>
+</w:r>
+@+ 11 6
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+@+ 11 6
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+@+ 11 6
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+@+ 11 6
+<w:t>1</w:t>
+</w:r>
+@+ 11 6
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+@+ 11 6
+<w:t xml:space="preserve"> שלום</w:t>
+--- !order
+Page1םולש
+
+=== field-page-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < field-page-ltr
+@@ 6 0
+<w:bidi/>
+@@ 17 1
+<w:t xml:space="preserve">עמוד </w:t>
+@@ 65 1
+<w:t xml:space="preserve"> מתוך abc</w:t>
+--- !order
+ךותמ1דומעabc
+
+=== heb-end-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < en-after-al-ltr
+@@ 17 1
+<w:t xml:space="preserve">Hello שלום!</w:t>
+--- !order
+Helloםולש!
+
+=== heb-in-ltr-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < en-in-heb-rtl-rtlrun
+@@ 6 1
+@@ 19 1
+<w:t xml:space="preserve">The word שלום עולם is Hebrew.</w:t>
+--- !order
+.isHebrewםלועםולשTheword
+
+=== heb-in-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < heb-in-ltr-rtlrun
+@@ 16 1
+--- !order
+ThewordםלועםולשisHebrew.
+
+=== heb-only-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < heb-in-ltr
+@@ 17 1
+<w:t xml:space="preserve">שלום עולם.</w:t>
+--- !order
+םלועםולש.
+
+=== heb-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < en-in-heb-rtl-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">שלום עולם, זה טקסט בעברית.</w:t>
+--- !order
+.תירבעבטסקטהז,םלועםולש
+
+=== heb-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < heb-rtl-rtlrun
+@@ 17 1
+--- !order
+תירבעבטסקטהז,םלועםולש.
+
+=== nb-comma-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < field-page-ltr
+@@ 6 0
+<w:bidi/>
+@@ 17 25
+<w:t xml:space="preserve">abc</w:t>
+@@ 48 0
+<w:rtl/>
+@@ 49 1
+<w:t xml:space="preserve">, </w:t>
+@@ 57 1
+<w:t xml:space="preserve">def</w:t>
+@@ 64 0
+<w:rtl/>
+--- !order
+םולשdef,abc
+
+=== nb-comma-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nb-comma-rtl-rtlrun
+@@ 25 1
+@@ 42 1
+--- !order
+abc,defםולש
+
+=== nb-dash-ltr-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < heb-in-ltr-rtlrun
+@@ 18 1
+<w:t xml:space="preserve">שלום</w:t>
+</w:r>
+@+ 11 7
+<w:t xml:space="preserve"> - </w:t>
+</w:r>
+@+ 11 5
+</w:rPr>
+<w:t xml:space="preserve">abc</w:t>
+--- !order
+\-םולשabc
+
+=== nb-dash-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nb-dash-ltr-rtlrun
+@@ 16 1
+@@ 25 1
+--- !order
+םולש-abc
+
+=== nb-final-ltr-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < dir-rtl-in-ltr
+@@ 19 1
+@@ 25 0
+<w:rtl/>
+@@ 26 1
+<w:t xml:space="preserve">שלום</w:t>
+@@ 28 1
+@@ 34 0
+<w:rtl/>
+@@ 35 1
+<w:t xml:space="preserve">!</w:t>
+--- !order
+abc!םולש
+
+=== nb-final-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nb-final-ltr-rtlrun
+@@ 24 1
+@@ 33 1
+--- !order
+abcםולש!
+
+=== nb-space-rtl-plain
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nb-dash-ltr
+@@ 6 0
+<w:bidi/>
+@@ 25 1
+<w:t xml:space="preserve"> </w:t>
+@@ 34 0
+@+ 26 7
+<w:t xml:space="preserve"> </w:t>
+@+ 26 7
+<w:t xml:space="preserve">def</w:t>
+--- !order
+םולשabcdef
+
+=== nb-space-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nb-space-rtl-plain
+@@ 25 0
+<w:rtl/>
+@@ 41 0
+<w:rtl/>
+--- !order
+defabcםולש
+
+=== nsm-after-bracket-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < heb-rtl
+@@ 18 1
+<w:t xml:space="preserve">שלום (abc)ּ עולם</w:t>
+--- !order = br-latin-in-heb-ltr
+
+=== nsm-after-neutral-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < heb-only-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc !ָ def שלום</w:t>
+--- !order
+abc!defםולש
+
+=== nsm-pointed-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nsm-after-bracket-rtl
+@@ 18 1
+<w:t xml:space="preserve">שָׁלוֹם עוֹלָם abc</w:t>
+--- !order
+םלועםולשabc
+
+=== num-ara-rtl-comma-dot-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < heb-rtl-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">السعر 1,234.56 اليوم</w:t>
+--- !order
+مويلا1,234.56رعسلا
+
+=== num-ara-rtl-comma-dot
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-ara-rtl-comma-dot-rtlrun
+@@ 17 1
+--- !order = num-ara-rtl-comma-dot-rtlrun
+
+=== num-ara-rtl-date
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-ara-rtl-comma-dot
+@@ 18 1
+<w:t xml:space="preserve">السعر 12/05/2026 اليوم</w:t>
+--- !order
+مويلا12/05/2026رعسلا
+
+=== num-ara-rtl-dollar
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-ara-rtl-date
+@@ 18 1
+<w:t xml:space="preserve">السعر $5 اليوم</w:t>
+--- !order
+مويلا5$رعسلا
+
+=== num-ara-rtl-minus
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-ara-rtl-dollar
+@@ 18 1
+<w:t xml:space="preserve">السعر -5 اليوم</w:t>
+--- !order
+مويلا5-رعسلا
+
+=== num-ara-rtl-percent
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-ara-rtl-minus
+@@ 18 1
+<w:t xml:space="preserve">السعر 5% اليوم</w:t>
+--- !order
+مويلا%5رعسلا
+
+=== num-ara-rtl-phone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-ara-rtl-percent
+@@ 18 1
+<w:t xml:space="preserve">السعر +972-3-555-1234 اليوم</w:t>
+--- !order
+مويلا1234-555-3-972+رعسلا
+
+=== num-ara-rtl-time
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-ara-rtl-phone
+@@ 18 1
+<w:t xml:space="preserve">السعر 10:30 اليوم</w:t>
+--- !order
+مويلا10:30رعسلا
+
+=== num-heb-ltr-date-end
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nsm-after-neutral-ltr
+@@ 17 1
+<w:t xml:space="preserve">שלום 12/05/2026</w:t>
+--- !order
+12/05/2026םולש
+
+=== num-heb-ltr-mixed
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-ltr-date-end
+@@ 17 1
+<w:t xml:space="preserve">שלום 1,234.56 ו 10:30 עולם</w:t>
+--- !order
+םלוע10:30ו1,234.56םולש
+
+=== num-heb-ltr-phone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-ltr-mixed
+@@ 17 1
+<w:t xml:space="preserve">שלום +972-3-555-1234 abc</w:t>
+--- !order
+972-3-555-1234+םולשabc
+
+=== num-heb-rtl-comma-dot-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-ara-rtl-comma-dot-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">המחיר 1,234.56 היום</w:t>
+--- !order
+םויה1,234.56ריחמה
+
+=== num-heb-rtl-comma-dot
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-rtl-comma-dot-rtlrun
+@@ 17 1
+--- !order = num-heb-rtl-comma-dot-rtlrun
+
+=== num-heb-rtl-date
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-rtl-comma-dot
+@@ 18 1
+<w:t xml:space="preserve">המחיר 12/05/2026 היום</w:t>
+--- !order
+םויה12/05/2026ריחמה
+
+=== num-heb-rtl-dollar
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-rtl-date
+@@ 18 1
+<w:t xml:space="preserve">המחיר $5 היום</w:t>
+--- !order
+םויה$5ריחמה
+
+=== num-heb-rtl-minus
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-rtl-dollar
+@@ 18 1
+<w:t xml:space="preserve">המחיר -5 היום</w:t>
+--- !order
+םויה5-ריחמה
+
+=== num-heb-rtl-percent
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-rtl-minus
+@@ 18 1
+<w:t xml:space="preserve">המחיר 5% היום</w:t>
+--- !order
+םויה5%ריחמה
+
+=== num-heb-rtl-phone-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-rtl-comma-dot-rtlrun
+@@ 19 1
+<w:t xml:space="preserve">המחיר +972-3-555-1234 היום</w:t>
+--- !order
+םויה972-3-555-1234+ריחמה
+
+=== num-heb-rtl-phone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-rtl-phone-rtlrun
+@@ 17 1
+--- !order = num-heb-rtl-phone-rtlrun
+
+=== num-heb-rtl-time
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-rtl-phone
+@@ 18 1
+<w:t xml:space="preserve">המחיר 10:30 היום</w:t>
+--- !order
+םויה10:30ריחמה
+
+=== rtlrun-digits-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nb-space-rtl-rtlrun
+@@ 6 1
+@@ 18 18
+<w:t xml:space="preserve">Total </w:t>
+@@ 44 1
+<w:t xml:space="preserve">123</w:t>
+@@ 52 1
+<w:t xml:space="preserve"> items</w:t>
+--- !order
+Total123items
+
+=== rtlrun-digits-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-digits-ltr
+@@ 6 0
+<w:bidi/>
+@@ 16 0
+<w:rtl/>
+@@ 17 1
+<w:t xml:space="preserve">שלום </w:t>
+@@ 33 0
+<w:rtl/>
+@@ 34 1
+<w:t xml:space="preserve"> עולם</w:t>
+--- !order
+םלוע123םולש
+
+=== rtlrun-latin-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-digits-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc </w:t>
+@@ 26 1
+<w:t xml:space="preserve">xyz</w:t>
+@@ 34 1
+<w:t xml:space="preserve"> def</w:t>
+--- !order
+abcxyzdef
+
+=== rtlrun-latin-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-digits-rtl
+@@ 17 1
+@@ 28 1
+<w:t xml:space="preserve">xyz</w:t>
+@@ 35 1
+--- !order
+םלועxyzםולש
+
+=== rtlrun-number-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-latin-ltr
+@@ 17 1
+<w:t xml:space="preserve">Total: </w:t>
+@@ 26 1
+<w:t xml:space="preserve">1,234.56</w:t>
+@@ 34 1
+<w:t xml:space="preserve"> USD</w:t>
+--- !order
+Total:1,234.56USD
+
+=== rtlrun-punct-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-number-ltr
+@@ 17 1
+<w:t xml:space="preserve">abc</w:t>
+@@ 26 1
+<w:t xml:space="preserve">!?</w:t>
+@@ 34 1
+<w:t xml:space="preserve">def</w:t>
+--- !order
+abc?!def
+
+=== shy-mixed-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < num-heb-ltr-phone
+@@ 17 1
+<w:t xml:space="preserve">abc­def שלום­עולם</w:t>
+--- !order
+abc-defםלוע-םולש
+
+=== tab-ltr-heb
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-punct-ltr
+@@ 18 16
+<w:tab/>
+<w:t xml:space="preserve">שלום עולם</w:t>
+<w:tab/>
+--- !order
+abcםלועםולשdef
+
+=== tab-rtl-latin
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-ltr-heb
+@@ 6 0
+<w:bidi/>
+@@ 18 2
+--- !order
+defabc
+
+=== tab-rtl-rtlrun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-digits-rtl
+@@ 19 9
+<w:t xml:space="preserve">שלום</w:t>
+<w:tab/>
+<w:t xml:space="preserve">abc</w:t>
+<w:tab/>
+@@ 29 9
+--- !order
+123abcםולש
+
+=== tab-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-rtl-rtlrun
+@@ 17 1
+--- !order = tab-rtl-rtlrun
+
+=== typed-ara-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-digits-rtl
+@@ 19 1
+<w:t xml:space="preserve">السعر </w:t>
+@@ 28 1
+<w:t xml:space="preserve">10:30</w:t>
+@@ 37 1
+<w:t xml:space="preserve"> </w:t>
+@+ 29 6
+</w:rPr>
+<w:t xml:space="preserve">English</w:t>
+@+ 29 8
+<w:t xml:space="preserve"> نهاية.</w:t>
+--- !order
+.ةياهنEnglish10:30رعسلا
+
+=== typed-heb-in-ltr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rtlrun-punct-ltr
+@@ 17 1
+<w:t xml:space="preserve">The price </w:t>
+@@ 26 1
+<w:t xml:space="preserve">המחיר 5% </w:t>
+@@ 34 1
+<w:t xml:space="preserve">is final.</w:t>
+--- !order
+Theprice5%ריחמהisfinal.
+
+=== typed-heb-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < typed-ara-rtl
+@@ 19 1
+<w:t xml:space="preserve">המחיר הוא </w:t>
+@@ 28 1
+<w:t xml:space="preserve">1,234.56</w:t>
+@@ 37 1
+<w:t xml:space="preserve"> ש&quot;ח </w:t>
+@@ 45 1
+<w:t xml:space="preserve">(VAT)</w:t>
+@@ 54 1
+<w:t xml:space="preserve"> סוף.</w:t>
+--- !order
+.ףוס(VAT)ח"ש1,234.56אוהריחמה
+
+=== wrap-ara-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-rtl
+@@ 18 5
+<w:t xml:space="preserve">هذه جملة طويلة جدا باللغة العربية تحتوي على كلمات باللغة الإنجليزية like this example وأرقام مثل 1,234.56 و 10:30 لاختبار تقسيم الأسطر. وتستمر الجملة بكلمات أخرى (and some English in brackets) ونص عربي آخر حتى تمتد الفقرة على عدة أسطر في الصفحة. وجملة أخيرة قصيرة في النهاية، with a final English clause that wraps.</w:t>
+--- !order
+ةيزيلجنإلاةغللابتاملكىلعيوتحتةيبرعلاةغللابادجةليوطةلمجهذهlikethisexampleماقرأو
+ىرخأتاملكبةلمجلارمتستو.رطسألاميسقترابتخال10:30و1,234.56لثم(andsome
+Englishinbrackets)ةريخأةلمجو.ةحفصلايفرطسأةدعىلعةرقفلادتمتىتحرخآيبرعصنو
+ةياهنلايفةريصق،withafinalEnglishclausethatwraps.
+
+=== wrap-heb-rtl-rtlrun
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-rtl-rtlrun
+@@ 19 5
+<w:t xml:space="preserve">זהו משפט ארוך מאוד בעברית שכולל מילים באנגלית like this example ומספרים כמו 1,234.56 ו 10:30 כדי לבדוק את שבירת השורות. המשפט ממשיך עם עוד מילים (and some English in brackets) ועוד טקסט בעברית עד שהפסקה מתפרשת על כמה שורות בדף. עוד משפט אחד קצר בסוף, with a final English clause that wraps.</w:t>
+--- !order
+ומכםירפסמוlikethisexampleתילגנאבםילימללוכשתירבעבדואמךוראטפשמוהז
+andsome(םילימדועםעךישממטפשמה.תורושהתריבשתאקודבלידכ10:30ו1,234.56
+דוע.ףדבתורושהמכלעתשרפתמהקספהשדעתירבעבטסקטדועו)Englishinbrackets
+.withafinalEnglishclausethatwraps,ףוסברצקדחאטפשמ
+
+=== wrap-heb-rtl
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wrap-heb-rtl-rtlrun
+@@ 17 1
+--- !order
+תילגנאבםילימללוכשתירבעבדואמךוראטפשמוהזlikethisexampleומכםירפסמו
+1,234.56םילימדועםעךישממטפשמה.תורושהתריבשתאקודבלידכ10:30ו(andsome
+Englishinbrackets)דוע.ףדבתורושהמכלעתשרפתמהקספהשדעתירבעבטסקטדועו
+ףוסברצקדחאטפשמ,withafinalEnglishclausethatwraps.
+
+=== wrap-ltr-heb
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tab-ltr-heb
+@@ 17 5
+<w:t xml:space="preserve">This is a long English paragraph that quotes Hebrew phrases such as שלום עולם וכל הטוב and keeps going with more text so that a Hebrew phrase like זהו משפט עברי ארוך שנמשך מעבר לסוף השורה crosses the end of a line, with numbers 1,234.56 and dates 12/05/2026 in between, until the paragraph spans several lines of the page.</w:t>
+--- !order
+ThisisalongEnglishparagraphthatquotesHebrewphrasessuchasםלועםולש
+בוטהלכוandkeepsgoingwithmoretextsothataHebrewphraselikeטפשמוהז
+הרושהףוסלרבעמךשמנשךוראירבעcrossestheendofaline,withnumbers
+1,234.56anddates12/05/2026inbetween,untiltheparagraphspansseveral
+linesofthepage.
+
+=== wrap-rtl-english-span
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wrap-heb-rtl
+@@ 18 1
+<w:t xml:space="preserve">פתיחה קצרה בעברית ואחריה ביטוי ארוך באנגלית this English phrase is deliberately long so that it runs across the end of the line and continues on the next line before it returns ושוב עברית עד הסוף, עם עוד מילים כדי למלא את השורה האחרונה.</w:t>
+--- !order
+תילגנאבךוראיוטיבהירחאותירבעבהרצקהחיתפthisEnglishphraseisdeliberately
+longsothatitrunsacrosstheendofthelineandcontinuesonthenextline
+beforeitreturnsהנורחאההרושהתאאלמלידכםילימדועםע,ףוסהדעתירבעבושו.
+
+=== wrap-rtl-spaces
+@ needs-font Times New Roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wrap-rtl-english-span
+@@ 18 1
+<w:t xml:space="preserve">אחד  שתיים  שלוש  abc  def  ארבע  חמש  שש  ghi  jkl  שבע  שמונה  תשע  עשר  mno  pqr  אדום  כחול  ירוק  צהוב  לבן  stu  vwx  שחור  ורוד  סגול  כתום  חום  yz  אפור  סוף.</w:t>
+--- !order
+שולשםייתשדחאabcdefשששמחעבראghijklרשעעשתהנומשעבשmno
+pqrןבלבוהצקורילוחכםודאstuvwxםוחםותכלוגסדורורוחשyzףוסרופא.
+
+=== zwj-ara-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wrap-rtl-spaces
+@@ 18 1
+<w:t xml:space="preserve">ب‍ abc ‍ب نهاية</w:t>
+--- !order
+بabcةياهنب
+
+=== zwnj-persian-rtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ara-in-ltr
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < zwj-ara-rtl
+@@ 18 1
+<w:t xml:space="preserve">می‌خواهم abc</w:t>
+--- !order
+مهاوخیمabc

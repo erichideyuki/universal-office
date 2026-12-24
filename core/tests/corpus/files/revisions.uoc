@@ -1,0 +1,998 @@
+uo-corpus 1
+
+=== type-mid
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml < @styles.xml-34
+@@ 1 2
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+@@ 8 2
+@@ 18 5
+@@ 27 18
+<w:style w:type="paragraph" w:styleId="Ttulo1">
+<w:name w:val="heading 1"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:qFormat/>
+<w:pPr>
+<w:keepNext/>
+<w:outlineLvl w:val="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="40"/>
+</w:rPr>
+@@ 46 4
+<w:style w:type="paragraph" w:styleId="PargrafodaLista">
+<w:name w:val="List Paragraph"/>
+<w:basedOn w:val="Normal"/>
+<w:qFormat/>
+<w:pPr>
+<w:ind w:left="720"/>
+<w:contextualSpacing/>
+</w:pPr>
+--- word/settings.xml < @settings.xml-6
+@@ 2 1
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+@@ 4 2
+--- word/document.xml < @document.xml-2
+@@ 2 1
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+@@ 5 5
+@@ 11 467
+<w:t>Hello world</w:t>
+@@ 483 2
+--- !steps
+track on
+select 0:5
+type  big
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> big</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== type-contiguous
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < type-mid
+@@ 4 0
+type ger
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> bigger</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== type-two-places
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < type-contiguous
+@@ 4 1
+select 0:15
+type !
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> big</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>!</w:t></w:r></w:ins></w:p>
+
+=== type-replace-sel
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps
+track on
+select 0:6 0:11
+type earth
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>world</w:delText></w:r></w:del><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>earth</w:t></w:r></w:ins></w:p>
+
+=== del-sel
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < type-replace-sel
+@@ 3 1
+delete
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>world</w:delText></w:r></w:del></w:p>
+
+=== backspace-one
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps
+track on
+select 0:11
+backspace
+--- !office
+<w:p><w:r><w:t>Hello worl</w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>d</w:delText></w:r></w:del></w:p>
+
+=== backspace-two
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < backspace-one
+@@ 4 0
+backspace
+--- !office
+<w:p><w:r><w:t>Hello wor</w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>ld</w:delText></w:r></w:del></w:p>
+
+=== delete-fwd-two
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < del-sel
+@@ 2 1
+select 0:6
+delete
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>wo</w:delText></w:r></w:del><w:r><w:t>rld</w:t></w:r></w:p>
+
+=== del-own-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < type-two-places
+@@ 4 2
+select 0:6 0:8
+delete
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> g</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== bksp-own-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < del-own-ins
+@@ 4 2
+backspace
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> bi</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== type-after-del
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < type-replace-sel
+@@ 3 0
+delete
+--- !office = type-replace-sel
+
+=== caret-after-del
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < type-after-del
+@@ 4 1
+type [11,11]
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>world</w:delText></w:r></w:del><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>[11,11]</w:t></w:r></w:ins></w:p>
+
+=== bold-word
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < caret-after-del
+@@ 3 2
+bold
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:r><w:rPr><w:b/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t>world</w:t></w:r></w:p>
+
+=== bold-then-italic
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bold-word
+@@ 4 0
+italic
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:r><w:rPr><w:b/><w:i/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t>world</w:t></w:r></w:p>
+
+=== bold-then-unbold
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bold-then-italic
+@@ 4 1
+bold
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:r><w:t>world</w:t></w:r></w:p>
+
+=== bold-overlap
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bold-then-italic
+@@ 4 0
+select 0:3 0:8
+--- !office
+<w:p><w:r><w:t>Hel</w:t></w:r><w:r><w:rPr><w:i/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t xml:space="preserve">lo </w:t></w:r><w:r><w:rPr><w:b/><w:i/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t>wo</w:t></w:r><w:r><w:rPr><w:b/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t>rld</w:t></w:r></w:p>
+
+=== size-font
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps
+track on
+select 0:0 0:5
+size 16
+font Arial
+--- !office
+<w:p><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="32"/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t>Hello</w:t></w:r><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== color-word
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < size-font
+@@ 3 2
+color FF0000
+--- !office
+<w:p><w:r><w:rPr><w:color w:val="FF0000"/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t>Hello</w:t></w:r><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== bold-own-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bksp-own-ins
+@@ 4 1
+select 0:6 0:9
+bold
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr><w:b/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t>big</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== del-formatted
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < del-sel
+@@ 3 0
+bold
+select 0:6 0:11
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:rPr><w:b/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:delText>world</w:delText></w:r></w:del></w:p>
+
+=== align-center
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps
+track on
+align center
+--- !office
+<w:p><w:pPr><w:jc w:val="center"/><w:pPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:pPr/></w:pPrChange></w:pPr><w:r><w:t>Hello world</w:t></w:r></w:p>
+
+=== align-then-ind
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < align-center
+@@ 3 0
+left 720
+--- !office
+<w:p><w:pPr><w:ind w:left="720"/><w:jc w:val="center"/><w:pPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:pPr/></w:pPrChange></w:pPr><w:r><w:t>Hello world</w:t></w:r></w:p>
+
+=== spacing
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps
+track on
+after 480
+line 360
+--- !office
+<w:p><w:pPr><w:spacing w:after="480" w:line="360" w:lineRule="auto"/><w:pPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:pPr/></w:pPrChange></w:pPr><w:r><w:t>Hello world</w:t></w:r></w:p>
+
+=== style-h1
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps
+track on
+style Ttulo1
+--- !office
+<w:p><w:pPr><w:pStyle w:val="Ttulo1"/><w:pPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:pPr/></w:pPrChange></w:pPr><w:r><w:t>Hello world</w:t></w:r></w:p>
+
+=== list-bullet
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps
+track on
+bullet
+--- !office
+<w:p><w:pPr><w:pStyle w:val="PargrafodaLista"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:pPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:pPr/></w:pPrChange></w:pPr><w:r><w:t>Hello world</w:t></w:r></w:p>
+
+=== enter-mid
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bold-own-ins
+@@ 3 3
+enter
+--- !office
+<w:p><w:pPr><w:rPr><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:r><w:t>Hello</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== enter-end-type
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < backspace-two
+@@ 3 2
+enter
+type Second
+--- !office
+<w:p><w:pPr><w:rPr><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:r><w:t>Hello world</w:t></w:r></w:p><w:p><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>Second</w:t></w:r></w:ins></w:p>
+
+=== enter-styled
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < type-mid
+@@ 5 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+--- !steps = enter-mid
+--- !office
+<w:p><w:pPr><w:jc w:val="center"/><w:rPr><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:r><w:t>Hello</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== join-backspace
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < type-mid
+@@ 6 1
+<w:t>Hello</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>World</w:t>
+--- !steps < bksp-own-ins
+@@ 2 2
+select 1:0
+--- !office
+<w:p><w:pPr><w:rPr><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:r><w:t>Hello</w:t></w:r></w:p><w:p><w:r><w:t>World</w:t></w:r></w:p>
+
+=== join-delete
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = join-backspace
+--- !steps < del-own-ins
+@@ 3 2
+--- !office = join-backspace
+
+=== join-props
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < join-backspace
+@@ 5 0
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 10 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+--- !steps = join-backspace
+--- !office
+<w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:r><w:t>Hello</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="right"/><w:pPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:pPr><w:jc w:val="center"/></w:pPr></w:pPrChange></w:pPr><w:r><w:t>World</w:t></w:r></w:p>
+
+=== del-across
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < join-backspace
+@@ 6 1
+<w:t>Hello there</w:t>
+@@ 11 1
+<w:t>big World</w:t>
+--- !steps < join-delete
+@@ 2 1
+select 0:6 1:4
+--- !office
+<w:p><w:pPr><w:rPr><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>there</w:delText></w:r></w:del></w:p><w:p><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText xml:space="preserve">big </w:delText></w:r></w:del><w:r><w:t>World</w:t></w:r></w:p>
+
+=== del-whole-para
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < del-across
+@@ 6 1
+<w:t>One</w:t>
+@@ 11 1
+<w:t>Two</w:t>
+@+ 7 4
+<w:t>Three</w:t>
+--- !steps < del-across
+@@ 2 1
+select 1:0 2:0
+--- !office
+<w:p><w:r><w:t>One</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>Two</w:delText></w:r></w:del></w:p><w:p><w:r><w:t>Three</w:t></w:r></w:p>
+
+=== untracked-in-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bold-own-ins
+@@ 4 2
+track off
+select 0:7
+type X
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> b</w:t></w:r></w:ins><w:r><w:t>X</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>ig</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== untracked-end-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < untracked-in-ins
+@@ 5 2
+type Y
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> big</w:t></w:r></w:ins><w:r><w:t>Y world</w:t></w:r></w:p>
+
+=== untracked-in-del
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < caret-after-del
+@@ 4 1
+track off
+select 0:8
+type Z
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>wo</w:delText></w:r></w:del><w:r><w:t>Z</w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>rld</w:delText></w:r></w:del></w:p>
+
+=== untracked-del-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < untracked-end-ins
+@@ 5 1
+select 0:6 0:8
+delete
+--- !office = del-own-ins
+
+=== tab-and-break
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < untracked-del-ins
+@@ 3 4
+tab
+break
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:tab/></w:r><w:r><w:br/></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== type-new-doc
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < enter-styled
+@@ 4 8
+<w:p/>
+--- !steps
+track on
+type Fresh
+--- !office
+<w:p><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>Fresh</w:t></w:r></w:ins></w:p>
+
+=== empty-para-enter
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-new-doc
+--- !steps < enter-mid
+@@ 2 1
+--- !office
+<w:p><w:pPr><w:rPr><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr></w:p><w:p/>
+
+=== join-props-delete
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = join-props
+--- !steps = join-delete
+--- !office = join-props
+
+=== join-props-untracked
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = join-props
+--- !steps < join-backspace
+@@ 1 1
+--- !office
+<w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:t>HelloWorld</w:t></w:r></w:p>
+
+=== join-props-empty1
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < join-props
+@@ 8 3
+--- !steps = join-backspace
+--- !office
+<w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>World</w:t></w:r></w:p>
+
+=== del-across-props
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < join-props
+@@ 9 1
+<w:t>Hello there</w:t>
+@@ 17 1
+<w:t>big World</w:t>
+--- !steps = del-across
+--- !office
+<w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>there</w:delText></w:r></w:del></w:p><w:p><w:pPr><w:jc w:val="right"/><w:pPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:pPr><w:jc w:val="center"/></w:pPr></w:pPrChange></w:pPr><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText xml:space="preserve">big </w:delText></w:r></w:del><w:r><w:t>World</w:t></w:r></w:p>
+
+=== bksp-over-del
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < untracked-in-del
+@@ 4 3
+select 0:11
+backspace
+--- !office = del-sel
+
+=== delfwd-over-del
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bksp-over-del
+@@ 4 2
+select 0:5
+delete
+delete
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText xml:space="preserve"> world</w:delText></w:r></w:del></w:p>
+
+=== type-before-own-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < untracked-in-ins
+@@ 4 2
+select 0:5
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>X big</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== bksp-into-ins-start
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < type-before-own-ins
+@@ 5 1
+backspace
+--- !office
+<w:p><w:r><w:t>Hell</w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>o</w:delText></w:r></w:del><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> big</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== enter-in-own-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < untracked-in-ins
+@@ 4 1
+@@ 6 1
+enter
+--- !office
+<w:p><w:pPr><w:rPr><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"/></w:rPr></w:pPr><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t xml:space="preserve"> b</w:t></w:r></w:ins></w:p><w:p><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>ig</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== bksp-own-mark
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bksp-into-ins-start
+@@ 3 2
+enter
+--- !office
+<w:p><w:r><w:t>Hello world</w:t></w:r></w:p>
+
+=== caret-bksp-del
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps < bksp-over-del
+@@ 2 2
+@@ 6 0
+type [10]
+--- !office
+<w:p><w:r><w:t>Hello worl</w:t></w:r><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>[10]</w:t></w:r></w:ins><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>d</w:delText></w:r></w:del></w:p>
+
+=== caret-delfwd
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = type-mid
+--- !steps
+track on
+select 0:6
+delete
+type [7]
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>w</w:delText></w:r></w:del><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>[7]</w:t></w:r></w:ins><w:r><w:t>orld</w:t></w:r></w:p>
+
+=== other-del-part
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < join-backspace
+@@ 8 2
+<w:ins w:id="1" w:author="Outro Autor" w:date="2024-03-05T10:20:00Z">
+@@ 11 1
+<w:t xml:space="preserve"> big</w:t>
+</w:r>
+</w:ins>
+<w:r>
+<w:t xml:space="preserve"> world</w:t>
+--- !steps < delfwd-over-del
+@@ 2 4
+select 0:7 0:10
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Outro Autor" w:date="D"><w:r><w:t xml:space="preserve"> b</w:t></w:r><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText>ig</w:delText></w:r></w:del></w:ins><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText xml:space="preserve"> </w:delText></w:r></w:del><w:r><w:t>world</w:t></w:r></w:p>
+
+=== other-del-all
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = other-del-part
+--- !steps < other-del-part
+@@ 2 1
+select 0:5 0:10
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Outro Autor" w:date="D"><w:del w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:delText xml:space="preserve"> big</w:delText></w:r></w:del></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== other-type-in
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = other-del-part
+--- !steps
+track on
+select 0:7
+type Q
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Outro Autor" w:date="D"><w:r><w:t xml:space="preserve"> b</w:t></w:r></w:ins><w:ins w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:r><w:t>Q</w:t></w:r></w:ins><w:ins w:id="#" w:author="Outro Autor" w:date="D"><w:r><w:t>ig</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== other-bold
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = other-del-part
+--- !steps
+track on
+select 0:6 0:9
+bold
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:ins w:id="#" w:author="Outro Autor" w:date="D"><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr><w:b/><w:rPrChange w:id="#" w:author="Eric Kono" w:date="D" w16du:dateUtc="U"><w:rPr/></w:rPrChange></w:rPr><w:t>big</w:t></w:r></w:ins><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== accept-all
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < del-across-props
+@@ 5 0
+<w:r>
+<w:t xml:space="preserve">Alpha </w:t>
+</w:r>
+<w:ins w:id="1" w:author="Ana" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:t xml:space="preserve">inserted </w:t>
+</w:r>
+</w:ins>
+<w:r>
+<w:t xml:space="preserve">beta </w:t>
+</w:r>
+<w:del w:id="2" w:author="Bruno" w:date="2024-03-05T10:20:00Z">
+<w:r>
+<w:delText xml:space="preserve">deleted </w:delText>
+</w:r>
+</w:del>
+<w:r>
+<w:t>gamma.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Bold </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:rPrChange w:id="3" w:author="Carla" w:date="2024-03-05T10:20:00Z">
+<w:rPr/>
+</w:rPrChange>
+</w:rPr>
+<w:t>changed</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> text.</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 6 0
+<w:jc w:val="center"/>
+<w:pPrChange w:id="4" w:author="Davi" w:date="2024-03-05T10:20:00Z">
+<w:pPr/>
+</w:pPrChange>
+</w:pPr>
+<w:r>
+<w:t>Centered paragraph.</w:t>
+@+ 10 4
+<w:rPr>
+<w:ins w:id="5" w:author="Ana" w:date="2024-03-05T10:20:00Z"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:t>Mark inserted</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t>after mark ins.</w:t>
+@+ 10 4
+@@ 7 0
+<w:rPr>
+<w:del w:id="6" w:author="Bruno" w:date="2024-03-05T10:20:00Z"/>
+</w:rPr>
+@@ 9 1
+<w:t>Mark deleted</w:t>
+@@ 17 1
+<w:t>after mark del.</w:t>
+--- !steps
+accept-all
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Alpha </w:t></w:r><w:r><w:t xml:space="preserve">inserted </w:t></w:r><w:r><w:t xml:space="preserve">beta </w:t></w:r><w:r><w:t>gamma.</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Bold </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>changed</w:t></w:r><w:r><w:t xml:space="preserve"> text.</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Centered paragraph.</w:t></w:r></w:p><w:p><w:r><w:t>Mark inserted</w:t></w:r></w:p><w:p><w:r><w:t>after mark ins.</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Mark deleted</w:t></w:r><w:r><w:t>after mark del.</w:t></w:r></w:p>
+
+=== reject-all
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = accept-all
+--- !steps
+reject-all
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Alpha </w:t></w:r><w:r><w:t xml:space="preserve">beta </w:t></w:r><w:r><w:t xml:space="preserve">deleted </w:t></w:r><w:r><w:t>gamma.</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Bold </w:t></w:r><w:r><w:t>changed</w:t></w:r><w:r><w:t xml:space="preserve"> text.</w:t></w:r></w:p><w:p><w:r><w:t>Centered paragraph.</w:t></w:r></w:p><w:p><w:r><w:t>Mark inserted</w:t></w:r><w:r><w:t>after mark ins.</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:t>Mark deleted</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>after mark del.</w:t></w:r></w:p>
+
+=== mixed-count
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = accept-all
+--- !steps
+track on
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Alpha </w:t></w:r><w:ins w:id="#" w:author="Ana" w:date="D"><w:r><w:t xml:space="preserve">inserted </w:t></w:r></w:ins><w:r><w:t xml:space="preserve">beta </w:t></w:r><w:del w:id="#" w:author="Bruno" w:date="D"><w:r><w:delText xml:space="preserve">deleted </w:delText></w:r></w:del><w:r><w:t>gamma.</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Bold </w:t></w:r><w:r><w:rPr><w:b/><w:rPrChange w:id="#" w:author="Carla" w:date="D"><w:rPr/></w:rPrChange></w:rPr><w:t>changed</w:t></w:r><w:r><w:t xml:space="preserve"> text.</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/><w:pPrChange w:id="#" w:author="Davi" w:date="D"><w:pPr/></w:pPrChange></w:pPr><w:r><w:t>Centered paragraph.</w:t></w:r></w:p><w:p><w:pPr><w:rPr><w:ins w:id="#" w:author="Ana" w:date="D"/></w:rPr></w:pPr><w:r><w:t>Mark inserted</w:t></w:r></w:p><w:p><w:r><w:t>after mark ins.</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:del w:id="#" w:author="Bruno" w:date="D"/></w:rPr></w:pPr><w:r><w:t>Mark deleted</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>after mark del.</w:t></w:r></w:p>
+
+=== accept-mark-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml < accept-all
+@@ 5 25
+@+ 69 2
+@@ 31 4
+<w:ins w:id="1" w:author="Ana" w:date="2024-03-05T10:20:00Z"/>
+@@ 36 12
+@@ 50 1
+<w:t>First</w:t>
+@@ 55 3
+<w:jc w:val="center"/>
+@@ 60 6
+<w:t>Second</w:t>
+@@ 72 1
+<w:del w:id="2" w:author="Bruno" w:date="2024-03-05T10:20:00Z"/>
+@@ 76 1
+<w:t>Third</w:t>
+@@ 84 1
+<w:t>Fourth</w:t>
+--- !steps
+accept 0
+--- !office
+<w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:t>First</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Second</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:del w:id="#" w:author="Bruno" w:date="D"/></w:rPr></w:pPr><w:r><w:t>Third</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Fourth</w:t></w:r></w:p>
+
+=== reject-mark-ins
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = accept-mark-ins
+--- !steps
+reject 0
+--- !office
+<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>First</w:t></w:r><w:r><w:t>Second</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:del w:id="#" w:author="Bruno" w:date="D"/></w:rPr></w:pPr><w:r><w:t>Third</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Fourth</w:t></w:r></w:p>
+
+=== accept-mark-del
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = accept-mark-ins
+--- !steps
+accept 1
+--- !office
+<w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:ins w:id="#" w:author="Ana" w:date="D"/></w:rPr></w:pPr><w:r><w:t>First</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Second</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Third</w:t></w:r><w:r><w:t>Fourth</w:t></w:r></w:p>
+
+=== reject-mark-del
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = accept-mark-ins
+--- !steps
+reject 1
+--- !office
+<w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:ins w:id="#" w:author="Ana" w:date="D"/></w:rPr></w:pPr><w:r><w:t>First</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Second</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:t>Third</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Fourth</w:t></w:r></w:p>
+
+=== marks-count
+--- [Content_Types].xml = @[Content_Types].xml-14
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-13
+--- word/styles.xml = type-mid
+--- word/settings.xml = type-mid
+--- word/document.xml = accept-mark-ins
+--- !steps = mixed-count
+--- !office
+<w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:ins w:id="#" w:author="Ana" w:date="D"/></w:rPr></w:pPr><w:r><w:t>First</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Second</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="right"/><w:rPr><w:del w:id="#" w:author="Bruno" w:date="D"/></w:rPr></w:pPr><w:r><w:t>Third</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Fourth</w:t></w:r></w:p>

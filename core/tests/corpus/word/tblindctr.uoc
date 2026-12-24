@@ -1,0 +1,232 @@
+uo-corpus 1
+
+=== tic-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:jc w:val="center"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="10994"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="10994" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Muitas aves pousam nas margens do lago quando a tarde cai devagar e o vento leva as folhas secas para longe da trilha principal do parque</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">fim</w:t>
+</w:r>
+</w:p>
+@+ 4 4
+<w:tblInd w:w="-892" w:type="dxa"/>
+@+ 8 34
+<w:tblInd w:w="-400" w:type="dxa"/>
+@+ 8 45
+<w:gridCol w:w="12000"/>
+@+ 89 4
+<w:tcW w:w="12000" w:type="dxa"/>
+@+ 94 18
+<w:tblInd w:w="300" w:type="dxa"/>
+@+ 78 33
+@+ 42 31
+<w:sectPr>
+<w:pgSz w:w="11907" w:h="16840"/>
+<w:pgMar w:top="567" w:right="1009" w:bottom="624" w:left="1009" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 842.04
+l 38.16 50.4 521.39 9.96 Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecaspara
+l 49.68 = 200.44 = longedatrilhaprincipaldoparque
+l 61.68 = 62.98 = fim
+l 73.68 28.2 564.79 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecasparalongedatrilha
+l 85.22 = 112.72 = principaldoparque
+l 97.22 50.4 62.98 = fim
+l 109.22 40.44 552.59 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecasparalongeda
+l 120.74 = 149.36 = trilhaprincipaldoparque
+l 132.74 50.4 62.98 = fim
+l 144.74 28.2 564.79 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecasparalongedatrilha
+l 156.14 = 112.72 = principaldoparque
+l 168.14 50.4 62.98 = fim
+l 180.14 57.96 528.95 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecaspara
+l 191.66 = 208 = longedatrilhaprincipaldoparque
+l 203.66 50.4 62.98 = fim
+l 215.66 5.88 542.47 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecasparalongedatrilha
+l 227.18 = 90.4 = principaldoparque
+l 239.18 50.4 62.98 = fim
+o path 44.76 28.32 45.24 28.8
+o path = = = =
+o path 45.24 = 550.06 =
+o path 550.06 = 550.54 =
+o path = = = =
+o path 44.76 28.8 45.24 51.84
+o path = 51.84 = 52.32
+@+ 22 2
+o path 550.06 28.8 550.54 51.84
+@+ 27 2
+o path 22.56 63.84 23.04 64.32
+o path = = = =
+o path 23.04 = 572.28 =
+o path 572.28 = 572.76 =
+o path = = = =
+o path 22.56 64.32 23.04 87.38
+o path = 87.38 = 87.86
+@+ 34 2
+o path 572.28 64.32 572.76 87.38
+@+ 39 2
+o path 34.8 99.38 35.28 99.86
+o path = = = =
+o path 35.28 = 560.14 =
+o path 560.14 = 560.62 =
+o path = = = =
+o path 34.8 99.86 35.28 122.9
+o path = 122.9 = 123.38
+@+ 46 2
+o path 560.14 99.86 560.62 122.9
+@+ 51 2
+o path 22.44 134.9 22.92 135.38
+o path = = = =
+o path 22.92 = 572.4 =
+o path 572.4 = 572.88 =
+o path = = = =
+o path 22.44 135.38 22.92 158.42
+o path = 158.42 = 158.9
+@+ 58 2
+o path 572.4 135.38 572.88 158.42
+@+ 63 2
+o path 52.32 170.3 52.8 170.78
+o path = = = =
+o path 52.8 = 542.62 =
+o path 542.62 = 543.1 =
+o path = = = =
+o path 52.32 170.78 52.8 193.82
+o path = 193.82 = 194.3
+@+ 70 2
+o path 542.62 170.78 543.1 193.82
+@+ 75 2
+o path 0.12 205.82 0.6 206.3
+o path = = = =
+o path 0.6 = 549.94 =
+o path 549.94 = 550.42 =
+o path = = = =
+o path 0.12 206.3 0.6 229.34
+o path = 229.34 = 229.82
+@+ 82 2
+o path 549.94 206.3 550.42 229.34
+@+ 87 2
+
+=== tic-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = tic-c11
+--- !office = tic-c11
+
+=== tic-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tic-c11
+--- !office
+look
+page 595.32 842.04
+l 38.16 56.04 527.03 9.96 Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecaspara
+l 49.68 = 206.08 = longedatrilhaprincipaldoparque
+l 61.68 50.4 62.98 = fim
+l 73.68 56.04 527.03 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecaspara
+l 85.22 = 206.08 = longedatrilhaprincipaldoparque
+l 97.22 50.4 62.98 = fim
+l 109.22 56.04 527.03 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecaspara
+l 120.74 = 206.08 = longedatrilhaprincipaldoparque
+l 132.74 50.4 62.98 = fim
+l 144.74 56.04 527.03 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecaspara
+l 156.14 = 206.08 = longedatrilhaprincipaldoparque
+l 168.14 50.4 62.98 = fim
+l 180.14 56.04 527.03 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecaspara
+l 191.66 = 206.08 = longedatrilhaprincipaldoparque
+l 203.66 50.4 62.98 = fim
+l 215.66 11.52 523.67 = Muitasavespousamnasmargensdolagoquandoatardecaidevagareoventolevaasfolhassecasparalongeda
+l 227.18 = 120.44 = trilhaprincipaldoparque
+l 239.18 50.4 62.98 = fim
+o path 50.4 28.32 50.88 28.8
+o path = = = =
+o path 50.88 = 544.42 =
+o path 544.42 = 544.9 =
+o path = = = =
+o path 50.4 28.8 50.88 51.84
+o path = 51.84 = 52.32
+@+ 22 2
+o path 544.42 28.8 544.9 51.84
+@+ 27 2
+o path 50.4 63.84 50.88 64.32
+@+ 22 4
+o path 50.4 64.32 50.88 87.38
+o path = 87.38 = 87.86
+@+ 34 2
+o path 544.42 64.32 544.9 87.38
+@+ 39 2
+o path 50.4 99.38 50.88 99.86
+@+ 34 4
+o path 50.4 99.86 50.88 122.9
+o path = 122.9 = 123.38
+@+ 46 2
+o path 544.42 99.86 544.9 122.9
+@+ 51 2
+o path 50.4 134.9 50.88 135.38
+@+ 46 4
+o path 50.4 135.38 50.88 158.42
+o path = 158.42 = 158.9
+@+ 58 2
+o path 544.42 135.38 544.9 158.42
+@+ 63 2
+o path 50.4 170.3 50.88 170.78
+@+ 58 4
+o path 50.4 170.78 50.88 193.82
+o path = 193.82 = 194.3
+@+ 70 2
+o path 544.42 170.78 544.9 193.82
+@+ 75 2
+o path 5.76 205.82 6.24 206.3
+o path = = = =
+o path 6.24 = 544.42 =
+@+ 72 2
+o path 5.76 206.3 6.24 229.34
+o path = 229.34 = 229.82
+@+ 82 2
+o path 544.42 206.3 544.9 229.34
+@+ 87 2

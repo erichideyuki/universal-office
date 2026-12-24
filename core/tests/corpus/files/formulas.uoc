@@ -1,0 +1,97 @@
+uo-corpus 1
+
+=== table-pt
+--- !formulas
+\= SUM(1;2;3)	6
+\= AVERAGE(1;2)	1,5
+\= MAX(1;5;3)	5
+\= MIN(4;2)	2
+\= PRODUCT(2;3)	6
+\= SIGN(-2)	-1
+\= SIGN(0)	0
+\= IF(1>0;5;6)	5
+\= IF(1<0;5;6)	6
+\= AND(1;0)	0
+\= OR(0;1)	1
+\= NOT(1)	0
+\= TRUE	1
+\= FALSE	0
+\= COUNT(1;2;3)	3
+\= DEFINED(nada)	0
+\= 2^3	8
+\= 1=1	1
+\= 3<>3	0
+\= 50%	0,5
+\= 200*10%	20
+\= INT(7,9)	7
+\= ROUND(2,345;2)	2,35
+\= ROUND(-2,345;2)	-2,35
+\= ROUND(1234,5;-2)	1200
+\= MOD(7;-3)	1
+\= MOD(7,5;2)	1,5
+\= ABS(-3)	3
+\= 1/0	!Divisão por zero
+\= SUM(	!Fim imprevisto da fórmula
+\= 2 3	!Está faltando operador
+\= FOO(1)	!Erro de sintaxe, 1
+\= nada	!Indicador não definido, NADA
+\= (1+2	!Fim imprevisto da fórmula
+\= 1,2,3	!Está faltando operador
+\= 1.000,5	1.000,5
+\= 1.5	!Erro de sintaxe, .
+\= 3 \\# "0,00"	3,00
+\= INT(-2.5)	!Erro de sintaxe, .
+\= SUM(1,2)	!Erro de sintaxe, 1,2
+\= 1;2	!Erro de sintaxe, ;
+\= int(2,5)	2
+\= Round(2,5;0)	3
+\= -2,5 \\# "0,0"	-2,5
+\= 1234,5 \\# "#.##0,00"	1.234,50
+\= 0,5 \\# "0%"	1%
+\= 7 \\# "00%"	07%
+\= MAX()	!Erro de sintaxe, )
+\= 1+	!Fim imprevisto da fórmula
+\= )	!Erro de sintaxe, )
+\= 2*(3	!Fim imprevisto da fórmula
+\= 1 +	!Fim imprevisto da fórmula
+\= NADA + 1	!Indicador não definido, NADA
+\=ROUND(2,345;2)	2,35
+\=ROUND(-2,345;2)	-2,35
+\=ROUND(1234,5;-2)	1200
+\=ROUND(1,005;2)	1,01
+\=SUM(1;2;3)	6
+
+=== dates
+--- !dates
+pt-BR	dd/MM/yyyy	05/02/2026
+pt-BR	dddd, d' de 'MMMM' de 'yyyy	quinta-feira, 5 de fevereiro de 2026
+pt-BR	d' de 'MMMM' de 'yyyy	5 de fevereiro de 2026
+pt-BR	dd/MM/yy	05/02/26
+pt-BR	yyyy-MM-dd	2026-02-05
+pt-BR	d-MMM-yy	5-fev-26
+pt-BR	dd.MM.yyyy	05.02.2026
+pt-BR	d MMM. yy	5 fev. 26
+pt-BR	d' de 'MMMM' de 'yy	5 de fevereiro de 26
+pt-BR	MMMM' de 'yy	fevereiro de 26
+pt-BR	MMM-yy	fev-26
+pt-BR	dd/MM/yyyy HH:mm	05/02/2026 14:07
+pt-BR	dd/MM/yyyy HH:mm:ss	05/02/2026 14:07:09
+pt-BR	HH:mm	14:07
+pt-BR	HH:mm:ss	14:07:09
+en-US	M/d/yyyy	2/5/2026
+en-US	dddd, MMMM d, yyyy	Thursday, February 5, 2026
+en-US	MMMM d, yyyy	February 5, 2026
+en-US	M/d/yy	2/5/26
+en-US	yyyy-MM-dd	2026-02-05
+en-US	d-MMM-yy	5-Feb-26
+en-US	M.d.yyyy	2.5.2026
+en-US	MMM. d, yy	Feb. 5, 26
+en-US	d MMMM yyyy	5 February 2026
+en-US	MMMM yy	February 26
+en-US	MMM-yy	Feb-26
+en-US	M/d/yyyy h:mm AM/PM	2/5/2026 2:07 PM
+en-US	M/d/yyyy h:mm:ss AM/PM	2/5/2026 2:07:09 PM
+en-US	h:mm AM/PM	2:07 PM
+en-US	h:mm:ss AM/PM	2:07:09 PM
+en-US	HH:mm	14:07
+en-US	HH:mm:ss	14:07:09

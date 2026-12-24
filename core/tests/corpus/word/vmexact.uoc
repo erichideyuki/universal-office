@@ -1,0 +1,411 @@
+uo-corpus 1
+
+=== vme-atleast-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 299
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 312 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2500"/>
+<w:gridCol w:w="3500"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="400"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+<w:vMerge w:val="restart"/>
+</w:tcPr>
+@@ 313 12
+@@ 327 12
+@@ 341 12
+@@ 355 12
+@@ 369 12
+@@ 383 12
+@@ 396 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3500" w:type="dxa"/>
+</w:tcPr>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+@@ 410 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="400"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+<w:vMerge/>
+</w:tcPr>
+@@ 411 12
+@@ 424 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3500" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@@ 438 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+</w:tcPr>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">baixo Hxg</w:t>
+@@ 452 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3500" w:type="dxa"/>
+</w:tcPr>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">depois Hxg</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 215.69 270.03 = linha1Hxg
+l 114.86 = = = linha2Hxg
+l 170.78 90.74 270.04 = baixoHxgdepoisHxg
+l 183.86 85.1 125.4 = FimHxg
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 210.16 =
+o path 210.17 = 210.65 =
+o path 210.65 = 385.15 =
+o path 385.15 = 385.63 =
+o path = = = =
+o path 85.1 84.02 85.58 104.06
+o path 210.17 = 210.65 =
+o path 385.15 = 385.63 =
+o path 85.1 104.06 85.58 104.54
+@+ 11 3
+o path 85.1 104.54 85.58 159.86
+@+ 16 2
+o path 85.1 159.86 85.58 160.34
+@+ 10 4
+o path 85.1 160.34 85.58 173.06
+o path = 173.06 = 173.54
+@+ 9 2
+o path 210.17 160.34 210.65 173.06
+o path = 173.06 = 173.54
+o path 210.65 = 385.15 =
+o path 385.15 160.34 385.63 173.06
+@+ 31 2
+
+=== vme-exact-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vme-atleast-both
+@@ 28 1
+<w:trHeight w:hRule="exact" w:val="400"/>
+@@ 61 1
+<w:trHeight w:hRule="exact" w:val="400"/>
+--- !office < vme-atleast-both
+@@ 5 3
+l 114.38 = = = linha2Hxg
+l 134.3 90.74 270.04 = baixoHxgdepoisHxg
+l 147.5 85.1 125.4 = FimHxg
+@@ 15 1
+o path 85.1 84.02 85.58 103.46
+@@ 18 1
+o path 85.1 103.46 85.58 103.94
+@@ 22 1
+o path 85.1 103.94 85.58 123.5
+@@ 25 1
+o path 85.1 123.5 85.58 123.98
+@@ 30 2
+o path 85.1 123.98 85.58 136.7
+o path = 136.7 = 137.18
+@@ 34 2
+o path 210.17 123.98 210.65 136.7
+o path = 136.7 = 137.18
+@@ 37 2
+o path 385.15 123.98 385.63 136.7
+o path = 136.7 = 137.18
+
+=== vme-exact-first
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vme-exact-both
+@@ 60 3
+--- !office < vme-atleast-both
+@@ 5 1
+l 114.38 = = = linha2Hxg
+@@ 15 1
+o path 85.1 84.02 85.58 103.46
+@@ 18 1
+o path 85.1 103.46 85.58 103.94
+@@ 22 1
+o path 85.1 103.94 85.58 159.86
+
+=== vme-exact-last
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vme-exact-both
+@@ 27 3
+--- !office < vme-exact-first
+@@ 5 3
+l 107.54 = = = linha2Hxg
+l 127.46 90.74 270.04 = baixoHxgdepoisHxg
+l 140.66 85.1 125.4 = FimHxg
+@@ 15 1
+o path 85.1 84.02 85.58 96.62
+@@ 18 1
+o path 85.1 96.62 85.58 97.1
+@@ 22 1
+o path 85.1 97.1 85.58 116.66
+@@ 25 1
+o path 85.1 116.66 85.58 117.14
+@@ 30 2
+o path 85.1 117.14 85.58 129.86
+o path = 129.86 = 130.34
+@@ 34 2
+o path 210.17 117.14 210.65 129.86
+o path = 129.86 = 130.34
+@@ 37 2
+o path 385.15 117.14 385.63 129.86
+o path = 129.86 = 130.34
+
+=== vme-exact-mid
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vme-exact-both
+@@ 47 0
+@+ 43 4
+@@ 60 0
+@+ 63 20
+@@ 77 1
+<w:t xml:space="preserve">linha 3 Hxg</w:t>
+--- !office < vme-exact-first
+@@ 6 2
+l 127.46 = = = linha3Hxg
+l 147.5 90.74 270.04 = baixoHxgdepoisHxg
+l 160.58 85.1 125.4 = FimHxg
+@@ 22 1
+o path 85.1 103.94 85.58 116.66
+@@ 25 1
+o path 85.1 116.66 85.58 117.14
+@+ 27 3
+o path 85.1 117.14 85.58 136.7
+@+ 23 2
+o path 85.1 136.7 85.58 137.18
+@@ 30 2
+o path 85.1 137.18 85.58 149.78
+o path = 149.78 = 150.26
+@@ 34 2
+o path 210.17 137.18 210.65 149.78
+o path = 149.78 = 150.26
+@@ 37 2
+o path 385.15 137.18 385.63 149.78
+o path = 149.78 = 150.26
+
+=== vme-hdr-exact-both
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 3 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2500"/>
+<w:gridCol w:w="3500"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:hRule="exact" w:val="400"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+<w:vMerge w:val="restart"/>
+</w:tcPr>
+@@ 4 6
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+@@ 11 1
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+@@ 13 0
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:hRule="exact" w:val="400"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+<w:vMerge/>
+</w:tcPr>
+<w:p>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+@@ 14 1
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@@ 16 0
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+@@ 17 1
+<w:t xml:space="preserve">baixo Hxg</w:t>
+@@ 19 0
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+@@ 20 1
+<w:t xml:space="preserve">depois Hxg</w:t>
+@@ 22 0
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-7
+@@ 6 49
+<w:t xml:space="preserve">corpo Hxg</w:t>
+@@ 60 1
+<w:pgMar w:top="567" w:right="1701" w:bottom="1417" w:left="1701" w:header="284" w:footer="708" w:gutter="0"/>
+--- !office < vme-exact-mid
+@@ 3 7
+l 24.96 215.69 270.03 11.04 linha1Hxg
+l 45 = = = linha2Hxg
+l 65.04 90.74 270.04 = baixoHxgdepoisHxg
+l 90.86 85.1 134.65 = corpoHxg
+o path 85.1 14.16 85.58 14.64
+@@ 16 8
+o path 85.1 14.64 85.58 34.2
+@@ 26 1
+o path 85.1 34.2 85.58 34.68
+@@ 30 1
+o path 85.1 34.68 85.58 54.24
+@@ 33 1
+o path 85.1 54.24 85.58 54.72
+@@ 38 2
+o path 85.1 54.72 85.58 67.32
+o path = 67.32 = 67.8
+@@ 42 2
+o path 210.17 54.72 210.65 67.32
+o path = 67.32 = 67.8
+@@ 45 2
+o path 385.15 54.72 385.63 67.32
+o path = 67.32 = 67.8
+
+=== vme-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vme-exact-last
+@@ 57 3
+--- !office < vme-exact-first
+@@ 5 1
+l 107.54 = = = linha2Hxg
+@@ 15 1
+o path 85.1 84.02 85.58 96.62
+@@ 18 1
+o path 85.1 96.62 85.58 97.1
+@@ 22 1
+o path 85.1 97.1 85.58 159.86

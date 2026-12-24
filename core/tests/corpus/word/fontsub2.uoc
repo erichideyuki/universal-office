@@ -1,0 +1,87 @@
+uo-corpus 1
+
+=== fs2-algerian
+@ needs-font Algerian
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 439
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 453 5
+@@ 460 2
+<w:rFonts w:ascii="Algerian" w:hAnsi="Algerian" w:cs="Algerian"/>
+<w:sz w:val="24"/>
+@@ 463 1
+<w:t xml:space="preserve">Presentes: &lt;cargo2, nome 1&gt;; Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 96.74 = 291.56 12 Presentes:<cargo2,nome1>;Hxg
+l 109.7 = 141.25 11.04 DepoisHxg
+
+=== fs2-arial-unicode-ms
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fs2-algerian
+@@ 12 1
+<w:rFonts w:ascii="Arial Unicode MS" w:hAnsi="Arial Unicode MS" w:cs="Arial Unicode MS"/>
+--- !office < fs2-algerian
+@@ 4 2
+l 94.82 = 270.37 12 Presentes:<cargo2,nome1>;Hxg
+l 107.66 = 141.25 11.04 DepoisHxg
+
+=== fs2-century-schoolbook
+@ needs-font Century Schoolbook
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fs2-arial-unicode-ms
+@@ 12 1
+<w:rFonts w:ascii="Century Schoolbook" w:hAnsi="Century Schoolbook" w:cs="Century Schoolbook"/>
+--- !office < fs2-arial-unicode-ms
+@@ 4 2
+l 95.42 = 273.25 12 Presentes:<cargo2,nome1>;Hxg
+l 108.26 = 141.25 11.04 DepoisHxg
+
+=== fs2-lucida-sans-unicode
+@ needs-font Lucida Sans Unicode
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fs2-century-schoolbook
+@@ 12 1
+<w:rFonts w:ascii="Lucida Sans Unicode" w:hAnsi="Lucida Sans Unicode" w:cs="Lucida Sans Unicode"/>
+--- !office < fs2-century-schoolbook
+@@ 4 2
+l 96.62 = 289.52 12 Presentes:<cargo2,nome1>;Hxg
+l 112.22 = 141.25 11.04 DepoisHxg
+
+=== fs2-ms-mincho
+@ needs-font MS Mincho
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fs2-lucida-sans-unicode
+@@ 12 1
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:cs="MS Mincho"/>
+--- !office < fs2-lucida-sans-unicode
+@@ 4 2
+l 95.66 = 276.73 12 Presentes:<cargo2,nome1>;Hxg
+l 109.46 = 141.25 11.04 DepoisHxg

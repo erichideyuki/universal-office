@@ -1,0 +1,205 @@
+uo-corpus 1
+
+=== tg-square-center1
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGM4UWFDNhrVPKp5VPOo5gHWDAD97VHfmRR3eAAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 355
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 370 3
+<w:jc w:val="center"/>
+<w:tabs>
+<w:tab w:val="center" w:pos="4480"/>
+<w:tab w:val="right" w:pos="8960"/>
+</w:tabs>
+@@ 375 5
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251666432" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>2540000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>127000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2286000" cy="508000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="9" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="9" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2286000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 381 7
+@@ 389 5
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 398 5
+<w:jc w:val="center"/>
+<w:tabs>
+<w:tab w:val="center" w:pos="4480"/>
+<w:tab w:val="right" w:pos="8960"/>
+</w:tabs>
+@@ 404 2
+<w:sz w:val="16"/>
+@@ 407 8
+@@ 416 7
+@@ 426 5
+<w:jc w:val="center"/>
+<w:tabs>
+<w:tab w:val="center" w:pos="4480"/>
+<w:tab w:val="right" w:pos="8960"/>
+</w:tabs>
+@@ 432 2
+<w:sz w:val="16"/>
+@@ 435 8
+@@ 444 7
+@@ 454 3
+<w:jc w:val="center"/>
+<w:tabs>
+<w:tab w:val="center" w:pos="4480"/>
+<w:tab w:val="right" w:pos="8960"/>
+</w:tabs>
+@@ 459 5
+<w:t xml:space="preserve">esq Hxg</w:t>
+<w:tab/>
+<w:t xml:space="preserve">dir 10</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 111.98 163.39 = AncoraHxg
+l 121.58 85.1 190.49 = esqHxgdir10
+l 133.1 = 121.51 = FimHxg
+o image 200 92.35 380 132.35
+
+=== tg-square-left2
+--- word/media/image1.png = tg-square-center1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-square-center1
+@@ 89 1
+@@ 97 0
+<w:tab/>
+--- !office < tg-square-center1
+@@ 5 2
+l 121.58 85.1 121.03 = esqHxg
+l 141.74 485.38 509.77 = dir10
+l 153.26 85.1 121.51 = FimHxg
+
+=== tg-square-lefttab
+--- word/media/image1.png = tg-square-center1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-square-left2
+@@ 97 1
+--- !office = tg-square-center1
+
+=== tg-square-plain
+--- word/media/image1.png = tg-square-center1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-square-center1
+@@ 96 3
+<w:t xml:space="preserve">esq Hxg dir 10</w:t>
+--- !office < tg-square-left2
+@@ 5 3
+l 121.58 105.86 169.7 = esqHxgdir10
+l 133.1 85.1 121.51 = FimHxg
+
+=== tg-square-tabs
+--- word/media/image1.png = tg-square-center1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-square-center1
+@@ 98 0
+<w:tab/>
+--- !office < tg-square-left2
+@@ 5 1
+l 121.58 119.66 155.59 = esqHxg
+
+=== tg-tight-center1
+--- word/media/image1.png = tg-square-center1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-square-center1
+@@ 29 1
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+--- !office = tg-square-center1
+
+=== tg-tight-lefttab
+--- word/media/image1.png = tg-square-center1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-tight-center1
+@@ 97 1
+--- !office = tg-square-center1
+
+=== tg-tight-plain
+--- word/media/image1.png = tg-square-center1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-tight-center1
+@@ 104 3
+<w:t xml:space="preserve">esq Hxg dir 10</w:t>
+--- !office = tg-square-plain

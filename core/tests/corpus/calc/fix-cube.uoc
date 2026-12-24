@@ -1,0 +1,100 @@
+uo-corpus 1
+
+=== CUBEMEMBER
+--- !cases
+1	=CUBEMEMBER("ThisWorkbookDataModel","[Measures].[x]")	#N/A
+2	=CUBEMEMBER("x","y")	#N/A
+3	=CUBEMEMBER("x","y","z")	#N/A
+4	=CUBEMEMBER(1,2)	#N/A
+5	=CUBEMEMBER("","")	#N/A
+6	=CUBEMEMBER(#N/A,"y")	#N/A
+7	=CUBEMEMBER("x",#N/A)	#N/A
+8	=CUBEMEMBER("x","y",#DIV/0!)	#DIV/0!
+9	=CUBEMEMBER(1/0,"y")	#DIV/0!
+10	=CUBEMEMBER(A1,"y")	#N/A
+11	=CUBEMEMBER("x",A1)	#N/A
+12	=CUBEMEMBER(TRUE,"y")	#N/A
+50	=CUBEMEMBER({"a","b"},"y")	{#N/A,#N/A}
+51	=CUBEMEMBER("x",{"a";"b"})	#N/A
+54 legacy	=CUBEMEMBER(A1,"y")	#N/A
+
+=== CUBEVALUE
+--- !cases
+13	=CUBEVALUE("x")	#N/A
+14	=CUBEVALUE("x","y")	#N/A
+15	=CUBEVALUE("x","y","z")	#N/A
+16	=CUBEVALUE(#N/A)	#N/A
+17	=CUBEVALUE("x",#N/A)	#N/A
+18	=CUBEVALUE("")	#N/A
+19	=CUBEVALUE(1)	#N/A
+20	=CUBEVALUE(A1)	#N/A
+52	=CUBEVALUE({"a","b"})	{#N/A,#N/A}
+55 legacy	=CUBEVALUE(A1)	#N/A
+
+=== CUBEMEMBERPROPERTY
+--- !cases
+21	=CUBEMEMBERPROPERTY("x","y","z")	#N/A
+22	=CUBEMEMBERPROPERTY(#N/A,"y","z")	#N/A
+23	=CUBEMEMBERPROPERTY("x","y",#N/A)	#N/A
+
+=== CUBERANKEDMEMBER
+--- !cases
+24	=CUBERANKEDMEMBER("x","y",1)	#N/A
+25	=CUBERANKEDMEMBER("x","y",1,"c")	#N/A
+26	=CUBERANKEDMEMBER("x","y",0)	#N/A
+27	=CUBERANKEDMEMBER("x","y","a")	#VALUE!
+28	=CUBERANKEDMEMBER("x","y",#N/A)	#N/A
+29	=CUBERANKEDMEMBER(#REF!,"y",1)	#REF!
+
+=== CUBEKPIMEMBER
+--- !cases
+30	=CUBEKPIMEMBER("x","y",1)	#N/A
+31	=CUBEKPIMEMBER("x","y",1,"c")	#N/A
+32	=CUBEKPIMEMBER("x","y",9)	#N/A
+33	=CUBEKPIMEMBER("x","y",0)	#N/A
+34	=CUBEKPIMEMBER("x","y","a")	#VALUE!
+35	=CUBEKPIMEMBER(#N/A,"y",1)	#N/A
+
+=== CUBESET
+--- !cases
+36	=CUBESET("x","y")	#N/A
+37	=CUBESET("x","y","c")	#N/A
+38	=CUBESET("x","y","c",1)	#N/A
+39	=CUBESET("x","y","c",1,"s")	#N/A
+40	=CUBESET("x","y","c",9)	#N/A
+41	=CUBESET(#N/A,"y")	#N/A
+42	=CUBESET("x",#N/A)	#N/A
+
+=== CUBESETCOUNT
+--- !cases
+43	=CUBESETCOUNT("x")	#N/A
+44	=CUBESETCOUNT(#N/A)	#N/A
+45	=CUBESETCOUNT(1)	#N/A
+46	=CUBESETCOUNT(A1)	#N/A
+47	=CUBESETCOUNT(CUBESET("x","y"))	#N/A
+53	=CUBESETCOUNT({"a","b"})	{#N/A,#N/A}
+56 legacy	=CUBESETCOUNT(A1)	#N/A
+
+=== ISERROR
+--- !cases
+48	=ISERROR(CUBEMEMBER("x","y"))	TRUE	'#
+64	=ISERROR(STOCKHISTORY("MSFT",DATE(2020,1,2)))	#BUSY!	'#
+--- !known
+STOCKHISTORY is pending in Excel and its #BUSY! spreads to the whole formula; the engine does not calculate asynchronously	64
+
+=== ERROR.TYPE
+--- !cases
+49	=ERROR.TYPE(CUBEMEMBER("x","y"))	7
+65	=ERROR.TYPE(STOCKHISTORY("MSFT",DATE(2020,1,2)))	#BUSY!	'#
+--- !known
+STOCKHISTORY is pending in Excel and its #BUSY! spreads to the whole formula; the engine does not calculate asynchronously	65
+
+=== STOCKHISTORY
+--- !cases
+57	=STOCKHISTORY("MSFT",DATE(2020,1,2))	#BUSY!	'#
+58	=STOCKHISTORY("MSFT",DATE(2020,1,2),DATE(2020,1,10))	#BUSY!	'#
+59	=STOCKHISTORY(#N/A,1)	#N/A
+60	=STOCKHISTORY("MSFT",#N/A)	#N/A
+61	=STOCKHISTORY("",1)	#VALUE!
+62	=STOCKHISTORY("MSFT","x")	#VALUE!
+63	=STOCKHISTORY(1,2)	#VALUE!

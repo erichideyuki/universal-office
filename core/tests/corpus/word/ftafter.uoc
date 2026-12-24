@@ -1,0 +1,384 @@
+uo-corpus 1
+
+=== fta-a0-y27-c11
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGM4oaFBNhrVPKp5VPOo5gHWDAC24bWQMKk6ZAAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 285
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 299 5
+@@ 305 5
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 313 5
+@@ 319 5
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 327 5
+@@ 333 5
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@@ 355 5
+@@ 361 5
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@@ 424 0
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="540"/>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8000" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 432 2
+<w:sz w:val="16"/>
+@@ 435 1
+<w:t xml:space="preserve">tabela Hxg</w:t>
+@@ 438 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">ancora Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">segundo Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = 140.77 = ancoraHxg
+l 220.34 = 149.3 = segundoHxg
+l 244.82 = 141.25 = DepoisHxg
+l 232.34 103.1 140.96 8.04 tabelaHxg
+o path 97.46 224.3 97.94 224.78
+o path = = = =
+o path 97.94 = 497.49 =
+o path 497.5 = 497.98 =
+o path = = = =
+o path 97.46 224.78 97.94 234.02
+o path = 234.02 = 234.5
+@+ 18 2
+o path 497.5 224.78 497.98 234.02
+@+ 23 2
+
+=== fta-a0-y27
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fta-a0-y27-c11
+--- !office = fta-a0-y27-c11
+
+=== fta-a8-y35-c11
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fta-a0-y27-c11
+@@ 56 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="700"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 101.78 = = = enchimento2Hxg
+l 122.54 = = = enchimento3Hxg
+l 143.18 = = = enchimento4Hxg
+l 163.82 = = = enchimento5Hxg
+l 184.46 = = = enchimento6Hxg
+l 205.1 = = = enchimento7Hxg
+l 225.74 = = = enchimento8Hxg
+l 246.38 = = = enchimento9Hxg
+l 267.05 = 179.28 = enchimento10Hxg
+l 287.69 = 140.77 = ancoraHxg
+l 340.85 = 149.3 = segundoHxg
+l 361.61 = 141.25 = DepoisHxg
+l 320.45 103.1 140.96 8.04 tabelaHxg
+o path 97.46 312.41 97.94 312.89
+o path = = = =
+o path 97.94 = 497.49 =
+o path 497.5 = 497.98 =
+o path = = = =
+o path 97.46 312.89 97.94 330.05
+o path = 330.05 = 330.53
+@+ 18 2
+o path 497.5 312.89 497.98 330.05
+@+ 23 2
+
+=== fta-a8-y35
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fta-a8-y35-c11
+--- !office < fta-a8-y35-c11
+@@ 14 2
+l 308.33 = 149.3 = segundoHxg
+l 340.85 = 141.25 = DepoisHxg
+
+=== fta-a8-y43-c11
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fta-a8-y35-c11
+@@ 56 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="860"/>
+--- !office < fta-a8-y35
+@@ 15 3
+l 348.89 = 141.25 = DepoisHxg
+l 328.49 103.1 140.96 8.04 tabelaHxg
+o path 97.46 320.33 97.94 320.81
+@@ 22 2
+o path 97.46 320.81 97.94 338.09
+o path = 338.09 = 338.57
+@@ 26 2
+o path 497.5 320.81 497.98 338.09
+o path = 338.09 = 338.57
+
+=== fta-a8-y43
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fta-a8-y43-c11
+--- !office = fta-a8-y43-c11
+
+=== fta-img-square-c11
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fta-a8-y43-c11
+@@ 54 21
+@@ 77 4
+<w:t xml:space="preserve">ancora Hxg</w:t>
+@@ 82 5
+@@ 88 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:align>left</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>444500</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="5397500" cy="254000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="7" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="7" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="5397500" cy="254000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+--- !office < fta-a8-y43-c11
+@@ 14 15
+l 342.77 = 149.3 = segundoHxg
+l 363.41 = 141.25 = DepoisHxg
+o image 85.05 312.35 510.05 332.35
+
+=== fta-img-square
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fta-img-square-c11
+--- !office < fta-a8-y43-c11
+@@ 15 14
+l 342.65 = 141.25 = DepoisHxg
+o image 85.05 312.34 510.05 332.34
+
+=== fta-img-tb-c11
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fta-img-square-c11
+@@ 70 1
+<wp:wrapTopAndBottom/>
+--- !office = fta-img-square-c11
+
+=== fta-img-tb
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fta-img-tb-c11
+--- !office = fta-img-square
+
+=== fta-l15-y46-c11
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml < @styles.xml-9
+@@ 14 1
+<w:spacing w:after="160" w:line="360" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fta-a8-y43-c11
+@@ 56 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="920"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 173.18 11.04 enchimento1Hxg
+l 108.26 = = = enchimento2Hxg
+l 135.26 = = = enchimento3Hxg
+l 162.26 = = = enchimento4Hxg
+l 189.26 = = = enchimento5Hxg
+l 216.14 = = = enchimento6Hxg
+l 243.14 = = = enchimento7Hxg
+l 270.17 = = = enchimento8Hxg
+l 297.17 = = = enchimento9Hxg
+l 324.05 = 179.28 = enchimento10Hxg
+l 351.05 = 140.77 = ancoraHxg
+l 419.93 = 149.3 = segundoHxg
+l 446.83 = 141.25 = DepoisHxg
+l 394.73 103.1 140.96 8.04 tabelaHxg
+o path 97.46 386.69 97.94 387.17
+o path = = = =
+o path 97.94 = 497.49 =
+o path 497.5 = 497.98 =
+o path = = = =
+o path 97.46 387.17 97.94 409.01
+o path = 409.01 = 409.49
+@+ 18 2
+o path 497.5 387.17 497.98 409.01
+@+ 23 2
+
+=== fta-l15-y46
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = fta-l15-y46-c11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fta-l15-y46-c11
+--- !office < fta-l15-y46-c11
+@@ 14 2
+l 378.05 = 149.3 = segundoHxg
+l 419.93 = 141.25 = DepoisHxg
+
+=== fta-l15-y50-c11
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = fta-l15-y46-c11
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fta-l15-y46-c11
+@@ 56 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="1000"/>
+--- !office < fta-l15-y46
+@@ 14 4
+l 423.89 = 149.3 = segundoHxg
+l 450.91 = 141.25 = DepoisHxg
+l 398.69 103.1 140.96 8.04 tabelaHxg
+o path 97.46 390.65 97.94 391.13
+@@ 22 2
+o path 97.46 391.13 97.94 412.97
+o path = 412.97 = 413.45
+@@ 26 2
+o path 497.5 391.13 497.98 412.97
+o path = 412.97 = 413.45
+
+=== fta-l15-y50
+--- word/media/image1.png = fta-a0-y27-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = fta-l15-y46-c11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fta-l15-y50-c11
+--- !office < fta-l15-y50-c11
+@@ 14 2
+l 378.05 = 149.3 = segundoHxg
+l 423.89 = 141.25 = DepoisHxg

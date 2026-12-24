@@ -1,0 +1,1221 @@
+uo-corpus 1
+
+=== beforeafter-nohtml
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-1
+@@ 5 0
+<w:doNotUseHTMLParagraphAutoSpacing/>
+--- word/document.xml < @document.xml-2
+@@ 6 31
+<w:spacing w:before="0" w:after="0"/>
+@@ 39 5
+<w:t xml:space="preserve">b0 a0 p1 Hxg</w:t>
+@@ 48 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 53 5
+<w:t xml:space="preserve">b0 a0 p2 Hxg</w:t>
+@@ 62 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 67 5
+<w:t xml:space="preserve">b0 a0 p3 Hxg</w:t>
+@@ 76 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 81 5
+<w:t xml:space="preserve">b0 a0 p4 Hxg</w:t>
+@@ 90 3
+<w:pageBreakBefore/>
+<w:spacing w:before="120" w:after="0"/>
+@@ 95 5
+<w:t xml:space="preserve">b120 a0 p1 Hxg</w:t>
+@@ 104 3
+<w:spacing w:before="120" w:after="0"/>
+@@ 109 5
+<w:t xml:space="preserve">b120 a0 p2 Hxg</w:t>
+@@ 118 3
+<w:spacing w:before="120" w:after="0"/>
+@@ 123 5
+<w:t xml:space="preserve">b120 a0 p3 Hxg</w:t>
+@@ 132 3
+<w:spacing w:before="120" w:after="0"/>
+@@ 137 5
+<w:t xml:space="preserve">b120 a0 p4 Hxg</w:t>
+@@ 146 3
+<w:pageBreakBefore/>
+<w:spacing w:before="0" w:after="120"/>
+@@ 151 5
+<w:t xml:space="preserve">b0 a120 p1 Hxg</w:t>
+@@ 160 3
+<w:spacing w:before="0" w:after="120"/>
+@@ 165 5
+<w:t xml:space="preserve">b0 a120 p2 Hxg</w:t>
+@@ 174 3
+<w:spacing w:before="0" w:after="120"/>
+@@ 179 5
+<w:t xml:space="preserve">b0 a120 p3 Hxg</w:t>
+@@ 188 3
+<w:spacing w:before="0" w:after="120"/>
+@@ 193 5
+<w:t xml:space="preserve">b0 a120 p4 Hxg</w:t>
+@@ 202 3
+<w:pageBreakBefore/>
+<w:spacing w:before="120" w:after="240"/>
+@@ 207 5
+<w:t xml:space="preserve">b120 a240 p1 Hxg</w:t>
+@@ 216 3
+<w:spacing w:before="120" w:after="240"/>
+@@ 221 5
+<w:t xml:space="preserve">b120 a240 p2 Hxg</w:t>
+@@ 230 3
+<w:spacing w:before="120" w:after="240"/>
+@@ 235 5
+<w:t xml:space="preserve">b120 a240 p3 Hxg</w:t>
+@@ 244 3
+<w:spacing w:before="120" w:after="240"/>
+@@ 249 5
+<w:t xml:space="preserve">b120 a240 p4 Hxg</w:t>
+@@ 258 3
+<w:pageBreakBefore/>
+<w:spacing w:before="240" w:after="120"/>
+@@ 263 5
+<w:t xml:space="preserve">b240 a120 p1 Hxg</w:t>
+@@ 272 3
+<w:spacing w:before="240" w:after="120"/>
+@@ 277 5
+<w:t xml:space="preserve">b240 a120 p2 Hxg</w:t>
+@@ 286 3
+<w:spacing w:before="240" w:after="120"/>
+@@ 291 5
+<w:t xml:space="preserve">b240 a120 p3 Hxg</w:t>
+@@ 300 3
+<w:spacing w:before="240" w:after="120"/>
+@@ 305 5
+<w:t xml:space="preserve">b240 a120 p4 Hxg</w:t>
+@@ 314 3
+<w:pageBreakBefore/>
+<w:spacing w:before="200" w:after="200"/>
+@@ 319 5
+<w:t xml:space="preserve">b200 a200 p1 Hxg</w:t>
+@@ 328 3
+<w:spacing w:before="200" w:after="200"/>
+@@ 333 5
+<w:t xml:space="preserve">b200 a200 p2 Hxg</w:t>
+@@ 342 3
+<w:spacing w:before="200" w:after="200"/>
+@@ 347 5
+<w:t xml:space="preserve">b200 a200 p3 Hxg</w:t>
+@@ 356 3
+<w:spacing w:before="200" w:after="200"/>
+@@ 361 5
+<w:t xml:space="preserve">b200 a200 p4 Hxg</w:t>
+@@ 370 3
+<w:pageBreakBefore/>
+<w:spacing w:before="0" w:after="240"/>
+@@ 375 5
+<w:t xml:space="preserve">b0 a240 p1 Hxg</w:t>
+@@ 384 3
+<w:spacing w:before="0" w:after="240"/>
+@@ 389 5
+<w:t xml:space="preserve">b0 a240 p2 Hxg</w:t>
+@@ 398 3
+<w:spacing w:before="0" w:after="240"/>
+@@ 403 5
+<w:t xml:space="preserve">b0 a240 p3 Hxg</w:t>
+@@ 412 3
+<w:spacing w:before="0" w:after="240"/>
+@@ 417 5
+<w:t xml:space="preserve">b0 a240 p4 Hxg</w:t>
+@@ 426 3
+<w:pageBreakBefore/>
+<w:spacing w:before="300" w:after="60"/>
+@@ 431 5
+<w:t xml:space="preserve">b300 a60 p1 Hxg</w:t>
+@@ 440 3
+<w:spacing w:before="300" w:after="60"/>
+@@ 445 5
+<w:t xml:space="preserve">b300 a60 p2 Hxg</w:t>
+@@ 454 3
+<w:spacing w:before="300" w:after="60"/>
+@@ 459 5
+<w:t xml:space="preserve">b300 a60 p3 Hxg</w:t>
+@@ 468 3
+<w:spacing w:before="300" w:after="60"/>
+@@ 473 5
+<w:t xml:space="preserve">b300 a60 p4 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 149.89 11.04 b0a0p1Hxg
+l 93.86 = = = b0a0p2Hxg
+l 106.46 = = = b0a0p3Hxg
+l 119.18 = = = b0a0p4Hxg
+page 595.32 841.92
+l 81.12 = 162.13 = b120a0p1Hxg
+l 99.86 = = = b120a0p2Hxg
+l 118.46 = = = b120a0p3Hxg
+l 137.18 = = = b120a0p4Hxg
+page 595.32 841.92
+l 81.12 = = = b0a120p1Hxg
+l 99.86 = = = b0a120p2Hxg
+l 118.46 = = = b0a120p3Hxg
+l 137.18 = = = b0a120p4Hxg
+page 595.32 841.92
+l 81.12 = 174.37 = b120a240p1Hxg
+l 111.86 = = = b120a240p2Hxg
+l 142.46 = = = b120a240p3Hxg
+l 173.18 = = = b120a240p4Hxg
+page 595.32 841.92
+l 81.12 = = = b240a120p1Hxg
+l 111.86 = = = b240a120p2Hxg
+l 142.46 = = = b240a120p3Hxg
+l 173.18 = = = b240a120p4Hxg
+page 595.32 841.92
+l 81.24 = = = b200a200p1Hxg
+l 113.9 = = = b200a200p2Hxg
+l 146.54 = = = b200a200p3Hxg
+l 179.18 = = = b200a200p4Hxg
+page 595.32 841.92
+l 81.12 = 162.13 = b0a240p1Hxg
+l 105.86 = = = b0a240p2Hxg
+l 130.46 = = = b0a240p3Hxg
+l 155.18 = = = b0a240p4Hxg
+page 595.32 841.92
+l 81.12 = 168.26 = b300a60p1Hxg
+l 111.86 = = = b300a60p2Hxg
+l 142.46 = = = b300a60p3Hxg
+l 173.18 = = = b300a60p4Hxg
+
+=== beforeafter
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = beforeafter-nohtml
+--- !office < beforeafter-nohtml
+@@ 19 3
+l 105.86 = = = b120a240p2Hxg
+l 130.46 = = = b120a240p3Hxg
+l 155.18 = = = b120a240p4Hxg
+@@ 24 3
+l 105.86 = = = b240a120p2Hxg
+l 130.46 = = = b240a120p3Hxg
+l 155.18 = = = b240a120p4Hxg
+@@ 29 3
+l 103.94 = = = b200a200p2Hxg
+l 126.62 = = = b200a200p3Hxg
+l 149.3 = = = b200a200p4Hxg
+@@ 39 3
+l 108.86 = = = b300a60p2Hxg
+l 136.46 = = = b300a60p3Hxg
+l 164.18 = = = b300a60p4Hxg
+
+=== contextual
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Lista">
+<w:name w:val="Lista"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="120" w:after="240"/>
+<w:contextualSpacing/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Outro">
+<w:name w:val="Outro"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:before="120" w:after="240"/>
+</w:pPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < beforeafter-nohtml
+@@ 6 42
+<w:pStyle w:val="Lista"/>
+@@ 50 1
+<w:t xml:space="preserve">lista 1 Hxg</w:t>
+@@ 55 1
+<w:pStyle w:val="Lista"/>
+@@ 58 1
+<w:t xml:space="preserve">lista 2 Hxg</w:t>
+@@ 63 1
+<w:pStyle w:val="Lista"/>
+@@ 66 1
+<w:t xml:space="preserve">lista 3 Hxg</w:t>
+@@ 71 2
+<w:pStyle w:val="Outro"/>
+@@ 75 1
+<w:t xml:space="preserve">outro 1 Hxg</w:t>
+@@ 80 1
+<w:pStyle w:val="Outro"/>
+@@ 83 1
+<w:t xml:space="preserve">outro 2 Hxg</w:t>
+@@ 88 1
+<w:pStyle w:val="Outro"/>
+@@ 91 1
+<w:t xml:space="preserve">outro 3 Hxg</w:t>
+@@ 96 1
+<w:pStyle w:val="Lista"/>
+@@ 99 1
+<w:t xml:space="preserve">lista2 1 Hxg</w:t>
+@@ 104 2
+<w:pStyle w:val="Lista"/>
+@@ 108 1
+<w:t xml:space="preserve">lista2 2 Hxg</w:t>
+@@ 113 1
+<w:pStyle w:val="Lista"/>
+@@ 116 1
+<w:t xml:space="preserve">lista2 3 Hxg</w:t>
+@@ 122 0
+<w:contextualSpacing/>
+@@ 124 1
+<w:t xml:space="preserve">direto ctx Hxg</w:t>
+@@ 130 132
+<w:contextualSpacing/>
+@@ 264 1
+<w:t xml:space="preserve">direto ctx 2 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 87.14 85.1 135.83 11.04 lista1Hxg
+l 99.86 = = = lista2Hxg
+l 112.46 = = = lista3Hxg
+l 137.18 = 141.37 = outro1Hxg
+l 161.78 = = = outro2Hxg
+l 186.38 = = = outro3Hxg
+l 211.1 = 141.98 = lista21Hxg
+l 223.7 = = = lista22Hxg
+l 236.42 = = = lista23Hxg
+l 261.02 = 151.66 = diretoctxHxg
+l 273.65 = 160.93 = diretoctx2Hxg
+
+=== empty-mixed
+@ needs-font Segoe UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < contextual
+@@ 5 3
+@@ 9 1
+<w:t xml:space="preserve">antes Hxg</w:t>
+@@ 14 1
+<w:rPr>
+<w:sz w:val="40"/>
+</w:rPr>
+@@ 16 3
+@@ 21 3
+@@ 25 1
+<w:t xml:space="preserve">depois do vazio 20pt Hxg</w:t>
+@@ 30 1
+<w:rPr>
+<w:sz w:val="12"/>
+</w:rPr>
+@@ 32 3
+@@ 37 3
+@@ 41 1
+<w:t xml:space="preserve">depois do vazio 6pt Hxg</w:t>
+@@ 45 3
+@@ 49 1
+<w:t xml:space="preserve">normal </w:t>
+@@ 51 5
+@@ 57 1
+<w:rPr>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">GRANDE</w:t>
+@@ 59 5
+@@ 65 1
+<w:t xml:space="preserve"> normal Hxg</w:t>
+@@ 69 3
+@@ 73 1
+<w:t xml:space="preserve">linha seguinte Hxg</w:t>
+@@ 77 4
+@@ 82 1
+<w:t xml:space="preserve">mista Calibri </w:t>
+@@ 84 0
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+</w:rPr>
+<w:t xml:space="preserve">Times</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI"/>
+</w:rPr>
+<w:t xml:space="preserve"> Segoe</w:t>
+</w:r>
+@@ 86 4
+@@ 91 1
+<w:t xml:space="preserve">linha seguinte 2 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 134.08 11.04 antesHxg
+l 116.78 = 207.85 = depoisdovazio20ptHxg
+l 136.34 = 201.85 = depoisdovazio6ptHxg
+l 161.3 = 283.22 24 normalGRANDEnormalHxg
+l 176.66 = 174.96 11.04 linhaseguinteHxg
+l 190.82 = 208.99 = mistaCalibriTimesSegoe
+l 203.9 = 184.22 = linhaseguinte2Hxg
+
+=== mixed-neighbors
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < beforeafter-nohtml
+@@ 6 17
+<w:spacing w:before="0" w:after="240"/>
+@@ 25 1
+<w:t xml:space="preserve">seq1 b0 a240 Hxg</w:t>
+@@ 33 51
+<w:t xml:space="preserve">seq2 b0 a0 Hxg</w:t>
+@@ 88 1
+<w:spacing w:before="360" w:after="0"/>
+@@ 91 1
+<w:t xml:space="preserve">seq3 b360 a0 Hxg</w:t>
+@@ 99 133
+<w:t xml:space="preserve">seq4 b0 a120 Hxg</w:t>
+@@ 236 2
+<w:spacing w:before="120" w:after="0"/>
+@@ 240 1
+<w:t xml:space="preserve">seq5 b120 a0 Hxg</w:t>
+@@ 245 1
+<w:spacing w:before="0" w:after="360"/>
+@@ 248 1
+<w:t xml:space="preserve">seq6 b0 a360 Hxg</w:t>
+@@ 253 1
+<w:spacing w:before="240" w:after="240"/>
+@@ 256 1
+<w:t xml:space="preserve">seq7 b240 a240 Hxg</w:t>
+@@ 261 1
+<w:spacing w:before="0" w:after="0"/>
+@@ 264 1
+<w:t xml:space="preserve">seq8 b0 a0 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.77 11.04 seq1b0a240Hxg
+l 105.86 = 161.52 = seq2b0a0Hxg
+l 136.46 = 173.77 = seq3b360a0Hxg
+l 149.18 = = = seq4b0a120Hxg
+l 167.78 = = = seq5b120a0Hxg
+l 180.38 = = = seq6b0a360Hxg
+l 211.1 = 186.01 = seq7b240a240Hxg
+l 235.7 = 161.52 = seq8b0a0Hxg
+
+=== multi-aptos
+@ needs-font Aptos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-14
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:line="240" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 240 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 240 12 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pageBreakBefore/>
+<w:spacing w:line="259" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 259 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 259 12 Hxg</w:t>
+@+ 32 5
+<w:spacing w:line="264" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 264 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 264 12 Hxg</w:t>
+@+ 63 5
+<w:spacing w:line="276" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 276 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 276 12 Hxg</w:t>
+@+ 94 5
+<w:spacing w:line="288" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 288 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 288 12 Hxg</w:t>
+@+ 125 5
+<w:spacing w:line="300" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 300 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 300 12 Hxg</w:t>
+@+ 156 5
+<w:spacing w:line="360" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 360 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 360 12 Hxg</w:t>
+@+ 187 5
+<w:spacing w:line="420" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 420 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 420 12 Hxg</w:t>
+@+ 218 5
+<w:spacing w:line="480" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 480 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 480 12 Hxg</w:t>
+@+ 249 5
+<w:spacing w:line="600" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">line 600 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">line 600 12 Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 150.53 11.04 line2401Hxg
+l 94.58 = = = line2402Hxg
+l 108.02 = = = line2403Hxg
+l 121.46 = = = line2404Hxg
+l 134.9 = = = line2405Hxg
+l 148.34 = = = line2406Hxg
+l 161.78 = = = line2407Hxg
+l 175.22 = = = line2408Hxg
+l 188.54 = = = line2409Hxg
+l 201.98 = 156.4 = line24010Hxg
+l 215.42 = = = line24011Hxg
+l 228.86 = = = line24012Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line2591Hxg
+l 95.66 = = = line2592Hxg
+l 110.18 = = = line2593Hxg
+l 124.7 = = = line2594Hxg
+l 139.1 = = = line2595Hxg
+l 153.62 = = = line2596Hxg
+l 168.14 = = = line2597Hxg
+l 182.66 = = = line2598Hxg
+l 197.06 = = = line2599Hxg
+l 211.58 = 156.4 = line25910Hxg
+l 226.1 = = = line25911Hxg
+l 240.62 = = = line25912Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line2641Hxg
+l 96.02 = = = line2642Hxg
+l 110.78 = = = line2643Hxg
+l 125.54 = = = line2644Hxg
+l 140.3 = = = line2645Hxg
+l 155.06 = = = line2646Hxg
+l 169.82 = = = line2647Hxg
+l 184.58 = = = line2648Hxg
+l 199.34 = = = line2649Hxg
+l 214.1 = 156.4 = line26410Hxg
+l 228.86 = = = line26411Hxg
+l 243.62 = = = line26412Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line2761Hxg
+l 96.62 = = = line2762Hxg
+l 112.1 = = = line2763Hxg
+l 127.46 = = = line2764Hxg
+l 142.94 = = = line2765Hxg
+l 158.42 = = = line2766Hxg
+l 173.9 = = = line2767Hxg
+l 189.26 = = = line2768Hxg
+l 204.74 = = = line2769Hxg
+l 220.22 = 156.4 = line27610Hxg
+l 235.58 = = = line27611Hxg
+l 251.06 = = = line27612Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line2881Hxg
+l 97.34 = = = line2882Hxg
+l 113.42 = = = line2883Hxg
+l 129.5 = = = line2884Hxg
+l 145.7 = = = line2885Hxg
+l 161.78 = = = line2886Hxg
+l 177.86 = = = line2887Hxg
+l 193.94 = = = line2888Hxg
+l 210.14 = = = line2889Hxg
+l 226.22 = 156.4 = line28810Hxg
+l 242.3 = = = line28811Hxg
+l 258.38 = = = line28812Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line3001Hxg
+l 97.94 = = = line3002Hxg
+l 114.74 = = = line3003Hxg
+l 131.54 = = = line3004Hxg
+l 148.34 = = = line3005Hxg
+l 165.14 = = = line3006Hxg
+l 181.94 = = = line3007Hxg
+l 198.74 = = = line3008Hxg
+l 215.42 = = = line3009Hxg
+l 232.22 = 156.4 = line30010Hxg
+l 249.02 = = = line30011Hxg
+l 265.85 = = = line30012Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line3601Hxg
+l 101.3 = = = line3602Hxg
+l 121.46 = = = line3603Hxg
+l 141.62 = = = line3604Hxg
+l 161.78 = = = line3605Hxg
+l 181.94 = = = line3606Hxg
+l 201.98 = = = line3607Hxg
+l 222.14 = = = line3608Hxg
+l 242.3 = = = line3609Hxg
+l 262.49 = 156.4 = line36010Hxg
+l 282.65 = = = line36011Hxg
+l 302.81 = = = line36012Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line4201Hxg
+l 104.66 = = = line4202Hxg
+l 128.18 = = = line4203Hxg
+l 151.7 = = = line4204Hxg
+l 175.22 = = = line4205Hxg
+l 198.74 = = = line4206Hxg
+l 222.14 = = = line4207Hxg
+l 245.66 = = = line4208Hxg
+l 269.21 = = = line4209Hxg
+l 292.73 = 156.4 = line42010Hxg
+l 316.25 = = = line42011Hxg
+l 339.65 = = = line42012Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line4801Hxg
+l 108.02 = = = line4802Hxg
+l 134.9 = = = line4803Hxg
+l 161.78 = = = line4804Hxg
+l 188.66 = = = line4805Hxg
+l 215.42 = = = line4806Hxg
+l 242.3 = = = line4807Hxg
+l 269.21 = = = line4808Hxg
+l 296.09 = = = line4809Hxg
+l 322.97 = 156.4 = line48010Hxg
+l 349.73 = = = line48011Hxg
+l 376.61 = = = line48012Hxg
+page 595.32 841.92
+l 81.12 = 150.53 = line6001Hxg
+l 114.74 = = = line6002Hxg
+l 148.34 = = = line6003Hxg
+l 181.94 = = = line6004Hxg
+l 215.42 = = = line6005Hxg
+l 249.02 = = = line6006Hxg
+l 282.65 = = = line6007Hxg
+l 316.25 = = = line6008Hxg
+l 349.73 = = = line6009Hxg
+l 383.33 = 156.4 = line60010Hxg
+l 416.93 = = = line60011Hxg
+l 450.55 = = = line60012Hxg
+
+=== multi-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = multi-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 154.8 11.04 line2401Hxg
+l 93.86 = = = line2402Hxg
+l 106.46 = = = line2403Hxg
+l 119.18 = = = line2404Hxg
+l 131.78 = = = line2405Hxg
+l 144.38 = = = line2406Hxg
+l 157.1 = = = line2407Hxg
+l 169.7 = = = line2408Hxg
+l 182.42 = = = line2409Hxg
+l 195.02 = 160.92 = line24010Hxg
+l 207.62 = = = line24011Hxg
+l 220.34 = = = line24012Hxg
+page 595.32 841.92
+l 81.24 = 154.8 = line2591Hxg
+l 94.94 = = = line2592Hxg
+l 108.62 = = = line2593Hxg
+l 122.3 = = = line2594Hxg
+l 135.86 = = = line2595Hxg
+l 149.54 = = = line2596Hxg
+l 163.22 = = = line2597Hxg
+l 176.9 = = = line2598Hxg
+l 190.46 = = = line2599Hxg
+l 204.14 = 160.92 = line25910Hxg
+l 217.82 = = = line25911Hxg
+l 231.5 = = = line25912Hxg
+page 595.32 841.92
+l 81.12 = 154.8 = line2641Hxg
+l 95.06 = = = line2642Hxg
+l 108.98 = = = line2643Hxg
+l 122.9 = = = line2644Hxg
+l 136.82 = = = line2645Hxg
+l 150.74 = = = line2646Hxg
+l 164.66 = = = line2647Hxg
+l 178.58 = = = line2648Hxg
+l 192.5 = = = line2649Hxg
+l 206.42 = 160.92 = line26410Hxg
+l 220.34 = = = line26411Hxg
+l 234.26 = = = line26412Hxg
+page 595.32 841.92
+l 81.12 = 154.8 = line2761Hxg
+l 95.78 = = = line2762Hxg
+l 110.3 = = = line2763Hxg
+l 124.82 = = = line2764Hxg
+l 139.34 = = = line2765Hxg
+l 153.98 = = = line2766Hxg
+l 168.5 = = = line2767Hxg
+l 183.02 = = = line2768Hxg
+l 197.54 = = = line2769Hxg
+l 212.06 = 160.92 = line27610Hxg
+l 226.7 = = = line27611Hxg
+l 241.22 = = = line27612Hxg
+page 595.32 841.92
+l 81.12 = 154.8 = line2881Hxg
+l 96.38 = = = line2882Hxg
+l 111.5 = = = line2883Hxg
+l 126.74 = = = line2884Hxg
+l 141.86 = = = line2885Hxg
+l 157.1 = = = line2886Hxg
+l 172.22 = = = line2887Hxg
+l 187.46 = = = line2888Hxg
+l 202.58 = = = line2889Hxg
+l 217.82 = 160.92 = line28810Hxg
+l 232.94 = = = line28811Hxg
+l 248.18 = = = line28812Hxg
+page 595.32 841.92
+l 81.24 = 154.8 = line3001Hxg
+l 97.1 = = = line3002Hxg
+l 112.94 = = = line3003Hxg
+l 128.78 = = = line3004Hxg
+l 144.5 = = = line3005Hxg
+l 160.34 = = = line3006Hxg
+l 176.18 = = = line3007Hxg
+l 192.02 = = = line3008Hxg
+l 207.86 = = = line3009Hxg
+l 223.58 = 160.92 = line30010Hxg
+l 239.42 = = = line30011Hxg
+l 255.26 = = = line30012Hxg
+page 595.32 841.92
+l 81.12 = 154.8 = line3601Hxg
+l 100.22 = = = line3602Hxg
+l 119.18 = = = line3603Hxg
+l 138.14 = = = line3604Hxg
+l 157.1 = = = line3605Hxg
+l 176.06 = = = line3606Hxg
+l 195.02 = = = line3607Hxg
+l 213.98 = = = line3608Hxg
+l 232.94 = = = line3609Hxg
+l 251.9 = 160.92 = line36010Hxg
+l 271.01 = = = line36011Hxg
+l 289.97 = = = line36012Hxg
+page 595.32 841.92
+l 81.12 = 154.8 = line4201Hxg
+l 103.34 = = = line4202Hxg
+l 125.42 = = = line4203Hxg
+l 147.62 = = = line4204Hxg
+l 169.7 = = = line4205Hxg
+l 191.9 = = = line4206Hxg
+l 213.98 = = = line4207Hxg
+l 236.18 = = = line4208Hxg
+l 258.26 = = = line4209Hxg
+l 280.49 = 160.92 = line42010Hxg
+l 302.57 = = = line42011Hxg
+l 324.77 = = = line42012Hxg
+page 595.32 841.92
+l 81.24 = 154.8 = line4801Hxg
+l 106.58 = = = line4802Hxg
+l 131.9 = = = line4803Hxg
+l 157.22 = = = line4804Hxg
+l 182.54 = = = line4805Hxg
+l 207.74 = = = line4806Hxg
+l 233.06 = = = line4807Hxg
+l 258.38 = = = line4808Hxg
+l 283.73 = = = line4809Hxg
+l 309.05 = 160.92 = line48010Hxg
+l 334.37 = = = line48011Hxg
+l 359.57 = = = line48012Hxg
+page 595.32 841.92
+l 81.24 = 154.8 = line6001Hxg
+l 112.94 = = = line6002Hxg
+l 144.5 = = = line6003Hxg
+l 176.18 = = = line6004Hxg
+l 207.74 = = = line6005Hxg
+l 239.42 = = = line6006Hxg
+l 271.13 = = = line6007Hxg
+l 302.69 = = = line6008Hxg
+l 334.37 = = = line6009Hxg
+l 365.93 = 160.92 = line60010Hxg
+l 397.61 = = = line60011Hxg
+l 429.17 = = = line60012Hxg
+
+=== multi-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = multi-aptos
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 147.78 11.04 line2401Hxg
+l 94.7 = = = line2402Hxg
+l 108.14 = = = line2403Hxg
+l 121.58 = = = line2404Hxg
+l 135.02 = = = line2405Hxg
+l 148.46 = = = line2406Hxg
+l 161.9 = = = line2407Hxg
+l 175.34 = = = line2408Hxg
+l 188.66 = = = line2409Hxg
+l 202.1 = 153.3 = line24010Hxg
+l 215.54 = = = line24011Hxg
+l 228.98 = = = line24012Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line2591Hxg
+l 95.78 = = = line2592Hxg
+l 110.3 = = = line2593Hxg
+l 124.82 = = = line2594Hxg
+l 139.22 = = = line2595Hxg
+l 153.74 = = = line2596Hxg
+l 168.26 = = = line2597Hxg
+l 182.78 = = = line2598Hxg
+l 197.18 = = = line2599Hxg
+l 211.7 = 153.3 = line25910Hxg
+l 226.22 = = = line25911Hxg
+l 240.74 = = = line25912Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line2641Hxg
+l 96.14 = = = line2642Hxg
+l 110.9 = = = line2643Hxg
+l 125.66 = = = line2644Hxg
+l 140.42 = = = line2645Hxg
+l 155.18 = = = line2646Hxg
+l 169.94 = = = line2647Hxg
+l 184.7 = = = line2648Hxg
+l 199.46 = = = line2649Hxg
+l 214.22 = 153.3 = line26410Hxg
+l 228.98 = = = line26411Hxg
+l 243.74 = = = line26412Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line2761Hxg
+l 96.74 = = = line2762Hxg
+l 112.22 = = = line2763Hxg
+l 127.58 = = = line2764Hxg
+l 143.06 = = = line2765Hxg
+l 158.54 = = = line2766Hxg
+l 174.02 = = = line2767Hxg
+l 189.38 = = = line2768Hxg
+l 204.86 = = = line2769Hxg
+l 220.34 = 153.3 = line27610Hxg
+l 235.7 = = = line27611Hxg
+l 251.18 = = = line27612Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line2881Hxg
+l 97.46 = = = line2882Hxg
+l 113.54 = = = line2883Hxg
+l 129.62 = = = line2884Hxg
+l 145.82 = = = line2885Hxg
+l 161.9 = = = line2886Hxg
+l 177.98 = = = line2887Hxg
+l 194.06 = = = line2888Hxg
+l 210.26 = = = line2889Hxg
+l 226.34 = 153.3 = line28810Hxg
+l 242.42 = = = line28811Hxg
+l 258.5 = = = line28812Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line3001Hxg
+l 98.06 = = = line3002Hxg
+l 114.86 = = = line3003Hxg
+l 131.66 = = = line3004Hxg
+l 148.46 = = = line3005Hxg
+l 165.26 = = = line3006Hxg
+l 182.06 = = = line3007Hxg
+l 198.86 = = = line3008Hxg
+l 215.54 = = = line3009Hxg
+l 232.34 = 153.3 = line30010Hxg
+l 249.14 = = = line30011Hxg
+l 265.97 = = = line30012Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line3601Hxg
+l 101.42 = = = line3602Hxg
+l 121.58 = = = line3603Hxg
+l 141.74 = = = line3604Hxg
+l 161.9 = = = line3605Hxg
+l 182.06 = = = line3606Hxg
+l 202.1 = = = line3607Hxg
+l 222.26 = = = line3608Hxg
+l 242.42 = = = line3609Hxg
+l 262.61 = 153.3 = line36010Hxg
+l 282.77 = = = line36011Hxg
+l 302.93 = = = line36012Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line4201Hxg
+l 104.78 = = = line4202Hxg
+l 128.3 = = = line4203Hxg
+l 151.82 = = = line4204Hxg
+l 175.34 = = = line4205Hxg
+l 198.86 = = = line4206Hxg
+l 222.26 = = = line4207Hxg
+l 245.78 = = = line4208Hxg
+l 269.33 = = = line4209Hxg
+l 292.85 = 153.3 = line42010Hxg
+l 316.37 = = = line42011Hxg
+l 339.77 = = = line42012Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line4801Hxg
+l 108.14 = = = line4802Hxg
+l 135.02 = = = line4803Hxg
+l 161.9 = = = line4804Hxg
+l 188.78 = = = line4805Hxg
+l 215.54 = = = line4806Hxg
+l 242.42 = = = line4807Hxg
+l 269.33 = = = line4808Hxg
+l 296.21 = = = line4809Hxg
+l 323.09 = 153.3 = line48010Hxg
+l 349.85 = = = line48011Hxg
+l 376.73 = = = line48012Hxg
+page 595.32 841.92
+l 81.24 = 147.78 = line6001Hxg
+l 114.86 = = = line6002Hxg
+l 148.46 = = = line6003Hxg
+l 182.06 = = = line6004Hxg
+l 215.54 = = = line6005Hxg
+l 249.14 = = = line6006Hxg
+l 282.77 = = = line6007Hxg
+l 316.37 = = = line6008Hxg
+l 349.85 = = = line6009Hxg
+l 383.45 = 153.3 = line60010Hxg
+l 417.05 = = = line60011Hxg
+l 450.67 = = = line60012Hxg
+
+=== multi-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = multi-aptos
+--- !office < multi-arial
+@@ 3 12
+l 81 85.1 150.65 11.04 line2401Hxg
+l 93.74 = = = line2402Hxg
+l 106.34 = = = line2403Hxg
+l 119.06 = = = line2404Hxg
+l 131.66 = = = line2405Hxg
+l 144.26 = = = line2406Hxg
+l 156.98 = = = line2407Hxg
+l 169.58 = = = line2408Hxg
+l 182.3 = = = line2409Hxg
+l 194.9 = 156.17 = line24010Hxg
+l 207.5 = = = line24011Hxg
+l 220.22 = = = line24012Hxg
+@@ 16 12
+l 81.12 = 150.65 = line2591Hxg
+l 94.82 = = = line2592Hxg
+l 108.5 = = = line2593Hxg
+l 122.18 = = = line2594Hxg
+l 135.74 = = = line2595Hxg
+l 149.42 = = = line2596Hxg
+l 163.1 = = = line2597Hxg
+l 176.78 = = = line2598Hxg
+l 190.34 = = = line2599Hxg
+l 204.02 = 156.17 = line25910Hxg
+l 217.7 = = = line25911Hxg
+l 231.38 = = = line25912Hxg
+@@ 29 1
+l 81.12 = 150.65 = line2641Hxg
+@@ 38 1
+l 206.42 = 156.17 = line26410Hxg
+@@ 42 1
+l 81.12 = 150.65 = line2761Hxg
+@@ 51 1
+l 212.06 = 156.17 = line27610Hxg
+@@ 55 1
+l 81.12 = 150.65 = line2881Hxg
+@@ 64 1
+l 217.82 = 156.17 = line28810Hxg
+@@ 68 12
+l 81.12 = 150.65 = line3001Hxg
+l 96.98 = = = line3002Hxg
+l 112.82 = = = line3003Hxg
+l 128.66 = = = line3004Hxg
+l 144.38 = = = line3005Hxg
+l 160.22 = = = line3006Hxg
+l 176.06 = = = line3007Hxg
+l 191.9 = = = line3008Hxg
+l 207.74 = = = line3009Hxg
+l 223.46 = 156.17 = line30010Hxg
+l 239.3 = = = line30011Hxg
+l 255.14 = = = line30012Hxg
+@@ 81 1
+l 81.12 = 150.65 = line3601Hxg
+@@ 90 1
+l 251.9 = 156.17 = line36010Hxg
+@@ 94 1
+l 81.12 = 150.65 = line4201Hxg
+@@ 103 1
+l 280.49 = 156.17 = line42010Hxg
+@@ 107 12
+l 81.12 = 150.65 = line4801Hxg
+l 106.46 = = = line4802Hxg
+l 131.78 = = = line4803Hxg
+l 157.1 = = = line4804Hxg
+l 182.42 = = = line4805Hxg
+l 207.62 = = = line4806Hxg
+l 232.94 = = = line4807Hxg
+l 258.26 = = = line4808Hxg
+l 283.61 = = = line4809Hxg
+l 308.93 = 156.17 = line48010Hxg
+l 334.25 = = = line48011Hxg
+l 359.45 = = = line48012Hxg
+@@ 120 12
+l 81.12 = 150.65 = line6001Hxg
+l 112.82 = = = line6002Hxg
+l 144.38 = = = line6003Hxg
+l 176.06 = = = line6004Hxg
+l 207.62 = = = line6005Hxg
+l 239.3 = = = line6006Hxg
+l 271.01 = = = line6007Hxg
+l 302.57 = = = line6008Hxg
+l 334.25 = = = line6009Hxg
+l 365.81 = 156.17 = line60010Hxg
+l 397.49 = = = line60011Hxg
+l 429.05 = = = line60012Hxg

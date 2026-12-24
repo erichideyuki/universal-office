@@ -1,0 +1,376 @@
+uo-corpus 1
+
+=== vmsh-cont
+@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 242 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@+ 252 4
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="3000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+<w:vMerge w:val="restart"/>
+<w:shd w:val="clear" w:color="auto" w:fill="2E5C8A"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">mescla Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 282 3
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 281 4
+<w:vMerge/>
+<w:shd w:val="clear" w:color="auto" w:fill="C04040"/>
+</w:tcPr>
+<w:p>
+@+ 292 8
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@+ 301 20
+<w:t xml:space="preserve">linha 3 Hxg</w:t>
+@+ 322 20
+<w:t xml:space="preserve">linha 4 Hxg</w:t>
+@+ 343 20
+<w:t xml:space="preserve">linha 5 Hxg</w:t>
+@+ 364 20
+<w:t xml:space="preserve">linha 6 Hxg</w:t>
+@+ 385 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 739.54 90.74 295.11 = mesclaHxglinha1Hxg
+l 752.62 240.77 = = linha2Hxg
+l 765.82 = = = linha3Hxg
+o path 85.58 729.22 235.12 768.1 2E5C8A
+o path 90.74 = 229.96 741.82 =
+o path 85.1 728.74 85.58 729.22
+o path = = = =
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+o path 235.61 = 385.15 =
+o path 385.15 = 385.63 =
+o path = = = =
+o path 85.1 729.22 85.58 741.82
+o path 235.13 = 235.61 =
+o path 385.15 = 385.63 =
+o path 85.1 741.82 85.58 742.3
+@+ 63 3
+o path 85.1 742.3 85.58 755.02
+@+ 68 2
+o path 85.1 755.02 85.58 755.5
+@+ 71 3
+o path 85.1 755.5 85.58 768.22
+o path = 768.22 = 768.7
+@+ 61 2
+o path 235.13 755.5 235.61 768.22
+o path = 768.22 = 768.7
+o path 235.61 = 385.15 =
+o path 385.15 755.5 385.63 768.22
+@+ 82 2
+page 595.32 841.92
+l 81.72 = = = linha4Hxg
+l 94.82 = = = linha5Hxg
+l 108.02 = = = linha6Hxg
+l 121.1 85.1 125.4 = FimHxg
+o path 85.58 71.4 235.12 84.02 2E5C8A
+o path 85.1 70.8 85.58 71.28
+@+ 61 6
+o path 85.1 71.28 85.58 84.02
+@+ 75 2
+o path 85.58 84.02 235.12 97.22 2E5C8A
+o path 85.1 = 85.58 84.5
+@+ 100 3
+o path 85.1 84.5 85.58 97.22
+@+ 105 2
+o path 85.58 97.22 235.12 110.3 2E5C8A
+o path 85.1 = 85.58 97.7
+@+ 109 3
+o path 85.1 97.7 85.58 110.3
+o path = 110.3 = 110.78
+@+ 98 2
+o path 235.13 97.7 235.61 110.3
+o path = 110.3 = 110.78
+o path 235.61 = 385.15 =
+o path 385.15 97.7 385.63 110.3
+@+ 121 2
+
+=== vmsh-cont1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmsh-cont
+@@ 14 250
+@@ 364 42
+--- !office < vmsh-cont
+@@ 5 56
+l 106.94 90.74 295.11 = mesclaHxglinha1Hxg
+l 120.14 240.77 = = linha2Hxg
+l 133.34 = = = linha3Hxg
+l 146.42 = = = linha4Hxg
+l 159.62 85.1 125.4 = FimHxg
+o path 85.58 96.62 235.12 148.82 2E5C8A
+o path 90.74 = 229.96 109.34 =
+o path 85.1 96.14 85.58 96.62
+@@ 67 11
+o path 85.1 96.62 85.58 109.34
+@@ 79 1
+@@ 81 19
+o path 85.1 109.34 85.58 109.82
+@@ 103 2
+o path 85.1 109.82 85.58 122.42
+@@ 107 2
+o path 85.1 122.42 85.58 122.9
+@@ 112 1
+o path 85.1 122.9 85.58 135.62
+@@ 115 2
+o path 85.1 135.62 85.58 136.1
+@@ 120 2
+o path 85.1 136.1 85.58 148.82
+o path = 148.82 = 149.3
+@@ 124 2
+o path 235.13 136.1 235.61 148.82
+o path = 148.82 = 149.3
+@@ 127 2
+o path 385.15 136.1 385.63 148.82
+o path = 148.82 = 149.3
+
+=== vmsh-ini
+@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmsh-cont
+@@ 310 1
+@@ 331 1
+@@ 352 1
+@@ 373 1
+@@ 394 1
+--- !office = vmsh-cont
+
+=== vmsh-socont
+@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmsh-cont
+@@ 286 1
+--- !office < vmsh-cont
+@@ 58 2
+@@ 96 1
+@@ 107 2
+o path 85.1 84.02 85.58 84.5
+@@ 115 2
+o path 85.1 97.22 85.58 97.7

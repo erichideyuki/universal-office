@@ -1,0 +1,766 @@
+uo-corpus 1
+
+=== ct-c1-c2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é.</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+</w:tblBorders>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="1500"/>
+<w:gridCol w:w="2400"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 1</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2400" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 26 7
+<w:t xml:space="preserve">Linha 2</w:t>
+@+ 34 9
+<w:t xml:space="preserve">Em à período dados contrato procedimento os de.</w:t>
+@+ 44 11
+<w:t xml:space="preserve">Linha 3</w:t>
+@+ 56 9
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em.</w:t>
+@+ 66 11
+<w:t xml:space="preserve">Linha 4</w:t>
+@+ 78 9
+<w:t xml:space="preserve">Os de é empresa segurança operação não documento.</w:t>
+@+ 88 11
+<w:t xml:space="preserve">Linha 5</w:t>
+@+ 100 9
+<w:t xml:space="preserve">As em à período dados contrato procedimento os.</w:t>
+@+ 110 11
+<w:t xml:space="preserve">Linha 6</w:t>
+@+ 122 9
+<w:t xml:space="preserve">Não documento o análise serviço área execução processo.</w:t>
+@+ 132 11
+<w:t xml:space="preserve">Linha 7</w:t>
+@+ 144 9
+<w:t xml:space="preserve">Procedimento os de é empresa segurança operação não.</w:t>
+@+ 154 11
+<w:t xml:space="preserve">Linha 8</w:t>
+@+ 166 9
+<w:t xml:space="preserve">Execução processo para qualidade aprovação gestão controle responsável.</w:t>
+@+ 176 11
+<w:t xml:space="preserve">Linha 9</w:t>
+@+ 188 9
+<w:t xml:space="preserve">Operação não documento o análise serviço área execução.</w:t>
+@+ 198 11
+<w:t xml:space="preserve">Linha 10</w:t>
+@+ 210 9
+<w:t xml:space="preserve">Controle responsável conforme com registro último técnica será.</w:t>
+@+ 220 11
+<w:t xml:space="preserve">Linha 11</w:t>
+@+ 232 9
+<w:t xml:space="preserve">Área execução processo para qualidade aprovação gestão controle.</w:t>
+@+ 242 11
+<w:t xml:space="preserve">Linha 12</w:t>
+@+ 254 9
+<w:t xml:space="preserve">Técnica será cliente uma que relatório prazo atendimento.</w:t>
+@+ 264 11
+<w:t xml:space="preserve">Linha 13</w:t>
+@+ 276 9
+<w:t xml:space="preserve">Gestão controle responsável conforme com registro último técnica.</w:t>
+@+ 286 11
+<w:t xml:space="preserve">Linha 14</w:t>
+@+ 298 9
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados.</w:t>
+@+ 308 11
+<w:t xml:space="preserve">Linha 15</w:t>
+@+ 320 9
+<w:t xml:space="preserve">Último técnica será cliente uma que relatório prazo.</w:t>
+@+ 330 11
+<w:t xml:space="preserve">Linha 16</w:t>
+@+ 342 9
+<w:t xml:space="preserve">Período dados contrato procedimento os de é empresa.</w:t>
+@+ 352 11
+<w:t xml:space="preserve">Linha 17</w:t>
+@+ 364 9
+<w:t xml:space="preserve">Relatório prazo atendimento informação as em à período.</w:t>
+@+ 374 11
+<w:t xml:space="preserve">Linha 18</w:t>
+@+ 386 9
+<w:t xml:space="preserve">É empresa segurança operação não documento o análise.</w:t>
+@+ 396 11
+<w:t xml:space="preserve">Linha 19</w:t>
+@+ 408 9
+<w:t xml:space="preserve">À período dados contrato procedimento os de é.</w:t>
+@+ 418 11
+<w:t xml:space="preserve">Linha 20</w:t>
+@+ 430 9
+<w:t xml:space="preserve">O análise serviço área execução processo para qualidade.</w:t>
+@+ 440 11
+<w:t xml:space="preserve">Linha 21</w:t>
+@+ 452 9
+<w:t xml:space="preserve">De é empresa segurança operação não documento o.</w:t>
+@+ 462 11
+<w:t xml:space="preserve">Linha 22</w:t>
+@+ 474 9
+<w:t xml:space="preserve">Para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@+ 484 11
+<w:t xml:space="preserve">Linha 23</w:t>
+@+ 496 9
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para.</w:t>
+@+ 506 11
+<w:t xml:space="preserve">Linha 24</w:t>
+@+ 518 9
+<w:t xml:space="preserve">Conforme com registro último técnica será cliente uma.</w:t>
+@+ 528 11
+<w:t xml:space="preserve">Linha 25</w:t>
+@+ 540 9
+<w:t xml:space="preserve">Processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@+ 550 11
+<w:t xml:space="preserve">Linha 26</w:t>
+@+ 562 9
+<w:t xml:space="preserve">Cliente uma que relatório prazo atendimento informação as.</w:t>
+@+ 572 11
+<w:t xml:space="preserve">Linha 27</w:t>
+@+ 584 9
+<w:t xml:space="preserve">Responsável conforme com registro último técnica será cliente.</w:t>
+@+ 594 11
+<w:t xml:space="preserve">Linha 28</w:t>
+@+ 606 9
+<w:t xml:space="preserve">Informação as em à período dados contrato procedimento.</w:t>
+@+ 616 11
+<w:t xml:space="preserve">Linha 29</w:t>
+@+ 628 9
+<w:t xml:space="preserve">Será cliente uma que relatório prazo atendimento informação.</w:t>
+@+ 638 11
+<w:t xml:space="preserve">Linha 30</w:t>
+@+ 650 9
+<w:t xml:space="preserve">Contrato procedimento os de é empresa segurança operação.</w:t>
+@+ 660 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:num="2" w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 235.1 11.04 Empresasegurançaoperaçãonão
+l 95.78 = 278.8 = documentooanáliseserviçoáreaexecução
+l 110.3 = 275.16 = processoparaqualidadeaprovaçãogestão
+l 124.82 = 245.6 = controleresponsávelconformecom
+l 139.22 = 261.49 = registroúltimotécnicaseráclienteuma
+l 153.74 = 230.91 = querelatórioprazoatendimento
+l 168.26 = 239.28 = informaçãoasemàperíododados
+l 182.78 = 225.73 = contratoprocedimentoosdeé.
+l 205.7 90.74 254.06 = Linha1Comregistroúltimo
+l 220.22 165.38 273.03 = técnicaseráclienteuma
+l 234.74 = 184.38 = que.
+l 257.66 90.74 253.82 = Linha2Emàperíododados
+l 272.21 165.38 269.3 = contratoprocedimento
+l 286.73 = 191.34 = osde.
+l 309.77 90.74 246.77 = Linha3Umaquerelatório
+l 324.17 165.38 250.47 = prazoatendimento
+l 338.69 = 247.35 = informaçãoasem.
+l 361.73 90.74 239.3 = Linha4Osdeéempresa
+l 376.13 165.38 254.82 = segurançaoperação
+l 390.65 = 238.38 = nãodocumento.
+l 413.69 90.74 267.14 = Linha5Asemàperíododados
+l 428.09 165.38 269.3 = contratoprocedimento
+l 442.63 = 177.55 = os.
+l 465.67 90.74 245.43 = Linha6Nãodocumentoo
+l 480.19 165.38 252.13 = análiseserviçoárea
+l 494.59 = 251.8 = execuçãoprocesso.
+l 517.63 90.74 262.44 = Linha7Procedimentoosdeé
+l 532.15 165.38 251.67 = empresasegurança
+l 546.55 = 228.65 = operaçãonão.
+l 569.59 90.74 271.51 = Linha8Execuçãoprocessopara
+l 584.11 165.38 258.28 = qualidadeaprovação
+l 598.63 = 234.62 = gestãocontrole
+l 613.03 = 220.98 = responsável.
+l 636.1 90.74 227.72 = Linha9Operaçãonão
+l 650.62 165.38 258.44 = documentooanálise
+l 665.02 = 265.72 = serviçoáreaexecução.
+l 688.06 90.74 259.44 = Linha10Controleresponsável
+l 702.58 165.38 267.27 = conformecomregistro
+l 716.98 = 252.42 = últimotécnicaserá.
+l 740.02 90.74 272.69 = Linha11Áreaexecuçãoprocesso
+l 754.54 165.38 231.68 = paraqualidade
+l 81.84 395.71 474.09 = aprovaçãogestão
+l 96.26 = 435.35 = controle.
+l 119.3 321.07 482.96 = Linha12Técnicaserácliente
+l 133.82 395.71 503.37 = umaquerelatórioprazo
+l 148.22 = 455.87 = atendimento.
+l 171.26 321.07 466.79 = Linha13Gestãocontrole
+l 185.78 395.71 494.72 = responsávelconforme
+l 200.3 = 483.22 = comregistroúltimo
+l 214.7 = 429.83 = técnica.
+l 237.74 321.07 480.67 = Linha14Prazoatendimento
+l 252.26 395.71 482.57 = informaçãoasemà
+l 266.69 = 462.24 = períododados.
+l 289.73 321.07 481.28 = Linha15Últimotécnicaserá
+l 304.25 395.71 467.25 = clienteumaque
+l 318.77 = 464.03 = relatórioprazo.
+l 341.69 321.07 500.59 = Linha16Períododadoscontrato
+l 356.21 395.71 492.88 = procedimentoosdeé
+l 370.73 = 436.68 = empresa.
+l 393.65 321.07 463.67 = Linha17Relatórioprazo
+l 408.17 395.71 453.35 = atendimento
+l 422.69 = 482.57 = informaçãoasemà
+l 437.09 = 432.84 = período.
+l 460.15 321.07 489.79 = Linha18Éempresasegurança
+l 474.67 395.71 456.46 = operaçãonão
+l 489.19 = 491.27 = documentooanálise.
+l 512.11 321.07 468.68 = Linha19Àperíododados
+l 526.63 395.71 499.63 = contratoprocedimento
+l 541.15 = 429.58 = osdeé.
+l 564.07 321.07 492.29 = Linha20Oanáliseserviçoárea
+l 578.59 395.71 501.95 = execuçãoprocessopara
+l 593.11 = 441.84 = qualidade.
+l 616.03 321.07 456.55 = Linha21Deéempresa
+l 630.58 395.71 485.15 = segurançaoperação
+l 645.1 = 476.99 = nãodocumentoo.
+l 668.02 321.07 461.99 = Linha22Paraqualidade
+l 682.54 395.71 474.09 = aprovaçãogestão
+l 697.06 = 488.58 = controleresponsável
+l 711.58 = 462.92 = conformecom.
+o path 85.1 194.78 85.58 195.26
+o path = = = =
+o path 85.58 = 159.86 =
+o path 159.86 = 160.34 =
+o path 160.34 = 279.52 =
+o path 279.53 = 280.01 =
+o path = = = =
+o path 85.1 195.26 85.58 246.74
+o path 159.86 = 160.34 =
+o path 279.53 = 280.01 =
+o path 85.1 246.74 85.58 247.22
+@+ 84 4
+o path 85.1 247.23 85.58 298.73
+@+ 90 2
+o path 85.1 298.73 85.58 299.21
+@+ 93 4
+o path 85.1 299.21 85.58 350.69
+@+ 98 2
+o path 85.1 350.69 85.58 351.17
+@+ 101 4
+o path 85.1 351.17 85.58 402.77
+@+ 106 2
+o path 85.1 402.77 85.58 403.25
+@+ 109 4
+o path 85.1 403.25 85.58 454.75
+@+ 114 2
+o path 85.1 454.75 85.58 455.23
+@+ 117 4
+o path 85.1 455.23 85.58 506.71
+@+ 122 2
+o path 85.1 506.71 85.58 507.19
+@+ 125 4
+o path 85.1 507.19 85.58 558.67
+@+ 130 2
+o path 85.1 558.67 85.58 559.15
+@+ 133 4
+o path 85.1 559.16 85.58 625.18
+@+ 138 2
+o path 85.1 625.18 85.58 625.66
+@+ 141 4
+o path 85.1 625.66 85.58 677.14
+@+ 146 2
+o path 85.1 677.14 85.58 677.62
+@+ 149 4
+o path 85.1 677.62 85.58 729.1
+@+ 154 2
+o path 85.1 729.1 85.58 729.58
+@+ 157 4
+o path 85.1 729.58 85.58 758.62
+o path = 758.62 = 759.1
+@+ 83 2
+o path 159.86 729.58 160.34 758.62
+o path = 758.62 = 759.1
+o path 160.34 = 279.52 =
+o path 279.53 729.58 280.01 758.62
+@+ 170 2
+o path 315.43 70.8 315.91 71.28
+o path = = = =
+o path 315.91 = 390.19 =
+o path 390.19 = 390.67 =
+o path 390.67 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 315.43 71.28 315.91 108.38
+o path 390.19 = 390.67 =
+o path 509.86 = 510.34 =
+o path 315.43 108.38 315.91 108.86
+@+ 181 4
+o path 315.43 108.86 315.91 160.34
+@+ 187 2
+o path 315.43 160.34 315.91 160.82
+@+ 190 4
+o path 315.43 160.82 315.91 226.82
+@+ 195 2
+o path 315.43 226.82 315.91 227.3
+@+ 198 4
+o path 315.43 227.31 315.91 278.81
+@+ 203 2
+o path 315.43 278.81 315.91 279.29
+@+ 206 4
+o path 315.43 279.29 315.91 330.77
+@+ 211 2
+o path 315.43 330.77 315.91 331.25
+@+ 214 4
+o path 315.43 331.25 315.91 382.73
+@+ 219 2
+o path 315.43 382.73 315.91 383.21
+@+ 222 4
+o path 315.43 383.21 315.91 449.23
+@+ 227 2
+o path 315.43 449.23 315.91 449.71
+@+ 230 4
+o path 315.43 449.71 315.91 501.19
+@+ 235 2
+o path 315.43 501.19 315.91 501.67
+@+ 238 4
+o path 315.43 501.67 315.91 553.15
+@+ 243 2
+o path 315.43 553.15 315.91 553.63
+@+ 246 4
+o path 315.43 553.63 315.91 605.11
+@+ 251 2
+o path 315.43 605.11 315.91 605.59
+@+ 254 4
+o path 315.43 605.6 315.91 657.1
+@+ 259 2
+o path 315.43 657.1 315.91 657.58
+@+ 262 4
+o path 315.43 657.58 315.91 723.58
+o path = 723.58 = 724.06
+@+ 180 2
+o path 390.19 657.58 390.67 723.58
+o path = 723.58 = 724.06
+o path 390.67 = 509.85 =
+o path 509.86 657.58 510.34 723.58
+@+ 275 2
+page 595.32 841.92
+l 81.84 90.74 259.35 = Linha23Documentooanálise
+l 96.26 165.38 263.21 = serviçoáreaexecução
+l 110.78 = 230.07 = processopara.
+l 133.82 90.74 268.44 = Linha24Conformecomregistro
+l 148.22 165.38 249.64 = últimotécnicaserá
+l 162.74 = 219.9 = clienteuma.
+l 185.78 90.74 227.23 = Linha25Processopara
+l 200.3 165.38 258.28 = qualidadeaprovação
+l 214.7 = 234.62 = gestãocontrole
+l 229.22 = 266.89 = responsávelconforme.
+l 252.26 90.74 238.12 = Linha26Clienteumaque
+l 266.69 165.38 231.18 = relatórioprazo
+l 281.21 = 223.02 = atendimento
+l 295.73 = 230.55 = informaçãoas.
+l 318.77 90.74 266.53 = Linha27Responsávelconforme
+l 333.17 165.38 252.89 = comregistroúltimo
+l 347.69 = 253.47 = técnicaserácliente.
+l 370.73 90.74 252.47 = Linha28Informaçãoasemà
+l 385.13 165.38 270.3 = períododadoscontrato
+l 399.65 = 230.8 = procedimento.
+l 422.69 90.74 259 = Linha29Seráclienteumaque
+l 437.09 165.38 231.18 = relatórioprazo
+l 451.63 = 223.02 = atendimento
+l 466.15 = 218.56 = informação.
+l 489.19 90.74 270.51 = Linha30Contratoprocedimento
+l 503.59 165.38 237.84 = osdeéempresa
+l 518.11 = 257.33 = segurançaoperação.
+l 541.15 85.1 275.36 = Conformecomregistroúltimotécnicaserá
+l 555.55 = 225.26 = clienteumaquerelatórioprazo
+l 570.07 = 270.27 = atendimentoinformaçãoasemàperíodo
+l 584.59 = 252.71 = dadoscontratoprocedimentoosdeé
+l 599.11 = 235.23 = empresasegurançaoperaçãonão
+l 613.51 = 278.8 = documentooanáliseserviçoáreaexecução
+l 628.06 = 275.24 = processoparaqualidadeaprovaçãogestão
+l 642.58 = 245.6 = controleresponsávelconformecom
+l 657.1 = 261.49 = registroúltimotécnicaseráclienteuma
+l 671.5 = 230.91 = querelatórioprazoatendimento
+l 686.02 = 239.28 = informaçãoasemàperíododados
+l 700.54 = 191.56 = contratoprocedimento.
+l 722.98 = 275.05 = Processoparaqualidadeaprovaçãogestão
+l 737.5 = 245.6 = controleresponsávelconformecom
+l 752.02 = 261.49 = registroúltimotécnicaseráclienteuma
+l 766.54 = 230.91 = querelatórioprazoatendimento
+l 81.24 315.43 469.6 = informaçãoasemàperíododados
+l 95.78 = 494.65 = contratoprocedimentoosdeéempresa
+l 110.3 = 486.43 = segurançaoperaçãonãodocumentoo
+l 124.82 = 489.29 = análiseserviçoáreaexecuçãoprocesso
+l 139.22 = 503.1 = paraqualidadeaprovaçãogestãocontrole
+l 153.74 = 504.87 = responsávelconformecomregistroúltimo
+l 168.26 = 484.1 = técnicaseráclienteumaquerelatório
+l 182.78 = 456.53 = prazoatendimentoinformação.
+o path 85.1 70.8 85.58 71.28
+@+ 83 6
+o path 85.1 71.28 85.58 122.9
+@+ 162 2
+o path 85.1 122.9 85.58 123.38
+@+ 338 4
+o path 85.1 123.38 85.58 174.86
+@+ 344 2
+o path 85.1 174.86 85.58 175.34
+@+ 347 4
+o path 85.1 175.34 85.58 241.22
+@+ 352 2
+o path 85.1 241.22 85.58 241.7
+@+ 355 4
+o path 85.1 241.71 85.58 307.73
+@+ 360 2
+o path 85.1 307.73 85.58 308.21
+@+ 363 4
+o path 85.1 308.21 85.58 359.69
+@+ 368 2
+o path 85.1 359.69 85.58 360.17
+@+ 371 4
+o path 85.1 360.17 85.58 411.77
+@+ 376 2
+o path 85.1 411.77 85.58 412.25
+@+ 379 4
+o path 85.1 412.25 85.58 478.15
+@+ 384 2
+o path 85.1 478.15 85.58 478.63
+@+ 387 4
+o path 85.1 478.63 85.58 530.23
+o path = 530.23 = 530.71
+@+ 337 2
+o path 159.86 478.63 160.34 530.23
+o path = 530.23 = 530.71
+o path 160.34 = 279.52 =
+o path 279.53 478.63 280.01 530.23
+@+ 400 2
+
+=== ct-c2-next
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-c1-c2
+@@ 6 1
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro.</w:t>
+@@ 9 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+@+ 690 4
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@+ 690 4
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+</w:r>
+</w:p>
+@@ 422 247
+</w:tbl>
+@@ 671 1
+<w:t xml:space="preserve">Conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+@@ 674 5
+@@ 681 1
+<w:t xml:space="preserve">Processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@@ 684 3
+@@ 689 1
+<w:t xml:space="preserve">Cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@@ 694 1
+<w:t xml:space="preserve">Responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 235.1 11.04 Empresasegurançaoperaçãonão
+l 95.78 = 278.8 = documentooanáliseserviçoáreaexecução
+l 110.3 = 275.16 = processoparaqualidadeaprovaçãogestão
+l 124.82 = 245.6 = controleresponsávelconformecom
+l 139.22 = 261.49 = registroúltimotécnicaseráclienteuma
+l 153.74 = 230.91 = querelatórioprazoatendimento
+l 168.26 = 239.28 = informaçãoasemàperíododados
+l 182.78 = 264.33 = contratoprocedimentoosdeéempresa
+l 197.18 = 256.1 = segurançaoperaçãonãodocumentoo
+l 211.7 = 258.96 = análiseserviçoáreaexecuçãoprocesso
+l 226.22 = 272.77 = paraqualidadeaprovaçãogestãocontrole
+l 240.74 = 245.39 = responsávelconformecomregistro.
+l 263.21 = 260.36 = Aprovaçãogestãocontroleresponsável
+l 277.73 = 274.03 = conformecomregistroúltimotécnicaserá
+l 292.25 = 225.26 = clienteumaquerelatórioprazo
+l 306.65 = 270.27 = atendimentoinformaçãoasemàperíodo
+l 321.17 = 252.71 = dadoscontratoprocedimentoosdeé
+l 335.69 = 235.23 = empresasegurançaoperaçãonão
+l 350.21 = 278.86 = documentooanáliseserviçoáreaexecução
+l 364.61 = 275.16 = processoparaqualidadeaprovaçãogestão
+l 379.13 = 245.6 = controleresponsávelconformecom
+l 393.65 = 261.49 = registroúltimotécnicaseráclienteuma
+l 408.17 = 230.91 = querelatórioprazoatendimento
+l 422.57 = 174.75 = informaçãoasemà.
+l 445.15 = 260.05 = Análiseserviçoáreaexecuçãoprocesso
+l 459.67 = 272.77 = paraqualidadeaprovaçãogestãocontrole
+l 474.07 = 274.54 = responsávelconformecomregistroúltimo
+l 488.59 = 253.7 = técnicaseráclienteumaquerelatório
+l 503.11 = 260 = prazoatendimentoinformaçãoasemà
+l 517.63 = 268.57 = períododadoscontratoprocedimentoos
+l 532.03 = 257.13 = deéempresasegurançaoperaçãonão
+l 546.55 = 278.8 = documentooanáliseserviçoáreaexecução
+l 561.07 = 275.16 = processoparaqualidadeaprovaçãogestão
+l 575.59 = 245.6 = controleresponsávelconformecom
+l 589.99 = 261.49 = registroúltimotécnicaseráclienteuma
+l 604.51 = 104.1 = que.
+l 627.1 = 263.65 = Registroúltimotécnicaseráclienteuma
+l 641.5 = 230.91 = querelatórioprazoatendimento
+l 656.02 = 239.28 = informaçãoasemàperíododados
+l 670.54 = 264.33 = contratoprocedimentoosdeéempresa
+l 685.06 = 256.1 = segurançaoperaçãonãodocumentoo
+l 699.46 = 258.96 = análiseserviçoáreaexecuçãoprocesso
+l 713.98 = 272.85 = paraqualidadeaprovaçãogestãocontrole
+l 728.5 = 274.54 = responsávelconformecomregistroúltimo
+l 743.02 = 253.7 = técnicaseráclienteumaquerelatório
+l 757.42 = 260 = prazoatendimentoinformaçãoasemà
+l 81.24 315.43 498.89 = períododadoscontratoprocedimentoos
+l 95.78 = 328.67 = de.
+l 118.82 321.07 484.39 = Linha1Comregistroúltimo
+l 133.34 395.71 503.36 = técnicaseráclienteuma
+l 147.74 = 414.71 = que.
+l 170.78 321.07 484.15 = Linha2Emàperíododados
+l 185.3 395.71 499.63 = contratoprocedimento
+l 199.7 = 421.67 = osde.
+l 222.74 321.07 477.1 = Linha3Umaquerelatório
+l 237.26 395.71 480.8 = prazoatendimento
+l 251.66 = 477.68 = informaçãoasem.
+l 274.73 321.07 469.63 = Linha4Osdeéempresa
+l 289.25 395.71 485.15 = segurançaoperação
+l 303.77 = 468.71 = nãodocumento.
+l 326.69 321.07 497.47 = Linha5Asemàperíododados
+l 341.21 395.71 499.63 = contratoprocedimento
+l 355.73 = 407.88 = os.
+l 378.65 321.07 475.76 = Linha6Nãodocumentoo
+l 393.17 395.71 482.46 = análiseserviçoárea
+l 407.69 = 482.13 = execuçãoprocesso.
+l 430.61 321.07 492.77 = Linha7Procedimentoosdeé
+l 445.15 395.71 482 = empresasegurança
+l 459.67 = 458.98 = operaçãonão.
+l 482.59 321.07 501.84 = Linha8Execuçãoprocessopara
+l 497.11 395.71 488.61 = qualidadeaprovação
+l 511.63 = 464.95 = gestãocontrole
+l 526.15 = 451.31 = responsável.
+l 549.07 321.07 458.05 = Linha9Operaçãonão
+l 563.59 395.71 488.77 = documentooanálise
+l 578.11 = 496.05 = serviçoáreaexecução.
+l 601.03 321.07 489.77 = Linha10Controleresponsável
+l 615.55 395.71 497.6 = conformecomregistro
+l 630.1 = 482.75 = últimotécnicaserá.
+l 653.14 321.07 503.02 = Linha11Áreaexecuçãoprocesso
+l 667.54 395.71 462.01 = paraqualidade
+l 682.06 = 474.09 = aprovaçãogestão
+l 696.58 = 435.35 = controle.
+l 719.5 321.07 482.96 = Linha12Técnicaserácliente
+l 734.02 395.71 503.37 = umaquerelatórioprazo
+l 748.54 = 455.87 = atendimento.
+o path 315.43 107.9 315.91 108.38
+o path = = = =
+o path 315.91 = 390.19 =
+o path 390.19 = 390.67 =
+o path 390.67 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 315.43 108.38 315.91 159.86
+o path 390.19 = 390.67 =
+o path 509.86 = 510.34 =
+o path 315.43 159.86 315.91 160.34
+@+ 91 4
+o path 315.43 160.34 315.91 211.82
+@+ 97 2
+o path 315.43 211.82 315.91 212.3
+@+ 100 4
+o path 315.43 212.31 315.91 263.81
+@+ 105 2
+o path 315.43 263.81 315.91 264.29
+@+ 108 4
+o path 315.43 264.29 315.91 315.77
+@+ 113 2
+o path 315.43 315.77 315.91 316.25
+@+ 116 4
+o path 315.43 316.25 315.91 367.73
+@+ 121 2
+o path 315.43 367.73 315.91 368.21
+@+ 124 4
+o path 315.43 368.21 315.91 419.69
+@+ 129 2
+o path 315.43 419.69 315.91 420.17
+@+ 132 4
+o path 315.43 420.17 315.91 471.67
+@+ 137 2
+o path 315.43 471.67 315.91 472.15
+@+ 140 4
+o path 315.43 472.15 315.91 538.15
+@+ 145 2
+o path 315.43 538.15 315.91 538.63
+@+ 148 4
+o path 315.43 538.63 315.91 590.11
+@+ 153 2
+o path 315.43 590.11 315.91 590.59
+@+ 156 4
+o path 315.43 590.6 315.91 642.1
+@+ 161 2
+o path 315.43 642.1 315.91 642.58
+@+ 164 4
+o path 315.43 642.58 315.91 708.58
+@+ 169 2
+o path 315.43 708.58 315.91 709.06
+@+ 172 4
+o path 315.43 709.06 315.91 760.54
+o path = 760.54 = 761.02
+@+ 90 2
+o path 390.19 709.06 390.67 760.54
+o path = 760.54 = 761.02
+o path 390.67 = 509.85 =
+o path 509.86 709.06 510.34 760.54
+@+ 185 2
+page 595.32 841.92
+l 81.84 90.74 236.46 = Linha13Gestãocontrole
+l 96.26 165.38 264.39 = responsávelconforme
+l 110.78 = 252.89 = comregistroúltimo
+l 125.3 = 199.5 = técnica.
+l 148.22 90.74 250.34 = Linha14Prazoatendimento
+l 162.74 165.38 252.24 = informaçãoasemà
+l 177.26 = 231.91 = períododados.
+l 200.3 90.74 250.95 = Linha15Últimotécnicaserá
+l 214.7 165.38 236.92 = clienteumaque
+l 229.22 = 233.7 = relatórioprazo.
+l 252.26 90.74 270.26 = Linha16Períododadoscontrato
+l 266.69 165.38 262.55 = procedimentoosdeé
+l 281.21 = 206.35 = empresa.
+l 304.25 90.74 233.34 = Linha17Relatórioprazo
+l 318.77 165.38 223.02 = atendimento
+l 333.17 = 252.24 = informaçãoasemà
+l 347.69 = 202.51 = período.
+l 370.73 90.74 259.46 = Linha18Éempresasegurança
+l 385.13 165.38 226.13 = operaçãonão
+l 399.65 = 260.94 = documentooanálise.
+l 422.69 85.1 275.36 = Conformecomregistroúltimotécnicaserá
+l 437.09 = 225.26 = clienteumaquerelatórioprazo
+l 451.63 = 270.27 = atendimentoinformaçãoasemàperíodo
+l 466.15 = 252.71 = dadoscontratoprocedimentoosdeé
+l 480.67 = 235.23 = empresasegurançaoperaçãonão
+l 495.07 = 278.8 = documentooanáliseserviçoáreaexecução
+l 509.59 = 275.24 = processoparaqualidadeaprovaçãogestão
+l 524.11 = 245.6 = controleresponsávelconformecom
+l 538.63 = 261.49 = registroúltimotécnicaseráclienteuma
+l 553.15 = 230.91 = querelatórioprazoatendimento
+l 567.55 = 239.28 = informaçãoasemàperíododados
+l 582.07 = 191.56 = contratoprocedimento.
+l 604.51 = 275.05 = Processoparaqualidadeaprovaçãogestão
+l 619.06 = 245.6 = controleresponsávelconformecom
+l 633.58 = 261.49 = registroúltimotécnicaseráclienteuma
+l 648.1 = 230.91 = querelatórioprazoatendimento
+l 662.5 = 239.28 = informaçãoasemàperíododados
+l 677.02 = 264.33 = contratoprocedimentoosdeéempresa
+l 691.54 = 256.1 = segurançaoperaçãonãodocumentoo
+l 706.06 = 258.96 = análiseserviçoáreaexecuçãoprocesso
+l 720.46 = 272.77 = paraqualidadeaprovaçãogestãocontrole
+l 734.98 = 274.54 = responsávelconformecomregistroúltimo
+l 749.5 = 253.7 = técnicaseráclienteumaquerelatório
+l 764.02 = 226.21 = prazoatendimentoinformação.
+l 81.24 315.43 456.79 = Clienteumaquerelatórioprazo
+l 95.78 = 500.59 = atendimentoinformaçãoasemàperíodo
+l 110.3 = 483.04 = dadoscontratoprocedimentoosdeé
+l 124.82 = 465.55 = empresasegurançaoperaçãonão
+l 139.22 = 509.13 = documentooanáliseserviçoáreaexecução
+l 153.74 = 505.48 = processoparaqualidadeaprovaçãogestão
+l 168.26 = 475.93 = controleresponsávelconformecom
+l 182.78 = 491.83 = registroúltimotécnicaseráclienteuma
+l 197.18 = 461.24 = querelatórioprazoatendimento
+l 211.7 = 469.6 = informaçãoasemàperíododados
+l 226.22 = 494.65 = contratoprocedimentoosdeéempresa
+l 240.74 = 407.38 = segurançaoperação.
+l 263.21 = 507.03 = Responsávelconformecomregistroúltimo
+l 277.73 = 484.02 = técnicaseráclienteumaquerelatório
+l 292.25 = 490.33 = prazoatendimentoinformaçãoasemà
+l 306.65 = 498.89 = períododadoscontratoprocedimentoos
+l 321.17 = 487.42 = deéempresasegurançaoperaçãonão
+l 335.69 = 509.13 = documentooanáliseserviçoáreaexecução
+l 350.21 = 505.52 = processoparaqualidadeaprovaçãogestão
+l 364.61 = 475.93 = controleresponsávelconformecom
+l 379.13 = 491.82 = registroúltimotécnicaseráclienteuma
+l 393.65 = 461.24 = querelatórioprazoatendimento
+l 408.17 = 469.6 = informaçãoasemàperíododados
+l 422.57 = 356.04 = contrato.
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 159.86 =
+o path 159.86 = 160.34 =
+o path 160.34 = 279.52 =
+o path 279.53 = 280.01 =
+o path = = = =
+o path 85.1 71.28 85.58 137.3
+o path 159.86 = 160.34 =
+o path 279.53 = 280.01 =
+o path 85.1 137.3 85.58 137.78
+@+ 265 4
+o path 85.1 137.78 85.58 189.26
+@+ 271 2
+o path 85.1 189.26 85.58 189.74
+@+ 274 4
+o path 85.1 189.74 85.58 241.22
+@+ 279 2
+o path 85.1 241.22 85.58 241.7
+@+ 282 4
+o path 85.1 241.71 85.58 293.33
+@+ 287 2
+o path 85.1 293.33 85.58 293.81
+@+ 290 4
+o path 85.1 293.81 85.58 359.69
+@+ 295 2
+o path 85.1 359.69 85.58 360.17
+@+ 298 4
+o path 85.1 360.17 85.58 411.77
+o path = 411.77 = 412.25
+@+ 264 2
+o path 159.86 360.17 160.34 411.77
+o path = 411.77 = 412.25
+o path 160.34 = 279.52 =
+o path 279.53 360.17 280.01 411.77
+@+ 311 2

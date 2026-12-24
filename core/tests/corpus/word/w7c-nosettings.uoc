@@ -1,0 +1,441 @@
+uo-corpus 1
+
+=== ns-ind-bare
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-9
+@@ 3 6
+--- word/document.xml < @document.xml-2
+@@ 6 437
+<w:ind w:left="-300" w:right="-200"/>
+@@ 445 5
+<w:t xml:space="preserve">recuo negativo Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação.</w:t>
+@@ 452 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2835"/>
+<w:gridCol w:w="2835"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2835" w:type="dxa"/>
+</w:tcPr>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">x</w:t>
+@@ 466 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2835" w:type="dxa"/>
+</w:tcPr>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">y</w:t>
+@@ 480 0
+</w:tc>
+</w:tr>
+</w:tbl>
+--- !office
+look
+page 595.32 841.92
+l 81.12 70.1 499.46 11.04 recuonegativoUmaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 93.86 = 493.48 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 106.46 = 360.35 = serviçoáreaexecuçãoprocessoparaqualidadeaprovação.
+l 119.18 85.1 232.35 = xy
+
+=== ns-ind-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = ns-ind-bare
+--- !office = ns-ind-bare
+
+=== ns-ind-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ns-ind-bare
+--- !office < ns-ind-bare
+@@ 6 1
+l 119.18 90.5 237.75 = xy
+
+=== ns-ind-c15notab
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-6
+@@ 3 3
+--- word/document.xml = ns-ind-bare
+--- !office = ns-ind-c15
+
+=== ns-ind-none
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 9 3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 4 3
+--- word/styles.xml = @styles.xml-3
+--- word/document.xml = ns-ind-bare
+--- !office = ns-ind-bare
+
+=== ns-just-bare
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = ns-ind-bare
+--- word/document.xml < @document.xml-2
+@@ 7 2
+@@ 11 453
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 469 2
+@@ 473 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para. Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.78 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 93.86 = 509.87 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 = 509.72 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 119.18 = 509.89 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 131.78 = 509.49 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 144.38 = 509.85 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 157.1 = 509.69 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 169.7 = 509.85 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 182.42 = 510.11 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 195.02 = 509.82 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 207.62 = 430.15 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 220.34 = 509.88 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 232.94 = 509.8 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 245.66 = 509.86 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 258.26 = 509.79 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 271.01 = 509.87 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 283.61 = 509.72 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 296.21 = 509.89 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 308.93 = 509.77 = processopara.Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 321.53 = 509.72 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 334.25 = 397.19 = empresasegurançaoperaçãonãodocumentooanáliseserviço.
+
+=== ns-just-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = ns-just-bare
+--- !office = ns-just-bare
+
+=== ns-just-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ns-just-bare
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.78 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 93.86 = 509.87 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 = 510.23 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 119.18 = = = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 131.78 = 510.24 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 144.38 = 509.71 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 157.1 = 509.78 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 169.7 = 509.65 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 182.42 = 509.75 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 195.02 = 510.44 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 207.62 = 221.18 = operaçãonãodocumentoo.
+l 220.34 = 510.38 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 232.94 = 509.71 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 245.66 = 509.72 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 258.26 = 509.64 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 271.01 = 509.75 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 283.61 = 510.32 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 296.21 = 509.97 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara.Comregistro
+l 308.93 = 510.14 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 321.53 = 509.86 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 334.25 = 226.6 = documentooanáliseserviço.
+
+=== ns-just-c15notab
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = ns-ind-c15notab
+--- word/document.xml = ns-just-bare
+--- !office = ns-just-c15
+
+=== ns-just-none
+--- [Content_Types].xml = ns-ind-none
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = ns-ind-none
+--- word/styles.xml = @styles.xml-3
+--- word/document.xml = ns-just-bare
+--- !office = ns-just-bare
+
+=== ns-nest-bare
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = ns-ind-bare
+--- word/document.xml < ns-ind-bare
+@@ 5 3
+@@ 9 1
+<w:t xml:space="preserve">antes</w:t>
+@@ 26 0
+@+ 12 6
+<w:gridCol w:w="2000"/>
+@+ 20 4
+<w:tcW w:w="2000" w:type="dxa"/>
+</w:tcPr>
+@@ 28 1
+<w:t xml:space="preserve">dentro</w:t>
+@@ 32 0
+</w:tr>
+</w:tbl>
+<w:p>
+</w:p>
+</w:tc>
+@@ 38 1
+<w:t xml:space="preserve">fora</w:t>
+@@ 44 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">depois</w:t>
+</w:r>
+</w:p>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 111.72 11.04 antes
+l 93.86 90.5 245.92 = dentrofora
+l 106.46 85.1 117.11 = depois
+
+=== ns-nest-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = ns-nest-bare
+--- !office = ns-nest-bare
+
+=== ns-nest-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ns-nest-bare
+--- !office < ns-nest-bare
+@@ 4 1
+l 93.86 95.9 251.32 = dentrofora
+
+=== ns-nest-c15notab
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = ns-ind-c15notab
+--- word/document.xml = ns-nest-bare
+--- !office = ns-nest-c15
+
+=== ns-nest-none
+--- [Content_Types].xml = ns-ind-none
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = ns-ind-none
+--- word/styles.xml = @styles.xml-3
+--- word/document.xml = ns-nest-bare
+--- !office = ns-nest-bare
+
+=== ns-tabs-bare
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = ns-ind-bare
+--- word/document.xml < ns-ind-bare
+@@ 5 3
+@@ 9 1
+<w:tab/>
+<w:t xml:space="preserve">X1</w:t>
+@@ 12 14
+@@ 28 1
+<w:tab/>
+<w:tab/>
+<w:t xml:space="preserve">X2</w:t>
+@@ 31 5
+@@ 38 1
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:t xml:space="preserve">X3</w:t>
+@@ 41 3
+<w:p>
+<w:r>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:t xml:space="preserve">X5</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:t xml:space="preserve">X9</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:tab/>
+<w:t xml:space="preserve">X14</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">palavra</w:t>
+<w:tab/>
+@+ 28 3
+--- !office
+look
+page 595.32 841.92
+l 81.12 120.5 133.42 11.04 X1
+l 93.86 155.9 168.81 = X2
+l 106.46 191.33 204.3 = X3
+l 119.18 262.13 275.12 = X5
+l 131.78 403.75 416.69 = X9
+l 157.1 155.9 175.18 = X14
+l 169.7 85.1 161.3 = palavrax
+
+=== ns-tabs-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = ns-tabs-bare
+--- !office = ns-tabs-bare
+
+=== ns-tabs-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ns-tabs-bare
+--- !office = ns-tabs-bare
+
+=== ns-tabs-c15notab
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = ns-ind-c15notab
+--- word/document.xml = ns-tabs-bare
+--- !office = ns-tabs-bare
+
+=== ns-tabs-none
+--- [Content_Types].xml = ns-ind-none
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = ns-ind-none
+--- word/styles.xml = @styles.xml-3
+--- word/document.xml = ns-tabs-bare
+--- !office = ns-tabs-bare
+
+=== ns-tbl-bare
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = ns-ind-bare
+--- word/document.xml < ns-nest-bare
+@@ 6 1
+<w:t xml:space="preserve">antes da tabela</w:t>
+@@ 23 13
+@@ 38 1
+<w:t xml:space="preserve">celula um</w:t>
+@@ 42 5
+@@ 53 1
+<w:t xml:space="preserve">celula dois</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 160.47 11.04 antesdatabela
+l 93.86 = 278.42 = celulaumceluladois
+l 106.46 = 117.11 = depois
+
+=== ns-tbl-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = ns-tbl-bare
+--- !office = ns-tbl-bare
+
+=== ns-tbl-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ns-tbl-bare
+--- !office < ns-tbl-bare
+@@ 4 2
+l 93.86 90.5 283.82 = celulaumceluladois
+l 106.46 85.1 117.11 = depois
+
+=== ns-tbl-c15notab
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = ns-ind-c15notab
+--- word/document.xml = ns-tbl-bare
+--- !office = ns-tbl-c15
+
+=== ns-tbl-none
+--- [Content_Types].xml = ns-ind-none
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = ns-ind-none
+--- word/styles.xml = @styles.xml-3
+--- word/document.xml = ns-tbl-bare
+--- !office = ns-tbl-bare

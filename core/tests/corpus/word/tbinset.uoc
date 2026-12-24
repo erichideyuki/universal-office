@@ -1,0 +1,184 @@
+uo-corpus 1
+
+=== ti-nostyle-nofill
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 413
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251663360" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>254000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2028825" cy="619125"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="3" name="caixa"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2028825" cy="619125"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 425 5
+@@ 432 2
+<w:sz w:val="16"/>
+@@ 435 1
+<w:t xml:space="preserve">Texto inventado da caixa para quebrar em tres linhas com palavras curtas e longas de prova</w:t>
+@@ 438 12
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="ctr" anchorCtr="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 108.98 92.3 229.27 8.04 Textoinventadodacaixaparaquebrar
+l 118.22 = 222.29 = emtreslinhascompalavrascurtase
+l 127.46 = 148.95 = longasdeprova
+
+=== ti-nostyle-wnofill
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ti-nostyle-nofill
+@@ 32 1
+<a:ln w="25400">
+--- !office < ti-nostyle-nofill
+@@ 5 3
+l 108.98 93.26 230.23 8.04 Textoinventadodacaixaparaquebrar
+l 118.22 = 223.25 = emtreslinhascompalavrascurtase
+l 127.46 = 149.91 = longasdeprova
+
+=== ti-style-line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ti-nostyle-wnofill
+@@ 32 2
+<a:ln w="12700">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+@@ 36 0
+<wps:style>
+<a:lnRef idx="2">
+<a:schemeClr val="accent1">
+<a:shade val="15000"/>
+</a:schemeClr>
+</a:lnRef>
+<a:fillRef idx="1">
+<a:schemeClr val="accent1"/>
+</a:fillRef>
+<a:effectRef idx="0">
+<a:schemeClr val="accent1"/>
+</a:effectRef>
+<a:fontRef idx="minor">
+<a:schemeClr val="lt1"/>
+</a:fontRef>
+</wps:style>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 108.98 92.78 229.75 8.04 Textoinventadodacaixaparaquebrar #FFFFFF
+l 118.22 = 222.77 = emtreslinhascompalavrascurtase #FFFFFF
+l 127.46 = 149.43 = longasdeprova #FFFFFF
+o path 84.05 89.85 245.8 140.6 /000000
+
+=== ti-style-nofill
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ti-style-line
+@@ 32 4
+<a:ln>
+<a:noFill/>
+--- !office < ti-style-line
+@@ 5 4
+l 108.98 93.02 229.99 8.04 Textoinventadodacaixaparaquebrar #FFFFFF
+l 118.22 = 223.01 = emtreslinhascompalavrascurtase #FFFFFF
+l 127.46 = 149.67 = longasdeprova #FFFFFF
+
+=== ti-style-noln
+@ why engine: the outline of a text box from its style, 0.5 pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ti-style-nofill
+@@ 32 3
+--- !office < ti-style-nofill
+@@ 8 0
+o path 83.55 89.35 246.3 141.1 /042433
+
+=== ti-style0-wnofill
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ti-style-nofill
+@@ 32 1
+<a:ln w="25400">
+@@ 37 1
+<a:lnRef idx="0">
+--- !office < ti-style-noln
+@@ 5 4
+l 108.98 93.26 230.23 8.04 Textoinventadodacaixaparaquebrar #FFFFFF
+l 118.22 = 223.25 = emtreslinhascompalavrascurtase #FFFFFF
+l 127.46 = 149.91 = longasdeprova #FFFFFF
+
+=== ti-style2-wnofill
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ti-style-nofill
+@@ 32 1
+<a:ln w="25400">
+--- !office = ti-style0-wnofill

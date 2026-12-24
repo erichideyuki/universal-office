@@ -1,0 +1,840 @@
+uo-corpus 1
+
+=== hs-auto-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-2
+@@ 4 0
+<w:autoHyphenation/>
+<w:hyphenationZone w:val="360"/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="10300"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">12 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">r</w:t>
+</w:r>
+<w:r>
+<w:softHyphen/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">esponsabilidade</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> fim</w:t>
+</w:r>
+</w:p>
+@+ 4 4
+<w:ind w:left="0" w:right="10260"/>
+@+ 9 21
+<w:ind w:left="0" w:right="10020"/>
+@+ 31 21
+<w:ind w:left="0" w:right="10177"/>
+@+ 53 5
+<w:t xml:space="preserve">re</w:t>
+@+ 59 5
+<w:t xml:space="preserve">sponsabilidade</w:t>
+@+ 65 9
+<w:ind w:left="0" w:right="10137"/>
+@+ 75 21
+<w:ind w:left="0" w:right="9897"/>
+@+ 97 21
+<w:ind w:left="0" w:right="9823"/>
+@+ 119 5
+<w:t xml:space="preserve">respo</w:t>
+@+ 125 5
+<w:t xml:space="preserve">nsabilidade</w:t>
+@+ 131 9
+<w:ind w:left="0" w:right="9783"/>
+@+ 141 21
+<w:ind w:left="0" w:right="9543"/>
+@+ 163 21
+<w:ind w:left="0" w:right="8954"/>
+@+ 185 5
+<w:t xml:space="preserve">responsabilida</w:t>
+@+ 191 5
+<w:t xml:space="preserve">de</w:t>
+@+ 197 9
+<w:ind w:left="0" w:right="8914"/>
+@+ 207 21
+<w:ind w:left="0" w:right="8674"/>
+@+ 229 21
+<w:ind w:left="0" w:right="9126"/>
+@+ 251 5
+<w:t xml:space="preserve">administraçã</w:t>
+@+ 257 5
+<w:t xml:space="preserve">o</w:t>
+@+ 263 9
+<w:ind w:left="0" w:right="9086"/>
+@+ 273 21
+<w:ind w:left="0" w:right="8846"/>
+@+ 295 21
+<w:ind w:left="0" w:right="9333"/>
+@+ 317 5
+<w:t xml:space="preserve">desenvolvi</w:t>
+@+ 323 5
+<w:t xml:space="preserve">mento</w:t>
+@+ 329 9
+<w:ind w:left="0" w:right="9293"/>
+@+ 339 21
+<w:ind w:left="0" w:right="9053"/>
+@+ 361 17
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="0" w:footer="0" w:gutter="0"/>
+<w:cols w:space="708"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 47.51 11.04 12r
+l 51.36 = 39.55 = es
+l 63.96 = 45.94 = pon
+l 76.56 = 39.51 = sa
+l 89.3 = 40.94 = bili
+l 101.9 = 40.11 = da
+l 114.62 = 40.13 = de
+l 127.34 = 42.32 = fim
+l 143.9 = 47.51 = 12r
+l 156.5 = 39.55 = es
+l 169.22 = 45.94 = pon
+l 181.82 = 47.78 = sabi
+l 194.42 = 44.92 = lida
+l 207.14 = 40.13 = de
+l 219.86 = 42.32 = fim
+l 236.42 = 47.51 = 12r
+l 249.02 = 57.6 = espon
+l 261.77 = 52.57 = sabili
+l 274.37 = 52.37 = dade
+l 287.21 = 42.32 = fim
+l 303.65 = 53.07 = 12re
+l 316.37 = 51.46 = spon
+l 328.97 = 47.78 = sabi
+l 341.69 = 57.18 = lidade
+l 354.41 = 42.32 = fim
+l 370.97 = 53.07 = 12re
+l 383.57 = 51.46 = spon
+l 396.29 = 52.57 = sabili
+l 408.89 = 52.37 = dade
+l 421.61 = 42.32 = fim
+l 438.17 = 53.07 = 12re
+l 450.91 = 63.42 = sponsa
+l 463.51 = 65.7 = bilidade
+l 476.23 = 42.32 = fim
+l 492.79 = 70.88 = 12respo
+l 505.51 = 58.7 = nsabili
+l 518.23 = 69.92 = dadefim
+l 534.79 = 70.88 = 12respo
+l 547.39 = 58.7 = nsabili
+l 560.11 = 69.92 = dadefim
+l 576.67 = 70.88 = 12respo
+l 589.39 = 83.46 = nsabilidade
+l 602.11 = 42.32 = fim
+l 618.7 = 114.16 = 12responsabilida
+l 631.42 = 57.68 = defim
+l 647.98 = 114.16 = 12responsabilida
+l 660.7 = 57.68 = defim
+l 677.26 = 126.43 = 12responsabilidade
+l 689.98 = 42.32 = fim
+l 706.54 = 105.63 = 12administraçã
+l 719.38 = 51.56 = ofim
+l 735.82 = 111.83 = 12administração
+l 748.66 = 42.32 = fim
+l 765.22 = 111.83 = 12administração
+l 777.94 = 42.32 = fim
+l 794.5 = 94.95 = 12desenvolvi
+l 807.24 = 75.9 = mentofim
+page 595.32 841.92
+l 38.64 = 94.95 = 12desenvolvi
+l 51.48 = 75.9 = mentofim
+l 67.92 = 94.95 = 12desenvolvi
+l 80.76 = 75.9 = mentofim
+
+=== hs-auto
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml = hs-auto-c14
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 39.99 11.04 12
+l 51.36 = 43.27 = res
+l 63.96 = 45.94 = pon
+l 76.56 = 39.51 = sa
+l 89.3 = 40.94 = bili
+l 101.9 = 45.9 = dad
+l 114.62 = 34.01 = e
+l 127.34 = 42.32 = fim
+l 143.9 = 39.99 = 12
+l 156.5 = 43.27 = res
+l 169.22 = 45.94 = pon
+l 181.82 = 47.78 = sabi
+l 194.42 = 32.42 = li
+l 207.14 = 52.37 = dade
+l 219.86 = 42.32 = fim
+l 236.42 = 58.63 = 12res
+l 249.02 = 57.9 = ponsa
+l 261.77 = 40.94 = bili
+l 274.37 = 52.37 = dade
+l 287.21 = 42.32 = fim
+l 303.65 = 39.99 = 12
+l 316.37 = 43.25 = res
+l 328.97 = 45.94 = pon
+l 341.69 = 52.57 = sabili
+l 354.29 = 52.37 = dade
+l 367.01 = 42.32 = fim
+l 383.57 = 39.99 = 12
+l 396.29 = 43.25 = res
+l 408.89 = 45.94 = pon
+l 421.49 = 52.57 = sabili
+l 434.21 = 52.37 = dade
+l 446.95 = 42.32 = fim
+l 463.51 = 58.61 = 12res
+l 476.11 = 66.17 = ponsabi
+l 488.83 = 57.18 = lidade
+l 501.55 = 42.32 = fim
+l 518.11 = 70.88 = 12respo
+l 530.71 = 58.7 = nsabili
+l 543.55 = 69.92 = dadefim
+l 559.99 = 70.88 = 12respo
+l 572.71 = 58.7 = nsabili
+l 585.43 = 69.92 = dadefim
+l 601.99 = 76.68 = 12respon
+l 614.59 = 77.34 = sabilidade
+l 627.46 = 42.32 = fim
+l 644.02 = 114.16 = 12responsabilida
+l 656.74 = 57.68 = defim
+l 673.3 = 114.16 = 12responsabilida
+l 686.02 = 57.68 = defim
+l 702.58 = 126.43 = 12responsabilidade
+l 715.3 = 42.32 = fim
+l 731.86 = 105.63 = 12administraçã
+l 744.58 = 51.56 = ofim
+l 761.14 = 111.83 = 12administração
+l 773.98 = 42.32 = fim
+l 790.42 = 111.83 = 12administração
+l 803.28 = 42.32 = fim
+page 595.32 841.92
+l 38.64 = 94.95 = 12desenvolvi
+l 51.48 = 75.9 = mentofim
+l 67.92 = 94.95 = 12desenvolvi
+l 80.76 = 75.9 = mentofim
+l 97.34 = 94.95 = 12desenvolvi
+l 110.06 = 75.9 = mentofim
+
+=== hs-just-auto
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hs-auto-c14
+@@ 7 112
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6694"/>
+@@ 121 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 124 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 130 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 133 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 139 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6724"/>
+@@ 143 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 146 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 152 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 155 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 161 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6754"/>
+@@ 165 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 168 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 174 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 177 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 183 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6784"/>
+@@ 187 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 190 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 196 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 199 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 205 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6814"/>
+@@ 209 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 212 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 218 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 221 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 227 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6844"/>
+@@ 231 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 234 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 240 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 243 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 249 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6874"/>
+@@ 253 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 256 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 262 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 265 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 271 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6904"/>
+@@ 275 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 278 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 284 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 287 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 293 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6934"/>
+@@ 297 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 300 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 306 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 309 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 315 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6964"/>
+@@ 319 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 322 1
+<w:t xml:space="preserve">desenvolvi</w:t>
+@@ 328 1
+<w:t xml:space="preserve">mento</w:t>
+@@ 331 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 337 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="6994"/>
+@@ 341 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 353 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 359 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="7024"/>
+@@ 363 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 375 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+@@ 381 2
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="7054"/>
+@@ 385 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab </w:t>
+@@ 397 1
+<w:t xml:space="preserve"> fim fim fim fim fim</w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 231.97 11.04 ababababababababdesenvolvimento
+l 51.48 = 113.17 = fimfimfimfimfim
+l 67.92 = 230.53 = ababababababababdesenvolvimento
+l 80.76 = 113.17 = fimfimfimfimfim
+l 97.34 = 228.97 = ababababababababdesenvolvimento
+l 110.06 = 113.17 = fimfimfimfimfim
+l 126.62 = 227.53 = ababababababababdesenvolvimento
+l 139.34 = 113.17 = fimfimfimfimfim
+l 155.9 = 221.85 = ababababababababdesenvolvi
+l 168.62 = 146.76 = mentofimfimfimfimfim
+l 185.18 = 220.39 = ababababababababdesenvolvi
+l 197.9 = 146.76 = mentofimfimfimfimfim
+l 214.46 = 218.94 = ababababababababdesenvolvi
+l 227.3 = 146.76 = mentofimfimfimfimfim
+l 243.74 = 217.45 = ababababababababdesenvolvi
+l 256.58 = 146.76 = mentofimfimfimfimfim
+l 273.05 = 215.99 = ababababababababdesenvolvi
+l 285.89 = 146.76 = mentofimfimfimfimfim
+l 302.45 = 214.41 = ababababababababdesenvolvi
+l 315.17 = 146.76 = mentofimfimfimfimfim
+l 331.73 = 212.83 = ababababababababdesenvolvi
+l 344.45 = 146.76 = mentofimfimfimfimfim
+l 361.01 = 211.37 = ababababababababdesenvolvi
+l 373.73 = 146.76 = mentofimfimfimfimfim
+l 390.29 = 209.87 = ababababababababdesenvolvi
+l 403.01 = 146.76 = mentofimfimfimfimfim
+
+=== hs-just
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hs-just-auto
+--- !office = hs-just-auto
+
+=== hs-lim0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hs-auto-c14
+@@ 6 3
+<w:spacing w:after="160"/>
+<w:ind w:left="0" w:right="8472"/>
+@@ 11 13
+<w:t xml:space="preserve">responsabilidade administração desenvolvimento extraordinariamente comunicação internacional responsabilidade administração desenvolvimento extraordinariamente comunicação internacional responsabilidade administração desenvolvimento extraordinariamente comunicação internacional </w:t>
+@@ 28 3
+<w:spacing w:after="160"/>
+<w:ind w:left="0" w:right="8472"/>
+@@ 33 4
+<w:t xml:space="preserve">respon</w:t>
+@@ 42 17
+<w:t xml:space="preserve">sabilidade adminis</w:t>
+@@ 64 17
+<w:t xml:space="preserve">tração desenvol</w:t>
+@@ 86 17
+<w:t xml:space="preserve">vimento extraordi</w:t>
+@@ 108 17
+<w:t xml:space="preserve">nariamente comuni</w:t>
+@@ 130 17
+<w:t xml:space="preserve">cação interna</w:t>
+@@ 152 17
+<w:t xml:space="preserve">cional respon</w:t>
+@@ 174 17
+<w:t xml:space="preserve">sabilidade adminis</w:t>
+@@ 196 17
+<w:t xml:space="preserve">tração desenvol</w:t>
+@@ 218 17
+<w:t xml:space="preserve">vimento extraordi</w:t>
+@@ 240 17
+<w:t xml:space="preserve">nariamente comuni</w:t>
+@@ 262 17
+<w:t xml:space="preserve">cação interna</w:t>
+@@ 284 17
+<w:t xml:space="preserve">cional respon</w:t>
+@@ 306 17
+<w:t xml:space="preserve">sabilidade adminis</w:t>
+@@ 328 4
+<w:t xml:space="preserve">tração desenvol</w:t>
+@@ 333 7
+@@ 341 1
+<w:softHyphen/>
+@@ 344 1
+<w:t xml:space="preserve">vimento extraordi</w:t>
+@@ 350 4
+<w:t xml:space="preserve">nariamente comuni</w:t>
+@@ 355 7
+@@ 363 1
+<w:softHyphen/>
+@@ 366 1
+<w:t xml:space="preserve">cação interna</w:t>
+@@ 372 4
+<w:t xml:space="preserve">cional </w:t>
+@@ 380 3
+<w:spacing w:after="160"/>
+<w:ind w:left="0" w:right="9272"/>
+@@ 385 13
+<w:t xml:space="preserve">guarda-chuva guarda-chuva guarda-chuva responsabilidade guarda-chuva administração guarda-chuva desenvolvimento guarda-chuva guarda-chuva guarda-chuva responsabilidade guarda-chuva administração guarda-chuva desenvolvimento </w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 137.76 11.04 responsabilidadeadmi
+l 51.36 = 127.33 = nistraçãodesenvolvi
+l 63.96 = 128.74 = mentoextraordinaria
+l 76.56 = 126.41 = mentecomunicação
+l 89.3 = 138.61 = internacionalresponsa
+l 101.9 = 137.46 = bilidadeadministração
+l 114.62 = 138 = desenvolvimentoextra
+l 127.22 = 130.94 = ordinariamentecomu
+l 139.94 = 131.06 = nicaçãointernacional
+l 152.54 = 137.76 = responsabilidadeadmi
+l 165.14 = 127.33 = nistraçãodesenvolvi
+l 177.86 = 128.74 = mentoextraordinaria
+l 190.46 = 126.48 = mentecomunicação
+l 203.18 = 90 = internacional
+l 223.82 = 137.79 = responsabilidadeadmi
+l 236.42 = 127.36 = nistraçãodesenvolvi
+l 249.02 = 128.8 = mentoextraordinaria
+l 261.77 = 126.48 = mentecomunicação
+l 274.37 = 138.65 = internacionalresponsa
+l 287.09 = 137.5 = bilidadeadministração
+l 299.69 = 138.02 = desenvolvimentoextra
+l 312.29 = 130.94 = ordinariamentecomu
+l 325.01 = 131.08 = nicaçãointernacional
+l 337.61 = 137.79 = responsabilidadeadmi
+l 350.33 = 127.36 = nistraçãodesenvolvi
+l 362.93 = 128.8 = mentoextraordinaria
+l 375.65 = 126.48 = mentecomunicação
+l 388.25 = 90.04 = internacional
+l 408.89 = 95.34 = guarda-chuva
+l 421.49 = = = guarda-chuva
+l 434.21 = = = guarda-chuva
+l 446.83 = 86.29 = responsabili
+l 459.55 = 89.79 = dadeguarda
+l 472.15 = 98.2 = chuvaadminis
+l 484.75 = 95.88 = traçãoguarda
+l 497.47 = 90.12 = chuvadesen
+l 510.07 = 80.59 = volvimento
+l 522.79 = 95.34 = guarda-chuva
+l 535.39 = = = guarda-chuva
+l 547.99 = = = guarda-chuva
+l 560.71 = 86.29 = responsabili
+l 573.31 = 89.79 = dadeguarda
+l 586.03 = 98.2 = chuvaadminis
+l 598.63 = 95.88 = traçãoguarda
+l 611.35 = 90.12 = chuvadesen
+l 623.98 = 80.59 = volvimento
+
+=== hs-lim1-manual
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-6
+@@ 4 1
+<w:consecutiveHyphenLimit w:val="1"/>
+--- word/document.xml = hs-lim0
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 111.05 11.04 responsabilidade
+l 51.36 = 96.55 = administração
+l 63.96 = 110.6 = desenvolvimento
+l 76.56 = 125.77 = extraordinariamente
+l 89.3 = 92.85 = comunicação
+l 101.9 = 90 = internacional
+l 114.62 = 111.05 = responsabilidade
+l 127.22 = 96.55 = administração
+l 139.94 = 110.6 = desenvolvimento
+l 152.54 = 125.77 = extraordinariamente
+l 165.14 = 92.85 = comunicação
+l 177.86 = 90 = internacional
+l 190.46 = 111.05 = responsabilidade
+l 203.18 = 96.55 = administração
+l 215.78 = 110.6 = desenvolvimento
+l 228.38 = 125.77 = extraordinariamente
+l 241.1 = 92.85 = comunicação
+l 253.7 = 90 = internacional
+l 274.37 = 111.08 = responsabilidade
+l 287.09 = 96.58 = administração
+l 299.69 = 110.62 = desenvolvimento
+l 312.29 = 125.81 = extraordinariamente
+l 325.01 = 129.53 = comunicaçãointerna
+l 337.61 = 142.88 = cionalresponsabilidade
+l 350.33 = 96.58 = administração
+l 362.93 = 110.62 = desenvolvimento
+l 375.65 = 125.81 = extraordinariamente
+l 388.25 = 129.53 = comunicaçãointerna
+l 400.85 = 142.88 = cionalresponsabilidade
+l 413.57 = 96.58 = administração
+l 426.17 = 110.62 = desenvolvimento
+l 438.89 = 125.81 = extraordinariamente
+l 451.51 = 129.53 = comunicaçãointerna
+l 464.11 = 56.3 = cional
+l 484.75 = 95.34 = guarda-chuva
+l 497.47 = = = guarda-chuva
+l 510.07 = = = guarda-chuva
+l 522.79 = 98.8 = responsabilida
+l 535.39 = 77.55 = deguarda
+l 547.99 = 57.28 = chuva
+l 560.71 = 96.55 = administração
+l 573.31 = 95.34 = guarda-chuva
+l 586.03 = 101.03 = desenvolvimen
+l 598.63 = 74.43 = toguarda
+l 611.35 = 94.71 = chuvaguarda
+l 623.98 = = = chuvaguarda
+l 636.58 = 57.28 = chuva
+l 649.3 = 98.8 = responsabilida
+l 661.9 = 77.55 = deguarda
+l 674.62 = 57.28 = chuva
+l 687.22 = 96.55 = administração
+l 699.82 = 95.34 = guarda-chuva
+l 712.54 = 101.03 = desenvolvimen
+l 725.14 = 37.16 = to
+
+=== hs-lim1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < hs-lim1-manual
+@@ 4 0
+<w:autoHyphenation/>
+--- word/document.xml = hs-lim0
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 137.76 11.04 responsabilidadeadmi
+l 51.36 = 72.68 = nistração
+l 63.96 = 138 = desenvolvimentoextra
+l 76.56 = 101.43 = ordinariamente
+l 89.3 = 137.19 = comunicaçãointernaci
+l 101.9 = 134.93 = onalresponsabilidade
+l 114.62 = 129.2 = administraçãodesen
+l 127.22 = 80.59 = volvimento
+l 139.94 = 125.77 = extraordinariamente
+l 152.54 = 137.19 = comunicaçãointernaci
+l 165.14 = 134.93 = onalresponsabilidade
+l 177.86 = 129.2 = administraçãodesen
+l 190.46 = 80.59 = volvimento
+l 203.18 = 125.77 = extraordinariamente
+l 215.78 = 137.19 = comunicaçãointernaci
+l 228.38 = 48.38 = onal
+l 249.02 = 137.79 = responsabilidadeadmi
+l 261.77 = 119.4 = nistraçãodesenvol
+l 274.37 = 136.84 = vimentoextraordinaria
+l 287.09 = 126.48 = mentecomunicação
+l 299.69 = 138.65 = internacionalresponsa
+l 312.29 = 137.5 = bilidadeadministração
+l 325.01 = 138.02 = desenvolvimentoextra
+l 337.61 = 101.43 = ordinariamente
+l 350.33 = 137.2 = comunicaçãointernaci
+l 362.93 = 134.96 = onalresponsabilidade
+l 375.65 = 129.24 = administraçãodesen
+l 388.25 = 126.12 = volvimentoextraordi
+l 400.85 = 133.13 = nariamentecomunica
+l 413.57 = 110.8 = çãointernacional
+l 434.21 = 95.34 = guarda-chuva
+l 446.83 = = = guarda-chuva
+l 459.55 = = = guarda-chuva
+l 472.15 = 86.29 = responsabili
+l 484.75 = 89.79 = dadeguarda
+l 497.47 = 98.2 = chuvaadminis
+l 510.07 = 95.88 = traçãoguarda
+l 522.79 = 90.12 = chuvadesen
+l 535.39 = 80.59 = volvimento
+l 547.99 = 95.34 = guarda-chuva
+l 560.71 = = = guarda-chuva
+l 573.31 = = = guarda-chuva
+l 586.03 = 86.29 = responsabili
+l 598.63 = 89.79 = dadeguarda
+l 611.35 = 98.2 = chuvaadminis
+l 623.98 = 95.88 = traçãoguarda
+l 636.58 = 90.12 = chuvadesen
+l 649.3 = 80.59 = volvimento
+
+=== hs-lim2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < hs-lim1
+@@ 5 1
+<w:consecutiveHyphenLimit w:val="2"/>
+--- word/document.xml = hs-lim0
+--- !office < hs-lim0
+@@ 5 12
+l 63.96 = 58.64 = mento
+l 76.56 = 125.77 = extraordinariamente
+l 89.3 = 137.19 = comunicaçãointernaci
+l 101.9 = 134.93 = onalresponsabilidade
+l 114.62 = 129.2 = administraçãodesen
+l 127.22 = 138.62 = volvimentoextraordina
+l 139.94 = 138.64 = riamentecomunicação
+l 152.54 = 138.61 = internacionalresponsa
+l 165.14 = 137.46 = bilidadeadministração
+l 177.86 = 138 = desenvolvimentoextra
+l 190.46 = 131 = ordinariamentecomu
+l 203.18 = 131.06 = nicaçãointernacional
+@@ 19 12
+l 249.02 = 104.15 = mentoextraordi
+l 261.77 = 133.13 = nariamentecomunica
+l 274.37 = 129.56 = çãointernacionalres
+l 287.09 = 136.71 = ponsabilidadeadminis
+l 299.69 = 113.32 = traçãodesenvolvi
+l 312.29 = 128.8 = mentoextraordinaria
+l 325.01 = 126.48 = mentecomunicação
+l 337.61 = 138.65 = internacionalresponsa
+l 350.33 = 137.5 = bilidadeadministração
+l 362.93 = 138.02 = desenvolvimentoextra
+l 375.65 = 130.94 = ordinariamentecomu
+l 388.25 = 131.08 = nicaçãointernacional
+
+=== hs-manual-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < hs-auto-c14
+@@ 4 1
+--- word/document.xml = hs-auto-c14
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 47.51 11.04 12r
+l 51.36 = 45.67 = esp
+l 63.96 = 45.65 = ons
+l 76.56 = 47.05 = abili
+l 89.3 = 45.9 = dad
+l 101.9 = 34.01 = e
+l 114.74 = 42.32 = fim
+l 131.18 = 47.51 = 12r
+l 143.9 = 51.81 = espo
+l 156.5 = 51.77 = nsab
+l 169.22 = 47.32 = ilida
+l 181.82 = 40.13 = de
+l 194.54 = 42.32 = fim
+l 211.1 = 47.51 = 12r
+l 223.82 = 63.42 = espons
+l 236.42 = 59.56 = abilida
+l 249.14 = 57.68 = defim
+l 265.73 = 53.07 = 12re
+l 278.45 = 57.31 = spons
+l 291.05 = 53.09 = abilid
+l 303.65 = 46.25 = ade
+l 316.49 = 42.32 = fim
+l 333.05 = 53.07 = 12re
+l 345.65 = 57.31 = spons
+l 358.25 = 53.09 = abilid
+l 370.97 = 46.25 = ade
+l 383.69 = 42.32 = fim
+l 400.25 = 53.07 = 12re
+l 412.85 = 69.53 = sponsab
+l 425.57 = 59.57 = ilidade
+l 438.29 = 42.32 = fim
+l 454.87 = 70.88 = 12respo
+l 467.47 = 71.21 = nsabilida
+l 480.31 = 57.68 = defim
+l 496.75 = 70.88 = 12respo
+l 509.47 = 71.21 = nsabilida
+l 522.19 = 57.68 = defim
+l 538.75 = 70.88 = 12respo
+l 551.35 = 83.46 = nsabilidade
+l 564.19 = 42.32 = fim
+l 580.75 = 114.16 = 12responsabilida
+l 593.47 = 57.68 = defim
+l 610.03 = 114.16 = 12responsabilida
+l 622.78 = 57.68 = defim
+l 639.34 = 126.43 = 12responsabilidade
+l 652.06 = 42.32 = fim
+l 668.62 = 105.63 = 12administraçã
+l 681.34 = 51.56 = ofim
+l 697.9 = 111.83 = 12administração
+l 710.74 = 42.32 = fim
+l 727.18 = 111.83 = 12administração
+l 740.02 = 42.32 = fim
+l 756.46 = 94.95 = 12desenvolvi
+l 769.3 = 75.9 = mentofim
+l 785.86 = 94.95 = 12desenvolvi
+l 798.6 = 75.9 = mentofim
+page 595.32 841.92
+l 38.64 = 94.95 = 12desenvolvi
+l 51.48 = 75.9 = mentofim
+
+=== hs-manual
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hs-auto-c14
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 39.99 11.04 12
+l 51.36 = 32.15 = r
+l 63.96 = 45.67 = esp
+l 76.56 = 45.65 = ons
+l 89.3 = 47.05 = abili
+l 101.9 = 45.9 = dad
+l 114.62 = 34.01 = e
+l 127.34 = 42.32 = fim
+l 143.9 = 39.99 = 12
+l 156.5 = 32.15 = r
+l 169.22 = 51.81 = espo
+l 181.82 = 51.77 = nsab
+l 194.42 = 47.32 = ilida
+l 207.14 = 40.13 = de
+l 219.86 = 42.32 = fim
+l 236.42 = 47.51 = 12r
+l 249.02 = 63.42 = espons
+l 261.77 = 59.56 = abilida
+l 274.49 = 57.68 = defim
+l 291.05 = 39.99 = 12
+l 303.65 = 37.73 = re
+l 316.37 = 57.31 = spons
+l 328.97 = 53.09 = abilid
+l 341.69 = 46.25 = ade
+l 354.41 = 42.32 = fim
+l 370.97 = 39.99 = 12
+l 383.57 = 37.73 = re
+l 396.29 = 57.31 = spons
+l 408.89 = 53.09 = abilid
+l 421.49 = 46.25 = ade
+l 434.33 = 42.32 = fim
+l 450.91 = 53.07 = 12re
+l 463.51 = 69.53 = sponsab
+l 476.11 = 59.57 = ilidade
+l 488.95 = 42.32 = fim
+l 505.51 = 70.88 = 12respo
+l 518.11 = 71.21 = nsabilida
+l 530.83 = 57.68 = defim
+l 547.39 = 70.88 = 12respo
+l 559.99 = 71.21 = nsabilida
+l 572.83 = 57.68 = defim
+l 589.39 = 70.88 = 12respo
+l 601.99 = 83.46 = nsabilidade
+l 614.71 = 42.32 = fim
+l 631.3 = 114.16 = 12responsabilida
+l 644.14 = 57.68 = defim
+l 660.58 = 114.16 = 12responsabilida
+l 673.42 = 57.68 = defim
+l 689.86 = 126.43 = 12responsabilidade
+l 702.7 = 42.32 = fim
+l 719.26 = 105.63 = 12administraçã
+l 731.98 = 51.56 = ofim
+l 748.54 = 111.83 = 12administração
+l 761.26 = 42.32 = fim
+l 777.82 = 111.83 = 12administração
+l 790.54 = 42.32 = fim
+page 595.32 841.92
+l 38.64 = 94.95 = 12desenvolvi
+l 51.48 = 75.9 = mentofim
+l 67.92 = 94.95 = 12desenvolvi
+l 80.76 = 75.9 = mentofim
+l 97.34 = 94.95 = 12desenvolvi
+l 110.06 = 75.9 = mentofim

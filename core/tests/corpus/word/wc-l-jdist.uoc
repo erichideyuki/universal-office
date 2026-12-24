@@ -1,0 +1,4839 @@
+uo-corpus 1
+
+=== d14-carlito11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-11
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-2
+@@ 6 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7673"/>
+@@ 15 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 20 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7659"/>
+@@ 29 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 34 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7639"/>
+@@ 43 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 48 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7619"/>
+@@ 57 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 62 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7579"/>
+@@ 71 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 76 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7519"/>
+@@ 85 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 90 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7439"/>
+@@ 99 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 104 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7279"/>
+@@ 113 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 118 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6879"/>
+@@ 127 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 132 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5679"/>
+@@ 141 1
+<w:t xml:space="preserve">abcdefgh</w:t>
+@@ 146 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7623"/>
+@@ 155 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 160 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7609"/>
+@@ 169 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 174 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7589"/>
+@@ 183 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 188 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7569"/>
+@@ 197 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 202 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7529"/>
+@@ 211 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 216 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7469"/>
+@@ 225 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 230 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7389"/>
+@@ 239 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 244 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7229"/>
+@@ 253 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 258 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6829"/>
+@@ 267 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 272 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5629"/>
+@@ 281 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 286 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7523"/>
+@@ 295 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 300 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7509"/>
+@@ 309 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 314 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7489"/>
+@@ 323 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 328 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7469"/>
+@@ 337 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 342 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7429"/>
+@@ 351 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 356 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7369"/>
+@@ 365 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 370 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7289"/>
+@@ 379 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 384 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7129"/>
+@@ 393 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 398 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6729"/>
+@@ 407 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 412 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5529"/>
+@@ 421 1
+<w:t xml:space="preserve">ab cd ef gh</w:t>
+@@ 426 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6382"/>
+@@ 435 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@@ 440 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6368"/>
+@@ 449 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@@ 454 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6348"/>
+@@ 463 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@@ 468 3
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6328"/>
+@@ 477 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6288"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6228"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6148"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5988"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5588"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="4388"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7673"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7659"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7639"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7619"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7579"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7519"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7439"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7279"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6879"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5679"/>
+@+ 471 6
+<w:t xml:space="preserve">abcdefgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7623"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7609"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7589"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7569"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7529"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7469"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7389"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7229"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6829"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5629"/>
+@+ 471 6
+<w:t xml:space="preserve">abcd efgh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7523"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7509"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7489"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7469"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7429"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7369"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7289"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="7129"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6729"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5529"/>
+@+ 471 6
+<w:t xml:space="preserve">ab cd ef gh XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6382"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6368"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6348"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6328"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6288"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6228"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="6148"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5988"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5588"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+@+ 464 4
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="4388"/>
+@+ 471 6
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</w:t>
+--- !glyphs
+page
+abcdefgh 85.1 529 575 467 580 561 336 516
+abcdefgh 85.1 539 587 480 587 563 347 526
+abcdefgh 85.1 551 599 491 598 588 358 539
+abcdefgh 85.1 576 610 515 610 598 383 564
+abcdefgh 85.1 599 647 538 647 623 407 588
+abcdefgh 85.1 647 684 587 683 672 442 635
+abcdefgh 85.1 695 743 635 743 718 515 683
+abcdefgh 85.1 815 863 756 863 827 622 803
+abcdefgh 85.1 1103 1151 1031 1150 1115 911 1091
+abcdefgh 85.1 1956 2002 1895 2002 1979 1763 1943
+abcdefgh 85.1 529 575 467 853 550 336 520
+abcdefgh 85.1 529 575 467 924 550 337 520
+abcdefgh 85.1 529 575 467 1033 549 337 520
+abcdefgh 85.1 529 575 467 1129 550 336 520
+abcdefgh 85.1 551 599 491 1186 575 359 538
+abcdefgh 85.1 588 634 527 1258 610 395 576
+abcdefgh 85.1 635 684 575 1354 660 442 635
+abcdefgh 85.1 743 791 671 1558 755 551 731
+abcdefgh 85.1 983 1031 935 2063 1006 791 970
+abcdefgh 85.1 1739 1788 1679 3562 1764 1534 1727
+abcdefgh 85.1 529 838 467 840 550 588 516
+abcdefgh 85.1 529 862 467 865 550 612 516
+abcdefgh 85.1 529 898 467 887 550 661 516
+abcdefgh 85.1 529 922 467 924 550 686 515
+abcdefgh 85.1 529 994 467 996 549 758 515
+abcdefgh 85.1 529 1090 467 1092 550 853 515
+abcdefgh 85.1 551 1186 491 1186 575 946 539
+abcdefgh 85.1 635 1355 575 1343 658 1114 623
+abcdefgh 85.1 839 1749 768 1760 852 1509 814
+abcdefgh 85.1 1439 2950 1367 2949 1451 2710 1427
+abababababababab 85.1 529 825 529 829 529 825 529 829 529 826 529 829 529 826 528
+abababababababab 85.1 529 838 529 838 529 838 529 837 529 838 529 838 529 838 528
+abababababababab 85.1 529 850 529 850 529 850 529 850 529 850 529 850 529 850 529
+abababababababab 85.1 529 875 528 875 529 862 529 862 529 874 529 862 529 874 529
+abababababababab 85.1 529 898 529 897 529 898 528 898 529 897 529 887 528 898 529
+abababababababab 85.1 529 946 529 946 529 934 529 934 529 946 529 934 528 934 529
+abababababababab 85.1 529 994 529 993 529 994 528 994 529 993 529 994 529 993 529
+abababababababab 85.1 529 1114 529 1114 529 1114 529 1101 529 1114 529 1114 529 1101 516
+abababababababab 85.1 611 1306 611 1306 610 1294 610 1306 611 1294 610 1294 599 1306 610
+abababababababab 85.1 887 1846 886 1846 875 1846 886 1846 874 1858 875 1845 887 1846 886
+abcdefgh 85.1 529 575 467 580 561 336 516
+XXXXXXX 85.1 599 598 599 598 598 588
+XXXXXXX 85.1 599 598 599 598 598 588
+@+ 43 2
+@+ 43 4
+@+ 48 3
+page
+XXXXXXX 85.1 599 598 599 598 598 588
+XXXXXX 85.1 719 719 718 719 707
+abcdefgh 85.1 539 587 480 587 563 347 526
+XXXXXXX 85.1 611 610 611 610 611 598
+XXXXXXX 85.1 611 610 611 610 611 598
+@+ 58 2
+@+ 58 4
+@+ 62 4
+XXXXXX 85.1 732 732 732 732 732
+abcdefgh 85.1 551 599 491 598 588 358 539
+XXXXXXX 85.1 623 623 634 623 623 622
+XXXXXXX 85.1 623 623 634 623 623 622
+@+ 72 2
+@+ 72 4
+@+ 76 4
+XXXXXX 85.1 756 755 743 755 743
+abcdefgh 85.1 576 610 515 610 598 383 564
+XXXXXXX 85.1 647 647 635 647 635 647
+XXXXXXX 85.1 647 647 635 647 635 647
+@+ 86 2
+@+ 86 4
+@+ 90 4
+XXXXXX 85.1 768 779 767 768 779
+abcdefgh 85.1 599 647 538 647 623 407 588
+XXXXXXXX 85.1 588 573 577 573 590 573 577
+XXXXXXXX 85.1 588 573 577 573 590 573 577
+@+ 100 2
+@+ 101 3
+page
+@+ 103 4
+XX 85.1 4056
+abcdefgh 85.1 647 684 587 683 672 442 635
+XXXXXXXX 85.1 623 623 622 623 623 622 611
+XXXXXXXX 85.1 623 623 622 623 623 622 611
+@+ 114 2
+@+ 114 4
+@+ 119 3
+XX 85.1 4356
+abcdefgh 85.1 695 743 635 743 718 515 683
+XXXXXXXXX 85.1 599 598 587 599 587 598 588 598
+XXXXXXXXX 85.1 599 598 587 599 587 598 588 598
+@+ 127 2
+@+ 127 4
+@+ 133 2
+abcdefgh 85.1 815 863 756 863 827 622 803
+XXXXXXXXXX 85.1 623 611 622 611 622 611 610 623 611
+XXXXXXXXXX 85.1 623 611 622 611 622 611 610 623 611
+@+ 138 2
+@+ 138 4
+XXXXXXXXXX 85.1 623 611 622 611 622 611 610 623 611
+abcdefgh 85.1 1103 1151 1031 1150 1115 911 1091
+XXXXXXXXXXXXXX 85.1 588 573 589 573 590 573 577 587 573 590 573 589 573
+XXXXXXXXXXXXXX 85.1 588 573 589 573 590 573 577 587 573 590 573 589 573
+@+ 148 2
+@+ 150 2
+XXXXXX 85.1 1512 1512 1512 1512 1512
+abcdefgh 85.1 1956 2002 1895 2002 1979 1763 1943
+XXXXXXXXXXXXXXXXXXXXXXXX 85.1 588 587 587 599 587 587 588 587 587 588 587 587 599 587 587 588 587 587 588 587 587 588 598
+XXXXXXXXXXXXXXXXXXXXXXXX 85.1 588 587 587 599 587 587 588 587 587 588 587 587 599 587 587 588 587 587 588 587 587 588 598
+XXXXXXXXXXXXXXXXXXXXXXXX 85.1 588 587 587 599 587 587 588 587 587 588 587 587 599 587 587 588 587 587 588 587 587 588 598
+XXXXXXXXXXXXXXXXXX 85.1 803 791 802 790 803 791 802 791 790 803 790 803 790 803 790 803 790
+page
+abcdefgh 85.1 529 575 467 853 550 336 520
+XXXXXXX 85.1 647 635 635 635 647 635
+XXXXXXX 85.1 647 635 635 635 647 635
+@+ 162 2
+@+ 162 4
+@+ 166 4
+XXXXXX 85.1 768 768 768 768 768
+abcdefgh 85.1 529 575 467 924 550 337 520
+XXXXXXX 85.1 647 659 647 647 647 659
+XXXXXXX 85.1 647 659 647 647 647 659
+@+ 176 2
+@+ 176 4
+@+ 180 4
+XXXXXX 85.1 780 780 780 780 780
+abcdefgh 85.1 529 575 467 1033 549 337 520
+XXXXXXXX 85.1 573 578 573 567 573 578 564
+XXXXXXXX 85.1 573 578 573 567 573 578 564
+@+ 190 2
+@+ 190 4
+@+ 195 3
+XX 85.1 4008
+abcdefgh 85.1 529 575 467 1129 550 336 520
+XXXXXXXX 85.1 588 588 588 588 588 588 588
+XXXXXXXX 85.1 588 588 588 588 588 588 588
+@+ 203 2
+@+ 203 4
+@+ 209 2
+page
+XXXXXXXX 85.1 588 588 588 588 588 588 588
+XX 85.1 4104
+abcdefgh 85.1 551 599 491 1186 575 359 538
+XXXXXXXX 85.1 611 623 610 611 610 623 610
+XXXXXXXX 85.1 611 623 610 611 610 623 610
+@+ 217 2
+@+ 217 4
+@+ 222 3
+XX 85.1 4308
+abcdefgh 85.1 588 634 527 1258 610 395 576
+XXXXXXXXX 85.1 576 576 576 576 576 576 576 576
+XXXXXXXXX 85.1 576 576 576 576 576 576 576 576
+@+ 230 2
+@+ 230 4
+@+ 236 2
+abcdefgh 85.1 635 684 575 1354 660 442 635
+XXXXXXXXX 85.1 623 623 634 623 623 622 623 635
+XXXXXXXXX 85.1 623 623 634 623 623 622 623 635
+@+ 241 2
+@+ 241 4
+@+ 247 2
+abcdefgh 85.1 743 791 671 1558 755 551 731
+XXXXXXXXXXX 85.1 588 573 577 587 573 590 573 577 588 573
+XXXXXXXXXXX 85.1 588 573 577 587 573 590 573 577 588 573
+@+ 252 2
+@+ 252 4
+XX 85.1 5808
+abcdefgh 85.1 983 1031 935 2063 1006 791 970
+XXXXXXXXXXXXXX 85.1 600 600 600 600 600 600 600 600 600 600 600 600 600
+XXXXXXXXXXXXXX 85.1 600 600 600 600 600 600 600 600 600 600 600 600 600
+@+ 262 2
+page
+@+ 264 2
+XXXXXX 85.1 1560 1560 1560 1560 1560
+abcdefgh 85.1 1739 1788 1679 3562 1764 1534 1727
+XXXXXXXXXXXXXXXXXXXXXXXXX 85.1 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 564 576 576 576
+XXXXXXXXXXXXXXXXXXXXXXXXX 85.1 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 564 576 576 576
+XXXXXXXXXXXXXXXXXXXXXXXXX 85.1 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 576 564 576 576 576
+XXXXXXXXXXXXXXX 85.1 983 995 982 983 982 983 982 995 983 982 983 982 983 995
+abcdefgh 85.1 529 838 467 840 550 588 516
+XXXXXXXX 85.1 623 623 610 623 623 610 623
+XXXXXXXX 85.1 623 623 610 623 623 610 623
+@+ 276 2
+@+ 276 4
+@+ 281 3
+XX 85.1 4344
+abcdefgh 85.1 529 862 467 865 550 612 516
+XXXXXXXX 85.1 635 623 635 622 635 623 635
+XXXXXXXX 85.1 635 623 635 622 635 623 635
+@+ 289 2
+@+ 289 4
+@+ 294 3
+XX 85.1 4404
+abcdefgh 85.1 529 898 467 887 550 661 516
+XXXXXXXX 85.1 647 647 635 647 647 635 647
+XXXXXXXX 85.1 647 647 635 647 647 635 647
+@+ 302 2
+@+ 302 4
+@+ 307 3
+XX 85.1 4512
+abcdefgh 85.1 529 922 467 924 550 686 515
+@+ 236 4
+page
+@+ 234 6
+abcdefgh 85.1 529 994 467 996 549 758 515
+XXXXXXXXX 85.1 600 600 600 600 600 600 600 600
+XXXXXXXXX 85.1 600 600 600 600 600 600 600 600
+@+ 327 2
+@+ 327 4
+@+ 333 2
+abcdefgh 85.1 529 1090 467 1092 550 853 515
+XXXXXXXXX 85.1 635 647 635 635 634 635 635 647
+XXXXXXXXX 85.1 635 647 635 635 634 635 635 647
+@+ 338 2
+@+ 338 4
+@+ 344 2
+abcdefgh 85.1 551 1186 491 1186 575 946 539
+XXXXXXXXXX 85.1 612 612 612 612 612 612 612 612 612
+XXXXXXXXXX 85.1 612 612 612 612 612 612 612 612 612
+@+ 349 2
+@+ 349 4
+XXXXXXXXXX 85.1 612 612 612 612 612 612 612 612 612
+abcdefgh 85.1 635 1355 575 1343 658 1114 623
+XXXXXXXXXXXX 85.1 573 578 573 577 573 568 572 578 573 567 573
+XXXXXXXXXXXX 85.1 573 578 573 577 573 568 572 578 573 567 573
+@+ 359 2
+@+ 360 3
+XXXXXX 85.1 1260 1260 1260 1260 1260
+abcdefgh 85.1 839 1749 768 1760 852 1509 814
+XXXXXXXXXXXXXXX 85.1 599 587 598 588 598 588 587 598 587 599 587 599 587 598
+XXXXXXXXXXXXXXX 85.1 599 587 598 588 598 588 587 598 587 599 587 599 587 598
+@+ 368 2
+page
+@+ 370 2
+abcdefgh 85.1 1439 2950 1367 2949 1451 2710 1427
+XXXXXXXXXXXXXXXXXXXXXXXXXX 85.1 573 578 573 567 573 578 564 573 577 573 567 573 578 564 573 577 565 572 578 564 564 573 578 573 567
+XXXXXXXXXXXXXXXXXXXXXXXXXX 85.1 573 578 573 567 573 578 564 573 577 573 567 573 578 564 573 577 565 572 578 564 564 573 578 573 567
+XXXXXXXXXXXXXXXXXXXXXXXXXX 85.1 573 578 573 567 573 578 564 573 577 573 567 573 578 564 573 577 565 572 578 564 564 573 578 573 567
+XXXXXXXXXXXX 85.1 1308 1294 1296 1307 1295 1307 1295 1295 1295 1307 1295
+abababababababab 85.1 529 825 529 829 529 825 529 829 529 826 529 829 529 826 528
+XXXXXXXXXXXXXXXXXX 85.1 588 598 587 588 587 598 588 587 587 588 598 588 587 587 587 599 587
+XXXXXXXXXXXXXXXXXX 85.1 588 598 587 588 587 598 588 587 587 588 598 588 587 587 587 599 587
+@+ 381 2
+XXXXXXXXXXXXXXXXXX 85.1 588 598 587 588 587 598 588 587 587 588 598 588 587 587 587 599 587
+abababababababab 85.1 529 838 529 838 529 838 529 837 529 838 529 838 529 838 528
+XXXXXXXXXXXXXXXXXX 85.1 599 598 587 599 587 598 588 598 599 587 598 588 598 587 599 587 598
+XXXXXXXXXXXXXXXXXX 85.1 599 598 587 599 587 598 588 598 599 587 598 588 598 587 599 587 598
+@+ 387 2
+XXXXXXXXXXXXXXXXXX 85.1 599 598 587 599 587 598 588 598 599 587 598 588 598 587 599 587 598
+abababababababab 85.1 529 850 529 850 529 850 529 850 529 850 529 850 529 850 529
+XXXXXXXXXXXXXXXXXX 85.1 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600
+XXXXXXXXXXXXXXXXXX 85.1 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600
+@+ 393 2
+XXXXXXXXXXXXXXXXXX 85.1 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600
+abababababababab 85.1 529 875 528 875 529 862 529 862 529 874 529 862 529 874 529
+XXXXXXXXXXXXXXXXXXX 85.1 573 578 573 577 564 573 578 573 567 573 577 573 568 573 577 564 573 578
+XXXXXXXXXXXXXXXXXXX 85.1 573 578 573 577 564 573 578 573 567 573 577 573 568 573 577 564 573 578
+@+ 399 2
+XXXXXXXXXXXXXX 85.1 791 790 791 790 803 790 791 790 791 790 791 790 803
+abababababababab 85.1 529 898 529 897 529 898 528 898 529 897 529 887 528 898 529
+XXXXXXXXXXXXXXXXXXX 85.1 588 587 587 573 590 587 573 590 587 573 590 587 573 589 588 573 589 573
+XXXXXXXXXXXXXXXXXXX 85.1 588 587 587 573 590 587 573 590 587 573 590 587 573 589 588 573 589 573
+@+ 405 2
+XXXXXXXXXXXXXX 85.1 815 803 802 815 803 814 803 803 814 803 803 814 803
+abababababababab 85.1 529 946 529 946 529 934 529 934 529 946 529 934 528 934 529
+XXXXXXXXXXXXXXXXXXX 85.1 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600
+XXXXXXXXXXXXXXXXXXX 85.1 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600
+@+ 411 2
+XXXXXXXXXXXXXX 85.1 839 827 827 827 839 827 827 839 827 827 839 827 827
+abababababababab 85.1 529 994 529 993 529 994 528 994 529 993 529 994 529 993 529
+XXXXXXXXXXXXXXXXXXXX 85.1 588 598 587 588 587 587 588 598 587 588 587 587 588 587 598 588 587 587 599
+XXXXXXXXXXXXXXXXXXXX 85.1 588 598 587 588 587 587 588 598 587 588 587 587 588 587 598 588 587 587 599
+@+ 417 2
+XXXXXXXXXX 85.1 1247 1246 1247 1246 1247 1246 1235 1247 1246
+abababababababab 85.1 529 1114 529 1114 529 1114 529 1101 529 1114 529 1114 529 1101 516
+XXXXXXXXXXXXXXXXXXXXXX 85.1 573 578 573 567 573 578 564 573 577 564 573 578 564 573 577 564 573 578 564 573 567
+XXXXXXXXXXXXXXXXXXXXXX 85.1 573 578 573 567 573 578 564 573 577 564 573 578 564 573 577 564 573 578 564 573 567
+page
+@+ 423 2
+XX 85.1 12014
+abababababababab 85.1 611 1306 611 1306 610 1294 610 1306 611 1294 610 1294 599 1306 610
+XXXXXXXXXXXXXXXXXXXXXXXXX 85.1 588 587 587 573 590 587 573 590 573 589 588 573 589 587 573 590 587 573 590 587 573 590 587 587
+XXXXXXXXXXXXXXXXXXXXXXXXX 85.1 588 587 587 573 590 587 573 590 573 589 588 573 589 587 573 590 587 573 590 587 573 590 587 587
+XXXXXXXXXXXXXXXXXXXXXXXXX 85.1 588 587 587 573 590 587 573 590 573 589 588 573 589 587 573 590 587 573 590 587 573 590 587 587
+XXXXXXXXXXXXXXX 85.1 1007 995 1007 995 994 1007 995 1007 994 995 1007 995 1006 995
+abababababababab 85.1 887 1846 886 1846 875 1846 886 1846 874 1858 875 1845 887 1846 886
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 85.1 573 578 573 567 573 578 564 573 567 573 577 565 573 577 564 573 578 564 573 577 564 573 578 573 567 573 577 565 572 568 573 577 564 573 578
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 85.1 573 578 573 567 573 578 564 573 567 573 577 565 573 577 564 573 578 564 573 577 564 573 578 573 567 573 577 565 572 568 573 577 564 573 578
+XXXXXXXXXXXXXXXXXX 85.1 1175 1175 1174 1175 1187 1175 1174 1175 1174 1175 1175 1174 1175 1175 1186 1175 1175
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 125.86 11.04 abcdefgh
+l 94.7 = 126.52 = abcdefgh
+l 108.14 = 127.46 = abcdefgh
+l 121.58 = 128.78 = abcdefgh
+l 135.02 = 130.71 = abcdefgh
+l 148.46 = 133.72 = abcdefgh
+l 161.9 = 137.54 = abcdefgh
+l 175.34 = 145.71 = abcdefgh
+l 188.66 = 165.74 = abcdefgh
+l 202.1 = 225.62 = abcdefgh
+l 215.54 = 128.52 = abcdefgh
+l 228.98 = 129.24 = abcdefgh
+l 242.42 = 130.32 = abcdefgh
+l 255.86 = 131.28 = abcdefgh
+l 269.33 = 133.22 = abcdefgh
+l 282.77 = 136.1 = abcdefgh
+l 296.21 = 140.07 = abcdefgh
+l 309.65 = 148.22 = abcdefgh
+l 322.97 = 168.01 = abcdefgh
+l 336.41 = 228.15 = abcdefgh
+l 349.85 = 133.5 = abcdefgh
+l 363.29 = 134.23 = abcdefgh
+l 376.73 = 135.3 = abcdefgh
+l 390.17 = 136.15 = abcdefgh
+l 403.61 = 138.31 = abcdefgh
+l 417.05 = 141.19 = abcdefgh
+l 430.49 = 144.96 = abcdefgh
+l 443.95 = 153.25 = abcdefgh
+l 457.27 = 173.14 = abcdefgh
+l 470.71 = 233.15 = abcdefgh
+l 484.15 = 190.7 = abababababababab
+l 497.59 = 191.46 = abababababababab
+l 511.03 = 192.31 = abababababababab
+l 524.47 = 193.65 = abababababababab
+l 537.91 = 195.53 = abababababababab
+l 551.35 = 198.55 = abababababababab
+l 564.79 = 202.36 = abababababababab
+l 578.23 = 210.41 = abababababababab
+l 591.55 = 230.28 = abababababababab
+l 604.99 = 290.39 = abababababababab
+l 618.46 = 125.86 = abcdefgh
+l 631.9 = 126.57 = XXXXXXX
+l 645.34 = = = XXXXXXX
+l 658.78 = = = XXXXXXX
+l 672.22 = = = XXXXXXX
+l 685.66 = = = XXXXXXX
+l 699.1 = = = XXXXXXX
+l 712.54 = = = XXXXXXX
+l 725.86 = = = XXXXXXX
+l 739.3 = = = XXXXXXX
+l 752.74 = = = XXXXXXX
+l 766.18 = = = XXXXXXX
+page 595.32 841.92
+l 81.24 = = = XXXXXXX
+l 94.7 = 126.59 = XXXXXX
+l 108.14 = 126.52 = abcdefgh
+l 121.58 = 127.29 = XXXXXXX
+l 135.02 = = = XXXXXXX
+l 148.46 = = = XXXXXXX
+l 161.9 = = = XXXXXXX
+l 175.34 = = = XXXXXXX
+l 188.66 = = = XXXXXXX
+l 202.1 = = = XXXXXXX
+l 215.54 = = = XXXXXXX
+l 228.98 = = = XXXXXXX
+l 242.42 = = = XXXXXXX
+l 255.86 = = = XXXXXXX
+l 269.33 = = = XXXXXXX
+l 282.77 = 127.38 = XXXXXX
+l 296.21 = 127.46 = abcdefgh
+l 309.65 = 128.26 = XXXXXXX
+l 322.97 = = = XXXXXXX
+l 336.41 = = = XXXXXXX
+l 349.85 = = = XXXXXXX
+l 363.29 = = = XXXXXXX
+l 376.73 = = = XXXXXXX
+l 390.17 = = = XXXXXXX
+l 403.61 = = = XXXXXXX
+l 417.05 = = = XXXXXXX
+l 430.49 = = = XXXXXXX
+l 443.95 = = = XXXXXXX
+l 457.27 = = = XXXXXXX
+l 470.71 = 128.29 = XXXXXX
+l 484.15 = 128.78 = abcdefgh
+l 497.59 = 129.35 = XXXXXXX
+l 511.03 = = = XXXXXXX
+l 524.47 = = = XXXXXXX
+l 537.91 = = = XXXXXXX
+l 551.35 = = = XXXXXXX
+l 564.79 = = = XXXXXXX
+l 578.23 = = = XXXXXXX
+l 591.55 = = = XXXXXXX
+l 604.99 = = = XXXXXXX
+l 618.46 = = = XXXXXXX
+l 631.9 = = = XXXXXXX
+l 645.34 = = = XXXXXXX
+l 658.78 = 129.39 = XXXXXX
+l 672.22 = 130.71 = abcdefgh
+l 685.66 = 131.28 = XXXXXXXX
+l 699.1 = = = XXXXXXXX
+l 712.54 = = = XXXXXXXX
+l 725.86 = = = XXXXXXXX
+l 739.3 = = = XXXXXXXX
+l 752.74 = = = XXXXXXXX
+l 766.18 = = = XXXXXXXX
+page 595.32 841.92
+l 81.24 = = = XXXXXXXX
+l 94.7 = = = XXXXXXXX
+l 108.14 = = = XXXXXXXX
+l 121.58 = = = XXXXXXXX
+l 135.02 = 131.34 = XX
+l 148.46 = 133.72 = abcdefgh
+l 161.9 = 134.24 = XXXXXXXX
+l 175.34 = = = XXXXXXXX
+l 188.66 = = = XXXXXXXX
+l 202.1 = = = XXXXXXXX
+l 215.54 = = = XXXXXXXX
+l 228.98 = = = XXXXXXXX
+l 242.42 = = = XXXXXXXX
+l 255.86 = = = XXXXXXXX
+l 269.33 = = = XXXXXXXX
+l 282.77 = = = XXXXXXXX
+l 296.21 = = = XXXXXXXX
+l 309.65 = 134.34 = XX
+l 322.97 = 137.54 = abcdefgh
+l 336.41 = 138.32 = XXXXXXXXX
+l 349.85 = = = XXXXXXXXX
+l 363.29 = = = XXXXXXXXX
+l 376.73 = = = XXXXXXXXX
+l 390.17 = = = XXXXXXXXX
+l 403.61 = = = XXXXXXXXX
+l 417.05 = = = XXXXXXXXX
+l 430.49 = = = XXXXXXXXX
+l 443.95 = = = XXXXXXXXX
+l 457.27 = = = XXXXXXXXX
+l 470.71 = 145.71 = abcdefgh
+l 484.15 = 146.21 = XXXXXXXXXX
+l 497.59 = = = XXXXXXXXXX
+l 511.03 = = = XXXXXXXXXX
+l 524.47 = = = XXXXXXXXXX
+l 537.91 = = = XXXXXXXXXX
+l 551.35 = = = XXXXXXXXXX
+l 564.79 = = = XXXXXXXXXX
+l 578.23 = = = XXXXXXXXXX
+l 591.55 = = = XXXXXXXXXX
+l 604.99 = 165.74 = abcdefgh
+l 618.46 = 166.26 = XXXXXXXXXXXXXX
+l 631.9 = = = XXXXXXXXXXXXXX
+l 645.34 = = = XXXXXXXXXXXXXX
+l 658.78 = = = XXXXXXXXXXXXXX
+l 672.22 = = = XXXXXXXXXXXXXX
+l 685.66 = = = XXXXXXXXXXXXXX
+l 699.1 = 166.38 = XXXXXX
+l 712.54 = 225.62 = abcdefgh
+l 725.86 = 226.2 = XXXXXXXXXXXXXXXXXXXXXXXX
+l 739.3 = = = XXXXXXXXXXXXXXXXXXXXXXXX
+l 752.74 = = = XXXXXXXXXXXXXXXXXXXXXXXX
+l 766.18 = 226.13 = XXXXXXXXXXXXXXXXXX
+page 595.32 841.92
+l 81.24 = 128.52 = abcdefgh
+l 94.7 = 129.11 = XXXXXXX
+l 108.14 = = = XXXXXXX
+l 121.58 = = = XXXXXXX
+@+ 60 9
+l 255.86 = 129.18 = XXXXXX
+l 269.33 = 129.24 = abcdefgh
+l 282.77 = 129.84 = XXXXXXX
+l 296.21 = = = XXXXXXX
+l 309.65 = = = XXXXXXX
+@+ 74 9
+l 443.95 = 129.78 = XXXXXX
+l 457.27 = 130.32 = abcdefgh
+l 470.71 = 130.83 = XXXXXXXX
+l 484.15 = = = XXXXXXXX
+l 497.59 = = = XXXXXXXX
+l 511.03 = = = XXXXXXXX
+l 524.47 = = = XXXXXXXX
+l 537.91 = = = XXXXXXXX
+l 551.35 = = = XXXXXXXX
+l 564.79 = = = XXXXXXXX
+l 578.23 = = = XXXXXXXX
+l 591.55 = = = XXXXXXXX
+l 604.99 = = = XXXXXXXX
+l 618.46 = 130.86 = XX
+l 631.9 = 131.28 = abcdefgh
+l 645.34 = 131.94 = XXXXXXXX
+l 658.78 = = = XXXXXXXX
+l 672.22 = = = XXXXXXXX
+l 685.66 = = = XXXXXXXX
+@+ 102 8
+l 94.7 = 131.82 = XX
+l 108.14 = 133.22 = abcdefgh
+l 121.58 = 133.76 = XXXXXXXX
+l 135.02 = = = XXXXXXXX
+l 148.46 = = = XXXXXXXX
+l 161.9 = = = XXXXXXXX
+@+ 116 7
+l 269.33 = 133.86 = XX
+l 282.77 = 136.1 = abcdefgh
+l 296.21 = 136.86 = XXXXXXXXX
+l 309.65 = = = XXXXXXXXX
+l 322.97 = = = XXXXXXXXX
+l 336.41 = = = XXXXXXXXX
+@+ 129 6
+l 430.49 = 140.07 = abcdefgh
+l 443.95 = 140.83 = XXXXXXXXX
+l 457.27 = = = XXXXXXXXX
+l 470.71 = = = XXXXXXXXX
+l 484.15 = = = XXXXXXXXX
+l 497.59 = = = XXXXXXXXX
+l 511.03 = = = XXXXXXXXX
+l 524.47 = = = XXXXXXXXX
+l 537.91 = = = XXXXXXXXX
+l 551.35 = = = XXXXXXXXX
+l 564.79 = = = XXXXXXXXX
+l 578.23 = 148.22 = abcdefgh
+l 591.55 = 148.76 = XXXXXXXXXXX
+l 604.99 = = = XXXXXXXXXXX
+l 618.46 = = = XXXXXXXXXXX
+l 631.9 = = = XXXXXXXXXXX
+l 645.34 = = = XXXXXXXXXXX
+l 658.78 = = = XXXXXXXXXXX
+l 672.22 = = = XXXXXXXXXXX
+l 685.66 = = = XXXXXXXXXXX
+l 699.1 = 148.86 = XX
+l 712.54 = 168.01 = abcdefgh
+l 725.86 = 168.78 = XXXXXXXXXXXXXX
+l 739.3 = = = XXXXXXXXXXXXXX
+l 752.74 = = = XXXXXXXXXXXXXX
+l 766.18 = = = XXXXXXXXXXXXXX
+page 595.32 841.92
+l 81.24 = = = XXXXXXXXXXXXXX
+l 94.7 = = = XXXXXXXXXXXXXX
+l 108.14 = = = XXXXXX
+l 121.58 = 228.15 = abcdefgh
+l 135.02 = 228.9 = XXXXXXXXXXXXXXXXXXXXXXXXX
+l 148.46 = = = XXXXXXXXXXXXXXXXXXXXXXXXX
+l 161.9 = = = XXXXXXXXXXXXXXXXXXXXXXXXX
+l 175.34 = 228.7 = XXXXXXXXXXXXXXX
+l 188.66 = 133.5 = abcdefgh
+l 202.1 = 134.12 = XXXXXXXX
+@+ 119 7
+l 309.65 = = = XXXXXXXX
+l 322.97 = = = XXXXXXXX
+l 336.41 = = = XXXXXXXX
+l 349.85 = 134.22 = XX
+l 363.29 = 134.23 = abcdefgh
+l 376.73 = 134.85 = XXXXXXXX
+l 390.17 = = = XXXXXXXX
+l 403.61 = = = XXXXXXXX
+l 417.05 = = = XXXXXXXX
+l 430.49 = = = XXXXXXXX
+l 443.95 = = = XXXXXXXX
+l 457.27 = = = XXXXXXXX
+l 470.71 = = = XXXXXXXX
+@+ 192 3
+l 524.47 = 134.82 = XX
+l 537.91 = 135.3 = abcdefgh
+l 551.35 = 135.82 = XXXXXXXX
+@+ 198 4
+l 618.46 = = = XXXXXXXX
+l 631.9 = = = XXXXXXXX
+l 645.34 = = = XXXXXXXX
+@+ 205 3
+l 699.1 = 135.9 = XX
+l 712.54 = 136.15 = abcdefgh
+l 725.86 = 136.86 = XXXXXXXXX
+l 739.3 = = = XXXXXXXXX
+l 752.74 = = = XXXXXXXXX
+l 766.18 = = = XXXXXXXXX
+page 595.32 841.92
+l 81.24 = = = XXXXXXXXX
+l 94.7 = = = XXXXXXXXX
+l 108.14 = = = XXXXXXXXX
+l 121.58 = = = XXXXXXXXX
+l 135.02 = = = XXXXXXXXX
+l 148.46 = = = XXXXXXXXX
+l 161.9 = 138.31 = abcdefgh
+l 175.34 = 138.78 = XXXXXXXXX
+l 188.66 = = = XXXXXXXXX
+l 202.1 = = = XXXXXXXXX
+l 215.54 = = = XXXXXXXXX
+l 228.98 = = = XXXXXXXXX
+l 242.42 = = = XXXXXXXXX
+l 255.86 = = = XXXXXXXXX
+l 269.33 = = = XXXXXXXXX
+l 282.77 = = = XXXXXXXXX
+l 296.21 = = = XXXXXXXXX
+l 309.65 = 141.19 = abcdefgh
+l 322.97 = 141.81 = XXXXXXXXX
+@+ 234 7
+@+ 135 2
+l 457.27 = 144.96 = abcdefgh
+l 470.71 = 145.86 = XXXXXXXXXX
+l 484.15 = = = XXXXXXXXXX
+@+ 140 7
+l 591.55 = 153.25 = abcdefgh
+l 604.99 = 153.83 = XXXXXXXXXXXX
+l 618.46 = = = XXXXXXXXXXXX
+l 631.9 = = = XXXXXXXXXXXX
+l 645.34 = = = XXXXXXXXXXXX
+l 658.78 = = = XXXXXXXXXXXX
+l 672.22 = = = XXXXXXXXXXXX
+l 685.66 = = = XXXXXXXXXXXX
+l 699.1 = 153.78 = XXXXXX
+l 712.54 = 173.14 = abcdefgh
+l 725.86 = 173.78 = XXXXXXXXXXXXXXX
+l 739.3 = = = XXXXXXXXXXXXXXX
+l 752.74 = = = XXXXXXXXXXXXXXX
+l 766.18 = = = XXXXXXXXXXXXXXX
+page 595.32 841.92
+l 81.24 = = = XXXXXXXXXXXXXXX
+l 94.7 = = = XXXXXXXXXXXXXXX
+l 108.14 = 233.15 = abcdefgh
+l 121.58 = 233.72 = XXXXXXXXXXXXXXXXXXXXXXXXXX
+l 135.02 = = = XXXXXXXXXXXXXXXXXXXXXXXXXX
+l 148.46 = = = XXXXXXXXXXXXXXXXXXXXXXXXXX
+l 161.9 = 233.71 = XXXXXXXXXXXX
+l 175.34 = 190.7 = abababababababab
+l 188.66 = 191.07 = XXXXXXXXXXXXXXXXXX
+l 202.1 = = = XXXXXXXXXXXXXXXXXX
+l 215.54 = = = XXXXXXXXXXXXXXXXXX
+l 228.98 = = = XXXXXXXXXXXXXXXXXX
+l 242.42 = = = XXXXXXXXXXXXXXXXXX
+l 255.86 = 191.46 = abababababababab
+l 269.33 = 191.73 = XXXXXXXXXXXXXXXXXX
+l 282.77 = = = XXXXXXXXXXXXXXXXXX
+l 296.21 = = = XXXXXXXXXXXXXXXXXX
+l 309.65 = = = XXXXXXXXXXXXXXXXXX
+l 322.97 = = = XXXXXXXXXXXXXXXXXX
+l 336.41 = 192.31 = abababababababab
+l 349.85 = 192.77 = XXXXXXXXXXXXXXXXXX
+l 363.29 = = = XXXXXXXXXXXXXXXXXX
+l 376.73 = = = XXXXXXXXXXXXXXXXXX
+l 390.17 = = = XXXXXXXXXXXXXXXXXX
+l 403.61 = = = XXXXXXXXXXXXXXXXXX
+l 417.05 = 193.65 = abababababababab
+l 430.49 = 193.89 = XXXXXXXXXXXXXXXXXXX
+l 443.95 = = = XXXXXXXXXXXXXXXXXXX
+l 457.27 = = = XXXXXXXXXXXXXXXXXXX
+l 470.71 = = = XXXXXXXXXXXXXXXXXXX
+l 484.15 = 193.78 = XXXXXXXXXXXXXX
+l 497.59 = 195.53 = abababababababab
+l 511.03 = 195.75 = XXXXXXXXXXXXXXXXXXX
+l 524.47 = = = XXXXXXXXXXXXXXXXXXX
+l 537.91 = = = XXXXXXXXXXXXXXXXXXX
+l 551.35 = = = XXXXXXXXXXXXXXXXXXX
+l 564.79 = 195.72 = XXXXXXXXXXXXXX
+l 578.23 = 198.55 = abababababababab
+l 591.55 = 198.77 = XXXXXXXXXXXXXXXXXXX
+l 604.99 = = = XXXXXXXXXXXXXXXXXXX
+l 618.46 = = = XXXXXXXXXXXXXXXXXXX
+l 631.9 = = = XXXXXXXXXXXXXXXXXXX
+l 645.34 = 198.76 = XXXXXXXXXXXXXX
+l 658.78 = 202.36 = abababababababab
+l 672.22 = 202.81 = XXXXXXXXXXXXXXXXXXXX
+l 685.66 = = = XXXXXXXXXXXXXXXXXXXX
+l 699.1 = = = XXXXXXXXXXXXXXXXXXXX
+l 712.54 = = = XXXXXXXXXXXXXXXXXXXX
+l 725.86 = 202.85 = XXXXXXXXXX
+l 739.3 = 210.41 = abababababababab
+l 752.74 = 210.82 = XXXXXXXXXXXXXXXXXXXXXX
+l 766.18 = = = XXXXXXXXXXXXXXXXXXXXXX
+page 595.32 841.92
+l 81.24 = = = XXXXXXXXXXXXXXXXXXXXXX
+l 94.7 = = = XXXXXXXXXXXXXXXXXXXXXX
+l 108.14 = 210.92 = XX
+l 121.58 = 230.28 = abababababababab
+l 135.02 = 230.89 = XXXXXXXXXXXXXXXXXXXXXXXXX
+@+ 273 2
+l 175.34 = 230.77 = XXXXXXXXXXXXXXX
+l 188.66 = 290.39 = abababababababab
+l 202.1 = 290.92 = XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+l 215.54 = = = XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+l 228.98 = 290.71 = XXXXXXXXXXXXXXXXXX
+
+=== d14-liberationsans11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < d14-carlito11
+@@ 7 1
+<w:ind w:left="0" w:right="7593"/>
+@@ 20 1
+<w:ind w:left="0" w:right="7579"/>
+@@ 33 1
+<w:ind w:left="0" w:right="7559"/>
+@@ 46 1
+<w:ind w:left="0" w:right="7539"/>
+@@ 59 1
+<w:ind w:left="0" w:right="7499"/>
+@@ 72 1
+<w:ind w:left="0" w:right="7439"/>
+@@ 85 1
+<w:ind w:left="0" w:right="7359"/>
+@@ 98 1
+<w:ind w:left="0" w:right="7199"/>
+@@ 111 1
+<w:ind w:left="0" w:right="6799"/>
+@@ 124 1
+<w:ind w:left="0" w:right="5599"/>
+@@ 137 1
+<w:ind w:left="0" w:right="7532"/>
+@@ 150 1
+<w:ind w:left="0" w:right="7518"/>
+@@ 163 1
+<w:ind w:left="0" w:right="7498"/>
+@@ 176 1
+<w:ind w:left="0" w:right="7478"/>
+@@ 189 1
+<w:ind w:left="0" w:right="7438"/>
+@@ 202 1
+<w:ind w:left="0" w:right="7378"/>
+@@ 215 1
+<w:ind w:left="0" w:right="7298"/>
+@@ 228 1
+<w:ind w:left="0" w:right="7138"/>
+@@ 241 1
+<w:ind w:left="0" w:right="6738"/>
+@@ 254 1
+<w:ind w:left="0" w:right="5538"/>
+@@ 267 1
+<w:ind w:left="0" w:right="7409"/>
+@@ 280 1
+<w:ind w:left="0" w:right="7395"/>
+@@ 293 1
+<w:ind w:left="0" w:right="7375"/>
+@@ 306 1
+<w:ind w:left="0" w:right="7355"/>
+@@ 319 1
+<w:ind w:left="0" w:right="7315"/>
+@@ 332 1
+<w:ind w:left="0" w:right="7255"/>
+@@ 345 1
+<w:ind w:left="0" w:right="7175"/>
+@@ 358 1
+<w:ind w:left="0" w:right="7015"/>
+@@ 371 1
+<w:ind w:left="0" w:right="6615"/>
+@@ 384 1
+<w:ind w:left="0" w:right="5415"/>
+@@ 397 1
+<w:ind w:left="0" w:right="6112"/>
+@@ 410 1
+<w:ind w:left="0" w:right="6098"/>
+@@ 423 1
+<w:ind w:left="0" w:right="6078"/>
+@@ 436 1
+<w:ind w:left="0" w:right="6058"/>
+@@ 449 1
+<w:ind w:left="0" w:right="6018"/>
+@@ 462 1
+<w:ind w:left="0" w:right="5958"/>
+@@ 475 1
+<w:ind w:left="0" w:right="5878"/>
+@@ 488 1
+<w:ind w:left="0" w:right="5718"/>
+@@ 501 1
+<w:ind w:left="0" w:right="5318"/>
+@@ 514 1
+<w:ind w:left="0" w:right="4118"/>
+@@ 527 1
+<w:ind w:left="0" w:right="7593"/>
+@@ 540 1
+<w:ind w:left="0" w:right="7579"/>
+@@ 553 1
+<w:ind w:left="0" w:right="7559"/>
+@@ 566 1
+<w:ind w:left="0" w:right="7539"/>
+@@ 579 1
+<w:ind w:left="0" w:right="7499"/>
+@@ 592 1
+<w:ind w:left="0" w:right="7439"/>
+@@ 605 1
+<w:ind w:left="0" w:right="7359"/>
+@@ 618 1
+<w:ind w:left="0" w:right="7199"/>
+@@ 631 1
+<w:ind w:left="0" w:right="6799"/>
+@@ 644 1
+<w:ind w:left="0" w:right="5599"/>
+@@ 657 1
+<w:ind w:left="0" w:right="7532"/>
+@@ 670 1
+<w:ind w:left="0" w:right="7518"/>
+@@ 683 1
+<w:ind w:left="0" w:right="7498"/>
+@@ 696 1
+<w:ind w:left="0" w:right="7478"/>
+@@ 709 1
+<w:ind w:left="0" w:right="7438"/>
+@@ 722 1
+<w:ind w:left="0" w:right="7378"/>
+@@ 735 1
+<w:ind w:left="0" w:right="7298"/>
+@@ 748 1
+<w:ind w:left="0" w:right="7138"/>
+@@ 761 1
+<w:ind w:left="0" w:right="6738"/>
+@@ 774 1
+<w:ind w:left="0" w:right="5538"/>
+@@ 787 1
+<w:ind w:left="0" w:right="7409"/>
+@@ 800 1
+<w:ind w:left="0" w:right="7395"/>
+@@ 813 1
+<w:ind w:left="0" w:right="7375"/>
+@@ 826 1
+<w:ind w:left="0" w:right="7355"/>
+@@ 839 1
+<w:ind w:left="0" w:right="7315"/>
+@@ 852 1
+<w:ind w:left="0" w:right="7255"/>
+@@ 865 1
+<w:ind w:left="0" w:right="7175"/>
+@@ 878 1
+<w:ind w:left="0" w:right="7015"/>
+@@ 891 1
+<w:ind w:left="0" w:right="6615"/>
+@@ 904 1
+<w:ind w:left="0" w:right="5415"/>
+@@ 917 1
+<w:ind w:left="0" w:right="6112"/>
+@@ 930 1
+<w:ind w:left="0" w:right="6098"/>
+@@ 943 1
+<w:ind w:left="0" w:right="6078"/>
+@@ 956 1
+<w:ind w:left="0" w:right="6058"/>
+@@ 969 1
+<w:ind w:left="0" w:right="6018"/>
+@@ 982 1
+<w:ind w:left="0" w:right="5958"/>
+@@ 995 1
+<w:ind w:left="0" w:right="5878"/>
+@@ 1008 1
+<w:ind w:left="0" w:right="5718"/>
+@@ 1021 1
+<w:ind w:left="0" w:right="5318"/>
+@@ 1034 1
+<w:ind w:left="0" w:right="4118"/>
+--- !glyphs
+page
+abcdefgh 85.1 614 611 552 614 610 322 614
+abcdefgh 85.1 623 623 563 622 623 322 623
+abcdefgh 85.1 635 635 575 647 635 334 635
+abcdefgh 85.1 660 646 599 659 647 347 659
+abcdefgh 85.1 684 683 623 683 684 383 683
+abcdefgh 85.1 731 719 671 719 719 430 731
+abcdefgh 85.1 780 779 719 779 780 479 779
+abcdefgh 85.1 899 899 839 898 887 598 899
+abcdefgh 85.1 1187 1187 1115 1187 1174 875 1187
+abcdefgh 85.1 2040 2039 1978 2039 2039 1727 2039
+abcdefgh 85.1 614 611 552 947 614 307 613
+abcdefgh 85.1 614 611 552 1019 614 306 614
+abcdefgh 85.1 614 611 552 1127 599 312 613
+abcdefgh 85.1 614 611 552 1223 614 307 613
+abcdefgh 85.1 635 635 575 1282 635 322 635
+abcdefgh 85.1 672 671 610 1366 659 371 671
+abcdefgh 85.1 719 719 659 1474 718 419 719
+abcdefgh 85.1 815 815 755 1666 815 514 815
+abcdefgh 85.1 1067 1066 1007 2170 1066 767 1067
+abcdefgh 85.1 1823 1823 1763 3657 1811 1522 1823
+abcdefgh 85.1 614 933 552 921 614 623 614
+abcdefgh 85.1 614 957 552 947 613 645 614
+abcdefgh 85.1 614 994 552 982 600 683 614
+abcdefgh 85.1 614 1018 552 1019 614 717 614
+abcdefgh 85.1 614 1090 552 1091 599 779 614
+abcdefgh 85.1 614 1186 552 1187 613 874 614
+abcdefgh 85.1 635 1294 575 1282 623 993 635
+abcdefgh 85.1 707 1449 648 1449 707 1150 706
+abcdefgh 85.1 911 1858 851 1846 911 1546 911
+abcdefgh 85.1 1512 3058 1450 3046 1512 2746 1511
+abababababababab 85.1 614 922 614 922 614 921 614 922 614 922 613 922 614 922 614
+abababababababab 85.1 614 933 614 933 614 932 614 933 614 921 614 932 614 933 614
+abababababababab 85.1 614 945 614 945 614 945 614 945 614 945 613 946 613 945 614
+abababababababab 85.1 614 970 613 957 614 957 614 957 614 958 613 957 614 958 613
+abababababababab 85.1 614 994 614 993 614 982 613 994 614 981 614 994 599 995 599
+abababababababab 85.1 614 1041 614 1029 614 1029 614 1029 613 1029 614 1029 614 1029 599
+abababababababab 85.1 614 1090 614 1089 614 1090 614 1089 614 1090 614 1089 600 1078 614
+abababababababab 85.1 614 1209 614 1209 614 1196 614 1197 614 1197 613 1209 614 1197 614
+abababababababab 85.1 684 1402 683 1402 684 1402 683 1402 684 1402 694 1413 684 1402 683
+abababababababab 85.1 960 1954 959 1954 960 1942 959 1930 959 1954 960 1954 959 1942 959
+abcdefgh 85.1 614 611 552 614 610 322 614
+XXXXXX 85.1 768 767 767 755 768
+XXXXXX 85.1 768 767 767 755 768
+@+ 43 2
+@+ 43 4
+@+ 46 5
+page
+@+ 54 2
+abcdefgh 85.1 623 623 563 622 623 322 623
+XXXXXX 85.1 780 780 780 780 780
+XXXXXX 85.1 780 780 780 780 780
+@+ 60 2
+@+ 60 4
+@+ 61 7
+abcdefgh 85.1 635 635 575 647 635 334 635
+XXXXXX 85.1 791 803 790 802 791
+XXXXXX 85.1 791 803 790 802 791
+@+ 76 2
+@+ 76 4
+@+ 77 7
+abcdefgh 85.1 660 646 599 659 647 347 659
+XXXXXX 85.1 816 816 816 816 816
+XXXXXX 85.1 816 816 816 816 816
+@+ 92 2
+@+ 92 4
+@+ 93 7
+abcdefgh 85.1 684 683 623 683 684 383 683
+XXXXXX 85.1 852 863 851 863 852
+XXXXXX 85.1 852 863 851 863 852
+@+ 108 2
+page
+@+ 108 4
+@+ 113 4
+@+ 118 3
+abcdefgh 85.1 731 719 671 719 719 430 731
+XXXXXXX 85.1 768 768 768 768 768 768
+XXXXXXX 85.1 768 768 768 768 768 768
+@+ 125 2
+@+ 125 4
+@+ 129 4
+XXXXXX 85.1 911 923 911 923 911
+abcdefgh 85.1 780 779 719 779 780 479 779
+XXXXXXX 85.1 827 827 827 839 827 827
+XXXXXXX 85.1 827 827 827 839 827 827
+@+ 139 2
+@+ 139 4
+@+ 143 4
+XXXXXX 85.1 997 996 997 996 996
+abcdefgh 85.1 899 899 839 898 887 598 899
+XXXXXXXX 85.1 828 828 828 828 828 828 828
+XXXXXXXX 85.1 828 828 828 828 828 828 828
+@+ 153 2
+@+ 153 4
+@+ 158 3
+XX 85.1 5797
+abcdefgh 85.1 1187 1187 1115 1187 1174 875 1187
+XXXXXXXXXXX 85.1 780 780 780 780 780 780 780 780 780 780
+XXXXXXXXXXX 85.1 780 780 780 780 780 780 780 780 780 780
+page
+@+ 166 2
+@+ 169 2
+@+ 171 2
+XX 85.1 7791
+abcdefgh 85.1 2040 2039 1978 2039 2039 1727 2039
+XXXXXXXXXXXXXXXXXXX 85.1 768 768 768 768 768 768 768 768 768 756 768 768 768 768 768 756 768 768
+XXXXXXXXXXXXXXXXXXX 85.1 768 768 768 768 768 768 768 768 768 756 768 768 768 768 768 756 768 768
+@+ 177 2
+XXXXXXXXXXXXXX 85.1 1056 1055 1067 1055 1056 1066 1055 1067 1055 1067 1066 1056 1055
+abcdefgh 85.1 614 611 552 947 614 307 613
+XXXXXX 85.1 828 828 828 828 828
+XXXXXX 85.1 828 828 828 828 828
+@+ 183 2
+@+ 183 4
+@+ 184 7
+abcdefgh 85.1 614 611 552 1019 614 306 614
+XXXXXX 85.1 841 840 841 840 840
+XXXXXX 85.1 841 840 841 840 840
+@+ 199 2
+@+ 199 4
+@+ 200 7
+abcdefgh 85.1 614 611 552 1127 599 312 613
+@+ 115 9
+@+ 112 7
+abcdefgh 85.1 614 611 552 1223 614 307 613
+XXXXXX 85.1 875 874 875 874 886
+XXXXXX 85.1 875 874 875 874 886
+@+ 232 2
+@+ 232 4
+@+ 233 7
+abcdefgh 85.1 635 635 575 1282 635 322 635
+@+ 125 13
+abcdefgh 85.1 672 671 610 1366 659 371 671
+XXXXXXX 85.1 816 816 816 816 816 816
+XXXXXXX 85.1 816 816 816 816 816 816
+@+ 262 2
+@+ 262 4
+@+ 266 4
+XXXXXX 85.1 971 982 971 982 971
+abcdefgh 85.1 719 719 659 1474 718 419 719
+XXXXXXXX 85.1 756 756 756 756 756 756 756
+XXXXXXXX 85.1 756 756 756 756 756 756 756
+@+ 276 2
+page
+@+ 276 4
+@+ 282 3
+XX 85.1 5293
+abcdefgh 85.1 815 815 755 1666 815 514 815
+XXXXXXXXX 85.1 756 767 755 767 755 768 755 755
+XXXXXXXXX 85.1 756 767 755 767 755 768 755 755
+@+ 290 2
+@+ 290 4
+@+ 296 2
+abcdefgh 85.1 1067 1066 1007 2170 1066 767 1067
+XXXXXXXXXXXX 85.1 732 732 732 743 732 732 743 732 732 743 732
+XXXXXXXXXXXX 85.1 732 732 732 743 732 732 743 732 732 743 732
+@+ 301 2
+@+ 302 3
+XXXXXX 85.1 1621 1620 1621 1620 1620
+abcdefgh 85.1 1823 1823 1763 3657 1811 1522 1823
+XXXXXXXXXXXXXXXXXXXX 85.1 744 744 744 744 744 744 744 732 744 744 744 744 744 732 744 732 744 744 744
+XXXXXXXXXXXXXXXXXXXX 85.1 744 744 744 744 744 744 744 732 744 744 744 744 744 732 744 732 744 744 744
+@+ 310 2
+XXXXXXXXXX 85.1 1559 1571 1559 1571 1559 1571 1571 1559 1559
+abcdefgh 85.1 614 933 552 921 614 623 614
+XXXXXXX 85.1 792 792 792 792 792 792
+XXXXXXX 85.1 792 792 792 792 792 792
+@+ 316 2
+@+ 316 4
+@+ 320 4
+XXXXXX 85.1 949 948 949 948 948
+abcdefgh 85.1 614 957 552 947 613 645 614
+XXXXXXX 85.1 804 804 804 804 804 804
+XXXXXXX 85.1 804 804 804 804 804 804
+@+ 330 2
+@+ 332 2
+page
+@+ 330 6
+XXXXXX 85.1 961 960 961 960 960
+abcdefgh 85.1 614 994 552 982 600 683 614
+@+ 262 12
+XXXXXX 85.1 985 984 985 984 984
+abcdefgh 85.1 614 1018 552 1019 614 717 614
+XXXXXXX 85.1 827 839 827 839 839 827
+XXXXXXX 85.1 827 839 827 839 839 827
+@+ 359 2
+@+ 359 4
+@+ 363 4
+XXXXXX 85.1 995 1007 995 1007 994
+abcdefgh 85.1 614 1090 552 1091 599 779 614
+XXXXXXXX 85.1 744 744 744 744 744 744 744
+XXXXXXXX 85.1 744 744 744 744 744 744 744
+@+ 373 2
+@+ 373 4
+@+ 378 3
+XX 85.1 5209
+abcdefgh 85.1 614 1186 552 1187 613 874 614
+XXXXXXXX 85.1 780 790 780 790 791 779 780
+XXXXXXXX 85.1 780 790 780 790 791 779 780
+@+ 386 2
+@+ 388 2
+page
+@+ 387 5
+XX 85.1 5509
+abcdefgh 85.1 635 1294 575 1282 623 993 635
+XXXXXXXXX 85.1 732 743 732 743 732 743 743 732
+XXXXXXXXX 85.1 732 743 732 743 732 743 743 732
+@+ 400 2
+@+ 400 4
+@+ 406 2
+abcdefgh 85.1 707 1449 648 1449 707 1150 706
+XXXXXXXXXX 85.1 744 744 744 744 744 744 744 744 744
+XXXXXXXXXX 85.1 744 744 744 744 744 744 744 744 744
+@+ 411 2
+@+ 411 4
+XXXXXXXXXX 85.1 744 744 744 744 744 744 744 744 744
+abcdefgh 85.1 911 1858 851 1846 911 1546 911
+XXXXXXXXXXXX 85.1 792 792 792 792 792 792 792 792 792 792 792
+XXXXXXXXXXXX 85.1 792 792 792 792 792 792 792 792 792 792 792
+@+ 421 2
+@+ 422 3
+XXXXXX 85.1 1741 1740 1741 1740 1740
+abcdefgh 85.1 1512 3058 1450 3046 1512 2746 1511
+XXXXXXXXXXXXXXXXXXXXX 85.1 732 732 732 743 732 732 732 743 732 732 743 732 732 743 732 743 732 732 732 732
+XXXXXXXXXXXXXXXXXXXXX 85.1 732 732 732 743 732 732 732 743 732 732 743 732 732 743 732 743 732 732 732 732
+@+ 430 2
+XXXXXX 85.1 2939 2939 2939 2951 2939
+abababababababab 85.1 614 922 614 922 614 921 614 922 614 922 613 922 614 922 614
+XXXXXXXXXXXXXXXX 85.1 743 743 743 755 744 755 743 743 755 743 743 755 743 755 743
+XXXXXXXXXXXXXXXX 85.1 743 743 743 755 744 755 743 743 755 743 743 755 743 755 743
+@+ 436 2
+XXXXXXXXXXXXXXXX 85.1 743 743 743 755 744 755 743 743 755 743 743 755 743 755 743
+XXXXXXXXXX 85.1 1249 1248 1249 1248 1248 1249 1248 1248 1249
+abababababababab 85.1 614 933 614 933 614 932 614 933 614 921 614 932 614 933 614
+XXXXXXXXXXXXXXXX 85.1 756 755 755 755 755 743 755 755 755 744 755 755 755 743 755
+XXXXXXXXXXXXXXXX 85.1 756 755 755 755 755 743 755 755 755 744 755 755 755 743 755
+@+ 443 2
+page
+XXXXXXXXXXXXXXXX 85.1 756 755 755 755 755 743 755 755 755 744 755 755 755 743 755
+XXXXXXXXXX 85.1 1247 1258 1247 1258 1259 1246 1259 1246 1259
+abababababababab 85.1 614 945 614 945 614 945 614 945 614 945 613 946 613 945 614
+XXXXXXXXXXXXXXXX 85.1 756 755 755 767 755 755 768 755 755 767 755 755 756 767 755
+XXXXXXXXXXXXXXXX 85.1 756 755 755 767 755 755 768 755 755 767 755 755 756 767 755
+@+ 451 2
+XXXXXXXXXXXXXXXX 85.1 756 755 755 767 755 755 768 755 755 767 755 755 756 767 755
+XXXXXXXXXX 85.1 1259 1271 1258 1271 1259 1270 1259 1271 1258
+abababababababab 85.1 614 970 613 957 614 957 614 957 614 958 613 957 614 958 613
+XXXXXXXXXXXXXXXX 85.1 768 768 768 768 768 768 768 768 768 768 756 768 768 768 768
+XXXXXXXXXXXXXXXX 85.1 768 768 768 768 768 768 768 768 768 768 756 768 768 768 768
+@+ 458 2
+XXXXXXXXXXXXXXXX 85.1 768 768 768 768 768 768 768 768 768 768 756 768 768 768 768
+XXXXXXXXXX 85.1 1271 1271 1283 1270 1283 1271 1283 1270 1271
+abababababababab 85.1 614 994 614 993 614 982 613 994 614 981 614 994 599 995 599
+XXXXXXXXXXXXXXXX 85.1 780 780 780 780 780 780 780 780 780 780 780 780 780 780 780
+XXXXXXXXXXXXXXXX 85.1 780 780 780 780 780 780 780 780 780 780 780 780 780 780 780
+@+ 465 2
+XXXXXXXXXXXXXXXX 85.1 780 780 780 780 780 780 780 780 780 780 780 780 780 780 780
+XXXXXXXXXX 85.1 1295 1295 1295 1307 1296 1295 1295 1307 1307
+abababababababab 85.1 614 1041 614 1029 614 1029 614 1029 613 1029 614 1029 614 1029 599
+XXXXXXXXXXXXXXXXX 85.1 743 743 756 742 756 743 755 743 755 743 755 743 755 743 755 755
+XXXXXXXXXXXXXXXXX 85.1 743 743 756 742 756 743 755 743 755 743 755 743 755 743 755 755
+@+ 472 2
+XXXXXXXXXXXXXXXXX 85.1 743 743 756 742 756 743 755 743 755 743 755 743 755 743 755 755
+XXXXX 85.1 3001 3000 3001 3000
+abababababababab 85.1 614 1090 614 1089 614 1090 614 1089 614 1090 614 1089 600 1078 614
+XXXXXXXXXXXXXXXXX 85.1 768 779 767 780 767 779 780 767 780 767 779 768 779 780 779 767
+XXXXXXXXXXXXXXXXX 85.1 768 779 767 780 767 779 780 767 780 767 779 768 779 780 779 767
+@+ 479 2
+XXXXXXXXXXXXXXXXX 85.1 768 779 767 780 767 779 780 767 780 767 779 768 779 780 779 767
+XXXXX 85.1 3095 3094 3107 3095
+abababababababab 85.1 614 1209 614 1209 614 1196 614 1197 614 1197 613 1209 614 1197 614
+XXXXXXXXXXXXXXXXXX 85.1 780 779 780 767 779 780 779 768 779 779 768 779 779 768 767 779 780
+XXXXXXXXXXXXXXXXXX 85.1 780 779 780 767 779 780 779 768 779 779 768 779 779 768 767 779 780
+@+ 486 2
+XXXXXXXXXXXXXXXXXX 85.1 780 779 780 767 779 780 779 768 779 779 768 779 779 768 767 779 780
+abababababababab 85.1 684 1402 683 1402 684 1402 683 1402 684 1402 694 1413 684 1402 683
+XXXXXXXXXXXXXXXXXXXXX 85.1 756 755 755 767 755 755 768 755 755 767 755 755 768 755 755 767 755 756 755 755
+XXXXXXXXXXXXXXXXXXXXX 85.1 756 755 755 767 755 755 768 755 755 767 755 755 768 755 755 767 755 756 755 755
+@+ 492 2
+XXXXXX 85.1 3035 3035 3035 3047 3035
+abababababababab 85.1 960 1954 959 1954 960 1942 959 1930 959 1954 960 1954 959 1942 959
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX 85.1 756 756 756 756 756 756 756 756 756 756 756 756 756 756 756 767 756 756 756 756 756 756 756 756 756 756 756 755
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX 85.1 756 756 756 756 756 756 756 756 756 756 756 756 756 756 756 767 756 756 756 756 756 756 756 756 756 756 756 755
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX 85.1 756 756 756 756 756 756 756 756 756 756 756 756 756 756 756 767 756 756 756 756 756 756 756 756 756 756 756 755
+XXX 85.1 10599 10598
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 129.89 11.04 abcdefgh
+l 93.86 = 130.51 = abcdefgh
+l 106.46 = 131.48 = abcdefgh
+l 119.18 = 132.69 = abcdefgh
+l 131.78 = 134.75 = abcdefgh
+l 144.38 = 137.72 = abcdefgh
+l 157.1 = 141.47 = abcdefgh
+l 169.7 = 149.71 = abcdefgh
+l 182.42 = 169.64 = abcdefgh
+l 195.02 = 229.53 = abcdefgh
+l 207.62 = 133.11 = abcdefgh
+l 220.34 = 133.82 = abcdefgh
+l 232.94 = 134.81 = abcdefgh
+l 245.66 = 135.87 = abcdefgh
+l 258.26 = 137.71 = abcdefgh
+l 271.01 = 140.72 = abcdefgh
+l 283.61 = 144.79 = abcdefgh
+l 296.21 = 152.47 = abcdefgh
+l 308.93 = 172.62 = abcdefgh
+l 321.53 = 232.74 = abcdefgh
+l 334.25 = 139.23 = abcdefgh
+l 346.85 = 139.94 = abcdefgh
+l 359.45 = 140.91 = abcdefgh
+l 372.17 = 142 = abcdefgh
+l 384.77 = 143.91 = abcdefgh
+l 397.49 = 146.92 = abcdefgh
+l 410.09 = 150.89 = abcdefgh
+l 422.69 = 158.69 = abcdefgh
+l 435.41 = 178.86 = abcdefgh
+l 448.03 = 238.87 = abcdefgh
+l 460.75 = 204.41 = abababababababab
+l 473.35 = 205.06 = abababababababab
+l 485.95 = 206.04 = abababababababab
+l 498.67 = 207.01 = abababababababab
+l 511.27 = 208.92 = abababababababab
+l 523.99 = 211.89 = abababababababab
+l 536.59 = 215.91 = abababababababab
+l 549.31 = 224.02 = abababababababab
+l 561.91 = 243.82 = abababababababab
+l 574.51 = 303.83 = abababababababab
+l 587.23 = 129.89 = abcdefgh
+l 599.83 = 130.48 = XXXXXX
+l 612.55 = = = XXXXXX
+l 625.18 = = = XXXXXX
+l 637.78 = = = XXXXXX
+l 650.5 = = = XXXXXX
+l 663.1 = = = XXXXXX
+l 675.82 = = = XXXXXX
+l 688.42 = = = XXXXXX
+l 701.02 = = = XXXXXX
+l 713.74 = = = XXXXXX
+l 726.34 = = = XXXXXX
+l 739.06 = = = XXXXXX
+l 751.66 = = = XXXXXX
+page 595.32 841.92
+l 81.12 = = = XXXXXX
+l 93.86 = = = XXXXXX
+l 106.46 = 130.51 = abcdefgh
+l 119.18 = 131.23 = XXXXXX
+l 131.78 = = = XXXXXX
+l 144.38 = = = XXXXXX
+l 157.1 = = = XXXXXX
+l 169.7 = = = XXXXXX
+l 182.42 = = = XXXXXX
+l 195.02 = = = XXXXXX
+l 207.62 = = = XXXXXX
+l 220.34 = = = XXXXXX
+l 232.94 = = = XXXXXX
+l 245.66 = = = XXXXXX
+l 258.26 = = = XXXXXX
+l 271.01 = = = XXXXXX
+l 283.61 = = = XXXXXX
+l 296.21 = = = XXXXXX
+l 308.93 = 131.48 = abcdefgh
+l 321.53 = 132 = XXXXXX
+l 334.25 = = = XXXXXX
+l 346.85 = = = XXXXXX
+l 359.45 = = = XXXXXX
+l 372.17 = = = XXXXXX
+l 384.77 = = = XXXXXX
+l 397.49 = = = XXXXXX
+l 410.09 = = = XXXXXX
+l 422.69 = = = XXXXXX
+l 435.41 = = = XXXXXX
+l 448.03 = = = XXXXXX
+l 460.75 = = = XXXXXX
+l 473.35 = = = XXXXXX
+l 485.95 = = = XXXXXX
+l 498.67 = = = XXXXXX
+l 511.27 = 132.69 = abcdefgh
+l 523.99 = 133.03 = XXXXXX
+l 536.59 = = = XXXXXX
+l 549.31 = = = XXXXXX
+l 561.91 = = = XXXXXX
+l 574.51 = = = XXXXXX
+l 587.23 = = = XXXXXX
+l 599.83 = = = XXXXXX
+@+ 45 8
+l 713.74 = 134.75 = abcdefgh
+l 726.34 = 135.04 = XXXXXX
+@+ 55 2
+l 764.26 = = = XXXXXX
+@+ 57 3
+l 106.46 = = = XXXXXX
+l 119.18 = = = XXXXXX
+@+ 62 7
+l 220.34 = 137.72 = abcdefgh
+l 232.94 = 138.31 = XXXXXXX
+l 245.66 = = = XXXXXXX
+l 258.26 = = = XXXXXXX
+l 271.01 = = = XXXXXXX
+l 283.61 = = = XXXXXXX
+l 296.21 = = = XXXXXXX
+l 308.93 = = = XXXXXXX
+l 321.53 = = = XXXXXXX
+l 334.25 = = = XXXXXXX
+l 346.85 = = = XXXXXXX
+l 359.45 = = = XXXXXXX
+l 372.17 = = = XXXXXXX
+l 384.77 = 138.02 = XXXXXX
+l 397.49 = 141.47 = abcdefgh
+l 410.09 = 141.97 = XXXXXXX
+l 422.69 = = = XXXXXXX
+l 435.41 = = = XXXXXXX
+l 448.03 = = = XXXXXXX
+l 460.75 = = = XXXXXXX
+l 473.35 = = = XXXXXXX
+l 485.95 = = = XXXXXXX
+l 498.67 = = = XXXXXXX
+l 511.27 = = = XXXXXXX
+l 523.99 = = = XXXXXXX
+l 536.59 = = = XXXXXXX
+l 549.31 = = = XXXXXXX
+l 561.91 = 142.05 = XXXXXX
+l 574.51 = 149.71 = abcdefgh
+l 587.23 = 150.19 = XXXXXXXX
+l 599.83 = = = XXXXXXXX
+l 612.55 = = = XXXXXXXX
+l 625.18 = = = XXXXXXXX
+l 637.78 = = = XXXXXXXX
+l 650.5 = = = XXXXXXXX
+l 663.1 = = = XXXXXXXX
+l 675.82 = = = XXXXXXXX
+l 688.42 = = = XXXXXXXX
+l 701.02 = = = XXXXXXXX
+l 713.74 = = = XXXXXXXX
+l 726.34 = 150.2 = XX
+l 739.06 = 169.64 = abcdefgh
+l 751.66 = 170.23 = XXXXXXXXXXX
+l 764.26 = = = XXXXXXXXXXX
+page 595.32 841.92
+l 81.12 = = = XXXXXXXXXXX
+l 93.86 = = = XXXXXXXXXXX
+l 106.46 = = = XXXXXXXXXXX
+l 119.18 = = = XXXXXXXXXXX
+l 131.78 = = = XXXXXXXXXXX
+l 144.38 = = = XXXXXXXXXXX
+l 157.1 = 170.14 = XX
+l 169.7 = 229.53 = abcdefgh
+l 182.42 = 230.23 = XXXXXXXXXXXXXXXXXXX
+l 195.02 = = = XXXXXXXXXXXXXXXXXXX
+l 207.62 = = = XXXXXXXXXXXXXXXXXXX
+l 220.34 = = = XXXXXXXXXXXXXXXXXXX
+l 232.94 = 229.99 = XXXXXXXXXXXXXX
+l 245.66 = 133.11 = abcdefgh
+l 258.26 = 133.63 = XXXXXX
+@+ 73 3
+l 308.93 = = = XXXXXX
+l 321.53 = = = XXXXXX
+@+ 78 9
+l 448.03 = 133.82 = abcdefgh
+l 460.75 = 134.25 = XXXXXX
+@+ 89 3
+l 511.27 = = = XXXXXX
+l 523.99 = = = XXXXXX
+@+ 94 9
+l 650.5 = 134.81 = abcdefgh
+l 663.1 = 135.04 = XXXXXX
+@+ 50 7
+@+ 112 8
+l 157.1 = 135.87 = abcdefgh
+l 169.7 = 136.08 = XXXXXX
+@+ 66 10
+@+ 188 4
+l 359.45 = 137.71 = abcdefgh
+l 372.17 = 138.31 = XXXXXXX
+l 384.77 = = = XXXXXXX
+l 397.49 = = = XXXXXXX
+l 410.09 = = = XXXXXXX
+@+ 141 8
+l 523.99 = 138.02 = XXXXXX
+l 536.59 = 140.72 = abcdefgh
+l 549.31 = 141.19 = XXXXXXX
+l 561.91 = = = XXXXXXX
+l 574.51 = = = XXXXXXX
+l 587.23 = = = XXXXXXX
+l 599.83 = = = XXXXXXX
+l 612.55 = = = XXXXXXX
+l 625.18 = = = XXXXXXX
+l 637.78 = = = XXXXXXX
+l 650.5 = = = XXXXXXX
+l 663.1 = = = XXXXXXX
+l 675.82 = = = XXXXXXX
+l 688.42 = = = XXXXXXX
+l 701.02 = 141 = XXXXXX
+l 713.74 = 144.79 = abcdefgh
+l 726.34 = 145.15 = XXXXXXXX
+l 739.06 = = = XXXXXXXX
+l 751.66 = = = XXXXXXXX
+l 764.26 = = = XXXXXXXX
+page 595.32 841.92
+l 81.12 = = = XXXXXXXX
+l 93.86 = = = XXXXXXXX
+l 106.46 = = = XXXXXXXX
+l 119.18 = = = XXXXXXXX
+l 131.78 = = = XXXXXXXX
+l 144.38 = = = XXXXXXXX
+l 157.1 = = = XXXXXXXX
+l 169.7 = 145.16 = XX
+l 182.42 = 152.47 = abcdefgh
+l 195.02 = 153.01 = XXXXXXXXX
+l 207.62 = = = XXXXXXXXX
+l 220.34 = = = XXXXXXXXX
+l 232.94 = = = XXXXXXXXX
+l 245.66 = = = XXXXXXXXX
+l 258.26 = = = XXXXXXXXX
+l 271.01 = = = XXXXXXXXX
+l 283.61 = = = XXXXXXXXX
+l 296.21 = = = XXXXXXXXX
+l 308.93 = = = XXXXXXXXX
+l 321.53 = 172.62 = abcdefgh
+l 334.25 = 173.08 = XXXXXXXXXXXX
+l 346.85 = = = XXXXXXXXXXXX
+l 359.45 = = = XXXXXXXXXXXX
+l 372.17 = = = XXXXXXXXXXXX
+l 384.77 = = = XXXXXXXXXXXX
+l 397.49 = = = XXXXXXXXXXXX
+l 410.09 = = = XXXXXXXXXXXX
+l 422.69 = 173.25 = XXXXXX
+l 435.41 = 232.74 = abcdefgh
+l 448.03 = 233.23 = XXXXXXXXXXXXXXXXXXXX
+l 460.75 = = = XXXXXXXXXXXXXXXXXXXX
+l 473.35 = = = XXXXXXXXXXXXXXXXXXXX
+l 485.95 = = = XXXXXXXXXXXXXXXXXXXX
+l 498.67 = 233.02 = XXXXXXXXXX
+l 511.27 = 139.23 = abcdefgh
+l 523.99 = 139.75 = XXXXXXX
+@+ 150 2
+@+ 264 9
+l 675.82 = 139.65 = XXXXXX
+l 688.42 = 139.94 = abcdefgh
+l 701.02 = 140.47 = XXXXXXX
+l 713.74 = = = XXXXXXX
+l 726.34 = = = XXXXXXX
+l 739.06 = = = XXXXXXX
+l 751.66 = = = XXXXXXX
+l 764.26 = = = XXXXXXX
+page 595.32 841.92
+l 81.12 = = = XXXXXXX
+l 93.86 = = = XXXXXXX
+l 106.46 = = = XXXXXXX
+l 119.18 = = = XXXXXXX
+l 131.78 = = = XXXXXXX
+l 144.38 = = = XXXXXXX
+l 157.1 = 140.25 = XXXXXX
+l 169.7 = 140.91 = abcdefgh
+l 182.42 = 141.19 = XXXXXXX
+l 195.02 = = = XXXXXXX
+l 207.62 = = = XXXXXXX
+l 220.34 = = = XXXXXXX
+l 232.94 = = = XXXXXXX
+@+ 127 7
+l 334.25 = 141.45 = XXXXXX
+l 346.85 = 142 = abcdefgh
+l 359.45 = 142.21 = XXXXXXX
+l 372.17 = = = XXXXXXX
+@+ 250 10
+l 511.27 = = = XXXXXX
+l 523.99 = 143.91 = abcdefgh
+l 536.59 = 144.32 = XXXXXXXX
+l 549.31 = = = XXXXXXXX
+l 561.91 = = = XXXXXXXX
+l 574.51 = = = XXXXXXXX
+l 587.23 = = = XXXXXXXX
+@+ 155 6
+l 675.82 = = = XX
+l 688.42 = 146.92 = abcdefgh
+l 701.02 = 147.13 = XXXXXXXX
+l 713.74 = = = XXXXXXXX
+l 726.34 = = = XXXXXXXX
+@+ 278 9
+l 144.38 = 147.32 = XX
+l 157.1 = 150.89 = abcdefgh
+l 169.7 = 151.23 = XXXXXXXXX
+l 182.42 = = = XXXXXXXXX
+l 195.02 = = = XXXXXXXXX
+@+ 292 7
+l 296.21 = 158.69 = abcdefgh
+l 308.93 = 159.2 = XXXXXXXXXX
+l 321.53 = = = XXXXXXXXXX
+l 334.25 = = = XXXXXXXXXX
+l 346.85 = = = XXXXXXXXXX
+l 359.45 = = = XXXXXXXXXX
+l 372.17 = = = XXXXXXXXXX
+l 384.77 = = = XXXXXXXXXX
+l 397.49 = = = XXXXXXXXXX
+l 410.09 = = = XXXXXXXXXX
+l 422.69 = 178.86 = abcdefgh
+l 435.41 = 179.35 = XXXXXXXXXXXX
+l 448.03 = = = XXXXXXXXXXXX
+l 460.75 = = = XXXXXXXXXXXX
+l 473.35 = = = XXXXXXXXXXXX
+l 485.95 = = = XXXXXXXXXXXX
+l 498.67 = = = XXXXXXXXXXXX
+l 511.27 = = = XXXXXXXXXXXX
+l 523.99 = 179.25 = XXXXXX
+l 536.59 = 238.87 = abcdefgh
+l 549.31 = 239.18 = XXXXXXXXXXXXXXXXXXXXX
+l 561.91 = = = XXXXXXXXXXXXXXXXXXXXX
+l 574.51 = = = XXXXXXXXXXXXXXXXXXXXX
+l 587.23 = = = XXXXXXXXXXXXXXXXXXXXX
+l 599.83 = 239.3 = XXXXXX
+l 612.55 = 204.41 = abababababababab
+l 625.18 = 204.29 = XXXXXXXXXXXXXXXX
+l 637.78 = = = XXXXXXXXXXXXXXXX
+l 650.5 = = = XXXXXXXXXXXXXXXX
+l 663.1 = = = XXXXXXXXXXXXXXXX
+l 675.82 = = = XXXXXXXXXXXXXXXX
+l 688.42 = 204.59 = XXXXXXXXXX
+l 701.02 = 205.06 = abababababababab
+l 713.74 = 205.14 = XXXXXXXXXXXXXXXX
+l 726.34 = = = XXXXXXXXXXXXXXXX
+l 739.06 = = = XXXXXXXXXXXXXXXX
+l 751.66 = = = XXXXXXXXXXXXXXXX
+page 595.32 841.92
+l 81.12 = = = XXXXXXXXXXXXXXXX
+l 93.86 = 205.02 = XXXXXXXXXX
+l 106.46 = 206.04 = abababababababab
+l 119.18 = 205.99 = XXXXXXXXXXXXXXXX
+l 131.78 = = = XXXXXXXXXXXXXXXX
+l 144.38 = = = XXXXXXXXXXXXXXXX
+l 157.1 = = = XXXXXXXXXXXXXXXX
+l 169.7 = = = XXXXXXXXXXXXXXXX
+l 182.42 = = = XXXXXXXXXX
+l 195.02 = 207.01 = abababababababab
+l 207.62 = 207.31 = XXXXXXXXXXXXXXXX
+l 220.34 = = = XXXXXXXXXXXXXXXX
+l 232.94 = = = XXXXXXXXXXXXXXXX
+l 245.66 = = = XXXXXXXXXXXXXXXX
+l 258.26 = = = XXXXXXXXXXXXXXXX
+l 271.01 = 206.96 = XXXXXXXXXX
+l 283.61 = 208.92 = abababababababab
+l 296.21 = 209.23 = XXXXXXXXXXXXXXXX
+l 308.93 = = = XXXXXXXXXXXXXXXX
+l 321.53 = = = XXXXXXXXXXXXXXXX
+l 334.25 = = = XXXXXXXXXXXXXXXX
+l 346.85 = = = XXXXXXXXXXXXXXXX
+l 359.45 = 209.15 = XXXXXXXXXX
+l 372.17 = 211.89 = abababababababab
+l 384.77 = 212.09 = XXXXXXXXXXXXXXXXX
+l 397.49 = = = XXXXXXXXXXXXXXXXX
+l 410.09 = = = XXXXXXXXXXXXXXXXX
+l 422.69 = = = XXXXXXXXXXXXXXXXX
+l 435.41 = = = XXXXXXXXXXXXXXXXX
+l 448.03 = 212.25 = XXXXX
+l 460.75 = 215.91 = abababababababab
+l 473.35 = 216.09 = XXXXXXXXXXXXXXXXX
+l 485.95 = = = XXXXXXXXXXXXXXXXX
+l 498.67 = = = XXXXXXXXXXXXXXXXX
+l 511.27 = = = XXXXXXXXXXXXXXXXX
+l 523.99 = = = XXXXXXXXXXXXXXXXX
+l 536.59 = 216.14 = XXXXX
+l 549.31 = 224.02 = abababababababab
+l 561.91 = 224.13 = XXXXXXXXXXXXXXXXXX
+l 574.51 = = = XXXXXXXXXXXXXXXXXX
+l 587.23 = = = XXXXXXXXXXXXXXXXXX
+l 599.83 = = = XXXXXXXXXXXXXXXXXX
+l 612.55 = = = XXXXXXXXXXXXXXXXXX
+l 625.18 = 243.82 = abababababababab
+l 637.78 = 243.87 = XXXXXXXXXXXXXXXXXXXXX
+l 650.5 = = = XXXXXXXXXXXXXXXXXXXXX
+l 663.1 = = = XXXXXXXXXXXXXXXXXXXXX
+l 675.82 = = = XXXXXXXXXXXXXXXXXXXXX
+l 688.42 = 244.1 = XXXXXX
+l 701.02 = 303.83 = abababababababab
+l 713.74 = 304.02 = XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+l 726.34 = = = XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+l 739.06 = = = XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+l 751.66 = 304.2 = XXX
+
+=== m-jdist-carlito
+@ why engine: a word at the end of a line that fits by a few hundredths of a point
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="distribute"/>
+<w:ind w:left="0" w:right="5011"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab que fim da linha seguinte</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:left="0" w:right="5012"/>
+@+ 8 8
+<w:ind w:left="0" w:right="5013"/>
+@+ 17 8
+<w:ind w:left="0" w:right="5014"/>
+@+ 26 8
+<w:ind w:left="0" w:right="5015"/>
+@+ 35 8
+<w:ind w:left="0" w:right="5016"/>
+@+ 44 8
+<w:ind w:left="0" w:right="5017"/>
+@+ 53 8
+<w:ind w:left="0" w:right="5018"/>
+@+ 62 8
+<w:ind w:left="0" w:right="5019"/>
+@+ 71 8
+<w:ind w:left="0" w:right="5020"/>
+@+ 80 8
+<w:ind w:left="0" w:right="5021"/>
+@+ 89 8
+<w:ind w:left="0" w:right="5022"/>
+@+ 98 8
+<w:ind w:left="0" w:right="5023"/>
+@+ 107 8
+<w:ind w:left="0" w:right="5024"/>
+@+ 116 8
+<w:ind w:left="0" w:right="5025"/>
+@+ 125 8
+<w:ind w:left="0" w:right="5026"/>
+@+ 134 8
+<w:ind w:left="0" w:right="5027"/>
+@+ 143 8
+<w:ind w:left="0" w:right="5028"/>
+@+ 152 8
+<w:ind w:left="0" w:right="5029"/>
+@+ 161 8
+<w:ind w:left="0" w:right="5030"/>
+@+ 170 8
+<w:ind w:left="0" w:right="5031"/>
+@+ 179 8
+<w:ind w:left="0" w:right="5032"/>
+@+ 188 8
+<w:ind w:left="0" w:right="5033"/>
+@+ 197 8
+<w:ind w:left="0" w:right="5034"/>
+@+ 206 8
+<w:ind w:left="0" w:right="5035"/>
+@+ 215 8
+<w:ind w:left="0" w:right="5036"/>
+@+ 224 8
+<w:ind w:left="0" w:right="5037"/>
+@+ 233 8
+<w:ind w:left="0" w:right="5038"/>
+@+ 242 8
+<w:ind w:left="0" w:right="5039"/>
+@+ 251 8
+<w:ind w:left="0" w:right="5040"/>
+@+ 260 8
+<w:ind w:left="0" w:right="5041"/>
+@+ 269 8
+<w:ind w:left="0" w:right="5042"/>
+@+ 278 8
+<w:ind w:left="0" w:right="5043"/>
+@+ 287 8
+<w:ind w:left="0" w:right="5044"/>
+@+ 296 8
+<w:ind w:left="0" w:right="5045"/>
+@+ 305 8
+<w:ind w:left="0" w:right="5046"/>
+@+ 314 8
+<w:ind w:left="0" w:right="5047"/>
+@+ 323 8
+<w:ind w:left="0" w:right="5048"/>
+@+ 332 8
+<w:ind w:left="0" w:right="5049"/>
+@+ 341 8
+<w:ind w:left="0" w:right="5050"/>
+@+ 350 8
+<w:ind w:left="0" w:right="5051"/>
+@+ 359 8
+<w:ind w:left="0" w:right="5052"/>
+@+ 368 8
+<w:ind w:left="0" w:right="5053"/>
+@+ 377 8
+<w:ind w:left="0" w:right="5054"/>
+@+ 386 8
+<w:ind w:left="0" w:right="5055"/>
+@+ 395 8
+<w:ind w:left="0" w:right="5056"/>
+@+ 404 8
+<w:ind w:left="0" w:right="1759"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab que fim da linha seguinte</w:t>
+@+ 416 5
+<w:ind w:left="0" w:right="1760"/>
+@+ 422 8
+<w:ind w:left="0" w:right="1761"/>
+@+ 431 8
+<w:ind w:left="0" w:right="1762"/>
+@+ 440 8
+<w:ind w:left="0" w:right="1763"/>
+@+ 449 8
+<w:ind w:left="0" w:right="1764"/>
+@+ 458 8
+<w:ind w:left="0" w:right="1765"/>
+@+ 467 8
+<w:ind w:left="0" w:right="1766"/>
+@+ 476 8
+<w:ind w:left="0" w:right="1767"/>
+@+ 485 8
+<w:ind w:left="0" w:right="1768"/>
+@+ 494 8
+<w:ind w:left="0" w:right="1769"/>
+@+ 503 8
+<w:ind w:left="0" w:right="1770"/>
+@+ 512 8
+<w:ind w:left="0" w:right="1771"/>
+@+ 521 8
+<w:ind w:left="0" w:right="1772"/>
+@+ 530 8
+<w:ind w:left="0" w:right="1773"/>
+@+ 539 8
+<w:ind w:left="0" w:right="1774"/>
+@+ 548 8
+<w:ind w:left="0" w:right="1775"/>
+@+ 557 8
+<w:ind w:left="0" w:right="1776"/>
+@+ 566 8
+<w:ind w:left="0" w:right="1777"/>
+@+ 575 8
+<w:ind w:left="0" w:right="1778"/>
+@+ 584 8
+<w:ind w:left="0" w:right="1779"/>
+@+ 593 8
+<w:ind w:left="0" w:right="1780"/>
+@+ 602 8
+<w:ind w:left="0" w:right="1781"/>
+@+ 611 8
+<w:ind w:left="0" w:right="1782"/>
+@+ 620 8
+<w:ind w:left="0" w:right="1783"/>
+@+ 629 8
+<w:ind w:left="0" w:right="1784"/>
+@+ 638 8
+<w:ind w:left="0" w:right="1785"/>
+@+ 647 8
+<w:ind w:left="0" w:right="1786"/>
+@+ 656 8
+<w:ind w:left="0" w:right="1787"/>
+@+ 665 8
+<w:ind w:left="0" w:right="1788"/>
+@+ 674 8
+<w:ind w:left="0" w:right="1789"/>
+@+ 683 8
+<w:ind w:left="0" w:right="1790"/>
+@+ 692 8
+<w:ind w:left="0" w:right="1791"/>
+@+ 701 8
+<w:ind w:left="0" w:right="1792"/>
+@+ 710 8
+<w:ind w:left="0" w:right="1793"/>
+@+ 719 8
+<w:ind w:left="0" w:right="1794"/>
+@+ 728 8
+<w:ind w:left="0" w:right="1795"/>
+@+ 737 8
+<w:ind w:left="0" w:right="1796"/>
+@+ 746 8
+<w:ind w:left="0" w:right="1797"/>
+@+ 755 8
+<w:ind w:left="0" w:right="1798"/>
+@+ 764 8
+<w:ind w:left="0" w:right="1799"/>
+@+ 773 8
+<w:ind w:left="0" w:right="1800"/>
+@+ 782 8
+<w:ind w:left="0" w:right="1801"/>
+@+ 791 8
+<w:ind w:left="0" w:right="1802"/>
+@+ 800 8
+<w:ind w:left="0" w:right="1803"/>
+@+ 809 8
+<w:ind w:left="0" w:right="4101"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab e fim da linha seguinte</w:t>
+@+ 821 5
+<w:ind w:left="0" w:right="4102"/>
+@+ 827 8
+<w:ind w:left="0" w:right="4103"/>
+@+ 836 8
+<w:ind w:left="0" w:right="4104"/>
+@+ 845 8
+<w:ind w:left="0" w:right="4105"/>
+@+ 854 8
+<w:ind w:left="0" w:right="4106"/>
+@+ 863 8
+<w:ind w:left="0" w:right="4107"/>
+@+ 872 8
+<w:ind w:left="0" w:right="4108"/>
+@+ 881 8
+<w:ind w:left="0" w:right="4109"/>
+@+ 890 8
+<w:ind w:left="0" w:right="4110"/>
+@+ 899 8
+<w:ind w:left="0" w:right="4111"/>
+@+ 908 8
+<w:ind w:left="0" w:right="4112"/>
+@+ 917 8
+<w:ind w:left="0" w:right="4113"/>
+@+ 926 8
+<w:ind w:left="0" w:right="4114"/>
+@+ 935 8
+<w:ind w:left="0" w:right="4115"/>
+@+ 944 8
+<w:ind w:left="0" w:right="4116"/>
+@+ 953 8
+<w:ind w:left="0" w:right="4117"/>
+@+ 962 8
+<w:ind w:left="0" w:right="4118"/>
+@+ 971 8
+<w:ind w:left="0" w:right="4119"/>
+@+ 980 8
+<w:ind w:left="0" w:right="4120"/>
+@+ 989 5
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !glyphs
+page
+ababababababababababababque 85.1 529 792 529 791 529 779 529 792 529 779 529 791 529 780 529 791 529 767 529 792 528 792 529 779 576 577
+fimdalinhaseguinte 85.1 731 635 2026 959 1666 647 647 959 971 1666 815 947 911 959 647 959 768
+ababababababababababababque 85.1 529 792 529 791 529 779 529 792 529 779 529 779 529 792 529 779 529 779 529 792 528 792 529 779 576 577
+fimdalinhaseguinte 85.1 731 635 2026 959 1666 647 635 970 971 1654 814 948 910 960 647 959 767
+ababababababababababababque 85.1 529 792 529 791 529 779 529 780 528 792 529 779 529 792 529 779 529 779 529 792 528 792 529 779 576 577
+fimdalinhaseguinte 85.1 731 635 2026 959 1666 647 635 970 960 1666 814 948 911 959 647 959 767
+ababababababababababababque 85.1 529 792 529 791 529 779 529 780 528 792 529 779 529 779 529 792 529 767 529 791 529 792 529 779 576 577
+fimdalinhaseguinte 85.1 731 635 2026 959 1666 635 647 970 960 1666 814 948 898 971 647 959 767
+ababababababababababababque 85.1 529 792 529 791 529 779 529 780 528 792 529 779 529 779 529 792 529 767 529 791 529 792 529 779 576 577
+fimdalinhaseguinte 85.1 731 635 2026 959 1666 635 647 959 971 1653 815 947 899 971 646 960 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 538 781 529 779 529 779 529 803 529 779 529 779 529 780 576 576
+fimdalinhaseguinte 85.1 719 635 2014 970 1654 647 647 959 971 1653 827 935 899 970 647 960 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 791 529 779 529 779 529 792 529 779 529 779 529 779 577 576
+fimdalinhaseguinte 85.1 719 635 2014 970 1654 647 635 970 959 1666 827 935 899 970 635 971 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 790 529 779 529 792 529 779 529 779 529 779 577 576
+fimdalinhaseguinte 85.1 719 635 2014 970 1654 647 635 970 959 1666 827 935 899 970 635 959 756
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 790 529 792 529 779 529 779 529 779 577 576
+fimdalinhaseguinte 85.1 719 635 2014 959 1666 635 647 970 959 1654 827 935 899 970 635 960 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 779 529 792 529 779 529 779 529 779 577 576
+fimdalinhaseguinte 85.1 719 635 2014 959 1666 635 647 959 970 1654 827 935 899 970 635 960 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 779 529 792 529 779 529 779 529 779 577 576
+fimdalinhaseguinte 85.1 719 635 2014 959 1666 635 647 959 959 1666 827 935 899 959 647 960 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 779 529 792 529 779 529 779 529 779 577 576
+fimdalinhaseguinte 85.1 719 635 2014 959 1654 647 634 971 959 1654 827 935 899 959 647 959 756
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 779 529 780 528 780 529 779 529 779 577 576
+@+ 25 2
+fimdalinhaseguinte 85.1 719 635 2014 959 1654 635 646 960 970 1654 827 935 899 959 647 959 756
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 779 529 780 528 780 529 779 529 779 577 576
+fimdalinhaseguinte 85.1 719 635 2014 959 1654 635 646 960 959 1654 827 935 899 959 647 959 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 779 529 780 528 780 529 779 529 779 577 576
+fimdalinhaseguinte 85.1 719 635 2014 959 1654 635 646 960 959 1654 827 935 899 959 635 959 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 779 529 767 529 780 529 779 529 779 576 577
+fimdalinhaseguinte 85.1 719 635 2014 959 1654 635 634 971 959 1654 827 935 899 959 635 959 755
+@+ 34 2
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 779 529 767 516 780 529 780 529 779 576 577
+fimdalinhaseguinte 85.1 719 635 2014 959 1654 635 634 960 959 1654 827 935 899 959 635 959 755
+ababababababababababababque 85.1 529 780 529 779 529 779 529 779 529 780 528 780 529 779 529 767 529 779 516 780 529 780 529 779 576 577
+fimdalinhaseguinte 85.1 719 635 2014 959 1654 635 634 960 959 1654 827 935 899 959 635 959 755
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 969 529 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 815 815 1378 575 479 1713 803 1354 491 491 803 815 1342 671 791 743 814 492 802 611
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 958 529 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 815 815 1378 563 479 1714 815 1354 491 479 815 815 1342 671 791 743 814 492 802 611
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 958 529 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 815 815 1378 563 479 1713 815 1354 479 491 815 802 1355 671 780 755 814 492 802 611
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 958 529 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 815 815 1378 563 479 1713 815 1342 492 491 815 802 1343 671 780 755 814 492 802 611
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 815 815 1366 575 479 1714 803 1355 491 491 803 815 1342 671 780 755 814 492 802 599
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 815 815 1366 575 479 1714 803 1355 491 479 815 815 1342 671 780 755 814 480 814 599
+page
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 815 815 1366 575 479 1714 803 1355 479 491 815 802 1355 671 780 755 814 480 814 599
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 934 529 946 529 946 528 947 529
+quefimdalinhaseguinte 85.1 815 815 1366 575 479 1702 815 1355 479 491 815 802 1343 671 779 756 814 480 802 611
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 934 529 946 529 946 528 947 529
+quefimdalinhaseguinte 85.1 815 815 1366 575 479 1702 815 1343 491 491 803 814 1343 671 779 756 802 492 802 611
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 934 529 946 529 946 528 947 529
+quefimdalinhaseguinte 85.1 815 803 1378 575 479 1702 815 1343 491 479 815 802 1355 659 790 755 803 491 803 611
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 946 529 934 529 946 529 946 528 947 529
+quefimdalinhaseguinte 85.1 803 803 1377 563 480 1713 803 1353 491 480 814 803 1353 660 779 755 803 491 802 599
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 946 529 934 529 934 528 947 528 947 528 946 529
+quefimdalinhaseguinte 85.1 803 803 1377 563 480 1713 803 1353 479 492 814 803 1353 660 779 755 803 491 802 599
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 946 529 934 529 946 529 934 528 947 528 947 528 946 529
+quefimdalinhaseguinte 85.1 803 803 1377 563 480 1713 803 1353 479 492 802 815 1353 660 779 755 803 491 802 599
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 934 529 946 529 946 529 934 528 947 528 947 528 946 529
+quefimdalinhaseguinte 85.1 803 803 1377 563 480 1702 815 1342 491 480 814 803 1353 660 779 755 803 491 803 598
+abababababababababababab 85.1 529 946 529 946 529 946 529 946 529 934 529 946 529 946 529 922 528 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 803 803 1377 563 480 1702 815 1342 491 480 814 803 1353 660 779 743 815 479 815 598
+abababababababababababab 85.1 529 946 529 946 529 946 529 934 529 946 529 946 529 934 529 934 528 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 803 803 1377 563 480 1702 803 1354 479 492 814 803 1353 660 779 743 815 479 802 599
+abababababababababababab 85.1 529 946 529 946 529 946 529 934 529 946 529 934 529 946 529 934 528 946 529 946 529 946 516
+quefimdalinhaseguinte 85.1 803 803 1366 576 479 1702 803 1353 479 492 802 815 1353 660 779 743 815 479 802 599
+abababababababababababab 85.1 529 946 529 946 529 946 529 934 529 946 529 934 529 946 529 921 529 946 529 946 529 946 529
+quefimdalinhaseguinte 85.1 803 803 1366 576 479 1702 803 1353 479 479 815 803 1353 659 780 743 815 479 802 599
+abababababababababababab 85.1 529 946 529 946 529 934 529 946 529 934 529 946 529 934 528 934 529 946 529 946 529 934 529
+quefimdalinhaseguinte 85.1 803 803 1366 576 479 1702 803 1342 491 479 815 803 1353 659 780 743 815 479 802 599
+abababababababababababab 85.1 529 946 529 946 529 934 529 946 529 934 529 946 529 934 528 934 529 946 529 946 529 934 529
+quefimdalinhaseguinte 85.1 803 803 1366 576 479 1702 803 1342 479 491 803 815 1353 659 780 743 803 491 802 599
+abababababababababababab 85.1 529 946 529 946 529 934 529 946 529 934 529 946 529 934 528 934 516 947 529 946 529 934 529
+quefimdalinhaseguinte 85.1 803 803 1366 563 479 1703 815 1342 479 491 803 803 1353 659 780 743 802 492 802 599
+abababababababababababab 85.1 529 946 529 946 529 934 529 934 529 946 529 934 528 947 528 934 516 947 529 946 529 934 529
+quefimdalinhaseguinte 85.1 803 803 1366 563 479 1703 802 1354 479 479 815 803 1353 659 780 743 802 492 802 598
+abababababababababababab 85.1 529 946 529 946 529 934 529 934 529 946 529 934 528 934 529 946 516 947 529 946 529 934 529
+quefimdalinhaseguinte 85.1 803 803 1366 563 479 1703 802 1343 491 479 815 803 1353 659 780 743 802 492 802 599
+abababababababababababab 85.1 529 946 529 946 529 934 529 934 529 946 529 934 528 934 529 934 516 947 529 946 529 934 529
+quefimdalinhaseguinte 85.1 803 803 1366 563 479 1703 802 1343 491 479 803 815 1342 659 780 743 802 492 802 599
+abababababababababababab 85.1 529 934 529 934 529 934 529 934 528 934 529 945 529 934 529 934 539 935 528 934 529 934 529
+quefimdalinhaseguinte 85.1 803 803 1366 563 479 1703 802 1343 479 491 803 803 1353 659 780 743 802 479 803 598
+abababababababababababab 85.1 529 934 529 934 529 934 529 934 528 934 529 934 539 935 529 934 539 935 528 934 529 934 529
+quefimdalinhaseguinte 85.1 803 803 1366 563 479 1703 802 1343 479 491 803 803 1353 659 780 743 802 479 803 598
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 815 528 815 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 814 529 815 529 804 528 804 529 804 528 804 529 804 529 803 588 576
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3298 1451 1450 1788 1775 3285 1643 1751 1715 1775 1463 1775 1571
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 538 816 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 804 538 816 529 804 528 804 529 804 528 804 529 804 529 803 577 576
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3298 1451 1450 1788 1775 3285 1643 1751 1715 1775 1463 1775 1571
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 815 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 803 529 815 529 803 529 804 529 804 528 804 529 804 528 804 576 588
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3298 1451 1450 1788 1775 3285 1643 1751 1715 1775 1463 1775 1571
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 815 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 803 529 815 529 803 529 804 529 804 528 804 529 804 528 804 576 577
+@+ 100 2
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3286 1450 1451 1775 1788 3285 1643 1751 1714 1776 1450 1775 1572
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 815 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 803 529 815 529 803 529 804 529 804 528 804 529 804 528 804 576 577
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3286 1450 1451 1775 1788 3285 1631 1751 1714 1775 1451 1775 1571
+page
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 815 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 803 529 815 529 803 529 804 529 804 528 804 529 804 528 804 576 577
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3286 1450 1451 1775 1776 3285 1643 1751 1714 1775 1451 1775 1571
+@+ 108 2
+@+ 110 2
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 804 529 804 528 804 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 804 528 804 529 803 529 804 576 577
+@+ 113 2
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3274 1450 1451 1775 1775 3286 1643 1751 1714 1775 1451 1775 1571
+@+ 116 2
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 804 529 804 528 804 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 803 529 804 529 804 528 804 529 803 529 804 576 577
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3274 1450 1451 1775 1775 3286 1631 1750 1715 1775 1451 1775 1571
+@+ 120 2
+@+ 122 2
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 792 529 804 528 804 529 804 528 804 529 804 528 804 529 804 529 803 529 792 528 804 529 804 529 803 529 804 528 804 529 804 576 576
+@+ 125 2
+@+ 127 2
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3262 1450 1451 1775 1775 3286 1630 1751 1715 1775 1451 1775 1571
+@+ 130 2
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 792 529 804 528 804 529 804 528 804 529 804 528 804 529 804 529 803 529 792 528 804 529 804 529 803 529 804 528 804 529 804 576 576
+fimdalinhaseguinte 85.1 1535 1451 3645 1775 3262 1450 1451 1775 1775 3286 1618 1751 1715 1775 1451 1775 1571
+ababababababababababababababababababababababababque 85.1 529 804 529 804 528 804 529 803 529 804 529 804 528 804 529 804 528 792 529 804 528 804 529 804 528 804 529 804 528 804 529 804 529 803 529 792 528 804 529 804 529 803 529 804 528 804 529 804 576 564
+fimdalinhaseguinte 85.1 1535 1451 3645 1763 3274 1450 1451 1775 1775 3286 1618 1751 1715 1775 1451 1775 1571
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 887 529 886 529 887 528 875 515 888 529 886 529 887 529 886 529 886 529 887 529 886 529 886 529 862 529 887 529 886 529 886 529 887 528 887 529 886 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1162 3057 1487 2709 1163 1162 1487 1488 2721 1342 1463 1426 1488 1162 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 887 529 886 529 887 528 875 515 888 529 886 529 887 529 886 529 886 529 887 529 886 529 874 529 874 529 887 529 886 529 886 529 887 528 887 529 886 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1162 3057 1487 2709 1163 1162 1487 1488 2709 1342 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 887 529 886 529 875 528 887 515 888 529 886 529 887 529 886 529 886 529 887 529 874 529 886 529 874 529 887 529 886 529 886 529 887 528 887 529 886 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1162 3057 1487 2709 1163 1162 1487 1488 2709 1342 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 887 529 874 529 887 528 887 515 888 529 886 529 887 529 886 529 886 529 887 529 874 529 886 529 874 529 887 529 886 529 886 529 887 528 887 529 874 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1162 3057 1487 2709 1163 1162 1487 1488 2709 1342 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 887 529 874 529 887 528 887 515 888 529 886 529 887 529 886 529 886 529 875 528 887 529 886 529 874 529 887 529 886 529 886 529 887 528 887 529 874 529
+@+ 145 2
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1162 3057 1487 2709 1163 1162 1487 1488 2709 1342 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 875 529 886 529 887 528 887 515 888 529 886 529 887 529 886 529 886 529 875 528 887 529 886 529 862 529 887 528 887 529 886 529 887 528 875 529 886 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1162 3046 1487 2709 1163 1162 1487 1487 2710 1342 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 875 529 886 529 887 528 875 515 888 529 886 529 887 528 887 529 874 529 886 529 887 529 886 529 862 529 886 529 887 529 886 529 886 529 875 528 887 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1162 3046 1487 2709 1163 1162 1487 1487 2697 1343 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 875 529 886 529 887 528 875 515 888 529 886 529 887 528 887 529 874 529 886 529 887 529 874 529 874 529 886 529 887 529 886 529 886 529 875 528 887 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1162 3046 1487 2709 1163 1162 1487 1487 2697 1343 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 887 528 875 529 886 529 874 529 887 515 888 529 886 529 887 528 887 529 874 529 886 529 887 529 874 529 874 529 886 529 887 529 886 529 886 529 875 528 887 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1150 3057 1487 2709 1163 1162 1487 1487 2697 1343 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 875 528 887 529 886 529 874 529 887 515 888 529 886 529 887 528 887 529 874 529 886 529 875 528 887 529 874 529 886 529 887 529 886 529 874 529 887 528 887 516
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1150 3057 1487 2709 1163 1162 1487 1487 2697 1343 1463 1426 1487 1163 1487 1283
+page
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 875 528 887 529 886 529 874 529 887 515 888 529 886 529 887 528 875 529 886 529 886 529 875 528 887 529 874 529 886 529 887 529 886 529 874 529 887 528 887 516
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1150 3057 1487 2709 1163 1162 1487 1487 2697 1343 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 875 528 887 529 886 529 874 529 887 515 888 529 886 529 887 528 875 529 886 529 886 529 875 528 887 529 862 529 886 529 887 528 887 529 874 529 886 529 887 529
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1150 3057 1487 2709 1163 1162 1487 1487 2697 1343 1463 1426 1487 1163 1487 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 875 528 887 529 874 529 886 529 887 515 888 529 886 529 887 528 875 529 886 529 874 529 887 528 887 529 862 529 886 529 887 528 887 529 874 529 886 529 875 528
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1150 3046 1487 2709 1163 1162 1487 1487 2697 1343 1463 1426 1487 1163 1487 1270
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 875 528 887 529 874 529 886 529 875 515 888 529 886 529 886 529 875 528 887 529 874 529 887 528 887 529 862 529 886 529 886 529 887 529 874 529 886 529 875 528
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1150 3046 1487 2709 1163 1162 1487 1487 2685 1343 1462 1427 1487 1162 1488 1270
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 886 529 875 528 887 529 874 529 886 529 875 515 888 529 886 529 886 529 875 528 887 529 874 529 887 528 875 529 874 529 886 529 886 529 887 529 874 529 886 529 875 528
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1150 3046 1487 2709 1163 1162 1487 1487 2685 1343 1462 1427 1487 1162 1488 1270
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 874 529 887 528 887 529 874 529 886 529 875 515 888 529 886 529 886 529 875 528 887 529 874 529 887 528 875 529 874 529 886 529 886 529 875 528 887 529 886 529 875 528
+quefimdalinhaseguinte 85.1 1488 1487 2733 1247 1150 3046 1487 2709 1163 1162 1487 1487 2685 1343 1462 1427 1487 1162 1475 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 874 529 887 528 875 529 886 529 874 529 887 515 888 529 886 529 886 529 875 528 887 529 874 529 887 528 875 529 874 529 886 529 886 529 875 528 887 529 874 529 887 528
+quefimdalinhaseguinte 85.1 1488 1487 2733 1236 1150 3057 1487 2709 1163 1162 1487 1475 2697 1343 1462 1427 1487 1162 1475 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 874 529 887 528 875 529 886 529 874 529 887 515 888 529 886 529 874 529 887 528 875 529 886 529 874 529 887 529 874 529 886 529 886 529 875 528 887 529 874 529 887 515
+quefimdalinhaseguinte 85.1 1488 1487 2721 1246 1151 3057 1487 2709 1162 1163 1487 1475 2697 1343 1462 1427 1487 1162 1475 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 874 529 887 528 875 529 886 529 874 529 887 515 888 529 886 529 874 529 887 528 875 529 886 529 874 529 887 529 862 528 887 529 886 529 875 528 887 529 874 529 886 529
+quefimdalinhaseguinte 85.1 1488 1487 2721 1246 1151 3057 1487 2709 1162 1163 1487 1475 2697 1343 1462 1427 1487 1162 1475 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 874 529 887 528 875 529 886 529 874 529 887 515 888 529 886 529 874 529 887 528 875 529 886 529 874 529 887 529 862 528 887 529 886 529 875 528 887 529 874 529 886 516
+quefimdalinhaseguinte 85.1 1488 1487 2721 1246 1151 3046 1487 2709 1163 1150 1487 1487 2685 1342 1463 1427 1487 1162 1475 1283
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 874 529 887 528 875 529 886 529 874 529 874 516 888 528 887 529 874 529 887 528 875 529 886 529 874 529 874 529 875 528 887 529 886 529 874 529 887 529 874 529 886 529
+quefimdalinhaseguinte 85.1 1488 1487 2721 1246 1151 3046 1487 2709 1150 1163 1487 1487 2685 1342 1463 1427 1487 1150 1487 1271
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 874 529 887 528 875 529 874 529 886 529 874 516 888 528 887 529 874 529 887 528 875 529 886 529 874 529 874 529 875 528 887 529 886 529 874 529 887 529 874 529 874 529
+quefimdalinhaseguinte 85.1 1488 1487 2721 1246 1151 3046 1487 2709 1150 1163 1487 1487 2685 1342 1463 1427 1475 1162 1487 1271
+abababababababababababababababababababababababab 85.1 529 887 528 887 529 874 529 887 528 875 529 874 529 886 529 874 516 888 528 887 529 874 529 887 528 875 529 874 529 886 529 874 529 875 528 887 529 886 529 874 529 887 529 874 529 874 529
+quefimdalinhaseguinte 85.1 1488 1487 2721 1246 1151 3046 1487 2709 1150 1163 1487 1487 2685 1342 1463 1427 1475 1162 1487 1271
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 815 529 814 529 815 529 814 529 804 529 803 529 815 529 815 528 815 529 815 528 815 529 815 529 803
+fimdalinhaseguinte 85.1 960 863 2482 1187 2120 875 863 1199 1187 2121 1043 1175 1139 1187 874 1187 995
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 815 529 814 529 815 529 803 529 815 529 803 529 815 529 815 528 815 529 815 528 815 529 815 529 803
+fimdalinhaseguinte 85.1 960 863 2482 1187 2120 864 874 1199 1187 2121 1043 1175 1127 1199 874 1187 995
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 815 529 814 529 815 529 802 529 815 529 803 529 815 529 814 529 815 529 815 528 815 529 815 529 802
+fimdalinhaseguinte 85.1 960 863 2482 1187 2120 864 874 1199 1187 2121 1043 1175 1127 1199 874 1187 982
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 815 529 814 529 803 528 815 529 815 529 803 529 815 529 814 529 815 529 815 528 815 529 803 528 804
+fimdalinhaseguinte 85.1 948 863 2470 1199 2109 875 874 1187 1199 2110 1043 1175 1127 1199 863 1199 982
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 815 529 803 529 815 529 814 529 815 529 791 529 815 529 814 529 815 529 815 528 804 529 815 529 814
+fimdalinhaseguinte 85.1 948 863 2470 1199 2109 875 863 1199 1199 2110 1043 1162 1140 1199 863 1187 982
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 815 529 802 529 815 528 815 529 804 529 803 529 815 529 814 529 815 529 815 528 803 529 815 528 804
+fimdalinhaseguinte 85.1 948 863 2470 1199 2109 875 863 1199 1199 2110 1043 1162 1140 1186 875 1187 982
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 815 529 802 529 815 528 815 529 803 529 803 529 815 529 814 529 815 529 815 528 803 529 814 529 804
+fimdalinhaseguinte 85.1 948 863 2470 1186 2121 864 874 1199 1199 2110 1043 1162 1140 1186 875 1187 982
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 804 528 815 529 815 529 802 529 815 529 803 529 815 529 814 529 815 529 804 528 815 529 815 529 802
+fimdalinhaseguinte 85.1 948 863 2470 1186 2122 864 874 1187 1199 2109 1044 1162 1140 1186 875 1187 982
+ababababababababababababababababe 85.1 529 815 529 815 528 815 529 802 529 815 529 815 528 803 529 815 529 803 529 815 529 814 529 815 529 802 529 815 529 814 529 792
+fimdalinhaseguinte 85.1 948 863 2470 1186 2122 864 874 1187 1199 2109 1044 1162 1140 1186 875 1187 982
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 863 528 863 529 862 528 863 529 850 528 863 529 862 528 863 529 862 529 862 529 862 529
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1103 1091 1918 947 1066 1031 1103 768 1090 887
+@+ 205 2
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 863 528 863 529 862 528 863 529 850 528 863 529 862 528 863 529 862 529 862 529 862 529
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1103 1091 1918 947 1066 1031 1091 780 1090 887
+@+ 209 2
+page
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 863 528 863 529 862 528 851 528 863 528 863 529 862 528 863 529 862 529 862 529 862 529
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1091 1091 1917 948 1066 1031 1091 767 1091 887
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 863 528 863 529 850 528 863 528 851 528 862 529 863 528 863 528 863 528 863 529 850 528
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1091 1091 1917 948 1066 1031 1091 767 1091 887
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 863 528 850 529 863 528 863 528 851 528 862 529 863 528 863 528 863 528 850 529 863 528
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1091 1091 1917 948 1066 1031 1091 767 1091 887
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 863 528 850 529 863 528 863 528 851 528 862 529 863 528 863 528 851 528 862 529 863 528
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1091 1091 1917 948 1066 1031 1091 767 1091 887
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 851 528 862 529 863 528 863 528 851 528 862 529 863 528 863 528 851 528 862 529 863 528
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1079 1091 1917 947 1067 1031 1091 767 1091 886
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 851 528 862 529 863 528 850 529 850 529 862 529 862 529 862 529 850 529 862 529 862 529
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1079 1091 1917 947 1067 1031 1091 767 1091 886
+abababababababababababababababab 85.1 529 862 529 862 529 863 528 863 528 851 528 862 529 850 529 862 529 850 529 862 529 862 529 850 529 862 529 862 529 850 529
+efimdalinhaseguinte 85.1 1941 851 768 2277 1091 1918 767 767 1079 1091 1917 947 1067 1031 1091 767 1091 886
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 259.44 11.04 ababababababababababababque
+l 94.7 = 259.32 = fimdalinhaseguinte
+l 108.14 = 259.44 = ababababababababababababque
+l 121.58 = 259.18 = fimdalinhaseguinte
+l 135.02 = 259.44 = ababababababababababababque
+l 148.46 = 259.19 = fimdalinhaseguinte
+l 161.9 = 259.32 = ababababababababababababque
+l 175.34 = 259.18 = fimdalinhaseguinte
+l 188.66 = 259.32 = ababababababababababababque
+l 202.1 = 258.94 = fimdalinhaseguinte
+l 215.54 = 259.05 = ababababababababababababque
+l 228.98 = 258.81 = fimdalinhaseguinte
+l 242.42 = 258.94 = ababababababababababababque
+l 255.86 = 258.8 = fimdalinhaseguinte
+l 269.33 = 258.94 = ababababababababababababque
+l 282.77 = 258.69 = fimdalinhaseguinte
+l 296.21 = 258.94 = ababababababababababababque
+l 309.65 = 258.58 = fimdalinhaseguinte
+l 322.97 = 258.83 = ababababababababababababque
+l 336.41 = 258.58 = fimdalinhaseguinte
+l 349.85 = 258.83 = ababababababababababababque
+l 363.29 = 258.6 = fimdalinhaseguinte
+l 376.73 = 258.83 = ababababababababababababque
+l 390.17 = 258.47 = fimdalinhaseguinte
+l 403.61 = 258.71 = ababababababababababababque
+l 417.05 = 258.47 = fimdalinhaseguinte
+l 430.49 = 258.71 = ababababababababababababque
+l 443.95 = 258.47 = fimdalinhaseguinte
+l 457.27 = 258.71 = ababababababababababababque
+l 470.71 = 258.35 = fimdalinhaseguinte
+l 484.15 = 258.71 = ababababababababababababque
+l 497.59 = 258.23 = fimdalinhaseguinte
+l 511.03 = 258.59 = ababababababababababababque
+l 524.47 = 258.22 = fimdalinhaseguinte
+l 537.91 = 258.59 = ababababababababababababque
+l 551.35 = 258.22 = fimdalinhaseguinte
+l 564.79 = 258.47 = ababababababababababababque
+l 578.23 = 258.11 = fimdalinhaseguinte
+l 591.55 = 258.47 = ababababababababababababque
+l 604.99 = 258.11 = fimdalinhaseguinte
+l 618.46 = 258.27 = abababababababababababab
+l 631.9 = 258.17 = quefimdalinhaseguinte
+l 645.34 = 258.16 = abababababababababababab
+l 658.78 = 258.18 = quefimdalinhaseguinte
+l 672.22 = 258.16 = abababababababababababab
+l 685.66 = 258.18 = quefimdalinhaseguinte
+l 699.1 = 258.16 = abababababababababababab
+l 712.54 = 258.07 = quefimdalinhaseguinte
+l 725.86 = 258.03 = abababababababababababab
+l 739.3 = 257.96 = quefimdalinhaseguinte
+l 752.74 = 258.03 = abababababababababababab
+l 766.18 = 257.96 = quefimdalinhaseguinte
+page 595.32 841.92
+l 81.24 = 258.03 = abababababababababababab
+l 94.7 = 257.96 = quefimdalinhaseguinte
+l 108.14 = 257.91 = abababababababababababab
+l 121.58 = 257.84 = quefimdalinhaseguinte
+l 135.02 = 257.91 = abababababababababababab
+l 148.46 = 257.84 = quefimdalinhaseguinte
+l 161.9 = 257.91 = abababababababababababab
+l 175.34 = 257.82 = quefimdalinhaseguinte
+l 188.66 = 257.91 = abababababababababababab
+l 202.1 = 257.44 = quefimdalinhaseguinte
+l 215.54 = 257.79 = abababababababababababab
+l 228.98 = 257.44 = quefimdalinhaseguinte
+l 242.42 = 257.79 = abababababababababababab
+l 255.86 = 257.44 = quefimdalinhaseguinte
+l 269.33 = 257.79 = abababababababababababab
+l 282.77 = 257.34 = quefimdalinhaseguinte
+l 296.21 = 257.67 = abababababababababababab
+l 309.65 = 257.34 = quefimdalinhaseguinte
+l 322.97 = 257.67 = abababababababababababab
+l 336.41 = 257.22 = quefimdalinhaseguinte
+l 349.85 = 257.54 = abababababababababababab
+l 363.29 = 257.22 = quefimdalinhaseguinte
+l 376.73 = 257.55 = abababababababababababab
+l 390.17 = 257.1 = quefimdalinhaseguinte
+l 403.61 = 257.43 = abababababababababababab
+l 417.05 = 257.11 = quefimdalinhaseguinte
+l 430.49 = 257.43 = abababababababababababab
+l 443.95 = 257.11 = quefimdalinhaseguinte
+l 457.27 = 257.31 = abababababababababababab
+l 470.71 = 256.99 = quefimdalinhaseguinte
+l 484.15 = 257.31 = abababababababababababab
+l 497.59 = 256.97 = quefimdalinhaseguinte
+l 511.03 = 257.31 = abababababababababababab
+l 524.47 = 256.99 = quefimdalinhaseguinte
+l 537.91 = 257.18 = abababababababababababab
+l 551.35 = 256.88 = quefimdalinhaseguinte
+l 564.79 = 256.92 = abababababababababababab
+l 578.23 = 256.74 = quefimdalinhaseguinte
+l 591.55 = 256.92 = abababababababababababab
+l 604.99 = 256.74 = quefimdalinhaseguinte
+l 618.46 = 422.08 = ababababababababababababababababababababababababque
+l 631.9 = 421.65 = fimdalinhaseguinte
+l 645.34 = 421.97 = ababababababababababababababababababababababababque
+l 658.78 = 421.65 = fimdalinhaseguinte
+l 672.22 = 421.86 = ababababababababababababababababababababababababque
+l 685.66 = 421.65 = fimdalinhaseguinte
+l 699.1 = 421.75 = ababababababababababababababababababababababababque
+l 712.54 = 421.65 = fimdalinhaseguinte
+l 725.86 = 421.75 = ababababababababababababababababababababababababque
+l 739.3 = 421.4 = fimdalinhaseguinte
+l 752.74 = 421.75 = ababababababababababababababababababababababababque
+l 766.18 = 421.28 = fimdalinhaseguinte
+page 595.32 841.92
+l 81.24 = 421.75 = ababababababababababababababababababababababababque
+l 94.7 = 421.28 = fimdalinhaseguinte
+l 108.14 = 421.75 = ababababababababababababababababababababababababque
+l 121.58 = 421.28 = fimdalinhaseguinte
+l 135.02 = 421.75 = ababababababababababababababababababababababababque
+l 148.46 = 421.28 = fimdalinhaseguinte
+l 161.9 = 421.53 = ababababababababababababababababababababababababque
+l 175.34 = 421.28 = fimdalinhaseguinte
+l 188.66 = 421.53 = ababababababababababababababababababababababababque
+l 202.1 = 421.16 = fimdalinhaseguinte
+l 215.54 = 421.53 = ababababababababababababababababababababababababque
+l 228.98 = 421.16 = fimdalinhaseguinte
+l 242.42 = 421.53 = ababababababababababababababababababababababababque
+l 255.86 = 421.04 = fimdalinhaseguinte
+l 269.33 = 421.53 = ababababababababababababababababababababababababque
+l 282.77 = 421.04 = fimdalinhaseguinte
+l 296.21 = 421.53 = ababababababababababababababababababababababababque
+l 309.65 = 421.04 = fimdalinhaseguinte
+l 322.97 = 421.28 = ababababababababababababababababababababababababque
+l 336.41 = 421.04 = fimdalinhaseguinte
+l 349.85 = 421.28 = ababababababababababababababababababababababababque
+l 363.29 = 421.04 = fimdalinhaseguinte
+l 376.73 = 421.28 = ababababababababababababababababababababababababque
+l 390.17 = 420.92 = fimdalinhaseguinte
+l 403.61 = 421.28 = ababababababababababababababababababababababababque
+l 417.05 = 420.92 = fimdalinhaseguinte
+l 430.49 = 421.28 = ababababababababababababababababababababababababque
+l 443.95 = 420.8 = fimdalinhaseguinte
+l 457.27 = 421.16 = ababababababababababababababababababababababababque
+l 470.71 = 420.8 = fimdalinhaseguinte
+l 484.15 = 420.83 = abababababababababababababababababababababababab
+l 497.59 = 420.61 = quefimdalinhaseguinte
+l 511.03 = 420.83 = abababababababababababababababababababababababab
+l 524.47 = 420.49 = quefimdalinhaseguinte
+l 537.91 = 420.83 = abababababababababababababababababababababababab
+l 551.35 = 420.49 = quefimdalinhaseguinte
+l 564.79 = 420.71 = abababababababababababababababababababababababab
+l 578.23 = 420.49 = quefimdalinhaseguinte
+l 591.55 = 420.71 = abababababababababababababababababababababababab
+l 604.99 = 420.49 = quefimdalinhaseguinte
+l 618.46 = 420.71 = abababababababababababababababababababababababab
+l 631.9 = 420.49 = quefimdalinhaseguinte
+l 645.34 = 420.59 = abababababababababababababababababababababababab
+l 658.78 = 420.38 = quefimdalinhaseguinte
+l 672.22 = 420.47 = abababababababababababababababababababababababab
+l 685.66 = 420.26 = quefimdalinhaseguinte
+l 699.1 = 420.47 = abababababababababababababababababababababababab
+l 712.54 = 420.26 = quefimdalinhaseguinte
+l 725.86 = 420.47 = abababababababababababababababababababababababab
+l 739.3 = 420.25 = quefimdalinhaseguinte
+l 752.74 = 420.33 = abababababababababababababababababababababababab
+l 766.18 = 420.25 = quefimdalinhaseguinte
+page 595.32 841.92
+l 81.24 = 420.33 = abababababababababababababababababababababababab
+l 94.7 = 420.25 = quefimdalinhaseguinte
+l 108.14 = 420.34 = abababababababababababababababababababababababab
+l 121.58 = 420.25 = quefimdalinhaseguinte
+l 135.02 = 420.22 = abababababababababababababababababababababababab
+l 148.46 = 420.01 = quefimdalinhaseguinte
+l 161.9 = 420.1 = abababababababababababababababababababababababab
+l 175.34 = 419.89 = quefimdalinhaseguinte
+l 188.66 = 420.1 = abababababababababababababababababababababababab
+l 202.1 = 419.89 = quefimdalinhaseguinte
+l 215.54 = 420.1 = abababababababababababababababababababababababab
+l 228.98 = 419.89 = quefimdalinhaseguinte
+l 242.42 = 420.1 = abababababababababababababababababababababababab
+l 255.86 = 419.89 = quefimdalinhaseguinte
+l 269.33 = 419.97 = abababababababababababababababababababababababab
+l 282.77 = 419.88 = quefimdalinhaseguinte
+l 296.21 = 419.98 = abababababababababababababababababababababababab
+l 309.65 = 419.88 = quefimdalinhaseguinte
+l 322.97 = 419.85 = abababababababababababababababababababababababab
+l 336.41 = 419.65 = quefimdalinhaseguinte
+l 349.85 = 419.86 = abababababababababababababababababababababababab
+l 363.29 = 419.53 = quefimdalinhaseguinte
+l 376.73 = 419.74 = abababababababababababababababababababababababab
+l 390.17 = 419.53 = quefimdalinhaseguinte
+l 403.61 = 419.74 = abababababababababababababababababababababababab
+l 417.05 = 419.53 = quefimdalinhaseguinte
+l 430.49 = 304.83 = ababababababababababababababababe
+l 443.95 = 304.76 = fimdalinhaseguinte
+l 457.27 = 304.83 = ababababababababababababababababe
+l 470.71 = 304.76 = fimdalinhaseguinte
+l 484.15 = 304.81 = ababababababababababababababababe
+l 497.59 = 304.63 = fimdalinhaseguinte
+l 511.03 = 304.7 = ababababababababababababababababe
+l 524.47 = 304.41 = fimdalinhaseguinte
+l 537.91 = 304.71 = ababababababababababababababababe
+l 551.35 = 304.3 = fimdalinhaseguinte
+l 564.79 = 304.59 = ababababababababababababababababe
+l 578.23 = 304.29 = fimdalinhaseguinte
+l 591.55 = 304.58 = ababababababababababababababababe
+l 604.99 = 304.28 = fimdalinhaseguinte
+l 618.46 = 304.59 = ababababababababababababababababe
+l 631.9 = 304.17 = fimdalinhaseguinte
+l 645.34 = 304.46 = ababababababababababababababababe
+l 658.78 = 304.17 = fimdalinhaseguinte
+l 672.22 = 304.33 = abababababababababababababababab
+l 685.66 = 304.03 = efimdalinhaseguinte
+l 699.1 = 304.33 = abababababababababababababababab
+l 712.54 = 304.03 = efimdalinhaseguinte
+l 725.86 = 304.33 = abababababababababababababababab
+l 739.3 = 304.03 = efimdalinhaseguinte
+l 752.74 = 304.33 = abababababababababababababababab
+l 766.18 = 304.03 = efimdalinhaseguinte
+page 595.32 841.92
+l 81.24 = 304.33 = abababababababababababababababab
+l 94.7 = 303.78 = efimdalinhaseguinte
+l 108.14 = 304.08 = abababababababababababababababab
+l 121.58 = 303.78 = efimdalinhaseguinte
+l 135.02 = 304.08 = abababababababababababababababab
+l 148.46 = 303.78 = efimdalinhaseguinte
+l 161.9 = 304.08 = abababababababababababababababab
+l 175.34 = 303.78 = efimdalinhaseguinte
+l 188.66 = 304.08 = abababababababababababababababab
+l 202.1 = 303.66 = efimdalinhaseguinte
+l 215.54 = 303.96 = abababababababababababababababab
+l 228.98 = 303.66 = efimdalinhaseguinte
+l 242.42 = 303.84 = abababababababababababababababab
+l 255.86 = 303.66 = efimdalinhaseguinte
+
+=== m-jdist-liberationsans
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < m-jdist-carlito
+@@ 7 1
+<w:ind w:left="0" w:right="4572"/>
+@@ 16 1
+<w:ind w:left="0" w:right="4573"/>
+@@ 25 1
+<w:ind w:left="0" w:right="4574"/>
+@@ 34 1
+<w:ind w:left="0" w:right="4575"/>
+@@ 43 1
+<w:ind w:left="0" w:right="4576"/>
+@@ 52 1
+<w:ind w:left="0" w:right="4577"/>
+@@ 61 1
+<w:ind w:left="0" w:right="4578"/>
+@@ 70 1
+<w:ind w:left="0" w:right="4579"/>
+@@ 79 1
+<w:ind w:left="0" w:right="4580"/>
+@@ 88 1
+<w:ind w:left="0" w:right="4581"/>
+@@ 97 1
+<w:ind w:left="0" w:right="4582"/>
+@@ 106 1
+<w:ind w:left="0" w:right="4583"/>
+@@ 115 1
+<w:ind w:left="0" w:right="4584"/>
+@@ 124 1
+<w:ind w:left="0" w:right="4585"/>
+@@ 133 1
+<w:ind w:left="0" w:right="4586"/>
+@@ 142 1
+<w:ind w:left="0" w:right="4587"/>
+@@ 151 1
+<w:ind w:left="0" w:right="4588"/>
+@@ 160 1
+<w:ind w:left="0" w:right="4589"/>
+@@ 169 1
+<w:ind w:left="0" w:right="4590"/>
+@@ 178 1
+<w:ind w:left="0" w:right="4591"/>
+@@ 187 1
+<w:ind w:left="0" w:right="4592"/>
+@@ 196 1
+<w:ind w:left="0" w:right="4593"/>
+@@ 205 1
+<w:ind w:left="0" w:right="4594"/>
+@@ 214 1
+<w:ind w:left="0" w:right="4595"/>
+@@ 223 1
+<w:ind w:left="0" w:right="4596"/>
+@@ 232 1
+<w:ind w:left="0" w:right="4597"/>
+@@ 241 1
+<w:ind w:left="0" w:right="4598"/>
+@@ 250 1
+<w:ind w:left="0" w:right="4599"/>
+@@ 259 1
+<w:ind w:left="0" w:right="4600"/>
+@@ 268 1
+<w:ind w:left="0" w:right="4601"/>
+@@ 277 1
+<w:ind w:left="0" w:right="4602"/>
+@@ 286 1
+<w:ind w:left="0" w:right="4603"/>
+@@ 295 1
+<w:ind w:left="0" w:right="4604"/>
+@@ 304 1
+<w:ind w:left="0" w:right="4605"/>
+@@ 313 1
+<w:ind w:left="0" w:right="4606"/>
+@@ 322 1
+<w:ind w:left="0" w:right="4607"/>
+@@ 331 1
+<w:ind w:left="0" w:right="4608"/>
+@@ 340 1
+<w:ind w:left="0" w:right="4609"/>
+@@ 349 1
+<w:ind w:left="0" w:right="4610"/>
+@@ 358 1
+<w:ind w:left="0" w:right="4611"/>
+@@ 367 1
+<w:ind w:left="0" w:right="4612"/>
+@@ 376 1
+<w:ind w:left="0" w:right="4613"/>
+@@ 385 1
+<w:ind w:left="0" w:right="4614"/>
+@@ 394 1
+<w:ind w:left="0" w:right="4615"/>
+@@ 403 1
+<w:ind w:left="0" w:right="4616"/>
+@@ 412 1
+<w:ind w:left="0" w:right="4617"/>
+@@ 421 1
+<w:ind w:left="0" w:right="4618"/>
+@@ 424 0
+@+ 415 6
+<w:ind w:left="0" w:right="4619"/>
+</w:pPr>
+@+ 414 7
+<w:ind w:left="0" w:right="4620"/>
+</w:pPr>
+@+ 414 7
+<w:ind w:left="0" w:right="4621"/>
+</w:pPr>
+@+ 414 7
+<w:ind w:left="0" w:right="4622"/>
+</w:pPr>
+@+ 414 7
+<w:ind w:left="0" w:right="899"/>
+</w:pPr>
+<w:r>
+@@ 430 1
+<w:ind w:left="0" w:right="900"/>
+@@ 439 1
+<w:ind w:left="0" w:right="901"/>
+@@ 448 1
+<w:ind w:left="0" w:right="902"/>
+@@ 457 1
+<w:ind w:left="0" w:right="903"/>
+@@ 466 1
+<w:ind w:left="0" w:right="904"/>
+@@ 475 1
+<w:ind w:left="0" w:right="905"/>
+@@ 484 1
+<w:ind w:left="0" w:right="906"/>
+@@ 493 1
+<w:ind w:left="0" w:right="907"/>
+@@ 502 1
+<w:ind w:left="0" w:right="908"/>
+@@ 511 1
+<w:ind w:left="0" w:right="909"/>
+@@ 520 1
+<w:ind w:left="0" w:right="910"/>
+@@ 529 1
+<w:ind w:left="0" w:right="911"/>
+@@ 538 1
+<w:ind w:left="0" w:right="912"/>
+@@ 547 1
+<w:ind w:left="0" w:right="913"/>
+@@ 556 1
+<w:ind w:left="0" w:right="914"/>
+@@ 565 1
+<w:ind w:left="0" w:right="915"/>
+@@ 574 1
+<w:ind w:left="0" w:right="916"/>
+@@ 583 1
+<w:ind w:left="0" w:right="917"/>
+@@ 592 1
+<w:ind w:left="0" w:right="918"/>
+@@ 601 1
+<w:ind w:left="0" w:right="919"/>
+@@ 610 1
+<w:ind w:left="0" w:right="920"/>
+@@ 619 1
+<w:ind w:left="0" w:right="921"/>
+@@ 628 1
+<w:ind w:left="0" w:right="922"/>
+@@ 637 1
+<w:ind w:left="0" w:right="923"/>
+@@ 646 1
+<w:ind w:left="0" w:right="924"/>
+@@ 655 1
+<w:ind w:left="0" w:right="925"/>
+@@ 664 1
+<w:ind w:left="0" w:right="926"/>
+@@ 673 1
+<w:ind w:left="0" w:right="927"/>
+@@ 682 1
+<w:ind w:left="0" w:right="928"/>
+@@ 691 1
+<w:ind w:left="0" w:right="929"/>
+@@ 700 1
+<w:ind w:left="0" w:right="930"/>
+@@ 709 1
+<w:ind w:left="0" w:right="931"/>
+@@ 718 1
+<w:ind w:left="0" w:right="932"/>
+@@ 727 1
+<w:ind w:left="0" w:right="933"/>
+@@ 736 1
+<w:ind w:left="0" w:right="934"/>
+@@ 745 1
+<w:ind w:left="0" w:right="935"/>
+@@ 754 1
+<w:ind w:left="0" w:right="936"/>
+@@ 763 1
+<w:ind w:left="0" w:right="937"/>
+@@ 772 1
+<w:ind w:left="0" w:right="938"/>
+@@ 781 1
+<w:ind w:left="0" w:right="939"/>
+@@ 790 1
+<w:ind w:left="0" w:right="940"/>
+@@ 799 1
+<w:ind w:left="0" w:right="941"/>
+@@ 808 1
+<w:ind w:left="0" w:right="942"/>
+@@ 817 1
+<w:ind w:left="0" w:right="943"/>
+@@ 826 1
+<w:ind w:left="0" w:right="944"/>
+@@ 829 0
+@+ 820 6
+<w:ind w:left="0" w:right="945"/>
+@+ 818 8
+<w:ind w:left="0" w:right="946"/>
+@+ 818 8
+<w:ind w:left="0" w:right="947"/>
+@+ 818 8
+<w:ind w:left="0" w:right="3532"/>
+</w:pPr>
+<w:r>
+@@ 835 1
+<w:ind w:left="0" w:right="3533"/>
+@@ 844 1
+<w:ind w:left="0" w:right="3534"/>
+@@ 853 1
+<w:ind w:left="0" w:right="3535"/>
+@@ 862 1
+<w:ind w:left="0" w:right="3536"/>
+@@ 871 1
+<w:ind w:left="0" w:right="3537"/>
+@@ 880 1
+<w:ind w:left="0" w:right="3538"/>
+@@ 889 1
+<w:ind w:left="0" w:right="3539"/>
+@@ 898 1
+<w:ind w:left="0" w:right="3540"/>
+@@ 907 1
+<w:ind w:left="0" w:right="3541"/>
+@@ 916 1
+<w:ind w:left="0" w:right="3542"/>
+@@ 925 1
+<w:ind w:left="0" w:right="3543"/>
+@@ 934 1
+<w:ind w:left="0" w:right="3544"/>
+@@ 943 1
+<w:ind w:left="0" w:right="3545"/>
+@@ 952 1
+<w:ind w:left="0" w:right="3546"/>
+@@ 961 1
+<w:ind w:left="0" w:right="3547"/>
+@@ 970 1
+<w:ind w:left="0" w:right="3548"/>
+@@ 979 1
+<w:ind w:left="0" w:right="3549"/>
+@@ 988 1
+<w:ind w:left="0" w:right="3550"/>
+@@ 997 1
+<w:ind w:left="0" w:right="3551"/>
+@+ 989 8
+<w:ind w:left="0" w:right="3552"/>
+@+ 989 8
+<w:ind w:left="0" w:right="3553"/>
+@+ 989 8
+<w:ind w:left="0" w:right="3554"/>
+--- !glyphs
+page
+ababababababababababababque 85.1 614 875 613 875 614 874 614 874 614 874 614 875 613 875 614 850 614 874 614 874 614 874 614 874 614 611
+fimdalinhaseguinte 85.1 768 694 2278 1066 1965 695 694 1066 1079 1977 1007 1067 1066 1067 694 1067 767
+ababababababababababababque 85.1 614 875 613 875 614 874 614 874 614 874 614 875 613 863 613 863 614 874 614 874 614 874 614 874 614 611
+fimdalinhaseguinte 85.1 768 694 2278 1066 1965 695 694 1066 1067 1977 1007 1067 1066 1066 695 1066 768
+ababababababababababababque 85.1 614 875 613 875 614 874 614 874 614 874 614 862 614 875 613 863 614 874 614 874 614 874 614 874 614 611
+fimdalinhaseguinte 85.1 768 694 2278 1066 1965 695 694 1066 1067 1977 1007 1067 1066 1066 695 1066 768
+ababababababababababababque 85.1 614 875 613 875 614 874 614 874 614 862 614 874 614 875 613 863 614 874 614 874 614 874 614 874 614 611
+fimdalinhaseguinte 85.1 768 694 2278 1066 1965 695 694 1066 1067 1977 1007 1067 1066 1066 695 1066 768
+ababababababababababababque 85.1 614 875 613 875 614 874 614 874 614 862 614 874 614 875 613 851 613 875 614 874 614 874 614 874 614 611
+fimdalinhaseguinte 85.1 768 694 2278 1066 1965 695 694 1066 1067 1965 1007 1066 1067 1066 695 1066 767
+ababababababababababababque 85.1 614 875 613 875 614 874 614 862 614 874 614 874 614 863 613 863 613 875 614 874 614 874 614 862 614 610
+fimdalinhaseguinte 85.1 768 694 2278 1066 1965 695 694 1066 1067 1965 1007 1066 1067 1066 695 1066 767
+ababababababababababababque 85.1 614 875 613 875 614 874 614 862 614 874 614 862 614 875 613 863 613 875 614 874 614 874 614 862 614 610
+fimdalinhaseguinte 85.1 768 694 2278 1066 1965 695 694 1066 1067 1965 1007 1066 1067 1066 695 1066 767
+ababababababababababababque 85.1 614 875 613 875 614 874 614 862 614 874 614 862 614 875 613 850 614 875 613 875 614 874 614 862 614 610
+fimdalinhaseguinte 85.1 768 694 2278 1066 1965 695 694 1066 1067 1953 1007 1066 1067 1066 695 1066 767
+@+ 16 2
+ababababababababababababque 85.1 614 875 613 875 614 862 614 874 614 862 614 874 614 862 614 862 614 875 613 875 614 862 614 874 614 610
+fimdalinhaseguinte 85.1 768 694 2278 1066 1954 695 694 1067 1066 1965 1007 1066 1067 1066 695 1066 768
+@+ 20 2
+ababababababababababababque 85.1 614 875 613 875 614 862 614 874 614 862 614 862 614 874 614 850 614 874 614 875 613 863 614 874 614 610
+fimdalinhaseguinte 85.1 768 694 2278 1066 1954 695 694 1067 1066 1953 1007 1066 1067 1066 695 1066 767
+ababababababababababababque 85.1 614 875 613 875 614 862 614 862 614 874 614 862 614 874 614 850 614 874 614 875 613 863 614 862 614 610
+fimdalinhaseguinte 85.1 768 694 2278 1066 1954 695 694 1067 1066 1953 1007 1066 1067 1066 695 1066 767
+ababababababababababababque 85.1 614 875 613 875 614 862 614 862 614 874 614 862 614 862 614 862 614 874 614 875 613 863 614 862 614 610
+fimdalinhaseguinte 85.1 768 694 2266 1066 1965 695 694 1066 1067 1953 1007 1066 1067 1066 694 1067 767
+ababababababababababababque 85.1 614 875 613 875 614 862 614 862 614 874 614 862 614 862 614 850 614 874 614 875 613 863 613 863 613 611
+fimdalinhaseguinte 85.1 768 694 2266 1066 1965 695 694 1066 1067 1953 1007 1066 1067 1066 694 1067 767
+ababababababababababababque 85.1 614 875 613 875 614 862 614 862 614 862 614 874 614 862 614 850 614 874 614 875 613 863 613 863 613 611
+fimdalinhaseguinte 85.1 768 694 2266 1066 1965 695 694 1066 1067 1942 1007 1066 1067 1066 694 1067 767
+ababababababababababababque 85.1 614 875 613 863 613 875 614 862 614 862 614 862 614 874 614 850 614 874 614 862 614 875 613 863 613 611
+fimdalinhaseguinte 85.1 768 694 2266 1066 1954 694 695 1066 1067 1953 1007 1066 1067 1066 694 1067 767
+ababababababababababababque 85.1 614 875 613 863 613 875 614 862 614 862 614 862 614 862 614 862 614 874 614 862 614 875 613 863 613 611
+fimdalinhaseguinte 85.1 768 694 2266 1066 1954 694 695 1066 1067 1953 1007 1066 1067 1066 694 1067 767
+ababababababababababababque 85.1 614 875 613 863 613 863 614 874 614 862 614 862 614 862 614 850 614 874 614 862 614 862 614 874 614 611
+fimdalinhaseguinte 85.1 768 694 2266 1066 1954 694 695 1066 1067 1942 1007 1066 1067 1066 694 1067 767
+ababababababababababababque 85.1 614 875 613 863 613 863 614 874 614 862 614 862 614 862 614 850 614 874 614 862 614 862 614 874 600 614
+fimdalinhaseguinte 85.1 768 694 2266 1066 1954 694 695 1066 1067 1942 1007 1066 1067 1066 694 1056 767
+ababababababababababababque 85.1 614 875 613 863 613 863 614 862 614 862 614 874 614 862 614 850 614 874 614 862 614 862 614 862 614 611
+fimdalinhaseguinte 85.1 768 694 2266 1066 1954 694 695 1066 1067 1942 1007 1066 1067 1066 694 1056 767
+ababababababababababababque 85.1 614 875 613 863 613 863 614 862 614 862 614 862 614 862 614 862 614 874 614 862 614 862 614 862 614 611
+fimdalinhaseguinte 85.1 768 694 2266 1055 1965 694 695 1066 1056 1953 1007 1066 1067 1066 694 1056 767
+ababababababababababababque 85.1 614 875 613 863 613 863 614 862 614 862 614 862 614 862 614 850 614 874 614 862 614 862 614 862 614 611
+fimdalinhaseguinte 85.1 768 683 2278 1055 1965 695 694 1055 1067 1942 1007 1066 1067 1066 694 1056 767
+ababababababababababababque 85.1 614 875 613 863 613 863 614 862 614 862 614 862 614 862 614 850 614 874 614 862 614 862 614 862 614 611
+fimdalinhaseguinte 85.1 768 683 2265 1067 1954 694 695 1066 1067 1942 1007 1066 1066 1067 694 1056 767
+abababababababababababab 85.1 614 1053 614 1053 614 1054 613 1054 613 1054 613 1054 613 1042 599 1055 614 1054 613 1053 614 1054 613
+quefimdalinhaseguinte 85.1 899 899 1605 598 515 1917 899 1617 515 526 899 887 1617 827 899 898 887 526 887 598
+abababababababababababab 85.1 614 1053 614 1053 614 1054 613 1054 613 1054 613 1041 614 1054 599 1055 614 1054 613 1053 614 1054 613
+quefimdalinhaseguinte 85.1 899 899 1605 587 515 1929 887 1617 527 527 886 887 1617 827 899 886 899 526 887 598
+abababababababababababab 85.1 614 1053 614 1053 614 1054 613 1054 613 1042 613 1053 614 1054 599 1055 614 1054 613 1053 614 1054 613
+quefimdalinhaseguinte 85.1 899 887 1617 587 515 1929 887 1617 527 515 898 887 1617 827 899 886 899 526 887 598
+page
+abababababababababababab 85.1 614 1053 614 1053 614 1054 613 1054 613 1042 613 1053 614 1054 599 1055 614 1054 613 1053 614 1054 613
+quefimdalinhaseguinte 85.1 887 886 1618 587 515 1929 887 1617 527 514 899 899 1617 827 886 887 899 526 887 587
+abababababababababababab 85.1 614 1053 614 1053 614 1054 613 1041 614 1054 613 1053 614 1041 600 1055 614 1053 614 1053 614 1041 614
+quefimdalinhaseguinte 85.1 887 886 1618 587 515 1929 887 1617 527 514 887 898 1618 827 886 887 898 515 886 588
+abababababababababababab 85.1 614 1053 614 1053 614 1054 613 1041 614 1054 613 1041 614 1053 600 1055 614 1053 614 1053 614 1041 614
+quefimdalinhaseguinte 85.1 887 886 1618 587 515 1929 887 1617 515 526 887 898 1618 827 886 887 898 515 886 588
+@+ 61 2
+abababababababababababab 85.1 614 1053 614 1053 614 1054 599 1055 614 1054 613 1041 614 1053 600 1055 614 1053 614 1053 614 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 598 514 1918 887 1617 527 514 899 898 1606 827 886 899 898 515 886 588
+abababababababababababab 85.1 614 1053 614 1053 614 1041 614 1053 614 1041 614 1053 614 1041 600 1055 614 1053 614 1041 614 1053 614
+quefimdalinhaseguinte 85.1 887 886 1606 598 514 1918 887 1617 527 514 887 898 1605 827 887 898 887 527 886 588
+abababababababababababab 85.1 614 1053 614 1053 614 1041 614 1053 614 1041 614 1053 614 1041 600 1055 614 1053 614 1041 614 1053 614
+quefimdalinhaseguinte 85.1 887 886 1606 598 514 1918 887 1617 515 526 887 898 1605 827 887 898 887 527 886 588
+abababababababababababab 85.1 614 1053 614 1053 614 1041 614 1053 614 1041 614 1041 614 1053 600 1055 614 1053 614 1041 614 1053 614
+quefimdalinhaseguinte 85.1 887 886 1606 598 514 1918 887 1605 527 526 887 898 1605 827 887 886 899 527 886 588
+abababababababababababab 85.1 614 1053 614 1053 614 1041 614 1041 614 1053 614 1041 614 1041 600 1055 614 1053 614 1041 614 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 899 1605 527 514 899 898 1606 826 887 887 898 515 886 587
+abababababababababababab 85.1 614 1053 614 1053 614 1041 614 1041 614 1053 614 1041 614 1041 600 1055 614 1053 614 1041 614 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1617 527 514 887 898 1605 827 887 886 899 514 887 587
+abababababababababababab 85.1 614 1053 614 1053 614 1041 614 1041 614 1041 614 1053 614 1041 600 1055 614 1053 614 1041 614 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1617 527 514 887 898 1605 827 887 886 899 514 887 587
+abababababababababababab 85.1 614 1053 614 1041 614 1053 614 1041 614 1041 614 1041 614 1053 600 1055 614 1041 614 1053 614 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1617 514 527 887 898 1605 827 887 886 899 514 887 587
+abababababababababababab 85.1 614 1053 614 1041 614 1053 614 1041 614 1041 614 1041 614 1041 599 1056 614 1041 614 1053 614 1041 613
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 526 515 899 898 1605 827 887 886 899 514 887 587
+abababababababababababab 85.1 614 1053 614 1041 614 1041 614 1053 614 1041 614 1041 614 1041 599 1056 614 1041 614 1041 614 1053 613
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 526 515 886 899 1605 827 887 886 887 526 887 587
+abababababababababababab 85.1 614 1053 614 1041 614 1041 614 1041 614 1053 614 1041 614 1041 599 1056 614 1041 614 1041 614 1053 599
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 526 515 886 899 1605 827 887 886 887 526 887 587
+abababababababababababab 85.1 614 1053 614 1041 614 1041 614 1041 614 1041 614 1053 614 1041 599 1056 614 1041 614 1041 614 1040 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 514 527 886 899 1605 827 887 886 887 514 887 587
+abababababababababababab 85.1 614 1053 614 1041 614 1041 614 1041 614 1041 614 1041 614 1041 599 1056 614 1041 613 1042 613 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 514 515 898 899 1605 827 887 886 887 514 887 587
+abababababababababababab 85.1 614 1053 614 1041 614 1041 614 1041 614 1041 614 1041 614 1041 599 1056 614 1041 613 1042 613 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 514 515 886 899 1605 827 886 887 887 514 886 588
+@+ 91 2
+abababababababababababab 85.1 614 1041 614 1041 614 1041 614 1053 614 1041 614 1041 614 1041 599 1056 614 1041 613 1042 613 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 514 515 886 899 1605 827 886 887 887 514 886 588
+abababababababababababab 85.1 614 1041 614 1041 614 1041 614 1041 614 1041 614 1041 614 1041 599 1043 614 1041 614 1041 614 1041 614
+@+ 96 2
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 514 515 886 887 1605 827 886 887 886 515 886 588
+@+ 99 2
+abababababababababababab 85.1 614 1041 614 1041 614 1041 614 1041 614 1041 614 1041 614 1028 600 1043 614 1041 614 1041 614 1041 614
+quefimdalinhaseguinte 85.1 887 886 1606 587 514 1918 887 1605 514 515 886 887 1605 827 886 887 886 515 886 588
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 899 614 898 614 887 613 899 614 899 613 875 614 898 614 899 614 898 614 899 614 886 614 898 614 899 614 874 614 899 614 898 614 899 613 899 614 887 613 899 614 898 614 875 613 611
+fimdalinhaseguinte 85.1 1692 1607 4114 1990 3801 1619 1618 1991 1990 3801 1931 1978 1991 1991 1607 1991 1691
+@+ 105 2
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 899 614 898 614 887 613 899 614 887 613 887 614 898 614 899 614 898 614 899 614 886 614 898 614 887 614 886 614 899 614 898 614 899 613 899 614 887 613 899 614 886 614 887 613 611
+fimdalinhaseguinte 85.1 1692 1607 4114 1990 3801 1619 1618 1991 1978 3801 1919 1990 1991 1990 1608 1990 1692
+page
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 899 614 886 614 899 613 899 614 887 613 887 614 898 614 899 614 898 614 887 613 899 614 898 614 887 614 886 614 899 614 898 614 899 613 887 614 899 613 899 614 886 614 887 613 611
+fimdalinhaseguinte 85.1 1692 1607 4114 1990 3801 1619 1618 1991 1978 3801 1919 1990 1991 1990 1608 1990 1692
+@+ 112 2
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 899 614 886 614 899 613 887 614 899 613 887 614 898 614 899 614 898 614 887 613 899 614 886 614 899 614 886 614 899 614 898 614 899 613 887 614 899 613 887 614 898 614 887 613 611
+fimdalinhaseguinte 85.1 1692 1607 4114 1990 3801 1619 1618 1979 1990 3801 1919 1990 1991 1990 1608 1990 1692
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 899 614 886 614 899 613 887 614 899 613 887 614 898 614 899 614 898 614 887 613 899 614 886 614 899 614 886 614 899 614 898 614 899 613 887 614 899 613 887 614 898 614 887 613 599
+fimdalinhaseguinte 85.1 1692 1607 4114 1978 3801 1619 1618 1978 1991 3801 1919 1990 1979 1990 1607 1991 1691
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 899 614 886 614 899 613 887 614 899 613 875 614 898 614 899 613 899 614 886 614 899 614 886 614 899 614 874 614 898 614 899 614 898 614 887 613 899 614 887 613 899 614 874 614 610
+@+ 119 2
+@+ 121 2
+fimdalinhaseguinte 85.1 1692 1607 4114 1978 3801 1619 1607 1990 1991 3789 1931 1990 1979 1990 1608 1990 1692
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 898 614 887 613 899 614 886 614 887 614 898 614 899 613 887 614 898 614 887 614 898 614 887 613 887 614 898 614 899 614 886 614 899 613 887 614 899 613 887 614 886 614 610
+fimdalinhaseguinte 85.1 1692 1607 4101 1991 3801 1619 1607 1990 1979 3789 1931 1978 1991 1990 1608 1990 1691
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 898 614 887 613 899 614 886 614 887 614 898 614 899 613 887 614 898 614 887 614 898 614 887 613 887 614 898 614 899 614 886 614 899 613 887 614 899 613 887 614 886 614 610
+fimdalinhaseguinte 85.1 1692 1607 4101 1991 3801 1619 1607 1990 1979 3789 1931 1978 1991 1990 1608 1978 1691
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 898 614 887 613 899 614 886 614 887 614 898 614 899 613 887 614 898 614 887 614 898 614 887 613 887 614 898 614 899 614 886 614 899 613 887 614 899 613 887 614 886 614 610
+fimdalinhaseguinte 85.1 1680 1607 4113 1979 3813 1608 1607 1991 1978 3813 1919 1978 1978 1991 1619 1978 1679
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 898 614 887 613 899 614 886 614 887 614 898 614 899 613 887 614 898 614 887 614 898 614 887 613 887 614 898 614 899 614 886 614 899 613 887 614 899 613 887 614 886 614 598
+fimdalinhaseguinte 85.1 1680 1607 4113 1979 3813 1608 1607 1991 1978 3813 1919 1978 1978 1991 1619 1978 1679
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 898 614 887 613 899 614 886 614 875 613 899 614 898 614 887 614 898 614 887 614 898 614 886 614 875 613 899 614 899 613 887 614 898 614 887 614 898 614 887 613 875 614 610
+fimdalinhaseguinte 85.1 1680 1607 4113 1979 3801 1607 1608 1990 1979 3813 1919 1978 1978 1979 1618 1979 1679
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 898 614 887 613 887 614 898 614 875 613 899 614 898 614 887 614 898 614 887 614 886 614 898 614 875 613 899 614 899 613 887 614 898 614 887 614 886 614 899 613 875 614 610
+fimdalinhaseguinte 85.1 1680 1607 4113 1979 3801 1607 1608 1978 1991 3813 1919 1978 1978 1979 1618 1979 1679
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 898 614 887 613 887 614 898 614 875 613 899 614 898 614 887 614 898 614 887 614 886 614 898 614 875 613 899 614 899 613 887 614 898 614 887 614 886 614 899 613 875 614 610
+fimdalinhaseguinte 85.1 1680 1607 4101 1979 3801 1618 1608 1978 1991 3801 1918 1979 1978 1991 1618 1978 1680
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 886 614 899 613 887 614 898 614 875 613 899 614 898 614 887 614 886 614 899 614 886 614 898 614 875 613 899 614 899 613 887 614 886 614 899 614 886 614 899 613 875 614 610
+fimdalinhaseguinte 85.1 1680 1607 4101 1979 3801 1607 1619 1978 1991 3801 1918 1979 1978 1991 1618 1978 1680
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 886 614 899 613 887 614 886 614 887 613 899 614 898 614 887 614 886 614 899 614 886 614 886 614 887 613 899 614 899 613 887 614 886 614 899 614 886 614 886 614 887 614 610
+fimdalinhaseguinte 85.1 1680 1607 4101 1979 3801 1607 1619 1978 1978 3802 1918 1979 1978 1991 1618 1978 1680
+@+ 142 2
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 886 614 899 613 887 614 886 614 887 613 899 614 898 614 887 614 886 614 899 614 886 614 886 614 887 613 899 614 899 613 887 614 886 614 899 614 886 614 886 614 887 614 598
+fimdalinhaseguinte 85.1 1680 1607 4101 1979 3801 1607 1619 1978 1978 3802 1918 1979 1978 1991 1618 1978 1680
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 886 614 899 599 900 614 886 614 874 614 899 614 898 614 887 613 887 614 898 600 900 613 887 614 874 614 899 613 899 614 886 614 887 614 898 600 900 613 887 614 874 614 610
+fimdalinhaseguinte 85.1 1680 1607 4101 1979 3801 1607 1608 1990 1979 3801 1918 1979 1978 1991 1618 1978 1680
+ababababababababababababababababababababababababque 85.1 614 899 614 898 614 887 614 886 614 886 614 899 614 886 614 874 614 899 614 898 614 887 613 887 614 886 614 899 614 886 614 874 614 899 614 898 614 887 614 886 614 886 614 899 614 886 614 874 614 611
+fimdalinhaseguinte 85.1 1680 1607 4101 1979 3789 1607 1607 1991 1978 3801 1919 1979 1978 1978 1619 1978 1679
+@+ 150 2
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 981 614 981 600 982 614 982 613 982 614 981 614 981 614 982 614 981 614 969 614 982 613 982 614 981 614 981 614 982 613 982 614 981 600 982 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3465 1655 3142 1295 1283 1655 1667 3142 1595 1655 1655 1667 1295 1655 1354
+@+ 154 2
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 981 614 981 600 982 614 982 613 982 614 981 614 981 614 982 614 981 614 969 614 982 613 982 614 981 614 981 614 982 613 982 614 981 600 982 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3465 1655 3142 1283 1295 1655 1667 3142 1595 1655 1655 1667 1295 1655 1354
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 981 614 981 600 982 614 982 613 982 614 981 614 981 614 982 614 981 614 969 614 982 613 982 614 981 614 981 614 982 613 982 614 981 600 982 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3454 1655 3142 1283 1295 1655 1667 3142 1595 1655 1655 1655 1295 1654 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 981 614 981 600 982 614 982 613 982 614 981 614 981 614 982 614 981 614 969 614 982 613 982 614 981 614 981 614 982 613 982 614 981 600 982 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3454 1655 3142 1283 1283 1667 1667 3142 1595 1655 1655 1655 1295 1654 1355
+@+ 162 2
+page
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 981 614 981 600 982 614 982 613 982 614 981 614 981 614 982 614 981 614 957 614 981 614 982 613 982 614 981 614 981 614 982 614 981 599 983 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3454 1655 3142 1283 1283 1654 1668 3141 1596 1655 1655 1654 1296 1654 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 981 614 969 600 982 614 981 614 982 614 981 614 981 614 982 614 981 599 971 614 981 614 981 614 982 613 982 614 981 614 981 614 970 599 983 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3454 1655 3142 1283 1283 1654 1668 3141 1596 1655 1655 1654 1296 1654 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 981 614 969 600 982 614 981 614 982 614 981 614 981 614 982 614 969 614 969 614 981 614 981 614 982 614 981 614 981 614 982 613 970 599 983 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3454 1655 3142 1283 1283 1654 1668 3141 1596 1655 1655 1654 1296 1654 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 969 614 981 600 982 614 981 614 982 614 981 614 981 614 982 599 983 614 969 614 981 614 981 614 982 613 982 614 981 614 969 614 982 599 983 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3454 1655 3142 1283 1283 1654 1668 3141 1596 1655 1655 1654 1296 1654 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 982 614 969 614 981 600 982 614 981 614 982 614 981 614 981 614 970 613 982 614 969 614 981 614 981 614 982 614 981 614 981 614 970 613 982 599 983 614
+@+ 174 2
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3454 1655 3142 1283 1283 1654 1668 3141 1596 1655 1655 1654 1296 1654 1343
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 970 613 982 614 981 600 982 614 981 614 982 614 981 614 969 614 982 613 982 614 969 614 981 614 981 614 982 614 981 614 969 614 982 613 982 599 983 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3442 1655 3142 1283 1282 1655 1667 3142 1596 1655 1655 1654 1283 1655 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 970 613 982 614 981 600 982 614 981 614 982 614 981 614 969 614 982 613 982 614 957 614 981 614 981 614 982 613 982 614 969 614 981 614 982 599 983 613
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3442 1655 3142 1283 1282 1655 1655 3142 1596 1654 1655 1655 1283 1655 1355
+@+ 181 2
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 982 613 970 613 982 614 969 599 983 614 981 614 982 614 981 614 969 614 981 614 969 614 970 614 981 614 981 614 982 613 982 614 969 614 981 614 969 600 982 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3442 1655 3142 1283 1282 1655 1655 3142 1596 1654 1655 1655 1283 1655 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 969 614 982 613 982 614 969 599 983 614 981 614 982 614 969 614 981 614 981 614 969 614 970 614 981 614 981 614 982 613 970 613 982 614 981 614 969 600 982 614
+@+ 186 2
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3442 1655 3142 1283 1282 1655 1655 3142 1596 1654 1655 1655 1283 1655 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 969 614 982 613 982 599 983 599 983 614 981 614 982 613 970 613 982 614 981 614 969 614 969 614 982 614 981 614 981 614 970 613 982 614 981 600 982 600 982 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3442 1655 3142 1283 1282 1655 1655 3142 1596 1654 1655 1655 1283 1655 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 969 614 982 613 970 614 981 599 983 614 981 614 982 614 969 614 981 614 969 614 981 614 970 614 981 614 981 614 982 613 970 613 982 614 969 614 981 600 982 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1283 3442 1655 3142 1283 1282 1655 1655 3142 1596 1654 1655 1655 1283 1655 1355
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 981 614 969 614 982 613 970 614 981 599 983 614 981 614 982 614 969 614 981 614 969 614 981 614 958 613 982 614 981 614 981 614 969 614 982 614 969 614 981 600 982 614
+quefimdalinhaseguinte 85.1 1655 1655 3142 1355 1271 3442 1655 3142 1283 1282 1655 1643 3142 1595 1655 1655 1655 1271 1655 1354
+@+ 195 2
+@+ 197 2
+abababababababababababababababababababababababab 85.1 614 982 614 981 614 969 614 981 614 969 614 982 614 969 599 983 614 981 614 969 614 982 613 970 614 981 614 969 614 969 614 982 613 982 614 969 614 981 614 970 613 982 614 969 599 983 614
+@+ 200 2
+quefimdalinhaseguinte 85.1 1655 1655 3130 1355 1283 3442 1655 3142 1283 1282 1655 1643 3142 1595 1655 1655 1655 1271 1655 1354
+ababababababababababababababababe 85.1 614 911 614 911 614 898 614 899 613 899 614 911 614 898 614 886 614 911 614 911 614 898 614 899 614 898 614 911 614 898 614 887
+fimdalinhaseguinte 85.1 1032 959 2793 1332 2481 960 959 1331 1332 2494 1271 1331 1331 1332 959 1319 1032
+ababababababababababababababababe 85.1 614 911 614 911 614 898 614 899 613 899 614 911 614 898 614 886 614 911 614 911 614 898 614 899 614 898 614 911 614 898 614 887
+fimdalinhaseguinte 85.1 1032 959 2793 1332 2481 960 959 1331 1332 2494 1271 1331 1319 1332 959 1319 1031
+ababababababababababababababababe 85.1 614 911 614 899 613 911 614 899 613 899 614 899 613 911 614 886 614 911 614 899 614 910 614 899 614 898 614 899 614 910 614 887
+fimdalinhaseguinte 85.1 1032 959 2793 1332 2481 960 959 1319 1332 2494 1270 1320 1331 1332 959 1319 1031
+ababababababababababababababababe 85.1 614 911 614 899 613 911 614 899 613 899 614 899 613 911 614 886 614 911 614 899 614 910 614 899 614 898 614 899 614 910 614 887
+fimdalinhaseguinte 85.1 1032 959 2793 1332 2481 960 959 1319 1332 2494 1258 1332 1331 1332 959 1319 1031
+ababababababababababababababababe 85.1 614 911 614 899 613 911 614 899 613 899 614 899 613 899 614 898 614 911 614 899 614 910 614 899 614 898 614 899 614 898 614 899
+fimdalinhaseguinte 85.1 1032 959 2793 1332 2481 960 959 1319 1332 2494 1258 1332 1331 1332 959 1319 1031
+ababababababababababababababababe 85.1 614 911 614 899 613 911 600 912 613 899 614 898 614 899 614 886 614 911 614 898 614 911 599 912 614 899 614 898 614 899 614 886
+fimdalinhaseguinte 85.1 1032 959 2793 1319 2494 960 959 1319 1332 2481 1271 1332 1331 1332 959 1319 1031
+ababababababababababababababababe 85.1 614 911 614 899 613 899 614 911 613 899 614 899 613 899 614 886 614 911 614 899 613 899 614 911 613 899 614 899 613 899 614 886
+fimdalinhaseguinte 85.1 1032 947 2805 1319 2494 960 959 1319 1332 2481 1271 1332 1331 1332 959 1319 1031
+ababababababababababababababababe 85.1 614 911 614 899 613 899 614 898 614 911 614 899 613 899 614 886 614 911 614 899 613 899 614 899 613 911 614 899 613 899 614 886
+fimdalinhaseguinte 85.1 1032 947 2793 1331 2482 959 960 1319 1332 2481 1271 1331 1320 1331 960 1319 1031
+page
+ababababababababababababababababe 85.1 614 911 614 899 613 899 614 898 614 899 614 911 613 899 614 886 614 911 614 899 613 899 614 899 613 899 614 911 613 899 614 886
+fimdalinhaseguinte 85.1 1032 947 2793 1331 2482 959 960 1319 1332 2481 1271 1331 1320 1331 960 1319 1031
+ababababababababababababababababe 85.1 614 911 614 899 613 899 614 898 614 899 614 898 614 899 614 898 614 911 614 899 613 899 614 899 613 899 614 898 614 899 614 898
+fimdalinhaseguinte 85.1 1032 947 2793 1331 2482 959 960 1319 1332 2481 1271 1331 1320 1331 960 1319 1031
+ababababababababababababababababe 85.1 614 911 614 899 613 899 614 898 614 899 614 898 614 899 614 886 614 911 614 898 614 899 614 898 614 899 614 898 614 899 614 886
+fimdalinhaseguinte 85.1 1032 947 2793 1331 2482 959 960 1319 1332 2481 1271 1319 1332 1331 960 1319 1031
+abababababababababababababababab 85.1 614 970 613 957 614 957 614 957 614 958 613 957 614 958 613 957 614 958 613 957 614 958 613 957 614 957 614 957 614 957 600
+efimdalinhaseguinte 85.1 2255 911 839 2565 1211 2255 839 851 1211 1211 2254 1151 1211 1211 1223 839 1224 910
+@+ 228 2
+@+ 230 2
+abababababababababababababababab 85.1 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 957 600
+efimdalinhaseguinte 85.1 2255 911 839 2565 1211 2255 839 851 1211 1211 2254 1151 1211 1211 1211 851 1224 910
+abababababababababababababababab 85.1 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 945 614 957 614 957 614 957 614 957 614 957 614 957 614 957 600
+efimdalinhaseguinte 85.1 2255 911 839 2565 1211 2255 839 851 1211 1211 2254 1151 1211 1211 1211 839 1223 911
+abababababababababababababababab 85.1 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 945 614 957 614 957 614 957 614 957 614 957 614 957 614 957 600
+efimdalinhaseguinte 85.1 2255 911 839 2565 1211 2255 839 839 1211 1211 2254 1151 1211 1211 1211 839 1223 911
+@+ 238 2
+@+ 240 2
+abababababababababababababababab 85.1 614 957 614 957 614 957 614 957 614 957 614 957 614 957 614 945 614 957 614 957 614 957 614 957 614 957 614 957 614 945 599
+efimdalinhaseguinte 85.1 2255 911 839 2565 1211 2255 839 839 1211 1211 2254 1151 1211 1211 1211 839 1223 911
+abababababababababababababababab 85.1 614 957 614 957 614 957 614 957 614 957 614 957 614 945 614 945 614 957 614 957 614 957 614 957 614 957 614 945 614 957 599
+efimdalinhaseguinte 85.1 2255 911 839 2565 1211 2255 839 827 1211 1211 2254 1151 1211 1211 1211 839 1211 911
+abababababababababababababababab 85.1 614 957 614 957 614 957 614 957 614 957 614 945 614 957 614 945 614 957 614 957 614 957 614 957 614 945 614 957 614 957 599
+efimdalinhaseguinte 85.1 2255 911 839 2565 1211 2243 839 839 1211 1211 2254 1151 1211 1211 1211 839 1211 911
+@+ 248 2
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 281.34 11.04 ababababababababababababque
+l 93.86 = 280.92 = fimdalinhaseguinte
+l 106.46 = 281.34 = ababababababababababababque
+l 119.18 = 280.8 = fimdalinhaseguinte
+l 131.78 = 281.34 = ababababababababababababque
+l 144.38 = 280.8 = fimdalinhaseguinte
+l 157.1 = 281.34 = ababababababababababababque
+l 169.7 = 280.8 = fimdalinhaseguinte
+l 182.42 = 281.22 = ababababababababababababque
+l 195.02 = 280.68 = fimdalinhaseguinte
+l 207.62 = 281.1 = ababababababababababababque
+l 220.34 = 280.68 = fimdalinhaseguinte
+l 232.94 = 281.1 = ababababababababababababque
+l 245.66 = 280.68 = fimdalinhaseguinte
+l 258.26 = 280.98 = ababababababababababababque
+l 271.01 = 280.56 = fimdalinhaseguinte
+l 283.61 = 280.98 = ababababababababababababque
+l 296.21 = 280.56 = fimdalinhaseguinte
+l 308.93 = 280.98 = ababababababababababababque
+l 321.53 = 280.57 = fimdalinhaseguinte
+l 334.25 = 280.98 = ababababababababababababque
+l 346.85 = 280.57 = fimdalinhaseguinte
+l 359.45 = 280.85 = ababababababababababababque
+l 372.17 = 280.45 = fimdalinhaseguinte
+l 384.77 = 280.73 = ababababababababababababque
+l 397.49 = 280.45 = fimdalinhaseguinte
+l 410.09 = 280.73 = ababababababababababababque
+l 422.69 = 280.43 = fimdalinhaseguinte
+l 435.41 = 280.61 = ababababababababababababque
+l 448.03 = 280.43 = fimdalinhaseguinte
+l 460.75 = 280.61 = ababababababababababababque
+l 473.35 = 280.32 = fimdalinhaseguinte
+l 485.95 = 280.61 = ababababababababababababque
+l 498.67 = 280.32 = fimdalinhaseguinte
+l 511.27 = 280.61 = ababababababababababababque
+l 523.99 = 280.32 = fimdalinhaseguinte
+l 536.59 = 280.49 = ababababababababababababque
+l 549.31 = 280.21 = fimdalinhaseguinte
+l 561.91 = 280.38 = ababababababababababababque
+l 574.51 = 280.1 = fimdalinhaseguinte
+l 587.23 = 280.37 = ababababababababababababque
+l 599.83 = 280.1 = fimdalinhaseguinte
+l 612.55 = 280.37 = ababababababababababababque
+l 625.18 = 280.1 = fimdalinhaseguinte
+l 637.78 = 280.25 = ababababababababababababque
+l 650.5 = 280 = fimdalinhaseguinte
+l 663.1 = 280.25 = ababababababababababababque
+l 675.82 = 279.99 = fimdalinhaseguinte
+l 688.42 = 280.05 = abababababababababababab
+l 701.02 = 279.9 = quefimdalinhaseguinte
+l 713.74 = 280.05 = abababababababababababab
+l 726.34 = 279.79 = quefimdalinhaseguinte
+l 739.06 = 280.05 = abababababababababababab
+l 751.66 = 279.79 = quefimdalinhaseguinte
+page 595.32 841.92
+l 81.12 = 280.05 = abababababababababababab
+l 93.86 = 279.56 = quefimdalinhaseguinte
+l 106.46 = 279.81 = abababababababababababab
+l 119.18 = 279.32 = quefimdalinhaseguinte
+l 131.78 = 279.81 = abababababababababababab
+l 144.38 = 279.32 = quefimdalinhaseguinte
+l 157.1 = 279.81 = abababababababababababab
+l 169.7 = 279.32 = quefimdalinhaseguinte
+l 182.42 = 279.81 = abababababababababababab
+l 195.02 = 279.31 = quefimdalinhaseguinte
+l 207.62 = 279.68 = abababababababababababab
+l 220.34 = 279.19 = quefimdalinhaseguinte
+l 232.94 = 279.68 = abababababababababababab
+l 245.66 = 279.19 = quefimdalinhaseguinte
+l 258.26 = 279.68 = abababababababababababab
+l 271.01 = 279.19 = quefimdalinhaseguinte
+l 283.61 = 279.44 = abababababababababababab
+l 296.21 = 279.08 = quefimdalinhaseguinte
+l 308.93 = 279.44 = abababababababababababab
+l 321.53 = 278.96 = quefimdalinhaseguinte
+l 334.25 = 279.44 = abababababababababababab
+l 346.85 = 278.96 = quefimdalinhaseguinte
+l 359.45 = 279.44 = abababababababababababab
+l 372.17 = 278.96 = quefimdalinhaseguinte
+l 384.77 = 279.32 = abababababababababababab
+l 397.49 = 278.96 = quefimdalinhaseguinte
+l 410.09 = 279.32 = abababababababababababab
+l 422.69 = 278.83 = quefimdalinhaseguinte
+l 435.41 = 279.18 = abababababababababababab
+l 448.03 = 278.83 = quefimdalinhaseguinte
+l 460.75 = 279.2 = abababababababababababab
+l 473.35 = 278.71 = quefimdalinhaseguinte
+l 485.95 = 279.08 = abababababababababababab
+l 498.67 = 278.71 = quefimdalinhaseguinte
+l 511.27 = 279.08 = abababababababababababab
+l 523.99 = 278.59 = quefimdalinhaseguinte
+l 536.59 = 279.08 = abababababababababababab
+l 549.31 = 278.59 = quefimdalinhaseguinte
+l 561.91 = 279.08 = abababababababababababab
+l 574.51 = 278.59 = quefimdalinhaseguinte
+l 587.23 = 278.83 = abababababababababababab
+l 599.83 = 278.59 = quefimdalinhaseguinte
+l 612.55 = 278.83 = abababababababababababab
+l 625.18 = 278.47 = quefimdalinhaseguinte
+l 637.78 = 278.83 = abababababababababababab
+l 650.5 = 278.47 = quefimdalinhaseguinte
+l 663.1 = 278.71 = abababababababababababab
+l 675.82 = 278.47 = quefimdalinhaseguinte
+l 688.42 = 464.9 = ababababababababababababababababababababababababque
+l 701.02 = 464.78 = fimdalinhaseguinte
+l 713.74 = 464.9 = ababababababababababababababababababababababababque
+l 726.34 = 464.78 = fimdalinhaseguinte
+l 739.06 = 464.9 = ababababababababababababababababababababababababque
+l 751.66 = 464.66 = fimdalinhaseguinte
+page 595.32 841.92
+l 81.12 = 464.9 = ababababababababababababababababababababababababque
+l 93.86 = 464.66 = fimdalinhaseguinte
+l 106.46 = 464.9 = ababababababababababababababababababababababababque
+l 119.18 = 464.66 = fimdalinhaseguinte
+l 131.78 = 464.9 = ababababababababababababababababababababababababque
+l 144.38 = 464.66 = fimdalinhaseguinte
+l 157.1 = 464.78 = ababababababababababababababababababababababababque
+l 169.7 = 464.42 = fimdalinhaseguinte
+l 182.42 = 464.54 = ababababababababababababababababababababababababque
+l 195.02 = 464.42 = fimdalinhaseguinte
+l 207.62 = 464.54 = ababababababababababababababababababababababababque
+l 220.34 = 464.42 = fimdalinhaseguinte
+l 232.94 = 464.54 = ababababababababababababababababababababababababque
+l 245.66 = 464.43 = fimdalinhaseguinte
+l 258.26 = 464.54 = ababababababababababababababababababababababababque
+l 271.01 = 464.31 = fimdalinhaseguinte
+l 283.61 = 464.54 = ababababababababababababababababababababababababque
+l 296.21 = 464.18 = fimdalinhaseguinte
+l 308.93 = 464.54 = ababababababababababababababababababababababababque
+l 321.53 = 464.06 = fimdalinhaseguinte
+l 334.25 = 464.42 = ababababababababababababababababababababababababque
+l 346.85 = 464.06 = fimdalinhaseguinte
+l 359.45 = 464.17 = ababababababababababababababababababababababababque
+l 372.17 = 463.82 = fimdalinhaseguinte
+l 384.77 = 464.17 = ababababababababababababababababababababababababque
+l 397.49 = 463.82 = fimdalinhaseguinte
+l 410.09 = 464.17 = ababababababababababababababababababababababababque
+l 422.69 = 463.81 = fimdalinhaseguinte
+l 435.41 = 464.17 = ababababababababababababababababababababababababque
+l 448.03 = 463.81 = fimdalinhaseguinte
+l 460.75 = 464.17 = ababababababababababababababababababababababababque
+l 473.35 = 463.69 = fimdalinhaseguinte
+l 485.95 = 464.17 = ababababababababababababababababababababababababque
+l 498.67 = 463.69 = fimdalinhaseguinte
+l 511.27 = 464.05 = ababababababababababababababababababababababababque
+l 523.99 = 463.69 = fimdalinhaseguinte
+l 536.59 = 463.78 = ababababababababababababababababababababababababque
+l 549.31 = 463.7 = fimdalinhaseguinte
+l 561.91 = 463.81 = ababababababababababababababababababababababababque
+l 574.51 = 463.46 = fimdalinhaseguinte
+l 587.23 = 463.81 = ababababababababababababababababababababababababque
+l 599.83 = 463.46 = fimdalinhaseguinte
+l 612.55 = 463.44 = abababababababababababababababababababababababab
+l 625.18 = 463.46 = quefimdalinhaseguinte
+l 637.78 = 463.44 = abababababababababababababababababababababababab
+l 650.5 = 463.46 = quefimdalinhaseguinte
+l 663.1 = 463.44 = abababababababababababababababababababababababab
+l 675.82 = 463.46 = quefimdalinhaseguinte
+l 688.42 = 463.44 = abababababababababababababababababababababababab
+l 701.02 = 463.22 = quefimdalinhaseguinte
+l 713.74 = 463.44 = abababababababababababababababababababababababab
+l 726.34 = 463.22 = quefimdalinhaseguinte
+l 739.06 = 463.44 = abababababababababababababababababababababababab
+l 751.66 = 463.22 = quefimdalinhaseguinte
+page 595.32 841.92
+l 81.12 = 463.32 = abababababababababababababababababababababababab
+l 93.86 = 463.1 = quefimdalinhaseguinte
+l 106.46 = 463.07 = abababababababababababababababababababababababab
+l 119.18 = 463.1 = quefimdalinhaseguinte
+l 131.78 = 463.08 = abababababababababababababababababababababababab
+l 144.38 = 463.1 = quefimdalinhaseguinte
+l 157.1 = 463.07 = abababababababababababababababababababababababab
+l 169.7 = 463.1 = quefimdalinhaseguinte
+l 182.42 = 463.08 = abababababababababababababababababababababababab
+l 195.02 = 463.1 = quefimdalinhaseguinte
+l 207.62 = 463.08 = abababababababababababababababababababababababab
+l 220.34 = 462.98 = quefimdalinhaseguinte
+l 232.94 = 463.08 = abababababababababababababababababababababababab
+l 245.66 = 462.86 = quefimdalinhaseguinte
+l 258.26 = 462.96 = abababababababababababababababababababababababab
+l 271.01 = 462.74 = quefimdalinhaseguinte
+l 283.61 = 462.96 = abababababababababababababababababababababababab
+l 296.21 = 462.74 = quefimdalinhaseguinte
+l 308.93 = 462.72 = abababababababababababababababababababababababab
+l 321.53 = 462.74 = quefimdalinhaseguinte
+l 334.25 = 462.72 = abababababababababababababababababababababababab
+l 346.85 = 462.74 = quefimdalinhaseguinte
+l 359.45 = 462.72 = abababababababababababababababababababababababab
+l 372.17 = 462.74 = quefimdalinhaseguinte
+l 384.77 = 462.69 = abababababababababababababababababababababababab
+l 397.49 = 462.74 = quefimdalinhaseguinte
+l 410.09 = 462.72 = abababababababababababababababababababababababab
+l 422.69 = 462.74 = quefimdalinhaseguinte
+l 435.41 = 462.59 = abababababababababababababababababababababababab
+l 448.03 = 462.37 = quefimdalinhaseguinte
+l 460.75 = 462.59 = abababababababababababababababababababababababab
+l 473.35 = 462.37 = quefimdalinhaseguinte
+l 485.95 = 462.59 = abababababababababababababababababababababababab
+l 498.67 = 462.37 = quefimdalinhaseguinte
+l 511.27 = 462.35 = abababababababababababababababababababababababab
+l 523.99 = 462.37 = quefimdalinhaseguinte
+l 536.59 = 462.35 = abababababababababababababababababababababababab
+l 549.31 = 462.37 = quefimdalinhaseguinte
+l 561.91 = 333.24 = ababababababababababababababababe
+l 574.51 = 333.23 = fimdalinhaseguinte
+l 587.23 = 333.24 = ababababababababababababababababe
+l 599.83 = 333.11 = fimdalinhaseguinte
+l 612.55 = 333.24 = ababababababababababababababababe
+l 625.18 = 332.99 = fimdalinhaseguinte
+l 637.78 = 333.24 = ababababababababababababababababe
+l 650.5 = 332.99 = fimdalinhaseguinte
+l 663.1 = 333.24 = ababababababababababababababababe
+l 675.82 = 332.99 = fimdalinhaseguinte
+l 688.42 = 332.97 = ababababababababababababababababe
+l 701.02 = 332.99 = fimdalinhaseguinte
+l 713.74 = 333 = ababababababababababababababababe
+l 726.34 = 332.99 = fimdalinhaseguinte
+l 739.06 = 333 = ababababababababababababababababe
+l 751.66 = 332.74 = fimdalinhaseguinte
+page 595.32 841.92
+l 81.12 = 333 = ababababababababababababababababe
+l 93.86 = 332.74 = fimdalinhaseguinte
+l 106.46 = 333 = ababababababababababababababababe
+l 119.18 = 332.74 = fimdalinhaseguinte
+l 131.78 = 332.75 = ababababababababababababababababe
+l 144.38 = 332.74 = fimdalinhaseguinte
+l 157.1 = 332.54 = abababababababababababababababab
+l 169.7 = 332.47 = efimdalinhaseguinte
+l 182.42 = 332.54 = abababababababababababababababab
+l 195.02 = 332.47 = efimdalinhaseguinte
+l 207.62 = 332.54 = abababababababababababababababab
+l 220.34 = 332.47 = efimdalinhaseguinte
+l 232.94 = 332.42 = abababababababababababababababab
+l 245.66 = 332.47 = efimdalinhaseguinte
+l 258.26 = 332.3 = abababababababababababababababab
+l 271.01 = 332.34 = efimdalinhaseguinte
+l 283.61 = 332.3 = abababababababababababababababab
+l 296.21 = 332.22 = efimdalinhaseguinte
+l 308.93 = 332.3 = abababababababababababababababab
+l 321.53 = 332.22 = efimdalinhaseguinte
+l 334.25 = 332.3 = abababababababababababababababab
+l 346.85 = 332.22 = efimdalinhaseguinte
+l 359.45 = 332.18 = abababababababababababababababab
+l 372.17 = 332.22 = efimdalinhaseguinte
+l 384.77 = 332.06 = abababababababababababababababab
+l 397.49 = 331.98 = efimdalinhaseguinte
+l 410.09 = 332.06 = abababababababababababababababab
+l 422.69 = 331.98 = efimdalinhaseguinte
+l 435.41 = 332.06 = abababababababababababababababab
+l 448.03 = 331.98 = efimdalinhaseguinte
+
+=== m-jspread48-carlito
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-8
+@@ 6 3
+<w:rFonts w:ascii="Carlito" w:hAnsi="Carlito" w:eastAsia="Carlito" w:cs="Carlito"/>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < d14-liberationsans11
+@@ 7 1
+<w:ind w:left="0" w:right="4686"/>
+@@ 11 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 14 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 20 1
+<w:ind w:left="0" w:right="4680"/>
+@@ 24 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 27 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 33 1
+<w:ind w:left="0" w:right="4675"/>
+@@ 37 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 40 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 46 1
+<w:ind w:left="0" w:right="4669"/>
+@@ 50 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 53 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 59 1
+<w:ind w:left="0" w:right="4664"/>
+@@ 63 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 66 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 72 1
+<w:ind w:left="0" w:right="4658"/>
+@@ 76 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 79 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 85 1
+<w:ind w:left="0" w:right="4653"/>
+@@ 89 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 92 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 98 1
+<w:ind w:left="0" w:right="4648"/>
+@@ 102 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 105 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 111 1
+<w:ind w:left="0" w:right="4642"/>
+@@ 115 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 118 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 124 1
+<w:ind w:left="0" w:right="4637"/>
+@@ 128 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 131 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 137 1
+<w:ind w:left="0" w:right="4631"/>
+@@ 141 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 150 1
+<w:ind w:left="0" w:right="4626"/>
+@@ 154 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 163 1
+<w:ind w:left="0" w:right="4620"/>
+@@ 167 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 176 1
+<w:ind w:left="0" w:right="4615"/>
+@@ 180 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 189 1
+<w:ind w:left="0" w:right="4610"/>
+@@ 193 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 202 1
+<w:ind w:left="0" w:right="4604"/>
+@@ 206 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 215 1
+<w:ind w:left="0" w:right="4599"/>
+@@ 219 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 228 1
+<w:ind w:left="0" w:right="4593"/>
+@@ 232 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 241 1
+<w:ind w:left="0" w:right="4588"/>
+@@ 245 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 254 1
+<w:ind w:left="0" w:right="4582"/>
+@@ 258 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 267 1
+<w:ind w:left="0" w:right="4577"/>
+@@ 271 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 274 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 280 1
+<w:ind w:left="0" w:right="4572"/>
+@@ 284 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 287 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 293 1
+<w:ind w:left="0" w:right="4566"/>
+@@ 297 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 300 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 306 1
+<w:ind w:left="0" w:right="4561"/>
+@@ 310 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 313 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 319 1
+<w:ind w:left="0" w:right="4555"/>
+@@ 323 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 326 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 332 1
+<w:ind w:left="0" w:right="4550"/>
+@@ 336 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 339 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 345 1
+<w:ind w:left="0" w:right="4544"/>
+@@ 349 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 352 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 358 1
+<w:ind w:left="0" w:right="4539"/>
+@@ 362 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 365 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 371 1
+<w:ind w:left="0" w:right="4534"/>
+@@ 375 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 378 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 384 1
+<w:ind w:left="0" w:right="4528"/>
+@@ 388 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 391 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 397 1
+<w:ind w:left="0" w:right="4523"/>
+@@ 401 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 404 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 410 1
+<w:ind w:left="0" w:right="4517"/>
+@@ 414 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 417 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 423 1
+<w:ind w:left="0" w:right="4512"/>
+@@ 427 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 430 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 436 1
+<w:ind w:left="0" w:right="4507"/>
+@@ 440 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 443 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 449 1
+<w:ind w:left="0" w:right="4501"/>
+@@ 453 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 456 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 462 1
+<w:ind w:left="0" w:right="4496"/>
+@@ 466 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 469 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 475 1
+<w:ind w:left="0" w:right="4490"/>
+@@ 479 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 482 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 488 1
+<w:ind w:left="0" w:right="4485"/>
+@@ 492 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 495 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 501 1
+<w:ind w:left="0" w:right="4479"/>
+@@ 505 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 508 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 514 1
+<w:ind w:left="0" w:right="4474"/>
+@@ 518 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 521 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 527 1
+<w:ind w:left="0" w:right="4469"/>
+@@ 531 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 534 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 540 1
+<w:ind w:left="0" w:right="4463"/>
+@@ 544 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 547 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 553 1
+<w:ind w:left="0" w:right="4458"/>
+@@ 557 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 560 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 566 1
+<w:ind w:left="0" w:right="4452"/>
+@@ 570 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 573 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 579 1
+<w:ind w:left="0" w:right="4447"/>
+@@ 583 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 586 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 592 1
+<w:ind w:left="0" w:right="4441"/>
+@@ 596 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 599 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 605 1
+<w:ind w:left="0" w:right="4436"/>
+@@ 609 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 612 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 618 1
+<w:ind w:left="0" w:right="4431"/>
+@@ 622 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 625 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 631 1
+<w:ind w:left="0" w:right="4425"/>
+@@ 635 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 638 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 644 1
+<w:ind w:left="0" w:right="4360"/>
+@@ 648 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 651 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 657 1
+<w:ind w:left="0" w:right="4251"/>
+@@ 661 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 664 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 670 1
+<w:ind w:left="0" w:right="4034"/>
+@@ 674 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 677 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 683 1
+<w:ind w:left="0" w:right="3600"/>
+@@ 687 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 690 1
+<w:t xml:space="preserve">abcd efgh</w:t>
+@@ 696 1
+<w:ind w:left="0" w:right="5425"/>
+@@ 700 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 703 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 709 1
+<w:ind w:left="0" w:right="5414"/>
+@@ 713 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 716 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 722 1
+<w:ind w:left="0" w:right="5403"/>
+@@ 726 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 729 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 735 1
+<w:ind w:left="0" w:right="5392"/>
+@@ 739 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 742 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 748 1
+<w:ind w:left="0" w:right="5381"/>
+@@ 752 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 755 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 761 1
+<w:ind w:left="0" w:right="5371"/>
+@@ 765 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 768 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 774 1
+<w:ind w:left="0" w:right="5360"/>
+@@ 778 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 781 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 787 1
+<w:ind w:left="0" w:right="5349"/>
+@@ 791 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 794 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 800 1
+<w:ind w:left="0" w:right="5338"/>
+@@ 804 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 807 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 813 1
+<w:ind w:left="0" w:right="5327"/>
+@@ 817 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 820 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 826 1
+<w:ind w:left="0" w:right="5316"/>
+@@ 830 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 833 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 839 1
+<w:ind w:left="0" w:right="5305"/>
+@@ 843 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 846 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 852 1
+<w:ind w:left="0" w:right="5295"/>
+@@ 856 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 859 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 865 1
+<w:ind w:left="0" w:right="5284"/>
+@@ 869 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 872 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 878 1
+<w:ind w:left="0" w:right="5273"/>
+@@ 882 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 885 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 891 1
+<w:ind w:left="0" w:right="5262"/>
+@@ 895 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 898 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 904 1
+<w:ind w:left="0" w:right="5251"/>
+@@ 908 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 911 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 917 1
+<w:ind w:left="0" w:right="5240"/>
+@@ 921 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 924 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 930 1
+<w:ind w:left="0" w:right="5229"/>
+@@ 934 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 937 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 943 1
+<w:ind w:left="0" w:right="5219"/>
+@@ 947 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 950 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 956 1
+<w:ind w:left="0" w:right="5208"/>
+@@ 960 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 963 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 969 1
+<w:ind w:left="0" w:right="5197"/>
+@@ 973 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 976 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 982 1
+<w:ind w:left="0" w:right="5186"/>
+@@ 986 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 989 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 995 1
+<w:ind w:left="0" w:right="5175"/>
+@@ 999 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 1002 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 1008 1
+<w:ind w:left="0" w:right="5164"/>
+@@ 1012 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 1015 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 1021 1
+<w:ind w:left="0" w:right="5153"/>
+@@ 1025 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 1028 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@@ 1034 1
+<w:ind w:left="0" w:right="5143"/>
+@@ 1038 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 1041 1
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5132"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5121"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5110"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5099"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5088"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5078"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5067"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5056"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5045"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5034"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5023"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5012"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="5002"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4991"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4980"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4969"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4958"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4947"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4936"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4926"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4915"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4904"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4774"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4557"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="4123"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+@+ 1029 5
+<w:ind w:left="0" w:right="3254"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+</w:rPr>
+<w:t xml:space="preserve">ab cd ef</w:t>
+--- !glyphs
+page
+abcdefgh 85.1 2300 2520 2030 3605 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3634 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3658 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3682 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3715 2391 1464 2260
+abcdefgh 85.1 2300 2520 2030 3744 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3768 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3792 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3826 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3850 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3874 2390 1464 2261
+page
+abcdefgh 85.1 2300 2520 2030 3898 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3931 2391 1464 2260
+abcdefgh 85.1 2300 2520 2030 3960 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 3979 2391 1464 2260
+abcdefgh 85.1 2300 2520 2030 4018 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 4042 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 4066 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 4090 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 4123 2391 1464 2260
+abcdefgh 85.1 2300 2520 2030 4152 2390 1464 2261
+abcdefgh 85.1 2300 2520 2030 4157 2390 1464 2261
+page
+abcdefgh 85.1 2309 2520 2050 4133 2390 1483 2261
+abcdefgh 85.1 2309 2520 2050 4157 2390 1483 2261
+abcdefgh 85.1 2309 2520 2050 4166 2391 1483 2275
+abcdefgh 85.1 2324 2539 2049 4143 2409 1484 2275
+abcdefgh 85.1 2324 2539 2049 4167 2409 1484 2275
+abcdefgh 85.1 2324 2539 2049 4176 2410 1483 2275
+abcdefgh 85.1 2333 2549 2050 4161 2419 1493 2290
+abcdefgh 85.1 2333 2549 2059 4162 2419 1493 2289
+abcdefgh 85.1 2333 2549 2059 4191 2419 1493 2289
+abcdefgh 85.1 2348 2563 2059 4176 2429 1507 2299
+abcdefgh 85.1 2348 2563 2069 4176 2428 1508 2299
+page
+abcdefgh 85.1 2348 2563 2069 4190 2429 1507 2299
+abcdefgh 85.1 2362 2573 2069 4185 2443 1522 2314
+abcdefgh 85.1 2362 2573 2083 4186 2443 1521 2314
+abcdefgh 85.1 2362 2573 2083 4200 2443 1522 2313
+abcdefgh 85.1 2362 2573 2093 4214 2443 1531 2314
+abcdefgh 85.1 2372 2587 2093 4200 2452 1532 2323
+abcdefgh 85.1 2372 2587 2093 4214 2453 1531 2323
+abcdefgh 85.1 2372 2587 2107 4229 2453 1545 2323
+abcdefgh 85.1 2386 2602 2107 4214 2467 1546 2333
+abcdefgh 85.1 2386 2602 2107 4229 2467 1545 2333
+abcdefgh 85.1 2386 2602 2107 4253 2467 1545 2348
+page
+abcdefgh 85.1 2396 2611 2107 4238 2477 1555 2348
+abcdefgh 85.1 2396 2611 2117 4252 2477 1555 2348
+abcdefgh 85.1 2396 2611 2117 4262 2477 1555 2347
+abcdefgh 85.1 2396 2611 2131 4262 2477 1570 2347
+abcdefgh 85.1 2405 2626 2131 4267 2491 1570 2362
+abcdefgh 85.1 2444 2659 2169 4359 2525 1603 2395
+abcdefgh 85.1 2516 2731 2237 4478 2602 1675 2467
+abcdefgh 85.1 2650 2866 2371 4757 2731 1805 2601
+abcdefgh 85.1 2924 3139 2649 5300 3009 2083 2866
+abcdef 85.1 2300 3604 2031 3605 2390
+abcdef 85.1 2300 3624 2030 3629 2390
+page
+abcdef 85.1 2300 3662 2030 3653 2391
+abcdef 85.1 2300 3686 2030 3692 2390
+abcdef 85.1 2300 3710 2030 3716 2390
+abcdef 85.1 2300 3734 2030 3740 2390
+abcdef 85.1 2300 3758 2030 3773 2391
+abcdef 85.1 2300 3792 2030 3797 2390
+abcdef 85.1 2300 3816 2030 3821 2390
+abcdef 85.1 2300 3840 2030 3859 2391
+abcdef 85.1 2300 3878 2030 3869 2391
+abcdef 85.1 2300 3902 2030 3908 2390
+abcdef 85.1 2300 3926 2030 3932 2390
+page
+abcdef 85.1 2300 3950 2030 3965 2391
+abcdef 85.1 2300 3984 2030 3979 2391
+abcdef 85.1 2300 4008 2030 4003 2391
+abcdef 85.1 2300 4032 2030 4037 2390
+abcdef 85.1 2300 4056 2030 4061 2390
+abcdef 85.1 2300 4094 2030 4085 2391
+abcdef 85.1 2300 4118 2030 4109 2391
+abcdef 85.1 2300 4142 2030 4148 2390
+abcdef 85.1 2309 4147 2031 4152 2390
+abcdef 85.1 2324 4152 2049 4152 2410
+abcdef 85.1 2333 4162 2059 4162 2419
+page
+abcdef 85.1 2348 4176 2068 4162 2429
+abcdef 85.1 2362 4186 2083 4176 2443
+abcdef 85.1 2362 4200 2083 4200 2443
+abcdef 85.1 2372 4214 2093 4214 2453
+abcdef 85.1 2386 4229 2107 4229 2467
+abcdef 85.1 2396 4238 2117 4238 2477
+abcdef 85.1 2396 4252 2132 4267 2477
+abcdef 85.1 2405 4277 2131 4277 2491
+abcdef 85.1 2420 4286 2146 4276 2501
+abcdef 85.1 2420 4300 2146 4315 2501
+abcdef 85.1 2429 4325 2155 4325 2515
+page
+abcdef 85.1 2444 4334 2170 4324 2525
+abcdef 85.1 2444 4344 2169 4359 2524
+abcdef 85.1 2453 4373 2179 4373 2539
+abcdef 85.1 2453 4383 2193 4383 2539
+abcdef 85.1 2468 4392 2193 4407 2548
+abcdef 85.1 2477 4421 2203 4407 2563
+abcdef 85.1 2477 4431 2203 4430 2563
+abcdef 85.1 2492 4440 2217 4455 2572
+abcdef 85.1 2501 4469 2227 4455 2587
+abcdef 85.1 2501 4479 2227 4478 2587
+abcdef 85.1 2516 4488 2236 4488 2602
+page
+abcdef 85.1 2525 4503 2251 4488 2611
+abcdef 85.1 2525 4517 2261 4526 2611
+abcdef 85.1 2540 4540 2261 4541 2626
+abcdef 85.1 2636 4718 2362 4718 2722
+abcdef 85.1 2789 5035 2501 5035 2876
+abcdef 85.1 3092 5654 2827 5655 3172
+abcdef 85.1 3716 6892 3437 6903 3796
+--- !office
+look
+page 595.32 841.92
+l 116.54 85.1 273.07 48 abcdefgh
+l 175.22 = 273.36 = abcdefgh
+l 233.78 = 273.6 = abcdefgh
+l 292.37 = 273.84 = abcdefgh
+l 351.05 = 274.18 = abcdefgh
+l 409.61 = 274.46 = abcdefgh
+l 468.19 = 274.7 = abcdefgh
+l 526.75 = 274.94 = abcdefgh
+l 585.43 = 275.28 = abcdefgh
+l 644.02 = 275.52 = abcdefgh
+l 702.58 = 275.76 = abcdefgh
+page 595.32 841.92
+l 116.54 = 276 = abcdefgh
+l 175.22 = 276.34 = abcdefgh
+l 233.78 = 276.62 = abcdefgh
+l 292.37 = 276.82 = abcdefgh
+l 351.05 = 277.2 = abcdefgh
+l 409.61 = 277.44 = abcdefgh
+l 468.19 = 277.68 = abcdefgh
+l 526.75 = 277.92 = abcdefgh
+l 585.43 = 278.26 = abcdefgh
+l 644.02 = 278.54 = abcdefgh
+l 702.58 = 278.59 = abcdefgh
+page 595.32 841.92
+l 116.54 = 278.83 = abcdefgh
+l 175.22 = 279.07 = abcdefgh
+l 233.78 = 279.31 = abcdefgh
+l 292.37 = 279.6 = abcdefgh
+l 351.05 = 279.84 = abcdefgh
+l 409.61 = 279.94 = abcdefgh
+l 468.19 = 280.32 = abcdefgh
+l 526.75 = 280.42 = abcdefgh
+l 585.43 = 280.7 = abcdefgh
+l 644.02 = 281.18 = abcdefgh
+l 702.58 = 281.28 = abcdefgh
+page 595.32 841.92
+l 116.54 = 281.42 = abcdefgh
+l 175.22 = 282.05 = abcdefgh
+l 233.78 = 282.19 = abcdefgh
+l 292.37 = 282.34 = abcdefgh
+l 351.05 = 282.67 = abcdefgh
+l 409.61 = 282.96 = abcdefgh
+l 468.19 = 283.1 = abcdefgh
+l 526.75 = 283.54 = abcdefgh
+l 585.43 = 283.92 = abcdefgh
+l 644.02 = 284.06 = abcdefgh
+l 702.58 = 284.45 = abcdefgh
+page 595.32 841.92
+l 116.54 = 284.69 = abcdefgh
+l 175.22 = 284.93 = abcdefgh
+l 233.78 = 285.02 = abcdefgh
+l 292.37 = 285.31 = abcdefgh
+l 351.05 = 285.89 = abcdefgh
+l 409.61 = 288.91 = abcdefgh
+l 468.19 = 294.43 = abcdefgh
+l 526.75 = 305.18 = abcdefgh
+l 585.43 = 327.07 = abcdefgh
+l 644.02 = 238.7 = abcdef
+l 702.58 = 239.14 = abcdef
+page 595.32 841.92
+l 116.54 = 239.76 = abcdef
+l 175.22 = 240.38 = abcdef
+l 233.78 = 240.86 = abcdef
+l 292.37 = 241.34 = abcdef
+l 351.05 = 241.92 = abcdef
+l 409.61 = 242.5 = abcdef
+l 468.19 = 242.98 = abcdef
+l 526.75 = 243.6 = abcdef
+l 585.43 = 244.08 = abcdef
+l 644.02 = 244.7 = abcdef
+l 702.58 = 245.18 = abcdef
+page 595.32 841.92
+l 116.54 = 245.76 = abcdef
+l 175.22 = 246.24 = abcdef
+l 233.78 = 246.72 = abcdef
+l 292.37 = 247.3 = abcdef
+l 351.05 = 247.78 = abcdef
+l 409.61 = 248.4 = abcdef
+l 468.19 = 248.88 = abcdef
+l 526.75 = 249.5 = abcdef
+l 585.43 = 249.7 = abcdef
+l 644.02 = 250.27 = abcdef
+l 702.58 = 250.75 = abcdef
+page 595.32 841.92
+l 116.54 = 251.23 = abcdef
+l 175.22 = 251.9 = abcdef
+l 233.78 = 252.29 = abcdef
+l 292.37 = 252.86 = abcdef
+l 351.05 = 253.58 = abcdef
+l 409.61 = 254.06 = abcdef
+l 468.19 = 254.64 = abcdef
+l 526.75 = 255.22 = abcdef
+l 585.43 = 255.7 = abcdef
+l 644.02 = 256.22 = abcdef
+l 702.58 = 256.9 = abcdef
+page 595.32 841.92
+l 116.54 = 257.38 = abcdef
+l 175.22 = 257.81 = abcdef
+l 233.78 = 258.58 = abcdef
+l 292.37 = 258.91 = abcdef
+l 351.05 = 259.49 = abcdef
+l 409.61 = 260.11 = abcdef
+l 468.19 = 260.45 = abcdef
+l 526.75 = 261.17 = abcdef
+l 585.43 = 261.79 = abcdef
+l 644.02 = 262.13 = abcdef
+l 702.58 = 262.7 = abcdef
+page 595.32 841.92
+l 116.54 = 263.18 = abcdef
+l 175.22 = 263.81 = abcdef
+l 233.78 = 264.48 = abcdef
+l 292.37 = 270.96 = abcdef
+l 351.05 = 281.76 = abcdef
+l 409.61 = 303.41 = abcdef
+l 468.19 = 346.85 = abcdef
+
+=== m-jspread48-liberationsans
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < m-jspread48-carlito
+@@ 6 1
+<w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans" w:eastAsia="Liberation Sans" w:cs="Liberation Sans"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < m-jspread48-carlito
+@@ 7 1
+<w:ind w:left="0" w:right="4287"/>
+@@ 20 1
+<w:ind w:left="0" w:right="4280"/>
+@@ 33 1
+<w:ind w:left="0" w:right="4274"/>
+@@ 46 1
+<w:ind w:left="0" w:right="4267"/>
+@@ 59 1
+<w:ind w:left="0" w:right="4260"/>
+@@ 72 1
+<w:ind w:left="0" w:right="4254"/>
+@@ 85 1
+<w:ind w:left="0" w:right="4247"/>
+@@ 98 1
+<w:ind w:left="0" w:right="4240"/>
+@@ 111 1
+<w:ind w:left="0" w:right="4234"/>
+@@ 124 1
+<w:ind w:left="0" w:right="4227"/>
+@@ 137 1
+<w:ind w:left="0" w:right="4220"/>
+@@ 150 1
+<w:ind w:left="0" w:right="4214"/>
+@@ 163 1
+<w:ind w:left="0" w:right="4207"/>
+@@ 176 1
+<w:ind w:left="0" w:right="4200"/>
+@@ 189 1
+<w:ind w:left="0" w:right="4194"/>
+@@ 202 1
+<w:ind w:left="0" w:right="4187"/>
+@@ 215 1
+<w:ind w:left="0" w:right="4180"/>
+@@ 228 1
+<w:ind w:left="0" w:right="4174"/>
+@@ 241 1
+<w:ind w:left="0" w:right="4167"/>
+@@ 254 1
+<w:ind w:left="0" w:right="4160"/>
+@@ 267 1
+<w:ind w:left="0" w:right="4154"/>
+@@ 280 1
+<w:ind w:left="0" w:right="4147"/>
+@@ 293 1
+<w:ind w:left="0" w:right="4140"/>
+@@ 306 1
+<w:ind w:left="0" w:right="4134"/>
+@@ 319 1
+<w:ind w:left="0" w:right="4127"/>
+@@ 332 1
+<w:ind w:left="0" w:right="4120"/>
+@@ 345 1
+<w:ind w:left="0" w:right="4114"/>
+@@ 358 1
+<w:ind w:left="0" w:right="4107"/>
+@@ 371 1
+<w:ind w:left="0" w:right="4100"/>
+@@ 384 1
+<w:ind w:left="0" w:right="4094"/>
+@@ 397 1
+<w:ind w:left="0" w:right="4087"/>
+@@ 410 1
+<w:ind w:left="0" w:right="4080"/>
+@@ 423 1
+<w:ind w:left="0" w:right="4074"/>
+@@ 436 1
+<w:ind w:left="0" w:right="4067"/>
+@@ 449 1
+<w:ind w:left="0" w:right="4060"/>
+@@ 462 1
+<w:ind w:left="0" w:right="4054"/>
+@@ 475 1
+<w:ind w:left="0" w:right="4047"/>
+@@ 488 1
+<w:ind w:left="0" w:right="4040"/>
+@@ 501 1
+<w:ind w:left="0" w:right="4034"/>
+@@ 514 1
+<w:ind w:left="0" w:right="4027"/>
+@@ 527 1
+<w:ind w:left="0" w:right="4020"/>
+@@ 540 1
+<w:ind w:left="0" w:right="4014"/>
+@@ 553 1
+<w:ind w:left="0" w:right="4007"/>
+@@ 566 1
+<w:ind w:left="0" w:right="4000"/>
+@@ 579 1
+<w:ind w:left="0" w:right="3994"/>
+@@ 592 1
+<w:ind w:left="0" w:right="3987"/>
+@@ 605 1
+<w:ind w:left="0" w:right="3980"/>
+@@ 618 1
+<w:ind w:left="0" w:right="3974"/>
+@@ 631 1
+<w:ind w:left="0" w:right="3967"/>
+@@ 644 1
+<w:ind w:left="0" w:right="3887"/>
+@@ 657 1
+<w:ind w:left="0" w:right="3754"/>
+@@ 670 1
+<w:ind w:left="0" w:right="3487"/>
+@@ 683 1
+<w:ind w:left="0" w:right="2954"/>
+@@ 696 1
+<w:ind w:left="0" w:right="5088"/>
+@@ 709 1
+<w:ind w:left="0" w:right="5075"/>
+@@ 722 1
+<w:ind w:left="0" w:right="5062"/>
+@@ 735 1
+<w:ind w:left="0" w:right="5048"/>
+@@ 748 1
+<w:ind w:left="0" w:right="5035"/>
+@@ 761 1
+<w:ind w:left="0" w:right="5022"/>
+@@ 774 1
+<w:ind w:left="0" w:right="5008"/>
+@@ 787 1
+<w:ind w:left="0" w:right="4995"/>
+@@ 800 1
+<w:ind w:left="0" w:right="4982"/>
+@@ 813 1
+<w:ind w:left="0" w:right="4968"/>
+@@ 826 1
+<w:ind w:left="0" w:right="4955"/>
+@@ 839 1
+<w:ind w:left="0" w:right="4942"/>
+@@ 852 1
+<w:ind w:left="0" w:right="4928"/>
+@@ 865 1
+<w:ind w:left="0" w:right="4915"/>
+@@ 878 1
+<w:ind w:left="0" w:right="4902"/>
+@@ 891 1
+<w:ind w:left="0" w:right="4888"/>
+@@ 904 1
+<w:ind w:left="0" w:right="4875"/>
+@@ 917 1
+<w:ind w:left="0" w:right="4862"/>
+@@ 930 1
+<w:ind w:left="0" w:right="4848"/>
+@@ 943 1
+<w:ind w:left="0" w:right="4835"/>
+@@ 956 1
+<w:ind w:left="0" w:right="4821"/>
+@@ 969 1
+<w:ind w:left="0" w:right="4808"/>
+@@ 982 1
+<w:ind w:left="0" w:right="4795"/>
+@@ 995 1
+<w:ind w:left="0" w:right="4781"/>
+@@ 1008 1
+<w:ind w:left="0" w:right="4768"/>
+@@ 1021 1
+<w:ind w:left="0" w:right="4755"/>
+@@ 1034 1
+<w:ind w:left="0" w:right="4741"/>
+@@ 1047 1
+<w:ind w:left="0" w:right="4728"/>
+@@ 1060 1
+<w:ind w:left="0" w:right="4715"/>
+@@ 1073 1
+<w:ind w:left="0" w:right="4701"/>
+@@ 1086 1
+<w:ind w:left="0" w:right="4688"/>
+@@ 1099 1
+<w:ind w:left="0" w:right="4675"/>
+@@ 1112 1
+<w:ind w:left="0" w:right="4661"/>
+@@ 1125 1
+<w:ind w:left="0" w:right="4648"/>
+@@ 1138 1
+<w:ind w:left="0" w:right="4635"/>
+@@ 1151 1
+<w:ind w:left="0" w:right="4621"/>
+@@ 1164 1
+<w:ind w:left="0" w:right="4608"/>
+@@ 1177 1
+<w:ind w:left="0" w:right="4595"/>
+@@ 1190 1
+<w:ind w:left="0" w:right="4581"/>
+@@ 1203 1
+<w:ind w:left="0" w:right="4568"/>
+@@ 1216 1
+<w:ind w:left="0" w:right="4555"/>
+@@ 1229 1
+<w:ind w:left="0" w:right="4541"/>
+@@ 1242 1
+<w:ind w:left="0" w:right="4528"/>
+@@ 1255 1
+<w:ind w:left="0" w:right="4515"/>
+@@ 1268 1
+<w:ind w:left="0" w:right="4501"/>
+@@ 1281 1
+<w:ind w:left="0" w:right="4488"/>
+@@ 1294 1
+<w:ind w:left="0" w:right="4475"/>
+@@ 1307 1
+<w:ind w:left="0" w:right="4461"/>
+@@ 1320 1
+<w:ind w:left="0" w:right="4448"/>
+@@ 1333 1
+<w:ind w:left="0" w:right="4288"/>
+@@ 1346 1
+<w:ind w:left="0" w:right="4021"/>
+@@ 1359 1
+<w:ind w:left="0" w:right="3488"/>
+@@ 1372 1
+<w:ind w:left="0" w:right="2421"/>
+--- !glyphs
+page
+abcdefgh 85.1 2669 2679 2400 4003 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4027 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4051 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4089 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4123 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4147 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4185 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4219 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4257 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4291 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4329 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4353 2669 1334 2669
+page
+abcdefgh 85.1 2669 2679 2400 4387 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4425 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4449 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4483 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4521 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4545 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4584 2668 1335 2669
+abcdefgh 85.1 2669 2679 2400 4617 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4641 2669 1334 2669
+abcdefgh 85.1 2669 2679 2400 4675 2669 1334 2669
+abcdefgh 85.1 2684 2668 2415 4675 2683 1335 2678
+abcdefgh 85.1 2684 2683 2400 4685 2683 1334 2693
+page
+abcdefgh 85.1 2684 2697 2400 4699 2698 1334 2693
+abcdefgh 85.1 2698 2698 2400 4699 2697 1354 2683
+abcdefgh 85.1 2698 2698 2419 4699 2698 1353 2698
+abcdefgh 85.1 2708 2697 2429 4699 2707 1354 2707
+abcdefgh 85.1 2708 2707 2429 4699 2707 1363 2707
+abcdefgh 85.1 2708 2721 2429 4709 2707 1363 2722
+abcdefgh 85.1 2722 2722 2428 4709 2722 1373 2707
+abcdefgh 85.1 2722 2722 2443 4723 2722 1372 2722
+abcdefgh 85.1 2722 2731 2443 4724 2731 1373 2731
+abcdefgh 85.1 2732 2731 2453 4723 2731 1387 2731
+abcdefgh 85.1 2732 2740 2453 4733 2731 1397 2731
+abcdefgh 85.1 2741 2741 2453 4733 2740 1397 2731
+page
+abcdefgh 85.1 2741 2741 2467 4743 2740 1397 2741
+abcdefgh 85.1 2741 2755 2477 4743 2755 1397 2755
+abcdefgh 85.1 2756 2755 2477 4742 2755 1411 2756
+abcdefgh 85.1 2756 2755 2477 4756 2765 1411 2756
+abcdefgh 85.1 2765 2765 2477 4757 2764 1426 2765
+abcdefgh 85.1 2765 2765 2491 4767 2764 1426 2765
+abcdefgh 85.1 2765 2779 2492 4776 2779 1425 2765
+abcdefgh 85.1 2780 2779 2491 4776 2779 1435 2780
+abcdefgh 85.1 2780 2779 2501 4790 2779 1435 2780
+abcdefgh 85.1 2780 2788 2501 4805 2789 1435 2779
+abcdefgh 85.1 2789 2789 2501 4805 2788 1450 2789
+abcdefgh 85.1 2789 2789 2515 4824 2789 1450 2788
+page
+abcdefgh 85.1 2789 2803 2516 4824 2803 1449 2804
+abcdefgh 85.1 2852 2841 2573 4925 2851 1507 2842
+abcdefgh 85.1 2924 2937 2650 5093 2937 1579 2924
+abcdefgh 85.1 3092 3100 2818 5424 3101 1747 3091
+abcdefgh 85.1 3428 3427 3149 6100 3428 2083 3427
+abcdef 85.1 2669 4013 2400 4003 2669
+abcdef 85.1 2669 4042 2400 4017 2669
+abcdef 85.1 2669 4066 2400 4051 2669
+abcdef 85.1 2669 4104 2400 4090 2669
+abcdef 85.1 2669 4138 2400 4123 2669
+abcdef 85.1 2669 4176 2400 4152 2669
+abcdef 85.1 2669 4210 2400 4185 2669
+page
+abcdef 85.1 2669 4234 2400 4219 2669
+abcdef 85.1 2669 4272 2400 4258 2669
+abcdef 85.1 2669 4306 2400 4291 2669
+abcdef 85.1 2669 4344 2400 4320 2669
+abcdef 85.1 2669 4363 2400 4354 2669
+abcdef 85.1 2669 4402 2400 4387 2669
+abcdef 85.1 2669 4435 2400 4426 2669
+abcdef 85.1 2669 4474 2400 4449 2669
+abcdef 85.1 2669 4512 2400 4488 2669
+abcdef 85.1 2669 4531 2400 4522 2669
+abcdef 85.1 2669 4570 2400 4555 2669
+abcdef 85.1 2669 4608 2400 4594 2669
+page
+abcdef 85.1 2669 4642 2400 4627 2669
+abcdef 85.1 2669 4680 2400 4666 2669
+abcdef 85.1 2684 4684 2400 4685 2683
+abcdef 85.1 2698 4699 2400 4709 2698
+abcdef 85.1 2708 4708 2429 4709 2707
+abcdef 85.1 2722 4723 2443 4724 2721
+abcdef 85.1 2732 4728 2452 4728 2741
+abcdef 85.1 2741 4757 2467 4743 2755
+abcdef 85.1 2756 4766 2477 4752 2765
+abcdef 85.1 2765 4776 2491 4776 2765
+abcdef 85.1 2780 4804 2492 4804 2780
+abcdef 85.1 2789 4815 2515 4814 2789
+page
+abcdef 85.1 2804 4838 2515 4839 2803
+abcdef 85.1 2804 4867 2525 4852 2818
+abcdef 85.1 2818 4877 2539 4877 2817
+abcdef 85.1 2828 4886 2549 4886 2827
+abcdef 85.1 2842 4915 2549 4915 2842
+abcdef 85.1 2852 4934 2563 4935 2851
+abcdef 85.1 2852 4963 2573 4948 2866
+abcdef 85.1 2866 4973 2587 4973 2865
+abcdef 85.1 2876 4982 2602 4982 2875
+abcdef 85.1 2890 5011 2602 5011 2890
+abcdef 85.1 2890 5030 2626 5030 2900
+abcdef 85.1 2900 5059 2625 5045 2914
+page
+abcdef 85.1 2914 5069 2635 5069 2913
+abcdef 85.1 2924 5078 2650 5078 2923
+abcdef 85.1 2938 5107 2650 5107 2938
+abcdef 85.1 2938 5126 2660 5126 2947
+abcdef 85.1 2948 5155 2673 5141 2962
+abcdef 85.1 2962 5165 2683 5165 2961
+abcdef 85.1 3077 5386 2789 5385 3077
+abcdef 85.1 3260 5774 2986 5774 3274
+abcdef 85.1 3644 6532 3370 6533 3643
+abcdef 85.1 4412 8044 4133 8055 4411
+--- !office
+look
+page 595.32 841.92
+l 115.82 85.1 292.9 48 abcdefgh
+l 171.02 = 293.14 = abcdefgh
+l 226.22 = 293.38 = abcdefgh
+l 281.45 = 293.76 = abcdefgh
+l 336.65 = 294.1 = abcdefgh
+l 391.85 = 294.34 = abcdefgh
+l 447.07 = 294.72 = abcdefgh
+l 502.27 = 295.06 = abcdefgh
+l 557.47 = 295.44 = abcdefgh
+l 612.67 = 295.78 = abcdefgh
+l 667.9 = 296.16 = abcdefgh
+l 723.1 = 296.4 = abcdefgh
+page 595.32 841.92
+l 115.82 = 296.74 = abcdefgh
+l 171.02 = 297.12 = abcdefgh
+l 226.22 = 297.36 = abcdefgh
+l 281.45 = 297.7 = abcdefgh
+l 336.65 = 298.08 = abcdefgh
+l 391.85 = 298.32 = abcdefgh
+l 447.07 = 298.7 = abcdefgh
+l 502.27 = 299.04 = abcdefgh
+l 557.47 = 299.28 = abcdefgh
+l 612.67 = 299.62 = abcdefgh
+l 667.9 = 300.05 = abcdefgh
+l 723.1 = 300.29 = abcdefgh
+page 595.32 841.92
+l 115.82 = 300.72 = abcdefgh
+l 171.02 = 300.96 = abcdefgh
+l 226.22 = 301.3 = abcdefgh
+l 281.45 = 301.68 = abcdefgh
+l 336.65 = 301.87 = abcdefgh
+l 391.85 = 302.26 = abcdefgh
+l 447.07 = 302.5 = abcdefgh
+l 502.27 = 302.93 = abcdefgh
+l 557.47 = 303.22 = abcdefgh
+l 612.67 = 303.55 = abcdefgh
+l 667.9 = 303.84 = abcdefgh
+l 723.1 = 304.03 = abcdefgh
+page 595.32 841.92
+l 115.82 = 304.37 = abcdefgh
+l 171.02 = 304.9 = abcdefgh
+l 226.22 = 305.18 = abcdefgh
+l 281.45 = 305.42 = abcdefgh
+l 336.65 = 305.86 = abcdefgh
+l 391.85 = 306.1 = abcdefgh
+l 447.07 = 306.48 = abcdefgh
+l 502.27 = 306.86 = abcdefgh
+l 557.47 = 307.1 = abcdefgh
+l 612.67 = 307.44 = abcdefgh
+l 667.9 = 307.78 = abcdefgh
+l 723.1 = 308.11 = abcdefgh
+page 595.32 841.92
+l 115.82 = 308.54 = abcdefgh
+l 171.02 = 312.58 = abcdefgh
+l 226.22 = 319.1 = abcdefgh
+l 281.45 = 332.4 = abcdefgh
+l 336.65 = 359.09 = abcdefgh
+l 391.85 = 256.03 = abcdef
+l 447.07 = 256.46 = abcdef
+l 502.27 = 257.04 = abcdef
+l 557.47 = 257.81 = abcdef
+l 612.67 = 258.48 = abcdef
+l 667.9 = 259.15 = abcdef
+l 723.1 = 259.82 = abcdef
+page 595.32 841.92
+l 115.82 = 260.4 = abcdef
+l 171.02 = 261.17 = abcdef
+l 226.22 = 261.84 = abcdef
+l 281.45 = 262.51 = abcdef
+l 336.65 = 263.04 = abcdef
+l 391.85 = 263.76 = abcdef
+l 447.07 = 264.48 = abcdef
+l 502.27 = 265.1 = abcdef
+l 557.47 = 265.87 = abcdef
+l 612.67 = 266.4 = abcdef
+l 667.9 = 267.12 = abcdef
+l 723.1 = 267.89 = abcdef
+page 595.32 841.92
+l 115.82 = 268.56 = abcdef
+l 171.02 = 269.33 = abcdef
+l 226.22 = 269.86 = abcdef
+l 281.45 = 270.53 = abcdef
+l 336.65 = 271.1 = abcdef
+l 391.85 = 271.82 = abcdef
+l 447.07 = 272.3 = abcdef
+l 502.27 = 273.12 = abcdef
+l 557.47 = 273.65 = abcdef
+l 612.67 = 274.22 = abcdef
+l 667.9 = 275.09 = abcdef
+l 723.1 = 275.71 = abcdef
+page 595.32 841.92
+l 115.82 = 276.48 = abcdef
+l 171.02 = 277.15 = abcdef
+l 226.22 = 277.78 = abcdef
+l 281.45 = 278.26 = abcdef
+l 336.65 = 279.12 = abcdef
+l 391.85 = 279.84 = abcdef
+l 447.07 = 280.51 = abcdef
+l 502.27 = 281.14 = abcdef
+l 557.47 = 281.66 = abcdef
+l 612.67 = 282.53 = abcdef
+l 667.9 = 283.25 = abcdef
+l 723.1 = 283.92 = abcdef
+page 595.32 841.92
+l 115.82 = 284.5 = abcdef
+l 171.02 = 285.02 = abcdef
+l 226.22 = 285.89 = abcdef
+l 281.45 = 286.46 = abcdef
+l 336.65 = 287.28 = abcdef
+l 391.85 = 287.86 = abcdef
+l 447.07 = 295.63 = abcdef
+l 502.27 = 309.17 = abcdef
+l 557.47 = 335.71 = abcdef
+l 612.67 = 389.04 = abcdef

@@ -1,0 +1,1072 @@
+uo-corpus 1
+
+=== footer-accent
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Rodap"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:color w:val="156082" w:themeColor="accent1"/>
+</w:rPr>
+<w:t xml:space="preserve">— </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b/>
+<w:color w:val="156082" w:themeColor="accent1"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:fldChar w:fldCharType="begin"/>
+@+ 13 8
+<w:instrText xml:space="preserve"> PAGE   \\* MERGEFORMAT </w:instrText>
+@+ 22 8
+<w:fldChar w:fldCharType="separate"/>
+@+ 31 7
+<w:noProof/>
+</w:rPr>
+<w:t>1</w:t>
+@+ 31 8
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+@+ 8 4
+<w:t xml:space="preserve"> —</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml < @styles.xml-9
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Cabealho">
+<w:name w:val="header"/>
+<w:basedOn w:val="Normal"/>
+<w:uiPriority w:val="99"/>
+<w:unhideWhenUsed/>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+@+ 48 2
+</w:style>
+<w:style w:type="paragraph" w:styleId="Rodap">
+<w:name w:val="footer"/>
+<w:basedOn w:val="Normal"/>
+<w:uiPriority w:val="99"/>
+<w:unhideWhenUsed/>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="center" w:pos="4252"/>
+<w:tab w:val="right" w:pos="8504"/>
+</w:tabs>
+@+ 48 2
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 411
+<w:t xml:space="preserve">Pagina 1 Hxg. Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é.</w:t>
+@@ 425 5
+@@ 431 5
+<w:br w:type="page"/>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">Pagina 2 Hxg. Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade.</w:t>
+@@ 453 5
+@@ 459 5
+<w:br w:type="page"/>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Pagina 3 Hxg. Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 481 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+--- !office
+look
+page 595.32 841.92
+l 804.12 280.25 315.17 12 -1- 1#156082,1b#156082,#156082
+l 81.24 85.1 493.3 11.04 Pagina1Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 94.94 = 499.28 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 108.62 = 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 122.18 = 408.93 = informaçãoasemàperíododadoscontratoprocedimentoosdeé.
+page 595.32 841.92
+l 804.12 280.25 315.17 12 -2- 1#156082,1b#156082,#156082
+l 81.24 85.1 495.06 11.04 Pagina2Hxg.Aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 94.94 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 108.62 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 122.18 = 358.59 = análiseserviçoáreaexecuçãoprocessoparaqualidade.
+page 595.32 841.92
+l 804.12 280.25 315.17 12 -3- 1#156082,1b#156082,#156082
+l 81.24 85.1 484.06 11.04 Pagina3Hxg.Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 94.94 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 108.62 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 122.18 = 430.26 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+
+=== footer-band
+--- word/footerdefault.xml < footer-accent
+@@ 6 1
+<w:shd w:val="clear" w:color="auto" w:fill="156082" w:themeFill="accent1"/>
+<w:spacing w:before="60" w:after="60"/>
+@@ 10 1
+<w:color w:val="FFFFFF" w:themeColor="background1"/>
+@@ 12 1
+<w:t xml:space="preserve">[Título do documento]</w:t>
+@@ 15 0
+<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/>
+</w:r>
+<w:r>
+@@ 17 3
+<w:color w:val="FFFFFF" w:themeColor="background1"/>
+@@ 26 3
+<w:color w:val="FFFFFF" w:themeColor="background1"/>
+@@ 35 3
+<w:color w:val="FFFFFF" w:themeColor="background1"/>
+@@ 44 3
+<w:color w:val="FFFFFF" w:themeColor="background1"/>
+@@ 54 3
+<w:color w:val="FFFFFF" w:themeColor="background1"/>
+@@ 59 6
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < footer-accent
+@@ 3 2
+l 801.24 85.1 508.57 11.04 [Títulododocumento]1 19#FFFFFF,b#FFFFFF
+l 81.24 = 493.3 = Pagina1Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+@@ 8 0
+o path 83.66 790.9 511.77 803.64 156082
+@@ 9 2
+l 801.24 = 509.81 = [Títulododocumento]2 19#FFFFFF,b#FFFFFF
+l 81.24 = 495.06 = Pagina2Hxg.Aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+@@ 14 0
+o path = = = = 156082
+@@ 15 2
+l 801.24 = 509.88 = [Títulododocumento]3 19#FFFFFF,b#FFFFFF
+l 81.24 = 484.06 = Pagina3Hxg.Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+@@ 20 0
+o path = = = = 156082
+
+=== footer-blank
+--- word/footerdefault.xml < footer-accent
+@@ 6 1
+@@ 9 56
+<w:t xml:space="preserve">[Digite aqui]</w:t>
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < footer-band
+@@ 3 1
+l 804.24 85.1 142.51 11.04 [Digiteaqui]
+@@ 8 1
+@@ 10 1
+l 804.24 = 142.51 = [Digiteaqui]
+@@ 15 1
+@@ 17 1
+l 804.24 = 142.51 = [Digiteaqui]
+@@ 22 1
+
+=== footer-blank3
+--- word/footerdefault.xml < footer-blank
+@@ 10 0
+<w:r>
+<w:ptab w:relativeTo="margin" w:alignment="center" w:leader="none"/>
+</w:r>
+@+ 7 3
+<w:r>
+<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/>
+</w:r>
+@+ 7 3
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < footer-blank
+@@ 3 1
+l 804.24 85.1 509.67 11.04 [Digiteaqui][Digiteaqui][Digiteaqui]
+@@ 9 1
+l 804.24 = 509.67 = [Digiteaqui][Digiteaqui][Digiteaqui]
+@@ 15 1
+l 804.24 = 509.67 = [Digiteaqui][Digiteaqui][Digiteaqui]
+
+=== footer-pageXofY
+--- word/footerdefault.xml < footer-accent
+@@ 9 4
+<w:t xml:space="preserve">Página </w:t>
+@@ 17 3
+@@ 26 3
+@@ 35 3
+@@ 44 3
+@@ 54 3
+@@ 61 0
+<w:t xml:space="preserve"> de </w:t>
+</w:r>
+<w:r>
+@@ 62 1
+<w:b/>
+@@ 64 1
+@+ 21 5
+</w:rPr>
+<w:instrText xml:space="preserve"> NUMPAGES   \\* MERGEFORMAT </w:instrText>
+@+ 50 4
+@+ 38 6
+@+ 47 7
+@+ 57 2
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < footer-blank3
+@@ 3 2
+l 804.24 263.69 331.29 11.04 Página1de3 6,1b,2,b
+l 81.24 85.1 493.3 = Pagina1Hxg.Empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+@@ 9 2
+l 804.24 263.69 331.29 = Página2de3 6,1b,2,b
+l 81.24 85.1 495.06 = Pagina2Hxg.Aprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+@@ 15 2
+l 804.24 263.69 331.29 = Página3de3 6,1b,2,b
+l 81.24 85.1 484.06 = Pagina3Hxg.Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+
+=== footer-rule
+--- word/footerdefault.xml < footer-band
+@@ 6 2
+<w:pBdr>
+<w:top w:val="single" w:sz="6" w:space="1" w:color="A6A6A6"/>
+</w:pBdr>
+@@ 11 1
+<w:color w:val="156082" w:themeColor="accent1"/>
+@@ 21 1
+@@ 28 1
+@@ 35 1
+@@ 42 1
+@@ 50 1
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < footer-blank3
+@@ 3 1
+l 804.36 85.1 508.57 11.04 [Títulododocumento]1 19#156082,b
+@@ 8 0
+o path 83.66 792.34 511.77 793.06 A6A6A6
+@@ 9 1
+l 804.36 = 509.81 = [Títulododocumento]2 19#156082,b
+@@ 14 0
+o path = = = = A6A6A6
+@@ 15 1
+l 804.36 = 509.88 = [Títulododocumento]3 19#156082,b
+@@ 20 0
+o path = = = = A6A6A6
+
+=== header-accent
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 4 15
+<w:pPr>
+<w:pStyle w:val="Cabealho"/>
+<w:pBdr>
+<w:left w:val="single" w:sz="24" w:space="4" w:color="156082" w:themeColor="accent1"/>
+</w:pBdr>
+</w:pPr>
+@@ 20 1
+<w:rPr>
+<w:b/>
+<w:color w:val="156082" w:themeColor="accent1"/>
+</w:rPr>
+<w:t xml:space="preserve">[Título do documento]</w:t>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < footer-accent
+@@ 30 1
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office < footer-band
+@@ 3 1
+l 45.72 85.1 200.38 11.04 [Títulododocumento] b#156082
+@@ 8 1
+o path 76.7 35.4 79.7 48 156082
+@@ 10 1
+l 45.72 = 200.38 = [Títulododocumento] b#156082
+@@ 17 1
+l 45.72 = 200.38 = [Títulododocumento] b#156082
+
+=== header-band
+--- word/headerdefault.xml < header-accent
+@@ 6 3
+<w:shd w:val="clear" w:color="auto" w:fill="156082" w:themeFill="accent1"/>
+<w:spacing w:before="60" w:after="60"/>
+@@ 13 1
+<w:color w:val="FFFFFF" w:themeColor="background1"/>
+@@ 16 0
+</w:r>
+<w:r>
+<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/>
+</w:r>
+<w:r>
+<w:rPr>
+<w:color w:val="FFFFFF" w:themeColor="background1"/>
+</w:rPr>
+<w:t xml:space="preserve">[Nome do autor]</w:t>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < header-accent
+@@ 3 1
+l 48.72 85.1 509.63 11.04 [Títulododocumento][Nomedoautor] 19b#FFFFFF,#FFFFFF
+@@ 8 1
+o path 83.66 38.4 511.77 51 156082
+@@ 10 1
+l 48.72 = 509.63 = [Títulododocumento][Nomedoautor] 19b#FFFFFF,#FFFFFF
+@@ 17 1
+l 48.72 = 509.63 = [Títulododocumento][Nomedoautor] 19b#FFFFFF,#FFFFFF
+
+=== header-blank
+--- word/headerdefault.xml < header-accent
+@@ 6 3
+@@ 11 5
+<w:t xml:space="preserve">[Digite aqui]</w:t>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < footer-blank3
+@@ 3 1
+l 45.72 85.1 142.51 11.04 [Digiteaqui]
+@@ 9 1
+l 45.72 = 142.51 = [Digiteaqui]
+@@ 15 1
+l 45.72 = 142.51 = [Digiteaqui]
+
+=== header-blank3
+--- word/headerdefault.xml < header-blank
+@@ 10 0
+<w:r>
+<w:ptab w:relativeTo="margin" w:alignment="center" w:leader="none"/>
+</w:r>
+@+ 7 3
+<w:r>
+<w:ptab w:relativeTo="margin" w:alignment="right" w:leader="none"/>
+</w:r>
+@+ 7 3
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < header-blank
+@@ 3 1
+l 45.72 85.1 509.67 11.04 [Digiteaqui][Digiteaqui][Digiteaqui]
+@@ 9 1
+l 45.72 = 509.67 = [Digiteaqui][Digiteaqui][Digiteaqui]
+@@ 15 1
+l 45.72 = 509.67 = [Digiteaqui][Digiteaqui][Digiteaqui]
+
+=== header-rule
+--- word/headerdefault.xml < header-band
+@@ 6 2
+<w:pBdr>
+<w:bottom w:val="single" w:sz="6" w:space="1" w:color="A6A6A6"/>
+</w:pBdr>
+@@ 12 1
+@@ 21 1
+<w:color w:val="156082" w:themeColor="accent1"/>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < footer-rule
+@@ 3 1
+l 45.72 85.1 509.63 11.04 [Títulododocumento][Nomedoautor] 19b,#156082
+@@ 8 1
+o path 83.66 48.96 511.77 49.68 A6A6A6
+@@ 10 1
+l 45.72 = 509.63 = [Títulododocumento][Nomedoautor] 19b,#156082
+@@ 17 1
+l 45.72 = 509.63 = [Títulododocumento][Nomedoautor] 19b,#156082
+
+=== header-title
+--- word/headerdefault.xml < header-accent
+@@ 7 1
+<w:bottom w:val="single" w:sz="12" w:space="1" w:color="156082" w:themeColor="accent1"/>
+@@ 9 0
+<w:jc w:val="center"/>
+@@ 12 1
+<w:smallCaps/>
+@@ 14 0
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < footer-accent
+@@ 3 1
+l 48.48 225.89 368.58 14.04 [TÍTULODODOCUMENTO] #156082
+@@ 8 0
+o path 83.66 52.44 511.77 53.88 156082
+@@ 9 1
+l 48.48 225.89 368.58 14.04 [TÍTULODODOCUMENTO] #156082
+@@ 14 0
+o path = = = = 156082
+@@ 15 1
+l 48.48 225.89 368.58 14.04 [TÍTULODODOCUMENTO] #156082
+@@ 20 0
+o path = = = = 156082
+
+=== pageBottom-accentRule
+--- word/footerdefault.xml < footer-accent
+@@ 3 0
+<w:sdt>
+<w:sdtPr>
+<w:id w:val="1000"/>
+<w:docPartObj>
+<w:docPartGallery w:val="Page Numbers (Bottom of Page)"/>
+<w:docPartUnique/>
+</w:docPartObj>
+</w:sdtPr>
+<w:sdtContent>
+@@ 6 1
+<w:pBdr>
+<w:top w:val="single" w:sz="12" w:space="1" w:color="156082" w:themeColor="accent1"/>
+</w:pBdr>
+<w:jc w:val="right"/>
+@@ 10 6
+@@ 18 2
+@@ 27 2
+@@ 36 2
+@@ 45 2
+@@ 55 2
+@@ 60 6
+@@ 67 0
+@+ 3 3
+</w:pPr>
+</w:p>
+</w:sdtContent>
+</w:sdt>
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < footer-pageXofY
+@@ 3 1
+l 791.62 504.22 508.57 11.04 1 b#156082
+@@ 8 0
+o path 83.66 778.9 511.77 780.34 156082
+@@ 9 1
+l 791.62 504.22 509.81 = 2 b#156082
+@@ 14 0
+o path = = = = 156082
+@@ 15 1
+l 791.62 504.22 509.88 = 3 b#156082
+@@ 20 0
+o path = = = = 156082
+
+=== pageBottom-brackets
+--- word/footerdefault.xml < pageBottom-accentRule
+@@ 15 4
+<w:jc w:val="center"/>
+@@ 21 4
+<w:t xml:space="preserve">[ </w:t>
+</w:r>
+<w:r>
+@@ 28 4
+@@ 35 4
+@@ 43 2
+@@ 50 4
+@@ 55 0
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> ]</w:t>
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < footer-pageXofY
+@@ 3 1
+l 791.62 288.53 306.24 11.04 [1]
+@@ 9 1
+l 791.62 288.53 306.24 = [2]
+@@ 15 1
+l 791.62 288.53 306.24 = [3]
+
+=== pageBottom-pageXofY
+--- word/footerdefault.xml < footer-pageXofY
+@@ 3 0
+<w:sdt>
+<w:sdtPr>
+<w:id w:val="1000"/>
+<w:docPartObj>
+<w:docPartGallery w:val="Page Numbers (Bottom of Page)"/>
+<w:docPartUnique/>
+</w:docPartObj>
+</w:sdtPr>
+<w:sdtContent>
+@@ 6 1
+<w:jc w:val="right"/>
+@@ 77 0
+@+ 3 3
+</w:pPr>
+</w:p>
+</w:sdtContent>
+</w:sdt>
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < pageBottom-brackets
+@@ 3 1
+l 791.62 442.42 510 11.04 Página1de3 6,1b,2,b
+@@ 9 1
+l 791.62 442.42 510 = Página2de3 6,1b,2,b
+@@ 15 1
+l 791.62 442.42 510 = Página3de3 6,1b,2,b
+
+=== pageBottom-plainCenter
+--- word/footerdefault.xml < pageBottom-brackets
+@@ 18 3
+@@ 37 3
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < pageBottom-pageXofY
+@@ 3 1
+l 791.62 294.65 298.77 11.04 1
+@@ 9 1
+l 791.62 294.65 300.2 = 2
+@@ 15 1
+l 791.62 294.65 300.29 = 3
+
+=== pageBottom-plainLeft
+--- word/footerdefault.xml < pageBottom-plainCenter
+@@ 15 1
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < header-blank3
+@@ 3 1
+l 791.62 85.1 89.22 11.04 1
+@@ 9 1
+l 791.62 = 90.66 = 2
+@@ 15 1
+l 791.62 = 90.75 = 3
+
+=== pageBottom-plainRight
+--- word/footerdefault.xml < pageBottom-plainLeft
+@@ 15 0
+<w:jc w:val="right"/>
+--- word/_rels/footerdefault.xml.rels = footer-accent
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = footer-accent
+--- !office < pageBottom-plainCenter
+@@ 3 1
+l 791.62 504.22 508.34 11.04 1
+@@ 9 1
+l 791.62 504.22 509.77 = 2
+@@ 15 1
+l 791.62 504.22 509.86 = 3
+
+=== pageCurrent-brackets
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 4 0
+<w:pPr>
+<w:pStyle w:val="Cabealho"/>
+</w:pPr>
+@@ 5 1
+<w:t xml:space="preserve">[</w:t>
+@@ 11 1
+<w:instrText xml:space="preserve"> PAGE   \\* MERGEFORMAT </w:instrText>
+@@ 17 0
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+@@ 21 0
+</w:r>
+<w:r>
+<w:t xml:space="preserve">]</w:t>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageBottom-plainLeft
+@@ 3 1
+l 45.72 85.1 96.7 11.04 [1]
+@@ 9 1
+l 45.72 = 96.7 = [2]
+@@ 15 1
+l 45.72 = 96.7 = [3]
+
+=== pageCurrent-dashes
+--- word/headerdefault.xml < pageCurrent-brackets
+@@ 8 1
+<w:t xml:space="preserve">– </w:t>
+@@ 29 1
+<w:t xml:space="preserve"> –</w:t>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageCurrent-brackets
+@@ 3 1
+l 45.72 85.1 109.7 11.04 -1-
+@@ 9 1
+l 45.72 = 109.7 = -2-
+@@ 15 1
+l 45.72 = 109.7 = -3-
+
+=== pageCurrent-pageXofY
+--- word/headerdefault.xml < pageCurrent-dashes
+@@ 8 1
+<w:t xml:space="preserve">Página </w:t>
+@@ 29 1
+<w:t xml:space="preserve"> de </w:t>
+@+ 9 5
+<w:instrText xml:space="preserve"> NUMPAGES   \\* MERGEFORMAT </w:instrText>
+@+ 15 12
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageCurrent-dashes
+@@ 3 1
+l 45.72 85.1 152.66 11.04 Página1de3
+@@ 9 1
+l 45.72 = 152.66 = Página2de3
+@@ 15 1
+l 45.72 = 152.66 = Página3de3
+
+=== pageCurrent-plain
+--- word/headerdefault.xml < pageCurrent-dashes
+@@ 8 3
+@@ 27 3
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageCurrent-pageXofY
+@@ 3 1
+l 45.72 85.1 89.22 11.04 1
+@@ 9 1
+l 45.72 = 90.66 = 2
+@@ 15 1
+l 45.72 = 90.75 = 3
+
+=== pageMargin-circle
+--- word/headerdefault.xml < header-band
+@@ 3 0
+<w:sdt>
+<w:sdtPr>
+<w:id w:val="1001"/>
+<w:docPartObj>
+<w:docPartGallery w:val="Page Numbers (Margins)"/>
+<w:docPartUnique/>
+</w:docPartObj>
+</w:sdtPr>
+<w:sdtContent>
+@@ 6 2
+@@ 11 0
+<w:noProof/>
+</w:rPr>
+<mc:AlternateContent>
+<mc:Choice Requires="wps">
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="rightMargin">
+<wp:align>center</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="margin">
+<wp:align>center</wp:align>
+</wp:positionV>
+<wp:extent cx="457200" cy="457200"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="1000" name="Caixa de Texto 0"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="457200" cy="457200"/>
+</a:xfrm>
+<a:prstGeom prst="ellipse">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:schemeClr val="accent1"/>
+</a:solidFill>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+@@ 13 0
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 14 1
+<w:fldChar w:fldCharType="begin"/>
+@@ 17 1
+@+ 10 3
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:instrText xml:space="preserve"> PAGE   \\* MERGEFORMAT </w:instrText>
+@@ 21 0
+<w:b/>
+@@ 22 0
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 23 1
+<w:fldChar w:fldCharType="separate"/>
+@@ 25 0
+@+ 9 4
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+<w:noProof/>
+</w:rPr>
+<w:t>1</w:t>
+</w:r>
+@+ 9 4
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+@@ 26 0
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr" anchorCtr="0" upright="1">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</mc:Choice>
+</mc:AlternateContent>
+</w:r>
+</w:p>
+</w:sdtContent>
+</w:sdt>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < header-title
+@@ 3 1
+l 420.89 549.46 554.19 12 1 b#FFFFFF
+@@ 8 1
+o path 534.77 402.95 570.77 438.95 156082
+@@ 10 1
+l 420.89 549.46 555.53 12 2 b#FFFFFF
+@@ 17 1
+l 420.89 549.46 555.62 12 3 b#FFFFFF
+
+=== pageMargin-left
+--- word/headerdefault.xml < pageMargin-circle
+@@ 25 1
+<wp:positionH relativeFrom="leftMargin">
+@@ 31 1
+<wp:extent cx="520700" cy="368300"/>
+@@ 43 1
+<a:ext cx="520700" cy="368300"/>
+@@ 45 1
+<a:prstGeom prst="rect">
+@@ 48 3
+<a:noFill/>
+@@ 64 3
+<w:color w:val="156082" w:themeColor="accent1"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 73 3
+<w:color w:val="156082" w:themeColor="accent1"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 82 3
+<w:color w:val="156082" w:themeColor="accent1"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 91 3
+<w:color w:val="156082" w:themeColor="accent1"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 101 3
+<w:color w:val="156082" w:themeColor="accent1"/>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < footer-accent
+@@ 3 1
+l 422.21 38.04 44.33 15.96 1 b#156082
+@@ 9 1
+l 422.21 38.04 46.12 15.96 2 b#156082
+@@ 15 1
+l 422.21 38.04 46.23 15.96 3 b#156082
+
+=== pageMargin-right
+--- word/headerdefault.xml < pageMargin-left
+@@ 25 1
+<wp:positionH relativeFrom="rightMargin">
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageMargin-left
+@@ 3 1
+l 422.21 548.38 554.67 15.96 1 b#156082
+@@ 9 1
+l 422.21 548.38 556.46 15.96 2 b#156082
+@@ 15 1
+l 422.21 548.38 556.57 15.96 3 b#156082
+
+=== pageTop-accentRule
+--- word/headerdefault.xml < pageMargin-right
+@@ 5 1
+<w:id w:val="1000"/>
+@@ 7 1
+<w:docPartGallery w:val="Page Numbers (Top of Page)"/>
+@@ 15 43
+<w:pBdr>
+<w:bottom w:val="single" w:sz="12" w:space="1" w:color="156082" w:themeColor="accent1"/>
+</w:pBdr>
+<w:jc w:val="right"/>
+@@ 63 2
+@@ 72 2
+@@ 81 2
+@@ 90 2
+@@ 100 2
+@@ 106 13
+@+ 12 4
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageBottom-accentRule
+@@ 3 1
+l 45.72 504.22 508.57 11.04 1 b#156082
+@@ 8 1
+o path 83.66 48.96 511.77 50.4 156082
+@@ 10 1
+l 45.72 504.22 509.81 = 2 b#156082
+@@ 17 1
+l 45.72 504.22 509.88 = 3 b#156082
+
+=== pageTop-brackets
+--- word/headerdefault.xml < pageTop-accentRule
+@@ 15 4
+<w:jc w:val="center"/>
+@@ 21 4
+<w:t xml:space="preserve">[ </w:t>
+</w:r>
+<w:r>
+@@ 28 4
+@@ 35 4
+@@ 43 2
+@@ 50 4
+@@ 55 0
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> ]</w:t>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageBottom-plainRight
+@@ 3 1
+l 45.72 288.53 306.24 11.04 [1]
+@@ 9 1
+l 45.72 288.53 306.24 = [2]
+@@ 15 1
+l 45.72 288.53 306.24 = [3]
+
+=== pageTop-pageXofY
+--- word/headerdefault.xml < pageTop-accentRule
+@@ 15 3
+@@ 21 0
+<w:t xml:space="preserve">Página </w:t>
+</w:r>
+<w:r>
+@@ 23 1
+@@ 30 1
+@@ 37 1
+@@ 44 1
+@@ 52 1
+@+ 53 3
+<w:r>
+<w:t xml:space="preserve"> de </w:t>
+@+ 48 4
+@+ 24 6
+</w:rPr>
+<w:instrText xml:space="preserve"> NUMPAGES   \\* MERGEFORMAT </w:instrText>
+@+ 48 4
+@+ 38 6
+@+ 45 7
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageTop-brackets
+@@ 3 1
+l 45.72 442.42 510 11.04 Página1de3 6,1b,2,b
+@@ 9 1
+l 45.72 442.42 510 = Página2de3 6,1b,2,b
+@@ 15 1
+l 45.72 442.42 510 = Página3de3 6,1b,2,b
+
+=== pageTop-plainCenter
+--- word/headerdefault.xml < pageTop-brackets
+@@ 18 3
+@@ 37 3
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageTop-pageXofY
+@@ 3 1
+l 45.72 294.65 298.77 11.04 1
+@@ 9 1
+l 45.72 294.65 300.2 = 2
+@@ 15 1
+l 45.72 294.65 300.29 = 3
+
+=== pageTop-plainLeft
+--- word/headerdefault.xml < pageTop-plainCenter
+@@ 15 1
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office = pageCurrent-plain
+
+=== pageTop-plainRight
+--- word/headerdefault.xml < pageTop-plainLeft
+@@ 15 0
+<w:jc w:val="right"/>
+--- word/_rels/headerdefault.xml.rels = header-accent
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = footer-accent
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = header-accent
+--- !office < pageTop-plainCenter
+@@ 3 1
+l 45.72 504.22 508.34 11.04 1
+@@ 9 1
+l 45.72 504.22 509.77 = 2
+@@ 15 1
+l 45.72 504.22 509.86 = 3

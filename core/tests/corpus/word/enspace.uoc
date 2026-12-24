@@ -1,0 +1,796 @@
+uo-corpus 1
+
+=== es-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 2
+@@ 9 280
+<w:ind w:right="7276"/>
+@@ 292 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 293 1
+@@ 295 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 300 2
+@@ 303 0
+<w:ind w:right="7260"/>
+@@ 306 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 307 1
+@@ 309 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 314 2
+@@ 317 0
+<w:ind w:right="6691"/>
+@@ 320 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 321 1
+@@ 323 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 328 2
+@@ 331 0
+<w:ind w:right="6675"/>
+@@ 334 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 335 1
+@@ 337 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 342 2
+@@ 345 0
+<w:ind w:right="7570"/>
+@@ 348 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 349 1
+@@ 351 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 356 2
+@@ 359 0
+<w:ind w:right="7554"/>
+@@ 362 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 363 1
+@@ 365 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 370 2
+@@ 373 0
+<w:ind w:right="7681"/>
+@@ 376 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 377 1
+@@ 379 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 384 2
+@@ 387 0
+<w:ind w:right="7665"/>
+@@ 390 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 391 1
+@@ 393 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 398 2
+@@ 401 0
+<w:ind w:right="7791"/>
+@@ 404 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 405 1
+@@ 407 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 412 2
+@@ 415 0
+<w:ind w:right="7775"/>
+@@ 418 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 419 1
+@@ 421 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 426 2
+@@ 429 0
+<w:ind w:right="7351"/>
+@@ 432 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 433 1
+@@ 435 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 440 2
+@@ 443 0
+<w:ind w:right="7335"/>
+@@ 446 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 447 1
+@@ 449 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 454 2
+@@ 457 0
+<w:ind w:right="7746"/>
+@@ 460 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 461 1
+@@ 463 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+@@ 468 2
+@@ 471 0
+<w:ind w:right="7730"/>
+@@ 474 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 475 1
+@@ 477 1
+<w:t xml:space="preserve">Ab      cd efgh ijkl mnop qrst uvwx</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 98.11 11.04 Ab
+l 93.86 = 136.43 = cdefghijkl
+l 106.46 = 134.03 = mnopqrst
+l 119.18 = 110.11 = uvwx
+l 131.78 = 146.12 = Abcd
+l 144.38 = 121.68 = efghijkl
+l 157.1 = 134.03 = mnopqrst
+l 169.7 = 110.11 = uvwx
+l 182.42 = 98.11 = Ab
+l 195.02 = 167.32 = cdefghijklmnop
+l 207.62 = 131.58 = qrstuvwx
+l 220.34 = 175.52 = Abcd
+l 232.94 = 174.32 = efghijklmnopqrst
+l 245.66 = 110.11 = uvwx
+l 258.26 = 126.01 = Abc
+l 271.01 = 130.91 = defghijkl
+l 283.61 = 112.27 = mnop
+l 296.21 = 131.58 = qrstuvwx
+l 308.93 = 131.45 = Abcd
+l 321.53 = 121.68 = efghijkl
+l 334.25 = 112.27 = mnop
+l 346.85 = 131.58 = qrstuvwx
+l 359.45 = 98.11 = Ab
+l 372.17 = 120.62 = cdefgh
+l 384.77 = 97.2 = ijkl
+l 397.49 = 112.27 = mnop
+l 410.09 = 103.43 = qrst
+l 422.69 = 110.11 = uvwx
+l 435.41 = 125.96 = Abcd
+l 448.03 = 121.68 = efghijkl
+l 460.75 = 112.27 = mnop
+l 473.35 = 103.43 = qrst
+l 485.95 = 110.11 = uvwx
+l 498.67 = 114.87 = Abc
+l 511.27 = 115.1 = defgh
+l 523.99 = 97.2 = ijkl
+l 536.59 = 112.27 = mnop
+l 549.31 = 103.43 = qrst
+l 561.91 = 110.11 = uvwx
+l 574.51 = 120.31 = Abcd
+l 587.23 = 105.84 = efgh
+l 599.83 = 97.2 = ijkl
+l 612.55 = 112.27 = mnop
+l 625.18 = 103.43 = qrst
+l 637.78 = 110.11 = uvwx
+l 650.5 = 137.1 = Abc
+l 663.1 = 130.91 = defghijkl
+l 675.82 = 134.03 = mnopqrst
+l 688.42 = 110.11 = uvwx
+l 701.02 = 142.55 = Abcd
+l 713.74 = 121.68 = efghijkl
+l 726.34 = 134.03 = mnopqrst
+l 739.06 = 110.11 = uvwx
+l 751.66 = 117.05 = Abc
+l 764.26 = 115.1 = defgh
+page 595.32 841.92
+l 81.12 = 97.2 = ijkl
+l 93.86 = 112.27 = mnop
+l 106.46 = 103.43 = qrst
+l 119.18 = 110.11 = uvwx
+l 131.78 = 122.5 = Abcd
+l 144.38 = 121.68 = efghijkl
+l 157.1 = 112.27 = mnop
+l 169.7 = 103.43 = qrst
+l 182.42 = 110.11 = uvwx
+
+=== es-calibri
+@ why engine: a line with en spaces in Calibri is 2 pt longer than Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < es-arial
+@@ 7 1
+<w:ind w:right="7403"/>
+@@ 11 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 20 1
+<w:ind w:right="7387"/>
+@@ 24 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 33 1
+<w:ind w:right="6866"/>
+@@ 37 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 46 1
+<w:ind w:right="6850"/>
+@@ 50 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 59 1
+<w:ind w:right="7618"/>
+@@ 63 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 72 1
+<w:ind w:right="7602"/>
+@@ 76 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 85 1
+<w:ind w:right="7762"/>
+@@ 89 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 98 1
+<w:ind w:right="7746"/>
+@@ 102 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 111 1
+<w:ind w:right="7841"/>
+@@ 115 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 124 1
+<w:ind w:right="7825"/>
+@@ 128 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 137 1
+<w:ind w:right="7401"/>
+@@ 141 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 150 1
+<w:ind w:right="7385"/>
+@@ 154 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 163 1
+<w:ind w:right="7797"/>
+@@ 167 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 176 1
+<w:ind w:right="7781"/>
+@@ 180 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 96.75 11.04 Ab
+l 94.7 = 132.27 = cdefghijkl
+l 108.14 = 131.03 = mnopqrst
+l 121.58 = 108.34 = uvwx
+l 135.02 = 139.87 = Abcd
+l 148.46 = 119.31 = efghijkl
+l 161.9 = 131.03 = mnopqrst
+l 175.34 = 108.34 = uvwx
+l 188.66 = 96.75 = Ab
+l 202.1 = 161.17 = cdefghijklmnop
+l 215.54 = 128.4 = qrstuvwx
+l 228.98 = 166.63 = Abcd
+l 242.42 = 148.33 = efghijklmnop
+l 255.86 = 128.4 = qrstuvwx
+l 269.33 = 121.56 = Abc
+l 282.77 = 127.59 = defghijkl
+l 296.21 = 110.89 = mnop
+l 309.65 = 128.4 = qrstuvwx
+l 322.97 = 126.89 = Abcd
+l 336.41 = 119.31 = efghijkl
+l 349.85 = 110.89 = mnop
+l 363.29 = 128.4 = qrstuvwx
+l 376.73 = 96.75 = Ab
+l 390.17 = 117.13 = cdefgh
+l 403.61 = 97.02 = ijkl
+l 417.05 = 110.89 = mnop
+l 430.49 = 102.38 = qrst
+l 443.95 = 108.34 = uvwx
+l 457.27 = 121.87 = Abcd
+l 470.71 = 119.31 = efghijkl
+l 484.15 = 110.89 = mnop
+l 497.59 = 102.38 = qrst
+l 511.03 = 108.34 = uvwx
+l 524.47 = 111.61 = Abc
+l 537.91 = 112.42 = defgh
+l 551.35 = 97.02 = ijkl
+l 564.79 = 110.89 = mnop
+l 578.23 = 102.38 = qrst
+l 591.55 = 108.34 = uvwx
+l 604.99 = 116.94 = Abcd
+l 618.46 = 104.17 = efgh
+l 631.9 = 97.02 = ijkl
+l 645.34 = 110.89 = mnop
+l 658.78 = 102.38 = qrst
+l 672.22 = 108.34 = uvwx
+l 685.66 = 134.66 = Abc
+l 699.1 = 127.59 = defghijkl
+l 712.54 = 131.03 = mnopqrst
+l 725.86 = 108.34 = uvwx
+l 739.3 = 139.99 = Abcd
+l 752.74 = 119.31 = efghijkl
+page 595.32 841.92
+l 81.24 = 131.03 = mnopqrst
+l 94.7 = 108.34 = uvwx
+l 108.14 = 114.64 = Abc
+l 121.58 = 112.42 = defgh
+l 135.02 = 97.02 = ijkl
+l 148.46 = 110.89 = mnop
+l 161.9 = 102.38 = qrst
+l 175.34 = 108.34 = uvwx
+l 188.66 = 119.97 = Abcd
+l 202.1 = 119.31 = efghijkl
+l 215.54 = 110.89 = mnop
+l 228.98 = 102.38 = qrst
+l 242.42 = 108.34 = uvwx
+
+=== es-quebra
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < es-calibri
+@@ 7 14
+<w:ind w:right="6000"/>
+@@ 23 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 33 1
+<w:ind w:right="6000"/>
+@@ 36 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 46 1
+<w:ind w:right="6000"/>
+@@ 49 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 59 1
+<w:ind w:right="6000"/>
+@@ 62 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 72 1
+<w:ind w:right="6000"/>
+@@ 75 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 85 1
+<w:ind w:right="6000"/>
+@@ 88 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 98 1
+<w:ind w:right="6000"/>
+@@ 101 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 111 1
+<w:ind w:right="6000"/>
+@@ 114 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 124 1
+<w:ind w:right="6000"/>
+@@ 127 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 137 1
+<w:ind w:right="6000"/>
+@@ 140 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 150 1
+<w:ind w:right="6000"/>
+@@ 153 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 163 1
+<w:ind w:right="6000"/>
+@@ 166 5
+<w:t xml:space="preserve">Ab​​​cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+@@ 176 1
+<w:ind w:right="6000"/>
+@@ 179 5
+<w:t xml:space="preserve">Ab   cdefghijklmnopqrstuvwxyzabcdefgh</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 205.5 11.04 Abcdefghijklmnopqrstu
+l 94.7 = 152.6 = vwxyzabcdefgh
+l 108.14 = 208.75 = Abcdefghijklmnopqr
+l 121.58 = 166.4 = stuvwxyzabcdefgh
+l 135.02 = 96.75 = Ab
+l 148.46 = 208.96 = cdefghijklmnopqrstuvwxyza
+l 161.9 = 120.34 = bcdefgh
+l 175.34 = 96.75 = Ab
+l 188.66 = 208.96 = cdefghijklmnopqrstuvwxyza
+l 202.1 = 120.34 = bcdefgh
+l 215.54 = 204.5 = Abcdefghijklmnopqrstuv
+l 228.98 = 147.68 = wxyzabcdefgh
+l 242.42 = 96.75 = Ab
+l 255.86 = 208.96 = cdefghijklmnopqrstuvwxyza
+l 269.33 = 120.34 = bcdefgh
+l 282.77 = 207.28 = Abcdefghijklmnopqrstuvw
+l 296.21 = 139.76 = xyzabcdefgh
+l 309.65 = 206.79 = Abcdefghijklmnopqrstu
+l 322.97 = 152.6 = vwxyzabcdefgh
+l 336.41 = 209.47 = Abcdefghijklmnopqrstuvw
+l 349.85 = 139.76 = xyzabcdefgh
+l 363.29 = 208.87 = Abcdefghijklmnopqrstuvw
+l 376.73 = 139.76 = xyzabcdefgh
+l 390.17 = 206.42 = Abcdefghijklmnopqrstuvw
+l 403.61 = 139.76 = xyzabcdefgh
+l 417.05 = 96.75 = Ab
+l 430.49 = 208.96 = cdefghijklmnopqrstuvwxyza
+l 443.95 = 120.34 = bcdefgh
+l 457.27 = 96.78 = Ab
+l 470.71 = 208.96 = cdefghijklmnopqrstuvwxyza
+l 484.15 = 120.34 = bcdefgh
+
+=== es-segoe-ui
+@ needs-font Segoe UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-13
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < es-arial
+@@ 7 1
+<w:ind w:right="7350"/>
+@@ 11 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 20 1
+<w:ind w:right="7334"/>
+@@ 24 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 33 1
+<w:ind w:right="6690"/>
+@@ 37 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 46 1
+<w:ind w:right="6674"/>
+@@ 50 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 63 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 76 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 85 1
+<w:ind w:right="7680"/>
+@@ 89 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 98 1
+<w:ind w:right="7664"/>
+@@ 102 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 111 1
+<w:ind w:right="7790"/>
+@@ 115 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 124 1
+<w:ind w:right="7774"/>
+@@ 128 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 137 1
+<w:ind w:right="7350"/>
+@@ 141 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 150 1
+<w:ind w:right="7334"/>
+@@ 154 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 163 1
+<w:ind w:right="7745"/>
+@@ 167 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 176 1
+<w:ind w:right="7729"/>
+@@ 180 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+--- !office
+look
+page 595.32 841.92
+l 82.68 85.1 98.16 11.04 Ab
+l 97.34 = 137.23 = cdefghijkl
+l 111.98 = 135.25 = mnopqrst
+l 126.62 = 109.58 = uvwx
+l 141.26 = 142.41 = Abcd
+l 155.9 = 122.61 = efghijkl
+l 170.54 = 135.25 = mnopqrst
+l 185.18 = 109.58 = uvwx
+l 199.82 = 98.16 = Ab
+l 214.46 = 169.31 = cdefghijklmnop
+l 229.1 = 131.31 = qrstuvwx
+l 243.74 = 175.41 = Abcd
+l 258.26 = 154.68 = efghijklmnop
+l 272.93 = 131.31 = qrstuvwx
+l 287.57 = 125.38 = Abc
+l 302.21 = 115.8 = defgh
+l 316.85 = 129.72 = ijklmnop
+l 331.49 = 131.31 = qrstuvwx
+l 346.13 = 131.46 = Abcd
+l 360.77 = 122.61 = efghijkl
+l 375.41 = 113.27 = mnop
+l 390.05 = 131.31 = qrstuvwx
+l 404.69 = 98.16 = Ab
+l 419.33 = 120.94 = cdefgh
+l 433.97 = 97.65 = ijkl
+l 448.51 = 113.27 = mnop
+l 463.15 = 103.58 = qrst
+l 477.79 = 109.58 = uvwx
+l 492.43 = 125.97 = Abcd
+l 507.07 = 122.61 = efghijkl
+l 521.71 = 113.27 = mnop
+l 536.35 = 103.58 = qrst
+l 550.99 = 109.58 = uvwx
+l 565.63 = 114.24 = Abc
+l 580.27 = 115.8 = defgh
+l 594.91 = 97.65 = ijkl
+l 609.55 = 113.27 = mnop
+l 624.22 = 103.58 = qrst
+l 638.74 = 109.58 = uvwx
+l 653.38 = 120.32 = Abcd
+l 668.02 = 106.31 = efgh
+l 682.66 = 97.65 = ijkl
+l 697.3 = 113.27 = mnop
+l 711.94 = 103.58 = qrst
+l 726.58 = 109.58 = uvwx
+l 741.22 = 136.33 = Abc
+l 755.86 = 132.09 = defghijkl
+page 595.32 841.92
+l 82.68 = 135.25 = mnopqrst
+l 97.34 = 109.58 = uvwx
+l 111.98 = 142.41 = Abcd
+l 126.62 = 122.61 = efghijkl
+l 141.26 = 135.25 = mnopqrst
+l 155.9 = 109.58 = uvwx
+l 170.54 = 116.42 = Abc
+l 185.18 = 115.8 = defgh
+l 199.82 = 97.65 = ijkl
+l 214.46 = 113.27 = mnop
+l 229.1 = 103.58 = qrst
+l 243.74 = 109.58 = uvwx
+l 258.26 = 122.51 = Abcd
+l 272.93 = 122.61 = efghijkl
+l 287.57 = 113.27 = mnop
+l 302.21 = 103.58 = qrst
+l 316.85 = 109.58 = uvwx
+
+=== es-tahoma
+@ needs-font Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-19
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < es-segoe-ui
+@@ 7 1
+<w:ind w:right="7315"/>
+@@ 11 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 20 1
+<w:ind w:right="7299"/>
+@@ 24 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 33 1
+<w:ind w:right="6835"/>
+@@ 37 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 46 1
+<w:ind w:right="6819"/>
+@@ 50 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 59 1
+<w:ind w:right="7595"/>
+@@ 63 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 72 1
+<w:ind w:right="7579"/>
+@@ 76 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 85 1
+<w:ind w:right="7735"/>
+@@ 89 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 98 1
+<w:ind w:right="7719"/>
+@@ 102 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 111 1
+<w:ind w:right="7816"/>
+@@ 115 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 124 1
+<w:ind w:right="7800"/>
+@@ 128 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 137 1
+<w:ind w:right="7375"/>
+@@ 141 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 150 1
+<w:ind w:right="7359"/>
+@@ 154 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 163 1
+<w:ind w:right="7771"/>
+@@ 167 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 176 1
+<w:ind w:right="7755"/>
+@@ 180 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+--- !office
+look
+page 595.32 841.92
+l 81.84 85.1 97.49 11.04 Ab
+l 95.18 = 137.62 = cdefghijkl
+l 108.38 = 134.61 = mnopqrst
+l 121.7 = 110.32 = uvwx
+l 135.02 = 144.23 = Abcd
+l 148.22 = 122.98 = efghijkl
+l 161.54 = 134.61 = mnopqrst
+l 174.86 = 110.32 = uvwx
+l 188.06 = 97.49 = Ab
+l 201.38 = 137.62 = cdefghijkl
+l 214.7 = 163.2 = mnopqrstuvwx
+l 227.9 = 168.35 = Abcd
+l 241.22 = 154.25 = efghijklmnop
+l 254.42 = 132.38 = qrstuvwx
+l 267.77 = 122.75 = Abc
+l 281.09 = 115.54 = defgh
+l 294.29 = 129.39 = ijklmnop
+l 307.61 = 103.78 = qrst
+l 320.93 = 110.32 = uvwx
+l 334.13 = 128.26 = Abcd
+l 347.45 = 122.98 = efghijkl
+l 360.77 = 112.24 = mnop
+l 373.97 = 103.78 = qrst
+l 387.29 = 110.32 = uvwx
+l 400.61 = 97.49 = Ab
+l 413.81 = 120.59 = cdefgh
+l 427.13 = 98.01 = ijkl
+l 440.35 = 112.24 = mnop
+l 453.67 = 103.78 = qrst
+l 466.99 = 110.32 = uvwx
+l 480.19 = 123.35 = Abcd
+l 493.51 = 122.98 = efghijkl
+l 506.83 = 112.24 = mnop
+l 520.03 = 103.78 = qrst
+l 533.35 = 110.32 = uvwx
+l 546.67 = 112.79 = Abc
+l 559.87 = 115.54 = defgh
+l 573.19 = 98.01 = ijkl
+l 586.51 = 112.24 = mnop
+l 599.71 = 103.78 = qrst
+l 613.03 = 110.32 = uvwx
+l 626.26 = 118.3 = Abcd
+l 639.58 = 105.95 = efgh
+l 652.9 = 98.01 = ijkl
+l 666.1 = 112.24 = mnop
+l 679.42 = 103.78 = qrst
+l 692.74 = 110.32 = uvwx
+l 705.94 = 135.85 = Abc
+l 719.26 = 132.58 = defghijkl
+l 732.58 = 134.61 = mnopqrst
+l 745.78 = 110.32 = uvwx
+page 595.32 841.92
+l 81.84 = 141.35 = Abcd
+l 95.18 = 122.98 = efghijkl
+@+ 5 2
+l 135.02 = 115.82 = Abc
+l 148.22 = 115.54 = defgh
+l 161.54 = 98.01 = ijkl
+l 174.86 = 112.24 = mnop
+l 188.06 = 103.78 = qrst
+l 201.38 = 110.32 = uvwx
+l 214.7 = 121.33 = Abcd
+l 227.9 = 105.95 = efgh
+l 241.22 = 98.01 = ijkl
+l 254.42 = 112.24 = mnop
+l 267.77 = 103.78 = qrst
+l 281.09 = 110.32 = uvwx
+
+=== es-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < es-tahoma
+@@ 7 1
+<w:ind w:right="7375"/>
+@@ 11 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 20 1
+<w:ind w:right="7359"/>
+@@ 24 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 33 1
+<w:ind w:right="6715"/>
+@@ 37 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 46 1
+<w:ind w:right="6699"/>
+@@ 50 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 63 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 76 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 85 1
+<w:ind w:right="7705"/>
+@@ 89 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 98 1
+<w:ind w:right="7689"/>
+@@ 102 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 115 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 128 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 141 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 154 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 167 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 180 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 98.16 11.04 Ab
+l 93.74 = 135.08 = cdefghijkl
+l 106.34 = 129.44 = mnopqrst
+l 119.06 = 109.45 = uvwx
+l 131.66 = 142.1 = Abcd
+l 144.26 = 121.88 = efghijkl
+l 156.98 = 129.44 = mnopqrst
+l 169.58 = 109.45 = uvwx
+l 182.3 = 98.16 = Ab
+l 194.9 = 162.7 = cdefghijklmnop
+l 207.5 = 128.76 = qrstuvwx
+l 220.22 = 175.1 = Abcd
+l 232.82 = 169.13 = efghijklmnopqrst
+l 245.54 = 109.45 = uvwx
+l 258.14 = 125.11 = Abc
+l 270.89 = 130.17 = defghijkl
+l 283.49 = 129.44 = mnopqrst
+l 296.09 = 109.45 = uvwx
+l 308.81 = 131.02 = Abcd
+l 321.41 = 121.88 = efghijkl
+l 334.13 = 129.44 = mnopqrst
+l 346.73 = 109.45 = uvwx
+l 359.33 = 98.16 = Ab
+l 372.05 = 117.78 = cdefgh
+l 384.65 = 99.57 = ijkl
+l 397.37 = 109.92 = mnop
+l 409.97 = 101.71 = qrst
+l 422.57 = 109.45 = uvwx
+l 435.29 = 125.54 = Abcd
+l 447.91 = 121.88 = efghijkl
+l 460.63 = 109.92 = mnop
+l 473.23 = 101.71 = qrst
+l 485.83 = 109.45 = uvwx
+l 498.55 = 113.98 = Abc
+l 511.15 = 112.99 = defgh
+l 523.87 = 99.57 = ijkl
+l 536.47 = 109.92 = mnop
+l 549.19 = 101.71 = qrst
+l 561.79 = 109.45 = uvwx
+l 574.39 = 119.89 = Abcd
+l 587.11 = 104.71 = efgh
+l 599.71 = 99.57 = ijkl
+l 612.43 = 109.92 = mnop
+l 625.06 = 101.71 = qrst
+l 637.66 = 109.45 = uvwx
+l 650.38 = 136.2 = Abc
+l 662.98 = 130.17 = defghijkl
+l 675.7 = 129.44 = mnopqrst
+l 688.3 = 109.45 = uvwx
+l 700.9 = 142.1 = Abcd
+l 713.62 = 121.88 = efghijkl
+l 726.22 = 129.44 = mnopqrst
+l 738.94 = 109.45 = uvwx
+l 751.54 = 116.17 = Abc
+l 764.14 = 112.99 = defgh
+page 595.32 841.92
+l 81 = 99.57 = ijkl
+l 93.74 = 109.92 = mnop
+l 106.34 = 101.71 = qrst
+l 119.06 = 109.45 = uvwx
+l 131.66 = 122.08 = Abcd
+l 144.26 = 121.88 = efghijkl
+l 156.98 = 109.92 = mnop
+l 169.58 = 101.71 = qrst
+l 182.3 = 109.45 = uvwx

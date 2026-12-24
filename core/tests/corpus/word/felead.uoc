@@ -1,0 +1,177 @@
+uo-corpus 1
+
+=== fl-c11-eapt-ft
+--- word/fontTable.xml = @fontTable.xml-2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < @styles.xml-9
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="MS PGothic" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="pt-BR" w:bidi="ar-SA"/>
+@@ 14 1
+<w:spacing w:after="0"/>
+--- word/settings.xml < @settings.xml-7
+@@ 6 0
+<w:balanceSingleByteDoubleByteWidth/>
+<w:useFELayout/>
+<w:doNotLeaveBackslashAlone/>
+<w:spaceForUL/>
+<w:ulTrailSpace/>
+--- word/document.xml < @document.xml-2
+@@ 7 2
+@@ 11 369
+<w:t xml:space="preserve">Texto de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+@@ 385 2
+@@ 389 5
+<w:t xml:space="preserve"> Texto de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+@@ 399 2
+@@ 403 5
+<w:t xml:space="preserve">  Texto de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+@@ 412 3
+<w:jc w:val="left"/>
+@@ 417 5
+<w:t xml:space="preserve">Texto de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+@@ 426 3
+<w:jc w:val="left"/>
+@@ 431 5
+<w:t xml:space="preserve"> Texto de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+@@ 440 3
+<w:jc w:val="left"/>
+@@ 445 5
+<w:t xml:space="preserve">  Texto de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+@@ 455 2
+@@ 459 5
+<w:t xml:space="preserve">Textoi de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+@@ 468 3
+<w:jc w:val="left"/>
+@@ 473 5
+<w:t xml:space="preserve">Textoi de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.76 11.04 Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteirado
+l 93.86 = 340.19 = paragrafodetesteemedirorecuodoespacoinicial.
+l 106.46 90.62 510.01 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteirado
+l 119.18 85.1 340.19 = paragrafodetesteemedirorecuodoespacoinicial.
+l 131.78 96.14 509.67 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 144.38 85.1 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+l 157.1 = 508.5 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteirado
+l 169.7 = 340.19 = paragrafodetesteemedirorecuodoespacoinicial.
+l 182.42 90.62 510.01 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteirado
+l 195.02 85.1 340.19 = paragrafodetesteemedirorecuodoespacoinicial.
+l 207.62 96.14 504.06 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 220.34 85.1 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+l 232.94 = 509.95 = Textoideexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteirado
+l 245.66 = 340.19 = paragrafodetesteemedirorecuodoespacoinicial.
+l 258.26 = 509.95 = Textoideexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteirado
+l 271.01 = 340.19 = paragrafodetesteemedirorecuodoespacoinicial.
+
+=== fl-c11-eapt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-c11-eapt-ft
+--- word/settings.xml = fl-c11-eapt-ft
+--- word/document.xml = fl-c11-eapt-ft
+--- !office < fl-c11-eapt-ft
+@@ 5 3
+l 106.46 88.22 509.69 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 119.18 85.1 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+l 131.78 91.34 509.84 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+@@ 11 3
+l 182.42 88.22 496.12 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 195.02 85.1 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+l 207.62 91.34 499.24 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+@@ 15 4
+l 232.94 = 509.71 = Textoideexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 245.66 = 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+l 258.26 = 495.5 = Textoideexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 271.01 = 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+
+=== fl-c11-ft
+--- word/fontTable.xml = @fontTable.xml-2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < fl-c11-eapt-ft
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="ja-JP" w:bidi="ar-SA"/>
+--- word/settings.xml = fl-c11-eapt-ft
+--- word/document.xml = fl-c11-eapt-ft
+--- !office = fl-c11-eapt-ft
+
+=== fl-c11-nobal
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-c11-ft
+--- word/settings.xml < fl-c11-eapt-ft
+@@ 6 1
+--- word/document.xml = fl-c11-eapt-ft
+--- !office = fl-c11-eapt
+
+=== fl-c11-nofe-pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fl-c11-ft
+@@ 9 1
+<w:lang w:val="pt-BR" w:eastAsia="ja-JP" w:bidi="ar-SA"/>
+--- word/settings.xml < fl-c11-eapt-ft
+@@ 7 1
+--- word/document.xml = fl-c11-eapt-ft
+--- !office = fl-c11-eapt
+
+=== fl-c11-nofe
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-c11-ft
+--- word/settings.xml = fl-c11-nofe-pt
+--- word/document.xml = fl-c11-eapt-ft
+--- !office = fl-c11-eapt
+
+=== fl-c11-pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-c11-nofe-pt
+--- word/settings.xml = fl-c11-eapt-ft
+--- word/document.xml = fl-c11-eapt-ft
+--- !office = fl-c11-eapt
+
+=== fl-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-c11-ft
+--- word/settings.xml = fl-c11-eapt-ft
+--- word/document.xml = fl-c11-eapt-ft
+--- !office = fl-c11-eapt
+
+=== fl-c14-nobal
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-c11-ft
+--- word/settings.xml < @settings.xml-8
+@@ 6 0
+<w:useFELayout/>
+<w:doNotLeaveBackslashAlone/>
+<w:spaceForUL/>
+<w:ulTrailSpace/>
+--- word/document.xml = fl-c11-eapt-ft
+--- !office = fl-c11-eapt
+
+=== fl-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-c11-ft
+--- word/settings.xml < fl-c14-nobal
+@@ 6 0
+<w:balanceSingleByteDoubleByteWidth/>
+--- word/document.xml = fl-c11-eapt-ft
+--- !office = fl-c11-eapt

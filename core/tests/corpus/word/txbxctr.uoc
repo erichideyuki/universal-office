@@ -1,0 +1,211 @@
+uo-corpus 1
+
+=== tc-c11
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-8
+@@ 7 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="45720" distB="45720" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:align>center</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>762000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="7019925" cy="635000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="10" name="caixa 0"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="7019925" cy="635000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="FFFFFF"/>
+</a:solidFill>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="999999"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Caixa 0 com texto que corre ate o fim da linha e quebra mais adiante quando a largura acaba de vez</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Ancora 0</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="45720" distB="45720" distL="114300" distR="114300" simplePos="0" relativeHeight="251658241" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 5
+<wp:posOffset>1651000</wp:posOffset>
+@+ 14 2
+<wp:effectExtent l="0" t="0" r="28575" b="28575"/>
+<wp:wrapNone/>
+<wp:docPr id="11" name="caixa 1"/>
+@+ 19 25
+<w:t xml:space="preserve">Caixa 1 com texto que corre ate o fim da linha e quebra mais adiante quando a largura acaba de vez</w:t>
+@+ 45 14
+<w:t xml:space="preserve">Ancora 1</w:t>
+@+ 60 5
+<wp:anchor distT="45720" distB="45720" distL="114300" distR="114300" simplePos="0" relativeHeight="251658242" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 66 5
+<wp:posOffset>2540000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="3810000" cy="635000"/>
+@+ 74 2
+<wp:docPr id="12" name="caixa 2"/>
+@+ 77 7
+<a:ext cx="3810000" cy="635000"/>
+@+ 85 17
+<w:t xml:space="preserve">Caixa 2 com texto que corre ate o fim da linha e quebra mais adiante quando a largura acaba de vez</w:t>
+@+ 103 14
+<w:t xml:space="preserve">Ancora 2</w:t>
+@+ 118 5
+<wp:anchor distT="45720" distB="45720" distL="114300" distR="114300" simplePos="0" relativeHeight="251658243" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+@+ 126 3
+<wp:posOffset>3429000</wp:posOffset>
+@+ 130 2
+<wp:effectExtent l="127000" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="13" name="caixa 3"/>
+@+ 135 25
+<w:t xml:space="preserve">Caixa 3 com texto que corre ate o fim da linha e quebra mais adiante quando a largura acaba de vez</w:t>
+@+ 161 14
+<w:t xml:space="preserve">Ancora 3</w:t>
+@+ 176 5
+<wp:anchor distT="45720" distB="45720" distL="114300" distR="114300" simplePos="0" relativeHeight="251658244" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 124 2
+<wp:align>left</wp:align>
+@+ 185 2
+<wp:posOffset>4318000</wp:posOffset>
+@+ 188 4
+<wp:docPr id="14" name="caixa 4"/>
+@+ 193 25
+<w:t xml:space="preserve">Caixa 4 com texto que corre ate o fim da linha e quebra mais adiante quando a largura acaba de vez</w:t>
+@+ 219 14
+<w:t xml:space="preserve">Ancora 4</w:t>
+@+ 234 5
+<wp:anchor distT="45720" distB="45720" distL="114300" distR="114300" simplePos="0" relativeHeight="251658245" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 240 2
+<wp:align>right</wp:align>
+@+ 243 2
+<wp:posOffset>5207000</wp:posOffset>
+@+ 130 4
+<wp:docPr id="15" name="caixa 5"/>
+@+ 251 25
+<w:t xml:space="preserve">Caixa 5 com texto que corre ate o fim da linha e quebra mais adiante quando a largura acaba de vez</w:t>
+@+ 277 14
+<w:t xml:space="preserve">Ancora 5</w:t>
+@+ 292 5
+<wp:anchor distT="45720" distB="45720" distL="114300" distR="114300" simplePos="0" relativeHeight="251658246" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 124 4
+<wp:positionV relativeFrom="margin">
+<wp:align>bottom</wp:align>
+@+ 304 2
+<wp:effectExtent l="63500" t="63500" r="63500" b="254000"/>
+<wp:wrapNone/>
+<wp:docPr id="16" name="caixa 6"/>
+@+ 309 15
+<a:ln>
+<a:noFill/>
+@+ 328 6
+<w:t xml:space="preserve">Caixa 6 com texto que corre ate o fim da linha e quebra mais adiante quando a largura acaba de vez</w:t>
+@+ 335 14
+<w:t xml:space="preserve">Ancora 6</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11900" w:h="16840"/>
+<w:pgMar w:top="400" w:right="1134" w:bottom="400" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 594.96 842.04
+l 31.44 56.66 99.2 12 Ancora0
+l 46.08 = 98.96 = Ancora1
+l 60.72 = 98.9 = Ancora2
+l 75.36 = 98.83 = Ancora3
+l 90.02 = 99.28 = Ancora4
+l 104.66 = 98.88 = Ancora5
+l 119.3 = 99.13 = Ancora6
+l 75.36 28.68 508.32 = Caixa0comtextoquecorreateofimdalinhaequebramaisadiantequandoalarguraacabadevez
+l 145.34 27.6 507.24 = Caixa1comtextoquecorreateofimdalinhaequebramaisadiantequandoalarguraacabadevez
+l 215.42 153.98 419.94 = Caixa2comtextoquecorreateofimdalinhaequebra
+l 230.06 = 364.15 = maisadiantequandoalarguraacabadevez
+l 285.41 160.1 426.06 = Caixa3comtextoquecorreateofimdalinhaequebra
+l 300.05 = 370.27 = maisadiantequandoalarguraacabadevez
+l 355.37 74.3 340.26 = Caixa4comtextoquecorreateofimdalinhaequebra
+l 370.01 = 284.47 = maisadiantequandoalarguraacabadevez
+l 425.47 243.65 509.61 = Caixa5comtextoquecorreateofimdalinhaequebra
+l 440.11 = 453.82 = maisadiantequandoalarguraacabadevez
+l 767.16 154.7 420.66 = Caixa6comtextoquecorreateofimdalinhaequebra
+l 781.8 = 364.87 = maisadiantequandoalarguraacabadevez
+o path 21.12 60 573.88 110 FFFFFF
+o path 20.38 59.25 574.62 110.75 /999999
+o path 20 130 572.75 180 FFFFFF
+o path 19.25 129.25 573.5 180.75 /999999
+o path 146.38 200 446.38 250 FFFFFF
+o path 145.63 199.25 447.13 250.75 /999999
+o path 152.5 270 452.5 320 FFFFFF
+o path 151.75 269.25 453.25 320.75 /999999
+o path 66.7 340 366.7 390 FFFFFF
+o path 65.95 339.25 367.45 390.75 /999999
+o path 236.05 410 536.05 460 FFFFFF
+o path 235.3 409.25 536.8 460.75 /999999
+o path 147.5 752 447.5 802 FFFFFF
+
+=== tc-c15
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tc-c11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tc-c11
+--- !office = tc-c11

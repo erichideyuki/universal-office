@@ -1,0 +1,2256 @@
+uo-corpus 1
+
+=== a2x-arial-zh
+@ needs-font MS Mincho
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < @styles.xml-8
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 9 1
+<w:lang w:val="zh-CN" w:eastAsia="zh-CN" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 12 464
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 477 1
+<w:t xml:space="preserve">Hxg 中文字 0</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 中文字 1</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 中文字 2</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 中文字 3</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 中文字 4</w:t>
+<w:br/>
+<w:t xml:space="preserve">Hxg 中文字 5</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.92 85.1 156.49 12 Hxg中文字0
+l 98.54 = 155.88 = Hxg中文字1
+l 114.02 = 156.36 = Hxg中文字2
+l 129.62 = = = Hxg中文字3
+l 145.22 = 156.68 = Hxg中文字4
+l 160.82 = 156.36 = Hxg中文字5
+
+=== a2x-valen-eaen
+@ needs-font MS Mincho, Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < @styles.xml-23
+@@ 6 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="Segoe UI" w:cs="Segoe UI"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2x-arial-zh
+@@ 10 1
+<w:t xml:space="preserve">Hxg 日本語 0</w:t>
+@@ 12 1
+<w:t xml:space="preserve">Hxg 日本語 1</w:t>
+@@ 14 1
+<w:t xml:space="preserve">Hxg 日本語 2</w:t>
+@@ 16 1
+<w:t xml:space="preserve">Hxg 日本語 3</w:t>
+@@ 18 1
+<w:t xml:space="preserve">Hxg 日本語 4</w:t>
+@@ 20 1
+<w:t xml:space="preserve">Hxg 日本語 5</w:t>
+--- !office
+look
+page 595.32 841.92
+l 83.78 85.1 154.68 12 Hxg日本語0
+l 100.22 = 152.95 = Hxg日本語1
+l 116.66 = 154.52 = Hxg日本語2
+l 133.1 = 154.28 = Hxg日本語3
+l 149.42 = 154.76 = Hxg日本語4
+l 165.86 = 154.38 = Hxg日本語5
+
+=== a2x-valen-eaja
+@ needs-font MS Mincho, Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2x-valen-eaen
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="ja-JP" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a2x-valen-eaen
+--- !office = a2x-valen-eaen
+
+=== a2x-valja-calibri
+@ needs-font MS Mincho
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2x-valen-eaja
+@@ 6 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 9 1
+<w:lang w:val="ja-JP" w:eastAsia="en-US" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a2x-valen-eaen
+--- !office
+look
+page 595.32 841.92
+l 82.92 85.1 156.49 12 Hxg日本語0
+l 98.54 = 155.88 = Hxg日本語1
+l 114.02 = 156.36 = Hxg日本語2
+l 129.62 = = = Hxg日本語3
+l 145.22 = 156.68 = Hxg日本語4
+l 160.82 = 156.36 = Hxg日本語5
+
+=== a2x-valja-eagothic
+@ needs-font MS Gothic
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2x-valja-calibri
+@@ 6 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="MS Gothic" w:cs="Segoe UI"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a2x-valen-eaen
+--- !office
+look
+page 595.32 841.92
+l 82.92 85.1 156.63 12 Hxg日本語0
+l 98.54 = 154.76 = Hxg日本語1
+l 114.02 = 156.44 = Hxg日本語2
+l 129.62 = 156.39 = Hxg日本語3
+l 145.22 = 156.68 = Hxg日本語4
+l 160.82 = 156.39 = Hxg日本語5
+
+=== a2x-valja-eaja
+@ needs-font MS Mincho
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2x-valen-eaja
+@@ 9 1
+<w:lang w:val="ja-JP" w:eastAsia="ja-JP" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a2x-valen-eaen
+--- !office = a2x-valja-calibri
+
+=== a2x-valja-latin
+@ needs-font MS Mincho
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2x-valja-eaja
+@@ 9 1
+<w:lang w:val="ja-JP" w:eastAsia="en-US" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2x-valen-eaen
+@@ 10 1
+<w:t xml:space="preserve">Hxg abc 0</w:t>
+@@ 12 1
+<w:t xml:space="preserve">Hxg abc 1</w:t>
+@@ 14 1
+<w:t xml:space="preserve">Hxg abc 2</w:t>
+@@ 16 1
+<w:t xml:space="preserve">Hxg abc 3</w:t>
+@@ 18 1
+<w:t xml:space="preserve">Hxg abc 4</w:t>
+@@ 20 1
+<w:t xml:space="preserve">Hxg abc 5</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.92 85.1 138.49 12 Hxgabc0
+l 98.54 = 137.88 = Hxgabc1
+l 114.02 = 138.36 = Hxgabc2
+l 129.62 = = = Hxgabc3
+l 145.22 = 138.68 = Hxgabc4
+l 160.82 = 138.36 = Hxgabc5
+
+=== a2x-valja-split
+@ needs-font MS Mincho
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = a2x-valja-latin
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2x-valja-latin
+@@ 10 11
+<w:t xml:space="preserve">Hxg </w:t>
+</w:r>
+@+ 5 5
+<w:t xml:space="preserve">日本語 0</w:t>
+</w:r>
+</w:p>
+@+ 4 6
+<w:t xml:space="preserve">Hxg </w:t>
+</w:r>
+@+ 5 5
+<w:t xml:space="preserve">日本語 1</w:t>
+</w:r>
+</w:p>
+@+ 4 6
+<w:t xml:space="preserve">Hxg </w:t>
+</w:r>
+@+ 5 5
+<w:t xml:space="preserve">日本語 2</w:t>
+</w:r>
+</w:p>
+@+ 4 6
+<w:t xml:space="preserve">Hxg </w:t>
+</w:r>
+@+ 5 5
+<w:t xml:space="preserve">日本語 3</w:t>
+</w:r>
+</w:p>
+@+ 4 6
+<w:t xml:space="preserve">Hxg </w:t>
+</w:r>
+@+ 5 5
+<w:t xml:space="preserve">日本語 4</w:t>
+</w:r>
+</w:p>
+@+ 4 6
+<w:t xml:space="preserve">Hxg </w:t>
+</w:r>
+@+ 5 5
+<w:t xml:space="preserve">日本語 5</w:t>
+--- !office = a2x-valja-calibri
+
+=== a2y-mixed
+@ needs-font MS Mincho, Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = a2x-valen-eaen
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2x-valja-split
+@@ 9 0
+<w:lang w:val="en-US"/>
+@@ 16 0
+<w:lang w:val="ja-JP"/>
+@@ 25 0
+<w:lang w:val="en-US"/>
+@@ 32 0
+<w:lang w:val="ja-JP"/>
+@@ 41 0
+<w:lang w:val="en-US"/>
+@@ 48 0
+<w:lang w:val="ja-JP"/>
+@@ 57 0
+<w:lang w:val="en-US"/>
+@@ 64 0
+<w:lang w:val="ja-JP"/>
+@@ 73 0
+<w:lang w:val="en-US"/>
+@@ 80 0
+<w:lang w:val="ja-JP"/>
+@@ 89 0
+<w:lang w:val="en-US"/>
+@@ 96 0
+<w:lang w:val="ja-JP"/>
+--- !office = a2x-valen-eaen
+
+=== a2y-valja-latinonly-run
+@ needs-font Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = a2x-valen-eaen
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2x-valja-latin
+@@ 9 0
+<w:lang w:val="ja-JP"/>
+@@ 11 1
+</w:r>
+</w:p>
+@+ 4 5
+<w:lang w:val="ja-JP"/>
+</w:rPr>
+@@ 13 1
+</w:r>
+</w:p>
+@+ 4 5
+<w:lang w:val="ja-JP"/>
+</w:rPr>
+@@ 15 1
+</w:r>
+</w:p>
+@+ 4 5
+<w:lang w:val="ja-JP"/>
+</w:rPr>
+@@ 17 1
+</w:r>
+</w:p>
+@+ 4 5
+<w:lang w:val="ja-JP"/>
+</w:rPr>
+@@ 19 1
+</w:r>
+</w:p>
+@+ 4 5
+<w:lang w:val="ja-JP"/>
+</w:rPr>
+--- !office
+look
+page 595.32 841.92
+l 83.78 85.1 137.4 12 Hxgabc0
+l 99.74 = 135.67 = Hxgabc1
+l 115.7 = 137.24 = Hxgabc2
+l 131.66 = 137 = Hxgabc3
+l 147.62 = 137.48 = Hxgabc4
+l 163.58 = 137.1 = Hxgabc5
+
+=== a2y-valko
+@ needs-font MS Mincho, Malgun Gothic, Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2x-valja-latin
+@@ 9 1
+<w:lang w:val="ko-KR" w:eastAsia="ko-KR" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2x-valja-latin
+@@ 10 1
+<w:t xml:space="preserve">Hxg 한국어 0</w:t>
+@@ 12 1
+<w:t xml:space="preserve">Hxg 한국어 1</w:t>
+@@ 14 1
+<w:t xml:space="preserve">Hxg 한국어 2</w:t>
+@@ 16 1
+<w:t xml:space="preserve">Hxg 한국어 3</w:t>
+@@ 18 1
+<w:t xml:space="preserve">Hxg 한국어 4</w:t>
+@@ 20 1
+<w:t xml:space="preserve">Hxg 한국어 5</w:t>
+--- !office
+look
+page 595.32 841.92
+l 86.3 85.1 156.49 12 Hxg한국어0
+l 107.06 = 155.88 = Hxg한국어1
+l 127.82 = 156.36 = Hxg한국어2
+l 148.58 = = = Hxg한국어3
+l 169.34 = 156.68 = Hxg한국어4
+l 190.1 = 156.36 = Hxg한국어5
+
+=== a2y-valzhtw
+@ needs-font MS Mincho
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2y-valko
+@@ 9 1
+<w:lang w:val="zh-TW" w:eastAsia="zh-TW" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = a2x-arial-zh
+--- !office = a2x-arial-zh
+
+=== a2z-default-ja-cjk-run-en
+@ needs-font MS Mincho
+--- word/fontTable.xml < @fontTable.xml-1
+@@ 9 6
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2x-valja-latin
+@@ 7 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 61 1
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="JaPara">
+<w:name w:val="Ja Para"/>
+<w:basedOn w:val="Normal"/>
+<w:rPr>
+<w:lang w:val="ja-JP"/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2y-mixed
+@@ 7 2
+@@ 11 9
+<w:t xml:space="preserve">Hxg 日本語 0</w:t>
+@@ 25 2
+@@ 29 9
+<w:t xml:space="preserve">Hxg 日本語 1</w:t>
+@@ 43 2
+@@ 47 9
+<w:t xml:space="preserve">Hxg 日本語 2</w:t>
+@@ 61 2
+@@ 65 9
+<w:t xml:space="preserve">Hxg 日本語 3</w:t>
+@@ 79 2
+@@ 83 9
+<w:t xml:space="preserve">Hxg 日本語 4</w:t>
+@@ 97 2
+@@ 101 9
+<w:t xml:space="preserve">Hxg 日本語 5</w:t>
+--- !office = a2x-valja-calibri
+
+=== a2z-default-ja-run-en
+@ needs-font MS Mincho
+--- word/fontTable.xml = a2z-default-ja-cjk-run-en
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = a2z-default-ja-cjk-run-en
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2y-valja-latinonly-run
+@@ 7 3
+<w:lang w:val="en-US"/>
+@@ 17 3
+<w:lang w:val="en-US"/>
+@@ 27 3
+<w:lang w:val="en-US"/>
+@@ 37 3
+<w:lang w:val="en-US"/>
+@@ 47 3
+<w:lang w:val="en-US"/>
+@@ 57 3
+<w:lang w:val="en-US"/>
+--- !office = a2x-valja-latin
+
+=== a2z-mark-ja
+@ needs-font Segoe UI
+--- word/fontTable.xml = a2z-default-ja-cjk-run-en
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < a2z-default-ja-cjk-run-en
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2y-valja-latinonly-run
+@@ 5 1
+<w:pPr>
+@@ 7 2
+@@ 11 0
+</w:pPr>
+<w:r>
+@@ 15 1
+<w:pPr>
+@@ 17 2
+@@ 21 0
+</w:pPr>
+<w:r>
+@@ 25 1
+<w:pPr>
+@@ 27 2
+@@ 31 0
+</w:pPr>
+<w:r>
+@@ 35 1
+<w:pPr>
+@@ 37 2
+@@ 41 0
+</w:pPr>
+<w:r>
+@@ 45 1
+<w:pPr>
+@@ 47 2
+@@ 51 0
+</w:pPr>
+<w:r>
+@@ 55 1
+<w:pPr>
+@@ 57 2
+@@ 61 0
+</w:pPr>
+<w:r>
+--- !office = a2y-valja-latinonly-run
+
+=== a2z-run-ja-mark-ja
+@ needs-font Segoe UI
+--- word/fontTable.xml = a2z-default-ja-cjk-run-en
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = a2z-mark-ja
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2z-mark-ja
+@@ 11 0
+@+ 56 3
+@@ 21 0
+@+ 56 3
+@@ 31 0
+@+ 56 3
+@@ 41 0
+@+ 56 3
+@@ 51 0
+@+ 56 3
+@@ 61 0
+@+ 56 3
+--- !office = a2y-valja-latinonly-run
+
+=== a2z-style-ja-run-en
+@ needs-font Segoe UI
+--- word/fontTable.xml = a2z-default-ja-cjk-run-en
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = a2z-mark-ja
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2z-default-ja-run-en
+@@ 5 0
+<w:pPr>
+<w:pStyle w:val="JaPara"/>
+</w:pPr>
+@@ 13 0
+<w:pPr>
+<w:pStyle w:val="JaPara"/>
+</w:pPr>
+@@ 21 0
+<w:pPr>
+<w:pStyle w:val="JaPara"/>
+</w:pPr>
+@@ 29 0
+<w:pPr>
+<w:pStyle w:val="JaPara"/>
+</w:pPr>
+@@ 37 0
+<w:pPr>
+<w:pStyle w:val="JaPara"/>
+</w:pPr>
+@@ 45 0
+<w:pPr>
+<w:pStyle w:val="JaPara"/>
+</w:pPr>
+--- !office = a2y-valja-latinonly-run
+
+=== a2z-style-ja
+@ needs-font Segoe UI
+--- word/fontTable.xml = a2z-default-ja-cjk-run-en
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = a2z-mark-ja
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2z-style-ja-run-en
+@@ 9 3
+@@ 20 3
+@@ 31 3
+@@ 42 3
+@@ 53 3
+@@ 64 3
+--- !office = a2y-valja-latinonly-run
+
+=== c1x-tnr-150
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-31
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2z-default-ja-run-en
+@@ 6 0
+<w:t xml:space="preserve">Plain line 1 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Plain line 2 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Plain line 3 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Plain line 4 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Run 1 Hxg </w:t>
+</w:r>
+<w:r>
+@@ 7 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 9 1
+<w:t xml:space="preserve">abg</w:t>
+@@ 14 0
+<w:t xml:space="preserve">Run 2 Hxg </w:t>
+</w:r>
+<w:r>
+@@ 15 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 17 1
+<w:t xml:space="preserve">abg</w:t>
+@@ 22 0
+<w:t xml:space="preserve">Run 3 Hxg </w:t>
+</w:r>
+<w:r>
+@@ 23 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 25 1
+<w:t xml:space="preserve">abg</w:t>
+@@ 30 0
+<w:t xml:space="preserve">Run 4 Hxg </w:t>
+</w:r>
+<w:r>
+@@ 31 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 33 1
+<w:t xml:space="preserve">abg</w:t>
+@@ 38 0
+<w:t xml:space="preserve">Run 5 Hxg </w:t>
+</w:r>
+<w:r>
+@@ 39 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 41 1
+<w:t xml:space="preserve">abg</w:t>
+@@ 46 0
+<w:t xml:space="preserve">Run 6 Hxg </w:t>
+</w:r>
+<w:r>
+@@ 47 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 49 1
+<w:t xml:space="preserve">abg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Plain line 1 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Plain line 2 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Plain line 3 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Plain line 4 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 152.85 11.04 Plainline1Hxg
+l 101.42 = = = Plainline2Hxg
+l 121.58 = = = Plainline3Hxg
+l 141.74 = = = Plainline4Hxg
+l 170.18 = 161.06 20.04 Run1Hxgabg
+l 204.62 = = = Run2Hxgabg
+l 239.18 = = = Run3Hxgabg
+l 273.65 = = = Run4Hxgabg
+l 308.21 = = = Run5Hxgabg
+l 342.65 = = = Run6Hxgabg
+l 368.93 = 152.85 11.04 Plainline1Hxg
+l 389.09 = = = Plainline2Hxg
+l 409.13 = = = Plainline3Hxg
+l 429.29 = = = Plainline4Hxg
+
+=== c1y-cambria20-150
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-31
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c1x-tnr-150
+@@ 30 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 34 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 43 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 47 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 56 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 60 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 69 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 73 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 82 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 86 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 95 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 99 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+--- !office < c1x-tnr-150
+@@ 7 10
+l 170.42 = 200.66 20.04 Run1HxgabgHxg
+l 205.58 = = = Run2HxgabgHxg
+l 240.74 = = = Run3HxgabgHxg
+l 275.93 = = = Run4HxgabgHxg
+l 311.09 = = = Run5HxgabgHxg
+l 346.25 = = = Run6HxgabgHxg
+l 372.89 = 152.85 11.04 Plainline1Hxg
+l 393.05 = = = Plainline2Hxg
+l 413.21 = = = Plainline3Hxg
+l 433.37 = = = Plainline4Hxg
+
+=== c1y-tahoma-108
+@ needs-font Tahoma
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < @styles.xml-31
+@@ 14 1
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c1y-cambria20-150
+@@ 30 3
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 43 3
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 56 3
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 69 3
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 82 3
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 95 3
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 152.85 11.04 Plainline1Hxg
+l 95.78 = = = Plainline2Hxg
+l 110.3 = = = Plainline3Hxg
+l 124.82 = = = Plainline4Hxg
+l 139.82 = 172.17 = Run1HxgabgHxg
+l 154.94 = = = Run2HxgabgHxg
+l 169.94 = = = Run3HxgabgHxg
+l 184.94 = = = Run4HxgabgHxg
+l 199.94 = = = Run5HxgabgHxg
+l 214.94 = = = Run6HxgabgHxg
+l 229.46 = 152.85 = Plainline1Hxg
+l 243.86 = = = Plainline2Hxg
+l 258.38 = = = Plainline3Hxg
+l 272.93 = = = Plainline4Hxg
+
+=== c1y-tahoma-150
+@ needs-font Tahoma
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-31
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c1y-tahoma-108
+--- !office < c1y-cambria20-150
+@@ 7 10
+l 162.5 = 172.17 = Run1HxgabgHxg
+l 183.14 = = = Run2HxgabgHxg
+l 203.78 = = = Run3HxgabgHxg
+l 224.54 = = = Run4HxgabgHxg
+l 245.18 = = = Run5HxgabgHxg
+l 265.85 = = = Run6HxgabgHxg
+l 285.89 = 152.85 = Plainline1Hxg
+l 306.05 = = = Plainline2Hxg
+l 326.21 = = = Plainline3Hxg
+l 346.37 = = = Plainline4Hxg
+
+=== c1y-tahoma-200
+@ needs-font Tahoma
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < c1y-tahoma-108
+@@ 14 1
+<w:spacing w:after="0" w:line="480" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c1y-tahoma-108
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 152.85 11.04 Plainline1Hxg
+l 108.14 = = = Plainline2Hxg
+l 135.02 = = = Plainline3Hxg
+l 161.9 = = = Plainline4Hxg
+l 189.38 = 172.17 = Run1HxgabgHxg
+l 216.74 = = = Run2HxgabgHxg
+l 244.1 = = = Run3HxgabgHxg
+l 271.49 = = = Run4HxgabgHxg
+l 298.97 = = = Run5HxgabgHxg
+l 326.33 = = = Run6HxgabgHxg
+l 353.09 = 152.85 = Plainline1Hxg
+l 379.97 = = = Plainline2Hxg
+l 406.85 = = = Plainline3Hxg
+l 433.61 = = = Plainline4Hxg
+
+=== c1y-verdana-150
+@ needs-font Verdana
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-31
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c1y-tahoma-108
+@@ 30 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 43 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 56 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 69 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 82 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 95 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+--- !office < c1y-tahoma-150
+@@ 7 10
+l 162.5 = 177.4 = Run1HxgabgHxg
+l 183.26 = = = Run2HxgabgHxg
+l 203.9 = = = Run3HxgabgHxg
+l 224.66 = = = Run4HxgabgHxg
+l 245.42 = = = Run5HxgabgHxg
+l 266.09 = = = Run6HxgabgHxg
+l 286.25 = 152.85 = Plainline1Hxg
+l 306.41 = = = Plainline2Hxg
+l 326.57 = = = Plainline3Hxg
+l 346.73 = = = Plainline4Hxg
+
+=== c2x-calibri_ce
+--- word/fontTable.xml < @fontTable.xml-1
+@@ 15 0
+<w:font w:name="Calibri CE">
+<w:charset w:val="EE"/>
+@+ 6 3
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a2x-valja-split
+@@ 6 60
+<w:t xml:space="preserve">Before Hxg</w:t>
+@@ 71 7
+<w:rFonts w:ascii="Calibri CE" w:hAnsi="Calibri CE" w:cs="Calibri CE"/>
+@@ 81 1
+<w:t xml:space="preserve">Hxg WMwm iIl1 0O quick brown fox jumps over the lazy dog; Hxg WMwm iIl1 0O quick brown fox jumps over the lazy dog; Hxg WMwm iIl1 0O quick brown fox jumps over the lazy dog.</w:t>
+@@ 86 12
+<w:t xml:space="preserve">After Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 506.88 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquick
+l 110.3 = 491 = brownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumpsover
+l 124.94 = 145.97 = thelazydog.
+l 138.62 = 126.93 11.04 AfterHxg
+
+=== c2x-georgia_tur
+--- word/fontTable.xml < @fontTable.xml-1
+@@ 15 0
+<w:font w:name="Georgia TUR">
+<w:charset w:val="A2"/>
+@+ 12 3
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2x-calibri_ce
+@@ 12 1
+<w:rFonts w:ascii="Georgia TUR" w:hAnsi="Georgia TUR" w:cs="Georgia TUR"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 499.21 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O
+l 109.82 = 483.16 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfox
+l 123.86 = 208.44 = jumpsoverthelazydog.
+l 136.94 = 126.93 11.04 AfterHxg
+
+=== c2x-segoe_ui_baltic
+@ why engine: "Segoe UI Baltic" and "Segoe UI CE" are Segoe UI in Word, no known font in ours
+--- word/fontTable.xml < c2x-calibri_ce
+@@ 15 2
+<w:font w:name="Segoe UI Baltic">
+<w:charset w:val="BA"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2x-georgia_tur
+@@ 12 1
+<w:rFonts w:ascii="Segoe UI Baltic" w:hAnsi="Segoe UI Baltic" w:cs="Segoe UI Baltic"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 97.22 = 494.21 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1
+l 113.18 = 495.62 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown
+l 129.14 = 233.75 = foxjumpsoverthelazydog.
+l 142.58 = 126.93 11.04 AfterHxg
+
+=== c2x-tahoma_greek
+--- word/fontTable.xml < c2x-segoe_ui_baltic
+@@ 15 2
+<w:font w:name="Tahoma Greek">
+<w:charset w:val="A1"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2x-segoe_ui_baltic
+@@ 12 1
+<w:rFonts w:ascii="Tahoma Greek" w:hAnsi="Tahoma Greek" w:cs="Tahoma Greek"/>
+--- !office = c2x-calibri_ce
+
+=== c2x-verdana_cyr
+--- word/fontTable.xml < c2x-tahoma_greek
+@@ 15 2
+<w:font w:name="Verdana Cyr">
+<w:charset w:val="CC"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2x-tahoma_greek
+@@ 12 1
+<w:rFonts w:ascii="Verdana Cyr" w:hAnsi="Verdana Cyr" w:cs="Verdana Cyr"/>
+--- !office = c2x-calibri_ce
+
+=== c2y-calibri_arabic
+--- word/fontTable.xml < c2x-verdana_cyr
+@@ 15 2
+<w:font w:name="Calibri (Arabic)">
+<w:charset w:val="B2"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2x-verdana_cyr
+@@ 12 1
+<w:rFonts w:ascii="Calibri (Arabic)" w:hAnsi="Calibri (Arabic)" w:cs="Calibri (Arabic)"/>
+--- !office = c2x-calibri_ce
+
+=== c2y-calibri_baltic
+--- word/fontTable.xml < c2x-segoe_ui_baltic
+@@ 15 1
+<w:font w:name="Calibri Baltic">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-calibri_arabic
+@@ 12 1
+<w:rFonts w:ascii="Calibri Baltic" w:hAnsi="Calibri Baltic" w:cs="Calibri Baltic"/>
+--- !office = c2x-calibri_ce
+
+=== c2y-segoe_ui_baltic-notable
+@ why engine: "Segoe UI Baltic" and "Segoe UI CE" are Segoe UI in Word, no known font in ours
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c2x-segoe_ui_baltic
+--- !office = c2x-segoe_ui_baltic
+
+=== c2y-segoe_ui_ce
+@ why engine: "Segoe UI Baltic" and "Segoe UI CE" are Segoe UI in Word, no known font in ours
+--- word/fontTable.xml < c2x-calibri_ce
+@@ 15 1
+<w:font w:name="Segoe UI CE">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-calibri_baltic
+@@ 12 1
+<w:rFonts w:ascii="Segoe UI CE" w:hAnsi="Segoe UI CE" w:cs="Segoe UI CE"/>
+--- !office = c2x-segoe_ui_baltic
+
+=== c2y-segoe_ui_cyr
+--- word/fontTable.xml < c2x-verdana_cyr
+@@ 15 1
+<w:font w:name="Segoe UI Cyr">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-segoe_ui_ce
+@@ 12 1
+<w:rFonts w:ascii="Segoe UI Cyr" w:hAnsi="Segoe UI Cyr" w:cs="Segoe UI Cyr"/>
+--- !office = c2x-calibri_ce
+
+=== c2y-segoe_ui_greek
+--- word/fontTable.xml < c2x-tahoma_greek
+@@ 15 1
+<w:font w:name="Segoe UI Greek">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-segoe_ui_cyr
+@@ 12 1
+<w:rFonts w:ascii="Segoe UI Greek" w:hAnsi="Segoe UI Greek" w:cs="Segoe UI Greek"/>
+--- !office = c2x-calibri_ce
+
+=== c2y-tahoma_baltic
+--- word/fontTable.xml < c2y-calibri_baltic
+@@ 15 1
+<w:font w:name="Tahoma Baltic">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-segoe_ui_greek
+@@ 12 1
+<w:rFonts w:ascii="Tahoma Baltic" w:hAnsi="Tahoma Baltic" w:cs="Tahoma Baltic"/>
+--- !office = c2x-calibri_ce
+
+=== c2y-tahoma_hebrew
+@ needs-font Tahoma
+--- word/fontTable.xml < c2y-tahoma_baltic
+@@ 15 2
+<w:font w:name="Tahoma (Hebrew)">
+<w:charset w:val="B1"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-tahoma_baltic
+@@ 12 1
+<w:rFonts w:ascii="Tahoma (Hebrew)" w:hAnsi="Tahoma (Hebrew)" w:cs="Tahoma (Hebrew)"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 96.26 = 497.58 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1
+l 110.78 = 497.12 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown
+l 125.18 = 234.91 = foxjumpsoverthelazydog.
+l 138.14 = 126.93 11.04 AfterHxg
+
+=== c2y-verdana_baltic
+--- word/fontTable.xml < c2y-tahoma_baltic
+@@ 15 1
+<w:font w:name="Verdana Baltic">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-tahoma_hebrew
+@@ 12 1
+<w:rFonts w:ascii="Verdana Baltic" w:hAnsi="Verdana Baltic" w:cs="Verdana Baltic"/>
+--- !office = c2x-calibri_ce
+
+=== c4-angsana
+@ needs-font Angsana New
+--- word/fontTable.xml < c2x-georgia_tur
+@@ 15 2
+<w:font w:name="Angsana New">
+<w:panose1 w:val="02020603050405020304"/>
+<w:charset w:val="DE"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-verdana_baltic
+@@ 10 0
+<w:pPr>
+<w:spacing w:line="240" w:lineRule="auto"/>
+</w:pPr>
+@@ 12 3
+<w:rFonts w:ascii="Angsana New" w:hAnsi="Angsana New" w:cs="Angsana New"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+<w:lang w:val="en-US" w:bidi="th-TH"/>
+@@ 16 1
+<w:t xml:space="preserve">abc ภาษาไทยทดสอบ def 123 ภาษา xyz</w:t>
+--- !office < c2y-tahoma_hebrew
+@@ 4 4
+l 97.46 = 234.17 14.04 abcภาษาไทยทดสอบdef123ภาษาxyz
+l 113.66 = 126.93 11.04 AfterHxg
+
+=== c4-sarabun
+@ needs-font TH SarabunPSK
+--- word/fontTable.xml < c4-angsana
+@@ 15 1
+<w:font w:name="TH SarabunPSK">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c4-angsana
+@@ 15 1
+<w:rFonts w:ascii="TH SarabunPSK" w:hAnsi="TH SarabunPSK" w:cs="TH SarabunPSK"/>
+--- !office < c4-angsana
+@@ 4 2
+l 96.14 = 242.59 14.04 abcภาษาไทยทดสอบdef123ภาษาxyz
+l 113.06 = 126.93 11.04 AfterHxg
+
+=== c4-zz
+@ needs-font Leelawadee UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c4-sarabun
+@@ 15 1
+<w:rFonts w:ascii="ZzThaiFont" w:hAnsi="ZzThaiFont" w:cs="ZzThaiFont"/>
+--- !office < c4-sarabun
+@@ 4 2
+l 99.38 = 302.27 14.04 abcภาษาไทยทดสอบdef123ภาษาxyz
+l 113.3 = 126.93 11.04 AfterHxg
+
+=== c4cs-angsana
+@ needs-font Leelawadee UI
+--- word/fontTable.xml = c4-angsana
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c4-zz
+@@ 10 3
+@@ 15 1
+<w:rFonts w:cs="Angsana New"/>
+--- !office < c4-zz
+@@ 4 2
+l 99.38 = 297.19 14.04 abcภาษาไทยทดสอบdef123ภาษาxyz
+l 113.54 = 126.93 11.04 AfterHxg
+
+=== c4cs-sarabun
+@ needs-font Leelawadee UI
+--- word/fontTable.xml = c4-sarabun
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c4cs-angsana
+@@ 12 1
+<w:rFonts w:cs="TH SarabunPSK"/>
+--- !office = c4cs-angsana
+
+=== c4cs-zz
+@ needs-font Leelawadee UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c4cs-sarabun
+@@ 12 1
+<w:rFonts w:cs="ZzThaiFont"/>
+--- !office = c4cs-angsana
+
+=== c4t-niramit-de
+@ needs-font Leelawadee UI
+--- word/fontTable.xml < c4-sarabun
+@@ 15 2
+<w:font w:name="TH Niramit AS">
+@@ 18 1
+<w:family w:val="auto"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c4cs-zz
+@@ 12 1
+<w:rFonts w:ascii="TH Niramit AS" w:hAnsi="TH Niramit AS" w:cs="TH Niramit AS"/>
+--- !office < c4-zz
+@@ 1 1
+@@ 4 1
+l 99.38 = 307.21 14.04 abcภาษาไทยทดสอบdef123ภาษาxyz
+
+=== c4t-niramit
+@ needs-font Leelawadee UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c4t-niramit-de
+--- !office = c4-zz
+
+=== c4t-zz00-roman
+@ needs-font Leelawadee UI
+--- word/fontTable.xml < c4t-niramit-de
+@@ 15 3
+<w:font w:name="ZzThaiFont">
+@+ 10 3
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c4-zz
+@@ 10 3
+--- !office = c4-zz
+
+=== c4t-zzde-roman
+@ needs-font Angsana New
+--- word/fontTable.xml < c4t-zz00-roman
+@@ 17 1
+<w:charset w:val="DE"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c4t-zz00-roman
+--- !office = c4-angsana
+
+=== c4t-zzde-swiss
+@ needs-font Browallia New
+--- word/fontTable.xml < c4t-zzde-roman
+@@ 16 1
+<w:panose1 w:val="020B0604020202020204"/>
+@@ 18 1
+<w:family w:val="swiss"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c4t-zz00-roman
+--- !office < c4cs-angsana
+@@ 4 2
+l 96.38 = 248.64 14.04 abcภาษาไทยทดสอบdef123ภาษาxyz
+l 112.22 = 126.93 11.04 AfterHxg
+
+=== c5-arial-boldmt
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2y-verdana_baltic
+@@ 12 1
+<w:rFonts w:ascii="Arial-BoldMT" w:hAnsi="Arial-BoldMT" w:cs="Arial-BoldMT"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.54 = 492.16 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1
+l 109.34 = 493.57 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown
+l 123.14 = 233.44 = foxjumpsoverthelazydog.
+l 136.1 = 126.93 11.04 AfterHxg
+
+=== c5-arial_bold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-arial-boldmt
+@@ 12 1
+<w:rFonts w:ascii="Arial Bold" w:hAnsi="Arial Bold" w:cs="Arial Bold"/>
+--- !office = c5-arial-boldmt
+
+=== c5-arial_narrow
+@ needs-font Arial Narrow
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-arial_bold
+@@ 12 1
+<w:rFonts w:ascii="Arial Narrow" w:hAnsi="Arial Narrow" w:cs="Arial Narrow"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.54 = 507.71 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfox
+l 109.34 = 458.09 = jumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog.
+l 122.3 = 126.93 11.04 AfterHxg
+
+=== c5-arialmt
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-arial_narrow
+@@ 12 1
+<w:rFonts w:ascii="ArialMT" w:hAnsi="ArialMT" w:cs="ArialMT"/>
+--- !office = c5-arial-boldmt
+
+=== c5-arialnarrow
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-arialmt
+@@ 12 1
+<w:rFonts w:ascii="ArialNarrow" w:hAnsi="ArialNarrow" w:cs="ArialNarrow"/>
+--- !office = c5-arial-boldmt
+
+=== c5-bahnschrift
+@ needs-font Bahnschrift
+@ why Word also makes a picture of each line of a variable font; ours is the text
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-arialnarrow
+@@ 12 1
+<w:rFonts w:ascii="Bahnschrift" w:hAnsi="Bahnschrift" w:cs="Bahnschrift"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 96.14 = 478.27 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O
+l 110.54 = 462.58 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfox
+l 124.94 = 203.02 = jumpsoverthelazydog.
+l 137.9 = 126.93 11.04 AfterHxg
+o image 85.1 84.26 515.64 98.66
+o image = 98.66 503.43 113.06
+o image = 113.06 221.38 127.46
+
+=== c5-bahnschrift_light
+@ needs-font Bahnschrift
+@ why Word also makes a picture of each line of a variable font; ours is the text
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-bahnschrift
+@@ 12 1
+<w:rFonts w:ascii="Bahnschrift Light" w:hAnsi="Bahnschrift Light" w:cs="Bahnschrift Light"/>
+--- !office = c5-bahnschrift
+
+=== c5-calibri-light
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-bahnschrift_light
+@@ 12 1
+<w:rFonts w:ascii="Calibri-Light" w:hAnsi="Calibri-Light" w:cs="Calibri-Light"/>
+--- !office = c2x-calibri_ce
+
+=== c5-calibri_light
+@ needs-font Calibri Light
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-calibri-light
+@@ 12 1
+<w:rFonts w:ascii="Calibri Light" w:hAnsi="Calibri Light" w:cs="Calibri Light"/>
+--- !office < c2x-calibri_ce
+@@ 4 3
+l 95.66 = 501.8 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquick
+l 110.3 = 504.14 = brownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumpsoverthe
+l 124.94 = 126.16 = lazydog.
+
+=== c5-cambria-bold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-calibri_light
+@@ 12 1
+<w:rFonts w:ascii="Cambria-Bold" w:hAnsi="Cambria-Bold" w:cs="Cambria-Bold"/>
+--- !office = c2x-georgia_tur
+
+=== c5-cambria_bold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-cambria-bold
+@@ 12 1
+<w:rFonts w:ascii="Cambria Bold" w:hAnsi="Cambria Bold" w:cs="Cambria Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 507.68 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1 b
+l 109.82 = 508.62 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown b
+l 123.86 = 237.19 = foxjumpsoverthelazydog. b
+l 136.94 = 126.93 11.04 AfterHxg
+
+=== c5-segoe_ui_light
+@ needs-font Segoe UI Light
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-cambria_bold
+@@ 12 1
+<w:rFonts w:ascii="Segoe UI Light" w:hAnsi="Segoe UI Light" w:cs="Segoe UI Light"/>
+--- !office < c2x-segoe_ui_baltic
+@@ 4 3
+l 97.22 = 489.31 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O
+l 113.18 = 506.9 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumps
+l 129.14 = 174.47 = overthelazydog.
+
+=== c5-segoe_ui_semibold
+@ needs-font Segoe UI Semibold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-segoe_ui_light
+@@ 12 1
+<w:rFonts w:ascii="Segoe UI Semibold" w:hAnsi="Segoe UI Semibold" w:cs="Segoe UI Semibold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 97.22 = 505.78 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1 b
+l 113.18 = 507.19 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown b
+l 129.14 = 238.91 = foxjumpsoverthelazydog. b
+l 142.58 = 126.93 11.04 AfterHxg
+
+=== c5-segoeui-semibold
+@ needs-font Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-segoe_ui_semibold
+@@ 12 1
+<w:rFonts w:ascii="SegoeUI-Semibold" w:hAnsi="SegoeUI-Semibold" w:cs="SegoeUI-Semibold"/>
+--- !office = c2x-segoe_ui_baltic
+
+=== c5-times_new_roman_bold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-segoeui-semibold
+@@ 12 1
+<w:rFonts w:ascii="Times New Roman Bold" w:hAnsi="Times New Roman Bold" w:cs="Times New Roman Bold"/>
+--- !office < c5-arial-boldmt
+@@ 4 3
+l 95.42 = 493.31 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O
+l 109.22 = 504.34 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumps
+l 123.02 = 170.05 = overthelazydog.
+
+=== c5-timesnewromanps-boldmt
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-times_new_roman_bold
+@@ 12 1
+<w:rFonts w:ascii="TimesNewRomanPS-BoldMT" w:hAnsi="TimesNewRomanPS-BoldMT" w:cs="TimesNewRomanPS-BoldMT"/>
+--- !office = c5-times_new_roman_bold
+
+=== c5x-arial-bolditalicmt
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5-timesnewromanps-boldmt
+@@ 12 1
+<w:rFonts w:ascii="Arial-BoldItalicMT" w:hAnsi="Arial-BoldItalicMT" w:cs="Arial-BoldItalicMT"/>
+--- !office = c5-arial-boldmt
+
+=== c5x-arial-italicmt
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-arial-bolditalicmt
+@@ 12 1
+<w:rFonts w:ascii="Arial-ItalicMT" w:hAnsi="Arial-ItalicMT" w:cs="Arial-ItalicMT"/>
+--- !office = c5-arial-boldmt
+
+=== c5x-arial_black
+@ needs-font Arial Black
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-arial-italicmt
+@@ 12 1
+<w:rFonts w:ascii="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 97.46 = 480.42 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog; b
+l 114.38 = = = HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog; b
+l 131.3 = = = HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog. b
+l 145.46 = 126.93 11.04 AfterHxg
+
+=== c5x-arial_italic
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-arial_black
+@@ 12 1
+<w:rFonts w:ascii="Arial Italic" w:hAnsi="Arial Italic" w:cs="Arial Italic"/>
+--- !office = c5-arial-boldmt
+
+=== c5x-arialnarrow-bold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-arial_italic
+@@ 12 1
+<w:rFonts w:ascii="ArialNarrow-Bold" w:hAnsi="ArialNarrow-Bold" w:cs="ArialNarrow-Bold"/>
+--- !office = c5-arial-boldmt
+
+=== c5x-calibri-bold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-arialnarrow-bold
+@@ 12 1
+<w:rFonts w:ascii="Calibri-Bold" w:hAnsi="Calibri-Bold" w:cs="Calibri-Bold"/>
+--- !office = c2x-calibri_ce
+
+=== c5x-calibri-italic
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-calibri-bold
+@@ 12 1
+<w:rFonts w:ascii="Calibri-Italic" w:hAnsi="Calibri-Italic" w:cs="Calibri-Italic"/>
+--- !office = c2x-calibri_ce
+
+=== c5x-calibri_bold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-calibri-italic
+@@ 12 1
+<w:rFonts w:ascii="Calibri Bold" w:hAnsi="Calibri Bold" w:cs="Calibri Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 487.18 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O b
+l 110.3 = 504.52 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumps b
+l 124.94 = 172.73 = overthelazydog. b
+l 138.62 = 126.93 11.04 AfterHxg
+
+=== c5x-calibri_italic
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-calibri_bold
+@@ 12 1
+<w:rFonts w:ascii="Calibri Italic" w:hAnsi="Calibri Italic" w:cs="Calibri Italic"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 505.76 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquick i
+l 110.3 = 506.22 = brownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumpsoverthe i
+l 124.94 = 127.02 = lazydog. i
+l 138.62 = 126.93 11.04 AfterHxg
+
+=== c5x-calibrilight
+@ why engine: "CalibriLight" (without a space) is Calibri Light in Word, no known font in ours
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-calibri_italic
+@@ 12 1
+<w:rFonts w:ascii="CalibriLight" w:hAnsi="CalibriLight" w:cs="CalibriLight"/>
+--- !office = c2x-georgia_tur
+
+=== c5x-cambria-italic
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-calibrilight
+@@ 12 1
+<w:rFonts w:ascii="Cambria-Italic" w:hAnsi="Cambria-Italic" w:cs="Cambria-Italic"/>
+--- !office = c2x-georgia_tur
+
+=== c5x-cambria_bold_italic
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-cambria-italic
+@@ 12 1
+<w:rFonts w:ascii="Cambria Bold Italic" w:hAnsi="Cambria Bold Italic" w:cs="Cambria Bold Italic"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 495.36 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1 bi
+l 109.82 = 495.61 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown bi
+l 123.86 = 232.81 = foxjumpsoverthelazydog. bi
+l 136.94 = 126.93 11.04 AfterHxg
+
+=== c5x-cambria_italic
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-cambria_bold_italic
+@@ 12 1
+<w:rFonts w:ascii="Cambria Italic" w:hAnsi="Cambria Italic" w:cs="Cambria Italic"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 486.46 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O i
+l 109.82 = 502.63 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumps i
+l 123.86 = 171.53 = overthelazydog. i
+l 136.94 = 126.93 11.04 AfterHxg
+
+=== c5x-candara-bold
+@ needs-font Candara
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-cambria_italic
+@@ 12 1
+<w:rFonts w:ascii="Candara-Bold" w:hAnsi="Candara-Bold" w:cs="Candara-Bold"/>
+--- !office < c5x-calibri_italic
+@@ 4 3
+l 95.66 = 489.46 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O
+l 110.3 = 509.22 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumps
+l 124.94 = 174.6 = overthelazydog.
+
+=== c5x-candara_bold
+@ needs-font Candara
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-candara-bold
+@@ 12 1
+<w:rFonts w:ascii="Candara Bold" w:hAnsi="Candara Bold" w:cs="Candara Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 496.43 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O b
+l 110.3 = 483.31 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfox b
+l 124.94 = 209.62 = jumpsoverthelazydog. b
+l 138.62 = 126.93 11.04 AfterHxg
+
+=== c5x-consolas_bold
+@ needs-font Consolas
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-candara_bold
+@@ 12 1
+<w:rFonts w:ascii="Consolas Bold" w:hAnsi="Consolas Bold" w:cs="Consolas Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.3 = 487.32 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;Hxg b
+l 109.34 = 493.96 = WMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwm b
+l 123.38 = 399.72 = iIl10Oquickbrownfoxjumpsoverthelazydog. b
+l 136.82 = 126.93 11.04 AfterHxg
+
+=== c5x-constantia_bold
+@ needs-font Constantia
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-consolas_bold
+@@ 12 1
+<w:rFonts w:ascii="Constantia Bold" w:hAnsi="Constantia Bold" w:cs="Constantia Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 501.2 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwm b
+l 110.3 = 503.65 = iIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquick b
+l 124.94 = 282.35 = brownfoxjumpsoverthelazydog. b
+l 138.62 = 126.93 11.04 AfterHxg
+
+=== c5x-corbel_bold
+@ needs-font Corbel
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-constantia_bold
+@@ 12 1
+<w:rFonts w:ascii="Corbel Bold" w:hAnsi="Corbel Bold" w:cs="Corbel Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.66 = 498.79 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O b
+l 110.3 = 482.96 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfox b
+l 124.94 = 210.35 = jumpsoverthelazydog. b
+l 138.62 = 126.93 11.04 AfterHxg
+
+=== c5x-courier_new_bold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-corbel_bold
+@@ 12 1
+<w:rFonts w:ascii="Courier New Bold" w:hAnsi="Courier New Bold" w:cs="Courier New Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 94.22 = 492.8 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;
+l 107.9 = = = HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;
+l 121.46 = = = HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog.
+l 135.5 = 126.93 11.04 AfterHxg
+
+=== c5x-couriernewpsmt
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-courier_new_bold
+@@ 12 1
+<w:rFonts w:ascii="CourierNewPSMT" w:hAnsi="CourierNewPSMT" w:cs="CourierNewPSMT"/>
+--- !office = c5x-courier_new_bold
+
+=== c5x-georgia-bold
+@ needs-font Georgia
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-couriernewpsmt
+@@ 12 1
+<w:rFonts w:ascii="Georgia-Bold" w:hAnsi="Georgia-Bold" w:cs="Georgia-Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.3 = 499.9 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1
+l 108.98 = 498.26 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown
+l 122.54 = 231.58 = foxjumpsoverthelazydog.
+l 135.62 = 126.93 11.04 AfterHxg
+
+=== c5x-georgia_bold
+@ needs-font Georgia
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-georgia-bold
+@@ 12 1
+<w:rFonts w:ascii="Georgia Bold" w:hAnsi="Georgia Bold" w:cs="Georgia Bold"/>
+--- !office = c5x-georgia-bold
+
+=== c5x-segoe_ui_bold
+@ needs-font Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-georgia_bold
+@@ 12 1
+<w:rFonts w:ascii="Segoe UI Bold" w:hAnsi="Segoe UI Bold" w:cs="Segoe UI Bold"/>
+--- !office = c2x-segoe_ui_baltic
+
+=== c5x-segoeuisemibold
+@ needs-font Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-segoe_ui_bold
+@@ 12 1
+<w:rFonts w:ascii="SegoeUISemibold" w:hAnsi="SegoeUISemibold" w:cs="SegoeUISemibold"/>
+--- !office = c2x-segoe_ui_baltic
+
+=== c5x-tahoma_bold
+@ needs-font Tahoma
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-segoeuisemibold
+@@ 12 1
+<w:rFonts w:ascii="Tahoma Bold" w:hAnsi="Tahoma Bold" w:cs="Tahoma Bold"/>
+--- !office = c2y-tahoma_hebrew
+
+=== c5x-timesnewromanps-italicmt
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-tahoma_bold
+@@ 12 1
+<w:rFonts w:ascii="TimesNewRomanPS-ItalicMT" w:hAnsi="TimesNewRomanPS-ItalicMT" w:cs="TimesNewRomanPS-ItalicMT"/>
+--- !office = c5-times_new_roman_bold
+
+=== c5x-verdana-bold
+@ needs-font Verdana
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-timesnewromanps-italicmt
+@@ 12 1
+<w:rFonts w:ascii="Verdana-Bold" w:hAnsi="Verdana-Bold" w:cs="Verdana-Bold"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 96.38 = 483.76 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;Hxg
+l 110.9 = 503.78 = WMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwm
+l 125.54 = 379.21 = iIl10Oquickbrownfoxjumpsoverthelazydog.
+l 138.5 = 126.93 11.04 AfterHxg
+
+=== c5x-verdana_bold
+@ needs-font Verdana
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-verdana-bold
+@@ 12 1
+<w:rFonts w:ascii="Verdana Bold" w:hAnsi="Verdana Bold" w:cs="Verdana Bold"/>
+--- !office = c5x-verdana-bold
+
+=== c5y-arial_itlico
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5x-verdana_bold
+@@ 12 1
+<w:rFonts w:ascii="Arial Itálico" w:hAnsi="Arial Itálico" w:cs="Arial Itálico"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.54 = 493.33 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1 i
+l 109.34 = 494.08 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown i
+l 123.14 = 233.29 = foxjumpsoverthelazydog. i
+l 136.1 = 126.93 11.04 AfterHxg
+
+=== c5y-arial_negrito
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-arial_itlico
+@@ 12 1
+<w:rFonts w:ascii="Arial Negrito" w:hAnsi="Arial Negrito" w:cs="Arial Negrito"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.54 = 500.72 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwm b
+l 109.34 = 504.91 = iIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquick b
+l 123.14 = 284.96 = brownfoxjumpsoverthelazydog. b
+l 136.1 = 126.93 11.04 AfterHxg
+
+=== c5y-arialbold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-arial_negrito
+@@ 12 1
+<w:rFonts w:ascii="ArialBold" w:hAnsi="ArialBold" w:cs="ArialBold"/>
+--- !office = c5-arial-boldmt
+
+=== c5y-arialnarrowbold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-arialbold
+@@ 12 1
+<w:rFonts w:ascii="ArialNarrowBold" w:hAnsi="ArialNarrowBold" w:cs="ArialNarrowBold"/>
+--- !office = c5-arial-boldmt
+
+=== c5y-calibribold
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-arialnarrowbold
+@@ 12 1
+<w:rFonts w:ascii="CalibriBold" w:hAnsi="CalibriBold" w:cs="CalibriBold"/>
+--- !office = c2x-calibri_ce
+
+=== c5y-couriernew
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-calibribold
+@@ 12 1
+<w:rFonts w:ascii="CourierNew" w:hAnsi="CourierNew" w:cs="CourierNew"/>
+--- !office = c5x-courier_new_bold
+
+=== c5y-georgia_negrito
+@ needs-font Georgia
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-couriernew
+@@ 12 1
+<w:rFonts w:ascii="Georgia Negrito" w:hAnsi="Georgia Negrito" w:cs="Georgia Negrito"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.3 = 488.41 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;Hxg b
+l 108.98 = 460.42 = WMwmiIl10Oquickbrownfoxjumpsoverthelazydog;Hxg b
+l 122.54 = 431.23 = WMwmiIl10Oquickbrownfoxjumpsoverthelazydog. b
+l 135.62 = 126.93 11.04 AfterHxg
+
+=== c5y-segoeui
+@ needs-font Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-georgia_negrito
+@@ 12 1
+<w:rFonts w:ascii="SegoeUI" w:hAnsi="SegoeUI" w:cs="SegoeUI"/>
+--- !office = c2x-segoe_ui_baltic
+
+=== c5y-segoeuibold
+@ needs-font Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-segoeui
+@@ 12 1
+<w:rFonts w:ascii="SegoeUIBold" w:hAnsi="SegoeUIBold" w:cs="SegoeUIBold"/>
+--- !office = c2x-segoe_ui_baltic
+
+=== c5y-segoeuilight
+@ needs-font Segoe UI
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-segoeuibold
+@@ 12 1
+<w:rFonts w:ascii="SegoeUILight" w:hAnsi="SegoeUILight" w:cs="SegoeUILight"/>
+--- !office = c2x-segoe_ui_baltic
+
+=== c5y-tahomabold
+@ needs-font Tahoma
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-segoeuilight
+@@ 12 1
+<w:rFonts w:ascii="TahomaBold" w:hAnsi="TahomaBold" w:cs="TahomaBold"/>
+--- !office = c2y-tahoma_hebrew
+
+=== c5y-times_new_roman_negrito
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-tahomabold
+@@ 12 1
+<w:rFonts w:ascii="Times New Roman Negrito" w:hAnsi="Times New Roman Negrito" w:cs="Times New Roman Negrito"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.42 = 494.82 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1 b
+l 109.22 = 492.01 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown b
+l 123.02 = 228.54 = foxjumpsoverthelazydog. b
+l 136.1 = 126.93 11.04 AfterHxg
+
+=== c5y-timesnewroman
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-times_new_roman_negrito
+@@ 12 1
+<w:rFonts w:ascii="TimesNewRoman" w:hAnsi="TimesNewRoman" w:cs="TimesNewRoman"/>
+--- !office = c5-times_new_roman_bold
+
+=== c5y-verdana_negrito
+@ needs-font Verdana
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-timesnewroman
+@@ 12 1
+<w:rFonts w:ascii="Verdana Negrito" w:hAnsi="Verdana Negrito" w:cs="Verdana Negrito"/>
+--- !office < c5x-verdana-bold
+@@ 4 3
+l 96.38 = 497.93 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog; b
+l 110.9 = = = HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog; b
+l 125.54 = 497.33 = HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog. b
+
+=== c6x-auto
+--- word/fontTable.xml < c4t-niramit-de
+@@ 15 2
+<w:font w:name="ZzSymbolFont">
+<w:charset w:val="02"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c5y-verdana_negrito
+@@ 11 0
+<w:t xml:space="preserve">A </w:t>
+</w:r>
+<w:r>
+@@ 12 3
+<w:rFonts w:ascii="ZzSymbolFont" w:hAnsi="ZzSymbolFont" w:cs="ZzSymbolFont"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 16 1
+<w:t xml:space="preserve"></w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Z</w:t>
+@+ 17 4
+<w:t xml:space="preserve">C </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="ZzSymbolFont" w:hAnsi="ZzSymbolFont" w:cs="ZzSymbolFont"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Z</w:t>
+--- !office < c5y-verdana_negrito
+@@ 4 4
+l 96.86 = 179.79 14.04 A••••••Z
+l 112.46 = 144.75 = C•••Z
+l 125.78 = 126.93 11.04 AfterHxg
+
+=== c6x-decorative
+--- word/fontTable.xml < c6x-auto
+@@ 17 1
+<w:family w:val="decorative"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c6x-auto
+--- !office = c6x-auto
+
+=== c6x-swiss
+--- word/fontTable.xml < c6x-decorative
+@@ 17 1
+<w:family w:val="swiss"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c6x-auto
+--- !office = c6x-auto
+
+=== c6y-auto-sympanose
+--- word/fontTable.xml < c6x-auto
+@@ 16 0
+<w:panose1 w:val="05050102010706020507"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c6x-auto
+@@ 19 1
+--- !office < c6x-auto
+@@ 4 3
+l 94.7 = 101.42 = AZ
+l 111.74 = 123.27 14.04 C•••Z
+l 125.3 = 126.93 11.04 AfterHxg
+
+=== c6y-roman-nopanose
+--- word/fontTable.xml < c6x-swiss
+@@ 17 1
+<w:family w:val="roman"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c6y-auto-sympanose
+--- !office = c6y-auto-sympanose
+
+=== c6y-roman-wingpanose
+--- word/fontTable.xml < c6y-roman-nopanose
+@@ 16 0
+<w:panose1 w:val="05000000000000000000"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c6y-auto-sympanose
+--- !office = c6y-auto-sympanose

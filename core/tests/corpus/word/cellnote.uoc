@@ -1,0 +1,1492 @@
+uo-corpus 1
+
+=== cn-grid10-room
+--- word/footnotes.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:footnote w:type="separator" w:id="-1">
+<w:p>
+<w:pPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:separator/>
+</w:r>
+</w:p>
+</w:footnote>
+<w:footnote w:type="continuationSeparator" w:id="0">
+@+ 4 5
+<w:continuationSeparator/>
+@+ 10 3
+<w:footnote w:id="1">
+<w:p>
+<w:pPr>
+<w:pStyle w:val="FootnoteText"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rStyle w:val="FootnoteReference"/>
+</w:rPr>
+<w:footnoteRef/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Nota media da celula de formulario Nota media da celula de formulario Nota media da celula de formulario Nota media da celula de formulario Nota media da celula de formulario Nota media da celula de formulario </w:t>
+@+ 20 3
+</w:footnotes>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="800"/>
+<w:gridCol w:w="800"/>
+@+ 117 2
+@+ 117 4
+@+ 123 2
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="800" w:type="dxa"/>
+<w:vAlign w:val="center"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">c0 l1</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1600" w:type="dxa"/>
+<w:gridSpan w:val="2"/>
+@+ 132 4
+<w:t xml:space="preserve">c1 l1</w:t>
+@+ 137 14
+<w:t xml:space="preserve">c2 l1</w:t>
+@+ 152 8
+<w:tcW w:w="2400" w:type="dxa"/>
+<w:gridSpan w:val="3"/>
+@+ 162 4
+<w:t xml:space="preserve">c3 l1</w:t>
+@+ 152 14
+<w:t xml:space="preserve">c4 l1</w:t>
+@+ 182 6
+</w:tr>
+@+ 128 8
+<w:t xml:space="preserve">c0 l2</w:t>
+@+ 182 14
+<w:t xml:space="preserve">c1 l2</w:t>
+@+ 213 14
+<w:t xml:space="preserve">c2 l2</w:t>
+@+ 167 14
+<w:t xml:space="preserve">c3 l2</w:t>
+@+ 228 14
+<w:t xml:space="preserve">c4 l2</w:t>
+@+ 197 15
+<w:t xml:space="preserve">c0 l3</w:t>
+@+ 258 14
+<w:t xml:space="preserve">c1 l3</w:t>
+@+ 289 14
+<w:t xml:space="preserve">c2 l3</w:t>
+@+ 243 14
+<w:t xml:space="preserve">c3 l3</w:t>
+@+ 304 14
+<w:t xml:space="preserve">c4 l3</w:t>
+@+ 273 15
+<w:t xml:space="preserve">c0 l4</w:t>
+@+ 334 14
+<w:t xml:space="preserve">c1 l4</w:t>
+@+ 365 14
+<w:t xml:space="preserve">c2 l4</w:t>
+@+ 319 14
+<w:t xml:space="preserve">c3 l4</w:t>
+@+ 380 14
+<w:t xml:space="preserve">c4 l4</w:t>
+@+ 349 15
+<w:t xml:space="preserve">c0 l5</w:t>
+@+ 410 14
+<w:t xml:space="preserve">c1 l5</w:t>
+@+ 441 14
+<w:t xml:space="preserve">c2 l5</w:t>
+@+ 395 14
+<w:t xml:space="preserve">c3 l5</w:t>
+@+ 456 14
+<w:t xml:space="preserve">c4 l5</w:t>
+@+ 425 15
+<w:t xml:space="preserve">c0 l6</w:t>
+@+ 486 14
+<w:t xml:space="preserve">c1 l6</w:t>
+@+ 517 14
+<w:t xml:space="preserve">c2 l6</w:t>
+@+ 471 14
+<w:t xml:space="preserve">c3 l6</w:t>
+@+ 532 14
+<w:t xml:space="preserve">c4 l6</w:t>
+@+ 501 15
+<w:t xml:space="preserve">c0 l7</w:t>
+@+ 562 14
+<w:t xml:space="preserve">c1 l7</w:t>
+@+ 593 14
+<w:t xml:space="preserve">c2 l7</w:t>
+@+ 547 14
+<w:t xml:space="preserve">c3 l7</w:t>
+@+ 608 14
+<w:t xml:space="preserve">c4 l7</w:t>
+@+ 577 15
+<w:t xml:space="preserve">c0 l8</w:t>
+@+ 638 14
+<w:t xml:space="preserve">c1 l8</w:t>
+@+ 669 14
+<w:t xml:space="preserve">c2 l8</w:t>
+@+ 623 14
+<w:t xml:space="preserve">c3 l8</w:t>
+@+ 684 14
+<w:t xml:space="preserve">c4 l8</w:t>
+@+ 653 15
+<w:t xml:space="preserve">c0 l9</w:t>
+@+ 714 14
+<w:t xml:space="preserve">c1 l9</w:t>
+@+ 745 14
+<w:t xml:space="preserve">c2 l9</w:t>
+@+ 699 14
+<w:t xml:space="preserve">c3 l9</w:t>
+@+ 760 14
+<w:t xml:space="preserve">c4 l9</w:t>
+@+ 729 15
+<w:t xml:space="preserve">c0 l10</w:t>
+@+ 790 14
+<w:t xml:space="preserve">c1 l10</w:t>
+@+ 821 14
+<w:t xml:space="preserve">c2 l10</w:t>
+@+ 775 14
+<w:t xml:space="preserve">c3 l10</w:t>
+@+ 836 14
+<w:t xml:space="preserve">c4 l10</w:t>
+@+ 805 15
+<w:t xml:space="preserve">c0 l11</w:t>
+@+ 866 14
+<w:t xml:space="preserve">c1 l11</w:t>
+@+ 897 14
+<w:t xml:space="preserve">c2 l11</w:t>
+@+ 851 14
+<w:t xml:space="preserve">c3 l11</w:t>
+@+ 912 14
+<w:t xml:space="preserve">c4 l11</w:t>
+@+ 881 15
+<w:t xml:space="preserve">c0 l12</w:t>
+@+ 942 14
+<w:t xml:space="preserve">c1 l12</w:t>
+@+ 973 14
+<w:t xml:space="preserve">c2 l12</w:t>
+@+ 927 14
+<w:t xml:space="preserve">c3 l12</w:t>
+@+ 988 14
+<w:t xml:space="preserve">c4 l12</w:t>
+@+ 957 15
+<w:t xml:space="preserve">c0 l13</w:t>
+@+ 1018 14
+<w:t xml:space="preserve">c1 l13</w:t>
+@+ 1049 14
+<w:t xml:space="preserve">c2 l13</w:t>
+@+ 1003 14
+<w:t xml:space="preserve">c3 l13</w:t>
+@+ 1064 14
+<w:t xml:space="preserve">c4 l13</w:t>
+@+ 1033 15
+<w:t xml:space="preserve">c0 l14</w:t>
+@+ 1094 14
+<w:t xml:space="preserve">c1 l14</w:t>
+@+ 1125 14
+<w:t xml:space="preserve">c2 l14</w:t>
+@+ 1079 14
+<w:t xml:space="preserve">c3 l14</w:t>
+@+ 1140 14
+<w:t xml:space="preserve">c4 l14</w:t>
+@+ 1109 15
+<w:t xml:space="preserve">c0 l15</w:t>
+@+ 1170 14
+<w:t xml:space="preserve">c1 l15</w:t>
+@+ 1201 14
+<w:t xml:space="preserve">c2 l15</w:t>
+@+ 1155 14
+<w:t xml:space="preserve">c3 l15</w:t>
+@+ 1216 14
+<w:t xml:space="preserve">c4 l15</w:t>
+@+ 1185 15
+<w:t xml:space="preserve">c0 l16</w:t>
+@+ 1246 14
+<w:t xml:space="preserve">c1 l16</w:t>
+@+ 1277 14
+<w:t xml:space="preserve">c2 l16</w:t>
+@+ 1231 14
+<w:t xml:space="preserve">c3 l16</w:t>
+@+ 1292 14
+<w:t xml:space="preserve">c4 l16</w:t>
+@+ 1261 15
+<w:t xml:space="preserve">c0 l17</w:t>
+@+ 1322 14
+<w:t xml:space="preserve">c1 l17</w:t>
+@+ 1353 14
+<w:t xml:space="preserve">c2 l17</w:t>
+@+ 1307 14
+<w:t xml:space="preserve">c3 l17</w:t>
+@+ 1368 14
+<w:t xml:space="preserve">c4 l17</w:t>
+@+ 1337 15
+<w:t xml:space="preserve">c0 l18</w:t>
+@+ 1398 14
+<w:t xml:space="preserve">c1 l18</w:t>
+@+ 1429 14
+<w:t xml:space="preserve">c2 l18</w:t>
+@+ 1383 14
+<w:t xml:space="preserve">c3 l18</w:t>
+@+ 1444 14
+<w:t xml:space="preserve">c4 l18</w:t>
+@+ 1413 15
+<w:t xml:space="preserve">c0 l19</w:t>
+@+ 1474 14
+<w:t xml:space="preserve">c1 l19</w:t>
+@+ 1505 14
+<w:t xml:space="preserve">c2 l19</w:t>
+@+ 1459 14
+<w:t xml:space="preserve">c3 l19</w:t>
+@+ 1520 14
+<w:t xml:space="preserve">c4 l19</w:t>
+@+ 1489 15
+<w:t xml:space="preserve">c0 l20</w:t>
+@+ 1550 14
+<w:t xml:space="preserve">c1 l20</w:t>
+@+ 1581 14
+<w:t xml:space="preserve">c2 l20</w:t>
+@+ 1535 14
+<w:t xml:space="preserve">c3 l20</w:t>
+@+ 1596 14
+<w:t xml:space="preserve">c4 l20</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rStyle w:val="FootnoteReference"/>
+</w:rPr>
+<w:footnoteReference w:id="1"/>
+@+ 1565 15
+<w:t xml:space="preserve">c0 l21</w:t>
+@+ 1626 14
+<w:t xml:space="preserve">c1 l21</w:t>
+@+ 1663 14
+<w:t xml:space="preserve">c2 l21</w:t>
+@+ 1611 14
+<w:t xml:space="preserve">c3 l21</w:t>
+@+ 1678 14
+<w:t xml:space="preserve">c4 l21</w:t>
+@+ 1647 15
+<w:t xml:space="preserve">c0 l22</w:t>
+@+ 1708 14
+<w:t xml:space="preserve">c1 l22</w:t>
+@+ 1739 14
+<w:t xml:space="preserve">c2 l22</w:t>
+@+ 1693 14
+<w:t xml:space="preserve">c3 l22</w:t>
+@+ 1754 14
+<w:t xml:space="preserve">c4 l22</w:t>
+@+ 1723 15
+<w:t xml:space="preserve">c0 l23</w:t>
+@+ 1784 14
+<w:t xml:space="preserve">c1 l23</w:t>
+@+ 1815 14
+<w:t xml:space="preserve">c2 l23</w:t>
+@+ 1769 14
+<w:t xml:space="preserve">c3 l23</w:t>
+@+ 1830 14
+<w:t xml:space="preserve">c4 l23</w:t>
+@+ 1799 15
+<w:t xml:space="preserve">c0 l24</w:t>
+@+ 1860 14
+<w:t xml:space="preserve">c1 l24</w:t>
+@+ 1891 14
+<w:t xml:space="preserve">c2 l24</w:t>
+@+ 1845 14
+<w:t xml:space="preserve">c3 l24</w:t>
+@+ 1906 14
+<w:t xml:space="preserve">c4 l24</w:t>
+@+ 1875 15
+<w:t xml:space="preserve">c0 l25</w:t>
+@+ 1936 14
+<w:t xml:space="preserve">c1 l25</w:t>
+@+ 1967 14
+<w:t xml:space="preserve">c2 l25</w:t>
+@+ 1921 14
+<w:t xml:space="preserve">c3 l25</w:t>
+@+ 1982 14
+<w:t xml:space="preserve">c4 l25</w:t>
+@+ 1951 15
+<w:t xml:space="preserve">c0 l26</w:t>
+@+ 2012 14
+<w:t xml:space="preserve">c1 l26</w:t>
+@+ 2043 14
+<w:t xml:space="preserve">c2 l26</w:t>
+@+ 1997 14
+<w:t xml:space="preserve">c3 l26</w:t>
+@+ 2058 14
+<w:t xml:space="preserve">c4 l26</w:t>
+@+ 2027 15
+<w:t xml:space="preserve">c0 l27</w:t>
+@+ 2088 14
+<w:t xml:space="preserve">c1 l27</w:t>
+@+ 2119 14
+<w:t xml:space="preserve">c2 l27</w:t>
+@+ 2073 14
+<w:t xml:space="preserve">c3 l27</w:t>
+@+ 2134 14
+<w:t xml:space="preserve">c4 l27</w:t>
+@+ 2103 15
+<w:t xml:space="preserve">c0 l28</w:t>
+@+ 2164 14
+<w:t xml:space="preserve">c1 l28</w:t>
+@+ 2195 14
+<w:t xml:space="preserve">c2 l28</w:t>
+@+ 2149 14
+<w:t xml:space="preserve">c3 l28</w:t>
+@+ 2210 14
+<w:t xml:space="preserve">c4 l28</w:t>
+@+ 2179 15
+<w:t xml:space="preserve">c0 l29</w:t>
+@+ 2240 14
+<w:t xml:space="preserve">c1 l29</w:t>
+@+ 2271 14
+<w:t xml:space="preserve">c2 l29</w:t>
+@+ 2225 14
+<w:t xml:space="preserve">c3 l29</w:t>
+@+ 2286 14
+<w:t xml:space="preserve">c4 l29</w:t>
+@+ 2255 15
+<w:t xml:space="preserve">c0 l30</w:t>
+@+ 2316 14
+<w:t xml:space="preserve">c1 l30</w:t>
+@+ 2347 14
+<w:t xml:space="preserve">c2 l30</w:t>
+@+ 2301 14
+<w:t xml:space="preserve">c3 l30</w:t>
+@+ 2362 14
+<w:t xml:space="preserve">c4 l30</w:t>
+@+ 2331 7
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.73 90.74 112.04 = c0l1
+l 347.33 = 109.58 = Hxg
+l 340.97 130.7 455.94 = c1l1Hxgc2l1Hxgc3l1Hxgc4l1Hxg
+l 360.53 90.74 113.48 = c0l2
+l 373.13 = 109.58 = Hxg
+l 366.77 130.7 455.94 = c1l2Hxgc2l2Hxgc3l2Hxgc4l2Hxg
+l 386.33 90.74 113.56 = c0l3
+l 398.93 = 109.58 = Hxg
+l 392.57 130.7 455.97 = c1l3Hxgc2l3Hxgc3l3Hxgc4l3Hxg
+l 412.13 90.74 113.53 = c0l4
+l 424.73 = 109.58 = Hxg
+l 418.37 130.7 455.94 = c1l4Hxgc2l4Hxgc3l4Hxgc4l4Hxg
+l 437.93 90.74 113.62 = c0l5
+l 450.55 = 109.58 = Hxg
+l 444.19 130.7 455.94 = c1l5Hxgc2l5Hxgc3l5Hxgc4l5Hxg
+l 463.75 90.74 113.55 = c0l6
+l 476.35 = 109.58 = Hxg
+l 469.99 130.7 455.94 = c1l6Hxgc2l6Hxgc3l6Hxgc4l6Hxg
+l 489.55 90.74 113.56 = c0l7
+l 502.15 = 109.58 = Hxg
+l 495.79 130.7 455.94 = c1l7Hxgc2l7Hxgc3l7Hxgc4l7Hxg
+l 515.35 90.74 113.57 = c0l8
+l 527.95 = 109.58 = Hxg
+l 521.59 130.7 455.94 = c1l8Hxgc2l8Hxgc3l8Hxgc4l8Hxg
+l 541.15 90.74 113.57 = c0l9
+l 553.75 = 109.58 = Hxg
+l 547.39 130.7 455.94 = c1l9Hxgc2l9Hxgc3l9Hxgc4l9Hxg
+l 566.95 90.74 101.87 = c0
+l 579.55 = 104.89 = l10
+l 592.15 = 109.58 = Hxg
+l 579.55 130.7 462.09 = c1l10Hxgc2l10Hxgc3l10Hxgc4l10Hxg
+l 605.35 90.74 101.87 = c0
+l 617.98 = 103.4 = l11
+l 630.7 = 109.58 = Hxg
+l 617.98 130.7 462.09 = c1l11Hxgc2l11Hxgc3l11Hxgc4l11Hxg
+l 643.78 90.74 101.87 = c0
+l 656.5 = 104.83 = l12
+l 669.1 = 109.58 = Hxg
+l 656.5 130.7 462.09 = c1l12Hxgc2l12Hxgc3l12Hxgc4l12Hxg
+l 682.3 90.74 101.87 = c0
+l 694.9 = 104.92 = l13
+l 707.62 = 109.58 = Hxg
+l 694.9 130.7 462.09 = c1l13Hxgc2l13Hxgc3l13Hxgc4l13Hxg
+l 720.7 90.74 101.87 = c0
+l 733.42 = 104.89 = l14
+l 746.02 = 109.58 = Hxg
+l 733.42 130.7 462.09 = c1l14Hxgc2l14Hxgc3l14Hxgc4l14Hxg
+o path 85.1 323.93 85.58 324.41
+o path = = = =
+o path 85.58 = 125.06 =
+o path 125.06 = 125.54 =
+o path 125.54 = 205.12 =
+o path 205.13 = 205.61 =
+o path 205.61 = 285.17 =
+o path 285.17 = 285.65 =
+o path 285.65 = 405.19 =
+o path 405.19 = 405.67 =
+o path 405.67 = 485.13 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 324.41 85.58 349.73
+o path 125.06 = 125.54 =
+o path 205.13 = 205.61 =
+o path 285.17 = 285.65 =
+o path 405.19 = 405.67 =
+o path 485.14 = 485.62 =
+o path 85.1 349.73 85.58 350.21
+@+ 72 10
+o path 85.1 350.21 85.58 375.53
+@+ 84 5
+o path 85.1 375.53 85.58 376.01
+@+ 90 10
+o path 85.1 376.01 85.58 401.33
+@+ 101 5
+o path 85.1 401.33 85.58 401.81
+@+ 107 10
+o path 85.1 401.81 85.58 427.13
+@+ 118 5
+o path 85.1 427.13 85.58 427.61
+@+ 124 10
+o path 85.1 427.61 85.58 452.83
+@+ 135 5
+o path 85.1 452.83 85.58 453.31
+@+ 141 10
+o path 85.1 453.31 85.58 478.63
+@+ 152 5
+o path 85.1 478.63 85.58 479.11
+@+ 158 10
+o path 85.1 479.11 85.58 504.43
+@+ 169 5
+o path 85.1 504.43 85.58 504.91
+@+ 175 10
+o path 85.1 504.91 85.58 530.23
+@+ 186 5
+o path 85.1 530.23 85.58 530.71
+@+ 192 10
+o path 85.1 530.71 85.58 556.03
+@+ 203 5
+o path 85.1 556.03 85.58 556.51
+@+ 209 10
+o path 85.1 556.51 85.58 594.55
+@+ 220 5
+o path 85.1 594.55 85.58 595.03
+@+ 226 10
+o path 85.1 595.04 85.58 632.98
+@+ 237 5
+o path 85.1 632.98 85.58 633.46
+@+ 243 10
+o path 85.1 633.46 85.58 671.5
+@+ 254 5
+o path 85.1 671.5 85.58 671.98
+@+ 260 10
+o path 85.1 671.98 85.58 709.9
+@+ 271 5
+o path 85.1 709.9 85.58 710.38
+@+ 277 10
+o path 85.1 710.38 85.58 748.42
+o path = 748.42 = 748.9
+@+ 71 2
+o path 125.06 710.38 125.54 748.42
+o path = 748.42 = 748.9
+o path 125.54 = 205.12 =
+o path 205.13 710.38 205.61 748.42
+o path = 748.42 = 748.9
+o path 205.61 = 285.17 =
+o path 285.17 710.38 285.65 748.42
+o path = 748.42 = 748.9
+o path 285.65 = 405.19 =
+o path 405.19 710.38 405.67 748.42
+o path = 748.42 = 748.9
+o path 405.67 = 485.13 =
+o path 485.14 710.38 485.62 748.42
+@+ 305 2
+page 595.32 841.92
+l 81.72 90.74 101.87 = c0
+l 94.34 = 104.97 = l15
+l 106.94 = 109.58 = Hxg
+l 94.34 130.7 462.09 = c1l15Hxgc2l15Hxgc3l15Hxgc4l15Hxg
+l 120.14 90.74 101.87 = c0
+l 132.74 = 104.91 = l16
+l 145.46 = 109.58 = Hxg
+l 132.74 130.7 462.09 = c1l16Hxgc2l16Hxgc3l16Hxgc4l16Hxg
+l 158.54 90.74 101.87 = c0
+l 171.26 = 104.92 = l17
+l 183.86 = 109.58 = Hxg
+l 171.26 130.7 462.09 = c1l17Hxgc2l17Hxgc3l17Hxgc4l17Hxg
+l 197.06 90.74 101.87 = c0
+l 209.66 = 104.93 = l18
+l 222.38 = 109.58 = Hxg
+l 209.66 130.7 462.09 = c1l18Hxgc2l18Hxgc3l18Hxgc4l18Hxg
+l 235.46 90.74 101.87 = c0
+l 248.18 = 104.93 = l19
+l 260.78 = 109.58 = Hxg
+l 248.18 130.7 462.09 = c1l19Hxgc2l19Hxgc3l19Hxgc4l19Hxg
+l 274.01 90.74 101.87 = c0
+l 286.61 = 104.89 = l20
+l 299.21 = 109.58 = Hxg
+l 286.61 130.7 439.6 = c1l20Hxgc2l20Hxgc3l20Hxgc4l20
+l 282.65 440.14 442.74 6.96 1
+l 286.61 447.1 465.93 11.04 Hxg
+l 312.41 90.74 101.87 = c0
+l 325.01 = 103.4 = l21
+l 337.73 = 109.58 = Hxg
+l 325.01 130.7 462.09 = c1l21Hxgc2l21Hxgc3l21Hxgc4l21Hxg
+l 350.81 90.74 101.87 = c0
+l 363.53 = 104.83 = l22
+l 376.13 = 109.58 = Hxg
+l 363.53 130.7 462.09 = c1l22Hxgc2l22Hxgc3l22Hxgc4l22Hxg
+l 389.33 90.74 101.87 = c0
+l 401.93 = 104.92 = l23
+l 414.65 = 109.58 = Hxg
+l 401.93 130.7 462.09 = c1l23Hxgc2l23Hxgc3l23Hxgc4l23Hxg
+l 427.73 90.74 101.87 = c0
+l 440.47 = 104.89 = l24
+l 453.07 = 109.58 = Hxg
+l 440.47 130.7 462.09 = c1l24Hxgc2l24Hxgc3l24Hxgc4l24Hxg
+l 466.15 90.74 101.87 = c0
+l 478.87 = 104.97 = l25
+l 491.47 = 109.58 = Hxg
+l 478.87 130.7 462.09 = c1l25Hxgc2l25Hxgc3l25Hxgc4l25Hxg
+l 504.67 90.74 101.87 = c0
+l 517.27 = 104.91 = l26
+l 529.99 = 109.58 = Hxg
+l 517.27 130.7 462.09 = c1l26Hxgc2l26Hxgc3l26Hxgc4l26Hxg
+l 543.07 90.74 101.87 = c0
+l 555.79 = 104.92 = l27
+l 568.39 = 109.58 = Hxg
+l 555.79 130.7 462.09 = c1l27Hxgc2l27Hxgc3l27Hxgc4l27Hxg
+l 581.59 90.74 101.87 = c0
+l 594.19 = 104.93 = l28
+l 606.79 = 109.58 = Hxg
+l 594.19 130.7 462.09 = c1l28Hxgc2l28Hxgc3l28Hxgc4l28Hxg
+l 620.02 90.74 101.87 = c0
+l 632.62 = 104.93 = l29
+l 645.34 = 109.58 = Hxg
+l 632.62 130.7 462.09 = c1l29Hxgc2l29Hxgc3l29Hxgc4l29Hxg
+l 658.42 90.74 101.87 = c0
+l 671.14 = 104.89 = l30
+l 683.74 = 109.58 = Hxg
+l 671.14 130.7 462.09 = c1l30Hxgc2l30Hxgc3l30Hxgc4l30Hxg
+l 696.94 85.1 125.4 = FimHxg
+l 743.02 = 87.52 6.48 1
+l 746.02 91.46 500.4 9.96 NotamediadaceluladeformularioNotamediadaceluladeformularioNotamediadacelula
+l 757.54 85.1 482.32 = deformularioNotamediadaceluladeformularioNotamediadaceluladeformularioNota
+l 768.94 = 215.81 = mediadaceluladeformulario
+o path 85.1 70.8 85.58 71.28
+@+ 71 12
+o path 85.1 71.28 85.58 109.34
+@+ 288 5
+o path 85.1 109.34 85.58 109.82
+@+ 397 10
+o path 85.1 109.82 85.58 147.74
+@+ 409 5
+o path 85.1 147.74 85.58 148.22
+@+ 415 10
+o path 85.1 148.22 85.58 186.26
+@+ 426 5
+o path 85.1 186.26 85.58 186.74
+@+ 432 10
+o path 85.1 186.74 85.58 224.66
+@+ 443 5
+o path 85.1 224.66 85.58 225.14
+@+ 449 10
+o path 85.1 225.15 85.58 263.09
+@+ 460 5
+o path 85.1 263.09 85.58 263.57
+@+ 466 10
+o path 85.1 263.57 85.58 301.61
+@+ 477 5
+o path 85.1 301.61 85.58 302.09
+@+ 483 10
+o path 85.1 302.09 85.58 340.01
+@+ 494 5
+o path 85.1 340.01 85.58 340.49
+@+ 500 10
+o path 85.1 340.49 85.58 378.53
+@+ 511 5
+o path 85.1 378.53 85.58 379.01
+@+ 517 10
+o path 85.1 379.01 85.58 416.93
+@+ 528 5
+o path 85.1 416.93 85.58 417.41
+@+ 534 10
+o path 85.1 417.41 85.58 455.35
+@+ 545 5
+o path 85.1 455.35 85.58 455.83
+@+ 551 10
+o path 85.1 455.83 85.58 493.87
+@+ 562 5
+o path 85.1 493.87 85.58 494.35
+@+ 568 10
+o path 85.1 494.35 85.58 532.27
+@+ 579 5
+o path 85.1 532.27 85.58 532.75
+@+ 585 10
+o path 85.1 532.75 85.58 570.67
+@+ 596 5
+o path 85.1 570.67 85.58 571.15
+@+ 602 10
+o path 85.1 571.15 85.58 609.19
+@+ 613 5
+o path 85.1 609.19 85.58 609.67
+@+ 619 10
+o path 85.1 609.68 85.58 647.62
+@+ 630 5
+o path 85.1 647.62 85.58 648.1
+@+ 636 10
+o path 85.1 648.1 85.58 686.14
+o path = 686.14 = 686.62
+@+ 396 2
+o path 125.06 648.1 125.54 686.14
+o path = 686.14 = 686.62
+o path 125.54 = 205.12 =
+o path 205.13 648.1 205.61 686.14
+o path = 686.14 = 686.62
+o path 205.61 = 285.17 =
+o path 285.17 648.1 285.65 686.14
+o path = 686.14 = 686.62
+o path 285.65 = 405.19 =
+o path 405.19 648.1 405.67 686.14
+o path = 686.14 = 686.62
+o path 405.67 = 485.13 =
+o path 485.14 648.1 485.62 686.14
+@+ 664 2
+o path 85.1 731.5 229.12 732.1
+
+=== cn-span-late
+--- word/footnotes.xml < cn-grid10-room
+@@ 35 1
+<w:t xml:space="preserve"> Nota longa da celula depois da mesclada Nota longa da celula depois da mesclada Nota longa da celula depois da mesclada Nota longa da celula depois da mesclada Nota longa da celula depois da mesclada Nota longa da celula depois da mesclada Nota longa da celula depois da mesclada Nota longa da celula depois da mesclada </w:t>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cn-grid10-room
+@@ 117 10
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+@@ 131 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 162 1
+@@ 166 4
+<w:t xml:space="preserve">mesclada 1 Hxg</w:t>
+@@ 175 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 181 4
+<w:t xml:space="preserve">livre 1 Hxg</w:t>
+@@ 190 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 196 1
+<w:t xml:space="preserve">nota 1</w:t>
+@@ 207 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 238 1
+@@ 242 4
+<w:t xml:space="preserve">mesclada 2 Hxg</w:t>
+@@ 251 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 257 4
+<w:t xml:space="preserve">livre 2 Hxg</w:t>
+@@ 266 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 272 1
+<w:t xml:space="preserve">nota 2</w:t>
+@@ 283 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 314 1
+@@ 318 4
+<w:t xml:space="preserve">mesclada 3 Hxg</w:t>
+@@ 327 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 333 4
+<w:t xml:space="preserve">livre 3 Hxg</w:t>
+@@ 342 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 348 1
+<w:t xml:space="preserve">nota 3</w:t>
+@@ 359 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 390 1
+@@ 394 4
+<w:t xml:space="preserve">mesclada 4 Hxg</w:t>
+@@ 403 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 409 4
+<w:t xml:space="preserve">livre 4 Hxg</w:t>
+@@ 418 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 424 1
+<w:t xml:space="preserve">nota 4</w:t>
+@@ 435 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 466 1
+@@ 470 4
+<w:t xml:space="preserve">mesclada 5 Hxg</w:t>
+@@ 479 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 485 4
+<w:t xml:space="preserve">livre 5 Hxg</w:t>
+@@ 494 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 500 1
+<w:t xml:space="preserve">nota 5</w:t>
+@@ 511 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 542 1
+@@ 546 4
+<w:t xml:space="preserve">mesclada 6 Hxg</w:t>
+@@ 555 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 561 4
+<w:t xml:space="preserve">livre 6 Hxg</w:t>
+@@ 570 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 576 1
+<w:t xml:space="preserve">nota 6</w:t>
+@@ 587 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 618 1
+@@ 622 4
+<w:t xml:space="preserve">mesclada 7 Hxg</w:t>
+@@ 631 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 637 4
+<w:t xml:space="preserve">livre 7 Hxg</w:t>
+@@ 646 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 652 1
+<w:t xml:space="preserve">nota 7</w:t>
+@@ 663 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 694 1
+@@ 698 4
+<w:t xml:space="preserve">mesclada 8 Hxg</w:t>
+@@ 707 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 713 4
+<w:t xml:space="preserve">livre 8 Hxg</w:t>
+@@ 722 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 728 1
+<w:t xml:space="preserve">nota 8</w:t>
+@@ 739 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 770 1
+@@ 774 4
+<w:t xml:space="preserve">mesclada 9 Hxg</w:t>
+@@ 783 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 789 4
+<w:t xml:space="preserve">livre 9 Hxg</w:t>
+@@ 798 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 804 1
+<w:t xml:space="preserve">nota 9</w:t>
+@@ 815 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 846 1
+@@ 850 4
+<w:t xml:space="preserve">mesclada 10 Hxg</w:t>
+@@ 859 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 865 4
+<w:t xml:space="preserve">livre 10 Hxg</w:t>
+@@ 874 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 880 1
+<w:t xml:space="preserve">nota 10</w:t>
+@@ 891 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 922 1
+@@ 926 4
+<w:t xml:space="preserve">mesclada 11 Hxg</w:t>
+@@ 935 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 941 4
+<w:t xml:space="preserve">livre 11 Hxg</w:t>
+@@ 950 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 956 1
+<w:t xml:space="preserve">nota 11</w:t>
+@@ 967 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 998 1
+@@ 1002 4
+<w:t xml:space="preserve">mesclada 12 Hxg</w:t>
+@@ 1011 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1017 4
+<w:t xml:space="preserve">livre 12 Hxg</w:t>
+@@ 1026 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1032 1
+<w:t xml:space="preserve">nota 12</w:t>
+@@ 1043 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1074 1
+@@ 1078 4
+<w:t xml:space="preserve">mesclada 13 Hxg</w:t>
+@@ 1087 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1093 4
+<w:t xml:space="preserve">livre 13 Hxg</w:t>
+@@ 1102 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1108 1
+<w:t xml:space="preserve">nota 13</w:t>
+@@ 1119 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1150 1
+@@ 1154 4
+<w:t xml:space="preserve">mesclada 14 Hxg</w:t>
+@@ 1163 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1169 4
+<w:t xml:space="preserve">livre 14 Hxg</w:t>
+@@ 1178 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1184 1
+<w:t xml:space="preserve">nota 14</w:t>
+@@ 1195 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1226 1
+@@ 1230 4
+<w:t xml:space="preserve">mesclada 15 Hxg</w:t>
+@@ 1239 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1245 4
+<w:t xml:space="preserve">livre 15 Hxg</w:t>
+@@ 1254 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1260 1
+<w:t xml:space="preserve">nota 15</w:t>
+@@ 1271 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1302 1
+@@ 1306 4
+<w:t xml:space="preserve">mesclada 16 Hxg</w:t>
+@@ 1315 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1321 4
+<w:t xml:space="preserve">livre 16 Hxg</w:t>
+@@ 1330 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1336 1
+<w:t xml:space="preserve">nota 16</w:t>
+@@ 1347 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1378 1
+@@ 1382 4
+<w:t xml:space="preserve">mesclada 17 Hxg</w:t>
+@@ 1391 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1397 4
+<w:t xml:space="preserve">livre 17 Hxg</w:t>
+@@ 1406 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1412 1
+<w:t xml:space="preserve">nota 17</w:t>
+@@ 1423 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1454 1
+@@ 1458 4
+<w:t xml:space="preserve">mesclada 18 Hxg</w:t>
+@@ 1467 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1473 4
+<w:t xml:space="preserve">livre 18 Hxg</w:t>
+@@ 1482 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1488 1
+<w:t xml:space="preserve">nota 18</w:t>
+@@ 1499 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1530 1
+@@ 1534 4
+<w:t xml:space="preserve">mesclada 19 Hxg</w:t>
+@@ 1543 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1549 4
+<w:t xml:space="preserve">livre 19 Hxg</w:t>
+@@ 1558 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1564 1
+<w:t xml:space="preserve">nota 19</w:t>
+@@ 1575 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1606 1
+@@ 1610 4
+<w:t xml:space="preserve">mesclada 20 Hxg</w:t>
+@@ 1619 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1625 4
+<w:t xml:space="preserve">livre 20 Hxg</w:t>
+@@ 1634 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1640 7
+<w:t xml:space="preserve">nota 20</w:t>
+@@ 1657 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1688 1
+@@ 1692 4
+<w:t xml:space="preserve">mesclada 21 Hxg</w:t>
+@@ 1701 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1707 4
+<w:t xml:space="preserve">livre 21 Hxg</w:t>
+@@ 1716 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1722 1
+<w:t xml:space="preserve">nota 21</w:t>
+@@ 1733 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1764 1
+@@ 1768 4
+<w:t xml:space="preserve">mesclada 22 Hxg</w:t>
+@@ 1777 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1783 4
+<w:t xml:space="preserve">livre 22 Hxg</w:t>
+@@ 1792 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1798 1
+<w:t xml:space="preserve">nota 22</w:t>
+@@ 1809 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1840 1
+@@ 1844 4
+<w:t xml:space="preserve">mesclada 23 Hxg</w:t>
+@@ 1853 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1859 4
+<w:t xml:space="preserve">livre 23 Hxg</w:t>
+@@ 1868 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1874 1
+<w:t xml:space="preserve">nota 23</w:t>
+@@ 1885 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1916 1
+@@ 1920 4
+<w:t xml:space="preserve">mesclada 24 Hxg</w:t>
+@@ 1929 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1935 4
+<w:t xml:space="preserve">livre 24 Hxg</w:t>
+@@ 1944 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 1950 1
+<w:t xml:space="preserve">nota 24</w:t>
+@@ 1961 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 1992 1
+@@ 1996 4
+<w:t xml:space="preserve">mesclada 25 Hxg</w:t>
+@@ 2005 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2011 4
+<w:t xml:space="preserve">livre 25 Hxg</w:t>
+@@ 2020 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2026 1
+<w:t xml:space="preserve">nota 25</w:t>
+@@ 2037 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 2068 1
+@@ 2072 4
+<w:t xml:space="preserve">mesclada 26 Hxg</w:t>
+@@ 2081 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2087 4
+<w:t xml:space="preserve">livre 26 Hxg</w:t>
+@@ 2096 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2102 1
+<w:t xml:space="preserve">nota 26</w:t>
+@@ 2113 15
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 2129 1
+@@ 2133 4
+<w:t xml:space="preserve">mesclada 27 Hxg</w:t>
+@@ 2142 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2148 4
+<w:t xml:space="preserve">livre 27 Hxg</w:t>
+@@ 2157 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2163 4
+<w:t xml:space="preserve">nota 27</w:t>
+@@ 2168 9
+@@ 2178 1
+@+ 1643 4
+@@ 2189 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 2220 1
+@@ 2224 4
+<w:t xml:space="preserve">mesclada 28 Hxg</w:t>
+@@ 2233 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2239 4
+<w:t xml:space="preserve">livre 28 Hxg</w:t>
+@@ 2248 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2254 1
+<w:t xml:space="preserve">nota 28</w:t>
+@@ 2265 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 2296 1
+@@ 2300 4
+<w:t xml:space="preserve">mesclada 29 Hxg</w:t>
+@@ 2309 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2315 4
+<w:t xml:space="preserve">livre 29 Hxg</w:t>
+@@ 2324 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2330 1
+<w:t xml:space="preserve">nota 29</w:t>
+@@ 2341 30
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 2372 1
+@@ 2376 4
+<w:t xml:space="preserve">mesclada 30 Hxg</w:t>
+@@ 2385 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2391 4
+<w:t xml:space="preserve">livre 30 Hxg</w:t>
+@@ 2400 3
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 2406 1
+<w:t xml:space="preserve">nota 30</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.73 90.74 443.33 = mesclada1Hxglivre1Hxgnota1Hxg
+l 347.81 = = = mesclada2Hxglivre2Hxgnota2Hxg
+l 361.01 = = = mesclada3Hxglivre3Hxgnota3Hxg
+l 374.09 = = = mesclada4Hxglivre4Hxgnota4Hxg
+l 387.29 = = = mesclada5Hxglivre5Hxgnota5Hxg
+l 400.49 = = = mesclada6Hxglivre6Hxgnota6Hxg
+l 413.57 = = = mesclada7Hxglivre7Hxgnota7Hxg
+l 426.77 = = = mesclada8Hxglivre8Hxgnota8Hxg
+l 439.87 = = = mesclada9Hxglivre9Hxgnota9Hxg
+l 453.07 = 449.46 = mesclada10Hxglivre10Hxgnota10Hxg
+l 466.15 = = = mesclada11Hxglivre11Hxgnota11Hxg
+l 479.35 = = = mesclada12Hxglivre12Hxgnota12Hxg
+l 492.55 = = = mesclada13Hxglivre13Hxgnota13Hxg
+l 505.63 = = = mesclada14Hxglivre14Hxgnota14Hxg
+l 518.83 = = = mesclada15Hxglivre15Hxgnota15Hxg
+l 531.91 = = = mesclada16Hxglivre16Hxgnota16Hxg
+l 545.11 = = = mesclada17Hxglivre17Hxgnota17Hxg
+l 558.31 = = = mesclada18Hxglivre18Hxgnota18Hxg
+l 571.39 = = = mesclada19Hxglivre19Hxgnota19Hxg
+l 584.59 = = = mesclada20Hxglivre20Hxgnota20Hxg
+l 597.67 = = = mesclada21Hxglivre21Hxgnota21Hxg
+l 610.87 = = = mesclada22Hxglivre22Hxgnota22Hxg
+l 623.98 = = = mesclada23Hxglivre23Hxgnota23Hxg
+l 637.18 = = = mesclada24Hxglivre24Hxgnota24Hxg
+l 650.38 = = = mesclada25Hxglivre25Hxgnota25Hxg
+l 663.46 = = = mesclada26Hxglivre26Hxgnota26Hxg
+l 676.66 = 427.13 = mesclada27Hxglivre27Hxgnota27
+l 672.7 427.51 430.11 6.96 1
+l 676.66 434.47 453.3 11.04 Hxg
+l 689.74 90.74 449.46 = mesclada28Hxglivre28Hxgnota28Hxg
+l 702.94 = = = mesclada29Hxglivre29Hxgnota29Hxg
+l 731.5 85.1 87.52 6.48 1
+l 734.5 91.46 483.12 9.96 NotalongadaceluladepoisdamescladaNotalongadaceluladepoisdamescladaNota
+l 746.02 85.1 493.91 = longadaceluladepoisdamescladaNotalongadaceluladepoisdamescladaNotalongada
+l 757.54 = 482.2 = celuladepoisdamescladaNotalongadaceluladepoisdamescladaNotalongadacelula
+l 768.94 = 358.9 = depoisdamescladaNotalongadaceluladepoisdamesclada
+o path 85.1 323.93 85.58 324.41
+o path = = = =
+o path 85.58 = 285.16 =
+o path 285.17 = 285.65 =
+o path 285.65 = 385.15 =
+o path 385.15 = 385.63 =
+o path 385.63 = 485.13 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 324.41 85.58 337.01
+o path 285.17 = 285.65 =
+o path 385.15 = 385.63 =
+o path 485.14 = 485.62 =
+o path 85.1 337.01 85.58 337.49
+@+ 61 6
+o path 85.1 337.49 85.58 350.21
+@+ 69 3
+o path 85.1 350.21 85.58 350.69
+@+ 73 6
+o path 85.1 350.69 85.58 363.29
+@+ 80 3
+o path 85.1 363.29 85.58 363.77
+@+ 84 6
+o path 85.1 363.77 85.58 376.49
+@+ 91 3
+o path 85.1 376.49 85.58 376.97
+@+ 95 6
+o path 85.1 376.97 85.58 389.57
+@+ 102 3
+o path 85.1 389.57 85.58 390.05
+@+ 106 6
+o path 85.1 390.05 85.58 402.77
+@+ 113 3
+o path 85.1 402.77 85.58 403.25
+@+ 117 6
+o path 85.1 403.25 85.58 415.97
+@+ 124 3
+o path 85.1 415.97 85.58 416.45
+@+ 128 6
+o path 85.1 416.45 85.58 429.05
+@+ 135 3
+o path 85.1 429.05 85.58 429.53
+@+ 139 6
+o path 85.1 429.53 85.58 442.27
+@+ 146 3
+o path 85.1 442.27 85.58 442.75
+@+ 150 6
+o path 85.1 442.75 85.58 455.35
+@+ 157 3
+o path 85.1 455.35 85.58 455.83
+@+ 161 6
+o path 85.1 455.83 85.58 468.55
+@+ 168 3
+o path 85.1 468.55 85.58 469.03
+@+ 172 6
+o path 85.1 469.03 85.58 481.63
+@+ 179 3
+o path 85.1 481.63 85.58 482.11
+@+ 183 6
+o path 85.1 482.11 85.58 494.83
+@+ 190 3
+o path 85.1 494.83 85.58 495.31
+@+ 194 6
+o path 85.1 495.31 85.58 508.03
+@+ 201 3
+o path 85.1 508.03 85.58 508.51
+@+ 205 6
+o path 85.1 508.51 85.58 521.11
+@+ 212 3
+o path 85.1 521.11 85.58 521.59
+@+ 216 6
+o path 85.1 521.59 85.58 534.31
+@+ 223 3
+o path 85.1 534.31 85.58 534.79
+@+ 227 6
+o path 85.1 534.79 85.58 547.39
+@+ 234 3
+o path 85.1 547.39 85.58 547.87
+@+ 238 6
+o path 85.1 547.87 85.58 560.59
+@+ 245 3
+o path 85.1 560.59 85.58 561.07
+@+ 249 6
+o path 85.1 561.07 85.58 573.67
+@+ 256 3
+o path 85.1 573.67 85.58 574.15
+@+ 260 6
+o path 85.1 574.15 85.58 586.87
+@+ 267 3
+o path 85.1 586.87 85.58 587.35
+@+ 271 6
+o path 85.1 587.35 85.58 600.07
+@+ 278 3
+o path 85.1 600.07 85.58 600.55
+@+ 282 6
+o path 85.1 600.55 85.58 613.15
+@+ 289 3
+o path 85.1 613.15 85.58 613.63
+@+ 293 6
+o path 85.1 613.64 85.58 626.38
+@+ 300 3
+o path 85.1 626.38 85.58 626.86
+@+ 304 6
+o path 85.1 626.86 85.58 639.46
+@+ 311 3
+o path 85.1 639.46 85.58 639.94
+@+ 315 6
+o path 85.1 639.94 85.58 652.66
+@+ 322 3
+o path 85.1 652.66 85.58 653.14
+@+ 326 6
+o path 85.1 653.14 85.58 665.86
+@+ 333 3
+o path 85.1 665.86 85.58 666.34
+@+ 337 6
+o path 85.1 666.34 85.58 678.94
+@+ 344 3
+o path 85.1 678.94 85.58 679.42
+@+ 348 6
+o path 85.1 679.42 85.58 692.14
+@+ 355 3
+o path 85.1 692.14 85.58 692.62
+@+ 359 6
+o path 85.1 692.62 85.58 705.22
+o path = 705.22 = 705.7
+@+ 60 2
+o path 285.17 692.62 285.65 705.22
+o path = 705.22 = 705.7
+o path 285.65 = 385.15 =
+o path 385.15 692.62 385.63 705.22
+o path = 705.22 = 705.7
+o path 385.63 = 485.13 =
+o path 485.14 692.62 485.62 705.22
+@+ 377 2
+o path 85.1 719.98 229.12 720.58
+page 595.32 841.92
+l 81.72 90.74 449.46 11.04 mesclada30Hxglivre30Hxgnota30Hxg
+l 94.82 85.1 125.4 = FimHxg
+o path = 70.8 85.58 71.28
+@+ 60 8
+o path 85.1 71.28 85.58 84.02
+o path = 84.02 = 84.5
+@+ 394 2
+o path 285.17 71.28 285.65 84.02
+o path = 84.02 = 84.5
+o path 285.65 = 385.15 =
+o path 385.15 71.28 385.63 84.02
+o path = 84.02 = 84.5
+o path 385.63 = 485.13 =
+o path 485.14 71.28 485.62 84.02
+@+ 403 2
+
+=== cn-span-mid
+--- word/footnotes.xml < cn-span-late
+@@ 35 1
+<w:t xml:space="preserve"> Nota da celula depois da mesclada.</w:t>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cn-span-late
+@@ 29 75
+@@ 225 0
+@+ 1089 6
+@@ 331 870
+--- !office < cn-span-late
+@@ 8 52
+l 144.98 90.74 443.33 = mesclada1Hxglivre1Hxgnota1Hxg
+l 158.06 = = = mesclada2Hxglivre2Hxgnota2Hxg
+l 171.26 = 421 = mesclada3Hxglivre3Hxgnota3
+l 167.3 421.39 423.99 6.96 1
+l 171.26 428.35 447.18 11.04 Hxg
+l 184.34 90.74 443.33 = mesclada4Hxglivre4Hxgnota4Hxg
+l 197.54 = = = mesclada5Hxglivre5Hxgnota5Hxg
+l 210.62 = = = mesclada6Hxglivre6Hxgnota6Hxg
+l 223.82 85.1 125.4 = FimHxg
+l 765.94 = 87.52 6.48 1
+l 768.94 91.46 248.88 9.96 Notadaceluladepoisdamesclada.
+o path 85.1 134.06 85.58 134.54
+@@ 68 254
+o path 85.1 134.54 85.58 147.26
+@@ 325 1
+o path 85.1 147.26 85.58 147.74
+@@ 332 1
+o path 85.1 147.74 85.58 160.46
+@@ 336 1
+o path 85.1 160.46 85.58 160.94
+@@ 343 1
+o path 85.1 160.94 85.58 173.54
+@@ 347 1
+o path 85.1 173.54 85.58 174.02
+@@ 354 1
+o path 85.1 174.02 85.58 186.74
+@@ 358 1
+o path 85.1 186.74 85.58 187.22
+@@ 365 6
+o path 85.1 187.22 85.58 199.82
+@@ 372 1
+@@ 374 1
+@@ 376 19
+o path 85.1 199.82 85.58 200.3
+@@ 401 3
+o path 85.1 200.3 85.58 213.02
+o path = 213.02 = 213.5
+@@ 406 2
+o path 285.17 200.3 285.65 213.02
+o path = 213.02 = 213.5
+@@ 409 2
+o path 385.15 200.3 385.63 213.02
+o path = 213.02 = 213.5
+@@ 412 2
+o path 485.14 200.3 485.62 213.02
+o path = 213.02 = 213.5
+@@ 415 0
+o path 85.1 754.42 229.12 755.02
+
+=== cn-span-room
+--- word/footnotes.xml < cn-span-mid
+@@ 35 1
+<w:t xml:space="preserve"> Nota media da celula depois da mesclada Nota media da celula depois da mesclada Nota media da celula depois da mesclada Nota media da celula depois da mesclada Nota media da celula depois da mesclada Nota media da celula depois da mesclada </w:t>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-16
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cn-span-late
+@@ 837 0
+@+ 1089 6
+@@ 1087 6
+--- !office < cn-span-late
+@@ 42 2
+l 584.59 = 427.1 = mesclada20Hxglivre20Hxgnota20
+l 580.63 427.51 430.11 6.96 1
+l 584.59 434.47 453.3 11.04 Hxg
+l 597.67 90.74 449.46 = mesclada21Hxglivre21Hxgnota21Hxg
+@@ 49 4
+l 676.66 = = = mesclada27Hxglivre27Hxgnota27Hxg
+l 689.74 = = = mesclada28Hxglivre28Hxgnota28Hxg
+@@ 54 5
+l 716.02 = = = mesclada30Hxglivre30Hxgnota30Hxg
+l 743.02 85.1 87.52 6.48 1
+l 746.02 91.46 488.7 9.96 NotamediadaceluladepoisdamescladaNotamediadaceluladepoisdamescladaNota
+l 757.54 85.1 502.33 = mediadaceluladepoisdamescladaNotamediadaceluladepoisdamescladaNotamediada
+l 768.94 = 390.58 = celuladepoisdamescladaNotamediadaceluladepoisdamesclada
+@@ 377 18
+@+ 366 3
+o path 85.1 705.22 85.58 705.7
+@@ 401 3
+o path 85.1 705.7 85.58 718.42
+o path = 718.42 = 718.9
+@@ 406 2
+o path 285.17 705.7 285.65 718.42
+o path = 718.42 = 718.9
+@@ 409 2
+o path 385.15 705.7 385.63 718.42
+o path = 718.42 = 718.9
+@@ 412 2
+o path 485.14 705.7 485.62 718.42
+o path = 718.42 = 718.9
+@@ 415 0
+o path 85.1 731.5 229.12 732.1
+page 595.32 841.92
+l 81.12 = 125.4 11.04 FimHxg

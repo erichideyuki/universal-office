@@ -1,0 +1,195 @@
+uo-corpus 1
+
+=== ftni-narrow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 285
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 299 5
+@@ 305 5
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 313 5
+@@ 319 5
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 327 5
+@@ 333 5
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@@ 354 0
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="180" w:rightFromText="180" w:vertAnchor="text" w:horzAnchor="margin" w:tblpY="435"/>
+<w:tblW w:w="7600" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="7600"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="7600" w:type="dxa"/>
+</w:tcPr>
+@@ 355 5
+@@ 361 5
+<w:t xml:space="preserve">celula 1 Hxg</w:t>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">segue 1 Hxg</w:t>
+@@ 382 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="7600" w:type="dxa"/>
+</w:tcPr>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">celula 2 Hxg</w:t>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">segue 2 Hxg</w:t>
+@@ 410 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="7600" w:type="dxa"/>
+</w:tcPr>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">celula 3 Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">segue 3 Hxg</w:t>
+@@ 438 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">A</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">lado</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = 92.48 = A
+l 157.1 474.7 495.07 = lado
+l 169.7 = 508.47 = Depois
+l 182.42 = 493.53 = Hxg
+l 166.7 90.74 150.61 = celula1Hxg
+l 179.3 = 151.96 = segue1Hxg
+l 192.5 = 150.61 = celula2Hxg
+l 205.1 = 151.96 = segue2Hxg
+l 218.3 = 150.61 = celula3Hxg
+l 230.9 = 151.96 = segue3Hxg
+o path 85.1 155.9 85.58 156.38
+o path = = = =
+o path 85.58 = 465.21 =
+o path 465.22 = 465.7 =
+o path = = = =
+o path 85.1 156.38 85.58 181.7
+o path 465.22 = 465.7 =
+o path 85.1 181.7 85.58 182.18
+@+ 20 2
+o path 85.1 182.18 85.58 207.5
+o path 465.22 = 465.7 =
+o path 85.1 207.5 85.58 207.98
+@+ 26 2
+o path 85.1 207.98 85.58 233.3
+o path = 233.3 = 233.78
+@+ 19 2
+o path 465.22 207.98 465.7 233.3
+@+ 34 2
+
+=== ftni-neg-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ftni-narrow
+@@ 32 1
+<w:tblW w:w="8000" w:type="dxa"/>
+@@ 43 1
+<w:gridCol w:w="8000"/>
+@@ 48 1
+<w:tcW w:w="8000" w:type="dxa"/>
+@@ 65 1
+<w:tcW w:w="8000" w:type="dxa"/>
+@@ 82 1
+<w:tcW w:w="8000" w:type="dxa"/>
+@@ 103 3
+<w:pPr>
+<w:ind w:right="-710"/>
+</w:pPr>
+--- !office < ftni-narrow
+@@ 9 3
+l 256.7 = 141.25 = DepoisHxg
+@@ 20 2
+o path 85.58 = 485.13 =
+o path 485.14 = 485.62 =
+@@ 24 1
+o path 485.14 = 485.62 =
+@@ 26 2
+o path 85.58 = 485.13 =
+o path 485.14 = 485.62 =
+@@ 29 1
+o path 485.14 = 485.62 =
+@@ 31 2
+o path 85.58 = 485.13 =
+o path 485.14 = 485.62 =
+@@ 36 2
+o path 85.58 = 485.13 =
+o path 485.14 207.98 485.62 233.3
+
+=== ftni-neg-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ftni-neg-empty
+@@ 106 0
+<w:r>
+<w:t xml:space="preserve">lado</w:t>
+</w:r>
+--- !office < ftni-neg-empty
+@@ 9 0
+l 244.1 = 105.47 = lado
+
+=== ftni-noind
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ftni-neg-text
+@@ 103 3
+--- !office = ftni-neg-text

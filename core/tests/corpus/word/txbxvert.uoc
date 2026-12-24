@@ -1,0 +1,506 @@
+uo-corpus 1
+
+=== tp-horz
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>762000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>1270000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2032000" cy="3810000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="100" name="Caixa de Texto 0"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2032000" cy="3810000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Um texto comprido que quebra em muitas linhas dentro da caixa vertical para medir o passo entre elas Hxg</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 2
+<wp:posOffset>2921000</wp:posOffset>
+@+ 11 7
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+@+ 19 25
+<w:sz w:val="22"/>
+@+ 45 20
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 66 2
+<wp:posOffset>5080000</wp:posOffset>
+@+ 69 7
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+@+ 77 25
+<w:sz w:val="32"/>
+@+ 103 20
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251661312" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 5
+<wp:posOffset>5461000</wp:posOffset>
+@+ 130 4
+<wp:docPr id="103" name="Caixa de Texto 3"/>
+@+ 135 25
+<w:sz w:val="48"/>
+@+ 161 20
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251662336" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 66 5
+@+ 187 5
+<wp:docPr id="104" name="Caixa de Texto 4"/>
+@+ 193 25
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@+ 102 21
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251663360" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 124 5
+@+ 245 5
+<wp:docPr id="105" name="Caixa de Texto 5"/>
+@+ 251 25
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New"/>
+@+ 277 20
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 111.38 67.46 190.07 8.04 Umtextocompridoquequebraem
+l 120.62 = 198.03 = muitaslinhasdentrodacaixavertical
+l 129.86 = 189.25 = paramediropassoentreelasHxg
+l 114.14 237.53 350.93 11.04 Umtextocompridoque
+l 126.86 = 356.95 = quebraemmuitaslinhas
+l 139.46 = 375.24 = dentrodacaixaverticalpara
+l 152.3 = 379.9 = mediropassoentreelasHxg
+l 118.82 407.47 541.1 15.96 Umtextocomprido
+l 137.3 = 513.97 = quequebraem
+l 155.66 = 549.98 = muitaslinhasdentro
+l 174.02 = 521.06 = dacaixavertical
+l 192.5 = 543.86 = paramediropasso
+l 210.86 = 509.42 = entreelasHxg
+l 456.43 67.46 162.67 24 Umtexto
+l 484.03 = 165.26 = comprido
+l 511.63 = 187.8 = quequebra
+l 539.23 = 177.26 = emmuitas
+l 566.83 = 203.93 = linhasdentro
+l 594.43 = 155.76 = dacaixa
+l 622.06 = 197.14 = verticalpara
+l 649.66 = 146.59 = mediro
+l 677.26 = 191.88 = passoentre
+l 704.86 = 159.14 = elasHxg
+l 444.07 237.53 375.09 11.04 Umtextocompridoquequebra
+l 456.79 = 382.02 = emmuitaslinhasdentrodacaixa
+l 469.39 = 380.53 = verticalparamediropassoentre
+l 482.23 = 276.19 = elasHxg
+l 442.99 407.47 545.24 = Umtextocompridoque
+l 455.47 = 511.98 = quebraemmuitas
+l 467.95 = 512.45 = linhasdentroda
+l 480.43 = 532.25 = caixaverticalpara
+l 492.91 = 532.04 = mediropassoentre
+l 505.39 = 459.87 = elasHxg
+o path 59.5 99.5 220.5 400.5 /000000
+o path 229.5 = 390.5 = =
+o path 399.5 = 560.5 = =
+o path 59.5 429.5 220.5 730.5 =
+@+ 39 2
+
+=== tp-vert
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tp-horz
+@@ 51 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 109 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 167 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 225 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 284 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 343 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+v 195.41 103.82 203.44 90 8.04 mediropassoentreelasHxg
+v 205.01 103.82 373.93 90 8.04 Umtextocompridoquequebraemmuitaslinhasdentrodacaixaverticalpara
+v 359.23 103.82 332.6 90 11.04 caixaverticalparamediropassoentreelasHxg
+v 372.19 103.82 383.9 90 11.04 Umtextocompridoquequebraemmuitaslinhasdentroda
+v 499.54 103.82 339.41 90 15.96 paramediropassoentreelasHxg
+v 518.62 103.82 362.61 90 15.96 muitaslinhasdentrodacaixavertical
+v 537.34 103.82 336.77 90 15.96 Umtextocompridoquequebraem
+v 76.34 433.85 513.79 90 24 elasHxg
+v 104.54 433.85 687.41 90 24 paramediropassoentre
+v 132.98 433.85 675.36 90 24 dentrodacaixavertical
+v 161.3 433.85 683.26 90 24 quebraemmuitaslinhas
+v 189.65 433.85 668.64 90 24 Umtextocompridoque
+v 359.23 433.85 613.15 90 11.04 verticalparamediropassoentreelasHxg
+v 372.19 433.85 713.68 90 11.04 Umtextocompridoquequebraemmuitaslinhasdentrodacaixa
+v 517.66 433.85 559.25 90 11.04 passoentreelasHxg
+v 530.5 433.85 717.65 90 11.04 linhasdentrodacaixaverticalparamediro
+v 543.34 433.85 678.05 90 11.04 Umtextocompridoquequebraemmuitas
+o path 59.5 99.5 220.5 400.5 /000000
+o path 229.5 = 390.5 = =
+o path 399.5 = 560.5 = =
+o path 59.5 429.5 220.5 730.5 =
+@+ 23 2
+
+=== tv-eaVert
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tp-vert
+@@ 10 1
+<wp:posOffset>1016000</wp:posOffset>
+@@ 13 1
+<wp:posOffset>1524000</wp:posOffset>
+@@ 15 1
+<wp:extent cx="1143000" cy="2286000"/>
+@@ 27 1
+<a:ext cx="1143000" cy="2286000"/>
+@@ 43 4
+<w:t xml:space="preserve">Texto vertical Hxg ate quebrar a linha na caixa</w:t>
+@@ 51 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="eaVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 68 1
+<wp:posOffset>2540000</wp:posOffset>
+@@ 71 1
+<wp:posOffset>1524000</wp:posOffset>
+@@ 73 1
+<wp:extent cx="1143000" cy="2286000"/>
+@@ 85 1
+<a:ext cx="1143000" cy="2286000"/>
+@@ 101 4
+<w:t xml:space="preserve">Texto vertical Hxg ate quebrar a linha na caixa</w:t>
+@@ 109 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="eaVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="ctr" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 126 1
+<wp:posOffset>4064000</wp:posOffset>
+@@ 129 1
+<wp:posOffset>1524000</wp:posOffset>
+@@ 131 1
+<wp:extent cx="1143000" cy="2286000"/>
+@@ 143 1
+<a:ext cx="1143000" cy="2286000"/>
+@@ 159 4
+<w:t xml:space="preserve">Texto vertical Hxg ate quebrar a linha na caixa</w:t>
+@@ 167 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="eaVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="b" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 184 1
+<wp:posOffset>5588000</wp:posOffset>
+@@ 187 1
+<wp:posOffset>1524000</wp:posOffset>
+@@ 189 1
+<wp:extent cx="1143000" cy="2286000"/>
+@@ 201 1
+<a:ext cx="1143000" cy="2286000"/>
+@@ 217 4
+<w:t xml:space="preserve">Texto vertical Hxg ate quebrar a linha na caixa</w:t>
+@@ 225 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="eaVert" wrap="square" lIns="254000" tIns="76200" rIns="25400" bIns="152400" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 242 1
+<wp:posOffset>1016000</wp:posOffset>
+@@ 245 1
+<wp:posOffset>4318000</wp:posOffset>
+@@ 247 1
+<wp:extent cx="1143000" cy="2286000"/>
+@@ 259 1
+<a:ext cx="1143000" cy="2286000"/>
+@@ 275 5
+<w:t xml:space="preserve">Texto vertical Hxg ate quebrar a linha na caixa</w:t>
+@@ 282 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Segundo paragrafo Hxg</w:t>
+</w:r>
+</w:p>
+@@ 284 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="eaVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 301 1
+<wp:posOffset>2540000</wp:posOffset>
+@@ 304 1
+<wp:posOffset>4318000</wp:posOffset>
+@@ 306 1
+<wp:extent cx="1143000" cy="2286000"/>
+@@ 318 1
+<a:ext cx="1143000" cy="2286000"/>
+@@ 333 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 334 5
+<w:t xml:space="preserve">Centro Hxg</w:t>
+@@ 343 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="eaVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 348 0
+@+ 289 9
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251664384" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 299 2
+<wp:posOffset>4064000</wp:posOffset>
+@+ 302 2
+<wp:posOffset>4318000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1143000" cy="2286000"/>
+@+ 307 2
+<wp:docPr id="106" name="Caixa de Texto 6"/>
+@+ 310 8
+<a:ext cx="1143000" cy="2286000"/>
+@+ 319 15
+<w:t xml:space="preserve">Ajuste Hxg</w:t>
+@+ 339 4
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="eaVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@+ 344 3
+<a:spAutoFit/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+v 139.1 123.86 185.04 90 11.04 linhanacaixa
+v 151.94 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+v 234.41 123.86 185.04 90 11.04 linhanacaixa
+v 247.49 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+v 329.95 123.86 185.04 90 11.04 linhanacaixa
+v 343.03 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+v 504.22 126.26 187.44 90 11.04 linhanacaixa
+v 517.3 126.26 276.66 90 11.04 TextoverticalHxgatequebrara
+v 126.02 343.85 454.57 90 11.04 SegundoparagrafoHxg
+v 139.1 343.85 405.03 90 11.04 linhanacaixa
+v 151.94 343.85 494.25 90 11.04 TextoverticalHxgatequebrara
+v 271.97 402.17 451.85 90 11.04 CentroHxg
+v 330.07 343.85 390.99 90 11.04 AjusteHxg
+o path 79.5 119.5 170.5 300.5 /000000
+o path 199.5 = 290.5 = =
+o path 319.5 = 410.5 = =
+o path 439.5 = 530.5 = =
+o path 79.5 339.5 170.5 520.5 =
+o path 199.5 = 290.5 = =
+o path 319.5 = 348.4 = =
+
+=== tv-mongolianVert
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tv-eaVert
+@@ 48 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="mongolianVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 103 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="mongolianVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="ctr" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 158 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="mongolianVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="b" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 213 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="mongolianVert" wrap="square" lIns="254000" tIns="76200" rIns="25400" bIns="152400" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 273 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="mongolianVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 331 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="mongolianVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 386 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="mongolianVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+--- !office < tv-eaVert
+@@ 5 13
+v 89.9 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+v 102.98 123.86 185.04 90 11.04 linhanacaixa
+v 234.53 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+v 247.61 123.86 185.04 90 11.04 linhanacaixa
+v 379.03 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+v 392.11 123.86 185.04 90 11.04 linhanacaixa
+v 462.82 126.26 276.66 90 11.04 TextoverticalHxgatequebrara
+v 475.9 126.26 187.44 90 11.04 linhanacaixa
+v 89.9 343.85 494.25 90 11.04 TextoverticalHxgatequebrara
+v 102.86 343.85 405.03 90 11.04 linhanacaixa
+v 116.06 343.85 454.57 90 11.04 SegundoparagrafoHxg
+v 210.05 402.17 451.85 90 11.04 CentroHxg
+v 329.95 343.85 390.99 90 11.04 AjusteHxg
+
+=== tv-vert
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tv-mongolianVert
+@@ 48 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 103 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="ctr" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 158 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="b" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 213 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="254000" tIns="76200" rIns="25400" bIns="152400" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 273 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 331 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 386 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+--- !office < tv-eaVert
+@@ 6 1
+v 152.06 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+@@ 8 1
+v 247.61 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+@@ 10 7
+v 343.15 123.86 274.26 90 11.04 TextoverticalHxgatequebrara
+v 504.34 126.26 187.44 90 11.04 linhanacaixa
+v 517.42 126.26 276.66 90 11.04 TextoverticalHxgatequebrara
+v 126.14 343.85 454.57 90 11.04 SegundoparagrafoHxg
+v 139.22 343.85 405.03 90 11.04 linhanacaixa
+v 152.06 343.85 494.25 90 11.04 TextoverticalHxgatequebrara
+v 272.09 402.17 451.85 90 11.04 CentroHxg
+
+=== tv-vert270
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tv-vert
+@@ 48 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert270" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 103 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert270" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="ctr" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 158 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert270" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="b" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 213 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert270" wrap="square" lIns="254000" tIns="76200" rIns="25400" bIns="152400" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 273 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert270" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 331 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert270" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 386 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="vert270" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+--- !office < tv-vert
+@@ 5 13
+v 97.94 145.81 296.21 270 11.04 TextoverticalHxgatequebrara
+v 111.02 235.03 296.21 270 11.04 linhanacaixa
+v 242.45 145.81 296.21 270 11.04 TextoverticalHxgatequebrara
+v 255.65 235.03 296.21 270 11.04 linhanacaixa
+v 387.07 145.81 296.21 270 11.04 TextoverticalHxgatequebrara
+v 400.15 235.03 296.21 270 11.04 linhanacaixa
+v 470.74 137.41 287.81 270 11.04 TextoverticalHxgatequebrara
+v 483.82 226.63 287.81 270 11.04 linhanacaixa
+v 97.94 365.79 516.19 270 11.04 TextoverticalHxgatequebrara
+v 110.9 455.01 516.19 270 11.04 linhanacaixa
+v 123.86 405.47 516.19 270 11.04 SegundoparagrafoHxg
+v 217.97 408.19 457.87 270 11.04 CentroHxg
+v 337.99 469.05 516.19 270 11.04 AjusteHxg
+
+=== tv-wordArtVert
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tv-vert270
+@@ 48 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 103 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="ctr" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 158 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="b" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 213 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVert" wrap="square" lIns="254000" tIns="76200" rIns="25400" bIns="152400" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 273 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 331 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 386 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVert" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+--- !office = tv-mongolianVert
+
+=== tv-wordArtVertRtl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tv-wordArtVert
+@@ 48 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVertRtl" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 103 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVertRtl" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="ctr" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 158 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVertRtl" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="b" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 213 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVertRtl" wrap="square" lIns="254000" tIns="76200" rIns="25400" bIns="152400" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 273 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVertRtl" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 331 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVertRtl" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+@@ 386 1
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="wordArtVertRtl" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+--- !office = tv-mongolianVert

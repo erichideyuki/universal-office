@@ -1,0 +1,98 @@
+uo-corpus 1
+
+=== inv-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-29
+@@ 7 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 355
+<w:t xml:space="preserve">Antes ﻿Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não.﻿, depois ﻿Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@@ 367 7
+@@ 375 5
+<w:t xml:space="preserve">﻿ fim Hxg</w:t>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">Antes ​Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução.​, depois ​Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@@ 395 7
+@@ 403 5
+<w:t xml:space="preserve">​ fim Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Antes ‍Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma.‍, depois ‍Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@@ 423 7
+@@ 431 5
+<w:t xml:space="preserve">‍ fim Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">Antes ‌Serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em.‌, depois ‌Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">‌ fim Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Controle Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 504.07 12 AntesRegistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 95.9 = 485.26 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 109.7 = 508.13 = segurançaoperaçãonão.,depoisAnáliseserviçoáreaexecuçãoprocessopara
+l 123.5 = 507.48 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 137.3 = 284.55 = técnicaseráclienteumaque.fimHxg
+l 157.1 = 479.36 = AntesQuerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 170.9 = 505.28 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 184.7 = 509.63 = análiseserviçoáreaexecução.,depoisAnáliseserviçoáreaexecuçãoprocesso
+l 198.5 = 499.57 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 212.3 = 319.95 = últimotécnicaseráclienteumaque.fimHxg
+l 232.1 = 485.41 = AntesEmpresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 245.9 = 483.06 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 259.7 = 501.73 = conformecomregistroúltimotécnicaseráclienteuma.,depoisAnáliseserviço
+l 273.53 = 442.55 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 287.33 = 486.09 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.fim
+l 301.13 = 105.64 = Hxg
+l 320.93 = 474.06 = AntesServiçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 334.73 = 509.38 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 348.53 = 486.27 = relatórioprazoatendimentoinformaçãoasem.,depoisAnáliseserviçoárea
+l 362.33 = 483.06 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 376.13 = 442.73 = conformecomregistroúltimotécnicaseráclienteumaque.fimHxg
+l 395.93 = 502.02 = ControleAprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 409.73 = 495.34 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 423.53 = 302.86 = períododadoscontratoprocedimentoos.
+
+=== inv-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = inv-arial
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 506.28 11.04 AntesRegistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 94.7 = 473.22 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão.,
+l 108.14 = 482.92 = depoisAnáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 121.58 = 444.37 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.fimHxg
+l 141.02 = 458.6 = AntesQuerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 154.46 = 487.45 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 167.9 = 492.66 = execução.,depoisAnáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 181.34 = 484.59 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque.fimHxg
+l 200.66 = 502.4 = AntesEmpresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 214.1 = 499.38 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 227.54 = 492.49 = seráclienteuma.,depoisAnáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 240.98 = 496.89 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque.fim
+l 254.42 = 101.61 = Hxg
+l 273.89 = 500.42 = AntesServiçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 287.33 = 477.98 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 300.77 = 498.4 = informaçãoasem.,depoisAnáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 314.21 = 496.89 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteumaque.fim
+l 327.65 = 101.61 = Hxg
+l 346.97 = 493.71 = ControleAprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 360.41 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 373.85 = 163.11 = procedimentoos.

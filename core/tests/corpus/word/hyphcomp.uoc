@@ -1,0 +1,422 @@
+uo-corpus 1
+
+=== hc-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-1
+@@ 7 1
+@@ 9 126
+<w:ind w:left="0" w:right="5027"/>
+@@ 137 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa-se fim da linha seguinte e mais</w:t>
+@@ 147 1
+@@ 149 0
+<w:ind w:left="0" w:right="5037"/>
+@@ 151 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa-se fim da linha seguinte e mais</w:t>
+@@ 161 1
+@@ 163 0
+<w:ind w:left="0" w:right="5056"/>
+@@ 165 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa-se fim da linha seguinte e mais</w:t>
+@@ 175 1
+@@ 177 0
+<w:ind w:left="0" w:right="5066"/>
+@@ 179 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa-se fim da linha seguinte e mais</w:t>
+@@ 189 1
+@@ 191 0
+<w:ind w:left="0" w:right="2561"/>
+@@ 193 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa-se fim da linha seguinte e mais</w:t>
+@@ 203 1
+@@ 205 0
+<w:ind w:left="0" w:right="2580"/>
+@@ 207 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa-se fim da linha seguinte e mais</w:t>
+@@ 217 1
+@@ 219 0
+<w:ind w:left="0" w:right="2619"/>
+@@ 221 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa-se fim da linha seguinte e mais</w:t>
+@@ 231 1
+@@ 233 0
+<w:ind w:left="0" w:right="2639"/>
+@@ 235 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa-se fim da linha seguinte e mais</w:t>
+@@ 245 1
+@@ 247 0
+<w:ind w:left="0" w:right="4978"/>
+@@ 249 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa–se fim da linha seguinte e mais</w:t>
+@@ 259 1
+@@ 261 0
+<w:ind w:left="0" w:right="4988"/>
+@@ 263 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa–se fim da linha seguinte e mais</w:t>
+@@ 273 1
+@@ 275 0
+<w:ind w:left="0" w:right="5007"/>
+@@ 277 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa–se fim da linha seguinte e mais</w:t>
+@@ 287 1
+@@ 289 0
+<w:ind w:left="0" w:right="5017"/>
+@@ 291 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa–se fim da linha seguinte e mais</w:t>
+@@ 301 1
+@@ 303 0
+<w:ind w:left="0" w:right="2512"/>
+@@ 305 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa–se fim da linha seguinte e mais</w:t>
+@@ 315 1
+@@ 317 0
+<w:ind w:left="0" w:right="2531"/>
+@@ 319 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa–se fim da linha seguinte e mais</w:t>
+@@ 329 1
+@@ 331 0
+<w:ind w:left="0" w:right="2570"/>
+@@ 333 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa–se fim da linha seguinte e mais</w:t>
+@@ 343 1
+@@ 345 0
+<w:ind w:left="0" w:right="2590"/>
+@@ 347 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa–se fim da linha seguinte e mais</w:t>
+@@ 357 1
+@@ 359 0
+<w:ind w:left="0" w:right="4216"/>
+@@ 361 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa-documento fim da linha seguinte e mais</w:t>
+@@ 371 1
+@@ 373 0
+<w:ind w:left="0" w:right="4225"/>
+@@ 375 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa-documento fim da linha seguinte e mais</w:t>
+@@ 385 1
+@@ 387 0
+<w:ind w:left="0" w:right="4245"/>
+@@ 389 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa-documento fim da linha seguinte e mais</w:t>
+@@ 399 1
+@@ 401 0
+<w:ind w:left="0" w:right="4255"/>
+@@ 403 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab observa-documento fim da linha seguinte e mais</w:t>
+@@ 413 1
+@@ 415 0
+<w:ind w:left="0" w:right="1872"/>
+@@ 417 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa-documento fim da linha seguinte e mais</w:t>
+@@ 427 1
+@@ 429 0
+<w:ind w:left="0" w:right="1891"/>
+@@ 431 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa-documento fim da linha seguinte e mais</w:t>
+@@ 441 1
+@@ 443 0
+<w:ind w:left="0" w:right="1930"/>
+@@ 445 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa-documento fim da linha seguinte e mais</w:t>
+@@ 455 1
+@@ 457 0
+<w:ind w:left="0" w:right="1950"/>
+@@ 459 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab observa-documento fim da linha seguinte e mais</w:t>
+@@ 469 1
+@@ 471 0
+<w:ind w:left="0" w:right="5920"/>
+@@ 473 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E-MAIL fim da linha seguinte e mais</w:t>
+@@ 483 1
+@@ 485 0
+<w:ind w:left="0" w:right="5930"/>
+@@ 487 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E-MAIL fim da linha seguinte e mais</w:t>
+@@ 497 1
+@@ 499 0
+<w:ind w:left="0" w:right="5949"/>
+@@ 501 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E-MAIL fim da linha seguinte e mais</w:t>
+@@ 511 1
+@@ 513 0
+<w:ind w:left="0" w:right="5959"/>
+@@ 515 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E-MAIL fim da linha seguinte e mais</w:t>
+@@ 525 1
+@@ 527 0
+<w:ind w:left="0" w:right="3449"/>
+@@ 529 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E-MAIL fim da linha seguinte e mais</w:t>
+@@ 539 1
+@@ 541 0
+<w:ind w:left="0" w:right="3469"/>
+@@ 543 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E-MAIL fim da linha seguinte e mais</w:t>
+@@ 553 1
+@@ 555 0
+<w:ind w:left="0" w:right="3508"/>
+@@ 557 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E-MAIL fim da linha seguinte e mais</w:t>
+@@ 567 1
+@@ 569 0
+<w:ind w:left="0" w:right="3528"/>
+@@ 571 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E-MAIL fim da linha seguinte e mais</w:t>
+@@ 581 1
+@@ 583 0
+<w:ind w:left="0" w:right="5936"/>
+@@ 585 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab e-mail fim da linha seguinte e mais</w:t>
+@@ 595 1
+@@ 597 0
+<w:ind w:left="0" w:right="5945"/>
+@@ 599 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab e-mail fim da linha seguinte e mais</w:t>
+@@ 609 1
+@@ 611 0
+<w:ind w:left="0" w:right="5965"/>
+@@ 613 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab e-mail fim da linha seguinte e mais</w:t>
+@@ 623 1
+@@ 625 0
+<w:ind w:left="0" w:right="5975"/>
+@@ 627 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab e-mail fim da linha seguinte e mais</w:t>
+@@ 637 1
+@@ 639 0
+<w:ind w:left="0" w:right="3465"/>
+@@ 641 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab e-mail fim da linha seguinte e mais</w:t>
+@@ 651 1
+@@ 653 0
+<w:ind w:left="0" w:right="3485"/>
+@@ 655 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab e-mail fim da linha seguinte e mais</w:t>
+@@ 665 1
+@@ 667 0
+<w:ind w:left="0" w:right="3524"/>
+@@ 669 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab e-mail fim da linha seguinte e mais</w:t>
+@@ 679 1
+@@ 681 0
+<w:ind w:left="0" w:right="3544"/>
+@@ 683 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab e-mail fim da linha seguinte e mais</w:t>
+@@ 693 1
+@@ 695 0
+<w:ind w:left="0" w:right="5889"/>
+@@ 697 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E–MAIL fim da linha seguinte e mais</w:t>
+@@ 707 1
+@@ 709 0
+<w:ind w:left="0" w:right="5899"/>
+@@ 711 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E–MAIL fim da linha seguinte e mais</w:t>
+@@ 721 1
+@@ 723 0
+<w:ind w:left="0" w:right="5918"/>
+@@ 725 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E–MAIL fim da linha seguinte e mais</w:t>
+@@ 735 1
+@@ 737 0
+<w:ind w:left="0" w:right="5928"/>
+@@ 739 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E–MAIL fim da linha seguinte e mais</w:t>
+@@ 749 1
+@@ 751 0
+<w:ind w:left="0" w:right="3417"/>
+@@ 753 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E–MAIL fim da linha seguinte e mais</w:t>
+@@ 763 1
+@@ 765 0
+<w:ind w:left="0" w:right="3437"/>
+@@ 767 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E–MAIL fim da linha seguinte e mais</w:t>
+@@ 777 1
+@@ 779 0
+<w:ind w:left="0" w:right="3476"/>
+@@ 781 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E–MAIL fim da linha seguinte e mais</w:t>
+@@ 791 1
+@@ 793 0
+<w:ind w:left="0" w:right="3496"/>
+@@ 795 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E–MAIL fim da linha seguinte e mais</w:t>
+@@ 805 1
+@@ 807 0
+<w:ind w:left="0" w:right="5967"/>
+@@ 809 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E MAIL fim da linha seguinte e mais</w:t>
+@@ 819 1
+@@ 821 0
+<w:ind w:left="0" w:right="5976"/>
+@@ 823 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E MAIL fim da linha seguinte e mais</w:t>
+@@ 833 1
+@@ 835 0
+<w:ind w:left="0" w:right="5996"/>
+@@ 837 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E MAIL fim da linha seguinte e mais</w:t>
+@@ 847 1
+@@ 849 0
+<w:ind w:left="0" w:right="6006"/>
+@@ 851 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab E MAIL fim da linha seguinte e mais</w:t>
+@@ 861 1
+@@ 863 0
+<w:ind w:left="0" w:right="3497"/>
+@@ 865 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E MAIL fim da linha seguinte e mais</w:t>
+@@ 875 1
+@@ 877 0
+<w:ind w:left="0" w:right="3517"/>
+@@ 879 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E MAIL fim da linha seguinte e mais</w:t>
+@@ 889 1
+@@ 891 0
+<w:ind w:left="0" w:right="3556"/>
+@@ 893 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E MAIL fim da linha seguinte e mais</w:t>
+@@ 903 1
+@@ 905 0
+<w:ind w:left="0" w:right="3575"/>
+@@ 907 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab E MAIL fim da linha seguinte e mais</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 258.57 11.04 ababababababababobserva-se
+l 93.86 = 220.94 = fimdalinhaseguinteemais
+l 106.46 = 258.09 = ababababababababobserva-se
+l 119.18 = 220.94 = fimdalinhaseguinteemais
+l 131.78 = 253.44 = ababababababababobserva
+l 144.38 = 235.83 = sefimdalinhaseguinteemais
+l 157.1 = 252.95 = ababababababababobserva
+l 169.7 = 235.83 = sefimdalinhaseguinteemais
+l 182.42 = 381.83 = ababababababababababababababababobserva-se
+l 195.02 = 220.94 = fimdalinhaseguinteemais
+l 207.62 = 380.99 = ababababababababababababababababobserva-se
+l 220.34 = 220.94 = fimdalinhaseguinteemais
+l 232.94 = 375.24 = ababababababababababababababababobserva
+l 245.66 = 235.83 = sefimdalinhaseguinteemais
+l 258.26 = 374.26 = ababababababababababababababababobserva
+l 271.01 = 235.83 = sefimdalinhaseguinteemais
+l 283.61 = 261.1 = ababababababababobserva-se
+l 296.21 = 220.94 = fimdalinhaseguinteemais
+l 308.93 = 260.62 = ababababababababobserva-se
+l 321.53 = 220.94 = fimdalinhaseguinteemais
+l 334.25 = 260.09 = ababababababababobserva-
+l 346.85 = 235.83 = sefimdalinhaseguinteemais
+l 359.45 = 259.61 = ababababababababobserva-
+l 372.17 = 235.83 = sefimdalinhaseguinteemais
+l 384.77 = 384.36 = ababababababababababababababababobserva-se
+l 397.49 = 220.94 = fimdalinhaseguinteemais
+l 410.09 = 383.4 = ababababababababababababababababobserva-se
+l 422.69 = 220.94 = fimdalinhaseguinteemais
+l 435.41 = 382.03 = ababababababababababababababababobserva-
+l 448.03 = 235.83 = sefimdalinhaseguinteemais
+l 460.75 = 381.07 = ababababababababababababababababobserva-
+l 473.35 = 235.83 = sefimdalinhaseguinteemais
+l 485.95 = 299.29 = ababababababababobserva-documento
+l 498.67 = 220.94 = fimdalinhaseguinteemais
+l 511.27 = 298.81 = ababababababababobserva-documento
+l 523.99 = 220.94 = fimdalinhaseguinteemais
+l 536.59 = 293.97 = ababababababababobserva
+l 549.31 = 278.54 = documentofimdalinhaseguinteemais
+l 561.91 = 293.5 = ababababababababobserva
+l 574.51 = 278.54 = documentofimdalinhaseguinteemais
+l 587.23 = 416.44 = ababababababababababababababababobserva-documento
+l 599.83 = 220.94 = fimdalinhaseguinteemais
+l 612.55 = 415.48 = ababababababababababababababababobserva-documento
+l 625.18 = 220.94 = fimdalinhaseguinteemais
+l 637.78 = 409.6 = ababababababababababababababababobserva
+l 650.5 = 278.54 = documentofimdalinhaseguinteemais
+l 663.1 = 408.65 = ababababababababababababababababobserva
+l 675.82 = 278.54 = documentofimdalinhaseguinteemais
+l 688.42 = 210.08 = ababababababababE
+l 701.02 = 213.87 = MAILfimdalinhaseguinte
+l 713.74 = 117.19 = emais
+l 726.34 = 209.59 = ababababababababE
+l 739.06 = 213.4 = MAILfimdalinhaseguinte
+l 751.66 = 117.19 = emais
+page 595.32 841.92
+l 81.12 = 212.38 = abababababababab
+l 93.86 = = = E-MAILfimdalinha
+l 106.46 = 161.82 = seguinteemais
+l 119.18 = 211.92 = abababababababab
+l 131.78 = 211.89 = E-MAILfimdalinha
+l 144.38 = 161.82 = seguinteemais
+l 157.1 = 333.63 = ababababababababababababababababE
+l 169.7 = 249.83 = MAILfimdalinhaseguinteemais
+l 182.42 = 332.65 = ababababababababababababababababE
+l 195.02 = 249.83 = MAILfimdalinhaseguinteemais
+l 207.62 = 334.39 = abababababababababababababababab
+l 220.34 = 260.76 = E-MAILfimdalinhaseguinteemais
+l 232.94 = 333.28 = abababababababababababababababab
+l 245.66 = 260.76 = E-MAILfimdalinhaseguinteemais
+l 258.26 = 209.48 = ababababababababe
+l 271.01 = 212.99 = mailfimdalinhaseguinte
+l 283.61 = 117.19 = emais
+l 296.21 = 208.99 = ababababababababe
+l 308.93 = 212.54 = mailfimdalinhaseguinte
+l 321.53 = 117.19 = emais
+l 334.25 = 211.53 = abababababababab
+l 346.85 = 211.56 = e-mailfimdalinha
+l 359.45 = 161.82 = seguinteemais
+l 372.17 = 211.05 = abababababababab
+l 384.77 = 211.07 = e-mailfimdalinha
+l 397.49 = 161.82 = seguinteemais
+l 410.09 = 333.03 = ababababababababababababababababe
+l 422.69 = 244.21 = mailfimdalinhaseguinteemais
+l 435.41 = 332.06 = ababababababababababababababababe
+l 448.03 = 244.21 = mailfimdalinhaseguinteemais
+l 460.75 = 333.53 = abababababababababababababababab
+l 473.35 = 254.04 = e-mailfimdalinhaseguinteemais
+l 485.95 = 332.55 = abababababababababababababababab
+l 498.67 = 254.04 = e-mailfimdalinhaseguinteemais
+l 511.27 = 215.93 = ababababababababE-
+l 523.99 = 215.38 = MAILfimdalinhaseguinte
+l 536.59 = 117.19 = emais
+l 549.31 = 215.33 = ababababababababE-
+l 561.91 = 214.88 = MAILfimdalinhaseguinte
+l 574.51 = 117.19 = emais
+l 587.23 = 213.98 = abababababababab
+l 599.83 = 213.93 = E-MAILfimdalinha
+l 612.55 = 161.82 = seguinteemais
+l 625.18 = 213.36 = abababababababab
+l 637.78 = 213.35 = E-MAILfimdalinha
+l 650.5 = 161.82 = seguinteemais
+l 663.1 = 339.55 = ababababababababababababababababE-
+l 675.82 = 249.83 = MAILfimdalinhaseguinteemais
+l 688.42 = 338.59 = ababababababababababababababababE-
+l 701.02 = 249.83 = MAILfimdalinhaseguinteemais
+l 713.74 = 335.97 = abababababababababababababababab
+l 726.34 = 263.29 = E-MAILfimdalinhaseguinteemais
+l 739.06 = 334.99 = abababababababababababababababab
+l 751.66 = 263.29 = E-MAILfimdalinhaseguinteemais
+page 595.32 841.92
+l 81.12 = 211.4 = ababababababababE
+l 93.86 = 211.47 = MAILfimdalinhaseguinte
+l 106.46 = 117.19 = emais
+l 119.18 = 210.93 = ababababababababE
+l 131.78 = 210.96 = MAILfimdalinha
+l 144.38 = 161.82 = seguinteemais
+l 157.1 = 210.03 = abababababababab
+l 169.7 = 209.97 = EMAILfimdalinha
+l 182.42 = 161.82 = seguinteemais
+l 195.02 = 209.55 = abababababababab
+l 207.62 = 209.52 = EMAILfimdalinha
+l 220.34 = 161.82 = seguinteemais
+l 232.94 = 335.08 = ababababababababababababababababE
+l 245.66 = 249.83 = MAILfimdalinhaseguinteemais
+l 258.26 = 333.87 = ababababababababababababababababE
+l 271.01 = 249.83 = MAILfimdalinhaseguinteemais
+l 283.61 = 331.95 = abababababababababababababababab
+l 296.21 = 260.14 = EMAILfimdalinhaseguinteemais
+l 308.93 = 330.98 = abababababababababababababababab
+l 321.53 = 260.14 = EMAILfimdalinhaseguinteemais

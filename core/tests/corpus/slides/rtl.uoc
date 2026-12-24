@@ -1,0 +1,1285 @@
+uo-corpus 1
+
+=== align
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr/>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="rtl-algn-none"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="762000" y="381000"/>
+<a:ext cx="7620000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" lIns="91440" rIns="182880" tIns="0" bIns="0" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr rtl="1">
+</a:pPr>
+<a:r>
+<a:rPr lang="he-IL" sz="2400" dirty="0">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+<a:latin typeface="Liberation Serif"/>
+<a:cs typeface="Liberation Serif"/>
+</a:rPr>
+<a:t>שלום עולם</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="rtl-algn-l"/>
+@+ 14 5
+<a:off x="762000" y="1270000"/>
+@+ 20 13
+<a:pPr rtl="1" algn="l">
+@+ 34 16
+<p:cNvPr id="4" name="rtl-algn-ctr"/>
+@+ 51 5
+<a:off x="762000" y="2159000"/>
+@+ 57 13
+<a:pPr rtl="1" algn="ctr">
+@+ 71 16
+<p:cNvPr id="5" name="rtl-algn-r"/>
+@+ 88 5
+<a:off x="762000" y="3048000"/>
+@+ 94 13
+<a:pPr rtl="1" algn="r">
+@+ 108 16
+<p:cNvPr id="6" name="ltr-algn-r"/>
+@+ 125 5
+<a:off x="762000" y="3937000"/>
+@+ 131 13
+<a:pPr algn="r">
+@+ 145 16
+<p:cNvPr id="7" name="ltr-algn-l"/>
+@+ 162 5
+<a:off x="762000" y="4826000"/>
+@+ 168 13
+<a:pPr algn="l">
+@+ 182 16
+<p:cNvPr id="8" name="rtl-latin-algn-none"/>
+@+ 199 5
+<a:off x="762000" y="5715000"/>
+@+ 20 16
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@+ 222 6
+<a:t>Hello world.</a:t>
+@+ 229 4
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+t 53.18 67.2 168.43 24 000000 1 םלועםולש
+e 0 8 67.2 168.43
+t 123.19 67.2 168.43 24 000000 1 םלועםולש
+e 0 8 67.2 168.43
+t 193.2 305.81 407.04 24 000000 1 םלועםולש
+e 0 8 305.81 407.04
+t 263.23 544.39 645.62 24 000000 1 םלועםולש
+e 0 8 544.39 645.62
+t 333.24 544.27 645.5 24 000000 1 םלועםולש
+e 0 8 544.27 645.5
+t 403.25 67.08 168.31 24 000000 1 םלועםולש
+e 0 8 67.08 168.31
+t 473.28 67.32 188.64 24 000000 1 Helloworld.
+e 0 11 67.32 188.64
+
+=== arabic
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < align
+@@ 13 1
+<p:cNvPr id="2" name="ara-tnr"/>
+@@ 33 1
+<a:pPr rtl="1" algn="r">
+@@ 36 1
+<a:rPr lang="ar-SA" sz="2400" dirty="0">
+@@ 40 2
+<a:latin typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 43 1
+<a:t>مرحبا بالعالم</a:t>
+@@ 50 1
+<p:cNvPr id="3" name="ara-tnr-bold-mid"/>
+@@ 70 74
+@@ 147 1
+<a:rPr lang="ar-SA" sz="2400" dirty="0">
+@@ 151 2
+<a:latin typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 154 1
+<a:t>مرح</a:t>
+@@ 156 27
+@@ 184 1
+<a:rPr lang="ar-SA" sz="2400" b="1" dirty="0">
+@@ 188 2
+<a:latin typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 191 1
+<a:t>با</a:t>
+@@ 198 1
+<p:cNvPr id="4" name="ara-tnr-lamalef"/>
+@@ 204 1
+<a:off x="762000" y="2159000"/>
+@@ 218 1
+<a:pPr rtl="1" algn="r">
+@@ 221 1
+<a:rPr lang="ar-SA" sz="2400" dirty="0">
+@@ 225 2
+<a:latin typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 228 1
+<a:t>السلام لا</a:t>
+@@ 235 1
+<p:cNvPr id="5" name="ara-tnr-spc"/>
+@@ 241 1
+<a:off x="762000" y="3048000"/>
+@@ 255 1
+<a:pPr rtl="1" algn="r">
+@@ 258 1
+<a:rPr lang="ar-SA" sz="2400" spc="500" dirty="0">
+@@ 262 2
+<a:latin typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 265 1
+<a:t>مرحبا بالعالم</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 TimesNewRoman
+w 1 ابحرسعلمﺍﺎﺏﺐﺑﺒﺡﺢﺣﺤﺭﺮﺱﺲﺳﺴﻉﻊﻋﻌﻝﻞﻟﻠﻡﻢﻣﻤﻻﻼ 207,713,563,489,821,544,506,338,207,229,713,713,244,244,563,526,530,530,489,489,821,821,531,531,544,450,526,394,506,506,207,207,338,338,394,394,544,601
+n 2 TimesNewRoman-Bold
+w 2 ابﺍﺎﺏﺐﺑﺒ 217,649,217,234,649,649,271,271
+t 53.18 549.92 645.65 24 000000 1 ملاعلابابحرم
+e 0 12 549.92 645.65
+t 123.19 598.75 645.65 24 000000 2*2,1*3 ابحرم
+e 0 2 598.75 610.9
+e 2 3 610.87 645.65
+t 193.2 581.35 645.72 24 000000 1 لاملاسلا
+e 0 8 581.35 645.72
+t 263.23 484.61 640.87 24 000000 1 ملاعلابابحرم
+e 0 12 484.61 640.87
+
+=== bullets
+@ ext pptx
+@ why engine: the bracket of '1)' is mirrored and on the other side; '.a' starts 1 pt to the left
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < align
+@@ 13 1
+<p:cNvPr id="2" name="rtl-bu-char"/>
+@@ 33 1
+<a:pPr rtl="1" algn="r" marL="342900" indent="-342900">
+<a:buFont typeface="Arial"/>
+<a:buChar char="•"/>
+@@ 50 1
+<p:cNvPr id="3" name="ltr-bu-char"/>
+@@ 70 1
+<a:pPr algn="l" marL="342900" indent="-342900">
+<a:buFont typeface="Arial"/>
+<a:buChar char="•"/>
+@@ 87 1
+<p:cNvPr id="4" name="rtl-bu-num"/>
+@@ 107 1
+<a:pPr rtl="1" algn="r" marL="457200" indent="-457200">
+<a:buFont typeface="+mj-lt"/>
+<a:buAutoNum type="arabicPeriod"/>
+@@ 124 1
+<p:cNvPr id="5" name="rtl-bu-paren"/>
+@@ 144 1
+<a:pPr rtl="1" algn="r" marL="457200" indent="-457200">
+<a:buFont typeface="+mj-lt"/>
+<a:buAutoNum type="arabicParenR"/>
+@@ 161 1
+<p:cNvPr id="6" name="rtl-bu-alpha"/>
+@@ 181 1
+<a:pPr rtl="1" algn="r" marL="457200" indent="-457200">
+<a:buFont typeface="+mj-lt"/>
+<a:buAutoNum type="alphaLcPeriod"/>
+@@ 198 1
+<p:cNvPr id="7" name="rtl-bu-char-l"/>
+@@ 218 1
+<a:pPr rtl="1" algn="l" marL="342900" indent="-342900">
+<a:buFont typeface="Arial"/>
+<a:buChar char="•"/>
+@@ 235 1
+<p:cNvPr id="8" name="rtl-bu-wrap"/>
+@@ 242 1
+<a:ext cx="4572000" cy="838200"/>
+@@ 255 1
+<a:pPr rtl="1" algn="r" marL="342900" indent="-342900">
+<a:buFont typeface="Arial"/>
+<a:buChar char="•"/>
+@@ 258 1
+<a:rPr lang="he-IL" sz="2400" dirty="0">
+@@ 265 1
+<a:t>שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+t 53.18 517.39 645.79 24 000000 1 םלועםולש•
+e 0 8 517.39 618.62
+e 8 1 637.39 645.79
+t 123.19 67.2 195.34 24 000000 1 •םלועםולש
+e 0 1 67.2 75.6
+e 1 8 94.11 195.34
+t 193.2 508.39 645.79 24 000000 1 םלועםולש.1
+e 0 8 508.39 609.62
+e 8 2 627.79 645.79
+t 263.23 508.39 645.79 24 000000 1 םלועםולש(1
+e 0 8 508.39 609.62
+e 8 2 625.75 645.79
+t 333.24 508.39 645.76 24 000000 1 םלועםולש.a
+e 0 8 508.39 609.62
+e 8 2 629.11 645.76
+t 403.25 67.2 195.62 24 000000 1 םלועםולש•
+e 0 8 67.2 168.43
+e 8 1 187.22 195.62
+t 473.28 139.23 405.77 24 000000 1 ךוראטסקטהזםלועםולש•
+e 0 18 139.23 378.58
+e 18 1 397.37 405.77
+t 502.08 67.44 378.65 24 000000 1 ךותבהאבההרושלרבועשתירבעב
+e 0 24 67.44 378.65
+t 530.88 208.46 378.62 24 000000 1 דואמהרצההביתה
+e 0 13 208.46 378.62
+
+=== columns
+@ ext pptx
+@ why engine: the columns of a right-to-left text are in the other order and end at another line
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < align
+@@ 13 1
+<p:cNvPr id="2" name="rtlcol-1-rtl"/>
+@@ 20 112
+<a:ext cx="7620000" cy="736600"/>
+@@ 139 1
+<a:bodyPr wrap="square" lIns="91440" rIns="182880" tIns="0" bIns="0" numCol="2" spcCol="457200" rtlCol="1" anchor="t">
+@@ 154 1
+<a:t>שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</a:t>
+@@ 161 1
+<p:cNvPr id="3" name="rtlcol-0-rtl"/>
+@@ 167 2
+<a:off x="762000" y="1524000"/>
+<a:ext cx="7620000" cy="736600"/>
+@@ 176 1
+<a:bodyPr wrap="square" lIns="91440" rIns="182880" tIns="0" bIns="0" numCol="2" spcCol="457200" rtlCol="0" anchor="t">
+@@ 181 1
+<a:pPr rtl="1" algn="r">
+@@ 191 1
+<a:t>שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</a:t>
+@@ 198 1
+<p:cNvPr id="4" name="rtlcol-1-ltr"/>
+@@ 204 2
+<a:off x="762000" y="2667000"/>
+<a:ext cx="7620000" cy="736600"/>
+@@ 213 1
+<a:bodyPr wrap="square" lIns="91440" rIns="182880" tIns="0" bIns="0" numCol="2" spcCol="457200" rtlCol="1" anchor="t">
+@@ 221 37
+@@ 265 1
+<a:t>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+t 53.18 99.03 338.38 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 99.03 338.38
+t 53.18 406.25 645.6 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 406.25 645.6
+t 81.98 77.4 338.45 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 77.4 338.45
+t 81.98 384.65 645.7 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 384.65 645.7
+t 110.78 118.1 338.47 24 000000 1 דואמהרצההביתהךותב
+e 0 17 118.1 338.47
+t 110.78 425.45 645.7 24 000000 1 דואמהרצההביתהךותב
+e 0 17 425.45 645.7
+t 143.18 99.03 338.39 24.02 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 99.03 338.39
+t 143.18 406.26 645.62 24.02 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 406.26 645.62
+t 172.01 77.4 338.45 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 77.4 338.45
+t 172.01 384.65 645.7 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 384.65 645.7
+t 200.81 118.22 338.47 24 000000 1 דואמהרצההביתהךותב
+e 0 17 118.22 338.47
+t 200.81 425.33 645.7 24 000000 1 דואמהרצההביתהךותב
+e 0 17 425.33 645.7
+t 233.21 67.2 278.28 24 000000 1 incididuntutlaboreet
+e 0 20 67.2 278.28
+t 233.21 374.45 640.97 24 000000 1 Loremipsumdolorsitamet
+e 0 22 374.45 640.97
+t 262.03 67.2 287.52 24 000000 1 doloremagnaaliquaut
+e 0 19 67.2 287.52
+t 262.03 374.45 624.89 24 000000 1 consecteturadipiscingelit
+e 0 25 374.45 624.89
+t 290.83 67.2 288.91 24 000000 1 enimadminimveniam
+e 0 17 67.2 288.91
+t 290.83 374.45 597.89 24 000000 1 seddoeiusmodtempor
+e 0 18 374.45 597.89
+
+=== columns2
+@ ext pptx
+@ why engine: the columns of a right-to-left text are in the other order and end at another line
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < columns
+@@ 13 1
+<p:cNvPr id="2" name="rtlcol-none-rtl"/>
+@@ 28 1
+<a:bodyPr wrap="square" lIns="91440" rIns="182880" tIns="0" bIns="0" numCol="2" spcCol="457200" anchor="t">
+@@ 50 1
+<p:cNvPr id="3" name="rtlcol-0-ltr-first"/>
+@@ 56 1
+<a:off x="762000" y="2159000"/>
+@@ 70 0
+@+ 107 10
+<a:t>Lorem ipsum dolor sit amet consectetur adipiscing elit</a:t>
+</a:r>
+</a:p>
+<a:p>
+@@ 80 1
+<a:t>שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</a:t>
+@@ 87 1
+<p:cNvPr id="4" name="rtlcol-none-ltr"/>
+@@ 93 1
+<a:off x="762000" y="3937000"/>
+@@ 102 1
+<a:bodyPr wrap="square" lIns="91440" rIns="182880" tIns="0" bIns="0" numCol="2" spcCol="457200" anchor="t">
+@@ 118 0
+@+ 81 6
+<p:cNvPr id="5" name="rtlcol-0-rtl-second"/>
+@+ 88 5
+<a:off x="762000" y="5715000"/>
+@+ 57 13
+@+ 107 3
+@+ 73 7
+<a:t>שלום עולם</a:t>
+</a:r>
+</a:p>
+@+ 69 12
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+t 53.18 99.03 338.38 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 99.03 338.38
+t 53.18 406.25 645.6 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 406.25 645.6
+t 81.98 77.4 338.45 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 77.4 338.45
+t 81.98 384.65 645.7 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 384.65 645.7
+t 110.78 118.22 338.47 24 000000 1 דואמהרצההביתהךותב
+e 0 17 118.22 338.47
+t 110.78 425.33 645.7 24 000000 1 דואמהרצההביתהךותב
+e 0 17 425.33 645.7
+t 193.2 67.2 333.72 24 000000 1 Loremipsumdolorsitamet
+e 0 22 67.2 333.72
+t 193.2 384.65 645.7 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 384.65 645.7
+t 222 67.2 317.6 24.02 000000 1 consecteturadipiscingelit
+e 0 25 67.2 317.6
+t 222 425.33 645.71 24.02 000000 1 דואמהרצההביתהךותב
+e 0 17 425.33 645.71
+t 250.82 99.03 338.38 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 99.03 338.38
+t 333.24 67.2 333.72 24 000000 1 Loremipsumdolorsitamet
+e 0 22 67.2 333.72
+t 333.24 374.45 585.53 24 000000 1 incididuntutlaboreet
+e 0 20 374.45 585.53
+t 362.04 67.2 317.64 24 000000 1 consecteturadipiscingelit
+e 0 25 67.2 317.64
+t 362.04 374.45 594.77 24 000000 1 doloremagnaaliquaut
+e 0 19 374.45 594.77
+t 390.84 67.2 290.64 24.02 000000 1 seddoeiusmodtempor
+e 0 18 67.2 290.64
+t 390.84 374.45 596.18 24.02 000000 1 enimadminimveniam
+e 0 17 374.45 596.18
+t 473.28 67.08 168.31 24 000000 1 םלועםולש
+e 0 8 67.08 168.31
+t 473.28 406.25 645.6 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 406.25 645.6
+t 502.08 99.03 338.38 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 99.03 338.38
+t 502.08 384.65 645.7 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 384.65 645.7
+t 530.88 77.4 338.45 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 77.4 338.45
+t 530.88 425.33 645.7 24 000000 1 דואמהרצההביתהךותב
+e 0 17 425.33 645.7
+
+=== indent
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < bullets
+@@ 13 1
+<p:cNvPr id="2" name="rtl-r-marL"/>
+@@ 33 3
+<a:pPr rtl="1" algn="r" marL="914400">
+@@ 52 1
+<p:cNvPr id="3" name="rtl-r-marR"/>
+@@ 72 3
+<a:pPr rtl="1" algn="r" marR="914400">
+@@ 91 1
+<p:cNvPr id="4" name="rtl-l-marL"/>
+@@ 111 3
+<a:pPr rtl="1" algn="l" marL="914400">
+@@ 130 1
+<p:cNvPr id="5" name="ltr-l-marL"/>
+@@ 150 3
+<a:pPr algn="l" marL="914400">
+@@ 169 1
+<p:cNvPr id="6" name="rtl-r-hang"/>
+@@ 176 1
+<a:ext cx="4572000" cy="838200"/>
+@@ 189 3
+<a:pPr rtl="1" algn="r" marL="914400" indent="-457200">
+@@ 201 1
+<a:t>שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</a:t>
+@@ 208 1
+<p:cNvPr id="7" name="rtl-r-first"/>
+@@ 215 1
+<a:ext cx="4572000" cy="838200"/>
+@@ 228 3
+<a:pPr rtl="1" algn="r" indent="457200">
+@@ 240 1
+<a:t>שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</a:t>
+@@ 247 1
+<p:cNvPr id="8" name="rtl-l-first"/>
+@@ 267 3
+<a:pPr rtl="1" algn="l" indent="457200">
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+t 53.18 472.37 573.6 24 000000 1 םלועםולש
+e 0 8 472.37 573.6
+t 123.19 544.39 645.62 24 000000 1 םלועםולש
+e 0 8 544.39 645.62
+t 193.2 67.2 168.43 24 000000 1 םלועםולש
+e 0 8 67.2 168.43
+t 263.23 139.11 240.34 24 000000 1 םלועםולש
+e 0 8 139.11 240.34
+t 333.24 130.23 369.58 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 130.23 369.58
+t 362.04 72.6 333.65 24 000000 1 האבההרושלרבועשתירבעב
+e 0 20 72.6 333.65
+t 390.84 113.3 333.68 24.02 000000 1 דואמהרצההביתהךותב
+e 0 17 113.3 333.68
+t 403.25 130.23 369.58 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 130.23 369.58
+t 432.05 94.45 406.16 24.02 000000 1 ךותבהאבההרושלרבועשתירבעב
+e 0 24 94.45 406.16
+t 460.87 235.46 405.62 24 000000 1 דואמהרצההביתה
+e 0 13 235.46 405.62
+t 473.28 67.2 306.55 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 67.2 306.55
+t 502.08 67.08 378.29 24 000000 1 ךותבהאבההרושלרבועשתירבעב
+e 0 24 67.08 378.29
+t 530.88 67.2 237.36 24 000000 1 דואמהרצההביתה
+e 0 13 67.2 237.36
+
+=== mixed
+@ ext pptx
+@ why engine: a number beside Latin text in a Hebrew line is on its other side ('abc123' for '123abc'); a bold run is 6.2 pt to the left
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < bullets
+@@ 13 1
+<p:cNvPr id="2" name="rtl-mixed-runs"/>
+@@ 33 3
+<a:pPr rtl="1" algn="r">
+@@ 45 1
+<a:t>שלום </a:t>
+@@ 47 0
+<a:r>
+<a:rPr lang="en-US" sz="2400" b="1" dirty="0">
+@+ 273 6
+<a:t>abc 123</a:t>
+</a:r>
+@+ 271 8
+<a:t> עולם.</a:t>
+</a:r>
+@@ 52 1
+<p:cNvPr id="3" name="rtl-mixed-one"/>
+@@ 72 3
+<a:pPr rtl="1" algn="r">
+@@ 84 1
+<a:t>שלום abc 123 עולם.</a:t>
+@@ 91 1
+<p:cNvPr id="4" name="rtl-wrap-r"/>
+@@ 98 1
+<a:ext cx="3810000" cy="838200"/>
+@@ 111 3
+<a:pPr rtl="1" algn="r">
+@@ 123 1
+<a:t>שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</a:t>
+@@ 130 1
+<p:cNvPr id="5" name="rtl-wrap-just"/>
+@@ 137 1
+<a:ext cx="3810000" cy="838200"/>
+@@ 150 3
+<a:pPr rtl="1" algn="just">
+@@ 162 1
+<a:t>שלום עולם זה טקסט ארוך בעברית שעובר לשורה הבאה בתוך התיבה הצרה מאוד</a:t>
+@@ 169 1
+<p:cNvPr id="6" name="rtl-dist"/>
+@@ 189 3
+<a:pPr rtl="1" algn="dist">
+@@ 201 1
+<a:t>שלום</a:t>
+@@ 208 1
+<p:cNvPr id="7" name="rtl-tab"/>
+@@ 228 3
+<a:pPr rtl="1" algn="r" defTabSz="914400">
+@@ 240 1
+<a:t>אב</a:t>
+@@ 242 0
+@+ 271 8
+<a:t>	</a:t>
+</a:r>
+@+ 271 8
+<a:t>גד</a:t>
+</a:r>
+@@ 247 1
+<p:cNvPr id="8" name="rtl-wrap-mixed"/>
+@@ 254 1
+<a:ext cx="3810000" cy="838200"/>
+@@ 267 3
+<a:pPr rtl="1" algn="r">
+@@ 279 1
+<a:t>שלום abc def ghi 1,234.56 עולם זה טקסט (בעברית) ארוך מאוד ועוד</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+n 2 LiberationSerif-Bold
+t 53.18 454.37 645.62 24 000000 1*5,2*6,1*4 .םלועabc123םולש
+e 0 1 454.37 460.37
+e 1 4 460.37 506.35
+e 5 3 512.47 548.47
+e 8 3 554.47 590.47
+e 11 4 596.35 645.62
+t 123.19 457.01 645.62 24 000000 1 .םלוע123abcםולש
+e 0 1 457.01 463.01
+e 1 4 463.01 508.99
+e 5 3 515.11 551.11
+e 8 3 551.11 584.47
+e 11 4 596.35 645.62
+t 193.2 106.23 345.58 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 18 106.23 345.58
+t 222 84.61 345.66 24.02 000000 1 האבההרושלרבועשתירבעב
+e 0 20 84.61 345.66
+t 250.82 125.3 345.67 24 000000 1 דואמהרצההביתהךותב
+e 0 17 125.3 345.67
+t 263.23 67.19 345.6 24 000000 1 ךוראטסקטהזםלועםולש
+e 0 4 67.19 111.24
+e 4 4 126.98 182.52
+e 8 2 198.26 218.76
+e 10 4 234.51 280.49
+e 14 4 296.21 345.6
+t 292.03 67.2 345.79 24 000000 1 האבההרושלרבועשתירבעב
+e 0 4 67.2 120.72
+e 4 5 132.5 192.46
+e 9 5 204.26 264.34
+e 14 6 276.27 345.79
+t 320.83 125.31 345.7 24 000000 1 דואמהרצההביתהךותב
+e 0 4 125.31 171.58
+e 4 4 177.5 229.46
+e 8 5 235.46 295.46
+e 13 4 301.61 345.7
+t 333.24 331.85 381.12 24 000000 1 םולש
+e 0 4 331.85 381.12
+t 403.25 554.23 573.67 24 000000 1 דג
+e 0 2 554.23 573.67
+t 403.25 619.75 645.67 24 000000 1 בא
+e 0 2 619.75 645.67
+t 473.28 93.86 345.6 24 000000 1 1,234.56abcdefghiםולש
+e 0 8 93.86 177.86
+e 8 9 177.86 284.54
+e 17 4 296.33 345.6
+t 502.08 70.08 345.65 24 000000 1 ךורא)תירבעב(טסקטהזםלוע
+e 0 4 70.08 114.12
+e 4 1 120.15 128.26
+e 5 6 128.31 197.59
+e 11 1 197.55 205.54
+e 12 10 211.59 345.65
+t 530.88 256.11 345.58 24 000000 1 דועודואמ
+e 0 8 256.11 345.58
+
+=== onerun
+@ ext pptx
+@ why engine: '!' and brackets between Hebrew and Latin text are on the other side, and brackets are not mirrored alike
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < mixed
+@@ 13 1
+<p:cNvPr id="2" name="rtl-one-bang"/>
+@@ 43 21
+<a:t>שלום abc! עולם</a:t>
+@@ 70 1
+<p:cNvPr id="3" name="rtl-one-brackets"/>
+@@ 100 1
+<a:t>שלום (abc) עולם</a:t>
+@@ 107 1
+<p:cNvPr id="4" name="rtl-one-next-strong"/>
+@@ 114 1
+<a:ext cx="7620000" cy="762000"/>
+@@ 137 1
+<a:t>א (b) c ד</a:t>
+@@ 144 1
+<p:cNvPr id="5" name="ltr-one-next-strong"/>
+@@ 151 1
+<a:ext cx="7620000" cy="762000"/>
+@@ 164 1
+<a:pPr algn="l">
+@@ 167 1
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@@ 174 1
+<a:t>x (א) ב y</a:t>
+@@ 181 1
+<p:cNvPr id="6" name="rtl-one-digits-latin"/>
+@@ 201 1
+<a:pPr rtl="1" algn="r">
+@@ 211 1
+<a:t>שלום abc 123 def עולם</a:t>
+@@ 218 1
+<p:cNvPr id="7" name="rtl-one-digits-latin-en"/>
+@@ 238 1
+<a:pPr rtl="1" algn="r">
+@@ 241 21
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@@ 268 1
+<a:t>שלום abc 123 def עולם</a:t>
+@@ 275 1
+<p:cNvPr id="8" name="rtl-one-percent"/>
+@@ 282 1
+<a:ext cx="7620000" cy="762000"/>
+@@ 305 1
+<a:t>שלום abc 5% 1+2 עולם</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+t 53.18 497.12 645.62 24 000000 1 םלוע!abcםולש
+e 0 4 497.12 543.1
+e 4 1 549.07 556.94
+e 5 3 557.11 590.44
+e 8 4 596.35 645.62
+t 123.19 489.08 645.62 24 000000 1 םלוע)abc(םולש
+e 0 4 489.08 535.06
+e 4 1 541.03 548.9
+e 5 3 549.07 582.4
+e 8 1 582.31 590.3
+e 9 4 596.35 645.62
+t 193.2 563.12 645.67 24 000000 1 דc)b(א
+e 0 1 563.12 574.66
+e 1 4 580.63 625.22
+e 5 1 631.27 645.67
+t 263.23 67.2 151.22 24 000000 1 x(א)בy
+e 0 2 67.2 93.19
+e 2 1 93.14 107.54
+e 3 1 107.66 115.7
+e 4 1 127.58 139.15
+e 5 1 139.22 151.22
+t 333.24 426.41 645.62 24 000000 1 םלועdef123abcםולש
+e 0 4 426.41 472.39
+e 4 3 478.37 509.09
+e 7 3 509.11 545.11
+e 10 3 551.11 584.47
+e 13 4 596.35 645.62
+t 403.25 426.41 645.62 24 000000 1 םלועabc123defםולש
+e 0 4 426.41 472.39
+e 4 3 472.49 505.85
+e 7 3 511.87 547.87
+e 10 3 553.87 584.59
+e 13 4 596.23 645.62
+t 473.28 423.53 645.62 24 000000 1 םלוע5%1+2abcםולש
+e 0 4 423.53 469.51
+e 4 2 475.61 507.63
+e 6 3 513.55 551.11
+e 9 3 551.11 584.47
+e 12 4 596.35 645.62
+
+=== rundir
+@ ext pptx
+@ why engine: '!' and brackets between Hebrew and Latin text are on the other side, and brackets are not mirrored alike
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < onerun
+@@ 13 1
+<p:cNvPr id="2" name="ltr-run-rtl-brackets"/>
+@@ 33 1
+<a:pPr algn="l">
+@@ 36 1
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@@ 43 1
+<a:t>abc</a:t>
+@@ 45 0
+@+ 220 7
+<a:rtl val="1"/>
+</a:rPr>
+<a:t> (x) </a:t>
+</a:r>
+@+ 220 8
+<a:t>def</a:t>
+</a:r>
+@@ 50 1
+<p:cNvPr id="3" name="ltr-run-rtl-all"/>
+@@ 70 1
+<a:pPr algn="l">
+@@ 73 1
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@@ 79 0
+<a:rtl val="1"/>
+@@ 80 1
+<a:t>abc (x) def.</a:t>
+@@ 87 1
+<p:cNvPr id="4" name="rtl-run-ltr-brackets"/>
+@@ 117 1
+<a:t>שלום</a:t>
+@@ 119 0
+@+ 220 7
+<a:rtl val="0"/>
+</a:rPr>
+<a:t> (x) </a:t>
+</a:r>
+@+ 257 8
+<a:t>עולם</a:t>
+</a:r>
+@@ 124 1
+<p:cNvPr id="5" name="rtl-run-plain-brackets"/>
+@@ 144 1
+<a:pPr rtl="1" algn="r">
+@@ 147 0
+@+ 258 7
+<a:t>שלום</a:t>
+</a:r>
+<a:r>
+@@ 154 1
+<a:t> (x) </a:t>
+@@ 156 0
+@+ 257 8
+<a:t>עולם</a:t>
+</a:r>
+@@ 161 1
+<p:cNvPr id="6" name="ltr-run-rtl-heb"/>
+@@ 181 1
+<a:pPr algn="l">
+@@ 184 0
+@+ 221 7
+<a:t>abc </a:t>
+</a:r>
+<a:r>
+@@ 190 0
+<a:rtl val="1"/>
+@@ 191 1
+<a:t>שלום !</a:t>
+@@ 193 0
+@+ 220 8
+<a:t> def</a:t>
+</a:r>
+@@ 198 1
+<p:cNvPr id="7" name="ltr-run-plain-heb"/>
+@@ 218 1
+<a:pPr algn="l">
+@@ 228 1
+<a:t>abc </a:t>
+@@ 230 0
+@+ 257 8
+<a:t>שלום !</a:t>
+</a:r>
+@+ 220 8
+<a:t> def</a:t>
+</a:r>
+@@ 235 1
+<p:cNvPr id="8" name="rtl-run-ltr-latin"/>
+@@ 265 1
+<a:t>שלום </a:t>
+</a:r>
+@+ 220 7
+<a:rtl val="0"/>
+</a:rPr>
+<a:t>xyz!</a:t>
+</a:r>
+@+ 257 8
+<a:t> עולם</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+t 53.18 67.2 171.09 24 000000 1 abc(x)def
+e 0 3 67.2 100.53
+e 3 3 106.46 134.54
+e 6 3 140.42 171.09
+t 123.19 67.2 177.12 24 000000 1 abc(x)def.
+e 0 10 67.2 177.12
+t 193.2 510.32 645.62 24 000000 1 םלוע(x)םולש
+e 0 4 510.32 556.3
+e 4 1 562.27 570.26
+e 5 2 570.31 590.35
+e 7 4 596.23 645.62
+t 263.23 510.32 645.62 24 000000 1 םלוע(x)םולש
+@+ 10 4
+t 333.24 67.2 206.49 24 000000 1 abc!םולשdef
+e 0 3 67.2 100.56
+e 3 1 106.35 114.34
+e 4 4 120.39 169.78
+e 8 3 175.82 206.49
+t 403.25 67.2 206.49 24 000000 1 abc!םולשdef
+@+ 20 4
+t 473.28 495.68 645.62 24 000000 1 םלועxyz!םולש
+e 0 4 495.68 541.66
+e 4 4 547.75 590.42
+e 8 4 596.35 645.62
+
+=== runlang
+@ ext pptx
+@ why engine: '!' and '.' between Hebrew and Latin text are on the other side
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = align
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < rundir
+@@ 13 1
+<p:cNvPr id="2" name="ltr-lat-in-he-run"/>
+@@ 43 1
+<a:t>abc </a:t>
+@@ 46 1
+<a:rPr lang="he-IL" sz="2400" dirty="0">
+@@ 52 1
+@@ 54 1
+<a:t>def !</a:t>
+@@ 64 1
+<a:t> ghi</a:t>
+@@ 71 1
+<p:cNvPr id="3" name="ltr-heb-in-en-run"/>
+@@ 100 1
+@@ 102 1
+<a:t>abc </a:t>
+@@ 104 0
+@+ 324 8
+@+ 322 12
+@@ 109 1
+<p:cNvPr id="4" name="ltr-heb-nolang-run"/>
+@@ 129 1
+<a:pPr algn="l">
+@@ 132 1
+<a:rPr sz="2400" dirty="0">
+@@ 139 1
+<a:t>abc </a:t>
+@@ 142 1
+<a:rPr sz="2400" dirty="0">
+@@ 148 1
+@@ 150 1
+<a:t>שלום !</a:t>
+@@ 153 1
+<a:rPr sz="2400" dirty="0">
+@@ 160 1
+<a:t> def</a:t>
+@@ 167 1
+<p:cNvPr id="5" name="rtl-lat-he-run"/>
+@@ 197 21
+<a:t>Hello world.</a:t>
+@@ 224 1
+<p:cNvPr id="6" name="rtl-lat-ar-run"/>
+@@ 244 1
+<a:pPr rtl="1" algn="r">
+@@ 247 22
+<a:rPr lang="ar-SA" sz="2400" dirty="0">
+@@ 275 1
+<a:t>Hello world.</a:t>
+@@ 282 1
+<p:cNvPr id="7" name="rtl-lat-nolang"/>
+@@ 302 1
+<a:pPr rtl="1" algn="r">
+@@ 305 21
+<a:rPr sz="2400" dirty="0">
+@@ 332 1
+<a:t>Hello world.</a:t>
+@@ 339 1
+<p:cNvPr id="8" name="rtl-heb-en-runs"/>
+@@ 362 1
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@@ 378 1
+@@ 380 1
+<a:t>abc</a:t>
+@@ 384 0
+@+ 384 6
+<a:t>!</a:t>
+@+ 370 3
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+page 960 540
+n 1 LiberationSerif
+t 53.18 67.2 187.77 24 000000 1 abcdef!ghi
+e 0 3 67.2 100.56
+e 3 3 106.46 137.13
+e 6 1 137.07 145.06
+e 7 3 157.1 187.77
+t 123.19 67.2 206.49 24 000000 1 abcםולש!def
+e 0 3 67.2 100.56
+e 3 4 112.35 161.74
+e 7 4 161.9 206.49
+t 193.2 67.2 206.49 24 000000 1 abcםולש!def
+@+ 9 3
+t 263.23 524.35 645.79 24 000000 1 .Helloworld
+e 0 1 524.35 530.35
+e 1 10 530.47 645.79
+t 333.24 524.35 645.79 24 000000 1 .Helloworld
+@+ 17 2
+t 403.25 524.47 645.79 24 000000 1 Helloworld.
+e 0 11 524.47 645.79
+t 473.28 497.12 645.62 24 000000 1 םלוע!abcםולש
+e 0 4 497.12 543.1
+e 4 1 548.95 556.94
+e 5 3 557.11 590.44
+e 8 4 596.23 645.62

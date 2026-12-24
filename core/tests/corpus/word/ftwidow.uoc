@@ -1,0 +1,143 @@
+uo-corpus 1
+
+=== fw-float-13200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 409
+<w:spacing w:line="13200" w:lineRule="exact"/>
+@@ 417 5
+<w:t xml:space="preserve">Espaco Hxg</w:t>
+@@ 424 0
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpY="1"/>
+<w:tblW w:w="5000" w:type="dxa"/>
+<w:tblCellMar>
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="5000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5000" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">texto corrido da celula para quebrar em quatro linhas inteiras sem enfeite algum texto corrido da celula para quebrar em quatro linhas inteiras sem enfeite algum texto corrido da celula para quebrar em quatro</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">Segue Hxg</w:t>
+@@ 452 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 598.87 85.1 138.18 9.96 EspacoHxg
+l 740.38 90.5 324.34 = textocorridodacelulaparaquebraremquatrolinhas
+l 751.78 = 307.12 = inteirassemenfeitealgumtextocorridodacelula
+page 595.32 841.92
+l 80.16 342.91 394.32 = AncoraHxg
+l 91.7 = 393.84 = DepoisHxg
+l 80.16 90.5 313.27 = paraquebraremquatrolinhasinteirassemenfeite
+l 91.7 = 325.53 = algumtextocorridodacelulaparaquebraremquatro
+l 103.22 = 139.15 = SegueHxg
+
+=== fw-float-13430
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fw-float-13200
+@@ 6 1
+<w:spacing w:line="13430" w:lineRule="exact"/>
+--- !office < fw-float-13200
+@@ 3 3
+l 608.11 85.1 138.18 9.96 EspacoHxg
+l 751.78 90.5 324.34 = textocorridodacelulaparaquebraremquatrolinhas
+l 763.3 = 307.12 = inteirassemenfeitealgumtextocorridodacelula
+
+=== fw-float-13660
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fw-float-13430
+@@ 6 1
+<w:spacing w:line="13660" w:lineRule="exact"/>
+--- !office
+look
+page 595.32 841.92
+l 617.35 85.1 138.18 9.96 EspacoHxg
+page 595.32 841.92
+l 80.16 342.91 394.32 = AncoraHxg
+l 91.7 = 393.84 = DepoisHxg
+l 80.28 90.5 324.34 = textocorridodacelulaparaquebraremquatrolinhas
+l 91.7 = 307.12 = inteirassemenfeitealgumtextocorridodacelula
+l 103.22 = 313.27 = paraquebraremquatrolinhasinteirassemenfeite
+l 114.74 = 325.53 = algumtextocorridodacelulaparaquebraremquatro
+l 126.26 = 139.15 = SegueHxg
+
+=== fw-flow-13200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fw-float-13200
+@@ 14 1
+@@ 42 5
+--- !office < fw-float-13200
+@@ 4 1
+l 740.26 90.5 324.34 = textocorridodacelulaparaquebraremquatrolinhas
+@@ 7 3
+l 80.16 = 313.27 = paraquebraremquatrolinhasinteirassemenfeite
+@@ 12 0
+l 114.74 85.1 136.03 = DepoisHxg
+
+=== fw-flow-13430
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fw-float-13430
+@@ 14 1
+@@ 42 5
+--- !office < fw-float-13430
+@@ 7 3
+l 80.16 = 313.27 = paraquebraremquatrolinhasinteirassemenfeite
+@@ 12 0
+l 114.74 85.1 136.03 = DepoisHxg
+
+=== fw-flow-13660
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fw-float-13660
+@@ 14 1
+@@ 42 5
+--- !office < fw-float-13660
+@@ 5 3
+l 80.16 90.5 324.34 = textocorridodacelulaparaquebraremquatrolinhas
+@@ 12 0
+l 137.66 85.1 136.03 = DepoisHxg

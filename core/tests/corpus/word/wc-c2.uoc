@@ -1,0 +1,261 @@
+uo-corpus 1
+
+=== c2-arial-ce
+--- word/fontTable.xml < @fontTable.xml-1
+@@ 15 0
+<w:font w:name="Arial CE">
+<w:panose1 w:val="020B0604020202020204"/>
+<w:charset w:val="EE"/>
+@+ 6 3
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 439
+<w:t xml:space="preserve">Before Hxg</w:t>
+@@ 453 5
+@@ 460 2
+<w:rFonts w:ascii="Arial CE" w:hAnsi="Arial CE" w:cs="Arial CE"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 463 1
+<w:t xml:space="preserve">Hxg WMwm iIl1 0O quick brown fox jumps over the lazy dog; Hxg WMwm iIl1 0O quick brown fox jumps over the lazy dog; Hxg WMwm iIl1 0O quick brown fox jumps over the lazy dog.</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">After Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 95.54 = 492.16 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl1
+l 109.34 = 493.57 = 0Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrown
+l 123.14 = 233.44 = foxjumpsoverthelazydog.
+l 136.1 = 126.93 11.04 AfterHxg
+
+=== c2-arial-cyr
+--- word/fontTable.xml < c2-arial-ce
+@@ 15 1
+<w:font w:name="Arial Cyr">
+@@ 17 1
+<w:charset w:val="CC"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2-arial-ce
+@@ 12 1
+<w:rFonts w:ascii="Arial Cyr" w:hAnsi="Arial Cyr" w:cs="Arial Cyr"/>
+--- !office = c2-arial-ce
+
+=== c2-arial-hebrew
+--- word/fontTable.xml < c2-arial-cyr
+@@ 15 1
+<w:font w:name="Arial (Hebrew)">
+@@ 17 1
+<w:charset w:val="B1"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2-arial-cyr
+@@ 12 1
+<w:rFonts w:ascii="Arial (Hebrew)" w:hAnsi="Arial (Hebrew)" w:cs="Arial (Hebrew)"/>
+--- !office = c2-arial-ce
+
+=== c2-arial-tur
+--- word/fontTable.xml < c2-arial-hebrew
+@@ 15 1
+<w:font w:name="Arial TUR">
+@@ 17 1
+<w:charset w:val="A2"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2-arial-hebrew
+@@ 12 1
+<w:rFonts w:ascii="Arial TUR" w:hAnsi="Arial TUR" w:cs="Arial TUR"/>
+--- !office = c2-arial-ce
+
+=== c2-courier-new-baltic
+--- word/fontTable.xml < c2-arial-tur
+@@ 15 5
+<w:font w:name="Courier New Baltic">
+<w:panose1 w:val="02070309020205020404"/>
+<w:charset w:val="BA"/>
+<w:family w:val="modern"/>
+<w:pitch w:val="fixed"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2-arial-tur
+@@ 12 1
+<w:rFonts w:ascii="Courier New Baltic" w:hAnsi="Courier New Baltic" w:cs="Courier New Baltic"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 134.1 11.04 BeforeHxg
+l 94.22 = 492.8 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;
+l 107.9 = = = HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;
+l 121.46 = = = HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog.
+l 135.5 = 126.93 11.04 AfterHxg
+
+=== c2-times-new-roman-cyr
+--- word/fontTable.xml < c2-courier-new-baltic
+@@ 15 5
+<w:font w:name="Times New Roman Cyr">
+<w:panose1 w:val="02020603050405020304"/>
+<w:charset w:val="CC"/>
+@+ 12 2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2-courier-new-baltic
+@@ 12 1
+<w:rFonts w:ascii="Times New Roman Cyr" w:hAnsi="Times New Roman Cyr" w:cs="Times New Roman Cyr"/>
+--- !office < c2-arial-ce
+@@ 4 3
+l 95.42 = 493.31 12 HxgWMwmiIl10Oquickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10O
+l 109.22 = 504.34 = quickbrownfoxjumpsoverthelazydog;HxgWMwmiIl10Oquickbrownfoxjumps
+l 123.02 = 170.05 = overthelazydog.
+
+=== c2-times-new-roman-greek
+--- word/fontTable.xml < c2-times-new-roman-cyr
+@@ 15 1
+<w:font w:name="Times New Roman Greek">
+@@ 17 1
+<w:charset w:val="A1"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2-times-new-roman-cyr
+@@ 12 1
+<w:rFonts w:ascii="Times New Roman Greek" w:hAnsi="Times New Roman Greek" w:cs="Times New Roman Greek"/>
+--- !office = c2-times-new-roman-cyr
+
+=== c2n-arial-ce
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c2-arial-ce
+--- !office = c2-arial-ce
+
+=== c2n-arial-cyr
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c2-arial-cyr
+--- !office = c2-arial-ce
+
+=== c2n-arial-hebrew
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c2-arial-hebrew
+--- !office = c2-arial-ce
+
+=== c2n-arial-tur
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c2-arial-tur
+--- !office = c2-arial-ce
+
+=== c2n-courier-new-baltic
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c2-courier-new-baltic
+--- !office = c2-courier-new-baltic
+
+=== c2n-times-new-roman-cyr
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c2-times-new-roman-cyr
+--- !office = c2-times-new-roman-cyr
+
+=== c2n-times-new-roman-greek
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c2-times-new-roman-greek
+--- !office = c2-times-new-roman-cyr
+
+=== c2x-arial_vietnamese
+--- word/fontTable.xml < c2-arial-tur
+@@ 15 3
+<w:font w:name="Arial (Vietnamese)">
+<w:charset w:val="A3"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2-times-new-roman-greek
+@@ 12 1
+<w:rFonts w:ascii="Arial (Vietnamese)" w:hAnsi="Arial (Vietnamese)" w:cs="Arial (Vietnamese)"/>
+--- !office = c2-arial-ce
+
+=== c2x-courier_new_cyr
+--- word/fontTable.xml < c2-courier-new-baltic
+@@ 15 3
+<w:font w:name="Courier New CYR">
+<w:charset w:val="CC"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2x-arial_vietnamese
+@@ 12 1
+<w:rFonts w:ascii="Courier New CYR" w:hAnsi="Courier New CYR" w:cs="Courier New CYR"/>
+--- !office = c2-courier-new-baltic
+
+=== c2x-times_new_roman_arabic
+--- word/fontTable.xml < c2-times-new-roman-greek
+@@ 15 3
+<w:font w:name="Times New Roman (Arabic)">
+<w:charset w:val="B2"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c2x-courier_new_cyr
+@@ 12 1
+<w:rFonts w:ascii="Times New Roman (Arabic)" w:hAnsi="Times New Roman (Arabic)" w:cs="Times New Roman (Arabic)"/>
+--- !office = c2-times-new-roman-cyr

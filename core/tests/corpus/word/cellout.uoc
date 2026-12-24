@@ -1,0 +1,384 @@
+uo-corpus 1
+
+=== co11-in
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 341
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 354 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="7000" w:type="dxa"/>
+<w:tblInd w:w="800" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+<w:tblCellMar>
+<w:left w:w="300" w:type="dxa"/>
+<w:right w:w="300" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 355 5
+@@ 361 5
+<w:t xml:space="preserve">Esquerda Hxg</w:t>
+@@ 368 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">Celula Hxg</w:t>
+@@ 381 7
+@@ 389 7
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>254000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>381000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1905000" cy="381000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="7" name="caixa"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1905000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Caixa Hxg</w:t>
+@@ 410 12
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 425 12
+@@ 439 12
+@@ 453 12
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 125.06 328.15 = EsquerdaHxgCelulaHxg
+l 145.46 85.1 141.25 = DepoisHxg
+l 124.46 295.13 345.19 = CaixaHxg
+o path 109.82 83.54 110.3 84.02
+o path = = = =
+o path 110.3 = 259.84 =
+o path 259.85 = 260.33 =
+o path 260.33 = 459.94 =
+o path 459.94 = 460.42 =
+o path = = = =
+o path 109.82 84.02 110.3 134.66
+o path = 134.66 = 135.14
+@+ 8 2
+o path 259.85 84.02 260.33 134.66
+o path = 134.66 = 135.14
+o path 260.33 = 459.94 =
+o path 459.94 84.02 460.42 134.66
+@+ 15 2
+
+=== co11-out-mrg
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < co11-in
+@@ 52 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660000" behindDoc="0" locked="0" layoutInCell="0" allowOverlap="1">
+@@ 54 1
+<wp:positionH relativeFrom="margin">
+--- !office < co11-in
+@@ 6 1
+l 123.98 105.02 155.08 = CaixaHxg
+
+=== co11-out
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < co11-out-mrg
+@@ 54 1
+<wp:positionH relativeFrom="column">
+--- !office = co11-out-mrg
+
+=== co14-in-b3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < co11-in
+@@ 14 1
+<w:top w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 96.86 125.06 328.15 = EsquerdaHxgCelulaHxg
+l 147.98 85.1 141.25 = DepoisHxg
+l 126.98 295.13 345.19 = CaixaHxg
+o path 109.82 83.54 259.84 86.54
+o path 259.85 = 262.85 =
+o path 262.85 = 459.94 =
+o path 459.94 = 460.42 =
+o path 109.82 86.54 110.3 137.18
+o path = 137.18 = 137.66
+o path = = = =
+o path 110.3 = 259.84 =
+o path 259.85 86.54 260.33 137.18
+o path = 137.18 = 137.66
+o path 260.33 = 459.94 =
+o path 459.94 86.54 460.42 137.18
+@+ 12 2
+
+=== co14-in-p2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < co11-in
+@@ 50 0
+</w:p>
+<w:p>
+@@ 51 0
+<w:t xml:space="preserve">Segundo Hxg</w:t>
+</w:r>
+<w:r>
+@@ 99 2
+--- !office < co11-out-mrg
+@@ 5 0
+l 106.94 275.09 341.09 = SegundoHxg
+@@ 6 1
+l 137.06 295.13 345.19 = CaixaHxg
+
+=== co14-in-pg
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < co11-in
+@@ 57 2
+<wp:positionV relativeFrom="page">
+<wp:posOffset>2540000</wp:posOffset>
+--- !office < co11-out-mrg
+@@ 6 1
+l 294.53 295.13 345.19 = CaixaHxg
+
+=== co14-in-r2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < co11-in
+@@ 38 0
+<w:t xml:space="preserve">Linha um Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">mais Hxg</w:t>
+@+ 39 9
+<w:t xml:space="preserve">Vizinha Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 31 7
+--- !office < co14-in-pg
+@@ 4 3
+l 94.34 125.06 192.36 = LinhaumHxg
+l 106.94 = 170.28 = maisHxg
+l 94.34 275.09 333.06 = VizinhaHxg
+l 120.14 125.06 328.15 = EsquerdaHxgCelulaHxg
+l 171.26 85.1 141.25 = DepoisHxg
+l 150.26 295.13 345.19 = CaixaHxg
+@@ 14 2
+o path 109.82 84.02 110.3 109.34
+o path 259.85 = 260.33 =
+o path 459.94 = 460.42 =
+o path 109.82 109.34 110.3 109.82
+@+ 9 4
+o path 109.82 109.82 110.3 160.46
+o path = 160.46 = 160.94
+@@ 18 2
+o path 259.85 109.82 260.33 160.46
+o path = 160.46 = 160.94
+@@ 21 2
+o path 459.94 109.82 460.42 160.46
+o path = 160.46 = 160.94
+
+=== co14-in
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = co11-in
+--- !office = co11-in
+
+=== co14-out-b3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < co11-out
+@@ 14 1
+<w:top w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+--- !office < co14-in-b3
+@@ 6 1
+l 123.98 105.02 155.08 = CaixaHxg
+
+=== co14-out-mrg
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = co11-out-mrg
+--- !office = co11-out-mrg
+
+=== co14-out-p2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < co11-out
+@@ 50 0
+</w:p>
+<w:p>
+@@ 51 0
+<w:t xml:space="preserve">Segundo Hxg</w:t>
+</w:r>
+<w:r>
+@@ 99 2
+--- !office < co14-in-p2
+@@ 7 1
+l 123.98 105.02 155.08 = CaixaHxg
+
+=== co14-out-r2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < co14-in-r2
+@@ 79 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660000" behindDoc="0" locked="0" layoutInCell="0" allowOverlap="1">
+--- !office < co14-in-r2
+@@ 9 1
+l 149.78 105.02 155.08 = CaixaHxg
+
+=== co14-out
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = co11-out
+--- !office = co11-out-mrg
+
+=== co15-in
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = co11-in
+--- !office < co14-in-pg
+@@ 4 1
+l 94.34 140.3 343.39 = EsquerdaHxgCelulaHxg
+@@ 6 2
+l 124.34 310.37 360.43 = CaixaHxg
+o path 125.06 83.54 125.54 84.02
+@@ 9 4
+o path 125.54 = 275.08 =
+o path 275.09 = 275.57 =
+o path 275.57 = 475.18 =
+o path 475.18 = 475.66 =
+@@ 14 1
+o path 125.06 84.02 125.54 134.66
+@@ 17 2
+o path 125.54 = 275.08 =
+o path 275.09 84.02 275.57 134.66
+@@ 20 2
+o path 275.57 = 475.18 =
+o path 475.18 84.02 475.66 134.66
+
+=== co15-out-mrg
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = co11-out-mrg
+--- !office = co15-in
+
+=== co15-out
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = co11-out
+--- !office = co15-in

@@ -1,0 +1,4062 @@
+uo-corpus 1
+
+=== set-aptos
+@ ext pptx
+--- [Content_Types].xml < @[Content_Types].xml-10
+@@ 25 0
+<Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+<Override PartName="/ppt/slides/slide3.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml < @presentation.xml-2
+@@ 8 0
+<p:sldId id="257" r:id="rS2"/>
+<p:sldId id="258" r:id="rS3"/>
+--- ppt/_rels/presentation.xml.rels < @presentation.xml.rels-3
+@@ 9 0
+<Relationship Id="rS2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
+<Relationship Id="rS3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide3.xml"/>
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr/>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="#0"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="254000"/>
+<a:ext cx="3683000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr sz="1400" dirty="0">
+<a:latin typeface="Aptos"/>
+<a:ea typeface="Aptos"/>
+<a:cs typeface="Aptos"/>
+</a:rPr>
+<a:t>#0 Abc</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="#1"/>
+@+ 14 5
+<a:off x="508000" y="673100"/>
+@+ 20 19
+<a:t>#1 Жизнь</a:t>
+@+ 40 6
+<p:cNvPr id="4" name="#2"/>
+@+ 47 5
+<a:off x="508000" y="1092200"/>
+@+ 53 14
+<a:rPr lang="ru-RU" sz="1400" dirty="0">
+@+ 68 4
+<a:t>#2 Жизнь</a:t>
+@+ 73 6
+<p:cNvPr id="5" name="#3"/>
+@+ 80 5
+<a:off x="508000" y="1511300"/>
+@+ 53 19
+<a:t>#3 Ωμέγα</a:t>
+@+ 106 6
+<p:cNvPr id="6" name="#4"/>
+@+ 113 5
+<a:off x="508000" y="1930400"/>
+@+ 119 14
+<a:rPr lang="el-GR" sz="1400" dirty="0">
+@+ 134 4
+<a:t>#4 Ωμέγα</a:t>
+@+ 139 6
+<p:cNvPr id="7" name="#5"/>
+@+ 146 5
+<a:off x="508000" y="2349500"/>
+@+ 119 19
+<a:t>#5 عربي</a:t>
+@+ 172 6
+<p:cNvPr id="8" name="#6"/>
+@+ 179 5
+<a:off x="508000" y="2768600"/>
+@+ 185 14
+<a:rPr lang="ar-SA" sz="1400" dirty="0">
+@+ 200 4
+<a:t>#6 عربي</a:t>
+@+ 205 6
+<p:cNvPr id="9" name="#7"/>
+@+ 212 5
+<a:off x="508000" y="3187700"/>
+@+ 218 14
+<a:rPr lang="fa-IR" sz="1400" dirty="0">
+@+ 233 4
+<a:t>#7 عربي</a:t>
+@+ 238 6
+<p:cNvPr id="10" name="#8"/>
+@+ 245 5
+<a:off x="508000" y="3606800"/>
+@+ 251 14
+<a:rPr lang="ur-PK" sz="1400" dirty="0">
+@+ 266 4
+<a:t>#8 عربي</a:t>
+@+ 271 6
+<p:cNvPr id="11" name="#9"/>
+@+ 278 5
+<a:off x="508000" y="4025900"/>
+@+ 185 19
+<a:t>#9 עברית</a:t>
+@+ 304 6
+<p:cNvPr id="12" name="#10"/>
+@+ 311 5
+<a:off x="508000" y="4445000"/>
+@+ 317 14
+<a:rPr lang="he-IL" sz="1400" dirty="0">
+@+ 332 4
+<a:t>#10 עברית</a:t>
+@+ 337 6
+<p:cNvPr id="13" name="#11"/>
+@+ 344 5
+<a:off x="508000" y="4864100"/>
+@+ 317 19
+<a:t>#11 ܣܘܪܝܝܐ</a:t>
+@+ 370 6
+<p:cNvPr id="14" name="#12"/>
+@+ 377 5
+<a:off x="508000" y="5283200"/>
+@+ 383 14
+<a:rPr lang="syr-SY" sz="1400" dirty="0">
+@+ 398 4
+<a:t>#12 ܣܘܪܝܝܐ</a:t>
+@+ 403 6
+<p:cNvPr id="15" name="#13"/>
+@+ 410 5
+<a:off x="508000" y="5702300"/>
+@+ 383 19
+<a:t>#13 ދިވެހި</a:t>
+@+ 436 6
+<p:cNvPr id="16" name="#14"/>
+@+ 443 5
+<a:off x="508000" y="6121400"/>
+@+ 449 14
+<a:rPr lang="dv-MV" sz="1400" dirty="0">
+@+ 464 4
+<a:t>#14 ދިވެހި</a:t>
+@+ 469 6
+<p:cNvPr id="17" name="#15"/>
+@+ 476 5
+<a:off x="4318000" y="254000"/>
+@+ 449 19
+<a:t>#15 हिन्दी</a:t>
+@+ 502 6
+<p:cNvPr id="18" name="#16"/>
+@+ 509 5
+<a:off x="4318000" y="673100"/>
+@+ 515 14
+<a:rPr lang="hi-IN" sz="1400" dirty="0">
+@+ 530 4
+<a:t>#16 हिन्दी</a:t>
+@+ 535 6
+<p:cNvPr id="19" name="#17"/>
+@+ 542 5
+<a:off x="4318000" y="1092200"/>
+@+ 548 14
+<a:rPr lang="mr-IN" sz="1400" dirty="0">
+@+ 563 4
+<a:t>#17 हिन्दी</a:t>
+@+ 568 6
+<p:cNvPr id="20" name="#18"/>
+@+ 575 5
+<a:off x="4318000" y="1511300"/>
+@+ 581 14
+<a:rPr lang="ne-NP" sz="1400" dirty="0">
+@+ 596 4
+<a:t>#18 हिन्दी</a:t>
+@+ 601 6
+<p:cNvPr id="21" name="#19"/>
+@+ 608 5
+<a:off x="4318000" y="1930400"/>
+@+ 515 19
+<a:t>#19 বাংলা</a:t>
+@+ 634 6
+<p:cNvPr id="22" name="#20"/>
+@+ 641 5
+<a:off x="4318000" y="2349500"/>
+@+ 647 14
+<a:rPr lang="bn-IN" sz="1400" dirty="0">
+@+ 662 4
+<a:t>#20 বাংলা</a:t>
+@+ 667 6
+<p:cNvPr id="23" name="#21"/>
+@+ 674 5
+<a:off x="4318000" y="2768600"/>
+@+ 680 14
+<a:rPr lang="bn-BD" sz="1400" dirty="0">
+@+ 695 4
+<a:t>#21 বাংলা</a:t>
+@+ 700 6
+<p:cNvPr id="24" name="#22"/>
+@+ 707 5
+<a:off x="4318000" y="3187700"/>
+@+ 647 19
+<a:t>#22 ਪੰਜਾਬੀ</a:t>
+@+ 733 6
+<p:cNvPr id="25" name="#23"/>
+@+ 740 5
+<a:off x="4318000" y="3606800"/>
+@+ 746 14
+<a:rPr lang="pa-IN" sz="1400" dirty="0">
+@+ 761 4
+<a:t>#23 ਪੰਜਾਬੀ</a:t>
+@+ 766 6
+<p:cNvPr id="26" name="#24"/>
+@+ 773 5
+<a:off x="4318000" y="4025900"/>
+@+ 746 19
+<a:t>#24 ગુજરાતી</a:t>
+@+ 799 6
+<p:cNvPr id="27" name="#25"/>
+@+ 806 5
+<a:off x="4318000" y="4445000"/>
+@+ 812 14
+<a:rPr lang="gu-IN" sz="1400" dirty="0">
+@+ 827 4
+<a:t>#25 ગુજરાતી</a:t>
+@+ 832 6
+<p:cNvPr id="28" name="#26"/>
+@+ 839 5
+<a:off x="4318000" y="4864100"/>
+@+ 812 19
+<a:t>#26 ଓଡ଼ିଆ</a:t>
+@+ 865 6
+<p:cNvPr id="29" name="#27"/>
+@+ 872 5
+<a:off x="4318000" y="5283200"/>
+@+ 878 14
+<a:rPr lang="or-IN" sz="1400" dirty="0">
+@+ 893 4
+<a:t>#27 ଓଡ଼ିଆ</a:t>
+@+ 898 6
+<p:cNvPr id="30" name="#28"/>
+@+ 905 5
+<a:off x="4318000" y="5702300"/>
+@+ 878 19
+<a:t>#28 தமிழ்</a:t>
+@+ 931 6
+<p:cNvPr id="31" name="#29"/>
+@+ 938 5
+<a:off x="4318000" y="6121400"/>
+@+ 944 14
+<a:rPr lang="ta-IN" sz="1400" dirty="0">
+@+ 959 4
+<a:t>#29 தமிழ்</a:t>
+@+ 964 4
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr/>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="#30"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="254000"/>
+<a:ext cx="3683000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr sz="1400" dirty="0">
+<a:latin typeface="Aptos"/>
+<a:ea typeface="Aptos"/>
+<a:cs typeface="Aptos"/>
+</a:rPr>
+<a:t>#30 తెలుగు</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="#31"/>
+@+ 14 5
+<a:off x="508000" y="673100"/>
+@+ 20 14
+<a:rPr lang="te-IN" sz="1400" dirty="0">
+@+ 35 4
+<a:t>#31 తెలుగు</a:t>
+@+ 40 6
+<p:cNvPr id="4" name="#32"/>
+@+ 47 5
+<a:off x="508000" y="1092200"/>
+@+ 20 19
+<a:t>#32 ಕನ್ನಡ</a:t>
+@+ 73 6
+<p:cNvPr id="5" name="#33"/>
+@+ 80 5
+<a:off x="508000" y="1511300"/>
+@+ 86 14
+<a:rPr lang="kn-IN" sz="1400" dirty="0">
+@+ 101 4
+<a:t>#33 ಕನ್ನಡ</a:t>
+@+ 106 6
+<p:cNvPr id="6" name="#34"/>
+@+ 113 5
+<a:off x="508000" y="1930400"/>
+@+ 86 19
+<a:t>#34 മലയാളം</a:t>
+@+ 139 6
+<p:cNvPr id="7" name="#35"/>
+@+ 146 5
+<a:off x="508000" y="2349500"/>
+@+ 152 14
+<a:rPr lang="ml-IN" sz="1400" dirty="0">
+@+ 167 4
+<a:t>#35 മലയാളം</a:t>
+@+ 172 6
+<p:cNvPr id="8" name="#36"/>
+@+ 179 5
+<a:off x="508000" y="2768600"/>
+@+ 152 19
+<a:t>#36 සිංහල</a:t>
+@+ 205 6
+<p:cNvPr id="9" name="#37"/>
+@+ 212 5
+<a:off x="508000" y="3187700"/>
+@+ 218 14
+<a:rPr lang="si-LK" sz="1400" dirty="0">
+@+ 233 4
+<a:t>#37 සිංහල</a:t>
+@+ 238 6
+<p:cNvPr id="10" name="#38"/>
+@+ 245 5
+<a:off x="508000" y="3606800"/>
+@+ 218 19
+<a:t>#38 ภาษาไทย</a:t>
+@+ 271 6
+<p:cNvPr id="11" name="#39"/>
+@+ 278 5
+<a:off x="508000" y="4025900"/>
+@+ 284 14
+<a:rPr lang="th-TH" sz="1400" dirty="0">
+@+ 299 4
+<a:t>#39 ภาษาไทย</a:t>
+@+ 304 6
+<p:cNvPr id="12" name="#40"/>
+@+ 311 5
+<a:off x="508000" y="4445000"/>
+@+ 284 19
+<a:t>#40 ພາສາລາວ</a:t>
+@+ 337 6
+<p:cNvPr id="13" name="#41"/>
+@+ 344 5
+<a:off x="508000" y="4864100"/>
+@+ 350 14
+<a:rPr lang="lo-LA" sz="1400" dirty="0">
+@+ 365 4
+<a:t>#41 ພາສາລາວ</a:t>
+@+ 370 6
+<p:cNvPr id="14" name="#42"/>
+@+ 377 5
+<a:off x="508000" y="5283200"/>
+@+ 350 19
+<a:t>#42 བོད་ཡིག</a:t>
+@+ 403 6
+<p:cNvPr id="15" name="#43"/>
+@+ 410 5
+<a:off x="508000" y="5702300"/>
+@+ 416 14
+<a:rPr lang="bo-CN" sz="1400" dirty="0">
+@+ 431 4
+<a:t>#43 བོད་ཡིག</a:t>
+@+ 436 6
+<p:cNvPr id="16" name="#44"/>
+@+ 443 5
+<a:off x="508000" y="6121400"/>
+@+ 416 19
+<a:t>#44 မြန်မာ</a:t>
+@+ 469 6
+<p:cNvPr id="17" name="#45"/>
+@+ 476 5
+<a:off x="4318000" y="254000"/>
+@+ 482 14
+<a:rPr lang="my-MM" sz="1400" dirty="0">
+@+ 497 4
+<a:t>#45 မြန်မာ</a:t>
+@+ 502 6
+<p:cNvPr id="18" name="#46"/>
+@+ 509 5
+<a:off x="4318000" y="673100"/>
+@+ 482 19
+<a:t>#46 ភាសាខ្មែរ</a:t>
+@+ 535 6
+<p:cNvPr id="19" name="#47"/>
+@+ 542 5
+<a:off x="4318000" y="1092200"/>
+@+ 548 14
+<a:rPr lang="km-KH" sz="1400" dirty="0">
+@+ 563 4
+<a:t>#47 ភាសាខ្មែរ</a:t>
+@+ 568 6
+<p:cNvPr id="20" name="#48"/>
+@+ 575 5
+<a:off x="4318000" y="1511300"/>
+@+ 548 19
+<a:t>#48 ქართული</a:t>
+@+ 601 6
+<p:cNvPr id="21" name="#49"/>
+@+ 608 5
+<a:off x="4318000" y="1930400"/>
+@+ 614 14
+<a:rPr lang="ka-GE" sz="1400" dirty="0">
+@+ 629 4
+<a:t>#49 ქართული</a:t>
+@+ 634 6
+<p:cNvPr id="22" name="#50"/>
+@+ 641 5
+<a:off x="4318000" y="2349500"/>
+@+ 614 19
+<a:t>#50 Հայերեն</a:t>
+@+ 667 6
+<p:cNvPr id="23" name="#51"/>
+@+ 674 5
+<a:off x="4318000" y="2768600"/>
+@+ 680 14
+<a:rPr lang="hy-AM" sz="1400" dirty="0">
+@+ 695 4
+<a:t>#51 Հայերեն</a:t>
+@+ 700 6
+<p:cNvPr id="24" name="#52"/>
+@+ 707 5
+<a:off x="4318000" y="3187700"/>
+@+ 680 19
+<a:t>#52 አማርኛ</a:t>
+@+ 733 6
+<p:cNvPr id="25" name="#53"/>
+@+ 740 5
+<a:off x="4318000" y="3606800"/>
+@+ 746 14
+<a:rPr lang="am-ET" sz="1400" dirty="0">
+@+ 761 4
+<a:t>#53 አማርኛ</a:t>
+@+ 766 6
+<p:cNvPr id="26" name="#54"/>
+@+ 773 5
+<a:off x="4318000" y="4025900"/>
+@+ 746 19
+<a:t>#54 ᏣᎳᎩ</a:t>
+@+ 799 6
+<p:cNvPr id="27" name="#55"/>
+@+ 806 5
+<a:off x="4318000" y="4445000"/>
+@+ 812 14
+<a:rPr lang="chr-Cher-US" sz="1400" dirty="0">
+@+ 827 4
+<a:t>#55 ᏣᎳᎩ</a:t>
+@+ 832 6
+<p:cNvPr id="28" name="#56"/>
+@+ 839 5
+<a:off x="4318000" y="4864100"/>
+@+ 812 19
+<a:t>#56 ᐃᓄᒃᑎᑐᑦ</a:t>
+@+ 865 6
+<p:cNvPr id="29" name="#57"/>
+@+ 872 5
+<a:off x="4318000" y="5283200"/>
+@+ 878 14
+<a:rPr lang="iu-Cans-CA" sz="1400" dirty="0">
+@+ 893 4
+<a:t>#57 ᐃᓄᒃᑎᑐᑦ</a:t>
+@+ 898 6
+<p:cNvPr id="30" name="#58"/>
+@+ 905 5
+<a:off x="4318000" y="5702300"/>
+@+ 878 19
+<a:t>#58 ᠮᠣᠩᠭᠣᠯ</a:t>
+@+ 931 6
+<p:cNvPr id="31" name="#59"/>
+@+ 938 5
+<a:off x="4318000" y="6121400"/>
+@+ 944 14
+<a:rPr lang="mn-Mong-CN" sz="1400" dirty="0">
+@+ 959 4
+<a:t>#59 ᠮᠣᠩᠭᠣᠯ</a:t>
+@+ 964 4
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr/>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="#60"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="254000"/>
+<a:ext cx="3683000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr sz="1400" dirty="0">
+<a:latin typeface="Aptos"/>
+<a:ea typeface="Aptos"/>
+<a:cs typeface="Aptos"/>
+</a:rPr>
+<a:t>#60 ꆈꌠꉙ</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="#61"/>
+@+ 14 5
+<a:off x="508000" y="673100"/>
+@+ 20 14
+<a:rPr lang="ii-CN" sz="1400" dirty="0">
+@+ 35 4
+<a:t>#61 ꆈꌠꉙ</a:t>
+@+ 40 6
+<p:cNvPr id="4" name="#62"/>
+@+ 47 5
+<a:off x="508000" y="1092200"/>
+@+ 20 19
+<a:t>#62 漢字中文</a:t>
+@+ 73 6
+<p:cNvPr id="5" name="#63"/>
+@+ 80 5
+<a:off x="508000" y="1511300"/>
+@+ 86 14
+<a:rPr lang="ja-JP" sz="1400" dirty="0">
+@+ 101 4
+<a:t>#63 漢字中文</a:t>
+@+ 106 6
+<p:cNvPr id="6" name="#64"/>
+@+ 113 5
+<a:off x="508000" y="1930400"/>
+@+ 119 14
+<a:rPr lang="zh-CN" sz="1400" dirty="0">
+@+ 134 4
+<a:t>#64 漢字中文</a:t>
+@+ 139 6
+<p:cNvPr id="7" name="#65"/>
+@+ 146 5
+<a:off x="508000" y="2349500"/>
+@+ 152 14
+<a:rPr lang="zh-TW" sz="1400" dirty="0">
+@+ 167 4
+<a:t>#65 漢字中文</a:t>
+@+ 172 6
+<p:cNvPr id="8" name="#66"/>
+@+ 179 5
+<a:off x="508000" y="2768600"/>
+@+ 185 14
+<a:rPr lang="zh-HK" sz="1400" dirty="0">
+@+ 200 4
+<a:t>#66 漢字中文</a:t>
+@+ 205 6
+<p:cNvPr id="9" name="#67"/>
+@+ 212 5
+<a:off x="508000" y="3187700"/>
+@+ 218 14
+<a:rPr lang="ko-KR" sz="1400" dirty="0">
+@+ 233 4
+<a:t>#67 漢字中文</a:t>
+@+ 238 6
+<p:cNvPr id="10" name="#68"/>
+@+ 245 5
+<a:off x="508000" y="3606800"/>
+@+ 251 14
+<a:rPr lang="en-US" sz="1400" dirty="0">
+@+ 266 4
+<a:t>#68 漢字中文</a:t>
+@+ 271 6
+<p:cNvPr id="11" name="#69"/>
+@+ 278 5
+<a:off x="508000" y="4025900"/>
+@+ 86 19
+<a:t>#69 ひらがなカタカナ</a:t>
+@+ 304 6
+<p:cNvPr id="12" name="#70"/>
+@+ 311 5
+<a:off x="508000" y="4445000"/>
+@+ 119 19
+<a:t>#70 ひらがなカタカナ</a:t>
+@+ 337 6
+<p:cNvPr id="13" name="#71"/>
+@+ 344 5
+<a:off x="508000" y="4864100"/>
+@+ 152 19
+<a:t>#71 ひらがなカタカナ</a:t>
+@+ 370 6
+<p:cNvPr id="14" name="#72"/>
+@+ 377 5
+<a:off x="508000" y="5283200"/>
+@+ 251 19
+<a:t>#72 ひらがなカタカナ</a:t>
+@+ 403 6
+<p:cNvPr id="15" name="#73"/>
+@+ 410 5
+<a:off x="508000" y="5702300"/>
+@+ 317 19
+<a:t>#73 한국어</a:t>
+@+ 436 6
+<p:cNvPr id="16" name="#74"/>
+@+ 443 5
+<a:off x="508000" y="6121400"/>
+@+ 416 19
+<a:t>#74 한국어</a:t>
+@+ 469 6
+<p:cNvPr id="17" name="#75"/>
+@+ 476 5
+<a:off x="4318000" y="254000"/>
+@+ 350 19
+<a:t>#75 한국어</a:t>
+@+ 502 6
+<p:cNvPr id="18" name="#76"/>
+@+ 509 5
+<a:off x="4318000" y="673100"/>
+@+ 449 19
+<a:t>#76 ㄅㄆㄇ</a:t>
+@+ 535 6
+<p:cNvPr id="19" name="#77"/>
+@+ 542 5
+<a:off x="4318000" y="1092200"/>
+@+ 185 19
+<a:t>#77 ㄅㄆㄇ</a:t>
+@+ 568 6
+<p:cNvPr id="20" name="#78"/>
+@+ 575 5
+<a:off x="4318000" y="1511300"/>
+@+ 383 19
+<a:t>#78 ㄅㄆㄇ</a:t>
+@+ 601 6
+<p:cNvPr id="21" name="#79"/>
+@+ 608 5
+<a:off x="4318000" y="1930400"/>
+@+ 548 19
+<a:t>#79 ，。「」</a:t>
+@+ 634 6
+<p:cNvPr id="22" name="#80"/>
+@+ 641 5
+<a:off x="4318000" y="2349500"/>
+@+ 515 19
+<a:t>#80 ，。「」</a:t>
+@+ 667 6
+<p:cNvPr id="23" name="#81"/>
+@+ 674 5
+<a:off x="4318000" y="2768600"/>
+@+ 614 19
+<a:t>#81 ，。「」</a:t>
+@+ 700 6
+<p:cNvPr id="24" name="#82"/>
+@+ 707 5
+<a:off x="4318000" y="3187700"/>
+@+ 647 19
+<a:t>#82 ＡＢＣ</a:t>
+@+ 733 6
+<p:cNvPr id="25" name="#83"/>
+@+ 740 5
+<a:off x="4318000" y="3606800"/>
+@+ 680 19
+<a:t>#83 ＡＢＣ</a:t>
+@+ 766 6
+<p:cNvPr id="26" name="#84"/>
+@+ 773 5
+<a:off x="4318000" y="4025900"/>
+@+ 746 19
+<a:t>#84 😀🎉</a:t>
+@+ 799 6
+<p:cNvPr id="27" name="#85"/>
+@+ 806 5
+<a:off x="4318000" y="4445000"/>
+@+ 812 19
+<a:t>#85 ★☎✓♠</a:t>
+@+ 832 6
+<p:cNvPr id="28" name="#86"/>
+@+ 839 5
+<a:off x="4318000" y="4864100"/>
+@+ 779 19
+<a:t>#86 ★☎✓♠</a:t>
+@+ 865 6
+<p:cNvPr id="29" name="#87"/>
+@+ 872 5
+<a:off x="4318000" y="5283200"/>
+@+ 845 19
+<a:t>#87 ←→⇒</a:t>
+@+ 898 6
+<p:cNvPr id="30" name="#88"/>
+@+ 905 5
+<a:off x="4318000" y="5702300"/>
+@+ 911 19
+<a:t>#88 ∑∫≤√</a:t>
+@+ 931 6
+<p:cNvPr id="31" name="#89"/>
+@+ 938 5
+<a:off x="4318000" y="6121400"/>
+@+ 944 19
+<a:t>#89 𝐀𝑥𝔸</a:t>
+@+ 964 4
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office
+only faces
+x pt-BR عربي Arial
+x ar-SA عربي Arial
+x fa-IR عربي Arial
+x ur-PK عربي Arial
+x pt-BR עברית Arial
+x he-IL עברית Arial
+x pt-BR ܣܘܪܝܝܐ Segoe_UI_Historic
+x syr-SY ܣܘܪܝܝܐ Segoe_UI_Historic
+x pt-BR ދވހ MV_Boli
+x dv-MV ދވހ MV_Boli
+x pt-BR हनद Nirmala_UI
+x hi-IN हनद Nirmala_UI
+x mr-IN हनद Nirmala_UI
+x ne-NP हनद Nirmala_UI
+x pt-BR বল Nirmala_UI
+x bn-IN বল Nirmala_UI
+x bn-BD বল Nirmala_UI
+x pt-BR ਪਜਬ Nirmala_UI
+x pa-IN ਪਜਬ Nirmala_UI
+x pt-BR ગજરત Nirmala_UI
+x gu-IN ગજરત Nirmala_UI
+x pt-BR ଓଡଆ Nirmala_UI
+x or-IN ଓଡଆ Nirmala_UI
+x pt-BR தமழ Nirmala_UI
+x ta-IN தமழ Nirmala_UI
+x pt-BR తలగ Nirmala_UI
+x te-IN తలగ Nirmala_UI
+x pt-BR ಕನನಡ Nirmala_UI
+x kn-IN ಕನನಡ Nirmala_UI
+x pt-BR മലയള Nirmala_UI
+x ml-IN മലയള Nirmala_UI
+x pt-BR සහල Nirmala_UI
+x si-LK සහල Nirmala_UI
+x pt-BR ภาษาไทย Leelawadee_UI
+x th-TH ภาษาไทย Leelawadee_UI
+x pt-BR ພາສາລາວ Leelawadee_UI
+x lo-LA ພາສາລາວ Leelawadee_UI
+x pt-BR བད་ཡག Microsoft_Himalaya
+x bo-CN བད་ཡག Microsoft_Himalaya
+x pt-BR မနမ Myanmar_Text
+x my-MM မနမ Myanmar_Text
+x pt-BR ភសខមរ Leelawadee_UI
+x km-KH ភសខមរ Leelawadee_UI
+x pt-BR ქართული Sylfaen
+x ka-GE ქართული Sylfaen
+x pt-BR Հայերեն Sylfaen
+x hy-AM Հայերեն Sylfaen
+x pt-BR አማርኛ Ebrima
+x am-ET አማርኛ Ebrima
+x pt-BR ᏣᎳᎩ Gadugi
+x chr-Cher-US ᏣᎳᎩ Gadugi
+x pt-BR ᐃᓄᒃᑎᑐᑦ Gadugi
+x iu-Cans-CA ᐃᓄᒃᑎᑐᑦ Gadugi
+x pt-BR ᠮᠣᠩᠭᠣᠯ Mongolian_Baiti
+x mn-Mong-CN ᠮᠣᠩᠭᠣᠯ Mongolian_Baiti
+x pt-BR ꆈꌠꉙ Microsoft_Yi_Baiti
+x ii-CN ꆈꌠꉙ Microsoft_Yi_Baiti
+x pt-BR 漢字中文 MS_Gothic
+x ja-JP 漢字中文 MS_Gothic
+x zh-CN 漢字中文 MS_Gothic
+x zh-TW 漢字中文 MS_Gothic
+x zh-HK 漢字中文 MS_Gothic
+x ko-KR 漢字中文 MS_Gothic
+x en-US 漢字中文 MS_Gothic
+x pt-BR ひらがなカタカナ MS_Gothic
+x ja-JP ひらがなカタカナ MS_Gothic
+x zh-CN ひらがなカタカナ MS_Gothic
+x ko-KR ひらがなカタカナ MS_Gothic
+x pt-BR 한국어 Malgun_Gothic
+x ko-KR 한국어 Malgun_Gothic
+x ja-JP 한국어 Malgun_Gothic
+x pt-BR ㄅㄆㄇ Microsoft_JhengHei
+x zh-TW ㄅㄆㄇ Microsoft_JhengHei
+x zh-CN ㄅㄆㄇ Microsoft_JhengHei
+x pt-BR ，。「」 MS_Gothic
+x ja-JP ，。「」 MS_Gothic
+x zh-CN ，。「」 MS_Gothic
+x pt-BR ＡＢＣ MS_Gothic
+x ja-JP ＡＢＣ MS_Gothic
+x pt-BR ★ Segoe_UI_Symbol
+x ja-JP ★ Segoe_UI_Symbol
+x pt-BR ⇒ Cambria_Math
+x pt-BR 𝐀𝑥𝔸 Cambria_Math
+
+=== set-arial
+@ ext pptx
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-aptos
+@@ 35 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 68 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 101 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 134 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 167 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 200 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 233 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 266 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 299 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 332 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 365 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 398 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 431 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 464 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 497 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 530 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 563 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 596 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 629 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 662 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 695 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 728 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 761 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 794 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 827 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 860 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 893 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 926 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 959 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 992 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-aptos
+@@ 35 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 68 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 101 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 134 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 167 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 200 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 233 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 266 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 299 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 332 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 365 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 398 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 431 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 464 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 497 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 530 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 563 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 596 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 629 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 662 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 695 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 728 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 761 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 794 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 827 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 860 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 893 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 926 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 959 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 992 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-aptos
+@@ 35 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 68 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 101 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 134 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 167 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 200 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 233 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 266 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 299 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 332 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 365 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 398 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 431 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 464 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 497 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 530 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 563 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 596 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 629 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 662 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 695 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 728 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 761 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 794 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 827 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 860 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 893 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 926 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 959 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+@@ 992 3
+<a:latin typeface="Arial"/>
+<a:ea typeface="Arial"/>
+<a:cs typeface="Arial"/>
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < set-aptos
+@@ 2 6
+@@ 47 2
+@@ 81 2
+x pt-BR ★✓ Segoe_UI_Symbol
+x ja-JP ★✓ Segoe_UI_Symbol
+
+=== set-calibri
+@ ext pptx
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-arial
+@@ 35 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 68 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 101 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 134 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 167 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 200 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 233 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 266 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 299 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 332 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 365 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 398 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 431 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 464 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 497 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 530 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 563 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 596 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 629 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 662 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 695 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 728 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 761 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 794 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 827 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 860 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 893 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 926 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 959 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 992 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-arial
+@@ 35 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 68 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 101 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 134 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 167 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 200 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 233 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 266 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 299 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 332 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 365 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 398 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 431 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 464 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 497 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 530 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 563 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 596 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 629 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 662 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 695 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 728 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 761 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 794 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 827 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 860 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 893 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 926 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 959 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 992 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-arial
+@@ 35 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 68 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 101 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 134 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 167 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 200 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 233 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 266 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 299 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 332 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 365 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 398 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 431 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 464 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 497 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 530 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 563 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 596 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 629 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 662 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 695 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 728 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 761 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 794 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 827 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 860 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 893 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 926 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 959 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+@@ 992 3
+<a:latin typeface="Calibri"/>
+<a:ea typeface="Calibri"/>
+<a:cs typeface="Calibri"/>
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < set-arial
+@@ 39 2
+
+=== set-cambria
+@ ext pptx
+@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-calibri
+@@ 35 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 68 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 101 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 134 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 167 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 200 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 233 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 266 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 299 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 332 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 365 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 398 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 431 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 464 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 497 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 530 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 563 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 596 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 629 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 662 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 695 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 728 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 761 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 794 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 827 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 860 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 893 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 926 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 959 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 992 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-calibri
+@@ 35 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 68 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 101 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 134 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 167 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 200 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 233 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 266 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 299 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 332 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 365 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 398 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 431 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 464 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 497 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 530 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 563 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 596 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 629 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 662 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 695 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 728 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 761 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 794 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 827 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 860 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 893 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 926 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 959 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 992 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-calibri
+@@ 35 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 68 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 101 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 134 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 167 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 200 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 233 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 266 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 299 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 332 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 365 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 398 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 431 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 464 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 497 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 530 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 563 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 596 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 629 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 662 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 695 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 728 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 761 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 794 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 827 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 860 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 893 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 926 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 959 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+@@ 992 3
+<a:latin typeface="Cambria"/>
+<a:ea typeface="Cambria"/>
+<a:cs typeface="Cambria"/>
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < set-arial
+@@ 2 0
+x pt-BR عربي Times_New_Roman
+x ar-SA عربي Times_New_Roman
+x fa-IR عربي Times_New_Roman
+x ur-PK عربي Times_New_Roman
+x pt-BR עברית Times_New_Roman
+x he-IL עברית Times_New_Roman
+@@ 51 11
+x pt-BR 漢字中文 Yu_Gothic
+x ja-JP 漢字中文 Yu_Gothic
+x zh-CN 漢字中文 Yu_Gothic
+x zh-TW 漢字中文 Yu_Gothic
+x zh-HK 漢字中文 Yu_Gothic
+x ko-KR 漢字中文 Yu_Gothic
+x en-US 漢字中文 Yu_Gothic
+x pt-BR ひらがなカタカナ Yu_Gothic
+x ja-JP ひらがなカタカナ Yu_Gothic
+x zh-CN ひらがなカタカナ Yu_Gothic
+x ko-KR ひらがなカタカナ Yu_Gothic
+@@ 65 8
+x pt-BR ㄅㄆㄇ SimSun
+x zh-TW ㄅㄆㄇ SimSun
+x zh-CN ㄅㄆㄇ SimSun
+x pt-BR ，。「」 Yu_Gothic
+x ja-JP ，。「」 Yu_Gothic
+x zh-CN ，。「」 Yu_Gothic
+x pt-BR ＡＢＣ Yu_Gothic
+x ja-JP ＡＢＣ Yu_Gothic
+@@ 75 1
+
+=== set-georgia
+@ ext pptx
+@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-cambria
+@@ 35 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 68 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 101 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 134 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 167 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 200 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 233 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 266 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 299 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 332 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 365 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 398 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 431 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 464 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 497 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 530 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 563 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 596 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 629 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 662 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 695 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 728 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 761 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 794 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 827 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 860 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 893 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 926 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 959 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 992 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-cambria
+@@ 35 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 68 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 101 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 134 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 167 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 200 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 233 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 266 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 299 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 332 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 365 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 398 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 431 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 464 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 497 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 530 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 563 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 596 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 629 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 662 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 695 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 728 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 761 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 794 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 827 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 860 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 893 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 926 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 959 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 992 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-cambria
+@@ 35 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 68 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 101 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 134 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 167 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 200 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 233 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 266 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 299 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 332 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 365 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 398 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 431 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 464 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 497 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 530 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 563 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 596 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 629 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 662 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 695 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 728 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 761 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 794 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 827 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 860 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 893 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 926 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 959 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+@@ 992 3
+<a:latin typeface="Georgia"/>
+<a:ea typeface="Georgia"/>
+<a:cs typeface="Georgia"/>
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < set-cambria
+@@ 47 0
+x pt-BR Հայերեն Sylfaen
+x hy-AM Հայերեն Sylfaen
+@@ 81 0
+x pt-BR ←→ Times_New_Roman
+x pt-BR ⇒ Cambria_Math
+
+=== set-times-new-roman
+@ ext pptx
+@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-georgia
+@@ 35 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 68 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 101 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 134 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 167 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 200 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 233 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 266 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 299 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 332 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 365 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 398 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 431 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 464 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 497 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 530 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 563 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 596 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 629 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 662 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 695 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 728 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 761 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 794 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 827 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 860 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 893 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 926 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 959 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 992 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-georgia
+@@ 35 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 68 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 101 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 134 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 167 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 200 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 233 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 266 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 299 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 332 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 365 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 398 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 431 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 464 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 497 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 530 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 563 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 596 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 629 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 662 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 695 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 728 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 761 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 794 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 827 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 860 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 893 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 926 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 959 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 992 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-georgia
+@@ 35 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 68 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 101 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 134 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 167 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 200 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 233 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 266 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 299 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 332 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 365 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 398 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 431 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 464 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 497 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 530 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 563 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 596 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 629 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 662 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 695 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 728 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 761 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 794 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 827 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 860 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 893 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 926 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 959 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+@@ 992 3
+<a:latin typeface="Times New Roman"/>
+<a:ea typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < set-georgia
+@@ 2 6
+@@ 47 2
+@@ 83 1
+
+=== unset-aptos
+@ ext pptx
+@ why engine: Hangul in a ja-JP run is drawn in Yu Gothic, in PowerPoint in Malgun Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-aptos
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-aptos
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-aptos
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < set-aptos
+@@ 13 3
+x hi-IN हनद Mangal
+x mr-IN हनद Mangal
+x ne-NP हनद Mangal
+@@ 17 2
+x bn-IN বল Vrinda
+x bn-BD বল Vrinda
+@@ 20 1
+x pa-IN ਪਜਬ Raavi
+@@ 22 1
+x gu-IN ગજરત Shruti
+@@ 24 1
+x or-IN ଓଡଆ Kalinga
+@@ 26 1
+x ta-IN தமழ Latha
+@@ 28 1
+x te-IN తలగ Gautami
+@@ 30 1
+x kn-IN ಕನನಡ Tunga
+@@ 32 1
+x ml-IN മലയള Kartika
+@@ 34 3
+x si-LK සහල Iskoola_Pota
+x pt-BR ภาษาไทย Angsana_New
+x th-TH ภาษาไทย Cordia_New
+@@ 38 1
+x lo-LA ພາສາລາວ DokChampa
+@@ 44 1
+x km-KH ភសខមរ DaunPenh
+@@ 60 5
+x ja-JP 漢字中文 Yu_Gothic
+x zh-CN 漢字中文 DengXian
+x zh-TW 漢字中文 PMingLiU
+x zh-HK 漢字中文 PMingLiU
+x ko-KR 漢字中文 Malgun_Gothic
+@@ 67 3
+x ja-JP ひらがなカタカナ Yu_Gothic
+x zh-CN ひらがなカタカナ DengXian
+x ko-KR ひらがなカタカナ Malgun_Gothic
+@@ 74 2
+x zh-TW ㄅㄆㄇ PMingLiU
+x zh-CN ㄅㄆㄇ DengXian
+@@ 77 2
+x ja-JP ，。「」 Yu_Gothic
+x zh-CN ，。「」 DengXian
+@@ 80 1
+x ja-JP ＡＢＣ Yu_Gothic
+@@ 82 1
+x ja-JP ★✓ Yu_Gothic
+
+=== unset-arial
+@ ext pptx
+@ why engine: Hangul in a ja-JP run is drawn in Yu Gothic, in PowerPoint in Malgun Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-arial
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-arial
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-arial
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < unset-aptos
+@@ 2 6
+@@ 47 2
+@@ 81 1
+x pt-BR ★✓ Segoe_UI_Symbol
+
+=== unset-calibri
+@ ext pptx
+@ why engine: Hangul in a ja-JP run is drawn in Yu Gothic, in PowerPoint in Malgun Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-calibri
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-calibri
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-calibri
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < unset-aptos
+@@ 45 4
+@@ 81 1
+x pt-BR ★✓ Segoe_UI_Symbol
+
+=== unset-cambria
+@ ext pptx
+@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-cambria
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-cambria
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-cambria
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < unset-aptos
+@@ 47 2
+@@ 59 1
+x pt-BR 漢字中文 Yu_Gothic
+@@ 65 2
+x en-US 漢字中文 Yu_Gothic
+x pt-BR ひらがなカタカナ Yu_Gothic
+@@ 73 1
+x pt-BR ㄅㄆㄇ SimSun
+@@ 76 1
+x pt-BR ，。「」 Yu_Gothic
+@@ 79 1
+x pt-BR ＡＢＣ Yu_Gothic
+@@ 81 1
+x pt-BR ★✓ Segoe_UI_Symbol
+@@ 83 1
+
+=== unset-georgia
+@ ext pptx
+@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-georgia
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-georgia
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-georgia
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < unset-cambria
+@@ 47 0
+x pt-BR Հայերեն Sylfaen
+x hy-AM Հայերեն Sylfaen
+@@ 81 0
+x pt-BR ←→ Times_New_Roman
+x pt-BR ⇒ Cambria_Math
+
+=== unset-times-new-roman
+@ ext pptx
+@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
+--- [Content_Types].xml = set-aptos
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = set-aptos
+--- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < set-times-new-roman
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide2.xml < set-times-new-roman
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml < set-times-new-roman
+@@ 36 2
+@@ 69 2
+@@ 102 2
+@@ 135 2
+@@ 168 2
+@@ 201 2
+@@ 234 2
+@@ 267 2
+@@ 300 2
+@@ 333 2
+@@ 366 2
+@@ 399 2
+@@ 432 2
+@@ 465 2
+@@ 498 2
+@@ 531 2
+@@ 564 2
+@@ 597 2
+@@ 630 2
+@@ 663 2
+@@ 696 2
+@@ 729 2
+@@ 762 2
+@@ 795 2
+@@ 828 2
+@@ 861 2
+@@ 894 2
+@@ 927 2
+@@ 960 2
+@@ 993 2
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- !office < unset-georgia
+@@ 47 2
+@@ 83 1
+
+=== pp-fallback
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = set-aptos
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < unset-times-new-roman
+@@ 10 411
+<p:grpSpPr>
+@@ 422 2
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+@@ 425 20
+</p:grpSpPr>
+@@ 447 1
+<p:cNvPr id="10" name="T10">
+</p:cNvPr>
+@@ 453 2
+<a:off x="254000" y="254000"/>
+<a:ext cx="7620000" cy="508000"/>
+@@ 462 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 468 2
+<a:rPr lang="en-US" sz="1200" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 471 1
+<a:t>Thai </a:t>
+@@ 473 25
+@@ 499 2
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 502 1
+<a:t>ภาษาไทย</a:t>
+@@ 504 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@@ 509 1
+<p:cNvPr id="11" name="T11">
+</p:cNvPr>
+@@ 515 2
+<a:off x="254000" y="889000"/>
+<a:ext cx="7620000" cy="508000"/>
+@@ 524 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 530 2
+<a:rPr lang="en-US" sz="1200" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 533 1
+<a:t>Hani </a:t>
+@@ 535 25
+@@ 561 2
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 564 1
+<a:t>漢字中文</a:t>
+@@ 566 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@@ 571 1
+<p:cNvPr id="12" name="T12">
+</p:cNvPr>
+@@ 577 2
+<a:off x="254000" y="1524000"/>
+<a:ext cx="7620000" cy="508000"/>
+@@ 586 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 592 2
+<a:rPr lang="en-US" sz="1200" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 595 1
+<a:t>Hang </a:t>
+@@ 597 25
+@@ 623 2
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 626 1
+<a:t>한국어</a:t>
+@@ 628 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@@ 633 1
+<p:cNvPr id="13" name="T13">
+</p:cNvPr>
+@@ 639 2
+<a:off x="254000" y="2159000"/>
+<a:ext cx="7620000" cy="508000"/>
+@@ 648 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 654 2
+<a:rPr lang="en-US" sz="1200" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 657 1
+<a:t>Deva </a:t>
+@@ 659 25
+@@ 685 2
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 688 1
+<a:t>हिन्दी</a:t>
+@@ 690 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@@ 695 1
+<p:cNvPr id="14" name="T14">
+</p:cNvPr>
+@@ 701 2
+<a:off x="254000" y="2794000"/>
+<a:ext cx="7620000" cy="508000"/>
+@@ 710 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 716 2
+<a:rPr lang="en-US" sz="1200" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 719 1
+<a:t>Arab </a:t>
+@@ 721 25
+@@ 747 2
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 750 1
+<a:t>العربية</a:t>
+@@ 752 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@@ 757 1
+<p:cNvPr id="15" name="T15">
+</p:cNvPr>
+@@ 763 2
+<a:off x="254000" y="3429000"/>
+<a:ext cx="7620000" cy="508000"/>
+@@ 772 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 778 2
+<a:rPr lang="en-US" sz="1200" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 781 1
+<a:t>Geor </a:t>
+@@ 783 25
+@@ 809 2
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 812 1
+<a:t>ქართული</a:t>
+@@ 814 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@@ 819 1
+<p:cNvPr id="16" name="T16">
+</p:cNvPr>
+@@ 825 2
+<a:off x="254000" y="4064000"/>
+<a:ext cx="7620000" cy="508000"/>
+@@ 834 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 840 2
+<a:rPr lang="en-US" sz="1200" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 843 1
+<a:t>HaniJa </a:t>
+@@ 845 25
+@@ 871 2
+<a:rPr lang="ja-JP" sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 874 1
+<a:t>漢字中文</a:t>
+@@ 876 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@@ 881 1
+<p:cNvPr id="17" name="T17">
+</p:cNvPr>
+@@ 887 2
+<a:off x="254000" y="4699000"/>
+<a:ext cx="7620000" cy="508000"/>
+@@ 896 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 902 2
+<a:rPr lang="en-US" sz="1200" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 905 1
+<a:t>ThaiTh </a:t>
+@@ 907 25
+@@ 933 2
+<a:rPr lang="th-TH" sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+@@ 936 1
+<a:t>ภาษาไทย</a:t>
+@@ 938 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < unset-times-new-roman
+@@ 2 33
+@@ 36 9
+x pt-BR 漢字中文 MS_Gothic
+x pt-BR 한국어 Malgun_Gothic
+x pt-BR हनद Nirmala_UI
+x pt-BR العربية Arial
+@@ 46 12
+@@ 59 24
+x th-TH ภาษาไทย Cordia_New

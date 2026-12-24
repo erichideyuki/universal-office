@@ -1,0 +1,738 @@
+uo-corpus 1
+
+=== tst-header-cant
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 61 1
+<w:style w:type="table" w:customStyle="1" w:styleId="TabEstilo">
+<w:name w:val="Tab Estilo"/>
+@+ 50 3
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@+ 58 2
+<w:trPr>
+<w:cantSplit/>
+</w:trPr>
+<w:tblStylePr w:type="firstRow">
+<w:rPr>
+<w:b/>
+</w:rPr>
+<w:trPr>
+<w:tblHeader/>
+</w:trPr>
+</w:tblStylePr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Introducao 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Introducao 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">Introducao 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">Introducao 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">Introducao 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">Introducao 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Introducao 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">Introducao 8 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblStyle w:val="TabEstilo"/>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Sigla</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Definicao Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 54 7
+<w:t xml:space="preserve">Linha 1</w:t>
+@+ 62 9
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@+ 72 11
+<w:t xml:space="preserve">Linha 2</w:t>
+@+ 84 9
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@+ 94 11
+<w:t xml:space="preserve">Linha 3</w:t>
+@+ 106 9
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço.</w:t>
+@+ 116 11
+<w:t xml:space="preserve">Linha 4</w:t>
+@+ 128 9
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+@+ 138 11
+<w:t xml:space="preserve">Linha 5</w:t>
+@+ 150 9
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@+ 160 11
+<w:t xml:space="preserve">Linha 6</w:t>
+@+ 172 9
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão.</w:t>
+@+ 182 11
+<w:t xml:space="preserve">Linha 7</w:t>
+@+ 194 9
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro.</w:t>
+@+ 204 11
+<w:t xml:space="preserve">Linha 8</w:t>
+@+ 216 9
+<w:t xml:space="preserve">Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento.</w:t>
+@+ 226 11
+<w:t xml:space="preserve">Linha 9</w:t>
+@+ 238 9
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@+ 248 11
+<w:t xml:space="preserve">Linha 10</w:t>
+@+ 260 9
+<w:t xml:space="preserve">Os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório.</w:t>
+@+ 270 11
+<w:t xml:space="preserve">Linha 11</w:t>
+@+ 282 9
+<w:t xml:space="preserve">As em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em.</w:t>
+@+ 292 11
+<w:t xml:space="preserve">Linha 12</w:t>
+@+ 304 9
+<w:t xml:space="preserve">Não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável.</w:t>
+@+ 314 11
+<w:t xml:space="preserve">Linha 13</w:t>
+@+ 326 9
+<w:t xml:space="preserve">Procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação.</w:t>
+@+ 336 11
+<w:t xml:space="preserve">Linha 14</w:t>
+@+ 348 9
+<w:t xml:space="preserve">Execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+@+ 358 11
+<w:t xml:space="preserve">Linha 15</w:t>
+@+ 370 9
+<w:t xml:space="preserve">Operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não.</w:t>
+@+ 380 11
+<w:t xml:space="preserve">Linha 16</w:t>
+@+ 392 9
+<w:t xml:space="preserve">Controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento.</w:t>
+@+ 402 11
+<w:t xml:space="preserve">Linha 17</w:t>
+@+ 414 9
+<w:t xml:space="preserve">Área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@+ 424 11
+<w:t xml:space="preserve">Linha 18</w:t>
+@+ 436 9
+<w:t xml:space="preserve">Técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo.</w:t>
+@+ 446 11
+<w:t xml:space="preserve">Linha 19</w:t>
+@+ 458 9
+<w:t xml:space="preserve">Gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+@+ 468 11
+<w:t xml:space="preserve">Linha 20</w:t>
+@+ 480 9
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa.</w:t>
+@+ 490 11
+<w:t xml:space="preserve">Linha 21</w:t>
+@+ 502 9
+<w:t xml:space="preserve">Último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os.</w:t>
+@+ 512 11
+<w:t xml:space="preserve">Linha 22</w:t>
+@+ 524 9
+<w:t xml:space="preserve">Período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será.</w:t>
+@+ 534 11
+<w:t xml:space="preserve">Linha 23</w:t>
+@+ 546 9
+<w:t xml:space="preserve">Relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo.</w:t>
+@+ 556 11
+<w:t xml:space="preserve">Linha 24</w:t>
+@+ 568 9
+<w:t xml:space="preserve">É empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade.</w:t>
+@+ 578 11
+<w:t xml:space="preserve">Linha 25</w:t>
+@+ 590 9
+<w:t xml:space="preserve">À período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução.</w:t>
+@+ 600 11
+<w:t xml:space="preserve">Linha 26</w:t>
+@+ 612 9
+<w:t xml:space="preserve">O análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados.</w:t>
+@+ 622 11
+<w:t xml:space="preserve">Linha 27</w:t>
+@+ 634 9
+<w:t xml:space="preserve">De é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é.</w:t>
+@+ 644 11
+<w:t xml:space="preserve">Linha 28</w:t>
+@+ 656 9
+<w:t xml:space="preserve">Para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma.</w:t>
+@+ 666 11
+<w:t xml:space="preserve">Linha 29</w:t>
+@+ 678 9
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica.</w:t>
+@+ 688 11
+<w:t xml:space="preserve">Linha 30</w:t>
+@+ 700 9
+<w:t xml:space="preserve">Conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise.</w:t>
+@+ 710 11
+<w:t xml:space="preserve">Linha 31</w:t>
+@+ 722 9
+<w:t xml:space="preserve">Processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+@+ 732 11
+<w:t xml:space="preserve">Linha 32</w:t>
+@+ 744 9
+<w:t xml:space="preserve">Cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+@+ 754 11
+<w:t xml:space="preserve">Linha 33</w:t>
+@+ 766 9
+<w:t xml:space="preserve">Responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período.</w:t>
+@+ 776 11
+<w:t xml:space="preserve">Linha 34</w:t>
+@+ 788 9
+<w:t xml:space="preserve">Informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@+ 798 11
+<w:t xml:space="preserve">Linha 35</w:t>
+@+ 810 9
+<w:t xml:space="preserve">Será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@+ 820 11
+<w:t xml:space="preserve">Linha 36</w:t>
+@+ 832 9
+<w:t xml:space="preserve">Contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+@+ 842 11
+<w:t xml:space="preserve">Linha 37</w:t>
+@+ 854 9
+<w:t xml:space="preserve">Atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@+ 864 11
+<w:t xml:space="preserve">Linha 38</w:t>
+@+ 876 9
+<w:t xml:space="preserve">Segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+@+ 886 11
+<w:t xml:space="preserve">Linha 39</w:t>
+@+ 898 9
+<w:t xml:space="preserve">Dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@+ 908 11
+<w:t xml:space="preserve">Linha 40</w:t>
+@+ 920 9
+<w:t xml:space="preserve">Serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último.</w:t>
+@+ 930 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 160.47 9.96 Introducao1Hxg
+l 91.7 = = = Introducao2Hxg
+l 103.22 = = = Introducao3Hxg
+l 114.74 = = = Introducao4Hxg
+l 126.26 = = = Introducao5Hxg
+l 137.66 = = = Introducao6Hxg
+l 149.18 = = = Introducao7Hxg
+l 160.7 = = = Introducao8Hxg
+l 172.7 = 251.02 = SiglaDefinicaoHxg b
+l 184.7 = 467.48 = Linha1Empresasegurançaoperaçãonãodocumentooanáliseserviço
+l 196.22 185.09 482.95 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 207.74 = 285.19 = responsávelconforme.
+l 219.74 85.1 462.4 = Linha2Aprovaçãogestãocontroleresponsávelconformecomregistro
+l 231.14 185.09 465.68 = últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 242.66 = 476.79 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 254.18 = 319.74 = empresasegurançaoperação.
+l 266.21 85.1 481.87 = Linha3Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 277.73 185.09 475.67 = gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 289.25 = 483.7 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 300.77 = 436.36 = àperíododadoscontratoprocedimentoosdeéempresa
+l 312.17 = 427.04 = segurançaoperaçãonãodocumentooanáliseserviço.
+l 324.17 85.1 447.9 = Linha4Registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 335.69 185.09 435.67 = atendimentoinformaçãoasemàperíododadoscontrato
+l 347.21 = 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 358.73 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 370.25 = 471.09 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 381.77 = 444.05 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 393.17 = 332.43 = atendimentoinformaçãoasemà.
+l 405.17 85.1 473.06 = Linha5Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 416.69 185.09 444.05 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 428.21 = 294.06 = atendimentoinformação.
+l 440.23 85.1 455.2 = Linha6Querelatórioprazoatendimentoinformaçãoasemàperíodo
+l 451.75 185.09 440.69 = dadoscontratoprocedimentoosdeéempresasegurança
+l 463.27 = 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 474.67 = 378.5 = processoparaqualidadeaprovaçãogestão.
+l 486.67 85.1 467.96 = Linha7Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 498.19 185.09 435.67 = atendimentoinformaçãoasemàperíododadoscontrato
+l 509.71 = 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 521.23 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 532.75 = 471.08 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 544.27 = 220.21 = registro.
+l 556.27 85.1 453.99 = Linha8Emàperíododadoscontratoprocedimentoosdeéempresa
+l 567.67 185.09 447.41 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 579.19 = 460.16 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 590.71 = 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 602.23 = 483.04 = querelatórioprazoatendimentoinformaçãoasemàperíododados
+l 613.75 = 474.57 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 625.3 = 236.29 = documento.
+l 637.3 85.1 476.86 = Linha9Umaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 648.7 185.09 443.01 = dadoscontratoprocedimentoosdeéempresasegurança.
+l 660.7 85.1 469.56 = Linha10Osdeéempresasegurançaoperaçãonãodocumentooanálise
+l 672.22 185.09 479.01 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 683.74 = 464.95 = controleresponsávelconformecomregistroúltimotécnicaserá
+l 695.26 = 296.34 = clienteumaquerelatório.
+l 707.26 85.1 467.34 = Linha11Asemàperíododadoscontratoprocedimentoosdeéempresa
+l 718.78 185.09 447.41 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 730.18 = 460.16 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 741.7 = 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 753.22 = 410.31 = querelatórioprazoatendimentoinformaçãoasem.
+o path 85.1 162.86 185.09 163.34
+o path 185.09 = 185.57 =
+o path 185.57 = 485.14 =
+o path 85.1 174.86 185.09 175.34
+@+ 63 2
+o path 85.1 209.9 185.09 210.38
+@+ 66 2
+o path 85.1 256.34 185.09 256.82
+@+ 69 2
+o path 85.1 314.33 185.09 314.81
+@+ 72 2
+o path 85.1 395.33 185.09 395.81
+@+ 75 2
+o path 85.1 430.37 185.09 430.85
+@+ 78 2
+o path 85.1 476.83 185.09 477.31
+@+ 81 2
+o path 85.1 546.43 185.09 546.91
+@+ 84 2
+o path 85.1 627.46 185.09 627.94
+@+ 87 2
+o path 85.1 650.86 185.09 651.34
+@+ 90 2
+o path 85.1 697.42 185.09 697.9
+@+ 93 2
+o path 84.38 755.38 185.08 755.86
+o path 184.34 = 184.82 =
+o path 184.82 = 485.13 =
+page 595.32 841.92
+l 80.64 85.1 251.02 = SiglaDefinicaoHxg b
+l 92.66 = 466.68 = Linha12Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 104.18 185.09 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 115.7 = 444.05 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 127.22 = 435.67 = atendimentoinformaçãoasemàperíododadoscontrato
+l 138.74 = 435.91 = procedimentoosdeéempresasegurançaoperaçãonão
+l 150.26 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 161.66 = 407.45 = qualidadeaprovaçãogestãocontroleresponsável.
+l 173.66 85.1 436.93 = Linha13Procedimentoosdeéempresasegurançaoperaçãonão
+l 185.18 185.09 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 196.7 = 279.68 = qualidadeaprovação.
+l 208.7 85.1 461.27 = Linha14Execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 220.22 185.09 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 231.74 = 482.99 = querelatórioprazoatendimentoinformaçãoasemàperíododados
+l 243.14 = 313.63 = contratoprocedimentoosde.
+l 255.14 85.1 445.76 = Linha15Operaçãonãodocumentooanáliseserviçoáreaexecução
+l 266.69 185.09 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 278.21 = 482.35 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 289.73 = 463.46 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 301.25 = 438.1 = procedimentoosdeéempresasegurançaoperaçãonão.
+l 313.25 85.1 467.23 = Linha16Controleresponsávelconformecomregistroúltimotécnicaserá
+l 324.77 185.09 470.09 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 336.17 = 477.4 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 347.69 = 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 359.21 = 471.06 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 370.73 = 482.35 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 382.25 = 269.64 = prazoatendimento.
+l 394.25 85.1 484.04 = Linha17Áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 405.77 185.09 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 417.17 = 203.55 = que.
+l 429.17 85.1 439.67 = Linha18Técnicaseráclienteumaquerelatórioprazoatendimento
+l 440.71 185.09 476.79 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 452.23 = 466.39 = empresasegurançaoperaçãonãodocumentooanáliseserviço
+l 463.75 = 295.76 = áreaexecuçãoprocesso.
+l 475.75 85.1 477.81 = Linha19Gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 487.27 185.09 483.7 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 498.67 = 436.36 = àperíododadoscontratoprocedimentoosdeéempresa
+l 510.19 = 447.41 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 521.71 = 462.53 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+l 533.71 85.1 464.61 = Linha20Prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 545.23 185.09 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 556.75 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 568.27 = 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 579.67 = 444.16 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 591.19 = 435.67 = atendimentoinformaçãoasemàperíododadoscontrato
+l 602.71 = 324.79 = procedimentoosdeéempresa.
+l 614.71 85.1 467.37 = Linha21Últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 626.26 185.09 456.89 = informaçãoasemàperíododadoscontratoprocedimentoos.
+l 638.26 85.1 478.49 = Linha22Períododadoscontratoprocedimentoosdeéempresasegurança
+l 649.78 185.09 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 661.3 = 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 672.7 = 372.34 = conformecomregistroúltimotécnicaserá.
+l 684.7 85.1 467.3 = Linha23Relatórioprazoatendimentoinformaçãoasemàperíododados
+l 696.22 185.09 474.57 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 707.74 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 719.26 = 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 730.78 = 446.38 = registroúltimotécnicaseráclienteumaquerelatórioprazo.
+o path 85.1 70.8 185.09 71.28
+@+ 96 2
+o path 85.1 82.8 185.09 83.28
+@+ 160 2
+o path 85.1 163.82 185.09 164.3
+@+ 163 2
+o path 85.1 198.86 185.09 199.34
+@+ 166 2
+o path 85.1 245.3 185.09 245.78
+@+ 169 2
+o path 85.1 303.41 185.09 303.89
+@+ 172 2
+o path 85.1 384.41 185.09 384.89
+@+ 175 2
+o path 85.1 419.33 185.09 419.81
+@+ 178 2
+o path 85.1 465.91 185.09 466.39
+@+ 181 2
+o path 85.1 523.87 185.09 524.35
+@+ 184 2
+o path 85.1 604.87 185.09 605.35
+@+ 187 2
+o path 85.1 628.42 185.09 628.9
+@+ 190 2
+o path 85.1 674.86 185.09 675.34
+@+ 193 2
+o path 84.38 732.94 185.08 733.42
+@+ 99 4
+l 92.66 = 475.59 = Linha24Éempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 104.18 185.09 482.95 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 115.7 = 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 127.22 = 482.99 = querelatórioprazoatendimentoinformaçãoasemàperíododados
+l 138.74 = 474.57 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 150.26 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 161.66 = 230.27 = qualidade.
+l 173.66 85.1 437.43 = Linha25Àperíododadoscontratoprocedimentoosdeéempresa
+l 185.18 185.09 447.41 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 196.7 = 229.67 = execução.
+l 208.7 85.1 441.77 = Linha26Oanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 220.22 185.09 461.15 = aprovaçãogestãocontroleresponsávelconformecomregistro
+l 231.74 = 465.68 = últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 243.14 = 341.33 = informaçãoasemàperíododados.
+l 255.14 85.1 455.68 = Linha27Deéempresasegurançaoperaçãonãodocumentooanálise
+l 266.69 185.09 479.01 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 278.21 = 464.95 = controleresponsávelconformecomregistroúltimotécnicaserá
+l 289.73 = 470.09 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 301.25 = 388.59 = períododadoscontratoprocedimentoosdeé.
+l 313.25 85.1 473.45 = Linha28Paraqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 324.77 185.09 465.56 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 336.17 = 435.67 = atendimentoinformaçãoasemàperíododadoscontrato
+l 347.69 = 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 359.21 = 445.77 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 370.73 = 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 382.25 = 360.12 = registroúltimotécnicaseráclienteuma.
+l 394.25 85.1 447.29 = Linha29Documentooanáliseserviçoáreaexecuçãoprocessopara
+l 405.77 185.09 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 417.17 = 284.11 = registroúltimotécnica.
+l 429.17 85.1 445.65 = Linha30Conformecomregistroúltimotécnicaseráclienteumaque
+l 440.71 185.09 463.42 = relatórioprazoatendimentoinformaçãoasemàperíododados
+l 452.23 = 474.57 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 463.75 = 279.11 = documentooanálise.
+l 475.75 85.1 472.09 = Linha31Processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 487.27 185.09 482.35 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 498.67 = 463.46 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 510.19 = 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 521.71 = 448.06 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+l 533.71 85.1 472.39 = Linha32Clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 545.23 185.09 477.4 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 556.75 = 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 568.27 = 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 579.67 = 482.39 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 591.19 = 463.46 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 602.71 = 247.47 = procedimento.
+l 614.71 85.1 462.27 = Linha33Responsávelconformecomregistroúltimotécnicaserácliente
+l 626.26 185.09 477.46 = umaquerelatórioprazoatendimentoinformaçãoasemàperíodo.
+l 638.26 85.1 477.39 = Linha34Informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 649.78 185.09 466.39 = empresasegurançaoperaçãonãodocumentooanáliseserviço
+l 661.3 = 482.95 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 672.7 = 306.99 = responsávelconformecom.
+l 684.7 85.1 469 = Linha35Seráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 696.22 185.09 452.88 = emàperíododadoscontratoprocedimentoosdeéempresa
+l 707.74 = 447.41 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 719.26 = 460.16 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 730.78 = 460.76 = responsávelconformecomregistroúltimotécnicaserácliente.
+@+ 159 44
+l 92.66 = 476.71 = Linha36Contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 104.18 185.09 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 115.7 = 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 127.22 = 444.05 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 138.74 = 435.73 = atendimentoinformaçãoasemàperíododadoscontrato
+l 150.26 = 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 161.66 = 336.29 = documentooanáliseserviçoárea.
+l 173.66 85.1 436.91 = Linha37Atendimentoinformaçãoasemàperíododadoscontrato
+l 185.18 185.09 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 196.7 = 244.7 = documentoo.
+l 208.7 85.1 448.98 = Linha38Segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 220.22 185.09 460.16 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 231.74 = 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 243.14 = 393.61 = querelatórioprazoatendimentoinformaçãoas.
+l 255.14 85.1 442.28 = Linha39Dadoscontratoprocedimentoosdeéempresasegurança
+l 266.69 185.09 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 278.21 = 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 289.73 = 482.35 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 301.25 = 465.74 = prazoatendimentoinformaçãoasemàperíododadoscontrato.
+l 313.25 85.1 480.64 = Linha40Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 324.77 185.09 464.95 = controleresponsávelconformecomregistroúltimotécnicaserá
+l 336.17 = 470.09 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 347.69 = 477.4 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 359.21 = 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 370.73 = 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 382.25 = 315.76 = conformecomregistroúltimo.
+l 394.25 85.1 121.51 = FimHxg
+@+ 259 18
+o path 84.38 384.41 185.08 384.89
+@+ 299 2
+
+=== tst-nofirstrow
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tst-header-cant
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tst-header-cant
+@@ 48 1
+<w:tblLook w:val="0400" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+--- !office < tst-header-cant
+@@ 11 1
+l 172.7 = 246.55 = SiglaDefinicaoHxg
+@@ 102 57
+l 80.64 85.1 466.68 = Linha12Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 92.18 185.09 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 103.7 = 444.05 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 115.22 = 435.67 = atendimentoinformaçãoasemàperíododadoscontrato
+l 126.74 = 435.91 = procedimentoosdeéempresasegurançaoperaçãonão
+l 138.26 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 149.66 = 407.45 = qualidadeaprovaçãogestãocontroleresponsável.
+l 161.66 85.1 436.93 = Linha13Procedimentoosdeéempresasegurançaoperaçãonão
+l 173.18 185.09 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 184.7 = 279.68 = qualidadeaprovação.
+l 196.7 85.1 461.27 = Linha14Execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 208.22 185.09 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 219.74 = 482.99 = querelatórioprazoatendimentoinformaçãoasemàperíododados
+l 231.14 = 313.63 = contratoprocedimentoosde.
+l 243.14 85.1 445.76 = Linha15Operaçãonãodocumentooanáliseserviçoáreaexecução
+l 254.66 185.09 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 266.21 = 482.35 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 277.73 = 463.46 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 289.25 = 438.1 = procedimentoosdeéempresasegurançaoperaçãonão.
+l 301.25 85.1 467.23 = Linha16Controleresponsávelconformecomregistroúltimotécnicaserá
+l 312.77 185.09 470.09 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 324.17 = 477.4 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 335.69 = 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 347.21 = 471.06 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 358.73 = 482.35 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 370.25 = 269.64 = prazoatendimento.
+l 382.25 85.1 484.04 = Linha17Áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 393.77 185.09 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 405.17 = 203.55 = que.
+l 417.17 85.1 439.67 = Linha18Técnicaseráclienteumaquerelatórioprazoatendimento
+l 428.69 185.09 476.79 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 440.23 = 466.39 = empresasegurançaoperaçãonãodocumentooanáliseserviço
+l 451.75 = 295.76 = áreaexecuçãoprocesso.
+l 463.75 85.1 477.81 = Linha19Gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 475.27 185.09 483.7 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 486.67 = 436.36 = àperíododadoscontratoprocedimentoosdeéempresa
+l 498.19 = 447.41 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 509.71 = 462.53 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole.
+l 521.71 85.1 464.61 = Linha20Prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 533.23 185.09 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 544.75 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 556.27 = 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 567.67 = 444.16 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 579.19 = 435.67 = atendimentoinformaçãoasemàperíododadoscontrato
+l 590.71 = 324.79 = procedimentoosdeéempresa.
+l 602.71 85.1 467.37 = Linha21Últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 614.23 185.09 456.89 = informaçãoasemàperíododadoscontratoprocedimentoos.
+l 626.26 85.1 478.49 = Linha22Períododadoscontratoprocedimentoosdeéempresasegurança
+l 637.78 185.09 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 649.3 = 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 660.7 = 372.34 = conformecomregistroúltimotécnicaserá.
+l 672.7 85.1 467.3 = Linha23Relatórioprazoatendimentoinformaçãoasemàperíododados
+l 684.22 185.09 474.57 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 695.74 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 707.26 = 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 718.78 = 446.38 = registroúltimotécnicaseráclienteumaquerelatórioprazo.
+@@ 162 4
+o path 85.1 151.82 185.09 152.3
+@@ 168 1
+o path 85.1 186.86 185.09 187.34
+@@ 171 1
+o path 85.1 233.3 185.09 233.78
+@@ 174 1
+o path 85.1 291.41 185.09 291.89
+@@ 177 1
+o path 85.1 372.41 185.09 372.89
+@@ 180 1
+o path 85.1 407.33 185.09 407.81
+@@ 183 1
+o path 85.1 453.91 185.09 454.39
+@@ 186 1
+o path 85.1 511.87 185.09 512.35
+@@ 189 1
+o path 85.1 592.87 185.09 593.35
+@@ 192 1
+o path 85.1 616.39 185.09 616.87
+@@ 195 1
+o path 85.1 662.86 185.09 663.34
+@@ 198 1
+o path 84.38 720.94 185.08 721.42
+@@ 202 57
+l 80.64 85.1 475.59 = Linha24Éempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 92.18 185.09 482.95 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 103.7 = 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 115.22 = 482.99 = querelatórioprazoatendimentoinformaçãoasemàperíododados
+l 126.74 = 474.57 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 138.26 = 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 149.66 = 230.27 = qualidade.
+l 161.66 85.1 437.43 = Linha25Àperíododadoscontratoprocedimentoosdeéempresa
+l 173.18 185.09 447.41 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 184.7 = 229.67 = execução.
+l 196.7 85.1 441.77 = Linha26Oanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 208.22 185.09 461.15 = aprovaçãogestãocontroleresponsávelconformecomregistro
+l 219.74 = 465.68 = últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 231.14 = 341.33 = informaçãoasemàperíododados.
+l 243.14 85.1 455.68 = Linha27Deéempresasegurançaoperaçãonãodocumentooanálise
+l 254.66 185.09 479.01 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 266.21 = 464.95 = controleresponsávelconformecomregistroúltimotécnicaserá
+l 277.73 = 470.09 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 289.25 = 388.59 = períododadoscontratoprocedimentoosdeé.
+l 301.25 85.1 473.45 = Linha28Paraqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 312.77 185.09 465.56 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 324.17 = 435.67 = atendimentoinformaçãoasemàperíododadoscontrato
+l 335.69 = 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 347.21 = 445.77 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 358.73 = 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 370.25 = 360.12 = registroúltimotécnicaseráclienteuma.
+l 382.25 85.1 447.29 = Linha29Documentooanáliseserviçoáreaexecuçãoprocessopara
+l 393.77 185.09 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 405.17 = 284.11 = registroúltimotécnica.
+l 417.17 85.1 445.65 = Linha30Conformecomregistroúltimotécnicaseráclienteumaque
+l 428.69 185.09 463.42 = relatórioprazoatendimentoinformaçãoasemàperíododados
+l 440.23 = 474.57 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 451.75 = 279.11 = documentooanálise.
+l 463.75 85.1 472.09 = Linha31Processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 475.27 185.09 482.35 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 486.67 = 463.46 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 498.19 = 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 509.71 = 448.06 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+l 521.71 85.1 472.39 = Linha32Clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 533.23 185.09 477.4 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 544.75 = 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 556.27 = 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 567.67 = 482.39 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 579.19 = 463.46 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 590.71 = 247.47 = procedimento.
+l 602.71 85.1 462.27 = Linha33Responsávelconformecomregistroúltimotécnicaserácliente
+l 614.23 185.09 477.46 = umaquerelatórioprazoatendimentoinformaçãoasemàperíodo.
+l 626.26 85.1 477.39 = Linha34Informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 637.78 185.09 466.39 = empresasegurançaoperaçãonãodocumentooanáliseserviço
+l 649.3 = 482.95 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 660.7 = 306.99 = responsávelconformecom.
+l 672.7 85.1 469 = Linha35Seráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 684.22 185.09 452.88 = emàperíododadoscontratoprocedimentoosdeéempresa
+l 695.74 = 447.41 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 707.26 = 460.16 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 718.78 = 460.76 = responsávelconformecomregistroúltimotécnicaserácliente.
+@@ 262 4
+o path 85.1 151.82 185.09 152.3
+@@ 268 1
+o path 85.1 186.86 185.09 187.34
+@@ 271 1
+o path 85.1 233.3 185.09 233.78
+@@ 274 1
+o path 85.1 291.41 185.09 291.89
+@@ 277 1
+o path 85.1 372.41 185.09 372.89
+@@ 280 1
+o path 85.1 407.33 185.09 407.81
+@@ 283 1
+o path 85.1 453.91 185.09 454.39
+@@ 286 1
+o path 85.1 511.87 185.09 512.35
+@@ 289 1
+o path 85.1 592.87 185.09 593.35
+@@ 292 1
+o path 85.1 616.39 185.09 616.87
+@@ 295 1
+o path 85.1 662.86 185.09 663.34
+@@ 298 1
+o path 84.38 720.94 185.08 721.42
+@@ 302 28
+l 80.64 85.1 476.71 = Linha36Contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 92.18 185.09 445.7 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 103.7 = 470.9 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 115.22 = 444.05 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 126.74 = 435.73 = atendimentoinformaçãoasemàperíododadoscontrato
+l 138.26 = 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 149.66 = 336.29 = documentooanáliseserviçoárea.
+l 161.66 85.1 436.91 = Linha37Atendimentoinformaçãoasemàperíododadoscontrato
+l 173.18 185.09 435.83 = procedimentoosdeéempresasegurançaoperaçãonão
+l 184.7 = 244.7 = documentoo.
+l 196.7 85.1 448.98 = Linha38Segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 208.22 185.09 460.16 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 219.74 = 480.56 = responsávelconformecomregistroúltimotécnicaseráclienteuma
+l 231.14 = 393.61 = querelatórioprazoatendimentoinformaçãoas.
+l 243.14 85.1 442.28 = Linha39Dadoscontratoprocedimentoosdeéempresasegurança
+l 254.66 185.09 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 266.21 = 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 277.73 = 482.35 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 289.25 = 465.74 = prazoatendimentoinformaçãoasemàperíododadoscontrato.
+l 301.25 85.1 480.64 = Linha40Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 312.77 185.09 464.95 = controleresponsávelconformecomregistroúltimotécnicaserá
+l 324.17 = 470.09 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 335.69 = 477.4 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 347.21 = 443.64 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 358.73 = 471.02 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 370.25 = 315.76 = conformecomregistroúltimo.
+l 382.25 85.1 121.51 = FimHxg
+@@ 333 4
+o path 85.1 151.82 185.09 152.3
+@@ 339 1
+o path 85.1 186.86 185.09 187.34
+@@ 342 1
+o path 85.1 233.3 185.09 233.78
+@@ 345 1
+o path 85.1 291.41 185.09 291.89
+@@ 348 1
+o path 84.38 372.41 185.08 372.89

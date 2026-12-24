@@ -1,0 +1,288 @@
+uo-corpus 1
+
+=== pf-break-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">Linha 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">Linha 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">Linha 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">Linha 6 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 54 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Linha 55 Hxg</w:t>
+@+ 46 4
+<w:br w:type="page"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">Depois 2</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 143.17 11.04 Linha1Hxg
+l 93.86 = = = Linha2Hxg
+l 106.46 = = = Linha3Hxg
+l 119.18 = = = Linha4Hxg
+l 131.78 = = = Linha5Hxg
+l 144.38 = = = Linha6Hxg
+l 157.1 = = = Linha7Hxg
+l 169.7 = = = Linha8Hxg
+l 182.42 = = = Linha9Hxg
+l 195.02 = 149.29 = Linha10Hxg
+l 207.62 = = = Linha11Hxg
+l 220.34 = = = Linha12Hxg
+l 232.94 = = = Linha13Hxg
+l 245.66 = = = Linha14Hxg
+l 258.26 = = = Linha15Hxg
+l 271.01 = = = Linha16Hxg
+l 283.61 = = = Linha17Hxg
+l 296.21 = = = Linha18Hxg
+l 308.93 = = = Linha19Hxg
+l 321.53 = = = Linha20Hxg
+l 334.25 = = = Linha21Hxg
+l 346.85 = = = Linha22Hxg
+l 359.45 = = = Linha23Hxg
+l 372.17 = = = Linha24Hxg
+l 384.77 = = = Linha25Hxg
+l 397.49 = = = Linha26Hxg
+l 410.09 = = = Linha27Hxg
+l 422.69 = = = Linha28Hxg
+l 435.41 = = = Linha29Hxg
+l 448.03 = = = Linha30Hxg
+l 460.75 = = = Linha31Hxg
+l 473.35 = = = Linha32Hxg
+l 485.95 = = = Linha33Hxg
+l 498.67 = = = Linha34Hxg
+l 511.27 = = = Linha35Hxg
+l 523.99 = = = Linha36Hxg
+l 536.59 = = = Linha37Hxg
+l 549.31 = = = Linha38Hxg
+l 561.91 = = = Linha39Hxg
+l 574.51 = = = Linha40Hxg
+l 587.23 = = = Linha41Hxg
+l 599.83 = = = Linha42Hxg
+l 612.55 = = = Linha43Hxg
+l 625.18 = = = Linha44Hxg
+l 637.78 = = = Linha45Hxg
+l 650.5 = = = Linha46Hxg
+l 663.1 = = = Linha47Hxg
+l 675.82 = = = Linha48Hxg
+l 688.42 = = = Linha49Hxg
+l 701.02 = = = Linha50Hxg
+l 713.74 = = = Linha51Hxg
+l 726.34 = = = Linha52Hxg
+l 739.06 = = = Linha53Hxg
+l 751.66 = = = Linha54Hxg
+l 764.26 = = = Linha55Hxg
+page 595.32 841.92
+l 81.12 = 134.67 = TextoHxg
+l 93.86 = 141.25 = DepoisHxg
+l 106.46 = 127.97 = Depois2
+
+=== pf-only-break-big
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-break-text
+@@ 275 5
+<w:pPr>
+<w:rPr>
+<w:sz w:val="48"/>
+</w:rPr>
+</w:pPr>
+@@ 282 3
+--- !office < pf-break-text
+@@ 57 1
+@@ 59 3
+page 595.32 841.92
+l 81.12 = 141.25 = DepoisHxg
+l 93.86 = 127.97 = Depois2
+
+=== pf-only-break-fits
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-only-break-big
+@@ 256 25
+--- !office < pf-only-break-big
+@@ 53 5
+
+=== pf-only-break
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-break-text
+@@ 283 3
+--- !office < pf-only-break-big
+@@ 57 0
+l 764.26 = = = Linha55Hxg
+
+=== pf-text-break
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pf-only-break
+@@ 281 0
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+<w:r>
+--- !office < pf-only-break
+@@ 59 0
+l 81.12 = 125.4 = FimHxg
+@@ 60 1
+l = = 141.25 = DepoisHxg
+
+=== pf14-break-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = pf-break-text
+--- !office = pf-break-text
+
+=== pf14-only-break
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = pf-only-break
+--- !office = pf-only-break
+
+=== pf14-text-break
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = pf-text-break
+--- !office = pf-text-break

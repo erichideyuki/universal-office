@@ -1,0 +1,367 @@
+uo-corpus 1
+
+=== h15-ja-jp-cjk-c11-left
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-25
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-2
+@@ 6 227
+<w:jc w:val="left"/>
+<w:ind w:right="3736"/>
+@@ 235 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento, fim da linha seguinte e mais texto</w:t>
+@@ 244 3
+<w:jc w:val="left"/>
+<w:ind w:right="3756"/>
+@@ 249 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento, fim da linha seguinte e mais texto</w:t>
+@@ 258 3
+<w:jc w:val="left"/>
+<w:ind w:right="3736"/>
+@@ 263 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento. fim da linha seguinte e mais texto</w:t>
+@@ 272 3
+<w:jc w:val="left"/>
+<w:ind w:right="3756"/>
+@@ 277 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento. fim da linha seguinte e mais texto</w:t>
+@@ 286 3
+<w:jc w:val="left"/>
+<w:ind w:right="3736"/>
+@@ 291 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento) fim da linha seguinte e mais texto</w:t>
+@@ 300 3
+<w:jc w:val="left"/>
+<w:ind w:right="3756"/>
+@@ 305 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento) fim da linha seguinte e mais texto</w:t>
+@@ 314 3
+<w:jc w:val="left"/>
+<w:ind w:right="3736"/>
+@@ 319 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento; fim da linha seguinte e mais texto</w:t>
+@@ 328 3
+<w:jc w:val="left"/>
+<w:ind w:right="3756"/>
+@@ 333 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento; fim da linha seguinte e mais texto</w:t>
+@@ 342 3
+<w:jc w:val="left"/>
+<w:ind w:right="3736"/>
+@@ 347 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento? fim da linha seguinte e mais texto</w:t>
+@@ 356 3
+<w:jc w:val="left"/>
+<w:ind w:right="3756"/>
+@@ 361 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento? fim da linha seguinte e mais texto</w:t>
+@@ 370 3
+<w:jc w:val="left"/>
+<w:ind w:right="3736"/>
+@@ 375 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento] fim da linha seguinte e mais texto</w:t>
+@@ 384 3
+<w:jc w:val="left"/>
+<w:ind w:right="3756"/>
+@@ 389 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento] fim da linha seguinte e mais texto</w:t>
+@@ 398 3
+<w:jc w:val="left"/>
+<w:ind w:right="3736"/>
+@@ 403 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento% fim da linha seguinte e mais texto</w:t>
+@@ 412 3
+<w:jc w:val="left"/>
+<w:ind w:right="3756"/>
+@@ 417 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento% fim da linha seguinte e mais texto</w:t>
+@@ 426 3
+<w:jc w:val="left"/>
+<w:ind w:right="3736"/>
+@@ 431 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento” fim da linha seguinte e mais texto</w:t>
+@@ 440 3
+<w:jc w:val="left"/>
+<w:ind w:right="3756"/>
+@@ 445 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento” fim da linha seguinte e mais texto</w:t>
+@@ 454 3
+<w:jc w:val="left"/>
+<w:ind w:right="3674"/>
+@@ 459 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento.) fim da linha seguinte e mais texto</w:t>
+@@ 468 3
+<w:jc w:val="left"/>
+<w:ind w:right="3694"/>
+@@ 473 5
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab documento.) fim da linha seguinte e mais texto</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 325.58 11.04 ababababababababababababdocumento,
+l 93.86 = 247.96 = fimdalinhaseguinteemaistexto
+l 106.46 = 265.25 = abababababababababababab
+l 119.18 = 308.56 = documento,fimdalinhaseguinteemaistexto
+l 131.78 = 325.6 = ababababababababababababdocumento.
+l 144.38 = 247.96 = fimdalinhaseguinteemaistexto
+l 157.1 = 265.25 = abababababababababababab
+l 169.7 = 308.56 = documento.fimdalinhaseguinteemaistexto
+l 182.42 = 265.25 = abababababababababababab
+l 195.02 = 309.16 = documento)fimdalinhaseguinteemaistexto
+l 207.62 = 265.25 = abababababababababababab
+l 220.34 = 309.16 = documento)fimdalinhaseguinteemaistexto
+l 232.94 = 265.25 = abababababababababababab
+l 245.66 = 308.56 = documento;fimdalinhaseguinteemaistexto
+l 258.26 = 265.25 = abababababababababababab
+l 271.01 = 308.56 = documento;fimdalinhaseguinteemaistexto
+l 283.61 = 265.25 = abababababababababababab
+l 296.21 = 311.66 = documento?fimdalinhaseguinteemaistexto
+l 308.93 = 265.25 = abababababababababababab
+l 321.53 = 311.66 = documento?fimdalinhaseguinteemaistexto
+l 334.25 = 265.25 = abababababababababababab
+l 346.85 = 308.56 = documento]fimdalinhaseguinteemaistexto
+l 359.45 = 265.25 = abababababababababababab
+l 372.17 = 308.56 = documento]fimdalinhaseguinteemaistexto
+l 384.77 = 265.25 = abababababababababababab
+l 397.49 = 315.25 = documento%fimdalinhaseguinteemaistexto
+l 410.09 = 265.25 = abababababababababababab
+l 422.69 = 315.25 = documento%fimdalinhaseguinteemaistexto
+l 435.41 = 326.67 = ababababababababababababdocumento"
+l 448.03 = 247.96 = fimdalinhaseguinteemaistexto
+l 460.75 = 265.25 = abababababababababababab
+l 473.35 = 309.16 = documento"fimdalinhaseguinteemaistexto
+l 485.95 = 265.25 = abababababababababababab
+l 498.67 = 312.24 = documento.)fimdalinhaseguinteemaistexto
+l 511.27 = 265.25 = abababababababababababab
+l 523.99 = 312.24 = documento.)fimdalinhaseguinteemaistexto
+
+=== h15-ja-jp-cjk-c15-both
+@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-25
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < h15-ja-jp-cjk-c11-left
+@@ 6 2
+<w:jc w:val="both"/>
+<w:ind w:right="3919"/>
+@@ 15 2
+<w:jc w:val="both"/>
+<w:ind w:right="3939"/>
+@@ 24 2
+<w:jc w:val="both"/>
+<w:ind w:right="3919"/>
+@@ 33 2
+<w:jc w:val="both"/>
+<w:ind w:right="3939"/>
+@@ 42 2
+<w:jc w:val="both"/>
+<w:ind w:right="3919"/>
+@@ 51 2
+<w:jc w:val="both"/>
+<w:ind w:right="3939"/>
+@@ 60 2
+<w:jc w:val="both"/>
+<w:ind w:right="3919"/>
+@@ 69 2
+<w:jc w:val="both"/>
+<w:ind w:right="3939"/>
+@@ 78 2
+<w:jc w:val="both"/>
+<w:ind w:right="3919"/>
+@@ 87 2
+<w:jc w:val="both"/>
+<w:ind w:right="3939"/>
+@@ 96 2
+<w:jc w:val="both"/>
+<w:ind w:right="3919"/>
+@@ 105 2
+<w:jc w:val="both"/>
+<w:ind w:right="3939"/>
+@@ 114 2
+<w:jc w:val="both"/>
+<w:ind w:right="3919"/>
+@@ 123 2
+<w:jc w:val="both"/>
+<w:ind w:right="3939"/>
+@@ 132 2
+<w:jc w:val="both"/>
+<w:ind w:right="3919"/>
+@@ 141 2
+<w:jc w:val="both"/>
+<w:ind w:right="3939"/>
+@@ 150 2
+<w:jc w:val="both"/>
+<w:ind w:right="3858"/>
+@@ 159 2
+<w:jc w:val="both"/>
+<w:ind w:right="3878"/>
+--- !office < h15-ja-jp-cjk-c11-left
+@@ 3 1
+l 81.12 85.1 316.5 11.04 ababababababababababababdocumento,
+@@ 5 1
+l 106.46 = 312.97 = abababababababababababab
+@@ 7 1
+l 131.78 = 316.52 = ababababababababababababdocumento.
+@@ 9 1
+l 157.1 = 312.97 = abababababababababababab
+@@ 11 1
+l 182.42 = 313.92 = abababababababababababab
+@@ 13 1
+l 207.62 = 312.97 = abababababababababababab
+@@ 15 1
+l 232.94 = 313.92 = abababababababababababab
+@@ 17 1
+l 258.26 = 312.97 = abababababababababababab
+@@ 19 1
+l 283.61 = 313.92 = abababababababababababab
+@@ 21 1
+l 308.93 = 312.97 = abababababababababababab
+@@ 23 1
+l 334.25 = 313.92 = abababababababababababab
+@@ 25 1
+l 359.45 = 312.97 = abababababababababababab
+@@ 27 5
+l 384.77 = 313.92 = abababababababababababab
+l 397.49 = 314.08 = documento%fimdalinhaseguinteemaistexto
+l 410.09 = 312.97 = abababababababababababab
+l 422.69 = 313 = documento%fimdalinhaseguinteemaistexto
+l 435.41 = 317.6 = ababababababababababababdocumento"
+@@ 33 1
+l 460.75 = 312.97 = abababababababababababab
+@@ 35 1
+l 485.95 = 317.1 = abababababababababababab
+@@ 37 1
+l 511.27 = 316.13 = abababababababababababab
+
+=== h15-ko-kr-cjk-c15-both
+@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-26
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h15-ja-jp-cjk-c15-both
+--- !office < h15-ja-jp-cjk-c15-both
+@@ 11 2
+l 182.42 = 317.69 = ababababababababababababdocumento)
+l 195.02 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 15 2
+l 232.94 = 316.5 = ababababababababababababdocumento;
+l 245.66 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 19 2
+l 283.61 = 320 = ababababababababababababdocumento?
+l 296.21 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 23 2
+l 334.25 = 316.77 = ababababababababababababdocumento]
+l 346.85 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 27 2
+l 384.77 = 323.56 = ababababababababababababdocumento%
+l 397.49 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 35 2
+l 485.95 = 320.68 = ababababababababababababdocumento.)
+l 498.67 = 247.96 = fimdalinhaseguinteemaistexto
+
+=== h15-pt-br-cjk-c15-both
+@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-27
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h15-ja-jp-cjk-c15-both
+--- !office < h15-ja-jp-cjk-c15-both
+@@ 3 2
+l 81.12 85.1 313.92 11.04 abababababababababababab
+l 93.86 = 308.56 = documento,fimdalinhaseguinteemaistexto
+@@ 7 2
+l 131.78 = 313.92 = abababababababababababab
+l 144.38 = 308.56 = documento.fimdalinhaseguinteemaistexto
+@@ 31 2
+l 435.41 = 313.92 = abababababababababababab
+l 448.03 = 309.16 = documento"fimdalinhaseguinteemaistexto
+
+=== h15-zh-cn-cjk-c11-left
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-21
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = h15-ja-jp-cjk-c11-left
+--- !office < h15-ja-jp-cjk-c11-left
+@@ 11 2
+l 182.42 = 326.77 = ababababababababababababdocumento)
+l 195.02 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 15 2
+l 232.94 = 325.58 = ababababababababababababdocumento;
+l 245.66 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 19 2
+l 283.61 = 329.22 = ababababababababababababdocumento?
+l 296.21 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 23 2
+l 334.25 = 325.84 = ababababababababababababdocumento]
+l 346.85 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 27 2
+l 384.77 = 332.63 = ababababababababababababdocumento%
+l 397.49 = 247.96 = fimdalinhaseguinteemaistexto
+@@ 35 2
+l 485.95 = 329.88 = ababababababababababababdocumento.)
+l 498.67 = 247.96 = fimdalinhaseguinteemaistexto
+
+=== h15-zh-cn-cjk-c15-both
+@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-21
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h15-ja-jp-cjk-c15-both
+--- !office = h15-ko-kr-cjk-c15-both
+
+=== h15-zh-cn-cjk-c15-left
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-21
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h15-ja-jp-cjk-c11-left
+--- !office < h15-ja-jp-cjk-c11-left
+@@ 3 2
+l 81.12 85.1 265.25 11.04 abababababababababababab
+l 93.86 = 308.56 = documento,fimdalinhaseguinteemaistexto
+@@ 7 2
+l 131.78 = 265.25 = abababababababababababab
+l 144.38 = 308.56 = documento.fimdalinhaseguinteemaistexto
+@@ 31 2
+l 435.41 = 265.25 = abababababababababababab
+l 448.03 = 309.16 = documento"fimdalinhaseguinteemaistexto
+
+=== h15-zh-cn-sem-c15-both
+@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-21
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h15-ja-jp-cjk-c15-both
+--- !office = h15-pt-br-cjk-c15-both
+
+=== h15-zh-tw-cjk-c15-both
+@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-27
+@@ 9 1
+<w:lang w:val="pt-BR" w:eastAsia="zh-TW" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h15-ja-jp-cjk-c15-both
+--- !office < h15-ko-kr-cjk-c15-both
+@@ 27 2
+l 384.77 = 313.92 = abababababababababababab
+l 397.49 = 314.08 = documento%fimdalinhaseguinteemaistexto

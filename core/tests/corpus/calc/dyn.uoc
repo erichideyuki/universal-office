@@ -1,0 +1,399 @@
+uo-corpus 1
+
+=== FILTER
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+1	=FILTER(A1:C7,E1:E7)	#VALUE!
+2	=FILTER(A1:C7,E1:E4)	#VALUE!
+:cells
+3	=FILTER({3,"b";1,"a";2,"c";1,"a"},{TRUE;FALSE;TRUE;FALSE})	{3,"b";2,"c"}
+4	=FILTER({3,"b";1,"a";2,"c";1,"a"},{1,0})	{3;1;2;1}
+5	=FILTER({3,"b";1,"a";2,"c";1,"a"},{0;0;0;0})	#CALC!
+6	=FILTER({3,"b";1,"a";2,"c";1,"a"},{0;0;0;0},"nada")	"nada"
+7	=FILTER({3,"b";1,"a";2,"c";1,"a"},{0;0;0;0},)	#CALC!
+8	=FILTER({3,"b";1,"a";2,"c";1,"a"},{0;0;0;0},{1,2})	{1,2}
+9	=FILTER({3,"b";1,"a";2,"c";1,"a"},{1;"x";1;1})	#VALUE!
+10	=FILTER({3,"b";1,"a";2,"c";1,"a"},{1;#DIV/0!;1;1})	#DIV/0!
+11	=FILTER({3,"b";1,"a";2,"c";1,"a"},{1;1;1})	#VALUE!
+12	=FILTER({3,"b";1,"a";2,"c";1,"a"},{1,1;1,1;0,0;1,1})	#VALUE!
+13	=FILTER({3,"b";1,"a";2,"c";1,"a"},{2;-1;0.5;0})	{3,"b";1,"a";2,"c"}
+14	=FILTER(5,TRUE)	5
+15	=FILTER(5,FALSE)	#CALC!
+16	=FILTER(#N/A,TRUE)	#N/A
+17	=FILTER({1,2,3},{TRUE,FALSE,TRUE})	{1,3}
+18	=FILTER({1;2},{TRUE})	{1;2}
+19	=FILTER({1},{1})	1
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+20	=FILTER(B1:B7,E1:E7)	#VALUE!
+21	=FILTER(A1:A7,{1;1;1;1;1;1;1})	{"b";"a";"C";"a";"ß";"ss";"á"}
+
+=== SORT
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+22	=SORT({3,"b";1,"a";2,"c";1,"a"})	{1,"a";1,"a";2,"c";3,"b"}
+23	=SORT({3,"b";1,"a";2,"c";1,"a"},2)	{1,"a";1,"a";3,"b";2,"c"}
+24	=SORT({3,"b";1,"a";2,"c";1,"a"},2,-1)	{2,"c";3,"b";1,"a";1,"a"}
+25	=SORT({3,"b";1,"a";2,"c";1,"a"},{2,1})	{1,"a";1,"a";3,"b";2,"c"}
+26	=SORT({3,"b";1,"a";2,"c";1,"a"},{2,1},{1,-1})	{1,"a";1,"a";3,"b";2,"c"}
+27	=SORT({3,"b";1,"a";2,"c";1,"a"},{2,1},{-1})	{2,"c";3,"b";1,"a";1,"a"}
+28	=SORT({3,"b";1,"a";2,"c";1,"a"},3)	#VALUE!
+29	=SORT({3,"b";1,"a";2,"c";1,"a"},0)	#VALUE!
+30	=SORT({3,"b";1,"a";2,"c";1,"a"},1,2)	#VALUE!
+31	=SORT({3,"b";1,"a";2,"c";1,"a"},1,0)	#VALUE!
+32	=SORT({3,"b";1,"a";2,"c";1,"a"},1,1,TRUE)	{3,"b";1,"a";2,"c";1,"a"}
+33	=SORT({3,"b";1,"a";2,"c";1,"a"},2,1,TRUE)	{3,"b";1,"a";2,"c";1,"a"}
+34	=SORT({3;"b";TRUE;1;"a";FALSE;#N/A;"";-2;"B"})	{-2;1;3;"";"a";"b";"B";FALSE;TRUE;#N/A}
+35	=SORT({3;"b";TRUE;1;"a";FALSE;#N/A;"";-2;"B"},1,-1)	{#N/A;TRUE;FALSE;"b";"B";"a";"";3;1;-2}
+36	=SORT(A1:C7)	{"a",1,FALSE;"a",1,0;"á",4,"y";"b",3,TRUE;"C",2,"x";"ß",5,#N/A;"ss",-1,0}
+37	=SORT(A1:C7,2)	{"ss",-1,0;"a",1,FALSE;"a",1,0;"C",2,"x";"b",3,TRUE;"á",4,"y";"ß",5,#N/A}
+38	=SORT(A1:C7,3)	{"ss",-1,0;"C",2,"x";"á",4,"y";"a",1,FALSE;"b",3,TRUE;"ß",5,#N/A;"a",1,0}
+39	=SORT(A1:C7,3,-1)	{"ß",5,#N/A;"b",3,TRUE;"a",1,FALSE;"á",4,"y";"C",2,"x";"ss",-1,0;"a",1,0}
+40	=SORT(A1:A7)	{"a";"a";"á";"b";"C";"ß";"ss"}
+41	=SORT(A1:A7,1,-1)	{"ß";"ss";"C";"b";"á";"a";"a"}
+42	=SORT(B1:B7,1,-1)	{5;4;3;2;1;1;-1}
+43	=SORT({3,1,2},1,1,TRUE)	{1,2,3}
+44	=SORT({3,1,2})	{3,1,2}
+45	=SORT(5)	5
+46	=SORT(#N/A)	#N/A
+47	=SORT({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+48	=SORT({3,"b";1,"a";2,"c";1,"a"},1,"x")	#VALUE!
+49	=SORT({3,"b";1,"a";2,"c";1,"a"},{1,2},{1,1,1})	#VALUE!
+50	=SORT({3,"b";1,"a";2,"c";1,"a"},,-1)	{3,"b";2,"c";1,"a";1,"a"}
+51	=SORT({"b";"B";"a";"A";"á";"ss";"ß";"a-b";"ab"})	{"a";"A";"á";"ab";"a-b";"b";"B";"ss";"ß"}
+
+=== SORTBY
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+52	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{2;1;3;0})	{1,"a";1,"a";3,"b";2,"c"}
+53	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{2;1;3;0},-1)	{2,"c";3,"b";1,"a";1,"a"}
+54	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{"b";"a";"c";"a"},1,{4;3;2;1},1)	{1,"a";1,"a";3,"b";2,"c"}
+55	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{1,2})	{3,"b";1,"a";2,"c";1,"a"}
+56	=SORTBY({1,2,3},{3,2,1})	{3,2,1}
+57	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{1;2})	#VALUE!
+58	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{2;1;3;0},2)	#VALUE!
+59	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{2;1;3;0},"x")	#VALUE!
+60	=SORTBY(A1:C7,B1:B7)	{"ss",-1,0;"a",1,FALSE;"a",1,0;"C",2,"x";"b",3,TRUE;"á",4,"y";"ß",5,#N/A}
+61	=SORTBY(A1:C7,B1:B7,-1)	{"ß",5,#N/A;"á",4,"y";"b",3,TRUE;"C",2,"x";"a",1,FALSE;"a",1,0;"ss",-1,0}
+62	=SORTBY(A1:C7,A1:A7,1,B1:B7,-1)	{"a",1,FALSE;"a",1,0;"á",4,"y";"b",3,TRUE;"C",2,"x";"ß",5,#N/A;"ss",-1,0}
+63	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{#N/A;1;2;3})	{1,"a";2,"c";1,"a";3,"b"}
+64	=SORTBY({3,"b";1,"a";2,"c";1,"a"},{2;1;3;0},1,{1,2})	refused
+
+=== UNIQUE
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+65	=UNIQUE(A1:A7)	{"b";"a";"C";"ß";"á"}
+66	=UNIQUE(A1:A7,FALSE,TRUE)	{"b";"C";"á"}
+67	=UNIQUE(A1:C7)	{"b",3,TRUE;"a",1,FALSE;"C",2,"x";"a",1,0;"ß",5,#N/A;"ss",-1,0;"á",4,"y"}
+68	=UNIQUE(B1:B7)	{3;1;2;5;-1;4}
+69	=UNIQUE({1,1,2,"a","A","b",TRUE,"TRUE"})	{1,1,2,"a","A","b",TRUE,"TRUE"}
+70	=UNIQUE({1,1,2,"a","A","b",TRUE,"TRUE"},TRUE)	{1,2,"a","b",TRUE,"TRUE"}
+71	=UNIQUE({1;1;2;"a";"A";"b";TRUE;"TRUE"})	{1;2;"a";"b";TRUE;"TRUE"}
+72	=UNIQUE({1,"a";1,"a";1,"b"})	{1,"a";1,"b"}
+73	=UNIQUE({1;1},FALSE,TRUE)	#CALC!
+74	=UNIQUE({0;"";FALSE;#N/A;#N/A})	{0;"";FALSE;#N/A}
+75	=UNIQUE(A1:A9)	{"b";"a";"C";"ß";"á";0}
+76	=UNIQUE({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+77	=UNIQUE(5)	5
+78	=UNIQUE(#DIV/0!)	#DIV/0!
+79	=UNIQUE(G1:G2)	{1.0000000000000002;1}	'1
+80	=UNIQUE({"ß";"ss";"SS";"á";"a"})	{"ß";"á";"a"}
+
+=== SEQUENCE
+--- !cases
+81	=SEQUENCE(3)	{1;2;3}
+82	=SEQUENCE(2,3)	{1,2,3;4,5,6}
+83	=SEQUENCE(2,3,10)	{10,11,12;13,14,15}
+84	=SEQUENCE(2,3,10,-2)	{10,8,6;4,2,0}
+85	=SEQUENCE(2,3,0.5,0.25)	{0.5,0.75,1;1.25,1.5,1.75}
+86	=SEQUENCE(0)	#CALC!
+87	=SEQUENCE(-1)	#VALUE!
+88	=SEQUENCE(2.9,1.9)	{1;2}
+89	=SEQUENCE(1,0)	#CALC!
+90	=SEQUENCE("2")	{1;2}
+91	=SEQUENCE("x")	#VALUE!
+92	=SEQUENCE(TRUE)	1
+93	=SEQUENCE(#N/A)	#N/A
+94	=SEQUENCE(2,,5)	{5;6}
+95	=SEQUENCE(2,2,,0)	{1,1;1,1}
+96	=SEQUENCE(1048577)	#VALUE!
+97	=SEQUENCE(1,16385)	#SPILL!	'#
+98	=SEQUENCE(3,2,-1,0.1)	{-1,-0.9;-0.8,-0.7000000000000001;-0.6000000000000001,-0.5000000000000001}
+99	=SEQUENCE(3,1,"x")	#VALUE!
+100	=SEQUENCE(3,1,1,#N/A)	#N/A
+
+=== RANDARRAY
+--- !cases
+101	=RANDARRAY(0)	#CALC!
+102	=RANDARRAY(-1,1)	#VALUE!
+103	=RANDARRAY(1,1,5,1)	#VALUE!
+104	=RANDARRAY(1,1,1.5,3,TRUE)	#VALUE!
+105	=RANDARRAY(1,1,1,2,"x")	#VALUE!
+106	=RANDARRAY(2,2,"x")	#VALUE!
+
+=== TAKE
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+107	=TAKE({3,"b";1,"a";2,"c";1,"a"},2)	{3,"b";1,"a"}
+108	=TAKE({3,"b";1,"a";2,"c";1,"a"},-2)	{2,"c";1,"a"}
+109	=TAKE({3,"b";1,"a";2,"c";1,"a"},0)	#CALC!
+110	=TAKE({3,"b";1,"a";2,"c";1,"a"},5)	{3,"b";1,"a";2,"c";1,"a"}
+111	=TAKE({3,"b";1,"a";2,"c";1,"a"},-5)	{3,"b";1,"a";2,"c";1,"a"}
+112	=TAKE({3,"b";1,"a";2,"c";1,"a"},2,1)	{3;1}
+113	=TAKE({3,"b";1,"a";2,"c";1,"a"},,-1)	{"b";"a";"c";"a"}
+114	=TAKE({3,"b";1,"a";2,"c";1,"a"},1,0)	#CALC!
+115	=TAKE({3,"b";1,"a";2,"c";1,"a"},4,2)	{3,"b";1,"a";2,"c";1,"a"}
+116	=TAKE({3,"b";1,"a";2,"c";1,"a"},1.9)	{3,"b"}
+117	=TAKE({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+118	=TAKE(5,1)	5
+119	=TAKE(A1:C7,3,2)	{"b",3;"a",1;"C",2}
+120	=TAKE(#N/A,1)	#N/A
+121	=TAKE({3,"b";1,"a";2,"c";1,"a"},,)	{3,"b";1,"a";2,"c";1,"a"}
+122	=TAKE({3,"b";1,"a";2,"c";1,"a"},2,3)	{3,"b";1,"a"}
+123	=TAKE({3,"b";1,"a";2,"c";1,"a"},-1,-1)	"a"
+
+=== DROP
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+124	=DROP({3,"b";1,"a";2,"c";1,"a"},2)	{2,"c";1,"a"}
+125	=DROP({3,"b";1,"a";2,"c";1,"a"},-2)	{3,"b";1,"a"}
+126	=DROP({3,"b";1,"a";2,"c";1,"a"},0)	{3,"b";1,"a";2,"c";1,"a"}
+127	=DROP({3,"b";1,"a";2,"c";1,"a"},5)	#CALC!
+128	=DROP({3,"b";1,"a";2,"c";1,"a"},-5)	#CALC!
+129	=DROP({3,"b";1,"a";2,"c";1,"a"},2,1)	{"c";"a"}
+130	=DROP({3,"b";1,"a";2,"c";1,"a"},,-1)	{3;1;2;1}
+131	=DROP({3,"b";1,"a";2,"c";1,"a"},1,0)	{1,"a";2,"c";1,"a"}
+132	=DROP({3,"b";1,"a";2,"c";1,"a"},4,2)	#CALC!
+133	=DROP({3,"b";1,"a";2,"c";1,"a"},1.9)	{1,"a";2,"c";1,"a"}
+134	=DROP({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+135	=DROP(5,1)	#CALC!
+136	=DROP(A1:C7,3,2)	{0;#N/A;0;"y"}
+137	=DROP(#N/A,1)	#N/A
+138	=DROP({3,"b";1,"a";2,"c";1,"a"},,)	{3,"b";1,"a";2,"c";1,"a"}
+139	=DROP({3,"b";1,"a";2,"c";1,"a"},2,3)	#CALC!
+140	=DROP({3,"b";1,"a";2,"c";1,"a"},-1,-1)	{3;1;2}
+
+=== EXPAND
+--- !cases
+141	=EXPAND({3,"b";1,"a";2,"c";1,"a"},5)	{3,"b";1,"a";2,"c";1,"a";#N/A,#N/A}
+142	=EXPAND({3,"b";1,"a";2,"c";1,"a"},5,3)	{3,"b",#N/A;1,"a",#N/A;2,"c",#N/A;1,"a",#N/A;#N/A,#N/A,#N/A}
+143	=EXPAND({3,"b";1,"a";2,"c";1,"a"},5,3,0)	{3,"b",0;1,"a",0;2,"c",0;1,"a",0;0,0,0}
+144	=EXPAND({3,"b";1,"a";2,"c";1,"a"},3)	#VALUE!
+145	=EXPAND({3,"b";1,"a";2,"c";1,"a"},4,1)	#VALUE!
+146	=EXPAND({3,"b";1,"a";2,"c";1,"a"},,3,"")	{3,"b","";1,"a","";2,"c","";1,"a",""}
+147	=EXPAND({3,"b";1,"a";2,"c";1,"a"},4,2)	{3,"b";1,"a";2,"c";1,"a"}
+148	=EXPAND(5,2,2)	{5,#N/A;#N/A,#N/A}
+149	=EXPAND({3,"b";1,"a";2,"c";1,"a"},5,3,{9,8})	#VALUE!
+150	=EXPAND({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+151	=EXPAND({3,"b";1,"a";2,"c";1,"a"},1048577)	#NUM!
+152	=EXPAND({3,"b";1,"a";2,"c";1,"a"},5,3,#DIV/0!)	{3,"b",#DIV/0!;1,"a",#DIV/0!;2,"c",#DIV/0!;1,"a",#DIV/0!;#DIV/0!,#DIV/0!,#DIV/0!}
+153	=EXPAND({3,"b";1,"a";2,"c";1,"a"},5,,"p")	{3,"b";1,"a";2,"c";1,"a";"p","p"}
+
+=== VSTACK
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+154	=VSTACK({3,"b";1,"a";2,"c";1,"a"},{3,"b";1,"a";2,"c";1,"a"})	{3,"b";1,"a";2,"c";1,"a";3,"b";1,"a";2,"c";1,"a"}
+155	=VSTACK({3,"b";1,"a";2,"c";1,"a"},5)	{3,"b";1,"a";2,"c";1,"a";5,#N/A}
+156	=VSTACK({1,2,3},{4})	{1,2,3;4,#N/A,#N/A}
+157	=VSTACK({1;2},{3,4})	{1,#N/A;2,#N/A;3,4}
+158	=VSTACK(5,"a",TRUE)	{5;"a";TRUE}
+159	=VSTACK(#N/A,1)	#N/A
+160	=VSTACK(A1:C7,{1})	{"b",3,TRUE;"a",1,FALSE;"C",2,"x";"a",1,0;"ß",5,#N/A;"ss",-1,0;"á",4,"y";1,#N/A,#N/A}
+161	=VSTACK(A1:B2,A6:A7)	{"b",3;"a",1;"ss",#N/A;"á",#N/A}
+162	=VSTACK({3,"b";1,"a";2,"c";1,"a"},,{3,"b";1,"a";2,"c";1,"a"})	#VALUE!
+163	=VSTACK({3,"b";1,"a";2,"c";1,"a"})	{3,"b";1,"a";2,"c";1,"a"}
+
+=== HSTACK
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+164	=HSTACK({3,"b";1,"a";2,"c";1,"a"},{3,"b";1,"a";2,"c";1,"a"})	{3,"b",3,"b";1,"a",1,"a";2,"c",2,"c";1,"a",1,"a"}
+165	=HSTACK({3,"b";1,"a";2,"c";1,"a"},5)	{3,"b",5;1,"a",#N/A;2,"c",#N/A;1,"a",#N/A}
+166	=HSTACK({1,2,3},{4})	{1,2,3,4}
+167	=HSTACK({1;2},{3,4})	{1,3,4;2,#N/A,#N/A}
+168	=HSTACK(5,"a",TRUE)	{5,"a",TRUE}
+169	=HSTACK(#N/A,1)	#N/A
+170	=HSTACK(A1:C7,{1})	{"b",3,TRUE,1;"a",1,FALSE,#N/A;"C",2,"x",#N/A;"a",1,0,#N/A;"ß",5,#N/A,#N/A;"ss",-1,0,#N/A;"á",4,"y",#N/A}
+171	=HSTACK(A1:B2,A6:A7)	{"b",3,"ss";"a",1,"á"}
+172	=HSTACK({3,"b";1,"a";2,"c";1,"a"},,{3,"b";1,"a";2,"c";1,"a"})	#VALUE!
+173	=HSTACK({3,"b";1,"a";2,"c";1,"a"})	{3,"b";1,"a";2,"c";1,"a"}
+
+=== TOCOL
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+174	=TOCOL({3,"b";1,"a";2,"c";1,"a"})	{3;"b";1;"a";2;"c";1;"a"}
+175	=TOCOL({3,"b";1,"a";2,"c";1,"a"},0,TRUE)	{3;1;2;1;"b";"a";"c";"a"}
+176	=TOCOL(A1:C7)	{"b";3;TRUE;"a";1;FALSE;"C";2;"x";"a";1;0;"ß";5;#N/A;"ss";-1;0;"á";4;"y"}
+177	=TOCOL(A1:C7,1)	{"b";3;TRUE;"a";1;FALSE;"C";2;"x";"a";1;"ß";5;#N/A;"ss";-1;0;"á";4;"y"}
+178	=TOCOL(A1:C7,2)	{"b";3;TRUE;"a";1;FALSE;"C";2;"x";"a";1;0;"ß";5;"ss";-1;0;"á";4;"y"}
+179	=TOCOL(A1:C7,3)	{"b";3;TRUE;"a";1;FALSE;"C";2;"x";"a";1;"ß";5;"ss";-1;0;"á";4;"y"}
+180	=TOCOL(A1:C7,3,TRUE)	{"b";"a";"C";"a";"ß";"ss";"á";3;1;2;1;5;-1;4;TRUE;FALSE;"x";0;"y"}
+181	=TOCOL(A1:C7,4)	#VALUE!
+182	=TOCOL(A1:C7,-1)	#VALUE!
+183	=TOCOL(5)	5
+184	=TOCOL(#N/A)	#N/A
+185	=TOCOL({#N/A},2)	#CALC!
+186	=TOCOL(A8:B9,1)	#CALC!
+187	=TOCOL({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+188	=TOCOL(A1:C7,0,"x")	#VALUE!
+
+=== TOROW
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+189	=TOROW({3,"b";1,"a";2,"c";1,"a"})	{3,"b",1,"a",2,"c",1,"a"}
+190	=TOROW({3,"b";1,"a";2,"c";1,"a"},0,TRUE)	{3,1,2,1,"b","a","c","a"}
+191	=TOROW(A1:C7)	{"b",3,TRUE,"a",1,FALSE,"C",2,"x","a",1,0,"ß",5,#N/A,"ss",-1,0,"á",4,"y"}
+192	=TOROW(A1:C7,1)	{"b",3,TRUE,"a",1,FALSE,"C",2,"x","a",1,"ß",5,#N/A,"ss",-1,0,"á",4,"y"}
+193	=TOROW(A1:C7,2)	{"b",3,TRUE,"a",1,FALSE,"C",2,"x","a",1,0,"ß",5,"ss",-1,0,"á",4,"y"}
+194	=TOROW(A1:C7,3)	{"b",3,TRUE,"a",1,FALSE,"C",2,"x","a",1,"ß",5,"ss",-1,0,"á",4,"y"}
+195	=TOROW(A1:C7,3,TRUE)	{"b","a","C","a","ß","ss","á",3,1,2,1,5,-1,4,TRUE,FALSE,"x",0,"y"}
+196	=TOROW(A1:C7,4)	#VALUE!
+197	=TOROW(A1:C7,-1)	#VALUE!
+198	=TOROW(5)	5
+199	=TOROW(#N/A)	#N/A
+200	=TOROW({#N/A},2)	#CALC!
+201	=TOROW(A8:B9,1)	#CALC!
+202	=TOROW({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+203	=TOROW(A1:C7,0,"x")	#VALUE!
+
+=== WRAPROWS
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+204	=WRAPROWS({1,2,3,4,5},2)	{1,2;3,4;5,#N/A}
+205	=WRAPROWS({1;2;3;4;5},2)	{1,2;3,4;5,#N/A}
+206	=WRAPROWS({1,2,3,4,5},2,0)	{1,2;3,4;5,0}
+207	=WRAPROWS({1,2,3,4},2)	{1,2;3,4}
+208	=WRAPROWS({1,2,3},5)	{1,2,3}
+209	=WRAPROWS({1,2,3},0)	#NUM!
+210	=WRAPROWS({1,2,3},-1)	#NUM!
+211	=WRAPROWS({3,"b";1,"a";2,"c";1,"a"},2)	#VALUE!
+212	=WRAPROWS(5,1)	5
+213	=WRAPROWS({1,2,3},1.9)	{1;2;3}
+214	=WRAPROWS({1,2,3},"x")	#VALUE!
+215	=WRAPROWS(A1:A7,3)	{"b","a","C";"a","ß","ss";"á",#N/A,#N/A}
+216	=WRAPROWS({1,2,3},2,{7,8})	{1,1}
+
+=== WRAPCOLS
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+217	=WRAPCOLS({1,2,3,4,5},2)	{1,3,5;2,4,#N/A}
+218	=WRAPCOLS({1;2;3;4;5},2)	{1,3,5;2,4,#N/A}
+219	=WRAPCOLS({1,2,3,4,5},2,0)	{1,3,5;2,4,0}
+220	=WRAPCOLS({1,2,3,4},2)	{1,3;2,4}
+221	=WRAPCOLS({1,2,3},5)	{1;2;3}
+222	=WRAPCOLS({1,2,3},0)	#NUM!
+223	=WRAPCOLS({1,2,3},-1)	#NUM!
+224	=WRAPCOLS({3,"b";1,"a";2,"c";1,"a"},2)	#VALUE!
+225	=WRAPCOLS(5,1)	5
+226	=WRAPCOLS({1,2,3},1.9)	{1,2,3}
+227	=WRAPCOLS({1,2,3},"x")	#VALUE!
+228	=WRAPCOLS(A1:A7,3)	{"b","a","á";"a","ß",#N/A;"C","ss",#N/A}
+229	=WRAPCOLS({1,2,3},2,{7,8})	{1,1}
+
+=== CHOOSEROWS
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+230	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},1)	{3,"b"}
+231	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},-1)	{1,"a"}
+232	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},1,1,2)	{3,"b";3,"b";1,"a"}
+233	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},{1,2})	{3,"b";1,"a"}
+234	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},0)	#VALUE!
+235	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},5)	#VALUE!
+236	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},3)	{2,"c"}
+237	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},1.9)	{3,"b"}
+238	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+239	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},#N/A)	#N/A
+240	=CHOOSEROWS(A1:C7,2,-2)	{"a",1,FALSE;"ss",-1,0}
+241	=CHOOSEROWS(5,1)	5
+242	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},{1;-1})	{3,"b";1,"a"}
+243	=CHOOSEROWS({3,"b";1,"a";2,"c";1,"a"},TRUE)	{3,"b"}
+
+=== CHOOSECOLS
+--- !cases
+:cells	A1:C3	"b",3,TRUE;"a",1,FALSE;"C",2,"x"	E1:E7	TRUE;FALSE;1;0;"x";;2	G1:G2	1.0000000000000002;1	A4:B7	"a",1;"ß",5;"ss",-1;"á",4	C5:C7	#N/A;0;"y"
+244	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},1)	{3;1;2;1}
+245	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},-1)	{"b";"a";"c";"a"}
+246	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},1,1,2)	{3,3,"b";1,1,"a";2,2,"c";1,1,"a"}
+247	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},{1,2})	{3,"b";1,"a";2,"c";1,"a"}
+248	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},0)	#VALUE!
+249	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},5)	#VALUE!
+250	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},3)	#VALUE!
+251	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},1.9)	{3;1;2;1}
+252	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},"x")	#VALUE!
+253	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},#N/A)	#N/A
+254	=CHOOSECOLS(A1:C7,2,-2)	{3,3;1,1;2,2;1,1;5,5;-1,-1;4,4}
+255	=CHOOSECOLS(5,1)	5
+256	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},{1;-1})	{3,"b";1,"a";2,"c";1,"a"}
+257	=CHOOSECOLS({3,"b";1,"a";2,"c";1,"a"},TRUE)	{3;1;2;1}
+
+=== TRIMRANGE
+--- !cases
+:cells	B2	1	C3	"x"	D4	TRUE	B6\t
+258	=TRIMRANGE(A1:E8)	{1,0,0;0,"x",0;0,0,TRUE}
+259	=TRIMRANGE(A1:E8,1)	{1,0,0;0,"x",0;0,0,TRUE;0,0,0;0,0,0;0,0,0;0,0,0}
+260	=TRIMRANGE(A1:E8,2)	{0,0,0;1,0,0;0,"x",0;0,0,TRUE}
+261	=TRIMRANGE(A1:E8,0,3)	{0,0,0;1,0,0;0,"x",0;0,0,TRUE;0,0,0;0,0,0;0,0,0;0,0,0}
+262	=TRIMRANGE(A1:E8,3,1)	{1,0,0,0;0,"x",0,0;0,0,TRUE,0}
+263	=TRIMRANGE(A1:E8,3,2)	{0,1,0,0;0,0,"x",0;0,0,0,TRUE}
+264	=TRIMRANGE(A1:E8,4)	#VALUE!
+265	=TRIMRANGE(F1:G3)	#REF!
+266	=TRIMRANGE({1,2})	{1,2}
+267	=TRIMRANGE(B2:D4)	{1,0,0;0,"x",0;0,0,TRUE}
+268	=TRIMRANGE(A:E)	{1,0,0;0,"x",0;0,0,TRUE}
+269	=TRIMRANGE(A1:E8,"x")	#VALUE!
+270	=TRIMRANGE(#N/A)	#N/A
+
+=== PERCENTOF
+--- !cases < CHOOSECOLS
+@@ 2 14
+271	=PERCENTOF(1,4)	0.25
+272	=PERCENTOF(B1:B3,B1:B7)	0.4
+273	=PERCENTOF(B1:B7,B1:B7)	1
+274	=PERCENTOF(0,0)	#DIV/0!
+275	=PERCENTOF(1,0)	#DIV/0!
+276	=PERCENTOF(A1:A3,B1:B7)	0
+277	=PERCENTOF({1,2},{1,2,7})	0.3
+278	=PERCENTOF("2",4)	0.5
+279	=PERCENTOF(TRUE,4)	0.25
+280	=PERCENTOF(#N/A,4)	#N/A
+281	=PERCENTOF(C1:C7,B1:B7)	#NUM!
+282	=PERCENTOF({1,"x"},4)	0.25
+
+=== GROUPBY
+--- !cases
+:cells	A1:C6	"Reg","Prod","Val";"N","x",10;"S","y",20;"N","y",5;"L","x",7;"S","x",3
+283	=GROUPBY(A2:A6,C2:C6,CONCAT)	{"L","7";"N","105";"S","203";"Total","1020573"}
+284	=GROUPBY(A1:A6,C1:C6,CONCAT)	{"L","7";"N","105";"S","203";"Total","1020573"}
+285	=GROUPBY(A2:B6,C2:C6,CONCAT,0,0)	{"L","x","7";"N","x","10";"N","y","5";"S","x","3";"S","y","20"}
+287	=GROUPBY(A2:A6,C2:C6,ARRAYTOTEXT)	{"L","7";"N","10; 5";"S","20; 3";"Total","10; 20; 5; 7; 3"}	~=AGRUPARPOR(A2:A6;C2:C6;MATRIZPARATEXTO)
+288	=GROUPBY(A1:A6,C1:C6,ARRAYTOTEXT)	{"L","7";"N","10; 5";"S","20; 3";"Total","10; 20; 5; 7; 3"}	~=AGRUPARPOR(A1:A6;C1:C6;MATRIZPARATEXTO)
+289	=GROUPBY(A2:B6,C2:C6,ARRAYTOTEXT,0,0)	{"L","x","7";"N","x","10";"N","y","5";"S","x","3";"S","y","20"}	~=AGRUPARPOR(A2:B6;C2:C6;MATRIZPARATEXTO;0;0)
+291	=GROUPBY(A2:A6,C2:C6,PERCENTOF)	{"L",0.15555555555555556;"N",0.3333333333333333;"S",0.5111111111111111;"Total",1}	~=AGRUPARPOR(A2:A6;C2:C6;PORCENTAGEMDE)
+292	=GROUPBY(A1:A6,C1:C6,PERCENTOF)	{"L",0.15555555555555556;"N",0.3333333333333333;"S",0.5111111111111111;"Total",1}	~=AGRUPARPOR(A1:A6;C1:C6;PORCENTAGEMDE)
+293	=GROUPBY(A2:B6,C2:C6,PERCENTOF,0,0)	{"L","x",0.15555555555555556;"N","x",0.2222222222222222;"N","y",0.1111111111111111;"S","x",0.06666666666666667;"S","y",0.4444444444444444}	~=AGRUPARPOR(A2:B6;C2:C6;PORCENTAGEMDE;0;0)
+:cells+	E2:E6	TRUE;FALSE;TRUE;TRUE;FALSE
+295	=GROUPBY(A1:A6,C1:C6,CONCAT,0,0)	{"L","7";"N","105";"Reg","Val";"S","203"}
+296	=GROUPBY(A1:A6,C1:C6,CONCAT,0,1)	{"L","7";"N","105";"Reg","Val";"S","203";"Total","Val1020573"}
+297	=GROUPBY(A1:A6,C1:C6,CONCAT,0,-1)	{"Total","Val1020573";"L","7";"N","105";"Reg","Val";"S","203"}
+298	=GROUPBY(A1:A6,C1:C6,CONCAT,0,2)	#VALUE!
+299	=GROUPBY(A1:A6,C1:C6,CONCAT,3)	{"Reg","Val";"L","7";"N","105";"S","203";"Total","1020573"}
+300	=GROUPBY(A1:A6,C1:C6,CONCAT,2)	{"Campo de linha 1","Valor 1";"L","7";"N","105";"Reg","Val";"S","203";"Total","Val1020573"}
+301	=GROUPBY(A1:A6,C1:C6,CONCAT,1)	{"L","7";"N","105";"S","203";"Total","1020573"}
+302	=GROUPBY(A1:A6,C1:C6,CONCAT,0,1,-1)	{"S","203";"Reg","Val";"N","105";"L","7";"Total","Val1020573"}
+303	=GROUPBY(A1:A6,C1:C6,CONCAT,0,1,2)	{"N","105";"S","203";"L","7";"Reg","Val";"Total","Val1020573"}
+304	=GROUPBY(A1:A6,C1:C6,CONCAT,0,1,-2)	{"Reg","Val";"L","7";"S","203";"N","105";"Total","Val1020573"}
+305	=GROUPBY(A1:A6,C1:C6,CONCAT,0,1,1,E2:E6)	#VALUE!
+:cells
+306	=GROUPBY({1;2;1},{3;4;5},CONCAT)	{1,"35";2,"4";"Total","345"}
+307	=GROUPBY({1;2},{3;4;5},CONCAT)	#VALUE!
+308	=GROUPBY({1;2;1},{3;4;5},5)	#VALUE!
+
+=== PIVOTBY
+--- !cases
+:cells	A1:C6	"Reg","Prod","Val";"N","x",10;"S","y",20;"N","y",5;"L","x",7;"S","x",3
+286	=PIVOTBY(A2:A6,B2:B6,C2:C6,CONCAT)	{"","x","y","Total";"L","7","","7";"N","10","5","105";"S","3","20","203";"Total","1073","205","1020573"}
+290	=PIVOTBY(A2:A6,B2:B6,C2:C6,ARRAYTOTEXT)	{"","x","y","Total";"L","7","","7";"N","10","5","10; 5";"S","3","20","20; 3";"Total","10; 7; 3","20; 5","10; 20; 5; 7; 3"}	~=PIVOTAR(A2:A6;B2:B6;C2:C6;MATRIZPARATEXTO)
+294	=PIVOTBY(A2:A6,B2:B6,C2:C6,PERCENTOF)	{"","x","y","Total";"L",0.35,"",0.15555555555555556;"N",0.5,0.2,0.3333333333333333;"S",0.15,0.8,0.5111111111111111;"Total",1,1,1}	~=PIVOTAR(A2:A6;B2:B6;C2:C6;PORCENTAGEMDE)
+:cells
+309	=PIVOTBY({1;2},{1;1},{3;4},CONCAT)	{"",1,"Total";1,"3","3";2,"4","4";"Total","34","34"}
+:cells	A1:C6	"Reg","Prod","Val";"N","x",10;"S","y",20;"N","y",5;"L","x",7;"S","x",3
+310	=PIVOTBY(A1:A6,B1:B6,C1:C6,CONCAT,3)	{"","Prod","","";"","x","y","Total";"Reg","Val","Val","Val";"L","7","","7";"N","10","5","105";"S","3","20","203";"Total","1073","205","1020573"}
+311	=PIVOTBY(A2:A6,B2:B6,C2:C6,CONCAT,0,0,1,0,-1)	{"","y","x";"L","","7";"N","5","10";"S","20","3"}

@@ -1,0 +1,95 @@
+uo-corpus 1
+
+=== rf-caps
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-22
+@@ 6 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 440 5
+<w:jc w:val="center"/>
+@@ 446 2
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+<w:b/>
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w:smallCaps/>
+@@ 449 8
+@@ 460 2
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+<w:b/>
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w:smallCaps/>
+@@ 463 1
+<w:t xml:space="preserve">PROCEDIMENTO OPERACIONAL PADRAO COM TEXTO LONGO PARA QUEBRAR EM DUAS LINHAS NO MINIMO</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 136.86 12 AntesHxg
+l 102.14 109.22 485.4 18 PROCEDIMENTOOPERACIONALPADRAOCOM b
+l 123.14 98.78 496.01 = TEXTOLONGOPARAQUEBRAREMDUASLINHAS b
+l 144.26 249.77 344.51 = NOMINIMO b
+l 159.62 85.1 142.98 12 DepoisHxg
+
+=== rf-outline
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = rf-caps
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rf-caps
+@@ 17 1
+<w14:textOutline w14:w="0" w14:cap="flat" w14:cmpd="sng" w14:algn="ctr">
+<w14:noFill/>
+<w14:prstDash w14:val="solid"/>
+<w14:round/>
+</w14:textOutline>
+@@ 26 1
+<w14:textOutline w14:w="0" w14:cap="flat" w14:cmpd="sng" w14:algn="ctr">
+<w14:noFill/>
+<w14:prstDash w14:val="solid"/>
+<w14:round/>
+</w14:textOutline>
+--- !office < rf-caps
+@@ 4 3
+l 102.14 108.02 486.33 18 PROCEDIMENTOOPERACIONALPADRAOCOM b
+l 123.14 96.5 498.07 = TEXTOLONGOPARAQUEBRAREMDUASLINHAS b
+l 144.26 249.41 344.92 = NOMINIMO b
+
+=== rf-plain
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = rf-caps
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rf-outline
+@@ 17 5
+@@ 30 5
+--- !office = rf-outline
+
+=== rf-spacing
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = rf-caps
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rf-plain
+@@ 17 0
+<w:spacing w:val="5"/>
+@@ 25 0
+<w:spacing w:val="5"/>
+--- !office < rf-outline
+@@ 4 3
+l 102.14 103.7 489.96 18 PROCEDIMENTOOPERACIONALPADRAOCOM b
+l 123.14 91.7 502.09 = TEXTOLONGOPARAQUEBRAREMDUASLINHAS b
+l 144.26 248.33 345.69 = NOMINIMO b

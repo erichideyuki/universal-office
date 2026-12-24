@@ -1,0 +1,674 @@
+uo-corpus 1
+
+=== pos-ar-all-dn10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 411
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 426 5
+@@ 432 2
+<w:position w:val="-10"/>
+@@ 435 8
+@@ 446 2
+<w:position w:val="-10"/>
+@@ 449 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 490.04 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 106.46 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 131.78 = = = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 144.38 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 157.1 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 169.7 = 227.81 = emàperíododadoscontrato.
+l 182.42 = 141.25 = DepoisHxg
+l 195.02 = 125.4 = FimHxg
+
+=== pos-ar-all-dn20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-dn10
+@@ 12 1
+<w:position w:val="-20"/>
+@@ 17 1
+<w:position w:val="-20"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.74 = 490.04 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 106.34 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.06 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 131.66 = = = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 144.26 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 156.98 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 169.58 = 227.81 = emàperíododadoscontrato.
+l 182.42 = 141.25 = DepoisHxg
+l 195.02 = 125.4 = FimHxg
+
+=== pos-ar-all-dn4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-dn20
+@@ 12 1
+<w:position w:val="-4"/>
+@@ 17 1
+<w:position w:val="-4"/>
+--- !office = pos-ar-all-dn10
+
+=== pos-ar-all-up10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-dn4
+@@ 12 1
+<w:position w:val="10"/>
+@@ 17 1
+<w:position w:val="10"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.74 = 490.04 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 109.1 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 124.46 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 139.7 = = = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 155.06 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 170.42 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 185.66 = 227.81 = emàperíododadoscontrato.
+l 201.02 = 141.25 = DepoisHxg
+l 213.74 = 125.4 = FimHxg
+
+=== pos-ar-all-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-up10
+@@ 12 1
+<w:position w:val="20"/>
+@@ 17 1
+<w:position w:val="20"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 490.04 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 114.14 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 134.42 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 154.82 = = = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 175.1 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 195.38 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 215.78 = 227.81 = emàperíododadoscontrato.
+l 236.06 = 141.25 = DepoisHxg
+l 248.66 = 125.4 = FimHxg
+
+=== pos-ar-all-up4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-up20
+@@ 12 1
+<w:position w:val="4"/>
+@@ 17 1
+<w:position w:val="4"/>
+--- !office = pos-ar-all-dn20
+
+=== pos-ar-all-up40
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-up4
+@@ 12 1
+<w:position w:val="40"/>
+@@ 17 1
+<w:position w:val="40"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.74 = 490.04 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 124.1 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 154.46 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 184.7 = = = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 215.06 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 245.42 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 275.69 = 227.81 = emàperíododadoscontrato.
+l 306.05 = 141.25 = DepoisHxg
+l 318.77 = 125.4 = FimHxg
+
+=== pos-ar-run-dn10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-dn10
+@@ 10 5
+@@ 16 0
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de. </w:t>
+</w:r>
+<w:r>
+@@ 19 1
+<w:t xml:space="preserve">DESLOCADO Hxg</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 495.69 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 106.46 = 342.13 = asemàperíododadoscontratoprocedimentoosde.
+l 111.5 346.39 437.33 = DESLOCADOHxg
+l 106.46 441.1 490.72 = Qualidade
+l 124.1 85.1 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 136.82 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 149.42 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 162.14 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 174.74 = 329.15 = responsávelconformecomregistroúltimotécnica.
+l 187.34 = 141.25 = DepoisHxg
+l 200.06 = 125.4 = FimHxg
+
+=== pos-ar-run-dn20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-run-dn10
+@@ 15 1
+<w:position w:val="-20"/>
+--- !office < pos-ar-run-dn10
+@@ 6 1
+l 116.42 346.39 437.33 = DESLOCADOHxg
+@@ 8 7
+l 129.14 85.1 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 141.74 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 154.46 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 167.06 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 179.78 = 329.15 = responsávelconformecomregistroúltimotécnica.
+l 192.38 = 141.25 = DepoisHxg
+l 204.98 = 125.4 = FimHxg
+
+=== pos-ar-run-dn4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-run-dn20
+@@ 15 1
+<w:position w:val="-4"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 495.69 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 106.46 = 490.72 = asemàperíododadoscontratoprocedimentoosde.DESLOCADOHxgQualidade
+l 121.1 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 133.82 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 146.42 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 159.14 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 171.74 = 329.15 = responsávelconformecomregistroúltimotécnica.
+l 184.34 = 141.25 = DepoisHxg
+l 197.06 = 125.4 = FimHxg
+
+=== pos-ar-run-up10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-run-dn4
+@@ 15 1
+<w:position w:val="10"/>
+--- !office < pos-ar-run-dn10
+@@ 5 3
+l 111.5 = 342.13 = asemàperíododadoscontratoprocedimentoosde.
+l 106.46 346.39 437.33 = DESLOCADOHxg
+l 111.5 441.1 490.72 = Qualidade
+
+=== pos-ar-run-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-run-up10
+@@ 15 1
+<w:position w:val="20"/>
+--- !office < pos-ar-run-dn20
+@@ 5 3
+l 116.54 = 342.13 = asemàperíododadoscontratoprocedimentoosde.
+l 106.58 346.39 437.33 = DESLOCADOHxg
+l 116.54 441.1 490.72 = Qualidade
+
+=== pos-ar-run-up4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-run-up20
+@@ 15 1
+<w:position w:val="4"/>
+--- !office < pos-ar-run-dn4
+@@ 5 1
+l 108.5 = 490.72 = asemàperíododadoscontratoprocedimentoosde.DESLOCADOHxgQualidade
+
+=== pos-ar-run-up40
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-run-up4
+@@ 15 1
+<w:position w:val="40"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 495.69 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 126.5 = 342.13 = asemàperíododadoscontratoprocedimentoosde.
+l 106.46 346.39 437.33 = DESLOCADOHxg
+l 126.5 441.1 490.72 = Qualidade
+l 139.1 85.1 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 151.82 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 164.42 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 177.14 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 189.74 = 329.15 = responsávelconformecomregistroúltimotécnica.
+l 202.34 = 141.25 = DepoisHxg
+l 215.06 = 125.4 = FimHxg
+
+=== pos-empty-dn20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-dn20
+@@ 13 0
+<w:sz w:val="16"/>
+@@ 15 6
+@@ 26 0
+@+ 8 7
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 105.5 = 137.95 = DepoisHxg
+l 130.7 = 124.49 = FimHxg
+
+=== pos-empty-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-up20
+@@ 13 0
+<w:sz w:val="16"/>
+@@ 15 6
+@@ 26 0
+@+ 8 7
+--- !office < pos-empty-dn20
+@@ 4 2
+l 111.14 = 137.95 = DepoisHxg
+l 144.14 = 124.49 = FimHxg
+
+=== pos-empty15-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-empty-up20
+@@ 11 0
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 13 1
+<w:sz w:val="20"/>
+@@ 20 12
+--- !office < pos-empty-up20
+@@ 4 2
+l 122.78 = 137.95 = DepoisHxg
+
+=== pos-line15-dn20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-ar-all-dn20
+@@ 11 0
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 19 1
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão.</w:t>
+@@ 25 5
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.74 = 508.39 = Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 112.7 = 492.4 = éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 131.66 = 488.99 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 150.62 = 470.84 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 169.58 = 474.71 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 188.54 = 315.31 = execuçãoprocessoparaqualidadeaprovaçãogestão.
+l 207.5 = 137.95 = DepoisHxg
+
+=== pos-line15-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-line15-dn20
+@@ 13 1
+<w:position w:val="20"/>
+@@ 18 1
+<w:position w:val="20"/>
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.86 = 508.39 = Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 120.38 = 492.4 = éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 147.02 = 488.99 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 173.66 = 470.84 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 200.18 = 474.71 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 226.82 = 315.31 = execuçãoprocessoparaqualidadeaprovaçãogestão.
+l 253.34 = 137.95 = DepoisHxg
+
+=== pos-spaces-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-empty15-up20
+@@ 11 1
+@@ 17 0
+<w:r>
+@+ 12 4
+<w:t xml:space="preserve">                                                            </w:t>
+</w:r>
+--- !office < pos-line15-up20
+@@ 4 7
+l 113.06 = 137.95 = DepoisHxg
+
+=== pos-spaces15-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < pos-spaces-up20
+@@ 11 0
+<w:spacing w:line="360" w:lineRule="auto"/>
+--- !office = pos-empty15-up20
+
+=== pos-tnr-all-dn10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-all-dn10
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.86 = 498.28 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 106.46 = 467.32 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 119.18 = 499.35 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 131.78 = 480.17 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 144.38 = 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 = 333.58 = atendimentoinformaçãoasemàperíododadoscontrato.
+l 169.58 = 137.95 = DepoisHxg
+l 182.3 = 124.49 = FimHxg
+
+=== pos-tnr-all-dn20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-all-dn20
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.74 = 498.28 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 106.34 = 467.32 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 119.06 = 499.35 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 131.66 = 480.17 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 144.26 = 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 156.98 = 333.58 = atendimentoinformaçãoasemàperíododadoscontrato.
+l 169.58 = 137.95 = DepoisHxg
+l 182.3 = 124.49 = FimHxg
+
+=== pos-tnr-all-dn4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-all-dn4
+--- !office = pos-tnr-all-dn10
+
+=== pos-tnr-all-up10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-all-up10
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.74 = 498.28 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 108.98 = 467.32 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 124.22 = 499.35 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 139.58 = 480.17 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 154.82 = 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 170.06 = 333.58 = atendimentoinformaçãoasemàperíododadoscontrato.
+l 185.3 = 137.95 = DepoisHxg
+l 198.02 = 124.49 = FimHxg
+
+=== pos-tnr-all-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-all-up20
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.86 = 498.28 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 114.14 = 467.32 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 134.42 = 499.35 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 154.58 = 480.17 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 174.86 = 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 195.14 = 333.58 = atendimentoinformaçãoasemàperíododadoscontrato.
+l 215.3 = 137.95 = DepoisHxg
+l 228.02 = 124.49 = FimHxg
+
+=== pos-tnr-all-up4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-all-up4
+--- !office = pos-tnr-all-dn20
+
+=== pos-tnr-all-up40
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-all-up40
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.74 = 498.28 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 123.98 = 467.32 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 154.22 = 499.35 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 184.58 = 480.17 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 214.82 = 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 245.06 = 333.58 = atendimentoinformaçãoasemàperíododadoscontrato.
+l 275.33 = 137.95 = DepoisHxg
+l 288.05 = 124.49 = FimHxg
+
+=== pos-tnr-run-dn10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-run-dn10
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.74 = 493.31 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 106.46 = 276.84 = períododadoscontratoprocedimentoosde.
+l 111.5 280.49 368.35 = DESLOCADOHxg
+l 106.46 371.35 495.09 = Qualidadeaprovaçãogestão
+l 123.98 85.1 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 136.7 = 467.47 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 149.3 = 490.69 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 162.02 = 424.8 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 174.62 = 137.95 = DepoisHxg
+l 187.22 = 124.49 = FimHxg
+
+=== pos-tnr-run-dn20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-run-dn20
+--- !office < pos-tnr-run-dn10
+@@ 6 1
+l 116.42 280.49 368.35 = DESLOCADOHxg
+@@ 8 6
+l 129.02 85.1 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 141.62 = 467.47 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 154.34 = 490.69 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 166.94 = 424.8 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 179.66 = 137.95 = DepoisHxg
+l 192.26 = 124.49 = FimHxg
+
+=== pos-tnr-run-dn4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-run-dn4
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.74 = 493.31 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 106.46 = 495.09 = períododadoscontratoprocedimentoosde.DESLOCADOHxgQualidadeaprovaçãogestão
+l 120.98 = 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 133.7 = 467.47 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 146.3 = 490.69 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 159.02 = 424.8 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 171.62 = 137.95 = DepoisHxg
+l 184.22 = 124.49 = FimHxg
+
+=== pos-tnr-run-up10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-run-up10
+--- !office < pos-tnr-run-dn10
+@@ 5 3
+l 111.38 = 276.84 = períododadoscontratoprocedimentoosde.
+l 106.34 280.49 368.35 = DESLOCADOHxg
+l 111.38 371.35 495.09 = Qualidadeaprovaçãogestão
+
+=== pos-tnr-run-up20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-run-up20
+--- !office < pos-tnr-run-dn20
+@@ 5 3
+l 116.42 = 276.84 = períododadoscontratoprocedimentoosde.
+l 106.46 280.49 368.35 = DESLOCADOHxg
+l 116.42 371.35 495.09 = Qualidadeaprovaçãogestão
+
+=== pos-tnr-run-up4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-run-up4
+--- !office < pos-tnr-run-dn4
+@@ 5 1
+l 108.38 = 495.09 = períododadoscontratoprocedimentoosde.DESLOCADOHxgQualidadeaprovaçãogestão
+
+=== pos-tnr-run-up40
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pos-ar-run-up40
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 132.4 11.04 AntesHxg
+l 93.74 = 493.31 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 126.38 = 276.84 = períododadoscontratoprocedimentoosde.
+l 106.34 280.49 368.35 = DESLOCADOHxg
+l 126.38 371.35 495.09 = Qualidadeaprovaçãogestão
+l 138.98 85.1 503.79 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 151.7 = 467.47 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 164.3 = 490.69 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 177.02 = 424.8 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 189.62 = 137.95 = DepoisHxg
+l 202.22 = 124.49 = FimHxg

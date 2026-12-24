@@ -1,0 +1,124 @@
+uo-corpus 1
+
+=== br-line-noexpand
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:doNotExpandShiftReturn/>
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 285
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 301 2
+@@ 305 5
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+@@ 311 7
+@@ 319 5
+<w:br/>
+@@ 325 7
+@@ 333 5
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Termina com quebra Hxg</w:t>
+@@ 353 7
+@@ 361 5
+<w:br/>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">Seguinte Hxg</w:t>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">Duas quebras no fim Hxg</w:t>
+@@ 395 7
+@@ 403 5
+<w:br/>
+@@ 409 7
+@@ 417 5
+<w:br/>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Depois das duas Hxg</w:t>
+@@ 441 2
+@@ 445 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@@ 451 7
+@@ 459 5
+<w:br/>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 101.78 = 509.81 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 114.5 = 509.92 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 127.1 = 219.89 = atendimentoinformaçãoas.
+l 139.82 = 509.74 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 152.42 = 509.75 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 165.14 = 251.7 = documentooanáliseserviçoárea.
+l 185.78 = 208.4 = TerminacomquebraHxg
+l 219.02 = 150.49 = SeguinteHxg
+l 239.66 = 208.42 = DuasquebrasnofimHxg
+l 285.65 = 189 = DepoisdasduasHxg
+l 306.29 = 509.91 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 319.01 = 383.58 = seráclienteumaquerelatórioprazoatendimentoinformação.
+l 352.25 = 125.4 = FimHxg
+
+=== br-line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = br-line-noexpand
+--- !office < br-line-noexpand
+@@ 6 1
+l 127.1 = 509.47 = atendimentoinformaçãoas.
+@@ 15 1
+l 319.01 = 509.32 = seráclienteumaquerelatórioprazoatendimentoinformação.
+
+=== br-page
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < br-line-noexpand
+@@ 6 1
+<w:t xml:space="preserve">Pagina um Hxg</w:t>
+@@ 10 3
+@@ 14 4
+<w:t xml:space="preserve">Termina com quebra de pagina Hxg</w:t>
+@@ 20 1
+<w:br w:type="page"/>
+@@ 25 4
+<w:t xml:space="preserve">Paragrafo seguinte Hxg</w:t>
+@@ 33 1
+<w:br w:type="page"/>
+@@ 38 7
+<w:t xml:space="preserve">Depois de paragrafo so com quebra Hxg</w:t>
+@@ 49 1
+<w:t xml:space="preserve">Texto</w:t>
+@@ 51 5
+@@ 57 1
+<w:br w:type="page"/>
+@@ 60 1
+<w:t xml:space="preserve">continua na outra Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 159.72 11.04 PaginaumHxg
+l 101.78 = 259.89 = TerminacomquebradepaginaHxg
+page 595.32 841.92
+l 81.12 = 200.03 = ParagrafoseguinteHxg
+page 595.32 841.92
+l = = 282.59 = DepoisdeparagrafosocomquebraHxg
+l 101.78 = 112.31 = Texto
+page 595.32 841.92
+l 81.12 = 192.15 = continuanaoutraHxg
+l 101.78 = 125.4 = FimHxg

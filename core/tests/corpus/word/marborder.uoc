@@ -1,0 +1,978 @@
+uo-corpus 1
+
+=== mb-both-m100-b24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="4000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="nil"/>
+<w:left w:val="nil"/>
+<w:bottom w:val="nil"/>
+<w:right w:val="nil"/>
+<w:insideH w:val="nil"/>
+<w:insideV w:val="nil"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="single" w:sz="24" w:space="0" w:color="000000"/>
+<w:left w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="24" w:space="0" w:color="000000"/>
+<w:right w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+</w:tcBorders>
+<w:tcMar>
+<w:top w:w="100" w:type="dxa"/>
+<w:bottom w:w="100" w:type="dxa"/>
+</w:tcMar>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha da tabela Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 25 22
+@+ 25 44
+@+ 69 44
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 99.74 90.98 179.06 = LinhadatabelaHxg
+l 124.22 = = = LinhadatabelaHxg
+l 148.7 = = = LinhadatabelaHxg
+l 173.18 = = = LinhadatabelaHxg
+l 197.66 = = = LinhadatabelaHxg
+l 222.26 = = = LinhadatabelaHxg
+l 241.7 85.1 136.03 = DepoisHxg
+o path 85.1 85.34 86.06 90.38
+o path = 82.32 = 85.34
+o path 86.06 = 285.16 =
+o path 285.17 85.34 286.13 90.38
+o path = 82.32 = 85.34
+o path 85.1 90.38 86.06 106.82
+o path 285.17 = 286.13 =
+o path 85.1 106.82 86.06 114.86
+o path 86.06 = 285.16 109.82
+o path 285.17 = 286.13 114.86
+o path 85.1 114.86 86.06 131.42
+o path 285.17 = 286.13 =
+o path 85.1 131.42 86.06 139.46
+o path 86.06 = 285.16 134.42
+o path 285.17 = 286.13 139.46
+o path 85.1 139.46 86.06 155.9
+o path 285.17 = 286.13 =
+o path 85.1 155.9 86.06 163.94
+o path 86.06 = 285.16 158.9
+o path 285.17 = 286.13 163.94
+o path 85.1 163.94 86.06 180.38
+o path 285.17 = 286.13 =
+o path 85.1 180.38 86.06 188.42
+o path 86.06 = 285.16 183.38
+o path 285.17 = 286.13 188.42
+o path 85.1 188.42 86.06 204.86
+o path 285.17 = 286.13 =
+o path 85.1 204.86 86.06 212.9
+o path 86.06 = 285.16 207.86
+o path 285.17 = 286.13 212.9
+o path 85.1 212.9 86.06 229.34
+o path = 229.34 285.16 232.34
+o path 285.17 212.9 286.13 229.34
+o path = 229.34 = 232.34
+
+=== mb-both-m100-b8
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-both-m100-b24
+@@ 30 1
+<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 32 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 52 1
+<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 54 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 74 1
+<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 76 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 96 1
+<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 98 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 118 1
+<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 120 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 140 1
+<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 142 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 97.7 90.98 179.06 = LinhadatabelaHxg
+l 120.26 = = = LinhadatabelaHxg
+l 142.7 = = = LinhadatabelaHxg
+l 165.26 = = = LinhadatabelaHxg
+l 187.7 = = = LinhadatabelaHxg
+l 210.26 = = = LinhadatabelaHxg
+l 227.66 85.1 136.03 = DepoisHxg
+o path 85.1 82.32 86.06 88.34
+o path = = = 83.28
+o path 86.06 = 285.16 =
+o path 285.17 = 286.13 88.34
+o path = = = 83.28
+o path 85.1 88.34 86.06 104.9
+o path 285.17 = 286.13 =
+o path 85.1 104.9 86.06 110.9
+o path 86.06 = 285.16 105.86
+o path 285.17 = 286.13 110.9
+o path 85.1 110.9 86.06 127.34
+o path 285.17 = 286.13 =
+o path 85.1 127.34 86.06 133.34
+o path 86.06 = 285.16 128.3
+o path 285.17 = 286.13 133.34
+o path 85.1 133.34 86.06 149.9
+o path 285.17 = 286.13 =
+o path 85.1 149.9 86.06 155.9
+o path 86.06 = 285.16 150.86
+o path 285.17 = 286.13 155.9
+o path 85.1 155.9 86.06 172.34
+o path 285.17 = 286.13 =
+o path 85.1 172.34 86.06 178.34
+o path 86.06 = 285.16 173.3
+o path 285.17 = 286.13 178.34
+o path 85.1 178.34 86.06 194.9
+o path 285.17 = 286.13 =
+o path 85.1 194.9 86.06 200.9
+o path 86.06 = 285.16 195.86
+o path 285.17 = 286.13 200.9
+o path 85.1 200.9 86.06 217.46
+o path = 217.46 = 218.42
+o path = = = =
+o path 86.06 = 285.16 =
+o path 285.17 200.9 286.13 217.46
+@+ 42 2
+
+=== mb-m0-b24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-both-m100-b24
+@@ 30 1
+<w:top w:val="nil"/>
+@@ 36 2
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 52 1
+<w:top w:val="nil"/>
+@@ 58 2
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 74 1
+<w:top w:val="nil"/>
+@@ 80 2
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 96 1
+<w:top w:val="nil"/>
+@@ 102 2
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 118 1
+<w:top w:val="nil"/>
+@@ 124 2
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 140 1
+<w:top w:val="nil"/>
+@@ 146 2
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 90.98 179.06 = LinhadatabelaHxg
+l 106.22 = = = LinhadatabelaHxg
+l 120.74 = = = LinhadatabelaHxg
+l 135.26 = = = LinhadatabelaHxg
+l 149.66 = = = LinhadatabelaHxg
+l 164.18 = = = LinhadatabelaHxg
+l 178.7 85.1 136.03 = DepoisHxg
+o path 85.1 82.32 86.06 93.86
+o path 285.17 = 286.13 =
+o path 85.1 93.86 86.06 96.86
+o path 86.06 = 285.16 =
+o path 285.17 = 286.13 =
+o path 85.1 96.86 86.06 108.38
+o path 285.17 = 286.13 =
+o path 85.1 108.38 86.06 111.38
+@+ 14 2
+o path 85.1 111.38 86.06 122.9
+o path 285.17 = 286.13 =
+o path 85.1 122.9 86.06 125.9
+@+ 19 2
+o path 85.1 125.9 86.06 137.42
+o path 285.17 = 286.13 =
+o path 85.1 137.42 86.06 140.42
+@+ 24 2
+o path 85.1 140.42 86.06 151.82
+o path 285.17 = 286.13 =
+o path 85.1 151.82 86.06 154.82
+@+ 29 2
+o path 85.1 154.82 86.06 166.34
+o path = 166.34 285.16 169.34
+o path 285.17 154.82 286.13 166.34
+o path = 166.34 = 169.34
+
+=== mb-m0-b4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-m0-b24
+@@ 32 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 54 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 76 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 98 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 120 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 142 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+--- !office < mb-m0-b24
+@@ 5 6
+l 103.7 = = = LinhadatabelaHxg
+l 115.7 = = = LinhadatabelaHxg
+l 127.7 = = = LinhadatabelaHxg
+l 139.7 = = = LinhadatabelaHxg
+l 151.7 = = = LinhadatabelaHxg
+l 163.7 85.1 136.03 = DepoisHxg
+@@ 13 1
+o path 85.1 93.86 86.06 94.34
+@@ 16 1
+o path 85.1 94.34 86.06 105.86
+@@ 18 1
+o path 85.1 105.86 86.06 106.34
+@@ 21 1
+o path 85.1 106.34 86.06 117.86
+@@ 23 1
+o path 85.1 117.86 86.06 118.34
+@@ 26 1
+o path 85.1 118.34 86.06 129.86
+@@ 28 1
+o path 85.1 129.86 86.06 130.34
+@@ 31 1
+o path 85.1 130.34 86.06 141.86
+@@ 33 1
+o path 85.1 141.86 86.06 142.34
+@@ 36 4
+o path 85.1 142.34 86.06 153.86
+o path = 153.86 285.16 154.34
+o path 285.17 142.34 286.13 153.86
+o path = 153.86 = 154.34
+
+=== mb-m0-b8
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-m0-b4
+@@ 32 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 54 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 76 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 98 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 120 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 142 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+--- !office < mb-m0-b4
+@@ 5 6
+l 104.18 = = = LinhadatabelaHxg
+l 116.66 = = = LinhadatabelaHxg
+l 129.26 = = = LinhadatabelaHxg
+l 141.74 = = = LinhadatabelaHxg
+l 154.22 = = = LinhadatabelaHxg
+l 166.7 85.1 136.03 = DepoisHxg
+@@ 13 1
+o path 85.1 93.86 86.06 94.82
+@@ 16 1
+o path 85.1 94.82 86.06 106.34
+@@ 18 1
+o path 85.1 106.34 86.06 107.3
+@@ 21 1
+o path 85.1 107.3 86.06 118.82
+@@ 23 1
+o path 85.1 118.82 86.06 119.78
+@@ 26 1
+o path 85.1 119.78 86.06 131.42
+@@ 28 1
+o path 85.1 131.42 86.06 132.38
+@@ 31 1
+o path 85.1 132.38 86.06 143.9
+@@ 33 1
+o path 85.1 143.9 86.06 144.86
+@@ 36 4
+o path 85.1 144.86 86.06 156.38
+o path = 156.38 = 157.34
+o path = = = =
+o path 86.06 = 285.16 =
+o path 285.17 144.86 286.13 156.38
+o path = 156.38 = 157.34
+o path = = = =
+
+=== mb-m100-b24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-both-m100-b24
+@@ 30 1
+<w:top w:val="nil"/>
+@@ 52 1
+<w:top w:val="nil"/>
+@@ 74 1
+<w:top w:val="nil"/>
+@@ 96 1
+<w:top w:val="nil"/>
+@@ 118 1
+<w:top w:val="nil"/>
+@@ 140 1
+<w:top w:val="nil"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 96.74 90.98 179.06 = LinhadatabelaHxg
+l 118.22 = = = LinhadatabelaHxg
+l 139.7 = = = LinhadatabelaHxg
+l 161.18 = = = LinhadatabelaHxg
+l 182.66 = = = LinhadatabelaHxg
+l 204.26 = = = LinhadatabelaHxg
+l 223.7 85.1 136.03 = DepoisHxg
+o path 85.1 82.32 86.06 87.38
+o path 285.17 = 286.13 =
+o path 85.1 87.38 86.06 103.82
+o path 285.17 = 286.13 =
+o path 85.1 103.82 86.06 108.86
+o path 86.06 = 285.16 106.82
+o path 285.17 = 286.13 108.86
+o path 85.1 108.86 86.06 125.42
+o path 285.17 = 286.13 =
+o path 85.1 125.42 86.06 130.46
+o path 86.06 = 285.16 128.42
+o path 285.17 = 286.13 130.46
+o path 85.1 130.46 86.06 146.9
+o path 285.17 = 286.13 =
+o path 85.1 146.9 86.06 151.94
+o path 86.06 = 285.16 149.9
+o path 285.17 = 286.13 151.94
+o path 85.1 151.94 86.06 168.38
+o path 285.17 = 286.13 =
+o path 85.1 168.38 86.06 173.42
+o path 86.06 = 285.16 171.38
+o path 285.17 = 286.13 173.42
+o path 85.1 173.42 86.06 189.86
+o path 285.17 = 286.13 =
+o path 85.1 189.86 86.06 194.9
+o path 86.06 = 285.16 192.86
+o path 285.17 = 286.13 194.9
+o path 85.1 194.9 86.06 211.34
+o path = 211.34 285.16 214.34
+o path 285.17 194.9 286.13 211.34
+o path = 211.34 = 214.34
+
+=== mb-m100-b4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-m100-b24
+@@ 32 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 54 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 76 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 98 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 120 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 142 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+--- !office < mb-m100-b24
+@@ 10 1
+l 221.18 85.1 136.03 = DepoisHxg
+@@ 16 1
+o path 86.06 = 285.16 104.3
+@@ 21 1
+o path 86.06 = 285.16 125.9
+@@ 26 1
+o path 86.06 = 285.16 147.38
+@@ 31 1
+o path 86.06 = 285.16 168.86
+@@ 36 1
+o path 86.06 = 285.16 190.34
+@@ 39 1
+o path = 211.34 285.16 211.82
+@@ 41 1
+o path = 211.34 = 211.82
+
+=== mb-m100-b8
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-both-m100-b8
+@@ 30 1
+<w:top w:val="nil"/>
+@@ 52 1
+<w:top w:val="nil"/>
+@@ 74 1
+<w:top w:val="nil"/>
+@@ 96 1
+<w:top w:val="nil"/>
+@@ 118 1
+<w:top w:val="nil"/>
+@@ 140 1
+<w:top w:val="nil"/>
+--- !office < mb-m100-b4
+@@ 10 1
+l 221.66 85.1 136.03 = DepoisHxg
+@@ 16 1
+o path 86.06 = 285.16 104.78
+@@ 21 1
+o path 86.06 = 285.16 126.38
+@@ 26 1
+o path 86.06 = 285.16 147.86
+@@ 31 1
+o path 86.06 = 285.16 169.34
+@@ 36 1
+o path 86.06 = 285.16 190.82
+@@ 38 4
+o path 85.1 194.9 86.06 211.46
+o path = 211.46 = 212.42
+o path = = = =
+o path 86.06 = 285.16 =
+o path 285.17 194.9 286.13 211.46
+o path = 211.46 = 212.42
+o path = = = =
+
+=== mb-m40-b24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-m100-b24
+@@ 36 2
+<w:top w:w="40" w:type="dxa"/>
+<w:bottom w:w="40" w:type="dxa"/>
+@@ 58 2
+<w:top w:w="40" w:type="dxa"/>
+<w:bottom w:w="40" w:type="dxa"/>
+@@ 80 2
+<w:top w:w="40" w:type="dxa"/>
+<w:bottom w:w="40" w:type="dxa"/>
+@@ 102 2
+<w:top w:w="40" w:type="dxa"/>
+<w:bottom w:w="40" w:type="dxa"/>
+@@ 124 2
+<w:top w:w="40" w:type="dxa"/>
+<w:bottom w:w="40" w:type="dxa"/>
+@@ 146 2
+<w:top w:w="40" w:type="dxa"/>
+<w:bottom w:w="40" w:type="dxa"/>
+--- !office < mb-m0-b8
+@@ 4 8
+l 93.74 90.98 179.06 = LinhadatabelaHxg
+l 110.18 = = = LinhadatabelaHxg
+l 126.74 = = = LinhadatabelaHxg
+l 143.18 = = = LinhadatabelaHxg
+l 159.74 = = = LinhadatabelaHxg
+l 176.18 = = = LinhadatabelaHxg
+l 192.74 85.1 136.03 = DepoisHxg
+o path 85.1 82.32 86.06 84.38
+@@ 13 1
+o path 85.1 84.38 86.06 97.82
+o path 285.17 = 286.13 =
+o path 85.1 97.82 86.06 100.82
+@@ 16 1
+o path 85.1 100.82 86.06 114.38
+@@ 18 1
+o path 85.1 114.38 86.06 117.38
+@@ 21 1
+o path 85.1 117.38 86.06 130.82
+@@ 23 1
+o path 85.1 130.82 86.06 133.82
+@@ 26 1
+o path 85.1 133.82 86.06 147.38
+@@ 28 1
+o path 85.1 147.38 86.06 150.38
+@@ 31 1
+o path 85.1 150.38 86.06 163.82
+@@ 33 1
+o path 85.1 163.82 86.06 166.82
+@@ 36 7
+o path 85.1 166.82 86.06 180.38
+o path = 180.38 285.16 183.38
+o path 285.17 166.82 286.13 180.38
+o path = 180.38 = 183.38
+
+=== mb-m40-b4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-m40-b24
+@@ 32 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 54 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 76 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 98 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 120 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+@@ 142 1
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 93.74 90.98 179.06 = LinhadatabelaHxg
+l 109.22 = = = LinhadatabelaHxg
+l 124.7 = = = LinhadatabelaHxg
+l 140.18 = = = LinhadatabelaHxg
+l 155.66 = = = LinhadatabelaHxg
+l 171.26 = = = LinhadatabelaHxg
+l 185.18 85.1 136.03 = DepoisHxg
+o path 85.1 82.32 86.06 84.38
+o path 285.17 = 286.13 =
+o path 85.1 84.38 86.06 97.82
+o path 285.17 = 286.13 =
+o path 85.1 97.82 86.06 99.86
+o path 86.06 = 285.16 98.3
+o path 285.17 = 286.13 99.86
+o path 85.1 99.86 86.06 113.42
+o path 285.17 = 286.13 =
+o path 85.1 113.42 86.06 115.46
+o path 86.06 = 285.16 113.9
+o path 285.17 = 286.13 115.46
+o path 85.1 115.46 86.06 128.9
+o path 285.17 = 286.13 =
+o path 85.1 128.9 86.06 130.94
+o path 86.06 = 285.16 129.38
+o path 285.17 = 286.13 130.94
+o path 85.1 130.94 86.06 144.38
+o path 285.17 = 286.13 =
+o path 85.1 144.38 86.06 146.42
+o path 86.06 = 285.16 144.86
+o path 285.17 = 286.13 146.42
+o path 85.1 146.42 86.06 159.86
+o path 285.17 = 286.13 =
+o path 85.1 159.86 86.06 161.9
+o path 86.06 = 285.16 160.34
+o path 285.17 = 286.13 161.9
+o path 85.1 161.9 86.06 175.34
+o path = 175.34 285.16 175.82
+o path 285.17 161.9 286.13 175.34
+o path = 175.34 = 175.82
+
+=== mb-m40-b8
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-m40-b4
+@@ 32 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 54 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 76 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 98 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 120 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 142 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+--- !office < mb-m40-b4
+@@ 10 1
+l 185.66 85.1 136.03 = DepoisHxg
+@@ 16 1
+o path 86.06 = 285.16 98.78
+@@ 21 1
+o path 86.06 = 285.16 114.38
+@@ 26 1
+o path 86.06 = 285.16 129.86
+@@ 31 1
+o path 86.06 = 285.16 145.34
+@@ 36 1
+o path 86.06 = 285.16 160.82
+@@ 38 4
+o path 85.1 161.9 86.06 175.46
+o path = 175.46 = 176.42
+o path = = = =
+o path 86.06 = 285.16 =
+o path 285.17 161.9 286.13 175.46
+o path = 175.46 = 176.42
+o path = = = =
+
+=== mb-t0-b100-b24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-m100-b24
+@@ 36 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 58 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 80 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 102 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 124 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 146 1
+<w:top w:w="0" w:type="dxa"/>
+--- !office < mb-m0-b8
+@@ 5 7
+l 111.26 = = = LinhadatabelaHxg
+l 130.7 = = = LinhadatabelaHxg
+l 150.26 = = = LinhadatabelaHxg
+l 169.7 = = = LinhadatabelaHxg
+l 189.26 = = = LinhadatabelaHxg
+l 208.7 85.1 136.03 = DepoisHxg
+o path 85.1 82.32 86.06 98.9
+@@ 13 1
+o path 85.1 98.9 86.06 101.9
+@@ 16 1
+o path 85.1 101.9 86.06 118.34
+@@ 18 1
+o path 85.1 118.34 86.06 121.34
+@@ 21 1
+o path 85.1 121.34 86.06 137.9
+@@ 23 1
+o path 85.1 137.9 86.06 140.9
+@@ 26 1
+o path 85.1 140.9 86.06 157.34
+@@ 28 1
+o path 85.1 157.34 86.06 160.34
+@@ 31 1
+o path 85.1 160.34 86.06 176.9
+@@ 33 1
+o path 85.1 176.9 86.06 179.9
+@@ 36 7
+o path 85.1 179.9 86.06 196.34
+o path = 196.34 285.16 199.34
+o path 285.17 179.9 286.13 196.34
+o path = 196.34 = 199.34
+
+=== mb-t0-b100-top24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-both-m100-b24
+@@ 32 1
+<w:bottom w:val="nil"/>
+@@ 36 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 54 1
+<w:bottom w:val="nil"/>
+@@ 58 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 76 1
+<w:bottom w:val="nil"/>
+@@ 80 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 98 1
+<w:bottom w:val="nil"/>
+@@ 102 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 120 1
+<w:bottom w:val="nil"/>
+@@ 124 1
+<w:top w:w="0" w:type="dxa"/>
+@@ 142 1
+<w:bottom w:val="nil"/>
+@@ 146 1
+<w:top w:w="0" w:type="dxa"/>
+--- !office < mb-t0-b100-b24
+@@ 4 6
+l 94.7 90.98 179.06 = LinhadatabelaHxg
+l 114.26 = = = LinhadatabelaHxg
+l 133.7 = = = LinhadatabelaHxg
+l 153.26 = = = LinhadatabelaHxg
+l 172.7 = = = LinhadatabelaHxg
+l 192.26 = = = LinhadatabelaHxg
+@@ 11 1
+o path 85.1 82.32 285.16 85.34
+@@ 13 1
+o path 85.1 85.34 86.06 101.9
+o path 285.17 = 286.13 =
+o path 85.1 101.9 86.06 104.9
+@@ 16 1
+o path 85.1 104.9 86.06 121.34
+@@ 18 1
+o path 85.1 121.34 86.06 124.34
+@@ 21 1
+o path 85.1 124.34 86.06 140.9
+@@ 23 1
+o path 85.1 140.9 86.06 143.9
+@@ 26 1
+o path 85.1 143.9 86.06 160.34
+@@ 28 1
+o path 85.1 160.34 86.06 163.34
+@@ 31 1
+o path 85.1 163.34 86.06 179.9
+@@ 33 1
+o path 85.1 179.9 86.06 182.9
+@@ 36 4
+o path 85.1 182.9 86.06 199.34
+o path 285.17 = 286.13 =
+
+=== mb-t100-b0-b24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-m0-b24
+@@ 36 1
+<w:top w:w="100" w:type="dxa"/>
+@@ 58 1
+<w:top w:w="100" w:type="dxa"/>
+@@ 80 1
+<w:top w:w="100" w:type="dxa"/>
+@@ 102 1
+<w:top w:w="100" w:type="dxa"/>
+@@ 124 1
+<w:top w:w="100" w:type="dxa"/>
+@@ 146 1
+<w:top w:w="100" w:type="dxa"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 96.74 90.98 179.06 = LinhadatabelaHxg
+l 113.18 = = = LinhadatabelaHxg
+l 129.74 = = = LinhadatabelaHxg
+l 146.18 = = = LinhadatabelaHxg
+l 162.74 = = = LinhadatabelaHxg
+l 179.18 = = = LinhadatabelaHxg
+l 193.7 85.1 136.03 = DepoisHxg
+o path 85.1 82.32 86.06 87.38
+o path 285.17 = 286.13 =
+o path 85.1 87.38 86.06 98.9
+o path 285.17 = 286.13 =
+o path 85.1 98.9 86.06 103.94
+o path 86.06 = 285.16 101.9
+o path 285.17 = 286.13 103.94
+o path 85.1 103.94 86.06 115.34
+o path 285.17 = 286.13 =
+o path 85.1 115.34 86.06 120.38
+o path 86.06 = 285.16 118.34
+o path 285.17 = 286.13 120.38
+o path 85.1 120.38 86.06 131.9
+o path 285.17 = 286.13 =
+o path 85.1 131.9 86.06 136.94
+o path 86.06 = 285.16 134.9
+o path 285.17 = 286.13 136.94
+o path 85.1 136.94 86.06 148.34
+o path 285.17 = 286.13 =
+o path 85.1 148.34 86.06 153.38
+o path 86.06 = 285.16 151.34
+o path 285.17 = 286.13 153.38
+o path 85.1 153.38 86.06 164.9
+o path 285.17 = 286.13 =
+o path 85.1 164.9 86.06 169.94
+o path 86.06 = 285.16 167.9
+o path 285.17 = 286.13 169.94
+o path 85.1 169.94 86.06 181.34
+o path = 181.34 285.16 184.34
+o path 285.17 169.94 286.13 181.34
+o path = 181.34 = 184.34
+
+=== mb-t100-b0-top24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-t0-b100-top24
+@@ 36 2
+<w:top w:w="100" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 58 2
+<w:top w:w="100" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 80 2
+<w:top w:w="100" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 102 2
+<w:top w:w="100" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 124 2
+<w:top w:w="100" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+@@ 146 2
+<w:top w:w="100" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 99.74 90.98 179.06 = LinhadatabelaHxg
+l 119.18 = = = LinhadatabelaHxg
+l 138.74 = = = LinhadatabelaHxg
+l 158.18 = = = LinhadatabelaHxg
+l 177.74 = = = LinhadatabelaHxg
+l 197.18 = = = LinhadatabelaHxg
+l 208.7 85.1 136.03 = DepoisHxg
+o path 85.1 85.34 86.06 90.38
+o path = 82.32 = 85.34
+o path 86.06 = 285.16 =
+o path 285.17 85.34 286.13 90.38
+o path = 82.32 = 85.34
+o path 85.1 90.38 86.06 101.9
+o path 285.17 = 286.13 =
+o path 85.1 101.9 86.06 109.94
+o path 86.06 = 285.16 104.9
+o path 285.17 = 286.13 109.94
+o path 85.1 109.94 86.06 121.34
+o path 285.17 = 286.13 =
+o path 85.1 121.34 86.06 129.38
+o path 86.06 = 285.16 124.34
+o path 285.17 = 286.13 129.38
+o path 85.1 129.38 86.06 140.9
+o path 285.17 = 286.13 =
+o path 85.1 140.9 86.06 148.94
+o path 86.06 = 285.16 143.9
+o path 285.17 = 286.13 148.94
+o path 85.1 148.94 86.06 160.34
+o path 285.17 = 286.13 =
+o path 85.1 160.34 86.06 168.38
+o path 86.06 = 285.16 163.34
+o path 285.17 = 286.13 168.38
+o path 85.1 168.38 86.06 179.9
+o path 285.17 = 286.13 =
+o path 85.1 179.9 86.06 187.94
+o path 86.06 = 285.16 182.9
+o path 285.17 = 286.13 187.94
+o path 85.1 187.94 86.06 199.34
+o path 285.17 = 286.13 =
+
+=== mb-top-m100-b24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-both-m100-b24
+@@ 32 1
+<w:bottom w:val="nil"/>
+@@ 54 1
+<w:bottom w:val="nil"/>
+@@ 76 1
+<w:bottom w:val="nil"/>
+@@ 98 1
+<w:bottom w:val="nil"/>
+@@ 120 1
+<w:bottom w:val="nil"/>
+@@ 142 1
+<w:bottom w:val="nil"/>
+--- !office < mb-both-m100-b24
+@@ 10 1
+l 238.7 85.1 136.03 = DepoisHxg
+@@ 42 3
+o path 285.17 = 286.13 =
+
+=== mb-top-m100-b8
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mb-both-m100-b8
+@@ 32 1
+<w:bottom w:val="nil"/>
+@@ 54 1
+<w:bottom w:val="nil"/>
+@@ 76 1
+<w:bottom w:val="nil"/>
+@@ 98 1
+<w:bottom w:val="nil"/>
+@@ 120 1
+<w:bottom w:val="nil"/>
+@@ 142 1
+<w:bottom w:val="nil"/>
+--- !office < mb-both-m100-b8
+@@ 10 1
+l 226.7 85.1 136.03 = DepoisHxg
+@@ 41 7
+o path 85.1 200.9 86.06 217.34
+o path 285.17 = 286.13 =

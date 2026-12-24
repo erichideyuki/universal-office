@@ -1,0 +1,355 @@
+uo-corpus 1
+
+=== ab-after-b100
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 423
+<w:spacing w:after="200"/>
+@@ 431 5
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 440 3
+<w:spacing w:before="100"/>
+@@ 445 5
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>3810000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="762000" cy="254000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="7" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="7" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="762000" cy="254000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 101.66 = 136.52 = AncoraHxg
+l 113.18 = 136.03 = DepoisHxg
+o image 385.05 92.35 445.05 112.35
+
+=== ab-after-b400
+@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ab-after-b100
+@@ 14 1
+<w:spacing w:before="400"/>
+--- !office < ab-after-b100
+@@ 4 2
+l 111.74 = 136.52 = AncoraHxg
+l 123.26 = 136.03 = DepoisHxg
+
+=== ab-body-0
+@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ab-after-b400
+@@ 5 3
+--- !office < ab-after-b400
+@@ 4 1
+l 111.62 = 136.52 = AncoraHxg
+@@ 6 1
+o image 385.05 82.35 445.05 102.35
+
+=== ab-body-10
+@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ab-body-0
+@@ 21 1
+<wp:posOffset>127000</wp:posOffset>
+--- !office < ab-after-b400
+@@ 4 1
+l 111.62 = 136.52 = AncoraHxg
+
+=== ab-c11-after-b400
+@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = ab-after-b400
+--- !office = ab-after-b400
+
+=== ab-c11-body-0
+@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = ab-body-0
+--- !office = ab-body-0
+
+=== ab-c11-cell2-0
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < ab-body-0
+@@ 9 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8000" w:type="dxa"/>
+</w:tcPr>
+@@ 10 0
+<w:r>
+<w:t xml:space="preserve">Primeiro Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 59 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 92.18 = 142.12 = PrimeiroHxg
+l 123.62 = 136.52 = AncoraHxg
+l 135.26 = 121.51 = FimHxg
+l 147.26 = 136.03 = DepoisHxg
+o path 79.46 82.32 79.94 82.8
+o path = = = =
+o path 79.94 = 479.49 =
+o path 479.5 = 479.98 =
+o path = = = =
+o path 79.46 82.8 79.94 137.42
+o path = 137.42 = 137.9
+@+ 9 2
+o path 479.5 82.8 479.98 137.42
+@+ 14 2
+o image 385.05 94.35 445.05 114.35
+
+=== ab-c14-after-b400
+@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = ab-after-b400
+--- !office = ab-after-b400
+
+=== ab-c14-body-0
+@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = ab-body-0
+--- !office = ab-body-0
+
+=== ab-c14-cell2-0
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = ab-c11-cell2-0
+--- !office = ab-c11-cell2-0
+
+=== ab-cell1-0
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ab-c11-cell2-0
+@@ 30 5
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 112.1 90.74 142.16 = AncoraHxg
+l 123.74 = 127.15 = FimHxg
+l 135.74 85.1 136.03 = DepoisHxg
+o path 85.1 82.32 85.58 82.8
+o path = = = =
+o path 85.58 = 485.13 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 82.8 85.58 125.9
+o path = 125.9 = 126.38
+@+ 8 2
+o path 485.14 82.8 485.62 125.9
+@+ 13 2
+o image 390.7 82.85 450.7 102.85
+
+=== ab-cell1-10
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ab-cell1-0
+@@ 41 1
+<wp:posOffset>127000</wp:posOffset>
+--- !office < ab-cell1-0
+@@ 19 1
+o image 390.7 92.85 450.7 112.85
+
+=== ab-cell2-0
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ab-c11-cell2-0
+--- !office < ab-cell1-10
+@@ 4 3
+l 92.18 90.74 147.76 = PrimeiroHxg
+l 123.62 = 142.16 = AncoraHxg
+l 135.26 = 127.15 = FimHxg
+l 147.26 85.1 136.03 = DepoisHxg
+@@ 12 2
+o path 85.1 82.8 85.58 137.42
+o path = 137.42 = 137.9
+@@ 16 2
+o path 485.14 82.8 485.62 137.42
+o path = 137.42 = 137.9
+@@ 19 1
+o image 390.7 94.35 450.7 114.35
+
+=== ab-cell2-10
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ab-c11-cell2-0
+@@ 46 1
+<wp:posOffset>127000</wp:posOffset>
+--- !office < ab-cell2-0
+@@ 20 1
+o image 390.7 104.35 450.7 124.35
+
+=== ab-cell2-after-b100
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ab-c11-cell2-0
+@@ 30 0
+<w:pPr>
+<w:spacing w:after="200"/>
+</w:pPr>
+@@ 36 1
+<w:spacing w:before="100"/>
+--- !office < ab-cell2-10
+@@ 5 3
+l 113.66 = 142.16 = AncoraHxg
+l 125.18 = 127.15 = FimHxg
+l 137.18 85.1 136.03 = DepoisHxg
+@@ 13 2
+o path 85.1 82.8 85.58 127.34
+o path = 127.34 = 127.82
+@@ 17 2
+o path 485.14 82.8 485.62 127.34
+o path = 127.34 = 127.82
+
+=== ab-cell2-after-b400
+--- word/media/image1.png = ab-after-b100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ab-cell2-after-b100
+@@ 39 1
+<w:spacing w:before="400"/>
+--- !office < ab-cell2-10
+@@ 5 1
+l 123.74 = 142.16 = AncoraHxg

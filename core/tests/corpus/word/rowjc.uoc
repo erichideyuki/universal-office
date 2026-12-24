@@ -1,0 +1,554 @@
+uo-corpus 1
+
+=== rj-grid
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Tabela jc center linha center</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="10000" w:type="dxa"/>
+<w:jc w:val="center"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="3000"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:gridBefore w:val="1"/>
+<w:wBefore w:w="3000" w:type="dxa"/>
+<w:jc w:val="center"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha um com vao</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim um</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 28 12
+<w:t xml:space="preserve">Linha dois com vao</w:t>
+@+ 41 9
+<w:t xml:space="preserve">Fim dois</w:t>
+@+ 51 6
+@+ 59 4
+@+ 73 4
+<w:t xml:space="preserve">Linha tres sem vao</w:t>
+@+ 68 5
+@+ 63 4
+<w:t xml:space="preserve">Coluna larga</w:t>
+@+ 68 9
+<w:t xml:space="preserve">Fim tres</w:t>
+@+ 78 4
+</w:tbl>
+<w:p>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Tabela jc center linha nenhum</w:t>
+@+ 7 25
+@+ 33 26
+@+ 60 24
+@+ 85 37
+<w:t xml:space="preserve">Tabela jc nenhum linha center</w:t>
+@+ 123 5
+@+ 13 109
+<w:t xml:space="preserve">Tabela jc nenhum linha nenhum</w:t>
+@+ 236 24
+@+ 148 87
+<w:t xml:space="preserve">Tabela jc right linha right</w:t>
+@+ 351 5
+<w:jc w:val="right"/>
+@+ 356 19
+<w:jc w:val="right"/>
+@+ 375 26
+@+ 488 8
+@+ 408 17
+@+ 515 4
+@+ 428 34
+<w:t xml:space="preserve">Tabela larga com vao grande</w:t>
+@+ 463 4
+<w:tblW w:w="14000" w:type="dxa"/>
+@+ 128 12
+<w:gridCol w:w="5000"/>
+<w:gridCol w:w="6000"/>
+@+ 482 5
+<w:wBefore w:w="5000" w:type="dxa"/>
+@+ 312 4
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Larga um com vao</w:t>
+@+ 559 9
+<w:t xml:space="preserve">Fim larga</w:t>
+@+ 306 10
+<w:tcW w:w="5000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Larga dois sem vao</w:t>
+@+ 613 5
+@+ 608 4
+<w:t xml:space="preserve">Meio dois larga</w:t>
+@+ 613 9
+<w:t xml:space="preserve">Fim dois larga</w:t>
+@+ 569 7
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 210.72 9.96 Tabelajccenterlinhacenter
+l 92.18 203.09 435.75 = LinhaumcomvaoFimum
+l 104.18 = 440.36 = LinhadoiscomvaoFimdois
+l 116.18 53.04 438.7 = LinhatressemvaoColunalargaFimtres
+l 139.7 85.1 218.29 = Tabelajccenterlinhanenhum
+l 151.7 203.09 435.75 = LinhaumcomvaoFimum
+l 163.7 = 440.36 = LinhadoiscomvaoFimdois
+l 175.7 53.04 438.7 = LinhatressemvaoColunalargaFimtres
+l 199.22 85.1 219.02 = Tabelajcnenhumlinhacenter
+l 211.22 203.09 435.75 = LinhaumcomvaoFimum
+l 223.22 = 440.36 = LinhadoiscomvaoFimdois
+l 235.22 53.04 438.7 = LinhatressemvaoColunalargaFimtres
+l 258.74 85.1 226.58 = Tabelajcnenhumlinhanenhum
+l 270.77 240.77 473.34 = LinhaumcomvaoFimum
+l 282.77 = 477.95 = LinhadoiscomvaoFimdois
+l 294.77 90.74 476.29 = LinhatressemvaoColunalargaFimtres
+l 318.17 85.1 193.79 = Tabelajcrightlinharight
+l 330.17 165.38 398.07 = LinhaumcomvaoFimum
+l 342.17 = 402.68 = LinhadoiscomvaoFimdois
+l 354.17 15.36 401.02 = LinhatressemvaoColunalargaFimtres
+l 377.69 85.1 214.58 = Tabelalargacomvaogrande
+l 389.69 203.09 544.23 = LargaumcomvaoFimlarga
+l 401.69 -46.92 565.33 = LargadoissemvaoMeiodoislargaFimdoislarga
+o path 197.45 82.32 197.93 82.8
+o path = = = =
+o path 197.93 = 397.51 =
+o path 397.51 = 397.99 =
+o path 397.99 = 547.53 =
+o path 547.54 = 548.02 =
+o path = = = =
+o path 197.45 82.8 197.93 94.34
+o path 397.51 = 397.99 =
+o path 547.54 = 548.02 =
+o path 197.45 94.34 197.93 94.82
+@+ 28 4
+o path 197.45 94.82 197.93 106.34
+@+ 34 2
+o path 47.4 106.34 47.88 106.82
+o path = = = =
+o path 47.88 = 197.45 =
+o path 197.45 = 197.93 =
+@+ 37 4
+o path 47.4 106.82 47.88 118.34
+o path = 118.34 = 118.82
+@+ 45 2
+o path 197.45 106.82 197.93 118.34
+o path = 118.34 = 118.82
+o path 197.93 = 397.51 =
+o path 397.51 106.82 397.99 118.34
+o path = 118.34 = 118.82
+o path 397.99 = 547.53 =
+o path 547.54 106.82 548.02 118.34
+@+ 53 2
+o path 197.45 141.86 197.93 142.34
+@+ 27 6
+o path 197.45 142.34 197.93 153.86
+@+ 42 2
+o path 197.45 153.86 197.93 154.34
+@+ 67 4
+o path 197.45 154.34 197.93 165.86
+@+ 73 2
+o path 47.4 165.86 47.88 166.34
+@+ 45 7
+o path 47.4 166.34 47.88 177.86
+o path = 177.86 = 178.34
+@+ 84 2
+o path 197.45 166.34 197.93 177.86
+o path = 177.86 = 178.34
+o path 197.93 = 397.51 =
+o path 397.51 166.34 397.99 177.86
+o path = 177.86 = 178.34
+o path 397.99 = 547.53 =
+o path 547.54 166.34 548.02 177.86
+@+ 92 2
+o path 197.45 201.38 197.93 201.86
+@+ 66 6
+o path 197.45 201.86 197.93 213.38
+@+ 81 2
+o path 197.45 213.38 197.93 213.86
+@+ 106 4
+o path 197.45 213.86 197.93 225.38
+@+ 112 2
+o path 47.4 225.38 47.88 225.86
+@+ 84 7
+o path 47.4 225.86 47.88 237.38
+o path = 237.38 = 237.86
+@+ 123 2
+o path 197.45 225.86 197.93 237.38
+o path = 237.38 = 237.86
+o path 197.93 = 397.51 =
+o path 397.51 225.86 397.99 237.38
+o path = 237.38 = 237.86
+o path 397.99 = 547.53 =
+o path 547.54 225.86 548.02 237.38
+@+ 131 2
+o path 235.13 260.9 235.61 261.38
+o path = = = =
+o path 235.61 = 435.19 =
+o path 435.19 = 435.67 =
+o path 435.67 = 585.24 =
+o path 585.24 = 585.72 =
+o path = = = =
+o path 235.13 261.39 235.61 272.93
+o path 435.19 = 435.67 =
+o path 585.24 = 585.72 =
+o path 235.13 272.93 235.61 273.41
+@+ 145 4
+o path 235.13 273.41 235.61 284.93
+@+ 151 2
+o path 85.1 284.93 85.58 285.41
+o path = = = =
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@+ 154 4
+o path 85.1 285.41 85.58 296.93
+o path = 296.93 = 297.41
+@+ 162 2
+o path 235.13 285.41 235.61 296.93
+o path = 296.93 = 297.41
+o path 235.61 = 435.19 =
+o path 435.19 285.41 435.67 296.93
+o path = 296.93 = 297.41
+o path 435.67 = 585.24 =
+o path 585.24 285.41 585.72 296.93
+@+ 170 2
+o path 159.74 320.33 160.22 320.81
+o path = = = =
+o path 160.22 = 359.83 =
+o path 359.83 = 360.31 =
+o path 360.31 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 159.74 320.81 160.22 332.33
+o path 359.83 = 360.31 =
+o path 509.86 = 510.34 =
+o path 159.74 332.33 160.22 332.81
+@+ 184 4
+o path 159.74 332.81 160.22 344.33
+@+ 190 2
+o path 9.72 344.33 10.2 344.81
+o path = = = =
+o path 10.2 = 159.74 =
+o path 159.74 = 160.22 =
+@+ 193 4
+o path 9.72 344.81 10.2 356.45
+o path = 356.45 = 356.93
+@+ 201 2
+o path 159.74 344.81 160.22 356.45
+o path = 356.45 = 356.93
+o path 160.22 = 359.83 =
+o path 359.83 344.81 360.31 356.45
+o path = 356.45 = 356.93
+o path 360.31 = 509.85 =
+o path 509.86 344.81 510.34 356.45
+@+ 209 2
+o path 197.45 379.85 197.93 380.33
+o path = = = =
+o path 197.93 = 497.5 =
+o path 497.5 = 497.98 =
+o path 497.98 = 647.52 =
+o path 197.45 380.33 197.93 391.85
+o path 497.5 = 497.98 =
+o path -52.08 391.85 197.45 392.33
+o path 197.45 = 197.93 =
+@+ 223 3
+o path -52.08 403.85 197.45 404.33
+o path 197.45 392.33 197.93 403.85
+o path = 403.85 = 404.33
+o path 197.93 = 497.5 =
+o path 497.5 392.33 497.98 403.85
+o path = 403.85 = 404.33
+o path 497.98 = 647.52 =
+
+=== rj-rowbyrow-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:alignTablesRowByRow/>
+--- word/document.xml = rj-grid
+--- !office < rj-grid
+@@ 4 2
+l 92.18 128.06 360.75 = LinhaumcomvaoFimum
+l 104.18 = 365.36 = LinhadoiscomvaoFimdois
+@@ 8 2
+l 151.7 128.06 360.75 = LinhaumcomvaoFimum
+l 163.7 = 365.36 = LinhadoiscomvaoFimdois
+@@ 12 2
+l 211.22 128.06 360.75 = LinhaumcomvaoFimum
+l 223.22 = 365.36 = LinhadoiscomvaoFimdois
+@@ 16 7
+l 270.77 235.13 467.67 = LinhaumcomvaoFimum
+l 282.77 = 472.28 = LinhadoiscomvaoFimdois
+l 294.77 85.1 470.62 = LinhatressemvaoColunalargaFimtres
+l 318.17 = 193.79 = Tabelajcrightlinharight
+l 330.17 171.02 403.71 = LinhaumcomvaoFimum
+l 342.17 = 408.32 = LinhadoiscomvaoFimdois
+l 354.17 21 406.66 = LinhatressemvaoColunalargaFimtres
+@@ 24 1
+l 389.69 78.02 419.15 = LargaumcomvaoFimlarga
+@@ 26 1
+o path 122.42 82.32 122.9 82.8
+@@ 28 4
+o path 122.9 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 472.53 =
+o path 472.54 = 473.02 =
+@@ 33 11
+o path 122.42 82.8 122.9 94.34
+o path 322.51 = 322.99 =
+o path 472.54 = 473.02 =
+o path 122.42 94.34 122.9 94.82
+o path 122.9 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 472.53 =
+o path 472.54 = 473.02 =
+o path 122.42 94.82 122.9 106.34
+o path 322.51 = 322.99 =
+o path 472.54 = 473.02 =
+@@ 46 1
+o path 47.88 = 122.42 =
+o path 122.42 = 122.9 =
+o path 122.9 = 197.44 =
+@@ 48 1
+o path 197.93 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 397.51 =
+@@ 50 1
+o path 397.99 = 472.53 =
+o path 472.54 = 473.02 =
+o path 473.02 = 473.5 =
+o path 473.5 = 547.54 =
+@@ 52 0
+o path = = = =
+@@ 65 1
+o path 122.42 141.86 122.9 142.34
+@@ 67 4
+o path 122.9 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 472.53 =
+o path 472.54 = 473.02 =
+@@ 72 11
+o path 122.42 142.34 122.9 153.86
+o path 322.51 = 322.99 =
+o path 472.54 = 473.02 =
+o path 122.42 153.86 122.9 154.34
+o path 122.9 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 472.53 =
+o path 472.54 = 473.02 =
+o path 122.42 154.34 122.9 165.86
+o path 322.51 = 322.99 =
+o path 472.54 = 473.02 =
+@@ 85 1
+o path 47.88 = 122.42 =
+o path 122.42 = 122.9 =
+o path 122.9 = 197.44 =
+@@ 87 1
+o path 197.93 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 397.51 =
+@@ 89 1
+o path 397.99 = 472.53 =
+o path 472.54 = 473.02 =
+o path 473.02 = 473.5 =
+o path 473.5 = 547.54 =
+@@ 91 0
+o path = = = =
+@@ 104 1
+o path 122.42 201.38 122.9 201.86
+@@ 106 4
+o path 122.9 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 472.53 =
+o path 472.54 = 473.02 =
+@@ 111 11
+o path 122.42 201.86 122.9 213.38
+o path 322.51 = 322.99 =
+o path 472.54 = 473.02 =
+o path 122.42 213.38 122.9 213.86
+o path 122.9 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 472.53 =
+o path 472.54 = 473.02 =
+o path 122.42 213.86 122.9 225.38
+o path 322.51 = 322.99 =
+o path 472.54 = 473.02 =
+@@ 124 1
+o path 47.88 = 122.42 =
+o path 122.42 = 122.9 =
+o path 122.9 = 197.44 =
+@@ 126 1
+o path 197.93 = 322.51 =
+o path 322.51 = 322.99 =
+o path 322.99 = 397.51 =
+@@ 128 1
+o path 397.99 = 472.53 =
+o path 472.54 = 473.02 =
+o path 473.02 = 473.5 =
+o path 473.5 = 547.54 =
+@@ 130 0
+o path = = = =
+@@ 143 1
+o path 229.49 260.9 229.97 261.38
+@@ 145 4
+o path 229.97 = 429.55 =
+o path 429.55 = 430.03 =
+o path 430.03 = 579.6 =
+o path 579.6 = 580.08 =
+@@ 150 12
+o path 229.49 261.39 229.97 272.93
+o path 429.55 = 430.03 =
+o path 579.6 = 580.08 =
+o path 229.49 272.93 229.97 273.41
+o path 229.97 = 429.55 =
+o path 429.55 = 430.03 =
+o path 430.03 = 579.6 =
+o path 579.6 = 580.08 =
+o path 229.49 273.41 229.97 284.93
+o path 429.55 = 430.03 =
+o path 579.6 = 580.08 =
+o path 79.46 284.93 79.94 285.41
+@@ 163 7
+o path 79.94 = 229.48 =
+o path 229.49 = 229.97 =
+o path 229.97 = 429.55 =
+o path 429.55 = 430.03 =
+o path 430.03 = 579.6 =
+o path 579.6 = 580.08 =
+o path 79.46 285.41 79.94 296.93
+@@ 172 2
+o path 79.94 = 229.48 =
+o path 229.49 285.41 229.97 296.93
+@@ 175 2
+o path 229.97 = 429.55 =
+o path 429.55 285.41 430.03 296.93
+@@ 178 2
+o path 430.03 = 579.6 =
+o path 579.6 285.41 580.08 296.93
+@@ 182 1
+o path 165.5 320.33 165.98 320.81
+@@ 184 4
+o path 165.98 = 365.47 =
+o path 365.47 = 365.95 =
+o path 365.95 = 515.49 =
+o path 515.5 = 515.98 =
+@@ 189 12
+o path 165.5 320.81 165.98 332.33
+o path 365.47 = 365.95 =
+o path 515.5 = 515.98 =
+o path 165.5 332.33 165.98 332.81
+o path 165.98 = 365.47 =
+o path 365.47 = 365.95 =
+o path 365.95 = 515.49 =
+o path 515.5 = 515.98 =
+o path 165.5 332.81 165.98 344.33
+o path 365.47 = 365.95 =
+o path 515.5 = 515.98 =
+o path 15.48 344.33 15.96 344.81
+@@ 202 7
+o path 15.96 = 165.5 =
+o path 165.5 = 165.98 =
+o path 165.98 = 365.47 =
+o path 365.47 = 365.95 =
+o path 365.95 = 515.49 =
+o path 515.5 = 515.98 =
+o path 15.48 344.81 15.96 356.45
+@@ 211 2
+o path 15.96 = 165.5 =
+o path 165.5 344.81 165.98 356.45
+@@ 214 2
+o path 165.98 = 365.47 =
+o path 365.47 344.81 365.95 356.45
+@@ 217 2
+o path 365.95 = 515.49 =
+o path 515.5 344.81 515.98 356.45
+@@ 221 1
+o path 72.5 379.85 72.98 380.33
+@@ 223 6
+o path 72.98 = 372.55 =
+o path 372.55 = 373.03 =
+o path 373.03 = 522.57 =
+o path 522.58 = 523.06 =
+o path = = = =
+o path 72.5 380.33 72.98 391.85
+o path 372.55 = 373.03 =
+o path 522.58 = 523.06 =
+o path -52.08 391.85 72.5 392.33
+o path 72.5 = 72.98 =
+o path 72.98 = 197.44 =
+@@ 230 1
+o path 197.93 = 372.55 =
+o path 372.55 = 373.03 =
+o path 373.03 = 497.49 =
+@@ 232 1
+o path 497.98 = 522.58 =
+o path 522.58 = 523.06 =
+o path 523.06 = 523.54 =
+o path 523.54 = 647.52 =
+
+=== rj-rowbyrow-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:alignTablesRowByRow/>
+--- word/document.xml = rj-grid
+--- !office = rj-grid

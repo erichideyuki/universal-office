@@ -1,0 +1,127 @@
+uo-corpus 1
+
+=== ee-all3
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 411
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Inicio </w:t>
+@@ 437 7
+@@ 445 5
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="762000" cy="508000"/>
+<wp:effectExtent l="38100" t="38100" r="38100" b="38100"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="762000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve"> depois da imagem Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Seguinte Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 129.62 = 294.7 = IniciodepoisdaimagemHxg
+l 142.22 = 150.49 = SeguinteHxg
+o image 116.79 86.5 176.79 126.5
+
+=== ee-b07
+--- word/media/image1.png = ee-all3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-all3
+@@ 17 1
+<wp:effectExtent l="0" t="0" r="0" b="8890"/>
+--- !office < ee-all3
+@@ 4 3
+l 124.22 = 288.7 = IniciodepoisdaimagemHxg
+l 136.82 = 150.49 = SeguinteHxg
+o image 113.79 83.5 173.79 123.5
+
+=== ee-lr5
+--- word/media/image1.png = ee-all3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-b07
+@@ 17 1
+<wp:effectExtent l="63500" t="0" r="63500" b="0"/>
+--- !office < ee-b07
+@@ 4 3
+l 123.62 = 298.69 = IniciodepoisdaimagemHxg
+l 136.22 = 150.49 = SeguinteHxg
+o image 118.79 83.5 178.79 123.5
+
+=== ee-none
+--- word/media/image1.png = ee-all3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-lr5
+@@ 17 1
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+--- !office < ee-b07
+@@ 4 2
+l 123.62 = 288.7 = IniciodepoisdaimagemHxg
+l 136.22 = 150.49 = SeguinteHxg
+
+=== ee-tb5
+--- word/media/image1.png = ee-all3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-none
+@@ 17 1
+<wp:effectExtent l="0" t="63500" r="0" b="63500"/>
+--- !office < ee-none
+@@ 4 3
+l 133.58 = 288.7 = IniciodepoisdaimagemHxg
+l 146.18 = 150.49 = SeguinteHxg
+o image 113.79 88.5 173.79 128.5

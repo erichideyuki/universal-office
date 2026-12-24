@@ -1,0 +1,1467 @@
+uo-corpus 1
+
+=== tg-00
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1016000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>1397000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="1016000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="1016000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Ww Hxg rect</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 2
+<wp:posOffset>3937000</wp:posOffset>
+@+ 11 7
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+@+ 19 10
+<a:prstGeom prst="roundRect">
+@+ 30 13
+<w:t xml:space="preserve">Ww Hxg roundRect</w:t>
+@+ 44 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251661312" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 5
+<wp:posOffset>3556000</wp:posOffset>
+@+ 69 4
+<wp:docPr id="103" name="Caixa de Texto 3"/>
+@+ 74 10
+<a:prstGeom prst="snip1Rect">
+@+ 85 13
+<w:t xml:space="preserve">Ww Hxg snip1Rect</w:t>
+@+ 99 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251662336" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 63 5
+@+ 123 5
+<wp:docPr id="104" name="Caixa de Texto 4"/>
+@+ 129 10
+<a:prstGeom prst="snip2SameRect">
+@+ 140 13
+<w:t xml:space="preserve">Ww Hxg snip2SameRect</w:t>
+@+ 154 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251663360" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 118 5
+<wp:posOffset>5715000</wp:posOffset>
+@+ 179 4
+<wp:docPr id="105" name="Caixa de Texto 5"/>
+@+ 184 10
+<a:prstGeom prst="snip2DiagRect">
+@+ 195 13
+<w:t xml:space="preserve">Ww Hxg snip2DiagRect</w:t>
+@+ 209 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251664384" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 173 5
+@+ 233 5
+<wp:docPr id="106" name="Caixa de Texto 6"/>
+@+ 239 10
+<a:prstGeom prst="snipRoundRect">
+@+ 250 13
+<w:t xml:space="preserve">Ww Hxg snipRoundRect</w:t>
+@+ 264 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251665408" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 228 5
+<wp:posOffset>7874000</wp:posOffset>
+@+ 289 4
+<wp:docPr id="107" name="Caixa de Texto 7"/>
+@+ 294 10
+<a:prstGeom prst="round1Rect">
+@+ 305 13
+<w:t xml:space="preserve">Ww Hxg round1Rect</w:t>
+@+ 319 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251666432" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 283 5
+@+ 343 5
+<wp:docPr id="108" name="Caixa de Texto 8"/>
+@+ 349 10
+<a:prstGeom prst="round2SameRect">
+@+ 360 13
+<w:t xml:space="preserve">Ww Hxg round2SameRect</w:t>
+@+ 374 17
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 124.34 87.5 149.9 = WwHxgrect
+l 128.18 321.43 416.23 = WwHxgroundRect
+l 300.89 87.5 364.54 = WwHxgsnip1RectWwHxg
+l 313.61 324.19 401.85 = snip2SameRect
+l 470.95 94.1 134.46 = WwHxg
+l 483.55 = 165.51 = snip2DiagRect
+l 468.19 321.43 361.78 = WwHxg
+l 480.91 = 396.57 = snipRoundRect
+l 634.42 87.5 188.43 = WwHxground1Rect
+l 638.14 321.43 361.78 = WwHxg
+l 650.98 = 406.97 = round2SameRect
+o path 79.5 109.5 200.5 190.5 /000000
+o path 309.5 = 430.5 = =
+o path 79.5 279.5 200.5 360.5 =
+o path 309.5 279.29 430.5 = =
+o path 79.5 449.5 200.5 530.5 =
+o path 309.5 = 430.5 = =
+o path 79.5 619.5 200.5 700.5 =
+o path 309.5 = 430.5 = =
+
+=== tg-01
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-00
+@@ 29 1
+<a:prstGeom prst="round2DiagRect">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg round2DiagRect</w:t>
+@@ 84 1
+<a:prstGeom prst="ellipse">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg ellipse</w:t>
+@@ 139 1
+<a:prstGeom prst="triangle">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg triangle</w:t>
+@@ 194 1
+<a:prstGeom prst="rtTriangle">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg rtTriangle</w:t>
+@@ 249 1
+<a:prstGeom prst="parallelogram">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg parallelogram</w:t>
+@@ 304 1
+<a:prstGeom prst="trapezoid">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg trapezoid</w:t>
+@@ 359 1
+<a:prstGeom prst="diamond">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg diamond</w:t>
+@@ 414 1
+<a:prstGeom prst="pentagon">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg pentagon</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 128.06 91.34 131.7 = WwHxg
+l 140.78 = 170.79 = round2DiagRect
+l 135.86 335.11 375.46 = WwHxg
+l 148.58 = 365.77 = ellipse
+l 334.25 117.5 157.85 = WwHxg
+l 346.97 = 153.17 = triangle
+l 340.85 327.55 367.9 = WwHxg
+l 353.57 = 367.25 = rtTriangl
+l 366.17 = 333.24 = e
+l 476.47 105.86 146.21 = WwHxg
+l 489.19 = 171.84 = parallelogram
+l 473.11 330.91 371.26 = WwHxg
+l 485.83 = 375.48 = trapezoid
+l 654.22 117.5 157.85 = WwHxg
+l 667.06 = 158.98 = diamond
+l 653.14 340.39 380.74 = WwHxg
+l 665.98 = 385.63 = pentagon
+o path 79.5 109.5 200.5 190.5 /000000
+o path 309.5 = 430.5 = =
+o path 79.3 279.17 201 360.7 =
+o path 309.5 279.07 431.65 360.5 =
+o path 79.39 449.5 200.64 530.61 =
+o path 309.39 = 430.64 = =
+o path 79.31 619.4 200.9 700.6 =
+o path 309.33 619.44 430.66 700.5 =
+
+=== tg-02
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-01
+@@ 29 1
+<a:prstGeom prst="hexagon">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg hexagon</w:t>
+@@ 84 1
+<a:prstGeom prst="heptagon">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg heptagon</w:t>
+@@ 139 1
+<a:prstGeom prst="octagon">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg octagon</w:t>
+@@ 194 1
+<a:prstGeom prst="decagon">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg decagon</w:t>
+@@ 249 1
+<a:prstGeom prst="dodecagon">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg dodecagon</w:t>
+@@ 304 1
+<a:prstGeom prst="pie">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg pie</w:t>
+@@ 359 1
+<a:prstGeom prst="chord">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg chord</w:t>
+@@ 414 1
+<a:prstGeom prst="teardrop">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg teardrop</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 135.26 104.18 144.53 = WwHxg
+l 147.98 = 145.7 = hexagon
+l 140.06 329.47 369.82 = WwHxg
+l 152.66 = 374.71 = heptagon
+l 305.93 99.14 139.5 = WwHxg
+l 318.53 = 137.66 = octagon
+l 309.53 328.99 369.34 = WwHxg
+l 322.13 = 370.51 = decagon
+l 474.91 103.58 143.93 = WwHxg
+l 487.75 = 157.34 = dodecagon
+l 475.99 335.11 393.47 = WwHxgpie
+l 645.94 105.02 145.37 = WwHxg
+l 658.66 = 131.84 = chord
+l 645.94 335.11 375.46 = WwHxg
+l 658.66 = 375.72 = teardrop
+o path 79.33 109.5 200.56 190.5 /000000
+o path 309.29 109.47 430.58 = =
+o path 79.29 279.5 200.5 360.5 =
+o path 309.34 = 430.55 = =
+o path 79.29 449.5 200.5 530.5 =
+o path 309.5 = 430.5 = =
+o path 70.99 619.5 173.94 705.54 =
+o path 309.5 = 430.5 700.5 =
+
+=== tg-03
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-02
+@@ 29 1
+<a:prstGeom prst="frame">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg frame</w:t>
+@@ 84 1
+<a:prstGeom prst="halfFrame">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg halfFrame</w:t>
+@@ 139 1
+<a:prstGeom prst="corner">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg corner</w:t>
+@@ 194 1
+<a:prstGeom prst="diagStripe">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg diagStripe</w:t>
+@@ 249 1
+<a:prstGeom prst="plus">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg plus</w:t>
+@@ 304 1
+<a:prstGeom prst="plaque">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg plaque</w:t>
+@@ 359 1
+<a:prstGeom prst="can">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg can</w:t>
+@@ 414 1
+<a:prstGeom prst="cube">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg cube</w:t>
+--- !office < tg-00
+@@ 5 11
+l 134.3 97.46 169.24 = WwHxgframe
+l 124.34 317.47 410.61 = WwHxghalfFrame
+l 334.25 87.5 162.95 = WwHxgcorner
+l 294.17 317.47 357.82 = WwHxg
+l 306.89 = 366.6 = diagStripe
+l 484.27 87.5 151.4 = WwHxgplus
+l 473.71 326.95 403.69 = WwHxgplaque
+l 654.34 87.5 384.95 = WwHxgcanWwHxgcube
+@@ 17 1
+o path 309.5 = 431.65 190.93 =
+@@ 19 1
+o path 309.31 = 431.65 360.93 =
+@@ 23 1
+o path 309.29 619.29 430.71 = =
+
+=== tg-04
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-03
+@@ 29 1
+<a:prstGeom prst="bevel">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg bevel</w:t>
+@@ 84 1
+<a:prstGeom prst="donut">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg donut</w:t>
+@@ 139 1
+<a:prstGeom prst="noSmoking">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg noSmoking</w:t>
+@@ 194 1
+<a:prstGeom prst="blockArc">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg blockArc</w:t>
+@@ 249 1
+<a:prstGeom prst="foldedCorner">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg foldedCorner</w:t>
+@@ 304 1
+<a:prstGeom prst="smileyFace">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg smileyFace</w:t>
+@@ 359 1
+<a:prstGeom prst="heart">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg heart</w:t>
+@@ 414 1
+<a:prstGeom prst="lightningBolt">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg lightningBolt</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 134.3 97.46 375.46 = WwHxgbevelWwHxg
+l 148.58 335.11 362.58 = donut
+l 305.93 105.02 145.37 = WwHxg
+l 318.53 = 159.39 = noSmoking
+l 294.17 317.47 403.64 = WwHxgblockArc
+l 464.23 87.5 127.86 = WwHxg
+l 476.95 = 375.46 = foldedCornerWwHxg
+l 488.59 335.11 390.35 = smileyFace
+l 654.22 107.42 147.77 = WwHxg
+l 666.94 = 132.47 = heart
+l 661.78 366.19 376.49 = W
+l 674.5 = 374.07 = w
+l 687.1 = 379.55 = Hx
+l 699.82 = 371.59 = g
+l 712.42 = 376.39 = lig
+l 725.02 = 375.3 = ht
+l 737.74 = 374.01 = ni
+l 750.34 = 377.71 = ng
+l 763.06 = 379.24 = Bo
+l 775.66 = 371.58 = lt
+o path 79.29 109.29 200.71 190.71 /000000
+o path 309.5 109.5 430.5 190.5 =
+o path 79.5 279.5 200.5 360.5 =
+o path 309.5 = 430.5 320.5 =
+o path 79.5 449.5 201.63 530.61 =
+o path 344.03 473.37 395.97 482.7 =
+o path 336.82 506.78 403.1 517.37 =
+o path 309.5 449.5 430.5 530.5 =
+o path 17.5 593.33 262.5 700.56 =
+o path 308.49 619.29 432.56 701.52 =
+
+=== tg-05
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-04
+@@ 29 1
+<a:prstGeom prst="sun">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg sun</w:t>
+@@ 84 1
+<a:prstGeom prst="moon">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg moon</w:t>
+@@ 139 1
+<a:prstGeom prst="cloud">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg cloud</w:t>
+@@ 194 1
+<a:prstGeom prst="arc">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg arc</w:t>
+@@ 249 1
+<a:prstGeom prst="bracketPair">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg bracketPair</w:t>
+@@ 304 1
+<a:prstGeom prst="bracePair">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg bracePair</w:t>
+@@ 359 1
+<a:prstGeom prst="leftBracket">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg leftBracket</w:t>
+@@ 414 1
+<a:prstGeom prst="rightBracket">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg rightBracket</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 150.02 126.26 144.56 = Ww
+l 162.74 = 145.09 = Hxg
+l 175.34 = 143.29 = sun
+l 143.3 335.11 353.41 = Ww
+l 156.02 = 353.94 = Hxg
+l 168.62 = 361.96 = moon
+l 306.29 104.06 144.41 = WwHxg
+l 319.13 = 129.56 = cloud
+l 294.17 377.47 417.82 = WwHxg
+l 307.01 = 392.71 = arc
+l 468.19 91.34 131.7 = WwHxg
+l 480.79 = 147.25 = bracketPair
+l 472.87 326.11 366.46 = WwHxg
+l 485.47 = 373.38 = bracePair
+l 636.22 122.66 163.01 = WwHxg
+l 648.94 = 174.59 = leftBracket
+l 636.22 317.47 357.82 = WwHxg
+l 648.94 = 376.11 = rightBracket
+o path 79.4 109.32 200.6 190.68 /000000
+o path 309.5 109.5 434.06 190.61 =
+o path 78.19 278.7 202.49 362.29 =
+o path 85.32 283.62 196.78 353.09 =
+o path 369.5 279.5 430.5 320.5 =
+o path 79.5 449.5 200.5 530.5 =
+o path 309.5 = 430.5 = =
+o path 79.5 619.5 200.5 700.5 =
+o path 309.5 = 430.5 = =
+
+=== tg-06
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-05
+@@ 29 1
+<a:prstGeom prst="leftBrace">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg leftBrace</w:t>
+@@ 84 1
+<a:prstGeom prst="rightBrace">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg rightBrace</w:t>
+@@ 139 1
+<a:prstGeom prst="rightArrow">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg rightArrow</w:t>
+@@ 194 1
+<a:prstGeom prst="leftArrow">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg leftArrow</w:t>
+@@ 249 1
+<a:prstGeom prst="upArrow">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg upArrow</w:t>
+@@ 304 1
+<a:prstGeom prst="downArrow">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg downArrow</w:t>
+@@ 359 1
+<a:prstGeom prst="leftRightArrow">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg leftRightArrow</w:t>
+@@ 414 1
+<a:prstGeom prst="upDownArrow">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg upDownArrow</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 126.14 165.02 183.32 = Ww
+l 138.74 = 183.85 = Hxg
+l 151.46 = 190.92 = leftBr
+l 164.18 = 182.36 = ace
+l 126.14 317.47 335.77 = Ww
+l 138.74 = 336.3 = Hxg
+l 151.46 = 338.81 = right
+l 164.06 = 340.06 = Brac
+l 176.78 = 323.16 = e
+l 314.21 87.5 127.86 = WwHxg
+l 326.93 = 137.72 = rightArrow
+l 314.21 337.51 377.86 = WwHxg
+l 326.93 = 380.91 = leftArrow
+l 484.27 117.5 157.85 = WwHxg
+l 496.87 = 158.5 = upArrow
+l 464.23 347.47 387.82 = WwHxg
+l 476.83 = 388.61 = downArr
+l 489.55 = 361.47 = ow
+l 654.22 107.42 147.77 = WwHxg
+l 666.94 = 168.2 = leftRightArro
+l 679.54 = 115.3 = w
+l 654.22 347.47 387.82 = WwHxg
+l 666.94 = 387.05 = upDown
+l 679.54 = 376.23 = Arrow
+o path 79.5 109.5 200.5 190.5 /000000
+o path 309.5 = 430.5 = =
+o path 79.5 278.79 200.71 361.21 =
+o path 309.29 = 430.5 = =
+o path 79.31 449.4 201.65 530.5 =
+o path 309.31 449.5 431.65 530.6 =
+o path 79.29 618.79 200.71 701.21 =
+o path 308.35 619.4 431.65 700.6 =
+
+=== tg-07
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-06
+@@ 29 1
+<a:prstGeom prst="quadArrow">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg quadArrow</w:t>
+@@ 84 1
+<a:prstGeom prst="leftRightUpArrow">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg leftRightUpArrow</w:t>
+@@ 139 1
+<a:prstGeom prst="bentArrow">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg bentArrow</w:t>
+@@ 194 1
+<a:prstGeom prst="uturnArrow">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg uturnArrow</w:t>
+@@ 249 1
+<a:prstGeom prst="leftUpArrow">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg leftUpArrow</w:t>
+@@ 304 1
+<a:prstGeom prst="bentUpArrow">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg bentUpArrow</w:t>
+@@ 359 1
+<a:prstGeom prst="curvedRightArrow">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg curvedRightArrow</w:t>
+@@ 414 1
+<a:prstGeom prst="curvedLeftArrow">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg curvedLeftArrow</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 155.18 96.5 136.86 = WwHxg
+l 167.78 = 149.75 = quadArrow
+l 174.14 327.55 367.9 = WwHxg
+l 186.86 = 410.76 = leftRightUpArrow
+l 294.29 87.5 415.33 = WwHxgbentArrowWwHxguturnArrow
+l 514.27 97.46 137.82 = WwHxg
+l 526.87 = 357.82 = leftUpArrowWwHxg
+l 536.83 317.47 381.76 = bentUpArrow
+l 634.3 87.5 127.86 = WwHxg
+l 646.9 = 174.94 = curvedRightArrow
+l 634.3 317.47 357.82 = WwHxg
+l 646.9 = 397.6 = curvedLeftArrow
+o path 79.29 109.29 200.71 190.71 /000000
+o path 309.29 = 430.71 191.21 =
+o path 79.5 278.79 200.71 360.5 =
+o path 309.5 279.5 431.21 = =
+o path 79.29 449.29 201.21 531.21 =
+o path 309.5 = 431.21 530.5 =
+o path 79.5 619.5 200.71 700.84 =
+o path 309.29 = 430.5 = =
+
+=== tg-08
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-07
+@@ 29 1
+<a:prstGeom prst="curvedUpArrow">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg curvedUpArrow</w:t>
+@@ 84 1
+<a:prstGeom prst="curvedDownArrow">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg curvedDownArrow</w:t>
+@@ 139 1
+<a:prstGeom prst="stripedRightArrow">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg stripedRightArrow</w:t>
+@@ 194 1
+<a:prstGeom prst="notchedRightArrow">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg notchedRightArrow</w:t>
+@@ 249 1
+<a:prstGeom prst="homePlate">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg homePlate</w:t>
+@@ 304 1
+<a:prstGeom prst="chevron">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg chevron</w:t>
+@@ 359 1
+<a:prstGeom prst="rightArrowCallout">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg rightArrowCallout</w:t>
+@@ 414 1
+<a:prstGeom prst="downArrowCallout">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg downArrowCallout</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 124.22 87.5 127.86 = WwHxg
+l 136.82 = 163.42 = curvedUpArrow
+l 124.22 317.47 357.82 = WwHxg
+l 136.82 = 407.42 = curvedDownArrow
+l 314.21 99.98 140.34 = WwHxg
+l 326.81 = 169.91 = stripedRightAr
+l 339.53 = 117.71 = row
+l 314.21 337.51 377.86 = WwHxg
+l 326.81 = 402.3 = notchedRight
+l 339.53 = 366.27 = Arrow
+l 464.23 87.5 127.86 = WwHxg
+l 476.83 = 139.7 = homePlate
+l 464.23 357.55 375.85 = Ww
+l 476.83 = 376.38 = Hxg
+l 489.55 = 380.7 = chev
+l 502.15 = 372.77 = ron
+l 634.3 87.5 127.86 = WwHxg
+l 646.9 = 145.29 = rightArrowC
+l 659.74 = 113.66 = allout
+l 634.3 317.47 357.82 = WwHxg
+l 647.02 = 406.6 = downArrowCallout
+o path 79.5 109.29 199.72 190.5 /000000
+o path 309.5 109.5 429.72 190.71 =
+o path 79.5 278.79 200.71 361.21 =
+o path 308.79 = 430.71 = =
+o path 79.5 449.5 200.71 530.5 =
+o path 308.79 449.29 430.71 = =
+o path 79.5 619.5 200.71 700.5 =
+o path 309.5 = 430.5 700.71 =
+
+=== tg-09
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-08
+@@ 29 1
+<a:prstGeom prst="leftArrowCallout">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg leftArrowCallout</w:t>
+@@ 84 1
+<a:prstGeom prst="upArrowCallout">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg upArrowCallout</w:t>
+@@ 139 1
+<a:prstGeom prst="leftRightArrowCallout">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg leftRightArrowCallout</w:t>
+@@ 194 1
+<a:prstGeom prst="quadArrowCallout">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg quadArrowCallout</w:t>
+@@ 249 1
+<a:prstGeom prst="circularArrow">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg circularArrow</w:t>
+@@ 304 1
+<a:prstGeom prst="mathPlus">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg mathPlus</w:t>
+@@ 359 1
+<a:prstGeom prst="mathMinus">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg mathMinus</w:t>
+@@ 414 1
+<a:prstGeom prst="mathMultiply">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg mathMultiply</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 124.22 129.5 169.85 = WwHxg
+l 136.82 = 191.04 = leftArrowCall
+l 149.66 = 357.82 = outWwHxg
+l 164.9 317.47 392.56 = upArrowCallout
+l 294.17 118.58 158.93 = WwHxg
+l 306.89 = 158.88 = leftRight
+l 319.49 = 160.95 = ArrowCa
+l 332.21 = 138.61 = llout
+l 314.93 348.67 389.02 = WwHxg
+l 327.65 = 388.02 = quadArr
+l 340.25 = 387.28 = owCallo
+l 352.97 = 357.78 = ut
+l 479.47 108.62 148.97 = WwHxg
+l 492.19 = 164.6 = circularArro
+l 504.91 = 116.5 = w
+l 494.83 333.43 373.78 = WwHxg
+l 507.43 = 378.97 = mathPlus
+l 664.9 103.34 143.69 = WwHxg
+l 677.5 = 156.76 = mathMinus
+l 645.7 341.11 381.46 = WwHxg
+l 658.3 = 396.65 = mathMultipl
+l 671.14 = 346.53 = y
+o path 79.29 109.5 200.5 190.5 /000000
+o path 309.5 109.29 430.5 = =
+o path 79.29 279.5 200.71 360.5 =
+o path 309.29 279.29 430.71 360.71 =
+o path 84.5 454.5 193.96 490.94 =
+o path 325.41 460.1 414.59 519.9 =
+o path 95.41 650.09 184.59 669.91 =
+o path 332.91 630.7 407.09 689.3 =
+
+=== tg-10
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-09
+@@ 29 1
+<a:prstGeom prst="mathDivide">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg mathDivide</w:t>
+@@ 84 1
+<a:prstGeom prst="mathEqual">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg mathEqual</w:t>
+@@ 139 1
+<a:prstGeom prst="mathNotEqual">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg mathNotEqual</w:t>
+@@ 194 1
+<a:prstGeom prst="flowChartProcess">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg flowChartProcess</w:t>
+@@ 249 1
+<a:prstGeom prst="flowChartAlternateProcess">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg flowChartAlternateProcess</w:t>
+@@ 304 1
+<a:prstGeom prst="flowChartDecision">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg flowChartDecision</w:t>
+@@ 359 1
+<a:prstGeom prst="flowChartInputOutput">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg flowChartInputOutput</w:t>
+@@ 414 1
+<a:prstGeom prst="flowChartPredefinedProcess">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg flowChartPredefinedProcess</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 154.82 103.34 143.69 = WwHxg
+l 167.42 = 157.99 = mathDivide
+l 140.66 333.43 373.78 = WwHxg
+l 153.38 = 385.38 = mathEqual
+l 310.73 103.34 143.69 = WwHxg
+l 323.33 = 172.34 = mathNotEqual
+l 294.17 317.47 357.82 = WwHxg
+l 306.89 = 403.28 = flowChartProcess
+l 468.19 91.34 131.7 = WwHxg
+l 480.79 = 181.46 = flowChartAlternate
+l 493.51 = 130.75 = Process
+l 484.27 347.47 387.82 = WwHxg
+l 496.87 = 391.01 = flowChar
+l 509.59 = 386.19 = tDecisio
+l 522.19 = 352.85 = n
+l 634.3 111.5 151.85 = WwHxg
+l 646.9 = 166.52 = flowChartIn
+l 659.74 = 159.83 = putOutput
+l 634.3 332.47 372.82 = WwHxg
+l 646.9 = 401.51 = flowChartPred
+l 659.74 = 401.88 = efinedProcess
+o path 95.41 118.93 184.59 181.07 /000000
+o path 325.41 125.98 414.59 174.02 =
+o path 95.41 279.36 184.59 360.64 =
+o path 309.5 279.5 430.5 360.5 =
+o path 79.5 449.5 200.5 530.5 =
+o path 309.31 449.4 430.9 530.6 =
+o path 79.38 619.5 200.67 700.62 =
+o path 324.5 = 415.5 700.5 =
+o path 309.5 = 430.5 = =
+
+=== tg-11
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-10
+@@ 29 1
+<a:prstGeom prst="flowChartInternalStorage">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg flowChartInternalStorage</w:t>
+@@ 84 1
+<a:prstGeom prst="flowChartDocument">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg flowChartDocument</w:t>
+@@ 139 1
+<a:prstGeom prst="flowChartMultidocument">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg flowChartMultidocument</w:t>
+@@ 194 1
+<a:prstGeom prst="flowChartTerminator">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg flowChartTerminator</w:t>
+@@ 249 1
+<a:prstGeom prst="flowChartPreparation">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg flowChartPreparation</w:t>
+@@ 304 1
+<a:prstGeom prst="flowChartManualInput">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg flowChartManualInput</w:t>
+@@ 359 1
+<a:prstGeom prst="flowChartManualOperation">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg flowChartManualOperation</w:t>
+@@ 414 1
+<a:prstGeom prst="flowChartConnector">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg flowChartConnector</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 134.18 102.5 142.85 = WwHxg
+l 146.78 = 185.02 = flowChartInternal
+l 159.5 = 140.71 = Storage
+l 124.22 317.47 357.82 = WwHxg
+l 136.82 = 414.03 = flowChartDocument
+l 307.85 87.5 127.86 = WwHxg
+l 320.45 = 174.84 = flowChartMultidoc
+l 333.17 = 118.11 = ument
+l 305.93 323.23 363.58 = WwHxg
+l 318.53 = 413.06 = flowChartTerminat
+l 331.37 = 333.18 = or
+l 464.23 111.5 151.85 = WwHxg
+l 476.83 = 164.92 = flowChartP
+l 489.67 = 160.32 = reparation
+l 480.19 317.47 357.82 = WwHxg
+l 492.91 = 420.71 = flowChartManualInpu
+l 505.51 = 320.46 = t
+l 634.3 111.5 151.85 = WwHxg
+l 646.9 = 166.39 = flowChartM
+l 659.62 = 163.09 = anualOper
+l 672.22 = 134.64 = ation
+l 645.94 335.11 375.46 = WwHxg
+l 658.66 = 401.07 = flowChartCon
+l 671.38 = 365.96 = nector
+o path 79.5 109.5 200.5 190.5 /000000
+o path = = = = =
+o path 309.5 = 430.5 198.6 =
+o path 79.5 279.5 200.5 367.19 =
+o path 309.5 = 430.5 360.5 =
+o path 79.31 449.5 200.58 530.5 =
+o path 309.44 449.43 430.5 = =
+o path 79.38 619.38 200.67 700.5 =
+o path 309.5 619.5 430.5 = =
+
+=== tg-12
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-11
+@@ 29 1
+<a:prstGeom prst="flowChartOffpageConnector">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg flowChartOffpageConnector</w:t>
+@@ 84 1
+<a:prstGeom prst="flowChartPunchedCard">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg flowChartPunchedCard</w:t>
+@@ 139 1
+<a:prstGeom prst="flowChartPunchedTape">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg flowChartPunchedTape</w:t>
+@@ 194 1
+<a:prstGeom prst="flowChartSummingJunction">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg flowChartSummingJunction</w:t>
+@@ 249 1
+<a:prstGeom prst="flowChartOr">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg flowChartOr</w:t>
+@@ 304 1
+<a:prstGeom prst="flowChartCollate">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg flowChartCollate</w:t>
+@@ 359 1
+<a:prstGeom prst="flowChartSort">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg flowChartSort</w:t>
+@@ 414 1
+<a:prstGeom prst="flowChartExtract">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg flowChartExtract</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 124.22 87.5 127.86 = WwHxg
+l 136.82 = 186.81 = flowChartOffpageCo
+l 149.54 = 124.44 = nnector
+l 140.18 317.47 357.82 = WwHxg
+l 152.78 = 421.05 = flowChartPunchedCa
+l 165.5 = 326.53 = rd
+l 310.25 87.5 127.86 = WwHxg
+l 322.85 = 189.88 = flowChartPunchedTa
+l 335.57 = 99.31 = pe
+l 305.93 335.11 375.46 = WwHxg
+l 318.53 = 403.59 = flowChartSum
+l 331.37 = 399.29 = mingJunction
+l 475.99 105.02 145.37 = WwHxg
+l 488.59 = 163.91 = flowChartOr
+l 484.27 347.47 387.82 = WwHxg
+l 496.87 = 391.01 = flowChar
+l 509.59 = 384.31 = tCollate
+l 654.22 117.5 157.85 = WwHxg
+l 666.94 = 161.04 = flowChar
+l 679.54 = 140.74 = tSort
+l 674.26 347.47 387.82 = WwHxg
+l 686.86 = 391.01 = flowChar
+l 699.58 = 384.79 = tExtract
+o path 79.5 109.5 200.5 190.52 /000000
+o path 309.31 = 430.5 190.5 =
+o path 79.5 279.5 200.5 360.5 =
+o path 326.88 291.03 413.12 348.97 =
+o path 309.5 279.5 430.5 360.5 =
+o path 79.5 449.5 200.5 530.5 =
+o path = = = = =
+o path 308.35 449.31 431.65 = =
+o path 79.5 659.5 200.5 660.5 =
+o path 79.31 619.4 200.9 700.6 =
+o path 309.3 619.17 431 700.7 =
+
+=== tg-13
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-12
+@@ 29 1
+<a:prstGeom prst="flowChartMerge">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg flowChartMerge</w:t>
+@@ 84 1
+<a:prstGeom prst="flowChartOnlineStorage">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg flowChartOnlineStorage</w:t>
+@@ 139 1
+<a:prstGeom prst="flowChartDelay">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg flowChartDelay</w:t>
+@@ 194 1
+<a:prstGeom prst="flowChartMagneticTape">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg flowChartMagneticTape</w:t>
+@@ 249 1
+<a:prstGeom prst="flowChartMagneticDisk">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg flowChartMagneticDisk</w:t>
+@@ 304 1
+<a:prstGeom prst="flowChartMagneticDrum">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg flowChartMagneticDrum</w:t>
+@@ 359 1
+<a:prstGeom prst="flowChartDisplay">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg flowChartDisplay</w:t>
+@@ 414 1
+<a:prstGeom prst="irregularSeal1">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg irregularSeal1</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 124.22 117.5 157.85 = WwHxg
+l 136.82 = 161.04 = flowChar
+l 149.54 = 151.37 = tMerge
+l 124.22 337.51 377.86 = WwHxg
+l 136.82 = 400.38 = flowChartOnl
+l 149.66 = 390.36 = ineStorage
+l 305.93 87.5 127.86 = WwHxg
+l 318.53 = 162.04 = flowChartDelay
+l 305.93 335.11 375.46 = WwHxg
+l 318.53 = 402.41 = flowChartMag
+l 331.37 = 383.05 = neticTape
+l 490.87 87.5 127.86 = WwHxg
+l 503.59 = 188.28 = flowChartMagneticDi
+l 516.19 = 98.5 = sk
+l 464.23 337.51 377.86 = WwHxg
+l 476.83 = 381.05 = flowChar
+l 489.55 = 379.03 = tMagneti
+l 502.15 = 369.28 = cDrum
+l 634.3 107.42 147.77 = WwHxg
+l 646.9 = 169.35 = flowChartDis
+l 659.74 = 383.62 = playWwHxg
+l 670.3 343.27 390.45 = irregularS
+l 683.02 = 362.03 = eal1
+o path 79.3 109.3 201 190.83 /000000
+o path 309.5 109.5 430.5 190.5 =
+o path 79.5 279.5 200.5 360.5 =
+o path 309.5 = 430.5 = =
+o path 79.5 462.83 200.5 477.17 =
+o path = 449.5 = 530.5 =
+o path 389.5 = 410.5 = =
+o path 309.5 = 430.5 = =
+o path 79.33 619.5 200.5 700.5 =
+o path 308.35 618.61 432.5 701.62 =
+
+=== tg-14
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-13
+@@ 29 1
+<a:prstGeom prst="irregularSeal2">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg irregularSeal2</w:t>
+@@ 84 1
+<a:prstGeom prst="star4">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg star4</w:t>
+@@ 139 1
+<a:prstGeom prst="star5">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg star5</w:t>
+@@ 194 1
+<a:prstGeom prst="star6">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg star6</w:t>
+@@ 249 1
+<a:prstGeom prst="star7">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg star7</w:t>
+@@ 304 1
+<a:prstGeom prst="star8">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg star8</w:t>
+@@ 359 1
+<a:prstGeom prst="star10">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg star10</w:t>
+@@ 414 1
+<a:prstGeom prst="star12">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg star12</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 147.86 117.38 135.68 = Ww
+l 160.46 = 136.21 = Hxg
+l 173.18 = 147.25 = irregul
+l 185.78 = 148.48 = arSeal
+l 198.38 = 122.93 = 2
+l 157.1 366.91 377.21 = W
+l 169.82 = 374.79 = w
+l 182.42 = 374 = H
+l 195.14 = 372.35 = x
+l 207.74 = 372.31 = g
+l 220.34 = 372 = s
+l 233.06 = 369.9 = t
+l 245.66 = 372.58 = a
+l 258.38 = 370.74 = r
+l 271.01 = 372.52 = 4
+l 324.77 124.58 142.88 = Ww
+l 337.37 = 143.41 = Hxg
+l 350.09 = 148.72 = star5
+l 314.21 337.51 377.86 = WwHxg
+l 326.93 = 361.59 = star6
+l 480.07 114.14 154.49 = WwHxg
+l 492.79 = 138.23 = star7
+l 476.59 335.95 376.3 = WwHxg
+l 489.19 = 360.05 = star8
+l 654.22 104.06 144.41 = WwHxg
+l 667.06 = 134.25 = star10
+l 653.02 345.67 386.02 = WwHxg
+l 665.86 = 375.81 = star12
+o path 78.51 108.83 202.52 191.07 /000000
+o path 309.43 108.37 433.53 191.63 =
+o path 79.33 278.81 202.08 361.1 =
+o path 308.79 279.29 431.21 360.71 =
+o path 79.29 449.34 201 530.63 =
+o path 309.31 449.39 430.95 530.61 =
+o path 79.32 619.45 200.68 700.55 =
+o path 309.33 619.31 431.18 700.69 =
+
+=== tg-15
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-14
+@@ 29 1
+<a:prstGeom prst="star16">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg star16</w:t>
+@@ 84 1
+<a:prstGeom prst="star24">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg star24</w:t>
+@@ 139 1
+<a:prstGeom prst="star32">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg star32</w:t>
+@@ 194 1
+<a:prstGeom prst="ribbon2">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg ribbon2</w:t>
+@@ 249 1
+<a:prstGeom prst="ribbon">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg ribbon</w:t>
+@@ 304 1
+<a:prstGeom prst="ellipseRibbon2">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg ellipseRibbon2</w:t>
+@@ 359 1
+<a:prstGeom prst="ellipseRibbon">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg ellipseRibbon</w:t>
+@@ 414 1
+<a:prstGeom prst="verticalScroll">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg verticalScroll</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 142.94 115.7 156.05 = WwHxg
+l 155.78 = 145.92 = star16
+l 142.94 345.67 386.02 = WwHxg
+l 155.78 = 375.86 = star24
+l 313.01 115.7 156.05 = WwHxg
+l 325.73 = 145.84 = star32
+l 294.17 347.47 387.82 = WwHxg
+l 307.01 = 383.61 = ribbon2
+l 477.55 117.5 157.85 = WwHxg
+l 490.39 = 147.36 = ribbon
+l 466.75 347.47 387.82 = WwHxg
+l 479.35 = 388.16 = ellipseRi
+l 492.07 = 377.5 = bbon2
+l 654.22 117.5 157.85 = WwHxg
+l 666.94 = 158.19 = ellipseRi
+l 679.54 = 141.24 = bbon
+l 644.26 327.55 367.9 = WwHxg
+l 656.86 = 389.21 = verticalScroll
+o path 79.36 109.22 201.44 190.78 /000000
+o path 309.39 108.99 432.03 191.01 =
+o path 78.6 278.75 202.64 361.25 =
+o path 309.23 279.5 430.77 360.66 =
+o path 79.23 449.34 200.77 530.5 =
+o path 309.26 449.17 430.91 530.83 =
+o path 79.26 619.17 200.91 700.83 =
+o path 309.5 619.5 430.5 700.5 =
+
+=== tg-16
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-15
+@@ 29 1
+<a:prstGeom prst="horizontalScroll">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg horizontalScroll</w:t>
+@@ 84 1
+<a:prstGeom prst="wave">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg wave</w:t>
+@@ 139 1
+<a:prstGeom prst="doubleWave">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg doubleWave</w:t>
+@@ 194 1
+<a:prstGeom prst="wedgeRectCallout">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg wedgeRectCallout</w:t>
+@@ 249 1
+<a:prstGeom prst="wedgeRoundRectCallout">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg wedgeRoundRectCallout</w:t>
+@@ 304 1
+<a:prstGeom prst="wedgeEllipseCallout">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg wedgeEllipseCallout</w:t>
+@@ 359 1
+<a:prstGeom prst="cloudCallout">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg cloudCallout</w:t>
+@@ 414 1
+<a:prstGeom prst="borderCallout1">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg borderCallout1</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 134.18 97.46 137.82 = WwHxg
+l 146.78 = 386.88 = horizontalScrollWwHxgwave
+l 304.25 87.5 127.86 = WwHxg
+l 316.85 = 148.29 = doubleWave
+l 294.17 317.47 357.82 = WwHxg
+l 306.89 = 406.62 = wedgeRectCallout
+l 468.19 91.34 131.7 = WwHxg
+l 480.79 = 186.33 = wedgeRoundRectC
+l 493.51 = 117.5 = allout
+l 475.99 335.11 375.46 = WwHxg
+l 488.59 = 399.36 = wedgeEllipse
+l 501.31 = 369.18 = Callout
+l 646.42 104.06 144.41 = WwHxg
+l 659.14 = 164.42 = cloudCallout
+l 634.3 317.47 357.82 = WwHxg
+l 646.9 = 387.68 = borderCallout1
+o path 79.5 109.5 200.5 190.5 /000000
+o path 309.3 86.67 430.5 213.33 =
+o path 79.3 267.63 200.5 372.37 =
+o path 309.5 279.5 430.5 370.6 =
+o path 79.5 449.5 200.5 540.6 =
+o path 301.46 444.31 438.54 540.69 =
+o path 78.19 618.7 202.49 702.29 =
+o path 112.28 707.28 117.72 712.72 =
+o path 111.4 702.36 121.29 712.25 =
+o path 112.51 693.47 126.85 707.81 =
+o path 85.32 623.62 196.78 693.09 =
+o path 309.5 619.5 430.5 700.5 =
+o path 263.33 634.33 300.67 710.67 =
+
+=== tg-17
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-16
+@@ 29 1
+<a:prstGeom prst="borderCallout2">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg borderCallout2</w:t>
+@@ 84 1
+<a:prstGeom prst="borderCallout3">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg borderCallout3</w:t>
+@@ 139 1
+<a:prstGeom prst="accentCallout1">
+@@ 153 1
+<w:t xml:space="preserve">Ww Hxg accentCallout1</w:t>
+@@ 194 1
+<a:prstGeom prst="accentCallout2">
+@@ 208 1
+<w:t xml:space="preserve">Ww Hxg accentCallout2</w:t>
+@@ 249 1
+<a:prstGeom prst="accentCallout3">
+@@ 263 1
+<w:t xml:space="preserve">Ww Hxg accentCallout3</w:t>
+@@ 304 1
+<a:prstGeom prst="callout1">
+@@ 318 1
+<w:t xml:space="preserve">Ww Hxg callout1</w:t>
+@@ 359 1
+<a:prstGeom prst="callout2">
+@@ 373 1
+<w:t xml:space="preserve">Ww Hxg callout2</w:t>
+@@ 414 1
+<a:prstGeom prst="callout3">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg callout3</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.99 11.04 AncoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 124.22 87.5 127.86 = WwHxg
+l 136.82 = 159.15 = borderCallout2
+l 124.22 317.47 357.82 = WwHxg
+l 136.82 = 389.21 = borderCallout3
+l 294.17 87.5 127.86 = WwHxg
+l 306.89 = 158.34 = accentCallout1
+l 294.17 317.47 357.82 = WwHxg
+l 306.89 = 389.74 = accentCallout2
+l 464.23 87.5 127.86 = WwHxg
+l 476.83 = 159.86 = accentCallout3
+l 464.35 317.47 397.53 = WwHxgcallout1
+l 634.42 87.5 399.06 = WwHxgcallout2WwHxgcallout3
+o path 79.5 109.5 200.5 190.5 /000000
+o path 23.33 124.5 70.5 200.67 =
+o path 309.5 109.5 430.5 190.5 =
+o path 289.5 124.5 300.71 201.08 =
+o path 69.5 279.5 70.5 360.5 =
+o path 33.33 294.33 70.67 370.67 =
+o path 299.5 279.5 300.5 360.5 =
+o path 253.33 294.5 = 370.67 =
+o path 69.5 449.5 70.5 530.5 =
+o path 59.5 464.5 70.71 541.08 =
+o path 263.33 464.33 300.67 540.67 =
+o path 23.33 634.5 70.5 710.67 =
+o path 289.5 = 300.71 711.08 =
+
+=== tg-18
+@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tg-17
+@@ 29 1
+<a:prstGeom prst="accentBorderCallout1">
+@@ 43 1
+<w:t xml:space="preserve">Ww Hxg accentBorderCallout1</w:t>
+@@ 84 1
+<a:prstGeom prst="accentBorderCallout2">
+@@ 98 1
+<w:t xml:space="preserve">Ww Hxg accentBorderCallout2</w:t>
+@@ 139 276
+<a:prstGeom prst="accentBorderCallout3">
+@@ 428 1
+<w:t xml:space="preserve">Ww Hxg accentBorderCallout3</w:t>
+--- !office < tg-17
+@@ 6 1
+l 136.82 = 187.08 = accentBorderCallout
+l 149.66 = 91.62 = 1
+@@ 8 1
+l 136.82 = 417.05 = accentBorderCallout
+l 149.66 = 323.02 = 2
+@@ 10 7
+l 306.89 = 187.08 = accentBorderCallout
+l 319.61 = 93.15 = 3
+@@ 18 1
+o path 69.5 = 70.5 = =
+o path 33.33 124.33 70.67 200.67 =
+@@ 20 10
+o path 299.5 = 300.5 = =
+o path 253.33 124.5 = 200.67 =
+o path 79.5 279.5 200.5 360.5 =
+o path 69.5 = 70.5 = =
+o path 59.5 294.5 70.71 371.08 =

@@ -7,22 +7,42 @@
 //   node tools/fonts/check-fonts.mjs            # arquivos rastreados (CI)
 //   node tools/fonts/check-fonts.mjs --staged   # o que vai no commit (hook pre-commit)
 //   node tools/fonts/check-fonts.mjs --history  # todo blob de fonte de todas as refs (auditoria)
+//   node tools/fonts/check-fonts.mjs <file or folder> …   # files on disk, tracked or not
 //
 // Fontes sem licença legível (EOT/.fntdata, ou sem campo de licença) só passam
 // se estiverem em tools/fonts/allowed-fonts.txt (sha256 + nota da licença).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classifyFont, embeddedFontParts, pdfFontPrograms, FONT_EXT, OOXML_EXT, PDF_EXT } from './font-license.mjs';
+import { UOC_EXT, UOC_FILES, fontKind, uocFonts } from './uoc-fonts.mjs';
 
 /** Arquivos que interessam: fontes, documentos do Office e PDFs (podem embutir fontes). */
-const relevant = (p) => FONT_EXT.test(p) || OOXML_EXT.test(p) || PDF_EXT.test(p);
+const relevant = (p) => FONT_EXT.test(p) || OOXML_EXT.test(p) || PDF_EXT.test(p) || UOC_EXT.test(p) || UOC_FILES.test(p);
 
 const here = dirname(fileURLToPath(import.meta.url));
-const mode = process.argv.includes('--staged') ? 'staged' : process.argv.includes('--history') ? 'history' : 'tracked';
+const paths = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const mode = paths.length ? 'files' : process.argv.includes('--staged') ? 'staged' : process.argv.includes('--history') ? 'history' : 'tracked';
 const git = (args, opts = {}) => execFileSync('git', args, { maxBuffer: 1 << 30, windowsHide: true, ...opts });
+
+/** The bytes of many blobs, read by one git process: a process per file takes minutes in a commit with hundreds. */
+function* blobs(list) {
+  for (let i = 0; i < list.length; i += 100) {
+    const some = list.slice(i, i + 100);
+    const out = git(['cat-file', '--batch'], { input: some.map((t) => `${t.blob}\n`).join('') });
+    let at = 0;
+    for (const t of some) {
+      const end = out.indexOf(10, at);
+      const head = out.toString('utf8', at, end);
+      const size = / blob (\d+)$/.exec(head);
+      if (!size) throw new Error(`git cat-file: ${head}`);
+      yield { ...t, bytes: out.subarray(end + 1, end + 1 + Number(size[1])) };
+      at = end + 2 + Number(size[1]);
+    }
+  }
+}
 
 const allowed = new Map();
 for (const line of readFileSync(join(here, 'allowed-fonts.txt'), 'utf8').split(/\r?\n/)) {
@@ -32,6 +52,10 @@ for (const line of readFileSync(join(here, 'allowed-fonts.txt'), 'utf8').split(/
 
 /** [{ path, blob }] a verificar. */
 function targets() {
+  if (mode === 'files') {
+    const walk = (p) => (statSync(p).isDirectory() ? readdirSync(p).flatMap((n) => walk(join(p, n))) : [p.replace(/\\/g, '/')]);
+    return paths.flatMap(walk).filter(relevant).map((p) => ({ path: p, file: p }));
+  }
   if (mode === 'staged') {
     // adicionados/modificados/copiados/renomeados no índice
     const out = git(['diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z']).toString().split('\0').filter(Boolean);
@@ -54,10 +78,10 @@ function targets() {
 
 const bad = [];
 let ok = 0;
-for (const t of targets()) {
-  let bytes;
-  try { bytes = t.file ? readFileSync(t.file) : git(['cat-file', 'blob', t.blob]); }
-  catch { bytes = git(['cat-file', 'blob', t.blob]); }
+for (const t of mode === 'staged' ? blobs(targets()) : targets()) {
+  let bytes = t.bytes;
+  if (!bytes) try { bytes = t.file ? readFileSync(t.file) : git(['cat-file', 'blob', t.blob]); }
+  catch (e) { if (mode === 'files') throw e; bytes = git(['cat-file', 'blob', t.blob]); }
   const sha = createHash('sha256').update(bytes).digest('hex');
   if (allowed.has(sha)) { ok++; continue; }
   if (OOXML_EXT.test(t.path)) {
@@ -80,13 +104,25 @@ for (const t of targets()) {
     bad.push({ path: t.path, sha, verdict: worst.verdict, family: `PDF com fonte embutida ${worst.family ?? ''}`.trim(), reason: worst.reason });
     continue;
   }
+  if (UOC_EXT.test(t.path)) {
+    // a conformance group: each font written in it is judged like a font file, by its own sha256
+    for (const f of uocFonts(bytes)) {
+      const fsha = createHash('sha256').update(f.data).digest('hex');
+      const c = allowed.has(fsha) ? { verdict: 'open' } : classifyFont(f.data);
+      if (c.verdict === 'open') ok++;
+      else bad.push({ path: `${t.path}: ${f.name}`, sha: fsha, ...c });
+    }
+    continue;
+  }
+  // a file of the corpus that is not a font (an image, a document)
+  if (UOC_FILES.test(t.path) && !FONT_EXT.test(t.path) && !fontKind(bytes)) continue;
   const c = classifyFont(bytes);
   if (c.verdict === 'open') { ok++; continue; }
   bad.push({ path: t.path, sha, ...c });
 }
 
 if (!bad.length) {
-  console.log(`fontes: ${ok} verificada(s), nenhuma proprietária (${mode === 'staged' ? 'commit' : mode === 'history' ? 'histórico' : 'repositório'})`);
+  console.log(`fontes: ${ok} verificada(s), nenhuma proprietária (${mode === 'staged' ? 'commit' : mode === 'history' ? 'histórico' : mode === 'files' ? 'arquivos' : 'repositório'})`);
   process.exit(0);
 }
 console.error(`\n✖ ${bad.length} fonte(s) que NÃO podem entrar no repositório:\n`);

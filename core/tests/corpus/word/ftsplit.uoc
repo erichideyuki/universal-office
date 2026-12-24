@@ -1,0 +1,552 @@
+uo-corpus 1
+
+=== fts-fit-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="180" w:rightFromText="180" w:vertAnchor="text" w:horzAnchor="margin" w:tblpY="435"/>
+<w:tblW w:w="8500" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8500"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">celula 1 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">segue 1 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 120 7
+<w:t xml:space="preserve">celula 2 Hxg</w:t>
+@+ 128 4
+<w:t xml:space="preserve">segue 2 Hxg</w:t>
+@+ 133 11
+<w:t xml:space="preserve">celula 3 Hxg</w:t>
+@+ 145 4
+<w:t xml:space="preserve">segue 3 Hxg</w:t>
+@+ 150 11
+<w:t xml:space="preserve">celula 4 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">segue 4 Hxg</w:t>
+@+ 167 11
+<w:t xml:space="preserve">celula 5 Hxg</w:t>
+@+ 179 4
+<w:t xml:space="preserve">segue 5 Hxg</w:t>
+@+ 184 11
+<w:t xml:space="preserve">celula 6 Hxg</w:t>
+@+ 196 4
+<w:t xml:space="preserve">segue 6 Hxg</w:t>
+@+ 201 11
+<w:t xml:space="preserve">celula 7 Hxg</w:t>
+@+ 213 4
+<w:t xml:space="preserve">segue 7 Hxg</w:t>
+@+ 218 11
+<w:t xml:space="preserve">celula 8 Hxg</w:t>
+@+ 230 4
+<w:t xml:space="preserve">segue 8 Hxg</w:t>
+@+ 235 4
+</w:tbl>
+<w:p>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 562.87 = 141.25 = DepoisHxg
+l 356.45 90.74 150.61 = celula1Hxg
+l 369.05 = 151.96 = segue1Hxg
+l 382.25 = 150.61 = celula2Hxg
+l 394.85 = 151.96 = segue2Hxg
+l 408.05 = 150.61 = celula3Hxg
+l 420.65 = 151.96 = segue3Hxg
+l 433.85 = 150.61 = celula4Hxg
+l 446.47 = 151.96 = segue4Hxg
+l 459.67 = 150.61 = celula5Hxg
+l 472.27 = 151.96 = segue5Hxg
+l 485.47 = 150.61 = celula6Hxg
+l 498.07 = 151.96 = segue6Hxg
+l 511.27 = 150.61 = celula7Hxg
+l 523.87 = 151.96 = segue7Hxg
+l 537.07 = 150.61 = celula8Hxg
+l 549.67 = 151.96 = segue8Hxg
+o path 85.1 345.65 85.58 346.13
+o path = = = =
+o path 85.58 = 510.21 =
+o path 510.22 = 510.7 =
+o path = = = =
+o path 85.1 346.13 85.58 371.45
+o path 510.22 = 510.7 =
+o path 85.1 371.45 85.58 371.93
+@+ 42 2
+o path 85.1 371.93 85.58 397.25
+o path 510.22 = 510.7 =
+o path 85.1 397.25 85.58 397.73
+@+ 48 2
+o path 85.1 397.73 85.58 423.05
+o path 510.22 = 510.7 =
+o path 85.1 423.05 85.58 423.53
+@+ 53 2
+o path 85.1 423.53 85.58 448.87
+o path 510.22 = 510.7 =
+o path 85.1 448.87 85.58 449.35
+@+ 58 2
+o path 85.1 449.35 85.58 474.67
+o path 510.22 = 510.7 =
+o path 85.1 474.67 85.58 475.15
+@+ 63 2
+o path 85.1 475.15 85.58 500.47
+o path 510.22 = 510.7 =
+o path 85.1 500.47 85.58 500.95
+@+ 68 2
+o path 85.1 500.95 85.58 526.27
+o path 510.22 = 510.7 =
+o path 85.1 526.27 85.58 526.75
+@+ 73 2
+o path 85.1 526.75 85.58 552.07
+o path = 552.07 = 552.55
+@+ 41 2
+o path 510.22 526.75 510.7 552.07
+@+ 81 2
+
+=== fts-fit-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fts-fit-empty
+@@ 258 0
+<w:r>
+<w:t xml:space="preserve">ancora Hxg</w:t>
+</w:r>
+--- !office < fts-fit-empty
+@@ 23 0
+l 334.25 = 140.77 = ancoraHxg
+
+=== fts-split-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fts-fit-empty
+@@ 104 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < fts-fit-text
+@@ 23 19
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 660.1 90.74 150.61 = celula1Hxg
+l 672.7 = 151.96 = segue1Hxg
+l 685.9 = 150.61 = celula2Hxg
+l 698.5 = 151.96 = segue2Hxg
+l 711.7 = 150.61 = celula3Hxg
+l 724.3 = 151.96 = segue3Hxg
+l 737.5 = 150.61 = celula4Hxg
+l 750.1 = 151.96 = segue4Hxg
+l 763.3 = 150.61 = celula5Hxg
+o path 85.1 649.3 85.58 649.78
+@@ 46 1
+o path 85.1 649.78 85.58 675.1
+@@ 48 1
+o path 85.1 675.1 85.58 675.58
+@@ 51 1
+o path 85.1 675.58 85.58 700.9
+@@ 53 1
+o path 85.1 700.9 85.58 701.38
+@@ 56 1
+o path 85.1 701.38 85.58 726.7
+@@ 58 1
+o path 85.1 726.7 85.58 727.18
+@@ 61 1
+o path 85.1 727.18 85.58 752.5
+@@ 63 1
+o path 85.1 752.5 85.58 752.98
+@@ 66 1
+o path 85.1 752.98 85.58 765.58
+o path = 765.58 = 766.06
+@+ 83 2
+o path 510.22 752.98 510.7 765.58
+o path = 765.58 = 766.06
+o path = = = =
+page 595.32 841.92
+l 184.94 85.1 141.25 = DepoisHxg
+l 81.72 90.74 151.96 = segue5Hxg
+l 94.82 = 150.61 = celula6Hxg
+l 107.54 = 151.96 = segue6Hxg
+l 120.62 = 150.61 = celula7Hxg
+l 133.34 = 151.96 = segue7Hxg
+l 146.42 = 150.61 = celula8Hxg
+l 159.14 = 151.96 = segue8Hxg
+o path 85.1 70.8 85.58 71.28
+@+ 83 2
+@@ 68 1
+o path = = = =
+o path 85.1 71.28 85.58 84.02
+o path 510.22 = 510.7 =
+o path 85.1 84.02 85.58 84.5
+@@ 71 1
+o path 85.1 84.5 85.58 109.82
+@@ 73 1
+o path 85.1 109.82 85.58 110.3
+@@ 76 1
+o path 85.1 110.3 85.58 135.62
+@@ 78 1
+o path 85.1 135.62 85.58 136.1
+@@ 81 2
+o path 85.1 136.1 85.58 161.42
+o path = 161.42 = 161.9
+@@ 85 2
+o path 510.22 136.1 510.7 161.42
+o path = 161.42 = 161.9
+
+=== fts-split-narrow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fts-split-empty
+@@ 227 1
+<w:tblW w:w="3000" w:type="dxa"/>
+@@ 238 1
+<w:gridCol w:w="3000"/>
+@@ 243 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 260 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 277 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 294 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 311 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 328 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 345 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 362 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 378 0
+<w:r>
+<w:t xml:space="preserve">ancora Hxg</w:t>
+</w:r>
+--- !office < fts-split-empty
+@@ 58 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 62 1
+o path 235.13 = 235.61 =
+@@ 64 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 67 1
+o path 235.13 = 235.61 =
+@@ 69 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 72 1
+o path 235.13 = 235.61 =
+@@ 74 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 77 1
+o path 235.13 = 235.61 =
+@@ 79 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 84 2
+o path 85.58 = 235.12 =
+o path 235.13 752.98 235.61 765.58
+@@ 89 1
+l 81.12 244.61 300.27 = ancoraHxg
+l 93.86 = 300.76 = DepoisHxg
+@@ 99 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 103 1
+o path 235.13 = 235.61 =
+@@ 105 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 108 1
+o path 235.13 = 235.61 =
+@@ 110 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 113 1
+o path 235.13 = 235.61 =
+@@ 115 2
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+@@ 120 2
+o path 85.58 = 235.12 =
+o path 235.13 136.1 235.61 161.42
+
+=== fts-split-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fts-split-empty
+@@ 378 0
+<w:r>
+<w:t xml:space="preserve">ancora Hxg</w:t>
+</w:r>
+--- !office < fts-split-empty
+@@ 89 1
+l 172.22 85.1 140.77 = ancoraHxg
+l 184.94 = 141.25 = DepoisHxg
+
+=== fts-split0-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fts-split-empty
+@@ 226 1
+<w:tblpPr w:leftFromText="180" w:rightFromText="180" w:vertAnchor="text" w:horzAnchor="margin" w:tblpY="0"/>
+--- !office < fts-split-text
+@@ 47 10
+l 638.38 90.74 150.61 = celula1Hxg
+l 650.98 = 151.96 = segue1Hxg
+l 664.18 = 150.61 = celula2Hxg
+l 676.78 = 151.96 = segue2Hxg
+l 689.86 = 150.61 = celula3Hxg
+l 702.58 = 151.96 = segue3Hxg
+l 715.66 = 150.61 = celula4Hxg
+l 728.38 = 151.96 = segue4Hxg
+l 741.46 = 150.61 = celula5Hxg
+l 754.18 = 151.96 = segue5Hxg
+l 767.26 = 150.61 = celula6Hxg
+o path 85.1 627.46 85.58 627.94
+@@ 61 1
+o path 85.1 627.94 85.58 653.26
+@@ 63 1
+o path 85.1 653.26 85.58 653.74
+@@ 66 1
+o path 85.1 653.74 85.58 679.06
+@@ 68 1
+o path 85.1 679.06 85.58 679.54
+@@ 71 1
+o path 85.1 679.54 85.58 704.86
+@@ 73 1
+o path 85.1 704.86 85.58 705.34
+@@ 76 1
+o path 85.1 705.34 85.58 730.66
+@@ 78 1
+o path 85.1 730.66 85.58 731.14
+@@ 81 2
+o path 85.1 731.14 85.58 756.46
+o path 510.22 = 510.7 =
+o path 85.1 756.46 85.58 756.94
+@+ 116 2
+o path 85.1 756.94 85.58 769.66
+o path = 769.66 = 770.14
+@@ 85 2
+o path 510.22 756.94 510.7 769.66
+o path = 769.66 = 770.14
+@@ 89 9
+l 159.14 85.1 141.25 = DepoisHxg
+l 81.72 90.74 151.96 = segue6Hxg
+l 94.82 = 150.61 = celula7Hxg
+l 107.54 = 151.96 = segue7Hxg
+l 120.62 = 150.61 = celula8Hxg
+l 133.34 = 151.96 = segue8Hxg
+@@ 114 6
+o path = 135.62 = 136.1
+@@ 122 2
+o path 510.22 110.3 510.7 135.62
+o path = 135.62 = 136.1
+
+=== fts-split0-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fts-split0-empty
+@@ 378 0
+<w:r>
+<w:t xml:space="preserve">ancora Hxg</w:t>
+</w:r>
+--- !office < fts-split0-empty
+@@ 96 1
+l 146.42 85.1 140.77 = ancoraHxg
+l 159.14 = 141.25 = DepoisHxg

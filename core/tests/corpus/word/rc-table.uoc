@@ -1,0 +1,840 @@
+uo-corpus 1
+
+=== tb-corners-all
+@ why engine: automatic text turns white only on a darker fill in Word than in ours (FF0000 stays black)
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblStyle w:val="Cantos"/>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="1" w:firstColumn="1" w:lastColumn="1" w:noHBand="0" w:noVBand="0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2800"/>
+<w:gridCol w:w="2800"/>
+<w:gridCol w:w="2800"/>
+</w:tblGrid>
+<w:tr w:rsidR="00A1B2C3" w:rsidTr="00A1B2C3">
+<w:trPr>
+<w:cnfStyle w:val="100000000000" w:firstRow="1" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:oddVBand="0" w:evenVBand="0" w:oddHBand="0" w:evenHBand="0" w:firstRowFirstColumn="0" w:firstRowLastColumn="0" w:lastRowFirstColumn="0" w:lastRowLastColumn="0"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2800" w:type="dxa"/>
+</w:tcPr>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">L0 C0</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 19 6
+<w:t xml:space="preserve">L0 C1</w:t>
+@+ 26 9
+<w:t xml:space="preserve">L0 C2</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr w:rsidR="00A1B2C3" w:rsidTr="00A1B2C3">
+@+ 39 6
+<w:t xml:space="preserve">L1 C0</w:t>
+@+ 36 9
+<w:t xml:space="preserve">L1 C1</w:t>
+@+ 58 9
+<w:t xml:space="preserve">L1 C2</w:t>
+@+ 46 11
+<w:t xml:space="preserve">L2 C0</w:t>
+@+ 68 9
+<w:t xml:space="preserve">L2 C1</w:t>
+@+ 90 9
+<w:t xml:space="preserve">L2 C2</w:t>
+@+ 78 11
+<w:t xml:space="preserve">L3 C0</w:t>
+@+ 100 9
+<w:t xml:space="preserve">L3 C1</w:t>
+@+ 122 9
+<w:t xml:space="preserve">L3 C2</w:t>
+@+ 110 4
+</w:tbl>
+@+ 139 2
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml < @styles.xml-34
+@@ 51 0
+<w:style w:type="table" w:customStyle="1" w:styleId="Cantos">
+<w:name w:val="Cantos"/>
+<w:basedOn w:val="Tabelanormal"/>
+<w:tblPr>
+<w:tblStyleRowBandSize w:val="1"/>
+<w:tblStyleColBandSize w:val="1"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblStylePr w:type="firstRow">
+<w:pPr>
+<w:spacing w:before="120" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="28"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="D9E2F3"/>
+</w:tcPr>
+</w:tblStylePr>
+<w:tblStylePr w:type="lastRow">
+<w:pPr>
+<w:spacing w:before="60" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="26"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="FBE4D5"/>
+</w:tcPr>
+</w:tblStylePr>
+<w:tblStylePr w:type="firstCol">
+<w:pPr>
+<w:spacing w:before="0" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="E2EFD9"/>
+</w:tcPr>
+</w:tblStylePr>
+<w:tblStylePr w:type="lastCol">
+<w:pPr>
+<w:spacing w:before="0" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="18"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="FFF2CC"/>
+</w:tcPr>
+</w:tblStylePr>
+<w:tblStylePr w:type="band1Horz">
+<w:pPr>
+<w:spacing w:before="40" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="22"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="EDEDED"/>
+</w:tcPr>
+</w:tblStylePr>
+<w:tblStylePr w:type="neCell">
+<w:pPr>
+<w:spacing w:before="200" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="36"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="FF0000"/>
+</w:tcPr>
+</w:tblStylePr>
+<w:tblStylePr w:type="nwCell">
+<w:pPr>
+<w:spacing w:before="240" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="40"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="00FF00"/>
+</w:tcPr>
+</w:tblStylePr>
+<w:tblStylePr w:type="seCell">
+<w:pPr>
+<w:spacing w:before="160" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="34"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="0000FF"/>
+</w:tcPr>
+</w:tblStylePr>
+<w:tblStylePr w:type="swCell">
+<w:pPr>
+<w:spacing w:before="180" w:after="0"/>
+</w:pPr>
+<w:rPr>
+<w:sz w:val="32"/>
+</w:rPr>
+<w:tcPr>
+<w:shd w:val="clear" w:color="auto" w:fill="FFFF00"/>
+</w:tcPr>
+</w:tblStylePr>
+</w:style>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 102.5 90.74 133.99 20.04 L0C0
+l 90.86 230.69 260.57 14.04 L0C1
+l 98.66 370.75 409.22 18 L0C2
+l 119.78 90.74 390.04 11.04 L1C0L1C1L1C2
+l 136.82 = = = L2C0L2C1L2C2
+l 174.38 = 125.19 15.96 L3C0
+l 165.62 230.69 258.37 12.96 L3C1
+l 174.38 370.75 407.22 17.04 L3C2 #FFFFFF
+l 191.54 85.1 142.72 11.04 Fimdoteste.
+o path 85.58 71.4 225.04 109.7 00FF00
+o path 90.74 = 219.88 = =
+o path 225.65 = 365.11 = D9E2F3
+o path 230.69 = 359.95 95.78 =
+o path 365.59 = 505.17 109.7 FF0000
+o path 370.75 = 500.01 105.14 =
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 225.16 =
+o path 225.17 = 225.65 =
+o path 225.65 = 365.11 =
+o path 365.11 = 365.59 =
+o path 365.59 = 505.17 =
+o path 505.18 = 505.66 =
+o path = = = =
+o path 85.1 71.28 85.58 109.7
+o path 225.17 = 225.65 =
+o path 365.11 = 365.59 =
+o path 505.18 = 505.66 =
+o path 85.58 110.18 225.04 126.74 E2EFD9
+o path 90.74 = 219.88 123.38 =
+o path 225.65 = 365.11 126.74 EDEDED
+o path 230.69 = 359.95 = =
+o path 365.59 = 505.17 = FFF2CC
+o path 370.75 = 500.01 122.06 =
+o path 85.1 109.7 85.58 110.18
+@+ 20 6
+o path 85.1 110.18 85.58 126.74
+@+ 28 3
+o path 85.58 127.22 225.04 149.66 E2EFD9
+o path 90.74 = 219.88 140.42 =
+o path 365.59 = 505.17 149.66 FFF2CC
+o path 370.75 = 500.01 139.1 =
+o path 85.1 126.74 85.58 127.22
+@+ 38 6
+o path 85.1 127.22 85.58 149.66
+@+ 45 3
+o path 85.58 150.14 225.04 180.62 FFFF00
+o path 90.74 = 219.88 180.26 =
+o path 225.65 = 365.11 180.62 FBE4D5
+o path 230.69 = 359.95 170.3 =
+o path 365.59 = 505.17 180.62 0000FF
+o path 370.75 = 500.01 = =
+o path 85.1 149.66 85.58 150.14
+@+ 53 6
+o path 85.1 150.14 85.58 180.62
+o path = 180.62 = 181.1
+@+ 19 2
+o path 225.17 150.14 225.65 180.62
+o path = 180.62 = 181.1
+o path 225.65 = 365.11 =
+o path 365.11 150.14 365.59 180.62
+o path = 180.62 = 181.1
+o path 365.59 = 505.17 =
+o path 505.18 150.14 505.66 180.62
+@+ 77 2
+
+=== tb-corners-first
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-corners-all
+@@ 8 1
+<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="1" w:noVBand="1"/>
+--- word/styles.xml = tb-corners-all
+--- word/settings.xml = @settings.xml-11
+--- !office < tb-corners-all
+@@ 4 8
+l 90.86 230.69 400.6 14.04 L0C1L0C2
+l 119.78 90.74 394.31 11.04 L1C0L1C1L1C2
+l 142.82 = = = L2C0L2C1L2C2
+l 165.74 = = = L3C0L3C1L3C2
+l 189.62 85.1 142.72 = Fimdoteste.
+@@ 16 2
+o path 365.59 = 505.17 109.7 =
+o path 370.75 = 500.01 95.78 =
+@@ 31 1
+o path 85.58 110.18 225.04 132.74 E2EFD9
+@@ 33 4
+@@ 44 1
+o path 85.1 110.18 85.58 132.74
+@@ 48 5
+o path 85.58 133.22 225.04 155.66 E2EFD9
+o path 90.74 = 219.88 146.42 =
+o path 85.1 132.74 85.58 133.22
+@@ 59 1
+o path 85.1 133.22 85.58 155.66
+@@ 63 7
+o path 85.58 156.14 225.04 178.7 E2EFD9
+o path 90.74 = 219.88 169.34 =
+o path 85.1 155.66 85.58 156.14
+@@ 76 2
+o path 85.1 156.14 85.58 178.7
+o path = 178.7 = 179.18
+@@ 80 2
+o path 225.17 156.14 225.65 178.7
+o path = 178.7 = 179.18
+@@ 83 2
+o path 365.11 156.14 365.59 178.7
+o path = 178.7 = 179.18
+@@ 86 2
+o path 505.18 156.14 505.66 178.7
+o path = 178.7 = 179.18
+
+=== tb-corners-last
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-corners-first
+@@ 8 1
+<w:tblLook w:val="04A0" w:firstRow="0" w:lastRow="1" w:firstColumn="0" w:lastColumn="1" w:noHBand="0" w:noVBand="1"/>
+--- word/styles.xml = tb-corners-all
+--- word/settings.xml = @settings.xml-11
+--- !office < tb-corners-all
+@@ 3 10
+l 83.9 90.74 254.27 11.04 L0C0L0C1
+l 80.04 370.75 390.04 9 L0C2
+l 98.78 90.74 = 11.04 L1C0L1C1L1C2
+l 123.86 = 254.27 = L2C0L2C1
+l 120.02 370.75 390.04 9 L2C2
+l 143.78 90.74 258.37 12.96 L3C0L3C1
+l 152.54 370.75 407.22 17.04 L3C2 #FFFFFF
+l 169.7 85.1 142.72 11.04 Fimdoteste.
+o path 85.58 71.4 225.04 87.86 EDEDED
+@@ 14 4
+o path 225.65 = 365.11 = =
+@+ 34 2
+o path 370.75 = 500.01 83.16 =
+@@ 27 1
+o path 85.1 71.28 85.58 87.86
+@@ 31 7
+o path 365.59 88.34 505.17 110.9 FFF2CC
+o path 370.75 = 500.01 100.22 =
+o path 85.1 87.86 85.58 88.34
+@@ 44 1
+o path 85.1 88.34 85.58 110.9
+@@ 48 5
+o path 85.58 111.38 225.04 127.82 EDEDED
+o path 90.74 = 219.88 = =
+o path 225.65 = 365.11 = =
+@+ 34 2
+o path 370.75 = 500.01 123.26 =
+o path 85.1 110.9 85.58 111.38
+@@ 59 1
+o path 85.1 111.38 85.58 127.82
+@@ 63 5
+o path 85.58 128.3 225.04 158.78 FBE4D5
+o path 90.74 = 219.88 148.46 =
+o path 225.65 = 365.11 158.78 =
+o path 230.69 = 359.95 148.46 =
+o path 365.59 = 505.17 158.78 0000FF
+@@ 69 1
+o path 85.1 127.82 85.58 128.3
+@@ 76 2
+o path 85.1 128.3 85.58 158.78
+o path = 158.78 = 159.26
+@@ 80 2
+o path 225.17 128.3 225.65 158.78
+o path = 158.78 = 159.26
+@@ 83 2
+o path 365.11 128.3 365.59 158.78
+o path = 158.78 = 159.26
+@@ 86 2
+o path 505.18 128.3 505.66 158.78
+o path = 158.78 = 159.26
+
+=== tb-diagonal
+@ why engine: a double diagonal border is drawn as one line
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-corners-last
+@@ 6 1
+@@ 8 1
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+@@ 16 3
+@@ 22 0
+<w:tcBorders>
+<w:tl2br w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:tr2bl w:val="nil"/>
+</w:tcBorders>
+@@ 25 1
+<w:t xml:space="preserve">Diagonal</w:t>
+@@ 32 0
+<w:tcBorders>
+<w:tr2bl w:val="double" w:sz="4" w:space="0" w:color="FF0000"/>
+</w:tcBorders>
+@@ 35 1
+<w:t xml:space="preserve">Outra</w:t>
+@@ 45 1
+<w:t xml:space="preserve">Normal</w:t>
+@@ 78 64
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < tb-corners-last
+@@ 3 14
+l 81.84 90.74 403.41 11.04 DiagonalOutraNormal
+l 104.78 = 394.31 = L1C0L1C1L1C2
+l 127.82 85.1 142.72 = Fimdoteste.
+@@ 26 31
+o path 85.1 71.28 85.58 93.86
+@@ 58 9
+o path 84.48 70.18 226.27 94.96 /000000
+o path 365.11 71.28 365.59 93.86
+o path 224 69.63 366.76 95.51 /FF0000
+o path 225.1 70.73 365.66 94.41 =
+o path 505.18 71.28 505.66 93.86
+o path 85.1 93.86 85.58 94.34
+@@ 73 2
+o path 85.1 94.34 85.58 116.9
+o path = 116.9 = 117.38
+@@ 77 2
+o path 225.17 94.34 225.65 116.9
+o path = 116.9 = 117.38
+@@ 80 2
+o path 365.11 94.34 365.59 116.9
+o path = 116.9 = 117.38
+@@ 83 2
+o path 505.18 94.34 505.66 116.9
+o path = 116.9 = 117.38
+
+=== tb-noneborders
+@ why engine: a cell border of w:val none leaves the border of the neighbour or of the table; ours removes it
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-diagonal
+@@ 26 0
+@+ 85 3
+<w:t xml:space="preserve">L0 C0</w:t>
+@+ 79 9
+<w:t xml:space="preserve">L0 C1</w:t>
+@+ 79 9
+<w:t xml:space="preserve">L0 C2</w:t>
+@+ 57 8
+@@ 27 2
+<w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+<w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+<w:bottom w:val="nil"/>
+@@ 30 0
+<w:shd w:val="clear" w:color="auto" w:fill="F2F2F2" w:themeFill="background1" w:themeFillShade="F2"/>
+@@ 33 1
+<w:t xml:space="preserve">L1 C0</w:t>
+@@ 41 1
+<w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+<w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+<w:bottom w:val="nil"/>
+@@ 43 0
+<w:shd w:val="clear" w:color="auto" w:fill="F2F2F2" w:themeFill="background1" w:themeFillShade="F2"/>
+@@ 46 1
+<w:t xml:space="preserve">L1 C1</w:t>
+@@ 53 0
+<w:tcBorders>
+<w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+<w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+<w:bottom w:val="nil"/>
+</w:tcBorders>
+<w:shd w:val="clear" w:color="auto" w:fill="F2F2F2" w:themeFill="background1" w:themeFillShade="F2"/>
+@@ 56 1
+<w:t xml:space="preserve">L1 C2</w:t>
+@@ 68 1
+<w:t xml:space="preserve">L2 C0</w:t>
+@@ 78 1
+<w:t xml:space="preserve">L2 C1</w:t>
+@@ 88 1
+<w:t xml:space="preserve">L2 C2</w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < tb-corners-last
+@@ 3 14
+l 81.84 90.74 394.31 11.04 L0C0L0C1L0C2
+l 104.78 = = = L1C0L1C1L1C2
+l 127.82 = = = L2C0L2C1L2C2
+l 150.74 85.1 142.72 = Fimdoteste.
+@@ 26 14
+o path 85.1 71.28 85.58 93.86
+@@ 43 1
+o path 85.58 94.34 225.04 116.9 F2F2F2
+@@ 47 3
+o path 365.59 = 505.17 = =
+o path 370.75 = 500.01 = =
+o path 85.1 93.86 85.58 94.34
+@@ 56 1
+o path 85.1 94.34 85.58 116.9
+@@ 60 7
+o path 85.1 116.9 85.58 117.38
+@@ 73 2
+o path 85.1 117.38 85.58 139.82
+o path = 139.82 = 140.3
+@@ 77 2
+o path 225.17 117.38 225.65 139.82
+o path = 139.82 = 140.3
+@@ 80 2
+o path 365.11 117.38 365.59 139.82
+o path = 139.82 = 140.3
+@@ 83 2
+o path 505.18 117.38 505.66 139.82
+o path = 139.82 = 140.3
+
+=== tb-overlap-never
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-diagonal
+@@ 4 0
+@+ 94 2
+<w:t xml:space="preserve">Antes das tabelas</w:t>
+</w:r>
+</w:p>
+@@ 6 0
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="1" w:tblpY="200"/>
+<w:tblOverlap w:val="never"/>
+@@ 18 3
+<w:gridCol w:w="1800"/>
+<w:gridCol w:w="1800"/>
+@@ 25 5
+<w:tcW w:w="1800" w:type="dxa"/>
+@@ 33 1
+<w:t xml:space="preserve">Um 1</w:t>
+@@ 39 4
+<w:tcW w:w="1800" w:type="dxa"/>
+@@ 46 1
+<w:t xml:space="preserve">Um 2</w:t>
+@@ 50 0
+@+ 60 2
+@@ 52 1
+<w:tcW w:w="1800" w:type="dxa"/>
+@@ 56 1
+<w:t xml:space="preserve">Um 1</w:t>
+@@ 60 0
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1800" w:type="dxa"/>
+@+ 85 3
+<w:t xml:space="preserve">Um 2</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@@ 64 1
+<w:tcW w:w="1800" w:type="dxa"/>
+@@ 68 1
+<w:t xml:space="preserve">Um 1</w:t>
+@@ 74 1
+<w:tcW w:w="1800" w:type="dxa"/>
+@@ 78 1
+<w:t xml:space="preserve">Um 2</w:t>
+@@ 82 0
+@+ 92 4
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="900" w:tblpY="300"/>
+<w:tblOverlap w:val="never"/>
+@+ 6 12
+<w:gridCol w:w="1800"/>
+<w:gridCol w:w="1800"/>
+@+ 21 2
+@@ 84 1
+<w:tcW w:w="1800" w:type="dxa"/>
+@@ 88 1
+<w:t xml:space="preserve">Dois 1</w:t>
+@@ 92 0
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1800" w:type="dxa"/>
+@+ 85 3
+<w:t xml:space="preserve">Dois 2</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@@ 93 0
+@+ 61 3
+<w:tcW w:w="1800" w:type="dxa"/>
+@+ 85 3
+<w:t xml:space="preserve">Dois 1</w:t>
+@+ 79 5
+<w:tcW w:w="1800" w:type="dxa"/>
+@+ 85 3
+<w:t xml:space="preserve">Dois 2</w:t>
+@+ 57 7
+<w:tcW w:w="1800" w:type="dxa"/>
+@+ 85 3
+<w:t xml:space="preserve">Dois 1</w:t>
+@+ 79 5
+<w:tcW w:w="1800" w:type="dxa"/>
+@+ 85 3
+<w:t xml:space="preserve">Dois 2</w:t>
+@+ 89 4
+@@ 94 0
+@+ 94 2
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+</w:r>
+</w:p>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 163.04 11.04 Antesdastabelas
+l 103.82 272.69 504.18 = Obarcoazulcruzaolagodevagarenquantoovento
+l 118.34 = 504.88 = mudadeladoeatardecaisobreaspedrasclarasda
+l 132.74 = 489.96 = margem,ondedoismeninoscontamasavesque
+l 147.26 = 305.84 = voltam.
+l 169.82 = 504.18 = Obarcoazulcruzaolagodevagarenquantoovento
+l 184.22 85.1 508.49 = mudadeladoeatardecaisobreaspedrasclaras
+l 198.74 = 492.95 = damargem,ondedoismeninoscontamas
+l 213.26 = 484.4 = avesquevoltam.Obarcoazulcruzaolago
+l 227.78 = 502.85 = devagarenquantooventomudadeladoeatarde
+l 242.18 = 497.1 = caisobreaspedrasclarasdamargem,onde
+l 256.7 = 505.22 = doismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoovento
+l 271.25 = 495.85 = mudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamas
+l 285.77 = 160.24 = avesquevoltam.
+l 308.21 = 142.72 = Fimdoteste.
+l 114.26 90.74 204.07 = Um1Um2
+l 137.3 = = = Um1Um2
+l 160.34 = = = Um1Um2
+l 185.3 135.62 252.55 = Dois1Dois2
+l 208.22 = = = Dois1Dois2
+l 231.26 = = = Dois1Dois2
+o path 85.1 103.34 85.58 103.82
+o path = = = =
+o path 85.58 = 175.1 =
+o path 175.1 = 175.58 =
+o path 175.58 = 265.12 =
+o path 265.13 = 265.61 =
+o path = = = =
+o path 85.1 103.82 85.58 126.38
+o path 175.1 = 175.58 =
+o path 265.13 = 265.61 =
+o path 85.1 126.38 85.58 126.86
+@+ 26 4
+o path 85.1 126.86 85.58 149.3
+@+ 32 2
+o path 85.1 149.3 85.58 149.78
+@+ 35 4
+o path 85.1 149.78 85.58 172.34
+o path = 172.34 = 172.82
+@+ 25 2
+o path 175.1 149.78 175.58 172.34
+o path = 172.34 = 172.82
+o path 175.58 = 265.12 =
+o path 265.13 149.78 265.61 172.34
+@+ 48 2
+o path 129.98 174.38 130.46 174.86
+o path = = = =
+o path 130.46 = 220 =
+o path 220.01 = 220.49 =
+o path 220.49 = 310.01 =
+o path 310.01 = 310.49 =
+o path = = = =
+o path 129.98 174.86 130.46 197.3
+o path 220.01 = 220.49 =
+o path 310.01 = 310.49 =
+o path 129.98 197.3 130.46 197.78
+@+ 59 4
+o path 129.98 197.78 130.46 220.34
+@+ 65 2
+o path 129.98 220.34 130.46 220.82
+@+ 68 4
+o path 129.98 220.82 130.46 243.26
+o path = 243.26 = 243.74
+@+ 58 2
+o path 220.01 220.82 220.49 243.26
+o path = 243.26 = 243.74
+o path 220.49 = 310.01 =
+o path 310.01 220.82 310.49 243.26
+@+ 81 2
+
+=== tb-overlap-overlap
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-overlap-never
+@@ 12 1
+<w:tblOverlap w:val="overlap"/>
+@@ 103 1
+<w:tblOverlap w:val="overlap"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = tb-overlap-never
+
+=== tb-prex
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-noneborders
+@@ 55 0
+<w:tblPrEx>
+<w:tblBorders>
+<w:top w:val="double" w:sz="12" w:space="0" w:color="FF0000"/>
+<w:bottom w:val="none" w:sz="0" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblCellMar>
+<w:top w:w="200" w:type="dxa"/>
+<w:left w:w="300" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPrEx>
+@@ 58 6
+@@ 74 6
+@@ 90 6
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < tb-noneborders
+@@ 4 3
+l 114.86 100.34 403.91 = L1C0L1C1L1C2
+l 137.78 90.74 394.31 = L2C0L2C1L2C2
+l 160.82 85.1 142.72 = Fimdoteste.
+@@ 20 14
+o path 85.1 93.86 85.58 104.42
+o path 85.58 = 225.16 94.34
+o path 225.17 = 225.65 104.42
+o path 225.65 = 365.11 94.34
+o path 365.11 = 365.59 104.42
+o path 365.59 = 505.17 94.34
+o path 505.18 = 505.66 104.42
+o path 85.1 104.42 85.58 126.86
+@@ 37 1
+o path 85.1 126.86 85.58 127.34
+@@ 44 2
+o path 85.1 127.34 85.58 149.9
+o path = 149.9 = 150.38
+@@ 48 2
+o path 225.17 127.34 225.65 149.9
+o path = 149.9 = 150.38
+@@ 51 2
+o path 365.11 127.34 365.59 149.9
+o path = 149.9 = 150.38
+@@ 54 2
+o path 505.18 127.34 505.66 149.9
+o path = 149.9 = 150.38
+
+=== tb-themeborders
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-prex
+@@ 8 6
+<w:top w:val="single" w:sz="4" w:space="0" w:color="8EAADB" w:themeColor="accent1" w:themeTint="99"/>
+<w:left w:val="single" w:sz="12" w:space="0" w:color="8EAADB" w:themeColor="accent1" w:themeTint="99"/>
+<w:bottom w:val="single" w:sz="24" w:space="0" w:color="8EAADB" w:themeColor="accent1" w:themeTint="99"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="8EAADB" w:themeColor="accent1" w:themeTint="99"/>
+<w:insideH w:val="single" w:sz="18" w:space="0" w:color="8EAADB" w:themeColor="accent1" w:themeTint="99"/>
+<w:insideV w:val="single" w:sz="6" w:space="0" w:color="8EAADB" w:themeColor="accent1" w:themeTint="99"/>
+@@ 55 10
+@@ 92 32
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.84 91.22 394.79 11.04 L0C0L0C1L0C2
+l 106.58 = = = L1C0L1C1L1C2
+l 132.02 85.1 142.72 = Fimdoteste.
+o path 85.1 70.8 225.52 71.28 45B0E1
+o path 225.53 = 226.01 = =
+o path 226.01 = 365.59 = =
+o path 365.59 = 366.07 = =
+o path 366.07 = 505.65 = =
+o path 505.66 = 506.14 = =
+o path = = = = =
+o path 85.1 71.28 86.54 93.86 =
+o path 225.53 = 226.25 = =
+o path 365.59 = 366.31 = =
+o path 505.66 = 506.14 = =
+o path 85.1 93.86 86.54 96.14 =
+o path 86.54 = 225.52 96.02 =
+o path 225.53 96.02 226.25 96.14 =
+o path = 93.86 227.69 96.02 =
+o path 227.69 = 365.59 = =
+o path 365.59 96.02 366.31 96.14 =
+o path = 93.86 367.75 96.02 =
+o path 367.75 = 505.65 = =
+o path 505.66 = 506.14 96.14 =
+o path 85.1 96.14 86.54 118.58 =
+o path = 118.58 225.52 121.58 =
+o path 225.53 96.14 226.25 118.58 =
+o path = 118.58 228.53 121.58 =
+o path 228.53 = 365.59 = =
+o path 365.59 96.14 366.31 118.58 =
+o path = 118.58 368.59 121.58 =
+o path 368.59 = 505.65 = =
+o path 505.66 96.14 506.14 118.58 =
+o path = 118.58 = 121.58 =
+
+=== tb-wafter
+@ why engine: the border between rows of different extent (w:wAfter, w:wBefore) goes over the longer one
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < tb-prex
+@@ 55 10
+<w:trPr>
+<w:gridAfter w:val="1"/>
+<w:wAfter w:w="2800" w:type="dxa"/>
+</w:trPr>
+@@ 85 10
+@@ 97 10
+<w:trPr>
+<w:gridBefore w:val="1"/>
+<w:wBefore w:w="2800" w:type="dxa"/>
+</w:trPr>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < tb-noneborders
+@@ 4 2
+l 104.78 = 254.27 = L1C0L1C1
+l 127.82 230.69 394.31 = L2C1L2C2
+@@ 20 6
+@@ 31 1
+o path 365.59 = 366.07 =
+o path 366.07 = 505.17 =
+@@ 33 0
+o path = = = =
+@@ 36 1
+@@ 38 0
+o path = = = =
+@@ 42 1
+o path 365.59 = 366.07 =
+o path 366.07 = 505.17 =
+@@ 44 2
+@@ 47 1
+@@ 50 0
+o path = = = =

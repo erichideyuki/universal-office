@@ -1,0 +1,231 @@
+uo-corpus 1
+
+=== sck-kern-sp12
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-8
+@@ 7 2
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 7 2
+@@ 12 450
+<w:smallCaps/>
+<w:spacing w:val="12"/>
+<w:kern w:val="2"/>
+@@ 463 1
+<w:t xml:space="preserve">a tarefa avaliava o valor total da obra, e cada lote vale tanto quanto a taxa anual; o auditor revisava a tabela, avaliava a fatura e voltava a validar o laudo. toda a equipe tava atenta: a vaga, o atraso, a avaria e o aviso de falta foram vistos. a tarefa avaliava o valor total da obra, e cada lote vale tanto quanto a taxa anual; o auditor revisava a tabela, avaliava a fatura e voltava a validar o laudo. toda a equipe tava atenta: a vaga, o atraso, a avaria e o aviso de falta foram vistos. a tarefa avaliava o valor total da obra, e cada lote vale tanto quanto a taxa anual; o auditor revisava a tabela, avaliava a fatura e voltava a validar o laudo. toda a equipe tava atenta: a vaga, o atraso, a avaria e o aviso de falta foram vistos. </w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.4 85.1 509.39 9.96 ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;OAUDITOR
+l 92.66 = 509.12 = REVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,
+l 104.9 = 509.63 = OATRASO,AAVARIAEOAVISODEFALTAFORAMVISTOS.ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADA
+l 117.02 = 509.44 = LOTEVALETANTOQUANTOATAXAANUAL;OAUDITORREVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAA
+l 129.26 = 508.8 = VALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISODEFALTAFORAM
+l 141.5 = 509.41 = VISTOS.ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;O
+l 153.62 = 509.03 = AUDITORREVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVAATENTA:
+l 165.86 = 331.82 = AVAGA,OATRASO,AAVARIAEOAVISODEFALTAFORAMVISTOS.
+l 178.1 = 116.66 = FimHxg
+
+=== sck-kern
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = sck-kern-sp12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sck-kern-sp12
+@@ 11 1
+--- !office
+look
+page 595.32 841.92
+l 80.4 85.1 509.72 9.96 ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;OAUDITORREVISAVAATABELA,
+l 92.66 = 510.17 = AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISODEFALTA
+l 104.9 = 510.04 = FORAMVISTOS.ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;OAUDITOR
+l 117.02 = 510.25 = REVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,OATRASO,AAVARIA
+l 129.26 = 509.63 = EOAVISODEFALTAFORAMVISTOS.ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;
+l 141.5 = 510.01 = OAUDITORREVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,O
+l 153.62 = 261.48 = ATRASO,AAVARIAEOAVISODEFALTAFORAMVISTOS.
+l 165.86 = 116.66 = FimHxg
+
+=== sck-nokern
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = sck-kern-sp12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sck-kern
+@@ 11 1
+--- !office
+look
+page 595.32 841.92
+l 80.4 85.1 509.72 9.96 ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;OAUDITORREVISAVAATABELA,
+l 92.66 = 509.84 = AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISODE
+l 104.9 = 510.01 = FALTAFORAMVISTOS.ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;O
+l 117.02 = = = AUDITORREVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,O
+l 129.26 = 509.92 = ATRASO,AAVARIAEOAVISODEFALTAFORAMVISTOS.ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTO
+l 141.5 = 509.93 = QUANTOATAXAANUAL;OAUDITORREVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPE
+l 153.62 = 350.3 = TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISODEFALTAFORAMVISTOS.
+l 165.86 = 116.66 = FimHxg
+
+=== sck-upper-kern
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = sck-kern-sp12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sck-kern
+@@ 10 1
+@@ 13 1
+<w:t xml:space="preserve">A TAREFA AVALIAVA O VALOR TOTAL DA OBRA, E CADA LOTE VALE TANTO QUANTO A TAXA ANUAL; O AUDITOR REVISAVA A TABELA, AVALIAVA A FATURA E VOLTAVA A VALIDAR O LAUDO. TODA A EQUIPE TAVA ATENTA: A VAGA, O ATRASO, A AVARIA E O AVISO DE FALTA FORAM VISTOS. A TAREFA AVALIAVA O VALOR TOTAL DA OBRA, E CADA LOTE VALE TANTO QUANTO A TAXA ANUAL; O AUDITOR REVISAVA A TABELA, AVALIAVA A FATURA E VOLTAVA A VALIDAR O LAUDO. TODA A EQUIPE TAVA ATENTA: A VAGA, O ATRASO, A AVARIA E O AVISO DE FALTA FORAM VISTOS. A TAREFA AVALIAVA O VALOR TOTAL DA OBRA, E CADA LOTE VALE TANTO QUANTO A TAXA ANUAL; O AUDITOR REVISAVA A TABELA, AVALIAVA A FATURA E VOLTAVA A VALIDAR O LAUDO. TODA A EQUIPE TAVA ATENTA: A VAGA, O ATRASO, A AVARIA E O AVISO DE FALTA FORAM VISTOS. </w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.4 85.1 509.37 9.96 ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;O
+l 92.66 = 509.68 = AUDITORREVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVA
+l 104.9 = 509.84 = ATENTA:AVAGA,OATRASO,AAVARIAEOAVISODEFALTAFORAMVISTOS.ATAREFAAVALIAVAOVALOR
+l 117.02 = 509.09 = TOTALDAOBRA,ECADALOTEVALETANTOQUANTOATAXAANUAL;OAUDITORREVISAVAATABELA,
+l 129.26 = 509.56 = AVALIAVAAFATURAEVOLTAVAAVALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,OATRASO,A
+l 141.5 = 509.53 = AVARIAEOAVISODEFALTAFORAMVISTOS.ATAREFAAVALIAVAOVALORTOTALDAOBRA,ECADALOTE
+l 153.62 = 509.44 = VALETANTOQUANTOATAXAANUAL;OAUDITORREVISAVAATABELA,AVALIAVAAFATURAEVOLTAVAA
+l 165.86 = 509.2 = VALIDAROLAUDO.TODAAEQUIPETAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISODEFALTAFORAM
+l 178.1 = 114.7 = VISTOS.
+l 190.34 = 116.66 = FimHxg
+
+=== scw-arial10
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sck-kern-sp12
+@@ 5 3
+@@ 11 0
+</w:rPr>
+<w:t xml:space="preserve">tava atenta: a vaga, o atraso, a avaria e o aviso.</w:t>
+@+ 15 4
+<w:rPr>
+<w:smallCaps/>
+@@ 12 1
+@@ 14 1
+<w:t xml:space="preserve">tava atenta: a vaga, o atraso, a avaria e o aviso.</w:t>
+@+ 15 4
+<w:t xml:space="preserve">TAVA ATENTA: A VAGA, O ATRASO, A AVARIA E O AVISO.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 307.59 9.96 TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 91.7 = 336.89 = TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 103.22 = 360.2 = TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 114.74 = 121.51 = FimHxg
+
+=== scw-arial20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = scw-arial10
+--- !office
+look
+page 595.32 841.92
+l 89.66 85.1 471.77 20.04 TAVAATENTA:AVAGA,OATRASO,AAVARIAEO
+l 112.7 = 137.77 = AVISO.
+l 135.62 = 496.91 = TAVAATENTA:AVAGA,OATRASO,AAVARIAEO
+l 158.66 = 140.77 = AVISO.
+l 181.7 = 446.39 = TAVAATENTA:AVAGA,OATRASO,A
+l 204.62 = 268.91 = AVARIAEOAVISO.
+l 227.66 = 158.27 = FimHxg
+
+=== scw-calibrilight10
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = sck-kern-sp12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = scw-arial10
+--- !office
+look
+page 595.32 841.92
+l 80.4 85.1 267.36 9.96 TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 92.66 = 296.76 = TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 104.9 = 310.22 = TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 117.02 = 116.66 = FimHxg
+
+=== scw-calibrilight11
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = scw-arial10
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 289.74 11.04 TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 94.7 = 319.16 = TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 108.14 = 332.91 = TAVAATENTA:AVAGA,OATRASO,AAVARIAEOAVISO.
+l 121.58 = 120.13 = FimHxg
+
+=== scw-sizes
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < scw-arial10
+@@ 8 0
+<w:sz w:val="16"/>
+@@ 9 1
+<w:t xml:space="preserve">a vaga e o aviso tava.</w:t>
+@@ 16 1
+<w:sz w:val="18"/>
+@@ 18 1
+<w:t xml:space="preserve">a vaga e o aviso tava.</w:t>
+@@ 23 1
+<w:rPr>
+<w:smallCaps/>
+<w:sz w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">a vaga e o aviso tava.</w:t>
+@+ 10 6
+<w:sz w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">a vaga e o aviso tava.</w:t>
+@+ 10 6
+<w:sz w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">a vaga e o aviso tava.</w:t>
+@+ 10 6
+<w:sz w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">a vaga e o aviso tava.</w:t>
+@+ 10 6
+<w:sz w:val="56"/>
+</w:rPr>
+<w:t xml:space="preserve">a vaga e o aviso tava.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 164.16 8.04 AVAGAEOAVISOTAVA.
+l 88.46 = 170.46 9 AVAGAEOAVISOTAVA.
+l 101.66 = 200.94 12 AVAGAEOAVISOTAVA.
+l 117.26 = 219.21 14.04 AVAGAEOAVISOTAVA.
+l 135.26 = 243.46 15.96 AVAGAEOAVISOTAVA.
+l 157.46 = 280 20.04 AVAGAEOAVISOTAVA.
+l 187.94 = 359.41 27.96 AVAGAEOAVISOTAVA.
+l 203.3 = 121.51 9.96 FimHxg

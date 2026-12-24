@@ -1,0 +1,734 @@
+uo-corpus 1
+
+=== b23-cont-restart
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">P </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>C?</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> S </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> SECTIONPAGES </w:instrText>
+@+ 12 11
+<w:t xml:space="preserve"> N </w:t>
+@+ 24 5
+<w:instrText xml:space="preserve"> NUMPAGES </w:instrText>
+@+ 30 11
+<w:t xml:space="preserve"> sec </w:t>
+@+ 42 5
+<w:instrText xml:space="preserve"> SECTION </w:instrText>
+@+ 48 11
+<w:t xml:space="preserve"> Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">um 1 Hxg</w:t>
+@@ 10 0
+<w:r>
+<w:t xml:space="preserve">um 2 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 3 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 4 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 5 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 54 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 55 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 56 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 57 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 58 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 59 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 60 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 61 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 62 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 63 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 64 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 65 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 66 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 67 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 68 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 69 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 70 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 71 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 72 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 73 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 74 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 75 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 76 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 77 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 78 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 79 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">um 80 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 11 2
+@@ 14 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 16 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+@@ 22 0
+</w:p>
+<w:p>
+@@ 23 1
+<w:t xml:space="preserve">dois 1 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">dois 2 Hxg</w:t>
+@@ 32 0
+<w:r>
+<w:t xml:space="preserve">dois 3 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 4 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 5 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 54 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 55 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 56 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 57 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 58 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 59 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 60 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 61 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 62 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 63 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 64 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 65 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 66 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 67 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 68 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 69 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 70 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 71 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 72 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 73 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 74 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 75 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 76 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 77 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 78 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 79 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">dois 80 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 33 2
+@@ 36 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+<w:type w:val="continuous"/>
+@@ 38 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+@@ 44 0
+</w:p>
+<w:p>
+@@ 45 1
+<w:t xml:space="preserve">tres 1 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">tres 2 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">tres 3 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">tres 4 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 5 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">tres 20 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 804.24 85.1 192.77 11.04 P1S2N4sec1Hxg
+l 81.12 = 131.55 = um1Hxg
+l 93.86 = = = um2Hxg
+l 106.46 = = = um3Hxg
+l 119.18 = = = um4Hxg
+l 131.78 = = = um5Hxg
+l 144.38 = = = um6Hxg
+l 157.1 = = = um7Hxg
+l 169.7 = = = um8Hxg
+l 182.42 = = = um9Hxg
+l 195.02 = 137.68 = um10Hxg
+l 207.62 = = = um11Hxg
+l 220.34 = = = um12Hxg
+l 232.94 = = = um13Hxg
+l 245.66 = = = um14Hxg
+l 258.26 = = = um15Hxg
+l 271.01 = = = um16Hxg
+l 283.61 = = = um17Hxg
+l 296.21 = = = um18Hxg
+l 308.93 = = = um19Hxg
+l 321.53 = = = um20Hxg
+l 334.25 = = = um21Hxg
+l 346.85 = = = um22Hxg
+l 359.45 = = = um23Hxg
+l 372.17 = = = um24Hxg
+l 384.77 = = = um25Hxg
+l 397.49 = = = um26Hxg
+l 410.09 = = = um27Hxg
+l 422.69 = = = um28Hxg
+l 435.41 = = = um29Hxg
+l 448.03 = = = um30Hxg
+l 460.75 = = = um31Hxg
+l 473.35 = = = um32Hxg
+l 485.95 = = = um33Hxg
+l 498.67 = = = um34Hxg
+l 511.27 = = = um35Hxg
+l 523.99 = = = um36Hxg
+l 536.59 = = = um37Hxg
+l 549.31 = = = um38Hxg
+l 561.91 = = = um39Hxg
+l 574.51 = = = um40Hxg
+l 587.23 = = = um41Hxg
+l 599.83 = = = um42Hxg
+l 612.55 = = = um43Hxg
+l 625.18 = = = um44Hxg
+l 637.78 = = = um45Hxg
+l 650.5 = = = um46Hxg
+l 663.1 = = = um47Hxg
+l 675.82 = = = um48Hxg
+l 688.42 = = = um49Hxg
+l 701.02 = = = um50Hxg
+l 713.74 = = = um51Hxg
+l 726.34 = = = um52Hxg
+l 739.06 = = = um53Hxg
+l 751.66 = = = um54Hxg
+l 764.26 = = = um55Hxg
+page 595.32 841.92
+l 804.24 = 192.77 = P2S2N4sec1Hxg
+l 81.12 = 137.68 = um56Hxg
+l 93.86 = = = um57Hxg
+l 106.46 = = = um58Hxg
+l 119.18 = = = um59Hxg
+l 131.78 = = = um60Hxg
+l 144.38 = = = um61Hxg
+l 157.1 = = = um62Hxg
+l 169.7 = = = um63Hxg
+l 182.42 = = = um64Hxg
+l 195.02 = = = um65Hxg
+l 207.62 = = = um66Hxg
+l 220.34 = = = um67Hxg
+l 232.94 = = = um68Hxg
+l 245.66 = = = um69Hxg
+l 258.26 = = = um70Hxg
+l 271.01 = = = um71Hxg
+l 283.61 = = = um72Hxg
+l 296.21 = = = um73Hxg
+l 308.93 = = = um74Hxg
+l 321.53 = = = um75Hxg
+l 334.25 = = = um76Hxg
+l 346.85 = = = um77Hxg
+l 359.45 = = = um78Hxg
+l 372.17 = = = um79Hxg
+l 384.77 = = = um80Hxg
+l 397.49 = 136.51 = dois1Hxg
+l 410.09 = = = dois2Hxg
+l 422.69 = = = dois3Hxg
+l 435.41 = = = dois4Hxg
+l 448.03 = = = dois5Hxg
+l 460.75 = = = dois6Hxg
+l 473.35 = = = dois7Hxg
+l 485.95 = = = dois8Hxg
+l 498.67 = = = dois9Hxg
+l 511.27 = 142.6 = dois10Hxg
+l 523.99 = = = dois11Hxg
+l 536.59 = = = dois12Hxg
+l 549.31 = = = dois13Hxg
+l 561.91 = = = dois14Hxg
+l 574.51 = = = dois15Hxg
+l 587.23 = = = dois16Hxg
+l 599.83 = = = dois17Hxg
+l 612.55 = = = dois18Hxg
+l 625.18 = = = dois19Hxg
+l 637.78 = = = dois20Hxg
+l 650.5 = = = dois21Hxg
+l 663.1 = = = dois22Hxg
+l 675.82 = = = dois23Hxg
+l 688.42 = = = dois24Hxg
+l 701.02 = = = dois25Hxg
+l 713.74 = = = dois26Hxg
+l 726.34 = = = dois27Hxg
+l 739.06 = = = dois28Hxg
+l 751.66 = = = dois29Hxg
+l 764.26 = = = dois30Hxg
+page 595.32 841.92
+l 804.24 = 192.77 = P2S2N4sec2Hxg
+l 81.12 = 142.6 = dois31Hxg
+l 93.86 = = = dois32Hxg
+l 106.46 = = = dois33Hxg
+l 119.18 = = = dois34Hxg
+l 131.78 = = = dois35Hxg
+l 144.38 = = = dois36Hxg
+l 157.1 = = = dois37Hxg
+l 169.7 = = = dois38Hxg
+l 182.42 = = = dois39Hxg
+l 195.02 = = = dois40Hxg
+l 207.62 = = = dois41Hxg
+l 220.34 = = = dois42Hxg
+l 232.94 = = = dois43Hxg
+l 245.66 = = = dois44Hxg
+l 258.26 = = = dois45Hxg
+l 271.01 = = = dois46Hxg
+l 283.61 = = = dois47Hxg
+l 296.21 = = = dois48Hxg
+l 308.93 = = = dois49Hxg
+l 321.53 = = = dois50Hxg
+l 334.25 = = = dois51Hxg
+l 346.85 = = = dois52Hxg
+l 359.45 = = = dois53Hxg
+l 372.17 = = = dois54Hxg
+l 384.77 = = = dois55Hxg
+l 397.49 = = = dois56Hxg
+l 410.09 = = = dois57Hxg
+l 422.69 = = = dois58Hxg
+l 435.41 = = = dois59Hxg
+l 448.03 = = = dois60Hxg
+l 460.75 = = = dois61Hxg
+l 473.35 = = = dois62Hxg
+l 485.95 = = = dois63Hxg
+l 498.67 = = = dois64Hxg
+l 511.27 = = = dois65Hxg
+l 523.99 = = = dois66Hxg
+l 536.59 = = = dois67Hxg
+l 549.31 = = = dois68Hxg
+l 561.91 = = = dois69Hxg
+l 574.51 = = = dois70Hxg
+l 587.23 = = = dois71Hxg
+l 599.83 = = = dois72Hxg
+l 612.55 = = = dois73Hxg
+l 625.18 = = = dois74Hxg
+l 637.78 = = = dois75Hxg
+l 650.5 = = = dois76Hxg
+l 663.1 = = = dois77Hxg
+l 675.82 = = = dois78Hxg
+l 688.42 = = = dois79Hxg
+l 701.02 = = = dois80Hxg
+page 595.32 841.92
+l 804.24 = 192.77 = P3S1N4sec3Hxg
+l 81.12 = 134.68 = tres1Hxg
+l 93.86 = = = tres2Hxg
+l 106.46 = = = tres3Hxg
+l 119.18 = = = tres4Hxg
+l 131.78 = = = tres5Hxg
+l 144.38 = = = tres6Hxg
+l 157.1 = = = tres7Hxg
+l 169.7 = = = tres8Hxg
+l 182.42 = = = tres9Hxg
+l 195.02 = 140.78 = tres10Hxg
+l 207.62 = = = tres11Hxg
+l 220.34 = = = tres12Hxg
+l 232.94 = = = tres13Hxg
+l 245.66 = = = tres14Hxg
+l 258.26 = = = tres15Hxg
+l 271.01 = = = tres16Hxg
+l 283.61 = = = tres17Hxg
+l 296.21 = = = tres18Hxg
+l 308.93 = = = tres19Hxg
+l 321.53 = = = tres20Hxg
+
+=== b23-cont
+--- word/footerdefault.xml = b23-cont-restart
+--- word/_rels/footerdefault.xml.rels = b23-cont-restart
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b23-cont-restart
+@@ 822 1
+--- !office < b23-cont-restart
+@@ 117 1
+l 804.24 = 192.77 = P3S2N4sec2Hxg
+@@ 169 1
+l 804.24 = 192.77 = P4S1N4sec3Hxg
+
+=== b23-cover-nogal
+--- word/footerdefault.xml < b23-cont-restart
+@@ 23 19
+<w:t xml:space="preserve"> de </w:t>
+@@ 48 18
+--- word/_rels/footerdefault.xml.rels = b23-cont-restart
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b23-cont
+@@ 6 899
+<w:t xml:space="preserve">Capa Hxg</w:t>
+@@ 909 1
+<w:br w:type="page"/>
+@@ 914 1
+<w:t xml:space="preserve">pag dois Hxg</w:t>
+@@ 919 1
+<w:br w:type="page"/>
+@@ 924 1
+<w:t xml:space="preserve">pag tres Hxg</w:t>
+@@ 931 0
+<w:pgNumType w:start="0"/>
+@@ 932 0
+<w:titlePg/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 133.39 11.04 CapaHxg
+page 595.32 841.92
+l 804.24 = 148.13 = P1de3Hxg
+l 81.12 = 148.73 = pagdoisHxg
+page 595.32 841.92
+l 804.24 = 148.13 = P2de3Hxg
+l 81.12 = 146.95 = pagtresHxg
+
+=== b23-cover-start1
+--- word/footerdefault.xml = b23-cover-nogal
+--- word/_rels/footerdefault.xml.rels = b23-cont-restart
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b23-cover-nogal
+@@ 4 0
+<w:sdt>
+<w:sdtPr>
+<w:id w:val="1"/>
+<w:docPartObj>
+<w:docPartGallery w:val="Cover Pages"/>
+<w:docPartUnique/>
+</w:docPartObj>
+</w:sdtPr>
+<w:sdtContent>
+@@ 14 0
+</w:sdtContent>
+</w:sdt>
+@@ 33 1
+<w:pgNumType w:start="1"/>
+--- !office < b23-cover-nogal
+@@ 5 1
+l 804.24 = 148.13 = P2de3Hxg
+@@ 8 1
+l 804.24 = 148.13 = P3de3Hxg
+
+=== b23-cover
+--- word/footerdefault.xml = b23-cover-nogal
+--- word/_rels/footerdefault.xml.rels = b23-cont-restart
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b23-cover-start1
+@@ 44 1
+<w:pgNumType w:start="0"/>
+--- !office < b23-cover-start1
+@@ 5 1
+l 804.24 = 148.13 = P1de2Hxg
+@@ 8 1
+l 804.24 = 148.13 = P2de2Hxg

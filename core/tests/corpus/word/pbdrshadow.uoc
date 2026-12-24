@@ -1,0 +1,107 @@
+uo-corpus 1
+
+=== pbs-c11
+@ why engine: the corners of the paragraph borders: Word ends the inner line of a double border at the inner corner, and starts a side border at the top of the one above it
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 327
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 342 3
+<w:pBdr>
+<w:right w:val="single" w:sz="24" w:space="0" w:color="auto" w:shadow="1"/>
+</w:pBdr>
+@@ 347 5
+<w:t xml:space="preserve">Direita sombra 24 Hxg</w:t>
+@@ 355 5
+@@ 361 5
+<w:t xml:space="preserve">Meio a Hxg</w:t>
+@@ 370 3
+<w:pBdr>
+<w:right w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+</w:pBdr>
+@@ 375 5
+<w:t xml:space="preserve">Direita 24 Hxg</w:t>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">Meio b Hxg</w:t>
+@@ 398 3
+<w:pBdr>
+<w:left w:val="single" w:sz="12" w:space="4" w:color="auto" w:shadow="1"/>
+</w:pBdr>
+@@ 403 5
+<w:t xml:space="preserve">Esquerda sombra 12 Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Meio c Hxg</w:t>
+@@ 426 3
+<w:pBdr>
+<w:top w:val="single" w:sz="8" w:space="1" w:color="auto" w:shadow="1"/>
+<w:left w:val="single" w:sz="8" w:space="4" w:color="auto" w:shadow="1"/>
+<w:bottom w:val="single" w:sz="8" w:space="1" w:color="auto" w:shadow="1"/>
+<w:right w:val="single" w:sz="8" w:space="4" w:color="auto" w:shadow="1"/>
+</w:pBdr>
+@@ 431 5
+<w:t xml:space="preserve">Caixa sombra 8 Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">Meio d Hxg</w:t>
+@@ 454 3
+<w:pBdr>
+<w:bottom w:val="single" w:sz="12" w:space="1" w:color="auto" w:shadow="1"/>
+</w:pBdr>
+@@ 459 5
+<w:t xml:space="preserve">Base sombra 12 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 193.9 = Direitasombra24Hxg
+l 106.46 = 140.16 = MeioaHxg
+l 119.18 = 154.18 = Direita24Hxg
+l 131.78 = 140.16 = MeiobHxg
+l 144.38 = 209.15 = Esquerdasombra12Hxg
+l 157.1 = 139.44 = MeiocHxg
+l 172.7 = 184.07 = Caixasombra8Hxg
+l 188.42 = 140.16 = MeiodHxg
+l 201.14 = 187.2 = Basesombra12Hxg
+l 217.7 = 125.4 = FimHxg
+o path 514.78 83.54 517.78 96.14
+o path 511.78 = 514.78 =
+o path = 108.86 = 121.46
+o path 78.26 134.06 79.7 146.78
+o path 78.74 160.46 = 161.42
+o path = = = =
+o path 79.7 = 515.73 =
+o path 515.74 = 516.7 =
+o path = = = =
+o path 78.74 176.06 79.7 177.02
+o path = = = =
+o path 79.7 177.02 515.73 177.98
+o path = 176.06 = 177.02
+o path 516.7 = 517.66 177.98
+o path 515.74 177.02 = =
+o path = 176.06 516.7 177.02
+o path = = = =
+o path 78.74 161.42 79.7 176.06
+o path 516.7 = 517.66 =
+o path 515.74 = 516.7 =
+o path 83.66 205.82 511.77 207.26
+o path = 204.38 = 205.82
+
+=== pbs-c15
+@ why engine: the corners of the paragraph borders: Word ends the inner line of a double border at the inner corner, and starts a side border at the top of the one above it
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pbs-c11
+--- !office = pbs-c11

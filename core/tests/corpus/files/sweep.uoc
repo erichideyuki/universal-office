@@ -1,0 +1,13 @@
+uo-corpus 1
+
+=== word
+@ sweep word
+@ pdf 3
+
+=== slides
+@ sweep slides
+@ pdf 4
+
+=== sheet
+@ sweep sheet
+@ pdf 4

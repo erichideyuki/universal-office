@@ -1,0 +1,500 @@
+uo-corpus 1
+
+=== ln-basic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">Titulo grande Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2500"/>
+<w:gridCol w:w="2500"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">cel A1 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 37 6
+<w:t xml:space="preserve">cel A2 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 36 7
+<w:t xml:space="preserve">cel B1 Hxg</w:t>
+@+ 44 9
+<w:t xml:space="preserve">cel B2 Hxg</w:t>
+@+ 54 4
+</w:tbl>
+<w:p>
+<w:pPr>
+<w:suppressLineNumbers/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Sem numero aqui Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois da supressao Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">linha 3 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">linha 4 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">linha 5 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">linha 6 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">linha 7 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">linha 8 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">linha 9 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">linha 10 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">linha 11 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">linha 12 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">linha 13 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">linha 14 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">linha 15 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">linha 16 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">linha 17 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">linha 18 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">linha 19 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">linha 20 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">linha 21 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">linha 22 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">linha 23 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">linha 24 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">linha 25 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">linha 26 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">linha 27 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">linha 28 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">linha 29 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">linha 30 Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">linha 31 Hxg</w:t>
+@+ 242 4
+<w:t xml:space="preserve">linha 32 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">linha 33 Hxg</w:t>
+@+ 252 4
+<w:t xml:space="preserve">linha 34 Hxg</w:t>
+@+ 257 4
+<w:t xml:space="preserve">linha 35 Hxg</w:t>
+@+ 262 4
+<w:t xml:space="preserve">linha 36 Hxg</w:t>
+@+ 267 4
+<w:t xml:space="preserve">linha 37 Hxg</w:t>
+@+ 272 4
+<w:t xml:space="preserve">linha 38 Hxg</w:t>
+@+ 277 4
+<w:t xml:space="preserve">linha 39 Hxg</w:t>
+@+ 282 4
+<w:t xml:space="preserve">linha 40 Hxg</w:t>
+@+ 287 4
+<w:t xml:space="preserve">linha 41 Hxg</w:t>
+@+ 292 4
+<w:t xml:space="preserve">linha 42 Hxg</w:t>
+@+ 297 4
+<w:t xml:space="preserve">linha 43 Hxg</w:t>
+@+ 302 4
+<w:t xml:space="preserve">linha 44 Hxg</w:t>
+@+ 307 4
+<w:t xml:space="preserve">linha 45 Hxg</w:t>
+@+ 312 4
+<w:t xml:space="preserve">linha 46 Hxg</w:t>
+@+ 317 4
+<w:t xml:space="preserve">linha 47 Hxg</w:t>
+@+ 322 4
+<w:t xml:space="preserve">linha 48 Hxg</w:t>
+@+ 327 4
+<w:t xml:space="preserve">linha 49 Hxg</w:t>
+@+ 332 4
+<w:t xml:space="preserve">linha 50 Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:lnNumType w:countBy="1"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 86.06 61.46 199.09 15.96 1TitulograndeHxg
+l 100.82 = 66.44 11.04 2
+l 114.26 = 496.54 = 3Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 127.7 = 498.28 = 4qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 141.14 = 483.77 = 5clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 154.58 = 487.45 = 6procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 168.02 = 482.9 = 7execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 181.34 = 466.47 = 8registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 195.38 90.74 261.83 = celA1HxgcelA2Hxg
+l 209.3 = 261.46 = celB1HxgcelB2Hxg
+l 223.22 85.1 183.33 = SemnumeroaquiHxg
+l 236.66 61.46 195.67 = 9DepoisdasupressaoHxg
+l 249.98 55.8 134.13 = 10linha1Hxg
+l 263.45 = = = 11linha2Hxg
+l 276.89 = = = 12linha3Hxg
+l 290.33 = = = 13linha4Hxg
+l 303.77 = = = 14linha5Hxg
+l 317.21 = = = 15linha6Hxg
+l 330.65 = = = 16linha7Hxg
+l 344.09 = = = 17linha8Hxg
+l 357.53 = = = 18linha9Hxg
+l 370.97 = 139.76 = 19linha10Hxg
+l 384.29 = = = 20linha11Hxg
+l 397.73 = = = 21linha12Hxg
+l 411.17 = = = 22linha13Hxg
+l 424.61 = = = 23linha14Hxg
+l 438.05 = = = 24linha15Hxg
+l 451.51 = = = 25linha16Hxg
+l 464.95 = = = 26linha17Hxg
+l 478.39 = = = 27linha18Hxg
+l 491.83 = = = 28linha19Hxg
+l 505.27 = = = 29linha20Hxg
+l 518.59 = = = 30linha21Hxg
+l 532.03 = = = 31linha22Hxg
+l 545.47 = = = 32linha23Hxg
+l 558.91 = = = 33linha24Hxg
+l 572.35 = = = 34linha25Hxg
+l 585.79 = = = 35linha26Hxg
+l 599.23 = = = 36linha27Hxg
+l 612.67 = = = 37linha28Hxg
+l 626.14 = = = 38linha29Hxg
+l 639.46 = = = 39linha30Hxg
+l 652.9 = = = 40linha31Hxg
+l 666.34 = = = 41linha32Hxg
+l 679.78 = = = 42linha33Hxg
+l 693.22 = = = 43linha34Hxg
+l 706.66 = = = 44linha35Hxg
+l 720.1 = = = 45linha36Hxg
+l 733.54 = = = 46linha37Hxg
+l 746.98 = = = 47linha38Hxg
+l 760.42 = = = 48linha39Hxg
+o path 85.1 184.34 85.58 184.82
+o path = = = =
+o path 85.58 = 210.16 =
+o path 210.17 = 210.65 =
+o path 210.65 = 335.11 =
+o path 335.11 = 335.59 =
+o path = = = =
+o path 85.1 184.82 85.58 198.38
+o path 210.17 = 210.65 =
+o path 335.11 = 335.59 =
+o path 85.1 198.38 85.58 198.86
+@+ 56 4
+o path 85.1 198.86 85.58 212.3
+o path = 212.3 = 212.78
+@+ 55 2
+o path 210.17 198.86 210.65 212.3
+o path = 212.3 = 212.78
+o path 210.65 = 335.11 =
+o path 335.11 198.86 335.59 212.3
+@+ 70 2
+page 595.32 841.92
+l 81.24 61.46 = = 1linha40Hxg
+l 94.7 = = = 2linha41Hxg
+l 108.14 = = = 3linha42Hxg
+l 121.58 = = = 4linha43Hxg
+l 135.02 = = = 5linha44Hxg
+l 148.46 = = = 6linha45Hxg
+l 161.9 = = = 7linha46Hxg
+l 175.34 = = = 8linha47Hxg
+l 188.66 = = = 9linha48Hxg
+l 202.1 55.8 = = 10linha49Hxg
+l 215.54 = = = 11linha50Hxg
+
+=== ln-opts
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 61 1
+<w:style w:type="character" w:styleId="LineNumber">
+<w:name w:val="line number"/>
+<w:basedOn w:val="DefaultParagraphFont"/>
+@+ 30 3
+<w:rPr>
+<w:color w:val="C00000"/>
+<w:sz w:val="16"/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">item 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">item 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">item 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">item 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">item 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">item 6 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">item 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 54 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 55 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 56 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 57 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 58 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 59 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 60 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 61 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 62 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 63 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">item 64 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="2268" w:header="708" w:footer="708" w:gutter="0"/>
+<w:lnNumType w:countBy="5" w:start="3" w:distance="567" w:restart="continuous"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 113.42 160.39 9.96 item1Hxg
+l 91.7 80.66 = = 5item2Hxg 1#C00000
+l 103.22 113.42 = = item3Hxg
+l 114.74 = = = item4Hxg
+l 126.26 = = = item5Hxg
+l 137.66 = = = item6Hxg
+l 149.18 76.22 = = 10item7Hxg 2#C00000
+l 160.7 113.42 = = item8Hxg
+l 172.22 = = = item9Hxg
+l 183.74 = 166.03 = item10Hxg
+l 195.14 = = = item11Hxg
+l 206.66 76.22 = = 15item12Hxg 2#C00000
+l 218.18 113.42 = = item13Hxg
+l 229.7 = = = item14Hxg
+l 241.22 = = = item15Hxg
+l 252.74 = = = item16Hxg
+l 264.17 76.22 = = 20item17Hxg 2#C00000
+l 275.69 113.42 = = item18Hxg
+l 287.21 = = = item19Hxg
+l 298.73 = = = item20Hxg
+l 310.25 = = = item21Hxg
+l 321.77 76.22 = = 25item22Hxg 2#C00000
+l 333.17 113.42 = = item23Hxg
+l 344.69 = = = item24Hxg
+l 356.21 = = = item25Hxg
+l 367.73 = = = item26Hxg
+l 379.25 76.22 = = 30item27Hxg 2#C00000
+l 390.77 113.42 = = item28Hxg
+l 402.17 = = = item29Hxg
+l 413.69 = = = item30Hxg
+l 425.21 = = = item31Hxg
+l 436.73 76.22 = = 35item32Hxg 2#C00000
+l 448.27 113.42 = = item33Hxg
+l 459.67 = = = item34Hxg
+l 471.19 = = = item35Hxg
+l 482.71 = = = item36Hxg
+l 494.23 76.22 = = 40item37Hxg 2#C00000
+l 505.75 113.42 = = item38Hxg
+l 517.27 = = = item39Hxg
+l 528.67 = = = item40Hxg
+l 540.19 = = = item41Hxg
+l 551.71 76.22 = = 45item42Hxg 2#C00000
+l 563.23 113.42 = = item43Hxg
+l 574.75 = = = item44Hxg
+l 586.27 = = = item45Hxg
+l 597.67 = = = item46Hxg
+l 609.19 76.22 = = 50item47Hxg 2#C00000
+l 620.74 113.42 = = item48Hxg
+l 632.26 = = = item49Hxg
+l 643.78 = = = item50Hxg
+l 655.3 = = = item51Hxg
+l 666.7 76.22 = = 55item52Hxg 2#C00000
+l 678.22 113.42 = = item53Hxg
+l 689.74 = = = item54Hxg
+l 701.26 = = = item55Hxg
+l 712.78 = = = item56Hxg
+l 724.18 76.22 = = 60item57Hxg 2#C00000
+l 735.7 113.42 = = item58Hxg
+l 747.22 = = = item59Hxg
+l 758.74 = = = item60Hxg
+page 595.32 841.92
+l 80.16 = = = item61Hxg
+l 91.7 76.22 = = 65item62Hxg 2#C00000
+l 103.22 113.42 = = item63Hxg
+l 114.74 = = = item64Hxg

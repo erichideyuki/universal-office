@@ -1,0 +1,148 @@
+uo-corpus 1
+
+=== cbl-l240-s0
+@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 369
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 384 3
+<w:spacing w:line="240" w:lineRule="auto"/>
+@@ 390 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 393 1
+<w:t xml:space="preserve">Esta opcao corresponde a: </w:t>
+@@ 395 7
+@@ 404 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 407 1
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Sel1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:checkBox>
+<w:sizeAuto/>
+<w:default w:val="0"/>
+</w:checkBox>
+</w:ffData>
+</w:fldChar>
+@@ 409 7
+@@ 418 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 421 1
+<w:instrText xml:space="preserve"> FORMCHECKBOX </w:instrText>
+@@ 423 7
+@@ 432 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 435 1
+<w:fldChar w:fldCharType="separate"/>
+@@ 437 7
+@@ 446 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 449 1
+<w:fldChar w:fldCharType="end"/>
+@@ 451 7
+@@ 460 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 463 1
+<w:t xml:space="preserve"> Produto</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 92.9 = 226.27 9 Estaopcaocorrespondea:Produto
+l 105.74 = 134.83 11.04 DepoisHxg
+o path 184.1 84.62 194.32 94.82 /000000
+
+=== cbl-l240-s22
+@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cbl-l240-s0
+@@ 31 1
+<w:size w:val="22"/>
+--- !office < cbl-l240-s0
+@@ 4 3
+l 94.7 = 228.67 9 Estaopcaocorrespondea:Produto
+l 108.14 = 134.83 11.04 DepoisHxg
+o path 184.1 84.62 196.72 97.22 /000000
+
+=== cbl-l240-s36
+@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cbl-l240-s22
+@@ 31 1
+<w:size w:val="36"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 101.42 = 237.19 9 Estaopcaocorrespondea:Produto
+l 116.66 = 134.83 11.04 DepoisHxg
+o path 184.1 84.62 205.24 105.74 /000000
+
+=== cbl-l360-s0
+@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cbl-l240-s0
+@@ 11 1
+<w:spacing w:line="360" w:lineRule="auto"/>
+--- !office < cbl-l240-s36
+@@ 4 3
+l 92.78 = 226.27 9 Estaopcaocorrespondea:Produto
+l 111.26 = 134.83 11.04 DepoisHxg
+o path 184.1 84.5 194.32 94.7 /000000
+
+=== cbl-l360-s22
+@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cbl-l360-s0
+@@ 31 1
+<w:size w:val="22"/>
+--- !office < cbl-l240-s22
+@@ 5 1
+l 114.86 = 134.83 11.04 DepoisHxg
+
+=== cbl-l360-s36
+@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cbl-l360-s22
+@@ 31 1
+<w:size w:val="36"/>
+--- !office < cbl-l240-s36
+@@ 5 1
+l 127.7 = 134.83 11.04 DepoisHxg

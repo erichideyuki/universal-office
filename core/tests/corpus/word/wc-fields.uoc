@@ -1,0 +1,1299 @@
+uo-corpus 1
+
+=== cs-pt-BR
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-3
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Ttulo1">
+<w:name w:val="heading 1"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:uiPriority w:val="9"/>
+<w:qFormat/>
+<w:pPr>
+<w:keepNext/>
+<w:outlineLvl w:val="0"/>
+</w:pPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Ttulo1"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">capítulo de Teste ágil</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:bookmarkStart w:id="1" w:name="alvo"/>
+<w:r>
+<w:t xml:space="preserve">texto de Exemplo ágil-mente</w:t>
+</w:r>
+<w:bookmarkEnd w:id="1"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">c0: </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> REF alvo </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>C?</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">c1: </w:t>
+@+ 22 5
+<w:instrText xml:space="preserve"> REF alvo \\* Upper </w:instrText>
+@+ 28 13
+<w:t xml:space="preserve">c2: </w:t>
+@+ 42 5
+<w:instrText xml:space="preserve"> REF alvo \\* Lower </w:instrText>
+@+ 48 13
+<w:t xml:space="preserve">c3: </w:t>
+@+ 62 5
+<w:instrText xml:space="preserve"> REF alvo \\* Caps </w:instrText>
+@+ 68 13
+<w:t xml:space="preserve">c4: </w:t>
+@+ 82 5
+<w:instrText xml:space="preserve"> REF alvo \\* FirstCap </w:instrText>
+@+ 88 13
+<w:t xml:space="preserve">c5: </w:t>
+@+ 102 5
+<w:instrText xml:space="preserve"> STYLEREF 1 \\* Upper </w:instrText>
+@+ 108 13
+<w:t xml:space="preserve">c6: </w:t>
+@+ 122 5
+<w:instrText xml:space="preserve"> STYLEREF 1 \\* Caps </w:instrText>
+@+ 128 13
+<w:t xml:space="preserve">c7: </w:t>
+@+ 142 5
+<w:instrText xml:space="preserve"> STYLEREF &quot;Título 1&quot; \\* Lower </w:instrText>
+@+ 148 13
+<w:t xml:space="preserve">c8: </w:t>
+@+ 162 5
+<w:instrText xml:space="preserve"> REF alvo \\* roman </w:instrText>
+@+ 168 11
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !fields
+REF alvo	texto de Exemplo ágil-mente
+REF alvo \\* Upper	TEXTO DE EXEMPLO ÁGIL-MENTE
+REF alvo \\* Lower	texto de exemplo ágil-mente
+REF alvo \\* Caps	Texto De Exemplo Ágil-Mente
+REF alvo \\* FirstCap	Texto de Exemplo ágil-mente
+STYLEREF 1 \\* Upper	CAPÍTULO DE TESTE ÁGIL
+STYLEREF 1 \\* Caps	Capítulo De Teste Ágil
+STYLEREF "Título 1" \\* Lower	capítulo de teste ágil
+REF alvo \\* roman	texto de Exemplo ágil-mente
+
+=== fl-all
+@ lang en-US
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < cs-pt-BR
+@@ 61 2
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="EnPara">
+<w:name w:val="En Para"/>
+@@ 64 7
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="EnChar">
+<w:name w:val="En Char"/>
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cs-pt-BR
+@@ 5 8
+@@ 15 1
+<w:t xml:space="preserve">Alvo Hxg</w:t>
+@@ 21 101
+<w:t xml:space="preserve">a </w:t>
+@@ 124 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 127 1
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+<w:instrText xml:space="preserve"> = 21 \\* CardText </w:instrText>
+@@ 130 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 133 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 136 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 138 2
+@@ 141 1
+<w:t xml:space="preserve"> b </w:t>
+@@ 144 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 147 1
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+<w:instrText xml:space="preserve"> PAGE \\* OrdText </w:instrText>
+@@ 150 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 153 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 156 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 158 2
+@@ 161 1
+<w:t xml:space="preserve"> c </w:t>
+@@ 164 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 167 1
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+<w:instrText xml:space="preserve"> REF alvo \\p </w:instrText>
+@@ 170 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 173 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 176 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 178 2
+@@ 181 1
+<w:t xml:space="preserve"> d </w:t>
+@@ 184 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 187 1
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+<w:instrText xml:space="preserve"> SEQ Fig \\* CardText </w:instrText>
+@@ 190 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 193 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+@@ 196 0
+<w:rPr>
+<w:lang w:val="en-US"/>
+</w:rPr>
+--- !fields
+\= 21 \\* CardText	twenty-one
+PAGE \\* OrdText	first
+REF alvo \\p	acima
+SEQ Fig \\* CardText	one
+
+=== fl-begin
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-all
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-all
+@@ 22 3
+@@ 28 3
+@@ 34 3
+@@ 40 3
+@@ 55 3
+@@ 61 3
+@@ 67 3
+@@ 73 3
+@@ 88 3
+@@ 94 3
+@@ 100 3
+@@ 106 3
+@@ 121 3
+@@ 127 3
+@@ 133 3
+@@ 139 3
+--- !fields
+\= 21 \\* CardText	Vinte e um
+PAGE \\* OrdText	Primeiro
+REF alvo \\p	acima
+SEQ Fig \\* CardText	Um
+
+=== fl-charstyle
+@ lang en-US
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-all
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-all
+@@ 17 1
+<w:rStyle w:val="EnChar"/>
+@@ 23 1
+<w:rStyle w:val="EnChar"/>
+@@ 29 1
+<w:rStyle w:val="EnChar"/>
+@@ 35 1
+<w:rStyle w:val="EnChar"/>
+@@ 41 1
+<w:rStyle w:val="EnChar"/>
+@@ 50 1
+<w:rStyle w:val="EnChar"/>
+@@ 56 1
+<w:rStyle w:val="EnChar"/>
+@@ 62 1
+<w:rStyle w:val="EnChar"/>
+@@ 68 1
+<w:rStyle w:val="EnChar"/>
+@@ 74 1
+<w:rStyle w:val="EnChar"/>
+@@ 83 1
+<w:rStyle w:val="EnChar"/>
+@@ 89 1
+<w:rStyle w:val="EnChar"/>
+@@ 95 1
+<w:rStyle w:val="EnChar"/>
+@@ 101 1
+<w:rStyle w:val="EnChar"/>
+@@ 107 1
+<w:rStyle w:val="EnChar"/>
+@@ 116 1
+<w:rStyle w:val="EnChar"/>
+@@ 122 1
+<w:rStyle w:val="EnChar"/>
+@@ 128 1
+<w:rStyle w:val="EnChar"/>
+@@ 134 1
+<w:rStyle w:val="EnChar"/>
+@@ 140 1
+<w:rStyle w:val="EnChar"/>
+--- !fields = fl-all
+
+=== fl-instr
+@ lang en-US
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-all
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-begin
+@@ 16 3
+@@ 22 0
+@+ 79 3
+@@ 37 3
+@@ 43 0
+@+ 79 3
+@@ 58 3
+@@ 64 0
+@+ 79 3
+@@ 79 3
+@@ 85 0
+@+ 79 3
+--- !fields = fl-all
+
+=== fl-mark
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-all
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-instr
+@@ 12 0
+<w:pPr>
+@+ 82 3
+</w:pPr>
+@@ 19 3
+@@ 40 3
+@@ 61 3
+@@ 82 3
+--- !fields = fl-begin
+
+=== fl-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-all
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-mark
+@@ 12 5
+--- !fields = fl-begin
+
+=== fl-res
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-all
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-mark
+@@ 12 5
+@@ 30 0
+@+ 13 3
+@@ 48 0
+@+ 13 3
+@@ 66 0
+@+ 13 3
+@@ 84 0
+@+ 13 3
+--- !fields = fl-begin
+
+=== fl-style
+@ lang en-US
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-all
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-mark
+@@ 13 3
+<w:pStyle w:val="EnPara"/>
+--- !fields < fl-all
+@@ 3 1
+REF alvo \\p	above
+
+=== fl-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fl-all
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-mark
+@@ 12 1
+<w:r>
+@@ 16 1
+<w:t xml:space="preserve">English text </w:t>
+</w:r>
+--- !fields = fl-begin
+
+=== hf-en-US
+@ lang en-US
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">f0= </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> = SUM(1;2;3) </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>C?</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">f1= </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> = AVERAGE(1;2) </w:instrText>
+@+ 12 13
+<w:t xml:space="preserve">f2= </w:t>
+@+ 26 5
+<w:instrText xml:space="preserve"> = MAX(1;5;3) </w:instrText>
+@+ 32 13
+<w:t xml:space="preserve">f3= </w:t>
+@+ 46 5
+<w:instrText xml:space="preserve"> = MIN(4;2) </w:instrText>
+@+ 52 13
+<w:t xml:space="preserve">f4= </w:t>
+@+ 66 5
+<w:instrText xml:space="preserve"> = PRODUCT(2;3) </w:instrText>
+@+ 72 13
+<w:t xml:space="preserve">f5= </w:t>
+@+ 86 5
+<w:instrText xml:space="preserve"> = SIGN(-2) </w:instrText>
+@+ 92 13
+<w:t xml:space="preserve">f6= </w:t>
+@+ 106 5
+<w:instrText xml:space="preserve"> = SIGN(0) </w:instrText>
+@+ 112 13
+<w:t xml:space="preserve">f7= </w:t>
+@+ 126 5
+<w:instrText xml:space="preserve"> = IF(1&gt;0;5;6) </w:instrText>
+@+ 132 13
+<w:t xml:space="preserve">f8= </w:t>
+@+ 146 5
+<w:instrText xml:space="preserve"> = IF(1&lt;0;5;6) </w:instrText>
+@+ 152 13
+<w:t xml:space="preserve">f9= </w:t>
+@+ 166 5
+<w:instrText xml:space="preserve"> = AND(1;0) </w:instrText>
+@+ 172 13
+<w:t xml:space="preserve">f10= </w:t>
+@+ 186 5
+<w:instrText xml:space="preserve"> = OR(0;1) </w:instrText>
+@+ 192 13
+<w:t xml:space="preserve">f11= </w:t>
+@+ 206 5
+<w:instrText xml:space="preserve"> = NOT(1) </w:instrText>
+@+ 212 13
+<w:t xml:space="preserve">f12= </w:t>
+@+ 226 5
+<w:instrText xml:space="preserve"> = TRUE </w:instrText>
+@+ 232 13
+<w:t xml:space="preserve">f13= </w:t>
+@+ 246 5
+<w:instrText xml:space="preserve"> = FALSE </w:instrText>
+@+ 252 13
+<w:t xml:space="preserve">f14= </w:t>
+@+ 266 5
+<w:instrText xml:space="preserve"> = COUNT(1;2;3) </w:instrText>
+@+ 272 13
+<w:t xml:space="preserve">f15= </w:t>
+@+ 286 5
+<w:instrText xml:space="preserve"> = DEFINED(nada) </w:instrText>
+@+ 292 13
+<w:t xml:space="preserve">f16= </w:t>
+@+ 306 5
+<w:instrText xml:space="preserve"> = 2^3 </w:instrText>
+@+ 312 13
+<w:t xml:space="preserve">f17= </w:t>
+@+ 326 5
+<w:instrText xml:space="preserve"> = 1=1 </w:instrText>
+@+ 332 13
+<w:t xml:space="preserve">f18= </w:t>
+@+ 346 5
+<w:instrText xml:space="preserve"> = 3&lt;&gt;3 </w:instrText>
+@+ 352 13
+<w:t xml:space="preserve">f19= </w:t>
+@+ 366 5
+<w:instrText xml:space="preserve"> = 50% </w:instrText>
+@+ 372 13
+<w:t xml:space="preserve">f20= </w:t>
+@+ 386 5
+<w:instrText xml:space="preserve"> = 200*10% </w:instrText>
+@+ 392 13
+<w:t xml:space="preserve">f21= </w:t>
+@+ 406 5
+<w:instrText xml:space="preserve"> = INT(7,9) </w:instrText>
+@+ 412 13
+<w:t xml:space="preserve">f22= </w:t>
+@+ 426 5
+<w:instrText xml:space="preserve"> = ROUND(2,345;2) </w:instrText>
+@+ 432 13
+<w:t xml:space="preserve">f23= </w:t>
+@+ 446 5
+<w:instrText xml:space="preserve"> = ROUND(-2,345;2) </w:instrText>
+@+ 452 13
+<w:t xml:space="preserve">f24= </w:t>
+@+ 466 5
+<w:instrText xml:space="preserve"> = ROUND(1234,5;-2) </w:instrText>
+@+ 472 13
+<w:t xml:space="preserve">f25= </w:t>
+@+ 486 5
+<w:instrText xml:space="preserve"> = MOD(7;-3) </w:instrText>
+@+ 492 13
+<w:t xml:space="preserve">f26= </w:t>
+@+ 506 5
+<w:instrText xml:space="preserve"> = MOD(7,5;2) </w:instrText>
+@+ 512 13
+<w:t xml:space="preserve">f27= </w:t>
+@+ 526 5
+<w:instrText xml:space="preserve"> = ABS(-3) </w:instrText>
+@+ 532 13
+<w:t xml:space="preserve">f28= </w:t>
+@+ 546 5
+<w:instrText xml:space="preserve"> = 1/0 </w:instrText>
+@+ 552 13
+<w:t xml:space="preserve">f29= </w:t>
+@+ 566 5
+<w:instrText xml:space="preserve"> = SUM( </w:instrText>
+@+ 572 13
+<w:t xml:space="preserve">f30= </w:t>
+@+ 586 5
+<w:instrText xml:space="preserve"> = 2 3 </w:instrText>
+@+ 592 13
+<w:t xml:space="preserve">f31= </w:t>
+@+ 606 5
+<w:instrText xml:space="preserve"> = FOO(1) </w:instrText>
+@+ 612 13
+<w:t xml:space="preserve">f32= </w:t>
+@+ 626 5
+<w:instrText xml:space="preserve"> = nada </w:instrText>
+@+ 632 13
+<w:t xml:space="preserve">f33= </w:t>
+@+ 646 5
+<w:instrText xml:space="preserve"> = (1+2 </w:instrText>
+@+ 652 13
+<w:t xml:space="preserve">f34= </w:t>
+@+ 666 5
+<w:instrText xml:space="preserve"> = 1,2,3 </w:instrText>
+@+ 672 13
+<w:t xml:space="preserve">f35= </w:t>
+@+ 686 5
+<w:instrText xml:space="preserve"> = 1.000,5 </w:instrText>
+@+ 692 13
+<w:t xml:space="preserve">f36= </w:t>
+@+ 706 5
+<w:instrText xml:space="preserve"> = 1.5 </w:instrText>
+@+ 712 13
+<w:t xml:space="preserve">f37= </w:t>
+@+ 726 5
+<w:instrText xml:space="preserve"> = 3 \\# &quot;0,00&quot; </w:instrText>
+@+ 732 13
+<w:t xml:space="preserve">f38= </w:t>
+@+ 746 5
+<w:instrText xml:space="preserve"> = INT(-2.5) </w:instrText>
+@+ 752 13
+<w:t xml:space="preserve">f39= </w:t>
+@+ 766 5
+<w:instrText xml:space="preserve"> = SUM(1,2) </w:instrText>
+@+ 772 13
+<w:t xml:space="preserve">f40= </w:t>
+@+ 786 5
+<w:instrText xml:space="preserve"> = 1;2 </w:instrText>
+@+ 792 13
+<w:t xml:space="preserve">f41= </w:t>
+@+ 806 5
+<w:instrText xml:space="preserve"> = int(2,5) </w:instrText>
+@+ 812 13
+<w:t xml:space="preserve">f42= </w:t>
+@+ 826 5
+<w:instrText xml:space="preserve"> = Round(2,5;0) </w:instrText>
+@+ 832 13
+<w:t xml:space="preserve">f43= </w:t>
+@+ 846 5
+<w:instrText xml:space="preserve"> = -2,5 \\# &quot;0,0&quot; </w:instrText>
+@+ 852 13
+<w:t xml:space="preserve">f44= </w:t>
+@+ 866 5
+<w:instrText xml:space="preserve"> = 1234,5 \\# &quot;#.##0,00&quot; </w:instrText>
+@+ 872 13
+<w:t xml:space="preserve">f45= </w:t>
+@+ 886 5
+<w:instrText xml:space="preserve"> = 0,5 \\# &quot;0%&quot; </w:instrText>
+@+ 892 13
+<w:t xml:space="preserve">f46= </w:t>
+@+ 906 5
+<w:instrText xml:space="preserve"> = 7 \\# &quot;00%&quot; </w:instrText>
+@+ 912 13
+<w:t xml:space="preserve">f47= </w:t>
+@+ 926 5
+<w:instrText xml:space="preserve"> = 5 \\* CardText </w:instrText>
+@+ 932 13
+<w:t xml:space="preserve">f48= </w:t>
+@+ 946 5
+<w:instrText xml:space="preserve"> = MAX() </w:instrText>
+@+ 952 13
+<w:t xml:space="preserve">f49= </w:t>
+@+ 966 5
+<w:instrText xml:space="preserve"> = 1+ </w:instrText>
+@+ 972 13
+<w:t xml:space="preserve">f50= </w:t>
+@+ 986 5
+<w:instrText xml:space="preserve"> = ) </w:instrText>
+@+ 992 13
+<w:t xml:space="preserve">f51= </w:t>
+@+ 1006 5
+<w:instrText xml:space="preserve"> = 2*(3 </w:instrText>
+@+ 1012 11
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fl-text
+@@ 5 1
+@@ 7 82
+<w:t xml:space="preserve">corpo Hxg</w:t>
+@@ 92 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+--- !fields
+\= SUM(1;2;3)	6
+\= AVERAGE(1;2)	1,5
+\= MAX(1;5;3)	5
+\= MIN(4;2)	2
+\= PRODUCT(2;3)	6
+\= SIGN(-2)	-1
+\= SIGN(0)	0
+\= IF(1>0;5;6)	5
+\= IF(1<0;5;6)	6
+\= AND(1;0)	0
+\= OR(0;1)	1
+\= NOT(1)	0
+\= TRUE	1
+\= FALSE	0
+\= COUNT(1;2;3)	3
+\= DEFINED(nada)	0
+\= 2^3	8
+\= 1=1	1
+\= 3<>3	0
+\= 50%	0,5
+\= 200*10%	20
+\= INT(7,9)	7
+\= ROUND(2,345;2)	2,35
+\= ROUND(-2,345;2)	-2,35
+\= ROUND(1234,5;-2)	1200
+\= MOD(7;-3)	1
+\= MOD(7,5;2)	1,5
+\= ABS(-3)	3
+\= 1/0	!Divisão por zero
+\= SUM(	!Fim imprevisto da fórmula
+\= 2 3	!Está faltando operador
+\= FOO(1)	!Erro de sintaxe, 1
+\= nada	!Indicador não definido, NADA
+\= (1+2	!Fim imprevisto da fórmula
+\= 1,2,3	!Está faltando operador
+\= 1.000,5	1.000,5
+\= 1.5	!Erro de sintaxe, .
+\= 3 \\# "0,00"	3,00
+\= INT(-2.5)	!Erro de sintaxe, .
+\= SUM(1,2)	!Erro de sintaxe, 1,2
+\= 1;2	!Erro de sintaxe, ;
+\= int(2,5)	2
+\= Round(2,5;0)	3
+\= -2,5 \\# "0,0"	-2,5
+\= 1234,5 \\# "#.##0,00"	1.234,50
+\= 0,5 \\# "0%"	1%
+\= 7 \\# "00%"	07%
+\= 5 \\* CardText	five
+\= MAX()	!Erro de sintaxe, )
+\= 1+	!Fim imprevisto da fórmula
+\= )	!Erro de sintaxe, )
+\= 2*(3	!Fim imprevisto da fórmula
+
+=== hf-pt-BR
+--- word/footerdefault.xml = hf-en-US
+--- word/_rels/footerdefault.xml.rels = hf-en-US
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hf-en-US
+--- !fields < hf-en-US
+@@ 48 1
+\= 5 \\* CardText	Cinco
+
+=== sec-en-US
+@ lang en-US
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cs-pt-BR
+@@ 5 3
+@@ 9 1
+<w:t xml:space="preserve">sec one Hxg</w:t>
+@@ 13 0
+<w:pPr>
+@+ 199 3
+<w:pgNumType/>
+@+ 202 3
+</w:pPr>
+</w:p>
+<w:p>
+@@ 15 1
+<w:t xml:space="preserve">Alvo Hxg</w:t>
+@@ 21 1
+<w:t xml:space="preserve">f0: </w:t>
+@@ 27 1
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+@@ 41 1
+<w:t xml:space="preserve">f1: </w:t>
+@@ 47 1
+<w:instrText xml:space="preserve"> PAGE \\* Arabic </w:instrText>
+@@ 61 1
+<w:t xml:space="preserve">f2: </w:t>
+@@ 67 1
+<w:instrText xml:space="preserve"> PAGE \\* CardText </w:instrText>
+@@ 81 1
+<w:t xml:space="preserve">f3: </w:t>
+@@ 87 1
+<w:instrText xml:space="preserve"> PAGE \\* Lower </w:instrText>
+@@ 101 1
+<w:t xml:space="preserve">f4: </w:t>
+@@ 107 1
+<w:instrText xml:space="preserve"> PAGE \\* Caps </w:instrText>
+@@ 121 1
+<w:t xml:space="preserve">f5: </w:t>
+@@ 127 1
+<w:instrText xml:space="preserve"> PAGE \\* ArabicDash </w:instrText>
+@@ 141 1
+<w:t xml:space="preserve">f6: </w:t>
+@@ 147 1
+<w:instrText xml:space="preserve"> PAGE \\* roman </w:instrText>
+@@ 161 1
+<w:t xml:space="preserve">f7: </w:t>
+@@ 167 1
+<w:instrText xml:space="preserve"> SECTION </w:instrText>
+@@ 181 1
+<w:t xml:space="preserve">f8: </w:t>
+@@ 187 1
+<w:instrText xml:space="preserve"> SECTION \\* roman </w:instrText>
+@@ 199 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">f9: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> SECTION \\* CardText </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">f10: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> SECTIONPAGES \\* CardText </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">f11: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> NUMPAGES \\* roman </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">f12: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> PAGEREF alvo </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">f13: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> PAGEREF alvo \\* Arabic </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">f14: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> PAGEREF alvo \\* CardText </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">f15: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> PAGEREF alvo \\* Lower </w:instrText>
+@+ 188 11
+@@ 202 0
+<w:pgNumType w:fmt="upperRoman" w:start="21"/>
+--- !fields
+PAGE	XXI
+PAGE \\* Arabic	21
+PAGE \\* CardText	twenty-one
+PAGE \\* Lower	xxi
+PAGE \\* Caps	Xxi
+PAGE \\* ArabicDash	- 21 -
+PAGE \\* roman	xxi
+SECTION	2
+SECTION \\* roman	ii
+SECTION \\* CardText	two
+SECTIONPAGES \\* CardText	one
+NUMPAGES \\* roman	ii
+PAGEREF alvo	XXI
+PAGEREF alvo \\* Arabic	21
+PAGEREF alvo \\* CardText	twenty-one
+PAGEREF alvo \\* Lower	xxi
+
+=== sec-pt-BR
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sec-en-US
+--- !fields < sec-en-US
+@@ 3 1
+PAGE \\* CardText	Vinte e um
+@@ 10 2
+SECTION \\* CardText	Dois
+SECTIONPAGES \\* CardText	Um
+@@ 15 1
+PAGEREF alvo \\* CardText	Vinte e um
+
+=== sw-en
+@ lang en
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cs-pt-BR
+@@ 5 3
+@@ 9 1
+<w:t xml:space="preserve">s0: </w:t>
+@@ 11 0
+@+ 183 4
+<w:instrText xml:space="preserve"> = 21 \\* Roman </w:instrText>
+@+ 188 10
+@@ 13 1
+@@ 15 1
+<w:t xml:space="preserve">s1: </w:t>
+@@ 17 1
+@+ 183 4
+<w:instrText xml:space="preserve"> = 21 \\* roman </w:instrText>
+@+ 188 10
+@@ 21 1
+<w:t xml:space="preserve">s2: </w:t>
+@@ 27 1
+<w:instrText xml:space="preserve"> = 21 \\* ROMAN </w:instrText>
+@@ 41 1
+<w:t xml:space="preserve">s3: </w:t>
+@@ 47 1
+<w:instrText xml:space="preserve"> = 21 \\* cardtext </w:instrText>
+@@ 61 1
+<w:t xml:space="preserve">s4: </w:t>
+@@ 67 1
+<w:instrText xml:space="preserve"> = 21 \\* CARDTEXT </w:instrText>
+@@ 81 1
+<w:t xml:space="preserve">s5: </w:t>
+@@ 87 1
+<w:instrText xml:space="preserve"> = 21 \\* ORDTEXT </w:instrText>
+@@ 101 1
+<w:t xml:space="preserve">s6: </w:t>
+@@ 107 1
+<w:instrText xml:space="preserve"> = 21 \\* ordinal </w:instrText>
+@@ 121 1
+<w:t xml:space="preserve">s7: </w:t>
+@@ 127 1
+<w:instrText xml:space="preserve"> = 21 \\* Alphabetic </w:instrText>
+@@ 141 1
+<w:t xml:space="preserve">s8: </w:t>
+@@ 147 1
+<w:instrText xml:space="preserve"> = 21 \\* alphabetic </w:instrText>
+@@ 161 1
+<w:t xml:space="preserve">s9: </w:t>
+@@ 167 1
+<w:instrText xml:space="preserve"> = 21 \\* CardText \\* FIRSTCAP </w:instrText>
+@@ 181 1
+<w:t xml:space="preserve">s10: </w:t>
+@@ 187 1
+<w:instrText xml:space="preserve"> = 21 \\* CardText \\* caps </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s11: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* CardText \\* upper </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s12: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* ROMAN \\* Lower </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s13: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* Arabic </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s14: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* ArabicDash </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s15: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 0 \\* ArabicDash </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s16: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 0 \\* roman </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s17: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 0 \\* CardText </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s18: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 2,5 \\* CardText </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s19: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = -5 \\* CardText </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s20: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = -5 \\* roman </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s21: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 255 \\* Hex </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s22: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 4096 \\* hex </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s23: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 27 \\* alphabetic </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s24: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 52 \\* alphabetic </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s25: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 53 \\* ALPHABETIC </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s26: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 3999 \\* ROMAN </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s27: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 4000 \\* ROMAN </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s28: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 10000 \\* roman </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s29: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* Ordinal \\* Upper </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s30: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* OrdText \\* Caps </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s31: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 1 \\* Ordinal </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s32: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 2 \\* Ordinal </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s33: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 3 \\* Ordinal </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s34: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 11 \\* Ordinal </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s35: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 12 \\* Ordinal </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s36: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 13 \\* Ordinal </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s37: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 111 \\* Ordinal </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s38: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* bogus </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s39: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* MERGEFORMAT </w:instrText>
+@+ 168 13
+<w:t xml:space="preserve">s40: </w:t>
+@+ 182 5
+<w:instrText xml:space="preserve"> = 21 \\* CardText \\* MERGEFORMAT </w:instrText>
+--- !fields
+\= 21 \\* Roman	XXI
+\= 21 \\* roman	xxi
+\= 21 \\* ROMAN	XXI
+\= 21 \\* cardtext	twenty-one
+\= 21 \\* CARDTEXT	twenty-one
+\= 21 \\* ORDTEXT	twenty-first
+\= 21 \\* ordinal	21st
+\= 21 \\* Alphabetic	U
+\= 21 \\* alphabetic	u
+\= 21 \\* CardText \\* FIRSTCAP	Twenty-one
+\= 21 \\* CardText \\* caps	Twenty-One
+\= 21 \\* CardText \\* upper	TWENTY-ONE
+\= 21 \\* ROMAN \\* Lower	xxi
+\= 21 \\* Arabic	21
+\= 21 \\* ArabicDash	- 21 -
+\= 0 \\* ArabicDash	- 0 -
+\= 0 \\* roman	\s
+\= 0 \\* CardText	zero
+\= 2,5 \\* CardText	three
+\= -5 \\* CardText	Erro! Não é possível representar o número no formato especificado.
+\= -5 \\* roman	Erro! Não é possível representar o número no formato especificado.
+\= 255 \\* Hex	FF
+\= 4096 \\* hex	1000
+\= 27 \\* alphabetic	aa
+\= 52 \\* alphabetic	zz
+\= 53 \\* ALPHABETIC	AAA
+\= 3999 \\* ROMAN	MMMCMXCIX
+\= 4000 \\* ROMAN	MMMM
+\= 10000 \\* roman	mmmmmmmmmm
+\= 21 \\* Ordinal \\* Upper	21ST
+\= 21 \\* OrdText \\* Caps	Twenty-First
+\= 1 \\* Ordinal	1st
+\= 2 \\* Ordinal	2nd
+\= 3 \\* Ordinal	3rd
+\= 11 \\* Ordinal	11th
+\= 12 \\* Ordinal	12th
+\= 13 \\* Ordinal	13th
+\= 111 \\* Ordinal	111th
+\= 21 \\* bogus	Erro! Argumento de opção desconhecido.
+\= 21 \\* MERGEFORMAT	21
+\= 21 \\* CardText \\* MERGEFORMAT	twenty-one
+
+=== sw-es-ES
+@ lang es-ES
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-18
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sw-en
+@@ 32 1
+<w:instrText xml:space="preserve"> = 21 \\* cardtext </w:instrText>
+@@ 52 1
+<w:instrText xml:space="preserve"> = 21 \\* CardText \\* caps </w:instrText>
+@@ 72 1
+<w:instrText xml:space="preserve"> = 21 \\* OrdText \\* Caps </w:instrText>
+@@ 92 1
+<w:instrText xml:space="preserve"> = 21 \\* CardText \\* FirstCap </w:instrText>
+@@ 112 240
+@@ 366 1
+<w:t xml:space="preserve">s6: </w:t>
+@@ 386 241
+<w:t xml:space="preserve">s7: </w:t>
+@@ 646 161
+<w:t xml:space="preserve">s8: </w:t>
+@@ 812 1
+<w:instrText xml:space="preserve"> = 1 \\* OrdText \\* Upper </w:instrText>
+--- !fields
+\= 21 \\* Roman	XXI
+\= 21 \\* cardtext	Veintiuno
+\= 21 \\* CardText \\* caps	Veintiuno
+\= 21 \\* OrdText \\* Caps	Vigésimo Primero
+\= 21 \\* CardText \\* FirstCap	Veintiuno
+\= 0 \\* CardText	Cero
+\= 2,5 \\* CardText	Tres
+\= 1 \\* Ordinal	1º
+\= 1 \\* OrdText \\* Upper	PRIMERO
+
+=== sw-pt-BR
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sw-es-ES
+--- !fields
+\= 21 \\* Roman	XXI
+\= 21 \\* cardtext	Vinte e um
+\= 21 \\* CardText \\* caps	Vinte E Um
+\= 21 \\* OrdText \\* Caps	Vigésimo Primeiro
+\= 21 \\* CardText \\* FirstCap	Vinte e um
+\= 0 \\* CardText	Zero
+\= 2,5 \\* CardText	Três
+\= 1 \\* Ordinal	1º
+\= 1 \\* OrdText \\* Upper	PRIMEIRO
+
+=== swx-en-US
+@ lang en-US
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sw-en
+@@ 12 1
+<w:instrText xml:space="preserve"> = 255 \\* hex </w:instrText>
+@@ 32 1
+<w:instrText xml:space="preserve"> = 255 \\* HEX </w:instrText>
+@@ 52 1
+<w:instrText xml:space="preserve"> = 255 \\* Hex \\* Lower </w:instrText>
+@@ 72 1
+<w:instrText xml:space="preserve"> = 3,5 \\* CardText </w:instrText>
+@@ 92 1
+<w:instrText xml:space="preserve"> = 2,4 \\* CardText </w:instrText>
+@@ 112 1
+<w:instrText xml:space="preserve"> = 2,5 \\* roman </w:instrText>
+@@ 132 1
+<w:instrText xml:space="preserve"> = 3,5 \\* Ordinal </w:instrText>
+@@ 152 1
+<w:instrText xml:space="preserve"> = 0,4 \\* CardText </w:instrText>
+@@ 172 1
+<w:instrText xml:space="preserve"> = -0,4 \\* CardText </w:instrText>
+@@ 192 1
+<w:instrText xml:space="preserve"> = 0 \\* OrdText </w:instrText>
+@@ 212 1
+<w:instrText xml:space="preserve"> = 0 \\* Ordinal </w:instrText>
+@@ 232 1
+<w:instrText xml:space="preserve"> = 0 \\* alphabetic </w:instrText>
+@@ 252 1
+<w:instrText xml:space="preserve"> = 0 \\* Hex </w:instrText>
+@@ 272 1
+<w:instrText xml:space="preserve"> = 0 \\* Arabic </w:instrText>
+@@ 292 1
+<w:instrText xml:space="preserve"> = -3 \\* Arabic </w:instrText>
+@@ 312 1
+<w:instrText xml:space="preserve"> = -3 \\* ArabicDash </w:instrText>
+@@ 332 1
+<w:instrText xml:space="preserve"> = -3 \\* Hex </w:instrText>
+@@ 352 1
+<w:instrText xml:space="preserve"> = -3 \\* alphabetic </w:instrText>
+@@ 372 1
+<w:instrText xml:space="preserve"> = -3 \\* Ordinal </w:instrText>
+@@ 392 1
+<w:instrText xml:space="preserve"> = 2,5 \\* Arabic </w:instrText>
+@@ 412 1
+<w:instrText xml:space="preserve"> = 2,5 \\* ArabicDash </w:instrText>
+@@ 432 1
+<w:instrText xml:space="preserve"> = 2,5 \\* Hex </w:instrText>
+@@ 452 1
+<w:instrText xml:space="preserve"> = 999999 \\* OrdText </w:instrText>
+@@ 472 1
+<w:instrText xml:space="preserve"> = 1000000 \\* roman </w:instrText>
+@@ 492 1
+<w:instrText xml:space="preserve"> = 1000000 \\* Hex </w:instrText>
+@@ 512 1
+<w:instrText xml:space="preserve"> = 16777216 \\* Hex </w:instrText>
+@@ 532 1
+<w:instrText xml:space="preserve"> = 1000000 \\* alphabetic </w:instrText>
+@@ 552 1
+<w:instrText xml:space="preserve"> = 32767 \\* ROMAN </w:instrText>
+@@ 572 1
+<w:instrText xml:space="preserve"> = 1000000 \\* DollarText </w:instrText>
+@@ 592 1
+<w:instrText xml:space="preserve"> = 999999,99 \\* DollarText </w:instrText>
+@@ 612 1
+<w:instrText xml:space="preserve"> = -5 \\* DollarText </w:instrText>
+@@ 632 1
+<w:instrText xml:space="preserve"> = 0 \\* DollarText </w:instrText>
+@@ 652 1
+<w:instrText xml:space="preserve"> = 2,999 \\* DollarText </w:instrText>
+@@ 672 1
+<w:instrText xml:space="preserve"> = 2,005 \\* DollarText </w:instrText>
+@@ 692 1
+<w:instrText xml:space="preserve"> = 21 \\* CardText \\* Upper \\* Lower </w:instrText>
+@@ 712 1
+<w:instrText xml:space="preserve"> = 21 \\* Lower \\* CardText </w:instrText>
+@@ 732 81
+<w:instrText xml:space="preserve"> = 21 \\* Caps \\* FirstCap </w:instrText>
+--- !fields
+\= 255 \\* hex	FF
+\= 255 \\* HEX	FF
+\= 255 \\* Hex \\* Lower	ff
+\= 3,5 \\* CardText	four
+\= 2,4 \\* CardText	two
+\= 2,5 \\* roman	iii
+\= 3,5 \\* Ordinal	4th
+\= 0,4 \\* CardText	zero
+\= -0,4 \\* CardText	zero
+\= 0 \\* OrdText	zeroth
+\= 0 \\* Ordinal	0th
+\= 0 \\* alphabetic	\s
+\= 0 \\* Hex	0
+\= 0 \\* Arabic	0
+\= -3 \\* Arabic	-3
+\= -3 \\* ArabicDash	- -3 -
+\= -3 \\* Hex	Erro! Não é possível representar o número no formato especificado.
+\= -3 \\* alphabetic	Erro! Não é possível representar o número no formato especificado.
+\= -3 \\* Ordinal	-3rd
+\= 2,5 \\* Arabic	3
+\= 2,5 \\* ArabicDash	- 3 -
+\= 2,5 \\* Hex	3
+\= 999999 \\* OrdText	nine hundred ninety-nine thousand nine hundred ninety-ninth
+\= 1000000 \\* roman	Erro! Não é possível representar o número no formato especificado.
+\= 1000000 \\* Hex	Erro! Não é possível representar o número no formato especificado.
+\= 16777216 \\* Hex	Erro! Não é possível representar o número no formato especificado.
+\= 1000000 \\* alphabetic	Erro! Não é possível representar o número no formato especificado.
+\= 32767 \\* ROMAN	MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMDCCLXVII
+\= 1000000 \\* DollarText	Erro! Não é possível representar o número no formato especificado.
+\= 999999,99 \\* DollarText	nine hundred ninety-nine thousand nine hundred ninety-nine and 99/100
+\= -5 \\* DollarText	Erro! Não é possível representar o número no formato especificado.
+\= 0 \\* DollarText	zero and 00/100
+\= 2,999 \\* DollarText	two and 00/100
+\= 2,005 \\* DollarText	two and 01/100
+\= 21 \\* CardText \\* Upper \\* Lower	twenty-one
+\= 21 \\* Lower \\* CardText	twenty-one
+\= 21 \\* Caps \\* FirstCap	21
+
+=== swx-es-ES
+@ lang es-ES
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-18
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = swx-en-US
+--- !fields < swx-en-US
+@@ 4 2
+\= 3,5 \\* CardText	Cuatro
+\= 2,4 \\* CardText	Dos
+@@ 7 5
+\= 3,5 \\* Ordinal	4º
+\= 0,4 \\* CardText	Cero
+\= -0,4 \\* CardText	Cero
+\= 0 \\* OrdText	Cero
+\= 0 \\* Ordinal	0º
+@@ 19 1
+\= -3 \\* Ordinal	-3º
+@@ 23 1
+\= 999999 \\* OrdText	Nuevecientosnoventa y nuevemilésimo noningentésimo nonagésimo noveno
+@@ 30 1
+\= 999999,99 \\* DollarText	Novecientos noventa y nueve mil novecientos noventa y nueve con 99/100
+@@ 32 5
+\= 0 \\* DollarText	Cero con 00/100
+\= 2,999 \\* DollarText	Dos con 00/100
+\= 2,005 \\* DollarText	Dos con 01/100
+\= 21 \\* CardText \\* Upper \\* Lower	veintiuno
+\= 21 \\* Lower \\* CardText	Veintiuno
+
+=== swx-pt-BR
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < swx-en-US
+@@ 572 120
+@@ 706 1
+<w:t xml:space="preserve">s29: </w:t>
+@@ 726 1
+<w:t xml:space="preserve">s30: </w:t>
+--- !fields < swx-es-ES
+@@ 4 2
+\= 3,5 \\* CardText	Quatro
+\= 2,4 \\* CardText	Dois
+@@ 8 3
+\= 0,4 \\* CardText	Zero
+\= -0,4 \\* CardText	Zero
+\= 0 \\* OrdText	Zero
+@@ 23 1
+\= 999999 \\* OrdText	Novecentos noventa e nove milésimos nongentésimo nonagésimo nono
+@@ 29 8
+\= 21 \\* CardText \\* Upper \\* Lower	vinte e um
+\= 21 \\* Lower \\* CardText	Vinte e um

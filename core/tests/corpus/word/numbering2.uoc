@@ -1,0 +1,490 @@
+uo-corpus 1
+
+=== ovr-after-virtual
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+<w:multiLevelType w:val="multilevel"/>
+@@ 11 1
+<w:ind w:left="720" w:hanging="720"/>
+@@ 14 0
+<w:lvl w:ilvl="1">
+@+ 6 2
+<w:lvlText w:val="%1.%2."/>
+@+ 9 2
+<w:ind w:left="1080" w:hanging="720"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="2">
+@+ 6 2
+<w:lvlText w:val="%1.%2.%3."/>
+@+ 9 2
+<w:ind w:left="1440" w:hanging="720"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="3">
+@+ 6 2
+<w:lvlText w:val="%1.%2.%3.%4."/>
+@+ 9 2
+<w:ind w:left="1800" w:hanging="720"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="4">
+@+ 6 2
+<w:lvlText w:val="%1.%2.%3.%4.%5."/>
+@+ 9 2
+<w:ind w:left="2160" w:hanging="720"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="5">
+@+ 6 2
+<w:lvlText w:val="%1.%2.%3.%4.%5.%6."/>
+@+ 9 2
+<w:ind w:left="2520" w:hanging="720"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="6">
+@+ 6 2
+<w:lvlText w:val="%1.%2.%3.%4.%5.%6.%7."/>
+@+ 9 2
+<w:ind w:left="2880" w:hanging="720"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="7">
+@+ 6 2
+<w:lvlText w:val="%1.%2.%3.%4.%5.%6.%7.%8."/>
+@+ 9 2
+<w:ind w:left="3240" w:hanging="720"/>
+</w:pPr>
+</w:lvl>
+<w:lvl w:ilvl="8">
+@+ 6 2
+<w:lvlText w:val="%1.%2.%3.%4.%5.%6.%7.%8.%9."/>
+@+ 9 2
+<w:ind w:left="3600" w:hanging="720"/>
+</w:pPr>
+</w:lvl>
+@@ 17 0
+</w:num>
+<w:num w:numId="2">
+<w:abstractNumId w:val="1"/>
+<w:lvlOverride w:ilvl="0">
+<w:startOverride w:val="5"/>
+</w:lvlOverride>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 383
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 398 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 403 5
+<w:t xml:space="preserve">Item 1</w:t>
+@@ 412 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 417 5
+<w:t xml:space="preserve">Item 2</w:t>
+@@ 426 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="2"/>
+</w:numPr>
+@@ 431 5
+<w:t xml:space="preserve">Item 3</w:t>
+@@ 440 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="2"/>
+</w:numPr>
+@@ 445 5
+<w:t xml:space="preserve">Item 4</w:t>
+@@ 454 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="2"/>
+</w:numPr>
+@@ 459 5
+<w:t xml:space="preserve">Item 5</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 103.1 167.78 = 1.1.Item1
+l 106.46 = 169.22 = 1.2.Item2
+l 119.18 = 169.31 = 1.3.Item3
+l 131.78 85.1 151.27 = 5.Item4
+l 144.38 103.1 169.36 = 5.1.Item5
+l 157.1 85.1 141.25 = DepoisHxg
+
+=== ovr-first-deep
+--- word/numbering.xml < ovr-after-virtual
+@@ 95 0
+<w:lvlOverride w:ilvl="1">
+<w:startOverride w:val="3"/>
+</w:lvlOverride>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-after-virtual
+@@ 12 1
+<w:ilvl w:val="0"/>
+@@ 23 1
+<w:ilvl w:val="0"/>
+@@ 35 1
+<w:numId w:val="1"/>
+@@ 45 1
+<w:ilvl w:val="1"/>
+@@ 62 0
+@+ 40 10
+<w:t xml:space="preserve">Item 6</w:t>
+@+ 51 10
+<w:t xml:space="preserve">Item 7</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 149.78 = 1.Item1
+l 106.46 = 151.22 = 2.Item2
+l 119.18 103.1 169.31 = 2.1.Item3
+l 131.78 = 169.27 = 2.3.Item4
+l 144.38 = 169.36 = 2.4.Item5
+l 157.1 85.1 151.29 = 3.Item6
+l 169.7 103.1 169.31 = 3.3.Item7
+l 182.42 85.1 141.25 = DepoisHxg
+
+=== ovr-level1
+--- word/numbering.xml < ovr-first-deep
+@@ 92 3
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-after-virtual
+@@ 12 1
+<w:ilvl w:val="0"/>
+@@ 45 1
+<w:ilvl w:val="1"/>
+@@ 56 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+@@ 62 0
+@+ 18 10
+<w:t xml:space="preserve">Item 6</w:t>
+--- !office < ovr-first-deep
+@@ 5 7
+l 106.46 103.1 169.22 = 1.1.Item2
+l 119.18 = 169.31 = 1.3.Item3
+l 131.78 = 169.27 = 1.4.Item4
+l 144.38 85.1 151.36 = 2.Item5
+l 157.1 103.1 169.29 = 2.1.Item6
+l 169.7 85.1 141.25 = DepoisHxg
+
+=== ovr-parent-start
+--- word/numbering.xml < ovr-after-virtual
+@@ 6 1
+<w:start w:val="10"/>
+@@ 87 3
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-level1
+@@ 12 2
+@+ 45 2
+@@ 24 1
+<w:numId w:val="2"/>
+@@ 34 1
+<w:ilvl w:val="0"/>
+@@ 51 22
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 103.1 167.78 = 10.1.Item1
+l 106.46 = 169.22 = 10.2.Item2
+l 119.18 85.1 151.31 = 5.Item3
+l 131.78 103.1 169.27 = 5.1.Item4
+l 144.38 85.1 141.25 = DepoisHxg
+
+=== ovr-pending-other
+--- word/numbering.xml = ovr-after-virtual
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-first-deep
+@@ 12 2
+@+ 78 2
+@@ 45 22
+@@ 72 12
+<w:t xml:space="preserve">Item 4</w:t>
+--- !office < ovr-after-virtual
+@@ 5 2
+l 106.46 85.1 151.22 = 6.Item2
+l 119.18 103.1 169.31 = 6.1.Item3
+@@ 8 2
+l 144.38 = 141.25 = DepoisHxg
+
+=== ovr-persist
+--- word/numbering.xml < ovr-level1
+@@ 87 3
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-after-virtual
+@@ 12 2
+@+ 45 2
+@@ 24 1
+<w:numId w:val="2"/>
+--- !office < ovr-after-virtual
+@@ 4 5
+l 93.86 = 149.78 = 1.Item1
+l 106.46 103.1 169.22 = 1.3.Item2
+l 119.18 = 169.31 = 1.4.Item3
+l 131.78 85.1 151.27 = 2.Item4
+l 144.38 103.1 169.36 = 2.3.Item5
+
+=== ovr-restart-mid
+--- word/numbering.xml < ovr-first-deep
+@@ 93 1
+<w:startOverride w:val="1"/>
+@@ 96 1
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="2">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="3">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="4">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="5">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="6">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="7">
+<w:startOverride w:val="1"/>
+</w:lvlOverride>
+<w:lvlOverride w:ilvl="8">
+<w:startOverride w:val="1"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-first-deep
+@@ 34 1
+<w:ilvl w:val="0"/>
+@@ 45 1
+<w:ilvl w:val="0"/>
+@@ 56 1
+<w:ilvl w:val="0"/>
+@@ 68 1
+<w:numId w:val="1"/>
+@@ 78 2
+@+ 23 2
+--- !office < ovr-first-deep
+@@ 6 6
+l 119.18 = 151.31 = 3.Item3
+l 131.78 = 151.27 = 1.Item4
+l 144.38 = 151.36 = 2.Item5
+l 157.1 = 151.29 = 3.Item6
+l 169.7 = 151.31 = 4.Item7
+l 182.42 = 141.25 = DepoisHxg
+
+=== ovr-shared
+--- word/numbering.xml = ovr-restart-mid
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-restart-mid
+@@ 13 1
+<w:numId w:val="2"/>
+@@ 24 1
+<w:numId w:val="2"/>
+@@ 46 1
+<w:numId w:val="1"/>
+@@ 73 11
+--- !office < ovr-restart-mid
+@@ 7 5
+l 131.78 = 151.27 = 4.Item4
+l 144.38 = 151.36 = 5.Item5
+l 157.1 = 151.29 = 6.Item6
+l 169.7 = 141.25 = DepoisHxg
+
+=== ovr-start5
+--- word/numbering.xml < ovr-after-virtual
+@@ 87 3
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-persist
+@@ 12 1
+<w:ilvl w:val="1"/>
+@@ 23 1
+<w:ilvl w:val="0"/>
+@@ 40 22
+--- !office < ovr-pending-other
+@@ 5 4
+l 106.46 85.1 151.22 = 5.Item2
+l 119.18 103.1 169.31 = 5.1.Item3
+l 131.78 85.1 141.25 = DepoisHxg
+
+=== ovr-two
+--- word/numbering.xml < ovr-restart-mid
+@@ 87 1
+<w:num w:numId="2">
+@@ 89 0
+@+ 92 27
+@@ 90 1
+<w:num w:numId="3">
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-shared
+@@ 35 1
+<w:numId w:val="3"/>
+@@ 46 1
+<w:numId w:val="3"/>
+@@ 68 1
+<w:numId w:val="3"/>
+--- !office < ovr-shared
+@@ 6 4
+l 119.18 = 151.31 = 1.Item3
+l 131.78 = 151.27 = 2.Item4
+l 144.38 = 151.36 = 3.Item5
+l 157.1 = 151.29 = 4.Item6
+
+=== skip-none
+--- word/numbering.xml < ovr-restart-mid
+@@ 7 2
+<w:numFmt w:val="none"/>
+<w:lvlText w:val=""/>
+@@ 17 1
+<w:lvlText w:val="%1%2."/>
+@@ 26 1
+<w:lvlText w:val="%1%2.%3"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-pending-other
+@@ 13 1
+<w:numId w:val="1"/>
+@@ 23 2
+<w:ilvl w:val="2"/>
+<w:numId w:val="2"/>
+@@ 45 1
+<w:ilvl w:val="2"/>
+--- !office < ovr-parent-start
+@@ 4 4
+l 93.86 103.1 167.78 = 1.Item1
+l 106.46 121.1 187.22 = 1.1Item2
+l 119.18 103.1 169.31 = 2.Item3
+l 131.78 121.1 187.27 = 2.1Item4
+
+=== skip-noref
+--- word/numbering.xml < ovr-level1
+@@ 16 2
+<w:numFmt w:val="lowerLetter"/>
+<w:lvlText w:val="%2)"/>
+@@ 89 6
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < skip-none
+@@ 23 2
+@+ 34 2
+@@ 34 1
+<w:ilvl w:val="0"/>
+@@ 45 2
+@+ 34 2
+--- !office < skip-none
+@@ 4 4
+l 93.86 103.1 167.78 = a)Item1
+l 106.46 = 169.22 = b)Item2
+l 119.18 85.1 151.31 = 2.Item3
+l 131.78 103.1 169.27 = a)Item4
+
+=== skip-parent
+--- word/numbering.xml < ovr-level1
+@@ 90 6
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ovr-restart-mid
+@@ 12 1
+<w:ilvl w:val="1"/>
+@@ 23 1
+<w:ilvl w:val="1"/>
+@@ 45 2
+<w:ilvl w:val="2"/>
+<w:numId w:val="1"/>
+@@ 56 2
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+@@ 78 1
+<w:ilvl w:val="3"/>
+@@ 84 0
+@+ 73 5
+<w:ilvl w:val="2"/>
+@+ 79 4
+<w:t xml:space="preserve">Item 8</w:t>
+--- !office < ovr-after-virtual
+@@ 6 4
+l 119.18 85.1 151.31 = 2.Item3
+l 131.78 121.1 187.27 = 2.1.1.Item4
+l 144.38 103.1 169.36 = 2.2.Item5
+l 157.1 85.1 151.29 = 3.Item6
+l 169.7 139.1 221.54 = 3.1.1.1.Item7
+l 182.42 121.1 187.32 = 3.1.2.Item8
+l 195.02 85.1 141.25 = DepoisHxg
+
+=== skip-start10
+--- word/numbering.xml < skip-parent
+@@ 6 1
+<w:start w:val="10"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = skip-noref
+--- !office < ovr-parent-start
+@@ 6 2
+l 119.18 85.1 151.31 = 11.Item3
+l 131.78 103.1 169.27 = 11.1.Item4

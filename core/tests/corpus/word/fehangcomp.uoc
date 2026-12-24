@@ -1,0 +1,195 @@
+uo-corpus 1
+
+=== fhc-c11
+@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
+--- word/fontTable.xml = @fontTable.xml-2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < @styles.xml-25
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="MS PGothic" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 14 1
+<w:spacing w:after="0"/>
+--- word/settings.xml < @settings.xml-7
+@@ 6 0
+<w:balanceSingleByteDoubleByteWidth/>
+<w:useFELayout/>
+--- word/document.xml < @document.xml-2
+@@ 7 86
+<w:ind w:right="1598"/>
+@@ 95 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto. Segunda linha que continua.</w:t>
+@@ 105 2
+<w:ind w:right="1598"/>
+@@ 109 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto.</w:t>
+@@ 119 2
+<w:ind w:right="1628"/>
+@@ 123 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto. Segunda linha que continua.</w:t>
+@@ 133 2
+<w:ind w:right="1628"/>
+@@ 137 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto.</w:t>
+@@ 147 2
+<w:ind w:right="1648"/>
+@@ 151 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto. Segunda linha que continua.</w:t>
+@@ 161 2
+<w:ind w:right="1648"/>
+@@ 165 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto.</w:t>
+@@ 175 2
+<w:ind w:right="1678"/>
+@@ 179 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto. Segunda linha que continua.</w:t>
+@@ 189 2
+<w:ind w:right="1678"/>
+@@ 193 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto.</w:t>
+@@ 203 2
+<w:ind w:right="1628"/>
+@@ 207 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto Segunda linha que continua.</w:t>
+@@ 217 2
+<w:ind w:right="1628"/>
+@@ 221 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto</w:t>
+@@ 231 2
+<w:ind w:right="1648"/>
+@@ 235 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto Segunda linha que continua.</w:t>
+@@ 245 2
+<w:ind w:right="1648"/>
+@@ 249 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto</w:t>
+@@ 259 2
+<w:ind w:right="1678"/>
+@@ 263 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto Segunda linha que continua.</w:t>
+@@ 273 2
+<w:ind w:right="1678"/>
+@@ 277 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto</w:t>
+@@ 286 3
+<w:jc w:val="left"/>
+<w:ind w:right="1598"/>
+@@ 291 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto. Segunda linha que continua.</w:t>
+@@ 300 3
+<w:jc w:val="left"/>
+<w:ind w:right="1598"/>
+@@ 305 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto.</w:t>
+@@ 314 3
+<w:jc w:val="left"/>
+<w:ind w:right="1628"/>
+@@ 319 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto. Segunda linha que continua.</w:t>
+@@ 328 3
+<w:jc w:val="left"/>
+<w:ind w:right="1628"/>
+@@ 333 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto.</w:t>
+@@ 342 3
+<w:jc w:val="left"/>
+<w:ind w:right="1648"/>
+@@ 347 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto. Segunda linha que continua.</w:t>
+@@ 356 3
+<w:jc w:val="left"/>
+<w:ind w:right="1648"/>
+@@ 361 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto.</w:t>
+@@ 370 3
+<w:jc w:val="left"/>
+<w:ind w:right="1678"/>
+@@ 375 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto. Segunda linha que continua.</w:t>
+@@ 384 3
+<w:jc w:val="left"/>
+<w:ind w:right="1678"/>
+@@ 389 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto.</w:t>
+@@ 398 3
+<w:jc w:val="left"/>
+<w:ind w:right="1628"/>
+@@ 403 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto Segunda linha que continua.</w:t>
+@@ 412 3
+<w:jc w:val="left"/>
+<w:ind w:right="1628"/>
+@@ 417 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto</w:t>
+@@ 426 3
+<w:jc w:val="left"/>
+<w:ind w:right="1648"/>
+@@ 431 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto Segunda linha que continua.</w:t>
+@@ 440 3
+<w:jc w:val="left"/>
+<w:ind w:right="1648"/>
+@@ 445 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto</w:t>
+@@ 454 3
+<w:jc w:val="left"/>
+<w:ind w:right="1678"/>
+@@ 459 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto Segunda linha que continua.</w:t>
+@@ 468 3
+<w:jc w:val="left"/>
+<w:ind w:right="1678"/>
+@@ 473 5
+<w:t xml:space="preserve">Cada equipe registra o resultado da semana no painel geral do projeto</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 429.41 11.04 Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 93.86 = 223.66 = Segundalinhaquecontinua.
+l 106.46 = 429.41 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 119.18 = 431.03 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 131.78 = 223.66 = Segundalinhaquecontinua.
+l 144.38 = 428.51 = Cadaequiperegistraoresultadodasemananopainelgeraldo
+l 157.1 = 120.93 = projeto.
+l 169.7 = 429.98 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 182.42 = 223.66 = Segundalinhaquecontinua.
+l 195.02 = 427.54 = Cadaequiperegistraoresultadodasemananopainelgeraldo
+l 207.62 = 120.93 = projeto.
+l 220.34 = 428.44 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 232.94 = 223.66 = Segundalinhaquecontinua.
+l 245.66 = 425.96 = Cadaequiperegistraoresultadodasemananopainelgeraldo
+l 258.26 = 120.93 = projeto.
+l 271.01 = 428.51 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 283.61 = 223.66 = Segundalinhaquecontinua.
+l 296.21 = 428.51 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 308.93 = 427.58 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 321.53 = 223.66 = Segundalinhaquecontinua.
+l 334.25 = 427.58 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 346.85 = 425.92 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 359.45 = 223.66 = Segundalinhaquecontinua.
+l 372.17 = 425.92 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 384.77 = 429.41 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 397.49 = 223.66 = Segundalinhaquecontinua.
+l 410.09 = 429.41 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 422.69 = 431.03 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 435.41 = 223.66 = Segundalinhaquecontinua.
+l 448.03 = 392.46 = Cadaequiperegistraoresultadodasemananopainelgeraldo
+l 460.75 = 120.93 = projeto.
+l 473.35 = 429.98 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 485.95 = 223.66 = Segundalinhaquecontinua.
+l 498.67 = 392.46 = Cadaequiperegistraoresultadodasemananopainelgeraldo
+l 511.27 = 120.93 = projeto.
+l 523.99 = 428.44 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto.
+l 536.59 = 223.66 = Segundalinhaquecontinua.
+l 549.31 = 392.46 = Cadaequiperegistraoresultadodasemananopainelgeraldo
+l 561.91 = 120.93 = projeto.
+l 574.51 = 428.51 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 587.23 = 223.66 = Segundalinhaquecontinua.
+l 599.83 = 428.51 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 612.55 = 427.58 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 625.18 = 223.66 = Segundalinhaquecontinua.
+l 637.78 = 427.58 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 650.5 = 425.92 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto
+l 663.1 = 223.66 = Segundalinhaquecontinua.
+l 675.82 = 425.92 = Cadaequiperegistraoresultadodasemananopainelgeraldoprojeto

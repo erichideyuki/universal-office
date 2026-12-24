@@ -1,0 +1,1876 @@
+uo-corpus 1
+
+=== a16-evenPage-s1-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- word/headereven.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Par </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>1</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:hdr>
+--- word/_rels/headereven.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 11 1
+<Override PartName="/word/headereven.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 6 1
+<Relationship Id="rId_header_even" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headereven.xml"/>
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml < @settings.xml-1
+@@ 5 0
+<w:evenAndOddHeaders/>
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 439
+<w:t xml:space="preserve">S1 pagina Hxg</w:t>
+@@ 454 3
+@+ 480 6
+@@ 459 5
+<w:t xml:space="preserve">Fim S1 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">S2 texto Hxg</w:t>
+@@ 481 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+<w:headerReference w:type="even" r:id="rId_header_even"/>
+<w:type w:val="evenPage"/>
+@@ 483 0
+<w:pgNumType w:start="1"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 147.1 11.04 S1paginaHxg
+l 94.7 = 133.65 = FimS1Hxg
+page 595.32 841.92
+l 45.84 = 107.36 = Par2
+l 81.24 = 140.72 = S2textoHxg
+
+=== a16-evenPage-s1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a16-evenPage-s1-eo
+@@ 29 1
+--- !office < a16-evenPage-s1-eo
+@@ 6 1
+l 45.84 = 109.52 = Cab2
+
+=== a16-evenPage-s2-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < a16-evenPage-s1-eo
+@@ 33 1
+<w:pgNumType w:start="2"/>
+--- !office = a16-evenPage-s1-eo
+
+=== a16-evenPage-s2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a16-evenPage-s2-eo
+@@ 29 1
+--- !office = a16-evenPage-s1
+
+=== a16-oddPage-s1-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < a16-evenPage-s1-eo
+@@ 30 1
+<w:type w:val="oddPage"/>
+--- !office < a16-evenPage-s1
+@@ 6 1
+page 595.32 841.92
+l 45.84 = 109.54 = Cab1
+
+=== a16-oddPage-s1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a16-oddPage-s1-eo
+@@ 29 1
+--- !office < a16-oddPage-s1-eo
+@@ 6 1
+
+=== a16-oddPage-s2-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < a16-evenPage-s2-eo
+@@ 30 1
+<w:type w:val="oddPage"/>
+--- !office < a16-oddPage-s1-eo
+@@ 7 1
+l 45.84 = 109.46 = Cab3
+
+=== a16-oddPage-s2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a16-oddPage-s2-eo
+@@ 29 1
+--- !office < a16-oddPage-s2-eo
+@@ 6 1
+
+=== a16-oddPage-s3-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < a16-oddPage-s2-eo
+@@ 33 1
+<w:pgNumType w:start="3"/>
+--- !office = a16-oddPage-s2-eo
+
+=== a16-oddPage-s3
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a16-oddPage-s3-eo
+@@ 29 1
+--- !office = a16-oddPage-s2
+
+=== a16-oddPage-snone-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < a16-oddPage-s3-eo
+@@ 33 1
+--- !office = a16-oddPage-s2-eo
+
+=== a16-oddPage-snone
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a16-oddPage-snone-eo
+@@ 29 1
+--- !office = a16-oddPage-s2-eo
+
+=== c-sb-even-2pg
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+@+ 7 4
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em.</w:t>
+@+ 12 4
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento.</w:t>
+@+ 17 4
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os.</w:t>
+@+ 22 4
+<w:t xml:space="preserve">Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo.</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não.</w:t>
+@+ 32 4
+<w:t xml:space="preserve">Os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável.</w:t>
+@+ 37 4
+<w:t xml:space="preserve">As em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução.</w:t>
+@+ 42 4
+<w:t xml:space="preserve">Não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será.</w:t>
+@+ 47 4
+<w:t xml:space="preserve">Procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+@+ 52 4
+<w:t xml:space="preserve">Execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento.</w:t>
+@+ 57 4
+<w:t xml:space="preserve">Operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica.</w:t>
+@+ 62 4
+<w:t xml:space="preserve">Controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Fim da primeira Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:type w:val="evenPage"/>
+@+ 77 5
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 490.04 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 94.94 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 108.62 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 122.3 = = = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 135.86 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 149.42 = 299.4 = registroúltimotécnicaseráclienteumaque.
+l 171.26 = 495.69 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 184.82 = 498.11 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 198.5 = 498.76 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 212.18 = 488.73 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 225.86 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 239.3 = 183.91 = procedimentoosde.
+l 261.14 = 474.78 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 274.85 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 288.41 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 302.09 = 488.86 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 315.77 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 329.33 = 238.23 = atendimentoinformaçãoasem.
+l 351.05 = 458.34 = Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 364.73 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 378.29 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 391.97 = 506.79 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 405.65 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 419.21 = 212.02 = operaçãonãodocumento.
+l 440.95 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 454.63 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 468.31 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 481.87 = 484 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 495.55 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 509.11 = 211.36 = contratoprocedimentoos.
+l 530.83 = 506.13 = Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 544.51 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 558.19 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 571.87 = 455.84 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 585.43 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 598.99 = 207.06 = áreaexecuçãoprocesso.
+l 620.86 = 482.08 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 634.42 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 648.1 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 661.78 = 506.78 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 675.46 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 688.9 = 154.53 = operaçãonão.
+l 710.74 = 461.36 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 724.3 = 499.28 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 737.98 = 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 751.66 = 506.67 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+page 595.32 841.92
+l 81.24 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 94.82 = 279.3 = aprovaçãogestãocontroleresponsável.
+l 116.66 = 499.3 = Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 130.22 = 498.76 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 143.9 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 157.58 = 455.83 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 171.26 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 184.7 = 159.45 = áreaexecução.
+l 206.54 = 500.68 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 220.22 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 233.78 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 247.46 = 503.57 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 261.14 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 274.73 = 291.35 = conformecomregistroúltimotécnicaserá.
+l 296.45 = 504.69 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 310.13 = 475.15 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 323.69 = 506.68 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 337.37 = 506.61 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 351.05 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 364.61 = 216.8 = aprovaçãogestãocontrole.
+l 386.33 = 500.51 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 400.01 = 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 413.69 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 427.25 = 493.25 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 440.95 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 454.51 = 301.8 = clienteumaquerelatórioprazoatendimento.
+l 476.23 = 495.59 = Operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 489.91 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 503.59 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 517.27 = 508.59 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 530.83 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 544.39 = 329.15 = responsávelconformecomregistroúltimotécnica.
+l 566.23 = 476.69 = Controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 579.79 = 504.04 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 593.47 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 607.15 = 472.86 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 620.86 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 634.3 = 185.1 = emàperíododados.
+l 656.02 = 183.43 = FimdaprimeiraHxg
+page 595.32 841.92
+page 595.32 841.92
+l 81.24 = 485.17 = Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 94.94 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 108.5 = 385.08 = contratoprocedimentoosdeéempresasegurançaoperação.
+
+=== c-sb-even
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c-sb-even-2pg
+@@ 6 66
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+--- !office < c-sb-even-2pg
+@@ 3 87
+l 81.24 85.1 471.26 11.04 Empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 94.94 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 108.5 = 493.69 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação.
+l 130.1 = 183.43 = FimdaprimeiraHxg
+
+=== c-sb-odd-2pg
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c-sb-even-2pg
+@@ 93 1
+<w:type w:val="oddPage"/>
+--- !office < c-sb-even-2pg
+@@ 90 1
+
+=== c-sb-odd
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c-sb-even
+@@ 28 1
+<w:type w:val="oddPage"/>
+--- !office < c-sb-even
+@@ 8 0
+page 595.32 841.92
+
+=== ms-2r2-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-3
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 113.98 11.04 Cab1
+l 81.12 = 149.36 = pagina1Hxg
+l 93.86 105.14 422.41 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 390.28 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 381.05 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 313.31 = procedimentoosdeéempresasegurança.
+page 595.32 841.92
+l 45.72 85.1 113.97 = Cab2
+l 81.12 = 149.36 = pagina2Hxg
+l 93.86 185.09 502.36 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 470.23 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 461 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 393.26 = procedimentoosdeéempresasegurança.
+@+ 9 2
+l 81.12 = 149.36 = pagina3Hxg
+@+ 5 5
+l 45.72 85.1 114.03 = Cab3
+l 81.12 = 149.36 = pagina4Hxg
+@+ 12 4
+
+=== ms-2r2-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-3
+--- !office < ms-2r2-c14
+@@ 5 7
+@@ 17 6
+l 45.72 56.64 85.53 = Cab2
+l 81.12 = 120.89 = pagina2Hxg
+l 93.86 76.7 393.97 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 361.85 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 352.62 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 284.87 = procedimentoosdeéempresasegurança.
+page 595.32 841.92
+page 595.32 841.92
+l 45.72 56.64 85.53 = Cab2
+l 81.12 = 120.89 = pagina3Hxg
+l 93.86 76.7 393.97 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 361.85 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 352.62 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 284.87 = procedimentoosdeéempresasegurança.
+
+=== ms-2r2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-3
+--- !office < ms-2r2-c14
+@@ 5 7
+@@ 18 1
+l 81.12 = 149.36 = pagina2Hxg
+@@ 24 2
+@+ 17 2
+@@ 30 0
+@+ 23 3
+@+ 19 4
+
+=== ms-r1-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-4
+--- !office < ms-2r2-c14
+@@ 10 1
+l 45.72 85.1 113.98 = Cab1
+@@ 23 7
+
+=== ms-r1-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-4
+--- !office < ms-2r2-mm
+@@ 10 6
+@@ 17 0
+l 45.72 85.1 113.98 = Cab1
+l 81.12 = 149.36 = pagina2Hxg
+@+ 27 4
+@@ 24 7
+
+=== ms-r1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-4
+--- !office < ms-2r2
+@@ 10 1
+l 45.72 85.1 113.98 = Cab1
+@@ 23 7
+
+=== ms-r1r1-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-6
+--- !office < ms-r1-c14
+@@ 17 1
+l 45.72 85.1 113.98 = Cab1
+
+=== ms-r1r1-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-6
+--- !office < ms-r1-mm
+@@ 18 6
+@+ 10 2
+l 81.12 = 149.36 = pagina3Hxg
+@+ 13 4
+
+=== ms-r1r1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-6
+--- !office < ms-r1
+@@ 17 1
+l 45.72 85.1 113.98 = Cab1
+
+=== ms-r2-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-5
+--- !office < ms-2r2-c14
+@@ 17 1
+l 45.72 85.1 114.03 = Cab3
+@@ 23 7
+
+=== ms-r2-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-5
+--- !office < ms-2r2-mm
+@@ 17 8
+@@ 26 1
+l 81.12 = 149.36 = pagina3Hxg
+
+=== ms-r2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-5
+--- !office < ms-2r2
+@@ 17 1
+l 45.72 85.1 114.03 = Cab3
+@@ 23 7
+
+=== ms-s2cont-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-7
+--- !office < ms-r2
+@@ 3 1
+l 45.72 85.1 113.97 11.04 Cab2
+@@ 10 1
+l 45.72 85.1 114.03 = Cab3
+@@ 17 1
+l 45.72 85.1 114.2 = Cab4
+
+=== ms-s2cont-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-7
+--- !office < ms-r1-mm
+@@ 3 7
+l 45.72 56.64 85.53 11.04 Cab2
+l 81.12 = 120.89 = pagina1Hxg
+@+ 20 4
+@@ 11 1
+l 45.72 85.1 114.03 = Cab3
+@@ 18 1
+l 45.72 56.64 85.76 = Cab4
+
+=== ms-s2cont
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-7
+--- !office < ms-s2cont-c14
+@@ 5 7
+@@ 17 2
+@+ 10 2
+@@ 23 0
+@+ 16 3
+@+ 12 4
+
+=== p16-numpages-s1
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 22 0
+<w:r>
+<w:t xml:space="preserve"> de </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> NUMPAGES </w:instrText>
+@+ 12 10
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headers1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">C1 </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>1</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> de </w:t>
+@+ 6 5
+<w:instrText xml:space="preserve"> NUMPAGES </w:instrText>
+@+ 12 10
+</w:p>
+</w:hdr>
+--- word/_rels/headers1.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Secao </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> SECTIONPAGES </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>1</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- word/footers1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">S1 </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> SECTIONPAGES </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>1</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footers1.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 11 0
+<Override PartName="/word/headers1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+@@ 12 0
+<Override PartName="/word/footers1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 6 0
+<Relationship Id="rId_header_s1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headers1.xml"/>
+@@ 7 0
+<Relationship Id="rId_footer_s1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footers1.xml"/>
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a16-oddPage-snone
+@@ 12 0
+<w:headerReference w:type="default" r:id="rId_header_s1"/>
+<w:footerReference w:type="default" r:id="rId_footer_s1"/>
+@@ 29 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 132.51 11.04 C11de3
+l 804.24 = 107.26 = S11
+l 81.12 = 156.64 = S1paginaHxg
+l 93.86 = 142.02 = FimS1Hxg
+page 595.32 841.92
+page 595.32 841.92
+l 45.72 = 138.63 = Cab3de3
+l 804.24 = 125.02 = Secao1
+l 81.12 = 147.54 = S2textoHxg
+
+=== p16-numpages
+--- word/headerdefault.xml = p16-numpages-s1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml = p16-numpages-s1
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p16-numpages-s1
+@@ 12 2
+--- !office < p16-numpages-s1
+@@ 3 3
+l 81.12 85.1 156.64 11.04 S1paginaHxg
+
+=== p16-r2-even-none-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml < p16-numpages-s1
+@@ 5 1
+<w:t xml:space="preserve">Rod </w:t>
+@@ 11 1
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 11 0
+<Override PartName="/word/headereven.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 6 0
+<Relationship Id="rId_header_even" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headereven.xml"/>
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < a16-evenPage-s2-eo
+@@ 14 0
+<w:pgNumType w:start="2"/>
+@@ 30 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 33 1
+--- !office < p16-numpages
+@@ 7 2
+l 45.72 = 111.2 = Par4
+
+=== p16-r2-even-none
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p16-r2-even-none-eo
+@@ 30 1
+--- !office < p16-r2-even-none-eo
+@@ 7 1
+l 45.72 = 114.2 = Cab4
+l 804.24 = = = Rod4
+
+=== p16-r2-even-s1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p16-r2-even-none
+@@ 34 0
+<w:pgNumType w:start="1"/>
+--- !office < p16-r2-even-none
+@@ 6 3
+l 45.72 = 113.97 = Cab2
+l 804.24 = = = Rod2
+
+=== p16-r2-even-s2-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = p16-r2-even-none-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = p16-r2-even-none-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < p16-r2-even-none-eo
+@@ 35 0
+<w:pgNumType w:start="2"/>
+--- !office < p16-r2-even-none
+@@ 7 2
+l 45.72 = 110.97 = Par2
+
+=== p16-r2-odd-none-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = p16-r2-even-none-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = p16-r2-even-none-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < p16-r2-even-none-eo
+@@ 32 1
+<w:type w:val="oddPage"/>
+--- !office < p16-r2-even-s2-eo
+@@ 6 2
+l 45.72 = 114.03 = Cab3
+l 804.24 = = = Rod3
+
+=== p16-r2-odd-none
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p16-r2-odd-none-eo
+@@ 30 1
+--- !office = p16-r2-odd-none-eo
+
+=== p16-r2-odd-s1-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = p16-r2-even-none-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = p16-r2-even-none-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < p16-r2-odd-none-eo
+@@ 35 0
+<w:pgNumType w:start="1"/>
+--- !office < p16-r2-odd-none-eo
+@@ 6 2
+l 45.72 = 113.98 = Cab1
+l 804.24 = = = Rod1
+
+=== p16-r2-odd-s1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p16-r2-odd-s1-eo
+@@ 30 1
+--- !office = p16-r2-odd-s1-eo
+
+=== p16-s1hdr-eo
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 1
+<w:t xml:space="preserve">Cab2 </w:t>
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml < a16-evenPage-s1-eo
+@@ 5 1
+<w:t xml:space="preserve">Par2 </w:t>
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- word/headers1.xml < p16-numpages-s1
+@@ 5 1
+<w:t xml:space="preserve">Cab1 </w:t>
+@@ 12 18
+--- word/_rels/headers1.xml.rels = p16-numpages-s1
+--- word/footerdefault.xml < p16-r2-even-none-eo
+@@ 5 1
+<w:t xml:space="preserve">Rod2 </w:t>
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- word/footers1.xml < p16-numpages-s1
+@@ 5 1
+<w:t xml:space="preserve">Rod1 </w:t>
+@@ 11 1
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+--- word/_rels/footers1.xml.rels = p16-numpages-s1
+--- [Content_Types].xml < p16-numpages-s1
+@@ 11 0
+<Override PartName="/word/headereven.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < p16-numpages-s1
+@@ 6 0
+<Relationship Id="rId_header_even" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headereven.xml"/>
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < p16-numpages-s1
+@@ 31 0
+<w:headerReference w:type="even" r:id="rId_header_even"/>
+@@ 35 0
+<w:pgNumType w:start="1"/>
+--- !office < p16-numpages-s1
+@@ 3 2
+l 45.72 85.1 120.1 11.04 Cab11
+l 804.24 = = = Rod11
+@@ 9 2
+l 45.72 = 120.1 = Cab21
+l 804.24 = = = Rod21
+
+=== p16-s1hdr
+--- word/headerdefault.xml = p16-s1hdr-eo
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headers1.xml = p16-s1hdr-eo
+--- word/_rels/headers1.xml.rels = p16-numpages-s1
+--- word/footerdefault.xml = p16-s1hdr-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- word/footers1.xml = p16-s1hdr-eo
+--- word/_rels/footers1.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = p16-numpages-s1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = p16-numpages-s1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = p16-numpages-s1
+--- !office < p16-s1hdr-eo
+@@ 9 2
+l 45.72 = 120.15 = Cab23
+l 804.24 = = = Rod23
+
+=== p16-s1two-odd-s2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < a16-oddPage-s2
+@@ 11 0
+<w:pageBreakBefore/>
+@@ 19 1
+<w:t xml:space="preserve">S1 pagina dois Hxg</w:t>
+--- !office < p16-r2-odd-none-eo
+@@ 4 1
+@@ 6 0
+l = = 179.92 = S1paginadoisHxg
+page 595.32 841.92
+@@ 7 1
+
+=== p16-size-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < a16-oddPage-s1-eo
+@@ 31 1
+<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>
+--- !office < p16-r2-odd-s1-eo
+@@ 5 1
+page 841.92 595.32
+page 841.92 595.32
+@@ 7 2
+l 81.14 = 147.54 = S2textoHxg
+
+=== p16-size
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p16-size-eo
+@@ 29 1
+@@ 33 1
+--- !office < p16-size-eo
+@@ 7 1
+l 45.72 = 114.03 = Cab3
+
+=== p16-titlepg-r1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headerfirst.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Primeira </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>1</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:hdr>
+--- word/_rels/headerfirst.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml < p16-r2-even-none-eo
+@@ 11 1
+<Override PartName="/word/headerfirst.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < p16-r2-even-none-eo
+@@ 6 1
+<Relationship Id="rId_header_first" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="headerfirst.xml"/>
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = a16-evenPage-s1-eo
+--- word/document.xml < p16-s1hdr-eo
+@@ 12 2
+@@ 31 1
+<w:headerReference w:type="first" r:id="rId_header_first"/>
+@@ 38 0
+<w:titlePg/>
+--- !office < p16-r2-even-s2-eo
+@@ 7 1
+l 45.72 = 134.86 = Primeira1
+
+=== p16-titlepg
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headerfirst.xml = p16-titlepg-r1
+--- word/_rels/headerfirst.xml.rels = p16-titlepg-r1
+--- word/footerdefault.xml = p16-r2-even-none-eo
+--- word/_rels/footerdefault.xml.rels = p16-numpages-s1
+--- [Content_Types].xml = p16-titlepg-r1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = p16-titlepg-r1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < p16-titlepg-r1
+@@ 34 1
+--- !office < p16-titlepg-r1
+@@ 7 1
+l 45.72 = 134.91 = Primeira3
+
+=== p2-a16-even-s1-eo-c12
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-4
+@@ 5 0
+<w:evenAndOddHeaders/>
+--- word/document.xml = a16-evenPage-s1-eo
+--- !office < p16-r2-even-s2-eo
+@@ 6 1
+
+=== p2-a16-even-s1-eo-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-2
+@@ 5 0
+<w:evenAndOddHeaders/>
+--- word/document.xml = a16-evenPage-s1-eo
+--- !office = p2-a16-even-s1-eo-c12
+
+=== p2-a16-odd-none-c12
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = a16-oddPage-snone
+--- !office < p16-titlepg
+@@ 7 1
+l 45.72 = 114.03 = Cab3
+
+=== p2-a16-odd-none-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = a16-oddPage-snone
+--- !office = p2-a16-odd-none-c12
+
+=== p2-a16-odd-s1-eo-c12
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = p2-a16-even-s1-eo-c12
+--- word/document.xml = a16-oddPage-s1-eo
+--- !office < p2-a16-odd-none-c12
+@@ 7 1
+l 45.72 = 113.98 = Cab1
+
+=== p2-a16-odd-s1-eo-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = p2-a16-even-s1-eo-c14
+--- word/document.xml = a16-oddPage-s1-eo
+--- !office = p2-a16-odd-s1-eo-c12
+
+=== p2-a16-odd-s2-c12
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = a16-oddPage-s2
+--- !office < p2-a16-odd-none-c12
+@@ 6 1
+
+=== p2-a16-odd-s2-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = a16-oddPage-s2
+--- !office = p2-a16-odd-s2-c12
+
+=== w-cont-r1-eo-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-10
+@@ 5 0
+<w:evenAndOddHeaders/>
+--- word/document.xml < p16-s1hdr-eo
+@@ 6 1
+<w:t xml:space="preserve">pagina 1 Hxg</w:t>
+@@ 11 0
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+@@ 12 2
+@+ 30 2
+@@ 15 1
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+@@ 21 1
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@@ 26 1
+<w:t xml:space="preserve">pagina 2 Hxg</w:t>
+@@ 29 0
+<w:p>
+<w:pPr>
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@+ 7 4
+<w:pageBreakBefore/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">pagina 3 Hxg</w:t>
+@+ 7 4
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+</w:r>
+</w:p>
+@@ 32 2
+<w:type w:val="continuous"/>
+@@ 35 1
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office < ms-r2-mm
+@@ 9 0
+l 144.38 85.1 149.36 = pagina2Hxg
+l 157.1 185.09 502.36 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 169.7 = 470.23 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 182.42 = 461 = atendimentoinformaçãoasemàperíododadoscontrato
+l 195.02 = 393.26 = procedimentoosdeéempresasegurança.
+@@ 10 2
+l 45.72 56.64 82.53 = Par2
+l 81.12 = 120.89 = pagina3Hxg
+@@ 16 7
+
+=== w-cont-r1-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < w-cont-r1-eo-mm
+@@ 3 1
+--- word/document.xml = w-cont-r1-eo-mm
+--- !office < w-cont-r1-eo-mm
+@@ 15 6
+l 45.72 85.1 110.97 = Par2
+l 81.12 = 149.36 = pagina3Hxg
+l 93.86 105.14 422.41 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 390.28 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 381.05 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 313.31 = procedimentoosdeéempresasegurança.
+
+=== w-cont-r1-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = w-cont-r1-eo-mm
+--- !office < w-cont-r1-eo-mm
+@@ 15 1
+l 45.72 56.64 85.53 = Cab2
+
+=== w-cont-r1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-cont-r1-eo-mm
+--- !office < w-cont-r1-eo
+@@ 15 1
+l 45.72 85.1 113.97 = Cab2
+
+=== w-mid4-odd-eo-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo-mm
+--- word/document.xml < w-cont-r1-eo-mm
+@@ 35 0
+@+ 13 5
+<w:pgNumType w:start="4"/>
+@+ 64 3
+@@ 41 3
+@@ 60 1
+<w:type w:val="oddPage"/>
+@@ 63 1
+--- !office < w-cont-r1-mm
+@@ 9 5
+@@ 15 2
+l 45.72 56.64 82.76 = Par4
+l 81.12 = 120.89 = pagina2Hxg
+@@ 21 0
+page 595.32 841.92
+l 45.72 85.1 114.05 = Cab5
+l 81.12 = 149.36 = pagina3Hxg
+@+ 5 4
+
+=== w-mid4-odd-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo
+--- word/document.xml = w-mid4-odd-eo-mm
+--- !office < w-cont-r1
+@@ 9 5
+@@ 15 2
+l 45.72 85.1 111.2 = Par4
+l 81.12 = 149.36 = pagina2Hxg
+@@ 21 0
+page 595.32 841.92
+l 45.72 85.1 114.05 = Cab5
+l 81.12 = 149.36 = pagina3Hxg
+@+ 5 4
+
+=== w-mid4-odd-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = w-mid4-odd-eo-mm
+--- !office < w-mid4-odd-eo-mm
+@@ 10 1
+l 45.72 56.64 85.76 = Cab4
+
+=== w-mid4-odd
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-mid4-odd-eo-mm
+--- !office < w-mid4-odd-eo
+@@ 10 1
+l 45.72 85.1 114.2 = Cab4
+
+=== w-mid5-even-r2-eo-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo-mm
+--- word/document.xml < w-mid4-odd-eo-mm
+@@ 40 1
+<w:pgNumType w:start="5"/>
+@@ 66 1
+<w:type w:val="evenPage"/>
+@@ 69 0
+<w:pgNumType w:start="2"/>
+--- !office < w-cont-r1-eo-mm
+@@ 9 5
+page 595.32 841.92
+page 595.32 841.92
+l 45.72 85.1 114.05 = Cab5
+l 81.12 = 149.36 = pagina2Hxg
+@+ 5 4
+
+=== w-mid5-even-r2-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo
+--- word/document.xml = w-mid5-even-r2-eo-mm
+--- !office < w-cont-r1-eo
+@@ 9 5
+page 595.32 841.92
+page 595.32 841.92
+l 45.72 85.1 114.05 = Cab5
+l 81.12 = 149.36 = pagina2Hxg
+@+ 5 4
+
+=== w-mid5-even-r2-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = w-mid5-even-r2-eo-mm
+--- !office < w-mid5-even-r2-eo-mm
+@@ 18 1
+l 45.72 56.64 85.53 = Cab2
+
+=== w-mid5-even-r2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-mid5-even-r2-eo-mm
+--- !office < w-mid4-odd
+@@ 10 1
+l 45.72 85.1 114.05 = Cab5
+@@ 17 1
+l 45.72 85.1 113.97 = Cab2
+
+=== w-mid5-odd-eo-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo-mm
+--- word/document.xml < w-mid4-odd-eo-mm
+@@ 40 1
+<w:pgNumType w:start="5"/>
+--- !office < w-mid5-even-r2-eo
+@@ 18 1
+page 595.32 841.92
+l 45.72 85.1 113.97 = Cab7
+@@ 20 4
+@+ 13 4
+
+=== w-mid5-odd-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo
+--- word/document.xml = w-mid5-odd-eo-mm
+--- !office = w-mid5-odd-eo-mm
+
+=== w-mid5-odd-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = w-mid5-odd-eo-mm
+--- !office = w-mid5-odd-eo-mm
+
+=== w-mid5-odd
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-mid5-odd-eo-mm
+--- !office < w-mid5-even-r2
+@@ 17 1
+page 595.32 841.92
+l 45.72 85.1 113.97 = Cab7
+@@ 19 4
+@+ 12 4
+
+=== w-odd-s2-eo-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo-mm
+--- word/document.xml < w-mid5-even-r2-eo-mm
+@@ 35 9
+@@ 49 14
+@@ 66 1
+<w:type w:val="oddPage"/>
+--- !office < w-mid5-odd-eo-mm
+@@ 11 1
+l 45.72 85.1 114.03 = Cab3
+@@ 13 8
+
+=== w-odd-s2-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo
+--- word/document.xml = w-odd-s2-eo-mm
+--- !office = w-odd-s2-eo-mm
+
+=== w-odd-s2-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = w-odd-s2-eo-mm
+--- !office = w-odd-s2-eo-mm
+
+=== w-odd-s2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-odd-s2-eo-mm
+--- !office < w-mid5-odd
+@@ 10 1
+l 45.72 85.1 114.03 = Cab3
+@@ 12 8
+
+=== w-r1-eo-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo-mm
+--- word/document.xml < w-cont-r1-eo-mm
+@@ 60 1
+--- !office < w-mid5-even-r2-eo-mm
+@@ 11 1
+l 45.72 85.1 113.98 = Cab1
+
+=== w-r1-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo
+--- word/document.xml = w-r1-eo-mm
+--- !office < w-mid5-even-r2-eo
+@@ 11 1
+l 45.72 85.1 113.98 = Cab1
+
+=== w-r1-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = w-r1-eo-mm
+--- !office = ms-r1-mm
+
+=== w-r1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-r1-eo-mm
+--- !office = ms-r1
+
+=== w-r2-s1r2-eo-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo-mm
+--- word/document.xml < w-r1-eo-mm
+@@ 18 0
+<w:pgNumType w:start="2"/>
+@@ 62 1
+--- !office < w-r1-eo-mm
+@@ 3 7
+l 45.72 56.64 82.53 11.04 Par2
+l 81.12 = 120.89 = pagina1Hxg
+@+ 20 4
+@@ 11 1
+l 45.72 85.1 114.03 = Cab3
+@@ 18 1
+l 45.72 56.64 82.76 = Par4
+
+=== w-r2-s1r2-eo
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = w-cont-r1-eo
+--- word/document.xml = w-r2-s1r2-eo-mm
+--- !office < w-r1-eo
+@@ 3 1
+l 45.72 85.1 110.97 11.04 Par2
+@@ 5 5
+@+ 20 4
+@@ 11 1
+l 45.72 85.1 114.03 = Cab3
+@@ 18 1
+l 45.72 85.1 111.2 = Par4
+
+=== w-r2-s1r2-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = w-r2-s1r2-eo-mm
+--- !office = ms-s2cont-mm
+
+=== w-r2-s1r2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-r2-s1r2-eo-mm
+--- !office = ms-s2cont
+
+=== w5-r1-eo-c12
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-4
+@@ 4 0
+<w:evenAndOddHeaders/>
+--- word/document.xml = w-r1-eo-mm
+--- !office < w-r1-eo
+@@ 5 4
+@+ 20 4
+@@ 13 7
+@@ 24 0
+@+ 17 3
+@+ 13 4
+
+=== w5-r1-eo-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-2
+@@ 4 0
+<w:evenAndOddHeaders/>
+--- word/document.xml = w-r1-eo-mm
+--- !office = w5-r1-eo-c12
+
+=== w5-r1-mm-c12
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-4
+@@ 3 0
+<w:mirrorMargins/>
+--- word/document.xml = w-r1-eo-mm
+--- !office < w5-r1-eo-c12
+@@ 18 6
+l 45.72 56.64 85.53 = Cab2
+l 81.12 = 120.89 = pagina3Hxg
+l 93.86 156.62 473.89 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 441.76 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 432.53 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 364.79 = procedimentoosdeéempresasegurança.
+
+=== w5-r1-mm-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = a16-evenPage-s1-eo
+--- word/headereven.xml = a16-evenPage-s1-eo
+--- word/_rels/headereven.xml.rels = a16-evenPage-s1-eo
+--- [Content_Types].xml = a16-evenPage-s1-eo
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = a16-evenPage-s1-eo
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-9
+--- word/document.xml = w-r1-eo-mm
+--- !office = w5-r1-mm-c12

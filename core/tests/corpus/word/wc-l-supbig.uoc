@@ -1,0 +1,392 @@
+uo-corpus 1
+
+=== supbig-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">H</w:t>
+</w:r>
+@+ 5 4
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+<w:t xml:space="preserve">x</w:t>
+@+ 11 5
+@+ 9 7
+<w:vertAlign w:val="subscript"/>
+@+ 17 3
+</w:p>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="50"/>
+<w:szCs w:val="50"/>
+@+ 24 5
+@+ 39 2
+@+ 16 6
+@+ 39 9
+@+ 31 8
+<w:sz w:val="61"/>
+<w:szCs w:val="61"/>
+@+ 56 5
+@+ 71 2
+@+ 48 6
+@+ 71 9
+@+ 63 8
+<w:sz w:val="90"/>
+<w:szCs w:val="90"/>
+@+ 88 5
+@+ 103 2
+@+ 80 6
+@+ 103 9
+@+ 95 8
+<w:sz w:val="116"/>
+<w:szCs w:val="116"/>
+@+ 120 5
+@+ 135 2
+@+ 112 6
+@+ 135 9
+@+ 127 8
+<w:sz w:val="144"/>
+<w:szCs w:val="144"/>
+@+ 152 5
+@+ 167 2
+@+ 144 6
+@+ 167 9
+@+ 159 8
+<w:sz w:val="200"/>
+<w:szCs w:val="200"/>
+@+ 184 5
+@+ 199 2
+@+ 176 6
+@+ 199 9
+@+ 191 8
+<w:sz w:val="300"/>
+<w:szCs w:val="300"/>
+@+ 216 5
+@+ 231 2
+@+ 208 6
+@+ 231 9
+@+ 223 8
+<w:sz w:val="400"/>
+<w:szCs w:val="400"/>
+@+ 248 5
+@+ 263 2
+@+ 240 6
+@+ 263 9
+@+ 255 8
+<w:sz w:val="500"/>
+<w:szCs w:val="500"/>
+@+ 280 5
+@+ 295 2
+@+ 272 6
+@+ 295 9
+@+ 287 8
+<w:sz w:val="800"/>
+<w:szCs w:val="800"/>
+@+ 312 5
+@+ 327 2
+@+ 304 6
+@+ 327 9
+@+ 319 5
+<w:sectPr>
+<w:pgSz w:w="31680" w:h="31680"/>
+<w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !glyphs
+page
+H 36
+x 53.28
+Hx 61.08 1728
+H 36
+x 54
+Hx 62.04 1800
+H 36
+x 57.96
+Hx 68.04 2196
+H 36
+x 68.52
+Hx 83.28 3252
+H 36
+x 77.88
+Hx 96.72 4188
+H 36
+x 87.96
+Hx 111.48 5198
+H 36
+x 108.24
+Hx 140.76 7226
+H 36
+x 144.36
+Hx 193.1 10836
+H 36
+x 180.5
+Hx 245.54 14448
+H 36
+x 216.62
+Hx 297.86 18060
+page
+H 36
+x 324.86
+Hx 455.06 28887
+--- !office
+look
+page 1584 1584
+l 58.56 36 51.41 24 H
+l 50.04 53.28 60.91 15.48 x
+l 58.56 61.08 85.99 24 Hx
+l 87.12 36 52.02 24.96 H
+l 78.6 54 61.87 15.96 x
+l 87.12 62.04 87.91 24.96 Hx
+l 120.96 36 55.57 30.48 H
+l 110.4 57.96 67.84 20.04 x
+l 120.96 68.04 99.88 30.48 Hx
+l 169.7 36 64.89 45 H
+l 154.2 68.52 83.07 29.52 x
+l 169.7 83.28 130.35 45 Hx
+l 233.66 36 73.21 57.96 H
+l 213.14 77.88 96.4 37.56 x
+l 233.66 96.72 157.12 57.96 Hx
+l 313.46 36 82.22 72 H
+l 288.5 87.96 111.15 47.04 x
+l 313.46 111.48 186.65 72 Hx
+l 422.54 36 100.17 99.96 H
+l 387.98 108.24 140.3 65.04 x
+l 422.54 140.76 245.08 99.96 Hx
+l 584.33 36 132.3 150 H
+l 531.77 144.36 192.46 97.56 x
+l 584.33 193.1 349.56 150 Hx
+l 803.81 36 164.44 200.06 H
+l 733.85 180.5 244.57 129.96 x
+l 803.81 245.54 454.09 200.06 Hx
+l 1080.79 36 196.49 249.98 H
+l 993.31 216.62 296.73 162.5 x
+l 1080.79 297.86 558.57 249.98 Hx
+page 1584 1584
+l 411.26 36 292.79 399.98 H
+l 272.3 324.86 453.31 260.54 x
+l 411.26 455.06 872.38 399.98 Hx
+
+=== supbig-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = supbig-arial
+--- !glyphs
+page
+H 36
+x 51
+Hx 57.72 1500
+H 36
+x 51.6
+Hx 58.56 1560
+H 36
+x 54.96
+Hx 63.6 1896
+H 36
+x 64.08
+Hx 76.92 2796
+H 36
+x 72.12
+Hx 88.44 3612
+H 36
+x 80.88
+Hx 101.28 4476
+H 36
+x 98.28
+Hx 126.48 6230
+H 36
+x 129.48
+Hx 171.74 9348
+H 36
+x 160.56
+Hx 216.86 12456
+H 36
+x 191.78
+Hx 262.22 15576
+page
+H 36
+x 285.26
+Hx 398.06 24927
+--- !office
+look
+page 1584 1584
+l 58.8 36 48.94 24 H
+l 50.76 51 57.38 15.48 x
+l 58.8 57.72 79.1 24 Hx
+l 89.04 36 49.45 24.96 H
+l 80.04 51.6 58.18 15.96 x
+l 89.04 58.56 80.74 24.96 Hx
+l 124.8 36 52.43 30.48 H
+l 114.84 54.96 63.22 20.04 x
+l 124.8 63.6 90.82 30.48 Hx
+l 175.82 36 60.26 45 H
+l 160.82 64.08 76.24 29.52 x
+l 175.82 76.92 117.04 45 Hx
+l 243.14 36 67.24 57.96 H
+l 224.18 72.12 87.59 37.56 x
+l 243.14 88.44 140.03 57.96 Hx
+l 327.26 36 74.81 72 H
+l 303.74 80.88 100.26 47.04 x
+l 327.26 101.28 165.42 72 Hx
+l 441.86 36 89.88 99.96 H
+l 408.86 98.28 125.08 65.04 x
+l 441.86 126.48 215.58 99.96 Hx
+l 611.57 36 116.85 150 H
+l 561.53 129.48 169.67 97.56 x
+l 611.57 171.74 305.41 150 Hx
+l 842.35 36 143.83 200.06 H
+l 775.37 160.56 214.1 129.96 x
+l 842.35 216.86 394.96 200.06 Hx
+l 1134.19 36 170.74 249.98 H
+l 1050.67 191.78 258.73 162.5 x
+l 1134.19 262.22 484.93 249.98 Hx
+page 1584 1584
+l 416.9 36 251.59 399.98 H
+l 283.94 285.26 392.6 260.54 x
+l 416.9 398.06 754.67 399.98 Hx
+
+=== supbig-cambria
+@ why engine: a subscript of Cambria after large letters is 65 % of the text, 60 % in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = supbig-arial
+--- !glyphs
+page
+H 36
+xH 52.44 744
+x 76.44
+H 36
+xH 53.16 768
+x 78
+H 36
+xH 56.88 972
+x 87.48
+H 36
+xH 66.84 1428
+x 111.96
+H 36
+x 75.84
+Hx 92.76 3984
+H 36
+x 85.44
+Hx 106.2 4944
+H 36
+x 104.64
+Hx 133.68 6866
+H 36
+x 138.96
+Hx 182.54 10296
+H 36
+x 173.3
+Hx 231.26 13728
+H 36
+x 207.62
+Hx 280.1 17160
+page
+H 36
+x 310.58
+Hx 426.62 27459
+--- !office
+look
+page 1584 1584
+l 58.8 36 51.05 24 H
+l 52.8 52.44 74.93 = xH
+l 60.84 76.44 83.75 15.48 x
+l 87.84 36 51.65 24.96 H
+l 81.84 53.16 76.49 = xH
+l 89.88 78 85.53 15.96 x
+l 122.52 36 55.11 30.48 H
+l 114.96 56.88 85.71 = xH
+l 124.56 87.48 96.94 20.04 x
+l 171.98 36 64.22 45 H
+l 160.94 66.84 109.34 = xH
+l 175.46 111.96 125.89 29.52 x
+l 237.14 36 72.34 57.96 H
+l 215.18 75.84 92.38 35.04 x
+l 237.14 92.76 149.14 57.96 Hx
+l 318.38 36 81.14 72 H
+l 290.9 85.44 105.72 42.96 x
+l 318.38 106.2 175.92 72 Hx
+l 429.38 36 98.67 99.96 H
+l 391.34 104.64 132.96 60 x
+l 429.38 133.68 230.66 99.96 Hx
+l 594.17 36 130.05 150 H
+l 537.17 138.96 181.44 90 x
+l 594.17 182.54 327.98 150 Hx
+l 817.61 36 161.44 200.06 H
+l 741.65 173.3 229.94 120 x
+l 817.61 231.26 425.18 200.06 Hx
+l 1099.51 36 192.74 249.98 H
+l 1004.47 207.62 278.42 150 x
+l 1099.51 280.1 522.5 249.98 Hx
+page 1584 1584
+l 416.06 36 286.79 399.98 H
+l 264.02 310.58 423.87 240.02 x
+l 416.06 426.62 814.5 399.98 Hx
+
+=== supbig-timesnewroman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = supbig-arial
+--- !glyphs = supbig-arial
+--- !office
+look
+page 1584 1584
+l 58.44 36 52.85 24 H
+l 49.92 53.28 60.83 15.48 x
+l 58.44 61.08 85.91 24 Hx
+l 87 36 53.52 24.96 H
+l 78 54 61.79 15.96 x
+l 87 62.04 87.83 24.96 Hx
+l 120.84 36 57.4 30.48 H
+l 110.28 57.96 67.74 20.04 x
+l 120.84 68.04 99.78 30.48 Hx
+l 169.46 36 67.59 45 H
+l 153.96 68.52 82.93 29.52 x
+l 169.46 83.28 130.21 45 Hx
+l 233.3 36 76.69 57.96 H
+l 212.78 77.88 96.21 37.56 x
+l 233.3 96.72 156.93 57.96 Hx
+l 313.1 36 86.54 72 H
+l 288.14 87.96 110.92 47.04 x
+l 313.1 111.48 186.42 72 Hx
+l 422.06 36 106.17 99.96 H
+l 387.02 108.24 139.98 65.04 x
+l 422.06 140.76 244.76 99.96 Hx
+l 583.73 36 141.3 150 H
+l 530.69 144.36 191.97 97.56 x
+l 583.73 193.1 349.07 150 Hx
+l 802.85 36 176.44 200.06 H
+l 732.29 180.5 243.92 129.96 x
+l 802.85 245.54 453.44 200.06 Hx
+l 1079.59 36 211.49 249.98 H
+l 991.03 216.62 295.92 162.5 x
+l 1079.59 297.86 557.76 249.98 Hx
+page 1584 1584
+l 409.46 36 316.79 399.98 H
+l 267.98 324.86 452 260.54 x
+l 409.46 455.06 871.07 399.98 Hx

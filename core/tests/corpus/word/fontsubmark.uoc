@@ -1,0 +1,609 @@
+uo-corpus 1
+
+=== fsm-arial
+@ needs-font Sakkal Majalla
+--- word/fontTable.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:font w:name="ZzAuto Zero">
+<w:panose1 w:val="00000000000000000000"/>
+<w:charset w:val="00"/>
+<w:family w:val="auto"/>
+<w:pitch w:val="variable"/>
+</w:font>
+<w:font w:name="ZzSwiss">
+<w:panose1 w:val="020B0502030000000004"/>
+<w:charset w:val="00"/>
+<w:family w:val="swiss"/>
+@+ 7 2
+<w:font w:name="ZzRoman">
+<w:charset w:val="00"/>
+<w:family w:val="roman"/>
+@+ 13 2
+<w:font w:name="ZzAuto Sig">
+@+ 4 4
+<w:sig w:usb0="A00020FF" w:usb1="C000205B" w:usb2="00000000" w:usb3="00000000" w:csb0="000001D3" w:csb1="00000000"/>
+</w:font>
+<w:font w:name="ZzAuto SigLatin">
+@+ 21 4
+<w:sig w:usb0="00000003" w:usb1="00000000" w:usb2="00000000" w:usb3="00000000" w:csb0="00000001" w:csb1="00000000"/>
+</w:font>
+<w:font w:name="ZzAuto SigArab">
+@+ 28 4
+<w:sig w:usb0="00002003" w:usb1="00000000" w:usb2="00000000" w:usb3="00000000" w:csb0="00000041" w:csb1="00000000"/>
+</w:font>
+<w:font w:name="ZzSwiss Sig">
+@+ 10 4
+@+ 25 2
+<w:font w:name="ZzRoman Sig">
+@+ 16 3
+@+ 46 2
+</w:fonts>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-1
+@@ 5 5
+@@ 11 5
+<w:t xml:space="preserve">Inicio Hxg</w:t>
+@@ 20 5
+@@ 26 0
+<w:rFonts w:ascii="ZzAuto Zero" w:hAnsi="ZzAuto Zero" w:cs="ZzAuto Zero"/>
+@@ 29 2
+</w:pPr>
+@@ 34 5
+@@ 40 0
+<w:rFonts w:ascii="ZzAuto Zero" w:hAnsi="ZzAuto Zero" w:cs="ZzAuto Zero"/>
+@@ 43 2
+</w:pPr>
+@@ 48 5
+@@ 54 0
+<w:rFonts w:ascii="ZzAuto Zero" w:hAnsi="ZzAuto Zero" w:cs="ZzAuto Zero"/>
+@@ 57 1
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 62 5
+@@ 68 0
+<w:rFonts w:ascii="ZzAuto Zero" w:hAnsi="ZzAuto Zero" w:cs="ZzAuto Zero"/>
+@@ 71 8
+@@ 82 0
+<w:rFonts w:ascii="ZzAuto Zero" w:hAnsi="ZzAuto Zero" w:cs="ZzAuto Zero"/>
+@@ 85 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 90 5
+@@ 96 0
+<w:rFonts w:ascii="ZzAuto Zero" w:hAnsi="ZzAuto Zero" w:cs="ZzAuto Zero"/>
+@@ 99 8
+@@ 110 0
+<w:rFonts w:ascii="ZzAuto Zero" w:hAnsi="ZzAuto Zero" w:cs="ZzAuto Zero"/>
+@@ 113 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 117 5
+@@ 123 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 132 5
+@@ 138 0
+<w:rFonts w:ascii="ZzSwiss" w:hAnsi="ZzSwiss" w:cs="ZzSwiss"/>
+@@ 141 2
+</w:pPr>
+@@ 146 5
+@@ 152 0
+<w:rFonts w:ascii="ZzSwiss" w:hAnsi="ZzSwiss" w:cs="ZzSwiss"/>
+@@ 155 2
+</w:pPr>
+@@ 160 5
+@@ 166 0
+<w:rFonts w:ascii="ZzSwiss" w:hAnsi="ZzSwiss" w:cs="ZzSwiss"/>
+@@ 169 1
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 174 5
+@@ 180 0
+<w:rFonts w:ascii="ZzSwiss" w:hAnsi="ZzSwiss" w:cs="ZzSwiss"/>
+@@ 183 8
+@@ 194 0
+<w:rFonts w:ascii="ZzSwiss" w:hAnsi="ZzSwiss" w:cs="ZzSwiss"/>
+@@ 197 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 202 5
+@@ 208 0
+<w:rFonts w:ascii="ZzSwiss" w:hAnsi="ZzSwiss" w:cs="ZzSwiss"/>
+@@ 211 8
+@@ 222 0
+<w:rFonts w:ascii="ZzSwiss" w:hAnsi="ZzSwiss" w:cs="ZzSwiss"/>
+@@ 225 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 229 5
+@@ 235 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 244 5
+@@ 250 0
+<w:rFonts w:ascii="ZzRoman" w:hAnsi="ZzRoman" w:cs="ZzRoman"/>
+@@ 253 2
+</w:pPr>
+@@ 258 5
+@@ 264 0
+<w:rFonts w:ascii="ZzRoman" w:hAnsi="ZzRoman" w:cs="ZzRoman"/>
+@@ 267 2
+</w:pPr>
+@@ 272 5
+@@ 278 0
+<w:rFonts w:ascii="ZzRoman" w:hAnsi="ZzRoman" w:cs="ZzRoman"/>
+@@ 281 1
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 286 5
+@@ 292 0
+<w:rFonts w:ascii="ZzRoman" w:hAnsi="ZzRoman" w:cs="ZzRoman"/>
+@@ 295 8
+@@ 306 0
+<w:rFonts w:ascii="ZzRoman" w:hAnsi="ZzRoman" w:cs="ZzRoman"/>
+@@ 309 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 314 5
+@@ 320 0
+<w:rFonts w:ascii="ZzRoman" w:hAnsi="ZzRoman" w:cs="ZzRoman"/>
+@@ 323 8
+@@ 334 0
+<w:rFonts w:ascii="ZzRoman" w:hAnsi="ZzRoman" w:cs="ZzRoman"/>
+@@ 337 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 356 5
+@@ 362 0
+<w:rFonts w:ascii="ZzAuto Sig" w:hAnsi="ZzAuto Sig" w:cs="ZzAuto Sig"/>
+@@ 365 2
+</w:pPr>
+@@ 370 5
+@@ 376 0
+<w:rFonts w:ascii="ZzAuto Sig" w:hAnsi="ZzAuto Sig" w:cs="ZzAuto Sig"/>
+@@ 379 2
+</w:pPr>
+@@ 384 5
+@@ 390 0
+<w:rFonts w:ascii="ZzAuto Sig" w:hAnsi="ZzAuto Sig" w:cs="ZzAuto Sig"/>
+@@ 393 1
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 398 5
+@@ 404 0
+<w:rFonts w:ascii="ZzAuto Sig" w:hAnsi="ZzAuto Sig" w:cs="ZzAuto Sig"/>
+@@ 407 8
+@@ 418 0
+<w:rFonts w:ascii="ZzAuto Sig" w:hAnsi="ZzAuto Sig" w:cs="ZzAuto Sig"/>
+@@ 421 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 426 5
+@@ 432 0
+<w:rFonts w:ascii="ZzAuto Sig" w:hAnsi="ZzAuto Sig" w:cs="ZzAuto Sig"/>
+@@ 435 8
+@@ 446 0
+<w:rFonts w:ascii="ZzAuto Sig" w:hAnsi="ZzAuto Sig" w:cs="ZzAuto Sig"/>
+@@ 449 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 468 5
+@@ 474 0
+<w:rFonts w:ascii="ZzAuto SigLatin" w:hAnsi="ZzAuto SigLatin" w:cs="ZzAuto SigLatin"/>
+@@ 477 2
+</w:pPr>
+@@ 482 5
+@@ 488 0
+<w:rFonts w:ascii="ZzAuto SigLatin" w:hAnsi="ZzAuto SigLatin" w:cs="ZzAuto SigLatin"/>
+@@ 491 2
+</w:pPr>
+@@ 496 5
+@@ 502 0
+<w:rFonts w:ascii="ZzAuto SigLatin" w:hAnsi="ZzAuto SigLatin" w:cs="ZzAuto SigLatin"/>
+@@ 505 1
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 510 5
+@@ 516 0
+<w:rFonts w:ascii="ZzAuto SigLatin" w:hAnsi="ZzAuto SigLatin" w:cs="ZzAuto SigLatin"/>
+@@ 519 8
+@@ 530 0
+<w:rFonts w:ascii="ZzAuto SigLatin" w:hAnsi="ZzAuto SigLatin" w:cs="ZzAuto SigLatin"/>
+@@ 533 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 538 5
+@@ 544 0
+<w:rFonts w:ascii="ZzAuto SigLatin" w:hAnsi="ZzAuto SigLatin" w:cs="ZzAuto SigLatin"/>
+@@ 547 8
+@@ 558 0
+<w:rFonts w:ascii="ZzAuto SigLatin" w:hAnsi="ZzAuto SigLatin" w:cs="ZzAuto SigLatin"/>
+@@ 561 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 565 5
+@@ 571 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 580 5
+@@ 586 0
+<w:rFonts w:ascii="ZzAuto SigArab" w:hAnsi="ZzAuto SigArab" w:cs="ZzAuto SigArab"/>
+@@ 589 2
+</w:pPr>
+@@ 594 5
+@@ 600 0
+<w:rFonts w:ascii="ZzAuto SigArab" w:hAnsi="ZzAuto SigArab" w:cs="ZzAuto SigArab"/>
+@@ 603 2
+</w:pPr>
+@@ 608 5
+@@ 614 0
+<w:rFonts w:ascii="ZzAuto SigArab" w:hAnsi="ZzAuto SigArab" w:cs="ZzAuto SigArab"/>
+@@ 617 1
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 622 5
+@@ 628 0
+<w:rFonts w:ascii="ZzAuto SigArab" w:hAnsi="ZzAuto SigArab" w:cs="ZzAuto SigArab"/>
+@@ 631 8
+@@ 642 0
+<w:rFonts w:ascii="ZzAuto SigArab" w:hAnsi="ZzAuto SigArab" w:cs="ZzAuto SigArab"/>
+@@ 645 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 650 5
+@@ 656 0
+<w:rFonts w:ascii="ZzAuto SigArab" w:hAnsi="ZzAuto SigArab" w:cs="ZzAuto SigArab"/>
+@@ 659 8
+@@ 670 0
+<w:rFonts w:ascii="ZzAuto SigArab" w:hAnsi="ZzAuto SigArab" w:cs="ZzAuto SigArab"/>
+@@ 673 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 677 5
+@@ 683 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 692 5
+@@ 698 0
+<w:rFonts w:ascii="ZzSwiss Sig" w:hAnsi="ZzSwiss Sig" w:cs="ZzSwiss Sig"/>
+@@ 701 2
+</w:pPr>
+@@ 706 5
+@@ 712 0
+<w:rFonts w:ascii="ZzSwiss Sig" w:hAnsi="ZzSwiss Sig" w:cs="ZzSwiss Sig"/>
+@@ 715 2
+</w:pPr>
+@@ 720 5
+@@ 726 0
+<w:rFonts w:ascii="ZzSwiss Sig" w:hAnsi="ZzSwiss Sig" w:cs="ZzSwiss Sig"/>
+@@ 729 1
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 734 5
+@@ 740 0
+<w:rFonts w:ascii="ZzSwiss Sig" w:hAnsi="ZzSwiss Sig" w:cs="ZzSwiss Sig"/>
+@@ 743 8
+@@ 754 0
+<w:rFonts w:ascii="ZzSwiss Sig" w:hAnsi="ZzSwiss Sig" w:cs="ZzSwiss Sig"/>
+@@ 757 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 762 5
+@@ 768 0
+<w:rFonts w:ascii="ZzSwiss Sig" w:hAnsi="ZzSwiss Sig" w:cs="ZzSwiss Sig"/>
+@@ 771 8
+@@ 782 0
+<w:rFonts w:ascii="ZzSwiss Sig" w:hAnsi="ZzSwiss Sig" w:cs="ZzSwiss Sig"/>
+@@ 785 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 789 5
+@@ 795 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 804 5
+@@ 810 0
+<w:rFonts w:ascii="ZzRoman Sig" w:hAnsi="ZzRoman Sig" w:cs="ZzRoman Sig"/>
+@@ 813 2
+</w:pPr>
+@@ 818 5
+@@ 824 0
+<w:rFonts w:ascii="ZzRoman Sig" w:hAnsi="ZzRoman Sig" w:cs="ZzRoman Sig"/>
+@@ 827 2
+</w:pPr>
+@@ 832 5
+@@ 838 0
+<w:rFonts w:ascii="ZzRoman Sig" w:hAnsi="ZzRoman Sig" w:cs="ZzRoman Sig"/>
+@@ 841 1
+</w:pPr>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@@ 846 5
+@@ 852 0
+<w:rFonts w:ascii="ZzRoman Sig" w:hAnsi="ZzRoman Sig" w:cs="ZzRoman Sig"/>
+@@ 855 8
+@@ 866 0
+<w:rFonts w:ascii="ZzRoman Sig" w:hAnsi="ZzRoman Sig" w:cs="ZzRoman Sig"/>
+@@ 869 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 874 5
+@@ 880 0
+<w:rFonts w:ascii="ZzRoman Sig" w:hAnsi="ZzRoman Sig" w:cs="ZzRoman Sig"/>
+@@ 883 8
+@@ 894 0
+<w:rFonts w:ascii="ZzRoman Sig" w:hAnsi="ZzRoman Sig" w:cs="ZzRoman Sig"/>
+@@ 897 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+@@ 901 5
+@@ 907 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 132.75 11.04 InicioHxg
+l 134.18 = 130.95 = MeioHxg
+l 146.9 = 129.32 = TextoHxg
+l 160.34 = = = TextoHxg
+l 173.66 = 141.25 = DepoisHxg
+l 226.58 = 130.95 = MeioHxg
+l 239.3 = 129.32 = TextoHxg
+l 252.74 = = = TextoHxg
+l 266.09 = 141.25 = DepoisHxg
+l 317.45 = 130.95 = MeioHxg
+l 330.17 = 132.54 = TextoHxg
+l 343.13 = = = TextoHxg
+l 355.85 = 141.25 = DepoisHxg
+l 406.49 = 130.95 = MeioHxg
+l 419.09 = 134.67 = TextoHxg
+l 431.81 = = = TextoHxg
+l 444.43 = 141.25 = DepoisHxg
+l 497.35 = 130.95 = MeioHxg
+l 510.07 = 129.32 = TextoHxg
+l 523.51 = = = TextoHxg
+l 536.83 = 141.25 = DepoisHxg
+l 587.47 = 130.95 = MeioHxg
+l 600.07 = 134.67 = TextoHxg
+l 612.79 = = = TextoHxg
+l 625.42 = 141.25 = DepoisHxg
+l 676.06 = 130.95 = MeioHxg
+l 688.66 = 134.67 = TextoHxg
+l 701.38 = = = TextoHxg
+l 713.98 = 141.25 = DepoisHxg
+page 595.32 841.92
+l 81.12 = 130.95 = MeioHxg
+l 93.26 = 119.67 = TextoHxg
+l 108.62 = = = TextoHxg
+l 124.58 = 141.25 = DepoisHxg
+
+=== fsm-calibri
+@ needs-font Sakkal Majalla
+--- word/fontTable.xml = fsm-arial
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < @styles.xml-2
+@@ 7 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fsm-arial
+@@ 13 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 22 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 31 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 45 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 52 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 62 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 69 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 84 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 93 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 102 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 116 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 123 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 133 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 140 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 155 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 164 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 173 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 187 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 194 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 204 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 211 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 226 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 235 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 244 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 258 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 265 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 275 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 282 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 297 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 306 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 315 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 329 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 336 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 346 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 353 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 368 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 377 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 386 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 400 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 407 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 417 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 424 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 439 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 448 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 457 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 471 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 478 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 488 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 495 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 510 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 519 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 528 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 542 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 549 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 559 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 566 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 132.02 12 InicioHxg
+l 140.9 = 131.17 = MeioHxg
+l 155.54 = 133.21 = TextoHxg
+l 170.18 = = = TextoHxg
+l 184.82 = 139.21 = DepoisHxg
+l 243.38 = 131.17 = MeioHxg
+l 258.02 = 133.21 = TextoHxg
+l 272.69 = = = TextoHxg
+l 287.33 = 139.21 = DepoisHxg
+l 344.21 = 131.17 = MeioHxg
+l 358.85 = 136.75 = TextoHxg
+l 372.89 = = = TextoHxg
+l 387.05 = 139.21 = DepoisHxg
+l 443.11 = 131.17 = MeioHxg
+l 457.63 = 139.07 = TextoHxg
+l 471.43 = = = TextoHxg
+l 485.35 = 139.21 = DepoisHxg
+l 543.91 = 131.17 = MeioHxg
+l 558.55 = 133.21 = TextoHxg
+l 573.19 = = = TextoHxg
+l 587.83 = 139.21 = DepoisHxg
+l 643.9 = 131.17 = MeioHxg
+l 658.42 = 139.07 = TextoHxg
+l 672.22 = = = TextoHxg
+l 686.14 = 139.21 = DepoisHxg
+l 742.18 = 131.17 = MeioHxg
+l 756.82 = 139.07 = TextoHxg
+page 595.32 841.92
+l 82.08 = = = TextoHxg
+l 96.02 = 139.21 = DepoisHxg
+l 160.94 = 131.17 = MeioHxg
+l 174.86 = 122.76 = TextoHxg
+l 191.66 = = = TextoHxg
+l 209.18 = 139.21 = DepoisHxg

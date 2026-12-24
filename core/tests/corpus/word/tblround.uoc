@@ -1,0 +1,263 @@
+uo-corpus 1
+
+=== tblround-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Inicio Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Caso 1001 menos</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5000" w:type="pct"/>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="1700"/>
+<w:gridCol w:w="6804"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1001" w:type="pct"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+</w:rPr>
+<w:t xml:space="preserve">oooooooooociim</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3999" w:type="pct"/>
+</w:tcPr>
+<w:p>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Caso 1001 mais</w:t>
+@+ 12 23
+<w:t xml:space="preserve">oooooooooaamv</w:t>
+@+ 36 14
+<w:t xml:space="preserve">Caso 1001 frac</w:t>
+@+ 51 23
+<w:t xml:space="preserve">ooooooooooatxx</w:t>
+@+ 75 14
+<w:t xml:space="preserve">Caso 1002 menos</w:t>
+@+ 90 14
+<w:tcW w:w="1002" w:type="pct"/>
+@+ 105 8
+<w:t xml:space="preserve">ooooooooooabiv</w:t>
+@+ 114 5
+<w:tcW w:w="3998" w:type="pct"/>
+@+ 120 8
+<w:t xml:space="preserve">Caso 1002 mais</w:t>
+@+ 129 23
+<w:t xml:space="preserve">ooooooooooaacf</w:t>
+@+ 153 14
+<w:t xml:space="preserve">Caso 1002 frac</w:t>
+@+ 168 23
+<w:t xml:space="preserve">ooooooooooaatz</w:t>
+@+ 192 14
+<w:t xml:space="preserve">Caso 1009 menos</w:t>
+@+ 207 14
+<w:tcW w:w="1009" w:type="pct"/>
+@+ 222 8
+<w:t xml:space="preserve">ooooooooooaatv</w:t>
+@+ 231 5
+<w:tcW w:w="3991" w:type="pct"/>
+@+ 237 8
+<w:t xml:space="preserve">Caso 1009 mais</w:t>
+@+ 246 23
+<w:t xml:space="preserve">ooooooooobbcm</w:t>
+@+ 270 14
+<w:t xml:space="preserve">Caso 1009 frac</w:t>
+@+ 285 23
+<w:t xml:space="preserve">oooooooooooaej</w:t>
+@+ 309 14
+<w:t xml:space="preserve">Caso 1011 menos</w:t>
+@+ 324 14
+<w:tcW w:w="1011" w:type="pct"/>
+@+ 339 8
+<w:t xml:space="preserve">ooooooooooaarv</w:t>
+@+ 348 5
+<w:tcW w:w="3989" w:type="pct"/>
+@+ 354 8
+<w:t xml:space="preserve">Caso 1011 mais</w:t>
+@+ 363 23
+<w:t xml:space="preserve">ooooooooooaess</w:t>
+@+ 387 14
+<w:t xml:space="preserve">Caso 1011 frac</w:t>
+@+ 402 23
+<w:t xml:space="preserve">ooooooooooaary</w:t>
+@+ 426 14
+<w:t xml:space="preserve">Caso 1013 menos</w:t>
+@+ 441 14
+<w:tcW w:w="1013" w:type="pct"/>
+@+ 456 8
+<w:t xml:space="preserve">ooooooooooaccv</w:t>
+@+ 465 5
+<w:tcW w:w="3987" w:type="pct"/>
+@+ 471 8
+<w:t xml:space="preserve">Caso 1013 mais</w:t>
+@+ 480 23
+<w:t xml:space="preserve">ooooooooooaerv</w:t>
+@+ 504 14
+<w:t xml:space="preserve">Caso 1013 frac</w:t>
+@+ 519 23
+<w:t xml:space="preserve">ooooooooobbmy</w:t>
+@+ 543 14
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 124.03 9 InicioHxg
+l 89.66 = 157.83 = Caso1001menos
+l 102.02 = 160.95 11.04 oooooooooociim
+l 113.42 = 149.81 9 Caso1001mais
+l 125.78 = 155.88 11.04 oooooooooaam
+l 139.22 = 89.91 = v
+l 150.62 = 146.12 9 Caso1001frac
+l 162.98 = 161.4 11.04 ooooooooooatxx
+l 174.38 = 157.83 9 Caso1002menos
+l 186.74 = 161.56 11.04 ooooooooooabiv
+l 198.14 = 149.81 9 Caso1002mais
+l 210.5 = 158.07 11.04 ooooooooooaac
+l 223.94 = 88.58 = f
+l 235.34 = 146.12 9 Caso1002frac
+l 247.7 = 157.1 11.04 ooooooooooaat
+l 261.14 = 89.02 = z
+l 272.57 = 157.83 9 Caso1009menos
+l 284.93 = 162.14 11.04 ooooooooooaatv
+l 296.33 = 149.81 9 Caso1009mais
+l 308.69 = 153.25 11.04 ooooooooobbc
+l 322.13 = 93.13 = m
+l 333.53 = 146.12 9 Caso1009frac
+l 346.01 = 161.62 11.04 oooooooooooaej
+l 357.41 = 157.83 9 Caso1011menos
+l 369.77 = 162.41 11.04 ooooooooooaarv
+l 381.17 = 149.81 9 Caso1011mais
+l 393.53 = 157.84 11.04 ooooooooooaes
+l 406.97 = 88.98 = s
+l 418.37 = 146.12 9 Caso1011frac
+l 430.73 = 157.42 11.04 ooooooooooaar
+l 444.19 = 89.92 = y
+l 455.59 = 157.83 9 Caso1013menos
+l 467.95 = 162.49 11.04 ooooooooooaccv
+l 479.35 = 149.81 9 Caso1013mais
+l 491.71 = 157.63 11.04 ooooooooooaer
+l 505.15 = 89.91 = v
+l 516.55 = 146.12 9 Caso1013frac
+l 528.91 = 162.51 11.04 ooooooooobbmy
+l 540.31 = 118.04 9 FimHxg
+
+=== tblround-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tblround-c11
+@@ 35 1
+<w:t xml:space="preserve">oooooooooooaa</w:t>
+@@ 74 1
+<w:t xml:space="preserve">oooooooooagrw</w:t>
+@@ 113 1
+<w:t xml:space="preserve">ooooooooooaab</w:t>
+@@ 152 1
+<w:t xml:space="preserve">ooooooooooacjr</w:t>
+@@ 191 1
+<w:t xml:space="preserve">ooooooooooairx</w:t>
+@@ 230 1
+<w:t xml:space="preserve">oooooooobcmm</w:t>
+@@ 269 1
+<w:t xml:space="preserve">oooooooooobikt</w:t>
+@@ 308 1
+<w:t xml:space="preserve">oooooooooobizz</w:t>
+@@ 347 1
+<w:t xml:space="preserve">ooooooooobetw</w:t>
+@@ 386 1
+<w:t xml:space="preserve">ooooooooobkwz</w:t>
+@@ 425 1
+<w:t xml:space="preserve">oooooooooofiim</w:t>
+@@ 464 1
+<w:t xml:space="preserve">oooooooooobftz</w:t>
+@@ 503 1
+<w:t xml:space="preserve">oooooooooobbb</w:t>
+@@ 542 1
+<w:t xml:space="preserve">ooooooooooeikz</w:t>
+@@ 581 1
+<w:t xml:space="preserve">oooooooooobbb</w:t>
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 124.03 9 InicioHxg
+l 89.66 = 157.83 = Caso1001menos
+l 102.02 90.5 164.22 11.04 oooooooooooaa
+l 113.42 85.1 149.81 9 Caso1001mais
+l 125.78 90.5 156.92 11.04 oooooooooagr
+l 139.22 = 98.11 = w
+l 150.62 85.1 146.12 9 Caso1001frac
+l 162.98 90.5 164.44 11.04 ooooooooooaab
+l 174.38 85.1 157.83 9 Caso1002menos
+l 186.74 90.5 164.84 11.04 ooooooooooacjr
+l 198.14 85.1 149.81 9 Caso1002mais
+l 210.5 90.5 160.07 11.04 ooooooooooair
+l 223.94 = 95.05 = x
+l 235.34 85.1 146.12 9 Caso1002frac
+l 247.7 90.5 155.4 11.04 oooooooobcm
+l 261.14 = 98.53 = m
+l 272.57 85.1 157.83 9 Caso1009menos
+l 284.93 90.5 165.24 11.04 oooooooooobikt
+l 296.33 85.1 149.81 9 Caso1009mais
+l 308.69 90.5 160.8 11.04 oooooooooobiz
+l 322.13 = 94.42 = z
+l 333.53 85.1 146.12 9 Caso1009frac
+l 346.01 90.5 157.42 11.04 ooooooooobet
+l 359.33 = 98.11 = w
+l 370.73 85.1 157.83 9 Caso1011menos
+l 383.21 90.5 165.31 11.04 ooooooooobkwz
+l 394.61 85.1 149.81 9 Caso1011mais
+l 406.97 90.5 156.3 11.04 oooooooooofii
+l 420.41 = 98.53 = m
+l 431.81 85.1 146.12 9 Caso1011frac
+l 444.19 90.5 165.32 11.04 oooooooooobftz
+l 455.59 85.1 157.83 9 Caso1013menos
+l 467.95 90.5 165.39 11.04 oooooooooobbb
+l 479.35 85.1 149.81 9 Caso1013mais
+l 491.71 90.5 161.42 11.04 ooooooooooeik
+l 505.15 = 94.42 = z
+l 516.55 85.1 146.12 9 Caso1013frac
+l 528.91 90.5 165.39 11.04 oooooooooobbb
+l 540.31 85.1 118.04 9 FimHxg

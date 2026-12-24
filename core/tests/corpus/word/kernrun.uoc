@@ -1,0 +1,278 @@
+uo-corpus 1
+
+=== kr-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+@@ 61 1
+<w:style w:type="character" w:customStyle="1" w:styleId="CS1">
+<w:name w:val="cs1"/>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:ind w:right="4717"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+</w:rPr>
+<w:t xml:space="preserve">xo </w:t>
+</w:r>
+@+ 8 5
+<w:t xml:space="preserve">Ao </w:t>
+@+ 14 6
+@+ 13 14
+@+ 13 28
+@+ 41 28
+<w:t xml:space="preserve">fim</w:t>
+@+ 91 6
+<w:t xml:space="preserve"> linha seguinte</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:ind w:right="4788"/>
+@+ 7 6
+<w:t xml:space="preserve">xA</w:t>
+@+ 98 6
+<w:t xml:space="preserve"> xo </w:t>
+@+ 117 6
+@+ 116 14
+@+ 116 28
+@+ 144 28
+@+ 97 12
+<w:ind w:right="5021"/>
+@+ 110 13
+<w:t xml:space="preserve">Vo </w:t>
+@+ 180 13
+@+ 226 14
+@+ 226 28
+@+ 254 21
+@+ 200 12
+@+ 6 13
+<w:color w:val="C00000"/>
+@+ 75 14
+@+ 328 15
+@+ 328 30
+@+ 358 24
+@+ 97 25
+@+ 403 2
+@+ 179 13
+@+ 437 15
+@+ 437 30
+@+ 467 24
+@+ 200 25
+@+ 512 2
+@+ 282 13
+@+ 546 15
+@+ 546 30
+@+ 576 24
+@+ 303 23
+<w:rStyle w:val="CS1"/>
+@+ 646 3
+@+ 390 11
+@+ 653 15
+@+ 653 30
+@+ 683 26
+@+ 412 23
+@+ 728 4
+@+ 499 11
+@+ 762 15
+@+ 762 30
+@+ 792 26
+@+ 521 23
+@+ 837 4
+@+ 608 11
+@+ 871 15
+@+ 871 30
+@+ 901 26
+@+ 303 25
+<w:u w:val="single"/>
+@+ 389 14
+@+ 982 15
+@+ 982 30
+@+ 1012 24
+@+ 412 25
+@+ 1057 2
+@+ 499 13
+@+ 1091 15
+@+ 1091 30
+@+ 1121 24
+@+ 521 25
+@+ 1166 2
+@+ 608 13
+@+ 1200 15
+@+ 1200 30
+@+ 1230 24
+@+ 1175 12
+<w:ind w:right="4627"/>
+@+ 970 12
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@+ 1043 14
+@+ 1309 16
+@+ 1309 32
+@+ 1341 26
+@+ 1284 12
+<w:ind w:right="4691"/>
+@+ 1188 12
+@+ 1389 3
+@+ 1153 13
+@+ 1424 16
+@+ 1424 32
+@+ 1456 26
+@+ 1399 12
+<w:ind w:right="4935"/>
+@+ 1412 15
+@+ 1262 13
+@+ 1539 16
+@+ 1539 32
+@+ 1571 26
+@+ 1514 12
+<w:ind w:right="4579"/>
+@+ 1297 12
+<w:b/>
+@+ 1375 14
+@+ 1654 15
+@+ 1654 30
+@+ 1684 24
+@+ 1629 12
+<w:ind w:right="4648"/>
+@+ 1527 12
+<w:b/>
+@+ 1490 14
+@+ 1763 15
+@+ 1763 30
+@+ 1793 24
+@+ 1738 12
+<w:ind w:right="4977"/>
+@+ 1751 14
+@+ 1606 13
+@+ 1872 15
+@+ 1872 30
+@+ 1902 24
+@+ 957 25
+<w:lang w:val="en-US"/>
+@+ 1715 14
+@+ 1981 15
+@+ 1981 30
+@+ 2011 24
+@+ 1066 25
+@+ 2056 2
+@+ 1825 13
+@+ 2090 15
+@+ 2090 30
+@+ 2120 24
+@+ 1175 25
+@+ 2165 2
+@+ 1934 13
+@+ 2199 15
+@+ 2199 30
+@+ 2229 24
+@+ 1956 17
+@+ 82 13
+@+ 2300 13
+@+ 2300 26
+@+ 2313 27
+@+ 2283 5
+@+ 2071 11
+@+ 2267 7
+@+ 2166 6
+@+ 2395 13
+@+ 2395 26
+@+ 2408 27
+@+ 2379 11
+@+ 2186 5
+@+ 2460 8
+@+ 2276 5
+@+ 2490 13
+@+ 2490 26
+@+ 2503 27
+@+ 2474 9
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.64 85.1 273.67 10.56 xoAoxoAoxoAoxoAoxoAoxoAofim
+l 92.78 = 149.53 = linhaseguinte
+l 104.78 = 270.29 = xAxoxAxoxAxoxAxoxAxoxAxofim
+l 116.9 = 149.53 = linhaseguinte
+l 128.9 = 258.51 = xAVoxAVoxAVoxAVoxAVoxAVofim
+l 141.02 = 149.53 = linhaseguinte
+l 153.14 = 273.72 = xoAoxoAoxoAoxoAoxoAoxoAofim 2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000
+l 165.14 = 149.53 = linhaseguinte
+l 177.26 = 270.24 = xAxoxAxoxAxoxAxoxAxoxAxofim 2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000
+l 189.38 = 149.53 = linhaseguinte
+l 201.38 = 258.48 = xAVoxAVoxAVoxAVoxAVoxAVofim 2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000,2,2#C00000
+l 213.5 = 149.53 = linhaseguinte
+l 225.5 = 273.72 = xoAoxoAoxoAoxoAoxoAoxoAofim
+l 237.62 = 149.53 = linhaseguinte
+l 249.74 = 270.24 = xAxoxAxoxAxoxAxoxAxoxAxofim
+l 261.77 = 149.53 = linhaseguinte
+l 273.89 = 258.48 = xAVoxAVoxAVoxAVoxAVoxAVofim
+l 286.01 = 149.53 = linhaseguinte
+l 298.01 = 273.72 = xoAoxoAoxoAoxoAoxoAoxoAofim
+l 310.13 = 149.53 = linhaseguinte
+l 322.13 = 270.24 = xAxoxAxoxAxoxAxoxAxoxAxofim
+l 334.25 = 149.53 = linhaseguinte
+l 346.37 = 258.48 = xAVoxAVoxAVoxAVoxAVoxAVofim
+l 358.37 = 149.53 = linhaseguinte
+l 370.97 = 264.86 11.04 xoAoxoAoxoAoxoAoxoAoxoAo
+l 383.09 = 166.45 10.56 fimlinhaseguinte
+l 395.69 = 261.74 11.04 xAxoxAxoxAxoxAxoxAxoxAxo
+l 407.81 = 166.45 10.56 fimlinhaseguinte
+l 420.41 = 250.7 11.04 xAVoxAVoxAVoxAVoxAVoxAVo
+l 432.53 = 166.45 10.56 fimlinhaseguinte
+l 444.67 = 267.36 = xoAoxoAoxoAoxoAoxoAoxoAo 2,2b,2,2b,2,2b,2,2b,2,2b,2,b
+l 456.79 = 166.45 = fimlinhaseguinte
+l 468.79 = 263.88 = xAxoxAxoxAxoxAxoxAxoxAxo 2,2b,2,2b,2,2b,2,2b,2,2b,2,b
+l 480.91 = 166.45 = fimlinhaseguinte
+l 492.91 = 248.77 = xAVoxAVoxAVoxAVoxAVoxAVo 2,2b,2,2b,2,2b,2,2b,2,2b,2,b
+l 505.03 = 166.45 = fimlinhaseguinte
+l 517.15 = 260.52 = xoAoxoAoxoAoxoAoxoAoxoAo
+l 529.15 = 166.45 = fimlinhaseguinte
+l 541.27 = 256.93 = xAxoxAxoxAxoxAxoxAxoxAxo
+l 553.27 = 166.45 = fimlinhaseguinte
+l 565.39 = 246.61 = xAVoxAVoxAVoxAVoxAVoxAVo
+l 577.51 = 166.45 = fimlinhaseguinte
+l 589.51 = 260.52 = xoAoxoAoxoAoxoAoxoAoxoAo
+l 601.63 = 166.43 = fimlinhaseguinte
+l 613.75 = 256.93 = xAxoxAxoxAxoxAxoxAxoxAxo
+l 625.78 = 166.43 = fimlinhaseguinte
+l 637.9 = 246.61 = xAVoxAVoxAVoxAVoxAVoxAVo
+l 649.9 = 166.43 = fimlinhaseguinte
+o path 98.54 299.09 114.38 299.81
+o path 127.82 = 143.54 =
+o path 156.98 = 172.7 =
+o path 186.17 = 202.01 =
+o path 215.45 = 231.17 =
+o path 244.61 = 260.33 =
+o path 96.86 323.21 113.78 323.93
+o path 125.54 = 142.34 =
+o path 154.1 = 171.02 =
+o path 182.66 = 199.6 =
+o path 211.25 = 228.17 =
+o path 239.93 = 256.85 =
+o path 96.62 347.45 111.86 348.17
+o path 123.26 = 138.5 =
+o path 149.9 = 165.14 =
+o path 176.66 = 191.8 =
+o path 203.21 = 218.45 =
+o path 229.97 = 245.09 =

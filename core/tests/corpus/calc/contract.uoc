@@ -1,0 +1,16 @@
+uo-corpus 1
+
+=== ABS
+--- !cases
+abs-num	=ABS(-3.5)	3.5
+abs-text	=ABS("-2")	2
+abs-bool	=ABS(TRUE)	1
+abs-err	=ABS(#N/A)	#N/A
+abs-arr	=ABS({-1,2;-3,"x"})	{1,2;3,#VALUE!}
+:cells	A1:A2	-5;6
+abs-ref-spill C2	=ABS(A1:A2)	{5;6}
+abs-ref-legacy C2 legacy	=ABS(A1:A2)	6	=ABS(@A1:A2)
+abs-ref-legacy-miss C5 legacy	=ABS(A1:A2)	#VALUE!	=ABS(@A1:A2)
+:cells
+abs-blank	=ABS(A1)	0
+abs-pt-text	=ABS("-2,5")	2.5

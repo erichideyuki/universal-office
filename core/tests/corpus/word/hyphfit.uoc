@@ -1,0 +1,698 @@
+uo-corpus 1
+
+=== hf-fit14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-2
+@@ 4 0
+<w:autoHyphenation/>
+<w:hyphenationZone w:val="1"/>
+--- word/document.xml < @document.xml-2
+@@ 6 227
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="10041"/>
+@@ 235 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 244 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="10035"/>
+@@ 249 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 258 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="10085"/>
+@@ 263 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 272 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9686"/>
+@@ 277 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 286 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9680"/>
+@@ 291 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 300 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9718"/>
+@@ 305 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 314 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9442"/>
+@@ 319 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 328 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9436"/>
+@@ 333 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 342 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9486"/>
+@@ 347 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 356 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9320"/>
+@@ 361 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 370 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9314"/>
+@@ 375 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 384 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9339"/>
+@@ 389 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 398 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9173"/>
+@@ 403 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 412 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9167"/>
+@@ 417 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 426 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="9217"/>
+@@ 431 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 440 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="8928"/>
+@@ 445 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 454 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="8922"/>
+@@ 459 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 468 3
+<w:spacing w:after="80"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="8972"/>
+@@ 473 5
+<w:t xml:space="preserve">12 responsabilidade fim</w:t>
+@@ 482 1
+<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="0" w:footer="0" w:gutter="0"/>
+@@ 484 1
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 39.99 11.04 12
+l 51.36 = 43.26 = res
+l 63.96 = 57.9 = ponsa
+l 76.56 = 53.45 = bilida
+l 89.42 = 57.68 = defim
+l 105.98 = 58.61 = 12res
+l 118.58 = 57.9 = ponsa
+l 131.18 = 53.45 = bilida
+l 144.02 = 57.68 = defim
+l 160.58 = 39.99 = 12
+l 173.18 = 43.26 = res
+l 185.78 = 45.94 = pon
+l 198.5 = 52.57 = sabili
+l 211.1 = 52.37 = dade
+l 223.94 = 42.32 = fim
+l 240.38 = 58.61 = 12res
+l 253.1 = 70.95 = ponsabili
+l 265.85 = 69.92 = dadefim
+l 282.41 = 76.66 = 12respon
+l 295.01 = 77.34 = sabilidade
+l 307.85 = 42.32 = fim
+l 324.29 = 58.61 = 12res
+l 337.01 = 70.95 = ponsabili
+l 349.73 = 69.92 = dadefim
+l 366.29 = 76.66 = 12respon
+l 378.89 = 77.34 = sabilidade
+l 391.73 = 42.32 = fim
+l 408.29 = 88.59 = 12responsa
+l 421.01 = 83.23 = bilidadefim
+l 437.57 = 76.66 = 12respon
+l 450.19 = 77.34 = sabilidade
+l 463.03 = 42.32 = fim
+l 479.47 = 88.59 = 12responsa
+l 492.31 = 83.23 = bilidadefim
+l 508.75 = 96.86 = 12responsabi
+l 521.59 = 74.71 = lidadefim
+l 538.15 = 88.59 = 12responsa
+l 550.87 = 83.23 = bilidadefim
+l 567.43 = 96.86 = 12responsabi
+l 580.15 = 74.71 = lidadefim
+l 596.71 = 101.65 = 12responsabili
+l 609.43 = 69.92 = dadefim
+l 626.02 = 96.86 = 12responsabi
+l 638.74 = 74.71 = lidadefim
+l 655.3 = 101.65 = 12responsabili
+l 668.14 = 69.92 = dadefim
+l 684.58 = 114.16 = 12responsabilida
+l 697.42 = 57.68 = defim
+l 713.86 = 101.65 = 12responsabili
+l 726.7 = 69.92 = dadefim
+
+=== hf-fit15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml < hf-fit14
+@@ 8 31
+<w:ind w:left="0" w:right="10090"/>
+@@ 48 1
+<w:ind w:left="0" w:right="10084"/>
+@@ 58 1
+<w:ind w:left="0" w:right="9723"/>
+@@ 68 1
+<w:ind w:left="0" w:right="9717"/>
+@@ 78 1
+<w:ind w:left="0" w:right="9491"/>
+@@ 88 1
+<w:ind w:left="0" w:right="9485"/>
+@@ 118 51
+<w:ind w:left="0" w:right="9222"/>
+@@ 178 1
+<w:ind w:left="0" w:right="9216"/>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 39.99 11.04 12
+l 51.36 = 43.26 = res
+l 63.96 = 57.9 = ponsa
+l 76.56 = 40.94 = bili
+l 89.3 = 52.37 = dade
+l 102.02 = 42.32 = fim
+l 118.58 = 58.61 = 12res
+l 131.18 = 57.9 = ponsa
+l 143.9 = 40.94 = bili
+l 156.5 = 52.37 = dade
+l 169.34 = 42.32 = fim
+l 185.78 = 58.61 = 12res
+l 198.5 = 70.95 = ponsabili
+l 211.22 = 69.92 = dadefim
+l 227.78 = 76.66 = 12respon
+l 240.38 = 77.34 = sabilidade
+l 253.22 = 42.32 = fim
+l 269.81 = 76.66 = 12respon
+l 282.41 = 77.34 = sabilidade
+l 295.13 = 42.32 = fim
+l 311.69 = 88.59 = 12responsa
+l 324.41 = 83.23 = bilidadefim
+l 340.97 = 88.59 = 12responsa
+l 353.81 = 83.23 = bilidadefim
+l 370.25 = 96.86 = 12responsabi
+l 383.09 = 74.71 = lidadefim
+l 399.65 = 96.86 = 12responsabi
+l 412.37 = 74.71 = lidadefim
+l 428.93 = 101.65 = 12responsabili
+l 441.67 = 69.92 = dadefim
+
+=== hf-just16
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="80"/>
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="4315"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+</w:r>
+</w:p>
+@+ 4 4
+<w:ind w:left="0" w:right="4355"/>
+@+ 9 9
+<w:ind w:left="0" w:right="4395"/>
+@+ 19 9
+<w:ind w:left="0" w:right="4435"/>
+@+ 29 9
+<w:ind w:left="0" w:right="4475"/>
+@+ 39 9
+<w:ind w:left="0" w:right="4515"/>
+@+ 49 9
+<w:ind w:left="0" w:right="4555"/>
+@+ 59 9
+<w:ind w:left="0" w:right="4595"/>
+@+ 69 9
+<w:ind w:left="0" w:right="4635"/>
+@+ 79 9
+<w:ind w:left="0" w:right="4675"/>
+@+ 89 9
+<w:ind w:left="0" w:right="4715"/>
+@+ 99 9
+<w:ind w:left="0" w:right="4755"/>
+@+ 109 9
+<w:ind w:left="0" w:right="4795"/>
+@+ 119 9
+<w:ind w:left="0" w:right="4835"/>
+@+ 129 9
+<w:ind w:left="0" w:right="4875"/>
+@+ 139 9
+<w:ind w:left="0" w:right="4915"/>
+@+ 149 9
+<w:ind w:left="0" w:right="4955"/>
+@+ 159 9
+<w:ind w:left="0" w:right="4995"/>
+@+ 169 9
+<w:ind w:left="0" w:right="5035"/>
+@+ 179 9
+<w:ind w:left="0" w:right="5075"/>
+@+ 189 9
+<w:ind w:left="0" w:right="5115"/>
+@+ 199 9
+<w:ind w:left="0" w:right="5155"/>
+@+ 209 9
+<w:ind w:left="0" w:right="5195"/>
+@+ 219 9
+<w:ind w:left="0" w:right="5235"/>
+@+ 229 9
+<w:ind w:left="0" w:right="5275"/>
+@+ 239 9
+<w:ind w:left="0" w:right="5315"/>
+@+ 249 9
+<w:ind w:left="0" w:right="5355"/>
+@+ 259 9
+<w:ind w:left="0" w:right="5395"/>
+@+ 269 9
+<w:ind w:left="0" w:right="5435"/>
+@+ 279 9
+<w:ind w:left="0" w:right="5475"/>
+@+ 289 9
+<w:ind w:left="0" w:right="5515"/>
+@+ 299 5
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="0" w:footer="0" w:gutter="0"/>
+<w:cols w:space="708"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 350.86 11.04 ababababababababababababababababresponsabilidade
+l 51.48 = 166.29 = fimfimfimfimfimfimfimfim
+l 67.92 = 348.69 = ababababababababababababababababresponsabilidade
+l 80.76 = 166.29 = fimfimfimfimfimfimfimfim
+l 97.34 = 346.75 = ababababababababababababababababresponsabilidade
+l 110.06 = 166.29 = fimfimfimfimfimfimfimfim
+l 126.62 = 344.7 = ababababababababababababababababresponsabilidade
+l 139.34 = 166.29 = fimfimfimfimfimfimfimfim
+l 155.9 = 338.73 = ababababababababababababababababresponsabili
+l 168.62 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 185.18 = 336.68 = ababababababababababababababababresponsabili
+l 197.9 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 214.46 = 334.61 = ababababababababababababababababresponsabili
+l 227.3 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 243.74 = 332.67 = ababababababababababababababababresponsabili
+l 256.58 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 273.05 = 330.81 = ababababababababababababababababresponsabili
+l 285.89 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 302.45 = 328.73 = ababababababababababababababababresponsabi
+l 315.17 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 331.73 = 326.74 = ababababababababababababababababresponsabi
+l 344.45 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 361.01 = 324.95 = ababababababababababababababababresponsabi
+l 373.73 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 390.29 = 322.89 = ababababababababababababababababresponsa
+l 403.01 = 207.2 = bilidadefimfimfimfimfimfimfimfim
+l 419.57 = 320.96 = ababababababababababababababababresponsa
+l 432.41 = 207.2 = bilidadefimfimfimfimfimfimfimfim
+l 448.87 = 319.03 = ababababababababababababababababresponsa
+l 461.71 = 207.2 = bilidadefimfimfimfimfimfimfimfim
+l 478.15 = 317.02 = ababababababababababababababababresponsa
+l 490.99 = 207.2 = bilidadefimfimfimfimfimfimfimfim
+l 507.55 = 315.23 = ababababababababababababababababresponsa
+l 520.27 = 207.2 = bilidadefimfimfimfimfimfimfimfim
+l 536.83 = 312.63 = ababababababababababababababababrespon
+l 549.55 = 218.95 = sabilidadefimfimfimfimfimfimfimfim
+l 566.11 = 310.7 = ababababababababababababababababrespon
+l 578.83 = 218.95 = sabilidadefimfimfimfimfimfimfimfim
+l 595.39 = 308.78 = ababababababababababababababababrespon
+l 608.11 = 218.95 = sabilidadefimfimfimfimfimfimfimfim
+l 624.7 = 306.79 = ababababababababababababababababrespon
+l 637.54 = 218.95 = sabilidadefimfimfimfimfimfimfimfim
+l 653.98 = 305 = ababababababababababababababababrespon
+l 666.82 = 218.95 = sabilidadefimfimfimfimfimfimfimfim
+l 683.38 = 303.06 = ababababababababababababababababrespon
+l 696.1 = 218.95 = sabilidadefimfimfimfimfimfimfimfim
+l 712.66 = 300.88 = ababababababababababababababababrespon
+l 725.38 = 218.95 = sabilidadefimfimfimfimfimfimfimfim
+l 741.94 = 299.1 = ababababababababababababababababres
+l 754.66 = 237.21 = ponsabilidadefimfimfimfimfimfimfimfim
+l 771.22 = 297.13 = ababababababababababababababababres
+l 783.94 = 237.21 = ponsabilidadefimfimfimfimfimfimfimfim
+page 595.32 841.92
+l 38.64 = 295.09 = ababababababababababababababababres
+l 51.48 = 237.21 = ponsabilidadefimfimfimfimfimfimfimfim
+l 67.92 = 293.04 = ababababababababababababababababres
+l 80.76 = 237.21 = ponsabilidadefimfimfimfimfimfimfimfim
+l 97.34 = 290.95 = ababababababababababababababababres
+l 110.06 = 237.21 = ponsabilidadefimfimfimfimfimfimfimfim
+l 126.62 = 289.01 = ababababababababababababababababres
+l 139.34 = 237.21 = ponsabilidadefimfimfimfimfimfimfimfim
+l 155.9 = 290.66 = abababababababababababababababab
+l 168.62 = 252.55 = responsabilidadefimfimfimfimfimfimfimfim
+
+=== hf-just8-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = hf-fit14
+--- word/document.xml < hf-just16
+@@ 8 1
+<w:ind w:left="0" w:right="6762"/>
+@@ 11 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 18 1
+<w:ind w:left="0" w:right="6802"/>
+@@ 21 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 28 1
+<w:ind w:left="0" w:right="6842"/>
+@@ 31 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 38 1
+<w:ind w:left="0" w:right="6882"/>
+@@ 41 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 48 1
+<w:ind w:left="0" w:right="6922"/>
+@@ 51 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 58 1
+<w:ind w:left="0" w:right="6962"/>
+@@ 61 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 68 1
+<w:ind w:left="0" w:right="7002"/>
+@@ 71 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 78 1
+<w:ind w:left="0" w:right="7042"/>
+@@ 81 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 88 1
+<w:ind w:left="0" w:right="7082"/>
+@@ 91 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 98 1
+<w:ind w:left="0" w:right="7122"/>
+@@ 101 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 108 1
+<w:ind w:left="0" w:right="7162"/>
+@@ 111 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 118 1
+<w:ind w:left="0" w:right="7202"/>
+@@ 121 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 128 1
+<w:ind w:left="0" w:right="7242"/>
+@@ 131 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 138 1
+<w:ind w:left="0" w:right="7282"/>
+@@ 141 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 148 1
+<w:ind w:left="0" w:right="7322"/>
+@@ 151 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 158 1
+<w:ind w:left="0" w:right="7362"/>
+@@ 161 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 168 1
+<w:ind w:left="0" w:right="7402"/>
+@@ 171 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 178 1
+<w:ind w:left="0" w:right="7442"/>
+@@ 181 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 188 1
+<w:ind w:left="0" w:right="7482"/>
+@@ 191 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 198 1
+<w:ind w:left="0" w:right="7522"/>
+@@ 201 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 208 1
+<w:ind w:left="0" w:right="7562"/>
+@@ 211 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 218 1
+<w:ind w:left="0" w:right="7602"/>
+@@ 221 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 228 1
+<w:ind w:left="0" w:right="7642"/>
+@@ 231 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 238 1
+<w:ind w:left="0" w:right="7682"/>
+@@ 241 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 248 1
+<w:ind w:left="0" w:right="7722"/>
+@@ 251 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 258 1
+<w:ind w:left="0" w:right="7762"/>
+@@ 261 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 268 1
+<w:ind w:left="0" w:right="7802"/>
+@@ 271 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 278 1
+<w:ind w:left="0" w:right="7842"/>
+@@ 281 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 288 1
+<w:ind w:left="0" w:right="7882"/>
+@@ 291 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 298 1
+<w:ind w:left="0" w:right="7922"/>
+@@ 301 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+@@ 308 1
+<w:ind w:left="0" w:right="7962"/>
+@@ 311 1
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab responsabilidade fim fim fim fim fim fim fim fim</w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 224.6 11.04 ababababababababresponsabilida
+l 51.48 = 181.53 = defimfimfimfimfimfimfimfim
+l 67.92 = 222.45 = ababababababababresponsabili
+l 80.76 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 97.34 = 220.38 = ababababababababresponsabili
+l 110.06 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 126.62 = 218.44 = ababababababababresponsabili
+l 139.34 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 155.9 = 216.45 = ababababababababresponsabili
+l 168.62 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 185.18 = 214.39 = ababababababababresponsabili
+l 197.9 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 214.46 = 212.46 = ababababababababresponsabili
+l 227.3 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 243.74 = 210.57 = ababababababababresponsabi
+l 256.58 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 273.05 = 208.38 = ababababababababresponsabi
+l 285.89 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 302.45 = 206.45 = ababababababababresponsabi
+l 315.17 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 331.73 = 204.4 = ababababababababresponsabi
+l 344.45 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 361.01 = 202.8 = ababababababababresponsa
+l 373.61 = 206.08 = bilidadefimfimfimfimfimfimfim
+l 386.45 = 42.32 = fim
+l 402.89 = 200.72 = ababababababababresponsa
+l 415.61 = 204.01 = bilidadefimfimfimfimfimfimfim
+l 428.33 = 42.32 = fim
+l 444.91 = 198.79 = ababababababababresponsa
+l 457.51 = 202.02 = bilidadefimfimfimfimfimfimfim
+l 470.35 = 42.32 = fim
+l 486.91 = 196.49 = ababababababababrespon
+l 499.51 = 200.09 = sabilidadefimfimfimfimfimfim
+l 512.23 = 60.06 = fimfim
+l 528.79 = 194.43 = ababababababababrespon
+l 541.51 = 198.04 = sabilidadefimfimfimfimfimfim
+l 554.23 = 60.06 = fimfim
+l 570.79 = 192.48 = ababababababababrespon
+l 583.39 = 196.03 = sabilidadefimfimfimfimfimfim
+l 596.11 = 60.06 = fimfim
+l 612.67 = 190.5 = ababababababababrespon
+l 625.42 = 194.01 = sabilidadefimfimfimfimfimfim
+l 638.14 = 60.06 = fimfim
+l 654.7 = 188.55 = ababababababababrespon
+l 667.3 = 192.03 = sabilidadefimfimfimfimfimfim
+l 680.14 = 60.06 = fimfim
+l 696.58 = 186.5 = ababababababababrespon
+l 709.3 = 190 = sabilidadefimfimfimfimfimfim
+l 722.02 = 60.06 = fimfim
+l 738.58 = 184.79 = ababababababababres
+l 751.18 = 188.15 = ponsabilidadefimfimfimfimfim
+l 764.02 = 77.8 = fimfimfim
+l 780.46 = 182.85 = ababababababababres
+l 793.18 = 186.06 = ponsabilidadefimfimfimfimfim
+l 805.92 = 77.8 = fimfimfim
+page 595.32 841.92
+l 38.64 = 180.87 = ababababababababres
+l 51.36 = 184.09 = ponsabilidadefimfimfimfimfim
+l 64.08 = 77.8 = fimfimfim
+l 80.64 = 178.93 = ababababababababres
+l 93.26 = 182.03 = ponsabilidadefimfimfimfim
+l 106.1 = 95.43 = fimfimfimfim
+l 122.54 = 176.71 = ababababababababres
+l 135.26 = 180.15 = ponsabilidadefimfimfimfim
+l 147.98 = 95.43 = fimfimfimfim
+l 164.54 = 174.66 = ababababababababres
+l 177.14 = 178.06 = ponsabilidadefimfimfimfim
+l 189.98 = 95.43 = fimfimfimfim
+l 206.42 = 172.82 = ababababababababres
+l 219.14 = 176.05 = ponsabilidadefimfimfimfim
+l 231.86 = 95.43 = fimfimfimfim
+l 248.42 = 170.75 = ababababababababres
+l 261.02 = 174.13 = ponsabilidadefimfimfimfim
+l 273.89 = 95.43 = fimfimfimfim
+l 290.45 = 168.82 = ababababababababres
+l 303.05 = 172.07 = ponsabilidadefimfimfimfim
+l 315.77 = 95.43 = fimfimfimfim
+l 332.33 = 170.52 = abababababababab
+l 345.05 = 170.16 = responsabilidadefimfimfim
+l 357.77 = 113.17 = fimfimfimfimfim
+l 374.33 = 168.34 = abababababababab
+l 386.93 = 168.15 = responsabilidadefimfimfim
+l 399.77 = 113.17 = fimfimfimfimfim
+
+=== hf-just8
+@ why engine: a hyphenated line of a justified paragraph ends up to 5 pt before the margin in Word
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml = hf-just8-c14
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 228.3 11.04 ababababababababresponsabilidade
+l 51.48 = 166.29 = fimfimfimfimfimfimfimfim
+l 67.92 = 222.45 = ababababababababresponsabili
+l 80.76 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 97.34 = 220.38 = ababababababababresponsabili
+l 110.06 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 126.62 = 218.44 = ababababababababresponsabili
+l 139.34 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 155.9 = 216.45 = ababababababababresponsabili
+l 168.62 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 185.18 = 214.39 = ababababababababresponsabili
+l 197.9 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 214.46 = 212.46 = ababababababababresponsabili
+l 227.3 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 243.74 = 210.27 = ababababababababresponsabili
+l 256.58 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 273.05 = 208.43 = ababababababababresponsabili
+l 285.89 = 193.89 = dadefimfimfimfimfimfimfimfim
+l 302.45 = 206.45 = ababababababababresponsabi
+l 315.17 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 331.73 = 204.4 = ababababababababresponsabi
+l 344.45 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 361.01 = 202.62 = ababababababababresponsabi
+l 373.73 = 198.79 = lidadefimfimfimfimfimfimfimfim
+l 390.29 = 200.72 = ababababababababresponsa
+l 403.01 = 203.99 = bilidadefimfimfimfimfimfimfimfim
+l 419.57 = 198.79 = ababababababababresponsa
+l 432.41 = 202.06 = bilidadefimfimfimfimfimfimfimfim
+l 448.87 = 196.72 = ababababababababresponsa
+l 461.59 = 199.97 = bilidadefimfimfimfimfimfimfim
+l 474.31 = 42.32 = fim
+l 490.87 = 194.84 = ababababababababresponsa
+l 503.47 = 198.03 = bilidadefimfimfimfimfimfimfim
+l 516.31 = 42.32 = fim
+l 532.75 = 192.89 = ababababababababresponsa
+l 545.47 = 196.04 = bilidadefimfimfimfimfimfimfim
+l 558.19 = 42.32 = fim
+l 574.75 = 190.5 = ababababababababrespon
+l 587.35 = 194.01 = sabilidadefimfimfimfimfimfim
+l 600.19 = 60.06 = fimfim
+l 616.75 = 188.55 = ababababababababrespon
+l 629.38 = 192.03 = sabilidadefimfimfimfimfimfim
+l 642.1 = 60.06 = fimfim
+l 658.66 = 186.5 = ababababababababrespon
+l 671.38 = 190 = sabilidadefimfimfimfimfimfim
+l 684.1 = 60.06 = fimfim
+l 700.66 = 184.44 = ababababababababrespon
+l 713.26 = 188.09 = sabilidadefimfimfimfimfimfim
+l 725.98 = 60.06 = fimfim
+l 742.54 = 182.54 = ababababababababrespon
+l 755.26 = 186.08 = sabilidadefimfimfimfimfimfim
+l 767.98 = 60.06 = fimfim
+l 784.54 = 180.48 = ababababababababrespon
+l 797.16 = 184.02 = sabilidadefimfimfimfimfimfim
+l 810 = 60.06 = fimfim
+page 595.32 841.92
+l 38.64 = 178.43 = ababababababababrespon
+l 51.36 = 182.14 = sabilidadefimfimfimfimfimfim
+l 64.08 = 60.06 = fimfim
+l 80.64 = 176.71 = ababababababababres
+l 93.26 = 180.15 = ponsabilidadefimfimfimfim
+l 106.1 = 95.43 = fimfimfimfim
+l 122.54 = 174.66 = ababababababababres
+l 135.26 = 178.06 = ponsabilidadefimfimfimfim
+l 147.98 = 95.43 = fimfimfimfim
+l 164.54 = 172.82 = ababababababababres
+l 177.14 = 176.05 = ponsabilidadefimfimfimfim
+l 189.98 = 95.43 = fimfimfimfim
+l 206.42 = 170.75 = ababababababababres
+l 219.14 = 174.13 = ponsabilidadefimfimfimfim
+l 231.86 = 95.43 = fimfimfimfim
+l 248.42 = 168.82 = ababababababababres
+l 261.02 = 172.07 = ponsabilidadefimfimfimfim
+l 273.89 = 95.43 = fimfimfimfim
+l 290.45 = 166.75 = ababababababababres
+l 303.05 = 170.17 = ponsabilidadefimfimfimfim
+l 315.77 = 95.43 = fimfimfimfim
+l 332.33 = 164.85 = ababababababababres
+l 345.05 = 168.14 = ponsabilidadefimfimfimfim
+l 357.77 = 95.43 = fimfimfimfim

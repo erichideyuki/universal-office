@@ -1,0 +1,199 @@
+uo-corpus 1
+
+=== pbdr-group-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pBdr>
+<w:bottom w:val="single" w:sz="12" w:space="4" w:color="auto"/>
+</w:pBdr>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">So base um Hxg</w:t>
+@+ 7 9
+<w:t xml:space="preserve">So base dois Hxg</w:t>
+@+ 17 9
+<w:t xml:space="preserve">So base tres Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@+ 27 5
+<w:top w:val="single" w:sz="8" w:space="2" w:color="auto"/>
+<w:left w:val="single" w:sz="8" w:space="4" w:color="auto"/>
+<w:bottom w:val="single" w:sz="8" w:space="2" w:color="auto"/>
+<w:right w:val="single" w:sz="8" w:space="4" w:color="auto"/>
+@+ 33 3
+<w:t xml:space="preserve">Caixa um Hxg</w:t>
+@+ 42 12
+<w:t xml:space="preserve">Caixa dois Hxg</w:t>
+@+ 55 12
+<w:t xml:space="preserve">Caixa tres Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">Meio dois Hxg</w:t>
+@+ 68 9
+<w:between w:val="single" w:sz="4" w:space="3" w:color="auto"/>
+@+ 77 3
+<w:t xml:space="preserve">Entre um Hxg</w:t>
+@+ 86 13
+<w:t xml:space="preserve">Entre dois Hxg</w:t>
+@+ 100 13
+<w:t xml:space="preserve">Entre tres Hxg</w:t>
+@+ 81 4
+<w:t xml:space="preserve">Meio tres Hxg</w:t>
+@+ 68 12
+<w:t xml:space="preserve">Recuo um Hxg</w:t>
+@+ 133 10
+<w:ind w:left="720"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Recuo dois Hxg</w:t>
+@+ 128 4
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 165.84 = SobaseumHxg
+l 106.46 = 170.77 = SobasedoisHxg
+l 119.18 = 168.83 = SobasetresHxg
+l 137.3 = 130.95 = MeioHxg
+l 152.9 = 153.6 = CaixaumHxg
+l 165.62 = 158.41 = CaixadoisHxg
+l 178.22 = 156.59 = CaixatresHxg
+l 193.94 = 154.2 = MeiodoisHxg
+l 209.54 = 151.68 = EntreumHxg
+l 228.74 = 156.6 = EntredoisHxg
+l 247.94 = 154.78 = EntretresHxg
+l 263.45 = 152.27 = MeiotresHxg
+l 279.17 = 157.21 = RecuoumHxg
+l 297.77 121.1 198.13 = RecuodoisHxg
+l 313.49 85.1 125.4 = FimHxg
+o path 83.66 125.42 511.77 126.86
+o path 78.74 139.7 79.7 140.66
+o path = = = =
+o path 79.7 = 515.73 =
+o path 515.74 = 516.7 =
+o path = = = =
+o path 78.74 140.66 79.7 155.3
+o path 515.74 = 516.7 =
+o path 78.74 155.3 79.7 167.9
+o path 515.74 = 516.7 =
+o path 78.74 182.54 79.7 183.5
+@+ 21 4
+o path 78.74 167.9 79.7 182.54
+o path 515.74 = 516.7 =
+o path 78.74 196.34 79.7 197.3
+@+ 30 4
+o path 78.74 197.3 79.7 214.82
+o path 515.74 = 516.7 =
+o path 78.74 214.82 79.7 215.3
+@+ 38 2
+o path 78.74 215.3 79.7 234.02
+o path 515.74 = 516.7 =
+o path 78.74 234.02 79.7 234.5
+@+ 44 2
+o path 78.74 252.02 79.7 252.98
+@+ 37 4
+o path 78.74 234.5 79.7 252.02
+o path 515.74 = 516.7 =
+o path 78.74 265.97 79.7 266.93
+@+ 52 4
+o path 78.74 283.37 79.7 284.33
+@+ 59 4
+o path 78.74 266.93 79.7 283.37
+o path 515.74 = 516.7 =
+o path 114.74 284.57 115.7 285.53
+o path = = = =
+o path 115.7 = 515.73 =
+@+ 66 2
+o path 114.74 302.09 115.7 303.05
+@+ 71 4
+o path 114.74 285.53 115.7 302.09
+o path 515.74 = 516.7 =
+
+=== pbdr-group-a120
+@ why engine: the corners of the paragraph borders: Word ends the inner line of a double border at the inner corner, and starts a side border at the top of the one above it
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-29
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = pbdr-group-a0
+--- !office < pbdr-group-a0
+@@ 4 17
+l 99.86 = 165.84 = SobaseumHxg
+l 118.46 = 170.77 = SobasedoisHxg
+l 137.18 = 168.83 = SobasetresHxg
+l 161.3 = 130.95 = MeioHxg
+l 182.9 = 153.6 = CaixaumHxg
+l 201.62 = 158.41 = CaixadoisHxg
+l 220.22 = 156.59 = CaixatresHxg
+l 241.94 = 154.2 = MeiodoisHxg
+l 263.57 = 151.68 = EntreumHxg
+l 288.77 = 156.6 = EntredoisHxg
+l 313.97 = 154.78 = EntretresHxg
+l 335.45 = 152.27 = MeiotresHxg
+l 357.17 = 157.21 = RecuoumHxg
+l 381.77 121.1 198.13 = RecuodoisHxg
+l 403.49 85.1 125.4 = FimHxg
+o path 83.66 143.42 511.77 144.86
+o path 78.74 169.7 79.7 170.66
+@@ 25 1
+o path 78.74 170.66 79.7 191.3
+@@ 27 1
+o path 78.74 191.3 79.7 209.9
+@@ 29 1
+o path 78.74 224.54 79.7 225.5
+@@ 34 1
+o path 78.74 209.9 79.7 224.54
+@@ 36 1
+o path 78.74 250.34 79.7 251.3
+@@ 41 1
+o path 78.74 251.31 79.7 274.85
+@@ 43 1
+o path 78.74 274.85 79.7 275.33
+@@ 46 1
+o path 78.74 275.33 79.7 300.05
+@@ 48 1
+o path 78.74 300.05 79.7 300.53
+@@ 51 1
+o path 78.74 318.05 79.7 319.01
+@@ 56 1
+o path 78.74 300.53 79.7 318.05
+@@ 58 1
+o path 78.74 343.97 79.7 344.93
+@@ 63 1
+o path 78.74 361.37 79.7 362.33
+@@ 68 1
+o path 78.74 344.93 79.7 361.37
+@@ 70 1
+o path 114.74 368.57 115.7 369.53
+@@ 75 1
+o path 114.74 386.09 115.7 387.05
+@@ 80 1
+o path 114.74 369.53 115.7 386.09

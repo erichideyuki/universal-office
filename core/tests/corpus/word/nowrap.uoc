@@ -1,0 +1,897 @@
+uo-corpus 1
+
+=== nw-auto
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">abc</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 23 5
+<w:t xml:space="preserve">ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl</w:t>
+@+ 29 5
+<w:noWrap/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 22 30
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Separador.</w:t>
+</w:r>
+</w:p>
+@+ 4 43
+<w:t xml:space="preserve">abcde fghij abcde fghij abcde fghij abcde fghij abcde fghij abcde fghij</w:t>
+@+ 48 29
+@+ 131 5
+@+ 82 6
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.64 90.74 363.45 9.96 abcabcdefghijklmnopqrstuvwxyzabcdefghijklmn
+l 92.18 117.62 260.74 = opqrstuvwxyzabcdefghijkl
+l 80.64 388.51 504.43 = abcdefghijklmnopqrstuv
+l 104.18 90.74 363.45 = abcabcdefghijklmnopqrstuvwxyzabcdefghijklmn
+l 115.7 117.62 260.74 = opqrstuvwxyzabcdefghijkl
+l 104.18 388.51 504.43 = abcdefghijklmnopqrstuv
+l 127.7 85.1 133.54 = Separador.
+l 139.7 90.74 183.52 = abcabcdefghijkl
+l 151.22 117.62 180.65 = mnopqrstuv
+l 162.74 = 181.18 = wxyzabcdef
+l 174.26 = 188.24 = ghijklmnopqr
+l 185.66 = 179.96 = stuvwxyzab
+l 197.18 = 169.61 = cdefghijkl
+l 139.7 200.45 503.48 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 209.18 90.74 183.52 = abcabcdefghijkl
+l 220.7 117.62 180.65 = mnopqrstuv
+l 232.22 = 181.18 = wxyzabcdef
+l 243.74 = 188.24 = ghijklmnopqr
+l 255.14 = 179.96 = stuvwxyzab
+l 266.69 = 169.61 = cdefghijkl
+l 209.18 200.45 503.48 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 278.69 85.1 133.54 = Separador.
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 112.1 =
+o path 112.1 = 112.58 =
+o path 112.58 = 382.87 =
+o path 382.87 = 383.35 =
+o path 383.35 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 71.28 85.58 94.34
+o path 112.1 = 112.58 =
+o path 382.87 = 383.35 =
+o path 509.86 = 510.34 =
+o path 85.1 94.34 85.58 94.82
+@+ 27 6
+o path 85.1 94.82 85.58 117.86
+o path = 117.86 = 118.34
+@+ 26 2
+o path 112.1 94.82 112.58 117.86
+o path = 117.86 = 118.34
+o path 112.58 = 382.87 =
+o path 382.87 94.82 383.35 117.86
+o path = 117.86 = 118.34
+o path 383.35 = 509.85 =
+o path 509.86 94.82 510.34 117.86
+@+ 46 2
+o path 85.1 129.86 85.58 130.34
+@+ 26 3
+o path 112.58 = 194.92 =
+o path 194.93 = 195.41 =
+o path 195.41 = 509.86 =
+@+ 32 2
+o path 85.1 130.34 85.58 199.34
+o path 112.1 = 112.58 =
+o path 194.93 = 195.41 =
+o path 509.86 = 510.34 =
+o path 85.1 199.34 85.58 199.82
+@+ 60 6
+o path 85.1 199.83 85.58 268.85
+o path = 268.85 = 269.33
+@+ 59 2
+o path 112.1 199.83 112.58 268.85
+o path = 268.85 = 269.33
+o path 112.58 = 194.92 =
+o path 194.93 199.83 195.41 268.85
+o path = 268.85 = 269.33
+o path 195.41 = 509.86 =
+o path 509.86 199.83 510.34 268.85
+@+ 79 2
+
+=== nw-dxa
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nw-auto
+@@ 25 0
+<w:tcW w:w="1200" w:type="dxa"/>
+@@ 34 0
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 43 0
+<w:tcW w:w="1200" w:type="dxa"/>
+@@ 55 0
+<w:tcW w:w="1200" w:type="dxa"/>
+@@ 64 0
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 73 0
+<w:tcW w:w="1200" w:type="dxa"/>
+@@ 99 0
+<w:tblLayout w:type="fixed"/>
+@@ 109 0
+<w:tcW w:w="1200" w:type="dxa"/>
+@@ 118 0
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 127 0
+<w:tcW w:w="1200" w:type="dxa"/>
+@@ 131 1
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv</w:t>
+@@ 139 0
+<w:tcW w:w="1200" w:type="dxa"/>
+@@ 148 0
+<w:tcW w:w="4000" w:type="dxa"/>
+@@ 157 0
+<w:tcW w:w="1200" w:type="dxa"/>
+@@ 161 1
+@+ 77 32
+<w:tcW w:w="1200" w:type="dxa"/>
+@+ 139 9
+<w:tcW w:w="4000" w:type="dxa"/>
+@+ 73 8
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1200" w:type="dxa"/>
+@+ 148 7
+@+ 135 4
+<w:tcW w:w="1200" w:type="dxa"/>
+@+ 139 9
+<w:tcW w:w="4000" w:type="dxa"/>
+@+ 73 8
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1200" w:type="dxa"/>
+@+ 148 7
+@+ 81 28
+<w:tcW w:w="1200" w:type="dxa"/>
+@+ 73 8
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+@+ 148 9
+<w:tcW w:w="1200" w:type="dxa"/>
+@+ 44 11
+<w:tcW w:w="1200" w:type="dxa"/>
+@+ 73 8
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+@+ 148 9
+<w:tcW w:w="1200" w:type="dxa"/>
+@+ 74 4
+--- !office
+look
+page 595.32 841.92
+l 80.64 90.74 337.68 9.96 abcabcdefghijklmnopqrstuvwxyzabcd
+l 92.18 150.74 335.48 = efghijklmnopqrstuvwxyzabcdefgh
+l 103.7 = 164.47 = ijkl
+l 80.64 350.71 393.85 = abcdefgh
+l 92.18 = 381.31 = ijklmno
+l 103.7 = 386.02 = pqrstuv
+l 115.7 90.74 337.68 = abcabcdefghijklmnopqrstuvwxyzabcd
+l 127.22 150.74 335.48 = efghijklmnopqrstuvwxyzabcdefgh
+l 138.74 = 164.47 = ijkl
+l 115.7 350.71 393.85 = abcdefgh
+l 127.22 = 381.31 = ijklmno
+l 138.74 = 386.02 = pqrstuv
+l 150.74 85.1 133.54 = Separador.
+l 162.74 90.74 337.68 = abcabcdefghijklmnopqrstuvwxyzabcd
+l 174.26 150.74 335.48 = efghijklmnopqrstuvwxyzabcdefgh
+l 185.66 = 164.47 = ijkl
+l 162.74 350.71 393.85 = abcdefgh
+l 174.26 = 381.31 = ijklmno
+l 185.66 = 386.02 = pqrstuv
+l 197.66 90.74 337.68 = abcabcdefghijklmnopqrstuvwxyzabcd
+l 209.18 150.74 335.48 = efghijklmnopqrstuvwxyzabcdefgh
+l 220.7 = 164.47 = ijkl
+l 197.66 350.71 393.85 = abcdefgh
+l 209.18 = 381.31 = ijklmno
+l 220.7 = 386.02 = pqrstuv
+l 232.7 85.1 133.54 = Separador.
+l 244.7 90.74 386.57 = abcabcdefghijklmnopqrstuvabcdef
+l 256.22 350.71 394.9 = ghijklmn
+l 267.77 = 397.07 = opqrstuv
+l 279.17 = 389.2 = wxyzab
+l 290.69 = 392.65 = cdefghij
+l 302.21 = 388.01 = klmnop
+l 313.73 = 398.32 = qrstuvwx
+l 325.25 = 399.28 = yzabcdef
+l 336.77 = 378.24 = ghijkl
+l 348.77 90.74 386.57 = abcabcdefghijklmnopqrstuvabcdef
+l 360.17 350.71 394.9 = ghijklmn
+l 371.69 = 397.07 = opqrstuv
+l 383.21 = 389.2 = wxyzab
+l 394.73 = 392.65 = cdefghij
+l 406.25 = 388.01 = klmnop
+l 417.77 = 398.32 = qrstuvwx
+l 429.17 = 399.28 = yzabcdef
+l 440.71 = 378.24 = ghijkl
+l 452.71 85.1 133.54 = Separador.
+l 464.71 90.74 133.88 = abcdefgh
+l 476.23 = 121.34 = ijklmno
+l 487.75 = 126.05 = pqrstuv
+l 464.71 150.74 337.68 = abcdefghijklmnopqrstuvwxyzabcd
+l 476.23 = 335.48 = efghijklmnopqrstuvwxyzabcdefgh
+l 487.75 = 164.47 = ijkl
+l 464.71 350.71 393.85 = abcdefgh
+l 476.23 = 381.31 = ijklmno
+l 487.75 = 386.02 = pqrstuv
+l 499.75 90.74 133.88 = abcdefgh
+l 511.27 = 121.34 = ijklmno
+l 522.67 = 126.05 = pqrstuv
+l 499.75 150.74 337.68 = abcdefghijklmnopqrstuvwxyzabcd
+l 511.27 = 335.48 = efghijklmnopqrstuvwxyzabcdefgh
+l 522.67 = 164.47 = ijkl
+l 499.75 350.71 393.85 = abcdefgh
+l 511.27 = 381.31 = ijklmno
+l 522.67 = 386.02 = pqrstuv
+l 534.67 85.1 133.54 = Separador.
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 145.1 =
+o path 145.1 = 145.58 =
+o path 145.58 = 345.19 =
+o path 345.19 = 345.67 =
+o path 345.67 = 405.19 =
+o path 405.19 = 405.67 =
+o path = = = =
+o path 85.1 71.28 85.58 105.86
+o path 145.1 = 145.58 =
+o path 345.19 = 345.67 =
+o path 405.19 = 405.67 =
+o path 85.1 105.86 85.58 106.34
+@+ 69 6
+o path 85.1 106.34 85.58 140.9
+o path = 140.9 = 141.38
+@+ 68 2
+o path 145.1 106.34 145.58 140.9
+o path = 140.9 = 141.38
+o path 145.58 = 345.19 =
+o path 345.19 106.34 345.67 140.9
+o path = 140.9 = 141.38
+o path 345.67 = 405.19 =
+o path 405.19 106.34 405.67 140.9
+@+ 88 2
+o path 85.1 152.9 85.58 153.38
+@+ 68 8
+o path 85.1 153.38 85.58 187.82
+@+ 77 3
+o path 85.1 187.82 85.58 188.3
+@+ 102 6
+o path 85.1 188.3 85.58 222.86
+o path = 222.86 = 223.34
+@+ 101 2
+o path 145.1 188.3 145.58 222.86
+o path = 222.86 = 223.34
+o path 145.58 = 345.19 =
+o path 345.19 188.3 345.67 222.86
+o path = 222.86 = 223.34
+o path 345.67 = 405.19 =
+o path 405.19 188.3 405.67 222.86
+@+ 121 2
+o path 85.1 234.86 85.58 235.34
+@+ 101 8
+o path 85.1 235.35 85.58 338.93
+@+ 110 3
+o path 85.1 338.93 85.58 339.41
+@+ 135 6
+o path 85.1 339.41 85.58 442.87
+o path = 442.87 = 443.35
+@+ 134 2
+o path 145.1 339.41 145.58 442.87
+o path = 442.87 = 443.35
+o path 145.58 = 345.19 =
+o path 345.19 339.41 345.67 442.87
+o path = 442.87 = 443.35
+o path 345.67 = 405.19 =
+o path 405.19 339.41 405.67 442.87
+@+ 154 2
+o path 85.1 454.87 85.58 455.35
+@+ 134 8
+o path 85.1 455.35 85.58 489.91
+@+ 143 3
+o path 85.1 489.91 85.58 490.39
+@+ 168 6
+o path 85.1 490.39 85.58 524.95
+o path = 524.95 = 525.43
+@+ 167 2
+o path 145.1 490.39 145.58 524.95
+o path = 524.95 = 525.43
+o path 145.58 = 345.19 =
+o path 345.19 490.39 345.67 524.95
+o path = 524.95 = 525.43
+o path 345.67 = 405.19 =
+o path 405.19 490.39 405.67 524.95
+@+ 187 2
+
+=== nw-pct
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nw-dxa
+@@ 6 1
+<w:tblW w:w="5000" w:type="pct"/>
+@@ 25 1
+<w:tcW w:w="1000" w:type="pct"/>
+@@ 35 1
+<w:tcW w:w="3000" w:type="pct"/>
+@@ 45 1
+<w:tcW w:w="1000" w:type="pct"/>
+@@ 58 1
+<w:tcW w:w="1000" w:type="pct"/>
+@@ 68 1
+<w:tcW w:w="3000" w:type="pct"/>
+@@ 78 1
+<w:tcW w:w="1000" w:type="pct"/>
+@@ 96 1
+<w:tblW w:w="5000" w:type="pct"/>
+@@ 105 1
+@@ 116 34
+<w:tcW w:w="1000" w:type="pct"/>
+@@ 159 1
+<w:tcW w:w="3000" w:type="pct"/>
+@@ 169 49
+<w:tcW w:w="1000" w:type="pct"/>
+@@ 225 10
+@@ 239 1
+<w:tcW w:w="1000" w:type="pct"/>
+@@ 249 92
+<w:tcW w:w="3000" w:type="pct"/>
+@@ 350 1
+<w:tcW w:w="1000" w:type="pct"/>
+--- !office < nw-auto
+@@ 3 2
+l 80.64 90.74 373.72 9.96 abcabcdefghijklmnopqrstuvwxyzabcdefghij
+l 92.18 154.58 324.32 = klmnopqrstuvwxyzabcdefghijkl
+@@ 6 2
+l 104.18 90.74 373.72 = abcabcdefghijklmnopqrstuvwxyzabcdefghij
+l 115.7 154.58 324.32 = klmnopqrstuvwxyzabcdefghijkl
+@@ 10 15
+l 139.7 90.74 404.89 = abcabcdefghijklmnopqrstuvwxyzabcdefghijkl
+l 151.22 175.7 335.47 = mnopqrstuvwxyzabcdefghijkl
+l 139.7 430.51 473.65 = abcdefgh
+l 151.22 = 499.63 = ijklmnopqrstuv
+l 163.22 90.74 404.89 = abcabcdefghijklmnopqrstuvwxyzabcdefghijkl
+l 174.74 175.7 335.47 = mnopqrstuvwxyzabcdefghijkl
+l 163.22 430.51 473.65 = abcdefgh
+l 174.74 = 499.63 = ijklmnopqrstuv
+l 186.74 85.1 133.54 = Separador.
+@@ 27 3
+o path 85.58 = 149.06 =
+o path 149.06 = 149.54 =
+o path 149.54 = 382.87 =
+@@ 35 1
+o path 149.06 = 149.54 =
+@@ 39 3
+o path 85.58 = 149.06 =
+o path 149.06 = 149.54 =
+o path 149.54 = 382.87 =
+@@ 48 2
+o path 85.58 = 149.06 =
+o path 149.06 94.82 149.54 117.86
+@@ 51 1
+o path 149.54 = 382.87 =
+@@ 60 5
+o path 85.58 = 170.06 =
+o path 170.06 = 170.54 =
+o path 170.54 = 424.87 =
+o path 424.87 = 425.35 =
+o path 425.35 = 509.85 =
+@@ 67 3
+o path 85.1 130.34 85.58 153.38
+o path 170.06 = 170.54 =
+o path 424.87 = 425.35 =
+@@ 71 6
+o path 85.1 153.38 85.58 153.86
+o path 85.58 = 170.06 =
+o path 170.06 = 170.54 =
+o path 170.54 = 424.87 =
+o path 424.87 = 425.35 =
+o path 425.35 = 509.85 =
+@@ 78 2
+o path 85.1 153.86 85.58 176.9
+o path = 176.9 = 177.38
+@@ 81 9
+o path 85.58 = 170.06 =
+o path 170.06 153.86 170.54 176.9
+o path = 176.9 = 177.38
+o path 170.54 = 424.87 =
+o path 424.87 153.86 425.35 176.9
+o path = 176.9 = 177.38
+o path 425.35 = 509.85 =
+o path 509.86 153.86 510.34 176.9
+o path = 176.9 = 177.38
+
+=== nw-piso
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nw-pct
+@@ 6 1
+<w:tblW w:w="8000" w:type="dxa"/>
+@@ 25 1
+<w:tcW w:w="900" w:type="dxa"/>
+<w:noWrap/>
+@@ 35 1
+<w:tcW w:w="1120" w:type="dxa"/>
+<w:noWrap/>
+@@ 39 1
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@@ 45 1
+<w:tcW w:w="6500" w:type="dxa"/>
+@@ 50 1
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@@ 58 1
+<w:tcW w:w="900" w:type="dxa"/>
+<w:noWrap/>
+@@ 68 1
+<w:tcW w:w="1120" w:type="dxa"/>
+<w:noWrap/>
+@@ 72 1
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@@ 78 1
+<w:tcW w:w="6500" w:type="dxa"/>
+@@ 83 1
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@@ 96 1
+<w:tblW w:w="8000" w:type="dxa"/>
+@@ 115 1
+<w:tcW w:w="900" w:type="dxa"/>
+@@ 125 1
+<w:tcW w:w="1120" w:type="dxa"/>
+@@ 129 1
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@@ 135 1
+<w:tcW w:w="6500" w:type="dxa"/>
+@@ 139 1
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@@ 147 1
+<w:tcW w:w="900" w:type="dxa"/>
+@@ 157 1
+<w:tcW w:w="1120" w:type="dxa"/>
+@@ 161 1
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@@ 167 1
+<w:tcW w:w="6500" w:type="dxa"/>
+@@ 171 1
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 84 12
+<w:tblW w:w="0" w:type="auto"/>
+@+ 97 18
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="6500" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 140 7
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="6500" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 84 12
+<w:tblW w:w="8000" w:type="dxa"/>
+@+ 97 18
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="6500" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 140 7
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="6500" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 84 12
+<w:tblW w:w="9000" w:type="dxa"/>
+@+ 97 18
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="7500" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 140 7
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="7500" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 84 12
+<w:tblW w:w="9000" w:type="dxa"/>
+@+ 97 18
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 148 9
+<w:tcW w:w="1120" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="7500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 140 7
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 148 9
+<w:tcW w:w="1120" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="7500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 84 12
+<w:tblW w:w="9000" w:type="dxa"/>
+@+ 97 18
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="6500" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 140 7
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="6500" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 84 12
+<w:tblW w:w="8000" w:type="dxa"/>
+@+ 97 18
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="5000" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+@+ 140 7
+<w:tcW w:w="900" w:type="dxa"/>
+@+ 79 4
+@+ 151 6
+<w:tcW w:w="1120" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 162 5
+<w:tcW w:w="5000" w:type="dxa"/>
+@+ 79 4
+<w:t xml:space="preserve">abc defgh ijklmno pqrs tuv abc defgh ijklmno pqrs tuv</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.64 90.74 194.22 9.96 abcabcdefghijklm
+l 92.18 133.82 138.67 = n
+l 80.64 207.77 442.54 = abcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 104.18 90.74 194.22 = abcabcdefghijklm
+l 115.7 133.82 138.67 = n
+l 104.18 207.77 442.54 = abcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 127.7 85.1 133.54 = Separador.
+l 139.7 90.74 445.18 = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 151.7 = = = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 163.7 85.1 133.54 = Separador.
+l 175.7 90.74 194.22 = abcabcdefghijklm
+l 187.22 133.82 138.67 = n
+l 175.7 207.77 442.54 = abcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 199.22 90.74 194.22 = abcabcdefghijklm
+l 210.74 133.82 138.67 = n
+l 199.22 207.77 442.54 = abcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 222.74 85.1 133.54 = Separador.
+l 234.74 90.74 426.22 = abcabcabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 246.74 = = = abcabcabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 258.74 85.1 133.54 = Separador.
+l 270.77 90.74 448.06 = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 282.77 = = = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 294.77 85.1 133.54 = Separador.
+l 306.77 90.74 445.66 = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 318.77 = = = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 330.77 85.1 133.54 = Separador.
+l 342.77 90.74 448.66 = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 354.77 = = = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 366.77 85.1 133.54 = Separador.
+l 378.77 90.74 457.18 = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 390.77 = = = abcabcdefghijklmnabcdefghijklmnopqrstuvabcdefghijklmnopqrstuv
+l 402.77 85.1 133.54 = Separador.
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 128.18 =
+o path 128.18 = 128.66 =
+o path 128.66 = 202.12 =
+o path 202.13 = 202.61 =
+o path 202.61 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 71.28 85.58 94.34
+o path 128.18 = 128.66 =
+o path 202.13 = 202.61 =
+o path 509.86 = 510.34 =
+o path 85.1 94.34 85.58 94.82
+@+ 37 6
+o path 85.1 94.82 85.58 117.86
+o path = 117.86 = 118.34
+@+ 36 2
+o path 128.18 94.82 128.66 117.86
+o path = 117.86 = 118.34
+o path 128.66 = 202.12 =
+o path 202.13 94.82 202.61 117.86
+o path = 117.86 = 118.34
+o path 202.61 = 509.86 =
+o path 509.86 94.82 510.34 117.86
+@+ 56 2
+o path 85.1 129.86 85.58 130.34
+o path = = = =
+o path 85.58 = 127.22 =
+o path 127.22 = 127.7 =
+o path 127.7 = 204.88 =
+o path 204.89 = 205.37 =
+o path 205.37 = 485.14 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 130.34 85.58 141.86
+o path 127.22 = 127.7 =
+o path 204.89 = 205.37 =
+o path 485.14 = 485.62 =
+o path 85.1 141.86 85.58 142.34
+@+ 70 6
+o path 85.1 142.34 85.58 153.86
+o path = 153.86 = 154.34
+@+ 69 2
+o path 127.22 142.34 127.7 153.86
+o path = 153.86 = 154.34
+o path 127.7 = 204.88 =
+o path 204.89 142.34 205.37 153.86
+o path = 153.86 = 154.34
+o path 205.37 = 485.14 =
+o path 485.14 142.34 485.62 153.86
+@+ 89 2
+o path 85.1 165.86 85.58 166.34
+@+ 36 8
+o path 85.1 166.34 85.58 189.38
+@+ 45 3
+o path 85.1 189.38 85.58 189.86
+@+ 103 6
+o path 85.1 189.86 85.58 212.9
+o path = 212.9 = 213.38
+@+ 102 2
+o path 128.18 189.86 128.66 212.9
+o path = 212.9 = 213.38
+o path 128.66 = 202.12 =
+o path 202.13 189.86 202.61 212.9
+o path = 212.9 = 213.38
+o path 202.61 = 509.86 =
+o path 509.86 189.86 510.34 212.9
+@+ 122 2
+o path 85.1 224.9 85.58 225.38
+o path = = = =
+o path 85.58 = 129.98 =
+o path 129.98 = 130.46 =
+o path 130.46 = 185.92 =
+o path 185.93 = 186.41 =
+o path 186.41 = 509.86 =
+@+ 108 2
+o path 85.1 225.38 85.58 236.9
+o path 129.98 = 130.46 =
+o path 185.93 = 186.41 =
+o path 509.86 = 510.34 =
+o path 85.1 236.9 85.58 237.38
+@+ 136 6
+o path 85.1 237.38 85.58 248.9
+o path = 248.9 = 249.38
+@+ 135 2
+o path 129.98 237.38 130.46 248.9
+o path = 248.9 = 249.38
+o path 130.46 = 185.92 =
+o path 185.93 237.38 186.41 248.9
+o path = 248.9 = 249.38
+o path 186.41 = 509.86 =
+o path 509.86 237.38 510.34 248.9
+@+ 155 2
+o path 85.1 260.9 85.58 261.38
+o path = = = =
+o path 85.58 = 130.1 =
+o path 130.1 = 130.58 =
+o path 130.58 = 207.64 =
+o path 207.65 = 208.13 =
+o path 208.13 = 582.72 =
+o path 582.72 = 583.2 =
+o path = = = =
+o path 85.1 261.39 85.58 272.93
+o path 130.1 = 130.58 =
+o path 207.65 = 208.13 =
+o path 582.72 = 583.2 =
+o path 85.1 272.93 85.58 273.41
+@+ 169 6
+o path 85.1 273.41 85.58 284.93
+o path = 284.93 = 285.41
+@+ 168 2
+o path 130.1 273.41 130.58 284.93
+o path = 284.93 = 285.41
+o path 130.58 = 207.64 =
+o path 207.65 273.41 208.13 284.93
+o path = 284.93 = 285.41
+o path 208.13 = 582.72 =
+o path 582.72 273.41 583.2 284.93
+@+ 188 2
+o path 85.1 296.93 85.58 297.41
+o path = = = =
+o path 85.58 = 127.7 =
+o path 127.7 = 128.18 =
+o path 128.18 = 205.24 =
+o path 205.25 = 205.73 =
+o path 205.73 = 535.18 =
+o path 535.18 = 535.66 =
+o path = = = =
+o path 85.1 297.41 85.58 308.93
+o path 127.7 = 128.18 =
+o path 205.25 = 205.73 =
+o path 535.18 = 535.66 =
+o path 85.1 308.93 85.58 309.41
+@+ 202 6
+o path 85.1 309.41 85.58 320.93
+o path = 320.93 = 321.41
+@+ 201 2
+o path 127.7 309.41 128.18 320.93
+o path = 320.93 = 321.41
+o path 128.18 = 205.24 =
+o path 205.25 309.41 205.73 320.93
+o path = 320.93 = 321.41
+o path 205.73 = 535.18 =
+o path 535.18 309.41 535.66 320.93
+@+ 221 2
+o path 85.1 332.93 85.58 333.41
+o path = = = =
+o path 85.58 = 130.34 =
+o path 130.34 = 130.82 =
+o path 130.82 = 208.36 =
+o path 208.37 = 208.85 =
+o path 208.85 = 535.18 =
+@+ 207 2
+o path 85.1 333.41 85.58 344.93
+o path 130.34 = 130.82 =
+o path 208.37 = 208.85 =
+o path 535.18 = 535.66 =
+o path 85.1 344.93 85.58 345.41
+@+ 235 6
+o path 85.1 345.41 85.58 356.93
+o path = 356.93 = 357.41
+@+ 234 2
+o path 130.34 345.41 130.82 356.93
+o path = 356.93 = 357.41
+o path 130.82 = 208.36 =
+o path 208.37 345.41 208.85 356.93
+o path = 356.93 = 357.41
+o path 208.85 = 535.18 =
+o path 535.18 345.41 535.66 356.93
+@+ 254 2
+o path 85.1 368.93 85.58 369.41
+o path = = = =
+o path 85.58 = 133.46 =
+o path 133.46 = 133.94 =
+o path 133.94 = 216.76 =
+o path 216.77 = 217.25 =
+o path 217.25 = 485.14 =
+@+ 75 2
+o path 85.1 369.41 85.58 380.93
+o path 133.46 = 133.94 =
+o path 216.77 = 217.25 =
+o path 485.14 = 485.62 =
+o path 85.1 380.93 85.58 381.41
+@+ 268 6
+o path 85.1 381.41 85.58 392.93
+o path = 392.93 = 393.41
+@+ 267 2
+o path 133.46 381.41 133.94 392.93
+o path = 392.93 = 393.41
+o path 133.94 = 216.76 =
+o path 216.77 381.41 217.25 392.93
+o path = 392.93 = 393.41
+o path 217.25 = 485.14 =
+o path 485.14 381.41 485.62 392.93
+@+ 287 2

@@ -1,0 +1,1339 @@
+uo-corpus 1
+
+=== ft-en4sp40en-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Texto1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">    </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">                                        </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">, Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise.</w:t>
+</w:r>
+</w:p>
+@+ 4 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último </w:t>
+@+ 10 30
+<w:t xml:space="preserve">, Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é.</w:t>
+@+ 41 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica </w:t>
+@+ 49 30
+<w:t xml:space="preserve">, Os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade.</w:t>
+@+ 80 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será </w:t>
+@+ 88 30
+<w:t xml:space="preserve">, As em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@+ 119 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente </w:t>
+@+ 127 30
+<w:t xml:space="preserve">, Não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@+ 158 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma </w:t>
+@+ 166 30
+<w:t xml:space="preserve">, Procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+@+ 197 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que </w:t>
+@+ 205 30
+<w:t xml:space="preserve">, Execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma.</w:t>
+@+ 236 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório </w:t>
+@+ 244 30
+<w:t xml:space="preserve">, Operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@+ 275 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo </w:t>
+@+ 283 30
+<w:t xml:space="preserve">, Controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+@+ 314 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento </w:t>
+@+ 322 30
+<w:t xml:space="preserve">, Área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@+ 353 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação </w:t>
+@+ 361 30
+<w:t xml:space="preserve">, Técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+@+ 392 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as </w:t>
+@+ 400 30
+<w:t xml:space="preserve">, Gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@+ 431 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em </w:t>
+@+ 439 30
+<w:t xml:space="preserve">, Prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@+ 470 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à </w:t>
+@+ 478 30
+<w:t xml:space="preserve">, Último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@+ 509 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período </w:t>
+@+ 517 30
+<w:t xml:space="preserve">, Período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+@+ 548 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados </w:t>
+@+ 556 30
+<w:t xml:space="preserve">, Relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@+ 587 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato </w:t>
+@+ 595 30
+<w:t xml:space="preserve">, É empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão.</w:t>
+@+ 626 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento </w:t>
+@+ 634 30
+<w:t xml:space="preserve">, À período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço.</w:t>
+@+ 665 7
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os </w:t>
+@+ 673 30
+<w:t xml:space="preserve">, O análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 509.7 11.04 Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro,
+l 94.7 = 509.58 = Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 108.14 = 180.67 = documentooanálise.
+l 127.58 = 509.71 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 141.02 = 509.61 = ,Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 154.46 = 184.82 = procedimentoosdeé.
+l 173.9 = 509.37 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 187.34 = 509.89 = ,Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 200.78 = 153.91 = paraqualidade.
+l 220.1 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 233.54 = 509.56 = ,Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 246.98 = 147.06 = documentoo.
+l 266.45 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 279.89 = 509.49 = cliente,Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 293.33 = 376.41 = qualidadeaprovaçãogestãocontroleresponsávelconformecom.
+l 312.77 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 326.21 = 509.89 = clienteuma,Procedimentoosdeéempresasegurançaoperaçãonão
+l 339.65 = 346.26 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+l 358.97 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 372.41 = 509.81 = clienteumaque,Execuçãoprocessoparaqualidadeaprovaçãogestão
+l 385.85 = 427.87 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma.
+l 405.29 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 418.73 = 509.82 = clienteumaquerelatório,Operaçãonãodocumentooanáliseserviço
+l 432.17 = 486.43 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme.
+l 451.63 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 465.07 = 509.51 = clienteumaquerelatórioprazo,Controleresponsávelconformecom
+l 478.51 = 478.47 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas.
+l 497.95 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 511.27 = 509.85 = clienteumaquerelatórioprazoatendimento,Áreaexecuçãoprocesso
+l 524.71 = 509.45 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 538.15 = 138.67 = serácliente.
+l 557.59 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 571.03 = 509.65 = clienteumaquerelatórioprazoatendimentoinformação,Técnicaserá
+l 584.47 = 509.59 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 597.91 = 150.53 = procedimento.
+l 617.35 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 630.82 = 510.01 = clienteumaquerelatórioprazoatendimentoinformaçãoas,Gestão
+l 644.26 = 509.89 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 657.7 = 198.77 = atendimentoinformação.
+l 677.02 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 690.46 = 509.91 = clienteumaquerelatórioprazoatendimentoinformaçãoasem,Prazo
+l 703.9 = 509.46 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 717.34 = 177.06 = segurançaoperação.
+l 736.78 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 750.22 = 509.82 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà,
+page 595.32 841.92
+l 81.24 = 509.76 = Últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 94.7 = 155.11 = dadoscontrato.
+l 114.14 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 127.58 = 509.82 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo,
+l 141.02 = 509.6 = Períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 154.46 = 174.64 = análiseserviçoárea.
+l 173.9 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 187.34 = 509.79 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 200.66 = 509.64 = ,Relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 214.1 = 182.09 = éempresasegurança.
+l 233.54 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 246.98 = 509.59 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 260.42 = 509.48 = ,Éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 273.89 = 212.68 = qualidadeaprovaçãogestão.
+l 293.33 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 306.77 = 509.59 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 320.21 = = = procedimento,Àperíododadoscontratoprocedimentoosdeéempresa
+l 333.65 = 326.17 = segurançaoperaçãonãodocumentooanáliseserviço.
+l 352.97 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 366.41 = 509.59 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 379.85 = 509.51 = procedimentoos,Oanáliseserviçoáreaexecuçãoprocessopara
+l 393.29 = 445.15 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo.
+
+=== ft-en4sp40en-left
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-en4sp40en-both
+@@ 6 1
+<w:jc w:val="left"/>
+@@ 45 1
+<w:jc w:val="left"/>
+@@ 84 1
+<w:jc w:val="left"/>
+@@ 123 1
+<w:jc w:val="left"/>
+@@ 162 1
+<w:jc w:val="left"/>
+@@ 201 1
+<w:jc w:val="left"/>
+@@ 240 1
+<w:jc w:val="left"/>
+@@ 279 1
+<w:jc w:val="left"/>
+@@ 318 1
+<w:jc w:val="left"/>
+@@ 357 1
+<w:jc w:val="left"/>
+@@ 396 1
+<w:jc w:val="left"/>
+@@ 435 1
+<w:jc w:val="left"/>
+@@ 474 1
+<w:jc w:val="left"/>
+@@ 513 1
+<w:jc w:val="left"/>
+@@ 552 1
+<w:jc w:val="left"/>
+@@ 591 1
+<w:jc w:val="left"/>
+@@ 630 1
+<w:jc w:val="left"/>
+@@ 669 1
+<w:jc w:val="left"/>
+@@ 708 1
+<w:jc w:val="left"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 412.66 11.04 Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 94.7 = 472.7 = ,Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 108.14 = 180.67 = documentooanálise.
+l 127.58 = 444.22 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 141.02 = 457.75 = ,Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 154.46 = 184.82 = procedimentoosdeé.
+l 173.9 = 478.5 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 187.34 = 472.87 = ,Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 200.78 = 196.34 = processoparaqualidade.
+l 220.1 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 233.54 = 486.21 = ,Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 246.98 = 147.06 = documentoo.
+l 266.45 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 279.89 = 491.76 = cliente,Nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 293.33 = 398.96 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecom.
+l 312.77 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 326.21 = 507.38 = clienteuma,Procedimentoosdeéempresasegurançaoperaçãonão
+l 339.65 = 346.26 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+l 358.97 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 372.41 = 478.83 = clienteumaque,Execuçãoprocessoparaqualidadeaprovação
+l 385.85 = 460.01 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma.
+l 405.29 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 418.73 = 475.98 = clienteumaquerelatório,Operaçãonãodocumentooanálise
+l 432.17 = 471.76 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 445.63 = 130.6 = conforme.
+l 465.07 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 478.51 = 507.1 = clienteumaquerelatórioprazo,Controleresponsávelconformecom
+l 491.95 = 478.47 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas.
+l 511.27 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 524.71 = 470.87 = clienteumaquerelatórioprazoatendimento,Áreaexecução
+l 538.15 = 507.54 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 551.59 = 173.19 = técnicaserácliente.
+l 571.03 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 584.47 = 492.64 = clienteumaquerelatórioprazoatendimentoinformação,Técnica
+l 597.91 = 505.13 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 611.35 = 150.53 = procedimento.
+l 630.82 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 644.26 = 502.7 = clienteumaquerelatórioprazoatendimentoinformaçãoas,Gestão
+l 657.58 = 486.17 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 671.02 = 226.21 = prazoatendimentoinformação.
+l 690.46 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 703.9 = 485.22 = clienteumaquerelatórioprazoatendimentoinformaçãoasem,
+l 717.34 = 509.29 = Prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 730.78 = 177.06 = segurançaoperação.
+l 750.22 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 763.66 = 493.02 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà,
+page 595.32 841.92
+l 81.24 = 502.03 = Últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 94.7 = 155.11 = dadoscontrato.
+l 114.14 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 127.58 = 413.33 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 141.02 = 502.36 = ,Períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 154.46 = 182.94 = oanáliseserviçoárea.
+l 173.9 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 187.34 = 442.83 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 200.66 = 508.96 = ,Relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 214.1 = 182.09 = éempresasegurança.
+l 233.54 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 246.98 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 260.42 = 487.46 = ,Éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 273.89 = 235.36 = paraqualidadeaprovaçãogestão.
+l 293.33 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 306.77 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 320.21 = 482.08 = procedimento,Àperíododadoscontratoprocedimentoosdeé
+l 333.65 = 367.67 = empresasegurançaoperaçãonãodocumentooanáliseserviço.
+l 352.97 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 366.41 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 379.85 = 486.64 = procedimentoos,Oanáliseserviçoáreaexecuçãoprocessopara
+l 393.29 = 445.15 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo.
+
+=== ft-en5-both
+@ why engine: the last line of a justified paragraph that only fits with its spaces squeezed is drawn unsqueezed, up to 7 pt past the margin
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-en4sp40en-both
+@@ 28 7
+<w:t xml:space="preserve">     </w:t>
+@@ 67 7
+<w:t xml:space="preserve">     </w:t>
+@@ 106 7
+<w:t xml:space="preserve">     </w:t>
+@@ 145 7
+<w:t xml:space="preserve">     </w:t>
+@@ 184 7
+<w:t xml:space="preserve">     </w:t>
+@@ 223 7
+<w:t xml:space="preserve">     </w:t>
+@@ 262 7
+<w:t xml:space="preserve">     </w:t>
+@@ 301 7
+<w:t xml:space="preserve">     </w:t>
+@@ 340 7
+<w:t xml:space="preserve">     </w:t>
+@@ 379 7
+<w:t xml:space="preserve">     </w:t>
+@@ 418 7
+<w:t xml:space="preserve">     </w:t>
+@@ 457 7
+<w:t xml:space="preserve">     </w:t>
+@@ 496 7
+<w:t xml:space="preserve">     </w:t>
+@@ 535 7
+<w:t xml:space="preserve">     </w:t>
+@@ 574 7
+<w:t xml:space="preserve">     </w:t>
+@@ 613 7
+<w:t xml:space="preserve">     </w:t>
+@@ 652 7
+<w:t xml:space="preserve">     </w:t>
+@@ 691 7
+<w:t xml:space="preserve">     </w:t>
+@@ 730 7
+<w:t xml:space="preserve">     </w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 509.85 11.04 Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro,Emàperíodo
+l 94.7 = 504.28 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise.
+l 114.14 = 509.99 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo,Umaque
+l 127.58 = 509.53 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé.
+l 147.02 = 510 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica,Os
+l 160.46 = 509.65 = deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 173.9 = 153.91 = paraqualidade.
+l 193.34 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 206.66 = 509.56 = ,Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 220.1 = 147.06 = documentoo.
+l 239.54 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 252.98 = 509.79 = cliente,Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 266.45 = 280.53 = gestãocontroleresponsávelconformecom.
+l 285.89 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 299.33 = 509.75 = clienteuma,Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 312.77 = 250.51 = serviçoáreaexecuçãoprocessopara.
+l 332.21 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 345.65 = 509.39 = clienteumaque,Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 359.09 = 331.64 = conformecomregistroúltimotécnicaseráclienteuma.
+l 378.41 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 391.85 = 509.8 = clienteumaquerelatório,Operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 405.29 = 377.24 = paraqualidadeaprovaçãogestãocontroleresponsávelconforme.
+l 424.73 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 438.17 = 509.64 = clienteumaquerelatórioprazo,Controleresponsávelconformecomregistroúltimotécnica
+l 451.63 = 375.32 = seráclienteumaquerelatórioprazoatendimentoinformaçãoas.
+l 471.07 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 484.51 = 509.82 = clienteumaquerelatórioprazoatendimento,Áreaexecuçãoprocessoparaqualidade
+l 497.95 = 486.74 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente.
+l 517.27 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 530.71 = 509.81 = clienteumaquerelatórioprazoatendimentoinformação,Técnicaseráclienteumaque
+l 544.15 = 477.65 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento.
+l 563.59 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 577.03 = 509.56 = clienteumaquerelatórioprazoatendimentoinformaçãoas,Gestãocontroleresponsável
+l 590.47 = 509.6 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 603.91 = 138.28 = informação.
+l 623.38 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 636.82 = 509.85 = clienteumaquerelatórioprazoatendimentoinformaçãoasem,Prazoatendimento
+l 650.26 = 509.57 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação.
+l 669.58 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 683.02 = 509.87 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà,Últimotécnicaserácliente
+l 696.46 = 453.69 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato.
+l 715.9 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 729.34 = 510.1 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo,Períododados
+l 742.78 = 509.72 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 756.22 = 107.01 = área.
+page 595.32 841.92
+l 81.24 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 94.7 = 509.9 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados,Relatório
+l 108.14 = 509.42 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 121.58 = 132.68 = segurança.
+l 141.02 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 154.46 = 509.85 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato,É
+l 167.9 = 509.26 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 181.34 = 212.68 = qualidadeaprovaçãogestão.
+l 200.66 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 214.1 = 509.59 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 227.54 = 509.8 = procedimento,Àperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 240.98 = 234.04 = nãodocumentooanáliseserviço.
+l 260.42 = 509.35 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 273.89 = 509.59 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 287.33 = 509.78 = procedimentoos,Oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 300.77 = 317.04 = controleresponsávelconformecomregistroúltimo.
+
+=== ft-en5-left
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-en5-both
+@@ 6 1
+<w:jc w:val="left"/>
+@@ 39 1
+<w:jc w:val="left"/>
+@@ 72 1
+<w:jc w:val="left"/>
+@@ 105 1
+<w:jc w:val="left"/>
+@@ 138 1
+<w:jc w:val="left"/>
+@@ 171 1
+<w:jc w:val="left"/>
+@@ 204 1
+<w:jc w:val="left"/>
+@@ 237 1
+<w:jc w:val="left"/>
+@@ 270 1
+<w:jc w:val="left"/>
+@@ 303 1
+<w:jc w:val="left"/>
+@@ 336 1
+<w:jc w:val="left"/>
+@@ 369 1
+<w:jc w:val="left"/>
+@@ 402 1
+<w:jc w:val="left"/>
+@@ 435 1
+<w:jc w:val="left"/>
+@@ 468 1
+<w:jc w:val="left"/>
+@@ 501 1
+<w:jc w:val="left"/>
+@@ 534 1
+<w:jc w:val="left"/>
+@@ 567 1
+<w:jc w:val="left"/>
+@@ 600 1
+<w:jc w:val="left"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 492.23 11.04 Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro,Emàperíodo
+l 94.7 = 504.28 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise.
+l 114.14 = 505.11 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo,Umaque
+l 127.58 = 501.39 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 141.02 = 92.6 = é.
+l 160.46 = 496.38 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica,
+l 173.9 = 467.71 = Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 187.34 = 196.34 = processoparaqualidade.
+l 206.66 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 220.1 = 486.21 = ,Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 233.54 = 147.06 = documentoo.
+l 252.98 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 266.45 = 461.5 = cliente,Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 279.89 = 329.49 = aprovaçãogestãocontroleresponsávelconformecom.
+l 299.33 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 312.77 = 503.82 = clienteuma,Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 326.21 = 250.51 = serviçoáreaexecuçãoprocessopara.
+l 345.65 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 358.97 = 507.16 = clienteumaque,Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 372.41 = 331.64 = conformecomregistroúltimotécnicaseráclienteuma.
+l 391.85 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 405.29 = 477.27 = clienteumaquerelatório,Operaçãonãodocumentooanáliseserviçoáreaexecução
+l 418.73 = 419.58 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconforme.
+l 438.17 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 451.63 = 476.63 = clienteumaquerelatórioprazo,Controleresponsávelconformecomregistroúltimo
+l 465.07 = 409.85 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas.
+l 484.51 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 497.95 = 482.94 = clienteumaquerelatórioprazoatendimento,Áreaexecuçãoprocessoparaqualidade
+l 511.39 = 486.74 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente.
+l 530.71 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 544.15 = 489.22 = clienteumaquerelatórioprazoatendimentoinformação,Técnicaseráclienteumaque
+l 557.59 = 477.65 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento.
+l 577.03 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 590.47 = 498.87 = clienteumaquerelatórioprazoatendimentoinformaçãoas,Gestãocontroleresponsável
+l 603.91 = 477.98 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 617.35 = 138.28 = informação.
+l 636.82 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 650.26 = 473.85 = clienteumaquerelatórioprazoatendimentoinformaçãoasem,Prazoatendimento
+l 663.58 = 469.22 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 677.02 = 129.07 = operação.
+l 696.46 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 709.9 = 482.27 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà,Últimotécnicaserá
+l 723.34 = 486.29 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato.
+l 742.78 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 756.22 = 498.08 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo,Períododados
+page 595.32 841.92
+l 81.24 = 506.35 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 94.7 = 107.01 = área.
+l 114.14 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 127.58 = 504.18 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados,Relatório
+l 141.02 = 509.29 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 154.46 = 132.68 = segurança.
+l 173.9 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 187.34 = 509.49 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato,É
+l 200.66 = 496.66 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 214.1 = 212.68 = qualidadeaprovaçãogestão.
+l 233.54 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 246.98 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 260.42 = 471.54 = procedimento,Àperíododadoscontratoprocedimentoosdeéempresasegurança
+l 273.89 = 278.29 = operaçãonãodocumentooanáliseserviço.
+l 293.33 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 306.77 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 320.21 = 483.18 = procedimentoos,Oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 333.65 = 349.16 = gestãocontroleresponsávelconformecomregistroúltimo.
+
+=== ft-margem-fld-en4sp100en
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-en4sp40en-both
+@@ 7 0
+<w:ind w:right="3004"/>
+@@ 9 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 31 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 40 1
+<w:t xml:space="preserve">, continua o texto Hxg Serviço área execução processo para qualidade aprovação gestão controle responsável.</w:t>
+@@ 46 0
+<w:ind w:right="2984"/>
+@@ 48 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 70 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 79 1
+<w:t xml:space="preserve">, continua o texto Hxg Empresa segurança operação não documento o análise serviço área execução.</w:t>
+@@ 85 0
+<w:ind w:right="2964"/>
+@@ 87 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 109 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 118 1
+<w:t xml:space="preserve">, continua o texto Hxg Aprovação gestão controle responsável conforme com registro último técnica será.</w:t>
+@@ 124 0
+<w:ind w:right="2944"/>
+@@ 126 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 148 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 157 1
+<w:t xml:space="preserve">, continua o texto Hxg Análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+@@ 163 0
+<w:ind w:right="2924"/>
+@@ 165 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 187 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 196 1
+<w:t xml:space="preserve">, continua o texto Hxg Registro último técnica será cliente uma que relatório prazo atendimento.</w:t>
+@@ 202 0
+<w:ind w:right="2904"/>
+@@ 204 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 226 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 235 1
+<w:t xml:space="preserve">, continua o texto Hxg Qualidade aprovação gestão controle responsável conforme com registro último técnica.</w:t>
+@@ 241 0
+<w:ind w:right="2884"/>
+@@ 243 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 265 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 274 1
+<w:t xml:space="preserve">, continua o texto Hxg Que relatório prazo atendimento informação as em à período dados.</w:t>
+@@ 280 0
+<w:ind w:right="2864"/>
+@@ 282 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 304 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 313 1
+<w:t xml:space="preserve">, continua o texto Hxg Com registro último técnica será cliente uma que relatório prazo.</w:t>
+@@ 319 0
+<w:ind w:right="2844"/>
+@@ 321 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 343 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 352 1
+<w:t xml:space="preserve">, continua o texto Hxg Em à período dados contrato procedimento os de é empresa.</w:t>
+@@ 358 0
+<w:ind w:right="2824"/>
+@@ 360 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 382 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 391 1
+<w:t xml:space="preserve">, continua o texto Hxg Uma que relatório prazo atendimento informação as em à período.</w:t>
+@@ 397 0
+<w:ind w:right="2804"/>
+@@ 399 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 421 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 430 1
+<w:t xml:space="preserve">, continua o texto Hxg Os de é empresa segurança operação não documento o análise.</w:t>
+@@ 436 0
+<w:ind w:right="2784"/>
+@@ 438 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 460 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 469 1
+<w:t xml:space="preserve">, continua o texto Hxg As em à período dados contrato procedimento os de é.</w:t>
+@@ 475 0
+<w:ind w:right="2764"/>
+@@ 477 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 499 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 508 1
+<w:t xml:space="preserve">, continua o texto Hxg Não documento o análise serviço área execução processo para qualidade.</w:t>
+@@ 514 0
+<w:ind w:right="2744"/>
+@@ 516 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 538 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 547 1
+<w:t xml:space="preserve">, continua o texto Hxg Procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 553 0
+<w:ind w:right="2724"/>
+@@ 555 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 577 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 586 1
+<w:t xml:space="preserve">, continua o texto Hxg Execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@@ 592 0
+<w:ind w:right="2704"/>
+@@ 594 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 616 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 625 1
+<w:t xml:space="preserve">, continua o texto Hxg Operação não documento o análise serviço área execução processo para.</w:t>
+@@ 631 0
+<w:ind w:right="2684"/>
+@@ 633 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 655 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 664 1
+<w:t xml:space="preserve">, continua o texto Hxg Controle responsável conforme com registro último técnica será cliente uma.</w:t>
+@@ 670 0
+<w:ind w:right="2664"/>
+@@ 672 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 694 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 703 1
+<w:t xml:space="preserve">, continua o texto Hxg Área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@@ 709 0
+<w:ind w:right="2644"/>
+@@ 711 1
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@@ 733 1
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@@ 742 1
+<w:t xml:space="preserve">, continua o texto Hxg Técnica será cliente uma que relatório prazo atendimento informação as.</w:t>
+@+ 704 5
+<w:ind w:right="2624"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@+ 712 21
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@+ 734 8
+<w:t xml:space="preserve">, continua o texto Hxg Gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@+ 704 5
+<w:ind w:right="2604"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@+ 712 21
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@+ 734 8
+<w:t xml:space="preserve">, continua o texto Hxg Prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+@+ 704 5
+<w:ind w:right="2584"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@+ 712 21
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@+ 734 8
+<w:t xml:space="preserve">, continua o texto Hxg Último técnica será cliente uma que relatório prazo atendimento informação.</w:t>
+@+ 704 5
+<w:ind w:right="2564"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@+ 712 21
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@+ 734 8
+<w:t xml:space="preserve">, continua o texto Hxg Período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@+ 704 5
+<w:ind w:right="2544"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@+ 712 21
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@+ 734 8
+<w:t xml:space="preserve">, continua o texto Hxg Relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@+ 704 5
+<w:ind w:right="2524"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@+ 712 21
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@+ 734 8
+<w:t xml:space="preserve">, continua o texto Hxg É empresa segurança operação não documento o análise serviço área.</w:t>
+@+ 704 5
+<w:ind w:right="2504"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@+ 712 21
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@+ 734 8
+<w:t xml:space="preserve">, continua o texto Hxg À período dados contrato procedimento os de é empresa segurança.</w:t>
+@+ 704 5
+<w:ind w:right="2484"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Texto inicial da linha que ocupa quase toda a largura útil Hxg </w:t>
+@+ 712 21
+<w:t xml:space="preserve">                                                                                                    </w:t>
+@+ 734 8
+<w:t xml:space="preserve">, continua o texto Hxg O análise serviço área execução processo para qualidade aprovação gestão.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 359.71 11.04 TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 94.7 = 359.36 = ,continuaotextoHxgServiçoáreaexecuçãoprocessopara
+l 108.14 = 308.77 = qualidadeaprovaçãogestãocontroleresponsável.
+l 127.58 = 360.81 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 141.02 = 360.53 = ,continuaotextoHxgEmpresasegurançaoperaçãonão
+l 154.46 = 281.32 = documentooanáliseserviçoáreaexecução.
+l 173.9 = 361.82 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 187.34 = 361.21 = ,continuaotextoHxgAprovaçãogestãocontroleresponsável
+l 200.78 = 276.81 = conformecomregistroúltimotécnicaserá.
+l 220.1 = 362.63 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 233.54 = 362.55 = ,continuaotextoHxgAnáliseserviçoáreaexecuçãoprocesso
+l 246.98 = 275.28 = paraqualidadeaprovaçãogestãocontrole.
+l 266.45 = 363.7 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 279.89 = 363.33 = ,continuaotextoHxgRegistroúltimotécnicaseráclienteuma
+l 293.33 = 233.43 = querelatórioprazoatendimento.
+l 312.77 = 364.79 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 326.21 = 364.56 = ,continuaotextoHxgQualidadeaprovaçãogestãocontrole
+l 339.65 = 311.49 = responsávelconformecomregistroúltimotécnica.
+l 358.97 = 365.69 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 372.41 = 365.59 = ,continuaotextoHxgQuerelatórioprazoatendimento
+l 385.85 = 241.7 = informaçãoasemàperíododados.
+l 405.29 = 366.65 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 418.73 = 366.5 = ,continuaotextoHxgComregistroúltimotécnicaserácliente
+l 432.17 = 195.28 = umaquerelatórioprazo.
+l 451.63 = 367.74 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 465.07 = 367.52 = ,continuaotextoHxgEmàperíododadoscontrato
+l 478.51 = 226.2 = procedimentoosdeéempresa.
+l 497.95 = 368.82 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 511.27 = 368.61 = ,continuaotextoHxgUmaquerelatórioprazoatendimento
+l 524.71 = 212.19 = informaçãoasemàperíodo.
+l 544.15 = 369.93 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 557.59 = 369.63 = ,continuaotextoHxgOsdeéempresasegurançaoperaçãonão
+l 571.03 = 180.67 = documentooanálise.
+l 590.47 = 370.63 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 603.91 = 370.49 = ,continuaotextoHxgAsemàperíododadoscontrato
+l 617.35 = 184.82 = procedimentoosdeé.
+l 636.82 = 371.72 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 650.26 = 371.28 = ,continuaotextoHxgNãodocumentooanáliseserviçoárea
+l 663.7 = 240.64 = execuçãoprocessoparaqualidade.
+l 683.02 = 372.83 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 696.46 = 372.29 = ,continuaotextoHxgProcedimentoosdeéempresasegurança
+l 709.9 = 210.63 = operaçãonãodocumentoo.
+l 729.34 = 373.9 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 742.78 = 373.52 = ,continuaotextoHxgExecuçãoprocessoparaqualidade
+l 756.22 = 329.49 = aprovaçãogestãocontroleresponsávelconformecom.
+page 595.32 841.92
+l 81.24 = 374.62 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 94.7 = 374.8 = ,continuaotextoHxgOperaçãonãodocumentooanáliseserviço
+l 108.14 = 216.31 = áreaexecuçãoprocessopara.
+l 127.58 = 375.7 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 141.02 = 375.09 = ,continuaotextoHxgControleresponsávelconformecom
+l 154.46 = 264.27 = registroúltimotécnicaseráclienteuma.
+l 173.9 = 376.74 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 187.34 = 376.39 = ,continuaotextoHxgÁreaexecuçãoprocessoparaqualidade
+l 200.78 = 307.88 = aprovaçãogestãocontroleresponsávelconforme.
+l 220.1 = 377.83 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 233.54 = 377.7 = ,continuaotextoHxgTécnicaseráclienteumaquerelatórioprazo
+l 246.98 = 210.77 = atendimentoinformaçãoas.
+l 266.45 = 378.7 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 279.89 = 378.34 = ,continuaotextoHxgGestãocontroleresponsávelconformecom
+l 293.33 = 241.93 = registroúltimotécnicaserácliente.
+l 312.77 = 379.63 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 326.21 = 379.18 = ,continuaotextoHxgPrazoatendimentoinformaçãoasemà
+l 339.65 = 258.4 = períododadoscontratoprocedimento.
+l 358.97 = 380.73 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 372.41 = 380.7 = ,continuaotextoHxgÚltimotécnicaseráclienteumaquerelatório
+l 385.85 = 226.21 = prazoatendimentoinformação.
+l 405.29 = 381.82 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 418.73 = 381.62 = ,continuaotextoHxgPeríododadoscontratoprocedimentoosde
+l 432.17 = 226.48 = éempresasegurançaoperação.
+l 451.63 = 382.81 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 465.07 = 382.6 = ,continuaotextoHxgRelatórioprazoatendimentoinformaçãoas
+l 478.51 = 217.11 = emàperíododadoscontrato.
+l 497.95 = 383.76 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 511.27 = 383.7 = ,continuaotextoHxgÉempresasegurançaoperaçãonão
+l 524.71 = 236.94 = documentooanáliseserviçoárea.
+l 544.15 = 384.81 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 557.59 = 384.62 = ,continuaotextoHxgÀperíododadoscontratoprocedimentoos
+l 571.03 = 195.76 = deéempresasegurança.
+l 590.47 = 385.78 = TextoinicialdalinhaqueocupaquasetodaalarguraútilHxg
+l 603.91 = 385.29 = ,continuaotextoHxgOanáliseserviçoáreaexecuçãoprocessopara
+l 617.35 = 212.68 = qualidadeaprovaçãogestão.
+
+=== ft-margem-txt-en4sp100en
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-margem-fld-en4sp100en
+@@ 13 16
+@@ 38 3
+@@ 53 16
+@@ 78 3
+@@ 93 16
+@@ 118 3
+@@ 133 16
+@@ 158 3
+@@ 173 16
+@@ 198 3
+@@ 213 16
+@@ 238 3
+@@ 253 16
+@@ 278 3
+@@ 293 16
+@@ 318 3
+@@ 333 16
+@@ 358 3
+@@ 373 16
+@@ 398 3
+@@ 413 16
+@@ 438 3
+@@ 453 16
+@@ 478 3
+@@ 493 16
+@@ 518 3
+@@ 533 16
+@@ 558 3
+@@ 573 16
+@@ 598 3
+@@ 613 16
+@@ 638 3
+@@ 653 16
+@@ 678 3
+@@ 693 16
+@@ 718 3
+@@ 733 16
+@@ 758 3
+@@ 773 16
+@@ 798 3
+@@ 813 16
+@@ 838 3
+@@ 853 16
+@@ 878 3
+@@ 893 16
+@@ 918 3
+@@ 933 16
+@@ 958 3
+@@ 973 16
+@@ 998 3
+@@ 1013 16
+@@ 1038 3
+@@ 1053 16
+@@ 1076 3
+--- !office < ft-margem-fld-en4sp100en
+@@ 5 1
+l 108.14 = 308.85 = qualidadeaprovaçãogestãocontroleresponsável.
+@@ 11 1
+l 200.78 = 276.94 = conformecomregistroúltimotécnicaserá.
+@@ 17 1
+l 293.33 = 233.49 = querelatórioprazoatendimento.
+@@ 20 1
+l 339.65 = 311.59 = responsávelconformecomregistroúltimotécnica.
+@@ 47 1
+l 756.22 = 329.58 = aprovaçãogestãocontroleresponsávelconformecom.
+@@ 54 1
+l 154.46 = 264.34 = registroúltimotécnicaseráclienteuma.
+@@ 60 1
+l 246.98 = 210.82 = atendimentoinformaçãoas.
+@@ 63 1
+l 293.33 = 241.99 = registroúltimotécnicaserácliente.
+@@ 69 1
+l 385.85 = 226.25 = prazoatendimentoinformação.
+@@ 75 1
+l 478.51 = 217.18 = emàperíododadoscontrato.
+@@ 78 1
+l 524.71 = 236.99 = documentooanáliseserviçoárea.
+@@ 84 1
+l 617.35 = 212.69 = qualidadeaprovaçãogestão.
+
+=== ft-nome-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-en5-both
+@@ 28 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 61 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 94 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 127 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 160 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 193 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 226 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 259 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 292 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 325 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 358 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 391 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 424 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 457 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 490 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 523 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 556 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 589 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+@@ 622 1
+<w:t xml:space="preserve">Nome Completo Aqui</w:t>
+--- !office < ft-en4sp40en-both
+@@ 3 1
+l 81.24 85.1 509.7 11.04 QualidadeaprovaçãogestãocontroleresponsávelconformecomregistroNomeCompletoAqui,
+@@ 6 6
+l 127.58 = 509.9 = QualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimoNome
+l 141.02 = 509.73 = CompletoAqui,Umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 154.46 = 225.72 = contratoprocedimentoosdeé.
+l 173.9 = 509.89 = QualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaNome
+l 187.34 = 509.35 = CompletoAqui,Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 200.78 = 240.64 = execuçãoprocessoparaqualidade.
+@@ 13 2
+l 233.54 = 509.44 = NomeCompletoAqui,Asemàperíododadoscontratoprocedimentoosdeéempresa
+l 246.98 = 258.62 = segurançaoperaçãonãodocumentoo.
+@@ 16 1
+l 279.89 = 509.43 = clienteNomeCompletoAqui,Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+@@ 19 1
+l 326.21 = 509.74 = clienteumaNomeCompletoAqui,Procedimentoosdeéempresasegurançaoperaçãonão
+@@ 22 1
+l 372.41 = 509.76 = clienteumaqueNomeCompletoAqui,Execuçãoprocessoparaqualidadeaprovaçãogestão
+@@ 25 2
+l 418.73 = 509.57 = clienteumaquerelatórioNomeCompletoAqui,Operaçãonãodocumentooanáliseserviçoárea
+l 432.17 = 463.99 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme.
+@@ 28 1
+l 465.07 = 509.45 = clienteumaquerelatórioprazoNomeCompletoAqui,Controleresponsávelconformecom
+@@ 31 1
+l 511.27 = 509.83 = clienteumaquerelatórioprazoatendimentoNomeCompletoAqui,Áreaexecuçãoprocesso
+@@ 35 1
+l 571.03 = 509.63 = clienteumaquerelatórioprazoatendimentoinformaçãoNomeCompletoAqui,Técnicaserá
+@@ 39 2
+l 630.82 = 509.89 = clienteumaquerelatórioprazoatendimentoinformaçãoasNomeCompletoAqui,Gestão
+l 644.26 = = = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+@@ 43 1
+l 690.46 = 509.9 = clienteumaquerelatórioprazoatendimentoinformaçãoasemNomeCompletoAqui,Prazo
+@@ 47 1
+l 750.22 = 510.01 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàNomeCompletoAqui,Último
+@@ 49 2
+l 81.24 = 509.69 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 94.7 = 125.71 = contrato.
+@@ 52 1
+l 127.58 = 509.7 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodoNomeCompletoAqui,
+@@ 56 3
+l 187.34 = 509.91 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadosNome
+l 200.66 = 509.65 = CompletoAqui,Relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 214.1 = 274.31 = procedimentoosdeéempresasegurança.
+@@ 60 3
+l 246.98 = 509.9 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontratoNome
+l 260.42 = 509.79 = CompletoAqui,Éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 273.89 = 277.67 = processoparaqualidadeaprovaçãogestão.
+@@ 65 1
+l 320.21 = 509.43 = procedimentoNomeCompletoAqui,Àperíododadoscontratoprocedimentoosdeéempresa
+@@ 69 1
+l 379.85 = = = procedimentoosNomeCompletoAqui,Oanáliseserviçoáreaexecuçãoprocessopara
+
+=== ft-nome-left
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-nome-both
+@@ 6 1
+<w:jc w:val="left"/>
+@@ 39 1
+<w:jc w:val="left"/>
+@@ 72 1
+<w:jc w:val="left"/>
+@@ 105 1
+<w:jc w:val="left"/>
+@@ 138 1
+<w:jc w:val="left"/>
+@@ 171 1
+<w:jc w:val="left"/>
+@@ 204 1
+<w:jc w:val="left"/>
+@@ 237 1
+<w:jc w:val="left"/>
+@@ 270 1
+<w:jc w:val="left"/>
+@@ 303 1
+<w:jc w:val="left"/>
+@@ 336 1
+<w:jc w:val="left"/>
+@@ 369 1
+<w:jc w:val="left"/>
+@@ 402 1
+<w:jc w:val="left"/>
+@@ 435 1
+<w:jc w:val="left"/>
+@@ 468 1
+<w:jc w:val="left"/>
+@@ 501 1
+<w:jc w:val="left"/>
+@@ 534 1
+<w:jc w:val="left"/>
+@@ 567 1
+<w:jc w:val="left"/>
+@@ 600 1
+<w:jc w:val="left"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 488.48 11.04 QualidadeaprovaçãogestãocontroleresponsávelconformecomregistroNomeCompleto
+l 94.7 = 493.36 = Aqui,Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 108.14 = 180.67 = documentooanálise.
+l 127.58 = 474.01 = QualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimoNome
+l 141.02 = 483.43 = CompletoAqui,Umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 154.46 = 225.72 = contratoprocedimentoosdeé.
+l 173.9 = 508.57 = QualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaNome
+l 187.34 = 494.93 = CompletoAqui,Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 200.78 = 240.64 = execuçãoprocessoparaqualidade.
+l 220.1 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 233.54 = 470.48 = NomeCompletoAqui,Asemàperíododadoscontratoprocedimentoosdeéempresa
+l 246.98 = 258.62 = segurançaoperaçãonãodocumentoo.
+l 266.45 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 279.89 = 498.41 = clienteNomeCompletoAqui,Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 293.33 = 376.41 = qualidadeaprovaçãogestãocontroleresponsávelconformecom.
+l 312.77 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 326.21 = 491.75 = clienteumaNomeCompletoAqui,Procedimentoosdeéempresasegurançaoperaçãonão
+l 339.65 = 346.26 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+l 358.97 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 372.41 = 495.51 = clienteumaqueNomeCompletoAqui,Execuçãoprocessoparaqualidadeaprovaçãogestão
+l 385.85 = 427.87 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma.
+l 405.29 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 418.73 = 494.42 = clienteumaquerelatórioNomeCompletoAqui,Operaçãonãodocumentooanáliseserviço
+l 432.17 = 486.43 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme.
+l 451.63 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 465.07 = 491.53 = clienteumaquerelatórioprazoNomeCompletoAqui,Controleresponsávelconformecom
+l 478.51 = 478.47 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas.
+l 497.95 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 511.27 = 497.72 = clienteumaquerelatórioprazoatendimentoNomeCompletoAqui,Áreaexecuçãoprocesso
+l 524.71 = 499.38 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 538.15 = 138.67 = serácliente.
+l 557.59 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 571.03 = 498.38 = clienteumaquerelatórioprazoatendimentoinformaçãoNomeCompletoAqui,Técnicaserá
+l 584.47 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 597.91 = 150.53 = procedimento.
+l 617.35 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 630.82 = 487.11 = clienteumaquerelatórioprazoatendimentoinformaçãoasNomeCompletoAqui,Gestão
+l 644.26 = 486.17 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 657.7 = 226.21 = prazoatendimentoinformação.
+l 677.02 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 690.46 = 497.3 = clienteumaquerelatórioprazoatendimentoinformaçãoasemNomeCompletoAqui,Prazo
+l 703.9 = 481.83 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 717.34 = 177.06 = segurançaoperação.
+l 736.78 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 750.22 = 477.42 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàNomeCompletoAqui,
+page 595.32 841.92
+l 81.24 = 502.03 = Últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 94.7 = 155.11 = dadoscontrato.
+l 114.14 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 127.58 = 489.33 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodoNomeCompleto
+l 141.02 = 468.78 = Aqui,Períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 154.46 = 236.94 = documentooanáliseserviçoárea.
+l 173.9 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 187.34 = 472.57 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadosNome
+l 200.66 = 483.45 = CompletoAqui,Relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 214.1 = 274.31 = procedimentoosdeéempresasegurança.
+l 233.54 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 246.98 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 260.42 = 496.62 = NomeCompletoAqui,Éempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 273.89 = 322.11 = execuçãoprocessoparaqualidadeaprovaçãogestão.
+l 293.33 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 306.77 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 320.21 = 507.58 = procedimentoNomeCompletoAqui,Àperíododadoscontratoprocedimentoosdeéempresa
+l 333.65 = 326.17 = segurançaoperaçãonãodocumentooanáliseserviço.
+l 352.97 = 499.87 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 366.41 = 483.77 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 379.85 = 470.97 = procedimentoosNomeCompletoAqui,Oanáliseserviçoáreaexecuçãoprocessopara
+l 393.29 = 445.15 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo.
+
+=== ft-sp40-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-en4sp40en-both
+@@ 28 3
+@@ 34 3
+@@ 67 3
+@@ 73 3
+@@ 106 3
+@@ 112 3
+@@ 145 3
+@@ 151 3
+@@ 184 3
+@@ 190 3
+@@ 223 3
+@@ 229 3
+@@ 262 3
+@@ 268 3
+@@ 301 3
+@@ 307 3
+@@ 340 3
+@@ 346 3
+@@ 379 3
+@@ 385 3
+@@ 418 3
+@@ 424 3
+@@ 457 3
+@@ 463 3
+@@ 496 3
+@@ 502 3
+@@ 535 3
+@@ 541 3
+@@ 574 3
+@@ 580 3
+@@ 613 3
+@@ 619 3
+@@ 652 3
+@@ 658 3
+@@ 691 3
+@@ 697 3
+@@ 730 3
+@@ 734 3
+--- !office < ft-en4sp40en-both
+@@ 16 1
+l 279.89 = 509.39 = cliente,Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+@@ 19 1
+l 326.21 = 509.84 = clienteuma,Procedimentoosdeéempresasegurançaoperaçãonão
+@@ 22 1
+l 372.41 = 509.76 = clienteumaque,Execuçãoprocessoparaqualidadeaprovaçãogestão
+@@ 25 1
+l 418.73 = 509.77 = clienteumaquerelatório,Operaçãonãodocumentooanáliseserviço
+@@ 28 1
+l 465.07 = 509.48 = clienteumaquerelatórioprazo,Controleresponsávelconformecom
+@@ 31 1
+l 511.27 = 509.83 = clienteumaquerelatórioprazoatendimento,Áreaexecuçãoprocesso
+@@ 35 1
+l 571.03 = 509.61 = clienteumaquerelatórioprazoatendimentoinformação,Técnicaserá
+@@ 39 1
+l 630.82 = 509.9 = clienteumaquerelatórioprazoatendimentoinformaçãoas,Gestão
+@@ 43 1
+l 690.46 = 509.9 = clienteumaquerelatórioprazoatendimentoinformaçãoasem,Prazo
+@@ 47 1
+l 750.22 = 509.91 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà,Último
+@@ 49 2
+l 81.24 = 509.69 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 94.7 = 125.71 = contrato.
+@@ 52 1
+l 127.58 = 509.7 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo,
+@@ 65 1
+l 320.21 = 509.53 = procedimento,Àperíododadoscontratoprocedimentoosdeéempresa
+@@ 69 2
+l 379.85 = 509.86 = procedimentoos,Oanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 393.29 = 398.32 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimo.
+
+=== ft-sp40-left
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-32
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-en4sp40en-left
+@@ 28 3
+@@ 34 3
+@@ 67 3
+@@ 73 3
+@@ 106 3
+@@ 112 3
+@@ 145 3
+@@ 151 3
+@@ 184 3
+@@ 190 3
+@@ 223 3
+@@ 229 3
+@@ 262 3
+@@ 268 3
+@@ 301 3
+@@ 307 3
+@@ 340 3
+@@ 346 3
+@@ 379 3
+@@ 385 3
+@@ 418 3
+@@ 424 3
+@@ 457 3
+@@ 463 3
+@@ 496 3
+@@ 502 3
+@@ 535 3
+@@ 541 3
+@@ 574 3
+@@ 580 3
+@@ 613 3
+@@ 619 3
+@@ 652 3
+@@ 658 3
+@@ 691 3
+@@ 697 3
+@@ 730 3
+@@ 734 3
+--- !office < ft-nome-left
+@@ 3 2
+l 81.24 85.1 412.66 11.04 Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 94.7 = 472.7 = ,Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+@@ 6 6
+l 127.58 = 444.22 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 141.02 = 457.75 = ,Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 154.46 = 184.82 = procedimentoosdeé.
+l 173.9 = 478.5 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 187.34 = 472.87 = ,Osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 200.78 = 196.34 = processoparaqualidade.
+@@ 13 2
+l 233.54 = 486.21 = ,Asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 246.98 = 147.06 = documentoo.
+@@ 16 1
+l 279.89 = 501.62 = cliente,Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+@@ 19 1
+l 326.21 = 494.89 = clienteuma,Procedimentoosdeéempresasegurançaoperaçãonão
+@@ 22 1
+l 372.41 = 498.65 = clienteumaque,Execuçãoprocessoparaqualidadeaprovaçãogestão
+@@ 25 1
+l 418.73 = 497.66 = clienteumaquerelatório,Operaçãonãodocumentooanáliseserviço
+@@ 28 1
+l 465.07 = 494.63 = clienteumaquerelatórioprazo,Controleresponsávelconformecom
+@@ 31 1
+l 511.27 = 500.84 = clienteumaquerelatórioprazoatendimento,Áreaexecuçãoprocesso
+@@ 35 1
+l 571.03 = 501.6 = clienteumaquerelatórioprazoatendimentoinformação,Técnicaserá
+@@ 39 1
+l 630.82 = 490.33 = clienteumaquerelatórioprazoatendimentoinformaçãoas,Gestão
+@@ 43 1
+l 690.46 = 500.43 = clienteumaquerelatórioprazoatendimentoinformaçãoasem,Prazo
+@@ 47 1
+l 750.22 = 480.66 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà,
+@@ 52 3
+l 127.58 = 413.33 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 141.02 = 502.36 = ,Períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 154.46 = 182.94 = oanáliseserviçoárea.
+@@ 56 3
+l 187.34 = 442.83 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 200.66 = 508.96 = ,Relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 214.1 = 182.09 = éempresasegurança.
+@@ 61 2
+l 260.42 = 487.46 = ,Éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 273.89 = 235.36 = paraqualidadeaprovaçãogestão.
+@@ 65 2
+l 320.21 = 469.59 = procedimento,Àperíododadoscontratoprocedimentoosdeé
+l 333.65 = 367.67 = empresasegurançaoperaçãonãodocumentooanáliseserviço.
+@@ 69 1
+l 379.85 = 474.28 = procedimentoos,Oanáliseserviçoáreaexecuçãoprocessopara

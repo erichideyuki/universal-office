@@ -1,0 +1,172 @@
+uo-corpus 1
+
+=== shiftret-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-11
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-2
+@@ 7 2
+@@ 11 159
+<w:t xml:space="preserve">Uma linha both curta</w:t>
+@@ 171 7
+@@ 179 5
+<w:br/>
+@@ 185 7
+@@ 193 5
+<w:t xml:space="preserve">segunda linha depois da quebra manual Hxg</w:t>
+@@ 199 7
+@@ 207 5
+<w:br/>
+@@ 213 7
+@@ 221 5
+<w:t xml:space="preserve">fim</w:t>
+@@ 230 3
+<w:jc w:val="distribute"/>
+@@ 235 5
+<w:t xml:space="preserve">Uma linha distribute curta</w:t>
+@@ 241 7
+@@ 249 5
+<w:br/>
+@@ 255 7
+@@ 263 5
+<w:t xml:space="preserve">segunda linha depois da quebra manual Hxg</w:t>
+@@ 269 7
+@@ 277 5
+<w:br/>
+@@ 283 7
+@@ 291 5
+<w:t xml:space="preserve">fim</w:t>
+@@ 300 3
+<w:jc w:val="left"/>
+@@ 305 5
+<w:t xml:space="preserve">Uma linha left curta</w:t>
+@@ 311 7
+@@ 319 5
+<w:br/>
+@@ 325 7
+@@ 333 5
+<w:t xml:space="preserve">segunda linha depois da quebra manual Hxg</w:t>
+@@ 339 7
+@@ 347 5
+<w:br/>
+@@ 353 7
+@@ 361 5
+<w:t xml:space="preserve">fim</w:t>
+@@ 370 3
+<w:jc w:val="center"/>
+@@ 375 5
+<w:t xml:space="preserve">Uma linha center curta</w:t>
+@@ 381 7
+@@ 389 5
+<w:br/>
+@@ 395 7
+@@ 403 5
+<w:t xml:space="preserve">segunda linha depois da quebra manual Hxg</w:t>
+@@ 409 7
+@@ 417 5
+<w:br/>
+@@ 423 7
+@@ 431 5
+<w:t xml:space="preserve">fim</w:t>
+@@ 441 2
+@@ 445 5
+<w:t xml:space="preserve">texto longo que enche a primeira linha inteira e continua um pouco mais adiante para quebrar sozinho aqui e ali</w:t>
+@@ 451 7
+@@ 459 5
+<w:br/>
+@@ 465 7
+@@ 473 5
+<w:t xml:space="preserve">depois</w:t>
+--- !glyphs
+page
+Umalinhabothcurta 85.1 709 887 11785 254 250 577 576 11797 577 587 370 11836 467 579 381 370
+segundalinhadepoisdaquebramanualHxg 85.1 432 550 520 574 576 576 4583 254 251 576 576 4583 576 550 580 585 254 4473 576 4571 576 577 549 580 385 4569 875 529 575 576 529 4306 684 478
+fim 85.1 337 254
+Umalinhadistributecurta 85.1 1895 2086 3478 1439 1450 1763 1775 3478 1775 1451 1618 1559 1583 1451 1775 1763 1559 3502 1667 1775 1571 1571
+segundalinhadepoisdaquebramanualHxg 85.1 960 1066 1044 1102 1103 1091 2134 780 779 1091 1090 2147 1090 1079 1091 1103 779 2038 1091 2134 1103 1091 1078 1091 911 2122 1415 1043 1091 1103 1055 1858 1199 1007
+fim 85.1 20873 20787
+Umalinhaleftcurta 85.1 709 887 778 254 254 574 576 779 241 550 337 621 470 576 372 370
+segundalinhadepoisdaquebramanualHxg 85.1 432 550 520 574 576 576 779 254 254 574 576 778 580 550 576 587 254 681 580 763 580 575 549 580 385 775 890 529 575 576 529 504 671 478
+fim 85.1 337 254
+Umalinhacentercurta 246.41 709 886 779 253 254 574 577 768 467 550 580 369 553 622 469 577 385 370
+segundalinhadepoisdaquebramanualHxg 199.13 432 549 520 574 577 576 778 254 254 574 577 778 580 549 577 587 254 681 580 762 580 575 550 580 385 775 890 529 575 576 529 503 672 478
+fim 290.33 337 254
+textolongoqueencheaprimeiralinhainteiraecontinuaumpoucomaisadianteparaquebrar 85.1 370 553 478 363 862 239 588 576 515 852 576 576 815 550 579 467 575 815 803 576 372 254 886 549 254 386 789 254 250 577 576 803 254 574 370 553 253 386 787 815 456 587 576 370 242 576 577 802 576 1162 564 587 577 466 841 886 529 254 704 529 575 254 529 573 360 827 576 529 385 801 576 576 550 580 385 525
+sozinhoaquieali 85.1 432 587 432 254 574 576 12434 528 576 576 12110 12409 528 254
+depois 85.1 577 549 580 585 254
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 509.72 11.04 Umalinhabothcurta
+l 94.7 = 510.14 = segundalinhadepoisdaquebramanualHxg
+l 108.14 = 99.12 = fim
+l 121.58 = 509.55 = Umalinhadistributecurta
+l 135.02 = 509.69 = segundalinhadepoisdaquebramanualHxg
+l 148.46 = 509.81 = fim
+l 161.9 = 173.18 = Umalinhaleftcurta
+l 175.34 = 282.2 = segundalinhadepoisdaquebramanualHxg
+l 188.66 = 99.12 = fim
+l 202.1 246.41 348.43 = Umalinhacentercurta
+l 215.54 199.13 396.23 = segundalinhadepoisdaquebramanualHxg
+l 228.98 290.33 304.35 = fim
+l 242.42 85.1 510.06 = textolongoqueencheaprimeiralinhainteiraecontinuaumpoucomaisadianteparaquebrar
+l 255.86 = 509.72 = sozinhoaquieali
+l 269.33 = 114.49 = depois
+
+=== shiftret-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = shiftret-c14
+--- !glyphs < shiftret-c14
+@@ 5 2
+Umalinhadistributecurta 85.1 1919 2111 3322 1475 1463 1787 1799 3334 1787 1475 1643 1583 1607 1475 1798 1788 1595 3334 1692 1798 1595 1596
+segundalinhadepoisdaquebramanualHxg 85.1 983 1103 1066 1128 1127 1127 1989 803 815 1139 1127 1990 1127 1103 1127 1139 803 1893 1139 1990 1127 1127 1103 1127 935 1990 1438 1079 1127 1127 1079 1713 1236 1031
+--- !office < shiftret-c14
+@@ 6 2
+l 121.58 = 509.46 = Umalinhadistributecurta
+l 135.02 = 509.67 = segundalinhadepoisdaquebramanualHxg
+
+=== shiftret-dne-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-11
+--- word/settings.xml < @settings.xml-2
+@@ 6 0
+<w:doNotExpandShiftReturn/>
+--- word/document.xml = shiftret-c14
+--- !glyphs < shiftret-c14
+@@ 2 2
+Umalinhabothcurta 85.1 709 887 778 254 254 574 576 779 565 587 370 829 467 580 371 369
+segundalinhadepoisdaquebramanualHxg 85.1 432 550 520 574 576 576 779 254 254 574 576 778 580 550 576 587 254 681 580 763 580 575 549 580 385 775 890 529 575 576 529 504 671 478
+@@ 15 1
+sozinhoaquieali 85.1 432 587 432 254 574 576 837 529 580 574 492 803 528 254
+--- !office < shiftret-c14
+@@ 3 2
+l 81.24 85.1 179.2 11.04 Umalinhabothcurta
+l 94.7 = 282.2 = segundalinhadepoisdaquebramanualHxg
+@@ 16 1
+l 255.86 = 161.54 = sozinhoaquieali
+
+=== shiftret-dne-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-11
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:doNotExpandShiftReturn/>
+--- word/document.xml = shiftret-c14
+--- !glyphs < shiftret-dne-c14
+@@ 5 2
+Umalinhadistributecurta 85.1 1919 2111 3322 1475 1463 1787 1799 3334 1787 1475 1643 1583 1607 1475 1798 1788 1595 3334 1692 1798 1595 1596
+segundalinhadepoisdaquebramanualHxg 85.1 983 1103 1066 1128 1127 1127 1989 803 815 1139 1127 1990 1127 1103 1127 1139 803 1893 1139 1990 1127 1127 1103 1127 935 1990 1438 1079 1127 1127 1079 1713 1236 1031
+--- !office < shiftret-dne-c14
+@@ 6 2
+l 121.58 = 509.46 = Umalinhadistributecurta
+l 135.02 = 509.67 = segundalinhadepoisdaquebramanualHxg

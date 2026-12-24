@@ -1,0 +1,549 @@
+uo-corpus 1
+
+=== pa-between-nil
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:pPr>
+<w:pBdr>
+<w:top w:val="single" w:sz="8" w:space="1" w:color="1F3864" w:themeColor="accent1" w:themeShade="80"/>
+<w:left w:val="single" w:sz="8" w:space="1" w:color="1F3864" w:themeColor="accent1" w:themeShade="80"/>
+<w:bottom w:val="single" w:sz="8" w:space="1" w:color="1F3864" w:themeColor="accent1" w:themeShade="80"/>
+<w:right w:val="single" w:sz="8" w:space="1" w:color="1F3864" w:themeColor="accent1" w:themeShade="80"/>
+<w:between w:val="nil"/>
+</w:pBdr>
+</w:pPr>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Paragrafo com borda 0</w:t>
+</w:r>
+</w:p>
+@+ 4 11
+<w:t xml:space="preserve">Paragrafo com borda 1</w:t>
+@+ 16 13
+<w:t xml:space="preserve">Paragrafo com borda 2</w:t>
+@+ 30 3
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 83.28 85.1 187.01 11.04 Paragrafocomborda0
+l 105.86 = 186.8 = Paragrafocomborda1
+l 128.3 = 186.78 = Paragrafocomborda2
+l 152.78 = 142.72 = Fimdoteste.
+o path 81.74 70.92 82.7 71.88 0A2F41
+o path = = = = =
+o path 82.7 = 512.73 = =
+o path 512.74 = 513.7 = =
+o path = = = = =
+o path 81.74 71.88 82.7 95.42 =
+o path 512.74 = 513.7 = =
+o path 81.74 95.42 82.7 117.86 =
+o path 512.74 = 513.7 = =
+o path 81.74 133.34 82.7 134.3 =
+@+ 8 4
+o path 81.74 117.86 82.7 133.34 =
+o path 512.74 = 513.7 = =
+
+=== pa-between
+@ why engine: the between border comes after the space after the paragraph; ours is right under the text
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-between-nil
+@@ 8 1
+@@ 10 2
+<w:between w:val="single" w:sz="8" w:space="1" w:color="1F3864" w:themeColor="accent1" w:themeShade="80"/>
+@@ 22 1
+@@ 24 2
+<w:between w:val="single" w:sz="8" w:space="1" w:color="1F3864" w:themeColor="accent1" w:themeShade="80"/>
+@@ 36 1
+@@ 38 2
+<w:between w:val="single" w:sz="8" w:space="1" w:color="1F3864" w:themeColor="accent1" w:themeShade="80"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 83.28 85.1 187.01 11.04 Paragrafocomborda0
+l 108.86 = 186.8 = Paragrafocomborda1
+l 134.3 = 186.78 = Paragrafocomborda2
+l 158.78 = 142.72 = Fimdoteste.
+o path 83.66 70.92 511.77 71.88 0A2F41
+o path = 96.38 = 97.34 =
+o path = 121.82 = 122.78 =
+o path = 139.34 = 140.3 =
+
+=== pa-ctx-off
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-between
+@@ 6 5
+<w:pStyle w:val="Junto"/>
+@@ 13 1
+<w:t xml:space="preserve">Item 0 junto</w:t>
+@@ 18 5
+<w:pStyle w:val="Junto"/>
+@@ 25 1
+<w:t xml:space="preserve">Item 1 junto</w:t>
+@@ 30 5
+<w:pStyle w:val="Junto"/>
+<w:contextualSpacing w:val="0"/>
+@@ 37 1
+<w:t xml:space="preserve">Item 2 junto</w:t>
+@+ 26 4
+<w:pStyle w:val="Junto"/>
+@+ 35 2
+<w:t xml:space="preserve">Item 3 junto</w:t>
+@+ 26 4
+<w:pStyle w:val="Junto"/>
+@+ 35 2
+<w:t xml:space="preserve">Item 4 junto</w:t>
+--- word/styles.xml < @styles.xml-34
+@@ 51 0
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Junto">
+<w:name w:val="Junto"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:contextualSpacing/>
+</w:pPr>
+</w:style>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 139.6 11.04 Item0junto
+l 95.78 = = = Item1junto
+l 110.3 = = = Item2junto
+l 132.74 = = = Item3junto
+l 147.26 = = = Item4junto
+l 169.82 = 142.72 = Fimdoteste.
+
+=== pa-keep-chain
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+</w:r>
+</w:p>
+@+ 4 5
+@+ 9 2
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+@+ 12 3
+<w:pPr>
+<w:keepNext/>
+</w:pPr>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Titulo preso</w:t>
+@+ 17 4
+<w:keepNext w:val="0"/>
+@+ 22 2
+<w:t xml:space="preserve">Subtitulo solto</w:t>
+@+ 25 4
+<w:keepLines/>
+@+ 30 2
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+@+ 33 4
+<w:keepLines w:val="0"/>
+@+ 38 6
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 110.3 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 124.82 = 502.26 = ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoo
+l 139.22 = 475.36 = ventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninos
+l 153.74 = 507.2 = contamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantooventomudadelado
+l 168.26 = 474.03 = eatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamasavesque
+l 182.78 = 501.43 = voltam.Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobre
+l 197.18 = 483.44 = aspedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazul
+l 211.7 = 493.83 = cruzaolagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasda
+l 226.22 = 491.12 = margem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagar
+l 240.74 = 488.76 = enquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedois
+l 255.14 = 484.3 = meninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoovento
+l 269.69 = 495.85 = mudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamas
+l 284.21 = 160.24 = avesquevoltam.
+l 306.65 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 321.17 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 335.69 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 350.21 = 502.26 = ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoo
+l 364.61 = 475.36 = ventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninos
+l 379.13 = 507.2 = contamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantooventomudadelado
+l 393.65 = 474.03 = eatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamasavesque
+l 408.17 = 501.43 = voltam.Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobre
+l 422.57 = 483.44 = aspedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazul
+l 437.09 = 493.83 = cruzaolagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasda
+l 451.63 = 491.12 = margem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagar
+l 466.15 = 488.76 = enquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedois
+l 480.55 = 484.3 = meninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoovento
+l 495.07 = 495.85 = mudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamas
+l 509.59 = 160.24 = avesquevoltam.
+l 532.03 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 546.55 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 561.07 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 575.59 = 502.26 = ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoo
+l 589.99 = 475.36 = ventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninos
+l 604.51 = 507.2 = contamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantooventomudadelado
+l 619.06 = 474.03 = eatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamasavesque
+l 633.58 = 501.43 = voltam.Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobre
+l 647.98 = 425.39 = aspedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.
+l 670.54 = 138.04 = Titulopreso
+l 692.98 = 149.81 = Subtitulosolto
+page 595.32 841.92
+l 81.24 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+@+ 4 6
+l 182.78 = 118.26 = voltam.
+l 205.22 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 219.74 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 234.26 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 248.66 = 502.26 = ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantoo
+l 263.21 = 475.36 = ventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninos
+l 277.73 = 507.2 = contamasavesquevoltam.Obarcoazulcruzaolagodevagarenquantooventomudadelado
+l 292.25 = 474.03 = eatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamasavesque
+l 306.65 = 118.26 = voltam.
+l 329.21 = 142.72 = Fimdoteste.
+
+=== pa-lines
+@ why engine: w:beforeLines and w:afterLines without w:before and w:after are ignored
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-ctx-off
+@@ 6 26
+<w:spacing w:beforeLines="100" w:before="240" w:afterLines="50" w:after="120"/>
+@@ 34 1
+<w:t xml:space="preserve">Antes e depois em linhas</w:t>
+@@ 39 1
+<w:spacing w:beforeLines="150" w:afterLines="200"/>
+@@ 42 1
+<w:t xml:space="preserve">Sem base</w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 93.26 85.1 195.88 11.04 Antesedepoisemlinhas
+l 125.78 = 127.27 = Sembase
+l 164.3 = 142.72 = Fimdoteste.
+
+=== pa-off-adjustRightInd
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-lines
+@@ 6 9
+<w:adjustRightInd w:val="0"/>
+<w:jc w:val="both"/>
+@@ 17 1
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. Texto123 com 45,6 numeros.</w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 509.99 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreaspedras
+l 95.78 = 509.55 = clarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolago
+l 110.3 = 509.8 = devagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,onde
+l 124.82 = 403.46 = doismeninoscontamasavesquevoltam.Texto123com45,6numeros.
+l 147.26 = 142.72 = Fimdoteste.
+
+=== pa-off-autoSpaceDE
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-adjustRightInd
+@@ 6 1
+<w:autoSpaceDE w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-off-adjustRightInd
+
+=== pa-off-autoSpaceDN
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-autoSpaceDE
+@@ 6 1
+<w:autoSpaceDN w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-off-adjustRightInd
+
+=== pa-off-keepLines
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-autoSpaceDN
+@@ 6 1
+<w:keepLines w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-off-adjustRightInd
+
+=== pa-off-keepNext
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-keepLines
+@@ 6 1
+<w:keepNext w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-off-adjustRightInd
+
+=== pa-off-kinsoku
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-keepNext
+@@ 6 1
+<w:kinsoku w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-off-adjustRightInd
+
+=== pa-off-overflowPunct
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-kinsoku
+@@ 6 1
+<w:overflowPunct w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-off-adjustRightInd
+
+=== pa-off-snapToGrid
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-overflowPunct
+@@ 6 1
+<w:snapToGrid w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-off-adjustRightInd
+
+=== pa-off-widowControl
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-snapToGrid
+@@ 6 1
+<w:widowControl w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-off-adjustRightInd
+
+=== pa-off-wordWrap
+@ why engine: w:wordWrap 0 also breaks where the word would fit less than whole; ours keeps the last word
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-off-widowControl
+@@ 6 1
+<w:wordWrap w:val="0"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < pa-off-adjustRightInd
+@@ 4 3
+l 95.78 = 509.6 = clarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzaolagode
+l 110.3 = 509.95 = vagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,ondedo
+l 124.82 = 391.87 = ismeninoscontamasavesquevoltam.Texto123com45,6numeros.
+
+=== pa-tabclear
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-keep-chain
+@@ 5 0
+<w:pPr>
+<w:pStyle w:val="Tb"/>
+<w:tabs>
+<w:tab w:val="clear" w:pos="2000"/>
+<w:tab w:val="num" w:pos="3000"/>
+<w:tab w:val="right" w:pos="8000" w:leader="dot"/>
+</w:tabs>
+</w:pPr>
+@@ 6 1
+<w:t xml:space="preserve">A</w:t>
+@@ 8 4
+<w:r>
+<w:tab/>
+@@ 13 2
+@@ 16 1
+<w:t xml:space="preserve">B</w:t>
+@@ 18 5
+<w:r>
+<w:tab/>
+</w:r>
+@@ 24 1
+<w:t xml:space="preserve">C</w:t>
+@@ 29 1
+<w:pStyle w:val="Tb"/>
+@@ 32 1
+<w:t xml:space="preserve">A</w:t>
+@@ 34 5
+<w:r>
+<w:tab/>
+</w:r>
+@@ 40 1
+<w:t xml:space="preserve">B</w:t>
+@@ 42 5
+<w:r>
+<w:tab/>
+</w:r>
+@@ 48 1
+<w:t xml:space="preserve">C</w:t>
+--- word/styles.xml < pa-ctx-off
+@@ 51 2
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="Tb">
+<w:name w:val="Tb"/>
+@@ 55 1
+<w:tabs>
+<w:tab w:val="left" w:pos="2000"/>
+<w:tab w:val="center" w:pos="5000"/>
+</w:tabs>
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 337.82 11.04 ABC
+l 103.82 = = = ABC
+l 126.26 = 142.72 = Fimdoteste.
+
+=== pa-textalign-auto
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-tabclear
+@@ 6 6
+<w:textAlignment w:val="auto"/>
+@@ 14 4
+<w:t xml:space="preserve">Pequeno </w:t>
+@@ 20 4
+<w:rPr>
+<w:sz w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">Grande </w:t>
+@@ 26 1
+<w:t xml:space="preserve">pequeno de novo</w:t>
+@@ 31 1
+<w:textAlignment w:val="auto"/>
+@@ 34 13
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 93.62 85.1 283.04 24 PequenoGrandepequenodenovo
+l 120.98 = 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 135.38 = 413.1 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.
+l 157.94 = 142.72 = Fimdoteste.
+
+=== pa-textalign-baseline
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-textalign-auto
+@@ 6 1
+<w:textAlignment w:val="baseline"/>
+@@ 23 1
+<w:textAlignment w:val="baseline"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = pa-textalign-auto
+
+=== pa-textalign-bottom
+@ why engine: w:textAlignment (characters of several sizes on a line) is not applied
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-textalign-baseline
+@@ 6 1
+<w:textAlignment w:val="bottom"/>
+@@ 23 1
+<w:textAlignment w:val="bottom"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < pa-textalign-auto
+@@ 3 2
+l 95.42 85.1 283.04 24 PequenoGrandepequenodenovo
+l 121.1 = 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+
+=== pa-textalign-center
+@ why engine: w:textAlignment (characters of several sizes on a line) is not applied
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-textalign-bottom
+@@ 6 1
+<w:textAlignment w:val="center"/>
+@@ 23 1
+<w:textAlignment w:val="center"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < pa-textalign-bottom
+@@ 3 1
+l 89.3 85.1 283.04 24 PequenoGrandepequenodenovo
+@@ 5 1
+l 135.5 = 413.1 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.
+
+=== pa-textalign-top
+@ why engine: w:textAlignment (characters of several sizes on a line) is not applied
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < pa-textalign-center
+@@ 6 1
+<w:textAlignment w:val="top"/>
+@@ 23 1
+<w:textAlignment w:val="top"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < pa-textalign-bottom
+@@ 3 2
+l 81.24 85.1 124.38 11.04 Pequeno
+l 93.5 127.46 198.48 24 Grande
+l 81.24 205.01 283.04 11.04 pequenodenovo
+l 120.98 85.1 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas

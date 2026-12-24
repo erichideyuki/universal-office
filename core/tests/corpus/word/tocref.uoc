@@ -1,0 +1,917 @@
+uo-corpus 1
+
+=== tocref-pbstart-c11
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+<w:multiLevelType w:val="multilevel"/>
+@@ 11 1
+<w:ind w:left="360" w:hanging="360"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8494"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Capitulo A Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+@+ 10 4
+<w:instrText xml:space="preserve"> PAGEREF _Toc1 \\h </w:instrText>
+@+ 15 5
+<w:t>99</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+@+ 4 7
+<w:t xml:space="preserve">Capitulo B Hxg</w:t>
+@+ 21 8
+<w:instrText xml:space="preserve"> PAGEREF _Toc2 \\h </w:instrText>
+@+ 30 18
+<w:t xml:space="preserve">Capitulo C Hxg</w:t>
+@+ 49 8
+<w:instrText xml:space="preserve"> PAGEREF _Toc3 \\h </w:instrText>
+@+ 58 18
+<w:t xml:space="preserve">Capitulo D Hxg</w:t>
+@+ 77 8
+<w:instrText xml:space="preserve"> PAGEREF _Toc4 \\h </w:instrText>
+@+ 86 18
+<w:t xml:space="preserve">Capitulo E Hxg</w:t>
+@+ 105 8
+<w:instrText xml:space="preserve"> PAGEREF _Toc5 \\h </w:instrText>
+@+ 114 10
+@+ 121 5
+<w:r>
+<w:t xml:space="preserve">Texto da primeira pagina Hxg</w:t>
+@+ 123 4
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:before="240" w:after="60"/>
+</w:pPr>
+<w:r>
+<w:br w:type="page"/>
+</w:r>
+<w:bookmarkStart w:id="1" w:name="_Toc1"/>
+@+ 19 3
+<w:bookmarkEnd w:id="1"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo A Hxg</w:t>
+@+ 159 10
+<w:bookmarkStart w:id="2" w:name="_Toc2"/>
+@+ 169 3
+@+ 47 3
+<w:bookmarkEnd w:id="2"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo B Hxg</w:t>
+@+ 181 4
+@+ 167 5
+<w:bookmarkStart w:id="3" w:name="_Toc3"/>
+@+ 75 3
+<w:bookmarkEnd w:id="3"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo C Hxg</w:t>
+@+ 159 11
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+@+ 209 3
+<w:bookmarkStart w:id="4" w:name="_Toc4"/>
+@+ 103 3
+<w:bookmarkEnd w:id="4"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo D Hxg</w:t>
+@+ 221 10
+<w:bookmarkStart w:id="5" w:name="_Toc5"/>
+@+ 234 2
+<w:t>Capitulo E Hxg</w:t>
+</w:r>
+<w:bookmarkEnd w:id="5"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo E Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.29 11.04 CapituloAHxg..............................................................................................................2
+l 93.86 = 509.38 = CapituloBHxg..............................................................................................................3
+l 106.46 = 509.35 = CapituloCHxg..............................................................................................................4
+l 119.18 = 509.44 = CapituloDHxg..............................................................................................................5
+l 131.78 = 509.37 = CapituloEHxg..............................................................................................................6
+l 144.38 = 228.7 = TextodaprimeirapaginaHxg
+page 595.32 841.92
+l 93.14 = 175.8 = 1.CapituloAHxg
+l 108.86 = 147.48 = CorpoAHxg
+page 595.32 841.92
+l 93.14 = 175.8 = 2.CapituloBHxg
+l 108.86 = 147.48 = CorpoBHxg
+page 595.32 841.92
+l 93.14 = 158.43 = CapituloCHxg
+l 108.86 = 148.08 = CorpoCHxg
+l 133.46 = 153.24 = 3.AntesHxg
+page 595.32 841.92
+l 81.12 103.1 176.43 = CapituloDHxg
+l 96.86 85.1 148.08 = CorpoDHxg
+page 595.32 841.92
+l 93.14 = 175.8 = 4.CapituloEHxg
+l 108.86 = 147.48 = CorpoEHxg
+
+=== tocref-pbstart-c14
+--- word/numbering.xml = tocref-pbstart-c11
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = tocref-pbstart-c11
+--- !office = tocref-pbstart-c11
+
+=== tocref-pbstart-c15
+--- word/numbering.xml = tocref-pbstart-c11
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocref-pbstart-c11
+--- !office < tocref-pbstart-c11
+@@ 1 1
+@@ 10 2
+l 81.12 = 175.8 = 1.CapituloAHxg
+l 96.86 = 147.48 = CorpoAHxg
+@@ 13 2
+l 81.12 = 175.8 = 2.CapituloBHxg
+l 96.86 = 147.48 = CorpoBHxg
+@@ 16 3
+l 81.12 = 158.43 = CapituloCHxg
+l 96.86 = 148.08 = CorpoCHxg
+l 121.46 = 153.24 = 3.AntesHxg
+@@ 23 2
+l 81.12 = 175.8 = 4.CapituloEHxg
+l 96.86 = 147.48 = CorpoEHxg
+
+=== tocref-sect-quebravazia-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < tocref-pbstart-c11
+@@ 5 5
+@@ 11 210
+<w:t xml:space="preserve">Inicio Hxg</w:t>
+@@ 225 5
+<w:sectPr>
+<w:type w:val="nextPage"/>
+@+ 269 5
+@@ 231 11
+@@ 244 5
+@@ 250 4
+@@ 256 1
+@@ 258 2
+<w:t xml:space="preserve">Texto com espaco antes Hxg</w:t>
+@@ 261 1
+@@ 265 1
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 132.75 11.04 InicioHxg
+page 595.32 841.92
+l 93.14 = 226.9 = TextocomespacoantesHxg
+l 108.86 = 141.25 = DepoisHxg
+
+=== tocref-sect-quebravazia-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocref-sect-quebravazia-c11
+--- !office = tocref-sect-quebravazia-c11
+
+=== tocref-sect-texto-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < tocref-sect-quebravazia-c11
+@@ 19 0
+<w:r>
+<w:t xml:space="preserve">Fim da secao Hxg</w:t>
+</w:r>
+--- !office < tocref-sect-quebravazia-c11
+@@ 4 0
+l 93.86 = 173.19 = FimdasecaoHxg
+
+=== tocref-sect-texto-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocref-sect-texto-c11
+--- !office = tocref-sect-texto-c11
+
+=== tocref-sect-vazio-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < tocref-sect-texto-c11
+@@ 27 0
+</w:p>
+<w:p>
+@@ 28 1
+<w:t xml:space="preserve">Texto depois do vazio Hxg</w:t>
+--- !office < tocref-sect-texto-c11
+@@ 6 2
+l 108.86 = 213.94 = TextodepoisdovazioHxg
+l 121.46 = 141.25 = DepoisHxg
+
+=== tocref-sect-vazio-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocref-sect-vazio-c11
+--- !office = tocref-sect-vazio-c11
+
+=== tocref-sect-vaziocab-c11
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 16
+<w:t xml:space="preserve">Cabecalho Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < tocref-sect-vazio-c11
+@@ 39 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office < tocref-sect-vazio-c11
+@@ 6 0
+l 45.72 = 159.61 = CabecalhoHxg
+
+=== tocref-sect-vaziocab-c15
+--- word/headerdefault.xml = tocref-sect-vaziocab-c11
+--- word/_rels/headerdefault.xml.rels = tocref-sect-vaziocab-c11
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocref-sect-vaziocab-c11
+--- !office = tocref-sect-vaziocab-c11
+
+=== tocref-sect2-sotitulo-hf
+@ needs-font Georgia
+--- word/headerdefault.xml < tocref-sect-vaziocab-c11
+@@ 8 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+</w:r>
+</w:p>
+--- word/_rels/headerdefault.xml.rels = tocref-sect-vaziocab-c11
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Rodape Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml < @styles.xml-9
+@@ 6 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Titulo1">
+<w:name w:val="heading 1"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:keepNext/>
+<w:keepLines/>
+<w:spacing w:before="360" w:after="80"/>
+<w:outlineLvl w:val="0"/>
+</w:pPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocref-sect-vaziocab-c11
+@@ 6 0
+<w:rPr>
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Arial"/>
+</w:rPr>
+@@ 11 0
+<w:tabs>
+<w:tab w:val="left" w:pos="0"/>
+</w:tabs>
+<w:spacing w:before="120" w:after="120" w:line="276" w:lineRule="auto"/>
+<w:rPr>
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Arial"/>
+</w:rPr>
+</w:pPr>
+</w:p>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="left" w:pos="0"/>
+</w:tabs>
+<w:spacing w:before="120" w:after="120" w:line="276" w:lineRule="auto"/>
+<w:rPr>
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Arial"/>
+</w:rPr>
+</w:pPr>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:before="120" w:after="120" w:line="276" w:lineRule="auto"/>
+<w:rPr>
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Arial"/>
+</w:rPr>
+@@ 12 1
+@@ 19 3
+@@ 25 1
+<w:pStyle w:val="Titulo1"/>
+<w:spacing w:line="276" w:lineRule="auto"/>
+<w:jc w:val="center"/>
+@@ 27 2
+@@ 30 1
+<w:rPr>
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Arial"/>
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Anexo de teste Hxg</w:t>
+@@ 35 0
+<w:rPr>
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Arial"/>
+</w:rPr>
+@@ 40 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+--- !office
+look
+page 595.32 841.92
+l 80.88 85.1 135.85 11.04 InicioHxg
+page 595.32 841.92
+l 45.48 = 157.78 = CabecalhoHxg
+l 66.96 = 144.84 = Linha2Hxg
+l 88.46 = 144.73 = Linha3Hxg
+l 795.22 = 144.85 = RodapeHxg
+l 121.94 243.89 351.46 = AnexodetesteHxg b
+l 140.3 85.1 141.49 = DepoisHxg
+
+=== tocref-sect2-sotitulo
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tocref-sect2-sotitulo-hf
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocref-sect2-sotitulo-hf
+@@ 71 2
+--- !office < tocref-sect2-sotitulo-hf
+@@ 5 6
+l 92.9 243.89 351.46 = AnexodetesteHxg b
+l 111.38 85.1 141.49 = DepoisHxg
+
+=== tocref-sect2-texto-hf
+@ needs-font Georgia
+--- word/headerdefault.xml = tocref-sect2-sotitulo-hf
+--- word/_rels/headerdefault.xml.rels = tocref-sect-vaziocab-c11
+--- word/footerdefault.xml = tocref-sect2-sotitulo-hf
+--- word/_rels/footerdefault.xml.rels = tocref-sect2-sotitulo-hf
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = tocref-sect2-sotitulo-hf
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocref-sect2-sotitulo-hf
+@@ 50 3
+@+ 25 7
+@@ 54 0
+</w:p>
+<w:p>
+@@ 57 1
+@@ 59 1
+<w:t xml:space="preserve">Texto comum Hxg</w:t>
+--- !office < tocref-sect2-sotitulo-hf
+@@ 9 2
+l 130.34 = 174.48 = TextocomumHxg
+l 151.82 = 141.49 = DepoisHxg
+
+=== tocref-sect2-texto
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tocref-sect2-sotitulo-hf
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocref-sect2-texto-hf
+@@ 76 2
+--- !office < tocref-sect2-texto-hf
+@@ 5 6
+l 101.3 = 174.48 = TextocomumHxg
+l 122.78 = 141.49 = DepoisHxg
+
+=== tocref-sect2-titulo-hf
+@ needs-font Georgia
+--- word/headerdefault.xml = tocref-sect2-sotitulo-hf
+--- word/_rels/headerdefault.xml.rels = tocref-sect-vaziocab-c11
+--- word/footerdefault.xml = tocref-sect2-sotitulo-hf
+--- word/_rels/footerdefault.xml.rels = tocref-sect2-sotitulo-hf
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = tocref-sect2-sotitulo-hf
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocref-sect2-sotitulo-hf
+@@ 50 0
+@+ 25 11
+--- !office < tocref-sect2-texto-hf
+@@ 9 2
+l 142.34 243.89 351.46 = AnexodetesteHxg b
+l 160.7 85.1 141.49 = DepoisHxg
+
+=== tocref-sect2-titulo
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tocref-sect2-sotitulo-hf
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocref-sect2-titulo-hf
+@@ 82 2
+--- !office < tocref-sect2-titulo-hf
+@@ 5 6
+l 113.3 243.89 351.46 = AnexodetesteHxg b
+l 131.66 85.1 141.49 = DepoisHxg
+
+=== tocref-sectgap-soma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:doNotUseHTMLParagraphAutoSpacing/>
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 117
+<w:t xml:space="preserve">Inicio Hxg</w:t>
+@@ 132 3
+<w:spacing w:before="0" w:after="120"/>
+@+ 480 6
+@@ 137 5
+<w:t xml:space="preserve">Fim secao depois 6 Hxg</w:t>
+@@ 146 3
+<w:spacing w:before="360" w:after="0"/>
+@@ 151 5
+<w:t xml:space="preserve">Secao antes 18 Hxg</w:t>
+@@ 160 3
+<w:spacing w:before="0" w:after="360"/>
+@+ 480 6
+@@ 165 5
+<w:t xml:space="preserve">Fim secao depois 18 Hxg</w:t>
+@@ 174 3
+<w:spacing w:before="120" w:after="0"/>
+@@ 179 5
+<w:t xml:space="preserve">Secao antes 6 Hxg</w:t>
+@@ 188 3
+<w:spacing w:before="0" w:after="240"/>
+@+ 480 6
+@@ 193 5
+<w:t xml:space="preserve">Fim secao depois 12 Hxg</w:t>
+@@ 202 3
+<w:spacing w:before="240" w:after="0"/>
+@@ 207 5
+<w:t xml:space="preserve">Secao antes 12 Hxg</w:t>
+@@ 216 3
+<w:spacing w:before="0" w:after="0"/>
+@+ 480 6
+@@ 221 5
+<w:t xml:space="preserve">Fim secao depois 0 Hxg</w:t>
+@@ 230 3
+<w:spacing w:before="240" w:after="0"/>
+@@ 235 5
+<w:t xml:space="preserve">Secao antes 12 Hxg</w:t>
+@@ 244 3
+<w:spacing w:before="0" w:after="180"/>
+@+ 480 6
+@@ 249 5
+<w:t xml:space="preserve">Fim secao depois 9 Hxg</w:t>
+@@ 258 3
+<w:spacing w:before="300" w:after="0"/>
+@@ 263 5
+<w:t xml:space="preserve">Secao antes 15 Hxg</w:t>
+@@ 272 3
+<w:spacing w:before="0" w:after="120"/>
+@@ 277 5
+<w:t xml:space="preserve">Antes da quebra depois 6 Hxg</w:t>
+@@ 286 3
+<w:spacing w:before="360" w:after="0"/>
+@@ 291 5
+<w:br w:type="page"/>
+@@ 297 7
+@@ 305 5
+<w:t xml:space="preserve">Quebra no inicio antes 18 Hxg</w:t>
+@@ 314 3
+<w:spacing w:before="0" w:after="360"/>
+@@ 319 5
+<w:t xml:space="preserve">Antes da quebra depois 18 Hxg</w:t>
+@@ 328 3
+<w:spacing w:before="120" w:after="0"/>
+@@ 333 5
+<w:br w:type="page"/>
+@@ 339 7
+@@ 347 5
+<w:t xml:space="preserve">Quebra no inicio antes 6 Hxg</w:t>
+@@ 356 3
+<w:spacing w:before="0" w:after="240"/>
+@@ 361 5
+<w:t xml:space="preserve">Antes da quebra depois 12 Hxg</w:t>
+@@ 370 3
+<w:spacing w:before="240" w:after="0"/>
+@@ 375 5
+<w:br w:type="page"/>
+@@ 381 7
+@@ 389 5
+<w:t xml:space="preserve">Quebra no inicio antes 12 Hxg</w:t>
+@@ 398 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 403 5
+<w:t xml:space="preserve">Antes da quebra depois 0 Hxg</w:t>
+@@ 412 3
+<w:spacing w:before="240" w:after="0"/>
+@@ 417 5
+<w:br w:type="page"/>
+@@ 423 7
+@@ 431 5
+<w:t xml:space="preserve">Quebra no inicio antes 12 Hxg</w:t>
+@@ 440 3
+<w:spacing w:before="0" w:after="180"/>
+@@ 445 5
+<w:t xml:space="preserve">Antes da quebra depois 9 Hxg</w:t>
+@@ 454 3
+<w:spacing w:before="300" w:after="0"/>
+@@ 459 5
+<w:br w:type="page"/>
+@@ 465 7
+@@ 473 5
+<w:t xml:space="preserve">Quebra no inicio antes 15 Hxg</w:t>
+--- !office
+page 595.32 841.92
+l 81.12 85.1 132.75 11.04 InicioHxg
+l 93.86 = 202.42 = Fimsecaodepois6Hxg
+page 595.32 841.92
+l 99.14 = 183.59 = Secaoantes18Hxg
+l 111.86 = 208.42 = Fimsecaodepois18Hxg
+page 595.32 841.92
+l 87.14 = 177.5 = Secaoantes6Hxg
+l 99.86 = 208.42 = Fimsecaodepois12Hxg
+page 595.32 841.92
+l 93.14 = 183.59 = Secaoantes12Hxg
+l 105.86 = 202.42 = Fimsecaodepois0Hxg
+@+ 10 2
+l 105.86 = 202.42 = Fimsecaodepois9Hxg
+page 595.32 841.92
+l 96.14 = 183.59 = Secaoantes15Hxg
+l 108.86 = 232.45 = Antesdaquebradepois6Hxg
+page 595.32 841.92
+l 81.12 = = = Quebranoinicioantes18Hxg
+l 93.86 = 238.55 = Antesdaquebradepois18Hxg
+page 595.32 841.92
+l 81.12 = 226.2 = Quebranoinicioantes6Hxg
+l 93.86 = 238.55 = Antesdaquebradepois12Hxg
+page 595.32 841.92
+l 81.12 = 232.45 = Quebranoinicioantes12Hxg
+l 93.86 = = = Antesdaquebradepois0Hxg
+page 595.32 841.92
+l 81.12 = = = Quebranoinicioantes12Hxg
+l 93.86 = = = Antesdaquebradepois9Hxg
+page 595.32 841.92
+l 81.12 = = = Quebranoinicioantes15Hxg
+
+=== tocref-sectgap
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocref-sectgap-soma
+--- !office < tocref-sectgap-soma
+@@ 5 2
+l 93.14 = 183.59 = Secaoantes18Hxg
+l 105.86 = 208.42 = Fimsecaodepois18Hxg
+@@ 8 2
+l 81.12 = 177.5 = Secaoantes6Hxg
+l 93.86 = 208.42 = Fimsecaodepois12Hxg
+@@ 11 2
+l 81.12 = 183.59 = Secaoantes12Hxg
+l 93.86 = 202.42 = Fimsecaodepois0Hxg
+@@ 17 2
+l 87.14 = 183.59 = Secaoantes15Hxg
+l 99.86 = 232.45 = Antesdaquebradepois6Hxg
+
+=== tocref-spbefore-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < tocref-sect-texto-c11
+@@ 11 0
+<w:pageBreakBefore/>
+@+ 25 3
+<w:t xml:space="preserve">F quebra antes Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Fim com quebra Hxg</w:t>
+</w:r>
+<w:r>
+<w:br w:type="page"/>
+@+ 21 7
+<w:t xml:space="preserve">G depois de quebra no fim Hxg</w:t>
+@+ 29 4
+<w:br w:type="page"/>
+@+ 21 7
+<w:t xml:space="preserve">H depois de paragrafo so com quebra Hxg</w:t>
+@+ 21 4
+@@ 28 1
+<w:t xml:space="preserve">I depois de quebra de secao Hxg</w:t>
+@@ 33 1
+<w:t xml:space="preserve">Linha 1 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 4 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 5 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 6 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 7 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 8 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 9 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 10 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 11 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 12 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 13 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 14 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 15 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 16 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 17 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 18 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 19 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 20 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 21 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 22 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 23 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 24 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 25 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 26 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 27 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 28 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 29 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 30 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 31 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 32 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 33 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 34 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 35 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 36 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 37 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 38 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 39 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 40 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 41 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 42 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 43 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 44 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 45 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 46 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 47 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 48 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 49 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 50 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 51 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 52 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 53 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 54 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 55 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 56 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 57 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 58 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 59 Hxg</w:t>
+@+ 29 4
+<w:t xml:space="preserve">Linha 60 Hxg</w:t>
+@+ 21 7
+<w:t xml:space="preserve">J depois de quebra natural Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 132.75 11.04 InicioHxg
+page 595.32 841.92
+l 93.14 = 181.06 = FquebraantesHxg
+l 108.86 = 186.59 = FimcomquebraHxg
+page 595.32 841.92
+l 81.12 = 236.73 = GdepoisdequebranofimHxg
+page 595.32 841.92
+l = = 291.66 = HdepoisdeparagrafosocomquebraHxg
+l 96.86 = 173.19 = FimdasecaoHxg
+page 595.32 841.92
+l 93.14 = 245.86 = IdepoisdequebradesecaoHxg
+l 108.86 = 143.17 = Linha1Hxg
+l 121.46 = = = Linha2Hxg
+l 134.18 = = = Linha3Hxg
+l 146.78 = = = Linha4Hxg
+l 159.38 = = = Linha5Hxg
+l 172.1 = = = Linha6Hxg
+l 184.7 = = = Linha7Hxg
+l 197.42 = = = Linha8Hxg
+l 210.02 = = = Linha9Hxg
+l 222.62 = 149.29 = Linha10Hxg
+l 235.34 = = = Linha11Hxg
+l 247.94 = = = Linha12Hxg
+l 260.66 = = = Linha13Hxg
+l 273.29 = = = Linha14Hxg
+l 286.01 = = = Linha15Hxg
+l 298.61 = = = Linha16Hxg
+l 311.21 = = = Linha17Hxg
+l 323.93 = = = Linha18Hxg
+l 336.53 = = = Linha19Hxg
+l 349.25 = = = Linha20Hxg
+l 361.85 = = = Linha21Hxg
+l 374.45 = = = Linha22Hxg
+l 387.17 = = = Linha23Hxg
+l 399.77 = = = Linha24Hxg
+l 412.49 = = = Linha25Hxg
+l 425.09 = = = Linha26Hxg
+l 437.69 = = = Linha27Hxg
+l 450.43 = = = Linha28Hxg
+l 463.03 = = = Linha29Hxg
+l 475.75 = = = Linha30Hxg
+l 488.35 = = = Linha31Hxg
+l 500.95 = = = Linha32Hxg
+l 513.67 = = = Linha33Hxg
+l 526.27 = = = Linha34Hxg
+l 538.99 = = = Linha35Hxg
+l 551.59 = = = Linha36Hxg
+l 564.31 = = = Linha37Hxg
+l 576.91 = = = Linha38Hxg
+l 589.51 = = = Linha39Hxg
+l 602.23 = = = Linha40Hxg
+l 614.83 = = = Linha41Hxg
+l 627.58 = = = Linha42Hxg
+l 640.18 = = = Linha43Hxg
+l 652.78 = = = Linha44Hxg
+l 665.5 = = = Linha45Hxg
+l 678.1 = = = Linha46Hxg
+l 690.82 = = = Linha47Hxg
+l 703.42 = = = Linha48Hxg
+l 716.02 = = = Linha49Hxg
+l 728.74 = = = Linha50Hxg
+l 741.34 = = = Linha51Hxg
+l 754.06 = = = Linha52Hxg
+l 766.66 = = = Linha53Hxg
+page 595.32 841.92
+l 81.12 = = = Linha54Hxg
+l 93.86 = = = Linha55Hxg
+l 106.46 = = = Linha56Hxg
+l 119.18 = = = Linha57Hxg
+l 131.78 = = = Linha58Hxg
+l 144.38 = = = Linha59Hxg
+l 157.1 = = = Linha60Hxg
+l 181.7 = 237.21 = JdepoisdequebranaturalHxg
+
+=== tocref-spbefore-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = tocref-spbefore-c11
+--- !office = tocref-spbefore-c11
+
+=== tocref-spbefore-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocref-spbefore-c11
+--- !office < tocref-spbefore-c11
+@@ 5 2
+l = = 181.06 = FquebraantesHxg
+l 96.86 = 186.59 = FimcomquebraHxg

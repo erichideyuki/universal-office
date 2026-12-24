@@ -1,0 +1,2717 @@
+uo-corpus 1
+
+=== barra-run
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Com/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">registro </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">último/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">técnica </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">será/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">cliente </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">uma/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">que </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">relatório/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">prazo </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">atendimento/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">informação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">as/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">em </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">à/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">período </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">dados/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">contrato </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">procedimento/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">os </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">de/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">é </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">empresa/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">segurança </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">operação/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">não </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">documento/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">o </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">análise/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">serviço </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">área/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">execução </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">processo/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">para </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">qualidade/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">aprovação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">gestão/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">controle </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">responsável/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">conforme </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">com/</w:t>
+@+ 7 94
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cliente/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">uma </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">que/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">relatório </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">prazo/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">atendimento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">informação/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">as </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">em/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">à </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">período/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">dados </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">contrato/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">procedimento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">os/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">de </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">é/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">empresa </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">segurança/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">operação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">não/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">documento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">o/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">análise </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">serviço/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">área </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">execução/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">processo </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">para/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">qualidade </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">aprovação/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">gestão </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">controle/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">responsável </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">conforme/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">com </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">registro/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">último </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">técnica/</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">será </w:t>
+</w:r>
+@+ 226 96
+</w:p>
+<w:p>
+@+ 244 198
+@+ 522 7
+<w:t xml:space="preserve">conforme./</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Com </w:t>
+@+ 533 7
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 396.53 11.04 Com/registroúltimo/técnicaserá/clienteuma/querelatório/prazo
+l 93.86 = 469.84 = atendimento/informaçãoas/emà/períododados/contratoprocedimento/osde/é
+l 106.46 = 469.83 = empresa/segurançaoperação/nãodocumento/oanálise/serviçoárea/execução
+l 119.18 = 449.24 = processo/paraqualidade/aprovaçãogestão/controleresponsável/conforme
+l 131.78 = 394.08 = com/registroúltimo/técnicaserá/clienteuma/querelatório/prazo
+l 144.38 = 469.84 = atendimento/informaçãoas/emà/períododados/contratoprocedimento/osde/é
+l 157.1 = 469.83 = empresa/segurançaoperação/nãodocumento/oanálise/serviçoárea/execução
+l 177.74 = 509.77 = cliente/umaque/relatórioprazo/atendimentoinformação/asem/àperíodo/dados
+l 190.34 = 509.78 = contrato/procedimentoos/deé/empresasegurança/operaçãonão/documentoo/análise
+l 203.06 = 509.91 = serviço/áreaexecução/processopara/qualidadeaprovação/gestão
+l 215.66 = 509.9 = controle/responsávelconforme/comregistro/últimotécnica/serácliente/uma
+l 228.38 = 509.8 = que/relatórioprazo/atendimentoinformação/asem/àperíodo/dados
+l 240.98 = 509.78 = contrato/procedimentoos/deé/empresasegurança/operaçãonão/documentoo/análise
+l 253.58 = 409.02 = serviço/áreaexecução/processopara/qualidadeaprovação/gestão
+l 274.25 = 452.13 = informação/asem/àperíodo/dadoscontrato/procedimentoos/deé/empresa
+l 286.97 = 471.75 = segurança/operaçãonão/documentoo/análiseserviço/áreaexecução/processo
+l 299.57 = 497.45 = para/qualidadeaprovação/gestãocontrole/responsávelconforme/comregistro/último
+l 312.29 = 461.4 = técnica/serácliente/umaque/relatórioprazo/atendimentoinformação/asem/à
+l 324.89 = 455.78 = período/dadoscontrato/procedimentoos/deé/empresasegurança/operação
+l 337.49 = 444.12 = não/documentoo/análiseserviço/áreaexecução/processopara/qualidade
+l 350.21 = 427.16 = aprovação/gestãocontrole/responsávelconforme./Comregistro/último
+
+=== emdash-run
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < barra-run
+@@ 6 1
+<w:t xml:space="preserve">Com—</w:t>
+@@ 12 1
+<w:t xml:space="preserve">último—</w:t>
+@@ 18 1
+<w:t xml:space="preserve">será—</w:t>
+@@ 24 1
+<w:t xml:space="preserve">uma—</w:t>
+@@ 30 1
+<w:t xml:space="preserve">relatório—</w:t>
+@@ 36 1
+<w:t xml:space="preserve">atendimento—</w:t>
+@@ 42 1
+<w:t xml:space="preserve">as—</w:t>
+@@ 48 1
+<w:t xml:space="preserve">à—</w:t>
+@@ 54 1
+<w:t xml:space="preserve">dados—</w:t>
+@@ 60 1
+<w:t xml:space="preserve">procedimento—</w:t>
+@@ 66 1
+<w:t xml:space="preserve">de—</w:t>
+@@ 72 1
+<w:t xml:space="preserve">empresa—</w:t>
+@@ 78 1
+<w:t xml:space="preserve">operação—</w:t>
+@@ 84 1
+<w:t xml:space="preserve">documento—</w:t>
+@@ 90 1
+<w:t xml:space="preserve">análise—</w:t>
+@@ 96 1
+<w:t xml:space="preserve">área—</w:t>
+@@ 102 1
+<w:t xml:space="preserve">processo—</w:t>
+@@ 108 1
+<w:t xml:space="preserve">qualidade—</w:t>
+@@ 114 1
+<w:t xml:space="preserve">gestão—</w:t>
+@@ 120 1
+<w:t xml:space="preserve">responsável—</w:t>
+@@ 126 1
+<w:t xml:space="preserve">com—</w:t>
+@@ 132 1
+<w:t xml:space="preserve">último—</w:t>
+@@ 138 1
+<w:t xml:space="preserve">será—</w:t>
+@@ 144 1
+<w:t xml:space="preserve">uma—</w:t>
+@@ 150 1
+<w:t xml:space="preserve">relatório—</w:t>
+@@ 156 1
+<w:t xml:space="preserve">atendimento—</w:t>
+@@ 162 1
+<w:t xml:space="preserve">as—</w:t>
+@@ 168 1
+<w:t xml:space="preserve">à—</w:t>
+@@ 174 1
+<w:t xml:space="preserve">dados—</w:t>
+@@ 180 1
+<w:t xml:space="preserve">procedimento—</w:t>
+@@ 186 1
+<w:t xml:space="preserve">de—</w:t>
+@@ 192 1
+<w:t xml:space="preserve">empresa—</w:t>
+@@ 198 1
+<w:t xml:space="preserve">operação—</w:t>
+@@ 204 1
+<w:t xml:space="preserve">documento—</w:t>
+@@ 210 1
+<w:t xml:space="preserve">análise—</w:t>
+@@ 216 1
+<w:t xml:space="preserve">área—</w:t>
+@@ 227 1
+<w:t xml:space="preserve">cliente—</w:t>
+@@ 233 1
+<w:t xml:space="preserve">que—</w:t>
+@@ 239 1
+<w:t xml:space="preserve">prazo—</w:t>
+@@ 245 1
+<w:t xml:space="preserve">informação—</w:t>
+@@ 251 1
+<w:t xml:space="preserve">em—</w:t>
+@@ 257 1
+<w:t xml:space="preserve">período—</w:t>
+@@ 263 1
+<w:t xml:space="preserve">contrato—</w:t>
+@@ 269 1
+<w:t xml:space="preserve">os—</w:t>
+@@ 275 1
+<w:t xml:space="preserve">é—</w:t>
+@@ 281 1
+<w:t xml:space="preserve">segurança—</w:t>
+@@ 287 1
+<w:t xml:space="preserve">não—</w:t>
+@@ 293 1
+<w:t xml:space="preserve">o—</w:t>
+@@ 299 1
+<w:t xml:space="preserve">serviço—</w:t>
+@@ 305 1
+<w:t xml:space="preserve">execução—</w:t>
+@@ 311 1
+<w:t xml:space="preserve">para—</w:t>
+@@ 317 1
+<w:t xml:space="preserve">aprovação—</w:t>
+@@ 323 1
+<w:t xml:space="preserve">controle—</w:t>
+@@ 329 1
+<w:t xml:space="preserve">conforme—</w:t>
+@@ 335 1
+<w:t xml:space="preserve">registro—</w:t>
+@@ 341 1
+<w:t xml:space="preserve">técnica—</w:t>
+@@ 347 1
+<w:t xml:space="preserve">cliente—</w:t>
+@@ 353 1
+<w:t xml:space="preserve">que—</w:t>
+@@ 359 1
+<w:t xml:space="preserve">prazo—</w:t>
+@@ 365 1
+<w:t xml:space="preserve">informação—</w:t>
+@@ 371 1
+<w:t xml:space="preserve">em—</w:t>
+@@ 377 1
+<w:t xml:space="preserve">período—</w:t>
+@@ 383 1
+<w:t xml:space="preserve">contrato—</w:t>
+@@ 389 1
+<w:t xml:space="preserve">os—</w:t>
+@@ 395 1
+<w:t xml:space="preserve">é—</w:t>
+@@ 401 1
+<w:t xml:space="preserve">segurança—</w:t>
+@@ 407 1
+<w:t xml:space="preserve">não—</w:t>
+@@ 413 1
+<w:t xml:space="preserve">o—</w:t>
+@@ 419 1
+<w:t xml:space="preserve">serviço—</w:t>
+@@ 425 1
+<w:t xml:space="preserve">execução—</w:t>
+@@ 431 1
+<w:t xml:space="preserve">para—</w:t>
+@@ 437 1
+<w:t xml:space="preserve">aprovação—</w:t>
+@@ 445 1
+<w:t xml:space="preserve">informação—</w:t>
+@@ 451 1
+<w:t xml:space="preserve">em—</w:t>
+@@ 457 1
+<w:t xml:space="preserve">período—</w:t>
+@@ 463 1
+<w:t xml:space="preserve">contrato—</w:t>
+@@ 469 1
+<w:t xml:space="preserve">os—</w:t>
+@@ 475 1
+<w:t xml:space="preserve">é—</w:t>
+@@ 481 1
+<w:t xml:space="preserve">segurança—</w:t>
+@@ 487 1
+<w:t xml:space="preserve">não—</w:t>
+@@ 493 1
+<w:t xml:space="preserve">o—</w:t>
+@@ 499 1
+<w:t xml:space="preserve">serviço—</w:t>
+@@ 505 1
+<w:t xml:space="preserve">execução—</w:t>
+@@ 511 1
+<w:t xml:space="preserve">para—</w:t>
+@@ 517 1
+<w:t xml:space="preserve">aprovação—</w:t>
+@@ 523 1
+<w:t xml:space="preserve">controle—</w:t>
+@@ 529 1
+<w:t xml:space="preserve">conforme—</w:t>
+@@ 535 1
+<w:t xml:space="preserve">registro—</w:t>
+@@ 541 1
+<w:t xml:space="preserve">técnica—</w:t>
+@@ 547 1
+<w:t xml:space="preserve">cliente—</w:t>
+@@ 553 1
+<w:t xml:space="preserve">que—</w:t>
+@@ 559 1
+<w:t xml:space="preserve">prazo—</w:t>
+@@ 565 1
+<w:t xml:space="preserve">informação—</w:t>
+@@ 571 1
+<w:t xml:space="preserve">em—</w:t>
+@@ 577 1
+<w:t xml:space="preserve">período—</w:t>
+@@ 583 1
+<w:t xml:space="preserve">contrato—</w:t>
+@@ 589 1
+<w:t xml:space="preserve">os—</w:t>
+@@ 595 1
+<w:t xml:space="preserve">é—</w:t>
+@@ 601 1
+<w:t xml:space="preserve">segurança—</w:t>
+@@ 607 1
+<w:t xml:space="preserve">não—</w:t>
+@@ 613 1
+<w:t xml:space="preserve">o—</w:t>
+@@ 619 1
+<w:t xml:space="preserve">serviço—</w:t>
+@@ 625 1
+<w:t xml:space="preserve">execução—</w:t>
+@@ 631 1
+<w:t xml:space="preserve">para—</w:t>
+@@ 637 1
+<w:t xml:space="preserve">aprovação—</w:t>
+@@ 643 1
+<w:t xml:space="preserve">controle—</w:t>
+@@ 649 1
+<w:t xml:space="preserve">conforme.—</w:t>
+@@ 655 1
+<w:t xml:space="preserve">registro—</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 436.36 11.04 Com-registroúltimo-técnicaserá-clienteuma-querelatório-prazo
+l 93.86 = 485.45 = atendimento-informaçãoas-emà-períododados-contratoprocedimento-os
+l 106.46 = 495.58 = de-éempresa-segurançaoperação-nãodocumento-oanálise-serviçoárea-
+l 119.18 = 485.74 = execuçãoprocesso-paraqualidade-aprovaçãogestão-controleresponsável-
+l 131.78 = 483.06 = conformecom-registroúltimo-técnicaserá-clienteuma-querelatório-prazo
+l 144.38 = 485.45 = atendimento-informaçãoas-emà-períododados-contratoprocedimento-os
+l 157.1 = 495.58 = de-éempresa-segurançaoperação-nãodocumento-oanálise-serviçoárea-
+l 169.7 = 131.88 = execução
+l 190.34 = 510.46 = cliente-umaque-relatórioprazo-atendimentoinformação-asem-àperíodo-
+l 203.06 = 510.58 = dadoscontrato-procedimentoos-deé-empresasegurança-operaçãonão-
+l 215.66 = 510.05 = documentoo-análiseserviço-áreaexecução-processopara-qualidade
+l 228.38 = 510.58 = aprovação-gestãocontrole-responsávelconforme-comregistro-últimotécnica-
+l 240.98 = 510.13 = serácliente-umaque-relatórioprazo-atendimentoinformação-asem-à
+l 253.58 = 510.2 = período-dadoscontrato-procedimentoos-deé-empresasegurança-operação
+l 266.33 = 509.93 = não-documentoo-análiseserviço-áreaexecução-processopara-qualidade
+l 278.93 = 180.24 = aprovação-gestão
+l 299.57 = 500.04 = informação-asem-àperíodo-dadoscontrato-procedimentoos-deé-empresa
+l 312.29 = 467.5 = segurança-operaçãonão-documentoo-análiseserviço-áreaexecução-
+l 324.89 = 504.69 = processopara-qualidadeaprovação-gestãocontrole-responsávelconforme-com
+l 337.49 = 473.79 = registro-últimotécnica-serácliente-umaque-relatórioprazo-atendimento
+l 350.21 = 500.04 = informação-asem-àperíodo-dadoscontrato-procedimentoos-deé-empresa
+l 362.81 = 467.5 = segurança-operaçãonão-documentoo-análiseserviço-áreaexecução-
+l 375.53 = 487.66 = processopara-qualidadeaprovação-gestãocontrole-responsávelconforme.-
+l 388.13 = 188.13 = Comregistro-último
+
+=== endash-run
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < emdash-run
+@@ 6 1
+<w:t xml:space="preserve">Com–</w:t>
+@@ 12 1
+<w:t xml:space="preserve">último–</w:t>
+@@ 18 1
+<w:t xml:space="preserve">será–</w:t>
+@@ 24 1
+<w:t xml:space="preserve">uma–</w:t>
+@@ 30 1
+<w:t xml:space="preserve">relatório–</w:t>
+@@ 36 1
+<w:t xml:space="preserve">atendimento–</w:t>
+@@ 42 1
+<w:t xml:space="preserve">as–</w:t>
+@@ 48 1
+<w:t xml:space="preserve">à–</w:t>
+@@ 54 1
+<w:t xml:space="preserve">dados–</w:t>
+@@ 60 1
+<w:t xml:space="preserve">procedimento–</w:t>
+@@ 66 1
+<w:t xml:space="preserve">de–</w:t>
+@@ 72 1
+<w:t xml:space="preserve">empresa–</w:t>
+@@ 78 1
+<w:t xml:space="preserve">operação–</w:t>
+@@ 84 1
+<w:t xml:space="preserve">documento–</w:t>
+@@ 90 1
+<w:t xml:space="preserve">análise–</w:t>
+@@ 96 1
+<w:t xml:space="preserve">área–</w:t>
+@@ 102 1
+<w:t xml:space="preserve">processo–</w:t>
+@@ 108 1
+<w:t xml:space="preserve">qualidade–</w:t>
+@@ 114 1
+<w:t xml:space="preserve">gestão–</w:t>
+@@ 120 1
+<w:t xml:space="preserve">responsável–</w:t>
+@@ 126 1
+<w:t xml:space="preserve">com–</w:t>
+@@ 132 1
+<w:t xml:space="preserve">último–</w:t>
+@@ 138 1
+<w:t xml:space="preserve">será–</w:t>
+@@ 144 1
+<w:t xml:space="preserve">uma–</w:t>
+@@ 150 1
+<w:t xml:space="preserve">relatório–</w:t>
+@@ 156 1
+<w:t xml:space="preserve">atendimento–</w:t>
+@@ 162 1
+<w:t xml:space="preserve">as–</w:t>
+@@ 168 1
+<w:t xml:space="preserve">à–</w:t>
+@@ 174 1
+<w:t xml:space="preserve">dados–</w:t>
+@@ 180 1
+<w:t xml:space="preserve">procedimento–</w:t>
+@@ 186 1
+<w:t xml:space="preserve">de–</w:t>
+@@ 192 1
+<w:t xml:space="preserve">empresa–</w:t>
+@@ 198 1
+<w:t xml:space="preserve">operação–</w:t>
+@@ 204 1
+<w:t xml:space="preserve">documento–</w:t>
+@@ 210 1
+<w:t xml:space="preserve">análise–</w:t>
+@@ 216 1
+<w:t xml:space="preserve">área–</w:t>
+@@ 227 1
+<w:t xml:space="preserve">cliente–</w:t>
+@@ 233 1
+<w:t xml:space="preserve">que–</w:t>
+@@ 239 1
+<w:t xml:space="preserve">prazo–</w:t>
+@@ 245 1
+<w:t xml:space="preserve">informação–</w:t>
+@@ 251 1
+<w:t xml:space="preserve">em–</w:t>
+@@ 257 1
+<w:t xml:space="preserve">período–</w:t>
+@@ 263 1
+<w:t xml:space="preserve">contrato–</w:t>
+@@ 269 1
+<w:t xml:space="preserve">os–</w:t>
+@@ 275 1
+<w:t xml:space="preserve">é–</w:t>
+@@ 281 1
+<w:t xml:space="preserve">segurança–</w:t>
+@@ 287 1
+<w:t xml:space="preserve">não–</w:t>
+@@ 293 1
+<w:t xml:space="preserve">o–</w:t>
+@@ 299 1
+<w:t xml:space="preserve">serviço–</w:t>
+@@ 305 1
+<w:t xml:space="preserve">execução–</w:t>
+@@ 311 1
+<w:t xml:space="preserve">para–</w:t>
+@@ 317 1
+<w:t xml:space="preserve">aprovação–</w:t>
+@@ 323 1
+<w:t xml:space="preserve">controle–</w:t>
+@@ 329 1
+<w:t xml:space="preserve">conforme–</w:t>
+@@ 335 1
+<w:t xml:space="preserve">registro–</w:t>
+@@ 341 1
+<w:t xml:space="preserve">técnica–</w:t>
+@@ 347 1
+<w:t xml:space="preserve">cliente–</w:t>
+@@ 353 1
+<w:t xml:space="preserve">que–</w:t>
+@@ 359 1
+<w:t xml:space="preserve">prazo–</w:t>
+@@ 365 1
+<w:t xml:space="preserve">informação–</w:t>
+@@ 371 1
+<w:t xml:space="preserve">em–</w:t>
+@@ 377 1
+<w:t xml:space="preserve">período–</w:t>
+@@ 383 1
+<w:t xml:space="preserve">contrato–</w:t>
+@@ 389 1
+<w:t xml:space="preserve">os–</w:t>
+@@ 395 1
+<w:t xml:space="preserve">é–</w:t>
+@@ 401 1
+<w:t xml:space="preserve">segurança–</w:t>
+@@ 407 1
+<w:t xml:space="preserve">não–</w:t>
+@@ 413 1
+<w:t xml:space="preserve">o–</w:t>
+@@ 419 1
+<w:t xml:space="preserve">serviço–</w:t>
+@@ 425 1
+<w:t xml:space="preserve">execução–</w:t>
+@@ 431 1
+<w:t xml:space="preserve">para–</w:t>
+@@ 437 1
+<w:t xml:space="preserve">aprovação–</w:t>
+@@ 445 1
+<w:t xml:space="preserve">informação–</w:t>
+@@ 451 1
+<w:t xml:space="preserve">em–</w:t>
+@@ 457 1
+<w:t xml:space="preserve">período–</w:t>
+@@ 463 1
+<w:t xml:space="preserve">contrato–</w:t>
+@@ 469 1
+<w:t xml:space="preserve">os–</w:t>
+@@ 475 1
+<w:t xml:space="preserve">é–</w:t>
+@@ 481 1
+<w:t xml:space="preserve">segurança–</w:t>
+@@ 487 1
+<w:t xml:space="preserve">não–</w:t>
+@@ 493 1
+<w:t xml:space="preserve">o–</w:t>
+@@ 499 1
+<w:t xml:space="preserve">serviço–</w:t>
+@@ 505 1
+<w:t xml:space="preserve">execução–</w:t>
+@@ 511 1
+<w:t xml:space="preserve">para–</w:t>
+@@ 517 1
+<w:t xml:space="preserve">aprovação–</w:t>
+@@ 523 1
+<w:t xml:space="preserve">controle–</w:t>
+@@ 529 1
+<w:t xml:space="preserve">conforme–</w:t>
+@@ 535 1
+<w:t xml:space="preserve">registro–</w:t>
+@@ 541 1
+<w:t xml:space="preserve">técnica–</w:t>
+@@ 547 1
+<w:t xml:space="preserve">cliente–</w:t>
+@@ 553 1
+<w:t xml:space="preserve">que–</w:t>
+@@ 559 1
+<w:t xml:space="preserve">prazo–</w:t>
+@@ 565 1
+<w:t xml:space="preserve">informação–</w:t>
+@@ 571 1
+<w:t xml:space="preserve">em–</w:t>
+@@ 577 1
+<w:t xml:space="preserve">período–</w:t>
+@@ 583 1
+<w:t xml:space="preserve">contrato–</w:t>
+@@ 589 1
+<w:t xml:space="preserve">os–</w:t>
+@@ 595 1
+<w:t xml:space="preserve">é–</w:t>
+@@ 601 1
+<w:t xml:space="preserve">segurança–</w:t>
+@@ 607 1
+<w:t xml:space="preserve">não–</w:t>
+@@ 613 1
+<w:t xml:space="preserve">o–</w:t>
+@@ 619 1
+<w:t xml:space="preserve">serviço–</w:t>
+@@ 625 1
+<w:t xml:space="preserve">execução–</w:t>
+@@ 631 1
+<w:t xml:space="preserve">para–</w:t>
+@@ 637 1
+<w:t xml:space="preserve">aprovação–</w:t>
+@@ 643 1
+<w:t xml:space="preserve">controle–</w:t>
+@@ 649 1
+<w:t xml:space="preserve">conforme.–</w:t>
+@@ 655 1
+<w:t xml:space="preserve">registro–</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 482.26 11.04 Com-registroúltimo-técnicaserá-clienteuma-querelatório-prazoatendimento-
+l 93.86 = 474.22 = informaçãoas-emà-períododados-contratoprocedimento-osde-éempresa-
+l 106.46 = 490.78 = segurançaoperação-nãodocumento-oanálise-serviçoárea-execuçãoprocesso-
+l 119.18 = 477.64 = paraqualidade-aprovaçãogestão-controleresponsável-conformecom-registro
+l 131.78 = 502.74 = último-técnicaserá-clienteuma-querelatório-prazoatendimento-informaçãoas-em
+l 144.38 = 505.03 = à-períododados-contratoprocedimento-osde-éempresa-segurançaoperação-não
+l 157.1 = 308.67 = documento-oanálise-serviçoárea-execução
+l 177.74 = 510.04 = cliente-umaque-relatórioprazo-atendimentoinformação-asem-àperíodo-dados
+l 190.34 = 510.58 = contrato-procedimentoos-deé-empresasegurança-operaçãonão-documentoo-
+l 203.06 = 510.46 = análiseserviço-áreaexecução-processopara-qualidadeaprovação-gestãocontrole-
+l 215.66 = 510.05 = responsávelconforme-comregistro-últimotécnica-serácliente-umaque-relatório
+l 228.38 = 510.04 = prazo-atendimentoinformação-asem-àperíodo-dadoscontrato-procedimentoos-de
+l 240.98 = 510.46 = é-empresasegurança-operaçãonão-documentoo-análiseserviço-áreaexecução-
+l 253.58 = 302.07 = processopara-qualidadeaprovação-gestão
+l 274.25 = 470.61 = informação-asem-àperíodo-dadoscontrato-procedimentoos-deé-empresa
+l 286.97 = 487.4 = segurança-operaçãonão-documentoo-análiseserviço-áreaexecução-processo
+l 299.57 = 484.06 = para-qualidadeaprovação-gestãocontrole-responsávelconforme-comregistro-
+l 312.29 = 506.62 = últimotécnica-serácliente-umaque-relatórioprazo-atendimentoinformação-asem-
+l 324.89 = 508.54 = àperíodo-dadoscontrato-procedimentoos-deé-empresasegurança-operaçãonão-
+l 337.49 = 496.18 = documentoo-análiseserviço-áreaexecução-processopara-qualidadeaprovação-
+l 350.21 = 382.1 = gestãocontrole-responsávelconforme.-Comregistro-último
+
+=== hif-digito
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Com-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">100 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">último-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">137 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">será-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">174 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">uma-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">211 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">relatório-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">248 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">atendimento-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">285 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">as-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">322 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">à-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">359 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">dados-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">396 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">procedimento-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">433 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">de-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">470 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">empresa-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">507 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">operação-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">544 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">documento-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">581 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">análise-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">618 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">área-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">655 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">processo-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">692 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">qualidade-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">729 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">gestão-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">766 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">responsável-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">803 </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">com-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">840 </w:t>
+@+ 10 5
+<w:t xml:space="preserve">877 </w:t>
+@+ 16 5
+<w:t xml:space="preserve">914 </w:t>
+@+ 22 5
+<w:t xml:space="preserve">951 </w:t>
+@+ 28 5
+<w:t xml:space="preserve">988 </w:t>
+@+ 34 5
+<w:t xml:space="preserve">1025 </w:t>
+@+ 40 5
+<w:t xml:space="preserve">1062 </w:t>
+@+ 46 5
+<w:t xml:space="preserve">1099 </w:t>
+@+ 52 5
+<w:t xml:space="preserve">1136 </w:t>
+@+ 58 5
+<w:t xml:space="preserve">1173 </w:t>
+@+ 64 5
+<w:t xml:space="preserve">1210 </w:t>
+@+ 70 5
+<w:t xml:space="preserve">1247 </w:t>
+@+ 76 5
+<w:t xml:space="preserve">1284 </w:t>
+@+ 82 5
+<w:t xml:space="preserve">1321 </w:t>
+@+ 88 5
+<w:t xml:space="preserve">1358 </w:t>
+@+ 94 5
+<w:t xml:space="preserve">1395 </w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cliente-</w:t>
+</w:r>
+@+ 8 4
+<w:t xml:space="preserve">que-</w:t>
+</w:r>
+@+ 14 4
+<w:t xml:space="preserve">prazo-</w:t>
+</w:r>
+@+ 20 4
+<w:t xml:space="preserve">informação-</w:t>
+</w:r>
+@+ 26 4
+<w:t xml:space="preserve">em-</w:t>
+</w:r>
+@+ 32 4
+<w:t xml:space="preserve">período-</w:t>
+</w:r>
+@+ 38 4
+<w:t xml:space="preserve">contrato-</w:t>
+</w:r>
+@+ 44 4
+<w:t xml:space="preserve">os-</w:t>
+</w:r>
+@+ 50 4
+<w:t xml:space="preserve">é-</w:t>
+</w:r>
+@+ 56 4
+<w:t xml:space="preserve">segurança-</w:t>
+</w:r>
+@+ 62 4
+<w:t xml:space="preserve">não-</w:t>
+</w:r>
+@+ 68 4
+<w:t xml:space="preserve">o-</w:t>
+</w:r>
+@+ 74 4
+<w:t xml:space="preserve">serviço-</w:t>
+</w:r>
+@+ 80 4
+<w:t xml:space="preserve">execução-</w:t>
+</w:r>
+@+ 86 4
+<w:t xml:space="preserve">para-</w:t>
+</w:r>
+@+ 92 4
+<w:t xml:space="preserve">aprovação-</w:t>
+</w:r>
+@+ 98 4
+<w:t xml:space="preserve">controle-</w:t>
+</w:r>
+@+ 104 4
+<w:t xml:space="preserve">conforme-</w:t>
+</w:r>
+@+ 110 4
+<w:t xml:space="preserve">registro-</w:t>
+</w:r>
+@+ 116 4
+<w:t xml:space="preserve">técnica-</w:t>
+</w:r>
+@+ 122 4
+@+ 227 3
+@+ 129 3
+@+ 233 3
+@+ 135 3
+@+ 239 3
+@+ 141 3
+@+ 245 3
+@+ 147 3
+@+ 251 3
+@+ 153 3
+@+ 257 3
+@+ 159 3
+@+ 263 3
+@+ 165 3
+@+ 269 3
+@+ 171 3
+@+ 275 3
+@+ 177 3
+@+ 281 3
+@+ 183 3
+@+ 287 3
+@+ 189 3
+@+ 293 3
+@+ 195 3
+@+ 299 3
+@+ 201 3
+@+ 305 3
+@+ 207 3
+@+ 311 3
+@+ 213 3
+@+ 317 3
+@+ 219 4
+@+ 364 4
+@+ 230 3
+@+ 371 3
+@+ 236 3
+@+ 377 3
+@+ 242 3
+@+ 383 3
+@+ 248 3
+@+ 389 3
+@+ 254 3
+@+ 395 3
+@+ 260 3
+@+ 401 3
+@+ 266 3
+@+ 407 3
+@+ 272 3
+@+ 413 3
+@+ 278 3
+@+ 419 3
+@+ 284 3
+@+ 425 3
+@+ 290 3
+@+ 431 3
+@+ 296 3
+@+ 437 3
+@+ 302 3
+@+ 323 3
+@+ 308 3
+@+ 329 3
+@+ 314 3
+@+ 335 3
+@+ 320 3
+@+ 341 3
+@+ 326 3
+@+ 347 3
+@+ 332 3
+@+ 353 3
+@+ 338 3
+@+ 359 3
+@+ 344 3
+@+ 445 3
+@+ 350 3
+@+ 451 3
+@+ 356 3
+@+ 457 3
+@+ 362 3
+@+ 463 3
+@+ 368 3
+@+ 469 3
+@+ 374 3
+@+ 475 3
+@+ 380 3
+@+ 481 3
+@+ 386 3
+@+ 487 3
+@+ 392 3
+@+ 493 3
+@+ 398 3
+@+ 499 3
+@+ 404 3
+@+ 505 3
+@+ 410 3
+@+ 511 3
+@+ 416 3
+@+ 517 3
+@+ 422 3
+@+ 523 3
+@+ 428 3
+<w:t xml:space="preserve">conforme.-</w:t>
+</w:r>
+@+ 433 4
+@+ 535 3
+@+ 440 3
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 495.72 11.04 Com-100último-137será-174uma-211relatório-248atendimento-285as-322à-359
+l 93.86 = 482.66 = dados-396procedimento-433de-470empresa-507operação-544documento-581
+l 106.46 = 497.35 = análise-618área-655processo-692qualidade-729gestão-766responsável-803com
+l 119.18 = 487.21 = 840último-877será-914uma-951relatório-988atendimento-1025as-1062à-1099
+l 131.78 = 492.86 = dados-1136procedimento-1173de-1210empresa-1247operação-1284documento
+l 144.38 = 228.47 = 1321análise-1358área-1395
+l 165.14 = 506.43 = cliente-100que-137prazo-174informação-211em-248período-285contrato-322os
+l 177.74 = 509.99 = 359é-396segurança-433não-470o-507serviço-544execução-581para-618
+l 190.34 = 506.42 = aprovação-655controle-692conforme-729registro-766técnica-803cliente-840que
+l 203.06 = 510.09 = 877prazo-914informação-951em-988período-1025contrato-1062os-1099é-1136
+l 215.66 = 506.45 = segurança-1173não-1210o-1247serviço-1284execução-1321para-1358aprovação
+l 228.38 = 109.16 = 1395
+l 249.02 = 494.72 = informação-100em-137período-174contrato-211os-248é-285segurança-322não
+l 261.65 = 503.24 = 359o-396serviço-433execução-470para-507aprovação-544controle-581conforme
+l 274.25 = 497.5 = 618registro-655técnica-692cliente-729que-766prazo-803informação-840em-877
+l 286.97 = 490.38 = período-914contrato-951os-988é-1025segurança-1062não-1099o-1136serviço
+l 299.57 = 473.75 = 1173execução-1210para-1247aprovação-1284controle-1321conforme.-1358
+l 312.29 = 149.6 = registro-1395
+
+=== hif-fim-run
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < endash-run
+@@ 6 1
+<w:t xml:space="preserve">Com-</w:t>
+@@ 12 1
+<w:t xml:space="preserve">último-</w:t>
+@@ 18 1
+<w:t xml:space="preserve">será-</w:t>
+@@ 24 1
+<w:t xml:space="preserve">uma-</w:t>
+@@ 30 1
+<w:t xml:space="preserve">relatório-</w:t>
+@@ 36 1
+<w:t xml:space="preserve">atendimento-</w:t>
+@@ 42 1
+<w:t xml:space="preserve">as-</w:t>
+@@ 48 1
+<w:t xml:space="preserve">à-</w:t>
+@@ 54 1
+<w:t xml:space="preserve">dados-</w:t>
+@@ 60 1
+<w:t xml:space="preserve">procedimento-</w:t>
+@@ 66 1
+<w:t xml:space="preserve">de-</w:t>
+@@ 72 1
+<w:t xml:space="preserve">empresa-</w:t>
+@@ 78 1
+<w:t xml:space="preserve">operação-</w:t>
+@@ 84 1
+<w:t xml:space="preserve">documento-</w:t>
+@@ 90 1
+<w:t xml:space="preserve">análise-</w:t>
+@@ 96 1
+<w:t xml:space="preserve">área-</w:t>
+@@ 102 1
+<w:t xml:space="preserve">processo-</w:t>
+@@ 108 1
+<w:t xml:space="preserve">qualidade-</w:t>
+@@ 114 1
+<w:t xml:space="preserve">gestão-</w:t>
+@@ 120 1
+<w:t xml:space="preserve">responsável-</w:t>
+@@ 126 1
+<w:t xml:space="preserve">com-</w:t>
+@@ 132 1
+<w:t xml:space="preserve">último-</w:t>
+@@ 138 1
+<w:t xml:space="preserve">será-</w:t>
+@@ 144 1
+<w:t xml:space="preserve">uma-</w:t>
+@@ 150 1
+<w:t xml:space="preserve">relatório-</w:t>
+@@ 156 1
+<w:t xml:space="preserve">atendimento-</w:t>
+@@ 162 1
+<w:t xml:space="preserve">as-</w:t>
+@@ 168 1
+<w:t xml:space="preserve">à-</w:t>
+@@ 174 1
+<w:t xml:space="preserve">dados-</w:t>
+@@ 180 1
+<w:t xml:space="preserve">procedimento-</w:t>
+@@ 186 1
+<w:t xml:space="preserve">de-</w:t>
+@@ 192 1
+<w:t xml:space="preserve">empresa-</w:t>
+@@ 198 1
+<w:t xml:space="preserve">operação-</w:t>
+@@ 204 1
+<w:t xml:space="preserve">documento-</w:t>
+@@ 210 1
+<w:t xml:space="preserve">análise-</w:t>
+@@ 216 1
+<w:t xml:space="preserve">área-</w:t>
+@@ 227 1
+<w:t xml:space="preserve">cliente-</w:t>
+@@ 233 1
+<w:t xml:space="preserve">que-</w:t>
+@@ 239 1
+<w:t xml:space="preserve">prazo-</w:t>
+@@ 245 1
+<w:t xml:space="preserve">informação-</w:t>
+@@ 251 1
+<w:t xml:space="preserve">em-</w:t>
+@@ 257 1
+<w:t xml:space="preserve">período-</w:t>
+@@ 263 1
+<w:t xml:space="preserve">contrato-</w:t>
+@@ 269 1
+<w:t xml:space="preserve">os-</w:t>
+@@ 275 1
+<w:t xml:space="preserve">é-</w:t>
+@@ 281 1
+<w:t xml:space="preserve">segurança-</w:t>
+@@ 287 1
+<w:t xml:space="preserve">não-</w:t>
+@@ 293 1
+<w:t xml:space="preserve">o-</w:t>
+@@ 299 1
+<w:t xml:space="preserve">serviço-</w:t>
+@@ 305 1
+<w:t xml:space="preserve">execução-</w:t>
+@@ 311 1
+<w:t xml:space="preserve">para-</w:t>
+@@ 317 1
+<w:t xml:space="preserve">aprovação-</w:t>
+@@ 323 1
+<w:t xml:space="preserve">controle-</w:t>
+@@ 329 1
+<w:t xml:space="preserve">conforme-</w:t>
+@@ 335 1
+<w:t xml:space="preserve">registro-</w:t>
+@@ 341 1
+<w:t xml:space="preserve">técnica-</w:t>
+@@ 347 1
+<w:t xml:space="preserve">cliente-</w:t>
+@@ 353 1
+<w:t xml:space="preserve">que-</w:t>
+@@ 359 1
+<w:t xml:space="preserve">prazo-</w:t>
+@@ 365 1
+<w:t xml:space="preserve">informação-</w:t>
+@@ 371 1
+<w:t xml:space="preserve">em-</w:t>
+@@ 377 1
+<w:t xml:space="preserve">período-</w:t>
+@@ 383 1
+<w:t xml:space="preserve">contrato-</w:t>
+@@ 389 1
+<w:t xml:space="preserve">os-</w:t>
+@@ 395 1
+<w:t xml:space="preserve">é-</w:t>
+@@ 401 1
+<w:t xml:space="preserve">segurança-</w:t>
+@@ 407 1
+<w:t xml:space="preserve">não-</w:t>
+@@ 413 1
+<w:t xml:space="preserve">o-</w:t>
+@@ 419 1
+<w:t xml:space="preserve">serviço-</w:t>
+@@ 425 1
+<w:t xml:space="preserve">execução-</w:t>
+@@ 431 1
+<w:t xml:space="preserve">para-</w:t>
+@@ 437 1
+<w:t xml:space="preserve">aprovação-</w:t>
+@@ 445 1
+<w:t xml:space="preserve">informação-</w:t>
+@@ 451 1
+<w:t xml:space="preserve">em-</w:t>
+@@ 457 1
+<w:t xml:space="preserve">período-</w:t>
+@@ 463 1
+<w:t xml:space="preserve">contrato-</w:t>
+@@ 469 1
+<w:t xml:space="preserve">os-</w:t>
+@@ 475 1
+<w:t xml:space="preserve">é-</w:t>
+@@ 481 1
+<w:t xml:space="preserve">segurança-</w:t>
+@@ 487 1
+<w:t xml:space="preserve">não-</w:t>
+@@ 493 1
+<w:t xml:space="preserve">o-</w:t>
+@@ 499 1
+<w:t xml:space="preserve">serviço-</w:t>
+@@ 505 1
+<w:t xml:space="preserve">execução-</w:t>
+@@ 511 1
+<w:t xml:space="preserve">para-</w:t>
+@@ 517 1
+<w:t xml:space="preserve">aprovação-</w:t>
+@@ 523 1
+<w:t xml:space="preserve">controle-</w:t>
+@@ 529 1
+<w:t xml:space="preserve">conforme-</w:t>
+@@ 535 1
+<w:t xml:space="preserve">registro-</w:t>
+@@ 541 1
+<w:t xml:space="preserve">técnica-</w:t>
+@@ 547 1
+<w:t xml:space="preserve">cliente-</w:t>
+@@ 553 1
+<w:t xml:space="preserve">que-</w:t>
+@@ 559 1
+<w:t xml:space="preserve">prazo-</w:t>
+@@ 565 1
+<w:t xml:space="preserve">informação-</w:t>
+@@ 571 1
+<w:t xml:space="preserve">em-</w:t>
+@@ 577 1
+<w:t xml:space="preserve">período-</w:t>
+@@ 583 1
+<w:t xml:space="preserve">contrato-</w:t>
+@@ 589 1
+<w:t xml:space="preserve">os-</w:t>
+@@ 595 1
+<w:t xml:space="preserve">é-</w:t>
+@@ 601 1
+<w:t xml:space="preserve">segurança-</w:t>
+@@ 607 1
+<w:t xml:space="preserve">não-</w:t>
+@@ 613 1
+<w:t xml:space="preserve">o-</w:t>
+@@ 619 1
+<w:t xml:space="preserve">serviço-</w:t>
+@@ 625 1
+<w:t xml:space="preserve">execução-</w:t>
+@@ 631 1
+<w:t xml:space="preserve">para-</w:t>
+@@ 637 1
+<w:t xml:space="preserve">aprovação-</w:t>
+@@ 643 1
+<w:t xml:space="preserve">controle-</w:t>
+@@ 649 1
+<w:t xml:space="preserve">conforme.-</w:t>
+@@ 655 1
+<w:t xml:space="preserve">registro-</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 463.3 11.04 Com-registroúltimo-técnicaserá-clienteuma-querelatório-prazoatendimento
+l 93.86 = 455.37 = informaçãoas-emà-períododados-contratoprocedimento-osde-éempresa
+l 106.46 = 499.94 = segurançaoperação-nãodocumento-oanálise-serviçoárea-execuçãoprocesso-para
+l 119.18 = 474.94 = qualidade-aprovaçãogestão-controleresponsável-conformecom-registroúltimo
+l 131.78 = 505.63 = técnicaserá-clienteuma-querelatório-prazoatendimento-informaçãoas-emà-período
+l 144.38 = 507.43 = dados-contratoprocedimento-osde-éempresa-segurançaoperação-nãodocumento-o
+l 157.1 = 234.03 = análise-serviçoárea-execução
+l 177.74 = 510.04 = cliente-umaque-relatórioprazo-atendimentoinformação-asem-àperíodo-dados
+l 190.34 = 510.03 = contrato-procedimentoos-deé-empresasegurança-operaçãonão-documentoo-análise
+l 203.06 = 506.26 = serviço-áreaexecução-processopara-qualidadeaprovação-gestãocontrole
+l 215.66 = 506.45 = responsávelconforme-comregistro-últimotécnica-serácliente-umaque-relatórioprazo
+l 228.38 = 506.42 = atendimentoinformação-asem-àperíodo-dadoscontrato-procedimentoos-deé
+l 240.98 = 506.3 = empresasegurança-operaçãonão-documentoo-análiseserviço-áreaexecução
+l 253.58 = 297.03 = processopara-qualidadeaprovação-gestão
+l 274.25 = 455.97 = informação-asem-àperíodo-dadoscontrato-procedimentoos-deé-empresa
+l 286.97 = 499.88 = segurança-operaçãonão-documentoo-análiseserviço-áreaexecução-processopara
+l 299.57 = 475.01 = qualidadeaprovação-gestãocontrole-responsávelconforme-comregistro-último
+l 312.29 = 505.62 = técnica-serácliente-umaque-relatórioprazo-atendimentoinformação-asem-àperíodo
+l 324.89 = 497.69 = dadoscontrato-procedimentoos-deé-empresasegurança-operaçãonão-documento
+l 337.49 = 501.21 = o-análiseserviço-áreaexecução-processopara-qualidadeaprovação-gestãocontrole
+l 350.21 = 295.8 = responsávelconforme.-Comregistro-último
+
+=== hif-inicio-run
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Com</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-registro </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">último</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-técnica </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">será</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-cliente </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">uma</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-que </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">relatório</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-prazo </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">atendimento</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-informação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">as</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-em </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">à</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-período </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">dados</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-contrato </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">procedimento</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-os </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">de</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-é </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">empresa</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-segurança </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">operação</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-não </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">documento</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-o </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">análise</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-serviço </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">área</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-execução </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">processo</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-para </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">qualidade</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-aprovação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">gestão</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-controle </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">responsável</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-conforme </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">com</w:t>
+@+ 7 94
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cliente</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-uma </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">que</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-relatório </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">prazo</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-atendimento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">informação</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-as </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">em</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-à </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">período</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-dados </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">contrato</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-procedimento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">os</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-de </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">é</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-empresa </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">segurança</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-operação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">não</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-documento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">o</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-análise </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">serviço</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-área </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">execução</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-processo </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">para</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-qualidade </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">aprovação</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-gestão </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">controle</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-responsável </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">conforme</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-com </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">registro</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-último </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">técnica</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-será </w:t>
+</w:r>
+@+ 226 96
+</w:p>
+<w:p>
+@+ 244 198
+@+ 522 7
+<w:t xml:space="preserve">conforme.</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-Com </w:t>
+@+ 533 7
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office = hif-fim-run
+
+=== hif-maiusc
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">C-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">REGISTRO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Ú-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">TÉCNICA </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">S-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">CLIENTE </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">U-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">QUE </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">R-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">PRAZO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">A-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">INFORMAÇÃO </w:t>
+@+ 34 5
+<w:t xml:space="preserve">EM </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">À-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">PERÍODO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">D-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">CONTRATO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">P-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">OS </w:t>
+@+ 52 5
+<w:t xml:space="preserve">É </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">E-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">SEGURANÇA </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">O-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">NÃO </w:t>
+@+ 64 5
+<w:t xml:space="preserve">O </w:t>
+@+ 40 5
+<w:t xml:space="preserve">SERVIÇO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Á-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">EXECUÇÃO </w:t>
+@+ 58 5
+<w:t xml:space="preserve">PARA </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Q-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">APROVAÇÃO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">G-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">CONTROLE </w:t>
+@+ 28 5
+<w:t xml:space="preserve">CONFORME </w:t>
+</w:r>
+@+ 5 96
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+@+ 125 4
+<w:t xml:space="preserve">UMA </w:t>
+@+ 106 5
+<w:t xml:space="preserve">RELATÓRIO </w:t>
+@+ 178 5
+<w:t xml:space="preserve">ATENDIMENTO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">I-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">AS </w:t>
+@+ 190 5
+<w:t xml:space="preserve">À </w:t>
+@+ 237 5
+<w:t xml:space="preserve">DADOS </w:t>
+@+ 124 5
+<w:t xml:space="preserve">PROCEDIMENTO </w:t>
+@+ 196 5
+<w:t xml:space="preserve">DE </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">É-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">EMPRESA </w:t>
+@+ 136 5
+<w:t xml:space="preserve">OPERAÇÃO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">N-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">DOCUMENTO </w:t>
+@+ 267 5
+<w:t xml:space="preserve">ANÁLISE </w:t>
+@+ 279 5
+<w:t xml:space="preserve">ÁREA </w:t>
+@+ 249 5
+<w:t xml:space="preserve">PROCESSO </w:t>
+@+ 255 5
+<w:t xml:space="preserve">QUALIDADE </w:t>
+@+ 208 5
+<w:t xml:space="preserve">GESTÃO </w:t>
+@+ 261 5
+<w:t xml:space="preserve">RESPONSÁVEL </w:t>
+@+ 321 5
+<w:t xml:space="preserve">COM </w:t>
+@+ 148 5
+<w:t xml:space="preserve">ÚLTIMO </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">T-</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">SERÁ </w:t>
+@+ 327 5
+@+ 230 92
+</w:p>
+<w:p>
+@+ 244 198
+@+ 522 18
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 498.62 11.04 C-REGISTROÚ-TÉCNICAS-CLIENTEU-QUER-PRAZOA-INFORMAÇÃOA-EMÀ
+l 93.86 = 484.53 = PERÍODOD-CONTRATOP-OSD-ÉE-SEGURANÇAO-NÃOD-OA-SERVIÇOÁ
+l 106.46 = 502.81 = EXECUÇÃOP-PARAQ-APROVAÇÃOG-CONTROLER-CONFORMEC-REGISTRO
+l 119.18 = 491.15 = Ú-TÉCNICAS-CLIENTEU-QUER-PRAZOA-INFORMAÇÃOA-EMÀ-PERÍODOD
+l 131.78 = 483.74 = CONTRATOP-OSD-ÉE-SEGURANÇAO-NÃOD-OA-SERVIÇOÁ-EXECUÇÃO
+l 152.42 = 506.36 = C-UMAQ-RELATÓRIOP-ATENDIMENTOI-ASE-ÀP-DADOSC-PROCEDIMENTOO
+l 165.14 = 509.9 = DEÉ-EMPRESAS-OPERAÇÃON-DOCUMENTOO-ANÁLISES-ÁREAE-PROCESSO
+l 177.74 = 506.4 = P-QUALIDADEA-GESTÃOC-RESPONSÁVELC-COMR-ÚLTIMOT-SERÁC-UMAQ
+l 190.34 = 506.3 = RELATÓRIOP-ATENDIMENTOI-ASE-ÀP-DADOSC-PROCEDIMENTOO-DEÉ
+l 203.06 = 506.36 = EMPRESAS-OPERAÇÃON-DOCUMENTOO-ANÁLISES-ÁREAE-PROCESSOP
+l 215.66 = 208.15 = QUALIDADEA-GESTÃO
+l 236.3 = 470.66 = I-ASE-ÀP-DADOSC-PROCEDIMENTOO-DEÉ-EMPRESAS-OPERAÇÃON
+l 249.02 = 487.6 = DOCUMENTOO-ANÁLISES-ÁREAE-PROCESSOP-QUALIDADEA-GESTÃOC
+l 261.65 = 435.1 = RESPONSÁVELC-COMR-ÚLTIMOT-SERÁC-UMAQ-RELATÓRIOP
+l 274.25 = 477.01 = ATENDIMENTOI-ASE-ÀP-DADOSC-PROCEDIMENTOO-DEÉ-EMPRESAS
+l 286.97 = 504.58 = OPERAÇÃON-DOCUMENTOO-ANÁLISES-ÁREAE-PROCESSOP-QUALIDADEA
+l 299.57 = 323.73 = GESTÃOC-RESPONSÁVELC-COMR-ÚLTIMO
+
+=== hif-mesmo-run
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Com-registro </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">último-técnica </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">será-cliente </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">uma-que </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">relatório-prazo </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">atendimento-informação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">as-em </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">à-período </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">dados-contrato </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">procedimento-os </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">de-é </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">empresa-segurança </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">operação-não </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">documento-o </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">análise-serviço </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">área-execução </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">processo-para </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">qualidade-aprovação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">gestão-controle </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">responsável-conforme </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">com-registro </w:t>
+@+ 7 46
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cliente-uma </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">que-relatório </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">prazo-atendimento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">informação-as </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">em-à </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">período-dados </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">contrato-procedimento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">os-de </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">é-empresa </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">segurança-operação </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">não-documento </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">o-análise </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">serviço-área </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">execução-processo </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">para-qualidade </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">aprovação-gestão </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">controle-responsável </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">conforme-com </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">registro-último </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">técnica-será </w:t>
+</w:r>
+@+ 118 48
+</w:p>
+<w:p>
+@+ 127 99
+@+ 267 4
+<w:t xml:space="preserve">conforme.-Com </w:t>
+@+ 272 4
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office = hif-fim-run
+
+=== hif-run-proprio
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-30
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hif-fim-run
+@@ 6 1
+<w:t xml:space="preserve">Com</w:t>
+@@ 9 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 12 1
+<w:t xml:space="preserve">último</w:t>
+@@ 15 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 18 1
+<w:t xml:space="preserve">será</w:t>
+@@ 21 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 24 1
+<w:t xml:space="preserve">uma</w:t>
+@@ 27 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 30 1
+<w:t xml:space="preserve">relatório</w:t>
+@@ 33 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 36 1
+<w:t xml:space="preserve">atendimento</w:t>
+@@ 39 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 42 1
+<w:t xml:space="preserve">as</w:t>
+@@ 45 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 48 1
+<w:t xml:space="preserve">à</w:t>
+@@ 51 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 54 1
+<w:t xml:space="preserve">dados</w:t>
+@@ 57 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 60 1
+<w:t xml:space="preserve">procedimento</w:t>
+@@ 63 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 66 1
+<w:t xml:space="preserve">de</w:t>
+@@ 69 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 72 1
+<w:t xml:space="preserve">empresa</w:t>
+@@ 75 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 78 1
+<w:t xml:space="preserve">operação</w:t>
+@@ 81 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 84 1
+<w:t xml:space="preserve">documento</w:t>
+@@ 87 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 90 1
+<w:t xml:space="preserve">análise</w:t>
+@@ 93 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 96 1
+<w:t xml:space="preserve">área</w:t>
+@@ 99 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 102 1
+<w:t xml:space="preserve">processo</w:t>
+@@ 105 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 108 1
+<w:t xml:space="preserve">qualidade</w:t>
+@@ 111 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 114 1
+<w:t xml:space="preserve">gestão</w:t>
+@@ 117 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 120 1
+<w:t xml:space="preserve">responsável</w:t>
+@@ 123 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 126 1
+<w:t xml:space="preserve">com</w:t>
+@@ 129 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 132 1
+<w:t xml:space="preserve">último</w:t>
+@@ 135 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 138 1
+<w:t xml:space="preserve">será</w:t>
+@@ 141 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 144 1
+<w:t xml:space="preserve">uma</w:t>
+@@ 147 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 150 1
+<w:t xml:space="preserve">relatório</w:t>
+@@ 153 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 156 1
+<w:t xml:space="preserve">atendimento</w:t>
+@@ 159 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 162 1
+<w:t xml:space="preserve">as</w:t>
+@@ 165 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 168 1
+<w:t xml:space="preserve">à</w:t>
+@@ 171 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 174 1
+<w:t xml:space="preserve">dados</w:t>
+@@ 177 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 180 1
+<w:t xml:space="preserve">procedimento</w:t>
+@@ 183 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 186 1
+<w:t xml:space="preserve">de</w:t>
+@@ 189 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 192 1
+<w:t xml:space="preserve">empresa</w:t>
+@@ 195 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 198 1
+<w:t xml:space="preserve">operação</w:t>
+@@ 201 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 204 1
+<w:t xml:space="preserve">documento</w:t>
+@@ 207 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 210 1
+<w:t xml:space="preserve">análise</w:t>
+@@ 213 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 216 1
+<w:t xml:space="preserve">área</w:t>
+@@ 219 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 227 1
+<w:t xml:space="preserve">cliente</w:t>
+@@ 230 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 233 1
+<w:t xml:space="preserve">que</w:t>
+@@ 236 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 239 1
+<w:t xml:space="preserve">prazo</w:t>
+@@ 242 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 245 1
+<w:t xml:space="preserve">informação</w:t>
+@@ 248 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 251 1
+<w:t xml:space="preserve">em</w:t>
+@@ 254 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 257 1
+<w:t xml:space="preserve">período</w:t>
+@@ 260 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 263 1
+<w:t xml:space="preserve">contrato</w:t>
+@@ 266 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 269 1
+<w:t xml:space="preserve">os</w:t>
+@@ 272 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 275 1
+<w:t xml:space="preserve">é</w:t>
+@@ 278 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 281 1
+<w:t xml:space="preserve">segurança</w:t>
+@@ 284 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 287 1
+<w:t xml:space="preserve">não</w:t>
+@@ 290 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 293 1
+<w:t xml:space="preserve">o</w:t>
+@@ 296 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 299 1
+<w:t xml:space="preserve">serviço</w:t>
+@@ 302 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 305 1
+<w:t xml:space="preserve">execução</w:t>
+@@ 308 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 311 1
+<w:t xml:space="preserve">para</w:t>
+@@ 314 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 317 1
+<w:t xml:space="preserve">aprovação</w:t>
+@@ 320 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 323 1
+<w:t xml:space="preserve">controle</w:t>
+@@ 326 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 329 1
+<w:t xml:space="preserve">conforme</w:t>
+@@ 332 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 335 1
+<w:t xml:space="preserve">registro</w:t>
+@@ 338 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 341 1
+<w:t xml:space="preserve">técnica</w:t>
+@@ 344 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 347 1
+<w:t xml:space="preserve">cliente</w:t>
+@@ 350 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 353 1
+<w:t xml:space="preserve">que</w:t>
+@@ 356 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 359 1
+<w:t xml:space="preserve">prazo</w:t>
+@@ 362 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 365 1
+<w:t xml:space="preserve">informação</w:t>
+@@ 368 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 371 1
+<w:t xml:space="preserve">em</w:t>
+@@ 374 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 377 1
+<w:t xml:space="preserve">período</w:t>
+@@ 380 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 383 1
+<w:t xml:space="preserve">contrato</w:t>
+@@ 386 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 389 1
+<w:t xml:space="preserve">os</w:t>
+@@ 392 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 395 1
+<w:t xml:space="preserve">é</w:t>
+@@ 398 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 401 1
+<w:t xml:space="preserve">segurança</w:t>
+@@ 404 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 407 1
+<w:t xml:space="preserve">não</w:t>
+@@ 410 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 413 1
+<w:t xml:space="preserve">o</w:t>
+@@ 416 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 419 1
+<w:t xml:space="preserve">serviço</w:t>
+@@ 422 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 425 1
+<w:t xml:space="preserve">execução</w:t>
+@@ 428 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 431 1
+<w:t xml:space="preserve">para</w:t>
+@@ 434 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 437 1
+<w:t xml:space="preserve">aprovação</w:t>
+@@ 440 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 445 1
+<w:t xml:space="preserve">informação</w:t>
+@@ 448 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 451 1
+<w:t xml:space="preserve">em</w:t>
+@@ 454 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 457 1
+<w:t xml:space="preserve">período</w:t>
+@@ 460 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 463 1
+<w:t xml:space="preserve">contrato</w:t>
+@@ 466 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 469 1
+<w:t xml:space="preserve">os</w:t>
+@@ 472 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 475 1
+<w:t xml:space="preserve">é</w:t>
+@@ 478 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 481 1
+<w:t xml:space="preserve">segurança</w:t>
+@@ 484 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 487 1
+<w:t xml:space="preserve">não</w:t>
+@@ 490 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 493 1
+<w:t xml:space="preserve">o</w:t>
+@@ 496 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 499 1
+<w:t xml:space="preserve">serviço</w:t>
+@@ 502 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 505 1
+<w:t xml:space="preserve">execução</w:t>
+@@ 508 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 511 1
+<w:t xml:space="preserve">para</w:t>
+@@ 514 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 517 1
+<w:t xml:space="preserve">aprovação</w:t>
+@@ 520 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 523 1
+<w:t xml:space="preserve">controle</w:t>
+@@ 526 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 529 1
+<w:t xml:space="preserve">conforme</w:t>
+@@ 532 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 535 1
+<w:t xml:space="preserve">registro</w:t>
+@@ 538 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 541 1
+<w:t xml:space="preserve">técnica</w:t>
+@@ 544 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 547 1
+<w:t xml:space="preserve">cliente</w:t>
+@@ 550 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 553 1
+<w:t xml:space="preserve">que</w:t>
+@@ 556 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 559 1
+<w:t xml:space="preserve">prazo</w:t>
+@@ 562 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 565 1
+<w:t xml:space="preserve">informação</w:t>
+@@ 568 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 571 1
+<w:t xml:space="preserve">em</w:t>
+@@ 574 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 577 1
+<w:t xml:space="preserve">período</w:t>
+@@ 580 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 583 1
+<w:t xml:space="preserve">contrato</w:t>
+@@ 586 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 589 1
+<w:t xml:space="preserve">os</w:t>
+@@ 592 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 595 1
+<w:t xml:space="preserve">é</w:t>
+@@ 598 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 601 1
+<w:t xml:space="preserve">segurança</w:t>
+@@ 604 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 607 1
+<w:t xml:space="preserve">não</w:t>
+@@ 610 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 613 1
+<w:t xml:space="preserve">o</w:t>
+@@ 616 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 619 1
+<w:t xml:space="preserve">serviço</w:t>
+@@ 622 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 625 1
+<w:t xml:space="preserve">execução</w:t>
+@@ 628 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 631 1
+<w:t xml:space="preserve">para</w:t>
+@@ 634 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 637 1
+<w:t xml:space="preserve">aprovação</w:t>
+@@ 640 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 643 1
+<w:t xml:space="preserve">controle</w:t>
+@@ 646 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 649 1
+<w:t xml:space="preserve">conforme.</w:t>
+@@ 652 0
+<w:t xml:space="preserve">-</w:t>
+</w:r>
+<w:r>
+@@ 655 1
+<w:t xml:space="preserve">registro</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">-</w:t>
+--- !office = hif-fim-run

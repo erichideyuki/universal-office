@@ -1,0 +1,4163 @@
+uo-corpus 1
+
+=== unset-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-8
+@@ 6 1
+@@ 9 1
+<w:lang w:val="en-US"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+</w:rPr>
+<w:t xml:space="preserve">#0 Abc</w:t>
+</w:r>
+</w:p>
+@+ 4 7
+<w:t xml:space="preserve">#1 Жизнь</w:t>
+@+ 12 8
+<w:lang w:val="ru-RU"/>
+</w:rPr>
+<w:t xml:space="preserve">#2 Жизнь</w:t>
+@+ 12 9
+<w:t xml:space="preserve">#3 Ωμέγα</w:t>
+@+ 33 8
+<w:lang w:val="el-GR"/>
+</w:rPr>
+<w:t xml:space="preserve">#4 Ωμέγα</w:t>
+@+ 33 9
+<w:t xml:space="preserve">#5 عربي</w:t>
+@+ 54 8
+<w:lang w:bidi="ar-SA"/>
+</w:rPr>
+<w:t xml:space="preserve">#6 عربي</w:t>
+@+ 64 8
+<w:lang w:bidi="fa-IR"/>
+</w:rPr>
+<w:t xml:space="preserve">#7 عربي</w:t>
+@+ 75 8
+<w:lang w:bidi="ur-PK"/>
+</w:rPr>
+<w:t xml:space="preserve">#8 عربي</w:t>
+@+ 54 9
+<w:t xml:space="preserve">#9 עברית</w:t>
+@+ 97 8
+<w:lang w:bidi="he-IL"/>
+</w:rPr>
+<w:t xml:space="preserve">#10 עברית</w:t>
+@+ 97 9
+<w:t xml:space="preserve">#11 ܣܘܪܝܝܐ</w:t>
+@+ 118 8
+<w:lang w:bidi="syr-SY"/>
+</w:rPr>
+<w:t xml:space="preserve">#12 ܣܘܪܝܝܐ</w:t>
+@+ 118 9
+<w:t xml:space="preserve">#13 ދިވެހި</w:t>
+@+ 139 8
+<w:lang w:bidi="dv-MV"/>
+</w:rPr>
+<w:t xml:space="preserve">#14 ދިވެހި</w:t>
+@+ 139 9
+<w:t xml:space="preserve">#15 हिन्दी</w:t>
+@+ 160 8
+<w:lang w:bidi="hi-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#16 हिन्दी</w:t>
+@+ 170 8
+<w:lang w:bidi="mr-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#17 हिन्दी</w:t>
+@+ 181 8
+<w:lang w:bidi="ne-NP"/>
+</w:rPr>
+<w:t xml:space="preserve">#18 हिन्दी</w:t>
+@+ 160 9
+<w:t xml:space="preserve">#19 বাংলা</w:t>
+@+ 203 8
+<w:lang w:bidi="bn-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#20 বাংলা</w:t>
+@+ 213 8
+<w:lang w:bidi="bn-BD"/>
+</w:rPr>
+<w:t xml:space="preserve">#21 বাংলা</w:t>
+@+ 203 9
+<w:t xml:space="preserve">#22 ਪੰਜਾਬੀ</w:t>
+@+ 235 8
+<w:lang w:bidi="pa-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#23 ਪੰਜਾਬੀ</w:t>
+@+ 235 9
+<w:t xml:space="preserve">#24 ગુજરાતી</w:t>
+@+ 256 8
+<w:lang w:bidi="gu-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#25 ગુજરાતી</w:t>
+@+ 256 9
+<w:t xml:space="preserve">#26 ଓଡ଼ିଆ</w:t>
+@+ 277 8
+<w:lang w:bidi="or-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#27 ଓଡ଼ିଆ</w:t>
+@+ 277 9
+<w:t xml:space="preserve">#28 தமிழ்</w:t>
+@+ 298 8
+<w:lang w:bidi="ta-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#29 தமிழ்</w:t>
+@+ 298 9
+<w:t xml:space="preserve">#30 తెలుగు</w:t>
+@+ 319 8
+<w:lang w:bidi="te-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#31 తెలుగు</w:t>
+@+ 319 9
+<w:t xml:space="preserve">#32 ಕನ್ನಡ</w:t>
+@+ 340 8
+<w:lang w:bidi="kn-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#33 ಕನ್ನಡ</w:t>
+@+ 340 9
+<w:t xml:space="preserve">#34 മലയാളം</w:t>
+@+ 361 8
+<w:lang w:bidi="ml-IN"/>
+</w:rPr>
+<w:t xml:space="preserve">#35 മലയാളം</w:t>
+@+ 361 9
+<w:t xml:space="preserve">#36 සිංහල</w:t>
+@+ 382 8
+<w:lang w:bidi="si-LK"/>
+</w:rPr>
+<w:t xml:space="preserve">#37 සිංහල</w:t>
+@+ 382 9
+<w:t xml:space="preserve">#38 ภาษาไทย</w:t>
+@+ 403 8
+<w:lang w:bidi="th-TH"/>
+</w:rPr>
+<w:t xml:space="preserve">#39 ภาษาไทย</w:t>
+@+ 403 9
+<w:t xml:space="preserve">#40 ພາສາລາວ</w:t>
+@+ 424 8
+<w:lang w:bidi="lo-LA"/>
+</w:rPr>
+<w:t xml:space="preserve">#41 ພາສາລາວ</w:t>
+@+ 424 9
+<w:t xml:space="preserve">#42 བོད་ཡིག</w:t>
+@+ 445 8
+<w:lang w:bidi="bo-CN"/>
+</w:rPr>
+<w:t xml:space="preserve">#43 བོད་ཡིག</w:t>
+@+ 445 9
+<w:t xml:space="preserve">#44 မြန်မာ</w:t>
+@+ 466 8
+<w:lang w:bidi="my-MM"/>
+</w:rPr>
+<w:t xml:space="preserve">#45 မြန်မာ</w:t>
+@+ 466 9
+<w:t xml:space="preserve">#46 ភាសាខ្មែរ</w:t>
+@+ 487 8
+<w:lang w:bidi="km-KH"/>
+</w:rPr>
+<w:t xml:space="preserve">#47 ភាសាខ្មែរ</w:t>
+@+ 487 9
+<w:t xml:space="preserve">#48 ქართული</w:t>
+@+ 508 8
+<w:lang w:val="ka-GE"/>
+</w:rPr>
+<w:t xml:space="preserve">#49 ქართული</w:t>
+@+ 508 9
+<w:t xml:space="preserve">#50 Հայերեն</w:t>
+@+ 529 8
+<w:lang w:val="hy-AM"/>
+</w:rPr>
+<w:t xml:space="preserve">#51 Հայերեն</w:t>
+@+ 529 9
+<w:t xml:space="preserve">#52 አማርኛ</w:t>
+@+ 550 8
+<w:lang w:val="am-ET"/>
+</w:rPr>
+<w:t xml:space="preserve">#53 አማርኛ</w:t>
+@+ 550 9
+<w:t xml:space="preserve">#54 ᏣᎳᎩ</w:t>
+@+ 571 8
+<w:lang w:val="chr-Cher-US"/>
+</w:rPr>
+<w:t xml:space="preserve">#55 ᏣᎳᎩ</w:t>
+@+ 571 9
+<w:t xml:space="preserve">#56 ᐃᓄᒃᑎᑐᑦ</w:t>
+@+ 592 8
+<w:lang w:val="iu-Cans-CA"/>
+</w:rPr>
+<w:t xml:space="preserve">#57 ᐃᓄᒃᑎᑐᑦ</w:t>
+@+ 592 9
+<w:t xml:space="preserve">#58 ᠮᠣᠩᠭᠣᠯ</w:t>
+@+ 613 8
+<w:lang w:val="mn-Mong-CN"/>
+</w:rPr>
+<w:t xml:space="preserve">#59 ᠮᠣᠩᠭᠣᠯ</w:t>
+@+ 613 9
+<w:t xml:space="preserve">#60 ꆈꌠꉙ</w:t>
+@+ 634 8
+<w:lang w:eastAsia="ii-CN"/>
+</w:rPr>
+<w:t xml:space="preserve">#61 ꆈꌠꉙ</w:t>
+@+ 634 9
+<w:t xml:space="preserve">#62 漢字中文</w:t>
+@+ 655 8
+<w:lang w:eastAsia="ja-JP"/>
+</w:rPr>
+<w:t xml:space="preserve">#63 漢字中文</w:t>
+@+ 665 8
+<w:lang w:eastAsia="zh-CN"/>
+</w:rPr>
+<w:t xml:space="preserve">#64 漢字中文</w:t>
+@+ 676 8
+<w:lang w:eastAsia="zh-TW"/>
+</w:rPr>
+<w:t xml:space="preserve">#65 漢字中文</w:t>
+@+ 687 8
+<w:lang w:eastAsia="zh-HK"/>
+</w:rPr>
+<w:t xml:space="preserve">#66 漢字中文</w:t>
+@+ 698 8
+<w:lang w:eastAsia="ko-KR"/>
+</w:rPr>
+<w:t xml:space="preserve">#67 漢字中文</w:t>
+@+ 709 8
+<w:lang w:eastAsia="en-US"/>
+</w:rPr>
+<w:t xml:space="preserve">#68 漢字中文</w:t>
+@+ 655 9
+<w:t xml:space="preserve">#69 ひらがなカタカナ</w:t>
+@+ 665 10
+<w:t xml:space="preserve">#70 ひらがなカタカナ</w:t>
+@+ 676 10
+<w:t xml:space="preserve">#71 ひらがなカタカナ</w:t>
+@+ 709 10
+<w:t xml:space="preserve">#72 ひらがなカタカナ</w:t>
+@+ 731 9
+<w:t xml:space="preserve">#73 한국어</w:t>
+@+ 763 10
+<w:t xml:space="preserve">#74 한국어</w:t>
+@+ 741 10
+<w:t xml:space="preserve">#75 한국어</w:t>
+@+ 774 9
+<w:t xml:space="preserve">#76 ㄅㄆㄇ</w:t>
+@+ 687 10
+<w:t xml:space="preserve">#77 ㄅㄆㄇ</w:t>
+@+ 752 10
+<w:t xml:space="preserve">#78 ㄅㄆㄇ</w:t>
+@+ 806 9
+<w:t xml:space="preserve">#79 ，。「」</w:t>
+@+ 795 10
+<w:t xml:space="preserve">#80 ，。「」</w:t>
+@+ 827 10
+<w:t xml:space="preserve">#81 ，。「」</w:t>
+@+ 838 9
+<w:t xml:space="preserve">#82 ＡＢＣ</w:t>
+@+ 848 10
+<w:t xml:space="preserve">#83 ＡＢＣ</w:t>
+@+ 870 9
+<w:t xml:space="preserve">#84 😀🎉</w:t>
+@+ 891 9
+<w:t xml:space="preserve">#85 ★☎✓♠</w:t>
+@+ 901 8
+<w:lang w:val="ja-JP"/>
+</w:rPr>
+<w:t xml:space="preserve">#86 ★☎✓♠</w:t>
+@+ 901 9
+<w:t xml:space="preserve">#87 ←→⇒</w:t>
+@+ 922 9
+<w:t xml:space="preserve">#88 ∑∫≤√</w:t>
+@+ 932 9
+<w:t xml:space="preserve">#89 𝐀𝑥𝔸</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="720" w:right="1440" w:bottom="720" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !covers
+Angsana New	02020603050405020304	 #-0123456789Aabcdeflกทภยษาไ
+Aptos	020B0004020202020204	 #-0123456789AabcdeflΩέαγμЖзинь←→∑√∫≤☐✓
+Arial	020B0604020202020204	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնրאביערתبرعي←→∑√∫≤♠
+Batang	02030600000101010101	 #-0123456789AabcdeflΩέαγμЖзинь←→⇒∑√∫≤★☎♠。「」あがなひらカタナ中們國字文會漢爲說這국어한，ＡＢＣ
+Calibri	020F0502020204030204	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնրאביערתبرعيათილრუქ←→∑√∫≤
+Cambria	02040503050406030204	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնր←→⇒∑√∫≤♠𝐀𝑥𝔸
+Cambria Math	02040503050406030204	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնր←→⇒∑√∫≤♠𝐀𝑥𝔸
+Courier New	02070309020205020404	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնրאביערתبرعي←→∑√∫≤♠
+Dotum	020B0600000101010101	 #-0123456789AabcdeflΩέαγμЖзинь←→⇒∑√∫≤★☎♠。「」あがなひらカタナ中們國字文會漢爲說這국어한，ＡＢＣ
+Ebrima	02000000000000000000	 #-0123456789AabcdeflΩμማርኛአ∑√∫≤
+Gadugi	020B0502040204020203	 #-0123456789AabcdeflᎩᎳᏣᐃᑎᑐᑦᒃᓄ∑√∫≤
+Georgia	02040502050405020303	 #-0123456789AabcdeflΩέαγμЖзинь∑√∫≤
+Leelawadee UI	020B0502040204020203	 #-0123456789Aabcdeflกทภยษาไພລວສາខភមរសាែ្∑√∫≤
+MS Gothic	020B0609070205080204	 #-0123456789AabcdeflΩέαγμЖзинь←→⇒∑√∫≤★☎☐☒♠✓。「」あがなひらカタナ・中們國字文會漢爲這，ＡＢＣ
+MS Mincho	02020609040205080304	 #-0123456789AabcdeflΩέαγμЖзинь←→⇒∑√∫≤★☎☐☒♠✓。「」あがなひらカタナ・中們國字文會漢爲這，ＡＢＣ
+MV Boli	02000500030200090000	 #-0123456789Aabcdeflμހވދިެ
+Malgun Gothic	020B0503020000020004	 #-0123456789AabcdeflΩαγμЖзинь←→⇒∑√∫≤★☎♠。「」あがなひらカタナ㐀㑇中們國字文會漢爲說這국어한，ＡＢＣ
+Microsoft Himalaya	01010100010101010101	 #-0123456789Aabcdeflμ་གདབཡིོ「」
+Microsoft JhengHei	020B0604030504040204	 #-0123456789AabcdeflΩέαγμ←→√∫★。「」あがなひらカタナ・ㄅㄆㄇ㐀㑇东中们們國字文會测漢爲简說试说车这這门，ＡＢＣ
+Microsoft YaHei	020B0503020204020204	 #-0123456789AabcdeflΩέαγμЖзинь←→∑√∫≤★。「」あがなひらカタナ・ㄅㄆㄇ㐀㑇东中们們國字文會测漢爲简說试说车这這门，ＡＢＣ
+Microsoft Yi Baiti	03000500000000000000	 #-0123456789Aabcdefl。「」・ꆈꉙꌠ，
+MingLiU	02020509000000000000	 #-0123456789AabcdeflΩαγμЖзинь←→√∫★。「」あがなひらカタナ・ㄅㄆㄇ㐀㑇东中们們國字文會测漢爲简說试说车这這门，ＡＢＣ
+MingLiU-ExtB	02020500000000000000	 #-0123456789Aabcdefl𠀀𠂇
+Mongolian Baiti	03000500000000000000	 #-0123456789Aabcdeflμᠣᠩᠭᠮᠯ。「」，
+Myanmar Text	020B0502040204020203	 #-0123456789Aabcdeflနမာ်ြ
+Nirmala UI	020B0502040204020203	 #-0123456789Aabcdeflμदनहिी्ংবলাਜਪਬਾੀੰગજતરાીુଆଓଡ଼ିதமழி்గతలుెಕಡನ್ംമയലളാංලසහි
+PMingLiU	02020500000000000000	 #-0123456789AabcdeflΩαγμЖзинь←→√∫★。「」あがなひらカタナ・ㄅㄆㄇ㐀㑇东中们們國字文會测漢爲简說试说车这這门，ＡＢＣ
+PMingLiU-ExtB	02020500000000000000	 #-0123456789Aabcdefl𠀀𠂇
+Segoe UI	020B0502040204020203	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնրאביערתبرعيათილრუქ←→∑√∫≤♠
+Segoe UI Emoji	020B0502040204020203	 #-0123456789Aabcdefl←→⇒∑√∫☎☐☒♠✓🎉😀
+Segoe UI Historic	020B0502040204020203	 #-0123456789Aabcdeflέαܐܘܝܣܪ
+Segoe UI Symbol	020B0502040204020203	 #-0123456789AabcdeflΩέαγμ←→⇒∑√∫≤★☎☐☒♠✓⮚𝐀𝑥𝔸🎉😀
+SimSun	02010600030101010101	 #-0123456789AabcdeflΩαγμЖзинь←→∑√∫≤★。「」あがなひらカタナㄅㄆㄇ㐀㑇东中们們國字文會测漢爲简說试说车这這门，ＡＢＣ
+Sylfaen	010A0502050306030303	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնրათილრუქ∑√∫≤
+Tahoma	020B0604030504040204	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնրאביערתبرعيกทภยษาไ←→∑√∫≤♠
+Times New Roman	02020603050405020304	 #-0123456789AabcdeflΩέαγμЖзиньՀաեյնրאביערתبرعي←→∑√∫≤♠
+Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→⇒∑√∫≤★☎♠✓。「」あがなひらカタナ・中們國字文會漢爲說這门，ＡＢＣ
+--- !faces
+0	Calibri	Abc
+1	Calibri	Жизнь
+2	Calibri	Жизнь
+3	Calibri	Ωμέγα
+4	Calibri	Ωμέγα
+5	Calibri	عربي
+6	Calibri	عربي
+7	Calibri	عربي
+8	Calibri	عربي
+9	Calibri	עברית
+10	Calibri	עברית
+11	Segoe UI Historic	ܣܘܪܝܝܐ
+12	Segoe UI Historic	ܣܘܪܝܝܐ
+13	MV Boli	ދިވެހި
+14	MV Boli	ދިވެހި
+15	Nirmala UI	हिन्दी
+16	Nirmala UI	हिन्दी
+17	Nirmala UI	हिन्दी
+18	Nirmala UI	हिन्दी
+19	Nirmala UI	বাংলা
+20	Nirmala UI	বাংলা
+21	Nirmala UI	বাংলা
+22	Nirmala UI	ਪੰਜਾਬੀ
+23	Nirmala UI	ਪੰਜਾਬੀ
+24	Nirmala UI	ગુજરાતી
+25	Nirmala UI	ગુજરાતી
+26	Nirmala UI	ଓଡ଼ିଆ
+27	Nirmala UI	ଓଡ଼ିଆ
+28	Nirmala UI	தமிழ்
+29	Nirmala UI	தமிழ்
+30	Nirmala UI	తెలుగు
+31	Nirmala UI	తెలుగు
+32	Nirmala UI	ಕನ್ನಡ
+33	Nirmala UI	ಕನ್ನಡ
+34	Nirmala UI	മലയാളം
+35	Nirmala UI	മലയാളം
+36	Nirmala UI	සිංහල
+37	Nirmala UI	සිංහල
+38	Leelawadee UI	ภาษาไทย
+39	Leelawadee UI	ภาษาไทย
+40	Leelawadee UI	ພາສາລາວ
+41	Leelawadee UI	ພາສາລາວ
+42	Microsoft Himalaya	བོད་ཡིག
+43	Microsoft Himalaya	བོད་ཡིག
+44	Myanmar Text	မြန်မာ
+45	Myanmar Text	မြန်မာ
+46	Leelawadee UI	ភាសាខ្មែរ
+47	Leelawadee UI	ភាសាខ្មែរ
+48	Calibri	ქართული
+49	Calibri	ქართული
+50	Calibri	Հայերեն
+51	Calibri	Հայերեն
+52	Ebrima	አማርኛ
+53	Ebrima	አማርኛ
+54	Gadugi	ᏣᎳᎩ
+55	Gadugi	ᏣᎳᎩ
+56	Gadugi	ᐃᓄᒃᑎᑐᑦ
+57	Gadugi	ᐃᓄᒃᑎᑐᑦ
+58	Mongolian Baiti	ᠮᠣᠩᠭᠣᠯ
+59	Mongolian Baiti	ᠮᠣᠩᠭᠣᠯ
+60	Microsoft Yi Baiti	ꆈꌠꉙ
+61	Microsoft Yi Baiti	ꆈꌠꉙ
+62	MS Gothic	漢字中文
+63	MS Gothic	漢字中文
+64	MS Gothic	漢字中文
+65	MS Gothic	漢字中文
+66	MS Gothic	漢字中文
+67	MS Gothic	漢字中文
+68	MS Gothic	漢字中文
+69	MS Gothic	ひらがなカタカナ
+70	MS Gothic	ひらがなカタカナ
+71	MS Gothic	ひらがなカタカナ
+72	MS Gothic	ひらがなカタカナ
+73	Malgun Gothic	한국어
+74	Malgun Gothic	한국어
+75	Malgun Gothic	한국어
+76	Microsoft JhengHei	ㄅㄆㄇ
+77	Microsoft JhengHei	ㄅㄆㄇ
+78	Microsoft JhengHei	ㄅㄆㄇ
+79	MS Gothic	，。「」
+80	MS Gothic	，。「」
+81	MS Gothic	，。「」
+82	MS Gothic	ＡＢＣ
+83	MS Gothic	ＡＢＣ
+84	Segoe UI Emoji	😀🎉
+85	Segoe UI Symbol	★☎✓♠
+86	Segoe UI Symbol	★☎✓♠
+87	Calibri	←→
+87	Cambria Math	⇒
+88	Calibri	∑∫≤√
+89	Cambria Math	𝐀𝑥𝔸
+
+=== unset-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-calibri
+@@ 7 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 17 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 27 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 38 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 48 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 59 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 69 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 80 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 91 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 102 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 112 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 123 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 133 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 144 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 154 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 165 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 175 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 186 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 197 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 208 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 218 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 229 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 240 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 250 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 261 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 271 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 282 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 292 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 303 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 313 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 324 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 334 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 345 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 355 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 366 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 376 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 387 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 397 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 408 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 418 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 429 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 439 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 450 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 460 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 471 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 481 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 492 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 502 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 513 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 523 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 534 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 544 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 555 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 565 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 576 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 586 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 597 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 607 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 618 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 628 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 639 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 649 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 660 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 670 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 681 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 692 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 703 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 714 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 725 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 736 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 746 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 757 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 768 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 779 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 789 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 800 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 811 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 821 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 832 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 843 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 853 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 864 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 875 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 885 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 896 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 906 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 916 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 927 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 937 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 947 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+--- !covers = unset-calibri
+--- !faces < unset-calibri
+@@ 1 11
+0	Times New Roman	Abc
+1	Times New Roman	Жизнь
+2	Times New Roman	Жизнь
+3	Times New Roman	Ωμέγα
+4	Times New Roman	Ωμέγα
+5	Times New Roman	عربي
+6	Times New Roman	عربي
+7	Times New Roman	عربي
+8	Times New Roman	عربي
+9	Times New Roman	עברית
+10	Times New Roman	עברית
+@@ 49 4
+48	Sylfaen	ქართული
+49	Sylfaen	ქართული
+50	Times New Roman	Հայերեն
+51	Times New Roman	Հայերեն
+@@ 63 22
+62	MS Mincho	漢字中文
+63	MS Mincho	漢字中文
+64	MS Mincho	漢字中文
+65	MS Mincho	漢字中文
+66	MS Mincho	漢字中文
+67	MS Mincho	漢字中文
+68	MS Mincho	漢字中文
+69	MS Mincho	ひらがなカタカナ
+70	MS Mincho	ひらがなカタカナ
+71	MS Mincho	ひらがなカタカナ
+72	MS Mincho	ひらがなカタカナ
+73	Batang	한국어
+74	Batang	한국어
+75	Batang	한국어
+76	PMingLiU	ㄅㄆㄇ
+77	PMingLiU	ㄅㄆㄇ
+78	PMingLiU	ㄅㄆㄇ
+79	MS Mincho	，。「」
+80	MS Mincho	，。「」
+81	MS Mincho	，。「」
+82	MS Mincho	ＡＢＣ
+83	MS Mincho	ＡＢＣ
+@@ 86 3
+85	Segoe UI Symbol	★☎✓
+85	Times New Roman	♠
+86	Segoe UI Symbol	★☎✓
+86	Times New Roman	♠
+87	Times New Roman	←→
+@@ 90 1
+88	Times New Roman	∑∫≤√
+
+=== unset-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-times-new-roman
+@@ 7 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 17 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 27 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 38 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 48 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 59 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 69 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 80 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 91 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 102 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 112 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 123 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 133 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 144 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 154 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 165 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 175 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 186 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 197 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 208 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 218 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 229 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 240 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 250 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 261 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 271 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 282 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 292 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 303 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 313 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 324 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 334 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 345 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 355 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 366 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 376 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 387 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 397 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 408 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 418 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 429 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 439 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 450 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 460 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 471 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 481 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 492 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 502 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 513 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 523 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 534 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 544 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 555 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 565 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 576 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 586 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 597 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 607 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 618 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 628 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 639 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 649 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 660 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 670 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 681 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 692 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 703 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 714 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 725 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 736 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 746 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 757 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 768 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 779 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 789 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 800 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 811 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 821 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 832 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 843 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 853 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 864 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 875 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 885 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 896 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 906 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 916 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 927 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 937 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+@@ 947 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+--- !covers = unset-calibri
+--- !faces < unset-calibri
+@@ 1 11
+0	Arial	Abc
+1	Arial	Жизнь
+2	Arial	Жизнь
+3	Arial	Ωμέγα
+4	Arial	Ωμέγα
+5	Arial	عربي
+6	Arial	عربي
+7	Arial	عربي
+8	Arial	عربي
+9	Arial	עברית
+10	Arial	עברית
+@@ 49 4
+48	Sylfaen	ქართული
+49	Sylfaen	ქართული
+50	Arial	Հայերեն
+51	Arial	Հայերեն
+@@ 86 3
+85	Segoe UI Symbol	★☎✓
+85	Arial	♠
+86	Segoe UI Symbol	★☎✓
+86	Arial	♠
+87	Arial	←→
+@@ 90 1
+88	Arial	∑∫≤√
+
+=== unset-aptos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-arial
+@@ 7 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 17 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 27 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 38 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 48 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 59 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 69 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 80 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 91 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 102 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 112 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 123 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 133 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 144 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 154 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 165 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 175 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 186 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 197 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 208 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 218 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 229 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 240 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 250 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 261 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 271 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 282 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 292 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 303 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 313 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 324 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 334 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 345 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 355 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 366 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 376 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 387 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 397 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 408 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 418 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 429 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 439 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 450 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 460 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 471 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 481 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 492 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 502 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 513 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 523 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 534 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 544 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 555 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 565 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 576 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 586 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 597 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 607 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 618 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 628 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 639 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 649 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 660 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 670 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 681 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 692 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 703 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 714 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 725 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 736 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 746 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 757 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 768 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 779 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 789 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 800 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 811 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 821 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 832 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 843 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 853 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 864 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 875 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 885 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 896 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 906 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 916 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 927 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 937 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@@ 947 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+--- !covers = unset-calibri
+--- !faces < unset-arial
+@@ 1 5
+0	Aptos	Abc
+1	Aptos	Жизнь
+2	Aptos	Жизнь
+3	Aptos	Ωμέγα
+4	Aptos	Ωμέγα
+@@ 51 2
+50	Sylfaen	Հայերեն
+51	Sylfaen	Հայերեն
+@@ 86 5
+85	Segoe UI Symbol	★☎♠
+85	Aptos	✓
+86	Segoe UI Symbol	★☎♠
+86	Aptos	✓
+87	Aptos	←→
+@@ 92 1
+88	Aptos	∑∫≤√
+
+=== unset-cambria
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-aptos
+@@ 7 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 17 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 27 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 38 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 48 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 59 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 69 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 80 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 91 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 102 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 112 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 123 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 133 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 144 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 154 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 165 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 175 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 186 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 197 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 208 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 218 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 229 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 240 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 250 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 261 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 271 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 282 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 292 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 303 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 313 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 324 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 334 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 345 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 355 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 366 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 376 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 387 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 397 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 408 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 418 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 429 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 439 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 450 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 460 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 471 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 481 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 492 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 502 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 513 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 523 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 534 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 544 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 555 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 565 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 576 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 586 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 597 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 607 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 618 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 628 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 639 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 649 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 660 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 670 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 681 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 692 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 703 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 714 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 725 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 736 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 746 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 757 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 768 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 779 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 789 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 800 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 811 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 821 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 832 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 843 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 853 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 864 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 875 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 885 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 896 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 906 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 916 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 927 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 937 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+@@ 947 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+--- !covers = unset-calibri
+--- !faces < unset-times-new-roman
+@@ 1 5
+0	Cambria	Abc
+1	Cambria	Жизнь
+2	Cambria	Жизнь
+3	Cambria	Ωμέγα
+4	Cambria	Ωμέγα
+@@ 51 2
+50	Cambria	Հայերեն
+51	Cambria	Հայերեն
+@@ 87 1
+85	Cambria	♠
+@@ 89 5
+86	Cambria	♠
+87	Cambria	←→⇒
+88	Cambria	∑∫≤√
+89	Cambria	𝐀𝑥𝔸
+
+=== unset-georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-cambria
+@@ 7 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 17 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 27 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 38 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 48 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 59 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 69 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 80 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 91 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 102 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 112 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 123 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 133 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 144 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 154 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 165 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 175 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 186 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 197 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 208 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 218 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 229 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 240 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 250 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 261 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 271 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 282 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 292 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 303 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 313 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 324 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 334 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 345 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 355 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 366 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 376 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 387 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 397 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 408 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 418 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 429 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 439 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 450 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 460 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 471 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 481 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 492 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 502 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 513 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 523 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 534 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 544 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 555 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 565 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 576 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 586 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 597 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 607 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 618 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 628 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 639 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 649 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 660 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 670 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 681 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 692 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 703 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 714 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 725 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 736 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 746 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 757 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 768 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 779 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 789 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 800 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 811 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 821 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 832 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 843 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 853 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 864 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 875 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 885 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 896 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 906 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 916 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 927 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 937 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+@@ 947 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/>
+--- !covers = unset-calibri
+--- !faces < unset-times-new-roman
+@@ 1 5
+0	Georgia	Abc
+1	Georgia	Жизнь
+2	Georgia	Жизнь
+3	Georgia	Ωμέγα
+4	Georgia	Ωμέγα
+@@ 51 2
+50	Sylfaen	Հայերեն
+51	Sylfaen	Հայերեն
+@@ 86 4
+85	Segoe UI Symbol	★☎✓♠
+86	Segoe UI Symbol	★☎✓♠
+@@ 92 1
+88	Georgia	∑∫≤√
+
+=== set-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-georgia
+@@ 7 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 17 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 27 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 38 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 48 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 59 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 69 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 80 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 91 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 102 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 112 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 123 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 133 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 144 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 154 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 165 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 175 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 186 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 197 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 208 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 218 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 229 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 240 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 250 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 261 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 271 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 282 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 292 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 303 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 313 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 324 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 334 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 345 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 355 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 366 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 376 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 387 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 397 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 408 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 418 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 429 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 439 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 450 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 460 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 471 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 481 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 492 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 502 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 513 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 523 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 534 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 544 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 555 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 565 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 576 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 586 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 597 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 607 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 618 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 628 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 639 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 649 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 660 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 670 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 681 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 692 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 703 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 714 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 725 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 736 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 746 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 757 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 768 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 779 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 789 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 800 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 811 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 821 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 832 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 843 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 853 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 864 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 875 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 885 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 896 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 906 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 916 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 927 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 937 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 947 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+--- !covers = unset-calibri
+--- !faces < unset-calibri
+@@ 63 11
+62	MS Mincho	漢字中文
+63	MS Mincho	漢字中文
+64	MS Mincho	漢字中文
+65	MS Mincho	漢字中文
+66	MS Mincho	漢字中文
+67	MS Mincho	漢字中文
+68	MS Mincho	漢字中文
+69	MS Mincho	ひらがなカタカナ
+70	MS Mincho	ひらがなカタカナ
+71	MS Mincho	ひらがなカタカナ
+72	MS Mincho	ひらがなカタカナ
+@@ 80 5
+79	MS Mincho	，。「」
+80	MS Mincho	，。「」
+81	MS Mincho	，。「」
+82	MS Mincho	ＡＢＣ
+83	MS Mincho	ＡＢＣ
+
+=== set-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < set-calibri
+@@ 7 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 17 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 27 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 38 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 48 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 59 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 69 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 80 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 91 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 102 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 112 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 123 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 133 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 144 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 154 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 165 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 175 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 186 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 197 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 208 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 218 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 229 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 240 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 250 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 261 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 271 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 282 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 292 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 303 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 313 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 324 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 334 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 345 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 355 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 366 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 376 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 387 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 397 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 408 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 418 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 429 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 439 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 450 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 460 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 471 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 481 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 492 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 502 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 513 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 523 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 534 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 544 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 555 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 565 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 576 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 586 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 597 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 607 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 618 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 628 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 639 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 649 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 660 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 670 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 681 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 692 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 703 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 714 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 725 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 736 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 746 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 757 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 768 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 779 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 789 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 800 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 811 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 821 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 832 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 843 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 853 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 864 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 875 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 885 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 896 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 906 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 916 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 927 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 937 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 947 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+--- !covers = unset-calibri
+--- !faces = unset-times-new-roman
+
+=== set-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < set-times-new-roman
+@@ 7 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 17 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 27 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 38 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 48 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 59 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 69 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 80 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 91 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 102 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 112 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 123 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 133 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 144 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 154 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 165 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 175 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 186 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 197 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 208 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 218 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 229 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 240 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 250 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 261 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 271 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 282 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 292 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 303 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 313 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 324 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 334 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 345 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 355 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 366 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 376 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 387 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 397 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 408 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 418 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 429 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 439 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 450 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 460 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 471 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 481 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 492 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 502 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 513 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 523 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 534 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 544 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 555 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 565 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 576 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 586 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 597 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 607 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 618 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 628 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 639 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 649 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 660 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 670 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 681 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 692 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 703 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 714 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 725 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 736 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 746 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 757 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 768 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 779 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 789 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 800 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 811 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 821 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 832 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 843 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 853 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 864 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 875 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 885 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 896 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 906 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 916 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 927 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 937 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 947 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+--- !covers = unset-calibri
+--- !faces < set-calibri
+@@ 1 11
+0	Arial	Abc
+1	Arial	Жизнь
+2	Arial	Жизнь
+3	Arial	Ωμέγα
+4	Arial	Ωμέγα
+5	Arial	عربي
+6	Arial	عربي
+7	Arial	عربي
+8	Arial	عربي
+9	Arial	עברית
+10	Arial	עברית
+@@ 49 4
+48	Sylfaen	ქართული
+49	Sylfaen	ქართული
+50	Arial	Հայերեն
+51	Arial	Հայերեն
+@@ 86 3
+85	Segoe UI Symbol	★☎✓
+85	Arial	♠
+86	Segoe UI Symbol	★☎✓
+86	Arial	♠
+87	Arial	←→
+@@ 90 1
+88	Arial	∑∫≤√
+
+=== set-aptos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < set-arial
+@@ 7 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 17 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 27 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 38 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 48 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 59 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 69 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 80 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 91 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 102 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 112 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 123 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 133 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 144 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 154 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 165 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 175 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 186 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 197 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 208 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 218 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 229 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 240 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 250 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 261 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 271 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 282 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 292 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 303 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 313 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 324 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 334 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 345 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 355 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 366 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 376 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 387 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 397 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 408 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 418 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 429 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 439 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 450 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 460 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 471 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 481 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 492 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 502 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 513 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 523 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 534 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 544 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 555 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 565 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 576 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 586 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 597 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 607 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 618 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 628 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 639 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 649 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 660 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 670 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 681 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 692 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 703 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 714 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 725 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 736 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 746 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 757 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 768 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 779 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 789 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 800 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 811 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 821 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 832 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 843 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 853 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 864 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 875 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 885 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 896 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 906 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 916 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 927 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 937 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 947 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+--- !covers = unset-calibri
+--- !faces < set-arial
+@@ 1 5
+0	Aptos	Abc
+1	Aptos	Жизнь
+2	Aptos	Жизнь
+3	Aptos	Ωμέγα
+4	Aptos	Ωμέγα
+@@ 51 2
+50	Sylfaen	Հայերեն
+51	Sylfaen	Հայերեն
+@@ 86 5
+85	Segoe UI Symbol	★☎♠
+85	Aptos	✓
+86	Segoe UI Symbol	★☎♠
+86	Aptos	✓
+87	Aptos	←→
+@@ 92 1
+88	Aptos	∑∫≤√
+
+=== set-cambria
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < set-aptos
+@@ 7 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 17 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 27 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 38 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 48 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 59 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 69 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 80 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 91 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 102 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 112 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 123 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 133 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 144 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 154 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 165 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 175 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 186 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 197 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 208 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 218 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 229 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 240 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 250 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 261 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 271 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 282 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 292 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 303 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 313 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 324 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 334 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 345 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 355 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 366 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 376 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 387 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 397 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 408 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 418 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 429 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 439 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 450 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 460 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 471 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 481 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 492 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 502 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 513 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 523 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 534 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 544 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 555 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 565 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 576 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 586 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 597 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 607 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 618 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 628 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 639 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 649 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 660 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 670 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 681 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 692 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 703 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 714 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 725 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 736 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 746 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 757 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 768 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 779 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 789 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 800 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 811 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 821 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 832 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 843 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 853 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 864 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 875 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 885 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 896 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 906 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 916 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 927 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 937 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 947 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+--- !covers = unset-calibri
+--- !faces < unset-cambria
+@@ 74 6
+73	Gadugi	한국어
+74	Gadugi	한국어
+75	Gadugi	한국어
+76	Gadugi	ㄅㄆㄇ
+77	Gadugi	ㄅㄆㄇ
+78	Gadugi	ㄅㄆㄇ
+
+=== set-georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < set-cambria
+@@ 7 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 17 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 27 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 38 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 48 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 59 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 69 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 80 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 91 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 102 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 112 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 123 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 133 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 144 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 154 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 165 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 175 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 186 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 197 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 208 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 218 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 229 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 240 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 250 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 261 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 271 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 282 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 292 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 303 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 313 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 324 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 334 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 345 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 355 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 366 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 376 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 387 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 397 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 408 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 418 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 429 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 439 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 450 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 460 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 471 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 481 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 492 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 502 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 513 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 523 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 534 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 544 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 555 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 565 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 576 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 586 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 597 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 607 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 618 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 628 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 639 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 649 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 660 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 670 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 681 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 692 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 703 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 714 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 725 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 736 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 746 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 757 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 768 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 779 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 789 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 800 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 811 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 821 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 832 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 843 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 853 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 864 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 875 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 885 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 896 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 906 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 916 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 927 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 937 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 947 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+--- !covers = unset-calibri
+--- !faces < unset-georgia
+@@ 74 6
+73	Malgun Gothic	한국어
+74	Malgun Gothic	한국어
+75	Malgun Gothic	한국어
+76	Microsoft JhengHei	ㄅㄆㄇ
+77	Microsoft JhengHei	ㄅㄆㄇ
+78	Microsoft JhengHei	ㄅㄆㄇ
+
+=== theme-calibri
+--- word/theme/theme1.xml < @theme1.xml-1
+@@ 207 1
+<a:ln w="6350" cap="flat" cmpd="sng" algn="ctr">
+@@ 214 1
+<a:ln w="12700" cap="flat" cmpd="sng" algn="ctr">
+@@ 221 1
+<a:ln w="19050" cap="flat" cmpd="sng" algn="ctr">
+@@ 286 21
+<a:objectDefaults/>
+@@ 310 1
+<thm15:themeFamily xmlns:thm15="http://schemas.microsoft.com/office/thememl/2012/main" name="Office Theme" id="{62F939B6-93AF-4DB8-9C6B-D6C7DFDC589F}" vid="{4A3C46E8-61CC-4603-A589-7422A47A8E4A}"/>
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 10 2
+<Override PartName="/word/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 5 2
+<Relationship Id="rId_theme" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+--- word/styles.xml < @styles.xml-23
+@@ 6 1
+<w:rFonts w:asciiTheme="minorHAnsi" w:eastAsiaTheme="minorEastAsia" w:hAnsiTheme="minorHAnsi" w:cstheme="minorBidi"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = unset-calibri
+--- !covers = unset-calibri
+--- !faces = set-calibri
+
+=== theme-times-new-roman
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = unset-times-new-roman
+--- !covers = unset-calibri
+--- !faces < unset-times-new-roman
+@@ 74 6
+73	Malgun Gothic	한국어
+74	Malgun Gothic	한국어
+75	Malgun Gothic	한국어
+76	Microsoft JhengHei	ㄅㄆㄇ
+77	Microsoft JhengHei	ㄅㄆㄇ
+78	Microsoft JhengHei	ㄅㄆㄇ
+
+=== theme-arial
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = unset-arial
+--- !covers = unset-calibri
+--- !faces = set-arial
+
+=== theme-aptos
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = unset-aptos
+--- !covers = unset-calibri
+--- !faces = set-aptos
+
+=== theme-cambria
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = unset-cambria
+--- !covers = unset-calibri
+--- !faces < set-cambria
+@@ 74 6
+73	Malgun Gothic	한국어
+74	Malgun Gothic	한국어
+75	Malgun Gothic	한국어
+76	Microsoft JhengHei	ㄅㄆㄇ
+77	Microsoft JhengHei	ㄅㄆㄇ
+78	Microsoft JhengHei	ㄅㄆㄇ
+
+=== theme-georgia
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = unset-georgia
+--- !covers = unset-calibri
+--- !faces = set-georgia
+
+=== han-unset-calibri
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-calibri
+@@ 9 1
+@@ 11 665
+<w:t xml:space="preserve">#0 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 683 1
+@@ 686 1
+<w:t xml:space="preserve">#1 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 694 1
+@@ 697 44
+<w:t xml:space="preserve">#2 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 748 1
+@@ 751 33
+<w:t xml:space="preserve">#3 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 791 1
+@@ 794 22
+<w:t xml:space="preserve">#4 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 821 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="SimSun"/>
+@@ 823 2
+@@ 826 1
+<w:t xml:space="preserve">#5 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 832 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="SimSun"/>
+@@ 834 1
+@@ 837 11
+<w:t xml:space="preserve">#6 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 853 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Microsoft YaHei"/>
+@@ 855 2
+@@ 858 1
+<w:t xml:space="preserve">#7 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 864 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Microsoft YaHei"/>
+@@ 866 1
+@@ 869 42
+<w:t xml:space="preserve">#8 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 916 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="MS Mincho"/>
+@@ 918 2
+@@ 921 1
+<w:t xml:space="preserve">#9 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 927 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="MS Mincho"/>
+@@ 929 1
+<w:lang w:eastAsia="zh-CN"/>
+@@ 931 1
+<w:t xml:space="preserve">#10 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 937 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="MS Gothic"/>
+@@ 939 1
+<w:lang w:eastAsia="zh-CN"/>
+@@ 941 1
+<w:t xml:space="preserve">#11 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+@@ 947 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri"/>
+@@ 949 1
+<w:lang w:eastAsia="zh-CN"/>
+@@ 951 1
+<w:t xml:space="preserve">#12 测简试这们说门东车們這說爲會國㐀㑇𠀀𠂇漢字</w:t>
+--- !covers = unset-calibri
+--- !faces
+0	Microsoft JhengHei	测简试这们说门东车
+0	MS Mincho	們這爲會國
+0	Yu Gothic	說
+0	Malgun Gothic	㐀㑇
+0	MingLiU-ExtB	𠀀𠂇
+0	MS Gothic	漢字
+1	Microsoft JhengHei	测简试这们说门东车
+1	MS Mincho	們這爲會國
+1	Yu Gothic	說
+1	Malgun Gothic	㐀㑇
+1	MingLiU-ExtB	𠀀𠂇
+1	MS Gothic	漢字
+2	Microsoft JhengHei	测简试这们说门东车
+2	MS Mincho	們這爲會國
+2	Yu Gothic	說
+2	Malgun Gothic	㐀㑇
+2	MingLiU-ExtB	𠀀𠂇
+2	MS Gothic	漢字
+3	Microsoft JhengHei	测简试这们说门东车
+3	MS Mincho	們這爲會國
+3	Yu Gothic	說
+3	Malgun Gothic	㐀㑇
+3	MingLiU-ExtB	𠀀𠂇
+3	MS Gothic	漢字
+4	Microsoft JhengHei	测简试这们说门东车
+4	MS Mincho	們這爲會國
+4	Yu Gothic	說
+4	Malgun Gothic	㐀㑇
+4	MingLiU-ExtB	𠀀𠂇
+4	MS Gothic	漢字
+5	SimSun	测简试这们说门东车們這說爲會國㐀㑇漢字
+5	PMingLiU-ExtB	𠀀𠂇
+6	SimSun	测简试这们说门东车們這說爲會國㐀㑇漢字
+6	PMingLiU-ExtB	𠀀𠂇
+7	Microsoft YaHei	测简试这们说门东车們這說爲會國㐀㑇漢字
+7	MingLiU-ExtB	𠀀𠂇
+8	Microsoft YaHei	测简试这们说门东车們這說爲會國㐀㑇漢字
+8	MingLiU-ExtB	𠀀𠂇
+9	Microsoft JhengHei	测简试这们说门东车
+9	MS Mincho	們這爲會國漢字
+9	Yu Gothic	說
+9	Malgun Gothic	㐀㑇
+9	MingLiU-ExtB	𠀀𠂇
+10	Microsoft JhengHei	测简试这们说门东车
+10	MS Mincho	們這爲會國漢字
+10	Yu Gothic	說
+10	Malgun Gothic	㐀㑇
+10	MingLiU-ExtB	𠀀𠂇
+11	Microsoft JhengHei	测简试这们说门东车
+11	MS Gothic	們這爲會國漢字
+11	Yu Gothic	說
+11	Malgun Gothic	㐀㑇
+11	MingLiU-ExtB	𠀀𠂇
+12	Microsoft JhengHei	测简试这们说门东车
+12	MS Mincho	們這爲會國漢字
+12	Yu Gothic	說
+12	Malgun Gothic	㐀㑇
+12	MingLiU-ExtB	𠀀𠂇
+
+=== han-theme-calibri
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = han-unset-calibri
+--- !covers = unset-calibri
+--- !faces < han-unset-calibri
+@@ 2 1
+0	MS Mincho	們這爲會國漢字
+@@ 6 1
+@@ 8 1
+1	MS Mincho	們這爲會國漢字
+@@ 12 1
+@@ 14 1
+2	MS Mincho	們這爲會國漢字
+@@ 18 1
+@@ 20 1
+3	MS Mincho	們這爲會國漢字
+@@ 24 1
+@@ 26 1
+4	MS Mincho	們這爲會國漢字
+@@ 30 1
+
+=== han-unset-times-new-roman
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < han-unset-calibri
+@@ 7 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 16 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 26 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 36 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 46 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 56 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="SimSun"/>
+@@ 65 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="SimSun"/>
+@@ 75 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Microsoft YaHei"/>
+@@ 84 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Microsoft YaHei"/>
+@@ 94 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho"/>
+@@ 103 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho"/>
+@@ 113 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Gothic"/>
+@@ 123 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman"/>
+--- !covers = unset-calibri
+--- !faces = han-theme-calibri
+
+=== han-theme-times-new-roman
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = han-unset-times-new-roman
+--- !covers = unset-calibri
+--- !faces = han-theme-calibri
+
+=== h-unset-calibri-single-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-calibri
+@@ 11 465
+<w:t xml:space="preserve">#0 Abc def</w:t>
+@@ 484 1
+@@ 486 1
+<w:t xml:space="preserve">#1 Abc def</w:t>
+@@ 496 1
+<w:t xml:space="preserve">#2 Abc </w:t>
+@@ 498 2
+@@ 505 1
+@@ 507 1
+<w:t xml:space="preserve">☐</w:t>
+@@ 509 2
+@@ 517 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 526 1
+@@ 528 1
+<w:t xml:space="preserve">#3 Abc def</w:t>
+@@ 538 1
+<w:t xml:space="preserve">#4 Abc </w:t>
+@@ 540 2
+@@ 547 1
+@@ 549 1
+<w:t xml:space="preserve">☒</w:t>
+@@ 551 2
+@@ 559 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 568 1
+@@ 570 1
+<w:t xml:space="preserve">#5 Abc def</w:t>
+@@ 580 1
+<w:t xml:space="preserve">#6 Abc </w:t>
+@@ 582 2
+@@ 589 1
+@@ 591 1
+<w:t xml:space="preserve">⮚</w:t>
+@@ 593 2
+@@ 601 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 610 1
+@@ 612 1
+<w:t xml:space="preserve">#7 Abc def</w:t>
+@@ 622 1
+<w:t xml:space="preserve">#8 Abc </w:t>
+@@ 624 2
+@@ 631 1
+@@ 633 1
+<w:t xml:space="preserve">・</w:t>
+@@ 635 2
+@@ 643 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 652 1
+@@ 654 1
+<w:t xml:space="preserve">#9 Abc def</w:t>
+@@ 664 1
+<w:t xml:space="preserve">#10 Abc </w:t>
+@@ 666 2
+@@ 673 1
+@@ 675 1
+<w:t xml:space="preserve">漢</w:t>
+@@ 677 2
+@@ 684 1
+@@ 686 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 695 1
+@@ 697 1
+<w:t xml:space="preserve">#11 Abc def</w:t>
+@@ 706 1
+@@ 708 1
+<w:t xml:space="preserve">#12 Abc </w:t>
+@@ 710 2
+@@ 717 1
+@@ 719 1
+<w:t xml:space="preserve">测</w:t>
+@@ 721 2
+@@ 728 1
+@@ 730 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 740 1
+<w:t xml:space="preserve">#13 Abc def</w:t>
+@@ 749 1
+@@ 751 1
+<w:t xml:space="preserve">#14 Abc </w:t>
+@@ 753 2
+@@ 762 44
+<w:t xml:space="preserve">测</w:t>
+@@ 807 2
+@@ 815 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 824 1
+@@ 826 1
+<w:t xml:space="preserve">#15 Abc def</w:t>
+@@ 835 1
+@@ 837 1
+<w:t xml:space="preserve">#16 Abc </w:t>
+@@ 839 2
+@@ 847 1
+<w:t xml:space="preserve">あ</w:t>
+@@ 849 2
+@@ 856 1
+@@ 858 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 867 1
+@@ 869 1
+<w:t xml:space="preserve">#17 Abc def</w:t>
+@@ 879 1
+<w:t xml:space="preserve">#18 Abc </w:t>
+@@ 881 2
+@@ 888 1
+@@ 890 1
+<w:t xml:space="preserve">한</w:t>
+@@ 892 2
+@@ 900 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 910 1
+<w:t xml:space="preserve">#19 Abc def</w:t>
+@@ 919 1
+@@ 921 1
+<w:t xml:space="preserve">#20 Abc </w:t>
+@@ 923 2
+@@ 931 1
+<w:t xml:space="preserve">ก</w:t>
+@@ 933 2
+@@ 941 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 951 1
+<w:t xml:space="preserve">#21 Abc def</w:t>
+--- !covers = unset-calibri
+--- !heights
+2 14.784
+4 14.876
+6 14.76
+8 14.28
+10 14.28
+12 18.96
+14 19.11
+16 14.16
+18 19.08
+20 14.76
+--- !faces
+2	Segoe UI Symbol	☐
+4	Segoe UI Symbol	☒
+6	Segoe UI Symbol	⮚
+8	MS Gothic	・
+10	MS Gothic	漢
+12	Microsoft JhengHei	测
+14	Microsoft JhengHei	测
+16	MS Gothic	あ
+18	Malgun Gothic	한
+20	Leelawadee UI	ก
+
+=== h-unset-calibri-single-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < h-unset-calibri-single-0
+@@ 39 1
+<w:t xml:space="preserve">ع</w:t>
+@@ 75 1
+<w:t xml:space="preserve">א</w:t>
+@@ 111 1
+<w:t xml:space="preserve">ह</w:t>
+@@ 147 1
+<w:t xml:space="preserve">★</w:t>
+@@ 183 1
+<w:t xml:space="preserve">✓</w:t>
+@@ 219 1
+<w:t xml:space="preserve">⇒</w:t>
+@@ 254 1
+@@ 256 1
+<w:t xml:space="preserve">𝐀</w:t>
+@@ 292 1
+<w:t xml:space="preserve">😀</w:t>
+@@ 324 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+@@ 328 1
+<w:t xml:space="preserve">l</w:t>
+@@ 360 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+<w:b/>
+<w:bCs/>
+@@ 364 1
+<w:t xml:space="preserve">l</w:t>
+--- !covers = unset-calibri
+--- !heights
+2 13.464
+4 13.316
+6 14.88
+8 14.76
+10 14.88
+12 13.32
+14 13.44
+16 14.91
+18 13.44
+20 13.32
+--- !faces
+2	Calibri	ع
+4	Calibri	א
+6	Nirmala UI	ह
+8	Segoe UI Symbol	★
+10	Segoe UI Symbol	✓
+12	Cambria Math	⇒
+14	Cambria Math	𝐀
+
+=== h-unset-calibri-single-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < h-unset-calibri-single-1
+@@ 39 1
+<w:sym w:font="Wingdings" w:char="F06C"/>
+@@ 71 1
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+@@ 75 1
+<w:t xml:space="preserve">-</w:t>
+@@ 107 1
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+@@ 111 1
+<w:t xml:space="preserve">a</w:t>
+@@ 147 1
+<w:sym w:font="Symbol" w:char="F02D"/>
+@@ 179 1
+<w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:cs="Segoe UI Symbol"/>
+@@ 183 1
+<w:t xml:space="preserve">☐</w:t>
+@@ 215 1
+<w:rFonts w:ascii="MS Gothic" w:hAnsi="MS Gothic" w:eastAsia="MS Gothic" w:cs="MS Gothic"/>
+@@ 219 1
+<w:t xml:space="preserve">・</w:t>
+@@ 251 1
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+@@ 255 1
+<w:t xml:space="preserve">・</w:t>
+@@ 287 1
+<w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:eastAsia="Cambria Math" w:cs="Cambria Math"/>
+@@ 291 1
+<w:t xml:space="preserve">⇒</w:t>
+@@ 310 74
+--- !covers = unset-calibri
+--- !heights
+2 13.464
+4 13.916
+6 14.04
+8 14.04
+10 14.76
+12 14.28
+14 14.28
+16 13.35
+--- !faces
+10	Segoe UI Symbol	☐
+12	MS Gothic	・
+14	MS Mincho	・
+16	Cambria Math	⇒
+
+=== h-unset-calibri-m115-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < unset-calibri
+@@ 13 1
+<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-0
+--- !covers = unset-calibri
+--- !heights
+2 16.944
+4 17.036
+6 16.92
+8 16.44
+10 16.32
+12 21.84
+14 21.87
+16 16.32
+18 21.84
+20 17.04
+--- !faces = h-unset-calibri-single-0
+
+=== h-unset-calibri-m115-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-1
+--- !covers = unset-calibri
+--- !heights
+2 15.384
+4 15.356
+6 17.04
+8 16.92
+10 17.04
+12 15.36
+14 15.51
+16 16.92
+18 15.48
+20 15.36
+--- !faces = h-unset-calibri-single-1
+
+=== h-unset-calibri-m115-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-2
+--- !covers = unset-calibri
+--- !heights
+2 15.384
+4 15.956
+6 16.08
+8 15.96
+10 16.92
+12 16.44
+14 16.35
+16 15.48
+--- !faces = h-unset-calibri-single-2
+
+=== h-unset-calibri-exact15-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < h-unset-calibri-m115-0
+@@ 13 1
+<w:spacing w:after="0" w:line="300" w:lineRule="exact"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-0
+--- !covers = unset-calibri
+--- !heights
+2 15.024
+4 14.996
+6 15
+8 15
+10 15
+12 15
+14 15.03
+16 15
+18 15
+20 15
+--- !faces = h-unset-calibri-single-0
+
+=== h-unset-calibri-exact15-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-0
+--- !faces = h-unset-calibri-single-1
+
+=== h-unset-calibri-exact15-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-2
+--- !covers = unset-calibri
+--- !heights < h-unset-calibri-exact15-0
+@@ 9 2
+--- !faces = h-unset-calibri-single-2
+
+=== h-unset-calibri-atLeast14-0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < h-unset-calibri-exact15-0
+@@ 13 1
+<w:spacing w:after="0" w:line="280" w:lineRule="atLeast"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-0
+--- !covers = unset-calibri
+--- !heights
+2 15.024
+4 14.876
+6 14.88
+8 14.28
+10 14.4
+12 19.08
+14 19.11
+16 14.4
+18 19.08
+20 14.88
+--- !faces = h-unset-calibri-single-0
+
+=== h-unset-calibri-atLeast14-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-1
+--- !covers = unset-calibri
+--- !heights
+2 14.184
+4 14.036
+6 14.88
+8 14.88
+10 15
+12 14.04
+14 14.04
+16 14.91
+18 14.16
+20 14.04
+--- !faces = h-unset-calibri-single-1
+
+=== h-unset-calibri-atLeast14-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-2
+--- !covers = unset-calibri
+--- !heights
+2 14.184
+4 14.036
+6 14.16
+8 14.04
+10 14.88
+12 14.4
+14 14.28
+16 14.19
+--- !faces = h-unset-calibri-single-2
+
+=== h-theme-calibri-single-0
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-0
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-single-0
+--- !faces < h-unset-calibri-single-0
+@@ 4 2
+8	MS Mincho	・
+10	MS Mincho	漢
+@@ 8 1
+16	MS Mincho	あ
+
+=== h-theme-calibri-single-1
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-single-1
+--- !faces = h-unset-calibri-single-1
+
+=== h-theme-calibri-single-2
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-single-2
+--- !faces = h-unset-calibri-single-2
+
+=== h-theme-calibri-m115-0
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml < theme-calibri
+@@ 14 1
+<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-0
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-m115-0
+--- !faces = h-theme-calibri-single-0
+
+=== h-theme-calibri-m115-1
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-m115-1
+--- !faces = h-unset-calibri-single-1
+
+=== h-theme-calibri-m115-2
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-m115-2
+--- !faces = h-unset-calibri-single-2
+
+=== h-theme-calibri-exact15-0
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml < h-theme-calibri-m115-0
+@@ 14 1
+<w:spacing w:after="0" w:line="300" w:lineRule="exact"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-0
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-0
+--- !faces = h-theme-calibri-single-0
+
+=== h-theme-calibri-exact15-1
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-0
+--- !faces = h-unset-calibri-single-1
+
+=== h-theme-calibri-exact15-2
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-2
+--- !faces = h-unset-calibri-single-2
+
+=== h-theme-calibri-atLeast14-0
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml < h-theme-calibri-exact15-0
+@@ 14 1
+<w:spacing w:after="0" w:line="280" w:lineRule="atLeast"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-0
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-atLeast14-0
+--- !faces = h-theme-calibri-single-0
+
+=== h-theme-calibri-atLeast14-1
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-atLeast14-1
+--- !faces = h-unset-calibri-single-1
+
+=== h-theme-calibri-atLeast14-2
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-calibri-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-atLeast14-2
+--- !faces = h-unset-calibri-single-2
+
+=== h-unset-times-new-roman-single-0
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < unset-times-new-roman
+@@ 11 465
+<w:t xml:space="preserve">#0 Abc def</w:t>
+@@ 484 1
+@@ 486 1
+<w:t xml:space="preserve">#1 Abc def</w:t>
+@@ 496 1
+<w:t xml:space="preserve">#2 Abc </w:t>
+@@ 498 2
+@@ 505 1
+@@ 507 1
+<w:t xml:space="preserve">☐</w:t>
+@@ 509 2
+@@ 517 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 526 1
+@@ 528 1
+<w:t xml:space="preserve">#3 Abc def</w:t>
+@@ 538 1
+<w:t xml:space="preserve">#4 Abc </w:t>
+@@ 540 2
+@@ 547 1
+@@ 549 1
+<w:t xml:space="preserve">☒</w:t>
+@@ 551 2
+@@ 559 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 568 1
+@@ 570 1
+<w:t xml:space="preserve">#5 Abc def</w:t>
+@@ 580 1
+<w:t xml:space="preserve">#6 Abc </w:t>
+@@ 582 2
+@@ 589 1
+@@ 591 1
+<w:t xml:space="preserve">⮚</w:t>
+@@ 593 2
+@@ 601 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 610 1
+@@ 612 1
+<w:t xml:space="preserve">#7 Abc def</w:t>
+@@ 622 1
+<w:t xml:space="preserve">#8 Abc </w:t>
+@@ 624 2
+@@ 631 1
+@@ 633 1
+<w:t xml:space="preserve">・</w:t>
+@@ 635 2
+@@ 643 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 652 1
+@@ 654 1
+<w:t xml:space="preserve">#9 Abc def</w:t>
+@@ 664 1
+<w:t xml:space="preserve">#10 Abc </w:t>
+@@ 666 2
+@@ 673 1
+@@ 675 1
+<w:t xml:space="preserve">漢</w:t>
+@@ 677 2
+@@ 684 1
+@@ 686 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 695 1
+@@ 697 1
+<w:t xml:space="preserve">#11 Abc def</w:t>
+@@ 706 1
+@@ 708 1
+<w:t xml:space="preserve">#12 Abc </w:t>
+@@ 710 2
+@@ 717 1
+@@ 719 1
+<w:t xml:space="preserve">测</w:t>
+@@ 721 2
+@@ 728 1
+@@ 730 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 740 1
+<w:t xml:space="preserve">#13 Abc def</w:t>
+@@ 749 1
+@@ 751 1
+<w:t xml:space="preserve">#14 Abc </w:t>
+@@ 753 2
+@@ 762 44
+<w:t xml:space="preserve">测</w:t>
+@@ 807 2
+@@ 815 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 824 1
+@@ 826 1
+<w:t xml:space="preserve">#15 Abc def</w:t>
+@@ 835 1
+@@ 837 1
+<w:t xml:space="preserve">#16 Abc </w:t>
+@@ 839 2
+@@ 847 1
+<w:t xml:space="preserve">あ</w:t>
+@@ 849 2
+@@ 856 1
+@@ 858 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 867 1
+@@ 869 1
+<w:t xml:space="preserve">#17 Abc def</w:t>
+@@ 879 1
+<w:t xml:space="preserve">#18 Abc </w:t>
+@@ 881 2
+@@ 888 1
+@@ 890 1
+<w:t xml:space="preserve">한</w:t>
+@@ 892 2
+@@ 900 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 910 1
+<w:t xml:space="preserve">#19 Abc def</w:t>
+@@ 919 1
+@@ 921 1
+<w:t xml:space="preserve">#20 Abc </w:t>
+@@ 923 2
+@@ 931 1
+<w:t xml:space="preserve">ก</w:t>
+@@ 933 2
+@@ 941 1
+<w:t xml:space="preserve"> def</w:t>
+@@ 951 1
+<w:t xml:space="preserve">#21 Abc def</w:t>
+--- !covers = unset-calibri
+--- !heights
+2 14.784
+4 14.636
+6 14.64
+8 14.4
+10 14.28
+12 14.28
+14 14.4
+16 14.31
+18 14.28
+20 14.76
+--- !faces < h-theme-calibri-single-0
+@@ 6 2
+12	SimSun	测
+14	SimSun	测
+@@ 9 1
+18	Batang	한
+
+=== h-unset-times-new-roman-single-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < h-unset-times-new-roman-single-0
+@@ 39 1
+<w:t xml:space="preserve">ع</w:t>
+@@ 75 1
+<w:t xml:space="preserve">א</w:t>
+@@ 111 1
+<w:t xml:space="preserve">ह</w:t>
+@@ 147 1
+<w:t xml:space="preserve">★</w:t>
+@@ 183 1
+<w:t xml:space="preserve">✓</w:t>
+@@ 219 1
+<w:t xml:space="preserve">⇒</w:t>
+@@ 254 1
+@@ 256 1
+<w:t xml:space="preserve">𝐀</w:t>
+@@ 292 1
+<w:t xml:space="preserve">😀</w:t>
+@@ 324 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+@@ 328 1
+<w:t xml:space="preserve">l</w:t>
+@@ 360 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:eastAsia="Wingdings" w:cs="Wingdings"/>
+<w:b/>
+<w:bCs/>
+@@ 364 1
+<w:t xml:space="preserve">l</w:t>
+--- !covers = unset-calibri
+--- !heights
+2 12.744
+4 12.716
+6 14.64
+8 14.76
+10 14.64
+12 12.96
+14 12.96
+16 14.67
+18 12.72
+20 12.72
+--- !faces < h-unset-calibri-single-1
+@@ 1 2
+2	Times New Roman	ع
+4	Times New Roman	א
+
+=== h-unset-times-new-roman-single-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = unset-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < h-unset-times-new-roman-single-1
+@@ 39 1
+<w:sym w:font="Wingdings" w:char="F06C"/>
+@@ 71 1
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+@@ 75 1
+<w:t xml:space="preserve">-</w:t>
+@@ 107 1
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:eastAsia="Symbol" w:cs="Symbol"/>
+@@ 111 1
+<w:t xml:space="preserve">a</w:t>
+@@ 147 1
+<w:sym w:font="Symbol" w:char="F02D"/>
+@@ 179 1
+<w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:cs="Segoe UI Symbol"/>
+@@ 183 1
+<w:t xml:space="preserve">☐</w:t>
+@@ 215 1
+<w:rFonts w:ascii="MS Gothic" w:hAnsi="MS Gothic" w:eastAsia="MS Gothic" w:cs="MS Gothic"/>
+@@ 219 1
+<w:t xml:space="preserve">・</w:t>
+@@ 251 1
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+@@ 255 1
+<w:t xml:space="preserve">・</w:t>
+@@ 287 1
+<w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:eastAsia="Cambria Math" w:cs="Cambria Math"/>
+@@ 291 1
+<w:t xml:space="preserve">⇒</w:t>
+@@ 310 74
+--- !covers = unset-calibri
+--- !heights
+2 12.744
+4 13.556
+6 13.56
+8 13.44
+10 14.76
+12 14.28
+14 14.28
+16 12.99
+--- !faces = h-unset-calibri-single-2
+
+=== h-unset-times-new-roman-m115-0
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-0
+--- !covers = unset-calibri
+--- !heights
+2 16.944
+4 16.796
+6 16.92
+8 16.32
+10 16.44
+12 16.44
+14 16.47
+16 16.44
+18 16.56
+20 16.8
+--- !faces = h-unset-times-new-roman-single-0
+
+=== h-unset-times-new-roman-m115-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-1
+--- !covers = unset-calibri
+--- !heights
+2 14.664
+4 14.516
+6 16.92
+8 16.8
+10 16.8
+12 14.88
+14 14.91
+16 16.8
+18 14.64
+20 14.52
+--- !faces = h-unset-times-new-roman-single-1
+
+=== h-unset-times-new-roman-m115-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-2
+--- !covers = unset-calibri
+--- !heights
+2 14.664
+4 15.476
+6 15.48
+8 15.6
+10 16.8
+12 16.44
+14 16.47
+16 14.88
+--- !faces = h-unset-calibri-single-2
+
+=== h-unset-times-new-roman-exact15-0
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-0
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-0
+--- !faces = h-unset-times-new-roman-single-0
+
+=== h-unset-times-new-roman-exact15-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-0
+--- !faces = h-unset-times-new-roman-single-1
+
+=== h-unset-times-new-roman-exact15-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-2
+--- !faces = h-unset-calibri-single-2
+
+=== h-unset-times-new-roman-atLeast14-0
+@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-0
+--- !covers = unset-calibri
+--- !heights
+2 14.784
+4 14.756
+6 14.64
+8 14.4
+10 14.28
+12 14.4
+14 14.28
+16 14.43
+18 14.4
+20 14.64
+--- !faces = h-unset-times-new-roman-single-0
+
+=== h-unset-times-new-roman-atLeast14-1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-1
+--- !covers = unset-calibri
+--- !heights < h-unset-calibri-atLeast14-1
+@@ 3 3
+6 14.76
+8 14.64
+10 14.76
+@@ 8 3
+16 14.79
+18 14.04
+20 14.16
+--- !faces = h-unset-times-new-roman-single-1
+
+=== h-unset-times-new-roman-atLeast14-2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = h-unset-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-2
+--- !covers = unset-calibri
+--- !heights < h-unset-calibri-atLeast14-2
+@@ 3 3
+6 14.04
+8 14.16
+10 14.64
+--- !faces = h-unset-calibri-single-2
+
+=== h-theme-times-new-roman-single-0
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-0
+--- !covers = unset-calibri
+--- !heights < h-unset-times-new-roman-single-0
+@@ 6 2
+12 19.08
+14 19.08
+@@ 9 2
+18 19.08
+20 14.64
+--- !faces = h-theme-calibri-single-0
+
+=== h-theme-times-new-roman-single-1
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-times-new-roman-single-1
+--- !faces = h-unset-times-new-roman-single-1
+
+=== h-theme-times-new-roman-single-2
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = theme-calibri
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-times-new-roman-single-2
+--- !faces = h-unset-calibri-single-2
+
+=== h-theme-times-new-roman-m115-0
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-0
+--- !covers = unset-calibri
+--- !heights < h-unset-times-new-roman-m115-0
+@@ 6 2
+12 21.96
+14 21.87
+@@ 9 1
+18 21.96
+--- !faces = h-theme-calibri-single-0
+
+=== h-theme-times-new-roman-m115-1
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-times-new-roman-m115-1
+--- !faces = h-unset-times-new-roman-single-1
+
+=== h-theme-times-new-roman-m115-2
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-m115-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-times-new-roman-m115-2
+--- !faces = h-unset-calibri-single-2
+
+=== h-theme-times-new-roman-exact15-0
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-0
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-0
+--- !faces = h-theme-calibri-single-0
+
+=== h-theme-times-new-roman-exact15-1
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-0
+--- !faces = h-unset-times-new-roman-single-1
+
+=== h-theme-times-new-roman-exact15-2
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-exact15-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-calibri-exact15-2
+--- !faces = h-unset-calibri-single-2
+
+=== h-theme-times-new-roman-atLeast14-0
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-0
+--- !covers = unset-calibri
+--- !heights < h-unset-times-new-roman-atLeast14-0
+@@ 6 5
+12 19.08
+14 19.23
+16 14.28
+18 19.08
+20 14.76
+--- !faces = h-theme-calibri-single-0
+
+=== h-theme-times-new-roman-atLeast14-1
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-1
+--- !covers = unset-calibri
+--- !heights = h-unset-times-new-roman-atLeast14-1
+--- !faces = h-unset-times-new-roman-single-1
+
+=== h-theme-times-new-roman-atLeast14-2
+--- word/theme/theme1.xml = theme-calibri
+--- [Content_Types].xml = theme-calibri
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = theme-calibri
+--- word/styles.xml = h-theme-calibri-atLeast14-0
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = h-unset-times-new-roman-single-2
+--- !covers = unset-calibri
+--- !heights = h-unset-times-new-roman-atLeast14-2
+--- !faces = h-unset-calibri-single-2

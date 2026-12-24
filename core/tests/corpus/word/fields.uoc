@@ -1,0 +1,134 @@
+uo-corpus 1
+
+=== fld-pageref
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8494"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Capitulo A Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+@+ 10 4
+<w:instrText xml:space="preserve"> PAGEREF _Toc1 \\h </w:instrText>
+@+ 15 5
+<w:t>99</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+@+ 4 7
+<w:t xml:space="preserve">Capitulo B Hxg</w:t>
+@+ 21 8
+<w:instrText xml:space="preserve"> PAGEREF _Toc2 \\h </w:instrText>
+@+ 30 5
+<w:t>98</w:t>
+@+ 36 12
+<w:t xml:space="preserve">Capitulo C Hxg</w:t>
+@+ 49 8
+<w:instrText xml:space="preserve"> PAGEREF _Toc3 \\h </w:instrText>
+@+ 58 5
+<w:t>97</w:t>
+@+ 64 4
+@+ 65 5
+<w:r>
+<w:t xml:space="preserve">Referencia cruzada: pagina </w:t>
+@+ 80 11
+<w:t>77</w:t>
+@+ 92 5
+<w:t xml:space="preserve"> fim Hxg</w:t>
+@+ 98 4
+<w:t xml:space="preserve">Total de paginas </w:t>
+@+ 103 5
+<w:instrText xml:space="preserve"> NUMPAGES </w:instrText>
+@+ 109 5
+<w:t>55</w:t>
+@+ 115 5
+<w:t xml:space="preserve"> e esta </w:t>
+@+ 126 5
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+@+ 132 5
+<w:t>44</w:t>
+@+ 138 5
+<w:t xml:space="preserve"> Hxg</w:t>
+@+ 121 4
+<w:t xml:space="preserve">REF texto: </w:t>
+@+ 144 5
+<w:instrText xml:space="preserve"> REF _Toc2 \\h </w:instrText>
+@+ 150 5
+<w:t>CACHE-REF</w:t>
+@+ 156 10
+<w:t xml:space="preserve">SEQ: </w:t>
+@+ 167 5
+<w:instrText xml:space="preserve"> SEQ Tabela \\* ARABIC </w:instrText>
+@+ 173 5
+<w:t>9</w:t>
+@+ 179 5
+<w:t xml:space="preserve"> e </w:t>
+@+ 190 17
+@+ 184 5
+<w:br w:type="page"/>
+</w:r>
+</w:p>
+<w:p>
+<w:bookmarkStart w:id="1" w:name="_Toc1"/>
+@+ 19 3
+<w:bookmarkEnd w:id="1"/>
+@+ 227 7
+@+ 241 5
+<w:bookmarkStart w:id="2" w:name="_Toc2"/>
+@+ 47 3
+<w:bookmarkEnd w:id="2"/>
+@+ 244 7
+<w:bookmarkStart w:id="3" w:name="_Toc3"/>
+@+ 75 3
+<w:bookmarkEnd w:id="3"/>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.29 11.04 CapituloAHxg..............................................................................................................2
+l 93.86 = 509.35 = CapituloBHxg..............................................................................................................4
+l 106.46 = 509.44 = CapituloCHxg..............................................................................................................5
+l 119.18 = 268.58 = Referenciacruzada:pagina5fimHxg
+l 131.78 = 239.92 = Totaldepaginas5eesta1Hxg
+l 144.38 = 235.48 = REFtexto:CapituloBHxgHxg
+l 157.1 = 160.93 = SEQ:1e2Hxg
+page 595.32 841.92
+l 81.12 = 157.8 = CapituloAHxg
+page 595.32 841.92
+page 595.32 841.92
+l = = = = CapituloBHxg
+page 595.32 841.92
+l = = 158.43 = CapituloCHxg

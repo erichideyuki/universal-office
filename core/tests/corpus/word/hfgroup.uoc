@@ -1,0 +1,1960 @@
+uo-corpus 1
+
+=== hg-full-2p
+--- word/headerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:pPr>
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+<w:ind w:left="-711" w:right="11482" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251638784" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="7556500" cy="1190625"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="10" name="obj10"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:wgp xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:cNvGrpSpPr/>
+<wpg:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="7556500" cy="1190625"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="7556500" cy="1600200"/>
+</a:xfrm>
+</wpg:grpSpPr>
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="11" name="img11"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+@+ 28 2
+<a:ext cx="7556500" cy="1600200"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+<wps:wsp>
+<wps:cNvPr id="12" name="f12"/>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="495300" y="378460"/>
+<a:ext cx="5901690" cy="466090"/>
+@+ 50 4
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:color w:val="FFFFFF"/>
+<w:sz w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Faixa Hxg</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</wpg:wgp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>-165100</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>19050</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="6216650" cy="325120"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="132" y="0"/>
+<wp:lineTo x="132" y="20250"/>
+<wp:lineTo x="21382" y="20250"/>
+<wp:lineTo x="21382" y="0"/>
+<wp:lineTo x="132" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+<wp:docPr id="20" name="obj20"/>
+@+ 22 2
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvPr id="21" name="f21"/>
+@+ 58 3
+<a:off x="0" y="0"/>
+<a:ext cx="6216650" cy="325120"/>
+@+ 63 20
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+@+ 84 8
+@+ 93 5
+</w:p>
+@+ 3 3
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Cab2 Hxg</w:t>
+</w:r>
+</w:p>
+</w:hdr>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGMQEVlANhrVPKp5VPOo5gHWDAD2jTiQVRTlsQAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Corpo 1 Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Corpo 2 Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Corpo 3 Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">Corpo 4 Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Corpo 5 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Corpo 6 Hxg</w:t>
+@@ 481 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office
+look
+page 595.32 841.92
+l 117.86 85.1 133.36 11.04 Cab2Hxg
+l 35.28 39 101.13 14.04 FaixaHxg #FFFFFF
+l 49.92 72.02 134.18 = TituloHxg #FFFFFF
+l 131.42 85.1 146.31 11.04 Corpo1Hxg
+l 144.02 = = = Corpo2Hxg
+l 156.74 = = = Corpo3Hxg
+l 169.34 = = = Corpo4Hxg
+l 181.94 = = = Corpo5Hxg
+l 194.66 = = = Corpo6Hxg
+o image 0 0 595 93.75
+o image 39 22.2 503.76 49.56
+
+=== hg-full-text
+--- word/headerdefault.xml < hg-full-2p
+@@ 164 5
+@@ 170 1
+<w:t xml:space="preserve">Cab Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hg-full-2p
+@@ 3 1
+l 104.18 49.56 57.1 11.04 C
+l 117.86 = 55.23 = a
+l 131.54 = 55.25 = b
+l 145.22 = 56.65 = H
+l 158.78 = 55 = x
+l 172.46 = 54.96 = g
+@@ 6 6
+l 186.02 85.1 146.31 11.04 Corpo1Hxg
+l 198.62 = = = Corpo2Hxg
+l 211.34 = = = Corpo3Hxg
+l 223.94 = = = Corpo4Hxg
+l 236.54 = = = Corpo5Hxg
+l 249.26 = = = Corpo6Hxg
+
+=== hg-full
+--- word/headerdefault.xml < hg-full-text
+@@ 164 3
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hg-full-2p
+@@ 3 1
+@@ 6 6
+l 117.74 85.1 146.31 11.04 Corpo1Hxg
+l 130.34 = = = Corpo2Hxg
+l 143.06 = = = Corpo3Hxg
+l 155.66 = = = Corpo4Hxg
+l 168.38 = = = Corpo5Hxg
+l 180.98 = = = Corpo6Hxg
+
+=== hg-noind-text
+--- word/headerdefault.xml < hg-full-text
+@@ 6 1
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hg-full
+@@ 3 0
+l 104.18 85.1 127.21 11.04 CabHxg
+
+=== hg-noind
+--- word/headerdefault.xml < hg-full
+@@ 6 1
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office = hg-full
+
+=== hg-notitle-noind
+--- word/headerdefault.xml < hg-noind
+@@ 97 66
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hg-full
+@@ 4 1
+
+=== hg-notitle
+--- word/headerdefault.xml < hg-full
+@@ 98 66
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office = hg-notitle-noind
+
+=== hg-page-ftr
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>5715000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>10033000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1270000" cy="381000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="30" name="obj30"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:wgp xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:cNvGrpSpPr/>
+<wpg:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1270000" cy="381000"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="1270000" cy="381000"/>
+</a:xfrm>
+</wpg:grpSpPr>
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="31" name="img31"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+@+ 24 3
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+<wps:wsp>
+<wps:cNvPr id="32" name="f32"/>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="127000" y="63500"/>
+<a:ext cx="1016000" cy="254000"/>
+@+ 46 4
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+</w:pPr>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE   * MERGEFORMAT </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>7</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> de 3</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</wpg:wgp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Rod Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hg-full-2p
+@@ 34 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo 7 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 8 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 9 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 10 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 11 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 12 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 13 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 14 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 15 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 16 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 17 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 18 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 19 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 20 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 21 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 22 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 23 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 24 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 25 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 26 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 27 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 28 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 29 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 30 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 31 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 32 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 33 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 34 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 35 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 36 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 37 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 38 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 39 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 40 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 41 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 42 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 43 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 44 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 45 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 46 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 47 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 48 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 49 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 50 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 51 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 52 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 53 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 54 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 55 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 56 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 57 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 58 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 59 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 60 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 61 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 62 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 63 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 64 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 65 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 66 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 67 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 68 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 69 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 70 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 71 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 72 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 73 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 74 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 75 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 76 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 77 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 78 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 79 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 80 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 81 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 82 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 83 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 84 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 85 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 86 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 87 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 88 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 89 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 90 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 91 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 92 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 93 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 94 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 95 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 96 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 97 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 98 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 99 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 100 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 101 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 102 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 103 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 104 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 105 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 106 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 107 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 108 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 109 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 110 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 111 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 112 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 113 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 114 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 115 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 116 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 117 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 118 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 119 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">Corpo 120 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 35 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+--- !office
+look
+page 595.32 841.92
+l 804.24 85.1 490.3 11.04 RodHxg1de3
+l 81.12 = 146.31 = Corpo1Hxg
+l 93.86 = = = Corpo2Hxg
+l 106.46 = = = Corpo3Hxg
+l 119.18 = = = Corpo4Hxg
+l 131.78 = = = Corpo5Hxg
+l 144.38 = = = Corpo6Hxg
+l 157.1 = = = Corpo7Hxg
+l 169.7 = = = Corpo8Hxg
+l 182.42 = = = Corpo9Hxg
+l 195.02 = 152.4 = Corpo10Hxg
+l 207.62 = = = Corpo11Hxg
+l 220.34 = = = Corpo12Hxg
+l 232.94 = = = Corpo13Hxg
+l 245.66 = = = Corpo14Hxg
+l 258.26 = = = Corpo15Hxg
+l 271.01 = = = Corpo16Hxg
+l 283.61 = = = Corpo17Hxg
+l 296.21 = = = Corpo18Hxg
+l 308.93 = = = Corpo19Hxg
+l 321.53 = = = Corpo20Hxg
+l 334.25 = = = Corpo21Hxg
+l 346.85 = = = Corpo22Hxg
+l 359.45 = = = Corpo23Hxg
+l 372.17 = = = Corpo24Hxg
+l 384.77 = = = Corpo25Hxg
+l 397.49 = = = Corpo26Hxg
+l 410.09 = = = Corpo27Hxg
+l 422.69 = = = Corpo28Hxg
+l 435.41 = = = Corpo29Hxg
+l 448.03 = = = Corpo30Hxg
+l 460.75 = = = Corpo31Hxg
+l 473.35 = = = Corpo32Hxg
+l 485.95 = = = Corpo33Hxg
+l 498.67 = = = Corpo34Hxg
+l 511.27 = = = Corpo35Hxg
+l 523.99 = = = Corpo36Hxg
+l 536.59 = = = Corpo37Hxg
+l 549.31 = = = Corpo38Hxg
+l 561.91 = = = Corpo39Hxg
+l 574.51 = = = Corpo40Hxg
+l 587.23 = = = Corpo41Hxg
+l 599.83 = = = Corpo42Hxg
+l 612.55 = = = Corpo43Hxg
+l 625.18 = = = Corpo44Hxg
+l 637.78 = = = Corpo45Hxg
+l 650.5 = = = Corpo46Hxg
+l 663.1 = = = Corpo47Hxg
+l 675.82 = = = Corpo48Hxg
+l 688.42 = = = Corpo49Hxg
+l 701.02 = = = Corpo50Hxg
+l 713.74 = = = Corpo51Hxg
+l 726.34 = = = Corpo52Hxg
+l 739.06 = = = Corpo53Hxg
+l 751.66 = = = Corpo54Hxg
+l 764.26 = = = Corpo55Hxg
+o image 450 790 550 820
+o image 459.96 795 540 815.04
+page 595.32 841.92
+l 804.24 = 490.3 = RodHxg2de3
+l 81.12 = 152.4 = Corpo56Hxg
+l 93.86 = = = Corpo57Hxg
+l 106.46 = = = Corpo58Hxg
+l 119.18 = = = Corpo59Hxg
+l 131.78 = = = Corpo60Hxg
+l 144.38 = = = Corpo61Hxg
+l 157.1 = = = Corpo62Hxg
+l 169.7 = = = Corpo63Hxg
+l 182.42 = = = Corpo64Hxg
+l 195.02 = = = Corpo65Hxg
+l 207.62 = = = Corpo66Hxg
+l 220.34 = = = Corpo67Hxg
+l 232.94 = = = Corpo68Hxg
+l 245.66 = = = Corpo69Hxg
+l 258.26 = = = Corpo70Hxg
+l 271.01 = = = Corpo71Hxg
+l 283.61 = = = Corpo72Hxg
+l 296.21 = = = Corpo73Hxg
+l 308.93 = = = Corpo74Hxg
+l 321.53 = = = Corpo75Hxg
+l 334.25 = = = Corpo76Hxg
+l 346.85 = = = Corpo77Hxg
+l 359.45 = = = Corpo78Hxg
+l 372.17 = = = Corpo79Hxg
+l 384.77 = = = Corpo80Hxg
+l 397.49 = = = Corpo81Hxg
+l 410.09 = = = Corpo82Hxg
+l 422.69 = = = Corpo83Hxg
+l 435.41 = = = Corpo84Hxg
+l 448.03 = = = Corpo85Hxg
+l 460.75 = = = Corpo86Hxg
+l 473.35 = = = Corpo87Hxg
+l 485.95 = = = Corpo88Hxg
+l 498.67 = = = Corpo89Hxg
+l 511.27 = = = Corpo90Hxg
+l 523.99 = = = Corpo91Hxg
+l 536.59 = = = Corpo92Hxg
+l 549.31 = = = Corpo93Hxg
+l 561.91 = = = Corpo94Hxg
+l 574.51 = = = Corpo95Hxg
+l 587.23 = = = Corpo96Hxg
+l 599.83 = = = Corpo97Hxg
+l 612.55 = = = Corpo98Hxg
+l 625.18 = = = Corpo99Hxg
+l 637.78 = 158.55 = Corpo100Hxg
+l 650.5 = = = Corpo101Hxg
+l 663.1 = = = Corpo102Hxg
+l 675.82 = = = Corpo103Hxg
+l 688.42 = = = Corpo104Hxg
+l 701.02 = = = Corpo105Hxg
+l 713.74 = = = Corpo106Hxg
+l 726.34 = = = Corpo107Hxg
+l 739.06 = = = Corpo108Hxg
+l 751.66 = = = Corpo109Hxg
+l 764.26 = = = Corpo110Hxg
+@+ 59 3
+l 804.24 = 490.3 = RodHxg3de3
+l 81.12 = 158.55 = Corpo111Hxg
+l 93.86 = = = Corpo112Hxg
+l 106.46 = = = Corpo113Hxg
+l 119.18 = = = Corpo114Hxg
+l 131.78 = = = Corpo115Hxg
+l 144.38 = = = Corpo116Hxg
+l 157.1 = = = Corpo117Hxg
+l 169.7 = = = Corpo118Hxg
+l 182.42 = = = Corpo119Hxg
+l 195.02 = = = Corpo120Hxg
+@+ 118 2
+
+=== hg-pic-noind
+--- word/headerdefault.xml < hg-notitle-noind
+@@ 23 11
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+@@ 48 1
+<a:ext cx="7556500" cy="1190625"/>
+@@ 55 37
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hg-notitle-noind
+@@ 3 1
+@@ 11 1
+
+=== hg-pic
+--- word/headerdefault.xml < hg-full
+@@ 24 11
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+@@ 49 1
+<a:ext cx="7556500" cy="1190625"/>
+@@ 56 37
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hg-pic-noind
+@@ 3 0
+l 49.92 72.02 134.18 14.04 TituloHxg #FFFFFF
+
+=== hg-titleonly
+--- word/headerdefault.xml < hg-pic
+@@ 10 43
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office
+look
+page 595.32 841.92
+l 49.92 72.02 134.18 14.04 TituloHxg #FFFFFF
+l 84.74 85.1 146.31 11.04 Corpo1Hxg
+l 97.34 = = = Corpo2Hxg
+l 109.94 = = = Corpo3Hxg
+l 122.66 = = = Corpo4Hxg
+l 135.26 = = = Corpo5Hxg
+l 147.98 = = = Corpo6Hxg
+
+=== hn-field-body
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Cab Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251661000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1270000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>3810000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="72136" cy="165100"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="40" name="obj40"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvPr id="41" name="f41"/>
+<wps:cNvSpPr/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="72136" cy="165100"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:pPr>
+<w:spacing w:after="160" w:line="259" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+@+ 48 4
+<w:instrText xml:space="preserve"> PAGE   * MERGEFORMAT </w:instrText>
+@+ 53 5
+<w:fldChar w:fldCharType="separate"/>
+@+ 59 5
+<w:t>2</w:t>
+@+ 65 5
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr horzOverflow="overflow" vert="horz" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251662000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 13 2
+<wp:posOffset>3810000</wp:posOffset>
+@+ 16 4
+<wp:extent cx="762000" cy="381000"/>
+@+ 21 2
+<wp:docPr id="50" name="obj50"/>
+@+ 24 2
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:wgp xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:cNvGrpSpPr/>
+<wpg:grpSpPr>
+@+ 31 2
+<a:ext cx="762000" cy="381000"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="762000" cy="381000"/>
+</a:xfrm>
+</wpg:grpSpPr>
+<wps:wsp>
+<wps:cNvPr id="51" name="f51"/>
+@+ 29 3
+<a:off x="222250" y="88900"/>
+@+ 33 52
+</wpg:wgp>
+@+ 85 6
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">Corpo 1 Hxg</w:t>
+@+ 183 4
+<w:t xml:space="preserve">Corpo 2 Hxg</w:t>
+@+ 188 4
+<w:t xml:space="preserve">Corpo 3 Hxg</w:t>
+@+ 193 4
+<w:t xml:space="preserve">Corpo 4 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">Corpo 5 Hxg</w:t>
+@+ 203 4
+<w:t xml:space="preserve">Corpo 6 Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgNumType w:start="10"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 127.21 11.04 CabHxg
+l 93.86 = 141.99 = AncoraHxg
+l 106.46 = 146.31 = Corpo1Hxg
+l 119.18 = = = Corpo2Hxg
+l 131.78 = = = Corpo3Hxg
+l 144.38 = = = Corpo4Hxg
+l 157.1 = = = Corpo5Hxg
+l 169.7 = = = Corpo6Hxg
+l 307.61 99.98 102.98 8.04 1
+l 317.57 = 104.07 = 0
+l 314.57 317.59 320.59 = 1
+l 324.53 = 321.67 = 0
+o image 317.52 306.96 323.16 320.04
+
+=== hn-field-ftr
+--- word/footerdefault.xml < hg-page-ftr
+@@ 6 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251661000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 9 1
+<wp:posOffset>1270000</wp:posOffset>
+@@ 12 1
+<wp:posOffset>9906000</wp:posOffset>
+@@ 14 1
+<wp:extent cx="72136" cy="165100"/>
+@@ 17 1
+<wp:docPr id="40" name="obj40"/>
+@@ 20 0
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvPr id="41" name="f41"/>
+<wps:cNvSpPr/>
+<wps:spPr>
+@+ 43 2
+<a:ext cx="72136" cy="165100"/>
+@+ 59 4
+@+ 64 8
+<w:spacing w:after="160" w:line="259" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+@+ 75 3
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+@+ 78 3
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+@+ 81 3
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t>2</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+@+ 87 2
+@+ 92 3
+<wps:bodyPr horzOverflow="overflow" vert="horz" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0">
+@+ 96 3
+@+ 100 6
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251662000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 7 2
+<wp:posOffset>3810000</wp:posOffset>
+@+ 10 2
+<wp:posOffset>9906000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="762000" cy="381000"/>
+@+ 15 2
+<wp:docPr id="50" name="obj50"/>
+@+ 18 2
+@@ 26 1
+<a:ext cx="762000" cy="381000"/>
+@@ 28 1
+<a:chExt cx="762000" cy="381000"/>
+@@ 31 21
+@@ 53 2
+<wps:cNvPr id="51" name="f51"/>
+<wps:cNvSpPr/>
+@@ 57 2
+<a:off x="222250" y="88900"/>
+<a:ext cx="72136" cy="165100"/>
+@@ 63 1
+@@ 72 1
+<w:spacing w:after="160" w:line="259" w:lineRule="auto"/>
+@@ 75 0
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+@@ 78 0
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+@@ 81 0
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+@@ 84 1
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t>2</w:t>
+@@ 87 0
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+@@ 89 3
+@@ 95 1
+<wps:bodyPr horzOverflow="overflow" vert="horz" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0">
+--- word/_rels/footerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-10
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hg-page-ftr
+@@ 34 570
+@@ 606 0
+<w:pgNumType w:start="10"/>
+--- !office < hg-page-ftr
+@@ 3 2
+l 804.24 85.1 127.21 11.04 RodHxg
+l 787.66 99.98 108.51 8.04 10
+l 794.62 317.59 326.13 8.06 10
+l 81.12 85.1 146.31 11.04 Corpo1Hxg
+@@ 10 124
+o image 317.52 786.96 323.16 800.04
+
+=== hn-long-clip
+--- word/headerdefault.xml < hg-noind-text
+@@ 4 159
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hn-field-body
+@@ 6 5
+@@ 52 25
+<w:t xml:space="preserve">123456</w:t>
+@@ 81 1
+<wps:bodyPr vert="horz" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0">
+@@ 142 25
+<w:t xml:space="preserve">123456</w:t>
+@@ 171 1
+<wps:bodyPr vert="horz" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0">
+@@ 216 1
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 127.21 11.04 CabHxg
+l 81.12 = 141.99 = AncoraHxg
+l 93.86 = 146.31 = Corpo1Hxg
+l 106.46 = = = Corpo2Hxg
+l 119.18 = = = Corpo3Hxg
+l 131.78 = = = Corpo4Hxg
+l 144.38 = = = Corpo5Hxg
+l 157.1 = = = Corpo6Hxg
+l 307.61 99.98 102.98 8.04 1
+l 317.57 = 104.03 = 2
+l 327.41 = 104.09 = 3
+l 337.37 = 104.07 = 4
+l 347.33 = 104.13 = 5
+l 357.29 = 104.08 = 6
+l 314.57 317.59 320.59 = 1
+l 324.53 = 321.63 = 2
+o image 317.52 306.96 323.16 320.04
+
+=== hn-long-ovf
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hn-field-body
+@@ 6 5
+@@ 52 25
+<w:t xml:space="preserve">123456</w:t>
+@@ 142 25
+<w:t xml:space="preserve">123456</w:t>
+@@ 216 1
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office = hn-long-clip
+
+=== hn-num-clip
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hn-long-clip
+@@ 47 1
+<w:t xml:space="preserve">10</w:t>
+@@ 113 1
+<w:t xml:space="preserve">10</w:t>
+--- !office < hn-long-clip
+@@ 12 5
+l 317.57 = 104.07 = 0
+@@ 18 1
+l 324.53 = 321.67 = 0
+
+=== hn-num-ovf
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hn-long-ovf
+@@ 47 1
+<w:t xml:space="preserve">10</w:t>
+@@ 113 1
+<w:t xml:space="preserve">10</w:t>
+--- !office = hn-num-clip
+
+=== hn-two-clip
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hn-num-clip
+@@ 47 1
+<w:t xml:space="preserve">10 20</w:t>
+@@ 113 1
+<w:t xml:space="preserve">10 20</w:t>
+--- !office < hn-num-clip
+@@ 13 0
+l 327.41 = 104.03 = 2
+l 337.37 = 104.07 = 0
+
+=== hn-two-ovf
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hn-num-ovf
+@@ 47 1
+<w:t xml:space="preserve">10 20</w:t>
+@@ 113 1
+<w:t xml:space="preserve">10 20</w:t>
+--- !office = hn-two-clip
+
+=== ho-body-none-behind
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hn-two-ovf
+@@ 6 0
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@+ 155 4
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 9 2
+<wp:positionH relativeFrom="column">
+<wp:posOffset>0</wp:posOffset>
+@@ 12 2
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>76200</wp:posOffset>
+@@ 15 1
+<wp:extent cx="3810000" cy="325120"/>
+@@ 18 1
+<wp:docPr id="20" name="obj20"/>
+@@ 23 2
+<wps:cNvPr id="21" name="f21"/>
+<wps:cNvSpPr txBox="1"/>
+@@ 28 1
+<a:ext cx="3810000" cy="325120"/>
+@@ 33 0
+<a:solidFill>
+<a:srgbClr val="FFFFFF"/>
+</a:solidFill>
+@@ 41 1
+<w:spacing w:after="0"/>
+@@ 45 1
+<w:color w:val="000000"/>
+<w:sz w:val="28"/>
+@@ 47 1
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+@@ 52 1
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0">
+@@ 62 52
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 116 12
+<w:p>
+@@ 129 1
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 127.21 11.04 CabHxg
+l 102.62 = 147.26 14.04 TituloHxg
+l 81.12 = 135.25 11.04 AntesHxg
+l 93.86 = 141.99 = AncoraHxg
+l 106.46 = 141.25 = DepoisHxg
+l 119.18 = 146.31 = Corpo1Hxg
+l 131.78 = = = Corpo2Hxg
+l 144.38 = = = Corpo3Hxg
+l 157.1 = = = Corpo4Hxg
+l 169.7 = = = Corpo5Hxg
+l 182.42 = = = Corpo6Hxg
+o path 85.05 89.5 385.05 115.1 FFFFFF
+
+=== ho-body-none-front
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ho-body-none-behind
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- !office < ho-body-none-behind
+@@ 4 2
+l 81.12 = 135.25 = AntesHxg
+@@ 14 0
+l 102.62 = 147.26 14.04 TituloHxg
+
+=== ho-body-sq-behind
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ho-body-none-behind
+@@ 22 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office < ho-body-none-front
+@@ 5 4
+l 93.86 394.15 451.04 = AncoraHxg
+l 106.46 = 450.3 = DepoisHxg
+l 119.18 = 455.36 = Corpo1Hxg
+l 131.78 85.1 146.31 = Corpo2Hxg
+
+=== ho-body-sq-front
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ho-body-none-front
+@@ 22 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office = ho-body-sq-behind
+
+=== ho-body-tb-behind
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ho-body-sq-behind
+@@ 22 1
+<wp:wrapTopAndBottom/>
+--- !office < ho-body-sq-behind
+@@ 5 8
+l 125.42 = 141.99 = AncoraHxg
+l 138.14 = 141.25 = DepoisHxg
+l 150.74 = 146.31 = Corpo1Hxg
+l 163.34 = = = Corpo2Hxg
+l 176.06 = = = Corpo3Hxg
+l 188.66 = = = Corpo4Hxg
+l 201.38 = = = Corpo5Hxg
+l 213.98 = = = Corpo6Hxg
+
+=== ho-body-tb-front
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ho-body-sq-front
+@@ 22 1
+<wp:wrapTopAndBottom/>
+--- !office = ho-body-tb-behind
+
+=== ho-body-tight-behind
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ho-body-tb-behind
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="132" y="0"/>
+<wp:lineTo x="132" y="20250"/>
+<wp:lineTo x="21382" y="20250"/>
+<wp:lineTo x="21382" y="0"/>
+<wp:lineTo x="132" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+--- !office < ho-body-sq-behind
+@@ 5 3
+l 93.86 391.03 447.92 = AncoraHxg
+l 106.46 = 447.18 = DepoisHxg
+l 119.18 = 452.24 = Corpo1Hxg
+
+=== ho-body-tight-front
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ho-body-tight-behind
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- !office = ho-body-tight-behind
+
+=== ho14-body-sq-behind
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = ho-body-sq-behind
+--- !office < ho-body-sq-behind
+@@ 4 1
+l 102.62 = 147.26 14.04 TituloHxg
+l 81.12 = 135.25 11.04 AntesHxg
+@@ 13 1
+
+=== ho14-body-tb-behind
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = ho-body-tb-behind
+--- !office < ho-body-tb-behind
+@@ 4 1
+l 102.62 = 147.26 14.04 TituloHxg
+l 81.12 = 135.25 11.04 AntesHxg
+@@ 13 1
+
+=== hz-body-tbbehind-hi
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ho-body-none-behind
+@@ 6 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+@+ 15 2
+<wp:positionV relativeFrom="page">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="7556500" cy="1190625"/>
+@+ 21 2
+<wp:docPr id="10" name="obj10"/>
+@+ 24 2
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="11" name="img11"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+@+ 31 2
+<a:ext cx="7556500" cy="1190625"/>
+@+ 34 4
+</pic:spPr>
+</pic:pic>
+@+ 65 4
+@@ 8 2
+@@ 14 2
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1270000</wp:posOffset>
+@@ 17 2
+<wp:positionV relativeFrom="page">
+<wp:posOffset>508000</wp:posOffset>
+@@ 20 1
+<wp:extent cx="6216650" cy="325120"/>
+@@ 33 1
+<a:ext cx="6216650" cy="325120"/>
+@@ 39 1
+<a:srgbClr val="00C000"/>
+@@ 53 1
+<w:color w:val="FF0000"/>
+@@ 72 5
+--- !office < hn-two-clip
+@@ 4 1
+l 53.04 99.98 162.14 14.04 TituloHxg #FF0000
+l 81.12 85.1 141.99 11.04 AncoraHxg
+@@ 11 7
+o path 100 40 589.5 65.6 00C000
+o image 0 0 595 93.75
+
+=== hz-body-tbbehind-lo
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hz-body-tbbehind-hi
+@@ 7 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 50 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+--- !office = hz-body-tbbehind-hi
+
+=== hz-body-tbbehind-tb
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hz-body-tbbehind-hi
+@@ 53 1
+<wp:posOffset>3810000</wp:posOffset>
+@@ 56 1
+<wp:posOffset>762000</wp:posOffset>
+@@ 58 1
+<wp:extent cx="3676650" cy="325120"/>
+@@ 60 1
+<wp:wrapTopAndBottom/>
+@@ 71 1
+<a:ext cx="3676650" cy="325120"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 127.21 11.04 CabHxg
+l 95.9 = 141.99 = AncoraHxg
+l 108.62 = 146.31 = Corpo1Hxg
+l 121.22 = = = Corpo2Hxg
+l 133.94 = = = Corpo3Hxg
+l 146.54 = = = Corpo4Hxg
+l 159.14 = = = Corpo5Hxg
+l 171.86 = = = Corpo6Hxg
+l 73.08 300.05 362.21 14.04 TituloHxg #FF0000
+o image 0 0 595 93.75
+o path 300 60 589.5 85.6 00C000
+
+=== hz-body-tbbehind-through
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hz-body-tbbehind-tb
+@@ 56 1
+<wp:posOffset>508000</wp:posOffset>
+@@ 60 1
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="132" y="0"/>
+<wp:lineTo x="132" y="20250"/>
+<wp:lineTo x="21382" y="20250"/>
+<wp:lineTo x="21382" y="0"/>
+<wp:lineTo x="132" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+--- !office < hn-two-clip
+@@ 11 7
+l 53.04 300.05 362.21 14.04 TituloHxg #FF0000
+o image 0 0 595 93.75
+o path 300 40 589.5 65.6 00C000
+
+=== hz-body-tbbehind-tight-lo
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hz-body-tbbehind-lo
+@@ 53 1
+<wp:posOffset>3810000</wp:posOffset>
+@@ 58 1
+<wp:extent cx="3676650" cy="325120"/>
+@@ 60 1
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="132" y="0"/>
+<wp:lineTo x="132" y="20250"/>
+<wp:lineTo x="21382" y="20250"/>
+<wp:lineTo x="21382" y="0"/>
+<wp:lineTo x="132" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+@@ 71 1
+<a:ext cx="3676650" cy="325120"/>
+--- !office < hz-body-tbbehind-through
+@@ 12 1
+@@ 14 0
+o image 0 0 595 93.75
+
+=== hz-body-tbbehind-tight
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hz-body-tbbehind-through
+@@ 60 1
+<wp:wrapTight wrapText="bothSides">
+@@ 68 1
+</wp:wrapTight>
+--- !office = hz-body-tbbehind-through
+
+=== hz-full
+--- word/headerdefault.xml < hg-full
+@@ 134 1
+<a:solidFill>
+<a:srgbClr val="00C000"/>
+</a:solidFill>
+@@ 147 1
+<w:color w:val="FF0000"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hg-notitle-noind
+@@ 4 0
+l 49.92 72.02 134.18 = TituloHxg #FF0000
+@@ 12 0
+o path 72.05 36.9 561.55 62.5 00C000
+
+=== hz-hdr-grp-tbbehind
+--- word/headerdefault.xml < hz-full
+@@ 6 1
+@@ 20 1
+<wp:wrapNone/>
+@@ 102 2
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1270000</wp:posOffset>
+@@ 105 2
+<wp:positionV relativeFrom="page">
+<wp:posOffset>508000</wp:posOffset>
+@@ 110 9
+<wp:wrapNone/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hn-field-ftr
+@@ 3 3
+l 53.04 99.98 162.14 14.04 TituloHxg #FF0000
+l 35.28 39 101.13 = FaixaHxg #FFFFFF
+@@ 12 1
+o path 100 40 589.5 65.6 00C000
+o image 0 0 595 93.75
+o image 39 22.2 503.76 49.56
+
+=== hz-hdr-picbehind-hi
+--- word/headerdefault.xml < hz-hdr-grp-tbbehind
+@@ 9 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 11
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+@@ 48 1
+<a:ext cx="7556500" cy="1190625"/>
+@@ 55 37
+@@ 99 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hz-hdr-grp-tbbehind
+@@ 4 1
+@@ 11 1
+@@ 13 1
+o path 100 40 589.5 65.6 00C000
+
+=== hz-hdr-picbehind-lo
+--- word/headerdefault.xml < hz-hdr-picbehind-hi
+@@ 9 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 52 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office = hz-hdr-picbehind-hi
+
+=== hz-hdr-tbbehind-first
+--- word/headerdefault.xml < hz-hdr-picbehind-hi
+@@ 12 43
+@@ 105 0
+@+ 45 10
+@+ 12 33
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hz-hdr-grp-tbbehind
+@@ 4 1
+@@ 13 1
+
+=== hz-hdr-tbbehind-hi
+--- word/headerdefault.xml < hz-hdr-tbbehind-first
+@@ 9 0
+@+ 69 41
+<w:r>
+<w:drawing>
+@@ 62 43
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office = hz-hdr-tbbehind-first
+
+=== hz-hdr-tbbehind-lo
+--- word/headerdefault.xml < hz-hdr-tbbehind-hi
+@@ 9 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 52 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office = hz-hdr-tbbehind-first
+
+=== hz-hdr-tbbehind-square
+--- word/headerdefault.xml < hz-hdr-tbbehind-hi
+@@ 55 1
+<wp:posOffset>3810000</wp:posOffset>
+@@ 60 1
+<wp:extent cx="3676650" cy="325120"/>
+@@ 62 1
+<wp:wrapSquare wrapText="bothSides"/>
+@@ 73 1
+<a:ext cx="3676650" cy="325120"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hz-hdr-picbehind-hi
+@@ 3 1
+l 53.04 300.05 362.21 14.04 TituloHxg #FF0000
+@@ 11 1
+o path 300 40 589.5 65.6 00C000
+
+=== hz-hdr-tbbehind-tb
+--- word/headerdefault.xml < hz-hdr-tbbehind-square
+@@ 58 1
+<wp:posOffset>762000</wp:posOffset>
+@@ 62 1
+<wp:wrapTopAndBottom/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hz-body-tbbehind-tb
+@@ 3 8
+@@ 12 0
+l 95.9 85.1 146.31 11.04 Corpo1Hxg
+l 108.62 = = = Corpo2Hxg
+l 121.22 = = = Corpo3Hxg
+l 133.94 = = = Corpo4Hxg
+l 146.54 = = = Corpo5Hxg
+l 159.14 = = = Corpo6Hxg
+
+=== hz-hdr-tbbehind-through
+--- word/headerdefault.xml < hz-hdr-tbbehind-square
+@@ 62 1
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="132" y="0"/>
+<wp:lineTo x="132" y="20250"/>
+<wp:lineTo x="21382" y="20250"/>
+<wp:lineTo x="21382" y="0"/>
+<wp:lineTo x="132" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office = hz-hdr-tbbehind-square
+
+=== hz-hdr-tbbehind-tight-lo
+--- word/headerdefault.xml < hz-hdr-tbbehind-lo
+@@ 55 1
+<wp:posOffset>3810000</wp:posOffset>
+@@ 60 1
+<wp:extent cx="3676650" cy="325120"/>
+@@ 62 1
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="132" y="0"/>
+<wp:lineTo x="132" y="20250"/>
+<wp:lineTo x="21382" y="20250"/>
+<wp:lineTo x="21382" y="0"/>
+<wp:lineTo x="132" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+@@ 73 1
+<a:ext cx="3676650" cy="325120"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office < hz-hdr-tbbehind-square
+@@ 10 1
+@@ 12 0
+o image 0 0 595 93.75
+
+=== hz-hdr-tbbehind-tight
+--- word/headerdefault.xml < hz-hdr-tbbehind-through
+@@ 62 1
+<wp:wrapTight wrapText="bothSides">
+@@ 70 1
+</wp:wrapTight>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hg-full-2p
+--- !office = hz-hdr-tbbehind-square
+
+=== hz14-body-tbbehind-tight
+--- word/headerdefault.xml = hn-long-clip
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hz-body-tbbehind-tight
+--- !office < hz-body-tbbehind-hi
+@@ 4 1
+l 53.04 300.05 362.21 14.04 TituloHxg #FF0000
+@@ 12 1
+o path 300 40 589.5 65.6 00C000
+
+=== hz14-full
+--- word/headerdefault.xml = hz-full
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hg-full-2p
+--- !office
+look
+page 595.32 841.92
+l 49.92 72.02 134.18 14.04 TituloHxg #FF0000
+l 35.4 39 101.13 = FaixaHxg #FFFFFF
+l 104.06 85.1 146.31 11.04 Corpo1Hxg
+l 116.78 = = = Corpo2Hxg
+l 129.38 = = = Corpo3Hxg
+l 141.98 = = = Corpo4Hxg
+l 154.7 = = = Corpo5Hxg
+l 167.3 = = = Corpo6Hxg
+o path 72.05 36.9 561.55 62.5 00C000
+o image 0 0 595 93.75
+o image 39 22.2 503.76 49.56
+
+=== hz14-hdr-tbbehind-tight
+--- word/headerdefault.xml = hz-hdr-tbbehind-tight
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hg-full-2p
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hg-full-2p
+--- !office = hz-hdr-tbbehind-tight-lo

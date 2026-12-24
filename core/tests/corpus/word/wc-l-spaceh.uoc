@@ -1,0 +1,485 @@
+uo-corpus 1
+
+=== spaceh-carlito
+@ needs-font MS Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-8
+@@ 6 3
+<w:rFonts w:ascii="Carlito" w:hAnsi="Carlito" w:cs="Carlito"/>
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+</w:rPr>
+<w:t xml:space="preserve">inicio Hxg</w:t>
+</w:r>
+</w:p>
+@+ 4 6
+<w:t xml:space="preserve">meio Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+@+ 14 5
+<w:t xml:space="preserve">Hxg fim</w:t>
+@+ 11 8
+<w:t xml:space="preserve">ref Hxg</w:t>
+@+ 34 8
+<w:t xml:space="preserve">final Hxg</w:t>
+@+ 20 8
+@+ 35 16
+@+ 19 7
+<w:t xml:space="preserve"> </w:t>
+@+ 27 31
+@+ 83 2
+@+ 60 23
+<w:t xml:space="preserve"> </w:t>
+@+ 84 31
+@+ 140 2
+@+ 117 23
+<w:t xml:space="preserve"> </w:t>
+@+ 141 31
+@+ 197 2
+@+ 174 23
+<w:t xml:space="preserve"> </w:t>
+@+ 198 31
+@+ 254 2
+@+ 231 23
+<w:t xml:space="preserve"> </w:t>
+@+ 255 31
+@+ 311 2
+@+ 288 23
+<w:t xml:space="preserve"> </w:t>
+@+ 312 31
+@+ 368 2
+@+ 345 23
+<w:t xml:space="preserve"> </w:t>
+@+ 369 31
+@+ 425 2
+@+ 402 23
+<w:t xml:space="preserve"> </w:t>
+@+ 426 31
+@+ 482 2
+@+ 459 23
+<w:t xml:space="preserve"> </w:t>
+@+ 483 31
+@+ 539 2
+@+ 516 23
+<w:t xml:space="preserve"> </w:t>
+@+ 540 31
+@+ 596 2
+@+ 573 23
+<w:t xml:space="preserve"> </w:t>
+@+ 597 31
+@+ 653 2
+@+ 630 23
+<w:t xml:space="preserve">​</w:t>
+@+ 654 31
+@+ 710 2
+@+ 687 23
+<w:t xml:space="preserve"> </w:t>
+@+ 711 31
+@+ 767 2
+@+ 744 23
+<w:t xml:space="preserve"> </w:t>
+@+ 768 31
+@+ 824 2
+@+ 801 23
+<w:t xml:space="preserve">　</w:t>
+@+ 825 31
+@+ 881 2
+@+ 890 10
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !glyphs
+page
+inicioHxg 85.1 205 468 204 383 205 682 563 395
+meioHxgHxgfim 85.1 720 444 204 683 563 395 879 552 395 624 274 207
+refHxg 85.1 315 441 478 566 395
+finalHxg 85.1 275 207 466 431 411 560 397
+refHxg 85.1 315 441 478 566 395
+meioHxgHxgfim 85.1 720 444 204 683 563 395 1431 552 395 624 274 207
+@+ 4 3
+meioHxgHxgfim 85.1 720 444 204 683 563 395 2427 552 395 623 275 207
+@+ 8 3
+meioHxgHxgfim 85.1 720 444 204 683 563 395 1419 563 396 623 275 207
+@+ 12 3
+meioHxgHxgfim 85.1 720 444 204 683 563 395 2235 563 396 623 275 207
+@+ 16 3
+meioHxgHxgfim 85.1 720 444 204 683 563 395 1023 563 395 624 275 207
+@+ 20 3
+@+ 3 4
+meioHxgHxgfim 85.1 720 444 204 683 563 395 723 563 395 624 275 207
+@+ 28 3
+meioHxgHxgfim 85.1 720 444 204 683 563 395 1503 563 396 623 275 207
+@+ 32 3
+meioHxgHxgfim 85.1 720 444 204 683 563 395 855 563 395 624 275 207
+@+ 36 3
+meioHxgHxgfim 85.1 720 444 204 683 563 395 819 563 396 623 275 207
+@+ 40 3
+page
+meioHxgHxgfim 85.1 720 444 204 683 563 395 675 563 396 623 275 207
+@+ 44 3
+meioHxgHxgfim 85.1 720 444 204 683 563 395 423 563 395 624 275 207
+@+ 24 7
+meioHxgHxgfim 85.1 720 444 204 683 563 395 867 563 395 624 275 207
+@+ 8 7
+--- !office
+look
+page 595.32 841.92
+l 79.44 85.1 120.23 9 inicioHxg
+l 90.5 = 151.12 = meioHxgHxgfim
+l 101.42 = 111.12 = refHxg
+l 112.46 = 116.65 = finalHxg
+l 123.38 = 111.12 = refHxg
+l 144.74 = 156.63 = meioHxgHxgfim
+l 158.78 = 111.12 = refHxg
+l 180.14 = 116.65 = finalHxg
+l 194.18 = 111.12 = refHxg
+l 215.54 = 166.6 = meioHxgHxgfim
+l 229.58 = 111.12 = refHxg
+l 250.94 = 116.65 = finalHxg
+l 265.01 = 111.12 = refHxg
+l 276.05 = 156.63 = meioHxgHxgfim
+l 286.97 = 111.12 = refHxg
+l 298.01 = 116.65 = finalHxg
+l 308.93 = 111.12 = refHxg
+l 319.97 = 164.79 = meioHxgHxgfim
+l 331.01 = 111.12 = refHxg
+l 341.93 = 116.65 = finalHxg
+l 352.97 = 111.12 = refHxg
+l 374.33 = 152.67 = meioHxgHxgfim
+l 388.37 = 111.12 = refHxg
+l 409.73 = 116.65 = finalHxg
+l 423.77 = 111.12 = refHxg
+l 434.69 = 151.12 = meioHxgHxgfim
+l 445.75 = 111.12 = refHxg
+l 456.67 = 116.65 = finalHxg
+l 467.71 = 111.12 = refHxg
+l 489.07 = 149.67 = meioHxgHxgfim
+l 503.11 = 111.12 = refHxg
+l 524.47 = 116.65 = finalHxg
+l 538.51 = 111.12 = refHxg
+l 559.87 = 157.47 = meioHxgHxgfim
+l 573.91 = 111.12 = refHxg
+l 595.27 = 116.65 = finalHxg
+l 609.31 = 111.12 = refHxg
+l 630.7 = 150.99 = meioHxgHxgfim
+l 644.74 = 111.12 = refHxg
+l 666.1 = 116.65 = finalHxg
+l 680.14 = 111.12 = refHxg
+l 701.5 = 150.63 = meioHxgHxgfim
+l 715.54 = 111.12 = refHxg
+l 736.9 = 116.65 = finalHxg
+l 750.94 = 111.12 = refHxg
+page 595.32 841.92
+l 89.78 = 149.19 = meioHxgHxgfim
+l 103.82 = 111.12 = refHxg
+l 125.18 = 116.65 = finalHxg
+l 139.22 = 111.12 = refHxg
+l 150.26 = 146.67 = meioHxgHxgfim
+l 161.3 = 111.12 = refHxg
+l 172.22 = 116.65 = finalHxg
+l 183.26 = 111.12 = refHxg
+l 204.62 = 151.12 = meioHxgHxgfim
+l 218.66 = 111.12 = refHxg
+l 240.02 = 116.65 = finalHxg
+l 254.06 = 111.12 = refHxg
+l 275.45 = 151.11 = meioHxgHxgfim
+l 289.49 = 111.12 = refHxg
+l 310.85 = 116.65 = finalHxg
+l 324.89 = 111.12 = refHxg
+l 335.81 = 166.6 = meioHxgHxgfim
+l 346.85 = 111.12 = refHxg
+l 357.77 = 116.65 = finalHxg
+l 368.81 = 111.12 = refHxg
+
+=== spaceh-liberationsans
+@ needs-font MS Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-3
+@@ 7 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < spaceh-carlito
+@@ 83 1
+<w:t xml:space="preserve"> </w:t>
+@@ 115 1
+<w:t xml:space="preserve"> </w:t>
+@@ 140 1
+<w:t xml:space="preserve"> </w:t>
+@@ 172 1
+<w:t xml:space="preserve"> </w:t>
+@@ 197 1
+<w:t xml:space="preserve"> </w:t>
+@@ 229 1
+<w:t xml:space="preserve"> </w:t>
+@@ 254 1
+<w:t xml:space="preserve"> </w:t>
+@@ 286 1
+<w:t xml:space="preserve"> </w:t>
+@@ 311 1
+<w:t xml:space="preserve"> </w:t>
+@@ 343 1
+<w:t xml:space="preserve"> </w:t>
+@@ 368 1
+<w:t xml:space="preserve"> </w:t>
+@@ 400 1
+<w:t xml:space="preserve"> </w:t>
+@@ 425 1
+<w:t xml:space="preserve"> </w:t>
+@@ 457 1
+<w:t xml:space="preserve"> </w:t>
+@@ 482 1
+<w:t xml:space="preserve"> </w:t>
+@@ 514 1
+<w:t xml:space="preserve"> </w:t>
+@@ 539 1
+<w:t xml:space="preserve"> </w:t>
+@@ 571 1
+<w:t xml:space="preserve"> </w:t>
+@@ 596 1
+<w:t xml:space="preserve"> </w:t>
+@@ 628 1
+<w:t xml:space="preserve"> </w:t>
+@@ 653 1
+<w:t xml:space="preserve"> </w:t>
+@@ 685 1
+<w:t xml:space="preserve"> </w:t>
+@@ 710 1
+<w:t xml:space="preserve"> </w:t>
+@@ 742 1
+<w:t xml:space="preserve"> </w:t>
+@@ 767 1
+<w:t xml:space="preserve">​</w:t>
+@@ 799 1
+<w:t xml:space="preserve">​</w:t>
+@@ 824 1
+<w:t xml:space="preserve"> </w:t>
+@@ 856 1
+<w:t xml:space="preserve"> </w:t>
+--- !glyphs
+page
+inicioHxg 85.1 204 503 203 444 203 754 638 455
+meioHxgHxgfim 85.1 756 503 203 742 650 456 1058 650 442 753 253 192
+refHxg 85.1 300 503 503 650 454
+finalHxg 85.1 251 205 503 503 442 650 455
+refHxg 85.1 300 503 503 650 454
+@+ 3 4
+meioHxgHxgfim 85.1 756 503 203 742 650 456 1502 650 453 743 253 191
+@+ 8 3
+meioHxgHxgfim 85.1 756 503 203 742 650 456 2498 650 453 754 242 203
+@+ 12 3
+meioHxgHxgfim 85.1 756 503 203 742 650 456 1610 650 453 754 242 203
+@+ 12 7
+meioHxgHxgfim 85.1 756 503 203 742 650 456 1166 650 453 744 250 205
+@+ 24 3
+meioHxgHxgfim 85.1 756 503 203 742 650 456 998 650 453 754 242 203
+@+ 28 3
+meioHxgHxgfim 85.1 756 503 203 742 650 456 842 636 456 753 242 203
+@+ 16 7
+@+ 7 4
+meioHxgHxgfim 85.1 756 503 203 742 650 456 902 650 453 743 253 191
+@+ 44 2
+page
+refHxg 85.1 300 503 503 650 454
+meioHxgHxgfim 85.1 756 503 203 742 650 456 674 636 456 753 242 203
+@+ 44 3
+meioHxgHxgfim 85.1 756 503 203 742 650 456 506 636 456 753 253 192
+@+ 44 6
+@+ 22 5
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 123.57 9 inicioHxg
+l 89.66 = 158.58 = meioHxgHxgfim
+l 99.98 = 113.62 = refHxg
+l 110.3 = 119.62 = finalHxg
+l 120.62 = 113.62 = refHxg
+l 141.38 = 158.58 = meioHxgHxgfim
+l 153.98 = 113.62 = refHxg
+l 174.74 = 119.62 = finalHxg
+l 187.34 = 113.62 = refHxg
+l 208.1 = 163.03 = meioHxgHxgfim
+l 220.7 = 113.62 = refHxg
+l 241.46 = 119.62 = finalHxg
+l 254.06 = 113.62 = refHxg
+l 274.85 = 173.1 = meioHxgHxgfim
+l 287.45 = 113.62 = refHxg
+l 308.21 = 119.62 = finalHxg
+l 320.81 = 113.62 = refHxg
+l 331.13 = 164.23 = meioHxgHxgfim
+l 341.45 = 113.62 = refHxg
+l 351.77 = 119.62 = finalHxg
+l 362.21 = 113.62 = refHxg
+l 372.53 = 173.1 = meioHxgHxgfim
+l 382.85 = 113.62 = refHxg
+l 393.17 = 119.62 = finalHxg
+l 403.61 = 113.62 = refHxg
+l 424.37 = 159.79 = meioHxgHxgfim
+l 436.97 = 113.62 = refHxg
+l 457.63 = 119.62 = finalHxg
+l 470.23 = 113.62 = refHxg
+l 480.67 = 158.1 = meioHxgHxgfim
+l 490.99 = 113.62 = refHxg
+l 501.31 = 119.62 = finalHxg
+l 511.63 = 113.62 = refHxg
+l 532.39 = 156.43 = meioHxgHxgfim
+l 544.99 = 113.62 = refHxg
+l 565.75 = 119.62 = finalHxg
+l 578.35 = 113.62 = refHxg
+l 599.11 = 164.23 = meioHxgHxgfim
+l 611.71 = 113.62 = refHxg
+l 632.5 = 119.62 = finalHxg
+l 645.1 = 113.62 = refHxg
+l 665.86 = 158.58 = meioHxgHxgfim
+l 678.46 = 113.62 = refHxg
+l 699.22 = 119.62 = finalHxg
+l 711.82 = 113.62 = refHxg
+l 732.58 = 157.03 = meioHxgHxgfim
+l 745.18 = 113.62 = refHxg
+l 765.94 = 119.62 = finalHxg
+page 595.32 841.92
+l 79.2 = 113.62 = refHxg
+l 99.98 = 154.75 = meioHxgHxgfim
+l 112.58 = 113.62 = refHxg
+l 133.34 = 119.62 = finalHxg
+l 145.94 = 113.62 = refHxg
+l 156.26 = 153.06 = meioHxgHxgfim
+l 166.7 = 113.62 = refHxg
+l 177.02 = 119.62 = finalHxg
+l 187.34 = 113.62 = refHxg
+l 208.1 = 157.03 = meioHxgHxgfim
+@+ 13 3
+l 264.41 = 173.1 = meioHxgHxgfim
+l 274.73 = 113.62 = refHxg
+l 285.17 = 119.62 = finalHxg
+l 295.49 = 113.62 = refHxg
+
+=== spaceh-liberationserif
+@ needs-font MS Mincho
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < spaceh-liberationsans
+@@ 6 1
+<w:rFonts w:ascii="Liberation Serif" w:hAnsi="Liberation Serif" w:cs="Liberation Serif"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = spaceh-liberationsans
+--- !glyphs
+page
+inicioHxg 85.1 251 457 250 400 250 682 636 456
+meioHxgHxgfim 85.1 696 396 250 684 650 454 962 636 456 670 300 250
+refHxg 85.1 300 396 528 649 454
+finalHxg 85.1 300 250 458 396 478 650 442
+refHxg 85.1 300 396 528 649 454
+@+ 3 4
+meioHxgHxgfim 85.1 696 396 250 684 650 454 1454 650 442 682 300 250
+@+ 8 3
+meioHxgHxgfim 85.1 696 396 250 684 650 454 2462 636 456 671 300 250
+@+ 8 8
+@+ 20 3
+meioHxgHxgfim 85.1 696 396 250 684 650 454 1118 650 453 671 300 250
+@+ 4 7
+meioHxgHxgfim 85.1 696 396 250 684 650 454 794 636 456 682 288 250
+@+ 16 7
+@+ 31 4
+meioHxgHxgfim 85.1 696 396 250 684 650 454 854 650 442 682 300 250
+@+ 44 2
+page
+refHxg 85.1 300 396 528 649 454
+meioHxgHxgfim 85.1 696 396 250 684 650 454 626 636 456 682 300 250
+@+ 44 3
+meioHxgHxgfim 85.1 696 396 250 684 650 454 458 650 442 682 300 250
+@+ 44 6
+@+ 22 5
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 123.25 9 inicioHxg
+l 89.66 = 156 = meioHxgHxgfim
+l 99.98 = 112.7 = refHxg
+l 110.3 = 119.17 = finalHxg
+l 120.62 = 112.7 = refHxg
+l 141.26 = 156 = meioHxgHxgfim
+l 153.98 = 112.7 = refHxg
+l 174.62 = 119.17 = finalHxg
+l 187.34 = 112.7 = refHxg
+l 207.98 = 161.04 = meioHxgHxgfim
+l 220.7 = 112.7 = refHxg
+l 241.34 = 119.17 = finalHxg
+l 254.06 = 112.7 = refHxg
+l 274.73 = 171.01 = meioHxgHxgfim
+l 287.45 = 112.7 = refHxg
+l 308.09 = 119.17 = finalHxg
+l 320.81 = 112.7 = refHxg
+l 331.13 = 161.04 = meioHxgHxgfim
+l 341.45 = 112.7 = refHxg
+l 351.77 = 119.17 = finalHxg
+l 362.21 = 112.7 = refHxg
+l 372.53 = 171.01 = meioHxgHxgfim
+l 382.85 = 112.7 = refHxg
+l 393.17 = 119.17 = finalHxg
+l 403.61 = 112.7 = refHxg
+l 424.25 = 157.68 = meioHxgHxgfim
+l 436.97 = 112.7 = refHxg
+l 457.51 = 119.17 = finalHxg
+l 470.23 = 112.7 = refHxg
+l 480.67 = 156 = meioHxgHxgfim
+l 490.99 = 112.7 = refHxg
+l 501.31 = 119.17 = finalHxg
+l 511.63 = 112.7 = refHxg
+l 532.27 = 154.32 = meioHxgHxgfim
+l 544.99 = 112.7 = refHxg
+l 565.63 = 119.17 = finalHxg
+l 578.35 = 112.7 = refHxg
+l 598.99 = 161.04 = meioHxgHxgfim
+l 611.71 = 112.7 = refHxg
+l 632.38 = 119.17 = finalHxg
+l 645.1 = 112.7 = refHxg
+l 665.74 = 156 = meioHxgHxgfim
+l 678.46 = 112.7 = refHxg
+l 699.1 = 119.17 = finalHxg
+l 711.82 = 112.7 = refHxg
+l 732.46 = 155.04 = meioHxgHxgfim
+l 745.18 = 112.7 = refHxg
+l 765.82 = 119.17 = finalHxg
+page 595.32 841.92
+l 79.2 = 112.7 = refHxg
+l 99.86 = 152.76 = meioHxgHxgfim
+l 112.58 = 112.7 = refHxg
+l 133.22 = 119.17 = finalHxg
+l 145.94 = 112.7 = refHxg
+l 156.26 = 151.08 = meioHxgHxgfim
+l 166.7 = 112.7 = refHxg
+l 177.02 = 119.17 = finalHxg
+l 187.34 = 112.7 = refHxg
+l 207.98 = 155.04 = meioHxgHxgfim
+@+ 13 3
+l 264.41 = 171.01 = meioHxgHxgfim
+l 274.73 = 112.7 = refHxg
+l 285.17 = 119.17 = finalHxg
+l 295.49 = 112.7 = refHxg

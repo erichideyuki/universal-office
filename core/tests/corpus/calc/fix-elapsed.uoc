@@ -1,0 +1,615 @@
+uo-corpus 1
+
+=== TEXT
+--- !cases
+1	=TEXT(-0.5,"[h]:mm")	#VALUE!
+2	=TEXT(-0.5,"[mm]")	"-720"
+3	=TEXT(-0.5,"[h] ""x"" h")	"-12 x 12"
+4	=TEXT(-1.25,"[ss]")	"-108000"
+5	=TEXT(-0.5,"mm:ss [h]")	#VALUE!
+6	=TEXT(-0.5,"""a""[h]")	"-a12"
+7	=TEXT(-0.5,"[h];[m]")	"720"
+8	=TEXT(-0.5,"[h];""neg""")	"neg"
+9	=TEXT(3.14159,"[hh]")	"75"
+10	=TEXT(3.14159,"s:m"" @ hour ""[hh]")	"53:23 @ hour 1293"
+11	=TEXT(3.14159,"[m]")	"4523"
+12	=TEXT(3.14159,"s [m]")	"53 77581"
+13	=TEXT(3.14159,"[mm]")	"4523"
+14	=TEXT(0,"[hh]")	"00"
+15	=TEXT(0,"[m]")	"0"
+16	=TEXT(0,"s [m]")	"0 720"
+17	=TEXT(3.14159,"s:m [hh]")	"53:23 1293"
+18	=TEXT(3.14159,"s [hh]")	"53 1293"
+19	=TEXT(3.14159,"m [hh]")	"1 1293"
+20	=TEXT(3.14159,"h [hh]")	#VALUE!
+21	=TEXT(3.14159,"[hh] s")	"75 53"
+22	=TEXT(3.14159,"s [h]")	"53 1293"
+23	=TEXT(3.14159,"s [mm]")	"53 77581"
+24	=TEXT(3.14159,"ss [m]")	"53 77581"
+25	=TEXT(3.14159,"[h] h")	"75 75"
+26	=TEXT(3.14159,"[s] ss")	"271433 271433"
+27	=TEXT(3.14159,"[m] m")	"4523 1"
+28	=TEXT(3.14159,"[m] mm")	"4523 01"
+29	=TEXT(3.14159,"h [m]")	#VALUE!
+30	=TEXT(1.75,"s [h]")	"0 12"
+31	=TEXT(0.123456,"s [h]")	"47 1130"
+32	=TEXT(10.9,"s [h]")	"0 12"
+33	=TEXT(0.000011574,"s [h]")	"1 35"
+34	=TEXT(0.5006932870370371,"s [h]")	"0 9"	=TEXT(0.500693287037037,"s [h]")	~=TEXTO(0,500693287037037;"s [h]")
+35	=TEXT(-0.123456,"s [h]")	#VALUE!
+36	=TEXT(1.75,"s [m]")	"0 720"
+37	=TEXT(0.123456,"s [m]")	"47 67821"
+38	=TEXT(10.9,"s [m]")	"0 720"
+39	=TEXT(0.000011574,"s [m]")	"1 2159"
+40	=TEXT(0.5006932870370371,"s [m]")	"0 576"	=TEXT(0.500693287037037,"s [m]")	~=TEXTO(0,500693287037037;"s [m]")
+41	=TEXT(-0.123456,"s [m]")	#VALUE!
+42	=TEXT(1.75,"s [s]")	#VALUE!
+43	=TEXT(0.123456,"s [s]")	#VALUE!
+44	=TEXT(10.9,"s [s]")	#VALUE!
+45	=TEXT(0.000011574,"s [s]")	#VALUE!
+46	=TEXT(0.5006932870370371,"s [s]")	#VALUE!	=TEXT(0.500693287037037,"s [s]")	~=TEXTO(0,500693287037037;"s [s]")
+47	=TEXT(-0.123456,"s [s]")	#VALUE!
+48	=TEXT(1.75,"m [h]")	"1 12"
+49	=TEXT(0.123456,"m [h]")	"1 1130"
+50	=TEXT(10.9,"m [h]")	"1 12"
+51	=TEXT(0.000011574,"m [h]")	"1 35"
+52	=TEXT(0.5006932870370371,"m [h]")	"1 9"	=TEXT(0.500693287037037,"m [h]")	~=TEXTO(0,500693287037037;"m [h]")
+53	=TEXT(-0.123456,"m [h]")	#VALUE!
+54	=TEXT(1.75,"d [h]")	"1 12"
+55	=TEXT(0.123456,"d [h]")	"0 1130"
+56	=TEXT(10.9,"d [h]")	"10 12"
+57	=TEXT(0.000011574,"d [h]")	"0 35"
+58	=TEXT(0.5006932870370371,"d [h]")	"0 9"	=TEXT(0.500693287037037,"d [h]")	~=TEXTO(0,500693287037037;"d [h]")
+59	=TEXT(-0.123456,"d [h]")	#VALUE!
+60	=TEXT(1.75,"aa [h]")	"00 12"
+61	=TEXT(0.123456,"aa [h]")	"00 1130"
+62	=TEXT(10.9,"aa [h]")	"00 12"
+63	=TEXT(0.000011574,"aa [h]")	"00 35"
+64	=TEXT(0.5006932870370371,"aa [h]")	"00 9"	=TEXT(0.500693287037037,"aa [h]")	~=TEXTO(0,500693287037037;"aa [h]")
+65	=TEXT(-0.123456,"aa [h]")	#VALUE!
+66	=TEXT(1.75,"s [hh]:mm")	"0 12:00"
+67	=TEXT(0.123456,"s [hh]:mm")	"47 1130:57"
+68	=TEXT(10.9,"s [hh]:mm")	"0 12:36"
+69	=TEXT(0.000011574,"s [hh]:mm")	"1 35:00"
+70	=TEXT(0.5006932870370371,"s [hh]:mm")	"0 09:01"	=TEXT(0.500693287037037,"s [hh]:mm")	~=TEXTO(0,500693287037037;"s [hh]:mm")
+71	=TEXT(-0.123456,"s [hh]:mm")	#VALUE!
+72	=TEXT(1.75,"[h] s [h]")	#VALUE!
+73	=TEXT(0.123456,"[h] s [h]")	#VALUE!
+74	=TEXT(10.9,"[h] s [h]")	#VALUE!
+75	=TEXT(0.000011574,"[h] s [h]")	#VALUE!
+76	=TEXT(0.5006932870370371,"[h] s [h]")	#VALUE!	=TEXT(0.500693287037037,"[h] s [h]")	~=TEXTO(0,500693287037037;"[h] s [h]")
+77	=TEXT(-0.123456,"[h] s [h]")	#VALUE!
+78	=TEXT(1.75,"[h] hh")	"42 42"
+79	=TEXT(0.123456,"[h] hh")	"2 02"
+80	=TEXT(10.9,"[h] hh")	"261 261"
+81	=TEXT(0.000011574,"[h] hh")	"0 00"
+82	=TEXT(0.5006932870370371,"[h] hh")	"12 12"	=TEXT(0.500693287037037,"[h] hh")	~=TEXTO(0,500693287037037;"[h] hh")
+83	=TEXT(-0.123456,"[h] hh")	"-2 02"
+84	=TEXT(1.75,"[s] s")	"151200 151200"
+85	=TEXT(0.123456,"[s] s")	"10667 10667"
+86	=TEXT(10.9,"[s] s")	"941760 941760"
+87	=TEXT(0.000011574,"[s] s")	"1 1"
+88	=TEXT(0.5006932870370371,"[s] s")	"43260 43260"	=TEXT(0.500693287037037,"[s] s")	~=TEXTO(0,500693287037037;"[s] s")
+89	=TEXT(-0.123456,"[s] s")	"-10667 10667"
+90	=TEXT(1.75,"[m] mm:ss")	"2520 01:00"
+91	=TEXT(0.123456,"[m] mm:ss")	"177 01:47"
+92	=TEXT(10.9,"[m] mm:ss")	"15696 01:00"
+93	=TEXT(0.000011574,"[m] mm:ss")	"0 01:01"
+94	=TEXT(0.5006932870370371,"[m] mm:ss")	"721 01:00"	=TEXT(0.500693287037037,"[m] mm:ss")	~=TEXTO(0,500693287037037;"[m] mm:ss")
+95	=TEXT(-0.123456,"[m] mm:ss")	#VALUE!
+96	=TEXT(1.75,"ss,00 [h]")	"00,00 12"
+97	=TEXT(0.123456,"ss,00 [h]")	"46,60 1448"
+98	=TEXT(10.9,"ss,00 [h]")	"00,00 12"
+99	=TEXT(0.000011574,"ss,00 [h]")	"01,00 11"
+100	=TEXT(0.5006932870370371,"ss,00 [h]")	"59,90 2172"	=TEXT(0.500693287037037,"ss,00 [h]")	~=TEXTO(0,500693287037037;"ss,00 [h]")
+101	=TEXT(-0.123456,"ss,00 [h]")	#VALUE!
+102	=TEXT(1.75,"h:mm [h]")	#VALUE!
+103	=TEXT(0.123456,"h:mm [h]")	#VALUE!
+104	=TEXT(10.9,"h:mm [h]")	#VALUE!
+105	=TEXT(0.000011574,"h:mm [h]")	#VALUE!
+106	=TEXT(0.5006932870370371,"h:mm [h]")	#VALUE!	=TEXT(0.500693287037037,"h:mm [h]")	~=TEXTO(0,500693287037037;"h:mm [h]")
+107	=TEXT(-0.123456,"h:mm [h]")	#VALUE!
+108	=TEXT(1.75,"mm [h]")	"01 12"
+109	=TEXT(0.123456,"mm [h]")	"01 1130"
+110	=TEXT(10.9,"mm [h]")	"01 12"
+111	=TEXT(0.000011574,"mm [h]")	"01 35"
+112	=TEXT(0.5006932870370371,"mm [h]")	"01 9"	=TEXT(0.500693287037037,"mm [h]")	~=TEXTO(0,500693287037037;"mm [h]")
+113	=TEXT(-0.123456,"mm [h]")	#VALUE!
+114	=TEXT(1.75,"[h]:mm h")	"42:00 12"
+115	=TEXT(0.123456,"[h]:mm h")	"2:57 1130"
+116	=TEXT(10.9,"[h]:mm h")	"261:36 12"
+117	=TEXT(0.000011574,"[h]:mm h")	"0:00 35"
+118	=TEXT(0.5006932870370371,"[h]:mm h")	"12:01 9"	=TEXT(0.500693287037037,"[h]:mm h")	~=TEXTO(0,500693287037037;"[h]:mm h")
+119	=TEXT(-0.123456,"[h]:mm h")	#VALUE!
+120	=TEXT(1.75,"[mm] h")	"00 12"
+121	=TEXT(0.123456,"[mm] h")	"57 1130"
+122	=TEXT(10.9,"[mm] h")	"36 12"
+123	=TEXT(0.000011574,"[mm] h")	"00 35"
+124	=TEXT(0.5006932870370371,"[mm] h")	"01 9"	=TEXT(0.500693287037037,"[mm] h")	~=TEXTO(0,500693287037037;"[mm] h")
+125	=TEXT(-0.123456,"[mm] h")	#VALUE!
+126	=TEXT(1.75,"[h] m")	"42 0"
+127	=TEXT(0.123456,"[h] m")	"2 57"
+128	=TEXT(10.9,"[h] m")	"261 36"
+129	=TEXT(0.000011574,"[h] m")	"0 0"
+130	=TEXT(0.5006932870370371,"[h] m")	"12 1"	=TEXT(0.500693287037037,"[h] m")	~=TEXTO(0,500693287037037;"[h] m")
+131	=TEXT(-0.123456,"[h] m")	#VALUE!
+132	=TEXT(1.75,"d h [h]")	#VALUE!
+133	=TEXT(0.123456,"d h [h]")	#VALUE!
+134	=TEXT(10.9,"d h [h]")	#VALUE!
+135	=TEXT(0.000011574,"d h [h]")	#VALUE!
+136	=TEXT(0.5006932870370371,"d h [h]")	#VALUE!	=TEXT(0.500693287037037,"d h [h]")	~=TEXTO(0,500693287037037;"d h [h]")
+137	=TEXT(-0.123456,"d h [h]")	#VALUE!
+138	=TEXT(1.75,"[h]:mm")	"42:00"
+139	=TEXT(0.123456,"[h]:mm")	"2:57"
+140	=TEXT(-1.75,"[h]:mm")	#VALUE!
+141	=TEXT(-0.123456,"[h]:mm")	#VALUE!
+142	=TEXT(0.5004,"[h]:mm")	"12:00"
+143	=TEXT(-1.75,"[h]:mm h")	#VALUE!
+144	=TEXT(0.5004,"[h]:mm h")	"12:00 841"
+145	=TEXT(1.75,"[h] h")	"42 42"
+146	=TEXT(0.123456,"[h] h")	"2 2"
+147	=TEXT(-1.75,"[h] h")	"-42 42"
+148	=TEXT(-0.123456,"[h] h")	"-2 2"
+149	=TEXT(0.5004,"[h] h")	"12 12"
+150	=TEXT(-1.75,"[h] m")	#VALUE!
+151	=TEXT(0.5004,"[h] m")	"12 0"
+152	=TEXT(1.75,"[h] s")	"42 0"
+153	=TEXT(0.123456,"[h] s")	"2 47"
+154	=TEXT(-1.75,"[h] s")	#VALUE!
+155	=TEXT(-0.123456,"[h] s")	#VALUE!
+156	=TEXT(0.5004,"[h] s")	"12 35"
+157	=TEXT(1.75,"[h]:mm:ss")	"42:00:00"
+158	=TEXT(0.123456,"[h]:mm:ss")	"2:57:47"
+159	=TEXT(-1.75,"[h]:mm:ss")	#VALUE!
+160	=TEXT(-0.123456,"[h]:mm:ss")	#VALUE!
+161	=TEXT(0.5004,"[h]:mm:ss")	"12:00:35"
+162	=TEXT(1.75,"[mm]:ss")	"2520:00"
+163	=TEXT(0.123456,"[mm]:ss")	"177:47"
+164	=TEXT(-1.75,"[mm]:ss")	#VALUE!
+165	=TEXT(-0.123456,"[mm]:ss")	#VALUE!
+166	=TEXT(0.5004,"[mm]:ss")	"720:35"
+167	=TEXT(1.75,"[ss]")	"151200"
+168	=TEXT(0.123456,"[ss]")	"10667"
+169	=TEXT(-1.75,"[ss]")	"-151200"
+170	=TEXT(-0.123456,"[ss]")	"-10667"
+171	=TEXT(0.5004,"[ss]")	"43235"
+172	=TEXT(1.75,"[h] d")	"42 1"
+173	=TEXT(0.123456,"[h] d")	"2 0"
+174	=TEXT(-1.75,"[h] d")	#VALUE!
+175	=TEXT(-0.123456,"[h] d")	#VALUE!
+176	=TEXT(0.5004,"[h] d")	"12 0"
+177	=TEXT(-1.75,"d [h]")	#VALUE!
+178	=TEXT(0.5004,"d [h]")	"0 841"
+179	=TEXT(-1.75,"s [h]")	#VALUE!
+180	=TEXT(0.5004,"s [h]")	"35 841"
+181	=TEXT(1.75,"[m] s")	"2520 0"
+182	=TEXT(0.123456,"[m] s")	"177 47"
+183	=TEXT(-1.75,"[m] s")	#VALUE!
+184	=TEXT(-0.123456,"[m] s")	#VALUE!
+185	=TEXT(0.5004,"[m] s")	"720 35"
+186	=TEXT(1.75,"[h]:mm:ss h")	"42:00:00 12"
+187	=TEXT(0.123456,"[h]:mm:ss h")	"2:57:47 1130"
+188	=TEXT(-1.75,"[h]:mm:ss h")	#VALUE!
+189	=TEXT(-0.123456,"[h]:mm:ss h")	#VALUE!
+190	=TEXT(0.5004,"[h]:mm:ss h")	"12:00:35 841"
+191	=TEXT(-1.75,"mm [h]")	#VALUE!
+192	=TEXT(0.5004,"mm [h]")	"01 841"
+193	=TEXT(1.75,"[s] ss")	"151200 151200"
+194	=TEXT(0.123456,"[s] ss")	"10667 10667"
+195	=TEXT(-1.75,"[s] ss")	"-151200 151200"
+196	=TEXT(-0.123456,"[s] ss")	"-10667 10667"
+197	=TEXT(0.5004,"[s] ss")	"43235 43235"
+198	=TEXT(-1.75,"[s] s")	"-151200 151200"
+199	=TEXT(0.5004,"[s] s")	"43235 43235"
+200	=TEXT(1.75,"[s] m")	"0 720"
+201	=TEXT(0.123456,"[s] m")	"47 67821"
+202	=TEXT(-1.75,"[s] m")	#VALUE!
+203	=TEXT(-0.123456,"[s] m")	#VALUE!
+204	=TEXT(0.5004,"[s] m")	"35 50486"
+205	=TEXT(1.75,"[s] h")	"0 12"
+206	=TEXT(0.123456,"[s] h")	"47 1130"
+207	=TEXT(-1.75,"[s] h")	#VALUE!
+208	=TEXT(-0.123456,"[s] h")	#VALUE!
+209	=TEXT(0.5004,"[s] h")	"35 841"
+210	=TEXT(1.75,"[m] h")	"0 12"
+211	=TEXT(0.123456,"[m] h")	"57 1130"
+212	=TEXT(-1.75,"[m] h")	#VALUE!
+213	=TEXT(-0.123456,"[m] h")	#VALUE!
+214	=TEXT(0.5004,"[m] h")	"0 841"
+215	=TEXT(1.75,"[h] mm")	"42 00"
+216	=TEXT(0.123456,"[h] mm")	"2 57"
+217	=TEXT(-1.75,"[h] mm")	#VALUE!
+218	=TEXT(-0.123456,"[h] mm")	#VALUE!
+219	=TEXT(0.5004,"[h] mm")	"12 00"
+220	=TEXT(1.75,"[h] [m]")	#VALUE!
+221	=TEXT(0.123456,"[h] [m]")	#VALUE!
+222	=TEXT(-1.75,"[h] [m]")	#VALUE!
+223	=TEXT(-0.123456,"[h] [m]")	#VALUE!
+224	=TEXT(0.5004,"[h] [m]")	#VALUE!
+225	=TEXT(1.75,"[m] [s]")	#VALUE!
+226	=TEXT(0.123456,"[m] [s]")	#VALUE!
+227	=TEXT(-1.75,"[m] [s]")	#VALUE!
+228	=TEXT(-0.123456,"[m] [s]")	#VALUE!
+229	=TEXT(0.5004,"[m] [s]")	#VALUE!
+230	=TEXT(1.75,"[h] aa")	"42 00"
+231	=TEXT(0.123456,"[h] aa")	"2 00"
+232	=TEXT(-1.75,"[h] aa")	#VALUE!
+233	=TEXT(-0.123456,"[h] aa")	#VALUE!
+234	=TEXT(0.5004,"[h] aa")	"12 00"
+235	=TEXT(-1.75,"aa [h]")	#VALUE!
+236	=TEXT(0.5004,"aa [h]")	"00 841"
+237	=TEXT(1.75,"[h] ss,00")	"42 00,00"
+238	=TEXT(0.123456,"[h] ss,00")	"2 46,60"
+239	=TEXT(-1.75,"[h] ss,00")	#VALUE!
+240	=TEXT(-0.123456,"[h] ss,00")	#VALUE!
+241	=TEXT(0.5004,"[h] ss,00")	"12 34,56"
+242	=TEXT(1.75,"s,00 [m]")	"0,00 720"
+243	=TEXT(0.123456,"s,00 [m]")	"46,60 86889"
+244	=TEXT(-1.75,"s,00 [m]")	#VALUE!
+245	=TEXT(-0.123456,"s,00 [m]")	#VALUE!
+246	=TEXT(0.5004,"s,00 [m]")	"34,56 81360"
+247	=TEXT(1.75,"h:mm")	"18:00"
+248	=TEXT(0.123456,"h:mm")	"2:57"
+249	=TEXT(-1.75,"h:mm")	#VALUE!
+250	=TEXT(-0.123456,"h:mm")	#VALUE!
+251	=TEXT(0.5004,"h:mm")	"12:00"
+252	=TEXT(1.75,"[hh]:mm")	"42:00"
+253	=TEXT(0.123456,"[hh]:mm")	"02:57"
+254	=TEXT(-1.75,"[hh]:mm")	#VALUE!
+255	=TEXT(-0.123456,"[hh]:mm")	#VALUE!
+256	=TEXT(0.5004,"[hh]:mm")	"12:00"
+257	=TEXT(1.75,"""x""[h]")	"x42"
+258	=TEXT(0.123456,"""x""[h]")	"x2"
+259	=TEXT(-1.75,"""x""[h]")	"-x42"
+260	=TEXT(-0.123456,"""x""[h]")	"-x2"
+261	=TEXT(0.5004,"""x""[h]")	"x12"
+262	=TEXT(1.75,"[h]""x""")	"42x"
+263	=TEXT(0.123456,"[h]""x""")	"2x"
+264	=TEXT(-1.75,"[h]""x""")	"-42x"
+265	=TEXT(-0.123456,"[h]""x""")	"-2x"
+266	=TEXT(0.5004,"[h]""x""")	"12x"
+267	=TEXT(1.75,"[h] h:mm")	"42 42:00"
+268	=TEXT(0.123456,"[h] h:mm")	"2 2:57"
+269	=TEXT(-1.75,"[h] h:mm")	#VALUE!
+270	=TEXT(-0.123456,"[h] h:mm")	#VALUE!
+271	=TEXT(0.5004,"[h] h:mm")	"12 12:00"
+272	=TEXT(1.75,"mm:ss [h]")	"00:00 12"
+273	=TEXT(0.123456,"mm:ss [h]")	"57:47 1130"
+274	=TEXT(-1.75,"mm:ss [h]")	#VALUE!
+275	=TEXT(-0.123456,"mm:ss [h]")	#VALUE!
+276	=TEXT(0.5004,"mm:ss [h]")	"00:35 841"
+277	=TEXT(1.75,"s:m")	"0:0"
+278	=TEXT(0.123456,"s:m")	"47:57"
+279	=TEXT(-1.75,"s:m")	#VALUE!
+280	=TEXT(-0.123456,"s:m")	#VALUE!
+281	=TEXT(0.5004,"s:m")	"35:0"
+282	=TEXT(1.75,"s m")	"0 0"
+283	=TEXT(0.123456,"s m")	"47 57"
+284	=TEXT(-1.75,"s m")	#VALUE!
+285	=TEXT(-0.123456,"s m")	#VALUE!
+286	=TEXT(0.5004,"s m")	"35 0"
+287	=TEXT(1.75,"m:s")	"0:0"
+288	=TEXT(0.123456,"m:s")	"57:47"
+289	=TEXT(-1.75,"m:s")	#VALUE!
+290	=TEXT(-0.123456,"m:s")	#VALUE!
+291	=TEXT(0.5004,"m:s")	"0:35"
+292	=TEXT(1.75,"h m s")	"18 0 0"
+293	=TEXT(0.123456,"h m s")	"2 57 47"
+294	=TEXT(-1.75,"h m s")	#VALUE!
+295	=TEXT(-0.123456,"h m s")	#VALUE!
+296	=TEXT(0.5004,"h m s")	"12 0 35"
+297	=TEXT(1.75,"m s")	"0 0"
+298	=TEXT(0.123456,"m s")	"57 47"
+299	=TEXT(-1.75,"m s")	#VALUE!
+300	=TEXT(-0.123456,"m s")	#VALUE!
+301	=TEXT(0.5004,"m s")	"0 35"
+302	=TEXT(1.75,"s""x""m")	"0x0"
+303	=TEXT(0.123456,"s""x""m")	"47x57"
+304	=TEXT(-1.75,"s""x""m")	#VALUE!
+305	=TEXT(-0.123456,"s""x""m")	#VALUE!
+306	=TEXT(0.5004,"s""x""m")	"35x0"
+307	=TEXT(1.75,"[s] m:s")	"0 720:0"
+308	=TEXT(0.123456,"[s] m:s")	"47 67821:47"
+309	=TEXT(-1.75,"[s] m:s")	#VALUE!
+310	=TEXT(-0.123456,"[s] m:s")	#VALUE!
+311	=TEXT(0.5004,"[s] m:s")	"35 50486:35"
+312	=TEXT(-1.75,"[mm] h")	#VALUE!
+313	=TEXT(0.5004,"[mm] h")	"00 841"
+314	=TEXT(1.75,"[mm] h:ss")	"00 12:00"
+315	=TEXT(0.123456,"[mm] h:ss")	"57 1130:47"
+316	=TEXT(-1.75,"[mm] h:ss")	#VALUE!
+317	=TEXT(-0.123456,"[mm] h:ss")	#VALUE!
+318	=TEXT(0.5004,"[mm] h:ss")	"00 841:35"
+319	=TEXT(1.75,"d h")	"1 18"
+320	=TEXT(0.123456,"d h")	"0 2"
+321	=TEXT(-1.75,"d h")	#VALUE!
+322	=TEXT(-0.123456,"d h")	#VALUE!
+323	=TEXT(0.5004,"d h")	"0 12"
+324	=TEXT(1.75,"[h] ""a"" mm ""b"" h")	"42 a 00 b 12"
+325	=TEXT(0.123456,"[h] ""a"" mm ""b"" h")	"2 a 57 b 1130"
+326	=TEXT(-1.75,"[h] ""a"" mm ""b"" h")	#VALUE!
+327	=TEXT(-0.123456,"[h] ""a"" mm ""b"" h")	#VALUE!
+328	=TEXT(0.5004,"[h] ""a"" mm ""b"" h")	"12 a 00 b 841"
+329	=TEXT(-0.5,"[h]:mm""x""")	#VALUE!
+330	=TEXT(-1.75,"[h]:mm""x""")	#VALUE!
+331	=TEXT(0.123456,"[h]:mm""x""")	"2:57x"
+332	=TEXT(-0.5,"""x""[h]:mm")	#VALUE!
+333	=TEXT(-1.75,"""x""[h]:mm")	#VALUE!
+334	=TEXT(0.123456,"""x""[h]:mm")	"x2:57"
+335	=TEXT(-0.5,"[h]"" ""mm")	#VALUE!
+336	=TEXT(-1.75,"[h]"" ""mm")	#VALUE!
+337	=TEXT(0.123456,"[h]"" ""mm")	"2 57"
+338	=TEXT(-0.5,"[h] mm")	#VALUE!
+339	=TEXT(-0.5,"s"" ""[h]")	#VALUE!
+340	=TEXT(-1.75,"s"" ""[h]")	#VALUE!
+341	=TEXT(0.123456,"s"" ""[h]")	"47 1130"
+342	=TEXT(-0.5,"s""x""[h]")	#VALUE!
+343	=TEXT(-1.75,"s""x""[h]")	#VALUE!
+344	=TEXT(0.123456,"s""x""[h]")	"47x1130"
+345	=TEXT(-0.5,"h:mm""x""")	#VALUE!
+346	=TEXT(-1.75,"h:mm""x""")	#VALUE!
+347	=TEXT(0.123456,"h:mm""x""")	"2:57x"
+348	=TEXT(-0.5,"""x""h:mm")	#VALUE!
+349	=TEXT(-1.75,"""x""h:mm")	#VALUE!
+350	=TEXT(0.123456,"""x""h:mm")	"x2:57"
+351	=TEXT(-0.5,"d""x""")	#VALUE!
+352	=TEXT(-1.75,"d""x""")	#VALUE!
+353	=TEXT(0.123456,"d""x""")	"0x"
+354	=TEXT(-0.5,"""x""d")	#VALUE!
+355	=TEXT(-1.75,"""x""d")	#VALUE!
+356	=TEXT(0.123456,"""x""d")	"x0"
+357	=TEXT(-0.5,"[h]\\:mm")	#VALUE!
+358	=TEXT(-1.75,"[h]\\:mm")	#VALUE!
+359	=TEXT(0.123456,"[h]\\:mm")	"2:57"
+360	=TEXT(-0.5,"[h]\\ mm")	#VALUE!
+361	=TEXT(-1.75,"[h]\\ mm")	#VALUE!
+362	=TEXT(0.123456,"[h]\\ mm")	"2 57"
+363	=TEXT(-0.5,"s\\ [h]")	#VALUE!
+364	=TEXT(-1.75,"s\\ [h]")	#VALUE!
+365	=TEXT(0.123456,"s\\ [h]")	"47 1130"
+366	=TEXT(-0.5,"h:mm\\x")	#VALUE!
+367	=TEXT(-1.75,"h:mm\\x")	#VALUE!
+368	=TEXT(0.123456,"h:mm\\x")	"2:57x"
+369	=TEXT(-0.5,"""x""")	"-x"
+370	=TEXT(-1.75,"""x""")	"-x"
+371	=TEXT(0.123456,"""x""")	"x"
+372	=TEXT(-0.5,"h""x""")	#VALUE!
+373	=TEXT(-1.75,"h""x""")	#VALUE!
+374	=TEXT(0.123456,"h""x""")	"2x"
+375	=TEXT(-0.5,"""ab""s")	#VALUE!
+376	=TEXT(-1.75,"""ab""s")	#VALUE!
+377	=TEXT(0.123456,"""ab""s")	"ab47"
+378	=TEXT(-0.5,"dd/mm/aaaa ""x""")	#VALUE!
+379	=TEXT(-1.75,"dd/mm/aaaa ""x""")	#VALUE!
+380	=TEXT(0.123456,"dd/mm/aaaa ""x""")	"00/01/1900 x"
+381	=TEXT(-0.5,"""x"" dd/mm/aaaa")	#VALUE!
+382	=TEXT(-1.75,"""x"" dd/mm/aaaa")	#VALUE!
+383	=TEXT(0.123456,"""x"" dd/mm/aaaa")	"x 00/01/1900"
+384	=TEXT(-0.5,"mm:ss""x""")	#VALUE!
+385	=TEXT(-1.75,"mm:ss""x""")	#VALUE!
+386	=TEXT(0.123456,"mm:ss""x""")	"57:47x"
+387	=TEXT(-0.5,"""x""mm:ss")	#VALUE!
+388	=TEXT(-1.75,"""x""mm:ss")	#VALUE!
+389	=TEXT(0.123456,"""x""mm:ss")	"x57:47"
+390	=TEXT(-0.5,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+391	=TEXT(-1.75,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+392	=TEXT(0.123456,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	"It was 2 [yes, 2] hours and 57:47"
+393	=TEXT(-0.5,"[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+394	=TEXT(-1.75,"[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+395	=TEXT(0.123456,"[h]"" [yes, ""h""] hours and ""mm:ss")	"2 [yes, 2] hours and 57:47"
+396	=TEXT(-0.5,"""It was ""[h]"" hours and ""mm:ss")	#VALUE!
+397	=TEXT(-1.75,"""It was ""[h]"" hours and ""mm:ss")	#VALUE!
+398	=TEXT(0.123456,"""It was ""[h]"" hours and ""mm:ss")	"It was 2 hours and 57:47"
+399	=TEXT(-0.5,"[h] h mm:ss")	#VALUE!
+400	=TEXT(-1.75,"[h] h mm:ss")	#VALUE!
+401	=TEXT(0.123456,"[h] h mm:ss")	"2 2 57:47"
+402	=TEXT(-0.5,"""q""[h]:mm:ss")	#VALUE!
+403	=TEXT(-1.75,"""q""[h]:mm:ss")	#VALUE!
+404	=TEXT(0.123456,"""q""[h]:mm:ss")	"q2:57:47"
+405	=TEXT(-0.5,"h ""q""")	#VALUE!
+406	=TEXT(-1.75,"h ""q""")	#VALUE!
+407	=TEXT(0.123456,"h ""q""")	"2 q"
+408	=TEXT(-0.5,"""q"" h")	#VALUE!
+409	=TEXT(-1.75,"""q"" h")	#VALUE!
+410	=TEXT(0.123456,"""q"" h")	"q 2"
+411	=TEXT(-0.5,"s""q""")	#VALUE!
+412	=TEXT(-1.75,"s""q""")	#VALUE!
+413	=TEXT(0.123456,"s""q""")	"47q"
+414	=TEXT(-0.5,"a""q""")	#VALUE!
+415	=TEXT(-1.75,"a""q""")	#VALUE!
+416	=TEXT(0.123456,"a""q""")	"00q"
+417	=TEXT(-0.08546296296296296,"s:m"" @ hour ""[hh]")	#VALUE!	=TEXT(-0.0854629629629629,"s:m"" @ hour ""[hh]")	~=TEXTO(-0,0854629629629629;"s:m"" @ hour ""[hh]")
+418	=TEXT(-3.14159,"s:m"" @ hour ""[hh]")	#VALUE!
+419	=TEXT(-0.5,"s:m"" @ hour ""[hh]")	#VALUE!
+420	=TEXT(-1.75,"s:m"" @ hour ""[hh]")	#VALUE!
+421	=TEXT(-0.123456,"s:m"" @ hour ""[hh]")	#VALUE!
+422	=TEXT(-1,"s:m"" @ hour ""[hh]")	#VALUE!
+423	=TEXT(-0.25,"s:m"" @ hour ""[hh]")	#VALUE!
+424	=TEXT(-2.5,"s:m"" @ hour ""[hh]")	#VALUE!
+425	=TEXT(-0.0001,"s:m"" @ hour ""[hh]")	#VALUE!
+426	=TEXT(-0.08,"s:m"" @ hour ""[hh]")	#VALUE!
+427	=TEXT(-0.09,"s:m"" @ hour ""[hh]")	#VALUE!
+428	=TEXT(-3,"s:m"" @ hour ""[hh]")	#VALUE!
+429	=TEXT(-3.2,"s:m"" @ hour ""[hh]")	#VALUE!
+430	=TEXT(-0.3,"s:m"" @ hour ""[hh]")	#VALUE!
+431	=TEXT(-0.08546296296296296,"s"" secs and ""[m]"" mins""")	#VALUE!	=TEXT(-0.0854629629629629,"s"" secs and ""[m]"" mins""")	~=TEXTO(-0,0854629629629629;"s"" secs and ""[m]"" mins""")
+432	=TEXT(-3.14159,"s"" secs and ""[m]"" mins""")	#VALUE!
+433	=TEXT(-0.5,"s"" secs and ""[m]"" mins""")	#VALUE!
+434	=TEXT(-1.75,"s"" secs and ""[m]"" mins""")	#VALUE!
+435	=TEXT(-0.123456,"s"" secs and ""[m]"" mins""")	#VALUE!
+436	=TEXT(-1,"s"" secs and ""[m]"" mins""")	#VALUE!
+437	=TEXT(-0.25,"s"" secs and ""[m]"" mins""")	#VALUE!
+438	=TEXT(-2.5,"s"" secs and ""[m]"" mins""")	#VALUE!
+439	=TEXT(-0.0001,"s"" secs and ""[m]"" mins""")	#VALUE!
+440	=TEXT(-0.08,"s"" secs and ""[m]"" mins""")	#VALUE!
+441	=TEXT(-0.09,"s"" secs and ""[m]"" mins""")	#VALUE!
+442	=TEXT(-3,"s"" secs and ""[m]"" mins""")	#VALUE!
+443	=TEXT(-3.2,"s"" secs and ""[m]"" mins""")	#VALUE!
+444	=TEXT(-0.3,"s"" secs and ""[m]"" mins""")	#VALUE!
+445	=TEXT(-0.08546296296296296,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!	=TEXT(-0.0854629629629629,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	~=TEXTO(-0,0854629629629629;"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")
+446	=TEXT(-3.14159,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+447	=TEXT(-0.123456,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+448	=TEXT(-1,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+449	=TEXT(-0.25,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+450	=TEXT(-2.5,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+451	=TEXT(-0.0001,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+452	=TEXT(-0.08,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+453	=TEXT(-0.09,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+454	=TEXT(-3,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+455	=TEXT(-3.2,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+456	=TEXT(-0.3,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	#VALUE!
+457	=TEXT(-0.08546296296296296,"[s]"" [yes, ""ss""] seconds""")	"-7384 [yes, 7384] seconds"	=TEXT(-0.0854629629629629,"[s]"" [yes, ""ss""] seconds""")	~=TEXTO(-0,0854629629629629;"[s]"" [yes, ""ss""] seconds""")
+458	=TEXT(-3.14159,"[s]"" [yes, ""ss""] seconds""")	"-271433 [yes, 271433] seconds"
+459	=TEXT(-0.5,"[s]"" [yes, ""ss""] seconds""")	"-43200 [yes, 43200] seconds"
+460	=TEXT(-1.75,"[s]"" [yes, ""ss""] seconds""")	"-151200 [yes, 151200] seconds"
+461	=TEXT(-0.123456,"[s]"" [yes, ""ss""] seconds""")	"-10667 [yes, 10667] seconds"
+462	=TEXT(-1,"[s]"" [yes, ""ss""] seconds""")	"-86400 [yes, 86400] seconds"
+463	=TEXT(-0.25,"[s]"" [yes, ""ss""] seconds""")	"-21600 [yes, 21600] seconds"
+464	=TEXT(-2.5,"[s]"" [yes, ""ss""] seconds""")	"-216000 [yes, 216000] seconds"
+465	=TEXT(-0.0001,"[s]"" [yes, ""ss""] seconds""")	"-9 [yes, 09] seconds"
+466	=TEXT(-0.08,"[s]"" [yes, ""ss""] seconds""")	"-6912 [yes, 6912] seconds"
+467	=TEXT(-0.09,"[s]"" [yes, ""ss""] seconds""")	"-7776 [yes, 7776] seconds"
+468	=TEXT(-3,"[s]"" [yes, ""ss""] seconds""")	"-259200 [yes, 259200] seconds"
+469	=TEXT(-3.2,"[s]"" [yes, ""ss""] seconds""")	"-276480 [yes, 276480] seconds"
+470	=TEXT(-0.3,"[s]"" [yes, ""ss""] seconds""")	"-25920 [yes, 25920] seconds"
+471	=TEXT(-0.08546296296296296,"s [h]")	#VALUE!	=TEXT(-0.0854629629629629,"s [h]")	~=TEXTO(-0,0854629629629629;"s [h]")
+472	=TEXT(-3.14159,"s [h]")	#VALUE!
+473	=TEXT(-0.5,"s [h]")	#VALUE!
+474	=TEXT(-1,"s [h]")	#VALUE!
+475	=TEXT(-0.25,"s [h]")	#VALUE!
+476	=TEXT(-2.5,"s [h]")	#VALUE!
+477	=TEXT(-0.0001,"s [h]")	#VALUE!
+478	=TEXT(-0.08,"s [h]")	#VALUE!
+479	=TEXT(-0.09,"s [h]")	#VALUE!
+480	=TEXT(-3,"s [h]")	#VALUE!
+481	=TEXT(-3.2,"s [h]")	#VALUE!
+482	=TEXT(-0.3,"s [h]")	#VALUE!
+483	=TEXT(-0.08546296296296296,"[h]:mm")	#VALUE!	=TEXT(-0.0854629629629629,"[h]:mm")	~=TEXTO(-0,0854629629629629;"[h]:mm")
+484	=TEXT(-3.14159,"[h]:mm")	#VALUE!
+485	=TEXT(-1,"[h]:mm")	#VALUE!
+486	=TEXT(-0.25,"[h]:mm")	#VALUE!
+487	=TEXT(-2.5,"[h]:mm")	#VALUE!
+488	=TEXT(-0.0001,"[h]:mm")	#VALUE!
+489	=TEXT(-0.08,"[h]:mm")	#VALUE!
+490	=TEXT(-0.09,"[h]:mm")	#VALUE!
+491	=TEXT(-3,"[h]:mm")	#VALUE!
+492	=TEXT(-3.2,"[h]:mm")	#VALUE!
+493	=TEXT(-0.3,"[h]:mm")	#VALUE!
+494	=TEXT(-0.08546296296296296,"[h] h")	"-2 2"	=TEXT(-0.0854629629629629,"[h] h")	~=TEXTO(-0,0854629629629629;"[h] h")
+495	=TEXT(-3.14159,"[h] h")	"-75 75"
+496	=TEXT(-0.5,"[h] h")	"-12 12"
+497	=TEXT(-1,"[h] h")	"-24 24"
+498	=TEXT(-0.25,"[h] h")	"-6 6"
+499	=TEXT(-2.5,"[h] h")	"-60 60"
+500	=TEXT(-0.0001,"[h] h")	"-0 0"
+501	=TEXT(-0.08,"[h] h")	"-1 1"
+502	=TEXT(-0.09,"[h] h")	"-2 2"
+503	=TEXT(-3,"[h] h")	"-72 72"
+504	=TEXT(-3.2,"[h] h")	"-76 76"
+505	=TEXT(-0.3,"[h] h")	"-7 7"
+506	=TEXT(-0.08546296296296296,"h:mm")	#VALUE!	=TEXT(-0.0854629629629629,"h:mm")	~=TEXTO(-0,0854629629629629;"h:mm")
+507	=TEXT(-3.14159,"h:mm")	#VALUE!
+508	=TEXT(-0.5,"h:mm")	#VALUE!
+509	=TEXT(-1,"h:mm")	#VALUE!
+510	=TEXT(-0.25,"h:mm")	#VALUE!
+511	=TEXT(-2.5,"h:mm")	#VALUE!
+512	=TEXT(-0.0001,"h:mm")	#VALUE!
+513	=TEXT(-0.08,"h:mm")	#VALUE!
+514	=TEXT(-0.09,"h:mm")	#VALUE!
+515	=TEXT(-3,"h:mm")	#VALUE!
+516	=TEXT(-3.2,"h:mm")	#VALUE!
+517	=TEXT(-0.3,"h:mm")	#VALUE!
+518	=TEXT(-0.08546296296296296,"[h]:mm:ss")	#VALUE!	=TEXT(-0.0854629629629629,"[h]:mm:ss")	~=TEXTO(-0,0854629629629629;"[h]:mm:ss")
+519	=TEXT(-3.14159,"[h]:mm:ss")	#VALUE!
+520	=TEXT(-0.5,"[h]:mm:ss")	#VALUE!
+521	=TEXT(-1,"[h]:mm:ss")	#VALUE!
+522	=TEXT(-0.25,"[h]:mm:ss")	#VALUE!
+523	=TEXT(-2.5,"[h]:mm:ss")	#VALUE!
+524	=TEXT(-0.0001,"[h]:mm:ss")	#VALUE!
+525	=TEXT(-0.08,"[h]:mm:ss")	#VALUE!
+526	=TEXT(-0.09,"[h]:mm:ss")	#VALUE!
+527	=TEXT(-3,"[h]:mm:ss")	#VALUE!
+528	=TEXT(-3.2,"[h]:mm:ss")	#VALUE!
+529	=TEXT(-0.3,"[h]:mm:ss")	#VALUE!
+:cells	B1:C1	"s:m"" @ hour ""[hh]",-0.08546296296296296
+530	=TEXT(C1,B1)	#VALUE!
+:cells+	B1	"s"" secs and ""[m]"" mins"""
+531	=TEXT(C1,B1)	#VALUE!
+:cells+	B1	"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss"
+532	=TEXT(C1,B1)	#VALUE!
+:cells+	B1	"[s]"" [yes, ""ss""] seconds"""
+533	=TEXT(C1,B1)	"-7384 [yes, 7384] seconds"
+:cells
+:1904
+534	=TEXT(0.5,"s:m"" @ hour ""[hh]")	"0:0 @ hour 12"
+535	=TEXT(1,"s:m"" @ hour ""[hh]")	"0:0 @ hour 12"
+536	=TEXT(0.5,"s"" secs and ""[m]"" mins""")	"0 secs and 720 mins"
+537	=TEXT(1,"s"" secs and ""[m]"" mins""")	"0 secs and 720 mins"
+538	=TEXT(0.5,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	"It was 12 [yes, 12] hours and 00:00"
+539	=TEXT(1,"""It was ""[h]"" [yes, ""h""] hours and ""mm:ss")	"It was 24 [yes, 24] hours and 00:00"
+540	=TEXT(0.5,"[h]:mm")	"12:00"
+541	=TEXT(1,"[h]:mm")	"24:00"
+542	=TEXT(0.5,"h:mm")	"12:00"
+543	=TEXT(1,"h:mm")	"0:00"
+544	=TEXT(-0.08546296296296296,"dd/mm/aaaa")	"-01/01/1904"	=TEXT(-0.0854629629629629,"dd/mm/aaaa")	~=TEXTO(-0,0854629629629629;"dd/mm/aaaa")
+545	=TEXT(-3.14159,"dd/mm/aaaa")	"-04/01/1904"
+546	=TEXT(-1.75,"dd/mm/aaaa")	"-02/01/1904"
+547	=TEXT(0.5,"dd/mm/aaaa")	"01/01/1904"
+548	=TEXT(1,"dd/mm/aaaa")	"02/01/1904"
+549	=TEXT(0.5,"s [h]")	"0 12"
+550	=TEXT(1,"s [h]")	"0 12"
+551	=TEXT(0.5,"[h] h")	"12 12"
+552	=TEXT(1,"[h] h")	"24 24"
+553	=TEXT(-0.08546296296296296,"0")	"0"	=TEXT(-0.0854629629629629,"0")	~=TEXTO(-0,0854629629629629;"0")
+554	=TEXT(-3.14159,"0")	"-3"
+555	=TEXT(-1.75,"0")	"-2"
+556	=TEXT(0.5,"0")	"1"
+557	=TEXT(1,"0")	"1"
+558	=TEXT(-0.08546296296296296,"d")	"-1"	=TEXT(-0.0854629629629629,"d")	~=TEXTO(-0,0854629629629629;"d")
+559	=TEXT(-3.14159,"d")	"-4"
+560	=TEXT(-1.75,"d")	"-2"
+561	=TEXT(0.5,"d")	"1"
+562	=TEXT(1,"d")	"2"
+563	=TEXT(-0.08546296296296296,"mmm")	"-jan"	=TEXT(-0.0854629629629629,"mmm")	~=TEXTO(-0,0854629629629629;"mmm")
+564	=TEXT(-3.14159,"mmm")	"-jan"
+565	=TEXT(-1.75,"mmm")	"-jan"
+566	=TEXT(0.5,"mmm")	"jan"
+567	=TEXT(1,"mmm")	"jan"
+:cells	A1	0.08545717476851851
+568	=TEXT(A1,"s [h]")	"3 95"
+:cells	A1	0.08546290393518519
+569	=TEXT(A1,"ss,00 [h]")	"03,99 2399"
+:cells	A1	0.08545717581018519
+570	=TEXT(A1,"s [h]")	"3 95"
+:cells	A1	0.08546290497685186
+571	=TEXT(A1,"ss,00 [h]")	"03,99 2399"
+:cells	A1	0.08545717591435185
+572	=TEXT(A1,"s [h]")	"3 96"
+:cells	A1	0.08546290508101852
+573	=TEXT(A1,"ss,00 [h]")	"03,99 2399"
+:cells	A1	0.08545717592476852
+574	=TEXT(A1,"s [h]")	"3 96"
+:cells	A1	0.08546290509143518
+575	=TEXT(A1,"ss,00 [h]")	"03,99 2399"
+:cells	A1	0.08545717592581019
+576	=TEXT(A1,"s [h]")	"3 96"
+:cells	A1	0.08546290509247685
+577	=TEXT(A1,"ss,00 [h]")	"03,99 2399"
+:cells	A1	0.08545717592591434
+578	=TEXT(A1,"s [h]")	"3 96"
+:cells	A1	0.08546290509258102
+579	=TEXT(A1,"ss,00 [h]")	"03,99 2399"
+:cells	A1	0.08545717592592476
+580	=TEXT(A1,"s [h]")	"3 96"
+:cells	A1	0.08546290509259144
+581	=TEXT(A1,"ss,00 [h]")	"03,99 2400"
+:cells	A1	0.0854571759259258
+582	=TEXT(A1,"s [h]")	"3 96"
+:cells	A1	0.08546290509259248
+583	=TEXT(A1,"ss,00 [h]")	"03,99 2400"
+:cells	A1	0.08545717592592592
+584	=TEXT(A1,"s [h]")	"3 96"
+:cells	A1	0.08546290509259258
+585	=TEXT(A1,"ss,00 [h]")	"03,99 2400"
+--- !known
+edge of the rounding of seconds (x*86400 within 1E-6 s of .5): Excel decides with a precision that was not identified	572 574 576 578 580 581 582 583 584 585

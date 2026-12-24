@@ -38,3 +38,12 @@ inherits = "release"
 opt-level = 3
 panic = "abort"
 strip = true
+
+# The conformance suite (`cargo conformance`, core/tests/corpus): fast to build and small on disk, and fast enough to run
+[profile.conformance]
+inherits = "release"
+lto = false
+codegen-units = 16
+opt-level = 2
+debug = false
+strip = true

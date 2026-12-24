@@ -1,0 +1,190 @@
+uo-corpus 1
+
+=== ts-img-bigsp
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGPQqNAgG41qHtU8qnlU8wBrBgDRXDiQCZ5SLgAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 411
+<w:t xml:space="preserve">Marca 1 Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="762000" cy="254000"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="762000" cy="254000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 437 7
+@@ 446 2
+<w:sz w:val="48"/>
+@@ 449 1
+<w:t xml:space="preserve">      </w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Marca 2 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Marca 3 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 146.91 11.04 Marca1Hxg
+l 113.78 = = = Marca2Hxg
+l 126.5 = = = Marca3Hxg
+o image 85.05 83.5 145.05 103.5
+
+=== ts-mid-bigsp
+--- word/media/image1.png = ts-img-bigsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-img-bigsp
+@@ 11 31
+<w:t xml:space="preserve">Texto</w:t>
+@@ 48 0
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Hxg</w:t>
+--- !office < ts-img-bigsp
+@@ 4 3
+l 93.86 = 171.61 = TextoHxg
+l 106.46 = 146.91 = Marca2Hxg
+l 119.18 = = = Marca3Hxg
+
+=== ts-only-bignbsp
+--- word/media/image1.png = ts-img-bigsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-mid-bigsp
+@@ 11 3
+@@ 17 4
+<w:t xml:space="preserve">   </w:t>
+--- !office < ts-mid-bigsp
+@@ 4 3
+l 121.46 = = = Marca2Hxg
+l 134.06 = = = Marca3Hxg
+
+=== ts-only-bigsp
+--- word/media/image1.png = ts-img-bigsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-img-bigsp
+@@ 11 33
+--- !office < ts-mid-bigsp
+@@ 4 2
+l 106.46 = = = Marca2Hxg
+
+=== ts-text-bignbsp
+--- word/media/image1.png = ts-img-bigsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-only-bignbsp
+@@ 11 0
+<w:t xml:space="preserve">Texto Hxg</w:t>
+</w:r>
+<w:r>
+--- !office < ts-only-bignbsp
+@@ 4 1
+l 106.1 = 134.67 = TextoHxg
+l 121.46 = 146.91 = Marca2Hxg
+
+=== ts-text-bigsp-c14
+--- word/media/image1.png = ts-img-bigsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ts-text-bignbsp
+@@ 17 1
+<w:t xml:space="preserve">      </w:t>
+--- !office < ts-mid-bigsp
+@@ 4 1
+l 93.86 = 134.67 = TextoHxg
+
+=== ts-text-bigsp
+--- word/media/image1.png = ts-img-bigsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ts-text-bigsp-c14
+--- !office = ts-text-bigsp-c14
+
+=== ts-text-bigtab
+--- word/media/image1.png = ts-img-bigsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-text-bigsp-c14
+@@ 17 1
+<w:tab/>
+--- !office = ts-text-bigsp-c14
+
+=== ts-wrap-bigsp
+--- word/media/image1.png = ts-img-bigsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-mid-bigsp
+@@ 11 1
+<w:t xml:space="preserve">palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra fim</w:t>
+@@ 17 1
+<w:t xml:space="preserve">            </w:t>
+@@ 20 1
+<w:t xml:space="preserve">segunda linha Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 146.91 11.04 Marca1Hxg
+l 93.86 = 472.78 = palavrapalavrapalavrapalavrapalavrapalavrapalavrapalavrapalavrapalavra
+l 106.46 = 309.42 = palavrafimsegundalinhaHxg
+l 119.18 = 146.91 = Marca2Hxg
+l 131.78 = = = Marca3Hxg

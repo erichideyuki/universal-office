@@ -1,0 +1,439 @@
+uo-corpus 1
+
+=== nr-plain
+@ needs-font Calibri Light
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+<w:multiLevelType w:val="multilevel"/>
+@@ 6 1
+<w:start w:val="10"/>
+@@ 11 1
+<w:ind w:left="360" w:hanging="360"/>
+@@ 13 0
+</w:lvl>
+<w:lvl w:ilvl="1">
+@+ 6 2
+<w:lvlText w:val="%1.%2."/>
+@+ 9 2
+<w:ind w:left="721" w:hanging="721"/>
+</w:pPr>
+<w:rPr>
+</w:rPr>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 423
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 431 5
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+@@ 440 0
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:tabs>
+<w:tab w:val="left" w:pos="426"/>
+<w:tab w:val="left" w:pos="11057"/>
+</w:tabs>
+<w:ind w:left="0" w:right="-1" w:firstLine="0"/>
+@@ 441 2
+@@ 445 5
+<w:t xml:space="preserve">A Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@@ 454 0
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:tabs>
+<w:tab w:val="left" w:pos="426"/>
+<w:tab w:val="left" w:pos="11057"/>
+</w:tabs>
+<w:ind w:left="0" w:right="-1" w:firstLine="0"/>
+@@ 455 2
+@@ 459 5
+<w:t xml:space="preserve">A Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 147.13 11.04 10.TituloHxg
+l 94.7 = 644.05 = 10.1.A
+l 108.14 = 509.28 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 121.58 = 509.82 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 135.02 = 280.31 = informaçãoasemàperíododadoscontrato.
+l 148.46 = 644.05 = 10.2.A
+l 161.9 = 509.27 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 175.34 = 509.58 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 188.66 = 173.24 = análiseserviçoárea.
+l 202.1 = 120.13 = FimHxg
+
+=== nr-spacing-w
+@ needs-font Calibri Light
+--- word/numbering.xml < nr-plain
+@@ 23 0
+<w:spacing w:val="-5"/>
+<w:w w:val="102"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = nr-plain
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 147.13 11.04 10.TituloHxg
+l 94.7 = 509.57 = 10.1.AAnáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 108.14 = 509.65 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 121.58 = 340.02 = atendimentoinformaçãoasemàperíododadoscontrato.
+l 135.02 = 509.65 = 10.2.ARegistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 148.46 = 509.82 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 161.9 = 181.43 = oanáliseserviçoárea.
+l 175.34 = 120.13 = FimHxg
+
+=== nr-spacing
+@ needs-font Calibri Light
+--- word/numbering.xml < nr-spacing-w
+@@ 24 1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = nr-plain
+--- !office = nr-spacing-w
+
+=== nr-w90
+@ needs-font Calibri Light
+--- word/numbering.xml < nr-spacing
+@@ 23 1
+<w:w w:val="90"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = nr-plain
+--- !office = nr-spacing-w
+
+=== nrs-plain
+@ needs-font Calibri Light
+--- word/numbering.xml < nr-plain
+@@ 4 1
+<w:multiLevelType w:val="singleLevel"/>
+@@ 6 9
+@@ 17 1
+<w:lvlText w:val="10.1."/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nr-plain
+@@ 10 0
+<w:tabs>
+<w:tab w:val="left" w:pos="400"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+@@ 12 1
+<w:t xml:space="preserve">A 400 Serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@@ 18 1
+<w:ilvl w:val="0"/>
+@@ 22 1
+<w:tab w:val="left" w:pos="403"/>
+@@ 25 2
+<w:ind w:left="0" w:firstLine="0"/>
+@@ 29 1
+<w:t xml:space="preserve">A 403 Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme.</w:t>
+@@ 35 1
+<w:ilvl w:val="0"/>
+@@ 39 1
+<w:tab w:val="left" w:pos="406"/>
+@@ 42 2
+<w:ind w:left="0" w:firstLine="0"/>
+@@ 46 1
+<w:t xml:space="preserve">A 406 Que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+@@ 50 0
+@+ 5 5
+<w:tabs>
+<w:tab w:val="left" w:pos="409"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+@@ 51 1
+<w:t xml:space="preserve">A 409 Uma que relatório prazo atendimento informação as em à período dados contrato.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="412"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 412 Não documento o análise serviço área execução processo para qualidade aprovação gestão.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="415"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 415 Operação não documento o análise serviço área execução processo para qualidade aprovação.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="418"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 418 Técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="421"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 421 Último técnica será cliente uma que relatório prazo atendimento informação as em.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="424"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 424 É empresa segurança operação não documento o análise serviço área execução processo.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="427"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 427 De é empresa segurança operação não documento o análise serviço área execução.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="430"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 430 Conforme com registro último técnica será cliente uma que relatório prazo atendimento.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="433"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 433 Responsável conforme com registro último técnica será cliente uma que relatório prazo.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="436"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 436 Contrato procedimento os de é empresa segurança operação não documento o análise.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="439"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 439 Dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="442"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 442 Aprovação gestão controle responsável conforme com registro último técnica será cliente uma.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="445"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 445 Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="448"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 448 Em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="451"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 451 As em à período dados contrato procedimento os de é empresa segurança.</w:t>
+@+ 30 5
+@+ 7 3
+<w:tabs>
+<w:tab w:val="left" w:pos="454"/>
+@+ 40 2
+<w:ind w:left="0" w:firstLine="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">A 454 Execução processo para qualidade aprovação gestão controle responsável conforme com registro último.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 644.05 11.04 10.1.A
+l 94.7 = 486.98 = 400Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 108.14 = 151.66 = conformecom.
+l 121.58 = 644.05 = 10.1.A
+l 135.02 = 465.42 = 403Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 148.46 = 185.29 = responsávelconforme.
+l 161.9 = 644.05 = 10.1.A
+l 175.34 = 445.59 = 406Querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 188.66 = 149.65 = procedimento.
+l 202.1 = 644.05 = 10.1.A
+l 215.54 = 469.64 = 409Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato.
+l 228.98 = 644.05 = 10.1.A
+l 242.42 = 509.08 = 412Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão.
+l 255.86 = 644.05 = 10.1.A
+l 269.33 = 470.67 = 415Operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 282.77 = 132.96 = aprovação.
+l 296.21 = 644.05 = 10.1.A
+l 309.65 = 451.04 = 418Técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 322.97 = 644.05 = 10.1.A
+l 336.41 = 474.02 = 421Últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem.
+l 349.85 = 644.05 = 10.1.A
+l 363.29 = 499.6 = 424Éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso.
+l 376.73 = 644.05 = 10.1.A
+l 390.17 = 472.18 = 427Deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução.
+l 403.61 = 644.05 = 10.1.A
+l 417.05 = 496.37 = 430Conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento.
+l 430.49 = 644.05 = 10.1.A
+l 443.95 = 492.73 = 433Responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo.
+l 457.27 = 644.05 = 10.1.A
+l 470.71 = 491.1 = 436Contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise.
+l 484.15 = 644.05 = 10.1.A
+l 497.59 = 486.57 = 439Dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 511.03 = 644.05 = 10.1.A
+l 524.47 = 500.03 = 442Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserácliente
+l 537.91 = 106.58 = uma.
+l 551.35 = 489.9 = 10.1.A445Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 564.79 = 172.08 = técnicaserácliente.
+l 578.23 = 497.24 = 10.1.A448Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação.
+l 591.55 = 466.4 = 10.1.A451Asemàperíododadoscontratoprocedimentoosdeéempresasegurança.
+l 604.99 = 507.73 = 10.1.A454Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 618.46 = 173.84 = comregistroúltimo.
+
+=== nrs-sp5
+@ needs-font Calibri Light
+--- word/numbering.xml < nrs-plain
+@@ 14 0
+<w:spacing w:val="-5"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = nrs-plain
+--- !office < nrs-plain
+@@ 19 25
+l 296.21 = 480.73 = 10.1.A418Técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 309.65 = 503.73 = 10.1.A421Últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem.
+l 322.97 = 485.2 = 10.1.A424Éempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 336.41 = 126.48 = processo.
+l 349.85 = 502.18 = 10.1.A427Deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução.
+l 363.29 = 464.44 = 10.1.A430Conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 376.73 = 144.22 = atendimento.
+l 390.17 = 493.45 = 10.1.A433Responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 403.61 = 111.77 = prazo.
+l 417.05 = 486.2 = 10.1.A436Contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 430.49 = 117.61 = análise.
+l 443.95 = 506.9 = 10.1.A439Dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 457.27 = 92.67 = o.
+l 470.71 = 498.23 = 10.1.A442Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 484.15 = 138.71 = clienteuma.
+l 497.59 = 489.9 = 10.1.A445Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 511.03 = 172.08 = técnicaserácliente.
+l 524.47 = 497.24 = 10.1.A448Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação.
+l 537.91 = 466.4 = 10.1.A451Asemàperíododadoscontratoprocedimentoosdeéempresasegurança.
+l 551.35 = 507.73 = 10.1.A454Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 564.79 = 173.84 = comregistroúltimo.
+
+=== nrs-w102
+@ needs-font Calibri Light
+--- word/numbering.xml < nrs-sp5
+@@ 14 1
+<w:w w:val="102"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = nrs-plain
+--- !office < nrs-plain
+@@ 38 6
+l 551.35 = 644.05 = 10.1.A
+l 564.79 = 492.9 = 445Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 578.23 = 137.76 = serácliente.
+l 591.55 = 644.05 = 10.1.A
+l 604.99 = 466.16 = 448Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação.
+l 618.46 = 466.4 = 10.1.A451Asemàperíododadoscontratoprocedimentoosdeéempresasegurança.
+l 631.9 = 507.73 = 10.1.A454Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 645.34 = 173.84 = comregistroúltimo.
+
+=== nrs-w102sp5
+@ needs-font Calibri Light
+--- word/numbering.xml < nrs-sp5
+@@ 15 0
+<w:w w:val="102"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = nrs-plain
+--- !office < nrs-w102
+@@ 25 21
+l 376.73 = 502.18 = 10.1.A427Deéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução.
+l 390.17 = 464.44 = 10.1.A430Conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 403.61 = 144.22 = atendimento.
+l 417.05 = 493.45 = 10.1.A433Responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 430.49 = 111.77 = prazo.
+l 443.95 = 486.2 = 10.1.A436Contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 457.27 = 117.61 = análise.
+l 470.71 = 506.9 = 10.1.A439Dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 484.15 = 92.67 = o.
+l 497.59 = 498.23 = 10.1.A442Aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 511.03 = 138.71 = clienteuma.
+l 524.47 = 489.9 = 10.1.A445Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 537.91 = 172.08 = técnicaserácliente.
+l 551.35 = 497.24 = 10.1.A448Emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação.
+l 564.79 = 466.4 = 10.1.A451Asemàperíododadoscontratoprocedimentoosdeéempresasegurança.
+l 578.23 = 507.73 = 10.1.A454Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 591.55 = 173.84 = comregistroúltimo.

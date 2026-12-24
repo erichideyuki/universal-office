@@ -1,0 +1,229 @@
+uo-corpus 1
+
+=== wp-through-100-100
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1905000" cy="762000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+<wp:docPr id="5" name="obj"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="obj"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1905000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 235.13 507.28 = Análiseserviçoáreaexecuçãoprocessoparaqualidade
+l 106.46 = 499.28 = aprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 489.6 = registroúltimotécnicaseráclienteumaquerelatório
+l 131.78 = 498.85 = prazoatendimentoinformaçãoasemàperíododados
+l 144.38 = 483.73 = contratoprocedimentoosdeéempresasegurança
+l 157.1 85.1 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 169.7 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 182.42 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 195.02 = 473.18 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 207.62 = 141.25 = DepoisHxg
+o image 85.05 83.5 235.05 143.5
+
+=== wp-through-100-50
+--- word/media/image1.png = wp-through-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wp-through-100-100
+@@ 25 2
+<wp:lineTo x="0" y="10800"/>
+<wp:lineTo x="21600" y="10800"/>
+--- !office < wp-through-100-100
+@@ 7 6
+l 131.78 85.1 500.58 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 144.38 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 157.1 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 169.7 = 506.05 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 182.42 = 504.95 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 195.02 = 150.94 = documentoo.
+
+=== wp-through-50-100
+--- word/media/image1.png = wp-through-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wp-through-100-100
+@@ 26 2
+<wp:lineTo x="10800" y="21600"/>
+<wp:lineTo x="10800" y="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 160.1 486.88 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 106.46 = 504.44 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 119.18 = 474.02 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 131.78 = 482.05 = períododadoscontratoprocedimentoosdeéempresasegurança
+l 144.38 = 492.54 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 157.1 85.1 497.45 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 169.7 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 182.42 = 506.2 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 195.02 = 141.25 = DepoisHxg
+o image 85.05 83.5 235.05 143.5
+
+=== wp-through-50-50
+--- word/media/image1.png = wp-through-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wp-through-50-100
+@@ 25 2
+<wp:lineTo x="0" y="10800"/>
+<wp:lineTo x="10800" y="10800"/>
+--- !office < wp-through-50-100
+@@ 7 5
+l 131.78 85.1 477.24 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 144.38 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 157.1 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 169.7 = 455.89 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 182.42 = 430.2 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+
+=== wp-tight-100-100
+--- word/media/image1.png = wp-through-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wp-through-100-100
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 30 1
+</wp:wrapTight>
+--- !office = wp-through-100-100
+
+=== wp-tight-100-50
+--- word/media/image1.png = wp-through-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wp-through-100-50
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 30 1
+</wp:wrapTight>
+--- !office = wp-through-100-50
+
+=== wp-tight-50-100
+--- word/media/image1.png = wp-through-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wp-through-50-100
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 30 1
+</wp:wrapTight>
+--- !office = wp-through-50-100
+
+=== wp-tight-50-50-dist
+--- word/media/image1.png = wp-through-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wp-through-50-50
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="228600" distR="228600" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 30 1
+</wp:wrapTight>
+--- !office < wp-through-50-50
+@@ 4 4
+l 93.86 178.1 504.88 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 106.46 = 497.99 = gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 119.18 = 506.83 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 131.78 85.1 486.47 = àperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+@@ 10 1
+l 169.7 = 455.88 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+
+=== wp-tight-50-50
+--- word/media/image1.png = wp-through-100-100
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wp-through-50-50
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 30 1
+</wp:wrapTight>
+--- !office = wp-through-50-50

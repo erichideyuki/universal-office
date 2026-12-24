@@ -1,0 +1,123 @@
+uo-corpus 1
+
+=== hl-color
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 61 1
+<w:style w:type="character" w:styleId="Hyperlink">
+<w:name w:val="Hyperlink"/>
+<w:basedOn w:val="DefaultParagraphFont"/>
+<w:uiPriority w:val="99"/>
+<w:unhideWhenUsed/>
+<w:rPr>
+<w:color w:val="0563C1" w:themeColor="hyperlink"/>
+<w:u w:val="single"/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 439 5
+<w:hyperlink w:anchor="alvo">
+@@ 446 2
+<w:color w:val="FF0000"/>
+@@ 449 1
+<w:t xml:space="preserve">Link vermelho Hxg</w:t>
+@@ 451 0
+</w:hyperlink>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 467 5
+<w:bookmarkStart w:id="0" w:name="alvo"/>
+@@ 473 5
+<w:t xml:space="preserve">Alvo Hxg</w:t>
+@@ 479 0
+<w:bookmarkEnd w:id="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 175.57 = LinkvermelhoHxg #FF0000
+l 106.46 = 141.25 = DepoisHxg
+l 119.18 = 128.44 = AlvoHxg
+
+=== hl-plain
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = hl-color
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hl-color
+@@ 12 4
+<w:t xml:space="preserve">Link simples Hxg</w:t>
+--- !office < hl-color
+@@ 4 1
+l 93.86 = 167.68 = LinksimplesHxg
+
+=== hl-style-undef
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hl-color
+@@ 13 1
+<w:rStyle w:val="Hyperlink"/>
+@@ 15 1
+<w:t xml:space="preserve">Link estilo ausente Hxg</w:t>
+--- !office < hl-plain
+@@ 4 1
+l 93.86 = 198.25 = LinkestiloausenteHxg
+
+=== hl-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = hl-color
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hl-style-undef
+@@ 15 1
+<w:t xml:space="preserve">Link estilo Hxg</w:t>
+--- !office < hl-style-undef
+@@ 4 1
+l 93.86 = 156.02 = LinkestiloHxg #467886
+@@ 7 0
+o path 85.1 95.06 156.62 95.9 467886
+
+=== hl-unone-nostyle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = hl-color
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hl-style
+@@ 13 1
+<w:u w:val="none"/>
+@@ 15 1
+<w:t xml:space="preserve">Link u none Hxg</w:t>
+--- !office < hl-style-undef
+@@ 4 1
+l 93.86 = 164.05 = LinkunoneHxg
+
+=== hl-unone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = hl-color
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hl-style
+@@ 14 0
+<w:u w:val="none"/>
+@@ 15 1
+<w:t xml:space="preserve">Link sem sublinhado Hxg</w:t>
+--- !office < hl-unone-nostyle
+@@ 4 1
+l 93.86 = 207.25 = LinksemsublinhadoHxg #467886

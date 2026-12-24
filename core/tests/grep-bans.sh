@@ -3,10 +3,11 @@
 # `inf`/`nan` and rejects white space, so strings go through uo_jsnum::parse; and of
 # core::f64::consts only the six that exist in JavaScript may be used (TAU, FRAC_PI_3, LOG2_E...
 # are correctly rounded values where the TS computes an expression such as Math.PI / 3).
+# Engine code: the test tooling (uo-testkit, uo-conformance) reads its own numbers.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 status=0
-files=$(find crates fuzz -name '*.rs' -not -path '*/target/*' -not -path 'crates/uo-jsnum/*' -not -path 'crates/uo-testkit/*')
+files=$(find crates fuzz -name '*.rs' -not -path '*/target/*' -not -path 'crates/uo-jsnum/*' -not -path 'crates/uo-testkit/*' -not -path 'crates/uo-conformance/*')
 if parse=$(grep -nE 'parse::<f(32|64)>|f(32|64)::from_str|\.parse\(\)' $files | grep -E 'f(32|64)'); then
   echo "float parsing outside uo-jsnum (use uo_jsnum::parse):"; echo "$parse"; status=1
 fi

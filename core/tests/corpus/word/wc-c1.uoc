@@ -1,0 +1,565 @@
+uo-corpus 1
+
+=== c1-symbul-100
+--- word/numbering.xml < @numbering.xml-1
+@@ 3 1
+<w:abstractNum w:abstractNumId="0">
+@@ 7 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val=""/>
+@@ 13 0
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:hint="default"/>
+</w:rPr>
+@@ 16 1
+<w:abstractNumId w:val="0"/>
+--- word/fontTable.xml < @fontTable.xml-1
+@@ 15 0
+<w:font w:name="Symbol">
+<w:panose1 w:val="05050102010706020507"/>
+<w:charset w:val="02"/>
+@+ 12 3
+--- [Content_Types].xml < @[Content_Types].xml-5
+@@ 10 0
+<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-5
+@@ 5 0
+<Relationship Id="rIdNumbering" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 201
+<w:t xml:space="preserve">Plain line 1 Hxg</w:t>
+@@ 215 5
+@@ 221 5
+<w:t xml:space="preserve">Plain line 2 Hxg</w:t>
+@@ 229 5
+@@ 235 5
+<w:t xml:space="preserve">Plain line 3 Hxg</w:t>
+@@ 243 5
+@@ 249 5
+<w:t xml:space="preserve">Plain line 4 Hxg</w:t>
+@@ 257 5
+@@ 263 5
+<w:t xml:space="preserve">Plain line 5 Hxg</w:t>
+@@ 271 5
+@@ 277 5
+<w:t xml:space="preserve">Plain line 6 Hxg</w:t>
+@@ 286 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 291 5
+<w:t xml:space="preserve">Bullet item 1 Hxg</w:t>
+@@ 300 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 305 5
+<w:t xml:space="preserve">Bullet item 2 Hxg</w:t>
+@@ 314 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 319 5
+<w:t xml:space="preserve">Bullet item 3 Hxg</w:t>
+@@ 328 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 333 5
+<w:t xml:space="preserve">Bullet item 4 Hxg</w:t>
+@@ 342 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 347 5
+<w:t xml:space="preserve">Bullet item 5 Hxg</w:t>
+@@ 356 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 361 5
+<w:t xml:space="preserve">Bullet item 6 Hxg</w:t>
+@@ 370 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 375 5
+<w:t xml:space="preserve">Bullet item 7 Hxg</w:t>
+@@ 384 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 389 5
+<w:t xml:space="preserve">Bullet item 8 Hxg</w:t>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Plain line 1 Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Plain line 2 Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Plain line 3 Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">Plain line 4 Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Plain line 5 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Plain line 6 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 152.85 11.04 Plainline1Hxg
+l 94.7 = = = Plainline2Hxg
+l 108.14 = = = Plainline3Hxg
+l 121.58 = = = Plainline4Hxg
+l 135.02 = = = Plainline5Hxg
+l 148.46 = = = Plainline6Hxg
+l 162.5 103.1 197.1 = •Bulletitem1Hxg
+l 176.42 = = = •Bulletitem2Hxg
+l 190.46 = = = •Bulletitem3Hxg
+l 204.5 = = = •Bulletitem4Hxg
+l 218.54 = = = •Bulletitem5Hxg
+l 232.46 = = = •Bulletitem6Hxg
+l 246.5 = = = •Bulletitem7Hxg
+l 260.54 = = = •Bulletitem8Hxg
+l 274.01 85.1 152.85 = Plainline1Hxg
+l 287.45 = = = Plainline2Hxg
+l 300.89 = = = Plainline3Hxg
+l 314.33 = = = Plainline4Hxg
+l 327.77 = = = Plainline5Hxg
+l 341.09 = = = Plainline6Hxg
+
+=== c1-symbul-108
+--- word/numbering.xml = c1-symbul-100
+--- word/fontTable.xml = c1-symbul-100
+--- [Content_Types].xml = c1-symbul-100
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = c1-symbul-100
+--- word/styles.xml < @styles.xml-31
+@@ 14 1
+<w:spacing w:after="0" w:line="259" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c1-symbul-100
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 152.85 11.04 Plainline1Hxg
+l 95.78 = = = Plainline2Hxg
+l 110.3 = = = Plainline3Hxg
+l 124.82 = = = Plainline4Hxg
+l 139.22 = = = Plainline5Hxg
+l 153.74 = = = Plainline6Hxg
+l 168.86 103.1 197.1 = •Bulletitem1Hxg
+l 183.98 = = = •Bulletitem2Hxg
+l 198.98 = = = •Bulletitem3Hxg
+l 214.1 = = = •Bulletitem4Hxg
+l 229.1 = = = •Bulletitem5Hxg
+l 244.22 = = = •Bulletitem6Hxg
+l 259.34 = = = •Bulletitem7Hxg
+l 274.37 = = = •Bulletitem8Hxg
+l 288.89 85.1 152.85 = Plainline1Hxg
+l 303.41 = = = Plainline2Hxg
+l 317.93 = = = Plainline3Hxg
+l 332.33 = = = Plainline4Hxg
+l 346.85 = = = Plainline5Hxg
+l 361.37 = = = Plainline6Hxg
+
+=== c1-symrun-100
+--- word/fontTable.xml = c1-symbul-100
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c1-symbul-100
+@@ 35 6
+@@ 42 1
+<w:t xml:space="preserve">Run 1 Hxg </w:t>
+@@ 44 0
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+</w:r>
+@@ 46 6
+@@ 53 1
+<w:t xml:space="preserve">Run 2 Hxg </w:t>
+@@ 55 0
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+</w:r>
+@@ 57 6
+@@ 64 1
+<w:t xml:space="preserve">Run 3 Hxg </w:t>
+@@ 66 0
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+</w:r>
+@@ 68 6
+@@ 75 1
+<w:t xml:space="preserve">Run 4 Hxg </w:t>
+@@ 77 0
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+</w:r>
+@@ 79 6
+@@ 86 1
+<w:t xml:space="preserve">Run 5 Hxg </w:t>
+@@ 88 0
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+</w:r>
+@@ 90 6
+@@ 97 1
+<w:t xml:space="preserve">Run 6 Hxg </w:t>
+@@ 99 0
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+</w:r>
+@@ 101 6
+@@ 108 1
+<w:t xml:space="preserve">Run 7 Hxg </w:t>
+@@ 110 0
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+</w:r>
+@@ 112 6
+@@ 119 1
+<w:t xml:space="preserve">Run 8 Hxg </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:cs="Symbol"/>
+</w:rPr>
+<w:t xml:space="preserve">abg</w:t>
+--- !office < c1-symbul-100
+@@ 9 9
+l 162.5 = 150.12 = Run1Hxg•••
+l 176.42 = = = Run2Hxg•••
+l 190.46 = = = Run3Hxg•••
+l 204.5 = = = Run4Hxg•••
+l 218.54 = = = Run5Hxg•••
+l 232.46 = = = Run6Hxg•••
+l 246.5 = = = Run7Hxg•••
+l 260.54 = = = Run8Hxg•••
+l 274.01 = 152.85 = Plainline1Hxg
+
+=== c1-symrun-108
+--- word/fontTable.xml = c1-symbul-100
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = c1-symbul-108
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c1-symrun-100
+--- !office < c1-symbul-108
+@@ 9 9
+l 168.86 = 150.12 = Run1Hxg•••
+l 183.98 = = = Run2Hxg•••
+l 198.98 = = = Run3Hxg•••
+l 214.1 = = = Run4Hxg•••
+l 229.22 = = = Run5Hxg•••
+l 244.22 = = = Run6Hxg•••
+l 259.34 = = = Run7Hxg•••
+l 274.49 = = = Run8Hxg•••
+l 288.89 = 152.85 = Plainline1Hxg
+@@ 20 1
+l 332.45 = = = Plainline4Hxg
+
+=== c1-wingbul-100
+--- word/numbering.xml < c1-symbul-100
+@@ 8 1
+<w:lvlText w:val=""/>
+@@ 14 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:hint="default"/>
+--- word/fontTable.xml < c1-symbul-100
+@@ 15 2
+<w:font w:name="Wingdings">
+<w:panose1 w:val="05000000000000000000"/>
+@@ 18 1
+<w:family w:val="auto"/>
+--- [Content_Types].xml = c1-symbul-100
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = c1-symbul-100
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c1-symbul-100
+--- !office < c1-symrun-100
+@@ 9 14
+l 161.9 103.1 197.1 = •Bulletitem1Hxg
+l 175.34 = = = •Bulletitem2Hxg
+l 188.66 = = = •Bulletitem3Hxg
+l 202.1 = = = •Bulletitem4Hxg
+l 215.54 = = = •Bulletitem5Hxg
+l 228.98 = = = •Bulletitem6Hxg
+l 242.42 = = = •Bulletitem7Hxg
+l 255.86 = = = •Bulletitem8Hxg
+l 269.33 85.1 152.85 = Plainline1Hxg
+l 282.77 = = = Plainline2Hxg
+l 296.21 = = = Plainline3Hxg
+l 309.65 = = = Plainline4Hxg
+l 322.97 = = = Plainline5Hxg
+l 336.41 = = = Plainline6Hxg
+
+=== c1-wingbul-108
+--- word/numbering.xml = c1-wingbul-100
+--- word/fontTable.xml = c1-wingbul-100
+--- [Content_Types].xml = c1-symbul-100
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = c1-symbul-100
+--- word/styles.xml = c1-symbul-108
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c1-symbul-100
+--- !office < c1-symrun-108
+@@ 9 14
+l 168.26 103.1 197.1 = •Bulletitem1Hxg
+l 182.78 = = = •Bulletitem2Hxg
+l 197.18 = = = •Bulletitem3Hxg
+l 211.7 = = = •Bulletitem4Hxg
+l 226.22 = = = •Bulletitem5Hxg
+l 240.74 = = = •Bulletitem6Hxg
+l 255.14 = = = •Bulletitem7Hxg
+l 269.69 = = = •Bulletitem8Hxg
+l 284.21 85.1 152.85 = Plainline1Hxg
+l 298.73 = = = Plainline2Hxg
+l 313.25 = = = Plainline3Hxg
+l 327.65 = = = Plainline4Hxg
+l 342.17 = = = Plainline5Hxg
+l 356.69 = = = Plainline6Hxg
+
+=== c1-wingrun-100
+--- word/fontTable.xml = c1-wingbul-100
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-23
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c1-symrun-100
+@@ 40 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+@@ 42 1
+<w:t xml:space="preserve"></w:t>
+@@ 51 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+@@ 53 1
+<w:t xml:space="preserve"></w:t>
+@@ 62 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+@@ 64 1
+<w:t xml:space="preserve"></w:t>
+@@ 73 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+@@ 75 1
+<w:t xml:space="preserve"></w:t>
+@@ 84 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+@@ 86 1
+<w:t xml:space="preserve"></w:t>
+@@ 95 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+@@ 97 1
+<w:t xml:space="preserve"></w:t>
+@@ 106 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+@@ 108 1
+<w:t xml:space="preserve"></w:t>
+@@ 117 1
+<w:rFonts w:ascii="Wingdings" w:hAnsi="Wingdings" w:cs="Wingdings"/>
+@@ 119 1
+<w:t xml:space="preserve"></w:t>
+--- !office < c1-wingbul-100
+@@ 9 9
+l 161.9 = 145.38 = Run1Hxg••
+l 175.34 = = = Run2Hxg••
+l 188.66 = = = Run3Hxg••
+l 202.1 = = = Run4Hxg••
+l 215.54 = = = Run5Hxg••
+l 228.98 = = = Run6Hxg••
+l 242.42 = = = Run7Hxg••
+l 255.86 = = = Run8Hxg••
+l 269.33 = 152.85 = Plainline1Hxg
+
+=== c1-wingrun-108
+--- word/fontTable.xml = c1-wingbul-100
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = c1-symbul-108
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = c1-wingrun-100
+--- !office < c1-wingbul-108
+@@ 9 9
+l 168.26 = 145.38 = Run1Hxg••
+l 182.78 = = = Run2Hxg••
+l 197.18 = = = Run3Hxg••
+l 211.7 = = = Run4Hxg••
+l 226.22 = = = Run5Hxg••
+l 240.74 = = = Run6Hxg••
+l 255.14 = = = Run7Hxg••
+l 269.69 = = = Run8Hxg••
+l 284.21 = 152.85 = Plainline1Hxg
+
+=== c1x-symbol-150
+--- word/fontTable.xml = c1-symbul-100
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-31
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c1-symrun-100
+@@ 26 10
+@@ 41 0
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 52 0
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 63 0
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 74 0
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 85 0
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 96 22
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 140 10
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 152.85 11.04 Plainline1Hxg
+l 101.42 = = = Plainline2Hxg
+l 121.58 = = = Plainline3Hxg
+l 141.74 = = = Plainline4Hxg
+l 171.62 = 164.38 20.04 Run1Hxg•••
+l 208.34 = = = Run2Hxg•••
+l 245.06 = = = Run3Hxg•••
+l 281.93 = = = Run4Hxg•••
+l 318.65 = = = Run5Hxg•••
+l 355.37 = = = Run6Hxg•••
+l 382.37 = 152.85 11.04 Plainline1Hxg
+l 402.53 = = = Plainline2Hxg
+l 422.69 = = = Plainline3Hxg
+l 442.87 = = = Plainline4Hxg
+
+=== c1x-symsmall-150
+--- word/fontTable.xml = c1-symbul-100
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-31
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c1x-symbol-150
+@@ 31 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 44 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 57 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 70 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 83 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 96 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+--- !office < c1x-symbol-150
+@@ 7 10
+l 162.5 = 150.12 = Run1Hxg•••
+l 183.26 = = = Run2Hxg•••
+l 204.02 = = = Run3Hxg•••
+l 224.78 = = = Run4Hxg•••
+l 245.54 = = = Run5Hxg•••
+l 266.21 = = = Run6Hxg•••
+l 286.37 = 152.85 = Plainline1Hxg
+l 306.53 = = = Plainline2Hxg
+l 326.69 = = = Plainline3Hxg
+l 346.85 = = = Plainline4Hxg
+
+=== c1y-courier-150
+--- word/fontTable.xml = @fontTable.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-31
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < c1x-symsmall-150
+@@ 30 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 34 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 43 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 47 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 56 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 60 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 69 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 73 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 82 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 86 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+@@ 95 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 99 1
+<w:t xml:space="preserve">abg Hxg</w:t>
+--- !office < c1x-symsmall-150
+@@ 7 10
+l 161.9 = 178.42 = Run1HxgabgHxg
+l 182.42 = = = Run2HxgabgHxg
+l 202.82 = = = Run3HxgabgHxg
+l 223.34 = = = Run4HxgabgHxg
+l 243.86 = = = Run5HxgabgHxg
+l 264.41 = = = Run6HxgabgHxg
+l 284.81 = 152.85 = Plainline1Hxg
+l 304.97 = = = Plainline2Hxg
+l 325.13 = = = Plainline3Hxg
+l 345.29 = = = Plainline4Hxg

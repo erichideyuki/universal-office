@@ -1,0 +1,778 @@
+uo-corpus 1
+
+=== fad-c11-d0-o34
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-2
+@@ 6 409
+<w:spacing w:before="120" w:after="120"/>
+@@ 417 5
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 426 3
+<w:spacing w:before="120" w:after="120"/>
+@@ 431 5
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>431800</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="7620000" cy="508000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="7" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="7" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="7620000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 437 7
+@@ 445 5
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 454 3
+<w:spacing w:before="120" w:after="120"/>
+@@ 459 5
+<w:t xml:space="preserve">Seguinte Hxg</w:t>
+@@ 468 3
+<w:spacing w:before="120" w:after="120"/>
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 87.14 85.1 135.25 11.04 AntesHxg
+l 105.86 = 141.99 = AncoraHxg
+l 179.9 = 150.49 = SeguinteHxg
+l 198.5 = 141.25 = DepoisHxg
+o image 0 129.5 600 169.5
+
+=== fad-c11-d0-o36
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d0-o34
+@@ 24 1
+<wp:posOffset>457200</wp:posOffset>
+--- !office < fad-c11-d0-o34
+@@ 5 3
+l 181.82 = 150.49 = SeguinteHxg
+l 200.54 = 141.25 = DepoisHxg
+o image 0 131.5 600 171.5
+
+=== fad-c11-d0-o37
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d0-o36
+@@ 24 1
+<wp:posOffset>469900</wp:posOffset>
+--- !office < fad-c11-d0-o36
+@@ 5 3
+l 182.9 = 150.49 = SeguinteHxg
+l 201.5 = 141.25 = DepoisHxg
+o image 0 132.5 600 172.5
+
+=== fad-c11-d0-o38
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d0-o37
+@@ 24 1
+<wp:posOffset>482600</wp:posOffset>
+--- !office < fad-c11-d0-o37
+@@ 5 3
+l 124.46 = 150.49 = SeguinteHxg
+l 183.86 = 141.25 = DepoisHxg
+o image 0 133.5 600 173.5
+
+=== fad-c11-d0-o39
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d0-o38
+@@ 24 1
+<wp:posOffset>495300</wp:posOffset>
+--- !office < fad-c11-d0-o38
+@@ 6 2
+l 184.82 = 141.25 = DepoisHxg
+o image 0 134.5 600 174.5
+
+=== fad-c11-d0-o40
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d0-o39
+@@ 24 1
+<wp:posOffset>508000</wp:posOffset>
+--- !office < fad-c11-d0-o39
+@@ 6 2
+l 185.9 = 141.25 = DepoisHxg
+o image 0 135.5 600 175.5
+
+=== fad-c11-d0-o41
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d0-o40
+@@ 24 1
+<wp:posOffset>520700</wp:posOffset>
+--- !office < fad-c11-d0-o40
+@@ 6 2
+l 186.86 = 141.25 = DepoisHxg
+o image 0 136.5 600 176.5
+
+=== fad-c11-d0-o42
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d0-o41
+@@ 24 1
+<wp:posOffset>533400</wp:posOffset>
+--- !office < fad-c11-d0-o41
+@@ 6 2
+l 187.82 = 141.25 = DepoisHxg
+o image 0 137.5 600 177.5
+
+=== fad-c11-d36-o34
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d0-o34
+@@ 18 1
+<wp:anchor distT="45720" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- !office = fad-c11-d0-o34
+
+=== fad-c11-d36-o36
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d36-o34
+@@ 24 1
+<wp:posOffset>457200</wp:posOffset>
+--- !office = fad-c11-d0-o36
+
+=== fad-c11-d36-o37
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d36-o36
+@@ 24 1
+<wp:posOffset>469900</wp:posOffset>
+--- !office = fad-c11-d0-o37
+
+=== fad-c11-d36-o38
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d36-o37
+@@ 24 1
+<wp:posOffset>482600</wp:posOffset>
+--- !office < fad-c11-d0-o38
+@@ 5 2
+l 183.86 = 150.49 = SeguinteHxg
+l 202.46 = 141.25 = DepoisHxg
+
+=== fad-c11-d36-o39
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d36-o38
+@@ 24 1
+<wp:posOffset>495300</wp:posOffset>
+--- !office < fad-c11-d0-o39
+@@ 5 2
+l 184.82 = 150.49 = SeguinteHxg
+l 203.54 = 141.25 = DepoisHxg
+
+=== fad-c11-d36-o40
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d36-o39
+@@ 24 1
+<wp:posOffset>508000</wp:posOffset>
+--- !office < fad-c11-d0-o40
+@@ 5 2
+l 185.9 = 150.49 = SeguinteHxg
+l 204.5 = 141.25 = DepoisHxg
+
+=== fad-c11-d36-o41
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d36-o40
+@@ 24 1
+<wp:posOffset>520700</wp:posOffset>
+--- !office = fad-c11-d0-o41
+
+=== fad-c11-d36-o42
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fad-c11-d36-o41
+@@ 24 1
+<wp:posOffset>533400</wp:posOffset>
+--- !office = fad-c11-d0-o42
+
+=== fad-c15-d0-o34
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d0-o34
+--- !office < fad-c11-d0-o42
+@@ 6 2
+l 179.78 = 141.25 = DepoisHxg
+o image 0 129.5 600 169.5
+
+=== fad-c15-d0-o36
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d0-o36
+--- !office < fad-c15-d0-o34
+@@ 6 2
+l 181.82 = 141.25 = DepoisHxg
+o image 0 131.5 600 171.5
+
+=== fad-c15-d0-o37
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d0-o37
+--- !office < fad-c15-d0-o36
+@@ 6 2
+l 182.78 = 141.25 = DepoisHxg
+o image 0 132.5 600 172.5
+
+=== fad-c15-d0-o38
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d0-o38
+--- !office = fad-c11-d0-o38
+
+=== fad-c15-d0-o39
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d0-o39
+--- !office = fad-c11-d0-o39
+
+=== fad-c15-d0-o40
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d0-o40
+--- !office < fad-c11-d0-o40
+@@ 6 1
+l 185.78 = 141.25 = DepoisHxg
+
+=== fad-c15-d0-o41
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d0-o41
+--- !office = fad-c11-d0-o41
+
+=== fad-c15-d0-o42
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d0-o42
+--- !office = fad-c11-d0-o42
+
+=== fad-c15-d36-o34
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d36-o34
+--- !office < fad-c11-d0-o34
+@@ 5 1
+l 179.78 = 150.49 = SeguinteHxg
+
+=== fad-c15-d36-o36
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d36-o36
+--- !office = fad-c15-d0-o36
+
+=== fad-c15-d36-o37
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d36-o37
+--- !office = fad-c15-d0-o37
+
+=== fad-c15-d36-o38
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d36-o38
+--- !office = fad-c11-d0-o38
+
+=== fad-c15-d36-o39
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d36-o39
+--- !office = fad-c11-d0-o39
+
+=== fad-c15-d36-o40
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d36-o40
+--- !office = fad-c15-d0-o40
+
+=== fad-c15-d36-o41
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d36-o41
+--- !office = fad-c11-d0-o41
+
+=== fad-c15-d36-o42
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fad-c11-d36-o42
+--- !office = fad-c11-d0-o42
+
+=== fad-empty-o44
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:doNotUseHTMLParagraphAutoSpacing/>
+--- word/document.xml < fad-c11-d36-o42
+@@ 6 1
+<w:spacing w:before="120" w:after="120" w:line="276" w:lineRule="auto"/>
+@@ 14 1
+<w:spacing w:before="120" w:after="120" w:line="276" w:lineRule="auto"/>
+@@ 24 1
+<wp:posOffset>558800</wp:posOffset>
+@@ 64 1
+<w:spacing w:before="120" w:after="120" w:line="276" w:lineRule="auto"/>
+@@ 66 0
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:before="120" w:after="120" w:line="276" w:lineRule="auto"/>
+</w:pPr>
+@@ 72 1
+<w:spacing w:before="120" w:after="120" w:line="276" w:lineRule="auto"/>
+--- !office < fad-c15-d36-o34
+@@ 4 4
+l 113.78 = 141.99 = AncoraHxg
+l 224.3 = 150.49 = SeguinteHxg
+l 250.82 = 141.25 = DepoisHxg
+o image 0 141.4 600 181.4
+
+=== fad-empty-o46
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-empty-o44
+@@ 24 1
+<wp:posOffset>584200</wp:posOffset>
+--- !office < fad-empty-o44
+@@ 5 3
+l 226.34 = 150.49 = SeguinteHxg
+l 252.86 = 141.25 = DepoisHxg
+o image 0 143.4 600 183.4
+
+=== fad-empty-o48
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-empty-o46
+@@ 24 1
+<wp:posOffset>609600</wp:posOffset>
+--- !office < fad-empty-o46
+@@ 5 3
+l 228.26 = 150.49 = SeguinteHxg
+l 254.78 = 141.25 = DepoisHxg
+o image 0 145.4 600 185.4
+
+=== fad-empty-o50
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-empty-o48
+@@ 24 1
+<wp:posOffset>635000</wp:posOffset>
+--- !office < fad-empty-o48
+@@ 5 3
+l 230.3 = 150.49 = SeguinteHxg
+l 256.82 = 141.25 = DepoisHxg
+o image 0 147.4 600 187.4
+
+=== fad-html-o40
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-empty-o50
+@@ 24 1
+<wp:posOffset>508000</wp:posOffset>
+@@ 61 5
+--- !office < fad-empty-o50
+@@ 5 3
+l 193.7 = 150.49 = SeguinteHxg
+l 220.34 = 141.25 = DepoisHxg
+o image 0 137.4 600 177.4
+
+=== fad-html-o42
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-html-o40
+@@ 24 1
+<wp:posOffset>533400</wp:posOffset>
+--- !office < fad-html-o40
+@@ 5 3
+l 195.74 = 150.49 = SeguinteHxg
+l 222.26 = 141.25 = DepoisHxg
+o image 0 139.4 600 179.4
+
+=== fad-html-o44
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-empty-o44
+@@ 66 5
+--- !office < fad-empty-o44
+@@ 5 2
+l 197.78 = 150.49 = SeguinteHxg
+l 224.3 = 141.25 = DepoisHxg
+
+=== fad-html-o45
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-html-o44
+@@ 24 1
+<wp:posOffset>571500</wp:posOffset>
+--- !office < fad-html-o44
+@@ 5 3
+l 198.74 = 150.49 = SeguinteHxg
+l 225.26 = 141.25 = DepoisHxg
+o image 0 142.4 600 182.4
+
+=== fad-html-o46
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-empty-o46
+@@ 66 5
+--- !office < fad-empty-o46
+@@ 5 2
+l 199.7 = 150.49 = SeguinteHxg
+l 226.34 = 141.25 = DepoisHxg
+
+=== fad-html-o47
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-html-o46
+@@ 24 1
+<wp:posOffset>596900</wp:posOffset>
+--- !office < fad-html-o46
+@@ 5 3
+l 200.78 = 150.49 = SeguinteHxg
+l 227.3 = 141.25 = DepoisHxg
+o image 0 144.4 600 184.4
+
+=== fad-html-o48
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-empty-o48
+@@ 66 5
+--- !office < fad-empty-o48
+@@ 5 2
+l 201.74 = 150.49 = SeguinteHxg
+l 228.26 = 141.25 = DepoisHxg
+
+=== fad-html-o50
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-empty-o50
+@@ 66 5
+--- !office < fad-empty-o50
+@@ 5 2
+l 203.78 = 150.49 = SeguinteHxg
+l 230.3 = 141.25 = DepoisHxg
+
+=== fad-push-html-a0-b240
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-c11-d0-o42
+@@ 5 3
+@@ 14 1
+<w:spacing w:after="0"/>
+@@ 24 1
+<wp:posOffset>127000</wp:posOffset>
+@@ 64 1
+<w:spacing w:before="240"/>
+@@ 71 3
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 143.9 = 141.99 = AncoraHxg
+l 168.5 = 150.49 = SeguinteHxg
+l 181.1 = 141.25 = DepoisHxg
+o image 0 93.5 600 133.5
+
+=== fad-push-html-a120-b360
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-push-html-a0-b240
+@@ 11 1
+<w:spacing w:after="120"/>
+@@ 61 1
+<w:spacing w:before="360"/>
+--- !office < fad-push-html-a0-b240
+@@ 5 2
+l 180.5 = 150.49 = SeguinteHxg
+l 193.1 = 141.25 = DepoisHxg
+
+=== fad-push-html-a240-b0
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-push-html-a120-b360
+@@ 11 1
+<w:spacing w:after="240"/>
+@@ 61 1
+<w:spacing w:before="0"/>
+--- !office = fad-push-html-a0-b240
+
+=== fad-push-html-a360-b120
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = fad-empty-o44
+--- word/document.xml < fad-push-html-a240-b0
+@@ 11 1
+<w:spacing w:after="360"/>
+@@ 61 1
+<w:spacing w:before="120"/>
+--- !office = fad-push-html-a120-b360
+
+=== fad-push-max-a0-b240
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fad-push-html-a0-b240
+--- !office = fad-push-html-a0-b240
+
+=== fad-push-max-a120-b360
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fad-push-html-a120-b360
+--- !office < fad-push-html-a120-b360
+@@ 5 2
+l 174.5 = 150.49 = SeguinteHxg
+l 187.1 = 141.25 = DepoisHxg
+
+=== fad-push-max-a240-b0
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fad-push-html-a240-b0
+--- !office = fad-push-html-a0-b240
+
+=== fad-push-max-a360-b120
+--- word/media/image1.png = fad-c11-d0-o34
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fad-push-html-a360-b120
+--- !office = fad-push-max-a120-b360

@@ -1,0 +1,302 @@
+uo-corpus 1
+
+=== tw-body-center-square
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 412 3
+<w:jc w:val="center"/>
+@@ 417 5
+<w:t xml:space="preserve">                              </w:t>
+@@ 423 7
+@@ 431 5
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="2032000" cy="508000"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2032000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 437 7
+@@ 445 5
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>4191000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>203200</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1651000" cy="254000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="9" name="flut"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="9" name="flut"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1651000" cy="254000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve"> Texto depois Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 126.08 9 AntesHxg
+l 121.22 329.35 398.75 = TextodepoisHxg
+l 131.54 85.1 131.11 = DepoisHxg
+o image 166.79 81.2 326.79 121.2
+o image 415.05 97.2 545.05 117.2
+
+=== tw-body-center-through
+--- word/media/image1.png = tw-body-center-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-body-center-square
+@@ 61 1
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+--- !office = tw-body-center-square
+
+=== tw-body-left-square
+--- word/media/image1.png = tw-body-center-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-body-center-square
+@@ 11 1
+<w:jc w:val="left"/>
+--- !office < tw-body-center-square
+@@ 4 1
+l 121.22 322.63 392.03 = TextodepoisHxg
+@@ 6 1
+o image 160.06 81.2 320.06 121.2
+
+=== tw-body-left-through
+--- word/media/image1.png = tw-body-center-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-body-center-through
+@@ 11 1
+<w:jc w:val="left"/>
+--- !office = tw-body-left-square
+
+=== tw-hdr-center-square
+--- word/headerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">                              </w:t>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="2032000" cy="508000"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2032000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@+ 9 3
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>4191000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>203200</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1651000" cy="254000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="9" name="flut"/>
+@+ 15 4
+<pic:cNvPr id="9" name="flut"/>
+@+ 20 11
+<a:ext cx="1651000" cy="254000"/>
+@+ 32 8
+</wp:anchor>
+@+ 41 3
+<w:t xml:space="preserve"> Texto depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Cab fim Hxg</w:t>
+</w:r>
+</w:p>
+</w:hdr>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tw-body-center-square
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-7
+@@ 6 49
+<w:t xml:space="preserve">Corpo Hxg</w:t>
+@@ 60 1
+<w:pgMar w:top="2400" w:right="1701" w:bottom="1417" w:left="1701" w:header="500" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 64.92 329.35 398.75 9 TextodepoisHxg
+l 75.36 85.1 134.11 = CabfimHxg
+l 128.42 = 127.64 = CorpoHxg
+o image 166.79 25 326.79 65
+o image 415.05 41 545.05 61
+
+=== tw-hdr-center-through
+--- word/headerdefault.xml < tw-hdr-center-square
+@@ 55 1
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tw-body-center-square
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tw-hdr-center-square
+--- !office = tw-hdr-center-square
+
+=== tw-hdr-left-square
+--- word/headerdefault.xml < tw-hdr-center-square
+@@ 5 1
+<w:jc w:val="left"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tw-body-center-square
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tw-hdr-center-square
+--- !office < tw-hdr-center-square
+@@ 3 1
+l 64.92 322.63 392.03 9 TextodepoisHxg
+@@ 6 1
+o image 160.06 25 320.06 65
+
+=== tw-hdr-left-through
+--- word/headerdefault.xml < tw-hdr-center-through
+@@ 5 1
+<w:jc w:val="left"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tw-body-center-square
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-15
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tw-hdr-center-square
+--- !office = tw-hdr-left-square

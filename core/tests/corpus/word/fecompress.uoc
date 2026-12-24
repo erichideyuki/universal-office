@@ -1,0 +1,1229 @@
+uo-corpus 1
+
+=== fb-arial-msmincho
+--- word/fontTable.xml < @fontTable.xml-2
+@@ 3 1
+<w:font w:name="MS Mincho">
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-27
+--- word/settings.xml < @settings.xml-7
+@@ 6 0
+<w:balanceSingleByteDoubleByteWidth/>
+--- word/document.xml < @document.xml-2
+@@ 6 367
+<w:jc w:val="left"/>
+<w:ind w:right="2786"/>
+@@ 375 5
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados FIM segunda linha que continua</w:t>
+@@ 384 3
+<w:jc w:val="left"/>
+<w:ind w:right="2796"/>
+@@ 389 5
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados FIM segunda linha que continua</w:t>
+@@ 398 3
+<w:jc w:val="left"/>
+<w:ind w:right="2815"/>
+@@ 403 5
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados FIM segunda linha que continua</w:t>
+@@ 412 3
+<w:jc w:val="left"/>
+<w:ind w:right="2825"/>
+@@ 417 5
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados FIM segunda linha que continua</w:t>
+@@ 427 2
+<w:ind w:right="2786"/>
+@@ 431 5
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados FIM segunda linha que continua</w:t>
+@@ 441 2
+<w:ind w:right="2796"/>
+@@ 445 5
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados FIM segunda linha que continua</w:t>
+@@ 455 2
+<w:ind w:right="2815"/>
+@@ 459 5
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados FIM segunda linha que continua</w:t>
+@@ 469 2
+<w:ind w:right="2825"/>
+@@ 473 5
+<w:t xml:space="preserve">Prazo atendimento informação as em à período dados FIM segunda linha que continua</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 370.21 11.04 PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 93.86 = 219.17 = segundalinhaquecontinua
+l 106.46 = 369.62 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 119.18 = 219.17 = segundalinhaquecontinua
+l 131.78 = 350.01 = Prazoatendimentoinformaçãoasemàperíododados
+l 144.38 = 241.23 = FIMsegundalinhaquecontinua
+l 157.1 = 350.01 = Prazoatendimentoinformaçãoasemàperíododados
+l 169.7 = 241.23 = FIMsegundalinhaquecontinua
+l 182.42 = 370.21 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 195.02 = 219.17 = segundalinhaquecontinua
+l 207.62 = 369.62 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 220.34 = 219.17 = segundalinhaquecontinua
+l 232.94 = 369.2 = Prazoatendimentoinformaçãoasemàperíododados
+l 245.66 = 241.23 = FIMsegundalinhaquecontinua
+l 258.26 = 368.58 = Prazoatendimentoinformaçãoasemàperíododados
+l 271.01 = 241.23 = FIMsegundalinhaquecontinua
+
+=== fb-arial-mspgothic
+--- word/fontTable.xml = @fontTable.xml-2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < @styles.xml-27
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="MS PGothic" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = fb-arial-msmincho
+--- word/document.xml = fb-arial-msmincho
+--- !office = fb-arial-msmincho
+
+=== fb-tahoma-msmincho
+@ needs-font Tahoma
+--- word/fontTable.xml = fb-arial-msmincho
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < fb-arial-mspgothic
+@@ 6 1
+<w:rFonts w:ascii="Tahoma" w:eastAsia="MS Mincho" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+--- word/settings.xml = fb-arial-msmincho
+--- word/document.xml < fb-arial-msmincho
+@@ 7 1
+<w:ind w:right="2915"/>
+@@ 16 1
+<w:ind w:right="2926"/>
+@@ 25 1
+<w:ind w:right="2948"/>
+@@ 34 1
+<w:ind w:right="2959"/>
+@@ 43 1
+<w:ind w:right="2915"/>
+@@ 52 1
+<w:ind w:right="2926"/>
+@@ 61 1
+<w:ind w:right="2948"/>
+@@ 70 1
+<w:ind w:right="2959"/>
+--- !office
+look
+page 595.32 841.92
+l 81.84 85.1 363.9 11.04 PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 95.18 = 218.11 = segundalinhaquecontinua
+l 108.38 = 363.42 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 121.7 = 218.11 = segundalinhaquecontinua
+l 135.02 = 347.07 = Prazoatendimentoinformaçãoasemàperíododados
+l 148.22 = 239.96 = FIMsegundalinhaquecontinua
+l 161.54 = 347.07 = Prazoatendimentoinformaçãoasemàperíododados
+l 174.86 = 239.96 = FIMsegundalinhaquecontinua
+l 188.06 = 363.9 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 201.38 = 218.11 = segundalinhaquecontinua
+l 214.7 = 363.42 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 227.9 = 218.11 = segundalinhaquecontinua
+l 241.22 = 362.75 = Prazoatendimentoinformaçãoasemàperíododados
+l 254.42 = 239.96 = FIMsegundalinhaquecontinua
+l 267.77 = 362.27 = Prazoatendimentoinformaçãoasemàperíododados
+l 281.09 = 239.96 = FIMsegundalinhaquecontinua
+
+=== fb-tahoma-mspgothic
+@ needs-font Tahoma
+--- word/fontTable.xml = @fontTable.xml-2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < fb-tahoma-msmincho
+@@ 6 1
+<w:rFonts w:ascii="Tahoma" w:eastAsia="MS PGothic" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+--- word/settings.xml = fb-arial-msmincho
+--- word/document.xml = fb-tahoma-msmincho
+--- !office = fb-tahoma-msmincho
+
+=== fb-timesnewroman-msmincho
+--- word/fontTable.xml = fb-arial-msmincho
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < fb-tahoma-mspgothic
+@@ 6 3
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="MS Mincho" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- word/settings.xml = fb-arial-msmincho
+--- word/document.xml < fb-tahoma-msmincho
+@@ 7 1
+<w:ind w:right="2881"/>
+@@ 16 1
+<w:ind w:right="2881"/>
+@@ 25 1
+<w:ind w:right="2889"/>
+@@ 34 1
+<w:ind w:right="2898"/>
+@@ 43 1
+<w:ind w:right="2881"/>
+@@ 52 1
+<w:ind w:right="2881"/>
+@@ 61 1
+<w:ind w:right="2889"/>
+@@ 70 1
+<w:ind w:right="2898"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 341.42 12 Prazoatendimentoinformaçãoasemàperíododados
+l 95.78 = 240.35 = FIMsegundalinhaquecontinua
+l 109.58 = 341.42 = Prazoatendimentoinformaçãoasemàperíododados
+l 123.38 = 240.35 = FIMsegundalinhaquecontinua
+l 137.18 = 341.42 = Prazoatendimentoinformaçãoasemàperíododados
+l 150.98 = 240.35 = FIMsegundalinhaquecontinua
+l 164.78 = 341.42 = Prazoatendimentoinformaçãoasemàperíododados
+l 178.58 = 240.35 = FIMsegundalinhaquecontinua
+l 192.38 = 365.71 = Prazoatendimentoinformaçãoasemàperíododados
+l 206.18 = 240.35 = FIMsegundalinhaquecontinua
+l 219.98 = 365.71 = Prazoatendimentoinformaçãoasemàperíododados
+l 233.78 = 240.35 = FIMsegundalinhaquecontinua
+l 247.58 = 365.18 = Prazoatendimentoinformaçãoasemàperíododados
+l 261.38 = 240.35 = FIMsegundalinhaquecontinua
+l 275.21 = 364.86 = Prazoatendimentoinformaçãoasemàperíododados
+l 289.01 = 240.35 = FIMsegundalinhaquecontinua
+
+=== fb-timesnewroman-mspgothic
+--- word/fontTable.xml = @fontTable.xml-2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < fb-timesnewroman-msmincho
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="MS PGothic" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = fb-arial-msmincho
+--- word/document.xml = fb-timesnewroman-msmincho
+--- !office = fb-timesnewroman-msmincho
+
+=== fb-verdana-msmincho
+@ needs-font Verdana
+--- word/fontTable.xml = fb-arial-msmincho
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < fb-timesnewroman-mspgothic
+@@ 6 3
+<w:rFonts w:ascii="Verdana" w:eastAsia="MS Mincho" w:hAnsi="Verdana" w:cs="Verdana"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+--- word/settings.xml = fb-arial-msmincho
+--- word/document.xml < fb-timesnewroman-msmincho
+@@ 7 1
+<w:ind w:right="2773"/>
+@@ 16 1
+<w:ind w:right="2785"/>
+@@ 25 1
+<w:ind w:right="2807"/>
+@@ 34 1
+<w:ind w:right="2818"/>
+@@ 43 1
+<w:ind w:right="2773"/>
+@@ 52 1
+<w:ind w:right="2785"/>
+@@ 61 1
+<w:ind w:right="2807"/>
+@@ 70 1
+<w:ind w:right="2818"/>
+--- !office
+look
+page 595.32 841.92
+l 80.88 85.1 370.33 9.96 PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 93.14 = 222.59 = segundalinhaquecontinua
+l 105.26 = 369.74 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 117.38 = 222.59 = segundalinhaquecontinua
+l 129.62 = 356.08 = Prazoatendimentoinformaçãoasemàperíododados
+l 141.74 = 244.53 = FIMsegundalinhaquecontinua
+l 153.86 = 356.08 = Prazoatendimentoinformaçãoasemàperíododados
+l 165.98 = 244.53 = FIMsegundalinhaquecontinua
+l 178.22 = 370.33 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 190.34 = 222.59 = segundalinhaquecontinua
+l 202.46 = 369.74 = PrazoatendimentoinformaçãoasemàperíododadosFIM
+l 214.58 = 222.59 = segundalinhaquecontinua
+l 226.82 = 369.22 = Prazoatendimentoinformaçãoasemàperíododados
+l 238.94 = 244.53 = FIMsegundalinhaquecontinua
+l 251.06 = 368.58 = Prazoatendimentoinformaçãoasemàperíododados
+l 263.33 = 244.53 = FIMsegundalinhaquecontinua
+
+=== fb-verdana-mspgothic
+@ needs-font Verdana
+--- word/fontTable.xml = @fontTable.xml-2
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml < fb-verdana-msmincho
+@@ 6 1
+<w:rFonts w:ascii="Verdana" w:eastAsia="MS PGothic" w:hAnsi="Verdana" w:cs="Verdana"/>
+--- word/settings.xml = fb-arial-msmincho
+--- word/document.xml = fb-verdana-msmincho
+--- !office = fb-verdana-msmincho
+
+=== fc-arial-cp-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-27
+@@ 7 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml < fb-verdana-msmincho
+@@ 7 1
+<w:ind w:right="3857"/>
+@@ 10 1
+<w:t xml:space="preserve">À período dados contrato procedimento FIM segunda linha que continua</w:t>
+@@ 16 1
+<w:ind w:right="3867"/>
+@@ 19 1
+<w:t xml:space="preserve">À período dados contrato procedimento FIM segunda linha que continua</w:t>
+@@ 25 1
+<w:ind w:right="3887"/>
+@@ 28 1
+<w:t xml:space="preserve">À período dados contrato procedimento FIM segunda linha que continua</w:t>
+@@ 34 1
+<w:ind w:right="3897"/>
+@@ 37 1
+<w:t xml:space="preserve">À período dados contrato procedimento FIM segunda linha que continua</w:t>
+@@ 42 0
+<w:jc w:val="left"/>
+<w:ind w:right="694"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade FIM segunda linha que continua</w:t>
+@+ 29 5
+<w:ind w:right="712"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade FIM segunda linha que continua</w:t>
+@+ 29 5
+<w:ind w:right="748"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade FIM segunda linha que continua</w:t>
+@+ 29 5
+<w:ind w:right="766"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade FIM segunda linha que continua</w:t>
+@+ 65 4
+@@ 43 1
+<w:ind w:right="3857"/>
+@@ 46 1
+<w:t xml:space="preserve">À período dados contrato procedimento FIM segunda linha que continua</w:t>
+@@ 52 1
+<w:ind w:right="3867"/>
+@@ 55 1
+<w:t xml:space="preserve">À período dados contrato procedimento FIM segunda linha que continua</w:t>
+@@ 61 1
+<w:ind w:right="3887"/>
+@@ 64 1
+<w:t xml:space="preserve">À período dados contrato procedimento FIM segunda linha que continua</w:t>
+@@ 70 1
+<w:ind w:right="3897"/>
+@@ 73 1
+<w:t xml:space="preserve">À período dados contrato procedimento FIM segunda linha que continua</w:t>
+@+ 65 5
+<w:ind w:right="694"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade FIM segunda linha que continua</w:t>
+@+ 65 5
+<w:ind w:right="712"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade FIM segunda linha que continua</w:t>
+@+ 65 5
+<w:ind w:right="748"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade FIM segunda linha que continua</w:t>
+@+ 65 5
+<w:ind w:right="766"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Documento o análise serviço área execução processo para qualidade FIM segunda linha que continua</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 316.45 12 ÀperíododadoscontratoprocedimentoFIM
+l 95.9 = 231.3 = segundalinhaquecontinua
+l 109.7 = 315.96 = ÀperíododadoscontratoprocedimentoFIM
+l 123.5 = 231.3 = segundalinhaquecontinua
+l 137.3 = 295.34 = Àperíododadoscontratoprocedimento
+l 151.1 = 255.31 = FIMsegundalinhaquecontinua
+l 164.9 = 295.34 = Àperíododadoscontratoprocedimento
+l 178.7 = 255.31 = FIMsegundalinhaquecontinua
+l 192.5 = 474.55 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 206.3 = 231.3 = segundalinhaquecontinua
+l 220.1 = 473.56 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 233.9 = 231.3 = segundalinhaquecontinua
+l 247.7 = 455.18 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 261.5 = 255.31 = FIMsegundalinhaquecontinua
+l 275.33 = 455.18 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 289.13 = 255.31 = FIMsegundalinhaquecontinua
+l 302.93 = 316.45 = ÀperíododadoscontratoprocedimentoFIM
+l 316.73 = 231.3 = segundalinhaquecontinua
+l 330.53 = 315.96 = ÀperíododadoscontratoprocedimentoFIM
+l 344.33 = 231.3 = segundalinhaquecontinua
+l 358.13 = 315.41 = Àperíododadoscontratoprocedimento
+l 371.93 = 255.31 = FIMsegundalinhaquecontinua
+l 385.73 = 314.93 = Àperíododadoscontratoprocedimento
+l 399.53 = 255.31 = FIMsegundalinhaquecontinua
+l 413.33 = 474.55 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 427.13 = 231.3 = segundalinhaquecontinua
+l 440.95 = 473.56 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 454.75 = 231.3 = segundalinhaquecontinua
+l 468.55 = 472.02 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 482.35 = 255.31 = FIMsegundalinhaquecontinua
+l 496.15 = 471.06 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 509.95 = 255.31 = FIMsegundalinhaquecontinua
+
+=== fc-arial-cp-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-arial-cp-c11
+--- word/settings.xml = @settings.xml-8
+--- word/document.xml = fc-arial-cp-c11
+--- !office = fc-arial-cp-c11
+
+=== fc-arial-cp-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-arial-cp-c11
+--- word/settings.xml < @settings.xml-6
+@@ 4 2
+<w:characterSpacingControl w:val="compressPunctuation"/>
+--- word/document.xml = fc-arial-cp-c11
+--- !office < fc-arial-cp-c11
+@@ 3 4
+l 82.08 85.1 295.34 12 Àperíododadoscontratoprocedimento
+l 95.9 = 255.31 = FIMsegundalinhaquecontinua
+l 109.7 = 295.34 = Àperíododadoscontratoprocedimento
+l 123.5 = 255.31 = FIMsegundalinhaquecontinua
+@@ 11 4
+l 192.5 = 455.18 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 206.3 = 255.31 = FIMsegundalinhaquecontinua
+l 220.1 = 455.18 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 233.9 = 255.31 = FIMsegundalinhaquecontinua
+@@ 23 2
+l 358.13 = 315.04 = ÀperíododadoscontratoprocedimentoFIM
+l 371.93 = 231.3 = segundalinhaquecontinua
+@@ 31 2
+l 468.55 = 471.76 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 482.35 = 231.3 = segundalinhaquecontinua
+
+=== fc-arial-estilo-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fc-arial-cp-c11
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 21 0
+<w:rPr>
+<w:rFonts w:eastAsia="MS Mincho"/>
+</w:rPr>
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml = fc-arial-cp-c11
+--- !office < fc-arial-cp-c15
+@@ 19 6
+l 302.93 = 316.84 = Àperíododadoscontratoprocedimento
+l 316.73 = 255.31 = FIMsegundalinhaquecontinua
+l 330.53 = 316.36 = Àperíododadoscontratoprocedimento
+l 344.33 = 255.31 = FIMsegundalinhaquecontinua
+l 358.13 = 315.41 = Àperíododadoscontratoprocedimento
+l 371.93 = 255.31 = FIMsegundalinhaquecontinua
+@@ 27 6
+l 413.33 = 474.76 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 427.13 = 255.31 = FIMsegundalinhaquecontinua
+l 440.95 = 474.04 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 454.75 = 255.31 = FIMsegundalinhaquecontinua
+l 468.55 = 472.02 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 482.35 = 255.31 = FIMsegundalinhaquecontinua
+
+=== fc-arial-nc-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-arial-cp-c11
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fc-arial-cp-c11
+--- !office = fc-arial-estilo-c11
+
+=== fc-calibri-cp-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fb-tahoma-mspgothic
+@@ 6 1
+<w:rFonts w:ascii="Calibri" w:eastAsia="MS Mincho" w:hAnsi="Calibri" w:cs="Calibri"/>
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml < fc-arial-cp-c11
+@@ 7 1
+<w:ind w:right="4510"/>
+@@ 16 1
+<w:ind w:right="4510"/>
+@@ 25 1
+<w:ind w:right="4515"/>
+@@ 34 1
+<w:ind w:right="4522"/>
+@@ 43 1
+<w:ind w:right="1976"/>
+@@ 52 1
+<w:ind w:right="1976"/>
+@@ 61 1
+<w:ind w:right="1985"/>
+@@ 70 1
+<w:ind w:right="1999"/>
+@@ 79 1
+<w:ind w:right="4510"/>
+@@ 88 1
+<w:ind w:right="4510"/>
+@@ 97 1
+<w:ind w:right="4515"/>
+@@ 106 1
+<w:ind w:right="4522"/>
+@@ 115 1
+<w:ind w:right="1976"/>
+@@ 124 1
+<w:ind w:right="1976"/>
+@@ 133 1
+<w:ind w:right="1985"/>
+@@ 142 1
+<w:ind w:right="1999"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 264.72 11.04 Àperíododadoscontratoprocedimento
+l 94.7 = 227.21 = FIMsegundalinhaquecontinua
+l 108.14 = 264.72 = Àperíododadoscontratoprocedimento
+l 121.58 = 227.21 = FIMsegundalinhaquecontinua
+l 135.02 = 264.72 = Àperíododadoscontratoprocedimento
+l 148.46 = 227.21 = FIMsegundalinhaquecontinua
+l 161.9 = 264.72 = Àperíododadoscontratoprocedimento
+l 175.34 = 227.21 = FIMsegundalinhaquecontinua
+l 188.66 = 391.3 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 202.1 = 227.21 = FIMsegundalinhaquecontinua
+l 215.54 = 391.3 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 228.98 = 227.21 = FIMsegundalinhaquecontinua
+l 242.42 = 391.3 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 255.86 = 227.21 = FIMsegundalinhaquecontinua
+l 269.33 = 391.3 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 282.77 = 227.21 = FIMsegundalinhaquecontinua
+l 296.21 = 284.39 = Àperíododadoscontratoprocedimento
+l 309.65 = 227.21 = FIMsegundalinhaquecontinua
+l 322.97 = 284.39 = Àperíododadoscontratoprocedimento
+l 336.41 = 227.21 = FIMsegundalinhaquecontinua
+l 349.85 = 284.03 = Àperíododadoscontratoprocedimento
+l 363.29 = 227.21 = FIMsegundalinhaquecontinua
+l 376.73 = 283.77 = Àperíododadoscontratoprocedimento
+l 390.17 = 227.21 = FIMsegundalinhaquecontinua
+l 403.61 = 410.93 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 417.05 = 227.21 = FIMsegundalinhaquecontinua
+l 430.49 = 410.93 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 443.95 = 227.21 = FIMsegundalinhaquecontinua
+l 457.27 = 410.5 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 470.71 = 227.21 = FIMsegundalinhaquecontinua
+l 484.15 = 409.74 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 497.59 = 227.21 = FIMsegundalinhaquecontinua
+
+=== fc-calibri-cp-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-calibri-cp-c11
+--- word/settings.xml = @settings.xml-8
+--- word/document.xml = fc-calibri-cp-c11
+--- !office = fc-calibri-cp-c11
+
+=== fc-calibri-cp-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-calibri-cp-c11
+--- word/settings.xml = fc-arial-cp-c15
+--- word/document.xml = fc-calibri-cp-c11
+--- !office < fc-calibri-cp-c11
+@@ 19 16
+l 296.21 = 283.91 = ÀperíododadoscontratoprocedimentoFIM
+l 309.65 = 207.54 = segundalinhaquecontinua
+l 322.97 = 283.91 = ÀperíododadoscontratoprocedimentoFIM
+l 336.41 = 207.54 = segundalinhaquecontinua
+l 349.85 = 283.75 = ÀperíododadoscontratoprocedimentoFIM
+l 363.29 = 207.54 = segundalinhaquecontinua
+l 376.73 = 283.28 = ÀperíododadoscontratoprocedimentoFIM
+l 390.17 = 207.54 = segundalinhaquecontinua
+l 403.61 = 410.71 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 417.05 = 207.54 = segundalinhaquecontinua
+l 430.49 = 410.71 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 443.95 = 207.54 = segundalinhaquecontinua
+l 457.27 = 410.09 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 470.71 = 207.54 = segundalinhaquecontinua
+l 484.15 = 409.37 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 497.59 = 207.54 = segundalinhaquecontinua
+
+=== fc-calibri-estilo-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fc-arial-estilo-c11
+@@ 6 3
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml = fc-calibri-cp-c11
+--- !office = fc-calibri-cp-c11
+
+=== fc-calibri-nc-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-calibri-cp-c11
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fc-calibri-cp-c11
+--- !office = fc-calibri-cp-c11
+
+=== fc-georgia-cp-c11
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fc-calibri-cp-c11
+@@ 6 1
+<w:rFonts w:ascii="Georgia" w:eastAsia="MS Mincho" w:hAnsi="Georgia" w:cs="Georgia"/>
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml < fc-calibri-cp-c11
+@@ 7 1
+<w:ind w:right="4174"/>
+@@ 16 1
+<w:ind w:right="4182"/>
+@@ 25 1
+<w:ind w:right="4198"/>
+@@ 34 1
+<w:ind w:right="4205"/>
+@@ 43 1
+<w:ind w:right="1458"/>
+@@ 52 1
+<w:ind w:right="1473"/>
+@@ 61 1
+<w:ind w:right="1501"/>
+@@ 70 1
+<w:ind w:right="1516"/>
+@@ 79 1
+<w:ind w:right="4174"/>
+@@ 88 1
+<w:ind w:right="4182"/>
+@@ 97 1
+<w:ind w:right="4198"/>
+@@ 106 1
+<w:ind w:right="4205"/>
+@@ 115 1
+<w:ind w:right="1458"/>
+@@ 124 1
+<w:ind w:right="1473"/>
+@@ 133 1
+<w:ind w:right="1501"/>
+@@ 142 1
+<w:ind w:right="1516"/>
+--- !office
+look
+page 595.32 841.92
+l 80.88 85.1 301.1 11.04 ÀperíododadoscontratoprocedimentoFIM
+l 93.5 = 218.72 = segundalinhaquecontinua
+l 105.98 = 300.75 = ÀperíododadoscontratoprocedimentoFIM
+l 118.46 = 218.72 = segundalinhaquecontinua
+l 130.94 = 277.83 = Àperíododadoscontratoprocedimento
+l 143.42 = 242.48 = FIMsegundalinhaquecontinua
+l 155.9 = 277.83 = Àperíododadoscontratoprocedimento
+l 168.38 = 242.48 = FIMsegundalinhaquecontinua
+l 180.98 = 436.78 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 193.46 = 218.72 = segundalinhaquecontinua
+l 205.94 = 436.1 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 218.42 = 218.72 = segundalinhaquecontinua
+l 230.9 = 413.94 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 243.38 = 242.48 = FIMsegundalinhaquecontinua
+l 255.98 = 413.94 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 268.49 = 242.48 = FIMsegundalinhaquecontinua
+l 280.97 = 301.1 = ÀperíododadoscontratoprocedimentoFIM
+l 293.45 = 218.72 = segundalinhaquecontinua
+l 305.93 = 300.75 = ÀperíododadoscontratoprocedimentoFIM
+l 318.41 = 218.72 = segundalinhaquecontinua
+l 331.01 = 299.85 = Àperíododadoscontratoprocedimento
+l 343.49 = 242.48 = FIMsegundalinhaquecontinua
+l 355.97 = 299.54 = Àperíododadoscontratoprocedimento
+l 368.45 = 242.48 = FIMsegundalinhaquecontinua
+l 380.93 = 436.78 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 393.41 = 218.72 = segundalinhaquecontinua
+l 405.89 = 436.1 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 418.49 = 218.72 = segundalinhaquecontinua
+l 430.97 = 434.75 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 443.47 = 242.48 = FIMsegundalinhaquecontinua
+l 455.95 = 434.06 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 468.43 = 242.48 = FIMsegundalinhaquecontinua
+
+=== fc-georgia-cp-c14
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-georgia-cp-c11
+--- word/settings.xml = @settings.xml-8
+--- word/document.xml = fc-georgia-cp-c11
+--- !office = fc-georgia-cp-c11
+
+=== fc-georgia-cp-c15
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-georgia-cp-c11
+--- word/settings.xml = fc-arial-cp-c15
+--- word/document.xml = fc-georgia-cp-c11
+--- !office < fc-georgia-cp-c11
+@@ 3 4
+l 80.88 85.1 277.83 11.04 Àperíododadoscontratoprocedimento
+l 93.5 = 242.48 = FIMsegundalinhaquecontinua
+l 105.98 = 277.83 = Àperíododadoscontratoprocedimento
+l 118.46 = 242.48 = FIMsegundalinhaquecontinua
+@@ 11 4
+l 180.98 = 413.94 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 193.46 = 242.48 = FIMsegundalinhaquecontinua
+l 205.94 = 413.94 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 218.42 = 242.48 = FIMsegundalinhaquecontinua
+@@ 23 4
+l 331.01 = 299.92 = ÀperíododadoscontratoprocedimentoFIM
+l 343.49 = 218.72 = segundalinhaquecontinua
+l 355.97 = 299.55 = ÀperíododadoscontratoprocedimentoFIM
+l 368.45 = 218.72 = segundalinhaquecontinua
+@@ 31 4
+l 430.97 = 434.7 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 443.47 = 218.72 = segundalinhaquecontinua
+l 455.95 = 434.01 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 468.43 = 218.72 = segundalinhaquecontinua
+
+=== fc-georgia-estilo-c11
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fc-calibri-estilo-c11
+@@ 6 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml = fc-georgia-cp-c11
+--- !office < fc-georgia-cp-c15
+@@ 19 16
+l 280.97 = 301.11 = Àperíododadoscontratoprocedimento
+l 293.45 = 242.48 = FIMsegundalinhaquecontinua
+l 305.93 = 300.7 = Àperíododadoscontratoprocedimento
+l 318.41 = 242.48 = FIMsegundalinhaquecontinua
+l 331.01 = 299.85 = Àperíododadoscontratoprocedimento
+l 343.49 = 242.48 = FIMsegundalinhaquecontinua
+l 355.97 = 299.54 = Àperíododadoscontratoprocedimento
+l 368.45 = 242.48 = FIMsegundalinhaquecontinua
+l 380.93 = 436.89 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 393.41 = 242.48 = FIMsegundalinhaquecontinua
+l 405.89 = 436.08 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 418.49 = 242.48 = FIMsegundalinhaquecontinua
+l 430.97 = 434.75 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 443.47 = 242.48 = FIMsegundalinhaquecontinua
+l 455.95 = 434.06 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 468.43 = 242.48 = FIMsegundalinhaquecontinua
+
+=== fc-georgia-nc-c11
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fc-georgia-cp-c11
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fc-georgia-cp-c11
+--- !office = fc-georgia-estilo-c11
+
+=== fc-timesnewroman-cp-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fb-timesnewroman-msmincho
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml < fc-georgia-cp-c11
+@@ 7 1
+<w:ind w:right="4246"/>
+@@ 16 1
+<w:ind w:right="4255"/>
+@@ 25 1
+<w:ind w:right="4273"/>
+@@ 34 1
+<w:ind w:right="4282"/>
+@@ 43 1
+<w:ind w:right="1535"/>
+@@ 52 1
+<w:ind w:right="1551"/>
+@@ 61 1
+<w:ind w:right="1584"/>
+@@ 70 1
+<w:ind w:right="1600"/>
+@@ 79 1
+<w:ind w:right="4246"/>
+@@ 88 1
+<w:ind w:right="4255"/>
+@@ 97 1
+<w:ind w:right="4273"/>
+@@ 106 1
+<w:ind w:right="4282"/>
+@@ 115 1
+<w:ind w:right="1535"/>
+@@ 124 1
+<w:ind w:right="1551"/>
+@@ 133 1
+<w:ind w:right="1584"/>
+@@ 142 1
+<w:ind w:right="1600"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 297.58 12 ÀperíododadoscontratoprocedimentoFIM
+l 95.78 = 216.01 = segundalinhaquecontinua
+l 109.58 = 297.25 = ÀperíododadoscontratoprocedimentoFIM
+l 123.38 = 216.01 = segundalinhaquecontinua
+l 137.18 = 275.18 = Àperíododadoscontratoprocedimento
+l 150.98 = 240.35 = FIMsegundalinhaquecontinua
+l 164.78 = 275.18 = Àperíododadoscontratoprocedimento
+l 178.58 = 240.35 = FIMsegundalinhaquecontinua
+l 192.38 = 433.16 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 206.18 = 216.01 = segundalinhaquecontinua
+l 219.98 = 432.28 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 233.78 = 216.01 = segundalinhaquecontinua
+l 247.58 = 412.54 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 261.38 = 240.35 = FIMsegundalinhaquecontinua
+l 275.21 = 412.54 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 289.01 = 240.35 = FIMsegundalinhaquecontinua
+l 302.81 = 297.58 = ÀperíododadoscontratoprocedimentoFIM
+l 316.61 = 216.01 = segundalinhaquecontinua
+l 330.41 = 297.25 = ÀperíododadoscontratoprocedimentoFIM
+l 344.21 = 216.01 = segundalinhaquecontinua
+l 358.01 = 296.04 = Àperíododadoscontratoprocedimento
+l 371.81 = 240.35 = FIMsegundalinhaquecontinua
+l 385.61 = 295.67 = Àperíododadoscontratoprocedimento
+l 399.41 = 240.35 = FIMsegundalinhaquecontinua
+l 413.21 = 433.16 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 427.01 = 216.01 = segundalinhaquecontinua
+l 440.83 = 432.28 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 454.63 = 216.01 = segundalinhaquecontinua
+l 468.43 = 430.46 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 482.23 = 240.35 = FIMsegundalinhaquecontinua
+l 496.03 = 429.73 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 509.83 = 240.35 = FIMsegundalinhaquecontinua
+
+=== fc-timesnewroman-cp-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fb-timesnewroman-msmincho
+--- word/settings.xml = @settings.xml-8
+--- word/document.xml = fc-timesnewroman-cp-c11
+--- !office = fc-timesnewroman-cp-c11
+
+=== fc-timesnewroman-cp-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fb-timesnewroman-msmincho
+--- word/settings.xml = fc-arial-cp-c15
+--- word/document.xml = fc-timesnewroman-cp-c11
+--- !office < fc-timesnewroman-cp-c11
+@@ 3 4
+l 81.96 85.1 275.18 12 Àperíododadoscontratoprocedimento
+l 95.78 = 240.35 = FIMsegundalinhaquecontinua
+l 109.58 = 275.18 = Àperíododadoscontratoprocedimento
+l 123.38 = 240.35 = FIMsegundalinhaquecontinua
+@@ 11 4
+l 192.38 = 412.54 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 206.18 = 240.35 = FIMsegundalinhaquecontinua
+l 219.98 = 412.54 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 233.78 = 240.35 = FIMsegundalinhaquecontinua
+@@ 23 2
+l 358.01 = 296.23 = ÀperíododadoscontratoprocedimentoFIM
+l 371.81 = 216.01 = segundalinhaquecontinua
+@@ 31 2
+l 468.43 = 430.7 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 482.23 = 216.01 = segundalinhaquecontinua
+
+=== fc-timesnewroman-estilo-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fc-arial-estilo-c11
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml = fc-timesnewroman-cp-c11
+--- !office < fc-timesnewroman-cp-c15
+@@ 19 6
+l 302.81 = 297.44 = Àperíododadoscontratoprocedimento
+l 316.61 = 240.35 = FIMsegundalinhaquecontinua
+l 330.41 = 296.99 = Àperíododadoscontratoprocedimento
+l 344.21 = 240.35 = FIMsegundalinhaquecontinua
+l 358.01 = 296.04 = Àperíododadoscontratoprocedimento
+l 371.81 = 240.35 = FIMsegundalinhaquecontinua
+@@ 27 6
+l 413.21 = 432.92 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 427.01 = 240.35 = FIMsegundalinhaquecontinua
+l 440.83 = 432.17 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 454.63 = 240.35 = FIMsegundalinhaquecontinua
+l 468.43 = 430.46 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 482.23 = 240.35 = FIMsegundalinhaquecontinua
+
+=== fc-timesnewroman-nc-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fb-timesnewroman-msmincho
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fc-timesnewroman-cp-c11
+--- !office = fc-timesnewroman-estilo-c11
+
+=== fc-verdana-cp-c11
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fb-verdana-msmincho
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml < fc-georgia-cp-c11
+@@ 7 1
+<w:ind w:right="4167"/>
+@@ 16 1
+<w:ind w:right="4177"/>
+@@ 34 1
+<w:ind w:right="4209"/>
+@@ 43 1
+<w:ind w:right="1283"/>
+@@ 52 1
+<w:ind w:right="1302"/>
+@@ 61 1
+<w:ind w:right="1340"/>
+@@ 70 1
+<w:ind w:right="1359"/>
+@@ 79 1
+<w:ind w:right="4167"/>
+@@ 88 1
+<w:ind w:right="4177"/>
+@@ 106 1
+<w:ind w:right="4209"/>
+@@ 115 1
+<w:ind w:right="1283"/>
+@@ 124 1
+<w:ind w:right="1302"/>
+@@ 133 1
+<w:ind w:right="1340"/>
+@@ 142 1
+<w:ind w:right="1359"/>
+--- !office
+look
+page 595.32 841.92
+l 80.88 85.1 300.66 9.96 ÀperíododadoscontratoprocedimentoFIM
+l 93.14 = 222.59 = segundalinhaquecontinua
+l 105.26 = 300.19 = ÀperíododadoscontratoprocedimentoFIM
+l 117.38 = 222.59 = segundalinhaquecontinua
+l 129.62 = 283.18 = Àperíododadoscontratoprocedimento
+l 141.74 = 244.53 = FIMsegundalinhaquecontinua
+l 153.86 = 283.18 = Àperíododadoscontratoprocedimento
+l 165.98 = 244.53 = FIMsegundalinhaquecontinua
+l 178.22 = 444.91 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 190.34 = 222.59 = segundalinhaquecontinua
+l 202.46 = 443.81 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 214.58 = 222.59 = segundalinhaquecontinua
+l 226.82 = 430.35 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 238.94 = 244.53 = FIMsegundalinhaquecontinua
+l 251.06 = 430.35 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 263.33 = 244.53 = FIMsegundalinhaquecontinua
+l 275.45 = 300.66 = ÀperíododadoscontratoprocedimentoFIM
+l 287.57 = 222.59 = segundalinhaquecontinua
+l 299.69 = 300.19 = ÀperíododadoscontratoprocedimentoFIM
+l 311.93 = 222.59 = segundalinhaquecontinua
+l 324.05 = 299.69 = Àperíododadoscontratoprocedimento
+l 336.17 = 244.53 = FIMsegundalinhaquecontinua
+l 348.41 = 299.09 = Àperíododadoscontratoprocedimento
+l 360.53 = 244.53 = FIMsegundalinhaquecontinua
+l 372.65 = 444.91 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 384.77 = 222.59 = segundalinhaquecontinua
+l 397.01 = 443.81 = DocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeFIM
+l 409.13 = 222.59 = segundalinhaquecontinua
+l 421.25 = 442.27 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 433.37 = 244.53 = FIMsegundalinhaquecontinua
+l 445.63 = 441.55 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 457.75 = 244.53 = FIMsegundalinhaquecontinua
+
+=== fc-verdana-cp-c14
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fb-verdana-msmincho
+--- word/settings.xml = @settings.xml-8
+--- word/document.xml = fc-verdana-cp-c11
+--- !office = fc-verdana-cp-c11
+
+=== fc-verdana-cp-c15
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fb-verdana-msmincho
+--- word/settings.xml = fc-arial-cp-c15
+--- word/document.xml = fc-verdana-cp-c11
+--- !office < fc-verdana-cp-c11
+@@ 3 4
+l 80.88 85.1 283.18 9.96 Àperíododadoscontratoprocedimento
+l 93.14 = 244.53 = FIMsegundalinhaquecontinua
+l 105.26 = 283.18 = Àperíododadoscontratoprocedimento
+l 117.38 = 244.53 = FIMsegundalinhaquecontinua
+@@ 11 4
+l 178.22 = 430.35 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 190.34 = 244.53 = FIMsegundalinhaquecontinua
+l 202.46 = 430.35 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 214.58 = 244.53 = FIMsegundalinhaquecontinua
+
+=== fc-verdana-estilo-c11
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fc-timesnewroman-estilo-c11
+@@ 6 3
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+--- word/settings.xml = @settings.xml-7
+--- word/document.xml = fc-verdana-cp-c11
+--- !office < fc-verdana-cp-c15
+@@ 19 4
+l 275.45 = 301.14 = Àperíododadoscontratoprocedimento
+l 287.57 = 244.53 = FIMsegundalinhaquecontinua
+l 299.69 = 300.66 = Àperíododadoscontratoprocedimento
+l 311.93 = 244.53 = FIMsegundalinhaquecontinua
+@@ 27 4
+l 372.65 = 445.18 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 384.77 = 244.53 = FIMsegundalinhaquecontinua
+l 397.01 = 444.2 = Documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 409.13 = 244.53 = FIMsegundalinhaquecontinua
+
+=== fc-verdana-nc-c11
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = fb-verdana-msmincho
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fc-verdana-cp-c11
+--- !office = fc-verdana-estilo-c11
+
+=== fh-ko-c11-semoverflow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-26
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:overflowPunct w:val="0"/>
+<w:jc w:val="left"/>
+<w:ind w:right="-1453"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Serviço área execução processo para qualidade aprovação gestão controle responsável conforme fim, segunda linha que continua</w:t>
+</w:r>
+</w:p>
+@+ 4 4
+<w:ind w:right="-1423"/>
+@+ 9 8
+<w:jc w:val="both"/>
+@+ 8 9
+<w:jc w:val="both"/>
+@+ 18 9
+@+ 7 4
+<w:t xml:space="preserve">Serviço área execução processo para qualidade aprovação gestão controle responsável conforme fim. segunda linha que continua</w:t>
+@+ 12 9
+@+ 51 6
+@+ 27 4
+@+ 61 7
+@+ 58 9
+@+ 47 4
+<w:t xml:space="preserve">Serviço área execução processo para qualidade aprovação gestão controle responsável conforme fim) segunda linha que continua</w:t>
+@+ 52 9
+@+ 91 6
+@+ 67 4
+@+ 101 7
+@+ 98 9
+@+ 87 4
+<w:t xml:space="preserve">Serviço área execução processo para qualidade aprovação gestão controle responsável conforme fim; segunda linha que continua</w:t>
+@+ 92 9
+@+ 131 6
+@+ 107 4
+@+ 141 7
+@+ 138 6
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 564.18 11.04 Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 93.86 = 240.03 = fim,segundalinhaquecontinua
+l 106.46 = 564.18 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 119.18 = 240.03 = fim,segundalinhaquecontinua
+l 131.78 = 582.68 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 144.38 = 240.03 = fim,segundalinhaquecontinua
+l 157.1 = 580.95 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 169.7 = 240.03 = fim,segundalinhaquecontinua
+l 182.42 = 564.18 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 195.02 = 240.03 = fim.segundalinhaquecontinua
+l 207.62 = 564.18 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 220.34 = 240.03 = fim.segundalinhaquecontinua
+l 232.94 = 582.68 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 245.66 = 240.03 = fim.segundalinhaquecontinua
+l 258.26 = 580.95 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 271.01 = 240.03 = fim.segundalinhaquecontinua
+l 283.61 = 564.18 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 296.21 = 240.62 = fim)segundalinhaquecontinua
+l 308.93 = 564.18 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 321.53 = 240.62 = fim)segundalinhaquecontinua
+l 334.25 = 582.68 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 346.85 = 240.62 = fim)segundalinhaquecontinua
+l 359.45 = 580.95 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 372.17 = 240.62 = fim)segundalinhaquecontinua
+l 384.77 = 564.18 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 397.49 = 240.03 = fim;segundalinhaquecontinua
+l 410.09 = 564.18 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 422.69 = 240.03 = fim;segundalinhaquecontinua
+l 435.41 = 582.68 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 448.03 = 240.03 = fim;segundalinhaquecontinua
+l 460.75 = 580.95 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 473.35 = 240.03 = fim;segundalinhaquecontinua
+
+=== fh-ko-c11-tnr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fc-georgia-cp-c11
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="Times New Roman" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 9 1
+<w:lang w:val="pt-BR" w:eastAsia="ko-KR" w:bidi="ar-SA"/>
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < fh-ko-c11-semoverflow
+@@ 6 1
+@@ 16 1
+@@ 26 1
+@@ 36 1
+@@ 46 1
+@@ 56 1
+@@ 66 1
+@@ 76 1
+@@ 86 1
+@@ 96 1
+@@ 106 1
+@@ 116 1
+@@ 126 1
+@@ 136 1
+@@ 146 1
+@@ 156 1
+--- !office = fh-ko-c11-semoverflow
+
+=== fh-ko-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-26
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fh-ko-c11-tnr
+--- !office < fh-ko-c11-semoverflow
+@@ 3 2
+l 81.12 85.1 584.93 11.04 Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim,
+l 93.86 = 219.17 = segundalinhaquecontinua
+@@ 7 2
+l 131.78 = 584.93 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim,
+l 144.38 = 219.17 = segundalinhaquecontinua
+@@ 11 2
+l 182.42 = 584.95 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim.
+l 195.02 = 219.17 = segundalinhaquecontinua
+@@ 15 2
+l 232.94 = 584.95 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim.
+l 245.66 = 219.17 = segundalinhaquecontinua
+@@ 19 2
+l 283.61 = 586.12 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim)
+l 296.21 = 219.17 = segundalinhaquecontinua
+@@ 23 2
+l 334.25 = 586.12 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim)
+l 346.85 = 219.17 = segundalinhaquecontinua
+@@ 27 2
+l 384.77 = 584.93 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim;
+l 397.49 = 219.17 = segundalinhaquecontinua
+@@ 31 2
+l 435.41 = 584.93 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim;
+l 448.03 = 219.17 = segundalinhaquecontinua
+
+=== fh-ko-c15
+@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-26
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fh-ko-c11-tnr
+--- !office < fh-ko-c11-semoverflow
+@@ 7 4
+l 131.78 = 582.1 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim,
+l 144.38 = 219.17 = segundalinhaquecontinua
+l 157.1 = 580.44 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim,
+l 169.7 = 219.17 = segundalinhaquecontinua
+@@ 15 4
+l 232.94 = 582.12 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim.
+l 245.66 = 219.17 = segundalinhaquecontinua
+l 258.26 = 580.46 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim.
+l 271.01 = 219.17 = segundalinhaquecontinua
+@@ 23 4
+l 334.25 = 582.58 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim)
+l 346.85 = 219.17 = segundalinhaquecontinua
+l 359.45 = 581.12 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim)
+l 372.17 = 219.17 = segundalinhaquecontinua
+@@ 31 4
+l 435.41 = 582.1 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim;
+l 448.03 = 219.17 = segundalinhaquecontinua
+l 460.75 = 580.44 = Serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformefim;
+l 473.35 = 219.17 = segundalinhaquecontinua
+
+=== fh-pt-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-27
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fh-ko-c11-tnr
+--- !office = fh-ko-c11-semoverflow
+
+=== fh-zh-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-21
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = fh-ko-c11-tnr
+--- !office = fh-ko-c11

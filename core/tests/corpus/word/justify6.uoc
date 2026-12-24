@@ -1,0 +1,1260 @@
+uo-corpus 1
+
+=== c11-thr-arial-11-12-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-1
+@@ 133 1
+<w:ind w:right="0"/>
+@@ 147 1
+<w:ind w:right="0"/>
+@@ 161 1
+<w:ind w:right="0"/>
+@@ 175 1
+<w:ind w:right="0"/>
+@@ 189 1
+<w:ind w:right="0"/>
+@@ 203 1
+<w:ind w:right="0"/>
+@@ 217 1
+<w:ind w:right="0"/>
+@@ 231 1
+<w:ind w:right="0"/>
+@@ 245 1
+<w:ind w:right="0"/>
+@@ 259 1
+<w:ind w:right="0"/>
+@@ 273 1
+<w:ind w:right="0"/>
+@@ 287 1
+<w:ind w:right="0"/>
+@@ 301 1
+<w:ind w:right="0"/>
+@@ 315 1
+<w:ind w:right="0"/>
+@@ 329 1
+<w:ind w:right="0"/>
+@@ 343 1
+<w:ind w:right="0"/>
+@@ 357 1
+<w:ind w:right="0"/>
+@@ 371 1
+<w:ind w:right="0"/>
+@@ 385 1
+<w:ind w:right="0"/>
+@@ 399 1
+<w:ind w:right="0"/>
+@@ 413 1
+<w:ind w:right="0"/>
+@@ 427 1
+<w:ind w:right="0"/>
+@@ 441 1
+<w:ind w:right="0"/>
+@@ 455 1
+<w:ind w:right="0"/>
+@@ 469 1
+<w:ind w:right="0"/>
+@@ 483 1
+<w:ind w:right="0"/>
+@@ 497 1
+<w:ind w:right="0"/>
+@@ 511 1
+<w:ind w:right="0"/>
+@@ 525 1
+<w:ind w:right="0"/>
+@@ 539 1
+<w:ind w:right="0"/>
+@@ 553 1
+<w:ind w:right="0"/>
+@@ 567 1
+<w:ind w:right="0"/>
+@@ 581 1
+<w:ind w:right="0"/>
+@@ 595 1
+<w:ind w:right="0"/>
+@@ 609 1
+<w:ind w:right="0"/>
+@@ 623 1
+<w:ind w:right="0"/>
+@@ 637 1
+<w:ind w:right="0"/>
+@@ 651 1
+<w:ind w:right="0"/>
+@@ 665 1
+<w:ind w:right="0"/>
+@@ 679 1
+<w:ind w:right="0"/>
+@@ 693 1
+<w:ind w:right="0"/>
+@@ 707 1
+<w:ind w:right="0"/>
+@@ 721 1
+<w:ind w:right="0"/>
+@@ 735 1
+<w:ind w:right="0"/>
+@@ 749 1
+<w:ind w:right="0"/>
+@@ 763 1
+<w:ind w:right="0"/>
+@@ 777 1
+<w:ind w:right="0"/>
+@@ 791 1
+<w:ind w:right="0"/>
+@@ 805 1
+<w:ind w:right="0"/>
+@@ 819 1
+<w:ind w:right="0"/>
+@@ 833 1
+<w:ind w:right="0"/>
+@@ 847 1
+<w:ind w:right="0"/>
+@@ 861 1
+<w:ind w:right="0"/>
+@@ 875 1
+<w:ind w:right="0"/>
+@@ 889 1
+<w:ind w:right="0"/>
+@@ 903 1
+@+ 21 99
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.48 11.04 mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 93.86 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 106.46 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 119.18 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 131.78 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 144.38 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 157.1 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 169.7 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 182.42 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 195.02 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 207.62 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 220.34 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 232.94 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 245.66 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 258.26 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 271.01 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 283.61 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 296.21 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 308.93 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 321.53 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 334.25 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 346.85 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 359.45 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 372.17 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 384.77 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 397.49 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 410.09 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 422.69 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 435.41 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 448.03 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 460.75 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 473.35 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 485.95 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 498.67 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 511.27 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 523.99 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 536.59 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 549.31 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 561.91 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 574.51 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 587.23 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 599.83 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 612.55 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 625.18 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 637.78 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 650.5 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 663.1 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 675.82 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 688.42 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 701.02 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 713.74 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 726.34 = 280.92 = mmmmFIMsegundalinhaquecontinua
+l 739.06 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 751.66 = 280.92 = mmmmFIMsegundalinhaquecontinua
+page 595.32 841.92
+l 81.12 = 509.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+@+ 4 55
+@+ 59 35
+
+=== c11-thr-arial-11-24-2m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < c11-thr-arial-11-12-4m
+@@ 15 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 29 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 43 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 57 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 71 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 85 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 99 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 113 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 127 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 141 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 155 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 169 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 183 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 197 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 211 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 225 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 239 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 253 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 267 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 281 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 295 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 309 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 323 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 337 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 351 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 365 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 379 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 393 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 407 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 421 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 435 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 449 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 463 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 477 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 491 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 505 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 519 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 533 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 547 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 561 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 575 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 589 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 603 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 617 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 631 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 645 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 659 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 673 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 687 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 701 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 715 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 729 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 743 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 757 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 771 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 785 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 799 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 813 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 827 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 841 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 855 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 869 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 883 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 897 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 911 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 925 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 939 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 953 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 967 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 981 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 995 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@@ 1009 1
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+@+ 996 13
+<w:t xml:space="preserve">mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm mm FIM segunda linha que continua</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.49 11.04 mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 93.86 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 106.46 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 119.18 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 131.78 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 144.38 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 157.1 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 169.7 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 182.42 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 195.02 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 207.62 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 220.34 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 232.94 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 245.66 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 258.26 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 271.01 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 283.61 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 296.21 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 308.93 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 321.53 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 334.25 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 346.85 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 359.45 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 372.17 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 384.77 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 397.49 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 410.09 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 422.69 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 435.41 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 448.03 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 460.75 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 473.35 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 485.95 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 498.67 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 511.27 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 523.99 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 536.59 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 549.31 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 561.91 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 574.51 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 587.23 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 599.83 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 612.55 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 625.18 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 637.78 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 650.5 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 663.1 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 675.82 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 688.42 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 701.02 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 713.74 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 726.34 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+l 739.06 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 751.66 = 305.4 = mmmmmmFIMsegundalinhaquecontinua
+page 595.32 841.92
+l 81.12 = 509.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+@+ 4 55
+@+ 4 110
+@+ 114 82
+
+=== c11-thr-arial-11-6-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = @document.xml-2
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 302.01 11.04 mmmmmmmmmmmmmmmmmmmmFIM
+l 93.86 = 219.17 = segundalinhaquecontinua
+l 106.46 = 301.79 = mmmmmmmmmmmmmmmmmmmmFIM
+l 119.18 = 219.17 = segundalinhaquecontinua
+l 131.78 = 301.81 = mmmmmmmmmmmmmmmmmmmm
+l 144.38 = 241.23 = FIMsegundalinhaquecontinua
+l 157.1 = 301.55 = mmmmmmmmmmmmmmmmmmmm
+l 169.7 = 241.23 = FIMsegundalinhaquecontinua
+l 182.42 = 301.42 = mmmmmmmmmmmmmmmmmmmm
+l 195.02 = 241.23 = FIMsegundalinhaquecontinua
+l 207.62 = 301.17 = mmmmmmmmmmmmmmmmmmmm
+l 220.34 = 241.23 = FIMsegundalinhaquecontinua
+l 232.94 = 300.92 = mmmmmmmmmmmmmmmmmmmm
+l 245.66 = 241.23 = FIMsegundalinhaquecontinua
+l 258.26 = 300.72 = mmmmmmmmmmmmmmmmmmmm
+l 271.01 = 241.23 = FIMsegundalinhaquecontinua
+l 283.61 = 300.56 = mmmmmmmmmmmmmmmmmmmm
+l 296.21 = 241.23 = FIMsegundalinhaquecontinua
+l 308.93 = 300.35 = mmmmmmmmmmmmmmmmmmmm
+l 321.53 = 241.23 = FIMsegundalinhaquecontinua
+l 334.25 = 300.21 = mmmmmmmmmmmmmmmmmmmm
+l 346.85 = 241.23 = FIMsegundalinhaquecontinua
+l 359.45 = 299.95 = mmmmmmmmmmmmmmmmmmmm
+l 372.17 = 241.23 = FIMsegundalinhaquecontinua
+l 384.77 = 299.71 = mmmmmmmmmmmmmmmmmmmm
+l 397.49 = 241.23 = FIMsegundalinhaquecontinua
+l 410.09 = 299.47 = mmmmmmmmmmmmmmmmmmmm
+l 422.69 = 241.23 = FIMsegundalinhaquecontinua
+l 435.41 = 299.38 = mmmmmmmmmmmmmmmmmmmm
+l 448.03 = 241.23 = FIMsegundalinhaquecontinua
+l 460.75 = 299.14 = mmmmmmmmmmmmmmmmmmmm
+l 473.35 = 241.23 = FIMsegundalinhaquecontinua
+l 485.95 = 299.03 = mmmmmmmmmmmmmmmmmmmm
+l 498.67 = 241.23 = FIMsegundalinhaquecontinua
+l 511.27 = 298.78 = mmmmmmmmmmmmmmmmmmmm
+l 523.99 = 241.23 = FIMsegundalinhaquecontinua
+l 536.59 = 298.54 = mmmmmmmmmmmmmmmmmmmm
+l 549.31 = 241.23 = FIMsegundalinhaquecontinua
+l 561.91 = 298.33 = mmmmmmmmmmmmmmmmmmmm
+l 574.51 = 241.23 = FIMsegundalinhaquecontinua
+l 587.23 = 298.18 = mmmmmmmmmmmmmmmmmmmm
+l 599.83 = 241.23 = FIMsegundalinhaquecontinua
+l 612.55 = 297.97 = mmmmmmmmmmmmmmmmmmmm
+l 625.18 = 241.23 = FIMsegundalinhaquecontinua
+l 637.78 = 297.82 = mmmmmmmmmmmmmmmmmmmm
+l 650.5 = 241.23 = FIMsegundalinhaquecontinua
+l 663.1 = 297.57 = mmmmmmmmmmmmmmmmmmmm
+l 675.82 = 241.23 = FIMsegundalinhaquecontinua
+l 688.42 = 297.33 = mmmmmmmmmmmmmmmmmmmm
+l 701.02 = 241.23 = FIMsegundalinhaquecontinua
+l 713.74 = 297.08 = mmmmmmmmmmmmmmmmmmmm
+l 726.34 = 241.23 = FIMsegundalinhaquecontinua
+l 739.06 = 296.99 = mmmmmmmmmmmmmmmmmmmm
+l 751.66 = 241.23 = FIMsegundalinhaquecontinua
+page 595.32 841.92
+l 81.12 = 296.74 = mmmmmmmmmmmmmmmmmmmm
+l 93.86 = 241.23 = FIMsegundalinhaquecontinua
+l 106.46 = 296.61 = mmmmmmmmmmmmmmmmmmmm
+l 119.18 = 241.23 = FIMsegundalinhaquecontinua
+l 131.78 = 296.35 = mmmmmmmmmmmmmmmmmmmm
+l 144.38 = 241.23 = FIMsegundalinhaquecontinua
+l 157.1 = 296.11 = mmmmmmmmmmmmmmmmmmmm
+l 169.7 = 241.23 = FIMsegundalinhaquecontinua
+l 182.42 = 295.9 = mmmmmmmmmmmmmmmmmmmm
+l 195.02 = 241.23 = FIMsegundalinhaquecontinua
+l 207.62 = 295.75 = mmmmmmmmmmmmmmmmmmmm
+l 220.34 = 241.23 = FIMsegundalinhaquecontinua
+l 232.94 = 295.54 = mmmmmmmmmmmmmmmmmmmm
+l 245.66 = 241.23 = FIMsegundalinhaquecontinua
+
+=== c11-thr-arial-22-6-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-2
+@@ 7 1
+<w:ind w:right="0"/>
+@@ 12 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 21 1
+<w:ind w:right="0"/>
+@@ 26 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 35 1
+<w:ind w:right="0"/>
+@@ 40 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 49 1
+<w:ind w:right="0"/>
+@@ 54 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 63 1
+<w:ind w:right="0"/>
+@@ 68 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 77 1
+<w:ind w:right="0"/>
+@@ 82 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 91 1
+<w:ind w:right="0"/>
+@@ 96 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 105 1
+<w:ind w:right="0"/>
+@@ 110 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 119 1
+<w:ind w:right="0"/>
+@@ 124 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 133 1
+<w:ind w:right="0"/>
+@@ 138 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 147 1
+<w:ind w:right="0"/>
+@@ 152 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 161 1
+<w:ind w:right="0"/>
+@@ 166 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 175 1
+<w:ind w:right="0"/>
+@@ 180 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 189 1
+<w:ind w:right="0"/>
+@@ 194 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 203 1
+<w:ind w:right="0"/>
+@@ 208 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 217 1
+<w:ind w:right="0"/>
+@@ 222 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 231 1
+<w:ind w:right="0"/>
+@@ 236 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 245 1
+<w:ind w:right="0"/>
+@@ 250 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 259 1
+<w:ind w:right="0"/>
+@@ 264 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 273 1
+<w:ind w:right="0"/>
+@@ 278 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 287 1
+<w:ind w:right="0"/>
+@@ 292 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 301 1
+<w:ind w:right="0"/>
+@@ 306 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 315 1
+<w:ind w:right="0"/>
+@@ 320 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 329 1
+<w:ind w:right="0"/>
+@@ 334 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 343 1
+<w:ind w:right="0"/>
+@@ 348 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 357 1
+<w:ind w:right="0"/>
+@@ 362 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 371 1
+<w:ind w:right="0"/>
+@@ 376 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 385 1
+<w:ind w:right="0"/>
+@@ 390 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 399 1
+<w:ind w:right="0"/>
+@@ 404 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 413 1
+<w:ind w:right="0"/>
+@@ 418 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 427 1
+<w:ind w:right="0"/>
+@@ 432 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 441 1
+<w:ind w:right="0"/>
+@@ 446 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 455 1
+<w:ind w:right="0"/>
+@@ 460 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 469 1
+<w:ind w:right="0"/>
+@@ 474 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="0"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="1"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="5"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="9"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="13"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="17"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="21"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="25"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="29"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="33"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="37"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="41"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="45"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="49"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@+ 462 7
+<w:ind w:right="53"/>
+@+ 470 4
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+--- !office
+look
+page 595.32 841.92
+l 91.46 85.1 508.65 21.96 mmmmmmmmmmmmmmmmmmmm
+l 116.78 = 397.09 = FIMsegundalinhaquecontinua
+l 142.1 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 167.42 = 397.09 = FIMsegundalinhaquecontinua
+l 192.62 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 217.94 = 397.09 = FIMsegundalinhaquecontinua
+l 243.26 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 268.61 = 397.09 = FIMsegundalinhaquecontinua
+l 293.93 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 319.25 = 397.09 = FIMsegundalinhaquecontinua
+l 344.45 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 369.77 = 397.09 = FIMsegundalinhaquecontinua
+l 395.09 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 420.41 = 397.09 = FIMsegundalinhaquecontinua
+l 445.75 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 470.95 = 397.09 = FIMsegundalinhaquecontinua
+l 496.27 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 521.59 = 397.09 = FIMsegundalinhaquecontinua
+l 546.91 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 572.23 = 397.09 = FIMsegundalinhaquecontinua
+l 597.55 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 622.78 = 397.09 = FIMsegundalinhaquecontinua
+l 648.1 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 673.42 = 397.09 = FIMsegundalinhaquecontinua
+l 698.74 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+l 724.06 = 397.09 = FIMsegundalinhaquecontinua
+page 595.32 841.92
+l 91.46 = 508.65 = mmmmmmmmmmmmmmmmmmmm
+@+ 4 27
+@+ 4 54
+l 116.78 = 397.09 = FIMsegundalinhaquecontinua
+l 142.1 = 508.32 = mmmmmmmmmmmmmmmmmmmm
+l 167.42 = 397.09 = FIMsegundalinhaquecontinua
+l 192.62 = 508.16 = mmmmmmmmmmmmmmmmmmmm
+l 217.94 = 397.09 = FIMsegundalinhaquecontinua
+l 243.26 = 508.12 = mmmmmmmmmmmmmmmmmmmm
+l 268.61 = 397.09 = FIMsegundalinhaquecontinua
+l 293.93 = 507.72 = mmmmmmmmmmmmmmmmmmmm
+l 319.25 = 397.09 = FIMsegundalinhaquecontinua
+l 344.45 = 507.68 = mmmmmmmmmmmmmmmmmmmm
+l 369.77 = 397.09 = FIMsegundalinhaquecontinua
+l 395.09 = 507.35 = mmmmmmmmmmmmmmmmmmmm
+l 420.41 = 397.09 = FIMsegundalinhaquecontinua
+l 445.75 = 507.2 = mmmmmmmmmmmmmmmmmmmm
+l 470.95 = 397.09 = FIMsegundalinhaquecontinua
+l 496.27 = 507.04 = mmmmmmmmmmmmmmmmmmmm
+l 521.59 = 397.09 = FIMsegundalinhaquecontinua
+l 546.91 = 506.76 = mmmmmmmmmmmmmmmmmmmm
+l 572.23 = 397.09 = FIMsegundalinhaquecontinua
+l 597.55 = 506.67 = mmmmmmmmmmmmmmmmmmmm
+l 622.78 = 397.09 = FIMsegundalinhaquecontinua
+l 648.1 = 506.36 = mmmmmmmmmmmmmmmmmmmm
+l 673.42 = 397.09 = FIMsegundalinhaquecontinua
+l 698.74 = 506.23 = mmmmmmmmmmmmmmmmmmmm
+@+ 109 2
+l 91.46 = 505.95 = mmmmmmmmmmmmmmmmmmmm
+l 116.78 = 397.09 = FIMsegundalinhaquecontinua
+
+=== c11-thr-times-new-roman-11-12-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = @document.xml-1
+--- !office
+look
+page 595.32 841.92
+l 81 85.1 510.12 11.04 mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 93.74 = 227.48 = FIMsegundalinhaquecontinua
+l 106.34 = 510.12 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 119.06 = 227.48 = FIMsegundalinhaquecontinua
+l 131.66 = 510.12 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 144.26 = 227.48 = FIMsegundalinhaquecontinua
+l 156.98 = 510.12 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 169.58 = 227.48 = FIMsegundalinhaquecontinua
+l 182.3 = 510.12 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 194.9 = 227.48 = FIMsegundalinhaquecontinua
+l 207.5 = 510.12 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 220.22 = 227.48 = FIMsegundalinhaquecontinua
+l 232.82 = 510.12 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 245.54 = 227.48 = FIMsegundalinhaquecontinua
+l 258.14 = 510.12 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 270.89 = 227.48 = FIMsegundalinhaquecontinua
+l 283.49 = 510.12 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 296.09 = 227.48 = FIMsegundalinhaquecontinua
+l 308.81 = 510.02 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 321.41 = 227.48 = FIMsegundalinhaquecontinua
+l 334.13 = 509.87 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 346.73 = 227.48 = FIMsegundalinhaquecontinua
+l 359.33 = 509.62 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 372.05 = 227.48 = FIMsegundalinhaquecontinua
+l 384.65 = 509.55 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 397.37 = 227.48 = FIMsegundalinhaquecontinua
+l 409.97 = 509.14 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 422.57 = 227.48 = FIMsegundalinhaquecontinua
+l 435.29 = 509.02 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 447.91 = 227.48 = FIMsegundalinhaquecontinua
+l 460.63 = 508.81 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 473.23 = 227.48 = FIMsegundalinhaquecontinua
+l 485.83 = 508.65 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 498.55 = 227.48 = FIMsegundalinhaquecontinua
+l 511.15 = 508.41 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 523.87 = 227.48 = FIMsegundalinhaquecontinua
+l 536.47 = 508.33 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 549.19 = 227.48 = FIMsegundalinhaquecontinua
+l 561.79 = 507.92 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 574.39 = 227.48 = FIMsegundalinhaquecontinua
+l 587.11 = 507.8 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 599.71 = 227.48 = FIMsegundalinhaquecontinua
+l 612.43 = 507.59 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 625.06 = 227.48 = FIMsegundalinhaquecontinua
+l 637.66 = 507.44 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 650.38 = 227.48 = FIMsegundalinhaquecontinua
+l 662.98 = 507.2 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 675.7 = 227.48 = FIMsegundalinhaquecontinua
+l 688.3 = 507 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 700.9 = 227.48 = FIMsegundalinhaquecontinua
+l 713.62 = 506.71 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 726.22 = 227.48 = FIMsegundalinhaquecontinua
+l 738.94 = 506.59 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 751.54 = 227.48 = FIMsegundalinhaquecontinua
+page 595.32 841.92
+l 81 = 506.38 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 93.74 = 227.48 = FIMsegundalinhaquecontinua
+l 106.34 = 506.22 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 119.06 = 227.48 = FIMsegundalinhaquecontinua
+l 131.66 = 505.98 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 144.26 = 227.48 = FIMsegundalinhaquecontinua
+l 156.98 = 505.78 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 169.58 = 227.48 = FIMsegundalinhaquecontinua
+l 182.3 = 505.5 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 194.9 = 227.48 = FIMsegundalinhaquecontinua
+l 207.5 = 505.37 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 220.22 = 227.48 = FIMsegundalinhaquecontinua
+l 232.82 = 505.16 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 245.54 = 227.48 = FIMsegundalinhaquecontinua
+l 258.14 = 505.01 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 270.89 = 227.48 = FIMsegundalinhaquecontinua
+l 283.49 = 504.77 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 296.09 = 227.48 = FIMsegundalinhaquecontinua
+l 308.81 = 504.57 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 321.41 = 227.48 = FIMsegundalinhaquecontinua
+l 334.13 = 504.28 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 346.73 = 227.48 = FIMsegundalinhaquecontinua
+l 359.33 = 504.16 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 372.05 = 227.48 = FIMsegundalinhaquecontinua
+l 384.65 = 503.95 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 397.37 = 227.48 = FIMsegundalinhaquecontinua
+l 409.97 = 503.83 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 422.57 = 227.48 = FIMsegundalinhaquecontinua
+l 435.29 = 503.62 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 447.91 = 227.48 = FIMsegundalinhaquecontinua
+l 460.63 = 503.51 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 473.23 = 227.48 = FIMsegundalinhaquecontinua
+l 485.83 = 503.18 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 498.55 = 227.48 = FIMsegundalinhaquecontinua
+l 511.15 = 503.06 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 523.87 = 227.48 = FIMsegundalinhaquecontinua
+l 536.47 = 502.85 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 549.19 = 227.48 = FIMsegundalinhaquecontinua
+l 561.79 = 502.69 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 574.39 = 227.48 = FIMsegundalinhaquecontinua
+l 587.11 = 502.45 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 599.71 = 227.48 = FIMsegundalinhaquecontinua
+l 612.43 = 502.37 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 625.06 = 227.48 = FIMsegundalinhaquecontinua
+l 637.66 = 501.96 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 650.38 = 227.48 = FIMsegundalinhaquecontinua
+l 662.98 = 501.84 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 675.7 = 227.48 = FIMsegundalinhaquecontinua
+l 688.3 = 501.63 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 700.9 = 227.48 = FIMsegundalinhaquecontinua
+l 713.62 = 501.48 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 726.22 = 227.48 = FIMsegundalinhaquecontinua
+l 738.94 = 501.23 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+@+ 56 2
+l 81 = 501.04 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 93.74 = 227.48 = FIMsegundalinhaquecontinua
+l 106.34 = 500.75 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 119.06 = 227.48 = FIMsegundalinhaquecontinua
+l 131.66 = 500.63 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 144.26 = 227.48 = FIMsegundalinhaquecontinua
+l 156.98 = 500.42 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 169.58 = 227.48 = FIMsegundalinhaquecontinua
+l 182.3 = 500.26 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 194.9 = 227.48 = FIMsegundalinhaquecontinua
+l 207.5 = 500.02 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 220.22 = 227.48 = FIMsegundalinhaquecontinua
+l 232.82 = 499.92 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 245.54 = 227.48 = FIMsegundalinhaquecontinua
+l 258.14 = 499.66 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 270.89 = 227.48 = FIMsegundalinhaquecontinua
+l 283.49 = 499.46 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 296.09 = 227.48 = FIMsegundalinhaquecontinua
+l 308.81 = 499.34 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 321.41 = 227.48 = FIMsegundalinhaquecontinua
+l 334.13 = 499.05 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 346.73 = 227.48 = FIMsegundalinhaquecontinua
+
+=== c12-thr-arial-11-12-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = c11-thr-arial-11-12-4m
+--- !office = c11-thr-arial-11-12-4m
+
+=== c12-thr-arial-11-24-2m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = c11-thr-arial-11-24-2m
+--- !office = c11-thr-arial-11-24-2m
+
+=== c12-thr-arial-11-6-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = @document.xml-2
+--- !office = c11-thr-arial-11-6-4m
+
+=== c12-thr-arial-22-6-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = c11-thr-arial-22-6-4m
+--- !office = c11-thr-arial-22-6-4m
+
+=== c12-thr-times-new-roman-11-12-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = @document.xml-1
+--- !office = c11-thr-times-new-roman-11-12-4m
+
+=== c14-thr-arial-11-12-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = c11-thr-arial-11-12-4m
+--- !office = c11-thr-arial-11-12-4m
+
+=== c14-thr-arial-11-24-2m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = c11-thr-arial-11-24-2m
+--- !office = c11-thr-arial-11-24-2m
+
+=== c14-thr-arial-11-6-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-2
+--- !office = c11-thr-arial-11-6-4m
+
+=== c14-thr-arial-22-6-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = c11-thr-arial-22-6-4m
+--- !office = c11-thr-arial-22-6-4m
+
+=== c14-thr-times-new-roman-11-12-4m
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-1
+--- !office = c11-thr-times-new-roman-11-12-4m

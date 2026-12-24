@@ -28,7 +28,8 @@ memory-leak gate, security checks and benchmarks.
 | `crates/uo-wasm` | the WebAssembly modules (one build per feature set: see below) and their JS glue in `js/` |
 | `crates/uo-ffi` | the C ABI the .NET facades P/Invoke |
 | `crates/uo-codec`, `tools/uo-schema`, `schema/` | the schema-driven codec of the wasm messages (`cargo run -p uo-schema -- generate` / `check`) |
-| `crates/uo-alloc`, `crates/uo-testkit` | the counting allocator of the memory gate; parity tooling (captures, replays, generators) |
+| `crates/uo-alloc`, `crates/uo-testkit` | the counting allocator of the memory gate; parity tooling (captures, replays, generators) and the text format of the conformance corpus |
+| `crates/uo-conformance`, `tests/corpus/` | Office documents kept as text with the answers of Word, Excel and PowerPoint, and the suite that compares the engines with them (`tests/corpus/README.md`) |
 | `dotnet/` | the NuGet facades `UniversalOffice.Docx`, `.Xlsx`, `.Pptx`, `.Converter` over `uo-ffi`, the boundary layer `UniversalOffice.Native`, their tests and smoke tools |
 | `tests/fixtures/` | fixture trees shared by several crates (Word layout oracle, calc oracle, converter and `.NET` inputs) |
 | `licenses/` | the third-party notices shipped in the npm modules and the NuGet (`node tools/licenses/gen-notices.mjs --check`) |
@@ -65,6 +66,7 @@ node ../tools/build-converter-wasm.mjs           # the converter's three modules
 
 ```shell
 cargo test --workspace --all-features            # tests, memory gate on (counting allocator)
+cargo conformance                                # the engines against Office, about 15 s: no Office, no Office font
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 node tools/check-changed.mjs [base]              # local lint gate: clippy native + wasm32 and the bans, only on the
                                                  # crates changed since base (default HEAD) and their dependents

@@ -1,0 +1,1029 @@
+uo-corpus 1
+
+=== vf-all-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:cantSplit/>
+<w:trHeight w:val="566"/>
+<w:jc w:val="center"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Pergunta inventada numero oito Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">linha dois Hxg</w:t>
+@+ 39 4
+<w:t xml:space="preserve">linha tres Hxg</w:t>
+@+ 44 4
+<w:t xml:space="preserve">linha quatro Hxg</w:t>
+@+ 49 4
+<w:t xml:space="preserve">linha cinco Hxg</w:t>
+@+ 54 4
+<w:t xml:space="preserve">linha seis Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 32 3
+<w:vAlign w:val="center"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:pict>
+<v:shape id="_x0000_s2097" type="#_x0000_t202" style="position:absolute;margin-left:122.95pt;margin-top:.4pt;width:26.95pt;height:18.9pt;z-index:251667456;visibility:visible;mso-position-horizontal-relative:text;mso-position-vertical-relative:text;mso-width-relative:margin;mso-height-relative:margin" fillcolor="#d8d8d8">
+<v:textbox>
+<w:txbxContent>
+<w:p>
+</w:p>
+</w:txbxContent>
+</v:textbox>
+</v:shape>
+</w:pict>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val=""/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:checkBox>
+<w:size w:val="16"/>
+<w:default w:val="0"/>
+</w:checkBox>
+</w:ffData>
+</w:fldChar>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> FORMCHECKBOX </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Nao </w:t>
+@+ 84 21
+<w:t xml:space="preserve"> Sim Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 103.1 281.61 = PerguntainventadanumerooitoHxg
+l 106.94 = 171.48 = linhadoisHxg
+l 119.66 = 169.66 = linhatresHxg
+l 132.26 = 182.67 = linhaquatroHxg
+l 144.98 = 177.03 = linhacincoHxg
+l 157.58 = 170.89 = linhaseisHxg
+l 113.3 315.43 391.84 = NaoSimHxg
+l 170.78 85.1 141.25 = DepoisHxg
+o path 303.41 106.22 311.83 114.62 /000000
+o path 338.95 = 347.35 = =
+o path 97.46 83.54 97.94 84.02
+o path = = = =
+o path 97.94 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 497.5 =
+o path 497.5 = 497.98 =
+o path = = = =
+o path 97.46 84.02 97.94 159.98
+o path = 159.98 = 160.46
+@+ 15 2
+o path 297.53 84.02 298.01 159.98
+o path = 159.98 = 160.46
+o path 298.01 = 497.5 =
+o path 497.5 84.02 497.98 159.98
+@+ 22 2
+o path 426 103.35 452.95 122.25 D8D8D8
+o path 425.25 102.6 453.7 123 /000000
+
+=== vf-all-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-all-c11
+--- !office = vf-all-c11
+
+=== vf-all-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-all-c11
+--- !office = vf-all-c11
+
+=== vf-bottom-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-all-c11
+@@ 5 0
+<w:pPr>
+<w:spacing w:before="11800"/>
+</w:pPr>
+@@ 26 0
+@+ 26 110
+--- !office
+look
+page 595.32 841.92
+l 671.26 85.1 135.25 11.04 AntesHxg
+l 684.46 103.1 281.61 = PerguntainventadanumerooitoHxg
+l 697.06 = 171.48 = linhadoisHxg
+l 709.66 = 169.66 = linhatresHxg
+l 722.38 = 182.67 = linhaquatroHxg
+l 734.98 = 177.03 = linhacincoHxg
+l 747.7 = 170.89 = linhaseisHxg
+l 703.42 315.43 391.84 = NaoSimHxg
+o path 303.41 696.34 311.83 704.74 /000000
+o path 338.95 = 347.35 = =
+o path 97.46 673.54 97.94 674.02
+o path = = = =
+o path 97.94 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 497.5 =
+o path 497.5 = 497.98 =
+o path = = = =
+o path 97.46 674.02 97.94 749.98
+o path = 749.98 = 750.46
+@+ 14 2
+o path 297.53 674.02 298.01 749.98
+o path = 749.98 = 750.46
+o path 298.01 = 497.5 =
+o path 497.5 674.02 497.98 749.98
+@+ 21 2
+o path 426 693.35 452.95 712.25 D8D8D8
+o path 425.25 692.6 453.7 713 /000000
+page 595.32 841.92
+l 81.72 103.1 281.61 = PerguntainventadanumerooitoHxg
+l 94.34 = 171.48 = linhadoisHxg
+l 106.94 = 169.66 = linhatresHxg
+l 119.66 = 182.67 = linhaquatroHxg
+l 132.26 = 177.03 = linhacincoHxg
+l 144.98 = 170.89 = linhaseisHxg
+l 100.7 315.43 391.84 = NaoSimHxg
+l 158.06 85.1 141.25 = DepoisHxg
+o path 303.41 93.62 311.83 102.02 /000000
+o path 338.95 = 347.35 = =
+o path 97.46 70.8 97.94 71.28
+@+ 14 6
+o path 97.46 71.28 97.94 147.26
+o path = 147.26 = 147.74
+@+ 44 2
+o path 297.53 71.28 298.01 147.26
+o path = 147.26 = 147.74
+o path 298.01 = 497.5 =
+o path 497.5 71.28 497.98 147.26
+@+ 51 2
+o path 426 90.7 452.95 109.6 D8D8D8
+o path 425.25 89.95 453.7 110.35 /000000
+
+=== vf-bottom-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-bottom-c11
+--- !office = vf-bottom-c11
+
+=== vf-bottom-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-bottom-c11
+--- !office = vf-bottom-c11
+
+=== vf-bottom-nobox-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-bottom-c11
+@@ 30 5
+@@ 77 54
+<w:t xml:space="preserve">Sim Nao Hxg</w:t>
+@@ 140 5
+@@ 187 54
+<w:t xml:space="preserve">Sim Nao Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 671.26 85.1 135.25 11.04 AntesHxg
+l 684.46 = 263.61 = PerguntainventadanumerooitoHxg
+l 697.06 = 153.49 = linhadoisHxg
+l 709.66 = 151.66 = linhatresHxg
+l 722.38 = 164.67 = linhaquatroHxg
+l 734.98 = 159.04 = linhacincoHxg
+l 747.7 = 152.89 = linhaseisHxg
+l 703.42 285.05 349.21 = SimNaoHxg
+l 760.78 85.1 = = PerguntainventadanumerooitoHxgSimNaoHxg
+o path 79.46 673.54 79.94 674.02
+o path = = = =
+o path 79.94 = 279.52 =
+o path 279.53 = 280.01 =
+o path 280.01 = 479.5 =
+o path 479.5 = 479.98 =
+o path = = = =
+o path 79.46 674.02 79.94 749.98
+o path 279.53 = 280.01 =
+o path 479.5 = 479.98 =
+o path 79.46 749.98 79.94 750.46
+@+ 14 4
+o path 79.46 750.46 79.94 763.18
+o path = 763.18 = 763.66
+@+ 13 2
+o path 279.53 750.46 280.01 763.18
+o path = 763.18 = 763.66
+o path 280.01 = 479.5 =
+o path 479.5 750.46 479.98 763.18
+@+ 28 2
+page 595.32 841.92
+l 81.72 = 153.49 = linhadoisHxg
+l 94.34 = 151.66 = linhatresHxg
+l 106.94 = 164.67 = linhaquatroHxg
+l 119.66 = 159.04 = linhacincoHxg
+l 132.26 = 152.89 = linhaseisHxg
+l 145.46 = 141.25 = DepoisHxg
+o path 79.46 70.8 79.94 71.28
+@+ 13 6
+o path 79.46 71.28 79.94 134.66
+o path = 134.66 = 135.14
+@+ 45 2
+o path 279.53 71.28 280.01 134.66
+o path = 134.66 = 135.14
+o path 280.01 = 479.5 =
+o path 479.5 71.28 479.98 134.66
+@+ 52 2
+
+=== vf-bottom-nobox-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-bottom-nobox-c11
+--- !office = vf-bottom-nobox-c11
+
+=== vf-bottom-nobox-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-bottom-nobox-c11
+--- !office
+look
+page 595.32 841.92
+l 671.26 85.1 135.25 11.04 AntesHxg
+l 684.46 90.74 269.25 = PerguntainventadanumerooitoHxg
+l 697.06 = 159.13 = linhadoisHxg
+l 709.66 = 157.3 = linhatresHxg
+l 722.38 = 170.31 = linhaquatroHxg
+l 734.98 = 164.68 = linhacincoHxg
+l 747.7 = 158.53 = linhaseisHxg
+l 703.42 290.69 354.85 = SimNaoHxg
+l 760.78 90.74 = = PerguntainventadanumerooitoHxgSimNaoHxg
+o path 85.1 673.54 85.58 674.02
+o path = = = =
+o path 85.58 = 285.16 =
+o path 285.17 = 285.65 =
+o path 285.65 = 485.14 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 674.02 85.58 749.98
+o path 285.17 = 285.65 =
+o path 485.14 = 485.62 =
+o path 85.1 749.98 85.58 750.46
+@+ 14 4
+o path 85.1 750.46 85.58 763.18
+o path = 763.18 = 763.66
+@+ 13 2
+o path 285.17 750.46 285.65 763.18
+o path = 763.18 = 763.66
+o path 285.65 = 485.14 =
+o path 485.14 750.46 485.62 763.18
+@+ 28 2
+page 595.32 841.92
+l 81.72 = 159.13 = linhadoisHxg
+l 94.34 = 157.3 = linhatresHxg
+l 106.94 = 170.31 = linhaquatroHxg
+l 119.66 = 164.68 = linhacincoHxg
+l 132.26 = 158.53 = linhaseisHxg
+l 145.46 85.1 141.25 = DepoisHxg
+o path 85.1 70.8 85.58 71.28
+@+ 13 6
+o path 85.1 71.28 85.58 134.66
+o path = 134.66 = 135.14
+@+ 45 2
+o path 285.17 71.28 285.65 134.66
+o path = 134.66 = 135.14
+o path 285.65 = 485.14 =
+o path 485.14 71.28 485.62 134.66
+@+ 52 2
+
+=== vf-chk-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-all-c11
+@@ 27 5
+@@ 73 12
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 = 263.61 = PerguntainventadanumerooitoHxg
+l 106.94 = 153.49 = linhadoisHxg
+l 119.66 = 151.66 = linhatresHxg
+l 132.26 = 164.67 = linhaquatroHxg
+l 144.98 = 159.04 = linhacincoHxg
+l 157.58 = 152.89 = linhaseisHxg
+l 113.3 297.41 373.84 = NaoSimHxg
+l 170.78 85.1 141.25 = DepoisHxg
+o path 285.41 106.22 293.81 114.62 /000000
+o path 320.95 = 329.35 = =
+o path 79.46 83.54 79.94 84.02
+o path = = = =
+o path 79.94 = 279.52 =
+o path 279.53 = 280.01 =
+o path 280.01 = 479.5 =
+o path 479.5 = 479.98 =
+o path = = = =
+o path 79.46 84.02 79.94 159.98
+o path = 159.98 = 160.46
+@+ 15 2
+o path 279.53 84.02 280.01 159.98
+o path = 159.98 = 160.46
+o path 280.01 = 479.5 =
+o path 479.5 84.02 479.98 159.98
+@+ 22 2
+
+=== vf-chk-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-chk-c11
+--- !office = vf-chk-c11
+
+=== vf-chk-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-chk-c11
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 94.34 90.74 269.25 = PerguntainventadanumerooitoHxg
+l 106.94 = 159.13 = linhadoisHxg
+l 119.66 = 157.3 = linhatresHxg
+l 132.26 = 170.31 = linhaquatroHxg
+l 144.98 = 164.68 = linhacincoHxg
+l 157.58 = 158.53 = linhaseisHxg
+l 113.3 303.05 379.48 = NaoSimHxg
+l 170.78 85.1 141.25 = DepoisHxg
+o path 291.05 106.22 299.45 114.62 /000000
+o path 326.59 = 334.99 = =
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 285.16 =
+o path 285.17 = 285.65 =
+o path 285.65 = 485.14 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 84.02 85.58 159.98
+o path = 159.98 = 160.46
+@+ 15 2
+o path 285.17 84.02 285.65 159.98
+o path = 159.98 = 160.46
+o path 285.65 = 485.14 =
+o path 485.14 84.02 485.62 159.98
+@+ 22 2
+
+=== vf-nobox-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-bottom-nobox-c11
+@@ 5 3
+@@ 29 52
+--- !office < vf-chk-c11
+@@ 10 1
+l 113.3 285.05 349.21 = SimNaoHxg
+@@ 12 2
+
+=== vf-nobox-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-nobox-c11
+--- !office = vf-nobox-c11
+
+=== vf-nobox-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-nobox-c11
+--- !office < vf-chk-c15
+@@ 10 1
+l 113.3 290.69 354.85 = SimNaoHxg
+@@ 12 2
+
+=== vf-none-1p-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-nobox-c11
+@@ 69 3
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660000" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>1524000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>5080</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="342900" cy="241300"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="7" name="caixa"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="342900" cy="241300"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="D8D8D8"/>
+</a:solidFill>
+<a:ln w="9525">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 74 1
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+@+ 68 3
+--- !office < vf-nobox-c11
+@@ 10 1
+l 122.54 285.05 349.21 = SimNaoHxg
+@@ 29 0
+o path 405.05 112.65 432.05 131.65 D8D8D8
+o path 404.3 111.9 432.8 132.4 /000000
+
+=== vf-none-1p-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-none-1p-c11
+--- !office = vf-none-1p-c11
+
+=== vf-none-1p-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-none-1p-c11
+--- !office < vf-nobox-c15
+@@ 10 1
+l 122.54 290.69 354.85 = SimNaoHxg
+@@ 29 0
+o path 410.7 112.65 437.7 131.65 D8D8D8
+o path 409.95 111.9 438.45 132.4 /000000
+
+=== vf-none-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-none-1p-c11
+@@ 122 0
+<w:p>
+</w:p>
+<w:p>
+</w:p>
+--- !office < vf-nobox-c11
+@@ 29 0
+o path 405.05 103.37 432.05 122.37 D8D8D8
+o path 404.3 102.62 432.8 123.12 /000000
+
+=== vf-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-none-c11
+--- !office = vf-none-c11
+
+=== vf-none-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-none-c11
+--- !office < vf-nobox-c15
+@@ 29 0
+o path 410.7 103.37 437.7 122.37 D8D8D8
+o path 409.95 102.62 438.45 123.12 /000000
+
+=== vf-none-tall-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-none-1p-c11
+@@ 78 1
+<wp:extent cx="342900" cy="762000"/>
+@@ 89 1
+<a:ext cx="342900" cy="762000"/>
+--- !office < vf-none-c11
+@@ 10 1
+l 102.14 285.05 349.21 = SimNaoHxg
+@@ 29 2
+o path 405.05 92.15 432.05 152.15 D8D8D8
+o path 404.3 91.4 432.8 152.9 /000000
+
+=== vf-none-tall-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-none-tall-c11
+--- !office = vf-none-tall-c11
+
+=== vf-none-tall-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-none-tall-c11
+--- !office < vf-none-c15
+@@ 10 1
+l 102.14 290.69 354.85 = SimNaoHxg
+@@ 29 2
+o path 410.7 92.15 437.7 152.15 D8D8D8
+o path 409.95 91.4 438.45 152.9 /000000
+
+=== vf-rowpr-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-all-c11
+@@ 74 54
+<w:t xml:space="preserve">Sim Nao Hxg</w:t>
+--- !office < vf-all-c11
+@@ 10 1
+l 113.3 303.05 367.21 = SimNaoHxg
+@@ 12 2
+@@ 31 2
+
+=== vf-rowpr-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-rowpr-c11
+--- !office = vf-rowpr-c11
+
+=== vf-rowpr-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-rowpr-c11
+--- !office = vf-rowpr-c11
+
+=== vf-sp-chk-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:doNotVertAlignCellWithSp/>
+--- word/document.xml = vf-chk-c11
+--- !office = vf-chk-c11
+
+=== vf-sp-chk-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-2
+@@ 6 0
+<w:doNotVertAlignCellWithSp/>
+--- word/document.xml = vf-chk-c11
+--- !office = vf-chk-c11
+
+=== vf-sp-chk-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:doNotVertAlignCellWithSp/>
+--- word/document.xml = vf-chk-c11
+--- !office = vf-chk-c15
+
+=== vf-sp-nobox-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c11
+--- word/document.xml = vf-nobox-c11
+--- !office = vf-nobox-c11
+
+=== vf-sp-nobox-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c14
+--- word/document.xml = vf-nobox-c11
+--- !office = vf-nobox-c11
+
+=== vf-sp-nobox-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c15
+--- word/document.xml = vf-nobox-c11
+--- !office = vf-nobox-c15
+
+=== vf-sp-none-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c11
+--- word/document.xml = vf-none-c11
+--- !office < vf-none-tall-c11
+@@ 10 1
+l 94.34 285.05 349.21 = SimNaoHxg
+@@ 29 2
+o path 405.05 84.4 432.05 103.4 D8D8D8
+o path 404.3 83.65 432.8 104.15 /000000
+
+=== vf-sp-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c14
+--- word/document.xml = vf-none-c11
+--- !office = vf-sp-none-c11
+
+=== vf-sp-none-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c15
+--- word/document.xml = vf-none-c11
+--- !office = vf-none-c15
+
+=== vf-sp-other-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c11
+--- word/document.xml < vf-none-c11
+@@ 33 36
+@@ 73 1
+<wp:posOffset>254000</wp:posOffset>
+@@ 118 0
+@+ 32 36
+--- !office < vf-none-c11
+@@ 29 2
+o path 105.05 84.4 132.05 103.4 D8D8D8
+o path 104.3 83.65 132.8 104.15 /000000
+
+=== vf-sp-other-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c14
+--- word/document.xml = vf-sp-other-c11
+--- !office = vf-sp-other-c11
+
+=== vf-sp-other-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c15
+--- word/document.xml = vf-sp-other-c11
+--- !office < vf-none-c15
+@@ 29 2
+o path 110.7 84.4 137.7 103.4 D8D8D8
+o path 109.95 83.65 138.45 104.15 /000000
+
+=== vf-sp-second-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c11
+--- word/document.xml < vf-none-c11
+@@ 69 0
+@+ 119 4
+<w:r>
+@@ 118 5
+--- !office < vf-sp-none-c11
+@@ 29 2
+o path 405.05 97.05 432.05 116.05 D8D8D8
+o path 404.3 96.3 432.8 116.8 /000000
+
+=== vf-sp-second-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c14
+--- word/document.xml = vf-sp-second-c11
+--- !office = vf-sp-second-c11
+
+=== vf-sp-second-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c15
+--- word/document.xml = vf-sp-second-c11
+--- !office < vf-sp-other-c15
+@@ 29 2
+o path 410.7 116.02 437.7 135.02 D8D8D8
+o path 409.95 115.27 438.45 135.77 /000000
+
+=== vf-sp-square-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c11
+--- word/document.xml < vf-none-c11
+@@ 80 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office = vf-sp-none-c11
+
+=== vf-sp-square-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c14
+--- word/document.xml = vf-sp-square-c11
+--- !office = vf-sp-none-c11
+
+=== vf-sp-square-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c15
+--- word/document.xml = vf-sp-square-c11
+--- !office = vf-none-c15
+
+=== vf-sp-vml-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c11
+--- word/document.xml < vf-all-c11
+@@ 27 5
+@@ 86 42
+<w:t xml:space="preserve">Sim Nao Hxg</w:t>
+--- !office < vf-sp-second-c11
+@@ 29 2
+o path 408 84.4 434.95 103.3 D8D8D8
+o path 407.25 83.65 435.7 104.05 /000000
+
+=== vf-sp-vml-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c14
+--- word/document.xml = vf-sp-vml-c11
+--- !office = vf-sp-vml-c11
+
+=== vf-sp-vml-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = vf-sp-chk-c15
+--- word/document.xml = vf-sp-vml-c11
+--- !office < vf-sp-second-c15
+@@ 29 2
+o path 413.65 103.35 440.6 122.25 D8D8D8
+o path 412.9 102.6 441.35 123 /000000
+
+=== vf-square-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = vf-sp-square-c11
+--- !office = vf-none-c11
+
+=== vf-square-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-sp-square-c11
+--- !office = vf-none-c11
+
+=== vf-square-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-sp-square-c11
+--- !office = vf-none-c15
+
+=== vf-vml-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = vf-sp-vml-c11
+--- !office < vf-sp-other-c11
+@@ 29 2
+o path 408 103.35 434.95 122.25 D8D8D8
+o path 407.25 102.6 435.7 123 /000000
+
+=== vf-vml-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-sp-vml-c11
+--- !office = vf-vml-c11
+
+=== vf-vml-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-sp-vml-c11
+--- !office = vf-sp-vml-c15
+
+=== vf-vml-chk-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < vf-all-c11
+@@ 27 5
+--- !office < vf-chk-c11
+@@ 31 0
+o path 408 103.35 434.95 122.25 D8D8D8
+o path 407.25 102.6 435.7 123 /000000
+
+=== vf-vml-chk-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = vf-vml-chk-c11
+--- !office = vf-vml-chk-c11
+
+=== vf-vml-chk-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vf-vml-chk-c11
+--- !office < vf-chk-c15
+@@ 31 0
+o path 413.65 103.35 440.6 122.25 D8D8D8
+o path 412.9 102.6 441.35 123 /000000

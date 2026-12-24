@@ -1,0 +1,357 @@
+uo-corpus 1
+
+=== ks-ja-jp-msmincho-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-25
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:ind w:left="0" w:right="2164"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab R$ 12.345,67 fim</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:ind w:left="0" w:right="1944"/>
+@+ 7 7
+<w:ind w:left="0" w:right="1724"/>
+@+ 15 7
+<w:ind w:left="0" w:right="1504"/>
+@+ 23 7
+<w:ind w:left="0" w:right="1284"/>
+@+ 31 7
+<w:ind w:left="0" w:right="2242"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab US$ 100 fim</w:t>
+@+ 42 4
+<w:ind w:left="0" w:right="2099"/>
+@+ 47 7
+<w:ind w:left="0" w:right="1956"/>
+@+ 55 7
+<w:ind w:left="0" w:right="1814"/>
+@+ 63 7
+<w:ind w:left="0" w:right="1671"/>
+@+ 71 7
+<w:ind w:left="0" w:right="2333"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab $ 5 fim</w:t>
+@+ 82 4
+<w:ind w:left="0" w:right="2282"/>
+@+ 87 7
+<w:ind w:left="0" w:right="2231"/>
+@+ 95 7
+<w:ind w:left="0" w:right="2181"/>
+@+ 103 7
+<w:ind w:left="0" w:right="2130"/>
+@+ 111 7
+<w:ind w:left="0" w:right="2313"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab £ 20 fim</w:t>
+@+ 42 7
+@+ 129 5
+<w:ind w:left="0" w:right="2170"/>
+@+ 135 7
+@+ 54 3
+@+ 145 5
+<w:ind w:left="0" w:right="2028"/>
+@+ 127 10
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab abc ( def fim</w:t>
+@+ 146 7
+@+ 169 5
+@+ 62 3
+@+ 177 5
+@+ 70 3
+@+ 185 5
+@+ 78 3
+@+ 193 5
+<w:ind w:left="0" w:right="2174"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab texto “ citado fim</w:t>
+@+ 202 4
+<w:ind w:left="0" w:right="1965"/>
+@+ 207 7
+<w:ind w:left="0" w:right="1755"/>
+@+ 215 7
+<w:ind w:left="0" w:right="1545"/>
+@+ 223 7
+<w:ind w:left="0" w:right="1335"/>
+@+ 231 5
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 387.63 11.04 abababababababababababababababababababab
+l 93.86 = 168.2 = R$12.345,67fim
+l 106.46 = 387.63 = abababababababababababababababababababab
+l 119.18 = 168.2 = R$12.345,67fim
+l 131.78 = 387.63 = abababababababababababababababababababab
+l 144.38 = 168.2 = R$12.345,67fim
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 168.2 = R$12.345,67fim
+l 182.42 = 387.63 = abababababababababababababababababababab
+l 195.02 = 168.2 = R$12.345,67fim
+l 207.62 = 387.63 = abababababababababababababababababababab
+l 220.34 = 144.94 = US$100fim
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 144.94 = US$100fim
+l 258.26 = 387.63 = abababababababababababababababababababab
+l 271.01 = 144.94 = US$100fim
+l 283.61 = 387.63 = abababababababababababababababababababab
+l 296.21 = 144.94 = US$100fim
+l 308.93 = 387.63 = abababababababababababababababababababab
+l 321.53 = 144.94 = US$100fim
+l 334.25 = 387.63 = abababababababababababababababababababab
+l 346.85 = 117.46 = $5fim
+l 359.45 = 387.63 = abababababababababababababababababababab
+l 372.17 = 117.46 = $5fim
+l 384.77 = 387.63 = abababababababababababababababababababab
+l 397.49 = 117.46 = $5fim
+l 410.09 = 387.63 = abababababababababababababababababababab
+l 422.69 = 117.46 = $5fim
+l 435.41 = 387.63 = abababababababababababababababababababab
+l 448.03 = 117.46 = $5fim
+l 460.75 = 387.63 = abababababababababababababababababababab
+l 473.35 = 123.58 = £20fim
+l 485.95 = 387.63 = abababababababababababababababababababab
+l 498.67 = 123.58 = £20fim
+l 511.27 = 387.63 = abababababababababababababababababababab
+l 523.99 = 123.58 = £20fim
+l 536.59 = 387.63 = abababababababababababababababababababab
+l 549.31 = 123.58 = £20fim
+l 561.91 = 387.63 = abababababababababababababababababababab
+l 574.51 = 123.58 = £20fim
+l 587.23 = 387.63 = abababababababababababababababababababab
+l 599.83 = 144.94 = abc(deffim
+l 612.55 = 387.63 = abababababababababababababababababababab
+l 625.18 = 144.94 = abc(deffim
+l 637.78 = 408.83 = abababababababababababababababababababababc
+l 650.5 = 124.16 = (deffim
+l 663.1 = 408.83 = abababababababababababababababababababababc
+l 675.82 = 124.16 = (deffim
+l 688.42 = 408.83 = abababababababababababababababababababababc
+l 701.02 = 124.16 = (deffim
+l 713.74 = 387.63 = abababababababababababababababababababab
+l 726.34 = 165.18 = texto"citadofim
+l 739.06 = 387.63 = abababababababababababababababababababab
+l 751.66 = 165.18 = texto"citadofim
+page 595.32 841.92
+l 81.12 = 414.63 = ababababababababababababababababababababtexto
+l 93.86 = 138.2 = "citadofim
+l 106.46 = 414.63 = ababababababababababababababababababababtexto
+l 119.18 = 138.2 = "citadofim
+l 131.78 = 414.63 = ababababababababababababababababababababtexto
+l 144.38 = 138.2 = "citadofim
+
+=== ks-ko-kr-batang-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-26
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="Batang" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = ks-ja-jp-msmincho-c15
+--- !office = ks-ja-jp-msmincho-c15
+
+=== ks-ko-kr-sem-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < ks-ko-kr-batang-c11
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-ja-jp-msmincho-c15
+--- !office = ks-ja-jp-msmincho-c15
+
+=== ks-pt-br-msmincho-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-27
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-ja-jp-msmincho-c15
+--- !office < ks-ja-jp-msmincho-c15
+@@ 5 8
+l 106.46 = 404.7 = ababababababababababababababababababababR$
+l 119.18 = 151.18 = 12.345,67fim
+l 131.78 = 404.7 = ababababababababababababababababababababR$
+l 144.38 = 151.18 = 12.345,67fim
+l 157.1 = 404.7 = ababababababababababababababababababababR$
+l 169.7 = 151.18 = 12.345,67fim
+l 182.42 = 404.7 = ababababababababababababababababababababR$
+l 195.02 = 151.18 = 12.345,67fim
+@@ 17 6
+l 258.26 = 412.02 = ababababababababababababababababababababUS$
+l 271.01 = 120.59 = 100fim
+l 283.61 = 412.02 = ababababababababababababababababababababUS$
+l 296.21 = 120.59 = 100fim
+l 308.93 = 412.02 = ababababababababababababababababababababUS$
+l 321.53 = 120.59 = 100fim
+@@ 27 6
+l 384.77 = 396.79 = abababababababababababababababababababab$
+l 397.49 = 108.34 = 5fim
+l 410.09 = 396.79 = abababababababababababababababababababab$
+l 422.69 = 108.34 = 5fim
+l 435.41 = 396.79 = abababababababababababababababababababab$
+l 448.03 = 108.34 = 5fim
+@@ 35 8
+l 485.95 = 397 = abababababababababababababababababababab£
+l 498.67 = 114.46 = 20fim
+l 511.27 = 397 = abababababababababababababababababababab£
+l 523.99 = 114.46 = 20fim
+l 536.59 = 397 = abababababababababababababababababababab£
+l 549.31 = 114.46 = 20fim
+l 561.91 = 397 = abababababababababababababababababababab£
+l 574.51 = 114.46 = 20fim
+@@ 49 4
+l 663.1 = 415.2 = abababababababababababababababababababababc(
+l 675.82 = 117.46 = deffim
+l 688.42 = 415.2 = abababababababababababababababababababababc(
+l 701.02 = 117.46 = deffim
+@@ 58 6
+l 81.12 = 421.28 = ababababababababababababababababababababtexto"
+l 93.86 = 131.51 = citadofim
+l 106.46 = 421.28 = ababababababababababababababababababababtexto"
+l 119.18 = 131.51 = citadofim
+l 131.78 = 421.28 = ababababababababababababababababababababtexto"
+l 144.38 = 131.51 = citadofim
+
+=== ks-zh-cn-msmincho-c11-noearules
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-21
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:doNotUseEastAsianBreakRules/>
+--- word/document.xml = ks-ja-jp-msmincho-c15
+--- !office = ks-ja-jp-msmincho-c15
+
+=== ks-zh-cn-msmincho-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-21
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = ks-ja-jp-msmincho-c15
+--- !office = ks-ja-jp-msmincho-c15
+
+=== ks-zh-cn-sem-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-21
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = ks-ja-jp-msmincho-c15
+--- !office = ks-pt-br-msmincho-c15
+
+=== ks-zh-cn-sem-c15-pkinsoku0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ks-zh-cn-sem-c11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ks-ja-jp-msmincho-c15
+@@ 6 0
+<w:kinsoku w:val="0"/>
+@@ 14 0
+<w:kinsoku w:val="0"/>
+@@ 22 0
+<w:kinsoku w:val="0"/>
+@@ 30 0
+<w:kinsoku w:val="0"/>
+@@ 38 0
+<w:kinsoku w:val="0"/>
+@@ 46 0
+<w:kinsoku w:val="0"/>
+@@ 54 0
+<w:kinsoku w:val="0"/>
+@@ 62 0
+<w:kinsoku w:val="0"/>
+@@ 70 0
+<w:kinsoku w:val="0"/>
+@@ 78 0
+<w:kinsoku w:val="0"/>
+@@ 86 0
+<w:kinsoku w:val="0"/>
+@@ 94 0
+<w:kinsoku w:val="0"/>
+@@ 102 0
+<w:kinsoku w:val="0"/>
+@@ 110 0
+<w:kinsoku w:val="0"/>
+@@ 118 0
+<w:kinsoku w:val="0"/>
+@@ 126 0
+<w:kinsoku w:val="0"/>
+@@ 134 0
+<w:kinsoku w:val="0"/>
+@@ 142 0
+<w:kinsoku w:val="0"/>
+@@ 150 0
+<w:kinsoku w:val="0"/>
+@@ 158 0
+<w:kinsoku w:val="0"/>
+@@ 166 0
+<w:kinsoku w:val="0"/>
+@@ 174 0
+<w:kinsoku w:val="0"/>
+@@ 182 0
+<w:kinsoku w:val="0"/>
+@@ 190 0
+<w:kinsoku w:val="0"/>
+@@ 198 0
+<w:kinsoku w:val="0"/>
+@@ 206 0
+<w:kinsoku w:val="0"/>
+@@ 214 0
+<w:kinsoku w:val="0"/>
+@@ 222 0
+<w:kinsoku w:val="0"/>
+@@ 230 0
+<w:kinsoku w:val="0"/>
+@@ 238 0
+<w:kinsoku w:val="0"/>
+--- !office = ks-pt-br-msmincho-c15
+
+=== ks-zh-cn-sem-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = ks-zh-cn-sem-c11
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ks-ja-jp-msmincho-c15
+--- !office = ks-ja-jp-msmincho-c15
+
+=== ks-zh-cn-timesnewroman-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < ks-zh-cn-sem-c11
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="Times New Roman" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = ks-ja-jp-msmincho-c15
+--- !office = ks-pt-br-msmincho-c15

@@ -1,0 +1,1108 @@
+uo-corpus 1
+
+=== tsp-conteudo
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+@+ 10 2
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="500" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">abcdefghijklmnopqrst</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 18 9
+<w:t xml:space="preserve">abcdefghijklmn</w:t>
+@+ 28 12
+<w:t xml:space="preserve">abcdefghijklmnopq</w:t>
+@+ 41 12
+<w:t xml:space="preserve">abcdefghijklmnopqrs</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 15 56
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Separador.</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:tblCellSpacing w:w="15" w:type="dxa"/>
+@+ 7 10
+<w:tblCellSpacing w:w="15" w:type="dxa"/>
+@+ 17 56
+@+ 147 55
+@+ 127 9
+<w:tblCellSpacing w:w="40" w:type="dxa"/>
+@+ 137 10
+<w:tblCellSpacing w:w="40" w:type="dxa"/>
+@+ 148 56
+@+ 279 55
+@+ 127 25
+<w:tcBorders>
+<w:left w:val="single" w:color="999999" w:sz="6" w:space="0"/>
+<w:top w:val="single" w:color="999999" w:sz="6" w:space="0"/>
+<w:bottom w:val="single" w:color="999999" w:sz="6" w:space="0"/>
+<w:right w:val="single" w:color="999999" w:sz="6" w:space="0"/>
+</w:tcBorders>
+@+ 341 13
+@+ 416 12
+@+ 360 7
+@+ 435 12
+@+ 373 7
+@+ 454 12
+@+ 197 12
+@+ 416 74
+@+ 259 25
+<w:tcBorders>
+<w:left w:val="single" w:color="999999" w:sz="12" w:space="0"/>
+<w:top w:val="single" w:color="999999" w:sz="12" w:space="0"/>
+<w:bottom w:val="single" w:color="999999" w:sz="12" w:space="0"/>
+<w:right w:val="single" w:color="999999" w:sz="12" w:space="0"/>
+@+ 502 15
+@+ 597 11
+@+ 528 8
+@+ 616 11
+@+ 547 8
+@+ 635 11
+@+ 329 12
+@+ 596 74
+@+ 571 25
+<w:tcMar>
+<w:left w:w="180" w:type="dxa"/>
+<w:right w:w="120" w:type="dxa"/>
+</w:tcMar>
+@+ 683 13
+@+ 776 10
+@+ 708 7
+@+ 793 10
+@+ 727 7
+@+ 810 10
+@+ 665 12
+@+ 776 66
+@+ 751 6
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.16 90.5 458.77 9.96 abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 91.7 = = = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 103.22 85.1 133.54 = Separador.
+l 116.18 91.94 464.77 = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 129.26 = = = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 142.22 85.1 133.54 = Separador.
+l 157.7 94.46 474.73 = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 173.18 = = = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 188.66 85.1 133.54 = Separador.
+l 202.46 93.14 470.41 = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 216.98 = = = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 230.66 85.1 133.54 = Separador.
+l 247.7 96.74 486.01 = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 266.21 = = = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 283.25 85.1 133.54 = Separador.
+l 298.73 98.06 490.93 = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 314.21 = = = abcdefghijklmnopqrstabcdefghijklmnabcdefghijklmnopqabcdefghijklmnopqrs
+l 329.69 85.1 133.54 = Separador.
+o path 87.02 192.38 87.74 193.1 999999
+o path = = = = =
+o path 87.74 = 193.12 = =
+o path 193.13 = 193.85 = =
+o path = = = = =
+o path 87.02 204.5 87.74 205.22 =
+@+ 22 4
+o path 87.02 193.1 87.74 204.5 =
+o path 193.13 = 193.85 = =
+o path 195.41 192.38 196.13 193.1 =
+o path = = = = =
+o path 196.13 = 273.65 = =
+o path 273.65 = 274.37 = =
+o path = = = = =
+o path 195.41 204.5 196.13 205.22 =
+@+ 34 4
+o path 195.41 193.1 196.13 204.5 =
+o path 273.65 = 274.37 = =
+o path 275.93 192.38 276.65 193.1 =
+o path = = = = =
+o path 276.65 = 370.87 = =
+o path 370.87 = 371.59 = =
+o path = = = = =
+o path 275.93 204.5 276.65 205.22 =
+@+ 46 4
+o path 275.93 193.1 276.65 204.5 =
+o path 370.87 = 371.59 = =
+o path 373.15 192.38 373.87 193.1 =
+o path = = = = =
+o path 373.87 = 476.37 = =
+o path 476.38 = 477.1 = =
+o path = = = = =
+o path 373.15 204.5 373.87 205.22 =
+@+ 58 4
+o path 373.15 193.1 373.87 204.5 =
+o path 476.38 = 477.1 = =
+o path 87.02 206.9 87.74 207.62 =
+@+ 27 4
+o path 87.02 219.02 87.74 219.74 =
+@+ 70 4
+o path 87.02 207.62 87.74 219.02 =
+o path 193.13 = 193.85 = =
+o path 195.41 206.9 196.13 207.62 =
+@+ 39 4
+o path 195.41 219.02 196.13 219.74 =
+@+ 82 4
+o path 195.41 207.62 196.13 219.02 =
+o path 273.65 = 274.37 = =
+o path 275.93 206.9 276.65 207.62 =
+@+ 51 4
+o path 275.93 219.02 276.65 219.74 =
+@+ 94 4
+o path 275.93 207.62 276.65 219.02 =
+o path 370.87 = 371.59 = =
+o path 373.15 206.9 373.87 207.62 =
+@+ 63 4
+o path 373.15 219.02 373.87 219.74 =
+@+ 106 4
+o path 373.15 207.62 373.87 219.02 =
+o path 476.38 = 477.1 = =
+o path 89.9 236.9 91.34 238.34 =
+o path = = = = =
+o path 91.34 = 196.72 = =
+o path 196.73 = 198.17 = =
+o path = = = = =
+o path 89.9 249.86 91.34 251.3 =
+@+ 118 4
+o path 89.9 238.34 91.34 249.86 =
+o path 196.73 = 198.17 = =
+o path 202.25 236.9 203.69 238.34 =
+o path = = = = =
+o path 203.69 = 281.21 = =
+o path 281.21 = 282.65 = =
+o path = = = = =
+o path 202.25 249.86 203.69 251.3 =
+@+ 130 4
+o path 202.25 238.34 203.69 249.86 =
+o path 281.21 = 282.65 = =
+o path 286.85 236.9 288.29 238.34 =
+o path = = = = =
+o path 288.29 = 382.51 = =
+o path 382.51 = 383.95 = =
+o path = = = = =
+o path 286.85 249.86 288.29 251.3 =
+@+ 142 4
+o path 286.85 238.34 288.29 249.86 =
+o path 382.51 = 383.95 = =
+o path 388.03 236.9 389.47 238.34 =
+o path = = = = =
+o path 389.47 = 491.97 = =
+o path 491.98 = 493.42 = =
+o path = = = = =
+o path 388.03 249.86 389.47 251.3 =
+@+ 154 4
+o path 388.03 238.34 389.47 249.86 =
+o path 491.98 = 493.42 = =
+o path 89.9 255.38 91.34 256.82 =
+@+ 123 4
+o path 89.9 268.37 91.34 269.81 =
+@+ 166 4
+o path 89.9 256.83 91.34 268.37 =
+o path 196.73 = 198.17 = =
+o path 202.25 255.38 203.69 256.82 =
+@+ 135 4
+o path 202.25 268.37 203.69 269.81 =
+@+ 178 4
+o path 202.25 256.83 203.69 268.37 =
+o path 281.21 = 282.65 = =
+o path 286.85 255.38 288.29 256.82 =
+@+ 147 4
+o path 286.85 268.37 288.29 269.81 =
+@+ 190 4
+o path 286.85 256.83 288.29 268.37 =
+o path 382.51 = 383.95 = =
+o path 388.03 255.38 389.47 256.82 =
+@+ 159 4
+o path 388.03 268.37 389.47 269.81 =
+@+ 202 4
+o path 388.03 256.83 389.47 268.37 =
+o path 491.98 = 493.42 = =
+
+=== tsp-pref
+@ needs-font Arial Narrow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tsp-conteudo
+@@ 20 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 900 4
+@@ 27 1
+<w:t xml:space="preserve">abcdefghijklmnopqrst ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 33 1
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 900 4
+@@ 40 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 46 1
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 900 4
+@@ 53 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 59 1
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 900 4
+@@ 66 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 76 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 900 4
+@@ 83 1
+<w:t xml:space="preserve">abcdefghijklmnopqrst ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 89 1
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 900 4
+@@ 96 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 102 1
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 900 4
+@@ 109 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 115 1
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 900 4
+@@ 122 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 151 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 900 4
+@@ 158 1
+<w:t xml:space="preserve">abcdefghijklmnopqrst ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 164 1
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 900 4
+@@ 171 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 177 1
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 900 4
+@@ 184 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 190 1
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 900 4
+@@ 197 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 208 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 900 4
+@@ 215 1
+<w:t xml:space="preserve">abcdefghijklmnopqrst ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 221 1
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 900 4
+@@ 228 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 234 1
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 900 4
+@@ 241 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 247 1
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 900 4
+@@ 254 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 268 1
+<w:tblCellSpacing w:w="15" w:type="dxa"/>
+@@ 279 1
+<w:tblCellSpacing w:w="15" w:type="dxa"/>
+@@ 283 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 554 2
+@+ 557 3
+@+ 900 4
+@@ 290 1
+<w:t xml:space="preserve">abcdefghijklmnopqrst ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 296 1
+<w:tcW w:w="2379" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@+ 900 4
+@@ 303 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 309 1
+<w:tcW w:w="2479" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@+ 900 4
+@@ 316 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 322 1
+<w:tcW w:w="2824" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@+ 900 4
+@@ 329 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 336 1
+<w:tblCellSpacing w:w="15" w:type="dxa"/>
+@@ 340 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 554 2
+@+ 557 3
+@+ 900 4
+@@ 347 1
+<w:t xml:space="preserve">abcdefghijklmnopqrst ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 353 1
+<w:tcW w:w="2379" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@+ 900 4
+@@ 360 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 366 1
+<w:tcW w:w="2479" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@+ 900 4
+@@ 373 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 379 1
+<w:tcW w:w="2824" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@+ 900 4
+@@ 386 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 415 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 904 6
+<w:t xml:space="preserve">abcdefghijklmnopqrst ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 904 6
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 904 6
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 904 6
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 486 10
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 904 6
+<w:t xml:space="preserve">abcdefghijklmnopqrst ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 904 6
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 904 6
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 904 6
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 387 28
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 900 10
+<w:t xml:space="preserve">abcdefghijklm ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 900 10
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 900 10
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 900 10
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 486 10
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 900 10
+<w:t xml:space="preserve">abcdefghijklm ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 900 10
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 900 10
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 894 5
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 900 10
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@+ 387 28
+<w:tcW w:w="2074" w:type="dxa"/>
+@@ 418 1
+@@ 422 0
+@+ 900 4
+@@ 428 1
+<w:t xml:space="preserve">abcdefghijklm ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 434 1
+<w:tcW w:w="2379" w:type="dxa"/>
+@@ 436 2
+@@ 441 0
+@+ 900 4
+@@ 447 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 453 1
+<w:tcW w:w="2479" w:type="dxa"/>
+@@ 455 2
+@@ 460 0
+@+ 900 4
+@@ 466 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 472 1
+<w:tcW w:w="2824" w:type="dxa"/>
+@@ 474 2
+@@ 479 0
+@+ 900 4
+@@ 485 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 496 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@@ 499 1
+@@ 503 0
+@+ 900 4
+@@ 509 1
+<w:t xml:space="preserve">abcdefghijklm ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 515 1
+<w:tcW w:w="2379" w:type="dxa"/>
+@@ 517 2
+@@ 522 0
+@+ 900 4
+@@ 528 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 534 1
+<w:tcW w:w="2479" w:type="dxa"/>
+@@ 536 2
+@@ 541 0
+@+ 900 4
+@@ 547 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 553 1
+<w:tcW w:w="2824" w:type="dxa"/>
+@@ 555 2
+@@ 560 0
+@+ 900 4
+@@ 566 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 595 7
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 900 4
+@@ 608 1
+<w:t xml:space="preserve">abcdefghijklm ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 614 7
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 900 4
+@@ 627 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 633 7
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 900 4
+@@ 646 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 652 7
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 900 4
+@@ 665 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 676 7
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 900 4
+@@ 689 1
+<w:t xml:space="preserve">abcdefghijklm ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 695 7
+<w:tcW w:w="2379" w:type="dxa"/>
+@+ 900 4
+@@ 708 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 714 7
+<w:tcW w:w="2479" w:type="dxa"/>
+@+ 900 4
+@@ 727 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 733 7
+<w:tcW w:w="2824" w:type="dxa"/>
+@+ 900 4
+@@ 746 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 760 1
+<w:tblCellSpacing w:w="15" w:type="dxa"/>
+@@ 771 1
+<w:tblCellSpacing w:w="15" w:type="dxa"/>
+@@ 775 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 554 2
+@+ 557 3
+@@ 784 0
+<w:rFonts w:ascii="Arial Narrow" w:hAnsi="Arial Narrow" w:cs="Arial Narrow"/>
+@@ 786 1
+<w:t xml:space="preserve">abcdefghijklm ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 792 1
+<w:tcW w:w="2379" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@@ 803 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 809 1
+<w:tcW w:w="2479" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@@ 820 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 826 1
+<w:tcW w:w="2824" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@@ 837 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 844 1
+<w:tblCellSpacing w:w="15" w:type="dxa"/>
+@@ 848 1
+<w:tcW w:w="2074" w:type="dxa"/>
+@+ 554 2
+@+ 557 3
+@@ 857 0
+<w:rFonts w:ascii="Arial Narrow" w:hAnsi="Arial Narrow" w:cs="Arial Narrow"/>
+@@ 859 1
+<w:t xml:space="preserve">abcdefghijklm ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 865 1
+<w:tcW w:w="2379" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@@ 876 1
+<w:t xml:space="preserve">abcdefghijklmn ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 882 1
+<w:tcW w:w="2479" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@@ 893 1
+<w:t xml:space="preserve">abcdefghijklmnopq ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+@@ 899 1
+<w:tcW w:w="2824" w:type="dxa"/>
+<w:tcBorders>
+@+ 557 3
+@@ 910 1
+<w:t xml:space="preserve">abcdefghijklmnopqrs ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef gh ij kl mn op qr st uv wx yz ab cd ef</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 94.1 188.39 9.96 abcdefghijklmnopqrst
+l 91.7 = 176.64 = abcdefghijklmn
+l 103.22 = 181.88 = opqrstuvwxyzab
+l 114.74 = 176.94 = cdefghijklmnop
+l 126.26 = 181.06 = qrstuvwxyzabcd
+l 137.66 = 102.74 = ef
+l 80.16 203.69 269.58 = abcdefghijklmn
+l 91.7 = 269.59 = abcdefghijkl
+l 103.22 = 266.72 = mnopqrstuv
+l 114.74 = 280.16 = wxyzabcdefgh
+l 126.26 = 270.78 = ijklmnopqrst
+l 137.66 = 280.56 = uvwxyzabcdef
+l 80.16 296.45 378.98 = abcdefghijklmnopq
+l 91.7 = 378.99 = abcdefghijklmn
+l 103.22 = 384.23 = opqrstuvwxyzab
+l 114.74 = 379.29 = cdefghijklmnop
+l 126.26 = 383.41 = qrstuvwxyzabcd
+l 137.66 = 305.09 = ef
+l 80.16 402.43 493.57 = abcdefghijklmnopqrs
+l 91.7 = 499.17 = abcdefghijklmnop
+l 103.22 = 501.49 = qrstuvwxyzabcdef
+l 114.74 = 496.62 = ghijklmnopqrstuv
+l 126.26 = 465.99 = wxyzabcdef
+l 149.18 94.1 188.39 = abcdefghijklmnopqrst
+l 160.7 = 176.64 = abcdefghijklmn
+l 172.22 = 181.88 = opqrstuvwxyzab
+l 183.74 = 176.94 = cdefghijklmnop
+l 195.14 = 181.06 = qrstuvwxyzabcd
+l 206.66 = 102.74 = ef
+l 149.18 203.69 269.58 = abcdefghijklmn
+l 160.7 = 269.59 = abcdefghijkl
+l 172.22 = 266.72 = mnopqrstuv
+l 183.74 = 280.16 = wxyzabcdefgh
+l 195.14 = 270.78 = ijklmnopqrst
+l 206.66 = 280.56 = uvwxyzabcdef
+l 149.18 296.45 378.98 = abcdefghijklmnopq
+l 160.7 = 378.99 = abcdefghijklmn
+l 172.22 = 384.23 = opqrstuvwxyzab
+l 183.74 = 379.29 = cdefghijklmnop
+l 195.14 = 383.41 = qrstuvwxyzabcd
+l 206.66 = 305.09 = ef
+l 149.18 402.43 493.57 = abcdefghijklmnopqrs
+l 160.7 = 499.17 = abcdefghijklmnop
+l 172.22 = 501.49 = qrstuvwxyzabcdef
+l 183.74 = 496.62 = ghijklmnopqrstuv
+l 195.14 = 465.99 = wxyzabcdef
+l 218.18 85.1 133.54 = Separador.
+l 231.14 95.54 189.83 = abcdefghijklmnopqrst
+l 242.66 = 178.08 = abcdefghijklmn
+l 254.18 = 183.32 = opqrstuvwxyzab
+l 265.73 = 178.38 = cdefghijklmnop
+l 277.25 = 182.5 = qrstuvwxyzabcd
+l 288.77 = 104.18 = ef
+l 231.14 206.57 272.46 = abcdefghijklmn
+l 242.66 = 272.47 = abcdefghijkl
+l 254.18 = 269.6 = mnopqrstuv
+l 265.73 = 270.13 = wxyzabcdef
+l 277.25 = 277.19 = ghijklmnopqr
+l 288.77 = 268.91 = stuvwxyzab
+l 300.17 = 228.52 = cdef
+l 231.14 298.01 380.54 = abcdefghijklmnopq
+l 242.66 = 380.55 = abcdefghijklmn
+l 254.18 = 385.79 = opqrstuvwxyzab
+l 265.73 = 380.85 = cdefghijklmnop
+l 277.25 = 384.97 = qrstuvwxyzabcd
+l 288.77 = 306.65 = ef
+l 231.14 403.51 494.65 = abcdefghijklmnopqrs
+l 242.66 = 500.25 = abcdefghijklmnop
+l 254.18 = 502.57 = qrstuvwxyzabcdef
+l 265.73 = 497.7 = ghijklmnopqrstuv
+l 277.25 = 467.07 = wxyzabcdef
+l 313.25 95.54 189.83 = abcdefghijklmnopqrst
+l 324.77 = 178.08 = abcdefghijklmn
+l 336.17 = 183.32 = opqrstuvwxyzab
+l 347.69 = 178.38 = cdefghijklmnop
+l 359.21 = 182.5 = qrstuvwxyzabcd
+l 370.73 = 104.18 = ef
+l 313.25 206.57 272.46 = abcdefghijklmn
+l 324.77 = 272.47 = abcdefghijkl
+l 336.17 = 269.6 = mnopqrstuv
+l 347.69 = 270.13 = wxyzabcdef
+l 359.21 = 277.19 = ghijklmnopqr
+l 370.73 = 268.91 = stuvwxyzab
+l 382.25 = 228.52 = cdef
+l 313.25 298.01 380.54 = abcdefghijklmnopq
+l 324.77 = 380.55 = abcdefghijklmn
+l 336.17 = 385.79 = opqrstuvwxyzab
+l 347.69 = 380.85 = cdefghijklmnop
+l 359.21 = 384.97 = qrstuvwxyzabcd
+l 370.73 = 306.65 = ef
+l 313.25 403.51 494.65 = abcdefghijklmnopqrs
+l 324.77 = 500.25 = abcdefghijklmnop
+l 336.17 = 502.57 = qrstuvwxyzabcdef
+l 347.69 = 497.7 = ghijklmnopqrstuv
+l 359.21 = 467.07 = wxyzabcdef
+l 395.21 85.1 133.54 = Separador.
+l 408.17 96.74 191.03 = abcdefghijklmnopqrst
+l 419.69 = 179.28 = abcdefghijklmn
+l 431.21 = 184.52 = opqrstuvwxyzab
+l 442.75 = 179.58 = cdefghijklmnop
+l 454.27 = 183.7 = qrstuvwxyzabcd
+l 465.67 = 105.38 = ef
+l 408.17 208.49 274.38 = abcdefghijklmn
+l 419.69 = 274.39 = abcdefghijkl
+l 431.21 = 271.52 = mnopqrstuv
+l 442.75 = 272.05 = wxyzabcdef
+l 454.27 = 279.11 = ghijklmnopqr
+l 465.67 = 270.83 = stuvwxyzab
+l 477.19 = 230.44 = cdef
+l 408.17 298.97 381.5 = abcdefghijklmnopq
+l 419.69 = 381.51 = abcdefghijklmn
+l 431.21 = 373.05 = opqrstuvwxyz
+l 442.75 = 381.51 = abcdefghijklmn
+l 454.27 = 373.05 = opqrstuvwxyz
+l 465.67 = 334.83 = abcdef
+l 408.17 403.99 495.13 = abcdefghijklmnopqrs
+l 419.69 = 500.73 = abcdefghijklmnop
+l 431.21 = 490.95 = qrstuvwxyzabcd
+l 442.75 = 496.01 = efghijklmnopqrst
+l 454.27 = 480.86 = uvwxyzabcdef
+l 490.99 96.74 191.03 = abcdefghijklmnopqrst
+l 502.51 = 179.28 = abcdefghijklmn
+l 514.03 = 184.52 = opqrstuvwxyzab
+l 525.43 = 179.58 = cdefghijklmnop
+l 536.95 = 183.7 = qrstuvwxyzabcd
+l 548.47 = 105.38 = ef
+l 490.99 208.49 274.38 = abcdefghijklmn
+l 502.51 = 274.39 = abcdefghijkl
+l 514.03 = 271.52 = mnopqrstuv
+l 525.43 = 272.05 = wxyzabcdef
+l 536.95 = 279.11 = ghijklmnopqr
+l 548.47 = 270.83 = stuvwxyzab
+l 559.99 = 230.44 = cdef
+l 490.99 298.97 381.5 = abcdefghijklmnopq
+l 502.51 = 381.51 = abcdefghijklmn
+l 514.03 = 373.05 = opqrstuvwxyz
+l 525.43 = 381.51 = abcdefghijklmn
+l 536.95 = 373.05 = opqrstuvwxyz
+l 548.47 = 334.83 = abcdef
+l 490.99 403.99 495.13 = abcdefghijklmnopqrs
+l 502.51 = 500.73 = abcdefghijklmnop
+l 514.03 = 490.95 = qrstuvwxyzabcd
+l 525.43 = 496.01 = efghijklmnopqrst
+l 536.95 = 480.86 = uvwxyzabcdef
+l 573.67 85.1 133.54 = Separador.
+l 586.75 91.94 186.23 = abcdefghijklmnopqrst
+l 598.27 = 174.48 = abcdefghijklmn
+l 609.67 = 179.72 = opqrstuvwxyzab
+l 621.22 = 174.78 = cdefghijklmnop
+l 632.74 = 178.9 = qrstuvwxyzabcd
+l 644.26 = 100.58 = ef
+l 586.75 198.89 278.95 = abcdefghijklmnab
+l 598.27 = 267.54 = cdefghijklmn
+l 609.67 = 272.97 = opqrstuvwxyz
+l 621.22 = 264.79 = abcdefghijkl
+l 632.74 = 276.96 = mnopqrstuvwx
+l 644.26 = 247.46 = yzabcdef
+l 586.75 292.25 374.78 = abcdefghijklmnopq
+l 598.27 = 374.79 = abcdefghijklmn
+l 609.67 = 380.03 = opqrstuvwxyzab
+l 621.22 = 375.09 = cdefghijklmnop
+l 632.74 = 379.21 = qrstuvwxyzabcd
+l 644.26 = 300.89 = ef
+l 586.75 398.23 489.37 = abcdefghijklmnopqrs
+l 598.27 = 494.97 = abcdefghijklmnop
+l 609.67 = 497.29 = qrstuvwxyzabcdef
+l 621.22 = 492.42 = ghijklmnopqrstuv
+l 632.74 = 461.79 = wxyzabcdef
+l 657.22 91.94 186.23 = abcdefghijklmnopqrst
+l 668.74 = 174.48 = abcdefghijklmn
+l 680.26 = 179.72 = opqrstuvwxyzab
+l 691.78 = 174.78 = cdefghijklmnop
+l 703.18 = 178.9 = qrstuvwxyzabcd
+l 714.7 = 100.58 = ef
+l 657.22 198.89 278.95 = abcdefghijklmnab
+l 668.74 = 267.54 = cdefghijklmn
+l 680.26 = 272.97 = opqrstuvwxyz
+l 691.78 = 264.79 = abcdefghijkl
+l 703.18 = 276.96 = mnopqrstuvwx
+l 714.7 = 247.46 = yzabcdef
+l 657.22 292.25 374.78 = abcdefghijklmnopq
+l 668.74 = 374.79 = abcdefghijklmn
+l 680.26 = 380.03 = opqrstuvwxyzab
+l 691.78 = 375.09 = cdefghijklmnop
+l 703.18 = 379.21 = qrstuvwxyzabcd
+l 714.7 = 300.89 = ef
+l 657.22 398.23 489.37 = abcdefghijklmnopqrs
+l 668.74 = 494.97 = abcdefghijklmnop
+l 680.26 = 497.29 = qrstuvwxyzabcdef
+l 691.78 = 492.42 = ghijklmnopqrstuv
+l 703.18 = 461.79 = wxyzabcdef
+l 727.78 85.1 133.54 = Separador.
+l 740.74 95.54 155.94 = abcdefghijklm
+l 752.26 = 161.44 = abcdefghijkl
+l 763.78 = 158.57 = mnopqrstuv
+l 740.74 185.33 265.39 = abcdefghijklmnab
+l 752.26 = 253.98 = cdefghijklmn
+l 763.78 = 259.41 = opqrstuvwxyz
+l 740.74 284.81 367.34 = abcdefghijklmnopq
+l 752.26 = 367.35 = abcdefghijklmn
+l 763.78 = 372.59 = opqrstuvwxyzab
+l 740.74 395.95 500.97 = abcdefghijklmnopqrsab
+l 752.26 = 501.29 = cdefghijklmnopqrst
+l 763.78 = 492.92 = uvwxyzabcdefghij
+o path 87.02 479.35 87.74 480.07 999999
+o path = = = = =
+o path 87.74 = 197.32 = =
+o path 197.33 = 198.05 = =
+o path = = = = =
+o path 87.02 397.37 87.74 479.35 =
+o path 197.33 = 198.05 = =
+o path 198.77 479.35 287.69 480.07 =
+o path 287.69 = 288.41 = =
+o path = = = = =
+o path = 397.37 = 479.35 =
+o path 289.25 479.35 392.71 480.07 =
+o path 392.71 = 393.43 = =
+@+ 216 2
+o path 394.27 479.35 507.69 480.07 =
+o path 507.7 = 508.42 = =
+@+ 220 2
+o path 87.02 562.15 87.74 562.87 =
+@+ 208 4
+o path 87.02 480.91 87.74 562.15 =
+o path 197.33 = 198.05 = =
+o path 198.77 562.15 287.69 562.87 =
+@+ 215 2
+o path = 480.91 = 562.15 =
+o path 289.25 562.15 392.71 562.87 =
+@+ 219 2
+o path = 480.91 = 562.15 =
+o path 394.27 562.15 507.69 562.87 =
+@+ 223 2
+o path = 480.91 = 562.15 =
+page 595.32 841.92
+l 81.72 95.54 159.11 = wxyzabcdef
+l 93.26 = 166.16 = ghijklmnopqr
+l 104.66 = 157.88 = stuvwxyzab
+l 116.18 = 117.5 = cdef
+l 81.72 185.33 251.23 = abcdefghijkl
+l 93.26 = 263.4 = mnopqrstuvwx
+l 104.66 = 233.9 = yzabcdef
+l 81.72 284.81 367.65 = cdefghijklmnop
+l 93.26 = 371.77 = qrstuvwxyzabcd
+l 104.66 = 293.45 = ef
+l 81.72 395.95 496.77 = klmnopqrstuvwxyz
+l 93.26 = 431.81 = abcdef
+l 129.26 95.54 155.94 = abcdefghijklm
+l 140.66 = 161.44 = abcdefghijkl
+l 152.18 = 158.57 = mnopqrstuv
+l 163.7 = 159.11 = wxyzabcdef
+l 175.22 = 166.16 = ghijklmnopqr
+l 186.74 = 157.88 = stuvwxyzab
+l 198.14 = 117.5 = cdef
+l 129.26 185.33 265.39 = abcdefghijklmnab
+l 140.66 = 253.98 = cdefghijklmn
+l 152.18 = 259.41 = opqrstuvwxyz
+l 163.7 = 251.23 = abcdefghijkl
+l 175.22 = 263.4 = mnopqrstuvwx
+l 186.74 = 233.9 = yzabcdef
+l 129.26 284.81 367.34 = abcdefghijklmnopq
+l 140.66 = 367.35 = abcdefghijklmn
+l 152.18 = 372.59 = opqrstuvwxyzab
+l 163.7 = 367.65 = cdefghijklmnop
+l 175.22 = 371.77 = qrstuvwxyzabcd
+l 186.74 = 293.45 = ef
+l 129.26 395.95 500.97 = abcdefghijklmnopqrsab
+l 140.66 = 501.29 = cdefghijklmnopqrst
+l 152.18 = 492.92 = uvwxyzabcdefghij
+l 163.7 = 496.77 = klmnopqrstuvwxyz
+l 175.22 = 431.81 = abcdef
+l 211.22 85.1 133.54 = Separador.
+l 224.18 96.74 157.14 = abcdefghijklm
+l 235.7 = 162.64 = abcdefghijkl
+l 247.22 = 159.77 = mnopqrstuv
+l 258.74 = 160.31 = wxyzabcdef
+l 270.17 = 167.36 = ghijklmnopqr
+l 281.69 = 159.08 = stuvwxyzab
+l 293.21 = 118.7 = cdef
+l 224.18 185.93 265.99 = abcdefghijklmnab
+l 235.7 = 254.58 = cdefghijklmn
+l 247.22 = 260.01 = opqrstuvwxyz
+l 258.74 = 251.83 = abcdefghijkl
+l 270.17 = 264 = mnopqrstuvwx
+l 281.69 = 234.5 = yzabcdef
+l 224.18 285.05 367.58 = abcdefghijklmnopq
+l 235.7 = 367.59 = abcdefghijklmn
+l 247.22 = 372.83 = opqrstuvwxyzab
+l 258.74 = 367.89 = cdefghijklmnop
+l 270.17 = 372.01 = qrstuvwxyzabcd
+l 281.69 = 293.69 = ef
+l 224.18 395.95 500.97 = abcdefghijklmnopqrsab
+l 235.7 = 501.29 = cdefghijklmnopqrst
+l 247.22 = 492.92 = uvwxyzabcdefghij
+l 258.74 = 496.77 = klmnopqrstuvwxyz
+l 270.17 = 431.81 = abcdef
+l 307.01 96.74 157.14 = abcdefghijklm
+l 318.41 = 162.64 = abcdefghijkl
+l 329.93 = 159.77 = mnopqrstuv
+l 341.45 = 160.31 = wxyzabcdef
+l 352.97 = 167.36 = ghijklmnopqr
+l 364.49 = 159.08 = stuvwxyzab
+l 376.01 = 118.7 = cdef
+l 307.01 185.93 265.99 = abcdefghijklmnab
+l 318.41 = 254.58 = cdefghijklmn
+l 329.93 = 260.01 = opqrstuvwxyz
+l 341.45 = 251.83 = abcdefghijkl
+l 352.97 = 264 = mnopqrstuvwx
+l 364.49 = 234.5 = yzabcdef
+l 307.01 285.05 367.58 = abcdefghijklmnopq
+l 318.41 = 367.59 = abcdefghijklmn
+l 329.93 = 372.83 = opqrstuvwxyzab
+l 341.45 = 367.89 = cdefghijklmnop
+l 352.97 = 372.01 = qrstuvwxyzabcd
+l 364.49 = 293.69 = ef
+l 307.01 395.95 500.97 = abcdefghijklmnopqrsab
+l 318.41 = 501.29 = cdefghijklmnopqrst
+l 329.93 = 492.92 = uvwxyzabcdefghij
+l 341.45 = 496.77 = klmnopqrstuvwxyz
+l 352.97 = 431.81 = abcdef
+l 389.69 85.1 133.54 = Separador.
+l 405.17 98.06 158.46 = abcdefghijklm
+l 416.69 = 163.96 = abcdefghijkl
+l 428.21 = 161.09 = mnopqrstuv
+l 439.75 = 161.63 = wxyzabcdef
+l 451.27 = 156.46 = ghijklmnop
+l 462.67 = 158.35 = qrstuvwxyz
+l 474.19 = 133.92 = abcdef
+l 405.17 187.61 253.5 = abcdefghijklmn
+l 416.69 = 253.51 = abcdefghijkl
+l 428.21 = 265.68 = mnopqrstuvwx
+l 439.75 = 256.28 = yzabcdefghij
+l 451.27 = 260.73 = klmnopqrstuv
+l 462.67 = 251.17 = wxyzabcdef
+l 405.17 285.89 368.42 = abcdefghijklmnopq
+l 416.69 = 368.43 = abcdefghijklmn
+l 428.21 = 373.67 = opqrstuvwxyzab
+l 439.75 = 368.73 = cdefghijklmnop
+l 451.27 = 372.85 = qrstuvwxyzabcd
+l 462.67 = 294.53 = ef
+l 405.17 396.91 488.05 = abcdefghijklmnopqrs
+l 416.69 = 493.65 = abcdefghijklmnop
+l 428.21 = 495.97 = qrstuvwxyzabcdef
+l 439.75 = 491.1 = ghijklmnopqrstuv
+l 451.27 = 460.47 = wxyzabcdef
+l 489.67 98.06 158.46 = abcdefghijklm
+l 501.19 = 163.96 = abcdefghijkl
+l 512.71 = 161.09 = mnopqrstuv
+l 524.23 = 161.63 = wxyzabcdef
+l 535.75 = 156.46 = ghijklmnop
+l 547.27 = 158.35 = qrstuvwxyz
+l 558.67 = 133.92 = abcdef
+l 489.67 187.61 253.5 = abcdefghijklmn
+l 501.19 = 253.51 = abcdefghijkl
+l 512.71 = 265.68 = mnopqrstuvwx
+l 524.23 = 256.28 = yzabcdefghij
+l 535.75 = 260.73 = klmnopqrstuv
+l 547.27 = 251.17 = wxyzabcdef
+l 489.67 285.89 368.42 = abcdefghijklmnopq
+l 501.19 = 368.43 = abcdefghijklmn
+l 512.71 = 373.67 = opqrstuvwxyzab
+l 524.23 = 368.73 = cdefghijklmnop
+l 535.75 = 372.85 = qrstuvwxyzabcd
+l 547.27 = 294.53 = ef
+l 489.67 396.91 488.05 = abcdefghijklmnopqrs
+l 501.19 = 493.65 = abcdefghijklmnop
+l 512.71 = 495.97 = qrstuvwxyzabcdef
+l 524.23 = 491.1 = ghijklmnopqrstuv
+l 535.75 = 460.47 = wxyzabcdef
+l 574.27 85.1 133.54 = Separador.
+l 587.23 96.74 157.76 = abcdefghijklmab
+l 598.63 = 153 = cdefghijklmn
+l 610.15 = 157.52 = opqrstuvwxyz
+l 621.7 = 150.75 = abcdefghijkl
+l 633.1 = 160.86 = mnopqrstuvwx
+l 644.62 = 136.59 = yzabcdef
+l 587.23 181.22 261.28 = abcdefghijklmnab
+l 598.75 = 264.06 = cdefghijklmnop
+l 610.27 = 255.2 = qrstuvwxyzab
+l 621.7 = 264.06 = cdefghijklmnop
+l 633.22 = 255.2 = qrstuvwxyzab
+l 644.74 = 203.17 = cdef
+l 587.23 282.17 364.7 = abcdefghijklmnopq
+l 598.75 = 364.71 = abcdefghijklmn
+l 610.27 = 369.95 = opqrstuvwxyzab
+l 621.7 = 365.01 = cdefghijklmnop
+l 633.22 = 369.13 = qrstuvwxyzabcd
+l 644.74 = 290.81 = ef
+l 587.23 394.27 499.29 = abcdefghijklmnopqrsab
+l 598.75 = 499.61 = cdefghijklmnopqrst
+l 610.27 = 491.24 = uvwxyzabcdefghij
+l 621.7 = 495.09 = klmnopqrstuvwxyz
+l 633.22 = 430.13 = abcdef
+l 658.42 96.74 157.76 = abcdefghijklmab
+l 669.94 = 153 = cdefghijklmn
+l 681.46 = 157.52 = opqrstuvwxyz
+l 692.86 = 150.75 = abcdefghijkl
+l 704.38 = 160.86 = mnopqrstuvwx
+l 715.9 = 136.59 = yzabcdef
+l 658.54 181.22 261.28 = abcdefghijklmnab
+l 669.94 = 264.06 = cdefghijklmnop
+l 681.46 = 255.2 = qrstuvwxyzab
+l 692.98 = 264.06 = cdefghijklmnop
+l 704.5 = 255.2 = qrstuvwxyzab
+l 716.02 = 203.17 = cdef
+l 658.54 282.17 364.7 = abcdefghijklmnopq
+l 669.94 = 364.71 = abcdefghijklmn
+l 681.46 = 369.95 = opqrstuvwxyzab
+l 692.98 = 365.01 = cdefghijklmnop
+l 704.5 = 369.13 = qrstuvwxyzabcd
+l 716.02 = 290.81 = ef
+l 658.54 394.27 499.29 = abcdefghijklmnopqrsab
+l 669.94 = 499.61 = cdefghijklmnopqrst
+l 681.46 = 491.24 = uvwxyzabcdefghij
+l 692.98 = 495.09 = klmnopqrstuvwxyz
+l 704.5 = 430.13 = abcdef
+l 729.7 85.1 133.54 = Separador.
+o path 87.02 295.37 87.74 296.09 999999
+o path = = = = =
+o path 87.74 = 174.74 = =
+o path 174.74 = 175.46 = =
+o path = = = = =
+o path 87.02 213.39 87.74 295.37 =
+o path 174.74 = 175.46 = =
+o path 176.18 295.37 273.88 296.09 =
+o path 273.89 = 274.61 = =
+o path = = = = =
+o path = 213.39 = 295.37 =
+o path 275.33 295.37 384.79 296.09 =
+o path 384.79 = 385.51 = =
+@+ 437 2
+o path 386.23 295.37 507.69 296.09 =
+@+ 242 2
+o path = 213.39 = 295.37 =
+o path 87.02 378.05 87.74 378.77 =
+@+ 429 4
+o path 87.02 296.93 87.74 378.05 =
+o path 174.74 = 175.46 = =
+o path 176.18 378.05 273.88 378.77 =
+@+ 436 2
+o path = 296.93 = 378.05 =
+o path 275.33 378.05 384.79 378.77 =
+@+ 440 2
+o path = 296.93 = 378.05 =
+o path 386.23 378.05 507.69 378.77 =
+@+ 444 2
+o path = 296.93 = 378.05 =
+o path 87.02 646.9 87.74 647.62 =
+o path = = = = =
+o path 87.74 = 170.06 = =
+o path 170.06 = 170.78 = =
+o path = = = = =
+o path 87.02 576.44 87.74 646.9 =
+o path 170.06 = 170.78 = =
+o path 171.5 646.9 270.88 647.62 =
+o path 270.89 = 271.61 = =
+o path = = = = =
+o path = 576.44 = 646.9 =
+o path 272.45 646.9 383.11 647.62 =
+o path 383.11 = 383.83 = =
+@+ 475 2
+o path 384.55 646.9 507.69 647.62 =
+@+ 463 2
+o path = 576.44 = 646.9 =
+o path 87.02 718.06 87.74 718.78 =
+@+ 467 4
+o path 87.02 648.46 87.74 718.06 =
+o path 170.06 = 170.78 = =
+o path 171.5 718.06 270.88 718.78 =
+@+ 474 2
+o path = 648.46 = 718.06 =
+o path 272.45 718.06 383.11 718.78 =
+@+ 478 2
+o path = 648.46 = 718.06 =
+o path 384.55 718.06 507.69 718.78 =
+@+ 482 2
+o path = 648.46 = 718.06 =

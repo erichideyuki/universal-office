@@ -1,0 +1,57 @@
+uo-corpus 1
+
+=== FREQUENCY
+--- !cases
+1	=FREQUENCY(FALSE,{1;2})	{0;0;0}
+2	=FREQUENCY(TRUE,{1;2})	{0;0;0}
+3	=FREQUENCY({TRUE;1;FALSE;2},{1;2})	{1;1;0}
+4	=FREQUENCY("1",{1;2})	{0;0;0}
+5	=FREQUENCY({"1";1},{1;2})	{1;0;0}
+6	=FREQUENCY({1;2;3},{TRUE;2})	{2;1}
+7	=FREQUENCY({1;2;3},"2")	{0;3}
+8	=FREQUENCY({1;2;3},FALSE)	{0;3}
+9	=FREQUENCY("",{1;2})	{0;0;0}
+10	=FREQUENCY(IFERROR(1/0,""),{1;2})	{0;0;0}
+:cells	A1:A4	TRUE;1;"2";2
+12	=FREQUENCY(A1:A4,{1;2})	{1;1;0}
+
+=== SUM
+--- !cases
+11	=SUM(FREQUENCY(IF(FALSE,1),{1;2}))	0
+
+=== MODE
+--- !cases
+13	=MODE(1.1,"1.1","1",1)	#N/A
+14	=MODE(1,"1",2,3)	#N/A
+15	=MODE(1,"1",1)	1
+16	=MODE(1,1,"x")	1
+17	=MODE(1,TRUE,1)	1
+18	=MODE(1,1,TRUE)	1
+:cells	B1	1
+19	=MODE(2,2,A1)	#VALUE!
+20	=MODE(2,A1,2)	#VALUE!
+21	=MODE(A1,2,2)	#VALUE!
+:cells	A1	2	A3	2
+22	=MODE(A1:A3)	2
+23	=MODE(A1,A2,A3)	#VALUE!
+:cells+	A3	3
+24	=MODE(2,A1,A3)	2
+:cells
+30	=MODE(1,1,TRUE,TRUE)	1
+:cells	A1	"x"
+31	=MODE(A1,2,2)	2
+:cells	A1	TRUE
+32	=MODE(A1,2,2)	2
+
+=== MODE.SNGL
+--- !cases
+25	=MODE.SNGL(1,"1",1)	1
+26	=MODE.SNGL(1,1,"x")	1
+:cells	B1	1
+27	=MODE.SNGL(2,2,A1)	#VALUE!
+
+=== MODE.MULT
+--- !cases
+28	=MODE.MULT(1,"1",1)	1
+:cells	B1	1
+29	=MODE.MULT(2,2,A1)	#VALUE!

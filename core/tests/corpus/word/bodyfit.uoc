@@ -1,0 +1,1389 @@
+uo-corpus 1
+
+=== bf-cf-s4896
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 5 0
+<w:pPr>
+<w:spacing w:before="4896"/>
+</w:pPr>
+@@ 6 1
+<w:t xml:space="preserve">primeira Hxg</w:t>
+@@ 9 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblCellMar>
+<w:top w:w="0" w:type="dxa"/>
+<w:left w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">linha 3 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">linha 4 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">linha 5 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">linha 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 35 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">depois Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 325.97 85.1 146.91 11.04 primeiraHxg
+l 338.69 = 139.44 = linha1Hxg
+l 351.29 = = = linha2Hxg
+l 364.01 = = = linha3Hxg
+l 376.61 = = = linha4Hxg
+l 389.21 = = = linha5Hxg
+l 401.93 = = = linha6Hxg
+l 414.53 = = = linha7Hxg
+l 427.25 = = = linha8Hxg
+l 439.87 = = = linha9Hxg
+l 452.47 = 145.56 = linha10Hxg
+l 465.19 = = = linha11Hxg
+l 477.79 = = = linha12Hxg
+l 490.51 = = = linha13Hxg
+l 503.11 = = = linha14Hxg
+l 515.83 = = = linha15Hxg
+l 528.43 = = = linha16Hxg
+l 541.03 = = = linha17Hxg
+l 553.75 = = = linha18Hxg
+l 566.35 = = = linha19Hxg
+l 579.07 = = = linha20Hxg
+l 591.67 = = = linha21Hxg
+l 604.27 = = = linha22Hxg
+l 616.99 = = = linha23Hxg
+l 629.62 = = = linha24Hxg
+l 642.34 = = = linha25Hxg
+l 654.94 = = = linha26Hxg
+l 667.54 = = = linha27Hxg
+l 680.26 = = = linha28Hxg
+l 692.86 = = = linha29Hxg
+l 705.58 = = = linha30Hxg
+l 718.18 = = = linha31Hxg
+l 730.78 = = = linha32Hxg
+l 743.5 = = = linha33Hxg
+l 756.1 = = = linha34Hxg
+l 768.82 = = = linha35Hxg
+page 595.32 841.92
+l 81.12 = 139.45 = depoisHxg
+
+=== bf-cf-s4897
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-cf-s4896
+@@ 6 1
+<w:spacing w:before="4897"/>
+--- !office < bf-cf-s4896
+@@ 3 1
+l 326.09 85.1 146.91 11.04 primeiraHxg
+@@ 5 1
+l 351.41 = = = linha2Hxg
+@@ 8 1
+l 389.33 = = = linha5Hxg
+@@ 10 1
+l 414.65 = = = linha7Hxg
+@@ 12 2
+l 439.99 = = = linha9Hxg
+l 452.59 = 145.56 = linha10Hxg
+@@ 15 1
+l 477.91 = = = linha12Hxg
+@@ 17 1
+l 503.23 = = = linha14Hxg
+@@ 20 1
+l 541.15 = = = linha17Hxg
+@@ 22 1
+l 566.47 = = = linha19Hxg
+@@ 25 1
+l 604.39 = = = linha22Hxg
+@@ 27 1
+l 629.74 = = = linha24Hxg
+@@ 30 1
+l 667.66 = = = linha27Hxg
+@@ 32 1
+l 692.98 = = = linha29Hxg
+@@ 35 1
+l 730.9 = = = linha32Hxg
+@@ 37 2
+l 756.22 = = = linha34Hxg
+@@ 40 1
+l 81.12 = = = linha35Hxg
+l 93.86 = 139.45 = depoisHxg
+
+=== bf-f-s220
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">rodape 1 Hxg</w:t>
+</w:r>
+</w:p>
+@+ 3 5
+<w:t xml:space="preserve">rodape 2 Hxg</w:t>
+@+ 9 7
+<w:t xml:space="preserve">rodape 3 Hxg</w:t>
+@+ 17 7
+<w:t xml:space="preserve">rodape 4 Hxg</w:t>
+@+ 25 7
+<w:t xml:space="preserve">rodape 5 Hxg</w:t>
+@+ 33 7
+<w:t xml:space="preserve">rodape 6 Hxg</w:t>
+@+ 41 7
+<w:t xml:space="preserve">rodape 7 Hxg</w:t>
+@+ 49 7
+<w:t xml:space="preserve">rodape 8 Hxg</w:t>
+@+ 57 7
+<w:t xml:space="preserve">rodape 9 Hxg</w:t>
+@+ 65 7
+<w:t xml:space="preserve">rodape 10 Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-cf-s4897
+@@ 6 1
+<w:spacing w:before="220"/>
+@@ 12 18
+@@ 205 3
+@@ 210 1
+<w:t xml:space="preserve">linha 36 Hxg</w:t>
+@@ 213 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">linha 37 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 38 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 39 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 40 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 41 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 42 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 43 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 44 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 45 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 46 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 47 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 48 Hxg</w:t>
+@+ 198 4
+<w:t xml:space="preserve">linha 49 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 214 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+--- !office
+look
+page 595.32 841.92
+l 722.14 85.1 132.68 8.04 rodape1Hxg
+l 731.38 = = = rodape2Hxg
+l 740.5 = = = rodape3Hxg
+l 749.74 = = = rodape4Hxg
+l 758.98 = = = rodape5Hxg
+l 768.1 = = = rodape6Hxg
+l 777.34 = = = rodape7Hxg
+l 786.58 = = = rodape8Hxg
+l 795.72 = = = rodape9Hxg
+l 804.96 = 137.11 = rodape10Hxg
+l 92.18 = 146.91 11.04 primeiraHxg
+l 104.78 = 139.44 = linha1Hxg
+l 117.5 = = = linha2Hxg
+l 130.1 = = = linha3Hxg
+l 142.82 = = = linha4Hxg
+l 155.42 = = = linha5Hxg
+l 168.14 = = = linha6Hxg
+l 180.74 = = = linha7Hxg
+l 193.34 = = = linha8Hxg
+l 206.06 = = = linha9Hxg
+l 218.66 = 145.56 = linha10Hxg
+l 231.38 = = = linha11Hxg
+l 243.98 = = = linha12Hxg
+l 256.58 = = = linha13Hxg
+l 269.33 = = = linha14Hxg
+l 281.93 = = = linha15Hxg
+l 294.65 = = = linha16Hxg
+l 307.25 = = = linha17Hxg
+l 319.85 = = = linha18Hxg
+l 332.57 = = = linha19Hxg
+l 345.17 = = = linha20Hxg
+l 357.89 = = = linha21Hxg
+l 370.49 = = = linha22Hxg
+l 383.09 = = = linha23Hxg
+l 395.81 = = = linha24Hxg
+l 408.41 = = = linha25Hxg
+l 421.13 = = = linha26Hxg
+l 433.73 = = = linha27Hxg
+l 446.47 = = = linha28Hxg
+l 459.07 = = = linha29Hxg
+l 471.67 = = = linha30Hxg
+l 484.39 = = = linha31Hxg
+l 496.99 = = = linha32Hxg
+l 509.71 = = = linha33Hxg
+l 522.31 = = = linha34Hxg
+l 534.91 = = = linha35Hxg
+l 547.63 = = = linha36Hxg
+l 560.23 = = = linha37Hxg
+l 572.95 = = = linha38Hxg
+l 585.55 = = = linha39Hxg
+l 598.15 = = = linha40Hxg
+l 610.87 = = = linha41Hxg
+l 623.5 = = = linha42Hxg
+l 636.22 = = = linha43Hxg
+l 648.82 = = = linha44Hxg
+l 661.42 = = = linha45Hxg
+l 674.14 = = = linha46Hxg
+l 686.74 = = = linha47Hxg
+l 699.46 = = = linha48Hxg
+l 712.06 = = = linha49Hxg
+
+=== bf-f-s221
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s220
+@@ 6 1
+<w:spacing w:before="221"/>
+--- !office < bf-f-s220
+@@ 14 1
+l 104.9 = 139.44 = linha1Hxg
+@@ 16 1
+l 130.22 = = = linha3Hxg
+@@ 18 1
+l 155.54 = = = linha5Hxg
+@@ 21 1
+l 193.46 = = = linha8Hxg
+@@ 23 1
+l 218.78 = 145.56 = linha10Hxg
+@@ 26 1
+l 256.7 = = = linha13Hxg
+@@ 28 1
+l 282.05 = = = linha15Hxg
+@@ 31 1
+l 319.97 = = = linha18Hxg
+@@ 33 1
+l 345.29 = = = linha20Hxg
+@@ 36 1
+l 383.21 = = = linha23Hxg
+@@ 38 1
+l 408.53 = = = linha25Hxg
+@@ 40 1
+l 433.85 = = = linha27Hxg
+@@ 43 1
+l 471.79 = = = linha30Hxg
+@@ 45 1
+l 497.11 = = = linha32Hxg
+@@ 48 1
+l 535.03 = = = linha35Hxg
+@@ 50 1
+l 560.35 = = = linha37Hxg
+@@ 53 1
+l 598.27 = = = linha40Hxg
+@@ 55 1
+l 623.62 = = = linha42Hxg
+@@ 58 1
+l 661.54 = = = linha45Hxg
+@@ 60 1
+l 686.86 = = = linha47Hxg
+
+=== bf-f-s222
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s221
+@@ 6 1
+<w:spacing w:before="222"/>
+--- !office < bf-f-s221
+@@ 13 1
+l 92.3 = 146.91 11.04 primeiraHxg
+@@ 15 1
+l 117.62 = = = linha2Hxg
+@@ 17 1
+l 142.94 = = = linha4Hxg
+@@ 20 1
+l 180.86 = = = linha7Hxg
+@@ 22 1
+l 206.18 = = = linha9Hxg
+@@ 25 1
+l 244.1 = = = linha12Hxg
+@@ 27 1
+l 269.45 = = = linha14Hxg
+@@ 30 1
+l 307.37 = = = linha17Hxg
+@@ 32 1
+l 332.69 = = = linha19Hxg
+@@ 35 1
+l 370.61 = = = linha22Hxg
+@@ 37 1
+l 395.93 = = = linha24Hxg
+@@ 39 1
+l 421.25 = = = linha26Hxg
+@@ 42 1
+l 459.19 = = = linha29Hxg
+@@ 44 1
+l 484.51 = = = linha31Hxg
+@@ 47 1
+l 522.43 = = = linha34Hxg
+@@ 49 1
+l 547.75 = = = linha36Hxg
+@@ 52 1
+l 585.67 = = = linha39Hxg
+@@ 54 1
+l 610.99 = = = linha41Hxg
+@@ 57 1
+l 648.94 = = = linha44Hxg
+@@ 59 1
+l 674.26 = = = linha46Hxg
+@@ 62 1
+l 712.18 = = = linha49Hxg
+
+=== bf-f-s223
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s222
+@@ 6 1
+<w:spacing w:before="223"/>
+--- !office < bf-f-s222
+@@ 14 1
+l 105.02 = 139.44 = linha1Hxg
+@@ 16 1
+l 130.34 = = = linha3Hxg
+@@ 19 1
+l 168.26 = = = linha6Hxg
+@@ 21 1
+l 193.58 = = = linha8Hxg
+@@ 24 1
+l 231.5 = = = linha11Hxg
+@@ 26 1
+l 256.82 = = = linha13Hxg
+@@ 29 1
+l 294.77 = = = linha16Hxg
+@@ 31 1
+l 320.09 = = = linha18Hxg
+@@ 34 1
+l 358.01 = = = linha21Hxg
+@@ 36 1
+l 383.33 = = = linha23Hxg
+@@ 38 1
+l 408.65 = = = linha25Hxg
+@@ 41 1
+l 446.59 = = = linha28Hxg
+@@ 43 1
+l 471.91 = = = linha30Hxg
+@@ 46 1
+l 509.83 = = = linha33Hxg
+@@ 48 1
+l 535.15 = = = linha35Hxg
+@@ 51 1
+l 573.07 = = = linha38Hxg
+@@ 53 1
+l 598.39 = = = linha40Hxg
+@@ 56 1
+l 636.34 = = = linha43Hxg
+@@ 58 1
+l 661.66 = = = linha45Hxg
+@@ 61 1
+l 699.58 = = = linha48Hxg
+
+=== bf-f-s224
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s223
+@@ 6 1
+<w:spacing w:before="224"/>
+--- !office < bf-f-s223
+@@ 13 1
+l 92.42 = 146.91 11.04 primeiraHxg
+@@ 15 1
+l 117.74 = = = linha2Hxg
+@@ 18 1
+l 155.66 = = = linha5Hxg
+@@ 20 1
+l 180.98 = = = linha7Hxg
+@@ 23 1
+l 218.9 = 145.56 = linha10Hxg
+@@ 25 1
+l 244.22 = = = linha12Hxg
+@@ 28 1
+l 282.17 = = = linha15Hxg
+@@ 30 1
+l 307.49 = = = linha17Hxg
+@@ 33 1
+l 345.41 = = = linha20Hxg
+@@ 35 1
+l 370.73 = = = linha22Hxg
+@@ 37 1
+l 396.05 = = = linha24Hxg
+@@ 40 1
+l 433.97 = = = linha27Hxg
+@@ 42 1
+l 459.31 = = = linha29Hxg
+@@ 45 1
+l 497.23 = = = linha32Hxg
+@@ 47 1
+l 522.55 = = = linha34Hxg
+@@ 50 1
+l 560.47 = = = linha37Hxg
+@@ 52 1
+l 585.79 = = = linha39Hxg
+@@ 55 1
+l 623.74 = = = linha42Hxg
+@@ 57 1
+l 649.06 = = = linha44Hxg
+@@ 59 2
+l 674.38 = = = linha46Hxg
+l 686.98 = = = linha47Hxg
+@@ 62 1
+l 712.3 = = = linha49Hxg
+
+=== bf-f-s225
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s224
+@@ 6 1
+<w:spacing w:before="225"/>
+--- !office < bf-f-s224
+@@ 14 1
+l 105.14 = 139.44 = linha1Hxg
+@@ 17 1
+l 143.06 = = = linha4Hxg
+@@ 19 1
+l 168.38 = = = linha6Hxg
+@@ 22 1
+l 206.3 = = = linha9Hxg
+@@ 24 1
+l 231.62 = = = linha11Hxg
+@@ 27 1
+l 269.57 = = = linha14Hxg
+@@ 29 1
+l 294.89 = = = linha16Hxg
+@@ 31 2
+l 320.21 = = = linha18Hxg
+l 332.81 = = = linha19Hxg
+@@ 34 1
+l 358.13 = = = linha21Hxg
+@@ 36 1
+l 383.45 = = = linha23Hxg
+@@ 39 1
+l 421.37 = = = linha26Hxg
+@@ 41 1
+l 446.71 = = = linha28Hxg
+@@ 44 1
+l 484.63 = = = linha31Hxg
+@@ 46 1
+l 509.95 = = = linha33Hxg
+@@ 49 1
+l 547.87 = = = linha36Hxg
+@@ 51 1
+l 573.19 = = = linha38Hxg
+@@ 54 1
+l 611.11 = = = linha41Hxg
+@@ 56 1
+l 636.46 = = = linha43Hxg
+@@ 58 1
+l 661.78 = = = linha45Hxg
+@@ 61 2
+l 699.7 = = = linha48Hxg
+page 595.32 841.92
+l 722.14 = 132.68 8.04 rodape1Hxg
+@+ 4 9
+l 81.12 = 145.56 11.04 linha49Hxg
+
+=== bf-f-s226
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s225
+@@ 6 1
+<w:spacing w:before="226"/>
+--- !office < bf-f-s225
+@@ 13 1
+l 92.54 = 146.91 11.04 primeiraHxg
+@@ 16 1
+l 130.46 = = = linha3Hxg
+@@ 18 1
+l 155.78 = = = linha5Hxg
+@@ 21 1
+l 193.7 = = = linha8Hxg
+@@ 23 1
+l 219.02 = 145.56 = linha10Hxg
+@@ 26 1
+l 256.94 = = = linha13Hxg
+@@ 28 1
+l 282.29 = = = linha15Hxg
+@@ 30 1
+l 307.61 = = = linha17Hxg
+@@ 33 1
+l 345.53 = = = linha20Hxg
+@@ 35 1
+l 370.85 = = = linha22Hxg
+@@ 38 1
+l 408.77 = = = linha25Hxg
+@@ 40 1
+l 434.09 = = = linha27Hxg
+@@ 43 1
+l 472.03 = = = linha30Hxg
+@@ 45 1
+l 497.35 = = = linha32Hxg
+@@ 48 1
+l 535.27 = = = linha35Hxg
+@@ 50 1
+l 560.59 = = = linha37Hxg
+@@ 53 1
+l 598.51 = = = linha40Hxg
+@@ 55 1
+l 623.86 = = = linha42Hxg
+@@ 57 1
+l 649.18 = = = linha44Hxg
+@@ 60 1
+l 687.1 = = = linha47Hxg
+
+=== bf-f-s227
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s226
+@@ 6 1
+<w:spacing w:before="227"/>
+--- !office < bf-f-s226
+@@ 15 1
+l 117.86 = = = linha2Hxg
+@@ 17 1
+l 143.18 = = = linha4Hxg
+@@ 20 1
+l 181.1 = = = linha7Hxg
+@@ 22 1
+l 206.42 = = = linha9Hxg
+@@ 25 1
+l 244.34 = = = linha12Hxg
+@@ 27 1
+l 269.69 = = = linha14Hxg
+@@ 29 1
+l 295.01 = = = linha16Hxg
+@@ 32 1
+l 332.93 = = = linha19Hxg
+@@ 34 1
+l 358.25 = = = linha21Hxg
+@@ 37 1
+l 396.17 = = = linha24Hxg
+@@ 39 1
+l 421.49 = = = linha26Hxg
+@@ 42 1
+l 459.43 = = = linha29Hxg
+@@ 44 1
+l 484.75 = = = linha31Hxg
+@@ 47 1
+l 522.67 = = = linha34Hxg
+@@ 49 1
+l 547.99 = = = linha36Hxg
+@@ 52 1
+l 585.91 = = = linha39Hxg
+@@ 54 1
+l 611.23 = = = linha41Hxg
+@@ 56 1
+l 636.58 = = = linha43Hxg
+@@ 59 1
+l 674.5 = = = linha46Hxg
+@@ 61 1
+l 699.82 = = = linha48Hxg
+
+=== bf-f-s228
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s227
+@@ 6 1
+<w:spacing w:before="228"/>
+--- !office < bf-f-s227
+@@ 14 1
+l 105.26 = 139.44 = linha1Hxg
+@@ 16 1
+l 130.58 = = = linha3Hxg
+@@ 19 1
+l 168.5 = = = linha6Hxg
+@@ 21 1
+l 193.82 = = = linha8Hxg
+@@ 24 1
+l 231.74 = = = linha11Hxg
+@@ 26 1
+l 257.06 = = = linha13Hxg
+@@ 28 1
+l 282.41 = = = linha15Hxg
+@@ 31 1
+l 320.33 = = = linha18Hxg
+@@ 33 1
+l 345.65 = = = linha20Hxg
+@@ 36 1
+l 383.57 = = = linha23Hxg
+@@ 38 1
+l 408.89 = = = linha25Hxg
+@@ 41 1
+l 446.83 = = = linha28Hxg
+@@ 43 1
+l 472.15 = = = linha30Hxg
+@@ 46 1
+l 510.07 = = = linha33Hxg
+@@ 48 1
+l 535.39 = = = linha35Hxg
+@@ 50 2
+l 560.71 = = = linha37Hxg
+l 573.31 = = = linha38Hxg
+@@ 53 1
+l 598.63 = = = linha40Hxg
+@@ 55 1
+l 623.98 = = = linha42Hxg
+@@ 58 1
+l 661.9 = = = linha45Hxg
+@@ 60 1
+l 687.22 = = = linha47Hxg
+
+=== bf-ff-s5030
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s228
+@@ 6 1
+<w:spacing w:before="5030"/>
+@@ 160 95
+--- !office
+look
+page 595.32 841.92
+l 722.14 85.1 132.68 8.04 rodape1Hxg
+l 731.38 = = = rodape2Hxg
+l 740.5 = = = rodape3Hxg
+l 749.74 = = = rodape4Hxg
+l 758.98 = = = rodape5Hxg
+l 768.1 = = = rodape6Hxg
+l 777.34 = = = rodape7Hxg
+l 786.58 = = = rodape8Hxg
+l 795.72 = = = rodape9Hxg
+l 804.96 = 137.11 = rodape10Hxg
+l 332.69 = 146.91 11.04 primeiraHxg
+l 345.41 = 139.44 = linha1Hxg
+l 358.01 = = = linha2Hxg
+l 370.61 = = = linha3Hxg
+l 383.33 = = = linha4Hxg
+l 395.93 = = = linha5Hxg
+l 408.65 = = = linha6Hxg
+l 421.25 = = = linha7Hxg
+l 433.97 = = = linha8Hxg
+l 446.59 = = = linha9Hxg
+l 459.19 = 145.56 = linha10Hxg
+l 471.91 = = = linha11Hxg
+l 484.51 = = = linha12Hxg
+l 497.23 = = = linha13Hxg
+l 509.83 = = = linha14Hxg
+l 522.43 = = = linha15Hxg
+l 535.15 = = = linha16Hxg
+l 547.75 = = = linha17Hxg
+l 560.47 = = = linha18Hxg
+l 573.07 = = = linha19Hxg
+l 585.67 = = = linha20Hxg
+l 598.39 = = = linha21Hxg
+l 610.99 = = = linha22Hxg
+l 623.74 = = = linha23Hxg
+l 636.34 = = = linha24Hxg
+l 648.94 = = = linha25Hxg
+l 661.66 = = = linha26Hxg
+l 674.26 = = = linha27Hxg
+l 686.98 = = = linha28Hxg
+l 699.58 = = = linha29Hxg
+l 712.18 = = = linha30Hxg
+
+=== bf-ff-s5031
+--- word/footerdefault.xml = bf-f-s220
+--- word/_rels/footerdefault.xml.rels = bf-f-s220
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-ff-s5030
+@@ 6 1
+<w:spacing w:before="5031"/>
+--- !office < bf-ff-s5030
+@@ 13 1
+l 332.81 = 146.91 11.04 primeiraHxg
+@@ 16 1
+l 370.73 = = = linha3Hxg
+@@ 18 1
+l 396.05 = = = linha5Hxg
+@@ 20 1
+l 421.37 = = = linha7Hxg
+@@ 23 1
+l 459.31 = 145.56 = linha10Hxg
+@@ 25 1
+l 484.63 = = = linha12Hxg
+@@ 28 1
+l 522.55 = = = linha15Hxg
+@@ 30 1
+l 547.87 = = = linha17Hxg
+@@ 33 1
+l 585.79 = = = linha20Hxg
+@@ 35 1
+l 611.11 = = = linha22Hxg
+@@ 38 1
+l 649.06 = = = linha25Hxg
+@@ 40 1
+l 674.38 = = = linha27Hxg
+@@ 43 1
+page 595.32 841.92
+l 722.14 = 132.68 8.04 rodape1Hxg
+@+ 4 9
+l 81.12 = 145.56 11.04 linha30Hxg
+
+=== bf-m-s86
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-f-s228
+@@ 6 1
+<w:spacing w:before="86"/>
+@@ 257 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">linha 50 Hxg</w:t>
+@+ 250 4
+<w:t xml:space="preserve">linha 51 Hxg</w:t>
+@+ 250 4
+<w:t xml:space="preserve">linha 52 Hxg</w:t>
+@+ 250 4
+<w:t xml:space="preserve">linha 53 Hxg</w:t>
+@+ 250 4
+<w:t xml:space="preserve">linha 54 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 258 1
+--- !office
+look
+page 595.32 841.92
+l 85.46 85.1 146.91 11.04 primeiraHxg
+l 98.18 = 139.44 = linha1Hxg
+l 110.78 = = = linha2Hxg
+l 123.38 = = = linha3Hxg
+l 136.1 = = = linha4Hxg
+l 148.7 = = = linha5Hxg
+l 161.42 = = = linha6Hxg
+l 174.02 = = = linha7Hxg
+l 186.74 = = = linha8Hxg
+l 199.34 = = = linha9Hxg
+l 211.94 = 145.56 = linha10Hxg
+l 224.66 = = = linha11Hxg
+l 237.26 = = = linha12Hxg
+l 249.98 = = = linha13Hxg
+l 262.61 = = = linha14Hxg
+l 275.21 = = = linha15Hxg
+l 287.93 = = = linha16Hxg
+l 300.53 = = = linha17Hxg
+l 313.25 = = = linha18Hxg
+l 325.85 = = = linha19Hxg
+l 338.45 = = = linha20Hxg
+l 351.17 = = = linha21Hxg
+l 363.77 = = = linha22Hxg
+l 376.49 = = = linha23Hxg
+l 389.09 = = = linha24Hxg
+l 401.69 = = = linha25Hxg
+l 414.41 = = = linha26Hxg
+l 427.01 = = = linha27Hxg
+l 439.75 = = = linha28Hxg
+l 452.35 = = = linha29Hxg
+l 464.95 = = = linha30Hxg
+l 477.67 = = = linha31Hxg
+l 490.27 = = = linha32Hxg
+l 502.99 = = = linha33Hxg
+l 515.59 = = = linha34Hxg
+l 528.31 = = = linha35Hxg
+l 540.91 = = = linha36Hxg
+l 553.51 = = = linha37Hxg
+l 566.23 = = = linha38Hxg
+l 578.83 = = = linha39Hxg
+l 591.55 = = = linha40Hxg
+l 604.15 = = = linha41Hxg
+l 616.75 = = = linha42Hxg
+l 629.5 = = = linha43Hxg
+l 642.1 = = = linha44Hxg
+l 654.82 = = = linha45Hxg
+l 667.42 = = = linha46Hxg
+l 680.02 = = = linha47Hxg
+l 692.74 = = = linha48Hxg
+l 705.34 = = = linha49Hxg
+l 718.06 = = = linha50Hxg
+l 730.66 = = = linha51Hxg
+l 743.26 = = = linha52Hxg
+l 755.98 = = = linha53Hxg
+l 768.58 = = = linha54Hxg
+
+=== bf-m-s87
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-m-s86
+@@ 6 1
+<w:spacing w:before="87"/>
+--- !office < bf-m-s86
+@@ 3 1
+l 85.58 85.1 146.91 11.04 primeiraHxg
+@@ 6 1
+l 123.5 = = = linha3Hxg
+@@ 8 1
+l 148.82 = = = linha5Hxg
+@@ 10 1
+l 174.14 = = = linha7Hxg
+@@ 13 1
+l 212.06 = 145.56 = linha10Hxg
+@@ 15 1
+l 237.38 = = = linha12Hxg
+@@ 18 1
+l 275.33 = = = linha15Hxg
+@@ 20 1
+l 300.65 = = = linha17Hxg
+@@ 23 1
+l 338.57 = = = linha20Hxg
+@@ 25 1
+l 363.89 = = = linha22Hxg
+@@ 28 1
+l 401.81 = = = linha25Hxg
+@@ 30 1
+l 427.13 = = = linha27Hxg
+@@ 33 1
+l 465.07 = = = linha30Hxg
+@@ 35 1
+l 490.39 = = = linha32Hxg
+@@ 37 1
+l 515.71 = = = linha34Hxg
+@@ 40 1
+l 553.63 = = = linha37Hxg
+@@ 42 1
+l 578.95 = = = linha39Hxg
+@@ 45 1
+l 616.87 = = = linha42Hxg
+@@ 47 1
+l 642.22 = = = linha44Hxg
+@@ 50 1
+l 680.14 = = = linha47Hxg
+@@ 52 1
+l 705.46 = = = linha49Hxg
+@@ 55 1
+l 743.38 = = = linha52Hxg
+@@ 57 1
+l 768.7 = = = linha54Hxg
+
+=== bf-m-s88
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-m-s87
+@@ 6 1
+<w:spacing w:before="88"/>
+--- !office < bf-m-s87
+@@ 5 1
+l 110.9 = = = linha2Hxg
+@@ 7 1
+l 136.22 = = = linha4Hxg
+@@ 9 1
+l 161.54 = = = linha6Hxg
+@@ 12 1
+l 199.46 = = = linha9Hxg
+@@ 14 1
+l 224.78 = = = linha11Hxg
+@@ 17 1
+l 262.73 = = = linha14Hxg
+@@ 19 1
+l 288.05 = = = linha16Hxg
+@@ 22 1
+l 325.97 = = = linha19Hxg
+@@ 24 1
+l 351.29 = = = linha21Hxg
+@@ 27 1
+l 389.21 = = = linha24Hxg
+@@ 29 1
+l 414.53 = = = linha26Hxg
+@@ 32 1
+l 452.47 = = = linha29Hxg
+@@ 34 1
+l 477.79 = = = linha31Hxg
+@@ 36 1
+l 503.11 = = = linha33Hxg
+@@ 39 1
+l 541.03 = = = linha36Hxg
+@@ 41 1
+l 566.35 = = = linha38Hxg
+@@ 44 1
+l 604.27 = = = linha41Hxg
+@@ 46 1
+l 629.62 = = = linha43Hxg
+@@ 49 1
+l 667.54 = = = linha46Hxg
+@@ 51 1
+l 692.86 = = = linha48Hxg
+@@ 54 1
+l 730.78 = = = linha51Hxg
+@@ 56 1
+l 756.1 = = = linha53Hxg
+
+=== bf-m-s89
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-m-s88
+@@ 6 1
+<w:spacing w:before="89"/>
+--- !office < bf-m-s88
+@@ 4 1
+l 98.3 = 139.44 = linha1Hxg
+@@ 6 1
+l 123.62 = = = linha3Hxg
+@@ 8 1
+l 148.94 = = = linha5Hxg
+@@ 11 1
+l 186.86 = = = linha8Hxg
+@@ 13 1
+l 212.18 = 145.56 = linha10Hxg
+@@ 16 1
+l 250.1 = = = linha13Hxg
+@@ 18 1
+l 275.45 = = = linha15Hxg
+@@ 21 1
+l 313.37 = = = linha18Hxg
+@@ 23 1
+l 338.69 = = = linha20Hxg
+@@ 26 1
+l 376.61 = = = linha23Hxg
+@@ 28 1
+l 401.93 = = = linha25Hxg
+@@ 30 2
+l 427.25 = = = linha27Hxg
+l 439.87 = = = linha28Hxg
+@@ 33 1
+l 465.19 = = = linha30Hxg
+@@ 35 1
+l 490.51 = = = linha32Hxg
+@@ 38 1
+l 528.43 = = = linha35Hxg
+@@ 40 1
+l 553.75 = = = linha37Hxg
+@@ 43 1
+l 591.67 = = = linha40Hxg
+@@ 45 1
+l 616.99 = = = linha42Hxg
+@@ 48 1
+l 654.94 = = = linha45Hxg
+@@ 50 1
+l 680.26 = = = linha47Hxg
+@@ 53 1
+l 718.18 = = = linha50Hxg
+@@ 55 1
+l 743.5 = = = linha52Hxg
+@@ 57 1
+l 768.82 = = = linha54Hxg
+
+=== bf-m-s90
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-m-s89
+@@ 6 1
+<w:spacing w:before="90"/>
+--- !office < bf-m-s89
+@@ 3 1
+l 85.7 85.1 146.91 11.04 primeiraHxg
+@@ 5 1
+l 111.02 = = = linha2Hxg
+@@ 7 1
+l 136.34 = = = linha4Hxg
+@@ 10 1
+l 174.26 = = = linha7Hxg
+@@ 12 1
+l 199.58 = = = linha9Hxg
+@@ 15 1
+l 237.5 = = = linha12Hxg
+@@ 17 1
+l 262.85 = = = linha14Hxg
+@@ 20 1
+l 300.77 = = = linha17Hxg
+@@ 22 1
+l 326.09 = = = linha19Hxg
+@@ 25 1
+l 364.01 = = = linha22Hxg
+@@ 27 1
+l 389.33 = = = linha24Hxg
+@@ 29 1
+l 414.65 = = = linha26Hxg
+@@ 32 1
+l 452.59 = = = linha29Hxg
+@@ 34 1
+l 477.91 = = = linha31Hxg
+@@ 37 1
+l 515.83 = = = linha34Hxg
+@@ 39 1
+l 541.15 = = = linha36Hxg
+@@ 42 1
+l 579.07 = = = linha39Hxg
+@@ 44 1
+l 604.39 = = = linha41Hxg
+@@ 47 1
+l 642.34 = = = linha44Hxg
+@@ 49 1
+l 667.66 = = = linha46Hxg
+@@ 52 1
+l 705.58 = = = linha49Hxg
+@@ 54 1
+l 730.9 = = = linha51Hxg
+@@ 56 1
+l 756.22 = = = linha53Hxg
+
+=== bf-m-s91
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-m-s90
+@@ 6 1
+<w:spacing w:before="91"/>
+--- !office < bf-m-s90
+@@ 4 1
+l 98.42 = 139.44 = linha1Hxg
+@@ 6 1
+l 123.74 = = = linha3Hxg
+@@ 9 1
+l 161.66 = = = linha6Hxg
+@@ 11 1
+l 186.98 = = = linha8Hxg
+@@ 14 1
+l 224.9 = = = linha11Hxg
+@@ 16 1
+l 250.22 = = = linha13Hxg
+@@ 19 1
+l 288.17 = = = linha16Hxg
+@@ 21 1
+l 313.49 = = = linha18Hxg
+@@ 24 1
+l 351.41 = = = linha21Hxg
+@@ 26 1
+l 376.73 = = = linha23Hxg
+@@ 28 1
+l 402.05 = = = linha25Hxg
+@@ 31 1
+l 439.99 = = = linha28Hxg
+@@ 33 1
+l 465.31 = = = linha30Hxg
+@@ 36 1
+l 503.23 = = = linha33Hxg
+@@ 38 1
+l 528.55 = = = linha35Hxg
+@@ 41 1
+l 566.47 = = = linha38Hxg
+@@ 43 1
+l 591.79 = = = linha40Hxg
+@@ 46 1
+l 629.74 = = = linha43Hxg
+@@ 48 1
+l 655.06 = = = linha45Hxg
+@@ 51 1
+l 692.98 = = = linha48Hxg
+@@ 53 1
+l 718.3 = = = linha50Hxg
+@@ 55 1
+l 743.62 = = = linha52Hxg
+@@ 57 1
+page 595.32 841.92
+l 81.12 = = = linha54Hxg
+
+=== bf-m-s92
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-m-s91
+@@ 6 1
+<w:spacing w:before="92"/>
+--- !office < bf-m-s91
+@@ 3 1
+l 85.82 85.1 146.91 11.04 primeiraHxg
+@@ 5 1
+l 111.14 = = = linha2Hxg
+@@ 8 1
+l 149.06 = = = linha5Hxg
+@@ 10 1
+l 174.38 = = = linha7Hxg
+@@ 13 1
+l 212.3 = 145.56 = linha10Hxg
+@@ 15 1
+l 237.62 = = = linha12Hxg
+@@ 18 1
+l 275.57 = = = linha15Hxg
+@@ 20 1
+l 300.89 = = = linha17Hxg
+@@ 23 1
+l 338.81 = = = linha20Hxg
+@@ 25 1
+l 364.13 = = = linha22Hxg
+@@ 27 1
+l 389.45 = = = linha24Hxg
+@@ 30 1
+l 427.37 = = = linha27Hxg
+@@ 32 1
+l 452.71 = = = linha29Hxg
+@@ 35 1
+l 490.63 = = = linha32Hxg
+@@ 37 1
+l 515.95 = = = linha34Hxg
+@@ 40 1
+l 553.87 = = = linha37Hxg
+@@ 42 1
+l 579.19 = = = linha39Hxg
+@@ 45 1
+l 617.11 = = = linha42Hxg
+@@ 47 1
+l 642.46 = = = linha44Hxg
+@@ 49 2
+l 667.78 = = = linha46Hxg
+l 680.38 = = = linha47Hxg
+@@ 52 1
+l 705.7 = = = linha49Hxg
+@@ 54 1
+l 731.02 = = = linha51Hxg
+
+=== bf-m-s93
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-m-s92
+@@ 6 1
+<w:spacing w:before="93"/>
+--- !office < bf-m-s92
+@@ 4 1
+l 98.54 = 139.44 = linha1Hxg
+@@ 7 1
+l 136.46 = = = linha4Hxg
+@@ 9 1
+l 161.78 = = = linha6Hxg
+@@ 12 1
+l 199.7 = = = linha9Hxg
+@@ 14 1
+l 225.02 = = = linha11Hxg
+@@ 17 1
+l 262.97 = = = linha14Hxg
+@@ 19 1
+l 288.29 = = = linha16Hxg
+@@ 21 2
+l 313.61 = = = linha18Hxg
+l 326.21 = = = linha19Hxg
+@@ 24 1
+l 351.53 = = = linha21Hxg
+@@ 26 1
+l 376.85 = = = linha23Hxg
+@@ 29 1
+l 414.77 = = = linha26Hxg
+@@ 31 1
+l 440.11 = = = linha28Hxg
+@@ 34 1
+l 478.03 = = = linha31Hxg
+@@ 36 1
+l 503.35 = = = linha33Hxg
+@@ 39 1
+l 541.27 = = = linha36Hxg
+@@ 41 1
+l 566.59 = = = linha38Hxg
+@@ 44 1
+l 604.51 = = = linha41Hxg
+@@ 46 1
+l 629.86 = = = linha43Hxg
+@@ 48 1
+l 655.18 = = = linha45Hxg
+@@ 51 1
+l 693.1 = = = linha48Hxg
+@@ 53 1
+l 718.42 = = = linha50Hxg
+@@ 56 1
+l 756.34 = = = linha53Hxg
+
+=== bf-mf-s4896
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-cf-s4896
+@@ 12 18
+@@ 203 8
+--- !office < bf-cf-s4896
+@@ 39 2
+
+=== bf-mf-s4897
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bf-cf-s4897
+@@ 12 18
+@@ 203 8
+--- !office < bf-cf-s4897
+@@ 40 1

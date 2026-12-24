@@ -1,0 +1,101 @@
+uo-corpus 1
+
+=== skm-calibril
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri Light" w:hAnsi="Calibri Light" w:cs="Calibri Light"/>
+<w:smallCaps/>
+<w:kern w:val="2"/>
+</w:rPr>
+<w:t xml:space="preserve">PaPaPaPaPaPaPaPaPaPaPaPax</w:t>
+</w:r>
+</w:p>
+@+ 4 10
+<w:t xml:space="preserve">TaTaTaTaTaTaTaTaTaTaTaTax</w:t>
+@+ 15 12
+<w:t xml:space="preserve">VaVaVaVaVaVaVaVaVaVaVaVax</w:t>
+@+ 28 12
+<w:t xml:space="preserve">YaYaYaYaYaYaYaYaYaYaYaYax</w:t>
+@+ 41 12
+<w:t xml:space="preserve">WaWaWaWaWaWaWaWaWaWaWaWax</w:t>
+@+ 54 12
+<w:t xml:space="preserve">ToToToToToToToToToToToTox</w:t>
+@+ 67 12
+<w:t xml:space="preserve">AvAvAvAvAvAvAvAvAvAvAvAvx</w:t>
+@+ 80 12
+<w:t xml:space="preserve">PAPAPAPAPAPAPAPAPAPAPAPAx</w:t>
+@+ 93 12
+<w:t xml:space="preserve">TATATATATATATATATATATATAx</w:t>
+@+ 106 12
+<w:t xml:space="preserve">papapapapapapapapapapapax</w:t>
+@+ 119 12
+<w:t xml:space="preserve">tatatatatatatatatatatatax</w:t>
+@+ 132 12
+<w:t xml:space="preserve">aTaTaTaTaTaTaTaTaTaTaTaTx</w:t>
+@+ 145 12
+<w:t xml:space="preserve">aVaVaVaVaVaVaVaVaVaVaVaVx</w:t>
+@+ 158 10
+@+ 13 12
+@+ 26 12
+@+ 39 12
+@+ 52 12
+@+ 65 12
+@+ 78 12
+@+ 91 12
+@+ 104 12
+@+ 117 12
+@+ 130 12
+@+ 143 12
+@+ 156 12
+@+ 169 4
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.24 377.95 510.17 11.04 PAPAPAPAPAPAPAPAPAPAPAPAX
+l 94.7 381.07 510.05 = TATATATATATATATATATATATAX
+l 108.14 371.71 = = VAVAVAVAVAVAVAVAVAVAVAVAX
+l 121.58 382.99 = = YAYAYAYAYAYAYAYAYAYAYAYAX
+l 135.02 328.63 = = WAWAWAWAWAWAWAWAWAWAWAWAX
+l 148.46 371.59 = = TOTOTOTOTOTOTOTOTOTOTOTOX
+l 161.9 = 510.17 = AVAVAVAVAVAVAVAVAVAVAVAVX
+l 175.34 374.59 = = PAPAPAPAPAPAPAPAPAPAPAPAX
+l 188.66 387.31 510.05 = TATATATATATATATATATATATAX
+l 202.1 398.47 509.87 9 PAPAPAPAPAPAPAPAPAPAPAPAX
+l 215.54 408.91 = = TATATATATATATATATATATATAX
+l 228.98 381.07 510.05 11.04 ATATATATATATATATATATATATX
+l 242.42 371.83 510.17 = AVAVAVAVAVAVAVAVAVAVAVAVX
+l 255.86 377.95 = = PAPAPAPAPAPAPAPAPAPAPAPAX
+l 269.33 381.07 510.05 = TATATATATATATATATATATATAX
+l 282.77 371.71 = = VAVAVAVAVAVAVAVAVAVAVAVAX
+l 296.21 382.99 = = YAYAYAYAYAYAYAYAYAYAYAYAX
+l 309.65 328.63 = = WAWAWAWAWAWAWAWAWAWAWAWAX
+l 322.97 371.35 510.17 = TOTOTOTOTOTOTOTOTOTOTOTOX
+l 336.41 371.59 = = AVAVAVAVAVAVAVAVAVAVAVAVX
+l 349.85 364.39 = = PAPAPAPAPAPAPAPAPAPAPAPAX
+l 363.29 367.63 = = TATATATATATATATATATATATAX
+l 376.73 390.07 509.9 9 PAPAPAPAPAPAPAPAPAPAPAPAX
+l 390.17 392.71 509.84 = TATATATATATATATATATATATAX
+l 403.61 381.07 510.17 11.04 ATATATATATATATATATATATATX
+l 417.05 371.83 = = AVAVAVAVAVAVAVAVAVAVAVAVX

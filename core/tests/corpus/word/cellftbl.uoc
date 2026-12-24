@@ -1,0 +1,435 @@
+uo-corpus 1
+
+=== cft-text-margin-left-0-empty
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 327
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 340 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="9000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="9000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="9000" w:type="dxa"/>
+</w:tcPr>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Antes na celula Hxg</w:t>
+@@ 354 0
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="left" w:tblpY="0"/>
+<w:tblW w:w="3600" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="1800"/>
+<w:gridCol w:w="1800"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1800" w:type="dxa"/>
+</w:tcPr>
+@@ 355 5
+@@ 361 5
+<w:t xml:space="preserve">Int 1 Hxg</w:t>
+@@ 368 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1800" w:type="dxa"/>
+</w:tcPr>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">Val Hxg</w:t>
+@@ 382 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1800" w:type="dxa"/>
+</w:tcPr>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">Int 2 Hxg</w:t>
+@@ 396 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1800" w:type="dxa"/>
+</w:tcPr>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Val Hxg</w:t>
+@@ 410 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1800" w:type="dxa"/>
+</w:tcPr>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Int 3 Hxg</w:t>
+@@ 424 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="1800" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Val Hxg</w:t>
+@@ 438 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 439 12
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Fim da celula Hxg</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 92.18 90.74 178.83 = AntesnacelulaHxg
+l 115.22 278.33 357.53 = FimdacelulaHxg
+l 104.18 96.38 220.66 = Int1HxgValHxg
+l 116.18 = = = Int2HxgValHxg
+l 128.18 = = = Int3HxgValHxg
+l 140.66 85.1 136.03 = DepoisHxg
+o path 90.74 94.34 91.22 94.82
+o path = = = =
+o path 91.22 = 180.74 =
+o path 180.74 = 181.22 =
+o path 181.22 = 270.76 =
+o path 270.77 = 271.25 =
+o path = = = =
+o path 90.74 94.82 91.22 106.34
+o path 180.74 = 181.22 =
+o path 270.77 = 271.25 =
+o path 90.74 106.34 91.22 106.82
+@+ 12 4
+o path 90.74 106.82 91.22 118.34
+@+ 18 2
+o path 90.74 118.34 91.22 118.82
+@+ 21 4
+o path 90.74 118.82 91.22 130.34
+o path = 130.34 = 130.82
+@+ 11 2
+o path 180.74 118.82 181.22 130.34
+o path = 130.34 = 130.82
+o path 181.22 = 270.76 =
+o path 270.77 118.82 271.25 130.34
+@+ 34 2
+o path 85.1 82.32 85.58 82.8
+o path = = = =
+o path 85.58 = 535.17 =
+o path 535.18 = 535.66 =
+o path = = = =
+o path 85.1 82.8 85.58 130.94
+o path = 130.94 = 131.42
+@+ 44 2
+o path 535.18 82.8 535.66 130.94
+@+ 49 2
+
+=== cft-text-margin-left-0
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cft-text-margin-left-0-empty
+@@ 119 0
+<w:r>
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+</w:r>
+--- !office < cft-text-margin-left-0-empty
+@@ 5 1
+l 103.7 278.33 513.35 = Registroúltimotécnicaseráclienteumaquerelatório
+l 115.22 = 517.76 = prazoatendimentoinformaçãoasemàperíododados
+l 126.74 = 503.93 = contratoprocedimentoosdeéempresasegurança
+l 138.26 = 491.16 = operaçãonãodocumentooanáliseserviçoárea
+l 149.66 90.74 524.58 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 161.18 = 528.48 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 172.7 = 509.99 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 184.22 = 112.58 = área.
+l 195.74 = 169.95 = FimdacelulaHxg
+@@ 9 1
+l 207.74 85.1 136.03 = DepoisHxg
+@@ 48 2
+o path 85.1 82.8 85.58 197.9
+o path = 197.9 = 198.38
+@@ 52 2
+o path 535.18 82.8 535.66 197.9
+o path = 197.9 = 198.38
+
+=== cft-text-margin-right-425-empty
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cft-text-margin-left-0-empty
+@@ 36 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="right" w:tblpY="425"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 92.18 90.74 178.83 = AntesnacelulaHxg
+l 115.22 = 169.95 = FimdacelulaHxg
+l 125.42 355.15 479.43 = Int1HxgValHxg
+l 137.42 = = = Int2HxgValHxg
+l 149.42 = = = Int3HxgValHxg
+l 161.9 85.1 136.03 = DepoisHxg
+o path 349.51 115.58 349.99 116.06
+o path = = = =
+o path 349.99 = 439.53 =
+o path 439.54 = 440.02 =
+o path 440.02 = 529.54 =
+o path 529.54 = 530.02 =
+o path = = = =
+o path 349.51 116.06 349.99 127.58
+o path 439.54 = 440.02 =
+o path 529.54 = 530.02 =
+o path 349.51 127.58 349.99 128.06
+@+ 12 4
+o path 349.51 128.06 349.99 139.58
+@+ 18 2
+o path 349.51 139.58 349.99 140.06
+@+ 21 4
+o path 349.51 140.06 349.99 151.58
+o path = 151.58 = 152.06
+@+ 11 2
+o path 439.54 140.06 440.02 151.58
+o path = 151.58 = 152.06
+o path 440.02 = 529.54 =
+o path 529.54 140.06 530.02 151.58
+@+ 34 2
+o path 85.1 82.32 85.58 82.8
+o path = = = =
+o path 85.58 = 535.17 =
+o path 535.18 = 535.66 =
+o path = = = =
+o path 85.1 82.8 85.58 152.18
+o path = 152.18 = 152.66
+@+ 44 2
+o path 535.18 82.8 535.66 152.18
+@+ 49 2
+
+=== cft-text-margin-right-425
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cft-text-margin-left-0
+@@ 36 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="right" w:tblpY="425"/>
+--- !office < cft-text-margin-right-425-empty
+@@ 5 1
+l 103.7 = 501.74 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 115.22 = 333.65 = períododadoscontratoprocedimentoosdeéempresa
+l 126.74 = 330.32 = segurançaoperaçãonãodocumentooanáliseserviço
+l 138.26 = 317.47 = áreaexecuçãoprocessoparaqualidadeaprovação
+l 149.66 = 317.48 = gestãocontroleresponsávelconformecomregistro
+l 161.18 = 313.54 = últimotécnicaseráclienteumaquerelatórioprazo
+l 172.7 = 481.79 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 184.22 = 355.38 = segurançaoperaçãonãodocumentooanáliseserviçoárea.
+l 195.74 = 169.95 = FimdacelulaHxg
+@@ 9 1
+l 207.74 85.1 136.03 = DepoisHxg
+@@ 48 2
+o path 85.1 82.8 85.58 197.9
+o path = 197.9 = 198.38
+@@ 52 2
+o path 535.18 82.8 535.66 197.9
+o path = 197.9 = 198.38
+
+=== cft-text-page-x5000-300-empty
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cft-text-margin-right-425-empty
+@@ 36 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="page" w:tblpX="5000" w:tblpY="300"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 92.18 90.74 178.83 = AntesnacelulaHxg
+l 115.22 = 169.95 = FimdacelulaHxg
+l 119.18 341.23 465.48 = Int1HxgValHxg
+l 131.18 = = = Int2HxgValHxg
+l 143.18 = = = Int3HxgValHxg
+l 155.66 85.1 136.03 = DepoisHxg
+o path 335.59 109.34 336.07 109.82
+o path = = = =
+o path 336.07 = 425.59 =
+o path 425.59 = 426.07 =
+o path 426.07 = 515.61 =
+o path 515.62 = 516.1 =
+o path = = = =
+o path 335.59 109.82 336.07 121.34
+o path 425.59 = 426.07 =
+o path 515.62 = 516.1 =
+o path 335.59 121.34 336.07 121.82
+@+ 12 4
+o path 335.59 121.82 336.07 133.34
+@+ 18 2
+o path 335.59 133.34 336.07 133.82
+@+ 21 4
+o path 335.59 133.82 336.07 145.34
+o path = 145.34 = 145.82
+@+ 11 2
+o path 425.59 133.82 426.07 145.34
+o path = 145.34 = 145.82
+o path 426.07 = 515.61 =
+o path 515.62 133.82 516.1 145.34
+@+ 34 2
+o path 85.1 82.32 85.58 82.8
+o path = = = =
+o path 85.58 = 535.17 =
+o path 535.18 = 535.66 =
+o path = = = =
+o path 85.1 82.8 85.58 145.94
+o path = 145.94 = 146.42
+@+ 44 2
+o path 535.18 82.8 535.66 145.94
+@+ 49 2
+
+=== cft-text-page-x5000-300
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cft-text-margin-right-425
+@@ 36 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="page" w:tblpX="5000" w:tblpY="300"/>
+--- !office < cft-text-page-x5000-300-empty
+@@ 5 1
+l 103.7 = 501.74 = Registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 115.22 = 291.94 = períododadoscontratoprocedimentoosdeé
+l 126.74 = 303.12 = empresasegurançaoperaçãonãodocumentoo
+l 138.26 = 290.79 = análiseserviçoáreaexecuçãoprocessopara
+l 149.66 = 310.55 = qualidadeaprovaçãogestãocontroleresponsável
+l 161.18 = 525.77 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 172.7 = 485.36 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 184.22 = 241.95 = documentooanáliseserviçoárea.
+l 195.74 = 169.95 = FimdacelulaHxg
+@@ 9 1
+l 207.74 85.1 136.03 = DepoisHxg
+@@ 48 2
+o path 85.1 82.8 85.58 197.9
+o path = 197.9 = 198.38
+@@ 52 2
+o path 535.18 82.8 535.66 197.9
+o path = 197.9 = 198.38
+
+=== cft-text-text-x500-200
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < cft-text-page-x5000-300
+@@ 36 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="text" w:tblpX="500" w:tblpY="200"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 92.18 90.74 178.83 = AntesnacelulaHxg
+l 103.7 303.29 499.42 = Registroúltimotécnicaseráclienteumaque
+l 115.22 = 515.02 = relatórioprazoatendimentoinformaçãoasemà
+l 126.74 = 504.48 = períododadoscontratoprocedimentoosdeé
+l 138.26 = 515.67 = empresasegurançaoperaçãonãodocumentoo
+l 149.66 = 503.34 = análiseserviçoáreaexecuçãoprocessopara
+l 161.18 90.74 499 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 172.7 = 481.33 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 184.22 = 496.29 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea.
+l 195.74 = 169.95 = FimdacelulaHxg
+l 114.26 121.34 245.62 = Int1HxgValHxg
+l 126.26 = = = Int2HxgValHxg
+l 138.26 = = = Int3HxgValHxg
+l 207.74 85.1 136.03 = DepoisHxg
+o path 115.7 104.42 116.18 104.9
+o path = = = =
+o path 116.18 = 205.72 =
+o path 205.73 = 206.21 =
+o path 206.21 = 295.73 =
+o path 295.73 = 296.21 =
+o path = = = =
+o path 115.7 104.9 116.18 116.42
+o path 205.73 = 206.21 =
+o path 295.73 = 296.21 =
+o path 115.7 116.42 116.18 116.9
+@+ 20 4
+o path 115.7 116.9 116.18 128.42
+@+ 26 2
+o path 115.7 128.42 116.18 128.9
+@+ 29 4
+o path 115.7 128.9 116.18 140.42
+o path = 140.42 = 140.9
+@+ 19 2
+o path 205.73 128.9 206.21 140.42
+o path = 140.42 = 140.9
+o path 206.21 = 295.73 =
+o path 295.73 128.9 296.21 140.42
+@+ 42 2
+o path 85.1 82.32 85.58 82.8
+o path = = = =
+o path 85.58 = 535.17 =
+o path 535.18 = 535.66 =
+o path = = = =
+o path 85.1 82.8 85.58 197.9
+o path = 197.9 = 198.38
+@+ 52 2
+o path 535.18 82.8 535.66 197.9
+@+ 57 2

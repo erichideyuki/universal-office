@@ -15,6 +15,8 @@
 //! - [`fixtures`]: the committed fixture trees of `core/tests/fixtures/` and the capture keys that name their files.
 //! - [`generate`]: seeded generators for differential corpora (the PRNG of the JS generators and a
 //!   raw zip builder for archives no real writer produces).
+//! - [`corpus`]: Office documents kept as text (`.uoc`) with Office's own results, for the conformance suite
+//!   (`uo-conformance`, `core/tests/corpus/`).
 //! - [`zipdir`]: an independent, strict listing of a zip central directory, to check what a
 //!   writer under test produced (names, flags, methods, order).
 //! - [`sha256`]: the digest.
@@ -26,6 +28,8 @@
 //! This crate has no dependencies, and in particular never depends on the crates it verifies.
 
 pub mod capture;
+#[expect(clippy::disallowed_methods, reason = "the .uoc format is ours and its white space is ASCII")]
+pub mod corpus;
 pub mod fixtures;
 pub mod generate;
 pub mod sha256;

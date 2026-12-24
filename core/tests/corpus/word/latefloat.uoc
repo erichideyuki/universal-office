@@ -1,0 +1,329 @@
+uo-corpus 1
+
+=== lf-body-page-sq
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 327
+<w:t xml:space="preserve">Corpo 1 Hxg</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Corpo 2 Hxg</w:t>
+@@ 355 5
+@@ 361 5
+<w:t xml:space="preserve">Corpo 3 Hxg</w:t>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">Corpo 4 Hxg</w:t>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">Corpo 5 Hxg</w:t>
+@@ 395 7
+@@ 403 5
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:align>left</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>1397000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1905000" cy="508000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="5" name="logo"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="logo"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1905000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Corpo 6 Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Corpo 7 Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">Corpo 8 Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Corpo 9 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Corpo 10 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 146.31 11.04 Corpo1Hxg
+l 93.86 = = = Corpo2Hxg
+l 106.46 = = = Corpo3Hxg
+l 119.18 244.13 305.34 = Corpo4Hxg
+l 131.78 = = = Corpo5Hxg
+l 144.38 = = = Corpo6Hxg
+l 157.1 = = = Corpo7Hxg
+l 169.7 85.1 146.31 = Corpo8Hxg
+l 182.42 = = = Corpo9Hxg
+l 195.02 = 152.4 = Corpo10Hxg
+o image 85.05 110 235.05 150
+
+=== lf-body-page-tb
+--- word/media/image1.png = lf-body-page-sq
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lf-body-page-sq
+@@ 33 1
+<wp:align>center</wp:align>
+@@ 40 1
+<wp:wrapTopAndBottom/>
+--- !office < lf-body-page-sq
+@@ 6 8
+l 160.34 = = = Corpo4Hxg
+l 172.94 = = = Corpo5Hxg
+l 185.66 = = = Corpo6Hxg
+l 198.26 = = = Corpo7Hxg
+l 210.98 = = = Corpo8Hxg
+l 223.58 = = = Corpo9Hxg
+l 236.18 = 152.4 = Corpo10Hxg
+o image 222.65 110 372.65 150
+
+=== lf-hdr-par-tb
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 13
+<w:t xml:space="preserve">Cabecalho Hxg</w:t>
+@@ 19 0
+</w:p>
+<w:p>
+@@ 20 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:align>center</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>50800</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="927100" cy="431800"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapTopAndBottom/>
+<wp:docPr id="5" name="logo"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="logo"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="927100" cy="431800"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = lf-body-page-sq
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lf-body-page-tb
+@@ 28 42
+@@ 97 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+@@ 98 1
+<w:pgMar w:top="826" w:right="1701" w:bottom="1417" w:left="1701" w:header="0" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 47.28 85.1 152.69 9.96 CabecalhoHxg
+l 70.32 = 140.45 = Corpo1Hxg
+l 81.84 = = = Corpo2Hxg
+l 93.38 = = = Corpo3Hxg
+l 104.9 = = = Corpo4Hxg
+l 116.3 = = = Corpo5Hxg
+l 127.82 = = = Corpo6Hxg
+l 139.34 = = = Corpo7Hxg
+l 150.86 = = = Corpo8Hxg
+l 162.38 = = = Corpo9Hxg
+l 173.9 = 145.97 = Corpo10Hxg
+o image 261.15 4 334.15 38
+
+=== lf-hdr-tbl-sq
+--- word/headerdefault.xml < lf-hdr-par-tb
+@@ 3 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 5 1
+<w:t xml:space="preserve">Tabela A Hxg</w:t>
+@@ 8 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+@@ 10 0
+<w:t xml:space="preserve">Tabela B Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Tabela C Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Tabela D Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+@@ 14 1
+<wp:align>left</wp:align>
+@@ 17 1
+<wp:posOffset>152400</wp:posOffset>
+@@ 21 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = lf-body-page-sq
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lf-hdr-par-tb
+--- !office
+look
+page 595.32 841.92
+l 55.8 90.74 350.47 9.96 TabelaAHxgTabelaBHxg
+l 67.8 = 351.07 = TabelaCHxgTabelaDHxg
+l 91.34 85.1 140.45 = Corpo1Hxg
+l 102.86 = = = Corpo2Hxg
+l 114.38 = = = Corpo3Hxg
+l 125.9 = = = Corpo4Hxg
+l 137.3 = = = Corpo5Hxg
+l 148.82 = = = Corpo6Hxg
+l 160.34 = = = Corpo7Hxg
+l 171.86 = = = Corpo8Hxg
+l 183.38 = = = Corpo9Hxg
+l 194.9 = 145.97 = Corpo10Hxg
+o path 85.1 45.96 85.58 46.44
+o path = = = =
+o path 85.58 = 285.16 =
+o path 285.17 = 285.65 =
+o path 285.65 = 485.14 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 46.44 85.58 57.96
+o path 285.17 = 285.65 =
+o path 485.14 = 485.62 =
+o path 85.1 57.96 85.58 58.44
+@+ 17 4
+o path 85.1 58.44 85.58 69.96
+o path = 69.96 = 70.44
+@+ 16 2
+o path 285.17 58.44 285.65 69.96
+o path = 69.96 = 70.44
+o path 285.65 = 485.14 =
+o path 485.14 58.44 485.62 69.96
+@+ 31 2
+o image 85.05 12 158.05 46
+
+=== lf-hdr-tbl-tb
+--- word/headerdefault.xml < lf-hdr-tbl-sq
+@@ 70 1
+<wp:align>center</wp:align>
+@@ 77 1
+<wp:wrapTopAndBottom/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = lf-body-page-sq
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lf-hdr-par-tb
+--- !office < lf-hdr-tbl-sq
+@@ 40 1
+o image 261.15 12 334.15 46

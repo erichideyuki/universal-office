@@ -1,0 +1,449 @@
+uo-corpus 1
+
+=== dw-custgeom
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1" wp14:anchorId="11223344" wp14:editId="55667788">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>1270000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>254000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="1016000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="1" name="Forma 1" descr="forma de teste"/>
+<wp:cNvGraphicFramePr>
+<a:graphicFrameLocks/>
+</wp:cNvGraphicFramePr>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr/>
+<wps:spPr bwMode="auto">
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="1016000"/>
+</a:xfrm>
+<a:custGeom>
+<a:avLst/>
+<a:gdLst>
+<a:gd name="m" fmla="*/ w 1 2"/>
+</a:gdLst>
+<a:ahLst/>
+<a:cxnLst/>
+<a:rect l="0" t="0" r="r" b="b"/>
+<a:pathLst>
+<a:path w="100" h="100">
+<a:moveTo>
+<a:pt x="50" y="0"/>
+</a:moveTo>
+<a:lnTo>
+<a:pt x="100" y="100"/>
+</a:lnTo>
+<a:lnTo>
+<a:pt x="0" y="100"/>
+</a:lnTo>
+<a:close/>
+</a:path>
+</a:pathLst>
+</a:custGeom>
+<a:solidFill>
+<a:srgbClr val="8EAADB"/>
+</a:solidFill>
+<a:ln w="12700" cap="flat">
+<a:solidFill>
+<a:srgbClr val="1F3864"/>
+</a:solidFill>
+<a:prstDash val="solid"/>
+<a:round/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Caixa</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+</w:r>
+</w:p>
+@+ 67 2
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+@+ 85 4
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 489.47 = pedrasclarasdamargem,ondedoismeninoscontamas
+l 110.3 = 507.71 = avesquevoltam.Obarcoazulcruzaolagodevagarenquantoo
+l 124.82 = 482.69 = ventomudadeladoeatardecaisobreaspedrasclarasda
+l 139.22 = 488.7 = margem,ondedoismeninoscontamasavesquevoltam.O
+l 153.74 = 494.85 = barcoazulcruzaolagodevagarenquantooventomudade
+l 168.26 = 493.62 = ladoeatardecaisobreaspedrasclarasdamargem,onde
+l 182.78 = 270.45 = doismeninoscontamasavesquevoltam.
+l 205.22 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 219.74 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 234.26 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 248.66 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+l 271.25 = 142.72 = Fimdoteste.
+l 105.38 192.77 215.74 = Caixa
+o path 185.05 90.85 305.05 170.85 8EAADB
+o path 183.05 89.45 307.05 171.85 /1F3864
+
+=== dw-gradient
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < dw-custgeom
+@@ 15 1
+<wp:extent cx="1524000" cy="762000"/>
+@@ 29 1
+<a:ext cx="1524000" cy="762000"/>
+@@ 31 1
+<a:prstGeom prst="rect">
+@@ 33 24
+</a:prstGeom>
+<a:gradFill rotWithShape="1">
+<a:gsLst>
+<a:gs pos="0">
+<a:srgbClr val="FFFFFF"/>
+</a:gs>
+<a:gs pos="100000">
+<a:srgbClr val="1F3864"/>
+</a:gs>
+</a:gsLst>
+<a:lin ang="5400000" scaled="0"/>
+</a:gradFill>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < dw-custgeom
+@@ 9 2
+l 168.26 = 495.85 = ladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamasavesque
+l 182.78 = 118.26 = voltam.
+@@ 17 2
+o path 185.05 90.85 305.05 150.85 FFFFFF
+o path 184.05 89.85 306.05 151.85 /1F3864
+
+=== dw-line-flipH
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < dw-gradient
+@@ 27 1
+<a:xfrm flipH="1">
+@@ 31 1
+<a:prstGeom prst="line">
+@@ 34 11
+<a:noFill/>
+@@ 51 0
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 53 9
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < dw-gradient
+@@ 16 3
+o path 185.05 90.4 305.27 150.85 1F3864
+
+=== dw-line-flipV
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < dw-line-flipH
+@@ 27 1
+<a:xfrm flipV="1">
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < dw-line-flipH
+@@ 16 1
+o path 184.83 90.85 305.05 151.3 1F3864
+
+=== dw-pic-clrchange
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels < @document.xml.rels-12
+@@ 5 0
+<Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>
+--- word/document.xml < dw-custgeom
+@@ 23 4
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="0" name="Imagem" descr="teste"/>
+<pic:cNvPicPr>
+<a:picLocks noChangeAspect="1" noChangeArrowheads="1"/>
+</pic:cNvPicPr>
+</pic:nvPicPr>
+<pic:blipFill rotWithShape="1">
+<a:blip r:embed="rId8" cstate="print">
+<a:clrChange>
+<a:clrFrom>
+<a:srgbClr val="FFFFFF"/>
+</a:clrFrom>
+<a:clrTo>
+<a:srgbClr val="FFFFFF">
+<a:alpha val="0"/>
+</a:srgbClr>
+</a:clrTo>
+</a:clrChange>
+</a:blip>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr bwMode="auto">
+@@ 31 1
+<a:prstGeom prst="rect">
+@@ 33 45
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABgAAAAQCAIAAACDRijCAAACn0lEQVR42g3MkQKFMABA0XEyiudJFM+TUTxPJsG1eTLJ58kkH0eTfBxN+oD3zgccIQSd
+oBcowSCYBFowCxaBFayCTeAFu+AQRMEpuARZcAseQRW8gk8ghKST9BIlGSSTREtmySKxklWySbxklxySKDkllyRLbskjqZJX8sl/pOgUvUIpBsWk0IpZ
+sSisYlVsCq/YFYciKk7FpciKW/EoquJVfOofjXQj/YgaGUamET0yjywjdmQd2Ub8yD5yjMSRc+QaySP3yDNSR96Rb/xHmk7Ta5Rm0EwarZk1i8ZqVs2m
+8Zpdc2ii5tRcmqy5NY+mal7Np/+RoTP0BmUYDJNBG2bDYrCG1bAZvGE3HIZoOA2XIRtuw2OohtfwmX9k6Sy9RVkGy2TRltmyWKxltWwWb9kthyVaTstl
+yZbb8liq5bV89h85OkfvUI7BMTm0Y3YsDutYHZvDO3bH4YiO03E5suN2PI7qeB2f+0eeztN7lGfwTB7tmT2Lx3pWz+bxnt1zeKLn9Fye7Lk9j6d6Xs/n
+/1GgC/QBFRgCU0AH5sASsIE1sAV8YA8cgRg4A1cgB+7AE6iBN/CFfxTpIn1ERYbIFNGRObJEbGSNbBEf2SNHJEbOyBXJkTvyRGrkjXzxHyW6RJ9QiSEx
+JXRiTiwJm1gTW8In9sSRiIkzcSVy4k48iZp4E1/6R5ku02dUZshMGZ2ZM0vGZtbMlvGZPXNkYubMXJmcuTNPpmbezJf/UaEr9AVVGApTQRfmwlKwhbWw
+FXxhLxyFWDgLVyEX7sJTqIW38JV/VOkqfUVVhspU0ZW5slRsZa1sFV/ZK0clVs7KVcmVu/JUauWtfPUfNbpG31CNoTE1dGNuLA3bWBtbwzf2xtGIjbNx
+NXLjbjyN2ngbX+MHwTwdV586hOQAAAAASUVORK5CYII=
+--- !office < dw-custgeom
+@@ 16 3
+o image 185.05 90.85 305.05 170.85
+
+=== dw-pic-crop
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = dw-pic-clrchange
+--- word/document.xml < dw-pic-clrchange
+@@ 33 10
+@@ 44 0
+<a:srcRect l="25000" t="10000" r="12500" b="50000"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/media/image1.png = dw-pic-clrchange
+--- !office = dw-pic-clrchange
+
+=== dw-pic-cropneg
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = dw-pic-clrchange
+--- word/document.xml < dw-pic-crop
+@@ 34 1
+<a:srcRect l="-20000" b="-10000"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/media/image1.png = dw-pic-clrchange
+--- !office < dw-pic-clrchange
+@@ 16 1
+o image 205.05 90.85 305.05 163.58
+
+=== dw-pic-fliph
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = dw-pic-clrchange
+--- word/document.xml < dw-pic-cropneg
+@@ 34 1
+@@ 40 1
+<a:xfrm flipH="1">
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/media/image1.png = dw-pic-clrchange
+--- !office = dw-pic-clrchange
+
+=== dw-pic-plain
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = dw-pic-clrchange
+--- word/document.xml < dw-pic-cropneg
+@@ 34 1
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/media/image1.png = dw-pic-clrchange
+--- !office = dw-pic-clrchange
+
+=== dw-pic-reflection
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = dw-pic-clrchange
+--- word/document.xml < dw-pic-plain
+@@ 46 0
+<a:effectLst>
+<a:reflection blurRad="6350" stA="50000" endA="300" endPos="38500" dist="50800" dir="5400000" sy="-100000" algn="bl" rotWithShape="0"/>
+</a:effectLst>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- word/media/image1.png = dw-pic-clrchange
+--- !office < dw-pic-clrchange
+@@ 16 0
+o image 184.32 174.12 305.76 255.6
+
+=== dw-rect
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < dw-gradient
+@@ 34 11
+<a:solidFill>
+<a:srgbClr val="8EAADB"/>
+</a:solidFill>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < dw-gradient
+@@ 17 1
+o path 185.05 90.85 305.05 150.85 8EAADB
+
+=== dw-shadow
+@ why engine: Word keeps the text away by the wp:effectExtent of the shadow; ours wraps at the box
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < dw-rect
+@@ 16 1
+<wp:effectExtent l="50800" t="50800" r="50800" b="50800"/>
+@@ 44 0
+<a:effectLst>
+<a:outerShdw blurRad="50800" dist="38100" dir="2700000" algn="tl" rotWithShape="0">
+<a:srgbClr val="000000">
+<a:alpha val="40000"/>
+</a:srgbClr>
+</a:outerShdw>
+</a:effectLst>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < dw-rect
+@@ 4 5
+l 95.78 = 493.43 = pedrasclarasdamargem,ondedoismeninoscontamas
+l 110.3 = 503.38 = avesquevoltam.Obarcoazulcruzaolagodevagarenquanto
+l 124.82 = 508.49 = oventomudadeladoeatardecaisobreaspedrasclarasda
+l 139.22 = 492.66 = margem,ondedoismeninoscontamasavesquevoltam.O
+l 153.74 = 498.81 = barcoazulcruzaolagodevagarenquantooventomudade
+@@ 17 2
+o image 182.52 88.32 311.88 157.68
+o image 183.48 92.88 310.92 153.12
+o path 185.04 90.84 305.04 150.84 8EAADB
+o path 184.04 89.84 306.04 151.84 /1F3864
+o image 185.52 94.92 304.56 146.76
+
+=== dw-sizerel-margin
+@ why engine: wp14:sizeRelH and sizeRelV (a size in percent of the page or the margins) are not applied
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < dw-rect
+@@ 60 0
+<wp14:sizeRelH relativeFrom="margin">
+<wp14:pctWidth>40000</wp14:pctWidth>
+</wp14:sizeRelH>
+<wp14:sizeRelV relativeFrom="margin">
+<wp14:pctHeight>10000</wp14:pctHeight>
+</wp14:sizeRelV>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 491.06 = pedrasclarasdamargem,ondedoismeninos
+l 110.3 = 490.28 = contamasavesquevoltam.Obarcoazulcruzao
+l 124.82 = 507.32 = lagodevagarenquantooventomudadelado
+l 139.22 = 490.55 = eatardecaisobreaspedrasclarasdamargem,
+l 153.74 = 497.84 = ondedoismeninoscontamasavesquevoltam.O
+l 168.26 = 503.13 = barcoazulcruzaolagodevagarenquantoovento
+l 182.78 = 495.85 = mudadeladoeatardecaisobreaspedrasclarasdamargem,ondedoismeninoscontamas
+l 197.18 = 160.24 = avesquevoltam.
+l 219.74 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 234.26 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 248.66 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 263.21 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+l 285.77 = 142.72 = Fimdoteste.
+l 105.38 192.77 215.74 = Caixa
+o path 185.05 90.85 355.15 160.85 8EAADB
+o path 184.05 89.85 356.15 161.85 /1F3864
+
+=== dw-sizerel-page
+@ why engine: wp14:sizeRelH and sizeRelV (a size in percent of the page or the margins) are not applied
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < dw-sizerel-margin
+@@ 60 1
+<wp14:sizeRelH relativeFrom="page">
+@@ 63 1
+<wp14:sizeRelV relativeFrom="page">
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 497.12 = pedrasclarasdamargem,onde
+l 110.3 = 500.34 = doismeninoscontamasaves
+l 124.82 = 505.55 = quevoltam.Obarcoazulcruzaolago
+l 139.22 = 499.31 = devagarenquantooventomudade
+l 153.74 = 502.05 = ladoeatardecaisobreaspedras
+l 168.26 = 475.52 = clarasdamargem,ondedois
+l 182.78 = 507.33 = meninoscontamasavesquevoltam.
+l 197.18 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 211.7 = 413.1 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.
+l 234.26 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 248.66 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 263.21 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 277.73 = 295.79 = ondedoismeninoscontamasavesquevoltam.
+l 300.17 = 142.72 = Fimdoteste.
+l 105.38 192.77 215.74 = Caixa
+o path 185.05 90.85 423.15 175.05 8EAADB
+o path 184.05 89.85 424.15 176.05 /1F3864
+
+=== dw-sizerel-zero
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < dw-sizerel-margin
+@@ 61 1
+<wp14:pctWidth>0</wp14:pctWidth>
+@@ 64 1
+<wp14:pctHeight>0</wp14:pctHeight>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office = dw-rect

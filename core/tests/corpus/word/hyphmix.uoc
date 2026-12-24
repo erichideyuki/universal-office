@@ -1,0 +1,1501 @@
+uo-corpus 1
+
+=== hx-mix
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-5
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="40"/>
+<w:ind w:left="0" w:right="9714"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">10        responsabilidade123</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:left="0" w:right="9598"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">11        responsabilidade123</w:t>
+@+ 11 5
+<w:ind w:left="0" w:right="9476"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">12        responsabilidade123</w:t>
+@+ 20 5
+<w:ind w:left="0" w:right="9354"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">13        responsabilidade123</w:t>
+@+ 29 5
+<w:ind w:left="0" w:right="9237"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">14        responsabilidade123</w:t>
+@+ 38 5
+<w:ind w:left="0" w:right="9121"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">15        responsabilidade123</w:t>
+@+ 47 5
+<w:ind w:left="0" w:right="8999"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">16        responsabilidade123</w:t>
+@+ 56 5
+<w:ind w:left="0" w:right="8913"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">17        responsabilidade123</w:t>
+@+ 65 5
+<w:ind w:left="0" w:right="8864"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">18        responsabilidade123</w:t>
+@+ 74 5
+<w:ind w:left="0" w:right="8815"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">19        responsabilidade123</w:t>
+@+ 83 5
+<w:ind w:left="0" w:right="8730"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">20        responsabilidade123</w:t>
+@+ 92 5
+<w:ind w:left="0" w:right="8608"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">21        responsabilidade123</w:t>
+@+ 101 5
+<w:ind w:left="0" w:right="8485"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">22        responsabilidade123</w:t>
+@+ 110 5
+<w:ind w:left="0" w:right="8363"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">23        responsabilidade123</w:t>
+@+ 119 5
+<w:ind w:left="0" w:right="8240"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">24        responsabilidade123</w:t>
+@+ 128 5
+<w:ind w:left="0" w:right="8118"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">25        responsabilidade123</w:t>
+@+ 137 5
+<w:ind w:left="0" w:right="9659"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">26        123responsabilidade</w:t>
+@+ 146 5
+<w:ind w:left="0" w:right="9561"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">27        123responsabilidade</w:t>
+@+ 155 5
+<w:ind w:left="0" w:right="9464"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">28        123responsabilidade</w:t>
+@+ 164 5
+<w:ind w:left="0" w:right="9347"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">29        123responsabilidade</w:t>
+@+ 173 5
+<w:ind w:left="0" w:right="9231"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">30        123responsabilidade</w:t>
+@+ 182 5
+<w:ind w:left="0" w:right="9109"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">31        123responsabilidade</w:t>
+@+ 191 5
+<w:ind w:left="0" w:right="8986"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">32        123responsabilidade</w:t>
+@+ 200 5
+<w:ind w:left="0" w:right="8870"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">33        123responsabilidade</w:t>
+@+ 209 5
+<w:ind w:left="0" w:right="8754"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">34        123responsabilidade</w:t>
+@+ 218 5
+<w:ind w:left="0" w:right="8632"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">35        123responsabilidade</w:t>
+@+ 227 5
+<w:ind w:left="0" w:right="8546"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">36        123responsabilidade</w:t>
+@+ 236 5
+<w:ind w:left="0" w:right="8497"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">37        123responsabilidade</w:t>
+@+ 245 5
+<w:ind w:left="0" w:right="8448"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">38        123responsabilidade</w:t>
+@+ 119 8
+<w:t xml:space="preserve">39        123responsabilidade</w:t>
+@+ 128 8
+<w:t xml:space="preserve">40        123responsabilidade</w:t>
+@+ 137 8
+<w:t xml:space="preserve">41        123responsabilidade</w:t>
+@+ 281 5
+@+ 7 3
+<w:t xml:space="preserve">42        respon2sabilidade</w:t>
+@+ 11 8
+<w:t xml:space="preserve">43        respon2sabilidade</w:t>
+@+ 20 8
+<w:t xml:space="preserve">44        respon2sabilidade</w:t>
+@+ 29 8
+<w:t xml:space="preserve">45        respon2sabilidade</w:t>
+@+ 182 8
+<w:t xml:space="preserve">46        respon2sabilidade</w:t>
+@+ 326 5
+<w:ind w:left="0" w:right="9115"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">47        respon2sabilidade</w:t>
+@+ 56 8
+<w:t xml:space="preserve">48        respon2sabilidade</w:t>
+@+ 344 5
+<w:ind w:left="0" w:right="8876"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">49        respon2sabilidade</w:t>
+@+ 353 5
+<w:ind w:left="0" w:right="8791"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">50        respon2sabilidade</w:t>
+@+ 362 5
+<w:ind w:left="0" w:right="8742"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">51        respon2sabilidade</w:t>
+@+ 371 5
+<w:ind w:left="0" w:right="8693"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">52        respon2sabilidade</w:t>
+@+ 101 8
+<w:t xml:space="preserve">53        respon2sabilidade</w:t>
+@+ 110 8
+<w:t xml:space="preserve">54        respon2sabilidade</w:t>
+@+ 263 8
+<w:t xml:space="preserve">55        respon2sabilidade</w:t>
+@+ 407 5
+<w:ind w:left="0" w:right="9740"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">56        d'administração</w:t>
+@+ 416 5
+<w:ind w:left="0" w:right="9617"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">57        d'administração</w:t>
+@+ 164 8
+<w:t xml:space="preserve">58        d'administração</w:t>
+@+ 434 5
+<w:ind w:left="0" w:right="9348"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">59        d'administração</w:t>
+@+ 443 5
+<w:ind w:left="0" w:right="9263"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">60        d'administração</w:t>
+@+ 452 5
+<w:ind w:left="0" w:right="9177"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">61        d'administração</w:t>
+@+ 461 5
+<w:ind w:left="0" w:right="9098"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">62        d'administração</w:t>
+@+ 470 5
+<w:ind w:left="0" w:right="9012"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">63        d'administração</w:t>
+@+ 479 5
+<w:ind w:left="0" w:right="8945"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">64        d'administração</w:t>
+@+ 488 5
+<w:ind w:left="0" w:right="8847"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">65        d'administração</w:t>
+@+ 497 5
+<w:ind w:left="0" w:right="8731"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">66        d'administração</w:t>
+@+ 506 5
+<w:ind w:left="0" w:right="8615"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">67        d'administração</w:t>
+@+ 515 5
+<w:ind w:left="0" w:right="9733"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">68        d’administração</w:t>
+@+ 524 5
+<w:ind w:left="0" w:right="9610"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">69        d’administração</w:t>
+@+ 533 5
+<w:ind w:left="0" w:right="9457"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">70        d’administração</w:t>
+@+ 542 5
+<w:ind w:left="0" w:right="9341"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">71        d’administração</w:t>
+@+ 551 5
+<w:ind w:left="0" w:right="9256"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">72        d’administração</w:t>
+@+ 560 5
+<w:ind w:left="0" w:right="9170"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">73        d’administração</w:t>
+@+ 569 5
+<w:ind w:left="0" w:right="9091"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">74        d’administração</w:t>
+@+ 578 5
+<w:ind w:left="0" w:right="9005"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">75        d’administração</w:t>
+@+ 587 5
+<w:ind w:left="0" w:right="8938"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">76        d’administração</w:t>
+@+ 596 5
+<w:ind w:left="0" w:right="8840"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">77        d’administração</w:t>
+@+ 605 5
+<w:ind w:left="0" w:right="8724"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">78        d’administração</w:t>
+@+ 389 8
+<w:t xml:space="preserve">79        d’administração</w:t>
+@+ 146 8
+<w:t xml:space="preserve">80        guarda-responsabilidade</w:t>
+@+ 155 8
+<w:t xml:space="preserve">81        guarda-responsabilidade</w:t>
+@+ 434 8
+<w:t xml:space="preserve">82        guarda-responsabilidade</w:t>
+@+ 551 8
+<w:t xml:space="preserve">83        guarda-responsabilidade</w:t>
+@+ 659 5
+<w:ind w:left="0" w:right="9243"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">84        guarda-responsabilidade</w:t>
+@+ 569 8
+<w:t xml:space="preserve">85        guarda-responsabilidade</w:t>
+@+ 677 5
+<w:ind w:left="0" w:right="9072"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">86        guarda-responsabilidade</w:t>
+@+ 686 5
+<w:ind w:left="0" w:right="8956"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">87        guarda-responsabilidade</w:t>
+@+ 605 8
+<w:t xml:space="preserve">88        guarda-responsabilidade</w:t>
+@+ 704 5
+<w:ind w:left="0" w:right="8718"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">89        guarda-responsabilidade</w:t>
+@+ 713 5
+<w:ind w:left="0" w:right="8595"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">90        guarda-responsabilidade</w:t>
+@+ 722 5
+<w:ind w:left="0" w:right="8479"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">91        guarda-responsabilidade</w:t>
+@+ 407 8
+<w:t xml:space="preserve">92        guarda-responsabilidade</w:t>
+@+ 740 5
+<w:ind w:left="0" w:right="8241"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">93        guarda-responsabilidade</w:t>
+@+ 749 5
+<w:ind w:left="0" w:right="8155"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">94        guarda-responsabilidade</w:t>
+@+ 758 5
+<w:ind w:left="0" w:right="8106"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">95        guarda-responsabilidade</w:t>
+@+ 767 5
+<w:ind w:left="0" w:right="8057"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">96        guarda-responsabilidade</w:t>
+@+ 776 5
+<w:ind w:left="0" w:right="7972"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">97        guarda-responsabilidade</w:t>
+@+ 785 5
+<w:ind w:left="0" w:right="7849"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">98        guarda-responsabilidade</w:t>
+@+ 794 5
+<w:ind w:left="0" w:right="7727"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">99        guarda-responsabilidade</w:t>
+@+ 803 5
+<w:ind w:left="0" w:right="9592"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">100        responsabilidade-administração</w:t>
+@+ 308 8
+<w:t xml:space="preserve">101        responsabilidade-administração</w:t>
+@+ 317 8
+<w:t xml:space="preserve">102        responsabilidade-administração</w:t>
+@+ 326 8
+<w:t xml:space="preserve">103        responsabilidade-administração</w:t>
+@+ 335 8
+<w:t xml:space="preserve">104        responsabilidade-administração</w:t>
+@+ 344 8
+<w:t xml:space="preserve">105        responsabilidade-administração</w:t>
+@+ 353 8
+<w:t xml:space="preserve">106        responsabilidade-administração</w:t>
+@+ 362 8
+<w:t xml:space="preserve">107        responsabilidade-administração</w:t>
+@+ 371 8
+<w:t xml:space="preserve">108        responsabilidade-administração</w:t>
+@+ 380 8
+<w:t xml:space="preserve">109        responsabilidade-administração</w:t>
+@+ 623 8
+<w:t xml:space="preserve">110        responsabilidade-administração</w:t>
+@+ 398 8
+<w:t xml:space="preserve">111        responsabilidade-administração</w:t>
+@+ 740 8
+<w:t xml:space="preserve">112        responsabilidade-administração</w:t>
+@+ 920 5
+@+ 277 3
+<w:t xml:space="preserve">113        responsabilidade-administração</w:t>
+@+ 929 5
+<w:ind w:left="0" w:right="8143"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">114        responsabilidade-administração</w:t>
+@+ 938 5
+<w:ind w:left="0" w:right="8045"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">115        responsabilidade-administração</w:t>
+@+ 947 5
+<w:ind w:left="0" w:right="7922"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">116        responsabilidade-administração</w:t>
+@+ 956 5
+<w:ind w:left="0" w:right="7770"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">117        responsabilidade-administração</w:t>
+@+ 965 5
+<w:ind w:left="0" w:right="7654"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">118        responsabilidade-administração</w:t>
+@+ 974 5
+<w:ind w:left="0" w:right="7568"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">119        responsabilidade-administração</w:t>
+@+ 983 5
+<w:ind w:left="0" w:right="7482"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">120        responsabilidade-administração</w:t>
+@+ 992 5
+<w:ind w:left="0" w:right="7403"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">121        responsabilidade-administração</w:t>
+@+ 1001 5
+<w:ind w:left="0" w:right="7317"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">122        responsabilidade-administração</w:t>
+@+ 1010 5
+<w:ind w:left="0" w:right="7250"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">123        responsabilidade-administração</w:t>
+@+ 1019 5
+<w:ind w:left="0" w:right="7152"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">124        responsabilidade-administração</w:t>
+@+ 1028 5
+<w:ind w:left="0" w:right="7036"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">125        responsabilidade-administração</w:t>
+@+ 1037 5
+<w:ind w:left="0" w:right="6920"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">126        responsabilidade-administração</w:t>
+@+ 812 8
+<w:t xml:space="preserve">127        responsabilidade,</w:t>
+@+ 821 8
+<w:t xml:space="preserve">128        responsabilidade,</w:t>
+@+ 830 8
+<w:t xml:space="preserve">129        responsabilidade,</w:t>
+@+ 839 8
+<w:t xml:space="preserve">130        responsabilidade,</w:t>
+@+ 848 8
+<w:t xml:space="preserve">131        responsabilidade,</w:t>
+@+ 857 8
+<w:t xml:space="preserve">132        responsabilidade,</w:t>
+@+ 866 8
+<w:t xml:space="preserve">133        responsabilidade,</w:t>
+@+ 875 8
+<w:t xml:space="preserve">134        responsabilidade,</w:t>
+@+ 884 8
+<w:t xml:space="preserve">135        responsabilidade,</w:t>
+@+ 893 8
+<w:t xml:space="preserve">136        responsabilidade,</w:t>
+@+ 902 8
+<w:t xml:space="preserve">137        responsabilidade,</w:t>
+@+ 911 8
+<w:t xml:space="preserve">138        responsabilidade,</w:t>
+@+ 920 8
+<w:t xml:space="preserve">139        responsabilidade,</w:t>
+@+ 1163 5
+<w:ind w:left="0" w:right="8247"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">140        responsabilidade,</w:t>
+@+ 1172 5
+<w:ind w:left="0" w:right="9635"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">141        (responsabilidade)</w:t>
+@+ 1181 5
+<w:ind w:left="0" w:right="9519"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">142        (responsabilidade)</w:t>
+@+ 1190 5
+<w:ind w:left="0" w:right="9403"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">143        (responsabilidade)</w:t>
+@+ 1199 5
+<w:ind w:left="0" w:right="9280"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">144        (responsabilidade)</w:t>
+@+ 1208 5
+<w:ind w:left="0" w:right="9158"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">145        (responsabilidade)</w:t>
+@+ 1217 5
+<w:ind w:left="0" w:right="9042"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">146        (responsabilidade)</w:t>
+@+ 1226 5
+<w:ind w:left="0" w:right="8926"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">147        (responsabilidade)</w:t>
+@+ 1235 5
+<w:ind w:left="0" w:right="8803"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">148        (responsabilidade)</w:t>
+@+ 713 8
+<w:t xml:space="preserve">149        (responsabilidade)</w:t>
+@+ 1253 5
+<w:ind w:left="0" w:right="8669"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">150        (responsabilidade)</w:t>
+@+ 1262 5
+<w:ind w:left="0" w:right="8620"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">151        (responsabilidade)</w:t>
+@+ 1271 5
+<w:ind w:left="0" w:right="8534"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">152        (responsabilidade)</w:t>
+@+ 1280 5
+<w:ind w:left="0" w:right="8412"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">153        (responsabilidade)</w:t>
+@+ 1289 5
+<w:ind w:left="0" w:right="8290"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">154        (responsabilidade)</w:t>
+@+ 1298 5
+<w:ind w:left="0" w:right="8167"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">155        (responsabilidade)</w:t>
+@+ 1181 8
+<w:t xml:space="preserve">156        “responsabilidade”</w:t>
+@+ 1190 8
+<w:t xml:space="preserve">157        “responsabilidade”</w:t>
+@+ 1199 8
+<w:t xml:space="preserve">158        “responsabilidade”</w:t>
+@+ 1208 8
+<w:t xml:space="preserve">159        “responsabilidade”</w:t>
+@+ 1217 8
+<w:t xml:space="preserve">160        “responsabilidade”</w:t>
+@+ 1226 8
+<w:t xml:space="preserve">161        “responsabilidade”</w:t>
+@+ 1235 8
+<w:t xml:space="preserve">162        “responsabilidade”</w:t>
+@+ 1244 8
+<w:t xml:space="preserve">163        “responsabilidade”</w:t>
+@+ 1253 8
+<w:t xml:space="preserve">164        “responsabilidade”</w:t>
+@+ 1262 8
+<w:t xml:space="preserve">165        “responsabilidade”</w:t>
+@+ 1271 8
+<w:t xml:space="preserve">166        “responsabilidade”</w:t>
+@+ 1280 8
+<w:t xml:space="preserve">167        “responsabilidade”</w:t>
+@+ 1289 8
+<w:t xml:space="preserve">168        “responsabilidade”</w:t>
+@+ 1298 8
+<w:t xml:space="preserve">169        “responsabilidade”</w:t>
+@+ 1307 8
+<w:t xml:space="preserve">170        “responsabilidade”</w:t>
+@+ 1442 5
+<w:ind w:left="0" w:right="9446"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">171        www.responsabilidade.com</w:t>
+@+ 1451 5
+<w:ind w:left="0" w:right="9336"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">172        www.responsabilidade.com</w:t>
+@+ 1460 5
+<w:ind w:left="0" w:right="9268"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">173        www.responsabilidade.com</w:t>
+@+ 1469 5
+<w:ind w:left="0" w:right="9171"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">174        www.responsabilidade.com</w:t>
+@+ 1478 5
+<w:ind w:left="0" w:right="9054"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">175        www.responsabilidade.com</w:t>
+@+ 1487 5
+@+ 601 3
+<w:t xml:space="preserve">176        www.responsabilidade.com</w:t>
+@+ 1496 5
+<w:ind w:left="0" w:right="8816"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">177        www.responsabilidade.com</w:t>
+@+ 1136 8
+<w:t xml:space="preserve">178        www.responsabilidade.com</w:t>
+@+ 1514 5
+<w:ind w:left="0" w:right="8577"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">179        www.responsabilidade.com</w:t>
+@+ 1523 5
+<w:ind w:left="0" w:right="8461"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">180        www.responsabilidade.com</w:t>
+@+ 1532 5
+<w:ind w:left="0" w:right="8339"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">181        www.responsabilidade.com</w:t>
+@+ 1541 5
+<w:ind w:left="0" w:right="8253"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">182        www.responsabilidade.com</w:t>
+@+ 1550 5
+<w:ind w:left="0" w:right="8204"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">183        www.responsabilidade.com</w:t>
+@+ 1559 5
+@+ 763 3
+<w:t xml:space="preserve">184        www.responsabilidade.com</w:t>
+@+ 1568 5
+<w:ind w:left="0" w:right="8070"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">185        www.responsabilidade.com</w:t>
+@+ 1577 5
+<w:ind w:left="0" w:right="7947"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">186        www.responsabilidade.com</w:t>
+@+ 1586 5
+<w:ind w:left="0" w:right="7825"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">187        www.responsabilidade.com</w:t>
+@+ 1595 5
+<w:ind w:left="0" w:right="7703"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">188        www.responsabilidade.com</w:t>
+@+ 1604 5
+<w:ind w:left="0" w:right="7611"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">189        www.responsabilidade.com</w:t>
+@+ 1613 5
+<w:ind w:left="0" w:right="7525"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">190        www.responsabilidade.com</w:t>
+@+ 1622 5
+<w:ind w:left="0" w:right="7409"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">191        www.responsabilidade.com</w:t>
+@+ 1631 5
+@+ 1060 3
+<w:t xml:space="preserve">192        responsabilidade/administração</w:t>
+@+ 1640 5
+@+ 1069 3
+<w:t xml:space="preserve">193        responsabilidade/administração</w:t>
+@+ 1649 5
+@+ 1078 3
+<w:t xml:space="preserve">194        responsabilidade/administração</w:t>
+@+ 1658 5
+@+ 1087 3
+<w:t xml:space="preserve">195        responsabilidade/administração</w:t>
+@+ 1667 5
+@+ 1096 3
+<w:t xml:space="preserve">196        responsabilidade/administração</w:t>
+@+ 1676 5
+@+ 1105 3
+<w:t xml:space="preserve">197        responsabilidade/administração</w:t>
+@+ 1685 5
+@+ 1114 3
+<w:t xml:space="preserve">198        responsabilidade/administração</w:t>
+@+ 1694 5
+@+ 1123 3
+<w:t xml:space="preserve">199        responsabilidade/administração</w:t>
+@+ 1703 5
+@+ 1132 3
+<w:t xml:space="preserve">200        responsabilidade/administração</w:t>
+@+ 1514 8
+<w:t xml:space="preserve">201        responsabilidade/administração</w:t>
+@+ 1721 5
+@+ 1150 3
+<w:t xml:space="preserve">202        responsabilidade/administração</w:t>
+@+ 1730 5
+@+ 1159 3
+<w:t xml:space="preserve">203        responsabilidade/administração</w:t>
+@+ 1739 5
+@+ 1168 3
+<w:t xml:space="preserve">204        responsabilidade/administração</w:t>
+@+ 1748 5
+@+ 934 3
+<w:t xml:space="preserve">205        responsabilidade/administração</w:t>
+@+ 1757 5
+<w:ind w:left="0" w:right="8149"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">206        responsabilidade/administração</w:t>
+@+ 1766 5
+@+ 781 3
+<w:t xml:space="preserve">207        responsabilidade/administração</w:t>
+@+ 1775 5
+<w:ind w:left="0" w:right="7935"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">208        responsabilidade/administração</w:t>
+@+ 1784 5
+<w:ind w:left="0" w:right="7782"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">209        responsabilidade/administração</w:t>
+@+ 1793 5
+<w:ind w:left="0" w:right="7666"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">210        responsabilidade/administração</w:t>
+@+ 1802 5
+<w:ind w:left="0" w:right="7580"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">211        responsabilidade/administração</w:t>
+@+ 1811 5
+<w:ind w:left="0" w:right="7495"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">212        responsabilidade/administração</w:t>
+@+ 1820 5
+<w:ind w:left="0" w:right="7415"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">213        responsabilidade/administração</w:t>
+@+ 1829 5
+<w:ind w:left="0" w:right="7330"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">214        responsabilidade/administração</w:t>
+@+ 1838 5
+<w:ind w:left="0" w:right="7262"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">215        responsabilidade/administração</w:t>
+@+ 1847 5
+<w:ind w:left="0" w:right="7165"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">216        responsabilidade/administração</w:t>
+@+ 1856 5
+<w:ind w:left="0" w:right="7048"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">217        responsabilidade/administração</w:t>
+@+ 1865 5
+<w:ind w:left="0" w:right="6932"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">218        responsabilidade/administração</w:t>
+@+ 1640 8
+<w:t xml:space="preserve">219        responsabilidade_administração</w:t>
+@+ 1649 8
+<w:t xml:space="preserve">220        responsabilidade_administração</w:t>
+@+ 1658 8
+<w:t xml:space="preserve">221        responsabilidade_administração</w:t>
+@+ 1667 8
+<w:t xml:space="preserve">222        responsabilidade_administração</w:t>
+@+ 1676 8
+<w:t xml:space="preserve">223        responsabilidade_administração</w:t>
+@+ 1685 8
+<w:t xml:space="preserve">224        responsabilidade_administração</w:t>
+@+ 1694 8
+<w:t xml:space="preserve">225        responsabilidade_administração</w:t>
+@+ 1703 8
+<w:t xml:space="preserve">226        responsabilidade_administração</w:t>
+@+ 1712 8
+<w:t xml:space="preserve">227        responsabilidade_administração</w:t>
+@+ 1721 8
+<w:t xml:space="preserve">228        responsabilidade_administração</w:t>
+@+ 1730 8
+<w:t xml:space="preserve">229        responsabilidade_administração</w:t>
+@+ 1739 8
+<w:t xml:space="preserve">230        responsabilidade_administração</w:t>
+@+ 1748 8
+<w:t xml:space="preserve">231        responsabilidade_administração</w:t>
+@+ 1757 8
+<w:t xml:space="preserve">232        responsabilidade_administração</w:t>
+@+ 2000 5
+@+ 286 3
+<w:t xml:space="preserve">233        responsabilidade_administração</w:t>
+@+ 2009 5
+<w:ind w:left="0" w:right="7996"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">234        responsabilidade_administração</w:t>
+@+ 2018 5
+<w:ind w:left="0" w:right="7873"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">235        responsabilidade_administração</w:t>
+@+ 2027 5
+<w:ind w:left="0" w:right="7721"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">236        responsabilidade_administração</w:t>
+@+ 2036 5
+<w:ind w:left="0" w:right="7605"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">237        responsabilidade_administração</w:t>
+@+ 2045 5
+<w:ind w:left="0" w:right="7519"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">238        responsabilidade_administração</w:t>
+@+ 2054 5
+<w:ind w:left="0" w:right="7433"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">239        responsabilidade_administração</w:t>
+@+ 2063 5
+<w:ind w:left="0" w:right="7354"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">240        responsabilidade_administração</w:t>
+@+ 2072 5
+<w:ind w:left="0" w:right="7268"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">241        responsabilidade_administração</w:t>
+@+ 2081 5
+<w:ind w:left="0" w:right="7201"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">242        responsabilidade_administração</w:t>
+@+ 2090 5
+<w:ind w:left="0" w:right="7103"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">243        responsabilidade_administração</w:t>
+@+ 2099 5
+<w:ind w:left="0" w:right="6987"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">244        responsabilidade_administração</w:t>
+@+ 2108 5
+<w:ind w:left="0" w:right="6871"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">245        responsabilidade_administração</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="0" w:footer="0" w:gutter="0"/>
+<w:cols w:space="708"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 40.07 11.04 10
+l 51.36 = 73.23 = responsa
+l 63.96 = 40.94 = bili
+l 76.56 = 70.68 = dade123
+l 91.34 = 79.97 = 11res
+l 103.94 = 70.95 = ponsabili
+l 116.54 = 70.68 = dade123
+l 131.18 = 79.97 = 12res
+l 143.9 = 70.95 = ponsabili
+l 156.5 = 70.68 = dade123
+l 171.14 = 79.97 = 13res
+l 183.86 = 70.95 = ponsabili
+l 196.46 = 70.68 = dade123
+l 211.1 = 98.02 = 14respon
+l 223.82 = 95.64 = sabilidade123
+l 238.46 = 98.02 = 15respon
+l 251.06 = 95.64 = sabilidade123
+l 265.73 = 109.94 = 16responsa
+l 278.45 = 84.01 = bilidade123
+l 293.09 = 109.94 = 17responsa
+l 305.69 = 84.01 = bilidade123
+l 320.33 = 118.21 = 18responsabi
+l 333.05 = 75.48 = lidade123
+l 347.69 = 118.21 = 19responsabi
+l 360.29 = 75.48 = lidade123
+l 374.93 = 123 = 20responsabili
+l 387.65 = 70.68 = dade123
+l 402.29 = 123 = 21responsabili
+l 414.89 = 70.68 = dade123
+l 429.53 = 123 = 22responsabili
+l 442.15 = 70.68 = dade123
+l 456.91 = 123 = 23responsabili
+l 469.51 = 70.68 = dade123
+l 484.15 = 123 = 24responsabili
+l 496.75 = 70.68 = dade123
+l 511.51 = 123 = 25responsabili
+l 524.11 = 70.68 = dade123
+l 538.75 = 40.09 = 26
+l 551.35 = 79.69 = 123respon
+l 564.07 = 77.34 = sabilidade
+l 578.71 = 40.1 = 27
+l 591.31 = 79.69 = 123respon
+l 604.03 = 77.34 = sabilidade
+l 618.7 = 40.11 = 28
+l 631.3 = 79.69 = 123respon
+l 644.02 = 77.34 = sabilidade
+l 658.66 = 40.11 = 29
+l 671.26 = 91.6 = 123responsa
+l 683.86 = 65.7 = bilidade
+l 698.62 = 98.31 = 30123res
+l 711.22 = 95.71 = ponsabilidade
+l 725.86 = 98.31 = 31123res
+l 738.46 = 95.71 = ponsabilidade
+l 753.22 = 98.31 = 32123res
+l 765.82 = 95.71 = ponsabilidade
+l 780.46 = 116.36 = 33123respon
+l 793.06 = 77.34 = sabilidade
+page 595.32 841.92
+l 38.64 = 116.36 = 34123respon
+l 51.36 = 77.34 = sabilidade
+l 66 = 128.29 = 35123responsa
+l 78.6 = 65.7 = bilidade
+l 93.26 = 128.29 = 36123responsa
+l 105.98 = 65.7 = bilidade
+l 120.62 = 136.56 = 37123responsabi
+l 133.22 = 57.18 = lidade
+l 147.86 = 136.56 = 38123responsabi
+l 160.58 = 57.18 = lidade
+l 175.22 = 141.35 = 39123responsabili
+l 187.82 = 52.37 = dade
+l 202.46 = 141.35 = 40123responsabili
+l 215.18 = 52.37 = dade
+l 229.82 = 141.35 = 41123responsabili
+l 242.42 = 52.37 = dade
+l 257.06 = 40.01 = 42
+l 269.81 = 43.26 = res
+l 282.41 = 72.27 = pon2sabi
+l 295.01 = 57.18 = lidade
+l 309.65 = 79.97 = 43res
+l 322.37 = 77.06 = pon2sabili
+l 334.97 = 52.37 = dade
+l 349.61 = 79.97 = 44res
+l 362.33 = 77.06 = pon2sabili
+l 374.93 = 52.37 = dade
+l 389.57 = 79.97 = 45res
+l 402.29 = 77.06 = pon2sabili
+l 414.89 = 52.37 = dade
+l 429.53 = 79.97 = 46res
+l 442.15 = 101.82 = pon2sabilidade
+l 456.91 = 79.97 = 47res
+l 469.51 = 101.82 = pon2sabilidade
+l 484.15 = 79.97 = 48res
+l 496.75 = 101.82 = pon2sabilidade
+l 511.51 = 116.08 = 49respon2sa
+l 524.11 = 65.7 = bilidade
+l 538.75 = 116.08 = 50respon2sa
+l 551.35 = 65.7 = bilidade
+l 565.99 = 124.35 = 51respon2sabi
+l 578.71 = 57.18 = lidade
+l 593.35 = 124.35 = 52respon2sabi
+l 605.95 = 57.18 = lidade
+l 620.62 = 129.13 = 53respon2sabili
+l 633.34 = 52.37 = dade
+l 647.98 = 129.13 = 54respon2sabili
+l 660.58 = 52.37 = dade
+l 675.22 = 129.13 = 55respon2sabili
+l 687.94 = 52.37 = dade
+l 702.58 = 40.09 = 56
+l 715.18 = 74.07 = d'adminis
+l 727.9 = 58.64 = tração
+l 742.54 = 40.1 = 57
+l 755.14 = 74.07 = d'adminis
+l 767.86 = 58.64 = tração
+l 782.5 = 84.77 = 58d'ad
+l 795.1 = 84.3 = ministração
+page 595.32 841.92
+l 38.64 = 84.77 = 59d'ad
+l 51.36 = 84.3 = ministração
+l 66 = 96.46 = 60d'admi
+l 78.6 = 72.68 = nistração
+l 93.26 = 96.46 = 61d'admi
+l 105.98 = 72.68 = nistração
+l 120.62 = 96.46 = 62d'admi
+l 133.22 = 72.68 = nistração
+l 147.86 = 110.77 = 63d'adminis
+l 160.58 = 58.64 = tração
+l 175.22 = 110.77 = 64d'adminis
+l 187.82 = 58.64 = tração
+l 202.46 = 110.77 = 65d'adminis
+l 215.18 = 58.64 = tração
+l 229.82 = 123.58 = 66d'administra
+l 242.42 = 45.71 = ção
+l 257.06 = 123.58 = 67d'administra
+l 269.81 = 45.71 = ção
+l 284.45 = 40.11 = 68
+l 297.05 = 74.32 = d'adminis
+l 309.65 = 58.64 = tração
+l 324.29 = 40.11 = 69
+l 337.01 = 74.32 = d'adminis
+l 349.61 = 58.64 = tração
+l 364.25 = 85.14 = 70d'ad
+l 376.97 = 84.3 = ministração
+l 391.61 = 85.14 = 71d'ad
+l 404.21 = 84.3 = ministração
+l 418.85 = 96.71 = 72d'admi
+l 431.57 = 72.68 = nistração
+l 446.23 = 96.71 = 73d'admi
+l 458.83 = 72.68 = nistração
+l 473.47 = 96.71 = 74d'admi
+l 486.19 = 72.68 = nistração
+l 500.83 = 111.02 = 75d'adminis
+l 513.43 = 58.64 = tração
+l 528.07 = 111.02 = 76d'adminis
+l 540.79 = 58.64 = tração
+l 555.43 = 111.02 = 77d'adminis
+l 568.03 = 58.64 = tração
+l 582.67 = 123.95 = 78d'administra
+l 595.39 = 45.71 = ção
+l 610.03 = 123.95 = 79d'administra
+l 622.66 = 45.71 = ção
+l 637.3 = 40.07 = 80
+l 650.02 = 62.19 = guarda
+l 662.62 = 73.23 = responsa
+l 675.22 = 65.7 = bilidade
+l 689.86 = 38.58 = 81
+l 702.58 = 81.21 = guarda-res
+l 715.18 = 70.95 = ponsabili
+l 727.9 = 52.37 = dade
+l 742.54 = 40.01 = 82
+l 755.14 = 81.21 = guarda-res
+l 767.86 = 70.95 = ponsabili
+l 780.46 = 52.37 = dade
+page 595.32 841.92
+l 38.64 = 40.1 = 83
+l 51.36 = 81.21 = guarda-res
+l 63.96 = 95.71 = ponsabilidade
+l 78.6 = 98.9 = 84guarda
+l 91.34 = 86.29 = responsabili
+l 103.94 = 52.37 = dade
+l 118.58 = 98.9 = 85guarda
+l 131.18 = 86.29 = responsabili
+l 143.9 = 52.37 = dade
+l 158.54 = 98.9 = 86guarda
+l 171.14 = 111.05 = responsabilidade
+l 185.78 = 98.9 = 87guarda
+l 198.5 = 111.05 = responsabilidade
+l 213.14 = 117.92 = 88guarda-res
+l 225.74 = 95.71 = ponsabilidade
+l 240.38 = 117.92 = 89guarda-res
+l 253.1 = 95.71 = ponsabilidade
+l 267.77 = 117.92 = 90guarda-res
+l 280.37 = 95.71 = ponsabilidade
+l 295.01 = 135.97 = 91guarda-respon
+l 307.73 = 77.34 = sabilidade
+l 322.37 = 135.97 = 92guarda-respon
+l 334.97 = 77.34 = sabilidade
+l 349.61 = 147.89 = 93guarda-responsa
+l 362.33 = 65.7 = bilidade
+l 376.97 = 147.89 = 94guarda-responsa
+l 389.57 = 65.7 = bilidade
+l 404.21 = 156.05 = 95guarda-responsabi
+l 416.93 = 57.18 = lidade
+l 431.57 = 156.05 = 96guarda-responsabi
+l 444.19 = 57.18 = lidade
+l 458.83 = 160.83 = 97guarda-responsabili
+l 471.55 = 52.37 = dade
+l 486.19 = 160.83 = 98guarda-responsabili
+l 498.79 = 52.37 = dade
+l 513.43 = 160.83 = 99guarda-responsabili
+l 526.15 = 52.37 = dade
+l 540.79 = 46.17 = 100
+l 553.39 = 81.5 = responsabi
+l 565.99 = 72.81 = lidade-ad
+l 578.71 = 84.3 = ministração
+l 593.35 = 86.09 = 101res
+l 605.95 = 70.95 = ponsabili
+l 618.7 = 79.69 = dade-admi
+l 631.3 = 72.68 = nistração
+l 645.94 = 86.09 = 102res
+l 658.66 = 70.95 = ponsabili
+l 671.26 = 94 = dade-adminis
+l 683.86 = 58.64 = tração
+l 698.62 = 86.09 = 103res
+l 711.22 = 95.71 = ponsabilidade
+l 723.82 = 96.55 = administração
+l 738.46 = 104.14 = 104respon
+l 751.18 = 104.68 = sabilidade-admi
+l 763.78 = 72.68 = nistração
+l 778.42 = 104.14 = 105respon
+l 791.14 = 104.68 = sabilidade-admi
+l 803.76 = 72.68 = nistração
+page 595.32 841.92
+l 38.64 = 116.07 = 106responsa
+l 51.36 = 107.34 = bilidade-adminis
+l 63.96 = 58.64 = tração
+l 78.6 = 116.07 = 107responsa
+l 91.34 = 120.27 = bilidade-administra
+l 103.94 = 45.71 = ção
+l 118.58 = 124.33 = 108responsabi
+l 131.18 = 129.57 = lidade-administração
+l 145.94 = 124.33 = 109responsabi
+l 158.54 = 129.57 = lidade-administração
+l 173.18 = 129.13 = 110responsabili
+l 185.78 = 124.64 = dade-administração
+l 200.42 = 129.13 = 111responsabili
+l 213.14 = 124.64 = dade-administração
+l 227.78 = 129.13 = 112responsabili
+l 240.38 = 124.64 = dade-administração
+l 255.02 = 129.13 = 113responsabili
+l 267.77 = 124.64 = dade-administração
+l 282.41 = 153.89 = 114responsabilidade
+l 295.01 = 96.55 = administração
+l 309.65 = 153.89 = 115responsabilidade
+l 322.37 = 96.55 = administração
+l 337.01 = 153.89 = 116responsabilidade
+l 349.61 = 96.55 = administração
+l 364.25 = 153.89 = 117responsabilidade
+l 376.97 = 96.55 = administração
+l 391.61 = 169.52 = 118responsabilidade-ad
+l 404.21 = 84.3 = ministração
+l 418.85 = 181.23 = 119responsabilidade-admi
+l 431.57 = 72.68 = nistração
+l 446.23 = 181.23 = 120responsabilidade-admi
+l 458.83 = 72.68 = nistração
+l 473.47 = 181.23 = 121responsabilidade-admi
+l 486.19 = 72.68 = nistração
+l 500.83 = 195.54 = 122responsabilidade-adminis
+l 513.43 = 58.64 = tração
+l 528.07 = 195.54 = 123responsabilidade-adminis
+l 540.79 = 58.64 = tração
+l 555.43 = 195.54 = 124responsabilidade-adminis
+l 568.03 = 58.64 = tração
+l 582.67 = 208.36 = 125responsabilidade-administra
+l 595.39 = 45.71 = ção
+l 610.03 = 208.36 = 126responsabilidade-administra
+l 622.66 = 45.71 = ção
+l 637.3 = 46.2 = 127
+l 650.02 = 81.5 = responsabi
+l 662.62 = 59.68 = lidade,
+l 677.26 = 86.09 = 128res
+l 689.86 = 70.95 = ponsabili
+l 702.58 = 54.89 = dade,
+l 717.22 = 86.09 = 129res
+l 729.82 = 70.95 = ponsabili
+l 742.54 = 54.89 = dade,
+l 757.18 = 86.09 = 130res
+l 769.78 = 98.21 = ponsabilidade,
+l 784.42 = 104.14 = 131respon
+l 797.16 = 79.84 = sabilidade,
+page 595.32 841.92
+l 38.64 = 104.14 = 132respon
+l 51.36 = 79.84 = sabilidade,
+l 66 = 116.07 = 133responsa
+l 78.6 = 68.21 = bilidade,
+l 93.26 = 116.07 = 134responsa
+l 105.98 = 68.21 = bilidade,
+l 120.62 = 124.33 = 135responsabi
+l 133.22 = 59.68 = lidade,
+l 147.86 = 124.33 = 136responsabi
+l 160.58 = 59.68 = lidade,
+l 175.22 = 129.13 = 137responsabili
+l 187.82 = 54.89 = dade,
+l 202.46 = 129.13 = 138responsabili
+l 215.18 = 54.89 = dade,
+l 229.82 = 129.13 = 139responsabili
+l 242.42 = 54.89 = dade,
+l 257.06 = 129.13 = 140responsabili
+l 269.81 = 54.89 = dade,
+l 284.45 = 44.68 = 141
+l 297.05 = 76.94 = (responsa
+l 309.65 = 69.4 = bilidade)
+l 324.29 = 46.12 = 142
+l 337.01 = 85.21 = (responsabi
+l 349.61 = 60.88 = lidade)
+l 364.25 = 89.8 = 143(res
+l 376.97 = 70.95 = ponsabili
+l 389.57 = 56.08 = dade)
+l 404.21 = 89.8 = 144(res
+l 416.93 = 99.41 = ponsabilidade)
+l 431.57 = 89.8 = 145(res
+l 444.19 = 99.41 = ponsabilidade)
+l 458.83 = 107.85 = 146(respon
+l 471.55 = 81.04 = sabilidade)
+l 486.19 = 107.85 = 147(respon
+l 498.79 = 81.04 = sabilidade)
+l 513.43 = 119.65 = 148(responsa
+l 526.15 = 69.4 = bilidade)
+l 540.79 = 119.65 = 149(responsa
+l 553.39 = 69.4 = bilidade)
+l 568.03 = 127.92 = 150(responsabi
+l 580.75 = 60.88 = lidade)
+l 595.39 = 127.92 = 151(responsabi
+l 607.99 = 60.88 = lidade)
+l 622.66 = 132.71 = 152(responsabili
+l 635.38 = 56.08 = dade)
+l 650.02 = 132.71 = 153(responsabili
+l 662.62 = 56.08 = dade)
+l 677.26 = 132.71 = 154(responsabili
+l 689.86 = 56.08 = dade)
+l 704.62 = 132.71 = 155(responsabili
+l 717.22 = 56.08 = dade)
+l 731.86 = 46.19 = 156
+l 744.46 = 76.94 = "responsa
+l 757.18 = 69.3 = bilidade"
+l 771.82 = 46.2 = 157
+l 784.42 = 85.21 = "responsabi
+l 797.16 = 60.78 = lidade"
+page 595.32 841.92
+l 38.64 = 89.8 = 158"res
+l 51.36 = 70.95 = ponsabili
+l 63.96 = 55.98 = dade"
+l 78.6 = 89.8 = 159"res
+l 91.34 = 99.31 = ponsabilidade"
+l 105.98 = 89.8 = 160"res
+l 118.58 = 99.31 = ponsabilidade"
+l 133.22 = 107.85 = 161"respon
+l 145.94 = 80.94 = sabilidade"
+l 160.58 = 107.85 = 162"respon
+l 173.18 = 80.94 = sabilidade"
+l 187.82 = 119.65 = 163"responsa
+l 200.42 = 69.3 = bilidade"
+l 215.18 = 119.65 = 164"responsa
+l 227.78 = 69.3 = bilidade"
+l 242.42 = 127.92 = 165"responsabi
+l 255.02 = 60.78 = lidade"
+l 269.81 = 127.92 = 166"responsabi
+l 282.41 = 60.78 = lidade"
+l 297.05 = 132.71 = 167"responsabili
+l 309.65 = 55.98 = dade"
+l 324.29 = 132.71 = 168"responsabili
+l 337.01 = 55.98 = dade"
+l 351.65 = 132.71 = 169"responsabili
+l 364.25 = 55.98 = dade"
+l 378.89 = 132.71 = 170"responsabili
+l 391.61 = 55.98 = dade"
+l 406.25 = 44.68 = 171
+l 418.85 = 88.17 = www.respon
+l 431.57 = 52.57 = sabili
+l 444.19 = 76.07 = dade.com
+l 458.83 = 46.12 = 172
+l 471.55 = 88.17 = www.respon
+l 484.15 = 52.57 = sabili
+l 496.75 = 76.07 = dade.com
+l 511.51 = 46.2 = 173
+l 524.11 = 88.17 = www.respon
+l 536.71 = 101.02 = sabilidade.com
+l 551.35 = 46.17 = 174
+l 564.07 = 100.09 = www.responsa
+l 576.67 = 89.38 = bilidade.com
+l 591.31 = 46.26 = 175
+l 604.03 = 108.36 = www.responsabi
+l 616.63 = 80.86 = lidade.com
+l 631.3 = 112.95 = 176www.res
+l 644.02 = 70.95 = ponsabili
+l 656.62 = 76.07 = dade.com
+l 671.26 = 112.95 = 177www.res
+l 683.86 = 119.39 = ponsabilidade.com
+l 698.62 = 112.95 = 178www.res
+l 711.22 = 119.39 = ponsabilidade.com
+l 725.86 = 131 = 179www.respon
+l 738.46 = 101.02 = sabilidade.com
+l 753.22 = 131 = 180www.respon
+l 765.82 = 101.02 = sabilidade.com
+l 780.46 = 142.93 = 181www.responsa
+l 793.06 = 89.38 = bilidade.com
+page 595.32 841.92
+l 38.64 = 142.93 = 182www.responsa
+l 51.36 = 89.38 = bilidade.com
+l 66 = 151.07 = 183www.responsabi
+l 78.6 = 80.86 = lidade.com
+l 93.26 = 151.07 = 184www.responsabi
+l 105.98 = 80.86 = lidade.com
+l 120.62 = 155.87 = 185www.responsabili
+l 133.22 = 76.07 = dade.com
+l 147.86 = 155.87 = 186www.responsabili
+l 160.58 = 76.07 = dade.com
+l 175.22 = 155.87 = 187www.responsabili
+l 187.82 = 76.07 = dade.com
+l 202.46 = 155.87 = 188www.responsabili
+l 215.18 = 76.07 = dade.com
+l 229.82 = 155.87 = 189www.responsabili
+l 242.42 = 76.07 = dade.com
+l 257.06 = 155.87 = 190www.responsabili
+l 269.81 = 76.07 = dade.com
+l 284.45 = 155.87 = 191www.responsabili
+l 297.05 = 76.07 = dade.com
+l 311.69 = 46.12 = 192
+l 324.29 = 81.5 = responsabi
+l 337.01 = 72.19 = lidade/ad
+l 349.61 = 84.3 = ministração
+l 364.25 = 86.09 = 193res
+l 376.97 = 70.95 = ponsabili
+l 389.57 = 79.09 = dade/admi
+l 402.29 = 72.68 = nistração
+l 416.93 = 86.09 = 194res
+l 429.53 = 70.95 = ponsabili
+l 442.15 = 93.4 = dade/adminis
+l 454.87 = 58.64 = tração
+l 469.51 = 86.09 = 195res
+l 482.11 = 70.95 = ponsabili
+l 494.83 = 93.4 = dade/adminis
+l 507.43 = 58.64 = tração
+l 522.07 = 104.14 = 196respon
+l 534.79 = 104.04 = sabilidade/admi
+l 547.39 = 72.68 = nistração
+l 562.03 = 104.14 = 197respon
+l 574.75 = 104.04 = sabilidade/admi
+l 587.35 = 72.68 = nistração
+l 601.99 = 116.07 = 198responsa
+l 614.59 = 106.72 = bilidade/adminis
+l 627.34 = 58.64 = tração
+l 641.98 = 116.07 = 199responsa
+l 654.58 = 119.64 = bilidade/administra
+l 667.3 = 45.71 = ção
+l 681.94 = 124.33 = 200responsabi
+l 694.54 = 128.94 = lidade/administração
+l 709.18 = 124.33 = 201responsabi
+l 721.9 = 128.94 = lidade/administração
+l 736.54 = 129.13 = 202responsabili
+l 749.14 = 124.04 = dade/administração
+l 763.78 = 129.13 = 203responsabili
+l 776.5 = 124.04 = dade/administração
+l 791.14 = 129.13 = 204responsabili
+l 803.76 = 124.04 = dade/administração
+page 595.32 841.92
+l 38.64 = 129.13 = 205responsabili
+l 51.36 = 124.04 = dade/administração
+l 66 = 129.13 = 206responsabili
+l 78.6 = 124.04 = dade/administração
+l 93.26 = 129.13 = 207responsabili
+l 105.98 = 124.04 = dade/administração
+l 120.62 = 129.13 = 208responsabili
+l 133.22 = 124.04 = dade/administração
+l 147.86 = 168.9 = 209responsabilidade/ad
+l 160.58 = 84.3 = ministração
+l 175.22 = 168.9 = 210responsabilidade/ad
+l 187.82 = 84.3 = ministração
+l 202.46 = 180.59 = 211responsabilidade/admi
+l 215.18 = 72.68 = nistração
+l 229.82 = 180.59 = 212responsabilidade/admi
+l 242.42 = 72.68 = nistração
+l 257.06 = 180.59 = 213responsabilidade/admi
+l 269.81 = 72.68 = nistração
+l 284.45 = 194.9 = 214responsabilidade/adminis
+l 297.05 = 58.64 = tração
+l 311.69 = 194.9 = 215responsabilidade/adminis
+l 324.29 = 58.64 = tração
+l 339.05 = 194.9 = 216responsabilidade/adminis
+l 351.65 = 58.64 = tração
+l 366.29 = 207.72 = 217responsabilidade/administra
+l 378.89 = 45.71 = ção
+l 393.65 = 207.72 = 218responsabilidade/administra
+l 406.25 = 45.71 = ção
+l 420.89 = 46.22 = 219
+l 433.49 = 81.5 = responsabi
+l 446.23 = 75.18 = lidade_ad
+l 458.83 = 84.3 = ministração
+l 473.47 = 86.09 = 220res
+l 486.19 = 70.95 = ponsabili
+l 498.79 = 82.09 = dade_admi
+l 511.51 = 72.68 = nistração
+l 526.15 = 86.09 = 221res
+l 538.75 = 70.95 = ponsabili
+l 551.35 = 82.09 = dade_admi
+l 564.07 = 72.68 = nistração
+l 578.71 = 86.09 = 222res
+l 591.31 = 70.95 = ponsabili
+l 604.03 = 96.4 = dade_adminis
+l 616.63 = 58.64 = tração
+l 631.3 = 104.14 = 223respon
+l 644.02 = 95.34 = sabilidade_ad
+l 656.62 = 84.3 = ministração
+l 671.26 = 104.14 = 224respon
+l 683.86 = 107.04 = sabilidade_admi
+l 696.58 = 72.68 = nistração
+l 711.22 = 116.07 = 225responsa
+l 723.82 = 109.73 = bilidade_adminis
+l 736.54 = 58.64 = tração
+l 751.18 = 116.07 = 226responsa
+l 763.78 = 122.66 = bilidade_administra
+l 776.5 = 45.71 = ção
+page 595.32 841.92
+l 38.64 = 124.33 = 227responsabi
+l 51.36 = 114.13 = lidade_administra
+l 63.96 = 45.71 = ção
+l 78.6 = 124.33 = 228responsabi
+l 91.34 = 114.13 = lidade_administra
+l 103.94 = 45.71 = ção
+l 118.58 = 129.13 = 229responsabili
+l 131.18 = 127.13 = dade_administração
+l 145.94 = 129.13 = 230responsabili
+l 158.54 = 127.13 = dade_administração
+l 173.18 = 129.13 = 231responsabili
+l 185.78 = 127.13 = dade_administração
+l 200.42 = 129.13 = 232responsabili
+l 213.14 = 127.13 = dade_administração
+l 227.78 = 129.13 = 233responsabili
+l 240.38 = 127.13 = dade_administração
+l 255.02 = 129.13 = 234responsabili
+l 267.77 = 127.13 = dade_administração
+l 282.41 = 129.13 = 235responsabili
+l 295.01 = 127.13 = dade_administração
+l 309.65 = 171.9 = 236responsabilidade_ad
+l 322.37 = 84.3 = ministração
+l 337.01 = 171.9 = 237responsabilidade_ad
+l 349.61 = 84.3 = ministração
+l 364.25 = 183.59 = 238responsabilidade_admi
+l 376.97 = 72.68 = nistração
+l 391.61 = 183.59 = 239responsabilidade_admi
+l 404.21 = 72.68 = nistração
+l 418.85 = 183.59 = 240responsabilidade_admi
+l 431.57 = 72.68 = nistração
+l 446.23 = 197.92 = 241responsabilidade_adminis
+l 458.83 = 58.64 = tração
+l 473.47 = 197.92 = 242responsabilidade_adminis
+l 486.19 = 58.64 = tração
+l 500.83 = 197.92 = 243responsabilidade_adminis
+l 513.43 = 58.64 = tração
+l 528.07 = 210.84 = 244responsabilidade_administra
+l 540.79 = 45.71 = ção
+l 555.43 = 210.84 = 245responsabilidade_administra
+l 568.03 = 45.71 = ção

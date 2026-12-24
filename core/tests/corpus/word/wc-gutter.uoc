@@ -1,0 +1,2612 @@
+uo-corpus 1
+
+=== f5-inside-r1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:align>inside</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>5080000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="762000" cy="254000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="762000" cy="254000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">IM Hxg</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="insideMargin">
+<wp:posOffset>0</wp:posOffset>
+@+ 11 2
+<wp:posOffset>5588000</wp:posOffset>
+@+ 14 4
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+@+ 19 24
+<w:t xml:space="preserve">IN Hxg</w:t>
+@+ 44 17
+<w:t xml:space="preserve">pagina 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+<w:sectPr>
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251661312" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 8 10
+<wp:docPr id="103" name="Caixa de Texto 3"/>
+@+ 19 43
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251662336" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 63 10
+<wp:docPr id="104" name="Caixa de Texto 4"/>
+@+ 74 42
+<w:t xml:space="preserve">pagina 2 Hxg</w:t>
+@+ 117 6
+@+ 130 5
+@+ 123 4
+<w:pgNumType w:start="1"/>
+@+ 127 3
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 113.98 11.04 Cab1
+l 81.12 = 149.36 = pagina1Hxg
+l 93.86 185.09 502.36 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 470.23 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 461 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 393.26 = procedimentoosdeéempresasegurança.
+l 414.17 92.54 126.76 = IMHxg
+l 454.27 7.44 40.45 = INHxg
+o path 84.55 399.5 145.55 420.5 /000000
+o path -0.5 439.5 60.5 460.5 =
+page 595.32 841.92
+l 45.72 85.1 113.98 = Cab1
+l 81.12 = 149.36 = pagina2Hxg
+l 93.86 105.14 422.41 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 390.28 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 381.05 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 313.31 = procedimentoosdeéempresasegurança.
+l 414.17 486.1 520.31 = IMHxg
+l 454.27 546.1 579.11 = INHxg
+o path 478.1 399.5 539.1 420.5 /000000
+o path 538.1 439.5 599.1 460.5 =
+
+=== g-gut-cols-nomirror
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">coluna 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">coluna 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">coluna 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">coluna 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">coluna 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">coluna 6 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">coluna 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 54 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 55 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 56 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 57 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 58 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 59 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 60 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 61 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 62 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 63 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 64 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 65 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 66 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 67 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 68 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 69 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 70 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 71 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 72 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 73 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 74 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 75 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 76 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 77 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 78 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 79 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 80 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 81 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 82 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 83 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 84 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 85 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 86 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 87 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 88 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 89 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 90 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 91 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 92 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 93 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 94 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 95 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 96 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 97 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 98 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 99 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 100 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 101 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 102 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 103 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 104 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 105 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 106 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 107 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 108 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 109 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 110 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 111 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 112 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 113 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 114 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 115 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 116 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 117 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 118 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 119 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 120 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 121 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 122 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 123 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 124 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 125 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 126 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 127 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 128 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 129 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">coluna 130 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 3
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="1440"/>
+<w:cols w:num="2" w:space="708"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 157.1 220.72 11.04 coluna1Hxg
+l 93.86 = = = coluna2Hxg
+l 106.46 = = = coluna3Hxg
+l 119.18 = = = coluna4Hxg
+l 131.78 = = = coluna5Hxg
+l 144.38 = = = coluna6Hxg
+l 157.1 = = = coluna7Hxg
+l 169.7 = = = coluna8Hxg
+l 182.42 = = = coluna9Hxg
+l 195.02 = 226.84 = coluna10Hxg
+l 207.62 = = = coluna11Hxg
+l 220.34 = = = coluna12Hxg
+l 232.94 = = = coluna13Hxg
+l 245.66 = = = coluna14Hxg
+l 258.26 = = = coluna15Hxg
+l 271.01 = = = coluna16Hxg
+l 283.61 = = = coluna17Hxg
+l 296.21 = = = coluna18Hxg
+l 308.93 = = = coluna19Hxg
+l 321.53 = = = coluna20Hxg
+l 334.25 = = = coluna21Hxg
+l 346.85 = = = coluna22Hxg
+l 359.45 = = = coluna23Hxg
+l 372.17 = = = coluna24Hxg
+l 384.77 = = = coluna25Hxg
+l 397.49 = = = coluna26Hxg
+l 410.09 = = = coluna27Hxg
+l 422.69 = = = coluna28Hxg
+l 435.41 = = = coluna29Hxg
+l 448.03 = = = coluna30Hxg
+l 460.75 = = = coluna31Hxg
+l 473.35 = = = coluna32Hxg
+l 485.95 = = = coluna33Hxg
+l 498.67 = = = coluna34Hxg
+l 511.27 = = = coluna35Hxg
+l 523.99 = = = coluna36Hxg
+l 536.59 = = = coluna37Hxg
+l 549.31 = = = coluna38Hxg
+l 561.91 = = = coluna39Hxg
+l 574.51 = = = coluna40Hxg
+l 587.23 = = = coluna41Hxg
+l 599.83 = = = coluna42Hxg
+l 612.55 = = = coluna43Hxg
+l 625.18 = = = coluna44Hxg
+l 637.78 = = = coluna45Hxg
+l 650.5 = = = coluna46Hxg
+l 663.1 = = = coluna47Hxg
+l 675.82 = = = coluna48Hxg
+l 688.42 = = = coluna49Hxg
+l 701.02 = = = coluna50Hxg
+l 713.74 = = = coluna51Hxg
+l 726.34 = = = coluna52Hxg
+l 739.06 = = = coluna53Hxg
+l 751.66 = = = coluna54Hxg
+l 764.26 = = = coluna55Hxg
+l 776.98 = = = coluna56Hxg
+l 81.12 365.59 435.33 = coluna57Hxg
+l 93.86 = = = coluna58Hxg
+l 106.46 = = = coluna59Hxg
+l 119.18 = = = coluna60Hxg
+l 131.78 = = = coluna61Hxg
+l 144.38 = = = coluna62Hxg
+l 157.1 = = = coluna63Hxg
+l 169.7 = = = coluna64Hxg
+l 182.42 = = = coluna65Hxg
+l 195.02 = = = coluna66Hxg
+l 207.62 = = = coluna67Hxg
+l 220.34 = = = coluna68Hxg
+l 232.94 = = = coluna69Hxg
+l 245.66 = = = coluna70Hxg
+l 258.26 = = = coluna71Hxg
+l 271.01 = = = coluna72Hxg
+l 283.61 = = = coluna73Hxg
+l 296.21 = = = coluna74Hxg
+l 308.93 = = = coluna75Hxg
+l 321.53 = = = coluna76Hxg
+l 334.25 = = = coluna77Hxg
+l 346.85 = = = coluna78Hxg
+l 359.45 = = = coluna79Hxg
+l 372.17 = = = coluna80Hxg
+l 384.77 = = = coluna81Hxg
+l 397.49 = = = coluna82Hxg
+l 410.09 = = = coluna83Hxg
+l 422.69 = = = coluna84Hxg
+l 435.41 = = = coluna85Hxg
+l 448.03 = = = coluna86Hxg
+l 460.75 = = = coluna87Hxg
+l 473.35 = = = coluna88Hxg
+l 485.95 = = = coluna89Hxg
+l 498.67 = = = coluna90Hxg
+l 511.27 = = = coluna91Hxg
+l 523.99 = = = coluna92Hxg
+l 536.59 = = = coluna93Hxg
+l 549.31 = = = coluna94Hxg
+l 561.91 = = = coluna95Hxg
+l 574.51 = = = coluna96Hxg
+l 587.23 = = = coluna97Hxg
+l 599.83 = = = coluna98Hxg
+l 612.55 = = = coluna99Hxg
+l 625.18 = 441.49 = coluna100Hxg
+l 637.78 = = = coluna101Hxg
+l 650.5 = = = coluna102Hxg
+l 663.1 = = = coluna103Hxg
+l 675.82 = = = coluna104Hxg
+l 688.42 = = = coluna105Hxg
+l 701.02 = = = coluna106Hxg
+l 713.74 = = = coluna107Hxg
+l 726.34 = = = coluna108Hxg
+l 739.06 = = = coluna109Hxg
+l 751.66 = = = coluna110Hxg
+l 764.26 = = = coluna111Hxg
+l 776.98 = = = coluna112Hxg
+page 595.32 841.92
+l 81.12 157.1 233 = coluna113Hxg
+l 93.86 = = = coluna114Hxg
+l 106.46 = = = coluna115Hxg
+l 119.18 = = = coluna116Hxg
+l 131.78 = = = coluna117Hxg
+l 144.38 = = = coluna118Hxg
+l 157.1 = = = coluna119Hxg
+l 169.7 = = = coluna120Hxg
+l 182.42 = = = coluna121Hxg
+l 195.02 = = = coluna122Hxg
+l 207.62 = = = coluna123Hxg
+l 220.34 = = = coluna124Hxg
+l 232.94 = = = coluna125Hxg
+l 245.66 = = = coluna126Hxg
+l 258.26 = = = coluna127Hxg
+l 271.01 = = = coluna128Hxg
+l 283.61 = = = coluna129Hxg
+l 296.21 = = = coluna130Hxg
+
+=== g-gut-cols-uneq
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < g-gut-cols-nomirror
+@@ 657 1
+<w:cols w:num="2" w:space="400" w:equalWidth="0">
+<w:col w:w="3000" w:space="400"/>
+<w:col w:w="4171"/>
+</w:cols>
+--- !office < g-gut-cols-nomirror
+@@ 59 1
+l 81.12 327.07 396.81 = coluna57Hxg
+@@ 102 1
+l 625.18 = 402.97 = coluna100Hxg
+@@ 116 1
+l 81.12 56.64 132.54 = coluna113Hxg
+
+=== g-gut-cols
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = g-gut-cols-nomirror
+--- !office < g-gut-cols-nomirror
+@@ 116 1
+l 81.12 56.64 132.54 = coluna113Hxg
+
+=== g-gut-float-nomirror
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < f5-inside-r1
+@@ 10 1
+<wp:posOffset>0</wp:posOffset>
+@@ 13 1
+<wp:posOffset>3810000</wp:posOffset>
+@@ 43 1
+<w:t xml:space="preserve">M Hxg</w:t>
+@@ 64 0
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1270000</wp:posOffset>
+@+ 197 2
+<wp:posOffset>4318000</wp:posOffset>
+@+ 69 29
+<w:t xml:space="preserve">P Hxg</w:t>
+@+ 175 18
+@+ 138 6
+<wp:posOffset>4826000</wp:posOffset>
+@+ 145 50
+<wp:positionH relativeFrom="page">
+@+ 141 3
+<wp:posOffset>5334000</wp:posOffset>
+@+ 200 29
+<w:t xml:space="preserve">IP Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251663360" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="leftMargin">
+<wp:align>left</wp:align>
+@+ 197 2
+<wp:posOffset>5842000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="105" name="Caixa de Texto 5"/>
+@+ 205 24
+<w:t xml:space="preserve">LM Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251664384" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 139 2
+<wp:align>right</wp:align>
+@+ 197 2
+<wp:posOffset>6350000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="106" name="Caixa de Texto 6"/>
+@+ 205 24
+<w:t xml:space="preserve">RM Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251665408" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+@@ 68 1
+<wp:posOffset>6858000</wp:posOffset>
+@@ 73 1
+<wp:docPr id="107" name="Caixa de Texto 7"/>
+@@ 116 1
+<w:t xml:space="preserve">ancora 1 Hxg</w:t>
+@@ 121 9
+<w:pageBreakBefore/>
+@@ 132 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251669504" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 139 2
+@+ 196 3
+<wp:posOffset>3810000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="111" name="Caixa de Texto 11"/>
+@+ 205 24
+<w:t xml:space="preserve">M Hxg</w:t>
+@@ 135 0
+@+ 177 16
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251670528" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1270000</wp:posOffset>
+@+ 197 2
+<wp:posOffset>4318000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="112" name="Caixa de Texto 12"/>
+@+ 205 22
+@@ 137 0
+<w:t xml:space="preserve">P Hxg</w:t>
+@+ 230 17
+@@ 138 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251671552" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 144 1
+<wp:posOffset>4826000</wp:posOffset>
+@@ 149 1
+<wp:docPr id="113" name="Caixa de Texto 13"/>
+@@ 193 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251672576" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 195 0
+<wp:positionH relativeFrom="page">
+@+ 141 3
+<wp:posOffset>5334000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="114" name="Caixa de Texto 14"/>
+@+ 205 24
+<w:t xml:space="preserve">IP Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251673600" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="leftMargin">
+<wp:align>left</wp:align>
+@+ 197 2
+<wp:posOffset>5842000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="115" name="Caixa de Texto 15"/>
+@+ 205 24
+<w:t xml:space="preserve">LM Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251674624" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 139 2
+<wp:align>right</wp:align>
+@+ 197 2
+<wp:posOffset>6350000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="116" name="Caixa de Texto 16"/>
+@+ 205 24
+<w:t xml:space="preserve">RM Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251675648" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+@@ 199 1
+<wp:posOffset>6858000</wp:posOffset>
+@@ 204 1
+<wp:docPr id="117" name="Caixa de Texto 17"/>
+@@ 247 1
+<w:t xml:space="preserve">ancora 2 Hxg</w:t>
+@@ 252 2
+<w:pageBreakBefore/>
+@@ 256 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251679744" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 139 2
+@+ 196 3
+<wp:posOffset>3810000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="121" name="Caixa de Texto 21"/>
+@+ 205 24
+<w:t xml:space="preserve">M Hxg</w:t>
+@@ 259 0
+@+ 177 16
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251680768" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1270000</wp:posOffset>
+@+ 197 2
+<wp:posOffset>4318000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="122" name="Caixa de Texto 22"/>
+@+ 205 24
+<w:t xml:space="preserve">P Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251681792" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 139 5
+<wp:posOffset>4826000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="123" name="Caixa de Texto 23"/>
+@+ 150 43
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251682816" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+@+ 141 3
+<wp:posOffset>5334000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="124" name="Caixa de Texto 24"/>
+@+ 205 24
+<w:t xml:space="preserve">IP Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251683840" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="leftMargin">
+<wp:align>left</wp:align>
+@+ 197 2
+<wp:posOffset>5842000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="125" name="Caixa de Texto 25"/>
+@+ 205 24
+<w:t xml:space="preserve">LM Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251684864" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 139 2
+<wp:align>right</wp:align>
+@+ 197 2
+<wp:posOffset>6350000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="126" name="Caixa de Texto 26"/>
+@+ 205 24
+<w:t xml:space="preserve">RM Hxg</w:t>
+@+ 175 18
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251685888" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 194 5
+<wp:posOffset>6858000</wp:posOffset>
+@+ 200 4
+<wp:docPr id="127" name="Caixa de Texto 27"/>
+@+ 205 42
+<w:t xml:space="preserve">ancora 3 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 260 1
+@@ 262 2
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="1440"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 157.1 221.9 11.04 ancora1Hxg
+l 314.21 164.54 195.75 = MHxg
+l 354.17 107.42 136.72 = PHxg
+l 394.25 164.54 198.75 = IMHxg
+l 434.21 7.44 39.85 = IPHxg
+l 474.19 = 44.78 = LMHxg
+l 514.27 486.1 525.23 = RMHxg
+l 554.23 7.44 40.45 = INHxg
+o path 156.55 299.5 217.55 320.5 /000000
+o path 99.5 339.5 160.5 360.5 =
+o path 156.55 379.5 217.55 400.5 =
+o path -0.5 419.5 60.5 440.5 =
+o path = 459.5 = 480.5 =
+o path 478.1 499.5 539.1 520.5 =
+o path -0.5 539.5 60.5 560.5 =
+page 595.32 841.92
+l 81.12 157.1 221.9 = ancora2Hxg
+@+ 4 2
+l 394.25 486.1 520.31 = IMHxg
+l 434.21 542.86 575.27 = IPHxg
+l 474.19 7.44 44.78 = LMHxg
+l 514.27 486.1 525.23 = RMHxg
+l 554.23 546.1 579.11 = INHxg
+@+ 11 2
+o path 478.1 379.5 539.1 400.5 =
+o path 534.8 419.5 595.8 440.5 =
+o path -0.5 459.5 60.5 480.5 =
+o path 478.1 499.5 539.1 520.5 =
+o path 538.1 539.5 599.1 560.5 =
+page 595.32 841.92
+l 81.12 157.1 221.9 = ancora3Hxg
+@+ 4 14
+
+=== g-gut-float-top
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-10
+@@ 3 1
+<w:gutterAtTop/>
+--- word/document.xml = g-gut-float-nomirror
+--- !office < g-gut-float-nomirror
+@@ 3 2
+l 153.14 85.1 149.91 11.04 ancora1Hxg
+l 314.21 92.54 123.75 = MHxg
+@@ 6 1
+l 394.25 92.54 126.76 = IMHxg
+@@ 11 1
+o path 84.55 299.5 145.55 320.5 /000000
+@@ 13 1
+o path 84.55 379.5 145.55 400.5 =
+@@ 19 2
+l 153.14 85.1 149.91 = ancora2Hxg
+l 314.21 92.54 123.75 = MHxg
+@@ 27 1
+o path 84.55 299.5 145.55 320.5 /000000
+@@ 35 2
+l 153.14 85.1 149.91 = ancora3Hxg
+l 314.21 92.54 123.75 = MHxg
+@@ 38 1
+l 394.25 92.54 126.76 = IMHxg
+@@ 43 1
+o path 84.55 299.5 145.55 320.5 /000000
+@@ 45 1
+o path 84.55 379.5 145.55 400.5 =
+
+=== g-gut-float
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = g-gut-float-nomirror
+--- !office < g-gut-float-nomirror
+@@ 19 2
+l 81.12 56.64 121.44 = ancora2Hxg
+l 314.21 64.22 95.43 = MHxg
+@@ 22 1
+l 394.25 385.75 419.96 = IMHxg
+@@ 25 3
+l 514.27 385.75 424.88 = RMHxg
+l 554.23 445.78 478.79 = INHxg
+o path 56.2 299.5 117.2 320.5 /000000
+@@ 29 1
+o path 377.75 379.5 438.75 400.5 =
+@@ 32 2
+o path 377.75 499.5 438.75 520.5 =
+o path 437.75 539.5 498.75 560.5 =
+
+=== g-gut-mirror-restart
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 13
+<w:t xml:space="preserve">Cab esquerda Hxg</w:t>
+@@ 19 0
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 20 1
+<w:t xml:space="preserve">Cab direita Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Rod </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>1</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">direita 1 Hxg</w:t>
+@+ 10 4
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">centro 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblStyle w:val="TableGrid"/>
+<w:tblW w:w="5000" w:type="pct"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2500" w:type="pct"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">celula um Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 39 6
+<w:t xml:space="preserve">celula dois Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pageBreakBefore/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">pagina 2 Hxg</w:t>
+@+ 18 4
+@+ 6 3
+<w:t xml:space="preserve">Procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+@+ 10 7
+<w:t xml:space="preserve">direita 2 Hxg</w:t>
+@+ 18 7
+<w:t xml:space="preserve">centro 2 Hxg</w:t>
+@+ 26 42
+<w:t xml:space="preserve">pagina 3 Hxg</w:t>
+@+ 69 7
+<w:t xml:space="preserve">Execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+@+ 77 7
+<w:t xml:space="preserve">direita 3 Hxg</w:t>
+@+ 85 7
+<w:t xml:space="preserve">centro 3 Hxg</w:t>
+@+ 93 37
+<w:sectPr>
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="1440"/>
+<w:pgNumType w:start="2"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 45.72 56.64 147.73 11.04 CabesquerdaHxg
+l 58.32 362.47 437.74 = CabdireitaHxg
+l 804.24 232.73 261.6 = Rod2
+l 81.12 56.64 437.74 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 93.86 = 438.06 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 106.46 = 437.54 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 119.18 = 437.79 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 437.7 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 144.38 = 438.06 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 157.1 = 397.28 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 169.7 376.51 437.72 = direita1Hxg
+l 182.42 216.29 278.11 = centro1Hxg
+l 195.5 62.42 326.84 = celulaumHxgceluladoisHxg
+o path 56.64 184.7 57.12 185.18
+o path = = = =
+o path 57.12 = 247.25 =
+o path 247.25 = 247.73 =
+o path 247.73 = 437.86 =
+o path 437.86 = 438.34 =
+o path = = = =
+o path 56.64 185.18 57.12 197.9
+o path = 197.9 = 198.38
+@+ 17 2
+o path 247.25 185.18 247.73 197.9
+o path = 197.9 = 198.38
+o path 247.73 = 437.86 =
+o path 437.86 185.18 438.34 197.9
+@+ 24 2
+page 595.32 841.92
+l 45.72 157.1 248.19 = CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 333.19 362.12 = Rod3
+l 81.12 157.1 221.35 = pagina2Hxg
+l 93.86 = 538.07 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 106.46 = 538.15 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 538 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 131.78 = 538.33 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 144.38 = 538.05 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 157.1 = 538.15 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 506.27 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 182.42 476.98 538.19 = direita2Hxg
+l 195.02 316.75 378.57 = centro2Hxg
+l 208.22 162.74 427.18 = celulaumHxgceluladoisHxg
+o path 157.1 197.3 157.58 197.78
+o path = = = =
+o path 157.58 = 347.71 =
+o path 347.71 = 348.19 =
+o path 348.19 = 538.29 =
+o path 538.3 = 538.78 =
+o path = = = =
+o path 157.1 197.78 157.58 210.5
+o path = 210.5 = 210.98
+@+ 49 2
+o path 347.71 197.78 348.19 210.5
+o path = 210.5 = 210.98
+o path 348.19 = 538.29 =
+o path 538.3 197.78 538.78 210.5
+@+ 56 2
+page 595.32 841.92
+l 45.72 56.64 147.73 = CabesquerdaHxg
+l 58.32 362.47 437.74 = CabdireitaHxg
+l 804.24 232.73 261.83 = Rod4
+l 81.12 56.64 120.89 = pagina3Hxg
+l 93.86 = 437.35 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 106.46 = 437.51 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 437.67 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 131.78 = 438.21 = éempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 437.43 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 157.1 = 437.51 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.7 = 434.64 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde.
+l 182.42 376.51 437.72 = direita3Hxg
+l 195.02 216.29 278.11 = centro3Hxg
+l 208.22 62.42 326.84 = celulaumHxgceluladoisHxg
+o path 56.64 197.3 57.12 197.78
+@+ 17 6
+o path 56.64 197.78 57.12 210.5
+@+ 63 2
+o path 57.12 = 247.25 =
+o path 247.25 197.78 247.73 210.5
+o path = 210.5 = 210.98
+o path 247.73 = 437.86 =
+o path 437.86 197.78 438.34 210.5
+@+ 88 2
+
+=== g-gut-mirror
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < g-gut-mirror-restart
+@@ 202 1
+--- !office < g-gut-mirror-restart
+@@ 3 1
+l 45.72 157.1 248.19 11.04 CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 333.19 362.07 = Rod1
+l 81.12 157.1 538.2 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 93.86 = 538.52 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 106.46 = 538 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 119.18 = 538.25 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 538.16 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 144.38 = 538.52 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 157.1 = 497.74 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 169.7 476.98 538.19 = direita1Hxg
+l 182.42 316.75 378.57 = centro1Hxg
+l 195.5 162.74 427.18 = celulaumHxgceluladoisHxg
+o path 157.1 184.7 157.58 185.18
+@+ 49 6
+o path 157.1 185.18 157.58 197.9
+@+ 31 2
+o path 157.58 = 347.71 =
+o path 347.71 185.18 348.19 197.9
+o path = 197.9 = 198.38
+o path 348.19 = 538.29 =
+o path 538.3 185.18 538.78 197.9
+@+ 31 3
+l 45.72 56.64 147.73 = CabesquerdaHxg
+@@ 6 11
+l 81.12 56.64 120.89 = pagina2Hxg
+l 93.86 = 437.61 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 106.46 = 437.69 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 437.54 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 131.78 = 437.87 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 144.38 = 437.59 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 157.1 = 437.69 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 405.81 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 182.42 376.51 437.72 = direita2Hxg
+l 195.02 216.29 278.11 = centro2Hxg
+@+ 79 2
+@@ 23 2
+@+ 87 2
+@@ 27 2
+@+ 91 2
+@@ 30 2
+@+ 94 2
+@@ 37 10
+l 81.12 157.1 221.35 = pagina3Hxg
+l 93.86 = 537.81 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 106.46 = 537.97 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 538.13 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 131.78 = 538.67 = éempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 537.89 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 157.1 = 537.97 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.7 = 535.1 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde.
+l 182.42 476.98 538.19 = direita3Hxg
+l 195.02 316.75 378.57 = centro3Hxg
+@@ 63 32
+
+=== g-gut-pgbdr-page
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < g-gut-mirror
+@@ 130 67
+@@ 202 0
+<w:pgBorders w:offsetFrom="page">
+<w:top w:val="single" w:sz="4" w:space="24" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="24" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="24" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="24" w:color="auto"/>
+</w:pgBorders>
+--- !office < g-gut-mirror
+@@ 33 0
+o path 24 24 24.48 24.48
+o path = = = =
+o path 24.48 = 570.96 =
+o path 570.96 = 571.44 =
+o path = = = =
+o path 24 24.48 24.48 817.56
+o path 570.96 = 571.44 =
+o path 24 817.56 24.48 818.04
+o path = = = =
+o path 24.48 = 570.96 =
+o path 570.96 = 571.44 =
+o path = = = =
+@@ 65 16
+o path 24 24 24.48 24.48
+@@ 82 4
+o path 24.48 = 570.96 =
+o path 570.96 = 571.44 =
+@@ 87 2
+o path 24 24.48 24.48 817.56
+o path 570.96 = 571.44 =
+o path 24 817.56 24.48 818.04
+@@ 90 6
+o path 24.48 = 570.96 =
+o path 570.96 = 571.44 =
+
+=== g-gut-pgbdr
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < g-gut-pgbdr-page
+@@ 135 5
+<w:pgBorders w:offsetFrom="text">
+<w:top w:val="single" w:sz="4" w:space="4" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="4" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="4" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="4" w:color="auto"/>
+--- !office < g-gut-pgbdr-page
+@@ 33 1
+o path 152.54 30.96 153.02 31.44
+@@ 35 2
+o path 153.02 = 542.73 =
+o path 542.74 = 543.22 =
+@@ 38 3
+o path 152.54 31.44 153.02 810.6
+o path 542.74 = 543.22 =
+o path 152.54 810.6 153.02 811.08
+@@ 42 2
+o path 153.02 = 542.73 =
+o path 542.74 = 543.22 =
+@@ 77 1
+o path 52.2 30.96 52.68 31.44
+@@ 79 2
+o path 52.68 = 442.3 =
+o path 442.3 = 442.78 =
+@@ 82 3
+o path 52.2 31.44 52.68 810.6
+o path 442.3 = 442.78 =
+o path 52.2 810.6 52.68 811.08
+@@ 86 2
+o path 52.68 = 442.3 =
+o path 442.3 = 442.78 =
+
+=== g-gut-rtl-mirror
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < g-gut-mirror
+@@ 203 0
+<w:rtlGutter/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 176.2 11.04 CabesquerdaHxg
+l 58.32 390.91 466.18 = CabdireitaHxg
+l 804.24 261.17 290.05 = Rod1
+l 81.12 85.1 466.2 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 93.86 = 466.52 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 106.46 = 466.01 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 119.18 = 466.23 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 466.16 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 144.38 = 466.52 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 157.1 = 425.74 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 169.7 404.95 466.16 = direita1Hxg
+l 182.42 244.73 306.55 = centro1Hxg
+l 195.5 90.74 355.16 = celulaumHxgceluladoisHxg
+o path 85.1 184.7 85.58 185.18
+o path = = = =
+o path 85.58 = 275.68 =
+o path 275.69 = 276.17 =
+o path 276.17 = 466.3 =
+o path 466.3 = 466.78 =
+o path = = = =
+o path 85.1 185.18 85.58 197.9
+o path = 197.9 = 198.38
+@+ 17 2
+o path 275.69 185.18 276.17 197.9
+o path = 197.9 = 198.38
+o path 276.17 = 466.3 =
+o path 466.3 185.18 466.78 197.9
+@+ 24 2
+page 595.32 841.92
+l 45.72 128.66 219.75 = CabesquerdaHxg
+l 58.32 434.47 509.74 = CabdireitaHxg
+l 804.24 304.73 333.62 = Rod2
+l 81.12 128.66 192.91 = pagina2Hxg
+l 93.86 = 509.63 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 106.46 = 509.71 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 509.56 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 131.78 = 509.89 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 144.38 = 509.61 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 157.1 = 509.71 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 477.83 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 182.42 448.54 509.75 = direita2Hxg
+l 195.02 288.29 350.11 = centro2Hxg
+l 208.22 134.42 398.86 = celulaumHxgceluladoisHxg
+o path 128.66 197.3 129.14 197.78
+o path = = = =
+o path 129.14 = 319.27 =
+o path 319.27 = 319.75 =
+o path 319.75 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 128.66 197.78 129.14 210.5
+o path = 210.5 = 210.98
+@+ 49 2
+o path 319.27 197.78 319.75 210.5
+o path = 210.5 = 210.98
+o path 319.75 = 509.85 =
+o path 509.86 197.78 510.34 210.5
+@+ 56 2
+page 595.32 841.92
+l 45.72 85.1 176.2 = CabesquerdaHxg
+l 58.32 390.91 466.18 = CabdireitaHxg
+l 804.24 261.17 290.1 = Rod3
+l 81.12 85.1 149.36 = pagina3Hxg
+l 93.86 = 465.82 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 106.46 = 465.97 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 466.14 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde
+l 131.78 = 466.67 = éempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 465.9 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 157.1 = 465.97 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.7 = 463.1 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde.
+l 182.42 404.95 466.16 = direita3Hxg
+l 195.02 244.73 306.55 = centro3Hxg
+l 208.22 90.74 355.16 = celulaumHxgceluladoisHxg
+o path 85.1 197.3 85.58 197.78
+@+ 17 6
+o path 85.1 197.78 85.58 210.5
+@+ 63 2
+o path 85.58 = 275.68 =
+o path 275.69 197.78 276.17 210.5
+o path = 210.5 = 210.98
+o path 276.17 = 466.3 =
+o path 466.3 197.78 466.78 210.5
+@+ 88 2
+
+=== g-gut-rtl
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = g-gut-rtl-mirror
+--- !office < g-gut-rtl-mirror
+@@ 34 15
+@+ 66 2
+l 804.24 261.17 290.04 = Rod2
+l 81.12 85.1 149.36 = pagina2Hxg
+l 93.86 = 466.07 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 106.46 = 466.15 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 466.01 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 131.78 = 466.33 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 144.38 = 466.05 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 157.1 = 466.15 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 434.28 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 182.42 404.95 466.16 = direita2Hxg
+l 195.02 244.73 306.55 = centro2Hxg
+@+ 79 2
+@@ 50 4
+@+ 82 4
+@@ 55 1
+o path 85.1 197.78 85.58 210.5
+@@ 58 2
+@+ 90 2
+@@ 61 2
+@+ 93 2
+
+=== g-gut-top-mirror
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-10
+@@ 4 0
+<w:gutterAtTop/>
+--- word/document.xml = g-gut-mirror
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 176.2 11.04 CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 297.17 326.07 = Rod1
+l 153.14 85.1 538.1 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 165.86 = 538.04 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 178.46 = 539.05 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 191.18 = 538.53 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 203.78 = 538.68 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 216.38 = 401.41 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 229.1 476.98 538.19 = direita1Hxg
+l 241.7 280.73 342.55 = centro1Hxg
+l 254.9 90.74 391.18 = celulaumHxgceluladoisHxg
+o path 85.1 244.1 85.58 244.58
+o path = = = =
+o path 85.58 = 311.71 =
+o path 311.71 = 312.19 =
+o path 312.19 = 538.29 =
+o path 538.3 = 538.78 =
+o path = = = =
+o path 85.1 244.58 85.58 257.18
+o path = 257.18 = 257.66
+@+ 16 2
+o path 311.71 244.58 312.19 257.18
+o path = 257.18 = 257.66
+o path 312.19 = 538.29 =
+o path 538.3 244.58 538.78 257.18
+@+ 23 2
+page 595.32 841.92
+l 45.72 85.1 176.2 = CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 297.17 326.06 = Rod2
+l 153.14 85.1 149.36 = pagina2Hxg
+l 165.86 = 538.63 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 178.46 = 537.78 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 191.18 = 538.78 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 203.78 = 538.13 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 216.38 = 538.12 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 229.1 = 434.28 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 241.7 476.98 538.19 = direita2Hxg
+l 254.42 280.73 342.55 = centro2Hxg
+l 267.53 90.74 391.18 = celulaumHxgceluladoisHxg
+o path 85.1 256.7 85.58 257.18
+@+ 16 6
+o path 85.1 257.19 85.58 269.93
+o path = 269.93 = 270.41
+@+ 47 2
+o path 311.71 257.19 312.19 269.93
+o path = 269.93 = 270.41
+o path 312.19 = 538.29 =
+o path 538.3 257.19 538.78 269.93
+@+ 54 2
+@+ 32 3
+l 804.24 297.17 326.12 = Rod3
+l 153.14 85.1 149.36 = pagina3Hxg
+l 165.86 = 537.89 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 178.46 = 538.4 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 191.18 = 538.45 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 203.78 = 538.12 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 216.38 = 538.05 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 229.1 = 463.1 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde.
+l 241.7 476.98 538.19 = direita3Hxg
+l 254.42 280.73 342.55 = centro3Hxg
+@+ 45 18
+
+=== g-gut-top
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = g-gut-float-top
+--- word/document.xml = g-gut-mirror
+--- !office = g-gut-top-mirror
+
+=== g-gut
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = g-gut-mirror
+--- !office < g-gut-mirror
+@@ 34 15
+@+ 66 2
+l 804.24 333.19 362.06 = Rod2
+l 81.12 157.1 221.35 = pagina2Hxg
+l 93.86 = 538.07 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 106.46 = 538.15 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 119.18 = 538 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 131.78 = 538.33 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 144.38 = 538.05 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 157.1 = 538.15 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 506.27 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 182.42 476.98 538.19 = direita2Hxg
+l 195.02 316.75 378.57 = centro2Hxg
+@+ 79 2
+@@ 50 4
+@+ 82 4
+@@ 55 1
+o path 157.1 197.78 157.58 210.5
+@@ 58 2
+@+ 90 2
+@@ 61 2
+@+ 93 2
+
+=== g-mirror-restart
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < g-gut-mirror-restart
+@@ 201 1
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 56.64 147.73 11.04 CabesquerdaHxg
+l 58.32 434.47 509.74 = CabdireitaHxg
+l 804.24 268.73 297.6 = Rod2
+l 81.12 56.64 509.63 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 93.86 = 509.58 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 510.61 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 119.18 = 510.06 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 131.78 = 510.22 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 144.38 = 372.95 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 157.1 448.54 509.75 = direita1Hxg
+l 169.7 252.29 314.11 = centro1Hxg
+l 182.9 62.42 362.84 = celulaumHxgceluladoisHxg
+o path 56.64 172.1 57.12 172.58
+o path = = = =
+o path 57.12 = 283.25 =
+o path 283.25 = 283.73 =
+o path 283.73 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 56.64 172.58 57.12 185.18
+o path = 185.18 = 185.66
+@+ 16 2
+o path 283.25 172.58 283.73 185.18
+o path = 185.18 = 185.66
+o path 283.73 = 509.86 =
+o path 509.86 172.58 510.34 185.18
+@+ 23 2
+page 595.32 841.92
+l 45.72 85.1 176.2 = CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 297.17 326.12 = Rod3
+l 81.12 85.1 149.36 = pagina2Hxg
+l 93.86 = 538.63 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 106.46 = 537.78 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 538.78 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 131.78 = 538.13 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 144.38 = 538.12 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 157.1 = 434.28 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 169.7 476.98 538.19 = direita2Hxg
+l 182.42 280.73 342.55 = centro2Hxg
+l 195.5 90.74 391.18 = celulaumHxgceluladoisHxg
+o path 85.1 184.7 85.58 185.18
+o path = = = =
+o path 85.58 = 311.71 =
+o path 311.71 = 312.19 =
+o path 312.19 = 538.29 =
+o path 538.3 = 538.78 =
+o path = = = =
+o path 85.1 185.18 85.58 197.9
+o path = 197.9 = 198.38
+@+ 47 2
+o path 311.71 185.18 312.19 197.9
+o path = 197.9 = 198.38
+o path 312.19 = 538.29 =
+o path 538.3 185.18 538.78 197.9
+@+ 54 2
+page 595.32 841.92
+l 45.72 56.64 147.73 = CabesquerdaHxg
+l 58.32 434.47 509.74 = CabdireitaHxg
+l 804.24 268.73 297.83 = Rod4
+l 81.12 56.64 120.89 = pagina3Hxg
+l 93.86 = 509.42 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 509.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 119.18 = 510.01 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 131.78 = 509.66 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 144.38 = 509.59 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 = 434.64 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde.
+l 169.7 448.54 509.75 = direita3Hxg
+l 182.42 252.29 314.11 = centro3Hxg
+l 195.5 62.42 362.84 = celulaumHxgceluladoisHxg
+o path 56.64 184.7 57.12 185.18
+@+ 16 6
+o path 56.64 185.18 57.12 197.9
+@+ 61 2
+o path 57.12 = 283.25 =
+o path 283.25 185.18 283.73 197.9
+o path = 197.9 = 198.38
+o path 283.73 = 509.86 =
+o path 509.86 185.18 510.34 197.9
+@+ 85 2
+
+=== g-mirror
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < g-mirror-restart
+@@ 202 1
+--- !office < g-mirror-restart
+@@ 3 1
+l 45.72 85.1 176.2 11.04 CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 297.17 326.07 = Rod1
+l 81.12 85.1 538.1 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 93.86 = 538.04 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 539.05 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 119.18 = 538.53 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 131.78 = 538.68 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 144.38 = 401.41 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà.
+l 157.1 476.98 538.19 = direita1Hxg
+l 169.7 280.73 342.55 = centro1Hxg
+l 182.9 90.74 391.18 = celulaumHxgceluladoisHxg
+o path 85.1 172.1 85.58 172.58
+@+ 47 6
+o path 85.1 172.58 85.58 185.18
+@+ 30 2
+o path 85.58 = 311.71 =
+o path 311.71 172.58 312.19 185.18
+o path = 185.18 = 185.66
+o path 312.19 = 538.29 =
+o path 538.3 172.58 538.78 185.18
+@+ 30 3
+l 45.72 56.64 147.73 = CabesquerdaHxg
+@@ 6 10
+l 81.12 56.64 120.89 = pagina2Hxg
+l 93.86 = 510.16 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 106.46 = 509.31 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 510.34 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 131.78 = 509.67 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 144.38 = 509.66 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 157.1 = 405.81 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 169.7 448.54 509.75 = direita2Hxg
+l 182.42 252.29 314.11 = centro2Hxg
+@+ 76 2
+@@ 22 2
+@+ 84 2
+@@ 26 2
+@+ 88 2
+@@ 29 2
+@+ 91 2
+@@ 36 9
+l 81.12 85.1 149.36 = pagina3Hxg
+l 93.86 = 537.89 = Execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 538.4 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 119.18 = 538.45 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 131.78 = 538.12 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 144.38 = 538.05 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 = 463.1 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosde.
+l 169.7 476.98 538.19 = direita3Hxg
+l 182.42 280.73 342.55 = centro3Hxg
+@@ 61 31
+
+=== g-none
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = g-mirror
+--- !office < g-mirror
+@@ 33 14
+@+ 64 2
+l 804.24 297.17 326.06 = Rod2
+l 81.12 85.1 149.36 = pagina2Hxg
+l 93.86 = 538.63 = Procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 106.46 = 537.78 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 119.18 = 538.78 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 131.78 = 538.13 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 144.38 = 538.12 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 157.1 = 434.28 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 169.7 476.98 538.19 = direita2Hxg
+l 182.42 280.73 342.55 = centro2Hxg
+@+ 76 2
+@@ 48 4
+@+ 79 4
+@@ 53 1
+o path 85.1 185.18 85.58 197.9
+@@ 56 2
+@+ 87 2
+@@ 59 2
+@+ 90 2
+
+=== g2-gut-c14
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">linha 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">linha 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">linha 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">linha 6 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">linha 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 50 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 51 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 52 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 53 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 54 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 55 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 56 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 57 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 58 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 59 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 60 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 61 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 62 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 63 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 64 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 65 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 66 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 67 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 68 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 69 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 70 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 71 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 72 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 73 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 74 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 75 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 76 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 77 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 78 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 79 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 80 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 81 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 82 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 83 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 84 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 85 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 86 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 87 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 88 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 89 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 90 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 91 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 92 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 93 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 94 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 95 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 96 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 97 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 98 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 99 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 100 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 101 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 102 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 103 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 104 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 105 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 106 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 107 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 108 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 109 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 110 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 111 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 112 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 113 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 114 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 115 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 116 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 117 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 118 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 119 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 120 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 121 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 122 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 123 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 124 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 125 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 126 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 127 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 128 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 129 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">linha 130 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 64 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="1440"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 157.1 248.19 11.04 CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 333.19 362.07 = Rod1
+l 81.12 157.1 211.47 = linha1Hxg
+l 93.86 = = = linha2Hxg
+l 106.46 = = = linha3Hxg
+l 119.18 = = = linha4Hxg
+l 131.78 = = = linha5Hxg
+l 144.38 = = = linha6Hxg
+l 157.1 = = = linha7Hxg
+l 169.7 = = = linha8Hxg
+l 182.42 = = = linha9Hxg
+l 195.02 = 217.59 = linha10Hxg
+l 207.62 = = = linha11Hxg
+l 220.34 = = = linha12Hxg
+l 232.94 = = = linha13Hxg
+l 245.66 = = = linha14Hxg
+l 258.26 = = = linha15Hxg
+l 271.01 = = = linha16Hxg
+l 283.61 = = = linha17Hxg
+l 296.21 = = = linha18Hxg
+l 308.93 = = = linha19Hxg
+l 321.53 = = = linha20Hxg
+l 334.25 = = = linha21Hxg
+l 346.85 = = = linha22Hxg
+l 359.45 = = = linha23Hxg
+l 372.17 = = = linha24Hxg
+l 384.77 = = = linha25Hxg
+l 397.49 = = = linha26Hxg
+l 410.09 = = = linha27Hxg
+l 422.69 = = = linha28Hxg
+l 435.41 = = = linha29Hxg
+l 448.03 = = = linha30Hxg
+l 460.75 = = = linha31Hxg
+l 473.35 = = = linha32Hxg
+l 485.95 = = = linha33Hxg
+l 498.67 = = = linha34Hxg
+l 511.27 = = = linha35Hxg
+l 523.99 = = = linha36Hxg
+l 536.59 = = = linha37Hxg
+l 549.31 = = = linha38Hxg
+l 561.91 = = = linha39Hxg
+l 574.51 = = = linha40Hxg
+l 587.23 = = = linha41Hxg
+l 599.83 = = = linha42Hxg
+l 612.55 = = = linha43Hxg
+l 625.18 = = = linha44Hxg
+l 637.78 = = = linha45Hxg
+l 650.5 = = = linha46Hxg
+l 663.1 = = = linha47Hxg
+l 675.82 = = = linha48Hxg
+l 688.42 = = = linha49Hxg
+l 701.02 = = = linha50Hxg
+l 713.74 = = = linha51Hxg
+l 726.34 = = = linha52Hxg
+l 739.06 = = = linha53Hxg
+l 751.66 = = = linha54Hxg
+l 764.26 = = = linha55Hxg
+l 776.98 = = = linha56Hxg
+page 595.32 841.92
+l 45.72 = 248.19 = CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 333.19 362.06 = Rod2
+l 81.12 157.1 217.59 = linha57Hxg
+l 93.86 = = = linha58Hxg
+l 106.46 = = = linha59Hxg
+l 119.18 = = = linha60Hxg
+l 131.78 = = = linha61Hxg
+l 144.38 = = = linha62Hxg
+l 157.1 = = = linha63Hxg
+l 169.7 = = = linha64Hxg
+l 182.42 = = = linha65Hxg
+l 195.02 = = = linha66Hxg
+l 207.62 = = = linha67Hxg
+l 220.34 = = = linha68Hxg
+l 232.94 = = = linha69Hxg
+l 245.66 = = = linha70Hxg
+l 258.26 = = = linha71Hxg
+l 271.01 = = = linha72Hxg
+l 283.61 = = = linha73Hxg
+l 296.21 = = = linha74Hxg
+l 308.93 = = = linha75Hxg
+l 321.53 = = = linha76Hxg
+l 334.25 = = = linha77Hxg
+l 346.85 = = = linha78Hxg
+l 359.45 = = = linha79Hxg
+l 372.17 = = = linha80Hxg
+l 384.77 = = = linha81Hxg
+l 397.49 = = = linha82Hxg
+l 410.09 = = = linha83Hxg
+l 422.69 = = = linha84Hxg
+l 435.41 = = = linha85Hxg
+l 448.03 = = = linha86Hxg
+l 460.75 = = = linha87Hxg
+l 473.35 = = = linha88Hxg
+l 485.95 = = = linha89Hxg
+l 498.67 = = = linha90Hxg
+l 511.27 = = = linha91Hxg
+l 523.99 = = = linha92Hxg
+l 536.59 = = = linha93Hxg
+l 549.31 = = = linha94Hxg
+l 561.91 = = = linha95Hxg
+l 574.51 = = = linha96Hxg
+l 587.23 = = = linha97Hxg
+l 599.83 = = = linha98Hxg
+l 612.55 = = = linha99Hxg
+l 625.18 = 223.75 = linha100Hxg
+l 637.78 = = = linha101Hxg
+l 650.5 = = = linha102Hxg
+l 663.1 = = = linha103Hxg
+l 675.82 = = = linha104Hxg
+l 688.42 = = = linha105Hxg
+l 701.02 = = = linha106Hxg
+l 713.74 = = = linha107Hxg
+l 726.34 = = = linha108Hxg
+l 739.06 = = = linha109Hxg
+l 751.66 = = = linha110Hxg
+l 764.26 = = = linha111Hxg
+l 776.98 = = = linha112Hxg
+@+ 62 3
+l 804.24 333.19 362.12 = Rod3
+l 81.12 157.1 223.75 = linha113Hxg
+l 93.86 = = = linha114Hxg
+l 106.46 = = = linha115Hxg
+l 119.18 = = = linha116Hxg
+l 131.78 = = = linha117Hxg
+l 144.38 = = = linha118Hxg
+l 157.1 = = = linha119Hxg
+l 169.7 = = = linha120Hxg
+l 182.42 = = = linha121Hxg
+l 195.02 = = = linha122Hxg
+l 207.62 = = = linha123Hxg
+l 220.34 = = = linha124Hxg
+l 232.94 = = = linha125Hxg
+l 245.66 = = = linha126Hxg
+l 258.26 = = = linha127Hxg
+l 271.01 = = = linha128Hxg
+l 283.61 = = = linha129Hxg
+l 296.21 = = = linha130Hxg
+
+=== g2-gut-mirror-c12
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-4
+@@ 3 0
+<w:mirrorMargins/>
+--- word/document.xml = g2-gut-c14
+--- !office < g2-gut-c14
+@@ 63 4
+l 45.72 56.64 147.73 = CabesquerdaHxg
+l 58.32 362.47 437.74 = CabdireitaHxg
+l 804.24 232.73 261.6 = Rod2
+l 81.12 56.64 117.13 = linha57Hxg
+@@ 109 1
+l 625.18 = 123.29 = linha100Hxg
+@@ 123 1
+l 45.72 157.1 248.19 = CabesquerdaHxg
+
+=== g2-gut-mirror-c14
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-9
+--- word/document.xml = g2-gut-c14
+--- !office = g2-gut-mirror-c12
+
+=== g2-gut-top-long
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = g-gut-float-top
+--- word/document.xml = g2-gut-c14
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 176.2 11.04 CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 297.17 326.07 = Rod1
+l 153.14 85.1 139.48 = linha1Hxg
+l 165.86 = = = linha2Hxg
+l 178.46 = = = linha3Hxg
+l 191.18 = = = linha4Hxg
+l 203.78 = = = linha5Hxg
+l 216.38 = = = linha6Hxg
+l 229.1 = = = linha7Hxg
+l 241.7 = = = linha8Hxg
+l 254.42 = = = linha9Hxg
+l 267.05 = 145.59 = linha10Hxg
+l 279.65 = = = linha11Hxg
+l 292.37 = = = linha12Hxg
+l 304.97 = = = linha13Hxg
+l 317.69 = = = linha14Hxg
+l 330.29 = = = linha15Hxg
+l 343.01 = = = linha16Hxg
+l 355.61 = = = linha17Hxg
+l 368.21 = = = linha18Hxg
+l 380.93 = = = linha19Hxg
+l 393.53 = = = linha20Hxg
+l 406.25 = = = linha21Hxg
+l 418.85 = = = linha22Hxg
+l 431.45 = = = linha23Hxg
+l 444.19 = = = linha24Hxg
+l 456.79 = = = linha25Hxg
+l 469.51 = = = linha26Hxg
+l 482.11 = = = linha27Hxg
+l 494.71 = = = linha28Hxg
+l 507.43 = = = linha29Hxg
+l 520.03 = = = linha30Hxg
+l 532.75 = = = linha31Hxg
+l 545.35 = = = linha32Hxg
+l 557.95 = = = linha33Hxg
+l 570.67 = = = linha34Hxg
+l 583.27 = = = linha35Hxg
+l 595.99 = = = linha36Hxg
+l 608.59 = = = linha37Hxg
+l 621.34 = = = linha38Hxg
+l 633.94 = = = linha39Hxg
+l 646.54 = = = linha40Hxg
+l 659.26 = = = linha41Hxg
+l 671.86 = = = linha42Hxg
+l 684.58 = = = linha43Hxg
+l 697.18 = = = linha44Hxg
+l 709.78 = = = linha45Hxg
+l 722.5 = = = linha46Hxg
+l 735.1 = = = linha47Hxg
+l 747.82 = = = linha48Hxg
+l 760.42 = = = linha49Hxg
+l 773.02 = = = linha50Hxg
+page 595.32 841.92
+l 45.72 = 176.2 = CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 297.17 326.06 = Rod2
+l 153.14 85.1 145.59 = linha51Hxg
+l 165.86 = = = linha52Hxg
+l 178.46 = = = linha53Hxg
+l 191.18 = = = linha54Hxg
+l 203.78 = = = linha55Hxg
+l 216.38 = = = linha56Hxg
+l 229.1 = = = linha57Hxg
+l 241.7 = = = linha58Hxg
+l 254.42 = = = linha59Hxg
+l 267.05 = = = linha60Hxg
+l 279.65 = = = linha61Hxg
+l 292.37 = = = linha62Hxg
+l 304.97 = = = linha63Hxg
+l 317.69 = = = linha64Hxg
+l 330.29 = = = linha65Hxg
+l 343.01 = = = linha66Hxg
+l 355.61 = = = linha67Hxg
+l 368.21 = = = linha68Hxg
+l 380.93 = = = linha69Hxg
+l 393.53 = = = linha70Hxg
+l 406.25 = = = linha71Hxg
+l 418.85 = = = linha72Hxg
+l 431.45 = = = linha73Hxg
+l 444.19 = = = linha74Hxg
+l 456.79 = = = linha75Hxg
+l 469.51 = = = linha76Hxg
+l 482.11 = = = linha77Hxg
+l 494.71 = = = linha78Hxg
+l 507.43 = = = linha79Hxg
+l 520.03 = = = linha80Hxg
+l 532.75 = = = linha81Hxg
+l 545.35 = = = linha82Hxg
+l 557.95 = = = linha83Hxg
+l 570.67 = = = linha84Hxg
+l 583.27 = = = linha85Hxg
+l 595.99 = = = linha86Hxg
+l 608.59 = = = linha87Hxg
+l 621.34 = = = linha88Hxg
+l 633.94 = = = linha89Hxg
+l 646.54 = = = linha90Hxg
+l 659.26 = = = linha91Hxg
+l 671.86 = = = linha92Hxg
+l 684.58 = = = linha93Hxg
+l 697.18 = = = linha94Hxg
+l 709.78 = = = linha95Hxg
+l 722.5 = = = linha96Hxg
+l 735.1 = = = linha97Hxg
+l 747.82 = = = linha98Hxg
+l 760.42 = = = linha99Hxg
+l 773.02 = 151.75 = linha100Hxg
+@+ 56 3
+l 804.24 297.17 326.12 = Rod3
+l 153.14 85.1 151.75 = linha101Hxg
+l 165.86 = = = linha102Hxg
+l 178.46 = = = linha103Hxg
+l 191.18 = = = linha104Hxg
+l 203.78 = = = linha105Hxg
+l 216.38 = = = linha106Hxg
+l 229.1 = = = linha107Hxg
+l 241.7 = = = linha108Hxg
+l 254.42 = = = linha109Hxg
+l 267.05 = = = linha110Hxg
+l 279.65 = = = linha111Hxg
+l 292.37 = = = linha112Hxg
+l 304.97 = = = linha113Hxg
+l 317.69 = = = linha114Hxg
+l 330.29 = = = linha115Hxg
+l 343.01 = = = linha116Hxg
+l 355.61 = = = linha117Hxg
+l 368.21 = = = linha118Hxg
+l 380.93 = = = linha119Hxg
+l 393.53 = = = linha120Hxg
+l 406.25 = = = linha121Hxg
+l 418.85 = = = linha122Hxg
+l 431.45 = = = linha123Hxg
+l 444.19 = = = linha124Hxg
+l 456.79 = = = linha125Hxg
+l 469.51 = = = linha126Hxg
+l 482.11 = = = linha127Hxg
+l 494.71 = = = linha128Hxg
+l 507.43 = = = linha129Hxg
+l 520.03 = = = linha130Hxg
+
+=== g2-gut-top-rtl
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = g-gut-float-top
+--- word/document.xml < g2-gut-c14
+@@ 659 0
+<w:rtlGutter/>
+--- !office = g2-gut-top-long
+
+=== g2-gut-top-vfloat
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = g-gut-float-top
+--- word/document.xml < g-gut-float-nomirror
+@@ 12 2
+<wp:positionV relativeFrom="margin">
+<wp:posOffset>0</wp:posOffset>
+@@ 15 1
+<wp:extent cx="1016000" cy="254000"/>
+@@ 27 1
+<a:ext cx="1016000" cy="254000"/>
+@@ 43 1
+<w:t xml:space="preserve">VM Hxg</w:t>
+@@ 65 275
+@@ 342 568
+<wp:positionV relativeFrom="topMargin">
+<wp:align>bottom</wp:align>
+@@ 911 1
+<wp:extent cx="1016000" cy="254000"/>
+@@ 914 1
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+@@ 923 1
+<a:ext cx="1016000" cy="254000"/>
+@@ 939 1
+<w:t xml:space="preserve">TM Hxg</w:t>
+@@ 957 38
+<w:t xml:space="preserve">ancora Hxg</w:t>
+@@ 997 50
+@@ 1049 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 1052 50
+@@ 1104 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 1107 50
+@@ 1159 19
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 1181 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+--- !office < g-none
+@@ 6 88
+l 153.14 85.1 140.8 = ancoraHxg
+l 165.86 = 173.21 = enchimento1Hxg
+l 178.46 = = = enchimento2Hxg
+l 191.18 = = = enchimento3Hxg
+l 156.98 92.54 131.07 = VMHxg
+l 137.06 7.44 45.37 = TMHxg
+o path 84.55 142.35 165.55 163.35 /000000
+o path -0.5 122.35 80.5 143.35 =
+
+=== g2-mirror-c14
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-9
+--- word/document.xml < g2-gut-top-rtl
+@@ 658 2
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1134" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office < g2-gut-mirror-c12
+@@ 3 1
+l 45.72 85.1 176.2 11.04 CabesquerdaHxg
+@@ 5 2
+l 804.24 297.17 326.07 = Rod1
+l 81.12 85.1 139.48 = linha1Hxg
+@@ 15 1
+l 195.02 = 145.59 = linha10Hxg
+@@ 64 2
+l 58.32 434.47 509.74 = CabdireitaHxg
+l 804.24 268.73 297.6 = Rod2
+@@ 123 1
+l 45.72 85.1 176.2 = CabesquerdaHxg
+@@ 125 2
+l 804.24 297.17 326.12 = Rod3
+l 81.12 85.1 151.75 = linha113Hxg
+
+=== g2-none-long
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = g2-mirror-c14
+--- !office < g2-mirror-c14
+@@ 63 4
+l 45.72 = 176.2 = CabesquerdaHxg
+l 58.32 462.94 538.21 = CabdireitaHxg
+l 804.24 297.17 326.06 = Rod2
+l 81.12 85.1 145.59 = linha57Hxg
+@@ 109 1
+l 625.18 = 151.75 = linha100Hxg
+@@ 123 1
+l 45.72 = 176.2 = CabesquerdaHxg
+
+=== g2-top0-mirror
+--- word/headerdefault.xml = g-gut-mirror-restart
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- word/footerdefault.xml = g-gut-mirror-restart
+--- word/_rels/footerdefault.xml.rels = g-gut-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = g-gut-top-mirror
+--- word/document.xml = g2-mirror-c14
+--- !office = g2-none-long
+
+=== ms-2r2-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-3
+--- !office < f5-inside-r1
+@@ 9 4
+@@ 14 10
+l 45.72 56.64 85.53 = Cab2
+l 81.12 = 120.89 = pagina2Hxg
+l 93.86 76.7 393.97 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 361.85 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 352.62 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 284.87 = procedimentoosdeéempresasegurança.
+page 595.32 841.92
+page 595.32 841.92
+l 45.72 56.64 85.53 = Cab2
+l 81.12 = 120.89 = pagina3Hxg
+l 93.86 76.7 393.97 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 361.85 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 352.62 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 284.87 = procedimentoosdeéempresasegurança.
+page 595.32 841.92
+l 45.72 85.1 114.03 = Cab3
+l 81.12 = 149.36 = pagina4Hxg
+@+ 5 4
+
+=== ms-r1-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-4
+--- !office < ms-2r2-mm
+@@ 10 6
+@@ 17 0
+l 45.72 85.1 113.98 = Cab1
+l 81.12 = 149.36 = pagina2Hxg
+@+ 27 4
+@@ 24 7
+
+=== ms-r1r1-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-6
+--- !office < ms-r1-mm
+@@ 18 6
+@+ 10 2
+l 81.12 = 149.36 = pagina3Hxg
+@+ 13 4
+
+=== ms-r2-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-5
+--- !office < ms-2r2-mm
+@@ 17 8
+@@ 26 1
+l 81.12 = 149.36 = pagina3Hxg
+
+=== ms-s2cont-mm
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = f5-inside-r1
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml = @document.xml-7
+--- !office < ms-r1-mm
+@@ 3 7
+l 45.72 56.64 85.53 11.04 Cab2
+l 81.12 = 120.89 = pagina1Hxg
+@+ 20 4
+@@ 11 1
+l 45.72 85.1 114.03 = Cab3
+@@ 18 1
+l 45.72 56.64 85.76 = Cab4
+
+=== r-gutter-mirror
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml < @settings.xml-1
+@@ 5 0
+<w:mirrorMargins/>
+--- word/document.xml < g-gut-float-nomirror
+@@ 6 779
+<w:t xml:space="preserve">pagina um Hxg</w:t>
+@@ 792 386
+<w:t xml:space="preserve">pagina dois Hxg</w:t>
+@@ 1182 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="1440"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 157.1 223.05 11.04 paginaumHxg
+page 595.32 841.92
+l = 85.1 154.91 = paginadoisHxg
+
+=== r-gutter
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = r-gutter-mirror
+--- !office < r-gutter-mirror
+@@ 5 1
+l = = 226.91 = paginadoisHxg

@@ -1,0 +1,120 @@
+uo-corpus 1
+
+=== brc-all-right
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQq5AjG41qHtU8qnlU8wBrBgBWhhlQyQs8ggAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:align>right</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1905000" cy="1270000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="5" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1905000" cy="1270000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 423 7
+@@ 431 5
+<w:t xml:space="preserve">Texto ao lado Hxg</w:t>
+@@ 437 7
+@@ 445 5
+<w:br w:type="textWrapping" w:clear="all"/>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">Depois da quebra Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Seguinte Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 173.79 = TextoaoladoHxg
+l 193.82 = 193.91 = DepoisdaquebraHxg
+l 206.54 = 150.49 = SeguinteHxg
+o image 360.25 83.5 510.25 183.5
+
+=== brc-all
+--- word/media/image1.png = brc-all-right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < brc-all-right
+@@ 15 1
+<wp:align>left</wp:align>
+--- !office < brc-all-right
+@@ 4 2
+l 93.86 244.13 332.81 = TextoaoladoHxg
+l 193.82 85.1 193.91 = DepoisdaquebraHxg
+@@ 7 1
+o image 85.05 83.5 235.05 183.5
+
+=== brc-left
+--- word/media/image1.png = brc-all-right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < brc-all
+@@ 56 1
+<w:br w:type="textWrapping" w:clear="left"/>
+--- !office = brc-all
+
+=== brc-none
+--- word/media/image1.png = brc-all-right
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < brc-left
+@@ 56 1
+<w:br/>
+--- !office < brc-all
+@@ 5 2
+l 106.46 = 352.94 = DepoisdaquebraHxg
+l 119.18 = 309.52 = SeguinteHxg

@@ -1,0 +1,181 @@
+uo-corpus 1
+
+=== fl-hyperlink
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels < @document.xml.rels-12
+@@ 5 0
+<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/" TargetMode="External"/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Veja </w:t>
+</w:r>
+<w:hyperlink r:id="rId9" w:tooltip="dica" w:history="1">
+<w:r w:rsidRPr="00A1B2C3">
+<w:rPr>
+<w:color w:val="0563C1" w:themeColor="hyperlink"/>
+<w:u w:val="single"/>
+</w:rPr>
+<w:t xml:space="preserve">o endereco de exemplo</w:t>
+</w:r>
+</w:hyperlink>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve"> e </w:t>
+</w:r>
+<w:hyperlink w:anchor="alvo">
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">o alvo</w:t>
+</w:r>
+</w:hyperlink>
+</w:p>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:bookmarkStart w:id="1" w:name="alvo"/>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Alvo</w:t>
+</w:r>
+<w:bookmarkEnd w:id="1"/>
+@+ 25 2
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 249.46 11.04 Vejaoenderecodeexemploeoalvo 4,18#467886
+l 103.82 = 104.35 = Alvo
+l 126.26 = 142.72 = Fimdoteste.
+o path 107.3 82.44 212.68 83.16 467886
+
+=== fl-pgnum
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < fl-hyperlink
+@@ 6 13
+<w:t xml:space="preserve">Numero </w:t>
+@@ 20 3
+<w:r>
+<w:pgNum/>
+@@ 24 4
+@@ 29 1
+<w:t xml:space="preserve"> depois</w:t>
+@@ 31 1
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 161.82 11.04 Numero1depois
+l 103.82 = 142.72 = Fimdoteste.
+
+=== fl-protection
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < fl-pgnum
+@@ 6 7
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml < @settings.xml-11
+@@ 5 0
+<w:trackRevisions/>
+<w:documentProtection w:edit="forms" w:enforcement="1"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 413.1 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.
+l 118.34 = 142.72 = Fimdoteste.
+
+=== fl-rendered-break
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < fl-protection
+@@ 8 0
+<w:r>
+<w:lastRenderedPageBreak/>
+</w:r>
+@+ 5 3
+<w:proofErr w:type="spellStart"/>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">palavra</w:t>
+</w:r>
+<w:proofErr w:type="spellEnd"/>
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve"> final</w:t>
+</w:r>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 95.78 = 505.97 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.Obarcoazulcruzao
+l 110.3 = 501.87 = lagodevagarenquantooventomudadeladoeatardecaisobreaspedrasclarasdamargem,
+l 124.82 = 353.01 = ondedoismeninoscontamasavesquevoltam.palavrafinal
+l 147.26 = 142.72 = Fimdoteste.
+
+=== fl-simple
+@ why engine: a PAGE field after a page break in its paragraph gives the page the paragraph starts on
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < fl-pgnum
+@@ 6 1
+<w:t xml:space="preserve">Pagina </w:t>
+@@ 8 0
+<w:fldSimple w:instr=" PAGE ">
+@@ 9 1
+<w:t>9</w:t>
+@@ 11 0
+</w:fldSimple>
+@@ 12 1
+<w:t xml:space="preserve"> de </w:t>
+</w:r>
+<w:fldSimple w:instr=" NUMPAGES ">
+<w:r>
+<w:t>9</w:t>
+</w:r>
+</w:fldSimple>
+@+ 14 2
+<w:r>
+<w:br w:type="page"/>
+@+ 10 2
+<w:t xml:space="preserve">Pagina </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+@+ 10 2
+<w:t xml:space="preserve">7</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < fl-pgnum
+@@ 3 1
+l 81.24 85.1 144.08 11.04 Pagina1de2
+page 595.32 841.92
+l = = 122.36 = Pagina2

@@ -1,0 +1,717 @@
+uo-corpus 1
+
+=== hw14-none-100-128
+@ needs-font Verdana
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 4 12
+<w:pPr>
+<w:spacing w:after="0"/>
+</w:pPr>
+@@ 17 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251655168" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:align>center</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>-459105</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="7571740" cy="1270000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="3" name="Img"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="0" name="i"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="7571740" cy="1270000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 20 1
+<w:t xml:space="preserve">Cab</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAACgAAAAUCAIAAABwJOjsAAAAI0lEQVR4nGM4ceLZgKBRi0ctHrV41OJRi0ctHrV41OIRZDEAOImxKu6xmj8AAAAASUVO
+RK5CYII=
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml < @styles.xml-6
+@@ 14 1
+<w:spacing w:after="200" w:line="276" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:before="128" w:after="0" w:line="360" w:lineRule="auto"/>
+<w:rPr>
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+<w:sz w:val="20"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+@+ 7 4
+<w:t xml:space="preserve">Linha0 Hxg</w:t>
+</w:r>
+</w:p>
+@+ 4 13
+<w:t xml:space="preserve">Linha1 Hxg</w:t>
+@+ 18 15
+<w:t xml:space="preserve">Linha2 Hxg</w:t>
+@+ 34 15
+<w:t xml:space="preserve">Linha3 Hxg</w:t>
+@+ 50 15
+<w:t xml:space="preserve">Linha4 Hxg</w:t>
+@+ 66 15
+<w:t xml:space="preserve">Linha5 Hxg</w:t>
+@+ 82 15
+<w:t xml:space="preserve">Linha6 Hxg</w:t>
+@+ 98 15
+<w:t xml:space="preserve">Linha7 Hxg</w:t>
+@+ 114 15
+<w:t xml:space="preserve">Linha8 Hxg</w:t>
+@+ 130 15
+<w:t xml:space="preserve">Linha9 Hxg</w:t>
+@+ 146 15
+<w:t xml:space="preserve">Linha10 Hxg</w:t>
+@+ 162 15
+<w:t xml:space="preserve">Linha11 Hxg</w:t>
+@+ 178 15
+<w:t xml:space="preserve">Linha12 Hxg</w:t>
+@+ 194 15
+<w:t xml:space="preserve">Linha13 Hxg</w:t>
+@+ 210 15
+<w:t xml:space="preserve">Linha14 Hxg</w:t>
+@+ 226 15
+<w:t xml:space="preserve">Linha15 Hxg</w:t>
+@+ 242 15
+<w:t xml:space="preserve">Linha16 Hxg</w:t>
+@+ 258 15
+<w:t xml:space="preserve">Linha17 Hxg</w:t>
+@+ 274 15
+<w:t xml:space="preserve">Linha18 Hxg</w:t>
+@+ 290 15
+<w:t xml:space="preserve">Linha19 Hxg</w:t>
+@+ 306 15
+<w:t xml:space="preserve">Linha20 Hxg</w:t>
+@+ 322 15
+<w:t xml:space="preserve">Linha21 Hxg</w:t>
+@+ 338 15
+<w:t xml:space="preserve">Linha22 Hxg</w:t>
+@+ 354 15
+<w:t xml:space="preserve">Linha23 Hxg</w:t>
+@+ 370 15
+<w:t xml:space="preserve">Linha24 Hxg</w:t>
+@+ 386 15
+<w:t xml:space="preserve">Linha25 Hxg</w:t>
+@+ 402 15
+<w:t xml:space="preserve">Linha26 Hxg</w:t>
+@+ 418 15
+<w:t xml:space="preserve">Linha27 Hxg</w:t>
+@+ 434 15
+<w:t xml:space="preserve">Linha28 Hxg</w:t>
+@+ 450 15
+<w:t xml:space="preserve">Linha29 Hxg</w:t>
+@+ 466 15
+<w:t xml:space="preserve">Linha30 Hxg</w:t>
+@+ 482 15
+<w:t xml:space="preserve">Linha31 Hxg</w:t>
+@+ 498 15
+<w:t xml:space="preserve">Linha32 Hxg</w:t>
+@+ 514 15
+<w:t xml:space="preserve">Linha33 Hxg</w:t>
+@+ 530 15
+<w:t xml:space="preserve">Linha34 Hxg</w:t>
+@+ 546 15
+<w:t xml:space="preserve">Linha35 Hxg</w:t>
+@+ 562 15
+<w:t xml:space="preserve">Linha36 Hxg</w:t>
+@+ 578 15
+<w:t xml:space="preserve">Linha37 Hxg</w:t>
+@+ 594 15
+<w:t xml:space="preserve">Linha38 Hxg</w:t>
+@+ 610 15
+<w:t xml:space="preserve">Linha39 Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1843" w:right="1701" w:bottom="1702" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 45.84 85.1 101.56 11.04 Cab
+l 108.62 = 140.56 9.96 Linha0Hxg
+l 133.22 = = = Linha1Hxg
+l 157.82 = = = Linha2Hxg
+l 182.54 = = = Linha3Hxg
+l 207.14 = = = Linha4Hxg
+l 231.74 = = = Linha5Hxg
+l 256.34 = = = Linha6Hxg
+l 281.09 = = = Linha7Hxg
+l 305.69 = = = Linha8Hxg
+l 330.29 = = = Linha9Hxg
+l 354.89 = 146.93 = Linha10Hxg
+l 379.61 = = = Linha11Hxg
+l 404.21 = = = Linha12Hxg
+l 428.81 = = = Linha13Hxg
+l 453.43 = = = Linha14Hxg
+l 478.15 = = = Linha15Hxg
+l 502.75 = = = Linha16Hxg
+l 527.35 = = = Linha17Hxg
+l 551.95 = = = Linha18Hxg
+l 576.67 = = = Linha19Hxg
+l 601.27 = = = Linha20Hxg
+l 625.9 = = = Linha21Hxg
+l 650.5 = = = Linha22Hxg
+l 675.22 = = = Linha23Hxg
+l 699.82 = = = Linha24Hxg
+l 724.42 = = = Linha25Hxg
+l 749.02 = = = Linha26Hxg
+o image -0.45 -0.75 595.75 99.25
+page 595.32 841.92
+l 45.84 = 101.56 11.04 Cab
+l 102.26 = 146.93 9.96 Linha27Hxg
+l 126.86 = = = Linha28Hxg
+l 151.46 = = = Linha29Hxg
+l 176.06 = = = Linha30Hxg
+l 200.78 = = = Linha31Hxg
+l 225.38 = = = Linha32Hxg
+l 249.98 = = = Linha33Hxg
+l 274.61 = = = Linha34Hxg
+l 299.33 = = = Linha35Hxg
+l 323.93 = = = Linha36Hxg
+l 348.53 = = = Linha37Hxg
+l 373.13 = = = Linha38Hxg
+l 397.85 = = = Linha39Hxg
+o image = = = =
+
+=== hw14-sq-100-0
+@ needs-font Verdana
+--- word/headerdefault.xml < hw14-none-100-128
+@@ 19 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < hw14-none-100-128
+@@ 6 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 22 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 38 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 54 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 70 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 86 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 102 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 118 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 134 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 150 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 166 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 182 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 198 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 214 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 230 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 246 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 262 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 278 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 294 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 310 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 326 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 342 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 358 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 374 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 390 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 406 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 422 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 438 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 454 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 470 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 486 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 502 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 518 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 534 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 550 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 566 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 582 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 598 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 614 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+@@ 630 1
+<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 45.84 85.1 101.56 11.04 Cab
+l 110.06 = 140.56 9.96 Linha0Hxg
+l 128.3 = = = Linha1Hxg
+l 146.54 = = = Linha2Hxg
+l 164.78 = = = Linha3Hxg
+l 183.02 = = = Linha4Hxg
+l 201.26 = = = Linha5Hxg
+l 219.5 = = = Linha6Hxg
+l 237.74 = = = Linha7Hxg
+l 255.98 = = = Linha8Hxg
+l 274.25 = = = Linha9Hxg
+l 292.37 = 146.93 = Linha10Hxg
+l 310.61 = = = Linha11Hxg
+l 328.85 = = = Linha12Hxg
+l 347.09 = = = Linha13Hxg
+l 365.33 = = = Linha14Hxg
+l 383.57 = = = Linha15Hxg
+l 401.81 = = = Linha16Hxg
+l 420.05 = = = Linha17Hxg
+l 438.29 = = = Linha18Hxg
+l 456.55 = = = Linha19Hxg
+l 474.79 = = = Linha20Hxg
+l 493.03 = = = Linha21Hxg
+l 511.15 = = = Linha22Hxg
+l 529.39 = = = Linha23Hxg
+l 547.63 = = = Linha24Hxg
+l 565.87 = = = Linha25Hxg
+l 584.11 = = = Linha26Hxg
+l 602.35 = = = Linha27Hxg
+l 620.62 = = = Linha28Hxg
+l 638.86 = = = Linha29Hxg
+l 657.1 = = = Linha30Hxg
+l 675.34 = = = Linha31Hxg
+l 693.58 = = = Linha32Hxg
+l 711.82 = = = Linha33Hxg
+l 729.94 = = = Linha34Hxg
+l 748.18 = = = Linha35Hxg
+o image 0 0 596.2 100
+page 595.32 841.92
+l 45.84 = 101.56 11.04 Cab
+l 110.06 = 146.93 9.96 Linha36Hxg
+l 128.3 = = = Linha37Hxg
+l 146.54 = = = Linha38Hxg
+l 164.78 = = = Linha39Hxg
+o image = = = =
+
+=== hw14-sq-100-128
+@ needs-font Verdana
+--- word/headerdefault.xml = hw14-sq-100-0
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hw14-none-100-128
+--- !office
+look
+page 595.32 841.92
+l 45.84 85.1 101.56 11.04 Cab
+l 116.42 = 140.56 9.96 Linha0Hxg
+l 141.14 = = = Linha1Hxg
+l 165.74 = = = Linha2Hxg
+l 190.34 = = = Linha3Hxg
+l 214.94 = = = Linha4Hxg
+l 239.66 = = = Linha5Hxg
+l 264.29 = = = Linha6Hxg
+l 288.89 = = = Linha7Hxg
+l 313.49 = = = Linha8Hxg
+l 338.21 = = = Linha9Hxg
+l 362.81 = 146.93 = Linha10Hxg
+l 387.41 = = = Linha11Hxg
+l 412.01 = = = Linha12Hxg
+l 436.73 = = = Linha13Hxg
+l 461.35 = = = Linha14Hxg
+l 485.95 = = = Linha15Hxg
+l 510.55 = = = Linha16Hxg
+l 535.27 = = = Linha17Hxg
+l 559.87 = = = Linha18Hxg
+l 584.47 = = = Linha19Hxg
+l 609.07 = = = Linha20Hxg
+l 633.82 = = = Linha21Hxg
+l 658.42 = = = Linha22Hxg
+l 683.02 = = = Linha23Hxg
+l 707.62 = = = Linha24Hxg
+l 732.34 = = = Linha25Hxg
+o image 0 0 596.2 100
+page 595.32 841.92
+l 45.84 = 101.56 11.04 Cab
+l 116.42 = 146.93 9.96 Linha26Hxg
+l 141.14 = = = Linha27Hxg
+l 165.74 = = = Linha28Hxg
+l 190.34 = = = Linha29Hxg
+l 214.94 = = = Linha30Hxg
+l 239.66 = = = Linha31Hxg
+l 264.29 = = = Linha32Hxg
+l 288.89 = = = Linha33Hxg
+l 313.49 = = = Linha34Hxg
+l 338.21 = = = Linha35Hxg
+l 362.81 = = = Linha36Hxg
+l 387.41 = = = Linha37Hxg
+l 412.01 = = = Linha38Hxg
+l 436.73 = = = Linha39Hxg
+o image = = = =
+
+=== hw14-sq-90-128
+@ needs-font Verdana
+--- word/headerdefault.xml < hw14-sq-100-0
+@@ 17 1
+<wp:extent cx="7571740" cy="1143000"/>
+@@ 38 1
+<a:ext cx="7571740" cy="1143000"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hw14-none-100-128
+--- !office < hw14-none-100-128
+@@ 31 1
+o image 0 0 596.2 90
+
+=== hw14-sq-925-128-low
+@ needs-font Verdana
+--- word/headerdefault.xml < hw14-sq-90-128
+@@ 15 1
+<wp:posOffset>-300000</wp:posOffset>
+@@ 17 1
+<wp:extent cx="7571740" cy="1174750"/>
+@@ 38 1
+<a:ext cx="7571740" cy="1174750"/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hw14-none-100-128
+--- !office
+look
+page 595.32 841.92
+l 45.84 85.1 101.56 11.04 Cab
+l 120.74 = 140.56 9.96 Linha0Hxg
+l 145.34 = = = Linha1Hxg
+l 170.06 = = = Linha2Hxg
+l 194.66 = = = Linha3Hxg
+l 219.26 = = = Linha4Hxg
+l 243.86 = = = Linha5Hxg
+l 268.61 = = = Linha6Hxg
+l 293.21 = = = Linha7Hxg
+l 317.81 = = = Linha8Hxg
+l 342.41 = = = Linha9Hxg
+l 367.13 = 146.93 = Linha10Hxg
+l 391.73 = = = Linha11Hxg
+l 416.33 = = = Linha12Hxg
+l 440.95 = = = Linha13Hxg
+l 465.67 = = = Linha14Hxg
+l 490.27 = = = Linha15Hxg
+l 514.87 = = = Linha16Hxg
+l 539.47 = = = Linha17Hxg
+l 564.19 = = = Linha18Hxg
+l 588.79 = = = Linha19Hxg
+l 613.39 = = = Linha20Hxg
+l 638.02 = = = Linha21Hxg
+l 662.74 = = = Linha22Hxg
+l 687.34 = = = Linha23Hxg
+l 711.94 = = = Linha24Hxg
+l 736.54 = = = Linha25Hxg
+o image 0 11.8 596.2 104.3
+page 595.32 841.92
+l 45.84 = 101.56 11.04 Cab
+l 120.74 = 146.93 9.96 Linha26Hxg
+l 145.34 = = = Linha27Hxg
+l 170.06 = = = Linha28Hxg
+l 194.66 = = = Linha29Hxg
+l 219.26 = = = Linha30Hxg
+l 243.86 = = = Linha31Hxg
+l 268.61 = = = Linha32Hxg
+l 293.21 = = = Linha33Hxg
+l 317.81 = = = Linha34Hxg
+l 342.41 = = = Linha35Hxg
+l 367.13 = = = Linha36Hxg
+l 391.73 = = = Linha37Hxg
+l 416.33 = = = Linha38Hxg
+l 440.95 = = = Linha39Hxg
+o image = = = =
+
+=== hw14-sq-925-128
+@ needs-font Verdana
+--- word/headerdefault.xml < hw14-sq-925-128-low
+@@ 15 1
+<wp:posOffset>-459105</wp:posOffset>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hw14-none-100-128
+--- !office
+look
+page 595.32 841.92
+l 45.84 85.1 101.56 11.04 Cab
+l 108.98 = 140.56 9.96 Linha0Hxg
+l 133.58 = = = Linha1Hxg
+l 158.18 = = = Linha2Hxg
+l 182.9 = = = Linha3Hxg
+l 207.5 = = = Linha4Hxg
+l 232.1 = = = Linha5Hxg
+l 256.7 = = = Linha6Hxg
+l 281.45 = = = Linha7Hxg
+l 306.05 = = = Linha8Hxg
+l 330.65 = = = Linha9Hxg
+l 355.25 = 146.93 = Linha10Hxg
+l 379.97 = = = Linha11Hxg
+l 404.57 = = = Linha12Hxg
+l 429.17 = = = Linha13Hxg
+l 453.79 = = = Linha14Hxg
+l 478.51 = = = Linha15Hxg
+l 503.11 = = = Linha16Hxg
+l 527.71 = = = Linha17Hxg
+l 552.31 = = = Linha18Hxg
+l 577.03 = = = Linha19Hxg
+l 601.63 = = = Linha20Hxg
+l 626.26 = = = Linha21Hxg
+l 650.86 = = = Linha22Hxg
+l 675.58 = = = Linha23Hxg
+l 700.18 = = = Linha24Hxg
+l 724.78 = = = Linha25Hxg
+l 749.38 = = = Linha26Hxg
+o image 0 0 596.2 92.5
+page 595.32 841.92
+l 45.84 = 101.56 11.04 Cab
+l 108.98 = 146.93 9.96 Linha27Hxg
+l 133.58 = = = Linha28Hxg
+l 158.18 = = = Linha29Hxg
+l 182.9 = = = Linha30Hxg
+l 207.5 = = = Linha31Hxg
+l 232.1 = = = Linha32Hxg
+l 256.7 = = = Linha33Hxg
+l 281.45 = = = Linha34Hxg
+l 306.05 = = = Linha35Hxg
+l 330.65 = = = Linha36Hxg
+l 355.25 = = = Linha37Hxg
+l 379.97 = = = Linha38Hxg
+l 404.57 = = = Linha39Hxg
+o image = = = =
+
+=== hw14-tb-100-0
+@ needs-font Verdana
+--- word/headerdefault.xml < hw14-sq-100-0
+@@ 19 1
+<wp:wrapTopAndBottom/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hw14-sq-100-0
+--- !office = hw14-sq-100-0
+
+=== hw14-tb-925-128
+@ needs-font Verdana
+--- word/headerdefault.xml < hw14-sq-925-128
+@@ 19 1
+<wp:wrapTopAndBottom/>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = hw14-none-100-128
+--- !office = hw14-sq-925-128
+
+=== hw15-sq-925-128
+@ needs-font Verdana
+--- word/headerdefault.xml = hw14-sq-925-128
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hw14-none-100-128
+--- !office
+look
+page 595.32 841.92
+l 102.26 85.1 101.56 11.04 Cab
+l 123.62 = 140.56 9.96 Linha0Hxg
+l 148.34 = = = Linha1Hxg
+l 172.94 = = = Linha2Hxg
+l 197.54 = = = Linha3Hxg
+l 222.14 = = = Linha4Hxg
+l 246.86 = = = Linha5Hxg
+l 271.49 = = = Linha6Hxg
+l 296.09 = = = Linha7Hxg
+l 320.69 = = = Linha8Hxg
+l 345.41 = = = Linha9Hxg
+l 370.01 = 146.93 = Linha10Hxg
+l 394.61 = = = Linha11Hxg
+l 419.21 = = = Linha12Hxg
+l 443.95 = = = Linha13Hxg
+l 468.55 = = = Linha14Hxg
+l 493.15 = = = Linha15Hxg
+l 517.75 = = = Linha16Hxg
+l 542.35 = = = Linha17Hxg
+l 567.07 = = = Linha18Hxg
+l 591.67 = = = Linha19Hxg
+l 616.27 = = = Linha20Hxg
+l 640.9 = = = Linha21Hxg
+l 665.62 = = = Linha22Hxg
+l 690.22 = = = Linha23Hxg
+l 714.82 = = = Linha24Hxg
+l 739.42 = = = Linha25Hxg
+o image -0.45 -0.75 595.75 91.75
+page 595.32 841.92
+l 102.26 = 101.56 11.04 Cab
+l 117.26 = 146.93 9.96 Linha26Hxg
+l 141.86 = = = Linha27Hxg
+l 166.46 = = = Linha28Hxg
+l 191.18 = = = Linha29Hxg
+l 215.78 = = = Linha30Hxg
+l 240.38 = = = Linha31Hxg
+l 265.01 = = = Linha32Hxg
+l 289.73 = = = Linha33Hxg
+l 314.33 = = = Linha34Hxg
+l 338.93 = = = Linha35Hxg
+l 363.53 = = = Linha36Hxg
+l 388.25 = = = Linha37Hxg
+l 412.85 = = = Linha38Hxg
+l 437.45 = = = Linha39Hxg
+o image = = = =
+
+=== hw15-tb-100-0
+@ needs-font Verdana
+--- word/headerdefault.xml = hw14-tb-100-0
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hw14-none-100-128
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = hw14-none-100-128
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hw14-sq-100-0
+--- !office
+look
+page 595.32 841.92
+l 109.7 85.1 101.56 11.04 Cab
+l 124.82 = 140.56 9.96 Linha0Hxg
+l 143.06 = = = Linha1Hxg
+l 161.3 = = = Linha2Hxg
+l 179.54 = = = Linha3Hxg
+l 197.66 = = = Linha4Hxg
+l 215.9 = = = Linha5Hxg
+l 234.14 = = = Linha6Hxg
+l 252.38 = = = Linha7Hxg
+l 270.65 = = = Linha8Hxg
+l 288.89 = = = Linha9Hxg
+l 307.13 = 146.93 = Linha10Hxg
+l 325.37 = = = Linha11Hxg
+l 343.61 = = = Linha12Hxg
+l 361.85 = = = Linha13Hxg
+l 380.09 = = = Linha14Hxg
+l 398.33 = = = Linha15Hxg
+l 416.45 = = = Linha16Hxg
+l 434.69 = = = Linha17Hxg
+l 452.95 = = = Linha18Hxg
+l 471.19 = = = Linha19Hxg
+l 489.43 = = = Linha20Hxg
+l 507.67 = = = Linha21Hxg
+l 525.91 = = = Linha22Hxg
+l 544.15 = = = Linha23Hxg
+l 562.39 = = = Linha24Hxg
+l 580.63 = = = Linha25Hxg
+l 598.87 = = = Linha26Hxg
+l 617.11 = = = Linha27Hxg
+l 635.26 = = = Linha28Hxg
+l 653.5 = = = Linha29Hxg
+l 671.74 = = = Linha30Hxg
+l 689.98 = = = Linha31Hxg
+l 708.22 = = = Linha32Hxg
+l 726.46 = = = Linha33Hxg
+l 744.7 = = = Linha34Hxg
+o image -0.45 -0.75 595.75 99.25
+page 595.32 841.92
+l 109.7 = 101.56 11.04 Cab
+l 124.82 = 146.93 9.96 Linha35Hxg
+l 143.06 = = = Linha36Hxg
+l 161.3 = = = Linha37Hxg
+l 179.54 = = = Linha38Hxg
+l 197.66 = = = Linha39Hxg
+o image = = = =

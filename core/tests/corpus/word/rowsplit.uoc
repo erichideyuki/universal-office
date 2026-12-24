@@ -1,0 +1,1248 @@
+uo-corpus 1
+
+=== rs-b12-030
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 2
+<w:spacing w:before="30" w:after="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Topo Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5000" w:type="dxa"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="5000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5000" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+</w:tcBorders>
+</w:tcPr>
+<w:p>
+<w:pPr>
+@@ 11 5
+<w:t xml:space="preserve">Linha 1 Hxg</w:t>
+@@ 20 2
+@@ 25 5
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+@@ 34 2
+@@ 39 5
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+@@ 48 2
+@@ 53 5
+<w:t xml:space="preserve">Linha 4 Hxg</w:t>
+@@ 62 2
+@@ 67 5
+<w:t xml:space="preserve">Linha 5 Hxg</w:t>
+@@ 76 2
+@@ 81 5
+<w:t xml:space="preserve">Linha 6 Hxg</w:t>
+@@ 90 2
+@@ 95 5
+<w:t xml:space="preserve">Linha 7 Hxg</w:t>
+@@ 104 2
+@@ 109 5
+<w:t xml:space="preserve">Linha 8 Hxg</w:t>
+@@ 118 2
+@@ 123 5
+<w:t xml:space="preserve">Linha 9 Hxg</w:t>
+@@ 132 2
+@@ 137 5
+<w:t xml:space="preserve">Linha 10 Hxg</w:t>
+@@ 146 2
+@@ 151 5
+<w:t xml:space="preserve">Linha 11 Hxg</w:t>
+@@ 160 2
+@@ 165 5
+<w:t xml:space="preserve">Linha 12 Hxg</w:t>
+@@ 174 2
+@@ 179 5
+<w:t xml:space="preserve">Linha 13 Hxg</w:t>
+@@ 188 2
+@@ 193 5
+<w:t xml:space="preserve">Linha 14 Hxg</w:t>
+@@ 202 2
+@@ 207 5
+<w:t xml:space="preserve">Linha 15 Hxg</w:t>
+@@ 216 2
+@@ 221 5
+<w:t xml:space="preserve">Linha 16 Hxg</w:t>
+@@ 230 2
+@@ 235 5
+<w:t xml:space="preserve">Linha 17 Hxg</w:t>
+@@ 244 2
+@@ 249 5
+<w:t xml:space="preserve">Linha 18 Hxg</w:t>
+@@ 258 2
+@@ 263 5
+<w:t xml:space="preserve">Linha 19 Hxg</w:t>
+@@ 272 2
+@@ 277 5
+<w:t xml:space="preserve">Linha 20 Hxg</w:t>
+@@ 286 2
+@@ 291 5
+<w:t xml:space="preserve">Linha 21 Hxg</w:t>
+@@ 300 2
+@@ 305 5
+<w:t xml:space="preserve">Linha 22 Hxg</w:t>
+@@ 314 2
+@@ 319 5
+<w:t xml:space="preserve">Linha 23 Hxg</w:t>
+@@ 328 2
+@@ 333 5
+<w:t xml:space="preserve">Linha 24 Hxg</w:t>
+@@ 342 2
+@@ 347 5
+<w:t xml:space="preserve">Linha 25 Hxg</w:t>
+@@ 356 2
+@@ 361 5
+<w:t xml:space="preserve">Linha 26 Hxg</w:t>
+@@ 370 2
+@@ 375 5
+<w:t xml:space="preserve">Linha 27 Hxg</w:t>
+@@ 384 2
+@@ 389 5
+<w:t xml:space="preserve">Linha 28 Hxg</w:t>
+@@ 398 2
+@@ 403 5
+<w:t xml:space="preserve">Linha 29 Hxg</w:t>
+@@ 412 2
+@@ 417 5
+<w:t xml:space="preserve">Linha 30 Hxg</w:t>
+@@ 426 2
+@@ 431 5
+<w:t xml:space="preserve">Linha 31 Hxg</w:t>
+@@ 440 2
+@@ 445 5
+<w:t xml:space="preserve">Linha 32 Hxg</w:t>
+@@ 454 2
+@@ 459 5
+<w:t xml:space="preserve">Linha 33 Hxg</w:t>
+@@ 468 2
+@@ 473 5
+<w:t xml:space="preserve">Linha 34 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 35 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 36 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 37 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 38 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 39 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 40 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 41 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 42 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 43 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 44 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 45 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 46 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 47 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 48 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 49 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 50 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 51 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 52 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 53 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 54 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 55 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 56 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 57 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 58 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 59 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 60 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 61 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 62 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 63 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 64 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 65 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 66 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 67 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 68 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 69 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 70 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 71 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 72 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 73 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 74 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 75 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 76 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 77 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 78 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 79 Hxg</w:t>
+@+ 464 4
+@+ 470 3
+<w:t xml:space="preserve">Linha 80 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.68 85.1 132.13 11.04 TopoHxg
+l 96.86 91.22 149.29 = Linha1Hxg
+l 109.46 = = = Linha2Hxg
+l 122.18 = = = Linha3Hxg
+l 134.78 = = = Linha4Hxg
+l 147.38 = = = Linha5Hxg
+l 160.1 = = = Linha6Hxg
+l 172.7 = = = Linha7Hxg
+l 185.42 = = = Linha8Hxg
+l 198.02 = = = Linha9Hxg
+l 210.62 = 155.41 = Linha10Hxg
+l 223.34 = = = Linha11Hxg
+l 235.94 = = = Linha12Hxg
+l 248.66 = = = Linha13Hxg
+l 261.26 = = = Linha14Hxg
+l 274.01 = = = Linha15Hxg
+l 286.61 = = = Linha16Hxg
+l 299.21 = = = Linha17Hxg
+l 311.93 = = = Linha18Hxg
+l 324.53 = = = Linha19Hxg
+l 337.25 = = = Linha20Hxg
+l 349.85 = = = Linha21Hxg
+l 362.45 = = = Linha22Hxg
+l 375.17 = = = Linha23Hxg
+l 387.77 = = = Linha24Hxg
+l 400.49 = = = Linha25Hxg
+l 413.09 = = = Linha26Hxg
+l 425.69 = = = Linha27Hxg
+l 438.41 = = = Linha28Hxg
+l 451.03 = = = Linha29Hxg
+l 463.75 = = = Linha30Hxg
+l 476.35 = = = Linha31Hxg
+l 488.95 = = = Linha32Hxg
+l 501.67 = = = Linha33Hxg
+l 514.27 = = = Linha34Hxg
+l 526.99 = = = Linha35Hxg
+l 539.59 = = = Linha36Hxg
+l 552.31 = = = Linha37Hxg
+l 564.91 = = = Linha38Hxg
+l 577.51 = = = Linha39Hxg
+l 590.23 = = = Linha40Hxg
+l 602.83 = = = Linha41Hxg
+l 615.55 = = = Linha42Hxg
+l 628.18 = = = Linha43Hxg
+l 640.78 = = = Linha44Hxg
+l 653.5 = = = Linha45Hxg
+l 666.1 = = = Linha46Hxg
+l 678.82 = = = Linha47Hxg
+l 691.42 = = = Linha48Hxg
+l 704.02 = = = Linha49Hxg
+l 716.74 = = = Linha50Hxg
+l 729.34 = = = Linha51Hxg
+l 742.06 = = = Linha52Hxg
+l 754.66 = = = Linha53Hxg
+l 767.26 = = = Linha54Hxg
+o path 85.1 84.98 86.54 86.54
+o path = = = 86.42
+o path 86.54 = 335.23 =
+o path 335.23 = 336.67 86.54
+o path = = = 86.42
+o path 85.1 86.55 86.54 769.54
+o path = 769.54 = 770.98
+o path = = = =
+o path 86.54 = 335.23 =
+o path 335.23 86.55 336.67 769.54
+@+ 64 2
+page 595.32 841.92
+l 82.68 = = = Linha55Hxg
+l 95.3 = = = Linha56Hxg
+l 108.02 = = = Linha57Hxg
+l 120.62 = = = Linha58Hxg
+l 133.34 = = = Linha59Hxg
+l 145.94 = = = Linha60Hxg
+l 158.54 = = = Linha61Hxg
+l 171.26 = = = Linha62Hxg
+l 183.86 = = = Linha63Hxg
+l 196.58 = = = Linha64Hxg
+l 209.18 = = = Linha65Hxg
+l 221.78 = = = Linha66Hxg
+l 234.5 = = = Linha67Hxg
+l 247.1 = = = Linha68Hxg
+l 259.82 = = = Linha69Hxg
+l 272.45 = = = Linha70Hxg
+l 285.05 = = = Linha71Hxg
+l 297.77 = = = Linha72Hxg
+l 310.37 = = = Linha73Hxg
+l 323.09 = = = Linha74Hxg
+l 335.69 = = = Linha75Hxg
+l 348.29 = = = Linha76Hxg
+l 361.01 = = = Linha77Hxg
+l 373.61 = = = Linha78Hxg
+l 386.33 = = = Linha79Hxg
+l 398.93 = = = Linha80Hxg
+l 413.09 85.1 125.4 = FimHxg
+o path 85.1 70.8 86.54 72.36
+o path = = = 72.24
+o path 86.54 = 335.23 =
+o path 335.23 = 336.67 72.36
+o path = = = 72.24
+o path 85.1 72.36 86.54 401.21
+o path = 401.21 = 402.65
+@+ 65 2
+o path 335.23 72.36 336.67 401.21
+@+ 104 2
+
+=== rs-b12-040
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b12-030
+@@ 6 1
+<w:spacing w:before="40" w:after="0"/>
+--- !office
+look
+page 595.32 841.92
+l 83.16 85.1 132.13 11.04 TopoHxg
+l 97.34 91.22 149.29 = Linha1Hxg
+l 109.94 = = = Linha2Hxg
+l 122.66 = = = Linha3Hxg
+l 135.26 = = = Linha4Hxg
+l 147.98 = = = Linha5Hxg
+l 160.58 = = = Linha6Hxg
+l 173.18 = = = Linha7Hxg
+l 185.9 = = = Linha8Hxg
+l 198.5 = = = Linha9Hxg
+l 211.22 = 155.41 = Linha10Hxg
+l 223.82 = = = Linha11Hxg
+l 236.42 = = = Linha12Hxg
+l 249.14 = = = Linha13Hxg
+l 261.77 = = = Linha14Hxg
+l 274.49 = = = Linha15Hxg
+l 287.09 = = = Linha16Hxg
+l 299.81 = = = Linha17Hxg
+l 312.41 = = = Linha18Hxg
+l 325.01 = = = Linha19Hxg
+l 337.73 = = = Linha20Hxg
+l 350.33 = = = Linha21Hxg
+l 363.05 = = = Linha22Hxg
+l 375.65 = = = Linha23Hxg
+l 388.25 = = = Linha24Hxg
+l 400.97 = = = Linha25Hxg
+l 413.57 = = = Linha26Hxg
+l 426.29 = = = Linha27Hxg
+l 438.89 = = = Linha28Hxg
+l 451.51 = = = Linha29Hxg
+l 464.23 = = = Linha30Hxg
+l 476.83 = = = Linha31Hxg
+l 489.55 = = = Linha32Hxg
+l 502.15 = = = Linha33Hxg
+l 514.75 = = = Linha34Hxg
+l 527.47 = = = Linha35Hxg
+l 540.07 = = = Linha36Hxg
+l 552.79 = = = Linha37Hxg
+l 565.39 = = = Linha38Hxg
+l 577.99 = = = Linha39Hxg
+l 590.71 = = = Linha40Hxg
+l 603.31 = = = Linha41Hxg
+l 616.03 = = = Linha42Hxg
+l 628.66 = = = Linha43Hxg
+l 641.38 = = = Linha44Hxg
+l 653.98 = = = Linha45Hxg
+l 666.58 = = = Linha46Hxg
+l 679.3 = = = Linha47Hxg
+l 691.9 = = = Linha48Hxg
+l 704.62 = = = Linha49Hxg
+l 717.22 = = = Linha50Hxg
+l 729.82 = = = Linha51Hxg
+l 742.54 = = = Linha52Hxg
+l 755.14 = = = Linha53Hxg
+o path 85.1 85.46 86.54 87.02
+o path = = = 86.9
+o path 86.54 = 335.23 =
+o path 335.23 = 336.67 87.02
+o path = = = 86.9
+o path 85.1 87.03 86.54 757.42
+o path = 757.42 = 758.86
+o path = = = =
+o path 86.54 = 335.23 =
+o path 335.23 87.03 336.67 757.42
+@+ 63 2
+page 595.32 841.92
+l 82.68 = = = Linha54Hxg
+l 95.3 = = = Linha55Hxg
+l 108.02 = = = Linha56Hxg
+l 120.62 = = = Linha57Hxg
+l 133.34 = = = Linha58Hxg
+l 145.94 = = = Linha59Hxg
+l 158.54 = = = Linha60Hxg
+l 171.26 = = = Linha61Hxg
+l 183.86 = = = Linha62Hxg
+l 196.58 = = = Linha63Hxg
+l 209.18 = = = Linha64Hxg
+l 221.78 = = = Linha65Hxg
+l 234.5 = = = Linha66Hxg
+l 247.1 = = = Linha67Hxg
+l 259.82 = = = Linha68Hxg
+l 272.45 = = = Linha69Hxg
+l 285.05 = = = Linha70Hxg
+l 297.77 = = = Linha71Hxg
+l 310.37 = = = Linha72Hxg
+l 323.09 = = = Linha73Hxg
+l 335.69 = = = Linha74Hxg
+l 348.29 = = = Linha75Hxg
+l 361.01 = = = Linha76Hxg
+l 373.61 = = = Linha77Hxg
+l 386.33 = = = Linha78Hxg
+l 398.93 = = = Linha79Hxg
+l 411.65 = = = Linha80Hxg
+l 425.69 85.1 125.4 = FimHxg
+o path 85.1 70.8 86.54 72.36
+o path = = = 72.24
+o path 86.54 = 335.23 =
+o path 335.23 = 336.67 72.36
+o path = = = 72.24
+o path 85.1 72.36 86.54 413.81
+o path = 413.81 = 415.25
+@+ 64 2
+o path 335.23 72.36 336.67 413.81
+@+ 104 2
+
+=== rs-b24-030
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b12-030
+@@ 24 4
+<w:top w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 82.68 85.1 132.13 11.04 TopoHxg
+l 98.3 91.94 150.01 = Linha1Hxg
+l 111.02 = = = Linha2Hxg
+l 123.62 = = = Linha3Hxg
+l 136.34 = = = Linha4Hxg
+l 148.94 = = = Linha5Hxg
+l 161.54 = = = Linha6Hxg
+l 174.26 = = = Linha7Hxg
+l 186.86 = = = Linha8Hxg
+l 199.58 = = = Linha9Hxg
+l 212.18 = 156.13 = Linha10Hxg
+l 224.78 = = = Linha11Hxg
+l 237.5 = = = Linha12Hxg
+l 250.1 = = = Linha13Hxg
+l 262.85 = = = Linha14Hxg
+l 275.45 = = = Linha15Hxg
+l 288.05 = = = Linha16Hxg
+l 300.77 = = = Linha17Hxg
+l 313.37 = = = Linha18Hxg
+l 326.09 = = = Linha19Hxg
+l 338.69 = = = Linha20Hxg
+l 351.29 = = = Linha21Hxg
+l 364.01 = = = Linha22Hxg
+l 376.61 = = = Linha23Hxg
+l 389.33 = = = Linha24Hxg
+l 401.93 = = = Linha25Hxg
+l 414.65 = = = Linha26Hxg
+l 427.25 = = = Linha27Hxg
+l 439.87 = = = Linha28Hxg
+l 452.59 = = = Linha29Hxg
+l 465.19 = = = Linha30Hxg
+l 477.91 = = = Linha31Hxg
+l 490.51 = = = Linha32Hxg
+l 503.11 = = = Linha33Hxg
+l 515.83 = = = Linha34Hxg
+l 528.43 = = = Linha35Hxg
+l 541.15 = = = Linha36Hxg
+l 553.75 = = = Linha37Hxg
+l 566.35 = = = Linha38Hxg
+l 579.07 = = = Linha39Hxg
+l 591.67 = = = Linha40Hxg
+l 604.39 = = = Linha41Hxg
+l 616.99 = = = Linha42Hxg
+l 629.62 = = = Linha43Hxg
+l 642.34 = = = Linha44Hxg
+l 654.94 = = = Linha45Hxg
+l 667.66 = = = Linha46Hxg
+l 680.26 = = = Linha47Hxg
+l 692.86 = = = Linha48Hxg
+l 705.58 = = = Linha49Hxg
+l 718.18 = = = Linha50Hxg
+l 730.9 = = = Linha51Hxg
+l 743.5 = = = Linha52Hxg
+l 756.22 = = = Linha53Hxg
+o path 85.1 84.98 88.1 87.98
+o path = = = =
+o path 88.1 = 335.11 =
+o path 335.11 = 338.11 =
+o path = = = =
+o path 85.1 87.99 88.1 758.5
+o path = 758.5 = 761.5
+@+ 58 2
+o path 335.11 87.99 338.11 758.5
+@+ 63 2
+page 595.32 841.92
+l 84.14 = = = Linha54Hxg
+l 96.86 = = = Linha55Hxg
+l 109.46 = = = Linha56Hxg
+l 122.18 = = = Linha57Hxg
+l 134.78 = = = Linha58Hxg
+l 147.38 = = = Linha59Hxg
+l 160.1 = = = Linha60Hxg
+l 172.7 = = = Linha61Hxg
+l 185.42 = = = Linha62Hxg
+l 198.02 = = = Linha63Hxg
+l 210.62 = = = Linha64Hxg
+l 223.34 = = = Linha65Hxg
+l 235.94 = = = Linha66Hxg
+l 248.66 = = = Linha67Hxg
+l 261.26 = = = Linha68Hxg
+l 274.01 = = = Linha69Hxg
+l 286.61 = = = Linha70Hxg
+l 299.21 = = = Linha71Hxg
+l 311.93 = = = Linha72Hxg
+l 324.53 = = = Linha73Hxg
+l 337.25 = = = Linha74Hxg
+l 349.85 = = = Linha75Hxg
+l 362.45 = = = Linha76Hxg
+l 375.17 = = = Linha77Hxg
+l 387.77 = = = Linha78Hxg
+l 400.49 = = = Linha79Hxg
+l 413.09 = = = Linha80Hxg
+l 428.69 85.1 125.4 = FimHxg
+o path 85.1 70.8 88.1 73.8
+@+ 58 4
+o path 85.1 73.8 88.1 415.37
+o path = 415.37 = 418.37
+@+ 99 2
+o path 335.11 73.8 338.11 415.37
+@+ 104 2
+
+=== rs-b24-040
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b24-030
+@@ 6 1
+<w:spacing w:before="40" w:after="0"/>
+--- !office < rs-b24-030
+@@ 3 55
+l 83.16 85.1 132.13 11.04 TopoHxg
+l 98.78 91.94 150.01 = Linha1Hxg
+l 111.5 = = = Linha2Hxg
+l 124.1 = = = Linha3Hxg
+l 136.82 = = = Linha4Hxg
+l 149.42 = = = Linha5Hxg
+l 162.14 = = = Linha6Hxg
+l 174.74 = = = Linha7Hxg
+l 187.34 = = = Linha8Hxg
+l 200.06 = = = Linha9Hxg
+l 212.66 = 156.13 = Linha10Hxg
+l 225.38 = = = Linha11Hxg
+l 237.98 = = = Linha12Hxg
+l 250.58 = = = Linha13Hxg
+l 263.33 = = = Linha14Hxg
+l 275.93 = = = Linha15Hxg
+l 288.65 = = = Linha16Hxg
+l 301.25 = = = Linha17Hxg
+l 313.85 = = = Linha18Hxg
+l 326.57 = = = Linha19Hxg
+l 339.17 = = = Linha20Hxg
+l 351.89 = = = Linha21Hxg
+l 364.49 = = = Linha22Hxg
+l 377.09 = = = Linha23Hxg
+l 389.81 = = = Linha24Hxg
+l 402.41 = = = Linha25Hxg
+l 415.13 = = = Linha26Hxg
+l 427.73 = = = Linha27Hxg
+l 440.47 = = = Linha28Hxg
+l 453.07 = = = Linha29Hxg
+l 465.67 = = = Linha30Hxg
+l 478.39 = = = Linha31Hxg
+l 490.99 = = = Linha32Hxg
+l 503.71 = = = Linha33Hxg
+l 516.31 = = = Linha34Hxg
+l 528.91 = = = Linha35Hxg
+l 541.63 = = = Linha36Hxg
+l 554.23 = = = Linha37Hxg
+l 566.95 = = = Linha38Hxg
+l 579.55 = = = Linha39Hxg
+l 592.15 = = = Linha40Hxg
+l 604.87 = = = Linha41Hxg
+l 617.47 = = = Linha42Hxg
+l 630.22 = = = Linha43Hxg
+l 642.82 = = = Linha44Hxg
+l 655.42 = = = Linha45Hxg
+l 668.14 = = = Linha46Hxg
+l 680.74 = = = Linha47Hxg
+l 693.46 = = = Linha48Hxg
+l 706.06 = = = Linha49Hxg
+l 718.66 = = = Linha50Hxg
+l 731.38 = = = Linha51Hxg
+l 743.98 = = = Linha52Hxg
+l 756.7 = = = Linha53Hxg
+o path 85.1 85.46 88.1 88.46
+@@ 62 2
+o path 85.1 88.47 88.1 758.98
+o path = 758.98 = 761.98
+@@ 66 2
+o path 335.11 88.47 338.11 758.98
+o path = 758.98 = 761.98
+
+=== rs-b24-230
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b24-040
+@@ 6 1
+<w:spacing w:before="230" w:after="0"/>
+--- !office
+look
+page 595.32 841.92
+l 92.66 85.1 132.13 11.04 TopoHxg
+l 108.38 91.94 150.01 = Linha1Hxg
+l 120.98 = = = Linha2Hxg
+l 133.58 = = = Linha3Hxg
+l 146.3 = = = Linha4Hxg
+l 158.9 = = = Linha5Hxg
+l 171.62 = = = Linha6Hxg
+l 184.22 = = = Linha7Hxg
+l 196.94 = = = Linha8Hxg
+l 209.54 = = = Linha9Hxg
+l 222.14 = 156.13 = Linha10Hxg
+l 234.86 = = = Linha11Hxg
+l 247.46 = = = Linha12Hxg
+l 260.18 = = = Linha13Hxg
+l 272.81 = = = Linha14Hxg
+l 285.41 = = = Linha15Hxg
+l 298.13 = = = Linha16Hxg
+l 310.73 = = = Linha17Hxg
+l 323.45 = = = Linha18Hxg
+l 336.05 = = = Linha19Hxg
+l 348.65 = = = Linha20Hxg
+l 361.37 = = = Linha21Hxg
+l 373.97 = = = Linha22Hxg
+l 386.69 = = = Linha23Hxg
+l 399.29 = = = Linha24Hxg
+l 411.89 = = = Linha25Hxg
+l 424.61 = = = Linha26Hxg
+l 437.21 = = = Linha27Hxg
+l 449.95 = = = Linha28Hxg
+l 462.55 = = = Linha29Hxg
+l 475.15 = = = Linha30Hxg
+l 487.87 = = = Linha31Hxg
+l 500.47 = = = Linha32Hxg
+l 513.19 = = = Linha33Hxg
+l 525.79 = = = Linha34Hxg
+l 538.51 = = = Linha35Hxg
+l 551.11 = = = Linha36Hxg
+l 563.71 = = = Linha37Hxg
+l 576.43 = = = Linha38Hxg
+l 589.03 = = = Linha39Hxg
+l 601.75 = = = Linha40Hxg
+l 614.35 = = = Linha41Hxg
+l 626.98 = = = Linha42Hxg
+l 639.7 = = = Linha43Hxg
+l 652.3 = = = Linha44Hxg
+l 665.02 = = = Linha45Hxg
+l 677.62 = = = Linha46Hxg
+l 690.22 = = = Linha47Hxg
+l 702.94 = = = Linha48Hxg
+l 715.54 = = = Linha49Hxg
+l 728.26 = = = Linha50Hxg
+l 740.86 = = = Linha51Hxg
+l 753.46 = = = Linha52Hxg
+o path 85.1 95.06 88.1 98.06
+o path = = = =
+o path 88.1 = 335.11 =
+o path 335.11 = 338.11 =
+o path = = = =
+o path 85.1 98.07 88.1 755.86
+o path = 755.86 = 758.86
+@+ 57 2
+o path 335.11 98.07 338.11 755.86
+@+ 62 2
+page 595.32 841.92
+l 84.14 = = = Linha53Hxg
+l 96.86 = = = Linha54Hxg
+l 109.46 = = = Linha55Hxg
+l 122.18 = = = Linha56Hxg
+l 134.78 = = = Linha57Hxg
+l 147.38 = = = Linha58Hxg
+l 160.1 = = = Linha59Hxg
+l 172.7 = = = Linha60Hxg
+l 185.42 = = = Linha61Hxg
+l 198.02 = = = Linha62Hxg
+l 210.62 = = = Linha63Hxg
+l 223.34 = = = Linha64Hxg
+l 235.94 = = = Linha65Hxg
+l 248.66 = = = Linha66Hxg
+l 261.26 = = = Linha67Hxg
+l 274.01 = = = Linha68Hxg
+l 286.61 = = = Linha69Hxg
+l 299.21 = = = Linha70Hxg
+l 311.93 = = = Linha71Hxg
+l 324.53 = = = Linha72Hxg
+l 337.25 = = = Linha73Hxg
+l 349.85 = = = Linha74Hxg
+l 362.45 = = = Linha75Hxg
+l 375.17 = = = Linha76Hxg
+l 387.77 = = = Linha77Hxg
+l 400.49 = = = Linha78Hxg
+l 413.09 = = = Linha79Hxg
+l 425.69 = = = Linha80Hxg
+l 441.43 85.1 125.4 = FimHxg
+o path 85.1 70.8 88.1 73.8
+@+ 57 4
+o path 85.1 73.8 88.1 428.09
+o path = 428.09 = 431.09
+@+ 99 2
+o path 335.11 73.8 338.11 428.09
+@+ 104 2
+
+=== rs-b4-070
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b24-230
+@@ 6 1
+<w:spacing w:before="70" w:after="0"/>
+@@ 24 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 84.74 85.1 132.13 11.04 TopoHxg
+l 97.82 90.74 148.81 = Linha1Hxg
+l 110.54 = = = Linha2Hxg
+l 123.14 = = = Linha3Hxg
+l 135.74 = = = Linha4Hxg
+l 148.46 = = = Linha5Hxg
+l 161.06 = = = Linha6Hxg
+l 173.78 = = = Linha7Hxg
+l 186.38 = = = Linha8Hxg
+l 198.98 = = = Linha9Hxg
+l 211.7 = 154.93 = Linha10Hxg
+l 224.3 = = = Linha11Hxg
+l 237.02 = = = Linha12Hxg
+l 249.62 = = = Linha13Hxg
+l 262.25 = = = Linha14Hxg
+l 274.97 = = = Linha15Hxg
+l 287.57 = = = Linha16Hxg
+l 300.29 = = = Linha17Hxg
+l 312.89 = = = Linha18Hxg
+l 325.49 = = = Linha19Hxg
+l 338.21 = = = Linha20Hxg
+l 350.81 = = = Linha21Hxg
+l 363.53 = = = Linha22Hxg
+l 376.13 = = = Linha23Hxg
+l 388.85 = = = Linha24Hxg
+l 401.45 = = = Linha25Hxg
+l 414.05 = = = Linha26Hxg
+l 426.77 = = = Linha27Hxg
+l 439.37 = = = Linha28Hxg
+l 452.11 = = = Linha29Hxg
+l 464.71 = = = Linha30Hxg
+l 477.31 = = = Linha31Hxg
+l 490.03 = = = Linha32Hxg
+l 502.63 = = = Linha33Hxg
+l 515.35 = = = Linha34Hxg
+l 527.95 = = = Linha35Hxg
+l 540.55 = = = Linha36Hxg
+l 553.27 = = = Linha37Hxg
+l 565.87 = = = Linha38Hxg
+l 578.59 = = = Linha39Hxg
+l 591.19 = = = Linha40Hxg
+l 603.79 = = = Linha41Hxg
+l 616.51 = = = Linha42Hxg
+l 629.14 = = = Linha43Hxg
+l 641.86 = = = Linha44Hxg
+l 654.46 = = = Linha45Hxg
+l 667.18 = = = Linha46Hxg
+l 679.78 = = = Linha47Hxg
+l 692.38 = = = Linha48Hxg
+l 705.1 = = = Linha49Hxg
+l 717.7 = = = Linha50Hxg
+l 730.42 = = = Linha51Hxg
+l 743.02 = = = Linha52Hxg
+l 755.62 = = = Linha53Hxg
+l 768.34 = = = Linha54Hxg
+o path 85.1 87.02 85.58 87.5
+o path = = = =
+o path 85.58 = 335.11 =
+o path 335.11 = 335.59 =
+o path = = = =
+o path 85.1 87.51 85.58 770.62
+o path = 770.62 = 771.1
+@+ 59 2
+o path 335.11 87.51 335.59 770.62
+@+ 64 2
+page 595.32 841.92
+l 81.72 = = = Linha55Hxg
+l 94.34 = = = Linha56Hxg
+l 106.94 = = = Linha57Hxg
+l 119.66 = = = Linha58Hxg
+l 132.26 = = = Linha59Hxg
+l 144.98 = = = Linha60Hxg
+l 157.58 = = = Linha61Hxg
+l 170.18 = = = Linha62Hxg
+l 182.9 = = = Linha63Hxg
+l 195.5 = = = Linha64Hxg
+l 208.22 = = = Linha65Hxg
+l 220.82 = = = Linha66Hxg
+l 233.42 = = = Linha67Hxg
+l 246.14 = = = Linha68Hxg
+l 258.74 = = = Linha69Hxg
+l 271.49 = = = Linha70Hxg
+l 284.09 = = = Linha71Hxg
+l 296.81 = = = Linha72Hxg
+l 309.41 = = = Linha73Hxg
+l 322.01 = = = Linha74Hxg
+l 334.73 = = = Linha75Hxg
+l 347.33 = = = Linha76Hxg
+l 360.05 = = = Linha77Hxg
+l 372.65 = = = Linha78Hxg
+l 385.25 = = = Linha79Hxg
+l 397.97 = = = Linha80Hxg
+l 411.05 85.1 125.4 = FimHxg
+o path 85.1 70.8 85.58 71.28
+@+ 59 4
+o path 85.1 71.28 85.58 400.25
+o path = 400.25 = 400.73
+@+ 99 2
+o path 335.11 71.28 335.59 400.25
+@+ 104 2
+
+=== rs-b4-080
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b4-070
+@@ 6 1
+<w:spacing w:before="80" w:after="0"/>
+--- !office < rs-b24-030
+@@ 3 2
+l 85.22 85.1 132.13 11.04 TopoHxg
+l 98.3 90.74 148.81 = Linha1Hxg
+@@ 13 1
+l 212.18 = 154.93 = Linha10Hxg
+@@ 57 1
+o path 85.1 87.5 85.58 87.98
+@@ 59 2
+o path 85.58 = 335.11 =
+o path 335.11 = 335.59 =
+@@ 62 2
+o path 85.1 87.99 85.58 758.5
+o path = 758.5 = 758.98
+@@ 65 3
+o path 85.58 = 335.11 =
+o path 335.11 87.99 335.59 758.5
+o path = 758.5 = 758.98
+@@ 70 29
+l 81.72 = = = Linha54Hxg
+l 94.34 = = = Linha55Hxg
+l 106.94 = = = Linha56Hxg
+l 119.66 = = = Linha57Hxg
+l 132.26 = = = Linha58Hxg
+l 144.98 = = = Linha59Hxg
+l 157.58 = = = Linha60Hxg
+l 170.18 = = = Linha61Hxg
+l 182.9 = = = Linha62Hxg
+l 195.5 = = = Linha63Hxg
+l 208.22 = = = Linha64Hxg
+l 220.82 = = = Linha65Hxg
+l 233.42 = = = Linha66Hxg
+l 246.14 = = = Linha67Hxg
+l 258.74 = = = Linha68Hxg
+l 271.49 = = = Linha69Hxg
+l 284.09 = = = Linha70Hxg
+l 296.81 = = = Linha71Hxg
+l 309.41 = = = Linha72Hxg
+l 322.01 = = = Linha73Hxg
+l 334.73 = = = Linha74Hxg
+l 347.33 = = = Linha75Hxg
+l 360.05 = = = Linha76Hxg
+l 372.65 = = = Linha77Hxg
+l 385.25 = = = Linha78Hxg
+l 397.97 = = = Linha79Hxg
+l 410.57 = = = Linha80Hxg
+l 423.77 85.1 125.4 = FimHxg
+o path 85.1 70.8 85.58 71.28
+@@ 100 2
+o path 85.58 = 335.11 =
+o path 335.11 = 335.59 =
+@@ 103 2
+o path 85.1 71.28 85.58 412.97
+o path = 412.97 = 413.45
+@@ 106 3
+o path 85.58 = 335.11 =
+o path 335.11 71.28 335.59 412.97
+o path = 412.97 = 413.45
+
+=== rs-b4m60-010
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b4-080
+@@ 6 1
+<w:spacing w:before="10" w:after="0"/>
+@@ 15 0
+<w:tblCellMar>
+<w:bottom w:w="60" w:type="dxa"/>
+</w:tblCellMar>
+--- !office < rs-b4-070
+@@ 3 56
+l 81.72 85.1 132.13 11.04 TopoHxg
+l 94.82 90.74 148.81 = Linha1Hxg
+l 107.54 = = = Linha2Hxg
+l 120.14 = = = Linha3Hxg
+l 132.74 = = = Linha4Hxg
+l 145.46 = = = Linha5Hxg
+l 158.06 = = = Linha6Hxg
+l 170.78 = = = Linha7Hxg
+l 183.38 = = = Linha8Hxg
+l 195.98 = = = Linha9Hxg
+l 208.7 = 154.93 = Linha10Hxg
+l 221.3 = = = Linha11Hxg
+l 234.02 = = = Linha12Hxg
+l 246.62 = = = Linha13Hxg
+l 259.22 = = = Linha14Hxg
+l 271.97 = = = Linha15Hxg
+l 284.57 = = = Linha16Hxg
+l 297.29 = = = Linha17Hxg
+l 309.89 = = = Linha18Hxg
+l 322.49 = = = Linha19Hxg
+l 335.21 = = = Linha20Hxg
+l 347.81 = = = Linha21Hxg
+l 360.53 = = = Linha22Hxg
+l 373.13 = = = Linha23Hxg
+l 385.85 = = = Linha24Hxg
+l 398.45 = = = Linha25Hxg
+l 411.05 = = = Linha26Hxg
+l 423.77 = = = Linha27Hxg
+l 436.37 = = = Linha28Hxg
+l 449.11 = = = Linha29Hxg
+l 461.71 = = = Linha30Hxg
+l 474.31 = = = Linha31Hxg
+l 487.03 = = = Linha32Hxg
+l 499.63 = = = Linha33Hxg
+l 512.35 = = = Linha34Hxg
+l 524.95 = = = Linha35Hxg
+l 537.55 = = = Linha36Hxg
+l 550.27 = = = Linha37Hxg
+l 562.87 = = = Linha38Hxg
+l 575.59 = = = Linha39Hxg
+l 588.19 = = = Linha40Hxg
+l 600.79 = = = Linha41Hxg
+l 613.51 = = = Linha42Hxg
+l 626.14 = = = Linha43Hxg
+l 638.86 = = = Linha44Hxg
+l 651.46 = = = Linha45Hxg
+l 664.18 = = = Linha46Hxg
+l 676.78 = = = Linha47Hxg
+l 689.38 = = = Linha48Hxg
+l 702.1 = = = Linha49Hxg
+l 714.7 = = = Linha50Hxg
+l 727.42 = = = Linha51Hxg
+l 740.02 = = = Linha52Hxg
+l 752.62 = = = Linha53Hxg
+l 765.34 = = = Linha54Hxg
+o path 85.1 84.02 85.58 84.5
+@@ 63 1
+o path 85.1 84.51 85.58 770.62
+@@ 67 1
+o path 335.11 84.51 335.59 770.62
+@@ 97 1
+l 414.05 85.1 125.4 = FimHxg
+@@ 103 2
+o path 85.1 71.28 85.58 403.25
+o path = 403.25 = 403.73
+@@ 107 2
+o path 335.11 71.28 335.59 403.25
+o path = 403.25 = 403.73
+
+=== rs-b4m60-020
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b4m60-010
+@@ 6 1
+<w:spacing w:before="20" w:after="0"/>
+--- !office < rs-b4-080
+@@ 3 55
+l 82.2 85.1 132.13 11.04 TopoHxg
+l 95.3 90.74 148.81 = Linha1Hxg
+l 108.02 = = = Linha2Hxg
+l 120.62 = = = Linha3Hxg
+l 133.34 = = = Linha4Hxg
+l 145.94 = = = Linha5Hxg
+l 158.54 = = = Linha6Hxg
+l 171.26 = = = Linha7Hxg
+l 183.86 = = = Linha8Hxg
+l 196.58 = = = Linha9Hxg
+l 209.18 = 154.93 = Linha10Hxg
+l 221.78 = = = Linha11Hxg
+l 234.5 = = = Linha12Hxg
+l 247.1 = = = Linha13Hxg
+l 259.82 = = = Linha14Hxg
+l 272.45 = = = Linha15Hxg
+l 285.05 = = = Linha16Hxg
+l 297.77 = = = Linha17Hxg
+l 310.37 = = = Linha18Hxg
+l 323.09 = = = Linha19Hxg
+l 335.69 = = = Linha20Hxg
+l 348.29 = = = Linha21Hxg
+l 361.01 = = = Linha22Hxg
+l 373.61 = = = Linha23Hxg
+l 386.33 = = = Linha24Hxg
+l 398.93 = = = Linha25Hxg
+l 411.65 = = = Linha26Hxg
+l 424.25 = = = Linha27Hxg
+l 436.85 = = = Linha28Hxg
+l 449.59 = = = Linha29Hxg
+l 462.19 = = = Linha30Hxg
+l 474.91 = = = Linha31Hxg
+l 487.51 = = = Linha32Hxg
+l 500.11 = = = Linha33Hxg
+l 512.83 = = = Linha34Hxg
+l 525.43 = = = Linha35Hxg
+l 538.15 = = = Linha36Hxg
+l 550.75 = = = Linha37Hxg
+l 563.35 = = = Linha38Hxg
+l 576.07 = = = Linha39Hxg
+l 588.67 = = = Linha40Hxg
+l 601.39 = = = Linha41Hxg
+l 613.99 = = = Linha42Hxg
+l 626.62 = = = Linha43Hxg
+l 639.34 = = = Linha44Hxg
+l 651.94 = = = Linha45Hxg
+l 664.66 = = = Linha46Hxg
+l 677.26 = = = Linha47Hxg
+l 689.86 = = = Linha48Hxg
+l 702.58 = = = Linha49Hxg
+l 715.18 = = = Linha50Hxg
+l 727.9 = = = Linha51Hxg
+l 740.5 = = = Linha52Hxg
+l 753.22 = = = Linha53Hxg
+o path 85.1 84.5 85.58 84.98
+@@ 62 1
+o path 85.1 84.99 85.58 758.5
+@@ 66 1
+o path 335.11 84.99 335.59 758.5
+@@ 97 1
+l 426.77 85.1 125.4 = FimHxg
+@@ 103 2
+o path 85.1 71.28 85.58 415.97
+o path = 415.97 = 416.45
+@@ 107 2
+o path 335.11 71.28 335.59 415.97
+o path = 415.97 = 416.45
+
+=== rs-none-080
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-b4-080
+@@ 23 6
+--- !office < rs-b4-070
+@@ 3 2
+l 85.22 85.1 132.13 11.04 TopoHxg
+l 97.82 90.5 148.57 = Linha1Hxg
+@@ 13 1
+l 211.7 = 154.69 = Linha10Hxg
+@@ 58 12
+@@ 71 39
+l 81.12 = = = Linha55Hxg
+l 93.86 = = = Linha56Hxg
+l 106.46 = = = Linha57Hxg
+l 119.18 = = = Linha58Hxg
+l 131.78 = = = Linha59Hxg
+l 144.38 = = = Linha60Hxg
+l 157.1 = = = Linha61Hxg
+l 169.7 = = = Linha62Hxg
+l 182.42 = = = Linha63Hxg
+l 195.02 = = = Linha64Hxg
+l 207.62 = = = Linha65Hxg
+l 220.34 = = = Linha66Hxg
+l 232.94 = = = Linha67Hxg
+l 245.66 = = = Linha68Hxg
+l 258.26 = = = Linha69Hxg
+l 271.01 = = = Linha70Hxg
+l 283.61 = = = Linha71Hxg
+l 296.21 = = = Linha72Hxg
+l 308.93 = = = Linha73Hxg
+l 321.53 = = = Linha74Hxg
+l 334.25 = = = Linha75Hxg
+l 346.85 = = = Linha76Hxg
+l 359.45 = = = Linha77Hxg
+l 372.17 = = = Linha78Hxg
+l 384.77 = = = Linha79Hxg
+l 397.49 = = = Linha80Hxg
+l 410.09 85.1 125.4 = FimHxg
+
+=== rs-none-090
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < rs-none-080
+@@ 6 1
+<w:spacing w:before="90" w:after="0"/>
+--- !office < rs-b4-080
+@@ 3 2
+l 85.7 85.1 132.13 11.04 TopoHxg
+l 98.3 90.5 148.57 = Linha1Hxg
+@@ 13 1
+l 212.18 = 154.69 = Linha10Hxg
+@@ 57 12
+l 768.82 = = = Linha54Hxg
+@@ 70 40
+l 81.12 = = = Linha55Hxg
+l 93.86 = = = Linha56Hxg
+l 106.46 = = = Linha57Hxg
+l 119.18 = = = Linha58Hxg
+l 131.78 = = = Linha59Hxg
+l 144.38 = = = Linha60Hxg
+l 157.1 = = = Linha61Hxg
+l 169.7 = = = Linha62Hxg
+l 182.42 = = = Linha63Hxg
+l 195.02 = = = Linha64Hxg
+l 207.62 = = = Linha65Hxg
+l 220.34 = = = Linha66Hxg
+l 232.94 = = = Linha67Hxg
+l 245.66 = = = Linha68Hxg
+l 258.26 = = = Linha69Hxg
+l 271.01 = = = Linha70Hxg
+l 283.61 = = = Linha71Hxg
+l 296.21 = = = Linha72Hxg
+l 308.93 = = = Linha73Hxg
+l 321.53 = = = Linha74Hxg
+l 334.25 = = = Linha75Hxg
+l 346.85 = = = Linha76Hxg
+l 359.45 = = = Linha77Hxg
+l 372.17 = = = Linha78Hxg
+l 384.77 = = = Linha79Hxg
+l 397.49 = = = Linha80Hxg
+l 410.09 85.1 125.4 = FimHxg

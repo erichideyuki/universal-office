@@ -1,0 +1,643 @@
+uo-corpus 1
+
+=== hl-caps
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < @document.xml-2
+@@ 6 423
+<w:spacing w:after="120"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="8472"/>
+@@ 431 5
+<w:t xml:space="preserve">RESPONSABILIDADE ADMINISTRAÇÃO DESENVOLVIMENTO ORGANIZAÇÃO</w:t>
+@@ 440 3
+<w:spacing w:after="120"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="8472"/>
+@@ 445 5
+<w:t xml:space="preserve">Responsabilidade Administração Desenvolvimento Organização</w:t>
+@@ 454 3
+<w:spacing w:after="120"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="8472"/>
+@@ 460 2
+<w:caps/>
+@@ 463 1
+<w:t xml:space="preserve">responsabilidade administração desenvolvimento organização</w:t>
+@@ 468 3
+<w:spacing w:after="120"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="8472"/>
+@@ 474 2
+<w:smallCaps/>
+@@ 477 1
+<w:t xml:space="preserve">responsabilidade administração desenvolvimento organização</w:t>
+@@ 482 1
+<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="0" w:footer="0" w:gutter="0"/>
+@@ 484 1
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 138.97 11.04 RESPONSABILIDADE
+l 51.36 = 137.76 = ADMINISTRAÇÃODE
+l 63.96 = 122.68 = SENVOLVIMENTO
+l 76.56 = 109.1 = ORGANIZAÇÃO
+l 95.3 = 131.46 = ResponsabilidadeAd
+l 107.9 = 132.8 = ministraçãoDesenvol
+l 120.62 = 131.94 = vimentoOrganização
+l 139.22 = 138.97 = RESPONSABILIDADE
+l 151.94 = 137.76 = ADMINISTRAÇÃODE
+l 164.54 = 122.68 = SENVOLVIMENTO
+l 177.14 = 109.1 = ORGANIZAÇÃO
+l 195.86 = 133.82 9 RESPONSABILIDADEAD
+l 208.46 = 123.59 = MINISTRAÇÃODESEN
+l 221.18 = 136.77 = VOLVIMENTOORGANIZA
+l 233.78 = 47.42 = ÇÃO
+
+=== hl-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-caps
+@@ 4 10
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5400" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2400"/>
+<w:gridCol w:w="3000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2400" w:type="dxa"/>
+</w:tcPr>
+@@ 16 1
+@@ 18 1
+@@ 21 1
+<w:t xml:space="preserve">A organização garante a confidencialidade das telecomunicações e a responsabilidade pela administração do desenvolvimento das transformações.</w:t>
+@@ 24 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 26 3
+<w:jc w:val="both"/>
+@@ 31 4
+<w:t xml:space="preserve">A organização garante a confidencialidade das telecomunicações e a responsabilidade pela administração do desenvolvimento das transformações.</w:t>
+@@ 37 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 38 11
+--- !office
+look
+page 595.32 841.92
+l 39.12 33.96 119.3 11.04 Aorganizaçãoga
+l 51.84 = 131.03 = ranteaconfidenciali
+l 64.44 = 134.9 = dadedastelecomuni
+l 77.16 = 135.14 = caçõesearesponsa
+l 89.78 = 136.23 = bilidadepelaadminis
+l 102.38 = 134.16 = traçãododesenvolvi
+l 115.1 = 125.82 = mentodastransfor
+l 127.7 = 74.58 = mações.
+l 39.12 153.98 292.83 = Aorganizaçãogarantea
+l 51.84 = 289.02 = confidencialidadedastele
+l 64.44 = 289.12 = comunicaçõesearesponsa
+l 77.16 = 292.76 = bilidadepelaadministração
+l 89.78 = 292.72 = dodesenvolvimentodas
+l 102.38 = 231.89 = transformações.
+o path 28.32 28.32 28.8 28.8
+o path = = = =
+o path 28.8 = 148.34 =
+o path 148.34 = 148.82 =
+o path 148.82 = 298.36 =
+o path 298.37 = 298.85 =
+o path = = = =
+o path 28.32 28.8 28.8 130.1
+o path = 130.1 = 130.58
+@+ 18 2
+o path 148.34 28.8 148.82 130.1
+o path = 130.1 = 130.58
+o path 148.82 = 298.36 =
+o path 298.37 28.8 298.85 130.1
+@+ 25 2
+
+=== hl-en-gb
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-caps
+@@ 11 1
+<w:rPr>
+<w:lang w:val="en-GB"/>
+</w:rPr>
+<w:t xml:space="preserve">The participation of intellectuals in technological qualifications was exceptionally controversial and environmentally irresponsible.</w:t>
+@@ 17 1
+<w:jc w:val="both"/>
+@@ 21 1
+<w:rPr>
+<w:lang w:val="en-GB"/>
+</w:rPr>
+<w:t xml:space="preserve">The participation of intellectuals in technological qualifications was exceptionally controversial and environmentally irresponsible.</w:t>
+@@ 28 1
+<w:ind w:left="0" w:right="7872"/>
+@@ 32 1
+<w:lang w:val="en-GB"/>
+@@ 34 1
+<w:t xml:space="preserve">The participation of intellectuals in technological qualifications was exceptionally controversial and environmentally irresponsible.</w:t>
+@@ 40 0
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="7872"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:lang w:val="en-GB"/>
+</w:rPr>
+<w:t xml:space="preserve">The participation of intellectuals in technological qualifications was exceptionally controversial and environmentally irresponsible.</w:t>
+@+ 35 5
+@@ 41 1
+<w:ind w:left="0" w:right="7072"/>
+@@ 45 1
+<w:lang w:val="en-GB"/>
+@@ 47 1
+<w:t xml:space="preserve">The participation of intellectuals in technological qualifications was exceptionally controversial and environmentally irresponsible.</w:t>
+@+ 35 5
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="7072"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:lang w:val="en-GB"/>
+</w:rPr>
+<w:t xml:space="preserve">The participation of intellectuals in technological qualifications was exceptionally controversial and environmentally irresponsible.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 132.78 11.04 Theparticipationofin
+l 51.36 = 138.95 = tellectualsintechnolog
+l 63.96 = 133.72 = icalqualificationswas
+l 76.56 = 125.24 = exceptionallycontro
+l 89.3 = 119.99 = versialandenviron
+l 101.9 = 136.85 = mentallyirresponsible.
+l 120.62 = 138.98 = Theparticipationofin
+l 133.22 = 139.07 = tellectualsintechnolog
+l 145.94 = 142.84 = icalqualificationswas
+l 158.54 = 139.38 = exceptionallycontro
+l 171.14 = 139.04 = versialandenviron
+l 183.86 = 136.85 = mentallyirresponsible.
+l 202.46 = 167.63 = Theparticipationofintellectu
+l 215.18 = 164.18 = alsintechnologicalqualifica
+l 227.78 = 160.88 = tionswasexceptionallycon
+l 240.38 = 154.12 = troversialandenvironmen
+l 253.1 = 115.49 = tallyirresponsible.
+l 271.73 = 168.93 = Theparticipationofintellectu
+l 284.45 = 169.19 = alsintechnologicalqualifica
+l 297.05 = 168.9 = tionswasexceptionallycon
+l 309.65 = 173.13 = troversialandenvironmentally
+l 322.37 = 92.83 = irresponsible.
+l 340.97 = 193.37 = Theparticipationofintellectualsin
+l 353.69 = 196.6 = technologicalqualificationswasex
+l 366.29 = 205.64 = ceptionallycontroversialandenviron
+l 378.89 = 136.85 = mentallyirresponsible.
+l 397.61 = 212.51 = Theparticipationofintellectualsin
+l 410.21 = 209.65 = technologicalqualificationswasex
+l 422.93 = 208.96 = ceptionallycontroversialandenviron
+l 435.53 = 136.85 = mentallyirresponsible.
+
+=== hl-en-us
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-en-gb
+@@ 12 1
+<w:lang w:val="en-US"/>
+@@ 25 1
+<w:lang w:val="en-US"/>
+@@ 38 1
+<w:lang w:val="en-US"/>
+@@ 51 1
+<w:lang w:val="en-US"/>
+@@ 64 1
+<w:lang w:val="en-US"/>
+@@ 77 1
+<w:lang w:val="en-US"/>
+--- !office = hl-en-gb
+
+=== hl-es-mx
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-en-us
+@@ 12 1
+<w:lang w:val="es-MX"/>
+@@ 14 1
+<w:t xml:space="preserve">Las declaraciones del administrador sobre las operaciones y dimensiones fueron precipitadamente consideradas imaginaciones y frustraciones.</w:t>
+@@ 25 1
+<w:lang w:val="es-MX"/>
+@@ 27 1
+<w:t xml:space="preserve">Las declaraciones del administrador sobre las operaciones y dimensiones fueron precipitadamente consideradas imaginaciones y frustraciones.</w:t>
+@@ 38 1
+<w:lang w:val="es-MX"/>
+@@ 40 1
+<w:t xml:space="preserve">Las declaraciones del administrador sobre las operaciones y dimensiones fueron precipitadamente consideradas imaginaciones y frustraciones.</w:t>
+@@ 51 1
+<w:lang w:val="es-MX"/>
+@@ 53 1
+<w:t xml:space="preserve">Las declaraciones del administrador sobre las operaciones y dimensiones fueron precipitadamente consideradas imaginaciones y frustraciones.</w:t>
+@@ 64 1
+<w:lang w:val="es-MX"/>
+@@ 66 1
+<w:t xml:space="preserve">Las declaraciones del administrador sobre las operaciones y dimensiones fueron precipitadamente consideradas imaginaciones y frustraciones.</w:t>
+@@ 77 1
+<w:lang w:val="es-MX"/>
+@@ 79 1
+<w:t xml:space="preserve">Las declaraciones del administrador sobre las operaciones y dimensiones fueron precipitadamente consideradas imaginaciones y frustraciones.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 134.03 11.04 Lasdeclaracionesdel
+l 51.36 = 142.32 = administradorsobrelas
+l 63.96 = 129.23 = operacionesydimen
+l 76.56 = 138.6 = sionesfueronprecipita
+l 89.3 = 139.36 = damenteconsideradas
+l 101.9 = 128.32 = imaginacionesyfrus
+l 114.62 = 75.05 = traciones.
+l 133.22 = 142.66 = Lasdeclaracionesdel
+l 145.94 = 142.9 = administradorsobrelas
+l 158.54 = 139.05 = operacionesydimen
+l 171.14 = 139.32 = sionesfueronprecipita
+l 183.86 = 142.94 = damenteconsideradas
+l 196.46 = 139.35 = imaginacionesyfrus
+l 209.18 = 75.05 = traciones.
+l 227.78 = 160.91 = Lasdeclaracionesdeladmi
+l 240.38 = 163.59 = nistradorsobrelasoperacio
+l 253.1 = 152.94 = nesydimensionesfueron
+l 265.73 = 163.1 = precipitadamenteconsidera
+l 278.45 = 161.86 = dasimaginacionesyfrustra
+l 291.05 = 62.25 = ciones.
+l 309.65 = 168.95 = Lasdeclaracionesdeladmi
+l 322.37 = 169.25 = nistradorsobrelasoperacio
+l 334.97 = 169.3 = nesydimensionesfueronpre
+l 347.69 = 172.97 = cipitadamenteconsideradas
+l 360.29 = 169.22 = imaginacionesyfrustracio
+l 372.89 = 48.19 = nes.
+l 391.61 = 204.54 = Lasdeclaracionesdeladministrador
+l 404.21 = 208.97 = sobrelasoperacionesydimensiones
+l 416.93 = 197.27 = fueronprecipitadamenteconsidera
+l 429.53 = 196.09 = dasimaginacionesyfrustraciones.
+l 448.15 = 213.41 = Lasdeclaracionesdeladministrador
+l 460.87 = 212.9 = sobrelasoperacionesydimensiones
+l 473.47 = 209.25 = fueronprecipitadamenteconsidera
+l 486.19 = 196.09 = dasimaginacionesyfrustraciones.
+
+=== hl-es
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-es-mx
+@@ 12 1
+<w:lang w:val="es-ES"/>
+@@ 25 1
+<w:lang w:val="es-ES"/>
+@@ 38 1
+<w:lang w:val="es-ES"/>
+@@ 51 1
+<w:lang w:val="es-ES"/>
+@@ 64 1
+<w:lang w:val="es-ES"/>
+@@ 77 1
+<w:lang w:val="es-ES"/>
+--- !office = hl-es-mx
+
+=== hl-nocaps
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-6
+@@ 5 0
+<w:doNotHyphenateCaps/>
+--- word/document.xml = hl-caps
+--- !office < hl-caps
+@@ 4 2
+l 51.36 = 119.53 = ADMINISTRAÇÃO
+l 63.96 = 137.91 = DESENVOLVIMENTO
+@@ 11 2
+l 151.94 = 119.53 = ADMINISTRAÇÃO
+l 164.54 = 137.91 = DESENVOLVIMENTO
+@@ 14 4
+l 195.86 = 118.81 9 RESPONSABILIDADE
+l 208.46 = 102.95 = ADMINISTRAÇÃO
+l 221.18 = 117.94 = DESENVOLVIMENTO
+l 233.78 = 94.32 = ORGANIZAÇÃO
+
+=== hl-noproof
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-cell
+@@ 4 21
+@@ 27 0
+<w:spacing w:after="120"/>
+@@ 28 0
+<w:ind w:left="0" w:right="8472"/>
+@@ 30 0
+<w:rPr>
+<w:noProof/>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+@@ 33 5
+@@ 40 0
+<w:spacing w:after="120"/>
+@@ 41 0
+<w:ind w:left="0" w:right="8472"/>
+@@ 43 0
+<w:rPr>
+<w:noProof/>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+@@ 46 3
+@@ 50 0
+<w:pPr>
+<w:spacing w:after="120"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="7872"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:noProof/>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+@+ 43 3
+<w:p>
+<w:pPr>
+<w:spacing w:after="120"/>
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="7872"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:noProof/>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+@+ 43 3
+<w:p>
+<w:pPr>
+<w:spacing w:after="120"/>
+<w:jc w:val="left"/>
+<w:ind w:left="0" w:right="7072"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:noProof/>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+@+ 43 3
+<w:p>
+<w:pPr>
+<w:spacing w:after="120"/>
+<w:jc w:val="both"/>
+<w:ind w:left="0" w:right="7072"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:noProof/>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+@+ 43 2
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 138.63 11.04 Aorganizaçãogarante
+l 51.36 = 142.96 = aconfidencialidadedas
+l 63.96 = 134.38 = telecomunicaçõesea
+l 76.56 = 134.9 = responsabilidadepela
+l 89.3 = 111.79 = administraçãodo
+l 101.9 = 131.31 = desenvolvimentodas
+l 114.62 = 106.23 = transformações.
+l 133.22 = 142.93 = Aorganizaçãogarante
+l 145.94 = 142.96 = aconfidencialidadedas
+l 158.54 = 142.92 = telecomunicaçõesea
+l 171.14 = 142.82 = responsabilidadepela
+l 183.86 = 142.99 = administraçãodo
+l 196.46 = 142.95 = desenvolvimentodas
+l 209.18 = 106.23 = transformações.
+l 227.78 = 147.83 = Aorganizaçãogarantea
+l 240.38 = 133.73 = confidencialidadedas
+l 253.1 = 134.38 = telecomunicaçõesea
+l 265.73 = 134.9 = responsabilidadepela
+l 278.45 = 111.79 = administraçãodo
+l 291.05 = 131.31 = desenvolvimentodas
+l 303.65 = 106.23 = transformações.
+l 322.37 = 172.91 = Aorganizaçãogarantea
+l 334.97 = 172.97 = confidencialidadedas
+l 347.69 = 172.92 = telecomunicaçõesea
+l 360.29 = 172.81 = responsabilidadepela
+l 372.89 = 173.01 = administraçãodo
+l 385.61 = 172.94 = desenvolvimentodas
+l 398.21 = 106.23 = transformações.
+l 416.93 = 147.83 = Aorganizaçãogarantea
+l 429.53 = 133.73 = confidencialidadedas
+l 442.15 = 134.38 = telecomunicaçõesea
+l 454.87 = 206.57 = responsabilidadepelaadministração
+l 467.47 = 146.68 = dodesenvolvimentodas
+l 480.19 = 106.23 = transformações.
+l 498.79 = 212.86 = Aorganizaçãogarantea
+l 511.51 = 212.95 = confidencialidadedas
+l 524.11 = 213 = telecomunicaçõesea
+l 536.71 = 213.03 = responsabilidadepelaadministração
+l 549.43 = 212.88 = dodesenvolvimentodas
+l 562.03 = 106.23 = transformações.
+
+=== hl-off
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hl-noproof
+@@ 11 4
+@@ 25 4
+@@ 39 4
+@@ 53 4
+@@ 67 4
+@@ 81 4
+--- !office = hl-noproof
+
+=== hl-pt-default
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml = hl-off
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 138.63 11.04 Aorganizaçãogarante
+l 51.36 = 142.96 = aconfidencialidadedas
+l 63.96 = 134.38 = telecomunicaçõesea
+l 76.56 = 134.9 = responsabilidadepela
+l 89.3 = 127.11 = administraçãodode
+l 101.9 = 119.07 = senvolvimentodas
+l 114.62 = 106.23 = transformações.
+l 133.22 = 142.93 = Aorganizaçãogarante
+l 145.94 = 142.96 = aconfidencialidadedas
+l 158.54 = 142.92 = telecomunicaçõesea
+l 171.14 = 142.82 = responsabilidadepela
+l 183.86 = 139.34 = administraçãodode
+l 196.46 = 142.95 = senvolvimentodas
+l 209.18 = 106.23 = transformações.
+l 227.78 = 168.33 = Aorganizaçãogaranteacon
+l 240.38 = 163.36 = fidencialidadedastelecomu
+l 253.1 = 151.07 = nicaçõesearesponsabili
+l 265.73 = 163.16 = dadepelaadministraçãodo
+l 278.45 = 158.79 = desenvolvimentodastrans
+l 291.05 = 81.76 = formações.
+l 309.65 = 168.89 = Aorganizaçãogaranteacon
+l 322.37 = 169 = fidencialidadedastelecomu
+l 334.97 = 168.84 = nicaçõesearesponsabili
+l 347.69 = 172.97 = dadepelaadministraçãodo
+l 360.29 = 169.33 = desenvolvimentodastrans
+l 372.89 = 81.76 = formações.
+l 391.61 = 206.53 = Aorganizaçãogaranteaconfidencia
+l 404.21 = 205.91 = lidadedastelecomunicaçõeseares
+l 416.93 = 206.59 = ponsabilidadepelaadministraçãodo
+l 429.53 = 186.94 = desenvolvimentodastransforma
+l 442.15 = 53.71 = ções.
+l 460.87 = 209.25 = Aorganizaçãogaranteaconfidencia
+l 473.47 = 209.24 = lidadedastelecomunicaçõeseares
+l 486.19 = 213.07 = ponsabilidadepelaadministraçãodo
+l 498.79 = 212.42 = desenvolvimentodastransformações.
+
+=== hl-pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-noproof
+@@ 12 1
+@@ 26 1
+@@ 40 1
+@@ 54 1
+@@ 68 1
+@@ 82 1
+--- !office = hl-pt-default
+
+=== hl-suppress
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-off
+@@ 6 0
+<w:suppressAutoHyphens/>
+@@ 17 1
+<w:jc w:val="left"/>
+@@ 26 0
+<w:suppressAutoHyphens/>
+@@ 37 10
+@@ 48 11
+<w:ind w:left="0" w:right="7872"/>
+--- !office < hl-noproof
+@@ 10 1
+l 133.22 = 138.63 = Aorganizaçãogarante
+@@ 12 4
+l 158.54 = 134.38 = telecomunicaçõesea
+l 171.14 = 134.9 = responsabilidadepela
+l 183.86 = 127.11 = administraçãodode
+l 196.46 = 119.07 = senvolvimentodas
+@@ 24 19
+l 322.37 = 168.33 = Aorganizaçãogaranteacon
+l 334.97 = 163.36 = fidencialidadedastelecomu
+l 347.69 = 151.07 = nicaçõesearesponsabili
+l 360.29 = 163.16 = dadepelaadministraçãodo
+l 372.89 = 158.79 = desenvolvimentodastrans
+l 385.61 = 81.76 = formações.
+
+=== hl-xnone
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-6
+--- word/document.xml < hl-en-us
+@@ 12 1
+<w:lang w:val="x-none"/>
+@@ 25 1
+<w:lang w:val="x-none"/>
+@@ 38 1
+<w:lang w:val="x-none"/>
+@@ 51 1
+<w:lang w:val="x-none"/>
+@@ 64 1
+<w:lang w:val="x-none"/>
+@@ 77 1
+<w:lang w:val="x-none"/>
+--- !office
+look
+page 595.32 841.92
+l 38.64 28.32 122.37 11.04 Theparticipationof
+l 51.36 = 96.68 = intellectualsin
+l 63.96 = 91.81 = technological
+l 76.56 = 114.17 = qualificationswas
+l 89.3 = 91.82 = exceptionally
+l 101.9 = 111.4 = controversialand
+l 114.62 = 105.24 = environmentally
+l 127.22 = 92.83 = irresponsible.
+l 145.94 = 143.68 = Theparticipationof
+l 158.54 = 142.64 = intellectualsin
+l 171.14 = 91.81 = technological
+l 183.86 = 142.97 = qualificationswas
+l 196.46 = 91.82 = exceptionally
+l 209.18 = 142.6 = controversialand
+l 221.78 = 105.24 = environmentally
+l 234.38 = 92.83 = irresponsible.
+l 253.1 = 122.37 = Theparticipationof
+l 265.73 = 163.92 = intellectualsintechnological
+l 278.45 = 114.17 = qualificationswas
+l 291.05 = 156.6 = exceptionallycontroversial
+l 303.65 = 126.72 = andenvironmentally
+l 316.37 = 92.83 = irresponsible.
+l 334.97 = 173.71 = Theparticipationof
+l 347.69 = 172.54 = intellectualsintechnological
+l 360.29 = 172.99 = qualificationswas
+l 372.89 = 172.52 = exceptionallycontroversial
+l 385.61 = 173.14 = andenvironmentally
+l 398.21 = 92.83 = irresponsible.
+l 416.93 = 193.37 = Theparticipationofintellectualsin
+l 429.53 = 181.48 = technologicalqualificationswas
+l 442.15 = 178.01 = exceptionallycontroversialand
+l 454.87 = 172.83 = environmentallyirresponsible.
+l 473.47 = 212.51 = Theparticipationofintellectualsin
+l 486.19 = 212.92 = technologicalqualificationswas
+l 498.79 = 212.56 = exceptionallycontroversialand
+l 511.51 = 172.83 = environmentallyirresponsible.

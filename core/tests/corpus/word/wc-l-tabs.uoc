@@ -1,0 +1,348 @@
+uo-corpus 1
+
+=== tabs-bar-c14
+@ why engine: the vertical line of a bar tab stop is not drawn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-2
+@@ 6 129
+<w:tabs>
+<w:tab w:val="bar" w:pos="2000"/>
+</w:tabs>
+@@ 137 5
+<w:t xml:space="preserve">a</w:t>
+@@ 143 7
+@@ 151 5
+<w:tab/>
+@@ 157 7
+@@ 165 5
+<w:t xml:space="preserve">b</w:t>
+@@ 174 3
+<w:tabs>
+<w:tab w:val="bar" w:pos="2000"/>
+</w:tabs>
+@@ 179 5
+<w:t xml:space="preserve">a</w:t>
+@@ 185 7
+@@ 193 5
+<w:tab/>
+@@ 199 7
+@@ 207 5
+<w:t xml:space="preserve">b</w:t>
+@@ 213 7
+@@ 221 5
+<w:tab/>
+@@ 227 7
+@@ 235 5
+<w:t xml:space="preserve">c</w:t>
+@@ 244 3
+<w:tabs>
+<w:tab w:val="left" w:pos="1000"/>
+<w:tab w:val="bar" w:pos="2000"/>
+</w:tabs>
+@@ 249 5
+<w:t xml:space="preserve">abcdefghijklmnopq</w:t>
+@@ 255 7
+@@ 263 5
+<w:tab/>
+@@ 269 7
+@@ 277 5
+<w:t xml:space="preserve">b</w:t>
+@@ 286 3
+<w:tabs>
+<w:tab w:val="bar" w:pos="2000"/>
+<w:tab w:val="left" w:pos="4000"/>
+</w:tabs>
+@@ 291 5
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyzabcdefghijklmnopq</w:t>
+@@ 297 7
+@@ 305 5
+<w:tab/>
+@@ 311 7
+@@ 319 5
+<w:t xml:space="preserve">b</w:t>
+@@ 328 3
+<w:tabs>
+<w:tab w:val="bar" w:pos="300"/>
+</w:tabs>
+@@ 333 5
+<w:t xml:space="preserve">a</w:t>
+@@ 339 7
+@@ 347 5
+<w:tab/>
+@@ 353 7
+@@ 361 5
+<w:t xml:space="preserve">b</w:t>
+@@ 370 3
+<w:tabs>
+<w:tab w:val="bar" w:pos="700"/>
+<w:tab w:val="bar" w:pos="1500"/>
+</w:tabs>
+@@ 375 5
+<w:t xml:space="preserve">a</w:t>
+@@ 381 7
+@@ 389 5
+<w:tab/>
+@@ 395 7
+@@ 403 5
+<w:t xml:space="preserve">b</w:t>
+@@ 409 7
+@@ 417 5
+<w:tab/>
+@@ 423 7
+@@ 431 5
+<w:t xml:space="preserve">c</w:t>
+@@ 440 3
+<w:tabs>
+<w:tab w:val="bar" w:pos="2000"/>
+<w:tab w:val="bar" w:pos="4000"/>
+</w:tabs>
+@@ 445 5
+<w:t xml:space="preserve">abcdefghijklmnopq</w:t>
+@@ 451 7
+@@ 459 5
+<w:tab/>
+@@ 465 7
+@@ 473 5
+<w:t xml:space="preserve">b</w:t>
+--- !glyphs
+page
+ab 85.1 3540
+abc 85.1 3540 3540
+abcdefghijklmnopqb 85.1 614 611 552 614 610 311 614 611 239 240 552 239 923 614 611 613 2055
+abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqb 85.1 614 611 552 614 610 311 614 611 239 240 552 239 923 614 611 613 611 371 540 311 614 538 791 552 552 552 614 611 552 613 611 311 614 611 239 240 552 239 923 614 610 614 2217
+@+ 2 3
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 126.17 11.04 ab
+l 93.86 = 161.13 = abc
+l 106.46 = 197 = abcdefghijklmnopqb
+l 119.18 = 338.62 = abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqb
+l 131.78 = 126.17 = ab
+l 144.38 = 161.13 = abc
+l 157.1 = 197 = abcdefghijklmnopqb
+o path 185.01 70.72 185.29 83.6 /000000
+o path = 83.46 = 96.22 =
+o path = 96.06 = 108.94 =
+o path = 108.78 = 121.54 =
+o path 100.02 121.38 100.3 134.14 =
+o path 120.06 133.98 120.34 146.86 =
+o path 160.02 = 160.3 = =
+o path 185.01 146.7 185.29 159.46 =
+o path 285.09 = 285.37 = =
+
+=== tabs-bar-c15
+@ why engine: the vertical line of a bar tab stop is not drawn
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tabs-bar-c14
+--- !glyphs = tabs-bar-c14
+--- !office = tabs-bar-c14
+
+=== tabs-neg
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tabs-bar-c14
+@@ 6 3
+<w:ind w:left="-1416" w:right="0"/>
+@@ 11 1
+<w:tab/>
+@@ 14 0
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="-1416" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+</w:r>
+<w:r>
+@@ 17 1
+<w:t xml:space="preserve">X</w:t>
+@@ 22 3
+<w:ind w:left="-1417" w:right="0"/>
+@@ 27 1
+<w:tab/>
+@@ 30 0
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="-1417" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+</w:r>
+<w:r>
+@@ 33 1
+<w:t xml:space="preserve">X</w:t>
+@@ 35 0
+</w:p>
+<w:p>
+<w:pPr>
+<w:ind w:left="-1415" w:right="0"/>
+</w:pPr>
+@@ 39 1
+<w:t xml:space="preserve">X</w:t>
+@@ 44 4
+<w:ind w:left="-1415" w:right="0"/>
+@@ 50 1
+<w:t xml:space="preserve">ab</w:t>
+@@ 56 1
+<w:t xml:space="preserve">X</w:t>
+@@ 61 4
+<w:ind w:left="-708" w:right="0"/>
+@@ 67 1
+<w:tab/>
+@@ 70 0
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="-708" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+</w:r>
+<w:r>
+@@ 73 1
+<w:t xml:space="preserve">X</w:t>
+@@ 78 3
+<w:ind w:left="-709" w:right="0"/>
+@@ 83 1
+<w:tab/>
+@@ 86 0
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="-709" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+</w:r>
+<w:r>
+@@ 89 1
+<w:t xml:space="preserve">X</w:t>
+@@ 94 4
+<w:ind w:left="-707" w:right="0"/>
+@@ 100 1
+<w:tab/>
+@@ 103 0
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="-707" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+</w:r>
+<w:r>
+@@ 106 1
+<w:t xml:space="preserve">X</w:t>
+@@ 108 0
+</w:p>
+<w:p>
+<w:pPr>
+<w:ind w:left="-700" w:right="0"/>
+</w:pPr>
+@@ 112 1
+<w:t xml:space="preserve">X</w:t>
+@@ 117 4
+<w:ind w:left="-700" w:right="0"/>
+@@ 123 1
+<w:t xml:space="preserve">ab</w:t>
+@@ 129 1
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="-1" w:right="0"/>
+</w:pPr>
+@+ 125 4
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="-1" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+@+ 124 5
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="0" w:right="0"/>
+</w:pPr>
+@+ 125 4
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="0" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+@+ 124 5
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="1" w:right="0"/>
+</w:pPr>
+@+ 125 4
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="1" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+@+ 124 5
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="0" w:right="0" w:hanging="708"/>
+</w:pPr>
+@+ 125 4
+<w:t xml:space="preserve">X</w:t>
+@+ 113 4
+<w:ind w:left="708" w:right="0" w:hanging="1416"/>
+</w:pPr>
+@+ 125 4
+<w:t xml:space="preserve">X</w:t>
+--- !glyphs
+page
+X 14.28
+abX 14.28 612 2928
+@+ 2 2
+X 49.68
+@+ 5 2
+abX 49.68 612 2930
+@+ 8 2
+X 85.1
+@+ 11 2
+abX 50.04 612 2894
+X 85.1
+abX 85.1 612 2928
+X 120.5
+@+ 17 2
+abX 85.1 612 2928
+X 85.1
+X 120.5
+--- !office
+look
+page 595.32 841.92
+l 81.12 14.28 21.41 11.04 X
+l 93.86 = 56.81 = abX
+l 106.46 = 21.41 = X
+l 119.18 = 56.81 = abX
+l 131.78 49.68 = = X
+l 144.38 14.28 = = abX
+l 157.1 49.68 = = X
+l 169.7 = 92.24 = abX
+l 182.42 = 56.81 = X
+l 195.02 = 92.24 = abX
+l 207.62 85.1 = = X
+l 220.34 49.68 = = abX
+l 232.94 85.1 = = X
+l 245.66 50.04 = = abX
+l 258.26 85.1 = = X
+l 271.01 = 127.63 = abX
+l 283.61 120.5 = = X
+l 296.21 85.1 = = abX
+l 308.93 120.5 = = X
+l 321.53 85.1 = = abX
+l 334.25 = 92.24 = X
+l 346.85 120.5 127.63 = X

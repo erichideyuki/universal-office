@@ -1,0 +1,1063 @@
+uo-corpus 1
+
+=== tov-in-nest-n1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8504"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8504" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Externa Hxg</w:t>
+@+ 7 15
+<w:gridCol w:w="2169"/>
+<w:gridCol w:w="6099"/>
+@+ 23 4
+<w:tcW w:w="2285" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">PERIODO DE EXERCICIO</w:t>
+</w:r>
+</w:p>
+@+ 55 5
+<w:t xml:space="preserve">Clausula 3.1</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6549" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">n1 Inicio em NUMERO (NUMERO POR EXTENSO)</w:t>
+@+ 32 15
+<w:gridCol w:w="5873"/>
+@+ 49 4
+<w:tcW w:w="6323" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+@+ 105 5
+@+ 110 5
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 134.36 = ExternaHxg
+l 97.82 97.22 193.43 = PERIODODEEXERCICIO
+l 106.94 123.14 166.31 = Clausula3.1
+l 97.82 205.37 389.11 = n1InicioemNUMERO(NUMEROPOREXTENSO)
+l 107.54 211.01 473.3 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 116.66 = 483.2 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 125.9 = 486.29 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 135.14 = 453.2 = dadoscontratoprocedimentoosdeéempresasegurançaoperação.
+l 145.82 85.1 126.08 = DepoisHxg
+o path 205.37 99.5 205.85 99.98
+o path = = = =
+o path 205.85 = 498.58 =
+o path 498.58 = 499.06 =
+o path = = = =
+o path 205.37 99.98 205.85 136.82
+o path = 136.82 = 137.3
+@+ 14 2
+o path 498.58 99.98 499.06 136.82
+@+ 19 2
+o path 90.74 89.78 91.22 90.26
+o path = = = =
+o path 91.22 = 199.72 =
+o path 199.73 = 200.21 =
+o path 200.21 = 504.22 =
+o path 504.22 = 504.7 =
+o path = = = =
+o path 90.74 90.26 91.22 137.3
+o path = 137.3 = 137.78
+@+ 26 2
+o path 199.73 90.26 200.21 137.3
+o path = 137.3 = 137.78
+o path 200.21 = 504.22 =
+o path 504.22 90.26 504.7 137.3
+@+ 33 2
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 137.78
+o path = 137.78 = 138.26
+@+ 43 2
+o path 509.86 80.52 510.34 137.78
+@+ 48 2
+
+=== tov-in-nest-n2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-in-nest-n1
+@@ 78 1
+<w:t xml:space="preserve">n2 Inicio em NUMERO (NUMERO POR EXTENSO)</w:t>
+@@ 94 1
+<w:gridCol w:w="5000"/>
+@@ 99 1
+<w:tcW w:w="5000" w:type="dxa"/>
+--- !office < tov-in-nest-n1
+@@ 7 6
+l 97.82 205.37 389.11 = n2InicioemNUMERO(NUMEROPOREXTENSO)
+l 107.54 211.01 436.47 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 116.66 = 439.94 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 125.9 = 418.4 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 135.14 = 411.7 = atendimentoinformaçãoasemàperíododadoscontrato
+l 144.26 = 397.98 = procedimentoosdeéempresasegurançaoperação.
+l 154.94 85.1 126.08 = DepoisHxg
+@@ 15 2
+o path 205.85 = 455.38 =
+o path 455.38 = 455.86 =
+@@ 18 2
+o path 205.37 99.98 205.85 145.94
+o path = 145.94 = 146.42
+@@ 21 3
+o path 205.85 = 455.38 =
+o path 455.38 99.98 455.86 145.94
+o path = 145.94 = 146.42
+@@ 32 2
+o path 90.74 90.26 91.22 146.54
+o path = 146.54 = 147.02
+@@ 36 2
+o path 199.73 90.26 200.21 146.54
+o path = 146.54 = 147.02
+@@ 39 2
+o path 504.22 90.26 504.7 146.54
+o path = 146.54 = 147.02
+@@ 47 2
+o path 85.1 80.52 85.58 147.02
+o path = 147.02 = 147.5
+@@ 51 2
+o path 509.86 80.52 510.34 147.02
+o path = 147.02 = 147.5
+
+=== tov-in-nest-n3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-in-nest-n2
+@@ 78 1
+<w:t xml:space="preserve">n3 Inicio em NUMERO (NUMERO POR EXTENSO)</w:t>
+@@ 94 1
+<w:gridCol w:w="6000"/>
+@@ 99 1
+<w:tcW w:w="8000" w:type="dxa"/>
+--- !office < tov-in-nest-n1
+@@ 7 1
+l 97.82 205.37 389.11 = n3InicioemNUMERO(NUMEROPOREXTENSO)
+
+=== tov-in-top-n1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-in-nest-n1
+@@ 22 25
+@@ 105 5
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 92.54 188.75 = PERIODODEEXERCICIO
+l 97.34 118.58 161.75 = Clausula3.1
+l 88.1 201.77 385.51 = n1InicioemNUMERO(NUMEROPOREXTENSO)
+l 97.82 207.41 469.7 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 106.94 = 497.34 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 116.18 = 488.96 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 125.42 = 425.59 = contratoprocedimentoosdeéempresasegurançaoperação.
+l 135.62 85.1 126.08 = DepoisHxg
+o path 201.77 89.78 202.25 90.26
+o path = = = =
+o path 202.25 = 504.22 =
+o path 504.22 = 504.7 =
+o path = = = =
+o path 201.77 90.26 202.25 127.1
+o path = 127.1 = 127.58
+@+ 13 2
+o path 504.22 90.26 504.7 127.1
+@+ 18 2
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 196.24 =
+o path 196.25 = 196.73 =
+o path 196.73 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 127.58
+o path = 127.58 = 128.06
+@+ 25 2
+o path 196.25 80.52 196.73 127.58
+o path = 127.58 = 128.06
+o path 196.73 = 509.86 =
+o path 509.86 80.52 510.34 127.58
+@+ 32 2
+
+=== tov-in-top-n2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-in-nest-n2
+@@ 22 25
+@@ 105 5
+--- !office < tov-in-top-n1
+@@ 6 6
+l 88.1 201.77 385.51 = n2InicioemNUMERO(NUMEROPOREXTENSO)
+l 97.82 207.41 432.87 = Nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 106.94 = 436.34 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 116.18 = 414.8 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 125.42 = 408.1 = atendimentoinformaçãoasemàperíododadoscontrato
+l 134.54 = 394.38 = procedimentoosdeéempresasegurançaoperação.
+l 144.74 85.1 126.08 = DepoisHxg
+@@ 14 2
+o path 202.25 = 451.78 =
+o path 451.78 = 452.26 =
+@@ 17 2
+o path 201.77 90.26 202.25 136.34
+o path = 136.34 = 136.82
+@@ 20 3
+o path 202.25 = 451.78 =
+o path 451.78 90.26 452.26 136.34
+o path = 136.34 = 136.82
+@@ 31 2
+o path 85.1 80.52 85.58 136.82
+o path = 136.82 = 137.3
+@@ 35 2
+o path 196.25 80.52 196.73 136.82
+o path = 136.82 = 137.3
+@@ 38 2
+o path 509.86 80.52 510.34 136.82
+o path = 136.82 = 137.3
+
+=== tov-in-top-n3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-in-nest-n3
+@@ 22 25
+@@ 105 5
+--- !office < tov-in-top-n1
+@@ 6 1
+l 88.1 201.77 385.51 = n3InicioemNUMERO(NUMEROPOREXTENSO)
+
+=== tov-nest-o1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-in-nest-n3
+@@ 56 3
+@@ 60 9
+<w:t xml:space="preserve">o1c1</w:t>
+@@ 77 0
+</w:p>
+<w:p>
+@@ 78 1
+<w:t xml:space="preserve">o1c2</w:t>
+@@ 81 15
+</w:tc>
+</w:tr>
+@@ 99 1
+<w:tcW w:w="2285" w:type="dxa"/>
+@@ 103 1
+<w:t xml:space="preserve">PERIODO DE EXERCICIO</w:t>
+@@ 107 2
+@+ 72 4
+@@ 110 0
+<w:r>
+<w:t xml:space="preserve">Empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro.</w:t>
+</w:r>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 134.36 = ExternaHxg
+l 97.82 96.38 112.33 = o1c1
+l 106.94 205.49 222.48 = o1c2
+l 116.66 96.38 486.1 = PERIODODEEXERCICIOEmpresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 125.9 205.49 487.29 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 135.14 = 458.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 144.26 = 472.45 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 153.5 = 486.62 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 162.74 = 483.49 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 172.94 85.1 126.08 = DepoisHxg
+o path 90.74 89.78 91.22 90.26
+o path = = = =
+o path 91.22 = 199.84 =
+o path 199.85 = 200.33 =
+o path 200.33 = 504.22 =
+o path 504.22 = 504.7 =
+o path = = = =
+o path 90.74 90.26 91.22 108.62
+o path 199.85 = 200.33 =
+o path 504.22 = 504.7 =
+o path 90.74 108.62 91.22 109.1
+@+ 16 4
+o path 90.74 109.1 91.22 164.42
+o path = 164.42 = 164.9
+@+ 15 2
+o path 199.85 109.1 200.33 164.42
+o path = 164.42 = 164.9
+o path 200.33 = 504.22 =
+o path 504.22 109.1 504.7 164.42
+@+ 30 2
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 164.9
+o path = 164.9 = 165.38
+@+ 40 2
+o path 509.86 80.52 510.34 164.9
+@+ 45 2
+
+=== tov-nest-o2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o1
+@@ 57 1
+<w:t xml:space="preserve">o2c1</w:t>
+@@ 69 1
+<w:t xml:space="preserve">o2c2</w:t>
+@@ 81 1
+<w:t xml:space="preserve">Curto</w:t>
+@@ 91 1
+<w:t xml:space="preserve">Texto curto</w:t>
+--- !office < tov-nest-o1
+@@ 5 9
+l 97.82 96.38 112.33 = o2c1
+l 106.94 204.41 221.4 = o2c2
+l 116.66 96.38 244.18 = CurtoTextocurto
+l 126.86 85.1 126.08 = DepoisHxg
+@@ 16 3
+o path 91.22 = 198.76 =
+o path 198.77 = 199.25 =
+o path 199.25 = 504.22 =
+@@ 22 1
+o path 198.77 = 199.25 =
+@@ 25 3
+o path 91.22 = 198.76 =
+o path 198.77 = 199.25 =
+o path 199.25 = 504.22 =
+@@ 29 2
+o path 90.74 109.1 91.22 118.34
+o path = 118.34 = 118.82
+@@ 32 6
+o path 91.22 = 198.76 =
+o path 198.77 109.1 199.25 118.34
+o path = 118.34 = 118.82
+o path 199.25 = 504.22 =
+o path 504.22 109.1 504.7 118.34
+o path = 118.34 = 118.82
+@@ 44 2
+o path 85.1 80.52 85.58 118.94
+o path = 118.94 = 119.42
+@@ 48 2
+o path 509.86 80.52 510.34 118.94
+o path = 118.94 = 119.42
+
+=== tov-nest-o3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o2
+@@ 47 2
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="7000"/>
+@@ 53 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 57 1
+<w:t xml:space="preserve">o3c1</w:t>
+@@ 63 1
+<w:tcW w:w="7000" w:type="dxa"/>
+@@ 69 1
+<w:t xml:space="preserve">o3c2</w:t>
+@@ 77 1
+<w:tcW w:w="3000" w:type="dxa"/>
+@@ 81 1
+<w:t xml:space="preserve">Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@@ 87 1
+<w:tcW w:w="7000" w:type="dxa"/>
+@@ 91 1
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 134.36 = ExternaHxg
+l 97.82 96.38 112.33 = o3c1
+l 106.94 225.77 242.76 = o3c2
+l 116.66 96.38 191.27 = Aprovaçãogestãocontrole
+l 125.9 = 191.88 = responsávelconformecom
+l 135.14 = 191.62 = registroúltimotécnicaserá
+l 144.26 = 205.95 = clienteumaquerelatórioprazo
+l 153.5 = 212.62 = atendimentoinformaçãoasemà
+l 162.74 = 178.49 = períododadoscontrato
+l 171.86 = 206.4 = procedimentoosdeéempresa
+l 181.1 = 170.81 = segurançaoperação.
+l 116.66 225.77 489.46 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 125.9 = 493.03 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 135.14 = 495.42 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 144.26 = 475.03 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 153.5 = 488.63 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 162.74 = 493.03 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 171.86 = 240.63 = que.
+l 191.3 85.1 126.08 = DepoisHxg
+o path 90.74 89.78 91.22 90.26
+o path = = = =
+o path 91.22 = 220.12 =
+o path 220.13 = 220.61 =
+o path 220.61 = 504.22 =
+o path 504.22 = 504.7 =
+o path = = = =
+o path 90.74 90.26 91.22 108.62
+o path 220.13 = 220.61 =
+o path 504.22 = 504.7 =
+o path 90.74 108.62 91.22 109.1
+@+ 25 4
+o path 90.74 109.1 91.22 182.78
+o path = 182.78 = 183.26
+@+ 24 2
+o path 220.13 109.1 220.61 182.78
+o path = 182.78 = 183.26
+o path 220.61 = 504.22 =
+o path 504.22 109.1 504.7 182.78
+@+ 39 2
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 183.26
+o path = 183.26 = 183.74
+@+ 49 2
+o path 509.86 80.52 510.34 183.26
+@+ 54 2
+
+=== tov-nest-o4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o3
+@@ 47 2
+<w:gridCol w:w="4252"/>
+<w:gridCol w:w="4252"/>
+@@ 53 1
+<w:tcW w:w="5000" w:type="dxa"/>
+@@ 57 1
+<w:t xml:space="preserve">o4c1</w:t>
+@@ 63 1
+<w:tcW w:w="5000" w:type="dxa"/>
+@@ 69 1
+<w:t xml:space="preserve">o4c2</w:t>
+@@ 77 1
+<w:tcW w:w="5000" w:type="dxa"/>
+@@ 81 1
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@@ 87 1
+<w:tcW w:w="5000" w:type="dxa"/>
+@@ 91 1
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+--- !office < tov-nest-o1
+@@ 5 8
+l 97.82 96.38 112.33 = o4c1
+l 106.94 303.05 320.04 = o4c2
+l 116.66 96.38 284.58 = Registroúltimotécnicaseráclienteumaquerelatório
+l 125.9 = 288.12 = prazoatendimentoinformaçãoasemàperíododados
+l 135.14 = 277.1 = contratoprocedimentoosdeéempresasegurança
+l 144.26 = 266.82 = operaçãonãodocumentooanáliseserviçoárea
+l 153.5 = 285.9 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 162.74 = 224.64 = controleresponsávelconformecom.
+l 116.66 303.05 480.76 = Qualidadeaprovaçãogestãocontroleresponsável
+l 125.9 = 494.29 = conformecomregistroúltimotécnicaseráclienteuma
+l 135.14 = 488.25 = querelatórioprazoatendimentoinformaçãoasemà
+l 144.26 = 497.59 = períododadoscontratoprocedimentoosdeéempresa
+l 153.5 = 494.86 = segurançaoperaçãonãodocumentooanáliseserviço
+l 162.74 = 409.96 = áreaexecuçãoprocessopara.
+@@ 16 3
+o path 91.22 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 504.22 =
+@@ 22 1
+o path 297.53 = 298.01 =
+@@ 25 3
+o path 91.22 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 504.22 =
+@@ 32 2
+o path 91.22 = 297.52 =
+o path 297.53 109.1 298.01 164.42
+@@ 35 1
+o path 298.01 = 504.22 =
+
+=== tov-nest-o5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o4
+@@ 47 2
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="5000"/>
+@@ 53 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 57 1
+<w:t xml:space="preserve">o5c1</w:t>
+@@ 63 0
+<w:tcW w:w="3000" w:type="dxa"/>
+@+ 64 5
+<w:t xml:space="preserve">o5c2</w:t>
+@+ 82 5
+@@ 68 0
+</w:p>
+<w:p>
+@@ 69 1
+<w:t xml:space="preserve">o5c3</w:t>
+@@ 77 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 81 1
+<w:t xml:space="preserve">Um</w:t>
+@@ 87 0
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Dois tres</w:t>
+@+ 82 5
+@@ 91 1
+<w:t xml:space="preserve">Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 134.36 = ExternaHxg
+l 97.82 96.38 112.33 = o5c1
+l 106.94 180.14 197.13 = o5c2
+l 116.18 302.69 319.74 = o5c3
+l 125.9 96.38 489.7 = UmDoistresQuerelatórioprazoatendimentoinformaçãoasemà
+l 135.14 302.69 497.23 = períododadoscontratoprocedimentoosdeéempresa
+l 144.26 = 494.5 = segurançaoperaçãonãodocumentooanáliseserviço
+l 153.5 = 484.3 = áreaexecuçãoprocessoparaqualidadeaprovação
+l 162.74 = 484.27 = gestãocontroleresponsávelconformecomregistro
+l 171.86 = 481.22 = últimotécnicaseráclienteumaquerelatórioprazo
+l 181.1 = 472.11 = atendimentoinformaçãoasemàperíododados
+l 190.22 = 483.41 = contratoprocedimentoosdeéempresasegurança
+l 199.46 = 395 = operaçãonãodocumento.
+l 209.66 85.1 126.08 = DepoisHxg
+o path 90.74 89.78 91.22 90.26
+o path = = = =
+o path 91.22 = 174.5 =
+o path 174.5 = 174.98 =
+o path 174.98 = 297.16 =
+o path 297.17 = 297.65 =
+o path 297.65 = 504.22 =
+o path 504.22 = 504.7 =
+o path = = = =
+o path 90.74 90.26 91.22 117.86
+o path 174.5 = 174.98 =
+o path 297.17 = 297.65 =
+o path 504.22 = 504.7 =
+o path 90.74 117.86 91.22 118.34
+@+ 20 6
+o path 90.74 118.34 91.22 201.14
+o path = 201.14 = 201.62
+@+ 19 2
+o path 174.5 118.34 174.98 201.14
+o path = 201.14 = 201.62
+o path 174.98 = 297.16 =
+o path 297.17 118.34 297.65 201.14
+o path = 201.14 = 201.62
+o path 297.65 = 504.22 =
+o path 504.22 118.34 504.7 201.14
+@+ 39 2
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 201.62
+o path = 201.62 = 202.1
+@+ 52 2
+o path 509.86 80.52 510.34 201.62
+@+ 57 2
+
+=== tov-nest-o6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o1
+@@ 53 1
+<w:tcW w:w="2600" w:type="dxa"/>
+@@ 57 1
+<w:t xml:space="preserve">o6c1</w:t>
+@@ 69 1
+<w:t xml:space="preserve">o6c2</w:t>
+@@ 77 1
+<w:tcW w:w="2600" w:type="dxa"/>
+@@ 91 1
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os.</w:t>
+--- !office < tov-nest-o1
+@@ 5 8
+l 97.82 96.38 112.33 = o6c1
+l 106.94 216.77 233.76 = o6c2
+l 116.66 96.38 489.51 = PERIODODEEXERCICIOComregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 125.9 216.77 483.62 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 135.14 = 497.9 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 144.26 = 493.1 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 153.5 = 493.73 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 162.74 = 381.97 = emàperíododadoscontratoprocedimentoos.
+@@ 16 3
+o path 91.22 = 211.12 =
+o path 211.13 = 211.61 =
+o path 211.61 = 504.22 =
+@@ 22 1
+o path 211.13 = 211.61 =
+@@ 25 3
+o path 91.22 = 211.12 =
+o path 211.13 = 211.61 =
+o path 211.61 = 504.22 =
+@@ 32 2
+o path 91.22 = 211.12 =
+o path 211.13 109.1 211.61 164.42
+@@ 35 1
+o path 211.61 = 504.22 =
+
+=== tov-nest-o7
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o2
+@@ 57 1
+<w:t xml:space="preserve">o7c1</w:t>
+@@ 69 1
+<w:t xml:space="preserve">o7c2</w:t>
+@@ 81 1
+<w:t xml:space="preserve">Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo.</w:t>
+@@ 91 1
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não.</w:t>
+--- !office < tov-nest-o6
+@@ 5 8
+l 97.82 96.38 112.33 = o7c1
+l 106.94 205.85 222.84 = o7c2
+l 116.66 96.38 168.08 = Emàperíododados
+l 125.9 = 186.29 = contratoprocedimentoos
+l 135.14 = 184.56 = deéempresasegurança
+l 144.26 = 193.6 = operaçãonãodocumentoo
+l 153.5 = 167.28 = análiseserviçoárea
+l 162.74 = 166.84 = execuçãoprocesso.
+l 116.66 205.85 494.57 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 125.9 = 482.53 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 135.14 = 471.81 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 144.26 = 489.15 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 153.5 = 490.03 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 162.74 = 346.94 = deéempresasegurançaoperaçãonão.
+@@ 16 3
+o path 91.22 = 200.2 =
+o path 200.21 = 200.69 =
+o path 200.69 = 504.22 =
+@@ 22 1
+o path 200.21 = 200.69 =
+@@ 25 3
+o path 91.22 = 200.2 =
+o path 200.21 = 200.69 =
+o path 200.69 = 504.22 =
+@@ 32 2
+o path 91.22 = 200.2 =
+o path 200.21 109.1 200.69 164.42
+@@ 35 1
+o path 200.69 = 504.22 =
+
+=== tov-top-o1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o1
+@@ 22 25
+@@ 93 5
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 106.69 = o1c1
+l 97.34 201.89 218.88 = o1c2
+l 106.94 90.74 482.5 = PERIODODEEXERCICIOEmpresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 116.18 201.89 483.69 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 125.42 = 497.19 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 134.54 = 502.16 = asemàperíododadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 143.78 = 502.57 = nãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 153.02 = 385.27 = gestãocontroleresponsávelconformecomregistro.
+l 162.74 85.1 126.08 = DepoisHxg
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 196.24 =
+o path 196.25 = 196.73 =
+o path 196.73 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 99.02
+o path 196.25 = 196.73 =
+o path 509.86 = 510.34 =
+o path 85.1 99.02 85.58 99.5
+@+ 15 4
+o path 85.1 99.5 85.58 154.7
+o path = 154.7 = 155.18
+@+ 14 2
+o path 196.25 99.5 196.73 154.7
+o path = 154.7 = 155.18
+o path 196.73 = 509.86 =
+o path 509.86 99.5 510.34 154.7
+@+ 29 2
+
+=== tov-top-o2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o2
+@@ 22 25
+@@ 93 5
+--- !office < tov-top-o1
+@@ 4 9
+l 88.1 90.74 106.69 = o2c1
+l 97.34 201.29 218.28 = o2c2
+l 106.94 90.74 241.06 = CurtoTextocurto
+l 116.66 85.1 126.08 = DepoisHxg
+@@ 15 3
+o path 85.58 = 195.64 =
+o path 195.65 = 196.13 =
+o path 196.13 = 509.86 =
+@@ 21 1
+o path 195.65 = 196.13 =
+@@ 24 3
+o path 85.58 = 195.64 =
+o path 195.65 = 196.13 =
+o path 196.13 = 509.86 =
+@@ 28 2
+o path 85.1 99.5 85.58 108.74
+o path = 108.74 = 109.22
+@@ 31 6
+o path 85.58 = 195.64 =
+o path 195.65 99.5 196.13 108.74
+o path = 108.74 = 109.22
+o path 196.13 = 509.86 =
+o path 509.86 99.5 510.34 108.74
+o path = 108.74 = 109.22
+
+=== tov-top-o3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o3
+@@ 22 25
+@@ 93 5
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 106.69 = o3c1
+l 97.34 222.89 239.88 = o3c2
+l 106.94 90.74 185.63 = Aprovaçãogestãocontrole
+l 116.18 = 186.24 = responsávelconformecom
+l 125.42 = 211.41 = registroúltimotécnicaserácliente
+l 134.54 = 175.02 = umaquerelatórioprazo
+l 143.78 = 206.98 = atendimentoinformaçãoasemà
+l 153.02 = 172.85 = períododadoscontrato
+l 162.14 = 200.76 = procedimentoosdeéempresa
+l 171.38 = 165.17 = segurançaoperação.
+l 106.94 222.89 486.58 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 116.18 = 490.15 = controleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 125.42 = 492.54 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 134.54 = 499.7 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 143.78 = 488.85 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 153.02 = 476.67 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
+l 181.1 85.1 126.08 = DepoisHxg
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 217.24 =
+o path 217.25 = 217.73 =
+o path 217.73 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 99.02
+o path 217.25 = 217.73 =
+o path 509.86 = 510.34 =
+o path 85.1 99.02 85.58 99.5
+@+ 23 4
+o path 85.1 99.5 85.58 173.06
+o path = 173.06 = 173.54
+@+ 22 2
+o path 217.25 99.5 217.73 173.06
+o path = 173.06 = 173.54
+o path 217.73 = 509.86 =
+o path 509.86 99.5 510.34 173.06
+@+ 37 2
+
+=== tov-top-o4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o4
+@@ 22 25
+@@ 93 5
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 106.69 = o4c1
+l 97.34 303.05 320.04 = o4c2
+l 106.94 90.74 278.94 = Registroúltimotécnicaseráclienteumaquerelatório
+l 116.18 = 282.48 = prazoatendimentoinformaçãoasemàperíododados
+l 125.42 = 271.46 = contratoprocedimentoosdeéempresasegurança
+l 134.54 = 261.18 = operaçãonãodocumentooanáliseserviçoárea
+l 143.78 = 280.26 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 153.02 = 219 = controleresponsávelconformecom.
+l 106.94 303.05 480.76 = Qualidadeaprovaçãogestãocontroleresponsável
+l 116.18 = 494.29 = conformecomregistroúltimotécnicaseráclienteuma
+l 125.42 = 488.25 = querelatórioprazoatendimentoinformaçãoasemà
+l 134.54 = 497.59 = períododadoscontratoprocedimentoosdeéempresa
+l 143.78 = 494.86 = segurançaoperaçãonãodocumentooanáliseserviço
+l 153.02 = 409.96 = áreaexecuçãoprocessopara.
+l 162.74 85.1 126.08 = DepoisHxg
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 297.52 =
+o path 297.53 = 298.01 =
+o path 298.01 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 99.02
+o path 297.53 = 298.01 =
+o path 509.86 = 510.34 =
+o path 85.1 99.02 85.58 99.5
+@+ 21 4
+o path 85.1 99.5 85.58 154.7
+o path = 154.7 = 155.18
+@+ 20 2
+o path 297.53 99.5 298.01 154.7
+o path = 154.7 = 155.18
+o path 298.01 = 509.86 =
+o path 509.86 99.5 510.34 154.7
+@+ 35 2
+
+=== tov-top-o5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o5
+@@ 22 25
+@@ 118 5
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 106.69 = o5c1
+l 97.34 176.66 193.65 = o5c2
+l 106.46 302.81 319.86 = o5c3
+l 116.18 90.74 489.82 = UmDoistresQuerelatórioprazoatendimentoinformaçãoasemà
+l 125.42 302.81 497.35 = períododadoscontratoprocedimentoosdeéempresa
+l 134.54 = 494.62 = segurançaoperaçãonãodocumentooanáliseserviço
+l 143.78 = 484.42 = áreaexecuçãoprocessoparaqualidadeaprovação
+l 153.02 = 484.39 = gestãocontroleresponsávelconformecomregistro
+l 162.14 = 481.34 = últimotécnicaseráclienteumaquerelatórioprazo
+l 171.38 = 503.5 = atendimentoinformaçãoasemàperíododadoscontrato
+l 180.62 = = = procedimentoosdeéempresasegurançaoperaçãonão
+l 189.74 = 343.92 = documento.
+l 199.46 85.1 126.08 = DepoisHxg
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 171.02 =
+o path 171.02 = 171.5 =
+o path 171.5 = 297.16 =
+o path 297.17 = 297.65 =
+o path 297.65 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 108.14
+o path 171.02 = 171.5 =
+o path 297.17 = 297.65 =
+o path 509.86 = 510.34 =
+o path 85.1 108.14 85.58 108.62
+@+ 19 6
+o path 85.1 108.62 85.58 191.42
+o path = 191.42 = 191.9
+@+ 18 2
+o path 171.02 108.62 171.5 191.42
+o path = 191.42 = 191.9
+o path 171.5 = 297.16 =
+o path 297.17 108.62 297.65 191.42
+o path = 191.42 = 191.9
+o path 297.65 = 509.86 =
+o path 509.86 108.62 510.34 191.42
+@+ 38 2
+
+=== tov-top-o6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o6
+@@ 22 25
+@@ 93 5
+--- !office < tov-top-o1
+@@ 4 8
+l 88.1 90.74 106.69 = o6c1
+l 97.34 213.65 230.64 = o6c2
+l 106.94 90.74 486.39 = PERIODODEEXERCICIOComregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 116.18 213.65 480.5 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 125.42 = 494.78 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 134.54 = 489.98 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 143.78 = 503.75 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 153.02 = 365.54 = àperíododadoscontratoprocedimentoos.
+@@ 15 3
+o path 85.58 = 208 =
+o path 208.01 = 208.49 =
+o path 208.49 = 509.86 =
+@@ 21 1
+o path 208.01 = 208.49 =
+@@ 24 3
+o path 85.58 = 208 =
+o path 208.01 = 208.49 =
+o path 208.49 = 509.86 =
+@@ 31 2
+o path 85.58 = 208 =
+o path 208.01 99.5 208.49 154.7
+@@ 34 1
+o path 208.49 = 509.86 =
+
+=== tov-top-o7
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tov-nest-o7
+@@ 22 25
+@@ 93 5
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 121.51 8.04 AntesHxg
+l 88.1 90.74 106.69 = o7c1
+l 97.34 202.13 219.12 = o7c2
+l 106.94 90.74 162.44 = Emàperíododados
+l 116.18 = 180.65 = contratoprocedimentoos
+l 125.42 = 178.92 = deéempresasegurança
+l 134.54 = 187.96 = operaçãonãodocumentoo
+l 143.78 = 161.64 = análiseserviçoárea
+l 153.02 = 161.2 = execuçãoprocesso.
+l 106.94 202.13 490.85 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 116.18 = 478.81 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 125.42 = 468.09 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 134.54 = 485.43 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 143.78 = 504.12 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 153.02 = 325.49 = empresasegurançaoperaçãonão.
+l 162.74 85.1 126.08 = DepoisHxg
+o path 85.1 80.04 85.58 80.52
+o path = = = =
+o path 85.58 = 196.48 =
+o path 196.49 = 196.97 =
+o path 196.97 = 509.86 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 80.52 85.58 99.02
+o path 196.49 = 196.97 =
+o path 509.86 = 510.34 =
+o path 85.1 99.02 85.58 99.5
+@+ 21 4
+o path 85.1 99.5 85.58 154.7
+o path = 154.7 = 155.18
+@+ 20 2
+o path 196.49 99.5 196.97 154.7
+o path = 154.7 = 155.18
+o path 196.97 = 509.86 =
+o path 509.86 99.5 510.34 154.7
+@+ 35 2

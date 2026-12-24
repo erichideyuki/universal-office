@@ -1,0 +1,139 @@
+uo-corpus 1
+
+=== ew-c11-empty
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:drawing>
+<wp:anchor distT="45720" distB="45720" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>381000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="7620000" cy="762000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="7" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="7" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="7620000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 423 7
+@@ 431 5
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 439 12
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Marcador Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 141.99 = AncoraHxg
+l 187.46 = 153.59 = MarcadorHxg
+l 200.06 = 141.25 = DepoisHxg
+o image 0 113.5 600 173.5
+
+=== ew-c11-empty36
+--- word/media/image1.png = ew-c11-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < ew-c11-empty
+@@ 57 0
+<w:pPr>
+<w:rPr>
+<w:sz w:val="72"/>
+</w:rPr>
+</w:pPr>
+--- !office < ew-c11-empty
+@@ 5 2
+l 228.86 = 153.59 = MarcadorHxg
+l 241.46 = 141.25 = DepoisHxg
+
+=== ew-c11-text
+--- word/media/image1.png = ew-c11-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < ew-c11-empty36
+@@ 57 5
+<w:r>
+<w:t xml:space="preserve">Seguinte com texto Hxg</w:t>
+</w:r>
+--- !office < ew-c11-empty
+@@ 5 0
+l 106.46 = 201.23 = SeguintecomtextoHxg
+
+=== ew-c15-empty
+--- word/media/image1.png = ew-c11-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ew-c11-empty
+--- !office = ew-c11-empty
+
+=== ew-c15-empty36
+--- word/media/image1.png = ew-c11-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ew-c11-empty36
+--- !office = ew-c11-empty36
+
+=== ew-c15-text
+--- word/media/image1.png = ew-c11-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ew-c11-text
+--- !office = ew-c11-text

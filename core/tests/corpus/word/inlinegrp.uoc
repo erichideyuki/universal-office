@@ -1,0 +1,154 @@
+uo-corpus 1
+
+=== ig-group
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 411 5
+@@ 417 7
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="2540000" cy="1270000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:docPr id="1" name="grupo"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:wgp xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:cNvGrpSpPr/>
+<wpg:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2540000" cy="1270000"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="2540000" cy="1270000"/>
+</a:xfrm>
+</wpg:grpSpPr>
+<wps:wsp>
+<wps:cNvPr id="4" name="f4"/>
+<wps:cNvSpPr/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2540000" cy="1270000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="EEEEEE"/>
+</a:solidFill>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0"/>
+</wps:wsp>
+<wps:wsp>
+<wps:cNvPr id="5" name="f5"/>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="254000" y="254000"/>
+<a:ext cx="2032000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 426 3
+<w:jc w:val="center"/>
+@@ 431 5
+<w:t xml:space="preserve">Caixa um Hxg</w:t>
+@@ 438 0
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0"/>
+</wps:wsp>
+<wps:wsp>
+<wps:cNvPr id="6" name="f6"/>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="254000" y="762000"/>
+<a:ext cx="2032000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 440 3
+<w:jc w:val="center"/>
+@@ 445 5
+<w:t xml:space="preserve">Caixa dois Hxg</w:t>
+@@ 452 12
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0"/>
+</wps:wsp>
+</wpg:wgp>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 193.82 = 141.25 = DepoisHxg
+l 113.9 150.38 218.87 = CaixaumHxg
+l 153.86 147.98 221.29 = CaixadoisHxg
+o path 85.05 83.5 285.05 183.5 EEEEEE
+o image 105 103.56 265.08 133.56
+o image = 143.52 = 173.52
+
+=== ig-textbox
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ig-group
+@@ 13 1
+<wp:extent cx="2540000" cy="635000"/>
+@@ 15 1
+<wp:docPr id="2" name="caixa"/>
+@@ 18 11
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+@@ 30 2
+<wps:cNvPr id="3" name="f3"/>
+<wps:cNvSpPr txBox="1"/>
+@@ 35 1
+<a:ext cx="2540000" cy="635000"/>
+@@ 41 1
+<a:srgbClr val="DDEEFF"/>
+@@ 47 18
+@@ 72 31
+<w:t xml:space="preserve">Caixa sozinha Hxg</w:t>
+@@ 109 1
+--- !office < ig-group
+@@ 4 6
+l 143.78 = 141.25 = DepoisHxg
+l 93.98 139.22 230.32 = CaixasozinhaHxg
+o path 85.05 83.5 285.05 133.5 DDEEFF

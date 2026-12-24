@@ -1,0 +1,350 @@
+uo-corpus 1
+
+=== sv-bottom-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">antes 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">antes 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">antes 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">antes 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">antes 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">antes 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">antes 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">antes 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">antes 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">antes 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">antes 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">antes 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">antes 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">antes 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">antes 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">antes 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">antes 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">antes 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">antes 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">antes 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">antes 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">antes 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">antes 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">antes 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">antes 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">antes 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">antes 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">antes 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">antes 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">antes 30 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">antes 31 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">antes 32 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">antes 33 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">antes 34 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">antes 35 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">antes 36 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">antes 37 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">antes 38 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">antes 39 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">antes 40 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">antes 41 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">antes 42 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">antes 43 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">antes 44 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">antes 45 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">antes 46 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">antes 47 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">antes 48 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="5000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+<w:vAlign w:val="bottom"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">curta Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5000" w:type="dxa"/>
+@+ 264 4
+<w:t xml:space="preserve">longa 1 Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">longa 2 Hxg</w:t>
+@+ 280 4
+<w:t xml:space="preserve">longa 3 Hxg</w:t>
+@+ 285 4
+<w:t xml:space="preserve">longa 4 Hxg</w:t>
+@+ 290 4
+<w:t xml:space="preserve">longa 5 Hxg</w:t>
+@+ 295 4
+<w:t xml:space="preserve">longa 6 Hxg</w:t>
+@+ 300 4
+<w:t xml:space="preserve">longa 7 Hxg</w:t>
+@+ 305 4
+<w:t xml:space="preserve">longa 8 Hxg</w:t>
+@+ 310 4
+<w:t xml:space="preserve">longa 9 Hxg</w:t>
+@+ 315 4
+<w:t xml:space="preserve">longa 10 Hxg</w:t>
+@+ 320 4
+<w:t xml:space="preserve">longa 11 Hxg</w:t>
+@+ 325 4
+<w:t xml:space="preserve">longa 12 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 260 4
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">baixo Hxg</w:t>
+@+ 269 6
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">baixo B Hxg</w:t>
+@+ 330 4
+<w:t xml:space="preserve">baixo C Hxg</w:t>
+@+ 357 4
+<w:t xml:space="preserve">baixo D Hxg</w:t>
+@+ 335 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 143.16 11.04 antes1Hxg
+l 93.86 = = = antes2Hxg
+l 106.46 = = = antes3Hxg
+l 119.18 = = = antes4Hxg
+l 131.78 = = = antes5Hxg
+l 144.38 = = = antes6Hxg
+l 157.1 = = = antes7Hxg
+l 169.7 = = = antes8Hxg
+l 182.42 = = = antes9Hxg
+l 195.02 = 149.29 = antes10Hxg
+l 207.62 = = = antes11Hxg
+l 220.34 = = = antes12Hxg
+l 232.94 = = = antes13Hxg
+l 245.66 = = = antes14Hxg
+l 258.26 = = = antes15Hxg
+l 271.01 = = = antes16Hxg
+l 283.61 = = = antes17Hxg
+l 296.21 = = = antes18Hxg
+l 308.93 = = = antes19Hxg
+l 321.53 = = = antes20Hxg
+l 334.25 = = = antes21Hxg
+l 346.85 = = = antes22Hxg
+l 359.45 = = = antes23Hxg
+l 372.17 = = = antes24Hxg
+l 384.77 = = = antes25Hxg
+l 397.49 = = = antes26Hxg
+l 410.09 = = = antes27Hxg
+l 422.69 = = = antes28Hxg
+l 435.41 = = = antes29Hxg
+l 448.03 = = = antes30Hxg
+l 460.75 = = = antes31Hxg
+l 473.35 = = = antes32Hxg
+l 485.95 = = = antes33Hxg
+l 498.67 = = = antes34Hxg
+l 511.27 = = = antes35Hxg
+l 523.99 = = = antes36Hxg
+l 536.59 = = = antes37Hxg
+l 549.31 = = = antes38Hxg
+l 561.91 = = = antes39Hxg
+l 574.51 = = = antes40Hxg
+l 587.23 = = = antes41Hxg
+l 599.83 = = = antes42Hxg
+l 612.55 = = = antes43Hxg
+l 625.18 = = = antes44Hxg
+l 637.78 = = = antes45Hxg
+l 650.5 = = = antes46Hxg
+l 663.1 = = = antes47Hxg
+l 675.82 = = = antes48Hxg
+l 764.86 90.74 137.16 = curtaHxg
+l 688.9 240.77 298.86 = longa1Hxg
+l 701.62 = = = longa2Hxg
+l 714.22 = = = longa3Hxg
+l 726.82 = = = longa4Hxg
+l 739.54 = = = longa5Hxg
+l 752.14 = = = longa6Hxg
+l 764.86 = = = longa7Hxg
+o path 85.1 678.1 85.58 678.58
+o path = = = =
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+o path 235.61 = 485.14 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 678.58 85.58 767.14
+o path = 767.14 = 767.62
+@+ 60 2
+o path 235.13 678.58 235.61 767.14
+o path = 767.14 = 767.62
+o path 235.61 = 485.14 =
+o path 485.14 678.58 485.62 767.14
+@+ 67 2
+page 595.32 841.92
+l 81.72 = = = longa8Hxg
+l 94.34 = = = longa9Hxg
+l 106.94 = 304.96 = longa10Hxg
+l 119.66 = = = longa11Hxg
+l 132.26 = = = longa12Hxg
+l 145.46 90.74 299.44 = baixoHxgbaixoBHxg
+l 158.06 240.77 300.07 = baixoCHxg
+l 170.78 = = = baixoDHxg
+l 183.86 85.1 125.4 = FimHxg
+o path 85.1 70.8 85.58 71.28
+@+ 60 6
+o path 85.1 71.28 85.58 134.66
+o path 235.13 = 235.61 =
+o path 485.14 = 485.62 =
+o path 85.1 134.66 85.58 135.14
+@+ 88 4
+o path 85.1 135.14 85.58 173.06
+o path = 173.06 = 173.54
+@+ 87 2
+o path 235.13 135.14 235.61 173.06
+o path = 173.06 = 173.54
+o path 235.61 = 485.14 =
+o path 485.14 135.14 485.62 173.06
+@+ 102 2
+
+=== sv-bottom
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sv-bottom-both
+@@ 275 1
+@@ 335 32
+--- !office < sv-bottom-both
+@@ 82 4
+l 145.46 85.1 125.4 = FimHxg
+@@ 94 9
+o path = 134.66 = 135.14
+@@ 105 2
+o path 235.13 71.28 235.61 134.66
+o path = 134.66 = 135.14
+@@ 108 2
+o path 485.14 71.28 485.62 134.66
+o path = 134.66 = 135.14
+
+=== sv-center-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sv-bottom-both
+@@ 264 1
+<w:vAlign w:val="center"/>
+@@ 275 1
+<w:vAlign w:val="center"/>
+--- !office < sv-bottom-both
+@@ 51 1
+l 726.82 90.74 137.16 = curtaHxg
+
+=== sv-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sv-center-both
+@@ 275 1
+@@ 335 32
+--- !office < sv-bottom
+@@ 51 1
+l 726.82 90.74 137.16 = curtaHxg

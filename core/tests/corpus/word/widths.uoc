@@ -1,0 +1,465 @@
+uo-corpus 1
+
+=== w-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 2
+@@ 12 100
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+@@ 113 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 118 2
+@@ 124 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+@@ 127 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 132 2
+@@ 138 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+@@ 141 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+@@ 146 2
+@@ 152 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 155 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 160 2
+@@ 166 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 169 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 174 2
+@@ 180 2
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+@@ 183 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+@@ 188 2
+@@ 194 2
+<w:sz w:val="19"/>
+<w:szCs w:val="19"/>
+@@ 197 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 202 2
+@@ 208 2
+<w:sz w:val="19"/>
+<w:szCs w:val="19"/>
+@@ 211 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 216 2
+@@ 222 2
+<w:sz w:val="19"/>
+<w:szCs w:val="19"/>
+@@ 225 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+@@ 230 2
+@@ 236 2
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+@@ 239 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 244 2
+@@ 250 2
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+@@ 253 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 258 2
+@@ 264 2
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+@@ 267 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+@@ 272 2
+@@ 278 2
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+@@ 281 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 286 2
+@@ 292 2
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+@@ 295 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 300 2
+@@ 306 2
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+@@ 309 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+@@ 314 2
+@@ 323 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 328 2
+@@ 337 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 342 2
+@@ 351 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+@@ 356 2
+@@ 362 2
+<w:sz w:val="23"/>
+<w:szCs w:val="23"/>
+@@ 365 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 370 2
+@@ 376 2
+<w:sz w:val="23"/>
+<w:szCs w:val="23"/>
+@@ 379 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 384 2
+@@ 390 2
+<w:sz w:val="23"/>
+<w:szCs w:val="23"/>
+@@ 393 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+@@ 398 2
+@@ 404 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 407 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 412 2
+@@ 418 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 421 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 426 2
+@@ 432 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 435 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+@@ 440 2
+@@ 446 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 449 1
+<w:t xml:space="preserve">Lorem ipsum dolor sit amet consectetur adipiscing elit</w:t>
+@@ 454 2
+@@ 460 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 463 1
+<w:t xml:space="preserve">abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ</w:t>
+@@ 468 2
+@@ 474 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 477 1
+<w:t xml:space="preserve">Ação três vírgulas, pontos; números 0123456789 % ($)</w:t>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 275.39 8.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 87.62 = 329.68 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 96.74 = 280.92 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 106.82 = 299.13 9 Loremipsumdolorsitametconsecteturadipiscingelit
+l 117.26 = 360.36 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 127.58 = 305.25 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 138.38 = 310.96 9.48 Loremipsumdolorsitametconsecteturadipiscingelit
+l 149.3 = 375.68 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 160.22 = 317.34 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 171.62 = 322.57 9.96 Loremipsumdolorsitametconsecteturadipiscingelit
+l 183.14 = 390.61 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 194.66 = 329.64 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 206.54 = 334.87 10.56 Loremipsumdolorsitametconsecteturadipiscingelit
+l 218.66 = 406.41 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 230.78 = 342.16 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 243.38 = 346.6 11.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 255.98 = 421.6 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 268.61 = 354.36 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 281.81 = 358.3 11.52 Loremipsumdolorsitametconsecteturadipiscingelit
+l 295.01 = 436.95 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 308.21 = 366.34 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 321.89 = 370.39 12 Loremipsumdolorsitametconsecteturadipiscingelit
+l 335.69 = 452.05 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 349.49 = 378.68 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 365.09 = 418.01 14.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 381.17 = 262.98 = abcdefghijklmnopqrstuvwxyz
+l 397.37 = 331.27 = ABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 413.45 = 427.79 = Açãotrêsvírgulas,pontos;números0123456789%($)
+
+=== w-calibri-light
+@ needs-font Calibri Light
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-8
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-arial
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 258.98 8.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 88.22 = 293.77 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 97.94 = 260.18 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 108.74 = 280.74 9 Loremipsumdolorsitametconsecteturadipiscingelit
+l 119.78 = 319.77 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 130.7 = 281.86 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 142.22 = 291.27 9.48 Loremipsumdolorsitametconsecteturadipiscingelit
+l 153.74 = 332.78 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 165.38 = 292.71 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 177.5 = 302.18 9.96 Loremipsumdolorsitametconsecteturadipiscingelit
+l 189.74 = 345.62 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 201.86 = 303.68 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 214.58 = 313.2 10.56 Loremipsumdolorsitametconsecteturadipiscingelit
+l 227.42 = 358.82 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 240.26 = 314.85 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 253.46 = 324.18 11.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 266.93 = 371.87 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 280.25 = 325.74 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 294.17 = 334.8 11.52 Loremipsumdolorsitametconsecteturadipiscingelit
+l 308.21 = 384.89 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 322.25 = 336.67 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 336.77 = 345.8 12 Loremipsumdolorsitametconsecteturadipiscingelit
+l 351.41 = 397.86 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 366.17 = 347.56 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 382.73 = 389.39 14.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 399.77 = 450.17 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 416.81 = 391.26 = Açãotrêsvírgulas,pontos;números0123456789%($)
+
+=== w-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-arial
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 260.84 8.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 88.22 = 296.84 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 97.94 = 261.82 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 108.74 = 282.75 9 Loremipsumdolorsitametconsecteturadipiscingelit
+l 119.78 = 323.19 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 130.7 = 283.85 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 142.22 = 293.87 9.48 Loremipsumdolorsitametconsecteturadipiscingelit
+l 153.74 = 336.3 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 165.38 = 294.66 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 177.5 = 304.78 9.96 Loremipsumdolorsitametconsecteturadipiscingelit
+l 189.74 = 349.39 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 201.86 = 305.71 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 214.58 = 316 10.56 Loremipsumdolorsitametconsecteturadipiscingelit
+l 227.42 = 363.05 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 240.26 = 316.94 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 253.46 = 326.92 11.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 266.93 = 376.18 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 280.25 = 327.97 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 294.17 = 337.81 11.52 Loremipsumdolorsitametconsecteturadipiscingelit
+l 308.21 = 389.37 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 322.25 = 338.82 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 336.77 = 348.82 12 Loremipsumdolorsitametconsecteturadipiscingelit
+l 351.41 = 402.53 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 366.17 = 349.97 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 382.73 = 392.89 14.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 399.77 = 455.45 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 416.81 = 394.15 = Açãotrêsvírgulas,pontos;números0123456789%($)
+
+=== w-cambria
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-arial
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 270.94 8.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 87.86 = 312.78 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 97.22 = 273.44 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 107.54 = 294.21 9 Loremipsumdolorsitametconsecteturadipiscingelit
+l 118.1 = 341.23 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 128.66 = 296.98 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 139.58 = 305.64 9.48 Loremipsumdolorsitametconsecteturadipiscingelit
+l 150.74 = 355.38 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 161.9 = 308.7 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 173.54 = 317.29 9.96 Loremipsumdolorsitametconsecteturadipiscingelit
+l 185.3 = 369.4 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 196.94 = 320.32 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 209.3 = 329.02 10.56 Loremipsumdolorsitametconsecteturadipiscingelit
+l 221.54 = 384.06 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 233.9 = 332.42 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 246.62 = 340.79 11.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 259.46 = 398.15 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 272.45 = 344.23 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 285.77 = 352.37 11.52 Loremipsumdolorsitametconsecteturadipiscingelit
+l 299.33 = 412.39 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 312.77 = 355.89 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 326.69 = 363.91 12 Loremipsumdolorsitametconsecteturadipiscingelit
+l 340.85 = 426.59 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 354.89 = 367.52 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 370.85 = 410.37 14.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 387.29 = 483.62 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 403.61 = 414.81 = Açãotrêsvírgulas,pontos;números0123456789%($)
+
+=== w-georgia
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-17
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-arial
+--- !office
+look
+page 595.32 841.92
+l 78.12 85.1 277.28 8.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 87.26 = 332.39 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 96.38 = 278.28 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 106.46 = 301.01 9 Loremipsumdolorsitametconsecteturadipiscingelit
+l 116.66 = 363.22 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 126.86 = 302.18 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 137.54 = 312.99 9.48 Loremipsumdolorsitametconsecteturadipiscingelit
+l 148.34 = 378.69 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 159.14 = 314.4 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 170.42 = 324.89 9.96 Loremipsumdolorsitametconsecteturadipiscingelit
+l 181.82 = 394.03 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 193.1 = 326.29 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 204.86 = 337.29 10.56 Loremipsumdolorsitametconsecteturadipiscingelit
+l 216.86 = 409.91 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 228.74 = 338.6 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 241.1 = 349.31 11.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 253.7 = 425.35 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 266.21 = 350.54 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 279.17 = 361.24 11.52 Loremipsumdolorsitametconsecteturadipiscingelit
+l 292.25 = 440.61 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 305.33 = 362.71 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 318.77 = 372.89 12 Loremipsumdolorsitametconsecteturadipiscingelit
+l 332.45 = 456.14 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 346.01 = 374.76 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 361.49 = 421.38 14.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 377.45 = 266.46 = abcdefghijklmnopqrstuvwxyz
+l 393.29 = 332.9 = ABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 409.25 = 423.22 = Açãotrêsvírgulas,pontos;números0123456789%($)
+
+=== w-segoe-ui
+@ needs-font Segoe UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-13
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-arial
+--- !office
+look
+page 595.32 841.92
+l 79.44 85.1 276.1 8.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 90.14 = 317.22 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 100.7 = 275.74 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 112.46 = 299.94 9 Loremipsumdolorsitametconsecteturadipiscingelit
+l 124.46 = 346.01 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 136.46 = 299.45 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 148.94 = 311.88 9.48 Loremipsumdolorsitametconsecteturadipiscingelit
+l 161.54 = 360.37 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 174.14 = 311.35 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 187.34 = 323.73 9.96 Loremipsumdolorsitametconsecteturadipiscingelit
+l 200.66 = 374.87 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 213.98 = 323.23 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 227.78 = 335.86 10.56 Loremipsumdolorsitametconsecteturadipiscingelit
+l 241.7 = 389.7 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 255.74 = 335.35 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 270.29 = 347.88 11.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 284.93 = 404.16 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 299.57 = 347.29 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 314.69 = 359.74 11.52 Loremipsumdolorsitametconsecteturadipiscingelit
+l 329.93 = 418.58 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 345.29 = 359.16 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 361.13 = 371.46 12 Loremipsumdolorsitametconsecteturadipiscingelit
+l 377.09 = 432.91 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 393.05 = 370.85 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 411.17 = 419.4 14.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 429.89 = 491.25 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 448.51 = 418.72 = Açãotrêsvírgulas,pontos;números0123456789%($)
+
+=== w-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-arial
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 259.37 8.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 87.62 = 320.97 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 96.74 = 262.03 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 106.82 = 281.28 9 Loremipsumdolorsitametconsecteturadipiscingelit
+l 117.26 = 350.52 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 127.58 = 284.12 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 138.38 = 292.11 9.48 Loremipsumdolorsitametconsecteturadipiscingelit
+l 149.3 = 365.1 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 160.22 = 295.09 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 171.62 = 303.03 9.96 Loremipsumdolorsitametconsecteturadipiscingelit
+l 183.14 = 379.65 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 194.66 = 306.14 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 206.54 = 314.17 10.56 Loremipsumdolorsitametconsecteturadipiscingelit
+l 218.66 = 394.92 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 230.78 = 317.67 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 243.26 = 324.84 11.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 255.86 = 409.44 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 268.49 = 328.45 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 281.69 = 335.77 11.52 Loremipsumdolorsitametconsecteturadipiscingelit
+l 294.89 = 424.14 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 308.09 = 339.5 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 321.77 = 346.61 12 Loremipsumdolorsitametconsecteturadipiscingelit
+l 335.57 = 438.92 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 349.37 = 350.41 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 365.09 = 390.15 14.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 381.17 = 497.89 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 397.37 = 394.84 = Açãotrêsvírgulas,pontos;números0123456789%($)
+
+=== w-verdana
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-7
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w-arial
+--- !office
+look
+page 595.32 841.92
+l 78.84 85.1 303.25 8.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 88.58 = 347.09 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 98.3 = 311.02 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 108.98 = 330.23 9 Loremipsumdolorsitametconsecteturadipiscingelit
+l 120.02 = 379.74 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 130.94 = 338.99 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 142.34 = 344.07 9.48 Loremipsumdolorsitametconsecteturadipiscingelit
+l 153.86 = 396.1 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 165.38 = 353.28 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 177.62 = 357.41 9.96 Loremipsumdolorsitametconsecteturadipiscingelit
+l 189.74 = 412.37 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 201.86 = 367.21 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 214.46 = 371.29 10.56 Loremipsumdolorsitametconsecteturadipiscingelit
+l 227.3 = 429 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 240.02 = 381.67 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 253.22 = 384.98 11.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 266.69 = 445.32 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 280.01 = 395.65 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 293.93 = 398.64 11.52 Loremipsumdolorsitametconsecteturadipiscingelit
+l 307.85 = 461.7 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 321.89 = 409.9 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 336.41 = 412.12 12 Loremipsumdolorsitametconsecteturadipiscingelit
+l 350.93 = 478.03 = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 365.57 = 423.73 = Açãotrêsvírgulas,pontos;números0123456789%($)
+l 382.13 = 466.88 14.04 Loremipsumdolorsitametconsecteturadipiscingelit
+l 399.17 = 289.23 = abcdefghijklmnopqrstuvwxyz
+l 416.21 = 334.13 = ABCDEFGHIJKLMNOPQRSTUVWXYZ
+l 433.25 = 480.39 = Açãotrêsvírgulas,pontos;números0123456789%($)

@@ -1,0 +1,140 @@
+uo-corpus 1
+
+=== hi-img-spaces-missing
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 13
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="1219200" cy="381000"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1219200" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 20 1
+<w:rPr>
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana"/>
+<w:b/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">                  </w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGPQqNAgG41qHtU8qnlU8wBrBgDRXDiQCZ5SLgAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml < @styles.xml-22
+@@ 6 1
+<w:rFonts w:ascii="FonteAusenteTeste" w:hAnsi="FonteAusenteTeste" w:cs="FonteAusenteTeste"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">Corpo 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">Corpo 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">Corpo 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">Corpo 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">Corpo 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">Corpo 6 Hxg</w:t>
+@@ 65 2
+<w:pgMar w:top="500" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 76.8 85.1 147.9 12 Corpo1Hxg
+l 90.86 = = = Corpo2Hxg
+l 104.9 = = = Corpo3Hxg
+l 119.06 = = = Corpo4Hxg
+l 133.1 = = = Corpo5Hxg
+l 147.14 = = = Corpo6Hxg
+o image 85.05 35.4 181.05 65.4
+
+=== hi-img-spaces
+--- word/headerdefault.xml = hi-img-spaces-missing
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hi-img-spaces-missing
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hi-img-spaces-missing
+--- !office
+look
+page 595.32 841.92
+l 76.68 85.1 151.66 12 Corpo1Hxg
+l 90.5 = = = Corpo2Hxg
+l 104.3 = = = Corpo3Hxg
+l 118.1 = = = Corpo4Hxg
+l 131.9 = = = Corpo5Hxg
+l 145.7 = = = Corpo6Hxg
+o image 85.05 35.4 181.05 65.4
+
+=== hi-img-text
+@ needs-font Verdana
+--- word/headerdefault.xml < hi-img-spaces-missing
+@@ 43 1
+<w:t xml:space="preserve">Texto Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hi-img-spaces-missing
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hi-img-spaces-missing
+--- !office
+look
+page 595.32 841.92
+l 65.4 181.1 237.23 9.96 TextoHxg b
+l 78.72 85.1 151.66 12 Corpo1Hxg
+l 92.54 = = = Corpo2Hxg
+l 106.34 = = = Corpo3Hxg
+l 120.14 = = = Corpo4Hxg
+l 133.94 = = = Corpo5Hxg
+l 147.74 = = = Corpo6Hxg
+o image 85.05 35.4 181.05 65.4
+
+=== hi-img
+--- word/headerdefault.xml < hi-img-text
+@@ 37 8
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = hi-img-spaces-missing
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hi-img-spaces-missing
+--- !office = hi-img-spaces

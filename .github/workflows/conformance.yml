@@ -1,0 +1,45 @@
+name: Conformance
+
+# The documents of core/tests/corpus (Office files kept as text) through the engines, against what Word, Excel and
+# PowerPoint made of them: no Office and no Office font on the runner. It fails when a document gets further from Office
+# than core/tests/corpus/expected.tsv says. See core/tests/corpus/README.md.
+
+on:
+  push:
+    branches: [main]
+    paths: ['core/**', 'tools/conformance/**', 'shared/fonts/files/**', 'site/assets/fonts/**', 'slides/samples/**', '.github/workflows/conformance.yml']
+  pull_request:
+    paths: ['core/**', 'tools/conformance/**', 'shared/fonts/files/**', 'site/assets/fonts/**', 'slides/samples/**', '.github/workflows/conformance.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: core
+    shell: bash
+
+jobs:
+  conformance:
+    name: Against Office
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      # the crates.io downloads and the built dependencies; a new Cargo.lock starts from the last one
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            core/target/conformance
+          key: conformance-${{ runner.os }}-${{ hashFiles('core/Cargo.lock') }}
+          restore-keys: conformance-${{ runner.os }}-
+      # --nocapture: the summary (documents equal by area, what got closer) in the log
+      - run: cargo test -p uo-conformance --profile conformance -- --nocapture

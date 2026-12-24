@@ -1,0 +1,1197 @@
+uo-corpus 1
+
+=== DSUM
+--- !cases
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12	F1:F2	"Tree";"Apple"
+apple	=DSUM(A1:D9,"Yield",F1:F2)	49
+:cells+	F2	"=Apple"
+eqapple	=DSUM(A1:D9,"Yield",F1:F2)	30
+:cells+	F2	"App*"
+applewild	=DSUM(A1:D9,"Yield",F1:F2)	49
+:cells+	F2:F3	"Apple";"Pear"
+apple_or_pear	=DSUM(A1:D9,"Yield",F1:F3)	67
+:cells+	G1:G2	"Height";">10"	F3\t
+apple_h10	=DSUM(A1:D9,"Yield",F1:G2)	36
+:cells+	F1:F2	"Height";">10"	G2	"<16"
+range	=DSUM(A1:D9,"Yield",F1:G2)	41
+:cells+	F1:F2	"Tree";"Apple"	G2:G3	;">12"
+or2	=DSUM(A1:D9,"Yield",F1:G3)	58
+:cells+	G1		F2		G3\t
+emptyrow	=DSUM(A1:D9,"Yield",F1:F2)	76
+headeronly	=DSUM(A1:D9,"Yield",F1:F1)	#VALUE!
+:cells+	F1:F2	"Height";12
+num	=DSUM(A1:D9,"Yield",F1:F2)	10
+:cells+	F2	"12"
+numtext	=DSUM(A1:D9,"Yield",F1:F2)	10
+:cells+	F1:F2	"Tree";"<>Apple"
+ne	=DSUM(A1:D9,"Yield",F1:F2)	46
+:cells+	F2	"<B"
+lt	=DSUM(A1:D9,"Yield",F1:F2)	49
+:cells+	F1:F2	"Age";">10"
+gtnum	=DSUM(A1:D9,"Yield",F1:F2)	43
+:cells+	F2	"="
+blankcrit	=DSUM(A1:D9,"Yield",F1:F2)	0
+:cells+	F2	"<>"
+neblank	=DSUM(A1:D9,"Yield",F1:F2)	76
+:cells+	F1:F2	"tree";"apple"
+caseHdr	=DSUM(A1:D9,"Yield",F1:F2)	49
+:cells+	F1:F2	"Nope";"Apple"
+badHdr	=DSUM(A1:D9,"Yield",F1:F2)	0
+:cells+	F1:F2	"Age";TRUE
+bool	=DSUM(A1:D9,"Yield",F1:F2)	12
+:cells+	F2	"VERDADEIRO"
+booltext	=DSUM(A1:D9,"Yield",F1:F2)	12
+:cells+	F1:G3	"Tree","Age";"Apple",">10";"Pear","<10"
+multi	=DSUM(A1:D9,"Yield",F1:G3)	32
+:cells+	F1:G1	,	G2:G3	;	F3\t
+emptyhdr	=DSUM(A1:D9,"Yield",F1:F2)	0
+:cells+	F1:F2	"Tree";"?ear"
+q	=DSUM(A1:D9,"Yield",F1:F2)	18
+:cells+	F1:F2	"Age";"x"
+x	=DSUM(A1:D9,"Yield",F1:F2)	7
+:cells+	F2	"=x"
+eqx	=DSUM(A1:D9,"Yield",F1:F2)	7
+:cells+	F1:F2	"Tree";"Apple"
+field-qHeightq	=DSUM(A1:D9,"Height",F1:F2)	61
+field-qheightq	=DSUM(A1:D9,"height",F1:F2)	61
+field-2	=DSUM(A1:D9,2,F1:F2)	61
+field-4	=DSUM(A1:D9,4,F1:F2)	49
+field-2d7	=DSUM(A1:D9,2.7,F1:F2)	61
+field-0	=DSUM(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DSUM(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DSUM(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DSUM(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DSUM(A1:D9,TRUE,F1:F2)	0
+field-qeqqNAq	=DSUM(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DSUM(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DSUM(A1:D9,"Tree",F1:F2)	0
+field-qAgeq	=DSUM(A1:D9,"Age",F1:F2)	44
+field-n1	=DSUM(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DSUM(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DSUM(A:D,"Yield",F1:F2)	49
+critcol	=DSUM(A1:D9,"Yield",F:F)	76
+:cells	F1:F2	"Tree";"Apple"
+dbarr	=DSUM({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12
+critarr	=DSUM(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+:cells+	F1:F2	"Tree";"Apple"	D2	#N/A
+err	=DSUM(A1:D9,"Yield",F1:F2)	#N/A
+:cells+	D2:D3	14;#N/A
+errother	=DSUM(A1:D9,"Yield",F1:F2)	49
+:cells+	F1:F2	"Height";">10"	B2	#N/A	D3	10
+errcrit	=DSUM(A1:D9,"Yield",F1:F2)	41
+:cells+	F1:F2	"Age";">9"	B2	18
+heightfield	=DSUM(A1:D9,"Height",F1:F2)	57
+:cells+	F1	"Height"
+agefield	=DSUM(A1:D9,"Age",F1:F2)	61
+:cells+	F2	">12"
+treefield	=DSUM(A1:D9,"Tree",F1:F2)	0
+:cells+	C1	"Yield"	F1:F2	"Yield";">9"
+dup	=DSUM(A1:D9,"Yield",F1:F2)	61
+:cells+	C1	"Age"	F1:F2	"Tree";"Apple"
+onerow	=DSUM(A1:D1,"Yield",F1:F2)	#VALUE!
+:cells	A1:B7	"K","Height";"a",0.1;"a",0.7;"a",0.3;"b",9;"a",1.1;"a",2.2	F1:F2	"K";"a"
+dec	=DSUM(A1:B7,"Height",F1:F2)	4.4
+:cells+	B1	"V"	B3:B7	0.2;-0.3;"txt";;	A6:A7	"c";
+snap	=DSUM(A1:B6,"V",F1:F2)	5.551115123125783E-17	'5,55E-17
+:cells+	F2	"z"
+none	=DSUM(A1:B6,"V",F1:F2)	0
+:cells+	F2	"b"
+txt	=DSUM(A1:B6,"V",F1:F2)	0
+:cells+	F2	"c"
+blank	=DSUM(A1:B6,"V",F1:F2)	0
+
+=== DAVERAGE
+--- !cases
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12	F1:F2	"Tree";"Apple"
+apple	=DAVERAGE(A1:D9,"Yield",F1:F2)	9.8
+:cells+	F2	"=Apple"
+eqapple	=DAVERAGE(A1:D9,"Yield",F1:F2)	10
+:cells+	F2	"App*"
+applewild	=DAVERAGE(A1:D9,"Yield",F1:F2)	9.8
+:cells+	F2:F3	"Apple";"Pear"
+apple_or_pear	=DAVERAGE(A1:D9,"Yield",F1:F3)	9.571428571428571	'9,571429
+:cells+	G1:G2	"Height";">10"	F3\t
+apple_h10	=DAVERAGE(A1:D9,"Yield",F1:G2)	12
+:cells+	F1:F2	"Height";">10"	G2	"<16"
+range	=DAVERAGE(A1:D9,"Yield",F1:G2)	10.25
+:cells+	F1:F2	"Tree";"Apple"	G2:G3	;">12"
+or2	=DAVERAGE(A1:D9,"Yield",F1:G3)	9.666666666666666	'9,666667
+:cells+	G1		F2		G3\t
+emptyrow	=DAVERAGE(A1:D9,"Yield",F1:F2)	9.5
+headeronly	=DAVERAGE(A1:D9,"Yield",F1:F1)	#VALUE!
+:cells+	F1:F2	"Height";12
+num	=DAVERAGE(A1:D9,"Yield",F1:F2)	10
+:cells+	F2	"12"
+numtext	=DAVERAGE(A1:D9,"Yield",F1:F2)	10
+:cells+	F1:F2	"Tree";"<>Apple"
+ne	=DAVERAGE(A1:D9,"Yield",F1:F2)	9.2
+:cells+	F2	"<B"
+lt	=DAVERAGE(A1:D9,"Yield",F1:F2)	9.8
+:cells+	F1:F2	"Age";">10"
+gtnum	=DAVERAGE(A1:D9,"Yield",F1:F2)	10.75
+:cells+	F2	"="
+blankcrit	=DAVERAGE(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"<>"
+neblank	=DAVERAGE(A1:D9,"Yield",F1:F2)	9.5
+:cells+	F1:F2	"tree";"apple"
+caseHdr	=DAVERAGE(A1:D9,"Yield",F1:F2)	9.8
+:cells+	F1:F2	"Nope";"Apple"
+badHdr	=DAVERAGE(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Age";TRUE
+bool	=DAVERAGE(A1:D9,"Yield",F1:F2)	12
+:cells+	F2	"VERDADEIRO"
+booltext	=DAVERAGE(A1:D9,"Yield",F1:F2)	12
+:cells+	F1:G3	"Tree","Age";"Apple",">10";"Pear","<10"
+multi	=DAVERAGE(A1:D9,"Yield",F1:G3)	10.666666666666666	'10,66667
+:cells+	F1:G1	,	G2:G3	;	F3\t
+emptyhdr	=DAVERAGE(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Tree";"?ear"
+q	=DAVERAGE(A1:D9,"Yield",F1:F2)	9
+:cells+	F1:F2	"Age";"x"
+x	=DAVERAGE(A1:D9,"Yield",F1:F2)	7
+:cells+	F2	"=x"
+eqx	=DAVERAGE(A1:D9,"Yield",F1:F2)	7
+:cells+	F1:F2	"Tree";"Apple"
+field-qHeightq	=DAVERAGE(A1:D9,"Height",F1:F2)	12.2
+field-qheightq	=DAVERAGE(A1:D9,"height",F1:F2)	12.2
+field-2	=DAVERAGE(A1:D9,2,F1:F2)	12.2
+field-4	=DAVERAGE(A1:D9,4,F1:F2)	9.8
+field-2d7	=DAVERAGE(A1:D9,2.7,F1:F2)	12.2
+field-0	=DAVERAGE(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DAVERAGE(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DAVERAGE(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DAVERAGE(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DAVERAGE(A1:D9,TRUE,F1:F2)	#DIV/0!
+field-qeqqNAq	=DAVERAGE(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DAVERAGE(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DAVERAGE(A1:D9,"Tree",F1:F2)	#DIV/0!
+field-qAgeq	=DAVERAGE(A1:D9,"Age",F1:F2)	14.666666666666666	'14,66667
+field-n1	=DAVERAGE(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DAVERAGE(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DAVERAGE(A:D,"Yield",F1:F2)	9.8
+critcol	=DAVERAGE(A1:D9,"Yield",F:F)	9.5
+:cells	F1:F2	"Tree";"Apple"
+dbarr	=DAVERAGE({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12
+critarr	=DAVERAGE(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+:cells+	F1:F2	"Tree";"Apple"	D2	#N/A
+err	=DAVERAGE(A1:D9,"Yield",F1:F2)	#N/A
+:cells+	D2:D3	14;#N/A
+errother	=DAVERAGE(A1:D9,"Yield",F1:F2)	9.8
+:cells+	F1:F2	"Height";">10"	B2	#N/A	D3	10
+errcrit	=DAVERAGE(A1:D9,"Yield",F1:F2)	10.25
+:cells+	F1:F2	"Age";">9"	B2	18
+heightfield	=DAVERAGE(A1:D9,"Height",F1:F2)	14.25
+:cells+	F1	"Height"
+agefield	=DAVERAGE(A1:D9,"Age",F1:F2)	15.25
+:cells+	F2	">12"
+treefield	=DAVERAGE(A1:D9,"Tree",F1:F2)	#DIV/0!
+:cells+	C1	"Yield"	F1:F2	"Yield";">9"
+dup	=DAVERAGE(A1:D9,"Yield",F1:F2)	15.25
+:cells+	C1	"Age"	F1:F2	"Tree";"Apple"
+onerow	=DAVERAGE(A1:D1,"Yield",F1:F2)	#VALUE!
+:cells	A1:B7	"K","Height";"a",0.1;"a",0.7;"a",0.3;"b",9;"a",1.1;"a",2.2	F1:F2	"K";"a"
+dec	=DAVERAGE(A1:B7,"Height",F1:F2)	0.8800000000000001	'0,88
+:cells+	B1	"V"	B3:B7	0.2;-0.3;"txt";;	A6:A7	"c";
+snap	=DAVERAGE(A1:B6,"V",F1:F2)	1.850371707708594E-17	'1,85E-17
+:cells+	F2	"z"
+none	=DAVERAGE(A1:B6,"V",F1:F2)	#DIV/0!
+:cells+	F2	"b"
+txt	=DAVERAGE(A1:B6,"V",F1:F2)	#DIV/0!
+:cells+	F2	"c"
+blank	=DAVERAGE(A1:B6,"V",F1:F2)	#DIV/0!
+
+=== DCOUNT
+--- !cases < DAVERAGE
+@@ 2 1
+apple	=DCOUNT(A1:D9,"Yield",F1:F2)	5
+@@ 4 1
+eqapple	=DCOUNT(A1:D9,"Yield",F1:F2)	3
+@@ 6 1
+applewild	=DCOUNT(A1:D9,"Yield",F1:F2)	5
+@@ 8 1
+apple_or_pear	=DCOUNT(A1:D9,"Yield",F1:F3)	7
+@@ 10 1
+apple_h10	=DCOUNT(A1:D9,"Yield",F1:G2)	3
+@@ 12 1
+range	=DCOUNT(A1:D9,"Yield",F1:G2)	4
+@@ 14 1
+or2	=DCOUNT(A1:D9,"Yield",F1:G3)	6
+@@ 16 2
+emptyrow	=DCOUNT(A1:D9,"Yield",F1:F2)	8
+headeronly	=DCOUNT(A1:D9,"Yield",F1:F1)	#VALUE!
+@@ 19 1
+num	=DCOUNT(A1:D9,"Yield",F1:F2)	1
+@@ 21 1
+numtext	=DCOUNT(A1:D9,"Yield",F1:F2)	1
+@@ 23 1
+ne	=DCOUNT(A1:D9,"Yield",F1:F2)	5
+@@ 25 1
+lt	=DCOUNT(A1:D9,"Yield",F1:F2)	5
+@@ 27 1
+gtnum	=DCOUNT(A1:D9,"Yield",F1:F2)	4
+@@ 29 1
+blankcrit	=DCOUNT(A1:D9,"Yield",F1:F2)	0
+@@ 31 1
+neblank	=DCOUNT(A1:D9,"Yield",F1:F2)	8
+@@ 33 1
+caseHdr	=DCOUNT(A1:D9,"Yield",F1:F2)	5
+@@ 35 1
+badHdr	=DCOUNT(A1:D9,"Yield",F1:F2)	0
+@@ 37 1
+bool	=DCOUNT(A1:D9,"Yield",F1:F2)	1
+@@ 39 1
+booltext	=DCOUNT(A1:D9,"Yield",F1:F2)	1
+@@ 41 1
+multi	=DCOUNT(A1:D9,"Yield",F1:G3)	3
+@@ 43 1
+emptyhdr	=DCOUNT(A1:D9,"Yield",F1:F2)	0
+@@ 45 1
+q	=DCOUNT(A1:D9,"Yield",F1:F2)	2
+@@ 47 1
+x	=DCOUNT(A1:D9,"Yield",F1:F2)	1
+@@ 49 1
+eqx	=DCOUNT(A1:D9,"Yield",F1:F2)	1
+@@ 51 18
+field-qHeightq	=DCOUNT(A1:D9,"Height",F1:F2)	5
+field-qheightq	=DCOUNT(A1:D9,"height",F1:F2)	5
+field-2	=DCOUNT(A1:D9,2,F1:F2)	5
+field-4	=DCOUNT(A1:D9,4,F1:F2)	5
+field-2d7	=DCOUNT(A1:D9,2.7,F1:F2)	5
+field-0	=DCOUNT(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DCOUNT(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DCOUNT(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DCOUNT(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DCOUNT(A1:D9,TRUE,F1:F2)	0
+field-qeqqNAq	=DCOUNT(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DCOUNT(A1:D9,,F1:F2)	5
+field-qTreeq	=DCOUNT(A1:D9,"Tree",F1:F2)	0
+field-qAgeq	=DCOUNT(A1:D9,"Age",F1:F2)	3
+field-n1	=DCOUNT(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DCOUNT(A1:D9,,F1:F2)	5
+dbcol	=DCOUNT(A:D,"Yield",F1:F2)	5
+critcol	=DCOUNT(A1:D9,"Yield",F:F)	8
+@@ 70 1
+dbarr	=DCOUNT({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+@@ 72 1
+critarr	=DCOUNT(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+@@ 74 1
+err	=DCOUNT(A1:D9,"Yield",F1:F2)	4
+@@ 76 1
+errother	=DCOUNT(A1:D9,"Yield",F1:F2)	5
+@@ 78 1
+errcrit	=DCOUNT(A1:D9,"Yield",F1:F2)	4
+@@ 80 1
+heightfield	=DCOUNT(A1:D9,"Height",F1:F2)	4
+@@ 82 1
+agefield	=DCOUNT(A1:D9,"Age",F1:F2)	4
+@@ 84 1
+treefield	=DCOUNT(A1:D9,"Tree",F1:F2)	0
+@@ 86 1
+dup	=DCOUNT(A1:D9,"Yield",F1:F2)	4
+@@ 88 1
+onerow	=DCOUNT(A1:D1,"Yield",F1:F2)	#VALUE!
+@@ 90 1
+dec	=DCOUNT(A1:B7,"Height",F1:F2)	5
+@@ 92 1
+snap	=DCOUNT(A1:B6,"V",F1:F2)	3
+@@ 94 1
+none	=DCOUNT(A1:B6,"V",F1:F2)	0
+@@ 96 1
+txt	=DCOUNT(A1:B6,"V",F1:F2)	0
+@@ 98 1
+blank	=DCOUNT(A1:B6,"V",F1:F2)	0
+
+=== DCOUNTA
+--- !cases < DCOUNT
+@@ 2 1
+apple	=DCOUNTA(A1:D9,"Yield",F1:F2)	5
+@@ 4 1
+eqapple	=DCOUNTA(A1:D9,"Yield",F1:F2)	3
+@@ 6 1
+applewild	=DCOUNTA(A1:D9,"Yield",F1:F2)	5
+@@ 8 1
+apple_or_pear	=DCOUNTA(A1:D9,"Yield",F1:F3)	7
+@@ 10 1
+apple_h10	=DCOUNTA(A1:D9,"Yield",F1:G2)	3
+@@ 12 1
+range	=DCOUNTA(A1:D9,"Yield",F1:G2)	4
+@@ 14 1
+or2	=DCOUNTA(A1:D9,"Yield",F1:G3)	6
+@@ 16 2
+emptyrow	=DCOUNTA(A1:D9,"Yield",F1:F2)	8
+headeronly	=DCOUNTA(A1:D9,"Yield",F1:F1)	#VALUE!
+@@ 19 1
+num	=DCOUNTA(A1:D9,"Yield",F1:F2)	1
+@@ 21 1
+numtext	=DCOUNTA(A1:D9,"Yield",F1:F2)	1
+@@ 23 1
+ne	=DCOUNTA(A1:D9,"Yield",F1:F2)	5
+@@ 25 1
+lt	=DCOUNTA(A1:D9,"Yield",F1:F2)	5
+@@ 27 1
+gtnum	=DCOUNTA(A1:D9,"Yield",F1:F2)	4
+@@ 29 1
+blankcrit	=DCOUNTA(A1:D9,"Yield",F1:F2)	0
+@@ 31 1
+neblank	=DCOUNTA(A1:D9,"Yield",F1:F2)	8
+@@ 33 1
+caseHdr	=DCOUNTA(A1:D9,"Yield",F1:F2)	5
+@@ 35 1
+badHdr	=DCOUNTA(A1:D9,"Yield",F1:F2)	0
+@@ 37 1
+bool	=DCOUNTA(A1:D9,"Yield",F1:F2)	1
+@@ 39 1
+booltext	=DCOUNTA(A1:D9,"Yield",F1:F2)	1
+@@ 41 1
+multi	=DCOUNTA(A1:D9,"Yield",F1:G3)	3
+@@ 43 1
+emptyhdr	=DCOUNTA(A1:D9,"Yield",F1:F2)	0
+@@ 45 1
+q	=DCOUNTA(A1:D9,"Yield",F1:F2)	2
+@@ 47 1
+x	=DCOUNTA(A1:D9,"Yield",F1:F2)	1
+@@ 49 1
+eqx	=DCOUNTA(A1:D9,"Yield",F1:F2)	1
+@@ 51 18
+field-qHeightq	=DCOUNTA(A1:D9,"Height",F1:F2)	5
+field-qheightq	=DCOUNTA(A1:D9,"height",F1:F2)	5
+field-2	=DCOUNTA(A1:D9,2,F1:F2)	5
+field-4	=DCOUNTA(A1:D9,4,F1:F2)	5
+field-2d7	=DCOUNTA(A1:D9,2.7,F1:F2)	5
+field-0	=DCOUNTA(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DCOUNTA(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DCOUNTA(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DCOUNTA(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DCOUNTA(A1:D9,TRUE,F1:F2)	5
+field-qeqqNAq	=DCOUNTA(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DCOUNTA(A1:D9,,F1:F2)	5
+field-qTreeq	=DCOUNTA(A1:D9,"Tree",F1:F2)	5
+field-qAgeq	=DCOUNTA(A1:D9,"Age",F1:F2)	5
+field-n1	=DCOUNTA(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DCOUNTA(A1:D9,,F1:F2)	5
+dbcol	=DCOUNTA(A:D,"Yield",F1:F2)	5
+critcol	=DCOUNTA(A1:D9,"Yield",F:F)	8
+@@ 70 1
+dbarr	=DCOUNTA({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+@@ 72 1
+critarr	=DCOUNTA(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+@@ 74 1
+err	=DCOUNTA(A1:D9,"Yield",F1:F2)	5
+@@ 76 1
+errother	=DCOUNTA(A1:D9,"Yield",F1:F2)	5
+@@ 78 1
+errcrit	=DCOUNTA(A1:D9,"Yield",F1:F2)	4
+@@ 80 1
+heightfield	=DCOUNTA(A1:D9,"Height",F1:F2)	4
+@@ 82 1
+agefield	=DCOUNTA(A1:D9,"Age",F1:F2)	6
+@@ 84 1
+treefield	=DCOUNTA(A1:D9,"Tree",F1:F2)	3
+@@ 86 1
+dup	=DCOUNTA(A1:D9,"Yield",F1:F2)	4
+@@ 88 1
+onerow	=DCOUNTA(A1:D1,"Yield",F1:F2)	#VALUE!
+@@ 90 1
+dec	=DCOUNTA(A1:B7,"Height",F1:F2)	5
+@@ 92 1
+snap	=DCOUNTA(A1:B6,"V",F1:F2)	3
+@@ 94 1
+none	=DCOUNTA(A1:B6,"V",F1:F2)	0
+@@ 96 1
+txt	=DCOUNTA(A1:B6,"V",F1:F2)	1
+@@ 98 1
+blank	=DCOUNTA(A1:B6,"V",F1:F2)	0
+
+=== DGET
+--- !cases < DCOUNTA
+@@ 2 1
+apple	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 4 1
+eqapple	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 6 1
+applewild	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 8 1
+apple_or_pear	=DGET(A1:D9,"Yield",F1:F3)	#NUM!
+@@ 10 1
+apple_h10	=DGET(A1:D9,"Yield",F1:G2)	#NUM!
+@@ 12 1
+range	=DGET(A1:D9,"Yield",F1:G2)	#NUM!
+@@ 14 1
+or2	=DGET(A1:D9,"Yield",F1:G3)	#NUM!
+@@ 16 2
+emptyrow	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+headeronly	=DGET(A1:D9,"Yield",F1:F1)	#VALUE!
+@@ 19 1
+num	=DGET(A1:D9,"Yield",F1:F2)	10
+@@ 21 1
+numtext	=DGET(A1:D9,"Yield",F1:F2)	10
+@@ 23 1
+ne	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 25 1
+lt	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 27 1
+gtnum	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 29 1
+blankcrit	=DGET(A1:D9,"Yield",F1:F2)	#VALUE!
+@@ 31 1
+neblank	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 33 1
+caseHdr	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 35 1
+badHdr	=DGET(A1:D9,"Yield",F1:F2)	#VALUE!
+@@ 37 1
+bool	=DGET(A1:D9,"Yield",F1:F2)	12
+@@ 39 1
+booltext	=DGET(A1:D9,"Yield",F1:F2)	12
+@@ 41 1
+multi	=DGET(A1:D9,"Yield",F1:G3)	#NUM!
+@@ 43 1
+emptyhdr	=DGET(A1:D9,"Yield",F1:F2)	#VALUE!
+@@ 45 1
+q	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 47 1
+x	=DGET(A1:D9,"Yield",F1:F2)	7
+@@ 49 1
+eqx	=DGET(A1:D9,"Yield",F1:F2)	7
+@@ 51 18
+field-qHeightq	=DGET(A1:D9,"Height",F1:F2)	#NUM!
+field-qheightq	=DGET(A1:D9,"height",F1:F2)	#NUM!
+field-2	=DGET(A1:D9,2,F1:F2)	#NUM!
+field-4	=DGET(A1:D9,4,F1:F2)	#NUM!
+field-2d7	=DGET(A1:D9,2.7,F1:F2)	#NUM!
+field-0	=DGET(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DGET(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DGET(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DGET(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DGET(A1:D9,TRUE,F1:F2)	#NUM!
+field-qeqqNAq	=DGET(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DGET(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DGET(A1:D9,"Tree",F1:F2)	#NUM!
+field-qAgeq	=DGET(A1:D9,"Age",F1:F2)	#NUM!
+field-n1	=DGET(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DGET(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DGET(A:D,"Yield",F1:F2)	#NUM!
+critcol	=DGET(A1:D9,"Yield",F:F)	#NUM!
+@@ 70 1
+dbarr	=DGET({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+@@ 72 1
+critarr	=DGET(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+@@ 74 1
+err	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 76 1
+errother	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 78 1
+errcrit	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 80 1
+heightfield	=DGET(A1:D9,"Height",F1:F2)	#NUM!
+@@ 82 1
+agefield	=DGET(A1:D9,"Age",F1:F2)	#NUM!
+@@ 84 1
+treefield	=DGET(A1:D9,"Tree",F1:F2)	#NUM!
+@@ 86 1
+dup	=DGET(A1:D9,"Yield",F1:F2)	#NUM!
+@@ 88 1
+onerow	=DGET(A1:D1,"Yield",F1:F2)	#VALUE!
+@@ 90 1
+dec	=DGET(A1:B7,"Height",F1:F2)	#NUM!
+@@ 92 1
+snap	=DGET(A1:B6,"V",F1:F2)	#NUM!
+@@ 94 1
+none	=DGET(A1:B6,"V",F1:F2)	#VALUE!
+@@ 96 1
+txt	=DGET(A1:B6,"V",F1:F2)	"txt"
+@@ 98 1
+blank	=DGET(A1:B6,"V",F1:F2)	#VALUE!
+
+=== DMAX
+--- !cases < DGET
+@@ 2 1
+apple	=DMAX(A1:D9,"Yield",F1:F2)	14
+@@ 4 1
+eqapple	=DMAX(A1:D9,"Yield",F1:F2)	14
+@@ 6 1
+applewild	=DMAX(A1:D9,"Yield",F1:F2)	14
+@@ 8 1
+apple_or_pear	=DMAX(A1:D9,"Yield",F1:F3)	14
+@@ 10 1
+apple_h10	=DMAX(A1:D9,"Yield",F1:G2)	14
+@@ 12 1
+range	=DMAX(A1:D9,"Yield",F1:G2)	12
+@@ 14 1
+or2	=DMAX(A1:D9,"Yield",F1:G3)	14
+@@ 16 2
+emptyrow	=DMAX(A1:D9,"Yield",F1:F2)	14
+headeronly	=DMAX(A1:D9,"Yield",F1:F1)	#VALUE!
+@@ 19 1
+num	=DMAX(A1:D9,"Yield",F1:F2)	10
+@@ 21 1
+numtext	=DMAX(A1:D9,"Yield",F1:F2)	10
+@@ 23 1
+ne	=DMAX(A1:D9,"Yield",F1:F2)	12
+@@ 25 1
+lt	=DMAX(A1:D9,"Yield",F1:F2)	14
+@@ 27 1
+gtnum	=DMAX(A1:D9,"Yield",F1:F2)	14
+@@ 29 1
+blankcrit	=DMAX(A1:D9,"Yield",F1:F2)	0
+@@ 31 1
+neblank	=DMAX(A1:D9,"Yield",F1:F2)	14
+@@ 33 1
+caseHdr	=DMAX(A1:D9,"Yield",F1:F2)	14
+@@ 35 1
+badHdr	=DMAX(A1:D9,"Yield",F1:F2)	0
+@@ 37 1
+bool	=DMAX(A1:D9,"Yield",F1:F2)	12
+@@ 39 1
+booltext	=DMAX(A1:D9,"Yield",F1:F2)	12
+@@ 41 1
+multi	=DMAX(A1:D9,"Yield",F1:G3)	14
+@@ 43 1
+emptyhdr	=DMAX(A1:D9,"Yield",F1:F2)	0
+@@ 45 1
+q	=DMAX(A1:D9,"Yield",F1:F2)	10
+@@ 47 1
+x	=DMAX(A1:D9,"Yield",F1:F2)	7
+@@ 49 1
+eqx	=DMAX(A1:D9,"Yield",F1:F2)	7
+@@ 51 18
+field-qHeightq	=DMAX(A1:D9,"Height",F1:F2)	18
+field-qheightq	=DMAX(A1:D9,"height",F1:F2)	18
+field-2	=DMAX(A1:D9,2,F1:F2)	18
+field-4	=DMAX(A1:D9,4,F1:F2)	14
+field-2d7	=DMAX(A1:D9,2.7,F1:F2)	18
+field-0	=DMAX(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DMAX(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DMAX(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DMAX(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DMAX(A1:D9,TRUE,F1:F2)	0
+field-qeqqNAq	=DMAX(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DMAX(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DMAX(A1:D9,"Tree",F1:F2)	0
+field-qAgeq	=DMAX(A1:D9,"Age",F1:F2)	20
+field-n1	=DMAX(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DMAX(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DMAX(A:D,"Yield",F1:F2)	14
+critcol	=DMAX(A1:D9,"Yield",F:F)	14
+@@ 70 1
+dbarr	=DMAX({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+@@ 72 1
+critarr	=DMAX(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+@@ 74 1
+err	=DMAX(A1:D9,"Yield",F1:F2)	#N/A
+@@ 76 1
+errother	=DMAX(A1:D9,"Yield",F1:F2)	14
+@@ 78 1
+errcrit	=DMAX(A1:D9,"Yield",F1:F2)	12
+@@ 80 1
+heightfield	=DMAX(A1:D9,"Height",F1:F2)	18
+@@ 82 1
+agefield	=DMAX(A1:D9,"Age",F1:F2)	20
+@@ 84 1
+treefield	=DMAX(A1:D9,"Tree",F1:F2)	0
+@@ 86 1
+dup	=DMAX(A1:D9,"Yield",F1:F2)	20
+@@ 88 1
+onerow	=DMAX(A1:D1,"Yield",F1:F2)	#VALUE!
+@@ 90 1
+dec	=DMAX(A1:B7,"Height",F1:F2)	2.2
+@@ 92 1
+snap	=DMAX(A1:B6,"V",F1:F2)	0.2
+@@ 94 1
+none	=DMAX(A1:B6,"V",F1:F2)	0
+@@ 96 1
+txt	=DMAX(A1:B6,"V",F1:F2)	0
+@@ 98 1
+blank	=DMAX(A1:B6,"V",F1:F2)	0
+
+=== DMIN
+--- !cases < DMAX
+@@ 2 1
+apple	=DMIN(A1:D9,"Yield",F1:F2)	6
+@@ 4 1
+eqapple	=DMIN(A1:D9,"Yield",F1:F2)	6
+@@ 6 1
+applewild	=DMIN(A1:D9,"Yield",F1:F2)	6
+@@ 8 1
+apple_or_pear	=DMIN(A1:D9,"Yield",F1:F3)	6
+@@ 10 1
+apple_h10	=DMIN(A1:D9,"Yield",F1:G2)	10
+@@ 12 1
+range	=DMIN(A1:D9,"Yield",F1:G2)	9
+@@ 14 1
+or2	=DMIN(A1:D9,"Yield",F1:G3)	6
+@@ 16 2
+emptyrow	=DMIN(A1:D9,"Yield",F1:F2)	6
+headeronly	=DMIN(A1:D9,"Yield",F1:F1)	#VALUE!
+@@ 19 1
+num	=DMIN(A1:D9,"Yield",F1:F2)	10
+@@ 21 1
+numtext	=DMIN(A1:D9,"Yield",F1:F2)	10
+@@ 23 1
+ne	=DMIN(A1:D9,"Yield",F1:F2)	7
+@@ 25 1
+lt	=DMIN(A1:D9,"Yield",F1:F2)	6
+@@ 27 1
+gtnum	=DMIN(A1:D9,"Yield",F1:F2)	9
+@@ 29 1
+blankcrit	=DMIN(A1:D9,"Yield",F1:F2)	0
+@@ 31 1
+neblank	=DMIN(A1:D9,"Yield",F1:F2)	6
+@@ 33 1
+caseHdr	=DMIN(A1:D9,"Yield",F1:F2)	6
+@@ 35 1
+badHdr	=DMIN(A1:D9,"Yield",F1:F2)	0
+@@ 37 1
+bool	=DMIN(A1:D9,"Yield",F1:F2)	12
+@@ 39 1
+booltext	=DMIN(A1:D9,"Yield",F1:F2)	12
+@@ 41 1
+multi	=DMIN(A1:D9,"Yield",F1:G3)	8
+@@ 43 1
+emptyhdr	=DMIN(A1:D9,"Yield",F1:F2)	0
+@@ 45 1
+q	=DMIN(A1:D9,"Yield",F1:F2)	8
+@@ 47 1
+x	=DMIN(A1:D9,"Yield",F1:F2)	7
+@@ 49 1
+eqx	=DMIN(A1:D9,"Yield",F1:F2)	7
+@@ 51 18
+field-qHeightq	=DMIN(A1:D9,"Height",F1:F2)	8
+field-qheightq	=DMIN(A1:D9,"height",F1:F2)	8
+field-2	=DMIN(A1:D9,2,F1:F2)	8
+field-4	=DMIN(A1:D9,4,F1:F2)	6
+field-2d7	=DMIN(A1:D9,2.7,F1:F2)	8
+field-0	=DMIN(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DMIN(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DMIN(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DMIN(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DMIN(A1:D9,TRUE,F1:F2)	0
+field-qeqqNAq	=DMIN(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DMIN(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DMIN(A1:D9,"Tree",F1:F2)	0
+field-qAgeq	=DMIN(A1:D9,"Age",F1:F2)	9
+field-n1	=DMIN(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DMIN(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DMIN(A:D,"Yield",F1:F2)	6
+critcol	=DMIN(A1:D9,"Yield",F:F)	6
+@@ 70 1
+dbarr	=DMIN({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+@@ 72 1
+critarr	=DMIN(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+@@ 74 1
+err	=DMIN(A1:D9,"Yield",F1:F2)	#N/A
+@@ 76 1
+errother	=DMIN(A1:D9,"Yield",F1:F2)	6
+@@ 78 1
+errcrit	=DMIN(A1:D9,"Yield",F1:F2)	9
+@@ 80 1
+heightfield	=DMIN(A1:D9,"Height",F1:F2)	12
+@@ 82 1
+agefield	=DMIN(A1:D9,"Age",F1:F2)	12
+@@ 84 1
+treefield	=DMIN(A1:D9,"Tree",F1:F2)	0
+@@ 86 1
+dup	=DMIN(A1:D9,"Yield",F1:F2)	12
+@@ 88 1
+onerow	=DMIN(A1:D1,"Yield",F1:F2)	#VALUE!
+@@ 90 1
+dec	=DMIN(A1:B7,"Height",F1:F2)	0.1
+@@ 92 1
+snap	=DMIN(A1:B6,"V",F1:F2)	-0.3
+@@ 94 1
+none	=DMIN(A1:B6,"V",F1:F2)	0
+@@ 96 1
+txt	=DMIN(A1:B6,"V",F1:F2)	0
+@@ 98 1
+blank	=DMIN(A1:B6,"V",F1:F2)	0
+
+=== DPRODUCT
+--- !cases
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12	F1:F2	"Tree";"Apple"
+apple	=DPRODUCT(A1:D9,"Yield",F1:F2)	70560
+:cells+	F2	"=Apple"
+eqapple	=DPRODUCT(A1:D9,"Yield",F1:F2)	840
+:cells+	F2	"App*"
+applewild	=DPRODUCT(A1:D9,"Yield",F1:F2)	70560
+:cells+	F2:F3	"Apple";"Pear"
+apple_or_pear	=DPRODUCT(A1:D9,"Yield",F1:F3)	5644800
+:cells+	G1:G2	"Height";">10"	F3\t
+apple_h10	=DPRODUCT(A1:D9,"Yield",F1:G2)	1680
+:cells+	F1:F2	"Height";">10"	G2	"<16"
+range	=DPRODUCT(A1:D9,"Yield",F1:G2)	10800
+:cells+	F1:F2	"Tree";"Apple"	G2:G3	;">12"
+or2	=DPRODUCT(A1:D9,"Yield",F1:G3)	635040
+:cells+	G1		F2		G3\t
+emptyrow	=DPRODUCT(A1:D9,"Yield",F1:F2)	50803200
+headeronly	=DPRODUCT(A1:D9,"Yield",F1:F1)	#VALUE!
+:cells+	F1:F2	"Height";12
+num	=DPRODUCT(A1:D9,"Yield",F1:F2)	10
+:cells+	F2	"12"
+numtext	=DPRODUCT(A1:D9,"Yield",F1:F2)	10
+:cells+	F1:F2	"Tree";"<>Apple"
+ne	=DPRODUCT(A1:D9,"Yield",F1:F2)	60480
+:cells+	F2	"<B"
+lt	=DPRODUCT(A1:D9,"Yield",F1:F2)	70560
+:cells+	F1:F2	"Age";">10"
+gtnum	=DPRODUCT(A1:D9,"Yield",F1:F2)	12600
+:cells+	F2	"="
+blankcrit	=DPRODUCT(A1:D9,"Yield",F1:F2)	0
+:cells+	F2	"<>"
+neblank	=DPRODUCT(A1:D9,"Yield",F1:F2)	50803200
+:cells+	F1:F2	"tree";"apple"
+caseHdr	=DPRODUCT(A1:D9,"Yield",F1:F2)	70560
+:cells+	F1:F2	"Nope";"Apple"
+badHdr	=DPRODUCT(A1:D9,"Yield",F1:F2)	0
+:cells+	F1:F2	"Age";TRUE
+bool	=DPRODUCT(A1:D9,"Yield",F1:F2)	12
+:cells+	F2	"VERDADEIRO"
+booltext	=DPRODUCT(A1:D9,"Yield",F1:F2)	12
+:cells+	F1:G3	"Tree","Age";"Apple",">10";"Pear","<10"
+multi	=DPRODUCT(A1:D9,"Yield",F1:G3)	1120
+:cells+	F1:G1	,	G2:G3	;	F3\t
+emptyhdr	=DPRODUCT(A1:D9,"Yield",F1:F2)	0
+:cells+	F1:F2	"Tree";"?ear"
+q	=DPRODUCT(A1:D9,"Yield",F1:F2)	80
+:cells+	F1:F2	"Age";"x"
+x	=DPRODUCT(A1:D9,"Yield",F1:F2)	7
+:cells+	F2	"=x"
+eqx	=DPRODUCT(A1:D9,"Yield",F1:F2)	7
+:cells+	F1:F2	"Tree";"Apple"
+field-qHeightq	=DPRODUCT(A1:D9,"Height",F1:F2)	221760
+field-qheightq	=DPRODUCT(A1:D9,"height",F1:F2)	221760
+field-2	=DPRODUCT(A1:D9,2,F1:F2)	221760
+field-4	=DPRODUCT(A1:D9,4,F1:F2)	70560
+field-2d7	=DPRODUCT(A1:D9,2.7,F1:F2)	221760
+field-0	=DPRODUCT(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DPRODUCT(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DPRODUCT(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DPRODUCT(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DPRODUCT(A1:D9,TRUE,F1:F2)	0
+field-qeqqNAq	=DPRODUCT(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DPRODUCT(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DPRODUCT(A1:D9,"Tree",F1:F2)	0
+field-qAgeq	=DPRODUCT(A1:D9,"Age",F1:F2)	2700
+field-n1	=DPRODUCT(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DPRODUCT(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DPRODUCT(A:D,"Yield",F1:F2)	70560
+critcol	=DPRODUCT(A1:D9,"Yield",F:F)	50803200
+:cells	F1:F2	"Tree";"Apple"
+dbarr	=DPRODUCT({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12
+critarr	=DPRODUCT(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+:cells+	F1:F2	"Tree";"Apple"	D2	#N/A
+err	=DPRODUCT(A1:D9,"Yield",F1:F2)	#N/A
+:cells+	D2:D3	14;#N/A
+errother	=DPRODUCT(A1:D9,"Yield",F1:F2)	70560
+:cells+	F1:F2	"Height";">10"	B2	#N/A	D3	10
+errcrit	=DPRODUCT(A1:D9,"Yield",F1:F2)	10800
+:cells+	F1:F2	"Age";">9"	B2	18
+heightfield	=DPRODUCT(A1:D9,"Height",F1:F2)	39312
+:cells+	F1	"Height"
+agefield	=DPRODUCT(A1:D9,"Age",F1:F2)	50400
+:cells+	F2	">12"
+treefield	=DPRODUCT(A1:D9,"Tree",F1:F2)	0
+:cells+	C1	"Yield"	F1:F2	"Yield";">9"
+dup	=DPRODUCT(A1:D9,"Yield",F1:F2)	50400
+:cells+	C1	"Age"	F1:F2	"Tree";"Apple"
+onerow	=DPRODUCT(A1:D1,"Yield",F1:F2)	#VALUE!
+:cells	A1:B7	"K","Height";"a",0.1;"a",0.7;"a",0.3;"b",9;"a",1.1;"a",2.2	F1:F2	"K";"a"
+dec	=DPRODUCT(A1:B7,"Height",F1:F2)	0.050820000000000004	'0,05082
+:cells+	B1	"V"	B3:B7	0.2;-0.3;"txt";;	A6:A7	"c";
+snap	=DPRODUCT(A1:B6,"V",F1:F2)	-0.006000000000000001	'-0,006
+:cells+	F2	"z"
+none	=DPRODUCT(A1:B6,"V",F1:F2)	0
+:cells+	F2	"b"
+txt	=DPRODUCT(A1:B6,"V",F1:F2)	0
+:cells+	F2	"c"
+blank	=DPRODUCT(A1:B6,"V",F1:F2)	0
+
+=== DSTDEV
+--- !cases
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12	F1:F2	"Tree";"Apple"
+apple	=DSTDEV(A1:D9,"Yield",F1:F2)	3.3466401061363027	'3,34664
+:cells+	F2	"=Apple"
+eqapple	=DSTDEV(A1:D9,"Yield",F1:F2)	4
+:cells+	F2	"App*"
+applewild	=DSTDEV(A1:D9,"Yield",F1:F2)	3.3466401061363027	'3,34664
+:cells+	F2:F3	"Apple";"Pear"
+apple_or_pear	=DSTDEV(A1:D9,"Yield",F1:F3)	2.8199966227605566	'2,819997
+:cells+	G1:G2	"Height";">10"	F3\t
+apple_h10	=DSTDEV(A1:D9,"Yield",F1:G2)	2
+:cells+	F1:F2	"Height";">10"	G2	"<16"
+range	=DSTDEV(A1:D9,"Yield",F1:G2)	1.2583057392117916	'1,258306
+:cells+	F1:F2	"Tree";"Apple"	G2:G3	;">12"
+or2	=DSTDEV(A1:D9,"Yield",F1:G3)	3.011090610836325	'3,011091
+:cells+	G1		F2		G3\t
+emptyrow	=DSTDEV(A1:D9,"Yield",F1:F2)	2.6186146828319083	'2,618615
+headeronly	=DSTDEV(A1:D9,"Yield",F1:F1)	#VALUE!
+:cells+	F1:F2	"Height";12
+num	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"12"
+numtext	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Tree";"<>Apple"
+ne	=DSTDEV(A1:D9,"Yield",F1:F2)	1.9235384061671352	'1,923538
+:cells+	F2	"<B"
+lt	=DSTDEV(A1:D9,"Yield",F1:F2)	3.3466401061363027	'3,34664
+:cells+	F1:F2	"Age";">10"
+gtnum	=DSTDEV(A1:D9,"Yield",F1:F2)	2.217355782608345	'2,217356
+:cells+	F2	"="
+blankcrit	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"<>"
+neblank	=DSTDEV(A1:D9,"Yield",F1:F2)	2.6186146828319083	'2,618615
+:cells+	F1:F2	"tree";"apple"
+caseHdr	=DSTDEV(A1:D9,"Yield",F1:F2)	3.3466401061363027	'3,34664
+:cells+	F1:F2	"Nope";"Apple"
+badHdr	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Age";TRUE
+bool	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"VERDADEIRO"
+booltext	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:G3	"Tree","Age";"Apple",">10";"Pear","<10"
+multi	=DSTDEV(A1:D9,"Yield",F1:G3)	3.055050463303895	'3,05505
+:cells+	F1:G1	,	G2:G3	;	F3\t
+emptyhdr	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Tree";"?ear"
+q	=DSTDEV(A1:D9,"Yield",F1:F2)	1.4142135623730951	'1,414214
+:cells+	F1:F2	"Age";"x"
+x	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"=x"
+eqx	=DSTDEV(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Tree";"Apple"
+field-qHeightq	=DSTDEV(A1:D9,"Height",F1:F2)	3.898717737923584	'3,898718
+field-qheightq	=DSTDEV(A1:D9,"height",F1:F2)	3.898717737923584	'3,898718
+field-2	=DSTDEV(A1:D9,2,F1:F2)	3.898717737923584	'3,898718
+field-4	=DSTDEV(A1:D9,4,F1:F2)	3.3466401061363027	'3,34664
+field-2d7	=DSTDEV(A1:D9,2.7,F1:F2)	3.898717737923584	'3,898718
+field-0	=DSTDEV(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DSTDEV(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DSTDEV(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DSTDEV(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DSTDEV(A1:D9,TRUE,F1:F2)	#DIV/0!
+field-qeqqNAq	=DSTDEV(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DSTDEV(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DSTDEV(A1:D9,"Tree",F1:F2)	#DIV/0!
+field-qAgeq	=DSTDEV(A1:D9,"Age",F1:F2)	5.5075705472861	'5,507571
+field-n1	=DSTDEV(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DSTDEV(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DSTDEV(A:D,"Yield",F1:F2)	3.3466401061363027	'3,34664
+critcol	=DSTDEV(A1:D9,"Yield",F:F)	2.6186146828319083	'2,618615
+:cells	F1:F2	"Tree";"Apple"
+dbarr	=DSTDEV({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12
+critarr	=DSTDEV(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+:cells+	F1:F2	"Tree";"Apple"	D2	#N/A
+err	=DSTDEV(A1:D9,"Yield",F1:F2)	#N/A
+:cells+	D2:D3	14;#N/A
+errother	=DSTDEV(A1:D9,"Yield",F1:F2)	3.3466401061363027	'3,34664
+:cells+	F1:F2	"Height";">10"	B2	#N/A	D3	10
+errcrit	=DSTDEV(A1:D9,"Yield",F1:F2)	1.2583057392117916	'1,258306
+:cells+	F1:F2	"Age";">9"	B2	18
+heightfield	=DSTDEV(A1:D9,"Height",F1:F2)	2.6299556396765835	'2,629956
+:cells+	F1	"Height"
+agefield	=DSTDEV(A1:D9,"Age",F1:F2)	3.4034296427770228	'3,40343
+:cells+	F2	">12"
+treefield	=DSTDEV(A1:D9,"Tree",F1:F2)	#DIV/0!
+:cells+	C1	"Yield"	F1:F2	"Yield";">9"
+dup	=DSTDEV(A1:D9,"Yield",F1:F2)	3.4034296427770228	'3,40343
+:cells+	C1	"Age"	F1:F2	"Tree";"Apple"
+onerow	=DSTDEV(A1:D1,"Yield",F1:F2)	#VALUE!
+:cells	A1:B7	"K","Height";"a",0.1;"a",0.7;"a",0.3;"b",9;"a",1.1;"a",2.2	F1:F2	"K";"a"
+dec	=DSTDEV(A1:B7,"Height",F1:F2)	0.8318653737234168	'0,831865
+:cells+	B1	"V"	B3:B7	0.2;-0.3;"txt";;	A6:A7	"c";
+snap	=DSTDEV(A1:B6,"V",F1:F2)	0.2645751311064591	'0,264575
+:cells+	F2	"z"
+none	=DSTDEV(A1:B6,"V",F1:F2)	#DIV/0!
+:cells+	F2	"b"
+txt	=DSTDEV(A1:B6,"V",F1:F2)	#DIV/0!
+:cells+	F2	"c"
+blank	=DSTDEV(A1:B6,"V",F1:F2)	#DIV/0!
+
+=== DSTDEVP
+--- !cases
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12	F1:F2	"Tree";"Apple"
+apple	=DSTDEVP(A1:D9,"Yield",F1:F2)	2.9933259094191533	'2,993326
+:cells+	F2	"=Apple"
+eqapple	=DSTDEVP(A1:D9,"Yield",F1:F2)	3.265986323710904	'3,265986
+:cells+	F2	"App*"
+applewild	=DSTDEVP(A1:D9,"Yield",F1:F2)	2.9933259094191533	'2,993326
+:cells+	F2:F3	"Apple";"Pear"
+apple_or_pear	=DSTDEVP(A1:D9,"Yield",F1:F3)	2.610809554642438	'2,61081
+:cells+	G1:G2	"Height";">10"	F3\t
+apple_h10	=DSTDEVP(A1:D9,"Yield",F1:G2)	1.632993161855452	'1,632993
+:cells+	F1:F2	"Height";">10"	G2	"<16"
+range	=DSTDEVP(A1:D9,"Yield",F1:G2)	1.0897247358851685	'1,089725
+:cells+	F1:F2	"Tree";"Apple"	G2:G3	;">12"
+or2	=DSTDEVP(A1:D9,"Yield",F1:G3)	2.748737083745107	'2,748737
+:cells+	G1		F2		G3\t
+emptyrow	=DSTDEVP(A1:D9,"Yield",F1:F2)	2.449489742783178	'2,44949
+headeronly	=DSTDEVP(A1:D9,"Yield",F1:F1)	#VALUE!
+:cells+	F1:F2	"Height";12
+num	=DSTDEVP(A1:D9,"Yield",F1:F2)	0
+:cells+	F2	"12"
+numtext	=DSTDEVP(A1:D9,"Yield",F1:F2)	0
+:cells+	F1:F2	"Tree";"<>Apple"
+ne	=DSTDEVP(A1:D9,"Yield",F1:F2)	1.7204650534085253	'1,720465
+:cells+	F2	"<B"
+lt	=DSTDEVP(A1:D9,"Yield",F1:F2)	2.9933259094191533	'2,993326
+:cells+	F1:F2	"Age";">10"
+gtnum	=DSTDEVP(A1:D9,"Yield",F1:F2)	1.920286436967152	'1,920286
+:cells+	F2	"="
+blankcrit	=DSTDEVP(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"<>"
+neblank	=DSTDEVP(A1:D9,"Yield",F1:F2)	2.449489742783178	'2,44949
+:cells+	F1:F2	"tree";"apple"
+caseHdr	=DSTDEVP(A1:D9,"Yield",F1:F2)	2.9933259094191533	'2,993326
+:cells+	F1:F2	"Nope";"Apple"
+badHdr	=DSTDEVP(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Age";TRUE
+bool	=DSTDEVP(A1:D9,"Yield",F1:F2)	0
+:cells+	F2	"VERDADEIRO"
+booltext	=DSTDEVP(A1:D9,"Yield",F1:F2)	0
+:cells+	F1:G3	"Tree","Age";"Apple",">10";"Pear","<10"
+multi	=DSTDEVP(A1:D9,"Yield",F1:G3)	2.494438257849294	'2,494438
+:cells+	F1:G1	,	G2:G3	;	F3\t
+emptyhdr	=DSTDEVP(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Tree";"?ear"
+q	=DSTDEVP(A1:D9,"Yield",F1:F2)	1
+:cells+	F1:F2	"Age";"x"
+x	=DSTDEVP(A1:D9,"Yield",F1:F2)	0
+:cells+	F2	"=x"
+eqx	=DSTDEVP(A1:D9,"Yield",F1:F2)	0
+:cells+	F1:F2	"Tree";"Apple"
+field-qHeightq	=DSTDEVP(A1:D9,"Height",F1:F2)	3.4871191548325386	'3,487119
+field-qheightq	=DSTDEVP(A1:D9,"height",F1:F2)	3.4871191548325386	'3,487119
+field-2	=DSTDEVP(A1:D9,2,F1:F2)	3.4871191548325386	'3,487119
+field-4	=DSTDEVP(A1:D9,4,F1:F2)	2.9933259094191533	'2,993326
+field-2d7	=DSTDEVP(A1:D9,2.7,F1:F2)	3.4871191548325386	'3,487119
+field-0	=DSTDEVP(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DSTDEVP(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DSTDEVP(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DSTDEVP(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DSTDEVP(A1:D9,TRUE,F1:F2)	#DIV/0!
+field-qeqqNAq	=DSTDEVP(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DSTDEVP(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DSTDEVP(A1:D9,"Tree",F1:F2)	#DIV/0!
+field-qAgeq	=DSTDEVP(A1:D9,"Age",F1:F2)	4.496912521077347	'4,496913
+field-n1	=DSTDEVP(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DSTDEVP(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DSTDEVP(A:D,"Yield",F1:F2)	2.9933259094191533	'2,993326
+critcol	=DSTDEVP(A1:D9,"Yield",F:F)	2.449489742783178	'2,44949
+:cells	F1:F2	"Tree";"Apple"
+dbarr	=DSTDEVP({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12
+critarr	=DSTDEVP(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+:cells+	F1:F2	"Tree";"Apple"	D2	#N/A
+err	=DSTDEVP(A1:D9,"Yield",F1:F2)	#N/A
+:cells+	D2:D3	14;#N/A
+errother	=DSTDEVP(A1:D9,"Yield",F1:F2)	2.9933259094191533	'2,993326
+:cells+	F1:F2	"Height";">10"	B2	#N/A	D3	10
+errcrit	=DSTDEVP(A1:D9,"Yield",F1:F2)	1.0897247358851685	'1,089725
+:cells+	F1:F2	"Age";">9"	B2	18
+heightfield	=DSTDEVP(A1:D9,"Height",F1:F2)	2.277608394786075	'2,277608
+:cells+	F1	"Height"
+agefield	=DSTDEVP(A1:D9,"Age",F1:F2)	2.947456530637899	'2,947457
+:cells+	F2	">12"
+treefield	=DSTDEVP(A1:D9,"Tree",F1:F2)	#DIV/0!
+:cells+	C1	"Yield"	F1:F2	"Yield";">9"
+dup	=DSTDEVP(A1:D9,"Yield",F1:F2)	2.947456530637899	'2,947457
+:cells+	C1	"Age"	F1:F2	"Tree";"Apple"
+onerow	=DSTDEVP(A1:D1,"Yield",F1:F2)	#VALUE!
+:cells	A1:B7	"K","Height";"a",0.1;"a",0.7;"a",0.3;"b",9;"a",1.1;"a",2.2	F1:F2	"K";"a"
+dec	=DSTDEVP(A1:B7,"Height",F1:F2)	0.744043009509531	'0,744043
+
+=== DVAR
+--- !cases
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12	F1:F2	"Tree";"Apple"
+apple	=DVAR(A1:D9,"Yield",F1:F2)	11.200000000000003	'11,2
+:cells+	F2	"=Apple"
+eqapple	=DVAR(A1:D9,"Yield",F1:F2)	16
+:cells+	F2	"App*"
+applewild	=DVAR(A1:D9,"Yield",F1:F2)	11.200000000000003	'11,2
+:cells+	F2:F3	"Apple";"Pear"
+apple_or_pear	=DVAR(A1:D9,"Yield",F1:F3)	7.952380952380945	'7,952381
+:cells+	G1:G2	"Height";">10"	F3\t
+apple_h10	=DVAR(A1:D9,"Yield",F1:G2)	4
+:cells+	F1:F2	"Height";">10"	G2	"<16"
+range	=DVAR(A1:D9,"Yield",F1:G2)	1.5833333333333333	'1,583333
+:cells+	F1:F2	"Tree";"Apple"	G2:G3	;">12"
+or2	=DVAR(A1:D9,"Yield",F1:G3)	9.066666666666674	'9,066667
+:cells+	G1		F2		G3\t
+emptyrow	=DVAR(A1:D9,"Yield",F1:F2)	6.857142857142857	'6,857143
+headeronly	=DVAR(A1:D9,"Yield",F1:F1)	#VALUE!
+:cells+	F1:F2	"Height";12
+num	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"12"
+numtext	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Tree";"<>Apple"
+ne	=DVAR(A1:D9,"Yield",F1:F2)	3.700000000000003	'3,7
+:cells+	F2	"<B"
+lt	=DVAR(A1:D9,"Yield",F1:F2)	11.200000000000003	'11,2
+:cells+	F1:F2	"Age";">10"
+gtnum	=DVAR(A1:D9,"Yield",F1:F2)	4.916666666666667	'4,916667
+:cells+	F2	"="
+blankcrit	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"<>"
+neblank	=DVAR(A1:D9,"Yield",F1:F2)	6.857142857142857	'6,857143
+:cells+	F1:F2	"tree";"apple"
+caseHdr	=DVAR(A1:D9,"Yield",F1:F2)	11.200000000000003	'11,2
+:cells+	F1:F2	"Nope";"Apple"
+badHdr	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Age";TRUE
+bool	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"VERDADEIRO"
+booltext	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:G3	"Tree","Age";"Apple",">10";"Pear","<10"
+multi	=DVAR(A1:D9,"Yield",F1:G3)	9.333333333333343	'9,333333
+:cells+	F1:G1	,	G2:G3	;	F3\t
+emptyhdr	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Tree";"?ear"
+q	=DVAR(A1:D9,"Yield",F1:F2)	2
+:cells+	F1:F2	"Age";"x"
+x	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F2	"=x"
+eqx	=DVAR(A1:D9,"Yield",F1:F2)	#DIV/0!
+:cells+	F1:F2	"Tree";"Apple"
+field-qHeightq	=DVAR(A1:D9,"Height",F1:F2)	15.199999999999989	'15,2
+field-qheightq	=DVAR(A1:D9,"height",F1:F2)	15.199999999999989	'15,2
+field-2	=DVAR(A1:D9,2,F1:F2)	15.199999999999989	'15,2
+field-4	=DVAR(A1:D9,4,F1:F2)	11.200000000000003	'11,2
+field-2d7	=DVAR(A1:D9,2.7,F1:F2)	15.199999999999989	'15,2
+field-0	=DVAR(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DVAR(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DVAR(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DVAR(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DVAR(A1:D9,TRUE,F1:F2)	#DIV/0!
+field-qeqqNAq	=DVAR(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DVAR(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DVAR(A1:D9,"Tree",F1:F2)	#DIV/0!
+field-qAgeq	=DVAR(A1:D9,"Age",F1:F2)	30.333333333333314	'30,33333
+field-n1	=DVAR(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DVAR(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DVAR(A:D,"Yield",F1:F2)	11.200000000000003	'11,2
+critcol	=DVAR(A1:D9,"Yield",F:F)	6.857142857142857	'6,857143
+:cells	F1:F2	"Tree";"Apple"
+dbarr	=DVAR({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+:cells	A1:D9	"Tree","Height","Age","Yield";"Apple",18,20,14;"Pear",12,12,10;"Cherry",13,14,9;"Apple",14,15,10;"Pear",9,8,8;"Apple",8,9,6;"apple pie",10,"x",7;"Applesauce",11,TRUE,12
+critarr	=DVAR(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+:cells+	F1:F2	"Tree";"Apple"	D2	#N/A
+err	=DVAR(A1:D9,"Yield",F1:F2)	#N/A
+:cells+	D2:D3	14;#N/A
+errother	=DVAR(A1:D9,"Yield",F1:F2)	11.200000000000003	'11,2
+:cells+	F1:F2	"Height";">10"	B2	#N/A	D3	10
+errcrit	=DVAR(A1:D9,"Yield",F1:F2)	1.5833333333333333	'1,583333
+:cells+	F1:F2	"Age";">9"	B2	18
+heightfield	=DVAR(A1:D9,"Height",F1:F2)	6.916666666666667	'6,916667
+:cells+	F1	"Height"
+agefield	=DVAR(A1:D9,"Age",F1:F2)	11.583333333333334	'11,58333
+:cells+	F2	">12"
+treefield	=DVAR(A1:D9,"Tree",F1:F2)	#DIV/0!
+:cells+	C1	"Yield"	F1:F2	"Yield";">9"
+dup	=DVAR(A1:D9,"Yield",F1:F2)	11.583333333333334	'11,58333
+:cells+	C1	"Age"	F1:F2	"Tree";"Apple"
+onerow	=DVAR(A1:D1,"Yield",F1:F2)	#VALUE!
+:cells	A1:B7	"K","Height";"a",0.1;"a",0.7;"a",0.3;"b",9;"a",1.1;"a",2.2	F1:F2	"K";"a"
+dec	=DVAR(A1:B7,"Height",F1:F2)	0.692
+:cells+	B1	"V"	B3:B7	0.2;-0.3;"txt";;	A6:A7	"c";
+snap	=DVAR(A1:B6,"V",F1:F2)	0.07
+:cells+	F2	"z"
+none	=DVAR(A1:B6,"V",F1:F2)	#DIV/0!
+:cells+	F2	"b"
+txt	=DVAR(A1:B6,"V",F1:F2)	#DIV/0!
+:cells+	F2	"c"
+blank	=DVAR(A1:B6,"V",F1:F2)	#DIV/0!
+
+=== DVARP
+--- !cases < DVAR
+@@ 2 1
+apple	=DVARP(A1:D9,"Yield",F1:F2)	8.96
+@@ 4 1
+eqapple	=DVARP(A1:D9,"Yield",F1:F2)	10.666666666666666	'10,66667
+@@ 6 1
+applewild	=DVARP(A1:D9,"Yield",F1:F2)	8.96
+@@ 8 1
+apple_or_pear	=DVARP(A1:D9,"Yield",F1:F3)	6.816326530612245	'6,816327
+@@ 10 1
+apple_h10	=DVARP(A1:D9,"Yield",F1:G2)	2.6666666666666665	'2,666667
+@@ 12 1
+range	=DVARP(A1:D9,"Yield",F1:G2)	1.1875
+@@ 14 1
+or2	=DVARP(A1:D9,"Yield",F1:G3)	7.555555555555555	'7,555556
+@@ 16 2
+emptyrow	=DVARP(A1:D9,"Yield",F1:F2)	6
+headeronly	=DVARP(A1:D9,"Yield",F1:F1)	#VALUE!
+@@ 19 1
+num	=DVARP(A1:D9,"Yield",F1:F2)	0
+@@ 21 1
+numtext	=DVARP(A1:D9,"Yield",F1:F2)	0
+@@ 23 1
+ne	=DVARP(A1:D9,"Yield",F1:F2)	2.96
+@@ 25 1
+lt	=DVARP(A1:D9,"Yield",F1:F2)	8.96
+@@ 27 1
+gtnum	=DVARP(A1:D9,"Yield",F1:F2)	3.6875
+@@ 29 1
+blankcrit	=DVARP(A1:D9,"Yield",F1:F2)	#DIV/0!
+@@ 31 1
+neblank	=DVARP(A1:D9,"Yield",F1:F2)	6
+@@ 33 1
+caseHdr	=DVARP(A1:D9,"Yield",F1:F2)	8.96
+@@ 35 1
+badHdr	=DVARP(A1:D9,"Yield",F1:F2)	#DIV/0!
+@@ 37 1
+bool	=DVARP(A1:D9,"Yield",F1:F2)	0
+@@ 39 1
+booltext	=DVARP(A1:D9,"Yield",F1:F2)	0
+@@ 41 1
+multi	=DVARP(A1:D9,"Yield",F1:G3)	6.222222222222222	'6,222222
+@@ 43 1
+emptyhdr	=DVARP(A1:D9,"Yield",F1:F2)	#DIV/0!
+@@ 45 1
+q	=DVARP(A1:D9,"Yield",F1:F2)	1
+@@ 47 1
+x	=DVARP(A1:D9,"Yield",F1:F2)	0
+@@ 49 1
+eqx	=DVARP(A1:D9,"Yield",F1:F2)	0
+@@ 51 18
+field-qHeightq	=DVARP(A1:D9,"Height",F1:F2)	12.16
+field-qheightq	=DVARP(A1:D9,"height",F1:F2)	12.16
+field-2	=DVARP(A1:D9,2,F1:F2)	12.16
+field-4	=DVARP(A1:D9,4,F1:F2)	8.96
+field-2d7	=DVARP(A1:D9,2.7,F1:F2)	12.16
+field-0	=DVARP(A1:D9,0,F1:F2)	#VALUE!
+field-5	=DVARP(A1:D9,5,F1:F2)	#VALUE!
+field-qNopeq	=DVARP(A1:D9,"Nope",F1:F2)	#VALUE!
+field-qsqq2q	=DVARP(A1:D9,"2",F1:F2)	#VALUE!
+field-true	=DVARP(A1:D9,TRUE,F1:F2)	#DIV/0!
+field-qeqqNAq	=DVARP(A1:D9,#N/A,F1:F2)	#N/A
+field-qomitqtrue	=DVARP(A1:D9,,F1:F2)	#VALUE!
+field-qTreeq	=DVARP(A1:D9,"Tree",F1:F2)	#DIV/0!
+field-qAgeq	=DVARP(A1:D9,"Age",F1:F2)	20.22222222222222	'20,22222
+field-n1	=DVARP(A1:D9,-1,F1:F2)	#VALUE!
+field-null	=DVARP(A1:D9,,F1:F2)	#VALUE!
+dbcol	=DVARP(A:D,"Yield",F1:F2)	8.96
+critcol	=DVARP(A1:D9,"Yield",F:F)	6
+@@ 70 1
+dbarr	=DVARP({"Tree","Yield";"Apple",5;"Pear",7},"Yield",F1:F2)	refused
+@@ 72 1
+critarr	=DVARP(A1:D9,"Yield",{"Tree";"Apple"})	{#VALUE!;#VALUE!}
+@@ 74 1
+err	=DVARP(A1:D9,"Yield",F1:F2)	#N/A
+@@ 76 1
+errother	=DVARP(A1:D9,"Yield",F1:F2)	8.96
+@@ 78 1
+errcrit	=DVARP(A1:D9,"Yield",F1:F2)	1.1875
+@@ 80 1
+heightfield	=DVARP(A1:D9,"Height",F1:F2)	5.1875
+@@ 82 1
+agefield	=DVARP(A1:D9,"Age",F1:F2)	8.6875
+@@ 84 1
+treefield	=DVARP(A1:D9,"Tree",F1:F2)	#DIV/0!
+@@ 86 1
+dup	=DVARP(A1:D9,"Yield",F1:F2)	8.6875
+@@ 88 1
+onerow	=DVARP(A1:D1,"Yield",F1:F2)	#VALUE!
+@@ 90 9
+dec	=DVARP(A1:B7,"Height",F1:F2)	0.5536

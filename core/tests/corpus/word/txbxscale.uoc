@@ -1,0 +1,286 @@
+uo-corpus 1
+
+=== ts-grupo
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Corpo do grupo</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658270" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:posOffset>1016000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>3810000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="3810000" cy="1016000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="30" name="obj30"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:wgp xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:cNvGrpSpPr/>
+<wpg:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="3810000" cy="1016000"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="3810000" cy="1016000"/>
+</a:xfrm>
+</wpg:grpSpPr>
+<wps:wsp>
+<wps:cNvPr id="31" name="f31"/>
+<wps:cNvSpPr/>
+<wps:spPr>
+@+ 30 3
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="EEEEEE"/>
+</a:solidFill>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0"/>
+</wps:wsp>
+<wps:wsp>
+<wps:cNvPr id="32" name="f32"/>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="127000" y="127000"/>
+<a:ext cx="3556000" cy="762000"/>
+@+ 44 4
+<a:noFill/>
+@+ 51 4
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Caixa grupo frente escala cem normal</w:t>
+@+ 7 4
+<w:rPr>
+<w:w w:val="90"/>
+</w:rPr>
+<w:t xml:space="preserve">Caixa grupo frente escala noventa estreita</w:t>
+@+ 78 5
+<w:w w:val="120"/>
+</w:rPr>
+<w:t xml:space="preserve">Caixa grupo frente escala cento e vinte larga</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+@+ 55 2
+</wpg:wgp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658280" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@+ 13 5
+<wp:posOffset>5715000</wp:posOffset>
+@+ 19 4
+<wp:docPr id="40" name="obj40"/>
+@+ 24 14
+<wps:cNvPr id="41" name="f41"/>
+@+ 39 19
+<wps:cNvPr id="42" name="f42"/>
+@+ 59 18
+<w:t xml:space="preserve">Caixa grupo atras escala cem normal</w:t>
+@+ 78 7
+<w:t xml:space="preserve">Caixa grupo atras escala noventa estreita</w:t>
+@+ 86 7
+<w:t xml:space="preserve">Caixa grupo atras escala cento e vinte larga</w:t>
+@+ 94 13
+<w:t xml:space="preserve">Ancora dos grupos</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 470.35 90.02 271.52 11.04 Caixagrupoatrasescalacemnormal
+l 81.12 85.1 161.25 = Corpodogrupo
+l 93.86 = 177.21 = Ancoradosgrupos
+l 320.33 90.02 275.26 = Caixagrupofrenteescalacemnormal
+o path 80 450 380 530 EEEEEE
+o image 90 459.96 369.96 519.96
+o path 90.5 474.96 272.22 485.32
+o path 90.66 487.56 346.77 497.92
+o path 80 300 380 380 EEEEEE
+o image 90 309.96 369.96 369.96
+o path 90.5 324.96 275.46 335.32
+o path 90.66 337.56 351.33 347.92
+
+=== ts-linha
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-grupo
+@@ 6 1
+<w:t xml:space="preserve">Antes das caixas em linha</w:t>
+@@ 12 9
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="3810000" cy="762000"/>
+@@ 22 2
+<wp:docPr id="50" name="obj50"/>
+@@ 26 11
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+@@ 38 2
+<wps:cNvPr id="51" name="f51"/>
+<wps:cNvSpPr txBox="1"/>
+@@ 43 1
+<a:ext cx="3810000" cy="762000"/>
+@@ 55 18
+@@ 77 1
+<w:t xml:space="preserve">Caixa linha escala cem normal</w:t>
+@@ 85 1
+<w:t xml:space="preserve">Caixa linha escala noventa estreita</w:t>
+@@ 93 1
+<w:t xml:space="preserve">Caixa linha escala cento e vinte larga</w:t>
+@@ 100 1
+@@ 103 1
+</wp:inline>
+@@ 106 0
+</w:p>
+<w:p>
+@@ 108 8
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+@@ 118 2
+<wp:docPr id="60" name="obj60"/>
+@@ 134 1
+<wps:cNvPr id="61" name="f61"/>
+@@ 154 1
+<wps:cNvPr id="62" name="f62"/>
+@@ 173 1
+<w:t xml:space="preserve">Caixa linha grupo escala cem normal</w:t>
+@@ 181 1
+<w:t xml:space="preserve">Caixa linha grupo escala noventa estreita</w:t>
+@@ 189 1
+<w:t xml:space="preserve">Caixa linha grupo escala cento e vinte larga</w:t>
+@@ 199 1
+</wp:inline>
+@@ 202 0
+</w:p>
+<w:p>
+@@ 203 1
+<w:t xml:space="preserve">Depois das caixas em linha</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 212.42 11.04 Antesdascaixasemlinha
+l 233.78 = 218.54 = Depoisdascaixasemlinha
+l 93.86 = 234.25 = Caixalinhaescalacemnormal
+l 106.46 = 237.67 = Caixalinhaescalanoventaestreita
+l 119.18 = 303.12 = Caixalinhaescalacentoevintelarga
+l 163.82 95.06 275.4 = Caixalinhagrupoescalacemnormal
+o path 85.05 83.5 385.05 143.5 EEEEEE
+o path = 143.5 = 223.5 =
+o image 95.04 153.48 375 213.48
+o path 95.54 168.48 276.06 178.84
+o path 95.7 181.08 350.37 191.44
+
+=== ts-solta
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ts-grupo
+@@ 6 1
+<w:t xml:space="preserve">Corpo escala cem normal</w:t>
+@@ 11 0
+@+ 178 3
+<w:t xml:space="preserve">Corpo escala noventa estreita</w:t>
+@+ 182 4
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658250" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 20 1
+<wp:extent cx="3810000" cy="762000"/>
+@@ 23 1
+<wp:docPr id="10" name="obj10"/>
+@@ 26 11
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+@@ 38 2
+<wps:cNvPr id="11" name="f11"/>
+<wps:cNvSpPr txBox="1"/>
+@@ 43 1
+<a:ext cx="3810000" cy="762000"/>
+@@ 55 18
+@@ 77 1
+<w:t xml:space="preserve">Caixa frente escala cem normal</w:t>
+@@ 85 1
+<w:t xml:space="preserve">Caixa frente escala noventa estreita</w:t>
+@@ 93 1
+<w:t xml:space="preserve">Caixa frente escala cento e vinte larga</w:t>
+@@ 100 1
+@@ 108 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658260" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 114 1
+<wp:posOffset>5334000</wp:posOffset>
+@@ 116 1
+<wp:extent cx="3810000" cy="762000"/>
+@@ 119 1
+<wp:docPr id="20" name="obj20"/>
+@@ 122 11
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+@@ 134 2
+<wps:cNvPr id="21" name="f21"/>
+<wps:cNvSpPr txBox="1"/>
+@@ 139 1
+<a:ext cx="3810000" cy="762000"/>
+@@ 151 18
+@@ 173 1
+<w:t xml:space="preserve">Caixa atras escala cem normal</w:t>
+@@ 181 1
+<w:t xml:space="preserve">Caixa atras escala noventa estreita</w:t>
+@@ 189 1
+<w:t xml:space="preserve">Caixa atras escala cento e vinte larga</w:t>
+@@ 196 1
+@@ 203 1
+<w:t xml:space="preserve">Ancora das caixas</w:t>
+--- !office
+look
+page 595.32 841.92
+l 430.37 80.06 230.38 11.04 Caixaatrasescalacemnormal
+l 442.99 = 233.71 = Caixaatrasescalanoventaestreita
+l 455.71 = 299.53 = Caixaatrasescalacentoevintelarga
+l 81.12 85.1 209.66 = Corpoescalacemnormal
+l 93.86 = 215.75 = Corpoescalanoventaestreita
+l 106.46 = 174.68 = Ancoradascaixas
+l 310.37 80.06 234.11 = Caixafrenteescalacemnormal
+l 322.97 = 237.05 = Caixafrenteescalanoventaestreita
+l 335.69 = 303.94 = Caixafrenteescalacentoevintelarga
+o path 80 420 380 480 EEEEEE
+o path = 300 = 360 =

@@ -1,0 +1,789 @@
+uo-corpus 1
+
+=== tdend-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < @document.xml-2
+@@ 6 310
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8400"/>
+</w:tabs>
+@@ 320 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 323 1
+<w:t xml:space="preserve">U LBZBBE VF URT AEXFC FOGBFMBXGM ITFU</w:t>
+@@ 325 7
+@@ 334 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 337 1
+<w:tab/>
+@@ 339 7
+@@ 348 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 351 1
+<w:t xml:space="preserve">7</w:t>
+@@ 356 2
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8400"/>
+</w:tabs>
+@@ 362 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 365 1
+<w:t xml:space="preserve">xjf dupfn buzhtei u mvaj orq rtuvc</w:t>
+@@ 367 7
+@@ 376 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 379 1
+<w:tab/>
+@@ 381 7
+@@ 390 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 393 1
+<w:t xml:space="preserve">7</w:t>
+@@ 398 2
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8400"/>
+</w:tabs>
+@@ 404 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 407 1
+<w:t xml:space="preserve">pp cãirb jj vhmstdio nqzfut</w:t>
+@@ 409 7
+@@ 418 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 421 1
+<w:tab/>
+@@ 423 7
+@@ 432 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 435 1
+<w:t xml:space="preserve">7</w:t>
+@@ 440 2
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8400"/>
+</w:tabs>
+@@ 446 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 449 1
+<w:t xml:space="preserve">TININJ BPRJçORX MMSUZ õDçEU JZUJ IV</w:t>
+@@ 451 7
+@@ 460 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 463 1
+<w:tab/>
+@@ 465 7
+@@ 474 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 477 1
+<w:t xml:space="preserve">7</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 504.7 11.04 ULBZBBEVFURTAEXFCFOGBFMBXGMITFU....................................................7
+l 93.86 = = = xjfdupfnbuzhteiumvajorqrtuvc...............................................................................7
+l 106.46 = = = ppcãirbjjvhmstdionqzfut...........................................................................................7
+l 119.18 = = = TININJBPRJçORXMMSUZõDçEUJZUJIV.............................................................7
+
+=== tdend-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tdend-c11
+@@ 17 1
+<w:t xml:space="preserve">cfmprqmhr xéoepthhl huuz</w:t>
+@@ 49 1
+<w:t xml:space="preserve">OMUOFL UAFVOSOEN JHGIEND PJ</w:t>
+@@ 81 1
+<w:t xml:space="preserve">LEVPJS GRGJNXU GFHJHCD EZFRZãX GMFFGRUTa</w:t>
+@@ 113 1
+<w:t xml:space="preserve">FEZRFZS F DSCIHN CFVN LBAa</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 504.7 11.04 cfmprqmhrxéoepthhlhuuz.........................................................................................7
+l 93.86 = = = OMUOFLUAFVOSOENJHGIENDPJ.......................................................................7
+l 106.46 = = = LEVPJSGRGJNXUGFHJHCDEZFRZãXGMFFGRUTa..........................................7
+l 119.18 = = = FEZRFZSFDSCIHNCFVNLBAa..............................................................................7
+
+=== tdend-fonts
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tdend-c14
+@@ 17 1
+<w:t xml:space="preserve">RX TDGçB çRLDDATPB SG SV</w:t>
+@@ 49 1
+<w:t xml:space="preserve">MHTFSRD RH BSI DP óXOM OPPUa</w:t>
+@@ 81 1
+<w:t xml:space="preserve">BíLDSFTUA SEIN ZSZDNHVCa</w:t>
+@@ 113 1
+<w:t xml:space="preserve">ldodlnxmxg pgsa dpzn bn neflatcneg hulãmbb</w:t>
+@@ 126 0
+@+ 94 19
+<w:t xml:space="preserve">ila Úridm msbnbrtxi Ãfrja qr ln bp</w:t>
+@+ 82 30
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">aÚ fvava dútauÁoecx ithbshbn vjltg</w:t>
+@+ 122 6
+<w:b/>
+@+ 120 8
+<w:b/>
+@+ 96 16
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">aõbuhéheãe cdnztzcdni gzlfq vcndps vf sdcdov</w:t>
+@+ 122 6
+<w:b/>
+@+ 120 8
+<w:b/>
+@+ 96 16
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">RBã S LÇç ZRHMSASXa</w:t>
+@+ 122 6
+<w:b/>
+@+ 120 8
+<w:b/>
+@+ 96 16
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">IUJSáGJ UMG NSFJUGJõA U FT JU BP FSLGNI</w:t>
+@+ 122 6
+<w:b/>
+@+ 120 8
+<w:b/>
+@+ 96 16
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">UVCVN HPCAFMVV NMX Uá RFFENXXD O G</w:t>
+@+ 122 6
+<w:b/>
+@+ 120 8
+<w:b/>
+@+ 96 14
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">JICB MATVNSSCCV Xç</w:t>
+@+ 122 4
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 6
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 14
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">lgfu avuphifsu gtgdbfzuma</w:t>
+@+ 122 4
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 6
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 14
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">qcllmqo thtu lfdb pcpvvqod gmÃúcpfxjh ml</w:t>
+@+ 122 4
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 6
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 14
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">TNG EDPXBNZP JME SHBXç BTRBFCa</w:t>
+@+ 122 4
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 6
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 14
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">IVB MRXVõA DNJTXB CRBIUPé GSDEGVXZVV E O</w:t>
+@+ 122 4
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 6
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 13
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">qnmsi godufzdÉ m nzcioe sq sshlf he sggf</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 5
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 13
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">ehv cd mqabg aagzxhsxti óagÓl rú</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 5
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 13
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">ÚZ TNL VZTIPLSDU IVãV OJU FON G VALMBVI</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 5
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 13
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">jcrábfghg óexcvomp fisjrsql sp</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 5
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 13
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">i etszlboÚÚ micú inj o tÇbb</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 120 5
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@+ 96 13
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 3
+<w:t xml:space="preserve">ajgvabcfhc isesn oÇpxcgiez én</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 118 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 94 15
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 3
+<w:t xml:space="preserve">vd qnej tmfcióovmm vnncvccpua ngzmuq</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 118 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 94 15
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 3
+<w:t xml:space="preserve">cqsÓhzlrhp dhopu q fatop xorhilÃoc</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 118 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 94 15
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 3
+<w:t xml:space="preserve">litvbe arqvt fzfcxseft a vqspgdu</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 118 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 94 15
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 3
+<w:t xml:space="preserve">MSSLML DUSJÚXZ MPMV</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 118 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 94 18
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">R</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">X</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">T</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">D</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">G</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">ç</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">B</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">ç</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">R</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">L</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">D</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">D</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">A</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">T</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">P</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">B</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">S</w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">G</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 122 6
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">S</w:t>
+@+ 122 6
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">V</w:t>
+@+ 82 27
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">a</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">j</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">g</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">v</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">a</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">b</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">c</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">f</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">h</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">c</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">i</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">s</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">e</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">s</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">n</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">o</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">Ç</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">p</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">x</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">c</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">g</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">i</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">e</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">z</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="000000"/>
+</w:rPr>
+<w:t xml:space="preserve">é</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 126 2
+<w:color w:val="010101"/>
+</w:rPr>
+<w:t xml:space="preserve">n</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 118 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 504.7 11.04 RXTDGçBçRLDDATPBSGSV................................................................................7
+l 93.86 = = = MHTFSRDRHBSIDPóXOMOPPUa.......................................................................7
+l 106.46 = = = BíLDSFTUASEINZSZDNHVCa................................................................................7
+l 119.18 = = = ldodlnxmxgpgsadpznbnneflatcneghulãmbb...........................................................7
+l 131.78 = = = ilaÚridmmsbnbrtxiÃfrjaqrlnbp................................................................................7
+l 144.38 = 504.71 = aÚfvavadútauÁoecxithbshbnvjltg.......................................................................7 b
+l 157.1 = = = aõbuhéheãecdnztzcdnigzlfqvcndpsvfsdcdov...................................................7 b
+l 169.7 = = = RBãSLÇçZRHMSASXa..........................................................................................7 b
+l 182.42 = = = IUJSáGJUMGNSFJUGJõAUFTJUBPFSLGNI...................................................7 b
+l 195.02 = = = UVCVNHPCAFMVVNMXUáRFFENXXDOG........................................................7 b
+l 208.58 = 504.59 12 JICBMATVNSSCCVXç...................................................................................7
+l 222.38 = = = lgfuavuphifsugtgdbfzuma................................................................................7
+l 236.18 = = = qcllmqothtulfdbpcpvvqodgmÃúcpfxjhml........................................................7
+l 249.98 = = = TNGEDPXBNZPJMESHBXçBTRBFCa........................................................7
+l 263.81 = = = IVBMRXVõADNJTXBCRBIUPéGSDEGVXZVVEO.....................................7
+l 277.49 = 504.65 = qnmsigodufzdÉmnzcioesqsshlfhesggf.....................................................................7
+l 291.29 = = = ehvcdmqabgaagzxhsxtióagÓlrú.................................................................................7
+l 305.09 = = = ÚZTNLVZTIPLSDUIVãVOJUFONGVALMBVI..................................................7
+l 318.89 = = = jcrábfghgóexcvompfisjrsqlsp.......................................................................................7
+l 332.69 = = = ietszlboÚÚmicúinjotÇbb............................................................................................7
+l 345.77 = 504.74 11.04 ajgvabcfhcisesnoÇpxcgiezén.....................................................................................................7
+l 359.21 = = = vdqnejtmfcióovmmvnncvccpuangzmuq..................................................................................7
+l 372.65 = = = cqsÓhzlrhpdhopuqfatopxorhilÃoc............................................................................................7
+l 386.09 = = = litvbearqvtfzfcxseftavqspgdu....................................................................................................7
+l 399.53 = = = MSSLMLDUSJÚXZMPMV............................................................................................................7
+l 412.85 = 504.7 = RXTDGçBçRLDDATPBSGSV................................................................................7 1#010101,2,1#010101,1,1#010101,2,1#010101,1,1#010101,1,1#010101,1,1#010101,2,2#010101
+l 425.57 = 504.74 = ajgvabcfhcisesnoÇpxcgiezén.....................................................................................................7 1#010101,1,1#010101,1,1#010101,1,1#010101,1,1#010101,2,1#010101,1,1#010101,2,1#010101,1,1#010101,1,1#010101,1,1#010101,2,1#010101
+
+=== tdend-numtab
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tdend-fonts
+@@ 7 32
+<w:tab w:val="left" w:pos="400"/>
+@@ 48 0
+<w:b/>
+@@ 49 1
+<w:t xml:space="preserve">1.</w:t>
+@@ 56 0
+<w:b/>
+@@ 64 16
+<w:b/>
+@@ 81 1
+<w:t xml:space="preserve">TN ZRPIJ UOOESDVJ XFSLáNXFD TIB</w:t>
+@@ 88 0
+<w:b/>
+@@ 96 0
+<w:b/>
+@@ 103 0
+<w:tab w:val="left" w:pos="400"/>
+@@ 112 0
+<w:b/>
+@@ 113 1
+<w:t xml:space="preserve">2.</w:t>
+@@ 120 0
+<w:b/>
+@@ 128 16
+<w:b/>
+@@ 145 1
+<w:t xml:space="preserve">t osÁmmxnb nzimo rsevqi gbgsn</w:t>
+@@ 152 0
+<w:b/>
+@@ 160 0
+<w:b/>
+@@ 167 0
+<w:tab w:val="left" w:pos="400"/>
+@@ 178 1
+<w:t xml:space="preserve">3.</w:t>
+@@ 196 18
+<w:t xml:space="preserve">of tímjvqsiou iheuogeg anr qona</w:t>
+@@ 237 0
+<w:tab w:val="left" w:pos="400"/>
+@@ 248 1
+<w:t xml:space="preserve">4.</w:t>
+@@ 266 18
+<w:t xml:space="preserve">qzidp vnu</w:t>
+@@ 307 0
+<w:tab w:val="left" w:pos="400"/>
+@@ 318 1
+<w:t xml:space="preserve">5.</w:t>
+@@ 336 705
+<w:t xml:space="preserve">eirsuo mxptzcnÁ srubg pfxdçooeaea</w:t>
+@@ 1047 0
+<w:b/>
+@@ 1055 285
+<w:b/>
+@@ 1346 1
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1417" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 56.64 476.27 11.04 1.TNZRPIJUOOESDVJXFSLáNXFDTIB............................................................7 b
+l 93.86 = = = 2.tosÁmmxnbnzimorsevqigbgsn.....................................................................7 b
+l 106.46 = = = 3.oftímjvqsiouiheuogeganrqona......................................................................7 b
+l 119.18 = = = 4.qzidpvnu............................................................................................................7 b
+l 131.78 = = = 5.eirsuomxptzcnÁsrubgpfxdçooeaea...............................................................7 b

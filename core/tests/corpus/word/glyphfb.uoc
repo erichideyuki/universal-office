@@ -1,0 +1,552 @@
+uo-corpus 1
+
+=== gfb-constantia
+@ needs-font Constantia
+--- word/numbering.xml < @numbering.xml-1
+@@ 4 1
+@@ 7 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="●"/>
+@@ 13 0
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@@ 15 0
+<w:abstractNum w:abstractNumId="2">
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="■"/>
+@+ 9 4
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@+ 13 2
+<w:abstractNum w:abstractNumId="3">
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="○"/>
+@+ 9 4
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@+ 13 2
+<w:abstractNum w:abstractNumId="4">
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="→"/>
+@+ 9 4
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@+ 13 2
+<w:abstractNum w:abstractNumId="5">
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="▪"/>
+@+ 9 4
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@+ 13 2
+<w:abstractNum w:abstractNumId="6">
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="◦"/>
+@+ 9 4
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@+ 13 2
+<w:abstractNum w:abstractNumId="7">
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="◘"/>
+@+ 9 4
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@+ 13 2
+<w:abstractNum w:abstractNumId="8">
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="►"/>
+@+ 9 4
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@+ 13 2
+<w:abstractNum w:abstractNumId="9">
+@+ 5 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="←"/>
+@+ 9 4
+<w:rPr>
+<w:u w:val="none"/>
+</w:rPr>
+@+ 13 2
+@@ 17 0
+</w:num>
+<w:num w:numId="2">
+<w:abstractNumId w:val="2"/>
+</w:num>
+<w:num w:numId="3">
+<w:abstractNumId w:val="3"/>
+</w:num>
+<w:num w:numId="4">
+<w:abstractNumId w:val="4"/>
+</w:num>
+<w:num w:numId="5">
+<w:abstractNumId w:val="5"/>
+</w:num>
+<w:num w:numId="6">
+<w:abstractNumId w:val="6"/>
+</w:num>
+<w:num w:numId="7">
+<w:abstractNumId w:val="7"/>
+</w:num>
+<w:num w:numId="8">
+<w:abstractNumId w:val="8"/>
+</w:num>
+<w:num w:numId="9">
+<w:abstractNumId w:val="9"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml < @styles.xml-9
+@@ 14 1
+<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+<w:rPr>
+<w:rFonts w:ascii="Constantia" w:cs="Constantia" w:eastAsia="Constantia" w:hAnsi="Constantia"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+@+ 7 5
+<w:t xml:space="preserve">Pre0 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+<w:ind w:left="720" w:hanging="360"/>
+@+ 7 12
+<w:t xml:space="preserve">Bul0 Hxg</w:t>
+@+ 20 4
+<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+<w:jc w:val="right"/>
+@+ 30 12
+<w:t xml:space="preserve">Dir0 ●● Hxg ●</w:t>
+@+ 43 5
+@+ 49 12
+<w:t xml:space="preserve">Pre1 Hxg</w:t>
+@+ 20 6
+<w:numId w:val="2"/>
+@+ 27 15
+<w:t xml:space="preserve">Bul1 Hxg</w:t>
+@+ 43 18
+<w:t xml:space="preserve">Dir1 ■■ Hxg ■</w:t>
+@+ 62 17
+<w:t xml:space="preserve">Pre2 Hxg</w:t>
+@+ 80 6
+<w:numId w:val="3"/>
+@+ 87 15
+<w:t xml:space="preserve">Bul2 Hxg</w:t>
+@+ 103 18
+<w:t xml:space="preserve">Dir2 ○○ Hxg ○</w:t>
+@+ 122 17
+<w:t xml:space="preserve">Pre3 Hxg</w:t>
+@+ 140 6
+<w:numId w:val="4"/>
+@+ 147 15
+<w:t xml:space="preserve">Bul3 Hxg</w:t>
+@+ 163 18
+<w:t xml:space="preserve">Dir3 →→ Hxg →</w:t>
+@+ 182 17
+<w:t xml:space="preserve">Pre4 Hxg</w:t>
+@+ 200 6
+<w:numId w:val="5"/>
+@+ 207 15
+<w:t xml:space="preserve">Bul4 Hxg</w:t>
+@+ 223 18
+<w:t xml:space="preserve">Dir4 ▪▪ Hxg ▪</w:t>
+@+ 242 17
+<w:t xml:space="preserve">Pre5 Hxg</w:t>
+@+ 260 6
+<w:numId w:val="6"/>
+@+ 267 15
+<w:t xml:space="preserve">Bul5 Hxg</w:t>
+@+ 283 18
+<w:t xml:space="preserve">Dir5 ◦◦ Hxg ◦</w:t>
+@+ 302 17
+<w:t xml:space="preserve">Pre6 Hxg</w:t>
+@+ 320 6
+<w:numId w:val="7"/>
+@+ 327 15
+<w:t xml:space="preserve">Bul6 Hxg</w:t>
+@+ 343 18
+<w:t xml:space="preserve">Dir6 ◘◘ Hxg ◘</w:t>
+@+ 362 17
+<w:t xml:space="preserve">Pre7 Hxg</w:t>
+@+ 380 6
+<w:numId w:val="8"/>
+@+ 387 15
+<w:t xml:space="preserve">Bul7 Hxg</w:t>
+@+ 403 18
+<w:t xml:space="preserve">Dir7 ►► Hxg ►</w:t>
+@+ 422 17
+<w:t xml:space="preserve">Pre8 Hxg</w:t>
+@+ 440 6
+<w:numId w:val="9"/>
+@+ 447 15
+<w:t xml:space="preserve">Bul8 Hxg</w:t>
+@+ 463 18
+<w:t xml:space="preserve">Dir8 ←← Hxg ←</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 133.09 12 Pre0Hxg
+l 96.86 103.1 169.21 = •Bul0Hxg
+l 111.62 434.71 509.22 = Dir0••Hxg•
+l 126.26 85.1 130.34 = Pre1Hxg
+l 140.9 103.1 166.45 = •Bul1Hxg
+l 155.54 437.38 509.4 = Dir1••Hxg•
+l 170.18 85.1 132.4 = Pre2Hxg
+l 184.82 103.1 168.5 = ○Bul2Hxg
+l 199.46 435.43 509.31 = Dir2○○Hxg○
+l 214.1 85.1 132.14 = Pre3Hxg
+l 228.74 103.1 168.25 = •Bul3Hxg
+l 243.38 421.39 509.75 = Dir3••Hxg•
+l 258.02 85.1 133 = Pre4Hxg
+l 272.69 103.1 169.11 = •Bul4Hxg
+l 287.33 443.86 509.5 = Dir4••Hxg•
+l 301.97 85.1 132.38 = Pre5Hxg
+l 316.73 103.1 168.49 = •Bul5Hxg
+l 331.37 444.46 509.74 = Dir5••Hxg•
+l 346.01 85.1 133.12 = Pre6Hxg
+l 360.65 103.1 169.2 = ◘Bul6Hxg
+l 375.29 434.71 509.51 = Dir6◘◘Hxg◘
+l 389.93 85.1 132.38 = Pre7Hxg
+l 404.57 103.1 168.5 = ►Bul7Hxg
+l 419.21 421.51 508.53 = Dir7►►Hxg►
+l 433.85 85.1 133.1 = Pre8Hxg
+l 448.51 103.1 169.21 = ←Bul8Hxg
+l 463.15 420.43 509.75 = Dir8←←Hxg←
+
+=== gfb-corbel
+@ needs-font Corbel
+--- word/numbering.xml = gfb-constantia
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = gfb-constantia
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < gfb-constantia
+@@ 8 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 15 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 31 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 38 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 50 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 57 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 68 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 75 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 91 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 98 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 110 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 117 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 128 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 135 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 151 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 158 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 170 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 177 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 188 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 195 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 211 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 218 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 230 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 237 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 248 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 255 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 271 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 278 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 290 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 297 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 308 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 315 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 331 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 338 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 350 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 357 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 368 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 375 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 391 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 398 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 410 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 417 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 428 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 435 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 451 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 458 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 470 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 477 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 488 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 495 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 511 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 518 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 530 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+@@ 537 1
+<w:rFonts w:ascii="Corbel" w:cs="Corbel" w:eastAsia="Corbel" w:hAnsi="Corbel"/>
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 129.58 12 Pre0Hxg
+l 96.86 103.1 164.73 = •Bul0Hxg
+l 111.62 440.5 509.22 = Dir0••Hxg•
+l 126.26 85.1 128.72 = Pre1Hxg
+l 140.9 103.1 164.01 = •Bul1Hxg
+l 155.54 441.34 509.52 = Dir1••Hxg•
+l 170.18 85.1 129.56 = Pre2Hxg
+l 184.82 103.1 164.74 = ○Bul2Hxg
+l 199.46 442.54 510.12 = Dir2○○Hxg○
+l 214.1 85.1 128.86 = Pre3Hxg
+l 228.74 103.1 164.02 = •Bul3Hxg
+l 243.38 426.91 509.87 = Dir3••Hxg•
+l 258.02 85.1 129.56 = Pre4Hxg
+l 272.69 103.1 164.85 = •Bul4Hxg
+l 287.33 449.5 509.62 = Dir4••Hxg•
+l 301.97 85.1 129.2 = Pre5Hxg
+l 316.73 103.1 164.37 = •Bul5Hxg
+l 331.37 449.86 509.62 = Dir5••Hxg•
+l 346.01 85.1 129.7 = Pre6Hxg
+l 360.65 103.1 164.85 = ◘Bul6Hxg
+l 375.29 440.38 509.51 = Dir6◘◘Hxg◘
+l 389.93 85.1 128.48 = Pre7Hxg
+l 404.57 103.1 163.77 = ►Bul7Hxg
+l 419.21 427.63 508.77 = Dir7►►Hxg►
+l 433.85 85.1 129.56 = Pre8Hxg
+l 448.51 103.1 164.84 = ←Bul8Hxg
+l 463.15 426.19 509.99 = Dir8←←Hxg←
+
+=== gfb-lucidaconsole
+@ needs-font Lucida Console
+--- word/numbering.xml = gfb-constantia
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = gfb-constantia
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < gfb-corbel
+@@ 8 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 15 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 31 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 38 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 50 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 57 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 68 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 75 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 91 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 98 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 110 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 117 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 128 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 135 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 151 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 158 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 170 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 177 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 188 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 195 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 211 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 218 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 230 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 237 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 248 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 255 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 271 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 278 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 290 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 297 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 308 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 315 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 331 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 338 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 350 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 357 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 368 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 375 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 391 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 398 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 410 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 417 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 428 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 435 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 451 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 458 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 470 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 477 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 488 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 495 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 511 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 518 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 530 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+@@ 537 1
+<w:rFonts w:ascii="Lucida Console" w:cs="Lucida Console" w:eastAsia="Lucida Console" w:hAnsi="Lucida Console"/>
+--- !office
+look
+page 595.32 841.92
+l 80.28 85.1 141.92 12 Pre0Hxg
+l 92.78 103.1 177.92 = •Bul0Hxg
+l 105.38 416.35 509.2 = Dir0••Hxg•
+l 118.46 85.1 141.92 = Pre1Hxg
+l 130.46 103.1 177.92 = •Bul1Hxg
+l 142.46 416.35 509.79 = Dir1••Hxg•
+l 154.46 85.1 141.92 = Pre2Hxg
+l 166.46 103.1 177.92 = ○Bul2Hxg
+l 178.46 416.35 509.87 = Dir2○○Hxg○
+l 190.46 85.1 141.92 = Pre3Hxg
+l 202.46 103.1 177.92 = •Bul3Hxg
+l 214.46 416.35 509.72 = Dir3••Hxg•
+l 226.46 85.1 141.92 = Pre4Hxg
+l 238.94 103.1 177.92 = •Bul4Hxg
+l 251.42 416.35 508.11 = Dir4••Hxg•
+l 264.65 85.1 141.92 = Pre5Hxg
+l 277.13 103.1 177.92 = •Bul5Hxg
+l 289.61 416.35 508.07 = Dir5••Hxg•
+l 302.69 85.1 141.92 = Pre6Hxg
+l 314.69 103.1 177.92 = ◘Bul6Hxg
+l 326.69 416.35 510.24 = Dir6◘◘Hxg◘
+l 338.69 85.1 141.92 = Pre7Hxg
+l 350.69 103.1 177.92 = ►Bul7Hxg
+l 362.69 416.35 509.91 = Dir7►►Hxg►
+l 374.69 85.1 141.92 = Pre8Hxg
+l 386.69 103.1 177.92 = ←Bul8Hxg
+l 398.69 416.35 509.72 = Dir8←←Hxg←

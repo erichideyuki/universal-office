@@ -1,0 +1,290 @@
+uo-corpus 1
+
+=== tt2-c12-80
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGM4oaFBNhrVPKp5VPOo5gHWDAC24bWQMKk6ZAAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < @document.xml-6
+@@ 6 18
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 28 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251657728" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>-50800</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>-1016000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1905000" cy="406400"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+<wp:docPr id="2" name="img"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="2" name="img"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1905000" cy="406400"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 30 14
+@@ 45 1
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">Depois 1 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">Depois 2 Hxg</w:t>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="900" w:right="1100" w:bottom="900" w:left="1400" w:header="0" w:footer="600" w:gutter="0"/>
+@@ 68 1
+--- !office
+look
+page 595.32 841.92
+l 55.32 69.98 120.13 11.04 AntesHxg
+l 67.92 = 126.87 = AncoraHxg
+l 80.64 = 135.4 = Depois1Hxg
+l 93.26 = = = Depois2Hxg
+o image 66 0 216 32
+
+=== tt2-c14-80
+--- word/media/image1.png = tt2-c12-80
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = tt2-c12-80
+--- !office = tt2-c12-80
+
+=== tt2-first-30
+--- word/media/image1.png = tt2-c12-80
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tt2-c12-80
+@@ 6 5
+@@ 18 1
+<wp:posOffset>-381000</wp:posOffset>
+--- !office
+look
+page 595.32 841.92
+l 55.32 225.05 281.94 11.04 AncoraHxg
+l 67.92 = 290.46 = Depois1Hxg
+l 80.64 = = = Depois2Hxg
+o image 66 45 216 77
+
+=== tt2-notbl-80
+--- word/media/image1.png = tt2-c12-80
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tt2-c12-80
+--- !office
+look
+page 595.32 841.92
+l 55.32 225.05 275.19 11.04 AntesHxg
+l 67.92 = 281.94 = AncoraHxg
+l 80.64 = 290.46 = Depois1Hxg
+l 93.26 69.98 135.4 = Depois2Hxg
+o image 66 45 216 77
+
+=== tt2-square-60
+--- word/media/image1.png = tt2-c12-80
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tt2-c12-80
+@@ 4 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="9000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+<w:gridCol w:w="3000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+@@ 6 1
+<w:t xml:space="preserve">Linha 1 Hxg</w:t>
+@@ 9 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 11 0
+<w:t xml:space="preserve">B</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">B</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">B</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+@@ 18 1
+<wp:posOffset>-762000</wp:posOffset>
+@@ 22 9
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office
+look
+page 595.32 841.92
+l 87.86 75.62 382.45 11.04 Linha1HxgB
+l 100.94 = = = Linha2HxgB
+l 114.14 = = = Linha3HxgB
+l 127.34 69.98 126.87 = AncoraHxg
+l 139.94 = 135.4 = Depois1Hxg
+l 152.54 = = = Depois2Hxg
+o path 69.98 77.04 70.46 77.52
+o path = = = =
+o path 70.46 = 370.03 =
+o path 370.03 = 370.51 =
+o path 370.51 = 520.05 =
+o path 520.06 = 520.54 =
+o path = = = =
+o path 69.98 77.52 70.46 90.14
+o path 370.03 = 370.51 =
+o path 520.06 = 520.54 =
+o path 69.98 90.14 70.46 90.62
+@+ 11 4
+o path 69.98 90.62 70.46 103.34
+@+ 17 2
+o path 69.98 103.34 70.46 103.82
+@+ 20 4
+o path 69.98 103.82 70.46 116.54
+o path = 116.54 = 117.02
+@+ 10 2
+o path 370.03 103.82 370.51 116.54
+o path = 116.54 = 117.02
+o path 370.51 = 520.05 =
+o path 520.06 103.82 520.54 116.54
+@+ 33 2
+o image 66 45 216 77
+
+=== tt2-through-60
+--- word/media/image1.png = tt2-c12-80
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tt2-square-60
+@@ 100 1
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+--- !office = tt2-square-60
+
+=== tt2-through-80
+--- word/media/image1.png = tt2-c12-80
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tt2-through-60
+@@ 96 1
+<wp:posOffset>-1016000</wp:posOffset>
+--- !office = tt2-square-60

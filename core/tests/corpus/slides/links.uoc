@@ -1,0 +1,1205 @@
+uo-corpus 1
+
+=== pp-clicks
+@ ext pptx
+@ why engine: the area of one link starts 12 pt lower
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="T2">
+<a:hlinkClick r:id="rU"/>
+</p:cNvPr>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="508000"/>
+<a:ext cx="2540000" cy="1016000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="DDEEFF"/>
+</a:solidFill>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+</a:rPr>
+<a:t>twenty</a:t>
+</a:r>
+<a:endParaRPr lang="en-US" dirty="0"/>
+</a:p>
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="T3">
+@+ 21 7
+<a:off x="3810000" y="508000"/>
+@+ 29 16
+<a:rPr sz="4000" dirty="0">
+@+ 46 2
+<a:t>forty</a:t>
+@+ 49 7
+<p:cNvPr id="4" name="T4">
+@+ 57 7
+<a:off x="7112000" y="508000"/>
+@+ 65 16
+<a:rPr sz="1000" dirty="0">
+@+ 82 2
+<a:t>ten</a:t>
+@+ 85 7
+<p:cNvPr id="5" name="T5">
+@+ 93 7
+<a:off x="508000" y="2032000"/>
+@+ 29 17
+<a:latin typeface="Times New Roman"/>
+</a:rPr>
+<a:t>times</a:t>
+@+ 121 7
+<p:cNvPr id="6" name="T6">
+@+ 129 7
+<a:off x="3810000" y="2032000"/>
+@+ 137 17
+<a:latin typeface="Aptos"/>
+</a:rPr>
+<a:t>aptos</a:t>
+@+ 157 7
+<p:cNvPr id="7" name="T7">
+@+ 165 7
+<a:off x="7112000" y="2032000"/>
+@+ 173 10
+<a:bodyPr wrap="square" rtlCol="0">
+@+ 40 8
+<a:t>insets</a:t>
+@+ 193 7
+<p:cNvPr id="8" name="S8">
+@+ 201 2
+<p:cNvSpPr/>
+@+ 204 4
+<a:off x="508000" y="3556000"/>
+@+ 209 9
+@+ 233 3
+<p:cNvPr id="9" name="T9">
+@+ 201 7
+<a:off x="3810000" y="3556000"/>
+@+ 209 10
+<a:bodyPr wrap="square" lIns="457200" tIns="228600" rIns="0" bIns="0" rtlCol="0">
+@+ 220 8
+<a:t>big inset</a:t>
+@+ 229 7
+<p:cNvPr id="10" name="T10">
+@+ 258 7
+<a:off x="7112000" y="3556000"/>
+@+ 266 10
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr" rtlCol="0">
+@+ 277 8
+<a:t>centred</a:t>
+@+ 286 7
+<p:cNvPr id="11" name="T11">
+@+ 294 6
+<a:xfrm rot="1800000">
+<a:off x="3810000" y="5334000"/>
+@+ 29 19
+<a:t>turned</a:t>
+@+ 322 7
+<p:cNvPr id="12" name="T12">
+@+ 294 7
+<a:off x="508000" y="5334000"/>
+@+ 338 16
+<a:rPr sz="6000" dirty="0">
+@+ 355 2
+<a:t>sixty</a:t>
+@+ 358 5
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels < @slide1.xml.rels-1
+@@ 4 0
+<Relationship Id="rU" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/sc" TargetMode="External"/>
+--- !office
+only links
+hidden omit
+page 960 540
+a 27.96 33.24 240.02 120.02 uri:https://example.com/sc
+a 276.02 26.4 500.11 120.02 uri:https://example.com/sc
+a 553.99 36.6 760.18 120.02 uri:https://example.com/sc
+a 27.96 153.26 240.02 240.05 uri:https://example.com/sc
+a 288.02 153.98 500.11 240.05 uri:https://example.com/sc
+a 555.19 156.89 760.18 240.05 uri:https://example.com/sc
+a 39.96 280.03 240.02 360.07 uri:https://example.com/sc
+a 300.05 280.03 500.11 360.07 uri:https://example.com/sc
+a 547.99 280.03 760.18 360.07 uri:https://example.com/sc
+a 293.33 363.55 506.71 544.8 uri:https://example.com/sc
+a 3.96 399.82 240.02 525.84 uri:https://example.com/sc
+
+=== pp-jumps
+@ ext pptx
+@ why engine: the areas of the links are 0.7 pt higher and 2 to 5 pt narrower
+--- [Content_Types].xml < @[Content_Types].xml-10
+@@ 25 0
+<Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+<Override PartName="/ppt/slides/slide3.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+<Override PartName="/ppt/slides/slide4.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml < @presentation.xml-2
+@@ 8 0
+<p:sldId id="257" r:id="rS2"/>
+<p:sldId id="258" r:id="rS3"/>
+<p:sldId id="259" r:id="rS4"/>
+--- ppt/_rels/presentation.xml.rels < @presentation.xml.rels-3
+@@ 9 0
+<Relationship Id="rS2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
+<Relationship Id="rS3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide3.xml"/>
+<Relationship Id="rS4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide4.xml"/>
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = pp-clicks
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < pp-clicks
+@@ 21 1
+@@ 29 1
+<a:ext cx="6350000" cy="5080000"/>
+@@ 34 3
+<a:noFill/>
+@@ 46 1
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=nextslide"/>
+@@ 48 1
+<a:t>next</a:t>
+@@ 50 1
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+@@ 52 27
+@@ 81 2
+<a:rPr sz="2000" dirty="0">
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=previousslide"/>
+@@ 84 1
+<a:t>previous</a:t>
+@@ 86 1
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+@@ 88 27
+@@ 117 2
+<a:rPr sz="2000" dirty="0">
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=firstslide"/>
+@@ 120 1
+<a:t>first</a:t>
+@@ 122 1
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+@@ 124 27
+@@ 154 1
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=lastslide"/>
+@@ 156 1
+<a:t>last</a:t>
+@@ 158 1
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+@@ 160 27
+@@ 190 1
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=lastslideviewed"/>
+@@ 192 1
+<a:t>lastviewed</a:t>
+@@ 194 1
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+@@ 196 5
+@+ 352 3
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=endshow"/>
+</a:rPr>
+<a:t>endshow</a:t>
+</a:r>
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+</a:p>
+@+ 352 3
+<a:hlinkClick r:id="rC" action="ppaction://hlinksldjump"/>
+</a:rPr>
+<a:t>to 3</a:t>
+</a:r>
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+</a:p>
+@+ 352 3
+<a:hlinkClick r:id="rB" action="ppaction://hlinksldjump"/>
+</a:rPr>
+<a:t>to 2 hidden</a:t>
+</a:r>
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+</a:p>
+@+ 352 3
+@@ 202 21
+</a:rPr>
+<a:t>url</a:t>
+</a:r>
+@+ 353 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+</a:p>
+@@ 226 1
+<a:hlinkClick r:id="rC" action="ppaction://hlinksldjump"/>
+@@ 228 1
+<a:t>to 3 at end</a:t>
+@@ 236 23
+<p:cNvPr id="3" name="T3">
+<a:hlinkClick r:id="rC" action="ppaction://hlinksldjump"/>
+@@ 265 1
+<a:off x="7620000" y="508000"/>
+@@ 272 1
+<a:srgbClr val="FFEE88"/>
+@@ 276 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 283 1
+@@ 285 1
+<a:t>click to 3</a:t>
+@@ 293 1
+<p:cNvPr id="4" name="T4">
+@@ 301 1
+<a:off x="7620000" y="2032000"/>
+@@ 308 1
+<a:srgbClr val="88EEFF"/>
+@@ 312 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 319 1
+@@ 321 1
+<a:t>click url</a:t>
+@@ 329 2
+<p:cNvPr id="5" name="T5">
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=nextslide"/>
+@@ 336 2
+<a:xfrm>
+<a:off x="7620000" y="3556000"/>
+@@ 344 1
+<a:srgbClr val="EE88FF"/>
+@@ 355 1
+@@ 357 1
+<a:t>click next</a:t>
+@@ 365 2
+<p:cNvPr id="6" name="T6">
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=lastslide"/>
+@@ 373 1
+<a:off x="7620000" y="5080000"/>
+@@ 380 1
+<a:srgbClr val="EEFF88"/>
+@@ 390 2
+<a:rPr sz="2000" dirty="0">
+@@ 393 1
+<a:t>click last</a:t>
+--- ppt/slides/_rels/slide1.xml.rels < pp-clicks
+@@ 4 1
+<Relationship Id="rB" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slide2.xml"/>
+<Relationship Id="rC" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slide3.xml"/>
+<Relationship Id="rU" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/u" TargetMode="External"/>
+--- ppt/slides/slide2.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" show="0">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="T2">
+</p:cNvPr>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="508000"/>
+<a:ext cx="6350000" cy="1270000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr sz="2000" dirty="0">
+</a:rPr>
+<a:t>hidden 2</a:t>
+</a:r>
+<a:endParaRPr lang="en-US" dirty="0"/>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide2.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide3.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="T2">
+</p:cNvPr>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="508000"/>
+<a:ext cx="6350000" cy="1270000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr sz="2000" dirty="0">
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=firstslide"/>
+</a:rPr>
+<a:t>first</a:t>
+</a:r>
+@+ 41 2
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+</a:p>
+@+ 40 3
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=previousslide"/>
+</a:rPr>
+<a:t>previous</a:t>
+@+ 46 7
+</p:txBody>
+</p:sp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide4.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" show="0">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="T2">
+</p:cNvPr>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="508000"/>
+<a:ext cx="6350000" cy="1270000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr sz="2000" dirty="0">
+</a:rPr>
+<a:t>hidden 4</a:t>
+</a:r>
+<a:endParaRPr lang="en-US" dirty="0"/>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide4.xml.rels = @slide1.xml.rels-1
+--- !office
+only links
+hidden omit
+page 960 540
+a 41.52 69.26 113.3 86.06 page:0
+a 40.2 93.26 72.84 106.7 page:0
+a 40.2 189.53 71.28 202.73 page:1
+a 41.4 237.29 62.76 250.73 uri:https://example.com/u
+a 40.2 261.29 128.66 274.75 page:1
+a 588.07 33.96 800.14 120.02 page:1
+a 588.07 153.98 800.14 240.05 uri:https://example.com/u
+page 960 540
+a 40.2 45.24 72.84 58.7 page:0
+
+=== pp-rules
+@ ext pptx
+--- [Content_Types].xml < pp-jumps
+@@ 28 0
+<Override PartName="/ppt/slides/slide5.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml < pp-jumps
+@@ 11 0
+<p:sldId id="260" r:id="rS5"/>
+--- ppt/_rels/presentation.xml.rels < pp-jumps
+@@ 12 0
+<Relationship Id="rS5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide5.xml"/>
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = pp-clicks
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < pp-clicks
+@@ 21 1
+@@ 28 2
+<a:off x="254000" y="254000"/>
+<a:ext cx="3810000" cy="381000"/>
+@@ 34 3
+<a:noFill/>
+@@ 47 0
+<a:hlinkClick r:id="r1"/>
+@@ 48 1
+<a:t>Alpha</a:t>
+@@ 50 1
+@@ 57 1
+@@ 64 2
+<a:off x="254000" y="762000"/>
+<a:ext cx="3810000" cy="381000"/>
+@@ 70 3
+<a:noFill/>
+@@ 81 1
+<a:rPr sz="2000" dirty="0">
+@@ 83 0
+<a:hlinkClick r:id="r2"/>
+@@ 84 1
+<a:t>Alpha</a:t>
+@@ 93 1
+@@ 100 2
+<a:off x="254000" y="1270000"/>
+<a:ext cx="3810000" cy="381000"/>
+@@ 106 3
+<a:noFill/>
+@@ 117 1
+<a:rPr sz="2000" dirty="0">
+@@ 119 0
+<a:hlinkClick r:id="r3"/>
+@@ 120 1
+<a:t>one two</a:t>
+@@ 122 1
+@+ 353 4
+<a:t> x</a:t>
+</a:r>
+@@ 129 1
+@@ 136 2
+<a:off x="254000" y="1778000"/>
+<a:ext cx="3175000" cy="1270000"/>
+@@ 142 3
+<a:noFill/>
+@@ 153 2
+<a:rPr sz="1800" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+<a:hlinkClick r:id="r4"/>
+@@ 156 1
+<a:t>a long linked run that wraps over several lines of the box here</a:t>
+@@ 158 1
+<a:r>
+<a:rPr sz="1800" dirty="0">
+@+ 391 2
+<a:t>.</a:t>
+</a:r>
+@@ 165 1
+@@ 172 2
+<a:off x="254000" y="3175000"/>
+<a:ext cx="3810000" cy="381000"/>
+@@ 178 3
+<a:noFill/>
+@@ 189 0
+<a:rPr sz="2000" b="1" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+<a:hlinkClick r:id="r5"/>
+</a:rPr>
+<a:t>red</a:t>
+</a:r>
+<a:r>
+@@ 190 1
+<a:latin typeface="Liberation Sans"/>
+<a:hlinkClick r:id="r5"/>
+@@ 192 1
+<a:t>green</a:t>
+@@ 194 1
+@+ 353 3
+<a:hlinkClick r:id="r5"/>
+</a:rPr>
+<a:t> blue</a:t>
+</a:r>
+@+ 353 4
+<a:t> x</a:t>
+</a:r>
+@@ 201 1
+@@ 208 2
+<a:off x="254000" y="3683000"/>
+<a:ext cx="3810000" cy="762000"/>
+@@ 214 3
+<a:noFill/>
+@@ 219 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 227 0
+<a:hlinkClick r:id="r6"/>
+@@ 228 1
+<a:t>line one</a:t>
+@@ 230 1
+@@ 232 0
+@+ 352 4
+<a:hlinkClick r:id="r6"/>
+</a:rPr>
+<a:t>line two</a:t>
+</a:r>
+</a:p>
+@@ 236 2
+<p:cNvPr id="8" name="T8">
+@@ 239 1
+<p:cNvSpPr txBox="1"/>
+@@ 244 2
+<a:off x="254000" y="4572000"/>
+<a:ext cx="3810000" cy="762000"/>
+@@ 250 3
+<a:noFill/>
+@@ 254 0
+@+ 347 9
+<a:hlinkClick r:id="r7"/>
+</a:rPr>
+<a:t>para one</a:t>
+</a:r>
+</a:p>
+@+ 352 4
+<a:hlinkClick r:id="r7"/>
+</a:rPr>
+<a:t>para two</a:t>
+@+ 394 4
+@@ 258 1
+@@ 265 2
+<a:off x="4445000" y="254000"/>
+<a:ext cx="3810000" cy="1016000"/>
+@@ 271 3
+<a:noFill/>
+@@ 276 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 281 0
+<a:pPr algn="just"/>
+@@ 282 1
+<a:rPr sz="1800" dirty="0">
+@@ 284 0
+<a:hlinkClick r:id="r8"/>
+@@ 285 1
+<a:t>justified link words spread over the full width of the box</a:t>
+@@ 287 1
+<a:r>
+<a:rPr sz="1800" dirty="0">
+@+ 391 2
+<a:t> end</a:t>
+</a:r>
+@@ 294 1
+@@ 301 2
+<a:off x="4445000" y="1397000"/>
+<a:ext cx="3810000" cy="381000"/>
+@@ 307 3
+<a:noFill/>
+@@ 312 1
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+@@ 320 0
+<a:hlinkClick r:id="r9"/>
+@@ 321 1
+<a:t>tab	here</a:t>
+@@ 323 1
+@+ 353 4
+<a:t> x</a:t>
+</a:r>
+@@ 330 1
+@@ 336 0
+<a:xfrm>
+<a:off x="4445000" y="1905000"/>
+<a:ext cx="3810000" cy="381000"/>
+@+ 375 4
+<a:noFill/>
+@+ 346 10
+<a:hlinkClick r:id="r10"/>
+</a:rPr>
+<a:t>rid a</a:t>
+</a:r>
+@+ 353 3
+<a:hlinkClick r:id="r11"/>
+</a:rPr>
+<a:t> rid b</a:t>
+</a:r>
+@+ 353 4
+<a:t> x</a:t>
+</a:r>
+@+ 360 6
+@+ 367 5
+@@ 337 2
+<a:off x="4445000" y="2413000"/>
+<a:ext cx="3810000" cy="381000"/>
+@@ 343 3
+<a:noFill/>
+@@ 356 0
+<a:hlinkClick r:id="r12"/>
+@@ 359 1
+@+ 353 4
+<a:t> x</a:t>
+</a:r>
+@@ 365 2
+<p:cNvPr id="13" name="T13">
+@@ 373 2
+<a:off x="4445000" y="-254000"/>
+<a:ext cx="3810000" cy="508000"/>
+@@ 379 0
+<a:noFill/>
+@+ 346 10
+<a:hlinkClick r:id="r13"/>
+</a:rPr>
+<a:t>top edge</a:t>
+</a:r>
+@+ 353 4
+<a:t> x</a:t>
+</a:r>
+@+ 360 5
+<p:cNvPr id="14" name="T14">
+@+ 367 6
+<a:off x="254000" y="5842000"/>
+<a:ext cx="3810000" cy="762000"/>
+@+ 375 4
+<a:noFill/>
+@+ 382 8
+<a:rPr sz="1800" dirty="0">
+@+ 391 2
+<a:t>start </a:t>
+</a:r>
+<a:r>
+<a:rPr sz="1800" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+<a:hlinkClick r:id="r14"/>
+</a:rPr>
+<a:t>overflow 0 overflow 1 overflow 2 overflow 3 overflow 4 overflow 5 overflow 6 overflow 7 overflow 8 overflow 9 overflow 10 overflow 11</a:t>
+</a:r>
+<a:r>
+<a:rPr sz="1800" dirty="0">
+@+ 391 2
+<a:t> z</a:t>
+</a:r>
+@+ 360 5
+<p:cNvPr id="15" name="T15">
+<a:hlinkClick r:id="r15"/>
+@+ 367 6
+<a:off x="8890000" y="3810000"/>
+<a:ext cx="2540000" cy="762000"/>
+@+ 375 4
+@@ 390 1
+<a:rPr sz="2000" dirty="0">
+@@ 393 1
+<a:t>shape url</a:t>
+@@ 395 0
+@+ 359 6
+<p:cNvPr id="16" name="T16">
+@+ 367 6
+<a:off x="8890000" y="4826000"/>
+<a:ext cx="2540000" cy="762000"/>
+@+ 375 4
+<a:noFill/>
+@+ 346 10
+<a:hlinkClick r:id="r16"/>
+</a:rPr>
+<a:t>Alpha</a:t>
+</a:r>
+</a:p>
+<a:p>
+@+ 360 5
+<p:cNvPr id="17" name="T17">
+@+ 367 6
+<a:off x="8890000" y="5715000"/>
+<a:ext cx="2540000" cy="762000"/>
+@+ 375 4
+<a:noFill/>
+@+ 346 10
+<a:hlinkClick r:id="r17"/>
+</a:rPr>
+<a:t>Alpha</a:t>
+</a:r>
+</a:p>
+<a:p>
+--- ppt/slides/_rels/slide1.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rLay" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout7.xml"/>
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p1" TargetMode="External"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p2" TargetMode="External"/>
+<Relationship Id="r3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p3" TargetMode="External"/>
+<Relationship Id="r4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p4" TargetMode="External"/>
+<Relationship Id="r5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p5" TargetMode="External"/>
+<Relationship Id="r6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p6" TargetMode="External"/>
+<Relationship Id="r7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p7" TargetMode="External"/>
+<Relationship Id="r8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p8" TargetMode="External"/>
+<Relationship Id="r9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p9" TargetMode="External"/>
+<Relationship Id="r10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p10" TargetMode="External"/>
+<Relationship Id="r11" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p11" TargetMode="External"/>
+<Relationship Id="r12" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p12" TargetMode="External"/>
+<Relationship Id="r13" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p13" TargetMode="External"/>
+<Relationship Id="r14" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p14" TargetMode="External"/>
+<Relationship Id="r15" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p15" TargetMode="External"/>
+<Relationship Id="r16" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p16" TargetMode="External"/>
+<Relationship Id="r17" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/p17" TargetMode="External"/>
+</Relationships>
+--- ppt/slides/slide2.xml < pp-jumps
+@@ 27 2
+<a:off x="254000" y="254000"/>
+<a:ext cx="3810000" cy="381000"/>
+@@ 43 0
+<a:latin typeface="Liberation Sans"/>
+<a:hlinkClick r:id="r1"/>
+@@ 44 1
+<a:t>hidden link</a:t>
+@@ 46 1
+@+ 41 2
+<a:latin typeface="Liberation Sans"/>
+</a:rPr>
+<a:t> x</a:t>
+</a:r>
+--- ppt/slides/_rels/slide2.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rLay" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout7.xml"/>
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.com/hidden" TargetMode="External"/>
+</Relationships>
+--- ppt/slides/slide3.xml < pp-jumps
+@@ 21 0
+<a:hlinkClick r:id="rB" action="ppaction://hlinksldjump"/>
+@@ 27 2
+<a:off x="254000" y="254000"/>
+<a:ext cx="2540000" cy="762000"/>
+@@ 33 1
+<a:solidFill>
+<a:srgbClr val="FFEE88"/>
+</a:solidFill>
+@@ 43 1
+<a:latin typeface="Liberation Sans"/>
+@@ 45 1
+<a:t>to hidden 2</a:t>
+@@ 47 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@+ 65 3
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="T3">
+<a:hlinkClick r:id="rD" action="ppaction://hlinksldjump"/>
+@+ 21 6
+<a:off x="254000" y="1270000"/>
+<a:ext cx="2540000" cy="762000"/>
+@+ 29 4
+<a:solidFill>
+<a:srgbClr val="FFEE88"/>
+</a:solidFill>
+@+ 34 7
+@@ 49 0
+<a:latin typeface="Liberation Sans"/>
+@@ 50 1
+<a:t>to 4</a:t>
+@@ 52 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@@ 53 0
+</p:txBody>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="4" name="T4">
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=nextslide"/>
+@+ 21 6
+<a:off x="254000" y="2286000"/>
+<a:ext cx="2540000" cy="762000"/>
+@+ 29 4
+<a:solidFill>
+<a:srgbClr val="EEDDFF"/>
+</a:solidFill>
+@+ 34 6
+@@ 56 0
+<a:latin typeface="Liberation Sans"/>
+</a:rPr>
+<a:t>next</a:t>
+</a:r>
+<a:endParaRPr lang="en-US" dirty="0"/>
+@+ 65 3
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="5" name="T5">
+@@ 57 0
+@+ 21 6
+<a:off x="254000" y="3302000"/>
+<a:ext cx="2540000" cy="762000"/>
+@+ 29 4
+<a:solidFill>
+<a:srgbClr val="EEDDFF"/>
+</a:solidFill>
+@+ 34 9
+<a:latin typeface="Liberation Sans"/>
+@@ 60 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@+ 65 3
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="6" name="T6">
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=firstslide"/>
+@+ 21 6
+<a:off x="254000" y="4318000"/>
+<a:ext cx="2540000" cy="762000"/>
+@+ 29 4
+<a:solidFill>
+<a:srgbClr val="EEDDFF"/>
+</a:solidFill>
+@+ 34 7
+@@ 62 0
+<a:latin typeface="Liberation Sans"/>
+@@ 63 1
+<a:t>first</a:t>
+@@ 65 0
+<a:endParaRPr lang="en-US" dirty="0"/>
+@+ 65 3
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="7" name="T7">
+<a:hlinkClick r:id="" action="ppaction://hlinkshowjump?jump=lastslide"/>
+@+ 21 6
+<a:off x="254000" y="5334000"/>
+<a:ext cx="2540000" cy="762000"/>
+@+ 29 4
+<a:solidFill>
+<a:srgbClr val="EEDDFF"/>
+</a:solidFill>
+@+ 34 9
+<a:latin typeface="Liberation Sans"/>
+</a:rPr>
+<a:t>last</a:t>
+</a:r>
+<a:endParaRPr lang="en-US" dirty="0"/>
+@+ 65 3
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="8" name="T8">
+@+ 21 6
+<a:off x="3810000" y="254000"/>
+<a:ext cx="3810000" cy="762000"/>
+@+ 29 14
+<a:latin typeface="Liberation Sans"/>
+</a:rPr>
+<a:t>Slide </a:t>
+</a:r>
+<a:fld id="{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}" type="slidenum">
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+</a:rPr>
+<a:t>#</a:t>
+</a:fld>
+<a:endParaRPr lang="en-US" dirty="0"/>
+--- ppt/slides/_rels/slide3.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rLay" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout7.xml"/>
+<Relationship Id="rB" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slide2.xml"/>
+<Relationship Id="rD" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slide4.xml"/>
+</Relationships>
+--- ppt/slides/slide4.xml < pp-jumps
+@@ 2 1
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+@@ 27 2
+<a:off x="254000" y="254000"/>
+<a:ext cx="3810000" cy="762000"/>
+@@ 43 0
+<a:latin typeface="Liberation Sans"/>
+@@ 44 1
+<a:t>Slide </a:t>
+@@ 46 0
+<a:fld id="{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}" type="slidenum">
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+</a:rPr>
+<a:t>#</a:t>
+</a:fld>
+--- ppt/slides/_rels/slide4.xml.rels = @slide1.xml.rels-1
+--- ppt/slides/slide5.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" show="0">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="T2">
+</p:cNvPr>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="254000" y="254000"/>
+<a:ext cx="3810000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" rtlCol="0" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:r>
+<a:rPr sz="2000" dirty="0">
+<a:latin typeface="Liberation Sans"/>
+</a:rPr>
+<a:t>hidden last</a:t>
+</a:r>
+<a:endParaRPr lang="en-US" dirty="0"/>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide5.xml.rels = @slide1.xml.rels-1
+--- !office
+only links
+hidden omit
+page 960 540
+a 19.92 64.1 71.28 82.94 uri:https://example.com/p2
+a 20.76 106.46 89.28 119.66 uri:https://example.com/p3
+a 20.76 144.38 239.3 161.33 uri:https://example.com/p4
+a 20.64 166.01 243.86 179.45 uri:https://example.com/p4
+a 21.24 187.61 55.2 201.05 uri:https://example.com/p4
+a 21.24 254.93 49.92 269.71 uri:https://example.com/p5
+a 51.96 254.93 144.86 273.67 uri:https://example.com/p5
+a 21.24 368.74 98.18 383.74 uri:https://example.com/p7
+a 21.24 389.86 95.9 407.02 uri:https://example.com/p7
+a 349.61 24.36 409.85 41.28 uri:https://example.com/p8
+a 421.85 24.36 447.77 37.56 uri:https://example.com/p8
+a 457.49 24.36 505.03 37.8 uri:https://example.com/p8
+a 515.83 24.36 569.35 41.28 uri:https://example.com/p8
+a 580.87 27.72 615.07 37.8 uri:https://example.com/p8
+a 625.27 24.36 649.39 37.8 uri:https://example.com/p8
+a 350.21 45.96 371.81 59.42 uri:https://example.com/p8
+a 377.93 45.96 418.85 59.42 uri:https://example.com/p8
+a 425.69 46.08 440.09 59.42 uri:https://example.com/p8
+a 445.25 45.96 469.37 59.42 uri:https://example.com/p8
+a 476.21 45.96 503.95 59.42 uri:https://example.com/p8
+a 350.33 114.86 377.09 129.74 uri:https://example.com/p9
+a 423.41 114.86 461.45 129.74 uri:https://example.com/p9
+a 351.29 154.82 388.97 169.73 uri:https://example.com/p10
+a 395.69 154.82 432.53 169.73 uri:https://example.com/p11
+a 368.09 121.34 423.41 161.93 uri:https://example.com/p12
+a 350.33 -15.12 427.13 3.6 uri:https://example.com/p13
+a 60.6 464.5 315.17 477.84 uri:https://example.com/p14
+a 20.64 486.12 275.3 499.44 uri:https://example.com/p14
+a 20.64 507.72 275.3 521.04 uri:https://example.com/p14
+a 20.64 529.32 293.81 542.64 uri:https://example.com/p14
+a 688.06 293.35 900.12 360.07 uri:https://example.com/p15
+a 700.06 454.9 751.42 473.76 uri:https://example.com/p17
+page 960 540
+a 7.92 93.26 220.1 160.13 page:2
+a 7.92 173.33 220.1 240.05 page:2
+a 7.92 333.31 220.1 400.18 page:0

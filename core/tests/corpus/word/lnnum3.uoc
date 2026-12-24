@@ -1,0 +1,512 @@
+uo-corpus 1
+
+=== s-cont-cont-start
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">a1 Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">a2 Hxg</w:t>
+@@ 426 3
+@+ 480 3
+<w:lnNumType w:countBy="1" w:start="4" w:restart="continuous"/>
+@+ 483 3
+@@ 431 5
+<w:t xml:space="preserve">a3 Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">b1 Hxg</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">b2 Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">b3 Hxg</w:t>
+@@ 481 0
+<w:type w:val="continuous"/>
+@@ 483 0
+<w:lnNumType w:countBy="1" w:start="19" w:restart="continuous"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 61.46 115.04 11.04 5a1Hxg
+l 94.7 = = = 6a2Hxg
+l 108.14 = = = 7a3Hxg
+l 121.58 = 115.53 = 8b1Hxg
+l 135.02 = = = 9b2Hxg
+l 148.46 55.8 = = 10b3Hxg
+
+=== s-cont-long-page
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-cont-start
+@@ 15 0
+@+ 24 6
+<w:t xml:space="preserve">a4 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a5 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a6 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a7 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a8 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a9 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a10 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a11 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a12 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a13 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a14 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a15 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a16 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a17 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a18 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a19 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a20 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a21 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a22 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a23 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a24 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a25 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a26 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a27 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a28 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a29 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a30 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a31 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a32 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a33 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a34 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a35 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a36 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a37 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a38 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a39 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a40 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a41 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a42 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a43 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a44 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a45 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a46 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a47 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a48 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a49 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a50 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a51 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a52 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a53 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a54 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a55 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a56 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a57 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a58 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">a59 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 19 1
+<w:lnNumType w:countBy="1" w:restart="continuous"/>
+@@ 25 1
+<w:t xml:space="preserve">a60 Hxg</w:t>
+@@ 47 1
+<w:lnNumType w:countBy="1"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 61.46 115.04 11.04 1a1Hxg
+l 94.7 = = = 2a2Hxg
+l 108.14 = = = 3a3Hxg
+l 121.58 = = = 4a4Hxg
+l 135.02 = = = 5a5Hxg
+l 148.46 = = = 6a6Hxg
+l 161.9 = = = 7a7Hxg
+l 175.34 = = = 8a8Hxg
+l 188.66 = = = 9a9Hxg
+l 202.1 55.8 120.54 = 10a10Hxg
+l 215.54 = = = 11a11Hxg
+l 228.98 = = = 12a12Hxg
+l 242.42 = = = 13a13Hxg
+l 255.86 = = = 14a14Hxg
+l 269.33 = = = 15a15Hxg
+l 282.77 = = = 16a16Hxg
+l 296.21 = = = 17a17Hxg
+l 309.65 = = = 18a18Hxg
+l 322.97 = = = 19a19Hxg
+l 336.41 = = = 20a20Hxg
+l 349.85 = = = 21a21Hxg
+l 363.29 = = = 22a22Hxg
+l 376.73 = = = 23a23Hxg
+l 390.17 = = = 24a24Hxg
+l 403.61 = = = 25a25Hxg
+l 417.05 = = = 26a26Hxg
+l 430.49 = = = 27a27Hxg
+l 443.95 = = = 28a28Hxg
+l 457.27 = = = 29a29Hxg
+l 470.71 = = = 30a30Hxg
+l 484.15 = = = 31a31Hxg
+l 497.59 = = = 32a32Hxg
+l 511.03 = = = 33a33Hxg
+l 524.47 = = = 34a34Hxg
+l 537.91 = = = 35a35Hxg
+l 551.35 = = = 36a36Hxg
+l 564.79 = = = 37a37Hxg
+l 578.23 = = = 38a38Hxg
+l 591.55 = = = 39a39Hxg
+l 604.99 = = = 40a40Hxg
+l 618.46 = = = 41a41Hxg
+l 631.9 = = = 42a42Hxg
+l 645.34 = = = 43a43Hxg
+l 658.78 = = = 44a44Hxg
+l 672.22 = = = 45a45Hxg
+l 685.66 = = = 46a46Hxg
+l 699.1 = = = 47a47Hxg
+l 712.54 = = = 48a48Hxg
+l 725.86 = = = 49a49Hxg
+l 739.3 = = = 50a50Hxg
+l 752.74 = = = 51a51Hxg
+l 766.18 = = = 52a52Hxg
+page 595.32 841.92
+l 81.24 = = = 53a53Hxg
+l 94.7 = = = 54a54Hxg
+l 108.14 = = = 55a55Hxg
+l 121.58 = = = 56a56Hxg
+l 135.02 = = = 57a57Hxg
+l 148.46 = = = 58a58Hxg
+l 161.9 = = = 59a59Hxg
+l 175.34 = = = 60a60Hxg
+l 188.66 = 115.53 = 61b1Hxg
+l 202.1 = = = 62b2Hxg
+l 215.54 = = = 63b3Hxg
+
+=== s-cont-none-cont
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-cont-start
+@@ 19 1
+<w:lnNumType w:countBy="1" w:restart="continuous"/>
+@@ 34 0
+<w:pPr>
+@+ 43 4
+@+ 20 4
+@@ 40 1
+<w:t xml:space="preserve">c1 Hxg</w:t>
+@@ 43 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">c2 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">c3 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 47 1
+<w:lnNumType w:countBy="1" w:restart="continuous"/>
+--- !office < s-cont-long-page
+@@ 6 61
+l 121.58 85.1 115.53 = b1Hxg
+l 135.02 = = = b2Hxg
+l 148.46 61.46 114.45 = 1c1Hxg
+l 161.9 = = = 2c2Hxg
+l 175.34 = = = 3c3Hxg
+
+=== s-cont-none-sect
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-none-cont
+@@ 66 1
+<w:lnNumType w:countBy="1" w:restart="newSection"/>
+--- !office = s-cont-none-cont
+
+=== s-cont-page-start
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-none-sect
+@@ 34 9
+@@ 49 11
+<w:t xml:space="preserve">b3 Hxg</w:t>
+@@ 66 1
+<w:lnNumType w:countBy="1" w:start="6"/>
+--- !office < s-cont-none-cont
+@@ 6 5
+l 121.58 = 115.53 = 4b1Hxg
+l 135.02 = = = 5b2Hxg
+l 148.46 = = = 6b3Hxg
+
+=== s-cont-page
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-page-start
+@@ 47 1
+<w:lnNumType w:countBy="1"/>
+--- !office = s-cont-page-start
+
+=== s-cont-sect-start
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-page
+@@ 47 1
+<w:lnNumType w:countBy="1" w:start="3" w:restart="newSection"/>
+--- !office = s-cont-page-start
+
+=== s-cont-sect
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-none-sect
+@@ 34 9
+@@ 49 11
+<w:t xml:space="preserve">b3 Hxg</w:t>
+--- !office < s-cont-page-start
+@@ 6 3
+l 121.58 = 115.53 = 1b1Hxg
+l 135.02 = = = 2b2Hxg
+l 148.46 = = = 3b3Hxg
+
+=== s-countby
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-sect
+@@ 19 1
+<w:lnNumType w:countBy="2" w:restart="continuous"/>
+@@ 43 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">b4 Hxg</w:t>
+@+ 36 4
+<w:t xml:space="preserve">b5 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 47 1
+<w:lnNumType w:countBy="3" w:restart="continuous"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 115.04 11.04 a1Hxg
+l 94.7 61.46 = = 2a2Hxg
+l 108.14 85.1 = = a3Hxg
+l 121.58 = 115.53 = b1Hxg
+l 135.02 = = = b2Hxg
+l 148.46 61.46 = = 6b3Hxg
+l 161.9 85.1 = = b4Hxg
+l 175.34 = = = b5Hxg
+
+=== s-countby0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-long-page
+@@ 24 277
+@@ 304 29
+<w:lnNumType w:countBy="0" w:restart="continuous"/>
+--- !office < s-countby
+@@ 4 7
+l 94.7 = = = a2Hxg
+l 108.14 = = = a3Hxg
+l 121.58 = = = a4Hxg
+
+=== s-nocountby
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-countby0
+@@ 27 1
+<w:lnNumType w:restart="continuous"/>
+--- !office = s-countby0
+
+=== s-none-cont
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-sect
+@@ 10 5
+@@ 19 1
+@@ 25 1
+<w:t xml:space="preserve">a2 Hxg</w:t>
+@@ 47 1
+<w:lnNumType w:countBy="1" w:start="4" w:restart="continuous"/>
+--- !office < s-countby0
+@@ 5 2
+l 108.14 61.46 115.53 = 5b1Hxg
+l 121.58 = = = 6b2Hxg
+l 135.02 = = = 7b3Hxg
+
+=== s-page-cont
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-none-cont
+@@ 19 1
+<w:lnNumType w:countBy="1"/>
+@@ 34 9
+@@ 49 11
+<w:t xml:space="preserve">b3 Hxg</w:t>
+--- !office = s-cont-page-start
+
+=== s-page-long-cont
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-long-page
+@@ 304 1
+<w:lnNumType w:countBy="1"/>
+@@ 332 1
+<w:lnNumType w:countBy="1" w:restart="continuous"/>
+--- !office < s-cont-long-page
+@@ 56 11
+l 81.24 61.46 = = 1a53Hxg
+l 94.7 = = = 2a54Hxg
+l 108.14 = = = 3a55Hxg
+l 121.58 = = = 4a56Hxg
+l 135.02 = = = 5a57Hxg
+l 148.46 = = = 6a58Hxg
+l 161.9 = = = 7a59Hxg
+l 175.34 = = = 8a60Hxg
+l 188.66 = 115.53 = 9b1Hxg
+l 202.1 55.8 = = 10b2Hxg
+l 215.54 = = = 11b3Hxg
+
+=== s-page-none-page
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-cont-none-sect
+@@ 19 1
+<w:lnNumType w:countBy="1"/>
+@@ 66 1
+<w:lnNumType w:countBy="1"/>
+--- !office = s-cont-none-cont
+
+=== s-page-page-start
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-page-cont
+@@ 19 1
+<w:lnNumType w:countBy="1" w:start="2"/>
+@@ 47 1
+<w:lnNumType w:countBy="1" w:start="7"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 61.46 115.04 11.04 3a1Hxg
+l 94.7 = = = 4a2Hxg
+l 108.14 = = = 5a3Hxg
+l 121.58 = 115.53 = 6b1Hxg
+l 135.02 = = = 7b2Hxg
+l 148.46 = = = 8b3Hxg
+
+=== s-page-page
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-page-cont
+@@ 47 1
+<w:lnNumType w:countBy="1"/>
+--- !office = s-cont-page-start
+
+=== s-sect-cont
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < s-page-cont
+@@ 19 1
+<w:lnNumType w:countBy="1" w:restart="newSection"/>
+--- !office = s-cont-page-start

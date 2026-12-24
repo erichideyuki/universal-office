@@ -1,0 +1,243 @@
+uo-corpus 1
+
+=== if-h470
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 299
+<w:t xml:space="preserve">Linha 1 Hxg</w:t>
+@@ 313 5
+@@ 319 5
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+@@ 327 5
+@@ 333 5
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+@@ 341 5
+@@ 347 5
+<w:t xml:space="preserve">Linha 4 Hxg</w:t>
+@@ 355 5
+@@ 361 5
+<w:t xml:space="preserve">Linha 5 Hxg</w:t>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">Linha 6 Hxg</w:t>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">Linha 7 Hxg</w:t>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">Linha 8 Hxg</w:t>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">Linha 9 Hxg</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Linha 10 Hxg</w:t>
+@@ 440 5
+@@ 446 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 449 8
+@@ 460 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 463 1
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="5080000" cy="5969000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="5080000" cy="5969000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 143.17 11.04 Linha1Hxg
+l 102.86 = = = Linha2Hxg
+l 124.46 = = = Linha3Hxg
+l 146.18 = = = Linha4Hxg
+l 167.78 = = = Linha5Hxg
+l 189.5 = = = Linha6Hxg
+l 211.1 = = = Linha7Hxg
+l 232.7 = = = Linha8Hxg
+l 254.42 = = = Linha9Hxg
+l 276.05 = 149.29 = Linha10Hxg
+o image 85.05 287.35 485.05 757.35
+page 595.32 841.92
+l 81.12 = 141.25 = DepoisHxg
+
+=== if-h475
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h470
+@@ 68 1
+<wp:extent cx="5080000" cy="6032500"/>
+@@ 87 1
+<a:ext cx="5080000" cy="6032500"/>
+--- !office < if-h470
+@@ 13 1
+o image 85.05 287.35 485.05 762.35
+
+=== if-h480-eb
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h475
+@@ 68 2
+<wp:extent cx="5080000" cy="6096000"/>
+<wp:effectExtent l="0" t="0" r="0" b="8890"/>
+@@ 87 1
+<a:ext cx="5080000" cy="6096000"/>
+--- !office < if-h475
+@@ 13 1
+o image 85.05 287.35 485.05 767.35
+
+=== if-h480
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h480-eb
+@@ 69 1
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+--- !office = if-h480-eb
+
+=== if-h485-eb
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h480-eb
+@@ 68 1
+<wp:extent cx="5080000" cy="6159500"/>
+@@ 87 1
+<a:ext cx="5080000" cy="6159500"/>
+--- !office < if-h480-eb
+@@ 13 1
+@@ 15 1
+l 576.91 = 141.25 = DepoisHxg
+o image 85.05 70.85 485.05 555.85
+
+=== if-h485
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h485-eb
+@@ 69 1
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+--- !office < if-h485-eb
+@@ 14 1
+l 576.19 = 141.25 = DepoisHxg
+
+=== if-h490-eb
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h485-eb
+@@ 68 1
+<wp:extent cx="5080000" cy="6223000"/>
+@@ 87 1
+<a:ext cx="5080000" cy="6223000"/>
+--- !office < if-h485
+@@ 14 2
+l 581.95 = 141.25 = DepoisHxg
+o image 85.05 70.85 485.05 560.85
+
+=== if-h490
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h490-eb
+@@ 69 1
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+--- !office < if-h490-eb
+@@ 14 1
+l 581.23 = 141.25 = DepoisHxg
+
+=== if-h495
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h490
+@@ 68 1
+<wp:extent cx="5080000" cy="6286500"/>
+@@ 87 1
+<a:ext cx="5080000" cy="6286500"/>
+--- !office < if-h490
+@@ 14 2
+l 586.27 = 141.25 = DepoisHxg
+o image 85.05 70.85 485.05 565.85
+
+=== if-h500
+--- word/media/image1.png = if-h470
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < if-h495
+@@ 68 1
+<wp:extent cx="5080000" cy="6350000"/>
+@@ 87 1
+<a:ext cx="5080000" cy="6350000"/>
+--- !office < if-h495
+@@ 14 2
+l 591.19 = 141.25 = DepoisHxg
+o image 85.05 70.85 485.05 570.85

@@ -1,0 +1,1611 @@
+uo-corpus 1
+
+=== shh-ar-10-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 440 5
+@@ 446 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+<w14:shadow w14:blurRad="76200" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+<w14:schemeClr w14:val="dk1">
+<w14:alpha w14:val="60000"/>
+</w14:schemeClr>
+</w14:shadow>
+@@ 449 8
+@@ 460 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+<w14:shadow w14:blurRad="76200" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+<w14:schemeClr w14:val="dk1">
+<w14:alpha w14:val="60000"/>
+</w14:schemeClr>
+</w14:shadow>
+@@ 463 1
+<w:t xml:space="preserve">TEXTO DE EXEMPLO COM SOMBRA PARA QUEBRAR EM VARIAS LINHAS NO MINIMO DUAS OU TRES</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 95.54 = 493.72 9.96 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMO
+l 110.06 = 159.47 = DUASOUTRES
+l 124.82 = 142.48 12 DepoisHxg
+o image 77.88 82.2 504.48 104.88
+o image = 96.72 172.5 119.22
+
+=== shh-ar-11-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-10-b6
+@@ 13 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 25 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 96.5 = 491.06 11.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNO
+l 112.46 = 210.99 = MINIMODUASOUTRES
+l 127.58 = 142.48 12 DepoisHxg
+o image 77.16 81.6 502.8 106.92
+o image = 97.56 225.3 122.7
+
+=== shh-ar-12-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-11-b6
+@@ 13 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 25 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 97.7 = 506.28 = TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHAS
+l 114.86 = 243.78 = NOMINIMODUASOUTRES
+l 130.22 = 142.48 = DepoisHxg
+o image 76.44 81.6 519 108.96
+o image = 98.76 259.38 125.94
+
+=== shh-ar-14-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-12-b6
+@@ 13 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 25 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 99.62 = 466.7 14.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 119.54 = 380.06 = VARIASLINHASNOMINIMODUASOUTRES
+l 135.62 = 142.48 12 DepoisHxg
+o image 75.12 80.88 481.8 112.8
+o image = 100.8 398.22 132.54
+
+=== shh-ar-16-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-14-b6
+@@ 13 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 25 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 101.66 = 493.63 15.96 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAR
+l 124.34 = 450.36 = EMVARIASLINHASNOMINIMODUASOUTRES
+l 141.02 = 142.48 12 DepoisHxg
+o image 73.92 80.64 509.76 116.52
+o image = 103.32 471.18 139.02
+
+=== shh-ar-18-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-16-b6
+@@ 13 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+@@ 25 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 103.7 = 451.17 18 TEXTODEEXEMPLOCOMSOMBRAPARA
+l 129.02 = 505.22 = QUEBRAREMVARIASLINHASNOMINIMODUAS
+l 154.22 = 164.23 = OUTRES
+l 171.62 = 142.48 12 DepoisHxg
+o image 72.48 79.92 468.84 120.24
+o image = 105.24 523.62 145.38
+o image = 130.44 187.26 170.58
+
+=== shh-ar-20-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-18-b6
+@@ 13 2
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 25 2
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 105.86 = 491.96 20.04 TEXTODEEXEMPLOCOMSOMBRAPARA
+l 133.82 = 491.09 = QUEBRAREMVARIASLINHASNOMINIMO
+l 161.66 = 234.2 = DUASOUTRES
+l 179.54 = 142.48 12 DepoisHxg
+o image 71.28 79.56 511.32 124.2
+o image = 107.52 511.14 151.98
+o image = 135.36 259.74 179.82
+
+=== shh-ar-24-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-20-b6
+@@ 13 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 25 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 109.94 = 501.17 24 TEXTODEEXEMPLOCOMSOMBRA
+l 143.18 = 505.1 = PARAQUEBRAREMVARIASLINHAS
+l 176.3 = 402.36 = NOMINIMODUASOUTRES
+l 195.26 = 142.48 12 DepoisHxg
+o image 68.76 78.72 524.28 131.64
+o image = 111.96 529.38 164.7
+o image = 145.08 432.78 197.82
+
+=== shh-ar-28-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-24-b6
+@@ 13 2
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+@@ 25 2
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 114.02 = 439.13 27.96 TEXTODEEXEMPLOCOM
+l 152.42 = 484.12 = SOMBRAPARAQUEBRAREM
+l 190.82 = 457.03 = VARIASLINHASNOMINIMO
+l 229.22 = 293.64 27.98 DUASOUTRES
+l 249.38 = 142.48 12 DepoisHxg
+o image 66.24 77.76 468.12 138.96
+o image = 116.16 512.88 177
+o image = 154.56 484.92 215.4
+o image = 192.96 328.8 253.8
+
+=== shh-ar-36-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-28-b6
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 122.18 = 447.59 36 TEXTODEEXEMPLO
+l 170.9 = 443.09 = COMSOMBRAPARA
+l 219.74 = 467.32 = QUEBRAREMVARIAS
+l 268.61 = 421.52 = LINHASNOMINIMO
+l 317.33 = 353.27 = DUASOUTRES
+l 339.77 = 142.48 12 DepoisHxg
+o image 61.08 75.6 483.24 153.84
+o image = 124.32 476.64 202.2
+o image = 173.16 502.8 251.04
+o image = 222 456.84 299.88
+o image = 270.72 398.04 348.6
+
+=== shh-ar-48-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-36-b6
+@@ 13 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 25 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 134.18 = 322.56 48 TEXTODE
+l 198.5 = 438.86 = EXEMPLOCOM
+l 262.73 = 437.23 = SOMBRAPARA
+l 326.93 = 404.16 = QUEBRAREM
+l 391.13 = 445.49 = VARIASLINHAS
+l 455.47 = 493.3 = NOMINIMODUAS
+l 519.67 = 295.97 = OUTRES
+l 545.47 = 142.48 12 DepoisHxg
+o image 53.64 72.6 369.96 175.92
+o image = 136.92 486.96 239.88
+o image = 201.12 481.8 304.08
+o image = 265.32 452.4 368.28
+o image = 329.52 492.48 432.48
+o image = 393.84 540.36 496.8
+o image = 458.04 355.56 561
+
+=== shh-ar-72-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-48-b6
+@@ 13 2
+<w:sz w:val="144"/>
+<w:szCs w:val="144"/>
+@@ 25 2
+<w:sz w:val="144"/>
+<w:szCs w:val="144"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 158.18 = 441.29 72 TEXTODE
+l 252.98 = 430.1 72.02 EXEMPLO
+l 347.81 = 247.61 72 COM
+l 442.63 = 397.22 = SOMBRA
+l 537.43 = 281.16 = PARA
+l 632.26 = 440.21 = QUEBRAR
+l 727.06 = 473.47 = EMVARIAS
+o image 38.64 66.72 511.56 219.84
+o image = 161.52 499.02 314.1
+o image = 256.32 319.02 408.9
+o image = 351.12 463.02 503.7
+o image = 445.92 346.98 598.5
+o image = 540.72 507.06 693.3
+o image = 635.52 543.06 788.1
+page 595.32 841.92
+l 144.38 = 469.94 = LINHASNO
+l 239.18 = 349.94 72.02 MINIMO
+l 334.01 = 407.38 72 DUASOU
+l 428.81 = 273.45 72.02 TRES
+l 461.23 = 142.48 12 DepoisHxg
+o image = 52.92 539.1 205.5
+o image = 147.72 419.1 300.3
+o image = 242.52 479.1 395.1
+o image = 337.32 361.62 489.9
+
+=== shh-ar-8-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-72-b6
+@@ 13 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+@@ 25 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 93.38 = 474.47 8.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMODUASOUTRES
+l 107.66 = 142.48 12 DepoisHxg
+o image 79.08 82.32 485.4 101.28
+
+=== shh-ca-10-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ar-10-b6
+@@ 12 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 24 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 95.66 = 489.39 9.96 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMODUASOUTRES
+l 111.02 = 142.48 12 DepoisHxg
+o image 77.4 81.48 503.76 106.08
+
+=== shh-ca-11-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-10-b6
+@@ 13 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 25 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 96.74 = 505.37 11.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMODUASOU
+l 113.42 = 106.57 = TRES
+l 129.14 = 142.48 12 DepoisHxg
+o image 76.56 81 517.44 108.36
+o image = 97.68 121.74 124.86
+
+=== shh-ca-12-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-11-b6
+@@ 13 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 25 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 97.82 = 495.19 = TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMO
+l 115.94 = 157.08 = DUASOUTRES
+l 132.02 = 142.48 = DepoisHxg
+o image 75.84 80.88 507.84 110.28
+o image = 99 173.58 128.22
+
+=== shh-ca-14-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-12-b6
+@@ 13 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 25 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 99.86 = 489.93 14.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHAS
+l 120.86 = 243 = NOMINIMODUASOUTRES
+l 137.66 = 142.48 12 DepoisHxg
+o image 74.4 80.16 504.24 114.24
+o image = 101.16 262.14 135.06
+
+=== shh-ca-16-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-14-b6
+@@ 13 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 25 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 102.02 = 496.3 15.96 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIAS
+l 125.78 = 316.52 = LINHASNOMINIMODUASOUTRES
+l 143.3 = 142.48 12 DepoisHxg
+o image 73.08 79.56 512.88 118.44
+o image = 103.32 338.58 142.02
+
+=== shh-ca-18-b0-d4-a270
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-16-b6
+@@ 13 3
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w14:shadow w14:blurRad="0" w14:dist="50800" w14:dir="16200000" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 25 3
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+<w14:shadow w14:blurRad="0" w14:dist="50800" w14:dir="16200000" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 103.34 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 126.86 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 142.82 = 142.48 12 DepoisHxg
+o image 74.04 78.96 506.16 117.72
+o image = 102.48 425.7 141.06
+
+=== shh-ca-18-b0-d4-a90
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b0-d4-a270
+@@ 15 1
+<w14:shadow w14:blurRad="0" w14:dist="50800" w14:dir="5400000" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 27 1
+<w14:shadow w14:blurRad="0" w14:dist="50800" w14:dir="5400000" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 101.78 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 125.3 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 142.82 = 142.48 12 DepoisHxg
+o image 74.04 80.52 506.16 119.16
+o image = 104.04 425.7 142.5
+
+=== shh-ca-18-b1-d0-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b0-d4-a90
+@@ 15 1
+<w14:shadow w14:blurRad="12700" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 27 1
+<w14:shadow w14:blurRad="12700" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 102.14 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 124.94 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 141.26 = 142.48 12 DepoisHxg
+o image 73.56 78.84 506.64 118.56
+o image = 101.64 426.18 141.18
+
+=== shh-ca-18-b10-d0-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b1-d0-a0
+@@ 15 1
+<w14:shadow w14:blurRad="127000" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 27 1
+<w14:shadow w14:blurRad="127000" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 105.5 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 135.14 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 154.94 = 142.48 12 DepoisHxg
+o image 70.2 78.84 510 125.28
+o image = 108.48 429.36 154.56
+
+=== shh-ca-18-b2-d0-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b10-d0-a0
+@@ 15 1
+<w14:shadow w14:blurRad="25400" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 27 1
+<w14:shadow w14:blurRad="25400" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office < shh-ca-18-b0-d4-a90
+@@ 4 2
+l 102.5 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 126.02 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+@@ 7 2
+o image 73.2 78.84 507 119.28
+o image = 102.36 426.54 142.62
+
+=== shh-ca-18-b2-d2-a90
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b2-d0-a0
+@@ 15 1
+<w14:shadow w14:blurRad="25400" w14:dist="25400" w14:dir="5400000" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 27 1
+<w14:shadow w14:blurRad="25400" w14:dist="25400" w14:dir="5400000" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office < shh-ca-18-b0-d4-a90
+@@ 7 2
+o image 73.2 78.96 507 119.28
+o image = 102.48 426.54 142.62
+
+=== shh-ca-18-b3-d3-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b2-d2-a90
+@@ 15 1
+<w14:shadow w14:blurRad="38100" w14:dist="38100" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 27 1
+<w14:shadow w14:blurRad="38100" w14:dist="38100" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 102.86 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 127.1 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 144.26 = 142.48 12 DepoisHxg
+o image 73.92 78.84 508.44 120
+o image = 103.08 427.98 144.06
+
+=== shh-ca-18-b4-d0-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b3-d3-a0
+@@ 15 1
+<w14:shadow w14:blurRad="50800" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 27 1
+<w14:shadow w14:blurRad="50800" w14:dist="0" w14:dir="0" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 103.22 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 128.3 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 145.82 = 142.48 12 DepoisHxg
+o image 72.48 78.84 507.72 120.72
+o image = 103.92 427.26 145.62
+
+=== shh-ca-18-b4-d2-a270
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b4-d0-a0
+@@ 15 1
+<w14:shadow w14:blurRad="50800" w14:dist="25400" w14:dir="16200000" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+@@ 27 1
+<w14:shadow w14:blurRad="50800" w14:dist="25400" w14:dir="16200000" w14:sx="100000" w14:sy="100000" w14:kx="0" w14:ky="0" w14:algn="tl">
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 104.06 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 129.14 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 145.82 = 142.48 12 DepoisHxg
+o image 72.48 78.96 507.72 120.72
+o image = 104.04 427.26 145.62
+
+=== shh-ca-18-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-16-b6
+@@ 13 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+@@ 25 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+--- !office < shh-ca-18-b4-d2-a270
+@@ 5 4
+l 130.58 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 148.82 = 142.48 12 DepoisHxg
+o image 71.64 78.84 508.56 122.4
+o image = 105.36 428.1 148.74
+
+=== shh-ca-20-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b6
+@@ 13 2
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 25 2
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 106.1 = 503.82 20.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAR
+l 135.5 = 470.15 = EMVARIASLINHASNOMINIMODUASOUTRES
+l 154.46 = 142.48 12 DepoisHxg
+o image 70.2 78.24 523.92 126.36
+o image = 107.64 497.34 155.58
+
+=== shh-ca-24-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-20-b6
+@@ 13 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 25 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 110.18 = 486.41 24 TEXTODEEXEMPLOCOMSOMBRAPARA
+l 145.1 = 498.34 = QUEBRAREMVARIASLINHASNOMINIMO
+l 179.9 = 228.91 = DUASOUTRES
+l 200.42 = 142.48 12 DepoisHxg
+o image 67.44 77.04 510 134.28
+o image = 111.96 522.54 169.02
+o image = 146.76 261.3 203.82
+
+=== shh-ca-28-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-24-b6
+@@ 13 2
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+@@ 25 2
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 114.38 = 484.6 27.96 TEXTODEEXEMPLOCOMSOMBRA
+l 154.82 = 488.01 = PARAQUEBRAREMVARIASLINHAS
+l 195.14 = 400.72 = NOMINIMODUASOUTRES
+l 216.98 = 142.48 12 DepoisHxg
+o image 64.68 75.84 512.04 142.44
+o image = 116.28 515.76 182.52
+o image = 156.6 438.48 222.84
+
+=== shh-ca-36-b0-d4-a270
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b0-d4-a270
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 121.34 = 457.38 36 TEXTODEEXEMPLOCOM
+l 167.78 = 455.36 = SOMBRAPARAQUEBRAR
+l 214.22 = 417.78 = EMVARIASLINHASNO
+l 260.54 = 435.87 36.02 MINIMODUASOUTRES
+l 281.45 = 142.48 12 DepoisHxg
+o image 63 73.44 490.8 150.72
+o image = 119.88 486.78 196.98
+o image = 166.32 449.7 243.42
+o image = 212.64 480.3 289.74
+
+=== shh-ca-36-b0-d4-a90
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b0-d4-a90
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 118.94 = 457.38 36 TEXTODEEXEMPLOCOM
+l 165.38 = 455.36 = SOMBRAPARAQUEBRAR
+l 211.82 = 417.78 = EMVARIASLINHASNO
+l 258.14 = 435.87 36.02 MINIMODUASOUTRES
+l 281.45 = 142.48 12 DepoisHxg
+o image 63 75.96 490.8 153.24
+o image = 122.4 486.78 199.5
+o image = 168.84 449.7 245.94
+o image = 215.16 480.3 292.26
+
+=== shh-ca-36-b1-d0-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b1-d0-a0
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 119.54 = 457.38 36 TEXTODEEXEMPLOCOM
+l 164.78 = 455.36 = SOMBRAPARAQUEBRAR
+l 209.9 = 417.78 = EMVARIASLINHASNO
+l 255.14 = 435.87 36.02 MINIMODUASOUTRES
+l 276.53 = 142.48 12 DepoisHxg
+o image 62.28 73.32 491.52 152.16
+o image = 118.56 487.5 197.22
+o image = 163.68 450.42 242.34
+o image = 208.92 481.02 287.58
+
+=== shh-ca-36-b10-d0-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b10-d0-a0
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 125.06 = 457.38 36 TEXTODEEXEMPLOCOM
+l 181.34 = 455.36 = SOMBRAPARAQUEBRAR
+l 237.62 = 417.86 36.02 EMVARIASLINHASNO
+l 293.93 = 435.82 36 MINIMODUASOUTRES
+l 320.93 = 142.48 12 DepoisHxg
+o image 56.76 73.32 497.04 163.2
+o image = 129.6 492.66 218.94
+o image = 185.88 455.58 275.22
+o image = 242.16 486.18 331.5
+
+=== shh-ca-36-b2-d0-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b2-d0-a0
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 120.14 = 457.38 36 TEXTODEEXEMPLOCOM
+l 166.58 = 455.36 = SOMBRAPARAQUEBRAR
+l 213.02 = 417.78 = EMVARIASLINHASNO
+l 259.34 = 435.87 36.02 MINIMODUASOUTRES
+l 281.45 = 142.48 12 DepoisHxg
+o image 61.68 73.32 492.12 153.36
+o image = 119.76 488.1 199.62
+o image = 166.2 451.02 246.06
+o image = 212.52 481.62 292.38
+
+=== shh-ca-36-b2-d2-a90
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b2-d2-a90
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office < shh-ca-36-b0-d4-a90
+@@ 9 4
+o image 61.68 73.44 492.12 153.36
+o image = 119.88 488.1 199.62
+o image = 166.32 451.02 246.06
+o image = 212.64 481.62 292.38
+
+=== shh-ca-36-b3-d3-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b3-d3-a0
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 120.74 = 457.38 36 TEXTODEEXEMPLOCOM
+l 168.38 = 455.36 = SOMBRAPARAQUEBRAR
+l 216.02 = 417.78 = EMVARIASLINHASNO
+l 263.69 = 435.82 = MINIMODUASOUTRES
+l 286.37 = 142.48 12 DepoisHxg
+o image 62.88 73.32 494.52 154.56
+o image = 120.96 490.5 202.02
+o image = 168.6 453.42 249.66
+o image = 216.24 484.02 297.3
+
+=== shh-ca-36-b4-d0-a0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b4-d0-a0
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 121.34 = 457.38 36 TEXTODEEXEMPLOCOM
+l 170.3 = 455.36 = SOMBRAPARAQUEBRAR
+l 219.14 = 417.78 = EMVARIASLINHASNO
+l 268.01 = 435.82 = MINIMODUASOUTRES
+l 291.29 = 142.48 12 DepoisHxg
+o image 60.48 73.32 493.32 155.76
+o image = 122.28 489.3 204.54
+o image = 171.12 452.22 253.38
+o image = 219.96 482.82 302.22
+
+=== shh-ca-36-b4-d2-a270
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-18-b4-d2-a270
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 122.54 = 457.38 36 TEXTODEEXEMPLOCOM
+l 171.5 = 455.36 = SOMBRAPARAQUEBRAR
+l 220.34 = 417.78 = EMVARIASLINHASNO
+l 269.21 = 435.82 = MINIMODUASOUTRES
+l 291.29 = 142.48 12 DepoisHxg
+o image 60.48 73.32 493.32 155.64
+o image = 122.28 489.3 204.42
+o image = 171.12 452.22 253.26
+o image = 219.96 482.82 302.1
+
+=== shh-ca-36-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-28-b6
+@@ 13 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 25 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 122.66 = 457.38 36 TEXTODEEXEMPLOCOM
+l 174.02 = 455.36 = SOMBRAPARAQUEBRAR
+l 225.38 = 417.78 = EMVARIASLINHASNO
+l 276.65 = 435.82 = MINIMODUASOUTRES
+l 301.13 = 142.48 12 DepoisHxg
+o image 59.28 73.44 494.52 158.28
+o image = 124.8 490.32 209.28
+o image = 176.16 453.24 260.64
+o image = 227.4 483.84 311.88
+
+=== shh-ca-48-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-36-b6
+@@ 13 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 25 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 134.9 = 473.81 48 TEXTODEEXEMPLO
+l 202.58 = 485.62 = COMSOMBRAPARA
+l 270.17 = 505.1 = QUEBRAREMVARIAS
+l 337.85 = 479.28 = LINHASNOMINIMO
+l 405.41 = 372.72 48.02 DUASOUTRES
+l 433.97 = 142.48 12 DepoisHxg
+o image 51.12 69.84 521.04 181.68
+o image = 137.52 530.88 249
+o image = 205.08 551.4 316.56
+o image = 272.76 526.08 384.24
+o image = 340.32 436.08 451.8
+
+=== shh-ca-72-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-48-b6
+@@ 13 2
+<w:sz w:val="144"/>
+<w:szCs w:val="144"/>
+@@ 25 2
+<w:sz w:val="144"/>
+<w:szCs w:val="144"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 159.14 = 367.34 72 TEXTODE
+l 259.1 = 366 72.02 EXEMPLO
+l 358.97 = 226.66 72 COM
+l 458.95 = 346.1 = SOMBRA
+l 558.79 = 243.63 72.02 PARA
+l 658.78 = 480.89 72 QUEBRAREM
+o image 34.92 62.4 437.64 228.6
+o image = 162.36 435.3 328.02
+o image = 262.2 298.62 427.86
+o image = 362.16 413.22 527.82
+o image = 462 310.62 627.66
+o image = 561.96 552.9 727.62
+page 595.32 841.92
+l 145.34 = 297 = VARIAS
+l 245.3 = 406.62 72.02 LINHASNO
+l 345.17 = 335.16 72 MINIMO
+l 445.15 = 354.53 = DUASOU
+l 544.99 = 224.86 = TRES
+l 581.59 = 142.48 12 DepoisHxg
+o image = 48.6 365.46 214.26
+o image = 148.56 475.98 314.22
+o image = 248.4 404.58 414.06
+o image = 348.36 426.42 514.02
+o image = 448.2 319.38 613.86
+
+=== shh-ca-8-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-72-b6
+@@ 13 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+@@ 25 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 93.5 = 408.77 8.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMODUASOUTRES
+l 108.14 = 142.48 12 DepoisHxg
+o image 78.6 81.84 420.24 102.12
+
+=== shh-cb-10-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-8-b6
+@@ 12 3
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+<w:b/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+@@ 24 3
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+<w:b/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 95.66 = 509.33 9.96 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMODUASOU b
+l 110.42 = 108.58 = TRES b
+l 125.3 = 142.48 12 DepoisHxg
+o image 77.64 81.6 519.84 105.36
+o image = 96.36 122.22 119.94
+
+=== shh-cb-11-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-10-b6
+@@ 14 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 27 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 96.62 = 504.09 11.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMO b
+l 112.82 = 159.15 = DUASOUTRES b
+l 128.06 = 142.48 12 DepoisHxg
+o image 76.92 81.12 515.28 107.28
+o image = 97.32 173.94 123.3
+
+=== shh-cb-12-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-11-b6
+@@ 14 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 27 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 97.82 = 494.08 = TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNO b
+l 115.34 = 213.42 = MINIMODUASOUTRES b
+l 130.82 = 142.48 = DepoisHxg
+o image 76.2 81 506.52 109.44
+o image = 98.52 229.74 126.78
+
+=== shh-cb-14-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-12-b6
+@@ 14 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@@ 27 2
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 99.86 = 488.7 14.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIAS b
+l 120.14 = 308.85 = LINHASNOMINIMODUASOUTRES b
+l 136.34 = 142.48 12 DepoisHxg
+o image 74.76 80.28 502.8 113.4
+o image = 100.56 327.78 133.5
+
+=== shh-cb-16-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-14-b6
+@@ 14 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+@@ 27 2
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 101.9 = 487.18 15.96 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM b
+l 124.94 = 399.52 = VARIASLINHASNOMINIMODUASOUTRES b
+l 141.74 = 142.48 12 DepoisHxg
+o image 73.44 79.8 503.4 117.12
+o image = 102.84 421.14 139.98
+
+=== shh-cb-18-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-16-b6
+@@ 14 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+@@ 27 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 104.06 = 508.9 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAR b
+l 129.74 = 468.67 = EMVARIASLINHASNOMINIMODUASOUTRES b
+l 147.14 = 142.48 12 DepoisHxg
+o image 72 79.08 525.96 121.08
+o image = 104.76 492.78 146.58
+
+=== shh-cb-20-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-18-b6
+@@ 14 2
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 27 2
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 106.1 = 459.95 20.04 TEXTODEEXEMPLOCOMSOMBRAPARA b
+l 134.54 = 467.63 = QUEBRAREMVARIASLINHASNOMINIMO b
+l 162.86 = 219.41 = DUASOUTRES b
+l 180.86 = 142.48 12 DepoisHxg
+o image 70.68 78.48 478.92 124.92
+o image = 106.92 487.26 153.18
+o image = 135.24 246.06 181.5
+
+=== shh-cb-24-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-20-b6
+@@ 14 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 27 2
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 110.18 = 467.54 24 TEXTODEEXEMPLOCOMSOMBRA b
+l 143.9 = 477.5 = PARAQUEBRAREMVARIASLINHAS b
+l 177.62 = 380.21 = NOMINIMODUASOUTRES b
+l 196.94 = 142.48 12 DepoisHxg
+o image 68.04 77.4 490.2 132.48
+o image = 111.12 500.58 166.02
+o image = 144.84 412.02 199.74
+
+=== shh-cb-28-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-24-b6
+@@ 14 2
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+@@ 27 2
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 114.26 = 411.54 27.96 TEXTODEEXEMPLOCOM b
+l 153.38 = 454.88 = SOMBRAPARAQUEBRAREM b
+l 192.38 = 439.92 = VARIASLINHASNOMINIMO b
+l 231.38 = 273.07 27.98 DUASOUTRES b
+l 251.9 = 142.48 12 DepoisHxg
+o image 65.4 76.2 438.96 140.28
+o image = 115.32 481.92 179.04
+o image = 154.32 467.16 218.04
+o image = 193.32 309.96 257.04
+
+=== shh-cb-36-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-28-b6
+@@ 14 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 27 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 122.54 = 504.86 36 TEXTODEEXEMPLOCOM b
+l 172.22 = 503.17 = SOMBRAPARAQUEBRAR b
+l 221.78 = 457.24 = EMVARIASLINHASNO b
+l 271.37 = 470.41 = MINIMODUASOUTRES b
+l 294.17 = 142.48 12 DepoisHxg
+o image 60.12 73.92 539.52 155.52
+o image = 123.6 535.68 204.84
+o image = 173.16 491.52 254.4
+o image = 222.72 517.32 303.96
+
+=== shh-cb-48-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-36-b6
+@@ 14 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+@@ 27 2
+<w:sz w:val="96"/>
+<w:szCs w:val="96"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 134.78 = 307.39 48 TEXTODE b
+l 200.18 = 409.97 = EXEMPLOCOM b
+l 265.49 = 412.03 = SOMBRAPARA b
+l 330.77 = 381.41 = QUEBRAREM b
+l 396.05 = 502.38 48.02 VARIASLINHASNO b
+l 461.47 = 473.38 48 MINIMODUASOU b
+l 526.75 = 198.24 = TRES b
+l 553.03 = 142.48 12 DepoisHxg
+o image 52.32 70.44 352.8 178.32
+o image = 135.84 455.4 243.36
+o image = 201.12 455.52 308.64
+o image = 266.4 426.72 373.92
+o image = 331.68 547.8 439.2
+o image = 397.08 518.28 504.6
+o image = 462.36 260.64 569.88
+
+=== shh-cb-72-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-48-b6
+@@ 14 2
+<w:sz w:val="144"/>
+<w:szCs w:val="144"/>
+@@ 27 2
+<w:sz w:val="144"/>
+<w:szCs w:val="144"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 159.02 = 418.54 72 TEXTODE b
+l 255.5 = 404.17 72.02 EXEMPLO b
+l 351.89 = 233.93 72 COM b
+l 448.39 = 373.75 = SOMBRA b
+l 544.75 = 270.14 = PARA b
+l 641.14 = 414.65 = QUEBRAR b
+l 737.62 = 450.41 72.02 EMVARIAS b
+o image 36.72 63.24 485.88 223.44
+o image = 159.72 471.42 319.38
+o image = 256.08 301.14 415.74
+o image = 352.56 438.3 512.22
+o image = 448.92 334.5 608.58
+o image = 545.28 478.26 704.94
+o image = 641.76 516.66 801.42
+page 595.32 841.92
+l 145.22 = 445.82 72 LINHASNO b
+l 241.7 = 352.67 72.02 MINIMO b
+l 338.09 = 380.38 72 DUASOU b
+l 434.57 = 254.86 72.02 TRES b
+l 467.71 = 142.48 12 DepoisHxg
+o image = 49.44 513.3 209.1
+o image = 145.92 420.06 305.58
+o image = 242.28 446.82 401.94
+o image = 338.76 347.7 498.42
+
+=== shh-cb-8-b6
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-cb-72-b6
+@@ 14 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+@@ 27 2
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 93.5 = 445.67 8.04 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREMVARIASLINHASNOMINIMODUASOUTRES b
+l 107.78 = 142.48 12 DepoisHxg
+o image 78.84 81.84 457.08 101.64
+
+=== shh-empty-18
+@ why engine: an empty paragraph with a text shadow
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-8-b6
+@@ 13 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+@@ 22 0
+</w:p>
+<w:p>
+@@ 23 0
+<w:t xml:space="preserve">Meio Hxg</w:t>
+@+ 7 4
+@@ 25 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+@@ 33 2
+</w:pPr>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 122.3 = 133.85 = MeioHxg
+l 162.62 = 142.48 = DepoisHxg
+o image 71.64 78.84 109.2 122.4
+o image = 119.16 109.02 162.54
+
+=== shh-exact-18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-ca-8-b6
+@@ 11 0
+<w:spacing w:line="480" w:lineRule="exact"/>
+@@ 13 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+@@ 25 2
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 103.82 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 127.82 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 143.78 = 142.48 12 DepoisHxg
+o image 71.64 78.6 508.56 122.16
+o image = 102.6 428.1 145.98
+
+=== shh-l259-18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-exact-18
+@@ 11 1
+<w:spacing w:line="259" w:lineRule="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 104.06 = 489.28 18 TEXTODEEXEMPLOCOMSOMBRAPARAQUEBRAREM
+l 132.74 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 153.02 = 142.48 12 DepoisHxg
+o image 71.64 78.84 508.56 122.4
+o image = 107.52 428.1 150.9
+
+=== shh-l360-18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-l259-18
+@@ 11 1
+<w:spacing w:line="360" w:lineRule="auto"/>
+--- !office < shh-l259-18
+@@ 5 2
+l 143.9 = 403.34 = VARIASLINHASNOMINIMODUASOUTRES
+l 175.34 = 142.48 12 DepoisHxg
+@@ 8 1
+o image = 118.68 428.1 162.06
+
+=== shh-least-18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-l360-18
+@@ 11 1
+<w:spacing w:line="400" w:lineRule="atLeast"/>
+--- !office = shh-ca-18-b6
+
+=== shh-mix-12in18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-least-18
+@@ 10 2
+<w:r>
+@@ 16 0
+</w:rPr>
+<w:t xml:space="preserve">Grande Hxg </w:t>
+</w:r>
+@+ 23 3
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 22 1
+<w:t xml:space="preserve">sombra pequena Hxg </w:t>
+</w:r>
+@@ 28 5
+@@ 34 1
+<w:t xml:space="preserve">Grande de novo Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 101.78 = 429.42 18 GrandeHxgsombrapequenaHxgGrandedenovoHxg
+l 117.86 = 142.48 12 DepoisHxg
+o image 165.72 84.84 290.4 114.24
+
+=== shh-mix-18in12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < shh-mix-12in18
+@@ 13 2
+@+ 21 2
+@@ 16 1
+<w:t xml:space="preserve">Pequeno Hxg </w:t>
+@@ 21 2
+@+ 34 2
+@@ 29 1
+<w:t xml:space="preserve">SOMBRA GRANDE Hxg </w:t>
+@@ 34 2
+@+ 21 2
+@@ 37 1
+<w:t xml:space="preserve">Pequeno de novo Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 136.5 12 AntesHxg
+l 104.06 = 426.71 18 PequenoHxgSOMBRAGRANDEHxgPequenodenovoHxg
+l 122.3 = 142.48 12 DepoisHxg
+o image 138.84 78.84 334.08 122.4

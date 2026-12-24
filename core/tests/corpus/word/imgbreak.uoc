@@ -1,0 +1,327 @@
+uo-corpus 1
+
+=== ib-antes
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAAABJRU5ErkJggg=
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="80"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Veja os itens do exemplo a seguir abaixo:</w:t>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="1905000" cy="177800"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1905000" cy="177800"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">depois da imagem fim</w:t>
+</w:r>
+</w:p>
+@+ 4 5
+<w:t xml:space="preserve">Veja os itens do exemplo a seguir abaixo</w:t>
+@+ 10 5
+<wp:docPr id="2" name="img2"/>
+@+ 16 4
+<pic:cNvPr id="2" name="img2"/>
+@+ 21 32
+<w:t xml:space="preserve">Veja os itens do exemplo a seguir 123</w:t>
+@+ 54 5
+<wp:docPr id="3" name="img3"/>
+@+ 60 4
+<pic:cNvPr id="3" name="img3"/>
+@+ 65 32
+<w:t xml:space="preserve">Veja os itens do exemplo a seguir (</w:t>
+@+ 98 5
+<wp:docPr id="4" name="img4"/>
+@+ 104 4
+<pic:cNvPr id="4" name="img4"/>
+@+ 109 32
+<w:t xml:space="preserve">Veja os itens do exemplo a seguir abaixo-</w:t>
+@+ 142 5
+<wp:docPr id="5" name="img5"/>
+@+ 148 4
+<pic:cNvPr id="5" name="img5"/>
+@+ 153 32
+<w:t xml:space="preserve">Veja os itens do exemplo a seguir abaixo </w:t>
+@+ 186 5
+<wp:docPr id="6" name="img6"/>
+@+ 192 4
+<pic:cNvPr id="6" name="img6"/>
+@+ 197 32
+<w:t xml:space="preserve">Veja os itens do exemplo a seguir abaixo </w:t>
+@+ 230 5
+<wp:docPr id="7" name="img7"/>
+@+ 236 4
+<pic:cNvPr id="7" name="img7"/>
+@+ 241 32
+<w:t xml:space="preserve">Veja os itens do exemplo a seguir “</w:t>
+@+ 274 5
+<wp:docPr id="8" name="img8"/>
+@+ 280 4
+<pic:cNvPr id="8" name="img8"/>
+@+ 285 32
+@+ 9 5
+<wp:extent cx="3810000" cy="177800"/>
+<wp:docPr id="9" name="img9"/>
+@+ 324 4
+<pic:cNvPr id="9" name="img9"/>
+@+ 329 11
+<a:ext cx="3810000" cy="177800"/>
+@+ 33 25
+<wp:extent cx="3810000" cy="177800"/>
+<wp:docPr id="10" name="img10"/>
+@+ 368 4
+<pic:cNvPr id="10" name="img10"/>
+@+ 373 32
+@+ 97 5
+<wp:extent cx="3810000" cy="177800"/>
+<wp:docPr id="11" name="img11"/>
+@+ 412 4
+<pic:cNvPr id="11" name="img11"/>
+@+ 417 32
+@+ 141 5
+<wp:extent cx="3810000" cy="177800"/>
+<wp:docPr id="12" name="img12"/>
+@+ 456 4
+<pic:cNvPr id="12" name="img12"/>
+@+ 461 32
+@+ 185 5
+<wp:extent cx="3810000" cy="177800"/>
+<wp:docPr id="13" name="img13"/>
+@+ 500 4
+<pic:cNvPr id="13" name="img13"/>
+@+ 505 32
+@+ 229 5
+<wp:extent cx="3810000" cy="177800"/>
+<wp:docPr id="14" name="img14"/>
+@+ 544 4
+<pic:cNvPr id="14" name="img14"/>
+@+ 549 32
+@+ 273 5
+<wp:extent cx="3810000" cy="177800"/>
+<wp:docPr id="15" name="img15"/>
+@+ 588 4
+<pic:cNvPr id="15" name="img15"/>
+@+ 593 32
+@+ 317 5
+<wp:extent cx="3810000" cy="177800"/>
+<wp:docPr id="16" name="img16"/>
+@+ 632 4
+<pic:cNvPr id="16" name="img16"/>
+@+ 637 32
+@+ 361 5
+<wp:extent cx="4826000" cy="177800"/>
+<wp:docPr id="17" name="img17"/>
+@+ 676 4
+<pic:cNvPr id="17" name="img17"/>
+@+ 681 11
+<a:ext cx="4826000" cy="177800"/>
+@+ 385 25
+<wp:extent cx="4826000" cy="177800"/>
+<wp:docPr id="18" name="img18"/>
+@+ 720 4
+<pic:cNvPr id="18" name="img18"/>
+@+ 725 32
+@+ 449 5
+<wp:extent cx="4826000" cy="177800"/>
+<wp:docPr id="19" name="img19"/>
+@+ 764 4
+<pic:cNvPr id="19" name="img19"/>
+@+ 769 32
+@+ 493 5
+<wp:extent cx="4826000" cy="177800"/>
+<wp:docPr id="20" name="img20"/>
+@+ 808 4
+<pic:cNvPr id="20" name="img20"/>
+@+ 813 32
+@+ 537 5
+<wp:extent cx="4826000" cy="177800"/>
+<wp:docPr id="21" name="img21"/>
+@+ 852 4
+<pic:cNvPr id="21" name="img21"/>
+@+ 857 32
+@+ 581 5
+<wp:extent cx="4826000" cy="177800"/>
+<wp:docPr id="22" name="img22"/>
+@+ 896 4
+<pic:cNvPr id="22" name="img22"/>
+@+ 901 32
+@+ 625 5
+<wp:extent cx="4826000" cy="177800"/>
+<wp:docPr id="23" name="img23"/>
+@+ 940 4
+<pic:cNvPr id="23" name="img23"/>
+@+ 945 32
+@+ 669 5
+<wp:extent cx="4826000" cy="177800"/>
+<wp:docPr id="24" name="img24"/>
+@+ 984 4
+<pic:cNvPr id="24" name="img24"/>
+@+ 989 32
+<w:t xml:space="preserve">Texto de exemplo que ocupa boa parte da linha antes da figura</w:t>
+@+ 1022 4
+<wp:extent cx="762000" cy="177800"/>
+<wp:docPr id="25" name="img25"/>
+@+ 1028 4
+<pic:cNvPr id="25" name="img25"/>
+@+ 1033 11
+<a:ext cx="762000" cy="177800"/>
+@+ 1045 12
+<w:t xml:space="preserve">e o texto continua depois dela ate o fim do paragrafo.</w:t>
+@+ 1058 12
+<wp:extent cx="1524000" cy="177800"/>
+<wp:docPr id="26" name="img26"/>
+@+ 1072 4
+<pic:cNvPr id="26" name="img26"/>
+@+ 1077 11
+<a:ext cx="1524000" cy="177800"/>
+@+ 1089 25
+<wp:extent cx="3048000" cy="177800"/>
+<wp:docPr id="27" name="img27"/>
+@+ 1116 4
+<pic:cNvPr id="27" name="img27"/>
+@+ 1121 11
+<a:ext cx="3048000" cy="177800"/>
+@+ 1133 15
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 84.86 85.1 486.04 11.04 Vejaositensdoexemploaseguirabaixo:depoisda
+l 97.7 = 141.33 = imagemfim
+l 117.86 = 483 = Vejaositensdoexemploaseguirabaixodepoisda
+l 130.58 = 141.33 = imagemfim
+l 150.86 = 468.96 = Vejaositensdoexemploaseguir123depoisda
+l 163.58 = 141.33 = imagemfim
+l 183.86 = 496.14 = Vejaositensdoexemploaseguir(depoisdaimagem
+l 196.58 = 99.1 = fim
+l 216.86 = 486.75 = Vejaositensdoexemploaseguirabaixo-depoisda
+l 229.58 = 141.33 = imagemfim
+l 249.86 = 486.04 = Vejaositensdoexemploaseguirabaixodepoisda
+l 262.61 = 141.33 = imagemfim
+l 282.77 = 486.04 = Vejaositensdoexemploaseguirabaixodepoisda
+l 295.61 = 141.33 = imagemfim
+l 315.77 = 496.14 = Vejaositensdoexemploaseguir"depoisdaimagem
+l 328.49 = 99.1 = fim
+l 345.05 = 287.81 = Vejaositensdoexemploaseguirabaixo:
+l 361.37 385.15 492.12 = depoisdaimagemfim
+l 378.05 85.1 285.3 = Vejaositensdoexemploaseguirabaixo
+l 394.37 385.15 492.12 = depoisdaimagemfim
+l 411.05 85.1 271.17 = Vejaositensdoexemploaseguir123
+l 427.37 385.15 492.12 = depoisdaimagemfim
+l 444.07 85.1 256.57 = Vejaositensdoexemploaseguir(
+l 460.39 385.15 492.12 = depoisdaimagemfim
+l 476.95 85.1 285.3 = Vejaositensdoexemploaseguirabaixo
+l 493.39 385.15 492.12 = depoisdaimagemfim
+l 509.95 85.1 285.3 = Vejaositensdoexemploaseguirabaixo
+l 526.39 385.15 492.12 = depoisdaimagemfim
+l 542.95 85.1 250.41 = Vejaositensdoexemploaseguir
+l 559.27 = 468 = abaixodepoisda
+l 572.11 = 141.33 = imagemfim
+l 588.55 = 256.53 = Vejaositensdoexemploaseguir"
+l 604.99 385.15 492.12 = depoisdaimagemfim
+l 621.58 85.1 287.81 = Vejaositensdoexemploaseguirabaixo:
+l 638.02 465.1 497.07 = depois
+l 650.74 85.1 156.55 = daimagemfim
+l 667.18 = 285.3 = Vejaositensdoexemploaseguirabaixo
+l 683.62 465.1 497.07 = depois
+l 696.34 85.1 156.55 = daimagemfim
+l 712.9 = 271.17 = Vejaositensdoexemploaseguir123
+l 729.22 465.1 497.07 = depois
+l 741.94 85.1 156.55 = daimagemfim
+o image 288.67 70.85 438.67 84.85
+o image 285.62 103.83 435.62 117.83
+o image 271.56 136.81 421.56 150.81
+o image 256.87 169.79 406.87 183.79
+o image 289.28 202.77 439.28 216.77
+o image 288.67 235.75 438.67 249.75
+o image = 268.73 = 282.73
+o image 256.87 301.71 406.87 315.71
+o image 85.05 347.34 385.05 361.34
+o image = 380.32 = 394.32
+o image = 413.3 = 427.3
+o image = 446.28 = 460.28
+o image = 479.26 = 493.26
+o image = 512.24 = 526.24
+o image 120.52 545.22 420.52 559.22
+o image 85.05 590.85 385.05 604.85
+o image = 623.83 465.05 637.83
+o image = 669.46 = 683.46
+o image = 715.09 = 729.09
+page 595.32 841.92
+l 81.12 = 256.57 = Vejaositensdoexemploaseguir(
+l 97.58 465.1 497.07 = depois
+l 110.3 85.1 156.55 = daimagemfim
+l 126.86 = 285.3 = Vejaositensdoexemploaseguirabaixo
+l 143.18 465.1 497.07 = depois
+l 155.9 85.1 156.55 = daimagemfim
+l 172.46 = 285.3 = Vejaositensdoexemploaseguirabaixo
+l 188.78 465.1 497.07 = depois
+l 201.5 85.1 156.55 = daimagemfim
+l 218.06 = 250.41 = Vejaositensdoexemploaseguir
+l 234.5 = 117.12 = abaixo
+l 247.22 = 192.07 = depoisdaimagemfim
+l 263.69 = 256.53 = Vejaositensdoexemploaseguir"
+l 280.13 465.1 497.07 = depois
+l 292.85 85.1 156.55 = daimagemfim
+l 313.13 = 496 = Textodeexemploqueocupaboapartedalinhaantesdafiguraeotexto
+l 325.85 = 298.68 = continuadepoisdelaateofimdoparagrafo.
+l 342.29 = 393.58 = Textodeexemploqueocupaboapartedalinhaantesdafigura
+l 358.73 205.13 464.05 = eotextocontinuadepoisdelaateofimdoparagrafo.
+l 375.29 85.1 393.58 = Textodeexemploqueocupaboapartedalinhaantesdafigura
+l 391.73 325.15 498.46 = eotextocontinuadepoisdelaateo
+l 404.45 85.1 167.32 = fimdoparagrafo.
+o image = 83.5 = 97.5
+o image = 129.13 = 143.13
+o image = 174.76 = 188.76
+o image 120.52 220.39 500.52 234.39
+o image 85.05 266.01 465.05 280.01
+o image 393.88 298.99 453.88 312.99
+o image 85.05 344.62 205.05 358.62
+o image = 377.6 325.05 391.6

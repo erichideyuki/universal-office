@@ -1,0 +1,605 @@
+uo-corpus 1
+
+=== b22-en-US
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">ar= </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE  </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t>C?</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">r= </w:t>
+@+ 7 5
+<w:instrText xml:space="preserve"> PAGE \\* roman </w:instrText>
+@+ 13 16
+<w:t xml:space="preserve">R= </w:t>
+@+ 30 5
+<w:instrText xml:space="preserve"> PAGE \\* ROMAN </w:instrText>
+@+ 36 16
+<w:t xml:space="preserve">ct= </w:t>
+@+ 53 5
+<w:instrText xml:space="preserve"> PAGE \\* CardText </w:instrText>
+@+ 59 16
+<w:t xml:space="preserve">ot= </w:t>
+@+ 76 5
+<w:instrText xml:space="preserve"> PAGE \\* OrdText </w:instrText>
+@+ 82 16
+<w:t xml:space="preserve">o= </w:t>
+@+ 99 5
+<w:instrText xml:space="preserve"> PAGE \\* Ordinal </w:instrText>
+@+ 105 16
+<w:t xml:space="preserve">ad= </w:t>
+@+ 122 5
+<w:instrText xml:space="preserve"> PAGE \\* ArabicDash </w:instrText>
+@+ 128 16
+<w:t xml:space="preserve">dt= </w:t>
+@+ 145 5
+<w:instrText xml:space="preserve"> PAGE \\* DollarText </w:instrText>
+@+ 151 16
+<w:t xml:space="preserve">hx= </w:t>
+@+ 168 5
+<w:instrText xml:space="preserve"> PAGE \\* Hex </w:instrText>
+@+ 174 16
+<w:t xml:space="preserve">hxl= </w:t>
+@+ 191 5
+<w:instrText xml:space="preserve"> PAGE \\* hex \\* Lower </w:instrText>
+@+ 197 16
+<w:t xml:space="preserve">al= </w:t>
+@+ 214 5
+<w:instrText xml:space="preserve"> PAGE \\* alphabetic </w:instrText>
+@+ 220 16
+<w:t xml:space="preserve">AL= </w:t>
+@+ 237 5
+<w:instrText xml:space="preserve"> PAGE \\* ALPHABETIC </w:instrText>
+@+ 243 16
+<w:t xml:space="preserve">ctc= </w:t>
+@+ 260 5
+<w:instrText xml:space="preserve"> PAGE \\* CardText \\* Caps </w:instrText>
+@+ 266 16
+<w:t xml:space="preserve">ctu= </w:t>
+@+ 283 5
+<w:instrText xml:space="preserve"> PAGE \\* CardText \\* Upper </w:instrText>
+@+ 289 16
+<w:t xml:space="preserve">otf= </w:t>
+@+ 306 5
+<w:instrText xml:space="preserve"> PAGE \\* OrdText \\* FirstCap </w:instrText>
+@+ 312 16
+<w:t xml:space="preserve">adr= </w:t>
+@+ 329 5
+<w:instrText xml:space="preserve"> PAGE \\* ArabicDash \\* roman </w:instrText>
+@+ 335 16
+<w:t xml:space="preserve">ra= </w:t>
+@+ 352 5
+<w:instrText xml:space="preserve"> PAGE \\* roman \\* ArabicDash </w:instrText>
+@+ 358 16
+<w:t xml:space="preserve">np= </w:t>
+@+ 375 5
+<w:instrText xml:space="preserve"> NUMPAGES \\* CardText </w:instrText>
+@+ 381 11
+<w:t xml:space="preserve"> sp= </w:t>
+@+ 398 5
+<w:instrText xml:space="preserve"> SECTIONPAGES \\* roman </w:instrText>
+@+ 381 16
+<w:t xml:space="preserve">pr= </w:t>
+@+ 416 5
+<w:instrText xml:space="preserve"> PAGEREF alvo \\* roman </w:instrText>
+@+ 422 11
+<w:t xml:space="preserve"> prc= </w:t>
+@+ 439 5
+<w:instrText xml:space="preserve"> PAGEREF alvo \\* CardText </w:instrText>
+@+ 422 16
+<w:t xml:space="preserve">sq= </w:t>
+@+ 457 5
+<w:instrText xml:space="preserve"> SEQ Fig \\* CardText </w:instrText>
+@+ 463 11
+<w:t xml:space="preserve"> sqo= </w:t>
+@+ 480 5
+<w:instrText xml:space="preserve"> SEQ Fig \\* OrdText </w:instrText>
+@+ 463 15
+<w:pPr>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:pgNumType w:start="1"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:pPr>
+</w:p>
+@+ 4 519
+<w:pgNumType w:start="21"/>
+@+ 524 520
+<w:bookmarkStart w:id="1" w:name="alvo"/>
+<w:r>
+<w:t xml:space="preserve">Alvo Hxg</w:t>
+</w:r>
+<w:bookmarkEnd w:id="1"/>
+</w:p>
+@+ 1045 3
+<w:pgNumType w:start="112"/>
+@+ 1049 3
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 132.53 11.04 ar=1Hxg
+l 93.86 = 122.69 = r=iHxg
+l 106.46 = 127.61 = R=IHxg
+l 119.18 = 143.57 = ct=oneHxg
+l 131.78 = = = ot=firstHxg
+l 144.38 = 137.45 = o=1stHxg
+l 157.1 = 148.37 = ad=-1-Hxg
+l 169.7 = 202.25 = dt=oneand00/100Hxg
+l 182.42 = 134.33 = hx=1Hxg
+l 195.02 = 136.85 = hxl=1Hxg
+l 207.62 = 131.33 = al=aHxg
+l 220.34 = 137.45 = AL=AHxg
+l 232.94 = 151.49 = ctc=OneHxg
+l 245.66 = 155.09 = ctu=ONEHxg
+l 258.26 = 150.29 = otf=FirstHxg
+l 271.01 = 134.93 = adr=iHxg
+l 283.61 = 145.97 = ra=-1-Hxg
+l 296.21 = 180.53 = np=threesp=iHxg
+l 308.93 = 266.24 = pr=cxiiprc=onehundredtwelveHxg
+l 321.53 = 212.24 = sq=onesqo=secondHxg
+page 595.32 841.92
+l 81.12 = 138.65 = ar=21Hxg
+l 93.86 = 133.73 = r=xxiHxg
+l 106.46 = 142.25 = R=XXIHxg
+l 119.18 = 178.97 = ct=twenty-oneHxg
+l 131.78 = = = ot=twenty-firstHxg
+l 144.38 = 143.57 = o=21stHxg
+l 157.1 = 154.49 = ad=-21-Hxg
+l 169.7 = 237.68 = dt=twenty-oneand00/100Hxg
+l 182.42 = 140.45 = hx=15Hxg
+l 195.02 = 142.97 = hxl=15Hxg
+l 207.62 = 131.33 = al=uHxg
+l 220.34 = 138.05 = AL=UHxg
+l 232.94 = 190.61 = ctc=Twenty-OneHxg
+l 245.66 = 205.28 = ctu=TWENTY-ONEHxg
+l 258.26 = 185.69 = otf=Twenty-firstHxg
+l 271.01 = 145.97 = adr=xxiHxg
+l 283.61 = 152.09 = ra=-21-Hxg
+@+ 20 2
+l 321.53 = 211.64 = sq=threesqo=fourthHxg
+page 595.32 841.92
+l 81.12 = 144.77 = ar=112Hxg
+l 93.86 = 136.13 = r=cxiiHxg
+l 106.46 = 145.97 = R=CXIIHxg
+l 119.18 = 221.12 = ct=onehundredtwelveHxg
+l 131.78 = 222.32 = ot=onehundredtwelfthHxg
+l 144.38 = 150.29 = o=112thHxg
+l 157.1 = 160.61 = ad=-112-Hxg
+l 169.7 = 279.92 = dt=onehundredtwelveand00/100Hxg
+l 182.42 = 140.45 = hx=70Hxg
+l 195.02 = 142.97 = hxl=70Hxg
+l 207.62 = 155.81 = al=hhhhhHxg
+l 220.34 = 169.73 = AL=HHHHHHxg
+l 232.94 = 234.56 = ctc=OneHundredTwelveHxg
+l 245.66 = 261.44 = ctu=ONEHUNDREDTWELVEHxg
+l 258.26 = 227.96 = otf=OnehundredtwelfthHxg
+l 271.01 = 148.37 = adr=cxiiHxg
+l 283.61 = 158.21 = ra=-112-Hxg
+@+ 41 2
+l 321.53 = 198.29 = sq=fivesqo=sixthHxg
+l 334.25 = 128.47 = AlvoHxg
+
+=== b22-es-ES
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-18
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = b22-en-US
+--- !office < b22-en-US
+@@ 6 3
+l 119.18 = 145.37 = ct=UnoHxg
+l 131.78 = 164.33 = ot=PrimeroHxg
+l 144.38 = 132.89 = o=1ºHxg
+@@ 10 1
+l 169.7 = 203.45 = dt=Unocon00/100Hxg
+@@ 15 3
+l 232.94 = 150.89 = ctc=UnoHxg
+l 245.66 = 155.69 = ctu=UNOHxg
+l 258.26 = 167.33 = otf=PrimeroHxg
+@@ 20 3
+l 296.21 = 177.41 = np=Tressp=iHxg
+l 308.93 = 228.8 = pr=cxiiprc=CientodoceHxg
+l 321.53 = 222.68 = sq=Unosqo=SegundoHxg
+@@ 27 3
+l 119.18 = 171.05 = ct=VeintiunoHxg
+l 131.78 = 211.28 = ot=VigésimoprimeroHxg
+l 144.38 = 139.01 = o=21ºHxg
+@@ 31 1
+l 169.7 = 229.16 = dt=Veintiunocon00/100Hxg
+@@ 36 3
+l 232.94 = 176.57 = ctc=VeintiunoHxg
+l 245.66 = 191.21 = ctu=VEINTIUNOHxg
+l 258.26 = 214.41 = otf=VigésimoprimeroHxg
+@@ 41 3
+l 296.21 = 177.41 = np=Tressp=iHxg
+l 308.93 = 228.8 = pr=cxiiprc=CientodoceHxg
+l 321.53 = 213.45 = sq=Tressqo=CuartoHxg
+@@ 48 3
+l 119.18 = 183.89 = ct=CientodoceHxg
+l 131.78 = 235.28 = ot=CentésimoduodécimoHxg
+l 144.38 = 145.13 = o=112ºHxg
+@@ 52 1
+l 169.7 = 242 = dt=Cientodocecon00/100Hxg
+@@ 57 3
+l 232.94 = 191.21 = ctc=CientoDoceHxg
+l 245.66 = 207.56 = ctu=CIENTODOCEHxg
+l 258.26 = 238.4 = otf=CentésimoduodécimoHxg
+@@ 62 3
+l 296.21 = 177.41 = np=Tressp=iHxg
+l 308.93 = 228.8 = pr=cxiiprc=CientodoceHxg
+l 321.53 = 214.76 = sq=Cincosqo=SextoHxg
+
+=== b22pt-ad
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 139
+<w:t xml:space="preserve">ad1= </w:t>
+@@ 166 353
+@@ 531 139
+<w:t xml:space="preserve">ad21= </w:t>
+@@ 691 353
+@@ 1056 139
+<w:t xml:space="preserve">ad112= </w:t>
+@@ 1214 360
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 154.49 11.04 ad1=-1-Hxg
+page 595.32 841.92
+l = = 166.73 = ad21=-21-Hxg
+page 595.32 841.92
+l = = 178.97 = ad112=-112-Hxg
+
+=== b22pt-adr
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 346
+<w:t xml:space="preserve">adr1= </w:t>
+@@ 373 146
+@@ 531 346
+<w:t xml:space="preserve">adr21= </w:t>
+@@ 898 146
+@@ 1056 346
+<w:t xml:space="preserve">adr112= </w:t>
+@@ 1421 153
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.05 11.04 adr1=iHxg
+page 595.32 841.92
+l = = 158.21 = adr21=xxiHxg
+page 595.32 841.92
+l = = 166.73 = adr112=cxiiHxg
+
+=== b22pt-al
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 231
+<w:t xml:space="preserve">al1= </w:t>
+@@ 258 261
+@@ 531 231
+<w:t xml:space="preserve">al21= </w:t>
+@@ 783 261
+@@ 1056 231
+<w:t xml:space="preserve">al112= </w:t>
+@@ 1306 268
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 137.45 11.04 al1=aHxg
+page 595.32 841.92
+l = = 143.57 = al21=uHxg
+page 595.32 841.92
+l = = 174.17 = al112=hhhhhHxg
+
+=== b22pt-ar
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 1
+<w:t xml:space="preserve">ar1= </w:t>
+@@ 28 491
+@@ 531 1
+<w:t xml:space="preserve">ar21= </w:t>
+@@ 553 491
+@@ 1056 1
+<w:t xml:space="preserve">ar112= </w:t>
+@@ 1076 498
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 138.65 11.04 ar1=1Hxg
+page 595.32 841.92
+l = = 150.89 = ar21=21Hxg
+page 595.32 841.92
+l = = 163.13 = ar112=112Hxg
+
+=== b22pt-ct
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 70
+<w:t xml:space="preserve">ct1= </w:t>
+@@ 97 422
+@@ 531 70
+<w:t xml:space="preserve">ct21= </w:t>
+@@ 622 422
+@@ 1056 70
+<w:t xml:space="preserve">ct112= </w:t>
+@@ 1145 429
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 148.37 11.04 ct1=UmHxg
+page 595.32 841.92
+l = = 190.01 = ct21=VinteeumHxg
+page 595.32 841.92
+l = = 208.88 = ct112=CentoedozeHxg
+
+=== b22pt-ctc
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 277
+<w:t xml:space="preserve">ctc1= </w:t>
+@@ 304 215
+@@ 531 277
+<w:t xml:space="preserve">ctc21= </w:t>
+@@ 829 215
+@@ 1056 277
+<w:t xml:space="preserve">ctc112= </w:t>
+@@ 1352 222
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 153.89 11.04 ctc1=UmHxg
+page 595.32 841.92
+l = = 198.53 = ctc21=VinteEUmHxg
+page 595.32 841.92
+l = = 217.52 = ctc112=CentoEDozeHxg
+
+=== b22pt-ctu
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 300
+<w:t xml:space="preserve">ctu1= </w:t>
+@@ 327 192
+@@ 531 300
+<w:t xml:space="preserve">ctu21= </w:t>
+@@ 852 192
+@@ 1056 300
+<w:t xml:space="preserve">ctu112= </w:t>
+@@ 1375 199
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 154.49 11.04 ctu1=UMHxg
+page 595.32 841.92
+l = = 206.48 = ctu21=VINTEEUMHxg
+page 595.32 841.92
+l = = 232.16 = ctu112=CENTOEDOZEHxg
+
+=== b22pt-hx
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 185
+<w:t xml:space="preserve">hx1= </w:t>
+@@ 212 307
+@@ 531 185
+<w:t xml:space="preserve">hx21= </w:t>
+@@ 737 307
+@@ 1056 185
+<w:t xml:space="preserve">hx112= </w:t>
+@@ 1260 314
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 140.45 11.04 hx1=1Hxg
+page 595.32 841.92
+l = = 152.69 = hx21=15Hxg
+page 595.32 841.92
+l = = 158.81 = hx112=70Hxg
+
+=== b22pt-o
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 116
+<w:t xml:space="preserve">o1= </w:t>
+@@ 143 376
+@@ 531 116
+<w:t xml:space="preserve">o21= </w:t>
+@@ 668 376
+@@ 1056 116
+<w:t xml:space="preserve">o112= </w:t>
+@@ 1191 383
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 139.01 11.04 o1=1ºHxg
+page 595.32 841.92
+l = = 151.25 = o21=21ºHxg
+page 595.32 841.92
+l = = 163.49 = o112=112ºHxg
+
+=== b22pt-ot
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 93
+<w:t xml:space="preserve">ot1= </w:t>
+@@ 120 399
+@@ 531 93
+<w:t xml:space="preserve">ot21= </w:t>
+@@ 645 399
+@@ 1056 93
+<w:t xml:space="preserve">ot112= </w:t>
+@@ 1168 406
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 172.85 11.04 ot1=PrimeiroHxg
+page 595.32 841.92
+l = = 226.04 = ot21=VigésimoprimeiroHxg
+page 595.32 841.92
+l = = 280.64 = ot112=CentésimodécimosegundoHxg
+
+=== b22pt-otf
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 323
+<w:t xml:space="preserve">otf1= </w:t>
+@@ 350 169
+@@ 531 323
+<w:t xml:space="preserve">otf21= </w:t>
+@@ 875 169
+@@ 1056 323
+<w:t xml:space="preserve">otf112= </w:t>
+@@ 1398 176
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 175.97 11.04 otf1=PrimeiroHxg
+page 595.32 841.92
+l = = 229.16 = otf21=VigésimoprimeiroHxg
+page 595.32 841.92
+l = = 283.64 = otf112=CentésimodécimosegundoHxg
+
+=== b22pt-other
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 391
+@@ 438 41
+@@ 517 1057
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 172.61 11.04 np=Umsp=iHxg
+l 93.86 = 219.56 = sq=Umsqo=SegundoHxg
+
+=== b22pt-rlo
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 24
+<w:t xml:space="preserve">rlo1= </w:t>
+@@ 51 468
+@@ 531 24
+<w:t xml:space="preserve">rlo21= </w:t>
+@@ 576 468
+@@ 1056 24
+<w:t xml:space="preserve">rlo112= </w:t>
+@@ 1099 475
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 137.45 11.04 rlo1=iHxg
+page 595.32 841.92
+l = = 154.49 = rlo21=xxiHxg
+page 595.32 841.92
+l = = 163.13 = rlo112=cxiiHxg
+
+=== b22pt-rup
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b22-en-US
+@@ 6 47
+<w:t xml:space="preserve">rup1= </w:t>
+@@ 74 445
+@@ 531 47
+<w:t xml:space="preserve">rup21= </w:t>
+@@ 599 445
+@@ 1056 47
+<w:t xml:space="preserve">rup112= </w:t>
+@@ 1122 452
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 141.65 11.04 rup1=IHxg
+page 595.32 841.92
+l = = 162.53 = rup21=XXIHxg
+page 595.32 841.92
+l = = 172.25 = rup112=CXIIHxg

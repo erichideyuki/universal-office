@@ -1,0 +1,1283 @@
+uo-corpus 1
+
+=== jm-duplo
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="5960"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+@+ 10 6
+@+ 10 12
+@+ 10 22
+<w:t xml:space="preserve">  </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">e fim da linha seguinte</w:t>
+</w:r>
+</w:p>
+@+ 4 4
+<w:ind w:left="0" w:right="5964"/>
+@+ 9 57
+<w:ind w:left="0" w:right="5967"/>
+@+ 67 57
+<w:ind w:left="0" w:right="5973"/>
+@+ 125 57
+<w:ind w:left="0" w:right="5976"/>
+@+ 183 57
+<w:ind w:left="0" w:right="5980"/>
+@+ 241 57
+<w:ind w:left="0" w:right="5757"/>
+@+ 299 50
+<w:t xml:space="preserve">que fim da linha seguinte</w:t>
+@+ 350 6
+<w:ind w:left="0" w:right="5761"/>
+@+ 357 57
+<w:ind w:left="0" w:right="5764"/>
+@+ 415 57
+<w:ind w:left="0" w:right="5770"/>
+@+ 473 57
+<w:ind w:left="0" w:right="5773"/>
+@+ 531 57
+<w:ind w:left="0" w:right="5777"/>
+@+ 589 57
+<w:ind w:left="0" w:right="5035"/>
+@+ 647 50
+<w:t xml:space="preserve">documento fim da linha seguinte</w:t>
+@+ 698 6
+<w:ind w:left="0" w:right="5039"/>
+@+ 705 57
+<w:ind w:left="0" w:right="5042"/>
+@+ 763 57
+<w:ind w:left="0" w:right="5048"/>
+@+ 821 57
+<w:ind w:left="0" w:right="5051"/>
+@+ 879 57
+<w:ind w:left="0" w:right="5055"/>
+@+ 937 53
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 211.88 11.04 ababababababababe
+l 93.86 = 185.63 = fimdalinhaseguinte
+l 106.46 = 211.63 = ababababababababe
+l 119.18 = 185.63 = fimdalinhaseguinte
+l 131.78 = 211.51 = ababababababababe
+l 144.38 = 185.63 = fimdalinhaseguinte
+l 157.1 = 211.17 = abababababababab
+l 169.7 = 194.79 = efimdalinhaseguinte
+l 182.42 = 211 = abababababababab
+l 195.02 = 194.79 = efimdalinhaseguinte
+l 207.62 = 210.88 = abababababababab
+l 220.34 = 194.79 = efimdalinhaseguinte
+l 232.94 = 222.07 = ababababababababque
+l 245.66 = 185.63 = fimdalinhaseguinte
+l 258.26 = 221.83 = ababababababababque
+l 271.01 = 185.63 = fimdalinhaseguinte
+l 283.61 = 221.71 = ababababababababque
+l 296.21 = 185.63 = fimdalinhaseguinte
+l 308.93 = 221.44 = abababababababab
+l 321.53 = 207.01 = quefimdalinhaseguinte
+l 334.25 = 221.33 = abababababababab
+l 346.85 = 207.01 = quefimdalinhaseguinte
+l 359.45 = 221.07 = abababababababab
+l 372.17 = 207.01 = quefimdalinhaseguinte
+l 384.77 = 258.34 = ababababababababdocumento
+l 397.49 = 185.63 = fimdalinhaseguinte
+l 410.09 = 258.11 = ababababababababdocumento
+l 422.69 = 185.63 = fimdalinhaseguinte
+l 435.41 = 257.99 = ababababababababdocumento
+l 448.03 = 185.63 = fimdalinhaseguinte
+l 460.75 = 257.53 = abababababababab
+l 473.35 = 243 = documentofimdalinhaseguinte
+l 485.95 = 257.41 = abababababababab
+l 498.67 = 243 = documentofimdalinhaseguinte
+l 511.27 = 257.16 = abababababababab
+l 523.99 = 243 = documentofimdalinhaseguinte
+
+=== jm-meio22x4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jm-duplo
+@@ 8 1
+<w:ind w:left="0" w:right="5745"/>
+@@ 14 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 20 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 26 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 32 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 56 1
+<w:t xml:space="preserve"> </w:t>
+@@ 66 1
+<w:ind w:left="0" w:right="5749"/>
+@@ 72 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 78 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 84 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 90 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 114 1
+<w:t xml:space="preserve"> </w:t>
+@@ 124 1
+<w:ind w:left="0" w:right="5752"/>
+@@ 130 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 136 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 142 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 148 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 172 1
+<w:t xml:space="preserve"> </w:t>
+@@ 182 1
+<w:ind w:left="0" w:right="5758"/>
+@@ 188 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 194 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 200 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 206 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 230 1
+<w:t xml:space="preserve"> </w:t>
+@@ 240 1
+<w:ind w:left="0" w:right="5761"/>
+@@ 246 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 252 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 258 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 264 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 288 1
+<w:t xml:space="preserve"> </w:t>
+@@ 298 1
+<w:ind w:left="0" w:right="5765"/>
+@@ 304 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 310 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 316 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 322 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 346 1
+<w:t xml:space="preserve"> </w:t>
+@@ 356 1
+<w:ind w:left="0" w:right="5587"/>
+@@ 362 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 368 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 374 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 380 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 404 1
+<w:t xml:space="preserve"> </w:t>
+@@ 414 1
+<w:ind w:left="0" w:right="5591"/>
+@@ 420 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 426 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 432 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 438 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 462 1
+<w:t xml:space="preserve"> </w:t>
+@@ 472 1
+<w:ind w:left="0" w:right="5594"/>
+@@ 478 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 484 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 490 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 496 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 520 1
+<w:t xml:space="preserve"> </w:t>
+@@ 530 1
+<w:ind w:left="0" w:right="5600"/>
+@@ 536 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 542 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 548 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 554 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 578 1
+<w:t xml:space="preserve"> </w:t>
+@@ 588 1
+<w:ind w:left="0" w:right="5603"/>
+@@ 594 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 600 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 606 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 612 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 636 1
+<w:t xml:space="preserve"> </w:t>
+@@ 646 1
+<w:ind w:left="0" w:right="5607"/>
+@@ 652 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 658 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 664 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 670 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 694 1
+<w:t xml:space="preserve"> </w:t>
+@@ 704 1
+<w:ind w:left="0" w:right="4898"/>
+@@ 710 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 716 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 722 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 728 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 752 1
+<w:t xml:space="preserve"> </w:t>
+@@ 762 1
+<w:ind w:left="0" w:right="4902"/>
+@@ 768 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 774 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 780 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 786 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 810 1
+<w:t xml:space="preserve"> </w:t>
+@@ 820 1
+<w:ind w:left="0" w:right="4905"/>
+@@ 826 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 832 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 838 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 844 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 868 1
+<w:t xml:space="preserve"> </w:t>
+@@ 878 1
+<w:ind w:left="0" w:right="4911"/>
+@@ 884 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 890 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 896 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 902 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 926 1
+<w:t xml:space="preserve"> </w:t>
+@@ 936 1
+<w:ind w:left="0" w:right="4914"/>
+@@ 942 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 948 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 954 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 960 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 984 1
+<w:t xml:space="preserve"> </w:t>
+@@ 994 1
+<w:ind w:left="0" w:right="4918"/>
+@@ 1000 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 1006 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 1012 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 1018 0
+<w:rPr>
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+</w:rPr>
+@@ 1042 1
+<w:t xml:space="preserve"> </w:t>
+--- !office < jm-duplo
+@@ 3 1
+l 81.12 85.1 222.68 11.04 ababababababababe
+@@ 5 1
+l 106.46 = 222.55 = ababababababababe
+@@ 7 1
+l 131.78 = 222.31 = ababababababababe
+@@ 9 1
+l 157.1 = 221.94 = abababababababab
+@@ 11 1
+l 182.42 = 221.82 = abababababababab
+@@ 13 1
+l 207.62 = 221.7 = abababababababab
+@@ 15 1
+l 232.94 = 230.59 = ababababababababque
+@@ 17 1
+l 258.26 = 230.35 = ababababababababque
+@@ 19 1
+l 283.61 = 230.23 = ababababababababque
+@@ 21 1
+l 308.93 = 229.85 = abababababababab
+@@ 23 1
+l 334.25 = 229.78 = abababababababab
+@@ 25 1
+l 359.45 = 229.61 = abababababababab
+@@ 27 1
+l 384.77 = 265.18 = ababababababababdocumento
+@@ 29 1
+l 410.09 = 264.93 = ababababababababdocumento
+@@ 31 1
+l 435.41 = 264.81 = ababababababababdocumento
+@@ 33 1
+l 460.75 = 264.45 = abababababababab
+@@ 35 1
+l 485.95 = 264.33 = abababababababab
+@@ 37 1
+l 511.27 = 264.08 = abababababababab
+
+=== jm-meio33x2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jm-meio22x4
+@@ 8 1
+<w:ind w:left="0" w:right="4521"/>
+@@ 15 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 25 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 34 4
+@@ 44 4
+@@ 75 0
+@+ 1309 24
+@@ 82 1
+<w:ind w:left="0" w:right="4525"/>
+@@ 89 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 99 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 108 4
+@@ 118 4
+@@ 149 0
+@+ 1309 24
+@@ 156 1
+<w:ind w:left="0" w:right="4528"/>
+@@ 163 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 173 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 182 4
+@@ 192 4
+@@ 223 0
+@+ 1309 24
+@@ 230 1
+<w:ind w:left="0" w:right="4534"/>
+@@ 237 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 247 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 256 4
+@@ 266 4
+@@ 297 0
+@+ 1309 24
+@@ 304 1
+<w:ind w:left="0" w:right="4537"/>
+@@ 311 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 321 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 330 4
+@@ 340 4
+@@ 371 0
+@+ 1309 24
+@@ 378 1
+<w:ind w:left="0" w:right="4541"/>
+@@ 385 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 395 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 404 4
+@@ 414 4
+@@ 445 0
+@+ 1309 24
+@@ 452 1
+<w:ind w:left="0" w:right="4361"/>
+@@ 459 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 469 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 478 4
+@@ 488 4
+@@ 519 0
+@+ 1309 24
+@@ 526 1
+<w:ind w:left="0" w:right="4365"/>
+@@ 533 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 543 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 552 4
+@@ 562 4
+@@ 593 0
+@+ 1309 24
+@@ 600 1
+<w:ind w:left="0" w:right="4368"/>
+@@ 607 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 617 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 626 4
+@@ 636 4
+@@ 667 0
+@+ 1309 24
+@@ 674 1
+<w:ind w:left="0" w:right="4374"/>
+@@ 681 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 691 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 700 4
+@@ 710 4
+@@ 741 0
+@+ 1309 24
+@@ 748 1
+<w:ind w:left="0" w:right="4377"/>
+@@ 755 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 765 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 774 4
+@@ 784 4
+@@ 815 0
+@+ 1309 24
+@@ 822 1
+<w:ind w:left="0" w:right="4381"/>
+@@ 829 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 839 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 848 4
+@@ 858 4
+@@ 889 0
+@+ 1309 24
+@@ 896 1
+<w:ind w:left="0" w:right="3736"/>
+@@ 903 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 913 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 922 4
+@@ 932 4
+@@ 963 0
+@+ 1309 24
+@@ 970 1
+<w:ind w:left="0" w:right="3740"/>
+@@ 977 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 987 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 996 4
+@@ 1006 4
+@@ 1037 0
+@+ 1309 24
+@@ 1044 1
+<w:ind w:left="0" w:right="3743"/>
+@@ 1051 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 1061 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 1070 4
+@@ 1080 4
+@@ 1111 0
+@+ 1309 24
+@@ 1118 1
+<w:ind w:left="0" w:right="3749"/>
+@@ 1125 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 1135 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 1144 4
+@@ 1154 4
+@@ 1185 0
+@+ 1309 24
+@@ 1192 1
+<w:ind w:left="0" w:right="3752"/>
+@@ 1199 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 1209 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 1218 4
+@@ 1228 4
+@@ 1259 0
+@+ 1309 24
+@@ 1266 1
+<w:ind w:left="0" w:right="3756"/>
+@@ 1273 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 1283 2
+<w:sz w:val="66"/>
+<w:szCs w:val="66"/>
+@@ 1292 4
+@@ 1302 4
+@+ 1306 24
+--- !office < jm-meio22x4
+@@ 3 1
+l 81.12 85.1 284.04 11.04 ababababababababababababe
+@@ 5 1
+l 106.46 = 283.67 = ababababababababababababe
+@@ 7 1
+l 131.78 = 283.68 = ababababababababababababe
+@@ 9 1
+l 157.1 = 283.19 = abababababababababababab
+@@ 11 1
+l 182.42 = 283.07 = abababababababababababab
+@@ 13 1
+l 207.62 = 282.83 = abababababababababababab
+@@ 15 1
+l 232.94 = 291.93 = ababababababababababababque
+@@ 17 1
+l 258.26 = 291.8 = ababababababababababababque
+@@ 19 1
+l 283.61 = 291.59 = ababababababababababababque
+@@ 21 1
+l 308.93 = 291.27 = abababababababababababab
+@@ 23 1
+l 334.25 = 291.16 = abababababababababababab
+@@ 25 1
+l 359.45 = 290.8 = abababababababababababab
+@@ 27 1
+l 384.77 = 323.25 = ababababababababababababdocumento
+@@ 29 1
+l 410.09 = 323 = ababababababababababababdocumento
+@@ 31 1
+l 435.41 = 322.9 = ababababababababababababdocumento
+@@ 33 1
+l 460.75 = 322.58 = abababababababababababab
+@@ 35 1
+l 485.95 = 322.4 = abababababababababababab
+@@ 37 1
+l 511.27 = 322.1 = abababababababababababab
+
+=== jm-triplo
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jm-duplo
+@@ 8 1
+<w:ind w:left="0" w:right="5930"/>
+@@ 56 1
+<w:t xml:space="preserve">   </w:t>
+@@ 66 1
+<w:ind w:left="0" w:right="5934"/>
+@@ 114 1
+<w:t xml:space="preserve">   </w:t>
+@@ 124 1
+<w:ind w:left="0" w:right="5937"/>
+@@ 172 1
+<w:t xml:space="preserve">   </w:t>
+@@ 182 1
+<w:ind w:left="0" w:right="5943"/>
+@@ 230 1
+<w:t xml:space="preserve">   </w:t>
+@@ 240 1
+<w:ind w:left="0" w:right="5946"/>
+@@ 288 1
+<w:t xml:space="preserve">   </w:t>
+@@ 298 1
+<w:ind w:left="0" w:right="5950"/>
+@@ 346 1
+<w:t xml:space="preserve">   </w:t>
+@@ 356 1
+<w:ind w:left="0" w:right="5711"/>
+@@ 404 1
+<w:t xml:space="preserve">   </w:t>
+@@ 414 1
+<w:ind w:left="0" w:right="5715"/>
+@@ 462 1
+<w:t xml:space="preserve">   </w:t>
+@@ 472 1
+<w:ind w:left="0" w:right="5718"/>
+@@ 520 1
+<w:t xml:space="preserve">   </w:t>
+@@ 530 1
+<w:ind w:left="0" w:right="5724"/>
+@@ 578 1
+<w:t xml:space="preserve">   </w:t>
+@@ 588 1
+<w:ind w:left="0" w:right="5727"/>
+@@ 636 1
+<w:t xml:space="preserve">   </w:t>
+@@ 646 1
+<w:ind w:left="0" w:right="5731"/>
+@@ 694 1
+<w:t xml:space="preserve">   </w:t>
+@@ 704 1
+<w:ind w:left="0" w:right="4989"/>
+@@ 752 1
+<w:t xml:space="preserve">   </w:t>
+@@ 762 1
+<w:ind w:left="0" w:right="4993"/>
+@@ 810 1
+<w:t xml:space="preserve">   </w:t>
+@@ 820 1
+<w:ind w:left="0" w:right="4996"/>
+@@ 868 1
+<w:t xml:space="preserve">   </w:t>
+@@ 878 1
+<w:ind w:left="0" w:right="5002"/>
+@@ 926 1
+<w:t xml:space="preserve">   </w:t>
+@@ 936 1
+<w:ind w:left="0" w:right="5005"/>
+@@ 984 1
+<w:t xml:space="preserve">   </w:t>
+@@ 994 1
+<w:ind w:left="0" w:right="5009"/>
+@@ 1042 1
+<w:t xml:space="preserve">   </w:t>
+--- !office < jm-meio33x2
+@@ 3 1
+l 81.12 85.1 213.42 11.04 ababababababababe
+@@ 5 1
+l 106.46 = 213.18 = ababababababababe
+@@ 7 1
+l 131.78 = 213.06 = ababababababababe
+@@ 9 1
+l 157.1 = 212.63 = abababababababab
+@@ 11 1
+l 182.42 = 212.51 = abababababababab
+@@ 13 1
+l 207.62 = 212.26 = abababababababab
+@@ 15 1
+l 232.94 = 224.35 = ababababababababque
+@@ 17 1
+l 258.26 = 224.12 = ababababababababque
+@@ 19 1
+l 283.61 = 224 = ababababababababque
+@@ 21 1
+l 308.93 = 223.74 = abababababababab
+@@ 23 1
+l 334.25 = 223.5 = abababababababab
+@@ 25 1
+l 359.45 = 223.37 = abababababababab
+@@ 27 1
+l 384.77 = 260.63 = ababababababababdocumento
+@@ 29 1
+l 410.09 = 260.4 = ababababababababdocumento
+@@ 31 1
+l 435.41 = 260.28 = ababababababababdocumento
+@@ 33 1
+l 460.75 = 259.7 = abababababababab
+@@ 35 1
+l 485.95 = 259.7 = abababababababab
+@@ 37 1
+l 511.27 = 259.46 = abababababababab
+
+=== jm-ultimo22
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jm-meio22x4
+@@ 8 1
+<w:ind w:left="0" w:right="5960"/>
+@@ 14 4
+@@ 24 4
+@@ 34 4
+@@ 44 4
+@@ 72 0
+@+ 1302 4
+@@ 82 1
+<w:ind w:left="0" w:right="5964"/>
+@@ 88 4
+@@ 98 4
+@@ 108 4
+@@ 118 4
+@@ 146 0
+@+ 1302 4
+@@ 156 1
+<w:ind w:left="0" w:right="5967"/>
+@@ 162 4
+@@ 172 4
+@@ 182 4
+@@ 192 4
+@@ 220 0
+@+ 1302 4
+@@ 230 1
+<w:ind w:left="0" w:right="5973"/>
+@@ 236 4
+@@ 246 4
+@@ 256 4
+@@ 266 4
+@@ 294 0
+@+ 1302 4
+@@ 304 1
+<w:ind w:left="0" w:right="5976"/>
+@@ 310 4
+@@ 320 4
+@@ 330 4
+@@ 340 4
+@@ 368 0
+@+ 1302 4
+@@ 378 1
+<w:ind w:left="0" w:right="5980"/>
+@@ 384 4
+@@ 394 4
+@@ 404 4
+@@ 414 4
+@@ 442 0
+@+ 1302 4
+@@ 452 1
+<w:ind w:left="0" w:right="5757"/>
+@@ 458 4
+@@ 468 4
+@@ 478 4
+@@ 488 4
+@@ 516 0
+@+ 1302 4
+@@ 526 1
+<w:ind w:left="0" w:right="5761"/>
+@@ 532 4
+@@ 542 4
+@@ 552 4
+@@ 562 4
+@@ 590 0
+@+ 1302 4
+@@ 600 1
+<w:ind w:left="0" w:right="5764"/>
+@@ 606 4
+@@ 616 4
+@@ 626 4
+@@ 636 4
+@@ 664 0
+@+ 1302 4
+@@ 674 1
+<w:ind w:left="0" w:right="5770"/>
+@@ 680 4
+@@ 690 4
+@@ 700 4
+@@ 710 4
+@@ 738 0
+@+ 1302 4
+@@ 748 1
+<w:ind w:left="0" w:right="5773"/>
+@@ 754 4
+@@ 764 4
+@@ 774 4
+@@ 784 4
+@@ 812 0
+@+ 1302 4
+@@ 822 1
+<w:ind w:left="0" w:right="5777"/>
+@@ 828 4
+@@ 838 4
+@@ 848 4
+@@ 858 4
+@@ 886 0
+@+ 1302 4
+@@ 896 1
+<w:ind w:left="0" w:right="5035"/>
+@@ 902 4
+@@ 912 4
+@@ 922 4
+@@ 932 4
+@@ 960 0
+@+ 1302 4
+@@ 970 1
+<w:ind w:left="0" w:right="5039"/>
+@@ 976 4
+@@ 986 4
+@@ 996 4
+@@ 1006 4
+@@ 1034 0
+@+ 1302 4
+@@ 1044 1
+<w:ind w:left="0" w:right="5042"/>
+@@ 1050 4
+@@ 1060 4
+@@ 1070 4
+@@ 1080 4
+@@ 1108 0
+@+ 1302 4
+@@ 1118 1
+<w:ind w:left="0" w:right="5048"/>
+@@ 1124 4
+@@ 1134 4
+@@ 1144 4
+@@ 1154 4
+@@ 1182 0
+@+ 1302 4
+@@ 1192 1
+<w:ind w:left="0" w:right="5051"/>
+@@ 1198 4
+@@ 1208 4
+@@ 1218 4
+@@ 1228 4
+@@ 1256 0
+@+ 1302 4
+@@ 1266 1
+<w:ind w:left="0" w:right="5055"/>
+@@ 1272 4
+@@ 1282 4
+@@ 1292 4
+@@ 1302 4
+@@ 1330 0
+@+ 1302 4
+--- !office < jm-duplo
+@@ 3 1
+l 81.12 85.1 211.9 11.04 ababababababababe
+@@ 5 1
+l 106.46 = 211.66 = ababababababababe
+@@ 7 1
+l 131.78 = 211.54 = ababababababababe
+@@ 15 1
+l 232.94 = 222.1 = ababababababababque
+@@ 17 1
+l 258.26 = 221.86 = ababababababababque
+@@ 19 1
+l 283.61 = 221.74 = ababababababababque
+@@ 23 1
+l 334.25 = 221.38 = abababababababab
+@@ 27 1
+l 384.77 = 258.38 = ababababababababdocumento
+@@ 29 1
+l 410.09 = 258.14 = ababababababababdocumento
+@@ 31 1
+l 435.41 = 258.02 = ababababababababdocumento
+
+=== jm-ultimo33
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < jm-meio33x2
+@@ 8 1
+<w:ind w:left="0" w:right="5930"/>
+@@ 14 4
+@@ 24 4
+@@ 64 24
+@+ 1554 4
+@@ 98 1
+<w:ind w:left="0" w:right="5934"/>
+@@ 104 4
+@@ 114 4
+@@ 154 24
+@+ 1554 4
+@@ 188 1
+<w:ind w:left="0" w:right="5937"/>
+@@ 194 4
+@@ 204 4
+@@ 244 24
+@+ 1554 4
+@@ 278 1
+<w:ind w:left="0" w:right="5943"/>
+@@ 284 4
+@@ 294 4
+@@ 334 24
+@+ 1554 4
+@@ 368 1
+<w:ind w:left="0" w:right="5946"/>
+@@ 374 4
+@@ 384 4
+@@ 424 24
+@+ 1554 4
+@@ 458 1
+<w:ind w:left="0" w:right="5950"/>
+@@ 464 4
+@@ 474 4
+@@ 514 24
+@+ 1554 4
+@@ 548 1
+<w:ind w:left="0" w:right="5711"/>
+@@ 554 4
+@@ 564 4
+@@ 604 24
+@+ 1554 4
+@@ 638 1
+<w:ind w:left="0" w:right="5715"/>
+@@ 644 4
+@@ 654 4
+@@ 694 24
+@+ 1554 4
+@@ 728 1
+<w:ind w:left="0" w:right="5718"/>
+@@ 734 4
+@@ 744 4
+@@ 784 24
+@+ 1554 4
+@@ 818 1
+<w:ind w:left="0" w:right="5724"/>
+@@ 824 4
+@@ 834 4
+@@ 874 24
+@+ 1554 4
+@@ 908 1
+<w:ind w:left="0" w:right="5727"/>
+@@ 914 4
+@@ 924 4
+@@ 964 24
+@+ 1554 4
+@@ 998 1
+<w:ind w:left="0" w:right="5731"/>
+@@ 1004 4
+@@ 1014 4
+@@ 1054 24
+@+ 1554 4
+@@ 1088 1
+<w:ind w:left="0" w:right="4989"/>
+@@ 1094 4
+@@ 1104 4
+@@ 1144 24
+@+ 1554 4
+@@ 1178 1
+<w:ind w:left="0" w:right="4993"/>
+@@ 1184 4
+@@ 1194 4
+@@ 1234 24
+@+ 1554 4
+@@ 1268 1
+<w:ind w:left="0" w:right="4996"/>
+@@ 1274 4
+@@ 1284 4
+@@ 1324 24
+@+ 1554 4
+@@ 1358 1
+<w:ind w:left="0" w:right="5002"/>
+@@ 1364 4
+@@ 1374 4
+@@ 1414 24
+@+ 1554 4
+@@ 1448 1
+<w:ind w:left="0" w:right="5005"/>
+@@ 1454 4
+@@ 1464 4
+@@ 1504 24
+@+ 1554 4
+@@ 1538 1
+<w:ind w:left="0" w:right="5009"/>
+@@ 1544 4
+@@ 1554 4
+@@ 1594 24
+@+ 1554 4
+--- !office < jm-triplo
+@@ 3 1
+l 81.12 85.1 213.46 11.04 ababababababababe
+@@ 5 1
+l 106.46 = 213.22 = ababababababababe
+@@ 7 1
+l 131.78 = 213.1 = ababababababababe
+@@ 15 1
+l 232.94 = 224.38 = ababababababababque
+@@ 17 1
+l 258.26 = 224.14 = ababababababababque
+@@ 19 1
+l 283.61 = 224.02 = ababababababababque
+@@ 23 1
+l 334.25 = 223.54 = abababababababab
+@@ 27 1
+l 384.77 = 260.66 = ababababababababdocumento
+@@ 29 1
+l 410.09 = 260.42 = ababababababababdocumento
+@@ 31 1
+l 435.41 = 260.3 = ababababababababdocumento

@@ -1,0 +1,2112 @@
+uo-corpus 1
+
+=== kt-kl120-cell-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8504"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8504" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:keepLines/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">longo 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 12 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 13 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 14 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 15 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 16 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 17 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 18 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 19 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 20 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 21 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 22 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 23 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 24 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 25 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 26 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 27 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 28 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 29 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 30 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 31 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 32 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 33 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 34 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 35 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 36 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 37 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 38 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 39 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 40 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 41 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 42 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 43 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 44 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 45 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 46 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 47 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 48 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 49 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 50 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 51 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 52 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 53 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 54 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 55 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 56 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 57 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 58 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 59 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 60 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 61 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 62 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 63 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 64 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 65 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 66 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 67 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 68 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 69 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 70 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 71 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 72 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 73 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 74 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 75 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 76 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 77 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 78 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 79 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 80 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 81 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 82 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 83 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 84 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 85 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 86 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 87 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 88 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 89 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 90 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 91 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 92 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 93 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 94 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 95 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 96 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 97 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 98 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 99 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 100 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 101 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 102 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 103 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 104 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 105 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 106 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 107 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 108 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 109 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 110 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 111 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 112 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 113 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 114 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 115 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 116 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 117 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 118 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 119 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 120 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">depois 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">depois 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">depois 3 Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.31 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = 143.23 = longo1Hxg
+l 473.35 = = = longo2Hxg
+l 485.95 = = = longo3Hxg
+l 498.67 = = = longo4Hxg
+l 511.27 = = = longo5Hxg
+l 523.99 = = = longo6Hxg
+l 536.59 = = = longo7Hxg
+l 549.31 = = = longo8Hxg
+l 561.91 = = = longo9Hxg
+l 574.51 = 149.32 = longo10Hxg
+l 587.23 = = = longo11Hxg
+l 599.83 = = = longo12Hxg
+l 612.55 = = = longo13Hxg
+l 625.18 = = = longo14Hxg
+l 637.78 = = = longo15Hxg
+l 650.5 = = = longo16Hxg
+l 663.1 = = = longo17Hxg
+l 675.82 = = = longo18Hxg
+l 688.42 = = = longo19Hxg
+l 701.02 = = = longo20Hxg
+l 713.74 = = = longo21Hxg
+l 726.34 = = = longo22Hxg
+l 739.06 = = = longo23Hxg
+l 751.66 = = = longo24Hxg
+l 764.26 = = = longo25Hxg
+page 595.32 841.92
+l 81.12 = = = longo26Hxg
+l 93.86 = = = longo27Hxg
+l 106.46 = = = longo28Hxg
+l 119.18 = = = longo29Hxg
+l 131.78 = = = longo30Hxg
+l 144.38 = = = longo31Hxg
+l 157.1 = = = longo32Hxg
+l 169.7 = = = longo33Hxg
+l 182.42 = = = longo34Hxg
+l 195.02 = = = longo35Hxg
+l 207.62 = = = longo36Hxg
+l 220.34 = = = longo37Hxg
+l 232.94 = = = longo38Hxg
+l 245.66 = = = longo39Hxg
+l 258.26 = = = longo40Hxg
+l 271.01 = = = longo41Hxg
+l 283.61 = = = longo42Hxg
+l 296.21 = = = longo43Hxg
+l 308.93 = = = longo44Hxg
+l 321.53 = = = longo45Hxg
+l 334.25 = = = longo46Hxg
+l 346.85 = = = longo47Hxg
+l 359.45 = = = longo48Hxg
+l 372.17 = = = longo49Hxg
+l 384.77 = = = longo50Hxg
+l 397.49 = = = longo51Hxg
+l 410.09 = = = longo52Hxg
+l 422.69 = = = longo53Hxg
+l 435.41 = = = longo54Hxg
+l 448.03 = = = longo55Hxg
+l 460.75 = = = longo56Hxg
+l 473.35 = = = longo57Hxg
+l 485.95 = = = longo58Hxg
+l 498.67 = = = longo59Hxg
+l 511.27 = = = longo60Hxg
+l 523.99 = = = longo61Hxg
+l 536.59 = = = longo62Hxg
+l 549.31 = = = longo63Hxg
+l 561.91 = = = longo64Hxg
+l 574.51 = = = longo65Hxg
+l 587.23 = = = longo66Hxg
+l 599.83 = = = longo67Hxg
+l 612.55 = = = longo68Hxg
+l 625.18 = = = longo69Hxg
+l 637.78 = = = longo70Hxg
+l 650.5 = = = longo71Hxg
+l 663.1 = = = longo72Hxg
+l 675.82 = = = longo73Hxg
+l 688.42 = = = longo74Hxg
+l 701.02 = = = longo75Hxg
+l 713.74 = = = longo76Hxg
+l 726.34 = = = longo77Hxg
+l 739.06 = = = longo78Hxg
+l 751.66 = = = longo79Hxg
+l 764.26 = = = longo80Hxg
+page 595.32 841.92
+l 81.12 = = = longo81Hxg
+l 93.86 = = = longo82Hxg
+l 106.46 = = = longo83Hxg
+l 119.18 = = = longo84Hxg
+l 131.78 = = = longo85Hxg
+l 144.38 = = = longo86Hxg
+l 157.1 = = = longo87Hxg
+l 169.7 = = = longo88Hxg
+l 182.42 = = = longo89Hxg
+l 195.02 = = = longo90Hxg
+l 207.62 = = = longo91Hxg
+l 220.34 = = = longo92Hxg
+l 232.94 = = = longo93Hxg
+l 245.66 = = = longo94Hxg
+l 258.26 = = = longo95Hxg
+l 271.01 = = = longo96Hxg
+l 283.61 = = = longo97Hxg
+l 296.21 = = = longo98Hxg
+l 308.93 = = = longo99Hxg
+l 321.53 = 155.47 = longo100Hxg
+l 334.25 = = = longo101Hxg
+l 346.85 = = = longo102Hxg
+l 359.45 = = = longo103Hxg
+l 372.17 = = = longo104Hxg
+l 384.77 = = = longo105Hxg
+l 397.49 = = = longo106Hxg
+l 410.09 = = = longo107Hxg
+l 422.69 = = = longo108Hxg
+l 435.41 = = = longo109Hxg
+l 448.03 = = = longo110Hxg
+l 460.75 = = = longo111Hxg
+l 473.35 = = = longo112Hxg
+l 485.95 = = = longo113Hxg
+l 498.67 = = = longo114Hxg
+l 511.27 = = = longo115Hxg
+l 523.99 = = = longo116Hxg
+l 536.59 = = = longo117Hxg
+l 549.31 = = = longo118Hxg
+l 561.91 = = = longo119Hxg
+l 574.51 = = = longo120Hxg
+l 587.23 = 148.75 = depois1Hxg
+l 599.83 = = = depois2Hxg
+l 612.55 = = = depois3Hxg
+
+=== kt-kl120-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl120-cell-c14
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.31 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+page 595.32 841.92
+l 81.12 90.5 148.63 = longo1Hxg
+l 93.86 = = = longo2Hxg
+l 106.46 = = = longo3Hxg
+l 119.18 = = = longo4Hxg
+l 131.78 = = = longo5Hxg
+l 144.38 = = = longo6Hxg
+l 157.1 = = = longo7Hxg
+l 169.7 = = = longo8Hxg
+l 182.42 = = = longo9Hxg
+l 195.02 = 154.72 = longo10Hxg
+l 207.62 = = = longo11Hxg
+l 220.34 = = = longo12Hxg
+l 232.94 = = = longo13Hxg
+l 245.66 = = = longo14Hxg
+l 258.26 = = = longo15Hxg
+l 271.01 = = = longo16Hxg
+l 283.61 = = = longo17Hxg
+l 296.21 = = = longo18Hxg
+l 308.93 = = = longo19Hxg
+l 321.53 = = = longo20Hxg
+l 334.25 = = = longo21Hxg
+l 346.85 = = = longo22Hxg
+l 359.45 = = = longo23Hxg
+l 372.17 = = = longo24Hxg
+l 384.77 = = = longo25Hxg
+l 397.49 = = = longo26Hxg
+l 410.09 = = = longo27Hxg
+l 422.69 = = = longo28Hxg
+l 435.41 = = = longo29Hxg
+l 448.03 = = = longo30Hxg
+l 460.75 = = = longo31Hxg
+l 473.35 = = = longo32Hxg
+l 485.95 = = = longo33Hxg
+l 498.67 = = = longo34Hxg
+l 511.27 = = = longo35Hxg
+l 523.99 = = = longo36Hxg
+l 536.59 = = = longo37Hxg
+l 549.31 = = = longo38Hxg
+l 561.91 = = = longo39Hxg
+l 574.51 = = = longo40Hxg
+l 587.23 = = = longo41Hxg
+l 599.83 = = = longo42Hxg
+l 612.55 = = = longo43Hxg
+l 625.18 = = = longo44Hxg
+l 637.78 = = = longo45Hxg
+l 650.5 = = = longo46Hxg
+l 663.1 = = = longo47Hxg
+l 675.82 = = = longo48Hxg
+l 688.42 = = = longo49Hxg
+l 701.02 = = = longo50Hxg
+l 713.74 = = = longo51Hxg
+l 726.34 = = = longo52Hxg
+l 739.06 = = = longo53Hxg
+l 751.66 = = = longo54Hxg
+l 764.26 = = = longo55Hxg
+page 595.32 841.92
+l 81.12 = = = longo56Hxg
+l 93.86 = = = longo57Hxg
+l 106.46 = = = longo58Hxg
+l 119.18 = = = longo59Hxg
+l 131.78 = = = longo60Hxg
+l 144.38 = = = longo61Hxg
+l 157.1 = = = longo62Hxg
+l 169.7 = = = longo63Hxg
+l 182.42 = = = longo64Hxg
+l 195.02 = = = longo65Hxg
+l 207.62 = = = longo66Hxg
+l 220.34 = = = longo67Hxg
+l 232.94 = = = longo68Hxg
+l 245.66 = = = longo69Hxg
+l 258.26 = = = longo70Hxg
+l 271.01 = = = longo71Hxg
+l 283.61 = = = longo72Hxg
+l 296.21 = = = longo73Hxg
+l 308.93 = = = longo74Hxg
+l 321.53 = = = longo75Hxg
+l 334.25 = = = longo76Hxg
+l 346.85 = = = longo77Hxg
+l 359.45 = = = longo78Hxg
+l 372.17 = = = longo79Hxg
+l 384.77 = = = longo80Hxg
+l 397.49 = = = longo81Hxg
+l 410.09 = = = longo82Hxg
+l 422.69 = = = longo83Hxg
+l 435.41 = = = longo84Hxg
+l 448.03 = = = longo85Hxg
+l 460.75 = = = longo86Hxg
+l 473.35 = = = longo87Hxg
+l 485.95 = = = longo88Hxg
+l 498.67 = = = longo89Hxg
+l 511.27 = = = longo90Hxg
+l 523.99 = = = longo91Hxg
+l 536.59 = = = longo92Hxg
+l 549.31 = = = longo93Hxg
+l 561.91 = = = longo94Hxg
+l 574.51 = = = longo95Hxg
+l 587.23 = = = longo96Hxg
+l 599.83 = = = longo97Hxg
+l 612.55 = = = longo98Hxg
+l 625.18 = = = longo99Hxg
+l 637.78 = 160.87 = longo100Hxg
+l 650.5 = = = longo101Hxg
+l 663.1 = = = longo102Hxg
+l 675.82 = = = longo103Hxg
+l 688.42 = = = longo104Hxg
+l 701.02 = = = longo105Hxg
+l 713.74 = = = longo106Hxg
+l 726.34 = = = longo107Hxg
+l 739.06 = = = longo108Hxg
+l 751.66 = = = longo109Hxg
+l 764.26 = = = longo110Hxg
+page 595.32 841.92
+l 81.12 = = = longo111Hxg
+l 93.86 = = = longo112Hxg
+l 106.46 = = = longo113Hxg
+l 119.18 = = = longo114Hxg
+l 131.78 = = = longo115Hxg
+l 144.38 = = = longo116Hxg
+l 157.1 = = = longo117Hxg
+l 169.7 = = = longo118Hxg
+l 182.42 = = = longo119Hxg
+l 195.02 = = = longo120Hxg
+l 207.62 85.1 148.75 = depois1Hxg
+l 220.34 = = = depois2Hxg
+l 232.94 = = = depois3Hxg
+
+=== kt-kl120-f1-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-cell-c14
+@@ 10 158
+@@ 413 3
+--- !office < kt-kl120-cell
+@@ 4 29
+@@ 34 1
+l = = 143.23 = longo1Hxg
+@@ 43 1
+l 195.02 = 149.32 = longo10Hxg
+@@ 134 1
+l 637.78 = 155.47 = longo100Hxg
+@@ 156 1
+l 207.62 = 148.75 = depois1Hxg
+
+=== kt-kl120-f1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl120-f1-c14
+--- !office = kt-kl120-f1-c14
+
+=== kt-kl120-f30-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-cell-c14
+@@ 154 13
+@@ 413 3
+--- !office < kt-kl120-cell
+@@ 34 1
+l 81.12 = 143.23 = longo1Hxg
+@@ 43 1
+l 195.02 = 149.32 = longo10Hxg
+@@ 134 1
+l 637.78 = 155.47 = longo100Hxg
+@@ 156 1
+l 207.62 = 148.75 = depois1Hxg
+
+=== kt-kl120-f30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl120-f30-c14
+--- !office = kt-kl120-f30-c14
+
+=== kt-kl120-f54-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f30-c14
+@@ 155 0
+<w:r>
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 53 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">enchimento 54 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+--- !office < kt-kl120-f30-c14
+@@ 33 0
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 739.06 = = = enchimento53Hxg
+l 751.66 = = = enchimento54Hxg
+
+=== kt-kl120-f54
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl120-f54-c14
+--- !office = kt-kl120-f54-c14
+
+=== kt-kl20-cell-f50-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f54-c14
+@@ 254 20
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8504"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8504" w:type="dxa"/>
+</w:tcPr>
+@@ 318 200
+@@ 520 0
+</w:tc>
+</w:tr>
+</w:tbl>
+--- !office < kt-kl120-f54-c14
+@@ 53 116
+l 713.74 = 143.23 = longo1Hxg
+l 726.34 = = = longo2Hxg
+l 739.06 = = = longo3Hxg
+l 751.66 = = = longo4Hxg
+l 764.26 = = = longo5Hxg
+@@ 170 13
+l 81.12 = = = longo6Hxg
+l 93.86 = = = longo7Hxg
+l 106.46 = = = longo8Hxg
+l 119.18 = = = longo9Hxg
+l 131.78 = 149.32 = longo10Hxg
+l 144.38 = = = longo11Hxg
+l 157.1 = = = longo12Hxg
+l 169.7 = = = longo13Hxg
+l 182.42 = = = longo14Hxg
+l 195.02 = = = longo15Hxg
+l 207.62 = = = longo16Hxg
+l 220.34 = = = longo17Hxg
+l 232.94 = = = longo18Hxg
+l 245.66 = = = longo19Hxg
+l 258.26 = = = longo20Hxg
+l 271.01 = 148.75 = depois1Hxg
+l 283.61 = = = depois2Hxg
+l 296.21 = = = depois3Hxg
+
+=== kt-kl20-cell-f50
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl20-cell-f50-c14
+--- !office < kt-kl120-f54-c14
+@@ 53 4
+@@ 58 1
+l 81.12 90.5 148.63 = longo1Hxg
+@@ 67 1
+l 195.02 = 154.72 = longo10Hxg
+@@ 78 105
+l 334.25 85.1 148.75 = depois1Hxg
+l 346.85 = = = depois2Hxg
+l 359.45 = = = depois3Hxg
+
+=== kt-kl40-cols-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f30-c14
+@@ 238 160
+@@ 412 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < kt-kl120-f30-c14
+@@ 33 2
+l 81.12 315.43 373.56 = longo1Hxg
+@@ 43 1
+l 195.02 = 379.65 = longo10Hxg
+@@ 74 85
+l 587.23 = 379.08 = depois1Hxg
+l 599.83 = = = depois2Hxg
+l 612.55 = = = depois3Hxg
+
+=== kt-kl40-cols
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl40-cols-c14
+--- !office = kt-kl40-cols-c14
+
+=== kt-kl55-f30-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f30-c14
+@@ 268 130
+--- !office < kt-kl120-f30-c14
+@@ 90 69
+l 81.12 = 148.75 = depois1Hxg
+l 93.86 = = = depois2Hxg
+l 106.46 = = = depois3Hxg
+
+=== kt-kl55-f30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl55-f30-c14
+--- !office = kt-kl55-f30-c14
+
+=== kt-kl56-cols-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f30-c14
+@@ 270 128
+@@ 403 1
+@+ 398 4
+@@ 405 1
+@+ 398 4
+@@ 409 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">depois 4 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 5 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 6 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 7 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 8 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 9 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 10 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 11 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 12 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 13 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 14 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 15 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 16 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 17 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 18 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 19 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 20 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 21 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 22 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 23 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 24 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 25 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 26 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 27 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 28 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 29 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 30 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 31 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 32 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 33 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 34 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 35 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 36 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 37 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 38 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 39 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 40 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 41 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 42 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 43 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 44 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 45 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 46 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 47 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 48 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 49 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 50 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 51 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 52 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 53 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 54 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 55 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 56 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 57 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 58 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 59 Hxg</w:t>
+@+ 398 4
+<w:t xml:space="preserve">depois 60 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 412 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < kt-kl55-f30-c14
+@@ 33 2
+l 81.12 315.43 373.56 = longo1Hxg
+@@ 43 1
+l 195.02 = 379.65 = longo10Hxg
+@@ 88 1
+@@ 90 3
+l 81.12 85.1 149.32 = longo55Hxg
+l 93.86 = = = longo56Hxg
+l 106.46 = 148.75 = depois1Hxg
+l 119.18 = = = depois2Hxg
+l 131.78 = = = depois3Hxg
+l 144.38 = = = depois4Hxg
+l 157.1 = = = depois5Hxg
+l 169.7 = = = depois6Hxg
+l 182.42 = = = depois7Hxg
+l 195.02 = = = depois8Hxg
+l 207.62 = = = depois9Hxg
+l 220.34 = 154.84 = depois10Hxg
+l 232.94 = = = depois11Hxg
+l 245.66 = = = depois12Hxg
+l 258.26 = = = depois13Hxg
+l 271.01 = = = depois14Hxg
+l 283.61 = = = depois15Hxg
+l 296.21 = = = depois16Hxg
+l 308.93 = = = depois17Hxg
+l 321.53 = = = depois18Hxg
+l 334.25 = = = depois19Hxg
+l 346.85 = = = depois20Hxg
+l 359.45 = = = depois21Hxg
+l 372.17 = = = depois22Hxg
+l 384.77 = = = depois23Hxg
+l 397.49 = = = depois24Hxg
+l 410.09 = = = depois25Hxg
+l 422.69 = = = depois26Hxg
+l 435.41 = = = depois27Hxg
+l 448.03 = = = depois28Hxg
+l 460.75 = = = depois29Hxg
+l 473.35 = = = depois30Hxg
+l 485.95 = = = depois31Hxg
+l 498.67 = = = depois32Hxg
+l 511.27 = = = depois33Hxg
+l 523.99 = = = depois34Hxg
+l 536.59 = = = depois35Hxg
+l 549.31 = = = depois36Hxg
+l 561.91 = = = depois37Hxg
+l 574.51 = = = depois38Hxg
+l 587.23 = = = depois39Hxg
+l 599.83 = = = depois40Hxg
+l 612.55 = = = depois41Hxg
+l 625.18 = = = depois42Hxg
+l 637.78 = = = depois43Hxg
+l 650.5 = = = depois44Hxg
+l 663.1 = = = depois45Hxg
+l 675.82 = = = depois46Hxg
+l 688.42 = = = depois47Hxg
+l 701.02 = = = depois48Hxg
+l 713.74 = = = depois49Hxg
+l 726.34 = = = depois50Hxg
+l 739.06 = = = depois51Hxg
+l 751.66 = = = depois52Hxg
+l 764.26 = = = depois53Hxg
+l 81.12 315.43 385.17 = depois54Hxg
+l 93.86 = = = depois55Hxg
+l 106.46 = = = depois56Hxg
+l 119.18 = = = depois57Hxg
+l 131.78 = = = depois58Hxg
+l 144.38 = = = depois59Hxg
+l 157.1 = = = depois60Hxg
+
+=== kt-kl56-cols
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl56-cols-c14
+--- !office < kt-kl56-cols-c14
+@@ 33 1
+page 595.32 841.92
+l 81.12 = 143.23 = longo1Hxg
+@@ 42 1
+l 195.02 = 149.32 = longo10Hxg
+@@ 88 1
+l 81.12 = = = longo55Hxg
+
+=== kt-kl56-f1-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f1-c14
+@@ 125 128
+--- !office < kt-kl56-cols
+@@ 4 29
+@@ 34 1
+l = = 143.23 = longo1Hxg
+@@ 94 57
+
+=== kt-kl56-f1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl56-f1-c14
+--- !office = kt-kl56-f1-c14
+
+=== kt-kl56-f30-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f30-c14
+@@ 270 128
+--- !office < kt-kl56-cols
+@@ 94 57
+
+=== kt-kl56-f30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl56-f30-c14
+--- !office = kt-kl56-f30-c14
+
+=== kt-kl56-f54-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f54-c14
+@@ 390 128
+--- !office < kt-kl120-f54-c14
+@@ 112 1
+@@ 114 69
+l 81.12 = = = longo55Hxg
+l 93.86 = = = longo56Hxg
+l 106.46 = 148.75 = depois1Hxg
+l 119.18 = = = depois2Hxg
+l 131.78 = = = depois3Hxg
+
+=== kt-kl56-f54
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl56-f54-c14
+--- !office = kt-kl56-f54-c14
+
+=== kt-kl70-cell-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-cell-c14
+@@ 311 100
+--- !office < kt-kl120-cell-c14
+@@ 104 54
+l 650.5 = 148.75 = depois1Hxg
+l 663.1 = = = depois2Hxg
+l 675.82 = = = depois3Hxg
+
+=== kt-kl70-cell-f54-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f54-c14
+@@ 274 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8504"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8504" w:type="dxa"/>
+</w:tcPr>
+@@ 418 100
+@@ 520 0
+</w:tc>
+</w:tr>
+</w:tbl>
+--- !office < kt-kl56-f54-c14
+@@ 57 0
+l 764.26 = 143.23 = longo1Hxg
+@@ 58 54
+l 81.12 = = = longo2Hxg
+l 93.86 = = = longo3Hxg
+l 106.46 = = = longo4Hxg
+l 119.18 = = = longo5Hxg
+l 131.78 = = = longo6Hxg
+l 144.38 = = = longo7Hxg
+l 157.1 = = = longo8Hxg
+l 169.7 = = = longo9Hxg
+l 182.42 = 149.32 = longo10Hxg
+l 195.02 = = = longo11Hxg
+l 207.62 = = = longo12Hxg
+l 220.34 = = = longo13Hxg
+l 232.94 = = = longo14Hxg
+l 245.66 = = = longo15Hxg
+l 258.26 = = = longo16Hxg
+l 271.01 = = = longo17Hxg
+l 283.61 = = = longo18Hxg
+l 296.21 = = = longo19Hxg
+l 308.93 = = = longo20Hxg
+l 321.53 = = = longo21Hxg
+l 334.25 = = = longo22Hxg
+l 346.85 = = = longo23Hxg
+l 359.45 = = = longo24Hxg
+l 372.17 = = = longo25Hxg
+l 384.77 = = = longo26Hxg
+l 397.49 = = = longo27Hxg
+l 410.09 = = = longo28Hxg
+l 422.69 = = = longo29Hxg
+l 435.41 = = = longo30Hxg
+l 448.03 = = = longo31Hxg
+l 460.75 = = = longo32Hxg
+l 473.35 = = = longo33Hxg
+l 485.95 = = = longo34Hxg
+l 498.67 = = = longo35Hxg
+l 511.27 = = = longo36Hxg
+l 523.99 = = = longo37Hxg
+l 536.59 = = = longo38Hxg
+l 549.31 = = = longo39Hxg
+l 561.91 = = = longo40Hxg
+l 574.51 = = = longo41Hxg
+l 587.23 = = = longo42Hxg
+l 599.83 = = = longo43Hxg
+l 612.55 = = = longo44Hxg
+l 625.18 = = = longo45Hxg
+l 637.78 = = = longo46Hxg
+l 650.5 = = = longo47Hxg
+l 663.1 = = = longo48Hxg
+l 675.82 = = = longo49Hxg
+l 688.42 = = = longo50Hxg
+l 701.02 = = = longo51Hxg
+l 713.74 = = = longo52Hxg
+l 726.34 = = = longo53Hxg
+l 739.06 = = = longo54Hxg
+l 751.66 = = = longo55Hxg
+l 764.26 = = = longo56Hxg
+@@ 113 5
+l 81.12 = = = longo57Hxg
+l 93.86 = = = longo58Hxg
+l 106.46 = = = longo59Hxg
+l 119.18 = = = longo60Hxg
+l 131.78 = = = longo61Hxg
+l 144.38 = = = longo62Hxg
+l 157.1 = = = longo63Hxg
+l 169.7 = = = longo64Hxg
+l 182.42 = = = longo65Hxg
+l 195.02 = = = longo66Hxg
+l 207.62 = = = longo67Hxg
+l 220.34 = = = longo68Hxg
+l 232.94 = = = longo69Hxg
+l 245.66 = = = longo70Hxg
+l 258.26 = 148.75 = depois1Hxg
+l 271.01 = = = depois2Hxg
+l 283.61 = = = depois3Hxg
+
+=== kt-kl70-cell-f54
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-cell-f54-c14
+--- !office < kt-kl120-f54-c14
+@@ 58 1
+l 81.12 90.5 148.63 = longo1Hxg
+@@ 67 1
+l 195.02 = 154.72 = longo10Hxg
+@@ 129 54
+l 271.01 85.1 148.75 = depois1Hxg
+l 283.61 = = = depois2Hxg
+l 296.21 = = = depois3Hxg
+
+=== kt-kl70-cell-top-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-cell-f54-c14
+@@ 4 270
+--- !office < kt-kl70-cell-f54
+@@ 3 56
+l 81.12 85.1 143.23 11.04 longo1Hxg
+@@ 67 1
+l 195.02 = 149.32 = longo10Hxg
+@@ 129 1
+l 271.01 = 148.75 = depois1Hxg
+
+=== kt-kl70-cell-top
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-cell-top-c14
+--- !office < kt-kl70-cell-f54
+@@ 3 56
+l 81.12 90.5 148.63 11.04 longo1Hxg
+
+=== kt-kl70-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-cell-c14
+--- !office < kt-kl70-cell-f54
+@@ 33 24
+
+=== kt-kl70-cols-after-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl56-cols-c14
+@@ 270 0
+<w:br/>
+<w:t xml:space="preserve">longo 57 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 58 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 59 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 60 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 61 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 62 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 63 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 64 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 65 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 66 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 67 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 68 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 69 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 70 Hxg</w:t>
+--- !office < kt-kl70-cell
+@@ 33 2
+l 81.12 315.43 373.56 = longo1Hxg
+@@ 43 1
+l 195.02 = 379.65 = longo10Hxg
+@@ 90 1
+l 81.12 85.1 149.32 = longo56Hxg
+@@ 105 1
+l 271.01 = 148.75 = depois1Hxg
+@@ 108 0
+l 308.93 = = = depois4Hxg
+l 321.53 = = = depois5Hxg
+l 334.25 = = = depois6Hxg
+l 346.85 = = = depois7Hxg
+l 359.45 = = = depois8Hxg
+l 372.17 = = = depois9Hxg
+l 384.77 = 154.84 = depois10Hxg
+l 397.49 = = = depois11Hxg
+l 410.09 = = = depois12Hxg
+l 422.69 = = = depois13Hxg
+l 435.41 = = = depois14Hxg
+l 448.03 = = = depois15Hxg
+l 460.75 = = = depois16Hxg
+l 473.35 = = = depois17Hxg
+l 485.95 = = = depois18Hxg
+l 498.67 = = = depois19Hxg
+l 511.27 = = = depois20Hxg
+l 523.99 = = = depois21Hxg
+l 536.59 = = = depois22Hxg
+l 549.31 = = = depois23Hxg
+l 561.91 = = = depois24Hxg
+l 574.51 = = = depois25Hxg
+l 587.23 = = = depois26Hxg
+l 599.83 = = = depois27Hxg
+l 612.55 = = = depois28Hxg
+l 625.18 = = = depois29Hxg
+l 637.78 = = = depois30Hxg
+l 650.5 = = = depois31Hxg
+l 663.1 = = = depois32Hxg
+l 675.82 = = = depois33Hxg
+l 688.42 = = = depois34Hxg
+l 701.02 = = = depois35Hxg
+l 713.74 = = = depois36Hxg
+l 726.34 = = = depois37Hxg
+l 739.06 = = = depois38Hxg
+l 751.66 = = = depois39Hxg
+l 764.26 = = = depois40Hxg
+l 81.12 315.43 385.17 = depois41Hxg
+l 93.86 = = = depois42Hxg
+l 106.46 = = = depois43Hxg
+l 119.18 = = = depois44Hxg
+l 131.78 = = = depois45Hxg
+l 144.38 = = = depois46Hxg
+l 157.1 = = = depois47Hxg
+l 169.7 = = = depois48Hxg
+l 182.42 = = = depois49Hxg
+l 195.02 = = = depois50Hxg
+l 207.62 = = = depois51Hxg
+l 220.34 = = = depois52Hxg
+l 232.94 = = = depois53Hxg
+l 245.66 = = = depois54Hxg
+l 258.26 = = = depois55Hxg
+l 271.01 = = = depois56Hxg
+l 283.61 = = = depois57Hxg
+l 296.21 = = = depois58Hxg
+l 308.93 = = = depois59Hxg
+l 321.53 = = = depois60Hxg
+
+=== kt-kl70-cols-after
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-cols-after-c14
+--- !office < kt-kl70-cols-after-c14
+@@ 33 1
+page 595.32 841.92
+l 81.12 = 143.23 = longo1Hxg
+@@ 42 1
+l 195.02 = 149.32 = longo10Hxg
+@@ 89 1
+l 81.12 = = = longo56Hxg
+
+=== kt-kl70-cols-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-cols-after-c14
+@@ 303 4
+<w:br/>
+@@ 308 4
+<w:br/>
+@@ 313 285
+--- !office < kt-kl70-cols-after-c14
+@@ 107 57
+
+=== kt-kl70-cols-col2-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f54-c14
+@@ 275 0
+<w:r>
+<w:t xml:space="preserve">enchimento 55 Hxg</w:t>
+@+ 518 4
+<w:t xml:space="preserve">enchimento 56 Hxg</w:t>
+@+ 518 4
+<w:t xml:space="preserve">enchimento 57 Hxg</w:t>
+@+ 518 4
+<w:t xml:space="preserve">enchimento 58 Hxg</w:t>
+@+ 518 4
+<w:t xml:space="preserve">enchimento 59 Hxg</w:t>
+@+ 518 4
+<w:t xml:space="preserve">enchimento 60 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 418 100
+@@ 532 1
+<w:cols w:num="2" w:space="708"/>
+--- !office < kt-kl70-cell-f54
+@@ 57 0
+l 764.26 = = = enchimento55Hxg
+l 81.12 315.43 409.63 = enchimento56Hxg
+l 93.86 = = = enchimento57Hxg
+l 106.46 = = = enchimento58Hxg
+l 119.18 = = = enchimento59Hxg
+l 131.78 = = = enchimento60Hxg
+@@ 58 1
+l 81.12 85.1 143.23 = longo1Hxg
+@@ 67 1
+l 195.02 = 149.32 = longo10Hxg
+@@ 113 2
+l 81.12 315.43 379.65 = longo56Hxg
+@@ 129 1
+l 271.01 = 379.08 = depois1Hxg
+
+=== kt-kl70-cols-col2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-cols-col2-c14
+--- !office < kt-kl70-cols-col2-c14
+@@ 119 1
+page 595.32 841.92
+l 81.12 = = = longo56Hxg
+@@ 134 1
+l 271.01 = 148.75 = depois1Hxg
+
+=== kt-kl70-cols-top-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-cols-after-c14
+@@ 5 150
+--- !office < kt-kl70-cols-after
+@@ 3 32
+l 81.12 85.1 143.23 11.04 longo1Hxg
+@@ 89 2
+l 81.12 315.43 379.65 = longo56Hxg
+@@ 105 1
+l 271.01 = 379.08 = depois1Hxg
+@@ 114 1
+l 384.77 = 385.17 = depois10Hxg
+@@ 145 1
+page 595.32 841.92
+l 81.12 85.1 154.84 = depois41Hxg
+
+=== kt-kl70-cols-top
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-cols-top-c14
+--- !office < kt-kl70-cols-after
+@@ 3 32
+l 81.12 85.1 143.23 11.04 longo1Hxg
+
+=== kt-kl70-cols
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-cols-c14
+--- !office < kt-kl70-cols-after
+@@ 108 57
+
+=== kt-kl70-f1-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f1-c14
+@@ 153 100
+--- !office < kt-kl70-cols
+@@ 4 29
+@@ 34 1
+l = = 143.23 = longo1Hxg
+
+=== kt-kl70-f1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-f1-c14
+--- !office = kt-kl70-f1-c14
+
+=== kt-kl70-f30-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f30-c14
+@@ 298 100
+--- !office = kt-kl70-cols
+
+=== kt-kl70-f30-off-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-f30-c14
+@@ 157 0
+<w:widowControl w:val="0"/>
+--- !office = kt-kl70-cols
+
+=== kt-kl70-f30-off
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-f30-off-c14
+--- !office = kt-kl70-cols
+
+=== kt-kl70-f30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-f30-c14
+--- !office = kt-kl70-cols
+
+=== kt-kl70-f54-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl120-f54-c14
+@@ 418 100
+--- !office < kt-kl70-cols-col2
+@@ 57 6
+@@ 64 1
+l 81.12 = 143.23 = longo1Hxg
+
+=== kt-kl70-f54
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-f54-c14
+--- !office = kt-kl70-f54-c14
+
+=== kt-kl70-top-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-f1-c14
+@@ 5 5
+--- !office = kt-kl70-cell-top-c14
+
+=== kt-kl70-top
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kl70-top-c14
+--- !office = kt-kl70-cell-top-c14
+
+=== kt-kn70-f30-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-f30-off-c14
+@@ 156 2
+<w:keepNext/>
+--- !office = kt-kl70-cell-c14
+
+=== kt-kn70-f30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-kn70-f30-c14
+--- !office = kt-kl70-cell-c14
+
+=== kt-knkl50-next-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-cols-after-c14
+@@ 156 0
+<w:keepNext/>
+@@ 258 40
+@@ 303 4
+<w:br/>
+@@ 308 4
+<w:br/>
+@@ 313 4
+<w:br/>
+@@ 318 4
+<w:br/>
+@@ 323 4
+<w:br/>
+@@ 328 4
+<w:br/>
+@@ 333 4
+<w:br/>
+@@ 338 4
+<w:br/>
+@@ 343 4
+<w:br/>
+@@ 350 250
+@@ 603 1
+<w:cols w:space="708"/>
+--- !office < kt-kl56-f30-c14
+@@ 84 4
+l 713.74 = 148.75 = depois1Hxg
+l 726.34 = = = depois2Hxg
+l 739.06 = = = depois3Hxg
+l 751.66 = = = depois4Hxg
+l 764.26 = = = depois5Hxg
+@@ 89 5
+l 81.12 = = = depois6Hxg
+l 93.86 = = = depois7Hxg
+l 106.46 = = = depois8Hxg
+l 119.18 = = = depois9Hxg
+l 131.78 = 154.84 = depois10Hxg
+
+=== kt-knkl50-next
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-knkl50-next-c14
+--- !office = kt-knkl50-next-c14
+
+=== kt-knkl54-next-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-knkl50-next-c14
+@@ 259 0
+<w:br/>
+<w:t xml:space="preserve">longo 51 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 52 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 53 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">longo 54 Hxg</w:t>
+--- !office < kt-kl55-f30-c14
+@@ 88 1
+@@ 93 0
+l 119.18 = = = depois4Hxg
+l 131.78 = = = depois5Hxg
+l 144.38 = = = depois6Hxg
+l 157.1 = = = depois7Hxg
+l 169.7 = = = depois8Hxg
+l 182.42 = = = depois9Hxg
+l 195.02 = 154.84 = depois10Hxg
+
+=== kt-knkl54-next
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-knkl54-next-c14
+--- !office = kt-knkl54-next-c14
+
+=== kt-knkl54-nextsp-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-knkl54-next-c14
+@@ 270 0
+<w:pPr>
+<w:spacing w:before="400"/>
+</w:pPr>
+--- !office < kt-knkl54-next-c14
+@@ 89 1
+l 81.24 = 148.75 = depois1Hxg
+
+=== kt-knkl54-nextsp
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-knkl54-nextsp-c14
+--- !office = kt-knkl54-nextsp-c14
+
+=== kt-knkl55-next-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-knkl54-next-c14
+@@ 267 0
+<w:br/>
+<w:t xml:space="preserve">longo 55 Hxg</w:t>
+--- !office < kt-knkl54-next-c14
+@@ 88 0
+l 764.26 = = = longo55Hxg
+
+=== kt-knkl55-next
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-knkl55-next-c14
+--- !office = kt-knkl55-next-c14
+
+=== kt-knkl56-f30-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl56-f30-c14
+@@ 156 0
+<w:keepNext/>
+--- !office = kt-kl56-f30-c14
+
+=== kt-knkl56-f30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-knkl56-f30-c14
+--- !office = kt-kl56-f30-c14
+
+=== kt-knkl70-f30-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-f30-c14
+@@ 156 0
+<w:keepNext/>
+--- !office = kt-kl70-cols
+
+=== kt-knkl70-f30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-knkl70-f30-c14
+--- !office = kt-kl70-cols
+
+=== kt-plain70-cell-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-cell-c14
+@@ 168 3
+--- !office = kt-kl70-cell-c14
+
+=== kt-plain70-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-plain70-cell-c14
+--- !office < kt-kl70-cell-c14
+@@ 33 1
+l 460.75 90.5 148.63 = longo1Hxg
+@@ 42 1
+l 574.51 = 154.72 = longo10Hxg
+@@ 104 1
+l 650.5 85.1 148.75 = depois1Hxg
+
+=== kt-two-cell-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < kt-kl70-cell-c14
+@@ 168 0
+<w:r>
+<w:t xml:space="preserve">curto 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">curto 10 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+--- !office < kt-knkl55-next-c14
+@@ 33 0
+l 460.75 = 140.81 = curto1Hxg
+l 473.35 = = = curto2Hxg
+l 485.95 = = = curto3Hxg
+l 498.67 = = = curto4Hxg
+l 511.27 = = = curto5Hxg
+l 523.99 = = = curto6Hxg
+l 536.59 = = = curto7Hxg
+l 549.31 = = = curto8Hxg
+l 561.91 = = = curto9Hxg
+l 574.51 = 146.91 = curto10Hxg
+l 587.23 = 143.23 = longo1Hxg
+l 599.83 = = = longo2Hxg
+l 612.55 = = = longo3Hxg
+l 625.18 = = = longo4Hxg
+l 637.78 = = = longo5Hxg
+l 650.5 = = = longo6Hxg
+l 663.1 = = = longo7Hxg
+l 675.82 = = = longo8Hxg
+l 688.42 = = = longo9Hxg
+l 701.02 = 149.32 = longo10Hxg
+l 713.74 = = = longo11Hxg
+l 726.34 = = = longo12Hxg
+l 739.06 = = = longo13Hxg
+l 751.66 = = = longo14Hxg
+l 764.26 = = = longo15Hxg
+@@ 34 55
+l 81.12 = = = longo16Hxg
+l 93.86 = = = longo17Hxg
+l 106.46 = = = longo18Hxg
+l 119.18 = = = longo19Hxg
+l 131.78 = = = longo20Hxg
+l 144.38 = = = longo21Hxg
+l 157.1 = = = longo22Hxg
+l 169.7 = = = longo23Hxg
+l 182.42 = = = longo24Hxg
+l 195.02 = = = longo25Hxg
+l 207.62 = = = longo26Hxg
+l 220.34 = = = longo27Hxg
+l 232.94 = = = longo28Hxg
+l 245.66 = = = longo29Hxg
+l 258.26 = = = longo30Hxg
+l 271.01 = = = longo31Hxg
+l 283.61 = = = longo32Hxg
+l 296.21 = = = longo33Hxg
+l 308.93 = = = longo34Hxg
+l 321.53 = = = longo35Hxg
+l 334.25 = = = longo36Hxg
+l 346.85 = = = longo37Hxg
+l 359.45 = = = longo38Hxg
+l 372.17 = = = longo39Hxg
+l 384.77 = = = longo40Hxg
+l 397.49 = = = longo41Hxg
+l 410.09 = = = longo42Hxg
+l 422.69 = = = longo43Hxg
+l 435.41 = = = longo44Hxg
+l 448.03 = = = longo45Hxg
+l 460.75 = = = longo46Hxg
+l 473.35 = = = longo47Hxg
+l 485.95 = = = longo48Hxg
+l 498.67 = = = longo49Hxg
+l 511.27 = = = longo50Hxg
+l 523.99 = = = longo51Hxg
+l 536.59 = = = longo52Hxg
+l 549.31 = = = longo53Hxg
+l 561.91 = = = longo54Hxg
+l 574.51 = = = longo55Hxg
+l 587.23 = = = longo56Hxg
+l 599.83 = = = longo57Hxg
+l 612.55 = = = longo58Hxg
+l 625.18 = = = longo59Hxg
+l 637.78 = = = longo60Hxg
+l 650.5 = = = longo61Hxg
+l 663.1 = = = longo62Hxg
+l 675.82 = = = longo63Hxg
+l 688.42 = = = longo64Hxg
+l 701.02 = = = longo65Hxg
+l 713.74 = = = longo66Hxg
+l 726.34 = = = longo67Hxg
+l 739.06 = = = longo68Hxg
+l 751.66 = = = longo69Hxg
+l 764.26 = = = longo70Hxg
+@@ 93 7
+
+=== kt-two-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kt-two-cell-c14
+--- !office < kt-kl70-cell
+@@ 33 0
+l 460.75 90.5 146.21 = curto1Hxg
+l 473.35 = = = curto2Hxg
+l 485.95 = = = curto3Hxg
+l 498.67 = = = curto4Hxg
+l 511.27 = = = curto5Hxg
+l 523.99 = = = curto6Hxg
+l 536.59 = = = curto7Hxg
+l 549.31 = = = curto8Hxg
+l 561.91 = = = curto9Hxg
+l 574.51 = 152.31 = curto10Hxg
+@@ 34 1
+l 81.12 = 148.63 = longo1Hxg

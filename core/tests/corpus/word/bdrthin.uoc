@@ -1,0 +1,583 @@
+uo-corpus 1
+
+=== bt-sz1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblCellMar>
+<w:top w:w="0" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="single" w:sz="1" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="1" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="1" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="1" w:space="0" w:color="CCCCCC"/>
+</w:tcBorders>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">linha 1 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 20 13
+<w:t xml:space="preserve">linha 2 Hxg</w:t>
+@+ 34 17
+<w:t xml:space="preserve">linha 3 Hxg</w:t>
+@+ 52 17
+<w:t xml:space="preserve">linha 4 Hxg</w:t>
+@+ 70 17
+<w:t xml:space="preserve">linha 5 Hxg</w:t>
+@+ 88 17
+<w:t xml:space="preserve">linha 6 Hxg</w:t>
+@+ 106 17
+<w:t xml:space="preserve">linha 7 Hxg</w:t>
+@+ 124 17
+<w:t xml:space="preserve">linha 8 Hxg</w:t>
+@+ 142 17
+<w:t xml:space="preserve">linha 9 Hxg</w:t>
+@+ 160 17
+<w:t xml:space="preserve">linha 10 Hxg</w:t>
+@+ 178 17
+<w:t xml:space="preserve">linha 11 Hxg</w:t>
+@+ 196 17
+<w:t xml:space="preserve">linha 12 Hxg</w:t>
+@+ 214 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.82 90.5 139.74 = linha1Hxg
+l 103.46 = = = linha2Hxg
+l 114.98 = = = linha3Hxg
+l 126.62 = = = linha4Hxg
+l 138.26 = = = linha5Hxg
+l 149.78 = = = linha6Hxg
+l 161.42 = = = linha7Hxg
+l 173.06 = = = linha8Hxg
+l 184.58 = = = linha9Hxg
+l 196.22 = 145.25 = linha10Hxg
+l 207.86 = = = linha11Hxg
+l 219.38 = = = linha12Hxg
+l 231.02 85.1 121.51 = FimHxg
+o path 84.98 82.32 85.1 82.44 CCCCCC
+o path = = = = =
+o path 85.1 = 385.03 = =
+o path 385.03 = 385.15 = =
+o path = = = = =
+o path 84.98 82.44 85.1 93.98 =
+o path 385.03 = 385.15 = =
+o path 84.98 93.98 85.1 94.1 =
+@+ 19 2
+o path 84.98 94.1 85.1 105.62 =
+o path 385.03 = 385.15 = =
+o path 84.98 105.62 85.1 105.74 =
+@+ 25 2
+o path 84.98 105.74 85.1 117.14 =
+o path 385.03 = 385.15 = =
+o path 84.98 117.14 85.1 117.26 =
+@+ 30 2
+o path 84.98 117.26 85.1 128.78 =
+o path 385.03 = 385.15 = =
+o path 84.98 128.78 85.1 128.9 =
+@+ 35 2
+o path 84.98 128.9 85.1 140.42 =
+o path 385.03 = 385.15 = =
+o path 84.98 140.42 85.1 140.54 =
+@+ 40 2
+o path 84.98 140.54 85.1 151.94 =
+o path 385.03 = 385.15 = =
+o path 84.98 151.94 85.1 152.06 =
+@+ 45 2
+o path 84.98 152.06 85.1 163.58 =
+o path 385.03 = 385.15 = =
+o path 84.98 163.58 85.1 163.7 =
+@+ 50 2
+o path 84.98 163.7 85.1 175.22 =
+o path 385.03 = 385.15 = =
+o path 84.98 175.22 85.1 175.34 =
+@+ 55 2
+o path 84.98 175.34 85.1 186.74 =
+o path 385.03 = 385.15 = =
+o path 84.98 186.74 85.1 186.86 =
+@+ 60 2
+o path 84.98 186.86 85.1 198.38 =
+o path 385.03 = 385.15 = =
+o path 84.98 198.38 85.1 198.5 =
+@+ 65 2
+o path 84.98 198.5 85.1 210.02 =
+o path 385.03 = 385.15 = =
+o path 84.98 210.02 85.1 210.14 =
+@+ 70 2
+o path 84.98 210.14 85.1 221.54 =
+o path = 221.54 = 221.66 =
+@+ 18 2
+o path 385.03 210.14 385.15 221.54 =
+@+ 78 2
+
+=== bt-sz2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bt-sz1
+@@ 25 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 43 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 61 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 79 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 97 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 115 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 133 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 151 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 169 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 187 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 205 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+@@ 223 4
+<w:top w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="2" w:space="0" w:color="CCCCCC"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.94 90.62 139.86 = linha1Hxg
+l 103.7 = = = linha2Hxg
+l 115.46 = = = linha3Hxg
+l 127.22 = = = linha4Hxg
+l 138.98 = = = linha5Hxg
+l 150.74 = = = linha6Hxg
+l 162.5 = = = linha7Hxg
+l 174.26 = = = linha8Hxg
+l 185.9 = = = linha9Hxg
+l 197.66 = 145.37 = linha10Hxg
+l 209.42 = = = linha11Hxg
+l 221.18 = = = linha12Hxg
+l 232.94 85.1 121.51 = FimHxg
+o path 85.1 82.32 85.34 82.56 CCCCCC
+o path = = = = =
+o path 85.34 = 385.15 = =
+o path 385.15 = 385.39 = =
+o path = = = = =
+o path 85.1 82.56 85.34 94.1 =
+o path 385.15 = 385.39 = =
+o path 85.1 94.1 85.34 94.34 =
+@+ 19 2
+o path 85.1 94.34 85.34 105.86 =
+o path 385.15 = 385.39 = =
+o path 85.1 105.86 85.34 106.1 =
+@+ 25 2
+o path 85.1 106.1 85.34 117.62 =
+o path 385.15 = 385.39 = =
+o path 85.1 117.62 85.34 117.86 =
+@+ 30 2
+o path 85.1 117.86 85.34 129.38 =
+o path 385.15 = 385.39 = =
+o path 85.1 129.38 85.34 129.62 =
+@+ 35 2
+o path 85.1 129.62 85.34 141.14 =
+o path 385.15 = 385.39 = =
+o path 85.1 141.14 85.34 141.38 =
+@+ 40 2
+o path 85.1 141.38 85.34 152.9 =
+o path 385.15 = 385.39 = =
+o path 85.1 152.9 85.34 153.14 =
+@+ 45 2
+o path 85.1 153.14 85.34 164.66 =
+o path 385.15 = 385.39 = =
+o path 85.1 164.66 85.34 164.9 =
+@+ 50 2
+o path 85.1 164.9 85.34 176.42 =
+o path 385.15 = 385.39 = =
+o path 85.1 176.42 85.34 176.66 =
+@+ 55 2
+o path 85.1 176.66 85.34 188.06 =
+o path 385.15 = 385.39 = =
+o path 85.1 188.06 85.34 188.3 =
+@+ 60 2
+o path 85.1 188.3 85.34 199.82 =
+o path 385.15 = 385.39 = =
+o path 85.1 199.82 85.34 200.06 =
+@+ 65 2
+o path 85.1 200.06 85.34 211.58 =
+o path 385.15 = 385.39 = =
+o path 85.1 211.58 85.34 211.82 =
+@+ 70 2
+o path 85.1 211.82 85.34 223.34 =
+o path = 223.34 = 223.58 =
+@+ 18 2
+o path 385.15 211.82 385.39 223.34 =
+@+ 78 2
+
+=== bt-sz3
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bt-sz2
+@@ 25 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 43 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 61 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 79 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 97 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 115 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 133 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 151 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 169 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 187 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 205 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+@@ 223 4
+<w:top w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="3" w:space="0" w:color="CCCCCC"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 92.06 90.62 139.86 = linha1Hxg
+l 103.94 = = = linha2Hxg
+l 115.7 = = = linha3Hxg
+l 127.58 = = = linha4Hxg
+l 139.46 = = = linha5Hxg
+l 151.34 = = = linha6Hxg
+l 163.1 = = = linha7Hxg
+l 174.98 = = = linha8Hxg
+l 186.86 = = = linha9Hxg
+l 198.74 = 145.37 = linha10Hxg
+l 210.5 = = = linha11Hxg
+l 222.38 = = = linha12Hxg
+l 234.26 85.1 121.51 = FimHxg
+o path 85.22 82.32 85.46 82.68 CCCCCC
+o path = = = 82.56 =
+o path 85.46 = 385.27 = =
+o path 385.27 = 385.51 82.68 =
+o path = = = 82.56 =
+o path 85.22 82.68 85.46 94.22 =
+o path 385.27 = 385.51 = =
+o path 85.22 94.22 85.46 94.58 =
+o path 85.46 = 385.27 94.46 =
+o path 385.27 = 385.51 94.58 =
+o path 85.22 94.58 85.46 106.1 =
+o path 385.27 = 385.51 = =
+o path 85.22 106.1 85.46 106.46 =
+o path 85.46 = 385.27 106.34 =
+o path 385.27 = 385.51 106.46 =
+o path 85.22 106.46 85.46 117.86 =
+o path 385.27 = 385.51 = =
+o path 85.22 117.86 85.46 118.22 =
+o path 85.46 = 385.27 118.1 =
+o path 385.27 = 385.51 118.22 =
+o path 85.22 118.22 85.46 129.74 =
+o path 385.27 = 385.51 = =
+o path 85.22 129.74 85.46 130.1 =
+o path 85.46 = 385.27 129.98 =
+o path 385.27 = 385.51 130.1 =
+o path 85.22 130.1 85.46 141.62 =
+o path 385.27 = 385.51 = =
+o path 85.22 141.62 85.46 141.98 =
+o path 85.46 = 385.27 141.86 =
+o path 385.27 = 385.51 141.98 =
+o path 85.22 141.98 85.46 153.5 =
+o path 385.27 = 385.51 = =
+o path 85.22 153.5 85.46 153.86 =
+o path 85.46 = 385.27 153.74 =
+o path 385.27 = 385.51 153.86 =
+o path 85.22 153.86 85.46 165.26 =
+o path 385.27 = 385.51 = =
+o path 85.22 165.26 85.46 165.62 =
+o path 85.46 = 385.27 165.5 =
+o path 385.27 = 385.51 165.62 =
+o path 85.22 165.62 85.46 177.14 =
+o path 385.27 = 385.51 = =
+o path 85.22 177.14 85.46 177.5 =
+o path 85.46 = 385.27 177.38 =
+o path 385.27 = 385.51 177.5 =
+o path 85.22 177.5 85.46 189.02 =
+o path 385.27 = 385.51 = =
+o path 85.22 189.02 85.46 189.38 =
+o path 85.46 = 385.27 189.26 =
+o path 385.27 = 385.51 189.38 =
+o path 85.22 189.38 85.46 200.9 =
+o path 385.27 = 385.51 = =
+o path 85.22 200.9 85.46 201.26 =
+o path 85.46 = 385.27 201.14 =
+o path 385.27 = 385.51 201.26 =
+o path 85.22 201.26 85.46 212.66 =
+o path 385.27 = 385.51 = =
+o path 85.22 212.66 85.46 213.02 =
+o path 85.46 = 385.27 212.9 =
+o path 385.27 = 385.51 213.02 =
+o path 85.22 213.02 85.46 224.66 =
+o path = 224.66 = 224.9 =
+o path = = = = =
+o path 85.46 = 385.27 = =
+o path 385.27 213.02 385.51 224.66 =
+@+ 78 2
+
+=== bt-sz4
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < bt-sz3
+@@ 25 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 43 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 61 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 79 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 97 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 115 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 133 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 151 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 169 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 187 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 205 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+@@ 223 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="CCCCCC"/>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 92.18 90.74 139.98 = linha1Hxg
+l 104.18 = = = linha2Hxg
+l 116.18 = = = linha3Hxg
+l 128.18 = = = linha4Hxg
+l 140.18 = = = linha5Hxg
+l 152.18 = = = linha6Hxg
+l 164.18 = = = linha7Hxg
+l 176.18 = = = linha8Hxg
+l 188.18 = = = linha9Hxg
+l 200.18 = 145.49 = linha10Hxg
+l 212.18 = = = linha11Hxg
+l 224.18 = = = linha12Hxg
+l 236.18 85.1 121.51 = FimHxg
+o path 85.1 82.32 85.58 82.8 CCCCCC
+o path = = = = =
+o path 85.58 = 385.15 = =
+o path 385.15 = 385.63 = =
+o path = = = = =
+o path 85.1 82.8 85.58 94.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 94.34 85.58 94.82 =
+@+ 19 2
+o path 85.1 94.82 85.58 106.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 106.34 85.58 106.82 =
+@+ 25 2
+o path 85.1 106.82 85.58 118.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 118.34 85.58 118.82 =
+@+ 30 2
+o path 85.1 118.82 85.58 130.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 130.34 85.58 130.82 =
+@+ 35 2
+o path 85.1 130.82 85.58 142.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 142.34 85.58 142.82 =
+@+ 40 2
+o path 85.1 142.82 85.58 154.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 154.34 85.58 154.82 =
+@+ 45 2
+o path 85.1 154.82 85.58 166.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 166.34 85.58 166.82 =
+@+ 50 2
+o path 85.1 166.82 85.58 178.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 178.34 85.58 178.82 =
+@+ 55 2
+o path 85.1 178.82 85.58 190.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 190.34 85.58 190.82 =
+@+ 60 2
+o path 85.1 190.82 85.58 202.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 202.34 85.58 202.82 =
+@+ 65 2
+o path 85.1 202.82 85.58 214.34 =
+o path 385.15 = 385.63 = =
+o path 85.1 214.34 85.58 214.82 =
+@+ 70 2
+o path 85.1 214.82 85.58 226.34 =
+o path = 226.34 = 226.82 =
+@+ 18 2
+o path 385.15 214.82 385.63 226.34 =
+@+ 78 2

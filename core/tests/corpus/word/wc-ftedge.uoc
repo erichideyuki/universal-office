@@ -1,0 +1,2329 @@
+uo-corpus 1
+
+=== b12-box-16
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 411 5
+@@ 417 7
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>177800</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="5196840" cy="762000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="5196840" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Caixa Hxg</w:t>
+@@ 438 12
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 = 503.23 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijab
+l 167.78 = 502.53 = cdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 180.5 = 509.23 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg
+l 193.1 = 101.54 = hij
+l 205.82 = 125.43 = FimHxg
+l 108.26 85.34 135.43 = CaixaHxg
+o path 84.55 97 494.75 158 /000000
+
+=== b12-box-17
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-16
+@@ 20 1
+<wp:extent cx="5184140" cy="762000"/>
+@@ 32 1
+<a:ext cx="5184140" cy="762000"/>
+--- !office < b12-box-16
+@@ 10 1
+o path 84.55 97 493.75 158 /000000
+
+=== b12-box-17_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-17
+@@ 20 1
+<wp:extent cx="5177790" cy="762000"/>
+@@ 32 1
+<a:ext cx="5177790" cy="762000"/>
+--- !office < b12-box-17
+@@ 10 1
+o path 84.55 97 493.25 158 /000000
+
+=== b12-box-18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-17_5
+@@ 20 1
+<wp:extent cx="5171440" cy="762000"/>
+@@ 32 1
+<a:ext cx="5171440" cy="762000"/>
+--- !office < b12-box-17_5
+@@ 5 4
+l 106.46 492.34 506.4 = cd
+l 119.18 = 504.63 = ef
+l 131.78 = 506.97 = gh
+l 144.38 = 509.5 = ija
+l 157.1 = 506.78 = bc
+l 169.7 85.1 509.9 = defghijabcdefghijabcdefghijabcdefghijabcdefghijabcdef
+l 182.42 = 433.43 = ghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 195.02 = 125.43 = FimHxg
+@@ 10 1
+o path 84.55 97 492.75 158 /000000
+
+=== b12-box-18_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-18
+@@ 20 1
+<wp:extent cx="5165090" cy="762000"/>
+@@ 32 1
+<a:ext cx="5165090" cy="762000"/>
+--- !office < b12-box-18
+@@ 5 5
+l 106.46 491.86 505.92 = cd
+l 119.18 = 504.15 = ef
+l 131.78 = 506.49 = gh
+l 144.38 = 509.02 = ija
+l 157.1 = 506.3 = bc
+@@ 14 1
+o path 84.55 97 492.25 158 /000000
+
+=== b12-box-19
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-18_5
+@@ 20 1
+<wp:extent cx="5158740" cy="762000"/>
+@@ 32 1
+<a:ext cx="5158740" cy="762000"/>
+--- !office < b12-box-18_5
+@@ 5 5
+l 106.46 491.38 505.44 = cd
+l 119.18 = 503.67 = ef
+l 131.78 = 506.01 = gh
+l 144.38 = 508.54 = ija
+l 157.1 = 505.82 = bc
+@@ 14 1
+o path 84.55 97 491.75 158 /000000
+
+=== b12-box-19_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-19
+@@ 20 1
+<wp:extent cx="5152390" cy="762000"/>
+@@ 32 1
+<a:ext cx="5152390" cy="762000"/>
+--- !office < b12-box-19
+@@ 5 5
+l 106.46 490.9 504.96 = cd
+l 119.18 = 503.19 = ef
+l 131.78 = 505.53 = gh
+l 144.38 = 508.06 = ija
+l 157.1 = 505.34 = bc
+@@ 14 1
+o path 84.55 97 491.25 158 /000000
+
+=== b12-box-20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-19_5
+@@ 20 1
+<wp:extent cx="5146040" cy="762000"/>
+@@ 32 1
+<a:ext cx="5146040" cy="762000"/>
+--- !office < b12-box-19_5
+@@ 5 5
+l 106.46 490.3 504.36 = cd
+l 119.18 = 502.59 = ef
+l 131.78 = 504.93 = gh
+l 144.38 = 507.46 = ija
+l 157.1 = 504.74 = bc
+@@ 14 1
+o path 84.55 97 490.75 158 /000000
+
+=== b12-box-21
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-20
+@@ 20 1
+<wp:extent cx="5133340" cy="762000"/>
+@@ 32 1
+<a:ext cx="5133340" cy="762000"/>
+--- !office < b12-box-20
+@@ 5 7
+l 106.46 489.34 503.4 = cd
+l 119.18 = 501.63 = ef
+l 131.78 = 509.52 = ghi
+l 144.38 = 509.73 = jab
+l 157.1 = 503.4 = cd
+l 169.7 85.1 509.23 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg
+l 182.42 = 424.22 = hijabcdefghijabcdefghijabcdefghijabcdefghij
+@@ 14 1
+o path 84.55 97 489.75 158 /000000
+
+=== b12-box-24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-21
+@@ 20 1
+<wp:extent cx="5095240" cy="762000"/>
+@@ 32 1
+<a:ext cx="5095240" cy="762000"/>
+--- !office < b12-box-21
+@@ 5 7
+l 106.46 486.34 509.83 = cde
+l 119.18 = 507.1 = fgh
+l 131.78 = 503.5 = ija
+l 144.38 = 509.65 = bcd
+l 157.1 = 507.13 = efg
+l 169.7 85.1 504.92 = hijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 182.42 = 403.95 = abcdefghijabcdefghijabcdefghijabcdefghij
+@@ 14 1
+o path 84.55 97 486.75 158 /000000
+
+=== b12-ind-16
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-box-24
+@@ 10 0
+<w:pPr>
+<w:ind w:right="1440"/>
+</w:pPr>
+@@ 20 1
+<wp:extent cx="4282440" cy="762000"/>
+@@ 32 1
+<a:ext cx="4282440" cy="762000"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 = 431.33 = abcdefghijabcdefghijabcdefghijabcdefghijabc
+l 106.46 422.35 437.21 = de
+l 119.18 = 434.01 = fg
+l 131.78 = 433.27 = hi
+l 144.38 = 434 = ja
+l 157.1 = 436.79 = bc
+l 169.7 85.1 429.21 = defghijabcdefghijabcdefghijabcdefghijabcdef
+l 182.42 = 433.43 = ghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 195.02 = 242.7 = abcdefghijabcdefghij
+l 207.62 = 125.43 = FimHxg
+l 108.26 85.34 135.43 = CaixaHxg
+o path 84.55 97 422.75 158 /000000
+
+=== b12-ind-17
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-16
+@@ 23 1
+<wp:extent cx="4269740" cy="762000"/>
+@@ 35 1
+<a:ext cx="4269740" cy="762000"/>
+--- !office < b12-ind-16
+@@ 5 5
+l 106.46 421.27 436.13 = de
+l 119.18 = 432.93 = fg
+l 131.78 = 432.19 = hi
+l 144.38 = 432.92 = ja
+l 157.1 = 435.71 = bc
+@@ 15 1
+o path 84.55 97 421.75 158 /000000
+
+=== b12-ind-17_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-17
+@@ 23 1
+<wp:extent cx="4263390" cy="762000"/>
+@@ 35 1
+<a:ext cx="4263390" cy="762000"/>
+--- !office < b12-ind-17
+@@ 5 8
+l 106.46 420.79 435.65 = de
+l 119.18 = 432.45 = fg
+l 131.78 = 437.23 = hij
+l 144.38 = 435.67 = ab
+l 157.1 = 434.85 = cd
+l 169.7 85.1 428.54 = efghijabcdefghijabcdefghijabcdefghijabcdefg
+l 182.42 = 434.16 = hijabcdefghijabcdefghijabcdefghijabcdefghija
+l 195.02 = 233.57 = bcdefghijabcdefghij
+@@ 15 1
+o path 84.55 97 421.25 158 /000000
+
+=== b12-ind-18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-17_5
+@@ 23 1
+<wp:extent cx="4257040" cy="762000"/>
+@@ 35 1
+<a:ext cx="4257040" cy="762000"/>
+--- !office < b12-ind-17_5
+@@ 5 5
+l 106.46 420.31 435.17 = de
+l 119.18 = 431.97 = fg
+l 131.78 = 436.75 = hij
+l 144.38 = 435.19 = ab
+l 157.1 = 434.37 = cd
+@@ 15 1
+o path 84.55 97 420.75 158 /000000
+
+=== b12-ind-18_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-18
+@@ 23 1
+<wp:extent cx="4250690" cy="762000"/>
+@@ 35 1
+<a:ext cx="4250690" cy="762000"/>
+--- !office < b12-ind-18
+@@ 5 5
+l 106.46 419.83 434.69 = de
+l 119.18 = 431.49 = fg
+l 131.78 = 436.27 = hij
+l 144.38 = 434.71 = ab
+l 157.1 = 433.89 = cd
+@@ 15 1
+o path 84.55 97 420.25 158 /000000
+
+=== b12-ind-19
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-18_5
+@@ 23 1
+<wp:extent cx="4244340" cy="762000"/>
+@@ 35 1
+<a:ext cx="4244340" cy="762000"/>
+--- !office < b12-ind-18_5
+@@ 5 5
+l 106.46 419.35 434.21 = de
+l 119.18 = 431.01 = fg
+l 131.78 = 435.79 = hij
+l 144.38 = 434.23 = ab
+l 157.1 = 433.41 = cd
+@@ 15 1
+o path 84.55 97 419.75 158 /000000
+
+=== b12-ind-19_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-19
+@@ 23 1
+<wp:extent cx="4237990" cy="762000"/>
+@@ 35 1
+<a:ext cx="4237990" cy="762000"/>
+--- !office < b12-ind-19
+@@ 5 5
+l 106.46 418.87 433.73 = de
+l 119.18 = 430.53 = fg
+l 131.78 = 435.31 = hij
+l 144.38 = 433.75 = ab
+l 157.1 = 432.93 = cd
+@@ 15 1
+o path 84.55 97 419.25 158 /000000
+
+=== b12-ind-20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-19_5
+@@ 23 1
+<wp:extent cx="4231640" cy="762000"/>
+@@ 35 1
+<a:ext cx="4231640" cy="762000"/>
+--- !office < b12-ind-19_5
+@@ 5 5
+l 106.46 418.27 433.13 = de
+l 119.18 = 429.93 = fg
+l 131.78 = 434.71 = hij
+l 144.38 = 433.15 = ab
+l 157.1 = 432.33 = cd
+@@ 15 1
+o path 84.55 97 418.75 158 /000000
+
+=== b12-ind-21
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-20
+@@ 23 1
+<wp:extent cx="4218940" cy="762000"/>
+@@ 35 1
+<a:ext cx="4218940" cy="762000"/>
+--- !office < b12-ind-20
+@@ 5 5
+l 106.46 417.31 432.17 = de
+l 119.18 = 428.97 = fg
+l 131.78 = 433.75 = hij
+l 144.38 = 432.19 = ab
+l 157.1 = 431.37 = cd
+@@ 15 1
+o path 84.55 97 417.75 158 /000000
+
+=== b12-ind-24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-21
+@@ 23 1
+<wp:extent cx="4180840" cy="762000"/>
+@@ 35 1
+<a:ext cx="4180840" cy="762000"/>
+--- !office < b12-ind-21
+@@ 5 8
+l 106.46 414.31 435.75 = def
+l 119.18 = 434.49 = ghi
+l 131.78 = 434.7 = jab
+l 144.38 = 437.8 = cde
+l 157.1 = 435.07 = fgh
+l 169.7 85.1 433.69 = ijabcdefghijabcdefghijabcdefghijabcdefghijab
+l 182.42 = 437.7 = cdefghijabcdefghijabcdefghijabcdefghijabcdef
+l 195.02 = 191.34 = ghijabcdefghij
+@@ 15 1
+o path 84.55 97 414.75 158 /000000
+
+=== b12-tbl-16
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-ind-24
+@@ 9 40
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+<w:tblW w:w="8184" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+<w:tblCellMar>
+<w:left w:w="0" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8184"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="1200" w:hRule="exact"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8184" w:type="dxa"/>
+</w:tcPr>
+@@ 51 1
+<w:t xml:space="preserve">Tabela Hxg</w:t>
+@@ 54 14
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 154.34 = 503.23 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijab
+l 167.06 = 502.53 = cdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 179.66 = 509.42 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg
+l 192.38 = 101.54 = hij
+l 204.98 = 125.43 = FimHxg
+l 94.34 90.98 146.59 = TabelaHxg
+o path 90.38 83.54 90.86 84.02
+o path = = = =
+o path 90.86 = 499.65 =
+o path 499.66 = 500.14 =
+o path = = = =
+o path 90.38 84.02 90.86 143.54
+o path = 143.54 = 144.02
+@+ 11 2
+o path 499.66 84.02 500.14 143.54
+@+ 16 2
+
+=== b12-tbl-18
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-tbl-16
+@@ 12 1
+<w:tblW w:w="8144" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8144"/>
+@@ 34 1
+<w:tcW w:w="8144" w:type="dxa"/>
+--- !office < b12-tbl-16
+@@ 12 2
+o path 90.86 = 497.61 =
+o path 497.62 = 498.1 =
+@@ 18 2
+o path 90.86 = 497.61 =
+o path 497.62 84.02 498.1 143.54
+
+=== b12-tbl-19
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-tbl-18
+@@ 12 1
+<w:tblW w:w="8124" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8124"/>
+@@ 34 1
+<w:tcW w:w="8124" w:type="dxa"/>
+--- !office < b12-tbl-18
+@@ 12 2
+o path 90.86 = 496.65 =
+o path 496.66 = 497.14 =
+@@ 18 2
+o path 90.86 = 496.65 =
+o path 496.66 84.02 497.14 143.54
+
+=== b12-tbl-20
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-tbl-19
+@@ 12 1
+<w:tblW w:w="8104" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8104"/>
+@@ 34 1
+<w:tcW w:w="8104" w:type="dxa"/>
+--- !office < b12-tbl-19
+@@ 12 2
+o path 90.86 = 495.69 =
+o path 495.7 = 496.18 =
+@@ 18 2
+o path 90.86 = 495.69 =
+o path 495.7 84.02 496.18 143.54
+
+=== b12-tbl-24
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-tbl-20
+@@ 12 1
+<w:tblW w:w="8024" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8024"/>
+@@ 34 1
+<w:tcW w:w="8024" w:type="dxa"/>
+--- !office < b12-tbl-20
+@@ 12 2
+o path 90.86 = 491.61 =
+o path 491.62 = 492.1 =
+@@ 18 2
+o path 90.86 = 491.61 =
+o path 491.62 84.02 492.1 143.54
+
+=== b12t-24_5-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-tbl-24
+@@ 12 1
+<w:tblW w:w="8014" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8014"/>
+@@ 34 1
+<w:tcW w:w="8014" w:type="dxa"/>
+@@ 45 0
+</w:p>
+<w:p>
+@@ 46 1
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 51 1
+<w:t xml:space="preserve">a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j</w:t>
+--- !office < b12-tbl-24
+@@ 4 5
+l 154.34 = 141.29 = DepoisHxg
+l 167.06 = 503.23 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijab
+l 179.66 = 502.53 = cdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 192.38 = 509.42 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg
+l 204.98 = 101.54 = hij
+@@ 12 2
+o path 90.86 = 491.13 =
+o path 491.14 = 491.62 =
+@@ 18 2
+o path 90.86 = 491.13 =
+o path 491.14 84.02 491.62 143.54
+
+=== b12t-24_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12-tbl-24
+@@ 12 1
+<w:tblW w:w="8014" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8014"/>
+@@ 34 1
+<w:tcW w:w="8014" w:type="dxa"/>
+--- !office < b12t-24_5-empty
+@@ 4 5
+l 93.86 492.22 507.1 = ab
+l 106.46 = 506.28 = cd
+l 119.18 = 504.51 = ef
+l 131.78 = 506.85 = gh
+l 144.38 = 509.38 = ija
+l 157.1 85.1 502.89 = bcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabc
+l 169.7 = 509.9 = defghijabcdefghijabcdefghijabcdefghijabcdefghijabcdef
+l 182.42 = 433.63 = ghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 195.02 = 125.43 = FimHxg
+
+=== b12t-25-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-24_5-empty
+@@ 12 1
+<w:tblW w:w="8004" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8004"/>
+@@ 34 1
+<w:tcW w:w="8004" w:type="dxa"/>
+--- !office < b12t-24_5-empty
+@@ 12 2
+o path 90.86 = 490.65 =
+o path 490.66 = 491.14 =
+@@ 18 2
+o path 90.86 = 490.65 =
+o path 490.66 84.02 491.14 143.54
+
+=== b12t-25
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-24_5
+@@ 12 1
+<w:tblW w:w="8004" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8004"/>
+@@ 34 1
+<w:tcW w:w="8004" w:type="dxa"/>
+--- !office < b12t-24_5
+@@ 4 5
+l 93.86 491.74 506.62 = ab
+l 106.46 = 505.8 = cd
+l 119.18 = 504.03 = ef
+l 131.78 = 506.37 = gh
+l 144.38 = 508.9 = ija
+@@ 16 2
+o path 90.86 = 490.65 =
+o path 490.66 = 491.14 =
+@@ 22 2
+o path 90.86 = 490.65 =
+o path 490.66 84.02 491.14 143.54
+
+=== b12t-25_5-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-25-empty
+@@ 12 1
+<w:tblW w:w="7994" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7994"/>
+@@ 34 1
+<w:tcW w:w="7994" w:type="dxa"/>
+--- !office < b12t-25-empty
+@@ 12 2
+o path 90.86 = 490.17 =
+o path 490.18 = 490.66 =
+@@ 18 2
+o path 90.86 = 490.17 =
+o path 490.18 84.02 490.66 143.54
+
+=== b12t-25_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-25
+@@ 12 1
+<w:tblW w:w="7994" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7994"/>
+@@ 34 1
+<w:tcW w:w="7994" w:type="dxa"/>
+--- !office < b12t-25
+@@ 4 5
+l 93.86 491.26 506.14 = ab
+l 106.46 = 505.32 = cd
+l 119.18 = 503.55 = ef
+l 131.78 = 505.89 = gh
+l 144.38 = 508.42 = ija
+@@ 16 2
+o path 90.86 = 490.17 =
+o path 490.18 = 490.66 =
+@@ 22 2
+o path 90.86 = 490.17 =
+o path 490.18 84.02 490.66 143.54
+
+=== b12t-26-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-25_5-empty
+@@ 12 1
+<w:tblW w:w="7984" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7984"/>
+@@ 34 1
+<w:tcW w:w="7984" w:type="dxa"/>
+--- !office < b12t-25_5-empty
+@@ 12 2
+o path 90.86 = 489.69 =
+o path 489.7 = 490.18 =
+@@ 18 2
+o path 90.86 = 489.69 =
+o path 489.7 84.02 490.18 143.54
+
+=== b12t-26
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-25_5
+@@ 12 1
+<w:tblW w:w="7984" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7984"/>
+@@ 34 1
+<w:tcW w:w="7984" w:type="dxa"/>
+--- !office < b12t-25_5
+@@ 4 5
+l 93.86 490.66 505.54 = ab
+l 106.46 = 504.72 = cd
+l 119.18 = 502.95 = ef
+l 131.78 = 505.29 = gh
+l 144.38 = 507.82 = ija
+@@ 16 2
+o path 90.86 = 489.69 =
+o path 489.7 = 490.18 =
+@@ 22 2
+o path 90.86 = 489.69 =
+o path 489.7 84.02 490.18 143.54
+
+=== b12t-26_5-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-26-empty
+@@ 12 1
+<w:tblW w:w="7974" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7974"/>
+@@ 34 1
+<w:tcW w:w="7974" w:type="dxa"/>
+--- !office < b12t-26-empty
+@@ 12 2
+o path 90.86 = 489.21 =
+o path 489.22 = 489.7 =
+@@ 18 2
+o path 90.86 = 489.21 =
+o path 489.22 84.02 489.7 143.54
+
+=== b12t-26_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-26
+@@ 12 1
+<w:tblW w:w="7974" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7974"/>
+@@ 34 1
+<w:tcW w:w="7974" w:type="dxa"/>
+--- !office < b12t-26
+@@ 4 5
+l 93.86 490.18 505.06 = ab
+l 106.46 = 504.24 = cd
+l 119.18 = 502.47 = ef
+l 131.78 = 504.81 = gh
+l 144.38 = 507.34 = ija
+@@ 16 2
+o path 90.86 = 489.21 =
+o path 489.22 = 489.7 =
+@@ 22 2
+o path 90.86 = 489.21 =
+o path 489.22 84.02 489.7 143.54
+
+=== b12t-27-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-26_5-empty
+@@ 12 1
+<w:tblW w:w="7964" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7964"/>
+@@ 34 1
+<w:tcW w:w="7964" w:type="dxa"/>
+--- !office < b12t-26_5-empty
+@@ 12 2
+o path 90.86 = 488.61 =
+o path 488.62 = 489.1 =
+@@ 18 2
+o path 90.86 = 488.61 =
+o path 488.62 84.02 489.1 143.54
+
+=== b12t-27
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-26_5
+@@ 12 1
+<w:tblW w:w="7964" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7964"/>
+@@ 34 1
+<w:tcW w:w="7964" w:type="dxa"/>
+--- !office < b12t-26_5
+@@ 4 5
+l 93.86 489.7 504.58 = ab
+l 106.46 = 503.76 = cd
+l 119.18 = 501.99 = ef
+l 131.78 = 504.33 = gh
+l 144.38 = 506.86 = ija
+@@ 16 2
+o path 90.86 = 488.61 =
+o path 488.62 = 489.1 =
+@@ 22 2
+o path 90.86 = 488.61 =
+o path 488.62 84.02 489.1 143.54
+
+=== b12t-28-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-27-empty
+@@ 12 1
+<w:tblW w:w="7944" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7944"/>
+@@ 34 1
+<w:tcW w:w="7944" w:type="dxa"/>
+--- !office < b12t-27-empty
+@@ 12 2
+o path 90.86 = 487.65 =
+o path 487.66 = 488.14 =
+@@ 18 2
+o path 90.86 = 487.65 =
+o path 487.66 84.02 488.14 143.54
+
+=== b12t-28
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-27
+@@ 12 1
+<w:tblW w:w="7944" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7944"/>
+@@ 34 1
+<w:tcW w:w="7944" w:type="dxa"/>
+--- !office < b12t-28-empty
+@@ 4 5
+l 93.86 488.74 503.62 = ab
+l 106.46 = 502.8 = cd
+l 119.18 = 509.53 = efg
+l 131.78 = 505.18 = hij
+l 144.38 = 503.62 = ab
+l 157.1 85.1 502.53 = cdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 169.7 = 509.23 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg
+l 182.42 = 424.39 = hijabcdefghijabcdefghijabcdefghijabcdefghij
+l 195.02 = 125.43 = FimHxg
+
+=== b12t-30-empty
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-28-empty
+@@ 12 1
+<w:tblW w:w="7904" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7904"/>
+@@ 34 1
+<w:tcW w:w="7904" w:type="dxa"/>
+--- !office < b12t-28-empty
+@@ 12 2
+o path 90.86 = 485.61 =
+o path 485.62 = 486.1 =
+@@ 18 2
+o path 90.86 = 485.61 =
+o path 485.62 84.02 486.1 143.54
+
+=== b12t-30
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < b12t-28
+@@ 12 1
+<w:tblW w:w="7904" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="7904"/>
+@@ 34 1
+<w:tcW w:w="7904" w:type="dxa"/>
+--- !office < b12t-28
+@@ 4 5
+l 93.86 486.7 501.58 = ab
+l 106.46 = 500.76 = cd
+l 119.18 = 507.49 = efg
+l 131.78 = 503.14 = hij
+l 144.38 = 501.58 = ab
+@@ 16 2
+o path 90.86 = 485.61 =
+o path 485.62 = 486.1 =
+@@ 22 2
+o path 90.86 = 485.61 =
+o path 485.62 84.02 486.1 143.54
+
+=== ft-b-sz0-bft0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < b12t-30
+@@ 11 8
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="0" w:tblpY="1"/>
+<w:tblW w:w="8504" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8504"/>
+@@ 34 1
+<w:tcW w:w="8504" w:type="dxa"/>
+@@ 46 1
+<w:t xml:space="preserve">ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij</w:t>
+--- !office < b12t-30
+@@ 4 22
+l 153.86 = 342.98 = abcdefghijabcdefghijabcdefghijabcdefghij
+l 166.58 = 125.43 = FimHxg
+l 93.86 = 140.71 = TabelaHxg
+
+=== ft-b-sz0-bft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-b-sz0-bft0-c14
+--- !office = ft-b-sz0-bft0-c14
+
+=== ft-b-sz0-bft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-b-sz0-bft0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:bottomFromText="144" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="0" w:tblpY="1"/>
+--- !office < ft-b-sz0-bft0-c14
+@@ 4 2
+l 161.06 = 342.98 = abcdefghijabcdefghijabcdefghijabcdefghij
+l 173.78 = 125.43 = FimHxg
+
+=== ft-b-sz24-bft0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-b-sz0-bft0-c14
+@@ 13 0
+<w:tblBorders>
+<w:top w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+</w:tblBorders>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 156.86 = 342.98 = abcdefghijabcdefghijabcdefghijabcdefghij
+l 169.58 = 125.43 = FimHxg
+l 96.86 = 140.71 = TabelaHxg
+o path 81.98 83.54 84.98 86.54
+o path = = = =
+o path 84.98 = 507.33 =
+o path 507.34 = 510.34 =
+o path = = = =
+o path 81.98 86.54 84.98 143.54
+o path = 143.54 = 146.54
+@+ 8 2
+o path 507.34 86.54 510.34 143.54
+@+ 13 2
+
+=== ft-b-sz24-bft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-b-sz24-bft0-c14
+--- !office < ft-b-sz24-bft0-c14
+@@ 6 2
+l 96.86 88.1 143.71 = TabelaHxg
+o path 85.1 83.54 88.1 86.54
+@@ 9 2
+o path 88.1 = 510.33 =
+o path 510.34 = 513.34 =
+@@ 12 1
+o path 85.1 86.54 88.1 143.54
+@@ 15 2
+o path 88.1 = 510.33 =
+o path 510.34 86.54 513.34 143.54
+
+=== ft-b-sz24-bft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-b-sz24-bft0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:bottomFromText="144" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="0" w:tblpY="1"/>
+--- !office < ft-b-sz24-bft0
+@@ 4 2
+l 164.06 = 342.98 = abcdefghijabcdefghijabcdefghijabcdefghij
+l 176.78 = 125.43 = FimHxg
+
+=== ft-b-sz4-bft0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-b-sz24-bft0-c14
+@@ 14 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+--- !office < b12t-30-empty
+@@ 4 7
+l 154.34 = 342.98 = abcdefghijabcdefghijabcdefghijabcdefghij
+l 167.06 = 125.43 = FimHxg
+l 94.34 = 140.71 = TabelaHxg
+o path 84.62 83.54 85.1 84.02
+@@ 12 2
+o path 85.1 = 509.85 =
+o path 509.86 = 510.34 =
+@@ 15 1
+o path 84.62 84.02 85.1 143.54
+@@ 18 2
+o path 85.1 = 509.85 =
+o path 509.86 84.02 510.34 143.54
+
+=== ft-b-sz4-bft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-b-sz4-bft0-c14
+--- !office < ft-b-sz4-bft0-c14
+@@ 6 2
+l 94.34 85.58 141.19 = TabelaHxg
+o path 85.1 83.54 85.58 84.02
+@@ 9 2
+o path 85.58 = 510.33 =
+o path 510.34 = 510.82 =
+@@ 12 1
+o path 85.1 84.02 85.58 143.54
+@@ 15 2
+o path 85.58 = 510.33 =
+o path 510.34 84.02 510.82 143.54
+
+=== ft-b-sz4-bft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-b-sz4-bft0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:bottomFromText="144" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="0" w:tblpY="1"/>
+--- !office < ft-b-sz4-bft0
+@@ 4 2
+l 161.54 = 342.98 = abcdefghijabcdefghijabcdefghijabcdefghij
+l 174.26 = 125.43 = FimHxg
+
+=== ft-gap-sz24-17_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-b-sz24-bft0-c14
+@@ 12 1
+<w:tblW w:w="8133" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8133"/>
+@@ 34 1
+<w:tcW w:w="8133" w:type="dxa"/>
+@@ 46 1
+<w:t xml:space="preserve">ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij</w:t>
+--- !office < ft-b-sz24-bft144
+@@ 4 2
+l 156.86 = 503.93 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 169.58 = 509.19 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 182.18 = 504.15 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 194.78 = 378.36 = efghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 207.5 = 125.43 = FimHxg
+@@ 9 2
+o path 88.1 = 491.73 =
+o path 491.74 = 494.74 =
+@@ 15 2
+o path 88.1 = 491.73 =
+o path 491.74 86.54 494.74 143.54
+
+=== ft-gap-sz24-18_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-gap-sz24-17_5
+@@ 12 1
+<w:tblW w:w="8113" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8113"/>
+@@ 34 1
+<w:tcW w:w="8113" w:type="dxa"/>
+--- !office < ft-gap-sz24-17_5
+@@ 12 2
+o path 88.1 = 490.77 =
+o path 490.78 = 493.78 =
+@@ 18 2
+o path 88.1 = 490.77 =
+o path 490.78 86.54 493.78 143.54
+
+=== ft-gap-sz24-19_5
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-gap-sz24-18_5
+@@ 12 1
+<w:tblW w:w="8093" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="8093"/>
+@@ 34 1
+<w:tcW w:w="8093" w:type="dxa"/>
+--- !office < ft-gap-sz24-18_5
+@@ 12 2
+o path 88.1 = 489.81 =
+o path 489.82 = 492.82 =
+@@ 18 2
+o path 88.1 = 489.81 =
+o path 489.82 86.54 492.82 143.54
+
+=== ft-l-sz0-lft0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-gap-sz24-19_5
+@@ 11 8
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="right" w:tblpY="1"/>
+<w:tblW w:w="6000" w:type="dxa"/>
+@@ 26 1
+<w:gridCol w:w="6000"/>
+@@ 34 1
+<w:tcW w:w="6000" w:type="dxa"/>
+@@ 45 0
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 89.18 208.43 = abcdefghijabcdefgh
+l 106.46 96.5 209.09 = ijabcdefghijabcdef
+l 119.18 93.38 208.31 = ghijabcdefghijabcd
+l 131.78 95.9 208.69 = efghijabcdefghijab
+l 144.38 96.5 208.33 = cdefghijabcdefghij
+l 157.1 90.62 509.45 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 169.7 85.22 509.31 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 182.42 382.51 509.54 = abcdefghijabcdefghij
+l 195.02 85.1 125.43 = FimHxg
+l 93.86 210.29 265.9 = TabelaHxg
+
+=== ft-l-sz0-lft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-l-sz0-lft0-c14
+--- !office < ft-l-sz0-lft0-c14
+@@ 13 1
+l 93.86 209.57 265.18 = TabelaHxg
+
+=== ft-l-sz0-lft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-l-sz0-lft0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="144" w:rightFromText="0" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="right" w:tblpY="1"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 97.7 202.24 = abcdefghijabcdef
+l 106.46 86.66 201.59 = ghijabcdefghijabcd
+l 119.18 89.18 201.97 = efghijabcdefghijab
+l 131.78 89.78 201.61 = cdefghijabcdefghij
+l 144.38 97.7 202.24 = abcdefghijabcdef
+l 157.1 97.46 509.33 = ghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 169.7 90.62 509.45 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 182.42 346.99 509.53 = efghijabcdefghijabcdefghij
+l 195.02 85.1 125.43 = FimHxg
+l 93.86 209.57 265.18 = TabelaHxg
+
+=== ft-l-sz24-lft0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-l-sz0-lft0-c14
+@@ 13 0
+<w:tblBorders>
+<w:top w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+</w:tblBorders>
+--- !office < ft-l-sz0-lft0
+@@ 4 5
+l 93.86 89.9 209.15 = abcdefghijabcdefgh
+l 106.46 97.22 209.81 = ijabcdefghijabcdef
+l 119.18 94.1 209.03 = ghijabcdefghijabcd
+l 131.78 96.62 209.41 = efghijabcdefghijab
+l 144.38 97.22 209.05 = cdefghijabcdefghij
+@@ 13 1
+l 96.86 213.29 268.9 = TabelaHxg
+o path 210.17 83.54 213.17 86.54
+o path = = = =
+o path 213.17 = 510.34 =
+o path 510.34 = 513.34 =
+o path = = = =
+o path 210.17 86.54 213.17 143.54
+o path = 143.54 = 146.54
+o path = = = =
+o path 213.17 = 510.34 =
+o path 510.34 86.54 513.34 143.54
+o path = 143.54 = 146.54
+o path = = = =
+
+=== ft-l-sz24-lft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-l-sz24-lft0-c14
+--- !office < ft-l-sz24-lft0-c14
+@@ 4 5
+l 93.86 86.9 206.15 = abcdefghijabcdefgh
+l 106.46 94.22 206.81 = ijabcdefghijabcdef
+l 119.18 91.1 206.03 = ghijabcdefghijabcd
+l 131.78 93.62 206.41 = efghijabcdefghijab
+l 144.38 94.22 206.05 = cdefghijabcdefghij
+@@ 13 2
+l 96.86 210.29 265.9 = TabelaHxg
+o path 207.29 83.54 210.29 86.54
+@@ 16 2
+o path 210.29 = 507.34 =
+o path 507.34 = 510.34 =
+@@ 19 1
+o path 207.29 86.54 210.29 143.54
+@@ 22 2
+o path 210.29 = 507.34 =
+o path 507.34 86.54 510.34 143.54
+
+=== ft-l-sz24-lft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-l-sz24-lft0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="144" w:rightFromText="0" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="right" w:tblpY="1"/>
+--- !office < ft-l-sz24-lft0
+@@ 4 8
+l 93.86 95.42 199.96 = abcdefghijabcdef
+l 106.46 99.14 199.7 = ghijabcdefghijab
+l 119.18 87.5 199.33 = cdefghijabcdefghij
+l 131.78 95.42 199.96 = abcdefghijabcdef
+l 144.38 99.14 199.7 = ghijabcdefghijab
+l 157.1 93.86 510.11 = cdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdef
+l 169.7 97.46 509.33 = ghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 182.42 316.99 509.49 = abcdefghijabcdefghijabcdefghij
+
+=== ft-l-sz4-lft0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-l-sz24-lft0-c14
+@@ 14 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+--- !office < ft-l-sz24-lft0-c14
+@@ 13 2
+l 94.34 210.77 266.38 = TabelaHxg
+o path 210.29 83.54 210.77 84.02
+@@ 16 2
+o path 210.77 = 510.34 =
+o path 510.34 = 510.82 =
+@@ 19 2
+o path 210.29 84.02 210.77 143.54
+o path = 143.54 = 144.02
+@@ 22 3
+o path 210.77 = 510.34 =
+o path 510.34 84.02 510.82 143.54
+o path = 143.54 = 144.02
+
+=== ft-l-sz4-lft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-l-sz4-lft0-c14
+--- !office < ft-l-sz4-lft0-c14
+@@ 4 5
+l 93.86 89.42 208.67 = abcdefghijabcdefgh
+l 106.46 96.74 209.33 = ijabcdefghijabcdef
+l 119.18 93.62 208.55 = ghijabcdefghijabcd
+l 131.78 96.14 208.93 = efghijabcdefghijab
+l 144.38 96.74 208.57 = cdefghijabcdefghij
+@@ 13 2
+l 94.34 210.29 265.9 = TabelaHxg
+o path 209.81 83.54 210.29 84.02
+@@ 16 2
+o path 210.29 = 509.86 =
+o path 509.86 = 510.34 =
+@@ 19 1
+o path 209.81 84.02 210.29 143.54
+@@ 22 2
+o path 210.29 = 509.86 =
+o path 509.86 84.02 510.34 143.54
+
+=== ft-l-sz4-lft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-l-sz4-lft0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="144" w:rightFromText="0" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="right" w:tblpY="1"/>
+--- !office < ft-l-sz4-lft0
+@@ 4 8
+l 93.86 97.94 202.48 = abcdefghijabcdef
+l 106.46 86.9 201.83 = ghijabcdefghijabcd
+l 119.18 89.42 202.21 = efghijabcdefghijab
+l 131.78 90.02 201.85 = cdefghijabcdefghij
+l 144.38 97.94 202.48 = abcdefghijabcdef
+l 157.1 97.46 509.33 = ghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 169.7 90.62 509.45 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 182.42 346.99 509.53 = efghijabcdefghijabcdefghij
+
+=== ft-r-sz0-rft0-m0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-l-sz0-lft144
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+@@ 39 3
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 391.75 496.29 = abcdefghijabcdef
+l 106.46 = 506.68 = ghijabcdefghijabcd
+l 119.18 = 504.53 = efghijabcdefghijab
+l 131.78 = 503.57 = cdefghijabcdefghij
+l 144.38 = 496.29 = abcdefghijabcdef
+l 157.1 85.1 496.97 = ghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 169.7 = 503.93 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 182.42 = 247.65 = efghijabcdefghijabcdefghij
+l 195.02 = 125.43 = FimHxg
+l 93.86 90.38 145.99 = TabelaHxg
+
+=== ft-r-sz0-rft0-m0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-r-sz0-rft0-m0-c14
+--- !office = ft-r-sz0-rft0-m0-c14
+
+=== ft-r-sz0-rft0-m108-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-r-sz0-rft0-m0-c14
+@@ 15 2
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 386.35 505.59 = abcdefghijabcdefgh
+l 106.46 = 498.94 = ijabcdefghijabcdef
+l 119.18 = 501.28 = ghijabcdefghijabcd
+l 131.78 = 499.13 = efghijabcdefghijab
+l 144.38 = 498.17 = cdefghijabcdefghij
+l 157.1 85.1 503.93 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 169.7 = 509.19 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 182.42 = 212.13 = abcdefghijabcdefghij
+l 195.02 = 125.43 = FimHxg
+l 93.86 90.38 145.99 = TabelaHxg
+
+=== ft-r-sz0-rft0-m108
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-r-sz0-rft0-m108-c14
+--- !office < ft-r-sz0-rft0-m0-c14
+@@ 13 1
+l 93.86 95.78 151.39 = TabelaHxg
+
+=== ft-r-sz0-rft144-m0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz0-rft0-m0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="144" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz0-rft0-m108-c14
+@@ 4 5
+l 93.86 398.47 503.01 = abcdefghijabcdef
+l 106.46 = 499.02 = ghijabcdefghijab
+l 119.18 = 502.39 = cdefghijabcdefgh
+l 131.78 = 498.16 = ijabcdefghijabcd
+l 144.38 = 495.64 = efghijabcdefghij
+@@ 11 1
+l 182.42 = 277.61 = abcdefghijabcdefghijabcdefghij
+
+=== ft-r-sz0-rft144-m108
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz0-rft144-m0
+@@ 15 2
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+--- !office < ft-r-sz0-rft144-m0
+@@ 13 1
+l 93.86 95.78 151.39 = TabelaHxg
+
+=== ft-r-sz0-rft288
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz0-rft144-m0
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="288" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz0-rft144-m0
+@@ 4 5
+l 93.86 405.67 510.21 = abcdefghijabcdef
+l 106.46 = 506.22 = ghijabcdefghijab
+l 119.18 = 509.59 = cdefghijabcdefgh
+l 131.78 = 505.36 = ijabcdefghijabcd
+l 144.38 = 502.84 = efghijabcdefghij
+
+=== ft-r-sz0-rft36
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz0-rft288
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="36" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz0-rft0-m0-c14
+@@ 4 5
+l 93.86 393.07 497.61 = abcdefghijabcdef
+l 106.46 = 508 = ghijabcdefghijabcd
+l 119.18 = 505.85 = efghijabcdefghijab
+l 131.78 = 504.89 = cdefghijabcdefghij
+l 144.38 = 497.61 = abcdefghijabcdef
+
+=== ft-r-sz0-rft72
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz0-rft36
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="72" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz0-rft288
+@@ 4 7
+l 93.86 394.87 499.41 = abcdefghijabcdef
+l 106.46 = 495.42 = ghijabcdefghijab
+l 119.18 = 506.69 = cdefghijabcdefghij
+l 131.78 = 499.41 = abcdefghijabcdef
+l 144.38 = 495.42 = ghijabcdefghijab
+l 157.1 85.1 501.35 = cdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdef
+l 169.7 = 496.97 = ghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+
+=== ft-r-sz12-rft0-m0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz0-rft0-m0-c14
+@@ 13 0
+<w:tblBorders>
+<w:top w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+</w:tblBorders>
+--- !office < ft-r-sz0-rft36
+@@ 4 5
+l 93.86 392.47 497.01 = abcdefghijabcdef
+l 106.46 = 507.4 = ghijabcdefghijabcd
+l 119.18 = 505.25 = efghijabcdefghijab
+l 131.78 = 504.29 = cdefghijabcdefghij
+l 144.38 = 497.01 = abcdefghijabcdef
+@@ 13 1
+l 95.42 91.94 147.55 = TabelaHxg
+o path 90.38 83.54 91.82 85.1
+o path = = = 84.98
+o path 91.82 = 390.43 =
+o path 390.43 = 391.87 85.1
+o path = = = 84.98
+o path 90.38 85.1 91.82 143.54
+o path = 143.54 = 144.98
+o path = = = =
+o path 91.82 = 390.43 =
+o path 390.43 85.1 391.87 143.54
+o path = 143.54 = 144.98
+o path = = = =
+
+=== ft-r-sz12-rft0-m108
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz12-rft0-m0
+@@ 21 2
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+--- !office < ft-r-sz12-rft0-m0
+@@ 13 1
+l 95.42 96.62 152.23 = TabelaHxg
+
+=== ft-r-sz12-rft144-m0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz12-rft0-m0
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="144" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz12-rft0-m0
+@@ 4 8
+l 93.86 399.19 503.73 = abcdefghijabcdef
+l 106.46 = 499.74 = ghijabcdefghijab
+l 119.18 = 503.11 = cdefghijabcdefgh
+l 131.78 = 498.88 = ijabcdefghijabcd
+l 144.38 = 496.36 = efghijabcdefghij
+l 157.1 85.1 503.93 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 169.7 = 509.19 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 182.42 = 277.61 = abcdefghijabcdefghijabcdefghij
+
+=== ft-r-sz12-rft144-m108
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz12-rft144-m0
+@@ 21 2
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+--- !office < ft-r-sz12-rft144-m0
+@@ 13 1
+l 95.42 96.62 152.23 = TabelaHxg
+
+=== ft-r-sz24-rft0-m0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-l-sz24-lft144
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+@@ 45 3
+--- !office < ft-r-sz12-rft0-m108
+@@ 4 5
+l 93.86 391.03 495.57 = abcdefghijabcdef
+l 106.46 = 505.96 = ghijabcdefghijabcd
+l 119.18 = 503.81 = efghijabcdefghijab
+l 131.78 = 502.85 = cdefghijabcdefghij
+l 144.38 = 495.57 = abcdefghijabcdef
+@@ 13 8
+l 96.86 90.38 145.99 = TabelaHxg
+o path 87.26 83.54 90.26 86.54
+@@ 22 3
+o path 90.26 = 387.43 =
+o path 387.43 = 390.43 =
+o path = = = =
+o path 87.26 86.54 90.26 143.54
+o path = 143.54 = 146.54
+o path = = = =
+o path 90.26 = 387.43 =
+o path 387.43 86.54 390.43 143.54
+o path = 143.54 = 146.54
+
+=== ft-r-sz24-rft0-m0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-r-sz24-rft0-m0-c14
+--- !office < ft-r-sz24-rft0-m0-c14
+@@ 4 5
+l 93.86 394.03 498.57 = abcdefghijabcdef
+l 106.46 = 508.96 = ghijabcdefghijabcd
+l 119.18 = 506.81 = efghijabcdefghijab
+l 131.78 = 505.85 = cdefghijabcdefghij
+l 144.38 = 498.57 = abcdefghijabcdef
+@@ 13 2
+l 96.86 93.38 148.99 = TabelaHxg
+o path 90.38 83.54 93.38 86.54
+@@ 16 2
+o path 93.38 = 390.43 =
+o path 390.43 = 393.43 =
+@@ 19 1
+o path 90.38 86.54 93.38 143.54
+@@ 22 2
+o path 93.38 = 390.43 =
+o path 390.43 86.54 393.43 143.54
+
+=== ft-r-sz24-rft0-m108-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-r-sz24-rft0-m0-c14
+@@ 21 2
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+--- !office < ft-r-sz0-rft0-m108-c14
+@@ 4 5
+l 93.86 387.07 506.31 = abcdefghijabcdefgh
+l 106.46 = 499.66 = ijabcdefghijabcdef
+l 119.18 = 502 = ghijabcdefghijabcd
+l 131.78 = 499.85 = efghijabcdefghijab
+l 144.38 = 498.89 = cdefghijabcdefghij
+@@ 13 1
+l 96.86 90.38 145.99 = TabelaHxg
+o path 83.42 83.54 86.42 86.54
+o path = = = =
+o path 86.42 = 383.47 =
+o path 383.47 = 386.47 =
+o path = = = =
+o path 83.42 86.54 86.42 143.54
+o path = 143.54 = 146.54
+o path = = = =
+o path 86.42 = 383.47 =
+o path 383.47 86.54 386.47 143.54
+o path = 143.54 = 146.54
+o path = = = =
+
+=== ft-r-sz24-rft0-m108
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-r-sz24-rft0-m108-c14
+--- !office < ft-r-sz24-rft0-m0
+@@ 13 1
+l 96.86 97.34 152.95 = TabelaHxg
+
+=== ft-r-sz24-rft144-m0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz24-rft0-m0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="144" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz24-rft0-m0
+@@ 4 8
+l 93.86 400.63 505.17 = abcdefghijabcdef
+l 106.46 = 501.18 = ghijabcdefghijab
+l 119.18 = 504.55 = cdefghijabcdefgh
+l 131.78 = 500.32 = ijabcdefghijabcd
+l 144.38 = 497.8 = efghijabcdefghij
+l 157.1 85.1 503.93 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 169.7 = 509.19 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 182.42 = 277.61 = abcdefghijabcdefghijabcdefghij
+
+=== ft-r-sz24-rft144-m108
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz24-rft144-m0
+@@ 21 2
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+--- !office < ft-r-sz24-rft144-m0
+@@ 13 1
+l 96.86 97.34 152.95 = TabelaHxg
+
+=== ft-r-sz24-rft288
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz24-rft144-m0
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="288" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz24-rft0-m0
+@@ 4 6
+l 93.86 407.83 499.62 = abcdefghijabcd
+l 106.46 = 505 = efghijabcdefghij
+l 119.18 = 499.62 = abcdefghijabcd
+l 131.78 = 505 = efghijabcdefghij
+l 144.38 = 499.62 = abcdefghijabcd
+l 157.1 85.1 509.19 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+@@ 11 1
+l 182.42 = 313 = efghijabcdefghijabcdefghijabcdefghij
+
+=== ft-r-sz24-rft36
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz24-rft288
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="36" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz24-rft144-m0
+@@ 4 7
+l 93.86 395.23 499.77 = abcdefghijabcdef
+l 106.46 = 495.78 = ghijabcdefghijab
+l 119.18 = 507.05 = cdefghijabcdefghij
+l 131.78 = 499.77 = abcdefghijabcdef
+l 144.38 = 495.78 = ghijabcdefghijab
+l 157.1 85.1 501.35 = cdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdef
+l 169.7 = 496.97 = ghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+
+=== ft-r-sz24-rft72
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz24-rft36
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="72" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz24-rft36
+@@ 4 5
+l 93.86 397.03 501.57 = abcdefghijabcdef
+l 106.46 = 497.58 = ghijabcdefghijab
+l 119.18 = 508.85 = cdefghijabcdefghij
+l 131.78 = 501.57 = abcdefghijabcdef
+l 144.38 = 497.58 = ghijabcdefghijab
+
+=== ft-r-sz4-rft0-m0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-l-sz4-lft144
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+@@ 45 3
+--- !office < ft-r-sz24-rft0-m0-c14
+@@ 13 2
+l 94.34 90.38 145.99 = TabelaHxg
+o path 89.9 83.54 90.38 84.02
+@@ 16 2
+o path 90.38 = 389.95 =
+o path 389.95 = 390.43 =
+@@ 19 2
+o path 89.9 84.02 90.38 143.54
+o path = 143.54 = 144.02
+@@ 22 3
+o path 90.38 = 389.95 =
+o path 389.95 84.02 390.43 143.54
+o path = 143.54 = 144.02
+
+=== ft-r-sz4-rft0-m0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-r-sz4-rft0-m0-c14
+--- !office < ft-r-sz4-rft0-m0-c14
+@@ 4 5
+l 93.86 391.51 496.05 = abcdefghijabcdef
+l 106.46 = 506.44 = ghijabcdefghijabcd
+l 119.18 = 504.29 = efghijabcdefghijab
+l 131.78 = 503.33 = cdefghijabcdefghij
+l 144.38 = 496.05 = abcdefghijabcdef
+@@ 13 2
+l 94.34 90.98 146.59 = TabelaHxg
+o path 90.38 83.54 90.86 84.02
+@@ 16 2
+o path 90.86 = 390.43 =
+o path 390.43 = 390.91 =
+@@ 19 1
+o path 90.38 84.02 90.86 143.54
+@@ 22 2
+o path 90.86 = 390.43 =
+o path 390.43 84.02 390.91 143.54
+
+=== ft-r-sz4-rft0-m108-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ft-r-sz4-rft0-m0-c14
+@@ 21 2
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+--- !office < ft-r-sz24-rft0-m108-c14
+@@ 4 5
+l 93.86 385.87 505.11 = abcdefghijabcdefgh
+l 106.46 = 498.46 = ijabcdefghijabcdef
+l 119.18 = 500.8 = ghijabcdefghijabcd
+l 131.78 = 498.65 = efghijabcdefghijab
+l 144.38 = 497.69 = cdefghijabcdefghij
+@@ 13 2
+l 94.34 90.38 145.99 = TabelaHxg
+o path 84.74 83.54 85.22 84.02
+@@ 16 2
+o path 85.22 = 384.79 =
+o path 384.79 = 385.27 =
+@@ 19 2
+o path 84.74 84.02 85.22 143.54
+o path = 143.54 = 144.02
+@@ 22 3
+o path 85.22 = 384.79 =
+o path 384.79 84.02 385.27 143.54
+o path = 143.54 = 144.02
+
+=== ft-r-sz4-rft0-m108
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ft-r-sz4-rft0-m108-c14
+--- !office < ft-r-sz4-rft0-m0
+@@ 13 1
+l 94.34 96.02 151.63 = TabelaHxg
+
+=== ft-r-sz4-rft0-mdef
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz4-rft0-m108-c14
+@@ 20 4
+--- !office = ft-r-sz4-rft0-m108
+
+=== ft-r-sz4-rft144-m0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz4-rft0-m0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="144" w:bottomFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz4-rft0-m0
+@@ 4 8
+l 93.86 398.23 502.77 = abcdefghijabcdef
+l 106.46 = 498.78 = ghijabcdefghijab
+l 119.18 = 502.15 = cdefghijabcdefgh
+l 131.78 = 497.92 = ijabcdefghijabcd
+l 144.38 = 495.4 = efghijabcdefghij
+l 157.1 85.1 503.93 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 169.7 = 509.19 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 182.42 = 277.61 = abcdefghijabcdefghijabcdefghij
+
+=== ft-r-sz4-rft144-m108
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz4-rft144-m0
+@@ 21 2
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+--- !office < ft-r-sz4-rft144-m0
+@@ 13 1
+l 94.34 96.02 151.63 = TabelaHxg
+
+=== ft-r-sz4-rft288
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz4-rft144-m0
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="288" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz4-rft144-m0
+@@ 4 5
+l 93.86 405.43 509.97 = abcdefghijabcdef
+l 106.46 = 505.98 = ghijabcdefghijab
+l 119.18 = 509.35 = cdefghijabcdefgh
+l 131.78 = 505.12 = ijabcdefghijabcd
+l 144.38 = 502.6 = efghijabcdefghij
+
+=== ft-r-sz4-rft36
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz4-rft288
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="36" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz4-rft0-m0
+@@ 4 5
+l 93.86 392.83 497.37 = abcdefghijabcdef
+l 106.46 = 507.76 = ghijabcdefghijabcd
+l 119.18 = 505.61 = efghijabcdefghijab
+l 131.78 = 504.65 = cdefghijabcdefghij
+l 144.38 = 497.37 = abcdefghijabcdef
+
+=== ft-r-sz4-rft72
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz4-rft36
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="72" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="108" w:tblpY="1"/>
+--- !office < ft-r-sz4-rft36
+@@ 4 5
+l 93.86 394.63 499.17 = abcdefghijabcdef
+l 106.46 = 509.56 = ghijabcdefghijabcd
+l 119.18 = 507.41 = efghijabcdefghijab
+l 131.78 = 506.45 = cdefghijabcdefghij
+l 144.38 = 499.17 = abcdefghijabcdef
+
+=== w2-ft-l-sz0-lft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ft-r-sz0-rft72
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="2508" w:tblpY="1"/>
+@@ 39 0
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 40 1
+<w:t xml:space="preserve">ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij</w:t>
+@@ 44 0
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 45 1
+<w:t xml:space="preserve">ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij ab cd ef gh ij</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 90.02 209.27 = abcdefghijabcdefgh
+l 106.46 97.34 209.93 = ijabcdefghijabcdef
+l 119.18 94.22 209.15 = ghijabcdefghijabcd
+l 131.78 96.74 209.53 = efghijabcdefghijab
+l 144.38 97.34 209.17 = cdefghijabcdefghij
+l 157.1 316.99 509.49 = abcdefghijabcdefghijabcdefghij
+l 220.34 90.62 509.45 = abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd
+l 232.94 150.74 509.35 = efghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+l 93.86 210.41 266.02 = TabelaHxg
+
+=== w2-ft-l-sz0-lft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < w2-ft-l-sz0-lft0
+@@ 11 1
+<w:tblpPr w:leftFromText="144" w:rightFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="2508" w:tblpY="1"/>
+--- !office < w2-ft-l-sz0-lft0
+@@ 4 6
+l 93.86 98.66 203.2 = abcdefghijabcdef
+l 106.46 87.62 202.55 = ghijabcdefghijabcd
+l 119.18 90.14 202.93 = efghijabcdefghijab
+l 131.78 90.74 202.57 = cdefghijabcdefghij
+l 144.38 98.66 203.2 = abcdefghijabcdef
+l 157.1 293.81 509.6 = ghijabcdefghijabcdefghijabcdefghij
+
+=== w2-ft-l-sz24-lft0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < w2-ft-l-sz0-lft0
+@@ 13 0
+<w:tblBorders>
+<w:top w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+</w:tblBorders>
+--- !office < w2-ft-l-sz0-lft0
+@@ 4 5
+l 93.86 87.02 206.27 = abcdefghijabcdefgh
+l 106.46 94.34 206.93 = ijabcdefghijabcdef
+l 119.18 91.22 206.15 = ghijabcdefghijabcd
+l 131.78 93.74 206.53 = efghijabcdefghijab
+l 144.38 94.34 206.17 = cdefghijabcdefghij
+@@ 12 1
+l 96.86 210.41 266.02 = TabelaHxg
+o path 207.29 83.54 210.29 86.54
+o path = = = =
+o path 210.29 = 507.46 =
+o path 507.46 = 510.46 =
+o path = = = =
+o path 207.29 86.54 210.29 143.54
+o path = 143.54 = 146.54
+o path = = = =
+o path 210.29 = 507.46 =
+o path 507.46 86.54 510.46 143.54
+o path = 143.54 = 146.54
+o path = = = =
+
+=== w2-ft-l-sz24-lft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w2-ft-l-sz24-lft0-c14
+--- !office < w2-ft-l-sz0-lft0
+@@ 12 1
+l 96.86 213.41 269.02 = TabelaHxg
+o path 210.41 83.54 213.41 86.54
+o path = = = =
+o path 213.41 = 510.46 =
+o path 510.46 = 513.46 =
+o path = = = =
+o path 210.41 86.54 213.41 143.54
+o path = 143.54 = 146.54
+o path = = = =
+o path 213.41 = 510.46 =
+o path 510.46 86.54 513.46 143.54
+o path = 143.54 = 146.54
+o path = = = =
+
+=== w2-ft-l-sz24-lft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < w2-ft-l-sz24-lft0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="144" w:rightFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="2508" w:tblpY="1"/>
+--- !office < w2-ft-l-sz24-lft0
+@@ 4 6
+l 93.86 98.66 203.2 = abcdefghijabcdef
+l 106.46 87.62 202.55 = ghijabcdefghijabcd
+l 119.18 90.14 202.93 = efghijabcdefghijab
+l 131.78 90.74 202.57 = cdefghijabcdefghij
+l 144.38 98.66 203.2 = abcdefghijabcdef
+l 157.1 293.81 509.6 = ghijabcdefghijabcdefghijabcdefghij
+
+=== w2-ft-l-sz4-lft0-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < w2-ft-l-sz24-lft0-c14
+@@ 14 4
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+--- !office < w2-ft-l-sz24-lft0
+@@ 4 5
+l 93.86 89.54 208.79 = abcdefghijabcdefgh
+l 106.46 96.86 209.45 = ijabcdefghijabcdef
+l 119.18 93.74 208.67 = ghijabcdefghijabcd
+l 131.78 96.26 209.05 = efghijabcdefghijab
+l 144.38 96.86 208.69 = cdefghijabcdefghij
+@@ 12 2
+l 94.34 210.41 266.02 = TabelaHxg
+o path 209.93 83.54 210.41 84.02
+@@ 15 2
+o path 210.41 = 509.98 =
+o path 509.98 = 510.46 =
+@@ 18 2
+o path 209.93 84.02 210.41 143.54
+o path = 143.54 = 144.02
+@@ 21 3
+o path 210.41 = 509.98 =
+o path 509.98 84.02 510.46 143.54
+o path = 143.54 = 144.02
+
+=== w2-ft-l-sz4-lft0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = w2-ft-l-sz4-lft0-c14
+--- !office < w2-ft-l-sz24-lft0
+@@ 12 2
+l 94.34 211.01 266.62 = TabelaHxg
+o path 210.41 83.54 210.89 84.02
+@@ 15 2
+o path 210.89 = 510.46 =
+o path 510.46 = 510.94 =
+@@ 18 2
+o path 210.41 84.02 210.89 143.54
+o path = 143.54 = 144.02
+@@ 21 3
+o path 210.89 = 510.46 =
+o path 510.46 84.02 510.94 143.54
+o path = 143.54 = 144.02
+
+=== w2-ft-l-sz4-lft144
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < w2-ft-l-sz4-lft0-c14
+@@ 11 1
+<w:tblpPr w:leftFromText="144" w:rightFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="2508" w:tblpY="1"/>
+--- !office < w2-ft-l-sz4-lft0
+@@ 4 6
+l 93.86 98.66 203.2 = abcdefghijabcdef
+l 106.46 87.62 202.55 = ghijabcdefghijabcd
+l 119.18 90.14 202.93 = efghijabcdefghijab
+l 131.78 90.74 202.57 = cdefghijabcdefghij
+l 144.38 98.66 203.2 = abcdefghijabcdef
+l 157.1 293.81 509.6 = ghijabcdefghijabcdefghijabcdefghij

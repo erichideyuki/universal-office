@@ -1,0 +1,128 @@
+uo-corpus 1
+
+=== ash-c11-html
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:doNotUseHTMLParagraphAutoSpacing/>
+--- word/document.xml < @document.xml-2
+@@ 6 283
+<w:spacing w:before="0" w:after="0"/>
+@@ 291 5
+<w:t xml:space="preserve">Inicio do teste</w:t>
+@@ 300 3
+<w:spacing w:before="100" w:beforeAutospacing="1" w:after="100" w:afterAutospacing="1"/>
+@@ 305 5
+<w:t xml:space="preserve">Automatico antes 100 depois 100</w:t>
+@@ 314 3
+<w:spacing w:before="100" w:beforeAutospacing="1" w:after="100" w:afterAutospacing="1"/>
+@@ 319 5
+<w:t xml:space="preserve">Outro automatico 100 100</w:t>
+@@ 328 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 333 5
+<w:t xml:space="preserve">Paragrafo comum sem espaco</w:t>
+@@ 342 3
+<w:spacing w:before="60" w:beforeAutospacing="1" w:after="200" w:afterAutospacing="1"/>
+@@ 347 5
+<w:t xml:space="preserve">Automatico antes 60 depois 200</w:t>
+@@ 356 3
+<w:spacing w:before="60" w:beforeAutospacing="1" w:after="200" w:afterAutospacing="1"/>
+@@ 361 5
+<w:t xml:space="preserve">Outro automatico 60 200</w:t>
+@@ 370 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 375 5
+<w:t xml:space="preserve">Paragrafo comum sem espaco</w:t>
+@@ 384 3
+<w:spacing w:before="0" w:beforeAutospacing="1" w:after="0" w:afterAutospacing="1"/>
+@@ 389 5
+<w:t xml:space="preserve">Automatico antes 0 depois 0</w:t>
+@@ 398 3
+<w:spacing w:before="0" w:beforeAutospacing="1" w:after="0" w:afterAutospacing="1"/>
+@@ 403 5
+<w:t xml:space="preserve">Outro automatico 0 0</w:t>
+@@ 412 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 417 5
+<w:t xml:space="preserve">Paragrafo comum sem espaco</w:t>
+@@ 426 3
+<w:spacing w:before="300" w:beforeAutospacing="1" w:after="40" w:afterAutospacing="1"/>
+@@ 431 5
+<w:t xml:space="preserve">Automatico antes 300 depois 40</w:t>
+@@ 440 3
+<w:spacing w:before="300" w:beforeAutospacing="1" w:after="40" w:afterAutospacing="1"/>
+@@ 445 5
+<w:t xml:space="preserve">Outro automatico 300 40</w:t>
+@@ 454 3
+<w:spacing w:before="0" w:after="0"/>
+@@ 459 5
+<w:t xml:space="preserve">Paragrafo comum sem espaco</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim do teste</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 147.87 11.04 Iniciodoteste
+l 99.74 = 234.63 = Automaticoantes100depois100
+l 123.26 = 203.3 = Outroautomatico100100
+l 141.62 = 219.24 = Paragrafocomumsemespaco
+l 158.06 = 229.09 = Automaticoantes60depois200
+l 184.46 = 197.68 = Outroautomatico60200
+l 207.86 = 219.24 = Paragrafocomumsemespaco
+l 221.3 = 212.33 = Automaticoantes0depois0
+l 234.74 = 181 = Outroautomatico00
+l 248.18 = 219.24 = Paragrafocomumsemespaco
+l 276.65 = 229.11 = Automaticoantes300depois40
+l 307.01 = 197.67 = Outroautomatico30040
+l 322.49 = 219.24 = Paragrafocomumsemespaco
+l 335.93 = 140.18 = Fimdoteste
+
+=== ash-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml = ash-c11-html
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 147.87 11.04 Iniciodoteste
+l 108.74 = 234.63 = Automaticoantes100depois100
+l 136.22 = 203.3 = Outroautomatico100100
+l 163.58 = 219.24 = Paragrafocomumsemespaco
+l 191.06 = 229.09 = Automaticoantes60depois200
+l 218.42 = 197.68 = Outroautomatico60200
+l 245.9 = 219.24 = Paragrafocomumsemespaco
+l 273.41 = 212.33 = Automaticoantes0depois0
+l 300.77 = 181 = Outroautomatico00
+l 328.13 = 219.24 = Paragrafocomumsemespaco
+l 355.61 = 229.11 = Automaticoantes300depois40
+l 383.09 = 197.67 = Outroautomatico30040
+l 410.45 = 219.24 = Paragrafocomumsemespaco
+l 423.89 = 140.18 = Fimdoteste
+
+=== ash-c15-html
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:doNotUseHTMLParagraphAutoSpacing/>
+--- word/document.xml = ash-c11-html
+--- !office = ash-c11-html
+
+=== ash-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ash-c11-html
+--- !office = ash-c11

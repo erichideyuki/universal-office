@@ -1,0 +1,267 @@
+uo-corpus 1
+
+=== sd-block
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" mc:Ignorable="w14 wp14">
+<w:body>
+<w:sdt>
+<w:sdtPr>
+<w:id w:val="401"/>
+<w:docPartObj>
+<w:docPartGallery w:val="Cover Pages"/>
+<w:docPartUnique/>
+</w:docPartObj>
+</w:sdtPr>
+<w:sdtContent>
+<w:p w:rsidR="00A1B2C3" w:rsidRDefault="00A1B2C3">
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve">Capa do bloco</w:t>
+</w:r>
+</w:p>
+@+ 13 2
+<w:t xml:space="preserve">O barco azul cruza o lago devagar enquanto o vento muda de lado e a tarde cai sobre as pedras claras da margem, onde dois meninos contam as aves que voltam. </w:t>
+</w:r>
+</w:p>
+</w:sdtContent>
+</w:sdt>
+@+ 18 2
+<w:t xml:space="preserve">Depois do bloco</w:t>
+@+ 16 4
+<w:t xml:space="preserve">Fim do teste.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838" w:code="9"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 147.9 11.04 Capadobloco
+l 103.82 = 477.18 = Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
+l 118.34 = 413.1 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.
+l 140.78 = 156.41 = Depoisdobloco
+l 163.22 = 142.72 = Fimdoteste.
+
+=== sd-cell
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < sd-block
+@@ 4 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2800"/>
+<w:gridCol w:w="2800"/>
+</w:tblGrid>
+<w:tr w:rsidR="00A1B2C3" w:rsidTr="00A1B2C3">
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2800" w:type="dxa"/>
+</w:tcPr>
+@+ 30 2
+<w:t xml:space="preserve">Rotulo</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@@ 6 5
+<w:id w:val="501"/>
+@@ 13 0
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2800" w:type="dxa"/>
+</w:tcPr>
+@@ 15 1
+<w:t xml:space="preserve">Valor no controle</w:t>
+@@ 18 0
+</w:tc>
+@+ 23 2
+</w:tr>
+<w:sdt>
+<w:sdtPr>
+<w:id w:val="502"/>
+@+ 11 2
+<w:tr w:rsidR="00A1B2C3" w:rsidTr="00A1B2C3">
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2800" w:type="dxa"/>
+</w:tcPr>
+@@ 20 1
+<w:t xml:space="preserve">Linha</w:t>
+@@ 23 2
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2800" w:type="dxa"/>
+</w:tcPr>
+@@ 27 1
+<w:t xml:space="preserve">no controle</w:t>
+@@ 30 0
+</w:tc>
+</w:tr>
+@+ 23 2
+</w:tbl>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.84 90.74 307.99 11.04 RotuloValornocontrole
+l 104.78 = 281.83 = Linhanocontrole
+l 127.82 85.1 142.72 = Fimdoteste.
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 225.16 =
+o path 225.17 = 225.65 =
+o path 225.65 = 365.11 =
+o path 365.11 = 365.59 =
+o path = = = =
+o path 85.1 71.28 85.58 93.86
+o path 225.17 = 225.65 =
+o path 365.11 = 365.59 =
+o path 85.1 93.86 85.58 94.34
+@+ 8 4
+o path 85.1 94.34 85.58 116.9
+o path = 116.9 = 117.38
+@+ 7 2
+o path 225.17 94.34 225.65 116.9
+o path = 116.9 = 117.38
+o path 225.65 = 365.11 =
+o path 365.11 94.34 365.59 116.9
+@+ 22 2
+
+=== sd-checkbox
+@ needs-font MS Gothic
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < sd-cell
+@@ 4 22
+@@ 27 5
+@@ 34 1
+<w:id w:val="200"/>
+<w14:checkbox>
+<w14:checked w14:val="0"/>
+<w14:checkedState w14:val="2612" w14:font="MS Gothic"/>
+<w14:uncheckedState w14:val="2610" w14:font="MS Gothic"/>
+</w14:checkbox>
+@@ 37 5
+@@ 43 1
+<w:rPr>
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic" w:hint="eastAsia"/>
+</w:rPr>
+<w:t xml:space="preserve">☐</w:t>
+@@ 45 2
+@@ 49 1
+<w:r w:rsidRPr="00A1B2C3">
+<w:t xml:space="preserve"> Opcao 0 </w:t>
+</w:r>
+@@ 52 1
+<w:id w:val="201"/>
+<w14:checkbox>
+<w14:checked w14:val="1"/>
+<w14:checkedState w14:val="2612" w14:font="MS Gothic"/>
+<w14:uncheckedState w14:val="2610" w14:font="MS Gothic"/>
+</w14:checkbox>
+@@ 55 6
+@@ 62 1
+<w:rPr>
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic" w:hint="eastAsia"/>
+</w:rPr>
+<w:t xml:space="preserve">☒</w:t>
+@@ 64 7
+@+ 77 2
+@@ 72 1
+<w:t xml:space="preserve"> Opcao 1 </w:t>
+@@ 75 5
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 187.75 11.04 ☐Opcao0☒Opcao1
+l 104.66 = 142.72 = Fimdoteste.
+
+=== sd-dropdown
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < sd-checkbox
+@@ 7 6
+<w:id w:val="301"/>
+<w:dropDownList>
+<w:listItem w:displayText="Alta" w:value="a"/>
+<w:listItem w:displayText="Baixa" w:value="b"/>
+</w:dropDownList>
+@@ 16 4
+<w:t xml:space="preserve">Alta</w:t>
+@@ 24 1
+<w:t xml:space="preserve"> em </w:t>
+@@ 28 6
+<w:id w:val="302"/>
+<w:date w:fullDate="2024-03-05T00:00:00Z">
+<w:dateFormat w:val="dd/MM/yyyy"/>
+<w:lid w:val="pt-BR"/>
+<w:storeMappedDataAs w:val="dateTime"/>
+<w:calendar w:val="gregorian"/>
+</w:date>
+@@ 37 4
+<w:t xml:space="preserve">05/03/2024</w:t>
+@@ 44 3
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 175.04 11.04 Altaem05/03/2024
+l 103.82 = 142.72 = Fimdoteste.
+
+=== sd-inline
+--- [Content_Types].xml = @[Content_Types].xml-9
+--- _rels/.rels = @.rels-2
+--- word/_rels/document.xml.rels = @document.xml.rels-12
+--- word/document.xml < sd-checkbox
+@@ 5 10
+@@ 16 9
+<w:t xml:space="preserve">Nome: </w:t>
+@@ 28 6
+<w:alias w:val="Nome"/>
+<w:tag w:val="nome"/>
+<w:id w:val="101"/>
+<w:showingPlcHdr/>
+<w:text/>
+@@ 35 0
+<w:sdtEndPr/>
+@@ 38 1
+<w:color w:val="808080"/>
+@@ 40 1
+<w:t xml:space="preserve">Clique aqui para digitar</w:t>
+@@ 45 1
+<w:t xml:space="preserve"> fim</w:t>
+--- word/styles.xml = @styles.xml-34
+--- word/settings.xml = @settings.xml-11
+--- !office < sd-dropdown
+@@ 3 1
+l 81.24 85.1 237.9 11.04 Nome:Cliqueaquiparadigitarfim 5,21#808080

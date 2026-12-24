@@ -1,0 +1,1372 @@
+uo-corpus 1
+
+=== mi-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < @document.xml-3
+@@ 5 5
+@@ 15 39
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@@ 61 1
+<w:t xml:space="preserve">quebra Hxg</w:t>
+@@ 70 1
+<w:t xml:space="preserve">Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente.</w:t>
+@@ 74 1
+@@ 76 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 105.14 386.42 11.04 Umaquerelatórioprazoatendimentoinformaçãoasemà
+l 93.86 = 372.9 = períododadoscontratoprocedimentoosdeéempresa
+l 106.46 = 394.54 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 119.18 = 408.09 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 131.78 = 408.51 = responsávelconformecomregistroúltimotécnicaserácliente.
+page 595.32 841.92
+l 81.12 85.1 141.43 = quebraHxg
+l 93.86 185.09 466.37 = Umaquerelatórioprazoatendimentoinformaçãoasemà
+l 106.46 = 452.85 = períododadoscontratoprocedimentoosdeéempresa
+l 119.18 = 474.49 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 131.78 = 488.04 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 144.38 = 488.46 = responsávelconformecomregistroúltimotécnicaserácliente.
+
+=== mi-cell
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mi-c14
+@@ 4 0
+<w:tbl>
+<w:tblPr>
+<w:tblStyle w:val="TableGrid"/>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+@@ 7 1
+<w:ind w:left="1000" w:right="200"/>
+@@ 10 1
+<w:t xml:space="preserve">celula Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+@@ 13 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 14 0
+</w:p>
+<w:p>
+@@ 21 0
+<w:tbl>
+<w:tblPr>
+<w:tblStyle w:val="TableGrid"/>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+@@ 24 1
+<w:ind w:left="1000" w:right="200"/>
+@@ 27 1
+<w:t xml:space="preserve">celula Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+@@ 29 0
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+--- !office
+look
+page 595.32 841.92
+l 81.72 140.78 365.21 11.04 celulaAprovaçãogestãocontroleresponsável
+l 94.34 = 345.03 = conformecomregistroúltimotécnicaserá
+l 106.94 = 355.04 = clienteumaquerelatórioprazoatendimento
+l 119.66 = 239.53 = informaçãoasemà.
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 385.15 =
+o path 385.15 = 385.63 =
+o path = = = =
+o path 85.1 71.28 85.58 121.94
+o path = 121.94 = 122.42
+@+ 8 2
+o path 385.15 71.28 385.63 121.94
+@+ 13 2
+page 595.32 841.92
+l 81.12 85.1 141.43 = quebraHxg
+l 94.34 140.78 365.21 = celulaAprovaçãogestãocontroleresponsável
+l 106.94 = 345.03 = conformecomregistroúltimotécnicaserá
+l 119.66 = 355.04 = clienteumaquerelatórioprazoatendimento
+l 132.26 = 239.53 = informaçãoasemà.
+o path 85.1 83.54 85.58 84.02
+@+ 8 4
+o path 85.1 84.02 85.58 134.66
+o path = 134.66 = 135.14
+@+ 26 2
+o path 385.15 84.02 385.63 134.66
+@+ 31 2
+
+=== mi-forms
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mi-c14
+@@ 7 0
+<w:ind w:left="1440" w:hanging="720"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@+ 19 5
+<w:ind w:left="400" w:right="2000" w:firstLine="720"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@+ 19 5
+<w:jc w:val="right"/>
+@@ 10 1
+<w:t xml:space="preserve">direita Hxg</w:t>
+@@ 15 0
+<w:mirrorIndents/>
+<w:tabs>
+<w:tab w:val="left" w:pos="3000"/>
+</w:tabs>
+@+ 24 3
+<w:t xml:space="preserve">a</w:t>
+<w:tab/>
+<w:t xml:space="preserve">b Hxg</w:t>
+@+ 19 8
+<w:t xml:space="preserve">c</w:t>
+<w:tab/>
+<w:t xml:space="preserve">d Hxg</w:t>
+@+ 19 5
+<w:jc w:val="both"/>
+@+ 24 3
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+@+ 19 4
+@@ 24 0
+<w:ind w:left="1440" w:hanging="720"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@+ 19 5
+<w:ind w:left="400" w:right="2000" w:firstLine="720"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+@+ 19 5
+<w:jc w:val="right"/>
+@@ 27 1
+<w:t xml:space="preserve">direita Hxg</w:t>
+@+ 19 5
+<w:tabs>
+<w:tab w:val="left" w:pos="3000"/>
+</w:tabs>
+@+ 24 3
+<w:t xml:space="preserve">a</w:t>
+<w:tab/>
+<w:t xml:space="preserve">b Hxg</w:t>
+@+ 19 8
+<w:t xml:space="preserve">c</w:t>
+<w:tab/>
+<w:t xml:space="preserve">d Hxg</w:t>
+@+ 19 5
+<w:jc w:val="both"/>
+@+ 24 3
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 121.1 483.8 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 93.86 157.1 500.2 = controleresponsávelconformecomregistroúltimotécnicaserácliente
+l 106.46 = 509.6 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 476.14 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 222.89 = documentoo.
+l 144.38 141.14 399.95 = Registroúltimotécnicaseráclienteumaquerelatório
+l 157.1 105.14 368.9 = prazoatendimentoinformaçãoasemàperíododados
+l 169.7 = 402.7 = contratoprocedimentoosdeéempresasegurançaoperação
+l 182.42 = 388.45 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 195.02 = 372.31 = paraqualidadeaprovaçãogestãocontroleresponsável
+l 207.62 = 176.9 = conformecom.
+l 220.34 437.86 489.86 = direitaHxg
+l 232.94 185.09 263.26 = abHxg
+l 245.66 = 219.46 = cdHxg
+l 258.26 = 489.79 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 271.01 = 489.94 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 283.61 = 489.89 = atendimentoinformaçãoasemàperíododadoscontrato
+l 296.21 = 489.95 = procedimentoosdeéempresasegurançaoperaçãonão
+l 308.93 = 474.67 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+page 595.32 841.92
+l 81.12 85.1 141.43 = quebraHxg
+l 93.86 = 447.8 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 106.46 121.1 464.2 = controleresponsávelconformecomregistroúltimotécnicaserácliente
+l 119.18 = 473.6 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 131.78 = 440.14 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 144.38 = 186.89 = documentoo.
+l 157.1 221.09 437.14 = Registroúltimotécnicaseráclienteumaque
+l 169.7 185.09 418.73 = relatórioprazoatendimentoinformaçãoasemà
+l 182.42 = 452.85 = períododadoscontratoprocedimentoosdeéempresa
+l 195.02 = 448.82 = segurançaoperaçãonãodocumentooanáliseserviço
+l 207.62 = 434.8 = áreaexecuçãoprocessoparaqualidadeaprovação
+l 220.34 = 397.43 = gestãocontroleresponsávelconformecom.
+l 232.94 357.79 409.79 = direitaHxg
+l 245.66 105.14 263.26 = abHxg
+l 258.26 = 148.63 = cdHxg
+l 271.01 = 409.84 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 283.61 = 409.99 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 296.21 = 409.94 = atendimentoinformaçãoasemàperíododadoscontrato
+l 308.93 = 410 = procedimentoosdeéempresasegurançaoperaçãonão
+l 321.53 = 394.73 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+
+=== mi-mirror-restart
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < mi-c14
+@@ 32 1
+<w:pgMar w:top="1417" w:right="1134" w:left="1701" w:bottom="1417" w:header="708" w:footer="708" w:gutter="0"/>
+<w:pgNumType w:start="2"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 76.7 397.82 11.04 Umaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 93.86 = 407.13 = dadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 106.46 = 385.53 = nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 119.18 = 391.59 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 131.78 = 245.02 = registroúltimotécnicaserácliente.
+page 595.32 841.92
+l 81.12 85.1 141.43 = quebraHxg
+l 93.86 185.09 506.21 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 106.46 = 515.52 = dadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 119.18 = 493.91 = nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 131.78 = 499.97 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 144.38 = 353.41 = registroúltimotécnicaserácliente.
+
+=== mi-mirror
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-10
+--- word/document.xml < mi-mirror-restart
+@@ 33 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 185.09 506.21 11.04 Umaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 93.86 = 515.52 = dadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 106.46 = 493.91 = nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 119.18 = 499.97 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 131.78 = 353.41 = registroúltimotécnicaserácliente.
+page 595.32 841.92
+l 81.12 56.64 112.97 = quebraHxg
+l 93.86 76.7 397.82 = Umaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 106.46 = 407.13 = dadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 119.18 = 385.53 = nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 131.78 = 391.59 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 144.38 = 245.02 = registroúltimotécnicaserácliente.
+
+=== mi-num
+--- word/numbering.xml = @numbering.xml-1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mi-forms
+@@ 7 32
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 41 3
+<w:t xml:space="preserve">item 1 Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@@ 49 1
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 52 3
+<w:t xml:space="preserve">item 2 Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+@@ 60 2
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 64 1
+<w:t xml:space="preserve">item 3 Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+@@ 78 32
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 112 3
+<w:t xml:space="preserve">item 1 Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@@ 120 1
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 123 3
+<w:t xml:space="preserve">item 2 Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle.</w:t>
+@@ 131 2
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 135 1
+<w:t xml:space="preserve">item 3 Uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 103.1 465.49 11.04 1.item1Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 93.86 121.1 505.8 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 106.46 = 269.32 = empresasegurançaoperação.
+l 119.18 103.1 505.01 = 2.item2Emàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 131.78 121.1 479.01 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 144.38 = 303.61 = qualidadeaprovaçãogestãocontrole.
+l 157.1 103.1 508.36 = 3.item3Umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 169.7 121.1 506.67 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 182.42 = 221.06 = análiseserviçoárea.
+page 595.32 841.92
+l 81.12 85.1 141.43 = quebraHxg
+l 93.86 = 447.49 = 4.item1Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 103.1 487.8 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 119.18 = 251.32 = empresasegurançaoperação.
+l 131.78 85.1 487.01 = 5.item2Emàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 144.38 103.1 461.01 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 157.1 = 285.61 = qualidadeaprovaçãogestãocontrole.
+l 169.7 85.1 490.36 = 6.item3Umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 182.42 103.1 488.67 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 195.02 = 203.06 = análiseserviçoárea.
+
+=== mi-restart
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mi-mirror-restart
+--- !office < mi-mirror-restart
+@@ 3 5
+l 81.12 105.14 426.26 11.04 Umaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 93.86 = 435.57 = dadoscontratoprocedimentoosdeéempresasegurançaoperação
+l 106.46 = 413.96 = nãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 119.18 = 420.02 = qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 131.78 = 273.46 = registroúltimotécnicaserácliente.
+
+=== mi-span
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@@ 54 0
+<w:r>
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+@@ 59 1
+<w:t xml:space="preserve">espelho 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 2 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 3 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 4 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 5 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 6 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 7 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 8 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 9 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 10 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 11 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho 12 Hxg</w:t>
+@@ 62 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">depois 1 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">depois 2 Hxg</w:t>
+@+ 46 4
+<w:t xml:space="preserve">depois 3 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 63 1
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.21 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.31 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 688.42 = = = enchimento49Hxg
+l 701.02 = = = enchimento50Hxg
+l 713.74 185.09 254.86 = espelho1Hxg
+l 726.34 = = = espelho2Hxg
+l 739.06 = = = espelho3Hxg
+l 751.66 = = = espelho4Hxg
+l 764.26 = = = espelho5Hxg
+page 595.32 841.92
+l 81.12 105.14 174.91 = espelho6Hxg
+l 93.86 = = = espelho7Hxg
+l 106.46 = = = espelho8Hxg
+l 119.18 = = = espelho9Hxg
+l 131.78 = 181.01 = espelho10Hxg
+l 144.38 = = = espelho11Hxg
+l 157.1 = = = espelho12Hxg
+l 169.7 85.1 148.75 = depois1Hxg
+l 182.42 = = = depois2Hxg
+l 195.02 = = = depois3Hxg
+
+=== mi2-forms-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < mi-forms
+@@ 25 35
+@@ 96 1
+<w:jc w:val="both"/>
+@@ 100 1
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para.</w:t>
+@@ 105 0
+@+ 69 3
+<w:t xml:space="preserve">quebra tres Hxg</w:t>
+@+ 126 4
+@@ 106 4
+<w:ind w:left="1440" w:hanging="720"/>
+@@ 112 3
+<w:t xml:space="preserve">Análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o.</w:t>
+@@ 120 1
+<w:ind w:left="400" w:right="2000" w:firstLine="720"/>
+@@ 123 3
+<w:t xml:space="preserve">Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 447.8 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 93.86 121.1 464.2 = controleresponsávelconformecomregistroúltimotécnicaserácliente
+l 106.46 = 473.6 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 440 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 186.89 = documentoo.
+l 144.38 221.09 437.14 = Registroúltimotécnicaseráclienteumaque
+l 157.1 185.09 418.73 = relatórioprazoatendimentoinformaçãoasemà
+l 169.7 = 452.85 = períododadoscontratoprocedimentoosdeéempresa
+l 182.42 = 448.82 = segurançaoperaçãonãodocumentooanáliseserviço
+l 195.02 = 434.8 = áreaexecuçãoprocessoparaqualidadeaprovação
+l 207.62 = 397.41 = gestãocontroleresponsávelconformecom.
+l 220.34 105.14 409.84 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 232.94 = 409.78 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 245.66 = 409.87 = prazoatendimentoinformaçãoasemàperíododados
+l 258.26 = 409.84 = contratoprocedimentoosdeéempresasegurançaoperação
+l 271.01 = 409.88 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 283.61 = 129.3 = para.
+page 595.32 841.92
+l 81.12 85.1 141.43 = quebraHxg
+l 93.86 121.1 483.8 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 106.46 157.1 500.2 = controleresponsávelconformecomregistroúltimotécnicaserácliente
+l 119.18 = 509.6 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 131.78 = 476 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 144.38 = 222.89 = documentoo.
+l 157.1 141.14 399.95 = Registroúltimotécnicaseráclienteumaquerelatório
+l 169.7 105.14 368.9 = prazoatendimentoinformaçãoasemàperíododados
+l 182.42 = 402.7 = contratoprocedimentoosdeéempresasegurançaoperação
+l 195.02 = 388.45 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 207.62 = 372.23 = paraqualidadeaprovaçãogestãocontroleresponsável
+l 220.34 = 176.9 = conformecom.
+l 232.94 185.09 489.79 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 245.66 = 489.84 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 258.26 = 489.82 = prazoatendimentoinformaçãoasemàperíododados
+l 271.01 = 489.79 = contratoprocedimentoosdeéempresasegurançaoperação
+l 283.61 = 489.83 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 296.21 = 209.25 = para.
+page 595.32 841.92
+l 81.12 85.1 162.74 = quebratresHxg
+l 93.86 = 447.8 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 106.46 121.1 464.2 = controleresponsávelconformecomregistroúltimotécnicaserácliente
+l 119.18 = 473.6 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 131.78 = 440 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 144.38 = 186.89 = documentoo.
+l 157.1 221.09 437.14 = Registroúltimotécnicaseráclienteumaque
+l 169.7 185.09 418.73 = relatórioprazoatendimentoinformaçãoasemà
+l 182.42 = 452.85 = períododadoscontratoprocedimentoosdeéempresa
+l 195.02 = 448.82 = segurançaoperaçãonãodocumentooanáliseserviço
+l 207.62 = 434.8 = áreaexecuçãoprocessoparaqualidadeaprovação
+l 220.34 = 397.41 = gestãocontroleresponsávelconformecom.
+l 232.94 105.14 409.84 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 245.66 = 409.78 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 258.26 = 409.87 = prazoatendimentoinformaçãoasemàperíododados
+l 271.01 = 409.84 = contratoprocedimentoosdeéempresasegurançaoperação
+l 283.61 = 409.88 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 296.21 = 129.3 = para.
+
+=== mi2-forms-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = mi2-forms-c11
+--- !office = mi2-forms-c11
+
+=== mi2-forms-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = mi2-forms-c11
+--- !office = mi2-forms-c11
+
+=== mi2-forms-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = mi2-forms-c11
+--- !office < mi-forms
+@@ 14 8
+l 220.34 185.09 489.79 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 232.94 = 489.94 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 245.66 = 489.89 = atendimentoinformaçãoasemàperíododadoscontrato
+l 258.26 = 489.95 = procedimentoosdeéempresasegurançaoperaçãonão
+l 271.01 = 474.67 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+@@ 35 8
+l 232.94 105.14 409.84 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 245.66 = 409.99 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 258.26 = 409.94 = atendimentoinformaçãoasemàperíododadoscontrato
+l 271.01 = 410 = procedimentoosdeéempresasegurançaoperaçãonão
+l 283.61 = 394.73 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+page 595.32 841.92
+l 81.12 85.1 162.74 = quebratresHxg
+l 93.86 121.1 483.8 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 106.46 157.1 500.2 = controleresponsávelconformecomregistroúltimotécnicaserácliente
+l 119.18 = 509.6 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 131.78 = 476.14 = contratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 144.38 = 222.89 = documentoo.
+l 157.1 141.14 399.95 = Registroúltimotécnicaseráclienteumaquerelatório
+l 169.7 105.14 368.9 = prazoatendimentoinformaçãoasemàperíododados
+l 182.42 = 402.7 = contratoprocedimentoosdeéempresasegurançaoperação
+l 195.02 = 388.45 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 207.62 = 372.31 = paraqualidadeaprovaçãogestãocontroleresponsável
+l 220.34 = 176.9 = conformecom.
+l 232.94 185.09 489.79 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 245.66 = 489.94 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 258.26 = 489.89 = atendimentoinformaçãoasemàperíododadoscontrato
+l 271.01 = 489.95 = procedimentoosdeéempresasegurançaoperaçãonão
+l 283.61 = 474.67 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+
+=== mi2-mirror-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-9
+--- word/document.xml < mi2-forms-c11
+@@ 106 1
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 490.01 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 93.86 121.1 467.76 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 106.46 = 470.38 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 = 466.14 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 131.78 221.09 479.9 = Registroúltimotécnicaseráclienteumaquerelatório
+l 144.38 185.09 448.85 = prazoatendimentoinformaçãoasemàperíododados
+l 157.1 = 434.02 = contratoprocedimentoosdeéempresasegurança
+l 169.7 = 469.72 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 182.42 = 437.77 = processoparaqualidadeaprovaçãogestãocontrole
+l 195.02 = 319.2 = responsávelconformecom.
+l 207.62 105.14 438 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 220.34 = 438.06 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 232.94 = 438.14 = atendimentoinformaçãoasemàperíododadoscontrato
+l 245.66 = 438.18 = procedimentoosdeéempresasegurançaoperaçãonão
+l 258.26 = 394.66 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+page 595.32 841.92
+l 81.12 56.64 112.97 = quebraHxg
+l 93.86 92.66 497.57 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 106.46 128.66 475.32 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 119.18 = 477.94 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 473.7 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 144.38 112.7 402.19 = Registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 76.7 352.62 = atendimentoinformaçãoasemàperíododadoscontrato
+l 169.7 = 352.65 = procedimentoosdeéempresasegurançaoperaçãonão
+l 182.42 = 364.31 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 195.02 = 394.28 = qualidadeaprovaçãogestãocontroleresponsávelconformecom.
+l 207.62 156.62 489.48 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 220.34 = 489.66 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 232.94 = 489.73 = atendimentoinformaçãoasemàperíododadoscontrato
+l 245.66 = 489.66 = procedimentoosdeéempresasegurançaoperaçãonão
+l 258.26 = 446.14 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+page 595.32 841.92
+l 81.12 85.1 162.74 = quebratresHxg
+l 93.86 = 490.01 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 106.46 121.1 467.76 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 119.18 = 470.38 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 466.14 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 144.38 221.09 479.9 = Registroúltimotécnicaseráclienteumaquerelatório
+l 157.1 185.09 448.85 = prazoatendimentoinformaçãoasemàperíododados
+l 169.7 = 434.02 = contratoprocedimentoosdeéempresasegurança
+l 182.42 = 469.72 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 437.77 = processoparaqualidadeaprovaçãogestãocontrole
+l 207.62 = 319.2 = responsávelconformecom.
+l 220.34 105.14 438 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 232.94 = 438.06 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 245.66 = 438.14 = atendimentoinformaçãoasemàperíododadoscontrato
+l 258.26 = 438.18 = procedimentoosdeéempresasegurançaoperaçãonão
+l 271.01 = 394.66 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+
+=== mi2-restart-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < mi2-mirror-c14
+@@ 107 0
+<w:pgNumType w:start="2"/>
+--- !office < mi2-mirror-c14
+@@ 3 31
+l 81.12 121.1 526 11.04 Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 93.86 157.1 503.76 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 106.46 = 506.38 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 = 502.14 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 131.78 141.14 430.63 = Registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 144.38 105.14 381.05 = atendimentoinformaçãoasemàperíododadoscontrato
+l 157.1 = 381.08 = procedimentoosdeéempresasegurançaoperaçãonão
+l 169.7 = 392.74 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 182.42 = 422.72 = qualidadeaprovaçãogestãocontroleresponsávelconformecom.
+l 195.02 185.09 517.95 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 207.62 = 518.13 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 220.34 = 518.2 = atendimentoinformaçãoasemàperíododadoscontrato
+l 232.94 = 518.13 = procedimentoosdeéempresasegurançaoperaçãonão
+l 245.66 = 474.61 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+@@ 35 1
+l 81.12 85.1 141.43 = quebraHxg
+@@ 51 0
+@+ 34 2
+l 93.86 121.1 526 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 106.46 157.1 503.76 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 119.18 = 506.38 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 502.14 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 144.38 141.14 430.63 = Registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 105.14 381.05 = atendimentoinformaçãoasemàperíododadoscontrato
+l 169.7 = 381.08 = procedimentoosdeéempresasegurançaoperaçãonão
+l 182.42 = 392.74 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 195.02 = 422.72 = qualidadeaprovaçãogestãocontroleresponsávelconformecom.
+l 207.62 185.09 517.95 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 220.34 = 518.13 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 232.94 = 518.2 = atendimentoinformaçãoasemàperíododadoscontrato
+l 245.66 = 518.13 = procedimentoosdeéempresasegurançaoperaçãonão
+l 258.26 = 474.61 = documentooanáliseserviçoáreaexecuçãoprocessopara.
+
+=== mi2-sect-restart
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mi2-mirror-c14
+@@ 34 37
+@+ 104 6
+@@ 73 1
+<w:t xml:space="preserve">fim s1 Hxg</w:t>
+@@ 107 0
+<w:pgNumType w:start="1"/>
+--- !office < mi2-restart-c14
+@@ 6 1
+l 119.18 = 502.27 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+@@ 11 1
+l 182.42 = 422.77 = qualidadeaprovaçãogestãocontroleresponsávelconformecom.
+@@ 15 19
+l 232.94 = 518.38 = procedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 245.66 = 417.06 = oanáliseserviçoáreaexecuçãoprocessopara.
+l 258.26 85.1 136.48 = fims1Hxg
+@@ 35 15
+l 81.12 = 490.01 = Análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 93.86 121.1 467.76 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 106.46 = 470.38 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 = 466.27 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo.
+l 131.78 221.09 479.9 = Registroúltimotécnicaseráclienteumaquerelatório
+l 144.38 185.09 448.85 = prazoatendimentoinformaçãoasemàperíododados
+l 157.1 = 434.02 = contratoprocedimentoosdeéempresasegurança
+l 169.7 = 469.72 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 182.42 = 437.84 = processoparaqualidadeaprovaçãogestãocontrole
+l 195.02 = 319.2 = responsávelconformecom.
+l 207.62 105.14 438 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 220.34 = 438.06 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 232.94 = 438.14 = atendimentoinformaçãoasemàperíododadoscontrato
+l 245.66 = 438.32 = procedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 258.26 = 337.14 = oanáliseserviçoáreaexecuçãoprocessopara.
+
+=== mi2-span-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = mi-span
+--- !office < mi-span
+@@ 53 1
+l 713.74 105.14 174.91 = espelho1Hxg
+@@ 59 1
+l 81.12 185.09 254.86 = espelho6Hxg
+@@ 63 1
+l 131.78 = 260.96 = espelho10Hxg
+
+=== mi5-fn
+--- word/footnotes.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:footnote w:type="separator" w:id="-1">
+<w:p>
+<w:pPr>
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:separator/>
+</w:r>
+</w:p>
+</w:footnote>
+<w:footnote w:type="continuationSeparator" w:id="0">
+@+ 4 5
+<w:continuationSeparator/>
+@+ 10 3
+<w:footnote w:id="1">
+<w:p>
+<w:pPr>
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+<w:footnoteRef/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> nota espelho 1 Hxg</w:t>
+@+ 20 3
+<w:footnote w:id="2">
+@+ 24 12
+<w:t xml:space="preserve"> nota espelho 2 Hxg</w:t>
+@+ 37 3
+</w:footnotes>
+--- [Content_Types].xml = @[Content_Types].xml-6
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-8
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mi-num
+@@ 5 7
+@@ 13 13
+<w:t xml:space="preserve">pagina 1 Hxg</w:t>
+@@ 27 9
+@@ 37 1
+<w:rPr>
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+<w:footnoteReference w:id="1"/>
+@@ 45 25
+<w:t xml:space="preserve">pagina 2 Hxg</w:t>
+@@ 71 9
+@@ 81 1
+<w:rPr>
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+<w:footnoteReference w:id="2"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 149.36 11.04 pagina1Hxg
+l 77.16 149.9 153.43 6.96 1
+l 764.86 185.09 188.62 = 1
+l 768.82 192.05 286.13 11.04 notaespelho1Hxg
+o path 85.1 753.34 229.12 753.94
+page 595.32 841.92
+l 81.12 85.1 149.36 = pagina2Hxg
+l 77.16 149.9 153.42 6.96 2
+l 764.86 105.14 108.66 = 2
+l 768.82 112.1 206.18 11.04 notaespelho2Hxg
+o path = = = =
+
+=== mi5-hdr
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 4 15
+<w:pPr>
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+</w:pPr>
+@@ 20 1
+<w:t xml:space="preserve">cabecalho espelho Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:p>
+<w:pPr>
+<w:mirrorIndents/>
+<w:ind w:left="2000" w:right="400"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">rodape espelho Hxg</w:t>
+</w:r>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-7
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-9
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-3
+@@ 30 7
+@@ 42 31
+@@ 75 0
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 76 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 185.09 298.88 11.04 cabecalhoespelhoHxg
+l 804.24 = 283.03 = rodapeespelhoHxg
+l 81.12 85.1 149.36 = pagina1Hxg
+l 93.86 185.09 478.78 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 106.46 = 463.41 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 119.18 = 448.85 = prazoatendimentoinformaçãoasemàperíododados
+l 131.78 = 436.08 = contratoprocedimentoosdeéempresasegurança.
+page 595.32 841.92
+l 45.72 105.14 218.93 = cabecalhoespelhoHxg
+l 804.24 = 203.08 = rodapeespelhoHxg
+l 81.12 85.1 149.36 = pagina2Hxg
+l 93.86 105.14 398.83 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 106.46 = 383.46 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 119.18 = 368.9 = prazoatendimentoinformaçãoasemàperíododados
+l 131.78 = 356.13 = contratoprocedimentoosdeéempresasegurança.
+
+=== mi5-topmm
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml < @settings.xml-10
+@@ 4 0
+<w:gutterAtTop/>
+--- word/document.xml < mi5-hdr
+@@ 36 2
+@@ 39 1
+<w:pgMar w:top="1417" w:right="1134" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="720"/>
+--- !office
+look
+page 595.32 841.92
+l 117.14 85.1 149.36 11.04 pagina1Hxg
+l 129.86 185.09 502.36 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 142.46 = 470.23 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 155.18 = 461 = atendimentoinformaçãoasemàperíododadoscontrato
+l 167.78 = 393.26 = procedimentoosdeéempresasegurança.
+page 595.32 841.92
+l 117.14 85.1 149.36 = pagina2Hxg
+l 129.86 105.14 422.41 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 142.46 = 390.28 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 155.18 = 381.05 = atendimentoinformaçãoasemàperíododadoscontrato
+l 167.78 = 313.31 = procedimentoosdeéempresasegurança.
+
+=== mi5-txbx
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mi5-hdr
+@@ 6 3
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>3810000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="3810000" cy="762000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="101" name="Caixa de Texto 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="3810000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 15 1
+<w:t xml:space="preserve">caixa espelho Hxg</w:t>
+@@ 18 0
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+@+ 5 4
+@@ 23 3
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:posOffset>3810000</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="3810000" cy="762000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="102" name="Caixa de Texto 2"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="3810000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln w="6350">
+<a:solidFill>
+<a:prstClr val="black"/>
+</a:solidFill>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+@@ 32 1
+<w:t xml:space="preserve">caixa espelho Hxg</w:t>
+@@ 35 0
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" spcFirstLastPara="0" vertOverflow="overflow" horzOverflow="overflow" vert="horz" wrap="square" lIns="91440" tIns="45720" rIns="91440" bIns="45720" numCol="1" spcCol="0" rtlCol="0" fromWordArt="0" anchor="t" anchorCtr="0" forceAA="0" compatLnSpc="1">
+<a:prstTxWarp prst="textNoShape">
+<a:avLst/>
+</a:prstTxWarp>
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+@+ 22 4
+@@ 36 2
+--- !office < mi5-fn
+@@ 4 4
+l 314.33 192.53 281.83 = caixaespelhoHxg
+o path 84.55 299.5 385.55 360.5 /000000
+@@ 10 4
+l 314.33 192.53 281.83 = caixaespelhoHxg
+o path = = = = /000000
+
+=== ms-2r2-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-3
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 113.98 11.04 Cab1
+l 81.12 = 149.36 = pagina1Hxg
+l 93.86 105.14 422.41 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 390.28 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 381.05 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 313.31 = procedimentoosdeéempresasegurança.
+page 595.32 841.92
+l 45.72 85.1 113.97 = Cab2
+l 81.12 = 149.36 = pagina2Hxg
+l 93.86 185.09 502.36 = Qualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 106.46 = 470.23 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 119.18 = 461 = atendimentoinformaçãoasemàperíododadoscontrato
+l 131.78 = 393.26 = procedimentoosdeéempresasegurança.
+@+ 9 2
+l 81.12 = 149.36 = pagina3Hxg
+@+ 5 5
+l 45.72 85.1 114.03 = Cab3
+l 81.12 = 149.36 = pagina4Hxg
+@+ 12 4
+
+=== ms-2r2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-3
+--- !office < ms-2r2-c14
+@@ 5 7
+@@ 18 1
+l 81.12 = 149.36 = pagina2Hxg
+@@ 24 2
+@+ 17 2
+@@ 30 0
+@+ 23 3
+@+ 19 4
+
+=== ms-r1-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-4
+--- !office < ms-2r2-c14
+@@ 10 1
+l 45.72 85.1 113.98 = Cab1
+@@ 23 7
+
+=== ms-r1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-4
+--- !office < ms-2r2
+@@ 10 1
+l 45.72 85.1 113.98 = Cab1
+@@ 23 7
+
+=== ms-r1r1-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-6
+--- !office < ms-r1-c14
+@@ 17 1
+l 45.72 85.1 113.98 = Cab1
+
+=== ms-r1r1
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-6
+--- !office < ms-r1
+@@ 17 1
+l 45.72 85.1 113.98 = Cab1
+
+=== ms-r2-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-5
+--- !office < ms-2r2-c14
+@@ 17 1
+l 45.72 85.1 114.03 = Cab3
+@@ 23 7
+
+=== ms-r2
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-5
+--- !office < ms-2r2
+@@ 17 1
+l 45.72 85.1 114.03 = Cab3
+@@ 23 7
+
+=== ms-s2cont-c14
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = @document.xml-7
+--- !office < ms-r2
+@@ 3 1
+l 45.72 85.1 113.97 11.04 Cab2
+@@ 10 1
+l 45.72 85.1 114.03 = Cab3
+@@ 17 1
+l 45.72 85.1 114.2 = Cab4
+
+=== ms-s2cont
+--- word/headerdefault.xml = @headerdefault.xml-1
+--- word/_rels/headerdefault.xml.rels = mi5-hdr
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = @document.xml-7
+--- !office < ms-s2cont-c14
+@@ 5 7
+@@ 17 2
+@+ 10 2
+@@ 23 0
+@+ 16 3
+@+ 12 4
+
+=== r-mirrorind
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < mi-c14
+@@ 10 1
+<w:t xml:space="preserve">espelho impar 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho impar 2 Hxg</w:t>
+@@ 16 7
+@@ 27 1
+<w:t xml:space="preserve">espelho par 1 Hxg</w:t>
+<w:br/>
+<w:t xml:space="preserve">espelho par 2 Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 185.09 276.09 11.04 espelhoimpar1Hxg
+l 94.7 = = = espelhoimpar2Hxg
+page 595.32 841.92
+l 81.24 105.14 184.76 = espelhopar1Hxg
+l 94.7 = = = espelhopar2Hxg

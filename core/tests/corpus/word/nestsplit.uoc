@@ -1,0 +1,528 @@
+uo-corpus 1
+
+=== ns-orphan
+@ why engine: the height of a row with a nested table that is cut by the page is up to 2.4 pt less than Word's, and the nested table has no border at the cut
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">antes 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">antes 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">antes 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">antes 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">antes 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">antes 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">antes 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">antes 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">antes 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">antes 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">antes 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">antes 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">antes 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">antes 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">antes 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">antes 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">antes 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">antes 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">antes 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">antes 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">antes 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">antes 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">antes 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">antes 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">antes 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">antes 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">antes 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">antes 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">antes 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">antes 30 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">antes 31 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">antes 32 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">antes 33 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">antes 34 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">antes 35 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">antes 36 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">antes 37 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">antes 38 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">antes 39 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">antes 40 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">antes 41 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">antes 42 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">antes 43 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">antes 44 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">antes 45 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">antes 46 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">antes 47 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">antes 48 Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">antes 49 Hxg</w:t>
+@+ 242 4
+<w:t xml:space="preserve">antes 50 Hxg</w:t>
+@+ 247 4
+<w:t xml:space="preserve">antes 51 Hxg</w:t>
+@+ 252 4
+<w:t xml:space="preserve">antes 52 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8000" w:type="dxa"/>
+</w:tcPr>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+@+ 267 10
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="4000"/>
+@+ 278 4
+<w:tcW w:w="2000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:spacing w:before="30" w:after="30"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">rotulo um Hxg</w:t>
+</w:r>
+</w:p>
+@+ 305 5
+<w:t xml:space="preserve">rotulo dois Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">cabeca Hxg</w:t>
+@+ 311 4
+@+ 328 3
+<w:t xml:space="preserve">texto da direita que ocupa tres linhas inteiras nesta coluna estreita da tabela de dentro sem enfeite</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">depois 1 Hxg</w:t>
+@+ 257 4
+<w:t xml:space="preserve">depois 2 Hxg</w:t>
+@+ 348 4
+<w:t xml:space="preserve">depois 3 Hxg</w:t>
+@+ 340 7
+<w:t xml:space="preserve">Fim Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 143.16 11.04 antes1Hxg
+l 93.86 = = = antes2Hxg
+l 106.46 = = = antes3Hxg
+l 119.18 = = = antes4Hxg
+l 131.78 = = = antes5Hxg
+l 144.38 = = = antes6Hxg
+l 157.1 = = = antes7Hxg
+l 169.7 = = = antes8Hxg
+l 182.42 = = = antes9Hxg
+l 195.02 = 149.29 = antes10Hxg
+l 207.62 = = = antes11Hxg
+l 220.34 = = = antes12Hxg
+l 232.94 = = = antes13Hxg
+l 245.66 = = = antes14Hxg
+l 258.26 = = = antes15Hxg
+l 271.01 = = = antes16Hxg
+l 283.61 = = = antes17Hxg
+l 296.21 = = = antes18Hxg
+l 308.93 = = = antes19Hxg
+l 321.53 = = = antes20Hxg
+l 334.25 = = = antes21Hxg
+l 346.85 = = = antes22Hxg
+l 359.45 = = = antes23Hxg
+l 372.17 = = = antes24Hxg
+l 384.77 = = = antes25Hxg
+l 397.49 = = = antes26Hxg
+l 410.09 = = = antes27Hxg
+l 422.69 = = = antes28Hxg
+l 435.41 = = = antes29Hxg
+l 448.03 = = = antes30Hxg
+l 460.75 = = = antes31Hxg
+l 473.35 = = = antes32Hxg
+l 485.95 = = = antes33Hxg
+l 498.67 = = = antes34Hxg
+l 511.27 = = = antes35Hxg
+l 523.99 = = = antes36Hxg
+l 536.59 = = = antes37Hxg
+l 549.31 = = = antes38Hxg
+l 561.91 = = = antes39Hxg
+l 574.51 = = = antes40Hxg
+l 587.23 = = = antes41Hxg
+l 599.83 = = = antes42Hxg
+l 612.55 = = = antes43Hxg
+l 625.18 = = = antes44Hxg
+l 637.78 = = = antes45Hxg
+l 650.5 = = = antes46Hxg
+l 663.1 = = = antes47Hxg
+l 675.82 = = = antes48Hxg
+l 688.42 = = = antes49Hxg
+l 701.02 = = = antes50Hxg
+l 713.74 = = = antes51Hxg
+l 726.34 = = = antes52Hxg
+l 741.58 96.38 164.27 = rotuloumHxg
+l 755.62 = 169.08 = rotulodoisHxg
+l 746.02 196.37 253.84 = cabecaHxg
+o path 90.74 729.22 91.22 729.7
+o path = = = =
+o path 91.22 = 190.73 =
+o path 190.73 = 191.21 =
+o path 191.21 = 390.79 =
+o path 390.79 = 391.27 =
+o path = = = =
+o path 90.74 729.7 91.22 759.46
+o path = 759.46 = 759.94
+@+ 59 2
+o path 190.73 729.7 191.21 759.46
+o path = 759.46 = 759.94
+o path 191.21 = 390.79 =
+o path 390.79 729.7 391.27 759.46
+@+ 66 2
+o path 85.1 728.74 85.58 729.22
+o path = = = =
+o path 85.58 = 485.13 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 85.1 729.22 85.58 760.06
+o path = 760.06 = 760.54
+@+ 76 2
+o path 485.14 729.22 485.62 760.06
+@+ 81 2
+page 595.32 841.92
+l 82.2 = 375.79 = textodadireitaqueocupatreslinhas
+l 94.82 = 384.29 = inteirasnestacolunaestreitadatabela
+l 107.54 = 302.46 = dedentrosemenfeite
+l 126.62 90.74 154.36 = depois1Hxg
+l 139.34 = = = depois2Hxg
+l 151.94 = = = depois3Hxg
+l 165.14 85.1 125.4 = FimHxg
+o path 90.74 71.4 91.22 71.88
+@+ 59 6
+o path 90.74 71.88 91.22 115.82
+o path = 115.82 = 116.3
+@+ 96 2
+o path 190.73 71.88 191.21 115.82
+o path = 115.82 = 116.3
+o path 191.21 = 390.79 =
+o path 390.79 71.88 391.27 115.82
+@+ 103 2
+o path 85.1 70.8 85.58 71.28
+@+ 76 4
+o path 85.1 71.28 85.58 154.34
+o path = 154.34 = 154.82
+@+ 113 2
+o path 485.14 71.28 485.62 154.34
+@+ 118 2
+
+=== ns-plain
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ns-orphan
+@@ 204 0
+@+ 264 20
+@@ 206 1
+<w:t xml:space="preserve">fora 1 Hxg</w:t>
+@@ 211 1
+<w:t xml:space="preserve">fora 2 Hxg</w:t>
+@@ 216 1
+<w:t xml:space="preserve">fora 3 Hxg</w:t>
+@@ 221 1
+<w:t xml:space="preserve">fora 4 Hxg</w:t>
+@@ 224 0
+@+ 284 21
+@@ 226 1
+<w:t xml:space="preserve">rotulo Hxg</w:t>
+@@ 229 0
+@+ 321 5
+@@ 231 1
+<w:t xml:space="preserve">aninhada 1 Hxg</w:t>
+@@ 236 1
+<w:t xml:space="preserve">aninhada 2 Hxg</w:t>
+@@ 241 1
+<w:t xml:space="preserve">aninhada 3 Hxg</w:t>
+@@ 246 1
+<w:t xml:space="preserve">aninhada 4 Hxg</w:t>
+@@ 251 1
+<w:t xml:space="preserve">aninhada 5 Hxg</w:t>
+@@ 256 1
+<w:t xml:space="preserve">aninhada 6 Hxg</w:t>
+@@ 261 1
+<w:t xml:space="preserve">aninhada 7 Hxg</w:t>
+@@ 264 41
+@@ 306 3
+@@ 310 1
+<w:t xml:space="preserve">aninhada 8 Hxg</w:t>
+@@ 314 3
+@@ 318 1
+<w:t xml:space="preserve">aninhada 9 Hxg</w:t>
+@@ 321 5
+@@ 327 3
+@@ 331 1
+<w:t xml:space="preserve">aninhada 10 Hxg</w:t>
+@@ 335 3
+@@ 339 1
+<w:t xml:space="preserve">aninhada 11 Hxg</w:t>
+@+ 353 4
+<w:t xml:space="preserve">aninhada 12 Hxg</w:t>
+--- !office < ns-orphan
+@@ 43 16
+l 587.71 90.74 140.91 = fora1Hxg
+l 600.31 = = = fora2Hxg
+l 613.03 = = = fora3Hxg
+l 625.66 = = = fora4Hxg
+l 638.86 96.38 272.8 = rotuloHxganinhada1Hxg
+l 651.46 196.37 = = aninhada2Hxg
+l 664.18 = = = aninhada3Hxg
+l 676.78 = = = aninhada4Hxg
+l 689.38 = = = aninhada5Hxg
+l 702.1 = = = aninhada6Hxg
+l 714.7 = = = aninhada7Hxg
+l 727.42 = = = aninhada8Hxg
+l 740.02 = = = aninhada9Hxg
+l 752.62 = 278.92 = aninhada10Hxg
+l 765.34 = = = aninhada11Hxg
+o path 90.74 628.06 91.22 628.54
+@@ 65 2
+o path 90.74 628.54 91.22 767.62
+o path = 767.62 = 768.1
+@@ 69 2
+o path 190.73 628.54 191.21 767.62
+o path = 767.62 = 768.1
+@@ 72 2
+o path 390.79 628.54 391.27 767.62
+o path = 767.62 = 768.1
+@@ 75 1
+o path 85.1 576.91 85.58 577.39
+@@ 80 2
+o path 85.1 577.4 85.58 768.22
+o path = 768.22 = 768.7
+@@ 84 2
+o path 485.14 577.4 485.62 768.22
+o path = 768.22 = 768.7
+@@ 88 7
+l 82.2 = = = aninhada12Hxg
+l 95.3 90.74 154.36 = depois1Hxg
+l 108.02 = = = depois2Hxg
+l 120.62 = = = depois3Hxg
+l 133.82 85.1 125.4 = FimHxg
+@@ 102 2
+o path 90.74 71.88 91.22 84.5
+o path = 84.5 = 84.98
+@@ 106 2
+o path 190.73 71.88 191.21 84.5
+o path = 84.5 = 84.98
+@@ 109 2
+o path 390.79 71.88 391.27 84.5
+o path = 84.5 = 84.98
+@@ 117 2
+o path 85.1 71.28 85.58 123.02
+o path = 123.02 = 123.5
+@@ 121 2
+o path 485.14 71.28 485.62 123.02
+o path = 123.02 = 123.5
+
+=== ns-space
+@ why engine: the height of a row with a nested table that is cut by the page is up to 2.4 pt less than Word's, and the nested table has no border at the cut
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ns-plain
+@@ 276 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 281 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 286 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 291 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 296 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 301 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 306 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 311 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 316 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 321 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 326 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+@@ 331 0
+<w:pPr>
+<w:spacing w:before="120" w:after="120"/>
+</w:pPr>
+--- !office < ns-plain
+@@ 47 11
+l 638.86 96.38 145.95 = rotuloHxg
+l 644.86 196.37 272.8 = aninhada1Hxg
+l 663.46 = = = aninhada2Hxg
+l 682.18 = = = aninhada3Hxg
+l 700.78 = = = aninhada4Hxg
+l 719.38 = = = aninhada5Hxg
+l 738.1 = = = aninhada6Hxg
+l 756.7 = = = aninhada7Hxg
+@@ 65 2
+o path 90.74 628.54 91.22 765.1
+o path = 765.1 = 765.58
+@@ 69 2
+o path 190.73 628.54 191.21 765.1
+o path = 765.1 = 765.58
+@@ 72 2
+o path 390.79 628.54 391.27 765.1
+o path = 765.1 = 765.58
+@@ 80 2
+o path 85.1 577.4 85.58 765.58
+o path = 765.58 = 766.06
+@@ 84 2
+o path 485.14 577.4 485.62 765.58
+o path = 765.58 = 766.06
+@@ 88 5
+l 82.2 = = = aninhada8Hxg
+l 100.82 = = = aninhada9Hxg
+l 119.54 = 278.92 = aninhada10Hxg
+l 138.14 = = = aninhada11Hxg
+l 156.74 = = = aninhada12Hxg
+l 175.94 90.74 154.36 = depois1Hxg
+l 188.54 = = = depois2Hxg
+l 201.26 = = = depois3Hxg
+l 214.34 85.1 125.4 = FimHxg
+@@ 100 2
+o path 90.74 71.88 91.22 165.14
+o path = 165.14 = 165.62
+@@ 104 2
+o path 190.73 71.88 191.21 165.14
+o path = 165.14 = 165.62
+@@ 107 2
+o path 390.79 71.88 391.27 165.14
+o path = 165.14 = 165.62
+@@ 115 2
+o path 85.1 71.28 85.58 203.54
+o path = 203.54 = 204.02
+@@ 119 2
+o path 485.14 71.28 485.62 203.54
+o path = 203.54 = 204.02

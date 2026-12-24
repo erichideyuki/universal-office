@@ -1,0 +1,369 @@
+uo-corpus 1
+
+=== form-fields
+@ why engine: an empty form text field is 15 pt wider than Word's, and the box of the check box 0.6 to 1.9 pt smaller
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="c"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:checkBox>
+<w:sizeAuto/>
+<w:default w:val="0"/>
+</w:checkBox>
+</w:ffData>
+</w:fldChar>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> FORMCHECKBOX </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> auto vazio Hxg</w:t>
+</w:r>
+</w:p>
+@+ 4 9
+<w:default w:val="1"/>
+@+ 14 14
+<w:t xml:space="preserve"> auto marcado Hxg</w:t>
+@+ 29 10
+<w:size w:val="20"/>
+@+ 13 15
+<w:t xml:space="preserve"> tamanho 10pt Hxg</w:t>
+@+ 56 10
+<w:size w:val="32"/>
+@+ 67 15
+<w:t xml:space="preserve"> tamanho 16pt Hxg</w:t>
+@+ 83 4
+<w:rPr>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">grande </w:t>
+</w:r>
+@+ 5 23
+@+ 114 4
+<w:t xml:space="preserve"> auto em 20pt</w:t>
+@+ 110 4
+<w:t xml:space="preserve">texto: </w:t>
+@+ 119 4
+<w:name w:val="t"/>
+@+ 124 2
+<w:textInput>
+<w:default w:val="valor padrão"/>
+</w:textInput>
+@+ 130 4
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+@+ 135 5
+<w:t>valor padrão</w:t>
+@+ 138 5
+<w:t xml:space="preserve"> fim Hxg</w:t>
+@+ 148 4
+<w:t xml:space="preserve">texto vazio: </w:t>
+@+ 153 8
+<w:default w:val="     "/>
+@+ 162 11
+<w:t>     </w:t>
+@+ 174 8
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 100.82 172.94 11.04 autovazioHxg
+l 93.86 = 190.08 = automarcadoHxg
+l 106.46 99.74 188.98 = tamanho10ptHxg
+l 123.86 106.58 195.82 = tamanho16ptHxg
+l 146.06 85.1 287.75 20.04 grandeautoem20pt
+l 160.58 = 215.88 11.04 texto:valorpadrãofimHxg
+l 173.18 = 183.48 = textovazio:fimHxg
+o path 85.46 71.28 97.22 83.04 /000000
+o path = 84.02 = 95.78 =
+o path 85.39 83.94 97.3 95.86 =
+o path = = = = =
+o path 85.46 97.46 96.14 108.14 =
+o path = 109.46 102.98 126.98 =
+o path 153.26 136.22 165.02 147.98 =
+
+=== inline-image-rules
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGM4ISdHNhrVPKp5VPOo5gHWDABLq5ZQXNgCkAAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">antes 0 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">img </w:t>
+</w:r>
+<w:r>
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="762000" cy="1016000"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="762000" cy="1016000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> depois</w:t>
+@+ 7 4
+<w:t xml:space="preserve">seguinte 0 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:line="276" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">antes 1 Hxg</w:t>
+@+ 53 7
+@+ 11 40
+@+ 64 4
+<w:t xml:space="preserve">seguinte 1 Hxg</w:t>
+@+ 105 4
+<w:spacing w:line="360" w:lineRule="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">antes 2 Hxg</w:t>
+@+ 113 7
+@+ 68 41
+@+ 125 3
+<w:t xml:space="preserve">seguinte 2 Hxg</w:t>
+@+ 165 4
+<w:spacing w:line="300" w:lineRule="exact"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">antes 3 Hxg</w:t>
+@+ 173 7
+@+ 128 41
+@+ 185 3
+<w:t xml:space="preserve">seguinte 3 Hxg</w:t>
+@+ 225 4
+<w:spacing w:line="400" w:lineRule="atLeast"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">antes 4 Hxg</w:t>
+@+ 233 7
+@+ 188 41
+@+ 245 3
+<w:t xml:space="preserve">seguinte 4 Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 143.16 11.04 antes0Hxg
+l 163.58 = 200.95 = imgdepois
+l 176.18 = 157.96 = seguinte0Hxg
+l 188.78 = 143.16 = antes1Hxg
+l 273.17 = 200.95 = imgdepois
+l 287.57 = 157.96 = seguinte1Hxg
+l 302.21 = 143.16 = antes2Hxg
+l 390.89 = 200.95 = imgdepois
+l 409.85 = 157.96 = seguinte2Hxg
+l 430.49 = 143.16 = antes3Hxg
+l 445.51 = 200.95 = imgdepois
+l 460.51 = 157.96 = seguinte3Hxg
+l 481.15 = 143.16 = antes4Hxg
+l 563.47 = 200.95 = imgdepois
+l 583.51 = 157.96 = seguinte4Hxg
+o image 105.83 83.5 165.83 163.5
+o image = 193.03 = 273.03
+o image = 310.77 = 390.77
+o image = 365.4 = 445.4
+o image = 483.4 = 563.4
+
+=== toc-hyperlinks
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 61 1
+<w:style w:type="character" w:styleId="Hyperlink">
+<w:name w:val="Hyperlink"/>
+<w:rPr>
+<w:color w:val="0563C1"/>
+<w:u w:val="single"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="TOC1">
+<w:name w:val="toc 1"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8494"/>
+</w:tabs>
+<w:spacing w:after="100"/>
+</w:pPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < form-fields
+@@ 5 27
+<w:pPr>
+<w:pStyle w:val="TOC1"/>
+</w:pPr>
+@@ 33 11
+<w:fldChar w:fldCharType="begin"/>
+@@ 46 1
+<w:instrText xml:space="preserve"> TOC \\o "1-3" \\h \\z \\u </w:instrText>
+@@ 51 24
+<w:hyperlink w:anchor="_Toc1" w:history="1">
+@@ 76 1
+<w:rPr>
+<w:rStyle w:val="Hyperlink"/>
+<w:noProof/>
+</w:rPr>
+<w:t>Primeiro titulo</w:t>
+@@ 79 1
+<w:rPr>
+<w:noProof/>
+<w:webHidden/>
+</w:rPr>
+<w:tab/>
+@@ 82 1
+<w:rPr>
+<w:noProof/>
+<w:webHidden/>
+</w:rPr>
+<w:t>1</w:t>
+@@ 84 0
+</w:hyperlink>
+@@ 86 16
+<w:pPr>
+<w:pStyle w:val="TOC1"/>
+</w:pPr>
+<w:hyperlink w:anchor="_Toc2" w:history="1">
+@@ 103 1
+<w:rPr>
+<w:rStyle w:val="Hyperlink"/>
+<w:noProof/>
+</w:rPr>
+<w:t>Segundo titulo</w:t>
+@@ 106 1
+<w:rPr>
+<w:noProof/>
+<w:webHidden/>
+</w:rPr>
+<w:tab/>
+@@ 109 1
+<w:rPr>
+<w:noProof/>
+<w:webHidden/>
+</w:rPr>
+<w:t>2</w:t>
+@@ 111 0
+</w:hyperlink>
+@@ 113 0
+<w:pPr>
+<w:pStyle w:val="TOC1"/>
+</w:pPr>
+<w:hyperlink w:anchor="_Toc3" w:history="1">
+@@ 115 2
+<w:rStyle w:val="Hyperlink"/>
+<w:noProof/>
+@@ 118 20
+<w:t>Terceiro titulo</w:t>
+@@ 140 1
+<w:rPr>
+<w:noProof/>
+<w:webHidden/>
+</w:rPr>
+<w:tab/>
+@@ 144 2
+<w:noProof/>
+<w:webHidden/>
+@@ 147 1
+<w:t>3</w:t>
+@@ 149 0
+</w:hyperlink>
+@@ 152 24
+@@ 178 3
+@@ 184 22
+<w:t xml:space="preserve">Texto com </w:t>
+@@ 207 0
+<w:hyperlink w:anchor="x">
+@@ 208 1
+<w:rPr>
+<w:rStyle w:val="Hyperlink"/>
+</w:rPr>
+<w:t>um link</w:t>
+@@ 210 0
+</w:hyperlink>
+@@ 211 1
+<w:t xml:space="preserve"> no meio.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 507.86 11.04 Primeirotitulo................................................................................................................1
+l 98.78 = 509.29 = Segundotitulo...............................................................................................................2
+l 116.54 = 509.38 = Terceirotitulo................................................................................................................3
+l 146.78 = 218.64 = Textocomumlinknomeio. 8,6#0563C1
+o path 139.58 147.98 174.38 148.82 0563C1

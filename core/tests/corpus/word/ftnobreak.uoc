@@ -1,0 +1,1203 @@
+uo-corpus 1
+
+=== ftnb-min48-c11-sem
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 2 Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">enchimento 3 Hxg</w:t>
+@+ 12 4
+<w:t xml:space="preserve">enchimento 4 Hxg</w:t>
+@+ 17 4
+<w:t xml:space="preserve">enchimento 5 Hxg</w:t>
+@+ 22 4
+<w:t xml:space="preserve">enchimento 6 Hxg</w:t>
+@+ 27 4
+<w:t xml:space="preserve">enchimento 7 Hxg</w:t>
+@+ 32 4
+<w:t xml:space="preserve">enchimento 8 Hxg</w:t>
+@+ 37 4
+<w:t xml:space="preserve">enchimento 9 Hxg</w:t>
+@+ 42 4
+<w:t xml:space="preserve">enchimento 10 Hxg</w:t>
+@+ 47 4
+<w:t xml:space="preserve">enchimento 11 Hxg</w:t>
+@+ 52 4
+<w:t xml:space="preserve">enchimento 12 Hxg</w:t>
+@+ 57 4
+<w:t xml:space="preserve">enchimento 13 Hxg</w:t>
+@+ 62 4
+<w:t xml:space="preserve">enchimento 14 Hxg</w:t>
+@+ 67 4
+<w:t xml:space="preserve">enchimento 15 Hxg</w:t>
+@+ 72 4
+<w:t xml:space="preserve">enchimento 16 Hxg</w:t>
+@+ 77 4
+<w:t xml:space="preserve">enchimento 17 Hxg</w:t>
+@+ 82 4
+<w:t xml:space="preserve">enchimento 18 Hxg</w:t>
+@+ 87 4
+<w:t xml:space="preserve">enchimento 19 Hxg</w:t>
+@+ 92 4
+<w:t xml:space="preserve">enchimento 20 Hxg</w:t>
+@+ 97 4
+<w:t xml:space="preserve">enchimento 21 Hxg</w:t>
+@+ 102 4
+<w:t xml:space="preserve">enchimento 22 Hxg</w:t>
+@+ 107 4
+<w:t xml:space="preserve">enchimento 23 Hxg</w:t>
+@+ 112 4
+<w:t xml:space="preserve">enchimento 24 Hxg</w:t>
+@+ 117 4
+<w:t xml:space="preserve">enchimento 25 Hxg</w:t>
+@+ 122 4
+<w:t xml:space="preserve">enchimento 26 Hxg</w:t>
+@+ 127 4
+<w:t xml:space="preserve">enchimento 27 Hxg</w:t>
+@+ 132 4
+<w:t xml:space="preserve">enchimento 28 Hxg</w:t>
+@+ 137 4
+<w:t xml:space="preserve">enchimento 29 Hxg</w:t>
+@+ 142 4
+<w:t xml:space="preserve">enchimento 30 Hxg</w:t>
+@+ 147 4
+<w:t xml:space="preserve">enchimento 31 Hxg</w:t>
+@+ 152 4
+<w:t xml:space="preserve">enchimento 32 Hxg</w:t>
+@+ 157 4
+<w:t xml:space="preserve">enchimento 33 Hxg</w:t>
+@+ 162 4
+<w:t xml:space="preserve">enchimento 34 Hxg</w:t>
+@+ 167 4
+<w:t xml:space="preserve">enchimento 35 Hxg</w:t>
+@+ 172 4
+<w:t xml:space="preserve">enchimento 36 Hxg</w:t>
+@+ 177 4
+<w:t xml:space="preserve">enchimento 37 Hxg</w:t>
+@+ 182 4
+<w:t xml:space="preserve">enchimento 38 Hxg</w:t>
+@+ 187 4
+<w:t xml:space="preserve">enchimento 39 Hxg</w:t>
+@+ 192 4
+<w:t xml:space="preserve">enchimento 40 Hxg</w:t>
+@+ 197 4
+<w:t xml:space="preserve">enchimento 41 Hxg</w:t>
+@+ 202 4
+<w:t xml:space="preserve">enchimento 42 Hxg</w:t>
+@+ 207 4
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+@+ 212 4
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+@+ 217 4
+<w:t xml:space="preserve">enchimento 45 Hxg</w:t>
+@+ 222 4
+<w:t xml:space="preserve">enchimento 46 Hxg</w:t>
+@+ 227 4
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+@+ 232 4
+<w:t xml:space="preserve">enchimento 48 Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="960"/>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="563"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2000" w:type="dxa"/>
+<w:vAlign w:val="center"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Coluna A</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+@+ 268 10
+<w:t xml:space="preserve">Coluna B</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="543"/>
+@+ 264 14
+<w:t xml:space="preserve">valor 1</w:t>
+@+ 279 16
+<w:t xml:space="preserve">texto inventado</w:t>
+@+ 296 4
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">ancora Hxg</w:t>
+@+ 237 4
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 173.18 11.04 enchimento1Hxg
+l 93.86 = = = enchimento2Hxg
+l 106.46 = = = enchimento3Hxg
+l 119.18 = = = enchimento4Hxg
+l 131.78 = = = enchimento5Hxg
+l 144.38 = = = enchimento6Hxg
+l 157.1 = = = enchimento7Hxg
+l 169.7 = = = enchimento8Hxg
+l 182.42 = = = enchimento9Hxg
+l 195.02 = 179.28 = enchimento10Hxg
+l 207.62 = = = enchimento11Hxg
+l 220.34 = = = enchimento12Hxg
+l 232.94 = = = enchimento13Hxg
+l 245.66 = = = enchimento14Hxg
+l 258.26 = = = enchimento15Hxg
+l 271.01 = = = enchimento16Hxg
+l 283.61 = = = enchimento17Hxg
+l 296.21 = = = enchimento18Hxg
+l 308.93 = = = enchimento19Hxg
+l 321.53 = = = enchimento20Hxg
+l 334.25 = = = enchimento21Hxg
+l 346.85 = = = enchimento22Hxg
+l 359.45 = = = enchimento23Hxg
+l 372.17 = = = enchimento24Hxg
+l 384.77 = = = enchimento25Hxg
+l 397.49 = = = enchimento26Hxg
+l 410.09 = = = enchimento27Hxg
+l 422.69 = = = enchimento28Hxg
+l 435.41 = = = enchimento29Hxg
+l 448.03 = = = enchimento30Hxg
+l 460.75 = = = enchimento31Hxg
+l 473.35 = = = enchimento32Hxg
+l 485.95 = = = enchimento33Hxg
+l 498.67 = = = enchimento34Hxg
+l 511.27 = = = enchimento35Hxg
+l 523.99 = = = enchimento36Hxg
+l 536.59 = = = enchimento37Hxg
+l 549.31 = = = enchimento38Hxg
+l 561.91 = = = enchimento39Hxg
+l 574.51 = = = enchimento40Hxg
+l 587.23 = = = enchimento41Hxg
+l 599.83 = = = enchimento42Hxg
+l 612.55 = = = enchimento43Hxg
+l 625.18 = = = enchimento44Hxg
+l 637.78 = = = enchimento45Hxg
+l 650.5 = = = enchimento46Hxg
+l 663.1 = = = enchimento47Hxg
+l 675.82 = = = enchimento48Hxg
+l 743.62 131.18 363.79 8.04 ColunaAColunaB
+o path 97.46 726.1 97.94 726.58
+o path = = = =
+o path 97.94 = 197.45 =
+o path 197.45 = 197.93 =
+o path 197.93 = 497.5 =
+o path 497.5 = 497.98 =
+o path = = = =
+o path 97.46 726.58 97.94 754.78
+o path = 754.78 = 755.26
+@+ 53 2
+o path 197.45 726.58 197.93 754.78
+o path = 754.78 = 755.26
+o path 197.93 = 497.5 =
+o path 497.5 726.58 497.98 754.78
+@+ 60 2
+page 595.32 841.92
+l 109.34 85.1 140.77 11.04 ancoraHxg
+l 121.94 = 141.25 = DepoisHxg
+l 87.86 135.62 374.64 8.04 valor1textoinventado
+o path 97.46 70.8 97.94 71.28
+@+ 53 6
+o path 97.46 71.28 97.94 98.54
+o path = 98.54 = 99.02
+@+ 74 2
+o path 197.45 71.28 197.93 98.54
+o path = 98.54 = 99.02
+o path 197.93 = 497.5 =
+o path 497.5 71.28 497.98 98.54
+@+ 81 2
+
+=== ftnb-min48-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:doNotBreakWrappedTables/>
+--- word/document.xml = ftnb-min48-c11-sem
+--- !office < ftnb-min48-c11-sem
+@@ 51 0
+l 688.42 = 140.77 = ancoraHxg
+l 701.02 = 141.25 = DepoisHxg
+@@ 52 0
+l 771.7 135.62 374.64 = valor1textoinventado
+@@ 60 15
+o path 197.45 = 197.93 =
+o path 497.5 = 497.98 =
+o path 97.46 754.78 97.94 755.26
+@@ 79 3
+o path 97.46 755.26 97.94 782.38
+o path = 782.38 = 782.86
+@@ 84 2
+o path 197.45 755.26 197.93 782.38
+o path = 782.38 = 782.86
+@@ 87 2
+o path 497.5 755.26 497.98 782.38
+o path = 782.38 = 782.86
+
+=== ftnb-min48-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-4
+@@ 6 0
+<w:doNotBreakWrappedTables/>
+--- word/document.xml = ftnb-min48-c11-sem
+--- !office = ftnb-min48-c11
+
+=== ftnb-min48-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-2
+@@ 6 0
+<w:doNotBreakWrappedTables/>
+--- word/document.xml = ftnb-min48-c11-sem
+--- !office = ftnb-min48-c11
+
+=== ftnb-min48
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-1
+@@ 6 0
+<w:doNotBreakWrappedTables/>
+--- word/document.xml = ftnb-min48-c11-sem
+--- !office = ftnb-min48-c11-sem
+
+=== ftnb-min49-c11-sem
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < ftnb-min48-c11-sem
+@@ 244 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 49 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftnb-min48-c11-sem
+@@ 51 2
+l 688.42 = = = enchimento49Hxg
+l 756.22 131.18 363.79 8.04 ColunaAColunaB
+o path 97.46 738.7 97.94 739.18
+@@ 59 2
+o path 97.46 739.18 97.94 767.38
+o path = 767.38 = 767.86
+@@ 63 2
+o path 197.45 739.18 197.93 767.38
+o path = 767.38 = 767.86
+@@ 66 2
+o path 497.5 739.18 497.98 767.38
+o path = 767.38 = 767.86
+
+=== ftnb-min49-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml = ftnb-min49-c11-sem
+--- !office < ftnb-min49-c11-sem
+@@ 52 0
+l 701.02 = 140.77 = ancoraHxg
+l 713.74 = 141.25 = DepoisHxg
+@@ 53 0
+l 784.42 135.62 374.64 = valor1textoinventado
+@@ 61 15
+o path 197.45 = 197.93 =
+o path 497.5 = 497.98 =
+o path 97.46 767.38 97.94 767.86
+@@ 80 3
+o path 97.46 767.86 97.94 795.1
+o path = 795.1 = 795.58
+@@ 85 2
+o path 197.45 767.86 197.93 795.1
+o path = 795.1 = 795.58
+@@ 88 2
+o path 497.5 767.86 497.98 795.1
+o path = 795.1 = 795.58
+
+=== ftnb-min49
+@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48
+--- word/document.xml = ftnb-min49-c11-sem
+--- !office = ftnb-min49-c11-sem
+
+=== ftnb-n2f50-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-min49-c11-sem
+@@ 249 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+</w:r>
+</w:p>
+@@ 251 2
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpXSpec="center" w:tblpY="435"/>
+<w:tblW w:w="8500" w:type="dxa"/>
+@@ 263 2
+<w:gridCol w:w="8500"/>
+@@ 267 3
+@@ 272 2
+<w:tcW w:w="8500" w:type="dxa"/>
+@@ 276 3
+@@ 280 4
+<w:t xml:space="preserve">celula 1 Hxg</w:t>
+@@ 286 6
+@@ 293 3
+@@ 297 4
+<w:t xml:space="preserve">segue 1 Hxg</w:t>
+@@ 306 3
+@@ 311 2
+<w:tcW w:w="8500" w:type="dxa"/>
+@@ 315 3
+@@ 319 4
+<w:t xml:space="preserve">celula 2 Hxg</w:t>
+@@ 325 6
+@@ 332 3
+@@ 336 4
+<w:t xml:space="preserve">segue 2 Hxg</w:t>
+--- !office < ftnb-min49-c11-sem
+@@ 52 2
+l 701.02 = = = enchimento50Hxg
+l 713.74 = 140.77 = ancoraHxg
+l 735.94 90.62 150.49 = celula1Hxg
+l 748.66 = 151.84 = segue1Hxg
+l 761.74 = 150.49 = celula2Hxg
+l 774.46 = 151.84 = segue2Hxg
+o path 84.98 725.14 85.46 725.62
+@@ 55 4
+o path 85.46 = 510.09 =
+o path 510.1 = 510.58 =
+@@ 60 2
+o path 84.98 725.62 85.46 750.94
+o path 510.1 = 510.58 =
+o path 84.98 750.94 85.46 751.42
+o path 85.46 = 510.09 =
+o path 510.1 = 510.58 =
+o path 84.98 751.42 85.46 776.74
+o path = 776.74 = 777.22
+@@ 63 6
+o path 85.46 = 510.09 =
+o path 510.1 751.42 510.58 776.74
+o path = 776.74 = 777.22
+@@ 71 20
+l 81.12 85.1 141.25 = DepoisHxg
+
+=== ftnb-n3f50-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-n2f50-c11
+@@ 304 0
+@+ 287 7
+<w:t xml:space="preserve">celula 3 Hxg</w:t>
+@+ 308 4
+<w:t xml:space="preserve">segue 3 Hxg</w:t>
+@+ 300 4
+--- !office < ftnb-n2f50-c11
+@@ 53 6
+page 595.32 841.92
+l 81.12 = 140.77 = ancoraHxg
+l 180.86 = 141.25 = DepoisHxg
+l 103.46 90.62 150.49 = celula1Hxg
+l 116.06 = 151.84 = segue1Hxg
+l 129.26 = 150.49 = celula2Hxg
+l 141.86 = 151.84 = segue2Hxg
+l 155.06 = 150.49 = celula3Hxg
+l 167.66 = 151.84 = segue3Hxg
+o path 84.98 92.66 85.46 93.14
+@@ 63 1
+o path 84.98 93.14 85.46 118.46
+@@ 65 1
+o path 84.98 118.46 85.46 118.94
+@@ 68 2
+o path 84.98 118.94 85.46 144.26
+o path 510.1 = 510.58 =
+o path 84.98 144.26 85.46 144.74
+@+ 66 2
+o path 84.98 144.74 85.46 170.06
+o path = 170.06 = 170.54
+@@ 72 2
+o path 510.1 144.74 510.58 170.06
+o path = 170.06 = 170.54
+@@ 75 2
+
+=== ftnb-n4f46-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-n3f50-c11
+@@ 234 20
+@@ 317 0
+@+ 300 11
+<w:t xml:space="preserve">celula 4 Hxg</w:t>
+@+ 325 4
+<w:t xml:space="preserve">segue 4 Hxg</w:t>
+--- !office < ftnb-n2f50-c11
+@@ 49 10
+l 663.1 = 140.77 = ancoraHxg
+l 685.42 90.62 150.49 = celula1Hxg
+l 698.02 = 151.84 = segue1Hxg
+l 711.22 = 150.49 = celula2Hxg
+l 723.82 = 151.84 = segue2Hxg
+l 737.02 = 150.49 = celula3Hxg
+l 749.62 = 151.84 = segue3Hxg
+l 762.82 = 150.49 = celula4Hxg
+l 775.42 = 151.84 = segue4Hxg
+o path 84.98 674.5 85.46 674.98
+@@ 63 1
+o path 84.98 674.98 85.46 700.3
+@@ 65 1
+o path 84.98 700.3 85.46 700.78
+@@ 68 2
+o path 84.98 700.78 85.46 726.1
+o path 510.1 = 510.58 =
+o path 84.98 726.1 85.46 726.58
+@+ 66 2
+o path 84.98 726.58 85.46 751.9
+o path 510.1 = 510.58 =
+o path 84.98 751.9 85.46 752.38
+@+ 66 2
+o path 84.98 752.38 85.46 777.82
+o path = 777.82 = 778.3
+@@ 72 2
+o path 510.1 752.38 510.58 777.82
+o path = 777.82 = 778.3
+
+=== ftnb-n4f47-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-n4f46-c11
+@@ 234 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 47 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftnb-n4f46-c11
+@@ 49 10
+l 663.1 = = = enchimento47Hxg
+l 675.82 = 140.77 = ancoraHxg
+l 698.02 90.62 150.49 = celula1Hxg
+l 710.62 = 151.84 = segue1Hxg
+l 723.82 = 150.49 = celula2Hxg
+l 736.42 = 151.84 = segue2Hxg
+l 749.62 = 150.49 = celula3Hxg
+l 762.22 = 151.84 = segue3Hxg
+l 775.42 = 150.49 = celula4Hxg
+l 788.02 = 151.84 = segue4Hxg
+o path 84.98 687.22 85.46 687.7
+@@ 63 1
+o path 84.98 687.7 85.46 713.02
+@@ 65 1
+o path 84.98 713.02 85.46 713.5
+@@ 68 1
+o path 84.98 713.5 85.46 738.82
+@@ 70 1
+o path 84.98 738.82 85.46 739.3
+@@ 73 1
+o path 84.98 739.3 85.46 764.62
+@@ 75 1
+o path 84.98 764.62 85.46 765.1
+@@ 78 2
+o path 84.98 765.1 85.46 790.42
+o path = 790.42 = 790.9
+@@ 82 2
+o path 510.1 765.1 510.58 790.42
+o path = 790.42 = 790.9
+
+=== ftnb-n6f42-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-n4f47-c11
+@@ 214 25
+@@ 319 0
+@+ 302 11
+<w:t xml:space="preserve">celula 5 Hxg</w:t>
+@+ 327 4
+<w:t xml:space="preserve">segue 5 Hxg</w:t>
+@+ 302 11
+<w:t xml:space="preserve">celula 6 Hxg</w:t>
+@+ 327 4
+<w:t xml:space="preserve">segue 6 Hxg</w:t>
+--- !office < ftnb-n4f47-c11
+@@ 45 15
+l 612.55 = 140.77 = ancoraHxg
+l 634.78 90.62 150.49 = celula1Hxg
+l 647.38 = 151.84 = segue1Hxg
+l 660.58 = 150.49 = celula2Hxg
+l 673.18 = 151.84 = segue2Hxg
+l 686.38 = 150.49 = celula3Hxg
+l 698.98 = 151.84 = segue3Hxg
+l 712.18 = 150.49 = celula4Hxg
+l 724.78 = 151.84 = segue4Hxg
+l 737.98 = 150.49 = celula5Hxg
+l 750.58 = 151.84 = segue5Hxg
+l 763.78 = 150.49 = celula6Hxg
+l 776.38 = 151.84 = segue6Hxg
+o path 84.98 623.98 85.46 624.46
+@@ 64 1
+o path 84.98 624.46 85.46 649.78
+@@ 66 1
+o path 84.98 649.78 85.46 650.26
+@@ 69 1
+o path 84.98 650.26 85.46 675.58
+@@ 71 1
+o path 84.98 675.58 85.46 676.06
+@@ 74 1
+o path 84.98 676.06 85.46 701.38
+@@ 76 1
+o path 84.98 701.38 85.46 701.86
+@@ 79 2
+o path 84.98 701.86 85.46 727.18
+o path 510.1 = 510.58 =
+o path 84.98 727.18 85.46 727.66
+@+ 77 2
+o path 84.98 727.66 85.46 752.98
+o path 510.1 = 510.58 =
+o path 84.98 752.98 85.46 753.46
+@+ 77 2
+o path 84.98 753.46 85.46 778.78
+o path = 778.78 = 779.26
+@@ 83 2
+o path 510.1 753.46 510.58 778.78
+o path = 778.78 = 779.26
+
+=== ftnb-n6f43-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-n6f42-c11
+@@ 214 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 43 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftnb-n6f42-c11
+@@ 45 14
+l 612.55 = = = enchimento43Hxg
+l 625.18 = 140.77 = ancoraHxg
+l 647.38 90.62 150.49 = celula1Hxg
+l 660.1 = 151.84 = segue1Hxg
+l 673.18 = 150.49 = celula2Hxg
+l 685.9 = 151.84 = segue2Hxg
+l 698.98 = 150.49 = celula3Hxg
+l 711.7 = 151.84 = segue3Hxg
+l 724.78 = 150.49 = celula4Hxg
+l 737.5 = 151.84 = segue4Hxg
+l 750.58 = 150.49 = celula5Hxg
+l 763.3 = 151.84 = segue5Hxg
+l 776.38 = 150.49 = celula6Hxg
+l 789.1 = 151.84 = segue6Hxg
+o path 84.98 636.58 85.46 637.06
+@@ 63 1
+o path 84.98 637.06 85.46 662.38
+@@ 65 1
+o path 84.98 662.38 85.46 662.86
+@@ 68 1
+o path 84.98 662.86 85.46 688.18
+@@ 70 1
+o path 84.98 688.18 85.46 688.66
+@@ 73 1
+o path 84.98 688.66 85.46 713.98
+@@ 75 1
+o path 84.98 713.98 85.46 714.46
+@@ 78 1
+o path 84.98 714.46 85.46 739.78
+@@ 80 1
+o path 84.98 739.78 85.46 740.26
+@@ 83 1
+o path 84.98 740.26 85.46 765.58
+@@ 85 1
+o path 84.98 765.58 85.46 766.06
+@@ 88 2
+o path 84.98 766.06 85.46 791.38
+o path = 791.38 = 791.86
+@@ 92 2
+o path 510.1 766.06 510.58 791.38
+o path = 791.38 = 791.86
+
+=== ftnb-r0-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-min49-c11-sem
+@@ 249 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 50 Hxg</w:t>
+@+ 348 4
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftnb-min49-c11
+@@ 52 5
+l 701.02 = = = enchimento50Hxg
+l 713.74 = = = enchimento51Hxg
+page 595.32 841.92
+l 81.12 = 140.77 = ancoraHxg
+l 93.86 = 141.25 = DepoisHxg
+l 136.34 131.18 363.79 8.04 ColunaAColunaB
+l 164.54 135.62 374.64 = valor1textoinventado
+o path 97.46 118.82 97.94 119.3
+@@ 63 1
+o path 97.46 119.3 97.94 147.5
+@@ 66 1
+o path 97.46 147.5 97.94 147.98
+@@ 71 2
+o path 97.46 147.98 97.94 175.22
+o path = 175.22 = 175.7
+@@ 75 2
+o path 197.45 147.98 197.93 175.22
+o path = 175.22 = 175.7
+@@ 78 2
+o path 497.5 147.98 497.98 175.22
+o path = 175.22 = 175.7
+
+=== ftnb-r0
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48
+--- word/document.xml = ftnb-r0-c11
+--- !office = ftnb-r0-c11
+
+=== ftnb-r0b-c11-sem
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < ftnb-n3f50-c11
+@@ 254 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 51 Hxg</w:t>
+@+ 325 4
+<w:t xml:space="preserve">enchimento 52 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftnb-n3f50-c11
+@@ 53 0
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 761.26 90.62 150.49 = celula1Hxg
+o path 84.98 750.46 85.46 750.94
+@+ 63 4
+o path 84.98 750.94 85.46 763.66
+o path = 763.66 = 764.14
+@+ 79 2
+o path 510.1 750.94 510.58 763.66
+o path = 763.66 = 764.14
+o path = = = =
+@@ 54 9
+l 146.42 85.1 140.77 = ancoraHxg
+l 159.14 = 141.25 = DepoisHxg
+l 81.72 90.62 151.84 = segue1Hxg
+l 94.82 = 150.49 = celula2Hxg
+l 107.54 = 151.84 = segue2Hxg
+l 120.62 = 150.49 = celula3Hxg
+l 133.34 = 151.84 = segue3Hxg
+o path 84.98 70.8 85.46 71.28
+@@ 67 1
+o path 84.98 71.28 85.46 84.02
+@@ 69 1
+o path 84.98 84.02 85.46 84.5
+@@ 72 1
+o path 84.98 84.5 85.46 109.82
+@@ 74 1
+o path 84.98 109.82 85.46 110.3
+@@ 77 2
+o path 84.98 110.3 85.46 135.62
+o path = 135.62 = 136.1
+@@ 81 2
+o path 510.1 110.3 510.58 135.62
+o path = 135.62 = 136.1
+
+=== ftnb-r0b
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = ftnb-r0b-c11-sem
+--- !office < ftnb-r0b-c11-sem
+@@ 56 1
+o path 84.86 750.46 85.34 750.94
+@@ 58 2
+o path 85.34 = 509.97 =
+o path 509.98 = 510.46 =
+@@ 61 1
+o path 84.86 750.94 85.34 763.66
+@@ 64 2
+o path 85.34 = 509.97 =
+o path 509.98 750.94 510.46 763.66
+@@ 76 1
+o path 84.86 70.8 85.34 71.28
+@@ 78 2
+o path 85.34 = 509.97 =
+o path 509.98 = 510.46 =
+@@ 81 11
+o path 84.86 71.28 85.34 84.02
+o path 509.98 = 510.46 =
+o path 84.86 84.02 85.34 84.5
+o path 85.34 = 509.97 =
+o path 509.98 = 510.46 =
+o path 84.86 84.5 85.34 109.82
+o path 509.98 = 510.46 =
+o path 84.86 109.82 85.34 110.3
+o path 85.34 = 509.97 =
+o path 509.98 = 510.46 =
+o path 84.86 110.3 85.34 135.62
+@@ 94 2
+o path 85.34 = 509.97 =
+o path 509.98 110.3 510.46 135.62
+
+=== ftnb-r0c-c11-sem
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < ftnb-r0b-c11-sem
+@@ 264 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 53 Hxg</w:t>
+@+ 335 4
+<w:t xml:space="preserve">enchimento 54 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftnb-n3f50-c11
+@@ 53 0
+l 713.74 = = = enchimento51Hxg
+l 726.34 = = = enchimento52Hxg
+l 739.06 = = = enchimento53Hxg
+l 751.66 = = = enchimento54Hxg
+
+=== ftnb-r0min-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-r0-c11
+@@ 254 5
+--- !office < ftnb-r0-c11
+@@ 53 7
+l 713.74 = 140.77 = ancoraHxg
+l 726.34 = 141.25 = DepoisHxg
+l 768.94 131.18 363.79 8.04 ColunaAColunaB
+l 797.04 135.62 374.64 = valor1textoinventado
+o path 97.46 751.42 97.94 751.9
+@@ 66 1
+o path 97.46 751.9 97.94 780.1
+@@ 69 1
+o path 97.46 780.1 97.94 780.58
+@@ 74 2
+o path 97.46 780.58 97.94 807.72
+o path = 807.72 = 808.2
+@@ 78 2
+o path 197.45 780.58 197.93 807.72
+o path = 807.72 = 808.2
+@@ 81 2
+o path 497.5 780.58 497.98 807.72
+o path = 807.72 = 808.2
+
+=== ftnb-r1h1000-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-min48-c11-sem
+@@ 302 1
+<w:trHeight w:val="1000"/>
+--- !office < ftnb-min48-c11
+@@ 54 1
+l 783.22 135.62 374.64 = valor1textoinventado
+@@ 70 2
+o path 97.46 755.26 97.94 805.32
+o path = 805.32 = 805.8
+@@ 74 2
+o path 197.45 755.26 197.93 805.32
+o path = 805.32 = 805.8
+@@ 77 2
+o path 497.5 755.26 497.98 805.32
+o path = 805.32 = 805.8
+
+=== ftnb-r1h1500-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-r1h1000-c11
+@@ 302 1
+<w:trHeight w:val="1500"/>
+--- !office < ftnb-r0-c11
+@@ 51 3
+@@ 58 1
+l 188.42 135.62 374.64 = valor1textoinventado
+@@ 74 2
+o path 97.46 147.98 97.94 223.1
+o path = 223.1 = 223.58
+@@ 78 2
+o path 197.45 147.98 197.93 223.1
+o path = 223.1 = 223.58
+@@ 81 2
+o path 497.5 147.98 497.98 223.1
+o path = 223.1 = 223.58
+
+=== ftnb-r1h2000-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-r1h1500-c11
+@@ 302 1
+<w:trHeight w:val="2000"/>
+--- !office < ftnb-r1h1500-c11
+@@ 55 1
+l 200.9 135.62 374.64 = valor1textoinventado
+@@ 71 2
+o path 97.46 147.98 97.94 248.06
+o path = 248.06 = 248.54
+@@ 75 2
+o path 197.45 147.98 197.93 248.06
+o path = 248.06 = 248.54
+@@ 78 2
+o path 497.5 147.98 497.98 248.06
+o path = 248.06 = 248.54
+
+=== ftnb-r1tall-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-r1h2000-c11
+@@ 224 20
+@@ 302 1
+<w:trHeight w:val="3000"/>
+--- !office < ftnb-r1h2000-c11
+@@ 47 4
+@@ 55 1
+l 225.98 135.62 374.64 = valor1textoinventado
+@@ 71 2
+o path 97.46 147.99 97.94 298.13
+o path = 298.13 = 298.61
+@@ 75 2
+o path 197.45 147.99 197.93 298.13
+o path = 298.13 = 298.61
+@@ 78 2
+o path 497.5 147.99 497.98 298.13
+o path = 298.13 = 298.61
+
+=== ftnb-six-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml < ftnb-n6f43-c11
+@@ 219 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">enchimento 44 Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < ftnb-n3f50-c11
+@@ 47 6
+@@ 55 1
+l 258.26 = 141.25 = DepoisHxg
+@@ 62 0
+l 180.86 = 150.49 = celula4Hxg
+l 193.46 = 151.84 = segue4Hxg
+l 206.66 = 150.49 = celula5Hxg
+l 219.26 = 151.84 = segue5Hxg
+l 232.46 = 150.49 = celula6Hxg
+l 245.06 = 151.84 = segue6Hxg
+@@ 78 1
+o path 510.1 = 510.58 =
+o path 84.98 170.06 85.46 170.54
+@+ 75 2
+o path 84.98 170.54 85.46 195.86
+o path 510.1 = 510.58 =
+o path 84.98 195.86 85.46 196.34
+@+ 75 2
+o path 84.98 196.34 85.46 221.66
+o path 510.1 = 510.58 =
+o path 84.98 221.66 85.46 222.14
+@+ 75 2
+o path 84.98 222.14 85.46 247.46
+o path = 247.46 = 247.94
+@@ 81 2
+o path 510.1 222.14 510.58 247.46
+o path = 247.46 = 247.94
+
+=== ftnb-tall-c11-sem
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < ftnb-six-c11
+@@ 342 0
+@+ 325 7
+<w:t xml:space="preserve">celula 7 Hxg</w:t>
+@+ 346 4
+<w:t xml:space="preserve">segue 7 Hxg</w:t>
+@+ 321 11
+<w:t xml:space="preserve">celula 8 Hxg</w:t>
+@+ 346 4
+<w:t xml:space="preserve">segue 8 Hxg</w:t>
+@+ 338 4
+--- !office < ftnb-r0b-c11-sem
+@@ 47 10
+l 660.1 90.62 150.49 = celula1Hxg
+l 672.7 = 151.84 = segue1Hxg
+l 685.9 = 150.49 = celula2Hxg
+l 698.5 = 151.84 = segue2Hxg
+l 711.7 = 150.49 = celula3Hxg
+l 724.3 = 151.84 = segue3Hxg
+l 737.5 = 150.49 = celula4Hxg
+l 750.1 = 151.84 = segue4Hxg
+l 763.3 = 150.49 = celula5Hxg
+o path 84.98 649.3 85.46 649.78
+@@ 61 2
+o path 84.98 649.78 85.46 675.1
+o path 510.1 = 510.58 =
+o path 84.98 675.1 85.46 675.58
+@+ 89 2
+o path 84.98 675.58 85.46 700.9
+o path 510.1 = 510.58 =
+o path 84.98 700.9 85.46 701.38
+@+ 89 2
+o path 84.98 701.38 85.46 726.7
+o path 510.1 = 510.58 =
+o path 84.98 726.7 85.46 727.18
+@+ 89 2
+o path 84.98 727.18 85.46 752.5
+o path 510.1 = 510.58 =
+o path 84.98 752.5 85.46 752.98
+@+ 89 2
+o path 84.98 752.98 85.46 765.58
+o path = 765.58 = 766.06
+@@ 65 2
+o path 510.1 752.98 510.58 765.58
+o path = 765.58 = 766.06
+@@ 69 7
+l 172.22 85.1 140.77 = ancoraHxg
+l 184.94 = 141.25 = DepoisHxg
+l 81.72 90.62 151.84 = segue5Hxg
+l 94.82 = 150.49 = celula6Hxg
+l 107.54 = 151.84 = segue6Hxg
+l 120.62 = 150.49 = celula7Hxg
+l 133.34 = 151.84 = segue7Hxg
+l 146.42 = 150.49 = celula8Hxg
+l 159.14 = 151.84 = segue8Hxg
+@@ 92 1
+o path 510.1 = 510.58 =
+o path 84.98 135.62 85.46 136.1
+@+ 89 2
+o path 84.98 136.1 85.46 161.42
+o path = 161.42 = 161.9
+@@ 95 2
+o path 510.1 136.1 510.58 161.42
+o path = 161.42 = 161.9
+
+=== ftnb-tall-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c11
+--- word/document.xml = ftnb-tall-c11-sem
+--- !office < ftnb-six-c11
+@@ 49 1
+l 309.89 = 141.25 = DepoisHxg
+@@ 62 0
+l 258.26 = 150.49 = celula7Hxg
+l 270.89 = 151.84 = segue7Hxg
+l 284.09 = 150.49 = celula8Hxg
+l 296.69 = 151.84 = segue8Hxg
+@@ 93 1
+o path 510.1 = 510.58 =
+o path 84.98 247.46 85.46 247.94
+@+ 90 2
+o path 84.98 247.95 85.46 273.29
+o path 510.1 = 510.58 =
+o path 84.98 273.29 85.46 273.77
+@+ 90 2
+o path 84.98 273.77 85.46 299.09
+o path = 299.09 = 299.57
+@@ 96 2
+o path 510.1 273.77 510.58 299.09
+o path = 299.09 = 299.57
+
+=== ftnb-tall-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48-c14
+--- word/document.xml = ftnb-tall-c11-sem
+--- !office = ftnb-tall-c11
+
+=== ftnb-tall
+@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = ftnb-min48
+--- word/document.xml = ftnb-tall-c11-sem
+--- !office < ftnb-r0b
+@@ 47 10
+l 660.1 90.62 150.49 = celula1Hxg
+l 672.7 = 151.84 = segue1Hxg
+l 685.9 = 150.49 = celula2Hxg
+l 698.5 = 151.84 = segue2Hxg
+l 711.7 = 150.49 = celula3Hxg
+l 724.3 = 151.84 = segue3Hxg
+l 737.5 = 150.49 = celula4Hxg
+l 750.1 = 151.84 = segue4Hxg
+l 763.3 = 150.49 = celula5Hxg
+o path 84.86 649.3 85.34 649.78
+@@ 61 2
+o path 84.86 649.78 85.34 675.1
+o path 509.98 = 510.46 =
+o path 84.86 675.1 85.34 675.58
+@+ 89 2
+o path 84.86 675.58 85.34 700.9
+o path 509.98 = 510.46 =
+o path 84.86 700.9 85.34 701.38
+@+ 89 2
+o path 84.86 701.38 85.34 726.7
+o path 509.98 = 510.46 =
+o path 84.86 726.7 85.34 727.18
+@+ 89 2
+o path 84.86 727.18 85.34 752.5
+o path 509.98 = 510.46 =
+o path 84.86 752.5 85.34 752.98
+@+ 89 2
+o path 84.86 752.98 85.34 765.58
+o path = 765.58 = 766.06
+@@ 65 2
+o path 509.98 752.98 510.46 765.58
+o path = 765.58 = 766.06
+@@ 69 7
+l 172.22 85.1 140.77 = ancoraHxg
+l 184.94 = 141.25 = DepoisHxg
+l 81.72 90.62 151.84 = segue5Hxg
+l 94.82 = 150.49 = celula6Hxg
+l 107.54 = 151.84 = segue6Hxg
+l 120.62 = 150.49 = celula7Hxg
+l 133.34 = 151.84 = segue7Hxg
+l 146.42 = 150.49 = celula8Hxg
+l 159.14 = 151.84 = segue8Hxg
+@@ 92 1
+o path 509.98 = 510.46 =
+o path 84.86 135.62 85.34 136.1
+@+ 89 2
+o path 84.86 136.1 85.34 161.42
+o path = 161.42 = 161.9
+@@ 95 2
+o path 509.98 136.1 510.46 161.42
+o path = 161.42 = 161.9

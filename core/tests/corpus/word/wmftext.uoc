@@ -1,0 +1,70 @@
+uo-corpus 1
+
+=== wt-vml-pos
+@ why engine: the text of a metafile is drawn 1 pt narrower
+--- word/media/image1.wmf : base64
+183GmgAAAAAAAGAJ6ANgCQAAAAD5VAEACQAAA9UAAAADACAAAAAAAAUAAAALAgAAAAAFAAAADALoA2AJBAAAAC4BGAAIAAAA+gIAAAwAAAAAAAAABAAA
+AC0BAAAFAAAAFAL0ARQFBQAAABMC9AGYCBwAAAD7AoD+AAAAAAAAkAEBAAAAAAAAAFRpbWVzIE5ldyBSb21hbgAAAAAAAAAAAAAAAAAAAAAAHAAAAPsC
+gP4AAAAAAACQAQAAAAIAAAAAU3ltYm9sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAALQEBAAkAAAAyCpABqgUDAAAAYWJjAAgAAAAyCoQD3AUC
+AAAAZGUIAAAAMgpsAjwAAQAAAFEACAAAADIKbAJ8AQEAAAA9AAgAAAAyCmwCvAICAAAAUnMEAAAALQECAAgAAAAyCmwCTAQBAAAAtAAEAAAA8AEBABwA
+AAD7AhD/AAAAAAAAvAIAAAAAAAAAAEFyaWFsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAC0BAQAEAAAA8AECAAQAAAAuAQAACAAAACEFBABU
+b3BvHgBABgMAAAAAAA==
+--- [Content_Types].xml < @[Content_Types].xml-8
+@@ 5 1
+<Default Extension="wmf" ContentType="image/x-wmf"/>
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 5 2
+<Relationship Id="rIdImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.wmf"/>
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 411
+<w:t xml:space="preserve">Antes da figura</w:t>
+@@ 425 5
+@@ 432 2
+<w:position w:val="-12"/>
+@@ 435 1
+<w:t xml:space="preserve">Linha</w:t>
+@@ 437 7
+@@ 445 5
+<w:pict>
+<v:shape id="_x0000_i1025" type="#_x0000_t75" style="width:72pt;height:30pt">
+<v:imagedata r:id="rIdImg1" o:title=""/>
+</v:shape>
+</w:pict>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve"> depois da figura</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim do teste</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 158.78 11.04 Antesdafigura
+l 119.54 = 111.54 = Linha
+l 95.54 155.55 172.96 11.62 abc i
+l 110.51 157.06 168.31 = de i
+l 102.12 113.81 150.8 = Q=Rs• 4i
+l 91.13 160.07 177.5 7.26 Topo b
+l 113.54 187.13 265.03 11.04 depoisdafigura
+l 132.14 85.1 145.24 = Fimdoteste
+o form 113.81 84.45 178.46 113 112.01:83.56:184.01:113.56
+
+=== wt-vml
+@ why engine: the text of a metafile is drawn 1 pt narrower
+--- word/media/image1.wmf = wt-vml-pos
+--- [Content_Types].xml = wt-vml-pos
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = wt-vml-pos
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < wt-vml-pos
+@@ 11 3
+--- !office < wt-vml-pos
+@@ 4 1
+l 113.54 = 111.54 = Linha
+@@ 10 1
+l 126.14 85.1 145.24 = Fimdoteste

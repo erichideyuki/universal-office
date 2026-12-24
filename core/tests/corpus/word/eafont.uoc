@@ -1,0 +1,271 @@
+uo-corpus 1
+
+=== ea-arial-10-240
+@ needs-font MS Gothic, MS Mincho, MS UI Gothic, Malgun Gothic, Microsoft YaHei, Segoe UI Symbol, SimSun, Yu Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-30
+@@ 7 2
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Inicio Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic" w:hint="eastAsia"/>
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">☐</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Caixa MS Gothic Hxg</w:t>
+@+ 7 4
+<w:t xml:space="preserve">Texto Hxg </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic"/>
+@+ 13 3
+<w:t xml:space="preserve">Latino</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Hxg</w:t>
+@+ 20 4
+<w:t xml:space="preserve">Normal Hxg</w:t>
+@+ 7 5
+<w:rFonts w:ascii="MS Mincho" w:eastAsia="MS Mincho" w:hAnsi="MS Mincho" w:hint="eastAsia"/>
+@+ 13 6
+<w:t xml:space="preserve"> Caixa MS Mincho Hxg</w:t>
+@+ 20 8
+<w:rFonts w:ascii="MS Mincho" w:eastAsia="MS Mincho" w:hAnsi="MS Mincho"/>
+@+ 29 17
+<w:rFonts w:ascii="SimSun" w:eastAsia="SimSun" w:hAnsi="SimSun" w:hint="eastAsia"/>
+@+ 47 6
+<w:t xml:space="preserve"> Caixa SimSun Hxg</w:t>
+@+ 54 8
+<w:rFonts w:ascii="SimSun" w:eastAsia="SimSun" w:hAnsi="SimSun"/>
+@+ 63 17
+<w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic" w:hint="eastAsia"/>
+@+ 81 6
+<w:t xml:space="preserve"> Caixa Yu Gothic Hxg</w:t>
+@+ 88 8
+<w:rFonts w:ascii="Yu Gothic" w:eastAsia="Yu Gothic" w:hAnsi="Yu Gothic"/>
+@+ 97 17
+<w:rFonts w:ascii="Malgun Gothic" w:eastAsia="Malgun Gothic" w:hAnsi="Malgun Gothic" w:hint="eastAsia"/>
+@+ 115 6
+<w:t xml:space="preserve"> Caixa Malgun Gothic Hxg</w:t>
+@+ 122 8
+<w:rFonts w:ascii="Malgun Gothic" w:eastAsia="Malgun Gothic" w:hAnsi="Malgun Gothic"/>
+@+ 131 17
+<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei" w:hint="eastAsia"/>
+@+ 149 6
+<w:t xml:space="preserve"> Caixa Microsoft YaHei Hxg</w:t>
+@+ 156 8
+<w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>
+@+ 165 17
+<w:rFonts w:ascii="MS UI Gothic" w:eastAsia="MS UI Gothic" w:hAnsi="MS UI Gothic" w:hint="eastAsia"/>
+@+ 183 6
+<w:t xml:space="preserve"> Caixa MS UI Gothic Hxg</w:t>
+@+ 190 8
+<w:rFonts w:ascii="MS UI Gothic" w:eastAsia="MS UI Gothic" w:hAnsi="MS UI Gothic"/>
+@+ 199 14
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 128.22 9.96 InicioHxg
+l 100.46 = 192.62 = ☐CaixaMSGothicHxg
+l 121.46 = 183.44 = TextoHxgLatinoHxg
+l 141.62 = 137.11 = NormalHxg
+l 161.9 = 195.98 = ☐CaixaMSMinchoHxg
+l 182.9 = 183.44 = TextoHxgLatinoHxg
+l 203.06 = 137.11 = NormalHxg
+l 224.06 = 179.56 = ☐CaixaSimSunHxg
+l 244.58 = 183.44 = TextoHxgLatinoHxg
+l 264.89 = 137.11 = NormalHxg
+l 285.89 = 188.44 = ☐CaixaYuGothicHxg
+l 308.09 = 182.36 = TextoHxgLatinoHxg
+l 330.41 = 137.11 = NormalHxg
+l 351.41 = 209.17 = ☐CaixaMalgunGothicHxg
+l 374.69 = 180.92 = TextoHxgLatinoHxg
+l 396.53 = 137.11 = NormalHxg
+l 417.41 = 215.26 = ☐CaixaMicrosoftYaHeiHxg
+l 440.59 = 182.84 = TextoHxgLatinoHxg
+l 462.55 = 137.11 = NormalHxg
+l 482.71 = 205.47 = ☐CaixaMSUIGothicHxg
+l 503.71 = 179.12 = TextoHxgLatinoHxg
+l 523.99 = 137.11 = NormalHxg
+
+=== ea-calibri-11-259
+@ needs-font MS Gothic, MS Mincho, MS UI Gothic, Malgun Gothic, Microsoft YaHei, Segoe UI Symbol, SimSun, Yu Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ea-arial-10-240
+@@ 13 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 29 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 47 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 63 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 81 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 97 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 115 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 131 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 149 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 165 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 183 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 199 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 217 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 233 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 128.25 11.04 InicioHxg
+l 104.54 = 190.16 = ☐CaixaMSGothicHxg
+l 127.94 = 184.04 = TextoHxgLatinoHxg
+l 150.62 = 137.48 = NormalHxg
+l 173.78 = 194.72 = ☐CaixaMSMinchoHxg
+l 197.18 = 184.04 = TextoHxgLatinoHxg
+l 219.86 = 137.48 = NormalHxg
+l 243.86 = 175.28 = ☐CaixaSimSunHxg
+l 267.05 = 184.04 = TextoHxgLatinoHxg
+l 289.73 = 137.48 = NormalHxg
+l 313.73 = 185.35 = ☐CaixaYuGothicHxg
+l 338.81 = 183.08 = TextoHxgLatinoHxg
+l 364.13 = 137.48 = NormalHxg
+l 388.01 = 208.06 = ☐CaixaMalgunGothicHxg
+l 414.41 = 181.52 = TextoHxgLatinoHxg
+l 439.13 = 137.48 = NormalHxg
+l 463.03 = 213.52 = ☐CaixaMicrosoftYaHeiHxg
+l 488.95 = 183.56 = TextoHxgLatinoHxg
+l 513.91 = 137.48 = NormalHxg
+l 537.19 = 202.51 = ☐CaixaMSUIGothicHxg
+l 560.59 = 179.48 = TextoHxgLatinoHxg
+l 583.27 = 137.48 = NormalHxg
+
+=== ea-calibri-12-240
+@ needs-font MS Gothic, MS Mincho, MS UI Gothic, Malgun Gothic, Microsoft YaHei, Segoe UI Symbol, SimSun, Yu Gothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < ea-arial-10-240
+@@ 6 3
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ea-calibri-11-259
+@@ 13 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 29 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 47 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 63 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 81 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 97 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 115 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 131 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 149 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 165 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 183 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 199 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 217 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+@@ 233 2
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 132.02 12 InicioHxg
+l 105.62 = 199.54 = ☐CaixaMSGothicHxg
+l 129.26 = 193 = TextoHxgLatinoHxg
+l 152.06 = 142.21 = NormalHxg
+l 175.46 = 204.59 = ☐CaixaMSMinchoHxg
+l 198.98 = 193 = TextoHxgLatinoHxg
+l 221.78 = 142.21 = NormalHxg
+l 246.02 = 183.36 = ☐CaixaSimSunHxg
+l 269.33 = 193 = TextoHxgLatinoHxg
+l 292.25 = 142.21 = NormalHxg
+l 316.49 = 194.27 = ☐CaixaYuGothicHxg
+l 341.81 = 191.8 = TextoHxgLatinoHxg
+l 367.13 = 142.21 = NormalHxg
+l 391.37 = 219.1 = ☐CaixaMalgunGothicHxg
+l 418.01 = 190.12 = TextoHxgLatinoHxg
+l 442.75 = 142.21 = NormalHxg
+l 466.87 = 225.1 = ☐CaixaMicrosoftYaHeiHxg
+l 493.27 = 192.4 = TextoHxgLatinoHxg
+l 518.11 = 142.21 = NormalHxg
+l 541.51 = 212.98 = ☐CaixaMSUIGothicHxg
+l 565.03 = 187.96 = TextoHxgLatinoHxg
+l 587.95 = 142.21 = NormalHxg

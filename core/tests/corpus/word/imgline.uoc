@@ -1,0 +1,317 @@
+uo-corpus 1
+
+=== il-l240-22-both
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 383
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 398 5
+@@ 407 8
+@@ 421 1
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="2540000" cy="1524000"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2540000" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+@@ 440 5
+@@ 449 8
+@@ 463 1
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="2540000" cy="1524000"/>
+<wp:docPr id="1" name="img1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="img1"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2540000" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Fim Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 213.86 = 141.25 = DepoisHxg
+l 346.49 = 125.4 = FimHxg
+o image 85.05 83.5 285.05 203.5
+o image = 216.15 = 336.15
+
+=== il-l240-22-mark
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < il-l240-22-both
+@@ 17 4
+@@ 67 4
+--- !office = il-l240-22-both
+
+=== il-l240-22-run
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < il-l240-22-both
+@@ 10 6
+@@ 60 6
+--- !office = il-l240-22-both
+
+=== il-l240-44-both
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < il-l240-22-both
+@@ 12 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 18 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 62 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+@@ 68 2
+<w:sz w:val="44"/>
+<w:szCs w:val="44"/>
+--- !office = il-l240-22-both
+
+=== il-l240-44-mark
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < il-l240-44-both
+@@ 17 4
+@@ 67 4
+--- !office = il-l240-22-both
+
+=== il-l240-44-run
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < il-l240-44-both
+@@ 10 6
+@@ 60 6
+--- !office = il-l240-22-both
+
+=== il-l240-72-both
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < il-l240-44-both
+@@ 12 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 18 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 62 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+@@ 68 2
+<w:sz w:val="72"/>
+<w:szCs w:val="72"/>
+--- !office = il-l240-22-both
+
+=== il-l240-72-mark
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < il-l240-72-both
+@@ 17 4
+@@ 67 4
+--- !office = il-l240-22-both
+
+=== il-l240-72-run
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < il-l240-72-both
+@@ 10 6
+@@ 60 6
+--- !office = il-l240-22-both
+
+=== il-l259-22-both
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-22-both
+--- !office < il-l240-22-both
+@@ 4 4
+l 231.86 = 141.25 = DepoisHxg
+l 382.49 = 125.4 = FimHxg
+o image 85.05 92.5 285.05 212.5
+o image = 243.15 = 363.15
+
+=== il-l259-22-mark
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-22-mark
+--- !office = il-l259-22-both
+
+=== il-l259-22-run
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-22-run
+--- !office = il-l259-22-both
+
+=== il-l259-44-both
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-44-both
+--- !office < il-l259-22-both
+@@ 4 2
+l 232.82 = 141.25 = DepoisHxg
+l 384.53 = 125.4 = FimHxg
+@@ 7 1
+o image = 244.15 = 364.15
+
+=== il-l259-44-mark
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-44-mark
+--- !office = il-l259-22-both
+
+=== il-l259-44-run
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-44-run
+--- !office = il-l259-44-both
+
+=== il-l259-72-both
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-72-both
+--- !office < il-l259-44-both
+@@ 4 2
+l 234.14 = 141.25 = DepoisHxg
+l 387.05 = 125.4 = FimHxg
+@@ 7 1
+o image = 245.43 = 365.43
+
+=== il-l259-72-mark
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-72-mark
+--- !office = il-l259-22-both
+
+=== il-l259-72-run
+--- word/media/image1.png = il-l240-22-both
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-9
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = il-l240-72-run
+--- !office = il-l259-72-both

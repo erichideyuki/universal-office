@@ -1,0 +1,132 @@
+uo-corpus 1
+
+=== hfc-far
+--- word/footerdefault.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:tbl>
+<w:tblPr>
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="page" w:tblpX="637" w:tblpY="1737"/>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="3000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Codigo Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">XY097</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 21 6
+<w:t xml:space="preserve">Edicao Hxg</w:t>
+@+ 28 4
+<w:t xml:space="preserve">Primeira</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+</w:p>
+</w:ftr>
+--- word/_rels/footerdefault.xml.rels < @footerdefault.xml.rels-1
+@@ 3 1
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 1
+<w:t xml:space="preserve">Corpo 1 Hxg</w:t>
+@@ 10 12
+@@ 23 1
+<w:t xml:space="preserve">Corpo 2 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">Corpo 3 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">Corpo 4 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">Corpo 5 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">Corpo 6 Hxg</w:t>
+@@ 63 1
+<w:footerReference w:type="default" r:id="rId_footer_default"/>
+@@ 65 2
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1084" w:left="1701" w:header="708" w:footer="15" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 830.64 37.44 78.78 8.04 CodigoHxg
+l 839.88 = 61.1 = XY097
+l 830.64 187.49 227.98 = EdicaoHxg
+l 839.88 = 217.07 = Primeira
+l 78.36 85.1 129.56 = Corpo1Hxg
+l 87.62 = = = Corpo2Hxg
+l 96.74 = = = Corpo3Hxg
+l 105.98 = = = Corpo4Hxg
+l 115.22 = = = Corpo5Hxg
+l 124.34 = = = Corpo6Hxg
+o path 31.8 822.6 32.28 823.08
+o path = = = =
+o path 32.28 = 181.82 =
+o path 181.82 = 182.3 =
+o path 182.3 = 331.87 =
+o path 331.87 = 332.35 =
+o path = = = =
+o path 31.8 823.08 32.28 841.56
+o path = 841.56 = 842.04
+@+ 14 2
+o path 181.82 823.08 182.3 841.56
+o path = 841.56 = 842.04
+o path 182.3 = 331.87 =
+o path 331.87 823.08 332.35 841.56
+@+ 21 2
+
+=== hfc-mid
+--- word/footerdefault.xml < hfc-far
+@@ 5 1
+<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="page" w:tblpX="637" w:tblpY="600"/>
+--- word/_rels/footerdefault.xml.rels = hfc-far
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hfc-far
+--- !office = hfc-far
+
+=== hfc-near
+--- word/footerdefault.xml = hfc-far
+--- word/_rels/footerdefault.xml.rels = hfc-far
+--- [Content_Types].xml = @[Content_Types].xml-4
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-6
+--- word/styles.xml = @styles.xml-28
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hfc-far
+@@ 37 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1084" w:left="1701" w:header="708" w:footer="600" w:gutter="0"/>
+--- !office = hfc-far

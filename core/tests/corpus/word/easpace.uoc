@@ -1,0 +1,197 @@
+uo-corpus 1
+
+=== eas-a-sp-noft
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 439
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 454 3
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 460 2
+<w:rFonts w:ascii="Arial Unicode MS" w:eastAsia="Arial Unicode MS" w:hAnsi="Arial Unicode MS" w:cs="Arial Unicode MS"/>
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+@@ 463 1
+<w:t xml:space="preserve"> </w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 112.82 = 141.25 = DepoisHxg
+
+=== eas-a-sp
+--- word/fontTable.xml < @fontTable.xml-2
+@@ 3 1
+<w:font w:name="Arial Unicode MS">
+<w:altName w:val="Yu Gothic"/>
+<w:panose1 w:val="020B0604020202020204"/>
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = eas-a-sp-noft
+--- !office = eas-a-sp-noft
+
+=== eas-a-txt-noft
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eas-a-sp-noft
+@@ 19 1
+<w:t xml:space="preserve">Hxg</w:t>
+--- !office < eas-a-sp-noft
+@@ 4 1
+l 95.78 = 107.28 12.96 Hxg
+l 116.3 = 141.25 11.04 DepoisHxg
+
+=== eas-a-txt
+@ needs-font Yu Gothic
+--- word/fontTable.xml = eas-a-sp
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = eas-a-txt-noft
+--- !office < eas-a-txt-noft
+@@ 4 2
+l 98.9 = 107.69 12.96 Hxg
+l 126.5 = 141.25 11.04 DepoisHxg
+
+=== eas-c-sp-noft
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eas-a-sp-noft
+@@ 15 1
+<w:rFonts w:ascii="Arial" w:eastAsia="Arial Unicode MS" w:hAnsi="Arial" w:cs="Arial"/>
+--- !office = eas-a-sp-noft
+
+=== eas-c-sp
+--- word/fontTable.xml = eas-a-sp
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = eas-c-sp-noft
+--- !office = eas-a-sp-noft
+
+=== eas-c-txt-noft
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eas-c-sp-noft
+@@ 19 1
+<w:t xml:space="preserve">Hxg</w:t>
+--- !office = eas-a-txt-noft
+
+=== eas-c-txt
+--- word/fontTable.xml = eas-a-sp
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = eas-c-txt-noft
+--- !office = eas-a-txt-noft
+
+=== eas-d-sp-noft
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eas-c-sp-noft
+@@ 15 1
+<w:rFonts w:ascii="Arial" w:eastAsia="Yu Gothic" w:hAnsi="Arial" w:cs="Arial"/>
+--- !office = eas-a-sp-noft
+
+=== eas-d-sp
+--- word/fontTable.xml = eas-a-sp
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = eas-d-sp-noft
+--- !office = eas-a-sp-noft
+
+=== eas-d-txt-noft
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eas-d-sp-noft
+@@ 19 1
+<w:t xml:space="preserve">Hxg</w:t>
+--- !office = eas-a-txt-noft
+
+=== eas-d-txt
+--- word/fontTable.xml = eas-a-sp
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = eas-d-txt-noft
+--- !office = eas-a-txt-noft
+
+=== eas-e-sp-noft
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eas-d-sp-noft
+@@ 15 1
+<w:rFonts w:ascii="Arial Unicode MS" w:eastAsia="Arial" w:hAnsi="Arial Unicode MS" w:cs="Arial Unicode MS"/>
+--- !office = eas-a-sp-noft
+
+=== eas-e-sp
+--- word/fontTable.xml = eas-a-sp
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = eas-e-sp-noft
+--- !office = eas-a-sp-noft
+
+=== eas-e-txt-noft
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < eas-e-sp-noft
+@@ 19 1
+<w:t xml:space="preserve">Hxg</w:t>
+--- !office = eas-a-txt-noft
+
+=== eas-e-txt
+@ needs-font Yu Gothic
+--- word/fontTable.xml = eas-a-sp
+--- [Content_Types].xml = @[Content_Types].xml-5
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-5
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = eas-e-txt-noft
+--- !office = eas-a-txt

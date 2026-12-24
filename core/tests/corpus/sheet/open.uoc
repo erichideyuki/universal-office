@@ -1,0 +1,990 @@
+uo-corpus 1
+
+=== sh1-other-row
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml < @[Content_Types].xml-9
+@@ 5 4
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<fileVersion appName="xl" lastEdited="7" lowestEdited="7" rupBuild="27425"/>
+<workbookPr/>
+<sheets>
+<sheet name="Plan1" sheetId="1" r:id="rId1"/>
+</sheets>
+<calcPr calcId="191029" fullCalcOnLoad="1"/>
+</workbook>
+--- xl/_rels/workbook.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>
+--- xl/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="2">
+<font>
+<sz val="11"/>
+<name val="Calibri"/>
+</font>
+<font>
+<b/>
+@+ 5 3
+</fonts>
+<fills count="2">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+</fills>
+<borders count="1">
+<border>
+<left/>
+<right/>
+<top/>
+<bottom/>
+<diagonal/>
+</border>
+</borders>
+<cellStyleXfs count="1">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+</cellStyleXfs>
+<cellXfs count="2">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+</cellXfs>
+<cellStyles count="1">
+<cellStyle name="Normal" xfId="0" builtinId="0"/>
+</cellStyles>
+</styleSheet>
+--- xl/worksheets/sheet1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetData>
+<row r="3">
+<c r="A3">
+<v>1</v>
+</c>
+<c r="B5">
+<v>7</v>
+</c>
+</row>
+<row r="20">
+<c r="A20">
+<f>B3</f>
+</c>
+<c r="B20">
+<f>B5</f>
+</c>
+<c r="C20">
+<f>SUM(A1:Z9)</f>
+</c>
+<c r="D20">
+<f>COUNT(A3:Z3)</f>
+</c>
+<c r="E20">
+<f>COUNT(A5:Z5)</f>
+</c>
+</row>
+</sheetData>
+</worksheet>
+--- !steps
+> open
+A3	1	f:	t:1
+A20	0	f:=B3	t:0
+B20	0	f:=B5	t:0
+C20	1	f:=SUM(A1:Z9)	t:1
+D20	1	f:=COUNT(A3:Z3)	t:1
+E20	0	f:=COUNT(A5:Z5)	t:0
+--- !saved
+row 3
+A3		1
+row 20
+A20		=B3
+B20		=B5
+C20		=SUM(A1:Z9)
+D20		=COUNT(A3:Z3)
+E20		=COUNT(A5:Z5)
+
+=== sh1-earlier-row
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-other-row
+@@ 4 5
+<row r="5">
+<c r="B3">
+@@ 21 6
+--- !steps < sh1-other-row
+@@ 2 1
+@@ 5 3
+C20	0	f:=SUM(A1:Z9)	t:0
+--- !saved < sh1-other-row
+@@ 1 2
+@@ 7 2
+
+=== sh1-collide
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-other-row
+@@ 5 3
+@@ 12 0
+<row r="5">
+<c r="B5">
+<v>8</v>
+</c>
+</row>
+@@ 21 6
+--- !steps
+> open
+B5	8	f:	t:8
+A20	0	f:=B3	t:0
+B20	8	f:=B5	t:8
+C20	8	f:=SUM(A1:Z9)	t:8
+--- !saved < sh1-earlier-row
+@@ 1 0
+row 5
+B5		8
+
+=== sh1-collide-later
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-collide
+@@ 5 2
+<c r="B3">
+<v>1</v>
+@@ 10 1
+<c r="B3">
+--- !steps < sh1-other-row
+@@ 2 2
+B3	1	f:	t:1
+A20	1	f:=B3	t:1
+@@ 6 2
+--- !saved < sh1-collide
+@@ 1 2
+row 3
+B3		1
+
+=== sh1-noref-after-other
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-collide
+@@ 8 3
+<c>
+@@ 22 0
+<f>C3</f>
+</c>
+<c r="D20">
+<f>C5</f>
+</c>
+<c r="E20">
+--- !steps
+> open
+C3	8	f:	t:8
+A20	0	f:=B3	t:0
+B20	0	f:=B5	t:0
+C20	8	f:=C3	t:8
+D20	0	f:=C5	t:0
+E20	8	f:=SUM(A1:Z9)	t:8
+--- !saved < sh1-collide-later
+@@ 2 1
+C3		8
+@@ 6 1
+C20		=C3
+D20		=C5
+E20		=SUM(A1:Z9)
+
+=== sh1-noref-cells
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-noref-after-other
+@@ 5 2
+<c r="A3">
+<v>1</v>
+@@ 9 1
+<v>2</v>
+@@ 11 0
+<c r="E3">
+<v>5</v>
+</c>
+<c>
+<v>6</v>
+</c>
+@@ 14 1
+<f>A3</f>
+@@ 17 1
+<f>B3</f>
+@@ 20 1
+<f>E3</f>
+@@ 23 1
+<f>F3</f>
+--- !steps
+> open
+A3	1	f:	t:1
+B3	2	f:	t:2
+E3	5	f:	t:5
+F3	6	f:	t:6
+A20	1	f:=A3	t:1
+B20	2	f:=B3	t:2
+C20	5	f:=E3	t:5
+D20	6	f:=F3	t:6
+E20	14	f:=SUM(A1:Z9)	t:14
+--- !saved
+row 3
+A3		1
+B3		2
+E3		5
+F3		6
+row 20
+A20		=A3
+B20		=B3
+C20		=E3
+D20		=F3
+E20		=SUM(A1:Z9)
+
+=== sh1-noref-rows
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-noref-cells
+@@ 4 2
+<row r="2">
+<c r="A2">
+@@ 8 1
+</row>
+<row>
+<c r="A3">
+@@ 11 3
+</row>
+<row>
+@@ 15 1
+<v>3</v>
+@@ 20 1
+<f>A2</f>
+@@ 23 1
+<f>A3</f>
+@@ 26 1
+<f>A4</f>
+@@ 29 3
+--- !steps
+> open
+A2	1	f:	t:1
+A3	2	f:	t:2
+A4	3	f:	t:3
+A20	1	f:=A2	t:1
+B20	2	f:=A3	t:2
+C20	3	f:=A4	t:3
+D20	6	f:=SUM(A1:Z9)	t:6
+--- !saved
+row 2
+A2		1
+row 3
+A3		2
+row 4
+A4		3
+row 20
+A20		=A2
+B20		=A3
+C20		=A4
+D20		=SUM(A1:Z9)
+
+=== sh1-noref-row-first
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-collide-later
+@@ 4 2
+<row>
+<c>
+@@ 9 3
+<row>
+<c>
+<v>2</v>
+@@ 16 1
+<f>A1</f>
+@@ 19 1
+<f>A2</f>
+--- !steps
+> open
+A1	1	f:	t:1
+A2	2	f:	t:2
+A20	1	f:=A1	t:1
+B20	2	f:=A2	t:2
+C20	3	f:=SUM(A1:Z9)	t:3
+--- !saved
+row 1
+A1		1
+row 2
+A2		2
+row 20
+A20		=A1
+B20		=A2
+C20		=SUM(A1:Z9)
+
+=== sh1-cells-out-of-order
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-noref-cells
+@@ 5 0
+<c r="C3">
+<v>3</v>
+</c>
+@@ 8 9
+@@ 23 1
+<f>C3</f>
+@@ 26 6
+--- !steps < sh1-noref-row-first
+@@ 2 4
+C3	3	f:	t:3
+A20	0	f:=A3	t:0
+B20	3	f:=C3	t:3
+--- !saved < sh1-collide-later
+@@ 2 1
+C3		3
+@@ 4 2
+A20		=A3
+B20		=C3
+
+=== sh1-rows-out-of-order
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-cells-out-of-order
+@@ 4 3
+<row r="5">
+<c r="A5">
+<v>5</v>
+@@ 8 0
+</row>
+<row r="3">
+@@ 9 1
+<v>3</v>
+@@ 17 1
+<f>A5</f>
+--- !steps
+> open
+A5	5	f:	t:5
+A20	0	f:=A3	t:0
+B20	5	f:=A5	t:5
+C20	5	f:=SUM(A1:Z9)	t:5
+--- !saved < sh1-cells-out-of-order
+@@ 1 2
+row 5
+A5		5
+@@ 5 1
+B20		=A5
+
+=== sh1-bad-ref
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-noref-cells
+@@ 8 1
+<c r="zz">
+@@ 11 6
+@@ 26 6
+--- !steps < sh1-noref-cells
+@@ 4 2
+@@ 8 3
+C20	3	f:=SUM(A1:Z9)	t:3
+--- !saved < sh1-noref-cells
+@@ 4 2
+@@ 9 3
+C20		=SUM(A1:Z9)
+
+=== sh7-dup-row-adjacent
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-noref-cells
+@@ 8 1
+<c r="B3">
+@@ 11 2
+</row>
+<row r="3">
+<c r="B3">
+<v>20</v>
+@@ 14 2
+<c r="C3">
+<v>30</v>
+@@ 26 1
+<f>C3</f>
+@@ 29 4
+<f>SUM(A3:Z3)</f>
+--- !steps
+> open
+A3	1	f:	t:1
+B3	20	f:	t:20
+C3	30	f:	t:30
+A20	1	f:=A3	t:1
+B20	20	f:=B3	t:20
+C20	30	f:=C3	t:30
+D20	51	f:=SUM(A3:Z3)	t:51
+--- !saved < sh1-bad-ref
+@@ 3 1
+B3		20
+C3		30
+@@ 7 1
+C20		=C3
+D20		=SUM(A3:Z3)
+
+=== sh7-dup-row-apart
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh7-dup-row-adjacent
+@@ 12 0
+<row r="4">
+<c r="A4">
+<v>4</v>
+</c>
+</row>
+@@ 31 0
+<f>A4</f>
+</c>
+<c r="E20">
+--- !steps < sh1-bad-ref
+@@ 4 0
+A4	4	f:	t:4
+@@ 6 1
+C20	0	f:=C3	t:0
+D20	4	f:=A4	t:4
+E20	3	f:=SUM(A3:Z3)	t:3
+--- !saved < sh7-dup-row-adjacent
+@@ 3 2
+B3		2
+row 4
+A4		4
+@@ 9 1
+D20		=A4
+E20		=SUM(A3:Z3)
+
+=== sh7-dup-cell
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh7-dup-row-apart
+@@ 5 3
+@@ 11 7
+@@ 21 3
+@@ 27 3
+@@ 32 7
+<c r="B20">
+--- !steps
+> open
+B3	2	f:	t:2
+A20	2	f:=B3	t:2
+B20	2	f:=SUM(A3:Z3)	t:2
+--- !saved
+row 3
+B3		2
+row 20
+A20		=B3
+B20		=SUM(A3:Z3)
+
+=== sh7-dup-row-attrs
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh7-dup-row-apart
+@@ 4 1
+<row r="3" ht="30" customHeight="1">
+@@ 8 3
+@@ 12 6
+<row r="3" hidden="1">
+@@ 19 4
+<v>2</v>
+@@ 33 6
+--- !steps < sh1-bad-ref
+@@ 6 1
+C20	3	f:=SUM(A3:Z3)	t:3
+--- !saved < sh1-bad-ref
+@@ 1 1
+row 3 hidden=1
+@@ 7 1
+C20		=SUM(A3:Z3)
+
+=== sh7-dup-row-attrs-none
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh7-dup-row-attrs
+@@ 9 1
+<row r="3">
+--- !steps = sh7-dup-row-attrs
+--- !saved < sh7-dup-row-attrs
+@@ 1 1
+row 3
+
+=== sh7-dup-row-lower-col
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh7-dup-row-adjacent
+@@ 5 3
+@@ 11 0
+<c r="C3">
+<v>3</v>
+</c>
+@@ 13 5
+<c r="A3">
+<v>10</v>
+--- !steps
+> open
+A3	10	f:	t:10
+B3	2	f:	t:2
+C3	3	f:	t:3
+A20	10	f:=A3	t:10
+B20	2	f:=B3	t:2
+C20	3	f:=C3	t:3
+D20	15	f:=SUM(A3:Z3)	t:15
+--- !saved < sh7-dup-row-adjacent
+@@ 2 3
+A3		10
+B3		2
+C3		3
+
+=== sh7-dup-row-noref
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh7-dup-row-adjacent
+@@ 13 5
+<c>
+<v>10</v>
+--- !steps < sh7-dup-row-lower-col
+@@ 4 1
+@@ 7 2
+C20	0	f:=C3	t:0
+D20	12	f:=SUM(A3:Z3)	t:12
+--- !saved < sh7-dup-row-lower-col
+@@ 4 1
+
+=== sh1-rows-5-3-4
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-rows-out-of-order
+@@ 14 0
+<row r="4">
+<c r="A4">
+<v>4</v>
+</c>
+</row>
+@@ 19 1
+<f>A4</f>
+@@ 22 0
+<f>A5</f>
+</c>
+<c r="D20">
+--- !steps < sh1-rows-out-of-order
+@@ 4 2
+B20	0	f:=A4	t:0
+C20	5	f:=A5	t:5
+D20	5	f:=SUM(A1:Z9)	t:5
+--- !saved < sh1-rows-out-of-order
+@@ 5 2
+B20		=A4
+C20		=A5
+D20		=SUM(A1:Z9)
+
+=== sh1-rows-5-3-6
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-rows-5-3-4
+@@ 14 3
+<row r="6">
+<c r="A6">
+<v>6</v>
+@@ 24 1
+<f>A5</f>
+@@ 27 1
+<f>A6</f>
+--- !steps < sh1-rows-out-of-order
+@@ 3 0
+A6	6	f:	t:6
+@@ 5 1
+C20	6	f:=A6	t:6
+D20	11	f:=SUM(A1:Z9)	t:11
+--- !saved < sh1-rows-5-3-4
+@@ 3 0
+row 6
+A6		6
+@@ 5 2
+B20		=A5
+C20		=A6
+
+=== sh1-rows-5-3-noref
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-rows-5-3-4
+@@ 14 3
+<row>
+<c>
+<v>9</v>
+@@ 30 0
+<f>A6</f>
+</c>
+<c r="E20">
+--- !steps < sh1-rows-5-3-4
+@@ 6 1
+D20	0	f:=A6	t:0
+E20	5	f:=SUM(A1:Z9)	t:5
+--- !saved < sh1-rows-5-3-4
+@@ 7 1
+D20		=A6
+E20		=SUM(A1:Z9)
+
+=== sh1-rows-back-attrs
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-rows-out-of-order
+@@ 9 1
+<row r="3" ht="30" customHeight="1">
+--- !steps = sh1-rows-out-of-order
+--- !saved = sh1-rows-out-of-order
+
+=== sh1-cells-c-a-b
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh7-dup-row-noref
+@@ 5 0
+<c r="C3">
+<v>3</v>
+</c>
+@@ 12 5
+@@ 28 1
+<f>SUM(A1:Z9)</f>
+--- !steps < sh1-cells-out-of-order
+@@ 4 2
+B20	0	f:=B3	t:0
+C20	3	f:=C3	t:3
+D20	3	f:=SUM(A1:Z9)	t:3
+--- !saved < sh7-dup-row-lower-col
+@@ 2 2
+@@ 9 1
+D20		=SUM(A1:Z9)
+
+=== sh1-other-then-lower
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-cells-c-a-b
+@@ 5 2
+<c r="B5">
+<v>7</v>
+@@ 11 3
+@@ 23 1
+<f>B5</f>
+--- !steps
+> open
+A3	1	f:	t:1
+A20	1	f:=A3	t:1
+B20	0	f:=B3	t:0
+C20	0	f:=B5	t:0
+D20	1	f:=SUM(A1:Z9)	t:1
+--- !saved < sh1-cells-c-a-b
+@@ 2 1
+A3		1
+@@ 6 1
+C20		=B5
+
+=== sh1-dropped-then-noref
+@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
+@ repaired yes
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh1-cells-c-a-b
+@@ 11 1
+<c>
+@@ 26 0
+<f>D3</f>
+</c>
+<c r="E20">
+--- !steps < sh1-cells-c-a-b
+@@ 6 1
+D20	0	f:=D3	t:0
+E20	3	f:=SUM(A1:Z9)	t:3
+--- !saved < sh1-cells-c-a-b
+@@ 7 1
+D20		=D3
+E20		=SUM(A1:Z9)
+
+=== sh8-base
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh7-dup-row-attrs-none
+@@ 4 0
+<row r="2">
+<c r="A2">
+<v>1</v>
+</c>
+</row>
+@@ 9 3
+<row r="4">
+<c r="A4" s="1">
+<v>1</v>
+@@ 14 3
+<row r="5">
+<c r="A5">
+<v>1</v>
+@@ 18 2
+<c r="B5">
+<v>2</v>
+@@ 21 2
+</row>
+<row r="6" spans="1:2"/>
+<row r="7"/>
+<row r="8" ht="20" customHeight="1"/>
+<row r="9" s="1" customFormat="1">
+<c r="A9">
+<v>1</v>
+</c>
+</row>
+<row r="10" hidden="1">
+<c r="A10">
+<v>1</v>
+--- !steps
+> open
+A2	1	f:	t:1
+A3	1	f:	t:1
+A4	1	f:	t:1
+A5	1	f:	t:1
+B5	2	f:	t:2
+A9	1	f:	t:1
+A10	1	f:	t:1
+>? clear	A2
+>? clear	A3
+>? clear	A4
+>? clear	A5
+>? clear	A9
+>? clear	A10
+--- !saved
+row 3 customHeight=1 ht=30
+row 4
+A4	1
+row 5
+B5		2
+row 8 customHeight=1 ht=20.100000000000001
+row 9 s=1 customFormat=1
+A9
+row 10 hidden=1
+
+=== sh8-noop
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh8-base
+@@ 9 18
+@@ 30 10
+--- !steps < sh1-noref-rows
+@@ 3 6
+--- !saved < sh8-base
+@@ 1 5
+row 2
+A2		1
+@@ 7 3
+
+=== sh8-clearall
+@ repaired no
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh8-base
+@@ 5 1
+<c r="A2" s="1">
+@@ 10 27
+<c r="A3" s="1">
+--- !steps < sh8-base
+@@ 4 11
+>? clearall	A2
+>? clearall	A3
+--- !saved < sh8-base
+@@ 2 8
+
+=== sh3-fullcalc
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = sh1-other-row
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml < sh8-clearall
+@@ 4 2
+<row r="1">
+<c r="A1">
+@@ 8 4
+<c r="B1">
+<f>A1+1</f>
+<v>99</v>
+</c>
+<c r="C1">
+<f>RAND()</f>
+<v>5</v>
+--- !steps
+> open
+B1	2	f:=A1+1
+
+=== sh3-oldcalcid
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml < sh1-other-row
+@@ 8 1
+<calcPr calcId="124519"/>
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml = sh3-fullcalc
+--- !steps = sh3-fullcalc
+
+=== sh3-current
+@ ext xlsx
+--- [Content_Types].xml = sh1-other-row
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml < sh3-oldcalcid
+@@ 8 1
+<calcPr calcId="191029"/>
+--- xl/_rels/workbook.xml.rels = sh1-other-row
+--- xl/styles.xml = sh1-other-row
+--- xl/worksheets/sheet1.xml = sh3-fullcalc
+--- !steps = sh3-fullcalc

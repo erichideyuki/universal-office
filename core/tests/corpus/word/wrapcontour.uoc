@@ -1,0 +1,744 @@
+uo-corpus 1
+
+=== ct-circle-through-center
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:align>center</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="1524000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="1">
+<wp:start x="8775" y="1575"/>
+<wp:lineTo x="6975" y="2475"/>
+<wp:lineTo x="3150" y="4950"/>
+<wp:lineTo x="1575" y="9000"/>
+<wp:lineTo x="1800" y="12825"/>
+<wp:lineTo x="3600" y="16425"/>
+<wp:lineTo x="3600" y="16875"/>
+<wp:lineTo x="7875" y="19350"/>
+<wp:lineTo x="8775" y="19800"/>
+<wp:lineTo x="12600" y="19800"/>
+<wp:lineTo x="13500" y="19350"/>
+<wp:lineTo x="17775" y="16875"/>
+<wp:lineTo x="19575" y="12825"/>
+<wp:lineTo x="19800" y="9225"/>
+<wp:lineTo x="18450" y="5850"/>
+<wp:lineTo x="18450" y="4950"/>
+<wp:lineTo x="14400" y="2475"/>
+<wp:lineTo x="12600" y="1575"/>
+<wp:lineTo x="8775" y="1575"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+<wp:docPr id="5" name="obj"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="obj"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="1524000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os.</w:t>
+@+ 7 4
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 495.08 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 484.97 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 119.18 = 502.92 = empresasegurançaoperaçãonãodocumentooanáliseserviço
+l 131.78 = 485.45 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 144.38 = 502.62 = controleresponsávelconformecomregistroúltimotécnicaserá
+l 157.1 = 506.79 = clienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 169.7 = 495.64 = períododadoscontratoprocedimentoosdeéempresa
+l 182.42 = 503.01 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 195.02 = 452.72 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 207.62 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 220.34 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 232.94 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 245.66 = 472.88 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 258.26 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 271.01 = 312.27 = emàperíododadoscontratoprocedimentoos.
+l 283.61 = 141.25 = DepoisHxg
+o image 237.65 83.5 357.65 203.5
+
+=== ct-circle-through-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-circle-through-center
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 448.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 183.98 459.95 = atendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 189.77 465.77 = procedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 194.81 481.95 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 144.38 195.05 486.38 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 157.1 194.33 503.31 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.7 191.81 467.78 = atendimentoinformaçãoasemàperíododadoscontrato
+l 182.42 186.17 462.17 = procedimentoosdeéempresasegurançaoperaçãonão
+l 195.02 171.02 508.96 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 207.62 85.1 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 220.34 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 232.94 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 245.66 = 450.95 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 258.26 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 271.01 = 447.9 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoos.
+l 283.61 = 141.25 = DepoisHxg
+o image 85.05 83.5 205.05 203.5
+
+=== ct-circle-tight-center-small
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-circle-through-center
+@@ 20 1
+<wp:extent cx="762000" cy="762000"/>
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 44 1
+</wp:wrapTight>
+@@ 62 1
+<a:ext cx="762000" cy="762000"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 496.76 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 470.93 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 119.18 = 486.93 = empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 131.78 = 450.2 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 144.38 = 482.68 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 157.1 = 504.04 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 169.7 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 182.42 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 195.02 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 207.62 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 220.34 = 477.48 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 232.94 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 245.66 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 258.26 = 168.56 = procedimentoos.
+l 271.01 = 141.25 = DepoisHxg
+o image 267.65 83.5 327.65 143.5
+
+=== ct-circle-tight-center
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-circle-through-center
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 44 1
+</wp:wrapTight>
+--- !office = ct-circle-through-center
+
+=== ct-circle-tight-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-circle-tight-center
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office = ct-circle-through-left
+
+=== ct-circle-tight-right
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-circle-tight-left
+@@ 15 1
+<wp:align>right</wp:align>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 396.53 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 = 361.07 = atendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 = 361.1 = procedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 372.24 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 144.38 = 376.44 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 157.1 = 394.08 = comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.7 = 361.07 = atendimentoinformaçãoasemàperíododadoscontrato
+l 182.42 = 361.1 = procedimentoosdeéempresasegurançaoperaçãonão
+l 195.02 = 372.24 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 207.62 = 472.39 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 220.34 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 232.94 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 245.66 = 488.87 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 258.26 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 271.01 = 447.9 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoos.
+l 283.61 = 141.25 = DepoisHxg
+o image 390.25 83.5 510.25 203.5
+
+=== ct-diamond-through-center
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-circle-through-center
+@@ 24 19
+<wp:start x="10800" y="0"/>
+<wp:lineTo x="0" y="10800"/>
+<wp:lineTo x="10800" y="21600"/>
+<wp:lineTo x="21600" y="10800"/>
+<wp:lineTo x="10800" y="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 489.9 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 471.29 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 119.18 = 499.89 = empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 131.78 = 486.29 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 144.38 = 488 = controleresponsávelconformecomregistroúltimotécnica
+l 157.1 = 502.68 = seráclienteumaquerelatórioprazoatendimentoinformação
+l 169.7 = 493.12 = asemàperíododadoscontratoprocedimentoosdeéempresa
+l 182.42 = 486.01 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 502.6 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconforme
+l 207.62 = 483.42 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 220.34 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 232.94 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 245.66 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 258.26 = 472.39 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 271.01 = 211.36 = contratoprocedimentoos.
+l 283.61 = 141.25 = DepoisHxg
+o image 237.65 83.5 357.65 203.5
+
+=== ct-diamond-through-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-through-center
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 506.46 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 170.42 491.6 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 119.18 183.02 492.64 = empresasegurançaoperaçãonãodocumentooanáliseserviço
+l 131.78 195.65 481.65 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 144.38 205.13 489 = controleresponsávelconformecomregistroúltimotécnica
+l 157.1 201.89 497.99 = seráclienteumaquerelatórioprazoatendimentoinformação
+l 169.7 189.17 498.81 = asemàperíododadoscontratoprocedimentoosdeéempresa
+l 182.42 176.54 465.48 = segurançaoperaçãonãodocumentooanáliseserviçoárea
+l 195.02 163.82 466.86 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 207.62 151.22 497.91 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 220.34 85.1 504.04 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 232.94 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 245.66 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 258.26 = 506 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 271.01 = 312.27 = emàperíododadoscontratoprocedimentoos.
+l 283.61 = 141.25 = DepoisHxg
+o image 85.05 83.5 205.05 203.5
+
+=== ct-diamond-tight-center-largest
+@ why engine: wrapping on the largest side of a centred contour takes the left in ours, the right in Word
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-through-center
+@@ 22 1
+<wp:wrapTight wrapText="largest">
+@@ 30 1
+</wp:wrapTight>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 310.37 502.52 = Comregistroúltimotécnicaserácliente
+l 106.46 322.99 = = umaquerelatórioprazoatendimento
+l 119.18 335.71 505.26 = informaçãoasemàperíododados
+l 131.78 348.31 496.61 = contratoprocedimentoosdeé
+l 144.38 357.67 503.42 = empresasegurançaoperação
+l 157.1 354.43 476.85 = nãodocumentooanálise
+l 169.7 341.83 499.33 = serviçoáreaexecuçãoprocesso
+l 182.42 329.23 492.26 = paraqualidadeaprovaçãogestão
+l 195.02 316.51 490.08 = controleresponsávelconformecom
+l 207.62 303.89 494.23 = registroúltimotécnicaseráclienteuma
+l 220.34 85.1 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 232.94 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 245.66 = 475.22 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 258.26 = 506.68 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 271.01 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 283.61 = 493.28 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 296.21 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 308.93 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 321.53 = 211.36 = contratoprocedimentoos.
+l 334.25 = 141.25 = DepoisHxg
+o image 237.65 83.5 357.65 203.5
+
+=== ct-diamond-tight-center-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-tight-center-largest
+@@ 22 1
+<wp:wrapTight wrapText="left">
+--- !office < ct-diamond-tight-center-largest
+@@ 4 11
+l 93.86 = 277.26 = Comregistroúltimotécnicaserácliente
+l 106.46 = 264.64 = umaquerelatórioprazoatendimento
+l 119.18 = 254.66 = informaçãoasemàperíododados
+l 131.78 = 233.4 = contratoprocedimentoosdeé
+l 144.38 = 230.85 = empresasegurançaoperação
+l 157.1 = 207.53 = nãodocumentooanálise
+l 169.7 = 242.6 = serviçoáreaexecuçãoprocesso
+l 182.42 = 248.13 = paraqualidadeaprovaçãogestão
+l 195.02 = 258.67 = controleresponsávelconformecom
+l 207.62 = 275.44 = registroúltimotécnicaseráclienteuma
+l 220.34 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+
+=== ct-diamond-tight-center-right
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-tight-center-left
+@@ 22 1
+<wp:wrapTight wrapText="right">
+--- !office = ct-diamond-tight-center-largest
+
+=== ct-diamond-tight-center
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-tight-center-right
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+--- !office = ct-diamond-through-center
+
+=== ct-diamond-tight-left-dist
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-tight-center
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="228600" distR="228600" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.9 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 188.45 464.42 = atendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 201.05 477.05 = procedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 213.65 500.79 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 144.38 223.13 465.14 = qualidadeaprovaçãogestãocontroleresponsável
+l 157.1 219.89 504.45 = conformecomregistroúltimotécnicaseráclienteumaque
+l 169.7 207.17 480.71 = relatórioprazoatendimentoinformaçãoasemàperíodo
+l 182.42 194.57 476.05 = dadoscontratoprocedimentoosdeéempresasegurança
+l 195.02 181.82 466.51 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 207.62 169.22 484.22 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 220.34 85.1 506.68 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 232.94 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 245.66 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 258.26 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 271.01 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 283.61 = 211.36 = contratoprocedimentoos.
+l 296.21 = 141.25 = DepoisHxg
+o image 85.05 83.5 205.05 203.5
+
+=== ct-diamond-tight-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-tight-center
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office = ct-diamond-through-left
+
+=== ct-diamond-tight-right
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-tight-left
+@@ 15 1
+<wp:align>right</wp:align>
+--- !office < ct-circle-tight-right
+@@ 9 2
+l 157.1 = 363.48 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 169.7 = 391.7 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+@@ 12 6
+l 195.02 = 423.01 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 207.62 = 490.93 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 220.34 = 496.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 232.94 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 245.66 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 258.26 = 505.18 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+
+=== ct-tri-through-center
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-diamond-through-center
+@@ 24 5
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="0" y="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 489.02 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 490.1 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 119.18 = 490.06 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 131.78 = 479.66 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 144.38 = 483.33 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 157.1 = 468.58 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 169.7 = 505.09 = procedimentoosdeéempresasegurançaoperaçãonãodocumento
+l 182.42 = 509.2 = oanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 195.02 = 482.89 = aprovaçãogestãocontroleresponsávelconformecom
+l 207.62 = 508.4 = registroúltimotécnicaseráclienteumaquerelatórioprazo
+l 220.34 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 232.94 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 245.66 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 258.26 = 506.05 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 271.01 = 312.27 = emàperíododadoscontratoprocedimentoos.
+l 283.61 = 141.25 = DepoisHxg
+o image 237.65 83.5 357.65 203.5
+
+=== ct-tri-through-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-tri-through-center
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 97.7 472.66 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 110.42 477.41 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 119.18 123.02 509.66 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 131.78 135.62 475.43 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 144.38 148.34 497.1 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 157.1 160.94 482.12 = informaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 169.7 173.66 508.3 = empresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 182.42 186.29 489.32 = execuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 195.02 198.89 499.74 = responsávelconformecomregistroúltimotécnicaserácliente
+l 207.62 205.13 484.15 = umaquerelatórioprazoatendimentoinformaçãoasemà
+l 220.34 85.1 477.24 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 232.94 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 245.66 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 258.26 = 455.89 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 271.01 = 168.56 = procedimentoos.
+l 283.61 = 141.25 = DepoisHxg
+o image 85.05 83.5 205.05 203.5
+
+=== ct-tri-tight-center
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-tri-through-center
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 29 1
+</wp:wrapTight>
+--- !office = ct-tri-through-center
+
+=== ct-tri-tight-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-tri-tight-center
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office = ct-tri-through-left
+
+=== ct-tri-tight-right
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-tri-tight-left
+@@ 15 1
+<wp:align>right</wp:align>
+--- !office < ct-tri-through-center
+@@ 4 11
+l 93.86 = 493.69 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 482.6 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 119.18 = 475.01 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 131.78 = 499.66 = processoparaqualidadeaprovaçãogestãocontroleresponsável
+l 144.38 = 493 = conformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 157.1 = 505.72 = prazoatendimentoinformaçãoasemàperíododadoscontrato
+l 169.7 = 361.1 = procedimentoosdeéempresasegurançaoperaçãonão
+l 182.42 = 372.24 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 195.02 = 376.43 = qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 207.62 = 363.48 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 220.34 = 500.58 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+@@ 20 1
+o image 390.25 83.5 510.25 203.5
+
+=== ct-u-through-center
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-tri-through-center
+@@ 27 0
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="15120" y="0"/>
+<wp:lineTo x="15120" y="15120"/>
+<wp:lineTo x="6480" y="15120"/>
+<wp:lineTo x="6480" y="0"/>
+--- !office < ct-diamond-tight-right
+@@ 4 10
+l 93.86 = 508.4 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 = 499.82 = atendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 119.18 = 480.09 = osdeéempresasegurançaoperaçãonãodocumentooanálise
+l 131.78 = 484.45 = serviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 144.38 = 488 = gestãocontroleresponsávelconformecomregistroúltimotécnica
+l 157.1 = 508.05 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 169.7 = 508.96 = àperíododadoscontratoprocedimentoosdeéempresa
+l 182.42 = 496.7 = segurançaoperaçãonãodocumentooanáliseserviço
+l 195.02 = 495.64 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 207.62 = 488 = controleresponsávelconformecomregistroúltimotécnica
+@@ 20 1
+o image 237.65 83.5 357.65 203.5
+
+=== ct-u-through-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-u-through-center
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 121.1 490.33 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 106.46 205.13 481.1 = atendimentoinformaçãoasemàperíododadoscontrato
+l 119.18 = 481.13 = procedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 492.27 = documentooanáliseserviçoáreaexecuçãoprocessopara
+l 144.38 121.1 509.3 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 157.1 = 481.72 = últimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 169.7 205.13 501.84 = informaçãoasemàperíododadoscontratoprocedimentoos
+l 182.42 = 501.28 = deéempresasegurançaoperaçãonãodocumentooanálise
+l 195.02 = 493.01 = serviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 207.62 = 487.18 = gestãocontroleresponsávelconformecomregistroúltimo
+l 220.34 85.1 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 232.94 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 245.66 = 488.85 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 258.26 = 505.12 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 271.01 = 447.9 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoos.
+l 283.61 = 141.25 = DepoisHxg
+o image 85.05 83.5 205.05 203.5
+
+=== ct-u-tight-center
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-u-through-center
+@@ 22 1
+<wp:wrapTight wrapText="bothSides">
+@@ 34 1
+</wp:wrapTight>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 502.16 = Comregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 469.89 = prazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 503.42 = contratoprocedimentoosdeéempresasegurançaoperação
+l 131.78 = 467.42 = nãodocumentooanáliseserviçoáreaexecução
+l 144.38 = 486.8 = processoparaqualidadeaprovaçãogestãocontrole
+l 157.1 = 488.65 = responsávelconformecomregistroúltimotécnicaserá
+l 169.7 = 508.05 = clienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 182.42 = 508.96 = àperíododadoscontratoprocedimentoosdeéempresa
+l 195.02 = 496.7 = segurançaoperaçãonãodocumentooanáliseserviço
+l 207.62 = 495.64 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 220.34 = 474.08 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 232.94 = 504.04 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 245.66 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 258.26 = 472.86 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 271.01 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 283.61 = 312.27 = emàperíododadoscontratoprocedimentoos.
+l 296.21 = 141.25 = DepoisHxg
+o image 237.65 83.5 357.65 203.5
+
+=== ct-u-tight-left
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-u-tight-center
+@@ 15 1
+<wp:posOffset>0</wp:posOffset>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 205.13 485.95 = Comregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 468.85 = prazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 502.75 = contratoprocedimentoosdeéempresasegurançaoperação
+l 131.78 = 488.49 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 144.38 = 472.25 = paraqualidadeaprovaçãogestãocontroleresponsável
+l 157.1 = 489.69 = conformecomregistroúltimotécnicaseráclienteumaque
+l 169.7 = 478.67 = relatórioprazoatendimentoinformaçãoasemàperíodo
+l 182.42 = 486.61 = dadoscontratoprocedimentoosdeéempresasegurança
+l 195.02 = 489.82 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 207.62 = 457.87 = processoparaqualidadeaprovaçãogestãocontrole
+l 220.34 85.1 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 232.94 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 245.66 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 258.26 = 472.88 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 271.01 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 283.61 = 312.27 = emàperíododadoscontratoprocedimentoos.
+l 296.21 = 141.25 = DepoisHxg
+o image 85.05 83.5 205.05 203.5
+
+=== ct-u-tight-right
+--- word/media/image1.png = ct-circle-through-center
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ct-u-tight-left
+@@ 15 1
+<wp:align>right</wp:align>
+--- !office < ct-u-tight-left
+@@ 4 11
+l 93.86 = 365.93 = Comregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 348.83 = prazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 382.72 = contratoprocedimentoosdeéempresasegurançaoperação
+l 131.78 = 368.47 = nãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 144.38 = 352.23 = paraqualidadeaprovaçãogestãocontroleresponsável
+l 157.1 = 369.66 = conformecomregistroúltimotécnicaseráclienteumaque
+l 169.7 = 358.64 = relatórioprazoatendimentoinformaçãoasemàperíodo
+l 182.42 = 366.58 = dadoscontratoprocedimentoosdeéempresasegurança
+l 195.02 = 369.79 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 207.62 = 337.84 = processoparaqualidadeaprovaçãogestãocontrole
+l 220.34 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+@@ 21 1
+o image 390.25 83.5 510.25 203.5

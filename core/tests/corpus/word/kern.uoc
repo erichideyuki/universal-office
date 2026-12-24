@@ -1,0 +1,398 @@
+uo-corpus 1
+
+=== kern-c11-ansi
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml < @settings.xml-3
+@@ 6 0
+<w:useFELayout/>
+<w:useAnsiKerningPairs/>
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 12 140
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+@@ 155 1
+<w:t xml:space="preserve">AVAVAVAVAVAVAVAV WAWAWAWAWA</w:t>
+@@ 159 5
+@@ 166 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 169 1
+<w:t xml:space="preserve">AVAVAVAVAVAVAVAV WAWAWAWAWA</w:t>
+@@ 173 5
+@@ 180 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+@@ 183 1
+<w:t xml:space="preserve">To To To Ta Ta Ta Yo Yo Yo</w:t>
+@@ 187 5
+@@ 194 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 197 1
+<w:t xml:space="preserve">To To To Ta Ta Ta Yo Yo Yo</w:t>
+@@ 201 5
+@@ 208 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+@@ 211 1
+<w:t xml:space="preserve">LT LT LT PA PA PA FA FA FA</w:t>
+@@ 215 5
+@@ 222 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 225 1
+<w:t xml:space="preserve">LT LT LT PA PA PA FA FA FA</w:t>
+@@ 229 5
+@@ 236 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+@@ 239 1
+<w:t xml:space="preserve">Vo Vo We We Wa Wa Ty Ty Ty</w:t>
+@@ 243 5
+@@ 250 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 253 1
+<w:t xml:space="preserve">Vo Vo We We Wa Wa Ty Ty Ty</w:t>
+@@ 257 5
+@@ 264 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+@@ 267 1
+<w:t xml:space="preserve">av av aw aw ay ay ov ov ow</w:t>
+@@ 271 5
+@@ 278 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 281 1
+<w:t xml:space="preserve">av av aw aw ay ay ov ov ow</w:t>
+@@ 285 5
+@@ 292 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+@@ 295 1
+<w:t xml:space="preserve">r, r. y, y. f, f. &quot;A&quot; “A”</w:t>
+@@ 299 5
+@@ 306 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 309 1
+<w:t xml:space="preserve">r, r. y, y. f, f. &quot;A&quot; “A”</w:t>
+@@ 313 5
+@@ 320 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 323 1
+<w:t xml:space="preserve">AVAVAVAVAVAVAVAV WAWAWAWAWA</w:t>
+@@ 327 5
+@@ 334 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 337 1
+<w:t xml:space="preserve">AVAVAVAVAVAVAVAV WAWAWAWAWA</w:t>
+@@ 341 5
+@@ 348 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 351 1
+<w:t xml:space="preserve">To To To Ta Ta Ta Yo Yo Yo</w:t>
+@@ 355 5
+@@ 362 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 365 1
+<w:t xml:space="preserve">To To To Ta Ta Ta Yo Yo Yo</w:t>
+@@ 369 5
+@@ 376 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 379 1
+<w:t xml:space="preserve">LT LT LT PA PA PA FA FA FA</w:t>
+@@ 383 5
+@@ 390 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 393 1
+<w:t xml:space="preserve">LT LT LT PA PA PA FA FA FA</w:t>
+@@ 397 5
+@@ 404 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 407 1
+<w:t xml:space="preserve">Vo Vo We We Wa Wa Ty Ty Ty</w:t>
+@@ 411 5
+@@ 418 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 421 1
+<w:t xml:space="preserve">Vo Vo We We Wa Wa Ty Ty Ty</w:t>
+@@ 425 5
+@@ 432 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 435 1
+<w:t xml:space="preserve">av av aw aw ay ay ov ov ow</w:t>
+@@ 439 5
+@@ 446 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 449 1
+<w:t xml:space="preserve">av av aw aw ay ay ov ov ow</w:t>
+@@ 453 5
+@@ 460 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:kern w:val="2"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 463 1
+<w:t xml:space="preserve">r, r. y, y. f, f. &quot;A&quot; “A”</w:t>
+@@ 467 5
+@@ 474 2
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="48"/>
+<w:szCs w:val="48"/>
+@@ 477 1
+<w:t xml:space="preserve">r, r. y, y. f, f. &quot;A&quot; “A”</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 278.36 11.04 AVAVAVAVAVAVAVAVWAWAWAWAWA
+l 93.86 = 294.26 = AVAVAVAVAVAVAVAVWAWAWAWAWA
+l 106.46 = 214.65 = ToToToTaTaTaYoYoYo
+l 119.18 = 226.5 = ToToToTaTaTaYoYoYo
+l 131.78 = 223.94 = LTLTLTPAPAPAFAFAFA
+l 144.38 = 234.3 = LTLTLTPAPAPAFAFAFA
+l 157.1 = 234.27 = VoVoWeWeWaWaTyTyTy
+l 169.7 = 239.03 = VoVoWeWeWaWaTyTyTy
+l 182.42 = 221.36 = avavawawayayovovow
+l 195.02 = = = avavawawayayovovow
+l 207.62 = 175.7 = r,r.y,y.f,f."A""A"
+l 220.34 = 178.56 = r,r.y,y.f,f."A""A"
+l 245.18 = 506.71 24 AVAVAVAVAVAVAVAVWAWAWAWAWA
+l 272.81 = 340.94 = AVAVAVAVAVAVAVAV
+l 300.41 = 278.45 = WAWAWAWAWA
+l 328.01 = 367.66 = ToToToTaTaTaYoYoYo
+l 355.61 = 393.6 = ToToToTaTaTaYoYoYo
+l 383.21 = 387.94 = LTLTLTPAPAPAFAFAFA
+l 410.81 = 410.45 = LTLTLTPAPAPAFAFAFA
+l 438.41 = 410.33 = VoVoWeWeWaWaTyTyTy
+l 466.03 = 420.94 = VoVoWeWeWaWaTyTyTy
+l 493.63 = 382.37 = avavawawayayovovow
+l 521.23 = = = avavawawayayovovow
+l 548.83 = 282.91 = r,r.y,y.f,f."A""A"
+l 576.43 = 289.08 = r,r.y,y.f,f."A""A"
+
+=== kern-c11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-3
+--- word/document.xml < kern-c11-ansi
+@@ 256 0
+<w:p>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 147 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 147 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 168 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 168 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 189 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 189 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 210 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 210 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 231 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 231 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 242 7
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 242 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 147 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 147 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 168 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 168 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 189 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 189 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 210 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 210 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 231 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 231 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:kern w:val="2"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 242 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+@+ 252 4
+--- !office < kern-c11-ansi
+@@ 28 0
+l 594.55 = 327.13 14.04 AVAVAVAVAVAVAVAVWAWAWAWAWA
+l 610.63 = 366.73 = AVAVAVAVAVAVAVAVWAWAWAWAWA
+l 626.74 = 242 = ToToToTaTaTaYoYoYo
+l 642.94 = 254.82 = ToToToTaTaTaYoYoYo
+l 659.02 = 256.2 = LTLTLTPAPAPAFAFAFA
+l 675.1 = 271.63 = LTLTLTPAPAPAFAFAFA
+l 691.18 = 258.62 = VoVoWeWeWaWaTyTyTy
+l 707.26 = 271.57 = VoVoWeWeWaWaTyTyTy
+l 723.34 = 243.57 = avavawawayayovovow
+l 739.42 = = = avavawawayayovovow
+l 755.62 = 203.88 = r,r.y,y.f,f."A""A"
+page 595.32 841.92
+l 83.9 = 207.04 = r,r.y,y.f,f."A""A"
+l 100.34 = 304.37 = AVAVAVAVAVAVAVAVWAWAWAWAWA
+l 117.38 = 319.19 = AVAVAVAVAVAVAVAVWAWAWAWAWA
+l 134.42 = 225.43 = ToToToTaTaTaYoYoYo
+l 151.58 = 235.56 = ToToToTaTaTaYoYoYo
+l 168.62 = 229.39 = LTLTLTPAPAPAFAFAFA
+l 185.78 = 237.99 = LTLTLTPAPAPAFAFAFA
+l 202.82 = 252.5 = VoVoWeWeWaWaTyTyTy
+l 219.86 = 257.52 = VoVoWeWeWaWaTyTyTy
+l 237.02 = 239.26 = avavawawayayovovow
+l 254.06 = 240.51 = avavawawayayovovow
+l 271.25 = 189.58 = r,r.y,y.f,f."A""A"
+l 288.29 = 197.61 = r,r.y,y.f,f."A""A"
+
+=== kern-c12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml = kern-c11
+--- !office = kern-c11
+
+=== kern-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = kern-c11
+--- !office = kern-c11
+
+=== kern-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = kern-c11
+--- !office < kern-c11
+@@ 3 1
+l 81.12 85.1 278.34 11.04 AVAVAVAVAVAVAVAVWAWAWAWAWA
+@@ 7 1
+l 131.78 = 223.98 = LTLTLTPAPAPAFAFAFA
+@@ 9 1
+l 157.1 = 234.25 = VoVoWeWeWaWaTyTyTy
+@@ 15 1
+l 245.18 = 506.5 24 AVAVAVAVAVAVAVAVWAWAWAWAWA
+@@ 22 1
+l 438.41 = 410.3 = VoVoWeWeWaWaTyTyTy
+@@ 28 1
+l 594.55 = 327.08 14.04 AVAVAVAVAVAVAVAVWAWAWAWAWA
+@@ 30 1
+l 626.74 = 242.02 = ToToToTaTaTaYoYoYo
+@@ 32 1
+l 659.02 = 256.11 = LTLTLTPAPAPAFAFAFA
+@@ 34 1
+l 691.18 = 258.64 = VoVoWeWeWaWaTyTyTy
+@@ 36 3
+l 723.34 = 243.59 = avavawawayayovovow
+l 739.42 = 243.57 = avavawawayayovovow
+l 755.62 = 203.77 = r,r.y,y.f,f."A""A"
+@@ 45 1
+l 168.62 = 229.41 = LTLTLTPAPAPAFAFAFA
+@@ 49 1
+l 237.02 = 239.15 = avavawawayayovovow
+@@ 51 1
+l 271.25 = 189.56 = r,r.y,y.f,f."A""A"

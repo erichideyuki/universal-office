@@ -1,0 +1,123 @@
+uo-corpus 1
+
+=== fk-malgungothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-27
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="Malgun Gothic" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 14 1
+<w:spacing w:after="0"/>
+--- word/settings.xml < @settings.xml-7
+@@ 6 0
+<w:balanceSingleByteDoubleByteWidth/>
+--- word/document.xml < @document.xml-2
+@@ 7 2
+@@ 11 453
+<w:t xml:space="preserve">Textoi de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+@@ 468 3
+<w:jc w:val="left"/>
+@@ 473 5
+<w:t xml:space="preserve">  Texto de exemplo com varias palavras curtas para ocupar mais de uma linha inteira do paragrafo de teste e medir o recuo do espaco inicial.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.71 11.04 Textoideexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 93.86 = 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+l 106.46 91.34 499.24 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 119.18 85.1 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+
+=== fk-meiryo
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fk-malgungothic
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="Meiryo" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = fk-malgungothic
+--- word/document.xml = fk-malgungothic
+--- !office = fk-malgungothic
+
+=== fk-msgothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fk-meiryo
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="MS Gothic" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = fk-malgungothic
+--- word/document.xml = fk-malgungothic
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.95 11.04 Textoideexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteirado
+l 93.86 = 340.19 = paragrafodetesteemedirorecuodoespacoinicial.
+l 106.46 96.14 504.06 = Textodeexemplocomvariaspalavrascurtasparaocuparmaisdeumalinhainteira
+l 119.18 85.1 355.42 = doparagrafodetesteemedirorecuodoespacoinicial.
+
+=== fk-msmincho
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-27
+@@ 14 1
+<w:spacing w:after="0"/>
+--- word/settings.xml = fk-malgungothic
+--- word/document.xml = fk-malgungothic
+--- !office = fk-msgothic
+
+=== fk-mspgothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fk-msmincho
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="MS PGothic" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = fk-malgungothic
+--- word/document.xml = fk-malgungothic
+--- !office = fk-malgungothic
+
+=== fk-mspmincho
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fk-mspgothic
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="MS PMincho" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = fk-malgungothic
+--- word/document.xml = fk-malgungothic
+--- !office = fk-malgungothic
+
+=== fk-msuigothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fk-mspmincho
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="MS UI Gothic" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = fk-malgungothic
+--- word/document.xml = fk-malgungothic
+--- !office = fk-malgungothic
+
+=== fk-simsun
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fk-msuigothic
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="SimSun" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = fk-malgungothic
+--- word/document.xml = fk-malgungothic
+--- !office = fk-msgothic
+
+=== fk-yugothic
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < fk-simsun
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:eastAsia="Yu Gothic" w:hAnsi="Arial" w:cs="Arial"/>
+--- word/settings.xml = fk-malgungothic
+--- word/document.xml = fk-malgungothic
+--- !office = fk-msgothic

@@ -1,0 +1,3520 @@
+uo-corpus 1
+
+=== tocdots-beyond-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8400"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Direita 8400 Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">12</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8504"/>
+@+ 8 3
+<w:t xml:space="preserve">Direita 8504 Hxg</w:t>
+@+ 12 11
+<w:tab w:val="right" w:leader="dot" w:pos="8520"/>
+@+ 24 3
+<w:t xml:space="preserve">Direita 8520 Hxg</w:t>
+@+ 28 11
+<w:tab w:val="right" w:leader="dot" w:pos="8600"/>
+@+ 40 3
+<w:t xml:space="preserve">Direita 8600 Hxg</w:t>
+@+ 44 11
+<w:tab w:val="right" w:leader="dot" w:pos="9000"/>
+@+ 56 3
+<w:t xml:space="preserve">Direita 9000 Hxg</w:t>
+@+ 60 11
+<w:tab w:val="right" w:leader="dot" w:pos="9736"/>
+@+ 72 3
+<w:t xml:space="preserve">Direita 9736 Hxg</w:t>
+@+ 76 11
+<w:tab w:val="right" w:leader="dot" w:pos="10500"/>
+@+ 88 3
+<w:t xml:space="preserve">Direita 10500 Hxg</w:t>
+@+ 92 11
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+</w:tabs>
+<w:ind w:right="300"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Recuo 300 8000 Hxg</w:t>
+@+ 108 11
+<w:tab w:val="right" w:leader="dot" w:pos="8300"/>
+@+ 120 4
+<w:t xml:space="preserve">Recuo 300 8300 Hxg</w:t>
+@+ 12 13
+@+ 138 3
+<w:t xml:space="preserve">Recuo 300 8504 Hxg</w:t>
+@+ 44 13
+@+ 155 3
+<w:t xml:space="preserve">Recuo 300 8600 Hxg</w:t>
+@+ 159 11
+<w:tab w:val="right" w:leader="dot" w:pos="8700"/>
+@+ 171 4
+<w:t xml:space="preserve">Recuo 300 8700 Hxg</w:t>
+@+ 60 13
+@+ 189 3
+<w:t xml:space="preserve">Recuo 300 9000 Hxg</w:t>
+@+ 108 13
+<w:ind w:right="-300"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Recuo -300 8000 Hxg</w:t>
+@+ 125 13
+@+ 223 3
+<w:t xml:space="preserve">Recuo -300 8300 Hxg</w:t>
+@+ 142 13
+@+ 240 3
+<w:t xml:space="preserve">Recuo -300 8504 Hxg</w:t>
+@+ 159 13
+@+ 257 3
+<w:t xml:space="preserve">Recuo -300 8600 Hxg</w:t>
+@+ 176 13
+@+ 274 3
+<w:t xml:space="preserve">Recuo -300 8700 Hxg</w:t>
+@+ 193 13
+@+ 291 3
+<w:t xml:space="preserve">Recuo -300 9000 Hxg</w:t>
+@+ 295 11
+<w:tab w:val="center" w:leader="dot" w:pos="8600"/>
+@+ 104 3
+<w:t xml:space="preserve">Centro 8600 Hxg</w:t>
+@+ 312 5
+<w:t xml:space="preserve">Meio</w:t>
+@+ 318 5
+<w:tab w:val="decimal" w:leader="dot" w:pos="8600"/>
+@+ 324 3
+<w:t xml:space="preserve">Decimal 8600 Hxg</w:t>
+@+ 328 5
+<w:t xml:space="preserve">12,5</w:t>
+@+ 334 5
+<w:tab w:val="center" w:leader="dot" w:pos="9000"/>
+@+ 340 3
+<w:t xml:space="preserve">Centro 9000 Hxg</w:t>
+@+ 328 11
+<w:tab w:val="decimal" w:leader="dot" w:pos="9000"/>
+@+ 356 3
+<w:t xml:space="preserve">Decimal 9000 Hxg</w:t>
+@+ 344 11
+@+ 71 4
+<w:t xml:space="preserve">Titulo muito comprido que ocupa quase toda a largura da linha Hxg</w:t>
+@+ 376 5
+<w:t xml:space="preserve">123</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 504.61 11.04 Direita8400Hxg.......................................................................................................12
+l 93.86 = 509.77 = Direita8504Hxg.........................................................................................................12
+l 106.46 = 510.61 = Direita8520Hxg.........................................................................................................12
+l 119.18 = 514.57 = Direita8600Hxg...........................................................................................................12
+l 131.78 = 534.61 = Direita9000Hxg.................................................................................................................12
+l 144.38 = 571.45 = Direita9736Hxg.............................................................................................................................12
+l 157.1 = 609.63 = Direita10500Hxg.......................................................................................................................................12
+l 169.7 = 484.57 = Recuo3008000Hxg..........................................................................................12
+l 182.42 = 499.57 = Recuo3008300Hxg...............................................................................................12
+l 195.02 = 509.77 = Recuo3008504Hxg..................................................................................................12
+l 207.62 = 514.57 = Recuo3008600Hxg....................................................................................................12
+l 220.34 = 519.61 = Recuo3008700Hxg.....................................................................................................12
+l 232.94 = 534.61 = Recuo3009000Hxg..........................................................................................................12
+l 245.66 = 484.57 = Recuo-3008000Hxg.........................................................................................12
+l 258.26 = 499.57 = Recuo-3008300Hxg..............................................................................................12
+l 271.01 = 509.77 = Recuo-3008504Hxg.................................................................................................12
+l 283.61 = 514.57 = Recuo-3008600Hxg...................................................................................................12
+l 296.21 = 519.61 = Recuo-3008700Hxg....................................................................................................12
+l 308.93 = 534.61 = Recuo-3009000Hxg.........................................................................................................12
+l 321.53 = 526.74 = Centro8600Hxg...........................................................................................................Meio
+l 334.25 = 523.95 = Decimal8600Hxg........................................................................................................12,5
+l 346.85 = 546.78 = Centro9000Hxg.................................................................................................................Meio
+l 359.45 = 543.99 = Decimal9000Hxg..............................................................................................................12,5
+l 372.17 = 534.7 = TitulomuitocompridoqueocupaquasetodaalarguradalinhaHxg................................123
+
+=== tocdots-beyond-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocdots-beyond-c14
+--- !office < tocdots-beyond-c14
+@@ 5 5
+l 106.46 = = = Direita8520Hxg.........................................................................................................12
+l 119.18 = = = Direita8600Hxg.........................................................................................................12
+l 131.78 = = = Direita9000Hxg.........................................................................................................12
+l 144.38 = = = Direita9736Hxg.........................................................................................................12
+l 157.1 = = = Direita10500Hxg.......................................................................................................12
+@@ 13 3
+l 207.62 = 494.77 = Recuo3008600Hxg.............................................................................................12
+l 220.34 = = = Recuo3008700Hxg.............................................................................................12
+l 232.94 = = = Recuo3009000Hxg.............................................................................................12
+@@ 21 6
+l 308.93 = 524.77 = Recuo-3009000Hxg......................................................................................................12
+l 321.53 = 509.94 = Centro8600Hxg.....................................................................................................Meio
+l 334.25 = 510.03 = Decimal8600Hxg...................................................................................................12,5
+l 346.85 = 509.94 = Centro9000Hxg.....................................................................................................Meio
+l 359.45 = 510.03 = Decimal9000Hxg...................................................................................................12,5
+l 372.17 = 509.86 = TitulomuitocompridoqueocupaquasetodaalarguradalinhaHxg........................123
+
+=== tocdots-font-Aptos
+@ needs-font Aptos
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-14
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8500"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:cs="Aptos"/>
+<w:sz w:val="16"/>
+<w:szCs w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 8 Hxg</w:t>
+</w:r>
+@+ 10 6
+<w:tab/>
+@+ 17 7
+<w:t xml:space="preserve">12</w:t>
+</w:r>
+</w:p>
+@+ 4 9
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 9 Hxg</w:t>
+@+ 25 4
+@+ 44 3
+@+ 24 5
+@+ 52 3
+@+ 32 12
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 10 Hxg</w:t>
+@+ 56 4
+@+ 75 3
+@+ 55 5
+@+ 83 3
+@+ 63 12
+<w:sz w:val="21"/>
+<w:szCs w:val="21"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 10.5 Hxg</w:t>
+@+ 87 4
+@+ 106 3
+@+ 86 5
+@+ 114 3
+@+ 94 12
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 11 Hxg</w:t>
+@+ 118 4
+@+ 137 3
+@+ 117 5
+@+ 145 3
+@+ 125 12
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 12 Hxg</w:t>
+@+ 149 4
+@+ 168 3
+@+ 148 5
+@+ 176 3
+@+ 156 12
+<w:sz w:val="26"/>
+<w:szCs w:val="26"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 13 Hxg</w:t>
+@+ 180 4
+@+ 199 3
+@+ 179 5
+@+ 207 3
+@+ 187 12
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 14 Hxg</w:t>
+@+ 211 4
+@+ 230 3
+@+ 210 5
+@+ 238 3
+@+ 218 12
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 16 Hxg</w:t>
+@+ 242 4
+@+ 261 3
+@+ 241 5
+@+ 269 3
+@+ 249 12
+<w:sz w:val="36"/>
+<w:szCs w:val="36"/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 18 Hxg</w:t>
+@+ 273 4
+@+ 292 3
+@+ 272 5
+@+ 300 3
+@+ 280 12
+@+ 29 2
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 8 negrito Hxg</w:t>
+@+ 25 6
+<w:b/>
+@+ 23 8
+<w:b/>
+@+ 31 15
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 9 negrito Hxg</w:t>
+@+ 56 6
+@+ 334 7
+@+ 366 4
+@+ 63 14
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 10 negrito Hxg</w:t>
+@+ 87 6
+@+ 368 7
+@+ 400 4
+@+ 94 14
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 10.5 negrito Hxg</w:t>
+@+ 118 6
+@+ 402 7
+@+ 434 4
+@+ 125 14
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 11 negrito Hxg</w:t>
+@+ 149 6
+@+ 436 7
+@+ 468 4
+@+ 156 14
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 12 negrito Hxg</w:t>
+@+ 180 6
+@+ 470 7
+@+ 502 4
+@+ 187 14
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 13 negrito Hxg</w:t>
+@+ 211 6
+@+ 504 7
+@+ 536 4
+@+ 218 14
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 14 negrito Hxg</w:t>
+@+ 242 6
+@+ 538 7
+@+ 570 4
+@+ 249 14
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 16 negrito Hxg</w:t>
+@+ 273 6
+@+ 572 7
+@+ 604 4
+@+ 280 14
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">Secao 18 negrito Hxg</w:t>
+@+ 304 6
+@+ 606 7
+@+ 638 4
+@+ 617 3
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 78.24 85.1 509.93 8.04 Secao8Hxg....................................................................................................................................................................12
+l 89.06 = 509.79 9 Secao9Hxg.................................................................................................................................................12
+l 101.06 = 509.66 9.96 Secao10Hxg...........................................................................................................................12
+l 113.66 = 509.83 10.56 Secao10.5Hxg..................................................................................................................12
+l 126.98 = 509.71 11.04 Secao11Hxg...............................................................................................................12
+l 141.38 = 509.57 12 Secao12Hxg.................................................................................................12
+l 156.98 = 509.56 12.96 Secao13Hxg.........................................................................................12
+l 173.66 = 509.6 14.04 Secao14Hxg..................................................................................12
+l 192.62 = 509.46 15.96 Secao16Hxg....................................................................12
+l 214.1 = 509.37 18 Secao18Hxg..........................................................12
+l 226.58 = 510.03 8.04 Secao8negritoHxg...............................................................................................................................................12 b
+l 237.38 = 509.91 9 Secao9negritoHxg.........................................................................................................................12 b
+l 249.38 = 509.79 9.96 Secao10negritoHxg..........................................................................................................12 b
+l 262.01 = 509.97 10.56 Secao10.5negritoHxg.................................................................................................12 b
+l 275.33 = 509.85 11.04 Secao11negritoHxg...........................................................................................12 b
+l 289.73 = 509.73 12 Secao12negritoHxg..................................................................................12 b
+l 305.33 = = 12.96 Secao13negritoHxg..........................................................................12 b
+l 322.01 = 509.79 14.04 Secao14negritoHxg.................................................................12 b
+l 340.97 = 509.66 15.96 Secao16negritoHxg....................................................12 b
+l 362.45 = 509.6 18 Secao18negritoHxg..........................................12 b
+
+=== tocdots-font-Arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-Aptos
+@@ 12 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 20 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 28 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 43 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 51 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 59 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 74 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 82 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 90 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 105 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 113 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 121 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 136 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 144 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 152 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 167 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 175 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 183 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 198 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 206 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 214 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 229 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 237 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 245 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 260 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 268 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 276 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 291 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 299 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 307 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 322 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 331 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 340 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 356 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 365 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 374 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 390 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 399 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 408 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 424 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 433 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 442 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 458 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 467 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 476 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 492 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 501 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 510 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 526 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 535 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 544 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 560 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 569 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 578 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 594 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 603 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 612 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 628 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 637 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 646 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 509.82 8.04 Secao8Hxg.................................................................................................................................................................12
+l 88.46 = 509.83 9 Secao9Hxg...............................................................................................................................................12
+l 99.74 = 509.59 9.96 Secao10Hxg..............................................................................................................................12
+l 111.74 = 509.77 10.56 Secao10.5Hxg.....................................................................................................................12
+l 124.34 = 509.65 11.04 Secao11Hxg.............................................................................................................12
+l 137.9 = 509.66 12 Secao12Hxg...................................................................................................12
+l 152.66 = 509.42 12.96 Secao13Hxg..........................................................................................12
+l 168.5 = 509.48 14.04 Secao14Hxg................................................................................12
+l 186.5 = 509.37 15.96 Secao16Hxg....................................................................12
+l 206.66 = 509.19 18 Secao18Hxg.........................................................12
+l 218.06 = 509.85 8.04 Secao8negritoHxg...................................................................................................................................................12 b
+l 228.14 = = 9 Secao9negritoHxg.................................................................................................................................12 b
+l 239.42 = 509.62 9.96 Secao10negritoHxg................................................................................................................12 b
+l 251.42 = 509.8 10.56 Secao10.5negritoHxg.......................................................................................................12 b
+l 264.05 = 509.69 11.04 Secao11negritoHxg...............................................................................................12 b
+l 277.61 = = 12 Secao12negritoHxg.....................................................................................12 b
+l 292.37 = 509.46 12.96 Secao13negritoHxg............................................................................12 b
+l 308.21 = 509.52 14.04 Secao14negritoHxg..................................................................12 b
+l 326.21 = 509.42 15.96 Secao16negritoHxg......................................................12 b
+l 346.37 = 509.25 18 Secao18negritoHxg...........................................12 b
+
+=== tocdots-font-Calibri
+@ why engine: one dot more or less in a leader, where the last one fits by a few hundredths of a point
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-Arial
+@@ 12 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 20 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 28 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 43 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 51 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 59 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 74 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 82 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 90 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 105 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 113 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 121 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 136 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 144 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 152 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 167 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 175 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 183 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 198 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 206 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 214 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 229 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 237 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 245 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 260 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 268 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 276 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 291 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 299 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 307 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 322 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 331 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 340 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 356 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 365 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 374 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 390 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 399 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 408 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 424 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 433 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 442 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 458 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 467 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 476 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 492 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 501 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 510 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 526 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 535 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 544 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 560 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 569 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 578 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 594 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 603 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 612 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 628 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 637 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 646 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 509.77 8.04 Secao8Hxg.........................................................................................................................................................................................12
+l 89.18 = 509.72 9 Secao9Hxg..................................................................................................................................................................12
+l 101.18 = 509.67 9.96 Secao10Hxg..............................................................................................................................................12
+l 113.9 = 509.7 10.56 Secao10.5Hxg....................................................................................................................................12
+l 127.1 = 509.68 11.04 Secao11Hxg...............................................................................................................................12
+l 141.5 = 509.63 12 Secao12Hxg....................................................................................................................12
+l 157.1 = 509.46 12.96 Secao13Hxg.........................................................................................................12
+l 173.9 = 509.47 14.04 Secao14Hxg............................................................................................12
+l 192.86 = 509.26 15.96 Secao16Hxg...............................................................................12
+l 214.34 = 509.22 18 Secao18Hxg...................................................................12
+l 226.7 = 509.89 8.04 Secao8negritoHxg..................................................................................................................................................................12 b
+l 237.5 = 509.86 9 Secao9negritoHxg.............................................................................................................................................12 b
+l 249.5 = 509.83 9.96 Secao10negritoHxg...........................................................................................................................12 b
+l 262.25 = 509.87 10.56 Secao10.5negritoHxg.............................................................................................................12 b
+l 275.45 = 509.86 11.04 Secao11negritoHxg.........................................................................................................12 b
+l 289.85 = 509.82 12 Secao12negritoHxg..............................................................................................12 b
+l 305.45 = 509.67 12.96 Secao13negritoHxg.....................................................................................12 b
+l 322.25 = 509.7 14.04 Secao14negritoHxg.............................................................................12 b
+l 341.21 = 509.51 15.96 Secao16negritoHxg..............................................................12 b
+l 362.69 = = 18 Secao18negritoHxg...................................................12 b
+
+=== tocdots-font-Cambria
+@ why font: the dot of Caladea is rounded to 1/1000 em, so one more fits in a leader of Cambria
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-10
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-Calibri
+@@ 12 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 20 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 28 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 43 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 51 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 59 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 74 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 82 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 90 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 105 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 113 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 121 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 136 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 144 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 152 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 167 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 175 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 183 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 198 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 206 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 214 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 229 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 237 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 245 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 260 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 268 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 276 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 291 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 299 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 307 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 322 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 331 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 340 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 356 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 365 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 374 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 390 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 399 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 408 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 424 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 433 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 442 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 458 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 467 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 476 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 492 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 501 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 510 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 526 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 535 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 544 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 560 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 569 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 578 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 594 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 603 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 612 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 628 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 637 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+@@ 646 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 509.58 8.04 Secao8Hxg...............................................................................................................................................................................................................................12
+l 88.82 = 509.56 9 Secao9Hxg............................................................................................................................................................................................................12
+l 100.22 = 509.41 9.96 Secao10Hxg..............................................................................................................................................................................12
+l 112.58 = 509.45 10.56 Secao10.5Hxg...............................................................................................................................................................12
+l 125.3 = 509.32 11.04 Secao11Hxg.........................................................................................................................................................12
+l 139.1 = 509.18 12 Secao12Hxg........................................................................................................................................12
+l 154.1 = 509.15 12.96 Secao13Hxg..............................................................................................................................12
+l 170.3 = 509.18 14.04 Secao14Hxg.................................................................................................................12
+l 188.66 = 508.89 15.96 Secao16Hxg................................................................................................12
+l 209.3 = 508.77 18 Secao18Hxg................................................................................12
+l 220.82 = 509.65 8.04 Secao8negritoHxg..................................................................................................................................................................................12 b
+l 231.26 = 509.42 9 Secao9negritoHxg..................................................................................................................................................................12 b
+l 242.66 = 509.31 9.96 Secao10negritoHxg..........................................................................................................................................12 b
+l 255.02 = 509.38 10.56 Secao10.5negritoHxg.............................................................................................................................12 b
+l 267.77 = = 11.04 Secao11negritoHxg.........................................................................................................................12 b
+l 281.57 = 509.27 12 Secao12negritoHxg..........................................................................................................12 b
+l 296.69 = 509.16 12.96 Secao13negritoHxg..............................................................................................12 b
+l 312.77 = 509.11 14.04 Secao14negritoHxg....................................................................................12 b
+l 331.13 = 508.9 15.96 Secao16negritoHxg...................................................................12 b
+l 351.77 = 508.74 18 Secao18negritoHxg......................................................12 b
+
+=== tocdots-font-CourierNew
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-24
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-Cambria
+@@ 12 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 20 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 28 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 43 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 51 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 59 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 74 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 82 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 90 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 105 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 113 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 121 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 136 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 144 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 152 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 167 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 175 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 183 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 198 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 206 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 214 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 229 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 237 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 245 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 260 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 268 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 276 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 291 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 299 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 307 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 322 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 331 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 340 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 356 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 365 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 374 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 390 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 399 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 408 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 424 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 433 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 442 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 458 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 467 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 476 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 492 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 501 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 510 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 526 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 535 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 544 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 560 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 569 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 578 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 594 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 603 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 612 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 628 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 637 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 646 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+--- !office
+look
+page 595.32 841.92
+l 77.52 85.1 509.28 8.04 Secao8Hxg...........................................................................12
+l 87.38 = 509.14 9 Secao9Hxg.................................................................12
+l 98.42 = 509 9.96 Secao10Hxg........................................................12
+l 110.18 = 509.05 10.56 Secao10.5Hxg..................................................12
+l 122.42 = 508.92 11.04 Secao11Hxg..................................................12
+l 135.74 = 508.78 12 Secao12Hxg............................................12
+l 150.14 = 508.64 12.96 Secao13Hxg........................................12
+l 165.74 = 508.56 14.04 Secao14Hxg...................................12
+l 183.26 = 508.28 15.96 Secao16Hxg..............................12
+l 203.06 = 508.06 18 Secao18Hxg.........................12
+l 215.18 = 509.52 8.04 Secao8negritoHxg...................................................................12 b
+l 225.02 = 509.41 9 Secao9negritoHxg.........................................................12 b
+l 236.06 = 509.3 9.96 Secao10negritoHxg................................................12 b
+l 247.82 = 509.37 10.56 Secao10.5negritoHxg..........................................12 b
+l 260.06 = 509.25 11.04 Secao11negritoHxg..........................................12 b
+l 273.41 = 509.14 12 Secao12negritoHxg....................................12 b
+l 287.81 = 509.03 12.96 Secao13negritoHxg................................12 b
+l 303.41 = 508.98 14.04 Secao14negritoHxg...........................12 b
+l 320.93 = 508.76 15.96 Secao16negritoHxg......................12 b
+l 340.73 = 508.6 18 Secao18negritoHxg.................12 b
+
+=== tocdots-font-Georgia
+@ needs-font Georgia
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-17
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-CourierNew
+@@ 12 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 20 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 28 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 43 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 51 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 59 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 74 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 82 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 90 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 105 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 113 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 121 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 136 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 144 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 152 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 167 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 175 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 183 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 198 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 206 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 214 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 229 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 237 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 245 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 260 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 268 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 276 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 291 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 299 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 307 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 322 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 331 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 340 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 356 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 365 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 374 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 390 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 399 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 408 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 424 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 433 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 442 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 458 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 467 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 476 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 492 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 501 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 510 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 526 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 535 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 544 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 560 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 569 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 578 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 594 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 603 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 612 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 628 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 637 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+@@ 646 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/>
+--- !office
+look
+page 595.32 841.92
+l 78.12 85.1 509.89 8.04 Secao8Hxg............................................................................................................................................................................12
+l 88.22 = 509.78 9 Secao9Hxg........................................................................................................................................................12
+l 99.38 = 509.79 9.96 Secao10Hxg......................................................................................................................................12
+l 111.14 = 509.86 10.56 Secao10.5Hxg.......................................................................................................................12
+l 123.5 = 509.74 11.04 Secao11Hxg....................................................................................................................12
+l 136.94 = 509.63 12 Secao12Hxg.........................................................................................................12
+l 151.46 = 509.52 12.96 Secao13Hxg...............................................................................................12
+l 167.18 = 509.59 14.04 Secao14Hxg.....................................................................................12
+l 184.94 = 509.38 15.96 Secao16Hxg........................................................................12
+l 204.86 = 509.34 18 Secao18Hxg..............................................................12
+l 216.26 = 509.99 8.04 Secao8negritoHxg.............................................................................................................................12 b
+l 226.34 = 509.83 9 Secao9negritoHxg...........................................................................................................12 b
+l 237.5 = 509.79 9.96 Secao10negritoHxg..............................................................................................12 b
+l 249.26 = 509.78 10.56 Secao10.5negritoHxg...................................................................................12 b
+l 261.65 = 509.82 11.04 Secao11negritoHxg..................................................................................12 b
+l 275.09 = 509.66 12 Secao12negritoHxg.......................................................................12 b
+l 289.61 = 509.62 12.96 Secao13negritoHxg................................................................12 b
+l 305.21 = 509.65 14.04 Secao14negritoHxg........................................................12 b
+l 322.97 = 509.44 15.96 Secao16negritoHxg............................................12 b
+l 343.01 = 509.55 18 Secao18negritoHxg...................................12 b
+
+=== tocdots-font-SegoeUI
+@ needs-font Segoe UI
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-13
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-Georgia
+@@ 12 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 20 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 28 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 43 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 51 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 59 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 74 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 82 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 90 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 105 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 113 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 121 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 136 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 144 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 152 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 167 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 175 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 183 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 198 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 206 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 214 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 229 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 237 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 245 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 260 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 268 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 276 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 291 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 299 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 307 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 322 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 331 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 340 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 356 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 365 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 374 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 390 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 399 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 408 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 424 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 433 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 442 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 458 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 467 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 476 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 492 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 501 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 510 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 526 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 535 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 544 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 560 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 569 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 578 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 594 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 603 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 612 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 628 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 637 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+@@ 646 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:cs="Segoe UI"/>
+--- !office
+look
+page 595.32 841.92
+l 79.44 85.1 509.8 8.04 Secao8Hxg..............................................................................................................................................................................................................12
+l 91.22 = 509.67 9 Secao9Hxg..............................................................................................................................................................................................12
+l 104.3 = 509.65 9.96 Secao10Hxg...................................................................................................................................................................12
+l 118.1 = 509.7 10.56 Secao10.5Hxg.....................................................................................................................................................12
+l 132.62 = 509.69 11.04 Secao11Hxg................................................................................................................................................12
+l 148.34 = 509.56 12 Secao12Hxg................................................................................................................................12
+l 165.38 = 509.43 12.96 Secao13Hxg.......................................................................................................................12
+l 183.74 = 509.47 14.04 Secao14Hxg............................................................................................................12
+l 204.5 = 509.32 15.96 Secao16Hxg.........................................................................................12
+l 227.9 = 509.23 18 Secao18Hxg..........................................................................12
+l 241.1 = 509.74 8.04 Secao8negritoHxg............................................................................................................................................................12 b
+l 252.86 = 509.62 9 Secao9negritoHxg........................................................................................................................................12 b
+l 265.85 = 509.51 9.96 Secao10negritoHxg................................................................................................................12 b
+l 279.65 = 509.57 10.56 Secao10.5negritoHxg......................................................................................................12 b
+l 294.29 = 509.58 11.04 Secao11negritoHxg...................................................................................................12 b
+l 310.01 = 509.46 12 Secao12negritoHxg.........................................................................................12 b
+l 327.05 = 509.23 12.96 Secao13negritoHxg...............................................................................12 b
+l 345.41 = 509.3 14.04 Secao14negritoHxg.....................................................................12 b
+l 366.17 = 509.19 15.96 Secao16negritoHxg.......................................................12 b
+l 389.57 = 508.91 18 Secao18negritoHxg............................................12 b
+
+=== tocdots-font-Tahoma
+@ needs-font Tahoma
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-19
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-SegoeUI
+@@ 12 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 20 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 28 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 43 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 51 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 59 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 74 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 82 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 90 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 105 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 113 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 121 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 136 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 144 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 152 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 167 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 175 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 183 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 198 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 206 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 214 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 229 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 237 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 245 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 260 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 268 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 276 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 291 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 299 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 307 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 322 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 331 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 340 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 356 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 365 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 374 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 390 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 399 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 408 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 424 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 433 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 442 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 458 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 467 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 476 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 492 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 501 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 510 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 526 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 535 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 544 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 560 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 569 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 578 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 594 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 603 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 612 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 628 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 637 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+@@ 646 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:cs="Tahoma"/>
+--- !office
+look
+page 595.32 841.92
+l 78.72 85.1 509.94 8.04 Secao8Hxg..........................................................................................................................................................12
+l 89.54 = 509.82 9 Secao9Hxg....................................................................................................................................12
+l 101.42 = 509.7 9.96 Secao10Hxg.....................................................................................................................12
+l 114.02 = 509.76 10.56 Secao10.5Hxg........................................................................................................12
+l 127.1 = = 11.04 Secao11Hxg......................................................................................................12
+l 141.38 = = 12 Secao12Hxg..............................................................................................12
+l 156.98 = 509.65 12.96 Secao13Hxg...................................................................................12
+l 173.66 = 509.71 14.04 Secao14Hxg............................................................................12
+l 192.38 = 509.47 15.96 Secao16Hxg................................................................12
+l 213.74 = 509.42 18 Secao18Hxg......................................................12
+l 225.5 = 510.07 8.04 Secao8negritoHxg....................................................................................................................................12 b
+l 236.3 = 509.93 9 Secao9negritoHxg....................................................................................................................12 b
+l 248.06 = 509.92 9.96 Secao10negritoHxg.................................................................................................12 b
+l 260.66 = 510.04 10.56 Secao10.5negritoHxg.....................................................................................12 b
+l 273.77 = 509.97 11.04 Secao11negritoHxg...................................................................................12 b
+l 288.05 = 509.96 12 Secao12negritoHxg...........................................................................12 b
+l 303.65 = 509.82 12.96 Secao13negritoHxg................................................................12 b
+l 320.33 = 509.88 14.04 Secao14negritoHxg........................................................12 b
+l 339.17 = 509.72 15.96 Secao16negritoHxg.............................................12 b
+l 360.53 = 509.76 18 Secao18negritoHxg....................................12 b
+
+=== tocdots-font-TimesNewRoman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-Tahoma
+@@ 12 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 20 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 28 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 43 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 51 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 59 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 74 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 82 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 90 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 105 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 113 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 121 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 136 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 144 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 152 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 167 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 175 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 183 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 198 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 206 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 214 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 229 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 237 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 245 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 260 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 268 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 276 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 291 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 299 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 307 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 322 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 331 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 340 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 356 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 365 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 374 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 390 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 399 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 408 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 424 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 433 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 442 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 458 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 467 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 476 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 492 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 501 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 510 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 526 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 535 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 544 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 560 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 569 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 578 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 594 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 603 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 612 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 628 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 637 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 646 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 509.94 8.04 Secao8Hxg........................................................................................................................................................................................12
+l 88.46 = 509.9 9 Secao9Hxg.................................................................................................................................................................12
+l 99.74 = 509.86 9.96 Secao10Hxg.............................................................................................................................................12
+l 111.74 = 509.78 10.56 Secao10.5Hxg...................................................................................................................................12
+l 124.22 = 509.76 11.04 Secao11Hxg..............................................................................................................................12
+l 137.78 = 509.72 12 Secao12Hxg...................................................................................................................12
+l 152.66 = 509.68 12.96 Secao13Hxg........................................................................................................12
+l 168.5 = 509.69 14.04 Secao14Hxg..............................................................................................12
+l 186.38 = 509.61 15.96 Secao16Hxg...............................................................................12
+l 206.66 = 509.46 18 Secao18Hxg..................................................................12
+l 218.06 = 509.89 8.04 Secao8negritoHxg..........................................................................................................................................................................12 b
+l 228.14 = 509.84 9 Secao9negritoHxg....................................................................................................................................................12 b
+l 239.42 = 509.79 9.96 Secao10negritoHxg................................................................................................................................12 b
+l 251.42 = 509.7 10.56 Secao10.5negritoHxg.....................................................................................................................12 b
+l 263.93 = 509.68 11.04 Secao11negritoHxg.................................................................................................................12 b
+l 277.49 = 509.63 12 Secao12negritoHxg.....................................................................................................12 b
+l 292.37 = 509.58 12.96 Secao13negritoHxg..........................................................................................12 b
+l 308.21 = 509.59 14.04 Secao14negritoHxg.................................................................................12 b
+l 326.09 = 509.5 15.96 Secao16negritoHxg..................................................................12 b
+l 346.37 = 509.34 18 Secao18negritoHxg....................................................12 b
+
+=== tocdots-font-Verdana
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-7
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-TimesNewRoman
+@@ 12 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 20 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 28 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 43 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 51 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 59 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 74 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 82 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 90 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 105 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 113 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 121 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 136 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 144 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 152 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 167 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 175 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 183 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 198 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 206 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 214 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 229 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 237 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 245 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 260 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 268 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 276 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 291 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 299 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 307 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 322 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 331 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 340 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 356 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 365 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 374 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 390 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 399 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 408 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 424 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 433 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 442 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 458 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 467 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 476 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 492 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 501 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 510 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 526 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 535 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 544 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 560 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 569 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 578 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 594 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 603 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 612 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 628 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 637 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 646 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+--- !office
+look
+page 595.32 841.92
+l 78.84 85.1 509.77 8.04 Secao8Hxg.............................................................................................................................12
+l 89.54 = 509.72 9 Secao9Hxg.............................................................................................................12
+l 101.66 = 509.55 9.96 Secao10Hxg...............................................................................................12
+l 114.26 = 509.65 10.56 Secao10.5Hxg.....................................................................................12
+l 127.46 = 509.56 11.04 Secao11Hxg.................................................................................12
+l 141.86 = 509.51 12 Secao12Hxg...........................................................................12
+l 157.46 = 509.34 12.96 Secao13Hxg...................................................................12
+l 174.38 = 509.36 14.04 Secao14Hxg...........................................................12
+l 193.34 = 509.13 15.96 Secao16Hxg..................................................12
+l 214.82 = 508.98 18 Secao18Hxg.........................................12
+l 226.58 = 509.89 8.04 Secao8negritoHxg................................................................................................................12 b
+l 237.26 = 509.69 9 Secao9negritoHxg...............................................................................................12 b
+l 249.26 = 509.72 9.96 Secao10negritoHxg...............................................................................12 b
+l 261.89 = 509.76 10.56 Secao10.5negritoHxg......................................................................12 b
+l 275.21 = 509.72 11.04 Secao11negritoHxg.....................................................................12 b
+l 289.61 = 509.63 12 Secao12negritoHxg............................................................12 b
+l 305.09 = 509.55 12.96 Secao13negritoHxg.....................................................12 b
+l 322.01 = 509.54 14.04 Secao14negritoHxg..............................................12 b
+l 340.97 = 509.37 15.96 Secao16negritoHxg...................................12 b
+l 362.45 = 509.4 18 Secao18negritoHxg...........................12 b
+
+=== tocdots-indent-Arial11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-Verdana
+@@ 9 0
+<w:ind w:left="0"/>
+@@ 11 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 19 5
+@@ 27 6
+<w:t xml:space="preserve">7</w:t>
+@@ 40 0
+<w:ind w:left="4"/>
+@@ 42 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 50 5
+@@ 58 6
+<w:t xml:space="preserve">7</w:t>
+@@ 71 0
+<w:ind w:left="8"/>
+@@ 73 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 81 5
+@@ 89 6
+<w:t xml:space="preserve">7</w:t>
+@@ 102 0
+<w:ind w:left="12"/>
+@@ 104 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 112 5
+@@ 120 6
+<w:t xml:space="preserve">7</w:t>
+@@ 133 0
+<w:ind w:left="16"/>
+@@ 135 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 143 5
+@@ 151 6
+<w:t xml:space="preserve">7</w:t>
+@@ 164 0
+<w:ind w:left="20"/>
+@@ 166 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 174 5
+@@ 182 6
+<w:t xml:space="preserve">7</w:t>
+@@ 195 0
+<w:ind w:left="24"/>
+@@ 197 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 205 5
+@@ 213 6
+<w:t xml:space="preserve">7</w:t>
+@@ 226 0
+<w:ind w:left="28"/>
+@@ 228 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 236 5
+@@ 244 6
+<w:t xml:space="preserve">7</w:t>
+@@ 257 0
+<w:ind w:left="32"/>
+@@ 259 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 267 5
+@@ 275 6
+<w:t xml:space="preserve">7</w:t>
+@@ 288 0
+<w:ind w:left="36"/>
+@@ 290 6
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 298 5
+@@ 306 6
+<w:t xml:space="preserve">7</w:t>
+@@ 319 0
+<w:ind w:left="40"/>
+@@ 321 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 330 6
+@@ 339 7
+<w:t xml:space="preserve">7</w:t>
+@@ 353 0
+<w:ind w:left="44"/>
+@@ 355 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 364 6
+@@ 373 7
+<w:t xml:space="preserve">7</w:t>
+@@ 387 0
+<w:ind w:left="48"/>
+@@ 389 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 398 6
+@@ 407 7
+<w:t xml:space="preserve">7</w:t>
+@@ 421 0
+<w:ind w:left="52"/>
+@@ 423 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 432 6
+@@ 441 7
+<w:t xml:space="preserve">7</w:t>
+@@ 455 0
+<w:ind w:left="56"/>
+@@ 457 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 466 6
+@@ 475 7
+<w:t xml:space="preserve">7</w:t>
+@@ 489 0
+<w:ind w:left="60"/>
+@@ 491 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 500 6
+@@ 509 7
+<w:t xml:space="preserve">7</w:t>
+@@ 523 0
+<w:ind w:left="64"/>
+@@ 525 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 534 6
+@@ 543 7
+<w:t xml:space="preserve">7</w:t>
+@@ 557 0
+<w:ind w:left="68"/>
+@@ 559 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 568 6
+@@ 577 7
+<w:t xml:space="preserve">7</w:t>
+@@ 591 0
+<w:ind w:left="72"/>
+@@ 593 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 602 6
+@@ 611 7
+<w:t xml:space="preserve">7</w:t>
+@@ 625 0
+<w:ind w:left="76"/>
+@@ 627 7
+<w:t xml:space="preserve">Secao Hxg</w:t>
+@@ 636 6
+@@ 645 7
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="80"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="84"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="88"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="92"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="96"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="100"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="104"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="108"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="112"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="116"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="120"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+@+ 618 7
+<w:ind w:left="124"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Secao Hxg</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">7</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.74 11.04 SecaoHxg....................................................................................................................7
+l 93.86 85.34 = = SecaoHxg....................................................................................................................7
+l 106.46 85.46 = = SecaoHxg....................................................................................................................7
+l 119.18 85.7 = = SecaoHxg....................................................................................................................7
+l 131.78 85.94 = = SecaoHxg....................................................................................................................7
+l 144.38 86.06 = = SecaoHxg....................................................................................................................7
+l 157.1 86.3 = = SecaoHxg....................................................................................................................7
+l 169.7 86.54 = = SecaoHxg....................................................................................................................7
+l 182.42 86.66 = = SecaoHxg....................................................................................................................7
+l 195.02 86.9 = = SecaoHxg...................................................................................................................7
+l 207.62 87.14 = = SecaoHxg...................................................................................................................7
+l 220.34 87.26 = = SecaoHxg...................................................................................................................7
+l 232.94 87.5 = = SecaoHxg...................................................................................................................7
+l 245.66 87.74 = = SecaoHxg...................................................................................................................7
+l 258.26 87.86 = = SecaoHxg...................................................................................................................7
+l 271.01 88.1 = = SecaoHxg...................................................................................................................7
+l 283.61 88.34 = = SecaoHxg...................................................................................................................7
+l 296.21 88.46 = = SecaoHxg...................................................................................................................7
+l 308.93 88.7 = = SecaoHxg...................................................................................................................7
+l 321.53 88.94 = = SecaoHxg...................................................................................................................7
+l 334.25 89.06 = = SecaoHxg...................................................................................................................7
+l 346.85 89.3 = = SecaoHxg...................................................................................................................7
+l 359.45 89.54 = = SecaoHxg...................................................................................................................7
+l 372.17 89.66 = = SecaoHxg...................................................................................................................7
+l 384.77 89.9 = = SecaoHxg..................................................................................................................7
+l 397.49 90.14 = = SecaoHxg..................................................................................................................7
+l 410.09 90.26 = = SecaoHxg..................................................................................................................7
+l 422.69 90.5 = = SecaoHxg..................................................................................................................7
+l 435.41 90.74 = = SecaoHxg..................................................................................................................7
+l 448.03 90.86 = = SecaoHxg..................................................................................................................7
+l 460.75 91.1 = = SecaoHxg..................................................................................................................7
+l 473.35 91.34 = = SecaoHxg..................................................................................................................7
+
+=== tocdots-indent-Calibri11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocdots-indent-Arial11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 509.78 11.04 SecaoHxg......................................................................................................................................7
+l 94.7 85.34 = = SecaoHxg......................................................................................................................................7
+l 108.14 85.46 = = SecaoHxg......................................................................................................................................7
+l 121.58 85.7 = = SecaoHxg......................................................................................................................................7
+l 135.02 85.94 = = SecaoHxg......................................................................................................................................7
+l 148.46 86.06 = = SecaoHxg......................................................................................................................................7
+l 161.9 86.3 = = SecaoHxg......................................................................................................................................7
+l 175.34 86.54 = = SecaoHxg......................................................................................................................................7
+l 188.66 86.66 = = SecaoHxg......................................................................................................................................7
+l 202.1 86.9 = = SecaoHxg......................................................................................................................................7
+l 215.54 87.14 = = SecaoHxg.....................................................................................................................................7
+l 228.98 87.26 = = SecaoHxg.....................................................................................................................................7
+l 242.42 87.5 = = SecaoHxg.....................................................................................................................................7
+l 255.86 87.74 = = SecaoHxg.....................................................................................................................................7
+l 269.33 87.86 = = SecaoHxg.....................................................................................................................................7
+l 282.77 88.1 = = SecaoHxg.....................................................................................................................................7
+l 296.21 88.34 = = SecaoHxg.....................................................................................................................................7
+l 309.65 88.46 = = SecaoHxg.....................................................................................................................................7
+l 322.97 88.7 = = SecaoHxg.....................................................................................................................................7
+l 336.41 88.94 = = SecaoHxg.....................................................................................................................................7
+l 349.85 89.06 = = SecaoHxg.....................................................................................................................................7
+l 363.29 89.3 = = SecaoHxg.....................................................................................................................................7
+l 376.73 89.54 = = SecaoHxg.....................................................................................................................................7
+l 390.17 89.66 = = SecaoHxg.....................................................................................................................................7
+l 403.61 89.9 = = SecaoHxg....................................................................................................................................7
+l 417.05 90.14 = = SecaoHxg....................................................................................................................................7
+l 430.49 90.26 = = SecaoHxg....................................................................................................................................7
+l 443.95 90.5 = = SecaoHxg....................................................................................................................................7
+l 457.27 90.74 = = SecaoHxg....................................................................................................................................7
+l 470.71 90.86 = = SecaoHxg....................................................................................................................................7
+l 484.15 91.1 = = SecaoHxg....................................................................................................................................7
+l 497.59 91.34 = = SecaoHxg....................................................................................................................................7
+
+=== tocdots-indent-TimesNewRoman12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocdots-indent-Arial11
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 509.69 12 SecaoHxg..........................................................................................................................7
+l 95.78 85.34 = = SecaoHxg..........................................................................................................................7
+l 109.58 85.46 = = SecaoHxg..........................................................................................................................7
+l 123.38 85.7 = = SecaoHxg..........................................................................................................................7
+l 137.18 85.94 = = SecaoHxg.........................................................................................................................7
+l 150.98 86.06 = = SecaoHxg.........................................................................................................................7
+l 164.78 86.3 = = SecaoHxg.........................................................................................................................7
+l 178.58 86.54 = = SecaoHxg.........................................................................................................................7
+l 192.38 86.66 = = SecaoHxg.........................................................................................................................7
+l 206.18 86.9 = = SecaoHxg.........................................................................................................................7
+l 219.98 87.14 = = SecaoHxg.........................................................................................................................7
+l 233.78 87.26 = = SecaoHxg.........................................................................................................................7
+l 247.58 87.5 = = SecaoHxg.........................................................................................................................7
+l 261.38 87.74 = = SecaoHxg.........................................................................................................................7
+l 275.21 87.86 = = SecaoHxg.........................................................................................................................7
+l 289.01 88.1 = = SecaoHxg.........................................................................................................................7
+l 302.81 88.34 = = SecaoHxg.........................................................................................................................7
+l 316.61 88.46 = = SecaoHxg.........................................................................................................................7
+l 330.41 88.7 = = SecaoHxg.........................................................................................................................7
+l 344.21 88.94 = = SecaoHxg........................................................................................................................7
+l 358.01 89.06 = = SecaoHxg........................................................................................................................7
+l 371.81 89.3 = = SecaoHxg........................................................................................................................7
+l 385.61 89.54 = = SecaoHxg........................................................................................................................7
+l 399.41 89.66 = = SecaoHxg........................................................................................................................7
+l 413.21 89.9 = = SecaoHxg........................................................................................................................7
+l 427.01 90.14 = = SecaoHxg........................................................................................................................7
+l 440.83 90.26 = = SecaoHxg........................................................................................................................7
+l 454.63 90.5 = = SecaoHxg........................................................................................................................7
+l 468.43 90.74 = = SecaoHxg........................................................................................................................7
+l 482.23 90.86 = = SecaoHxg........................................................................................................................7
+l 496.03 91.1 = = SecaoHxg........................................................................................................................7
+l 509.83 91.34 = = SecaoHxg........................................................................................................................7
+
+=== tocdots-kinds
+@ needs-font Verdana
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-TimesNewRoman
+@@ 12 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 16 1
+<w:t xml:space="preserve">Tipo dot Hxg</w:t>
+@@ 20 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 28 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 32 1
+<w:t xml:space="preserve">34</w:t>
+@@ 38 1
+<w:tab w:val="right" w:leader="hyphen" w:pos="8500"/>
+@@ 43 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 47 1
+<w:t xml:space="preserve">Tipo hyphen Hxg</w:t>
+@@ 51 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 59 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 63 1
+<w:t xml:space="preserve">34</w:t>
+@@ 69 1
+<w:tab w:val="right" w:leader="underscore" w:pos="8500"/>
+@@ 74 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 78 1
+<w:t xml:space="preserve">Tipo underscore Hxg</w:t>
+@@ 82 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 90 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 94 1
+<w:t xml:space="preserve">34</w:t>
+@@ 100 1
+<w:tab w:val="right" w:leader="middleDot" w:pos="8500"/>
+@@ 105 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 109 1
+<w:t xml:space="preserve">Tipo middleDot Hxg</w:t>
+@@ 113 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 121 3
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 477 2
+@@ 125 1
+<w:t xml:space="preserve">34</w:t>
+@@ 131 0
+<w:tab w:val="right" w:leader="heavy" w:pos="8500"/>
+@+ 624 4
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 153 3
+<w:t xml:space="preserve">Tipo heavy Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 145 7
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 153 3
+<w:t xml:space="preserve">34</w:t>
+@+ 618 5
+<w:tab w:val="center" w:leader="dot" w:pos="6000"/>
+@+ 624 4
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 153 3
+<w:t xml:space="preserve">Centro Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 145 7
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 153 3
+<w:t xml:space="preserve">Meio</w:t>
+@+ 618 5
+<w:tab w:val="decimal" w:leader="dot" w:pos="7000"/>
+@+ 624 4
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 153 3
+<w:t xml:space="preserve">Decimal Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 145 7
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 153 3
+<w:t xml:space="preserve">123,45</w:t>
+@+ 618 5
+<w:tab w:val="left" w:leader="dot" w:pos="7000"/>
+@+ 624 4
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 153 3
+<w:t xml:space="preserve">Esquerda Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 145 7
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@+ 153 3
+<w:t xml:space="preserve">Texto</w:t>
+@+ 618 5
+@@ 136 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 140 1
+<w:t xml:space="preserve">Tipo dot Hxg</w:t>
+@@ 144 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 152 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 156 1
+<w:t xml:space="preserve">34</w:t>
+@@ 162 0
+<w:tab w:val="right" w:leader="hyphen" w:pos="8500"/>
+@+ 624 4
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Tipo hyphen Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 145 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">34</w:t>
+@+ 618 5
+<w:tab w:val="right" w:leader="underscore" w:pos="8500"/>
+@+ 624 4
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Tipo underscore Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 145 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">34</w:t>
+@+ 618 5
+<w:tab w:val="right" w:leader="middleDot" w:pos="8500"/>
+@+ 624 4
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Tipo middleDot Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 145 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">34</w:t>
+@+ 618 5
+<w:tab w:val="right" w:leader="heavy" w:pos="8500"/>
+@+ 624 4
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Tipo heavy Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 145 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">34</w:t>
+@+ 618 5
+<w:tab w:val="center" w:leader="dot" w:pos="6000"/>
+@+ 624 4
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Centro Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 145 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Meio</w:t>
+@+ 618 5
+<w:tab w:val="decimal" w:leader="dot" w:pos="7000"/>
+@+ 624 4
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Decimal Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 145 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">123,45</w:t>
+@+ 618 5
+<w:tab w:val="left" w:leader="dot" w:pos="7000"/>
+@+ 624 4
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Esquerda Hxg</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 145 7
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@+ 153 3
+<w:t xml:space="preserve">Texto</w:t>
+@+ 618 5
+@@ 171 1
+<w:t xml:space="preserve">Tipo dot Hxg</w:t>
+@@ 187 1
+<w:t xml:space="preserve">34</w:t>
+@@ 193 1
+<w:tab w:val="right" w:leader="hyphen" w:pos="8500"/>
+@@ 199 2
+@+ 511 2
+@@ 202 1
+<w:t xml:space="preserve">Tipo hyphen Hxg</w:t>
+@@ 207 2
+@+ 511 2
+@@ 215 2
+@+ 511 2
+@@ 218 1
+<w:t xml:space="preserve">34</w:t>
+@@ 224 1
+<w:tab w:val="right" w:leader="underscore" w:pos="8500"/>
+@@ 230 2
+@+ 511 2
+@@ 233 1
+<w:t xml:space="preserve">Tipo underscore Hxg</w:t>
+@@ 238 2
+@+ 511 2
+@@ 246 2
+@+ 511 2
+@@ 249 1
+<w:t xml:space="preserve">34</w:t>
+@@ 255 1
+<w:tab w:val="right" w:leader="middleDot" w:pos="8500"/>
+@@ 261 2
+@+ 511 2
+@@ 264 1
+<w:t xml:space="preserve">Tipo middleDot Hxg</w:t>
+@@ 269 2
+@+ 511 2
+@@ 277 2
+@+ 511 2
+@@ 280 1
+<w:t xml:space="preserve">34</w:t>
+@@ 286 1
+<w:tab w:val="right" w:leader="heavy" w:pos="8500"/>
+@@ 292 2
+@+ 511 2
+@@ 295 1
+<w:t xml:space="preserve">Tipo heavy Hxg</w:t>
+@@ 300 2
+@+ 511 2
+@@ 308 2
+@+ 511 2
+@@ 311 1
+<w:t xml:space="preserve">34</w:t>
+@@ 317 1
+<w:tab w:val="center" w:leader="dot" w:pos="6000"/>
+@@ 323 3
+@+ 511 2
+@@ 327 1
+<w:t xml:space="preserve">Centro Hxg</w:t>
+@@ 332 3
+@+ 511 2
+@@ 341 3
+@+ 511 2
+@@ 345 1
+<w:t xml:space="preserve">Meio</w:t>
+@@ 351 1
+<w:tab w:val="decimal" w:leader="dot" w:pos="7000"/>
+@@ 357 3
+@+ 511 2
+@@ 361 1
+<w:t xml:space="preserve">Decimal Hxg</w:t>
+@@ 366 3
+@+ 511 2
+@@ 375 3
+@+ 511 2
+@@ 379 1
+<w:t xml:space="preserve">123,45</w:t>
+@@ 385 1
+<w:tab w:val="left" w:leader="dot" w:pos="7000"/>
+@@ 391 0
+@+ 184 3
+<w:t xml:space="preserve">Esquerda Hxg</w:t>
+@+ 172 15
+<w:t xml:space="preserve">Texto</w:t>
+@+ 618 10
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 393 1
+@@ 395 1
+<w:t xml:space="preserve">Tipo dot Hxg</w:t>
+@@ 399 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 402 1
+@@ 408 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@@ 411 1
+@@ 413 1
+<w:t xml:space="preserve">34</w:t>
+@@ 419 1
+<w:tab w:val="right" w:leader="hyphen" w:pos="8500"/>
+@@ 424 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 429 1
+<w:t xml:space="preserve">Tipo hyphen Hxg</w:t>
+@@ 433 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 442 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 447 1
+<w:t xml:space="preserve">34</w:t>
+@@ 453 1
+<w:tab w:val="right" w:leader="underscore" w:pos="8500"/>
+@@ 458 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 463 1
+<w:t xml:space="preserve">Tipo underscore Hxg</w:t>
+@@ 467 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 476 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 481 1
+<w:t xml:space="preserve">34</w:t>
+@@ 487 1
+<w:tab w:val="right" w:leader="middleDot" w:pos="8500"/>
+@@ 492 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 497 1
+<w:t xml:space="preserve">Tipo middleDot Hxg</w:t>
+@@ 501 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 510 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 515 1
+<w:t xml:space="preserve">34</w:t>
+@@ 521 1
+<w:tab w:val="right" w:leader="heavy" w:pos="8500"/>
+@@ 526 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 531 1
+<w:t xml:space="preserve">Tipo heavy Hxg</w:t>
+@@ 535 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 544 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 549 1
+<w:t xml:space="preserve">34</w:t>
+@@ 555 1
+<w:tab w:val="center" w:leader="dot" w:pos="6000"/>
+@@ 560 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 565 1
+<w:t xml:space="preserve">Centro Hxg</w:t>
+@@ 569 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 578 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 583 1
+<w:t xml:space="preserve">Meio</w:t>
+@@ 589 1
+<w:tab w:val="decimal" w:leader="dot" w:pos="7000"/>
+@@ 594 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 599 1
+<w:t xml:space="preserve">Decimal Hxg</w:t>
+@@ 603 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 612 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 617 1
+<w:t xml:space="preserve">123,45</w:t>
+@@ 623 1
+<w:tab w:val="left" w:leader="dot" w:pos="7000"/>
+@@ 628 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 633 1
+<w:t xml:space="preserve">Esquerda Hxg</w:t>
+@@ 637 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 646 4
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:cs="Verdana"/>
+@+ 409 2
+@@ 651 1
+<w:t xml:space="preserve">Texto</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.71 11.04 TipodotHxg...............................................................................................................34
+l 93.86 = = = TipohyphenHxg---------------------------------------------------------------------------------------34
+l 106.46 = = = TipounderscoreHxg__________________________________________________34
+l 119.18 = = = TipomiddleDotHxg••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••34
+l 131.78 = = = TipoheavyHxg______________________________________________________34
+l 144.38 = 396.75 = CentroHxg.........................................................................Meio
+l 157.1 = 450.12 = DecimalHxg.....................................................................................123,45
+l 169.7 = 462.39 = EsquerdaHxg.........................................................................................Texto
+l 182.54 = 509.98 = TipodotHxg................................................................................................................................34
+l 195.86 = = = TipohyphenHxg----------------------------------------------------------------------------------------------------34
+l 209.3 = = = TipounderscoreHxg_________________________________________________________34
+l 222.74 = = = TipomiddleDotHxg•••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••34
+l 236.18 = = = TipoheavyHxg______________________________________________________________34
+l 249.62 = 396.35 = CentroHxg......................................................................................Meio
+l 263.09 = 448.4 = DecimalHxg....................................................................................................123,45
+l 276.53 = 459.83 = EsquerdaHxg........................................................................................................Texto
+l 290.69 = 509.8 12 TipodotHxg....................................................................................................................34
+l 304.49 = = = TipohyphenHxg----------------------------------------------------------------------------------34
+l 318.29 = = = TipounderscoreHxg___________________________________________________34
+l 332.09 = = = TipomiddleDotHxg••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••34
+l 345.89 = = = TipoheavyHxg_______________________________________________________34
+l 359.69 = 397.43 = CentroHxg............................................................................Meio
+l 373.49 = 449.4 = DecimalHxg.........................................................................................123,45
+l 387.29 = 462.71 = EsquerdaHxg.............................................................................................Texto
+l 400.01 = 509.71 9.96 TipodotHxg................................................................................................34
+l 412.13 = = = TipohyphenHxg-----------------------------------------------------------------------34
+l 424.25 = = = TipounderscoreHxg________________________________________________34
+l 436.49 = = = TipomiddleDotHxg••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••34
+l 448.63 = = = TipoheavyHxg____________________________________________________34
+l 460.75 = 396.19 = CentroHxg...............................................................Meio
+l 472.87 = 450.74 = DecimalHxg.........................................................................123,45
+l 485.11 = 462.67 = EsquerdaHxg.............................................................................Texto
+
+=== tocdots-margin-1000
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-indent-Arial11
+@@ 7 1
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 24 18
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 43 1
+<w:ind w:left="6"/>
+@@ 58 1
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 75 18
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 94 1
+<w:ind w:left="18"/>
+@@ 109 1
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 126 18
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 145 1
+<w:ind w:left="30"/>
+@@ 160 1
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 177 18
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 196 1
+<w:ind w:left="42"/>
+@@ 211 1
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 228 18
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 247 1
+<w:ind w:left="54"/>
+@@ 262 1
+<w:tab w:val="right" w:leader="dot" w:pos="8000"/>
+@@ 276 272
+@@ 550 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1000" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 50.04 449.62 11.04 SecaoHxg............................................................................................................7
+l 93.86 50.4 = = SecaoHxg............................................................................................................7
+l 106.46 50.64 = = SecaoHxg............................................................................................................7
+l 119.18 50.88 = = SecaoHxg............................................................................................................7
+l 131.78 51.24 = = SecaoHxg............................................................................................................7
+l 144.38 51.6 = = SecaoHxg............................................................................................................7
+l 157.1 51.84 = = SecaoHxg............................................................................................................7
+l 169.7 52.2 = = SecaoHxg............................................................................................................7
+l 182.42 52.44 = = SecaoHxg...........................................................................................................7
+l 195.02 52.68 = = SecaoHxg...........................................................................................................7
+l 207.62 53.04 = = SecaoHxg...........................................................................................................7
+
+=== tocdots-margin-1013
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-margin-1000
+@@ 193 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1013" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 50.64 450.22 11.04 SecaoHxg............................................................................................................7
+l 93.86 51 = = SecaoHxg............................................................................................................7
+l 106.46 51.24 = = SecaoHxg............................................................................................................7
+l 119.18 51.48 = = SecaoHxg............................................................................................................7
+l 131.78 51.84 = = SecaoHxg............................................................................................................7
+l 144.38 52.2 = = SecaoHxg............................................................................................................7
+l 157.1 52.44 = = SecaoHxg...........................................................................................................7
+l 169.7 52.8 = = SecaoHxg...........................................................................................................7
+l 182.42 53.04 = = SecaoHxg...........................................................................................................7
+l 195.02 53.28 = = SecaoHxg...........................................................................................................7
+l 207.62 53.64 = = SecaoHxg...........................................................................................................7
+
+=== tocdots-margin-1027
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-margin-1013
+@@ 193 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1027" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 51.36 450.94 11.04 SecaoHxg............................................................................................................7
+l 93.86 51.72 = = SecaoHxg............................................................................................................7
+l 106.46 51.96 = = SecaoHxg............................................................................................................7
+l 119.18 52.2 = = SecaoHxg............................................................................................................7
+l 131.78 52.56 = = SecaoHxg...........................................................................................................7
+l 144.38 52.92 = = SecaoHxg...........................................................................................................7
+l 157.1 53.16 = = SecaoHxg...........................................................................................................7
+l 169.7 53.52 = = SecaoHxg...........................................................................................................7
+l 182.42 53.76 = = SecaoHxg...........................................................................................................7
+l 195.02 54 = = SecaoHxg...........................................................................................................7
+l 207.62 54.36 = = SecaoHxg...........................................................................................................7
+
+=== tocdots-margin-1040
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-margin-1027
+@@ 193 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1040" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 51.96 451.54 11.04 SecaoHxg............................................................................................................7
+l 93.86 52.32 = = SecaoHxg............................................................................................................7
+l 106.46 52.56 = = SecaoHxg...........................................................................................................7
+l 119.18 52.8 = = SecaoHxg...........................................................................................................7
+l 131.78 53.16 = = SecaoHxg...........................................................................................................7
+l 144.38 53.52 = = SecaoHxg...........................................................................................................7
+l 157.1 53.76 = = SecaoHxg...........................................................................................................7
+l 169.7 54.12 = = SecaoHxg...........................................................................................................7
+l 182.42 54.36 = = SecaoHxg...........................................................................................................7
+l 195.02 54.6 = = SecaoHxg...........................................................................................................7
+l 207.62 54.96 = = SecaoHxg...........................................................................................................7
+
+=== tocdots-margin-1701
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-margin-1040
+@@ 193 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 484.66 11.04 SecaoHxg............................................................................................................7
+l 93.86 85.46 = = SecaoHxg............................................................................................................7
+l 106.46 85.7 = = SecaoHxg............................................................................................................7
+l 119.18 85.94 = = SecaoHxg............................................................................................................7
+l 131.78 86.3 = = SecaoHxg............................................................................................................7
+l 144.38 86.66 = = SecaoHxg............................................................................................................7
+l 157.1 86.9 = = SecaoHxg...........................................................................................................7
+l 169.7 87.26 = = SecaoHxg...........................................................................................................7
+l 182.42 87.5 = = SecaoHxg...........................................................................................................7
+l 195.02 87.74 = = SecaoHxg...........................................................................................................7
+l 207.62 88.1 = = SecaoHxg...........................................................................................................7
+
+=== tocdots-runfmt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-font-Arial
+@@ 13 124
+@@ 140 1
+<w:t xml:space="preserve">Tab igual Hxg</w:t>
+@@ 156 94
+<w:t xml:space="preserve">56</w:t>
+@@ 261 2
+@+ 477 2
+@@ 264 1
+<w:t xml:space="preserve">Tab times16 Hxg</w:t>
+@@ 268 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 277 2
+@+ 477 2
+@@ 280 1
+<w:t xml:space="preserve">56</w:t>
+@@ 292 2
+@+ 477 2
+@@ 295 1
+<w:t xml:space="preserve">Tab arial8 Hxg</w:t>
+@@ 300 2
+@+ 341 2
+@@ 308 2
+@+ 477 2
+@@ 311 1
+<w:t xml:space="preserve">56</w:t>
+@@ 323 3
+@+ 477 2
+@@ 327 1
+<w:t xml:space="preserve">Tab negrito Hxg</w:t>
+@@ 332 2
+@+ 477 2
+@@ 341 3
+@+ 477 2
+@@ 345 1
+<w:t xml:space="preserve">56</w:t>
+@@ 357 3
+@+ 477 2
+@@ 361 1
+<w:t xml:space="preserve">Tab sublinhado Hxg</w:t>
+@@ 366 3
+@+ 477 2
+<w:u w:val="single"/>
+@@ 375 3
+@+ 477 2
+@@ 379 1
+<w:t xml:space="preserve">56</w:t>
+@@ 391 3
+@+ 477 2
+@@ 395 1
+<w:t xml:space="preserve">Tab cor Hxg</w:t>
+@@ 400 3
+@+ 477 2
+<w:color w:val="C00000"/>
+@@ 409 3
+@+ 477 2
+@@ 413 1
+<w:t xml:space="preserve">56</w:t>
+@@ 425 3
+@+ 477 2
+@@ 429 1
+<w:t xml:space="preserve">Tab espacado Hxg</w:t>
+@@ 434 3
+@+ 477 2
+<w:spacing w:val="40"/>
+@@ 443 3
+@+ 477 2
+@@ 447 1
+<w:t xml:space="preserve">56</w:t>
+@@ 461 1
+@@ 463 1
+<w:t xml:space="preserve">Tab escala150 Hxg</w:t>
+@@ 470 1
+<w:w w:val="150"/>
+@@ 479 1
+@@ 481 1
+<w:t xml:space="preserve">56</w:t>
+@@ 493 3
+@+ 477 2
+@@ 497 1
+<w:t xml:space="preserve">Tab sobrescrito Hxg</w:t>
+@@ 502 3
+@+ 477 2
+<w:vertAlign w:val="superscript"/>
+@@ 511 3
+@+ 477 2
+@@ 515 1
+<w:t xml:space="preserve">56</w:t>
+@@ 527 3
+@+ 477 2
+@@ 531 1
+<w:t xml:space="preserve">Tab oculto-web Hxg</w:t>
+@@ 536 3
+@+ 477 2
+<w:webHidden/>
+@@ 545 3
+@+ 477 2
+@@ 549 1
+<w:t xml:space="preserve">56</w:t>
+@@ 561 3
+@+ 477 2
+@@ 565 1
+<w:t xml:space="preserve">Tab courier Hxg</w:t>
+@@ 569 4
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@+ 477 2
+@@ 579 3
+@+ 477 2
+@@ 583 1
+<w:t xml:space="preserve">56</w:t>
+@@ 595 3
+@+ 477 2
+@@ 599 1
+<w:t xml:space="preserve">Numero grande Hxg</w:t>
+@@ 604 3
+@+ 477 2
+@@ 613 28
+@+ 477 2
+@@ 642 1
+@@ 646 4
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+@@ 651 1
+<w:t xml:space="preserve">78</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 509.73 11.04 TabigualHxg.............................................................................................................56
+l 93.86 = = 15.96 Tabtimes16Hxg..................................................................................56
+l 106.46 = = 11.04 Tabarial8Hxg.....................................................................................................................................................56
+l 119.18 = = = TabnegritoHxg..........................................................................................................56 13,106b
+l 131.78 = = = TabsublinhadoHxg....................................................................................................56
+l 144.38 = = = TabcorHxg................................................................................................................56 9,112#C00000
+l 157.1 = = = TabespacadoHxg.............................................................56
+l 169.7 = = = Tabescala150Hxg...................................................................56
+l 182.42 = 182.85 = TabsobrescritoHxg
+l 178.46 184.34 496.79 6.96 ...................................................................................................................................................................
+l 182.42 497.98 509.73 11.04 56
+l 195.02 85.1 = = Taboculto-webHxg....................................................................................................56
+l 207.62 = = = TabcourierHxg..................................................56
+l 228.74 = 509.12 20.04 NumerograndeHxg..................................................................................................78
+o path 182.9 132.98 497.97 133.82
+
+=== tocdots-tabpos-Arial11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tocdots-indent-Arial11
+@@ 7 1
+<w:tab w:val="right" w:leader="dot" w:pos="8400"/>
+@@ 9 1
+@@ 24 1
+<w:tab w:val="right" w:leader="dot" w:pos="8404"/>
+@@ 26 1
+@@ 41 1
+<w:tab w:val="right" w:leader="dot" w:pos="8408"/>
+@@ 43 1
+@@ 58 1
+<w:tab w:val="right" w:leader="dot" w:pos="8412"/>
+@@ 60 1
+@@ 75 1
+<w:tab w:val="right" w:leader="dot" w:pos="8416"/>
+@@ 77 1
+@@ 92 1
+<w:tab w:val="right" w:leader="dot" w:pos="8420"/>
+@@ 94 1
+@@ 109 1
+<w:tab w:val="right" w:leader="dot" w:pos="8424"/>
+@@ 111 1
+@@ 126 1
+<w:tab w:val="right" w:leader="dot" w:pos="8428"/>
+@@ 128 1
+@@ 143 1
+<w:tab w:val="right" w:leader="dot" w:pos="8432"/>
+@@ 145 1
+@@ 160 1
+<w:tab w:val="right" w:leader="dot" w:pos="8436"/>
+@@ 162 1
+@@ 177 1
+<w:tab w:val="right" w:leader="dot" w:pos="8440"/>
+@@ 179 1
+@@ 194 1
+<w:tab w:val="right" w:leader="dot" w:pos="8444"/>
+@@ 196 1
+@@ 211 1
+<w:tab w:val="right" w:leader="dot" w:pos="8448"/>
+@@ 213 1
+@@ 228 1
+<w:tab w:val="right" w:leader="dot" w:pos="8452"/>
+@@ 230 1
+@@ 245 1
+<w:tab w:val="right" w:leader="dot" w:pos="8456"/>
+@@ 247 1
+@@ 262 1
+<w:tab w:val="right" w:leader="dot" w:pos="8460"/>
+@@ 264 1
+@@ 279 1
+<w:tab w:val="right" w:leader="dot" w:pos="8464"/>
+@@ 281 1
+@@ 296 1
+<w:tab w:val="right" w:leader="dot" w:pos="8468"/>
+@@ 298 1
+@@ 313 1
+<w:tab w:val="right" w:leader="dot" w:pos="8472"/>
+@@ 315 1
+@@ 330 1
+<w:tab w:val="right" w:leader="dot" w:pos="8476"/>
+@@ 332 1
+@@ 347 1
+<w:tab w:val="right" w:leader="dot" w:pos="8480"/>
+@@ 349 1
+@@ 364 1
+<w:tab w:val="right" w:leader="dot" w:pos="8484"/>
+@@ 366 1
+@@ 381 1
+<w:tab w:val="right" w:leader="dot" w:pos="8488"/>
+@@ 383 1
+@@ 398 1
+<w:tab w:val="right" w:leader="dot" w:pos="8492"/>
+@@ 400 1
+@@ 415 1
+<w:tab w:val="right" w:leader="dot" w:pos="8496"/>
+@@ 417 1
+@@ 434 1
+@@ 449 1
+<w:tab w:val="right" w:leader="dot" w:pos="8504"/>
+@@ 451 1
+@@ 466 1
+<w:tab w:val="right" w:leader="dot" w:pos="8508"/>
+@@ 468 1
+@@ 483 1
+<w:tab w:val="right" w:leader="dot" w:pos="8512"/>
+@@ 485 1
+@@ 500 1
+<w:tab w:val="right" w:leader="dot" w:pos="8516"/>
+@@ 502 1
+@@ 517 1
+<w:tab w:val="right" w:leader="dot" w:pos="8520"/>
+@@ 519 1
+@@ 534 1
+<w:tab w:val="right" w:leader="dot" w:pos="8524"/>
+@@ 536 1
+@@ 546 0
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7800"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7804"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7808"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7812"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7816"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7820"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7824"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7828"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7832"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7836"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7840"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7844"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7848"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7852"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7856"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7860"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7864"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7868"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7872"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7876"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7880"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7884"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7888"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7892"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7896"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7900"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7904"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7908"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7912"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7916"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7920"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+@+ 529 5
+<w:tab w:val="left" w:leader="dot" w:pos="7924"/>
+</w:tabs>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Item Hxg</w:t>
+@+ 540 5
+<w:t xml:space="preserve">Fim</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 504.7 11.04 SecaoHxg..................................................................................................................7
+l 93.86 = 504.94 = SecaoHxg...................................................................................................................7
+l 106.46 = 505.06 = SecaoHxg...................................................................................................................7
+l 119.18 = 505.3 = SecaoHxg...................................................................................................................7
+l 131.78 = 505.54 = SecaoHxg...................................................................................................................7
+l 144.38 = 505.66 = SecaoHxg...................................................................................................................7
+l 157.1 = 505.9 = SecaoHxg...................................................................................................................7
+l 169.7 = 506.14 = SecaoHxg...................................................................................................................7
+l 182.42 = 506.26 = SecaoHxg...................................................................................................................7
+l 195.02 = 506.5 = SecaoHxg...................................................................................................................7
+l 207.62 = 506.74 = SecaoHxg...................................................................................................................7
+l 220.34 = 506.86 = SecaoHxg...................................................................................................................7
+l 232.94 = 507.1 = SecaoHxg...................................................................................................................7
+l 245.66 = 507.34 = SecaoHxg...................................................................................................................7
+l 258.26 = 507.46 = SecaoHxg...................................................................................................................7
+l 271.01 = 507.7 = SecaoHxg...................................................................................................................7
+l 283.61 = 507.94 = SecaoHxg...................................................................................................................7
+l 296.21 = 508.06 = SecaoHxg....................................................................................................................7
+l 308.93 = 508.3 = SecaoHxg....................................................................................................................7
+l 321.53 = 508.54 = SecaoHxg....................................................................................................................7
+l 334.25 = 508.66 = SecaoHxg....................................................................................................................7
+l 346.85 = 508.9 = SecaoHxg....................................................................................................................7
+l 359.45 = 509.14 = SecaoHxg....................................................................................................................7
+l 372.17 = 509.26 = SecaoHxg....................................................................................................................7
+l 384.77 = 509.5 = SecaoHxg....................................................................................................................7
+l 397.49 = 509.74 = SecaoHxg....................................................................................................................7
+l 410.09 = 509.86 = SecaoHxg....................................................................................................................7
+l 422.69 = = = SecaoHxg....................................................................................................................7
+l 435.41 = = = SecaoHxg....................................................................................................................7
+l 448.03 = = = SecaoHxg....................................................................................................................7
+l 460.75 = = = SecaoHxg....................................................................................................................7
+l 473.35 = = = SecaoHxg....................................................................................................................7
+l 485.95 = 492.79 = ItemHxg..............................................................................................................Fim
+l 498.67 = 493.03 = ItemHxg..............................................................................................................Fim
+l 511.27 = 493.15 = ItemHxg..............................................................................................................Fim
+l 523.99 = 493.39 = ItemHxg..............................................................................................................Fim
+l 536.59 = 493.63 = ItemHxg..............................................................................................................Fim
+l 549.31 = 493.75 = ItemHxg..............................................................................................................Fim
+l 561.91 = 493.99 = ItemHxg..............................................................................................................Fim
+l 574.51 = 494.23 = ItemHxg..............................................................................................................Fim
+l 587.23 = 494.35 = ItemHxg..............................................................................................................Fim
+l 599.83 = 494.59 = ItemHxg..............................................................................................................Fim
+l 612.55 = 494.83 = ItemHxg..............................................................................................................Fim
+l 625.18 = 494.95 = ItemHxg..............................................................................................................Fim
+l 637.78 = 495.19 = ItemHxg...............................................................................................................Fim
+l 650.5 = 495.43 = ItemHxg...............................................................................................................Fim
+l 663.1 = 495.55 = ItemHxg...............................................................................................................Fim
+l 675.82 = 495.79 = ItemHxg...............................................................................................................Fim
+l 688.42 = 496.03 = ItemHxg...............................................................................................................Fim
+l 701.02 = 496.15 = ItemHxg...............................................................................................................Fim
+l 713.74 = 496.39 = ItemHxg...............................................................................................................Fim
+l 726.34 = 496.63 = ItemHxg...............................................................................................................Fim
+l 739.06 = 496.75 = ItemHxg...............................................................................................................Fim
+l 751.66 = 496.99 = ItemHxg...............................................................................................................Fim
+l 764.26 = 497.23 = ItemHxg...............................................................................................................Fim
+page 595.32 841.92
+l 81.12 = 497.35 = ItemHxg...............................................................................................................Fim
+l 93.86 = 497.59 = ItemHxg...............................................................................................................Fim
+l 106.46 = 497.83 = ItemHxg...............................................................................................................Fim
+l 119.18 = 497.95 = ItemHxg...............................................................................................................Fim
+l 131.78 = 498.19 = ItemHxg................................................................................................................Fim
+l 144.38 = 498.43 = ItemHxg................................................................................................................Fim
+l 157.1 = 498.55 = ItemHxg................................................................................................................Fim
+l 169.7 = 498.79 = ItemHxg................................................................................................................Fim
+l 182.42 = 499.03 = ItemHxg................................................................................................................Fim
+
+=== tocdots-tabpos-Calibri11
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocdots-tabpos-Arial11
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 504.74 11.04 SecaoHxg.....................................................................................................................................7
+l 94.7 = 504.98 = SecaoHxg.....................................................................................................................................7
+l 108.14 = 505.1 = SecaoHxg.....................................................................................................................................7
+l 121.58 = 505.34 = SecaoHxg.....................................................................................................................................7
+l 135.02 = 505.58 = SecaoHxg.....................................................................................................................................7
+l 148.46 = 505.7 = SecaoHxg.....................................................................................................................................7
+l 161.9 = 505.94 = SecaoHxg.....................................................................................................................................7
+l 175.34 = 506.18 = SecaoHxg.....................................................................................................................................7
+l 188.66 = 506.3 = SecaoHxg.....................................................................................................................................7
+l 202.1 = 506.54 = SecaoHxg.....................................................................................................................................7
+l 215.54 = 506.78 = SecaoHxg.....................................................................................................................................7
+l 228.98 = 506.9 = SecaoHxg.....................................................................................................................................7
+l 242.42 = 507.14 = SecaoHxg.....................................................................................................................................7
+l 255.86 = 507.38 = SecaoHxg.....................................................................................................................................7
+l 269.33 = 507.5 = SecaoHxg......................................................................................................................................7
+l 282.77 = 507.74 = SecaoHxg......................................................................................................................................7
+l 296.21 = 507.98 = SecaoHxg......................................................................................................................................7
+l 309.65 = 508.1 = SecaoHxg......................................................................................................................................7
+l 322.97 = 508.34 = SecaoHxg......................................................................................................................................7
+l 336.41 = 508.58 = SecaoHxg......................................................................................................................................7
+l 349.85 = 508.7 = SecaoHxg......................................................................................................................................7
+l 363.29 = 508.94 = SecaoHxg......................................................................................................................................7
+l 376.73 = 509.18 = SecaoHxg......................................................................................................................................7
+l 390.17 = 509.3 = SecaoHxg......................................................................................................................................7
+l 403.61 = 509.54 = SecaoHxg......................................................................................................................................7
+l 417.05 = 509.78 = SecaoHxg......................................................................................................................................7
+l 430.49 = 509.9 = SecaoHxg......................................................................................................................................7
+l 443.95 = = = SecaoHxg......................................................................................................................................7
+l 457.27 = = = SecaoHxg......................................................................................................................................7
+l 470.71 = = = SecaoHxg......................................................................................................................................7
+l 484.15 = = = SecaoHxg......................................................................................................................................7
+l 497.59 = = = SecaoHxg......................................................................................................................................7
+l 511.03 = 490.76 = ItemHxg..............................................................................................................................Fim
+l 524.47 = 491 = ItemHxg..............................................................................................................................Fim
+l 537.91 = 491.12 = ItemHxg..............................................................................................................................Fim
+l 551.35 = 491.36 = ItemHxg..............................................................................................................................Fim
+l 564.79 = 491.6 = ItemHxg..............................................................................................................................Fim
+l 578.23 = 491.72 = ItemHxg..............................................................................................................................Fim
+l 591.55 = 491.96 = ItemHxg..............................................................................................................................Fim
+l 604.99 = 492.2 = ItemHxg..............................................................................................................................Fim
+l 618.46 = 492.32 = ItemHxg..............................................................................................................................Fim
+l 631.9 = 492.56 = ItemHxg..............................................................................................................................Fim
+l 645.34 = 492.8 = ItemHxg..............................................................................................................................Fim
+l 658.78 = 492.92 = ItemHxg..............................................................................................................................Fim
+l 672.22 = 493.16 = ItemHxg...............................................................................................................................Fim
+l 685.66 = 493.4 = ItemHxg...............................................................................................................................Fim
+l 699.1 = 493.52 = ItemHxg...............................................................................................................................Fim
+l 712.54 = 493.76 = ItemHxg...............................................................................................................................Fim
+l 725.86 = 494 = ItemHxg...............................................................................................................................Fim
+l 739.3 = 494.12 = ItemHxg...............................................................................................................................Fim
+l 752.74 = 494.36 = ItemHxg...............................................................................................................................Fim
+l 766.18 = 494.6 = ItemHxg...............................................................................................................................Fim
+page 595.32 841.92
+l 81.24 = 494.72 = ItemHxg...............................................................................................................................Fim
+l 94.7 = 494.96 = ItemHxg...............................................................................................................................Fim
+l 108.14 = 495.2 = ItemHxg...............................................................................................................................Fim
+l 121.58 = 495.32 = ItemHxg...............................................................................................................................Fim
+l 135.02 = 495.56 = ItemHxg...............................................................................................................................Fim
+l 148.46 = 495.8 = ItemHxg...............................................................................................................................Fim
+l 161.9 = 495.92 = ItemHxg................................................................................................................................Fim
+l 175.34 = 496.16 = ItemHxg................................................................................................................................Fim
+l 188.66 = 496.4 = ItemHxg................................................................................................................................Fim
+l 202.1 = 496.52 = ItemHxg................................................................................................................................Fim
+l 215.54 = 496.76 = ItemHxg................................................................................................................................Fim
+l 228.98 = 497 = ItemHxg................................................................................................................................Fim
+
+=== tocdots-tabpos-TimesNewRoman12
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-20
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tocdots-tabpos-Arial11
+--- !office
+look
+page 595.32 841.92
+l 81.96 85.1 504.65 12 SecaoHxg........................................................................................................................7
+l 95.78 = 504.89 = SecaoHxg........................................................................................................................7
+l 109.58 = 505.01 = SecaoHxg........................................................................................................................7
+l 123.38 = 505.25 = SecaoHxg........................................................................................................................7
+l 137.18 = 505.49 = SecaoHxg........................................................................................................................7
+l 150.98 = 505.61 = SecaoHxg........................................................................................................................7
+l 164.78 = 505.85 = SecaoHxg........................................................................................................................7
+l 178.58 = 506.09 = SecaoHxg........................................................................................................................7
+l 192.38 = 506.21 = SecaoHxg........................................................................................................................7
+l 206.18 = 506.45 = SecaoHxg........................................................................................................................7
+l 219.98 = 506.69 = SecaoHxg.........................................................................................................................7
+l 233.78 = 506.81 = SecaoHxg.........................................................................................................................7
+l 247.58 = 507.05 = SecaoHxg.........................................................................................................................7
+l 261.38 = 507.29 = SecaoHxg.........................................................................................................................7
+l 275.21 = 507.41 = SecaoHxg.........................................................................................................................7
+l 289.01 = 507.65 = SecaoHxg.........................................................................................................................7
+l 302.81 = 507.89 = SecaoHxg.........................................................................................................................7
+l 316.61 = 508.01 = SecaoHxg.........................................................................................................................7
+l 330.41 = 508.25 = SecaoHxg.........................................................................................................................7
+l 344.21 = 508.49 = SecaoHxg.........................................................................................................................7
+l 358.01 = 508.61 = SecaoHxg.........................................................................................................................7
+l 371.81 = 508.85 = SecaoHxg.........................................................................................................................7
+l 385.61 = 509.09 = SecaoHxg.........................................................................................................................7
+l 399.41 = 509.21 = SecaoHxg.........................................................................................................................7
+l 413.21 = 509.45 = SecaoHxg.........................................................................................................................7
+l 427.01 = 509.69 = SecaoHxg..........................................................................................................................7
+l 440.83 = 509.81 = SecaoHxg..........................................................................................................................7
+l 454.63 = = = SecaoHxg..........................................................................................................................7
+l 468.43 = = = SecaoHxg..........................................................................................................................7
+l 482.23 = = = SecaoHxg..........................................................................................................................7
+l 496.03 = = = SecaoHxg..........................................................................................................................7
+l 509.83 = = = SecaoHxg..........................................................................................................................7
+l 523.63 = 494.39 = ItemHxg..................................................................................................................Fim
+l 537.43 = 494.63 = ItemHxg..................................................................................................................Fim
+l 551.23 = 494.75 = ItemHxg..................................................................................................................Fim
+l 565.03 = 494.99 = ItemHxg..................................................................................................................Fim
+l 578.83 = 495.23 = ItemHxg..................................................................................................................Fim
+l 592.63 = 495.35 = ItemHxg..................................................................................................................Fim
+l 606.43 = 495.59 = ItemHxg..................................................................................................................Fim
+l 620.26 = 495.83 = ItemHxg..................................................................................................................Fim
+l 634.06 = 495.95 = ItemHxg..................................................................................................................Fim
+l 647.86 = 496.19 = ItemHxg..................................................................................................................Fim
+l 661.66 = 496.43 = ItemHxg...................................................................................................................Fim
+l 675.46 = 496.55 = ItemHxg...................................................................................................................Fim
+l 689.26 = 496.79 = ItemHxg...................................................................................................................Fim
+l 703.06 = 497.03 = ItemHxg...................................................................................................................Fim
+l 716.86 = 497.15 = ItemHxg...................................................................................................................Fim
+l 730.66 = 497.39 = ItemHxg...................................................................................................................Fim
+l 744.46 = 497.63 = ItemHxg...................................................................................................................Fim
+l 758.26 = 497.75 = ItemHxg...................................................................................................................Fim
+page 595.32 841.92
+l 81.96 = 497.99 = ItemHxg...................................................................................................................Fim
+l 95.78 = 498.23 = ItemHxg...................................................................................................................Fim
+l 109.58 = 498.35 = ItemHxg...................................................................................................................Fim
+l 123.38 = 498.59 = ItemHxg...................................................................................................................Fim
+l 137.18 = 498.83 = ItemHxg...................................................................................................................Fim
+l 150.98 = 498.95 = ItemHxg...................................................................................................................Fim
+l 164.78 = 499.19 = ItemHxg...................................................................................................................Fim
+l 178.58 = 499.43 = ItemHxg....................................................................................................................Fim
+l 192.38 = 499.55 = ItemHxg....................................................................................................................Fim
+l 206.18 = 499.79 = ItemHxg....................................................................................................................Fim
+l 219.98 = 500.03 = ItemHxg....................................................................................................................Fim
+l 233.78 = 500.15 = ItemHxg....................................................................................................................Fim
+l 247.58 = 500.39 = ItemHxg....................................................................................................................Fim
+l 261.38 = 500.63 = ItemHxg....................................................................................................................Fim

@@ -1,0 +1,671 @@
+uo-corpus 1
+
+=== tf-body-none-c14
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:align>right</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="1016000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="5" name="obj"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="obj"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="1016000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Ancora Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8500" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4250"/>
+<w:gridCol w:w="4250"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4250" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Linha 1 Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 73 6
+<w:t xml:space="preserve">Celula Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 72 7
+<w:t xml:space="preserve">Linha 2 Hxg</w:t>
+@+ 80 21
+<w:t xml:space="preserve">Linha 3 Hxg</w:t>
+@+ 102 14
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 141.99 = AncoraHxg
+l 106.94 = 350.71 = Linha1HxgCelulaHxg
+l 120.14 = = = Linha2HxgCelulaHxg
+l 133.34 = = = Linha3HxgCelulaHxg
+l 146.42 = 141.25 = DepoisHxg
+o path 79.46 96.14 79.94 96.62
+o path = = = =
+o path 79.94 = 292 =
+o path 292.01 = 292.49 =
+o path 292.49 = 504.58 =
+o path 504.58 = 505.06 =
+o path = = = =
+o path 79.46 96.62 79.94 109.34
+o path 292.01 = 292.49 =
+o path 504.58 = 505.06 =
+o path 79.46 109.34 79.94 109.82
+@+ 11 4
+o path 79.46 109.82 79.94 122.42
+@+ 17 2
+o path 79.46 122.42 79.94 122.9
+@+ 20 4
+o path 79.46 122.9 79.94 135.62
+o path = 135.62 = 136.1
+@+ 10 2
+o path 292.01 122.9 292.49 135.62
+o path = 135.62 = 136.1
+o path 292.49 = 504.58 =
+o path 504.58 122.9 505.06 135.62
+@+ 33 2
+o image 390.25 83.5 510.25 163.5
+
+=== tf-body-none
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-body-none-c14
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 141.99 = AncoraHxg
+l 106.94 90.74 356.35 = Linha1HxgCelulaHxg
+l 120.14 = = = Linha2HxgCelulaHxg
+l 133.34 = = = Linha3HxgCelulaHxg
+l 146.42 85.1 141.25 = DepoisHxg
+o path 85.1 96.14 85.58 96.62
+o path = = = =
+o path 85.58 = 297.64 =
+o path 297.65 = 298.13 =
+o path 298.13 = 510.22 =
+o path 510.22 = 510.7 =
+o path = = = =
+o path 85.1 96.62 85.58 109.34
+o path 297.65 = 298.13 =
+o path 510.22 = 510.7 =
+o path 85.1 109.34 85.58 109.82
+@+ 11 4
+o path 85.1 109.82 85.58 122.42
+@+ 17 2
+o path 85.1 122.42 85.58 122.9
+@+ 20 4
+o path 85.1 122.9 85.58 135.62
+o path = 135.62 = 136.1
+@+ 10 2
+o path 297.65 122.9 298.13 135.62
+o path = 135.62 = 136.1
+o path 298.13 = 510.22 =
+o path 510.22 122.9 510.7 135.62
+@+ 33 2
+o image 390.25 83.5 510.25 163.5
+
+=== tf-body-square-c14
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tf-body-none-c14
+@@ 22 1
+<wp:wrapSquare wrapText="bothSides"/>
+--- !office < tf-body-none-c14
+@@ 5 5
+l 174.38 = 350.71 = Linha1HxgCelulaHxg
+l 187.46 = = = Linha2HxgCelulaHxg
+l 200.66 = = = Linha3HxgCelulaHxg
+l 213.74 = 141.25 = DepoisHxg
+o path 79.46 163.58 79.94 164.06
+@@ 16 1
+o path 79.46 164.06 79.94 176.66
+@@ 19 1
+o path 79.46 176.66 79.94 177.14
+@@ 24 1
+o path 79.46 177.14 79.94 189.86
+@@ 27 1
+o path 79.46 189.86 79.94 190.34
+@@ 32 2
+o path 79.46 190.34 79.94 202.94
+o path = 202.94 = 203.42
+@@ 36 2
+o path 292.01 190.34 292.49 202.94
+o path = 202.94 = 203.42
+@@ 39 2
+o path 504.58 190.34 505.06 202.94
+o path = 202.94 = 203.42
+
+=== tf-body-square
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-body-square-c14
+--- !office < tf-body-none
+@@ 5 5
+l 174.38 90.74 356.35 = Linha1HxgCelulaHxg
+l 187.46 = = = Linha2HxgCelulaHxg
+l 200.66 = = = Linha3HxgCelulaHxg
+l 213.74 85.1 141.25 = DepoisHxg
+o path 85.1 163.46 85.58 163.94
+@@ 16 1
+o path 85.1 163.94 85.58 176.66
+@@ 19 1
+o path 85.1 176.66 85.58 177.14
+@@ 24 1
+o path 85.1 177.14 85.58 189.86
+@@ 27 1
+o path 85.1 189.86 85.58 190.34
+@@ 32 2
+o path 85.1 190.34 85.58 202.94
+o path = 202.94 = 203.42
+@@ 36 2
+o path 297.65 190.34 298.13 202.94
+o path = 202.94 = 203.42
+@@ 39 2
+o path 510.22 190.34 510.7 202.94
+o path = 202.94 = 203.42
+
+=== tf-body-tb-c14
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tf-body-square-c14
+@@ 22 1
+<wp:wrapTopAndBottom/>
+--- !office < tf-body-square-c14
+@@ 4 6
+l 173.9 = 141.99 = AncoraHxg
+l 186.98 = 350.71 = Linha1HxgCelulaHxg
+l 200.18 = = = Linha2HxgCelulaHxg
+l 213.26 = = = Linha3HxgCelulaHxg
+l 226.46 = 141.25 = DepoisHxg
+o path 79.46 176.18 79.94 176.66
+@@ 16 1
+o path 79.46 176.66 79.94 189.26
+@@ 19 1
+o path 79.46 189.26 79.94 189.74
+@@ 24 1
+o path 79.46 189.74 79.94 202.46
+@@ 27 1
+o path 79.46 202.46 79.94 202.94
+@@ 32 2
+o path 79.46 202.94 79.94 215.66
+o path = 215.66 = 216.14
+@@ 36 2
+o path 292.01 202.94 292.49 215.66
+o path = 215.66 = 216.14
+@@ 39 2
+o path 504.58 202.94 505.06 215.66
+o path = 215.66 = 216.14
+
+=== tf-body-tb
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-body-tb-c14
+--- !office < tf-body-square
+@@ 4 6
+l 173.78 = 141.99 = AncoraHxg
+l 186.98 90.74 356.35 = Linha1HxgCelulaHxg
+l 200.18 = = = Linha2HxgCelulaHxg
+l 213.26 = = = Linha3HxgCelulaHxg
+l 226.46 85.1 141.25 = DepoisHxg
+o path 85.1 176.18 85.58 176.66
+@@ 16 1
+o path 85.1 176.66 85.58 189.26
+@@ 19 1
+o path 85.1 189.26 85.58 189.74
+@@ 24 1
+o path 85.1 189.74 85.58 202.46
+@@ 27 1
+o path 85.1 202.46 85.58 202.94
+@@ 32 2
+o path 85.1 202.94 85.58 215.66
+o path = 215.66 = 216.14
+@@ 36 2
+o path 297.65 202.94 298.13 215.66
+o path = 215.66 = 216.14
+@@ 39 2
+o path 510.22 202.94 510.7 215.66
+o path = 215.66 = 216.14
+
+=== tf-hdr-behind-narrow-c14
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 13
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:align>right</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>-444500</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="1397000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="5" name="obj"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="obj"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="1397000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 20 1
+<w:t xml:space="preserve">Cab Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tf-body-tb-c14
+@@ 4 52
+@@ 58 1
+<w:tblW w:w="4000" w:type="dxa"/>
+@@ 69 2
+<w:gridCol w:w="2000"/>
+<w:gridCol w:w="2000"/>
+@@ 75 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 85 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 97 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 107 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 119 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 129 1
+<w:tcW w:w="2000" w:type="dxa"/>
+@@ 145 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 127.21 11.04 CabHxg
+l 81.72 = 238.15 = Linha1HxgCelulaHxg
+l 94.82 = = = Linha2HxgCelulaHxg
+l 108.02 = = = Linha3HxgCelulaHxg
+l 121.1 = 141.25 = DepoisHxg
+o image 390.25 0.4 510.25 110.4
+o path 79.46 70.8 79.94 71.28
+o path = = = =
+o path 79.94 = 179.42 =
+o path 179.42 = 179.9 =
+o path 179.9 = 279.52 =
+o path 279.53 = 280.01 =
+o path = = = =
+o path 79.46 71.28 79.94 84.02
+o path 179.42 = 179.9 =
+o path 279.53 = 280.01 =
+o path 79.46 84.02 79.94 84.5
+@+ 11 4
+o path 79.46 84.5 79.94 97.22
+@+ 17 2
+o path 79.46 97.22 79.94 97.7
+@+ 20 4
+o path 79.46 97.7 79.94 110.3
+o path = 110.3 = 110.78
+@+ 10 2
+o path 179.42 97.7 179.9 110.3
+o path = 110.3 = 110.78
+o path 179.9 = 279.52 =
+o path 279.53 97.7 280.01 110.3
+@+ 33 2
+
+=== tf-hdr-behind-narrow
+--- word/headerdefault.xml = tf-hdr-behind-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-hdr-behind-narrow-c14
+--- !office
+look
+page 595.32 841.92
+l 45.72 85.1 127.21 11.04 CabHxg
+l 81.72 90.74 243.79 = Linha1HxgCelulaHxg
+l 94.82 = = = Linha2HxgCelulaHxg
+l 108.02 = = = Linha3HxgCelulaHxg
+l 121.1 85.1 141.25 = DepoisHxg
+o image 390.25 0.4 510.25 110.4
+o path 85.1 70.8 85.58 71.28
+o path = = = =
+o path 85.58 = 185.09 =
+o path 185.09 = 185.57 =
+o path 185.57 = 285.17 =
+o path 285.17 = 285.65 =
+o path = = = =
+o path 85.1 71.28 85.58 84.02
+o path 185.09 = 185.57 =
+o path 285.17 = 285.65 =
+o path 85.1 84.02 85.58 84.5
+@+ 11 4
+o path 85.1 84.5 85.58 97.22
+@+ 17 2
+o path 85.1 97.22 85.58 97.7
+@+ 20 4
+o path 85.1 97.7 85.58 110.3
+o path = 110.3 = 110.78
+@+ 10 2
+o path 185.09 97.7 185.57 110.3
+o path = 110.3 = 110.78
+o path 185.57 = 285.17 =
+o path 285.17 97.7 285.65 110.3
+@+ 33 2
+
+=== tf-hdr-behind-tbl-c14
+--- word/headerdefault.xml = tf-hdr-behind-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tf-body-tb-c14
+@@ 4 52
+@@ 145 0
+<w:headerReference w:type="default" r:id="rId_header_default"/>
+--- !office < tf-body-tb-c14
+@@ 3 7
+l 45.72 85.1 127.21 11.04 CabHxg
+l 121.22 = 350.71 = Linha1HxgCelulaHxg
+l 134.42 = = = Linha2HxgCelulaHxg
+l 147.5 = = = Linha3HxgCelulaHxg
+l 160.7 = 141.25 = DepoisHxg
+o image 390.25 0.4 510.25 110.4
+o path 79.46 110.42 79.94 110.9
+@@ 16 1
+o path 79.46 110.9 79.94 123.62
+@@ 19 1
+o path 79.46 123.62 79.94 124.1
+@@ 24 1
+o path 79.46 124.1 79.94 136.7
+@@ 27 1
+o path 79.46 136.7 79.94 137.18
+@@ 32 2
+o path 79.46 137.18 79.94 149.9
+o path = 149.9 = 150.38
+@@ 36 2
+o path 292.01 137.18 292.49 149.9
+o path = 149.9 = 150.38
+@@ 39 2
+o path 504.58 137.18 505.06 149.9
+o path = 149.9 = 150.38
+@@ 42 1
+
+=== tf-hdr-behind-tbl
+--- word/headerdefault.xml = tf-hdr-behind-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-hdr-behind-tbl-c14
+--- !office < tf-body-tb
+@@ 3 7
+l 45.72 85.1 127.21 11.04 CabHxg
+l 121.22 90.74 356.35 = Linha1HxgCelulaHxg
+l 134.42 = = = Linha2HxgCelulaHxg
+l 147.5 = = = Linha3HxgCelulaHxg
+l 160.7 85.1 141.25 = DepoisHxg
+o image 390.25 0.4 510.25 110.4
+o path 85.1 110.42 85.58 110.9
+@@ 16 1
+o path 85.1 110.9 85.58 123.62
+@@ 19 1
+o path 85.1 123.62 85.58 124.1
+@@ 24 1
+o path 85.1 124.1 85.58 136.7
+@@ 27 1
+o path 85.1 136.7 85.58 137.18
+@@ 32 2
+o path 85.1 137.18 85.58 149.9
+o path = 149.9 = 150.38
+@@ 36 2
+o path 297.65 137.18 298.13 149.9
+o path = 149.9 = 150.38
+@@ 39 2
+o path 510.22 137.18 510.7 149.9
+o path = 149.9 = 150.38
+@@ 42 1
+
+=== tf-hdr-behind-txt-tbl-c14
+--- word/headerdefault.xml = tf-hdr-behind-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tf-hdr-behind-tbl-c14
+@@ 4 0
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Curto Hxg</w:t>
+</w:r>
+</w:p>
+--- !office < tf-hdr-behind-tbl-c14
+@@ 4 0
+l 81.12 = 134.07 = CurtoHxg
+
+=== tf-hdr-behind-txt-tbl
+--- word/headerdefault.xml = tf-hdr-behind-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-hdr-behind-txt-tbl-c14
+--- !office < tf-hdr-behind-tbl
+@@ 4 0
+l 81.12 = 134.07 = CurtoHxg
+
+=== tf-hdr-narrow-c14
+--- word/headerdefault.xml < tf-hdr-behind-narrow-c14
+@@ 6 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = tf-hdr-behind-narrow-c14
+--- !office = tf-hdr-behind-narrow-c14
+
+=== tf-hdr-narrow
+--- word/headerdefault.xml = tf-hdr-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-hdr-behind-narrow-c14
+--- !office = tf-hdr-behind-narrow
+
+=== tf-hdr-tbl-c14
+--- word/headerdefault.xml = tf-hdr-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = tf-hdr-behind-tbl-c14
+--- !office = tf-hdr-behind-tbl-c14
+
+=== tf-hdr-tbl
+--- word/headerdefault.xml = tf-hdr-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-hdr-behind-tbl-c14
+--- !office = tf-hdr-behind-tbl
+
+=== tf-hdr-txt-tbl-c14
+--- word/headerdefault.xml = tf-hdr-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml = tf-hdr-behind-txt-tbl-c14
+--- !office = tf-hdr-behind-txt-tbl-c14
+
+=== tf-hdr-txt-tbl
+--- word/headerdefault.xml = tf-hdr-narrow-c14
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = tf-body-none-c14
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tf-hdr-behind-txt-tbl-c14
+--- !office = tf-hdr-behind-txt-tbl

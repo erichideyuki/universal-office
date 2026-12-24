@@ -1,0 +1,156 @@
+uo-corpus 1
+
+=== tnl-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:tabs>
+<w:tab w:val="right" w:leader="dot" w:pos="8504"/>
+</w:tabs>
+<w:ind w:left="0"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Viagens de Barco pelos Rios e Lagos do Interior com Paradas Longas Noturnas Noturnas</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">22</w:t>
+</w:r>
+</w:p>
+@+ 4 5
+<w:ind w:left="489"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Viagens de Barco pelos Rios e Lagos do Interior com Paradas Longas Noturnas</w:t>
+@+ 13 13
+@+ 9 17
+@+ 43 9
+<w:t xml:space="preserve">p. 22</w:t>
+@+ 53 7
+<w:ind w:left="289"/>
+@+ 27 14
+<w:tab w:val="right" w:leader="none" w:pos="8504"/>
+@+ 42 16
+@+ 92 2
+@+ 26 15
+@+ 92 19
+@+ 60 15
+@+ 143 2
+@+ 77 15
+<w:tab w:val="center" w:leader="dot" w:pos="8204"/>
+</w:tabs>
+<w:ind w:left="329"/>
+@+ 163 16
+<w:ind w:left="189"/>
+@+ 180 16
+<w:ind w:left="429"/>
+@+ 163 25
+@+ 154 6
+@+ 228 2
+@+ 145 3
+@+ 216 12
+<w:tab w:val="left" w:leader="dot" w:pos="8104"/>
+</w:tabs>
+<w:ind w:left="229"/>
+@+ 248 16
+<w:ind w:left="89"/>
+@+ 265 16
+@+ 179 15
+@+ 262 11
+@+ 239 6
+@+ 313 2
+@+ 247 12
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 475.56 11.04 ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 93.86 = 509.77 = Noturnas.....................................................................................................................22
+l 106.46 109.58 512.17 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 119.18 85.1 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 131.78 = 509.77 = Noturnas.....................................................................................................................22
+l 144.38 = 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 157.1 = 509.91 = Noturnas.................................................................................................................p.22
+l 169.7 99.5 509.77 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas.22
+l 182.42 85.1 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 195.02 = 509.77 = Noturnas22
+l 207.62 109.58 512.17 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 220.34 85.1 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 232.94 = 509.77 = Noturnas22
+l 245.66 = 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 258.26 = 509.91 = Noturnasp.22
+l 271.01 99.5 509.77 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 283.61 101.54 504.13 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 296.21 94.58 500.89 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 308.93 106.58 497.03 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 321.53 109.22 500.89 = .........................................................................................................................22
+l 334.25 101.54 500.71 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnasp.
+l 346.85 = 113.21 = 22
+l 359.45 85.1 500.89 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas...22
+l 372.17 96.5 502.09 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 384.77 89.54 = = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas...22
+l 397.49 101.54 491.99 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 410.09 102.98 502.09 = ............................................................................................................................22
+l 422.69 96.5 498.67 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnasp.
+l 435.41 = 108.18 = 22
+l 448.03 85.1 502.09 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas....22
+
+=== tnl-c15
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tnl-c14
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 475.56 11.04 ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 93.86 = 509.77 = Noturnas.....................................................................................................................22
+l 106.46 109.58 500.03 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 119.18 112.34 509.77 = ...........................................................................................................................22
+l 131.78 85.1 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 144.38 = 509.77 = Noturnas.....................................................................................................................22
+l 157.1 = 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 169.7 = 509.91 = Noturnas.................................................................................................................p.22
+l 182.42 99.5 509.77 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas.22
+l 195.02 85.1 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 207.62 = 509.77 = Noturnas22
+l 220.34 109.58 500.03 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 232.94 498.1 509.77 = 22
+l 245.66 85.1 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 258.26 = 509.77 = Noturnas22
+l 271.01 = 475.56 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 283.61 = 509.91 = Noturnasp.22
+l 296.21 99.5 509.77 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 308.93 101.54 504.13 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 321.53 94.58 500.89 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 334.25 106.58 497.03 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 346.85 109.22 500.89 = .........................................................................................................................22
+l 359.45 101.54 500.71 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnasp.
+l 372.17 = 113.21 = 22
+l 384.77 85.1 500.89 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas...22
+l 397.49 96.5 502.09 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas22
+l 410.09 89.54 = = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas...22
+l 422.69 101.54 491.99 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas
+l 435.41 102.98 502.09 = ............................................................................................................................22
+l 448.03 96.5 498.67 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnasp.
+l 460.75 = 108.18 = 22
+l 473.35 85.1 502.09 = ViagensdeBarcopelosRioseLagosdoInteriorcomParadasLongasNoturnas....22

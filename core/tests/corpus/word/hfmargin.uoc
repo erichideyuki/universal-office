@@ -1,0 +1,149 @@
+uo-corpus 1
+
+=== hfm-short-neg
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 4 3
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 8 2
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="margin">
+<wp:posOffset>-330200</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1270000" cy="381000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="7" name="caixa"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1270000" cy="381000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+@@ 11 1
+<w:t xml:space="preserve">Caixa Hxg</w:t>
+@@ 13 2
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0">
+<a:noAutofit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 17 1
+<w:t xml:space="preserve">Cabecalho 0 Hxg</w:t>
+@@ 19 0
+</w:p>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 20 1
+<w:t xml:space="preserve">Cabecalho 1 Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-6
+@@ 6 18
+<w:t xml:space="preserve">Corpo 1 Hxg</w:t>
+@@ 28 1
+<w:t xml:space="preserve">Corpo 2 Hxg</w:t>
+@@ 32 12
+@@ 45 1
+<w:t xml:space="preserve">Corpo 3 Hxg</w:t>
+@@ 50 1
+<w:t xml:space="preserve">Corpo 4 Hxg</w:t>
+@@ 54 4
+@@ 59 1
+<w:t xml:space="preserve">Corpo 5 Hxg</w:t>
+@@ 65 2
+<w:pgMar w:top="1065" w:right="1701" w:bottom="1417" w:left="1701" w:header="483" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 33.48 433.63 509.5 9.96 Cabecalho0Hxg
+l 45 = = = Cabecalho1Hxg
+l 36.6 85.1 130.39 = CaixaHxg
+l 62.64 = 140.45 = Corpo1Hxg
+l 74.04 = = = Corpo2Hxg
+l 85.58 = = = Corpo3Hxg
+l 97.1 = = = Corpo4Hxg
+l 108.62 = = = Corpo5Hxg
+
+=== hfm-tall-neg
+--- word/headerdefault.xml < hfm-short-neg
+@@ 15 1
+<wp:posOffset>-508000</wp:posOffset>
+@@ 63 0
+@+ 55 7
+<w:t xml:space="preserve">Cabecalho 2 Hxg</w:t>
+@+ 55 7
+<w:t xml:space="preserve">Cabecalho 3 Hxg</w:t>
+@+ 55 7
+<w:t xml:space="preserve">Cabecalho 4 Hxg</w:t>
+@+ 55 7
+<w:t xml:space="preserve">Cabecalho 5 Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = hfm-short-neg
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hfm-short-neg
+--- !office
+look
+page 595.32 841.92
+l 33.48 433.63 509.5 9.96 Cabecalho0Hxg
+l 45 = = = Cabecalho1Hxg
+l 56.52 = = = Cabecalho2Hxg
+l 68.04 = = = Cabecalho3Hxg
+l 79.44 = = = Cabecalho4Hxg
+l 90.98 = = = Cabecalho5Hxg
+l 62.52 85.1 130.39 = CaixaHxg
+l 102.5 = 140.45 = Corpo1Hxg
+l 114.02 = = = Corpo2Hxg
+l 125.54 = = = Corpo3Hxg
+l 137.06 = = = Corpo4Hxg
+l 148.46 = = = Corpo5Hxg
+
+=== hfm-tall-pos
+--- word/headerdefault.xml < hfm-tall-neg
+@@ 15 1
+<wp:posOffset>127000</wp:posOffset>
+--- word/_rels/headerdefault.xml.rels = hfm-short-neg
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-4
+--- word/styles.xml = @styles.xml-4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = hfm-short-neg
+--- !office < hfm-tall-neg
+@@ 9 1
+l 112.58 85.1 130.39 = CaixaHxg

@@ -1,0 +1,1066 @@
+uo-corpus 1
+
+=== lgl-bullet-par
+--- word/numbering.xml < @numbering.xml-1
+@@ 3 2
+<w:abstractNum w:abstractNumId="0">
+<w:multiLevelType w:val="multilevel"/>
+@@ 7 2
+<w:numFmt w:val="bullet"/>
+<w:lvlText w:val="•"/>
+@@ 14 0
+<w:lvl w:ilvl="1">
+<w:start w:val="1"/>
+<w:numFmt w:val="lowerLetter"/>
+<w:isLgl/>
+<w:lvlText w:val="%1.%2"/>
+@+ 9 2
+<w:ind w:left="1080" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+@@ 16 1
+<w:abstractNumId w:val="0"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 269
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 277 5
+<w:t xml:space="preserve">um Hxg</w:t>
+@@ 286 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 291 5
+<w:t xml:space="preserve">um a Hxg</w:t>
+@@ 300 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 305 5
+<w:t xml:space="preserve">um b Hxg</w:t>
+@@ 314 3
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 319 5
+<w:t xml:space="preserve">dois Hxg</w:t>
+@@ 328 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 333 5
+<w:t xml:space="preserve">dois a Hxg</w:t>
+@@ 342 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 347 5
+<w:t xml:space="preserve">dois 0 Hxg</w:t>
+@@ 356 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 361 5
+<w:t xml:space="preserve">dois 1 Hxg</w:t>
+@@ 370 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 375 5
+<w:t xml:space="preserve">dois 2 Hxg</w:t>
+@@ 384 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 389 5
+<w:t xml:space="preserve">dois 3 Hxg</w:t>
+@@ 398 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 403 5
+<w:t xml:space="preserve">dois 4 Hxg</w:t>
+@@ 412 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 417 5
+<w:t xml:space="preserve">dois 5 Hxg</w:t>
+@@ 426 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 431 5
+<w:t xml:space="preserve">dois 6 Hxg</w:t>
+@@ 440 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 445 5
+<w:t xml:space="preserve">dois 7 Hxg</w:t>
+@@ 454 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 459 5
+<w:t xml:space="preserve">dois 8 Hxg</w:t>
+@@ 468 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+<w:numId w:val="1"/>
+</w:numPr>
+@@ 473 5
+<w:t xml:space="preserve">dois 9 Hxg</w:t>
+--- !list
+•	um Hxg
+.1	um a Hxg
+.2	um b Hxg
+•	dois Hxg
+.1	dois a Hxg
+.2	dois 0 Hxg
+.3	dois 1 Hxg
+.4	dois 2 Hxg
+.5	dois 3 Hxg
+.6	dois 4 Hxg
+.7	dois 5 Hxg
+.8	dois 6 Hxg
+.9	dois 7 Hxg
+.10	dois 8 Hxg
+.11	dois 9 Hxg
+
+=== lgl-l0
+--- word/numbering.xml < lgl-bullet-par
+@@ 7 2
+<w:numFmt w:val="upperRoman"/>
+<w:isLgl/>
+<w:lvlText w:val="%1."/>
+@@ 17 1
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list
+1.	um Hxg
+I.a	um a Hxg
+I.b	um b Hxg
+2.	dois Hxg
+II.a	dois a Hxg
+II.b	dois 0 Hxg
+II.c	dois 1 Hxg
+II.d	dois 2 Hxg
+II.e	dois 3 Hxg
+II.f	dois 4 Hxg
+II.g	dois 5 Hxg
+II.h	dois 6 Hxg
+II.i	dois 7 Hxg
+II.j	dois 8 Hxg
+II.k	dois 9 Hxg
+
+=== lgl-own-only
+--- word/numbering.xml < lgl-l0
+@@ 7 2
+<w:numFmt w:val="decimal"/>
+@@ 17 2
+@+ 7 2
+<w:lvlText w:val="%2)"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list
+1.	um Hxg
+1)	um a Hxg
+2)	um b Hxg
+2.	dois Hxg
+1)	dois a Hxg
+2)	dois 0 Hxg
+3)	dois 1 Hxg
+4)	dois 2 Hxg
+5)	dois 3 Hxg
+6)	dois 4 Hxg
+7)	dois 5 Hxg
+8)	dois 6 Hxg
+9)	dois 7 Hxg
+10)	dois 8 Hxg
+11)	dois 9 Hxg
+
+=== lgl-own-ordtext
+--- word/numbering.xml < lgl-own-only
+@@ 16 1
+<w:numFmt w:val="ordinalText"/>
+@@ 18 1
+<w:lvlText w:val="%1.%2"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list
+1.	um Hxg
+1.1	um a Hxg
+1.2	um b Hxg
+2.	dois Hxg
+2.1	dois a Hxg
+2.2	dois 0 Hxg
+2.3	dois 1 Hxg
+2.4	dois 2 Hxg
+2.5	dois 3 Hxg
+2.6	dois 4 Hxg
+2.7	dois 5 Hxg
+2.8	dois 6 Hxg
+2.9	dois 7 Hxg
+2.10	dois 8 Hxg
+2.11	dois 9 Hxg
+
+=== lgl-own-upper
+--- word/numbering.xml < lgl-own-ordtext
+@@ 16 1
+<w:numFmt w:val="upperLetter"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list = lgl-own-ordtext
+
+=== lgl-own-zero
+--- word/numbering.xml < lgl-own-upper
+@@ 16 1
+<w:numFmt w:val="decimalZero"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list
+1.	um Hxg
+1.01	um a Hxg
+1.02	um b Hxg
+2.	dois Hxg
+2.01	dois a Hxg
+2.02	dois 0 Hxg
+2.03	dois 1 Hxg
+2.04	dois 2 Hxg
+2.05	dois 3 Hxg
+2.06	dois 4 Hxg
+2.07	dois 5 Hxg
+2.08	dois 6 Hxg
+2.09	dois 7 Hxg
+2.10	dois 8 Hxg
+2.11	dois 9 Hxg
+
+=== lgl-par-card
+--- word/numbering.xml < lgl-own-zero
+@@ 7 1
+<w:numFmt w:val="cardinalText"/>
+@@ 16 1
+<w:numFmt w:val="decimal"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list < lgl-own-ordtext
+@@ 1 1
+Um.	um Hxg
+@@ 4 1
+Dois.	dois Hxg
+
+=== lgl-par-circle
+--- word/numbering.xml < lgl-par-card
+@@ 7 1
+<w:numFmt w:val="decimalEnclosedCircle"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list < lgl-par-card
+@@ 1 1
+①.	um Hxg
+@@ 4 1
+②.	dois Hxg
+
+=== lgl-par-ordinal
+--- word/numbering.xml < lgl-par-circle
+@@ 7 1
+<w:numFmt w:val="ordinal"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list < lgl-par-circle
+@@ 1 1
+1º.	um Hxg
+@@ 4 1
+2º.	dois Hxg
+
+=== lgl-par-upper
+--- word/numbering.xml < lgl-par-ordinal
+@@ 7 1
+<w:numFmt w:val="upperLetter"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list < lgl-par-ordinal
+@@ 1 1
+A.	um Hxg
+@@ 4 1
+B.	dois Hxg
+
+=== lgl-par-zero-own-zero
+--- word/numbering.xml < lgl-own-zero
+@@ 7 1
+<w:numFmt w:val="decimalZero"/>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lgl-bullet-par
+--- !list
+01.	um Hxg
+01.01	um a Hxg
+01.02	um b Hxg
+02.	dois Hxg
+02.01	dois a Hxg
+02.02	dois 0 Hxg
+02.03	dois 1 Hxg
+02.04	dois 2 Hxg
+02.05	dois 3 Hxg
+02.06	dois 4 Hxg
+02.07	dois 5 Hxg
+02.08	dois 6 Hxg
+02.09	dois 7 Hxg
+02.10	dois 8 Hxg
+02.11	dois 9 Hxg
+
+=== lw-en-US
+--- word/numbering.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:abstractNum w:abstractNumId="0">
+<w:multiLevelType w:val="singleLevel"/>
+<w:lvl w:ilvl="0">
+<w:start w:val="1"/>
+<w:numFmt w:val="cardinalText"/>
+<w:lvlText w:val="%1."/>
+<w:lvlJc w:val="left"/>
+<w:pPr>
+<w:ind w:left="720" w:hanging="360"/>
+</w:pPr>
+</w:lvl>
+</w:abstractNum>
+<w:abstractNum w:abstractNumId="1">
+@+ 4 3
+<w:numFmt w:val="ordinalText"/>
+@+ 8 7
+<w:abstractNum w:abstractNumId="2">
+@+ 16 3
+<w:numFmt w:val="ordinal"/>
+@+ 20 7
+<w:num w:numId="1">
+<w:abstractNumId w:val="0"/>
+<w:lvlOverride w:ilvl="0">
+<w:startOverride w:val="11"/>
+</w:lvlOverride>
+</w:num>
+<w:num w:numId="2">
+@+ 40 2
+<w:startOverride w:val="12"/>
+@+ 43 2
+<w:num w:numId="3">
+@+ 46 2
+<w:startOverride w:val="13"/>
+@+ 49 2
+<w:num w:numId="4">
+@+ 52 2
+<w:startOverride w:val="14"/>
+@+ 55 2
+<w:num w:numId="5">
+@+ 58 2
+<w:startOverride w:val="15"/>
+@+ 61 2
+<w:num w:numId="6">
+@+ 64 2
+<w:startOverride w:val="16"/>
+@+ 67 2
+<w:num w:numId="7">
+@+ 70 2
+<w:startOverride w:val="17"/>
+@+ 73 2
+<w:num w:numId="8">
+@+ 76 2
+<w:startOverride w:val="18"/>
+@+ 79 2
+<w:num w:numId="9">
+@+ 82 2
+<w:startOverride w:val="19"/>
+@+ 85 2
+<w:num w:numId="10">
+@+ 88 2
+<w:startOverride w:val="20"/>
+@+ 91 2
+<w:num w:numId="11">
+@+ 94 2
+<w:startOverride w:val="30"/>
+@+ 97 2
+<w:num w:numId="12">
+@+ 100 2
+<w:startOverride w:val="99"/>
+@+ 103 2
+<w:num w:numId="13">
+@+ 106 2
+<w:startOverride w:val="100"/>
+@+ 109 2
+<w:num w:numId="14">
+@+ 112 2
+<w:startOverride w:val="101"/>
+@+ 115 2
+<w:num w:numId="15">
+@+ 118 2
+<w:startOverride w:val="200"/>
+@+ 121 2
+<w:num w:numId="16">
+@+ 124 2
+<w:startOverride w:val="345"/>
+@+ 127 2
+<w:num w:numId="17">
+@+ 130 2
+<w:startOverride w:val="999"/>
+@+ 133 2
+<w:num w:numId="18">
+@+ 136 2
+<w:startOverride w:val="1000"/>
+@+ 139 2
+<w:num w:numId="19">
+@+ 142 2
+<w:startOverride w:val="1001"/>
+@+ 145 2
+<w:num w:numId="20">
+@+ 148 2
+<w:startOverride w:val="2000"/>
+@+ 151 2
+<w:num w:numId="21">
+@+ 154 2
+<w:startOverride w:val="21000"/>
+@+ 157 2
+<w:num w:numId="22">
+<w:abstractNumId w:val="1"/>
+@+ 41 4
+<w:num w:numId="23">
+@+ 166 2
+@+ 48 3
+<w:num w:numId="24">
+@+ 172 2
+@+ 54 3
+<w:num w:numId="25">
+@+ 178 2
+@+ 60 3
+<w:num w:numId="26">
+@+ 184 2
+@+ 66 3
+<w:num w:numId="27">
+@+ 190 2
+@+ 72 3
+<w:num w:numId="28">
+@+ 196 2
+@+ 78 3
+<w:num w:numId="29">
+@+ 202 2
+@+ 84 3
+<w:num w:numId="30">
+@+ 208 2
+@+ 90 3
+<w:num w:numId="31">
+@+ 214 2
+@+ 96 3
+<w:num w:numId="32">
+@+ 220 2
+@+ 102 3
+<w:num w:numId="33">
+@+ 226 2
+@+ 108 3
+<w:num w:numId="34">
+@+ 232 2
+@+ 114 3
+<w:num w:numId="35">
+@+ 238 2
+@+ 120 3
+<w:num w:numId="36">
+@+ 244 2
+@+ 126 3
+<w:num w:numId="37">
+@+ 250 2
+@+ 132 3
+<w:num w:numId="38">
+@+ 256 2
+@+ 138 3
+<w:num w:numId="39">
+@+ 262 2
+@+ 144 3
+<w:num w:numId="40">
+@+ 268 2
+@+ 150 3
+<w:num w:numId="41">
+@+ 274 2
+@+ 156 3
+<w:num w:numId="42">
+@+ 280 2
+@+ 162 3
+<w:num w:numId="43">
+<w:abstractNumId w:val="2"/>
+@+ 167 4
+<w:num w:numId="44">
+@+ 292 2
+@+ 174 3
+<w:num w:numId="45">
+@+ 298 2
+@+ 180 3
+<w:num w:numId="46">
+@+ 304 2
+@+ 186 3
+<w:num w:numId="47">
+@+ 310 2
+@+ 192 3
+<w:num w:numId="48">
+@+ 316 2
+@+ 198 3
+<w:num w:numId="49">
+@+ 322 2
+@+ 204 3
+<w:num w:numId="50">
+@+ 328 2
+@+ 210 3
+<w:num w:numId="51">
+@+ 334 2
+@+ 216 3
+<w:num w:numId="52">
+@+ 340 2
+@+ 222 3
+<w:num w:numId="53">
+@+ 346 2
+@+ 228 3
+<w:num w:numId="54">
+@+ 352 2
+@+ 234 3
+<w:num w:numId="55">
+@+ 358 2
+@+ 240 3
+<w:num w:numId="56">
+@+ 364 2
+@+ 246 3
+<w:num w:numId="57">
+@+ 370 2
+@+ 252 3
+<w:num w:numId="58">
+@+ 376 2
+@+ 258 3
+<w:num w:numId="59">
+@+ 382 2
+@+ 264 3
+<w:num w:numId="60">
+@+ 388 2
+@+ 270 3
+<w:num w:numId="61">
+@+ 394 2
+@+ 276 3
+<w:num w:numId="62">
+@+ 400 2
+@+ 282 3
+<w:num w:numId="63">
+@+ 406 2
+@+ 288 3
+</w:numbering>
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-12
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < lgl-bullet-par
+@@ 12 1
+<w:t xml:space="preserve">cardinalText 11 Hxg</w:t>
+@@ 18 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="2"/>
+@@ 23 1
+<w:t xml:space="preserve">cardinalText 12 Hxg</w:t>
+@@ 29 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="3"/>
+@@ 34 1
+<w:t xml:space="preserve">cardinalText 13 Hxg</w:t>
+@@ 41 1
+<w:numId w:val="4"/>
+@@ 45 1
+<w:t xml:space="preserve">cardinalText 14 Hxg</w:t>
+@@ 51 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="5"/>
+@@ 56 1
+<w:t xml:space="preserve">cardinalText 15 Hxg</w:t>
+@@ 62 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="6"/>
+@@ 67 1
+<w:t xml:space="preserve">cardinalText 16 Hxg</w:t>
+@@ 73 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="7"/>
+@@ 78 1
+<w:t xml:space="preserve">cardinalText 17 Hxg</w:t>
+@@ 84 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="8"/>
+@@ 89 1
+<w:t xml:space="preserve">cardinalText 18 Hxg</w:t>
+@@ 95 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="9"/>
+@@ 100 1
+<w:t xml:space="preserve">cardinalText 19 Hxg</w:t>
+@@ 106 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="10"/>
+@@ 111 1
+<w:t xml:space="preserve">cardinalText 20 Hxg</w:t>
+@@ 117 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="11"/>
+@@ 122 1
+<w:t xml:space="preserve">cardinalText 30 Hxg</w:t>
+@@ 128 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="12"/>
+@@ 133 1
+<w:t xml:space="preserve">cardinalText 99 Hxg</w:t>
+@@ 139 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="13"/>
+@@ 144 1
+<w:t xml:space="preserve">cardinalText 100 Hxg</w:t>
+@@ 150 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="14"/>
+@@ 155 1
+<w:t xml:space="preserve">cardinalText 101 Hxg</w:t>
+@@ 161 2
+<w:ilvl w:val="0"/>
+<w:numId w:val="15"/>
+@@ 166 1
+<w:t xml:space="preserve">cardinalText 200 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="16"/>
+@+ 163 3
+<w:t xml:space="preserve">cardinalText 345 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="17"/>
+@+ 163 3
+<w:t xml:space="preserve">cardinalText 999 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="18"/>
+@+ 163 3
+<w:t xml:space="preserve">cardinalText 1000 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="19"/>
+@+ 163 3
+<w:t xml:space="preserve">cardinalText 1001 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="20"/>
+@+ 163 3
+<w:t xml:space="preserve">cardinalText 2000 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="21"/>
+@+ 163 3
+<w:t xml:space="preserve">cardinalText 21000 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="22"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 11 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="23"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 12 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="24"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 13 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="25"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 14 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="26"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 15 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="27"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 16 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="28"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 17 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="29"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 18 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="30"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 19 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="31"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 20 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="32"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 30 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="33"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 99 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="34"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 100 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="35"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 101 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="36"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 200 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="37"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 345 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="38"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 999 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="39"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 1000 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="40"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 1001 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="41"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 2000 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="42"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinalText 21000 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="43"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 11 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="44"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 12 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="45"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 13 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="46"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 14 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="47"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 15 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="48"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 16 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="49"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 17 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="50"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 18 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="51"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 19 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="52"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 20 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="53"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 30 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="54"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 99 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="55"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 100 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="56"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 101 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="57"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 200 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="58"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 345 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="59"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 999 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="60"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 1000 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="61"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 1001 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="62"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 2000 Hxg</w:t>
+@+ 35 6
+<w:numId w:val="63"/>
+@+ 163 3
+<w:t xml:space="preserve">ordinal 21000 Hxg</w:t>
+--- !list
+Eleven.	cardinalText 11 Hxg
+Twelve.	cardinalText 12 Hxg
+Thirteen.	cardinalText 13 Hxg
+Fourteen.	cardinalText 14 Hxg
+Fifteen.	cardinalText 15 Hxg
+Sixteen.	cardinalText 16 Hxg
+Seventeen.	cardinalText 17 Hxg
+Eighteen.	cardinalText 18 Hxg
+Nineteen.	cardinalText 19 Hxg
+Twenty.	cardinalText 20 Hxg
+Thirty.	cardinalText 30 Hxg
+Ninety-nine.	cardinalText 99 Hxg
+One hundred.	cardinalText 100 Hxg
+One hundred one.	cardinalText 101 Hxg
+Two hundred.	cardinalText 200 Hxg
+Three hundred forty-five.	cardinalText 345 Hxg
+Nine hundred ninety-nine.	cardinalText 999 Hxg
+One thousand.	cardinalText 1000 Hxg
+One thousand one.	cardinalText 1001 Hxg
+Two thousand.	cardinalText 2000 Hxg
+Twenty-one thousand.	cardinalText 21000 Hxg
+Eleventh.	ordinalText 11 Hxg
+Twelfth.	ordinalText 12 Hxg
+Thirteenth.	ordinalText 13 Hxg
+Fourteenth.	ordinalText 14 Hxg
+Fifteenth.	ordinalText 15 Hxg
+Sixteenth.	ordinalText 16 Hxg
+Seventeenth.	ordinalText 17 Hxg
+Eighteenth.	ordinalText 18 Hxg
+Nineteenth.	ordinalText 19 Hxg
+Twentieth.	ordinalText 20 Hxg
+Thirtieth.	ordinalText 30 Hxg
+Ninety-ninth.	ordinalText 99 Hxg
+One hundredth.	ordinalText 100 Hxg
+One hundred first.	ordinalText 101 Hxg
+Two hundredth.	ordinalText 200 Hxg
+Three hundred forty-fifth.	ordinalText 345 Hxg
+Nine hundred ninety-ninth.	ordinalText 999 Hxg
+One thousandth.	ordinalText 1000 Hxg
+One thousand first.	ordinalText 1001 Hxg
+Two thousandth.	ordinalText 2000 Hxg
+Twenty-one thousandth.	ordinalText 21000 Hxg
+11th.	ordinal 11 Hxg
+12th.	ordinal 12 Hxg
+13th.	ordinal 13 Hxg
+14th.	ordinal 14 Hxg
+15th.	ordinal 15 Hxg
+16th.	ordinal 16 Hxg
+17th.	ordinal 17 Hxg
+18th.	ordinal 18 Hxg
+19th.	ordinal 19 Hxg
+20th.	ordinal 20 Hxg
+30th.	ordinal 30 Hxg
+99th.	ordinal 99 Hxg
+100th.	ordinal 100 Hxg
+101st.	ordinal 101 Hxg
+200th.	ordinal 200 Hxg
+345th.	ordinal 345 Hxg
+999th.	ordinal 999 Hxg
+1000th.	ordinal 1000 Hxg
+1001st.	ordinal 1001 Hxg
+2000th.	ordinal 2000 Hxg
+21000th.	ordinal 21000 Hxg
+
+=== lw-es-ES
+--- word/numbering.xml = lw-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-18
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lw-en-US
+--- !list
+Once.	cardinalText 11 Hxg
+Doce.	cardinalText 12 Hxg
+Trece.	cardinalText 13 Hxg
+Catorce.	cardinalText 14 Hxg
+Quince.	cardinalText 15 Hxg
+Dieciséis.	cardinalText 16 Hxg
+Diecisiete.	cardinalText 17 Hxg
+Dieciocho.	cardinalText 18 Hxg
+Diecinueve.	cardinalText 19 Hxg
+Veinte.	cardinalText 20 Hxg
+Treinta.	cardinalText 30 Hxg
+Noventa y nueve.	cardinalText 99 Hxg
+Ciento.	cardinalText 100 Hxg
+Ciento uno.	cardinalText 101 Hxg
+Doscientos.	cardinalText 200 Hxg
+Trescientos cuarenta y cinco.	cardinalText 345 Hxg
+Novecientos noventa y nueve.	cardinalText 999 Hxg
+Mil.	cardinalText 1000 Hxg
+Mil uno.	cardinalText 1001 Hxg
+Dos mil.	cardinalText 2000 Hxg
+Veintiuno mil.	cardinalText 21000 Hxg
+Undécimo.	ordinalText 11 Hxg
+Duodécimo.	ordinalText 12 Hxg
+Decimotercero.	ordinalText 13 Hxg
+Decimocuarto.	ordinalText 14 Hxg
+Decimoquinto.	ordinalText 15 Hxg
+Decimosexto.	ordinalText 16 Hxg
+Decimoséptimo.	ordinalText 17 Hxg
+Decimoctavo.	ordinalText 18 Hxg
+Decimonoveno.	ordinalText 19 Hxg
+Vigésimo.	ordinalText 20 Hxg
+Trigésimo.	ordinalText 30 Hxg
+Nonagésimo noveno.	ordinalText 99 Hxg
+Centésimo.	ordinalText 100 Hxg
+Centésimo primero.	ordinalText 101 Hxg
+Ducentésimo.	ordinalText 200 Hxg
+ tricentésimo cuadragésimo quinto.	ordinalText 345 Hxg
+Noningentésimo nonagésimo noveno.	ordinalText 999 Hxg
+Milésimo.	ordinalText 1000 Hxg
+Milésimo primero.	ordinalText 1001 Hxg
+Dosmilésimo.	ordinalText 2000 Hxg
+Veintimilésimo.	ordinalText 21000 Hxg
+11º.	ordinal 11 Hxg
+12º.	ordinal 12 Hxg
+13º.	ordinal 13 Hxg
+14º.	ordinal 14 Hxg
+15º.	ordinal 15 Hxg
+16º.	ordinal 16 Hxg
+17º.	ordinal 17 Hxg
+18º.	ordinal 18 Hxg
+19º.	ordinal 19 Hxg
+20º.	ordinal 20 Hxg
+30º.	ordinal 30 Hxg
+99º.	ordinal 99 Hxg
+100º.	ordinal 100 Hxg
+101º.	ordinal 101 Hxg
+200º.	ordinal 200 Hxg
+345º.	ordinal 345 Hxg
+999º.	ordinal 999 Hxg
+1000º.	ordinal 1000 Hxg
+1001º.	ordinal 1001 Hxg
+2000º.	ordinal 2000 Hxg
+21000º.	ordinal 21000 Hxg
+
+=== lw-pt-BR
+--- word/numbering.xml = lw-en-US
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = @styles.xml-3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = lw-en-US
+--- !list < lw-es-ES
+@@ 1 17
+Onze.	cardinalText 11 Hxg
+Doze.	cardinalText 12 Hxg
+Treze.	cardinalText 13 Hxg
+Quatorze.	cardinalText 14 Hxg
+Quinze.	cardinalText 15 Hxg
+Dezesseis.	cardinalText 16 Hxg
+Dezessete.	cardinalText 17 Hxg
+Dezoito.	cardinalText 18 Hxg
+Dezenove.	cardinalText 19 Hxg
+Vinte.	cardinalText 20 Hxg
+Trinta.	cardinalText 30 Hxg
+Noventa e nove.	cardinalText 99 Hxg
+Cem.	cardinalText 100 Hxg
+Cento e um.	cardinalText 101 Hxg
+Duzentos.	cardinalText 200 Hxg
+Trezentos e quarenta e cinco.	cardinalText 345 Hxg
+Novecentos e noventa e nove.	cardinalText 999 Hxg
+@@ 19 12
+Mil e um.	cardinalText 1001 Hxg
+Dois mil.	cardinalText 2000 Hxg
+Vinte e um mil.	cardinalText 21000 Hxg
+Décimo primeiro.	ordinalText 11 Hxg
+Décimo segundo.	ordinalText 12 Hxg
+Décimo terceiro.	ordinalText 13 Hxg
+Décimo quarto.	ordinalText 14 Hxg
+Décimo quinto.	ordinalText 15 Hxg
+Décimo sexto.	ordinalText 16 Hxg
+Décimo sétimo.	ordinalText 17 Hxg
+Décimo oitavo.	ordinalText 18 Hxg
+Décimo nono.	ordinalText 19 Hxg
+@@ 33 1
+Nonagésimo nono.	ordinalText 99 Hxg
+@@ 35 1
+Centésimo primeiro.	ordinalText 101 Hxg
+@@ 37 2
+Trecentésimo quadragésimo quinto.	ordinalText 345 Hxg
+Nongentésimo nonagésimo nono.	ordinalText 999 Hxg
+@@ 40 3
+Milésimo primeiro.	ordinalText 1001 Hxg
+Dois milésimos.	ordinalText 2000 Hxg
+Vinte e um milésimos.	ordinalText 21000 Hxg

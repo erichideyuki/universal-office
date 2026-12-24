@@ -1,0 +1,345 @@
+uo-corpus 1
+
+=== vmd-merge-both
+@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblInd w:w="153" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="18" w:space="0" w:color="000000"/>
+<w:left w:val="single" w:sz="18" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="18" w:space="0" w:color="000000"/>
+<w:right w:val="single" w:sz="18" w:space="0" w:color="000000"/>
+<w:insideH w:val="single" w:sz="18" w:space="0" w:color="000000"/>
+<w:insideV w:val="single" w:sz="18" w:space="0" w:color="000000"/>
+</w:tblBorders>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="7510"/>
+<w:gridCol w:w="2445"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="402"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="7510" w:type="dxa"/>
+<w:tcBorders>
+<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+</w:tcBorders>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:spacing w:before="78"/>
+<w:ind w:left="32"/>
+<w:rPr>
+<w:b/>
+<w:sz w:val="20"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+@+ 43 4
+<w:t xml:space="preserve">LINHA UM:</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2445" w:type="dxa"/>
+@+ 34 14
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="344"/>
+@+ 30 23
+<w:t xml:space="preserve">QUANTIDADE:</w:t>
+@+ 54 6
+<w:vMerge w:val="restart"/>
+@+ 84 2
+<w:bottom w:val="double" w:sz="18" w:space="0" w:color="000000"/>
+@+ 87 4
+<w:spacing w:before="112" w:line="230" w:lineRule="atLeast"/>
+<w:rPr>
+<w:b/>
+<w:sz w:val="18"/>
+@+ 72 7
+<w:trHeight w:val="339"/>
+@+ 80 6
+@+ 113 5
+<w:spacing w:before="27"/>
+@+ 92 11
+<w:t xml:space="preserve">CLIENTE OU FORNECEDOR:</w:t>
+@+ 104 6
+<w:vMerge/>
+<w:tcBorders>
+<w:top w:val="nil" w:sz="0" w:space="0" w:color="000000"/>
+@+ 136 5
+<w:rPr>
+<w:sz w:val="2"/>
+@+ 122 7
+<w:trHeight w:val="382"/>
+@+ 80 23
+<w:t xml:space="preserve">TRANSPORTADOR:</w:t>
+@+ 54 25
+@+ 29 24
+<w:t xml:space="preserve">MOTORISTA:</w:t>
+@+ 202 23
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 97.7 100.82 151.86 9.96 LINHAUM: b
+l 118.82 = 169.73 = QUANTIDADE: b
+l 140.3 = 237.47 = CLIENTEOUFORNECEDOR: b
+l 166.46 = 194.65 = TRANSPORTADOR: b
+l 186.62 = 162.98 = MOTORISTA: b
+l 204.74 85.1 141.25 11.04 DepoisHxg
+o path 92.78 83.54 468.45 84.5
+o path 468.46 = 469.42 =
+o path 469.42 = 590.64 =
+o path 590.64 = 592.8 =
+o path 92.78 84.5 94.94 104.66
+o path 468.46 = 470.62 =
+o path 590.64 = 592.8 =
+o path 92.78 104.66 94.94 105.62
+o path 94.94 = 468.45 =
+o path 468.46 = 470.62 =
+o path 470.62 = 590.64 =
+o path 590.64 = 592.8 =
+o path 92.78 105.62 94.94 122.78
+@+ 15 2
+o path 92.78 122.78 94.94 129.5
+o path 94.94 = 468.45 123.74
+o path 468.46 = 470.62 129.5
+o path 590.64 = 592.8 =
+o path 92.78 129.5 94.94 146.54
+@+ 23 2
+o path 92.78 146.54 94.94 153.26
+o path 94.94 = 468.45 148.7
+o path = 150.86 = 153.02
+o path 468.46 153.02 470.62 153.26
+o path = 146.54 474.94 148.7
+o path = 150.86 = 153.02
+o path 474.94 146.54 590.64 148.7
+o path = 150.86 = 153.02
+o path 590.64 146.54 592.8 153.26
+o path 92.78 153.26 94.94 172.34
+@+ 30 2
+o path 92.78 172.34 94.94 173.3
+@+ 18 4
+o path 92.78 173.3 94.94 193.46
+o path = 193.46 468.45 194.42
+o path 468.46 173.3 470.62 193.46
+o path = 193.46 469.42 194.42
+o path 469.42 = 590.64 =
+o path 590.64 173.3 592.8 193.46
+o path = 193.46 = 194.42
+
+=== vmd-merge-cell1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmd-merge-both
+@@ 113 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 163 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+--- !office < vmd-merge-both
+@@ 6 4
+l 134.54 = 237.47 = CLIENTEOUFORNECEDOR: b
+l 160.7 = 194.65 = TRANSPORTADOR: b
+l 180.86 = 162.98 = MOTORISTA: b
+l 198.98 85.1 141.25 11.04 DepoisHxg
+@@ 25 3
+o path 92.78 122.78 94.94 123.74
+@+ 45 2
+@@ 29 1
+o path 92.78 123.74 94.94 140.78
+@@ 32 10
+o path 92.78 140.78 94.94 147.5
+o path 94.94 = 468.45 142.94
+o path = 145.1 = 147.26
+o path 468.46 140.78 470.62 147.5
+o path 470.62 = 590.64 141.74
+o path 590.64 = 592.8 147.5
+o path 92.78 147.5 94.94 166.58
+@@ 44 1
+o path 92.78 166.58 94.94 167.54
+@@ 49 4
+o path 92.78 167.54 94.94 187.7
+o path = 187.7 468.45 188.66
+o path 468.46 167.54 470.62 187.7
+o path = 187.7 469.42 188.66
+@@ 54 2
+o path 590.64 167.54 592.8 187.7
+o path = 187.7 = 188.66
+
+=== vmd-merge-cell2
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmd-merge-both
+@@ 136 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+--- !office < vmd-merge-both
+@@ 33 6
+o path 94.94 = 468.45 147.5
+o path 468.46 = 470.62 153.26
+o path 470.62 = 590.64 148.7
+
+=== vmd-merge-none
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmd-merge-cell1
+@@ 136 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+--- !office < vmd-merge-cell1
+@@ 7 3
+l 154.94 = 194.65 = TRANSPORTADOR: b
+l 175.1 = 162.98 = MOTORISTA: b
+l 193.34 85.1 141.25 11.04 DepoisHxg
+@@ 32 7
+o path 92.78 140.78 94.94 141.74
+o path 94.94 = 468.45 =
+@@ 40 0
+o path 470.62 = 590.64 =
+@@ 41 1
+o path 92.78 141.74 94.94 160.82
+@+ 39 2
+o path 92.78 160.82 94.94 161.78
+@@ 46 4
+o path 92.78 161.78 94.94 182.06
+o path = 182.06 468.45 183.02
+o path 468.46 161.78 470.62 182.06
+o path = 182.06 469.42 183.02
+@@ 51 2
+o path 590.64 161.78 592.8 182.06
+o path = 182.06 = 183.02
+
+=== vmd-plain-both
+@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmd-merge-both
+@@ 110 1
+@@ 160 1
+@@ 162 1
+<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 168 0
+<w:spacing w:before="112" w:line="230" w:lineRule="atLeast"/>
+@@ 169 1
+@+ 120 2
+--- !office < vmd-merge-cell2
+@@ 7 3
+l 166.58 = 194.65 = TRANSPORTADOR: b
+l 186.74 = 162.98 = MOTORISTA: b
+l 204.98 85.1 141.25 11.04 DepoisHxg
+@@ 28 2
+o path 470.62 = 590.64 124.94
+o path = 127.1 = 129.26
+o path 590.64 122.78 592.8 129.5
+o path 92.78 129.5 94.94 146.66
+@@ 32 7
+o path 92.78 146.66 94.94 153.38
+o path 94.94 = 468.45 148.82
+o path = 150.98 = 153.14
+o path 468.46 153.14 470.62 153.38
+o path = 146.66 474.94 148.82
+o path = 150.98 = 153.14
+o path 474.94 146.66 590.64 148.82
+o path = 150.98 = 153.14
+o path 590.64 146.66 592.8 153.38
+o path 92.78 153.38 94.94 172.46
+@@ 41 1
+o path 92.78 172.46 94.94 173.42
+@@ 46 4
+o path 92.78 173.42 94.94 193.7
+o path = 193.7 468.45 194.66
+o path 468.46 173.42 470.62 193.7
+o path = 193.7 469.42 194.66
+@@ 51 2
+o path 590.64 173.42 592.8 193.7
+o path = 193.7 = 194.66
+
+=== vmd-plain-cell1
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vmd-plain-both
+@@ 112 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+@@ 161 1
+<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>
+--- !office < vmd-merge-cell1
+@@ 7 3
+l 160.82 = 194.65 = TRANSPORTADOR: b
+l 180.98 = 162.98 = MOTORISTA: b
+l 199.22 85.1 141.25 11.04 DepoisHxg
+@@ 28 0
+o path 470.62 = 590.64 =
+@@ 29 1
+o path 92.78 123.74 94.94 140.9
+@@ 32 7
+o path 92.78 140.9 94.94 147.62
+o path 94.94 = 468.45 143.06
+o path = 145.22 = 147.38
+o path 468.46 140.9 470.62 147.62
+o path 470.62 = 590.64 141.86
+o path 590.64 = 592.8 147.62
+o path 92.78 147.62 94.94 166.82
+@@ 41 1
+o path 92.78 166.82 94.94 167.78
+@@ 46 4
+o path 92.78 167.78 94.94 187.94
+o path = 187.94 468.45 188.9
+o path 468.46 167.78 470.62 187.94
+o path = 187.94 469.42 188.9
+@@ 51 2
+o path 590.64 167.78 592.8 187.94
+o path = 187.94 = 188.9

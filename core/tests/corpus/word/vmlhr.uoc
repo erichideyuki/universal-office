@@ -1,0 +1,201 @@
+uo-corpus 1
+
+=== hr-after-text-10pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">texto antes do traco Hxg</w:t>
+@@ 451 7
+@@ 459 5
+<w:pict>
+<v:rect id="_x0000_i1025" style="width:0;height:10pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0" stroked="f"/>
+</w:pict>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 129.8 11.04 AntesHxg
+l 103.82 = 194.33 = textoantesdotracoHxg
+l 142.34 = 134.83 = DepoisHxg
+o path 85.1 110.4 510.25 120.35 A0A0A0
+o path = 110.42 85.34 110.66 =
+o path = = = = =
+o path 85.34 = 510.09 = =
+o path 510.1 = 510.34 = E3E3E3
+o path = = = = A0A0A0
+o path 85.1 110.66 85.34 120.14 =
+o path 510.1 = 510.34 = E3E3E3
+o path 85.1 120.14 85.34 120.38 A0A0A0
+o path = = = = E3E3E3
+o path 85.34 = 510.09 = =
+o path 510.1 = 510.34 = =
+o path = = = = =
+
+=== hr-after-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-after-text-10pt
+@@ 15 1
+<v:rect id="_x0000_i1025" style="width:0;height:1.5pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0" stroked="f"/>
+--- !office < hr-after-text-10pt
+@@ 5 3
+l 140.78 = 134.83 = DepoisHxg
+o path 85.1 117.25 510.25 118.8 A0A0A0
+o path = 117.26 85.34 117.5 =
+@@ 12 1
+o path 85.1 117.5 85.34 118.58 =
+@@ 14 1
+o path 85.1 118.58 85.34 118.82 A0A0A0
+
+=== hr-before-text
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-after-text
+@@ 11 3
+@@ 17 0
+</w:r>
+<w:r>
+<w:t xml:space="preserve">texto depois do traco Hxg</w:t>
+--- !office < hr-after-text
+@@ 4 1
+l 118.34 = 199.5 = textodepoisdotracoHxg
+@@ 6 2
+o path 85.1 102.7 510.25 104.3 A0A0A0
+o path = 102.74 85.34 102.98 =
+@@ 12 1
+o path 85.1 102.98 85.34 104.06 =
+@@ 14 1
+o path 85.1 104.06 85.34 104.3 A0A0A0
+
+=== hr-middle
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-before-text
+@@ 11 0
+<w:t xml:space="preserve">um lado Hxg</w:t>
+</w:r>
+<w:r>
+@@ 16 1
+<w:t xml:space="preserve">outro lado Hxg</w:t>
+--- !office < hr-after-text
+@@ 4 2
+l 103.82 = 140.61 = umladoHxg
+l 132.74 = 150.95 = outroladoHxg
+l 155.3 = 134.83 = DepoisHxg
+
+=== hr-own-10pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-after-text-10pt
+@@ 11 3
+--- !office < hr-middle
+@@ 4 5
+l 127.82 = 134.83 = DepoisHxg
+o path 85.1 95.9 510.25 105.85 A0A0A0
+o path = = 85.34 96.14 =
+@@ 13 1
+o path 85.1 96.14 85.34 105.62 =
+@@ 15 1
+o path 85.1 105.62 85.34 105.86 A0A0A0
+
+=== hr-own-15pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-own-10pt
+@@ 12 1
+<v:rect id="_x0000_i1025" style="width:0;height:15pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0" stroked="f"/>
+--- !office < hr-own-10pt
+@@ 4 2
+l 132.86 = 134.83 = DepoisHxg
+o path 85.1 95.9 510.25 110.9 A0A0A0
+@@ 11 1
+o path 85.1 96.14 85.34 110.66 =
+@@ 13 1
+o path 85.1 110.66 85.34 110.9 A0A0A0
+
+=== hr-own-20pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-own-15pt
+@@ 12 1
+<v:rect id="_x0000_i1025" style="width:0;height:20pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0" stroked="f"/>
+--- !office < hr-own-15pt
+@@ 4 3
+l 137.9 = 134.83 = DepoisHxg
+o path 85.1 95.75 510.25 115.8 A0A0A0
+o path = 95.78 85.34 96.02 =
+@@ 11 1
+o path 85.1 96.02 85.34 115.58 =
+@@ 13 1
+o path 85.1 115.58 85.34 115.82 A0A0A0
+
+=== hr-own-pct-10pt
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-own-20pt
+@@ 10 0
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+@@ 12 1
+<v:rect id="_x0000_i1025" style="width:400pt;height:10pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0" stroked="f" o:hrpct="990" o:hrnoshade="t"/>
+--- !office < hr-own-10pt
+@@ 5 13
+o path 87.1 95.9 508.1 105.85 A0A0A0
+
+=== hr-own-pct
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-own-pct-10pt
+@@ 15 1
+<v:rect id="_x0000_i1025" style="width:400pt;height:1pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0" stroked="f" o:hrpct="990" o:hrnoshade="t"/>
+--- !office < hr-own-pct-10pt
+@@ 4 2
+l 126.26 = 134.83 = DepoisHxg
+o path 87.1 103.3 508.1 104.3 A0A0A0
+
+=== hr-own
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-6
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < hr-before-text
+@@ 15 3
+--- !office < hr-before-text
+@@ 4 2
+l 126.26 = 134.83 = DepoisHxg

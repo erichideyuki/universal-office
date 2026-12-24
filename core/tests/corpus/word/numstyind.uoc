@@ -1,0 +1,177 @@
+uo-corpus 1
+
+=== nsi-child-style
+--- word/numbering.xml < @numbering.xml-1
+@@ 3 0
+<w:abstractNum w:abstractNumId="0">
+<w:nsid w:val="2B3C4D5E"/>
+@+ 4 4
+<w:pStyle w:val="Enum"/>
+<w:suff w:val="space"/>
+<w:lvlText w:val="%1)"/>
+@+ 9 2
+<w:ind w:left="1776" w:hanging="360"/>
+@+ 12 3
+@@ 4 0
+<w:nsid w:val="3C4D5E6F"/>
+@@ 8 0
+<w:suff w:val="space"/>
+@@ 11 1
+<w:ind w:left="1776" w:hanging="360"/>
+@@ 15 1
+<w:num w:numId="2">
+<w:abstractNumId w:val="0"/>
+</w:num>
+<w:num w:numId="3">
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml < @styles.xml-4
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Base">
+<w:name w:val="Base Recuo"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:ind w:left="900" w:hanging="300"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Enum">
+<w:name w:val="Enum Estilo"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:numPr>
+<w:numId w:val="2"/>
+</w:numPr>
+<w:ind w:left="1321" w:hanging="357"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="EnumSemInd">
+<w:name w:val="Enum Sem Recuo"/>
+<w:basedOn w:val="Base"/>
+<w:pPr>
+<w:numPr>
+<w:numId w:val="3"/>
+</w:numPr>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="EnumFilho">
+<w:name w:val="Enum Filho"/>
+<w:basedOn w:val="Enum"/>
+<w:pPr>
+<w:spacing w:after="0"/>
+</w:pPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 440 3
+<w:pStyle w:val="EnumFilho"/>
+@@ 445 5
+<w:t xml:space="preserve">Um Hxg</w:t>
+@@ 454 3
+<w:pStyle w:val="EnumFilho"/>
+@@ 459 5
+<w:t xml:space="preserve">Dois Hxg</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.16 85.1 130.4 9.96 AntesHxg
+l 91.7 133.34 180.32 = 1)UmHxg
+l 103.22 = 184.75 = 2)DoisHxg
+l 114.74 85.1 136.03 = DepoisHxg
+
+=== nsi-direct-num-style-ind
+--- word/numbering.xml = nsi-child-style
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = nsi-child-style
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nsi-child-style
+@@ 11 1
+<w:pStyle w:val="Base"/>
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="3"/>
+</w:numPr>
+@@ 19 1
+<w:pStyle w:val="Base"/>
+<w:numPr>
+<w:ilvl w:val="0"/>
+<w:numId w:val="3"/>
+</w:numPr>
+--- !office < nsi-child-style
+@@ 4 2
+l 91.7 155.9 202.4 = 1.UmHxg
+l 103.22 = 206.83 = 2.DoisHxg
+
+=== nsi-style-num-direct-ind
+--- word/numbering.xml = nsi-child-style
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = nsi-child-style
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nsi-direct-num-style-ind
+@@ 11 5
+<w:pStyle w:val="Enum"/>
+<w:ind w:left="500"/>
+@@ 23 5
+<w:pStyle w:val="Enum"/>
+<w:ind w:left="500"/>
+--- !office < nsi-direct-num-style-ind
+@@ 4 2
+l 91.7 92.3 139.28 = 1)UmHxg
+l 103.22 = 143.71 = 2)DoisHxg
+
+=== nsi-style-num-direct-numpr
+--- word/numbering.xml = nsi-child-style
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = nsi-child-style
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nsi-direct-num-style-ind
+@@ 11 1
+<w:pStyle w:val="Enum"/>
+@@ 14 1
+<w:numId w:val="2"/>
+@@ 23 1
+<w:pStyle w:val="Enum"/>
+@@ 26 1
+<w:numId w:val="2"/>
+--- !office < nsi-style-num-direct-ind
+@@ 4 2
+l 91.7 155.9 202.88 = 1)UmHxg
+l 103.22 = 207.31 = 2)DoisHxg
+
+=== nsi-style-num-parent-ind
+--- word/numbering.xml = nsi-child-style
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = nsi-child-style
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nsi-style-num-direct-numpr
+@@ 11 5
+<w:pStyle w:val="EnumSemInd"/>
+@@ 23 5
+<w:pStyle w:val="EnumSemInd"/>
+--- !office = nsi-direct-num-style-ind
+
+=== nsi-style-num-style-ind
+--- word/numbering.xml = nsi-child-style
+--- [Content_Types].xml = @[Content_Types].xml-3
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-3
+--- word/styles.xml = nsi-child-style
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < nsi-style-num-direct-numpr
+@@ 12 4
+@@ 24 4
+--- !office = nsi-child-style

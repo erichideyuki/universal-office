@@ -1,0 +1,345 @@
+uo-corpus 1
+
+=== as-empty-tbl
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGPQqNAgG41qHtU8qnlU8wBrBgDRXDiQCZ5SLgAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml < @styles.xml-2
+@@ 21 0
+<w:pPr>
+<w:spacing w:before="100" w:beforeAutospacing="1" w:after="100" w:afterAutospacing="1" w:line="240" w:lineRule="auto"/>
+<w:contextualSpacing/>
+</w:pPr>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>
+<w:sz w:val="24"/>
+</w:rPr>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 397
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 411 12
+@@ 424 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">Celula Hxg</w:t>
+@@ 438 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 439 12
+@@ 452 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="6000" w:type="dxa"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="6000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="6000" w:type="dxa"/>
+</w:tcPr>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">Outra Hxg</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 133.69 12 AntesHxg
+l 112.1 90.74 141.38 = CelulaHxg
+l 142.34 = 139.69 = OutraHxg
+l 157.46 85.1 139.21 = DepoisHxg
+o path 85.1 100.22 85.58 100.7
+o path = = = =
+o path 85.58 = 385.15 =
+o path 385.15 = 385.63 =
+o path = = = =
+o path 85.1 100.7 85.58 115.34
+o path = 115.34 = 115.82
+@+ 8 2
+o path 385.15 100.7 385.63 115.34
+@+ 13 2
+o path 85.1 130.46 85.58 130.94
+@+ 8 4
+o path 85.1 130.94 85.58 145.58
+o path = 145.58 = 146.06
+@+ 20 2
+o path 385.15 130.94 385.63 145.58
+@+ 25 2
+
+=== as-first-anchor
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = as-empty-tbl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < as-empty-tbl
+@@ 6 1
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>4826000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>-457200</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1270000" cy="508000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapNone/>
+<wp:docPr id="10" name="logo"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="10" name="logo"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1270000" cy="508000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 8 2
+<w:r>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+@@ 11 20
+@@ 33 1
+<w:rPr>
+<w:b/>
+<w:sz w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+@@ 36 3
+@@ 63 1
+<w:t xml:space="preserve">Celula Hxg</w:t>
+--- !office < as-empty-tbl
+@@ 3 17
+l 100.7 85.1 151.83 15.96 TituloHxg b
+l 131.54 90.74 141.38 12 CelulaHxg
+l 146.78 85.1 139.21 = DepoisHxg
+o path 85.1 119.66 85.58 120.14
+@@ 24 2
+o path 85.1 120.14 85.58 134.9
+o path = 134.9 = 135.38
+@@ 28 2
+o path 385.15 120.14 385.63 134.9
+o path = 134.9 = 135.38
+@@ 31 0
+o image 465.05 34.85 565.05 74.85
+
+=== as-first-text
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = as-empty-tbl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < as-first-anchor
+@@ 6 43
+<w:t xml:space="preserve">Primeira Hxg</w:t>
+@@ 60 30
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 147.13 12 PrimeiraHxg
+l 100.7 = 151.83 15.96 TituloHxg b
+l 116.42 = 139.21 12 DepoisHxg
+
+=== as-hdr-empty
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 4 18
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = as-empty-tbl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-7
+@@ 6 40
+<w:t xml:space="preserve">Corpo 1 Hxg</w:t>
+@@ 49 4
+@@ 54 1
+<w:t xml:space="preserve">Corpo 2 Hxg</w:t>
+@@ 60 1
+<w:pgMar w:top="1134" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- !office
+look
+page 595.32 841.92
+l 75.48 85.1 144.12 12 Corpo1Hxg
+l 90.14 = = = Corpo2Hxg
+
+=== as-hdr-one
+--- word/headerdefault.xml < @headerdefault.xml-1
+@@ 5 16
+<w:t xml:space="preserve">Cab Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = as-empty-tbl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = as-hdr-empty
+--- !office < as-hdr-empty
+@@ 3 1
+l 46.8 85.1 124.22 12 CabHxg
+l 75.48 = 144.12 = Corpo1Hxg
+
+=== as-hdr-two
+--- word/headerdefault.xml < as-hdr-one
+@@ 5 1
+<w:t xml:space="preserve">Cab 1 Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Cab 2 Hxg</w:t>
+--- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-2
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-7
+--- word/styles.xml = as-empty-tbl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = as-hdr-empty
+--- !office
+look
+page 595.32 841.92
+l 46.8 85.1 133.09 12 Cab1Hxg
+l 61.44 = = = Cab2Hxg
+l 90.14 = 144.12 = Corpo1Hxg
+l 104.78 = = = Corpo2Hxg
+
+=== as-p-p-noctx
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml < as-empty-tbl
+@@ 23 1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < as-first-text
+@@ 6 1
+<w:t xml:space="preserve">Primeiro Hxg</w:t>
+@@ 11 5
+<w:t xml:space="preserve">Segundo Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 147.73 12 PrimeiroHxg
+l 110.9 = 148.2 = SegundoHxg
+l 139.58 = 139.21 = DepoisHxg
+
+=== as-p-p
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = as-empty-tbl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = as-p-p-noctx
+--- !office < as-p-p-noctx
+@@ 4 2
+l 96.86 = 148.2 = SegundoHxg
+l 111.62 = 139.21 = DepoisHxg
+
+=== as-p-tbl-noctx
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = as-p-p-noctx
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < as-empty-tbl
+@@ 9 2
+@@ 34 30
+--- !office < as-empty-tbl
+@@ 4 16
+l 111.38 90.74 141.38 = CelulaHxg
+l 140.66 85.1 139.21 = DepoisHxg
+o path 85.1 99.5 85.58 99.98
+@@ 24 2
+o path 85.1 99.98 85.58 114.74
+o path = 114.74 = 115.22
+@@ 28 2
+o path 385.15 99.98 385.63 114.74
+o path = 114.74 = 115.22
+
+=== as-p-tbl
+--- word/media/image1.png = as-empty-tbl
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = as-empty-tbl
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = as-p-tbl-noctx
+--- !office < as-p-tbl-noctx
+@@ 4 3
+l 97.46 90.74 141.38 = CelulaHxg
+l 112.58 85.1 139.21 = DepoisHxg
+o path 85.1 85.46 85.58 85.94
+@@ 11 2
+o path 85.1 85.94 85.58 100.7
+o path = 100.7 = 101.18
+@@ 15 2
+o path 385.15 85.94 385.63 100.7
+o path = 100.7 = 101.18

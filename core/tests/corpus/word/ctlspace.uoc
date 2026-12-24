@@ -1,0 +1,52 @@
+uo-corpus 1
+
+=== cs-basico
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 355
+<w:t xml:space="preserve">abc\n
+defgh LF</w:t>
+@@ 369 5
+@@ 375 5
+<w:t xml:space="preserve">abc\rdefgh CR</w:t>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">abc\r\n
+defgh CRLF</w:t>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">abc	defgh TAB</w:t>
+@@ 411 5
+@@ 417 5
+<w:t>abc\n
+defgh LF sem preserve</w:t>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">abc  \n
+  defgh LF com espacos</w:t>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">abc&#10;defgh ent10</w:t>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">abc&#13;defgh ent13</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">abc&#9;defgh ent9</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 148.95 11.04 abcdefghLF
+l 93.86 = 152.32 = abcdefghCR
+l 106.46 = 164.78 = abcdefghCRLF
+l 119.18 = 172.03 = abcdefghTAB
+l 131.78 = 218.57 = abcdefghLFsempreserve
+l 144.38 = 229 = abcdefghLFcomespacos
+l 157.1 = 163.68 = abcdefghent10
+l 169.7 = 163.71 = abcdefghent13
+l 182.42 = 172.1 = abcdefghent9

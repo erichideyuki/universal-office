@@ -1,0 +1,155 @@
+uo-corpus 1
+
+=== sd-basedon
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-4
+@@ 7 2
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+@@ 61 1
+<w:style w:type="paragraph" w:styleId="Base">
+<w:name w:val="Base"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:jc w:val="center"/>
+</w:pPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Dup">
+<w:name w:val="Dup"/>
+<w:basedOn w:val="Base"/>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Dup">
+<w:name w:val="Dup"/>
+<w:basedOn w:val="Normal"/>
+<w:rPr>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 465
+<w:pStyle w:val="Dup"/>
+@@ 473 5
+<w:t xml:space="preserve">Duplicado Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 89.66 85.1 213.84 20.04 DuplicadoHxg
+
+=== sd-char
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < sd-basedon
+@@ 61 14
+<w:style w:type="character" w:styleId="DupC">
+<w:name w:val="DupC"/>
+@@ 78 0
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:styleId="DupC">
+<w:name w:val="DupC"/>
+<w:rPr>
+<w:color w:val="C00000"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sd-basedon
+@@ 5 3
+@@ 9 1
+<w:t xml:space="preserve">Antes </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rStyle w:val="DupC"/>
+</w:rPr>
+<w:t xml:space="preserve">Duplicado</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 187.21 11.04 AntesDuplicadoHxg 5,9#C00000
+
+=== sd-jc-size
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < sd-basedon
+@@ 61 7
+@@ 70 4
+@@ 75 0
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+@@ 79 0
+@+ 71 4
+@+ 64 3
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sd-basedon
+--- !office
+look
+page 595.32 841.92
+l 81.12 261.89 332.7 11.04 DuplicadoHxg
+
+=== sd-size-only
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < sd-basedon
+@@ 61 2
+@+ 72 2
+@@ 67 4
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sd-basedon
+--- !office = sd-basedon
+
+=== sd-three
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < sd-jc-size
+@@ 67 4
+@@ 78 0
+@+ 71 5
+<w:jc w:val="left"/>
+@+ 66 5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = sd-basedon
+--- !office = sd-basedon
+
+=== sd-title
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < sd-three
+@@ 61 2
+<w:style w:type="paragraph" w:styleId="Title">
+<w:name w:val="Title"/>
+@@ 64 3
+<w:next w:val="Normal"/>
+<w:qFormat/>
+<w:rPr>
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+</w:rPr>
+@@ 68 2
+<w:style w:type="paragraph" w:styleId="Title">
+<w:name w:val="Title"/>
+@@ 74 7
+@@ 82 2
+<w:b/>
+<w:sz w:val="64"/>
+<w:szCs w:val="64"/>
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < sd-basedon
+@@ 6 1
+<w:pStyle w:val="Title"/>
+@@ 9 1
+<w:t xml:space="preserve">Titulo Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 100.82 219.53 373.96 32.04 TituloHxg b

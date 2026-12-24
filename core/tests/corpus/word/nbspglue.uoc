@@ -1,0 +1,563 @@
+uo-corpus 1
+
+=== ng-esquerda
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="left"/>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="2302"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab foo  bar fim da linha</w:t>
+</w:r>
+</w:p>
+@+ 4 4
+<w:ind w:left="0" w:right="2219"/>
+@+ 9 9
+<w:ind w:left="0" w:right="2136"/>
+@+ 19 9
+<w:ind w:left="0" w:right="2053"/>
+@+ 29 9
+<w:ind w:left="0" w:right="1970"/>
+@+ 39 9
+<w:ind w:left="0" w:right="1887"/>
+@+ 49 9
+<w:ind w:left="0" w:right="1804"/>
+@+ 59 9
+<w:ind w:left="0" w:right="1721"/>
+@+ 69 9
+@+ 8 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab foo  bar fim da linha</w:t>
+@+ 12 9
+@+ 91 7
+@+ 28 3
+@+ 101 7
+@+ 38 3
+@+ 111 7
+@+ 48 3
+@+ 121 7
+@+ 58 3
+@+ 131 7
+@+ 68 3
+@+ 141 7
+@+ 78 3
+@+ 151 7
+<w:ind w:left="0" w:right="2295"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab foo   bar fim da linha</w:t>
+@+ 162 6
+<w:ind w:left="0" w:right="2205"/>
+@+ 169 9
+<w:ind w:left="0" w:right="2115"/>
+@+ 179 9
+<w:ind w:left="0" w:right="2026"/>
+@+ 189 9
+<w:ind w:left="0" w:right="1936"/>
+@+ 199 9
+<w:ind w:left="0" w:right="1846"/>
+@+ 209 9
+<w:ind w:left="0" w:right="1757"/>
+@+ 219 9
+<w:ind w:left="0" w:right="1667"/>
+@+ 229 9
+@+ 168 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab foo   bar fim da linha</w:t>
+@+ 172 9
+@+ 251 7
+@+ 188 3
+@+ 261 7
+@+ 198 3
+@+ 271 7
+@+ 208 3
+@+ 281 7
+@+ 218 3
+@+ 291 7
+@+ 228 3
+@+ 301 7
+@+ 238 3
+@+ 311 7
+@+ 248 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab foo   bar fim da linha</w:t>
+@+ 252 9
+@+ 331 7
+@+ 268 3
+@+ 341 7
+@+ 278 3
+@+ 351 7
+@+ 288 3
+@+ 361 7
+@+ 298 3
+@+ 371 7
+@+ 308 3
+@+ 381 7
+@+ 318 3
+@+ 391 7
+@+ 88 3
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab foo  bar fim da linha</w:t>
+@+ 92 9
+@+ 411 7
+@+ 108 3
+@+ 421 7
+@+ 118 3
+@+ 431 7
+@+ 128 3
+@+ 441 7
+@+ 138 3
+@+ 451 7
+@+ 148 3
+@+ 461 7
+@+ 158 3
+@+ 471 7
+<w:ind w:left="0" w:right="2262"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab foo bar baz fim da linha</w:t>
+@+ 482 6
+<w:ind w:left="0" w:right="2140"/>
+@+ 489 9
+<w:ind w:left="0" w:right="2017"/>
+@+ 499 9
+<w:ind w:left="0" w:right="1895"/>
+@+ 509 9
+<w:ind w:left="0" w:right="1773"/>
+@+ 519 9
+<w:ind w:left="0" w:right="1651"/>
+@+ 529 9
+<w:ind w:left="0" w:right="1528"/>
+@+ 539 9
+<w:ind w:left="0" w:right="1406"/>
+@+ 549 9
+<w:ind w:left="0" w:right="2244"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab ab um dois  tres fim da linha</w:t>
+@+ 562 6
+<w:ind w:left="0" w:right="2105"/>
+@+ 569 9
+<w:ind w:left="0" w:right="1965"/>
+@+ 579 9
+<w:ind w:left="0" w:right="1825"/>
+@+ 589 9
+<w:ind w:left="0" w:right="1685"/>
+@+ 599 9
+<w:ind w:left="0" w:right="1545"/>
+@+ 609 9
+<w:ind w:left="0" w:right="1405"/>
+@+ 619 9
+<w:ind w:left="0" w:right="1265"/>
+@+ 629 5
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 387.63 11.04 abababababababababababababababababababab
+l 93.86 = 181.22 = foobarfimdalinha
+l 106.46 = 387.63 = abababababababababababababababababababab
+l 119.18 = 181.22 = foobarfimdalinha
+l 131.78 = 387.63 = abababababababababababababababababababab
+l 144.38 = 181.22 = foobarfimdalinha
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 181.22 = foobarfimdalinha
+l 182.42 = 387.63 = abababababababababababababababababababab
+l 195.02 = 181.22 = foobarfimdalinha
+l 207.62 = 387.63 = abababababababababababababababababababab
+l 220.34 = 181.22 = foobarfimdalinha
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 181.22 = foobarfimdalinha
+l 258.26 = 387.63 = abababababababababababababababababababab
+l 271.01 = 181.22 = foobarfimdalinha
+l 283.61 = 387.63 = abababababababababababababababababababab
+l 296.21 = 181.22 = foobarfimdalinha
+l 308.93 = 387.63 = abababababababababababababababababababab
+l 321.53 = 181.22 = foobarfimdalinha
+l 334.25 = 387.63 = abababababababababababababababababababab
+l 346.85 = 181.22 = foobarfimdalinha
+l 359.45 = 387.63 = abababababababababababababababababababab
+l 372.17 = 181.22 = foobarfimdalinha
+l 384.77 = 387.63 = abababababababababababababababababababab
+l 397.49 = 181.22 = foobarfimdalinha
+l 410.09 = 387.63 = abababababababababababababababababababab
+l 422.69 = 181.22 = foobarfimdalinha
+l 435.41 = 387.63 = abababababababababababababababababababab
+l 448.03 = 181.22 = foobarfimdalinha
+l 460.75 = 387.63 = abababababababababababababababababababab
+l 473.35 = 181.22 = foobarfimdalinha
+l 485.95 = 387.63 = abababababababababababababababababababab
+l 498.67 = 184.34 = foobarfimdalinha
+l 511.27 = 387.63 = abababababababababababababababababababab
+l 523.99 = 184.34 = foobarfimdalinha
+l 536.59 = 387.63 = abababababababababababababababababababab
+l 549.31 = 184.34 = foobarfimdalinha
+l 561.91 = 387.63 = abababababababababababababababababababab
+l 574.51 = 184.34 = foobarfimdalinha
+l 587.23 = 387.63 = abababababababababababababababababababab
+l 599.83 = 184.34 = foobarfimdalinha
+l 612.55 = 387.63 = abababababababababababababababababababab
+l 625.18 = 184.34 = foobarfimdalinha
+l 637.78 = 387.63 = abababababababababababababababababababab
+l 650.5 = 184.34 = foobarfimdalinha
+l 663.1 = 387.63 = abababababababababababababababababababab
+l 675.82 = 184.34 = foobarfimdalinha
+l 688.42 = 387.63 = abababababababababababababababababababab
+l 701.02 = 184.34 = foobarfimdalinha
+l 713.74 = 387.63 = abababababababababababababababababababab
+l 726.34 = 184.34 = foobarfimdalinha
+l 739.06 = 387.63 = abababababababababababababababababababab
+l 751.66 = 184.34 = foobarfimdalinha
+page 595.32 841.92
+l 81.12 = 387.63 = abababababababababababababababababababab
+l 93.86 = 184.34 = foobarfimdalinha
+l 106.46 = 387.63 = abababababababababababababababababababab
+l 119.18 = 184.34 = foobarfimdalinha
+l 131.78 = 387.63 = abababababababababababababababababababab
+l 144.38 = 184.34 = foobarfimdalinha
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 184.34 = foobarfimdalinha
+l 182.42 = 387.63 = abababababababababababababababababababab
+l 195.02 = 184.34 = foobarfimdalinha
+l 207.62 = 387.63 = abababababababababababababababababababab
+l 220.34 = 184.34 = foobarfimdalinha
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 184.34 = foobarfimdalinha
+l 258.26 = 387.63 = abababababababababababababababababababab
+l 271.01 = 184.34 = foobarfimdalinha
+l 283.61 = 387.63 = abababababababababababababababababababab
+l 296.21 = 184.34 = foobarfimdalinha
+l 308.93 = 387.63 = abababababababababababababababababababab
+l 321.53 = 184.34 = foobarfimdalinha
+l 334.25 = 387.63 = abababababababababababababababababababab
+l 346.85 = 184.34 = foobarfimdalinha
+l 359.45 = 387.63 = abababababababababababababababababababab
+l 372.17 = 184.34 = foobarfimdalinha
+l 384.77 = 387.63 = abababababababababababababababababababab
+l 397.49 = 184.34 = foobarfimdalinha
+@+ 29 6
+l 485.95 = 406.04 = ababababababababababababababababababababfoo
+l 498.67 = 159.86 = barfimdalinha
+l 511.27 = 406.04 = ababababababababababababababababababababfoo
+l 523.99 = 159.86 = barfimdalinha
+l 536.59 = 406.04 = ababababababababababababababababababababfoo
+l 549.31 = 159.86 = barfimdalinha
+l 561.91 = 406.04 = ababababababababababababababababababababfoo
+l 574.51 = 159.86 = barfimdalinha
+l 587.23 = 406.04 = ababababababababababababababababababababfoo
+l 599.83 = 159.86 = barfimdalinha
+l 612.55 = 387.63 = abababababababababababababababababababab
+l 625.18 = 198.97 = foobarbazfimdalinha
+l 637.78 = 387.63 = abababababababababababababababababababab
+l 650.5 = 198.97 = foobarbazfimdalinha
+l 663.1 = 387.63 = abababababababababababababababababababab
+l 675.82 = 198.97 = foobarbazfimdalinha
+l 688.42 = 387.63 = abababababababababababababababababababab
+l 701.02 = 198.97 = foobarbazfimdalinha
+l 713.74 = 387.63 = abababababababababababababababababababab
+l 726.34 = 198.97 = foobarbazfimdalinha
+l 739.06 = 425.58 = ababababababababababababababababababababfoobar
+l 751.66 = 161.67 = bazfimdalinha
+page 595.32 841.92
+l 81.12 = 425.58 = ababababababababababababababababababababfoobar
+l 93.86 = 161.67 = bazfimdalinha
+l 106.46 = 425.58 = ababababababababababababababababababababfoobar
+l 119.18 = 161.67 = bazfimdalinha
+l 131.78 = 387.63 = abababababababababababababababababababab
+l 144.38 = 206.88 = umdoistresfimdalinha
+l 157.1 = 387.63 = abababababababababababababababababababab
+l 169.7 = 206.88 = umdoistresfimdalinha
+l 182.42 = 387.63 = abababababababababababababababababababab
+l 195.02 = 206.88 = umdoistresfimdalinha
+l 207.62 = 387.63 = abababababababababababababababababababab
+l 220.34 = 206.88 = umdoistresfimdalinha
+l 232.94 = 387.63 = abababababababababababababababababababab
+l 245.66 = 206.88 = umdoistresfimdalinha
+l 258.26 = 387.63 = abababababababababababababababababababab
+l 271.01 = 206.88 = umdoistresfimdalinha
+l 283.61 = 387.63 = abababababababababababababababababababab
+l 296.21 = 206.88 = umdoistresfimdalinha
+l 308.93 = 387.63 = abababababababababababababababababababab
+l 321.53 = 206.88 = umdoistresfimdalinha
+
+=== ng-justificado
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ng-esquerda
+@@ 6 1
+<w:jc w:val="both"/>
+@@ 16 1
+<w:jc w:val="both"/>
+@@ 26 1
+<w:jc w:val="both"/>
+@@ 36 1
+<w:jc w:val="both"/>
+@@ 46 1
+<w:jc w:val="both"/>
+@@ 56 1
+<w:jc w:val="both"/>
+@@ 66 1
+<w:jc w:val="both"/>
+@@ 76 1
+<w:jc w:val="both"/>
+@@ 86 1
+<w:jc w:val="both"/>
+@@ 96 1
+<w:jc w:val="both"/>
+@@ 106 1
+<w:jc w:val="both"/>
+@@ 116 1
+<w:jc w:val="both"/>
+@@ 126 1
+<w:jc w:val="both"/>
+@@ 136 1
+<w:jc w:val="both"/>
+@@ 146 1
+<w:jc w:val="both"/>
+@@ 156 1
+<w:jc w:val="both"/>
+@@ 166 1
+<w:jc w:val="both"/>
+@@ 176 1
+<w:jc w:val="both"/>
+@@ 186 1
+<w:jc w:val="both"/>
+@@ 196 1
+<w:jc w:val="both"/>
+@@ 206 1
+<w:jc w:val="both"/>
+@@ 216 1
+<w:jc w:val="both"/>
+@@ 226 1
+<w:jc w:val="both"/>
+@@ 236 1
+<w:jc w:val="both"/>
+@@ 246 1
+<w:jc w:val="both"/>
+@@ 256 1
+<w:jc w:val="both"/>
+@@ 266 1
+<w:jc w:val="both"/>
+@@ 276 1
+<w:jc w:val="both"/>
+@@ 286 1
+<w:jc w:val="both"/>
+@@ 296 1
+<w:jc w:val="both"/>
+@@ 306 1
+<w:jc w:val="both"/>
+@@ 316 1
+<w:jc w:val="both"/>
+@@ 326 1
+<w:jc w:val="both"/>
+@@ 336 1
+<w:jc w:val="both"/>
+@@ 346 1
+<w:jc w:val="both"/>
+@@ 356 1
+<w:jc w:val="both"/>
+@@ 366 1
+<w:jc w:val="both"/>
+@@ 376 1
+<w:jc w:val="both"/>
+@@ 386 1
+<w:jc w:val="both"/>
+@@ 396 1
+<w:jc w:val="both"/>
+@@ 406 1
+<w:jc w:val="both"/>
+@@ 416 1
+<w:jc w:val="both"/>
+@@ 426 1
+<w:jc w:val="both"/>
+@@ 436 1
+<w:jc w:val="both"/>
+@@ 446 1
+<w:jc w:val="both"/>
+@@ 456 1
+<w:jc w:val="both"/>
+@@ 466 1
+<w:jc w:val="both"/>
+@@ 476 1
+<w:jc w:val="both"/>
+@@ 486 1
+<w:jc w:val="both"/>
+@@ 496 1
+<w:jc w:val="both"/>
+@@ 506 1
+<w:jc w:val="both"/>
+@@ 516 1
+<w:jc w:val="both"/>
+@@ 526 1
+<w:jc w:val="both"/>
+@@ 536 1
+<w:jc w:val="both"/>
+@@ 546 1
+<w:jc w:val="both"/>
+@@ 556 1
+<w:jc w:val="both"/>
+@@ 566 1
+<w:jc w:val="both"/>
+@@ 576 1
+<w:jc w:val="both"/>
+@@ 586 1
+<w:jc w:val="both"/>
+@@ 596 1
+<w:jc w:val="both"/>
+@@ 606 1
+<w:jc w:val="both"/>
+@@ 616 1
+<w:jc w:val="both"/>
+@@ 626 1
+<w:jc w:val="both"/>
+@@ 636 1
+<w:jc w:val="both"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 394.81 11.04 abababababababababababababababababababab
+l 93.86 = 181.22 = foobarfimdalinha
+l 106.46 = 398.93 = abababababababababababababababababababab
+l 119.18 = 181.22 = foobarfimdalinha
+l 131.78 = 403.06 = abababababababababababababababababababab
+l 144.38 = 181.22 = foobarfimdalinha
+l 157.1 = 407.23 = abababababababababababababababababababab
+l 169.7 = 181.22 = foobarfimdalinha
+l 182.42 = 411.21 = abababababababababababababababababababab
+l 195.02 = 181.22 = foobarfimdalinha
+l 207.62 = 416.22 = ababababababababababababababababababababfoobar
+l 220.34 = 140.9 = fimdalinha
+l 232.94 = 420.42 = ababababababababababababababababababababfoobar
+l 245.66 = 140.9 = fimdalinha
+l 258.26 = 424.62 = ababababababababababababababababababababfoobar
+l 271.01 = 140.9 = fimdalinha
+l 283.61 = 394.81 = abababababababababababababababababababab
+l 296.21 = 181.22 = foobarfimdalinha
+l 308.93 = 398.93 = abababababababababababababababababababab
+l 321.53 = 181.22 = foobarfimdalinha
+l 334.25 = 403.06 = abababababababababababababababababababab
+l 346.85 = 181.22 = foobarfimdalinha
+l 359.45 = 407.23 = abababababababababababababababababababab
+l 372.17 = 181.22 = foobarfimdalinha
+l 384.77 = 411.21 = abababababababababababababababababababab
+l 397.49 = 181.22 = foobarfimdalinha
+l 410.09 = 416.22 = ababababababababababababababababababababfoobar
+l 422.69 = 140.9 = fimdalinha
+l 435.41 = 420.42 = ababababababababababababababababababababfoobar
+l 448.03 = 140.9 = fimdalinha
+l 460.75 = 424.62 = ababababababababababababababababababababfoobar
+l 473.35 = 140.9 = fimdalinha
+l 485.95 = 395.05 = abababababababababababababababababababab
+l 498.67 = 184.34 = foobarfimdalinha
+l 511.27 = 399.53 = abababababababababababababababababababab
+l 523.99 = 184.34 = foobarfimdalinha
+l 536.59 = 404.14 = abababababababababababababababababababab
+l 549.31 = 184.34 = foobarfimdalinha
+l 561.91 = 408.57 = abababababababababababababababababababab
+l 574.51 = 184.34 = foobarfimdalinha
+l 587.23 = 413.06 = abababababababababababababababababababab
+l 599.83 = 184.34 = foobarfimdalinha
+l 612.55 = 418.26 = ababababababababababababababababababababfoobar
+l 625.18 = 140.9 = fimdalinha
+l 637.78 = 422.82 = ababababababababababababababababababababfoobar
+l 650.5 = 140.9 = fimdalinha
+l 663.1 = 427.14 = ababababababababababababababababababababfoobar
+l 675.82 = 140.9 = fimdalinha
+l 688.42 = 395.05 = abababababababababababababababababababab
+l 701.02 = 184.34 = foobarfimdalinha
+l 713.74 = 399.53 = abababababababababababababababababababab
+l 726.34 = 184.34 = foobarfimdalinha
+l 739.06 = 404.14 = abababababababababababababababababababab
+l 751.66 = 184.34 = foobarfimdalinha
+page 595.32 841.92
+l 81.12 = 408.57 = abababababababababababababababababababab
+l 93.86 = 184.34 = foobarfimdalinha
+l 106.46 = 413.06 = abababababababababababababababababababab
+l 119.18 = 184.34 = foobarfimdalinha
+l 131.78 = 418.26 = ababababababababababababababababababababfoobar
+l 144.38 = 140.9 = fimdalinha
+l 157.1 = 422.82 = ababababababababababababababababababababfoobar
+l 169.7 = 140.9 = fimdalinha
+l 182.42 = 427.14 = ababababababababababababababababababababfoobar
+l 195.02 = 140.9 = fimdalinha
+l 207.62 = 395.05 = abababababababababababababababababababab
+l 220.34 = 184.34 = foobarfimdalinha
+l 232.94 = 399.53 = abababababababababababababababababababab
+l 245.66 = 184.34 = foobarfimdalinha
+l 258.26 = 404.14 = abababababababababababababababababababab
+l 271.01 = 184.34 = foobarfimdalinha
+l 283.61 = 408.57 = abababababababababababababababababababab
+l 296.21 = 184.34 = foobarfimdalinha
+l 308.93 = 413.06 = abababababababababababababababababababab
+l 321.53 = 184.34 = foobarfimdalinha
+l 334.25 = 418.26 = ababababababababababababababababababababfoobar
+l 346.85 = 140.9 = fimdalinha
+l 359.45 = 422.82 = ababababababababababababababababababababfoobar
+l 372.17 = 140.9 = fimdalinha
+l 384.77 = 427.14 = ababababababababababababababababababababfoobar
+l 397.49 = 140.9 = fimdalinha
+l 410.09 = 394.81 = abababababababababababababababababababab
+l 422.69 = 181.22 = foobarfimdalinha
+l 435.41 = 398.93 = abababababababababababababababababababab
+l 448.03 = 181.22 = foobarfimdalinha
+l 460.75 = 403.29 = ababababababababababababababababababababfoo
+l 473.35 = 159.86 = barfimdalinha
+l 485.95 = 407.12 = ababababababababababababababababababababfoo
+l 498.67 = 159.86 = barfimdalinha
+l 511.27 = 411.25 = ababababababababababababababababababababfoo
+l 523.99 = 159.86 = barfimdalinha
+l 536.59 = 415.49 = ababababababababababababababababababababfoo
+l 549.31 = 159.86 = barfimdalinha
+l 561.91 = 419.86 = ababababababababababababababababababababfoo
+l 574.51 = 159.86 = barfimdalinha
+l 587.23 = 424.55 = ababababababababababababababababababababfoobar
+l 599.83 = 140.9 = fimdalinha
+l 612.55 = 396.74 = abababababababababababababababababababab
+l 625.18 = 198.97 = foobarbazfimdalinha
+l 637.78 = 402.93 = abababababababababababababababababababab
+l 650.5 = 198.97 = foobarbazfimdalinha
+l 663.1 = 408.81 = abababababababababababababababababababab
+l 675.82 = 198.97 = foobarbazfimdalinha
+l 688.42 = 415.74 = ababababababababababababababababababababfoobar
+l 701.02 = 161.67 = bazfimdalinha
+l 713.74 = 421.98 = ababababababababababababababababababababfoobar
+l 726.34 = 161.67 = bazfimdalinha
+l 739.06 = 428.1 = ababababababababababababababababababababfoobar
+l 751.66 = 161.67 = bazfimdalinha
+page 595.32 841.92
+l 81.12 = 434.22 = ababababababababababababababababababababfoobar
+l 93.86 = 161.67 = bazfimdalinha
+l 106.46 = 440 = ababababababababababababababababababababfoobarbaz
+l 119.18 = 140.9 = fimdalinha
+l 131.78 = 397.47 = abababababababababababababababababababab
+l 144.38 = 206.88 = umdoistresfimdalinha
+l 157.1 = 404.76 = abababababababababababababababababababab
+l 169.7 = 206.88 = umdoistresfimdalinha
+l 182.42 = 411.48 = abababababababababababababababababababab
+l 195.02 = 206.88 = umdoistresfimdalinha
+l 207.62 = 418.77 = abababababababababababababababababababab
+l 220.34 = 206.88 = umdoistresfimdalinha
+l 232.94 = 425.5 = abababababababababababababababababababab
+l 245.66 = 206.88 = umdoistresfimdalinha
+l 258.26 = 432.61 = abababababababababababababababababababab
+l 271.01 = 206.88 = umdoistresfimdalinha
+l 283.61 = 439.93 = ababababababababababababababababababababumdoistres
+l 296.21 = 140.9 = fimdalinha
+l 308.93 = 446.89 = ababababababababababababababababababababumdoistres
+l 321.53 = 140.9 = fimdalinha

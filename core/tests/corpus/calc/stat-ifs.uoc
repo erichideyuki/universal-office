@@ -1,0 +1,564 @@
+uo-corpus 1
+
+=== SUMIF
+--- !cases
+:cells	A1:B6	1,1;"1",2;TRUE,4;FALSE,8;"TRUE",16;"VERDADEIRO",32	B7:B30	64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216;33554432;67108864;134217728;268435456;536870912	A8	=""	A9:A30	"abc";"ABC";"a*c";"abd";2.5;"2,5";-1;0;#N/A;#DIV/0!;"#N/A";45292;"01/01/2024";" 1";"a?c";"a~c";"1*";100;"b";"=";"<>";0.5
+0-1	=SUMIF(A1:A30,1,B1:B30)	2097155
+1-qsqq1q	=SUMIF(A1:A30,"1",B1:B30)	2097155
+2-q1q	=SUMIF(A1:A30,"=1",B1:B30)	2097155
+3-q0q	=SUMIF(A1:A30,">0",B1:B30)	570953729	'5,71E+08
+4-q1q	=SUMIF(A1:A30,"<1",B1:B30)	536920064	'5,37E+08
+5-q1q	=SUMIF(A1:A30,">=1",B1:B30)	34082817
+6-q1q	=SUMIF(A1:A30,"<=1",B1:B30)	536920065	'5,37E+08
+7-q1q	=SUMIF(A1:A30,"<>1",B1:B30)	1073741822	'1,07E+09
+8-true	=SUMIF(A1:A30,TRUE,B1:B30)	4
+9-false	=SUMIF(A1:A30,FALSE,B1:B30)	8
+10-qTRUEq	=SUMIF(A1:A30,"TRUE",B1:B30)	16
+11-qVERDADEIROq	=SUMIF(A1:A30,"VERDADEIRO",B1:B30)	4
+12-qFALSOq	=SUMIF(A1:A30,"FALSO",B1:B30)	8
+13-qTRUEq	=SUMIF(A1:A30,"=TRUE",B1:B30)	16
+14-qVERDADEIROq	=SUMIF(A1:A30,"=VERDADEIRO",B1:B30)	4
+15-qVERDADEIROq	=SUMIF(A1:A30,"<>VERDADEIRO",B1:B30)	1073741819	'1,07E+09
+16-qFALSOq	=SUMIF(A1:A30,">FALSO",B1:B30)	4
+17-qq	=SUMIF(A1:A30,"",B1:B30)	192
+18-qq	=SUMIF(A1:A30,"=",B1:B30)	64
+19-qq	=SUMIF(A1:A30,"<>",B1:B30)	1073741759	'1,07E+09
+20-qabcq	=SUMIF(A1:A30,"abc",B1:B30)	768
+21-qABCq	=SUMIF(A1:A30,"ABC",B1:B30)	768
+22-qaq	=SUMIF(A1:A30,"a*",B1:B30)	12586752
+23-qcq	=SUMIF(A1:A30,"*c",B1:B30)	12584704
+24-qacq	=SUMIF(A1:A30,"a?c",B1:B30)	12584704
+25-qacq	=SUMIF(A1:A30,"a~?c",B1:B30)	4194304
+26-qacq	=SUMIF(A1:A30,"a~*c",B1:B30)	1024
+27-qacq	=SUMIF(A1:A30,"a~~c",B1:B30)	0
+28-qq	=SUMIF(A1:A30,"~",B1:B30)	0
+29-qq	=SUMIF(A1:A30,"*",B1:B30)	502542258	'5,03E+08
+30-qq	=SUMIF(A1:A30,"?",B1:B30)	201326594	'2,01E+08
+31-qq	=SUMIF(A1:A30,"??",B1:B30)	287309824	'2,87E+08
+32-qaq	=SUMIF(A1:A30,">a",B1:B30)	79695664
+33-qbq	=SUMIF(A1:A30,"<b",B1:B30)	435433346	'4,35E+08
+34-qabcq	=SUMIF(A1:A30,">=abc",B1:B30)	67111728
+35-qabcq	=SUMIF(A1:A30,"<>abc",B1:B30)	1073741055	'1,07E+09
+36-qq	=SUMIF(A1:A30,">=",B1:B30)	0
+37-qNAq	=SUMIF(A1:A30,"#N/A",B1:B30)	262144
+38-qeqqNAq	=SUMIF(A1:A30,#N/A,B1:B30)	65536
+39-qNAq	=SUMIF(A1:A30,"=#N/A",B1:B30)	262144
+40-qNAq	=SUMIF(A1:A30,"<>#N/A",B1:B30)	1073479679	'1,07E+09
+41-qDIV0q	=SUMIF(A1:A30,"#DIV/0!",B1:B30)	131072
+42-qnaq	=SUMIF(A1:A30,"#n/a",B1:B30)	262144
+43-2d5	=SUMIF(A1:A30,2.5,B1:B30)	12288
+44-q2_5q	=SUMIF(A1:A30,"2,5",B1:B30)	12288
+45-q2d5q	=SUMIF(A1:A30,"2.5",B1:B30)	0
+46-q2_5q	=SUMIF(A1:A30,"<2,5",B1:B30)	536920065	'5,37E+08
+47-q1_5q	=SUMIF(A1:A30,">1,5",B1:B30)	34082816
+48-q2_5q	=SUMIF(A1:A30,">=2,5",B1:B30)	34082816
+49-q01012024q	=SUMIF(A1:A30,"01/01/2024",B1:B30)	1572864
+50-q31122023q	=SUMIF(A1:A30,">31/12/2023",B1:B30)	524288
+51-q112024q	=SUMIF(A1:A30,"1/1/2024",B1:B30)	1572864
+52-q2024n01n01q	=SUMIF(A1:A30,"2024-01-01",B1:B30)	1572864
+53-q45292q	=SUMIF(A1:A30,"45292",B1:B30)	1572864
+54-q50q	=SUMIF(A1:A30,"50%",B1:B30)	536870912	'5,37E+08
+55-q1q	=SUMIF(A1:A30," 1",B1:B30)	2097155
+56-q1q	=SUMIF(A1:A30,"1 ",B1:B30)	2097155
+57-qaq	=SUMIF(A1:A30,"=a*",B1:B30)	12586752
+58-qaq	=SUMIF(A1:A30,"<>a*",B1:B30)	1061155071	'1,06E+09
+59-q1q	=SUMIF(A1:A30,">1*",B1:B30)	79703856
+60-q1q	=SUMIF(A1:A30,"*1*",B1:B30)	19922946
+61-q1q	=SUMIF(A1:A30,"1*",B1:B30)	16777218
+62-q1q	=SUMIF(A1:A30,"==1",B1:B30)	0
+63-q1q	=SUMIF(A1:A30,"= 1",B1:B30)	2097155
+64-q1q	=SUMIF(A1:A30,"<= 1",B1:B30)	536920065	'5,37E+08
+65-qq	=SUMIF(A1:A30,">",B1:B30)	0
+66-qq	=SUMIF(A1:A30,"<",B1:B30)	0
+67-qq	=SUMIF(A1:A30,"<=",B1:B30)	0
+68-q1q	=SUMIF(A1:A30,"=<1",B1:B30)	0
+69-qn1q	=SUMIF(A1:A30,">-1",B1:B30)	570986497	'5,71E+08
+70-q0_5q	=SUMIF(A1:A30,"<0,5",B1:B30)	49152
+71-q0_5q	=SUMIF(A1:A30,"0,5",B1:B30)	536870912	'5,37E+08
+72-q1E0q	=SUMIF(A1:A30,"1E0",B1:B30)	2097155
+73-q1q	=SUMIF(A1:A30,"+1",B1:B30)	2097155
+74-q1q	=SUMIF(A1:A30,"(1)",B1:B30)	16384
+75-qR1q	=SUMIF(A1:A30,"R$ 1",B1:B30)	2097155
+76-q1d0q	=SUMIF(A1:A30,"1.0",B1:B30)	0
+77-qabcq	=SUMIF(A1:A30,"=abc*",B1:B30)	768
+78-qq	=SUMIF(A1:A30,"<>*",B1:B30)	571199565	'5,71E+08
+79-0	=SUMIF(A1:A30,0,B1:B30)	32768
+80-n1	=SUMIF(A1:A30,-1,B1:B30)	16384
+81-45292	=SUMIF(A1:A30,45292,B1:B30)	1572864
+82-q0q	=SUMIF(A1:A30,"=0",B1:B30)	32768
+83-q0q	=SUMIF(A1:A30,"<>0",B1:B30)	1073709055	'1,07E+09
+84-qaq	=SUMIF(A1:A30,"*a*",B1:B30)	12848928
+85-qaq	=SUMIF(A1:A30,"a",B1:B30)	0
+86-qbq	=SUMIF(A1:A30,"b*",B1:B30)	67108864
+87-qbq	=SUMIF(A1:A30,"?b",B1:B30)	0
+88-qaq	=SUMIF(A1:A30,"a**",B1:B30)	12586752
+89-qq	=SUMIF(A1:A30,"~~",B1:B30)	0
+90-qaq	=SUMIF(A1:A30,"~a",B1:B30)	0
+91-q1_0q	=SUMIF(A1:A30,"1,0",B1:B30)	2097155
+92-qR1q	=SUMIF(A1:A30,"R$1",B1:B30)	2097155
+93-q1q	=SUMIF(A1:A30,"$1",B1:B30)	0
+94-qn1q	=SUMIF(A1:A30,"=-1",B1:B30)	16384
+95-qn1q	=SUMIF(A1:A30,"-1",B1:B30)	16384
+96-qn1q	=SUMIF(A1:A30,"- 1",B1:B30)	16384
+critcell-empty	=SUMIF(A1:A30,D1,B1:B30)	32768
+:cells+	D1	"1"
+critcell-text	=SUMIF(A1:A30,D1,B1:B30)	2097155
+:cells+	D1	#N/A
+critcell-err	=SUMIF(A1:A30,D1,B1:B30)	65536
+:cells+	D1	TRUE
+critcell-bool	=SUMIF(A1:A30,D1,B1:B30)	4
+:cells+	D1\t
+critomit	=SUMIF(A1:A30,,B1:B30)	32768
+critarr	=SUMIF(A1:A30,{1;"a*"},B1:B30)	{2097155;12586752}
+:cells	A1:F1	1,10,100,1000,2000,3000	A2:C2	2,20,200	A3:B5	3,30;4,40;5,50
+sr-cell	=SUMIF(A1:A5,">2",B1)	120
+sr-short	=SUMIF(A1:A5,">2",B1:B2)	120
+sr-long	=SUMIF(A1:A3,">1",B1:B5)	50
+sr-row	=SUMIF(A1:A3,">1",D1:F1)	0
+sr-offset	=SUMIF(A1:A5,">2",C1)	0
+nosr	=SUMIF(A1:A5,">2")	12
+:cells	A1:B6	1,1;"1",2;TRUE,4;FALSE,8;"TRUE",16;"VERDADEIRO",32	B7:B30	64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216;33554432;67108864;134217728;268435456;536870912	A8	=""	A9:A30	"abc";"ABC";"a*c";"abd";2.5;"2,5";-1;0;#N/A;#DIV/0!;"#N/A";45292;"01/01/2024";" 1";"a?c";"a~c";"1*";100;"b";"=";"<>";0.5
+nosr-mix	=SUMIF(A1:A30,"<>abc")	#N/A
+:cells	A1:B4	1,10;2,"x";3,TRUE;4,"5"
+srtext	=SUMIF(A1:A4,">0",B1:B4)	10
+:cells+	B1:B4	#N/A;1;2;3
+srerr	=SUMIF(A1:A4,">2",B1:B4)	5
+srerr-hit	=SUMIF(A1:A4,">0",B1:B4)	#N/A
+:cells+	B1:B4	;;;
+srarr	=SUMIF(A1:A4,">0",{1;2;3;4})	refused
+:cells	A1:A3	0.1;0.2;-0.3
+snap	=SUMIF(A1:A3,">0")	0.30000000000000004	'0,3
+snap2	=SUMIF(A1:A3,"<>z")	5.551115123125783E-17	'5,55E-17
+:cells	A1:B3	"a",0.1;"b",0.2;"c",-0.3
+snap3	=SUMIF(A1:A3,"<>z",B1:B3)	5.551115123125783E-17	'5,55E-17
+
+=== COUNTIF
+--- !cases
+:cells	A1:B6	1,1;"1",2;TRUE,4;FALSE,8;"TRUE",16;"VERDADEIRO",32	B7:B30	64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216;33554432;67108864;134217728;268435456;536870912	A8	=""	A9:A30	"abc";"ABC";"a*c";"abd";2.5;"2,5";-1;0;#N/A;#DIV/0!;"#N/A";45292;"01/01/2024";" 1";"a?c";"a~c";"1*";100;"b";"=";"<>";0.5
+0-1	=COUNTIF(A1:A30,1)	3
+1-qsqq1q	=COUNTIF(A1:A30,"1")	3
+2-q1q	=COUNTIF(A1:A30,"=1")	3
+3-q0q	=COUNTIF(A1:A30,">0")	5
+4-q1q	=COUNTIF(A1:A30,"<1")	3
+5-q1q	=COUNTIF(A1:A30,">=1")	4
+6-q1q	=COUNTIF(A1:A30,"<=1")	4
+7-q1q	=COUNTIF(A1:A30,"<>1")	29
+8-true	=COUNTIF(A1:A30,TRUE)	1
+9-false	=COUNTIF(A1:A30,FALSE)	1
+10-qTRUEq	=COUNTIF(A1:A30,"TRUE")	1
+11-qVERDADEIROq	=COUNTIF(A1:A30,"VERDADEIRO")	1
+12-qFALSOq	=COUNTIF(A1:A30,"FALSO")	1
+13-qTRUEq	=COUNTIF(A1:A30,"=TRUE")	1
+14-qVERDADEIROq	=COUNTIF(A1:A30,"=VERDADEIRO")	1
+15-qVERDADEIROq	=COUNTIF(A1:A30,"<>VERDADEIRO")	29
+16-qFALSOq	=COUNTIF(A1:A30,">FALSO")	1
+17-qq	=COUNTIF(A1:A30,"")	2
+18-qq	=COUNTIF(A1:A30,"=")	1
+19-qq	=COUNTIF(A1:A30,"<>")	29
+20-qabcq	=COUNTIF(A1:A30,"abc")	2
+21-qABCq	=COUNTIF(A1:A30,"ABC")	2
+22-qaq	=COUNTIF(A1:A30,"a*")	6
+23-qcq	=COUNTIF(A1:A30,"*c")	5
+24-qacq	=COUNTIF(A1:A30,"a?c")	5
+25-qacq	=COUNTIF(A1:A30,"a~?c")	1
+26-qacq	=COUNTIF(A1:A30,"a~*c")	1
+27-qacq	=COUNTIF(A1:A30,"a~~c")	0
+28-qq	=COUNTIF(A1:A30,"~")	0
+29-qq	=COUNTIF(A1:A30,"*")	18
+30-qq	=COUNTIF(A1:A30,"?")	3
+31-qq	=COUNTIF(A1:A30,"??")	3
+32-qaq	=COUNTIF(A1:A30,">a")	9
+33-qbq	=COUNTIF(A1:A30,"<b")	15
+34-qabcq	=COUNTIF(A1:A30,">=abc")	6
+35-qabcq	=COUNTIF(A1:A30,"<>abc")	28
+36-qq	=COUNTIF(A1:A30,">=")	0
+37-qNAq	=COUNTIF(A1:A30,"#N/A")	1
+38-qeqqNAq	=COUNTIF(A1:A30,#N/A)	1
+39-qNAq	=COUNTIF(A1:A30,"=#N/A")	1
+40-qNAq	=COUNTIF(A1:A30,"<>#N/A")	29
+41-qDIV0q	=COUNTIF(A1:A30,"#DIV/0!")	1
+42-qnaq	=COUNTIF(A1:A30,"#n/a")	1
+43-2d5	=COUNTIF(A1:A30,2.5)	2
+44-q2_5q	=COUNTIF(A1:A30,"2,5")	2
+45-q2d5q	=COUNTIF(A1:A30,"2.5")	0
+46-q2_5q	=COUNTIF(A1:A30,"<2,5")	4
+47-q1_5q	=COUNTIF(A1:A30,">1,5")	3
+48-q2_5q	=COUNTIF(A1:A30,">=2,5")	3
+49-q01012024q	=COUNTIF(A1:A30,"01/01/2024")	2
+50-q31122023q	=COUNTIF(A1:A30,">31/12/2023")	1
+51-q112024q	=COUNTIF(A1:A30,"1/1/2024")	2
+52-q2024n01n01q	=COUNTIF(A1:A30,"2024-01-01")	2
+53-q45292q	=COUNTIF(A1:A30,"45292")	2
+54-q50q	=COUNTIF(A1:A30,"50%")	1
+55-q1q	=COUNTIF(A1:A30," 1")	3
+56-q1q	=COUNTIF(A1:A30,"1 ")	3
+57-qaq	=COUNTIF(A1:A30,"=a*")	6
+58-qaq	=COUNTIF(A1:A30,"<>a*")	24
+59-q1q	=COUNTIF(A1:A30,">1*")	10
+60-q1q	=COUNTIF(A1:A30,"*1*")	4
+61-q1q	=COUNTIF(A1:A30,"1*")	2
+62-q1q	=COUNTIF(A1:A30,"==1")	0
+63-q1q	=COUNTIF(A1:A30,"= 1")	3
+64-q1q	=COUNTIF(A1:A30,"<= 1")	4
+65-qq	=COUNTIF(A1:A30,">")	0
+66-qq	=COUNTIF(A1:A30,"<")	0
+67-qq	=COUNTIF(A1:A30,"<=")	0
+68-q1q	=COUNTIF(A1:A30,"=<1")	0
+69-qn1q	=COUNTIF(A1:A30,">-1")	6
+70-q0_5q	=COUNTIF(A1:A30,"<0,5")	2
+71-q0_5q	=COUNTIF(A1:A30,"0,5")	1
+72-q1E0q	=COUNTIF(A1:A30,"1E0")	3
+73-q1q	=COUNTIF(A1:A30,"+1")	3
+74-q1q	=COUNTIF(A1:A30,"(1)")	1
+75-qR1q	=COUNTIF(A1:A30,"R$ 1")	3
+76-q1d0q	=COUNTIF(A1:A30,"1.0")	0
+77-qabcq	=COUNTIF(A1:A30,"=abc*")	2
+78-qq	=COUNTIF(A1:A30,"<>*")	12
+79-0	=COUNTIF(A1:A30,0)	1
+80-n1	=COUNTIF(A1:A30,-1)	1
+81-45292	=COUNTIF(A1:A30,45292)	2
+82-q0q	=COUNTIF(A1:A30,"=0")	1
+83-q0q	=COUNTIF(A1:A30,"<>0")	29
+84-qaq	=COUNTIF(A1:A30,"*a*")	8
+85-qaq	=COUNTIF(A1:A30,"a")	0
+86-qbq	=COUNTIF(A1:A30,"b*")	1
+87-qbq	=COUNTIF(A1:A30,"?b")	0
+88-qaq	=COUNTIF(A1:A30,"a**")	6
+89-qq	=COUNTIF(A1:A30,"~~")	0
+90-qaq	=COUNTIF(A1:A30,"~a")	0
+91-q1_0q	=COUNTIF(A1:A30,"1,0")	3
+92-qR1q	=COUNTIF(A1:A30,"R$1")	3
+93-q1q	=COUNTIF(A1:A30,"$1")	0
+94-qn1q	=COUNTIF(A1:A30,"=-1")	1
+95-qn1q	=COUNTIF(A1:A30,"-1")	1
+96-qn1q	=COUNTIF(A1:A30,"- 1")	1
+critcell-empty	=COUNTIF(A1:A30,D1)	1
+:cells+	D1	1
+critcell-num	=COUNTIF(A1:A30,D1)	3
+:cells+	D1\t
+critomit	=COUNTIF(A1:A30,)	1
+critarr	=COUNTIF(A1:A30,{1,"abc",">0"})	{3,2,5}
+:cells+	D1:D3	1;"abc";">50"
+critref	=COUNTIF(A1:A30,D1:D3)	{3;2;2}
+critref-legacy Z2 legacy	=COUNTIF(A1:A30,D1:D3)	2	=COUNTIF(A1:A30,@D1:D3)
+:cells	A1:A3	1;2;"x"
+col-blank	=COUNTIF(A:A,"")	1048573
+col-eq	=COUNTIF(A:A,"=")	1048573
+col-ne	=COUNTIF(A:A,"<>")	3
+col-nex	=COUNTIF(A:A,"<>x")	1048575
+col-num	=COUNTIF(A:A,">1")	1
+:cells	A1:C2	1,2,3;4,"x",6	A3	TRUE	C3	9
+2d	=COUNTIF(A1:C3,">2")	4
+2d-blank	=COUNTIF(A1:C3,"")	1
+rows	=COUNTIF(2:3,">2")	3
+union	=COUNTIF((A1:A3,C1:C3),">2")	#VALUE!
+:cells	A1:A2	"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";"x"
+long	=COUNTIF(A1:A2,"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")	#VALUE!
+:cells+	A1	"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+long255	=COUNTIF(A1:A2,"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")	1
+:cells	A1	0.3	D1	=0.1+0.2	A2	=0.1+0.2
+numeq	=COUNTIF(A1:A2,D1)	2
+:cells+	D1\t
+numeq2	=COUNTIF(A1:A2,0.3)	2
+numeq3	=COUNTIF(A1:A2,">=0,3")	2
+:cells	A1	=1+1*2^-52
+tol-p1	=COUNTIF(A1,1)	1
+:cells	A1	=1-1*2^-53
+tol-m1	=COUNTIF(A1,1)	1
+tolge-m1	=COUNTIF(A1,">=1")	1
+:cells	A1	=1+1*2^-52
+tolne-p1	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+1*2^-52
+toltxt-p1	=COUNTIF(A1,B1)	1
+:cells	A1	=1+2*2^-52
+tol-p2	=COUNTIF(A1,1)	1
+:cells	A1	=1-2*2^-53
+tol-m2	=COUNTIF(A1,1)	1
+tolge-m2	=COUNTIF(A1,">=1")	1
+:cells	A1	=1+2*2^-52
+tolne-p2	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+2*2^-52
+toltxt-p2	=COUNTIF(A1,B1)	1
+:cells	A1	=1+3*2^-52
+tol-p3	=COUNTIF(A1,1)	1
+:cells	A1	=1-3*2^-53
+tol-m3	=COUNTIF(A1,1)	1
+tolge-m3	=COUNTIF(A1,">=1")	1
+:cells	A1	=1+3*2^-52
+tolne-p3	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+3*2^-52
+toltxt-p3	=COUNTIF(A1,B1)	1
+:cells	A1	=1+4*2^-52
+tol-p4	=COUNTIF(A1,1)	1
+:cells	A1	=1-4*2^-53
+tol-m4	=COUNTIF(A1,1)	1
+tolge-m4	=COUNTIF(A1,">=1")	1
+:cells	A1	=1+4*2^-52
+tolne-p4	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+4*2^-52
+toltxt-p4	=COUNTIF(A1,B1)	1
+:cells	A1	=1+5*2^-52
+tol-p5	=COUNTIF(A1,1)	1
+:cells	A1	=1-5*2^-53
+tol-m5	=COUNTIF(A1,1)	0
+tolge-m5	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+5*2^-52
+tolne-p5	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+5*2^-52
+toltxt-p5	=COUNTIF(A1,B1)	1
+:cells	A1	=1+6*2^-52
+tol-p6	=COUNTIF(A1,1)	1
+:cells	A1	=1-6*2^-53
+tol-m6	=COUNTIF(A1,1)	0
+tolge-m6	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+6*2^-52
+tolne-p6	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+6*2^-52
+toltxt-p6	=COUNTIF(A1,B1)	1
+:cells	A1	=1+7*2^-52
+tol-p7	=COUNTIF(A1,1)	1
+:cells	A1	=1-7*2^-53
+tol-m7	=COUNTIF(A1,1)	0
+tolge-m7	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+7*2^-52
+tolne-p7	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+7*2^-52
+toltxt-p7	=COUNTIF(A1,B1)	1
+:cells	A1	=1+8*2^-52
+tol-p8	=COUNTIF(A1,1)	1
+:cells	A1	=1-8*2^-53
+tol-m8	=COUNTIF(A1,1)	0
+tolge-m8	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+8*2^-52
+tolne-p8	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+8*2^-52
+toltxt-p8	=COUNTIF(A1,B1)	1
+:cells	A1	=1+12*2^-52
+tol-p12	=COUNTIF(A1,1)	1
+:cells	A1	=1-12*2^-53
+tol-m12	=COUNTIF(A1,1)	0
+tolge-m12	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+12*2^-52
+tolne-p12	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+12*2^-52
+toltxt-p12	=COUNTIF(A1,B1)	1
+:cells	A1	=1+16*2^-52
+tol-p16	=COUNTIF(A1,1)	1
+:cells	A1	=1-16*2^-53
+tol-m16	=COUNTIF(A1,1)	0
+tolge-m16	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+16*2^-52
+tolne-p16	=COUNTIF(A1,"<>1")	0
+:cells	A1	1	B1	=1+16*2^-52
+toltxt-p16	=COUNTIF(A1,B1)	1
+:cells	A1	=1+24*2^-52
+tol-p24	=COUNTIF(A1,1)	0
+:cells	A1	=1-24*2^-53
+tol-m24	=COUNTIF(A1,1)	0
+tolge-m24	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+24*2^-52
+tolne-p24	=COUNTIF(A1,"<>1")	1
+:cells	A1	1	B1	=1+24*2^-52
+toltxt-p24	=COUNTIF(A1,B1)	0
+:cells	A1	=1+32*2^-52
+tol-p32	=COUNTIF(A1,1)	0
+:cells	A1	=1-32*2^-53
+tol-m32	=COUNTIF(A1,1)	0
+tolge-m32	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+32*2^-52
+tolne-p32	=COUNTIF(A1,"<>1")	1
+:cells	A1	1	B1	=1+32*2^-52
+toltxt-p32	=COUNTIF(A1,B1)	0
+:cells	A1	=1+64*2^-52
+tol-p64	=COUNTIF(A1,1)	0
+:cells	A1	=1-64*2^-53
+tol-m64	=COUNTIF(A1,1)	0
+tolge-m64	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+64*2^-52
+tolne-p64	=COUNTIF(A1,"<>1")	1
+:cells	A1	1	B1	=1+64*2^-52
+toltxt-p64	=COUNTIF(A1,B1)	0
+:cells	A1	=1+128*2^-52
+tol-p128	=COUNTIF(A1,1)	0
+:cells	A1	=1-128*2^-53
+tol-m128	=COUNTIF(A1,1)	0
+tolge-m128	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+128*2^-52
+tolne-p128	=COUNTIF(A1,"<>1")	1
+:cells	A1	1	B1	=1+128*2^-52
+toltxt-p128	=COUNTIF(A1,B1)	0
+:cells	A1	=1+256*2^-52
+tol-p256	=COUNTIF(A1,1)	0
+:cells	A1	=1-256*2^-53
+tol-m256	=COUNTIF(A1,1)	0
+tolge-m256	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+256*2^-52
+tolne-p256	=COUNTIF(A1,"<>1")	1
+:cells	A1	1	B1	=1+256*2^-52
+toltxt-p256	=COUNTIF(A1,B1)	0
+:cells	A1	=1+1024*2^-52
+tol-p1024	=COUNTIF(A1,1)	0
+:cells	A1	=1-1024*2^-53
+tol-m1024	=COUNTIF(A1,1)	0
+tolge-m1024	=COUNTIF(A1,">=1")	0
+:cells	A1	=1+1024*2^-52
+tolne-p1024	=COUNTIF(A1,"<>1")	1
+:cells	A1	1	B1	=1+1024*2^-52
+toltxt-p1024	=COUNTIF(A1,B1)	0
+:cells	A1	=123456789012345+0.6
+tol-big	=COUNTIF(A1,123456789012345)	0
+tol-big2	=COUNTIF(A1,123456789012346)	1
+:cells	A1:A4	"a~bc";"abc";"a~b";"ab"
+wild-tilde	=COUNTIF(A1:A4,"a~b*")	2
+:cells+	A3	"~abc"
+wild-tilde2	=COUNTIF(A1:A4,"~a*")	3
+:cells+	A3	"a~~b"
+wild-tilde3	=COUNTIF(A1:A4,"*~~*")	2
+:cells	A1:A4	"strasse";"straße";"STRASSE";"strase"
+sz	=COUNTIF(A1:A4,"straße")	3
+:cells	A1:A4	"café";"cafe";"CAFE";"CAFÉ"
+accent	=COUNTIF(A1:A4,"cafe")	2
+accent-wild	=COUNTIF(A1:A4,"caf?")	4
+:cells	A1:A4	"co-op";"coop";"co'op";"CO-OP"
+hyphen	=COUNTIF(A1:A4,"coop")	1
+:cells+	A4	"cop"
+hyphen-gt	=COUNTIF(A1:A4,">coop")	3
+:cells	A1:A3	"abc ";" abc";"abc"
+trail	=COUNTIF(A1:A3,"abc")	1
+:cells	A1:A2	"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";"x"
+long256	=COUNTIF(A1:A2,"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")	#VALUE!
+:cells	A1:A3	0.5;0.25;"12:00"
+time	=COUNTIF(A1:A3,"12:00")	2
+time2	=COUNTIF(A1:A3,">06:00")	1
+
+=== AVERAGEIF
+--- !cases
+:cells	A1:A3	0.1;0.2;-0.3
+snap2	=AVERAGEIF(A1:A3,"<>z")	1.850371707708594E-17	'1,85E-17
+:cells	A1:F1	1,10,100,1000,2000,3000	A2:C2	2,20,200	A3:B5	3,30;4,40;5,50
+basic	=AVERAGEIF(A1:A5,">2",B1:B5)	40
+nosr	=AVERAGEIF(A1:A5,">2")	4
+none	=AVERAGEIF(A1:A5,">20")	#DIV/0!
+:cells	A1:B4	1,10;2,"x";3,TRUE;4,"5"
+srtext	=AVERAGEIF(A1:A4,">0",B1:B4)	10
+:cells+	C1:F1	100,1000,2000,3000	B2:C2	20,200	B3:B5	30;40;50	A5	5
+sr-cell	=AVERAGEIF(A1:A5,">2",B1)	40
+:cells	A1:B4	1,#N/A;2,1;3,2;4,3
+srerr	=AVERAGEIF(A1:A4,">2",B1:B4)	2.5
+:cells+	B1:B30	1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216;33554432;67108864;134217728;268435456;536870912	A2:A6	"1";TRUE;FALSE;"TRUE";"VERDADEIRO"	A8	=""	A9:A30	"abc";"ABC";"a*c";"abd";2.5;"2,5";-1;0;#N/A;#DIV/0!;"#N/A";45292;"01/01/2024";" 1";"a?c";"a~c";"1*";100;"b";"=";"<>";0.5
+mix	=AVERAGEIF(A1:A30,"<>abc")	#N/A
+:cells	A1:F1	1,10,100,1000,2000,3000	A2:C2	2,20,200	A3:B5	3,30;4,40;5,50
+critarr	=AVERAGEIF(A1:A5,{">1",">3",">9"})	{3.5,4.5,#DIV/0!}
+
+=== SUMIFS
+--- !cases
+:cells	A1:B2	"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",1;"x",2
+long	=SUMIFS(B1:B2,A1:A2,"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")	#VALUE!
+:cells	A1:C6	"a",1,10;"b",5,20;"a",3,"x";"c",7,40;"a",9,TRUE;"b",2,60	B7:C8	4,70;#N/A,80	A8	"a"
+1	=SUMIFS(B1:B8,A1:A8,"a")	#N/A
+2	=SUMIFS(B1:B8,A1:A8,"a",B1:B8,"<9")	4
+c	=SUMIFS(C1:C8,A1:A8,"<>c")	240
+none	=SUMIFS(B1:B8,A1:A8,"zz")	0
+size	=SUMIFS(B1:B7,A1:A8,"a")	#VALUE!
+size2	=SUMIFS(B1:B8,A1:A8,"a",C1:C7,">0")	#VALUE!
+odd	=SUMIFS(B1:B8,A1:A8)	refused
+arr	=SUMIFS(B1:B8,A1:A8,{"a","b"})	{#N/A,7}
+sumarr	=SUMIFS({1;2;3;4;5;6;7;8},A1:A8,"a")	refused
+col	=SUMIFS(B:B,A:A,"b")	7
+colblank	=SUMIFS(B:B,A:A,"")	4
+errhit	=SUMIFS(B1:B8,A1:A8,"a",C1:C8,">50")	#N/A
+:cells	A1:B3	"a",-5;"b",-2;"c",-9
+neg	=SUMIFS(B1:B3,A1:A3,"<>z")	-16
+:cells+	B1:B3	0.1;0.2;-0.3
+snap	=SUMIFS(B1:B3,A1:A3,"<>z")	5.551115123125783E-17	'5,55E-17
+:cells+	B1:B3	TRUE;"4";7
+boolsr	=SUMIFS(B1:B3,A1:A3,"<>z")	7
+
+=== COUNTIFS
+--- !cases
+:cells	A1:A2	1;2	C1:C2	3;4
+union	=COUNTIFS((A1:A2,C1:C2),">0")	#VALUE!
+:cells	A1:C6	"a",1,10;"b",5,20;"a",3,"x";"c",7,40;"a",9,TRUE;"b",2,60	B7:C8	4,70;#N/A,80	A8	"a"
+1	=COUNTIFS(A1:A8,"a")	4
+2	=COUNTIFS(A1:A8,"a",B1:B8,">2")	2
+3	=COUNTIFS(A1:A8,"<>b",B1:B8,">2",C1:C8,">0")	2
+size	=COUNTIFS(A1:A8,"a",B1:B7,">2")	#VALUE!
+shape	=COUNTIFS(A1:A2,"a",B1:C1,">0")	#VALUE!
+blank	=COUNTIFS(A1:A8,"",B1:B8,">0")	1
+same	=COUNTIFS(A1:A8,"a",A1:A8,"<>b")	4
+odd	=COUNTIFS(A1:A8,"a",B1:B8)	refused
+arr	=COUNTIFS(A1:A8,{"a","b","c"})	{4,2,1}
+arr2	=COUNTIFS(A1:A8,{"a","b"},B1:B8,{">2";">0"})	{2,1;3,2}
+:cells
+col	=COUNTIFS(A:A,"",B:B,"")	1048576
+:cells	A1:C6	"a",1,10;"b",5,20;"a",3,"x";"c",7,40;"a",9,TRUE;"b",2,60	B7:C8	4,70;#N/A,80	A8	"a"
+col2	=COUNTIFS(A:A,"a",B:B,">2")	2
+colblank	=COUNTIFS(A:A,"",B:B,">2")	1
+colblank2	=COUNTIFS(A:A,"",C:C,"")	1048568
+colne	=COUNTIFS(A:A,"<>a",B:B,"<>9")	1048572
+
+=== AVERAGEIFS
+--- !cases
+:cells	A1:C6	"a",1,10;"b",5,20;"a",3,"x";"c",7,40;"a",9,TRUE;"b",2,60	B7:C8	4,70;#N/A,80	A8	"a"
+1	=AVERAGEIFS(B1:B8,A1:A8,"a")	#N/A
+2	=AVERAGEIFS(B1:B8,A1:A8,"a",B1:B8,"<9")	2
+c	=AVERAGEIFS(C1:C8,A1:A8,"<>c")	48
+none	=AVERAGEIFS(B1:B8,A1:A8,"zz")	#DIV/0!
+size	=AVERAGEIFS(B1:B7,A1:A8,"a")	#VALUE!
+size2	=AVERAGEIFS(B1:B8,A1:A8,"a",C1:C7,">0")	#VALUE!
+odd	=AVERAGEIFS(B1:B8,A1:A8)	refused
+arr	=AVERAGEIFS(B1:B8,A1:A8,{"a","b"})	{#N/A,3.5}
+sumarr	=AVERAGEIFS({1;2;3;4;5;6;7;8},A1:A8,"a")	refused
+col	=AVERAGEIFS(B:B,A:A,"b")	3.5
+colblank	=AVERAGEIFS(B:B,A:A,"")	4
+errhit	=AVERAGEIFS(B1:B8,A1:A8,"a",C1:C8,">50")	#N/A
+:cells	A1:B3	"a",-5;"b",-2;"c",-9
+neg	=AVERAGEIFS(B1:B3,A1:A3,"<>z")	-5.333333333333333	'-5,33333
+:cells+	B1:B3	0.1;0.2;-0.3
+snap	=AVERAGEIFS(B1:B3,A1:A3,"<>z")	1.850371707708594E-17	'1,85E-17
+:cells+	B1:B3	TRUE;"4";7
+boolsr	=AVERAGEIFS(B1:B3,A1:A3,"<>z")	7
+
+=== MAXIFS
+--- !cases
+:cells	A1:C6	"a",1,10;"b",5,20;"a",3,"x";"c",7,40;"a",9,TRUE;"b",2,60	B7:C8	4,70;#N/A,80	A8	"a"
+1	=MAXIFS(B1:B8,A1:A8,"a")	#N/A
+2	=MAXIFS(B1:B8,A1:A8,"a",B1:B8,"<9")	3
+c	=MAXIFS(C1:C8,A1:A8,"<>c")	80
+none	=MAXIFS(B1:B8,A1:A8,"zz")	0
+size	=MAXIFS(B1:B7,A1:A8,"a")	#VALUE!
+size2	=MAXIFS(B1:B8,A1:A8,"a",C1:C7,">0")	#VALUE!
+odd	=MAXIFS(B1:B8,A1:A8)	refused
+arr	=MAXIFS(B1:B8,A1:A8,{"a","b"})	{#N/A,5}
+sumarr	=MAXIFS({1;2;3;4;5;6;7;8},A1:A8,"a")	refused
+col	=MAXIFS(B:B,A:A,"b")	5
+colblank	=MAXIFS(B:B,A:A,"")	4
+errhit	=MAXIFS(B1:B8,A1:A8,"a",C1:C8,">50")	#N/A
+:cells	A1:B3	"a",-5;"b",-2;"c",-9
+neg	=MAXIFS(B1:B3,A1:A3,"<>z")	-2
+:cells+	B1:B3	0.1;0.2;-0.3
+snap	=MAXIFS(B1:B3,A1:A3,"<>z")	0.2
+:cells+	B1:B3	TRUE;"4";7
+boolsr	=MAXIFS(B1:B3,A1:A3,"<>z")	7
+
+=== MINIFS
+--- !cases
+:cells	A1:C6	"a",1,10;"b",5,20;"a",3,"x";"c",7,40;"a",9,TRUE;"b",2,60	B7:C8	4,70;#N/A,80	A8	"a"
+1	=MINIFS(B1:B8,A1:A8,"a")	#N/A
+2	=MINIFS(B1:B8,A1:A8,"a",B1:B8,"<9")	1
+c	=MINIFS(C1:C8,A1:A8,"<>c")	10
+none	=MINIFS(B1:B8,A1:A8,"zz")	0
+size	=MINIFS(B1:B7,A1:A8,"a")	#VALUE!
+size2	=MINIFS(B1:B8,A1:A8,"a",C1:C7,">0")	#VALUE!
+odd	=MINIFS(B1:B8,A1:A8)	refused
+arr	=MINIFS(B1:B8,A1:A8,{"a","b"})	{#N/A,2}
+sumarr	=MINIFS({1;2;3;4;5;6;7;8},A1:A8,"a")	refused
+col	=MINIFS(B:B,A:A,"b")	2
+colblank	=MINIFS(B:B,A:A,"")	4
+errhit	=MINIFS(B1:B8,A1:A8,"a",C1:C8,">50")	#N/A
+:cells	A1:B3	"a",-5;"b",-2;"c",-9
+neg	=MINIFS(B1:B3,A1:A3,"<>z")	-9
+:cells+	B1:B3	0.1;0.2;-0.3
+snap	=MINIFS(B1:B3,A1:A3,"<>z")	-0.3
+:cells+	B1:B3	TRUE;"4";7
+boolsr	=MINIFS(B1:B3,A1:A3,"<>z")	7

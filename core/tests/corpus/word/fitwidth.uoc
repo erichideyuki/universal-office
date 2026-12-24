@@ -1,0 +1,606 @@
+uo-corpus 1
+
+=== fit-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="496"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="18"/>
+<w:szCs w:val="18"/>
+</w:rPr>
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:left="0" w:right="495"/>
+@+ 8 12
+<w:ind w:left="0" w:right="426"/>
+@+ 21 6
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@+ 28 5
+<w:ind w:left="0" w:right="425"/>
+@+ 34 12
+<w:ind w:left="0" w:right="408"/>
+@+ 47 6
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@+ 54 5
+<w:ind w:left="0" w:right="407"/>
+@+ 60 12
+<w:ind w:left="0" w:right="410"/>
+@+ 73 6
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametcon</w:t>
+@+ 80 5
+<w:ind w:left="0" w:right="409"/>
+@+ 86 12
+@+ 7 4
+<w:sz w:val="20"/>
+<w:szCs w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@+ 15 9
+@+ 115 9
+<w:ind w:left="0" w:right="418"/>
+@+ 125 6
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@+ 132 5
+<w:ind w:left="0" w:right="417"/>
+@+ 138 12
+<w:ind w:left="0" w:right="508"/>
+@+ 151 6
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@+ 158 5
+<w:ind w:left="0" w:right="507"/>
+@+ 164 12
+<w:ind w:left="0" w:right="434"/>
+@+ 177 6
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolor</w:t>
+@+ 184 5
+<w:ind w:left="0" w:right="433"/>
+@+ 190 12
+<w:ind w:left="0" w:right="429"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+</w:rPr>
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@+ 210 5
+<w:ind w:left="0" w:right="428"/>
+@+ 216 12
+<w:ind w:left="0" w:right="440"/>
+@+ 229 6
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@+ 236 5
+<w:ind w:left="0" w:right="439"/>
+@+ 242 12
+<w:ind w:left="0" w:right="441"/>
+@+ 255 6
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@+ 236 12
+@+ 274 6
+@+ 98 4
+@+ 284 3
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremips</w:t>
+@+ 54 9
+@+ 297 9
+@+ 111 4
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@+ 119 9
+@+ 323 9
+<w:ind w:left="0" w:right="453"/>
+@+ 333 6
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@+ 340 5
+<w:ind w:left="0" w:right="452"/>
+@+ 346 12
+@+ 163 4
+@+ 362 3
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@+ 171 9
+@+ 375 9
+@+ 72 4
+@+ 388 3
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLo</w:t>
+@+ 392 5
+<w:ind w:left="0" w:right="406"/>
+@+ 398 9
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 479.77 9 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 89.66 = 119.81 = aaaaaaa
+l 99.98 = 484.8 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 110.3 = 114.78 = aaaaaa
+l 120.62 = 486 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 131.06 = 98.58 = iiiiiii
+l 141.38 = 488.04 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 151.7 = 96.54 = iiiiii
+l 162.02 = 481.87 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 172.46 = 137.01 = mmmmmmm
+l 182.78 = 489.42 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 193.1 = 129.56 = mmmmmm
+l 203.42 = 484.31 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsit
+l 213.86 = 119.09 = ametcon
+l 224.18 = 489 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsita
+l 234.5 = 114.06 = metcon
+l 245.78 = 479.21 9.96 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 257.3 = 123.44 = aaaaaaa
+l 268.85 = 484.75 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 280.37 = 117.94 = aaaaaa
+l 291.77 = 486.18 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 303.29 = 99.93 = iiiiiii
+l 314.81 = 488.46 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 326.33 = 97.66 = iiiiii
+l 337.85 = 475.76 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 349.37 = 142.68 = mmmmmmm
+l 360.77 = 484.13 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 372.29 = 134.39 = mmmmmm
+l 383.81 = 482.25 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremips
+l 395.33 = 121.21 = umdolor
+l 406.85 = 487.49 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsu
+l 418.37 = 115.69 = mdolor
+l 430.85 = 482.46 11.04 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 443.47 = 127.5 = aaaaaaa
+l 456.07 = 488.58 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 468.79 = 121.38 = aaaaaa
+l 481.39 = 484.72 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 494.11 = 101.4 = iiiiiii
+l 506.71 = 487.23 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 519.31 = 98.89 = iiiiii
+l 532.03 = 478.36 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 544.63 = 148.64 = mmmmmmm
+l 557.35 = 487.59 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 569.95 = 139.41 = mmmmmm
+l 582.55 = 483.39 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntL
+l 595.27 = 123.92 = oremips
+l 607.87 = 489.51 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLo
+l 620.62 = 117.78 = remips
+l 634.18 = 477.96 12 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 647.98 = 131.3 = aaaaaaa
+l 661.78 = 484.67 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 675.58 = 124.7 = aaaaaa
+l 689.38 = 484.13 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 703.18 = 102.9 = iiiiiii
+l 716.98 = 486.79 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 730.78 = 100.15 = iiiiii
+l 744.58 = 474.22 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 758.38 = 154.31 = mmmmmmm
+page 595.32 841.92
+l 82.08 = 484.18 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 95.9 = 144.35 = mmmmmm
+l 109.7 = 486.37 = Loremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincid
+l 123.5 = 124.06 = iduntLo
+l 137.3 = 489.08 = Loremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincidi
+l 151.1 = 121.4 = duntLo
+
+=== fit-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fit-arial
+@@ 7 1
+<w:ind w:left="0" w:right="486"/>
+@@ 14 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 20 1
+<w:ind w:left="0" w:right="485"/>
+@@ 27 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 33 1
+<w:ind w:left="0" w:right="408"/>
+@@ 40 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 46 1
+<w:ind w:left="0" w:right="407"/>
+@@ 53 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 59 1
+<w:ind w:left="0" w:right="452"/>
+@@ 66 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 72 1
+<w:ind w:left="0" w:right="451"/>
+@@ 79 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 85 1
+<w:ind w:left="0" w:right="451"/>
+@@ 92 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametconsecte</w:t>
+@@ 98 1
+<w:ind w:left="0" w:right="450"/>
+@@ 105 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametconsecte</w:t>
+@@ 111 1
+<w:ind w:left="0" w:right="457"/>
+@@ 118 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 124 1
+<w:ind w:left="0" w:right="456"/>
+@@ 131 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 137 1
+<w:ind w:left="0" w:right="426"/>
+@@ 144 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 150 1
+<w:ind w:left="0" w:right="425"/>
+@@ 157 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 163 1
+<w:ind w:left="0" w:right="516"/>
+@@ 170 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 176 1
+<w:ind w:left="0" w:right="515"/>
+@@ 183 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 189 1
+<w:ind w:left="0" w:right="429"/>
+@@ 196 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitam</w:t>
+@@ 202 1
+<w:ind w:left="0" w:right="428"/>
+@@ 209 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitam</w:t>
+@@ 215 1
+<w:ind w:left="0" w:right="496"/>
+@@ 222 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 228 1
+<w:ind w:left="0" w:right="495"/>
+@@ 235 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 241 1
+<w:ind w:left="0" w:right="426"/>
+@@ 248 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 254 1
+<w:ind w:left="0" w:right="425"/>
+@@ 261 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 267 1
+<w:ind w:left="0" w:right="420"/>
+@@ 274 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 280 1
+<w:ind w:left="0" w:right="419"/>
+@@ 287 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 293 1
+<w:ind w:left="0" w:right="513"/>
+@@ 300 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdo</w:t>
+@@ 306 1
+<w:ind w:left="0" w:right="512"/>
+@@ 313 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdo</w:t>
+@@ 319 1
+<w:ind w:left="0" w:right="457"/>
+@@ 326 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 332 1
+<w:ind w:left="0" w:right="456"/>
+@@ 339 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 345 1
+<w:ind w:left="0" w:right="408"/>
+@@ 352 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 358 1
+<w:ind w:left="0" w:right="407"/>
+@@ 365 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 371 1
+<w:ind w:left="0" w:right="452"/>
+@@ 378 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 384 1
+<w:ind w:left="0" w:right="451"/>
+@@ 391 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 397 1
+<w:ind w:left="0" w:right="464"/>
+@@ 404 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremi</w:t>
+@@ 410 1
+<w:ind w:left="0" w:right="463"/>
+@@ 417 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremi</w:t>
+--- !office
+look
+page 595.32 841.92
+l 79.44 85.1 481.18 9 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 90.5 = 114.68 = aaaaaaa
+l 101.42 = 485.5 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 112.46 = 110.36 = aaaaaa
+l 123.38 = 487.46 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 134.42 = 98.83 = iiiiiii
+l 145.34 = 489.51 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 156.38 = 96.79 = iiiiii
+l 167.3 = 480.1 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 178.34 = 134.85 = mmmmmmm
+l 189.26 = 487.18 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 200.3 = 127.65 = mmmmmm
+l 211.34 = 482.38 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametc
+l 222.26 = 113.39 = onsecte
+l 233.3 = 487.02 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametco
+l 244.22 = 108.6 = nsecte
+l 256.22 = 482.03 9.96 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 268.49 = 117.95 = aaaaaaa
+l 280.61 = 486.83 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 292.85 = 113.15 = aaaaaa
+l 305.09 = 486.09 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 317.33 = 100.43 = iiiiiii
+l 329.45 = 488.37 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 341.69 = 98.15 = iiiiii
+l 353.93 = 475.49 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 366.17 = 140.18 = mmmmmmm
+l 378.29 = 483.51 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 390.53 = 132.16 = mmmmmm
+l 402.77 = 482.48 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdol
+l 414.89 = 115.47 = orsitam
+l 427.13 = 488.04 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolo
+l 439.37 = 110.2 = rsitam
+l 452.47 = 479.58 11.04 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 465.91 = 121.27 = aaaaaaa
+l 479.35 = 484.86 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 492.67 = 115.99 = aaaaaa
+l 506.11 = 485.83 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 519.55 = 102.05 = iiiiiii
+l 532.99 = 488.35 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 546.43 = 99.53 = iiiiii
+l 559.87 = 479.44 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 573.31 = 145.88 = mmmmmmm
+l 586.75 = 488.31 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 600.19 = 137.01 = mmmmmm
+l 613.63 = 481.27 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLorem
+l 626.98 = 123.45 = ipsumdo
+l 640.42 = 483.96 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremi
+l 653.86 = 120.93 = psumdo
+l 668.26 = 480.94 12 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 682.9 = 124.54 = aaaaaaa
+l 697.54 = 486.7 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 712.18 = 118.78 = aaaaaa
+l 726.94 = 486.61 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 741.58 = 103.64 = iiiiiii
+page 595.32 841.92
+l 82.2 = 489.37 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 96.86 = 100.88 = iiiiii
+l 111.62 = 477.47 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 126.26 = 151.43 = mmmmmmm
+l 140.9 = 487.07 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 155.54 = 141.83 = mmmmmm
+l 170.18 = 482.08 = Loremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididun
+l 184.82 = 122.3 = tLoremi
+l 199.46 = 486.62 = Loremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididunt
+l 214.1 = 118.24 = Loremi
+
+=== fit-times-new-roman
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-5
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fit-calibri
+@@ 7 1
+<w:ind w:left="0" w:right="435"/>
+@@ 14 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 20 1
+<w:ind w:left="0" w:right="434"/>
+@@ 27 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 33 1
+<w:ind w:left="0" w:right="403"/>
+@@ 40 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 46 1
+<w:ind w:left="0" w:right="402"/>
+@@ 53 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 59 1
+<w:ind w:left="0" w:right="524"/>
+@@ 66 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 72 1
+<w:ind w:left="0" w:right="523"/>
+@@ 79 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 85 1
+<w:ind w:left="0" w:right="476"/>
+@@ 92 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametconsectetu</w:t>
+@@ 98 1
+<w:ind w:left="0" w:right="475"/>
+@@ 105 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametconsectetu</w:t>
+@@ 111 1
+<w:ind w:left="0" w:right="426"/>
+@@ 118 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 124 1
+<w:ind w:left="0" w:right="425"/>
+@@ 131 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 137 1
+<w:ind w:left="0" w:right="447"/>
+@@ 144 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 150 1
+<w:ind w:left="0" w:right="446"/>
+@@ 157 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 163 1
+<w:ind w:left="0" w:right="415"/>
+@@ 170 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 176 1
+<w:ind w:left="0" w:right="414"/>
+@@ 183 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 189 1
+<w:ind w:left="0" w:right="450"/>
+@@ 196 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitamet</w:t>
+@@ 202 1
+<w:ind w:left="0" w:right="449"/>
+@@ 209 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitamet</w:t>
+@@ 215 1
+<w:ind w:left="0" w:right="497"/>
+@@ 222 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 228 1
+<w:ind w:left="0" w:right="496"/>
+@@ 235 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 241 1
+<w:ind w:left="0" w:right="436"/>
+@@ 248 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 254 1
+<w:ind w:left="0" w:right="435"/>
+@@ 261 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 267 1
+<w:ind w:left="0" w:right="462"/>
+@@ 274 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 280 1
+<w:ind w:left="0" w:right="461"/>
+@@ 287 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 293 1
+<w:ind w:left="0" w:right="476"/>
+@@ 300 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolo</w:t>
+@@ 306 1
+<w:ind w:left="0" w:right="475"/>
+@@ 313 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolo</w:t>
+@@ 319 1
+<w:ind w:left="0" w:right="409"/>
+@@ 326 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 332 1
+<w:ind w:left="0" w:right="408"/>
+@@ 339 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t>
+@@ 345 1
+<w:ind w:left="0" w:right="436"/>
+@@ 352 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 358 1
+<w:ind w:left="0" w:right="435"/>
+@@ 365 1
+<w:t xml:space="preserve">iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 371 1
+<w:ind w:left="0" w:right="477"/>
+@@ 378 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 384 1
+<w:ind w:left="0" w:right="476"/>
+@@ 391 1
+<w:t xml:space="preserve">mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</w:t>
+@@ 397 1
+<w:ind w:left="0" w:right="520"/>
+@@ 404 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremip</w:t>
+@@ 410 1
+<w:ind w:left="0" w:right="519"/>
+@@ 417 1
+<w:t xml:space="preserve">LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremip</w:t>
+--- !office
+look
+page 595.32 841.92
+l 79.2 85.1 484.25 9 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 89.66 = 112.95 = aaaaaaa
+l 99.98 = 488.21 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 110.3 = 108.99 = aaaaaa
+l 120.62 = 487.52 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 131.06 = 102.5 = iiiiiii
+l 141.38 = 490.02 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 151.7 = 99.98 = iiiiii
+l 162.02 = 476.92 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 172.46 = 133.92 = mmmmmmm
+l 182.78 = 483.88 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 193.1 = 126.96 = mmmmmm
+l 203.42 = 482.72 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametcon
+l 213.86 = 110 = sectetu
+l 224.18 = 485.99 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolorsitametcons
+l 234.5 = 106.51 = ectetu
+l 245.78 = 484.67 9.96 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 257.3 = 116.15 = aaaaaaa
+l 268.85 = 489.11 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 280.37 = 111.71 = aaaaaa
+l 291.77 = 484.96 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 303.29 = 104.18 = iiiiiii
+l 314.81 = 487.73 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 326.33 = 101.42 = iiiiii
+l 337.85 = 481.73 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 349.37 = 139.6 = mmmmmmm
+l 360.77 = 489.53 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 372.29 = 131.8 = mmmmmm
+l 383.81 = 483.57 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolor
+l 395.33 = 113.9 = sitamet
+l 406.85 = 487.07 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremipsumdolors
+l 418.37 = 110.05 = itamet
+l 430.73 = 480.24 11.04 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 443.35 = 119.35 = aaaaaaa
+l 455.95 = 485.16 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 468.67 = 114.43 = aaaaaa
+l 481.27 = 485.41 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 493.99 = 106.25 = iiiiiii
+l 506.59 = 488.52 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 519.19 = 103.24 = iiiiii
+l 531.91 = 478.6 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 544.51 = 145 = mmmmmmm
+l 557.23 = 487.24 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 569.83 = 136.47 = mmmmmm
+l 582.43 = 481.85 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremip
+l 595.15 = 122.74 = sumdolo
+l 607.75 = 486.01 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntLoremips
+l 620.5 = 118.42 = umdolo
+l 634.06 = 484.15 12 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 647.86 = 122.3 = aaaaaaa
+l 661.66 = 489.54 = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+l 675.46 = 116.92 = aaaaaa
+l 689.26 = 484.38 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 703.06 = 108.16 = iiiiiii
+l 716.86 = 487.72 = iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 730.66 = 104.94 = iiiiii
+l 744.46 = 476.9 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 758.26 = 150.54 = mmmmmmm
+page 595.32 841.92
+l 81.96 = 486.24 = mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+l 95.78 = 141.18 = mmmmmm
+l 109.58 = 476.9 = Loremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididunt
+l 123.38 = 125.96 = Loremip
+l 137.18 = 484 = LoremipsumdolorsitametconsecteturadipiscingelitseddoeiusmodtemporincididuntL
+l 150.98 = 118.64 = oremip

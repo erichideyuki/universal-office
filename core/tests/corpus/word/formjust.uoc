@@ -1,0 +1,753 @@
+uo-corpus 1
+
+=== fj-campo-espaco
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+<w:body>
+<w:p>
+<w:pPr>
+<w:jc w:val="both"/>
+<w:ind w:right="0"/>
+<w:spacing w:after="120"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Empresa </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Texto1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> </w:t>
+@+ 28 3
+</w:r>
+<w:r>
+<w:t xml:space="preserve">   </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+@+ 31 5
+<w:t xml:space="preserve">situada na rua </w:t>
+@+ 12 33
+<w:t xml:space="preserve">numero </w:t>
+@+ 46 33
+<w:t xml:space="preserve">bairro </w:t>
+@+ 80 33
+<w:t xml:space="preserve">cidade </w:t>
+@+ 114 33
+<w:t xml:space="preserve">CNPJ numero </w:t>
+@+ 148 33
+<w:t xml:space="preserve">vem, pelo presente, informar que Serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento.</w:t>
+</w:r>
+</w:p>
+@+ 4 3
+<w:ind w:right="40"/>
+@+ 8 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação.</w:t>
+@+ 216 5
+<w:ind w:right="80"/>
+@+ 222 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área.</w:t>
+@+ 430 5
+<w:ind w:right="120"/>
+@+ 436 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão.</w:t>
+@+ 644 5
+<w:ind w:right="160"/>
+@+ 650 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último.</w:t>
+@+ 858 5
+<w:ind w:right="200"/>
+@+ 864 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório.</w:t>
+@+ 1072 5
+<w:ind w:right="240"/>
+@+ 1078 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à.</w:t>
+@+ 1286 5
+<w:ind w:right="280"/>
+@+ 1292 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de.</w:t>
+@+ 1500 5
+<w:ind w:right="320"/>
+@+ 1506 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento.</w:t>
+@+ 1714 5
+<w:ind w:right="360"/>
+@+ 1720 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo.</w:t>
+@+ 1928 5
+<w:ind w:right="400"/>
+@+ 1934 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável.</w:t>
+@+ 2142 5
+<w:ind w:right="440"/>
+@+ 2148 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será.</w:t>
+@+ 2356 5
+<w:ind w:right="480"/>
+@+ 2362 207
+<w:t xml:space="preserve">vem, pelo presente, informar que É empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento.</w:t>
+@+ 2570 5
+<w:ind w:right="520"/>
+@+ 2576 207
+<w:t xml:space="preserve">vem, pelo presente, informar que O análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados.</w:t>
+@+ 2784 5
+<w:ind w:right="560"/>
+@+ 2790 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa.</w:t>
+@+ 2998 5
+<w:ind w:right="600"/>
+@+ 3004 207
+<w:t xml:space="preserve">vem, pelo presente, informar que Conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 509.94 12 EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 95.9 = 509.47 = vem,pelopresente,informarqueServiçoáreaexecuçãoprocessopara
+l 109.7 = 509.56 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 123.5 = 509.39 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 137.3 = 286.97 = períododadoscontratoprocedimento.
+l 157.1 = 508.01 = EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 170.9 = 507.2 = vem,pelopresente,informarqueAprovaçãogestãocontroleresponsável
+l 184.7 = 507.56 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 198.5 = 507.53 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 212.3 = 246.84 = empresasegurançaoperação.
+l 232.1 = 505.98 = EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 245.9 = 505.43 = vem,pelopresente,informarqueRegistroúltimotécnicaseráclienteumaque
+l 259.7 = 505.5 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 273.53 = 505.44 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 287.33 = 152.87 = serviçoárea.
+l 307.13 = 503.89 = EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 320.93 = 503.51 = vem,pelopresente,informarqueQuerelatórioprazoatendimentoinformação
+l 334.73 = 503.35 = asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 348.53 = 503.44 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 362.33 = 238.09 = qualidadeaprovaçãogestão.
+l 382.13 = 502.02 = EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 395.93 = 501.32 = vem,pelopresente,informarqueEmàperíododadoscontratoprocedimento
+l 409.73 = 501.47 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoárea
+l 423.53 = 501.2 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 437.33 = 242.18 = conformecomregistroúltimo.
+l 457.15 = 499.95 = EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 470.95 = 499.49 = vem,pelopresente,informarqueOsdeéempresasegurançaoperaçãonão
+l 484.75 = = = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 498.55 = 499.51 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 512.35 = 245.42 = seráclienteumaquerelatório.
+l 532.15 = 497.89 = EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 545.95 = 497.41 = vem,pelopresente,informarqueNãodocumentooanáliseserviçoárea
+l 559.75 = 497.17 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 573.55 = 497.4 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 587.35 = 262.06 = atendimentoinformaçãoasemà.
+l 607.15 = 495.87 = EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 620.98 = 495.52 = vem,pelopresente,informarqueExecuçãoprocessoparaqualidade
+l 634.78 = 495.54 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnica
+l 648.58 = 495.61 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 662.38 = 275.41 = dadoscontratoprocedimentoosde.
+l 682.18 = 493.98 = EmpresasituadanaruanumerobairrocidadeCNPJnumero
+l 695.98 = 493.79 = vem,pelopresente,informarqueControleresponsávelconformecomregistro
+l 709.78 = 493.51 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformação
+l 723.58 = 493.45 = asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 737.38 = 223.45 = operaçãonãodocumento.
+page 595.32 841.92
+l 82.08 = 491.39 = EmpresasituadanaruanumerobairrocidadeCNPJ
+l 95.9 = 491.56 = numerovem,pelopresente,informarqueTécnicaseráclienteumaque
+l 109.7 = 491.45 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 123.5 = 491.52 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 137.3 = 300.82 = análiseserviçoáreaexecuçãoprocesso.
+l 157.1 = 489.59 = EmpresasituadanaruanumerobairrocidadeCNPJ
+l 170.9 = 489.72 = numerovem,pelopresente,informarquePrazoatendimentoinformação
+l 184.7 = 489.38 = asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 198.5 = 489.52 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 212.3 = 352.15 = qualidadeaprovaçãogestãocontroleresponsável.
+l 232.1 = 487.31 = EmpresasituadanaruanumerobairrocidadeCNPJ
+l 245.9 = 487.51 = numerovem,pelopresente,informarquePeríododadoscontrato
+l 259.7 = = = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 273.53 = 487.58 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 287.33 = 424.18 = controleresponsávelconformecomregistroúltimotécnicaserá.
+l 307.13 = 485.51 = EmpresasituadanaruanumerobairrocidadeCNPJ
+l 320.93 = 485.53 = numerovem,pelopresente,informarqueÉempresasegurança
+l 334.73 = 485.38 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 348.53 = 485.56 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 362.33 = 424.8 = últimotécnicaseráclienteumaquerelatórioprazoatendimento.
+l 382.13 = 483.6 = EmpresasituadanaruanumerobairrocidadeCNPJ
+l 395.93 = = = numerovem,pelopresente,informarqueOanáliseserviçoárea
+l 409.73 = 483.19 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 423.53 = 483.58 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 437.33 = 342.04 = atendimentoinformaçãoasemàperíododados.
+l 457.15 = 481.43 = EmpresasituadanaruanumerobairrocidadeCNPJ
+l 470.95 = 481.62 = numerovem,pelopresente,informarqueParaqualidadeaprovação
+l 484.75 = 481.55 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 498.55 = 481.68 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 512.35 = 335.36 = dadoscontratoprocedimentoosdeéempresa.
+l 532.15 = 479.39 = EmpresasituadanaruanumerobairrocidadeCNPJ
+l 545.95 = 479.71 = numerovem,pelopresente,informarqueConformecomregistroúltimo
+l 559.75 = 479.28 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 573.55 = 479.41 = àperíododadoscontratoprocedimentoosdeéempresasegurança
+l 587.35 = 274.76 = operaçãonãodocumentooanálise.
+
+=== fj-campo
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fj-campo-espaco
+@@ 42 3381
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 214 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 428 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 642 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 856 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 1070 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 1284 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 1498 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 1712 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 1926 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 2140 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 2354 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 2568 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 2782 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+</w:r>
+@+ 2996 42
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3209 43
+<w:t xml:space="preserve">, </w:t>
+@+ 3253 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3287 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3321 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3355 33
+<w:t xml:space="preserve">, </w:t>
+@+ 3389 33
+<w:t xml:space="preserve">, </w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 510.05 12 Empresa,situadanarua,numero,bairro,cidade,CNPJnumero
+l 95.9 = 509.56 = ,vem,pelopresente,informarqueServiçoáreaexecuçãoprocessopara
+l 109.7 = = = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 123.5 = 509.39 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 137.3 = 286.96 = períododadoscontratoprocedimento.
+l 157.1 = 507.46 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 170.9 = 507.58 = numero,vem,pelopresente,informarqueAprovaçãogestãocontrole
+l 184.7 = 507.66 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatório
+l 198.5 = 507.65 = prazoatendimentoinformaçãoasemàperíododadoscontratoprocedimentoos
+l 212.3 = 273.52 = deéempresasegurançaoperação.
+l 232.1 = 505.54 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 245.9 = 505.63 = numero,vem,pelopresente,informarqueRegistroúltimotécnicaserácliente
+l 259.7 = 505.45 = umaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 273.53 = 505.56 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 287.33 = 194.1 = análiseserviçoárea.
+l 307.13 = 503.26 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 320.93 = 503.56 = numero,vem,pelopresente,informarqueQuerelatórioprazoatendimento
+l 334.73 = 503.42 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 348.53 = 503.54 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 362.33 = 265.44 = paraqualidadeaprovaçãogestão.
+l 382.13 = 501.58 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 395.93 = 501.6 = numero,vem,pelopresente,informarqueEmàperíododadoscontrato
+l 409.73 = 501.44 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 423.53 = 501.5 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 437.33 = 310.16 = responsávelconformecomregistroúltimo.
+l 457.15 = 499.3 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 470.95 = 499.53 = numero,vem,pelopresente,informarqueOsdeéempresasegurança
+l 484.75 = 499.45 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 498.55 = 499.57 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 512.35 = 322.16 = últimotécnicaseráclienteumaquerelatório.
+l 532.15 = 497.51 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 545.95 = 497.61 = numero,vem,pelopresente,informarqueNãodocumentooanáliseserviço
+l 559.75 = 497.48 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 573.55 = 497.58 = responsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 587.35 = 342.08 = relatórioprazoatendimentoinformaçãoasemà.
+l 607.15 = 495.58 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 620.98 = 495.51 = numero,vem,pelopresente,informarqueExecuçãoprocessopara
+l 634.78 = 495.61 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 648.58 = 495.7 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 662.38 = 349.48 = emàperíododadoscontratoprocedimentoosde.
+l 682.18 = 493.42 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 695.98 = 493.64 = numero,vem,pelopresente,informarqueControleresponsávelconforme
+l 709.78 = 493.51 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 723.58 = 493.36 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 737.38 = 282.8 = segurançaoperaçãonãodocumento.
+page 595.32 841.92
+l 82.08 = 491.5 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 95.9 = 491.49 = numero,vem,pelopresente,informarqueTécnicaseráclienteumaque
+l 109.7 = 491.45 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 123.5 = 491.52 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 137.3 = 300.82 = análiseserviçoáreaexecuçãoprocesso.
+l 157.1 = 489.46 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 170.9 = 489.72 = numero,vem,pelopresente,informarquePrazoatendimentoinformação
+l 184.7 = 489.38 = asemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 198.5 = 489.52 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 212.3 = 352.15 = qualidadeaprovaçãogestãocontroleresponsável.
+l 232.1 = 487.54 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 245.9 = 487.5 = numero,vem,pelopresente,informarquePeríododadoscontrato
+l 259.7 = 487.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 273.53 = 487.58 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestão
+l 287.33 = 424.18 = controleresponsávelconformecomregistroúltimotécnicaserá.
+l 307.13 = 485.5 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 320.93 = 485.54 = numero,vem,pelopresente,informarqueÉempresasegurança
+l 334.73 = 485.38 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 348.53 = 485.56 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 362.33 = 424.8 = últimotécnicaseráclienteumaquerelatórioprazoatendimento.
+l 382.13 = 483.46 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 395.93 = 483.48 = numero,vem,pelopresente,informarqueOanáliseserviçoárea
+l 409.73 = 483.19 = execuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 423.53 = 483.58 = conformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 437.33 = 342.04 = atendimentoinformaçãoasemàperíododados.
+l 457.15 = 481.42 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 470.95 = 481.6 = numero,vem,pelopresente,informarqueParaqualidadeaprovação
+l 484.75 = 481.55 = gestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 498.55 = 481.68 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 512.35 = 335.36 = dadoscontratoprocedimentoosdeéempresa.
+l 532.15 = 479.51 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 545.95 = 479.79 = numero,vem,pelopresente,informarqueConformecomregistroúltimo
+l 559.75 = 479.28 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasem
+l 573.55 = 479.41 = àperíododadoscontratoprocedimentoosdeéempresasegurança
+l 587.35 = 274.76 = operaçãonãodocumentooanálise.
+
+=== fj-texto
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-22
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fj-campo
+@@ 14 3406
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 3422 3
+@+ 215 13
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 3422 3
+@+ 429 13
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 3422 3
+@+ 643 13
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 3422 3
+@+ 857 13
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 3422 3
+@+ 1071 13
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 1282 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 1496 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 1710 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 1924 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 2138 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 2352 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 2566 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 2780 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 2994 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 9
+@+ 3208 16
+@+ 3410 9
+@+ 3252 6
+@+ 3410 9
+@+ 3286 6
+@+ 3410 9
+@+ 3320 6
+@+ 3410 9
+@+ 3354 6
+@+ 3410 9
+@+ 3388 6
+@+ 3410 7
+--- !office < fj-campo
+@@ 3 1
+l 82.08 85.1 509.84 12 Empresa,situadanarua,numero,bairro,cidade,CNPJnumero
+@@ 6 4
+l 123.5 = 509.44 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 137.3 = 286.79 = períododadoscontratoprocedimento.
+l 157.1 = 506.75 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+l 170.9 = 507.6 = numero,vem,pelopresente,informarqueAprovaçãogestãocontrole
+@@ 13 1
+l 232.1 = 504.85 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 18 1
+l 307.13 = 502.54 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 23 1
+l 382.13 = 500.88 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 28 1
+l 457.15 = 498.53 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 33 1
+l 532.15 = 496.82 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 38 1
+l 607.15 = 494.9 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 43 1
+l 682.18 = 492.71 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 49 1
+l 82.08 = 490.82 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 54 1
+l 157.1 = 488.72 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 59 1
+l 232.1 = 486.83 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 64 1
+l 307.13 = 484.81 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 69 1
+l 382.13 = 482.89 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 74 1
+l 457.15 = 480.88 = Empresa,situadanarua,numero,bairro,cidade,CNPJ
+@@ 79 1
+l 532.15 = 479.12 = Empresa,situadanarua,numero,bairro,cidade,CNPJ

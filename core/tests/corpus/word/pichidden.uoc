@@ -1,0 +1,145 @@
+uo-corpus 1
+
+=== ph-anchor-hidden
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 425
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 439 5
+@@ 445 5
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1524000" cy="1143000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="5" name="obj" hidden="1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="obj"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1524000" cy="1143000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+@@ 451 7
+@@ 459 5
+<w:t xml:space="preserve">Qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica.</w:t>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 474.78 = Qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 106.46 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 119.18 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 131.78 = 488.86 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 144.38 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 169.7 = 469.88 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 182.42 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 195.02 = 194.19 = registroúltimotécnica.
+l 207.62 = 141.25 = DepoisHxg
+
+=== ph-anchor-visible
+--- word/media/image1.png = ph-anchor-hidden
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ph-anchor-hidden
+@@ 23 1
+<wp:docPr id="5" name="obj"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 214.13 507.85 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 106.46 = 492.5 = comregistroúltimotécnicaseráclienteumaquerelatório
+l 119.18 = 477.85 = prazoatendimentoinformaçãoasemàperíododados
+l 131.78 = 462.6 = contratoprocedimentoosdeéempresasegurança
+l 144.38 = 498.88 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 157.1 = 466.85 = processoparaqualidadeaprovaçãogestãocontrole
+l 169.7 = 480.19 = responsávelconformecomregistroúltimotécnicaserá
+l 182.42 = 500.5 = clienteumaquerelatórioprazoatendimentoinformaçãoas
+l 195.02 85.1 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 207.62 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 220.34 = 407.43 = gestãocontroleresponsávelconformecomregistroúltimotécnica.
+l 232.94 = 141.25 = DepoisHxg
+o image 85.05 83.5 205.05 173.5
+
+=== ph-inline-hidden
+--- word/media/image1.png = ph-anchor-hidden
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ph-anchor-hidden
+@@ 12 8
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+@@ 22 1
+@@ 49 1
+</wp:inline>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 173.54 205.13 498.85 = Qualidadeaprovaçãogestãocontroleresponsávelconforme
+l 186.14 85.1 457.6 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 198.86 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 211.46 = 493.27 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 224.06 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 236.78 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 249.38 = 508.66 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 262.13 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 274.73 = 329.15 = responsávelconformecomregistroúltimotécnica.
+l 287.45 = 141.25 = DepoisHxg
+o image 85.05 83.5 205.05 173.5
+
+=== ph-inline-visible
+--- word/media/image1.png = ph-anchor-hidden
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ph-inline-hidden
+@@ 15 1
+<wp:docPr id="5" name="obj"/>
+--- !office = ph-inline-hidden

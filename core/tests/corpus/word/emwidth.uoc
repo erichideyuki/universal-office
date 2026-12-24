@@ -1,0 +1,2041 @@
+uo-corpus 1
+
+=== ew-limit
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 6 2
+@@ 9 0
+<w:ind w:left="1" w:right="7648"/>
+@@ 12 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 15 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 20 2
+@@ 23 0
+<w:ind w:left="1" w:right="7526"/>
+@@ 26 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 29 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 34 2
+@@ 37 0
+<w:ind w:left="3" w:right="7646"/>
+@@ 40 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 43 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 48 2
+@@ 51 0
+<w:ind w:left="3" w:right="7524"/>
+@@ 54 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 57 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 62 2
+@@ 65 0
+<w:ind w:left="3" w:right="5984"/>
+@@ 68 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 71 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 76 2
+@@ 79 0
+<w:ind w:left="3" w:right="6094"/>
+@@ 82 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 85 1
+<w:t xml:space="preserve">MMMMMMMiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 90 2
+@@ 93 0
+<w:ind w:left="3" w:right="979"/>
+@@ 96 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 99 1
+<w:t xml:space="preserve">000000000000000000000000000000000000...................................................</w:t>
+@@ 104 2
+@@ 107 0
+<w:ind w:left="3" w:right="1529"/>
+@@ 110 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 113 1
+<w:t xml:space="preserve">0000000000000000000000000000000000000........................................</w:t>
+@@ 118 2
+@@ 121 0
+<w:ind w:left="0" w:right="7647" w:firstLine="2"/>
+@@ 124 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 127 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 132 2
+@@ 135 0
+<w:ind w:left="0" w:right="7525" w:firstLine="2"/>
+@@ 138 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 141 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 146 2
+@@ 149 0
+<w:ind w:left="0" w:right="307" w:firstLine="2"/>
+@@ 152 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 155 1
+<w:t xml:space="preserve">000000000000000000000000000000000000000000..................................................</w:t>
+@@ 160 2
+@@ 163 0
+<w:ind w:left="0" w:right="857" w:firstLine="2"/>
+@@ 166 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 169 1
+<w:t xml:space="preserve">0000000000000000000000000000000000000000000.......................................</w:t>
+@@ 174 2
+@@ 177 0
+<w:ind w:left="0" w:right="7645" w:firstLine="4"/>
+@@ 180 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 183 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 188 2
+@@ 191 0
+<w:ind w:left="0" w:right="7523" w:firstLine="4"/>
+@@ 194 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 197 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 202 2
+@@ 205 0
+<w:ind w:left="0" w:right="5983" w:firstLine="4"/>
+@@ 208 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 211 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 216 2
+@@ 219 0
+<w:ind w:left="0" w:right="6093" w:firstLine="4"/>
+@@ 222 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 225 1
+<w:t xml:space="preserve">MMMMMMMiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 230 2
+@@ 233 0
+<w:ind w:left="0" w:right="978" w:firstLine="4"/>
+@@ 236 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 239 1
+<w:t xml:space="preserve">000000000000000000000000000000000000...................................................</w:t>
+@@ 244 2
+@@ 247 0
+<w:ind w:left="0" w:right="1528" w:firstLine="4"/>
+@@ 250 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 253 1
+<w:t xml:space="preserve">0000000000000000000000000000000000000........................................</w:t>
+@@ 258 2
+@@ 261 0
+<w:ind w:left="7" w:right="7645" w:hanging="3"/>
+@@ 264 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 267 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 272 2
+@@ 275 0
+<w:ind w:left="7" w:right="7523" w:hanging="3"/>
+@@ 278 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 281 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 286 2
+@@ 289 0
+<w:ind w:left="7" w:right="305" w:hanging="3"/>
+@@ 292 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 295 1
+<w:t xml:space="preserve">000000000000000000000000000000000000000000..................................................</w:t>
+@@ 300 2
+@@ 303 0
+<w:ind w:left="7" w:right="855" w:hanging="3"/>
+@@ 306 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 309 1
+<w:t xml:space="preserve">0000000000000000000000000000000000000000000.......................................</w:t>
+@@ 314 2
+@@ 317 0
+<w:ind w:left="9" w:right="7641" w:hanging="1"/>
+@@ 320 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 323 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 328 2
+@@ 331 0
+<w:ind w:left="9" w:right="7519" w:hanging="1"/>
+@@ 334 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 337 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 342 2
+@@ 345 0
+<w:ind w:left="9" w:right="5979" w:hanging="1"/>
+@@ 348 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 351 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 356 2
+@@ 359 0
+<w:ind w:left="9" w:right="6089" w:hanging="1"/>
+@@ 362 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 365 1
+<w:t xml:space="preserve">MMMMMMMiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 370 2
+@@ 373 0
+<w:ind w:left="9" w:right="974" w:hanging="1"/>
+@@ 376 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 379 1
+<w:t xml:space="preserve">000000000000000000000000000000000000...................................................</w:t>
+@@ 384 2
+@@ 387 0
+<w:ind w:left="9" w:right="1524" w:hanging="1"/>
+@@ 390 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 393 1
+<w:t xml:space="preserve">0000000000000000000000000000000000000........................................</w:t>
+@@ 396 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="4999" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4999"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4999" w:type="dxa"/>
+</w:tcPr>
+@@ 398 2
+@@ 401 0
+<w:ind w:left="0" w:right="3928"/>
+@@ 404 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 407 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 412 2
+@@ 415 0
+<w:ind w:left="0" w:right="3806"/>
+@@ 418 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 421 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 426 2
+@@ 429 0
+<w:ind w:left="2" w:right="3926"/>
+@@ 432 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 435 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 440 2
+@@ 443 0
+<w:ind w:left="2" w:right="3804"/>
+@@ 446 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 449 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 454 2
+@@ 457 0
+<w:ind w:left="1" w:right="3924" w:firstLine="3"/>
+@@ 460 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 463 1
+<w:t xml:space="preserve">aaaaaao</w:t>
+@@ 468 2
+@@ 471 0
+<w:ind w:left="1" w:right="3802" w:firstLine="3"/>
+@@ 474 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 477 1
+<w:t xml:space="preserve">aaaaaaoo</w:t>
+@@ 479 0
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 121.38 11.04 aaaaaa
+l 93.86 = 90.83 = o
+l 106.46 = 127.55 = aaaaaao
+l 119.18 = 90.83 = o
+l 131.78 85.22 121.5 = aaaaaa
+l 144.38 = 90.95 = o
+l 157.1 = 127.67 = aaaaaao
+l 169.7 = 90.95 = o
+l 182.42 = 210.04 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 195.02 = 204.57 = MMMMMMMiiiiiiiiiiiiiiiiiiiiiii
+l 207.62 = 460.09 = 000000000000000000000000000000000000...................................................
+l 220.34 = 432.71 = 0000000000000000000000000000000000000........................................
+l 232.94 = 121.5 = aaaaaa
+l 245.66 85.1 90.83 = o
+l 258.26 85.22 127.67 = aaaaaao
+l 271.01 85.1 90.83 = o
+l 283.61 85.22 490.71 = 000000000000000000000000000000000000000000.................................................
+l 296.21 85.1 87.21 = .
+l 308.93 85.22 463.32 = 0000000000000000000000000000000000000000000......................................
+l 321.53 85.1 87.21 = .
+l 334.25 85.34 121.62 = aaaaaa
+l 346.85 85.1 90.83 = o
+l 359.45 85.34 127.79 = aaaaaao
+l 372.17 85.1 90.83 = o
+l 384.77 85.34 210.16 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 397.49 = 204.69 = MMMMMMMiiiiiiiiiiiiiiiiiiiiiii
+l 410.09 = 460.21 = 000000000000000000000000000000000000...................................................
+l 422.69 = 432.83 = 0000000000000000000000000000000000000........................................
+l 435.41 = 121.62 = aaaaaa
+l 448.03 85.46 91.19 = o
+l 460.75 85.34 127.79 = aaaaaao
+l 473.35 85.46 91.19 = o
+l 485.95 85.34 490.83 = 000000000000000000000000000000000000000000.................................................
+l 498.67 85.46 87.57 = .
+l 511.27 85.34 463.44 = 0000000000000000000000000000000000000000000......................................
+l 523.99 85.46 87.57 = .
+l 536.59 = 121.74 = aaaaaa
+l 549.31 85.58 91.31 = o
+l 561.91 85.46 127.91 = aaaaaao
+l 574.51 85.58 91.31 = o
+l 587.23 85.46 210.28 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 599.83 = 204.81 = MMMMMMMiiiiiiiiiiiiiiiiiiiiiii
+l 612.55 = 460.33 = 000000000000000000000000000000000000...................................................
+l 625.18 = 432.95 = 0000000000000000000000000000000000000........................................
+l 637.78 90.5 126.78 = aaaaaa
+l 650.5 = 96.23 = o
+l 663.1 = 132.95 = aaaaaao
+l 675.82 = 96.23 = o
+l 688.42 90.62 126.9 = aaaaaa
+l 701.02 = 96.35 = o
+l 713.74 = 133.07 = aaaaaao
+l 726.34 = 96.35 = o
+l 739.06 90.74 127.02 = aaaaaa
+l 751.66 90.5 96.23 = o
+page 595.32 841.92
+l 81.12 90.74 133.19 = aaaaaao
+l 93.86 90.5 96.23 = o
+
+=== ew-scale-arial
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ew-limit
+@@ 7 1
+<w:ind w:left="0" w:right="7820"/>
+@@ 12 0
+<w:w w:val="80"/>
+@@ 21 1
+<w:ind w:left="0" w:right="7527"/>
+@@ 26 0
+<w:w w:val="80"/>
+@@ 29 1
+<w:t xml:space="preserve">aaaaaaoooo</w:t>
+@@ 35 1
+<w:ind w:left="0" w:right="6938"/>
+@@ 40 0
+<w:w w:val="80"/>
+@@ 43 1
+<w:t xml:space="preserve">aaaaaaoooooooooo</w:t>
+@@ 49 1
+<w:ind w:left="0" w:right="6351"/>
+@@ 54 0
+<w:w w:val="80"/>
+@@ 57 1
+<w:t xml:space="preserve">aaaaaaoooooooooooooooo</w:t>
+@@ 63 1
+<w:ind w:left="0" w:right="6938"/>
+@@ 68 0
+<w:w w:val="80"/>
+@@ 71 1
+<w:t xml:space="preserve">eeeeeennnnnnnnnn</w:t>
+@@ 77 1
+<w:ind w:left="0" w:right="6351"/>
+@@ 82 0
+<w:w w:val="80"/>
+@@ 85 1
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnnnnn</w:t>
+@@ 91 1
+<w:ind w:left="0" w:right="7194"/>
+@@ 96 0
+<w:w w:val="80"/>
+@@ 99 1
+<w:t xml:space="preserve">sssssstttttttttttttttt</w:t>
+@@ 105 1
+<w:ind w:left="0" w:right="7047"/>
+@@ 110 0
+<w:w w:val="80"/>
+@@ 113 1
+<w:t xml:space="preserve">ssssssttttttttttttttttttt</w:t>
+@@ 119 1
+<w:ind w:left="0" w:right="7468"/>
+@@ 124 0
+<w:w w:val="80"/>
+@@ 127 1
+<w:t xml:space="preserve">MMMMMMiiii</w:t>
+@@ 133 1
+<w:ind w:left="0" w:right="7351"/>
+@@ 138 0
+<w:w w:val="80"/>
+@@ 141 1
+<w:t xml:space="preserve">MMMMMMiiiiiii</w:t>
+@@ 147 1
+<w:ind w:left="0" w:right="7428"/>
+@@ 152 0
+<w:w w:val="80"/>
+@@ 155 1
+<w:t xml:space="preserve">000000..........</w:t>
+@@ 161 1
+<w:ind w:left="0" w:right="6988"/>
+@@ 166 0
+<w:w w:val="80"/>
+@@ 169 1
+<w:t xml:space="preserve">000000...................</w:t>
+@@ 175 1
+<w:ind w:left="0" w:right="7735"/>
+@@ 180 0
+<w:w w:val="90"/>
+@@ 189 1
+<w:ind w:left="0" w:right="7404"/>
+@@ 194 0
+<w:w w:val="90"/>
+@@ 197 1
+<w:t xml:space="preserve">aaaaaaoooo</w:t>
+@@ 203 1
+<w:ind w:left="0" w:right="7074"/>
+@@ 208 0
+<w:w w:val="90"/>
+@@ 211 1
+<w:t xml:space="preserve">aaaaaaooooooo</w:t>
+@@ 217 1
+<w:ind w:left="0" w:right="7735"/>
+@@ 222 0
+<w:w w:val="90"/>
+@@ 225 1
+<w:t xml:space="preserve">eeeeeen</w:t>
+@@ 231 1
+<w:ind w:left="0" w:right="7404"/>
+@@ 236 0
+<w:w w:val="90"/>
+@@ 239 1
+<w:t xml:space="preserve">eeeeeennnn</w:t>
+@@ 245 1
+<w:ind w:left="0" w:right="7074"/>
+@@ 250 0
+<w:w w:val="90"/>
+@@ 253 1
+<w:t xml:space="preserve">eeeeeennnnnnn</w:t>
+@@ 259 1
+<w:ind w:left="0" w:right="7855"/>
+@@ 264 0
+<w:w w:val="90"/>
+@@ 267 1
+<w:t xml:space="preserve">sssssst</w:t>
+@@ 273 1
+<w:ind w:left="0" w:right="7690"/>
+@@ 278 0
+<w:w w:val="90"/>
+@@ 281 1
+<w:t xml:space="preserve">sssssstttt</w:t>
+@@ 287 1
+<w:ind w:left="0" w:right="7471"/>
+@@ 292 0
+<w:w w:val="90"/>
+@@ 295 1
+<w:t xml:space="preserve">MMMMMMi</w:t>
+@@ 301 1
+<w:ind w:left="0" w:right="7339"/>
+@@ 306 0
+<w:w w:val="90"/>
+@@ 309 1
+<w:t xml:space="preserve">MMMMMMiiii</w:t>
+@@ 315 1
+<w:ind w:left="0" w:right="7789"/>
+@@ 320 0
+<w:w w:val="90"/>
+@@ 323 0
+<w:t xml:space="preserve">000000.</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7624"/>
+@+ 483 4
+<w:w w:val="90"/>
+@+ 487 3
+<w:t xml:space="preserve">000000....</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7692"/>
+@+ 483 4
+<w:w w:val="95"/>
+@+ 487 3
+@@ 329 1
+<w:ind w:left="0" w:right="7343"/>
+@@ 334 0
+<w:w w:val="95"/>
+@@ 337 1
+<w:t xml:space="preserve">aaaaaaoooo</w:t>
+@@ 343 1
+<w:ind w:left="0" w:right="6994"/>
+@@ 348 0
+<w:w w:val="95"/>
+@@ 351 1
+<w:t xml:space="preserve">aaaaaaooooooo</w:t>
+@@ 357 1
+<w:ind w:left="0" w:right="6646"/>
+@@ 362 0
+<w:w w:val="95"/>
+@@ 365 1
+<w:t xml:space="preserve">aaaaaaoooooooooo</w:t>
+@@ 371 1
+<w:ind w:left="0" w:right="7691"/>
+@@ 376 0
+<w:w w:val="95"/>
+@@ 379 1
+<w:t xml:space="preserve">eeeeeen</w:t>
+@@ 385 1
+<w:ind w:left="0" w:right="7342"/>
+@@ 390 0
+<w:w w:val="95"/>
+@@ 393 1
+<w:t xml:space="preserve">eeeeeennnn</w:t>
+@@ 396 13
+@@ 412 1
+<w:ind w:left="0" w:right="7819"/>
+@@ 417 0
+<w:w w:val="95"/>
+@@ 420 0
+<w:t xml:space="preserve">sssssst</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7645"/>
+@+ 483 4
+<w:w w:val="95"/>
+@+ 487 3
+<w:t xml:space="preserve">sssssstttt</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7414"/>
+@+ 483 4
+<w:w w:val="95"/>
+@+ 487 3
+<w:t xml:space="preserve">MMMMMMi</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7274"/>
+@+ 483 4
+<w:w w:val="95"/>
+@+ 487 3
+<w:t xml:space="preserve">MMMMMMiiii</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7749"/>
+@+ 483 4
+<w:w w:val="95"/>
+@+ 487 3
+<w:t xml:space="preserve">000000.</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7575"/>
+@+ 483 4
+<w:w w:val="95"/>
+@+ 487 3
+<w:t xml:space="preserve">000000....</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7606"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+@@ 426 1
+<w:ind w:left="0" w:right="7221"/>
+@@ 431 0
+<w:w w:val="105"/>
+@@ 434 1
+<w:t xml:space="preserve">aaaaaaoooo</w:t>
+@@ 440 1
+<w:ind w:left="0" w:right="6063"/>
+@@ 445 0
+<w:w w:val="105"/>
+@@ 448 0
+<w:t xml:space="preserve">aaaaaaooooooooooooo</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="3365"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">aaaaaaoooooooooooooooooooooooooooooooooo</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6063"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnn</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="3365"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7362"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">ssssssttttttt</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6977"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">ssssssttttttttttttt</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6220"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiii</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6066"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7669"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">000000.</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7284"/>
+@+ 483 4
+<w:w w:val="105"/>
+@+ 487 3
+<w:t xml:space="preserve">000000.......</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7563"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+@@ 454 1
+<w:ind w:left="0" w:right="7160"/>
+@@ 459 0
+<w:w w:val="110"/>
+@@ 462 1
+<w:t xml:space="preserve">aaaaaaoooo</w:t>
+@@ 468 1
+<w:ind w:left="0" w:right="6755"/>
+@@ 473 0
+<w:w w:val="110"/>
+@@ 476 0
+<w:t xml:space="preserve">aaaaaaooooooo</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6352"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">aaaaaaoooooooooo</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7562"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">eeeeeen</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7159"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">eeeeeennnn</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7711"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">sssssst</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6904"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">ssssssttttttttttttt</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7241"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">MMMMMMi</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7080"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">MMMMMMiiii</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7428"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">000000....</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7226"/>
+@+ 483 4
+<w:w w:val="110"/>
+@+ 487 3
+<w:t xml:space="preserve">000000.......</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7221"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+@@ 482 1
+<w:ind w:left="0" w:right="6670"/>
+@@ 487 0
+<w:w w:val="150"/>
+@@ 490 1
+<w:t xml:space="preserve">aaaaaaoooo</w:t>
+@@ 493 3
+@@ 497 0
+@+ 480 2
+<w:ind w:left="0" w:right="6118"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">aaaaaaooooooo</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="5567"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">aaaaaaoooooooooo</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7219"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">eeeeeen</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6118"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">eeeeeennnnnnn</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6872"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">ssssssttttttt</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6597"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">sssssstttttttttt</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="6121"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">MMMMMMiiiiiiiiii</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="5901"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiii</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7311"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">000000.</w:t>
+@+ 477 5
+<w:ind w:left="0" w:right="7036"/>
+@+ 483 4
+<w:w w:val="150"/>
+@+ 487 3
+<w:t xml:space="preserve">000000....</w:t>
+</w:r>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 113.98 11.04 aaaaaa
+l 93.86 = 89.58 = o
+l 106.46 = 128.64 = aaaaaaooo
+l 119.18 = 89.58 = o
+l 131.78 = 162.79 = aaaaaaoooooooooo
+l 144.38 = 192.16 = aaaaaaoooooooooooooooo
+l 157.1 = 162.52 = eeeeeennnnnnnnnn
+l 169.7 = 191.88 = eeeeeennnnnnnnnnnnnnnn
+l 182.42 = 150.38 = sssssstttttttttttttttt
+l 195.02 = 157.69 = ssssssttttttttttttttttttt
+l 207.62 = 136.19 = MMMMMMiiii
+l 220.34 = 141.93 = MMMMMMiiiiiii
+l 232.94 = 137.92 = 000000..........
+l 245.66 = 159.99 = 000000...................
+l 258.26 = 117.52 = aaaaaa
+l 271.01 = 90.14 = o
+l 283.61 = 139.48 = aaaaaaoooo
+l 296.21 = 156.01 = aaaaaaooooooo
+l 308.93 = 117.53 = eeeeee
+l 321.53 = 89.82 = n
+l 334.25 = 139.17 = eeeeeennnn
+l 346.85 = 155.7 = eeeeeennnnnnn
+l 359.45 = 117.25 = sssssst
+l 372.17 = 125.55 = sssssstttt
+l 384.77 = 135.86 = MMMMMMi
+l 397.49 = 142.43 = MMMMMMiiii
+l 410.09 = 119.78 = 000000.
+l 422.69 = 128.05 = 000000....
+l 435.41 = 119.24 = aaaaaa
+l 448.03 = 90.41 = o
+l 460.75 = 136.66 = aaaaaaooo
+l 473.35 = 90.41 = o
+l 485.95 = 159.91 = aaaaaaooooooo
+l 498.67 = 177.29 = aaaaaaoooooooooo
+l 511.27 = 124.84 = eeeeeen
+l 523.99 = 142.21 = eeeeeennnn
+l 536.59 = 119 = sssssst
+l 549.31 = 127.72 = sssssstttt
+l 561.91 = 138.68 = MMMMMMi
+l 574.51 = 145.62 = MMMMMMiiii
+l 587.23 = 121.68 = 000000.
+l 599.83 = 130.4 = 000000....
+l 612.55 = 123.07 = aaaaaa
+l 625.18 = 91.11 = o
+l 637.78 = 142.43 = aaaaaaooo
+l 650.5 = 91.11 = o
+l 663.1 = 200.22 = aaaaaaoooooooooooo
+l 675.82 = 91.11 = o
+l 688.42 = 334.99 = aaaaaaooooooooooooooooooooooooooooooooo
+l 701.02 = 91.11 = o
+l 713.74 = 199.85 = eeeeeennnnnnnnnnnn
+l 726.34 = 90.74 = n
+l 739.06 = 334.61 = eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+l 751.66 = 90.74 = n
+l 764.26 = 142.22 = ssssssttttttt
+page 595.32 841.92
+l 81.12 = 161.38 = ssssssttttttttttttt
+l 93.86 = 195.8 = MMMMMMiiiiiiiiiiiiiiiiiiiii
+l 106.46 = 86.89 = i
+l 119.18 = 203.58 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiii
+l 131.78 = 86.89 = i
+l 144.38 = 125.69 = 000000.
+l 157.1 = 145.11 = 000000.......
+l 169.7 = 124.93 = aaaaaa
+l 182.42 = 91.39 = o
+l 195.02 = 145.15 = aaaaaaooo
+l 207.62 = 91.39 = o
+l 220.34 = 172.04 = aaaaaaooooooo
+l 232.94 = 192.2 = aaaaaaoooooooooo
+l 245.66 = 131.33 = eeeeeen
+l 258.26 = 151.49 = eeeeeennnn
+l 271.01 = 124.49 = sssssst
+l 283.61 = 165.04 = ssssssttttttttttttt
+l 296.21 = 147.57 = MMMMMMi
+l 308.93 = 155.49 = MMMMMMiiii
+l 321.53 = 137.79 = 000000....
+l 334.25 = 147.89 = 000000.......
+l 346.85 = 139.36 = aaaaaa
+l 359.45 = 93.63 = o
+l 372.17 = 166.92 = aaaaaaooo
+l 384.77 = 93.63 = o
+l 397.49 = 194.48 = aaaaaaoooooo
+l 410.09 = 93.63 = o
+l 422.69 = 221.96 = aaaaaaooooooooo
+l 435.41 = 93.63 = o
+l 448.03 = 139.37 = eeeeee
+l 460.75 = 93.1 = n
+l 473.35 = 193.95 = eeeeeennnnnn
+l 485.95 = 93.1 = n
+l 498.67 = 161.94 = sssssstttttt
+l 511.27 = 89.56 = t
+l 523.99 = 175.72 = ssssssttttttttt
+l 536.59 = 89.56 = t
+l 549.31 = 199.28 = MMMMMMiiiiiiiii
+l 561.91 = 87.63 = i
+l 574.51 = 210.3 = MMMMMMiiiiiiiiiiii
+l 587.23 = 87.63 = i
+l 599.83 = 139.26 = 000000
+l 612.55 = 88.24 = .
+l 625.18 = 152.5 = 000000...
+l 637.78 = 88.24 = .
+
+=== ew-scale-calibri
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-2
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ew-scale-arial
+@@ 7 1
+<w:ind w:left="0" w:right="7907"/>
+@@ 11 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 22 1
+<w:ind w:left="0" w:right="7628"/>
+@@ 26 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 37 1
+<w:ind w:left="0" w:right="7349"/>
+@@ 41 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 46 1
+<w:t xml:space="preserve">aaaaaaooooooo</w:t>
+@@ 52 1
+<w:ind w:left="0" w:right="7071"/>
+@@ 56 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 61 1
+<w:t xml:space="preserve">aaaaaaoooooooooo</w:t>
+@@ 67 1
+<w:ind w:left="0" w:right="7609"/>
+@@ 71 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 76 1
+<w:t xml:space="preserve">eeeeeennnn</w:t>
+@@ 82 1
+<w:ind w:left="0" w:right="7332"/>
+@@ 86 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 91 1
+<w:t xml:space="preserve">eeeeeennnnnnn</w:t>
+@@ 97 1
+<w:ind w:left="0" w:right="7856"/>
+@@ 101 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 106 1
+<w:t xml:space="preserve">sssssstttt</w:t>
+@@ 112 1
+<w:ind w:left="0" w:right="7679"/>
+@@ 116 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 121 1
+<w:t xml:space="preserve">ssssssttttttt</w:t>
+@@ 127 1
+<w:ind w:left="0" w:right="7561"/>
+@@ 131 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 136 1
+<w:t xml:space="preserve">MMMMMMi</w:t>
+@@ 142 1
+<w:ind w:left="0" w:right="7440"/>
+@@ 146 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 151 1
+<w:t xml:space="preserve">MMMMMMiiii</w:t>
+@@ 157 1
+<w:ind w:left="0" w:right="7658"/>
+@@ 161 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 166 1
+<w:t xml:space="preserve">000000.......</w:t>
+@@ 172 1
+<w:ind w:left="0" w:right="7525"/>
+@@ 176 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 181 1
+<w:t xml:space="preserve">000000..........</w:t>
+@@ 187 1
+<w:ind w:left="0" w:right="7832"/>
+@@ 191 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 202 1
+<w:ind w:left="0" w:right="7519"/>
+@@ 206 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 217 1
+<w:ind w:left="0" w:right="7204"/>
+@@ 221 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 232 1
+<w:ind w:left="0" w:right="1215"/>
+@@ 236 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 241 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaoooooooooooooooooooooooooooooooooooooooooooooooooooooooooo</w:t>
+@@ 247 1
+<w:ind w:left="0" w:right="7497"/>
+@@ 251 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 262 1
+<w:ind w:left="0" w:right="7185"/>
+@@ 266 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 277 1
+<w:ind w:left="0" w:right="6581"/>
+@@ 281 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 286 1
+<w:t xml:space="preserve">sssssstttttttttttttttttttttt</w:t>
+@@ 292 1
+<w:ind w:left="0" w:right="6382"/>
+@@ 296 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 301 1
+<w:t xml:space="preserve">ssssssttttttttttttttttttttttttt</w:t>
+@@ 307 1
+<w:ind w:left="0" w:right="7443"/>
+@@ 311 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 322 1
+<w:ind w:left="0" w:right="7307"/>
+@@ 326 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 337 1
+<w:ind w:left="0" w:right="7852"/>
+@@ 341 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 352 1
+<w:ind w:left="0" w:right="7702"/>
+@@ 356 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 367 1
+<w:ind w:left="0" w:right="7795"/>
+@@ 371 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 382 1
+<w:ind w:left="0" w:right="7464"/>
+@@ 386 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 397 1
+<w:ind w:left="0" w:right="7133"/>
+@@ 401 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 412 1
+<w:ind w:left="0" w:right="6802"/>
+@@ 416 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 427 1
+<w:ind w:left="0" w:right="7441"/>
+@@ 431 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 436 1
+<w:t xml:space="preserve">eeeeeennnn</w:t>
+@@ 442 1
+<w:ind w:left="0" w:right="7112"/>
+@@ 446 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 451 1
+<w:t xml:space="preserve">eeeeeennnnnnn</w:t>
+@@ 457 1
+<w:ind w:left="0" w:right="7944"/>
+@@ 461 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 472 1
+<w:ind w:left="0" w:right="7734"/>
+@@ 476 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 487 1
+<w:ind w:left="0" w:right="7384"/>
+@@ 491 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 502 1
+<w:ind w:left="0" w:right="7241"/>
+@@ 506 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 517 1
+<w:ind w:left="0" w:right="7816"/>
+@@ 521 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 532 1
+<w:ind w:left="0" w:right="7658"/>
+@@ 536 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 547 1
+<w:ind w:left="0" w:right="7720"/>
+@@ 551 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 562 1
+<w:ind w:left="0" w:right="7354"/>
+@@ 566 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 577 1
+<w:ind w:left="0" w:right="2602"/>
+@@ 581 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 586 1
+<w:t xml:space="preserve">aaaaaaooooooooooooooooooooooooooooooooooooooooooo</w:t>
+@@ 592 1
+<w:ind w:left="0" w:right="5482"/>
+@@ 596 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 601 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaooooooooooooo</w:t>
+@@ 607 1
+<w:ind w:left="0" w:right="7329"/>
+@@ 611 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 616 1
+<w:t xml:space="preserve">eeeeeennnn</w:t>
+@@ 622 1
+<w:ind w:left="0" w:right="6965"/>
+@@ 626 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 631 1
+<w:t xml:space="preserve">eeeeeennnnnnn</w:t>
+@@ 637 1
+<w:ind w:left="0" w:right="6724"/>
+@@ 641 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 646 1
+<w:t xml:space="preserve">sssssstttttttttttttttt</w:t>
+@@ 652 1
+<w:ind w:left="0" w:right="6492"/>
+@@ 656 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 661 1
+<w:t xml:space="preserve">ssssssttttttttttttttttttt</w:t>
+@@ 667 1
+<w:ind w:left="0" w:right="7266"/>
+@@ 671 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 676 1
+<w:t xml:space="preserve">MMMMMMi</w:t>
+@@ 682 1
+<w:ind w:left="0" w:right="7107"/>
+@@ 686 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 691 1
+<w:t xml:space="preserve">MMMMMMiiii</w:t>
+@@ 697 1
+<w:ind w:left="0" w:right="5294"/>
+@@ 701 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 706 1
+<w:t xml:space="preserve">000000...........................................</w:t>
+@@ 712 1
+<w:ind w:left="0" w:right="5119"/>
+@@ 716 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 721 1
+<w:t xml:space="preserve">000000..............................................</w:t>
+@@ 727 1
+<w:ind w:left="0" w:right="7682"/>
+@@ 731 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 742 1
+<w:ind w:left="0" w:right="7300"/>
+@@ 746 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 757 1
+<w:ind w:left="0" w:right="6916"/>
+@@ 761 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 772 1
+<w:ind w:left="0" w:right="6534"/>
+@@ 776 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 787 1
+<w:ind w:left="0" w:right="7655"/>
+@@ 791 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 802 1
+<w:ind w:left="0" w:right="7273"/>
+@@ 806 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 817 1
+<w:ind w:left="0" w:right="7612"/>
+@@ 821 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 826 1
+<w:t xml:space="preserve">sssssstttt</w:t>
+@@ 832 1
+<w:ind w:left="0" w:right="7369"/>
+@@ 836 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 841 1
+<w:t xml:space="preserve">ssssssttttttt</w:t>
+@@ 847 1
+<w:ind w:left="0" w:right="7041"/>
+@@ 851 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 856 1
+<w:t xml:space="preserve">MMMMMMiiii</w:t>
+@@ 862 1
+<w:ind w:left="0" w:right="6874"/>
+@@ 866 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 871 1
+<w:t xml:space="preserve">MMMMMMiiiiiii</w:t>
+@@ 877 1
+<w:ind w:left="0" w:right="7707"/>
+@@ 881 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 886 1
+<w:t xml:space="preserve">000000.</w:t>
+@@ 892 1
+<w:ind w:left="0" w:right="7524"/>
+@@ 896 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 901 1
+<w:t xml:space="preserve">000000....</w:t>
+@@ 907 1
+<w:ind w:left="0" w:right="7383"/>
+@@ 911 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 922 1
+<w:ind w:left="0" w:right="6861"/>
+@@ 926 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 937 1
+<w:ind w:left="0" w:right="6338"/>
+@@ 941 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 952 1
+<w:ind w:left="0" w:right="5816"/>
+@@ 956 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 967 1
+<w:ind w:left="0" w:right="6826"/>
+@@ 971 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 976 1
+<w:t xml:space="preserve">eeeeeennnn</w:t>
+@@ 982 1
+<w:ind w:left="0" w:right="6306"/>
+@@ 986 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 997 1
+<w:ind w:left="0" w:right="6956"/>
+@@ 1001 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 1012 1
+<w:ind w:left="0" w:right="5298"/>
+@@ 1016 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 1021 1
+<w:t xml:space="preserve">sssssstttttttttttttttttttttt</w:t>
+@@ 1027 1
+<w:ind w:left="0" w:right="6054"/>
+@@ 1031 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 1042 1
+<w:ind w:left="0" w:right="4918"/>
+@@ 1046 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 1051 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 1057 1
+<w:ind w:left="0" w:right="6418"/>
+@@ 1061 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 1066 1
+<w:t xml:space="preserve">000000.............</w:t>
+@@ 1072 1
+<w:ind w:left="0" w:right="6168"/>
+@@ 1076 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 1081 1
+<w:t xml:space="preserve">000000................</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 109.65 11.04 aaaaaa
+l 94.7 = 89.33 = o
+l 108.14 = 123.83 = aaaaaaooo
+l 121.58 = 89.33 = o
+l 135.02 = 142.39 = aaaaaaooooooo
+l 148.46 = 156.29 = aaaaaaoooooooooo
+l 161.9 = 129.09 = eeeeeennnn
+l 175.34 = 142.88 = eeeeeennnnnnn
+l 188.66 = 117.21 = sssssstttt
+l 202.1 = 126.07 = ssssssttttttt
+l 215.54 = 131.74 = MMMMMMi
+l 228.98 = 137.72 = MMMMMMiiii
+l 242.42 = 126.58 = 000000.......
+l 255.86 = 133.29 = 000000..........
+l 269.33 = 112.73 = aaaaaa
+l 282.77 = 89.88 = o
+l 296.21 = 128.71 = aaaaaaooo
+l 309.65 = 89.88 = o
+l 322.97 = 144.41 = aaaaaaoooooo
+l 336.41 = 89.88 = o
+l 349.85 = 443.71 = aaaaaaaaaaaaaooooooooooooooooooooooooooooooooooooooooooooooooooooooooo
+l 363.29 = 89.88 = o
+l 376.73 = 134.7 = eeeeeennnn
+l 390.17 = 150.3 = eeeeeennnnnnn
+l 403.61 = 180.91 = sssssstttttttttttttttttttttt
+l 417.05 = 190.86 = ssssssttttttttttttttttttttttttt
+l 430.49 = 137.55 = MMMMMMi
+l 443.95 = 144.37 = MMMMMMiiii
+l 457.27 = 117.11 = 000000.
+l 470.71 = 124.52 = 000000....
+l 484.15 = 114.23 = aaaaaa
+l 497.59 = 90.1 = o
+l 511.03 = 130.95 = aaaaaaooo
+l 524.47 = 90.1 = o
+l 537.91 = 152.98 = aaaaaaooooooo
+l 551.35 = 169.5 = aaaaaaoooooooooo
+l 564.79 = 137.38 = eeeeeennnn
+l 578.23 = 153.8 = eeeeeennnnnnn
+l 591.55 = 112.72 = sssssst
+l 604.99 = 123.08 = sssssstttt
+l 618.46 = 140.16 = MMMMMMi
+l 631.9 = 147.37 = MMMMMMiiii
+l 645.34 = 118.64 = 000000.
+l 658.78 = 126.56 = 000000....
+l 672.22 = 117.37 = aaaaaa
+l 685.66 = 90.66 = o
+l 699.1 = 135.97 = aaaaaaooo
+l 712.54 = 90.66 = o
+l 725.86 = 379.31 = aaaaaaooooooooooooooooooooooooooooooooooooooooooo
+l 739.3 = 235.6 = aaaaaaaaaaaaaooooooooooooo
+l 752.74 = 142.96 = eeeeeennnn
+l 766.18 = 161.08 = eeeeeennnnnnn
+page 595.32 841.92
+l 81.24 = 173.62 = sssssstttttttttttttttt
+l 94.7 = 185.15 = ssssssttttttttttttttttttt
+l 108.14 = 146.15 = MMMMMMi
+l 121.58 = 154.08 = MMMMMMiiii
+l 135.02 = 241.64 = 000000..........................................
+l 148.46 = 87.16 = .
+l 161.9 = 250.39 = 000000.............................................
+l 175.34 = 87.16 = .
+l 188.66 = 118.84 = aaaaaa
+l 202.1 = 90.88 = o
+l 215.54 = 138.22 = aaaaaaooo
+l 228.98 = 90.88 = o
+l 242.42 = 163.62 = aaaaaaooooooo
+l 255.86 = 182.79 = aaaaaaoooooooooo
+l 269.33 = 126.59 = eeeeeen
+l 282.77 = 145.64 = eeeeeennnn
+l 296.21 = 129.22 = sssssstttt
+l 309.65 = 141.42 = ssssssttttttt
+l 322.97 = 157.32 = MMMMMMiiii
+l 336.41 = 165.57 = MMMMMMiiiiiii
+l 349.85 = 123.96 = 000000.
+l 363.29 = 133.04 = 000000....
+l 376.73 = 131.43 = aaaaaa
+l 390.17 = 93.1 = o
+l 403.61 = 157.9 = aaaaaaooo
+l 417.05 = 93.1 = o
+l 430.49 = 192.71 = aaaaaaooooooo
+l 443.95 = 218.84 = aaaaaaoooooooooo
+l 457.27 = 167.85 = eeeeeennnn
+l 470.71 = 193.79 = eeeeeennnnnnn
+l 484.15 = 162.03 = ssssssttttttt
+l 497.59 = 244.89 = sssssstttttttttttttttttttttt
+l 511.03 = 206.62 = MMMMMMiiiiiiiiii
+l 524.47 = 263.44 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiiii
+l 537.91 = 188.16 = 000000.............
+l 551.35 = 200.64 = 000000................
+
+=== ew-spacing
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ew-scale-arial
+@@ 7 1
+<w:ind w:left="0" w:right="7677"/>
+@@ 12 1
+<w:spacing w:val="-4"/>
+@@ 22 1
+<w:ind w:left="0" w:right="7322"/>
+@@ 27 1
+<w:spacing w:val="-4"/>
+@@ 37 1
+<w:ind w:left="0" w:right="811"/>
+@@ 42 1
+<w:spacing w:val="-4"/>
+@@ 46 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaoooooooooooooooooooooooooooooooooooooooooooooooooooo</w:t>
+@@ 52 1
+<w:ind w:left="0" w:right="2823"/>
+@@ 57 1
+<w:spacing w:val="-4"/>
+@@ 61 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaoooooooooooooooooooooooooooo</w:t>
+@@ 67 1
+<w:ind w:left="0" w:right="811"/>
+@@ 72 1
+<w:spacing w:val="-4"/>
+@@ 76 1
+<w:t xml:space="preserve">eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 82 1
+<w:ind w:left="0" w:right="2823"/>
+@@ 87 1
+<w:spacing w:val="-4"/>
+@@ 91 1
+<w:t xml:space="preserve">eeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 97 1
+<w:ind w:left="0" w:right="5470"/>
+@@ 102 1
+<w:spacing w:val="-4"/>
+@@ 106 1
+<w:t xml:space="preserve">sssssssssssssssssssstttttttttttttttt</w:t>
+@@ 112 1
+<w:ind w:left="0" w:right="4728"/>
+@@ 117 1
+<w:spacing w:val="-4"/>
+@@ 121 1
+<w:t xml:space="preserve">ssssssssssssssssssssssssssstttttttttttttttt</w:t>
+@@ 127 1
+<w:ind w:left="0" w:right="2989"/>
+@@ 132 1
+<w:spacing w:val="-4"/>
+@@ 136 1
+<w:t xml:space="preserve">MMMMMMMMMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 142 1
+<w:ind w:left="0" w:right="2542"/>
+@@ 147 1
+<w:spacing w:val="-4"/>
+@@ 151 1
+<w:t xml:space="preserve">MMMMMMMMMMMMMMMMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 157 1
+<w:ind w:left="0" w:right="3995"/>
+@@ 162 1
+<w:spacing w:val="-4"/>
+@@ 166 1
+<w:t xml:space="preserve">0000000000000....................................................</w:t>
+@@ 172 1
+<w:ind w:left="0" w:right="3852"/>
+@@ 177 1
+<w:spacing w:val="-4"/>
+@@ 181 1
+<w:t xml:space="preserve">00000000000000000000........................................</w:t>
+@@ 187 1
+<w:ind w:left="0" w:right="7670"/>
+@@ 192 1
+<w:spacing w:val="-3"/>
+@@ 202 1
+<w:ind w:left="0" w:right="7312"/>
+@@ 207 1
+<w:spacing w:val="-3"/>
+@@ 217 1
+<w:ind w:left="0" w:right="4804"/>
+@@ 222 1
+<w:spacing w:val="-3"/>
+@@ 226 1
+<w:t xml:space="preserve">aaaaaaooooooooooooooooooooooooo</w:t>
+@@ 232 1
+<w:ind w:left="0" w:right="1104"/>
+@@ 237 1
+<w:spacing w:val="-3"/>
+@@ 241 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaooooooooooooooooooooooooooooooooooooooooooooooooo</w:t>
+@@ 247 1
+<w:ind w:left="0" w:right="4804"/>
+@@ 252 1
+<w:spacing w:val="-3"/>
+@@ 256 1
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 262 1
+<w:ind w:left="0" w:right="1104"/>
+@@ 267 1
+<w:spacing w:val="-3"/>
+@@ 271 1
+<w:t xml:space="preserve">eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 277 1
+<w:ind w:left="0" w:right="6932"/>
+@@ 282 1
+<w:spacing w:val="-3"/>
+@@ 286 1
+<w:t xml:space="preserve">sssssstttttttttttttttt</w:t>
+@@ 292 1
+<w:ind w:left="0" w:right="5537"/>
+@@ 297 1
+<w:spacing w:val="-3"/>
+@@ 301 1
+<w:t xml:space="preserve">sssssstttttttttttttttttttttttttttttttttttttttt</w:t>
+@@ 307 1
+<w:ind w:left="0" w:right="6826"/>
+@@ 312 1
+<w:spacing w:val="-3"/>
+@@ 316 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiii</w:t>
+@@ 322 1
+<w:ind w:left="0" w:right="5312"/>
+@@ 327 1
+<w:spacing w:val="-3"/>
+@@ 331 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 337 1
+<w:ind w:left="0" w:right="7381"/>
+@@ 342 1
+<w:spacing w:val="-3"/>
+@@ 346 1
+<w:t xml:space="preserve">000000.......</w:t>
+@@ 352 1
+<w:ind w:left="0" w:right="5986"/>
+@@ 357 1
+<w:spacing w:val="-3"/>
+@@ 361 1
+<w:t xml:space="preserve">000000...............................</w:t>
+@@ 367 1
+<w:ind w:left="0" w:right="7656"/>
+@@ 372 1
+<w:spacing w:val="-1"/>
+@@ 382 1
+<w:ind w:left="0" w:right="7292"/>
+@@ 387 1
+<w:spacing w:val="-1"/>
+@@ 397 1
+<w:ind w:left="0" w:right="4378"/>
+@@ 402 1
+<w:spacing w:val="-1"/>
+@@ 406 1
+<w:t xml:space="preserve">aaaaaaoooooooooooooooooooooooooooo</w:t>
+@@ 412 1
+<w:ind w:left="0" w:right="6441"/>
+@@ 417 1
+<w:spacing w:val="-1"/>
+@@ 421 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaoooo</w:t>
+@@ 427 1
+<w:ind w:left="0" w:right="4378"/>
+@@ 432 1
+<w:spacing w:val="-1"/>
+@@ 436 1
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 442 1
+<w:ind w:left="0" w:right="6441"/>
+@@ 447 1
+<w:spacing w:val="-1"/>
+@@ 451 1
+<w:t xml:space="preserve">eeeeeeeeeeeeennnn</w:t>
+@@ 457 1
+<w:ind w:left="0" w:right="4904"/>
+@@ 462 1
+<w:spacing w:val="-1"/>
+@@ 466 1
+<w:t xml:space="preserve">ssssssttttttttttttttttttttttttttttttttttttttttttttttttt</w:t>
+@@ 472 1
+<w:ind w:left="0" w:right="4141"/>
+@@ 477 1
+<w:spacing w:val="-1"/>
+@@ 481 1
+<w:t xml:space="preserve">sssssssssssssttttttttttttttttttttttttttttttttttttttttttttttttt</w:t>
+@@ 487 1
+<w:ind w:left="0" w:right="5639"/>
+@@ 492 1
+<w:spacing w:val="-1"/>
+@@ 496 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 502 1
+<w:ind w:left="0" w:right="3645"/>
+@@ 507 1
+<w:spacing w:val="-1"/>
+@@ 511 1
+<w:t xml:space="preserve">MMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 517 1
+<w:ind w:left="0" w:right="5371"/>
+@@ 522 1
+<w:spacing w:val="-1"/>
+@@ 526 1
+<w:t xml:space="preserve">000000........................................</w:t>
+@@ 532 1
+<w:ind w:left="0" w:right="5243"/>
+@@ 537 1
+<w:spacing w:val="-1"/>
+@@ 541 1
+<w:t xml:space="preserve">0000000000000............................</w:t>
+@@ 547 1
+<w:ind w:left="0" w:right="7642"/>
+@@ 552 1
+<w:spacing w:val="1"/>
+@@ 562 1
+<w:ind w:left="0" w:right="7272"/>
+@@ 567 1
+<w:spacing w:val="1"/>
+@@ 577 1
+<w:ind w:left="0" w:right="486"/>
+@@ 582 1
+<w:spacing w:val="1"/>
+@@ 586 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaoooooooooooooooooooooooooooooooooooooooooooooooooooo</w:t>
+@@ 592 1
+<w:ind w:left="0" w:right="2583"/>
+@@ 597 1
+<w:spacing w:val="1"/>
+@@ 601 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaaaaaaaaoooooooooooooooooooooooooooo</w:t>
+@@ 607 1
+<w:ind w:left="0" w:right="486"/>
+@@ 612 1
+<w:spacing w:val="1"/>
+@@ 616 1
+<w:t xml:space="preserve">eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 622 1
+<w:ind w:left="0" w:right="2583"/>
+@@ 627 1
+<w:spacing w:val="1"/>
+@@ 631 1
+<w:t xml:space="preserve">eeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 637 1
+<w:ind w:left="0" w:right="5290"/>
+@@ 642 1
+<w:spacing w:val="1"/>
+@@ 646 1
+<w:t xml:space="preserve">sssssssssssssssssssstttttttttttttttt</w:t>
+@@ 652 1
+<w:ind w:left="0" w:right="4513"/>
+@@ 657 1
+<w:spacing w:val="1"/>
+@@ 661 1
+<w:t xml:space="preserve">ssssssssssssssssssssssssssstttttttttttttttt</w:t>
+@@ 667 1
+<w:ind w:left="0" w:right="2674"/>
+@@ 672 1
+<w:spacing w:val="1"/>
+@@ 676 1
+<w:t xml:space="preserve">MMMMMMMMMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 682 1
+<w:ind w:left="0" w:right="2282"/>
+@@ 687 1
+<w:spacing w:val="1"/>
+@@ 691 1
+<w:t xml:space="preserve">MMMMMMMMMMMMMMMMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 697 1
+<w:ind w:left="0" w:right="3670"/>
+@@ 702 1
+<w:spacing w:val="1"/>
+@@ 706 1
+<w:t xml:space="preserve">0000000000000....................................................</w:t>
+@@ 712 1
+<w:ind w:left="0" w:right="3552"/>
+@@ 717 1
+<w:spacing w:val="1"/>
+@@ 721 0
+<w:t xml:space="preserve">00000000000000000000........................................</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="7635"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 913 9
+<w:ind w:left="0" w:right="7262"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 928 9
+<w:ind w:left="0" w:right="4649"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1078 3
+<w:t xml:space="preserve">aaaaaaooooooooooooooooooooooooo</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="794"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1078 3
+<w:t xml:space="preserve">aaaaaaaaaaaaaooooooooooooooooooooooooooooooooooooooooooooooooo</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="4649"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1078 3
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="794"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1078 3
+<w:t xml:space="preserve">eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="6822"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1078 3
+@+ 106 6
+<w:ind w:left="0" w:right="5307"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1078 3
+<w:t xml:space="preserve">sssssstttttttttttttttttttttttttttttttttttttttt</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="6731"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1048 9
+<w:ind w:left="0" w:right="5052"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1078 3
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="7316"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 1078 3
+@@ 727 1
+<w:ind w:left="0" w:right="5801"/>
+@@ 732 1
+<w:spacing w:val="2"/>
+@@ 736 0
+<w:t xml:space="preserve">000000...............................</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="7621"/>
+@+ 1073 4
+<w:spacing w:val="4"/>
+@+ 1078 3
+@@ 742 1
+<w:ind w:left="0" w:right="7242"/>
+@@ 747 1
+<w:spacing w:val="4"/>
+@@ 757 1
+<w:ind w:left="0" w:right="4208"/>
+@@ 762 1
+<w:spacing w:val="4"/>
+@@ 766 1
+<w:t xml:space="preserve">aaaaaaoooooooooooooooooooooooooooo</w:t>
+@@ 772 1
+<w:ind w:left="0" w:right="6356"/>
+@@ 777 1
+<w:spacing w:val="4"/>
+@@ 781 1
+<w:t xml:space="preserve">aaaaaaaaaaaaaoooo</w:t>
+@@ 787 1
+<w:ind w:left="0" w:right="4208"/>
+@@ 792 1
+<w:spacing w:val="4"/>
+@@ 796 1
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 802 1
+<w:ind w:left="0" w:right="6356"/>
+@@ 807 1
+<w:spacing w:val="4"/>
+@@ 811 1
+<w:t xml:space="preserve">eeeeeeeeeeeeennnn</w:t>
+@@ 817 1
+<w:ind w:left="0" w:right="4629"/>
+@@ 822 1
+<w:spacing w:val="4"/>
+@@ 826 1
+<w:t xml:space="preserve">ssssssttttttttttttttttttttttttttttttttttttttttttttttttt</w:t>
+@@ 832 1
+<w:ind w:left="0" w:right="3831"/>
+@@ 837 1
+<w:spacing w:val="4"/>
+@@ 841 1
+<w:t xml:space="preserve">sssssssssssssttttttttttttttttttttttttttttttttttttttttttttttttt</w:t>
+@@ 847 1
+<w:ind w:left="0" w:right="5424"/>
+@@ 852 1
+<w:spacing w:val="4"/>
+@@ 856 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 862 1
+<w:ind w:left="0" w:right="3320"/>
+@@ 867 1
+<w:spacing w:val="4"/>
+@@ 871 1
+<w:t xml:space="preserve">MMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 877 1
+<w:ind w:left="0" w:right="5141"/>
+@@ 882 1
+<w:spacing w:val="4"/>
+@@ 886 1
+<w:t xml:space="preserve">000000........................................</w:t>
+@@ 892 1
+<w:ind w:left="0" w:right="5038"/>
+@@ 897 1
+<w:spacing w:val="4"/>
+@@ 901 0
+<w:t xml:space="preserve">0000000000000............................</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="7627"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 552 10
+<w:ind w:left="0" w:right="7251"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 567 10
+<w:ind w:left="0" w:right="6120"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 582 10
+<w:ind w:left="0" w:right="3485"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 597 10
+<w:ind w:left="0" w:right="6120"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 612 10
+<w:ind w:left="0" w:right="3485"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 627 10
+<w:ind w:left="0" w:right="7401"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 642 10
+<w:ind w:left="0" w:right="7034"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 657 10
+<w:ind w:left="0" w:right="6449"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 717 4
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiii</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="6304"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 672 10
+<w:ind w:left="0" w:right="7323"/>
+@+ 1073 4
+<w:spacing w:val="-3"/>
+@+ 717 4
+@@ 907 1
+<w:ind w:left="0" w:right="6956"/>
+@@ 912 1
+<w:spacing w:val="-3"/>
+<w:w w:val="105"/>
+@@ 916 0
+<w:t xml:space="preserve">000000.............</w:t>
+@+ 1067 5
+<w:ind w:left="0" w:right="7592"/>
+@+ 1073 4
+<w:spacing w:val="2"/>
+@+ 717 4
+@@ 922 1
+<w:ind w:left="0" w:right="7201"/>
+@@ 927 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 937 1
+<w:ind w:left="0" w:right="6025"/>
+@@ 942 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 946 1
+<w:t xml:space="preserve">aaaaaaooooooooooooo</w:t>
+@@ 952 1
+<w:ind w:left="0" w:right="3285"/>
+@@ 957 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 961 1
+<w:t xml:space="preserve">aaaaaaoooooooooooooooooooooooooooooooooo</w:t>
+@@ 967 1
+<w:ind w:left="0" w:right="6025"/>
+@@ 972 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 976 1
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnn</w:t>
+@@ 982 1
+<w:ind w:left="0" w:right="3285"/>
+@@ 987 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 991 1
+<w:t xml:space="preserve">eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</w:t>
+@@ 997 1
+<w:ind w:left="0" w:right="7336"/>
+@@ 1002 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 1012 1
+<w:ind w:left="0" w:right="6939"/>
+@@ 1017 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 1021 1
+<w:t xml:space="preserve">ssssssttttttttttttt</w:t>
+@@ 1027 1
+<w:ind w:left="0" w:right="6324"/>
+@@ 1032 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 1036 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiii</w:t>
+@@ 1042 1
+<w:ind w:left="0" w:right="6164"/>
+@@ 1047 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 1051 1
+<w:t xml:space="preserve">MMMMMMiiiiiiiiiiiiiiiiiiiiii</w:t>
+@@ 1057 1
+<w:ind w:left="0" w:right="7258"/>
+@@ 1062 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 1066 1
+<w:t xml:space="preserve">000000.......</w:t>
+@@ 1072 1
+<w:ind w:left="0" w:right="6861"/>
+@@ 1077 1
+<w:spacing w:val="2"/>
+<w:w w:val="105"/>
+@@ 1081 1
+<w:t xml:space="preserve">000000.............</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 120.31 11.04 aaaaaa
+l 93.86 = 90.83 = o
+l 106.46 = 138.13 = aaaaaaooo
+l 119.18 = 90.83 = o
+l 131.78 = 463.53 = aaaaaaaaaaaaaooooooooooooooooooooooooooooooooooooooooooooooooooo
+l 144.38 = 90.83 = o
+l 157.1 = 362.95 = aaaaaaaaaaaaaaaaaaaaooooooooooooooooooooooooooo
+l 169.7 = 90.83 = o
+l 182.42 = 463.18 = eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+l 195.02 = 90.48 = n
+l 207.62 = 362.59 = eeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnn
+l 220.34 = 90.48 = n
+l 232.94 = 234.03 = ssssssssssssssssssssttttttttttttttt
+l 245.66 = 88.1 = t
+l 258.26 = 271.21 = sssssssssssssssssssssssssssttttttttttttttt
+l 271.01 = 88.1 = t
+l 283.61 = 358.15 = MMMMMMMMMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 296.21 = 86.8 = i
+l 308.93 = 380.48 = MMMMMMMMMMMMMMMMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiii
+l 321.53 = 86.8 = i
+l 334.25 = 307.14 = 0000000000000...................................................
+l 346.85 = 87.21 = .
+l 359.45 = 314.34 = 00000000000000000000.......................................
+l 372.17 = 87.21 = .
+l 384.77 = 120.64 = aaaaaa
+l 397.49 = 90.83 = o
+l 410.09 = 138.68 = aaaaaaooo
+l 422.69 = 90.83 = o
+l 435.41 = 263.91 = aaaaaaoooooooooooooooooooooooo
+l 448.03 = 90.83 = o
+l 460.75 = 448.86 = aaaaaaaaaaaaaoooooooooooooooooooooooooooooooooooooooooooooooo
+l 473.35 = 90.83 = o
+l 485.95 = 263.55 = eeeeeennnnnnnnnnnnnnnnnnnnnnnn
+l 498.67 = 90.48 = n
+l 511.27 = 448.51 = eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+l 523.99 = 90.48 = n
+l 536.59 = 160.95 = ssssssttttttttttttttt
+l 549.31 = 88.1 = t
+l 561.91 = 230.71 = ssssssttttttttttttttttttttttttttttttttttttttt
+l 574.51 = 88.1 = t
+l 587.23 = 166.17 = MMMMMMiiiiiiiiiiii
+l 599.83 = 86.8 = i
+l 612.55 = 241.92 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 625.18 = 86.8 = i
+l 637.78 = 137.6 = 000000......
+l 650.5 = 87.21 = .
+l 663.1 = 207.36 = 000000..............................
+l 675.82 = 87.21 = .
+l 688.42 = 121.14 = aaaaaa
+l 701.02 = 90.83 = o
+l 713.74 = 139.43 = aaaaaaooo
+l 726.34 = 90.83 = o
+l 739.06 = 291.13 = aaaaaaoooooooooooooooooooooooooooo
+l 751.66 = 188.05 = aaaaaaaaaaaaaoooo
+l 764.26 = 290.78 = eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnn
+page 595.32 841.92
+l 81.12 = 187.7 = eeeeeeeeeeeeennnn
+l 93.86 = 265.21 = ssssssttttttttttttttttttttttttttttttttttttttttttttttttt
+l 106.46 = 303.36 = sssssssssssssttttttttttttttttttttttttttttttttttttttttttttttttt
+l 119.18 = 227.54 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 131.78 = 327.22 = MMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 144.38 = 241.01 = 000000........................................
+l 157.1 = 247.35 = 0000000000000............................
+l 169.7 = 121.49 = aaaaaa
+l 182.42 = 90.83 = o
+l 195.02 = 140.13 = aaaaaaooo
+l 207.62 = 90.83 = o
+l 220.34 = 479.28 = aaaaaaaaaaaaaooooooooooooooooooooooooooooooooooooooooooooooooooo
+l 232.94 = 90.83 = o
+l 245.66 = 374.46 = aaaaaaaaaaaaaaaaaaaaooooooooooooooooooooooooooo
+l 258.26 = 90.83 = o
+l 271.01 = 478.92 = eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+l 283.61 = 90.48 = n
+l 296.21 = 374.11 = eeeeeeeeeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnn
+l 308.93 = 90.48 = n
+l 321.53 = 242.63 = ssssssssssssssssssssttttttttttttttt
+l 334.25 = 88.1 = t
+l 346.85 = 281.38 = sssssssssssssssssssssssssssttttttttttttttt
+l 359.45 = 88.1 = t
+l 372.17 = 372.71 = MMMMMMMMMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 384.77 = 86.8 = i
+l 397.49 = 392.42 = MMMMMMMMMMMMMMMMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiii
+l 410.09 = 86.8 = i
+l 422.69 = 322.55 = 0000000000000...................................................
+l 435.41 = 87.21 = .
+l 448.03 = 328.37 = 00000000000000000000.......................................
+l 460.75 = 87.21 = .
+l 473.35 = 121.98 = aaaaaa
+l 485.95 = 90.83 = o
+l 498.67 = 140.63 = aaaaaaooo
+l 511.27 = 90.83 = o
+l 523.99 = 271.32 = aaaaaaoooooooooooooooooooooooo
+l 536.59 = 90.83 = o
+l 549.31 = 464.16 = aaaaaaaaaaaaaoooooooooooooooooooooooooooooooooooooooooooooooo
+l 561.91 = 90.83 = o
+l 574.51 = 270.96 = eeeeeennnnnnnnnnnnnnnnnnnnnnnn
+l 587.23 = 90.48 = n
+l 599.83 = 463.8 = eeeeeeeeeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+l 612.55 = 90.48 = n
+l 625.18 = 165.8 = ssssssttttttttttttttt
+l 637.78 = 88.1 = t
+l 650.5 = 241.29 = ssssssttttttttttttttttttttttttttttttttttttttt
+l 663.1 = 88.1 = t
+l 675.82 = 170.11 = MMMMMMiiiiiiiiiiii
+l 688.42 = 86.8 = i
+l 701.02 = 253.54 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 713.74 = 86.8 = i
+l 726.34 = 140.26 = 000000......
+l 739.06 = 87.21 = .
+l 751.66 = 215.75 = 000000..............................
+l 764.26 = 87.21 = .
+page 595.32 841.92
+l 81.12 = 122.4 = aaaaaa
+l 93.86 = 90.83 = o
+l 106.46 = 141.37 = aaaaaaooo
+l 119.18 = 90.83 = o
+l 131.78 = 298.98 = aaaaaaoooooooooooooooooooooooooooo
+l 144.38 = 191.79 = aaaaaaaaaaaaaoooo
+l 157.1 = 298.63 = eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnn
+l 169.7 = 191.44 = eeeeeeeeeeeeennnn
+l 182.42 = 277.83 = ssssssttttttttttttttttttttttttttttttttttttttttttttttttt
+l 195.02 = 317.61 = sssssssssssssttttttttttttttttttttttttttttttttttttttttttttttttt
+l 207.62 = 237.62 = MMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 220.34 = 343.17 = MMMMMMMMMMMMMiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+l 232.94 = 251.39 = 000000........................................
+l 245.66 = 256.65 = 0000000000000............................
+l 258.26 = 122.38 = aaaaaa
+l 271.01 = 91.11 = o
+l 283.61 = 141.27 = aaaaaaooo
+l 296.21 = 91.11 = o
+l 308.93 = 197.67 = aaaaaaoooooooooooo
+l 321.53 = 91.11 = o
+l 334.25 = 329.43 = aaaaaaooooooooooooooooooooooooooooooooo
+l 346.85 = 91.11 = o
+l 359.45 = 197.3 = eeeeeennnnnnnnnnnn
+l 372.17 = 90.74 = n
+l 384.77 = 329.06 = eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+l 397.49 = 90.74 = n
+l 410.09 = 140.42 = ssssssttttttt
+l 422.69 = 158.64 = ssssssttttttttttttt
+l 435.41 = 184.65 = MMMMMMiiiiiiiiiiiiiiiiii
+l 448.03 = 86.89 = i
+l 460.75 = 191.96 = MMMMMMiiiiiiiiiiiiiiiiiiiii
+l 473.35 = 86.89 = i
+l 485.95 = 143.33 = 000000.......
+l 498.67 = 161.67 = 000000.............
+l 511.27 = 123.53 = aaaaaa
+l 523.99 = 91.11 = o
+l 536.59 = 143.13 = aaaaaaooo
+l 549.31 = 91.11 = o
+l 561.91 = 201.84 = aaaaaaoooooooooooo
+l 574.51 = 91.11 = o
+l 587.23 = 338.69 = aaaaaaooooooooooooooooooooooooooooooooo
+l 599.83 = 91.11 = o
+l 612.55 = 201.47 = eeeeeennnnnnnnnnnn
+l 625.18 = 90.74 = n
+l 637.78 = 338.32 = eeeeeennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+l 650.5 = 90.74 = n
+l 663.1 = 143.33 = ssssssttttttt
+l 675.82 = 163.1 = ssssssttttttttttttt
+l 688.42 = 190.15 = MMMMMMiiiiiiiiiiiiiiiiii
+l 701.02 = 86.89 = i
+l 713.74 = 198.15 = MMMMMMiiiiiiiiiiiiiiiiiiiii
+l 726.34 = 86.89 = i
+l 739.06 = 146.22 = 000000.......
+l 751.66 = 165.98 = 000000.............

@@ -1,0 +1,579 @@
+uo-corpus 1
+
+=== tw-after-style-kept
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml < @styles.xml-3
+@@ 61 1
+<w:style w:type="table" w:customStyle="1" w:styleId="TCond">
+<w:name w:val="TCond"/>
+<w:basedOn w:val="TableNormal"/>
+<w:tblPr>
+<w:tblStyleRowBandSize w:val="1"/>
+</w:tblPr>
+<w:tblStylePr w:type="firstRow">
+<w:tcPr>
+<w:tcBorders>
+<w:bottom w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+</w:tcBorders>
+</w:tcPr>
+</w:tblStylePr>
+</w:style>\n
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < @document.xml-2
+@@ 5 5
+@@ 11 369
+<w:t xml:space="preserve">Antes Hxg</w:t>
+@@ 382 0
+<w:tbl>
+<w:tblPr>
+<w:tblStyle w:val="TableGrid"/>
+<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+<w:tblW w:w="9000" w:type="dxa"/>
+<w:jc w:val="center"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="3000"/>
+<w:gridCol w:w="3000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 383 5
+@@ 389 5
+<w:t xml:space="preserve">um 0 Hxg</w:t>
+@@ 396 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 397 5
+@@ 403 5
+<w:t xml:space="preserve">dois 0 Hxg</w:t>
+@@ 410 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 411 5
+@@ 417 5
+<w:t xml:space="preserve">tres 0 Hxg</w:t>
+@@ 424 0
+</w:tc>
+</w:tr>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 425 5
+@@ 431 5
+<w:t xml:space="preserve">um 1 Hxg</w:t>
+@@ 438 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 439 5
+@@ 445 5
+<w:t xml:space="preserve">dois 1 Hxg</w:t>
+@@ 452 0
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3000" w:type="dxa"/>
+</w:tcPr>
+@@ 453 5
+@@ 459 5
+<w:t xml:space="preserve">tres 1 Hxg</w:t>
+@@ 466 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 467 5
+@@ 473 5
+<w:t xml:space="preserve">Depois Hxg</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 94.34 78.02 427.65 = um0Hxgdois0Hxgtres0Hxg
+l 107.54 = = = um1Hxgdois1Hxgtres1Hxg
+l 120.62 85.1 141.29 = DepoisHxg
+o path 72.38 83.54 72.86 84.02
+o path = = = =
+o path 72.86 = 222.4 =
+o path 222.41 = 222.89 =
+o path 222.89 = 372.43 =
+o path 372.43 = 372.91 =
+o path 372.91 = 522.45 =
+o path 522.46 = 522.94 =
+o path = = = =
+o path 72.38 84.02 72.86 96.62
+o path 222.41 = 222.89 =
+o path 372.43 = 372.91 =
+o path 522.46 = 522.94 =
+o path 72.38 96.62 72.86 97.1
+@+ 9 6
+o path 72.38 97.1 72.86 109.82
+o path = 109.82 = 110.3
+@+ 8 2
+o path 222.41 97.1 222.89 109.82
+o path = 109.82 = 110.3
+o path 222.89 = 372.43 =
+o path 372.43 97.1 372.91 109.82
+o path = 109.82 = 110.3
+o path 372.91 = 522.45 =
+o path 522.46 97.1 522.94 109.82
+@+ 28 2
+
+=== tw-auto-tcw-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-after-style-kept
+@@ 12 3
+<w:tblW w:w="0" w:type="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 94.34 90.74 423.45 = um0Hxgdois0Hxgtres0Hxg
+l 107.54 = = = um1Hxgdois1Hxgtres1Hxg
+l 120.62 85.1 141.29 = DepoisHxg
+o path 85.1 83.54 85.58 84.02
+o path = = = =
+o path 85.58 = 226.72 =
+o path 226.73 = 227.21 =
+o path 227.21 = 368.35 =
+o path 368.35 = 368.83 =
+o path 368.83 = 509.85 =
+o path 509.86 = 510.34 =
+o path = = = =
+o path 85.1 84.02 85.58 96.62
+o path 226.73 = 227.21 =
+o path 368.35 = 368.83 =
+o path 509.86 = 510.34 =
+o path 85.1 96.62 85.58 97.1
+@+ 9 6
+o path 85.1 97.1 85.58 109.82
+o path = 109.82 = 110.3
+@+ 8 2
+o path 226.73 97.1 227.21 109.82
+o path = 109.82 = 110.3
+o path 227.21 = 368.35 =
+o path 368.35 97.1 368.83 109.82
+o path = 109.82 = 110.3
+o path 368.83 = 509.85 =
+o path 509.86 97.1 510.34 109.82
+@+ 28 2
+
+=== tw-auto-tcw
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-auto-tcw-style
+@@ 11 1
+@@ 13 0
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+--- !office = tw-auto-tcw-style
+
+=== tw-bd-before-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-after-style-kept
+@@ 11 2
+@@ 15 0
+<w:tblBorders>
+<w:top w:val="single" w:sz="12" w:space="0" w:color="FF0000"/>
+<w:left w:val="single" w:sz="12" w:space="0" w:color="FF0000"/>
+<w:bottom w:val="single" w:sz="12" w:space="0" w:color="FF0000"/>
+<w:right w:val="single" w:sz="12" w:space="0" w:color="FF0000"/>
+<w:insideH w:val="single" w:sz="12" w:space="0" w:color="FF0000"/>
+<w:insideV w:val="single" w:sz="12" w:space="0" w:color="FF0000"/>
+</w:tblBorders>
+@+ 11 2
+--- !office = tw-auto-tcw-style
+
+=== tw-bd-first-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-bd-before-style
+@@ 11 0
+<w:tblStyle w:val="TableGrid"/>
+@@ 21 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 95.3 78.02 427.65 = um0Hxgdois0Hxgtres0Hxg
+l 109.46 = = = um1Hxgdois1Hxgtres1Hxg
+l 123.62 85.1 141.29 = DepoisHxg
+o path 71.9 83.54 73.34 85.1 FF0000
+o path = = = 84.98 =
+o path 73.34 = 221.92 = =
+o path 221.93 84.98 223.37 85.1 =
+o path = 83.54 = 84.98 =
+o path 223.37 = 371.95 = =
+o path 371.95 84.98 373.39 85.1 =
+o path = 83.54 = 84.98 =
+o path 373.39 = 521.97 = =
+o path 521.98 = 523.42 85.1 =
+o path = = = 84.98 =
+o path 71.9 85.1 73.34 97.7 =
+o path 221.93 = 223.37 = =
+o path 371.95 = 373.39 = =
+o path 521.98 = 523.42 = =
+o path 71.9 97.7 73.34 99.26 =
+o path 73.34 = 221.92 99.14 =
+o path 221.93 = 223.37 99.26 =
+o path 223.37 = 371.95 99.14 =
+o path 371.95 = 373.39 99.26 =
+o path 373.39 = 521.97 99.14 =
+o path 521.98 = 523.42 99.26 =
+o path 71.9 99.26 73.34 111.86 =
+o path = 111.86 = 113.3 =
+o path = = = = =
+o path 73.34 = 221.92 = =
+o path 221.93 99.26 223.37 111.86 =
+o path = 111.86 = 113.3 =
+o path 223.37 = 371.95 = =
+o path 371.95 99.26 373.39 111.86 =
+o path = 111.86 = 113.3 =
+o path 373.39 = 521.97 = =
+o path 521.98 99.26 523.42 111.86 =
+@+ 30 2
+
+=== tw-bd-look
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-auto-tcw
+@@ 11 1
+<w:tblW w:w="9000" w:type="dxa"/>
+@@ 20 0
+<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+--- !office < tw-auto-tcw-style
+@@ 4 1
+l 94.34 90.74 440.37 = um0Hxgdois0Hxgtres0Hxg
+@@ 9 6
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+o path 235.61 = 385.15 =
+o path 385.15 = 385.63 =
+o path 385.63 = 535.17 =
+o path 535.18 = 535.66 =
+@@ 17 3
+o path 235.13 = 235.61 =
+o path 385.15 = 385.63 =
+o path 535.18 = 535.66 =
+@@ 21 6
+o path 85.58 = 235.12 =
+o path 235.13 = 235.61 =
+o path 235.61 = 385.15 =
+o path 385.15 = 385.63 =
+o path 385.63 = 535.17 =
+o path 535.18 = 535.66 =
+@@ 30 2
+o path 85.58 = 235.12 =
+o path 235.13 97.1 235.61 109.82
+@@ 33 2
+o path 235.61 = 385.15 =
+o path 385.15 97.1 385.63 109.82
+@@ 36 2
+o path 385.63 = 535.17 =
+o path 535.18 97.1 535.66 109.82
+
+=== tw-cellmar-before-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-bd-before-style
+@@ 12 9
+<w:tblCellMar>
+<w:left w:w="600" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+--- !office = tw-auto-tcw-style
+
+=== tw-grid-after
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-cellmar-before-style
+@@ 12 4
+--- !office = tw-auto-tcw-style
+
+=== tw-grid-first
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-bd-first-style
+@@ 13 9
+--- !office = tw-bd-look
+
+=== tw-ind-before-w
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-bd-look
+@@ 11 0
+<w:tblInd w:w="300" w:type="dxa"/>
+@@ 20 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 94.34 105.74 455.37 = um0Hxgdois0Hxgtres0Hxg
+l 107.54 = = = um1Hxgdois1Hxgtres1Hxg
+l 120.62 85.1 141.29 = DepoisHxg
+o path 100.1 83.54 100.58 84.02
+o path = = = =
+o path 100.58 = 250.12 =
+o path 250.13 = 250.61 =
+o path 250.61 = 400.15 =
+o path 400.15 = 400.63 =
+o path 400.63 = 550.17 =
+o path 550.18 = 550.66 =
+o path = = = =
+o path 100.1 84.02 100.58 96.62
+o path 250.13 = 250.61 =
+o path 400.15 = 400.63 =
+o path 550.18 = 550.66 =
+o path 100.1 96.62 100.58 97.1
+@+ 9 6
+o path 100.1 97.1 100.58 109.82
+o path = 109.82 = 110.3
+@+ 8 2
+o path 250.13 97.1 250.61 109.82
+o path = 109.82 = 110.3
+o path 250.61 = 400.15 =
+o path 400.15 97.1 400.63 109.82
+o path = 109.82 = 110.3
+o path 400.63 = 550.17 =
+o path 550.18 97.1 550.66 109.82
+@+ 28 2
+
+=== tw-layout-before-w
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-ind-before-w
+@@ 11 1
+<w:tblLayout w:type="fixed"/>
+--- !office = tw-bd-look
+
+=== tw-look-only
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-grid-first
+@@ 11 1
+--- !office < tw-ind-before-w
+@@ 4 36
+l 93.86 90.5 440.13 = um0Hxgdois0Hxgtres0Hxg
+l 106.46 = = = um1Hxgdois1Hxgtres1Hxg
+l 119.18 85.1 141.29 = DepoisHxg
+
+=== tw-missing-after
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-look-only
+@@ 12 0
+<w:tblStyle w:val="NaoExiste"/>
+--- !office = tw-look-only
+
+=== tw-tblp-before-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-grid-after
+@@ 11 1
+<w:tblpPr w:leftFromText="0" w:rightFromText="0" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="2000" w:tblpY="1"/>
+<w:tblW w:w="6000" w:type="dxa"/>
+--- !office = tw-auto-tcw-style
+
+=== tw-tblp-first-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-tblp-before-style
+@@ 11 0
+<w:tblStyle w:val="TableGrid"/>
+@@ 13 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 = 440.37 = DepoisHxgum0Hxgdois0Hxgtres0Hxg
+l 107.54 190.73 = = um1Hxgdois1Hxgtres1Hxg
+o path 185.09 83.54 185.57 84.02
+o path = = = =
+o path 185.57 = 285.05 =
+o path 285.05 = 285.53 =
+o path 285.53 = 385.27 =
+o path 385.27 = 385.75 =
+o path 385.75 = 485.13 =
+o path 485.14 = 485.62 =
+o path = = = =
+o path 185.09 84.02 185.57 96.74
+o path 285.05 = 285.53 =
+o path 385.27 = 385.75 =
+o path 485.14 = 485.62 =
+o path 185.09 96.74 185.57 97.22
+@+ 8 6
+o path 185.09 97.22 185.57 109.94
+o path = 109.94 = 110.42
+@+ 7 2
+o path 285.05 97.22 285.53 109.94
+o path = 109.94 = 110.42
+o path 285.53 = 385.27 =
+o path 385.27 97.22 385.75 109.94
+o path = 109.94 = 110.42
+o path 385.75 = 485.13 =
+o path 485.14 97.22 485.62 109.94
+@+ 27 2
+
+=== tw-tcond-after-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tw-missing-after
+@@ 12 1
+<w:tblStyle w:val="TCond"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 = 425.37 = um0Hxgdois0Hxgtres0Hxg
+l 109.46 = = = um1Hxgdois1Hxgtres1Hxg
+l 122.18 = 141.29 = DepoisHxg
+o path 79.7 96.14 225.04 99.14 FF0000
+o path 225.05 = 228.05 = =
+o path 228.05 = 370.39 = =
+o path 370.39 = 373.39 = =
+o path 373.39 = 515.73 = =
+
+=== tw-tcond-after-nolook
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-tcond-after-c14
+@@ 13 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.28 11.04 AntesHxg
+l 93.86 90.5 423.57 = um0Hxgdois0Hxgtres0Hxg
+l 109.46 = = = um1Hxgdois1Hxgtres1Hxg
+l 122.18 85.1 141.29 = DepoisHxg
+o path 85.1 96.14 226.84 99.14 FF0000
+o path 226.85 = 229.85 = =
+o path 229.85 = 368.71 = =
+o path 368.71 = 371.71 = =
+o path 371.71 = 510.33 = =
+
+=== tw-tcond-after
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tw-tcond-after-c14
+--- !office = tw-tcond-after-nolook
+
+=== tw-tcond-first-c14
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < tw-look-only
+@@ 11 0
+<w:tblStyle w:val="TCond"/>
+--- !office < tw-tcond-after-c14
+@@ 4 1
+l 93.86 = 434.73 = um0Hxgdois0Hxgtres0Hxg
+@@ 7 5
+o path 79.7 96.14 229.72 99.14 FF0000
+o path 229.73 = 232.73 = =
+o path 232.73 = 379.75 = =
+o path 379.75 = 382.75 = =
+o path 382.75 = 529.77 = =
+
+=== tw-tcond-first
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = tw-tcond-first-c14
+--- !office < tw-tcond-after-nolook
+@@ 4 1
+l 93.86 90.5 440.13 = um0Hxgdois0Hxgtres0Hxg
+@@ 7 5
+o path 85.1 96.14 235.12 99.14 FF0000
+o path 235.13 = 238.13 = =
+o path 238.13 = 385.15 = =
+o path 385.15 = 388.15 = =
+o path 388.15 = 535.17 = =
+
+=== tw-w-after-late-style
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-1
+--- word/styles.xml = tw-after-style-kept
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < tw-grid-first
+@@ 11 0
+<w:jc w:val="center"/>
+--- !office = tw-bd-look

@@ -1,0 +1,1485 @@
+uo-corpus 1
+
+=== undo-restore
+@ why Fill Down writes a number of 17 digits with 15
+@ ext xlsx
+--- [Content_Types].xml < @[Content_Types].xml-9
+@@ 5 4
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<fileVersion appName="xl" lastEdited="7" lowestEdited="7" rupBuild="27425"/>
+<workbookPr/>
+<sheets>
+<sheet name="Plan1" sheetId="1" r:id="rId1"/>
+</sheets>
+<calcPr calcId="191029" fullCalcOnLoad="1"/>
+</workbook>
+--- xl/_rels/workbook.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>
+--- xl/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<numFmts count="1">
+<numFmt numFmtId="164" formatCode="dd/mm/yyyy hh:mm"/>
+</numFmts>
+<fonts count="1">
+<font>
+<sz val="11"/>
+<name val="Calibri"/>
+</font>
+</fonts>
+<fills count="2">
+<fill>
+<patternFill patternType="none"/>
+</fill>
+<fill>
+<patternFill patternType="gray125"/>
+</fill>
+</fills>
+<borders count="1">
+<border>
+<left/>
+<right/>
+<top/>
+<bottom/>
+<diagonal/>
+</border>
+</borders>
+<cellStyleXfs count="1">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+</cellStyleXfs>
+<cellXfs count="9">
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" quotePrefix="1"/>
+<xf numFmtId="21" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+<xf numFmtId="11" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
+</cellXfs>
+<cellStyles count="1">
+<cellStyle name="Normal" xfId="0" builtinId="0"/>
+</cellStyles>
+</styleSheet>
+--- xl/worksheets/sheet1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetData>
+<row r="1">
+<c r="A1">
+<v>12345678901234567</v>
+</c>
+<c r="C1">
+<f>A7:A8*2</f>
+</c>
+</row>
+<row r="2">
+<c r="A2">
+<v>0.30000000000000004</v>
+</c>
+</row>
+<row r="3">
+<c r="A3">
+<v>0.3333333333333333</v>
+</c>
+<c r="C3">
+<f>SUM(A7,A8)</f>
+</c>
+</row>
+<row r="4">
+<c r="A4">
+<v>123456789.12345679</v>
+</c>
+</row>
+<row r="5">
+<c r="A5" s="1">
+<v>45672.123456789</v>
+</c>
+<c r="C5">
+<f t="array" ref="C5:C6">A7:A8*2</f>
+</c>
+</row>
+<row r="6">
+<c r="A6" s="4">
+<v>0.1234567891</v>
+</c>
+</row>
+<row r="7">
+<c r="A7" s="5">
+<v>1.23456789</v>
+</c>
+</row>
+<row r="8">
+<c r="A8" s="6">
+<v>0.12345678901234568</v>
+</c>
+<c r="C8">
+<f>A1*1</f>
+</c>
+</row>
+<row r="9">
+<c r="A9" t="inlineStr">
+<is>
+<t xml:space="preserve">123</t>
+</is>
+</c>
+</row>
+<row r="10">
+<c r="A10" s="3" t="inlineStr">
+<is>
+<t xml:space="preserve">00123</t>
+</is>
+</c>
+<c r="C10">
+<f>"x"&amp;A9</f>
+</c>
+</row>
+<row r="11">
+<c r="A11" s="2">
+<v>123</v>
+</c>
+</row>
+<row r="12">
+<c r="A12" t="inlineStr">
+<is>
+<t xml:space="preserve">1/2</t>
+</is>
+</c>
+<c r="C12">
+<f>ISTEXT(A11)</f>
+</c>
+</row>
+<row r="13">
+<c r="A13" t="inlineStr">
+<is>
+<t xml:space="preserve">=1+1</t>
+</is>
+</c>
+</row>
+<row r="14">
+<c r="A14" t="inlineStr">
+<is>
+<t xml:space="preserve">VERDADEIRO</t>
+</is>
+</c>
+</row>
+<row r="15">
+<c r="A15" t="inlineStr">
+<is>
+<t xml:space="preserve">#N/D</t>
+</is>
+</c>
+</row>
+<row r="16">
+<c r="A16" t="b">
+<v>1</v>
+</c>
+</row>
+<row r="17">
+<c r="A17" t="e">
+<v>#DIV/0!</v>
+</c>
+</row>
+<row r="18">
+<c r="A18">
+<v>1.2345678901234567e+21</v>
+</c>
+</row>
+<row r="19">
+<c r="A19" s="1">
+<v>45672</v>
+</c>
+</row>
+<row r="20">
+<c r="A20" t="inlineStr">
+<is>
+<t xml:space="preserve"> 42 </t>
+</is>
+</c>
+</row>
+<row r="21">
+<c r="A21" s="7">
+<v>45672.50000001</v>
+</c>
+</row>
+<row r="22">
+<c r="A22" s="8">
+<v>1.2345678901234567e-7</v>
+</c>
+</row>
+<row r="23">
+<c r="A23" t="inlineStr">
+<is>
+<t xml:space="preserve">12345678901234567890</t>
+</is>
+</c>
+</row>
+<row r="24">
+<c r="A24" t="inlineStr">
+<is>
+<t xml:space="preserve">1,5</t>
+</is>
+</c>
+</row>
+<row r="25">
+<c r="A25">
+<v>2.675</v>
+</c>
+</row>
+<row r="26">
+<c r="A26" t="inlineStr">
+<is>
+<t xml:space="preserve">50%</t>
+</is>
+</c>
+</row>
+</sheetData>
+</worksheet>
+--- !steps
+> open
+A1	1.2345678901234568e+16	f:	a:	t:1,23E+16
+A2	0.30000000000000004	f:	a:	t:0,3
+A3	0.3333333333333333	f:	a:	t:0,333333
+A4	123456789.12345679	f:	a:	t:1,23E+08
+A5	45672.123456789	f:	a:	t:########
+A6	0.1234567891	f:	a:	t:02:57:47
+A7	1.23456789	f:	a:	t:1,23
+A8	0.12345678901234568	f:	a:	t:12,35%
+A9	'123	f:	a:	t:123
+A10	'00123	f:	a:	t:00123
+A11	123	f:	a:	t:123
+A12	'1/2	f:	a:	t:1/2
+A13	'=1+1	f:	a:	t:=1+1
+A14	'VERDADEIRO	f:	a:	t:VERDADEIRO
+A15	'#N/D	f:	a:	t:#N/D
+A16	TRUE	f:	a:	t:########
+A17	#DIV/0!	f:	a:	t:#DIV/0!
+A18	1.2345678901234568e+21	f:	a:	t:1,23E+21
+A19	45672	f:	a:	t:########
+A20	' 42 	f:	a:	t: 42\s
+A21	45672.50000001	f:	a:	t:########
+A22	1.2345678901234566e-07	f:	a:	t:1,23E-07
+A23	'12345678901234567890	f:	a:	t:12345678901234567890
+A24	'1,5	f:	a:	t:1,5
+A25	2.675	f:	a:	t:2,675
+A26	'50%	f:	a:	t:50%
+C1	#VALUE!	f:=@A7:A8*2	a:	t:#VALOR!
+C3	1.3580246790123456	f:=SUM(A7,A8)	a:	t:1,358025
+C5	2.46913578	f:=A7:A8*2	a:C5:C6	t:2,469136
+C8	1.2345678901234568e+16	f:=A1*1	a:	t:1,23E+16
+C10	'x123	f:="x"&A9	a:	t:x123
+C12	FALSE	f:=ISTEXT(A11)	a:	t:FALSO
+C2		f:	a:	t:
+C6	0.24691357802469135	f:=A7:A8*2	a:C5:C6	t:0,246914
+@+ 1 35
+>? clearall	A1:C30
+A1
+A9
+> undo
+@+ 36 35
+>? clear	A1:C30
+@+ 72 38
+>? filldown	A1:A30
+A1	1.2345678901234568e+16
+A9	1.2345678901234568e+16
+> undo
+>? clearall	A1
+A1
+> undo
+>? clearall	A2
+A2
+> undo
+>? clearall	A5
+A5
+> undo
+>? clearall	A6
+A6
+> undo
+>? clearall	A9
+A9
+> undo
+>? clearall	A11
+A11
+> undo
+>? clearall	A12
+A12
+> undo
+>? clearall	A13
+A13
+> undo
+>? clearall	A14
+A14
+> undo
+>? clearall	A15
+A15
+> undo
+>? clearall	A20
+A20
+> undo
+>? clearall	A23
+A23
+> undo
+>? clearall	A24
+A24
+> undo
+>? clearall	A26
+A26
+> undo
+>? clearall	C1
+C1
+> undo
+
+=== clearall-c1-c2
+@ ext xlsx
+--- [Content_Types].xml < undo-restore
+@@ 8 0
+<Override PartName="/xl/metadata.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml"/>
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels < undo-restore
+@@ 5 0
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata" Target="metadata.xml"/>
+--- xl/styles.xml < undo-restore
+@@ 3 3
+@@ 32 1
+<cellXfs count="2">
+@@ 34 4
+@@ 39 3
+--- xl/worksheets/sheet1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheetData>
+<row r="1">
+<c r="A1">
+<v>1</v>
+</c>
+<c r="B1">
+<v>10</v>
+</c>
+<c r="C1" s="1">
+<f t="array" ref="C1:C2">A1:A2*2</f>
+</c>
+<c r="E1">
+<f t="array" ref="E1:E3">A1:A3+B1:B3</f>
+</c>
+<c r="G1" s="1">
+<v>7</v>
+</c>
+<c r="H1">
+<f>SUM(C1:C2)+SUM(E1:E3)</f>
+</c>
+<c r="K1" s="1" cm="1">
+<f t="array" ref="K1:K3">_xlfn.SEQUENCE(3)</f>
+</c>
+</row>
+<row r="2">
+<c r="A2">
+<v>2</v>
+</c>
+<c r="B2">
+<v>20</v>
+</c>
+<c r="C2" s="1">
+<v>4</v>
+</c>
+<c r="E2">
+<v>22</v>
+</c>
+<c r="G2" t="inlineStr">
+<is>
+<t>x</t>
+</is>
+</c>
+<c r="H2">
+<f>SUM(K1:K3)</f>
+</c>
+<c r="K2" s="1">
+<v>2</v>
+</c>
+</row>
+<row r="3">
+<c r="A3">
+<v>3</v>
+</c>
+<c r="B3">
+<v>30</v>
+</c>
+<c r="E3">
+<v>33</v>
+</c>
+<c r="H3">
+<f>SUM(O11:O13)</f>
+</c>
+<c r="K3" s="1">
+<v>3</v>
+</c>
+</row>
+<row r="4">
+<c r="A4">
+<v>4</v>
+</c>
+</row>
+<row r="10">
+<c r="M10">
+<v>2</v>
+</c>
+<c r="O10">
+<f>M10*3</f>
+</c>
+</row>
+<row r="11">
+<c r="N11">
+<v>1</v>
+</c>
+<c r="O11" s="1">
+<f t="dataTable" ref="O11:O13" dt2D="0" dtr="0" r1="M10"/>
+<v>3</v>
+</c>
+</row>
+<row r="12">
+<c r="N12">
+<v>2</v>
+</c>
+<c r="O12" s="1">
+<v>6</v>
+</c>
+</row>
+<row r="13">
+<c r="N13">
+<v>3</v>
+</c>
+<c r="O13" s="1">
+<v>9</v>
+</c>
+</row>
+</sheetData>
+</worksheet>
+--- xl/metadata.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<metadata xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray">
+<metadataTypes count="1">
+<metadataType name="XLDAPR" minSupportedVersion="120000" copy="1" pasteAll="1" pasteValues="1" merge="1" splitFirst="1" rowColShift="1" clearFormats="1" clearComments="1" assign="1" coerce="1" cellMeta="1"/>
+</metadataTypes>
+<futureMetadata name="XLDAPR" count="1">
+<bk>
+<extLst>
+<ext uri="{bdbb8cdc-fa1e-496e-a857-3c3f30c029c3}">
+<xda:dynamicArrayProperties fDynamic="1" fCollapsed="0"/>
+</ext>
+</extLst>
+</bk>
+</futureMetadata>
+<cellMetadata count="1">
+<bk>
+<rc t="1" v="0"/>
+</bk>
+</cellMetadata>
+</metadata>
+--- !steps
+> open
+A1	1	f:	a:	s:0
+A2	2	f:	a:	s:0
+A3	3	f:	a:	s:0
+B1	10	f:	a:	s:0
+C1	2	f:=A1:A2*2	a:C1:C2	s:1
+C2	4	f:=A1:A2*2	a:C1:C2	s:1
+D1		f:	a:	s:0
+E1	11	f:=A1:A3+B1:B3	a:E1:E3	s:0
+E2	22	f:=A1:A3+B1:B3	a:E1:E3	s:0
+E3	33	f:=A1:A3+B1:B3	a:E1:E3	s:0
+G1	7	f:	a:	s:1
+G2	'x	f:	a:	s:0
+H1	72	f:=SUM(C1:C2)+SUM(E1:E3)	a:	s:0
+H2	6	f:=SUM(K1:K3)	a:	s:0
+H3	18	f:=SUM(O11:O13)	a:	s:0
+K1	1	f:=SEQUENCE(3)	a:	s:1
+K2	2	a:	s:1
+K3	3	a:	s:1
+M10	2	f:	a:	s:0
+N11	1	f:	a:	s:0
+O10	6	f:=M10*3	a:	s:0
+O11	3	s:1
+O12	6	s:1
+O13	9	s:1
+> clearall	C1:C2
+C1		f:	a:	s:0
+C2		f:	a:	s:0
+H1	66	f:=SUM(C1:C2)+SUM(E1:E3)	a:	s:0
+> undo
+> redo
+
+=== clear-c1-c2
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-c1-c2
+@@ 26 3
+> clear	C1:C2
+C1		f:	a:	s:1
+C2		f:	a:	s:1
+
+=== clearformats-c1-c2
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clear-c1-c2
+@@ 26 4
+> clearformats	C1:C2
+C1	2	f:=A1:A2*2	a:C1:C2	s:0
+C2	4	f:=A1:A2*2	a:C1:C2	s:0
+
+=== clearall-c1-d4
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-c1-c2
+@@ 26 1
+> clearall	C1:D4
+
+=== clear-c1-d4
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clear-c1-c2
+@@ 26 1
+> clear	C1:D4
+
+=== clearformats-c1-d4
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearformats-c1-c2
+@@ 26 1
+> clearformats	C1:D4
+
+=== clearall-c1-e3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-c1-d4
+@@ 26 1
+> clearall	C1:E3
+@@ 29 1
+E1		f:	a:	s:0
+E2		f:	a:	s:0
+E3		f:	a:	s:0
+H1	0	f:=SUM(C1:C2)+SUM(E1:E3)	a:	s:0
+
+=== clear-c1-e3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-c1-e3
+@@ 26 3
+> clear	C1:E3
+C1		f:	a:	s:1
+C2		f:	a:	s:1
+
+=== clearformats-c1-e3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearformats-c1-d4
+@@ 26 1
+> clearformats	C1:E3
+
+=== clearall-a1-g3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-c1-e3
+@@ 26 1
+> clearall	A1:G3
+A1		f:	a:	s:0
+A2		f:	a:	s:0
+A3		f:	a:	s:0
+B1		f:	a:	s:0
+@@ 32 0
+G1		f:	a:	s:0
+G2		f:	a:	s:0
+
+=== clear-a1-g3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-a1-g3
+@@ 26 1
+> clear	A1:G3
+@@ 31 2
+C1		f:	a:	s:1
+C2		f:	a:	s:1
+@@ 36 1
+G1		f:	a:	s:1
+
+=== clearformats-a1-g3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearformats-c1-e3
+@@ 26 1
+> clearformats	A1:G3
+@@ 29 0
+G1	7	f:	a:	s:0
+
+=== clearall-k1-k3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearformats-a1-g3
+@@ 26 4
+> clearall	K1:K3
+H2	0	f:=SUM(K1:K3)	a:	s:0
+K1		f:	a:	s:0
+K2		a:	s:0
+K3		a:	s:0
+
+=== clear-k1-k3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-k1-k3
+@@ 26 1
+> clear	K1:K3
+@@ 28 3
+K1		f:	a:	s:1
+K2		a:	s:1
+K3		a:	s:1
+
+=== clearformats-k1-k3
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clear-k1-k3
+@@ 26 5
+> clearformats	K1:K3
+K1	1	f:=SEQUENCE(3)	a:	s:0
+K2	2	a:	s:0
+K3	3	a:	s:0
+
+=== clearall-j1-l4
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-k1-k3
+@@ 26 1
+> clearall	J1:L4
+
+=== clear-j1-l4
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clear-k1-k3
+@@ 26 1
+> clear	J1:L4
+
+=== clearformats-j1-l4
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearformats-k1-k3
+@@ 26 1
+> clearformats	J1:L4
+
+=== clearall-o11-o13
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearformats-j1-l4
+@@ 26 4
+> clearall	O11:O13
+H3	0	f:=SUM(O11:O13)	a:	s:0
+O11		s:0
+O12		s:0
+O13		s:0
+
+=== clear-o11-o13
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-o11-o13
+@@ 26 1
+> clear	O11:O13
+@@ 28 3
+O11		s:1
+O12		s:1
+O13		s:1
+
+=== clearformats-o11-o13
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clear-o11-o13
+@@ 26 5
+> clearformats	O11:O13
+O11	3	s:0
+O12	6	s:0
+O13	9	s:0
+
+=== clearall-m10-o13
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-o11-o13
+@@ 26 1
+> clearall	M10:O13
+@@ 28 0
+M10		f:	a:	s:0
+N11		f:	a:	s:0
+O10		f:	a:	s:0
+
+=== clear-m10-o13
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearall-m10-o13
+@@ 26 1
+> clear	M10:O13
+@@ 31 3
+O11		s:1
+O12		s:1
+O13		s:1
+
+=== clearformats-m10-o13
+@ ext xlsx
+--- [Content_Types].xml = clearall-c1-c2
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = undo-restore
+--- xl/_rels/workbook.xml.rels = clearall-c1-c2
+--- xl/styles.xml = clearall-c1-c2
+--- xl/worksheets/sheet1.xml = clearall-c1-c2
+--- xl/metadata.xml = clearall-c1-c2
+--- !steps < clearformats-o11-o13
+@@ 26 1
+> clearformats	M10:O13
+
+=== cycle-iter1
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml < undo-restore
+@@ 8 1
+<calcPr calcId="191029" iterate="1" iterateCount="1" iterateDelta="0.001"/>
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml < clearall-c1-c2
+@@ 3 1
+<fonts count="2">
+@@ 8 0
+<font>
+<b/>
+@+ 5 3
+@@ 31 1
+<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+--- xl/worksheets/sheet1.xml < clearall-c1-c2
+@@ 4 103
+--- !steps
+> open
+> set	E1	5
+> set	A1	=A1+1
+A1	1
+> set	C1	=C1+1
+A1	2
+C1	1
+> set	B1	=A1*10
+A1	3
+B1	30
+C1	2
+> set	D1	=D1+1+0*ALEATÓRIO()
+A1	4
+B1	40
+C1	3
+D1	1
+> set	F1	=E1*2
+A1	5
+B1	50
+C1	4
+D1	2
+F1	10
+> set	H1	=H1*0+E1+H1/1000
+A1	6
+B1	60
+C1	5
+D1	3
+H1	5
+> set	I1	=J1+1
+A1	7
+B1	70
+C1	6
+D1	4
+H1	5.005
+I1	1
+> set	J1	=I1+1
+A1	8
+B1	80
+C1	7
+D1	5
+H1	5.005005
+J1	2
+> set	Z1	1
+A1	9
+B1	90
+C1	8
+D1	6
+H1	5.005005005
+I1	3
+J1	4
+> set	Z1	1
+A1	10
+B1	100
+C1	9
+D1	7
+H1	5.005005005005
+I1	5
+J1	6
+> set	E1	6
+A1	11
+B1	110
+C1	10
+D1	8
+F1	12
+H1	6.005005005005005
+I1	7
+J1	8
+> calc	calc
+A1	12
+B1	120
+C1	11
+D1	9
+H1	6.006005005005005
+I1	9
+J1	10
+> calc	sheetcalc
+A1	13
+B1	130
+C1	12
+D1	10
+H1	6.006006005005005
+I1	11
+J1	12
+> calc	rangecalc|Z1
+A1	14
+B1	140
+C1	13
+D1	11
+H1	6.006006006005005
+I1	13
+J1	14
+> calc	rangecalc|A1
+A1	15
+B1	150
+C1	14
+D1	12
+H1	6.006006006006005
+I1	15
+J1	16
+> calc	full
+A1	16
+B1	160
+C1	15
+D1	13
+H1	6.006006006006006
+I1	17
+J1	18
+> calc	rebuild
+A1	17
+B1	170
+C1	16
+D1	14
+I1	19
+J1	20
+> set	Z2	=1+1
+A1	18
+B1	180
+C1	17
+D1	15
+I1	21
+J1	22
+> clear	Z1
+A1	19
+B1	190
+C1	18
+D1	16
+I1	23
+J1	24
+> set	Z1	2
+A1	20
+B1	200
+C1	19
+D1	17
+I1	25
+J1	26
+
+=== cycle-iter5
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml < cycle-iter1
+@@ 8 1
+<calcPr calcId="191029" iterate="1" iterateCount="5" iterateDelta="0.001"/>
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml = cycle-iter1
+--- xl/worksheets/sheet1.xml = cycle-iter1
+--- !steps
+> open
+> set	E1	5
+> set	A1	=A1+1
+A1	5
+> set	C1	=C1+1
+A1	10
+C1	5
+> set	B1	=A1*10
+A1	15
+B1	150
+C1	10
+> set	D1	=D1+1+0*ALEATÓRIO()
+A1	20
+B1	200
+C1	15
+D1	5
+> set	F1	=E1*2
+A1	25
+B1	250
+C1	20
+D1	10
+F1	10
+> set	H1	=H1*0+E1+H1/1000
+A1	30
+B1	300
+C1	25
+D1	15
+H1	5.005005005005
+> set	I1	=J1+1
+A1	35
+B1	350
+C1	30
+D1	20
+H1	5.005005005005005
+I1	1
+> set	J1	=I1+1
+A1	40
+B1	400
+C1	35
+D1	25
+I1	9
+J1	10
+> set	Z1	1
+A1	45
+B1	450
+C1	40
+D1	30
+I1	19
+J1	20
+> set	Z1	1
+A1	50
+B1	500
+C1	45
+D1	35
+I1	29
+J1	30
+> set	E1	6
+A1	55
+B1	550
+C1	50
+D1	40
+F1	12
+H1	6.006006006006005
+I1	39
+J1	40
+> calc	calc
+A1	60
+B1	600
+C1	55
+D1	45
+H1	6.006006006006006
+I1	49
+J1	50
+> calc	sheetcalc
+A1	65
+B1	650
+C1	60
+D1	50
+I1	59
+J1	60
+> calc	rangecalc|Z1
+A1	70
+B1	700
+C1	65
+D1	55
+I1	69
+J1	70
+> calc	rangecalc|A1
+A1	75
+B1	750
+C1	70
+D1	60
+I1	79
+J1	80
+> calc	full
+A1	80
+B1	800
+C1	75
+D1	65
+I1	89
+J1	90
+> calc	rebuild
+A1	85
+B1	850
+C1	80
+D1	70
+I1	99
+J1	100
+> set	Z2	=1+1
+A1	90
+B1	900
+C1	85
+D1	75
+I1	109
+J1	110
+> clear	Z1
+A1	95
+B1	950
+C1	90
+D1	80
+I1	119
+J1	120
+> set	Z1	2
+A1	100
+B1	1000
+C1	95
+D1	85
+I1	129
+J1	130
+
+=== cycle-converge100
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml < cycle-iter5
+@@ 8 1
+<calcPr calcId="191029" iterate="1" iterateCount="100" iterateDelta="0.001"/>
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml = cycle-iter1
+--- xl/worksheets/sheet1.xml = cycle-iter1
+--- !steps
+> open
+> set	A1	=B1/2+1
+A1	1
+> set	B1	=A1
+A1	1.9990234375
+B1	1.9990234375
+> set	C1	=A1*3
+A1	1.999755859375
+B1	1.999755859375
+C1	5.999267578125
+> set	Z1	1
+A1	1.9998779296875
+B1	1.9998779296875
+C1	5.9996337890625
+> calc	calc
+A1	1.99993896484375
+B1	1.99993896484375
+C1	5.99981689453125
+> set	Z1	2
+A1	1.999969482421875
+B1	1.999969482421875
+C1	5.999908447265625
+> calc	full
+A1	1.9999847412109375
+B1	1.9999847412109375
+C1	5.9999542236328125
+> set	Z1	3
+A1	1.9999923706054688
+B1	1.9999923706054688
+C1	5.999977111816406
+
+=== cycle-converge1
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = cycle-iter1
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml = cycle-iter1
+--- xl/worksheets/sheet1.xml = cycle-iter1
+--- !steps
+> open
+> set	A1	=B1/2+1
+A1	1
+> set	B1	=A1
+B1	1
+> set	C1	=A1*3
+A1	1.5
+B1	1.5
+C1	4.5
+> set	Z1	1
+A1	1.75
+B1	1.75
+C1	5.25
+> calc	calc
+A1	1.875
+B1	1.875
+C1	5.625
+> set	Z1	2
+A1	1.9375
+B1	1.9375
+C1	5.8125
+> calc	full
+A1	1.96875
+B1	1.96875
+C1	5.90625
+> set	Z1	3
+A1	1.984375
+B1	1.984375
+C1	5.953125
+
+=== cycle-lag1
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = cycle-iter1
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml = cycle-iter1
+--- xl/worksheets/sheet1.xml = cycle-iter1
+--- !steps
+> open
+> set	B2	=B2+1
+B2	1
+> set	A1	=B2*10
+A1	10
+B2	2
+> set	C3	=B2*10
+A1	20
+B2	3
+C3	30
+> set	A5	=A1+1
+A1	30
+B2	4
+C3	40
+A5	31
+> set	A4	=C3+1
+A1	40
+B2	5
+C3	50
+A4	51
+A5	41
+> set	Z1	1
+A1	50
+B2	6
+C3	60
+A4	61
+A5	51
+> set	Z1	2
+A1	60
+B2	7
+C3	70
+A4	71
+A5	61
+> calc	calc
+A1	70
+B2	8
+C3	80
+A4	81
+A5	71
+> calc	full
+A1	80
+B2	9
+C3	90
+A4	91
+A5	81
+
+=== cycle-lag5
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = cycle-iter5
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml = cycle-iter1
+--- xl/worksheets/sheet1.xml = cycle-iter1
+--- !steps
+> open
+> set	B2	=B2+1
+B2	5
+> set	A1	=B2*10
+A1	90
+B2	10
+> set	C3	=B2*10
+A1	140
+B2	15
+C3	150
+> set	A5	=A1+1
+A1	190
+B2	20
+C3	200
+A5	191
+> set	A4	=C3+1
+A1	240
+B2	25
+C3	250
+A4	251
+A5	241
+> set	Z1	1
+A1	290
+B2	30
+C3	300
+A4	301
+A5	291
+> set	Z1	2
+A1	340
+B2	35
+C3	350
+A4	351
+A5	341
+> calc	calc
+A1	390
+B2	40
+C3	400
+A4	401
+A5	391
+> calc	full
+A1	440
+B2	45
+C3	450
+A4	451
+A5	441
+
+=== cycle-noiter
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml < cycle-converge100
+@@ 8 1
+<calcPr calcId="191029"/>
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml = cycle-iter1
+--- xl/worksheets/sheet1.xml = cycle-iter1
+--- !steps
+> open
+> set	C2	5
+C2	5
+> set	A1	=A1+1
+A1	0
+> set	A2	=B2+1
+A2	1
+> set	B2	=A2+C2
+B2	0
+> set	D1	=A1+A2+100
+D1	0
+> set	Z1	1
+> calc	calc
+> calc	full
+> set	C2	6
+C2	6
+> set	Z1	2
+
+=== cycle-noiter2
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml = cycle-noiter
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml = cycle-iter1
+--- xl/worksheets/sheet1.xml = cycle-iter1
+--- !steps
+> open
+> set	E1	=A2*2
+E1	0
+> set	A2	5
+A2	5
+E1	10
+> set	A2	=B2+1
+A2	1
+E1	2
+> set	B2	=A2+1
+B2	0
+> set	F1	7
+F1	7
+> set	G1	=F1*2
+G1	14
+> set	H1	=E1+F1
+H1	0
+> set	I1	=B2*3
+I1	0
+> set	J1	=I1+F1
+J1	0
+> set	F1	8
+F1	8
+G1	16
+> calc	calc
+> calc	full
+> set	B2	3
+A2	4
+B2	3
+E1	8
+H1	16
+I1	9
+J1	17
+> set	F1	9
+F1	9
+G1	18
+H1	17
+J1	18
+> set	B2	=A2+1
+B2	0
+> set	F1	10
+F1	10
+G1	20
+> calc	full
+
+=== one-calculation
+@ ext xlsx
+--- [Content_Types].xml = undo-restore
+--- _rels/.rels = @.rels-5
+--- xl/workbook.xml < cycle-noiter
+@@ 8 1
+<calcPr calcId="191029" fullCalcOnLoad="1" iterate="1" iterateCount="1" iterateDelta="0.001"/>
+--- xl/_rels/workbook.xml.rels = undo-restore
+--- xl/styles.xml = cycle-iter1
+--- xl/worksheets/sheet1.xml < clearall-c1-c2
+@@ 6 1
+<f>A1+1</f>
+@@ 9 88
+<f>RAND()</f>
+@@ 98 4
+<c r="G1">
+<f>G1+1+0*RAND()</f>
+@@ 103 2
+<c r="K1">
+<f>SUM(C1:J10)</f>
+--- !steps
+> open
+> set	C1	5
+G1	+1
+> paste	C1	5\\r\\n5\\r\\n5\\r\\n5\\r\\n5\\r\\n5\\r\\n5\\r\\n5\\r\\n5\\r\\n5\\r\\n
+G1	+1
+> copy	C1:C10
+> paste	D1
+G1	+1
+> set	E1	=C1*2
+G1	+1
+> filldown	E1:E10
+G1	+1
+> clear	D1:D10
+G1	+1
+> clearall	E1:E10
+G1	+1
+> calc
+G1	+1
