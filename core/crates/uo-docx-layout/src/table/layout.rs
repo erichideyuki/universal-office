@@ -132,15 +132,26 @@ impl Tbl {
         (x0 + half(s.col), x1 - half(s.col + s.span))
     }
 
+    /// The grid lines where the cells of row `ri` begin and end (they follow each other).
+    pub(super) fn extent(&self, ri: usize) -> (f64, f64) {
+        let row = self.row_slots(ri);
+        (row.first().map_or(0.0, |s| s.col), row.last().map_or(0.0, |s| s.col + s.span))
+    }
+
     /// Grid line `g` in row `ri`, from the table's x.
     pub(super) fn col_x(&self, ri: usize, g: f64) -> f64 {
         js_at(&self.grid_x, jm::min(g, self.nc)) + self.row_shifts.get(ri).copied().unwrap_or(0.0)
     }
 
+    /// The border the cell names itself. `none` on a cell is no border of its own: the table's applies, also over the one of
+    /// a table style's part (`nil` is no border).
+    fn own_edge<'s>(&self, s: &'s Slot, side: Side) -> Option<&'s BorderSpec> {
+        s.tc.tc_borders.as_deref().and_then(|b| tc_side(b, side)).filter(|b| self.ts_borders || &*b.val != "none")
+    }
+
     /// `edge(s, side)` (table.ts:763).
     pub(super) fn edge<'s>(&'s self, s: &'s Slot, side: Side) -> Option<&'s BorderSpec> {
-        // (`none` on a cell is no border of its own: the table's applies, also over the one of a table style's part)
-        if let Some(own) = s.tc.tc_borders.as_deref().and_then(|b| tc_side(b, side)).filter(|b| self.ts_borders || &*b.val != "none") {
+        if let Some(own) = self.own_edge(s, side) {
             return Some(own);
         }
         let tb = self.row_tb.get(s.row).unwrap_or(&self.tbl_borders);
@@ -157,6 +168,20 @@ impl Tbl {
         } else {
             tb.inside_v.as_deref()
         }
+    }
+
+    /// The border of a cell where the page starts or ends at it: its own, or the outer one of the table (Word; corpus
+    /// tblbdrs/cut-thick).
+    pub(super) fn page_edge<'s>(&'s self, s: &'s Slot, side: Side) -> Option<&'s BorderSpec> {
+        self.own_edge(s, side).or_else(|| tbl_side(self.row_tb.get(s.row).unwrap_or(&self.tbl_borders), side))
+    }
+
+    /// The border of a cell of a table with cell spacing: its own, or one of the inside ones (the outer ones are the frame
+    /// around the cells; corpus tblbdrs/cut-spaced-rows).
+    fn spaced_edge<'s>(&'s self, s: &'s Slot, side: Side) -> Option<&'s BorderSpec> {
+        let tb = self.row_tb.get(s.row).unwrap_or(&self.tbl_borders);
+        let inside = if matches!(side, Side::Top | Side::Bottom) { tb.inside_h.as_deref() } else { tb.inside_v.as_deref() };
+        self.own_edge(s, side).or(inside)
     }
 
     /// `covering(ri, c0, c1)` (table.ts:774): the slots of row `ri` over columns `[c0, c1)`.
@@ -211,7 +236,7 @@ pub(crate) struct CellInfo {
 }
 
 /// One row's closure scope (`build`/`paintRow`/`split` of table.ts:1061–1227).
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub(crate) struct RowCtx {
     pub(super) tbl: Arc<Tbl>,
     pub(super) ri: usize,
@@ -219,6 +244,8 @@ pub(crate) struct RowCtx {
     pub(super) band_top: f64,
     pub(super) band_bottom: f64,
     pub(super) brk_w: f64,
+    /// the top band between two rows (`band_top` is another one where the row opens a page)
+    band_row: f64,
     min_row: f64,
     /// `th`: `(val, exact)`
     th: Option<(f64, bool)>,
@@ -231,6 +258,29 @@ pub(crate) struct RowCtx {
 }
 
 impl RowCtx {
+    /// The row where a page starts at it (`part`: at a further part of it): its top band is as high as its own top borders;
+    /// with cell spacing, the frame of the table is above it.
+    fn at_page(&self, part: bool) -> RowCtx {
+        let t = &*self.tbl;
+        let band = if t.ts_borders {
+            self.band_row
+        } else if t.separated {
+            self.band_row + if self.ri > 0 { bw(t.outer_b(self.ri, Side::Top)) } else { 0.0 }
+        } else {
+            self.infos.iter().filter_map(|ci| t.slot(self.ri, ci.j)).fold(0.0, |m, s| {
+                let b = t.page_edge(s, Side::Top);
+                jm::max(m, bw(if part { b.or(t.edge(s, Side::Bottom)) } else { b }))
+            })
+        };
+        let min_row = if self.min_row > 0.0 { self.min_row + band - self.band_top } else { 0.0 };
+        RowCtx { band_top: band, min_row, ..self.clone() }
+    }
+
+    /// What the border that closes the page under the row takes, when the row goes whole on it.
+    pub(super) fn break_w(&self) -> f64 {
+        if self.tbl.separated { bw(self.tbl.outer_b(self.ri, Side::Bottom)) } else { self.brk_w }
+    }
+
     pub(super) fn slot(&self, ci: &CellInfo) -> LResult<&Slot> {
         self.tbl.slot(self.ri, ci.j).ok_or(LayoutError::Internal("table.ts cellInfos slot"))
     }
@@ -1025,11 +1075,9 @@ pub fn layout_table(
             }
             // the cells of the row above over columns this row leaves out (`w:gridBefore`, `w:gridAfter`)
             if !tbl.ts_borders && k > 0 {
+                let (first, last) = tbl.extent(k);
                 for u in tbl.row_slots(k - 1) {
-                    if (0..n_cols)
-                        .map(|c| c as f64)
-                        .any(|c| u.col <= c && u.col + u.span > c && tbl.covering(k as i64, c, c + 1.0).next().is_none())
-                    {
+                    if u.col < first || u.col + u.span > last {
                         m = jm::max(m, bw(tbl.edge(u, Side::Bottom)));
                     }
                 }
@@ -1069,6 +1117,12 @@ pub fn layout_table(
         width_tw(sp, base_w).unwrap_or(0.0)
     };
     let pad_of = |s: &Slot| -> f64 {
+        // (Word: the margins, or the halves of the borders at both sides when they are wider together; a border is the
+        // boundary's, also when the next cell has it; corpus tblbdmin)
+        if !tbl.ts_borders && row_spacing(s.row, frame_width) <= 0.0 {
+            let half = |g: f64| bw(tbl.vertical(s.row, g)) / 2.0;
+            return jm::max(mar_of(s, Side::Left) + mar_of(s, Side::Right), half(s.col) + half(s.col + s.span));
+        }
         [Side::Left, Side::Right].iter().fold(0.0, |a, &side| {
             a + (if row_spacing(s.row, frame_width) > 0.0 {
                 mar_of(s, side)
@@ -1362,6 +1416,15 @@ pub fn layout_table(
                 width_tw(mar.right.as_ref(), width).unwrap_or(def_mar),
                 if separated { 0.0 } else { bw(tbl.edge(s, Side::Right)) / 2.0 },
             );
+            // (Word: both sides together take the margins, or the halves of the two borders when they are wider; a wide left
+            // border moves the text into the right margin; corpus tblbdmin)
+            let mar_r = if separated || tbl.ts_borders {
+                mar_r
+            } else {
+                let half = |g: f64| bw(tbl.vertical(ri, g)) / 2.0;
+                let sides = width_tw(mar.left.as_ref(), width).unwrap_or(def_mar) + width_tw(mar.right.as_ref(), width).unwrap_or(def_mar);
+                jm::max(sides, half(s.col) + half(s.col + s.span)) - mar_l
+            };
             let mar_t = width_tw(mar.top.as_ref(), width).unwrap_or(0.0);
             let mar_b = width_tw(mar.bottom.as_ref(), width).unwrap_or(0.0);
             // text: the cell's border + margin; with spacing 0 Word counts only half a border
@@ -1612,7 +1675,18 @@ pub fn layout_table(
         // a split row: the border closing the upper part (the heaviest of the boundary) sits below
         // the text and must fit on the page too (oracle rowsplit)
         let mut brk_w: f64 = 0.0;
-        if !separated {
+        if !tbl.ts_borders {
+            // (Word: the cells' own bottom borders or the table's, not the next row's)
+            for ci in infos.iter().filter(|_| !separated) {
+                let s = tbl.slot(ri, ci.j).ok_or(LayoutError::Internal("table.ts slot"))?;
+                brk_w = jm::max(brk_w, bw(tbl.page_edge(s, Side::Bottom)));
+            }
+            if separated {
+                // the border and the spacing under the cells, and the frame
+                let foot = js_at(&tbl.sep_wb, ri as f64) + sp_row(ri) + bw(tbl.outer_b(ri, Side::Bottom));
+                brk_w = jm::max(foot, band_bottom);
+            }
+        } else if !separated {
             for ci in &infos {
                 let s = tbl.slot(ri, ci.j).ok_or(LayoutError::Internal("table.ts slot"))?;
                 #[expect(clippy::float_cmp, reason = "the TS `o.col === s.col`")]
@@ -1639,6 +1713,7 @@ pub fn layout_table(
             band_top,
             band_bottom,
             brk_w,
+            band_row: band_top,
             min_row,
             th,
             max_mar,
@@ -1764,11 +1839,11 @@ fn build(
     ids: &mut u32,
 ) -> LResult<RowLayout> {
     let mut r = paint_row(cx, rc, ch, &contents, v_top, above, rc.band_top, rc.band_bottom, ids)?;
-    if !rc.tbl.separated && !rc.tbl.ts_borders {
+    if !rc.tbl.ts_borders {
         r.rc = Some((Arc::clone(rc), above));
     }
-    if rc.brk_w > 0.0 && rc.ri + 1 < rc.tbl.n_rows {
-        r.break_w = OptF64::some(rc.brk_w);
+    if rc.break_w() > 0.0 && rc.ri + 1 < rc.tbl.n_rows && (!rc.tbl.separated || !rc.tbl.ts_borders) {
+        r.break_w = OptF64::some(rc.break_w());
     }
     if !rc.can_split {
         return Ok(r);
@@ -1832,7 +1907,9 @@ pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bo
     }
     let mut ids = SPLIT_OBJ_BASE;
     // the cell's vertical alignment applies inside EACH part (oracle splitvalign)
-    let mut first = paint_row(cx, rc, h1, &a, false, sp.above, rc.band_top, 0.0, &mut ids)?;
+    // (with cell spacing the cells of the upper part are closed, and the spacing is under them)
+    let foot = if rc.tbl.separated && !rc.tbl.ts_borders { rc.brk_w - rc.break_w() } else { 0.0 };
+    let mut first = paint_row(cx, rc, h1, &a, false, sp.above, rc.band_top, foot, &mut ids)?;
     // the upper part closes with the cell's bottom border (at the page foot)
     if let Some(brk) = first.break_border_items.take() {
         for i in 0..brk.len() {
@@ -1845,7 +1922,8 @@ pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bo
         Some((val, false)) => val + rc.max_mar,
         _ => 0.0,
     };
-    let second = build(cx, rc, jm::max_n(&[h2, 1.0, min]), rest, false, Above::Part, &mut ids)?;
+    let rc2 = if rc.tbl.ts_borders { Arc::clone(rc) } else { Arc::new(rc.at_page(true)) };
+    let second = build(cx, &rc2, jm::max_n(&[h2, 1.0, min]), rest, false, Above::Part, &mut ids)?;
     Ok(Some((first, second)))
 }
 
@@ -1937,7 +2015,8 @@ fn paint_row(
             let fill = fill_of(&s.tc, ldoc.theme);
             let content = content_of(k);
             if let Some(f) = &fill {
-                rect(cx, &mut its, x + ci.bx0, cy0, ci.bx1 - ci.bx0, cy1 - cy0, f)?;
+                let [x0, y0, x1, y1] = spaced_box(t, s, ci, [cy0, cy1]);
+                rect(cx, &mut its, x + x0, y0, x1 - x0, y1 - y0, f)?;
             }
             if s.row_span > 1 {
                 merge_at.push(MergeAt { col: s.col, at: pos(&its), end_row: u32::try_from(ri + s.row_span - 1).unwrap_or(u32::MAX) });
@@ -1963,15 +2042,13 @@ fn paint_row(
                     nest_of(&mut nest, c, va, ci.mar_t, ci.mar_b);
                 }
             }
+            if !t.ts_borders {
+                continue;
+            }
             let b_t = t.edge(s, Side::Top);
             let b_b = t.edge(s, Side::Bottom);
             let b_l = t.edge(s, Side::Left);
             let b_r = t.edge(s, Side::Right);
-            if !t.ts_borders {
-                let sides = [b_t.filter(|_| draw_top), b_l, b_b.filter(|_| b_bottom > 0.0), b_r];
-                crate::paint::frame(cx, &mut brd, sides, [x + ci.bx0, cy0, x + ci.bx1, cy1])?;
-                continue;
-            }
             if draw_top && let Some(b) = b_t {
                 let y = cy0 + bw(Some(b)) / 2.0;
                 paint_border(cx, &mut brd, Some(b), x + ci.bx0, y, x + ci.bx1, y, Some(Outer::Top))?;
@@ -1993,26 +2070,25 @@ fn paint_row(
         }
         let o_l = t.outer_b(ri, Side::Left);
         let o_r = t.outer_b(ri, Side::Right);
-        let mut o_t = t.outer_b(ri, Side::Top);
-        let mut o_b = t.outer_b(ri, Side::Bottom);
+        let o_t = t.outer_b(ri, Side::Top);
+        let o_b = t.outer_b(ri, Side::Bottom);
         let xl = x + t.g0;
         let xr = x + t.gn;
-        if !t.ts_borders {
-            let sides = [o_t.filter(|_| ri == 0 && draw_top), o_l, o_b.filter(|_| ri + 1 == t.n_rows && b_bottom > 0.0), o_r];
-            crate::paint::frame(cx, &mut brd, sides, [xl - bw(o_l) / 2.0, 0.0, xr + bw(o_r) / 2.0, rh])?;
-            o_t = None;
-            o_b = None;
-        } else {
+        if t.ts_borders {
             paint_border(cx, &mut brd, o_l, xl, 0.0, xl, rh, Some(Outer::Left))?;
             paint_border(cx, &mut brd, o_r, xr, 0.0, xr, rh, Some(Outer::Right))?;
-        }
-        if ri == 0 && draw_top {
-            let y = bw(o_t) / 2.0;
-            paint_border(cx, &mut brd, o_t, xl - bw(o_l) / 2.0, y, xr + bw(o_r) / 2.0, y, Some(Outer::Top))?;
-        }
-        if ri + 1 == t.n_rows && b_bottom > 0.0 {
-            let y = rh - bw(o_b) / 2.0;
-            paint_border(cx, &mut brd, o_b, xl - bw(o_l) / 2.0, y, xr + bw(o_r) / 2.0, y, Some(Outer::Bottom))?;
+            if ri == 0 && draw_top {
+                let y = bw(o_t) / 2.0;
+                paint_border(cx, &mut brd, o_t, xl - bw(o_l) / 2.0, y, xr + bw(o_r) / 2.0, y, Some(Outer::Top))?;
+            }
+            if ri + 1 == t.n_rows && b_bottom > 0.0 {
+                let y = rh - bw(o_b) / 2.0;
+                paint_border(cx, &mut brd, o_b, xl - bw(o_l) / 2.0, y, xr + bw(o_r) / 2.0, y, Some(Outer::Bottom))?;
+            }
+        } else {
+            let last = ri + 1 == t.n_rows && b_bottom >= rc.band_bottom;
+            brd = spaced_borders(cx, rc, above, [b_top, b_top + ch, rh], last)?;
+            brk = spaced_foot(cx, rc, rh)?;
         }
         let mut cells = cell_boxes(rc)?;
         cells.extend(nest);
@@ -2070,7 +2146,6 @@ fn paint_row(
             }
         }
         if !t.ts_borders {
-            own_band = jm::max(own_band, bw(t.edge(s, Side::Top)));
             if let Some(b) = s.tc.tc_borders.as_deref() {
                 let corners = [b.tl2br.as_deref().map(|b| (b, ci.x0, ci.x1)), b.tr2bl.as_deref().map(|b| (b, ci.x1, ci.x0))];
                 for (b, x0, x1) in corners.into_iter().flatten() {
@@ -2157,7 +2232,7 @@ fn paint_row(
     }
     let mut cells = cell_boxes(rc)?;
     cells.extend(nest);
-    let top_cut = draw_top && ri > 0 && b_top - own_band > 0.5;
+    let top_cut = t.ts_borders && draw_top && ri > 0 && b_top - own_band > 0.5;
     Ok(RowLayout {
         height: rh,
         items: its,
@@ -2171,37 +2246,138 @@ fn paint_row(
         keep_next: rc.row_keep_next,
         natural: OptF64::some(natural),
         top_cut: if top_cut { OptF64::some(b_top - own_band) } else { OptF64::NONE },
-        top_borders: (top_cut && t.ts_borders).then_some(top_brd),
-        own_top_borders: (top_cut && t.ts_borders).then_some(own_brd),
+        top_borders: top_cut.then_some(top_brd),
+        own_top_borders: top_cut.then_some(own_brd),
         ..RowLayout::default()
     })
 }
 
+/// The box of a cell with spacing around it, from the outer faces of its borders: `y` = the room between the rows' spacing.
+/// The borders are next to the content when the table's outer ones, which take the room of the first and last cells, are
+/// wider.
+fn spaced_box(t: &Tbl, s: &Slot, ci: &CellInfo, [y0, y1]: [f64; 2]) -> [f64; 4] {
+    if t.ts_borders {
+        return [ci.bx0, y0, ci.bx1, y1];
+    }
+    let less = |side: Side| bw(t.edge(s, side)) - bw(t.spaced_edge(s, side));
+    [ci.bx0 + less(Side::Left), y0 + less(Side::Top), ci.bx1 - less(Side::Right), y1 - less(Side::Bottom)]
+}
+
+/// The borders of a row with cell spacing: each cell's, and the frame of the table around the rows of the page. `y` = the
+/// content's top and foot, and the row's height; `last`: the table ends with the row.
+fn spaced_borders(cx: &mut Cx<'_, '_>, rc: &RowCtx, above: Above, [top, foot, h]: [f64; 3], last: bool) -> LResult<PassItems> {
+    let t = &*rc.tbl;
+    let ri = rc.ri;
+    let mut out = PassItems::new();
+    let y = [top - js_at(&t.sep_wt, ri as f64), foot + js_at(&t.sep_wb, ri as f64)];
+    for ci in &rc.infos {
+        let s = rc.slot(ci)?;
+        if s.merged {
+            continue;
+        }
+        let [x0, y0, x1, y1] = spaced_box(t, s, ci, y);
+        let sides = [Side::Top, Side::Left, Side::Bottom, Side::Right].map(|side| t.spaced_edge(s, side));
+        crate::paint::frame(cx, &mut out, sides, [t.x + x0, y0, t.x + x1, y1])?;
+    }
+    let opens = ri == 0 || matches!(above, Above::Page | Above::Part);
+    let side = |side: Side, on: bool| t.outer_b(ri, side).filter(|_| on);
+    let sides = [side(Side::Top, opens), side(Side::Left, true), side(Side::Bottom, last), side(Side::Right, true)];
+    let [x0, x1] = frame_x(rc);
+    crate::paint::frame(cx, &mut out, sides, [x0, 0.0, x1, h])?;
+    Ok(out)
+}
+
+/// The outer faces of the frame of a table with cell spacing.
+fn frame_x(rc: &RowCtx) -> [f64; 2] {
+    let t = &*rc.tbl;
+    let half = |side: Side| bw(t.outer_b(rc.ri, side)) / 2.0;
+    [t.x + t.g0 - half(Side::Left), t.x + t.gn + half(Side::Right)]
+}
+
+/// The frame of a table with cell spacing closes under a row where the page ends.
+fn spaced_foot(cx: &mut Cx<'_, '_>, rc: &RowCtx, h: f64) -> LResult<PassItems> {
+    let t = &*rc.tbl;
+    let mut out = PassItems::new();
+    let [x0, x1] = frame_x(rc);
+    let bottom = t.outer_b(rc.ri, Side::Bottom);
+    let sides = [None, t.outer_b(rc.ri, Side::Left), bottom, t.outer_b(rc.ri, Side::Right)];
+    if bw(bottom) > 0.0 {
+        crate::paint::frame(cx, &mut out, sides, [x0, h, x1, h + bw(bottom)])?;
+    }
+    Ok(out)
+}
+
 /// The row (whole, or with its content still to split) as the first one of a page (`above` [`Above::Page`]) or the first one
-/// under the repeated header rows: its own top border, also over the merged cells that go on. `cut`: its top band is only as
-/// high as that border.
-pub(super) fn open_row(cx: &mut Cx<'_, '_>, row: &RowLayout, above: Above, cut: bool) -> LResult<Option<RowLayout>> {
+/// under the repeated header rows: its own top border, also over the merged cells that go on. On a page of its own its top
+/// band is as high as that border.
+pub(super) fn open_row(cx: &mut Cx<'_, '_>, row: &RowLayout, above: Above) -> LResult<Option<RowLayout>> {
     let Some((rc, _)) = row.rc.clone() else { return Ok(None) };
     if rc.ri == 0 || (above == Above::Header && !rc.tbl.row_slots(rc.ri).iter().any(|s| s.merged)) {
         return Ok(None);
     }
-    let mut out = match cut {
-        true => super::at_page_top(row)?.unwrap_or_else(|| row.clone()),
-        false => row.clone(),
-    };
-    repaint_borders(cx, &mut out, &rc, above)?;
-    out.cut = OptF64::some(out.cut.or(0.0));
+    let rc2 = if above == Above::Page { Arc::new(rc.at_page(false)) } else { Arc::clone(&rc) };
+    let d = rc.band_top - rc2.band_top;
+    let mut out = shift_row(row, d)?;
+    repaint_borders(cx, &mut out, &rc2, above)?;
+    out.cut = OptF64::some(d);
     if let Some(s) = out.split.as_mut() {
         s.above = above;
+        s.rc = rc2;
     }
     Ok(Some(out))
+}
+
+/// The row with a top band `d` lower: all but its borders goes up by it, except the text of the merges that end in the row
+/// (it is placed from the rows above).
+fn shift_row(row: &RowLayout, d: f64) -> LResult<RowLayout> {
+    let mut out = row.clone();
+    if d == 0.0 {
+        return Ok(out);
+    }
+    let texts = || row.merge_text.iter().flatten();
+    let kept: rustc_hash::FxHashSet<ObjId> =
+        texts().flat_map(|m| m.items.side.iter().filter_map(|s| s.obj).chain(m.lines.iter().filter_map(|l| l.obj))).collect();
+    let mut items = PassItems::new();
+    for i in 0..row.items.len() {
+        let obj = row.items.side.get(i).and_then(|s| s.obj);
+        if obj.is_some_and(|o| kept.contains(&o)) {
+            items.push_same(&row.items, i)?;
+            continue;
+        }
+        items.push_shifted(&row.items, i, -d, 0.0)?;
+        if let Some(s) = items.side.last_mut() {
+            s.obj = obj;
+        }
+    }
+    out.items = items;
+    for l in &mut out.lines {
+        if !l.obj.is_some_and(|o| kept.contains(&o)) {
+            *l = PassLine { obj: l.obj, ..l.shifted(-d) };
+        }
+    }
+    for c in out.cells.iter_mut().flatten() {
+        c.dy = c.dy.get().map_or(OptF64::NONE, |y| OptF64::some(y - d));
+    }
+    let mut diagonals = PassItems::new();
+    for i in (0..row.border_items.len()).filter(|&i| is_diagonal(&row.border_items, i)) {
+        diagonals.push_shifted(&row.border_items, i, -d, 0.0)?;
+    }
+    out.border_items = diagonals;
+    out.height -= d;
+    out.natural = out.natural.get().map_or(OptF64::NONE, |n| OptF64::some(n - d));
+    Ok(out)
+}
+
+/// The diagonal border of a cell.
+fn is_diagonal(items: &PassItems, i: usize) -> bool {
+    matches!(items.list.items.get(i), Some(Item::Line { x1, y1, x2, y2, .. }) if (x1 - x2).abs() > 0.1 && (y1 - y2).abs() > 0.1)
 }
 
 /// [`super::grow_row`].
 pub(super) fn grow_row(cx: &mut Cx<'_, '_>, row: &RowLayout, by: f64) -> LResult<Option<RowLayout>> {
     let Some((rc, above)) = row.rc.clone() else { return Ok(None) };
     let mut out = row.clone();
-    let (top, foot) = (rc.band_top - out.cut.or(0.0), out.height - rc.band_bottom);
+    let (top, foot) = (rc.band_top, out.height - rc.band_bottom);
     for it in &mut out.items.list.items {
         match it {
             // the shading of a cell
@@ -2218,13 +2394,18 @@ pub(super) fn grow_row(cx: &mut Cx<'_, '_>, row: &RowLayout, by: f64) -> LResult
 fn repaint_borders(cx: &mut Cx<'_, '_>, out: &mut RowLayout, rc: &Arc<RowCtx>, above: Above) -> LResult<()> {
     let old = std::mem::take(&mut out.border_items);
     let close = rc.band_bottom;
-    out.border_items = borders::row_borders(cx, rc, above, out.height, close)?;
-    for i in 0..old.len() {
-        if matches!(old.list.items.get(i), Some(Item::Line { x1, y1, x2, y2, .. }) if (x1 - x2).abs() > 0.1 && (y1 - y2).abs() > 0.1) {
-            out.border_items.push_same(&old, i)?;
-        }
+    let last = rc.ri + 1 == rc.tbl.n_rows;
+    out.border_items = if rc.tbl.separated {
+        spaced_borders(cx, rc, above, [rc.band_top, out.height - close, out.height], last)?
+    } else {
+        borders::row_borders(cx, rc, above, out.height, close)?
+    };
+    for i in (0..old.len()).filter(|&i| is_diagonal(&old, i)) {
+        out.border_items.push_same(&old, i)?;
     }
-    if close <= 0.0 {
+    if rc.tbl.separated {
+        out.break_border_items = Some(spaced_foot(cx, rc, out.height)?);
+    } else if close <= 0.0 {
         out.break_border_items = Some(borders::page_end_borders(cx, rc, out.height)?);
     }
     out.rc = Some((Arc::clone(rc), above));

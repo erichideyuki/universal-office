@@ -649,7 +649,8 @@ impl Engine {
                 let Some(start) = mt.start.get() else { continue };
                 let Some(s) = row_emits.iter().find(|e| js_eq(e.ri as f64, start)) else { continue };
                 let Some(content) = mt.content.as_ref() else { continue };
-                if s.ps == cur {
+                // (its text may be on the first row already, when the rows still fitted there and keepNext then took them on)
+                if s.ps == cur || (!cx.opts.ts_table_borders && written(mt, &merge_moved)) {
                     continue;
                 }
                 for i in 0..mt.items.len() {
@@ -1417,7 +1418,7 @@ impl Engine {
                     let Some(start) = mt.start.get() else { continue };
                     let Some(s) = f.emits.iter().find(|e| js_eq(f64::from(e.ri), start)) else { continue };
                     let Some(content) = mt.content.as_ref() else { continue };
-                    if s.ps == ps {
+                    if s.ps == ps || (!cx.opts.ts_table_borders && written(mt, &f.moved)) {
                         continue;
                     }
                     f.seen.insert(mkey);
@@ -2068,6 +2069,12 @@ impl Engine {
         *acc.prev = Some(self.row_end_prev(cx));
         Ok(true)
     }
+}
+
+/// The text of a vertical merge is on its first row already.
+fn written(mt: &crate::table::MergeText, moved: &IndexSet<ObjId>) -> bool {
+    let first = mt.lines.first().and_then(|l| l.obj).or_else(|| mt.items.side.first().and_then(|s| s.obj));
+    first.is_some_and(|o| moved.contains(&o))
 }
 
 /// The width of item `ix` (a merge fill is a rect).

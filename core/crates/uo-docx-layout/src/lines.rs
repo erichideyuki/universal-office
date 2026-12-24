@@ -412,7 +412,8 @@ pub(crate) fn run_border(s: &crate::para::RunStyle) -> Option<&crate::model::Bor
 
 /// The room a border around characters takes at one side: its width and its distance to the text (`w:space`).
 pub(crate) fn border_edge(b: &crate::model::BorderSpec) -> f64 {
-    crate::paint::border_width(Some(b)) + b.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0).clamp(0.0, 31.0) * 20.0
+    let space = b.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0);
+    crate::paint::border_width(Some(b)) + jm::min(jm::max(space, 0.0), 31.0) * 20.0
 }
 
 /// The box around consecutive characters of a line with the same border: `placed[first..=last]`.

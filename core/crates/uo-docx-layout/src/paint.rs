@@ -946,6 +946,15 @@ pub fn border_width(b: Option<&BorderSpec>) -> f64 {
         "thinThickThinMediumGap" => tw * 3.0,
         "thinThickLargeGap" | "thickThinLargeGap" => tw + 45.0,
         "thinThickThinLargeGap" => tw * 2.0 + 60.0,
+        // (a wave has a fixed height, higher at 1.5 pt, the thicker of the two Word offers)
+        "wave" => {
+            if (9.0..=18.0).contains(&sz_or(b, 4.0)) {
+                75.0
+            } else {
+                60.0
+            }
+        }
+        "doubleWave" => 105.0,
         "threeDEmboss" | "threeDEngrave" => tw + 2.0 * jm::min(30.0, jm::max(15.0, jm::floor(tw / 2.0))),
         _ => tw,
     }
@@ -1281,8 +1290,9 @@ pub fn paint_para_box(
     let sh_t = if ends.top && top_b.is_some_and(|b| b.shadow == Some(true)) { border_width(top_b) } else { 0.0 };
     let sh_b = if ends.bottom && bot_b.is_some_and(|b| b.shadow == Some(true)) { border_width(bot_b) } else { 0.0 };
     let sh_r = if br.is_some_and(|b| b.shadow == Some(true)) { border_width(br) } else { 0.0 };
-    let f_top = if uo_jsnum::conv::truthy(sh_t) { top + sh_t + border_width(top_b) } else { top };
-    let f_bot = if uo_jsnum::conv::truthy(sh_b) { bottom - sh_b - border_width(bot_b) } else { bottom };
+    // (Word: the shading is between the borders)
+    let f_top = if !ts || uo_jsnum::conv::truthy(sh_t) { top + sh_t + border_width(top_b) } else { top };
+    let f_bot = if !ts || uo_jsnum::conv::truthy(sh_b) { bottom - sh_b - border_width(bot_b) } else { bottom };
     let between = p_bdr.and_then(|pb| border_on(pb.between.as_deref())).filter(|_| !ends.top);
     let between_y = between.map_or(0.0, |bt| (if ts { top } else { ends.between }) + space(bt));
     let mut f_top = f_top;
@@ -1314,7 +1324,7 @@ pub fn paint_para_box(
         paint_border(cx, out, Some(bt), x0, yb, x1, yb, None)?;
     }
     if !ts && !uo_jsnum::conv::truthy(sh_t) && !uo_jsnum::conv::truthy(sh_b) && !uo_jsnum::conv::truthy(sh_r) {
-        return frame(cx, out, [top_b, bl, bot_b, br], [out_l, top, out_r, bottom]);
+        return frame_at(cx, out, [top_b, bl, bot_b, br], [out_l, top, out_r, bottom], 1.0);
     }
     if ends.top {
         let y = top + sh_t + border_width(top_b) / 2.0;
@@ -1324,23 +1334,25 @@ pub fn paint_para_box(
         let y = bottom - sh_b - border_width(bot_b) / 2.0;
         paint_border(cx, out, pb.bottom.as_deref(), out_l, y, out_r, y, None)?;
         if uo_jsnum::conv::truthy(sh_b) {
-            paint_border(cx, out, bot_b, out_l + sh_b, bottom - sh_b / 2.0, out_r + sh_b, bottom - sh_b / 2.0, None)?;
+            // (it starts and ends further right by the borders at the sides)
+            let by = |side: Option<&BorderSpec>| if ts || border_on(side).is_some() { sh_b } else { 0.0 };
+            paint_border(cx, out, bot_b, out_l + by(bl), bottom - sh_b / 2.0, out_r + by(br), bottom - sh_b / 2.0, None)?;
         }
     }
     paint_border(cx, out, bl, in_l - border_width(bl) / 2.0, top + sh_t, in_l - border_width(bl) / 2.0, bottom - sh_b, None)?;
-    paint_border(cx, out, br, in_r + border_width(br) / 2.0, top + sh_t, in_r + border_width(br) / 2.0, bottom - sh_b, None)?;
     if uo_jsnum::conv::truthy(sh_r) {
         paint_border(
             cx,
             out,
             br,
             in_r + border_width(br) + sh_r / 2.0,
-            top + sh_t + sh_r,
+            top + sh_t + if ts || top_b.is_some() { sh_r } else { 0.0 },
             in_r + border_width(br) + sh_r / 2.0,
             bottom,
             None,
         )?;
     }
+    paint_border(cx, out, br, in_r + border_width(br) / 2.0, top + sh_t, in_r + border_width(br) / 2.0, bottom - sh_b, None)?;
     Ok(())
 }
 
@@ -1348,6 +1360,12 @@ pub fn paint_para_box(
 /// mitred: line `i` from the outside of one side meets line `i` of the next; where the two are not alike, the horizontal
 /// border has the corner.
 pub(crate) fn frame(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec>; 4], outer: [f64; 4]) -> LResult<()> {
+    frame_at(cx, out, sides, outer, 0.5)
+}
+
+/// [`frame`]: `inward` = where a border is in the room it takes, which is up to 0.3 pt wider than what is painted: 0.5 in its
+/// middle, 1 at its inner side (the borders of a paragraph; corpus bdrw).
+fn frame_at(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec>; 4], outer: [f64; 4], inward: f64) -> LResult<()> {
     let sides = sides.map(border_on);
     let bands = sides.map(|b| b.map(ink_bands));
     let widths = sides.map(border_width);
@@ -1357,8 +1375,7 @@ pub(crate) fn frame(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&Bo
         let near = side < 2;
         let k = if near { i } else { b.len().checked_sub(1 + i)? };
         let x = b.get(k)?;
-        // (centred in the room the border takes)
-        let slack = (widths.get(side).copied()? - total) / 2.0;
+        let slack = (widths.get(side).copied()? - total) * inward;
         Some(if near { (slack + x.off, slack + x.off + x.t) } else { (slack + total - x.off - x.t, slack + total - x.off) })
     };
     let alike = |a: usize, b: usize| match (bands.get(a).and_then(Option::as_ref), bands.get(b).and_then(Option::as_ref)) {
@@ -1367,11 +1384,12 @@ pub(crate) fn frame(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&Bo
         _ => false,
     };
     let [x0, y0, x1, y1] = outer;
-    for (side, b) in sides.iter().enumerate() {
+    for (side, b) in [0, 2, 1, 3].into_iter().filter_map(|k| Some((k, sides.get(k)?))) {
         let (Some(b), Some((lines, _))) = (b, bands.get(side).and_then(Option::as_ref)) else { continue };
         let level = side == 0 || side == 2;
         let (before, after) = if level { (1, 3) } else { (0, 2) };
-        let w = widths.get(side).copied().unwrap_or(0.0);
+        // the middle of a single line, from the outer face
+        let mid = line(side, 0).map_or(0.0, |(a, z)| (a + z) / 2.0);
         // where the side begins and ends, from the outer face of the neighbour
         let end = |other: usize, i: usize| {
             if alike(side, other) {
@@ -1385,10 +1403,10 @@ pub(crate) fn frame(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&Bo
         if lines.len() < 2 {
             let (a, z) = (end(before, 0), end(after, 0));
             match side {
-                0 => paint_border(cx, out, Some(b), x0 + a, y0 + w / 2.0, x1 - z, y0 + w / 2.0, None)?,
-                1 => paint_border(cx, out, Some(b), x0 + w / 2.0, y0 + a, x0 + w / 2.0, y1 - z, None)?,
-                2 => paint_border(cx, out, Some(b), x0 + a, y1 - w / 2.0, x1 - z, y1 - w / 2.0, None)?,
-                _ => paint_border(cx, out, Some(b), x1 - w / 2.0, y0 + a, x1 - w / 2.0, y1 - z, None)?,
+                0 => paint_border(cx, out, Some(b), x0 + a, y0 + mid, x1 - z, y0 + mid, None)?,
+                1 => paint_border(cx, out, Some(b), x0 + mid, y0 + a, x0 + mid, y1 - z, None)?,
+                2 => paint_border(cx, out, Some(b), x0 + a, y1 - mid, x1 - z, y1 - mid, None)?,
+                _ => paint_border(cx, out, Some(b), x1 - mid, y0 + a, x1 - mid, y1 - z, None)?,
             }
             continue;
         }

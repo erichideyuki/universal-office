@@ -57,7 +57,8 @@ impl Rect {
     /// The square where two borders meet: Word draws it apart, and we do not always. It belongs to the rules it is in line
     /// with ([`with_squares`]).
     fn small(&self) -> bool {
-        self.x1 - self.x0 < THIN && self.y1 - self.y0 < THIN
+        let (w, h) = (self.x1 - self.x0, self.y1 - self.y0);
+        (w < THIN && h < 1.5 * THIN) || (h < THIN && w < 1.5 * THIN)
     }
 
     /// At the origin: its size only.
@@ -595,7 +596,7 @@ pub fn compare(word: &[office::Page], layout: &Layout) -> Diff {
         let w = word.get(i).unwrap_or(&empty);
         let mut theirs = theirs(w);
         let boxed = |b: &Rect, width: f64| w.objects.iter().any(|o| o.kind == "path" && place(o).far(b) < THIN / 2.0 + width);
-        let o = layout.pages.get(i).map(|p| ours(p, layout, boxed)).unwrap_or_default();
+        let mut o = layout.pages.get(i).map(|p| ours(p, layout, boxed)).unwrap_or_default();
         if let Some(p) = layout.pages.get(i).filter(|_| i < word.len()) {
             let (pw, ph) = (p.page.w / 20.0, p.page.h / 20.0);
             if (pw - w.w).abs() > 0.5 || (ph - w.h).abs() > 0.5 {
@@ -608,7 +609,14 @@ pub fn compare(word: &[office::Page], layout: &Layout) -> Diff {
         theirs.take(|_, r| o.outlined.iter().any(|a| a.holds(r)));
         theirs.take(|k, r| k.kind == "image" && o.clips.iter().any(|c| c.grown(1.0).holds(r) && r.grown(2.0).holds(c)));
         // Word makes a dashSmallGap border of small pictures in a row
-        theirs.take(|k, r| k.kind == "image" && o.rules.iter().any(|b| b.dashed() && b.at().grown(1.0).holds(r)));
+        o.rules.retain(|b| {
+            let tiles = if b.dashed() { theirs.take(|k, r| k.kind == "image" && b.at().grown(1.0).holds(r)) } else { Vec::new() };
+            let covered = tiles.iter().fold(0.0, |a, &k| {
+                let r = theirs.at[k];
+                a + if b.vertical { r.y1 - r.y0 } else { r.x1 - r.x0 }
+            });
+            covered < 0.95 * (b.b - b.a)
+        });
         let before = theirs.used.iter().filter(|u| **u).count();
         theirs.take(|_, r| o.effects.iter().any(|e| e.grown(12.0).holds(r)));
         d.unseen |= theirs.used.iter().filter(|u| **u).count() > before;
@@ -961,7 +969,7 @@ fn join(rs: Vec<Rule>, by_look: bool) -> Vec<Rule> {
                 && (l.c - r.c).abs() <= 0.13
                 && (l.t - r.t).abs() <= 0.06
                 && look(l) == look(&r)
-                && r.a <= l.b + 0.6 + 2.0 * jm::max(r.t, if r.vertical { cross_v } else { cross_h })
+                && r.a <= l.b + 0.5 + 2.0 * jm::max(r.t, if r.vertical { cross_v } else { cross_h })
         };
         let off = |l: &&mut Rule| (l.c - r.c).abs();
         match out.iter_mut().filter(next).min_by(|p, q| off(p).total_cmp(&off(q))) {

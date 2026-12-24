@@ -338,6 +338,23 @@ fn column_widths_exact(cells: &[GeoCell], i: &WidthIn<'_>, measure: &mut Measure
         };
         let w = boundary_widths(cells, n_cols, &mut v, None)?;
         let s = sum(&w);
+        // (Word: the spacing is on top of the widths asked for, and what does not fit in the table's is taken from the
+        // room of the text, less 40 tw a column; corpus tblbdrs/spacing-fixed, tblw/tblw-b-c15)
+        if let Some(t) = t0.filter(|t| !i.ts && s > *t) {
+            let room: Vec<f64> = w
+                .iter()
+                .enumerate()
+                .map(|(j, x)| {
+                    let own = cells.iter().filter(|c| c.span == 1.0 && c.col == j as f64);
+                    jm::max(0.0, x - own.fold(0.0, |m, c| jm::max(m, c.pad.unwrap_or(0.0))) - 40.0)
+                })
+                .collect();
+            let all = sum(&room);
+            if all > s - t {
+                let less: Vec<f64> = w.iter().zip(&room).map(|(x, r)| x - (s - t) * r / all).collect();
+                return fixed_mins(cells, &less, i.max_cols);
+            }
+        }
         let scaled: Vec<f64> = match t0 {
             Some(t) if s > 0.0 => w.iter().map(|x| (x * t) / s).collect(),
             _ => w,

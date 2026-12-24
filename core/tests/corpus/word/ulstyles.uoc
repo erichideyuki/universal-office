@@ -883,7 +883,6 @@ o path 239.33 = 247.25 =
 o path 251.21 = 256.49 =
 
 === ul-dashLongHeavy
-@ why harness: the gap of the pattern is as wide as the one that joins two pieces of a rule, so the pieces are cut in other places
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

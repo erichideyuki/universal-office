@@ -4197,6 +4197,41 @@ above — the row keep by the first cell, `region_tc` + the band offsets, the fl
 cell clamp, the mode-dependent gap word, `read_tbl_pr_word` + the layout accessor — then the parity dumps regenerated
 (`tools/gen-parity-layout.mjs`).
 
+## Tables against Word: borders (2026-12)
+
+From the conformance corpus (`core/tests/corpus/word`), Word 365 16.0; where a document was missing, the group
+`word/tblbdrs` asks one question per document. All of it is behind one switch, `ts_table_borders` (`ts_strict()`, wasm bit
+20), which keeps the frozen TS's painter for the strict replays. Code: `table/borders.rs` (collapsed borders),
+`table/layout.rs` (cell spacing, page starts and ends), `paint.rs` `frame`, `table.rs` `open_page`/`cut_between_rows`.
+
+| Rule | Word | Evidence |
+|---|---|---|
+| Corners | The lines of a composite border are mitred with those of an equal one (line i from the outside meets line i) and open where another border joins; borders that differ are not mitred: a vertical one that comes from above and goes on below passes, in a corner and a T the horizontal one does, and a composite one on both sides crosses a single line. Of single borders the wider has the corner | bdrw, tb-styles, vmdouble, join-mixed, join-kinds |
+| Order of the lines | Thin and thick lines are in the same order, from the top and from the left, on all sides (not mirrored on the right and at the bottom) | join-kinds, para-kinds |
+| Widths | Thin lines and small gaps 15 tw, the thick line of the large gaps 30; the relief's edges 15 to 30; a wave 60 (75 at 1.5 pt), a double one 105 | gaps-\* |
+| Page end | The last row closes with each cell's OWN bottom border, else the TABLE's bottom one (never insideH nor the next row's top), also under a merged cell that goes on (the continuation cell's own), in floating and nested tables | vmsplit, ftrowbdr, contband, cut-own, cut-top-only, cut-merge-\*, cut-thick |
+| Page start | The first row, or a further part of it, has the cell's own top border, else the TABLE's, also over a merged cell that goes on; its top band is as high as that border. Under repeated header rows: the boundary's border, with the merged cells closed | cut-\*, tblstyletr |
+| `w:val="none"` on a cell | No border of its own: the table's applies (also over the one of a table style's part). `nil` is no border | none-cell, tb-noneborders |
+| Rows of different extent | The boundary's border covers the longer row | tb-wafter |
+| No side border | The border under a table or at a page end starts 15 tw left of the grid | rowpitch, contband |
+| Cell spacing | The cells have their own borders or the inside ones; the outer ones are the frame, which closes and opens with the page | cut-spaced-\*, spaced-kinds |
+| Shading | Of a cell: between its borders. Of a paragraph: between its borders, and over its space after when the next one is shaded too, with the same edges and borders | looks, para-shade |
+| Automatic colour | White on a luminance (299 R + 587 G + 114 B)/1000 below 60; the nearest shading decides: the run's, the paragraph's, the cell's; a highlight does not | auto-colour |
+| Between border | After the space after the paragraph above, before the next one's own | between, pa-between |
+| Paragraph borders | At the inner side of the room they take | bdrw |
+| `w:bdr` | Its width and `w:space` at both sides of the text on each line, above and below it (not in an exact line); one box for consecutive runs with an equal border | run-border |
+| Cell margins | None without a table style and a default one | looks/table |
+| Margins against borders | Both sides of a cell together take the margins, or the halves of the two boundary borders if wider; a wide left border moves the text into the right margin | tblbdmin |
+| Squeezed columns | The content shrinks, not the margins (as with noWrap); the stored grid is not used | tblsqueeze |
+| Fixed table asking for more than its width | The excess is taken from width − margins − borders − 40 tw of each column; cell spacing is on top of the widths asked for | spacing-fixed, tblw-b |
+| Floating tables | Centred by the grid (mode 15); in a cell, the outer edge of the left border is at the place asked for | ftanchor, hftable, cellftbl |
+| Linked text boxes | A table that goes on in the next box keeps its columns | txbxlink/lk-table2 |
+| Nested rows | A cut between two rows of a nested table closes and opens them as in the body, and the borders take room; the space after the last paragraph above a cut stays above it | nestsplit, cut-nested\* |
+| Merged text | A row grows by what the text of a merge from another page still needs, borders included | vmsplit |
+
+Not done: the form of the wavy borders (gaps-other); a box around characters between two different ones
+(run-border); in mode 12 a table beside the text box of its own cell (w7c-txbxcell/lc-cell-lic0-c12).
+
 ## WordCraft study — fields
 
 Fields, lists, font names and the English hyphenation data (plan `core/target/wordcraft-study/PLAN-fields.md`, verdicts

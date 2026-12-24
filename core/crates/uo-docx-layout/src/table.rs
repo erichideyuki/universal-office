@@ -525,14 +525,14 @@ fn split_content_at(
         b.nest = Some(nb);
     }
     if word {
-        cut_between_rows(cx, c, cut_b, &mut a, &mut b)?;
+        cut_between_rows(cx, c, &mut a, &mut b)?;
     }
     Ok(Some((a, b)))
 }
 
 /// A cut between two rows of a nested table: the last row above it closes with its own bottom borders, which take room, and
 /// the first one below opens the page with its own top ones, as in the body.
-fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, cut: f64, a: &mut CellContent, b: &mut CellContent) -> LResult<()> {
+fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, a: &mut CellContent, b: &mut CellContent) -> LResult<()> {
     let mut next = next_obj(c);
     let (Some(na), Some(nb)) = (a.nest.as_mut(), b.nest.as_mut()) else { return Ok(()) };
     let (Some(last), Some(first)) = (na.last_mut(), nb.first_mut()) else { return Ok(()) };
@@ -554,31 +554,42 @@ fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, cut: f64, a: &mut Cell
             last.items.push(o);
         }
     }
-    a.height = jm::max(a.height, end) + last.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.brk_w);
-    // the borders are the last items of the row
-    let n = first.row.border_items.len();
-    if first.items.len() == first.row.items.len() + n
-        && let Some(open) = open_page(cx, &first.row, false)?
-    {
-        let old: FxHashSet<ObjId> = first.items.split_off(first.items.len() - n).into_iter().collect();
-        let mut items = PassItems::new();
-        for i in 0..b.items.len() {
-            if !b.items.side.get(i).and_then(|s| s.obj).is_some_and(|o| old.contains(&o)) {
-                items.push_same(&b.items, i)?;
-            }
-        }
-        // (the content below starts at the cut, which is not always where the row does)
-        let dy = end - cut;
-        for i in 0..open.border_items.len() {
-            items.push_shifted(&open.border_items, i, dy, 0.0)?;
+    a.height = jm::max(a.height, end) + last.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.break_w());
+    let Some(open) = open_page(cx, &first.row, false)? else { return Ok(()) };
+    // the row again, with the content under it moved by what its height changes
+    let (own_items, own_lines): (FxHashSet<ObjId>, FxHashSet<ObjId>) =
+        (first.items.iter().copied().collect(), first.lines.iter().map(|l| l.obj).collect());
+    let old = std::mem::take(&mut b.items);
+    let at = first.top;
+    let more = open.height - first.row.height;
+    (first.items, first.lines) = (Vec::new(), Vec::new());
+    for src in [&open.items, &open.border_items] {
+        for i in 0..src.len() {
+            b.items.push_shifted(src, i, at, 0.0)?;
             let o = fresh(&mut next);
-            if let Some(s) = items.side.last_mut() {
+            if let Some(s) = b.items.side.last_mut() {
                 s.obj = Some(o);
             }
             first.items.push(o);
         }
-        b.items = items;
-        *first.row = open;
+    }
+    for i in 0..old.len() {
+        if !old.side.get(i).and_then(|s| s.obj).is_some_and(|o| own_items.contains(&o)) {
+            push_moved(&mut b.items, &old, i, more)?;
+        }
+    }
+    let mut lines = Vec::with_capacity(b.lines.len());
+    for l in &open.lines {
+        let o = fresh(&mut next);
+        first.lines.push(NestLine { obj: o, at: l.at.clone() });
+        lines.push(PassLine { obj: Some(o), ..l.shifted(at) });
+    }
+    lines.extend(b.lines.iter().filter(|l| !l.obj.is_some_and(|o| own_lines.contains(&o))).map(|l| moved_line(l, more)));
+    b.lines = lines;
+    *first.row = open;
+    b.height += more;
+    for n in nb.iter_mut().skip(1) {
+        n.top += more;
     }
     Ok(())
 }
@@ -669,7 +680,7 @@ fn split_at_nest(c: &CellContent, k: usize, p0: RowLayout, p1: RowLayout) -> LRe
     let mut nest_b = vec![NestRow { top: 0.0, row: Box::new(p1.clone()), items: p1_ids, lines: p1_lines }];
     nest_b.extend(after);
     // (the borders that close the row take room too)
-    let close = nr.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.brk_w);
+    let close = nr.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.break_w());
     let a = CellContent {
         items: a_items,
         lines: a_lines,
@@ -977,17 +988,18 @@ pub fn at_page_top(row: &RowLayout) -> LResult<Option<RowLayout>> {
 }
 
 /// The row as the first of a page (record "Tables against Word: borders"): only its own top border, also over the merged
-/// cells that go on; `cut`: the top band as high as that border. `None` = the row itself.
+/// cells that go on, and the top band as high as that border (`cut`: the frozen TS, only when the row then fits). `None` = the
+/// row itself.
 pub fn open_page(cx: &mut Cx<'_, '_>, row: &RowLayout, cut: bool) -> LResult<Option<RowLayout>> {
     if row.rc.is_none() {
         return if cut { at_page_top(row) } else { Ok(None) };
     }
-    layout::open_row(cx, row, borders::Above::Page, cut)
+    layout::open_row(cx, row, borders::Above::Page)
 }
 
 /// The row as the first under the repeated header rows of a page. `None` = the row itself.
 pub fn open_under_header(cx: &mut Cx<'_, '_>, row: &RowLayout) -> LResult<Option<RowLayout>> {
-    layout::open_row(cx, row, borders::Above::Header, false)
+    layout::open_row(cx, row, borders::Above::Header)
 }
 
 impl RowLayout {

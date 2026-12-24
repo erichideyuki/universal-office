@@ -315,7 +315,6 @@ o path 72.98 298.25 81.86 311.57 /000000~4.44:4.44
 o path 70.7 334.37 82.7 352.37 /000000~6:6
 
 === bdrw-p-double
-@ why engine: the corners of the paragraph borders: Word ends the inner line of a double border at the inner corner, and starts a side border at the top of the one above it
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

@@ -868,7 +868,6 @@ o path 85.58 = 235.12 =
 @+ 61 2
 
 === kn-vmcont-kn
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

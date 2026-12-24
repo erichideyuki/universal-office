@@ -87,10 +87,14 @@ impl<'b> Boundary<'b> {
 
     fn sides(&self, g: f64) -> Sides {
         #[expect(clippy::float_cmp, reason = "grid columns: whole numbers")]
-        let find = |left: bool| self.segs.iter().find(|s| if left { s.end == g } else { s.col == g });
+        let at = |s: &&Seg<'_>, left: bool| if left { s.end == g } else { s.col == g };
+        // (the borders are in the order of the columns)
+        let next = self.segs.partition_point(|s| s.col < g);
+        let before = next.checked_sub(1).and_then(|k| self.segs.get(k));
         // a border over several columns passes the grid line on both sides
-        let over = self.segs.iter().find(|s| s.col < g && s.end > g);
-        Sides { left: find(true).or(over).map(|s| self.lines(s.spec)), right: find(false).or(over).map(|s| self.lines(s.spec)) }
+        let over = before.filter(|s| s.end > g);
+        let (left, right) = (before.filter(|s| at(s, true)), self.segs.get(next).filter(|s| at(s, false)));
+        Sides { left: left.or(over).map(|s| self.lines(s.spec)), right: right.or(over).map(|s| self.lines(s.spec)) }
     }
 }
 
@@ -119,7 +123,12 @@ impl Tbl {
     pub(super) fn vertical(&self, ri: usize, g: f64) -> Option<&BorderSpec> {
         let row = self.row_slots(ri);
         #[expect(clippy::float_cmp, reason = "grid columns: whole numbers")]
-        let (left, right) = (row.iter().find(|o| o.col + o.span == g), row.iter().find(|o| o.col == g));
+        let (left, right) = {
+            // (the cells of a row are in the order of the columns)
+            let next = row.partition_point(|o| o.col < g);
+            let left = next.checked_sub(1).and_then(|k| row.get(k));
+            (left.filter(|o| o.col + o.span == g), row.get(next).filter(|o| o.col == g))
+        };
         let b = match (left, right) {
             (Some(l), Some(r)) => heavier(self.edge(l, Side::Right), self.edge(r, Side::Left)),
             (l, r) => l.and_then(|l| self.edge(l, Side::Right)).or_else(|| r.and_then(|r| self.edge(r, Side::Left))),
@@ -265,8 +274,8 @@ fn top_boundary<'r>(rc: &'r RowCtx, above: Above) -> Boundary<'r> {
     for ci in &rc.infos {
         let Some(s) = t.row_slots(ri).get(ci.j) else { continue };
         let b = match above {
-            Above::Part => t.edge(s, Side::Top).or(t.edge(s, Side::Bottom)),
-            Above::Page => t.edge(s, Side::Top),
+            Above::Part => t.page_edge(s, Side::Top).or(t.edge(s, Side::Bottom)),
+            Above::Page => t.page_edge(s, Side::Top),
             Above::Header if s.merged => t.edge(s, Side::Top),
             _ if s.merged => None,
             _ => t.top_winner(s),
@@ -275,19 +284,14 @@ fn top_boundary<'r>(rc: &'r RowCtx, above: Above) -> Boundary<'r> {
     }
     // the cells of the row above over columns that this row leaves out
     if matches!(above, Above::Row | Above::Header) && ri > 0 {
+        let (first, last) = t.extent(ri);
         for u in t.row_slots(ri - 1) {
-            let mut c = u.col;
-            while c < u.col + u.span {
-                let covered = t.row_slots(ri).iter().find(|s| s.col <= c && s.col + s.span > c);
-                if let Some(s) = covered {
-                    c = s.col + s.span;
-                    continue;
+            let (from, to) = (u.col, u.col + u.span);
+            let Some(spec) = t.edge(u, Side::Bottom).filter(|b| border_width(Some(b)) > 0.0) else { continue };
+            for (col, end) in [(from, jm::min(to, first)), (jm::max(from, last), to)] {
+                if col < end {
+                    segs.push(Seg { x0: t.col_x(ri, col), x1: t.col_x(ri, end), col, end, spec });
                 }
-                let end = t.row_slots(ri).iter().filter(|s| s.col > c).fold(u.col + u.span, |e, s| jm::min(e, s.col));
-                if let Some(b) = t.edge(u, Side::Bottom).filter(|b| border_width(Some(b)) > 0.0) {
-                    segs.push(Seg { x0: t.col_x(ri, c), x1: t.col_x(ri, end), col: c, end, spec: b });
-                }
-                c = end;
             }
         }
         segs.sort_by(|a, b| a.x0.total_cmp(&b.x0));
@@ -309,7 +313,7 @@ fn bottom_boundary(rc: &RowCtx, y: f64) -> Boundary<'_> {
     let last = rc.ri + 1 >= t.n_rows;
     for ci in &rc.infos {
         let Some(s) = t.row_slots(rc.ri).get(ci.j) else { continue };
-        let b = t.edge(s, Side::Bottom);
+        let b = if last { t.edge(s, Side::Bottom) } else { t.page_edge(s, Side::Bottom) };
         seg(&mut segs, ci.x0, ci.x1, s, if last { b.or(t.edge(s, Side::Top)) } else { b });
     }
     Boundary { segs, y, up: Some(rc.ri), down: None, closes: true }

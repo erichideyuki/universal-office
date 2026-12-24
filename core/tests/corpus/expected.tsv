@@ -548,7 +548,6 @@ word/autosphtml	documents=4
 word/autosplist	documents=6
 word/bdrthin	documents=4
 word/bdrw	documents=10
-word/bdrw/bdrw-p-double	rules=4.12
 word/bidi	documents=121 in-part=5
 word/bidi-layout	documents=45 in-part=41
 word/bidi/bdo-ltr-in-rtl	order=1
@@ -574,8 +573,6 @@ word/cellout	documents=16
 word/cellpic	documents=6
 word/cellsp	documents=7
 word/cellsp2	documents=14
-word/cellsp2/cs2f-200-3col	end=1.75 end-n=3 end-sum=5.25 rules=55.13
-word/cellsp2/cs2f-200-3col-thick	end=2.2 end-n=3 end-sum=6.6 rules=27.58
 word/cellwrap	documents=26
 word/colbal	documents=16
 word/colbal3	documents=10
@@ -746,7 +743,6 @@ word/lnnum3	documents=18
 word/looks	documents=7
 word/looks/highlight	paint=6.47
 word/looks/no-pprdefault	dy=20.15 dy-n=2 dy-sum=30.27
-word/looks/paragraph-borders	rules=13.9
 word/looks/table	rules=1.21
 word/looks/text	rules=6.52
 word/marborder	documents=17
@@ -775,8 +771,6 @@ word/partbl	documents=11
 word/pbanc	documents=8
 word/pbdr	documents=2
 word/pbdrshadow	documents=2
-word/pbdrshadow/pbs-c11	rules=2.59
-word/pbdrshadow/pbs-c15	rules=2.59
 word/pbfit	documents=8
 word/pbmark	documents=12
 word/pichidden	documents=4
@@ -800,7 +794,7 @@ word/rc-toggles	documents=19
 word/rc-toggles/tg-dstrike	rules=28.98
 word/rc-toggles/tg-emboss	colour=94.4
 word/rc-toggles/tg-imprint	colour=94.4
-word/rc-toggles/tg-outline	extra=4 lines=3 lost=30 rules=30
+word/rc-toggles/tg-outline	extra=4 lines=3 rules=30
 word/rc-toggles/tg-strike	rules=10.72
 word/rc-toggles/tg-vanish	extra=1 lines=2
 word/rc-vml	documents=9
@@ -857,15 +851,9 @@ word/tallwrap	documents=8
 word/tbinset	documents=7
 word/tbinset/ti-style-noln	boxes=1.15 lost=1.15
 word/tblbdmin	documents=3
-word/tblbdmin/tbm-pct	rules=21.19
-word/tblbdmin/tbm-pct-m0	end=1.61 end-n=2 end-sum=3.18 rules=26.43
-word/tblbdmin/tbm-pct-m40	rules=25.57
-word/tblbdrs	documents=25
-word/tblbdrs/between	fills=2.33
-word/tblbdrs/gaps-other	boxes=69.97 dx=2.41 dx-n=5 dx-sum=7.88 dy=31.13 dy-n=22 dy-sum=485.61 end=2.29 end-n=5 end-sum=7.26 lost=2077.66 moved=1 paint=3.51 rules=509.21
-word/tblbdrs/gaps-smallgap	fills=54 rules=21.02
+word/tblbdrs	documents=30
+word/tblbdrs/gaps-other	boxes=21.49 lost=427.98
 word/tblbdrs/run-border	rules=8.56
-word/tblbdrs/spaced-kinds	rules=382.77
 word/tblfloat	documents=18
 word/tblfoot	documents=3
 word/tblhdr2	documents=2
@@ -883,7 +871,6 @@ word/tblsqueeze	documents=8
 word/tblstyletr	documents=2
 word/tblvert	documents=2
 word/tblw	documents=17
-word/tblw/tblw-b-c15	rules=2.06
 word/tbover	documents=10
 word/tcell	documents=21
 word/tdend	documents=4
@@ -923,7 +910,6 @@ word/txgeom/tg-17	boxes=36 lost=48 rules=18
 word/txgeom/tg-18	lost=18 rules=18
 word/txrect	documents=5
 word/ulstyles	documents=17
-word/ulstyles/ul-dashLongHeavy	rules=8.84
 word/ulstyles/ul-dotted	rules=2.52
 word/ulstyles/ul-wavyDouble	rules=7
 word/ulstyles/ul-wavyHeavy	rules=10.32
@@ -1099,7 +1085,6 @@ word/wc-pgbreak	documents=26
 word/wc-printfold	documents=17
 word/wc-refs24	documents=4
 word/wc-rowkeep	documents=26
-word/wc-rowkeep/kn-vmcont-kn	extra=1
 word/wc-sections23	documents=5
 word/wc-sectparity	documents=88
 word/wc-styleref	documents=12
