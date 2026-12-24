@@ -375,6 +375,9 @@ pub struct LayoutOptions {
     /// order; the default `false` follows Word, for which a `w:tblStyle` naming an existing table style AFTER other
     /// children discards the direct properties read before it. Strict replays only.
     pub ts_tbl_style_order: bool,
+    /// The drawings as the frozen TS places and wraps them: without what the conformance corpus measured in Word (record
+    /// "Conformance: drawings and wrapping").
+    pub ts_drawings: bool,
 }
 
 impl LayoutOptions {
@@ -436,6 +439,7 @@ impl LayoutOptions {
             ts_cell_float_no_clamp: true,
             ts_gap_word_any_mode: true,
             ts_tbl_style_order: true,
+            ts_drawings: true,
             ..self
         }
     }
@@ -512,6 +516,7 @@ impl Default for LayoutOptions {
             ts_cell_float_no_clamp: false,
             ts_gap_word_any_mode: false,
             ts_tbl_style_order: false,
+            ts_drawings: false,
         }
     }
 }

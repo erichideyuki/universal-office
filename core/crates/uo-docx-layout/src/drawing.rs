@@ -433,7 +433,7 @@ pub fn shape_extras<'a>(s0: &'a ShapeStyle, theme: &Theme, w: &mut ResWriter<'_>
             fill_to: g.fill_to.as_ref().map(|f| Ltrb { l: num(f.l), t: num(f.t), r: num(f.r), b: num(f.b) }),
         });
     }
-    if let Some(sh) = &s.shadow
+    if let Some(sh) = s.shadow.as_deref().or(s0.vml.as_ref().and_then(|v| v.shadow.as_ref()))
         && let Some(c) = resolve_color(&sh.color, theme)
     {
         out.shadow =
@@ -455,12 +455,21 @@ pub fn shape_geom(style: &ShapeStyle, w: &mut ResWriter<'_>) -> LResult<ShapeGeo
         }
         None => None,
     };
-    let cust = match &style.cust {
+    let vml = style.vml.as_deref();
+    let adj = match vml.and_then(|v| v.arc) {
+        Some(arc) => Some(vec![(w.sym("adj")?, arc)]),
+        None => adj,
+    };
+    let cust = match vml.and_then(|v| v.cust.as_ref()).or(style.cust.as_ref()) {
         Some(c) => Some(w.cust(c)?),
         None => None,
     };
     Ok(ShapeGeom {
-        geom: w.sym(&style.geom)?,
+        geom: w.sym(match vml {
+            Some(v) if v.cust.is_some() => "custom",
+            Some(v) => v.geom.as_deref().unwrap_or(&style.geom),
+            None => &style.geom,
+        })?,
         adj,
         cust,
         flip_h: style.flip_h == Some(true),

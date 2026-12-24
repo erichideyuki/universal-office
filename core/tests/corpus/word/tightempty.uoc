@@ -1,0 +1,458 @@
+uo-corpus 1
+
+=== te-1line
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658469" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>1270000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>177800</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1778000" cy="762000"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="1">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+<wp:docPr id="229" name="obj 229"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1778000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst>
+</a:avLst>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Caixa Hxg</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0" anchor="t"/>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro.</w:t>
+@+ 7 4
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 507.59 = informaçãoasemàperíododadoscontratoprocedimento
+l 119.18 = 504.01 = osdeéempresasegurançaoperaçãonãodocumento
+l 131.78 = 497.99 = oanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 144.38 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 169.7 = 469.85 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 182.42 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 195.02 = 123.9 = registro.
+l 207.62 = 141.25 = DepoisHxg
+l 107.9 185.09 235.15 = CaixaHxg
+
+=== te-2lines
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-1line
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658470" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="230" name="obj 230"/>
+@@ 53 0
+@+ 53 5
+--- !office < te-1line
+@@ 7 6
+l 131.78 = 469.74 = oanáliseserviçoáreaexecuçãoprocessopara
+l 144.38 = 472.4 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 157.1 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 169.7 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 182.42 = 488.96 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 195.02 = 258.97 = responsávelconformecomregistro.
+@@ 15 0
+l 120.62 = = = CaixaHxg
+
+=== te-4lines
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-2lines
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658471" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="231" name="obj 231"/>
+@@ 53 0
+@+ 53 10
+--- !office < te-2lines
+@@ 8 6
+l 144.38 = 454.28 = qualidadeaprovaçãogestãocontrole
+l 157.1 = 504.48 = responsávelconformecomregistroúltimotécnica
+l 169.7 = 496.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 182.42 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 195.02 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 207.62 = 258.97 = responsávelconformecomregistro.
+l 220.34 = 141.25 = DepoisHxg
+@@ 15 1
+l 120.5 = = = CaixaHxg
+l 133.1 = = = CaixaHxg
+l 145.94 = = = CaixaHxg
+
+=== te-big
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-2lines
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658480" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="240" name="obj 240"/>
+@@ 55 6
+<w:rPr>
+<w:sz w:val="72"/>
+</w:rPr>
+<w:t>Hxg</w:t>
+--- !office < te-4lines
+@@ 9 5
+l 157.1 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.7 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 182.42 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 207.62 = 123.9 = registro.
+@@ 15 4
+l 131.3 185.09 246.69 36 Hxg
+
+=== te-bottom
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-1line
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658473" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="233" name="obj 233"/>
+@@ 60 1
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0" anchor="b"/>
+--- !office < te-1line
+@@ 5 6
+l 106.46 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 119.18 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 131.78 = 484 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 144.38 = 458.7 = clienteumaquerelatórioprazoatendimento
+l 157.1 = 507.59 = informaçãoasemàperíododadoscontratoprocedimento
+l 169.7 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+@@ 14 1
+l 155.18 185.09 235.15 = CaixaHxg
+
+=== te-center
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-2lines
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658474" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="234" name="obj 234"/>
+@@ 65 1
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0" anchor="ctr"/>
+--- !office < te-bottom
+@@ 6 7
+l 119.18 = 489.33 = operaçãonãodocumentooanáliseserviçoárea
+l 131.78 = 488.18 = execuçãoprocessoparaqualidadeaprovaçãogestão
+l 144.38 = 496.65 = controleresponsávelconformecomregistro
+l 157.1 = 493.8 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 169.7 = 477.24 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 182.42 = 477.54 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 195.02 = 337.16 = gestãocontroleresponsávelconformecomregistro.
+@@ 14 1
+l 125.18 185.09 235.15 = CaixaHxg
+l 138.02 = = = CaixaHxg
+
+=== te-empty
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-big
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658476" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="236" name="obj 236"/>
+@@ 53 8
+<w:p/>
+--- !office < te-1line
+@@ 14 1
+
+=== te-ins20
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-bottom
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658472" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="232" name="obj 232"/>
+@@ 60 1
+<wps:bodyPr lIns="0" tIns="254000" rIns="0" bIns="0" anchor="t"/>
+--- !office < te-empty
+@@ 14 0
+l 127.82 185.09 235.15 = CaixaHxg
+
+=== te-right
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-2lines
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658475" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="235" name="obj 235"/>
+@@ 54 5
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+--- !office < te-ins20
+@@ 14 1
+l 107.9 274.37 324.43 = CaixaHxg
+
+=== te-through
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-2lines
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658477" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 22 1
+<wp:wrapThrough wrapText="bothSides">
+@@ 30 2
+</wp:wrapThrough>
+<wp:docPr id="237" name="obj 237"/>
+--- !office = te-2lines
+
+=== te-y20
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-2lines
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658478" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:posOffset>254000</wp:posOffset>
+@@ 31 1
+<wp:docPr id="238" name="obj 238"/>
+--- !office < te-2lines
+@@ 14 2
+l 113.9 185.09 235.15 = CaixaHxg
+l 126.62 = = = CaixaHxg
+
+=== te-y8
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-y20
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658479" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 18 1
+<wp:posOffset>101600</wp:posOffset>
+@@ 31 1
+<wp:docPr id="239" name="obj 239"/>
+--- !office < te-y20
+@@ 4 4
+l 93.86 = 507.59 = Comregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 494.7 = prazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 476.44 = contratoprocedimentoosdeéempresa
+l 131.78 = 496.74 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+@@ 10 1
+l 169.7 = 503.65 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+@@ 14 2
+l 101.9 185.09 235.15 = CaixaHxg
+l 114.62 = = = CaixaHxg
+
+=== te-half-contour
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-ins20
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658246" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 1
+<wp:wrapPolygon edited="0">
+@@ 25 2
+<wp:lineTo x="0" y="10800"/>
+<wp:lineTo x="21600" y="10800"/>
+@@ 31 1
+<wp:docPr id="6" name="obj 6"/>
+@@ 60 1
+<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0"/>
+--- !office = te-1line
+
+=== te-no-text
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-empty
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658247" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="7" name="obj 7"/>
+@@ 36 1
+<wps:cNvSpPr/>
+@@ 51 6
+<wps:bodyPr/>
+--- !office < te-4lines
+@@ 15 4
+
+=== te-own-contour-edited
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-half-contour
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658245" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 6
+<wp:wrapPolygon edited="1">
+<wp:start x="132" y="0"/>
+<wp:lineTo x="132" y="20250"/>
+<wp:lineTo x="21382" y="20250"/>
+<wp:lineTo x="21382" y="0"/>
+<wp:lineTo x="132" y="0"/>
+@@ 31 1
+<wp:docPr id="5" name="obj 5"/>
+--- !office = te-1line
+
+=== te-own-contour
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-own-contour-edited
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658244" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 1
+<wp:wrapPolygon edited="0">
+@@ 31 1
+<wp:docPr id="4" name="obj 4"/>
+--- !office = te-1line
+
+=== te-white-fill
+--- word/media/image1.png = te-1line
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < te-ins20
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658248" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 31 1
+<wp:docPr id="8" name="obj 8"/>
+@@ 46 1
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:alpha val="0"/>
+</a:srgbClr>
+</a:solidFill>
+@@ 55 1
+<w:t xml:space="preserve">Caixa</w:t>
+@@ 60 1
+<wps:bodyPr/>
+--- !office < te-no-text
+@@ 15 0
+l 111.5 192.29 219.92 = Caixa

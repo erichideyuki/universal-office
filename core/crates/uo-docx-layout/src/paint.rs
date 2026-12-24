@@ -44,6 +44,8 @@ pub struct HrShape {
     /// `sh.style.fill ?? 'A0A0A0'`
     pub fill: Box<[u16]>,
     pub hr_no_shade: bool,
+    /// where Word puts it, not the frozen TS (`LayoutOptions::ts_drawings`)
+    pub office: bool,
 }
 
 /// What painting reads outside the line and its prepared paragraph (the TS `ctx`, `face.font` and
@@ -326,7 +328,8 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
                 && g.hr.is_some()
                 && let (Some(sh), Some(fr)) = (env.hr_shape(p, &g)?, line.hr_frame)
             {
-                paint_hr(env, p, out, &g, &sh, frame_x, fr, base_y)?;
+                let first_line = if line.start == 0 { p.first_line } else { 0.0 };
+                paint_hr(env, p, out, &g, &sh, (frame_x, first_line), fr, base_y)?;
             }
             if g.kind == GlyphKind::Box
                 && let Some(b) = g.check_box
@@ -786,11 +789,13 @@ fn paint_hr<E: PaintEnv + ?Sized>(
     out: &mut PassItems,
     g: &Glyph,
     sh: &HrShape,
-    frame_x: f64,
+    (frame_x, first_line): (f64, f64),
     fr: (f64, f64),
     base_y: f64,
 ) -> LResult<()> {
     let (left, right) = fr;
+    // (Word gives the rule the whole width and moves it by the first line's indent, past the margin too — corpus hrind)
+    let frame_x = frame_x + if sh.office { first_line } else { 0.0 };
     let avail = right - left;
     let mut w = match sh.hr_pct.filter(|&v| uo_jsnum::conv::truthy(v)) {
         Some(pct) => (avail * pct) / 1000.0,
@@ -809,7 +814,9 @@ fn paint_hr<E: PaintEnv + ?Sized>(
         };
     let m = env.face_metrics(g.face)?;
     let st = p.styles.get(g.style.0 as usize).ok_or(LayoutError::Internal("paint: hr style"))?;
-    let bottom = base_y - st.shift + m.descent * g.size_pt * 20.0 - 50.0;
+    // (in a line of exact height nothing goes below the baseline: corpus hrfont)
+    let desc = if sh.office && p.line_rule == crate::para::LineRule::Exact { 0.0 } else { m.descent * g.size_pt * 20.0 };
+    let bottom = base_y - st.shift + desc - 50.0;
     // `g.hr ?? sh.heightTwips`
     let h = g.hr.or(sh.height_twips);
     let fill = env.intern(&sh.fill)?;
@@ -923,6 +930,15 @@ pub fn border_width(b: Option<&BorderSpec>) -> f64 {
         "threeDEmboss" | "threeDEngrave" => tw + 2.0 * jm::max(14.0, jm::floor(tw / 2.0)),
         _ => tw,
     }
+}
+
+/// How far the box of a paragraph goes past its text on each side (twips), without the space and the width of its border.
+const SIDE_BORDER_GAP: f64 = 29.0;
+
+/// How far a side border of a paragraph goes past the text (twips).
+pub(crate) fn side_border_extent(b: Option<&BorderSpec>) -> f64 {
+    let Some(on) = border_on(b) else { return 0.0 };
+    SIDE_BORDER_GAP + on.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0) * 20.0 + border_width(b)
 }
 
 /// A band of a composite border (`Band`, paint.ts:310): thickness (twips) and colour (`None` = gap).
@@ -1161,7 +1177,7 @@ pub fn paint_para_box(
     between: bool,
 ) -> LResult<()> {
     let fill = shading_fill_of(cx, p)?;
-    const EXT: f64 = 29.0;
+    const EXT: f64 = SIDE_BORDER_GAP;
     let bl = p_bdr.and_then(|b| b.left.as_deref());
     let br = p_bdr.and_then(|b| b.right.as_deref());
     let space = |b: &BorderSpec| b.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0) * 20.0;
@@ -1477,13 +1493,16 @@ impl PaintEnv for Cx<'_, '_> {
             Some(c) => c.0.to_ts_string().encode_utf16().collect(),
             None => "A0A0A0".encode_utf16().collect(),
         };
+        let office = !self.opts.ts_drawings;
         Ok(Some(HrShape {
             hr_pct: sh.hr_pct.and_then(crate::model::JsNumber::as_f64),
-            width_twips: sh.width_twips.to_number(),
+            // without `o:hrpct` the line has the whole width, whatever the style says (corpus hrind)
+            width_twips: if office && !sh.hr_fixed { 0.0 } else { sh.width_twips.to_number() },
             height_twips: sh.height_twips.to_number(),
             hr_align: sh.hr_align.clone(),
             fill,
-            hr_no_shade: sh.hr_no_shade == Some(true),
+            hr_no_shade: sh.hr_no_shade == Some(true) || (office && sh.hr_flat),
+            office,
         }))
     }
 

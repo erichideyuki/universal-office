@@ -693,22 +693,9 @@ const CELLCLAMP: Group = Group {
         "licf-tight-r",
         "licf-tight-r-c14",
     ],
-    // OPEN (outside the plan's items, not a cell rule): the lic-tight-*/lic-through-* box has NO fill and NO outline, and
-    // Word's tight/through wrap of such an invisible shape blocks only the lines beside the box's own TEXT (its first
-    // line), in the body as in a cell, whatever the polygon says (edited 0 or 1) — measured 2026-11-14 (`wctabtt`,
-    // `wctabtt2`: the same box filled or outlined wraps like a square box). Both engines wrap around the whole polygon.
-    // The clamp itself is Word's: the box x is equal here, and the filled `licf-*` copies (`wctabtt3`) are equal by
-    // whole lines; the `t2-cell-*` cases (filled / outlined / filled without outline, offsets 6 and 14) are equal too.
-    open: &[
-        "lic-through-l",
-        "lic-through-l-c14",
-        "lic-through-r",
-        "lic-through-r-c14",
-        "lic-tight-l",
-        "lic-tight-l-c14",
-        "lic-tight-r",
-        "lic-tight-r-c14",
-    ],
+    // The lic-tight-*/lic-through-* box has no fill and no outline: Word's contour of it is its text (record
+    // uo-docx-layout, "Conformance: drawings and wrapping"; the corpus groups tightempty and wc-cellclamp).
+    open: &[],
 };
 const TBLORDER: Group = Group {
     name: "tblorder",

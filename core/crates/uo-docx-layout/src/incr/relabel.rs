@@ -309,6 +309,7 @@ impl Relabel for Engine {
             endnotes_done: _,
             pinned_floats: _,
             chain_slices,
+            chain_table_w: _,
             field_at: _,
             cell_ps: _,
             cell_collect: _,

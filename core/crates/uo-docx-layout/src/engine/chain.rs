@@ -47,7 +47,8 @@ enum RBlock<'a> {
     /// `sliceParagraphFrom(p, off)`
     Slice(RtPara),
     /// `{ ...t, rows: t.rows.slice(from) }` of a model table (slices of slices add up)
-    Rows(&'a Table, usize),
+    /// (and the width of the box it began in: its columns stay as they were — corpus txbxlink)
+    Rows(&'a Table, usize, f64),
 }
 
 /// Wave 7c (W, item 3): the cut of a chain's content when `split_content` keeps nothing in the box — without the widow
@@ -240,6 +241,11 @@ impl Engine {
     /// `chainSlice(chain, tb, env0)` (engine.ts:3278): the piece of the chain's content that fits in
     /// box `tb` (laid out once per pass, F7d-4).
     pub(crate) fn chain_slice(&mut self, cx: &mut Cx<'_, '_>, cid: ChainId, tb: TbKey, env0: ChainEnv) -> LResult<CellContent> {
+        // the story 0 is none: Word leaves the boxes linked to it empty, the first one too (corpus txbxlink)
+        let none = |c: &crate::ldoc::Chain<'_>| c.boxes.first().and_then(|b| b.story).is_some_and(|id| !id.truthy());
+        if !cx.opts.ts_drawings && cx.ldoc.chains.get(cid.ix()).is_some_and(none) {
+            return Ok(empty());
+        }
         if !self.chain_slices.contains_key(&cid) {
             self.chain_slices.insert(cid, IndexMap::new());
             self.chain_layout(cx, cid, env0)?;
@@ -296,7 +302,7 @@ impl Engine {
                 let owned: Vec<Table> = rem
                     .iter()
                     .filter_map(|b| match b {
-                        RBlock::Rows(t, from) => Some(rows_copy(t, *from)),
+                        RBlock::Rows(t, from, _) => Some(rows_copy(t, *from)),
                         _ => None,
                     })
                     .collect();
@@ -313,13 +319,19 @@ impl Engine {
                 let mut cx2 = super::flow::with_ldoc!(cx, cx.ldoc);
                 let iw = jm::max(1.0, fr.iw);
                 let field_ps = env0.field_ps;
+                let began = match rem.first() {
+                    Some(RBlock::Rows(_, _, w)) if !cx.opts.ts_drawings => Some(*w),
+                    _ => None,
+                };
                 self.pure_static(&mut cx2, |e, cx| {
+                    e.chain_table_w = began;
                     let saved = e.field_page;
                     if field_ps.is_some() {
                         e.field_page = field_ps;
                     }
                     let r = e.layout_static(cx, &blocks, 0.0, iw, &env, &txbx, None, 0.0, None);
                     e.field_page = saved;
+                    e.chain_table_w = None;
                     r
                 })?
             };
@@ -421,12 +433,12 @@ impl Engine {
                         Some(RBlock::Table(t)) if row > 0.0 => {
                             let r = super::index_of(row).ok_or(LayoutError::Internal("chain: row"))?;
                             rows = if ju == 0 { cur_rows } else { 0 }.saturating_add(u32::try_from(r).unwrap_or(u32::MAX));
-                            rem = std::iter::once(RBlock::Rows(t, r)).chain(rest()).collect();
+                            rem = std::iter::once(RBlock::Rows(t, r, jm::max(1.0, fr.iw))).chain(rest()).collect();
                         }
-                        Some(RBlock::Rows(t, from)) if row > 0.0 => {
+                        Some(RBlock::Rows(t, from, w)) if row > 0.0 => {
                             let r = super::index_of(row).ok_or(LayoutError::Internal("chain: row"))?;
                             rows = if ju == 0 { cur_rows } else { 0 }.saturating_add(u32::try_from(r).unwrap_or(u32::MAX));
-                            rem = std::iter::once(RBlock::Rows(t, from.saturating_add(r))).chain(rest()).collect();
+                            rem = std::iter::once(RBlock::Rows(t, from.saturating_add(r), *w)).chain(rest()).collect();
                         }
                         _ => rem = blocks.get(ju..).unwrap_or(&[]).to_vec(),
                     }

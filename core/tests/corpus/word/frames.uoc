@@ -83,7 +83,6 @@ l 308.93 = 461.95 = aprovaçãogestãocontroleresponsávelconformecomregistroúl
 l 93.86 = 146.91 = MolduraHxg
 
 === fr-body-border
-@ why engine: the text next to a frame with a border starts 3.3 pt further right in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

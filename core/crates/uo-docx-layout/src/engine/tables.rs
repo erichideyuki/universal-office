@@ -446,6 +446,7 @@ impl Engine {
         ps: Option<PageIx>,
     ) -> LResult<TableLayout> {
         let saved = self.cell_ps.replace(ps);
+        let frame_w = self.chain_table_w.take().unwrap_or(frame_w);
         let r = layout_table(cx, self, t, frame_x, frame_w, at);
         self.cell_ps = saved;
         r

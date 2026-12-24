@@ -11,21 +11,18 @@ the line and the `@ why`.
 
 ## Word (`word/`)
 
-- Presets that Write does not know (callouts, scrolls, moon …) are drawn as rectangles: txgeom/tg-02, tg-09, tg-12,
-  tg-17, tg-18 (13 documents).
-- Text is laid out against the wrong side of the picture with wrapping on the largest side of a centred contour:
-  wrapcontour/ct-diamond-tight-center-largest.
 - w:outline, emboss and imprint are not drawn: rc-toggles/tg-outline, tg-emboss, tg-imprint.
 - w:vanish in both the paragraph and the character style is a toggle, so the text is seen in Word:
   rc-toggles/tg-vanish.
-- A linked text box with id 0 shows the overflow of the first one; Word shows nothing: txbxlink/lk-id0.
 - In mode 12 a table does not go to the right of a text box of its own cell with layoutInCell 0:
   w7c-txbxcell/lc-cell-lic0-c12.
 - Text wider than a centred or right tab stop allows starts left of the margin; Word starts it at the margin in mode
   14: tabs/tabs-overflow-c14.
-- wp14:sizeRelH and sizeRelV are not applied: rc-draw/dw-sizerel-margin, rc-draw/dw-sizerel-page.
-- Word draws the empty nodes of a SmartArt without text: dgmspace/dgm-empty-189.
-- The picture anchored to a paragraph with space before is 10 to 20 pt too low: anchorbefore/ab-after-b400 (7).
+- Of a SmartArt without a node and with an empty drawing part, Word lays out three empty nodes from the layout
+  definition: dgmspace/dgm-empty-189. Real files carry the drawing part, which is what we draw.
+- The built-in geometry of a VML shape whose v:shapetype is not in the document: vmlpath/vp-type-missing.
+- Word rasterizes the shadow of a shape, and with it its text, as pictures; the comparison finds no partner for them:
+  rc-draw/dw-shadow.
 - docDefaults without w:pPrDefault: Word puts 10 pt after each paragraph: looks/no-pprdefault.
 - w:beforeLines and w:afterLines without w:before and w:after are ignored: rc-para/pa-lines.
 - Automatic text colour: white on a dark run shading in Word; on paragraph and cell shading it turns white only on a
@@ -43,14 +40,9 @@ the line and the `@ why`.
 - Without a table style the cells have no side margins in Word, 5.4 pt in ours: looks/table.
 - A cell border of w:val none removes the border of the neighbour: rc-table/tb-noneborders; the border between rows of
   different extent: rc-table/tb-wafter.
-- A VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours: rc-vml/vm-rect,
-  vm-gradient, vm-path (6).
-- Word keeps the text away by the effectExtent of the shadow: rc-draw/dw-shadow.
 - A PAGE field after a page break in its paragraph gives the page the paragraph starts on: rc-fields/fl-simple.
 - w:wordWrap 0 also breaks where the word would fit less than whole: rc-para/pa-off-wordWrap.
 - w:textAlignment is not applied: rc-para/pa-textalign-bottom (3).
-- A table in a linked text box is 9 pt narrower: txbxlink/lk-table2.
-- In a cell, a line beside a tight or through picture breaks one word earlier: wc-cellclamp/lic-tight-l (8).
 - The vertical line of a bar tab stop is not drawn: wc-l-tabs/tabs-bar-c14.
 - A form drop-down without a result has no gap (Word: about 30 pt): hidetext/ff-dropdown; an empty form text field is
   15 pt too wide: objects/form-fields; the box of a check box is 0.6 to 1.9 pt too small: cbline/cbl-l240-s0.
@@ -69,11 +61,9 @@ the line and the `@ why`.
 - 'Segoe UI Baltic', 'Segoe UI CE' and 'CalibriLight' are Segoe UI and Calibri Light in Word, no known font in ours:
   wc-fonts_sys/c2x-segoe_ui_baltic, c2y-segoe_ui_ce, c5x-calibrilight.
 - The font Word takes for a character the text's font does not have: fallback/set-cambria, han-unset-calibri (9).
-- The text beside a frame with a border starts 3.3 pt further right in Word: frames/fr-body-border.
 - Autofit columns: 1.2 to 1.7 pt in tables squeezed into the page (tblsqueeze/to-pct-letters), 2 pt with cell spacing
   (cellsp2/cs2f-200-3col), 3 pt with 6 pt borders, whose side borders are also cut between two rows
-  (tblbdmin/tbm-pct-m0), 0.4 pt fitted to pictures (cellpic/cp-hdr-full).
-- A horizontal line (o:hr) is 1.3 to 1.7 pt too far right: hrfont/hrf-body-0 (7).
+  (tblbdmin/tbm-pct-m0).
 - The strikeout stands on yStrikeoutPosition in ours and hangs from it in Word, 0.7 pt: rc-toggles/tg-dstrike,
   looks/text.
 - The strike and underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word: revisions/mk-text.
@@ -88,9 +78,8 @@ the line and the `@ why`.
   (wc-formula25/b25-en-US), the colour of a cut ligature (ligwidth/lw-calibri), a line with en spaces in Calibri
   (enspace/es-calibri), the character grid (wc-l-cgrid/cgrid-lc-4096, wc-l-charsind/charsind-grid), a word or a leader
   dot that fits by hundredths of a point (jsweep/js-arial-11, wc-l-jdist/m-jdist-carlito, tdsweep/tds-arb11), metafile
-  text (wmftext/wt-vml), the paragraph after a VML group (rc-vml/vm-group), one subscript size of Courier New
-  (supraise/sr-courier-new), an empty paragraph with a text shadow (shadowh/shh-empty-18), the outline of a styled
-  text box (tbinset/ti-style-noln).
+  text without its own spacing (wmftext/wt-vml: Windows sets each letter to whole pixels of the picture's size, by the
+  hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures), one subscript size of Courier New (supraise/sr-courier-new).
 - A subscript of Cambria after letters of 100 pt and more is 65 % of the text, 60 % in Word:
   wc-l-supbig/supbig-cambria.
 - A double diagonal border of a cell is drawn as one line: rc-table/tb-diagonal.

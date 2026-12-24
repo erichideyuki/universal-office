@@ -64,6 +64,7 @@ pub(crate) fn state_string(e: &Engine) -> String {
         endnotes_done,
         pinned_floats,
         chain_slices,
+        chain_table_w,
         field_at,
         cell_ps,
         cell_collect,
@@ -102,7 +103,7 @@ pub(crate) fn state_string(e: &Engine) -> String {
     put!(carry_anchor_gap, note_carry, row_note_cut, flow_fills, en_flow, cur_endnote, endnotes_done, pinned_floats);
     put!(chain_slices, field_at, cell_ps, cell_collect, late_marks, scratch, static_seq, field_page, en_blocks, sect_geoms);
     put!(geoms, cover_page, first_page_number, list_texts, note_cache, sep_cache, found, fields, kl_col_to_page, mirror_static);
-    put!(float_line_top, body_early, field_lang);
+    put!(float_line_top, body_early, field_lang, chain_table_w);
     s
 }
 

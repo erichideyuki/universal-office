@@ -324,6 +324,8 @@ pub struct Engine {
     /// carried (memo within the pass, held by a checkpoint): `chainSlices`
     /// (`Map<TextboxChain, Map<DrawingTextbox, CellContent>>`, K2d)
     pub chain_slices: IndexMap<ChainId, IndexMap<TbKey, CellContent>>,
+    /// between two calls: the width the next table is laid out in, of the linked box it began in
+    pub chain_table_w: Option<f64>,
     /// carried: the page and body block the `fieldValue(ps, block)` closure of the paragraph being
     /// prepared captured (`ParaEnv.field` = `FieldSource::Page`, LA3)
     pub field_at: Option<(PageIx, i64)>,
