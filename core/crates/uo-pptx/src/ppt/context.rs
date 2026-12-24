@@ -28,11 +28,14 @@ pub struct ConvertOptions {
     /// PowerPoint (measured, Slides wave 5: `Shape.Type` = msoChart, `HasChart`) opens them as native charts from the
     /// BIFF8 chart substream of the embedded workbook (`uo_charts::biff`). Default: false (PowerPoint).
     pub ts_ppt_charts: bool,
+    /// true = TS: a subtitle placeholder of a main master is one of the master's, whose prompt is not drawn. PowerPoint knows
+    /// none there (LibreOffice writes them): it is a shape of the master as any other, and its text is on every slide.
+    pub ts_master_subtitle: bool,
 }
 
 impl Default for ConvertOptions {
     fn default() -> Self {
-        ConvertOptions { use_round_trip: true, today: None, ts_ppt_charts: false }
+        ConvertOptions { use_round_trip: true, today: None, ts_ppt_charts: false, ts_master_subtitle: false }
     }
 }
 
@@ -40,7 +43,7 @@ impl ConvertOptions {
     /// The frozen TS converter (the B2 byte-parity replays and every TS-parity harness that converts a `.ppt`).
     #[must_use]
     pub fn ts_strict() -> ConvertOptions {
-        ConvertOptions { ts_ppt_charts: true, ..ConvertOptions::default() }
+        ConvertOptions { ts_ppt_charts: true, ts_master_subtitle: true, ..ConvertOptions::default() }
     }
 }
 
@@ -180,6 +183,8 @@ pub struct ConvCtx<'a> {
     pub charts: u32,
     /// `ConvertOptions::ts_ppt_charts`
     pub ts_ppt_charts: bool,
+    /// `ConvertOptions::ts_master_subtitle`
+    pub ts_master_subtitle: bool,
     /// Budget of converted TEXT characters (all the shapes, repeated ones included): a large
     /// block referenced by thousands of shapes (OutlineTextRefAtom) multiplied the output without limit.
     pub text_budget: f64,
@@ -219,6 +224,7 @@ pub struct PartCtx<'c, 'a> {
     pub bg_color: Option<String>,
     /// MASTER part (master/title shapes): the document's default fill applies
     pub is_master: bool,
+    pub is_main_master: bool,
     /// blocks of the SlideListWithText (OutlineTextRefAtom)
     pub outline: Vec<Rc<TextBlock>>,
     /// the slideId of the slide (key of the outline's PP9 in the document)
@@ -286,6 +292,7 @@ impl<'c, 'a> PartCtx<'c, 'a> {
             scheme,
             bg_color: None,
             is_master: false,
+            is_main_master: false,
             outline,
             slide_id: None,
             used_ids: used,

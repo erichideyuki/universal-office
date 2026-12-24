@@ -900,8 +900,8 @@ pub(crate) fn link_rects(marks: &[links::Mark], runs: &[RunLink], list: &SlidesL
 /// line top minus 0.34 em), 2.1 em tall, and the link rectangle is the union of the shape's box and that object, so the
 /// box grows by `max(0, 0.6 em − left inset)` to the left and, for top-anchored text, `max(0, 0.34 em − top inset)` upwards
 /// (Aptos 0.30 em: the face is not known here, 0.34 is taken) and down to the object's bottom (60 pt text in an 80 pt box).
-/// The em is the size of the shape's first run (18 pt without one); a shape without text, or a turned shape, keeps its
-/// box. Returns `(left, up, the object's bottom below the grown top)`.
+/// The em is the size of the shape's first run (18 pt without one); a shape without text keeps its box, and a turned
+/// shape's box is joined to the corner where the object starts, turned with it. Returns `(left, up, the object's bottom below the grown top)`.
 fn click_reach(sh: &uo_dml_render::model::Shape) -> (f64, f64, Option<f64>) {
     let Some(tb) = sh.tx_body.as_deref() else { return (0.0, 0.0, None) };
     let Some(run) = tb.paragraphs.iter().flat_map(|p| p.runs.iter()).find(|r| !r.text.is_empty()) else { return (0.0, 0.0, None) };
@@ -1051,10 +1051,22 @@ fn page_links<'a>(deck: &mut Deck, runs: &'a [RunLink], g: &PageGeo<'_>) -> Page
     for b in crate::links::slide_links(deck, index, view).unwrap_or_default() {
         let rot = usize::try_from(b.shape).ok().and_then(|i| slide.shapes.get(i)).and_then(|s| s.xfrm.as_ref()).and_then(|x| x.rot);
         let Some(mut r) = links::rotated_box(b.rect, rot) else { continue };
-        if g.pp && b.source == LinkSource::ShapeClick && rot.is_none_or(|v| v == 0.0) {
+        if g.pp && b.source == LinkSource::ShapeClick {
             let sh = usize::try_from(b.shape).ok().and_then(|i| slide.shapes.get(i));
             let (dx, dy, bottom) = sh.map_or((0.0, 0.0, None), click_reach);
-            r = [r[0] - dx, r[1] - dy, r[2], bottom.map_or(r[3], |b| uo_jsnum::math::max(r[3], r[1] - dy + b))];
+            if rot.is_some_and(|v| v != 0.0) {
+                // the corner where the invisible text object starts, turned with the shape
+                if let Some(p) = links::turned_with(
+                    b.rect,
+                    rot,
+                    [b.rect[0] - dx, b.rect[1] - dy, uo_jsnum::math::max(dx, 1e-3), uo_jsnum::math::max(dy, 1e-3)],
+                ) {
+                    let (min, max) = (uo_jsnum::math::min, uo_jsnum::math::max);
+                    r = [min(r[0], p[0]), min(r[1], p[1]), max(r[2], p[2]), max(r[3], p[3])];
+                }
+            } else {
+                r = [r[0] - dx, r[1] - dy, r[2], bottom.map_or(r[3], |b| uo_jsnum::math::max(r[3], r[1] - dy + b))];
+            }
         }
         // a run-level jump the emission marked is placed per run (above), not over the shape's box
         if b.source == LinkSource::RunJump && jump_shapes.contains(&b.shape) {

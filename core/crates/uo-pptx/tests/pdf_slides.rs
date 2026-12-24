@@ -216,8 +216,9 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
 /// before 0.9.4's hidden shapes (not drawn under PowerPoint's rules: 11674, 9087, 1477) and P10 (2026-12-01: an unknown
 /// latin family drawn in Calibri/Carlito, not Liberation Sans, wraps some linked lines differently), and (11629, 9059, 1474,
 /// 14) before front D (2026-12-13: right-to-left paragraphs laid out mirrored and cut at their bidi levels, so a linked run of
-/// mixed direction is several pieces and a mirrored line can come back onto the page).
-const PP_LINKS: (u64, u64, u64, usize) = (11634, 9054, 1478, 14);
+/// mixed direction is several pieces and a mirrored line can come back onto the page), and (11634, 9054,
+/// 1478, 14) before the click of a turned shape reached to its text object (2026-12).
+const PP_LINKS: (u64, u64, u64, usize) = (11640, 9059, 1478, 14);
 
 /// The text of the PDF is the text of the lists: the multiset of characters the runs draw (those the face has a glyph
 /// for) equals the multiset read back through the ToUnicode maps, over the samples and some generated decks.

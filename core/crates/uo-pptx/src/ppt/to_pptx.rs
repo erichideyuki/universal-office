@@ -265,6 +265,7 @@ pub fn ppt_to_pptx_parts<'a>(
         diagrams: 0,
         charts: 0,
         ts_ppt_charts: opts.ts_ppt_charts,
+        ts_master_subtitle: opts.ts_master_subtitle,
         text_budget: TEXT_BUDGET,
         complex_media: OMap::new(),
         recolor_media: OMap::new(),
@@ -315,6 +316,7 @@ pub fn ppt_to_pptx_parts<'a>(
         let bg_shape = background_of(doc, m).or_else(|| main.and_then(|x| background_of(doc, x)));
         pc.bg_color = background_color(bg_shape, &pc);
         pc.is_master = true;
+        pc.is_main_master = m.kind == SlideKind::MainMaster;
         // decorations of the main master under a title master with fMasterObjects
         let mut tree = String::new();
         if m.kind == SlideKind::TitleMaster

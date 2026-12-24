@@ -1296,3 +1296,8 @@ tree without the git-ignored script fonts most rows of that file differ before a
 The export modules grow by what `uo-fonts-shape.md` measured for a module that calls the shaper (+1.05 MB raw, +357 KB gzip
 in uo-write); the viewers do not link harfrust. All four validate against the Safari 15 feature set (`wasm-tools validate
 --features=-all,wasm1,mutable-global,saturating-float-to-int,sign-extension,reference-types,multi-value,bulk-memory`).
+
+## The subtitle of a `.ppt` master (2026-12) — `ConvertOptions::ts_master_subtitle`
+
+A main master has no subtitle placeholder in PowerPoint. LibreOffice writes one;
+PowerPoint takes it for a shape of the master and prints its text on every slide.
