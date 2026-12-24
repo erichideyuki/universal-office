@@ -177,7 +177,11 @@ js_object! {
         opt edited: bool = "edited",
     }
     hidden {
-        pub drawing: DrawingId
+        pub drawing: DrawingId,
+        /// `o:hr` with `o:hrpct="0"`: as wide as `width` says
+        pub hr_fixed: bool,
+        /// `o:hr` without `o:hrstd`: no relief
+        pub hr_flat: bool
     }
 }
 
@@ -255,6 +259,9 @@ js_object! {
     hidden {
         /// the content, stored once
         pub content: Story,
+        /// of a VML shape that is not a rectangle, how far its text stands from the sides (left, top, right and bottom, in
+        /// fractions of the room the insets leave)
+        pub vml_text: Option<[f64; 4]>,
         /// how `paras` relates to `blocks`
         pub view: TextboxView,
         pub drawing: DrawingId,
