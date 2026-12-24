@@ -297,6 +297,19 @@ pub struct PresetGeometry {
 /// values (`adj`, by name in `adj_names` or in the order of the `avLst`). `None` = no
 /// definition.
 pub fn eval_preset(name: &str, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>) -> Option<PresetGeometry> {
+    eval_preset_with(name, w, h, adj, adj_names, true)
+}
+
+/// [`eval_preset`]; `ts`: the angles of an arc are read after the path is scaled to the rectangle, as the TS did. Office reads
+/// them in the path's own units (the cloud of `slides/draw/presets-1`).
+pub(super) fn eval_preset_with(
+    name: &str,
+    w: f64,
+    h: f64,
+    adj: Option<&[f64]>,
+    adj_names: Option<&[&str]>,
+    ts: bool,
+) -> Option<PresetGeometry> {
     let def = lookup(name)?;
     let vars = preset_vars(def, w, h, adj, adj_names);
     let mut out =
@@ -352,7 +365,13 @@ pub fn eval_preset(name: &str, w: f64, h: f64, adj: Option<&[f64]>, adj_names: O
                     if rx <= 0.0 || ry <= 0.0 || sw == 0.0 {
                         continue;
                     }
-                    let (seg, x, y) = arc_core(cx, cy, rx, ry, st, sw);
+                    let (seg, x, y) = if ts {
+                        arc_core(cx, cy, rx, ry, st, sw)
+                    } else {
+                        let (seg, x, y) = arc_core(cx / sx, cy / sy, arg(0), arg(1), st, sw);
+                        let PathSeg::E { cx: ex, cy: ey, a0, a1, ccw, .. } = seg else { continue };
+                        (PathSeg::E { cx: ex * sx, cy: ey * sy, rx, ry, a0, a1, ccw }, x * sx, y * sy)
+                    };
                     out.subs.push(seg);
                     cx = x;
                     cy = y;

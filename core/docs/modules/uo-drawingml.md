@@ -1124,6 +1124,18 @@ script already loads both TS readers; extend it with their `.ppt` samples (`slid
 The Slides/Sheet tree and master functions above; a wasm run of the odraw tests (no wasm export
 uses odraw yet: D4 adds the convert entry point); the Opus security review (milestone).
 
+## What Office does and 0.9 did not (2026-12-24)
+
+Measured in PowerPoint (`slides/draw/color-*`, `presets-*` of the conformance corpus):
+
+- `a:red`, `a:green`, `a:blue` and their `Mod`/`Off` (`ColorModKind::{Channel, ChannelMod, ChannelOff}`) work on the linear
+  channel; `a:inv` too (`ColorModKind::office_from_name`). Word reads its colours with `from_name`, without the channel
+  modifiers: it was not asked.
+- `office_color_mods`: `a:gamma` and `a:invGamma` convert the colour; `office_alpha`: the opacity modifiers in order.
+- `sc_rgb_color`, `hsl_color`, `preset_color` (the 140 names and their `dk`/`lt`/`med` forms).
+- `office_preset_path`: every shape from its official definition, arcs evaluated before the shape is stretched to its box, each
+  path of a shape filled by the even-odd rule. `preset_path` keeps the 0.9 shapes for Word and for the replays.
+
 ## Verification (gate 2 — YYYY-MM-DD)
 
 ### Parity
