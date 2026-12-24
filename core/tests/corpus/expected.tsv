@@ -23,6 +23,7 @@ calc/eng/IMSEC	15=2 44=2
 calc/eng/IMSECH	44=2
 calc/eng/IMSIN	44=2
 calc/eng/IMTAN	15=1
+calc/entry	documents=3 in-part=1
 calc/entry/rewrite	79:local=2
 calc/fin	documents=55 in-part=11
 calc/fin/ACCRINT	5=13 5:text=5
@@ -68,6 +69,7 @@ calc/math/EXP	31:text=5 33:text=7
 calc/math/MINVERSE	13=1
 calc/math/MULTINOMIAL	10=2 13=3 25=1 9=2
 calc/numfmt	documents=10
+calc/rates	documents=1
 calc/rates/XIRR	1=8 10=8 11=8 12=8 13=7 14=8 15=8 16=8 17=8 18=8 19=8 2=8 20=7 21=8 22=8 23=8 24=8 25=7 26=16 26:text=5 27=8 28=8 29=8 3=8 30=7 31=8 32=7 33=7 34=8 35=7 36=8 37=7 38=8 39=8 4=8 40=8 5=8 6=8 7=8 8=8 9=8
 calc/stat	documents=56 in-part=2
 calc/stat-dist	documents=70
@@ -183,6 +185,7 @@ playback/probes/bg-probe	boxes=1 boxes-by=30 frames=3 parts=17 parts-by=14.26 st
 playback/probes/calib	frames=1 moves=3 seen=1
 playback/probes/calib-iter	frames=1
 playback/probes/media-probe	frames=1 starts=5 starts-by=4.8
+sheet/cells	documents=15 in-part=4
 sheet/cells/cell-borders	p1:edge-look=0.24 p1:edges=1.22
 sheet/cells/cell-borders-grid	p1:edge-look=0.95 p1:edges=1.03
 sheet/cells/cell-bw	p1:edge-look=5.8 p1:edges=0.01
@@ -395,12 +398,6 @@ word/autosphtml	documents=4
 word/autosplist	documents=6
 word/bdrthin	documents=4
 word/bdrw	documents=10
-word/bdrw/bdrw-p-double	rules=65.48
-word/bdrw/bdrw-t-dashed	rules=7.62
-word/bdrw/bdrw-t-dotted	rules=7.62
-word/bdrw/bdrw-t-double	rules=91.66
-word/bdrw/bdrw-t-single	rules=14.28
-word/bdrw/bdrw-t-thick	rules=14.28
 word/bidi	documents=121 in-part=5
 word/bidi-layout	documents=45 in-part=41
 word/bidi/bdo-ltr-in-rtl	order=1
@@ -421,48 +418,19 @@ word/cbline/cbl-l360-s0	boxes=1.1 lost=1.1
 word/cbline/cbl-l360-s22	boxes=1.12 lost=1.12
 word/cbline/cbl-l360-s36	boxes=1.23 end=1.92 lost=1.23
 word/cellftbl	documents=7
-word/cellftbl/cft-text-margin-left-0	rules=2.1
-word/cellftbl/cft-text-margin-left-0-empty	rules=2.1
-word/cellftbl/cft-text-margin-right-425	rules=6.31
-word/cellftbl/cft-text-margin-right-425-empty	rules=6.31
-word/cellftbl/cft-text-page-x5000-300	rules=2.1
-word/cellftbl/cft-text-page-x5000-300-empty	rules=2.1
 word/cellnote	documents=4
 word/cellout	documents=16
 word/cellpic	documents=6
-word/cellpic/cp-body-1	rules=17.07
-word/cellpic/cp-body-2	rules=17.07
-word/cellpic/cp-hdr-cont0	rules=13.39
-word/cellpic/cp-hdr-full	rules=13.39
-word/cellpic/cp-hdr-noauto	rules=13.39
-word/cellpic/cp-hdr-noimg	rules=13.39
 word/cellsp	documents=7
 word/cellsp2	documents=14
-word/cellsp2/cs2-0-thick-mar0	rules=2.91
-word/cellsp2/cs2-100-thick-mar0	rules=19.63
-word/cellsp2/cs2-200-thick	rules=25.12
-word/cellsp2/cs2f-200-3col	end=1.75 end-n=3 end-sum=5.25 rules=55.13
-word/cellsp2/cs2f-200-3col-thick	end=2.2 end-n=3 end-sum=6.6 rules=91.13
 word/cellwrap	documents=26
 word/colbal	documents=16
 word/colbal3	documents=10
 word/colbreak	documents=34
-word/colbreak/cb-emptysect-aftertbl	rules=2.14
-word/colbreak/cb-emptysect-aftertbl-c11	rules=2.14
-word/colbreak/cb-emptysect-aftertbl-c14	rules=2.14
-word/colbreak/cb-tbl-sp-empty-text	rules=2.14
-word/colbreak/cb-tbl-sp-empty-text-c11	rules=2.14
-word/colbreak/cb-tbl-sp-empty-text-c14	rules=2.14
-word/colbreak/cb-tbl-sp-text	rules=2.14
 word/coltbl	documents=2
 word/compat-text	documents=12 in-part=3
 word/compat-text/txt-arial-c15	end=5.75
 word/contband	documents=6
-word/contband/cb-float-bottom	rules=4.71
-word/contband/cb-float-inside	rules=4.71
-word/contband/cb-flow-bottom	rules=4.27
-word/contband/cb-flow-inside	rules=4.27
-word/contband/cb-flow-top	rules=2.55
 word/ctlspace	documents=1
 word/ctxmark	documents=5
 word/dashsym	documents=3
@@ -470,12 +438,6 @@ word/delmark	documents=1
 word/dgmspace	documents=3
 word/dgmspace/dgm-empty-189	fills=6 lost=18
 word/docgrid	documents=6
-word/docgrid/grid-calibri-after	rules=2.13
-word/docgrid/grid-chars360-c15	rules=2.13
-word/docgrid/grid-lines312-c11	rules=2.13
-word/docgrid/grid-lines312-c15	rules=2.13
-word/docgrid/grid-lines360-c11	rules=2.13
-word/docgrid/grid-lines360-c15	rules=2.13
 word/eafont	documents=3 in-part=3
 word/easpace	documents=16 in-part=2
 word/effext	documents=5
@@ -519,57 +481,19 @@ word/formtext/ft-en5-both	end=6.91 end-n=2 end-sum=9.34
 word/frames	documents=18
 word/frames/fr-body-border	dx=3.27 dx-n=2 dx-sum=6.54
 word/ftable	documents=9
-word/ftable/ft-split-rows	rules=2.33
 word/ftable2	documents=22
 word/ftaftdist	documents=52
 word/ftafter	documents=14
 word/ftanchor	documents=9
-word/ftanchor/fa-anchors-break	rules=4.29
-word/ftanchor/fa-anchors-only	rules=4.29
-word/ftanchor/fa-empty-anchors-break	rules=4.29
-word/ftanchor/fa-overlap-anchors-only	rules=4.3
-word/ftanchor/fa-overlap-empty-anchors-break	rules=4.3
-word/ftanchor/fa-overlap-text-break	rules=4.3
-word/ftanchor/fa-text-break	rules=4.29
 word/ftcellmar	documents=10
 word/ftmin	documents=5
-word/ftmin/ftm-min48	rules=3.88
-word/ftmin/ftm-min49	rules=3.87
 word/ftnegind	documents=4
 word/ftnobreak	documents=29
-word/ftnobreak/ftnb-min48	rules=3.88
-word/ftnobreak/ftnb-min48-c11-sem	rules=3.88
-word/ftnobreak/ftnb-min49	rules=3.87
-word/ftnobreak/ftnb-min49-c11-sem	rules=3.87
-word/ftnobreak/ftnb-r0b	rules=4.21
-word/ftnobreak/ftnb-tall	rules=4.22
 word/ftpage	documents=5
 word/ftrowbdr	documents=16
-word/ftrowbdr/frb-1770	rules=4.06
-word/ftrowbdr/frb-1774	rules=4.07
-word/ftrowbdr/frb-1778	rules=4.06
-word/ftrowbdr/frb-1782	rules=4.06
-word/ftrowbdr/frb-1786	rules=4.07
-word/ftrowbdr/frb-1790	rules=4.06
-word/ftrowbdr/frb-1794	rules=4.06
-word/ftrowbdr/frb-1798	rules=4.06
-word/ftrowbdr/frb-1802	rules=4.06
-word/ftrowbdr/frb-1806	rules=4.06
-word/ftrowbdr/frb-1810	rules=4.06
-word/ftrowbdr/frb-1814	rules=4.06
-word/ftrowbdr/frb-1818	rules=4.06
-word/ftrowbdr/frb-1822	rules=4.06
-word/ftrowbdr/frb-1826	rules=4.06
-word/ftrowbdr/frb-1830	rules=4.06
 word/ftrtabs	documents=18
 word/ftsplit	documents=7
 word/ftvmsplit	documents=6
-word/ftvmsplit/ftvm-page-fit	rules=10.9
-word/ftvmsplit/ftvm-page-top	rules=14.27
-word/ftvmsplit/ftvm-page-wide-before	rules=18.59
-word/ftvmsplit/ftvm-text-center	rules=24.76
-word/ftvmsplit/ftvm-text-top	rules=24.76
-word/ftvmsplit/ftvm-text-wide-before	rules=26.88
 word/ftwidow	documents=6
 word/gapind	documents=5
 word/glyphfb	documents=3 in-part=3
@@ -595,10 +519,6 @@ word/hfmargin	documents=3
 word/hfmix	documents=5
 word/hfopts	documents=32
 word/hftable	documents=4
-word/hftable/hft-ftr-below	rules=4.24
-word/hftable/hft-ftr-below-nobefore	rules=4.24
-word/hftable/hft-hdr-after	rules=2.1
-word/hftable/hft-hdr-mid	rules=2.11
 word/hftpl	documents=31
 word/hidden	documents=29
 word/hidemark	documents=7
@@ -607,13 +527,13 @@ word/hidetext/emoji	sequence=1
 word/hidetext/ff-dropdown	end=30.75
 word/hlink	documents=6
 word/hrfont	documents=7
-word/hrfont/hrf-body-0	fills=9.24 rules=79.12
-word/hrfont/hrf-body-1	fills=11.55 rules=81.71
-word/hrfont/hrf-body-2	fills=9.24 rules=79.12
-word/hrfont/hrf-body-3	fills=11.55 rules=81.95
-word/hrfont/hrf-hdr-12-11	rules=7
-word/hrfont/hrf-hdr-12-n	rules=7
-word/hrfont/hrf-hdr-8-16	rules=7
+word/hrfont/hrf-body-0	fills=9.24 rules=78.28
+word/hrfont/hrf-body-1	fills=11.55 rules=80.91
+word/hrfont/hrf-body-2	fills=9.24 rules=78.28
+word/hrfont/hrf-body-3	fills=11.55 rules=81.18
+word/hrfont/hrf-hdr-12-11	rules=6.91
+word/hrfont/hrf-hdr-12-n	rules=6.91
+word/hrfont/hrf-hdr-8-16	rules=6.91
 word/hyphcomp	documents=1
 word/hyphfit	documents=5
 word/hyphfit/hf-just8	end=5.26 end-n=2 end-sum=8.59
@@ -667,57 +587,26 @@ word/lab/A-a8-nbsp	dy=2.64 dy-n=2 dy-sum=4.81
 word/lab/A-a9-mergefield-5en	dy=11
 word/lab/A-enspace	dy=8.82 dy-n=8 dy-sum=50.84
 word/lab/Arial-left	dy=24.13 dy-n=12 dy-sum=156.56
-word/lab/B-b1-hdr-tight-behind	rules=2.13
-word/lab/B-b10-tall-poly50	rules=2.13
-word/lab/B-b11-tall-poly100	rules=2.13
-word/lab/B-b12-tall-poly50-front	rules=2.13
-word/lab/B-b2-hdr-tight-front	rules=2.13
-word/lab/B-b3-hdr-square-front	rules=2.13
-word/lab/B-b4-hdr-none-behind	rules=2.13
-word/lab/B-b5-hdr-tight-behind-tall	rules=2.13
-word/lab/B-b6-hdr-tight-behind-para	rules=2.13
-word/lab/B-b7-hdr-tight-front-tall	rules=2.13
-word/lab/B-b8-hdr-square-para-tall	rules=2.13
-word/lab/B-b9-poly894	rules=2.13
-word/lab/B-body-b1-hdr-tight-behind	rules=2.13
-word/lab/B-body-b10-tall-poly50	rules=2.13
-word/lab/B-body-b11-tall-poly100	rules=2.13
-word/lab/B-body-b12-tall-poly50-front	rules=2.13
-word/lab/B-body-b2-hdr-tight-front	rules=2.13
-word/lab/B-body-b3-hdr-square-front	rules=2.13
-word/lab/B-body-b4-hdr-none-behind	rules=2.13
-word/lab/B-body-b5-hdr-tight-behind-tall	rules=2.13
-word/lab/B-body-b6-hdr-tight-behind-para	rules=2.13
-word/lab/B-body-b7-hdr-tight-front-tall	rules=2.13
-word/lab/B-body-b8-hdr-square-para-tall	rules=2.13
-word/lab/B-body-b9-poly894	rules=2.13
 word/lab/Calibri-left	dy=2.1 end=1.67 extra=10 lines=10
 word/lab/Cambria-left	dy=24.56 dy-n=12 dy-sum=159.54 end=2.18 end-n=5 end-sum=8.27
-word/lab/D-d1-after-table	dx=4.87 end=4.8 rules=2.13
-word/lab/D-d3-after-table-text-first	dx=4.87 end=4.8 rules=2.13
 word/lab/TimesNewRoman-left	dy=22.15 dy-n=11 dy-sum=132.96
-word/lab/ensp	rules=6.4
-word/lab/ensp2	rules=6.4
 word/lab/hdr-ind	dx=22.12 dy=1.89 end=20.77 end-n=2 end-sum=24.92 font-size=2.04
 word/lab/hdr-ind-fill	boxes=3.22 dx=22.12 dy=1.89 end=20.77 end-n=2 end-sum=24.92 fills=6 font-size=2.04
 word/lab/hdr-noind	dx=34.36 dy=1.89 end=33.01 end-n=2 end-sum=37.16 font-size=2.04
 word/lab/lab-mention	end=9.44
-word/lab/tblind	boxes=5.96 extra=8 lines=8 lost=5.96 rules=15.95
+word/lab/tblind	rules=8.49
 word/latefloat	documents=5
 word/liftref	documents=7
 word/ligwidth	documents=1
 word/ligwidth/lw-calibri	colour=21.04
 word/lnnum	documents=2
 word/lnnum2	documents=9
-word/lnnum2/ln-objects	extra=1 lines=2 rules=2.13
+word/lnnum2/ln-objects	extra=1 lines=2
 word/lnnum3	documents=18
 word/looks	documents=7
 word/looks/highlight	paint=6.47
 word/looks/no-pprdefault	dy=20.15 dy-n=2 dy-sum=30.27
-word/looks/paragraph-borders	rules=23.57
-word/looks/paragraph-shading	colour=60 fills=22.42
-word/looks/run-shading	colour=102
-word/looks/table	dx=4.89 dx-n=9 dx-sum=42.38 end=4.86 end-n=9 end-sum=41.95 fills=11.11 rules=18.3
+word/looks/table	rules=1.21
 word/looks/text	rules=6.52
 word/marborder	documents=17
 word/markers	documents=18
@@ -725,9 +614,6 @@ word/metrics	documents=72 in-part=52
 word/metrics/wrap-cambria	dy=0.35 dy-n=3 dy-sum=1.01
 word/nbspglue	documents=2
 word/nestsplit	documents=3
-word/nestsplit/ns-orphan	rules=18.28
-word/nestsplit/ns-plain	rules=8.13
-word/nestsplit/ns-space	rules=25.67
 word/nestwidow	documents=3
 word/notefmt	documents=18
 word/notes	documents=4
@@ -747,10 +633,7 @@ word/pagination	documents=16
 word/partbl	documents=11
 word/pbanc	documents=8
 word/pbdr	documents=2
-word/pbdr/pbdr-group-a120	rules=6.41
 word/pbdrshadow	documents=2
-word/pbdrshadow/pbs-c11	rules=2.59
-word/pbdrshadow/pbs-c15	rules=2.59
 word/pbfit	documents=8
 word/pbmark	documents=12
 word/pichidden	documents=4
@@ -763,7 +646,6 @@ word/rc-fields	documents=5
 word/rc-fields/fl-simple	extra=1 lines=1
 word/rc-lists	documents=8
 word/rc-para	documents=21
-word/rc-para/pa-between	rules=7.2
 word/rc-para/pa-lines	dy=27.99 dy-n=2 dy-sum=39.96
 word/rc-para/pa-off-wordWrap	extra=3 lines=3
 word/rc-para/pa-textalign-bottom	dy=1.72
@@ -771,18 +653,13 @@ word/rc-para/pa-textalign-center	dy=4.4
 word/rc-para/pa-textalign-top	extra=1 lines=3
 word/rc-sdt	documents=5 in-part=1
 word/rc-table	documents=10
-word/rc-table/tb-corners-all	colour=8
-word/rc-table/tb-diagonal	lost=1.06
-word/rc-table/tb-noneborders	rules=16.71
-word/rc-table/tb-wafter	rules=18.2
 word/rc-toggles	documents=19
 word/rc-toggles/tg-dstrike	rules=28.98
 word/rc-toggles/tg-emboss	colour=94.4
 word/rc-toggles/tg-imprint	colour=94.4
-word/rc-toggles/tg-outline	extra=4 lines=3 lost=30 rules=30
+word/rc-toggles/tg-outline	extra=4 lines=3 rules=30
 word/rc-toggles/tg-strike	rules=10.72
 word/rc-toggles/tg-vanish	extra=1 lines=2
-word/rc-toggles/tv-bdr	dy=1.11 dy-n=4 dy-sum=3.66 end=1.13 rules=24
 word/rc-vml	documents=9
 word/rc-vml/vm-gradient	end=12.07 extra=4 fills=6 lines=4
 word/rc-vml/vm-group	dy=0.82 dy-n=11 dy-sum=8.25
@@ -803,13 +680,6 @@ word/rowjc	documents=3
 word/rowmar	documents=4
 word/rowmin	documents=17
 word/rowpitch	documents=9
-word/rowpitch/rp-auto-bd8	rules=2.13
-word/rowpitch/rp-min-bd12	rules=2.13
-word/rowpitch/rp-min-bd4	rules=2.13
-word/rowpitch/rp-min-bd8	rules=2.13
-word/rowpitch/rp-min-bd8-center	rules=2.13
-word/rowpitch/rp-min-bd8-hidemark	rules=2.13
-word/rowpitch/rp-min-topnil	rules=2.13
 word/rowsplit	documents=11
 word/rowwidow	documents=52
 word/runfx	documents=4
@@ -836,8 +706,6 @@ word/synthbold	documents=2 in-part=2
 word/tabbeyond	documents=22
 word/tabgap	documents=8
 word/tables	documents=10
-word/tables/tb-styles-c14	rules=11.3
-word/tables/tb-styles-c15	rules=11.3
 word/tabnextline	documents=2
 word/tabs	documents=6
 word/tabs/tabs-overflow-c14	dx=168.58 dx-n=8 dx-sum=608.64 end=168.48 end-n=8 end-sum=608.5
@@ -846,14 +714,12 @@ word/tallwrap	documents=8
 word/tbinset	documents=7
 word/tbinset/ti-style-noln	boxes=1.15 lost=1.15
 word/tblbdmin	documents=3
-word/tblbdmin/tbm-pct	rules=21.19
-word/tblbdmin/tbm-pct-m0	end=1.61 end-n=2 end-sum=3.18 rules=26.43
-word/tblbdmin/tbm-pct-m40	rules=25.57
+word/tblbdrs	documents=30
+word/tblbdrs/gaps-other	boxes=21.49 lost=427.98
+word/tblbdrs/run-border	rules=8.56
 word/tblfloat	documents=18
 word/tblfoot	documents=3
 word/tblhdr2	documents=2
-word/tblhdr2/hdr-float	rules=2.32
-word/tblhdr2/hdr-nested	rules=4.44
 word/tblindctr	documents=3
 word/tblmincol	documents=1
 word/tblnum	documents=1
@@ -863,22 +729,11 @@ word/tblpctmin	documents=3
 word/tblround	documents=2
 word/tblrtl	documents=6
 word/tblshd	documents=10
-word/tblshd/ts-cellsp	colour=12
-word/tblshd/ts-cond-cell	colour=12
-word/tblshd/ts-mixed	colour=12
 word/tblsp	documents=2 in-part=1
 word/tblsqueeze	documents=8
-word/tblsqueeze/to-auto	dx=1.19 dx-n=13 dx-sum=13.15 end=1.11 end-n=10 end-sum=10.57 rules=8.68
-word/tblsqueeze/to-dxa-9000	dx=1.19 dx-n=13 dx-sum=13.15 end=1.11 end-n=10 end-sum=10.57 rules=8.68
-word/tblsqueeze/to-pct	dx=1.19 dx-n=13 dx-sum=13.15 end=1.11 end-n=10 end-sum=10.57 rules=8.68
-word/tblsqueeze/to-pct-80	dx=1.19 dx-n=13 dx-sum=13.15 end=1.11 end-n=10 end-sum=10.57 rules=8.68
-word/tblsqueeze/to-pct-letters	dx=1.67 dx-n=26 dx-sum=31.2 end=1.6 end-n=20 end-sum=28.11 rules=8.95
 word/tblstyletr	documents=2
-word/tblstyletr/tst-header-cant	rules=8.54
-word/tblstyletr/tst-nofirstrow	rules=8.54
 word/tblvert	documents=2
 word/tblw	documents=17
-word/tblw/tblw-b-c15	rules=2.11
 word/tbover	documents=10
 word/tcell	documents=21
 word/tdend	documents=4
@@ -899,7 +754,6 @@ word/txbxctr	documents=2 in-part=2
 word/txbxhide	documents=3
 word/txbxlink	documents=14
 word/txbxlink/lk-id0	extra=16
-word/txbxlink/lk-table2	dx=9.19 dx-n=12 dx-sum=110.28 end=9.37 end-n=22 end-sum=204.3 rules=53.05
 word/txbxln	documents=1
 word/txbxscale	documents=3
 word/txbxvert	documents=8
@@ -919,7 +773,6 @@ word/txgeom/tg-17	boxes=36 lost=48 rules=18
 word/txgeom/tg-18	lost=18 rules=18
 word/txrect	documents=5
 word/ulstyles	documents=17
-word/ulstyles/ul-dashLongHeavy	rules=8.84
 word/ulstyles/ul-dotted	rules=2.52
 word/ulstyles/ul-wavyDouble	rules=7
 word/ulstyles/ul-wavyHeavy	rules=10.32
@@ -927,8 +780,6 @@ word/vcfloat	documents=57
 word/vertalign	documents=3
 word/views	documents=6
 word/vmdouble	documents=6
-word/vmdouble/vmd-merge-both	rules=17.58
-word/vmdouble/vmd-plain-both	rules=17.59
 word/vmea	documents=9 in-part=9
 word/vmetrics	documents=18 in-part=13
 word/vmetrics/vm-cambria	dy=0.4 dy-n=9 dy-sum=3.04
@@ -936,14 +787,7 @@ word/vmexact	documents=7
 word/vmlhr	documents=10
 word/vmorder	documents=6
 word/vmshd	documents=4
-word/vmshd/vmsh-cont	fills=2.13 rules=14.53
-word/vmshd/vmsh-ini	fills=2.13 rules=14.53
-word/vmshd/vmsh-socont	rules=14.53
 word/vmsplit	documents=4
-word/vmsplit/vms-center	rules=25.67
-word/vmsplit/vms-fit	rules=15.59
-word/vmsplit/vms-one	rules=14.25
-word/vmsplit/vms-top	rules=25.67
 word/w7c-keeptall	documents=64
 word/w7c-nosettings	documents=25
 word/w7c-refbm	documents=10
@@ -955,14 +799,14 @@ word/wc-c1v	documents=1
 word/wc-c2	documents=17
 word/wc-c6	documents=2
 word/wc-cellclamp	documents=110
-word/wc-cellclamp/lic-through-l	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-through-l-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-through-r	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-through-r-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-tight-l	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-tight-l-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-tight-r	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-tight-r-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
+word/wc-cellclamp/lic-through-l	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.12
+word/wc-cellclamp/lic-through-l-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.12
+word/wc-cellclamp/lic-through-r	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.12
+word/wc-cellclamp/lic-through-r-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.12
+word/wc-cellclamp/lic-tight-l	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.12
+word/wc-cellclamp/lic-tight-l-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.12
+word/wc-cellclamp/lic-tight-r	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.12
+word/wc-cellclamp/lic-tight-r-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.12
 word/wc-condbd	documents=37
 word/wc-fields	documents=20
 word/wc-fields22	documents=16
@@ -1104,8 +948,6 @@ word/wc-pgbreak	documents=26
 word/wc-printfold	documents=17
 word/wc-refs24	documents=4
 word/wc-rowkeep	documents=26
-word/wc-rowkeep/kn-gridbefore-none	rules=4.64
-word/wc-rowkeep/kn-vmcont-kn	extra=1 rules=16.64
 word/wc-sections23	documents=5
 word/wc-sectparity	documents=88
 word/wc-styleref	documents=12

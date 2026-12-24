@@ -316,7 +316,6 @@ o path 497.5 742.54 497.98 769.78
 o path = 769.78 = 770.26
 
 === ftm-min48
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -363,7 +362,6 @@ o path 497.5 71.28 497.98 98.54
 o path = 98.54 = 99.02
 
 === ftm-min49
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

@@ -162,6 +162,8 @@ pub struct WordLineRules {
     pub bar_tabs_ignored: bool,
     /// L12 (`!ts_no_emphasis_marks`): the extra ascent/descent of a line with emphasis marks
     pub emphasis_marks: bool,
+    /// (`!ts_table_borders`) the borders around characters (`w:bdr`)
+    pub run_borders: bool,
     /// L5 (`!ts_no_char_grid`): the character grid of `w:docGrid type="snapToChars"` (the paragraph's
     /// [`PreparedPara::char_grid`])
     pub char_grid: bool,
@@ -403,6 +405,99 @@ pub fn emphasis_mark(p: &PreparedPara, g: &Glyph) -> Option<bool> {
     }
 }
 
+/// The border around the characters of a run (`w:bdr`), when it is drawn.
+pub(crate) fn run_border(s: &crate::para::RunStyle) -> Option<&crate::model::BorderSpec> {
+    s.rpr.bdr.as_deref().filter(|b| crate::paint::border_width(Some(b)) > 0.0)
+}
+
+/// The room a border around characters takes at one side: its width and its distance to the text (`w:space`).
+pub(crate) fn border_edge(b: &crate::model::BorderSpec) -> f64 {
+    let space = b.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0);
+    crate::paint::border_width(Some(b)) + jm::min(jm::max(space, 0.0), 31.0) * 20.0
+}
+
+/// The box around consecutive characters of a line with the same border: `placed[first..=last]`.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct RunBox<'p> {
+    pub first: usize,
+    pub last: usize,
+    pub border: &'p crate::model::BorderSpec,
+    /// the border and its distance to the text (`w:space`)
+    pub edge: f64,
+}
+
+/// The boxes of a line. The spaces at the end of the line are outside.
+pub(crate) fn run_boxes<'p>(p: &'p PreparedPara, placed: &[PlacedGlyph]) -> Vec<RunBox<'p>> {
+    let blank = |g: &Glyph| matches!(g.kind, GlyphKind::Space | GlyphKind::Lb | GlyphKind::Pb | GlyphKind::Cb);
+    let mut out: Vec<RunBox<'p>> = Vec::new();
+    let mut last_text = 0;
+    for (k, q) in placed.iter().enumerate() {
+        let Some(g) = glyph_of(p, q.g) else { continue };
+        if !blank(&g) {
+            last_text = k;
+        }
+        let Some(border) = p.styles.get(g.style.0 as usize).and_then(run_border) else { continue };
+        if matches!(g.kind, GlyphKind::Lb | GlyphKind::Pb | GlyphKind::Cb) {
+            continue;
+        }
+        match out.last_mut() {
+            Some(b) if b.last + 1 == k && b.border == border => b.last = k,
+            _ => out.push(RunBox { first: k, last: k, border, edge: border_edge(border) }),
+        }
+    }
+    out.retain(|b| b.first <= last_text);
+    for b in &mut out {
+        b.last = b.last.min(last_text);
+    }
+    out
+}
+
+/// Word gives the borders around characters room: at both sides of the text, and above and below it (corpus
+/// `tblbdrs/run-border`); a line of an exact height keeps it.
+fn make_room(p: &PreparedPara, line: &mut Line) -> LResult<()> {
+    let boxes = run_boxes(p, &line.placed);
+    let (mut asc, mut desc) = (line.asc, line.desc);
+    let mut by = 0.0;
+    let mut next = boxes.iter().peekable();
+    let mut open: Option<&RunBox<'_>> = None;
+    for (k, q) in line.placed.iter_mut().enumerate() {
+        if let Some(b) = next.next_if(|b| b.first == k) {
+            by += b.edge;
+            open = Some(b);
+        }
+        let g = glyph_of(p, q.g).ok_or(LayoutError::Internal("lines: placed glyph out of range"))?;
+        // a tab goes to its stop all the same
+        if g.kind == GlyphKind::Tab {
+            q.x += by;
+            let taken = jm::min(by, q.w);
+            q.w -= taken;
+            by -= taken;
+        } else {
+            q.x += by;
+        }
+        if let Some(b) = open {
+            asc = jm::max(asc, g.asc + b.edge);
+            desc = jm::max(desc, g.desc + b.edge);
+            if b.last == k {
+                by += b.edge;
+                open = None;
+            }
+        }
+    }
+    line.width += by;
+    if p.line_rule != LineRule::Exact {
+        let (above, below) = (asc - line.asc, desc - line.desc);
+        let natural = line.asc + line.desc + above + below;
+        // (at least: only what does not fit in the height)
+        let more =
+            if p.line_rule == LineRule::AtLeast { jm::max(0.0, jm::min(above + below, natural - line.height)) } else { above + below };
+        line.height += more;
+        line.baseline += jm::min(above, more);
+    }
+    (line.asc, line.desc) = (asc, desc);
+    Ok(())
+}
+
 /// Whether a line's content holds emphasis marks above and below (L12).
 fn emphasis_of(p: &PreparedPara, content: &[Cow<'_, Glyph>]) -> (bool, bool) {
     let (mut above, mut below) = (false, false);
@@ -641,8 +736,29 @@ impl LineBreaker {
         Ok(line)
     }
 
-    /// [`LineBreaker::next_in`] in logical order: `ind` = the (left, right) indents of the frame's sides.
+    /// [`LineBreaker::next_in`] in logical order; a line with borders around characters is broken in the room they leave.
     fn next_logical<E: LineEnv + ?Sized>(&mut self, env: &mut E, p: &PreparedPara, frame: LineFrame, ind: (f64, f64)) -> LResult<Line> {
+        if p.bidi.is_some() || !env.settings().word.run_borders || !p.styles.iter().any(|s| run_border(s).is_some()) {
+            return self.next_plain(env, p, frame, ind);
+        }
+        let start = self.clone();
+        let mut line = self.next_plain(env, p, frame, ind)?;
+        let mut room = 0.0;
+        for _ in 0..3 {
+            let edges = run_boxes(p, &line.placed).iter().fold(0.0, |a, b| a + 2.0 * b.edge);
+            if edges <= room {
+                break;
+            }
+            room = edges;
+            *self = start.clone();
+            line = self.next_plain(env, p, LineFrame { right: frame.right - room, ..frame }, ind)?;
+        }
+        make_room(p, &mut line)?;
+        Ok(line)
+    }
+
+    /// A line in logical order: `ind` = the (left, right) indents of the frame's sides.
+    fn next_plain<E: LineEnv + ?Sized>(&mut self, env: &mut E, p: &PreparedPara, frame: LineFrame, ind: (f64, f64)) -> LResult<Line> {
         let s = env.settings();
         let gs = &p.glyphs[..];
         let n = gs.len();
@@ -1685,6 +1801,7 @@ impl LineEnv for Cx<'_, '_> {
                 default_tab_legacy: self.ldoc.compat_mode() < 15.0,
                 bar_tabs_ignored: !self.opts.ts_bar_tab_counts,
                 emphasis_marks: !self.opts.ts_no_emphasis_marks,
+                run_borders: !self.opts.ts_table_borders,
                 char_grid: !self.opts.ts_no_char_grid,
                 cjk_justify: !self.opts.ts_kinsoku_lists,
                 multiple_own_height: !self.opts.ts_multiple_text_height, // WordCraft study (fields, C1b)

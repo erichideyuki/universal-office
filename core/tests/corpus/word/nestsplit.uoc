@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === ns-orphan
-@ why engine: the height of a row with a nested table that is cut by the page is up to 2.4 pt less than Word's, and the nested table has no border at the cut
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -310,7 +309,6 @@ o path 485.14 71.28 485.62 154.34
 @+ 118 2
 
 === ns-plain
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -421,7 +419,6 @@ o path 485.14 71.28 485.62 123.02
 o path = 123.02 = 123.5
 
 === ns-space
-@ why engine: the height of a row with a nested table that is cut by the page is up to 2.4 pt less than Word's, and the nested table has no border at the cut
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

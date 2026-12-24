@@ -1163,7 +1163,10 @@ fn light_grid_keeps_its_borders_under_the_region_rule() {
     let t = engine_lines(&lay(&bytes, &opts().ts_strict()));
     let fmt =
         |d: &Doc| d.rules[0].iter().map(|r| format!("{} {:.2} {:.2} {:.2}-{:.2}", r.vertical, r.c, r.t, r.a, r.b)).collect::<Vec<_>>();
-    assert_eq!(fmt(&w), fmt(&t), "Light Grid: the region rule and the per-cell rule paint the same borders");
+    // (the frozen painter in both: where Word ends each border at a corner is another rule, `ts_table_borders`, corpus
+    // word/tblbdrs)
+    let r = engine_lines(&lay(&bytes, &LayoutOptions { ts_table_borders: true, ..opts() }));
+    assert_eq!(fmt(&r), fmt(&t), "Light Grid: the region rule and the per-cell rule paint the same borders");
     let thick: Vec<&Rule> = w.rules[0].iter().filter(|r| !r.vertical && r.t > 2.0).collect();
     assert_eq!(thick.len(), 1, "row 0's thick bottom border (sz 18, painted 2.16 pt), one rule across the table: {:?}", fmt(&w));
     assert!((thick[0].b - thick[0].a - 300.0).abs() < 2.5, "{:?}", thick[0]);

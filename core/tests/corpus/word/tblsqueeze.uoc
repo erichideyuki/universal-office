@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === to-auto
-@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -203,7 +202,6 @@ o path = 118.34 = 118.82
 o path 512.26 = 678.36 =
 
 === to-dxa-9000
-@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -226,7 +224,6 @@ o path 512.26 = 678.36 =
 --- !office = to-dxa-12000
 
 === to-pct-80
-@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -318,7 +315,6 @@ o path 543.82 106.82 544.3 118.34
 @+ 56 2
 
 === to-pct-letters
-@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -427,7 +423,6 @@ o path 543.82 141.38 544.3 175.94
 @+ 86 2
 
 === to-pct
-@ why engine: a table squeezed into the page divides the columns up to 1.2 pt otherwise (1.7 pt with longer words)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

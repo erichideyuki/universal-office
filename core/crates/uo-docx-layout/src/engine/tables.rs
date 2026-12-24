@@ -22,7 +22,8 @@ use crate::model::{Cell, CellKey, Paragraph, Table, TblpPr};
 use crate::output::{LineRef, LineStory, PlacedCell, RefPath};
 use crate::para::{FieldSource, ParaEnv, PreparedPara, para_visibility, prepare_paragraph};
 use crate::table::{
-    CellContent, CellEnv, CellLayouter, RowLayout, TableLayout, at_page_top, drop_moved, layout_table, merge_text_first, split_content,
+    CellContent, CellEnv, CellLayouter, RowLayout, TableLayout, drop_moved, grow_row, layout_table, merge_text_first, open_page,
+    open_under_header, split_content,
 };
 use uo_docx::model::story::Block;
 use uo_jsnum::math as jm;
@@ -500,6 +501,8 @@ impl Engine {
         for (ri, row0) in t.rows.iter().enumerate() {
             cx.budget.charge(1)?;
             let mut row: Option<RowLayout> = None;
+            // the repeated header rows are right above this one
+            let mut after_header = false;
             // mode 15: the header rows (repeated) do not stay alone at the foot — if the first data
             // row cannot start right after them, they go down together (oracle hdrrow)
             if ri == 0 && header_n > 0 && header_n < n_rows && !self.at_top && compat >= 15.0 {
@@ -530,6 +533,7 @@ impl Engine {
                     if ri >= header_n {
                         for h in t.rows.get(..header_n).unwrap_or(&[]) {
                             self.emit_row(cx, h)?;
+                            after_header = true;
                         }
                     }
                 }
@@ -558,10 +562,15 @@ impl Engine {
                 let bw = if ri + 1 < n_rows { or0(r.break_w) } else { 0.0 };
                 // a row opening the page (the one before stayed on the other): its top band is only
                 // its own top border (oracle contband)
-                if self.at_top
-                    && uo_jsnum::conv::truthy(or0(r.top_cut))
-                    && r.height - or0(r.top_cut) + bw <= avail + 0.5
-                    && let Some(nr) = at_page_top(r)?
+                let opens = row.is_none() && self.at_top;
+                let cut = self.at_top && uo_jsnum::conv::truthy(or0(r.top_cut)) && r.height - or0(r.top_cut) + bw <= avail + 0.5;
+                if (cut || opens)
+                    && let Some(nr) = open_page(cx, r, cut)?
+                {
+                    row = Some(nr);
+                } else if after_header
+                    && row.is_none()
+                    && let Some(nr) = open_under_header(cx, r)?
                 {
                     row = Some(nr);
                 }
@@ -613,6 +622,7 @@ impl Engine {
                 if ri >= header_n {
                     for h in t.rows.get(..header_n).unwrap_or(&[]) {
                         self.emit_row(cx, h)?;
+                        after_header = true;
                     }
                 }
             }
@@ -639,7 +649,8 @@ impl Engine {
                 let Some(start) = mt.start.get() else { continue };
                 let Some(s) = row_emits.iter().find(|e| js_eq(e.ri as f64, start)) else { continue };
                 let Some(content) = mt.content.as_ref() else { continue };
-                if s.ps == cur {
+                // (its text may be on the first row already, when the rows still fitted there and keepNext then took them on)
+                if s.ps == cur || (!cx.opts.ts_table_borders && written(mt, &merge_moved)) {
                     continue;
                 }
                 for i in 0..mt.items.len() {
@@ -708,6 +719,12 @@ impl Engine {
                 && let Some(r) = drop_moved(row.as_ref().unwrap_or(row0), &merge_moved)
             {
                 row = Some(r);
+            }
+            if grow > 0.5
+                && let Some(r) = grow_row(cx, row.as_ref().unwrap_or(row0), grow)?
+            {
+                row = Some(r);
+                grow = 0.0;
             }
             let rr = row.as_ref().unwrap_or(row0);
             let cur = self.cur_ix()?;
@@ -789,11 +806,11 @@ impl Engine {
         for (start, r0) in t.rows.iter().enumerate() {
             for f in r0.merge_fills.iter().flatten() {
                 let Some(ix) = item_index(&r0.items, f.item) else { continue };
-                let Some(Item::Rect { x: fx, h: fh, fill, alpha, .. }) = r0.items.list.items.get(ix).cloned() else {
+                let Some(Item::Rect { x: fx, y: fy, h: fh, fill, alpha, .. }) = r0.items.list.items.get(ix).cloned() else {
                     return Err(LayoutError::Internal("placeTable: merge fill item"));
                 };
                 let end = f.end as usize;
-                let short = rows_height(t.rows.get(start..=end.min(n_rows.saturating_sub(1))).unwrap_or(&[])) - fh;
+                let short = rows_height(t.rows.get(start..=end.min(n_rows.saturating_sub(1))).unwrap_or(&[])) - fy - fh;
                 let mut segs: Vec<Seg> = Vec::new();
                 for e in &row_emits {
                     if e.ri < start || e.ri > end {
@@ -801,7 +818,10 @@ impl Engine {
                     }
                     match segs.last_mut() {
                         Some(last) if last.ps == e.ps && js_eq(last.dx, e.dx) => last.bottom = e.y + e.h,
-                        _ => segs.push(Seg { ps: e.ps, top: e.y, bottom: e.y + e.h, at: e.at, cut: 0.0, dx: e.dx }),
+                        _ => {
+                            let band = t.rows.get(e.ri).map_or(0.0, |r| crate::table::top_band(r, e.cut));
+                            segs.push(Seg { ps: e.ps, top: e.y + band, bottom: e.y + e.h, at: e.at, cut: 0.0, dx: e.dx });
+                        }
                     }
                 }
                 let n_segs = segs.len();
@@ -1241,6 +1261,8 @@ impl Engine {
         // plus the right border's width (15 tw without one) — the same right edge Word wraps the text at
         let ref_w_r = if legacy || cx.opts.ts_float_table_wrap_edge { ref_w } else { ref_w + right_edge_w(t.border_right) };
         let ref_x = match xs {
+            // (mode 15: the grid in the middle, as a centred table in the text; corpus ftanchor, hftable)
+            Some("center") if !legacy && !cx.opts.ts_table_borders => a_l + (a_r - a_l - ref_w) / 2.0 - t.x,
             Some("center") => a_l + (a_r - a_l - ref_w) / 2.0,
             Some("right" | "outside") => a_r - ref_w_r,
             Some(s) if !s.is_empty() => a_l,
@@ -1292,6 +1314,8 @@ impl Engine {
         let t = &*carry.t;
         let mut y = top;
         let mut n = 0usize;
+        // the border that closes the page under the last row placed, and where the row is
+        let mut close: Option<(PassItems, f64)> = None;
         let mut fl: Option<FloatFlow> = if split { self.float_flow.shift_remove(&id) } else { None };
         if split && fl.is_none() && t.rows.iter().any(|r| r.merge_text.as_ref().is_some_and(|m| !m.is_empty())) {
             fl = Some(FloatFlow::default());
@@ -1307,17 +1331,27 @@ impl Engine {
             let ri = if fl.is_some() { tag.ri() } else { None };
             // the continuation on the new page: the first row (whole) only with its own top border
             // (oracle contband)
+            if split && n == 0 && i == 0 && tag != RowTag::Orig(0) {
+                let cut = uo_jsnum::conv::truthy(or0(row.top_cut)) && y + row.height - or0(row.top_cut) <= body_bottom + 0.5;
+                if (cut || matches!(tag, RowTag::Orig(_)))
+                    && let Some(nr) = open_page(cx, &row, cut)?
+                {
+                    row = nr.clone();
+                    if let Some(slot) = rows.get_mut(i) {
+                        *slot = (nr, if cut { RowTag::Copy } else { tag });
+                    }
+                }
+            }
+            // the first row under the repeated header rows
             if split
-                && n == 0
-                && i == 0
-                && tag != RowTag::Orig(0)
-                && uo_jsnum::conv::truthy(or0(row.top_cut))
-                && y + row.height - or0(row.top_cut) <= body_bottom + 0.5
-                && let Some(nr) = at_page_top(&row)?
+                && let RowTag::Orig(k) = tag
+                && i > 0
+                && rows.get(i - 1).is_some_and(|p| Some(p.1) != k.checked_sub(1).map(RowTag::Orig))
+                && let Some(nr) = open_under_header(cx, &row)?
             {
                 row = nr.clone();
                 if let Some(slot) = rows.get_mut(i) {
-                    *slot = (nr, RowTag::Copy);
+                    slot.0 = nr;
                 }
             }
             // except the last, the border that would close the page right below it must fit too,
@@ -1384,7 +1418,7 @@ impl Engine {
                     let Some(start) = mt.start.get() else { continue };
                     let Some(s) = f.emits.iter().find(|e| js_eq(f64::from(e.ri), start)) else { continue };
                     let Some(content) = mt.content.as_ref() else { continue };
-                    if s.ps == ps {
+                    if s.ps == ps || (!cx.opts.ts_table_borders && written(mt, &f.moved)) {
                         continue;
                     }
                     f.seen.insert(mkey);
@@ -1451,6 +1485,12 @@ impl Engine {
                 {
                     row = r;
                 }
+                if grow > 0.5
+                    && let Some(r) = grow_row(cx, &row, grow)?
+                {
+                    row = r;
+                    grow = 0.0;
+                }
                 f.emits.push(FlowEmit {
                     ri,
                     ps,
@@ -1477,6 +1517,7 @@ impl Engine {
             if !in_hf {
                 push_cells(&mut p.page.cells, &row, ref_x, y);
             }
+            close = row.break_border_items.take().map(|b| (b, y));
             y += row.height + if grow > 0.5 { grow } else { 0.0 };
             n += 1;
             i += 1;
@@ -1511,6 +1552,11 @@ impl Engine {
             });
         }
         if n < rows.len() {
+            if let Some((b, y)) = close.filter(|_| !cx.opts.ts_table_borders) {
+                for k in 0..b.len() {
+                    out.push_shifted(&b, k, y - y_origin, ref_x).map_err(|_| LayoutError::Limit(LimitKind::Capacity))?;
+                }
+            }
             carry.rows = rows.split_off(n);
             if let Some(f) = fl {
                 self.float_flow.insert(id, f);
@@ -1850,7 +1896,9 @@ impl Engine {
                 Some(_) => a_l,
                 None => a_l + n(fp.tblp_x),
             };
-            let t = self.lay_table(cx, b, ref_x - t0.x, width, at, ps)?;
+            // (the outer edge of the left border at the place asked for, as in the body; corpus cellftbl)
+            let grid_x = if cx.opts.ts_table_borders || xs == Some("center") { ref_x } else { ref_x + t0.x };
+            let t = self.lay_table(cx, b, grid_x - t0.x, width, at, ps)?;
             let mut ry = top;
             for row in &t.rows {
                 for i in 0..row.items.len() {
@@ -1869,14 +1917,14 @@ impl Engine {
                 (t.x, t.width, n(fp.left_from_text), n(fp.right_from_text))
             } else {
                 float_table_wrap_box(
-                    t.x,
+                    ref_x,
                     t.width,
                     t.border_left.or(0.0),
                     t.border_right,
                     false,
                     n(fp.left_from_text),
                     n(fp.right_from_text),
-                    t.x,
+                    ref_x,
                 )
             };
             acc.sf.cell_floats.push(FloatBox {
@@ -2021,6 +2069,12 @@ impl Engine {
         *acc.prev = Some(self.row_end_prev(cx));
         Ok(true)
     }
+}
+
+/// The text of a vertical merge is on its first row already.
+fn written(mt: &crate::table::MergeText, moved: &IndexSet<ObjId>) -> bool {
+    let first = mt.lines.first().and_then(|l| l.obj).or_else(|| mt.items.side.first().and_then(|s| s.obj));
+    first.is_some_and(|o| moved.contains(&o))
 }
 
 /// The width of item `ix` (a merge fill is a rect).

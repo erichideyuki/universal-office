@@ -29,8 +29,8 @@ use crate::output::{GlyphMeta, LineParaFormat, LineRef};
 use crate::para::{FieldSource, GlyphKind, LineRule, ParaEnv, ParaMarker, PrepFlow, PreparedPara, prepare_paragraph};
 use crate::word;
 use uo_jsnum::math as jm;
-use uo_render::OptF64;
 use uo_render::types::Item;
+use uo_render::{OptF64, Sym};
 
 use super::page::SectGeom;
 use super::{Cx, Engine, js_eq, splice_items};
@@ -53,6 +53,8 @@ pub struct PrevPara {
     pub box_bottom: OptF64,
     /// `boxPage`: the items array the box went into (K2f)
     pub box_page: Option<ContainerId>,
+    /// the box of a shaded paragraph: its shading goes on over the space to a shaded one that follows
+    pub shaded: Option<LastBox>,
 }
 
 /// `CtxNeighbor` (engine.ts:171).
@@ -108,6 +110,8 @@ pub struct HiddenJoin {
 pub struct LastBox {
     pub bottom: f64,
     pub page: Option<ContainerId>,
+    /// the shading, and the edges of the paragraph
+    pub shade: Option<(Sym, f64, f64)>,
 }
 
 /// One level of `nextBlockLead`.
@@ -814,12 +818,33 @@ impl Engine {
         page: Option<ContainerId>,
     ) -> LResult<()> {
         let has_fill = word::shading_fill(p.ppr.shd.as_deref(), cx.ldoc.theme).is_some_and(|f| !f.is_empty());
-        self.last_box = Some(LastBox { bottom, page });
+        let left = x + p.ind_left + jm::min(0.0, p.first_line);
+        let right = x + width - p.ind_right;
+        let shade = match word::shading_fill(p.ppr.shd.as_deref(), cx.ldoc.theme).filter(|_| has_fill) {
+            Some(f) => Some((cx.res.symbols.intern_str(&f).ok_or(LayoutError::Limit(LimitKind::Capacity))?, left, right)),
+            None => None,
+        };
+        self.last_box = Some(LastBox { bottom, page, shade });
         if p.ppr.p_bdr.is_none() && !has_fill {
             return Ok(());
         }
         let key = bdr_key(&p.ppr);
         let grouped = prev.is_some_and(|pv| pv.p_bdr_key.is_some() && same_key(pv.p_bdr_key.as_ref(), key.as_ref()));
+        // (Word) the shading of a paragraph goes on over the space after it when the next one is shaded too, between the same
+        // edges and in the same borders; the rest of the space, of the next one's space before, is the next one's
+        let mut between = top;
+        if grouped
+            && let Some((pv, bb)) = prev.and_then(|pv| Some((pv, pv.box_bottom.get()?))).filter(|(pv, bb)| pv.box_page == page && *bb < top)
+        {
+            between = bb + jm::min(pv.after, top - bb);
+        }
+        let above = prev.filter(|pv| !cx.opts.ts_table_borders && (grouped || (!pv.p_bdr && p.ppr.p_bdr.is_none())));
+        let above = above.and_then(|pv| Some((pv.shaded?, pv.after))).filter(|(b, _)| b.page == page && b.bottom <= top);
+        let gap = shade.and(above).and_then(|(b, after)| {
+            let (fill, x0, x1) = b.shade?;
+            let same = (x0 - left).abs() < 0.5 && (x1 - right).abs() < 0.5;
+            same.then_some(crate::paint::ShadedGap { fill, top: b.bottom, bottom: b.bottom + jm::min(after, top - b.bottom) })
+        });
         // in a group the box starts at the foot of the one before: the sides run through the gap
         if grouped
             && let Some(pv) = prev
@@ -829,10 +854,9 @@ impl Engine {
         {
             top = bb;
         }
-        let left = x + p.ind_left + jm::min(0.0, p.first_line);
-        let right = x + width - p.ind_right;
         let mut bx = PassItems::new();
-        crate::paint::paint_para_box(cx, &mut bx, p, p.ppr.p_bdr.as_deref(), left, right, top, bottom, !grouped, !grouped_next, grouped)?;
+        let ends = crate::paint::BoxEnds { top: !grouped, bottom: !grouped_next, between, gap };
+        crate::paint::paint_para_box(cx, &mut bx, p, p.ppr.p_bdr.as_deref(), left, right, top, bottom, ends, out)?;
         splice_items(out, at, &bx)
     }
 
@@ -1623,6 +1647,7 @@ impl Engine {
             box_bottom_item_idx: None,
             box_bottom: lb.map_or(OptF64::NONE, |b| OptF64::some(b.bottom)),
             box_page: lb.and_then(|b| b.page),
+            shaded: self.last_box.filter(|b| b.shade.is_some()),
         });
         Ok(())
     }

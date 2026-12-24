@@ -505,30 +505,26 @@ impl Dec<'_> {
         } else {
             None
         };
-        Ok((
-            RowLayout {
-                height,
-                items,
-                lines,
-                cant_split,
-                header,
-                keep_next,
-                natural,
-                border_items,
-                break_border_items,
-                merge_at,
-                merge_text,
-                break_w,
-                split: None,
-                top_cut,
-                top_borders,
-                own_top_borders,
-                cut,
-                merge_fills,
-                cells,
-            },
-            has_split,
-        ))
+        let mut row = RowLayout::default();
+        row.height = height;
+        row.items = items;
+        row.lines = lines;
+        row.cant_split = cant_split;
+        row.header = header;
+        row.keep_next = keep_next;
+        row.natural = natural;
+        row.border_items = border_items;
+        row.break_border_items = break_border_items;
+        row.merge_at = merge_at;
+        row.merge_text = merge_text;
+        row.break_w = break_w;
+        row.top_cut = top_cut;
+        row.top_borders = top_borders;
+        row.own_top_borders = own_top_borders;
+        row.cut = cut;
+        row.merge_fills = merge_fills;
+        row.cells = cells;
+        Ok((row, has_split))
     }
 
     fn content(&mut self, r: &mut Rd<'_>, doc: &mut Doc) -> R<CellContent> {

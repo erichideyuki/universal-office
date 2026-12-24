@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === cb-float-bottom
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -249,7 +248,6 @@ o path = 130.46 = 133.46
 o path 84.38 146.06 = 149.06
 
 === cb-float-inside
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -342,7 +340,6 @@ o path = 70.8 = 73.8
 @@ 75 1
 
 === cb-flow-bottom
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -369,7 +366,6 @@ l 81.12 = = = linha6Hxg
 l 159.38 85.1 125.4 = FimHxg
 
 === cb-flow-inside
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -397,7 +393,6 @@ l 84.14 = = = linha6Hxg
 l 162.38 85.1 125.4 = FimHxg
 
 === cb-flow-top
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

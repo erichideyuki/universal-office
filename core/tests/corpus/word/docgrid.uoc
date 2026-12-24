@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === grid-calibri-after
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -136,7 +135,6 @@ o path = 608.83 = 609.31
 o path 84.38 631.9 = 632.38
 
 === grid-chars360-c15
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -177,7 +175,6 @@ o path = 521.35 = 521.83
 o path 84.38 534.55 = 535.03
 
 === grid-lines312-c11
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -218,7 +215,6 @@ o path = 491.35 = 491.83
 o path 78.98 504.55 = 505.03
 
 === grid-lines312-c15
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -240,7 +236,6 @@ o path 85.1 478.27 335.11 478.75
 o path 84.38 504.55 = 505.03
 
 === grid-lines360-c11
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -262,7 +257,6 @@ o path 79.7 508.27 329.71 508.75
 o path 78.98 534.55 = 535.03
 
 === grid-lines360-c15
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

@@ -135,6 +135,8 @@ impl Relabel for RowLayout {
             cut: _,
             merge_fills: _,
             cells: _,
+            // (the table's description and cell geometry: no items)
+            rc: _,
         } = self;
         items.relabel(maps);
         border_items.relabel(maps);

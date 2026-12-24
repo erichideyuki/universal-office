@@ -765,7 +765,7 @@ pub const LAYOUT_TS_WC_LINES: u32 = 1 << 18;
 pub const LAYOUT_TS_WC_PAGE: u32 = 1 << 19;
 /// bit 20 (WordCraft study, tables): every `ts_*` switch of the tables area (`ts_row_keep_any_paragraph`,
 /// `ts_table_style_cell_borders`, `ts_float_table_wrap_edge`, `ts_cell_float_no_clamp`, `ts_gap_word_any_mode`,
-/// `ts_tbl_style_order`): only the parity tests against the TS captures set it; the product follows Word.
+/// `ts_tbl_style_order`, `ts_table_borders`): only the parity tests against the TS captures set it; the product follows Word.
 pub const LAYOUT_TS_WC_TABLES: u32 = 1 << 20;
 /// bit 21 (WordCraft study, fields): every `ts_*` switch of the fields area (`ts_symbol_font_metrics`,
 /// `ts_multiple_text_height`, `ts_postscript_names`, `ts_styleref_per_page`, `ts_charset_suffix_names`,
@@ -865,6 +865,7 @@ fn layout_options(
         o.ts_cell_float_no_clamp = true;
         o.ts_gap_word_any_mode = true;
         o.ts_tbl_style_order = true;
+        o.ts_table_borders = true;
     }
     if flags & LAYOUT_TS_WC_FIELDS != 0 {
         // WordCraft study (fields): the whole area's TS rules

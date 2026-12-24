@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === hft-ftr-below-nobefore
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- word/footerdefault.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
@@ -298,7 +297,6 @@ l 321.53 = = = corpo70Hxg
 @+ 56 17
 
 === hft-ftr-below
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- word/footerdefault.xml < hft-ftr-below-nobefore
 @@ 45 3
 <w:pPr>
@@ -364,7 +362,6 @@ o path 509.98 798.96 510.46 811.68
 o path = 811.68 = 812.16
 
 === hft-hdr-after
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- word/headerdefault.xml < @headerdefault.xml-1
 @@ 3 0
 <w:tbl>
@@ -463,7 +460,6 @@ o path 509.98 58.08 510.46 70.8
 @+ 28 2
 
 === hft-hdr-mid
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- word/headerdefault.xml < hft-hdr-after
 @@ 3 0
 <w:p>

@@ -19,6 +19,8 @@ the line and the `@ why`.
 - w:vanish in both the paragraph and the character style is a toggle, so the text is seen in Word:
   rc-toggles/tg-vanish.
 - A linked text box with id 0 shows the overflow of the first one; Word shows nothing: txbxlink/lk-id0.
+- Wavy borders (w:val wave, doubleWave) are pictures in Word, and lines of another form in ours: tblbdrs/gaps-other.
+- A box around characters between two others with another border is about 1 pt lower on both sides: tblbdrs/run-border.
 - In mode 12 a table does not go to the right of a text box of its own cell with layoutInCell 0:
   w7c-txbxcell/lc-cell-lic0-c12.
 - Text wider than a centred or right tab stop allows starts left of the margin; Word starts it at the margin in mode
@@ -28,37 +30,19 @@ the line and the `@ why`.
 - The picture anchored to a paragraph with space before is 10 to 20 pt too low: anchorbefore/ab-after-b400 (7).
 - docDefaults without w:pPrDefault: Word puts 10 pt after each paragraph: looks/no-pprdefault.
 - w:beforeLines and w:afterLines without w:before and w:after are ignored: rc-para/pa-lines.
-- Automatic text colour: white on a dark run shading in Word; on paragraph and cell shading it turns white only on a
-  darker fill than in ours: looks/run-shading, looks/paragraph-shading, tblshd/ts-cellsp, rc-table/tb-corners-all.
-- Word fills the space between two shaded paragraphs: looks/paragraph-shading.
 - Some words are divided at another point than by Word's own patterns: wc-hyphen/hw-en-03, wc-hyphword/hw-de-0,
   wc-hyphpara/hp-pt-lim2 (89 documents, up to 1 page apart).
 - A page of 11.5 pt lines (Times New Roman) holds one line more: wc-hyphpara/hp-pp-serif, hp-de-serif (7).
-- A table going on to the next page has no bottom border under its last row (floating tables, tables with a header row
-  or a nested table): ftrowbdr/frb-1770, tblhdr2/hdr-float, tblstyletr/tst-header-cant (28).
-- A table cut inside vertically merged cells leaves the merged column open at the cut, on both pages:
-  vmsplit/vms-center, vmshd/vmsh-cont, ftvmsplit/ftvm-page-fit, wc-rowkeep/kn-vmcont-kn (15).
-- The height of a row with a nested table cut by the page, and the nested table's border at the cut:
-  nestsplit/ns-orphan, ns-space.
-- Without a table style the cells have no side margins in Word, 5.4 pt in ours: looks/table, lab/D-d1-after-table, and the
-  lines of lab/tblind break elsewhere for it.
-- A cell border of w:val none removes the border of the neighbour: rc-table/tb-noneborders; the border between rows of
-  different extent: rc-table/tb-wafter.
 - A VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours: rc-vml/vm-rect,
   vm-gradient, vm-path (6).
 - Word keeps the text away by the effectExtent of the shadow: rc-draw/dw-shadow.
 - A PAGE field after a page break in its paragraph gives the page the paragraph starts on: rc-fields/fl-simple.
 - w:wordWrap 0 also breaks where the word would fit less than whole: rc-para/pa-off-wordWrap.
 - w:textAlignment is not applied: rc-para/pa-textalign-bottom (3).
-- A table in a linked text box is 9 pt narrower: txbxlink/lk-table2.
 - In a cell, a line beside a tight or through picture breaks one word earlier: wc-cellclamp/lic-tight-l (8).
 - The vertical line of a bar tab stop is not drawn: wc-l-tabs/tabs-bar-c14.
 - A form drop-down without a result has no gap (Word: about 30 pt): hidetext/ff-dropdown; an empty form text field is
   15 pt too wide: objects/form-fields; the box of a check box is 0.6 to 1.9 pt too small: cbline/cbl-l240-s0.
-- The between border of paragraphs comes after the space after the paragraph in Word: rc-para/pa-between.
-- Corners of double and thick borders: Word ends the inner line at the inner corner; ours do not (they cross in
-  tables): bdrw/bdrw-p-double, bdrw-t-double, tables/tb-styles-c14, vmdouble/vmd-merge-both, looks/paragraph-borders,
-  pbdrshadow/pbs-c11.
 - A last justified line that only fits with squeezed spaces is drawn up to 7 pt past the margin:
   justify/just-times-new-roman, compat-text/txt-arial-c15, formtext/ft-en5-both.
 - A hyphenated line of a justified paragraph ends up to 5 pt before the margin in Word: hyphfit/hf-just8,
@@ -71,20 +55,12 @@ the line and the `@ why`.
   wc-fonts_sys/c2x-segoe_ui_baltic, c2y-segoe_ui_ce, c5x-calibrilight.
 - The font Word takes for a character the text's font does not have: fallback/set-cambria, han-unset-calibri (9).
 - The text beside a frame with a border starts 3.3 pt further right in Word: frames/fr-body-border.
-- Autofit columns: 1.2 to 1.7 pt in tables squeezed into the page (tblsqueeze/to-pct-letters), 2 pt with cell spacing
-  (cellsp2/cs2f-200-3col), 3 pt with 6 pt borders, whose side borders are also cut between two rows
-  (tblbdmin/tbm-pct-m0), 0.4 pt fitted to pictures (cellpic/cp-hdr-full).
 - A horizontal line (o:hr) is 1.3 to 1.7 pt too far right: hrfont/hrf-body-0 (7).
 - The strikeout stands on yStrikeoutPosition in ours and hangs from it in Word, 0.7 pt: rc-toggles/tg-dstrike,
   looks/text.
 - The strike and underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word: revisions/mk-text.
-- A border around characters changes the height of the line (1.1 pt) and moves its text: rc-toggles/tv-bdr.
 - The highlight colours darkBlue, darkCyan, darkGreen, darkRed, darkGray and lightGray have other values in Word's
   PDF: looks/highlight; w:themeTint A5 of black: answers/tint.
-- A table border without side borders starts 0.7 pt further left in Word: rowpitch/rp-min-bd8,
-  docgrid/grid-calibri-after, colbreak/cb-tbl-sp-text (27).
-- The side borders of a floating table are 0.3 to 0.4 pt too far right: ftanchor/fa-text-break,
-  cellftbl/cft-text-margin-left-0, hftable/hft-hdr-mid (20).
 - Small ones: a REF of several paragraphs (w7c-refbm/rb-multi), the bold formula error message in an English document
   (wc-formula25/b25-en-US), the colour of a cut ligature (ligwidth/lw-calibri), a line with en spaces in Calibri
   (enspace/es-calibri), the character grid (wc-l-cgrid/cgrid-lc-4096, wc-l-charsind/charsind-grid), a word or a leader
@@ -98,7 +74,6 @@ the line and the `@ why`.
 - Without w:pPrDefault a paragraph has 1.15 lines and 10 pt after it in Word: lab/Arial-left (5), looks/no-pprdefault.
 - A subscript of Cambria after letters of 100 pt and more is 65 % of the text, 60 % in Word:
   wc-l-supbig/supbig-cambria.
-- A double diagonal border of a cell is drawn as one line: rc-table/tb-diagonal.
 
 ## PowerPoint (`slides/`)
 

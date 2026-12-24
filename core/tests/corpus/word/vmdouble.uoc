@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === vmd-merge-both
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -258,7 +257,6 @@ o path 590.64 161.78 592.8 182.06
 o path = 182.06 = 183.02
 
 === vmd-plain-both
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

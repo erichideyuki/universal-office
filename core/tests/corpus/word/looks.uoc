@@ -143,7 +143,6 @@ o path = 247.94 184.82 260.66
 o path = 260.67 = 273.29 FFFFFF
 
 === paragraph-borders
-@ why engine: the inner line of a double border ends at the inner corner in Word
 --- [Content_Types].xml = highlight
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -377,7 +376,6 @@ o path 78.26 284.81 79.7 305.33 =
 o path 515.74 = 517.18 = =
 
 === paragraph-shading
-@ why engine: Word fills the space between two shaded paragraphs; automatic text turns white only on a darker fill than ours (385623 and 7030A0 stay black)
 --- [Content_Types].xml = highlight
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -446,7 +444,6 @@ o path = 182.78 = 201.38 D59588
 o path = 201.38 = 214.1 191919
 
 === run-shading
-@ why engine: automatic text on a dark shading of the run is white in Word, black in ours
 --- [Content_Types].xml = highlight
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -506,7 +503,7 @@ o path = 146.78 228.76 159.38 7F7FFF
 o path = 159.38 209.92 172.1 404040
 
 === table
-@ why engine: without a table style the cells have no margins at the sides in Word, 5.4 pt in ours
+@ why Word: its PDF has a line of 0.12 pt of a cell's shading under the border above it, not seen on the page
 --- [Content_Types].xml = highlight
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
