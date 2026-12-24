@@ -14,6 +14,11 @@ use uo_numfmt::{
 };
 use uo_testkit::Replay;
 
+/// General in a narrow column where the number rounds up to one more integer digit: the frozen TS counts the digits of the
+/// rounded number and loses a decimal (`99,9739`); Excel counts its own (`99,97386`; `calc/eng/BESSELI` of the conformance
+/// corpus and the other `text` columns).
+const ROUNDS_UP: &[&str] = &["g1734", "g2323", "g3033", "g3196", "g3791", "g4422", "g4446", "g4859", "k8893"];
+
 fn code_of(s: &str) -> Option<Vec<u16>> {
     (s != "~").then(|| units_of(s))
 }
@@ -46,9 +51,14 @@ fn replay_codes(cap: &uo_testkit::Capture) -> (u64, u64) {
             let val = Val::parse(v);
             let t = format_value(val.value(), code.as_deref(), &opts);
             let p = format_value_parts(val.value(), code.as_deref(), &opts);
-            r.check(k, &format!("t{i}"), &json(&t.text));
+            if ROUNDS_UP.contains(&k) {
+                r.accept(k, &format!("t{i}"), &json(&t.text), "General rounds up");
+                r.accept(k, &format!("p{i}"), &parts_text(&p), "General rounds up");
+            } else {
+                r.check(k, &format!("t{i}"), &json(&t.text));
+                r.check(k, &format!("p{i}"), &parts_text(&p));
+            }
             r.check(k, &format!("c{i}"), t.color.as_deref().unwrap_or("-"));
-            r.check(k, &format!("p{i}"), &parts_text(&p));
             cases += 1;
             i += 1;
         }
@@ -133,7 +143,12 @@ fn parity_general_digits_builtins_serials() {
                     s => s.parse().unwrap(),
                 };
                 let s = format_general(x, loc, b);
-                r.check(k, "out", &json(&uo_text::utf16::from_str(&s)));
+                let out = json(&uo_text::utf16::from_str(&s));
+                if ROUNDS_UP.contains(&k) {
+                    r.accept(k, "out", &out, "General rounds up");
+                } else {
+                    r.check(k, "out", &out);
+                }
                 r.skip(k, "x");
                 r.skip(k, "loc");
                 r.skip(k, "b");

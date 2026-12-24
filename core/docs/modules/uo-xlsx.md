@@ -2304,7 +2304,7 @@ changed by `Replace` (18 runs). `wildx`: 17 texts × 15 patterns with `~*`/`~?`/
 |---|---|
 | `*` | any run of units, empty included; `a**c` = `a*c` |
 | `?` | **one UTF-16 unit**: `x?y` does not find `x𐐀y`, `x??y` does; Replace of `x?` in `x𐐀y` leaves the low surrogate alone (`{}\uDC00y`); a lone surrogate is one unit; `e?` finds `e` + U+0301 |
-| `~` | the next unit is literal whatever it is (`~*`, `~?`, `~~`, and `~a` = `a`, `a~b` = `ab`); a trailing `~` is dropped (`a~` = `a`, `*~` = `*`); a lone `~` is empty: Replace finds nothing (`Range.Find` returns the After cell — not followed) |
+| `~` | the next unit is literal whatever it is (`~*`, `~?`, `~~`, and `~a` = `a`, `a~b` = `ab`); a trailing `~` is dropped (`a~` = `a`, `*~` = `*`); a lone `~` is empty: Replace finds nothing (`Range.Find` returns the After cell; Find gives the active cell since 2026-12, `sheet/find`) |
 | part-of-cell matches | the leftmost start, then the **shortest** match (lazy stars: `a*c` in `abcabc` → `{}{}`, `(*)` in `a(b)c(d)e` → `a{}c{}e`, `*a` in `banana` → `{}{}{}`, `*?` in `abc` → `{}{}{}`), with backtracking (`a*bc` finds `abxbc`, `*ab` finds `aab`) — **except a pattern ending in `*`, which runs to the end** (`a*` in `banana` → `b{}`, `?*` and `*b*` → the whole text); never an empty match |
 | whole cell | the whole text matches the pattern |
 | match case | off: the SH2 table applies to the literal units (`ABC` finds `AbC`, `X?Y` finds `xéy`); on: exact units |
@@ -3525,13 +3525,10 @@ tools/build-print-oracle.py <excel jsonl>… -- <geom jsonl>…`; the Rust side 
 
 1. ~~Charts, pictures and shapes; `&G`~~: built and measured, section "Drawings on paper — Excel measured (as built)" (its
    "Left" has what remains: form controls, cropped pictures, inline `&G` beside text, chart-engine rules).
-2. **Rich-text runs** of a cell print as one run (the cell's font); the auto-fit of a row with rich runs (measured in the
-   drawings set, case `dr-rich`, declared).
-3. **General numbers in narrow columns** (Excel shortens decimals before `####`; the grid's `layout_cell_text` has the rule)
-   and the `####` position; `fill`/`justify`/`distributed`/indent alignments print as left/general; rotated text.
+2. ~~Rich-text runs of a cell~~: "The cells on paper — Excel measured".
+3. ~~General numbers in narrow columns, the `####` position, the other alignments, rotated text~~: same section.
 4. **Wrapped text auto height**: a non-custom row with a wrapped cell prints its saved `ht` (Excel re-fits it on open).
-5. **Other printers** (resolution, printable area, Letter on a driver that keeps it), `blackAndWhite`/`draft` (read, not
-   applied), `printOptions`/`pageSetup` `errors`, `cellComments`, copies/dpi, right-to-left sheets.
+5. **Other printers** (resolution, printable area, Letter on a driver that keeps it), `printOptions`/`pageSetup` `errors`, `cellComments`, copies/dpi, right-to-left sheets.
 6. **Hinted fonts outside the table** (VDMX: Arial at other sizes, Segoe UI, Courier New…) and the VDMX ascent of header
    fonts; Excel's ±0.5-dot column fraction.
 7. **Speed**: giant-200k is 2× the converter (one formatting pass per column band of a row; keeping the formatted row
@@ -3710,14 +3707,13 @@ export --example print_oracle -- core/crates/uo-xlsx/tests/oracle/excel-print/dr
 
 1. **Chart rules** found by the comparison (above): Arial for rich titles without a typeface, bar and pie data label
    positions, top legend spacing — `uo-charts` (Excel and PowerPoint may share them: measure there).
-2. **`&G` beside text** (inline layout, DR-7); `&G` in the even/first variants is read (`LHEVEN`, `LHFIRST`…) but not measured.
+2. ~~`&G` beside text~~: "The cells on paper — Excel measured"; `&G` in the even/first variants is read (`LHEVEN`, `LHFIRST`…) but not measured.
 3. **Cropped pictures** as cropped pixels, JPEG re-encoding and alpha premultiplication (DR-6) — only if a byte-level match
    is wanted; the page looks the same.
-4. **Form controls** on paper (DR-5); **conditional formats, table styles and sparklines** on paper (cells: `s-showcase`
-   shows a colour scale, data bars and a table style Excel prints and we do not).
+4. **Form controls** on paper (DR-5); sparklines on paper (conditional formats and table styles print since "The cells on paper").
 5. **Shadows**: Excel's raster shadows (and a filled shape's text shadow) against our colour + soft mask.
-6. **Rich-text runs** of cells (unchanged from "Print pagination", now also case `dr-rich`).
-7. Draft mode also drops gridlines in Excel (`dr-draft`: no path at all); the cells part still draws them.
+6. Rich-text runs of cells are painted; the case `dr-rich` still stands 1.3 to 2.2 pt too high.
+7. ~~Draft mode drops the gridlines~~: done.
 8. **Speed** of pages with drawings not benchmarked (`export_bench` has no drawing workbook): each page re-emits its objects
    (the parse, chart and measure caches are kept for the export; pictures are embedded once).
 
@@ -4065,3 +4061,48 @@ hit testing, scrolling, frozen panes, selection — a shell and viewport change 
 the drawings of a printed right-to-left sheet are not mirrored; rich-text cells with an RTL base keep their pieces' logical
 order; the overflow of a mirrored sheet keeps the extent its left-to-right neighbours give; asymmetric print margins of an RTL
 sheet are mirrored about the print area (not measured).
+
+## The cells on paper — Excel measured (2026-12, the conformance corpus)
+
+`export/print_cells.rs` (fills, borders, gridlines, headings, marks) and `export/print_text.rs` (texts) replace the first cut of
+"Print pagination": the print reads the formats of the SCREEN (`PaintFrame`: own format, table and pivot style, conditional
+format), so `Ctx`'s `GridCell` only gives the displayed value. Measured with Excel 365 pt-BR on "Microsoft Print to PDF"
+(`sheet/print`, and `sheet/cells`, 15 small workbooks made for it); dots of 600 dpi.
+
+- A cell is painted 4 dots inside its edges. **Gridlines** are 1 dot at the edge + 4.5; there is none inside a merged cell, at
+  the edges of a filled cell, where a border is, or where an overflowing text crosses it. The **outer frame** is 8 dots, and
+  the last line of each direction is drawn under it (not the first). The lines of the **headings** are 8 dots.
+- **Black and white**: no fill, black texts and lines, the gridlines go through the filled cells. **Draft**: no fill, border,
+  gridline or drawing; the texts keep their colours.
+- **Borders** (dots): hair 1; thin 8; medium 16; thick 24; double two lines of 8 with 8 between, the outer one 12 past the
+  corner and the inner one from 4 after it. Dashes: dashed 24 8; dash-dot 72 24 24 24; dash-dot-dot 72 24 24 24 24 24; medium
+  dashed 72 24; all counted from the corner of the page. Dotted is a tile of 4 on and 4 off. At the edge of a page only the
+  page's own cells have a say.
+- **Automatic rows** are the fit of the screen (`grid/fit.rs`) x the printer's row / screen row; the fit now also wraps justified
+  and distributed texts, takes the indent off the width and measures each run of a rich text with its font.
+- **The printed range** without a print area takes in the columns an overflowing text covers. A column wider than the page is
+  cut at the margin.
+- **Texts**: booleans and errors are centred, and errors are in the language of the formats; an indent is three spaces of the
+  Normal font; top = 8 + ascent, centred = floor((height - rows of the lines) / 2) + 8 + ascent; vertical justify and
+  distribute spread the lines, the horizontal ones the words; `fill` repeats what fits; `centerContinuous` centres over the
+  empty cells after it; shrink to fit lowers the size by whole dots; a word wider than the cell is cut.
+- **Turned text**: general is left for 1 to 89 and -90 degrees, right for 90 and -1 to -89, centred when stacked. The margins
+  of the turned box are in `turned`.
+- **Rich text**: a run with properties has only those (no colour = black, whatever the cell's font); a run without any is as the
+  cell. Superscript is raised half an em and subscript lowered a fifth, both 2/3 of the size.
+- **Lines**: the underline is at (position + half the thickness) of the font Office has, the double one a thickness over and
+  under it, the strike a quarter of an em up; the accounting ones run along the cell at the descent (under a number: along
+  it) and take 4 screen pixels a thickness from the row.
+- **General** takes floor(pixels / digit width) - 1 characters, and one digit is always written; `#` are 46.5 dots each,
+  15.5 from the end.
+- **Conditional formats**: colour scales, formats and borders as on the screen; a bar has 16 dots around it and 8 at the right;
+  icons are vectors of 100 dots (Excel: pictures of 24 px). **Gradients** are exact shadings (Excel rasterizes the oblique ones).
+- **Header with `&G` and text**: the picture stands in the line, 16 dots under the baseline, with 12 dots to the text.
+
+Not there: the height of a row with an accounting underline of its own is estimated; the second line of a rich text with a
+smaller font is 6 dots too low.
+
+**Rules that came with it** (`SheetRules`, all on in `ts_strict()`, off = Excel): `ts_unwritten_zero` (a formula without a stored
+value whose result is 0 stays empty; Excel shows 0), `ts_fill_retypes` (Fill Down enters the text of a number again, 15 digits;
+Excel copies the value), `ts_last_clr` (a theme's `sysClr` is its `lastClr`; Excel takes the system's window and text colours),
+`ts_fit_wrap_only` (the row fit wraps only `wrapText`, with the cell's font).

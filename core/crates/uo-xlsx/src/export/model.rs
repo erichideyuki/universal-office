@@ -229,6 +229,23 @@ pub(crate) enum TsCell {
     File(Box<FileCell>),
 }
 
+impl TsCell {
+    /// The properties of the runs of a rich text ([`Book::run_props`]).
+    pub fn run_props(&self, book: &Book) -> Vec<u32> {
+        let rich = |i: usize| book.store.sst.get(i).and_then(Option::as_ref).and_then(|s| s.rich).and_then(|k| book.store.rich_runs(k));
+        let runs = match self {
+            TsCell::Sst { index, .. } => usize::try_from(*index).ok().and_then(rich),
+            TsCell::File(c) if js_eq(c.t.as_ref(), "s") => {
+                let i = c.v.as_ref().and_then(|v| js_index(uo_jsnum::parse::parse_int(&lossy(v), 10), book.store.sst.len()));
+                i.and_then(rich)
+            }
+            TsCell::File(c) => c.is.as_ref().and_then(|is| is.runs.as_deref()),
+            _ => None,
+        };
+        runs.into_iter().flatten().filter_map(|r| r.props).collect()
+    }
+}
+
 fn lane_style(raw: RawCell) -> Option<f64> {
     raw.style.checked_sub(1).map(f64::from)
 }
@@ -323,6 +340,21 @@ pub(crate) struct GridCell {
     pub color: Option<String>,
     pub numeric: bool,
     pub xf: Option<f64>,
+    /// What only the print needs ([`GridRow::load_print`]).
+    pub print: Option<Box<PrintFacts>>,
+}
+
+/// More of a cell, for its place on paper.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct PrintFacts {
+    /// A number in General: its text depends on the column.
+    pub general: Option<f64>,
+    /// The number, for another format.
+    pub num: Option<f64>,
+    /// A boolean or an error: centred without an alignment.
+    pub center: bool,
+    /// The runs of a rich text: the text and its properties (`Book::run_props`).
+    pub runs: Option<Vec<(Vec<u16>, Option<u32>)>>,
 }
 
 /// `TypedValue`.
@@ -388,6 +420,14 @@ impl<'b> Ctx<'b> {
         let n = self.book.styles.cell_xfs.len();
         let i = js_index(style.unwrap_or(0.0), n).unwrap_or(n);
         let code = self.codes.get(i).or_else(|| self.codes.last()).map_or(&[][..], |c| &c[..]);
+        uo_numfmt::format_value_into(Value::Num(x), Some(code), &opts, &mut self.buf, out);
+        self.buf.color().map(str::to_owned)
+    }
+
+    /// `x` in another number format.
+    pub fn format_as(&mut self, x: f64, code: &[u16], out: &mut Vec<u16>) -> Option<String> {
+        out.clear();
+        let opts = FormatOptions { locale: Some(self.loc), col_width_chars: None, date1904: self.book.workbook.date1904, show_zeros: true };
         uo_numfmt::format_value_into(Value::Num(x), Some(code), &opts, &mut self.buf, out);
         self.buf.color().map(str::to_owned)
     }
@@ -762,6 +802,51 @@ impl GridRow {
             let mut g = GridCell::default();
             ctx.display(&cell, &mut g);
             g.xf = cell.style();
+            self.cells.push((c, g));
+        }
+    }
+
+    /// [`GridRow::load`] with the facts of the print; errors in the language of the workbook's formats.
+    pub fn load_print(&mut self, ctx: &mut Ctx<'_>, grid: &Grid, r: u32) {
+        grid.row(ctx.book, r, &mut self.scratch);
+        self.cells.clear();
+        let general: Vec<u16> = "General".encode_utf16().collect();
+        for (c, cell) in self.scratch.drain(..) {
+            let mut g = GridCell::default();
+            ctx.display(&cell, &mut g);
+            g.xf = cell.style();
+            let mut f = PrintFacts::default();
+            let mut index = None;
+            match &cell {
+                TsCell::Num { x, .. } => f.num = Some(*x),
+                TsCell::Bool { .. } => f.center = true,
+                TsCell::Sst { index: i, .. } => index = usize::try_from(*i).ok(),
+                TsCell::File(c) => {
+                    let t = c.t.as_ref();
+                    if js_eq(t, "s") {
+                        index = c.v.as_ref().and_then(|v| js_index(uo_jsnum::parse::parse_int(&lossy(v), 10), ctx.book.store.sst.len()));
+                    } else if js_eq(t, "inlineStr") {
+                        let runs = c.is.as_ref().and_then(|is| is.runs.as_ref()).filter(|r| !r.is_empty());
+                        f.runs = runs.map(|r| r.iter().map(|r| (r.text.as_js().units().collect(), r.props)).collect());
+                    } else if js_eq(t, "b") || js_eq(t, "e") {
+                        f.center = true;
+                        if js_eq(t, "e") && ctx.loc.decimal == "," {
+                            g.text = crate::grid::text::localize_error(&g.text);
+                        }
+                    } else if g.numeric {
+                        f.num = c.v.as_ref().map(|v| uo_jsnum::parse::parse_float(&lossy(v)));
+                    }
+                }
+            }
+            if let Some(i) = index {
+                let rich = ctx.book.store.sst.get(i).and_then(Option::as_ref).and_then(|s| s.rich);
+                let runs = rich.and_then(|k| ctx.book.store.rich_runs(k)).filter(|r| !r.is_empty());
+                f.runs = runs.map(|r| r.iter().map(|r| (r.text.as_js().units().collect(), r.props)).collect());
+            }
+            if ctx.code(g.xf) == general {
+                f.general = f.num;
+            }
+            g.print = Some(Box::new(f));
             self.cells.push((c, g));
         }
     }

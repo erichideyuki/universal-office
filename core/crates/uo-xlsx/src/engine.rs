@@ -139,6 +139,7 @@ pub fn build_engine(book: &mut Book, opts: &EngineOptions) -> Result<(), ReadErr
     // the book's rules decide the circular references (Excel's unless `ts_circular`)
     let mut opts = opts.clone();
     opts.excel_circular = !book.rules.ts_circular;
+    opts.write_zero = !book.rules.ts_unwritten_zero;
     let opts = &opts;
     let Book { store, sst, pkg, cx, run_props, .. } = book;
     let engine = match sst.as_ref() {

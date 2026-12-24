@@ -1498,6 +1498,17 @@ pub fn replay_capture(only: Option<&str>, verbose: bool) -> Totals {
                     *t.explained.entry("utop: view size maps in insertion order (C5b-3)".to_owned()).or_default() += 1;
                     continue;
                 }
+                // a formula in Excel's form (`uo_calc::entry_form`): the TS kept the quotes `'Resumo'` does not need
+                if kind == "utop"
+                    && let Some(ts_json) = utop_jsons.get(w.as_str())
+                    && got.utop_json.as_deref().is_some_and(|j| j.replace("(Resumo!", "('Resumo'!") == **ts_json)
+                {
+                    e.1 += 1;
+                    t.facets_equal += 1;
+                    *t.explained.entry("utop: a sheet without the quotes it does not need (Excel, calc/entry)".to_owned()).or_default() +=
+                        1;
+                    continue;
+                }
                 // a structural entry whose TS JSON is not in the sidecar (> 4,000 characters): same byte length, the
                 // size maps in another insertion order (C5b-3)
                 if kind == "utop"

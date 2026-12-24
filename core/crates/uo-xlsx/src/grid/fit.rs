@@ -17,8 +17,8 @@ use super::cellval::{CellCtx, CellRead, display_text, file_text_input, text_inpu
 use super::geometry::{MergeIndex, MergeRect, Runs, SheetGrid};
 use super::measure::{FontEnv, FontRequest, MeasureTable};
 use super::metrics::row_pt_to_px;
-use super::style::{FitFacts, HAlign, StyleTable};
-use super::text::{FontMetrics, autofit_wrap_width_px, wrap_lines};
+use super::style::{FitFacts, HAlign, StyleTable, VAlign};
+use super::text::{CellKind, FontMetrics, autofit_wrap_width_px, wrap_lines};
 use crate::book::Book;
 use crate::read::model::{Font, Styles};
 use crate::read::sst::RunPropsTable;
@@ -118,6 +118,8 @@ struct Shared<'a> {
     sheet_custom: bool,
     loose_ht: bool,
     zero_height: bool,
+    /// `SheetRules::ts_fit_wrap_only`.
+    wrap_only: bool,
 }
 
 /// A cell to fit: a live one of the store or a shadowed duplicate of the file order.
@@ -197,6 +199,7 @@ pub fn fit_row_heights(book: &mut Book, sheet: usize, styles: &StyleTable, grid:
         sheet_custom,
         loose_ht,
         zero_height: sfp.is_some_and(|s| s.zero_height),
+        wrap_only: book.rules.ts_fit_wrap_only,
     };
     let mut scratch: Vec<u16> = Vec::new();
     let mut wrap_buf: Vec<(u32, u32)> = Vec::new();
@@ -402,7 +405,10 @@ fn apply_cell(
             acc.add(l, rf.px, rf.desc);
         }
     }
-    if !styles.xf(xf_ix).wrap {
+    let xf = styles.xf(xf_ix);
+    // a justified or distributed text goes on several lines too (Excel; `sheet/cells/cell-align` of the conformance corpus)
+    let justified = matches!(xf.align, HAlign::Justify | HAlign::Distributed) || matches!(xf.valign, VAlign::Justify | VAlign::Distributed);
+    if !xf.wrap && (!justified || x.wrap_only) {
         return;
     }
     let col1 = col0.saturating_add(1);
@@ -417,7 +423,7 @@ fn apply_cell(
     };
     let CellRead::Input(inp) = read else { return };
     let text = display_text(&inp);
-    if text.is_empty() {
+    if text.is_empty() || (!xf.wrap && inp.kind == CellKind::Number) {
         return;
     }
     // "center across selection": the useful width reaches the end of the selection
@@ -442,8 +448,45 @@ fn apply_cell(
     }
     out.wrap_fit = true;
     let fid = env.fonts.font(&font_request(font, styles), env.env);
+    // the indent of the alignment, three spaces of the Normal font a level, on both sides when distributed
+    let sides = match xf.align {
+        HAlign::Left | HAlign::Right => 1.0,
+        HAlign::Distributed => 2.0,
+        _ => 0.0,
+    };
+    let indent = if xf.indent > 0.0 && sides > 0.0 && !x.wrap_only {
+        let nf = &styles.normal;
+        let normal = FontRequest { name: &nf.name, alt_name: None, size_pt: nf.size, bold: nf.bold, italic: false, zoom: 1.0 };
+        let id = env.fonts.font(&normal, env.env);
+        uo_jsnum::math::min(xf.indent, 250.0) * sides * 3.0 * f64::from(env.fonts.metrics(id).adv(32))
+    } else {
+        0.0
+    };
     let metrics = env.fonts.metrics(fid);
-    let max_w = uo_jsnum::math::max(1.0, autofit_wrap_width_px(wrap_w, metrics.ppem(), styles.mdw));
+    let max_w = uo_jsnum::math::max(1.0, autofit_wrap_width_px(wrap_w, metrics.ppem(), styles.mdw) - indent);
+    if !x.wrap_only
+        && let Some(runs) = rich_runs(x, &src, row, col0)
+    {
+        // each run with its own font (Excel; `sheet/cells/cell-rich`)
+        let mut ids = Vec::with_capacity(runs.len());
+        for r in runs {
+            let p = r.props.and_then(|id| x.run_props.get(id));
+            let mut q = font_request(font, styles);
+            if let Some(p) = p {
+                q.name = p.font.as_deref().unwrap_or(q.name);
+                q.size_pt = p.size.unwrap_or(q.size_pt);
+                (q.bold, q.italic) = (p.bold.unwrap_or(false), p.italic.unwrap_or(false));
+            }
+            ids.push(env.fonts.font(&q, env.env));
+        }
+        let texts: Vec<Vec<u16>> = runs.iter().map(|r| r.text.as_js().units().collect()).collect();
+        let texts: Vec<&[u16]> = texts.iter().map(Vec::as_slice).collect();
+        let fonts = &*env.fonts;
+        let mut width = |t: &[u16], run: usize| ids.get(run).map_or(0.0, |id| fonts.metrics(*id).width(t, f64::INFINITY));
+        let lines = super::paint_rules::layout_rich_lines(&texts, max_w, &mut width).len().max(1);
+        acc.add(l, i32::try_from(lines).unwrap_or(i32::MAX).saturating_mul(f.px), f.desc);
+        return;
+    }
     wrap_lines(&metrics, &text, max_w, usize::MAX, wrap_buf);
     let lines = i32::try_from(wrap_buf.len().max(1)).unwrap_or(i32::MAX);
     acc.add(l, lines.saturating_mul(f.px), f.desc);

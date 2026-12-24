@@ -649,6 +649,32 @@ impl Session {
         (views, grew)
     }
 
+    /// A copied constant keeps all its digits: the text it was typed with has 15 (Excel's Fill Down;
+    /// `sheet/edit/undo-restore` of the conformance corpus).
+    pub(crate) fn keep_digits(&mut self, from: usize, col: u32, row: u32, dcol: u32, drow: u32) {
+        let vi = self.sel.sheet;
+        if self.has_formula_cell(from, col, row) || self.has_formula_cell(vi, dcol, drow) {
+            return;
+        }
+        let source = self.cell_value(self.ix(from), row - 1, col - 1);
+        let (ix, r0, c0) = (self.ix(vi), drow - 1, dcol - 1);
+        let (Scalar::Num(v), Scalar::Num(typed)) = (source, self.cell_value(ix, r0, c0)) else { return };
+        if v.to_bits() == typed.to_bits() {
+            return;
+        }
+        let input = Some(CellInput::Value(Scalar::Num(v)));
+        let crate::book::Book { engine, store, .. } = &mut self.book;
+        let Some(e) = engine.as_mut() else { return };
+        if let Some(b) = self.batch.as_mut() {
+            // the operation calculates once, when it ends
+            let _ = e.set_cell_deferred(store, ix, r0, c0, input, &mut b.marks);
+        } else if e.set_cell(store, ix, r0, c0, input).is_ok()
+            && let Ok(changes) = e.calculate(store, self.opts.clock, &mut self.random)
+        {
+            self.absorb_changes(&changes);
+        }
+    }
+
     /// `setCellValue(col, row, text)`: the text as typed, in the formula language, in a cell of the ACTIVE sheet; no
     /// undo entry (the host API every writer uses).
     pub fn set_cell_value(&mut self, col: u32, row: u32, text: &[u16]) -> EditResult {

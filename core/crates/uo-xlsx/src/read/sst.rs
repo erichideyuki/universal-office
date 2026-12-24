@@ -233,6 +233,12 @@ fn read_run_props(rpr: &MEl, cx: &ColorContext) -> Option<RunProps> {
         strike: bool_el(rpr, "strike"),
         ..RunProps::default()
     };
+    p.underline_style = match rpr.child("u").and_then(|u| u.attr("val")).map(units_to_string).as_deref() {
+        Some("double") => Some("double"),
+        Some("singleAccounting") => Some("singleAccounting"),
+        Some("doubleAccounting") => Some("doubleAccounting"),
+        _ => None,
+    };
     p.size = rpr.child("sz").and_then(|s| s.attr("val")).map(|v| pf(&units_to_string(v)));
     if let Some(c) = rpr.child("color") {
         p.color_el = true;
