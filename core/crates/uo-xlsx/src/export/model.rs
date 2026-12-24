@@ -385,6 +385,13 @@ fn code_of(styles: &Styles, num_fmt_id: f64, loc: &FormatLocale) -> Vec<u16> {
     builtin.unwrap_or("General").encode_utf16().collect()
 }
 
+/// Whether the names of the formats are Portuguese: the only language besides English with the errors of Excel. A decimal comma
+/// says nothing (German, Spanish and French have it too).
+fn in_portuguese(loc: &FormatLocale) -> bool {
+    let january = |l: &FormatLocale| l.months_long.first().map(|m| m.to_lowercase());
+    january(loc) == january(uo_numfmt::pt_br())
+}
+
 /// What every export of one workbook shares: the locale, the format code of each cell format, the formatter's buffers.
 pub(crate) struct Ctx<'b> {
     pub book: &'b Book,
@@ -830,7 +837,7 @@ impl GridRow {
                         f.runs = runs.map(|r| r.iter().map(|r| (r.text.as_js().units().collect(), r.props)).collect());
                     } else if js_eq(t, "b") || js_eq(t, "e") {
                         f.center = true;
-                        if js_eq(t, "e") && ctx.loc.decimal == "," {
+                        if js_eq(t, "e") && in_portuguese(ctx.loc) {
                             g.text = crate::grid::text::localize_error(&g.text);
                         }
                     } else if g.numeric {
@@ -998,3 +1005,16 @@ pub(crate) fn pos_key(c: f64, r: f64) -> (u64, u64) {
 
 /// A small map from position keys.
 pub(crate) type PosMap<V> = HashMap<(u64, u64), V>;
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn errors_are_portuguese_only_in_portuguese() {
+        let pt = uo_numfmt::pt_br().clone();
+        assert!(super::in_portuguese(&pt));
+        let mut de = pt;
+        de.months_long[0] = "Januar".to_owned();
+        assert_eq!(de.decimal, ",");
+        assert!(!super::in_portuguese(&de));
+    }
+}

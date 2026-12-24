@@ -1924,6 +1924,10 @@ upper case; `-0` as `0`. Spaces and parentheses stay. A formula of the file that
 - `Sheet1!A1:P2!A2` is a range between two sheets' references, not the sheets A1 to P2 (the lexer read the latter).
 - INDEX of a calculated or constant array gets the `@` with one index, not with two (`tests/a5.rs` `DIVERGENCES`).
 - A function used as a value has as many parameters as it requires: GROUPBY and PIVOTBY pass the total to PERCENTOF.
+- A column name on screen: `@` is escaped (`Tbl['@x]`; `Tbl[@x]` is the row's `x`), the file has it as it is; a name with a space
+  at an end keeps its brackets (`Tbl[[ A]]`); after `@`, brackets for spaces, punctuation and `_` (`Tbl[@[a_b]]`), none for
+  `|`, `€`, a no-break space or a first digit (`row_col_special`; the local form uses the same rule).
+- `B3:A1:C2` and `B3:A1#` have their first two corners put in order too.
 - Left: `='TRUE'!A1` is `=TRUE!A1` in the Portuguese bar (the quotes follow the language); names of the workbook keep the case
   they were typed in.
 
@@ -1931,7 +1935,9 @@ upper case; `-0` as `0`. Spaces and parentheses stay. A formula of the file that
 
 - `EngineOptions::write_zero`: a formula of the file without a stored value is written even when its result is 0 (Excel shows 0).
   Off by default, as the captures; uo-xlsx turns it on under Excel's rules.
-- COUPDAYBS, COUPDAYSNC and COUPNUM of a settlement on day 0 (bases 1 to 3), and COUPPCD never under 0 (`of_day_0`).
+- COUP*: when the coupon before the settlement falls before the calendar (`before_calendar`; not only a settlement on day 0),
+  COUPPCD is 0, COUPNUM is `#NUM!`, COUPDAYBS counts from day 0 (30-day months on bases 0 and 4), and COUPDAYS on basis 1 leaves
+  out the 29 February 1900. On bases 1 to 3 COUPDAYBS and COUPDAYSNC are differences of serial numbers (`calc/rates/COUP-day-0`).
 - CEILING.MATH, FLOOR.MATH, CEILING.PRECISE, ISO.CEILING and FLOOR.PRECISE: only an OMITTED significance is 1; a reference to an
   empty cell is 0, and the result 0.
 - `tests/a4.rs` `DIVERGENCES` lists the captured calls of the TS that these change.

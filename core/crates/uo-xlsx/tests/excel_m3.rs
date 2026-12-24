@@ -1342,3 +1342,16 @@ fn clearing_whole_arrays_ts_rules_keep_them() {
         ["C1:C2", "C1:D4", "C1:E3", "A1:G3"].iter().flat_map(|r| [format!("ClearAll {r}"), format!("ClearContents {r}")]).collect();
     assert_eq!(steps, want);
 }
+
+/// Fill Right over a part of an array: the entry is refused, and the digits of the source are not written either.
+#[test]
+fn fill_does_not_write_into_an_array() {
+    // C1:C2 is an array
+    let mut s = session("clear-arrays", SheetRules::default());
+    let before = value_of(&s, "C2");
+    assert!(before.is_some_and(|v| v != 7.0));
+    assert!(s.set_cell_value(2, 2, &u16s("7")).ok());
+    s.select_range("B2:C2").unwrap();
+    s.fill(false);
+    assert_eq!(value_of(&s, "C2"), before);
+}

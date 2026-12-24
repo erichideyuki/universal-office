@@ -86,6 +86,64 @@ fn a_merge_over_the_whole_sheet_is_a_limit_for_the_dense_formats() {
     }
 }
 
+/// A word as long as a cell can hold, wrapped in a column of two characters: linear, not a measure of the rest at each line
+/// (which took a minute a cell).
+#[test]
+fn a_long_word_in_a_narrow_column_prints_at_once() {
+    const NS: &str = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    const RELS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    const PKG: &str = "http://schemas.openxmlformats.org/package/2006/relationships";
+    let (x, half) = ("x".repeat(32_767), "x".repeat(16_383));
+    let files = [
+        (
+            "[Content_Types].xml",
+            "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" \
+             ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" \
+             ContentType=\"application/xml\"/></Types>"
+                .to_owned(),
+        ),
+        (
+            "_rels/.rels",
+            format!(
+                "<Relationships xmlns=\"{PKG}\"><Relationship Id=\"r1\" Type=\"{RELS}/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>"
+            ),
+        ),
+        (
+            "xl/workbook.xml",
+            format!(
+                "<workbook xmlns=\"{NS}\" xmlns:r=\"{RELS}\"><sheets><sheet name=\"A\" sheetId=\"1\" r:id=\"r1\"/></sheets></workbook>"
+            ),
+        ),
+        (
+            "xl/_rels/workbook.xml.rels",
+            format!(
+                "<Relationships xmlns=\"{PKG}\"><Relationship Id=\"r1\" Type=\"{RELS}/worksheet\" Target=\"worksheets/sheet1.xml\"/>\
+                 <Relationship Id=\"r2\" Type=\"{RELS}/styles\" Target=\"styles.xml\"/></Relationships>"
+            ),
+        ),
+        (
+            "xl/styles.xml",
+            format!(
+                "<styleSheet xmlns=\"{NS}\"><fonts><font><sz val=\"11\"/><name val=\"Calibri\"/></font></fonts><cellXfs><xf/>\
+                 <xf applyAlignment=\"1\"><alignment wrapText=\"1\"/></xf></cellXfs></styleSheet>"
+            ),
+        ),
+        (
+            "xl/worksheets/sheet1.xml",
+            format!(
+                "<worksheet xmlns=\"{NS}\"><cols><col min=\"1\" max=\"1\" width=\"2\" customWidth=\"1\"/></cols><sheetData>\
+                 <row r=\"1\"><c r=\"A1\" s=\"1\" t=\"inlineStr\"><is><t>{x}</t></is></c></row><row r=\"2\"><c r=\"A2\" s=\"1\" \
+                 t=\"inlineStr\"><is><r><t>{half}</t></r><r><rPr><b/></rPr><t>{half}</t></r></is></c></row></sheetData></worksheet>"
+            ),
+        ),
+    ];
+    let book = uo_opc::zip::write(files.iter().map(|(n, d)| (*n, d.as_bytes())), uo_opc::zip::WriteOptions::default()).unwrap();
+    let start = std::time::Instant::now();
+    assert!(run(&book, "pdf", SheetRules::default()).unwrap() > 10_000);
+    assert!(start.elapsed().as_secs() < 20, "{:?}", start.elapsed());
+    println!("{:?}", start.elapsed());
+}
+
 #[test]
 fn damaged_workbooks_never_panic() {
     let mut rng = 0x2545_F491u32;

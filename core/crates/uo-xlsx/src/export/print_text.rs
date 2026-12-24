@@ -126,12 +126,12 @@ impl Text<'_> {
                 while e < stop && self.units.get(e) == Some(&0x20) {
                     e += 1;
                 }
-                if k > line && self.width(line, self.trimmed(line, e)) > max {
+                if k > line && self.wider(line, self.trimmed(line, e), max) {
                     out.push((line, k, false));
                     line = k;
                 }
                 // the word alone: as many characters as fit, one at least, and its spaces with the last one
-                while self.width(line, self.trimmed(line, e)) > max {
+                while self.wider(line, self.trimmed(line, e), max) {
                     let cut = self.fitting(line, self.trimmed(line, e), max);
                     let cut = if cut == self.trimmed(line, e) { e } else { cut };
                     if cut >= e {
@@ -146,6 +146,21 @@ impl Text<'_> {
             from = end + 1;
         }
         out
+    }
+
+    /// Whether `a..b` is wider than `max`; of a long word only the start is measured, not all of it at each line.
+    fn wider(&self, a: usize, b: usize, max: f64) -> bool {
+        let mut n: usize = 128;
+        loop {
+            let to = b.min(a.saturating_add(n));
+            if self.width(a, to) > max {
+                return true;
+            }
+            if to >= b {
+                return false;
+            }
+            n = n.saturating_mul(2);
+        }
     }
 
     fn fitting(&self, a: usize, b: usize, max: f64) -> usize {
@@ -171,6 +186,7 @@ fn underline(fonts: &Fonts, f: &RFont) -> (f64, f64) {
         "calibri" => (232.0, 134.0, 2048.0),
         "arial" => (217.0, 150.0, 2048.0),
         "times new roman" => (223.0, 100.0, 2048.0),
+        "aptos" | "aptos narrow" | "aptos display" => (100.0, 50.0, 2048.0),
         _ => fonts.vars.get(f.var).map_or((205.0, 102.0, 2048.0), |v| {
             let m = v.face.metrics();
             (-f64::from(m.underline_position), f64::from(m.underline_thickness), f64::from(m.units_per_em.max(1)))

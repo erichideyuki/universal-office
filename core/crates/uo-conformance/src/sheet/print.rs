@@ -22,7 +22,7 @@
 //! | `pN:font` | another size (pt, at most 10 each) |
 //! | `pN:look` | another colour (0 to 1 each), weight, slope or turn (1 each) |
 //! | `pN:drawing-lost` … `pN:drawing-look` | the same five of the texts of charts and shapes |
-//! | `pN:edges`, `pN:edge-look` | edges only one side has; edges of another width, colour or dash (inches of edge) |
+//! | `pN:edges`, `pN:edge-look` | edges only one side has; edges of another width, colour or dash, and ours where they are wider than any of Excel's (inches of edge) |
 //! | `pN:fills` | area with another fill (square inches) |
 //! | `pN:drawing-parts` | painted parts of the drawings at another place: the sum of how far their boxes are ([`grade`]) |
 //! | `pN:drawing-parts-lost` | parts only one side has |
@@ -415,11 +415,11 @@ fn strips(parts: &[Part]) -> Vec<Strip> {
     out
 }
 
-/// How much of `s` no strip of `by` covers, but for its ends; only the ones `alike` when asked.
-fn bare(s: &Strip, by: &[Strip], alike: bool) -> f64 {
+/// How much of `s` no strip of `by` covers, but for its ends; only the ones that are `alike`.
+fn bare(s: &Strip, by: &[Strip], alike: impl Fn(&Strip) -> bool) -> f64 {
     let mut over: Vec<(f64, f64)> = by
         .iter()
-        .filter(|o| o.across == s.across && abs(o.at - s.at) <= TOL + EDGE_WIDTH && (!alike || s.alike(o)))
+        .filter(|o| o.across == s.across && abs(o.at - s.at) <= TOL + EDGE_WIDTH && alike(o))
         .map(|o| (max(o.a - EDGE_END, s.a), min(o.b + EDGE_END, s.b)))
         .filter(|(a, b)| a < b)
         .collect();
@@ -542,17 +542,24 @@ impl Diff<'_> {
         };
         for (a, b, who) in [(&want, &got, "not here"), (&got, &want, "not in Excel")] {
             for s in a {
-                let free = bare(s, b, false);
+                let free = bare(s, b, |_| true);
                 only += free;
                 if free > 0.0 && first.is_empty() {
                     first = format!("has {}, {who}", place(s));
                 }
                 // the edges of Excel: what is over them here has to look the same
                 if who == "not here" {
-                    let other = bare(s, b, true) - free;
+                    let other = bare(s, b, |o| s.alike(o)) - free;
                     look += other;
                     if other > 0.0 && first_look.is_empty() {
                         first_look = format!("has {} dashed {} {:?} in Excel, another here", place(s), s.dashed, s.color);
+                    }
+                } else {
+                    // and none of ours is wider than what Excel has there: a line on top may hide the look of it, not its width
+                    let wide = bare(s, b, |o| o.width >= s.width - EDGE_WIDTH) - free;
+                    look += wide;
+                    if wide > 0.0 && first_look.is_empty() {
+                        first_look = format!("has {}, thinner in Excel", place(s));
                     }
                 }
             }

@@ -34,7 +34,7 @@
 32	sheet/samples/showcase.xlsx	xml2003		21598:61bae134b0399eb846d4cc99019d8373
 33	sheet/samples/showcase.xlsx	html	full	21672:6fb0aba985933280e45fd407e5809635
 34	sheet/samples/showcase.xlsx	markdown		3453:506f495758997ed9c7506dea80b2306d
-35	sheet/samples/showcase.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	129570:c97f4e8d40784f3aa51f8d20438f3dde
+35	sheet/samples/showcase.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	129566:424fba668976bc14363658f6851c1d75
 36	sheet/samples/showcase.xlsx	pdf	conv now=45678.5	90123:49e43d8934864ffe899ca6128081d528
 37	sheet/samples/showcase.xlsx	csv	delim=2c	730:994e9167f4eea2ca6e8aacd92ed75ec6
 38	sheet/samples/showcase.xlsx	csv	delim=7c7c	738:3e27602ea537a20eeb6eb5d29de54adf
@@ -50,13 +50,13 @@
 48	sheet/samples/showcase.xlsx	html	sheet=0 full	3257:300bac59818ecf6d5fe113a3d0687676
 49	sheet/samples/showcase.xlsx	markdown	locale=en sheet=0	835:2e02258e52bfb2dbd8b1693b9d9c7886
 50	sheet/samples/showcase.xlsx	pdf	conv margin=18 fonts=liberation sheet=0 now=45678.5	111223:4bee7ba7868597e47e9509a159d437fd
-51	sheet/samples/showcase.xlsx	pdf	paper=1 fonts=liberation now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	187347:f41cb966ef57f02c443af3c3d743de74
+51	sheet/samples/showcase.xlsx	pdf	paper=1 fonts=liberation now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	187346:09164bf2afff4161178847ee84edf228
 52	sheet/samples/showcase.xlsx	pdf	pages=1 now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	err:limit
-53	sheet/samples/showcase.xlsx	pdf	trusted now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	129570:c97f4e8d40784f3aa51f8d20438f3dde
+53	sheet/samples/showcase.xlsx	pdf	trusted now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	129566:424fba668976bc14363658f6851c1d75
 54	sheet/samples/showcase.xlsx	pdf	fonts=none now=45678.5	err:arg
-55	sheet/samples/showcase.xlsx	pdf	sheet=0 locale=en now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	69561:80de911ebc967468cf498435f5158acd
+55	sheet/samples/showcase.xlsx	pdf	sheet=0 locale=en now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	69559:707e0229864c06b4cd9f424c22162a14
 56	sheet/samples/showcase.xlsx	csv	strict	720:324135886ec48350ac834cc3f39cb888
-57	sheet/samples/showcase.xlsx	pdf	now=46000.25	129570:c97f4e8d40784f3aa51f8d20438f3dde
+57	sheet/samples/showcase.xlsx	pdf	now=46000.25	129566:424fba668976bc14363658f6851c1d75
 58	sheet/samples/smoke.xlsx	csv		353:b600a255a42e00b6fdd480a31b1a3003
 59	sheet/samples/smoke.xlsx	tsv		353:9cb3d7a1fee72919f9acde611f113b55
 60	sheet/samples/smoke.xlsx	ods		1608:6a448429906c7628c602c202342eff65
@@ -284,7 +284,7 @@
 282	core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0000.xlsx	xml2003		9289:c5f2624d103e45aa0e0c3a3b895325ac
 283	core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0000.xlsx	html	full	18757:9df3deccd1ddccb50718d7573273f097
 284	core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0000.xlsx	markdown		4185:9097a2f04ad5c8c16260cb0641144930
-285	core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0000.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	79350:4dbccbfd12cf2775f2b85545900943a8
+285	core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0000.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	79345:23c555fe6c1cb55933b7a972f7bc3156
 286	core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0000.xlsx	pdf	conv now=45678.5	75152:193e1ee1be858124f8d5aa64647f20c3
 287	core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0001.xlsx	csv		814:7a42bc32bd1b8ff32aafe31b9d3c8534
 288	core/crates/uo-xlsx/tests/captures/workbooks/x1/x1-0001.xlsx	tsv		814:7007f79815f3bf5c30c8261e141693b5

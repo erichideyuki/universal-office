@@ -40,7 +40,8 @@ const CHANGES: &[(&str, &str, &str, &str, &str)] = &[
     ("print", "fonts-cal", "xl/styles.xml", "<font><b/><sz", "<font><sz"),
     ("print", "fonts-cal", "xl/styles.xml", "<font><i/><sz", "<font><sz"),
     ("print", "fonts-cal", "xl/styles.xml", "FFFFFF00", "FF0000FF"),
-    ("print", "fonts-cal", "xl/styles.xml", "<left style=\"thin\"><color indexed=\"64\"/></left>", "<left/>"),
+    // the left border of this cell is under the frame of the gridlines, in Excel as here: only a wider one is seen
+    ("print", "fonts-cal", "xl/styles.xml", "<right style=\"thin\"><color indexed=\"64\"/></right>", "<right/>"),
     ("print", "fonts-cal", "xl/styles.xml", "<left style=\"thin\">", "<left style=\"thick\">"),
     ("print", "gridlines", "xl/worksheets/sheet1.xml", "gridLines=\"1\"", "gridLines=\"0\""),
     ("print", "default", "xl/worksheets/sheet1.xml", "</sheetData>", "</sheetData><printOptions gridLines=\"1\"/>"),

@@ -196,6 +196,8 @@ the line and the `@ why`.
 ## Formulas (`calc/`)
 
 - The bar shows ='TRUE'!A1 where Portuguese Excel has =TRUE!A1: the quotes follow the language: entry/rewrite.
+- entry/table-spaces: Excel keeps spaces around the brackets of a column (`Tbl[ [ A] ]`, `Tbl[ @B ]`); the engine drops some.
+- entry/spill-corner: Excel applies the # of B2:A1# to the whole range (#REF!), the engine to A1 alone.
 - The 15th digit of some statistical, complex and financial functions (order of the operations): stat-dist, eng/IMCSC,
   fin/PPMT.
 - XIRR: Excel ends at a value `guess * n / 2^k` 1E-9 to 6E-9 from the root, so it halves an interval; when it stops was not
