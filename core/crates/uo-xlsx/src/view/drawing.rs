@@ -816,7 +816,7 @@ pub(crate) fn emit_print_page(
         }
     }
     let src = BookSource { pkg: &book.pkg, cache: &dr.src, rules: dr.rules };
-    let env = Env { src: &src, table: &dr.table, rules: dr.rules };
+    let env = Env { src: &src, table: &dr.table, rules: dr.rules.for_paper() };
     let view = uo_render::slides::ViewBox { ox: 0.0, oy: 0.0, scale: 1.0, sw: w, sh: h };
     let mut cx = Cx::new(&env, res, caches, view);
     for (item, clip) in &ready {

@@ -20,7 +20,7 @@ use uo_dml_render::text_style::{
     PhMap, StyleLevels, TextStyleContext, TextStyleLevel, apply_shape_text_cascade, apply_text_styles, merge_style_levels,
     parse_tx_style_levels,
 };
-use uo_dml_render::theme::{Theme, apply_clr_map, clr_map_attrs, read_theme, solid_fill_color};
+use uo_dml_render::theme::{Theme, apply_clr_map, clr_map_attrs, fill_alpha, read_theme, solid_fill_color};
 use uo_opc::xml::{Document, Element};
 
 use crate::model::*;
@@ -735,6 +735,7 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
     slide.bg = bg.bg;
     slide.bg_image = bg.image;
     slide.bg_tile = bg.tile.then_some(true);
+    slide.bg_alpha = bg.alpha;
     // no <p:bg> at any level: the background is bg1 of the EFFECTIVE colour map (a layout clrMapOvr
     // turning bg1→dk1 leaves the slide black in the application)
     if slide.bg.is_none()
@@ -842,6 +843,7 @@ struct BgState {
     image: Option<ImageRef>,
     tile: bool,
     shade_to_title: bool,
+    alpha: Option<f64>,
 }
 
 /// `applyBg` (`read.ts:336`): the first `<p:bg>` under `part_root`.
@@ -866,8 +868,16 @@ fn apply_bg(src: &dyn PartSource, theme: &Theme, st: &mut BgState, part_root: El
         }
         return Ok(st.bg.is_some() || st.image.is_some());
     };
+    if !theme.rules.ts_gradients && bg_pr.first_child("a:noFill").is_some() {
+        // a background of its own without a fill is the white page, not the one of the layout (`b1a/0067`)
+        st.bg = Some(solid(CssColor::new("#FFFFFF")));
+        return Ok(true);
+    }
     if let Some(c) = solid_fill_color(bg_pr, theme) {
         st.bg = Some(solid(c));
+        if !theme.rules.ts_gradients {
+            st.alpha = bg_pr.first_child("a:solidFill").and_then(|f| fill_alpha(f, theme));
+        }
     }
     if matches!(bg_pr.attr("shadeToTitle"), Some("1" | "true")) {
         st.shade_to_title = true;

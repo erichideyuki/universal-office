@@ -665,7 +665,7 @@ fn warp_paint(cx: &mut Cx<'_>, r: &PlacedRun) -> Option<WarpPaint> {
         && let Some(stops) = g.stops.as_deref().filter(|s| s.len() >= 2)
     {
         let path = g.path.as_deref().filter(|p| !p.is_empty());
-        let expanded = paint::gradient_stops(stops, path.is_some());
+        let expanded = paint::gradient_stops(stops, path.is_some(), cx.env.rules.ts_gradients);
         let sp = expanded.iter().map(|(o, c)| uo_render::slides::Stop { offset: *o, color: cx.sym(c) }).collect::<Vec<_>>();
         let raw = stops
             .iter()

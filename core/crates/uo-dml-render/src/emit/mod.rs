@@ -121,6 +121,8 @@ pub struct SlideBg<'a> {
     pub bg: Option<&'a Fill>,
     pub bg_image: Option<&'a ImageRef>,
     pub bg_tile: bool,
+    /// The opacity of the colour, over the white of the page.
+    pub bg_alpha: Option<f64>,
 }
 
 fn view_of(p: &EmitParams) -> ViewBox {
@@ -235,6 +237,12 @@ fn emit_slide_with<'a>(
     } else if let Some(f) = bg.bg.filter(|f| paint::is_gradient(f)) {
         let g = paint::make_linear_gradient(&mut cx, f, ox, oy, sw, sh);
         cx.fill_style(g);
+    } else if let (Some(a), Some(c)) = (bg.bg_alpha.filter(|a| *a < 1.0), bg.bg.and_then(|f| f.color.as_ref())) {
+        if !env.rules.on_paper {
+            cx.fill_css("#ffffff");
+            cx.fill_rect(ox, oy, sw, sh);
+        }
+        cx.fill_css(&cx::rgba_of(c.as_str(), a));
     } else {
         cx.fill_css(bg.bg.and_then(|f| f.color.as_ref()).map_or("#ffffff", |c| c.as_str()));
     }

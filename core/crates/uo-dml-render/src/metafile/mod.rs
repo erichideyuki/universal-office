@@ -86,7 +86,13 @@ pub struct Gx<'m> {
     meas: &'m mut dyn Measure,
     pub needs: Vec<Need>,
     pub font_avail: FxHashMap<String, bool>,
+    /// The least width of a line (canvas px) when the picture goes to a page; 0 = the screen, where it is one px.
+    pub thin: f64,
 }
+
+/// The thinnest line of a page, 0.14 pt, in px at 96 dpi: a pen without a width in Excel and in PowerPoint
+/// (`sheet/print/dr-formats`).
+const PAPER_PEN: f64 = 0.14 / 0.75;
 
 impl Gx<'_> {
     /// `ctx.measureText(text)` under the canvas's current font; a missing answer is recorded as a [`Need`] and a neutral
@@ -190,7 +196,7 @@ pub fn compressed_bitmaps(b: &[u8]) -> Vec<Vec<u8>> {
     }
     emfplus::reset_work();
     let mut host = NoHost;
-    let mut g = Gx { rec: Rec::new(1, 1), meas: &mut host, needs: Vec::new(), font_avail: FxHashMap::default() };
+    let mut g = Gx { rec: Rec::new(1, 1), meas: &mut host, needs: Vec::new(), font_avail: FxHashMap::default(), thin: 0.0 };
     emfplus::scan_emf_plus(&mut g, b, 0).compressed
 }
 
@@ -375,29 +381,35 @@ fn raster_size(bytes: &[u8], display: Option<(f64, f64)>) -> Option<RasterSize> 
 /// `rasterizeSpecialImage(bytes, makeCanvas, display)`: a metafile or PICT as a [`Recipe`], a TIFF as a bitmap.
 /// `display` is the size (px at 96 dpi) the WHOLE image has on the slide (metafiles rasterize at that scale).
 pub fn rasterize_special(bytes: &[u8], display: Option<(f64, f64)>, meas: &mut dyn Measure) -> Outcome {
+    rasterize_for(bytes, display, false, meas)
+}
+
+/// [`rasterize_special`], for the screen or for a page (`paper`), whose lines have no least width of one px.
+pub fn rasterize_for(bytes: &[u8], display: Option<(f64, f64)>, paper: bool, meas: &mut dyn Measure) -> Outcome {
     emfplus::reset_work();
     if is_metafile(bytes) {
         let Some((w, h, disp)) = raster_size(bytes, display) else { return Outcome::Done(None) };
-        let mut g = Gx { rec: Rec::new(w, h), meas, needs: Vec::new(), font_avail: FxHashMap::default() };
+        let mut g = Gx { rec: Rec::new(w, h), meas, needs: Vec::new(), font_avail: FxHashMap::default(), thin: 0.0 };
         if metafile_reads_dest(bytes) {
             g.rec.fill_style(0, "#ffffff");
             g.rec.fill_rect(0, 0.0, 0.0, f64::from(w), f64::from(h));
         }
         let dev_px = disp.map(|d| uo_jsnum::math::sqrt((f64::from(w) / d.0) * (f64::from(h) / d.1)));
+        g.thin = dev_px.filter(|_| paper).map_or(0.0, |p| p * PAPER_PEN);
         // `try { drawMetafile(...) } catch { /* truncated: what was drawn stays */ }`
         let _ = draw_metafile(&mut g, 0, bytes, 0.0, 0.0, f64::from(w), f64::from(h), dev_px, 0);
         return finish(g, w, h);
     }
     if pict::is_pict(bytes) {
         let Some((w, h)) = pict::raster_size(bytes) else { return Outcome::Done(None) };
-        let mut g = Gx { rec: Rec::new(w, h), meas, needs: Vec::new(), font_avail: FxHashMap::default() };
+        let mut g = Gx { rec: Rec::new(w, h), meas, needs: Vec::new(), font_avail: FxHashMap::default(), thin: 0.0 };
         pict::draw_pict(&mut g, 0, bytes, 0.0, 0.0, f64::from(w), f64::from(h));
         return finish(g, w, h);
     }
     if uo_image::is_tiff_slides(bytes) {
         // `try { img = decodeTiff(bytes) } catch { img = undefined }`, then the pixels on a canvas of their own (`putImageData`)
         let Some(img) = uo_image::decode_tiff_slides(bytes).ok().flatten() else { return Outcome::Done(None) };
-        let mut g = Gx { rec: Rec::new(img.width, img.height), meas, needs: Vec::new(), font_avail: FxHashMap::default() };
+        let mut g = Gx { rec: Rec::new(img.width, img.height), meas, needs: Vec::new(), font_avail: FxHashMap::default(), thin: 0.0 };
         g.rec.put_image(0, img.data, img.width, img.height, 0.0, 0.0);
         return finish(g, img.width, img.height);
     }

@@ -88,6 +88,8 @@ pub struct SlideModel {
     pub bg: Option<Fill>,
     pub bg_image: Option<ImageRef>,
     pub bg_tile: Option<bool>,
+    /// The opacity of a background of one colour (not in the TS model).
+    pub bg_alpha: Option<f64>,
     pub animations: Option<Vec<SlideAnimEntry>>,
     pub transition: Option<SlideTransition>,
     /// `parseSlideTiming` (always set by `readSlide` in the TS; shared with the playback timeline and the show).

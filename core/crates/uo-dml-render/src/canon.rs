@@ -487,7 +487,7 @@ impl Canon<'_> {
         o.json("custGeom", s.cust_geom.as_deref().map(cust_geom));
         o.json("fill", s.fill.as_deref().map(|f| self.fill(f)));
         o.color("lineColor", s.line_color.as_ref())
-            .num("lineAlpha", s.x().line_alpha)
+            .num("lineAlpha", s.x().line_alpha())
             .num("lineWidth", s.line_width)
             .boolean("lineNone", s.line_none);
         o.string("lineDash", s.x().line_dash.as_deref());

@@ -111,6 +111,8 @@ pub struct Paint {
     pub hairline: f64,
     pub min_width: f64,
     pub dev_px: f64,
+    /// A pen without a width on a page, when it is wider than the thinnest line: one unit of a WMF (`slides/b5b/0009`), 0 in an EMF.
+    pub unit: f64,
     pub clip: Vec<Clip>,
     pub rop2: Option<u32>,
 }
@@ -386,8 +388,9 @@ pub fn paint_path(g: &mut Gx, cv: u32, p: &Paint, cmds: &[Cmd], fill: bool, stro
             g.rec.fill(cv, if p.poly_fill == 1 { Rule::EvenOdd } else { Rule::NonZero });
         }
         if do_stroke {
-            let lw = if p.pen.width > 0.0 { p.pen.width * p.pen_scale } else { p.hairline };
-            g.rec.set_line_width(cv, max(p.min_width, lw));
+            let (hairline, least) = if g.thin > 0.0 { (p.unit, g.thin) } else { (p.hairline, p.min_width) };
+            let lw = if p.pen.width > 0.0 { p.pen.width * p.pen_scale } else { hairline };
+            g.rec.set_line_width(cv, max(least, lw));
             g.rec.stroke_style(cv, &pen_mix.0);
             let s = p.pen.style & 0xf;
             let u = max(1.0, g.rec.line_width(cv));
@@ -422,7 +425,7 @@ pub fn paint_path(g: &mut Gx, cv: u32, p: &Paint, cmds: &[Cmd], fill: bool, stro
                 },
             );
             g.rec.composite(cv, pen_mix.1.unwrap_or(Comp::SourceOver));
-            if p.dev_px != 0.0 && !p.dev_px.is_nan() && g.rec.line_width(cv) <= 1.5 * p.dev_px {
+            if g.thin == 0.0 && p.dev_px != 0.0 && !p.dev_px.is_nan() && g.rec.line_width(cv) <= 1.5 * p.dev_px {
                 g.rec.translate(cv, p.dev_px / 2.0, p.dev_px / 2.0);
                 trace_path(g, cv, cmds);
             }

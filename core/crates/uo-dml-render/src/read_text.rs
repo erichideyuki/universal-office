@@ -6,10 +6,10 @@ use uo_opc::xml::Element;
 
 use crate::color::CssColor;
 use crate::model::*;
-use crate::read_dml::{apply_tile, fill_alpha_val, parse_grad_fill, parse_patt_fill, val_after};
+use crate::read_dml::{apply_tile, parse_grad_fill, parse_patt_fill, val_after};
 use crate::source::{RelMap, is_int_text, pint, ta};
 use crate::text_style::{BlipResolver, parse_tx_style_levels, read_run_extras, read_tabs, read_text_shadow};
-use crate::theme::{Theme, color_from_dml, solid_fill_color, text_fill_color};
+use crate::theme::{Theme, color_from_dml, fill_alpha, solid_fill_color, text_fill_color};
 
 /// `readTxBody` (`read.ts:1829`).
 pub fn read_tx_body(el: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip: Option<BlipResolver<'_>>) -> TextBody {
@@ -263,8 +263,7 @@ pub fn read_run(r: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip: Opti
             && rln.first_child("a:noFill").is_none()
         {
             let oc = solid_fill_color(rln, theme);
-            let oa = rln.first_child("a:solidFill").and_then(fill_alpha_val);
-            let alpha = oa.map_or(1.0, |a| pint(a) / 100000.0);
+            let alpha = rln.first_child("a:solidFill").and_then(|s| fill_alpha(s, theme)).unwrap_or(1.0);
             // a transparent outline (alpha 0, common in Korean decks) does not draw
             if let Some(oc) = oc
                 && alpha > 0.0
@@ -305,12 +304,8 @@ pub fn read_run(r: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip: Opti
             }
             ex.fx_mut().fill_image = Some(rimg);
         }
-        let ra = rpr.first_child("a:solidFill").and_then(fill_alpha_val);
-        if let Some(ra) = ra {
-            let v = pint(ra);
-            if v < 100000.0 {
-                ex.alpha = Some(uo_jsnum::math::max(0.0, v / 100000.0));
-            }
+        if let Some(v) = rpr.first_child("a:solidFill").and_then(|s| fill_alpha(s, theme)).filter(|v| *v < 1.0) {
+            ex.alpha = Some(uo_jsnum::math::max(0.0, v));
         }
         // letters without fill (only the outline)
         if rpr.first_child("a:noFill").is_some() {

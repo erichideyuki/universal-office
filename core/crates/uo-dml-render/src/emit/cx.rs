@@ -176,6 +176,9 @@ pub struct Cx<'a> {
     pub face_tag: &'static str,
 }
 
+/// The thinnest line of a page (EMU).
+const MIN_LINE_EMU: f64 = 1778.0;
+
 /// The shape being emitted: what its body and text need of the animation (`anim` of `paintShape`).
 #[derive(Default)]
 pub struct CurShape<'a> {
@@ -433,6 +436,12 @@ impl<'a> Cx<'a> {
     pub fn stroke_css(&mut self, s: &str) {
         let p = self.css(s);
         self.push(SItem::StrokeStyle(p));
+    }
+
+    /// The width of a line of `emu`: at least 1 px on the screen; on a page as it is, but for the thinnest (PowerPoint's PDF
+    /// has 0.14 pt for `w="0"`).
+    pub fn line_px(&self, emu: f64, scale: f64) -> f64 {
+        if self.env.rules.on_paper { uo_jsnum::math::max(MIN_LINE_EMU * scale, emu * scale) } else { uo_jsnum::math::max(1.0, emu * scale) }
     }
 
     pub fn line_width(&mut self, v: f64) {
@@ -728,7 +737,7 @@ impl<'a> Cx<'a> {
         }
         let (_, bytes) = self.env.src.media_entry(id)?;
         let mut meas = TableMeasure { table: self.env.table };
-        let made: Option<(u32, f64, f64, usize)> = match metafile::rasterize_special(&bytes, display, &mut meas) {
+        let made: Option<(u32, f64, f64, usize)> = match metafile::rasterize_for(&bytes, display, self.env.rules.on_paper, &mut meas) {
             Outcome::Need(needs) => {
                 for n in needs {
                     self.need(match n {

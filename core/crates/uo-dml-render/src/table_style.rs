@@ -187,9 +187,7 @@ fn line_of(el: Element<'_>, theme: &Theme) -> Option<LineOrNull> {
     let c = el.first_child("a:solidFill").and_then(|sf| sf.child_elements().next());
     let color = c.and_then(|c| color_from_dml(Some(c), theme))?;
     let mut out = TableLine { color, width: el.attr("w").map_or(12700.0, pint), alpha: None, dash: None, cmpd: None };
-    if let Some(a) = c.and_then(|c| c.last_child("a:alpha")).and_then(|a| a.attr("val")) {
-        out.alpha = Some(pint(a) / 100000.0);
-    }
+    out.alpha = crate::theme::alpha_from_dml(c, theme);
     if let Some(d) = el.first_child("a:prstDash").and_then(|d| d.attr("val")).filter(|d| !d.is_empty() && *d != "solid") {
         out.dash = Some(d.into());
     }

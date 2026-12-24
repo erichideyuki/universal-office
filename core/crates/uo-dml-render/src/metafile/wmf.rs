@@ -46,6 +46,8 @@ struct Wmf {
     by: f64,
     bw: f64,
     bh: f64,
+    /// the units are the ones of a window (set by the file, or its box without a resolution), not dots of 1/96 inch or the like
+    window: bool,
     dc: WmfDc,
 }
 
@@ -77,6 +79,8 @@ impl Wmf {
             hairline: if px != 0.0 { px } else { max(0.5, self.dest.w / 1000.0) },
             min_width: if px != 0.0 { px } else { max(0.25, self.dest.w / 2000.0) },
             dev_px: px,
+            // (whatever the scale of the viewport)
+            unit: if !self.window { px } else { sqrt(abs(self.dest.w / or1(self.dc.win_ext.0) * self.dest.h / or1(self.dc.win_ext.1))) },
             clip: self.dc.clip.clone(),
             rop2: Some(self.dc.rop2),
         }
@@ -294,6 +298,7 @@ pub fn play_wmf(g: &mut Gx, cv: u32, bytes: &[u8], dest: &Dest) -> R<()> {
         by: bx_[1],
         bw,
         bh,
+        window: !placeable || b.u16(14)? == 0,
         dc: WmfDc {
             map_mode: 1,
             win_org: (bx_[0], bx_[1]),
@@ -341,7 +346,10 @@ pub fn play_wmf(g: &mut Gx, cv: u32, bytes: &[u8], dest: &Dest) -> R<()> {
         match f {
             0x0103 => w.dc.map_mode = b.u16(p)?,
             0x020b => w.dc.win_org = (f64::from(b.i16(p + 2)?), f64::from(b.i16(p)?)),
-            0x020c => w.dc.win_ext = (or1(f64::from(b.i16(p + 2)?)), or1(f64::from(b.i16(p)?))),
+            0x020c => {
+                w.dc.win_ext = (or1(f64::from(b.i16(p + 2)?)), or1(f64::from(b.i16(p)?)));
+                w.window = true;
+            }
             0x020d => w.dc.vp_org = (f64::from(b.i16(p + 2)?), f64::from(b.i16(p)?)),
             0x020e => w.dc.vp_ext = (or1(f64::from(b.i16(p + 2)?)), or1(f64::from(b.i16(p)?))),
             0x020f => w.dc.win_org = (w.dc.win_org.0 + f64::from(b.i16(p + 2)?), w.dc.win_org.1 + f64::from(b.i16(p)?)),
