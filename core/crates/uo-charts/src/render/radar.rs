@@ -1,6 +1,6 @@
 //! `render.ts` 2535–2589 (frontier C-5): radar charts.
 
-use uo_jsnum::math::{abs, cos, max, max_n, min, sin};
+use uo_jsnum::math::{abs, cos, floor, max, max_n, min, sin};
 
 use super::util::{pick_fmt, units};
 use super::{R, Renderer, merge_line};
@@ -23,12 +23,17 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         let n = super::util::to_ix(n_f);
         let cats: Vec<String> = match g.series.first().and_then(|s| s.cats.as_ref()) {
             Some(c) => c.iter().map(ToString::to_string).collect(),
+            None if !self.rules().ts_layout && !g.series.is_empty() => {
+                (0..n).map(|i| self.cat_text(SeriesRef { group: gi32, series: 0 }, i)).collect()
+            }
             None => (0..n).map(|i| (i + 1).to_string()).collect(),
         };
         let empty = crate::model::TextProps::default();
         let t = self.text(&[cat_ax.map_or(&empty, |a| &a.tx_pr)]);
         let lh = self.line_h(&t);
-        let rad = max(4.0, min(outer.w, outer.h) / 2.0 - lh * 1.8);
+        let office = !self.rules().ts_layout;
+        // (Office: the line of the labels, their distance from the circle and 5.7 pt)
+        let rad = max(4.0, min(outer.w, outer.h) / 2.0 - if office { 1.256 * lh + 5.7 * self.s } else { lh * 1.8 });
         let cx = outer.x + outer.w / 2.0;
         let cy = outer.y + outer.h / 2.0;
         let mut lo = f64::INFINITY;
@@ -50,7 +55,13 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             minor: None,
             log: None,
         };
-        let sc = auto_scale(lo, hi, 8.0, &fixed, 0.05);
+        let max_div = if office {
+            let vt = self.text(&[ax.map_or(&empty, |a| &a.tx_pr)]);
+            max(1.0, min(10.0, floor(rad / (1.28 * vt.sz * self.s))))
+        } else {
+            8.0
+        };
+        let sc = auto_scale(lo, hi, max_div, &fixed, if office { 0.0 } else { 0.05 });
         let ang = |i: f64| -PI / 2.0 + (i * 2.0 * PI) / n_f;
         let radf = |v: f64| max(0.0, frac(&sc, v)) * rad;
         if self.show_bg() {
@@ -60,6 +71,19 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 && self.set_line_d(&grid)?
             {
                 for v in tick_values(&sc, None) {
+                    if office {
+                        // each side on its own
+                        for i in 0..n {
+                            let (a, b, rr) = (ang(i as f64), ang(i as f64 + 1.0), radf(v));
+                            if rr > 0.0 {
+                                self.cv.begin_path();
+                                self.cv.move_to(cx + cos(a) * rr, cy + sin(a) * rr);
+                                self.cv.line_to(cx + cos(b) * rr, cy + sin(b) * rr);
+                                self.cv.stroke();
+                            }
+                        }
+                        continue;
+                    }
                     self.cv.begin_path();
                     for i in 0..n {
                         let a = ang(i as f64);
@@ -77,6 +101,8 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             }
             let d = self.default_line();
             let spoke = match cat_ax {
+                // the lines from the middle are the gridlines of the categories
+                Some(ca) if office && ca.major_grid.is_none() => None,
                 Some(ca) => merge_line(Some(&d), ca.major_grid.as_ref().and_then(|m| m.line.as_deref()).or(ca.sp.line.as_deref())),
                 None => Some(self.default_line()),
             };
@@ -97,6 +123,13 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                     let x = cx + cos(a) * (rad + lh * 0.9);
                     let y = cy + sin(a) * (rad + lh * 0.9);
                     let label = cats.get(i).map_or("", String::as_str);
+                    let (x, y) = if office {
+                        let far = rad + 0.256 * lh + 0.35 * self.s;
+                        let over = if abs(cos(a)) < 0.3 { lh / 2.0 } else { 0.0 };
+                        (cx + cos(a) * far, cy + sin(a) * far + if sin(a) < 0.0 { -over - 0.6 * self.s } else { over })
+                    } else {
+                        (x, y)
+                    };
                     let align = if abs(cos(a)) < 0.3 {
                         TextAlign::Center
                     } else if cos(a) > 0.0 {
@@ -104,7 +137,8 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                     } else {
                         TextAlign::Right
                     };
-                    self.draw_lines(&[label], &t, x, y, align, 0.0);
+                    let below = if office { Some(self.axis_middle(&t)) } else { None };
+                    self.draw_lines_at(&[label], &t, (x, y), align, 0.0, below);
                 }
             }
             if let Some(ax) = ax
@@ -115,7 +149,9 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 let fmt = pick_fmt(ax.num_fmt.as_ref(), units(g.series.first().and_then(|s| s.fmt.as_ref())));
                 for v in tick_values(&sc, None) {
                     let txt = self.format_text(v, fmt);
-                    self.draw_lines(&[&txt], &vt, cx - 4.0 * self.s, cy - radf(v), TextAlign::Right, 0.0);
+                    let left = if office { 0.89 * self.line_h(&vt) - 0.24 * self.s } else { 4.0 * self.s };
+                    let below = if office { Some(self.middle(&vt)) } else { None };
+                    self.draw_lines_at(&[&txt], &vt, (cx - left, cy - radf(v)), TextAlign::Right, 0.0, below);
                 }
             }
         }
@@ -152,7 +188,11 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             }
             if g.radar_style.as_deref() == Some("marker") {
                 for (i, v) in s.values.iter().enumerate() {
-                    if let Some(m) = self.marker_of(g, sref, i64::try_from(i).unwrap_or(i64::MAX)) {
+                    if let Some(mut m) = self.marker_of(g, sref, i64::try_from(i).unwrap_or(i64::MAX)) {
+                        if office && s.marker.as_deref().is_none_or(|m| m.size.is_none()) {
+                            // an automatic marker is larger here than in the legend (`slides/charts/radar`)
+                            m.size = 8.9;
+                        }
                         let a = ang(i as f64);
                         let rr = radf(v.unwrap_or(0.0));
                         self.paint_marker(&m, cx + cos(a) * rr, cy + sin(a) * rr, sref, None)?;

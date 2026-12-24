@@ -286,10 +286,10 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             let def = self.plot_default()?;
             self.shape_rect(plot, &cs.plot_sp, def.as_ref(), None, 0.0)?;
             for inf in &infos {
-                self.paint_grid(inf, plot, true)?;
+                self.paint_grid(inf, &infos, plot, true)?;
             }
             for inf in &infos {
-                self.paint_grid(inf, plot, false)?;
+                self.paint_grid(inf, &infos, plot, false)?;
             }
         }
         // series (plotArea order; bars/areas before lines on the same plane, as the Office)
@@ -480,13 +480,20 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let t2 = self.text(&[&a.tx_pr]);
         let lbl_w = self.measure(&lbl_text, &t2);
         let t3 = self.text(&[&a.tx_pr]);
-        let wide = if inf.dir == AxisDir::H { max(lbl_w + em * 2.0, 72.0 * s) } else { max(21.0 * s, self.line_h(&t3) * 1.05) };
+        let wide = if inf.dir == AxisDir::H { max(lbl_w + em * 2.0, 72.0 * s) } else { max(21.0 * s, self.line_ts(&t3) * 1.05) };
         // 3D: without the 5% slack and with the same density in both directions (measured in the oracle)
         let is_3d = inf.groups.iter().any(|&gi| cs.groups[gi as usize].three_d);
-        let xl = self.p.profile.excel_axis_density && !is_3d;
-        let lh = self.line_h(&self.text(&[&a.tx_pr]));
-        let max_div = if xl {
+        let xl = self.p.profile.excel && !is_3d;
+        let lh = self.line_ts(&self.text(&[&a.tx_pr]));
+        let max_div = if xl && (self.rules().ts_layout || inf.dir == AxisDir::V) {
             max(1.0, min(10.0, floor(l / if inf.dir == AxisDir::H { max(33.0 * s, lbl_w + em) } else { lh })))
+        } else if inf.dir == AxisDir::H && !is_3d && !self.rules().ts_layout {
+            // Office (`slides/charts/density-h`, `scatter-x3`, `bar-x3`; `sheet/print/dr-chart-scatter`): a horizontal axis
+            // counts with what the frame has beside the legend, not with the plot area: 3.9 em a label
+            max(1.0, min(10.0, min(floor((self.rest_w - 28.0 * s) / (3.9 * em)), floor(l / (lbl_w + 0.5 * s)))))
+        } else if !is_3d && !self.rules().ts_layout {
+            // the ones of a vertical axis 1.28 em (`density-v`)
+            max(1.0, min(10.0, floor(l / (1.28 * em))))
         } else if inf.dir == AxisDir::H && !is_3d {
             max(2.0, min(10.0, floor(l / wide)))
         } else {
@@ -494,10 +501,14 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         };
         let pct_min = pct.then(|| a.min.unwrap_or(if lo < 0.0 { -1.0 } else { 0.0 }));
         let pct_max = pct.then(|| a.max.unwrap_or(1.0));
+        // PowerPoint (`c1d/0035`): an axis from a value to the same value is 1 long, a unit of 0 has marks at the ends only
+        let max_fixed = a.max.map(|m| if !self.rules().ts_layout && a.min == Some(m) { m + 1.0 } else { m });
+        let no_unit = a.major_unit == Some(0.0) && !self.rules().ts_layout;
+        let whole = a.min.zip(max_fixed).filter(|_| no_unit).map(|(a, b)| b - a);
         let fixed = Fixed {
             min: a.min.or(pct_min),
-            max: a.max.or(pct_max),
-            major: a.major_unit,
+            max: max_fixed.or(pct_max),
+            major: whole.or(a.major_unit),
             minor: a.minor_unit,
             log: a.log_base.filter(|b| uo_jsnum::conv::truthy(*b)),
         };
@@ -673,6 +684,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     /// 10 pt → 3.75 pt, 24 pt → 7.7 pt, 32 pt → 9.9 pt).
     fn tick_size(&mut self, a: &Axis) -> f64 {
         let t = self.text(&[&a.tx_pr]);
+        if !self.rules().ts_layout {
+            return 0.256 * self.line_h(&t);
+        }
         (TICK_K * t.sz + TICK_B) * self.s * self.font_k(&t)
     }
 
@@ -700,7 +714,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
 
     /// `crossesInside(inf, infos)`: does the axis (labels beside it, no title) cross the value axis strictly inside the
     /// scale?
-    fn crosses_inside(&self, inf: &AxisInfo, infos: &[AxisInfo]) -> bool {
+    pub(super) fn crosses_inside(&self, inf: &AxisInfo, infos: &[AxisInfo]) -> bool {
         let a = self.ax(inf);
         if a.deleted || a.title.is_some() || inf.secondary || a.tick_lbl_pos != TickLblPos::NextTo {
             return false;
@@ -750,6 +764,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     }
 
     fn plot_rect_inner(&mut self, outer: Rect, infos: &mut [AxisInfo]) -> R<Rect> {
+        if self.office && !self.cs.plot_layout.as_ref().is_some_and(|p| p.w.is_some() && p.h.is_some()) {
+            return self.plot_rect_office(outer, infos);
+        }
         let cs = self.cs;
         let s = self.s;
         let pl = cs.plot_layout.as_ref();
@@ -911,9 +928,14 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let em = t.sz * s * self.font_k(&t);
         let tk = self.tick_len(a, &a.major_tick);
         let off = self.lbl_tick(a);
+        let room = if self.office { Some(self.label_room(a, &t)) } else { None };
+        let gap = room.map_or(off + em * 0.6, |r| r.side);
+        // between a horizontal axis and the lines of its labels
+        let gap_h = room.map(|r| r.below);
+        // (in the order of the TS: the last bit of the sum is part of the parity)
+        let under = |lines: f64, k: f64| gap_h.map_or(lines + off + em * k, |g| lines + g);
         let mut ext;
         if inf.show_labels {
-            let gap = off + em * 0.6;
             if inf.scale.is_some() {
                 let labels = self.value_labels(inf);
                 if inf.dir == AxisDir::V {
@@ -923,7 +945,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                     }
                     ext = max_n(&ws) + gap;
                 } else {
-                    ext = self.line_h(&t) + off + em * H_LBL_GAP;
+                    ext = under(self.line_h(&t), H_LBL_GAP);
                 }
             } else {
                 let n = inf.n_cats.unwrap_or(1.0);
@@ -953,7 +975,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                         inf.label_rot = rot;
                         inf.label_lines = cats.iter().map(|c| vec![c.clone()]).collect();
                         let rad = abs(rot) * std::f64::consts::PI / 180.0;
-                        ext = max_w * sin(rad) + lh * cos(rad) + off + em * Self::cat_gap(a);
+                        ext = under(max_w * sin(rad) + lh * cos(rad), Self::cat_gap(a));
                         // rotated that do not fit: the Office thins (step by the line height; dates at the period turns)
                         if a.tick_lbl_skip.is_none() {
                             let need = lh * 1.25 / max(0.2, sin(rad));
@@ -976,7 +998,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                                 inf.label_skip = max(1.0, ceil(need / max(0.1, band)));
                             }
                         }
-                    } else if max_w <= band * 0.98 || rot == Some(0.0) {
+                    } else if max_w <= band * if self.office { 1.0 } else { 0.98 } || rot == Some(0.0) {
                         inf.label_rot = 0.0;
                         let mut lines: Vec<Vec<Box<str>>> = Vec::with_capacity(cats.len());
                         for c in &cats {
@@ -989,12 +1011,12 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                         inf.label_lines = lines;
                         let mut ls = vec![1.0];
                         ls.extend(inf.label_lines.iter().map(|l| l.len() as f64));
-                        ext = max_n(&ls) * lh + off + em * Self::cat_gap(a);
+                        ext = under(max_n(&ls) * lh, Self::cat_gap(a));
                     } else {
                         // wraps in words if it fits in up to 3 lines with no word larger than the band
                         let mut wrapped: Vec<Vec<String>> = Vec::with_capacity(cats.len());
                         for c in &cats {
-                            wrapped.push(self.wrap(c, &t, band * 0.98));
+                            wrapped.push(self.wrap(c, &t, band * if self.office { 1.0 } else { 0.98 }));
                         }
                         let mut ok_wrap = true;
                         for ls in &wrapped {
@@ -1016,8 +1038,24 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                         }
                         if ok_wrap {
                             inf.label_rot = 0.0;
-                            ext = max_n(&wrapped.iter().map(|l| l.len() as f64).collect::<Vec<_>>()) * lh + off + em * Self::cat_gap(a);
+                            let rows = max_n(&wrapped.iter().map(|l| l.len() as f64).collect::<Vec<_>>());
+                            ext = under(rows * lh, Self::cat_gap(a));
                             inf.label_lines = wrapped.into_iter().map(|l| l.into_iter().map(Into::into).collect()).collect();
+                        } else if let Some(gap) = gap_h {
+                            // turned by 45 degrees while the lines fit side by side, else upright; then some are left out
+                            let steep = band < lh * std::f64::consts::SQRT_2;
+                            inf.label_rot = if steep { -90.0 } else { -45.0 };
+                            inf.label_lines = cats.iter().map(|c| vec![c.clone()]).collect();
+                            if a.tick_lbl_skip.is_none() {
+                                if let Some(dates) = inf.dates.clone() {
+                                    let idx = self.date_labels(&dates, band, if steep { lh } else { lh * std::f64::consts::SQRT_2 }, None);
+                                    inf.label_idx = Some(idx.iter().map(|v| to_u32(*v)).collect());
+                                } else {
+                                    inf.label_skip = max(1.0, ceil(lh / band));
+                                }
+                            }
+                            ext = gap + if steep { max_w } else { (max_w + lh) * std::f64::consts::FRAC_1_SQRT_2 };
+                            ext = min(ext, self.area.h * 0.45);
                         } else {
                             inf.label_rot = -45.0;
                             inf.label_lines = cats.iter().map(|c| vec![c.clone()]).collect();
@@ -1044,7 +1082,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                     for l in &flat {
                         ws.push(self.measure(l, &t));
                     }
-                    ext = max_n(&ws) + off + em * 0.6;
+                    ext = room.map_or(max_n(&ws) + off + em * 0.6, |r| max_n(&ws) + r.side);
                 }
                 if let Some(lv) = &inf.cat_levels {
                     ext += lv.len() as f64 * (self.line_h(&t) + em * 0.3);
@@ -1055,7 +1093,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         }
         if let Some(title) = &a.title {
             let tt = self.text(&[&TextProps { sz: Some(self.base.sz), b: Some(true), ..TextProps::default() }, &title.tx_pr]);
-            let te = self.line_h(&tt) + 5.0 * s;
+            let te = self.line_h(&tt) + if self.office { super::office::AXIS_TITLE } else { 5.0 } * s;
             inf.title_extent = Some(te);
             ext += te;
         } else {
@@ -1125,7 +1163,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         }
     }
 
-    pub(super) fn paint_grid(&mut self, inf: &AxisInfo, plot: Rect, minor: bool) -> R<()> {
+    pub(super) fn paint_grid(&mut self, inf: &AxisInfo, infos: &[AxisInfo], plot: Rect, minor: bool) -> R<()> {
         let a = self.ax(inf);
         let Some(sp) = (if minor { a.minor_grid.as_ref() } else { a.major_grid.as_ref() }) else { return Ok(()) };
         let def = self.default_line();
@@ -1152,10 +1190,26 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                 i += 1.0;
             }
         }
+        if self.depth.is_none() && !self.rules().ts_layout {
+            // no gridline under the line of the other axis (Excel: when it is one of categories)
+            let excel = self.p.profile.excel;
+            for other in infos.iter().filter(|o| o.cross == Some(inf.ax) && o.dir != inf.dir && (o.scale.is_none() || !excel)) {
+                let o = self.ax(other);
+                let drawn = !o.deleted && merge_line(Some(&def), o.sp.line.as_deref()).is_some_and(|l| l.paint != Some(Paint::None));
+                if drawn {
+                    let at = self.cross_pos(other, Some(inf), plot);
+                    pts.retain(|p| abs(p - at) > 0.01);
+                }
+            }
+        }
         self.cv.begin_path();
         let d = self.depth;
         for p in pts {
-            let q = round(p) + if uo_jsnum::conv::truthy(uo_jsnum::math::rem(round(self.cv.lw()), 2.0)) { 0.5 } else { 0.0 };
+            let q = if self.rules().on_paper {
+                p
+            } else {
+                round(p) + if uo_jsnum::conv::truthy(uo_jsnum::math::rem(round(self.cv.lw()), 2.0)) { 0.5 } else { 0.0 }
+            };
             if let Some(d) = d {
                 // 3D: the grid sits on the back wall + the stroke on the side wall (v) or on the floor (h)
                 if inf.dir == AxisDir::V {
@@ -1214,7 +1268,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         // axis line
         let def = self.default_line();
         let line = merge_line(Some(&def), a.sp.line.as_deref());
-        let q = round(at) + 0.5;
+        let q = self.px_mid(at);
         if let Some(line) = line
             && self.set_line_d(&line)?
         {
@@ -1263,8 +1317,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                     }
                 }
             }
+            let on_paper = self.rules().on_paper;
             let tick = |cv: &mut super::cv::Cv<'_, C>, p: f64, out: f64, inn: f64| {
-                let pp = round(p) + 0.5;
+                let pp = if on_paper { p } else { round(p) + 0.5 };
                 if inf.dir == AxisDir::V {
                     cv.move_to(q + sgn * out, pp);
                     cv.line_to(q - sgn * inn, pp);
@@ -1280,8 +1335,18 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                 }
                 self.cv.stroke();
             }
+            if inf.scale.is_none() && !self.rules().ts_layout && a.minor_tick != TickMark::None && a.tick_mark_skip.is_none() {
+                // the small ticks of categories: in the middle between two main ones (`ticks-minor`)
+                let n = inf.n_cats.unwrap_or(1.0) - if inf.on_ticks == Some(true) { 1.0 } else { 0.0 };
+                let mut i = 0.0;
+                while i < min(n, crate::scale::MAX_TICKS) {
+                    minor_pos.push(self.pos(inf, plot, i + 0.5, false));
+                    i += 1.0;
+                }
+            }
             if a.minor_tick != TickMark::None && !minor_pos.is_empty() {
-                let m = MINOR_TICK * s;
+                // (three quarters of the main one: `c1d/0035`)
+                let m = if self.rules().ts_layout { MINOR_TICK * s } else { 0.74 * self.tick_size(a) };
                 let mo = if a.minor_tick == TickMark::Out || a.minor_tick == TickMark::Cross { m } else { 0.0 };
                 let mi = if a.minor_tick == TickMark::In || a.minor_tick == TickMark::Cross { m } else { 0.0 };
                 self.cv.begin_path();
@@ -1308,6 +1373,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let s = self.s;
         let em = t.sz * s * self.font_k(&t);
         let tk = self.lbl_tick(a);
+        let room = if self.office { Some(self.label_room(a, &t)) } else { None };
+        // in an Office layout the baseline of the labels hangs from the axis, a little off the middle of their line
+        let below = if self.rules().ts_layout { None } else { Some(self.axis_middle(&t)) };
         // tickLblPos low/high: labels at the edge of the plot, not beside the axis
         let mut base = at;
         let side = self.axis_side(inf);
@@ -1331,10 +1399,10 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                     None => t.clone(),
                 };
                 if inf.dir == AxisDir::V {
-                    let x = base + sg * (tk + em * 0.6);
-                    self.draw_lines(&[&l.s], &tc, x, p, if sg < 0.0 { TextAlign::Right } else { TextAlign::Left }, 0.0);
+                    let x = base + sg * room.map_or(tk + em * 0.6, |r| r.side);
+                    self.draw_lines_at(&[&l.s], &tc, (x, p), if sg < 0.0 { TextAlign::Right } else { TextAlign::Left }, 0.0, below);
                 } else {
-                    let y = base + sg * (tk + em * H_LBL_GAP + self.line_h(&t) / 2.0);
+                    let y = base + sg * (room.map_or(tk + em * H_LBL_GAP, |r| r.below) + self.line_h(&t) / 2.0);
                     self.draw_lines(&[&l.s], &tc, p, y, TextAlign::Center, 0.0);
                 }
             }
@@ -1342,6 +1410,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         }
         let n = inf.n_cats.unwrap_or(1.0);
         let lh = self.line_h(&t);
+        let middle = if self.rules().ts_layout { 0.0 } else { self.middle(&t) };
         let idxs: Vec<f64> = match &inf.label_idx {
             Some(v) => v.iter().map(|i| f64::from(*i)).collect(),
             None => {
@@ -1367,24 +1436,26 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             let lines: Vec<&str> = owned.iter().map(String::as_str).collect();
             let p = self.pos(inf, plot, i, true);
             if inf.dir == AxisDir::H {
-                let y0 = base + sg * (tk + em * Self::cat_gap(a));
+                let y0 = base + sg * room.map_or(tk + em * Self::cat_gap(a), |r| r.below);
                 if uo_jsnum::conv::truthy(inf.label_rot) {
                     // rotated: the END of the text touches the axis (right anchor)
                     self.cv.save();
                     self.cv.font(&t, s);
                     self.cv.fill_style_css(&rgba(t.color.as_str(), t.alpha));
-                    self.cv.translate(p, y0 + sg * lh * 0.25);
+                    let rad = inf.label_rot * std::f64::consts::PI / 180.0;
+                    self.cv.translate(p, y0 + sg * if room.is_some() { lh / 2.0 * cos(rad) } else { lh * 0.25 });
                     self.cv.rotate(inf.label_rot * std::f64::consts::PI / 180.0);
                     self.cv.text_align(if inf.label_rot < 0.0 { TextAlign::Right } else { TextAlign::Left });
-                    self.cv.text_baseline(TextBaseline::Middle);
-                    self.cv.fill_text(&lines.join(" "), 0.0, 0.0);
+                    let below = middle;
+                    self.cv.text_baseline(if self.rules().ts_layout { TextBaseline::Middle } else { TextBaseline::Alphabetic });
+                    self.cv.fill_text(&lines.join(" "), 0.0, below);
                     self.cv.restore();
                 } else {
                     self.draw_lines(&lines, &t, p, y0 + sg * (lines.len() as f64 * lh) / 2.0, TextAlign::Center, 0.0);
                 }
             } else {
-                let x = base + sg * (tk + em * 0.6);
-                self.draw_lines(&lines, &t, x, p, if sg < 0.0 { TextAlign::Right } else { TextAlign::Left }, 0.0);
+                let x = base + sg * room.map_or(tk + em * 0.6, |r| r.side);
+                self.draw_lines_at(&lines, &t, (x, p), if sg < 0.0 { TextAlign::Right } else { TextAlign::Left }, 0.0, below);
             }
         }
         // extra levels (multilevel): bands grouping equal categories
@@ -1444,19 +1515,14 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let side = self.axis_side(inf);
         if inf.dir == AxisDir::V {
             let rot = at.tx_pr.rot.unwrap_or(-90.0);
-            let x = if side == 'l' {
-                plot.x - inf.extent + self.line_h(&t) / 2.0
-            } else {
-                plot.x + plot.w + inf.extent - self.line_h(&t) / 2.0
-            };
+            // (Office: 6 pt of the room of the title lie outside of it)
+            let out = self.line_h(&t) / 2.0 + if self.office { super::office::AXIS_TITLE_OUT * self.s } else { 0.0 };
+            let x = if side == 'l' { plot.x - inf.extent + out } else { plot.x + plot.w + inf.extent - out };
             let lines: Vec<&str> = text.split('\n').collect();
             self.draw_lines(&lines, &t, x, plot.y + plot.h / 2.0, TextAlign::Center, if rot == 0.0 { 0.0 } else { rot });
         } else {
-            let y = if side == 'b' {
-                plot.y + plot.h + inf.extent - self.line_h(&t) / 2.0
-            } else {
-                plot.y - inf.extent + self.line_h(&t) / 2.0
-            };
+            let out = self.line_h(&t) / 2.0 + if self.office { super::office::AXIS_TITLE_OUT * self.s } else { 0.0 };
+            let y = if side == 'b' { plot.y + plot.h + inf.extent - out } else { plot.y - inf.extent + out };
             let lines: Vec<&str> = text.split('\n').collect();
             self.draw_lines(&lines, &t, plot.x + plot.w / 2.0, y, TextAlign::Center, 0.0);
         }
@@ -1546,16 +1612,17 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         };
         self.cv.save();
         self.cv.stroke_style(&col);
-        self.cv.line_width(1.0);
+        let on_paper = self.rules().on_paper;
+        self.cv.line_width(if on_paper { 0.75 * s } else { 1.0 });
         self.cv.line_dash(&[]);
         self.cv.begin_path();
         let hl = |cv: &mut super::cv::Cv<'_, C>, y: f64, xa: f64, xb: f64| {
-            let q = round(y) + 0.5;
+            let q = if on_paper { y } else { round(y) + 0.5 };
             cv.move_to(xa, q);
             cv.line_to(xb, q);
         };
         let vl = |cv: &mut super::cv::Cv<'_, C>, x: f64, ya: f64, yb2: f64| {
-            let q = round(x) + 0.5;
+            let q = if on_paper { x } else { round(x) + 0.5 };
             cv.move_to(q, ya);
             cv.line_to(q, yb2);
         };
@@ -1696,7 +1763,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     }
 }
 
-fn side_ix(c: char) -> usize {
+pub(super) fn side_ix(c: char) -> usize {
     match c {
         'l' => 0,
         'r' => 1,

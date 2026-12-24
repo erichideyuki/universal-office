@@ -117,8 +117,12 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             out.into_iter().enumerate().filter(|(i, _)| !lg.is_some_and(|l| l.deleted.has(*i as f64))).map(|(_, e)| e).collect();
         // the Office lists from bottom to top when the series stack vertically
         let vertical = lg.is_some_and(|l| matches!(l.pos, LegendPos::R | LegendPos::L | LegendPos::Tr));
-        let rev = cs.groups.iter().any(|g| g.kind == GroupKind::Bar && g.dir == crate::model::BarDir::Bar)
-            || vertical
+        let bars = cs.groups.iter().any(|g| g.kind == GroupKind::Bar && g.dir == crate::model::BarDir::Bar);
+        // (PowerPoint: horizontal bars that are stacked keep the order of the file)
+        let side = bars && !self.rules().ts_layout && cs.groups.iter().all(|g| g.grouping != Grouping::Clustered);
+        let rev = !side && bars
+            || !side
+                && vertical
                 && cs.groups.iter().any(|g| {
                     g.kind == GroupKind::Bar && g.grouping != Grouping::Clustered
                         || g.kind == GroupKind::Area && g.grouping != Grouping::Standard
@@ -158,6 +162,9 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         let t = self.text(&[&lg.tx_pr]);
         let s = self.s;
         let em = t.sz * s;
+        if !self.rules().ts_layout && lg.layout.as_ref().is_none_or(|l| l.w.is_none() || l.h.is_none()) {
+            return self.legend_office(inner, entries, t);
+        }
         let key = |k: KeyKind| if k == KeyKind::Line { em * 1.9 } else { em * 0.52 };
         let gap_key = em * 0.25;
         let pitch = self.line_h(&t) + 6.0 * s;
@@ -366,13 +373,21 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         let Some(lg) = self.cs.legend.as_ref() else { return Ok(()) };
         self.shape_rect(Rect { x: l.bx.x - 2.0 * s, y: l.bx.y, w: l.bx.w + 4.0 * s, h: l.bx.h }, &lg.sp, None, None, 0.0)?;
         let cs = self.cs;
+        let lines = l.entries.iter().any(|e| self.line_key(e));
         for r in &l.rows {
             let Some(e) = l.entries.get(r.entry as usize) else { continue };
             let Some(g) = cs.groups.get(e.series.group as usize) else { continue };
             let Some(ser) = g.series.get(e.series.series as usize) else { continue };
             let mut x = r.x;
             if e.kind == KeyKind::Line {
-                let kw = em * 1.9;
+                let ts = self.rules().ts_layout;
+                let kw = if ts {
+                    em * 1.9
+                } else if lines {
+                    super::office::LINE_KEY * s
+                } else {
+                    self.legend_key(&l.style)
+                };
                 let col = self.series_color(e.series)?;
                 let ln: LineProps = match e.trendline.and_then(|t| ser.trendlines.get(t as usize)) {
                     Some(tl) => self.trend_line(tl),
@@ -399,17 +414,21 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 }
                 x += kw;
             } else {
-                let k = em * if self.rules().ts_insets { 0.52 } else { PPT_KEY };
+                let k = if self.rules().ts_layout {
+                    em * if self.rules().ts_insets { 0.52 } else { PPT_KEY }
+                } else {
+                    self.legend_key(&l.style)
+                };
                 let fill = match e.pt {
                     Some(pt) => self.point_fill(g, e.series, i64::from(pt), ser.values.len())?,
                     None => self.point_fill(g, e.series, -1, 1)?,
                 };
-                let kr = Rect { x, y: r.y - k / 2.0, w: k, h: k };
+                let wide = if lines && !self.rules().ts_layout { super::office::LINE_KEY * s } else { k };
+                let kr = Rect { x, y: r.y - k / 2.0, w: wide, h: k };
                 if self.set_fill(&fill, kr)? {
                     self.cv.fill_rect(kr.x, kr.y, kr.w, kr.h);
                 }
-                let dp_line = e.pt.and_then(|pt| ser.d_pts.get(f64::from(pt))).and_then(|d| d.sp.line.as_deref());
-                let line = merge_line(ser.sp.line.as_deref(), dp_line);
+                let line = self.point_border(ser, e.pt.map_or(-1.0, f64::from));
                 if let Some(line) = line
                     && self.set_line_d(&line)?
                 {
@@ -422,6 +441,12 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             let owned: Vec<String> = r.lines.as_ref().map_or_else(|| single.to_vec(), |l| l.iter().map(ToString::to_string).collect());
             let ls: Vec<&str> = owned.iter().map(String::as_str).collect();
             let cy = r.y + (ls.len() as f64 - 1.0) * self.line_h(&l.style) / 2.0;
+            if !self.rules().ts_layout {
+                let x = r.x + self.legend_text_at(if lines { KeyKind::Line } else { KeyKind::Box }, &l.style);
+                let below = self.axis_middle(&l.style);
+                self.draw_lines_at(&ls, &l.style, (x, cy), TextAlign::Left, 0.0, Some(below));
+                continue;
+            }
             let gap = if self.rules().ts_insets || e.kind == KeyKind::Line { 0.25 } else { PPT_KEY_GAP };
             self.draw_lines(&ls, &l.style, x + em * gap, cy, TextAlign::Left, 0.0);
         }

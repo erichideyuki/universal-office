@@ -12,7 +12,7 @@ use crate::model::{BarDir, DLbl, DLblsCommon, FmtCode, GroupKind, Grouping, Layo
 
 impl<C: Canvas + ?Sized> Renderer<'_, C> {
     /// `s.cats?.[i] ?? catNumLabel(s, i)`.
-    fn cat_text(&self, r: SeriesRef, i: usize) -> String {
+    pub(super) fn cat_text(&self, r: SeriesRef, i: usize) -> String {
         let s = &self.cs.groups[r.group as usize].series[r.series as usize];
         match s.cats.as_ref().and_then(|c| c.get(i)) {
             Some(c) => c.to_string(),
@@ -119,21 +119,29 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             };
             parts.push(self.format_text(pc, code));
         }
+        let parted = pie && parts.len() == 2 && d.show_cat == Some(true) && d.show_pct == Some(true) && !self.rules().ts_layout;
         if d.show_bubble == Some(true)
             && let Some(b) = s.bubble.as_ref().and_then(|b| b.get(i)).copied().flatten()
         {
             parts.push(self.format_text(b, &GENERAL));
         }
-        let sep: &str = d.sep.as_deref().unwrap_or(if self.loc.decimal == "," { "; " } else { ", " });
+        // (Office writes the percentage of a slice under its category)
+        let sep: &str = d.sep.as_deref().unwrap_or(if parted {
+            "\n"
+        } else if self.loc.decimal == "," {
+            "; "
+        } else {
+            ", "
+        });
         parts.join(sep)
     }
 
-    /// `besideLabel(pos, p, tw, th, gap)`.
-    pub(super) fn beside_label(pos: &str, p: P, tw: f64, th: f64, gap: f64) -> P {
+    /// `besideLabel(pos, p, tw, th, gap)`; `over`: the gap above and below.
+    pub(super) fn beside_label(pos: &str, p: P, tw: f64, th: f64, gap: f64, over: f64) -> P {
         match pos {
             "l" => P { x: p.x - gap * 2.0 - tw / 2.0, y: p.y },
-            "t" => P { x: p.x, y: p.y - gap * 2.0 - th / 2.0 },
-            "b" => P { x: p.x, y: p.y + gap * 2.0 + th / 2.0 },
+            "t" => P { x: p.x, y: p.y - over * 2.0 - th / 2.0 },
+            "b" => P { x: p.x, y: p.y + over * 2.0 + th / 2.0 },
             "ctr" => p,
             _ => P { x: p.x + gap * 2.0 + tw / 2.0, y: p.y },
         }
@@ -231,11 +239,19 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 }
                 let tw = max_n(&ws) + key + key_gap;
                 let th = lines.len() as f64 * self.line_h(&t);
-                let gap = 3.0 * s;
+                // (Office: the text starts 4.5 pt above a bar, 6.2 pt beside it, 8.5 pt from a point)
+                let ts = self.rules().ts_layout;
+                let gap = if ts || g.kind != GroupKind::Bar {
+                    if ts { 3.0 } else { 4.25 }
+                } else if horiz {
+                    6.2
+                } else {
+                    4.5
+                } * s;
                 let (mut x, mut y);
                 if let Some(xp) = &xy_pts {
                     let Some(p) = xp.get(i).copied().flatten() else { continue };
-                    let b = Self::beside_label(eff.pos.as_deref().unwrap_or("r"), p, tw, th, gap);
+                    let b = Self::beside_label(eff.pos.as_deref().unwrap_or("r"), p, tw, th, gap, if ts { gap } else { 3.5 * s });
                     (x, y) = (b.x, b.y);
                 } else if g.kind == GroupKind::Bar && vs.is_some() {
                     let Some(vs) = vs else { continue };
@@ -277,7 +293,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                         let q = self.pt(ci, vi, plot, fi, if g.grouping == Grouping::Standard { 0.0 } else { v0 })?;
                         (x, y) = (p.x, (p.y + q.y) / 2.0);
                     } else {
-                        let b = Self::beside_label(eff.pos.as_deref().unwrap_or("r"), p, tw, th, gap);
+                        let b = Self::beside_label(eff.pos.as_deref().unwrap_or("r"), p, tw, th, gap, if ts { gap } else { 3.5 * s });
                         (x, y) = (b.x, b.y);
                     }
                 }

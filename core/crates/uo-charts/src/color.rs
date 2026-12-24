@@ -12,6 +12,7 @@
 //! plain map lookup here (the TS would also see `Object.prototype` names such as `constructor`: not
 //! ported, declared).
 
+use uo_drawingml::{ColorModKind, office_color_mods};
 use uo_jsnum::conv::{to_int32, to_uint8};
 use uo_jsnum::format::to_js_string;
 use uo_jsnum::math::{abs, floor, max, min, pow, round};
@@ -328,8 +329,9 @@ pub fn dml_color(el: Element<'_>, scheme: &Scheme) -> Option<ChartColor> {
     dml_color_with(el, scheme, true)
 }
 
-/// [`dml_color`] with the `a:sysClr` rule chosen: `ts_sys_clr` = `lastClr` (the TS, what [`dml_color`] does); else the
-/// system colour PowerPoint and Excel draw ([`system_color`]; `lastClr` only outside the list).
+/// [`dml_color`] with the rules chosen: `ts_sys_clr` = as the TS reads a colour (what [`dml_color`] does: `a:sysClr` from
+/// `lastClr`, a few preset names); else as Office does: the system colour ([`system_color`]; `lastClr` only outside the
+/// list), every preset name, `a:scrgbClr`, `a:hslClr` and the channel modifiers.
 pub fn dml_color_with(el: Element<'_>, scheme: &Scheme, ts_sys_clr: bool) -> Option<ChartColor> {
     dml_color_string(el, scheme, ts_sys_clr).map(|s| ChartColor::new(&s))
 }
@@ -400,17 +402,38 @@ fn dml_color_string(el: Element<'_>, scheme: &Scheme, ts_sys_clr: bool) -> Optio
             let last = el.attr("lastClr").unwrap_or(if el.attr("val") == Some("window") { "FFFFFF" } else { "000000" });
             format!("#{last}")
         }
-        "a:prstClr" => preset(el.attr("val").unwrap_or("black")).unwrap_or("#000000").to_owned(),
+        "a:prstClr" => {
+            let v = el.attr("val").unwrap_or("black");
+            if ts_sys_clr { preset(v) } else { uo_drawingml::preset_color(v) }.unwrap_or("#000000").to_owned()
+        }
         "a:schemeClr" => {
             let v = el.attr("val").unwrap_or("");
             scheme.get(v).or_else(|| scheme.get(std_map(v).unwrap_or(v))).unwrap_or("#000000").to_owned()
         }
+        // absolute colours, never read by the TS
+        "a:scrgbClr" | "a:hslClr" if !ts_sys_clr => String::new(),
         _ => return None,
     };
     // in floating point, in document order; `<a:gamma/>` … `<a:invGamma/>`: shade/tint in sRGB
-    let mut c = rgb_f(&base);
+    let at = |n: &str| el.attr(n).map_or(0.0, |v| parse_int(v, 10));
+    let mut c = match el.name() {
+        "a:scrgbClr" => uo_drawingml::sc_rgb_color(at("r"), at("g"), at("b")),
+        "a:hslClr" => uo_drawingml::hsl_color(at("hue"), at("sat"), at("lum")),
+        _ => rgb_f(&base),
+    };
     let mut srgb_mode = false;
-    let mut touched = false;
+    let mut touched = base.is_empty();
+    if !ts_sys_clr {
+        let mut mods = Vec::new();
+        for m in el.child_elements() {
+            touched |= !is_alpha_mod(m.name());
+            let kind = ColorModKind::office_from_name(m.name().strip_prefix("a:").unwrap_or(m.name()));
+            mods.extend(kind.map(|k| (k, m.attr("val").map(|v| parse_int(v, 10)))));
+        }
+        c = office_color_mods(c, &mods);
+        let out = if touched { hex_lower(c[0] * 255.0, c[1] * 255.0, c[2] * 255.0) } else { base };
+        return Some(uo_text::case::to_uppercase_str(&out));
+    }
     for m in el.child_elements() {
         let name = m.name();
         if name == "a:gamma" {

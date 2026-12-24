@@ -392,6 +392,14 @@ fn icv_color(g: &Globals, icv: u16) -> String {
     }
 }
 
+/// The colour of a Text or Tick record: its RGB, which the palette only comes near to (`ppt/pb-graficos-partes`: 595959).
+fn text_color(g: &Globals, d: &[u8]) -> String {
+    match (d.u16_at(26), d.get(4..7)) {
+        (icv, Some([r, gr, b])) if icv < 64 => format!("{r:02X}{gr:02X}{b:02X}"),
+        (icv, _) => icv_color(g, icv),
+    }
+}
+
 fn auto_fill(g: &Globals, n: usize) -> String {
     g.palette.get(24 + n % 8).cloned().unwrap_or_else(|| "9999FF".into())
 }
@@ -698,7 +706,7 @@ fn text_node_props(g: &Globals, t: Option<&Node>, base: &TextProps) -> TextProps
     let Some(t) = t else { return base.clone() };
     let mut p = t.kid(FONTX).map_or_else(|| base.clone(), |fx| font_props(g, fx.d.u16_at(0)));
     if t.d.u16_at(24) & 1 == 0 {
-        p.color = icv_color(g, t.d.u16_at(26));
+        p.color = text_color(g, &t.d);
     }
     p
 }
@@ -1655,7 +1663,7 @@ fn axis_xml(
     if let Some(t) = tr
         && t.u16_at(24) & 1 == 0
     {
-        tp.color = icv_color(g, t.u16_at(26));
+        tp.color = text_color(g, t);
     }
     let rot = tr.map_or(0, |t| t.u16_at(28));
     let mut title = String::new();

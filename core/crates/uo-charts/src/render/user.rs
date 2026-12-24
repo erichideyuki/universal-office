@@ -201,8 +201,9 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         if cur.is_empty() && !force {
             return;
         }
-        let mut v: Vec<f64> = vec![self.line_h(&self.text(&[&TextProps { sz: Some(base_t.sz), ..TextProps::default() }, &t.def, p_props]))];
-        v.extend(cur.iter().map(|x| self.line_h(&x.t)));
+        let mut v: Vec<f64> =
+            vec![self.line_ts(&self.text(&[&TextProps { sz: Some(base_t.sz), ..TextProps::default() }, &t.def, p_props]))];
+        v.extend(cur.iter().map(|x| self.line_ts(&x.t)));
         let h = max_n(&v);
         while let Some(last) = cur.last() {
             if has_non_space(&last.text) {

@@ -227,6 +227,7 @@ dependencies = [
  "uo-alloc",
  "uo-charts",
  "uo-dml-render",
+ "uo-drawingml",
  "uo-jsnum",
  "uo-numfmt",
  "uo-opc",

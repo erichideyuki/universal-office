@@ -26,6 +26,8 @@ uo-numfmt = { path = "../uo-numfmt" }
 # `toUpperCase`): the TS parser and colour code call them at every number and string
 uo-jsnum = { path = "../uo-jsnum" }
 uo-text = { path = "../uo-text" }
+# the preset colours, the absolute colours and the channel modifiers
+uo-drawingml = { path = "../uo-drawingml" }
 # No uo-render: the chart paints through the `Canvas` trait (emit.rs); the host's emitter
 # (uo-dml-render `emit::chart`, the Sheet viewport later) turns the calls into display-list items.
 

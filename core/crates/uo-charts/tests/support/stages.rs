@@ -60,8 +60,8 @@ pub fn sel_of(name: &str) -> ChartSel {
 /// The `RenderOptions` the capture used per host (`paintOptions` of `capture-charts.mjs`).
 pub fn profile_of(host: Host) -> HostProfile {
     match host {
-        Host::Ppt => HostProfile { area_fill_bg1: false, area_line: None, excel_axis_density: false },
-        Host::Xl => HostProfile { area_fill_bg1: true, area_line: Some(AreaLine::Auto2010), excel_axis_density: true },
+        Host::Ppt => HostProfile { area_fill_bg1: false, area_line: None, excel: false },
+        Host::Xl => HostProfile { area_fill_bg1: true, area_line: Some(AreaLine::Auto2010), excel: true },
     }
 }
 

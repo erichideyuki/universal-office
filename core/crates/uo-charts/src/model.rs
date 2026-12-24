@@ -815,6 +815,8 @@ pub struct ChartSpace {
     pub rounded_corners: bool,
     pub title: Option<ChartTitle>,
     pub auto_title_deleted: bool,
+    /// The automatic title as the style part of the chart has it.
+    pub style_title: Option<Box<ChartTitle>>,
     /// `c:autoTitleDeleted` is written (PowerPoint shows an automatic title only then; absent = no title, measured).
     pub auto_title_written: bool,
     pub groups: Vec<Group>,
