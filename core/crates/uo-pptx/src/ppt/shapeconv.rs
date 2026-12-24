@@ -20,7 +20,7 @@ use super::metafile::recolor_metafile;
 use super::oa::{OaShape, Rect, bool_prop, bool_prop_opt, fixed, prop, sprop};
 use super::rd::{Rec, RecRead, children, i16_at, i32_at, read_rec, rt, u16_at, u32_at, utf16, utf16_units};
 use super::reader::PptDocument;
-use super::roundtrip::{XNode, XmlElement, metro_diagram, metro_text_body, metro_visual, parse_xml, serialize_xml};
+use super::roundtrip::{XNode, XmlElement, has_rel_attr, metro_diagram, metro_text_body, metro_visual, parse_xml, serialize_xml};
 use super::text::{TextBlock, read_client_textbox, read_style_text_prop9};
 use super::textconv::{TextHost, emu, hex3, paragraphs_xml};
 use super::xmlw::{V, XML_DECL, b, el, esc_attr, esc_text, n, no, ns, nz, s, so};
@@ -1794,6 +1794,42 @@ fn blip_adjust_xml(sh: &OaShape<'_>, pc: &PartCtx<'_, '_>) -> String {
     out
 }
 
+/// The `<p:sp>` of the `metroBlob` of a picture, when it has a text of its own (in the shapes whose text the binary keeps the
+/// letters are masked, `____`). A text with links is left as the picture: its relationships are not in the blob.
+fn pictured_text_box(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, c_nv_pr: &str, ph: &str) -> Option<String> {
+    let root = pc.conv.rt.metro_shape(sh.props.get(0x3a9).and_then(|p| p.complex))?;
+    let body = root.first_child("p:txBody").filter(|_| root.name == "p:sp")?;
+    let text: String = body
+        .child_elements(Some("a:p"))
+        .flat_map(|p| p.child_elements(Some("a:r")))
+        .filter_map(|r| r.first_child("a:t"))
+        .flat_map(|t| &t.children)
+        .filter_map(|x| if let XNode::Text(s) = x { Some(s.as_str()) } else { None })
+        .collect();
+    if !text.chars().any(|c| c != '_' && !c.is_whitespace()) {
+        return None;
+    }
+    let parts: String = root.child_elements(None).filter(|c| c.name != "p:nvSpPr").map(serialize_xml).collect();
+    if has_rel_attr(&parts) {
+        return None;
+    }
+    #[allow(clippy::cast_precision_loss)]
+    let len = parts.len() as f64;
+    pc.conv.text_budget -= len;
+    if pc.conv.text_budget < 0.0 {
+        return None;
+    }
+    // the prefixes the part declares besides the ones of a slide
+    let known = ["xmlns:a", "xmlns:p", "xmlns:r"];
+    let ns: String = root
+        .attrs
+        .iter()
+        .filter(|(k, _)| k.starts_with("xmlns:") && !known.contains(&k.as_str()))
+        .map(|(k, v)| format!(" {k}=\"{}\"", esc_attr(v)))
+        .collect();
+    Some(format!("<p:sp{ns}><p:nvSpPr>{c_nv_pr}<p:cNvSpPr txBox=\"1\"/>{ph}</p:nvSpPr>{parts}</p:sp>"))
+}
+
 fn truthy(v: f64) -> bool {
     v != 0.0 && !v.is_nan()
 }
@@ -1834,6 +1870,15 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
         && let Some(frame) = ole_chart_xml(sh, pc, &xf, &c_nv_pr)
     {
         return Ok(frame);
+    }
+
+    // a text box PowerPoint 97 cannot show: a picture of it, with the box itself in the round-trip data
+    if pc.conv.use_round_trip
+        && !pc.conv.ts_ppt_charts
+        && pib.is_some()
+        && let Some(sp) = pictured_text_box(sh, pc, &c_nv_pr, &ph_xml(ph.as_ref()))
+    {
+        return Ok(sp);
     }
 
     // picture (PictureFrame or any shape with a pib)

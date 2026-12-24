@@ -1296,3 +1296,11 @@ tree without the git-ignored script fonts most rows of that file differ before a
 The export modules grow by what `uo-fonts-shape.md` measured for a module that calls the shaper (+1.05 MB raw, +357 KB gzip
 in uo-write); the viewers do not link harfrust. All four validate against the Safari 15 feature set (`wasm-tools validate
 --features=-all,wasm1,mutable-global,saturating-float-to-int,sign-extension,reference-types,multi-value,bulk-memory`).
+
+## Text boxes a `.ppt` keeps as a picture (2026-12-24)
+
+A text box with something PowerPoint 97 cannot show (columns, other runs) is saved as a picture whose `metroBlob` holds the box,
+with its real text (the text of other blobs is masked, `____`). PowerPoint opens the box, and so does `pictured_text_box`
+(`ppt/shapeconv.rs`); `ConvertOptions::ts_strict` keeps the picture. A box with links stays a picture: the blob has no
+relationships. Corpus: `slides/ppt/pb-texto-2` page 5, `slides/ppt/showcase_animado` page 3. A slide background with `a:noFill`
+is the white page, not the background of the layout (`b1a/0067`).

@@ -26,7 +26,8 @@ pub struct ConvertOptions {
     pub today: Option<(i32, u32, u32)>,
     /// Charts (embedded `Excel.Chart` OLE objects) as the TS converts them: the fallback picture the `.ppt` keeps.
     /// PowerPoint (measured, Slides wave 5: `Shape.Type` = msoChart, `HasChart`) opens them as native charts from the
-    /// BIFF8 chart substream of the embedded workbook (`uo_charts::biff`). Default: false (PowerPoint).
+    /// BIFF8 chart substream of the embedded workbook (`uo_charts::biff`). Default: false (PowerPoint). The same for a text
+    /// box the `.ppt` cannot hold (columns, text of a kind PowerPoint 97 does not know): a picture that carries the box.
     pub ts_ppt_charts: bool,
 }
 

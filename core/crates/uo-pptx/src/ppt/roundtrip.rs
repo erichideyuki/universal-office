@@ -652,7 +652,7 @@ pub fn metro_visual(root: Option<&XmlElement>) -> Option<MetroVisual> {
 }
 
 /// Does `xml` match `/\br:(id|embed|link)=/`?
-fn has_rel_attr(xml: &str) -> bool {
+pub(super) fn has_rel_attr(xml: &str) -> bool {
     let b = xml.as_bytes();
     for key in ["r:id=", "r:embed=", "r:link="] {
         let mut from = 0usize;
