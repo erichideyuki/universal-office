@@ -15,6 +15,10 @@ const load = (fmt) => {
   return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8').replace(/^﻿/, '').replace(/:\s*-?Infinity/g, ': null')) : undefined;
 };
 const a = load('pptx'), b = load('ppt');
+if (!a && !b) {
+  console.error(`${base}: no manifest. import-refs.mjs brings it from results/playback, which run-playback.mjs makes with PowerPoint`);
+  process.exit(1);
+}
 if (process.argv.includes('--count')) {
   // nº de efeitos da sequência principal por slide (o que o PowerPoint lê de cada formato)
   for (const [fmt, m] of [['pptx', a], ['ppt', b]]) console.log(fmt, m ? m.slides.map((s) => s.effects.length).join(',') : '-');

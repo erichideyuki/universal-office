@@ -1,9 +1,14 @@
 // Mede os padrões de dash do PowerPoint no PNG de referência (slide 3 do
 // stress-shapes): runs on/off em px ao longo de cada linha tracejada.
 import { PNG } from 'pngjs';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
-const png = PNG.sync.read(readFileSync('tools/ppt-lab/results/stress/stress-shapes/ppt/slide3.png'));
+const from = 'tools/ppt-lab/results/stress/stress-shapes/ppt/slide3.png';
+if (!existsSync(from)) {
+  console.error(`${from} is not there: export-deck.ps1 makes the pictures of PowerPoint again`);
+  process.exit(1);
+}
+const png = PNG.sync.read(readFileSync(from));
 const S = 1280 / 720; // px por pt (slide 720pt de largura)
 const lw = 2 * S;     // linhas de 2pt
 // dashes: AddLine(320, 30+i*22, 580, ...) com DashStyle [2,3,4,5,6,7,8]
