@@ -43,6 +43,8 @@
 //! weight and the end of a symbol that is a picture); the emoji, which are pictures in PowerPoint's file: that there is one
 //! in the place of each picture, not which one nor its size, and not that it moved inside the picture.
 //!
+//! `UO_CONF_DUMP=1` prints every difference.
+//!
 //! `@ file <path>`: the deck is that file of the repository (a `.ppt` too big to be text). The fonts are the open ones
 //! ([`fonts`]). The decks come from `tools/conformance/pptx-corpus.py` (sounds, films and the workbooks behind charts are
 //! empty parts, big pictures mosaics of the same size with the same mean colours) and `pptx-oracles.py`.
@@ -57,7 +59,7 @@ use crate::Outcome;
 mod compare;
 mod drawing;
 mod fonts;
-mod pdf;
+pub(crate) mod pdf;
 mod shape;
 // the decks take minutes in a debug build, like the suite
 #[cfg(all(test, not(debug_assertions)))]
@@ -93,6 +95,7 @@ impl Slides {
         let made = uo_pptx::pdf(&mut deck, &options).map_err(|e| e.to_string())?;
         let ours = pdf::read(&made.bytes)?;
         let mut t = Tally::default();
+        t.dump = crate::dump();
         if office.pages.is_empty() {
             return Err("nothing to compare: no page in the record".into());
         }

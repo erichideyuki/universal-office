@@ -57,6 +57,8 @@ pub struct Tally {
     pub page: usize,
     /// part of the record was not compared
     pub in_part: bool,
+    /// print every difference (`UO_CONF_DUMP`)
+    pub dump: bool,
     size: f64,
     dx: f64,
     dy: f64,
@@ -97,7 +99,9 @@ impl Tally {
         debug_assert!(KEYS.iter().any(|k| k.0 == key));
         let o = self.off.entry(key).or_default();
         (o.n, o.by) = (o.n + n, o.by + by);
-        if self.first.is_empty() {
+        if self.dump {
+            println!("page {} {key} {n} ({by:.1}): {}", self.page, text());
+        } else if self.first.is_empty() {
             self.first = format!("page {}: {}", self.page, text());
         }
     }

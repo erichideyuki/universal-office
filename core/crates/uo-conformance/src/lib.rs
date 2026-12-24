@@ -44,6 +44,12 @@ pub struct Outcome {
     pub in_part: bool,
 }
 
+/// `UO_CONF_DUMP=1`: every difference is printed, not only the first of a document (to work on one).
+pub fn dump() -> bool {
+    static DUMP: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *DUMP.get_or_init(|| std::env::var_os("UO_CONF_DUMP").is_some())
+}
+
 impl Outcome {
     /// Records a distance, unless it is 0 (rounded to 0.01).
     pub fn add(&mut self, key: impl Into<String>, by: f64) {
@@ -53,9 +59,11 @@ impl Outcome {
         }
     }
 
-    /// Keeps the first difference.
+    /// Keeps the first difference (`UO_CONF_DUMP`: prints each one).
     pub fn note(&mut self, text: impl FnOnce() -> String) {
-        if self.note.is_empty() {
+        if dump() {
+            println!("{}", text());
+        } else if self.note.is_empty() {
             self.note = text();
         }
     }

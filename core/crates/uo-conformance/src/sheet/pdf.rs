@@ -379,6 +379,13 @@ impl Reader<'_, '_> {
                         path.push(Vec::new());
                     }
                     if let Some(p) = path.last_mut() {
+                        if let ("c", Some(&from)) = (op.as_str(), p.last()) {
+                            // the box of a curve is not the one of the points that steer it
+                            let [b, c, d] = [0, 2, 4].map(|i| at(s.ctm, n(i), n(i + 1)));
+                            p.extend(crate::slides::pdf::curve([from, b, c, d]));
+                            a.clear();
+                            continue;
+                        }
                         p.extend((0..a.len() / 2).map(|i| at(s.ctm, n(2 * i), n(2 * i + 1))));
                     }
                 }

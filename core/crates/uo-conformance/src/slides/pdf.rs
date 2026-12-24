@@ -705,7 +705,7 @@ impl Reader<'_, '_> {
 }
 
 /// A cubic as eight pieces, with the points where it turns back, in x or in y.
-fn curve(p: [(f64, f64); 4]) -> Points {
+pub(crate) fn curve(p: [(f64, f64); 4]) -> Points {
     let mut out: Vec<f64> = (1..8).map(|k| f64::from(k) / 8.0).collect();
     let mut axis = |v: [f64; 4]| {
         let (a, b, c) = (-v[0] + 3.0 * v[1] - 3.0 * v[2] + v[3], 2.0 * (v[0] - 2.0 * v[1] + v[2]), v[1] - v[0]);

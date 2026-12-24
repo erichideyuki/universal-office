@@ -452,6 +452,9 @@ impl Diff<'_> {
             let near = pool.iter().enumerate().filter(|(_, q)| same(q, w)).min_by(|a, b| far(a.1, w).total_cmp(&far(b.1, w)));
             let Some((i, q)) = near else {
                 lost += 1;
+                if crate::dump() {
+                    println!("  no \"{}\" at ({}, {})", w.text, w.x, w.base);
+                }
                 if first.is_empty() {
                     first = format!("has no \"{}\" at ({}, {})", w.text, w.x, w.base);
                 }
@@ -460,6 +463,9 @@ impl Diff<'_> {
             let by = far(q, w);
             moved += grade(by);
             farthest = max(farthest, by);
+            if crate::dump() {
+                println!("  \"{}\" at ({:.2}, {:.2}), Excel ({}, {})", w.text, q.x, q.base, w.x, w.base);
+            }
             if first_moved.is_empty() {
                 first_moved = format!("\"{}\" at ({:.2}, {:.2}), Excel ({}, {})", w.text, q.x, q.base, w.x, w.base);
             }
@@ -562,7 +568,9 @@ impl Diff<'_> {
     }
 
     fn parts(&mut self, want: &[Part], got: &[Part]) {
-        let (want, got) = (visible(want), visible(got));
+        let (want, mut got) = (visible(want), visible(got));
+        // the record has no hairlines (`HAIRLINE` in `excel-pages.py`)
+        got.retain(|p| p.width.is_none_or(|w| w >= 0.15));
         let place = |w: &Part, q: &Part| w.b.iter().zip(q.b).fold(0.0, |m, (a, b)| max(m, abs(a - b)));
         // other widths and dashes; what is left over by a rounding is none
         let pen = |w: &Part, q: &Part| {
@@ -594,6 +602,9 @@ impl Diff<'_> {
                 first_look = format!("has {} in {:?}", name(w), q.color);
             }
             let wide = pen(w, q);
+            if crate::dump() && (by > PART_TOL || wide > 0.0) {
+                println!("  {} {:?} {:.1?}, here {:?} {:.1?}", name(w), w.width, w.dash, q.width, q.b);
+            }
             stroke += wide;
             if wide > 0.0 && first_stroke.is_empty() {
                 let pen = |p: &Part| format!("{:.2} {:.2?}", p.width.unwrap_or(0.0), p.dash);
@@ -601,6 +612,14 @@ impl Diff<'_> {
             }
         }
         let lost = want.len() + got.len() - 2 * pairs.len();
+        if crate::dump() {
+            for (i, w) in want.iter().enumerate().filter(|(i, _)| pairs.iter().all(|p| p.0 != *i)) {
+                println!("  no {i} {}", name(w));
+            }
+            for (j, q) in got.iter().enumerate().filter(|(j, _)| pairs.iter().all(|p| p.1 != *j)) {
+                println!("  only here {j} {}", name(q));
+            }
+        }
         self.add("drawing-parts-lost", lost as f64, || {
             let lost = (0..want.len()).find(|i| pairs.iter().all(|p| p.0 != *i)).map(|i| format!("has no {}", name(want[i])));
             let extra = || (0..got.len()).find(|j| pairs.iter().all(|p| p.1 != *j)).map(|j| format!("has {}, not in Excel", name(got[j])));
