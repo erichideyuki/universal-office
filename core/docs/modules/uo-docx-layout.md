@@ -5285,3 +5285,26 @@ Microsoft family this host lacks is now stood in for by its catalog substitute a
 chain, before the open installed families `OPEN_SYMBOL_FALLBACKS`); the measured per-script chains were already. Test:
 `segoe_ui_symbol_stand_in_keeps_words_advances` (with the generated face). Not checked on a host without the Microsoft
 fonts end to end (the Windows corpus run has Segoe UI Symbol itself).
+
+## Conformance: drawings and wrapping (2026-12-24)
+
+`LayoutOptions::ts_drawings` is the frozen TS behaviour (parity replays only). Measured in Word 365 (the groups of `core/tests/corpus/word` in parentheses); modes 12, 14 and 15 agree unless said.
+
+- The text keeps away from the `effectExtent` too, on every side, with square and top-and-bottom wrapping; a contour says itself where
+  it goes (wrapextent, rc-draw).
+- A text box without a fill and an outline, with tight or through wrapping: Word's contour is as wide as the box and as high as its
+  text (not the insets), standing where the text stands (top, middle or bottom), whatever `wrapPolygon` the file has (tightempty,
+  wc-cellclamp). This closes follow-up T-1 of the WordCraft tables study. In a header the contour of the file still holds (hfgroup).
+- `wrapText="largest"` compares the room beside the whole object in the column, not at each line of its contour nor between the
+  paragraph's indents; with the same room, left, and right for an object centred by its alignment (wrapside, wrapcontour).
+- The side borders of a `w:framePr` paragraph stand outside the frame, and the text (with `hSpace` on top) keeps away from them
+  (frameborder, frames).
+- An object relative to its paragraph measures from the end of the previous paragraph's space after, also when the first line stays
+  where it was (anchorbefore: the reference had been lost for the common case).
+- `wp14:sizeRelH/V`: percent of the page, the margin area or a margin. A picture keeps its proportions inside that size, and the text
+  goes around all of it (sizerel).
+- `o:hr` moves by the first line's indent, keeping its whole width; in a line of exact height nothing of it is below the baseline
+  (hrind, hrfont).
+- An outline from `a:lnRef` in a document without a theme has 1, 1.5 or 2 pt (tbinset).
+- The rows of a table that go on in the next linked box keep the columns of the box the table began in (txbxlink).
+- Boxes linked to the story 0 stay empty, the first one too (txbxlink).

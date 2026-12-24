@@ -268,6 +268,11 @@ impl Engine {
     /// `chainSlice(chain, tb, env0)` (engine.ts:3278): the piece of the chain's content that fits in
     /// box `tb` (laid out once per pass, F7d-4).
     pub(crate) fn chain_slice(&mut self, cx: &mut Cx<'_, '_>, cid: ChainId, tb: TbKey, env0: ChainEnv) -> LResult<CellContent> {
+        // the story 0 is none: Word leaves the boxes linked to it empty, the first one too (corpus txbxlink)
+        let none = |c: &crate::ldoc::Chain<'_>| c.boxes.first().and_then(|b| b.story).is_some_and(|id| !id.truthy());
+        if !cx.opts.ts_drawings && cx.ldoc.chains.get(cid.ix()).is_some_and(none) {
+            return Ok(empty());
+        }
         if !self.chain_slices.contains_key(&cid) {
             self.chain_slices.insert(cid, IndexMap::new());
             self.chain_layout(cx, cid, env0)?;

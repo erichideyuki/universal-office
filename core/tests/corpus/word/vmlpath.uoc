@@ -1,0 +1,514 @@
+uo-corpus 1
+
+=== vp-adjust
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:pict>
+<v:shapetype id="_x0000_t13" coordsize="21600,21600" o:spt="13" adj="16200,5400" path="m@0,l@0@1,0@1,0@2@0@2@0,21600,21600,10800xe">
+<v:stroke joinstyle="miter"/>
+<v:formulas>
+<v:f eqn="val #0"/>
+<v:f eqn="val #1"/>
+<v:f eqn="sum height 0 #1"/>
+<v:f eqn="sum 10800 0 #1"/>
+<v:f eqn="sum width 0 #0"/>
+<v:f eqn="prod @4 @3 10800"/>
+<v:f eqn="sum width 0 @5"/>
+</v:formulas>
+<v:path o:connecttype="rect"/>
+</v:shapetype>
+<v:shape id="_x0000_s1028" type="#_x0000_t13" style="position:absolute;margin-left:20pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" adj="10800,2700"/>
+</w:pict>
+</w:r>
+<w:r>
+<w:pict>
+<v:shapetype id="_x0000_t5" coordsize="21600,21600" o:spt="5" adj="10800" path="m@0,l,21600r21600,xe">
+@+ 13 3
+<v:f eqn="prod #0 1 2"/>
+<v:f eqn="sum @1 10800 0"/>
+@+ 22 3
+<v:shape id="_x0000_s1031" type="#_x0000_t5" style="position:absolute;margin-left:160pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" adj="0"/>
+@+ 26 4
+<v:shapetype id="_x0000_t96" coordsize="21600,21600" o:spt="96" adj="17520" path="m10800,qx,10800,10800,21600,21600,10800,10800,xem7340,6445qx6215,7570,7340,8695,8465,7570,7340,6445xnfem14260,6445qx13135,7570,14260,8695,15385,7570,14260,6445xnfem4960@0c8853@3,12747@3,16640@0nfe">
+@+ 31 2
+<v:f eqn="sum 33030 0 #0"/>
+<v:f eqn="prod #0 4 3"/>
+<v:f eqn="prod @0 1 3"/>
+<v:f eqn="sum @1 0 @2"/>
+@+ 36 3
+<v:shape id="_x0000_s1032" type="#_x0000_t96" style="position:absolute;margin-left:300pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" adj="15510"/>
+@+ 40 4
+<v:shapetype id="_x0000_t61" coordsize="21600,21600" o:spt="61" adj="1350,25920" path="m0,0l0@8@12@24,0@9,,21600@6,21600@15@27@7,21600,21600,21600,21600@9@18@30,21600@8,21600,0@7,0@21@33@6,xe">
+@+ 45 2
+<v:f eqn="sum 10800 0 #0"/>
+<v:f eqn="sum 10800 0 #1"/>
+<v:f eqn="sum #0 0 #1"/>
+<v:f eqn="sum @0 @1 0"/>
+<v:f eqn="sum 21600 0 #0"/>
+<v:f eqn="sum 21600 0 #1"/>
+<v:f eqn="if @0 3600 12600"/>
+<v:f eqn="if @0 9000 18000"/>
+<v:f eqn="if @1 3600 12600"/>
+<v:f eqn="if @1 9000 18000"/>
+<v:f eqn="if @2 0 #0"/>
+<v:f eqn="if @3 @10 0"/>
+<v:f eqn="if #0 0 @11"/>
+<v:f eqn="if @2 @6 #0"/>
+<v:f eqn="if @3 @6 @13"/>
+<v:f eqn="if @5 @6 @14"/>
+<v:f eqn="if @2 #0 21600"/>
+<v:f eqn="if @3 21600 @16"/>
+<v:f eqn="if @4 21600 @17"/>
+<v:f eqn="if @2 #0 @6"/>
+<v:f eqn="if @3 @19 @6"/>
+<v:f eqn="if #1 @6 @20"/>
+<v:f eqn="if @2 @8 #1"/>
+<v:f eqn="if @3 @22 @8"/>
+<v:f eqn="if #0 @8 @23"/>
+<v:f eqn="if @2 21600 #1"/>
+<v:f eqn="if @3 21600 @25"/>
+<v:f eqn="if @5 21600 @26"/>
+<v:f eqn="if @2 #1 @8"/>
+<v:f eqn="if @3 @8 @28"/>
+<v:f eqn="if @4 @8 @29"/>
+<v:f eqn="if @2 #1 0"/>
+<v:f eqn="if @3 @31 0"/>
+<v:f eqn="if #1 0 @32"/>
+@+ 51 3
+<v:shape id="_x0000_s1033" type="#_x0000_t61" style="position:absolute;margin-left:20pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" adj="20000,30000"/>
+</w:pict>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+o path 105.05 103.5 225.05 183.5 8EAADB
+o path 104.3 102.46 226.4 184.9 /1F3864
+o path 245.05 103.5 365.05 183.5 8EAADB
+o path 244.01 102.46 367.53 184.25 /1F3864
+o path 385.05 103.5 505.05 183.5 8EAADB
+o path 384.3 102.75 505.8 184.25 /1F3864
+o path 418.83 126.62 432.83 136.45 =
+o path 457.27 = 471.27 = =
+o path 411.62 158.46 478.48 169.38 =
+o path 105.05 223.5 225.05 334.61 8EAADB
+o path 104.3 222.75 225.8 336.72 /1F3864
+
+=== vp-flip
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-adjust
+@@ 25 1
+<v:shape id="_x0000_s1028" type="#_x0000_t13" style="position:absolute;margin-left:20pt;margin-top:20pt;flip:x;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@@ 30 1
+<v:shapetype id="_x0000_t13" coordsize="21600,21600" o:spt="13" adj="16200,5400" path="m@0,l@0@1,0@1,0@2@0@2@0,21600,21600,10800xe">
+@@ 34 17
+@+ 16 6
+@@ 54 1
+<v:shape id="_x0000_s1031" type="#_x0000_t13" style="position:absolute;margin-left:160pt;margin-top:20pt;rotation:30;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@@ 59 1
+<v:shapetype id="_x0000_t5" coordsize="21600,21600" o:spt="5" adj="10800" path="m@0,l,21600r21600,xe">
+@@ 62 34
+@+ 33 3
+@@ 99 1
+<v:shape id="_x0000_s1032" type="#_x0000_t5" style="position:absolute;margin-left:300pt;margin-top:20pt;flip:y;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+--- !office < vp-adjust
+@@ 5 3
+o path 104.11 102.45 225.8 185.75 /1F3864
+o path 243.09 96.18 357.01 193.14 8EAADB
+o path 242.07 95.16 357.82 194.71 /1F3864
+@@ 9 6
+o path 383.55 102.75 506.55 184.55 /1F3864
+
+=== vp-group
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-adjust
+@@ 12 0
+<v:group id="_x0000_s1050" style="position:absolute;margin-left:60pt;margin-top:20pt;width:240pt;height:120pt;z-index:251659264" coordorigin="0,0" coordsize="4800,2400">
+@@ 13 1
+@@ 23 1
+@@ 25 75
+<v:shape id="_x0000_s1051" type="#_x0000_t13" style="position:absolute;left:0;top:0;width:2000;height:1200" fillcolor="#8eaadb"/>
+<v:shape id="_x0000_s1052" type="#_x0000_t13" style="position:absolute;left:2400;top:1000;width:2000;height:1200;flip:x" fillcolor="#ffe599"/>
+</v:group>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+o path 145.05 103.5 245.05 163.5 8EAADB
+o path 144.3 102.44 246.03 165.57 /000000
+o path 265.05 153.5 365.05 213.5 FFE599
+o path 264.07 152.44 365.8 215.57 /000000
+
+=== vp-lines
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-flip
+@@ 12 14
+<v:shape id="_x0000_s1040" style="position:absolute;margin-left:20pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" coordsize="1000,1000"  path="m0,0l1000,1000nfem1000,0l0,1000e" fillcolor="#c5e0b3" />
+@@ 30 14
+<v:shape id="_x0000_s1041" style="position:absolute;margin-left:160pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659265" coordsize="1000,1000"  path="m0,0l1000,0,1000,1000,0,1000nsxem0,0l1000,1000e" fillcolor="#c5e0b3" />
+@@ 48 10
+<v:shape id="_x0000_s1042" style="position:absolute;margin-left:300pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659266" coordsize="1000,1000" coordorigin="-200,-100" path="m-200,-100l800,-100,800,900,-200,900xe" fillcolor="#c5e0b3" />
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+o path 104.01 102.46 226.09 184.54 /000000
+o path = = = = =
+o path 245.05 103.5 365.05 183.5 C5E0B3
+o path 244.01 102.46 366.09 184.54 /000000
+o path 385.05 103.5 505.05 183.5 C5E0B3
+o path 384.3 102.75 505.8 184.25 /000000
+
+=== vp-own
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-lines
+@@ 12 1
+<v:shape id="_x0000_s1040" style="position:absolute;margin-left:20pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" coordsize="1000,1000"  path="m0,0l1000,0,1000,1000,0,1000xe" fillcolor="#c5e0b3" />
+@@ 17 1
+<v:shape id="_x0000_s1041" style="position:absolute;margin-left:160pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659265" coordsize="1000,1000"  path="m500,l1000,1000,,1000xe" fillcolor="#c5e0b3" />
+@@ 22 1
+<v:shape id="_x0000_s1042" style="position:absolute;margin-left:300pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659266" coordsize="1000,1000"  path="m0,500c0,0,1000,0,1000,500c1000,1000,0,1000,0,500xe" fillcolor="#c5e0b3" />
+@+ 18 4
+<v:shape id="_x0000_s1043" style="position:absolute;margin-left:20pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659267" coordsize="1000,1000"  path="m0,0r1000,0,0,1000,-1000,0xe" fillcolor="#c5e0b3" />
+@+ 18 4
+<v:shape id="_x0000_s1044" style="position:absolute;margin-left:160pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659268" coordsize="1000,1000"  path="m0,500at0,0,1000,1000,0,500,1000,500l500,1000xe" fillcolor="#c5e0b3" />
+@+ 18 4
+<v:shape id="_x0000_s1045" style="position:absolute;margin-left:300pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659269" coordsize="1000,1000"  path="wr0,0,1000,1000,0,500,1000,500l500,1000xe" fillcolor="#c5e0b3" />
+@+ 18 4
+<v:shape id="_x0000_s1046" style="position:absolute;margin-left:20pt;margin-top:260pt;width:120pt;height:80pt;z-index:251659270" coordsize="1000,1000"  path="ar0,0,1000,1000,0,500,1000,500xe" fillcolor="#c5e0b3" />
+@+ 18 4
+<v:shape id="_x0000_s1047" style="position:absolute;margin-left:160pt;margin-top:260pt;width:120pt;height:80pt;z-index:251659271" coordsize="1000,1000"  path="al500,500,400,300,0,11796480xe" fillcolor="#c5e0b3" />
+@+ 18 4
+<v:shape id="_x0000_s1048" style="position:absolute;margin-left:300pt;margin-top:260pt;width:120pt;height:80pt;z-index:251659272" coordsize="1000,1000"  path="ae500,500,400,300,0,23592960xe" fillcolor="#c5e0b3" />
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+o path 105.05 103.5 225.05 183.5 C5E0B3
+o path 104.3 102.75 225.8 184.25 /000000
+o path 245.05 103.5 365.05 183.5 C5E0B3
+o path 243.55 102.45 366.55 184.25 /000000
+o path 385.05 103.5 505.05 183.5 C5E0B3
+o path 384.3 = 505.8 = /000000
+o path 105.05 223.5 225.05 303.5 C5E0B3
+o path 104.3 222.75 225.8 304.25 /000000
+o path 245.05 263.42 364.93 303.5 C5E0B3
+o path 244.01 262.1 365.68 304.4 /000000
+o path 385.05 223.5 505.05 303.5 C5E0B3
+o path 384.01 222.75 505.8 304.4 /000000
+o path 105.05 383.42 224.93 423.5 C5E0B3
+o path 104.3 382.67 225.68 424.17 /000000
+o path 257.05 359.5 353.05 383.5 C5E0B3
+o path 256.3 358.75 353.8 384.25 /000000
+o path 397.05 359.5 493.05 407.5 C5E0B3
+o path 396.3 358.75 493.8 408.25 /000000
+
+=== vp-type-before
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-flip
+@@ 25 19
+<v:shape id="_x0000_s1028" type="#_x0000_t13" style="position:absolute;margin-left:20pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@@ 46 0
+</w:p>
+<w:p>
+@@ 48 10
+<v:shape id="_x0000_s1031" type="#_x0000_t13" style="position:absolute;margin-left:160pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+--- !office < vp-flip
+@@ 5 5
+o path 104.3 102.45 225.99 185.75 /1F3864
+o path 245.05 116.15 365.05 196.15 8EAADB
+o path 244.3 115.1 365.99 198.4 /1F3864
+
+=== vp-type-missing
+@ why engine: Word knows the built-in VML shapes by their number, also without the v:shapetype
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-type-before
+@@ 12 13
+@@ 28 2
+@@ 32 1
+<v:shape id="_x0000_s1032" type="#_x0000_t61" style="position:absolute;margin-left:160pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+--- !office < vp-type-before
+@@ 6 2
+o path 245.05 103.5 365.05 199.5 8EAADB
+o path 244.3 102.75 365.8 201.14 /1F3864
+
+=== vp-types
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-adjust
+@@ 25 1
+<v:shape id="_x0000_s1030" type="#_x0000_t13" style="position:absolute;margin-left:20pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@@ 39 1
+<v:shape id="_x0000_s1031" type="#_x0000_t5" style="position:absolute;margin-left:160pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@@ 54 1
+<v:shape id="_x0000_s1032" type="#_x0000_t96" style="position:absolute;margin-left:300pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@@ 59 0
+<v:shapetype id="_x0000_t22" coordsize="21600,21600" o:spt="22" adj="5400" path="m10800,qx0@1l0@2qy10800,21600,21600@2l21600@1qy10800,xem0@1qy10800@0,21600@1nfe">
+@+ 60 2
+<v:f eqn="prod #0 1 2"/>
+<v:f eqn="prod #0 1 2"/>
+<v:f eqn="sum height 0 @1"/>
+@+ 96 3
+<v:shape id="_x0000_s1033" type="#_x0000_t22" style="position:absolute;margin-left:20pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 55 4
+<v:shapetype id="_x0000_t109" coordsize="21600,21600" o:spt="109" path="m,l,21600r21600,l21600,xe">
+<v:stroke joinstyle="miter"/>
+@+ 97 2
+<v:shape id="_x0000_s1034" type="#_x0000_t109" style="position:absolute;margin-left:160pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 55 4
+@@ 99 1
+<v:shape id="_x0000_s1035" type="#_x0000_t61" style="position:absolute;margin-left:300pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659264" fillcolor="#8eaadb" strokecolor="#1f3864" />
+--- !office < vp-adjust
+@@ 5 1
+o path 104.3 102.45 225.99 185.75 /1F3864
+@@ 7 1
+o path 243.55 102.45 366.55 184.25 /1F3864
+@@ 12 3
+o path 411.62 159.95 478.48 170.87 =
+o path 105.05 223.5 225.05 303.5 8EAADB
+o path 104.3 222.75 225.8 304.25 /1F3864
+o path = 232.75 = 234.25 =
+o path 245.05 223.5 365.05 303.5 8EAADB
+o path 244.3 222.75 365.8 304.25 /1F3864
+o path 385.05 223.5 505.05 319.5 8EAADB
+o path 384.3 222.75 505.8 321.14 /1F3864
+
+=== vp-text-arrow
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-flip
+@@ 13 1
+@@ 23 1
+<v:path o:connecttype="custom" textboxrect="0,@1,@6,@2"/>
+@@ 25 3
+<v:shape id="_x0000_s1061" style="position:absolute;margin-left:10pt;margin-top:20pt;width:140pt;height:90pt;z-index:251659265" fillcolor="#8eaadb" type="#_x0000_t13">
+<v:textbox>
+<w:txbxContent>
+<w:p>
+@@ 29 15
+<w:t xml:space="preserve">Caixa com texto que quebra em linhas Hxg</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</v:textbox>
+</v:shape>
+@@ 48 10
+<v:shape id="_x0000_s1062" style="position:absolute;margin-left:190pt;margin-top:20pt;width:140pt;height:90pt;z-index:251659266" fillcolor="#8eaadb" type="#_x0000_t13" adj="10800,2700">
+<v:textbox>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Caixa com texto que quebra em linhas Hxg</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</v:textbox>
+</v:shape>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 138.38 102.62 202.6 = Caixacomtextoque
+l 151.1 = 209.05 = quebraemlinhasHxg
+l 128.06 282.65 333.96 = Caixacom
+l 140.78 = 327.56 = textoque
+l 153.38 = 334.57 = quebraem
+l 166.1 = 333.3 = linhasHxg
+o path 95.05 103.5 235.05 193.5 8EAADB
+o path 94.3 102.45 236 195.69 /000000
+o path 275.05 103.5 415.05 193.5 8EAADB
+o path 274.3 102.46 416.44 194.87 /000000
+
+=== vp-text-oval
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-text-arrow
+@@ 12 13
+<v:oval id="_x0000_s1061" style="position:absolute;margin-left:10pt;margin-top:20pt;width:140pt;height:90pt;z-index:251659265" fillcolor="#8eaadb" >
+@@ 34 1
+</v:oval>
+@@ 39 1
+<v:roundrect id="_x0000_s1062" style="position:absolute;margin-left:190pt;margin-top:20pt;width:140pt;height:90pt;z-index:251659266" fillcolor="#8eaadb" >
+@@ 49 1
+</v:roundrect>
+@+ 35 4
+<v:roundrect id="_x0000_s1063" style="position:absolute;margin-left:10pt;margin-top:140pt;width:140pt;height:90pt;z-index:251659267" fillcolor="#8eaadb" arcsize="26214f">
+@+ 40 9
+</v:roundrect>
+@+ 35 4
+<v:rect id="_x0000_s1064" style="position:absolute;margin-left:190pt;margin-top:140pt;width:140pt;height:90pt;z-index:251659268" fillcolor="#8eaadb" >
+@+ 40 9
+</v:rect>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 129.86 120.98 199.52 = Caixacomtexto
+l 142.58 = 194.38 = quequebraem
+l 155.3 = 171.63 = linhasHxg
+l 122.66 287.45 387.43 = Caixacomtextoque
+l 135.26 = 393.88 = quebraemlinhasHxg
+l 247.46 112.34 212.32 = Caixacomtextoque
+l 260.18 = 196.38 = quebraemlinhas
+l 272.93 = 131.17 = Hxg
+l 237.86 282.65 382.63 = Caixacomtextoque
+l 250.46 = 389.08 = quebraemlinhasHxg
+o path 95.05 103.5 235.05 193.5 8EAADB
+o path 94.3 102.75 235.8 194.25 /000000
+o path 275.05 103.5 415.05 193.5 8EAADB
+o path 274.3 102.75 415.8 194.25 /000000
+o path 95.05 223.5 235.05 313.5 8EAADB
+o path 94.3 222.75 235.8 314.25 /000000
+o path 275.05 223.5 415.05 313.5 8EAADB
+o path 274.3 222.75 415.8 314.25 /000000
+
+=== vp-default-look
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-types
+@@ 25 1
+<v:shape id="_x0000_s1070" type="#_x0000_t13" style="position:absolute;margin-left:20pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" />
+@@ 39 30
+<v:shape id="_x0000_s1071" type="#_x0000_t5" style="position:absolute;margin-left:160pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" />
+@@ 73 1
+<v:shapetype id="_x0000_t202" coordsize="21600,21600" o:spt="202" path="m,l,21600r21600,l21600,xe">
+@@ 77 1
+<v:shape id="_x0000_s1072" type="#_x0000_t202" style="position:absolute;margin-left:300pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" />
+@@ 122 1
+<v:shape id="_x0000_s1073" type="#_x0000_t61" style="position:absolute;margin-left:20pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659264" />
+@+ 78 4
+<v:rect id="_x0000_s1090" style="position:absolute;margin-left:160pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659270"/>
+@+ 78 4
+<v:shape id="_x0000_s1091" style="position:absolute;margin-left:300pt;margin-top:140pt;width:120pt;height:80pt;z-index:251659271" coordsize="100,100" path="m50,l100,100,,100xe"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+o path 105.05 103.5 225.05 183.5 FFFFFF
+o path 104.3 102.45 225.99 185.75 /000000
+o path 245.05 103.5 365.05 183.5 FFFFFF
+o path 243.55 102.45 366.55 184.25 /000000
+o path 385.05 103.5 505.05 183.5 FFFFFF
+o path 384.3 102.75 505.8 184.25 /000000
+o path 105.05 223.5 225.05 319.5 FFFFFF
+o path 104.3 222.75 225.8 321.14 /000000
+o path 245.05 223.5 365.05 303.5 FFFFFF
+o path 244.3 222.75 365.8 304.25 /000000
+o path 385.05 223.5 505.05 303.5 FFFFFF
+o path 383.55 222.45 506.55 304.25 /000000
+
+=== vp-default-nopath
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-type-missing
+@@ 12 1
+<v:shape id="_x0000_s1092" style="position:absolute;margin-left:20pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659271" fillcolor="#8eaadb"/>
+@@ 17 1
+<v:shape id="_x0000_s1093" style="position:absolute;margin-left:160pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659272"/>
+--- !office < vp-type-missing
+@@ 4 4
+
+=== vp-default-picture
+--- word/media/image1.png = vp-adjust
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vp-type-before
+@@ 12 1
+<v:shapetype id="_x0000_t75" coordsize="21600,21600" o:spt="75" path="m@4@5l@4@11@9@11@9@5xe">
+@@ 15 7
+<v:f eqn="if lineDrawn pixelLineWidth 0"/>
+<v:f eqn="sum @0 1 0"/>
+<v:f eqn="sum 0 0 @1"/>
+<v:f eqn="prod @2 1 2"/>
+<v:f eqn="prod @3 21600 pixelWidth"/>
+<v:f eqn="prod @3 21600 pixelHeight"/>
+<v:f eqn="sum @0 0 1"/>
+<v:f eqn="prod @6 1 2"/>
+<v:f eqn="prod @7 21600 pixelWidth"/>
+<v:f eqn="sum @8 21600 0"/>
+<v:f eqn="prod @7 21600 pixelHeight"/>
+<v:f eqn="sum @10 21600 0"/>
+@@ 25 8
+<v:shape id="_x0000_s1070" type="#_x0000_t75" style="position:absolute;margin-left:20pt;margin-top:20pt;width:120pt;height:80pt;z-index:251659264" />
+--- !office < vp-default-nopath
+@@ 4 0
+o path 104.57 103.02 225.41 183.86 FFFFFF
+o path 103.82 102.27 226.16 184.61 /000000

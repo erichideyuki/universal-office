@@ -1,0 +1,278 @@
+uo-corpus 1
+
+=== fb-left-48-hspace
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:y="1" w:x="1" w:hSpace="200" w:vSpace="200"/>
+<w:pBdr>
+<w:top w:val="single" w:sz="48" w:space="10" w:color="auto"/>
+<w:left w:val="single" w:sz="48" w:space="10" w:color="auto"/>
+<w:bottom w:val="single" w:sz="48" w:space="10" w:color="auto"/>
+<w:right w:val="single" w:sz="48" w:space="10" w:color="auto"/>
+</w:pBdr>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Moldura Hxg</w:t>
+@+ 7 4
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro.</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 232.61 282.75 11.04 AntesHxg
+l 93.86 = 470.58 = Comregistroúltimotécnicaseráclienteumaque
+l 106.46 = 506.15 = relatórioprazoatendimentoinformaçãoasemàperíodo
+l 119.18 = 459.74 = dadoscontratoprocedimentoosdeéempresa
+l 131.78 = 496.4 = segurançaoperaçãonãodocumentooanáliseserviço
+l 144.38 = 482.38 = áreaexecuçãoprocessoparaqualidadeaprovação
+l 157.1 85.1 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 169.7 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 182.42 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 195.02 = 475.22 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 207.62 = 196.59 = conformecomregistro.
+l 220.34 = 141.25 = DepoisHxg
+l 109.94 = 146.91 = MolduraHxg
+o path 67.7 83.54 73.7 89.54
+o path = = = =
+o path 73.7 = 216.52 =
+o path 216.53 = 222.53 =
+o path = = = =
+o path 67.7 122.18 73.7 128.18
+@+ 17 4
+o path 67.7 89.54 73.7 122.18
+o path 216.53 = 222.53 =
+
+=== fb-left-48
+--- word/media/image1.png = fb-left-48-hspace
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fb-left-48-hspace
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:y="1" w:x="1"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 222.65 503.47 = Comregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 486.37 = prazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 471.12 = contratoprocedimentoosdeéempresasegurança
+l 131.78 = 507.34 = operaçãonãodocumentooanáliseserviçoáreaexecução
+l 144.38 85.1 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 157.1 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 169.7 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 182.42 = 477.54 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 195.02 = 337.16 = gestãocontroleresponsávelconformecomregistro.
+l 207.62 = 141.25 = DepoisHxg
+l 109.94 = 146.91 = MolduraHxg
+o path 67.7 83.54 73.7 89.54
+o path = = = =
+o path 73.7 = 216.52 =
+o path 216.53 = 222.53 =
+o path = = = =
+o path 67.7 122.18 73.7 128.18
+@+ 16 4
+o path 67.7 89.54 73.7 122.18
+o path 216.53 = 222.53 =
+
+=== fb-mid-48-c14
+--- word/media/image1.png = fb-left-48-hspace
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < fb-left-48
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:y="1" w:x="3000"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 490.84 = Comregistroúltimotécnicaseráclienteuma
+l 106.46 = 504.8 = querelatórioprazoatendimentoinformaçãoas
+l 119.18 = 496.26 = emàperíododadoscontratoprocedimentoos
+l 131.78 = 506.16 = deéempresasegurançaoperaçãonãodocumentoo
+l 144.38 = 488.85 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 157.1 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 169.7 = 469.84 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 182.42 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 207.62 = 123.9 = registro.
+l 220.34 = 141.25 = DepoisHxg
+l 109.94 235.01 296.81 = MolduraHxg
+o path 217.61 83.54 223.61 89.54
+o path = = = =
+o path 223.61 = 366.43 =
+o path 366.43 = 372.43 =
+o path = = = =
+o path 217.61 122.18 223.61 128.18
+@+ 17 4
+o path 217.61 89.54 223.61 122.18
+o path 366.43 = 372.43 =
+
+=== fb-mid-48-hspace
+--- word/media/image1.png = fb-left-48-hspace
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fb-mid-48-c14
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:y="1" w:x="3000" w:hSpace="200" w:vSpace="200"/>
+--- !office < fb-mid-48-c14
+@@ 4 10
+l 93.86 = 500.92 = Comregistroúltimotécnicaseráclienteuma
+l 106.46 = 500.38 = querelatórioprazoatendimentoinformação
+l 119.18 = 506.34 = asemàperíododadoscontratoprocedimentoos
+l 131.78 = 507.03 = deéempresasegurançaoperaçãonãodocumento
+l 144.38 = 502.16 = oanáliseserviçoáreaexecuçãoprocessopara
+l 157.1 = 472.4 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistroúltimo
+l 169.7 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 182.42 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 195.02 = 488.96 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 207.62 = 258.97 = responsávelconformecomregistro.
+
+=== fb-mid-48-small-hspace
+--- word/media/image1.png = fb-left-48-hspace
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fb-mid-48-hspace
+@@ 11 1
+<w:framePr w:w="2400" w:wrap="around" w:vAnchor="text" w:hAnchor="text" w:y="1" w:x="3000" w:hSpace="60" w:vSpace="60"/>
+--- !office < fb-mid-48-c14
+@@ 4 4
+l 93.86 = 493.84 = Comregistroúltimotécnicaseráclienteuma
+l 106.46 = 507.8 = querelatórioprazoatendimentoinformaçãoas
+l 119.18 = 499.26 = emàperíododadoscontratoprocedimentoos
+l 131.78 = 509.16 = deéempresasegurançaoperaçãonãodocumentoo
+@@ 11 2
+l 182.42 = = = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+
+=== fb-mid-48
+--- word/media/image1.png = fb-left-48-hspace
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = fb-mid-48-c14
+--- !office < fb-mid-48-c14
+@@ 11 2
+l 182.42 = = = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+
+=== fb-mid-lr
+--- word/media/image1.png = fb-left-48-hspace
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fb-mid-48-c14
+@@ 13 1
+@@ 15 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 490.84 = Comregistroúltimotécnicaseráclienteuma
+l 106.46 = 504.8 = querelatórioprazoatendimentoinformaçãoas
+l 119.18 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 131.78 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 144.38 = 488.72 = gestãocontroleresponsávelconformecomregistroúltimotécnicaseráclienteuma
+l 157.1 = 455.84 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 169.7 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 182.42 = 475.22 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 195.02 = 196.59 = conformecomregistro.
+l 207.62 = 141.25 = DepoisHxg
+l 93.86 235.01 296.81 = MolduraHxg
+o path 217.61 83.54 223.61 96.26
+o path 366.43 = 372.43 =
+
+=== fb-mid-none
+--- word/media/image1.png = fb-left-48-hspace
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fb-mid-lr
+@@ 12 4
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 499.52 = Comregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 467.25 = prazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 131.78 = 450.94 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 144.38 = 505.11 = responsávelconformecomregistroúltimotécnicaseráclienteumaquerelatórioprazo
+l 157.1 = 469.88 = atendimentoinformaçãoasemàperíododadoscontratoprocedimentoosdeé
+l 169.7 = 469.83 = empresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 182.42 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 195.02 = 123.9 = registro.
+l 207.62 = 141.25 = DepoisHxg
+l 93.86 235.01 296.81 = MolduraHxg
+
+=== fb-mid-tb
+--- word/media/image1.png = fb-left-48-hspace
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < fb-mid-48-c14
+@@ 14 1
+@@ 16 1
+--- !office < fb-left-48
+@@ 4 5
+l 93.86 = 499.52 = Comregistroúltimotécnicaseráclienteumaquerelatório
+l 106.46 = 467.25 = prazoatendimentoinformaçãoasemàperíododados
+l 119.18 = 500.78 = contratoprocedimentoosdeéempresasegurançaoperação
+l 131.78 = 464.78 = nãodocumentooanáliseserviçoáreaexecução
+l 144.38 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+@@ 14 13
+l 109.94 235.01 296.81 = MolduraHxg
+o path 233.57 83.54 356.47 89.54
+o path = 122.18 = 128.18

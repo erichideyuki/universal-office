@@ -1,0 +1,1283 @@
+uo-corpus 1
+
+=== ee-cell-square
+--- word/media/image1.png : base64
+iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes Hxg</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="8000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658441" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="column">
+<wp:posOffset>1270000</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="paragraph">
+<wp:posOffset>177800</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="1778000" cy="762000"/>
+<wp:effectExtent l="127000" t="152400" r="254000" b="203200"/>
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="201" name="obj 201"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="1778000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst>
+</a:avLst>
+</a:prstGeom>
+<a:solidFill>
+<a:srgbClr val="8EAADB"/>
+</a:solidFill>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:bodyPr/>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">Com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro último técnica será cliente uma que relatório prazo atendimento informação as em à período dados contrato procedimento os de é empresa segurança operação não documento o análise serviço área execução processo para qualidade aprovação gestão controle responsável conforme com registro.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Depois Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 90.5 476.6 = Comregistroúltimotécnicaserácliente
+l 106.46 = 441.25 = umaquerelatórioprazoatendimento
+l 119.18 = 472.44 = informaçãoasemàperíododadoscontrato
+l 131.78 = 471.79 = procedimentoosdeéempresasegurança
+l 144.38 = 451.54 = operaçãonãodocumentooanálise
+l 157.1 = 470 = serviçoáreaexecuçãoprocessopara
+l 169.7 = 437.69 = qualidadeaprovaçãogestão
+l 182.42 = 458.36 = controleresponsávelconforme
+l 195.02 = 463 = comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 207.62 = 457.5 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 220.34 = 477.15 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 232.94 = 472.86 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 245.66 85.1 141.25 = DepoisHxg
+o path 190.45 97.5 330.45 157.5 8EAADB
+
+=== ee-cell-topbottom
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-cell-square
+@@ 24 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658442" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 34 2
+<wp:wrapTopAndBottom/>
+<wp:docPr id="202" name="obj 202"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 183.86 90.5 465.46 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 196.46 = 457.5 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresa
+l 209.18 = 477.15 = segurançaoperaçãonãodocumentooanáliseserviçoáreaexecuçãoprocesso
+l 221.78 = 470.54 = paraqualidadeaprovaçãogestãocontroleresponsávelconformecomregistro
+l 234.38 = 471.64 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 247.1 = 439.9 = emàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 259.7 = 447.95 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessopara
+l 272.45 = 447.8 = qualidadeaprovaçãogestãocontroleresponsávelconformecomregistro.
+l 285.05 85.1 141.25 = DepoisHxg
+o path 190.45 97.5 330.45 157.5 8EAADB
+
+=== ee-group
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-cell-square
+@@ 9 12
+@@ 24 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658438" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 35 1
+<wp:docPr id="198" name="obj 198"/>
+@@ 38 1
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+<wpg:wgp>
+<wpg:cNvGrpSpPr/>
+<wpg:grpSpPr>
+@+ 42 3
+<a:chOff x="0" y="0"/>
+<a:chExt cx="1778000" cy="762000"/>
+</a:xfrm>
+</wpg:grpSpPr>
+@@ 59 0
+</wpg:wgp>
+@@ 68 3
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 495.78 = Comregistroúltimotécnicaseráclienteuma
+l 106.46 = 507.91 = querelatórioprazoatendimentoinformaçãoas
+l 119.18 = 501.93 = emàperíododadoscontratoprocedimentoos
+l 131.78 = 466.47 = deéempresasegurançaoperaçãonão
+l 144.38 = 492.73 = documentooanáliseserviçoáreaexecução
+l 157.1 = 483.05 = processoparaqualidadeaprovaçãogestão
+l 169.7 = 476.41 = controleresponsávelconformecom
+l 182.42 = 484.65 = registroúltimotécnicaseráclienteumaque
+l 195.02 = 504.04 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 207.62 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 220.34 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 232.94 = 123.9 = registro.
+l 245.66 = 141.25 = DepoisHxg
+o path 185.05 97.5 325.05 157.5 8EAADB
+
+=== ee-page-topbottom
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-cell-topbottom
+@@ 9 12
+@@ 24 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658440" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 29 2
+<wp:positionV relativeFrom="page">
+<wp:posOffset>1397000</wp:posOffset>
+@@ 35 1
+<wp:docPr id="200" name="obj 200"/>
+@@ 68 3
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 196.34 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 208.94 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 221.66 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 234.26 = 472.39 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 246.98 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 259.58 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 272.21 = 258.97 = responsávelconformecomregistro.
+l 284.93 = 141.25 = DepoisHxg
+o path 185.05 110 325.05 170 8EAADB
+
+=== ee-picture-topbottom
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-cell-topbottom
+@@ 9 12
+@@ 24 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658437" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 35 1
+<wp:docPr id="197" name="obj 197"/>
+@@ 38 4
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="5" name="obj"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rIdImg1"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+@@ 47 2
+<a:avLst/>
+@@ 50 9
+</pic:spPr>
+</pic:pic>
+@@ 68 3
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 183.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 196.46 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 209.18 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 221.78 = 484 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 234.38 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 247.1 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 259.7 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 272.45 = 258.97 = responsávelconformecomregistro.
+l 285.05 = 141.25 = DepoisHxg
+o image 185.05 97.5 325.05 157.5
+
+=== ee-picture
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-picture-topbottom
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658436" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 22 2
+<wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="196" name="obj 196"/>
+--- !office < ee-group
+@@ 17 1
+o image 185.05 97.5 325.05 157.5
+
+=== ee-square-c12
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-4
+--- word/document.xml < ee-cell-square
+@@ 9 12
+@@ 24 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658431" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 35 1
+<wp:docPr id="191" name="obj 191"/>
+@@ 68 3
+--- !office < ee-group
+@@ 14 1
+l 220.34 = 472.83 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+
+=== ee-square-c14
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < ee-square-c12
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658430" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 1
+<wp:docPr id="190" name="obj 190"/>
+--- !office = ee-square-c12
+
+=== ee-square-dist
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-square-c14
+@@ 12 1
+<wp:anchor distT="63500" distB="76200" distL="88900" distR="101600" simplePos="0" relativeHeight="251658429" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 1
+<wp:docPr id="189" name="obj 189"/>
+--- !office < ee-group
+@@ 4 8
+l 93.86 = 503.82 = Comregistroúltimotécnicaseráclienteuma
+l 106.46 = 501.36 = querelatórioprazoatendimentoinformação
+l 119.18 = 509.97 = asemàperíododadoscontratoprocedimentoos
+l 131.78 = 474.51 = deéempresasegurançaoperaçãonão
+l 144.38 = 500.77 = documentooanáliseserviçoáreaexecução
+l 157.1 = 491.09 = processoparaqualidadeaprovaçãogestão
+l 169.7 = 484.45 = controleresponsávelconformecom
+l 182.42 = 492.69 = registroúltimotécnicaseráclienteumaque
+
+=== ee-square
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-square-dist
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658428" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 1
+<wp:docPr id="188" name="obj 188"/>
+--- !office = ee-group
+
+=== ee-textbox
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-square
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658439" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 1
+<wp:docPr id="199" name="obj 199"/>
+@@ 28 1
+<wps:cNvSpPr txBox="1"/>
+@@ 45 0
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Caixa</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+--- !office < ee-group
+@@ 17 0
+l 111.5 192.29 219.92 = Caixa
+
+=== ee-through
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-square
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658435" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 22 2
+<wp:wrapThrough wrapText="bothSides">
+<wp:wrapPolygon edited="1">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapThrough>
+<wp:docPr id="195" name="obj 195"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 507.59 = informaçãoasemàperíododadoscontratoprocedimento
+l 119.18 = 504.01 = osdeéempresasegurançaoperaçãonãodocumento
+l 131.78 = 469.74 = oanáliseserviçoáreaexecuçãoprocessopara
+l 144.38 = 454.28 = qualidadeaprovaçãogestãocontrole
+l 157.1 = 504.48 = responsávelconformecomregistroúltimotécnica
+l 169.7 = 496.68 = seráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 182.42 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 195.02 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 207.62 = 258.97 = responsávelconformecomregistro.
+l 220.34 = 141.25 = DepoisHxg
+o path 185.05 97.5 325.05 157.5 8EAADB
+
+=== ee-tight-auto
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-through
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658434" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 22 2
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+@@ 30 2
+</wp:wrapTight>
+<wp:docPr id="194" name="obj 194"/>
+--- !office = ee-through
+
+=== ee-tight
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-tight-auto
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658433" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 23 1
+<wp:wrapPolygon edited="1">
+@@ 31 1
+<wp:docPr id="193" name="obj 193"/>
+--- !office = ee-through
+
+=== ee-topbottom
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-cell-topbottom
+@@ 9 12
+@@ 24 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658432" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 35 1
+<wp:docPr id="192" name="obj 192"/>
+@@ 68 3
+--- !office < ee-picture-topbottom
+@@ 13 1
+o path 185.05 97.5 325.05 157.5 8EAADB
+
+=== ln-square
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-square
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658443" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 21 1
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+@@ 23 1
+<wp:docPr id="203" name="obj 203"/>
+@@ 41 2
+<a:ln w="152400">
+<a:solidFill>
+<a:srgbClr val="1F3864"/>
+</a:solidFill>
+--- !office < ee-through
+@@ 16 0
+o path 173.05 85.5 337.05 169.5 /1F3864
+
+=== ln-tight
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ee-tight
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658445" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 21 1
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+@@ 31 1
+<wp:docPr id="205" name="obj 205"/>
+@@ 49 2
+<a:ln w="152400">
+<a:solidFill>
+<a:srgbClr val="1F3864"/>
+</a:solidFill>
+--- !office = ln-square
+
+=== ln-topbottom
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ln-square
+@@ 12 1
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658444" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+@@ 22 2
+<wp:wrapTopAndBottom/>
+<wp:docPr id="204" name="obj 204"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 167.78 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 180.5 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 193.1 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 205.82 = 472.39 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 218.42 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 231.14 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 243.74 = 258.97 = responsávelconformecomregistro.
+l 256.34 = 141.25 = DepoisHxg
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 173.05 85.5 337.05 169.5 /1F3864
+
+=== vml-group-12-square
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < ln-topbottom
+@@ 11 42
+<w:pict>
+<v:group id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" coordorigin="0,0" coordsize="1400,600">
+<v:rect id="_x0000_s1031" style="position:absolute;left:0;top:0;width:700;height:300" fillcolor="#8eaadb" strokeweight="12pt"/>
+<v:rect id="_x0000_s1032" style="position:absolute;left:700;top:300;width:700;height:300" fillcolor="#ffe599" strokeweight="12pt"/>
+<w10:wrap type="square"/>
+</v:group>
+</w:pict>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 490.86 = Comregistroúltimotécnicaseráclienteuma
+l 106.46 = 502.99 = querelatórioprazoatendimentoinformaçãoas
+l 119.18 = 497.01 = emàperíododadoscontratoprocedimentoos
+l 131.78 = 461.55 = deéempresasegurançaoperaçãonão
+l 144.38 = 487.81 = documentooanáliseserviçoáreaexecução
+l 157.1 = 478.13 = processoparaqualidadeaprovaçãogestão
+l 169.7 = 471.49 = controleresponsávelconformecom
+l 182.42 = 505.93 = registroúltimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoas
+l 195.02 = 504.87 = emàperíododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 207.62 = 477.54 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 220.34 = 337.16 = gestãocontroleresponsávelconformecomregistro.
+l 232.94 = 141.25 = DepoisHxg
+o path 185.05 97.5 255.05 127.5 8EAADB
+o path 173.05 85.5 267.05 139.5 /000000
+o path 255.05 127.5 325.05 157.5 FFE599
+o path 243.05 115.5 337.05 169.5 /000000
+
+=== vml-group-12
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-group-12-square
+@@ 15 1
+<w10:wrap type="topAndBottom"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 174.14 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 186.74 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 199.34 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 212.06 = 484 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 224.66 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 237.38 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 249.98 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 262.61 = 258.97 = responsávelconformecomregistro.
+l 275.33 = 141.25 = DepoisHxg
+o path 185.05 97.5 255.05 127.5 8EAADB
+o path 173.05 85.5 267.05 139.5 /000000
+o path 255.05 127.5 325.05 157.5 FFE599
+o path 243.05 115.5 337.05 169.5 /000000
+
+=== vml-group-none
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-group-12
+@@ 13 2
+<v:rect id="_x0000_s1031" style="position:absolute;left:0;top:0;width:700;height:300" fillcolor="#8eaadb" stroked="f"/>
+<v:rect id="_x0000_s1032" style="position:absolute;left:700;top:300;width:700;height:300" fillcolor="#ffe599" stroked="f"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 168.14 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 180.74 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 193.34 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 206.06 = 472.39 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 218.66 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 231.38 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 243.98 = 258.97 = responsávelconformecomregistro.
+l 256.58 = 141.25 = DepoisHxg
+o path 185.05 97.5 255.05 127.5 8EAADB
+o path 255.05 127.5 325.05 157.5 FFE599
+
+=== vml-shadow
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-group-12-square
+@@ 12 3
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" stroked="f">
+<v:shadow on="t" color="#000" offset="10pt,10pt"/>
+@@ 16 1
+</v:rect>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 465.84 = informaçãoasemàperíododadoscontrato
+l 119.18 = 465.19 = procedimentoosdeéempresasegurança
+l 131.78 = 508.05 = operaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 463.91 = execuçãoprocessoparaqualidade
+l 157.1 = 493.88 = aprovaçãogestãocontroleresponsávelconforme
+l 169.7 = 494.58 = comregistroúltimotécnicaseráclienteuma
+l 182.42 = 455.81 = querelatórioprazoatendimentoinformaçãoasemàperíododadoscontrato
+l 195.02 = 503.51 = procedimentoosdeéempresasegurançaoperaçãonãodocumentooanáliseserviço
+l 207.62 = 475.22 = áreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontroleresponsável
+l 220.34 = 196.59 = conformecomregistro.
+l 232.94 = 141.25 = DepoisHxg
+o path 195.05 107.5 335.05 167.5
+o path 185.05 97.5 325.05 157.5 8EAADB
+
+=== vml-square-12-c14
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-2
+--- word/document.xml < vml-shadow
+@@ 12 2
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight="12pt">
+--- !office < vml-group-12-square
+@@ 13 1
+l 207.62 = 477.43 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+@@ 16 4
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 173.05 85.5 337.05 169.5 /000000
+
+=== vml-square-12-dist
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-square-12-c14
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264;mso-wrap-distance-left:0;mso-wrap-distance-right:0" fillcolor="#8eaadb" strokeweight="12pt">
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 503.22 = Comregistroúltimotécnicaseráclienteumaque
+l 106.46 = 490.95 = relatórioprazoatendimentoinformaçãoasemà
+l 119.18 = 479.45 = períododadoscontratoprocedimentoosdeé
+l 131.78 = 510.01 = empresasegurançaoperaçãonãodocumento
+l 144.38 = 475.74 = oanáliseserviçoáreaexecuçãoprocessopara
+l 157.1 = 460.28 = qualidadeaprovaçãogestãocontrole
+l 169.7 = 472.63 = responsávelconformecomregistroúltimo
+l 182.42 = 501.67 = técnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemàperíodo
+l 195.02 = 503.64 = dadoscontratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentoo
+l 207.62 = 488.96 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 220.34 = 258.97 = responsávelconformecomregistro.
+l 232.94 = 141.25 = DepoisHxg
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 173.05 85.5 337.05 169.5 /000000
+
+=== vml-square-12
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml = vml-square-12-c14
+--- !office < vml-group-12-square
+@@ 16 4
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 173.05 85.5 337.05 169.5 /000000
+
+=== vml-square-none
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow
+@@ 13 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 456.12 = informaçãoasemàperíododadoscontrato
+l 119.18 = 504.49 = procedimentoosdeéempresasegurançaoperação
+l 131.78 = 481.81 = nãodocumentooanáliseserviçoáreaexecução
+l 144.38 = 472.13 = processoparaqualidadeaprovaçãogestão
+l 157.1 = 505.65 = controleresponsávelconformecomregistro
+l 169.7 = 493.8 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 182.42 = 477.24 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 195.02 = 477.54 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 207.62 = 337.16 = gestãocontroleresponsávelconformecomregistro.
+l 220.34 = 141.25 = DepoisHxg
+o path 185.05 97.5 325.05 157.5 8EAADB
+
+=== vml-tight-12
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-square-12-c14
+@@ 13 1
+<w10:wrap type="tight"/>
+--- !office = vml-square-12
+
+=== vml-topbottom-12
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-tight-12
+@@ 13 1
+<w10:wrap type="topAndBottom"/>
+--- !office < vml-group-12
+@@ 13 4
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 173.05 85.5 337.05 169.5 /000000
+
+=== vml-topbottom-none
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-square-none
+@@ 13 1
+<w10:wrap type="topAndBottom"/>
+--- !office < vml-group-none
+@@ 13 2
+o path 185.05 97.5 325.05 157.5 8EAADB
+
+=== vml-align-12
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-square-none
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-top:14pt;width:140pt;height:60pt;z-index:251659264;mso-position-horizontal:right;mso-position-horizontal-relative:margin" fillcolor="#8eaadb" strokeweight="12pt">
+--- !office < vml-shadow
+@@ 4 7
+l 93.86 = 323.07 = Comregistroúltimotécnicaseráclienteumaque
+l 106.46 = 318.28 = relatórioprazoatendimentoinformaçãoasemà
+l 119.18 = 306.72 = períododadoscontratoprocedimentoosdeé
+l 131.78 = 319.01 = empresasegurançaoperaçãonãodocumentoo
+l 144.38 = 305.52 = análiseserviçoáreaexecuçãoprocessopara
+l 157.1 = 327.14 = qualidadeaprovaçãogestãocontroleresponsável
+l 169.7 = 348.15 = conformecomregistroúltimotécnicaseráclienteuma
+@@ 16 2
+o path 364 97.5 504 157.5 8EAADB
+o path 352 85.5 516 169.5 /000000
+
+=== vml-align-page-12
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-align-12
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;width:140pt;height:60pt;z-index:251659264;mso-position-vertical:bottom;mso-position-vertical-relative:margin;mso-position-horizontal:left;mso-position-horizontal-relative:margin" fillcolor="#8eaadb" strokeweight="12pt">
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 106.46 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 119.18 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 131.78 = 484 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 144.38 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 157.1 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 169.7 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 182.42 = 258.97 = responsávelconformecomregistro.
+l 195.02 = 141.25 = DepoisHxg
+o path 91.05 705.05 231.05 765.05 8EAADB
+o path 79.05 693.05 243.05 777.05 /000000
+
+=== vml-oval-12
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-align-page-12
+@@ 12 1
+<v:oval id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight="12pt">
+@@ 14 1
+</v:oval>
+--- !office = vml-square-12
+
+=== vml-shadow-alpha
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-align-page-12
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight="1pt">
+<v:shadow on="t" color="#000" opacity=".5" offset="6pt,6pt"/>
+--- !office < vml-shadow
+@@ 5 6
+l 106.46 = 462.12 = informaçãoasemàperíododadoscontrato
+l 119.18 = 461.47 = procedimentoosdeéempresasegurança
+l 131.78 = 504.33 = operaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 460.19 = execuçãoprocessoparaqualidade
+l 157.1 = 490.16 = aprovaçãogestãocontroleresponsávelconforme
+l 169.7 = 490.86 = comregistroúltimotécnicaseráclienteuma
+@@ 16 1
+o path 191.05 103.5 331.05 163.5 000000%128
+@@ 18 0
+o path 184.05 96.5 326.05 158.5 /000000
+
+=== vml-shadow-default
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-alpha
+@@ 13 1
+<v:shadow on="t"/>
+--- !office < vml-square-none
+@@ 5 5
+l 106.46 = 458.4 = informaçãoasemàperíododadoscontrato
+l 119.18 = 506.77 = procedimentoosdeéempresasegurançaoperação
+l 131.78 = 484.09 = nãodocumentooanáliseserviçoáreaexecução
+l 144.38 = 474.41 = processoparaqualidadeaprovaçãogestão
+l 157.1 = 507.93 = controleresponsávelconformecomregistro
+@@ 15 0
+o path 187.05 99.5 327.05 159.5 808080
+@@ 16 0
+o path 184.05 96.5 326.05 158.5 /000000
+
+=== vml-shadow-line
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-default
+@@ 12 2
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight="6pt">
+<v:shadow on="t" color="#c00000" offset="-10pt,-10pt"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 509.22 = Comregistroúltimotécnicaseráclienteumaque
+l 106.46 = 496.95 = relatórioprazoatendimentoinformaçãoasemà
+l 119.18 = 485.45 = períododadoscontratoprocedimentoosdeé
+l 131.78 = 458.55 = empresasegurançaoperaçãonão
+l 144.38 = 484.81 = documentooanáliseserviçoáreaexecução
+l 157.1 = 475.13 = processoparaqualidadeaprovaçãogestão
+l 169.7 = 508.65 = controleresponsávelconformecomregistro
+l 182.42 = 493.8 = últimotécnicaseráclienteumaquerelatórioprazoatendimentoinformaçãoasemà
+l 195.02 = 477.24 = períododadoscontratoprocedimentoosdeéempresasegurançaoperaçãonão
+l 207.62 = 477.54 = documentooanáliseserviçoáreaexecuçãoprocessoparaqualidadeaprovação
+l 220.34 = 337.16 = gestãocontroleresponsávelconformecomregistro.
+l 232.94 = 141.25 = DepoisHxg
+o path 175.05 87.5 315.05 147.5 C00000
+o path 169.05 81.5 321.05 153.5 /C00000
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 179.05 91.5 331.05 163.5 /000000
+
+=== vml-shadow-nofill
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-line
+@@ 12 2
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" filled="f" strokeweight="2pt">
+<v:shadow on="t" color="#c00000" offset="6pt,6pt"/>
+--- !office < vml-shadow-alpha
+@@ 5 6
+l 106.46 = 463.56 = informaçãoasemàperíododadoscontrato
+l 119.18 = 462.91 = procedimentoosdeéempresasegurança
+l 131.78 = 505.77 = operaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 461.63 = execuçãoprocessoparaqualidade
+l 157.1 = 491.6 = aprovaçãogestãocontroleresponsávelconforme
+l 169.7 = 492.3 = comregistroúltimotécnicaseráclienteuma
+@@ 16 3
+o path 189.05 101.5 333.05 165.5 /C00000
+o path 183.05 95.5 327.05 159.5 /000000
+
+=== vml-shadow-tb-1
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-default
+@@ 13 2
+<v:shadow on="t" color="#c00000" offset="8pt,8pt"/>
+<w10:wrap type="topAndBottom"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 175.58 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 188.18 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 200.9 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 213.5 = 472.39 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 226.22 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 238.82 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 251.54 = 258.97 = responsávelconformecomregistro.
+l 264.17 = 141.25 = DepoisHxg
+o path 193.05 105.5 333.05 165.5 C00000
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 184.05 96.5 326.05 158.5 /000000
+
+=== vml-shadow-tb-3
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-tb-1
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight="3pt">
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 177.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 190.46 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 203.18 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 215.78 = 484 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 228.38 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 241.1 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 253.7 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 266.45 = 258.97 = responsávelconformecomregistro.
+l 279.05 = 141.25 = DepoisHxg
+o path 193.05 105.5 333.05 165.5 C00000
+o path 190.05 102.5 336.05 168.5 /C00000
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 182.05 94.5 328.05 160.5 /000000
+
+=== vml-shadow-w1_25
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-tb-3
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight="1.25pt">
+@@ 14 1
+<w10:wrap type="square"/>
+--- !office < vml-shadow-alpha
+@@ 5 6
+l 106.46 = 464.4 = informaçãoasemàperíododadoscontrato
+l 119.18 = 463.75 = procedimentoosdeéempresasegurança
+l 131.78 = 506.61 = operaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 462.47 = execuçãoprocessoparaqualidade
+l 157.1 = 492.44 = aprovaçãogestãocontroleresponsávelconforme
+l 169.7 = 493.14 = comregistroúltimotécnicaseráclienteuma
+@@ 16 1
+o path 193.05 105.5 333.05 165.5 C00000
+@@ 18 1
+o path 183.8 96.25 326.3 158.75 /000000
+
+=== vml-shadow-w1_5
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-w1_25
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight="1.5pt">
+--- !office < vml-shadow-w1_25
+@@ 5 6
+l 106.46 = 465.12 = informaçãoasemàperíododadoscontrato
+l 119.18 = 464.47 = procedimentoosdeéempresasegurança
+l 131.78 = 507.33 = operaçãonãodocumentooanáliseserviçoárea
+l 144.38 = 463.19 = execuçãoprocessoparaqualidade
+l 157.1 = 493.16 = aprovaçãogestãocontroleresponsávelconforme
+l 169.7 = 493.86 = comregistroúltimotécnicaseráclienteuma
+@@ 17 0
+o path 191.55 104 334.55 167 /C00000
+@@ 18 1
+o path 183.55 96 326.55 159 /000000
+
+=== vml-shadow-w2
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-w1_5
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight="2pt">
+--- !office < vml-shadow-w1_5
+@@ 17 1
+o path 191.05 103.5 335.05 167.5 /C00000
+@@ 19 1
+o path 183.05 95.5 327.05 159.5 /000000
+
+=== vml-shadow-w3
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-tb-3
+@@ 14 1
+<w10:wrap type="square"/>
+--- !office < vml-square-12
+@@ 4 7
+l 93.86 = 494.58 = Comregistroúltimotécnicaseráclienteuma
+l 106.46 = 506.71 = querelatórioprazoatendimentoinformaçãoas
+l 119.18 = 500.73 = emàperíododadoscontratoprocedimentoos
+l 131.78 = 465.27 = deéempresasegurançaoperaçãonão
+l 144.38 = 491.53 = documentooanáliseserviçoáreaexecução
+l 157.1 = 481.85 = processoparaqualidadeaprovaçãogestão
+l 169.7 = 475.21 = controleresponsávelconformecom
+@@ 16 0
+o path 193.05 105.5 333.05 165.5 C00000
+o path 190.05 102.5 336.05 168.5 /C00000
+@@ 17 1
+o path 182.05 94.5 328.05 160.5 /000000
+
+=== vml-square-h0
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-w3
+@@ 12 2
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:48.7pt;z-index:251659264" fillcolor="#8eaadb" stroked="f">
+--- !office < vml-square-none
+@@ 9 5
+l 157.1 = 474.08 = controleresponsávelconformecomregistroúltimotécnicaseráclienteumaque
+l 169.7 = 504.04 = relatórioprazoatendimentoinformaçãoasemàperíododadoscontratoprocedimento
+l 182.42 = 509.17 = osdeéempresasegurançaoperaçãonãodocumentooanáliseserviçoáreaexecução
+l 195.02 = 472.85 = processoparaqualidadeaprovaçãogestãocontroleresponsávelconformecom
+l 207.62 = 123.9 = registro.
+@@ 15 1
+o path 185.05 97.5 325.05 146.2 8EAADB
+
+=== vml-square-h1
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-square-h0
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:48.95pt;z-index:251659264" fillcolor="#8eaadb" stroked="f">
+--- !office < vml-square-h0
+@@ 15 1
+o path 185.05 97.5 325.05 146.45 8EAADB
+
+=== vml-square-h2
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-square-h1
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:49.2pt;z-index:251659264" fillcolor="#8eaadb" stroked="f">
+--- !office < vml-square-h1
+@@ 15 1
+o path 185.05 97.5 325.05 146.7 8EAADB
+
+=== vml-square-h3
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-square-h2
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:49.45pt;z-index:251659264" fillcolor="#8eaadb" stroked="f">
+--- !office < vml-square-none
+@@ 15 1
+o path 185.05 97.5 325.05 146.95 8EAADB
+
+=== vml-square-h4
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-square-h3
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:49.7pt;z-index:251659264" fillcolor="#8eaadb" stroked="f">
+--- !office < vml-square-h3
+@@ 15 1
+o path 185.05 97.5 325.05 147.2 8EAADB
+
+=== vml-topbottom-w1
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-tb-1
+@@ 13 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 93.86 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 168.86 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 181.46 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 194.18 = 483.97 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 206.78 = 472.39 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 219.38 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 232.1 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 244.7 = 258.97 = responsávelconformecomregistro.
+l 257.42 = 141.25 = DepoisHxg
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 184.05 96.5 326.05 158.5 /000000
+
+=== vml-topbottom-w1_5
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-w1_5
+@@ 13 2
+<w10:wrap type="topAndBottom"/>
+--- !office < vml-topbottom-w1
+@@ 14 1
+o path 183.55 96 326.55 159 /000000
+
+=== vml-topbottom-w2
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-w2
+@@ 13 2
+<w10:wrap type="topAndBottom"/>
+--- !office < vml-topbottom-w1_5
+@@ 14 1
+o path 183.05 95.5 327.05 159.5 /000000
+
+=== vml-topbottom-w3
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-shadow-tb-3
+@@ 13 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 135.25 11.04 AntesHxg
+l 169.58 = 460.06 = Comregistroúltimotécnicaseráclienteumaquerelatórioprazoatendimento
+l 182.18 = 506.58 = informaçãoasemàperíododadoscontratoprocedimentoosdeéempresasegurança
+l 194.9 = 493.21 = operaçãonãodocumentooanáliseserviçoáreaexecuçãoprocessoparaqualidade
+l 207.5 = 484 = aprovaçãogestãocontroleresponsávelconformecomregistroúltimotécnicaserá
+l 220.22 = 472.35 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàperíododados
+l 232.82 = 508.51 = contratoprocedimentoosdeéempresasegurançaoperaçãonãodocumentooanálise
+l 245.54 = 451.02 = serviçoáreaexecuçãoprocessoparaqualidadeaprovaçãogestãocontrole
+l 258.14 = 258.97 = responsávelconformecomregistro.
+l 270.77 = 141.25 = DepoisHxg
+o path 185.05 97.5 325.05 157.5 8EAADB
+o path 182.05 94.5 328.05 160.5 /000000
+
+=== vml-topbottom-w_25
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-topbottom-w3
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight=".25pt">
+--- !office < vml-topbottom-w2
+@@ 14 1
+o path 184.8 97.25 325.3 157.75 /000000
+
+=== vml-topbottom-w_75
+--- word/media/image1.png = ee-cell-square
+--- [Content_Types].xml = @[Content_Types].xml-1
+--- _rels/.rels = @.rels-1
+--- word/_rels/document.xml.rels = @document.xml.rels-2
+--- word/styles.xml = @styles.xml-1
+--- word/settings.xml = @settings.xml-1
+--- word/document.xml < vml-topbottom-w_25
+@@ 12 1
+<v:rect id="_x0000_s1027" style="position:absolute;margin-left:100pt;margin-top:14pt;width:140pt;height:60pt;z-index:251659264" fillcolor="#8eaadb" strokeweight=".75pt">
+--- !office < vml-topbottom-w_25
+@@ 14 1
+o path 184.3 96.75 325.8 158.25 /000000

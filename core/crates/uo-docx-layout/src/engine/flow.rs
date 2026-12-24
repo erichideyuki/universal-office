@@ -1469,7 +1469,10 @@ impl Engine {
                 // paragraph's objects keep measuring from where it began (oracle ftanchor); pushed past
                 // the page foot, from there (corpus t20)
                 let cur = self.cur_ix()?;
-                if anchor_at.ps != cur || self.y <= anchor_at.top + 0.5 || self.y > self.cur_ps()?.body_bottom {
+                // (not moved at all: the reference of the objects, the end of the previous paragraph's "after", holds too —
+                // corpus anchorbefore)
+                let moved = cx.opts.ts_drawings || (self.y - anchor_at.top).abs() > 0.5 || !js_eq(self.col_frame()?.x, anchor_at.x);
+                if anchor_at.ps != cur || (moved && (self.y <= anchor_at.top + 0.5 || self.y > self.cur_ps()?.body_bottom)) {
                     anchor_at = self.anchor_here(None)?;
                 }
             }

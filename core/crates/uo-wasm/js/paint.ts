@@ -729,6 +729,13 @@ export function paintShape(ctx: Ctx2D, p: PaintPage, index: number, it: ShapeIte
     ctx.fillStyle = fill;
     for (const pt of parts) if (pt.fill) fillPart(pt);
   }
+  // the darker and lighter faces of a preset (geom.rs `ShapePart::shade`)
+  for (const pt of parts) {
+    if (!pt.fill || !pt.shade || !(fill || it.grad || it.pattern || it.blip)) continue;
+    ctx.globalAlpha = base * (st.fillAlpha ?? 1) * Math.min(1, Math.abs(pt.shade));
+    ctx.fillStyle = pt.shade < 0 ? '#000000' : '#FFFFFF';
+    fillPart(pt);
+  }
   if (stroke) {
     ctx.globalAlpha = base * (st.lineAlpha ?? 1);
     for (const pt of parts) if (pt.stroke) strokePart(pt);

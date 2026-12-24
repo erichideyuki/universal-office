@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === vm-gradient
-@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -74,7 +73,6 @@ o path 185.05 90.85 325.05 150.85 FFFFFF
 o path 184.3 90.1 325.8 151.6 /000000
 
 === vm-group
-@ why engine: the paragraph after a VML group with square wrap starts 0.8 pt lower
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -176,7 +174,6 @@ l 242.18 = 142.72 = Fimdoteste.
 o path 93.55 99.35 386.55 102.35 /C00000
 
 === vm-path
-@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -198,7 +195,6 @@ o path 185.05 90.85 325.05 150.85 C5E0B3
 o path 183.02 89.79 327.08 151.6 /000000
 
 === vm-rect-nofill
-@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -219,7 +215,6 @@ l 153.74 = 473.89 = avesquevoltam.Obarcoazulcruzaolagodevagar
 @@ 16 2
 
 === vm-rect
-@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -234,7 +229,6 @@ o path 185.05 90.85 325.05 150.85 FFE599
 o path 183.05 88.85 327.05 152.85 /7F6000
 
 === vm-textbox-fit
-@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -259,7 +253,6 @@ o path 185.05 90.85 325.05 121.05 FFFFFF
 o path 184.55 90.35 325.55 121.55 /000000
 
 === vm-textbox
-@ why engine: a VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

@@ -169,7 +169,6 @@ o path 329.5 = 480.5 330.5 =
 l 252.26 = 145.53 = conforme.
 
 === lk-id0
-@ why engine: a linked text box with id 0 shows the text that does not fit in the first one; Word shows nothing
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
