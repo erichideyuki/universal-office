@@ -41,6 +41,8 @@ pub struct Line {
     pub y: f64,
     pub len: f64,
     pub size: f64,
+    /// PowerPoint's: a font of the line is slanted by a skewed matrix, whose length the size may be
+    pub slanted: bool,
     /// the colour of each character
     pub paints: Vec<String>,
     /// the [`style`] of each character
@@ -97,6 +99,8 @@ pub struct Record {
     pub pages: Vec<Page>,
     /// the font of each character the run's font lacks, by language and character
     pub faces: BTreeMap<(String, char), String>,
+    /// the fonts the machine of the measurement did not have, or had without these characters
+    pub without: Vec<(String, String)>,
     /// the text of each field of the deck
     pub dates: Vec<Date>,
     /// `links`, `faces` or `dates`: only these were measured
@@ -145,6 +149,7 @@ pub fn parse(text: &str) -> Result<Record, String> {
                 let (lang, family) = (word(0)?, word(2)?.replace('_', " "));
                 r.faces.extend(word(1)?.chars().map(|c| ((lang.to_owned(), c), family.clone())));
             }
+            "without" => r.without.push((word(0)?.replace('_', " "), f.get(1).copied().unwrap_or_default().to_owned())),
             "n" => {
                 fonts.insert(word(0)?, word(1)?);
             }
@@ -174,6 +179,10 @@ pub fn parse(text: &str) -> Result<Record, String> {
                     "t" | "r" => {
                         let k = usize::from(kind == "r");
                         let text = word(k + 6)?.to_owned();
+                        let slanted = word(k + 5)?
+                            .split(',')
+                            .filter_map(|n| fonts.get(n.split('*').next().unwrap_or(n)))
+                            .any(|f| f.split_once(',').is_some_and(|(_, how)| how.contains("Italic")));
                         let paints = per_char(word(k + 4)?, text.chars().count());
                         let styles = per_char(word(k + 5)?, text.chars().count());
                         let styles =
@@ -186,6 +195,7 @@ pub fn parse(text: &str) -> Result<Record, String> {
                             y,
                             len,
                             size: num(k + 3)?,
+                            slanted,
                             paints,
                             styles,
                             text,
@@ -405,6 +415,7 @@ pub fn group(glyphs: Vec<Glyph>, w: f64, h: f64) -> Vec<Line> {
             y: l.u.0 * d + l.v * c,
             len: l.u.1 - l.u.0,
             size: l.size,
+            slanted: false,
             paints,
             styles,
             at: at.collect(),

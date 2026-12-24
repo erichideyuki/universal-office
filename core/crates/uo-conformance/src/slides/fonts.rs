@@ -236,8 +236,9 @@ impl Open {
     }
 
     /// A source that only tells which fonts are asked for.
-    pub fn probe(&self) -> Probe {
+    pub fn probe(&self, without: &[(String, String)]) -> Probe {
         Probe {
+            without: without.to_vec(),
             run: self.set.face("liberation sans", false, false).and_then(|f| ascii(&f)),
             asked: Mutex::default(),
             tried: Mutex::default(),
@@ -425,6 +426,12 @@ fn stand_in(base: &Face, map: &Map, v: Option<&Vertical>, twin: bool, w: &Widths
         .chain(w.em.contains_key(&'\u{e33}').then_some(['\u{e4d}', '\u{e32}']).into_iter().flatten());
     let mut new: BTreeMap<char, i16> = parts.map(|c| (c, if is_mark(c) { 0 } else { 500 })).collect();
     new.extend(w.em.iter().filter(|(c, _)| **c != '\u{2423}').map(|(c, w)| (*c, *w)));
+    // a mark over a letter of Thai or Lao that the record has no advance for (PowerPoint's file has some with their letter) has none
+    for (letters, marks) in [('\u{e01}'..='\u{e30}', '\u{e31}'..='\u{e4e}'), ('\u{e81}'..='\u{eb0}', '\u{eb1}'..='\u{ece}')] {
+        if w.em.keys().any(|c| letters.contains(c)) {
+            marks.filter(|c| is_mark(*c)).for_each(|c| _ = new.entry(c).or_insert(0));
+        }
+    }
     new.retain(|c, _| !map.contains_key(&u32::from(*c)));
     let advances: Vec<u16> = new.values().copied().chain(w.syllables.iter().map(|s| s.1)).map(units).collect();
     let own = usize::from(base.num_glyphs());
@@ -558,6 +565,9 @@ impl FontSource for Fonts<'_> {
 /// PowerPoint's place. Every font named is one with the latin letters only and its own PANOSE (serif or not).
 pub struct Probe {
     run: Option<Vec<u8>>,
+    /// the record's `without`: Office loads the fonts it has in the cloud only for a run that names them, so a font without
+    /// characters here is passed over as a fallback, not as the font of the run's slot
+    without: Vec<(String, String)>,
     /// the first family for a character, by language and character
     asked: Mutex<BTreeMap<(String, char), String>>,
     /// the families asked for since the last character: the faces of a complex script are tried before the fallback
@@ -622,7 +632,17 @@ impl FontSource for Probe {
         let own = RUNS.iter().find(|r| primary.metrics().panose == Some(r.1)).map_or("", |r| r.0);
         let see = |family: &str, bold: bool, italic: bool| self.face_known(family, bold, italic);
         let _ = powerpoint_chain(&see, cp, bold, italic, primary, ctx);
-        let first = std::mem::take(&mut *self.tried.lock().unwrap()).into_iter().find(|f| !f.eq_ignore_ascii_case(own));
+        let script = uo_fonts::catalog::script_fallbacks::script_of(cp);
+        let first = std::mem::take(&mut *self.tried.lock().unwrap()).into_iter().find(|f| {
+            let named = uo_dml_render::text::fallback::slot_face(cp, ctx).is_some_and(|s| super::english(s) == super::english(f));
+            let lacks = |(family, chars): &(String, String)| {
+                // the font asked for next is the stand-in this product has for it
+                let ours = script.and_then(|s| uo_fonts::catalog::script_substitute_for(&family.to_lowercase(), s));
+                (family == super::english(f) || ours == Some(f.as_str()))
+                    && if chars.is_empty() { !named } else { char::from_u32(cp).is_some_and(|c| chars.contains(c)) }
+            };
+            !f.eq_ignore_ascii_case(own) && !self.without.iter().any(lacks)
+        });
         if let (Some(family), Some(ch)) = (first, char::from_u32(cp)) {
             self.asked.lock().unwrap().entry((ctx.lang.unwrap_or_default().to_owned(), ch)).or_insert(family);
         }
