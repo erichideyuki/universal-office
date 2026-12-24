@@ -20,7 +20,7 @@ use super::metafile::recolor_metafile;
 use super::oa::{OaShape, Rect, bool_prop, bool_prop_opt, fixed, prop, sprop};
 use super::rd::{Rec, RecRead, children, i16_at, i32_at, read_rec, rt, u16_at, u32_at, utf16, utf16_units};
 use super::reader::PptDocument;
-use super::roundtrip::{XNode, XmlElement, metro_diagram, metro_text_body, metro_visual, parse_xml, serialize_xml};
+use super::roundtrip::{XNode, XmlElement, metro_diagram, metro_text_body, metro_text_box, metro_visual, parse_xml, serialize_xml};
 use super::text::{TextBlock, read_client_textbox, read_style_text_prop9};
 use super::textconv::{TextHost, emu, hex3, paragraphs_xml};
 use super::xmlw::{V, XML_DECL, b, el, esc_attr, esc_text, n, no, ns, nz, s, so};
@@ -1046,7 +1046,7 @@ fn geometry_xml(sh: &OaShape<'_>, xf: Option<&Xf>) -> (String, bool) {
 // ───────────────────────────── text ─────────────────────────────
 
 /// `<a:bodyPr>` from the text properties of the FOPT.
-fn body_pr_xml(sh: &OaShape<'_>) -> String {
+fn body_pr_xml(sh: &OaShape<'_>, ts: bool) -> String {
     let props = &sh.props;
     let (anchor, anchor_ctr) = match prop(props, 0x87).unwrap_or(0) {
         1 => ("ctr", false),
@@ -1060,7 +1060,10 @@ fn body_pr_xml(sh: &OaShape<'_>) -> String {
         _ => ("t", false),
     };
     let flow = prop(props, 0x88).unwrap_or(0);
-    let vert = if flow == 1 || flow == 3 || flow == 5 {
+    let vert = if flow == 1 && !ts {
+        // msotxflTtoBA: East Asian letters stand upright (the twin of pb-texto-2)
+        s("eaVert")
+    } else if flow == 1 || flow == 3 || flow == 5 {
         s("vert")
     } else if flow == 2 {
         s("vert270")
@@ -1836,6 +1839,24 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
         return Ok(frame);
     }
 
+    // a text box the binary has no properties for (columns): PowerPoint writes its picture, and the shape itself beside it
+    if !pc.conv.ts_ppt_charts
+        && pc.conv.use_round_trip
+        && ph.is_none()
+        && pib.is_some()
+        && let Some(root) = pc.conv.rt.metro_shape(sh.props.get(0x3a9).and_then(|p| p.complex))
+        && let Some((own, tx)) = metro_text_box(&root)
+    {
+        // the picture has a margin around the shape, and the outline of a picture: nothing of it is the shape's
+        let sp_pr = if in_group {
+            let v = visual_parts(sh, pc, &mut xf, VisKind::Shape, in_group);
+            el("p:spPr", vec![], &(xfrm_xml(&xf, "a:xfrm", "") + &v.geom + &v.fill + &v.line + &v.effects))
+        } else {
+            own
+        };
+        return Ok(el("p:sp", vec![], &(el("p:nvSpPr", vec![], &(c_nv_pr + "<p:cNvSpPr txBox=\"1\"/>" + &ph_xml(None))) + &sp_pr + &tx)));
+    }
+
     // picture (PictureFrame or any shape with a pib)
     if let Some(pib) = pib {
         let rid = match recolor_rel(sh, pc, pib)? {
@@ -1921,7 +1942,7 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
                     let mut h: Option<&mut dyn TextHost> = Some(&mut host);
                     paragraphs_xml(bk, &pc.text, &mut h)
                 };
-                el("p:txBody", vec![], &(body_pr_xml(sh) + "<a:lstStyle/>" + &paras))
+                el("p:txBody", vec![], &(body_pr_xml(sh, pc.conv.ts_ppt_charts) + "<a:lstStyle/>" + &paras))
             }
         };
     }
