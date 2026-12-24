@@ -1926,3 +1926,12 @@ upper case; `-0` as `0`. Spaces and parentheses stay. A formula of the file that
 - A function used as a value has as many parameters as it requires: GROUPBY and PIVOTBY pass the total to PERCENTOF.
 - Left: `='TRUE'!A1` is `=TRUE!A1` in the Portuguese bar (the quotes follow the language); names of the workbook keep the case
   they were typed in.
+
+## Values that differed from Excel (2026-12, `calc/bank`, `calc/rates`, `sheet/open`)
+
+- `EngineOptions::write_zero`: a formula of the file without a stored value is written even when its result is 0 (Excel shows 0).
+  Off by default, as the captures; uo-xlsx turns it on under Excel's rules.
+- COUPDAYBS, COUPDAYSNC and COUPNUM of a settlement on day 0 (bases 1 to 3), and COUPPCD never under 0 (`of_day_0`).
+- CEILING.MATH, FLOOR.MATH, CEILING.PRECISE, ISO.CEILING and FLOOR.PRECISE: only an OMITTED significance is 1; a reference to an
+  empty cell is 0, and the result 0.
+- `tests/a4.rs` `DIVERGENCES` lists the captured calls of the TS that these change.

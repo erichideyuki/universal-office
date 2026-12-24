@@ -112,7 +112,9 @@ pub fn num_args(a: &CallArgs<'_>, ctx: &dyn FnContext, s: &NumSpec) -> Result<Nu
     let mut xs = Nums::new();
     for i in 0..s.max {
         let mut v = super::scalar(a, i);
-        if matches!(v, Some(Scalar::Empty)) && s.empty_is_default && s.default_at(i).is_some() {
+        // `=CEILING.MATH(2.5,)` takes the default; an empty cell there is 0 (Excel, `calc/math/CEILING.MATH`)
+        let omitted = matches!(v, Some(Scalar::Empty)) && a.is_omitted(u32::try_from(i).unwrap_or(u32::MAX));
+        if omitted && s.empty_is_default && s.default_at(i).is_some() {
             v = None;
         }
         match v {

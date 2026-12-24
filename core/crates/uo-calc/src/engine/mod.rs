@@ -211,6 +211,9 @@ pub struct EngineOptions {
     /// iteration off, the cycles and every formula that reads one (transitively, as last calculated) keep their values,
     /// a formula entered into that state showing 0. `false` (the default here) = the frozen TS.
     pub excel_circular: bool,
+    /// Writes the 0 of a formula the file has no value for (Excel shows it; the frozen TS leaves the cell without a value
+    /// until its result is another one).
+    pub write_zero: bool,
 }
 
 impl EngineOptions {
@@ -223,6 +226,7 @@ impl EngineOptions {
             file_name: None,
             trace: false,
             excel_circular: false,
+            write_zero: false,
         }
     }
 }
@@ -442,6 +446,8 @@ pub(crate) struct Graph {
     pub circular: Vec<u32>,
     /// [`EngineOptions::excel_circular`].
     pub excel_circular: bool,
+    /// [`EngineOptions::write_zero`].
+    pub write_zero: bool,
     /// Excel's rules with iteration off: the formulas left uncalculated by a circular reference (its members and what
     /// reads them), kept across calculations until one evaluates without reading another.
     pub frozen: std::collections::HashSet<u32>,
@@ -521,6 +527,7 @@ impl Engine {
         g.date1904 = store.date1904;
         g.ignore_cache = opts.ignore_cache;
         g.excel_circular = opts.excel_circular;
+        g.write_zero = opts.write_zero;
         g.dyn_cm = input.dynamic_cm.clone();
         g.next_seq = 1;
         if input.calc.iterate {

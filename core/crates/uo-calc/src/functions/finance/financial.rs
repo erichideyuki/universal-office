@@ -1090,23 +1090,29 @@ fn coup_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext, f: fn(&Bond) -> Option<f64
     })
 }
 
+/// Settlement on day 0, an empty cell (measured with basis 1, `calc/fin/COUP…` of the conformance corpus): the coupon before
+/// the calendar counts as day 0 too, the days are plain differences, and the coupons are not counted.
+fn of_day_0(b: &Bond) -> bool {
+    b.settle < 1.0 && b.basis != 0.0 && b.basis != 4.0
+}
+
 fn coupdaybs(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    coup_fn(a, ctx, coup_day_bs)
+    coup_fn(a, ctx, |b| if of_day_0(b) { Some(b.settle) } else { coup_day_bs(b) })
 }
 fn coupdays(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     coup_fn(a, ctx, coup_days)
 }
 fn coupdaysnc(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    coup_fn(a, ctx, coup_days_nc)
+    coup_fn(a, ctx, |b| if of_day_0(b) { Some(coup_ncd(b)? - b.settle) } else { coup_days_nc(b) })
 }
 fn coupncd(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     coup_fn(a, ctx, coup_ncd)
 }
 fn coupnum(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    coup_fn(a, ctx, coup_num)
+    coup_fn(a, ctx, |b| if of_day_0(b) { None } else { coup_num(b) })
 }
 fn couppcd(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    coup_fn(a, ctx, coup_pcd)
+    coup_fn(a, ctx, |b| Some(max(0.0, coup_pcd(b)?)))
 }
 
 /// The coupon data of `priceOf`/`durationOf`: E (`coupDays`), N (`coupNum`), A (`coupDayBs`), computed once per call

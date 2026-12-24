@@ -26,11 +26,7 @@ calc/eng/IMTAN	15=1
 calc/entry/rewrite	79:local=2
 calc/fin	documents=55 in-part=11
 calc/fin/ACCRINT	5=13 5:text=5
-calc/fin/COUPDAYBS	224=15 224:text=2
 calc/fin/COUPDAYS	224=13 224:text=1 72=14 72:text=1
-calc/fin/COUPDAYSNC	224=13 224:text=1
-calc/fin/COUPNUM	224=16 224:text=5
-calc/fin/COUPPCD	224=15 224:text=3
 calc/fin/CUMIPMT	16=1
 calc/fin/CUMPRINC	1=1 7=1
 calc/fin/DURATION	18=1 29=1
@@ -66,17 +62,13 @@ calc/locale	documents=5
 calc/locale/syntax	fn-single:shown=1 ref-at:shown=1
 calc/lookup	documents=13 in-part=1
 calc/math	documents=76
-calc/math/CEILING.MATH	27=15 27:text=1
-calc/math/CEILING.PRECISE	15=15 15:text=1
 calc/math/COMBIN	13=1
 calc/math/COMBINA	11=1
 calc/math/EXP	31:text=5 33:text=7
-calc/math/FLOOR.MATH	27=15 27:text=1
-calc/math/FLOOR.PRECISE	15=15 15:text=1
-calc/math/ISO.CEILING	15=15 15:text=1
 calc/math/MINVERSE	13=1
 calc/math/MULTINOMIAL	10=2 13=3 25=1 9=2
 calc/numfmt	documents=9
+calc/rates/XIRR	1=8 10=8 11=8 12=8 13=7 14=8 15=8 16=8 17=8 18=8 19=8 2=8 20=7 21=8 22=8 23=8 24=8 25=7 26=16 26:text=5 27=8 28=8 29=8 3=8 30=7 31=8 32=7 33=7 34=8 35=7 36=8 37=7 38=8 39=8 4=8 40=8 5=8 6=8 7=8 8=8 9=8
 calc/stat	documents=56 in-part=2
 calc/stat-dist	documents=70
 calc/stat-dist/BETA.DIST	0d001_0d5_8_false=1 0d001_1_8_true=1 0d001_2d5_0d5_false=1 0d001_2d5_2_false=1 0d001_2d5_8_false=1 0d001_30_0d5_false=2 0d001_30_0d5_true=2 0d001_30_2_false=2 0d001_30_2_true=2 0d001_30_8_false=2 0d001_30_8_true=1 0d2_0d5_8_false=1 0d2_2d5_2_true=1 0d2_2d5_8_false=1 0d2_30_0d5_true=1 0d2_30_2_false=1 0d2_30_2_true=1 0d2_30_8_false=1 0d2_30_8_true=1 0d5_1_0d5_false=1 0d5_1_0d5_true=1 0d5_30_0d5_true=1 0d5_30_2_false=1 0d5_30_8_false=1 0d8_0d5_2_true=1 0d8_0d5_8_false=1 0d8_30_2_true=1 0d8_30_8_false=1 0d999_0d5_0d5_true=1 0d999_1_8_false=1 0d999_2d5_0d5_true=1 0d999_2d5_2_false=1

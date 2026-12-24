@@ -415,7 +415,7 @@ impl<H: LegacyHost + ?Sized> Shape<'_, H> {
                 Node::Arr { rows, cols, .. } if rows > 1 || cols > 1 => return true,
                 Node::Paren(e) | Node::Unary { e, .. } => st.push((e, false)),
                 Node::Bin { a, b, .. } => st.extend([(a, false), (b, false)]),
-                Node::Fn { name, .. } if matches!(name, FnName::Known(ix) if NO_ARRAY_PROPAGATION.contains(&ix.entry().name)) => {}
+                Node::Fn { name: FnName::Known(ix), .. } if NO_ARRAY_PROPAGATION.contains(&ix.entry().name) => {}
                 Node::Fn { .. } if direct => return true,
                 Node::Fn { name, args, .. } => {
                     let info = class_of(self.ast, name);
