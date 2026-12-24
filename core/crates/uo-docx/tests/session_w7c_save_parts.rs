@@ -147,11 +147,19 @@ fn table_style_cycle(mut s: Session, ts: bool) {
 #[cfg(feature = "odf")]
 #[test]
 fn odt_table_style_is_written_and_undone_with_the_table() {
-    for ts in [false, true] {
-        let s = Session::open_odt(&odt(), opts(ts), Box::new(FixedEnv::default())).unwrap();
-        assert!(s.package_is_scratch());
-        table_style_cycle(s, ts);
-    }
+    let mut cx = Cx::new();
+    let mut s = Session::open_odt(&odt(), OpenOptions::default(), Box::new(FixedEnv::default())).unwrap();
+    // the sheet is the one of the document, as in a .docx
+    let own = style_ids(&saved(&mut s));
+    assert!(own.len() > 2, "the styles of the .odt: {own:?}");
+    insert_table(&mut s, &mut cx, 2.0, 2.0);
+    let a = saved(&mut s);
+    assert_eq!(tbl_styles(&a).len(), 1);
+    styles_defined(&a);
+    s.undo(&mut cx.cx());
+    let b = saved(&mut s);
+    assert!(tbl_styles(&b).is_empty());
+    assert_eq!(style_ids(&b), own, "the undone table's style is not in the file");
 }
 
 #[test]
@@ -165,11 +173,11 @@ fn docx_without_styles_part_gets_the_table_style() {
     }
 }
 
-/// An `.odt` saved twice with an undone list between: the second save is from scratch (the TS `this.pkg === null`), so
-/// no numbering part — the TS's and Word's result.
+/// An `.odt` saved twice with an undone list between: its package is the `.docx` it became, and the second save has the parts of
+/// that one again, without the numbering.
 #[cfg(feature = "odf")]
 #[test]
-fn odt_saves_from_an_empty_package() {
+fn odt_saves_over_its_own_package() {
     let mut cx = Cx::new();
     let mut s = Session::open_odt(&odt(), OpenOptions::default(), Box::new(FixedEnv::default())).unwrap();
     select(&mut s, &mut cx, (0, 0), (0, 3));
@@ -178,7 +186,9 @@ fn odt_saves_from_an_empty_package() {
     assert!(a.numbering.is_some_and(|n| n.contains("<w:num ")), "the list's numbering");
     s.undo(&mut cx.cx());
     let b = saved(&mut s);
-    assert_eq!(b.names, ["[Content_Types].xml", "_rels/.rels", "word/document.xml"], "{:?}", b.names);
+    let own =
+        ["[Content_Types].xml", "_rels/.rels", "word/_rels/document.xml.rels", "word/document.xml", "word/settings.xml", "word/styles.xml"];
+    assert_eq!(b.names, own, "{:?}", b.names);
 }
 
 /// An editable `.docx`: the table style goes into the style sheet (undone with it, as before); a save between the insert

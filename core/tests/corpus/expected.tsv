@@ -229,26 +229,11 @@ calc/text/USDOLLAR	1658:formula=2 1658:local=2
 files/doc	documents=11
 files/formulas	documents=2
 files/odt	documents=12 in-part=12
-files/odt/characters	again.p.style=6 again.sect.page=1 r.highlight=5 r.shd=5
-files/odt/image	again.p.style=4 again.sect.page=1
-files/odt/links	again.p.style=4 again.sect.page=1 field=2
-files/odt/lists	again.p.style=22 again.sect.page=1 p.first=5 p.left=7.5 p.num=5.32
-files/odt/notes	again.p.style=4 again.sect.page=1 again.story=1 again.text=2 story=2 text=5.64
-files/odt/page	again.p.style=2 again.sect.page=1 field=1 sect.page=1 story=2 text=4
-files/odt/paragraphs	again.sect.page=1 p.border-bottom=1.47 p.border-left=1.47 p.border-right=1.47 p.border-top=1.47 p.line=1 p.style=18
-files/odt/styles	again.p.style=3.92 again.sect.page=1 p.keepNext=2 p.outline=2 p.style=3.56 r.color=20
-files/odt/table	again.p.style=14 again.sect.page=1 cell.valign=2 cell.w=8
-files/odt/table-merged	again.p.style=16 again.sect.page=1 cell=1 cell.merge=2 cell.w=14 text=2
-files/odt/text	again.p.style=10 again.sect.page=1 text=1.03
-files/odt/text-box	again.p.style=2 again.sect.page=1 box=1 text=1.07
 files/ppt	documents=10
 files/ppt/lo-stress-shapes	sp.flipV=1 sp.geom=7.29
 files/revisions	documents=64
-files/revisions/join-props-untracked	paragraphs=1.06
-files/revisions/other-del-all	paragraphs=1.31
 files/revisions/size-font	paragraphs=1.07
 files/sweep	documents=3
-files/sweep/word	html:box=100 html:numbering2/ovr-after-virtual=2 html:numbering2/ovr-parent-start=2 html:numbering2/ovr-pending-other=3 html:numbering2/ovr-start5=2 html:numbering2/skip-noref=2 html:numbering2/skip-parent=6 html:numbering2/skip-start10=2 html:wc-lists27/b27-deep-first=2 html:wc-lists27/b27-deep-first-ovr=1 md:box=100 md:nested=100 odt-docx:box=99.23 odt:box=0.9 odt:note=99.25
 files/xls	documents=14 in-part=3
 files/xls/b-book	values=2
 files/xls/biff5-gaps	c.fill=1.14

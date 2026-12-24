@@ -662,7 +662,7 @@ pub unsafe extern "C" fn uo_session_test_ts_save_compat(h: *mut UoWriteSession, 
 /// WordCraft study (fields, B25–B27): the frozen TS's session rules on a handle (bit 0: the table-formula error texts
 /// and ROUND, `OpenOptions::ts_formula_errors`; bit 1: the list words and `w:isLgl` of the outline, TOC sources and
 /// cross-reference items, `OpenOptions::ts_numbering`), for the strict replays of TS captures (`Session::set_ts_wc_fields`;
-/// Word's rules are the default).
+/// Word's rules are the default). Bit 2: its Backspace and Delete (`OpenOptions::ts_editing`).
 ///
 /// # Safety
 /// `h` null or live.
@@ -671,6 +671,7 @@ pub unsafe extern "C" fn uo_session_test_ts_wc_fields(h: *mut UoWriteSession, fl
     // SAFETY: the caller guarantees `h` is null or live.
     let Some(s) = (unsafe { h.as_mut() }) else { return buf(NULL_HANDLE, Vec::new()) };
     s.session.set_ts_wc_fields(flags & 1 != 0, flags & 2 != 0);
+    s.session.set_ts_editing(flags & 4 != 0);
     buf(OK, Vec::new())
 }
 

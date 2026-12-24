@@ -127,7 +127,7 @@ export function bindDocxExport(w) {
       check(o.signal, format);
       const h = this.#live();
       const hasTitle = typeof o.title === 'string';
-      const flags = (o.images === 'omit' ? 1 : 0) | (o.fullDocument === false ? 2 : 0) | (o.compress === false ? 4 : 0) | (hasTitle ? 8 : 0);
+      const flags = (o.images === 'omit' ? 1 : 0) | (o.fullDocument === false ? 2 : 0) | (o.compress === false ? 4 : 0) | (hasTitle ? 8 : 0) | (o.tsLosses ? 16 : 0);
       const [tp, tn] = arg(hasTitle ? enc.encode(o.title) : new Uint8Array(0));
       const now = o.now === undefined ? Date.now() : o.now instanceof Date ? o.now.getTime() : Number(o.now);
       const tz = o.tzOffsetMin ?? -new Date(now).getTimezoneOffset();

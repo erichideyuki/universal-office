@@ -22,7 +22,9 @@ pub fn of_html(html: &str) -> String {
         entities(&rest[..i], &mut out);
         rest = &rest[i..];
         for skip in ["style", "script", "title"] {
-            if rest[1..].starts_with(skip) {
+            // the element itself: `<style:style …>` of an OpenDocument file is not one
+            let after = rest.get(1..).and_then(|r| r.strip_prefix(skip));
+            if after.is_some_and(|a| a.starts_with(['>', ' ', '/'])) {
                 rest = rest.find(&format!("</{skip}")).map_or("", |j| &rest[j..]);
             }
         }
@@ -238,6 +240,8 @@ mod tests {
     #[test]
     fn the_text_of_a_page_is_its_letters() {
         assert_eq!(of_html("<title>x</title><style>p{a:b}</style><p title=\"q\">a &amp; b&#233;<b>c</b> &foo d"), "abécfood");
+        // the styles of an .odt have no text, and hide none
+        assert_eq!(of_html("<style:style a=\"b\"/><text:p>one</text:p><style:x>two</style:x><p>three</p>"), "onetwothree");
         assert_eq!(missing(&["ab".into(), "zz".into()], "xaby"), ["zz"]);
     }
 }

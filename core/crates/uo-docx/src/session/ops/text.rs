@@ -45,6 +45,26 @@ fn len_of(paras: Option<&crate::pvec::PVec<Paragraph>>, i: u32) -> u32 {
     paras.and_then(|p| p.get(i as usize)).map_or(0, |p| u32_of(para_length(p)))
 }
 
+/// Joins a paragraph to the one before as Word does (measured): the text goes on in the format of the first one, unless that
+/// one is empty. What belongs to the mark that stays, the second one's, stays with it: a section break and its revision.
+fn join_with_previous(paras: &mut crate::pvec::PVec<crate::model::Paragraph>, para: u32) -> crate::session::text::OpResult<DocPosition> {
+    let first = (para as usize).checked_sub(1).and_then(|i| paras.get(i)).filter(|p| para_length(p) > 0);
+    let kept = first.map(|p| (p.props.clone(), p.ppr.clone(), p.ppr_edited));
+    let pos = guarded::merge_with_previous(paras, para)?;
+    if let (Some((props, ppr, edited)), Some(p)) = (kept, paras.make_mut(pos.para as usize)) {
+        let mark = std::mem::replace(&mut p.props, props);
+        if mark.section_break.is_some() || mark.mark_ins.is_some() || mark.mark_del.is_some() {
+            let own = std::sync::Arc::make_mut(&mut p.props);
+            own.section_break.clone_from(&mark.section_break);
+            own.mark_ins.clone_from(&mark.mark_ins);
+            own.mark_del.clone_from(&mark.mark_del);
+        }
+        p.ppr = ppr;
+        p.ppr_edited = edited;
+    }
+    Ok(pos)
+}
+
 impl Session {
     /// `hasSelection()`.
     #[must_use]
@@ -310,8 +330,12 @@ impl Session {
         if self.opts.tracking && !self.has_selection() {
             return self.tracked_key(false);
         }
+        let word = !self.opts.ts_editing;
         self.begin_step(false, &[]);
         if self.has_selection() {
+            if word {
+                self.fit_selected_words();
+            }
             let pos = self.delete_selected_ranges()?; // `deleteSelectedRanges` (D2b-F9)
             self.caret_at(pos);
         } else {
@@ -346,7 +370,7 @@ impl Session {
                 self.caret_at(pos);
             } else if para > 0 {
                 let paras = self.paras_mut().ok_or(CommandError::Position)?;
-                let pos = guarded::merge_with_previous(paras, para)?;
+                let pos = if word { join_with_previous(paras, para)? } else { guarded::merge_with_previous(paras, para)? };
                 self.shift_anchors(para - 1, -1);
                 self.touch_structure();
                 self.caret_at(pos);
@@ -358,6 +382,47 @@ impl Session {
         Ok(Outcome::Done(self.finish()))
     }
 
+    /// Word's "smart cut and paste" (on by default), for a key that deletes whole words of a paragraph (measured): the words go
+    /// with one of the spaces beside them, and one stays. `One [two] three` deletes `two `, `One [two], three` the space before,
+    /// `One[ two ]three` leaves the last one.
+    fn fit_selected_words(&mut self) {
+        let r = normalize_range(DocRange::new(self.selection.anchor, self.selection.focus));
+        if r.start.para != r.end.para || self.table_sel.is_some() {
+            return;
+        }
+        let Some(p) = self.paras().and_then(|ps| ps.get(r.start.para as usize)) else { return };
+        let text: Vec<u16> = p.runs.iter().flat_map(|r| r.text.units().iter().copied()).collect();
+        let (s, e) = (r.start.offset as usize, r.end.offset as usize);
+        let at = |i: Option<usize>| i.and_then(|i| text.get(i)).copied();
+        let space = |c: Option<u16>| c == Some(0x20);
+        let word = |c: Option<u16>| {
+            c.and_then(|c| char::from_u32(u32::from(c))).is_some_and(|c| c.is_alphanumeric() || matches!(c, '_' | '\'' | '\u{2019}'))
+        };
+        let (first, last) = (at(Some(s)), at(e.checked_sub(1)));
+        let (before, after) = (at(s.checked_sub(1)), at(Some(e)));
+        let words = text.get(s..e).is_some_and(|t| t.iter().any(|c| word(Some(*c))));
+        // a part of a word at either end
+        if !words || (word(before) && word(first)) || (word(last) && word(after)) {
+            return;
+        }
+        let (mut from, mut to) = (s, e);
+        if space(first) && space(last) && !space(before) && before.is_some() && word(after) {
+            to -= 1;
+        } else if !space(first) && !space(last) {
+            // two spaces on a side are not the ones between words
+            let alone = !space(at(s.checked_sub(2))) && !space(at(Some(e + 1)));
+            if space(after) && alone && (space(before) || before.is_none()) {
+                to += 1;
+            } else if space(before) && alone && matches!(after, Some(0x21 | 0x2c | 0x2e | 0x3a | 0x3b | 0x3f)) {
+                from -= 1;
+            }
+        }
+        if (from, to) != (s, e) {
+            let pos = |offset: usize| DocPosition::new(r.start.para, u32_of(offset));
+            self.selection = Selection { anchor: pos(from), focus: pos(to) };
+        }
+    }
+
     /// `pressDelete()`.
     fn press_delete(&mut self) -> Result<Outcome, CommandError> {
         if self.paras().is_none() || self.locked() {
@@ -366,8 +431,12 @@ impl Session {
         if self.opts.tracking && !self.has_selection() {
             return self.tracked_key(true);
         }
+        let word = !self.opts.ts_editing;
         self.begin_step(false, &[]);
         if self.has_selection() {
+            if word {
+                self.fit_selected_words();
+            }
             let pos = self.delete_selected_ranges()?; // `deleteSelectedRanges` (D2b-F9)
             self.caret_at(pos);
         } else {
@@ -380,7 +449,11 @@ impl Session {
                 self.touch_para(para as usize);
             } else if (para as usize) + 1 < n {
                 let paras = self.paras_mut().ok_or(CommandError::Position)?;
-                guarded::merge_with_previous(paras, para + 1)?;
+                if word {
+                    join_with_previous(paras, para + 1)?;
+                } else {
+                    guarded::merge_with_previous(paras, para + 1)?;
+                }
                 // (the TS does not shift the anchors here: `pressDelete` 9860)
                 self.touch_structure();
             } else {

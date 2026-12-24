@@ -227,17 +227,7 @@ the line and the `@ why`.
 - files/xls/xls1-0073: a cell that adds 1 to itself keeps the empty text the file has in Excel; the engine calculates 0.
 - files/ppt/lo-stress-shapes: PowerPoint reads four shapes (a trapezoid, a heart, a donut and a block arc of LibreOffice) as custom
   geometry; the engine names the preset, which draws the same.
-- files/odt/notes: the text of footnotes and endnotes is put inside the paragraph instead of in notes.
-- files/odt/page: the header or footer text with the page number is lost, and the page settings differ.
-- files/odt/text-box, links: the text box and the hyperlink are lost.
-- files/odt/lists, table, table-merged: indents and numbering of lists, cell widths, vertical alignment and merges
-  differ from the .odt.
-- files/odt/characters, paragraphs, styles, text: extra highlight and shading, border widths, automatic style names
-  instead of the named style, lost keep-with-next and outline level, and spaces at another place.
-- files/revisions/size-font, join-props-untracked, other-del-all: the tracked changes are written differently from
-  Word (one paragraph in each document).
-- Outside `files/`'s single documents, from its sweeps of the Word corpus: `.docx` to `.odt` loses the text of notes;
-  Markdown loses nested tables; HTML drops list items when a list starts at a deeper level than a later item; HTML and
-  Markdown lose the text of text boxes.
-- files/revisions/join-props-untracked: joining two paragraphs with Backspace keeps the alignment of the second; Word
-  keeps the first's.
+- files/revisions/size-font: the record has the size set by a macro (`Font.Size`), which writes `w:sz` alone. The commands of
+  Word's ribbon write `w:sz` and `w:szCs` (measured with Grow Font), and so does the engine.
+- Deleting a selection from the middle of a paragraph to the middle of the next one: with another format in each, Word leaves two
+  paragraphs when nothing is tracked (measured); the engine joins them, with the format of the last.
