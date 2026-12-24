@@ -2,7 +2,7 @@
 //!
 //! ```text
 //! track on             select P:O P:O       type TEXT        enter        backspace     delete
-//! bold                 italic               size 16          font Arial   color FF0000
+//! bold                 italic               underline       size 16          font Arial   color FF0000
 //! align center         left 720             after 480        line 360     style ID
 //! accept N             reject N             accept-all       reject-all   bullet      tab           break
 //! ```
@@ -104,6 +104,7 @@ fn command(step: &str) -> Option<Command> {
         "delete" => Command::Text(TextCmd::Delete),
         "bold" => toggle(RunToggle::Bold),
         "italic" => toggle(RunToggle::Italic),
+        "underline" => Command::Format(FormatCmd::ToggleUnderline { style: None, button: "single".into() }),
         "size" => Command::Format(FormatCmd::SetFontSize { pt: num()? }),
         "font" => Command::Format(FormatCmd::SetFontFamily { name: arg.into() }),
         "color" => Command::Format(FormatCmd::SetColor { color: Some(ColorArg::Hex(arg.into())) }),

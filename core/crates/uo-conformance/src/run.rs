@@ -13,7 +13,7 @@ use crate::baseline::{self, Count, Expected, is_group};
 use crate::{Outcome, corpus};
 
 /// The areas of the corpus (its directories) and what each one runs.
-pub const AREAS: [&str; 5] = ["word", "slides", "sheet", "calc", "files"];
+pub const AREAS: [&str; 6] = ["word", "slides", "playback", "sheet", "calc", "files"];
 
 /// The engines with their fonts, made on first use and shared by the threads.
 #[derive(Default)]
@@ -31,6 +31,7 @@ impl Engines {
         match area {
             "word" => self.word.get_or_init(crate::word::Word::new).check(case),
             "slides" => self.slides.get_or_init(crate::slides::Slides::default).check(case),
+            "playback" => crate::playback::Playback.check(case),
             "sheet" => self.sheet.get_or_init(crate::sheet::Sheet::default).check(case),
             "calc" => self.calc.get_or_init(crate::calc::Calc::default).check(case),
             "files" => self.files.get_or_init(crate::files::Files::default).check(case),

@@ -151,7 +151,7 @@ calc/math/SUMSQ	27:formula=8 27:local=8
 calc/math/TAN	12:formula=11 12:local=11 48:formula=11 48:local=11
 calc/math/TANH	12:formula=11 12:local=11 32:formula=11 32:local=11
 calc/math/TRUNC	21:formula=11 21:local=11 22:formula=11 22:local=11 23:formula=11 23:local=11 24:formula=11 24:local=11 82:formula=11 82:local=11
-calc/numfmt	documents=9
+calc/numfmt	documents=10
 calc/stat	documents=56 in-part=2
 calc/stat-dist	documents=70
 calc/stat-dist/BETA.DIST	0d001_0d5_8_false=1 0d001_1_8_true=1 0d001_2d5_0d5_false=1 0d001_2d5_2_false=1 0d001_2d5_8_false=1 0d001_30_0d5_false=2 0d001_30_0d5_true=2 0d001_30_2_false=2 0d001_30_2_true=2 0d001_30_8_false=2 0d001_30_8_true=1 0d2_0d5_8_false=1 0d2_2d5_2_true=1 0d2_2d5_8_false=1 0d2_30_0d5_true=1 0d2_30_2_false=1 0d2_30_2_true=1 0d2_30_8_false=1 0d2_30_8_true=1 0d5_1_0d5_false=1 0d5_1_0d5_true=1 0d5_30_0d5_true=1 0d5_30_2_false=1 0d5_30_8_false=1 0d8_0d5_2_true=1 0d8_0d5_8_false=1 0d8_30_2_true=1 0d8_30_8_false=1 0d999_0d5_0d5_true=1 0d999_1_8_false=1 0d999_2d5_0d5_true=1 0d999_2d5_2_false=1
@@ -227,6 +227,8 @@ calc/text/LENB	637:formula=11 637:local=11 653:formula=16 653:local=16 655:formu
 calc/text/TEXT	2540:formula=9 2540:local=9 2541:formula=9 2541:local=9 2547:formula=9 2547:local=9 2556:formula=9 2556:local=9 2558:formula=9 2558:local=9 2559:formula=9 2559:local=9 2611:formula=9 2611:local=9 2613:formula=9 2613:local=9 2616:formula=9 2616:local=9 2631:formula=9 2631:local=9 2700:formula=9 2700:local=9 2717:formula=9 2717:local=9 2721:formula=9 2721:local=9 2725:formula=9 2725:local=9 2781:formula=9 2781:local=9 2812:formula=9 2812:local=9 2821:formula=9 2821:local=9
 calc/text/USDOLLAR	1658:formula=2 1658:local=2
 files/doc	documents=11
+files/edits	documents=10
+files/edits/font-change	paragraphs=1.11
 files/formulas	documents=2
 files/odt	documents=12 in-part=12
 files/odt/characters	again.p.style=6 again.sect.page=1 r.highlight=5 r.shd=5
@@ -249,7 +251,7 @@ files/revisions/join-props-untracked	paragraphs=1.06
 files/revisions/other-del-all	paragraphs=1.31
 files/revisions/size-font	paragraphs=1.07
 files/sweep	documents=3
-files/sweep/word	html:box=100 html:numbering2/ovr-after-virtual=2 html:numbering2/ovr-parent-start=2 html:numbering2/ovr-pending-other=3 html:numbering2/ovr-start5=2 html:numbering2/skip-noref=2 html:numbering2/skip-parent=6 html:numbering2/skip-start10=2 html:wc-lists27/b27-deep-first=2 html:wc-lists27/b27-deep-first-ovr=1 md:box=100 md:nested=100 odt-docx:box=99.23 odt:box=0.9 odt:note=99.25
+files/sweep/word	html:box=100 html:lab/lab-mention=1 html:numbering2/ovr-after-virtual=2 html:numbering2/ovr-parent-start=2 html:numbering2/ovr-pending-other=3 html:numbering2/ovr-start5=2 html:numbering2/skip-noref=2 html:numbering2/skip-parent=6 html:numbering2/skip-start10=2 html:wc-lists27/b27-deep-first=2 html:wc-lists27/b27-deep-first-ovr=1 md:box=100 md:lab/lab-mention=1 md:nested=100 odt-docx:box=99.23 odt:box=0.9 odt:lab/lab-mention=1 odt:note=99.25
 files/xls	documents=14 in-part=3
 files/xls/a-cells	c.f=8.44 values=11.67
 files/xls/b-book	values=2
@@ -262,6 +264,44 @@ files/xls/f-shapes	draw.at=18.86 draw.fill=106.45 draw.line=10.76 draw.lw=167.5 
 files/xls/xls1-0040	c.f=9.11 cond=2 values=21.2
 files/xls/xls1-0058	c.f=4.85 cond=4 values=11.5
 files/xls/xls1-0073	c.f=13.97 values=27.98
+playback/decks	documents=21 in-part=6
+playback/decks/pb-config	seen=1
+playback/decks/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
+playback/decks/pb-entrada	boxes=53 boxes-by=5707.72 parts=56 parts-by=23.92 still=1
+playback/decks/pb-midia	frames=1 moves=1 starts=1 starts-by=1.1
+playback/decks/pb-midia-2	film=103 film-by=317
+playback/decks/pb-saida	boxes=7 boxes-by=152.24
+playback/decks/pb-saida-2	boxes=28 boxes-by=4279.11 parts=23 parts-by=9.65
+playback/decks/pb-tempo	boxes=18 boxes-by=952.66 moves=6 parts=4 parts-by=2.38 seen=1
+playback/decks/pb-tempo-2	boxes=2 boxes-by=37.77 moves=13 parts=41 parts-by=13.16
+playback/decks/pb-texto	ink=130 ink-by=59.63
+playback/decks/pb-texto-2	ink=337 ink-by=130.41 moves=42 still=1
+playback/decks/pb-trajetorias	boxes=176 boxes-by=8110.62 parts=34 parts-by=7.5
+playback/decks/pb-trajetorias-2	boxes=374 boxes-by=10906.38 parts=38 parts-by=5.17
+playback/decks/pb-transicoes-dinamicas	seen=1
+playback/decks/pb-transicoes-variantes	seen=1
+playback/decks/pb-transicoes-variantes-3d	seen=3
+playback/decks/showcase_animado	boxes=16 boxes-by=474.6 frames=1 moves=76 parts=220 parts-by=67.71
+playback/ppt	documents=21 in-part=6
+playback/ppt/pb-config	seen=1
+playback/ppt/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
+playback/ppt/pb-entrada	boxes=53 boxes-by=5707.72 parts=56 parts-by=23.92 still=1
+playback/ppt/pb-midia	frames=1 moves=2 starts=1 starts-by=1.1
+playback/ppt/pb-midia-2	film=131 film-by=8788
+playback/ppt/pb-saida	boxes=7 boxes-by=152.24
+playback/ppt/pb-saida-2	boxes=28 boxes-by=4279.11 parts=23 parts-by=9.65
+playback/ppt/pb-tempo	boxes=8 boxes-by=111.2 moves=6 parts=3 parts-by=2.11 seen=1
+playback/ppt/pb-tempo-2	boxes=2 boxes-by=37.77 moves=13 parts=41 parts-by=13.16
+playback/ppt/pb-texto	ink=129 ink-by=59.32
+playback/ppt/pb-texto-2	ink=352 ink-by=137.87 moves=42 still=1
+playback/ppt/pb-trajetorias	boxes=176 boxes-by=8110.62 parts=34 parts-by=7.5
+playback/ppt/pb-trajetorias-2	boxes=374 boxes-by=10906.38 parts=38 parts-by=5.17
+playback/ppt/pb-transicoes-variantes	seen=1
+playback/probes	documents=6
+playback/probes/bg-probe	boxes=1 boxes-by=30 frames=3 parts=17 parts-by=14.26 starts=11 starts-by=21
+playback/probes/calib	frames=1 moves=3 seen=1
+playback/probes/calib-iter	frames=1
+playback/probes/media-probe	frames=1 starts=5 starts-by=4.8
 sheet/edit	documents=34
 sheet/edit/undo-restore	9:A9=2
 sheet/find	documents=12
@@ -815,6 +855,47 @@ word/kern	documents=5
 word/kernlig	documents=4 in-part=4
 word/kernrun	documents=1
 word/kinsoku	documents=10
+word/lab	documents=87 in-part=23
+word/lab/A-a8-nbsp	dy=2.64 dy-n=2 dy-sum=4.81
+word/lab/A-a9-mergefield-5en	dy=11
+word/lab/A-enspace	dy=8.82 dy-n=8 dy-sum=50.84
+word/lab/Arial-left	dy=24.13 dy-n=12 dy-sum=156.56
+word/lab/B-b1-hdr-tight-behind	rules=2.13
+word/lab/B-b10-tall-poly50	rules=2.13
+word/lab/B-b11-tall-poly100	rules=2.13
+word/lab/B-b12-tall-poly50-front	rules=2.13
+word/lab/B-b2-hdr-tight-front	rules=2.13
+word/lab/B-b3-hdr-square-front	rules=2.13
+word/lab/B-b4-hdr-none-behind	rules=2.13
+word/lab/B-b5-hdr-tight-behind-tall	rules=2.13
+word/lab/B-b6-hdr-tight-behind-para	rules=2.13
+word/lab/B-b7-hdr-tight-front-tall	rules=2.13
+word/lab/B-b8-hdr-square-para-tall	rules=2.13
+word/lab/B-b9-poly894	rules=2.13
+word/lab/B-body-b1-hdr-tight-behind	rules=2.13
+word/lab/B-body-b10-tall-poly50	rules=2.13
+word/lab/B-body-b11-tall-poly100	rules=2.13
+word/lab/B-body-b12-tall-poly50-front	rules=2.13
+word/lab/B-body-b2-hdr-tight-front	rules=2.13
+word/lab/B-body-b3-hdr-square-front	rules=2.13
+word/lab/B-body-b4-hdr-none-behind	rules=2.13
+word/lab/B-body-b5-hdr-tight-behind-tall	rules=2.13
+word/lab/B-body-b6-hdr-tight-behind-para	rules=2.13
+word/lab/B-body-b7-hdr-tight-front-tall	rules=2.13
+word/lab/B-body-b8-hdr-square-para-tall	rules=2.13
+word/lab/B-body-b9-poly894	rules=2.13
+word/lab/Calibri-left	dy=2.1 end=1.67 extra=10 lines=10
+word/lab/Cambria-left	dy=24.56 dy-n=12 dy-sum=159.54 end=2.18 end-n=5 end-sum=8.27
+word/lab/D-d1-after-table	dx=4.87 end=4.8 rules=2.13
+word/lab/D-d3-after-table-text-first	dx=4.87 end=4.8 rules=2.13
+word/lab/TimesNewRoman-left	dy=22.15 dy-n=11 dy-sum=132.96
+word/lab/ensp	rules=6.4
+word/lab/ensp2	rules=6.4
+word/lab/hdr-ind	dx=22.12 dy=1.89 end=20.77 end-n=2 end-sum=24.92 font-size=2.04
+word/lab/hdr-ind-fill	boxes=3.22 dx=22.12 dy=1.89 end=20.77 end-n=2 end-sum=24.92 fills=6 font-size=2.04
+word/lab/hdr-noind	dx=34.36 dy=1.89 end=33.01 end-n=2 end-sum=37.16 font-size=2.04
+word/lab/lab-mention	end=9.44
+word/lab/tblind	boxes=5.96 extra=8 lines=8 lost=5.96 rules=15.95
 word/latefloat	documents=5
 word/liftref	documents=7
 word/ligwidth	documents=1

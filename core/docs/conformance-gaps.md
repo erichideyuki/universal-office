@@ -40,7 +40,8 @@ the line and the `@ why`.
   vmsplit/vms-center, vmshd/vmsh-cont, ftvmsplit/ftvm-page-fit, wc-rowkeep/kn-vmcont-kn (15).
 - The height of a row with a nested table cut by the page, and the nested table's border at the cut:
   nestsplit/ns-orphan, ns-space.
-- Without a table style the cells have no side margins in Word, 5.4 pt in ours: looks/table.
+- Without a table style the cells have no side margins in Word, 5.4 pt in ours: looks/table, lab/D-d1-after-table, and the
+  lines of lab/tblind break elsewhere for it.
 - A cell border of w:val none removes the border of the neighbour: rc-table/tb-noneborders; the border between rows of
   different extent: rc-table/tb-wafter.
 - A VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours: rc-vml/vm-rect,
@@ -91,6 +92,10 @@ the line and the `@ why`.
   text (wmftext/wt-vml), the paragraph after a VML group (rc-vml/vm-group), one subscript size of Courier New
   (supraise/sr-courier-new), an empty paragraph with a text shadow (shadowh/shh-empty-18), the outline of a styled
   text box (tbinset/ti-style-noln).
+- A text box without wrapping that fits its text (wrap none, spAutoFit) and is aligned to the left of the page: Word puts its
+  right side on the left margin: lab/hdr-ind, lab/hdr-noind. In a document without styles Word's text is 12 pt, 10 in ours.
+- The en spaces of a MERGEFIELD result make the line higher in Word: lab/A-a9-mergefield-5en.
+- Without w:pPrDefault a paragraph has 1.15 lines and 10 pt after it in Word: lab/Arial-left (5), looks/no-pprdefault.
 - A subscript of Cambria after letters of 100 pt and more is 65 % of the text, 60 % in Word:
   wc-l-supbig/supbig-cambria.
 - A double diagonal border of a cell is drawn as one line: rc-table/tb-diagonal.
@@ -159,6 +164,35 @@ the line and the `@ why`.
 - samples/stress-text page 4: roman list numbers ('i)') are arabic ('6.') in ours.
 - ppt/pb-texto-2 page 5, ppt/showcase_animado page 3: a text box is drawn as one picture, without its lines.
 - c1d/0016, 0031, 0033, 0043: chart dates such as 'jan/20' are written in another form.
+
+## PowerPoint: a presentation that plays (`playback/`)
+
+The times are frames of the export (33 ms). `painter:` is what the canvas painter does (`uo-wasm/js/slides-transition.ts`,
+`slides-reveal.ts`), measured by `core/tests/playback/painter.test.mjs`; the rest is the engine.
+
+- decks/pb-texto (slides 5 and 6), pb-texto-2 (slide 4): `p:subTnLst` is not read, so a text is neither dimmed nor hidden after
+  its animation, nor hidden on the next click.
+- decks/pb-trajetorias, pb-trajetorias-2, pb-tempo (slide 7): with a smooth start and end (accel and decel 50 %) PowerPoint goes
+  t - sin(2 pi t) / (2 pi) of the way at the time t; ours goes two parabolas, up to 6 % of the way off.
+- decks/pb-tempo (slide 7): a path with a bounce at its end does not bounce.
+- decks/pb-tempo-2 (slide 2): an effect repeated until the next click counts one of its times (0.5 s here) when the free time
+  is shared between the clicks; ours counts none, so the click comes 0.25 s early.
+- painter: a mask of an EXIT is the inverse of the entrance at the same time (what `box(in)` has not uncovered yet stays): ours
+  runs the entrance backwards, so the other half of the shape stays. pb-saida: box, circle, diamond and wheel, wipe, split and wedge.
+- painter: PowerPoint's wedge has soft edges too; ours only the wipe.
+- probes/calib-iter, bg-probe, media-probe: a first slide with a plain cut lasts one frame less in the film than in ours.
+- decks/pb-enfase, pb-midia, showcase_animado: one frame less in all: a slide with repeated or turned effects of emphasis ends
+  one frame later in PowerPoint (slides 3 and 4 of pb-enfase).
+- decks/pb-enfase (slide 3, shape 6): a complementary colour goes through the hues at another pace and from another side.
+- decks/pb-entrada, pb-saida-2: the course of Zipper, Compress, Curve up, Boomerang, Center revolve and Rise up differs (up to
+  60 pt), and Curve down, Float and Pinwheel on the way out; slide 5 of pb-entrada: the first effect is seen 0.5 s late.
+- decks/pb-texto-2 (slide 7): PowerPoint shows all the text from the start; ours brings it in by paragraphs.
+- decks/pb-midia-2: at its end a film is 2 to 4 frames behind ours in the export; ppt/pb-midia-2 (slide 7): PowerPoint does not
+  play the linked film of a `.ppt`.
+- decks/showcase_animado: effects of a hand-made main sequence begin up to 12 frames apart from PowerPoint's.
+- painter: the 3D transitions (cube, box, rotate, orbit, doors, gallery, vortex, honeycomb, shred …) are 2D approximations, 15 to 70 levels of
+  255 away; also checkerboard and blinds (perspective), comb, reveal through black, and random ones.
+- painter: Cut through black holds the old slide for one frame more than ours.
 
 ## Excel: printing, values and editing (`sheet/`)
 
@@ -254,6 +288,9 @@ the line and the `@ why`.
   differ from the .odt.
 - files/odt/characters, paragraphs, styles, text: extra highlight and shading, border widths, automatic style names
   instead of the named style, lost keep-with-next and outline level, and spaces at another place.
+- files/sweep/word on word/lab/lab-mention: HTML, Markdown and `.odt` lose the text of an inline content control written by a
+  plugin of the editor (the `@Ada Lovelace` of a mention).
+- files/edits/font-change: setting a size also writes w:szCs; Word writes only w:sz.
 - files/revisions/size-font, join-props-untracked, other-del-all: the tracked changes are written differently from
   Word (one paragraph in each document).
 - Outside `files/`'s single documents, from its sweeps of the Word corpus: `.docx` to `.odt` loses the text of notes;

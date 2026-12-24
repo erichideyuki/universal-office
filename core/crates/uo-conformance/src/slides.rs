@@ -174,18 +174,22 @@ fn english(family: &str) -> &str {
 }
 
 /// The deck: the parts of the case, or the file of the repository it names.
-fn open(case: &Case, clock: Option<FieldClock>) -> Result<Deck, String> {
+pub fn open(case: &Case, clock: Option<FieldClock>) -> Result<Deck, String> {
     let bytes = match case.prop("file") {
         Some(f) => std::fs::read(crate::repo().join(f)).map_err(|e| format!("{f}: {e}"))?,
         None => crate::pack::bytes(case)?,
     };
-    let mut deck = if uo_pptx::ppt::is_cfb(&bytes) {
+    open_bytes(&bytes, clock)
+}
+
+pub fn open_bytes(bytes: &[u8], clock: Option<FieldClock>) -> Result<Deck, String> {
+    let mut deck = if uo_pptx::ppt::is_cfb(bytes) {
         // PowerPoint's own conversion, with the automatic date of the day of the export
         let options = uo_pptx::ppt::ConvertOptions { today: clock.as_ref().map(|c| (c.year, c.month, c.day)), ..Default::default() };
-        let parts = uo_pptx::ppt::convert_with(&bytes, &options).map_err(|e| format!("ppt: {e}"))?;
+        let parts = uo_pptx::ppt::convert_with(bytes, &options).map_err(|e| format!("ppt: {e}"))?;
         Deck::from_parts(parts, Limits::default())
     } else {
-        Deck::open(&bytes, Limits::default())
+        Deck::open(bytes, Limits::default())
     }
     .map_err(|e| e.to_string())?;
     deck.set_field_clock(clock);

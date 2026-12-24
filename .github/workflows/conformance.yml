@@ -43,3 +43,9 @@ jobs:
           restore-keys: conformance-${{ runner.os }}-
       # --nocapture: the summary (documents equal by area, what got closer) in the log
       - run: cargo test -p uo-conformance --profile conformance -- --nocapture
+      # what the canvas paints when a presentation plays (transitions, masks of the effects), against the same records; the
+      # painter is TypeScript, which Node reads as it is
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test tests/playback/painter.test.mjs

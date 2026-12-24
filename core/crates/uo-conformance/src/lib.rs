@@ -14,6 +14,7 @@ pub mod calc;
 pub mod files;
 pub mod office;
 pub mod pack;
+pub mod playback;
 pub mod run;
 pub mod sheet;
 pub mod slides;

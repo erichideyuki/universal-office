@@ -6,9 +6,10 @@ besides this folder, so it is the same on a developer's machine and on GitHub (`
 
 | Path | What it is |
 |---|---|
-| `<area>/<group>.uoc` | a group of related documents: `word/`, `slides/`, `sheet/`, `calc/` (formulas), `files/` (other formats, saving, editing) |
+| `<area>/<group>.uoc` | a group of related documents: `word/`, `slides/`, `playback/` (presentations that play: `playback.rs`), `sheet/`, `calc/` (formulas), `files/` (other formats, saving, editing) |
 | `_shared.uoc` | the parts that several groups have; written by `cargo conformance fmt` |
 | other files in `files/` | the parts named by `: file name`: embedded **open** fonts, listed in `tools/fonts/allowed-fonts.txt` when their license is not readable |
+| `playback/painter.tsv` | the same for what the canvas paints of a presentation that plays (`core/tests/playback`) |
 | `expected.tsv` | the known distances from Office: `document<TAB>key=distance …`; a document that is not there is equal. The line of a group counts its documents |
 
 The format is described in `core/crates/uo-testkit/src/corpus.rs`, the suite is `core/crates/uo-conformance` (one module
@@ -23,6 +24,7 @@ cargo conformance                      # everything
 cargo conformance word/left            # the documents whose area/group/name holds the text
 cargo conformance calc/ sheet/ -v      # several, with a line for each document that is not equal
 cargo test -p uo-conformance --profile conformance      # what CI runs
+node --test tests/playback/painter.test.mjs              # and this: the transitions and masks the canvas paints
 ```
 
 `WORSE` is a failure: a distance grew, or a new one appeared. Getting closer to Office never fails. A group that lost
@@ -136,6 +138,12 @@ What it does not answer, or answers with care:
   `xlsx-corpus.py answer`. `@ printer` names the printer driver its page depends on.
 - **Formulas**: `calc-cases.py excel <group>` asks Excel for the values, `calc-cases.py readback <group>` for the formula as
   Excel writes it back.
+- **Presentations that play** (`playback/`): the answer is read from a film. PowerPoint makes it
+  (`slides/tools/ppt-lab/playback/run-playback.mjs`, or `capture-ppt.ps1`), `cargo conformance timeline` says where to look
+  and `playback.py` writes `<name>.office`, which `cargo conformance office playback/<group> <folder>` stores. The live show
+  (`!show`) is what `f5-probe.ps1` recorded.
+- **Edits** (`files/revisions`, `files/edits`): the body Word saved after the same commands, from
+  `write/tools/revisions-oracle` and `run-experiment.ps1` of the Word lab.
 - **`.xls` and `.ppt`**: `files-twins.ps1` has Office save the binary file in the new format, and the engine's reading of the
   binary is compared with that twin.
 
@@ -155,7 +163,8 @@ committing it. No tolerance is widened to make a document equal.
 ## What it replaces
 
 The PDFs, images and measurement folders that the labs left on disk. A run needs none of them, and neither does a new answer:
-`office.mjs` makes its files and deletes them. What the corpus does **not** cover, so its lab results are still the only
-ones: animations and transitions (`slides/tools/ppt-lab/results/playback`), the typing and pixel experiments of
-`write/tools/word-lab/results`, and the pixels of a page anywhere. The Rust tests that read `core/tests/fixtures` and
-`core/crates/*/tests` still need those folders.
+`office.mjs` makes its files and deletes them. The films of PowerPoint are not kept either: their records are.
+
+What the corpus does **not** cover: the pixels of a page or of a slide anywhere (antialiasing, the detail of a picture, the
+inside of a 3D transition beyond 16 x 9 cells), the sound of a film, and the look of Office's own windows. The Rust tests that
+read `core/tests/fixtures` and `core/crates/*/tests` still need those folders.
