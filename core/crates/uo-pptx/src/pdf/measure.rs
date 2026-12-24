@@ -442,6 +442,14 @@ impl<'a> FaceChooser<'a> {
         FaceChooser { primary, fonts, bold, italic, ctx, memo: FxHashMap::default(), rtl: false }
     }
 
+    /// The emoji font, when the host has it with `cp`.
+    fn emoji_face(&self, cp: u32) -> Option<Arc<Face>> {
+        if !self.fonts.routes_complex() {
+            return None;
+        }
+        self.fonts.face_known("Segoe UI Emoji", self.bold, self.italic).filter(|f| f.glyph_id(cp) != 0)
+    }
+
     /// The face that draws `cp`: `None` when no face has it (the primary's `.notdef` stands in).
     pub(crate) fn face_for(&mut self, cp: u32) -> Option<Arc<Face>> {
         if let Some(f) = self.memo.get(&cp) {
@@ -513,9 +521,21 @@ pub(crate) fn place_plain(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool,
     let mut out = Vec::with_capacity(text.len());
     let mut x = 0.0;
     let mut prev: Option<(u32, usize)> = None;
-    for c in text.chars() {
+    // an emoji and what modifies it are one picture as wide as an emoji: the selector asks for the emoji font, and what is
+    // joined to it (a skin tone, a joiner and the next picture) is part of it
+    let mut joined = false;
+    let mut it = text.chars().peekable();
+    while let Some(c) = it.next() {
         let cp = u32::from(c);
-        let face = ch.face_for(cp);
+        if matches!(cp, 0xFE0E | 0xFE0F | 0x200D | 0x1F3FB..=0x1F3FF) && prev.is_some() {
+            joined = cp == 0x200D && out.last().is_some_and(|p: &Placed| p.cp >= 0x2190);
+            continue;
+        }
+        if std::mem::take(&mut joined) {
+            continue;
+        }
+        let emoji = if it.peek() == Some(&'\u{fe0f}') { ch.emoji_face(cp) } else { None };
+        let face = emoji.or_else(|| ch.face_for(cp));
         let (gid, adv_face) = match &face {
             Some(f) => (f.glyph_id(cp), Arc::clone(f)),
             None => (0, Arc::clone(&ch.primary)),

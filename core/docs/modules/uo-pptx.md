@@ -1297,6 +1297,13 @@ The export modules grow by what `uo-fonts-shape.md` measured for a module that c
 in uo-write); the viewers do not link harfrust. All four validate against the Safari 15 feature set (`wasm-tools validate
 --features=-all,wasm1,mutable-global,saturating-float-to-int,sign-extension,reference-types,multi-value,bulk-memory`).
 
+## Placeholders a slide matches (2026-12, corpus `slides/text` `holder`, `holder-idx`)
+
+`!SlidesRules::ts_text`: a slide's placeholder belongs to the one of the layout with the same `idx` (0 when absent); the type
+does not decide, and the one of the layout is what the styles are chosen by. A date, footer or number without a partner stands at
+the corner of the slide, one line, not wrapped. Any other one without a partner and without a frame of its own is not
+drawn. `anchorCtr` and `upright` are inherited as the insets are.
+
 ## The subtitle of a `.ppt` master (2026-12) — `ConvertOptions::ts_master_subtitle`
 
 A main master has no subtitle placeholder in PowerPoint. LibreOffice writes one;

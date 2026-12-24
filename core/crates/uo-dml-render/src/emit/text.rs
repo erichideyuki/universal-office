@@ -23,7 +23,8 @@ use super::shape::{Fit, shape_filled};
 use crate::model::{EMU_PER_POINT, Fill, OuterShadow, Shape, TextBody};
 use std::borrow::Cow;
 
-use crate::text::{LayoutError, LayoutFont, LayoutTextOptions, Measurer, PlacedRun, TextLayoutResult, layout_text_body};
+use crate::text::marks::{Mark, Pen};
+use crate::text::{Flow, LayoutError, LayoutFont, LayoutTextOptions, Measurer, PlacedRun, TextLayoutResult, layout_text_body};
 
 /// `DEFAULT_TITLE_PT` / `DEFAULT_BODY_PT` (render.ts:24-25).
 pub const DEFAULT_TITLE_PT: f64 = 40.0;
@@ -53,8 +54,12 @@ struct Pass {
     in_rect: bool,
     rot_off: bool,
     vert_off: bool,
+    /// the mirrors of the shape are undone
+    unflipped: bool,
     /// the shape's own body painted with `anim` (`paintShape` → `paintText(..., anim)`); cells and the xfrm-less box are not
     anim: bool,
+    /// how the lines run in the box as it stands now
+    flow: Flow,
 }
 
 /// `paintText` of a shape's own body.
@@ -74,6 +79,7 @@ fn paint_text_pass(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w
     if tb.x().warp.is_some() {
         return paint_warp(cx, sh, tb, x, y, w, h, scale);
     }
+    let ppt = !cx.env.rules.ts_text;
     let xf = sh.xfrm.unwrap_or_default();
     let flip_h = xf.flip_h.unwrap_or(false);
     let flip_v = xf.flip_v.unwrap_or(false);
@@ -90,15 +96,49 @@ fn paint_text_pass(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w
         if let Some(t) = tr.as_mut()
             && (t[0] > 0.01 || t[1] > 0.01 || t[2] < w - 0.01 || t[3] < h - 0.01)
         {
-            if flip_h {
+            // PowerPoint mirrors the rectangle with the shape
+            if flip_h && !ppt {
                 *t = [w - t[2], t[1], w - t[0], t[3]];
             }
-            if flip_v {
+            if flip_v && !ppt {
                 *t = [t[0], h - t[3], t[2], h - t[1]];
             }
             let t = *t;
             return paint_text_pass(cx, sh, tb, x + t[0], y + t[1], t[2] - t[0], t[3] - t[1], scale, Pass { in_rect: true, ..pass });
         }
+    }
+    if ppt && tb.x().upright == Some(true) && !pass.unflipped {
+        // the text does not turn with the shape: the box is turned back about its centre, on its side past 45 degrees
+        let rot = math::rem(math::rem(xf.rot.unwrap_or(0.0) / 60000.0, 360.0) + 360.0, 360.0);
+        let (cxm, cym) = (x + w / 2.0, y + h / 2.0);
+        let side = (45.0..135.0).contains(&rot) || (225.0..315.0).contains(&rot);
+        let (bw, bh) = if side { (h, w) } else { (w, h) };
+        cx.save();
+        cx.translate(cxm, cym);
+        // the shape's turn and its mirrors are in force here, the turn first
+        if flip_h || flip_v {
+            cx.scale(if flip_h { -1.0 } else { 1.0 }, if flip_v { -1.0 } else { 1.0 });
+        }
+        cx.rotate(-rot * PI / 180.0);
+        cx.translate(-cxm, -cym);
+        let next = Pass { in_rect: true, unflipped: true, ..pass };
+        paint_text_pass(cx, sh, tb, cxm - bw / 2.0, cym - bh / 2.0, bw, bh, scale, next)?;
+        cx.restore();
+        return Ok(());
+    }
+    if ppt && !pass.unflipped && (flip_h || flip_v) {
+        // the text is never mirrored; a vertical flip turns it upside down
+        cx.save();
+        let (cxm, cym) = (x + w / 2.0, y + h / 2.0);
+        cx.translate(cxm, cym);
+        cx.scale(if flip_h { -1.0 } else { 1.0 }, if flip_v { -1.0 } else { 1.0 });
+        if flip_v {
+            cx.rotate(PI);
+        }
+        cx.translate(-cxm, -cym);
+        paint_text_pass(cx, sh, tb, x, y, w, h, scale, Pass { in_rect: true, unflipped: true, ..pass })?;
+        cx.restore();
+        return Ok(());
     }
     if !pass.rot_off
         && let Some(rot) = tb.x().rot.filter(|r| truthy(*r))
@@ -118,9 +158,42 @@ fn paint_text_pass(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w
     let vert = if pass.vert_off { None } else { tb.x().vert.as_deref() };
     let turn = match vert {
         Some("vert" | "eaVert") => 1.0,
+        Some("mongolianVert") if ppt => 1.0,
         Some("vert270") => -1.0,
         _ => 0.0,
     };
+    let flow = match vert {
+        Some("eaVert") if ppt => Flow::EastAsian,
+        Some("mongolianVert") if ppt => Flow::Mongolian,
+        Some("wordArtVert") if ppt => Flow::Stacked,
+        Some("wordArtVertRtl") if ppt => Flow::StackedRtl,
+        _ => Flow::Horizontal,
+    };
+    if ppt && (turn != 0.0 || flow != Flow::Horizontal) {
+        // the insets stay at the sides of the box they are named after
+        let side = |v: Option<f64>, d: f64| v.unwrap_or(d);
+        let [l, t, r, b] = [side(tb.ins_l, 91440.0), side(tb.ins_t, 45720.0), side(tb.ins_r, 91440.0), side(tb.ins_b, 45720.0)];
+        let (start, first, end, last) = match (flow, turn < 0.0) {
+            (_, true) => (b, l, t, r),
+            (Flow::Mongolian | Flow::Stacked, _) => (t, l, b, r),
+            _ => (t, r, b, l),
+        };
+        let mut turned = tb.clone();
+        (turned.ins_l, turned.ins_t, turned.ins_r, turned.ins_b) = (Some(start), Some(first), Some(end), Some(last));
+        turned.x_mut().vert = None;
+        let next = Pass { in_rect: true, vert_off: true, flow, ..pass };
+        if turn == 0.0 {
+            return paint_text_pass(cx, sh, &turned, x, y, w, h, scale, next);
+        }
+        let (cxm, cym) = (x + w / 2.0, y + h / 2.0);
+        cx.save();
+        cx.translate(cxm, cym);
+        cx.rotate((turn * PI) / 2.0);
+        cx.translate(-cxm, -cym);
+        paint_text_pass(cx, sh, &turned, cxm - h / 2.0, cym - w / 2.0, h, w, scale, next)?;
+        cx.restore();
+        return Ok(());
+    }
     if turn != 0.0 {
         let cxm = x + w / 2.0;
         let cym = y + h / 2.0;
@@ -133,7 +206,7 @@ fn paint_text_pass(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w
         cx.restore();
         return Ok(());
     }
-    let unflip = flip_h || flip_v;
+    let unflip = (flip_h || flip_v) && !ppt;
     if unflip {
         cx.save();
         let cxm = x + w / 2.0;
@@ -142,7 +215,7 @@ fn paint_text_pass(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w
         cx.scale(if flip_h { -1.0 } else { 1.0 }, if flip_v { -1.0 } else { 1.0 });
         cx.translate(-cxm, -cym);
     }
-    draw_body(cx, sh, tb, x, y, w, h, scale, pass.anim)?;
+    draw_body(cx, sh, tb, x, y, w, h, scale, pass.anim, pass.flow)?;
     if unflip {
         cx.restore();
     }
@@ -154,7 +227,8 @@ fn rgba_shadow_of(s: &OuterShadow) -> String {
 }
 
 /// The laid-out lines of a body drawn at `(x, y)` (the part of `paintText` after the geometry).
-fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64, h: f64, scale: f64, with_anim: bool) -> E {
+fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64, h: f64, scale: f64, with_anim: bool, flow: Flow) -> E {
+    let ppt = !cx.env.rules.ts_text;
     let is_title = matches!(sh.ph_type.as_deref(), Some("title" | "ctrTitle"));
     // the hooks of the shape (`anim` of `paintText`) and, in a re-emission, the style of `hooks.all`
     let anim = if with_anim && cx.cur.slot.is_some() { cx.cur.anim } else { None };
@@ -162,13 +236,16 @@ fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64,
     // `fontScale` of an emphasis: the layout again with the scaled font
     let fsc = all.as_ref().and_then(|a| a.font_scale).filter(|k| *k != 1.0).unwrap_or(1.0);
     let opts = LayoutTextOptions {
-        default_sz_pt: Some(if is_title { DEFAULT_TITLE_PT } else { DEFAULT_BODY_PT }),
-        default_anchor: Some(if is_title { "ctr" } else { "t" }.into()),
+        default_sz_pt: Some(if is_title && !ppt { DEFAULT_TITLE_PT } else { DEFAULT_BODY_PT }),
+        default_anchor: Some(if is_title && !ppt { "ctr" } else { "t" }.into()),
         size_scale: Some(fsc),
         rules: cx.env.rules,
+        flow,
         ..LayoutTextOptions::default()
     };
-    let Some(lay) = layout(cx, tb, w / scale, h / scale, Measurer::Ppt, &opts)? else { return Ok(()) };
+    // stacked letters: the lines of the layout are the columns of the box
+    let (lw, lh) = if matches!(flow, Flow::Stacked | Flow::StackedRtl) { (h, w) } else { (w, h) };
+    let Some(lay) = layout(cx, tb, lw / scale, lh / scale, Measurer::Ppt, &opts)? else { return Ok(()) };
     let px_per_pt = EMU_PER_POINT * scale;
     // paragraph boxes (px): the base of the per-paragraph hooks
     let para_hook = anim.filter(|a| !a.paras.is_empty());
@@ -268,6 +345,10 @@ fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64,
             Some((i, _)) => cx.slot_begin(*i),
             None => cx.save(),
         }
+        let marked = !line.marks.is_empty();
+        for k in line.marks.iter().filter(|k| k.behind) {
+            paint_mark(cx, k, x, by, scale);
+        }
         if let Some(b) = line.bullet.as_ref() {
             let size_px = b.font.size_pt * px_per_pt;
             // the bullet follows the paragraph's first unit when the text enters by unit (its state only gates it)
@@ -294,7 +375,7 @@ fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64,
             let img = b.image.as_ref().and_then(|i| cx.image_plain(i));
             if b.image.is_some() {
                 if let Some(im) = img {
-                    let h_px = b.font.size_pt * px_per_pt * 0.8;
+                    let h_px = b.font.size_pt * px_per_pt * if ppt { crate::text::layout::IMAGE_BULLET } else { 0.8 };
                     let wpx = if im.h > 0.0 { (h_px * im.w) / im.h } else { h_px };
                     cx.draw_image(im.src, None, [x + b.x * scale, by - h_px, wpx, h_px]);
                 }
@@ -334,6 +415,10 @@ fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64,
             _ => {
                 for r in &line.runs {
                     let st = Style { st: pst_style, all: all.as_ref() };
+                    if matches!(flow, Flow::EastAsian | Flow::Mongolian) && r.text.chars().any(crate::text::layout::upright_glyph) {
+                        draw_upright(cx, r, x, by, scale, px_per_pt, line_box.as_ref(), shape_shadow, st);
+                        continue;
+                    }
                     draw_run(
                         cx,
                         r,
@@ -347,7 +432,11 @@ fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64,
                         line_box.as_ref(),
                         shape_shadow,
                         st,
+                        !marked,
                     );
+                }
+                for k in line.marks.iter().filter(|k| !k.behind) {
+                    paint_mark(cx, k, x, by, scale);
                 }
             }
         }
@@ -520,6 +609,7 @@ fn draw_units(
             line_box,
             shape_shadow,
             st,
+            true,
         );
         if ust.is_some() {
             cx.slot_end();
@@ -548,6 +638,107 @@ fn device_width(cx: &mut Cx<'_>, text: &str, family: &str, size_px: f64, bold: b
     }
 }
 
+/// A highlight, an underline or a strikethrough: the box PowerPoint fills, in pieces for a dashed one.
+fn paint_mark(cx: &mut Cx<'_>, k: &Mark, x: f64, by: f64, scale: f64) {
+    use uo_render::slides::{Pair, PathOp};
+    // a line of more pieces than this is drawn whole
+    const MOST: f64 = 4000.0;
+    let (x0, x1, y0, y1) = (x + k.x0 * scale, x + k.x1 * scale, by + k.y0 * scale, by + k.y1 * scale);
+    if !(x1 > x0 && y1 > y0 && x0.is_finite() && x1.is_finite() && y0.is_finite() && y1.is_finite()) {
+        return;
+    }
+    match k.pen {
+        Pen::Dashes(d) if d.iter().sum::<f64>() * scale * MOST > x1 - x0 => {
+            cx.fill_css(k.color.as_str());
+            let mut at = x0;
+            for (i, step) in d.iter().cycle().enumerate() {
+                if at >= x1 {
+                    break;
+                }
+                let end = at + step * scale;
+                if i % 2 == 0 && end > at {
+                    cx.fill_rect(at, y0, math::min(end, x1) - at, y1 - y0);
+                }
+                at = end;
+            }
+        }
+        Pen::Wave(period, thick) if period * scale * MOST > x1 - x0 && period > 0.0 => {
+            let (half, t) = (period * scale / 2.0, thick * scale);
+            // the upper edge there and the lower one back
+            let mut edge = Vec::new();
+            let (mut at, mut up) = (x0, false);
+            // whole periods
+            while at < x1 + half || up {
+                edge.push((at, if up { y0 } else { y1 - t }));
+                (at, up) = (at + half, !up);
+            }
+            let back: Vec<(f64, f64)> = edge.iter().rev().map(|(x, y)| (*x, y + t)).collect();
+            let mut ops: Vec<PathOp> = edge.into_iter().chain(back).map(|(x, y)| PathOp::LineTo(Pair { x, y })).collect();
+            if let Some(first @ PathOp::LineTo(_)) = ops.first_mut() {
+                *first = PathOp::MoveTo(Pair { x: x0, y: y1 - t });
+            }
+            ops.push(PathOp::Close);
+            cx.fill_css(k.color.as_str());
+            cx.begin_path();
+            cx.path(ops);
+            cx.fill(None);
+        }
+        _ => {
+            cx.fill_css(k.color.as_str());
+            cx.fill_rect(x0, y0, x1 - x0, y1 - y0);
+        }
+    }
+}
+
+/// A run of a turned East Asian line: its ideographs and kana stand upright, one by one, the rest runs along the line.
+#[allow(clippy::too_many_arguments)]
+fn draw_upright(
+    cx: &mut Cx<'_>,
+    r: &PlacedRun,
+    x: f64,
+    by: f64,
+    scale: f64,
+    px_per_pt: f64,
+    line_box: Option<&[f64; 4]>,
+    shape_shadow: Option<&OuterShadow>,
+    st: Style<'_>,
+) {
+    use crate::text::layout::{upright_glyph, upright_origin};
+    let n = r.text.chars().count() as f64;
+    let mut pieces: Vec<(bool, String)> = Vec::new();
+    for c in r.text.chars() {
+        let up = upright_glyph(c);
+        match pieces.last_mut() {
+            Some((false, t)) if !up => t.push(c),
+            _ => pieces.push((up, c.to_string())),
+        }
+    }
+    // an upright letter takes an em; what is left is of the others
+    let ems = pieces.iter().filter(|p| p.0).count() as f64;
+    let spc = r.spc.unwrap_or(0.0);
+    let em = r.font.size_pt * EMU_PER_POINT + spc;
+    let rest = math::max(0.0, r.w - ems * em) / math::max(1.0, n - ems);
+    let mut at = r.x;
+    for (up, text) in pieces {
+        let w = if up { em } else { rest * text.chars().count() as f64 };
+        let piece = PlacedRun { x: at, w, text, ..r.clone() };
+        if up {
+            let (along, below) = upright_origin(piece.text.chars().next().unwrap_or(' '), &r.font);
+            let (px, py) = (x + (at + along) * scale, by - (r.rise.unwrap_or(0.0) - below) * scale);
+            cx.save();
+            cx.translate(px, py);
+            cx.rotate(-PI / 2.0);
+            cx.translate(-px, -py);
+            let flat = PlacedRun { rise: None, ..piece };
+            draw_run(cx, &flat, None, Some(w * scale), w * scale, px, py, scale, px_per_pt, line_box, shape_shadow, st, false);
+            cx.restore();
+        } else {
+            draw_run(cx, &piece, None, Some(w * scale), w * scale, x + at * scale, by, scale, px_per_pt, line_box, shape_shadow, st, false);
+        }
+        at += w;
+    }
+}
+
 /// `drawText` (render.ts:1638) for a placed run: its whole text, or the UTF-16 units of a unit piece (`laid_w` = `r.w × scale`
 /// when it is the whole text), with the animated style `st`.
 fn draw_run(
@@ -563,6 +754,7 @@ fn draw_run(
     line_box: Option<&[f64; 4]>,
     shape_shadow: Option<&OuterShadow>,
     st: Style<'_>,
+    lines: bool,
 ) {
     let f: &LayoutFont = &r.font;
     let size_px = f.size_pt * px_per_pt;
@@ -608,8 +800,8 @@ fn draw_run(
         let y = if up { math::round(by + size_px * 0.12) + 0.5 } else { math::round(by - size_px * 0.3) + 0.5 };
         Decoration { color: color_sym, width, y }
     };
-    let underline = if st.under(r.underline) { Some(deco(cx, true)) } else { None };
-    let strike = if r.strike { Some(deco(cx, false)) } else { None };
+    let underline = if lines && st.under(r.underline) { Some(deco(cx, true)) } else { None };
+    let strike = if lines && r.strike { Some(deco(cx, false)) } else { None };
     let span = match piece {
         Some(u) => cx.text_span_units(u),
         None => cx.text_span(&r.text),

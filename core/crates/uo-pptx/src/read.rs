@@ -301,6 +301,8 @@ pub struct BodyPrProps {
     pub ln_spc_reduction: Option<f64>,
     /// `rtlCol` (front D).
     pub rtl_col: Option<bool>,
+    pub anchor_ctr: Option<bool>,
+    pub upright: Option<bool>,
 }
 
 impl BodyPrProps {
@@ -323,7 +325,9 @@ impl BodyPrProps {
             autofit,
             font_scale,
             ln_spc_reduction,
-            rtl_col
+            rtl_col,
+            anchor_ctr,
+            upright
         )
     }
 }
@@ -476,16 +480,39 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
         }
     }
 
+    // the placeholder of the layout each one of the slide is (`!SlidesRules::ts_text`)
+    let of_layout = match layout_path.as_deref() {
+        Some(part) if !theme.rules.ts_text => layout_placeholders(&rd, &theme, &mut memo, part, &shapes)?,
+        _ => Vec::new(),
+    };
+    let link = |i: usize| of_layout.get(i).unwrap_or(&PhLink::Unread);
+    for (i, sh) in shapes.iter_mut().enumerate() {
+        if !matches!(link(i), PhLink::Absent) || sh.xfrm.is_some() {
+            continue;
+        }
+        if matches!(sh.ph_type.as_deref(), Some("dt" | "ftr" | "sldNum")) {
+            // it has no place: PowerPoint writes it from the corner of the slide, in a box of no size
+            sh.xfrm = Some(Xfrm { x: 0.0, y: 0.0, cx: 0.0, cy: 0.0, rot: None, flip_h: None, flip_v: None });
+            if let Some(tb) = sh.tx_body.as_deref_mut() {
+                tb.wrap = Some("none".into());
+            }
+        } else {
+            // the others are not drawn
+            sh.hidden = true;
+        }
+    }
+
     // inherits xfrm of placeholders without their own geometry
     let ph_map = placeholder_xfrm_map(&rd, &theme, &mut memo, layout_path.as_deref(), master_path.as_deref())?;
-    for sh in &mut shapes {
+    for (i, sh) in shapes.iter_mut().enumerate() {
         if sh.xfrm.is_none()
-            && let Some(t) = sh.ph_type.as_deref()
+            && let Some((t, idx)) = link(i).keys(sh)
+            && (sh.ph_type.is_some() || matches!(link(i), PhLink::Is(..)))
         {
             let x = ph_map
-                .get(&ph_key(Some(t), sh.ph_idx.as_deref()))
-                .or_else(|| ph_map.get(&ph_key(Some(t), None)))
-                .or_else(|| ph_map.get(&format!("idx:{}", sh.ph_idx.as_deref().unwrap_or(""))));
+                .get(&ph_key(t.as_deref(), idx.as_deref()))
+                .or_else(|| ph_map.get(&ph_key(t.as_deref(), None)))
+                .or_else(|| ph_map.get(&format!("idx:{}", idx.as_deref().unwrap_or(""))));
             if let Some(x) = x {
                 sh.xfrm = Some(*x);
             }
@@ -522,14 +549,15 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
             }
         }
     }
-    for sh in &mut shapes {
+    for (i, sh) in shapes.iter_mut().enumerate() {
         if sh.inherited == Some(true) || !has_ph(sh) {
             continue;
         }
+        let Some((t, idx)) = link(i).keys(sh) else { continue };
         let inh = sp_map
-            .get(&ph_key(sh.ph_type.as_deref(), sh.ph_idx.as_deref()))
-            .or_else(|| sp_map.get(&ph_key(sh.ph_type.as_deref(), None)))
-            .or_else(|| sp_map.get(&format!("idx:{}", sh.ph_idx.as_deref().unwrap_or(""))));
+            .get(&ph_key(t.as_deref(), idx.as_deref()))
+            .or_else(|| sp_map.get(&ph_key(t.as_deref(), None)))
+            .or_else(|| sp_map.get(&format!("idx:{}", idx.as_deref().unwrap_or(""))));
         let Some(inh) = inh else { continue };
         if sh.extras.as_ref().is_none_or(|e| e.fx().shadow.is_none()) && inh.shadow.is_some() {
             sh.extras_mut().fx_mut().shadow = inh.shadow.clone();
@@ -592,16 +620,17 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
 
     // bodyPr inherited from the placeholder (vertical anchor/insets/autofit/columns)
     let body_pr_map = placeholder_body_pr_map(src, layout_path.as_deref(), master_path.as_deref())?;
-    for sh in &mut shapes {
+    for (i, sh) in shapes.iter_mut().enumerate() {
         if sh.tx_body.is_none() || !has_ph(sh) {
             continue;
         }
+        let Some((t, idx)) = link(i).keys(sh) else { continue };
         // matches by idx in the layout before the type (the type falls to the master)
         let inh = body_pr_map
-            .get(&ph_key(sh.ph_type.as_deref(), sh.ph_idx.as_deref()))
-            .or_else(|| sh.ph_idx.as_deref().and_then(|i| body_pr_map.get(&format!("idx:{i}"))))
-            .or_else(|| body_pr_map.get(&ph_key(sh.ph_type.as_deref(), None)))
-            .or_else(|| body_pr_map.get(&ph_key(Some(master_type_of(sh.ph_type.as_deref().unwrap_or("body"))), None)));
+            .get(&ph_key(t.as_deref(), idx.as_deref()))
+            .or_else(|| idx.as_deref().and_then(|i| body_pr_map.get(&format!("idx:{i}"))))
+            .or_else(|| body_pr_map.get(&ph_key(t.as_deref(), None)))
+            .or_else(|| body_pr_map.get(&ph_key(Some(master_type_of(t.as_deref().unwrap_or("body"))), None)));
         let Some(inh) = inh else { continue };
         let Some(tb) = sh.tx_body.as_deref_mut() else { continue };
         if tb.anchor.is_none() && inh.anchor.is_some() {
@@ -637,6 +666,14 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
         if tb.x().rtl_col.is_none() && inh.rtl_col.is_some() {
             tb.x_mut().rtl_col = inh.rtl_col;
         }
+        if !theme.rules.ts_text {
+            if tb.x().anchor_ctr.is_none() && inh.anchor_ctr.is_some() {
+                tb.x_mut().anchor_ctr = inh.anchor_ctr;
+            }
+            if tb.x().upright.is_none() && inh.upright.is_some() {
+                tb.x_mut().upright = inh.upright;
+            }
+        }
         if tb.autofit.is_none() && inh.autofit.is_some() {
             tb.autofit = inh.autofit;
         }
@@ -651,25 +688,28 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
     // text-style cascade (spec 03 A/B): defaultTextStyle → master txStyles → fontRef of `<p:style>` →
     // placeholder lstStyle (master/layout) → the txBody's own lstStyle. Fills defaults in Run/Paragraph.
     let style_ctx = build_text_style_context(&rd, &theme, &mut memo, layout_path.as_deref(), master_path.as_deref())?;
-    for sh in &mut shapes {
+    for (i, sh) in shapes.iter_mut().enumerate() {
         if sh.tx_body.is_none() {
             continue;
         }
-        let keys: Vec<String> = if has_ph(sh) {
-            vec![
-                ph_key(sh.ph_type.as_deref(), sh.ph_idx.as_deref()),
-                ph_key(sh.ph_type.as_deref(), None),
-                format!("idx:{}", sh.ph_idx.as_deref().unwrap_or("")),
-            ]
-        } else {
-            Vec::new()
+        let of = if has_ph(sh) { link(i).keys(sh) } else { None };
+        let keys: Vec<String> = match &of {
+            Some((t, idx)) => {
+                vec![ph_key(t.as_deref(), idx.as_deref()), ph_key(t.as_deref(), None), format!("idx:{}", idx.as_deref().unwrap_or(""))]
+            }
+            None => Vec::new(),
         };
-        let m_type = match sh.ph_type.as_deref() {
+        let m_type = match of.as_ref().map_or(sh.ph_type.as_deref(), |o| o.0.as_deref()) {
             None | Some("obj" | "subTitle") => "body",
             Some(t) => t,
         };
         let master_keys: Vec<String> = if keys.is_empty() { Vec::new() } else { vec![ph_key(Some(m_type), None)] };
+        let own = sh.ph_type.clone();
+        if let (Some((t, _)), PhLink::Is(..)) = (&of, link(i)) {
+            sh.ph_type.clone_from(t);
+        }
         apply_shape_text_cascade(sh, &style_ctx, &theme, &keys, &master_keys);
+        sh.ph_type = own;
         // no layer defined the colour: the application default is tx1 (already through the clrMap — white in a dark theme)
         if let Some(tx1) = theme.colors.get("tx1").filter(|c| !c.as_str().is_empty())
             && let Some(tb) = sh.tx_body.as_deref_mut()
@@ -894,6 +934,45 @@ fn apply_bg(src: &dyn PartSource, theme: &Theme, st: &mut BgState, part_root: El
     Ok(st.bg.is_some() || st.image.is_some())
 }
 
+/// The placeholder of the layout a placeholder of the slide is.
+enum PhLink {
+    /// not a placeholder, or the TS rule: looked for by its own type and index
+    Unread,
+    /// the layout has none: it takes nothing from the layout nor from the master but the text style of its type
+    Absent,
+    /// the type and the index of the layout's
+    Is(Option<Box<str>>, Option<Box<str>>),
+}
+
+/// The type and the index of a placeholder.
+type PhKeys = (Option<Box<str>>, Option<Box<str>>);
+
+impl PhLink {
+    /// The type and the index the maps of the layout and the master are asked with.
+    fn keys(&self, sh: &Shape) -> Option<PhKeys> {
+        match self {
+            PhLink::Unread => Some((sh.ph_type.clone(), sh.ph_idx.clone())),
+            PhLink::Absent => None,
+            PhLink::Is(t, i) => Some((t.clone(), i.clone())),
+        }
+    }
+}
+
+/// PowerPoint's match (measured, `slides/text/holder` and `holder-idx`): the placeholder of the layout with the same index (0 when
+/// it has none, as a title), and the type is the one it has there.
+fn layout_placeholders(rd: &Rd<'_>, theme: &Theme, memo: &mut ShapeMemo, part: &str, shapes: &[Shape]) -> R<Vec<PhLink>> {
+    let own = memo.get(rd, theme, part, true)?;
+    let find = |sh: &Shape| {
+        if sh.inherited == Some(true) || !has_ph(sh) {
+            return PhLink::Unread;
+        }
+        let idx = |s: &Shape| s.ph_idx.as_deref().unwrap_or("0").to_owned();
+        let mine = own.iter().filter(|s| has_ph(s)).find(|s| idx(s) == idx(sh));
+        mine.map_or(PhLink::Absent, |s| PhLink::Is(s.ph_type.clone(), s.ph_idx.clone()))
+    };
+    Ok(shapes.iter().map(find).collect())
+}
+
 /// `placeholderXfrmMap` (`read.ts:545`): xfrm of the layout's placeholders (and the master's as fallback).
 fn placeholder_xfrm_map(
     rd: &Rd<'_>,
@@ -949,6 +1028,8 @@ fn placeholder_body_pr_map(src: &dyn PartSource, layout_path: Option<&str>, mast
                 num_col: int_attr(body_pr, "numCol"),
                 spc_col: int_attr(body_pr, "spcCol"),
                 rtl_col: body_pr.attr("rtlCol").map(|v| matches!(v, "1" | "true")),
+                anchor_ctr: body_pr.attr("anchorCtr").map(|v| matches!(v, "1" | "true")),
+                upright: body_pr.attr("upright").map(|v| matches!(v, "1" | "true")),
                 ..BodyPrProps::default()
             };
             let na = body_pr.first_child("a:normAutofit");
@@ -999,7 +1080,7 @@ fn build_text_style_context(
     master_path: Option<&str>,
 ) -> R<TextStyleContext> {
     let src = rd.src;
-    let mut ctx = TextStyleContext::default();
+    let mut ctx = TextStyleContext { ts: theme.rules.ts_text, ..TextStyleContext::default() };
     if let Some(pres) = src.xml("ppt/presentation.xml")?
         && let Some(dts) = pres.root().first_child("p:defaultTextStyle")
     {

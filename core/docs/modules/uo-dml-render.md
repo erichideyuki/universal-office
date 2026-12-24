@@ -955,3 +955,47 @@ bullets dropped). On Windows the screen now draws Wingdings' own ➢ ✓ ❖ (th
 **Tests:** `uo-dml-render/tests/symbol_fonts.rs` (codes kept with a yes, Unicode with a no, the TS never asks, fonts without a
 table); `uo-pptx/tests/pdf_symbol_fonts.rs` (the deck's PDF with the stand-ins: nothing missing, PowerPoint's copied text;
 without them the codes are never drawn as raw letters). The PDF digests of the decks with symbol fonts were re-blessed.
+
+## The text body as PowerPoint lays it out (2026-12, conformance corpus `slides/text`)
+
+`SlidesRules::ts_text` (in `ts_strict`) keeps the TS for every rule of this section. Measured with the decks of
+`core/tests/corpus/slides/text.uoc`, answered by PowerPoint 365; each deck has the name of its subject.
+
+- **Anchors and insets.** `just`/`dist` anchor as `b`; the default is `t`, for titles too. `anchorCtr` moves the block of lines by
+  half of what its widest line leaves. Insets that cross meet in the middle.
+- **No wrap** (`wrap="none"`): text wider than the box is aligned past both its sides; `just`/`dist` spread nothing.
+- **Autofit.** `lnSpcReduction` is subtracted from the percentage, not multiplied; spacing before and after in percent is not
+  reduced. `buSzPts` is not scaled. Superscript and small capitals are reduced after the scaled size was rounded, and only
+  once when both apply.
+- **Line spacing.** Points (`spcPts`, exact lines, `buSzPts`) are rounded to whole points. The box of a line comes from the
+  faces that draw it (`text/face_numbers.rs`: numbers read from the font files, for the fonts Office has and the host may
+  not) and, on the last line of a paragraph, from the face of its end mark (`endParaRPr`) at the size of the last run. A line
+  without characters has the size of the break that ends it, an empty paragraph without `endParaRPr` that of the paragraph
+  before.
+- **Alignment.** `justLow` and `thaiDist` are `just`; `dist` spreads every character of the line, from the first that is no space,
+  after the last tab; lines with Hebrew or Arabic only spread their words, and one word is centred. The decimal tab looks for the sign of
+  the run's language. `defTabSz="0"` is no tab stop.
+- **Font alignment** (`fontAlgn` t, ctr, b): each run by itself against the top, the middle or the foot of a single line.
+- **Bullets.** A character bullet is regular whatever the text is; a number is as bold and as slanted as the text. Superscript
+  and small capitals do not reduce it. It moves with centred and right-aligned text. A picture is 0.7 of the size high. Thai
+  numbers are 1.4 times the size.
+- **Numbers** (`text/number.rs`): the 41 schemes. A list goes on while scheme and `startAt` stay the same on its level; a
+  paragraph without a number of its level or above ends it, an empty paragraph does not. `circleNumWd*` are the signs of
+  Wingdings.
+- **Columns.** They are as high as the box; when the lines do not fit, one more line at a time until they do. The tallest one
+  is anchored: by the full height of its lines, or, when the columns had to grow, down to the foot of its last letters.
+- **Vertical text.** The insets of `vert`, `vert270` and `eaVert` are those of the page's sides. `eaVert` and `mongolianVert`
+  centre the letters in the line and stand Han, kana and their brackets upright. `wordArtVert` and `wordArtVertRtl` stack single
+  letters. A vertical flip turns the text by 180 degrees; no flip mirrors it. `upright` keeps it level.
+- **Breaking.** `latinLnBrk="1"` breaks Latin words anywhere; a soft hyphen shows at the break; a line does not break at a
+  non-breaking hyphen.
+- **Kerning.** None for the fonts that only have it in GPOS (Carlito, Caladea, Georgia...).
+
+Highlights, underlines and strikethroughs (`text/marks.rs`) are boxes of the line, not of the glyphs: the underline's place and
+thickness come from the faces it joins; `u="words"` leaves the spaces out; the heavy, double, dashed and wavy kinds have their own
+strokes; a highlight has the space a line breaks at. Not implemented: `a:uLn` (the outline of the underline).
+
+Not followed: Thai is broken by a dictionary in PowerPoint and by letter here; symbols PowerPoint draws as pictures by default
+(U+2714, U+263A, U+2122...) are glyphs here; the filler cell of stacked text is 0.133 em, an approximation; text on a path
+(`textArchUp`, `textCircle`...) is outlines here and single letters in PowerPoint's PDF. In a right-to-left paragraph both draw
+"1)" with the mirrored bracket; PowerPoint's PDF also names it so in its text, ours keeps the character of the number.

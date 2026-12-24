@@ -109,7 +109,7 @@ fn letters_no_open_font_has() {
     // the advances are PowerPoint's: a line of each script as long as PowerPoint's
     let scripts = ['\u{e01}'..='\u{e5b}', '\u{900}'..='\u{97f}', '\u{620}'..='\u{6ff}', '\u{4e00}'..='\u{9fff}', '\u{ac00}'..='\u{d7a3}'];
     let mut n = [0; 5];
-    for c in group("b3a").iter().take(6) {
+    for c in group("b3a").iter().chain(group("text")) {
         let office = drawing::parse(c.record("office").unwrap()).unwrap();
         let ours = readings(c, &office);
         for (p, o) in office.pages.iter().zip(&ours) {

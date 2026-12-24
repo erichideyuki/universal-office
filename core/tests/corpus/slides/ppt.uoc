@@ -3,7 +3,7 @@ uo-corpus 1
 === lo-footer-test
 @ ext ppt
 @ file slides/samples/legacy/lo-footer-test.ppt
-@ why engine: the prompt of the empty subtitle, which PowerPoint prints, is missing; the third bullet item is 0.5 pt higher; a text of page 3 is 6.4 pt shorter
+@ why suite, in part: a text of page 3 is 6.4 pt shorter
 --- !office
 clock 20261214143025
 page 720 405
@@ -37,7 +37,6 @@ k 2 rsve -12,-11
 === lo-reference
 @ ext ppt
 @ file slides/samples/legacy/lo-reference.ppt
-@ why engine: the prompt of the empty subtitle, which PowerPoint prints, is missing; the third bullet item is 0.5 pt higher
 --- !office < lo-footer-test
 @@ 1 1
 clock 20261214143026
@@ -237,7 +236,7 @@ k 1 ro -18
 === lo-wordart-test
 @ ext ppt
 @ file slides/samples/legacy/lo-wordart-test.ppt
-@ why engine: the prompt of the empty subtitle, which PowerPoint prints, is missing; the third bullet item is 0.5 pt higher; the letters of the WordArt have other sizes and forms
+@ why engine: the letters of the WordArt have other sizes and forms
 --- !office < lo-reference
 @@ 1 1
 clock 20261214143028
@@ -967,7 +966,7 @@ k 1 /fLTTOcagaozr,rarergrorvrês,vavevozoçã -17,-64,-20,-11,-13,-16,-80,-30,-1
 === pb-texto-2
 @ ext ppt
 @ file slides/samples/playback/pb-texto-2.ppt
-@ why engine: the text box in columns of page 5 is one picture, without its eight lines; the vertical text of page 6 is 3.5 pt to the right and lower
+@ why engine: the text box in columns of page 5 is one picture, without its eight lines
 --- !office
 clock 20261214143058
 page 960 540 f4f4f0
