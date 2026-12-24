@@ -9,8 +9,9 @@
 //! case), all with their R-P3 facets in both units (`tests/g_geom.rs`).
 
 use crate::resources::Resources;
-use crate::types::{CustCmd, CustPath, PathCmd, ShapeGeom};
+use crate::types::{CustCmd, CustPath, GeomEval, PathCmd, ShapeGeom};
 use std::f64::consts::PI;
+use uo_drawingml::PathSeg;
 use uo_jsnum::conv::truthy;
 use uo_jsnum::math;
 
@@ -475,6 +476,19 @@ pub struct ShapePart {
     pub fill: bool,
     pub stroke: bool,
     pub even_odd: bool,
+    /// the face of a preset that is darker or lighter than the fill (`<a:path fill="darkenLess">`): towards black by
+    /// `-shade`, or towards white by `shade`
+    pub shade: Option<f64>,
+}
+
+/// The colour (three units 0..1) of a face with `shade` ([`ShapePart::shade`]).
+#[must_use]
+pub fn shaded(rgb: [f64; 3], shade: Option<f64>) -> [f64; 3] {
+    match shade {
+        Some(v) if v < 0.0 => rgb.map(|c| c * math::max(0.0, 1.0 + v)),
+        Some(v) if v > 0.0 => rgb.map(|c| c + (1.0 - c) * math::min(1.0, v)),
+        _ => rgb,
+    }
 }
 
 /// The parts a painter builds for a shape (canvas.ts:439-451, pdf.ts:386-400), in its own unit:
@@ -484,8 +498,11 @@ pub struct ShapePart {
 /// - a line (`line` or a `straightConnector*` geom): the two points, rotated around the frame centre
 ///   when `rot` is truthy, stroke only;
 /// - `custom` with its paths: [`cust_paths`], each filled even-odd;
-/// - the rest: [`preset_path`] (the `Compact` evaluator; a `Drawingml` shape is evaluated by the
-///   painter with uo-drawingml), filled unless it is an [open preset](is_open_preset).
+/// - a preset [`preset_path_local`] draws: [`preset_path`] (the `Compact` evaluator; a `Drawingml`
+///   shape is evaluated by the painter with uo-drawingml), filled unless it is an
+///   [open preset](is_open_preset);
+/// - any other preset (callouts, scrolls, stars, flowchart…) of a [`GeomEval::Office`] shape: the paths of the official
+///   definition ([`official_parts`]); an unknown name is the rectangle.
 #[must_use]
 pub fn shape_parts(unit: LineUnit, geom: &ShapeGeom, res: &Resources, frame: [f64; 4], line: Option<[f64; 4]>) -> Vec<ShapePart> {
     let [x, y, w, h] = frame;
@@ -501,16 +518,113 @@ pub fn shape_parts(unit: LineUnit, geom: &ShapeGeom, res: &Resources, frame: [f6
         if truthy(rot) {
             cmds = rotate_path(&cmds, x + w / 2.0, y + h / 2.0, rot);
         }
-        return vec![ShapePart { cmds, fill: false, stroke: true, even_odd: false }];
+        return vec![ShapePart { cmds, fill: false, stroke: true, even_odd: false, shade: None }];
     }
     if name.iter().copied().eq("custom".encode_utf16())
         && let Some(c) = geom.cust.and_then(|id| res.cust(id))
     {
         return cust_paths(c, x, y, w, h, xf)
             .into_iter()
-            .map(|p| ShapePart { cmds: p.cmds, fill: p.fill, stroke: p.stroke, even_odd: true })
+            .map(|p| ShapePart { cmds: p.cmds, fill: p.fill, stroke: p.stroke, even_odd: true, shade: None })
             .collect();
     }
     let adj: Vec<(&[u16], f64)> = geom.adj.as_ref().map_or_else(Vec::new, |a| a.iter().map(|&(n, v)| (res.sym(n), v)).collect());
-    vec![ShapePart { cmds: preset_path(name, x, y, w, h, &adj, xf), fill: !is_open_preset(name), stroke: true, even_odd: false }]
+    if geom.eval == GeomEval::Office
+        && preset_label(name).is_empty()
+        && let Some(parts) = official_parts(name, [x, y, w, h], &adj, xf)
+    {
+        return parts;
+    }
+    vec![ShapePart {
+        cmds: preset_path(name, x, y, w, h, &adj, xf),
+        fill: !is_open_preset(name),
+        stroke: true,
+        even_odd: false,
+        shade: None,
+    }]
+}
+
+/// The parts of the preset `prst` by its official definition (uo-drawingml `eval_preset`), one per `<a:path>`; `None`: no
+/// definition, or no path.
+fn official_parts(prst: &[u16], frame: [f64; 4], adj: &[(&[u16], f64)], xf: ShapeXf) -> Option<Vec<ShapePart>> {
+    let [x, y, w, h] = frame;
+    let name = String::from_utf16(prst).ok()?;
+    let names: Vec<String> = adj.iter().map(|(n, _)| String::from_utf16_lossy(n)).collect();
+    let names: Vec<&str> = names.iter().map(String::as_str).collect();
+    let values: Vec<f64> = adj.iter().map(|a| a.1).collect();
+    let own = (!adj.is_empty()).then_some((values.as_slice(), names.as_slice()));
+    let g = uo_drawingml::eval_preset(&name, w, h, own.map(|o| o.0), own.map(|o| o.1))?;
+    let parts: Vec<ShapePart> = (g.subs.iter().zip(&g.fill).zip(&g.stroke))
+        .filter(|((segs, _), _)| !segs.is_empty())
+        .map(|((segs, fill), stroke)| ShapePart {
+            cmds: place(&seg_cmds(segs), x, y, w, h, xf),
+            // (a line has nothing to fill)
+            fill: fill.is_some() && segs.len() > 2,
+            stroke: *stroke,
+            even_odd: false,
+            shade: fill.filter(|v| truthy(*v)),
+        })
+        .collect();
+    (!parts.is_empty()).then_some(parts)
+}
+
+/// An arc (radians) in quarters of an ellipse from its start and what is left last, as Office cuts it; `None`: nothing
+/// drawn (no sweep, or more than [`MAX_ARC_PIECES`]).
+fn quarters(out: &mut Vec<PathCmd>, (cx, cy): (f64, f64), (rx, ry): (f64, f64), start: f64, sweep: f64) -> Option<(f64, f64)> {
+    let whole = math::abs(sweep) / (PI / 2.0);
+    if !(whole > 0.0 && whole <= MAX_ARC_PIECES) {
+        return None;
+    }
+    let at = |a: f64| (cx + rx * math::cos(a), cy + ry * math::sin(a));
+    let step = if sweep < 0.0 { -PI / 2.0 } else { PI / 2.0 };
+    let (mut a, mut left, mut p) = (start, whole, at(start));
+    while left > 1e-9 {
+        let b = a + step * math::min(left, 1.0);
+        let k = (4.0 / 3.0) * math::tan((b - a) / 4.0);
+        let q = at(b);
+        out.push(PathCmd::C {
+            x1: p.0 - k * rx * math::sin(a),
+            y1: p.1 + k * ry * math::cos(a),
+            x2: q.0 + k * rx * math::sin(b),
+            y2: q.1 - k * ry * math::cos(b),
+            x: q.0,
+            y: q.1,
+        });
+        (a, p) = (b, q);
+        left -= 1.0;
+    }
+    Some(p)
+}
+
+/// The segments of a path of uo-drawingml with its arcs and quadratic curves as cubic ones.
+fn seg_cmds(segs: &[PathSeg]) -> Vec<PathCmd> {
+    let mut out = Vec::with_capacity(segs.len());
+    let (mut cur, mut start) = ((0.0, 0.0), (0.0, 0.0));
+    for s in segs {
+        match *s {
+            PathSeg::M { x, y } => {
+                out.push(PathCmd::M { x, y });
+                (cur, start) = ((x, y), (x, y));
+            }
+            PathSeg::L { x, y } => {
+                out.push(PathCmd::L { x, y });
+                cur = (x, y);
+            }
+            PathSeg::C { x1, y1, x2, y2, x, y } => {
+                out.push(PathCmd::C { x1, y1, x2, y2, x, y });
+                cur = (x, y);
+            }
+            PathSeg::Q { x1, y1, x, y } => {
+                let third = |a: f64, b: f64| a + (2.0 / 3.0) * (b - a);
+                out.push(PathCmd::C { x1: third(cur.0, x1), y1: third(cur.1, y1), x2: third(x, x1), y2: third(y, y1), x, y });
+                cur = (x, y);
+            }
+            PathSeg::E { cx, cy, rx, ry, a0, a1, .. } => cur = quarters(&mut out, (cx, cy), (rx, ry), a0, a1 - a0).unwrap_or(cur),
+            PathSeg::Z => {
+                out.push(PathCmd::Z);
+                cur = start;
+            }
+        }
+    }
+    out
 }

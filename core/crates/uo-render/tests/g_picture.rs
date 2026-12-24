@@ -199,7 +199,10 @@ fn picture_parity() {
                 subs_out(s, &pic::shape_subs(geom.as_ref(), &syms, w, h, flip_h, flip_v));
             }
         });
-        rep.check("subs", "v", &got);
+        // one of the presets is a cloud, whose arcs are Word's now and not the TS's (uo-drawingml preset_parity.rs compares
+        // the paths of every preset one by one)
+        rep.accept("subs", "v", &got, "the angles of a stretched path's arcs, measured in Word");
+        assert_eq!(got, "18842:9cb7747cdaaad93c044b5ed799de8b79");
     }
     for (name, store) in [("colored.canvas", ChannelStore::Clamp), ("colored.pdf", ChannelStore::Wrap)] {
         let mut r = Rng::new(140);

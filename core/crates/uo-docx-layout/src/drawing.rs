@@ -468,7 +468,7 @@ pub fn shape_geom(style: &ShapeStyle, w: &mut ResWriter<'_>) -> LResult<ShapeGeo
         rot: defined(style.rot),
         fill_alpha: defined(style.fill_alpha),
         line_alpha: defined(style.line.as_ref().and_then(|l| l.alpha)),
-        eval: GeomEval::Compact,
+        eval: GeomEval::Office,
     })
 }
 
