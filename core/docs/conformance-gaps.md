@@ -162,14 +162,6 @@ the line and the `@ why`.
 
 ## Excel: printing, values and editing (`sheet/`)
 
-- sheet/print/gridlines (and nearly every document that prints gridlines): Excel draws the outer frame of the
-  gridlines 8 dots wide (1 pt), the engine 1 dot.
-- sheet/print/headings, grid-head, dr-center-head: Excel draws the lines of the printed headings 8 dots wide, the
-  engine 1 dot.
-- sheet/print/dr-draft, bw-draft: in draft Excel prints no gridlines; the engine does.
-- sheet/print/bw-draft: in black and white Excel prints the text in black and no fill; the engine keeps the colours.
-- sheet/print/s-showcase: the print has no table style and no data bars; underlines and double borders have other
-  widths, and booleans, errors and dates sit at other places.
 - sheet/print/dr-chart-one (also dr-chart-col, -bar, -stacked, -line, -area and dr-chartsheet): axes, labels and plot
   area are up to about 5 pt from Excel's.
 - sheet/print/dr-chart-one, dr-chart-line: chart lines are printed 1 pt wide where Excel has 0.5 pt (axes, gridlines)
@@ -182,40 +174,33 @@ the line and the `@ why`.
   is 4:3 line widths, the engine's 5:3 (dash_pattern in uo-dml-render).
 - sheet/print/dr-shapes: Excel rasterizes the shadow of a shape and of its text as pictures; the engine has no such
   pictures.
-- sheet/print/dr-rich, s-gaps-smoke: rich text in a cell is painted as one run; in dr-rich its row also has another
-  height.
-- sheet/print/s-gaps-smoke: a gradient fill of a cell is printed in one colour.
-- sheet/print/merge-break, cal-calibri, fonts-cal: Excel prints no gridlines inside a merged cell, where a text
-  overflows its column, or under a filled cell; the engine does.
-- sheet/print/nf-calibri-20: Excel cuts the last column of a page at the right margin; the engine prints it whole.
-- sheet/print/dr-widths, numbers-hash: General numbers in narrow columns are shortened or replaced by #### at other
-  widths.
-- sheet/print/dr-hf-text-image: Excel lays the picture of a header inline with its text; the engine puts it at the
-  edge of the section.
+- sheet/print/dr-rich: in a row made higher by another size, the texts of a rich cell stand 1.3 to 2.2 pt higher.
+- sheet/print/overflow, fonts, s-showcase: right-aligned and centred texts in Aptos Narrow (a workbook without a theme, whose
+  font the suite does not have) are up to 10 pt from Excel's: the stand-in has other widths.
 - sheet/print/dr-group-cxn: Excel fills the outline of a connector and the engine strokes it; the turned shape of the
   group is about 2 pt off.
 - sheet/print/dr-formats: the shapes of a metafile have a black outline here and none in Excel.
 - sheet/print/dr-crop-rot: Excel embeds only the cropped pixels; the engine embeds the whole picture and clips it.
 - sheet/print/dr-pic-offsets: Excel prints a sliver of a picture whose offset is past its cell, and resamples a low
   picture; the engine does neither.
-- sheet/print/papers, overflow, hf-codes, hf-styles, s-demo, cal-calibri16: single texts moved by 0.7 pt up to tens of
-  points (header text, overflowing text, accounting format, 16 pt Normal font).
-- sheet/open/sh1-other-row (and the other sh1 and sh7 documents): a formula without a stored value whose result is 0
-  is shown empty; Excel shows 0.
-- sheet/find/find-part, find-whole: for a lone ~ Excel finds the cell the search starts from; the engine finds
-  nothing.
-- sheet/edit/undo-restore: Fill Down writes a 17-digit number with 15 digits.
-- sheet/text/right-to-left: lines with an indent or past the left edge of the page start about 20 pt from where Excel
-  puts them.
+- sheet/print/papers: a Letter page on an A4 printer (the driver scales it). hf-codes: a header in 14 pt Arial is 0.7 pt lower
+  in Excel. hf-styles: Excel prints `a&&b` after other codes as `a&B`. s-demo, cal-calibri16: single texts 0.7 pt apart.
+- sheet/cells/cell-gradient: Excel prints oblique and path gradients as pictures of the screen's pixels; ours are shadings.
+- sheet/cells/cell-borders, -borders-grid, -bw, cell-edges, sheet/print/fonts-cal: where borders or gridlines of different
+  cells meet in a corner, up to 2 pt of a line.
+- sheet/cells/cell-cf: Excel prints the icons of a conditional format as pictures of 24 pixels; ours are vectors.
+- sheet/cells/cell-rich: the last line of a wrapped rich text in a smaller font is 0.7 pt too low.
 - Not explained, may be Excel: in files/xls/a-cells and sheet/values/a-cells Excel stores #NAME? for TRANSPOSE and an
   array SUM, and the engine calculates them. The circular references of b-book move on at every calculation.
 
 ## Formulas (`calc/`)
 
 - The bar shows ='TRUE'!A1 where Portuguese Excel has =TRUE!A1: the quotes follow the language: entry/rewrite.
-- The COUP* functions with settlement on serial 0: fin/COUPDAYBS.
 - The 15th digit of some statistical, complex and financial functions (order of the operations): stat-dist, eng/IMCSC,
   fin/PPMT.
+- XIRR: Excel ends at a value `guess * n / 2^k` 1E-9 to 6E-9 from the root, so it halves an interval; when it stops was not
+  found: rates/XIRR, fin/XIRR. RATE, IRR and YIELD stop before full convergence too.
+- COUPDAYS on basis 1 with four coupons a year, settled on 31 August: 92 days in Excel: fin/COUPDAYS.
 
 ## Other formats and saving (`files/`)
 

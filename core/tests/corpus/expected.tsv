@@ -166,124 +166,53 @@ files/xls/f-shapes	draw.at=18.86 draw.fill=106.45 draw.line=10.76 draw.lw=167.5 
 files/xls/xls1-0040	c.f=9.11 cond=2 values=21.2
 files/xls/xls1-0058	c.f=4.85 cond=4 values=11.5
 files/xls/xls1-0073	c.f=13.97 values=27.98
+sheet/cells/cell-borders	p1:edge-look=0.24 p1:edges=1.22
+sheet/cells/cell-borders-grid	p1:edge-look=0.95 p1:edges=1.03
+sheet/cells/cell-bw	p1:edge-look=5.8 p1:edges=0.01
+sheet/cells/cell-cf	p1:fills=0.28 p1:pictures=20 p1:pictures-lost=20
+sheet/cells/cell-edges	p2:edge-look=0.01 p2:edges=0.01
+sheet/cells/cell-gradient	p1:fills=0.77 p1:pictures=3 p1:pictures-lost=3
+sheet/cells/cell-rich	p1:far=0.84 p1:moved=2.24
 sheet/edit	documents=34
-sheet/edit/undo-restore	9:A9=2
 sheet/find	documents=12
-sheet/find/find-part	49:find=1
-sheet/find/find-whole	49:find=1
 sheet/open	documents=31
-sheet/open/sh1-cells-c-a-b	1:A20:text=1 1:B20:text=1
-sheet/open/sh1-cells-out-of-order	1:A20:text=1
-sheet/open/sh1-collide	1:A20:text=1
-sheet/open/sh1-collide-later	1:B20:text=1
-sheet/open/sh1-dropped-then-noref	1:A20:text=1 1:B20:text=1 1:D20:text=1
-sheet/open/sh1-earlier-row	1:A20:text=1 1:B20:text=1 1:C20:text=1
-sheet/open/sh1-noref-after-other	1:A20:text=1 1:B20:text=1 1:D20:text=1
-sheet/open/sh1-other-row	1:A20:text=1 1:B20:text=1 1:E20:text=1
-sheet/open/sh1-other-then-lower	1:B20:text=1 1:C20:text=1
-sheet/open/sh1-rows-5-3-4	1:A20:text=1 1:B20:text=1
-sheet/open/sh1-rows-5-3-6	1:A20:text=1
-sheet/open/sh1-rows-5-3-noref	1:A20:text=1 1:B20:text=1 1:D20:text=1
-sheet/open/sh1-rows-back-attrs	1:A20:text=1
-sheet/open/sh1-rows-out-of-order	1:A20:text=1
-sheet/open/sh7-dup-row-apart	1:C20:text=1
-sheet/open/sh7-dup-row-noref	1:C20:text=1
 sheet/print	documents=141 in-part=28
-sheet/print/bw-draft	p1:edges=32.1 p1:fills=0.45 p1:look=3
-sheet/print/cal-aptosn	p1:edge-look=32.04 p1:edges=9.22 p2:edge-look=23.01 p2:edges=4.94 p3:edge-look=31.16 p4:edge-look=22.14 p5:edge-look=30.09 p6:edge-look=21.06 p7:edge-look=27.69
-sheet/print/cal-arial10	p1:edge-look=30.83 p1:edges=8.79 p2:edge-look=22.28 p2:edges=4.71 p3:edge-look=29.97 p4:edge-look=21.42 p5:edge-look=28.92 p6:edge-look=20.37 p7:edge-look=26.58
-sheet/print/cal-calibri	p1:edge-look=31.13 p1:edges=8.78 p2:edge-look=22.54 p2:edges=4.71 p3:edge-look=30.26 p4:edge-look=21.67 p5:edge-look=29.19 p6:edge-look=20.6 p7:edge-look=26.79
-sheet/print/cal-calibri16	p10:edge-look=18.72 p11:edge-look=30.84 p1:edge-look=31.72 p1:edges=8.86 p1:far=0.83 p1:moved=0.83 p2:edge-look=22.88 p2:edges=4.75 p3:edge-look=30.91 p4:edge-look=22.07 p5:edge-look=28.57 p6:edge-look=19.73 p7:edge-look=25.1 p8:edge-look=16.26 p9:edge-look=27.56
-sheet/print/cal-liberation	p1:edge-look=29.9 p1:edges=8.63 p2:edge-look=21.47 p2:edges=4.63 p3:edge-look=28.67 p4:edge-look=20.24 p5:edge-look=27.2 p6:edge-look=18.77 p7:edge-look=24.71 p8:edge-look=16.28 p9:edge-look=27.22
-sheet/print/center	p1:edge-look=8.39
-sheet/print/colwidth-default	p1:edge-look=16.41 p2:edge-look=16.41 p3:edge-look=9.02
-sheet/print/dr-area	p1:edge-look=13.27
-sheet/print/dr-areas2	p1:edge-look=6.78 p2:edge-look=11.03
-sheet/print/dr-break-col	p1:drawing-far=1.58 p1:drawing-moved=6.78 p1:drawing-parts=10.28 p1:drawing-parts-lost=1 p1:drawing-stroke=5.25 p1:edge-look=29.09 p2:drawing-far=4.3 p2:drawing-lost=1 p2:drawing-moved=8.74 p2:drawing-parts=63.84 p2:drawing-parts-lost=1 p2:drawing-stroke=12.25 p2:edge-look=29.09 p3:edge-look=19.06
-sheet/print/dr-break-man	p1:edge-look=13.86 p2:edge-look=13.86 p3:edge-look=16.72 p4:edge-look=16.72
-sheet/print/dr-break-row	p1:drawing-extra=3 p1:drawing-far=4.32 p1:drawing-moved=13.25 p1:drawing-parts=2.77 p1:drawing-parts-lost=1 p1:drawing-stroke=1.75 p1:edge-look=33.13 p2:drawing-extra=2 p2:drawing-far=1.93 p2:drawing-moved=6.74 p2:drawing-stroke=0.25 p2:edge-look=33.13 p3:edge-look=16.99 p4:edge-look=21.66 p5:edge-look=21.66 p6:edge-look=5.52
-sheet/print/dr-center-head	p1:edge-look=19.05 p1:edges=7.07
-sheet/print/dr-chart-area	p1:drawing-far=4.19 p1:drawing-moved=10.73 p1:drawing-parts=7.6 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p1:edge-look=23.04 p2:drawing-parts=7.43 p2:drawing-parts-lost=1 p2:drawing-stroke=3.25 p2:edge-look=15.87
-sheet/print/dr-chart-bar	p1:drawing-far=4.56 p1:drawing-moved=69.4 p1:drawing-parts=12.05 p1:drawing-parts-lost=1 p1:drawing-stroke=2.75 p1:edge-look=23.04 p2:drawing-far=4.17 p2:drawing-lost=1 p2:drawing-moved=14.92 p2:drawing-parts=5.46 p2:drawing-stroke=1.75 p2:edge-look=15.87
-sheet/print/dr-chart-col	p1:drawing-far=4.19 p1:drawing-moved=10.73 p1:drawing-parts=6.47 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p1:edge-look=23.04 p2:drawing-parts=7.43 p2:drawing-parts-lost=1 p2:drawing-stroke=3.25 p2:edge-look=15.87
-sheet/print/dr-chart-doughnut	p1:drawing-far=4.19 p1:drawing-moved=4.19 p1:drawing-parts=11.5 p1:drawing-stroke=0.25 p1:edge-look=23.04 p2:drawing-parts=2.21 p2:drawing-stroke=0.25 p2:edge-look=15.87
-sheet/print/dr-chart-line	p1:drawing-far=5.29 p1:drawing-lost=1 p1:drawing-moved=17.99 p1:drawing-parts=34.73 p1:drawing-parts-lost=1 p1:drawing-stroke=9.25 p1:edge-look=23.04 p2:drawing-far=0.91 p2:drawing-lost=1 p2:drawing-moved=0.91 p2:drawing-parts=23.07 p2:drawing-parts-lost=1 p2:drawing-stroke=8.25 p2:edge-look=15.87
-sheet/print/dr-chart-one	p1:drawing-far=3.79 p1:drawing-moved=10.14 p1:drawing-parts=5.72 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p1:edge-look=25.06 p2:edge-look=13.59
-sheet/print/dr-chart-pie	p1:drawing-far=31.29 p1:drawing-moved=114.64 p1:drawing-parts=8.34 p1:drawing-stroke=0.25 p1:edge-look=23.04 p2:drawing-far=24.14 p2:drawing-lost=2 p2:drawing-moved=21.36 p2:drawing-parts=1.2 p2:drawing-stroke=0.25 p2:edge-look=15.87
-sheet/print/dr-chart-scatter	p1:drawing-far=9.47 p1:drawing-moved=21.99 p1:drawing-parts=165.27 p1:drawing-stroke=10.25 p1:edge-look=23.04 p2:drawing-far=14.05 p2:drawing-lost=1 p2:drawing-moved=17.92 p2:drawing-parts=287.98 p2:drawing-parts-lost=6 p2:drawing-stroke=8.25 p2:edge-look=15.87
-sheet/print/dr-chart-stacked	p1:drawing-far=4.19 p1:drawing-lost=1 p1:drawing-moved=18.79 p1:drawing-parts=6.16 p1:drawing-parts-lost=1 p1:drawing-stroke=5.75 p1:edge-look=23.04 p2:drawing-far=0.91 p2:drawing-moved=2.48 p2:drawing-parts=7.2 p2:drawing-parts-lost=1 p2:drawing-stroke=5.25 p2:edge-look=15.87
+sheet/print/cal-calibri16	p1:far=0.83 p1:moved=0.83
+sheet/print/dr-break-col	p1:drawing-far=1.58 p1:drawing-moved=6.78 p1:drawing-parts=10.28 p1:drawing-parts-lost=1 p1:drawing-stroke=5.25 p2:drawing-far=4.3 p2:drawing-lost=1 p2:drawing-moved=8.74 p2:drawing-parts=63.84 p2:drawing-parts-lost=1 p2:drawing-stroke=12.25
+sheet/print/dr-break-row	p1:drawing-extra=3 p1:drawing-far=4.32 p1:drawing-moved=13.25 p1:drawing-parts=2.77 p1:drawing-parts-lost=1 p1:drawing-stroke=1.75 p2:drawing-extra=2 p2:drawing-far=1.93 p2:drawing-moved=6.74 p2:drawing-stroke=0.25
+sheet/print/dr-chart-area	p1:drawing-far=4.19 p1:drawing-moved=10.73 p1:drawing-parts=7.6 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p2:drawing-parts=7.43 p2:drawing-parts-lost=1 p2:drawing-stroke=3.25
+sheet/print/dr-chart-bar	p1:drawing-far=4.56 p1:drawing-moved=69.4 p1:drawing-parts=12.05 p1:drawing-parts-lost=1 p1:drawing-stroke=2.75 p2:drawing-far=4.17 p2:drawing-lost=1 p2:drawing-moved=14.92 p2:drawing-parts=5.46 p2:drawing-stroke=1.75
+sheet/print/dr-chart-col	p1:drawing-far=4.19 p1:drawing-moved=10.73 p1:drawing-parts=6.47 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p2:drawing-parts=7.43 p2:drawing-parts-lost=1 p2:drawing-stroke=3.25
+sheet/print/dr-chart-doughnut	p1:drawing-far=4.19 p1:drawing-moved=4.19 p1:drawing-parts=11.5 p1:drawing-stroke=0.25 p2:drawing-parts=2.21 p2:drawing-stroke=0.25
+sheet/print/dr-chart-line	p1:drawing-far=5.29 p1:drawing-lost=1 p1:drawing-moved=17.99 p1:drawing-parts=34.73 p1:drawing-parts-lost=1 p1:drawing-stroke=9.25 p2:drawing-far=0.91 p2:drawing-lost=1 p2:drawing-moved=0.91 p2:drawing-parts=23.07 p2:drawing-parts-lost=1 p2:drawing-stroke=8.25
+sheet/print/dr-chart-one	p1:drawing-far=3.79 p1:drawing-moved=10.14 p1:drawing-parts=5.72 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75
+sheet/print/dr-chart-pie	p1:drawing-far=31.29 p1:drawing-moved=114.64 p1:drawing-parts=8.34 p1:drawing-stroke=0.25 p2:drawing-far=24.14 p2:drawing-lost=2 p2:drawing-moved=21.36 p2:drawing-parts=1.2 p2:drawing-stroke=0.25
+sheet/print/dr-chart-scatter	p1:drawing-far=9.47 p1:drawing-moved=21.99 p1:drawing-parts=165.27 p1:drawing-stroke=10.25 p2:drawing-far=14.05 p2:drawing-lost=1 p2:drawing-moved=17.92 p2:drawing-parts=287.98 p2:drawing-parts-lost=6 p2:drawing-stroke=8.25
+sheet/print/dr-chart-stacked	p1:drawing-far=4.19 p1:drawing-lost=1 p1:drawing-moved=18.79 p1:drawing-parts=6.16 p1:drawing-parts-lost=1 p1:drawing-stroke=5.75 p2:drawing-far=0.91 p2:drawing-moved=2.48 p2:drawing-parts=7.2 p2:drawing-parts-lost=1 p2:drawing-stroke=5.25
 sheet/print/dr-chartsheet	p2:drawing-far=4.48 p2:drawing-moved=9.37 p2:drawing-parts=24.65 p2:drawing-parts-lost=1 p2:drawing-stroke=3.75
 sheet/print/dr-chartsheet-default	p2:drawing-far=2.55 p2:drawing-moved=11.97 p2:drawing-parts=89.41 p2:drawing-parts-lost=1 p2:drawing-stroke=14.25
 sheet/print/dr-chartsheet-p	p2:drawing-extra=1 p2:drawing-far=88.51 p2:drawing-moved=153.87 p2:drawing-parts=90.91 p2:drawing-stroke=0.25
-sheet/print/dr-crop-rot	p1:drawing-parts=1.54 p1:edge-look=29.09 p1:pictures=2 p1:pictures-by=16 p2:drawing-parts=1.54 p2:edge-look=17.63
-sheet/print/dr-draft	p1:edges=344.94 p2:edges=45.5
-sheet/print/dr-fit	p1:drawing-far=13.45 p1:drawing-moved=72.03 p1:drawing-parts=3.28 p1:drawing-stroke=0.75 p1:edge-look=28.58
-sheet/print/dr-formats	p1:drawing-parts-lost=2 p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-group-cxn	p1:drawing-parts=3.58 p1:drawing-parts-lost=6 p1:drawing-stroke=0.25 p1:edge-look=27.08 p2:edge-look=15.61
-sheet/print/dr-hf-text-image	p1:far=59.18 p1:moved=51.57 p1:pictures=4 p1:pictures-by=9.12
-sheet/print/dr-hidden	p1:edge-look=26.05
-sheet/print/dr-land	p1:drawing-far=4.53 p1:drawing-moved=79.92 p1:drawing-parts=14.66 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p1:edge-look=29.36
-sheet/print/dr-noprint	p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-one-scale	p1:edge-look=18.39
+sheet/print/dr-crop-rot	p1:drawing-parts=1.54 p1:pictures=2 p1:pictures-by=16 p2:drawing-parts=1.54
+sheet/print/dr-fit	p1:drawing-far=13.45 p1:drawing-moved=72.03 p1:drawing-parts=3.28 p1:drawing-stroke=0.75
+sheet/print/dr-formats	p1:drawing-parts-lost=2
+sheet/print/dr-group-cxn	p1:drawing-parts=3.58 p1:drawing-parts-lost=6 p1:drawing-stroke=0.25
+sheet/print/dr-land	p1:drawing-far=4.53 p1:drawing-moved=79.92 p1:drawing-parts=14.66 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75
 sheet/print/dr-outside-chart	p4:drawing-far=4.22 p4:drawing-moved=10.73 p4:drawing-parts=8.88 p4:drawing-parts-lost=1 p4:drawing-stroke=3.75 p6:drawing-lost=1 p6:drawing-parts=6.4 p6:drawing-parts-lost=1 p6:drawing-stroke=3.25
-sheet/print/dr-pic-abs	p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-pic-offsets	p1:edge-look=29.09 p1:pictures=4 p1:pictures-by=38.18 p2:edge-look=17.63
-sheet/print/dr-pic-one	p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-pic-two	p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-rich	p1:edge-look=8.8 p1:edges=99.51 p1:extra=4 p1:far=16.63 p1:lost=10 p1:moved=232.47 p2:edge-look=6.45 p2:edges=50.3 p2:extra=1 p2:far=16.58 p2:lost=2 p2:moved=116.06
-sheet/print/dr-scale150	p1:edge-look=32.98 p2:edge-look=32.98 p3:edge-look=21.45 p4:drawing-far=6.4 p4:drawing-font=0.71 p4:drawing-moved=15.84 p4:drawing-parts=14.44 p4:drawing-parts-lost=1 p4:drawing-stroke=2.63 p4:edge-look=32.98 p5:edge-look=32.98 p6:edge-look=21.45 p7:drawing-font=0.17 p7:edge-look=24.38 p8:edge-look=24.38 p9:edge-look=12.85
-sheet/print/dr-scale50	p1:drawing-far=2.11 p1:drawing-moved=2.11 p1:drawing-parts=4 p1:drawing-parts-lost=1 p1:drawing-stroke=5.87 p1:edge-look=26.36
-sheet/print/dr-shapes	p1:drawing-stroke=2.5 p1:edge-look=27.08 p1:pictures=2 p1:pictures-lost=2 p2:edge-look=15.61 p2:pictures=1 p2:pictures-lost=1
-sheet/print/dr-titlecols	p1:edge-look=25.06 p2:drawing-far=4.18 p2:drawing-moved=11.08 p2:drawing-parts=5.34 p2:drawing-parts-lost=1 p2:drawing-stroke=3.75 p2:edge-look=25.06 p3:drawing-parts=1.2 p3:drawing-stroke=0.25 p3:edge-look=25.06 p4:edge-look=16.46
-sheet/print/dr-titles	p1:edge-look=33.13 p2:edge-look=33.13 p3:edge-look=22.64 p4:edge-look=21.66 p5:edge-look=21.66 p6:edge-look=11.17
-sheet/print/dr-widths	p1:edge-look=22.69 p1:edges=0.18 p1:lost=6 p2:edge-look=23.74
-sheet/print/fonts	p1:edge-look=15.08 p1:edges=3.34 p1:far=1.83 p1:moved=2.53 p2:edge-look=8.76 p2:far=1.58 p2:moved=1.58
-sheet/print/fonts-cal	p1:edge-look=14.9 p1:edges=3.31 p2:edge-look=8.62
-sheet/print/grid-head	p10:edge-look=39.24 p10:edges=12.5 p11:edge-look=39.24 p11:edges=12.5 p12:edge-look=27.51 p12:edges=9.07 p1:edge-look=49.04 p1:edges=16.8 p2:edge-look=49.04 p2:edges=16.8 p3:edge-look=37.31 p3:edges=13.37 p4:edge-look=49.04 p4:edges=16.8 p5:edge-look=49.04 p5:edges=16.8 p6:edge-look=37.31 p6:edges=13.37 p7:edge-look=49.04 p7:edges=16.8 p8:edge-look=49.04 p8:edges=16.8 p9:edge-look=37.31 p9:edges=13.37
-sheet/print/gridlines	p1:edge-look=33.13 p2:edge-look=21.03 p3:edge-look=24.53 p4:edge-look=12.42
-sheet/print/headings	p1:edge-look=33.65 p1:edges=32.18 p2:edge-look=22.35 p2:edges=18.52 p3:edge-look=25.05 p3:edges=26.68 p4:edge-look=13.75 p4:edges=13.03
+sheet/print/dr-pic-offsets	p1:pictures=4 p1:pictures-by=38.18
+sheet/print/dr-rich	p1:far=2.18 p1:moved=8.3
+sheet/print/dr-scale150	p4:drawing-far=6.4 p4:drawing-font=0.71 p4:drawing-moved=15.84 p4:drawing-parts=14.44 p4:drawing-parts-lost=1 p4:drawing-stroke=2.63 p7:drawing-font=0.17
+sheet/print/dr-scale50	p1:drawing-far=2.11 p1:drawing-moved=2.11 p1:drawing-parts=4 p1:drawing-parts-lost=1 p1:drawing-stroke=5.87
+sheet/print/dr-shapes	p1:drawing-stroke=2.5 p1:pictures=2 p1:pictures-lost=2 p2:pictures=1 p2:pictures-lost=1
+sheet/print/dr-titlecols	p2:drawing-far=4.18 p2:drawing-moved=11.08 p2:drawing-parts=5.34 p2:drawing-parts-lost=1 p2:drawing-stroke=3.75 p3:drawing-parts=1.2 p3:drawing-stroke=0.25
+sheet/print/fonts	p1:edges=0.01 p1:far=1.83 p1:moved=2.53 p2:far=1.58 p2:moved=1.58
+sheet/print/fonts-cal	p1:edges=0.01
 sheet/print/hf-codes	p1:far=0.74 p1:moved=1.46 p2:far=0.74 p2:moved=1.46
 sheet/print/hf-styles	p1:extra=1 p1:far=0.83 p1:lost=1 p1:moved=0.83
-sheet/print/hidden	p1:edge-look=33.13 p2:edge-look=19.41 p3:edge-look=23.09 p4:edge-look=9.38
-sheet/print/letter-land	p1:edge-look=29.45 p2:edge-look=29.45 p3:edge-look=17.18
-sheet/print/margins	p1:edge-look=31.51 p2:edge-look=22.64 p3:edge-look=22.91 p4:edge-look=14.04
-sheet/print/merge-break	p1:edge-look=33.13 p1:edges=16.8 p2:edge-look=33.13 p2:edges=14.52 p3:edge-look=24.53 p3:edges=2.87 p4:edge-look=24.53
-sheet/print/nf-aptos-11	p1:edge-look=31.49 p2:edge-look=16.24
-sheet/print/nf-aptosnarrow-10	p1:edge-look=29.73 p2:edge-look=12.71
-sheet/print/nf-aptosnarrow-12	p1:edge-look=31.71 p2:edge-look=18.92
-sheet/print/nf-arial-11	p1:edge-look=31.76 p2:edge-look=14.28
-sheet/print/nf-arial-12	p1:edge-look=32.8 p2:edge-look=17.22
-sheet/print/nf-arial-8	p1:edge-look=25.53
-sheet/print/nf-calibri-10	p1:edge-look=29.96 p2:edge-look=11.07
-sheet/print/nf-calibri-12	p1:edge-look=31.55 p2:edge-look=17.68
-sheet/print/nf-calibri-14	p1:edge-look=33.35 p2:edge-look=23.35
-sheet/print/nf-calibri-20	p1:edge-look=22.43 p2:edge-look=22.43 p3:edge-look=5.47 p4:edge-look=23.67 p4:edges=35.29 p5:edge-look=23.67 p5:edges=35.29 p6:edge-look=15.19 p6:edges=5.2 p7:edge-look=22.43
-sheet/print/nf-calibri-8	p1:edge-look=25.84
-sheet/print/nf-calibri-9	p1:edge-look=28.56
-sheet/print/nf-cambria-11	p1:edge-look=31.94 p2:edge-look=14.3
-sheet/print/nf-couriernew-10	p1:edge-look=30.59
-sheet/print/nf-liberationsans-10	p1:edge-look=30.64 p2:edge-look=11.22
-sheet/print/nf-segoeui-9	p1:edge-look=29.35 p2:edge-look=11.87
-sheet/print/nf-tahoma-10	p1:edge-look=30.46 p2:edge-look=11.74
-sheet/print/nf-timesnewroman-11	p1:edge-look=30.64 p2:edge-look=13.62
-sheet/print/nf-timesnewroman-12	p1:edge-look=31.55 p2:edge-look=16.43
-sheet/print/nf-verdana-10	p1:edge-look=32.23 p2:edge-look=13.51
-sheet/print/numbers-hash	p1:extra=1 p1:far=0.6 p1:lost=1 p1:moved=0.6
 sheet/print/overflow	p1:far=9.84 p1:moved=13.66 p2:far=9.43 p2:moved=12.97
 sheet/print/papers	p1:far=46.08 p1:moved=26.02
-sheet/print/rowheight-default	p1:edge-look=24.21 p2:edge-look=22.07
 sheet/print/s-demo	p1:far=0.66 p1:moved=0.66
-sheet/print/s-gaps-smoke	p1:edges=0.41 p1:extra=1 p1:far=8.92 p1:fills=0.92 p1:lost=3 p1:moved=43.41
-sheet/print/s-showcase	p10:edges=18.79 p10:fills=0.8 p10:look=6 p11:drawing-far=4.72 p11:drawing-moved=44.19 p11:drawing-parts=55.07 p11:drawing-parts-lost=3 p12:drawing-far=5.55 p12:drawing-moved=28.07 p12:drawing-parts=163.03 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edge-look=7.69 p1:edges=0.01 p2:far=28.97 p2:moved=38.92 p3:far=5.86 p3:moved=22.13 p4:edge-look=0.7 p4:far=2.69 p4:moved=4.74 p5:edges=34.98 p5:far=2.98 p5:moved=30.24 p7:far=1.31 p7:moved=1.31 p8:fills=2.11
-sheet/print/s-smoke	p1:far=0.93 p1:moved=2.78
-sheet/print/scale10	p1:edge-look=8.84
-sheet/print/scale150	p10:edge-look=32.98 p11:edge-look=32.98 p12:edge-look=31.77 p13:edge-look=32.98 p14:edge-look=32.98 p15:edge-look=32.98 p16:edge-look=31.77 p17:edge-look=22.23 p18:edge-look=22.23 p19:edge-look=22.23 p1:edge-look=32.98 p20:edge-look=21.01 p2:edge-look=32.98 p3:edge-look=32.98 p4:edge-look=31.77 p5:edge-look=32.98 p6:edge-look=32.98 p7:edge-look=32.98 p8:edge-look=31.77 p9:edge-look=32.98
-sheet/print/scale400	p100:edge-look=30.89 p101:edge-look=30.89 p102:edge-look=30.89 p103:edge-look=30.89 p104:edge-look=30.89 p105:edge-look=30.89 p106:edge-look=30.89 p107:edge-look=30.89 p108:edge-look=30.89 p109:edge-look=30.89 p10:edge-look=30.89 p110:edge-look=27.66 p111:edge-look=30.89 p112:edge-look=30.89 p113:edge-look=30.89 p114:edge-look=30.89 p115:edge-look=30.89 p116:edge-look=30.89 p117:edge-look=30.89 p118:edge-look=30.89 p119:edge-look=30.89 p11:edge-look=27.66 p120:edge-look=30.89 p121:edge-look=27.66 p122:edge-look=30.89 p123:edge-look=30.89 p124:edge-look=30.89 p125:edge-look=30.89 p126:edge-look=30.89 p127:edge-look=30.89 p128:edge-look=30.89 p129:edge-look=30.89 p12:edge-look=30.89 p130:edge-look=30.89 p131:edge-look=30.89 p132:edge-look=27.66 p133:edge-look=25.15 p134:edge-look=25.15 p135:edge-look=25.15 p136:edge-look=25.15 p137:edge-look=25.15 p138:edge-look=25.15 p139:edge-look=25.15 p13:edge-look=30.89 p140:edge-look=25.15 p141:edge-look=25.15 p142:edge-look=25.15 p143:edge-look=21.92 p14:edge-look=30.89 p15:edge-look=30.89 p16:edge-look=30.89 p17:edge-look=30.89 p18:edge-look=30.89 p19:edge-look=30.89 p1:edge-look=30.89 p20:edge-look=30.89 p21:edge-look=30.89 p22:edge-look=27.66 p23:edge-look=30.89 p24:edge-look=30.89 p25:edge-look=30.89 p26:edge-look=30.89 p27:edge-look=30.89 p28:edge-look=30.89 p29:edge-look=30.89 p2:edge-look=30.89 p30:edge-look=30.89 p31:edge-look=30.89 p32:edge-look=30.89 p33:edge-look=27.66 p34:edge-look=30.89 p35:edge-look=30.89 p36:edge-look=30.89 p37:edge-look=30.89 p38:edge-look=30.89 p39:edge-look=30.89 p3:edge-look=30.89 p40:edge-look=30.89 p41:edge-look=30.89 p42:edge-look=30.89 p43:edge-look=30.89 p44:edge-look=27.66 p45:edge-look=30.89 p46:edge-look=30.89 p47:edge-look=30.89 p48:edge-look=30.89 p49:edge-look=30.89 p4:edge-look=30.89 p50:edge-look=30.89 p51:edge-look=30.89 p52:edge-look=30.89 p53:edge-look=30.89 p54:edge-look=30.89 p55:edge-look=27.66 p56:edge-look=30.89 p57:edge-look=30.89 p58:edge-look=30.89 p59:edge-look=30.89 p5:edge-look=30.89 p60:edge-look=30.89 p61:edge-look=30.89 p62:edge-look=30.89 p63:edge-look=30.89 p64:edge-look=30.89 p65:edge-look=30.89 p66:edge-look=27.66 p67:edge-look=30.89 p68:edge-look=30.89 p69:edge-look=30.89 p6:edge-look=30.89 p70:edge-look=30.89 p71:edge-look=30.89 p72:edge-look=30.89 p73:edge-look=30.89 p74:edge-look=30.89 p75:edge-look=30.89 p76:edge-look=30.89 p77:edge-look=27.66 p78:edge-look=30.89 p79:edge-look=30.89 p7:edge-look=30.89 p80:edge-look=30.89 p81:edge-look=30.89 p82:edge-look=30.89 p83:edge-look=30.89 p84:edge-look=30.89 p85:edge-look=30.89 p86:edge-look=30.89 p87:edge-look=30.89 p88:edge-look=27.66 p89:edge-look=30.89 p8:edge-look=30.89 p90:edge-look=30.89 p91:edge-look=30.89 p92:edge-look=30.89 p93:edge-look=30.89 p94:edge-look=30.89 p95:edge-look=30.89 p96:edge-look=30.89 p97:edge-look=30.89 p98:edge-look=30.89 p99:edge-look=27.66 p9:edge-look=30.89
-sheet/print/scale50	p1:edge-look=34.01 p2:edge-look=19.78 p3:edge-look=24.69 p4:edge-look=10.46
-sheet/print/scale75	p1:edge-look=33.3 p2:edge-look=32.09 p3:edge-look=33.3 p4:edge-look=32.09 p5:edge-look=21.46 p6:edge-look=20.24
-sheet/print/widths	p1:edge-look=32.81 p2:edge-look=16.67 p3:edge-look=29.66 p4:edge-look=13.51
+sheet/print/s-showcase	p11:drawing-far=4.72 p11:drawing-moved=44.19 p11:drawing-parts=55.07 p11:drawing-parts-lost=3 p12:drawing-far=5.55 p12:drawing-moved=28.07 p12:drawing-parts=163.03 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edge-look=7.69 p1:edges=0.01 p2:far=0.74 p2:moved=0.74 p3:far=5.86 p3:moved=22.13 p4:edge-look=0.7 p4:far=2.69 p4:moved=4.74 p5:edges=0.04 p5:far=1.13 p5:moved=1.13
 sheet/text	documents=4
-sheet/text/right-to-left	1!C10:moved=20.9 1!C11:moved=20.86 1!C12:moved=20.9 2!C10:moved=19.99 2!C11:moved=21.74 2!C12:moved=19.99
 sheet/values	documents=12 in-part=2
 sheet/values/a-cells	Valores!H11=1 Valores!H21=16 Valores!Q1=16 Valores!Q2=16 Valores!R1=16 Valores!R2=16 Valores!S1=16
 sheet/values/b-book	D1904!B1:circular=1 D1904!B2:circular=1

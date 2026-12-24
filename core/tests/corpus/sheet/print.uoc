@@ -62367,7 +62367,6 @@ page 595.32 841.92
 776.98 11.04	= S200	= T200
 
 === grid-head
-@ why Excel prints the headings with lines of 8 dots
 @ ext xlsx
 @ now 46379.91375824
 --- [Content_Types].xml = fit23
@@ -63734,7 +63733,6 @@ page 595.32 841.92
 815.52 11.04	291.65 12
 
 === scale150
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91610197
 --- [Content_Types].xml = fit23
@@ -64465,7 +64463,6 @@ h 1	50.4 128.8	54.5 731.6
 v 1	54 732.1	50.9 128.3
 
 === scale400
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91614288
 --- [Content_Types].xml = fit23
@@ -66476,7 +66473,6 @@ h 1	50.4 257.8	54.5 635.4
 v 1	54 635.9	50.9 257.3
 
 === scale10
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91607936
 --- [Content_Types].xml = fit23
@@ -66628,7 +66624,6 @@ h 1	50.4 180.4	54.5 241.7
 v 1	54 242.2	50.9 179.9
 
 === scale50
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91616892
 --- [Content_Types].xml = fit23
@@ -66931,7 +66926,6 @@ h 1	50.4 206.2	54.5 274.1
 v 1	54 274.6	50.9 205.7
 
 === scale75
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91618941
 --- [Content_Types].xml = fit23
@@ -67431,7 +67425,7 @@ v 1	54 743	50.9 89.7
 817.08 5.52	295.85 4
 
 === dr-fit
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91194655
 --- [Content_Types].xml < fit23
@@ -68515,7 +68509,6 @@ page 595.32 841.92
 544.63 11.04	= B140	= C140	= D140	= E140	= F140	= G140	= H140
 
 === dr-titles
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91315869
 --- [Content_Types].xml < dr-fit
@@ -68855,7 +68848,6 @@ h 1	50.4 103	54.5 403
 v 1	54 403.5	50.9 102.5
 
 === merge-break
-@ why Excel prints no gridlines inside a merged cell; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91457655
 --- [Content_Types].xml = fit23
@@ -69153,7 +69145,7 @@ h 1	50.4 206.2	54.5 780.6
 v 1	54 781.1	50.9 205.7
 
 === dr-break-row
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91147940
 --- [Content_Types].xml = dr-fit
@@ -69461,7 +69453,7 @@ h 1	50.4 103	54.5 199.7
 v 1	54 200.2	50.9 102.5
 
 === dr-scale150
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91295812
 --- [Content_Types].xml = dr-fit
@@ -69718,7 +69710,7 @@ h 1	50.4 206.2	54.5 360.3
 v 1	54 360.8	50.9 205.7
 
 === dr-scale50
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91299224
 --- [Content_Types].xml = dr-fit
@@ -69845,7 +69837,6 @@ p s d9d9d9 0.38	231 141.8 385.8 273.6
 i 103.2 122.4 209.64 201.12 48 32
 
 === hidden
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91443926
 --- [Content_Types].xml = fit23
@@ -70094,7 +70085,6 @@ h 1	50.4 154.6	54.5 286.9
 v 1	54 287.3	50.9 154.1
 
 === margins
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91455248
 --- [Content_Types].xml = fit23
@@ -70288,7 +70278,6 @@ h 1	18 173.8	144.5 493
 v 1	144 493.5	18.5 173.3
 
 === letter-land
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91451651
 @ printer 0.95193 0.9506 42.99 2.763
@@ -70386,7 +70375,6 @@ h 1	91 681	54.5 82.1
 v 1	54 82.6	91.5 680.5
 
 === gridlines
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91378404
 --- [Content_Types].xml = fit23
@@ -70446,7 +70434,6 @@ h 1	50.4 206.2	54.5 344.9
 v 1	54 345.4	50.9 205.7
 
 === headings
-@ why Excel prints the headings with lines of 8 dots
 @ ext xlsx
 @ now 46379.91380011
 --- [Content_Types].xml = fit23
@@ -71065,7 +71052,7 @@ page 595.32 841.92
 138.02 11.04	= A150	= B150	= C150	= D150	= E150
 
 === dr-break-col
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91145975
 --- [Content_Types].xml = dr-fit
@@ -72521,7 +72508,7 @@ page 595.32 841.92
 815.52 11.04	491.62 Even footer
 
 === dr-titlecols
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91306491
 --- [Content_Types].xml < dr-fit
@@ -72844,7 +72831,6 @@ v 1	54 490.6	50.9 205.7
 @+ 127 2
 
 === widths
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91643032
 --- [Content_Types].xml = fit23
@@ -73652,7 +73638,6 @@ page 595.32 841.92
 312.29 11.04	= B20	= C20	= D20	= E20	= F20
 
 === dr-hidden
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91229495
 --- [Content_Types].xml = dr-titles
@@ -73773,7 +73758,6 @@ i 102 315.36 177 367.86 48 32
 i 350.4 391.5 425.4 444 48 32
 
 === dr-break-man
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91146706
 --- [Content_Types].xml = dr-titles
@@ -73896,7 +73880,6 @@ page 595.32 841.92
 i -52.8 -18.6 153.6 126.6 48 32
 
 === dr-one-scale
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91246618
 --- [Content_Types].xml = dr-titles
@@ -73995,7 +73978,6 @@ i 185.4 144 239.4 180 48 32
 i 236.16 176.64 329.04 229.2 48 32
 
 === dr-draft
-@ why Excel prints no gridlines in draft
 @ ext xlsx
 @ now 46379.91191339
 --- [Content_Types].xml = dr-titles
@@ -74051,7 +74033,6 @@ i 236.16 176.64 329.04 229.2 48 32
 @@ 180 84
 
 === dr-pic-two
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91286614
 --- [Content_Types].xml = dr-titles
@@ -74091,7 +74072,6 @@ h 1	50.4 103	54.5 635.4
 v 1	54 635.9	50.9 102.5
 
 === dr-pic-one
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91280483
 --- [Content_Types].xml = dr-titles
@@ -74118,7 +74098,6 @@ v 1	54 635.9	50.9 102.5
 i 311.64 85.2 383.64 133.2 48 32
 
 === dr-pic-abs
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91267818
 --- [Content_Types].xml = dr-titles
@@ -74143,7 +74122,7 @@ i 311.64 85.2 383.64 133.2 48 32
 i 300.15 111.75 408.15 183.75 48 32
 
 === dr-pic-offsets
-@ why an offset past its cell: Excel prints a sliver of the first pixel column; it resamples a 10 px high picture; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why an offset past its cell: Excel prints a sliver of the first pixel column; it resamples a 10 px high picture
 @ ext xlsx
 @ now 46379.91276088
 --- [Content_Types].xml = dr-titles
@@ -74187,7 +74166,7 @@ i 153.58 191.88 153.6 257.28 1 32
 i 256.8 344.4 280.92 351.72 48 20
 
 === dr-formats
-@ why the shapes of the metafile have a black outline here and none in Excel; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the shapes of the metafile have a black outline here and none in Excel
 @ ext xlsx
 @ now 46379.91202254
 --- [Content_Types].xml < dr-titles
@@ -74363,7 +74342,7 @@ i 153.6 286.32 198.6 316.32 30 20
 i 260.37 289.87 327.47 327.06 0 0
 
 === dr-crop-rot
-@ why Excel embeds the cropped pixels, the engine clips the whole picture; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why Excel embeds the cropped pixels, the engine clips the whole picture
 @ ext xlsx
 @ now 46379.91183527
 --- [Content_Types].xml = dr-titles
@@ -74433,7 +74412,6 @@ p s 00b050 2.25	50.5 163.2 66.8 293.3
 i -67.67 164.71 65.27 291.76 48 32
 
 === dr-noprint
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91242914
 --- [Content_Types].xml = dr-fit
@@ -74508,7 +74486,6 @@ i -67.67 164.71 65.27 291.76 48 32
 i 411.6 184.68 514.8 271.8 48 32
 
 === dr-area
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91143157
 --- [Content_Types].xml = dr-titles
@@ -74559,7 +74536,6 @@ v 1	54 272.8	50.9 308.9
 i 153.6 199.2 411.6 344.4 48 32
 
 === dr-areas2
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91144019
 --- [Content_Types].xml = dr-titles
@@ -74661,7 +74637,7 @@ i -1.2 -4.08 153.6 126.6 48 32
 @@ 104 1
 
 === dr-shapes
-@ why Excel rasterizes the shadow of the shape and of its text at its own resolution; a line of 0.75 pt is 1 pt here; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why Excel rasterizes the shadow of the shape and of its text at its own resolution; a line of 0.75 pt is 1 pt here
 @ ext xlsx
 @ now 46379.91302894
 --- [Content_Types].xml < dr-formats
@@ -74938,7 +74914,7 @@ v 1	54 563.2	50.9 102.5
 i 46.32 385.44 56.88 467.04 15 114
 
 === dr-group-cxn
-@ why Excel fills the outline of a connector, the engine strokes it; the turned shape of the group is 2 pt off; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why Excel fills the outline of a connector, the engine strokes it; the turned shape of the group is 2 pt off
 @ ext xlsx
 @ now 46379.91207608
 --- [Content_Types].xml = dr-fit
@@ -75117,7 +75093,7 @@ i 125.45 269.23 219.27 316.21 48 32
 @@ 94 1
 
 === dr-land
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91237037
 --- [Content_Types].xml = dr-titlecols
@@ -75268,7 +75244,6 @@ p f a5a5a5	187.2 331.2 240.1 334.9	187.2 310 282.5 313.7	187.2 288.6 314.3 292.3
 p s d9d9d9 0.75	153.6 184.7 514.8 373.4
 
 === dr-widths
-@ why General numbers in a column of half a character; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91323154
 --- [Content_Types].xml = dr-titles
@@ -75597,7 +75572,7 @@ i 477.24 21.6 544.92 52.08 60 30
 i 50.4 805.08 72.96 820.32 64 48
 
 === dr-chart-one
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91154794
 --- [Content_Types].xml = dr-titlecols
@@ -75778,7 +75753,6 @@ page 595.32 841.92
 813.12 20.04	51.36 Big footer
 
 === rowheight-default
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91565980
 --- [Content_Types].xml = fit23
@@ -75896,7 +75870,7 @@ v 1	54 692.6	50.9 205.7
 @@ 74 30
 
 === dr-chart-col
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91152435
 --- [Content_Types].xml = dr-titlecols
@@ -75958,7 +75932,7 @@ p f a5a5a5	84.2 260.6 92.3 290.3	130.4 186.4 138.6 290.3	163.4 219.8 168.9 225.3
 p s d9d9d9 0.75	50.4 68.5 205.2 315.4
 
 === dr-chart-bar
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91151450
 --- [Content_Types].xml = dr-titlecols
@@ -76022,7 +75996,7 @@ p f ed7d31	50.4 117.4 68.2 122.8	163.4 201.7 168.9 207.2
 p f a5a5a5	163.4 183.7 168.9 189.1
 
 === dr-chart-stacked
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91157672
 --- [Content_Types].xml = dr-titlecols
@@ -76075,7 +76049,7 @@ p f ed7d31	50.4 190.8 69.8 212.4	102.4 140.6 124 187.3	156.4 169.3 178 233.9
 p f a5a5a5	50.4 154.9 69.8 190.8	102.4 126.2 124 140.6	156.4 119 178 169.3	51.9 297.6 57.4 303.1
 
 === dr-chart-line
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91153742
 --- [Content_Types].xml = dr-titlecols
@@ -76132,7 +76106,7 @@ p f a5a5a5	56.5 223.2 61.6 228.2	110.6 262 115.7 267	164.6 197.4 169.7 202.4	67 
 p s a5a5a5 0.5	56.5 223.2 61.6 228.2	110.6 262 115.7 267	164.6 197.4 169.7 202.4	67 106.1 72 111.1
 
 === dr-chart-area
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91150574
 --- [Content_Types].xml = dr-titlecols
@@ -76159,7 +76133,7 @@ p f ed7d31	50.4 156.7 124.3 290.3	163.4 201.7 168.9 207.2
 p f a5a5a5	50.4 186.4 124.3 290.3	163.4 219.8 168.9 225.3
 
 === dr-chart-pie
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; the labels of the slices are up to 23 pt away; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; the labels of the slices are up to 23 pt away
 @ ext xlsx
 @ now 46379.91155839
 --- [Content_Types].xml = dr-titlecols
@@ -76213,7 +76187,7 @@ p f 5089bc	169.3 228.9 174.8 234.4
 p f 62993e	169.3 246.9 174.8 252.4
 
 === dr-chart-doughnut
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; the labels of the slices are up to 23 pt away; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; the labels of the slices are up to 23 pt away
 @ ext xlsx
 @ now 46379.91153039
 --- [Content_Types].xml = dr-titlecols
@@ -76257,7 +76231,7 @@ p f 929292	59.7 238.4 118.2 299.9
 p f e2aa00	50.4 238.4 74.5 311.2
 
 === dr-chart-scatter
-@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; the horizontal axis is wider in Excel, and its markers with it; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why the axes, labels and plot area of a chart are up to 3 pt from Excel's; the horizontal axis is wider in Excel, and its markers with it
 @ ext xlsx
 @ now 46379.91156717
 --- [Content_Types].xml = dr-titlecols
@@ -79342,7 +79316,6 @@ page 595.32 841.92
 82.56 11.04	158.66 1
 
 === dr-hf-text-image
-@ why Excel lays the picture of a header inline, the engine at the edge of the section
 @ ext xlsx
 @ now 46379.91221348
 --- [Content_Types].xml = dr-hf-image
@@ -79386,7 +79359,6 @@ i 281.52 21.6 313.8 41.16 48 32
 i 511.2 803.88 544.92 818.4 60 30
 
 === colwidth-default
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91141269
 --- [Content_Types].xml = fit23
@@ -79693,7 +79665,6 @@ page 595.32 841.92
 @@ 24 15
 
 === nf-calibri-8
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91487729
 --- [Content_Types].xml = fit23
@@ -79901,7 +79872,6 @@ h 1	50.4 331.5	54.5 702.6
 v 1	54 703.1	50.9 331
 
 === nf-calibri-9
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91489538
 --- [Content_Types].xml = fit23
@@ -79981,7 +79951,6 @@ h 1	50.4 364.6	54.5 767.4
 v 1	54 767.9	50.9 364.1
 
 === nf-calibri-10
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91478943
 --- [Content_Types].xml = fit23
@@ -80066,7 +80035,6 @@ h 1	50.4 395.6	54.5 106.8
 v 1	54 107.3	50.9 395.1
 
 === nf-calibri-12
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91480670
 --- [Content_Types].xml = fit23
@@ -80151,7 +80119,6 @@ h 1	50.4 467.6	54.5 272.9
 v 1	54 273.4	50.9 467.1
 
 === nf-calibri-14
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91484181
 --- [Content_Types].xml = fit23
@@ -80236,7 +80203,6 @@ h 1	50.4 530	54.5 414.5
 v 1	54 415	50.9 529.5
 
 === nf-calibri-20
-@ why Excel cuts the last column of a page at the right margin; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91485763
 --- [Content_Types].xml = fit23
@@ -80337,7 +80303,6 @@ page 595.32 841.92
 @+ 63 4
 
 === nf-arial-8
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91475522
 --- [Content_Types].xml = fit23
@@ -80417,7 +80382,6 @@ h 1	50.4 356.2	54.5 666.6
 v 1	54 667.1	50.9 355.7
 
 === nf-arial-11
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91469225
 --- [Content_Types].xml = fit23
@@ -80502,7 +80466,6 @@ h 1	50.4 467.6	54.5 150.3
 v 1	54 150.7	50.9 467.1
 
 === nf-arial-12
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91473298
 --- [Content_Types].xml = fit23
@@ -80587,7 +80550,6 @@ h 1	50.4 507	54.5 216.9
 v 1	54 217.3	50.9 506.5
 
 === nf-aptosnarrow-10
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91463998
 --- [Content_Types].xml = fit23
@@ -80672,7 +80634,6 @@ h 1	50.4 395.6	54.5 165.9
 v 1	54 166.3	50.9 395.1
 
 === nf-aptosnarrow-12
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91466592
 --- [Content_Types].xml = fit23
@@ -80757,7 +80718,6 @@ h 1	50.4 467.6	54.5 317.6
 v 1	54 318	50.9 467.1
 
 === nf-aptos-11
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91461675
 --- [Content_Types].xml = fit23
@@ -80842,7 +80802,6 @@ h 1	50.4 451.3	54.5 237.4
 v 1	54 237.9	50.9 450.8
 
 === nf-liberationsans-10
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91497180
 --- [Content_Types].xml = fit23
@@ -80927,7 +80886,6 @@ h 1	50.4 428.5	54.5 79.4
 v 1	54 79.9	50.9 428
 
 === nf-timesnewroman-11
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91505495
 --- [Content_Types].xml = fit23
@@ -81012,7 +80970,6 @@ h 1	50.4 428.5	54.5 165.9
 v 1	54 166.3	50.9 428
 
 === nf-timesnewroman-12
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91508261
 --- [Content_Types].xml = fit23
@@ -81097,7 +81054,6 @@ h 1	50.4 459.5	54.5 235.9
 v 1	54 236.4	50.9 459
 
 === nf-verdana-10
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91510879
 --- [Content_Types].xml = fit23
@@ -81182,7 +81138,6 @@ h 1	50.4 483.9	54.5 106.3
 v 1	54 106.8	50.9 483.5
 
 === nf-cambria-11
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91492515
 --- [Content_Types].xml = fit23
@@ -81267,7 +81222,6 @@ h 1	50.4 467.6	54.5 151.1
 v 1	54 151.6	50.9 467.1
 
 === nf-segoeui-9
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91499676
 --- [Content_Types].xml = fit23
@@ -81352,7 +81306,6 @@ h 1	50.4 380.9	54.5 150.3
 v 1	54 150.7	50.9 380.5
 
 === nf-tahoma-10
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91502825
 --- [Content_Types].xml = fit23
@@ -81381,7 +81334,6 @@ h 1	50.4 420.1	54.5 106.3
 v 1	54 106.8	50.9 419.6
 
 === nf-couriernew-10
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91494426
 --- [Content_Types].xml = fit23
@@ -81461,7 +81413,6 @@ h 1	50.4 459.5	54.5 745.8
 v 1	54 746.3	50.9 459
 
 === cal-arial10
-@ why Excel interrupts the gridlines where a text overflows its column; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91134490
 --- [Content_Types].xml = fit23
@@ -81676,7 +81627,6 @@ h 1	50.4 359	54.5 701.7
 v 1	54 702.2	50.9 358.5
 
 === cal-aptosn
-@ why Excel interrupts the gridlines where a text overflows its column; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91133863
 --- [Content_Types].xml = fit23
@@ -81753,7 +81703,6 @@ h 1	50.4 365.7	54.5 735.2
 v 1	54 735.7	50.9 365.2
 
 === cal-liberation
-@ why Excel interrupts the gridlines where a text overflows its column; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91137743
 --- [Content_Types].xml = fit23
@@ -81838,7 +81787,6 @@ h 1	50.4 392.6	54.5 691.2
 v 1	54 691.7	50.9 392.1
 
 === cal-calibri
-@ why Excel interrupts the gridlines where a text overflows its column; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91135346
 --- [Content_Types].xml = fit23
@@ -81913,7 +81861,7 @@ h 1	50.4 365.7	54.5 702.7
 v 1	54 703.2	50.9 365.2
 
 === cal-calibri16
-@ why a 55.7-character column of a 16 pt Normal font: 6 dots; Excel interrupts the gridlines where a text overflows its column; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why a 55.7-character column of a 16 pt Normal font: 6 dots
 @ ext xlsx
 @ now 46379.91136116
 --- [Content_Types].xml = fit23
@@ -82010,7 +81958,6 @@ h 1	50.4 499.5	54.5 714.8
 v 1	54 715.3	50.9 499.1
 
 === dr-center-head
-@ why Excel prints the headings with lines of 8 dots
 @ ext xlsx
 @ now 46379.91149308
 --- [Content_Types].xml = dr-titles
@@ -82274,7 +82221,7 @@ page 595.32 841.92
 123.5 11.04	= J5	= K5	= L5	= M5	= N5
 
 === s-showcase
-@ why booleans and errors centred by Excel, dates 2-6 pt off, wrapped text in a merged cell; the print has neither the style of a table nor data bars, and other widths for underlines and double borders; the axes, labels and plot area of a chart are up to 3 pt from Excel's
+@ why Aptos Narrow has no metric twin: right and centred texts move; the axes, labels and plot area of a chart are up to 3 pt from Excel's
 @ ext xlsx
 @ now 46379.91602465
 --- [Content_Types].xml
@@ -85041,7 +84988,7 @@ page 595.32 841.92
 190.58 11.04	= L10
 
 === dr-rich
-@ why rich text is painted as one run, and its row has another height; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why in a row made higher by another size the texts of a rich cell are 1.3 to 2.2 pt too high
 @ ext xlsx
 @ now 46379.91290448
 --- [Content_Types].xml < dr-hf-image2
@@ -85277,7 +85224,6 @@ Line three&amp;RRight</oddHeader>
 815.52 11.04	82.58 A rather long footer text that goes on and on to see how the center section behaves when wide
 
 === bw-draft
-@ why black and white: Excel prints the texts in black and no fill, and in draft no gridlines
 @ ext xlsx
 @ now 46379.91132720
 --- [Content_Types].xml = fit23
@@ -85337,7 +85283,6 @@ page 595.32 841.92
 @@ 16 1
 
 === center
-@ why Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91139209
 --- [Content_Types].xml = fit23
@@ -85522,7 +85467,7 @@ page 595.32 841.92
 144.86 11.04 b	39.24 Total	250.73 R$ ,000
 
 === fonts
-@ why Aptos Narrow has no metric twin: right and centred texts move; Excel prints no gridlines under a filled cell; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
+@ why Aptos Narrow has no metric twin: right and centred texts move
 @ ext xlsx
 @ now 46379.91369503
 --- [Content_Types].xml = fit23
@@ -85673,7 +85618,6 @@ h 1	50.4 254.5	54.5 189.3
 v 1	54 189.7	50.9 254
 
 === fonts-cal
-@ why Excel prints no gridlines under a filled cell; Excel frames the printed gridlines with a line of 8 dots, the engine with one of 1
 @ ext xlsx
 @ now 46379.91373625
 --- [Content_Types].xml = fit23
@@ -85721,7 +85665,6 @@ h 1	50.4 254.5	54.5 182.9
 v 1	54 183.4	50.9 254
 
 === s-smoke
-@ why where Excel puts the hashes of ####
 @ ext xlsx
 @ now 46379.91605644
 --- [Content_Types].xml < s-demo
@@ -86244,7 +86187,6 @@ page 595.32 841.92
 i 50.4 562.2 205.2 663.84 48 32
 
 === s-gaps-smoke
-@ why rich text is painted as one run; a gradient is printed in one colour
 @ ext xlsx
 @ now 46379.91583860
 --- [Content_Types].xml
@@ -87008,7 +86950,6 @@ page 595.32 841.92
 631.78 11.04	310.85 O90
 
 === numbers-hash
-@ why General numbers in narrow columns: Excel shortens the decimals before ####
 @ ext xlsx
 @ now 46379.91513982
 --- [Content_Types].xml = fit23

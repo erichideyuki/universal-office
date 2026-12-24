@@ -195,7 +195,7 @@ impl Book {
         }
         let styles_doc = doc(&pkg, "xl/styles.xml")?;
         let styles_root = styles_doc.as_ref().map(uo_opc::xml::Document::root);
-        let cx = color_context(&pkg, styles_root);
+        let cx = color_context(&pkg, styles_root, rules.ts_last_clr);
         let styles = read_styles(styles_root, &cx);
         drop(styles_doc);
         let sst = SstIndex::build(&pkg, limits.max_shared_strings)?;

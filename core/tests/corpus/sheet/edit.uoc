@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === undo-restore
-@ why Fill Down writes a number of 17 digits with 15
 @ ext xlsx
 --- [Content_Types].xml < @[Content_Types].xml-9
 @@ 5 4

@@ -297,23 +297,27 @@ pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) ->
 
 /// `UO_CONF_DUMP=<name>`: the record and what the engine drew.
 fn dump(name: &str, record: &str, got: &[pdf::Page], images: &[Vec<PrintedImage>]) {
-    println!("--- Excel {name}\n{record}");
+    use std::fmt::Write as _;
+    // at once: the documents run in parallel
+    let mut o = String::new();
+    let _ = writeln!(o, "--- Excel {name}\n{record}");
     for (k, p) in got.iter().enumerate() {
-        println!("--- the engine\npage {} {}", p.w, p.h);
+        let _ = writeln!(o, "--- the engine\npage {} {}", p.w, p.h);
         for (what, runs) in [("", &p.cells), ("d ", &p.drawn)] {
             for r in runs.iter().filter(|r| r.seen) {
-                println!("{what}{:.2} {:.2} {:?}\t{:.2} {}", r.base, r.size, r.look, r.x, r.text);
+                let _ = writeln!(o, "{what}{:.2} {:.2} {:?}\t{:.2} {}", r.base, r.size, r.look, r.x, r.text);
             }
         }
         for (what, parts) in [("e", &p.parts), ("p", &p.drawn_parts)] {
             for q in parts {
-                println!("{what} {:?} {:?} {:?}\t{:.2?}", q.color, q.width, q.dash, q.b);
+                let _ = writeln!(o, "{what} {:?} {:?} {:?}\t{:.2?}", q.color, q.width, q.dash, q.b);
             }
         }
         for i in images.get(k).into_iter().flatten() {
-            println!("i {:.2?} {:?}", i.rect, i.px);
+            let _ = writeln!(o, "i {:.2?} {:?}", i.rect, i.px);
         }
     }
+    print!("{o}");
 }
 
 /// The page as the printer scaled and moved it.
@@ -393,7 +397,10 @@ fn strips(parts: &[Part]) -> Vec<Strip> {
             continue;
         }
         let (at, a, b) = if across { ((p.b[1] + p.b[3]) / 2.0, p.b[0], p.b[2]) } else { ((p.b[0] + p.b[2]) / 2.0, p.b[1], p.b[3]) };
-        out.push(Strip { across, at, a, b, width, dashed: !p.dash.is_empty(), color: p.color });
+        // dashed as the extractor tells it of Excel's, which draws each dash: more gaps than one, and than one for each 12 pt
+        let gaps = p.dash.len() as f64 / 2.0 * (b - a) / p.dash.iter().sum::<f64>();
+        let dashed = !p.dash.is_empty() && gaps >= 2.0 && uo_jsnum::math::floor(gaps) * 12.0 > b - a;
+        out.push(Strip { across, at, a, b, width, dashed, color: p.color });
     }
     out.sort_by(|a, b| (a.across, round(a.at * 50.0)).partial_cmp(&(b.across, round(b.at * 50.0))).unwrap().then(a.a.total_cmp(&b.a)));
     out.dedup_by(|b, a| {

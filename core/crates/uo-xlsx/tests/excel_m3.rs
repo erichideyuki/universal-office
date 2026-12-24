@@ -900,10 +900,8 @@ fn wildcards_find_as_excel() {
             .collect();
         want.sort_unstable();
         if q == "~" {
-            // Excel's Range.Find of a pattern that reduces to nothing returns the After cell (A<n> here) while its Replace
-            // finds nothing: the session finds nothing for both (declared)
+            // a pattern that reduces to nothing: Excel's Range.Find returns the After cell (A<n> here)
             assert_eq!(want, vec![texts.len() - 1]);
-            want.clear();
         }
         // every match, from the last cell (the After of the Excel run) until the search wraps
         let opts = FindOptions { whole_cell: whole, ..FindOptions::default() };
