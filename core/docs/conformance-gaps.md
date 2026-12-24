@@ -97,33 +97,29 @@ the line and the `@ why`.
 
 ## PowerPoint (`slides/`)
 
-- samples/pb-graficos, samples/pb-graficos-partes: the chart text 'Vendas' is bold, black and 18 pt in ours;
-  PowerPoint has it regular, 595959 and 18.6 pt.
-- samples/pb-graficos, pb-midia, ppt/pb-graficos-partes, samples/stress-table-chart: axis labels and bars of a chart
-  are about 0.5 to 1.2 pt higher than PowerPoint's, and the legend keys are 5 to 12 pt too far left.
-- samples/stress-table-chart: the chart on page 4 shows axis values where PowerPoint shows dates (05/01/2002,
-  06/01/2002).
-- samples/showcase_animado (and its .ppt twin): page 2 has other picture tones and shapes, chart axis labels differ
-  ('100' and '60' for '10' and '30'), series markers have another colour, and lines are 1 pt for 0.75.
-- Colour modifiers: a:green, a:greenMod, a:blueMod, a:blue, a:redMod and similar look ignored. greenMod and redMod do
-  not occur in uo-drawingml. b1a/0086 (background 0078d7 for 00786a), b1a/0180 (4eccd5 for 4ecced), b1a/0156,
-  b1a/0175.
-- Backgrounds: b1a/0055 (1c2541 for ffffff) and b1a/0067 (e7e6e6 for ffffff) take another colour; b1a/0100 and
-  b1a/0139 are a plain colour where PowerPoint has a gradient; the gradient colours differ in b3a/0030, b3a/0070,
-  b3a/0090, b5b/0009 and b6a/0008.
-- samples/stress-media: a cropped or tinted picture is about 3.4 pt smaller on each side and of another tone, and its
-  outline is 2 pt further in.
-- samples/pb-365: the pictures on page 2 cover a smaller box (300 x 300 pt for 439 x 439), and a filled box and an
-  outline differ by up to 1.3 pt.
-- samples/stress-shapes, ppt/lo-stress-shapes, samples/stress-advanced: paths of another form in the same box (blocks
-  with full ink for 78 %, inner boxes 4 pt smaller) and another gradient fill. The chart in samples/stress-shapes also
-  has two axis labels ('15', '45') that PowerPoint does not draw.
+- samples/showcase_animado (and its .ppt twin), samples/stress-media, samples/stress-shapes, b1a, b3a, b6a: PowerPoint turns
+  shadows, glows, soft edges and 3-D into pictures of its own; ours have other pixels and a box up to 4 pt larger or smaller.
+- slides/charts (cat-long, dates, density-v, density-v2), samples/stress-shapes and ppt/lo-stress-shapes ('15', '45'):
+  PowerPoint writes turned chart labels as outlines without text, so only ours has the words.
+- slides/charts/radar: PowerPoint breaks a category that does not fit beside the chart and makes the radar smaller.
+- slides/charts/pie-labels, pie-labels2, pie-labels3: labels at the edge of a slice are up to 3 pt off, and a long one that
+  PowerPoint breaks ('Categoria 2; 3,2') is one line here.
+- samples/showcase_animado, slides/charts/radar-scale: a chart title in Arial and all under it are 0.45 pt too high (the line
+  gap of the font); the values of a radar chart in Arial start 1.6 pt too far right.
+- slides/charts/markers: PowerPoint also fills the two strokes of an x, star or plus marker, which leaves no ink.
+- b5b/0016, b5b/0036: a pen without a width in a WMF that maps no window is about twice as wide here.
+- slides/draw/arrow-sizes: an open arrowhead (`arrow`) of the shortest length has 2 to 4 % more ink.
+- slides/draw/color-models: an a:scrgbClr above 100 % is cut before its modifiers; PowerPoint cuts the result.
+- c1d/0041: PowerPoint does not draw the chart (it refuses the part); ours does.
+- b1a/0061, b1a/0175: the dashes of a compound line on a closed shape start 2 to 6 pt further along.
+- samples/pb-365: the circle of an SVG picture is 1.3 pt smaller on each side in PowerPoint, and PowerPoint renders the 3-D
+  model anew, with other colours than the picture in the file.
+- ppt/lo-stress-shapes: three preset shapes of page 1 and one of page 3 have other inner parts.
 - samples/stress-text: 'Subscript' line: the 'e' is joined in ours and a separate line in PowerPoint; expanded letter
   spacing is 5.8 pt too long; one size is 13.5 for 14.29; underline 0.3 to 0.7 pt lower and strikethrough about 1.2 pt
-  lower. 0.75 pt outlines are 1 pt thick, also in gaps-smoke and stress-advanced.
+  lower.
 - samples/gaps-smoke: 'TituloHerdado' (inherited title) is 15 pt lower than PowerPoint's.
-- samples/pb-texto-2 and its .ppt twin: the vertical text on page 6 is off by 3.5 pt on both axes; the .ppt also lacks
-  8 lines of page 5, such as 'Um'.
+- samples/pb-texto-2 and its .ppt twin: the vertical text on page 6 is off by 3.5 pt on both axes.
 - ppt/lo-footer-test, lo-reference, lo-wordart-test: the subtitle placeholder prompt PowerPoint prints ('Clique para
   editar o estilo do subtitulo Mestre') is missing.
 - samples/reference and stress-text: bullet items after the first are 0.5 to 1.6 pt higher than PowerPoint's.
@@ -148,7 +144,6 @@ the line and the `@ why`.
 - b1a/0193: '•aute' is italic in ours and regular in PowerPoint; b1a/0151 has a bold line PowerPoint has regular.
   Bullets in several b1a and b3a decks take the weight or slant of the text.
 - b1a/0010: the text highlight (a:highlight) is not drawn.
-- c1d/0041: ours draws a chart ('34%' and other labels) that PowerPoint does not draw.
 - b1a, b3a, b5b, b6a, c1d (all 86 synthetic stress decks): text that overflows or autofits is placed, sized or broken
   elsewhere. Mixed-script lines in b3a are the farthest: 3,674 PowerPoint lines without an equal one in the last whole
   count.
@@ -157,8 +152,6 @@ the line and the `@ why`.
 - b3a/0095, b1a/0151, ppt/lo-wordart-test: WordArt on a circle or a wave has another letter size and breaks its lines
   elsewhere.
 - samples/stress-text page 4: roman list numbers ('i)') are arabic ('6.') in ours.
-- ppt/pb-texto-2 page 5, ppt/showcase_animado page 3: a text box is drawn as one picture, without its lines.
-- c1d/0016, 0031, 0033, 0043: chart dates such as 'jan/20' are written in another form.
 
 ## Excel: printing, values and editing (`sheet/`)
 
@@ -170,16 +163,8 @@ the line and the `@ why`.
 - sheet/print/bw-draft: in black and white Excel prints the text in black and no fill; the engine keeps the colours.
 - sheet/print/s-showcase: the print has no table style and no data bars; underlines and double borders have other
   widths, and booleans, errors and dates sit at other places.
-- sheet/print/dr-chart-one (also dr-chart-col, -bar, -stacked, -line, -area and dr-chartsheet): axes, labels and plot
-  area are up to about 5 pt from Excel's.
-- sheet/print/dr-chart-one, dr-chart-line: chart lines are printed 1 pt wide where Excel has 0.5 pt (axes, gridlines)
-  and 0.75 pt (frame); the axis line is painted twice.
-- sheet/print/dr-chartsheet-p: Excel cuts a chart wider than the page at the margin and lays it out in what is left;
-  texts are up to 89 pt apart.
-- sheet/print/dr-chart-pie: the labels of the slices are up to 31 pt away (across plus down).
-- sheet/print/dr-chart-scatter: the horizontal axis has another width, and the markers move with it.
-- sheet/print/dr-shapes: a 0.75 pt outline is printed 1 pt wide, and the dash pattern is 2.25 pt off: Excel's 'dash'
-  is 4:3 line widths, the engine's 5:3 (dash_pattern in uo-dml-render).
+- sheet/print/dr-chart-pie, dr-chartsheet, dr-chartsheet-p: labels in the slices of a pie are up to 1.5 pt off, along the edge.
+- sheet/print/s-showcase: the charts are in Aptos Narrow, which the open fonts of the suite do not have: other widths and lines.
 - sheet/print/dr-shapes: Excel rasterizes the shadow of a shape and of its text as pictures; the engine has no such
   pictures.
 - sheet/print/dr-rich, s-gaps-smoke: rich text in a cell is painted as one run; in dr-rich its row also has another
@@ -192,9 +177,6 @@ the line and the `@ why`.
   widths.
 - sheet/print/dr-hf-text-image: Excel lays the picture of a header inline with its text; the engine puts it at the
   edge of the section.
-- sheet/print/dr-group-cxn: Excel fills the outline of a connector and the engine strokes it; the turned shape of the
-  group is about 2 pt off.
-- sheet/print/dr-formats: the shapes of a metafile have a black outline here and none in Excel.
 - sheet/print/dr-crop-rot: Excel embeds only the cropped pixels; the engine embeds the whole picture and clips it.
 - sheet/print/dr-pic-offsets: Excel prints a sliver of a picture whose offset is past its cell, and resamples a low
   picture; the engine does neither.
@@ -243,7 +225,6 @@ the line and the `@ why`.
 - files/xls/biff5-gaps: fill of A3 is E3E3E3 instead of C0C0C0, default row height 19.5 instead of 20.1, and an extra
   width for columns B to XFD.
 - files/xls/c-styles: row 22 is 4.5 pt high instead of 5.1.
-- files/ppt/pb-texto-2: the text box in columns on slide 5 (8 paragraphs) becomes a picture.
 - files/ppt/pb-texto-2: a box with East Asian vertical text comes out as vert=vert instead of eaVert.
 - files/ppt/lo-stress-shapes: PowerPoint reads four shapes as custom geometry; the engine names a trapezoid, a heart,
   a donut and a block arc, and flips the trapezoid.

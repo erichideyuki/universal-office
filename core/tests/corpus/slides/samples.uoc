@@ -2,7 +2,7 @@ uo-corpus 1
 
 === gaps-smoke
 @ ext pptx
-@ why engine: the inherited title 'TituloHerdado' is 15 pt lower; an outline of 0.75 pt is 1 pt thick
+@ why engine: the inherited title 'TituloHerdado' is 15 pt lower
 --- [Content_Types].xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n
@@ -443,7 +443,7 @@ w 2 EPSadegilmnorstuv–•␣ 632,603,684,601,623,596,623,272,272,973,633,607,4
 
 === pb-365
 @ ext pptx
-@ why engine: the picture of page 2 covers 300 x 300 pt for 439 x 439; a box and its outline on page 1 are up to 1.3 pt larger
+@ why engine: PowerPoint makes the circle of an SVG picture 1.3 pt smaller on each side
 --- [Content_Types].xml < @[Content_Types].xml-10
 @@ 3 0
 <Default Extension="glb" ContentType="model/gltf.binary"/>
@@ -7898,7 +7898,7 @@ k 1 /cAsFaFoPeVecaezgorarcrergrorsréstswtetotóxaçã -59,12,-24,-10,-32,-44,-1
 
 === pb-graficos-partes
 @ ext pptx
-@ why engine: the axis labels, bars and lines of the charts are about 0.5 to 1.2 pt higher; the keys of the legend are 5 to 12 pt too far to the left; the chart title 'Vendas' is bold, black and 18 pt for regular, 595959 and 18.6 pt
+@ why engine: the texts of page 7 are 0.3 pt higher
 --- [Content_Types].xml < pb-entrada
 @@ 5 0
 <Default Extension="xlsx" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
@@ -15067,7 +15067,6 @@ k 1 ATEGTOVaVeezgaianvreve -44,-10,-24,-50,-43,-17,-9,-9,-8,-12,-11
 
 === pb-graficos
 @ ext pptx
-@ why engine: the axis labels, bars and lines of the charts are about 0.5 to 1.2 pt higher; the keys of the legend are 5 to 12 pt too far to the left; the chart title 'Vendas' is bold, black and 18 pt for regular, 595959 and 18.6 pt
 --- [Content_Types].xml < pb-graficos-partes
 @@ 17 1
 @@ 48 3
@@ -18257,7 +18256,7 @@ k 1 (á/ocaexfararcrero -10,-62,-8,-16,-17,-27,-12,-13,-13
 
 === pb-midia
 @ ext pptx
-@ why engine: the axis labels, bars and lines of the charts are about 0.5 to 1.2 pt higher; the picture of page 1 has slightly other colours
+@ why engine: the picture of page 1 has slightly other colours
 --- [Content_Types].xml < pb-graficos
 @@ 3 0
 <Default Extension="gif" ContentType="image/gif"/>
@@ -46799,7 +46798,7 @@ k 4 exrexa -16,-13,-11
 
 === showcase_animado
 @ ext pptx
-@ why engine: the charts have another plot area, other axis steps and markers of another size and colour; the shadow pictures of page 2 have other colours; a dotted line is one line for separate dots; outlines of 0.75 pt are 1 pt thick
+@ why engine: the shadow pictures of pages 2 to 4 are PowerPoint's own pixels; a chart title in Arial and what is under it are 0.45 pt higher; the numbers of the radar chart start 1.6 pt further right
 --- [Content_Types].xml < pb-tempo
 @@ 1 1
 <?xml version="1.0" encoding="UTF-8"?>
@@ -58516,7 +58515,7 @@ w 9 ✓✕✗ 749,817,817
 
 === stress-advanced
 @ ext pptx
-@ why engine: 'est' stays on the line PowerPoint breaks before it, and two words in narrow boxes break at another letter; the inner parts of some preset shapes are smaller and have another form; an outline of 0.75 pt is 1 pt thick
+@ why engine: 'est' stays on the line PowerPoint breaks before it, and two words in narrow boxes break at another letter; the borders of a table meet 0.5 pt elsewhere
 --- [Content_Types].xml < pb-midia
 @@ 3 1
 @@ 5 1
@@ -59547,7 +59546,7 @@ w 2 123C 534,534,534,707
 
 === stress-media
 @ ext pptx
-@ why engine: a cropped, tinted picture and its outline are 2 to 3.4 pt smaller on each side and of another tone; the underline and the area of a link are about 2 pt off
+@ why engine: PowerPoint draws a picture with a shadow and an outline as one picture; the underline and the area of a link are about 2 pt off
 --- [Content_Types].xml < pb-transicoes-variantes
 @@ 14 35
 --- _rels/.rels = pb-365
@@ -60222,7 +60221,7 @@ k 2 ge -13
 
 === stress-shapes
 @ ext pptx
-@ why engine: some preset shapes have another form or inner lines; another gradient; the chart has the axis labels '15' and '45', which PowerPoint does not draw
+@ why engine: the turned labels '15' and '45' of the chart are outlines without text in PowerPoint; an effect is a picture there; the gradient of a shape cut by the edge of the slide has other colours at its corners
 --- [Content_Types].xml = pb-saida-2
 --- _rels/.rels = pb-365
 --- ppt/presentation.xml = stress-advanced
@@ -62366,7 +62365,7 @@ k 1 ro -15
 
 === stress-table-chart
 @ ext pptx
-@ why engine: the axis labels, bars and lines of the charts are about 0.5 to 1.2 pt higher; the keys of the legend are 5 to 12 pt too far to the left; the radar chart has numbers for its dates (05/01/2002) and another size; lines of 0.75 pt are 1 pt thick
+@ why engine: the dates around the radar chart are up to 1.5 pt off
 --- [Content_Types].xml < pb-graficos-partes
 @@ 14 4
 @@ 51 15
@@ -64216,7 +64215,7 @@ k 2 /0XYcaia -9,9,-11,-9
 
 === stress-text
 @ ext pptx
-@ why engine: roman numbers of a list are arabic; bullet items after the first are up to 1.6 pt higher; expanded spacing is 5.8 pt too long; the subscript 'e' is on the line of the text; underlines and strikethroughs are 0.3 to 1.2 pt off; vertical text breaks elsewhere; the thickness of some outlines differs
+@ why engine: roman numbers of a list are arabic; bullet items after the first are up to 1.6 pt higher; expanded spacing is 5.8 pt too long; the subscript 'e' is on the line of the text; underlines and strikethroughs are 0.3 to 1.2 pt off; vertical text breaks elsewhere
 --- [Content_Types].xml < reference
 @@ 11 0
 <Override PartName="/ppt/slides/slide4.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
