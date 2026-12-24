@@ -75,6 +75,8 @@ pub struct OpenOptions {
     /// WordCraft study (fields, B26/B27): the frozen TS's list words (pt-BR up to 99) and `w:isLgl` in the session's
     /// outline, TOC sources and cross-reference items. Default `false`: Word's. For the strict replays of TS captures.
     pub ts_numbering: bool,
+    /// [`ReadOptions::ts_text`], also for the re-read of an edited `styles.xml`. For the strict replays of TS captures.
+    pub ts_text: bool,
 }
 
 impl Default for OpenOptions {
@@ -92,6 +94,7 @@ impl Default for OpenOptions {
             ts_missing_settings: false,
             ts_formula_errors: false,
             ts_numbering: false,
+            ts_text: false,
         }
     }
 }
@@ -189,7 +192,7 @@ impl Session {
     }
 
     fn from_package(pkg: Package, o: OpenOptions, env: Box<dyn Env>) -> Result<Session, OpenError> {
-        let doc = read_document(&pkg, &ReadOptions { sources: true, limits: o.limits.clone() })?;
+        let doc = read_document(&pkg, &ReadOptions { sources: true, limits: o.limits.clone(), ts_text: o.ts_text })?;
         let styles_path = part_by_rel_type(&pkg, "styles", "word/styles.xml")?;
         let styles = VersionStore::new(styles_path.as_deref().and_then(|p| part_text(&pkg, p)));
         let numbering_path = part_by_rel_type(&pkg, "numbering", "word/numbering.xml")?;
@@ -214,6 +217,7 @@ impl Session {
         opts.protected = o.protected;
         opts.ts_formula_errors |= o.ts_formula_errors; // WordCraft study (fields, B25)
         opts.ts_numbering |= o.ts_numbering; // WordCraft study (fields, B26/B27)
+        opts.ts_text |= o.ts_text;
         let settings_path = part_by_rel_type(&pkg, "settings", "word/settings.xml")?;
         let loaded_settings = settings_path.and_then(|p| part_text(&pkg, &p).filter(|t| !t.is_empty()).map(|t| (p, t)));
         let numbering_path = part_by_rel_type(&pkg, "numbering", "word/numbering.xml")?.filter(|p| pkg.contains(p));

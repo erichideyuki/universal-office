@@ -75,7 +75,7 @@ const LIMIT: &str =
 /// The facets of one package: `error` or the digests; `Err(limit)` when a Word-level limit of the
 /// reader (not a TS behaviour) stopped it.
 fn facets(pkg: &Package, trace: Option<&Path>) -> Result<Vec<(String, String)>, &'static str> {
-    let opts = ReadOptions::default();
+    let opts = ReadOptions { ts_text: true, ..ReadOptions::default() };
     let mut ctx = ReadCtx::new(pkg, &opts);
     let f: DocFormatting = match read_doc_formatting(&mut ctx) {
         Ok(f) => f,

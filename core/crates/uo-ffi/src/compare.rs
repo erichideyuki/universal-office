@@ -75,7 +75,7 @@ fn read(bytes: &[u8], opts: &ReadOptions) -> Result<Document, JobError> {
 }
 
 fn run(a: &[u8], b: &[u8], opts: &DocDiffOptions, trust: Trust, view: bool) -> Result<Vec<u8>, JobError> {
-    let read_opts = ReadOptions { sources: false, limits: read_limits(trust) };
+    let read_opts = ReadOptions { sources: false, limits: read_limits(trust), ..Default::default() };
     let da = read(a, &read_opts).map_err(|e| side_error("a", e))?;
     let db = read(b, &read_opts).map_err(|e| side_error("b", e))?;
     let diff = uo_docx::compare::diff_documents_with_limits(&da, &db, opts, &DiffLimits::default());

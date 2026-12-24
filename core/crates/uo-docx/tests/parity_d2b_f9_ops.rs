@@ -102,7 +102,7 @@ fn d2b_f9_ops_match_the_ts() {
         let rel = rec.key.trim_end_matches("#st");
         let bytes = std::fs::read(uo_testkit::fixtures::path(&root, rel)).unwrap();
         let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
-        let doc = read_document(&pkg, &ReadOptions { sources: true, ..ReadOptions::default() }).unwrap();
+        let doc = read_document(&pkg, &ReadOptions { sources: true, ts_text: true, ..ReadOptions::default() }).unwrap();
         let paras = &doc.body.paras;
         let mut b0 = Budget::default();
         let st = story_text(paras, 0, paras.len(), &mut b0).unwrap();

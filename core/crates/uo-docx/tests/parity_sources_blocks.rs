@@ -252,7 +252,7 @@ fn digests(store: &SourceStore, prefix: &str, trace: Option<&Path>, out: &mut Ve
 }
 
 fn facets(pkg: &Package, trace: Option<&Path>) -> Result<Vec<(String, String)>> {
-    let opts = ReadOptions { sources: true, ..ReadOptions::default() };
+    let opts = ReadOptions { sources: true, ts_text: true, ..ReadOptions::default() };
     let mut out = Vec::new();
     {
         let mut ctx = ReadCtx::new(pkg, &opts);

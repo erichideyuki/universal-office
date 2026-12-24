@@ -391,7 +391,8 @@ fn run(shard: u32, shards: u32) {
             let frag = pieces.next().unwrap();
             let parts: HashMap<String, String> =
                 pieces.filter_map(|p| p.split_once('\u{2}')).map(|(rid, t)| (rid.to_owned(), t.to_owned())).collect();
-            let mut host = Host { ctx: ReadCtx::new(&empty, &ReadOptions::default()), mode: Mode::Quirk { parts } };
+            let mut host =
+                Host { ctx: ReadCtx::new(&empty, &ReadOptions { ts_text: true, ..ReadOptions::default() }), mode: Mode::Quirk { parts } };
             let mut ordinal = 0u32;
             if let Ok(doc) = parse(frag, &DOCX) {
                 replay_part(&mut replay, key, "fragment", &doc, &mut host, &mut ordinal, trace.as_deref());
@@ -410,7 +411,7 @@ fn run(shard: u32, shards: u32) {
             let mut ordinal = 0u32;
             for name in pkg.part_names().filter(|n| n.strip_prefix("word/").is_some_and(|r| !r.contains('/') && r.ends_with(".xml"))) {
                 let Ok(doc) = pkg.xml_part(name, &DOCX) else { continue };
-                let ctx = ReadCtx::new(&pkg, &ReadOptions::default());
+                let ctx = ReadCtx::new(&pkg, &ReadOptions { ts_text: true, ..ReadOptions::default() });
                 let rels = rels_of(&ctx, name);
                 let mut host = Host { ctx, mode: Mode::Real { source: name.to_owned(), rels } };
                 replay_part(&mut replay, &rel, name, &doc, &mut host, &mut ordinal, trace.as_deref());

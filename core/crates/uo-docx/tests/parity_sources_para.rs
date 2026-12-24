@@ -78,7 +78,7 @@ fn paragraphs<'d>(root: Element<'d>) -> Vec<Element<'d>> {
 
 /// The facets of one package, or the reason it is an error.
 fn facets(pkg: &Package, trace: Option<&Path>) -> Result<Vec<(String, String)>, String> {
-    let opts = ReadOptions { sources: true, ..ReadOptions::default() };
+    let opts = ReadOptions { sources: true, ts_text: true, ..ReadOptions::default() };
     let mut ctx = ReadCtx::new(pkg, &opts);
     let doc = ctx.xml_part("word/document.xml").map_err(|e| e.to_string())?.ok_or("no document part")?;
     let part = ctx.source_part("word/document.xml", &doc).ok_or("no store")?;

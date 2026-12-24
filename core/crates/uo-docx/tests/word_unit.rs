@@ -834,7 +834,14 @@ fn replay_one(r: &mut Replay<'_>, key: &str, f: &[String], cap: &Capture, c: &mu
             }
             let lv: Vec<Option<&RPr>> = levels.iter().map(Option::as_ref).collect();
             let out = word::cascade_rpr(dd.as_ref(), &lv, direct.as_ref());
-            check_value(r, key, "out", |w| out.canon(w));
+            let (d, o) = digest(|w| out.canon(w));
+            r.check(key, "out", &d);
+            // `dstrike` is no toggle for Word (`rc-toggles/tg-dstrike`): it stays among the other keys of its level
+            if levels.iter().flatten().any(|l| l.dstrike.is_some()) {
+                r.accept(key, "out.ord", &o, "dstrike is no toggle: the order of the keys (uo-docx.md, Text and defaults)");
+            } else {
+                r.check(key, "out.ord", &o);
+            }
         }
         "color" => {
             let theme = read_theme_text(&dec_str(&f[0]).unwrap()).unwrap();
@@ -853,11 +860,11 @@ fn replay_one(r: &mut Replay<'_>, key: &str, f: &[String], cap: &Capture, c: &mu
                 return;
             };
             let s = |x: Option<String>| x.map_or_else(|| "undefined".to_owned(), |v| js_str(&v.encode_utf16().collect::<Vec<u16>>()));
-            chk(r, "color", &s(word::resolve_color(rp.color.as_deref().map(word::ColorRef::of_color), &theme)));
-            chk(r, "ucolor", &s(word::resolve_color(rp.u.as_deref().map(word::ColorRef::of_underline), &theme)));
-            chk(r, "shd", &s(word::shading_fill(rp.shd.as_deref(), &theme)));
+            chk(r, "color", &s(word::resolve_color_with(rp.color.as_deref().map(word::ColorRef::of_color), &theme, word::TintRule::Ts)));
+            chk(r, "ucolor", &s(word::resolve_color_with(rp.u.as_deref().map(word::ColorRef::of_underline), &theme, word::TintRule::Ts)));
+            chk(r, "shd", &s(word::shading_fill_with(rp.shd.as_deref(), &theme, word::TintRule::Ts)));
             let hex = dec_str(&f[2]).unwrap();
-            chk(r, "tint", &s(Some(word::apply_tint_shade(&hex, dec_str(&f[3]).as_deref(), dec_str(&f[4]).as_deref()))));
+            chk(r, "tint", &s(Some(word::ts_apply_tint_shade(&hex, dec_str(&f[3]).as_deref(), dec_str(&f[4]).as_deref()))));
             chk(r, "hl", &s(word::highlight_hex(dec_str(&f[5]).as_deref()).map(str::to_owned)));
             let slot = match f[6].as_str() {
                 "ascii" => word::FontSlot::Ascii,

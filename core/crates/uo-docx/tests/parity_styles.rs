@@ -43,7 +43,7 @@ fn unescape(line: &str) -> String {
 }
 
 fn replay_package(replay: &mut Replay<'_>, key: &str, pkg: &Package) {
-    let opts = ReadOptions::default();
+    let opts = ReadOptions { ts_text: true, ..ReadOptions::default() };
     let ctx = ReadCtx::new(pkg, &opts);
     let Ok(styles) = read_styles(&ctx) else {
         replay.check(key, "error", "err");

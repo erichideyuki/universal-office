@@ -201,7 +201,7 @@ fn export_status(e: &ExportError) -> i32 {
 /// The status and message of the table in the module documentation.
 pub fn open(bytes: Vec<u8>, flags: u32) -> Result<UoDocxExport, (i32, String)> {
     let trusted = flags & OPEN_TRUSTED != 0;
-    let read = ReadOptions { sources: false, limits: read_limits(trusted) };
+    let read = ReadOptions { sources: false, limits: read_limits(trusted), ..Default::default() };
     match pipeline::open(bytes, &read) {
         Ok(opened) => Ok(UoDocxExport {
             opened,

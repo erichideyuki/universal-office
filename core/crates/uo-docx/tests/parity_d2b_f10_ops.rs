@@ -411,7 +411,7 @@ fn d2b_f10_pure_files_match_the_ts() {
         seen.push(rec.key.clone());
         let bytes = std::fs::read(uo_testkit::fixtures::path(&root, rel)).unwrap();
         let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
-        let doc = read_document(&pkg, &ReadOptions { sources: true, ..ReadOptions::default() }).unwrap();
+        let doc = read_document(&pkg, &ReadOptions { sources: true, ts_text: true, ..ReadOptions::default() }).unwrap();
         let op = cap.get(&rec.key, "op").unwrap();
         let f: Vec<usize> = op.split(':').map(|x| x.parse().unwrap()).collect();
         let Some(p) = doc.body.paras.get(f[0]) else { continue };

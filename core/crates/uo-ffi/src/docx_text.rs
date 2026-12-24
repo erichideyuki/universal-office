@@ -144,7 +144,7 @@ pub fn docx_to_text(bytes: &[u8], html: bool, flags: u32, title: Option<&str>) -
     } else {
         bytes.to_vec()
     };
-    let opened = open(docx, &ReadOptions { sources: false, limits: read_limits(trust) })?;
+    let opened = open(docx, &ReadOptions { sources: false, limits: read_limits(trust), ..Default::default() })?;
     let ed = export_doc_from_full_document(&opened.doc);
     let images = Some(if flags & DOCX_TEXT_OMIT_IMAGES != 0 { ImagesMode::Omit } else { ImagesMode::Data });
     if html {

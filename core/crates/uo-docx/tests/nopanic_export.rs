@@ -34,6 +34,7 @@ use uo_testkit::generate::Rng;
 /// Small reader limits (the fuzz target's): the limit paths are reached by small inputs.
 fn tight() -> ReadOptions {
     ReadOptions {
+        ts_text: false,
         sources: false,
         limits: DocxLimits {
             package: uo_opc::Limits {

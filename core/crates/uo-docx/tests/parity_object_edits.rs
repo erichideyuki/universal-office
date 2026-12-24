@@ -28,7 +28,7 @@ fn facets(bytes: &[u8], edit: &str, dirty: DirtyHf, sources: bool) -> Result<Vec
     let options = OpenOptions::default();
     let input = Package::open(bytes, &limits, &options)?;
     let mut pkg = Package::open(bytes, &limits, &options)?;
-    let mut doc = read_document(&pkg, &ReadOptions { sources, ..ReadOptions::default() })?;
+    let mut doc = read_document(&pkg, &ReadOptions { sources, ts_text: true, ..ReadOptions::default() })?;
     let mut state = install(&mut doc, SigMode::Canonical);
     apply(&mut doc, edit);
     save(&mut pkg, &doc, &mut state, dirty)?;

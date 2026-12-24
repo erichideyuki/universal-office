@@ -109,6 +109,38 @@ fn tbl_style_part(tsp: Element<'_>) -> TblStylePart {
     }
 }
 
+/// The defaults Word takes for the part of `w:docDefaults` the file does not have (no `styles.xml`, no `w:docDefaults`, no
+/// `w:rPrDefault` or no `w:pPrDefault`): its own for a new document — the theme's body font (Aptos without a theme part)
+/// at 12 pt, kerned, with the contextual ligatures; 8 pt after a paragraph and lines of 1.16 (`looks/no-pprdefault`,
+/// `textrules/tr-nodefaults*`, `tr-norprdefault`, `tr-nopprd*`). An element that is there and empty sets nothing.
+pub(super) const WORD_DOC_DEFAULTS: &str = r#"<w:docDefaults xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"><w:rPrDefault><w:rPr><w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:asciiTheme="minorHAnsi" w:hAnsiTheme="minorHAnsi"/><w:kern w:val="2"/><w:sz w:val="24"/><w:szCs w:val="24"/><w14:ligatures w14:val="standardContextual"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="278" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>"#;
+
+/// Which of the two defaults (run, paragraph) the file does not have.
+pub(super) fn missing_doc_defaults(styles: Option<&XmlDocument>) -> (bool, bool) {
+    let dd = styles.and_then(|d| d.root().first_child("w:docDefaults"));
+    let lacks = |n: &str| dd.is_none_or(|d| d.first_child(n).is_none());
+    // (the defaults directly in `w:docDefaults` are read too)
+    (lacks("w:rPrDefault") && lacks("w:rPr"), lacks("w:pPrDefault") && lacks("w:pPr"))
+}
+
+/// [`read_style_sheet`] with Word's own defaults ([`WORD_DOC_DEFAULTS`]) for the ones the file does not have.
+pub fn read_word_style_sheet(doc: Option<&XmlDocument>) -> Result<StyleSheet, DocxError> {
+    let mut sheet = read_style_sheet(doc);
+    let (run, para) = missing_doc_defaults(doc);
+    if (run || para)
+        && let Some(d) = parse_text(WORD_DOC_DEFAULTS)?
+    {
+        let of = |wrap: &str, name: &str| d.root().first_child(wrap).and_then(|w| w.first_child(name));
+        if run {
+            sheet.doc_defaults.r_pr = read_rpr(of("w:rPrDefault", "w:rPr")).map(Box::new);
+        }
+        if para {
+            sheet.doc_defaults.p_pr = read_ppr(of("w:pPrDefault", "w:pPr")).map(Box::new);
+        }
+    }
+    Ok(sheet)
+}
+
 /// `readStyleSheet` (parts.ts:60): the style definitions of `styles.xml`, unresolved.
 #[must_use]
 pub fn read_style_sheet(doc: Option<&XmlDocument>) -> StyleSheet {
@@ -755,8 +787,9 @@ pub fn read_doc_formatting_facts(ctx: &mut ReadCtx<'_>) -> Result<(DocFormatting
         }),
         print_two_on_one: settings.as_ref().is_some_and(|d| d.root().first_child("w:printTwoOnOne").is_some_and(on_off_val)),
     };
+    let sheet = if ctx.ts_text { read_style_sheet(styles.as_ref()) } else { read_word_style_sheet(styles.as_ref())? };
     let f = DocFormatting {
-        styles: read_style_sheet(styles.as_ref()),
+        styles: sheet,
         numbering,
         theme: read_theme(theme_doc.as_ref())?,
         settings: read_settings(settings.as_ref()),

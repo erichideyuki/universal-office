@@ -109,7 +109,7 @@ fn hyphlangs_digest(doc: &Document) -> String {
 fn facets(pkg: &Package, trace: Option<&Path>, hyph: bool) -> Vec<(String, String)> {
     let mut out = Vec::new();
     for (sfx, sources) in [("", false), ("-src", true)] {
-        let opts = ReadOptions { sources, ..ReadOptions::default() };
+        let opts = ReadOptions { sources, ts_text: true, ..ReadOptions::default() };
         match read_document(pkg, &opts) {
             Ok(doc) => {
                 let (main, order, mt, ot) = digest(&doc, trace.is_some());

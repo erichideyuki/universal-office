@@ -104,6 +104,8 @@ pub struct SessionOptions {
     /// WordCraft study (fields, B26/B27): the frozen TS's list words and isLgl in the outline, the TOC sources and the
     /// cross-reference items (`OpenOptions::ts_numbering`)
     pub ts_numbering: bool,
+    /// the frozen TS's reading of an edited `styles.xml` without defaults (`OpenOptions::ts_text`)
+    pub ts_text: bool,
 }
 
 impl Default for SessionOptions {
@@ -119,6 +121,7 @@ impl Default for SessionOptions {
             markup_options: ops::revision_cmds::MarkupOptions::default(),
             ts_formula_errors: false,
             ts_numbering: false,
+            ts_text: false,
         }
     }
 }
