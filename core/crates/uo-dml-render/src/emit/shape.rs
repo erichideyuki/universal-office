@@ -1726,7 +1726,7 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         let arrows = head.is_some() || tail.is_some();
         let ts = cx.env.rules.ts_presets;
         let line = if arrows && !ts { open_line(&shape_ops(sh, x, y, w, h, Some(Mode::Stroke), ts).0) } else { None };
-        let line_fill = more.and_then(|m| m.fill.as_ref()).filter(|_| line_ov.is_none());
+        let line_fill = more.and_then(|m| m.fill.as_deref()).filter(|_| line_ov.is_none());
         let stripes = more.and_then(|m| m.cmpd.as_deref()).and_then(super::table::stripes);
         if let Some(pts) = line {
             let sizes = more.and_then(|m| m.arrow_sizes).unwrap_or(([1; 2], [1; 2]));

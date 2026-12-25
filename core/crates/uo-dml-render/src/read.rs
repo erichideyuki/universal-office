@@ -1178,7 +1178,7 @@ fn line_more(ln: Element<'_>, theme: &Theme) -> LineMore {
     let gradient = ln.first_child("a:gradFill").and_then(|g| parse_grad_fill(g, theme));
     LineMore {
         alpha,
-        fill: gradient.or_else(|| ln.first_child("a:pattFill").map(|p| parse_patt_fill(p, theme))),
+        fill: gradient.or_else(|| ln.first_child("a:pattFill").map(|p| parse_patt_fill(p, theme))).map(Box::new),
         cap: kept("cap", "flat"),
         cmpd: kept("cmpd", "sng"),
         arrow_sizes: Some((size("a:headEnd"), size("a:tailEnd"))).filter(|s| *s != ([1; 2], [1; 2])),

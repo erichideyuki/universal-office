@@ -203,13 +203,15 @@ const TS_SLIDE_0008_0: i64 = 143_563;
 fn m3_model_type_sizes_are_within_budget() {
     use std::mem::size_of;
     use uo_dml_render::model::{
-        BodyExtras, ParaBullet, ParaExtras, Paragraph, Run, RunExtras, RunFx, Shape, ShapeExtras, ShapeFx, ShapePaint, TextBody,
+        BodyExtras, LineMore, ParaBullet, ParaExtras, Paragraph, Run, RunExtras, RunFx, Shape, ShapeExtras, ShapeFx, ShapePaint, TextBody,
     };
     use uo_dml_render::text_style::TextStyleLevel;
     use uo_pptx::timing::{BhvrExtras, CtnExtras, TimeBhvr, TimeNode};
-    let rows: [(&str, usize, usize); 17] = [
+    let rows: [(&str, usize, usize); 18] = [
         ("Shape", size_of::<Shape>(), 256),
         ("ShapeExtras", size_of::<ShapeExtras>(), 200),
+        // what few outlines have: a box of `ShapeExtras`, the fill in one of its own
+        ("LineMore", size_of::<LineMore>(), 80),
         ("ShapePaint", size_of::<ShapePaint>(), 96),
         ("ShapeFx", size_of::<ShapeFx>(), 648),
         ("TextBody", size_of::<TextBody>(), 144),

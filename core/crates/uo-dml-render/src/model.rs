@@ -788,7 +788,7 @@ impl ShapeExtras {
 pub struct LineMore {
     pub alpha: Option<f64>,
     /// A gradient or a pattern.
-    pub fill: Option<Fill>,
+    pub fill: Option<Box<Fill>>,
     /// `rnd`, `sq`.
     pub cap: Option<Box<str>>,
     /// `dbl`, `thickThin`…
