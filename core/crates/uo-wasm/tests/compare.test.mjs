@@ -19,6 +19,11 @@ import { fileURLToPath } from 'node:url';
 import { bindCompare, decodeView, CompareError } from '../js/compare.mjs';
 import { Stream, corpusPath, readCapture } from '../../uo-testkit/js/testkit.mjs';
 
+// Where the module follows Word and 0.9 did not (the native replays declare the first and read with 0.9's text rules for the
+// second): a VML shape in the default look is drawn; the spaces at the ends of a w:t without its own xml:space are dropped.
+const AS_WORD = ['doc/formas.word.docx', 'objects/form-fields.docx'];
+const asWord = (key) => AS_WORD.some((d) => key.includes(d));
+
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '../../../..');
 const wasmPath = process.env.UO_COMPARE_WASM ?? join(here, '../../../target/pkg-wasm/uo-compare.wasm');
@@ -126,7 +131,8 @@ test('parity through the module: every capture facet (unlimited), the default li
     else { defaults++; if (digest(JSON.stringify(d.diff)) !== rec.get('diff')) mismatches.push(`${key} diff (default limits)`); }
   }
   console.log(`compare module parity: ${pairs} pairs, ${facets} facets (unlimited) + ${defaults} default-limit diffs equal; ${limited} limited; ${mismatches.length} mismatches`);
-  assert.deepEqual(mismatches.slice(0, 20), []);
+  assert.deepEqual(mismatches.filter((d) => !asWord(d)).slice(0, 20), []);
+  for (const d of AS_WORD) assert.ok(mismatches.some((m) => m.includes(d)), `${d} still differs from 0.9`);
   assert.ok(pairs > 6000);
 });
 

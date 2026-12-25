@@ -913,7 +913,13 @@ fn lookup(
         if arabic {
             tries.push(Try { family: (if roman { "Sakkal Majalla" } else { "Arial" }).to_owned(), bold, italic });
         } else {
-            tries.push(Try { family: (if info.is_none() || roman { "Cambria" } else { "Calibri" }).to_owned(), bold, italic });
+            // (Aptos is Word's own default, also of a document without styles or a font table: Word always has it, so where the host
+            // does not, it is the sans serif its font table entry would say)
+            let sans = info.is_none() && (lower == "aptos" || lower.starts_with("aptos "));
+            tries.push(Try { family: (if (info.is_none() && !sans) || roman { "Cambria" } else { "Calibri" }).to_owned(), bold, italic });
+            if sans {
+                tries.push(Try { family: "Arial".to_owned(), bold, italic });
+            }
         }
     }
     tries.push(Try { family: generic_for(info).to_owned(), bold, italic });

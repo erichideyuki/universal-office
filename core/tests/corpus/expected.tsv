@@ -587,10 +587,8 @@ word/lab/A-a8-nbsp	dy=2.64 dy-n=2 dy-sum=4.81
 word/lab/A-a9-mergefield-5en	dy=11
 word/lab/A-enspace	dy=8.82 dy-n=8 dy-sum=50.84
 word/lab/hdr-aptos	font-size=2.04
-word/lab/hdr-arial	dy=2.06 end=3.54 font-size=2.04
-word/lab/hdr-ind	dx=22.12 end=20.86
-word/lab/hdr-ind-fill	boxes=3.22 dx=22.12 end=20.86 fills=6
-word/lab/hdr-noind	extra=2 lines=1
+word/lab/hdr-arial	dy=2.09 end=2.49 font-size=2.04
+word/lab/hdr-ind-fill	fills=1
 word/lab/tblind	rules=8.49
 word/latefloat	documents=5
 word/liftref	documents=7

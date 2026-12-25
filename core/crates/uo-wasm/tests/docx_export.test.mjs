@@ -20,6 +20,11 @@ import { fileURLToPath } from 'node:url';
 import { bindDocxExport, hasDocxExportExports, DocxExportError } from '../js/docx-export.mjs';
 import { Stream, fffd, readCapture, corpusPath } from '../../uo-testkit/js/testkit.mjs';
 
+// Where the module follows Word and 0.9 did not (the native replays declare the first and read with 0.9's text rules for the
+// second): a VML shape in the default look is drawn; the spaces at the ends of a w:t without its own xml:space are dropped.
+const AS_WORD = ['doc/formas.word.docx', 'objects/form-fields.docx'];
+const asWord = (key) => AS_WORD.some((d) => key.includes(d));
+
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '../../../..');
 const wasmPath = process.env.UO_DOCX_EXPORT_WASM ?? join(here, '../../../target/pkg-wasm/uo-docx-export-count.wasm');
@@ -132,7 +137,8 @@ test('Markdown and HTML: every record of the D5a export capture, byte-exact', ()
     if (got.has('error')) errors++;
   }
   console.log(`export capture: ${docs} documents (${synth.size} synthetic), ${equal} equal, ${accepted} accepted (D5a limit), ${errors} unreadable on both sides, ${missing} files absent`);
-  assert.deepEqual(diffs.slice(0, 20), []);
+  assert.deepEqual(diffs.filter((d) => !asWord(d)).slice(0, 20), []);
+  assert.equal(diffs.filter(asWord).length, AS_WORD.length, 'each declared document still differs from 0.9');
   assert.equal(missing, 0);
   assert.ok(docs >= 3000, `${docs} documents`);
 });

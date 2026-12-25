@@ -126,13 +126,11 @@ describe('PDF output', () => {
     const text = new TextDecoder('latin1').decode(await docxToPdf(fixture('synthetic.docx'), { compress: false }));
     expect((text.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(0);
     const names = [...text.matchAll(/\/FontName\s*\/([^\s/>]+)/g)].map((m) => m[1]);
-    // the document has no styles part: Word then takes its own defaults, Aptos, whose open stand-in here is Liberation Sans
-    expect(names).toContain('LiberationSans');
+    // the document has no styles part: Word then takes its own default font, Aptos; without it, the stand-in of Calibri
+    expect(names).toContain('Carlito');
     // the Symbol list bullet (U+F0B7): with neither Symbol nor its stand-in Countersign among this test's fonts it is drawn
-    // as its Unicode equivalent • in the face resolved for Symbol (Caladea here). Before the symbol fonts without the font
-    // (cb1d559c) the code itself went to Carlito, which lacks it: an empty box.
+    // as its Unicode equivalent • in the face resolved for Symbol (Caladea here)
     expect(names).toContain('Caladea');
-    expect(text).not.toMatch(/\/FontName\s*\/Carlito/);
   }, 30_000);
 
   it('the xlsx PDF: Excel pagination by default, the 0.9 grid on request', async () => {

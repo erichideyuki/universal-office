@@ -34,7 +34,7 @@ write/packages/docx-layout/test/oracle/rowmin/rm-min-3.docx	29658:0f6578ddddca85
 write/packages/docx-layout/test/oracle/rowwidow/rw-after120.docx	28662:593ecf1f11d3e6b4c22bb9b6ba62278f4b9e6abfb1679faf6306a64fb11000f0
 write/packages/docx-layout/test/oracle/sections/cols3-sep.docx	36008:c970deda422837546a9b119bef77d2ee1c776d9d71c7623982a859d9afd45b9d
 write/packages/docx-layout/test/oracle/shadowh/shh-ar-72-b6.docx	123086:49e779430f837a346aa2d5ac732ae373ea5244c997874bb60870bedf0ba24d75
-write/packages/docx-layout/test/oracle/spacing/multi-aptos.docx	11335:667c70e0eaed3005ae09f4e6955ae74e1564933774e84f16d7bdacc1366a1bdc
+write/packages/docx-layout/test/oracle/spacing/multi-aptos.docx	22224:81faea373760df5b1a2437d0a16c20117ad7aced1dac3fc5e99f096db655b797
 write/packages/docx-layout/test/oracle/tabbeyond/tb-start-far-end-c14.docx	26302:2f426edc906324e02d55bb61473858fb40662f56c599bf7abeb1f98a024ecea1
 write/packages/docx-layout/test/oracle/tblfloat/tf-hdr-behind-txt-tbl-c14.docx	28081:efd0d41b6ec303a01ff0d16639281e5d607fe0993267739841b7d289f2eec551
 write/packages/docx-layout/test/oracle/tblshd/ts-style-cell.docx	27033:70a7f02f263888e08c6c591ac3f9229ebe916d167717a85c6ff333413491a9de

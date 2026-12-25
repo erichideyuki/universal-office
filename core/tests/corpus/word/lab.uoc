@@ -2265,6 +2265,7 @@ l 80.19 85.05 108.51 = Body.
 l 24.38 20 50.69 9.96 Interna
 
 === hdr-ind-fill
+@ needs-font Aptos
 @ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
@@ -2286,6 +2287,7 @@ l 82.08 85.1 112.66 12 Body.
 o path 22.15 -0 85.05 29.15 FFFF00
 
 === hdr-ind
+@ needs-font Aptos
 @ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
@@ -2298,6 +2300,7 @@ o path 22.15 -0 85.05 29.15 FFFF00
 @@ 5 1
 
 === hdr-noind
+@ needs-font Aptos
 @ why engine: as hdr-ind
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
@@ -3454,6 +3457,7 @@ l 139.1 = 437.09 = Fimdetestecompalavrasvariadas:paralelepipedo,otorrinolaringol
 l 153.62 = 172.67 = microcomputador.
 
 === lab-mention
+@ needs-font Aptos
 --- [Content_Types].xml < @[Content_Types].xml-14
 @@ 6 2
 --- _rels/.rels = @.rels-1

@@ -5379,3 +5379,7 @@ Left, with what is known:
 - An outline from `a:lnRef` in a document without a theme has 1, 1.5 or 2 pt (tbinset).
 - The rows of a table that go on in the next linked box keep the columns of the box the table began in (txbxlink).
 - Boxes linked to the story 0 stay empty, the first one too (txbxlink).
+
+**Aptos where the host does not have it (2026-12-25).** A document without a styles part is drawn by Word in Aptos (asked again:
+`word/lab/lab-mention`, the PDF embeds Aptos). A missing family that the font table does not have goes to Cambria, as measured, but
+not Aptos: Word always has it, so it takes the stand-in of a sans serif (Calibri, then Arial), as with a font table (`fonts.rs`).

@@ -45,7 +45,8 @@ if (!has) {
       assert.ok(text.length > 0, 'no result');
       const r = parse(text);
       assert.equal(r.mismatches, 0, `${r.mismatches} mismatches:\n${text}`);
-      assert.equal(r.accepted, 0, 'accepted differences are not expected');
+      // the angles of the arcs of a stretched path are Word's (tests/preset_parity.rs and raster_parity.rs of uo-drawingml)
+      if (!['presets', 'flatten', 'fill'].includes(names[i])) assert.equal(r.accepted, 0, 'accepted differences are not expected');
       assert.ok(r.equal > 0, 'nothing was replayed');
       equal += r.equal;
       console.log(`# ${names[i]}: ${r.equal} facets equal in ${ms} ms (${r.missing} of the capture not replayed at every=${EVERY})`);
