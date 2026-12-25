@@ -53,6 +53,15 @@ pub struct SlidesRules {
     /// (`MeasureReq::SymbolFace`) — and converts only where it has neither (`uo_fonts::symbol::stand_in`, the rule Write uses
     /// too). Read by the Slides layout (shapes, tables, the Sheet drawings).
     pub ts_symbol_unicode: bool,
+    /// The text of a body laid out and read as the TS did, where the conformance corpus measured PowerPoint otherwise
+    /// (`uo-dml-render.md` "The text body as PowerPoint lays it out": anchors, columns, vertical text, `upright`, numbering,
+    /// alignment, line spacing under an autofit, underlines, highlights, the placeholders a slide matches).
+    pub ts_text: bool,
+    /// Animations as the 0.9.2 TS timed them: accel/decel as two parabolas, no bounce, no after-effects (`p:subTnLst`), a repeat
+    /// until the next click not counted in the waits between clicks, a colour by HSL turned the short way. PowerPoint was
+    /// measured on its films (`core/tests/corpus/playback`; `uo-pptx.md` "Playback measured on the films"). Copied into the
+    /// slide's `TimeArena::ts` when the slide is read.
+    pub ts_timing: bool,
     /// The chart engine's switches.
     pub charts: ChartRules,
 }
@@ -73,6 +82,8 @@ impl SlidesRules {
             ts_hidden_shapes: true,
             ts_no_bidi: true,
             ts_symbol_unicode: true,
+            ts_text: true,
+            ts_timing: true,
             charts: ChartRules::ts_strict(),
         }
     }

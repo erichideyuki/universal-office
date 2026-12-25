@@ -1173,7 +1173,7 @@ def record(path):
         # PowerPoint rounds the place of each glyph: small distances are that, not kerning, and so are the ones that change
         # from one place to another; there is none with a space, nor in the scripts whose signs it moves over the letters
         k = [] if twin else sorted((p, statistics.median(g)) for p, g in pairs.get(name, {}).items() if all(32 < ord(c) < 0x0530 and c != '\xa0' for c in p) and steady(g))
-        k = [(p, v) for p, v in k if abs(v) >= 8]
+        k = [(p, v) for p, v in k if abs(v) >= 8 and v < 100]  # more is letter spacing
         if k:
             out.append('k %d %s %s' % (fonts[name], ''.join(p for p, _ in k), ','.join('%d' % math.floor(v + 0.5) for _, v in k)))
     return '\n'.join(out) + '\n'

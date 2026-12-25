@@ -113,7 +113,7 @@ fn match_links(got: &[Link], want: &[Link], tol: f64, checked: impl Fn(&Link) ->
 
 /// Shape clicks (`pp-clicks.pptx`): PowerPoint's rectangle is the shape's box grown by `max(0, 0.6 em - left inset)` to the
 /// left and, top-anchored, `max(0, 0.34 em - top inset)` upwards (an invisible text object it writes with the link). The
-/// turned shape (an invisible object PowerPoint places in the turned frame) is not compared.
+/// turned shape's is its turned box with the object's first corner in the turned frame.
 #[test]
 fn shape_click_rectangles_follow_powerpoint() {
     let fonts = open_fonts();
@@ -122,9 +122,8 @@ fn shape_click_rectangles_follow_powerpoint() {
     let got = pdf_links(&out.bytes);
     let want = ppt_links("pp-clicks.links.tsv");
     assert_eq!(got.len(), want.len());
-    // the turned shape: PowerPoint's rectangle starts at x 293.3
-    let worst = match_links(&got, &want, 1.0, |w| (w.rect[0] - 293.33).abs() > 0.1);
-    eprintln!("pp-clicks: {} shape clicks matched, worst edge {worst:.2} pt", want.len() - 1);
+    let worst = match_links(&got, &want, 1.0, |_| true);
+    eprintln!("pp-clicks: {} shape clicks matched, worst edge {worst:.2} pt", want.len());
     // the TS rule: the shape's box
     let ts = uo_pptx::pdf(&mut d, &PdfOptions::ts_strict(&fonts)).unwrap();
     assert!(pdf_links(&ts.bytes).iter().any(|l| (l.rect[0] - 40.0).abs() < 0.01 && (l.rect[1] - 40.0).abs() < 0.01));

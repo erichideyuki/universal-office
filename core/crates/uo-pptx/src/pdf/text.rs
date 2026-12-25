@@ -50,6 +50,8 @@ pub(super) struct RunFont {
     pub ctx: Option<FontFallback>,
     /// the run is drawn right to left (`TextRun::rtl`, front D)
     pub rtl: bool,
+    /// a bullet: its signs are never emoji pictures
+    pub bullet: bool,
 }
 
 impl Interp<'_, '_> {
@@ -59,7 +61,7 @@ impl Interp<'_, '_> {
         let family = self.sym(fk.family);
         let entry = self.font_named(&family, fk.bold, fk.italic)?;
         let ctx = split_face(&family).1;
-        Some(RunFont { entry, bold: fk.bold, italic: fk.italic, ctx, rtl: false })
+        Some(RunFont { entry, bold: fk.bold, italic: fk.italic, ctx, rtl: false, bullet: false })
     }
 
     /// The embedded font of a family and variant by name (the host's answer, one embedding per file).
@@ -118,6 +120,7 @@ impl Interp<'_, '_> {
     fn chooser(&self, f: &RunFont) -> FaceChooser<'_> {
         let mut ch = FaceChooser::with_ctx(self.w.opts.fonts, Arc::clone(&f.entry.face), f.bold, f.italic, f.ctx.clone());
         ch.rtl = f.rtl;
+        ch.bullet = f.bullet;
         ch
     }
 
@@ -132,7 +135,7 @@ impl Interp<'_, '_> {
             return;
         }
         let Some(entry) = self.font_named(&family, bold, italic) else { return };
-        let f = RunFont { entry, bold, italic, ctx: None, rtl: false };
+        let f = RunFont { entry, bold, italic, ctx: None, rtl: false, bullet: false };
         self.w.report.text_runs += 1;
         let width = self.width_of(&f, size, true, 0.0, text);
         let fill = self.t.cur.fill.clone();
@@ -330,6 +333,7 @@ impl Interp<'_, '_> {
             return;
         };
         f.rtl = r.rtl;
+        f.bullet = r.bullet;
         self.w.report.text_runs += 1;
         let kern = r.kern || r.bullet;
         let nchars = text.chars().count();

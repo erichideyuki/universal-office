@@ -97,15 +97,59 @@ pub struct CtnExtras {
     pub accel: Option<f64>,
     pub decel: Option<f64>,
     pub spd: Option<f64>,
-    pub tm_filter: Option<Vec<(f64, f64)>>,
+    pub tm_filter: Option<Box<[(f64, f64)]>>,
     pub end_evts: Option<Vec<Box<str>>>,
     pub iterate: Option<Iterate>,
+    /// A bounce and an after-effect, which few effects have.
+    pub ending: Option<Box<Ending>>,
+}
+
+/// How an effect ends.
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct Ending {
+    /// `p14:presetBounceEnd` / `p14:bounceEnd`: the part of the time, at its end, that bounces.
+    pub bounce: Option<f64>,
+    /// What the effect does to its target afterwards (`<p:subTnLst>`).
+    pub after: Option<AfterEffect>,
+}
+
+/// An after-effect ("After animation" of the effect options): a behaviour of `<p:subTnLst>`.
+#[derive(Clone, PartialEq, Debug)]
+pub struct AfterEffect {
+    /// The colour the target is dimmed to; `None` = it is hidden.
+    pub dim: Option<CssColor>,
+    /// `masterRel="nextClick"`: when the next effect of the sequence begins, not at the end of this one.
+    pub on_next: bool,
 }
 
 impl CtnExtras {
     /// Every field absent.
-    pub const EMPTY: CtnExtras =
-        CtnExtras { repeat: None, auto_rev: None, accel: None, decel: None, spd: None, tm_filter: None, end_evts: None, iterate: None };
+    pub const EMPTY: CtnExtras = CtnExtras {
+        repeat: None,
+        auto_rev: None,
+        accel: None,
+        decel: None,
+        spd: None,
+        tm_filter: None,
+        end_evts: None,
+        iterate: None,
+        ending: None,
+    };
+
+    #[must_use]
+    pub fn bounce(&self) -> Option<f64> {
+        self.ending.as_ref().and_then(|e| e.bounce)
+    }
+
+    #[must_use]
+    pub fn after(&self) -> Option<&AfterEffect> {
+        self.ending.as_ref().and_then(|e| e.after.as_ref())
+    }
+
+    /// The ending, made when there was none.
+    pub fn ending_mut(&mut self) -> &mut Ending {
+        self.ending.get_or_insert_default()
+    }
 }
 
 /// The kind-specific values of a behaviour or media node (`TimeNode`, `timing.ts:76`): effect
@@ -262,6 +306,8 @@ impl TimeNode {
 /// Every node of a slide's time tree; a node's `children` is a span of `children`.
 #[derive(Clone, PartialEq, Debug, Default)]
 pub struct TimeArena {
+    /// Evaluated as the frozen TS did (`SlidesRules::ts_timing`).
+    pub ts: bool,
     pub nodes: Vec<TimeNode>,
     pub children: Vec<NodeId>,
 }
@@ -359,9 +405,6 @@ impl TimingModel {
         for n in &mut self.nodes.nodes {
             n.st.shrink_to_fit();
             if let Some(x) = n.ctn_extras.as_deref_mut() {
-                for v in x.tm_filter.iter_mut() {
-                    v.shrink_to_fit();
-                }
                 for v in x.end_evts.iter_mut() {
                     v.shrink_to_fit();
                 }

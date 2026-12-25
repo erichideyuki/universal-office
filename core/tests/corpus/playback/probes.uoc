@@ -2,7 +2,7 @@ uo-corpus 1
 
 === bg-probe
 @ ext pptx
-@ why engine: a first slide with a plain cut lasts a frame less; slide 2 lasts 2 frames less, and slide 8 two more
+@ why engine: slide 2 lasts 2 frames less than the same slides next to it and slide 7 two more, a hiccup of the film
 --- [Content_Types].xml < @[Content_Types].xml-10
 @@ 8 0
 <Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
@@ -3606,7 +3606,6 @@ box 801 -
 
 === calib-iter
 @ ext pptx
-@ why engine: a first slide with a plain cut lasts a frame less
 --- [Content_Types].xml < bg-probe
 @@ 9 12
 --- _rels/.rels = bg-probe
@@ -6252,7 +6251,6 @@ at 27 HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
 
 === media-probe
 @ ext pptx
-@ why engine: a first slide with a plain cut lasts a frame less
 --- [Content_Types].xml < f5-log
 @@ 3 0
 <Default Extension="gif" ContentType="image/gif"/>

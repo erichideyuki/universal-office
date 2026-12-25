@@ -109,6 +109,11 @@ pub(crate) fn aabb(m: Mat, [x, y, w, h]: [f64; 4]) -> Option<[f64; 4]> {
 /// The box of a shape's link as the page shows the shape: its unrotated box turned by `rot` (1/60,000 degree) around
 /// its centre (a flip does not move an axis-aligned box).
 pub(crate) fn rotated_box(rect: [f64; 4], rot: Option<f64>) -> Option<[f64; 4]> {
+    turned_with(rect, rot, rect)
+}
+
+/// The box of `part` (`x, y, w, h`) turned with a shape of box `rect`.
+pub(crate) fn turned_with(rect: [f64; 4], rot: Option<f64>, part: [f64; 4]) -> Option<[f64; 4]> {
     let [x, y, w, h] = rect;
     let deg = rot.unwrap_or(0.0) / 60000.0;
     let m = if deg.is_finite() && deg != 0.0 {
@@ -117,7 +122,7 @@ pub(crate) fn rotated_box(rect: [f64; 4], rot: Option<f64>) -> Option<[f64; 4]> 
     } else {
         Mat::IDENTITY
     };
-    aabb(m, rect)
+    aabb(m, part)
 }
 
 /// The ink box (`x0, y0, x1, y1`, y down) of glyphs placed from `(x, y)` (baseline) at `size_px`: the union of their

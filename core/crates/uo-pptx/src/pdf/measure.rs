@@ -428,6 +428,8 @@ pub(crate) struct FaceChooser<'a> {
     memo: FxHashMap<u32, Option<Arc<Face>>>,
     /// the run is drawn right to left (`TextRun::rtl`, front D): its text is ordered with an RTL base
     pub rtl: bool,
+    /// a bullet: PowerPoint draws its signs with the font, never as emoji pictures
+    pub bullet: bool,
 }
 
 impl<'a> FaceChooser<'a> {
@@ -439,7 +441,15 @@ impl<'a> FaceChooser<'a> {
         italic: bool,
         ctx: Option<FontFallback>,
     ) -> FaceChooser<'a> {
-        FaceChooser { primary, fonts, bold, italic, ctx, memo: FxHashMap::default(), rtl: false }
+        FaceChooser { primary, fonts, bold, italic, ctx, memo: FxHashMap::default(), rtl: false, bullet: false }
+    }
+
+    /// The emoji font, when the host has it with `cp`.
+    fn emoji_face(&self, cp: u32) -> Option<Arc<Face>> {
+        if !self.fonts.routes_complex() {
+            return None;
+        }
+        self.fonts.face_known("Segoe UI Emoji", self.bold, self.italic).filter(|f| f.glyph_id(cp) != 0)
     }
 
     /// The face that draws `cp`: `None` when no face has it (the primary's `.notdef` stands in).
@@ -513,9 +523,21 @@ pub(crate) fn place_plain(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool,
     let mut out = Vec::with_capacity(text.len());
     let mut x = 0.0;
     let mut prev: Option<(u32, usize)> = None;
-    for c in text.chars() {
+    // an emoji and what modifies it are one picture as wide as an emoji: the selector asks for the emoji font, and what is
+    // joined to it (a skin tone, a joiner and the next picture) is part of it
+    let mut joined = false;
+    let mut it = text.chars().peekable();
+    while let Some(c) = it.next() {
         let cp = u32::from(c);
-        let face = ch.face_for(cp);
+        if matches!(cp, 0xFE0E | 0xFE0F | 0x200D | 0x1F3FB..=0x1F3FF) && prev.is_some() {
+            joined = cp == 0x200D && out.last().is_some_and(|p: &Placed| p.cp >= 0x2190);
+            continue;
+        }
+        if std::mem::take(&mut joined) {
+            continue;
+        }
+        let emoji = if it.peek() == Some(&'\u{fe0f}') { ch.emoji_face(cp) } else { None };
+        let face = emoji.or_else(|| ch.face_for(cp));
         let (gid, adv_face) = match &face {
             Some(f) => (f.glyph_id(cp), Arc::clone(f)),
             None => (0, Arc::clone(&ch.primary)),
@@ -529,7 +551,16 @@ pub(crate) fn place_plain(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool,
         {
             x += f64::from(adv_face.kern_units(pg, gid)) * size_px / upem;
         }
-        out.push(Placed { face: face.clone(), gid, cp, x, shaped: None });
+        // an emoji that no selector follows is a picture too, in the room its glyph has as text; not in a bullet, nor in the font
+        // that stands for the symbol fonts the host lacks
+        let sign = !ch.bullet && it.peek() != Some(&'\u{fe0e}') && uo_dml_render::text::emoji::is_emoji(c);
+        let symbols =
+            |ch: &FaceChooser<'_>| ch.fonts.face_known("Segoe UI Symbol", ch.bold, ch.italic).is_some_and(|f| Arc::ptr_eq(&f, &ch.primary));
+        let picture = if sign && !symbols(ch) { ch.emoji_face(cp) } else { None };
+        out.push(match picture {
+            Some(f) => Placed { gid: f.glyph_id(cp), face: Some(f), cp, x, shaped: None },
+            None => Placed { face: face.clone(), gid, cp, x, shaped: None },
+        });
         x += f64::from(adv_face.advance_width(gid)) * size_px / upem + spacing_px;
         prev = face.is_some().then_some((gid, id));
     }

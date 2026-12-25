@@ -257,7 +257,7 @@ impl Playback {
         let only =
             hidden.iter().filter(|h| !office.hidden.contains(h)).count() + office.hidden.iter().filter(|h| !hidden.contains(h)).count();
         t.add("slides", only as f64, || format!("hidden {hidden:?} for {:?}", office.hidden));
-        let clock = MediaClock { latency_ms: Some(2.0 * tick), scale: Some(ours.media_clock) };
+        let clock = MediaClock { latency_ms: Some(4.0 * tick), scale: Some(ours.media_clock) };
         let mut caches = AnimCaches::new();
         for (s, p) in pair(&office.slides, &ours.slides) {
             let (Some(s), Some(p)) = (s, p) else {
@@ -279,7 +279,7 @@ impl Playback {
             stage.films(&s.films, &clock, &name, &mut t);
             // the probe has one GIF, on all of its slides
             let gif = case.package().find(|p| p.name.ends_with(".gif")).map(|p| delays(&p.data));
-            stage.gifs(&s.gifs, gif.as_deref().unwrap_or_default(), ours.media_clock, &name, &mut t);
+            stage.gifs(&s.gifs, gif.as_deref().unwrap_or_default(), &name, &mut t);
         }
         if std::env::var("UO_CONF_DUMP").is_ok_and(|d| case.name.contains(&d)) {
             for n in &t.notes {
@@ -625,8 +625,8 @@ impl<'a> Stage<'a> {
         }
     }
 
-    /// A GIF goes on by itself from the start of the animations, on the clock of the media.
-    fn gifs(&self, gifs: &[Vec<(i64, &str)>], delays: &[f64], clock: f64, name: &str, t: &mut Tally) {
+    /// A GIF goes on by itself from the start of the animations, on the clock of the film.
+    fn gifs(&self, gifs: &[Vec<(i64, &str)>], delays: &[f64], name: &str, t: &mut Tally) {
         let end = round(self.p.end_ms / self.tick) as i64;
         for runs in gifs {
             for (i, (from, what)) in runs.iter().enumerate() {
@@ -635,7 +635,7 @@ impl<'a> Stage<'a> {
                     let shown = n + if what.ends_with('+') { (k - from) as f64 } else { 0.0 };
                     // one frame of the film before and after: the change is seen with the next picture
                     let near = [-1.0, 0.0, 1.0]
-                        .map(|o| uo_pptx::media::gif_frame_at(delays, (self.ms(k) + o * self.tick) * clock, f64::INFINITY) as f64 + 1.0);
+                        .map(|o| uo_pptx::media::gif_frame_at(delays, self.ms(k) + o * self.tick, f64::INFINITY) as f64 + 1.0);
                     t.add("film", f64::from(u8::from(!near.contains(&shown))), || {
                         format!("{name}: the GIF shows {shown} in frame {k}, ours {}", near[1])
                     });

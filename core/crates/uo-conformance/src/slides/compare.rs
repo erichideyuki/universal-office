@@ -16,6 +16,8 @@ const DX: f64 = 0.6;
 const DW: f64 = 1.5;
 /// The edges of an element of a line are PowerPoint's within this (pt).
 const DE: f64 = 0.75;
+/// The length of the second row of the matrix PowerPoint slants a font with (1/3 along for 1 up).
+const SKEWED: f64 = 1.0541;
 /// The size of a font is PowerPoint's within this (pt).
 const DS: f64 = 0.15;
 /// The edges of a box are PowerPoint's within this (pt).
@@ -62,6 +64,8 @@ pub struct Tally {
     dy: f64,
     off: BTreeMap<&'static str, Off>,
     first: String,
+    /// every difference, when the document is dumped
+    pub log: Option<String>,
 }
 
 /// The keys in the order they are written, and whether their sum is one of them.
@@ -97,8 +101,14 @@ impl Tally {
         debug_assert!(KEYS.iter().any(|k| k.0 == key));
         let o = self.off.entry(key).or_default();
         (o.n, o.by) = (o.n + n, o.by + by);
-        if self.first.is_empty() {
-            self.first = format!("page {}: {}", self.page, text());
+        if self.first.is_empty() || self.log.is_some() {
+            let text = format!("page {}: {}", self.page, text());
+            if let Some(log) = &mut self.log {
+                log.push_str(&format!("{key} {text}\n"));
+            }
+            if self.first.is_empty() {
+                self.first = text;
+            }
         }
     }
 
@@ -237,7 +247,9 @@ impl Tally {
         if dx > DX || dy > DY {
             self.miss("moved", 1.0, grade(dx + dy), || format!("\"{}\" at {:.2} {:.2} for {:.2} {:.2}", b.text, b.x, b.y, a.x, a.y));
         }
+        // the skew of a font slanted by hand makes the second row of its matrix longer, and PowerPoint's size is that length
         let d = abs(a.size - b.size);
+        let d = if a.slanted { min(d, abs(a.size / SKEWED - b.size)) } else { d };
         if d > DS {
             self.miss("sizes", 1.0, grade(d), || format!("\"{}\" in {:.2} pt for {:.2}", b.text, b.size, a.size));
         }

@@ -61,7 +61,7 @@ box 112 342 159 621 360
 === pb-enfase
 @ ext ppt
 @ file slides/samples/playback/pb-enfase.ppt
-@ why engine: repeated and turned effects of emphasis end one frame early; the effects that change a colour through the others go another way round
+@ why engine: repeated and turned effects of emphasis end one frame early
 --- !office
 clock 33
 frames 1129
@@ -447,7 +447,7 @@ box 1098 654 315 930 486
 === pb-entrada
 @ ext ppt
 @ file slides/samples/playback/pb-entrada.ppt
-@ why engine: the course of some entrances (Zipper, Compress, Curve up, Rise up …) and the first effect of slide 5, half a second late in the film
+@ why engine: the first effect of slide 5 is half a second late in the film; on slides 6 and 8 the record takes another shape of a like colour for the letters
 --- !office
 clock 33
 frames 2657
@@ -1406,7 +1406,7 @@ moves 610-638
 === pb-midia-2
 @ ext ppt
 @ file slides/samples/playback/pb-midia-2.ppt
-@ why engine: the film goes on 3 frames ahead of the export at its end; the linked film of the .ppt is not played by PowerPoint
+@ why engine: a film stands still a few frames before its end in the export; the linked film of the .ppt is not played by PowerPoint
 --- !office
 clock 33
 frames 1690
@@ -1465,7 +1465,7 @@ way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
 === pb-saida
 @ ext ppt
 @ file slides/samples/playback/pb-saida.ppt
-@ why engine: Float out goes another way; Spinner and Pinwheel out are up to 20 pt off
+@ why measure: the last sliver of a shape that leaves the slide
 --- !office
 clock 33
 frames 1685
@@ -1940,7 +1940,7 @@ box 1673 -
 === pb-saida-2
 @ ext ppt
 @ file slides/samples/playback/pb-saida-2.ppt
-@ why engine: the course of some exits (Boomerang, Rise down, Center revolve, Curve down …)
+@ why measure: in some frames the box of the film joins two shapes of a like colour
 --- !office
 clock 33
 frames 974
@@ -2224,7 +2224,7 @@ box 973 -
 === pb-tempo
 @ ext ppt
 @ file slides/samples/playback/pb-tempo.ppt
-@ why engine: a path ending with a bounce does not bounce, and the speed of a path with a smooth start and end
+@ why engine: a few frames of the effects that repeat or go back are apart, not explained
 --- !office
 clock 33
 frames 1498
@@ -2639,7 +2639,7 @@ way cut 30 thruBlk=1 | 3:0.00 8:0.00 12:0.00 15:0.00 18:-0.16 22:-0.16 27:-0.16
 === pb-tempo-2
 @ ext ppt
 @ file slides/samples/playback/pb-tempo-2.ppt
-@ why engine: an effect repeated until the next click counts one time of its own in the waits between clicks (0.25 s later here)
+@ why engine: the turn of an emphasis is 8 pt off in one frame; when it moves in six others
 --- !office
 clock 33
 frames 633
@@ -2782,7 +2782,7 @@ box 630 339 159 621 360
 === pb-texto
 @ ext ppt
 @ file slides/samples/playback/pb-texto.ppt
-@ why engine: what an effect does to the text afterwards (dim, hide: p:subTnLst) is not read
+@ why measure: in nine frames the share of the text that is seen is up to 0.2 off
 --- !office
 clock 33
 frames 1281
@@ -2864,7 +2864,7 @@ ink 1203 0*8;158AB*11;DGKNO*11;QTXac*11;dgjmop*11;swz*7;
 === pb-texto-2
 @ ext ppt
 @ file slides/samples/playback/pb-texto-2.ppt
-@ why engine: hide on the next click (p:subTnLst) is not read; slide 7: PowerPoint shows all the text from the start
+@ why engine: slide 7: PowerPoint shows all the text from the start
 --- !office < pb-texto
 @@ 2 1
 frames 1121
@@ -2925,7 +2925,7 @@ ink 1067 0048CFJNRUYbfjmqtu*5;v*4;wwwxxyyyz*20;
 === pb-trajetorias
 @ ext ppt
 @ file slides/samples/playback/pb-trajetorias.ppt
-@ why engine: with a smooth start and end, a path goes as t - sin(2 pi t) / (2 pi) of its time, not as two parabolas
+@ why measure: in some frames the box of the film joins two shapes of a like colour
 --- !office
 clock 33
 frames 316
@@ -3386,7 +3386,7 @@ box 302 -
 === pb-trajetorias-2
 @ ext ppt
 @ file slides/samples/playback/pb-trajetorias-2.ppt
-@ why engine: as pb-trajetorias
+@ why measure: as pb-trajetorias
 --- !office
 clock 33
 frames 553

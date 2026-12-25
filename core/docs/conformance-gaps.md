@@ -66,74 +66,47 @@ the line and the `@ why`.
 - samples/stress-shapes, ppt/lo-stress-shapes, samples/stress-advanced: paths of another form in the same box (blocks
   with full ink for 78 %, inner boxes 4 pt smaller) and another gradient fill. The chart in samples/stress-shapes also
   has two axis labels ('15', '45') that PowerPoint does not draw.
-- samples/stress-text: 'Subscript' line: the 'e' is joined in ours and a separate line in PowerPoint; expanded letter
-  spacing is 5.8 pt too long; one size is 13.5 for 14.29; underline 0.3 to 0.7 pt lower and strikethrough about 1.2 pt
+- samples/stress-text: 'Subscript' line: the 'e' is joined in ours and a separate line in PowerPoint; one size is 13.5 for 14.29; underline 0.3 to 0.7 pt lower and strikethrough about 1.2 pt
   lower. 0.75 pt outlines are 1 pt thick, also in gaps-smoke and stress-advanced.
-- samples/gaps-smoke: 'TituloHerdado' (inherited title) is 15 pt lower than PowerPoint's.
 - samples/pb-texto-2 and its .ppt twin: the vertical text on page 6 is off by 3.5 pt on both axes.
-- ppt/lo-footer-test, lo-reference, lo-wordart-test: the subtitle placeholder prompt PowerPoint prints ('Clique para
-  editar o estilo do subtitulo Mestre') is missing.
-- samples/reference and stress-text: bullet items after the first are 0.5 to 1.6 pt higher than PowerPoint's.
 - samples/stress-advanced: 'est' stays on the line that PowerPoint breaks before it.
 - samples/pb-midia: a picture on page 1 is slightly off in tone (about 2.6 of 255).
-- rtl/columns, rtl/columns2: the right-to-left columns are filled in the wrong order (307 pt away) and start one line
-  lower.
-- rtl/onerun, runlang, rundir: '!' and brackets between Hebrew and Latin are on the wrong side or mirrored differently
-  ('!abc' for 'abc!').
-- rtl/mixed: a number next to Latin text in a Hebrew line is ordered the other way ('123 abc' for 'abc 123'), and a
-  bold run starts 6.2 pt to the left.
-- rtl/bullets: the bracket of '1)' is mirrored and on another side in one line; '.a' starts 1 pt to the left.
-- bidi/ctl-lri: the room of the isolate controls is in another place (24 pt).
-- bidi/wrap-heb-rtl: PowerPoint keeps the room of the trailing space when a right-to-left line ends in Latin text, so
-  that text starts 5.4 pt further left than ours.
-- fallback/set-cambria, set-georgia, set-times-new-roman and unset-cambria, unset-georgia, unset-times-new-roman: Han
-  text without an East Asian language falls to MS Mincho in ours and to Yu Gothic in PowerPoint (28 to 84 characters).
-- fallback/unset-aptos, unset-arial, unset-calibri: Hangul in a ja-JP run is drawn in Yu Gothic for Malgun Gothic (3
-  characters).
-- links/pp-jumps, links/pp-clicks, samples/stress-media: click areas of links differ by up to 4 to 12 pt on one side.
 - b5b/0009: 'Hello', 'ABCxyz' and 'Thequickbrownfox' are regular in ours and bold in PowerPoint.
 - b1a/0193: '•aute' is italic in ours and regular in PowerPoint; b1a/0151 has a bold line PowerPoint has regular.
   Bullets in several b1a and b3a decks take the weight or slant of the text.
-- b1a/0010: the text highlight (a:highlight) is not drawn.
 - c1d/0041: ours draws a chart ('34%' and other labels) that PowerPoint does not draw.
-- b1a, b3a, b5b, b6a, c1d (all 86 synthetic stress decks): text that overflows or autofits is placed, sized or broken
-  elsewhere. Mixed-script lines in b3a are the farthest: 3,674 PowerPoint lines without an equal one in the last whole
-  count.
-- samples/pb-trajetorias (and its .ppt twin), b1a/0028: arrows and U+2714 are text glyphs in ours and emoji pictures
-  in PowerPoint.
-- b3a/0095, b1a/0151, ppt/lo-wordart-test: WordArt on a circle or a wave has another letter size and breaks its lines
-  elsewhere.
-- samples/stress-text page 4: roman list numbers ('i)') are arabic ('6.') in ours.
 - c1d/0016, 0031, 0033, 0043: chart dates such as 'jan/20' are written in another form.
+- b1a, b3a, b5b, b6a, c1d (the 86 synthetic stress decks): about 3,300 PowerPoint lines without an equal one. Known causes:
+  Thai is broken by a dictionary in PowerPoint and by letter here, and one other break moves every line after it (most
+  text of b3a); text on a path or a wave (`textArchUp`, `textCircle`, `textWave1`: b1a/0146, 0151, 0197, b3a/0070, 0095,
+  0100, 0105, ppt/lo-wordart-test) is outlines here and turned letters in PowerPoint's PDF, and its place on an ellipse is not
+  explained (`uo-dml-render.md`); some stacked letters (`wordArtVert`) and columns of `eaVert` are 1 to 25 pt away.
+- links/pp-jumps: the areas are up to 1.5 pt off. The deck is in Aptos, which is not in the repository and whose widths were not measured.
+- bidi/digits-persian: PowerPoint draws the word rial as one ligature, 6 pt narrower; and 1.2 pt of the digits with their separators
+  are not explained.
+- text/vertical, text/breaks, text/decoration: upright and turned letters mixed in one column, Thai, and the ends of
+  some underlines.
 
 ## PowerPoint: a presentation that plays (`playback/`)
 
 The times are frames of the export (33 ms). `painter:` is what the canvas painter does (`uo-wasm/js/slides-transition.ts`,
 `slides-reveal.ts`), measured by `core/tests/playback/painter.test.mjs`; the rest is the engine.
 
-- decks/pb-texto (slides 5 and 6), pb-texto-2 (slide 4): `p:subTnLst` is not read, so a text is neither dimmed nor hidden after
-  its animation, nor hidden on the next click.
-- decks/pb-trajetorias, pb-trajetorias-2, pb-tempo (slide 7): with a smooth start and end (accel and decel 50 %) PowerPoint goes
-  t - sin(2 pi t) / (2 pi) of the way at the time t; ours goes two parabolas, up to 6 % of the way off.
-- decks/pb-tempo (slide 7): a path with a bounce at its end does not bounce.
-- decks/pb-tempo-2 (slide 2): an effect repeated until the next click counts one of its times (0.5 s here) when the free time
-  is shared between the clicks; ours counts none, so the click comes 0.25 s early.
-- painter: a mask of an EXIT is the inverse of the entrance at the same time (what `box(in)` has not uncovered yet stays): ours
-  runs the entrance backwards, so the other half of the shape stays. pb-saida: box, circle, diamond and wheel, wipe, split and wedge.
-- painter: PowerPoint's wedge has soft edges too; ours only the wipe.
-- probes/calib-iter, bg-probe, media-probe: a first slide with a plain cut lasts one frame less in the film than in ours.
+- probes/bg-probe: slide 2 lasts 2 frames less and slide 7 about 2 more than the same slides next to them, a hiccup of that film. Before the
+  frame of the first slide was right the two errors hid each other, so this one grew (3 to 4 frames).
 - decks/pb-enfase, pb-midia, showcase_animado: one frame less in all: a slide with repeated or turned effects of emphasis ends
   one frame later in PowerPoint (slides 3 and 4 of pb-enfase).
-- decks/pb-enfase (slide 3, shape 6): a complementary colour goes through the hues at another pace and from another side.
-- decks/pb-entrada, pb-saida-2: the course of Zipper, Compress, Curve up, Boomerang, Center revolve and Rise up differs (up to
-  60 pt), and Curve down, Float and Pinwheel on the way out; slide 5 of pb-entrada: the first effect is seen 0.5 s late.
+- decks/pb-entrada, pb-saida-2: slide 5 of pb-entrada: the first effect is seen 0.5 s late (the film stops for that time); on slides 6
+  and 8 the record takes another shape of a like colour for the letters that come in.
+- decks/pb-trajetorias, pb-trajetorias-2, pb-saida-2: what is left is of the record: the box of the film joins two shapes of a like colour.
 - decks/pb-texto-2 (slide 7): PowerPoint shows all the text from the start; ours brings it in by paragraphs.
-- decks/pb-midia-2: at its end a film is 2 to 4 frames behind ours in the export; ppt/pb-midia-2 (slide 7): PowerPoint does not
-  play the linked film of a `.ppt`.
+- ppt/pb-midia-2 (slide 7): PowerPoint does not play the linked film of a `.ppt`.
 - decks/showcase_animado: effects of a hand-made main sequence begin up to 12 frames apart from PowerPoint's.
-- painter: the 3D transitions (cube, box, rotate, orbit, doors, gallery, vortex, honeycomb, shred …) are 2D approximations, 15 to 70 levels of
-  255 away; also checkerboard and blinds (perspective), comb, reveal through black, and random ones.
-- painter: Cut through black holds the old slide for one frame more than ours.
+- painter: the transitions that take the picture to pieces (honeycomb, shred, vortex, fracture, checkerboard) have pieces of the size and the
+  course of PowerPoint's, not the same pieces; origami and airplane are the outline of the folded paper, wind, curtains, drape and the page
+  curls a sheet without the light of PowerPoint's. The ones of the content (rotate, orbit, window, fly through, ferris wheel, conveyor,
+  pan) tell the content from the background by its colour: with a background that is not of one colour the whole slide moves.
+- painter: Random is one of the others, at random in PowerPoint too; ours is a cross-fade.
 
 ## Excel: printing, values and editing (`sheet/`)
 
@@ -187,5 +160,3 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
   Word's ribbon write `w:sz` and `w:szCs` (measured with Grow Font), and so does the engine.
 - Deleting a selection from the middle of a paragraph to the middle of the next one: with another format in each, Word leaves two
   paragraphs when nothing is tracked (measured); the engine joins them, with the format of the last.
-- files/sweep/word on word/lab/lab-mention: HTML, Markdown and `.odt` lose the text of an inline content control written by a
-  plugin of the editor (the `@Ada Lovelace` of a mention).

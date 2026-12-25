@@ -1812,7 +1812,7 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
     if sh.children.is_some() {
         return group_xml(sh, pc, opts);
     }
-    let ph = placeholder_of(sh);
+    let ph = placeholder_of(sh).filter(|p| pc.conv.ts_master_subtitle || !pc.is_main_master || !matches!(p.type_, "subTitle" | "ctrTitle"));
     if ph.is_some() && opts.skip_placeholders {
         return Ok(String::new());
     }

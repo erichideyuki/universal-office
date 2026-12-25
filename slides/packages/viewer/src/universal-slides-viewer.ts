@@ -1207,7 +1207,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     const tl: PlaybackTimeline = { slides: info.slides, durationMs: info.durationMs, tickMs: info.tickMs, mediaClock: info.mediaClock };
     this.media.mode = opts.media ?? 'realtime';
     // emulated export (tickMs): media starts 2 ticks after the command and runs on the transitions' clock
-    this.media.clock = tl.tickMs > 0 ? { latencyMs: 2 * tl.tickMs, scale: tl.mediaClock } : {};
+    this.media.clock = tl.tickMs > 0 ? { latencyMs: 4 * tl.tickMs, scale: tl.mediaClock } : {};
     for (let i = 0; i < this.slideCount(); i++) this.warmGifsOf(i);
     const from = opts.from ?? 0;
     const first = tl.slides.find((s) => s.index >= from);

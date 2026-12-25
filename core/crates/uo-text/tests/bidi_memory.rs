@@ -18,7 +18,8 @@ use uo_alloc::{assert_flat, assert_no_leak, measure, soak, thread_stats};
 use uo_testkit::generate::Rng;
 use uo_text::bidi::{self, BaseDirection, BidiClass, BidiParagraph, BidiRules, BidiScratch, Dir, DirectionSpan, Level, RunSpan, SpanKind};
 
-const PRESETS: [BidiRules; 4] = [BidiRules::UAX9, BidiRules::WORD, BidiRules::POWERPOINT, BidiRules::EXCEL];
+const PRESETS: [BidiRules; 5] =
+    [BidiRules::UAX9, BidiRules::WORD, BidiRules::POWERPOINT, BidiRules::POWERPOINT_LANGUAGES, BidiRules::EXCEL];
 
 fn units(s: &str) -> Vec<u16> {
     s.encode_utf16().collect()
@@ -60,7 +61,7 @@ fn every_operation(text: &[u16], rules: &BidiRules) -> usize {
     let mut p8 = BidiParagraph::default();
     bidi::resolve_str(&s, BaseDirection::FirstStrong { default: Dir::Ltr }, &[], &[], rules, &mut scratch, &mut p8);
     sink += usize::from(p.base_level().number()) + p.len() as usize + usize::from(p.is_empty()) + usize::from(p.is_all_ltr());
-    sink += usize::from(p.level_at(0).number()) + usize::from(p.rules().overrides);
+    sink += usize::from(p.level_at(0).number()) + usize::from(p.rules().overrides) + p.islands().len();
     sink += match p.levels() {
         bidi::Levels::AllZero => 0,
         bidi::Levels::PerUnit(v) => v.len(),
@@ -176,10 +177,10 @@ fn step(rng: &mut Rng, max: usize, scratch: &mut BidiScratch) {
 
 /// The worst paragraphs of the soak first, so that every scratch buffer reaches its final capacity before sampling:
 /// `max` units of each shape that fills one buffer (unmatched isolate initiators for BD9's stack, bracket pairs, open
-/// brackets, a level run per character, a virtual isolate per character, the soak's alphabet), under the four presets,
+/// brackets, a level run per character, a virtual isolate per character, an island per character, the soak's alphabet), under the presets,
 /// each as one line.
 fn warm(scratch: &mut BidiScratch, max: usize) {
-    let shapes: [&[u16]; 6] = [&[0x2067], &[0x28, 0x29], &[0x28], &[0x61, 0x5D0], &[0x5D0, 0x20], &POOL];
+    let shapes: [&[u16]; 7] = [&[0x2067], &[0x28, 0x29], &[0x28], &[0x61, 0x5D0], &[0x5D0, 0x20], &[0x61, 0x31], &POOL];
     let len = u32::try_from(max).unwrap();
     for shape in shapes {
         let text: Vec<u16> = shape.iter().copied().cycle().take(max).collect();

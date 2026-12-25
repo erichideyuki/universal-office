@@ -2,7 +2,7 @@ uo-corpus 1
 
 === gaps-smoke
 @ ext pptx
-@ why engine: the inherited title 'TituloHerdado' is 15 pt lower; an outline of 0.75 pt is 1 pt thick
+@ why engine: an outline of 0.75 pt is 1 pt thick
 --- [Content_Types].xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n
@@ -26010,7 +26010,6 @@ k 1 /fLTTOcagaozr,rarergrorvrês,vavevozoçã -17,-64,-20,-11,-13,-16,-80,-30,-1
 
 === pb-texto-2
 @ ext pptx
-@ why engine: the vertical text of page 6 is 3.5 pt to the right and lower
 --- [Content_Types].xml < pb-entrada
 @@ 16 1
 --- _rels/.rels = pb-365
@@ -45764,7 +45763,6 @@ k 2 ROrorá -14,-10,-29
 
 === reference
 @ ext pptx
-@ why engine: the bullet items after the first are 0.5 to 1 pt higher
 --- [Content_Types].xml < pb-trajetorias-2
 @@ 11 4
 @@ 30 0
@@ -64216,7 +64214,7 @@ k 2 /0XYcaia -9,9,-11,-9
 
 === stress-text
 @ ext pptx
-@ why engine: roman numbers of a list are arabic; bullet items after the first are up to 1.6 pt higher; expanded spacing is 5.8 pt too long; the subscript 'e' is on the line of the text; underlines and strikethroughs are 0.3 to 1.2 pt off; vertical text breaks elsewhere; the thickness of some outlines differs
+@ why engine: expanded spacing is 5.8 pt too long; the subscript 'e' is on the line of the text; outlines of 0.75 pt are 1 pt thick
 --- [Content_Types].xml < reference
 @@ 11 0
 <Override PartName="/ppt/slides/slide4.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>

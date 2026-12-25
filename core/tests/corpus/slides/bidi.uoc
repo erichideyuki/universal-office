@@ -72,7 +72,7 @@ uo-corpus 1
 <a:p>
 <a:pPr algn="r" rtl="1"/>
 <a:r>
-<a:rPr sz="2400" dirty="0">
+<a:rPr lang="ar-SA" sz="2400" dirty="0">
 <a:latin typeface="Times New Roman"/>
 <a:cs typeface="Times New Roman"/>
 </a:rPr>
@@ -134,8 +134,20 @@ e 1 22 ? 912.7
 --- ppt/slides/slide1.xml < ara-rtl
 @@ 13 1
 <p:cNvPr id="2" name="br-crossed-rtl"/>
+@@ 35 1
+<a:rPr lang="en-US" sz="2400" dirty="0">
 @@ 39 1
-<a:t>x [א(ב]ג) y</a:t>
+<a:t>x [</a:t>
+</a:r>
+<a:r>
+<a:rPr lang="he-IL" sz="2400" dirty="0">
+@+ 36 3
+<a:t>א(ב]ג) </a:t>
+</a:r>
+<a:r>
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@+ 36 3
+<a:t>y</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540
@@ -189,8 +201,19 @@ e 7 2 886.94 ?
 --- ppt/slides/slide1.xml < br-crossed-rtl
 @@ 13 1
 <p:cNvPr id="2" name="br-guillemets-rtl"/>
+@@ 35 0
+@+ 42 4
+<a:t>שלום «</a:t>
+</a:r>
+<a:r>
 @@ 39 1
-<a:t>שלום «abc» עולם ‹x› סוף</a:t>
+<a:t>abc» </a:t>
+@@ 46 1
+<a:t>עולם ‹</a:t>
+@@ 53 1
+<a:t>x› </a:t>
+@+ 40 6
+<a:t>סוף</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540
@@ -244,8 +267,12 @@ e 15 4 ? 912.74
 --- ppt/slides/slide1.xml < br-guillemets-rtl
 @@ 13 1
 <p:cNvPr id="2" name="br-latin-in-heb-rtl"/>
-@@ 39 1
-<a:t>שלום (abc) עולם</a:t>
+@@ 39 15
+<a:t>שלום (</a:t>
+@@ 60 1
+<a:t>abc) </a:t>
+@@ 67 1
+<a:t>עולם</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540
@@ -296,7 +323,11 @@ e 9 4 ? 912.74
 @@ 13 1
 <p:cNvPr id="2" name="br-next-strong-digits-rtl"/>
 @@ 39 1
-<a:t>א (b) 12 ד</a:t>
+<a:t>א (</a:t>
+@@ 46 1
+<a:t>b) 12 </a:t>
+@@ 53 1
+<a:t>ד</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540
@@ -344,7 +375,7 @@ e 6 1 ? 912.77
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < br-next-strong-digits-rtl
+--- ppt/slides/slide1.xml < br-crossed-rtl
 @@ 13 1
 <p:cNvPr id="2" name="br-next-strong-ltr"/>
 @@ 28 1
@@ -352,7 +383,9 @@ e 6 1 ? 912.77
 @@ 33 1
 <a:pPr algn="l" rtl="0"/>
 @@ 39 1
-<a:t>x (א) ב y</a:t>
+<a:t>x (</a:t>
+@@ 46 1
+<a:t>א) ב </a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540
@@ -403,8 +436,8 @@ e 5 1 115.61 ?
 --- ppt/slides/slide1.xml < br-next-strong-digits-rtl
 @@ 13 1
 <p:cNvPr id="2" name="br-next-strong-rtl"/>
-@@ 39 1
-<a:t>א (b) c ד</a:t>
+@@ 46 1
+<a:t>b) c </a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < br-next-strong-digits-rtl
 @@ 4 6
@@ -454,7 +487,11 @@ e 5 1 ? 912.77
 @@ 13 1
 <p:cNvPr id="2" name="br-probe-heb-rtl"/>
 @@ 39 1
-<a:t>המחיר הוא 1,234.56 ש&quot;ח (abc) English 5% סוף.</a:t>
+<a:t>המחיר הוא 1,234.56 ש&quot;ח (</a:t>
+@@ 46 1
+<a:t>abc) English 5% </a:t>
+@@ 53 1
+<a:t>סוף.</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540
@@ -509,11 +546,11 @@ e 29 8 ? 912.77
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < br-probe-heb-rtl
+--- ppt/slides/slide1.xml < br-latin-in-heb-rtl
 @@ 13 1
 <p:cNvPr id="2" name="br-unmatched-open-rtl"/>
-@@ 39 1
-<a:t>שלום (abc עולם</a:t>
+@@ 46 1
+<a:t>abc </a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < br-latin-in-heb-rtl
 @@ 4 5
@@ -562,7 +599,11 @@ e 8 4 ? 912.74
 @@ 13 1
 <p:cNvPr id="2" name="ctl-fsi-r"/>
 @@ 39 1
-<a:t>abc ⁨שלום abc⁩ def</a:t>
+<a:t>abc ⁨</a:t>
+@@ 46 1
+<a:t>שלום </a:t>
+@@ 53 1
+<a:t>abc⁩ def</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540
@@ -612,7 +653,9 @@ e 7 6 160.39 ?
 @@ 13 1
 <p:cNvPr id="2" name="ctl-lre"/>
 @@ 39 1
-<a:t>שלום ‪abc, def‬ עולם</a:t>
+<a:t>שלום ‪</a:t>
+@@ 46 1
+<a:t>abc, def‬ </a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < br-unmatched-open-rtl
 @@ 4 5
@@ -624,7 +667,7 @@ e 11 4 ? 912.74
 
 === ctl-lri
 @ ext pptx
-@ why engine: the room of the isolate controls is in another place (24 pt)
+@ why suite: the room of the isolate control is inside the first word in ours and before it in the measurement
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -662,7 +705,9 @@ e 11 4 ? 912.74
 @@ 13 1
 <p:cNvPr id="2" name="ctl-lri"/>
 @@ 39 1
-<a:t>שלום ⁦abc, def⁩ עולם</a:t>
+<a:t>שלום ⁦</a:t>
+@@ 46 1
+<a:t>abc, def⁩ </a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < ctl-lre
 @@ 3 1
@@ -711,7 +756,9 @@ e 8 3 802.34 ?
 @@ 13 1
 <p:cNvPr id="2" name="ctl-lrm"/>
 @@ 39 1
-<a:t>שלום abc!‎ עולם</a:t>
+<a:t>שלום </a:t>
+@@ 46 1
+<a:t>abc!‎ </a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < br-unmatched-open-rtl
 @@ 4 4
@@ -757,7 +804,7 @@ e 4 4 815.54 ?
 --- ppt/slides/slide1.xml < ctl-fsi-r
 @@ 13 1
 <p:cNvPr id="2" name="ctl-rlo"/>
-@@ 39 1
+@@ 39 15
 <a:t>abc ‮xyz 123‬ def</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < ctl-fsi-r
@@ -803,7 +850,7 @@ e 9 3 169.15 ?
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < ctl-lrm
+--- ppt/slides/slide1.xml < ara-rtl
 @@ 13 1
 <p:cNvPr id="2" name="digits-arabic-indic-sep"/>
 @@ 39 1
@@ -904,11 +951,15 @@ e 12 4 ? 912.7
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < digits-persian
+--- ppt/slides/slide1.xml < ctl-lrm
 @@ 13 1
 <p:cNvPr id="2" name="en-in-heb-rtl"/>
 @@ 39 1
-<a:t>זה English phrase בתוך משפט.</a:t>
+<a:t>זה </a:t>
+@@ 46 1
+<a:t>English phrase </a:t>
+@@ 53 1
+<a:t>בתוך משפט.</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540
@@ -955,10 +1006,10 @@ e 22 2 ? 912.77
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < en-in-heb-rtl
+--- ppt/slides/slide1.xml < br-crossed-rtl
 @@ 13 1
 <p:cNvPr id="2" name="en-only-rtl"/>
-@@ 39 1
+@@ 39 15
 <a:t>Hello world.</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < en-in-heb-rtl
@@ -1001,11 +1052,15 @@ e 0 11 791.54 ?
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < ctl-rlo
+--- ppt/slides/slide1.xml < ctl-fsi-r
 @@ 13 1
 <p:cNvPr id="2" name="heb-in-ltr"/>
 @@ 39 1
-<a:t>The word שלום עולם is Hebrew.</a:t>
+<a:t>The word </a:t>
+@@ 46 1
+<a:t>שלום עולם </a:t>
+@@ 53 1
+<a:t>is Hebrew.</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < ctl-lrm
 @@ 4 4
@@ -1049,10 +1104,10 @@ e 15 9 241.87 ?
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < en-only-rtl
+--- ppt/slides/slide1.xml < en-in-heb-rtl
 @@ 13 1
 <p:cNvPr id="2" name="heb-rtl"/>
-@@ 39 1
+@@ 39 15
 <a:t>שלום עולם, זה טקסט בעברית.</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
@@ -1101,11 +1156,13 @@ e 14 8 ? 912.74
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < heb-rtl
+--- ppt/slides/slide1.xml < br-unmatched-open-rtl
 @@ 13 1
 <p:cNvPr id="2" name="nsm-after-bracket-rtl"/>
-@@ 39 1
-<a:t>שלום (abc)ּ עולם</a:t>
+@@ 46 1
+<a:t>abc)</a:t>
+@@ 53 1
+<a:t>ּ עולם</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < heb-in-ltr
 @@ 4 4
@@ -1150,7 +1207,7 @@ e 10 4 ? 912.74
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < nsm-after-bracket-rtl
+--- ppt/slides/slide1.xml < digits-persian
 @@ 13 1
 <p:cNvPr id="2" name="num-ara-rtl-comma-dot"/>
 @@ 39 1
@@ -1200,7 +1257,7 @@ e 13 5 ? 912.79
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < num-ara-rtl-comma-dot
+--- ppt/slides/slide1.xml < heb-rtl
 @@ 13 1
 <p:cNvPr id="2" name="num-heb-rtl-comma-dot"/>
 @@ 39 1
@@ -1451,22 +1508,23 @@ e 19 5 ? 912.77
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < num-heb-rtl-phone
+--- ppt/slides/slide1.xml < nsm-after-bracket-rtl
 @@ 13 1
 <p:cNvPr id="2" name="tab-rtl"/>
 @@ 39 1
 <a:t>שלום</a:t>
-</a:r>
-@+ 34 5
+@@ 42 0
+@+ 49 4
 <a:t>	</a:t>
 </a:r>
-@+ 34 5
+<a:r>
+@@ 46 1
 <a:t>abc</a:t>
-</a:r>
-@+ 34 5
+@@ 49 1
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@@ 53 1
 <a:t>	</a:t>
-</a:r>
-@+ 34 5
+@+ 40 6
 <a:t>123</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
@@ -1481,7 +1539,6 @@ e 3 4 ? 912.74
 
 === wrap-heb-rtl
 @ ext pptx
-@ why engine: PowerPoint keeps the room of the space at the end of a right-to-left line that ends in Latin text: that text is 5.4 pt to the right
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -1515,11 +1572,21 @@ e 3 4 ? 912.74
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = ara-rtl
 --- docProps/core.xml = @core.xml-1
---- ppt/slides/slide1.xml < num-heb-rtl-phone
+--- ppt/slides/slide1.xml < nsm-after-bracket-rtl
 @@ 13 1
 <p:cNvPr id="2" name="wrap-heb-rtl"/>
 @@ 39 1
-<a:t>זהו משפט ארוך מאוד בעברית שכולל מילים באנגלית like this example ומספרים כמו 1,234.56 ו 10:30 כדי לבדוק את שבירת השורות. המשפט ממשיך עם עוד מילים (and some English in brackets) ועוד טקסט בעברית עד שהפסקה מתפרשת על כמה שורות בדף. עוד משפט אחד קצר בסוף, with a final English clause that wraps.</a:t>
+<a:t>זהו משפט ארוך מאוד בעברית שכולל מילים באנגלית </a:t>
+@@ 46 1
+<a:t>like this example </a:t>
+@@ 53 1
+<a:t>ומספרים כמו 1,234.56 ו 10:30 כדי לבדוק את שבירת השורות. המשפט ממשיך עם עוד מילים (</a:t>
+@+ 40 6
+<a:t>and some English in brackets) </a:t>
+@+ 47 6
+<a:t>ועוד טקסט בעברית עד שהפסקה מתפרשת על כמה שורות בדף. עוד משפט אחד קצר בסוף, </a:t>
+@+ 40 6
+<a:t>with a final English clause that wraps.</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
 page 960 540

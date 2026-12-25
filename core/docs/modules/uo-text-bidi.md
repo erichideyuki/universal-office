@@ -542,3 +542,27 @@ Excel context 4/4; the front D Excel rows 29/29 (`uo-xlsx` `tests/rtl_text.rs`).
 **Excel context reading order** (readingOrder 0): the base is the direction of the FIRST character, not the first strong one
 ("(שלום)" and "123 שלום" are drawn left to right, "שלום abc" right to left) — the caller passes an explicit base
 (`uo_xlsx::view::base_is_rtl`); round 1's four context cases all start with a letter, so P2/P3 also fit them.
+
+## Oracle round 3 — PowerPoint's run languages (2026-12)
+
+`BidiRules::POWERPOINT_LANGUAGES` (`RunModel::Language`, `RunSpan::rtl` = the run's `lang` is written right to left; a run
+without one counts as left to right) replaces the open question of round 2. It is what the Slides layout uses. The rules, next
+to UAX #9 with the POWERPOINT preset's isolates as BN, no overrides and NSM → R:
+
+- The direction a neutral falls back to (N2), and the one a pair of brackets is tested against (N0), is that of its RUN's
+  language, not the embedding's. Neutrals are resolved within the runs of one language: the end of such a stretch counts as
+  that language's direction. Brackets in runs of two languages are no pair.
+- White space right after a right-to-left letter of the same language goes with it, whatever follows.
+- In a right-to-left language, a number after Latin letters is left to right (W7) but an ISLAND of its own: "abc 123 def" in
+  one `he-IL` run is drawn def, 123, abc. `BidiParagraph::islands` gives the units where one starts; the layout keeps a
+  virtual entry of the paragraph's level between two of them when it reorders.
+- L1 leaves the white space at the end of a line alone. A line that wraps after text running against the paragraph keeps that
+  space inside the line (`bidi/wrap-heb-rtl`).
+
+Result: the 49 hand-made cases of `rtl-layout-oracle/ppt.json` (`uo-dml-render` `tests/rtl_layout.rs`; the seven groups it
+used to skip are compared now) and the 10 decks of the corpus `slides/rtl`. The one-letter case of round 2 needed no rule.
+
+The preset POWERPOINT stays for a text whose runs are not known: with the runs PowerPoint makes of a typed text (the language
+changes at a letter of the other direction, everything else stays with the letters before it) both presets agree. The decks of
+`slides/bidi` had lost those runs when they were rebuilt from round 1's measurements; `tools/conformance/pptx-oracles.py`
+writes them again.

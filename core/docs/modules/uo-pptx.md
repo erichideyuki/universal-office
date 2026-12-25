@@ -1304,3 +1304,34 @@ Measured with the twins of `core/tests/corpus/files/ppt.uoc`; off in `ConvertOpt
 - A text box in columns has no properties in the binary: PowerPoint writes its picture and, in the `metroBlob`, the shape itself
   with its text. The converter gives the shape (its `p:spPr` and `p:txBody` as they are); the picture has a margin around it.
 - `txflTextFlow` 1 (msotxflTtoBA) is `vert="eaVert"`; 3 and 5 stay `vert`.
+
+## Placeholders a slide matches (2026-12, corpus `slides/text` `holder`, `holder-idx`)
+
+`!SlidesRules::ts_text`: a slide's placeholder belongs to the one of the layout with the same `idx` (0 when absent); the type
+does not decide, and the one of the layout is what the styles are chosen by. A date, footer or number without a partner stands at
+the corner of the slide, one line, not wrapped. Any other one without a partner and without a frame of its own is not
+drawn. `anchorCtr` and `upright` are inherited as the insets are.
+
+## The subtitle of a `.ppt` master (2026-12) — `ConvertOptions::ts_master_subtitle`
+
+A main master has no subtitle placeholder in PowerPoint. LibreOffice writes one;
+PowerPoint takes it for a shape of the master and prints its text on every slide.
+
+## Playback measured on the films
+
+PowerPoint 365's own exports of the playback decks (`core/tests/corpus/playback`, frames of 33 ms) against the engine. These rules are not
+the ones of the frozen TS: `SlidesRules::ts_strict` keeps those (`ts_timing`, `TimeArena::ts`), so the captures still compare. Tests:
+`tests/playback_rules.rs`.
+
+- **Easing** (`accel`/`decel`): the speed goes up and down as a raised cosine, so with 50 % and 50 % the way at the time t is
+  t - sin(2 pi t) / (2 pi). Exact to the pixel on pb-tempo, pb-trajetorias and pb-saida.
+- **Bounce** (`p14:bounceEnd`, `p14:presetBounceEnd` = B): the movement arrives at 1 - B with the speed it has and goes on as
+  1 + A e^(-4 s) sin(3 pi s). Fitted to 0.005 of the way on one film (B = 38 %); other values of B are not measured.
+- **After-effects** (`p:subTnLst`): dim or hide at the end of the effect (`sameClick`) or when the next effect begins (`nextClick`). After the
+  last effect of a slide "hide on next click" asks for one more click, which shares the free time of an export.
+- **Until the next click**: such a repetition counts one of its times when the free time is shared.
+- **First slide with a plain cut**: the black frame of the start of a film is one of the two of the change of phase, not a third.
+- **Hue, clockwise**: a negative angle goes the rest of the turn (-120 is 240 degrees the other way). Anticlockwise is not measured.
+- **Movements in two parts**: an `anim` that does not say its `fill` holds its last value while the effect goes on, and in an `anim` of `ppt_x`
+  the name `ppt_x` (without `#`) is the value the one before left. The names of the other attributes are the place on the slide.
+- **Media**: a film begins to move four frames after its command (it was two); a GIF goes at the pace of the timeline, not of the films.

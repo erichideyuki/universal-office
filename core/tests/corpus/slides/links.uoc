@@ -2,7 +2,6 @@ uo-corpus 1
 
 === pp-clicks
 @ ext pptx
-@ why engine: the area of one link starts 12 pt lower
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -199,7 +198,7 @@ a 3.96 399.82 240.02 525.84 uri:https://example.com/sc
 
 === pp-jumps
 @ ext pptx
-@ why engine: the areas of the links are 0.7 pt higher and 2 to 5 pt narrower
+@ why suite: the deck is in Aptos, whose widths were not measured: areas up to 5 pt narrower
 --- [Content_Types].xml < @[Content_Types].xml-10
 @@ 25 0
 <Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>

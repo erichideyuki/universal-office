@@ -108,7 +108,8 @@ pub fn block_dur(a: &TimeArena, id: NodeId, ctx: &EvalCtx<'_>) -> f64 {
     }
     let n = a.node(id);
     if n.ctn_x().repeat == Some(f64::INFINITY) {
-        return 0.0;
+        // repeated until the next click: it counts one time (measured on the film of pb-tempo-2); until the end of the slide, none
+        return if !a.ts && ends_on_next(n) { finite_or_zero(simple_dur(a, id, ctx)) } else { 0.0 };
     }
     let mut base = 0.0;
     for c in a.kids(n) {
@@ -132,6 +133,33 @@ pub fn active_dur(a: &TimeArena, id: NodeId, ctx: &EvalCtx<'_>) -> f64 {
         d = if r == f64::INFINITY { f64::INFINITY } else { d * r };
     }
     d
+}
+
+fn ends_on_next(n: &TimeNode) -> bool {
+    n.ctn_x().end_evts.as_ref().is_some_and(|e| e.iter().any(|x| &**x == "onNext"))
+}
+
+fn finite_or_zero(d: f64) -> f64 {
+    if d.is_finite() { d } else { 0.0 }
+}
+
+/// Whether effect `i` of a step waits for the next one of the sequence to dim or hide its target, and that one is not in the
+/// step: the effects that begin with it (`withEffect`) are not a next one.
+fn next_in_step(step: &AnimStep, i: usize) -> Option<&EffectTiming> {
+    step.effects.get(i + 1..)?.iter().find(|e| e.node_type.as_deref() == Some("afterEffect"))
+}
+
+/// The after-effect of the last effects of a step is still to come when the step is over.
+pub fn waits_for_next(a: &TimeArena, step: &AnimStep) -> bool {
+    let on_next = |e: &EffectTiming| a.node(e.node).ctn_x().after().is_some_and(|x| x.on_next);
+    !a.ts && step.effects.iter().enumerate().any(|(i, e)| on_next(e) && next_in_step(step, i).is_none())
+}
+
+/// When effect `i` of a step dims or hides its target, from the start of the step; `next` is when the next step begins.
+pub fn after_at(a: &TimeArena, step: &AnimStep, i: usize, next: f64) -> Option<f64> {
+    let e = step.effects.get(i)?;
+    let after = a.node(e.node).ctn_x().after().filter(|_| !a.ts)?;
+    Some(if after.on_next { next_in_step(step, i).map_or(next, |n| n.start_ms) } else { e.start_ms + e.dur_ms })
 }
 
 fn first_of<'a>(a: &'a TimeArena, id: NodeId, tag: &str) -> Option<&'a TimeNode> {
@@ -174,7 +202,7 @@ fn collect_effects(a: &TimeArena, id: NodeId, t0: f64, ctx: &EvalCtx<'_>, out: &
         if first_of(a, id, "animMotion").is_some() {
             fx.motion = Some(true);
         }
-        if n.ctn_x().end_evts.as_ref().is_some_and(|e| e.iter().any(|x| &**x == "onNext")) {
+        if ends_on_next(n) {
             fx.end_on_next = Some(true);
         }
         out.push(fx);

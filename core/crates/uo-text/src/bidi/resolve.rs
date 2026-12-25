@@ -4,7 +4,7 @@
 //! are jumped over through their matching PDI), and each bracket pair scans its content once (at most 63 pairs enclose
 //! a position).
 
-use super::{BidiClass, BidiRules, BracketRule, CLOSE, Dir, Level};
+use super::{BidiClass, BidiRules, BracketRule, CLOSE, Dir, Level, RunModel};
 use BidiClass::{AL, AN, B, BN, CS, EN, ES, ET, FSI, L, LRE, LRI, LRO, NSM, ON, PDF, PDI, R, RLE, RLI, RLO, S, WS};
 
 /// No index.
@@ -35,6 +35,8 @@ pub(super) struct Work {
     idx: Vec<u32>,
     brackets: Vec<(u32, u32)>,
     pairs: Vec<(u32, u32)>,
+    /// [`super::RunModel::Language`]: the entries where a new island of the same level starts
+    pub(super) islands: Vec<u32>,
 }
 
 impl Work {
@@ -45,6 +47,7 @@ impl Work {
         super::shrink(&mut self.runs);
         super::shrink(&mut self.idx);
         super::shrink(&mut self.pairs);
+        super::shrink(&mut self.islands);
     }
 }
 
@@ -93,9 +96,11 @@ fn fsi_is_rtl(cls: &[BidiClass], matching: &[u32], i: usize) -> bool {
     false
 }
 
-/// Resolves the levels of `cls` (one per entry) in a paragraph of level `para`; `brk` is each entry's bracket key.
-pub(super) fn resolve(cls: &[BidiClass], brk: &[u32], para: u8, rules: &BidiRules, w: &mut Work, levels: &mut Vec<u8>) {
+/// Resolves the levels of `cls` (one per entry) in a paragraph of level `para`; `brk` is each entry's bracket key and
+/// `langs` whether its run's language is right to left ([`super::RunModel::Language`]; empty with the other models).
+pub(super) fn resolve(cls: &[BidiClass], brk: &[u32], langs: &[bool], para: u8, rules: &BidiRules, w: &mut Work, levels: &mut Vec<u8>) {
     let n = cls.len();
+    w.islands.clear();
     levels.clear();
     levels.resize(n, para);
     w.types.clear();
@@ -112,7 +117,7 @@ pub(super) fn resolve(cls: &[BidiClass], brk: &[u32], para: u8, rules: &BidiRule
         let Some(&(first, _)) = runs.get(r) else { break };
         let starts_sequence = at(cls, first) != Some(PDI) || at(&w.matching, first) == Some(NONE);
         if starts_sequence {
-            isolating_run_sequence(cls, brk, para, rules, &runs, r, w, levels);
+            isolating_run_sequence(cls, brk, langs, para, rules, &runs, r, w, levels);
         }
         r += 1;
     }
@@ -297,6 +302,7 @@ fn is_neutral_or_isolate(t: BidiClass) -> bool {
 fn isolating_run_sequence(
     cls: &[BidiClass],
     brk: &[u32],
+    langs: &[bool],
     para: u8,
     rules: &BidiRules,
     runs: &[(u32, u32)],
@@ -348,8 +354,8 @@ fn isolating_run_sequence(
     let dir = |l: u8| if l & 1 == 1 { R } else { L };
     let sos = dir(prev.max(level));
     let eos = dir(next.max(level));
-    let e = dir(level);
-    let Work { types, idx: seq, brackets, pairs, .. } = w;
+    let embedding = dir(level);
+    let Work { types, idx: seq, brackets, pairs, islands, .. } = w;
     let t = |types: &[BidiClass], k: usize| seq.get(k).and_then(|&i| at(types, i)).unwrap_or(ON);
     let set = |types: &mut [BidiClass], k: usize, v: BidiClass| {
         if let Some(slot) = seq.get(k).and_then(|&i| usize::try_from(i).ok()).and_then(|i| types.get_mut(i)) {
@@ -357,6 +363,10 @@ fn isolating_run_sequence(
         }
     };
     let m = seq.len();
+    // the direction N0 and N2 fall back to: the embedding's, or the one of the character's run
+    let lang = |k: usize| seq.get(k).and_then(|&i| at(langs, i));
+    let own = |k: usize| lang(k).map_or(embedding, |rtl| if rtl { R } else { L });
+    let by_language = rules.runs == RunModel::Language;
 
     // W1
     let mut prev_t = sos;
@@ -415,12 +425,42 @@ fn isolating_run_sequence(
     }
     // W6, W7
     let mut strong = sos;
+    // the letters before were left to right: a number (Some(true)) or not
+    let mut left: Option<bool> = None;
     for k in 0..m {
-        match t(types, k) {
-            ES | ET | CS => set(types, k, ON),
-            c @ (L | R) => strong = c,
-            EN if strong == L => set(types, k, L),
-            _ => {}
+        let number = match t(types, k) {
+            ES | ET | CS => {
+                set(types, k, ON);
+                continue;
+            }
+            c @ (L | R) => {
+                strong = c;
+                if c == R {
+                    left = None;
+                    continue;
+                }
+                false
+            }
+            EN if strong == L => {
+                set(types, k, L);
+                true
+            }
+            _ => continue,
+        };
+        if lang(k) == Some(true)
+            && left.is_some_and(|was| was != number)
+            && let Some(&i) = seq.get(k)
+        {
+            islands.push(i);
+        }
+        left = Some(number);
+    }
+    // PowerPoint: the white space after a right-to-left letter of the same language goes with it
+    if by_language {
+        for k in 1..m {
+            if t(types, k) == WS && t(types, k - 1) == R && lang(k) == lang(k - 1) {
+                set(types, k, R);
+            }
         }
     }
 
@@ -449,6 +489,11 @@ fn isolating_run_sequence(
         pairs.sort_unstable();
         for &(o, c) in pairs.iter() {
             let (Ok(o), Ok(c)) = (usize::try_from(o), usize::try_from(c)) else { continue };
+            // (brackets in runs of two languages are no pair)
+            if lang(o) != lang(c) {
+                continue;
+            }
+            let e = own(o);
             let mut found_e = false;
             let mut found_opposite = false;
             for k in o + 1..c {
@@ -496,14 +541,19 @@ fn isolating_run_sequence(
             continue;
         }
         let start = k;
-        while k < m && is_neutral_or_isolate(t(types, k)) {
+        while k < m && is_neutral_or_isolate(t(types, k)) && lang(k) == lang(start) {
             k += 1;
         }
-        let lead = if start == 0 { sos } else { strong_dir(t(types, start - 1)).unwrap_or(e) };
-        let trail = if k == m { eos } else { strong_dir(t(types, k)).unwrap_or(e) };
-        let d = if lead == trail { lead } else { e };
+        let side = |at: Option<usize>, end: BidiClass| match at {
+            None => end,
+            // the neutrals of a run of another language
+            Some(j) if by_language && lang(j) != lang(start) => own(start),
+            Some(j) => strong_dir(t(types, j)).unwrap_or(embedding),
+        };
+        let lead = side(start.checked_sub(1), sos);
+        let trail = side((k < m).then_some(k), eos);
         for j in start..k {
-            set(types, j, d);
+            set(types, j, if lead == trail { lead } else { own(j) });
         }
     }
 }

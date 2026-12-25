@@ -41,6 +41,9 @@ const inverse = (m) => {
   return [m[3] / d, -m[1] / d, -m[2] / d, m[0] / d, (m[2] * m[5] - m[3] * m[4]) / d, (m[1] * m[4] - m[0] * m[5]) / d];
 };
 
+/** the part of a pixel that is in a coverage */
+const part = (c, x, y) => (x < c.box[0] || y < c.box[1] || x >= c.box[2] || y >= c.box[3] ? 0 : c.a[(y - c.box[1]) * (c.box[2] - c.box[0]) + x - c.box[0]]);
+
 export class SoftCanvas {
   constructor(w, h) { this.w = w; this.h = h; this.data = new Float32Array(w * h * 4); this.ctx = new SoftContext(this); }
   get width() { return this.w; }
@@ -85,7 +88,9 @@ export class SoftContext {
     this.path.push([this.#at(x, y), this.#at(x + w, y), this.#at(x + w, y + h), this.#at(x, y + h)]);
     this.path.push([this.#at(x, y)]);
   }
-  arc(cx, cy, r, a0, a1, ccw = false) {
+  arc(cx, cy, r, a0, a1, ccw = false) { this.ellipse(cx, cy, r, r, 0, a0, a1, ccw); }
+  /** without a rotation */
+  ellipse(cx, cy, rx, ry, _turn, a0, a1, ccw = false) {
     let d = a1 - a0;
     const full = Math.PI * 2;
     if (Math.abs(d) >= full) d = Math.sign(d) * full;
@@ -93,24 +98,30 @@ export class SoftContext {
     else if (!ccw && d < 0) d += full;
     if (ccw && d === full) d = -full;
     const n = Math.max(8, Math.ceil(Math.abs(d) * 24));
-    for (let i = 0; i <= n; i++) this.lineTo(cx + r * Math.cos(a0 + (d * i) / n), cy + r * Math.sin(a0 + (d * i) / n));
+    for (let i = 0; i <= n; i++) this.lineTo(cx + rx * Math.cos(a0 + (d * i) / n), cy + ry * Math.sin(a0 + (d * i) / n));
   }
   /** the part of each pixel inside the path (nonzero rule) */
   #coverage(path) {
-    const { w, h } = this.canvas, out = new Float32Array(w * h), rows = Array.from({ length: h * SUB }, () => []);
+    const { w, h } = this.canvas;
+    let lo = Infinity, hi = -Infinity, left = Infinity, right = -Infinity;
+    for (const p of path) for (const [x, y] of p) { lo = Math.min(lo, y); hi = Math.max(hi, y); left = Math.min(left, x); right = Math.max(right, x); }
+    // the pixels the path can touch: the rest is not looked at
+    const box = [Math.max(0, Math.floor(left)), Math.max(0, Math.floor(lo)), Math.min(w, Math.ceil(right) + 1), Math.min(h, Math.ceil(hi) + 1)];
+    if (!(box[2] > box[0] && box[3] > box[1])) return { a: null, box: [0, 0, 0, 0] };
+    const bw = box[2] - box[0], out = new Float32Array(bw * (box[3] - box[1])), y00 = box[1] * SUB, rows = Array.from({ length: (box[3] - box[1]) * SUB }, () => []);
     for (const p of path) {
       for (let i = 0; i < p.length; i++) {
         let [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length], dir = 1;
         if (y0 === y1) continue;
         if (y0 > y1) { [x0, y0, x1, y1] = [x1, y1, x0, y0]; dir = -1; }
-        const first = Math.max(0, Math.ceil(y0 * SUB - 0.5)), last = Math.min(h * SUB - 1, Math.ceil(y1 * SUB - 0.5) - 1);
-        for (let r = first; r <= last; r++) rows[r].push([x0 + (((r + 0.5) / SUB - y0) / (y1 - y0)) * (x1 - x0), dir]);
+        const first = Math.max(y00, Math.ceil(y0 * SUB - 0.5)), last = Math.min(box[3] * SUB - 1, Math.ceil(y1 * SUB - 0.5) - 1);
+        for (let r = first; r <= last; r++) rows[r - y00].push([x0 + (((r + 0.5) / SUB - y0) / (y1 - y0)) * (x1 - x0), dir]);
       }
     }
     rows.forEach((row, r) => {
       if (!row.length) return;
       row.sort((a, b) => a[0] - b[0]);
-      const base = Math.floor(r / SUB) * w;
+      const base = Math.floor(r / SUB) * bw - box[0];
       let wind = 0;
       for (let i = 0; i + 1 < row.length; i++) {
         wind += row[i][1];
@@ -123,18 +134,20 @@ export class SoftContext {
         out[base + ib] += (b - ib) / SUB;
       }
     });
-    return out;
+    return { a: out, box };
   }
   clip() {
     const c = this.#coverage(this.path), old = this.mask;
-    if (old) for (let i = 0; i < c.length; i++) c[i] *= old[i];
+    if (old && c.a) for (let y = c.box[1], i = 0; y < c.box[3]; y++) for (let x = c.box[0]; x < c.box[2]; x++, i++) c.a[i] *= part(old, x, y);
     this.mask = c;
   }
   /** `paint(x, y)` gives the colour and the alpha at the middle of a pixel */
   #compose(cover, paint) {
     const { w, h, data } = this.canvas, op = this.globalCompositeOperation, mask = this.mask;
-    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
-      const inside = mask ? mask[i] : 1, c = clamp01(cover[i]) * inside, o = i * 4;
+    let b = op === 'destination-in' ? [0, 0, w, h] : cover.box;
+    if (mask) b = [Math.max(b[0], mask.box[0]), Math.max(b[1], mask.box[1]), Math.min(b[2], mask.box[2]), Math.min(b[3], mask.box[3])];
+    for (let y = b[1]; y < b[3]; y++) for (let x = b[0]; x < b[2]; x++) {
+      const inside = mask ? part(mask, x, y) : 1, c = clamp01(part(cover, x, y)) * inside, o = (y * w + x) * 4;
       if (op === 'destination-in') {
         // everything in the clip, painted or not
         const k = c > 0 ? c * paint(x + 0.5, y + 0.5)[3] * this.globalAlpha : 0;
@@ -165,7 +178,7 @@ export class SoftContext {
   fillRect(x, y, w, h) { this.#compose(this.#coverage(this.#box(x, y, w, h)), this.#paint()); }
   clearRect(x, y, w, h) {
     const c = this.#coverage(this.#box(x, y, w, h)), d = this.canvas.data;
-    for (let i = 0; i < c.length; i++) for (let q = 0; q < 4; q++) d[i * 4 + q] *= 1 - clamp01(c[i]);
+    for (let j = c.box[1]; j < c.box[3]; j++) for (let i = c.box[0]; i < c.box[2]; i++) for (let q = 0; q < 4; q++) d[(j * this.canvas.w + i) * 4 + q] *= 1 - clamp01(part(c, i, j));
   }
   drawImage(img, ...a) {
     const [sx, sy, sw, sh, dx, dy, dw, dh] = a.length === 8 ? a : [0, 0, img.w, img.h, a[0], a[1], a[2] ?? img.w, a[3] ?? img.h];
@@ -194,12 +207,22 @@ export class SoftContext {
       for (let q = 0; q < 3; q++) out[(j * w + i) * 4 + q] = a > 0 ? data[o + q] / a : 0;
       out[(j * w + i) * 4 + 3] = a * 255;
     }
-    return { data: out };
+    return { width: w, height: h, data: out };
+  }
+  createImageData(w, h) { return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }; }
+  putImageData(d, x, y) {
+    for (let j = 0; j < d.height; j++) for (let i = 0; i < d.width; i++) {
+      const o = ((y + j) * this.canvas.w + x + i) * 4, s = (j * d.width + i) * 4, a = d.data[s + 3] / 255;
+      for (let q = 0; q < 3; q++) this.canvas.data[o + q] = d.data[s + q] * a;
+      this.canvas.data[o + 3] = a;
+    }
   }
   createLinearGradient(x0, y0, x1, y1) {
     const dx = x1 - x0, dy = y1 - y0, d = dx * dx + dy * dy || 1e-9;
     return new Gradient((x, y) => ((x - x0) * dx + (y - y0) * dy) / d);
   }
+  /** of two circles round one point, the first with no radius */
+  createRadialGradient(x0, y0, _r0, _x1, _y1, r) { return new Gradient((x, y) => Math.hypot(x - x0, y - y0) / r); }
   createConicGradient(a, cx, cy) {
     const full = Math.PI * 2;
     return new Gradient((x, y) => { const t = (Math.atan2(y - cy, x - cx) - a) / full; return t - Math.floor(t); });
