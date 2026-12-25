@@ -161,7 +161,7 @@ mod tests {
 
     #[test]
     fn the_digits_are_those_of_the_js_number() {
-        let mut all = vec![0.0, -0.0, f64::NAN, f64::INFINITY, f64::NEG_INFINITY, 1e9, 999_999_999.9995, 1e300, 5e-324, 0.0005, -0.0005];
+        let mut all = vec![0.0, -0.0, f64::NAN, f64::INFINITY, f64::NEG_INFINITY, 1e9, 999_999_999.999_5, 1e300, 5e-324, 0.0005, -0.0005];
         let mut x = 1.234_567_891_234e-5;
         while x < 1e11 {
             all.extend([x, -x, math::round(x), math::round(x * 10.0) / 10.0, math::round(x * 100.0) / 100.0]);

@@ -454,6 +454,6 @@ fn put_cid(out: &mut Vec<u8>, gid: u32) {
         put!(*out, "<{gid:04x}>");
         return;
     }
-    let digit = |shift: u32| b"0123456789abcdef"[((gid >> shift) & 15) as usize];
+    let digit = |shift: u32| b"0123456789abcdef".get(((gid >> shift) & 15) as usize).copied().unwrap_or(b'0');
     out.extend_from_slice(&[b'<', digit(12), digit(8), digit(4), digit(0), b'>']);
 }
