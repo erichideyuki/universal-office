@@ -7,14 +7,16 @@
 #[path = "fixtures/bind_native.rs"]
 mod bind_native;
 
+// (the folder is named, so the paths below do not go through one that does not exist, which only Windows accepts)
+#[path = "fixtures"]
 mod bind_fixture {
     // generated code: the emitters' own lint allowances (as uo-wasm includes them)
     #![allow(dead_code, clippy::all)]
-    #[path = "../fixtures/bind_test_bind.rs"]
+    #[path = "bind_test_bind.rs"]
     mod bind;
-    #[path = "../fixtures/bind_test.rs"]
+    #[path = "bind_test.rs"]
     pub mod bind_test;
-    #[path = "../fixtures/bind_test_support.rs"]
+    #[path = "bind_test_support.rs"]
     pub mod generated_support;
 }
 
