@@ -525,6 +525,26 @@ fn m1_committed_files_leave_nothing() {
     }
 }
 
+/// Damaged copies of the committed files, BIFF5 with its formulas and names among them: an answer or an error, soon.
+#[test]
+fn damaged_committed_files_never_panic() {
+    let mut rng = Rng(0x5eed_0005);
+    for f in committed() {
+        let bytes = std::fs::read(&f).unwrap();
+        for k in 0..250 {
+            let mut m = bytes.clone();
+            for _ in 0..1 + rng.below(60) {
+                let at = rng.below(m.len());
+                // the numbers that ask for much, and a bit
+                m[at] = if rng.below(3) == 0 { 0xff } else { m[at] ^ (1 << rng.below(8)) };
+            }
+            let t = Instant::now();
+            let _ = uo_xlsx::book::Book::open_xls(&m, uo_xlsx::book::ReadLimits::default()).map(|mut b| b.load_all());
+            assert!(t.elapsed().as_secs() < 10, "{} {k}: {:?}", f.display(), t.elapsed());
+        }
+    }
+}
+
 /// M2: converting the same file 300 times is flat.
 #[test]
 fn m2_repeated_conversion_is_flat() {

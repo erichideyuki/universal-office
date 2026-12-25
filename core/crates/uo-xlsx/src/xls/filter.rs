@@ -9,6 +9,8 @@ use super::xmlw::xml_text_s;
 
 /// Most values of a list (a sheet has no more rows).
 const MAX_VALUES: usize = 65_536;
+/// The columns of a sheet of the format.
+const COLUMNS: u16 = 256;
 
 /// A condition: the operator and the value.
 #[derive(Clone, Debug, PartialEq)]
@@ -73,6 +75,9 @@ fn text(r: &Rd<'_>, p: usize, cch: usize, b8: bool, cp: &Codepage) -> (String, u
 /// AUTOFILTER: iEntry, the flags (join, two "is one value", top N), two conditions and their characters.
 pub fn read_auto_filter(r: &Rd<'_>, b8: bool, cp: &Codepage) -> Option<FilterColumn> {
     let (col, fl) = (r.u16(0), r.u16(2));
+    if col >= COLUMNS {
+        return None;
+    }
     if fl & 0x10 != 0 {
         return Some(FilterColumn { col, kind: Kind::Top { top: fl & 0x20 != 0, percent: fl & 0x40 != 0, n: fl >> 7 }, waiting: 0 });
     }
@@ -99,11 +104,16 @@ pub fn read_auto_filter(r: &Rd<'_>, b8: bool, cp: &Codepage) -> Option<FilterCol
     Some(FilterColumn { col, kind, waiting: 0 })
 }
 
+/// Keeps the criterion of a column: the first one it has.
+pub fn add(columns: &mut Vec<FilterColumn>, c: Option<FilterColumn>) {
+    columns.extend(c.filter(|c| columns.iter().all(|o| o.col != c.col)));
+}
+
 /// AUTOFILTER12 (FrtRefHeader, iEntry, fHideArrow, ft, cft, cCriteria…): a list of values follows when ft and cft are 0. The
 /// other kinds (a colour, an icon, a dynamic date) have no equivalent here: the hidden rows stay hidden.
 pub fn read_auto_filter12(r: &Rd<'_>, columns: &mut Vec<FilterColumn>) {
     let (col, waiting) = (r.u16(12), usize::try_from(r.u32(26)).unwrap_or(0).min(MAX_VALUES));
-    if r.u32(18) != 0 || r.u32(22) != 0 || waiting == 0 {
+    if r.u32(18) != 0 || r.u32(22) != 0 || waiting == 0 || col >= COLUMNS {
         return;
     }
     // it says the same as an AUTOFILTER of the column, in full
