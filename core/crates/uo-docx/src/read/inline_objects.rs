@@ -26,13 +26,15 @@ use uo_opc::xml::{Document as XmlDocument, Element};
 
 use super::DOCX;
 use super::drawing::{
-    EMU_PER_TWIP_D, VmlStyle, parse_vml_style, read_sp_pr, read_wp_anchor, srgb_of, vml_anchor, vml_len_twips, vml_shape_style,
+    EMU_PER_TWIP_D, VmlStyle, parse_vml_style, read_sp_pr, read_wp_anchor, srgb_of, vml_anchor, vml_fraction, vml_len_twips,
+    vml_shape_style,
 };
 use super::matchers::{find_lit_then_boundary, is_one_of, keep_ascii_digits};
 use super::paragraph::{BlocksMode, ReadContext};
 use super::picture_format::read_picture_format;
 use super::plain::{default_run_props, plain_paragraphs_with};
 use super::props_map::{para_props_from_ppr, run_props_from_rpr};
+use super::vml_path::{OnPage, ShapeType};
 use super::vml_shape::{VmlLang, vml_single_textbox, vml_textbox_to_drawing};
 use super::watermark::strip_quotes;
 use crate::error::DocxError;
@@ -103,6 +105,12 @@ pub trait ObjectHost {
     /// (`ReadCtx::count_run`); a host without per-part limits counts nothing.
     fn count_run(&mut self) -> Result<(), DocxError> {
         Ok(())
+    }
+    /// Keeps a `v:shapetype` for the shapes after it; a host of one object needs none.
+    fn add_vml_type(&mut self, _id: &str, _ty: ShapeType) {}
+    /// The `v:shapetype` met before under this id.
+    fn vml_type(&self, _id: &str) -> Option<Arc<ShapeType>> {
+        None
     }
 }
 
@@ -1476,6 +1484,7 @@ fn first_target_width(r: &RunExt) -> (f64, f64) {
 
 /// A VML text box between [`vml_shape_start`] and the read of its content.
 struct VmlTextbox<'d> {
+    style: ShapeStyle,
     tb: Box<DrawingTextbox>,
     st: VmlStyle,
     anchor: Option<DrawingAnchor>,
@@ -1510,8 +1519,49 @@ fn vml_shape_of(
     vml_textbox_finish(container, el, in_group, start).map(Some)
 }
 
+/// The width (pt) from which the outline of a VML shape has a shadow too: 2 pixels.
+const VML_SHADOW_LINE: f64 = 1.5;
+
+/// How far the outline and the shadow of a VML shape go outside its box (corpus wrapextent).
+fn vml_extent(run: &RunExt, alone: bool) -> Option<Ltrb> {
+    let style = run.shape.as_ref().map(|s| &s.style).or_else(|| run.textbox.as_ref().and_then(|t| t.shape.as_deref()))?;
+    // Word counts in pixels of 0.75 pt: of an outline one on each side at least (not of a member of a group)
+    const PX: f64 = 15.0;
+    let half = style.line.as_ref().map_or(0.0, |l| l.width_pt.to_number() * 10.0);
+    let half = if alone && half > 0.0 { math::max(1.0, math::round(half / PX)) * PX } else { half };
+    let (dx, dy) = style.vml.as_ref().and_then(|v| v.shadow.as_ref()).map_or((0.0, 0.0), |s| (s.dx.to_number(), s.dy.to_number()));
+    // a thin outline has no shadow of its own
+    let outlined = style.line.as_ref().is_some_and(|l| l.width_pt.to_number() >= VML_SHADOW_LINE);
+    let across = |d: f64| math::max(half, math::max(0.0, d) + if outlined { half } else { 0.0 });
+    let down = |d: f64| if outlined { across(d) } else { across(math::floor(d / PX) * PX) };
+    Some(Ltrb { l: n(across(-dx)), t: n(down(-dy)), r: n(across(dx)), b: n(down(dy)), ..Ltrb::default() })
+}
+
+/// The same of a group: of the members at its sides.
+fn vml_group_extent(g: &DrawingGroup) -> Ltrb {
+    let (w, h) = (g.width_twips.to_number(), g.height_twips.to_number());
+    let mut out = [0.0; 4];
+    for it in &g.items {
+        let Some(e) = it.run.ext().and_then(|e| vml_extent(e, false)) else { continue };
+        let (x, y) = (it.x.to_number(), it.y.to_number());
+        let sides = [
+            e.l.to_number() - x,
+            e.t.to_number() - y,
+            x + it.w.to_number() + e.r.to_number() - w,
+            y + it.h.to_number() + e.b.to_number() - h,
+        ];
+        for (o, s) in out.iter_mut().zip(sides) {
+            *o = math::max(*o, s);
+        }
+    }
+    let [l, t, r, b] = out.map(n);
+    Ltrb { l, t, r, b, ..Ltrb::default() }
+}
+
 /// `float`, `anchor`, `behindDoc` and the relative position of a floating VML object.
 fn apply_vml_anchor(run: &mut RunExt, anchor: &DrawingAnchor) {
+    let extent = vml_extent(run, true);
+    let anchor = &DrawingAnchor { vml_extent: extent, ..anchor.clone() };
     if let Some(t) = run.image.as_mut() {
         float_to!(t, anchor);
         if anchor.behind_doc == Some(true) {
@@ -1538,7 +1588,7 @@ fn vml_textbox_finish(
     in_group: Option<(f64, f64)>,
     start: Box<VmlTextbox<'_>>,
 ) -> Result<Box<RunExt>, DocxError> {
-    let VmlTextbox { mut tb, st, anchor, txb, .. } = *start;
+    let VmlTextbox { style: sh, mut tb, st, anchor, txb, .. } = *start;
     let inset: Vec<&str> = txb.attr("inset").unwrap_or("").split(',').collect();
     let ins = |i: usize, def: f64| -> f64 {
         match inset.get(i).map(|s| trim(s)).filter(|s| !s.is_empty()) {
@@ -1582,7 +1632,6 @@ fn vml_textbox_finish(
     if let Some(next) = tb_style.get("mso-next-textbox").filter(|s| !s.is_empty()) {
         put!(tb, vml_next, "vmlNext", strip_leading_hash(next).into());
     }
-    let sh = vml_shape_style(el, "rect");
     if sh.fill.is_some() || sh.line.is_some() {
         put!(tb, shape, "shape", Box::new(sh));
     }
@@ -1598,6 +1647,47 @@ fn vml_textbox_finish(
         apply_vml_anchor(&mut run, anchor);
     }
     Ok(Box::new(run))
+}
+
+/// The fill, the outline and the geometry of a VML shape of a size, and how far its text stands from the sides (fractions
+/// of the size).
+#[inline(never)]
+fn vml_style_of(el: Element<'_>, (w, h): (f64, f64), host: &dyn ObjectHost) -> (ShapeStyle, Option<[f64; 4]>) {
+    let ty = el.attr("type").unwrap_or("");
+    let geom = match strip_vml_prefix(el.name()) {
+        "oval" => "ellipse",
+        "roundrect" => "roundRect",
+        "line" => "line",
+        _ if ty.contains("_x0000_t32") => "line",
+        _ => "rect",
+    };
+    let mut style = vml_shape_style(el, geom);
+    // the corner of the square inside a circle, of its radius
+    const CORNER: f64 = 1.0 - std::f64::consts::FRAC_1_SQRT_2;
+    let mut text = (geom == "ellipse").then_some([CORNER / 2.0; 4]);
+    if geom == "roundRect" {
+        // the radius of the corners in the shorter side: a fifth of it when the shape does not say
+        let size = el.attr("arcsize").filter(|s| !s.is_empty()).map_or(0.2, vml_fraction);
+        if size.is_finite() {
+            style.vml.get_or_insert_default().arc = Some(math::round(size * 100_000.0));
+            let r = math::max(0.0, math::min(size, 0.5)) * math::min(w, h) * CORNER;
+            text = (w > 0.0 && h > 0.0 && r > 0.0).then(|| [r / w, r / h, r / w, r / h]);
+        }
+    }
+    if strip_vml_prefix(el.name()) == "shape" && geom == "rect" {
+        let id = ty.strip_prefix('#').unwrap_or(ty);
+        let ty = host.vml_type(id);
+        if let Some(ty) = &ty {
+            ty.bare(el, &mut style);
+        }
+        let on_page = OnPage { w, h, line: style.line.as_ref().map_or(0.0, |l| l.width_pt.to_number() * 20.0) };
+        let geometry = super::vml_path::vml_geometry(el, ty.as_deref(), on_page);
+        text = geometry.text;
+        if let Some(paths) = geometry.paths {
+            style.vml.get_or_insert_default().cust = Some(paths);
+        }
+    }
+    (style, text)
 }
 
 /// The part of `shapeOf` before a text box's content: the whole object when it is not a text box.
@@ -1745,7 +1835,13 @@ fn vml_shape_start<'d>(el: Element<'d>, in_group: Option<(f64, f64)>, host: &mut
         if let (Some(content), Some(txb)) = (content, txb) {
             let mut tb = new_textbox(w, h, host);
             put!(tb, vml, "vml", true);
-            return Ok(VmlStart::Textbox(Box::new(VmlTextbox { tb, st, anchor, content, txb })));
+            let (mut style, text) = vml_style_of(el, (w, h), host);
+            if &*style.geom != "rect" {
+                let geom = std::mem::replace(&mut style.geom, "rect".into());
+                style.vml.get_or_insert_default().geom = Some(geom);
+            }
+            tb.vml_text = text;
+            return Ok(VmlStart::Textbox(Box::new(VmlTextbox { style, tb, st, anchor, content, txb })));
         } else {
             let tag = strip_vml_prefix(el.name());
             let ty = el.attr("type").unwrap_or("");
@@ -1755,20 +1851,17 @@ fn vml_shape_start<'d>(el: Element<'d>, in_group: Option<(f64, f64)>, host: &mut
                 || el.attr("stroked").is_some_and(|s| !s.is_empty())
                 || el.first_child("v:fill").is_some()
                 || el.first_child("v:stroke").is_some();
-            if tag == "shape" && (ty.contains("_x0000_t75") || !declared) {
+            let (mut style, _) = vml_style_of(el, (w, h), host);
+            // a plain shape says no colour and is white with a black outline; without a path there is nothing to draw, nor of
+            // an empty picture frame (corpus vmlpath)
+            let has_path = el.attr("path").is_some() || host.vml_type(ty.strip_prefix('#').unwrap_or(ty)).is_some();
+            let frame = ty.contains("_x0000_t75");
+            let nothing =
+                if has_path { frame && style.fill.is_none() && style.line.is_none() } else { frame || !declared || ty.is_empty() };
+            if tag == "shape" && nothing {
                 return Ok(VmlStart::Done(None));
             }
-            let geom = if tag == "oval" {
-                "ellipse"
-            } else if tag == "roundrect" {
-                "roundRect"
-            } else if tag == "line" || ty.contains("_x0000_t32") {
-                "line"
-            } else {
-                "rect"
-            };
-            let mut style = vml_shape_style(el, geom);
-            if geom == "line" {
+            if &*style.geom == "line" {
                 style.fill = None;
                 forget(&mut style, "fill");
             }
@@ -1783,6 +1876,9 @@ fn vml_shape_start<'d>(el: Element<'d>, in_group: Option<(f64, f64)>, host: &mut
                 if pct > 0.0 {
                     put!(shape, hr_pct, "hrPct", n(pct));
                 }
+                shape.hr_fixed = pct == 0.0;
+                // (the relief is of the standard line only: corpus hrind)
+                shape.hr_flat = el.attr("o:hrstd") != Some("t");
                 if el.attr("o:hrnoshade") == Some("t") {
                     put!(shape, hr_no_shade, "hrNoShade", true);
                 }
@@ -1828,6 +1924,9 @@ fn vml_runs(container: Element<'_>, inline: bool, host: &mut dyn ObjectHost) -> 
     let mut out: Vec<Box<RunExt>> = Vec::new();
     for el in container.child_elements() {
         let name = el.name();
+        if name == "v:shapetype" {
+            keep_vml_type(el, host);
+        }
         if name == "v:shapetype" || name.starts_with("o:") || name.starts_with("w10:") {
             continue;
         }
@@ -1846,6 +1945,12 @@ fn vml_runs(container: Element<'_>, inline: bool, host: &mut dyn ObjectHost) -> 
         }
     }
     Ok(out)
+}
+
+fn keep_vml_type(el: Element<'_>, host: &mut dyn ObjectHost) {
+    if let Some(id) = el.attr("id").filter(|s| !s.is_empty()) {
+        host.add_vml_type(id, ShapeType::read(el));
+    }
 }
 
 /// The preview picture of a `w:object`: in line, with its embedded file (`o:OLEObject`).
@@ -1932,6 +2037,9 @@ fn vml_group(el: Element<'_>, host: &mut dyn ObjectHost, container: Element<'_>)
     let g = vml_group_geom(el);
     let mut items: Vec<GroupItem> = Vec::new();
     for c in el.child_elements() {
+        if c.name() == "v:shapetype" {
+            keep_vml_type(c, host);
+        }
         if !c.name().starts_with("v:") || c.name() == "v:shapetype" {
             continue;
         }
@@ -1952,7 +2060,8 @@ fn vml_group_run(el: Element<'_>, g: VmlGroupGeom, items: Vec<GroupItem>, host: 
     group.mark("widthTwips");
     group.mark("heightTwips");
     group.mark("items");
-    if let Some(anchor) = vml_anchor(&parse_vml_style(el.attr("style")), el.descend("w10:wrap")) {
+    if let Some(mut anchor) = vml_anchor(&parse_vml_style(el.attr("style")), el.descend("w10:wrap")) {
+        anchor.vml_extent = Some(vml_group_extent(&group));
         float_to!(group, anchor);
     }
     Box::new(RunExt { group: Some(Box::new(group)), ..RunExt::default() })
@@ -1999,6 +2108,14 @@ impl ObjectHost for ReadContext<'_, '_> {
 
     fn count_run(&mut self) -> Result<(), DocxError> {
         self.ctx.count_run()
+    }
+
+    fn add_vml_type(&mut self, id: &str, ty: ShapeType) {
+        self.ctx.add_vml_type(id, ty);
+    }
+
+    fn vml_type(&self, id: &str) -> Option<Arc<ShapeType>> {
+        self.ctx.vml_type(id)
     }
 
     fn read_textbox_content(&mut self, content: Element<'_>) -> Result<TextboxRead, DocxError> {

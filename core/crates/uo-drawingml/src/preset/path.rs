@@ -172,7 +172,7 @@ fn or_one(x: f64) -> f64 {
     if truthy(x) { x } else { 1.0 }
 }
 
-/// The official formulas as a generic path, when the preset has paths (`ts`: as 0.9 read them).
+/// The official formulas as a generic path, when the preset has paths (`ts`: the arcs and the nonzero fill of 0.9).
 fn official(geom: &str, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>, ts: bool) -> Option<PresetPath> {
     let g = eval_preset_with(geom, w, h, adj, adj_names, ts)?;
     if g.subs.is_empty() {
@@ -193,8 +193,8 @@ pub fn office_preset_path(geom: Option<&str>, w: f64, h: f64, adj: Option<&[f64]
     }
 }
 
-/// The path descriptor (the drawing of 0.9, kept for its replays and for Write) of the preset `geom` in a `w x h` rectangle. Unknown presets, `""` and
-/// `None` fall into `Rect`.
+/// The path descriptor of the preset `geom` in a `w x h` rectangle as 0.9 drew it, kept for its replays. Unknown
+/// presets, `""` and `None` fall into `Rect`.
 pub fn preset_path(geom: Option<&str>, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>) -> PresetPath {
     let ss = math::min(w, h);
     // `geom &&` is false for ''

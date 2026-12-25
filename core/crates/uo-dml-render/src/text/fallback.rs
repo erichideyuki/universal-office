@@ -121,6 +121,11 @@ fn cs_script(lang: &str) -> Option<&'static str> {
     })
 }
 
+/// A language written right to left.
+pub(super) fn rtl_lang(lang: &str) -> bool {
+    matches!(cs_script(&lang_prefix(Some(lang))), Some("Arab" | "Hebr"))
+}
+
 fn hangul(cp: u32) -> bool {
     matches!(cp, 0x1100..=0x11ff | 0x3130..=0x318f | 0xa960..=0xa97f | 0xac00..=0xd7af | 0xd7b0..=0xd7ff | 0xffa0..=0xffdc)
 }
@@ -228,6 +233,12 @@ fn push_new<'a>(out: &mut Vec<&'a str>, fams: &[&'a str]) {
     }
 }
 
+/// Whether the complex-script slot names a face for Thai's defaults: the run's own `a:cs`, or the theme's face of another
+/// language's script (measured: Thai in a Hindi run is Leelawadee UI, `slides/b1a/0195`).
+fn named_slot(ctx: &FallbackCtx<'_>) -> bool {
+    non_empty(ctx.cs).is_some() || cs_script(&lang_prefix(ctx.lang)).is_some_and(|s| s != "Thai")
+}
+
 /// The faces PowerPoint draws a complex-script character with whatever the latin face covers: the run's complex-script
 /// slot face, then the script defaults (those of a named slot face first); empty for the other classes. The host takes
 /// the first it has with the glyph, else the run's own face.
@@ -246,7 +257,7 @@ pub fn complex_faces_with<'a>(cp: u32, ctx: &FallbackCtx<'a>, serif: bool, slot_
     let slot = slot_face(cp, ctx);
     if let Some(s) = slot {
         out.push(s);
-        push_new(&mut out, script_defaults(cp, serif, Some(slot_serif), non_empty(ctx.cs).is_some()));
+        push_new(&mut out, script_defaults(cp, serif, Some(slot_serif), named_slot(ctx)));
     }
     push_new(&mut out, script_defaults(cp, serif, None, false));
     out
@@ -276,7 +287,7 @@ pub fn fallback_families_with<'a>(cp: u32, ctx: &FallbackCtx<'a>, serif: bool, s
     // plain defaults
     let named_cs = slot.is_some() && char_class(cp, ctx) == CharClass::Complex;
     if named_cs {
-        push_new(&mut out, script_defaults(cp, serif, Some(slot_serif), non_empty(ctx.cs).is_some()));
+        push_new(&mut out, script_defaults(cp, serif, Some(slot_serif), named_slot(ctx)));
     }
     push_new(&mut out, script_defaults(cp, serif, None, false));
     push_new(&mut out, &FALLBACK_TAIL);

@@ -982,3 +982,54 @@ the preset shapes themselves are in `uo-drawingml.md`.
 - **3-D models:** the picture of an `am3d:model3d` is a square of `viewportSz` around the middle of its frame.
 - Not matched: where the dashes of a compound line start on a closed shape (`b1a/0061`, `b1a/0175`); the shadows, glows and soft
   edges PowerPoint turns into pictures of its own (`ppt/showcase_animado`), which only their box is compared with.
+
+## The text body as PowerPoint lays it out (2026-12, conformance corpus `slides/text`)
+
+`SlidesRules::ts_text` (in `ts_strict`) keeps the TS for every rule of this section. Measured with the decks of
+`core/tests/corpus/slides/text.uoc`, answered by PowerPoint 365; each deck has the name of its subject.
+
+- **Anchors and insets.** `just`/`dist` anchor as `b`; the default is `t`, for titles too. `anchorCtr` moves the block of lines by
+  half of what its widest line leaves. Insets that cross meet in the middle.
+- **No wrap** (`wrap="none"`): text wider than the box is aligned past both its sides; `just`/`dist` spread nothing.
+- **Autofit.** `lnSpcReduction` is subtracted from the percentage, not multiplied; spacing before and after in percent is not
+  reduced. `buSzPts` is not scaled. Superscript and small capitals are reduced after the scaled size was rounded, and only
+  once when both apply.
+- **Line spacing.** Points (`spcPts`, exact lines, `buSzPts`) are rounded to whole points. The box of a line comes from the
+  faces that draw it (`text/face_numbers.rs`: numbers read from the font files, for the fonts Office has and the host may
+  not) and, on the last line of a paragraph, from the face of its end mark (`endParaRPr`) at the size of the last run. A line
+  without characters has the size of the break that ends it, an empty paragraph without `endParaRPr` that of the paragraph
+  before.
+- **Alignment.** `justLow` and `thaiDist` are `just`; `dist` spreads every character of the line, from the first that is no space,
+  after the last tab; lines with Hebrew or Arabic only spread their words, and one word is centred. The decimal tab looks for the sign of
+  the run's language. `defTabSz="0"` is no tab stop.
+- **Font alignment** (`fontAlgn` t, ctr, b): each run by itself against the top, the middle or the foot of a single line.
+- **Bullets.** A character bullet is regular whatever the text is; a number is as bold and as slanted as the text. Superscript
+  and small capitals do not reduce it. It moves with centred and right-aligned text. A picture is 0.7 of the size high. Thai
+  numbers are 1.4 times the size.
+- **Numbers** (`text/number.rs`): the 41 schemes. A list goes on while scheme and `startAt` stay the same on its level; a
+  paragraph without a number of its level or above ends it, an empty paragraph does not. `circleNumWd*` are the signs of
+  Wingdings.
+- **Columns.** They are as high as the box; when the lines do not fit, one more line at a time until they do. The tallest one
+  is anchored: by the full height of its lines, or, when the columns had to grow, down to the foot of its last letters.
+- **Vertical text.** The insets of `vert`, `vert270` and `eaVert` are those of the page's sides. `eaVert` and `mongolianVert`
+  centre the letters in the line and stand Han, kana and their brackets upright. `wordArtVert` and `wordArtVertRtl` stack single
+  letters. A vertical flip turns the text by 180 degrees; no flip mirrors it. `upright` keeps it level.
+- **Breaking.** `latinLnBrk="1"` breaks Latin words anywhere; a soft hyphen shows at the break; a line does not break at a
+  non-breaking hyphen.
+- **Kerning.** None for the fonts that only have it in GPOS (Carlito, Caladea, Georgia...).
+
+Highlights, underlines and strikethroughs (`text/marks.rs`) are boxes of the line, not of the glyphs: the underline's place and
+thickness come from the faces it joins; `u="words"` leaves the spaces out; the heavy, double, dashed and wavy kinds have their own
+strokes (dots are one shape, dashes one each); a highlight has the space a line breaks at. The outline of the letters (`a:ln`) goes
+around the lines too. Not implemented: `a:uLn` (an outline of their own).
+
+A paragraph whose level has no colour in the style of its text, when other levels of that style have one, is black and not `tx1`
+(`uo-pptx` `read.rs`; decks whose `defaultTextStyle` has the first level only).
+
+Emoji (`text/emoji.rs`): the signs with `Emoji=Yes`, but for U+00A9 and U+00AE, are pictures in the room their glyph has in the font
+that would draw them as text; with a selector they have the room of the emoji. A bullet is never one. The PDF does so (`place_plain`,
+not in shaped runs); the canvas leaves them to the browser, which draws text.
+
+Not followed: Thai is broken by a dictionary in PowerPoint and by letter here; the filler cell of stacked text is 0.133 em, an approximation; text on a path
+(`textArchUp`, `textCircle`...) is outlines here and single letters in PowerPoint's PDF. In a right-to-left paragraph both draw
+"1)" with the mirrored bracket; PowerPoint's PDF also names it so in its text, ours keeps the character of the number.

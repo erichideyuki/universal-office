@@ -511,7 +511,10 @@ impl Reader<'_, '_> {
                 let paint = self.paint(if s.mode == 1 { &s.stroke } else { &s.fill }, a, None)?;
                 let angle = atan2(-m[1], m[0]) * 180.0 / PI;
                 let raw = font.text.get(&g).map_or("", String::as_str);
-                if raw.chars().any(is_emoji) {
+                // a sign of the emoji font, which its advance tells from the same sign in a text font
+                let emoji = font.widths.get(&g).is_some_and(|w| abs(w - f64::from(super::fonts::EMOJI)) < 1.0)
+                    && raw.chars().any(uo_dml_render::text::emoji::is_emoji);
+                if emoji || raw.chars().any(is_emoji) {
                     // the parts of one emoji (a family) are a character each in the font of the suite: one box
                     let c = at(m, w / 2.0, 0.35);
                     let near = hypot(x - self.after.0, y - self.after.1) < 0.3 * hypot(m[2], m[3]);
@@ -530,7 +533,7 @@ impl Reader<'_, '_> {
                     paint,
                     style,
                     // no text: the rest of a cluster, whose first glyph has it all
-                    text: norm(raw),
+                    text: if emoji { String::new() } else { norm(raw) },
                 };
                 if s.mode == 7 { &mut self.clipped } else { &mut self.glyphs }.push(glyph);
             }

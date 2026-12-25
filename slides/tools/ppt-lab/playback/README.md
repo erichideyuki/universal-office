@@ -38,6 +38,12 @@ Output: `tools/ppt-lab/results/playback/<deck>/<pptx|ppt>/` — `ppt.mp4`,
 `ours.mkv`, `sbs.mp4` (PowerPoint | ours | difference), `keyframes/`,
 `compare.json`, `report.html`.
 
+**The films need not be kept.** `tools/conformance/playback.py` reads one film into a text record of a few KB (where each
+slide begins, how much of each shape is seen in every frame and where, seven pictures of each transition, the frame a film or
+a GIF shows), kept in `core/tests/corpus/playback`. `cargo conformance playback/` compares the timeline, the effects, the
+media and the live show of the engine with those records, and `core/tests/playback/painter.test.mjs` the transitions and the
+masks the canvas paints; both run on CI without PowerPoint. This lab is for a new film, or to look at one.
+
 ## Metrics
 
 Analysis at 640×360, channel tolerance 40 (like `compare-deck.mjs`):

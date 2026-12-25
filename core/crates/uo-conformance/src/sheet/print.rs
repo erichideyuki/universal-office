@@ -39,6 +39,8 @@
 //! `@ printer SX SY OX OY`: the printer fitted a page to a paper of another size; that page of ours is scaled and moved the
 //! same way.
 //!
+//! `UO_CONF_DUMP=<name>` prints both sides of a document (`all`: of every one) and every difference.
+//!
 //! A document with a picture, a gradient or a pattern is compared in part.
 
 use std::path::Path;
@@ -261,6 +263,9 @@ pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) ->
     let with_pictures = case.package().any(|p| p.name.starts_with("xl/media/"));
     let images: Vec<Vec<PrintedImage>> =
         if with_pictures { printed(case, fonts)?.into_iter().map(|p| p.images).collect() } else { Vec::new() };
+    if crate::dump() {
+        dump(&case.name, record, &got, &images);
+    }
     let printer = case.prop("printer").map(numbers::<4>).transpose()?;
     out.add("pages", want.len().abs_diff(got.len()) as f64);
     if want.len() != got.len() {
@@ -288,6 +293,31 @@ pub fn check(case: &Case, record: &str, fonts: &[PdfFont], out: &mut Outcome) ->
         d.pictures(&e.pictures, images.get(k).map_or(&[], Vec::as_slice));
     }
     Ok(())
+}
+
+/// `UO_CONF_DUMP=<name>`: the record and what the engine drew.
+fn dump(name: &str, record: &str, got: &[pdf::Page], images: &[Vec<PrintedImage>]) {
+    use std::fmt::Write as _;
+    // at once: the documents run in parallel
+    let mut o = String::new();
+    let _ = writeln!(o, "--- Excel {name}\n{record}");
+    for (k, p) in got.iter().enumerate() {
+        let _ = writeln!(o, "--- the engine\npage {} {}", p.w, p.h);
+        for (what, runs) in [("", &p.cells), ("d ", &p.drawn)] {
+            for r in runs.iter().filter(|r| r.seen) {
+                let _ = writeln!(o, "{what}{:.2} {:.2} {:?}\t{:.2} {}", r.base, r.size, r.look, r.x, r.text);
+            }
+        }
+        for (what, parts) in [("e", &p.parts), ("p", &p.drawn_parts)] {
+            for q in parts {
+                let _ = writeln!(o, "{what} {:?} {:?} {:?}\t{:.2?}", q.color, q.width, q.dash, q.b);
+            }
+        }
+        for i in images.get(k).into_iter().flatten() {
+            let _ = writeln!(o, "i {:.2?} {:?}", i.rect, i.px);
+        }
+    }
+    print!("{o}");
 }
 
 /// The page as the printer scaled and moved it.
@@ -367,7 +397,10 @@ fn strips(parts: &[Part]) -> Vec<Strip> {
             continue;
         }
         let (at, a, b) = if across { ((p.b[1] + p.b[3]) / 2.0, p.b[0], p.b[2]) } else { ((p.b[0] + p.b[2]) / 2.0, p.b[1], p.b[3]) };
-        out.push(Strip { across, at, a, b, width, dashed: !p.dash.is_empty(), color: p.color });
+        // dashed as the extractor tells it of Excel's, which draws each dash: more gaps than one, and than one for each 12 pt
+        let gaps = p.dash.len() as f64 / 2.0 * (b - a) / p.dash.iter().sum::<f64>();
+        let dashed = !p.dash.is_empty() && gaps >= 2.0 && uo_jsnum::math::floor(gaps) * 12.0 > b - a;
+        out.push(Strip { across, at, a, b, width, dashed, color: p.color });
     }
     out.sort_by(|a, b| (a.across, round(a.at * 50.0)).partial_cmp(&(b.across, round(b.at * 50.0))).unwrap().then(a.a.total_cmp(&b.a)));
     out.dedup_by(|b, a| {

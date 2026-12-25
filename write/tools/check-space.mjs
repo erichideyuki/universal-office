@@ -1,6 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { unzipSync } from 'fflate';
-const z = unzipSync(new Uint8Array(readFileSync('D:/Projects/OfficeNext/write/tools/word-lab/results/advance-table/calib-aptos-bold.xps')));
+const from = new URL('./word-lab/results/advance-table/calib-aptos-bold.xps', import.meta.url);
+if (!existsSync(from)) {
+  console.error('word-lab/results/advance-table is not there: word-lab/generate-advance-table.ps1 makes it with Word');
+  process.exit(1);
+}
+const z = unzipSync(new Uint8Array(readFileSync(from)));
 const k = Object.keys(z).find((k) => /Pages\/1\.fpage/.test(k));
 const f = new TextDecoder('utf-16le').decode(z[k]);
 const els = [...f.matchAll(/<Glyphs[^>]*UnicodeString="([^"]*)"[^>]*Indices="([^"]*)"/gs)];

@@ -343,12 +343,14 @@ pub struct ShapeGeom {
     pub eval: GeomEval,
 }
 
-/// Which preset evaluator a shape uses (RQ1): Write's compact subset (`presetPathLocal`, arcs as
-/// cubic Béziers) or uo-drawingml's 187 presets (Slides, later).
+/// Which preset evaluator a shape uses (RQ1): Write's compact subset alone as the TS had it (`presetPathLocal`, arcs as
+/// cubic Béziers; any other preset is the rectangle), that subset and the official definitions of uo-drawingml for the
+/// presets it does not have (Write), or uo-drawingml's 187 presets by the painter (Slides, later).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum GeomEval {
     #[default]
     Compact,
+    Office,
     Drawingml,
 }
 

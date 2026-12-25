@@ -12,6 +12,8 @@ the master, layouts and theme of `pp-fallback.pptx`. Two more lines of a record:
     hidden omit                           PowerPoint left the hidden slides out
     x LANG CHARS FAMILY                   the font (spaces as `_`) of characters the run's font lacks
     d TYPE TEXT                           a date field and its text, with its spaces
+    without FAMILY [CHARS]                a font this machine did not have (a cloud font of Office, which loads only for the
+                                          runs that name it), or that has no glyph for these characters
 
 and `?` is a number that was not measured.
 """
@@ -153,7 +155,8 @@ def fallback(out):
     record(os.path.join(out, 'pp-fallback.office'), lines)
     for c in load('fallback-oracle', 'ppt.json')['configs']:
         font, name = c['font'], f"{c['config']}-{c['font'].lower().replace(' ', '-')}"
-        slides, shapes, lines = [], '', ['only faces']
+        # MS Mincho and PMingLiU are not on Windows by default; Yu Gothic has no Hangul and Times New Roman no U+21D2 (read in the font files)
+        slides, shapes, lines = [], '', ['only faces', 'without MS_Mincho', 'without PMingLiU', 'without Yu_Gothic \ud55c\uad6d\uc5b4', 'without Times_New_Roman \u21d2']
         faces = f'<a:latin typeface="{font}"/>' + (f'<a:ea typeface="{font}"/><a:cs typeface="{font}"/>' if c['config'] == 'set' else '')
         for i, s in enumerate(c['samples']):
             lang = f' lang="{s["lang"]}"' if s['lang'] else ''
@@ -239,9 +242,9 @@ def elements(c, all, part):
     for e in all:
         x, way = e['x'], -1 if e['bidi'] % 2 else 1
         offsets = [i for i in e['offsets'] if i in where]
-        # the pen is before the spaces the element starts with
-        while offsets and c['text'][offsets[0]] in ' \xa0':
-            x += way * 0.25 * c['fontSizePt']
+        # the pen is before the spaces (and the isolates, one em each) the element starts with
+        while offsets and c['text'][offsets[0]] in ' \xa0\u2066\u2067\u2068\u2069':
+            x += way * (0.25 if c['text'][offsets[0]] in ' \xa0' else 1) * c['fontSizePt']
             offsets.pop(0)
         spots = sorted(where[i] for i in offsets if where[i][1])
         if not spots:
@@ -249,6 +252,23 @@ def elements(c, all, part):
         first, n = spots[0][0], sum(s[1] for s in spots)
         assert spots[-1][0] + spots[-1][1] == first + n, (c['case'], e)
         out.append(f"e {first} {n} ? {num(x)}" if way < 0 else f"e {first} {n} {num(x)} ?")
+    return out
+
+
+def by_language(text, right):
+    """The runs PowerPoint splits a typed text into: the language changes at a letter of the other direction, and what is no
+    letter stays with the letters before it (read back from the deck the lab saved, `core/docs/modules/uo-text-bidi.md`)."""
+    out = []
+    lang = 'he-IL' if right else 'en-US'
+    for ch in text:
+        way = extract.unicodedata.bidirectional(ch)
+        if '\u0591' <= ch <= '\u05ff':
+            way = 'R'  # the points too
+        lang = {'L': 'en-US', 'R': 'he-IL', 'AL': 'ar-SA'}.get(way if ch not in '\u200e\u200f\u061c' else '', lang)
+        if out and out[-1][0] == lang:
+            out[-1][1] += ch
+        else:
+            out.append([lang, ch])
     return out
 
 
@@ -263,7 +283,8 @@ def bidi(out):
         c = load('bidi-oracle', file)
         right = c['base'] == 'rtl'
         font = '<a:latin typeface="Times New Roman"/><a:cs typeface="Times New Roman"/>'
-        run = ''.join(f'<a:r><a:rPr sz="2400" dirty="0">{font}</a:rPr><a:t>{esc(t)}</a:t></a:r>' for t in re.split('(\t)', c['text']) if t)
+        run = ''.join(f'<a:r><a:rPr lang="{lang}" sz="2400" dirty="0">{font}</a:rPr><a:t>{esc(t)}</a:t></a:r>'
+                      for lang, text in by_language(c['text'], right) for t in re.split('(\t)', text) if t)
         para = f'<a:p><a:pPr algn="{"r" if right else "l"}" rtl="{int(right)}"/>{run}</a:p>'
         lines = ['page 960 540'] + times(1, 'TimesNewRomanPSMT', TIMES, c['text'])
         for l in c['lines']:

@@ -398,6 +398,8 @@ struct ShapePart {
   fill: bool ts "fill",
   stroke: bool ts "stroke",
   even_odd: bool ts "evenOdd",
+  /// the face darker (< 0) or lighter than the fill (geom.rs ShapePart::shade)
+  shade: f64? ts "shade",
 }
 
 /// GradGeom (geometry.ts:242), canvas twips.

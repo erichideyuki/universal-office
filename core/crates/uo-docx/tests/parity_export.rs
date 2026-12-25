@@ -35,17 +35,20 @@ fn facets(pkg: &Package) -> Vec<(&'static str, String)> {
     let Some(doc) = read(pkg) else { return vec![("error", "err".to_owned())] };
     let ed = ExportDoc::from_document(&doc);
     let mut out = vec![
-        ("html", digest(&to_html(&ed, &HtmlOptions::default()))),
+        ("html", digest(&to_html(&ed, &HtmlOptions { ts_losses: true, ..HtmlOptions::default() }))),
         (
             "html-frag",
-            digest(&to_html(&ed, &HtmlOptions { full_document: Some(false), images: Some(ImagesMode::Omit), ..HtmlOptions::default() })),
+            digest(&to_html(
+                &ed,
+                &HtmlOptions { full_document: Some(false), images: Some(ImagesMode::Omit), ts_losses: true, ..HtmlOptions::default() },
+            )),
         ),
-        ("html-title", digest(&to_html(&ed, &HtmlOptions { title: Some("T <&> \"x\""), ..HtmlOptions::default() }))),
+        ("html-title", digest(&to_html(&ed, &HtmlOptions { title: Some("T <&> \"x\""), ts_losses: true, ..HtmlOptions::default() }))),
     ];
-    match to_markdown(&ed, &MarkdownOptions::default()) {
+    match to_markdown(&ed, &MarkdownOptions { ts_losses: true, ..MarkdownOptions::default() }) {
         Ok(md) => {
             out.push(("md", digest(&md)));
-            match to_markdown(&ed, &MarkdownOptions { title: Some("Doc"), images: Some(ImagesMode::Omit) }) {
+            match to_markdown(&ed, &MarkdownOptions { title: Some("Doc"), images: Some(ImagesMode::Omit), ts_losses: true }) {
                 Ok(md) => out.push(("md-omit", digest(&md))),
                 Err(_) => out.push(("error-md", "err".to_owned())),
             }

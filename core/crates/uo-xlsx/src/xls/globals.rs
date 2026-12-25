@@ -5,7 +5,7 @@ use std::collections::{HashMap, HashSet};
 
 use super::XlsError;
 use super::biff::{Codepage, Rd, Rec, RichString, read_chars, read_rich_ext_string, read_xl_string, rt};
-use super::formula::{Area, formula_areas};
+use super::formula::{Area, ExternSheet5, formula_areas, formula_areas5};
 use crate::read::theme::INDEXED_COLORS_DEFAULT;
 
 #[derive(Clone, Debug, Default)]
@@ -100,7 +100,7 @@ pub struct Xti {
     pub last: i16,
 }
 
-/// A defined name of BIFF8 (Lbl) with its formula still in RPN (decompiled at conversion).
+/// A defined name (Lbl) with its formula still in RPN (decompiled at conversion).
 #[derive(Clone, Debug)]
 pub struct XlsNameDef {
     pub name: String,
@@ -148,6 +148,10 @@ pub struct XlsGlobals {
     pub recalc_id: Option<u32>,
     /// EXTERNNAME per SUPBOOK.
     pub extern_names: Vec<Vec<String>>,
+    /// The EXTERNSHEET records of BIFF5/7.
+    pub ext5: Vec<ExternSheet5>,
+    /// The version of the default theme (THEME without a theme of its own).
+    pub theme_version: Option<u32>,
 }
 
 impl XlsGlobals {
@@ -347,6 +351,18 @@ fn read_xf_ext(r: &Rd<'_>, xfs: &mut [XlsXf]) {
     }
 }
 
+/// An EXTERNSHEET of BIFF5/7: cch and the encoded name (one `:` = the add-in functions).
+pub fn extern_sheet5(r: &Rd<'_>) -> ExternSheet5 {
+    ExternSheet5 { addin: r.u8(0) == 1 && r.u8(1) == 0x3a, names: Vec::new() }
+}
+
+/// An EXTERNNAME of BIFF5/7: a name of the last EXTERNSHEET, at offset 6.
+pub fn extern_name5(r: &Rd<'_>, cp: &Codepage, ext: &mut [ExternSheet5]) {
+    if let Some(x) = ext.last_mut() {
+        x.names.push(read_xl_string(r, 6, false, cp, 1, &[]).0);
+    }
+}
+
 fn concat(parts: &[Vec<u8>]) -> Vec<u8> {
     let mut out = Vec::with_capacity(parts.iter().map(Vec::len).sum());
     for p in parts {
@@ -378,6 +394,8 @@ pub fn read_globals<'a>(recs: impl Iterator<Item = Rec<'a>>, biff8: bool) -> Res
         name_defs: Vec::new(),
         recalc_id: None,
         extern_names: Vec::new(),
+        ext5: Vec::new(),
+        theme_version: None,
     };
     let mut dg: Vec<Vec<u8>> = Vec::new();
     let mut theme: Option<Vec<Vec<u8>>> = None;
@@ -474,45 +492,47 @@ pub fn read_globals<'a>(recs: impl Iterator<Item = Rec<'a>>, biff8: bool) -> Res
                 g.supbooks.push(r.u16(2) == 0x0401);
             }
             rt::NAME => {
-                // Lbl (BIFF8): grbit, chKey, cch, cce, reserved, itab (1-based), 4 reserved, the name (options + chars),
+                // Lbl: grbit, chKey, cch, cce, reserved, itab (1-based), 4 reserved, the name (BIFF8: options + chars),
                 // the formula. Built-ins: one character with the code (0x0D = _FilterDatabase).
-                if biff8 {
-                    let grbit = r.u16(0);
-                    let cch = usize::from(r.u8(3));
-                    let cce = usize::from(r.u16(4));
-                    let itab = i32::from(r.u16(8));
-                    let high = r.u8(14) & 1 != 0;
-                    let f_off = 15 + cch * if high { 2 } else { 1 };
-                    let name = if grbit & 0x20 != 0 {
-                        let code = if high { r.u16(15) } else { u16::from(r.u8(15)) };
-                        if code == 0x0d
-                            && itab > 0
-                            && let Some(area) = formula_areas(&r, f_off, cce).into_iter().next()
-                        {
-                            g.filter_db.insert(itab - 1, area);
-                        }
-                        builtin_name(code).map_or_else(|| format!("_xlnm{code}"), str::to_owned)
-                    } else {
-                        cell_like_name(&read_chars(&r, 15, cch, high, &[]).0)
-                    };
-                    g.names.push(name.clone());
-                    g.name_defs.push(XlsNameDef {
-                        name,
-                        sheet: itab - 1,
-                        hidden: grbit & 1 != 0,
-                        builtin: grbit & 0x20 != 0,
-                        macro_: grbit & 0x0e != 0,
-                        data: rec.data.to_vec(),
-                        off: f_off,
-                        cce,
-                    });
+                let grbit = r.u16(0);
+                let cch = usize::from(r.u8(3));
+                let cce = usize::from(r.u16(4));
+                let itab = i32::from(r.u16(8));
+                let high = biff8 && r.u8(14) & 1 != 0;
+                let text = if biff8 { 15 } else { 14 };
+                let f_off = text + cch * if high { 2 } else { 1 };
+                let name = if grbit & 0x20 != 0 {
+                    let code = if high { r.u16(text) } else { u16::from(r.u8(text)) };
+                    let areas = if biff8 { formula_areas(&r, f_off, cce) } else { formula_areas5(&r, f_off, cce) };
+                    if code == 0x0d
+                        && itab > 0
+                        && let Some(area) = areas.into_iter().next()
+                    {
+                        g.filter_db.insert(itab - 1, area);
+                    }
+                    builtin_name(code).map_or_else(|| format!("_xlnm{code}"), str::to_owned)
+                } else if biff8 {
+                    cell_like_name(&read_chars(&r, text, cch, high, &[]).0)
                 } else {
-                    g.names.push(String::new());
-                }
+                    cell_like_name(&g.cp.decode(r.sub(text, f_off)))
+                };
+                g.names.push(name.clone());
+                g.name_defs.push(XlsNameDef {
+                    name,
+                    sheet: itab - 1,
+                    hidden: grbit & 1 != 0,
+                    builtin: grbit & 0x20 != 0,
+                    macro_: grbit & 0x0e != 0,
+                    data: rec.data.to_vec(),
+                    off: f_off,
+                    cce,
+                });
             }
             rt::EXTERNNAME => {
                 // external names (add-in functions): the text is at offset 6
-                if biff8 && !g.supbooks.is_empty() {
+                if !biff8 {
+                    extern_name5(&r, &g.cp, &mut g.ext5);
+                } else if !g.supbooks.is_empty() {
                     let k = g.supbooks.len() - 1;
                     while g.extern_names.len() <= k {
                         g.extern_names.push(Vec::new());
@@ -531,6 +551,8 @@ pub fn read_globals<'a>(recs: impl Iterator<Item = Rec<'a>>, biff8: bool) -> Res
                         i += 1;
                         o += 6;
                     }
+                } else {
+                    g.ext5.push(extern_sheet5(&r));
                 }
             }
             RECALCID => {
@@ -542,6 +564,7 @@ pub fn read_globals<'a>(recs: impl Iterator<Item = Rec<'a>>, biff8: bool) -> Res
             rt::THEME => {
                 // FrtHeader (12 bytes) + dwThemeVersion: 0 = CUSTOM theme (the zip package follows); 124226 = the Office
                 // 2007 default (no data)
+                g.theme_version = Some(r.u32(12)).filter(|v| *v != 0);
                 if r.u32(12) == 0 && r.len() > 16 {
                     theme = Some(vec![r.sub(16, r.len()).to_vec()]);
                     continue;

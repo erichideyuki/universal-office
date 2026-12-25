@@ -71,6 +71,15 @@ js_object! {
         opt allow_overlap: bool = "allowOverlap",
         opt effect_extent: Ltrb = "effectExtent",
     }
+    hidden {
+        /// `wp14:sizeRelH`: the width in percent of the page, a margin or the text area
+        pub size_rel_h: Option<super::picture::SizeRel>,
+        /// `wp14:sizeRelV`
+        pub size_rel_v: Option<super::picture::SizeRel>,
+        /// of a VML object, how far its outline and shadow go outside its box (twips): the text keeps away from them, as
+        /// it does from `effectExtent`
+        pub vml_extent: Option<Ltrb>
+    }
 }
 
 js_object! {
@@ -252,6 +261,23 @@ js_object! {
         opt line: Box<ShapeLine> = "line",
         opt blip: Box<ShapeBlip> = "blip",
     }
+    hidden {
+        /// what a VML shape has besides the preset above
+        pub vml: Option<Box<VmlLook>>
+    }
+}
+
+/// The geometry and the shadow of a VML shape, read from its own XML. They are not in the model of the TS (`geom` is `rect`
+/// there), and an edit writes the XML of the shape, not these.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct VmlLook {
+    /// the paths of a `v:shape` that is not a rectangle
+    pub cust: Option<Vec<CustPath>>,
+    /// the preset of a text box (`v:oval`, `v:roundrect`), which is a `rect` in the model of the TS
+    pub geom: Option<Str>,
+    /// the radius of the corners of a `v:roundrect`, in 1/100000 of the shorter side
+    pub arc: Option<f64>,
+    pub shadow: Option<ShapeShadow>,
 }
 
 impl JsValue for CustCmd {

@@ -20,7 +20,7 @@ use super::metafile::recolor_metafile;
 use super::oa::{OaShape, Rect, bool_prop, bool_prop_opt, fixed, prop, sprop};
 use super::rd::{Rec, RecRead, children, i16_at, i32_at, read_rec, rt, u16_at, u32_at, utf16, utf16_units};
 use super::reader::PptDocument;
-use super::roundtrip::{XNode, XmlElement, has_rel_attr, metro_diagram, metro_text_body, metro_visual, parse_xml, serialize_xml};
+use super::roundtrip::{XNode, XmlElement, metro_diagram, metro_text_body, metro_text_box, metro_visual, parse_xml, serialize_xml};
 use super::text::{TextBlock, read_client_textbox, read_style_text_prop9};
 use super::textconv::{TextHost, emu, hex3, paragraphs_xml};
 use super::xmlw::{V, XML_DECL, b, el, esc_attr, esc_text, n, no, ns, nz, s, so};
@@ -1046,7 +1046,7 @@ fn geometry_xml(sh: &OaShape<'_>, xf: Option<&Xf>) -> (String, bool) {
 // ───────────────────────────── text ─────────────────────────────
 
 /// `<a:bodyPr>` from the text properties of the FOPT.
-fn body_pr_xml(sh: &OaShape<'_>) -> String {
+fn body_pr_xml(sh: &OaShape<'_>, ts: bool) -> String {
     let props = &sh.props;
     let (anchor, anchor_ctr) = match prop(props, 0x87).unwrap_or(0) {
         1 => ("ctr", false),
@@ -1060,7 +1060,10 @@ fn body_pr_xml(sh: &OaShape<'_>) -> String {
         _ => ("t", false),
     };
     let flow = prop(props, 0x88).unwrap_or(0);
-    let vert = if flow == 1 || flow == 3 || flow == 5 {
+    let vert = if flow == 1 && !ts {
+        // msotxflTtoBA: East Asian letters stand upright (the twin of pb-texto-2)
+        s("eaVert")
+    } else if flow == 1 || flow == 3 || flow == 5 {
         s("vert")
     } else if flow == 2 {
         s("vert270")
@@ -1794,42 +1797,6 @@ fn blip_adjust_xml(sh: &OaShape<'_>, pc: &PartCtx<'_, '_>) -> String {
     out
 }
 
-/// The `<p:sp>` of the `metroBlob` of a picture, when it has a text of its own (in the shapes whose text the binary keeps the
-/// letters are masked, `____`). A text with links is left as the picture: its relationships are not in the blob.
-fn pictured_text_box(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, c_nv_pr: &str, ph: &str) -> Option<String> {
-    let root = pc.conv.rt.metro_shape(sh.props.get(0x3a9).and_then(|p| p.complex))?;
-    let body = root.first_child("p:txBody").filter(|_| root.name == "p:sp")?;
-    let text: String = body
-        .child_elements(Some("a:p"))
-        .flat_map(|p| p.child_elements(Some("a:r")))
-        .filter_map(|r| r.first_child("a:t"))
-        .flat_map(|t| &t.children)
-        .filter_map(|x| if let XNode::Text(s) = x { Some(s.as_str()) } else { None })
-        .collect();
-    if !text.chars().any(|c| c != '_' && !uo_jsnum::text::is_js_space(c)) {
-        return None;
-    }
-    let parts: String = root.child_elements(None).filter(|c| c.name != "p:nvSpPr").map(serialize_xml).collect();
-    if has_rel_attr(&parts) {
-        return None;
-    }
-    #[allow(clippy::cast_precision_loss)]
-    let len = parts.len() as f64;
-    pc.conv.text_budget -= len;
-    if pc.conv.text_budget < 0.0 {
-        return None;
-    }
-    // the prefixes the part declares besides the ones of a slide
-    let known = ["xmlns:a", "xmlns:p", "xmlns:r"];
-    let ns: String = root
-        .attrs
-        .iter()
-        .filter(|(k, _)| k.starts_with("xmlns:") && !known.contains(&k.as_str()))
-        .map(|(k, v)| format!(" {k}=\"{}\"", esc_attr(v)))
-        .collect();
-    Some(format!("<p:sp{ns}><p:nvSpPr>{c_nv_pr}<p:cNvSpPr txBox=\"1\"/>{ph}</p:nvSpPr>{parts}</p:sp>"))
-}
-
 fn truthy(v: f64) -> bool {
     v != 0.0 && !v.is_nan()
 }
@@ -1845,7 +1812,7 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
     if sh.children.is_some() {
         return group_xml(sh, pc, opts);
     }
-    let ph = placeholder_of(sh);
+    let ph = placeholder_of(sh).filter(|p| pc.conv.ts_master_subtitle || !pc.is_main_master || !matches!(p.type_, "subTitle" | "ctrTitle"));
     if ph.is_some() && opts.skip_placeholders {
         return Ok(String::new());
     }
@@ -1872,13 +1839,24 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
         return Ok(frame);
     }
 
-    // a text box PowerPoint 97 cannot show: a picture of it, with the box itself in the round-trip data
-    if pc.conv.use_round_trip
-        && !pc.conv.ts_ppt_charts
+    // a text box the binary has no properties for (columns): PowerPoint writes its picture, and the shape itself beside it
+    if !pc.conv.ts_ppt_charts
+        && pc.conv.use_round_trip
+        && ph.is_none()
         && pib.is_some()
-        && let Some(sp) = pictured_text_box(sh, pc, &c_nv_pr, &ph_xml(ph.as_ref()))
+        && let Some(root) = pc.conv.rt.metro_shape(sh.props.get(0x3a9).and_then(|p| p.complex))
+        && let Some(sp) = metro_text_box(&root)
+        && pc.conv.take_text(sp.rest.len())
     {
-        return Ok(sp);
+        // the picture has a margin around the shape, and the outline of a picture: nothing of it is the shape's
+        let sp_pr = if in_group {
+            let v = visual_parts(sh, pc, &mut xf, VisKind::Shape, in_group);
+            el("p:spPr", vec![], &(xfrm_xml(&xf, "a:xfrm", "") + &v.geom + &v.fill + &v.line + &v.effects))
+        } else {
+            sp.sp_pr
+        };
+        let nv = el("p:nvSpPr", vec![], &(c_nv_pr + "<p:cNvSpPr txBox=\"1\"/>" + &ph_xml(None)));
+        return Ok(format!("<p:sp{}>{nv}{sp_pr}{}</p:sp>", sp.ns, sp.rest));
     }
 
     // picture (PictureFrame or any shape with a pib)
@@ -1944,10 +1922,7 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
     }
     let mut tx_body = String::new();
     if let Some(bk) = &block {
-        #[allow(clippy::cast_precision_loss)]
-        let len = bk.text.len() as f64;
-        pc.conv.text_budget -= len;
-        if pc.conv.text_budget < 0.0 {
+        if !pc.conv.take_text(bk.text.len()) {
             return Err(PptError::Internal("texto convertido excede o limite (blocos repetidos demais)".to_owned()));
         }
         // round trip: formatting of the shapexml + characters of the binary (only outside
@@ -1966,7 +1941,7 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
                     let mut h: Option<&mut dyn TextHost> = Some(&mut host);
                     paragraphs_xml(bk, &pc.text, &mut h)
                 };
-                el("p:txBody", vec![], &(body_pr_xml(sh) + "<a:lstStyle/>" + &paras))
+                el("p:txBody", vec![], &(body_pr_xml(sh, pc.conv.ts_ppt_charts) + "<a:lstStyle/>" + &paras))
             }
         };
     }

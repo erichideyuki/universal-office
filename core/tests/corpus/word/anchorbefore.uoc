@@ -71,7 +71,6 @@ l 113.18 = 136.03 = DepoisHxg
 o image 385.05 92.35 445.05 112.35
 
 === ab-after-b400
-@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
 --- word/media/image1.png = ab-after-b100
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -87,7 +86,6 @@ l 111.74 = 136.52 = AncoraHxg
 l 123.26 = 136.03 = DepoisHxg
 
 === ab-body-0
-@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
 --- word/media/image1.png = ab-after-b100
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -103,7 +101,6 @@ l 111.62 = 136.52 = AncoraHxg
 o image 385.05 82.35 445.05 102.35
 
 === ab-body-10
-@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
 --- word/media/image1.png = ab-after-b100
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -118,7 +115,6 @@ o image 385.05 82.35 445.05 102.35
 l 111.62 = 136.52 = AncoraHxg
 
 === ab-c11-after-b400
-@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
 --- word/media/image1.png = ab-after-b100
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -129,7 +125,6 @@ l 111.62 = 136.52 = AncoraHxg
 --- !office = ab-after-b400
 
 === ab-c11-body-0
-@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
 --- word/media/image1.png = ab-after-b100
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -204,7 +199,6 @@ o path 479.5 82.8 479.98 137.42
 o image 385.05 94.35 445.05 114.35
 
 === ab-c14-after-b400
-@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
 --- word/media/image1.png = ab-after-b100
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -215,7 +209,6 @@ o image 385.05 94.35 445.05 114.35
 --- !office = ab-after-b400
 
 === ab-c14-body-0
-@ why engine: the picture anchored to a paragraph with space before is 10 to 20 pt lower than Word's
 --- word/media/image1.png = ab-after-b100
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1

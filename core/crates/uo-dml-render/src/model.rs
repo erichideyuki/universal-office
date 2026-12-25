@@ -223,6 +223,27 @@ pub struct RunExtras {
     /// deck's rules say `!ts_fallback_fonts` and the run has one (an `a:ea`/`a:cs` face or a language with an East Asian
     /// or complex script); the layout carries it to the measurers inside the face name ([`crate::text::encode_face`]).
     pub font_fallback: Option<Box<FontFallback>>,
+    /// The highlight and the kinds of the lines of the run (rare; read under `!SlidesRules::ts_text`).
+    pub marks: Option<Box<RunMarks>>,
+}
+
+/// What is drawn behind, under and over the letters of a run.
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct RunMarks {
+    /// `a:highlight`: the colour behind the text.
+    pub highlight: Option<CssColor>,
+    /// What the underline and the strikethrough have beyond being there.
+    pub deco: Option<Box<RunDeco>>,
+}
+
+/// The kind of the lines of a run (`a:rPr u`, `strike`, `a:uFill`).
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct RunDeco {
+    /// `u`, when it is not a single line (`sng`, `words`).
+    pub underline: Option<Box<str>>,
+    /// The colour of `a:uFill` (else the text's).
+    pub underline_color: Option<CssColor>,
+    pub double_strike: bool,
 }
 
 /// The fallback context of a run (Slides wave 5, `!SlidesRules::ts_fallback_fonts`): what PowerPoint uses for the
@@ -259,7 +280,23 @@ impl RunExtras {
         link_color: None,
         fx: None,
         font_fallback: None,
+        marks: None,
     };
+
+    /// `a:highlight`.
+    pub fn highlight(&self) -> Option<&CssColor> {
+        self.marks.as_deref().and_then(|m| m.highlight.as_ref())
+    }
+
+    /// The kinds of the lines.
+    pub fn deco(&self) -> Option<&RunDeco> {
+        self.marks.as_deref().and_then(|m| m.deco.as_deref())
+    }
+
+    /// The marks, to write one.
+    pub fn marks_mut(&mut self) -> &mut RunMarks {
+        self.marks.get_or_insert_with(Default::default)
+    }
 
     /// The text fills and effects (all absent when the box is).
     pub fn fx(&self) -> &RunFx {
@@ -348,11 +385,52 @@ pub struct ParaExtras {
     /// `rtl` of the `pPr` (inherited through the level cascade): a right-to-left paragraph (front D, measured in PowerPoint:
     /// `uo-dml-render.md` "Right-to-left paragraphs").
     pub rtl: Option<bool>,
+    /// `latinLnBrk="1"`: a line of latin text and of Hangul breaks between any two characters.
+    pub latin_ln_brk: Option<bool>,
+    /// An empty paragraph without `a:endParaRPr`: as tall as the end of the paragraph before it.
+    pub bare: Option<bool>,
+    /// What few paragraphs have.
+    pub more: Option<Box<ParaMore>>,
+}
+
+/// The rarest properties of a paragraph (read under `!SlidesRules::ts_text`).
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct ParaMore {
+    /// `a:endParaRPr`: its latin font, `""` when it names none.
+    pub end_font: Option<Box<str>>,
+    /// `a:pPr/a:defRPr`: over the level's, under the run's own (PowerPoint reads it, whatever the schema says).
+    pub own_run: Option<Box<crate::text_style::LvlRun>>,
+    /// `buAutoNum startAt`.
+    pub bullet_start_at: Option<f64>,
 }
 
 impl ParaExtras {
     /// Every field absent.
-    pub const EMPTY: ParaExtras = ParaExtras { tabs: None, ea_ln_brk: None, hanging_punct: None, font_algn: None, rtl: None };
+    pub const EMPTY: ParaExtras = ParaExtras {
+        tabs: None,
+        ea_ln_brk: None,
+        hanging_punct: None,
+        font_algn: None,
+        rtl: None,
+        latin_ln_brk: None,
+        bare: None,
+        more: None,
+    };
+
+    /// `a:endParaRPr`'s latin font.
+    pub fn end_font(&self) -> Option<&str> {
+        self.more.as_deref().and_then(|m| m.end_font.as_deref())
+    }
+
+    /// `buAutoNum startAt`.
+    pub fn start_at(&self) -> Option<f64> {
+        self.more.as_deref().and_then(|m| m.bullet_start_at)
+    }
+
+    /// The rarest properties, to write one.
+    pub fn more_mut(&mut self) -> &mut ParaMore {
+        self.more.get_or_insert_with(Default::default)
+    }
 }
 
 static EMPTY_PARA_EXTRAS: ParaExtras = ParaExtras::EMPTY;
@@ -432,6 +510,10 @@ pub struct BodyExtras {
     pub horz_overflow: Option<Box<str>>,
     /// `rtlCol`: the columns run right to left.
     pub rtl_col: Option<bool>,
+    /// `anchorCtr`: the block of text, as wide as its longest line, centred across.
+    pub anchor_ctr: Option<bool>,
+    /// `upright`: the text does not turn with the shape.
+    pub upright: Option<bool>,
 }
 
 impl BodyExtras {
@@ -448,6 +530,8 @@ impl BodyExtras {
         vert_overflow: None,
         horz_overflow: None,
         rtl_col: None,
+        anchor_ctr: None,
+        upright: None,
     };
 }
 

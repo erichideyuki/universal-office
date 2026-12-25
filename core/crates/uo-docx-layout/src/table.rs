@@ -16,6 +16,7 @@
 //! [`drop_moved`], [`is_hidden_row`], [`vertical_dir`]; `shiftItem` is
 //! [`PassItems::push_shifted`] and `shiftLine` [`PassLine::shifted`].
 
+mod borders;
 mod layout;
 mod widths;
 
@@ -160,7 +161,7 @@ pub struct RowCell {
 pub struct RowSplit {
     pub(crate) rc: Arc<RowCtx>,
     pub(crate) contents: Vec<Option<Arc<CellContent>>>,
-    pub(crate) draw_top: bool,
+    pub(crate) above: borders::Above,
 }
 
 impl RowSplit {
@@ -200,6 +201,8 @@ pub struct RowLayout {
     pub cut: OptF64,
     pub merge_fills: Option<Vec<MergeFill>>,
     pub cells: Option<Vec<RowCell>>,
+    /// the table and the cells it was painted from (collapsed borders): the borders change where a page starts or ends
+    pub(crate) rc: Option<(Arc<RowCtx>, borders::Above)>,
 }
 
 /// `TableLayout` (table.ts:252).
@@ -507,6 +510,11 @@ fn split_content_at(
             b.lines.push(moved_line(l, -cut_b));
         }
     }
+    let word = !cx.opts.ts_table_borders;
+    if word {
+        // (Word: the space after the last paragraph stays above the borders that close the cell)
+        a.height = cut_b;
+    }
     // whole nested rows on each side (the editor's cell boxes; the cut does not cross them)
     let na: Vec<NestRow> = c.nest.iter().flatten().filter(|n| n.top < cut).cloned().collect();
     let nb: Vec<NestRow> = c.nest.iter().flatten().filter(|n| n.top >= cut).map(|n| NestRow { top: n.top - cut_b, ..n.clone() }).collect();
@@ -516,7 +524,74 @@ fn split_content_at(
     if !nb.is_empty() {
         b.nest = Some(nb);
     }
+    if word {
+        cut_between_rows(cx, c, &mut a, &mut b)?;
+    }
     Ok(Some((a, b)))
+}
+
+/// A cut between two rows of a nested table: the last row above it closes with its own bottom borders, which take room, and
+/// the first one below opens the page with its own top ones, as in the body.
+fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, a: &mut CellContent, b: &mut CellContent) -> LResult<()> {
+    let mut next = next_obj(c);
+    let (Some(na), Some(nb)) = (a.nest.as_mut(), b.nest.as_mut()) else { return Ok(()) };
+    let (Some(last), Some(first)) = (na.last_mut(), nb.first_mut()) else { return Ok(()) };
+    let end = last.top + last.row.height;
+    let same_table = match (&last.row.rc, &first.row.rc) {
+        (Some((x, _)), Some((y, _))) => Arc::ptr_eq(&x.tbl, &y.tbl) && x.ri + 1 == y.ri,
+        _ => false,
+    };
+    if !same_table {
+        return Ok(());
+    }
+    if let Some(brk) = &last.row.break_border_items {
+        for i in 0..brk.len() {
+            a.items.push_shifted(brk, i, last.top, 0.0)?;
+            let o = fresh(&mut next);
+            if let Some(s) = a.items.side.last_mut() {
+                s.obj = Some(o);
+            }
+            last.items.push(o);
+        }
+    }
+    a.height = jm::max(a.height, end) + last.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.break_w());
+    let Some(open) = open_page(cx, &first.row, false)? else { return Ok(()) };
+    // the row again, with the content under it moved by what its height changes
+    let (own_items, own_lines): (FxHashSet<ObjId>, FxHashSet<ObjId>) =
+        (first.items.iter().copied().collect(), first.lines.iter().map(|l| l.obj).collect());
+    let old = std::mem::take(&mut b.items);
+    let at = first.top;
+    let more = open.height - first.row.height;
+    (first.items, first.lines) = (Vec::new(), Vec::new());
+    for src in [&open.items, &open.border_items] {
+        for i in 0..src.len() {
+            b.items.push_shifted(src, i, at, 0.0)?;
+            let o = fresh(&mut next);
+            if let Some(s) = b.items.side.last_mut() {
+                s.obj = Some(o);
+            }
+            first.items.push(o);
+        }
+    }
+    for i in 0..old.len() {
+        if !old.side.get(i).and_then(|s| s.obj).is_some_and(|o| own_items.contains(&o)) {
+            push_moved(&mut b.items, &old, i, more)?;
+        }
+    }
+    let mut lines = Vec::with_capacity(b.lines.len());
+    for l in &open.lines {
+        let o = fresh(&mut next);
+        first.lines.push(NestLine { obj: o, at: l.at.clone() });
+        lines.push(PassLine { obj: Some(o), ..l.shifted(at) });
+    }
+    lines.extend(b.lines.iter().filter(|l| !l.obj.is_some_and(|o| own_lines.contains(&o))).map(|l| moved_line(l, more)));
+    b.lines = lines;
+    *first.row = open;
+    b.height += more;
+    for n in nb.iter_mut().skip(1) {
+        n.top += more;
+    }
+    Ok(())
 }
 
 /// `splitAtNest(c, nr, [p0, p1])` (table.ts:158): above, what comes before the nested row and its
@@ -604,10 +679,12 @@ fn split_at_nest(c: &CellContent, k: usize, p0: RowLayout, p1: RowLayout) -> LRe
     nest_a.push(NestRow { top: nr.top, row: Box::new(p0.clone()), items: p0_ids, lines: p0_lines });
     let mut nest_b = vec![NestRow { top: 0.0, row: Box::new(p1.clone()), items: p1_ids, lines: p1_lines }];
     nest_b.extend(after);
+    // (the borders that close the row take room too)
+    let close = nr.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.break_w());
     let a = CellContent {
         items: a_items,
         lines: a_lines,
-        height: nr.top + p0.height,
+        height: nr.top + p0.height + close,
         paras: c.paras.clone(),
         nest: Some(nest_a),
         ..CellContent::default()
@@ -908,6 +985,41 @@ pub fn at_page_top(row: &RowLayout) -> LResult<Option<RowLayout>> {
         own_top_borders: None,
         ..row.clone()
     }))
+}
+
+/// The row as the first of a page (record "Tables against Word: borders"): only its own top border, also over the merged
+/// cells that go on, and the top band as high as that border (`cut`: the frozen TS, only when the row then fits). `None` = the
+/// row itself.
+pub fn open_page(cx: &mut Cx<'_, '_>, row: &RowLayout, cut: bool) -> LResult<Option<RowLayout>> {
+    if row.rc.is_none() {
+        return if cut { at_page_top(row) } else { Ok(None) };
+    }
+    layout::open_row(cx, row, borders::Above::Page)
+}
+
+/// The row as the first under the repeated header rows of a page. `None` = the row itself.
+pub fn open_under_header(cx: &mut Cx<'_, '_>, row: &RowLayout) -> LResult<Option<RowLayout>> {
+    layout::open_row(cx, row, borders::Above::Header)
+}
+
+impl RowLayout {
+    /// The widths of the table's columns (with collapsed borders).
+    pub(crate) fn grid(&self) -> Option<Vec<f64>> {
+        let (rc, _) = self.rc.as_ref()?;
+        let x = &rc.tbl.grid_x;
+        Some(x.iter().skip(1).zip(x).map(|(b, a)| b - a).collect())
+    }
+}
+
+/// The height of a row's top band on its page: the shading of its cells starts under it.
+pub(crate) fn top_band(row: &RowLayout, cut: f64) -> f64 {
+    row.rc.as_ref().map_or(0.0, |(rc, _)| rc.band_top - cut)
+}
+
+/// The row `by` twips higher: the text of a merged cell that goes on from another page needs the room. Its borders and the
+/// shading of its cells go down with it.
+pub fn grow_row(cx: &mut Cx<'_, '_>, row: &RowLayout, by: f64) -> LResult<Option<RowLayout>> {
+    layout::grow_row(cx, row, by)
 }
 
 /// `dropMoved(row, moved)` (table.ts:1375): the row without the merge objects already written in

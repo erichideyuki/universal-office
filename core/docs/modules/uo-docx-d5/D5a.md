@@ -429,3 +429,14 @@ The element this record left to the shell is now built on the port: `src/compare
 `encode_view`, `ViewError`, `VIEW_MAGIC`/`VIEW_VERSION`) encodes the `DocDiff` and both final views for `<universal-write-diff>`,
 shipped as `uo-compare.wasm` (uo-wasm feature `compare`), the C ABI `uo_docx_compare` and C# `DocxCompare`. The diff code is
 unchanged (the parity replay above still passes). Record: `core/docs/modules/uo-bindings.md`, "Diff on Rust (as built)".
+
+## What the TS lost (2026-12-24)
+
+`HtmlOptions::ts_losses` and `MarkdownOptions::ts_losses` (the replays of the captures) keep the losses; by default:
+
+- the text of text boxes and of the drawings of a group is exported: in HTML where the box is, in Markdown as a quote after the
+  paragraph (in place in a cell and in a list item);
+- a list that starts at a deeper level than a later item goes on in HTML (the TS dropped the rest), and an item between two levels has
+  a list of its own;
+- a table inside a cell is an HTML table in the Markdown cell;
+- the characters of a note are escaped once in HTML.

@@ -78,7 +78,7 @@ function synthetic() {
 /** The capture's facets of one document through a handle. */
 function facets(doc) {
   const out = new Map();
-  const text = (f, o) => dec.decode(doc.export(f, o));
+  const text = (f, o) => dec.decode(doc.export(f, { ...o, tsLosses: true }));
   out.set('html', digest(text('html')));
   out.set('html-frag', digest(text('html', { fullDocument: false, images: 'omit' })));
   out.set('html-title', digest(text('html', { title: 'T <&> "x"' })));

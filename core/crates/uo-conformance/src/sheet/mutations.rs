@@ -40,8 +40,9 @@ const CHANGES: &[(&str, &str, &str, &str, &str)] = &[
     ("print", "fonts-cal", "xl/styles.xml", "<font><b/><sz", "<font><sz"),
     ("print", "fonts-cal", "xl/styles.xml", "<font><i/><sz", "<font><sz"),
     ("print", "fonts-cal", "xl/styles.xml", "FFFFFF00", "FF0000FF"),
-    ("print", "fonts-cal", "xl/styles.xml", "<left style=\"thin\"><color indexed=\"64\"/></left>", "<left/>"),
-    ("print", "fonts-cal", "xl/styles.xml", "<left style=\"thin\">", "<left style=\"thick\">"),
+    // (the left border of that cell lies under the frame of the page)
+    ("print", "fonts-cal", "xl/styles.xml", "<right style=\"thin\"><color indexed=\"64\"/></right>", "<right/>"),
+    ("print", "fonts-cal", "xl/styles.xml", "<right style=\"thin\">", "<right style=\"thick\">"),
     ("print", "gridlines", "xl/worksheets/sheet1.xml", "gridLines=\"1\"", "gridLines=\"0\""),
     ("print", "default", "xl/worksheets/sheet1.xml", "</sheetData>", "</sheetData><printOptions gridLines=\"1\"/>"),
     // a page the printer scaled

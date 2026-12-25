@@ -1,4 +1,5 @@
-//! docx-core `odf/index.ts`: `readOdt`, an OpenDocument Text (`.odt`) read into the [`Document`].
+//! docx-core `odf/index.ts`: `readOdt`, an OpenDocument Text (`.odt`) read into the [`Document`], as 0.9 read it. Kept for the
+//! replays of the TS captures: the product reads by conversion (`super::to_docx`).
 //!
 //! The container is the uo-opc package (lazy parts, `Package::verify` for the TS's "every entry is
 //! inflated at load"), the XML the `docx-core` reader preset of uo-opc ([`crate::read::DOCX`]):
@@ -989,7 +990,7 @@ fn build_grid_cols(col_widths: &[Option<f64>], total_cols: f64) -> Result<Vec<f6
 /// `decodeBase64(b64)`: `atob(b64)` as bytes (the forgiving base64 of the Infra standard, with the
 /// checks of Node's `atob`): no `=` but at the end (two at most, and only when the length is a
 /// multiple of 4), no remainder of 1.
-fn decode_base64(b64: &str) -> Result<Vec<u8>, DocxError> {
+pub(crate) fn decode_base64(b64: &str) -> Result<Vec<u8>, DocxError> {
     const BAD: DocxError = DocxError::Corrupt("image data is not valid base64");
     let mut vals: Vec<u8> = Vec::with_capacity(b64.len());
     let mut equals = 0usize;

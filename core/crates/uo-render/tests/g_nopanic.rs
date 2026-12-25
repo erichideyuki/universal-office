@@ -165,7 +165,7 @@ fn geom_hostile() {
             rot: if r.below(2) == 0 { OptF64::NONE } else { OptF64::some(xf.rot) },
             fill_alpha: OptF64::NONE,
             line_alpha: OptF64::NONE,
-            eval: GeomEval::Compact,
+            eval: if r.below(2) == 0 { GeomEval::Compact } else { GeomEval::Office },
         };
         for unit in [LineUnit::CanvasTwips, LineUnit::PdfPoints] {
             black_box(geom::shape_parts(unit, &sg, &res, [x, y, w, h], (r.below(2) == 0).then_some([x, y, w, h])));

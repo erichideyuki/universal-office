@@ -14,7 +14,8 @@ use uo_text::bidi::{
     line_visual_to_logical, resolve_str, resolve_utf16, visual_runs, visual_to_logical,
 };
 
-const PRESETS: [BidiRules; 4] = [BidiRules::UAX9, BidiRules::WORD, BidiRules::POWERPOINT, BidiRules::EXCEL];
+const PRESETS: [BidiRules; 5] =
+    [BidiRules::UAX9, BidiRules::WORD, BidiRules::POWERPOINT, BidiRules::POWERPOINT_LANGUAGES, BidiRules::EXCEL];
 
 const POOL: [u16; 44] = [
     0x61, 0x41, 0x20, 0x09, 0x5D0, 0x5D1, 0x627, 0x628, 0x31, 0x660, 0x6F1, 0x2B, 0x2D, 0x23, 0x25, 0x2C, 0x2E, 0x3A, 0x300, 0x5B0, 0xAD,

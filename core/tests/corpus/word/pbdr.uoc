@@ -137,7 +137,6 @@ o path 114.74 285.53 115.7 302.09
 o path 515.74 = 516.7 =
 
 === pbdr-group-a120
-@ why engine: the corners of the paragraph borders: Word ends the inner line of a double border at the inner corner, and starts a side border at the top of the one above it
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

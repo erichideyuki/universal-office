@@ -226,8 +226,11 @@ pub fn custom_guides<'a>(av: &[GuideDef<'a>], gd: &[GuideDef<'a>], w: f64, h: f6
 
 /// The ellipse arc and the end point of an `arcTo` that continues from the point `(cx, cy)`, once
 /// the guard has passed (`st` and `sw` in radians).
-fn arc_core(cx: f64, cy: f64, rx: f64, ry: f64, st: f64, sw: f64) -> (PathSeg, f64, f64) {
-    let param = |a: f64| math::atan2(rx * math::sin(a), ry * math::cos(a));
+///
+/// `own`: the radii in the coordinate system of the path, where the angles are measured: a path drawn in a square and
+/// stretched to the shape (`cloud`, `cloudCallout`) keeps the angles of the square (corpus word/txgeom, presetfill).
+fn arc_core(cx: f64, cy: f64, [rx, ry]: [f64; 2], own: [f64; 2], st: f64, sw: f64) -> (PathSeg, f64, f64) {
+    let param = |a: f64| math::atan2(own[0] * math::sin(a), own[1] * math::cos(a));
     let p0 = param(st);
     let mut p1 = param(st + sw);
     if math::abs(sw) >= 2.0 * PI - 1e-9 {
@@ -255,7 +258,7 @@ pub fn arc_to_seg(cx: f64, cy: f64, rx: f64, ry: f64, st_ang: f64, sw_ang: f64) 
     if rx <= 0.0 || ry <= 0.0 || sw == 0.0 {
         return None;
     }
-    Some(arc_core(cx, cy, rx, ry, st, sw))
+    Some(arc_core(cx, cy, [rx, ry], [rx, ry], st, sw))
 }
 
 /// The evaluated guides of the preset `name` in a `w x h` rectangle (the built-ins, the adjust
@@ -297,11 +300,10 @@ pub struct PresetGeometry {
 /// values (`adj`, by name in `adj_names` or in the order of the `avLst`). `None` = no
 /// definition.
 pub fn eval_preset(name: &str, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>) -> Option<PresetGeometry> {
-    eval_preset_with(name, w, h, adj, adj_names, true)
+    eval_preset_with(name, w, h, adj, adj_names, false)
 }
 
-/// [`eval_preset`]; `ts`: the angles of an arc are read after the path is scaled to the rectangle, as the TS did. Office reads
-/// them in the path's own units (the cloud of `slides/draw/presets-1`).
+/// [`eval_preset`]; `ts`: the angles of every arc are measured in the rectangle, as 0.9 did (only for its replays).
 pub(super) fn eval_preset_with(
     name: &str,
     w: f64,
@@ -360,18 +362,15 @@ pub(super) fn eval_preset_with(
                     // it sits at angle stAng, sweeping swAng
                     let rx = arg(0) * sx;
                     let ry = arg(1) * sy;
+                    // (at whole quarters both ellipses have the same angles)
+                    let quarters = [arg(2), arg(3)].iter().all(|a| math::rem(*a, 5_400_000.0) == 0.0);
+                    let own = if ts || quarters { [rx, ry] } else { [arg(0), arg(1)] };
                     let st = arg(2) * DEG;
                     let sw = arg(3) * DEG;
                     if rx <= 0.0 || ry <= 0.0 || sw == 0.0 {
                         continue;
                     }
-                    let (seg, x, y) = if ts {
-                        arc_core(cx, cy, rx, ry, st, sw)
-                    } else {
-                        let (seg, x, y) = arc_core(cx / sx, cy / sy, arg(0), arg(1), st, sw);
-                        let PathSeg::E { cx: ex, cy: ey, a0, a1, ccw, .. } = seg else { continue };
-                        (PathSeg::E { cx: ex * sx, cy: ey * sy, rx, ry, a0, a1, ccw }, x * sx, y * sy)
-                    };
+                    let (seg, x, y) = arc_core(cx, cy, [rx, ry], own, st, sw);
                     out.subs.push(seg);
                     cx = x;
                     cy = y;

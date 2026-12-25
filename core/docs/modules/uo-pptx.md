@@ -1297,10 +1297,25 @@ The export modules grow by what `uo-fonts-shape.md` measured for a module that c
 in uo-write); the viewers do not link harfrust. All four validate against the Safari 15 feature set (`wasm-tools validate
 --features=-all,wasm1,mutable-global,saturating-float-to-int,sign-extension,reference-types,multi-value,bulk-memory`).
 
-## Text boxes a `.ppt` keeps as a picture (2026-12-24)
+## `.ppt`: what PowerPoint reads and the TS did not (2026-12-24)
 
-A text box with something PowerPoint 97 cannot show (columns, other runs) is saved as a picture whose `metroBlob` holds the box,
-with its real text (the text of other blobs is masked, `____`). PowerPoint opens the box, and so does `pictured_text_box`
-(`ppt/shapeconv.rs`); `ConvertOptions::ts_strict` keeps the picture. A box with links stays a picture: the blob has no
-relationships. Corpus: `slides/ppt/pb-texto-2` page 5, `slides/ppt/showcase_animado` page 3. A slide background with `a:noFill`
-is the white page, not the background of the layout (`b1a/0067`).
+Measured with the twins of `core/tests/corpus/files/ppt.uoc`; off in `ConvertOptions::ts_strict`.
+
+- A text box in columns has no properties in the binary: PowerPoint writes its picture and, in the `metroBlob`, the shape itself
+  with its text. The converter gives the shape (its `p:spPr` and `p:txBody` as they are); the picture has a margin around it.
+  Its `p:style` and the prefixes it declares come along; masked text (`____`) and a box with relationships leave the picture.
+- `txflTextFlow` 1 (msotxflTtoBA) is `vert="eaVert"`; 3 and 5 stay `vert`.
+
+## Placeholders a slide matches (2026-12, corpus `slides/text` `holder`, `holder-idx`)
+
+`!SlidesRules::ts_text`: a slide's placeholder belongs to the one of the layout with the same `idx` (0 when absent); the type
+does not decide, and the one of the layout is what the styles are chosen by. A date, footer or number without a partner stands at
+the corner of the slide, one line, not wrapped. Any other one without a partner and without a frame of its own is not
+drawn. `anchorCtr` and `upright` are inherited as the insets are.
+
+## The subtitle of a `.ppt` master (2026-12) — `ConvertOptions::ts_master_subtitle`
+
+A main master has no subtitle placeholder in PowerPoint. LibreOffice writes one;
+PowerPoint takes it for a shape of the master and prints its text on every slide.
+
+A slide background with `a:noFill` is the white page, not the background of the layout (`b1a/0067`; `SlidesRules::ts_gradients`).

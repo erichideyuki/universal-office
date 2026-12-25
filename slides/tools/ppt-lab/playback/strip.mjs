@@ -4,7 +4,7 @@
 //
 // Uso: node tools/ppt-lab/playback/strip.mjs <deck> <k0> <k1> [n=6] [--ext ppt] [--strict] [--crop x,y,w,h]
 import { spawnSync } from 'node:child_process';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { probe, probeColor, scaleArgs } from './frames.mjs';
@@ -17,6 +17,10 @@ const ext = flag('ext') ?? 'pptx';
 const crop = flag('crop');
 const [deck, k0s, k1s, ns = '6'] = argv;
 const dir = join(here, '..', 'results', 'playback', deck, ext);
+if (!existsSync(join(dir, 'compare.json')) || !existsSync(join(dir, 'ppt.mp4'))) {
+  console.error(`${dir}: no film of PowerPoint. run-playback.mjs makes it again (PowerPoint); what the films measured is in core/tests/corpus/playback`);
+  process.exit(1);
+}
 const cmp = JSON.parse(readFileSync(join(dir, 'compare.json'), 'utf8'));
 const k0 = Number(k0s), k1 = Number(k1s), n = Number(ns);
 const ks = Array.from({ length: n }, (_, i) => Math.round(k0 + ((k1 - k0) * i) / Math.max(1, n - 1)));

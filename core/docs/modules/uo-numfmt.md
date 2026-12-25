@@ -163,3 +163,9 @@ format limit.
 
 Not run. Opus verifier for the calc consumer is part of the plan (§4.1); the cheap checks it would
 repeat are the three commands above.
+
+## General in a narrow column (2026-12, the conformance corpus)
+
+The places left for decimals are counted from the integer digits of the number itself, not of the rounded one: 9.5168879 in 8
+characters is `9,516888`, and 99.97386 keeps its five decimals (Excel; the TS lost one). The nine captured cases are accepted
+by name in `tests/parity.rs` (`ROUNDS_UP`).

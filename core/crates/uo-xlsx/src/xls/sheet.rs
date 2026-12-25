@@ -12,10 +12,11 @@ use uo_jsnum::conv::to_int32;
 
 use super::XlsError;
 use super::biff::{Codepage, FormatRun, Rd, Records, RichString, read_chars, read_xl_string, rt};
-use super::cf::{CondFormatOut, apply_cf_ex, read_cf, read_cf12, read_cond_fmt};
+use super::cf::{CondFormatOut, apply_cf_ex, extended_cf, read_cf, read_cf12, read_cond_fmt};
 use super::dv::read_dv;
+use super::filter::{FilterColumn, more_criteria, read_auto_filter, read_auto_filter12};
 use super::formula::{FormulaContext, decompile_into};
-use super::globals::XlsGlobals;
+use super::globals::{XlsGlobals, extern_name5, extern_sheet5};
 use super::xmlw::{cell_ref, col_name, push_i, push_u, xml_text};
 
 /// Last row/column of the .xlsx grid (references past them are dropped).
@@ -138,9 +139,9 @@ impl Cells {
         let (a, b) = (c.off as usize, (c.off + c.len) as usize);
         let xml = self.arena.get(a..b).unwrap_or("");
         if let Some(fx) = self.patches.get(&u32::try_from(i).unwrap_or(u32::MAX)) {
-            // `acc.xml[i].replace('><v>', `>${fx}<v>`)` when the fragment has no `<f` yet
+            // before the `<v>`, when the fragment has no `<f` yet
             if !xml.contains("<f")
-                && let Some(k) = xml.find("><v>")
+                && let Some(k) = xml.find("><v")
             {
                 out.push_str(&xml[..=k]);
                 out.push_str(fx);
@@ -218,6 +219,8 @@ pub struct ColInfo {
     pub width: u32,
     pub xf: u32,
     pub hidden: bool,
+    /// fUserSet: the width is not the default one of the sheet.
+    pub user_set: bool,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -256,6 +259,16 @@ pub struct ObjInfo {
     pub chart: Option<(usize, usize)>,
 }
 
+/// A split that is not frozen (PANE without fFrozen): twips from the left and the top, the first cell and the pane in use.
+#[derive(Clone, Copy, Debug)]
+pub struct Split {
+    pub x: u32,
+    pub y: u32,
+    pub top: u32,
+    pub left: u32,
+    pub active: u8,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct Frozen {
     pub x: u32,
@@ -289,6 +302,7 @@ pub struct XlsSheet {
     pub selected: bool,
     pub zoom: Option<u32>,
     pub frozen: Option<Frozen>,
+    pub split: Option<Split>,
     pub hyperlinks: Vec<HyperlinkInfo>,
     pub notes: Vec<NoteInfo>,
     pub objs: Vec<ObjInfo>,
@@ -297,6 +311,8 @@ pub struct XlsSheet {
     pub chart_records: Option<(usize, usize)>,
     pub has_auto_filter: bool,
     pub auto_filter: Option<Rect>,
+    /// The criteria of the columns of the AutoFilter.
+    pub filter_columns: Vec<FilterColumn>,
     pub data_validations: Vec<String>,
     pub cond_formats: Vec<CondFormatOut>,
     pub calc: Option<CalcOpts>,
@@ -375,7 +391,6 @@ struct Pending {
 /// The state of the reading of one sheet.
 struct Reader<'g, 'a> {
     g: &'g XlsGlobals,
-    b8: bool,
     sh: XlsSheet,
     fctx: FormulaContext<'g>,
     shared: HashMap<(u32, u32), SharedF>,
@@ -487,9 +502,6 @@ impl<'g, 'a> Reader<'g, 'a> {
     /// `false` = `""`.
     fn f_xml(&mut self, row: u32, col: u32, exp_key: Option<(u32, u32)>, r: Option<&Rd<'_>>) -> bool {
         self.fx.clear();
-        if !self.b8 {
-            return false;
-        }
         let ok: bool;
         if let Some(key) = exp_key {
             let Some(s) = self.shared.get(&key) else { return false };
@@ -577,8 +589,11 @@ impl<'g, 'a> Reader<'g, 'a> {
         self.cell_head(&mut h, row, col, xf);
         h.push_str(" t=\"str\">");
         h.push_str(&fx);
-        h.push_str("<v>");
-        xml_text(&mut h, text.unwrap_or(""));
+        let text_v = text.unwrap_or("");
+        // the white space at the ends is part of the value
+        let edges = text_v.starts_with([' ', '\t', '\n', '\r']) || text_v.ends_with([' ', '\t', '\n', '\r']);
+        h.push_str(if edges { "<v xml:space=\"preserve\">" } else { "<v>" });
+        xml_text(&mut h, text_v);
         h.push_str("</v></c>");
         self.sh.cells.arena = h;
         self.sh.cells.end(st, row, col, xf)?;
@@ -637,6 +652,7 @@ pub fn read_sheet(
         selected: false,
         zoom: None,
         frozen: None,
+        split: None,
         hyperlinks: Vec::new(),
         notes: Vec::new(),
         objs: Vec::new(),
@@ -644,13 +660,13 @@ pub fn read_sheet(
         chart_records: None,
         has_auto_filter: false,
         auto_filter: None,
+        filter_columns: Vec::new(),
         data_validations: Vec::new(),
         cond_formats: Vec::new(),
         calc: None,
     };
     let mut rd = Reader {
         g,
-        b8,
         sh,
         fctx: FormulaContext::new(g),
         shared: HashMap::new(),
@@ -674,6 +690,7 @@ pub fn read_sheet(
     let mut cf_priority = 0u32;
     let mut last_link: Option<usize> = None;
     let mut last_note5: Option<usize> = None;
+    let mut own_ext5 = false;
     let mut depth = 0u32;
     let mut chart_open: Option<usize> = None; // the OBJ whose nested chart is being read
     let mut chart_end = chart_start;
@@ -806,8 +823,7 @@ pub fn read_sheet(
                     continue;
                 }
                 // ptgExp (shared/array) or ptgTbl (data table) → the master cell
-                let exp_key =
-                    if b8 && (r.u8(22) == 0x01 || r.u8(22) == 0x02) { Some((u32::from(r.u16(23)), u32::from(r.u16(25)))) } else { None };
+                let exp_key = if r.u8(22) == 0x01 || r.u8(22) == 0x02 { Some((u32::from(r.u16(23)), u32::from(r.u16(25)))) } else { None };
                 last_formula = Some((row, col));
                 let has_fx = rd.f_xml(row, col, exp_key, Some(&r));
                 // fAlwaysCalc (ca): Excel recalculates the cell on open
@@ -867,9 +883,6 @@ pub fn read_sheet(
             ITERATION_RT => rd.sh.calc.get_or_insert_with(CalcOpts::default).iterate = Some(r.u16(0) != 0),
             DELTA_RT => rd.sh.calc.get_or_insert_with(CalcOpts::default).delta = Some(r.f64(0)),
             TABLE_RT => {
-                if !b8 {
-                    continue;
-                }
                 // RefU of the interior + flags + input cells ([MS-XLS] Table)
                 let (r1, r2, c1, c2) = (u32::from(r.u16(0)), u32::from(r.u16(2)), u32::from(r.u8(4)), u32::from(r.u8(5)));
                 let fl = r.u16(6);
@@ -912,10 +925,16 @@ pub fn read_sheet(
                     }
                 }
             }
-            rt::SHRFMLA | rt::ARRAY => {
-                if !b8 {
-                    continue;
+            rt::EXTERNSHEET if !b8 => {
+                // the sheet has its own list
+                if !own_ext5 {
+                    rd.fctx.ext5.clear();
+                    own_ext5 = true;
                 }
+                rd.fctx.ext5.push(extern_sheet5(&r));
+            }
+            rt::EXTERNNAME if !b8 && own_ext5 => extern_name5(&r, &cp, &mut rd.fctx.ext5),
+            rt::SHRFMLA | rt::ARRAY => {
                 // RefU (rwFirst, rwLast u16; colFirst, colLast u8) + … + cce + rgce
                 let (r1, r2, c1, c2) = (u32::from(r.u16(0)), u32::from(r.u16(2)), u32::from(r.u8(4)), u32::from(r.u8(5)));
                 let array = rec.ty == rt::ARRAY;
@@ -998,6 +1017,7 @@ pub fn read_sheet(
                     width: u32::from(r.u16(4)),
                     xf: u32::from(r.u16(6)),
                     hidden: r.u16(8) & 1 != 0,
+                    user_set: r.u16(8) & 2 != 0,
                 });
             }
             rt::MERGECELLS => {
@@ -1048,6 +1068,14 @@ pub fn read_sheet(
                         y: u32::from(r.u16(2)),
                         top: u32::from(r.u16(4)),
                         left: u32::from(r.u16(6)),
+                    });
+                } else if r.u16(0) > 0 || r.u16(2) > 0 {
+                    rd.sh.split = Some(Split {
+                        x: u32::from(r.u16(0)),
+                        y: u32::from(r.u16(2)),
+                        top: u32::from(r.u16(4)),
+                        left: u32::from(r.u16(6)),
+                        active: r.u8(8),
                     });
                 }
             }
@@ -1212,6 +1240,10 @@ pub fn read_sheet(
             }
             rt::CFEX => {
                 if b8 {
+                    // fIsCF12: the CF12 that follows is a rule of an old CONDFMT
+                    if let Some((nid, true)) = extended_cf(&r) {
+                        cur_cf = cf_by_nid.iter().rev().find(|(k, _)| *k == nid).map(|x| x.1);
+                    }
                     apply_cf_ex(g, &r, dxfs, &mut rd.sh.cond_formats, &cf_by_nid);
                 }
             }
@@ -1226,6 +1258,9 @@ pub fn read_sheet(
                 }
             }
             rt::AUTOFILTERINFO => rd.sh.has_auto_filter = true,
+            rt::AUTOFILTER => rd.sh.filter_columns.extend(read_auto_filter(&r, b8, &cp)),
+            rt::AUTOFILTER12 => read_auto_filter12(&r, &mut rd.sh.filter_columns),
+            rt::CONTINUEFRT12 => more_criteria(&r, &cp, &mut rd.sh.filter_columns),
             rt::MSODRAWING => rd.add_drawing(&rec.data),
             _ => {}
         }

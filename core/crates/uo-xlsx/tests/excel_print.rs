@@ -27,13 +27,7 @@ const DECLARED: &[(&str, &str)] = &[
     ("overflow", "font: Aptos Narrow substituted; overflowing right/centred texts move"),
     ("hf-styles", "Excel writes \"a&B\" for \"a&&b\"; Aptos Narrow bold italic substituted"),
     ("hf-codes", "Arial bold 14 header: GDI ascent from VDMX (+6 dots)"),
-    ("numbers-hash", "General numbers in narrow columns: Excel shortens the decimals before ####"),
-    ("s-smoke", "#### fill: Excel's position of the hashes"),
-    (
-        "s-showcase",
-        "cells: booleans and errors centred by Excel, date/time texts 2-6 pt off; wrapped text in a merged cell (its charts print)",
-    ),
-    ("s-gaps-smoke", "rich-text runs are painted as one run (sizes of the runs, the row fit)"),
+    ("s-showcase", "Aptos Narrow has no metric twin: right and centred texts move"),
     ("cal-calibri16", "a 55.7-character column of a 16 pt Normal font: 6 dots of column fraction"),
     ("s-demo", "accounting format: GDI advances of the padded number (0.56 pt)"),
 ];
@@ -262,20 +256,12 @@ const DECLARED_DR: &[(&str, &str)] = &[
         "dr-pic-offsets",
         "an offset past its cell: Excel prints a 0.02 pt sliver of the first pixel column, we print nothing; a 10 px high picture is resampled by Excel to 48 x 20 px",
     ),
-    (
-        "dr-widths",
-        "cells: General numbers in a 0.5-character column (Excel's #### and shortened numbers, the print oracle's numbers-hash class)",
-    ),
     ("dr-crop-rot", "a cropped picture: Excel embeds the cropped pixels in the box, we place the whole picture clipped to it"),
     (
         "dr-shapes",
         "shadows: Excel rasterizes the shadow of the shape and of its text at its resolution; ours is one colour image + soft mask",
     ),
-    (
-        "dr-hf-text-image",
-        "a header/footer section with text and a picture: Excel lays the picture inline (16 dots in, the text after it); we place it at the section edge",
-    ),
-    ("dr-rich", "cells: rich-text runs print as one run of the cell's font (the print oracle's s-gaps-smoke class)"),
+    ("dr-rich", "cells: in a row made higher by another size the texts of a rich cell are 1.3 to 2.2 pt too high"),
 ];
 
 /// The differences of a drawings case (empty = equal): pages, the cell runs (each Excel run a Rust run explains, or one

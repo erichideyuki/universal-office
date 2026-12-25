@@ -13,7 +13,7 @@ use crate::baseline::{self, Count, Expected, is_group};
 use crate::{Outcome, corpus};
 
 /// The areas of the corpus (its directories) and what each one runs.
-pub const AREAS: [&str; 5] = ["word", "slides", "sheet", "calc", "files"];
+pub const AREAS: [&str; 6] = ["word", "slides", "playback", "sheet", "calc", "files"];
 
 /// The engines with their fonts, made on first use and shared by the threads.
 #[derive(Default)]
@@ -31,6 +31,7 @@ impl Engines {
         match area {
             "word" => self.word.get_or_init(crate::word::Word::new).check(case),
             "slides" => self.slides.get_or_init(crate::slides::Slides::default).check(case),
+            "playback" => crate::playback::Playback.check(case),
             "sheet" => self.sheet.get_or_init(crate::sheet::Sheet::default).check(case),
             "calc" => self.calc.get_or_init(crate::calc::Calc::default).check(case),
             "files" => self.files.get_or_init(crate::files::Files::default).check(case),
@@ -170,6 +171,7 @@ fn check_all(cases: &[(&'static str, String, Case)]) -> Vec<(Outcome, u128)> {
     let results: Vec<OnceLock<(Outcome, u128)>> = cases.iter().map(|_| OnceLock::new()).collect();
     let work = || {
         while let Some((i, (area, _, case))) = Some(next.fetch_add(1, Ordering::Relaxed)).and_then(|i| Some((i, cases.get(i)?))) {
+            crate::begin(&case.name);
             let t = Instant::now();
             let failed = |key: &str, note| Outcome { off: vec![(key.to_owned(), 1.0)], note, in_part: false };
             let out = match catch_unwind(AssertUnwindSafe(|| engines.check(area, case))) {

@@ -23,24 +23,22 @@ use super::print_setup::{PT_BR_DEFAULT_MARGINS, Rect, Setup, paper_dots, read_se
 use super::{ExportError, PdfOptions};
 use crate::book::Book;
 use crate::view::drawing::{Drawings, PrintPlaced};
+use print_cells::{Crossed, Layers, PageCells, Paint};
+use print_text::FontCache;
 
 #[path = "print_draw.rs"]
 mod draw;
-use crate::read::model::{BorderEdge, Font, Styles};
+#[path = "print_cells.rs"]
+mod print_cells;
+#[path = "print_text.rs"]
+mod print_text;
+use crate::read::model::{Font, Styles};
 
 /// The underline and the strike of a text item `w` points wide.
-fn decorations(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, t: &TextItem, color: &PdfColor, w: f64) {
-    if t.underline > 0 || t.strike {
-        let th = t.size_pt / 18.0;
-        if t.underline > 0 {
-            page.line(t.x * PT, t.base * PT + th * 2.0, t.x * PT + w, t.base * PT + th * 2.0, color, th, &[]);
-        }
-        if t.underline == 2 {
-            page.line(t.x * PT, t.base * PT + th * 4.0, t.x * PT + w, t.base * PT + th * 4.0, color, th, &[]);
-        }
-        if t.strike {
-            page.line(t.x * PT, t.base * PT - t.size_pt * 0.3, t.x * PT + w, t.base * PT - t.size_pt * 0.3, color, th, &[]);
-        }
+fn decorations(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, fonts: &Fonts, t: &TextItem, color: &PdfColor, w: f64) {
+    for (down, th) in print_text::decorations(fonts, t) {
+        let y = t.base * PT + down;
+        page.line(t.x * PT, y, t.x * PT + w, y, color, th, &[]);
     }
 }
 
@@ -313,13 +311,31 @@ struct SheetPlan {
     rtl: bool,
 }
 
+/// The screen pixels an accounting underline takes under the text of a row: four times its thickness for a double one
+/// (measured with 8 to 24 pt, `sheet/cells/cell-kinds`); half as much is taken for a single one.
+fn accounting_px(f: Option<&Font>, size: f64) -> f64 {
+    let thick = math::max(1.0, math::round(f64::from(crate::grid::ppem_of(size)) / 16.0));
+    match f.and_then(|f| f.underline_style) {
+        Some("doubleAccounting") => 4.0 * thick,
+        Some("singleAccounting") => 2.0 * thick,
+        _ => 0.0,
+    }
+}
+
+type RunFont = (Option<String>, Option<f64>, bool, bool, Option<&'static str>);
+
 /// The row facts of a sheet: `(row0 → meta)` and the fonts of each row's cells (for the auto height).
 struct RowFacts {
     metas: Vec<(u32, uo_calc::store::RowMeta)>,
     /// Rows (1-based) whose cells use other fonts than the Normal one: the `fonts[]` ids.
     fonts: HashMap<u32, Vec<usize>>,
+    /// The fonts of the runs of the rich texts of a row, and of the raised and lowered texts: family, size, bold, italic,
+    /// superscript or subscript.
+    runs: HashMap<u32, Vec<RunFont>>,
     /// Rows with a wrapped text (their auto height is the saved `ht`).
     wrapped: std::collections::HashSet<u32>,
+    /// The automatic heights of the screen (px), which the print scales.
+    fit: crate::grid::RowFit,
 }
 
 struct SheetGeom {
@@ -375,22 +391,25 @@ impl SheetGeom {
         {
             return self.ht_dots(ht, normal);
         }
+        let least = self.ws_default_custom.map_or(0.0, |ht| self.ht_dots(ht, normal));
         // an automatic row: Excel fits it on the SCREEN (the largest font's row in px, the grid table) and prints that
         // height scaled like a custom one (measured: a Calibri 20 cell in an Aptos Narrow 11 sheet prints 35 px ->
         // floor(35 * 127 / 20) = 222 dots)
-        let mut px = self.row_s;
+        let mut px = facts.fit.heights.get(r).unwrap_or(self.row_s);
+        // the families of a workbook without a theme are not those the fit read
         if let Some(ids) = facts.fonts.get(&r) {
             for &id in ids {
                 let f: Option<&Font> = styles.fonts.get(id);
                 let fam = self.families.get(id).and_then(Option::as_deref).unwrap_or(&self.normal_name);
                 let size = f.and_then(|f| f.size).unwrap_or(self.normal_size);
-                px = math::max(px, f64::from(crate::grid::excel_row_px(Some(fam), size, f.is_some_and(|f| f.bold))));
+                let under = accounting_px(f, size);
+                px = math::max(px, f64::from(crate::grid::excel_row_px(Some(fam), size, f.is_some_and(|f| f.bold))) + under);
             }
         }
         if px == self.row_s {
-            return normal.p().row();
+            return math::max(least, normal.p().row());
         }
-        math::floor(px * normal.p().row() / self.row_s + 1e-9)
+        math::max(least, math::floor(px * normal.p().row() / self.row_s + 1e-9))
     }
 
     /// Whether row `r` has a fixed height (custom, or the sheet's custom default), and the printed height and descent
@@ -410,8 +429,17 @@ impl SheetGeom {
                 let size = f.and_then(|f| f.size).unwrap_or(self.normal_size);
                 let rf = resolve(fonts, fam, f.is_some_and(|f| f.bold), f.is_some_and(|f| f.italic), size, zoom);
                 h = math::max(h, rf.p().row());
-                d = math::max(d, rf.p().descent());
+                let under = math::max(0.0, accounting_px(f, size) * n.p().row() / self.row_s - 3.0);
+                d = math::max(d, rf.p().descent() + under);
             }
+        }
+        for (fam, size, bold, italic, va) in facts.runs.get(&r).into_iter().flatten() {
+            let fam = fam.as_deref().unwrap_or(&self.normal_name);
+            let rf = resolve(fonts, fam, *bold, *italic, size.unwrap_or(self.normal_size), zoom);
+            // a raised or lowered text takes a quarter of its size more under the line of the row
+            let more = if va.is_some() { math::round(rf.emp * 0.2) } else { 0.0 };
+            h = math::max(h, rf.p().row() + more);
+            d = math::max(d, rf.p().descent() + more);
         }
         (custom, h, d)
     }
@@ -469,6 +497,7 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
     let styles = ctx.styles();
     let metas = book.store.sheet(sheet_ix(sheet)).map(|s| s.rows.clone()).unwrap_or_default();
     let mut fonts: HashMap<u32, Vec<usize>> = HashMap::new();
+    let mut runs: HashMap<u32, Vec<RunFont>> = HashMap::new();
     let mut wrapped = std::collections::HashSet::new();
     let mut max_r = 0;
     let mut max_c = 0;
@@ -493,11 +522,22 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
             if !has_value {
                 continue;
             }
+            for props in cell.run_props(book) {
+                let Some(p) = book.run_props.get(props) else { continue };
+                let f = (p.font.clone(), p.size, p.bold.unwrap_or(false), p.italic.unwrap_or(false), p.vert_align);
+                let of_row = runs.entry(r).or_default();
+                if !of_row.contains(&f) {
+                    of_row.push(f);
+                }
+            }
             let Some(xf) = xf else { continue };
-            if xf.wrap_text {
+            if print_text::wraps(xf) {
                 wrapped.insert(r);
             }
             let fid = uo_jsnum::conv::js_index(xf.font_id, styles.fonts.len()).unwrap_or(0);
+            if let Some(f) = styles.fonts.get(fid).filter(|f| f.vert_align.is_some()) {
+                runs.entry(r).or_default().push((f.name.clone(), f.size, f.bold, f.italic, f.vert_align));
+            }
             if fid != 0 {
                 let ids = fonts.entry(r).or_default();
                 if !ids.contains(&fid) {
@@ -513,7 +553,7 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
         }
     }
     let range = (max_r > 0).then_some(Rect { r0: 1, c0: 1, r1: max_r, c1: max_c });
-    (range, RowFacts { metas, fonts, wrapped })
+    (range, RowFacts { metas, fonts, runs, wrapped, fit: crate::grid::RowFit::default() })
 }
 
 /// Bands of sizes: a band ends before the size that would pass `avail` (with the device pad), at a manual break, and
@@ -542,6 +582,8 @@ fn bands(items: &[(u32, f64)], avail: f64, breaks: &[u32], extra: &dyn Fn(usize)
 }
 
 struct Options<'a> {
+    /// The automatic heights of the sheet's rows on the screen.
+    fit: crate::grid::RowFit,
     fonts: &'a Fonts,
     default_margins: [f64; 6],
     default_paper: u32,
@@ -644,7 +686,7 @@ fn plan_sheet(
 ) -> Result<Option<SheetPlan>, ExportError> {
     let index = grid.index;
     let setup = read_setup(book, index, o.default_margins, o.default_paper);
-    let (used, facts) = scan(book, ctx, grid, index);
+    let (used, mut facts) = scan(book, ctx, grid, index);
     let ws = worksheet(book, index);
     let chartsheet = ws.chartsheet.is_some();
     let no_print = draw::no_print_orders(book, index);
@@ -714,6 +756,22 @@ fn plan_sheet(
         col_px,
         hidden_cols,
         def_px,
+    };
+    facts.fit = o.fit.clone();
+    // without a print area the columns a text goes over are printed too
+    let used = if setup.areas.is_empty() && !chartsheet {
+        let n100 = geom.normal(o.fonts, 100.0);
+        let mut row = GridRow::new();
+        used.map(|u| {
+            let mut c1 = u.c1;
+            for r in u.r0..=u.r1 {
+                row.load(ctx, grid, r);
+                c1 = print_text::reach(book, o.fonts, &geom, &row, c1, &|c| geom.col_dots(c, &n100));
+            }
+            Rect { c1, ..u }
+        })
+    } else {
+        used
     };
     // without a print area the printed range reaches the bottom-right cell of every printed object (measured: a picture or
     // a chart beyond the data, a sheet with only a shape)
@@ -856,6 +914,8 @@ impl SheetPlan {
 #[derive(Clone, Debug)]
 pub(crate) struct TextItem {
     pub var: usize,
+    /// The family asked for (lower case), whose lines the underline follows.
+    pub family: String,
     pub size_pt: f64,
     pub x: f64,
     pub base: f64,
@@ -872,6 +932,8 @@ pub(crate) struct TextItem {
     pub cell: Option<[f64; 2]>,
     /// centred in its box: a right-to-left sheet mirrors it whole (Excel's +DEV centring offset turns with it; measured)
     pub centered: bool,
+    /// Turned about its start, clockwise (radians)
+    pub turn: f64,
 }
 
 /// What a page paints, in dots (the drawings in points: they are emitted as a Slides list of the page).
@@ -879,7 +941,11 @@ pub(crate) struct TextItem {
 pub(crate) struct PageItems {
     pub w: f64,
     pub h: f64,
-    pub fills: Vec<([f64; 4], String)>,
+    pub fills: Vec<([f64; 4], Paint)>,
+    /// The gridlines, 1 dot wide.
+    pub grid: Vec<[f64; 4]>,
+    /// The icons of the conditional formats: their place, the dots of a pixel, what to draw.
+    pub icons: Vec<(f64, f64, f64, Vec<crate::grid::cf::CanvasOp>)>,
     pub lines: Vec<([f64; 4], f64, String, &'static [f64])>,
     pub texts: Vec<TextItem>,
     /// The sheet (workbook index) and the zoom (1 = 100 %) of the drawings.
@@ -920,19 +986,6 @@ pub struct PrintedPage {
     pub images: Vec<PrintedImage>,
 }
 
-/// Border width (dots) and dash per edge style (Excel prints a thin edge 8 dots wide).
-fn border_stroke(edge: &BorderEdge) -> (f64, &'static [f64]) {
-    match edge.style.as_str() {
-        "hair" => (4.0, &[]),
-        "dotted" => (8.0, &[8.0, 8.0]),
-        "dashed" | "dashDot" | "dashDotDot" => (8.0, &[24.0, 16.0]),
-        "medium" => (16.0, &[]),
-        "mediumDashed" | "mediumDashDot" | "mediumDashDotDot" | "slantDashDot" => (16.0, &[24.0, 16.0]),
-        "thick" | "double" => (24.0, &[]),
-        _ => (8.0, &[]),
-    }
-}
-
 /// A placed column or row of a page: id, start (dots), size.
 type Placed = Vec<(u32, f64, f64)>;
 
@@ -962,6 +1015,14 @@ fn place(titles: &[(u32, f64)], body: &[(u32, f64)], with_titles: bool, x0: f64)
     out
 }
 
+/// What the pages of a sheet share.
+struct SheetState<'a> {
+    styles: &'a print_cells::Styles,
+    layers: Layers,
+    merges: crate::grid::MergeIndex,
+    fonts: FontCache,
+}
+
 #[allow(clippy::too_many_lines)]
 fn layout_page(
     pc: &PageCtx<'_>,
@@ -969,7 +1030,7 @@ fn layout_page(
     grid: &mut Grid,
     fonts: &Fonts,
     o: &super::print::Fields<'_>,
-    fcache: &mut HashMap<usize, RFont>,
+    st: &mut SheetState<'_>,
 ) -> PageItems {
     let plan = pc.plan;
     let setup = &plan.setup;
@@ -991,11 +1052,14 @@ fn layout_page(
     let avail_h = plan.page_h - m[2] - m[3];
     let x0 = m[0] + if setup.center_h { math::max(0.0, (avail_w - (content_w + 2.0 * DEV)) / 2.0) } else { 0.0 };
     let y0 = m[2] + if setup.center_v { math::max(0.0, (avail_h - (content_h + 2.0 * DEV)) / 2.0) } else { 0.0 };
-    let pcols = place(&plan.title_cols, cols, with_tc, x0 + plan.heading_w);
+    let mut pcols = place(&plan.title_cols, cols, with_tc, x0 + plan.heading_w);
     let prows = place(&plan.title_rows, rows, with_tr, y0 + plan.heading_h);
+    // a column wider than the page is cut at the margin
+    let limit = plan.page_w - m[1];
+    if let Some(c) = pcols.last_mut().filter(|c| c.1 + c.2 > limit && limit > c.1) {
+        c.2 = limit - c.1;
+    }
     let mut items = PageItems { w: plan.page_w, h: plan.page_h, sheet: plan.index, zf: plan.zoom / 100.0, ..PageItems::default() };
-    let right = pcols.last().map_or(x0, |c| c.1 + c.2);
-    let bottom = prows.last().map_or(y0, |r| r.1 + r.2);
 
     // headings
     if setup.headings {
@@ -1006,6 +1070,7 @@ fn layout_page(
             let tw = fonts.width(nf.var, &label, nf.emp);
             items.texts.push(TextItem {
                 var: nf.var,
+                family: nf.family.clone(),
                 size_pt: nf.size_pt,
                 x: x + (w - tw) / 2.0 + DEV,
                 base: y0 + plan.heading_h - p.descent(),
@@ -1017,6 +1082,7 @@ fn layout_page(
                 rtl: false,
                 cell: Some([x, x + w]),
                 centered: true,
+                turn: 0.0,
             });
         }
         for &(r, y, h) in &prows {
@@ -1024,6 +1090,7 @@ fn layout_page(
             let tw = fonts.width(nf.var, &label, nf.emp);
             items.texts.push(TextItem {
                 var: nf.var,
+                family: nf.family.clone(),
                 size_pt: nf.size_pt,
                 x: x0 + (plan.heading_w - tw) / 2.0 + DEV,
                 base: y + h - p.descent() - 1.0,
@@ -1035,29 +1102,13 @@ fn layout_page(
                 rtl: false,
                 cell: Some([x0, x0 + plan.heading_w]),
                 centered: true,
+                turn: 0.0,
             });
         }
     }
 
-    // gridlines (at each edge + half a frame, 1 dot)
-    if setup.gridlines || setup.headings {
-        let gx0 = if setup.headings { x0 } else { pcols.first().map_or(x0, |c| c.1) };
-        let gy0 = if setup.headings { y0 } else { prows.first().map_or(y0, |r| r.1) };
-        let mut xs: Vec<f64> = vec![gx0];
-        xs.extend(pcols.iter().map(|c| c.1 + c.2));
-        let mut ys: Vec<f64> = vec![gy0];
-        ys.extend(prows.iter().map(|r| r.1 + r.2));
-        if setup.headings && !setup.gridlines {
-            xs = vec![gx0, x0 + plan.heading_w];
-            ys = vec![gy0, y0 + plan.heading_h];
-        }
-        for &x in &xs {
-            items.lines.push(([x + 4.5, gy0 + 4.5, x + 4.5, bottom + 4.5], 1.0, "#000000".into(), &[]));
-        }
-        for &y in &ys {
-            items.lines.push(([gx0 + 4.5, y + 4.5, right + 4.5, y + 4.5], 1.0, "#000000".into(), &[]));
-        }
-    }
+    let cells = PageCells::new(ctx.book, st.styles, &mut st.layers, plan, &prows, &pcols);
+    let mut crossed: Vec<Crossed> = Vec::new();
 
     // cells
     let styles = ctx.styles();
@@ -1079,7 +1130,8 @@ fn layout_page(
     let col_ix: HashMap<u32, usize> = area.cols.iter().enumerate().map(|(i, c)| (c.0, i)).collect();
     let mut row = GridRow::new();
     for &(r, y, h) in &prows {
-        row.load(ctx, grid, r);
+        row.load_print(ctx, grid, r);
+        st.layers.apply(ctx, &cells, &mut row, r);
         let row_info = plan.geom.row_text(styles, r, &plan.facts, fonts, &plan.normal, plan.zoom);
         // titles columns: no overflow, clipped to the cell
         let mut texts: Vec<(u32, f64, f64, &super::model::GridCell, bool)> = Vec::new();
@@ -1089,37 +1141,6 @@ fn layout_page(
                 && let Some(g) = row.get(c)
             {
                 texts.push((c, x, w, g, false));
-            }
-        }
-        // fills and borders of the placed cells
-        for &(c, x, w) in &pcols {
-            let Some(g) = row.get(c) else { continue };
-            let xf = g.xf.and_then(|s| at(&styles.cell_xfs, s));
-            let mut cw = w;
-            let mut ch = h;
-            if let Some(mg) = grid.merge_at(r, c) {
-                if mg.r0 != f64::from(r) || mg.c0 != f64::from(c) {
-                    continue;
-                }
-                cw = pcols.iter().filter(|p| f64::from(p.0) >= mg.c0 && f64::from(p.0) <= mg.c1).map(|p| p.2).sum();
-                ch = prows.iter().filter(|p| f64::from(p.0) >= mg.r0 && f64::from(p.0) <= mg.r1).map(|p| p.2).sum();
-            }
-            if let Some(bg) = fill_color(xf.and_then(|x| at(&styles.fills, x.fill_id)))
-                && !bg.is_empty()
-            {
-                items.fills.push(([x + 4.0, y + 4.0, cw, ch], bg.to_owned()));
-            }
-            if let Some(b) = xf.and_then(|x| at(&styles.borders, x.border_id)) {
-                let mut edge = |e: &Option<BorderEdge>, l: [f64; 4]| {
-                    if let Some(e) = e {
-                        let (wd, dash) = border_stroke(e);
-                        items.lines.push((l.map(|v| v + 4.0), wd, e.color.clone(), dash));
-                    }
-                };
-                edge(&b.top, [x, y, x + cw, y]);
-                edge(&b.bottom, [x, y + ch, x + cw, y + ch]);
-                edge(&b.left, [x, y, x, y + ch]);
-                edge(&b.right, [x + cw, y, x + cw, y + ch]);
             }
         }
         // body texts: every cell of the area row whose text reaches the band
@@ -1137,35 +1158,46 @@ fn layout_page(
             texts.push((*c, page_of(ax), aw, g, !inside));
         }
         for (c, x, w, g, outside) in texts {
-            cell_text(
-                &mut items,
-                CellArgs {
-                    ctx_styles: styles,
-                    fonts,
-                    fcache: &mut *fcache,
-                    row_info,
-                    plan,
-                    grid,
-                    row: &row,
-                    r,
-                    c,
-                    x,
-                    y,
-                    w,
-                    h,
-                    g,
-                    outside,
-                    prows: &prows,
-                    pcols: &pcols,
-                    area,
-                    col_ix: &col_ix,
-                    area_x: &area_x,
-                    page_of: &page_of,
-                    clip_x: [page_of(band_x0), page_of(band_x1)],
-                },
-            );
+            let args = print_text::Args {
+                book: ctx.book,
+                fonts,
+                cache: &mut st.fonts,
+                row_info,
+                plan,
+                grid,
+                row: &row,
+                paint: cells.get(c, r),
+                pal: st.styles.book.palette(),
+                r,
+                c,
+                x,
+                y,
+                w,
+                h,
+                g,
+                outside,
+                prows: &prows,
+                pcols: &pcols,
+                cols: &area.cols,
+                col_ix: &col_ix,
+                area_x: &area_x,
+                page_of: &page_of,
+                clip_x: [page_of(band_x0), page_of(band_x1)],
+            };
+            print_text::cell_text(&mut items, &mut crossed, args, ctx.loc);
         }
     }
+    let page = print_cells::Page {
+        plan,
+        styles: st.styles,
+        cells: &cells,
+        merges: &st.merges,
+        rows: &prows,
+        cols: &pcols,
+        origin: (x0, y0),
+        crossed: &crossed,
+    };
+    print_cells::paint(&page, ctx.book, &mut st.layers, &mut items);
     // the drawings: every pane (title rows/columns, the body) draws the objects that reach it, clipped to it
     if plan.draws.chartsheet {
         items.draws = plan.draws.place_chartsheet(m, plan.page_w, plan.page_h);
@@ -1193,8 +1225,15 @@ fn mirror_cells(items: &mut PageItems, fonts: &Fonts, left: f64, right: f64) {
         r[0] = axis - r[0] - r[2] + 8.0;
     }
     for (l, ..) in &mut items.lines {
-        l[0] = axis - l[0] + 8.5;
-        l[2] = axis - l[2] + 8.5;
+        l[0] = axis - l[0] + 8.0;
+        l[2] = axis - l[2] + 8.0;
+    }
+    for l in &mut items.grid {
+        l[0] = axis - l[0] + 9.0;
+        l[2] = axis - l[2] + 9.0;
+    }
+    for i in &mut items.icons {
+        i.0 = axis - i.0 - 16.0 * i.2;
     }
     for t in &mut items.texts {
         let Some([c0, c1]) = t.cell else { continue };
@@ -1211,228 +1250,6 @@ fn mirror_cells(items: &mut PageItems, fonts: &Fonts, left: f64, right: f64) {
             c[2] += shift;
         }
     }
-}
-
-struct CellArgs<'a, 'b> {
-    ctx_styles: &'a Styles,
-    fonts: &'a Fonts,
-    /// The resolved fonts of this sheet by `fonts[]` id.
-    fcache: &'a mut HashMap<usize, RFont>,
-    /// [`SheetGeom::row_text`] of the row.
-    row_info: (bool, f64, f64),
-    plan: &'a SheetPlan,
-    grid: &'a mut Grid,
-    row: &'a GridRow,
-    r: u32,
-    c: u32,
-    x: f64,
-    y: f64,
-    w: f64,
-    h: f64,
-    g: &'a super::model::GridCell,
-    outside: bool,
-    prows: &'a Placed,
-    pcols: &'a Placed,
-    area: &'a AreaPlan,
-    col_ix: &'a HashMap<u32, usize>,
-    area_x: &'a [f64],
-    page_of: &'b dyn Fn(f64) -> f64,
-    clip_x: [f64; 2],
-}
-
-fn cell_text(items: &mut PageItems, a: CellArgs<'_, '_>) {
-    let styles = a.ctx_styles;
-    let xf = a.g.xf.and_then(|s| at(&styles.cell_xfs, s));
-    let font: Option<&Font> = xf.and_then(|x| at(&styles.fonts, x.font_id));
-    let fid = xf.and_then(|x| uo_jsnum::conv::js_index(x.font_id, styles.fonts.len())).unwrap_or(0);
-    let fam = a.plan.geom.families.get(fid).and_then(Option::as_deref).unwrap_or(&a.plan.normal.family);
-    let size = font.and_then(|f| f.size).unwrap_or_else(|| a.plan.normal.size_pt / PT / DPI * 72.0 * 100.0 / a.plan.zoom);
-    let rf = a
-        .fcache
-        .entry(fid)
-        .or_insert_with(|| resolve(a.fonts, fam, font.is_some_and(|f| f.bold), font.is_some_and(|f| f.italic), size, a.plan.zoom))
-        .clone();
-    let p = rf.p();
-    let pad = p.pad();
-    let color = a.g.color.clone().or_else(|| font.and_then(|f| f.color.clone())).unwrap_or_else(|| "#000000".into());
-    let (mut x, mut w, mut y, mut h) = (a.x, a.w, a.y, a.h);
-    let mut merged = false;
-    if let Some(mg) = a.grid.merge_at(a.r, a.c) {
-        if mg.r0 != f64::from(a.r) || mg.c0 != f64::from(a.c) {
-            return;
-        }
-        merged = true;
-        let in_cols: Vec<&(u32, f64, f64)> = a.pcols.iter().filter(|p| f64::from(p.0) >= mg.c0 && f64::from(p.0) <= mg.c1).collect();
-        if let Some(f) = in_cols.first() {
-            x = f.1;
-        }
-        w = in_cols.iter().map(|p| p.2).sum();
-        let in_rows: Vec<&(u32, f64, f64)> = a.prows.iter().filter(|p| f64::from(p.0) >= mg.r0 && f64::from(p.0) <= mg.r1).collect();
-        if let Some(f) = in_rows.first() {
-            y = f.1;
-        }
-        h = in_rows.iter().map(|p| p.2).sum();
-        if a.outside {
-            return;
-        }
-    }
-    let mut ha = xf.and_then(|x| x.horizontal.as_deref()).filter(|h| !h.is_empty());
-    match ha {
-        Some("general" | "fill" | "justify" | "distributed") => ha = None,
-        Some("centerContinuous") => ha = Some("center"),
-        _ => {}
-    }
-    // front D: general text aligns by its first strong character (Hebrew right, Latin left; measured, any reading order)
-    let ha = ha.unwrap_or(if a.g.numeric || crate::view::text::general_is_right(&a.g.text) { "right" } else { "left" });
-    let reading_order = xf.and_then(|x| x.reading_order).map_or(0, |v| {
-        if v == 1.0 {
-            1
-        } else if v == 2.0 {
-            2
-        } else {
-            0
-        }
-    });
-    let rtl = crate::view::text::base_is_rtl(reading_order, &a.g.text);
-    let wrap = xf.is_some_and(|x| x.wrap_text) && !a.g.numeric;
-    let mut lines: Vec<Vec<u16>> = Vec::new();
-    if wrap {
-        lines = wrap_lines(a.fonts, rf.var, &a.g.text, rf.emp, math::max(1.0, w - 2.0 * pad));
-    } else {
-        let first = a.g.text.iter().position(|&u| u == 0x0A || u == 0x0D).unwrap_or(a.g.text.len());
-        lines.push(a.g.text.get(..first).unwrap_or(&[]).to_vec());
-    }
-    // a number that does not fit is ####
-    if a.g.numeric
-        && let Some(l) = lines.first_mut()
-    {
-        let tw = a.fonts.width(rf.var, l, rf.emp);
-        if tw > w - 2.0 * pad {
-            let hw = a.fonts.width(rf.var, &[u16::from(b'#')], rf.emp);
-            let n = if hw > 0.0 { math::floor((w - 2.0 * pad) / hw) } else { 0.0 };
-            if n <= 0.0 {
-                return;
-            }
-            *l = vec![u16::from(b'#'); uo_jsnum::conv::to_uint32(math::min(n, 4096.0)) as usize];
-        }
-    }
-    let line_h = p.row();
-    let n = lines.len() as f64;
-    let va = xf.and_then(|x| x.vertical.as_deref());
-    let (custom, auto_h, row_desc) = a.row_info;
-    let bottom = if custom || merged || a.plan.zoom == 100.0 { y + h } else { y + auto_h };
-    let desc = if merged { p.descent() } else { math::max(row_desc, p.descent()) };
-    let base0 = match va {
-        Some("top") => y + DEV + p.ascent() - 1.0,
-        Some("center" | "justify" | "distributed") => y + (h - (n - 1.0) * line_h - p.ascent() - p.descent()) / 2.0 + p.ascent() + 1.0,
-        _ => bottom - desc - 1.0 - (n - 1.0) * line_h,
-    };
-    // the horizontal clip: the cell, or the empty cells it overflows (not for numbers, wrapped or merged texts)
-    let mut clip_l = x;
-    let mut clip_r = x + w;
-    let tw0 = lines.first().map_or(0.0, |l| a.fonts.line_width(rf.var, l, rf.emp, rtl));
-    if !a.g.numeric && !wrap && !merged && tw0 > w - 2.0 * pad {
-        let ci = a.col_ix.get(&a.c).copied().unwrap_or(0);
-        let (row, cols, r) = (a.row, &a.area.cols, a.r);
-        let grid = &mut *a.grid;
-        let mut empty = |k: usize| -> bool {
-            cols.get(k).is_some_and(|&(cc, _)| row.get(cc).is_none_or(|g| g.text.is_empty()) && grid.merge_at(r, cc).is_none())
-        };
-        if ha == "left" || ha == "center" {
-            let mut k = ci + 1;
-            while k < a.area.cols.len() && empty(k) {
-                k += 1;
-            }
-            clip_r = (a.page_of)(a.area_x.get(k).copied().unwrap_or(0.0));
-        }
-        if ha == "right" || ha == "center" {
-            let mut k = ci;
-            while k > 0 && empty(k - 1) {
-                k -= 1;
-            }
-            clip_l = (a.page_of)(a.area_x.get(k).copied().unwrap_or(0.0));
-        }
-    }
-    // keep inside the page band
-    clip_l = math::max(clip_l, math::min(a.clip_x[0], x));
-    clip_r = math::min(clip_r, math::max(a.clip_x[1], x + w));
-    if a.outside {
-        clip_l = math::max(clip_l, a.clip_x[0]);
-        clip_r = math::min(clip_r, a.clip_x[1]);
-    }
-    if clip_r <= clip_l {
-        return;
-    }
-    for (k, line) in lines.into_iter().enumerate() {
-        if line.is_empty() {
-            continue;
-        }
-        let tw = a.fonts.line_width(rf.var, &line, rf.emp, rtl);
-        // the text box of a cell is 8 dots right of the column: left = column + 8 + ceil(MDW/4), right = column end −
-        // ceil(MDW/4) (measured, right/centre alignment and the headings)
-        let tx = match ha {
-            "right" => x + w - (pad - DEV) - tw,
-            "center" => x + (w - tw) / 2.0 + DEV,
-            _ => x + pad,
-        };
-        // nothing of it shows (a cell of another band that does not reach this one): not written
-        if tx + tw <= clip_l || tx >= clip_r {
-            continue;
-        }
-        items.texts.push(TextItem {
-            var: rf.var,
-            size_pt: rf.size_pt,
-            x: tx,
-            base: base0 + k as f64 * line_h,
-            text: line,
-            color: color.clone(),
-            clip: Some([clip_l, y, clip_r, y + h]),
-            underline: font.map_or(0, |f| u8::from(f.underline)),
-            strike: font.is_some_and(|f| f.strike),
-            rtl,
-            cell: Some([x, x + w]),
-            centered: ha == "center",
-        });
-    }
-}
-
-/// Greedy word wrap of a text to `max_w` dots (explicit line breaks kept).
-fn wrap_lines(fonts: &Fonts, var: usize, text: &[u16], emp: f64, max_w: f64) -> Vec<Vec<u16>> {
-    let mut out = Vec::new();
-    for para in text.split(|&u| u == 0x0A) {
-        let para: Vec<u16> = para.iter().copied().filter(|&u| u != 0x0D).collect();
-        let mut line: Vec<u16> = Vec::new();
-        let mut k = 0;
-        while k < para.len() {
-            // the next word with its trailing spaces
-            let mut e = k;
-            while e < para.len() && para[e] != 0x20 {
-                e += 1;
-            }
-            while e < para.len() && para[e] == 0x20 {
-                e += 1;
-            }
-            let word = &para[k..e];
-            let mut cand = line.clone();
-            cand.extend_from_slice(word);
-            let trimmed: &[u16] = {
-                let mut t = cand.len();
-                while t > 0 && cand[t - 1] == 0x20 {
-                    t -= 1;
-                }
-                &cand[..t]
-            };
-            if !line.is_empty() && fonts.width(var, trimmed, emp) > max_w {
-                out.push(std::mem::take(&mut line));
-                line.extend_from_slice(word);
-            } else {
-                line = cand;
-            }
-            k = e;
-        }
-        out.push(line);
-    }
-    out
 }
 
 fn col_letters(mut c: u32) -> String {
@@ -1467,6 +1284,8 @@ struct HfRun {
     size: Option<f64>,
     color: Option<String>,
     vert: i8,
+    /// `&G`: the picture of the section, in the line with its text.
+    image: bool,
 }
 
 #[derive(Default)]
@@ -1496,7 +1315,8 @@ fn parse_hf(s: &str, page: f64, total: f64, sheet: &str, f: &Fields<'_>, minor: 
         let Some(line) = sec.lines.last_mut() else { return };
         match line.last_mut() {
             Some(last)
-                if last.font == st.font
+                if !last.image
+                    && last.font == st.font
                     && last.bold == st.bold
                     && last.italic == st.italic
                     && last.underline == st.underline
@@ -1581,6 +1401,9 @@ fn parse_hf(s: &str, page: f64, total: f64, sheet: &str, f: &Fields<'_>, minor: 
             'G' | 'g' => {
                 if let Some(sec) = secs.get_mut(cur) {
                     sec.image = true;
+                    if let Some(line) = sec.lines.last_mut() {
+                        line.push(HfRun { image: true, ..HfRun::default() });
+                    }
                 }
             }
             'B' | 'b' => {
@@ -1690,16 +1513,16 @@ fn header_footer(items: &mut PageItems, pc: &PageCtx<'_>, fonts: &Fonts, f: &Fie
         let Some(text) = text.filter(|t| !t.is_empty()) else { continue };
         let secs = parse_hf(text, pc.number, pc.total, &plan.name, f, &plan.minor_font);
         for (k, sec) in secs.iter().enumerate() {
-            if sec.image
-                && let Some(p) =
-                    plan.draws.hf_picture(is_head, k, variant, (left, right), if is_head { m[4] } else { plan.page_h - m[5] }, pic_k)
-            {
+            let edge = if is_head { m[4] } else { plan.page_h - m[5] };
+            let picture = if sec.image { plan.draws.hf_picture(is_head, k, variant, (left, right), edge, pic_k) } else { None };
+            let has_text = sec.lines.iter().flatten().any(|r| !r.text.is_empty());
+            if let Some(p) = picture.as_ref().filter(|_| !has_text) {
                 items.pictures.push((p.r, p.part.to_owned()));
             }
-            if sec.lines.iter().all(Vec::is_empty) {
+            if !has_text {
                 continue;
             }
-            hf_section(items, plan, fonts, sec, k, is_head, left, right, if is_head { m[4] } else { plan.page_h - m[5] });
+            hf_section(items, plan, fonts, sec, picture.as_ref(), k, is_head, left, right, edge);
         }
     }
 }
@@ -1713,6 +1536,7 @@ fn hf_section(
     plan: &SheetPlan,
     fonts: &Fonts,
     sec: &HfSection,
+    picture: Option<&crate::view::drawing::PrintPicture<'_>>,
     k: usize,
     head: bool,
     left: f64,
@@ -1722,13 +1546,28 @@ fn hf_section(
     let off = if sec.plain { DEV } else { 0.0 };
     // per line: the resolved runs, the ascent above the baseline, the line height
     let mut lines: Vec<HfLine<'_>> = Vec::new();
+    // the picture: its line, where it begins in it, its size
+    let mut placed: Vec<(usize, f64, f64, f64)> = Vec::new();
     for line in &sec.lines {
         let mut runs = Vec::new();
         let mut asc: f64 = 0.0;
         let mut lh: f64 = 0.0;
         let mut width = 0.0;
         let mut prev_italic: Option<f64> = None;
-        for run in line {
+        // what a picture needs over the baseline
+        let mut tall: f64 = 0.0;
+        for (i, run) in line.iter().enumerate() {
+            if run.image {
+                let Some(p) = picture else { continue };
+                // a picture stands in the line 16 dots under the baseline and has 12 dots between it and the text (measured:
+                // `sheet/print/dr-hf-text-image`; after a text it is as much wider)
+                let (w, h) = (p.r.w / PT, p.r.h / PT);
+                let after_text = i > 0;
+                placed.push((lines.len(), width, w + if after_text { 12.0 } else { 0.0 }, h));
+                tall = math::max(tall, h - 16.0);
+                width += w + 12.0;
+                continue;
+            }
             let fam = run.font.as_deref().unwrap_or(&plan.normal.family);
             let size = run.size.unwrap_or_else(|| plan.normal.size_pt / PT * 72.0 / DPI * 100.0 / plan.zoom);
             let mut rf = resolve(fonts, fam, run.bold, run.italic, size, plan.hf_zoom);
@@ -1756,7 +1595,12 @@ fn hf_section(
         if let Some(e) = prev_italic {
             width += math::round(e * 0.2);
         }
-        if runs.is_empty() {
+        if tall > 0.0 {
+            let under = math::max(16.0, lh - asc);
+            asc = math::max(asc, tall);
+            lh = asc + under;
+        }
+        if runs.is_empty() && tall == 0.0 {
             let nf =
                 resolve(fonts, &plan.normal.family, false, false, plan.normal.size_pt / PT * 72.0 / DPI * 100.0 / plan.zoom, plan.hf_zoom);
             asc = nf.p().ascent();
@@ -1767,24 +1611,33 @@ fn hf_section(
     let n = lines.len();
     let total_h: f64 = lines.iter().take(n.saturating_sub(1)).map(|l| l.2).sum();
     let base0 = if head {
-        edge + lines.first().map_or(0.0, |l| l.1) + off
+        // a line with a picture begins 16 dots lower
+        let down = if placed.iter().any(|p| p.0 == 0) { 16.0 } else { 0.0 };
+        edge + lines.first().map_or(0.0, |l| l.1) + off + down
     } else {
         let last = lines.last().map_or((0.0, 0.0), |l| (l.1, l.2));
         edge - (last.1 - last.0) - if sec.plain { DEV - 1.0 } else { -1.0 } - total_h
     };
     let mut base = base0;
-    for (runs, _, lh, width) in &lines {
+    for (i, (runs, _, lh, width)) in lines.iter().enumerate() {
         let x0 = match k {
             0 => left + off,
             2 => right - width - off,
             _ => (left + right) / 2.0 - width / 2.0,
         };
+        for &(_, dx, w, h) in placed.iter().filter(|p| p.0 == i) {
+            if let Some(p) = picture {
+                let r = crate::view::drawing::Rect { x: (x0 + dx) * PT, y: (base + 16.0 - h) * PT, w: w * PT, h: h * PT };
+                items.pictures.push((r, p.part.to_owned()));
+            }
+        }
         for (rf, run, dx, shift) in runs {
             if run.text.is_empty() {
                 continue;
             }
             items.texts.push(TextItem {
                 var: rf.var,
+                family: rf.family.clone(),
                 size_pt: rf.size_pt,
                 x: x0 + dx,
                 base: base + shift,
@@ -1796,6 +1649,7 @@ fn hf_section(
                 rtl: false,
                 cell: None,
                 centered: false,
+                turn: 0.0,
             });
         }
         base += lh;
@@ -1806,17 +1660,23 @@ fn hf_section(
 
 /// The plans of every printed sheet and the total page count.
 struct Job {
-    plans: Vec<(SheetPlan, Grid)>,
+    plans: Vec<(SheetPlan, Grid, Layers)>,
+    styles: print_cells::Styles,
     total: f64,
 }
 
 fn plan_job(book: &mut Book, opts: &PdfOptions, fonts: &Fonts) -> Result<Job, ExportError> {
     let base = &opts.base;
     let sheets = select_sheets(book, &base.sheet, Scope::Printed)?;
+    let mut styles = print_cells::Styles::new(book);
+    let now = now_of(opts);
+    let mut layers: Vec<Layers> = sheets.iter().map(|s| styles.layers(book, s.index, now, fonts)).collect();
+    layers.reverse();
     let loc = base.locale.clone().unwrap_or_else(|| uo_numfmt::pt_br().clone());
     let book: &Book = book;
     let mut ctx = Ctx::new(book, &loc);
-    let o = Options {
+    let mut o = Options {
+        fit: crate::grid::RowFit::default(),
         fonts,
         default_margins: opts.print.default_margins.unwrap_or(PT_BR_DEFAULT_MARGINS),
         default_paper: opts.print.default_paper.unwrap_or(9),
@@ -1825,6 +1685,8 @@ fn plan_job(book: &mut Book, opts: &PdfOptions, fonts: &Fonts) -> Result<Job, Ex
     let mut total = 0.0;
     for sel in &sheets {
         let grid = build_grid(book, sel, &base.limits)?;
+        let Some(mut over) = layers.pop() else { break };
+        o.fit = std::mem::take(&mut over.fit);
         if let Some(plan) = plan_sheet(book, &mut ctx, &grid, &o, &base.limits)? {
             total += plan.pages.len() as f64;
             if let Some(max) = opts.print.max_pages
@@ -1832,17 +1694,22 @@ fn plan_job(book: &mut Book, opts: &PdfOptions, fonts: &Fonts) -> Result<Job, Ex
             {
                 return Err(ExportError::Limit("printed pages"));
             }
-            plans.push((plan, grid));
+            plans.push((plan, grid, over));
         }
     }
-    Ok(Job { plans, total })
+    Ok(Job { plans, styles, total })
+}
+
+/// The time of the print as a serial date.
+fn now_of(opts: &PdfOptions) -> f64 {
+    opts.print.now.unwrap_or_else(|| {
+        let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64());
+        secs / 86_400.0 + 25_569.0
+    })
 }
 
 fn fields(opts: &PdfOptions, loc: &uo_numfmt::FormatLocale) -> (String, String) {
-    let now = opts.print.now.unwrap_or_else(|| {
-        let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64());
-        secs / 86_400.0 + 25_569.0
-    });
+    let now = now_of(opts);
     let fo = uo_numfmt::FormatOptions { locale: Some(loc), col_width_chars: None, date1904: false, show_zeros: true };
     let fmt = |code: &str| {
         uo_numfmt::format_value(uo_numfmt::Value::Num(now), Some(&code.encode_utf16().collect::<Vec<u16>>()), &fo).text_lossy()
@@ -1952,14 +1819,14 @@ fn run(
     let book: &Book = book;
     let mut ctx = Ctx::new(book, &loc);
     let mut number = 1.0;
-    for (plan, mut grid) in job.plans {
+    for (plan, mut grid, layers) in job.plans {
         if plan.first_number.is_finite() {
             number = plan.first_number;
         }
-        let mut fcache: HashMap<usize, RFont> = HashMap::new();
+        let mut st = SheetState { styles: &job.styles, layers, merges: print_cells::merges(&grid), fonts: FontCache::new() };
         for (k, page) in plan.pages.iter().enumerate() {
             let pc = PageCtx { plan: &plan, page, number, total: job.total, first_of_sheet: k == 0 };
-            let items = layout_page(&pc, &mut ctx, &mut grid, fonts, &f, &mut fcache);
+            let items = layout_page(&pc, &mut ctx, &mut grid, fonts, &f, &mut st);
             let list = dc.emit(book, &items, faces);
             let src = crate::view::source::BookSource { pkg: &book.pkg, cache: &dc.dr.src, rules: dc.dr.rules };
             paint((items, list), &src)?;
@@ -2053,13 +1920,23 @@ fn r2(x: f64) -> f64 {
 }
 
 fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, drawn: Option<&(u64, Vec<u8>)>) -> Result<(), ExportError> {
+    let made = print_cells::make(doc, &items.fills, items.h, items.zf)?;
     let mut page = doc.add_page(items.w * PT, items.h * PT);
-    for (r, color) in &items.fills {
-        page.fill_rect(r[0] * PT, r[1] * PT, r[2] * PT, r[3] * PT, &hex_color(color));
+    for ((r, _), m) in items.fills.iter().zip(&made) {
+        print_cells::paint_fill(&mut page, r, m, items.h);
+    }
+    for (x, y, k, ops) in &items.icons {
+        print_cells::paint_icon(&mut page, *x, *y, *k, ops);
+    }
+    for l in &items.grid {
+        page.line(l[0] * PT, l[1] * PT, l[2] * PT, l[3] * PT, &hex_color("#000000"), PT, &[]);
     }
     for (l, w, color, dash) in &items.lines {
-        let d: Vec<f64> = dash.iter().map(|x| x * PT).collect();
-        page.line(l[0] * PT, l[1] * PT, l[2] * PT, l[3] * PT, &hex_color(color), w * PT, &d);
+        if dash.is_empty() {
+            page.line(l[0] * PT, l[1] * PT, l[2] * PT, l[3] * PT, &hex_color(color), w * PT, &[]);
+        } else {
+            print_cells::dashed(&mut page, l, *w, color, dash, items.h);
+        }
     }
     for t in &items.texts {
         if fonts.vars.get(t.var).is_none() {
@@ -2068,6 +1945,12 @@ fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, 
         let color: PdfColor = hex_color(&t.color);
         if let Some(c) = t.clip {
             page.push_clip_rect(c[0] * PT, c[1] * PT, (c[2] - c[0]) * PT, (c[3] - c[1]) * PT);
+        }
+        if t.turn != 0.0 {
+            // about the start of the baseline; the page's y goes up
+            let (x, y) = (t.x * PT, (items.h - t.base) * PT);
+            let (sin, cos) = (math::sin(-t.turn), math::cos(t.turn));
+            page.push_transform(cos, sin, -sin, cos, x - x * cos + y * sin, y - x * sin - y * cos);
         }
         // front D: a right-to-left or complex-script line, ordered and shaped (one shaped run per caller font)
         #[cfg(feature = "shape")]
@@ -2094,7 +1977,10 @@ fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, 
                 }
                 i = j;
             }
-            decorations(&mut page, t, &color, w * PT);
+            decorations(&mut page, fonts, t, &color, w * PT);
+            if t.turn != 0.0 {
+                page.pop_clip();
+            }
             if t.clip.is_some() {
                 page.pop_clip();
             }
@@ -2123,7 +2009,10 @@ fn paint_page(doc: &mut PdfDocument<Vec<u8>>, fonts: &Fonts, items: &PageItems, 
         {
             page.glyphs(c.font, t.size_pt, &color, &glyphs, &GlyphOptions { runs: true, ..GlyphOptions::default() });
         }
-        decorations(&mut page, t, &color, pen - t.x * PT);
+        decorations(&mut page, fonts, t, &color, pen - t.x * PT);
+        if t.turn != 0.0 {
+            page.pop_clip();
+        }
         if t.clip.is_some() {
             page.pop_clip();
         }

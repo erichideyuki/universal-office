@@ -134,7 +134,7 @@ impl Word {
             case.record(name).filter(|_| compared).inspect(|_| answers += 1)
         };
         if let Some(r) = answer("office") {
-            pdf(case, r, &layouts, &mut out)?;
+            pdf(r, &layouts, &mut out)?;
         }
         if let Some(r) = answer("fields") {
             records::fields(r, &layout, case.prop("lang").unwrap_or("pt-BR"), &mut out);
@@ -208,11 +208,11 @@ fn outside(n: usize, of: &[usize]) -> usize {
 }
 
 /// The layout against Word's PDF; `layouts`: more than one when the fonts are missing.
-fn pdf(case: &Case, record: &str, layouts: &[&Layout], out: &mut Outcome) -> Result<(), String> {
+fn pdf(record: &str, layouts: &[&Layout], out: &mut Outcome) -> Result<(), String> {
     let pages = office::parse(record)?;
     let split = pages.iter().any(|p| !p.rotated.is_empty());
     let ours: Vec<Vec<lines::Page>> = layouts.iter().map(|l| lines::ours(l, split)).collect();
-    if std::env::var("UO_CONF_DUMP").is_ok_and(|n| n == case.name) {
+    if crate::dump() {
         lines::dump(&lines::words(pages.clone()), &ours[0]);
         boxes::dump(&pages, layouts[0]);
         fonts::dump(layouts[0]);

@@ -807,6 +807,10 @@ uo-corpus 1
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office
 only faces
+without MS_Mincho
+without PMingLiU
+without Yu_Gothic 한국어
+without Times_New_Roman ⇒
 x pt-BR عربي Arial
 x ar-SA عربي Arial
 x fa-IR عربي Arial
@@ -1293,9 +1297,9 @@ x pt-BR 𝐀𝑥𝔸 Cambria_Math
 <a:cs typeface="Arial"/>
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < set-aptos
-@@ 2 6
-@@ 47 2
-@@ 81 2
+@@ 6 6
+@@ 51 2
+@@ 85 2
 x pt-BR ★✓ Segoe_UI_Symbol
 x ja-JP ★✓ Segoe_UI_Symbol
 
@@ -1701,11 +1705,10 @@ x ja-JP ★✓ Segoe_UI_Symbol
 <a:cs typeface="Calibri"/>
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < set-arial
-@@ 39 2
+@@ 43 2
 
 === set-cambria
 @ ext pptx
-@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -2106,14 +2109,14 @@ x ja-JP ★✓ Segoe_UI_Symbol
 <a:cs typeface="Cambria"/>
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < set-arial
-@@ 2 0
+@@ 6 0
 x pt-BR عربي Times_New_Roman
 x ar-SA عربي Times_New_Roman
 x fa-IR عربي Times_New_Roman
 x ur-PK عربي Times_New_Roman
 x pt-BR עברית Times_New_Roman
 x he-IL עברית Times_New_Roman
-@@ 51 11
+@@ 55 11
 x pt-BR 漢字中文 Yu_Gothic
 x ja-JP 漢字中文 Yu_Gothic
 x zh-CN 漢字中文 Yu_Gothic
@@ -2125,7 +2128,7 @@ x pt-BR ひらがなカタカナ Yu_Gothic
 x ja-JP ひらがなカタカナ Yu_Gothic
 x zh-CN ひらがなカタカナ Yu_Gothic
 x ko-KR ひらがなカタカナ Yu_Gothic
-@@ 65 8
+@@ 69 8
 x pt-BR ㄅㄆㄇ SimSun
 x zh-TW ㄅㄆㄇ SimSun
 x zh-CN ㄅㄆㄇ SimSun
@@ -2134,11 +2137,10 @@ x ja-JP ，。「」 Yu_Gothic
 x zh-CN ，。「」 Yu_Gothic
 x pt-BR ＡＢＣ Yu_Gothic
 x ja-JP ＡＢＣ Yu_Gothic
-@@ 75 1
+@@ 79 1
 
 === set-georgia
 @ ext pptx
-@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -2539,16 +2541,15 @@ x ja-JP ＡＢＣ Yu_Gothic
 <a:cs typeface="Georgia"/>
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < set-cambria
-@@ 47 0
+@@ 51 0
 x pt-BR Հայերեն Sylfaen
 x hy-AM Հայերեն Sylfaen
-@@ 81 0
+@@ 85 0
 x pt-BR ←→ Times_New_Roman
 x pt-BR ⇒ Cambria_Math
 
 === set-times-new-roman
 @ ext pptx
-@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -2949,13 +2950,12 @@ x pt-BR ⇒ Cambria_Math
 <a:cs typeface="Times New Roman"/>
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < set-georgia
-@@ 2 6
-@@ 47 2
-@@ 83 1
+@@ 6 6
+@@ 51 2
+@@ 87 1
 
 === unset-aptos
 @ ext pptx
-@ why engine: Hangul in a ja-JP run is drawn in Yu Gothic, in PowerPoint in Malgun Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -3086,59 +3086,58 @@ x pt-BR ⇒ Cambria_Math
 @@ 993 2
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < set-aptos
-@@ 13 3
+@@ 17 3
 x hi-IN हनद Mangal
 x mr-IN हनद Mangal
 x ne-NP हनद Mangal
-@@ 17 2
+@@ 21 2
 x bn-IN বল Vrinda
 x bn-BD বল Vrinda
-@@ 20 1
-x pa-IN ਪਜਬ Raavi
-@@ 22 1
-x gu-IN ગજરત Shruti
 @@ 24 1
-x or-IN ଓଡଆ Kalinga
+x pa-IN ਪਜਬ Raavi
 @@ 26 1
-x ta-IN தமழ Latha
+x gu-IN ગજરત Shruti
 @@ 28 1
-x te-IN తలగ Gautami
+x or-IN ଓଡଆ Kalinga
 @@ 30 1
-x kn-IN ಕನನಡ Tunga
+x ta-IN தமழ Latha
 @@ 32 1
+x te-IN తలగ Gautami
+@@ 34 1
+x kn-IN ಕನನಡ Tunga
+@@ 36 1
 x ml-IN മലയള Kartika
-@@ 34 3
+@@ 38 3
 x si-LK සහල Iskoola_Pota
 x pt-BR ภาษาไทย Angsana_New
 x th-TH ภาษาไทย Cordia_New
-@@ 38 1
+@@ 42 1
 x lo-LA ພາສາລາວ DokChampa
-@@ 44 1
+@@ 48 1
 x km-KH ភសខមរ DaunPenh
-@@ 60 5
+@@ 64 5
 x ja-JP 漢字中文 Yu_Gothic
 x zh-CN 漢字中文 DengXian
 x zh-TW 漢字中文 PMingLiU
 x zh-HK 漢字中文 PMingLiU
 x ko-KR 漢字中文 Malgun_Gothic
-@@ 67 3
+@@ 71 3
 x ja-JP ひらがなカタカナ Yu_Gothic
 x zh-CN ひらがなカタカナ DengXian
 x ko-KR ひらがなカタカナ Malgun_Gothic
-@@ 74 2
+@@ 78 2
 x zh-TW ㄅㄆㄇ PMingLiU
 x zh-CN ㄅㄆㄇ DengXian
-@@ 77 2
+@@ 81 2
 x ja-JP ，。「」 Yu_Gothic
 x zh-CN ，。「」 DengXian
-@@ 80 1
+@@ 84 1
 x ja-JP ＡＢＣ Yu_Gothic
-@@ 82 1
+@@ 86 1
 x ja-JP ★✓ Yu_Gothic
 
 === unset-arial
 @ ext pptx
-@ why engine: Hangul in a ja-JP run is drawn in Yu Gothic, in PowerPoint in Malgun Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -3269,14 +3268,13 @@ x ja-JP ★✓ Yu_Gothic
 @@ 993 2
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < unset-aptos
-@@ 2 6
-@@ 47 2
-@@ 81 1
+@@ 6 6
+@@ 51 2
+@@ 85 1
 x pt-BR ★✓ Segoe_UI_Symbol
 
 === unset-calibri
 @ ext pptx
-@ why engine: Hangul in a ja-JP run is drawn in Yu Gothic, in PowerPoint in Malgun Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -3407,13 +3405,12 @@ x pt-BR ★✓ Segoe_UI_Symbol
 @@ 993 2
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < unset-aptos
-@@ 45 4
-@@ 81 1
+@@ 49 4
+@@ 85 1
 x pt-BR ★✓ Segoe_UI_Symbol
 
 === unset-cambria
 @ ext pptx
-@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -3544,25 +3541,24 @@ x pt-BR ★✓ Segoe_UI_Symbol
 @@ 993 2
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < unset-aptos
-@@ 47 2
-@@ 59 1
+@@ 51 2
+@@ 63 1
 x pt-BR 漢字中文 Yu_Gothic
-@@ 65 2
+@@ 69 2
 x en-US 漢字中文 Yu_Gothic
 x pt-BR ひらがなカタカナ Yu_Gothic
-@@ 73 1
+@@ 77 1
 x pt-BR ㄅㄆㄇ SimSun
-@@ 76 1
+@@ 80 1
 x pt-BR ，。「」 Yu_Gothic
-@@ 79 1
-x pt-BR ＡＢＣ Yu_Gothic
-@@ 81 1
-x pt-BR ★✓ Segoe_UI_Symbol
 @@ 83 1
+x pt-BR ＡＢＣ Yu_Gothic
+@@ 85 1
+x pt-BR ★✓ Segoe_UI_Symbol
+@@ 87 1
 
 === unset-georgia
 @ ext pptx
-@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -3693,16 +3689,15 @@ x pt-BR ★✓ Segoe_UI_Symbol
 @@ 993 2
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < unset-cambria
-@@ 47 0
+@@ 51 0
 x pt-BR Հայերեն Sylfaen
 x hy-AM Հայերեն Sylfaen
-@@ 81 0
+@@ 85 0
 x pt-BR ←→ Times_New_Roman
 x pt-BR ⇒ Cambria_Math
 
 === unset-times-new-roman
 @ ext pptx
-@ why engine: Han text without an East Asian language is drawn in MS Mincho, in PowerPoint in Yu Gothic
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = set-aptos
@@ -3833,8 +3828,8 @@ x pt-BR ⇒ Cambria_Math
 @@ 993 2
 --- ppt/slides/_rels/slide3.xml.rels = @slide1.xml.rels-1
 --- !office < unset-georgia
-@@ 47 2
-@@ 83 1
+@@ 51 2
+@@ 87 1
 
 === pp-fallback
 @ ext pptx
@@ -4051,12 +4046,12 @@ x pt-BR ⇒ Cambria_Math
 <a:endParaRPr lang="en-US" dirty="0"/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < unset-times-new-roman
-@@ 2 33
-@@ 36 9
+@@ 2 37
+@@ 40 9
 x pt-BR 漢字中文 MS_Gothic
 x pt-BR 한국어 Malgun_Gothic
 x pt-BR हनद Nirmala_UI
 x pt-BR العربية Arial
-@@ 46 12
-@@ 59 24
+@@ 50 12
+@@ 63 24
 x th-TH ภาษาไทย Cordia_New

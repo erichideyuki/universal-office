@@ -10,7 +10,7 @@ use uo_jsnum::sort::js_sort_by;
 use uo_opc::xml::Element;
 
 use crate::color::CssColor;
-use crate::model::{FontFallback, ImageRef, OuterShadow, Paragraph, Run, RunExtras, Shape, StyleFont, TabStop, TextBody};
+use crate::model::{FontFallback, ImageRef, OuterShadow, Paragraph, Run, RunDeco, RunExtras, Shape, StyleFont, TabStop, TextBody};
 use crate::source::{int_attr, pint, ta};
 use crate::theme::{Theme, color_from_dml, text_fill_color};
 use uo_opc::xml::Element as El;
@@ -60,6 +60,8 @@ impl LvlPara {
 pub struct LvlBullet {
     pub bu_char: Option<Box<str>>,
     pub bu_auto_num: Option<Box<str>>,
+    /// `buAutoNum startAt` (under `!SlidesRules::ts_text`).
+    pub bu_start_at: Option<f64>,
     pub bu_none: Option<bool>,
     pub bu_font: Option<Box<str>>,
     pub bu_clr: Option<CssColor>,
@@ -74,6 +76,7 @@ impl LvlBullet {
     pub const EMPTY: LvlBullet = LvlBullet {
         bu_char: None,
         bu_auto_num: None,
+        bu_start_at: None,
         bu_none: None,
         bu_font: None,
         bu_clr: None,
@@ -103,6 +106,10 @@ pub struct LvlRun {
     pub ea: Option<Box<str>>,
     pub cs: Option<Box<str>>,
     pub lang: Option<Box<str>>,
+    /// `u`, `a:highlight` and the kind of the lines, read under `!SlidesRules::ts_text`.
+    pub underline: Option<bool>,
+    pub highlight: Option<CssColor>,
+    pub deco: Option<Box<RunDeco>>,
 }
 
 impl LvlRun {
@@ -122,6 +129,9 @@ impl LvlRun {
         ea: None,
         cs: None,
         lang: None,
+        underline: None,
+        highlight: None,
+        deco: None,
     };
 }
 
@@ -226,6 +236,8 @@ pub struct TextStyleContext {
     pub master_ph: PhMap<Arc<StyleLevels>>,
     /// `lstStyle` of the layout's placeholders by `phKey`.
     pub layout_ph: PhMap<Arc<StyleLevels>>,
+    /// `SlidesRules::ts_text`
+    pub ts: bool,
 }
 
 impl Default for TextStyleContext {
@@ -237,6 +249,7 @@ impl Default for TextStyleContext {
             other_style: empty_levels(),
             master_ph: PhMap::default(),
             layout_ph: PhMap::default(),
+            ts: true,
         }
     }
 }
@@ -271,6 +284,22 @@ pub fn read_run_extras(rpr: El<'_>) -> RunExtraProps {
         out.kern = Some(pint(kern) / 100.0);
     }
     out
+}
+
+/// The colour of `<a:highlight>`.
+pub(crate) fn highlight_of(rpr: El<'_>, theme: &Theme) -> Option<CssColor> {
+    color_from_dml(rpr.first_child("a:highlight")?.child_elements().next(), theme)
+}
+
+/// What the lines of an `rPr` have beyond being there (`None`: a single underline in the text's colour, a single
+/// strikethrough, or none).
+pub(crate) fn deco_of(rpr: El<'_>, theme: &Theme) -> Option<Box<RunDeco>> {
+    let deco = RunDeco {
+        underline: ta(rpr, "u").filter(|u| !matches!(*u, "none" | "sng" | "words")).map(Into::into),
+        underline_color: rpr.first_child("a:uFill").and_then(|f| crate::theme::solid_fill_color(f, theme)),
+        double_strike: rpr.attr("strike") == Some("dblStrike"),
+    };
+    (deco != RunDeco::default()).then(|| Box::new(deco))
 }
 
 const LEVEL_NAMES: [&str; 9] =
@@ -313,12 +342,12 @@ fn spread(base: &TextStyleLevel, over: TextStyleLevel) -> TextStyleLevel {
         bullet: pick!(
             base.bullet.as_deref(),
             over.bullet,
-            LvlBullet { bu_char, bu_auto_num, bu_none, bu_font, bu_clr, bu_sz_pct, bu_sz_pt, bu_blip }
+            LvlBullet { bu_char, bu_auto_num, bu_start_at, bu_none, bu_font, bu_clr, bu_sz_pct, bu_sz_pt, bu_blip }
         ),
         run: pick!(
             base.run.as_deref(),
             over.run,
-            LvlRun { sz, bold, italic, color, font, shadow, baseline, cap, strike, spc, kern, ea, cs, lang }
+            LvlRun { sz, bold, italic, color, font, shadow, baseline, cap, strike, spc, kern, ea, cs, lang, underline, highlight, deco }
         ),
     }
 }
@@ -428,6 +457,9 @@ pub fn parse_ppr_level(ppr: El<'_>, theme: &Theme, blip: Option<BlipResolver<'_>
     }
     if let Some(b) = ppr.first_child("a:buAutoNum") {
         lvl.b_mut().bu_auto_num = Some(b.attr("type").unwrap_or("arabicPeriod").into());
+        if !theme.rules.ts_text && b.attr("startAt").is_some() {
+            lvl.b_mut().bu_start_at = b.attr("startAt").map(pint);
+        }
     }
     if ppr.first_child("a:buNone").is_some() {
         lvl.b_mut().bu_none = Some(true);
@@ -488,6 +520,17 @@ pub fn parse_ppr_level(ppr: El<'_>, theme: &Theme, blip: Option<BlipResolver<'_>
                 lvl.r_mut().lang = Some(l.into());
             }
         }
+        if !theme.rules.ts_text {
+            if let Some(u) = ta(def, "u") {
+                lvl.r_mut().underline = Some(u != "none");
+            }
+            if let Some(h) = highlight_of(def, theme) {
+                lvl.r_mut().highlight = Some(h);
+            }
+            if let Some(d) = deco_of(def, theme) {
+                lvl.r_mut().deco = Some(d);
+            }
+        }
         // default text shadow of the level (template titles over a photo)
         if let Some(shd) = def.first_child("a:effectLst").and_then(|e| e.first_child("a:outerShdw")) {
             lvl.r_mut().shadow = Some(read_text_shadow(shd, theme, 0.6));
@@ -526,6 +569,15 @@ pub fn merge_style_levels(layers: &[&StyleLevels]) -> Box<StyleLevels> {
             }
             if src.r().lang.is_some() {
                 dst.r_mut().lang = src.r().lang.clone();
+            }
+            if src.r().underline.is_some() {
+                dst.r_mut().underline = src.r().underline;
+            }
+            if src.r().highlight.is_some() {
+                dst.r_mut().highlight = src.r().highlight.clone();
+            }
+            if src.r().deco.is_some() {
+                dst.r_mut().deco = src.r().deco.clone();
             }
             if src.p().align.is_some() {
                 dst.p_mut().align = src.p().align.clone();
@@ -605,6 +657,9 @@ pub fn merge_style_levels(layers: &[&StyleLevels]) -> Box<StyleLevels> {
             if src.b().bu_char.is_some() || src.b().bu_auto_num.is_some() || src.b().bu_none == Some(true) || src.b().bu_blip.is_some() {
                 dst.b_mut().bu_char = None;
                 dst.b_mut().bu_auto_num = None;
+                if dst.b().bu_start_at.is_some() {
+                    dst.b_mut().bu_start_at = None;
+                }
                 dst.b_mut().bu_none = None;
                 dst.b_mut().bu_blip = None;
                 if src.b().bu_blip.is_some() {
@@ -615,6 +670,7 @@ pub fn merge_style_levels(layers: &[&StyleLevels]) -> Box<StyleLevels> {
                 }
                 if src.b().bu_auto_num.is_some() {
                     dst.b_mut().bu_auto_num = src.b().bu_auto_num.clone();
+                    dst.b_mut().bu_start_at = src.b().bu_start_at;
                 }
                 if src.b().bu_none == Some(true) {
                     dst.b_mut().bu_none = Some(true);
@@ -641,9 +697,15 @@ pub fn resolve_font_alias(font: &str, theme: &Theme) -> Option<Box<str>> {
 /// is absent (direct XML properties always win). Mutates in place.
 pub fn apply_text_styles(tb: &mut TextBody, levels: &StyleLevels, theme: &Theme) {
     let empty = TextStyleLevel::default();
+    // the size at the end of the paragraph before, which an empty paragraph without properties of its own keeps
+    let mut before: Option<f64> = None;
     for p in &mut tb.paragraphs {
         let lvl = level_at(levels, p.level).unwrap_or(&empty);
+        if p.end_sz.is_none() && p.x().bare == Some(true) {
+            p.end_sz = before;
+        }
         apply_paragraph(p, lvl, theme);
+        before = p.runs.iter().rev().find(|r| !r.text.is_empty() && &*r.text != "\n").map_or(p.end_sz, |r| r.sz);
     }
 }
 
@@ -654,6 +716,19 @@ fn level_at(levels: &StyleLevels, level: Option<f64>) -> Option<&TextStyleLevel>
 }
 
 fn apply_paragraph(p: &mut Paragraph, lvl: &TextStyleLevel, theme: &Theme) {
+    let own;
+    let lvl = match p.extras.as_mut().and_then(|x| x.more.as_mut()).and_then(|m| m.own_run.take()) {
+        Some(run) => {
+            own = spread(lvl, TextStyleLevel { run: Some(run), ..TextStyleLevel::default() });
+            &own
+        }
+        None => lvl,
+    };
+    if let Some(font) = p.x().end_font() {
+        let named = Some(font).filter(|f| !f.is_empty()).or(lvl.r().font.as_deref());
+        let font = named.and_then(|f| resolve_font_alias(f, theme)).or_else(|| theme.fonts.as_ref().and_then(|f| f.minor.clone()));
+        p.x_mut().more_mut().end_font = font;
+    }
     if p.align.is_none() && lvl.p().align.is_some() {
         p.align = lvl.p().align.clone();
     }
@@ -726,6 +801,9 @@ fn apply_paragraph(p: &mut Paragraph, lvl: &TextStyleLevel, theme: &Theme) {
             } else if lvl.b().bu_auto_num.is_some() {
                 p.bullet = Some(true);
                 p.bu_mut().bullet_auto_num = lvl.b().bu_auto_num.clone();
+                if lvl.b().bu_start_at.is_some() {
+                    p.x_mut().more_mut().bullet_start_at = lvl.b().bu_start_at;
+                }
             } else if lvl.b().bu_none == Some(true) {
                 p.bullet = Some(false);
             }
@@ -752,6 +830,15 @@ fn apply_paragraph(p: &mut Paragraph, lvl: &TextStyleLevel, theme: &Theme) {
         }
         if r.color.is_none() && lvl.r().color.is_some() {
             r.color = lvl.r().color.clone();
+        }
+        if r.underline.is_none() && lvl.r().underline == Some(true) {
+            r.underline = Some(true);
+            if lvl.r().deco.is_some() && r.x().deco().is_none() {
+                r.x_mut().marks_mut().deco = lvl.r().deco.clone();
+            }
+        }
+        if lvl.r().highlight.is_some() && r.x().highlight().is_none() && &*r.text != "\n" {
+            r.x_mut().marks_mut().highlight = lvl.r().highlight.clone();
         }
         let ex_shadow = r.extras.as_ref().is_some_and(|e| e.fx().shadow.is_some());
         let ex_baseline = r.extras.as_ref().is_some_and(|e| e.baseline.is_some());
@@ -798,6 +885,9 @@ fn apply_paragraph(p: &mut Paragraph, lvl: &TextStyleLevel, theme: &Theme) {
             if let Some(f) = resolve_font_alias(rf, theme) {
                 r.font = Some(f);
             }
+        }
+        if r.font.is_none() && !theme.rules.ts_text {
+            r.font = theme.fonts.as_ref().and_then(|f| f.minor.clone());
         }
     }
 }
@@ -853,6 +943,9 @@ pub fn master_style_for<'c>(ctx: &'c TextStyleContext, ph_type: Option<&str>) ->
     match ph_type {
         Some("title" | "ctrTitle") => &ctx.title_style,
         Some("body" | "subTitle") => &ctx.body_style,
+        // a picture, a table, a chart… holds text as the body does
+        Some("dt" | "ftr" | "sldNum" | "hdr") | None => &ctx.other_style,
+        Some(_) if !ctx.ts => &ctx.body_style,
         _ => &ctx.other_style,
     }
 }

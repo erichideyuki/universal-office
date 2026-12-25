@@ -27,6 +27,8 @@ use super::{ExportError, MAX_LIST_LEVEL, MAX_OUTPUT_UNITS};
 pub struct MarkdownOptions<'a> {
     pub title: Option<&'a str>,
     pub images: Option<ImagesMode>,
+    /// what the TS lost is lost: the text of text boxes and nested tables (the strict replays of its captures)
+    pub ts_losses: bool,
 }
 
 struct Ctx<'a, 'd> {
@@ -36,7 +38,15 @@ struct Ctx<'a, 'd> {
     note_seq: usize,
     used_comments: OrderedNumbers,
     images_omit: bool,
+    ts_losses: bool,
+    /// the text of the boxes of the paragraph, for after it; `None` where only inline text fits (cells, list items)
+    boxes: Option<Vec<U16Buf>>,
+    /// boxes and tables around
+    depth: usize,
 }
+
+/// The deepest box or table with its text.
+const MAX_DEPTH: usize = 64;
 
 /// The lines of the output and their total length, against [`MAX_OUTPUT_UNITS`].
 #[derive(Default)]
@@ -143,6 +153,9 @@ fn run_md(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
         out.push_str(&format!("[^n{seq}]"));
         return out;
     }
+    if !ctx.ts_losses && ext.is_some_and(|e| e.textbox.is_some() || e.group.is_some()) {
+        return drawing_md(run, ctx);
+    }
     let mut escaped = Vec::with_capacity(run.text.len());
     escape_md_into(&mut escaped, run.text.units());
     let mut t = emphasize(&escaped, &run.props);
@@ -156,6 +169,44 @@ fn run_md(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
         t = linked;
     }
     t
+}
+
+/// The text of a text box or of the drawings of a group: after the paragraph, or in place where only inline text fits.
+fn drawing_md(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
+    let mut out = U16Buf::new();
+    let Some(ext) = run.ext().filter(|_| ctx.depth < MAX_DEPTH) else { return out };
+    ctx.depth += 1;
+    if let Some(tb) = ext.textbox.as_deref() {
+        let after = ctx.boxes.take();
+        let mut texts = Vec::new();
+        for p in &final_paragraphs(tb.content.flat_paragraphs()).paras {
+            let t = inline_runs(&p.runs, ctx);
+            if !trim_units(t.units()).is_empty() {
+                texts.push(t);
+            }
+        }
+        let quote = after.is_some();
+        let mut b = U16Buf::new();
+        for (i, t) in texts.iter().enumerate() {
+            if i > 0 {
+                b.push_str(if quote { "\n>\n" } else { "<br>" });
+            }
+            if quote {
+                b.push_str("> ");
+            }
+            b.push_buf(t);
+        }
+        ctx.boxes = after;
+        match ctx.boxes.as_mut() {
+            Some(boxes) if !b.is_empty() => boxes.push(b),
+            Some(_) => {}
+            None => out = b,
+        }
+    } else if let Some(g) = ext.group.as_deref() {
+        g.items.iter().for_each(|i| out.push_buf(&run_md(&i.run, ctx)));
+    }
+    ctx.depth -= 1;
+    out
 }
 
 fn inline_runs(runs: &[Run], ctx: &mut Ctx<'_, '_>) -> U16Buf {
@@ -203,6 +254,23 @@ fn cell_text(cell: &Cell, ctx: &mut Ctx<'_, '_>, finalize: bool) -> Vec<u16> {
         for (i, p) in cell.content.paras.iter().enumerate() {
             emit(p, i == 0, &mut inner, ctx);
         }
+    }
+    // a table inside a cell: Markdown has none, and a cell may have the HTML of one
+    let shown = if ctx.ts_losses || ctx.depth >= MAX_DEPTH { 0 } else { usize::MAX };
+    for a in cell.content.tables.iter().take(shown) {
+        ctx.depth += 1;
+        inner.push_str("<table>");
+        for row in &a.table.rows {
+            inner.push_str("<tr>");
+            for c in &row.cells {
+                inner.push_str("<td>");
+                inner.push_units(&cell_text(c, ctx, true));
+                inner.push_str("</td>");
+            }
+            inner.push_str("</tr>");
+        }
+        inner.push_str("</table>");
+        ctx.depth -= 1;
     }
     cell_text_escape(inner.units())
 }
@@ -276,6 +344,9 @@ pub fn to_markdown_units(doc: &ExportDoc<'_>, opts: &MarkdownOptions<'_>) -> Res
         note_seq: 0,
         used_comments: OrderedNumbers::default(),
         images_omit: opts.images == Some(ImagesMode::Omit),
+        ts_losses: opts.ts_losses,
+        boxes: None,
+        depth: 0,
     };
     let mut out = Lines::default();
     if let Some(title) = opts.title.or(doc.title).filter(|t| !t.is_empty()) {
@@ -298,7 +369,10 @@ pub fn to_markdown_units(doc: &ExportDoc<'_>, opts: &MarkdownOptions<'_>) -> Res
             }
             OrderedBlock::Para(p) => p,
         };
+        // after a paragraph there is room for its boxes; a list item has them in it
+        ctx.boxes = p.props.numbering.is_none().then(Vec::new);
         let inner = inline_runs(&p.runs, &mut ctx);
+        let boxes = ctx.boxes.take().unwrap_or_default();
         if let Some(num) = &p.props.numbering {
             let n = indent_count(num.ilvl)?;
             let mut line = U16Buf::new();
@@ -325,6 +399,10 @@ pub fn to_markdown_units(doc: &ExportDoc<'_>, opts: &MarkdownOptions<'_>) -> Res
             out.push(line)?;
         } else {
             out.push(U16Buf::new())?;
+        }
+        for mut b in boxes {
+            b.push_str("\n");
+            out.push(b)?;
         }
     }
 

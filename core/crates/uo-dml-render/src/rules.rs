@@ -65,6 +65,10 @@ pub struct SlidesRules {
     /// The drawing goes to a page (a PDF, the Sheet print), not to the screen: a line keeps its width there, while on the
     /// screen it has at least 1 px. Set for the emission by those hosts ([`SlidesRules::for_paper`]).
     pub on_paper: bool,
+    /// The text of a body laid out and read as the TS did, where the conformance corpus measured PowerPoint otherwise
+    /// (`uo-dml-render.md` "The text body as PowerPoint lays it out": anchors, columns, vertical text, `upright`, numbering,
+    /// alignment, line spacing under an autofit, underlines, highlights, the placeholders a slide matches).
+    pub ts_text: bool,
     /// The chart engine's switches (`ts_pixel_lines` counts for the shapes too).
     pub charts: ChartRules,
 }
@@ -88,6 +92,7 @@ impl SlidesRules {
             ts_gradients: true,
             ts_presets: true,
             on_paper: false,
+            ts_text: true,
             charts: ChartRules::ts_strict(),
         }
     }

@@ -314,7 +314,6 @@ l 283.61 = 141.25 = DepoisHxg
 o image 85.05 83.5 205.05 203.5
 
 === ct-diamond-tight-center-largest
-@ why engine: wrapping on the largest side of a centred contour takes the left in ours, the right in Word
 --- word/media/image1.png = ct-circle-through-center
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1

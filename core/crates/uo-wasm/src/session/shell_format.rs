@@ -515,30 +515,11 @@ fn collect_images(doc: &Document) -> Vec<(DrawingId, String, Vec<u8>)> {
     out
 }
 
-/// `exportOdt(opts)` (8814): the body (with the plugin fallback) as ONE section with the body's `sectPr` and no
-/// headers/footers, the notes, comments, styles and bookmarks of the document; nothing else of it (the TS
-/// `FullDocument` literal has no formatting, background or properties).
+/// `exportOdt(opts)` (8814): the document with the plugin fallback in the body. Its styles, sections, headers and notes go with it
+/// (the TS gave the writer the body in one section only).
 fn export_odt(s: &Session, omit_images: bool) -> Result<Vec<u8>, String> {
     let doc = s.document();
-    let body = with_plugin_fallback(&doc.body);
-    let blocks = body.block_count();
-    let sect_pr = doc.sections.last().map(|x| std::sync::Arc::clone(&x.sect_pr)).unwrap_or_default();
-    let section = uo_docx::model::section::Section {
-        sect_pr,
-        block_start: uo_docx::js::JsNumber::Num(0.0),
-        block_end: uo_docx::js::JsNumber::Num(blocks as f64),
-        ..uo_docx::model::section::Section::default()
-    };
-    let fd = Document {
-        body,
-        sections: std::sync::Arc::from(vec![section]),
-        notes: std::sync::Arc::clone(&doc.notes),
-        comments: std::sync::Arc::clone(&doc.comments),
-        styles: std::sync::Arc::clone(&doc.styles),
-        bookmarks: std::sync::Arc::clone(&doc.bookmarks),
-        media: doc.media.clone(),
-        ..Document::default()
-    };
+    let fd = Document { body: with_plugin_fallback(&doc.body), ..doc.clone() };
     let images = if omit_images { uo_docx::odf::write_odt::OdtImages::Omit } else { uo_docx::odf::write_odt::OdtImages::Embed };
     uo_docx::odf::write_odt::write_odt(&fd, &uo_docx::odf::write_odt::OdtOptions { images }).map_err(|e| format!("{e:?}"))
 }
@@ -565,10 +546,13 @@ fn export_text(
     };
     let images = if omit { uo_docx::export::ImagesMode::Omit } else { uo_docx::export::ImagesMode::Data };
     if markdown {
-        uo_docx::export::to_markdown_units(&ed, &uo_docx::export::MarkdownOptions { title, images: Some(images) })
+        uo_docx::export::to_markdown_units(&ed, &uo_docx::export::MarkdownOptions { title, images: Some(images), ts_losses: false })
             .map_err(|e| format!("{e}"))
     } else {
-        Ok(uo_docx::export::to_html_units(&ed, &uo_docx::export::HtmlOptions { full_document: None, title, images: Some(images) }))
+        Ok(uo_docx::export::to_html_units(
+            &ed,
+            &uo_docx::export::HtmlOptions { full_document: None, title, images: Some(images), ts_losses: false },
+        ))
     }
 }
 

@@ -4,12 +4,16 @@
 //! - [`layout`]: [`layout_text_body`], [`need_measures`], [`format_auto_num`], [`cell_body`] and the result types.
 //! - [`measure`]: [`MeasureTable`] (the advance-table input) and the requests of the two-phase protocol.
 
+pub mod emoji;
+pub mod face_numbers;
 pub mod fallback;
 pub mod layout;
+pub mod marks;
 pub mod measure;
+pub mod number;
 
 pub use layout::{
-    LayoutError, LayoutFont, LayoutTextOptions, PlacedBullet, PlacedLine, PlacedRun, SYMBOL_FAMILY, TextLayoutResult, cell_body,
+    Flow, LayoutError, LayoutFont, LayoutTextOptions, PlacedBullet, PlacedLine, PlacedRun, SYMBOL_FAMILY, TextLayoutResult, cell_body,
     format_auto_num, layout_text_body, layout_text_body_traced, need_measures,
 };
 pub use measure::{

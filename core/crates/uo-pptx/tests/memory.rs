@@ -216,10 +216,12 @@ fn m3_model_type_sizes_are_within_budget() {
         ("BodyExtras", size_of::<BodyExtras>(), 144),
         ("Paragraph", size_of::<Paragraph>(), 240),
         ("ParaBullet", size_of::<ParaBullet>(), 112),
-        ("ParaExtras", size_of::<ParaExtras>(), 40),
+        // conformance 2026-12: + `more` (8 B, a box: the end mark's font, `pPr/defRPr`, `startAt`)
+        ("ParaExtras", size_of::<ParaExtras>(), 48),
         ("Run", size_of::<Run>(), 120),
         // wave 5: + `font_fallback` (8 B, a box: the fallback context of East Asian / complex-script runs)
-        ("RunExtras", size_of::<RunExtras>(), 160),
+        // conformance 2026-12: + `marks` (8 B, a box: the highlight and the kinds of the lines)
+        ("RunExtras", size_of::<RunExtras>(), 168),
         ("RunFx", size_of::<RunFx>(), 304),
         ("TextStyleLevel", size_of::<TextStyleLevel>(), 24),
         ("TimeNode", size_of::<TimeNode>(), 192),

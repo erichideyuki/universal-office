@@ -14,6 +14,7 @@ pub mod calc;
 pub mod files;
 pub mod office;
 pub mod pack;
+pub mod playback;
 pub mod run;
 pub mod sheet;
 pub mod slides;
@@ -44,10 +45,20 @@ pub struct Outcome {
     pub in_part: bool,
 }
 
-/// `UO_CONF_DUMP=1`: every difference is printed, not only the first of a document (to work on one).
+thread_local! {
+    static DUMP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Whether the document this thread compares is printed in full: every difference and, where an area has them, both sides.
+/// `UO_CONF_DUMP=<name>`, or `all` (or `1`) for every one of the run.
+#[must_use]
 pub fn dump() -> bool {
-    static DUMP: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *DUMP.get_or_init(|| std::env::var_os("UO_CONF_DUMP").is_some())
+    DUMP.get()
+}
+
+/// The thread begins with the document `name` ([`dump`]).
+pub(crate) fn begin(name: &str) {
+    DUMP.set(std::env::var("UO_CONF_DUMP").is_ok_and(|n| n == name || n == "all" || n == "1"));
 }
 
 impl Outcome {

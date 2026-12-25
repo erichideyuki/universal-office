@@ -18,6 +18,8 @@ pub struct CondRuleOut {
     pub attrs: String,
     /// Children (`<formula>`, `<colorScale>`…).
     pub body: String,
+    /// The first formula, not escaped.
+    pub f1: Option<String>,
     pub dxf_id: Option<usize>,
     pub priority: u32,
     pub stop_if_true: bool,
@@ -295,34 +297,93 @@ pub fn read_cf(g: &XlsGlobals, r: &Rd<'_>, dxfs: &mut Vec<String>, ctx: &Formula
 }
 
 fn basic_rule(ct: u8, cp: u8, f1: Option<&str>, f2: Option<&str>, dxf_id: Option<usize>, priority: u32) -> Option<CondRuleOut> {
-    let rule =
-        |ty: &str, attrs: String, body: String| CondRuleOut { ty: ty.to_owned(), attrs, body, dxf_id, priority, stop_if_true: false };
+    let rule = |ty: &str, attrs: String, body: String| CondRuleOut {
+        ty: ty.to_owned(),
+        attrs,
+        body,
+        f1: f1.map(str::to_owned),
+        dxf_id,
+        priority,
+        stop_if_true: false,
+    };
     if ct == 1 {
         let op = OPERATORS.get(usize::from(cp)).copied().filter(|o| !o.is_empty())?;
-        let f1 = f1?;
+        let f = f1?;
         let two = cp == 1 || cp == 2;
         if two && f2.is_none() {
             return None;
         }
-        let mut body = format!("<formula>{}</formula>", xml_text_s(f1));
+        let mut body = format!("<formula>{}</formula>", xml_text_s(f));
         if two {
             body.push_str(&format!("<formula>{}</formula>", xml_text_s(f2.unwrap_or(""))));
         }
         return Some(rule("cellIs", format!(" operator=\"{op}\""), body));
     }
     if ct == 2
-        && let Some(f1) = f1
+        && let Some(f) = f1
     {
-        return Some(rule("expression", String::new(), format!("<formula>{}</formula>", xml_text_s(f1))));
+        return Some(rule("expression", String::new(), format!("<formula>{}</formula>", xml_text_s(f))));
     }
     None
 }
 
-/// The rule by the template (icfTemplate) when it defines the OOXML type: average, unique/duplicate.
-fn template_rule(tpl: u16, r: &Rd<'_>, parm: usize, dxf_id: Option<usize>, priority: u32) -> Option<CondRuleOut> {
-    let rule =
-        |ty: &str, attrs: String| CondRuleOut { ty: ty.to_owned(), attrs, body: String::new(), dxf_id, priority, stop_if_true: false };
+/// The first text constant of a formula.
+fn text_constant(f: &str) -> Option<String> {
+    let mut rest = f.split_once('"')?.1;
+    let mut out = String::new();
+    loop {
+        let (part, after) = rest.split_once('"')?;
+        out.push_str(part);
+        // a doubled quote is one of the text
+        match after.strip_prefix('"') {
+            Some(more) => {
+                out.push('"');
+                rest = more;
+            }
+            None => return Some(out),
+        }
+    }
+}
+
+/// The rule by the template (icfTemplate) when it defines the OOXML type: average, unique/duplicate, top N; and those that keep
+/// their formula `f1`: a text, blanks, errors and dates.
+fn template_rule(tpl: u16, r: &Rd<'_>, parm: usize, f1: Option<&str>, dxf_id: Option<usize>, priority: u32) -> Option<CondRuleOut> {
+    let rule = |ty: &str, attrs: String| CondRuleOut {
+        ty: ty.to_owned(),
+        attrs,
+        body: String::new(),
+        f1: f1.map(str::to_owned),
+        dxf_id,
+        priority,
+        stop_if_true: false,
+    };
+    let with_formula = |ty: &str, attrs: String| {
+        let body = format!("<formula>{}</formula>", xml_text_s(f1?));
+        Some(CondRuleOut { body, ..rule(ty, attrs) })
+    };
     match tpl {
+        // CFExFilterParams: fTop, fPercent, then iParam u16
+        0x05 => Some(rule("top10", top_attrs(r.u8(parm), r.u16(parm + 1)))),
+        0x08 => {
+            // CFExTextTemplateParams: ctp u16
+            let (ty, op) = match r.u16(parm) {
+                0 => ("containsText", "containsText"),
+                1 => ("notContainsText", "notContains"),
+                2 => ("beginsWith", "beginsWith"),
+                3 => ("endsWith", "endsWith"),
+                _ => return None,
+            };
+            let text = text_constant(f1?)?;
+            with_formula(ty, format!(" operator=\"{op}\" text=\"{}\"", xml_text_s(&text)))
+        }
+        0x09 => with_formula("containsBlanks", String::new()),
+        0x0a => with_formula("notContainsBlanks", String::new()),
+        0x0b => with_formula("containsErrors", String::new()),
+        0x0c => with_formula("notContainsErrors", String::new()),
+        0x0f..=0x18 => {
+            let period = TIME_PERIODS.get(usize::from(tpl - 0x0f))?;
+            with_formula("timePeriod", format!(" timePeriod=\"{period}\""))
+        }
         0x07 => Some(rule("uniqueValues", String::new())),
         0x1b => Some(rule("duplicateValues", String::new())),
         0x19 | 0x1a | 0x1d | 0x1e => {
@@ -344,6 +405,17 @@ fn template_rule(tpl: u16, r: &Rd<'_>, parm: usize, dxf_id: Option<usize>, prior
         }
         _ => None,
     }
+}
+
+/// The periods of the templates 0x0F to 0x18.
+const TIME_PERIODS: [&str; 10] =
+    ["today", "tomorrow", "yesterday", "last7Days", "lastMonth", "nextMonth", "thisWeek", "nextWeek", "lastWeek", "thisMonth"];
+
+/// The attributes of a top/bottom N rule: its flags (fTop, fPercent) and the N.
+fn top_attrs(fl: u8, rank: u16) -> String {
+    let percent = if fl & 2 != 0 { " percent=\"1\"" } else { "" };
+    let bottom = if fl & 1 == 0 { " bottom=\"1\"" } else { "" };
+    format!("{percent}{bottom} rank=\"{rank}\"")
 }
 
 const ICON_SETS: [&str; 17] = [
@@ -448,13 +520,14 @@ pub fn read_cf12(g: &XlsGlobals, r: &Rd<'_>, dxfs: &mut Vec<String>, ctx: &Formu
         ty: ty.to_owned(),
         attrs,
         body,
+        f1: None,
         dxf_id: dxf,
         priority,
         stop_if_true: false,
     };
     match ct {
         1 | 2 => {
-            rule = template_rule(tpl, r, parm, dxf_id, priority)
+            rule = template_rule(tpl, r, parm, f1.as_deref(), dxf_id, priority)
                 .or_else(|| basic_rule(ct, cp, f1.as_deref(), f2.as_deref(), dxf_id, priority));
         }
         3 => {
@@ -501,17 +574,7 @@ pub fn read_cf12(g: &XlsGlobals, r: &Rd<'_>, dxfs: &mut Vec<String>, ctx: &Formu
         }
         5 => {
             // CFFilter: cbFilter u16, reserved u8, flags (fTop, fPercent), iParam u16
-            let fl = r.u8(p + 3);
-            let rank = r.u16(p + 4);
-            let mut attrs = String::new();
-            if fl & 2 != 0 {
-                attrs.push_str(" percent=\"1\"");
-            }
-            if fl & 1 == 0 {
-                attrs.push_str(" bottom=\"1\"");
-            }
-            attrs.push_str(&format!(" rank=\"{rank}\""));
-            rule = Some(mk("top10", attrs, String::new(), dxf_id));
+            rule = Some(mk("top10", top_attrs(r.u8(p + 3), r.u16(p + 4)), String::new(), dxf_id));
         }
         6 => {
             // CFMultistate: unused (2), reserved (1), cStates, iIconSet, flags (fIconOnly, -, fReverse), rgStates
@@ -547,6 +610,11 @@ pub fn read_cf12(g: &XlsGlobals, r: &Rd<'_>, dxfs: &mut Vec<String>, ctx: &Formu
     rule
 }
 
+/// The CONDFMT a CFEX extends (its nID), and whether with the CF12 that follows it (fIsCF12) or in the rule it has.
+pub fn extended_cf(r: &Rd<'_>) -> Option<(u32, bool)> {
+    (r.len() >= 18).then(|| (u32::from(r.u16(16)), r.u32(12) != 0))
+}
+
 /// `applyCfEx`: CFEX (fIsCF12 = 0) extends the rule `icf` of the CONDFMT `nID`: priority, stop-if-true, the DXFN12
 /// (full colours) and the template (average, unique/duplicate become their own OOXML type).
 pub fn apply_cf_ex(g: &XlsGlobals, r: &Rd<'_>, dxfs: &mut Vec<String>, cond_formats: &mut [CondFormatOut], by_nid: &[(u32, usize)]) {
@@ -578,7 +646,7 @@ pub fn apply_cf_ex(g: &XlsGlobals, r: &Rd<'_>, dxfs: &mut Vec<String>, cond_form
         }
         p = end;
     }
-    if let Some(t) = template_rule(tpl, r, p + 1, rule.dxf_id, rule.priority) {
+    if let Some(t) = template_rule(tpl, r, p + 1, rule.f1.as_deref(), rule.dxf_id, rule.priority) {
         rule.ty = t.ty;
         rule.attrs = t.attrs;
         rule.body = t.body;

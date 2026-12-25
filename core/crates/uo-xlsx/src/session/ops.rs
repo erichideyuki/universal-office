@@ -991,6 +991,9 @@ impl Session {
             None => self.copy_text(sheet, col, row, dcol, drow, shift),
         };
         self.set_cell_value(dcol, drow, &text);
+        if from.is_none() && !self.opts.rules.ts_fill_retypes {
+            self.keep_digits(sheet, col, row, dcol, drow);
+        }
         if values_only {
             return;
         }
@@ -1241,8 +1244,12 @@ impl Session {
     /// `find(query, opts)`: the next (or previous) matching cell from the active one, row by row; selects it.
     pub fn find(&mut self, query: &[u16], o: FindOptions) -> Option<(usize, String)> {
         let srch = self.search(query, o);
-        if srch.is_empty() || self.views.is_empty() {
+        if self.views.is_empty() {
             return None;
+        }
+        if srch.is_empty() {
+            // a lone `~`: Excel stops at the cell the search starts from (`sheet/find/find-part` of the conformance corpus)
+            return (!query.is_empty()).then(|| (self.sel.sheet, a1(self.sel.col, self.sel.row)));
         }
         let n = self.views.len();
         let mut order = Vec::new();

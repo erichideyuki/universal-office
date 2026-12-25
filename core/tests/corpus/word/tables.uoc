@@ -764,7 +764,6 @@ o path 385.15 139.82 386.11 161.54
 @+ 25 2
 
 === tb-styles-c14
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1068,7 +1067,6 @@ o path 378.67 352.49 380.83 365.21
 @+ 262 2
 
 === tb-styles-c15
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

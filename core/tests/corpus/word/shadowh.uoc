@@ -1452,7 +1452,6 @@ l 107.78 = 142.48 12 DepoisHxg
 o image 78.84 81.84 457.08 101.64
 
 === shh-empty-18
-@ why engine: an empty paragraph with a text shadow
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1473,14 +1472,10 @@ o image 78.84 81.84 457.08 101.64
 <w:szCs w:val="36"/>
 @@ 33 2
 </w:pPr>
---- !office
-look
-page 595.32 841.92
-l 81.96 85.1 136.5 12 AntesHxg
+--- !office < shh-cb-8-b6
+@@ 4 3
 l 122.3 = 133.85 = MeioHxg
 l 162.62 = 142.48 = DepoisHxg
-o image 71.64 78.84 109.2 122.4
-o image = 119.16 109.02 162.54
 
 === shh-exact-18
 --- [Content_Types].xml = @[Content_Types].xml-1
