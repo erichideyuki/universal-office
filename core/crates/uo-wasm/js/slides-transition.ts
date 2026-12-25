@@ -1,9 +1,8 @@
-// MOVED CODE (Slides P5, record core/docs/modules/uo-bindings.md "Slides without the TS model (as built)"): transition.ts of the
-// frozen TS (`slides/packages/slides-core/src/transition.ts`, ts-ref-092 5332dbfa, identical in this repo), copied verbatim for
-// the Rust path of the viewer, which paints the slide-show transitions with it and imports no slides-core engine module. The
-// comments below are the frozen TS's own (Portuguese). Adaptations: (1) `./reveal.js` is `./slides-reveal.ts` (its own verbatim
-// copy); (2) `SlideTransitionInfo` of `./timing.js` is the local `TransitionInfo` (the fields the painter reads).
-import { applyReveal } from './slides-reveal.ts';
+// The transitions of the show, as PowerPoint's films have them (core/tests/playback/painter.test.mjs measures how far they are).
+// Began as the transition.ts of the frozen TS (whose comments, in Portuguese, are still here); the ones of sheets in space are in
+// slides-transition-3d.ts.
+import { applySoftReveal } from './slides-reveal.ts';
+import { course, paint3d } from './slides-transition-3d.ts';
 /** The transition being painted (the fields of `SlideTransitionInfo` this module reads). */
 export interface TransitionInfo { type: string; attrs: Record<string, string>; durMs: number }
 
@@ -27,11 +26,14 @@ function easeInOut(p: number): number {
   return 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
 }
 
-/** Ease-out cúbico (medido: cobrir na DIAGONAL anda rápido no começo). */
-function easeOut3(p: number): number {
-  const q = 1 - Math.max(0, Math.min(1, p));
-  return 1 - q * q * q;
-}
+/** The way of a slide that covers from a corner, at twelve equal steps (measured). */
+const BLINDS_UP = 20, BLINDS_LYING = 16;
+/** how fast the ring of the ripple grows (heights of the slide in the whole time) */
+const RIPPLE_CORNER = 2, RIPPLE_MIDDLE = 0.9;
+const COMB_UP = [0, 0, 0, 0.03, 0.12, 0.27, 0.49, 0.76, 1, 1, 1, 1, 1], COMB_LYING = [0, 0.01, 0.05, 0.14, 0.24, 0.35, 0.56, 0.82, 1, 1, 1, 1, 1];
+const NEWS = [0, 0.18, 0.42, 0.57, 0.69, 0.79, 0.87, 0.91, 0.96, 0.98, 0.99, 1, 1];
+const UNCOVER_CORNER = [0, 0.02, 0.12, 0.49, 0.88, 1, 1, 1, 1, 1, 1, 1, 1];
+const COVER_CORNER = [0, 0, 0.06, 0.38, 0.62, 0.8, 0.88, 0.93, 0.96, 0.98, 0.99, 1, 1];
 
 const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
 
@@ -66,38 +68,6 @@ function scratch(slot: number, w: number, h: number): { c: Scratch; x: CanvasRen
   x.globalCompositeOperation = 'source-over';
   x.clearRect(0, 0, w, h);
   return { c, x };
-}
-
-/**
- * Máscara ANGULAR (relógio: 12h, sentido horário) por pontos (fração da volta,
- * alfa) em ordem crescente — gradiente cônico; `ccw` espelha (anti-horário).
- * Devolve false sem `createConicGradient` (quem chama cai na máscara dura).
- */
-function conicMask(m: CanvasRenderingContext2D, r: TransitionRect, pts: [number, number][], ccw = false): boolean {
-  const mk = m as unknown as { createConicGradient?: (a: number, x: number, y: number) => CanvasGradient };
-  if (typeof mk.createConicGradient !== 'function') return false;
-  const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-  const g = mk.createConicGradient.call(m, -Math.PI / 2, cx, cy);
-  const list = ccw ? pts.map(([o, a]): [number, number] => [1 - o, a]).reverse() : pts;
-  let last = 0;
-  for (const [o, a] of list) {
-    last = Math.max(last, clamp01(o));
-    g.addColorStop(last, `rgba(255,255,255,${clamp01(a)})`);
-  }
-  m.fillStyle = g;
-  m.fillRect(r.x, r.y, r.w, r.h);
-  return true;
-}
-
-/** Pontos de uma roda de `n` raios no progresso `q`: borda de ataque SUAVE, raio de partida nítido. */
-function wheelPts(n: number, q: number, soft: number): [number, number][] {
-  const span = 1 / n, pts: [number, number][] = [];
-  const s = Math.min(soft, span * q * 2, span * (1 - q) * 2);
-  for (let i = 0; i < n; i++) {
-    const a0 = i * span, front = a0 + span * q;
-    pts.push([a0, 1], [front - s / 2, 1], [front + s / 2, 0], [a0 + span, 0]);
-  }
-  return pts;
 }
 
 /** Cor média de um cantinho (inferior esquerdo) da imagem — o FUNDO do slide. */
@@ -195,16 +165,6 @@ function dirVec(dir: string): [number, number] {
   }
 }
 
-/** Imagem com máscara de revelação sobre a origem (destino revela-se pelo filtro). */
-function revealOver(ctx: CanvasRenderingContext2D, from: CanvasImageSource, to: CanvasImageSource, r: TransitionRect, filter: string, q: number): void {
-  draw(ctx, from, r);
-  ctx.save();
-  const a = applyReveal(ctx, filter, q, r.x, r.y, r.w, r.h);
-  ctx.globalAlpha *= a;
-  draw(ctx, to, r);
-  ctx.restore();
-}
-
 /** Desenha `img` escalada (kx,ky) em torno do centro do retângulo, com rotação opcional. */
 function drawScaled(ctx: CanvasRenderingContext2D, img: CanvasImageSource, r: TransitionRect, kx: number, ky: number, rot = 0, alpha = 1, cx = r.x + r.w / 2, cy = r.y + r.h / 2): void {
   if (kx <= 0.001 || ky <= 0.001 || alpha <= 0) return;
@@ -231,10 +191,11 @@ export function paintTransition(ctx: CanvasRenderingContext2D, from: CanvasImage
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, canvasW, canvasH);
   ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  if (paint3d(ctx, from, to, tr.type, a, p, r, canvasW, canvasH, (img, dx, dy) => draw(ctx, img, r, dx, dy))) { ctx.restore(); return; }
   switch (tr.type) {
     case 'cut': {
       // "cortar pelo preto": metade no anterior, metade em preto
-      if (thruBlk) { if (p < 0.5) draw(ctx, from, r); }
+      if (thruBlk) { if (p <= 0.5) draw(ctx, from, r); }
       else draw(ctx, p > 0 ? to : from, r); // p = 0 só no quadro preto inicial do export
       break;
     }
@@ -259,18 +220,17 @@ export function paintTransition(ctx: CanvasRenderingContext2D, from: CanvasImage
       break;
     }
     case 'cover': {
-      // medido: reto = ease in-out de potência 3; diagonal = ease-out cúbico
+      // measured: straight = ease in-out of power 3; from a corner = nothing for a fifth of the time, then fast
       const [vx, vy] = dirVec(dir || 'l');
-      const e = vx !== 0 && vy !== 0 ? easeOut3(p) : easePow(p, 3);
+      const e = vx !== 0 && vy !== 0 ? course(p, COVER_CORNER) : easePow(p, 3);
       draw(ctx, from, r);
       draw(ctx, to, r, -vx * r.w * (1 - e), -vy * r.h * (1 - e));
       break;
     }
     case 'pull': {
-      // medido: reto ~quadrático e termina em 90% do tempo; DIAGONAL sai de 7% a 38% (suave)
+      // medido: reto = a curva de cobrir; DIAGONAL sai no primeiro terço
       const [vx, vy] = dirVec(dir || 'l');
-      const t = clamp01((p - 0.07) / 0.31);
-      const e = vx !== 0 && vy !== 0 ? t * t * (3 - 2 * t) : easePow(p, 1.8, 0.9);
+      const e = vx !== 0 && vy !== 0 ? course(p, UNCOVER_CORNER) : easePow(p, 3);
       draw(ctx, to, r);
       draw(ctx, from, r, vx * r.w * e, vy * r.h * e);
       break;
@@ -320,26 +280,21 @@ export function paintTransition(ctx: CanvasRenderingContext2D, from: CanvasImage
       break;
     }
     case 'blinds': {
-      // persianas 3D: 12 lâminas giram no próprio eixo, escalonadas ao longo da tela
-      const vert = dir === 'vert';
-      const n = 12;
+      // measured: slats that turn on their own axis, from the middle of the slide outwards
+      const vert = dir === 'vert', n = vert ? BLINDS_UP : BLINDS_LYING, mid = (n - 1) / 2;
       for (let i = 0; i < n; i++) {
-        const f = (p - 0.1 - (0.4 * i) / (n - 1)) / 0.35;
+        const f = (p - 0.1 - (0.385 * Math.abs(i - mid)) / mid) / 0.3;
         if (vert) flipTile(ctx, from, to, r.x + (i * r.w) / n, r.y, r.w / n + 0.5, r.h, f, false);
         else flipTile(ctx, from, to, r.x, r.y + (i * r.h) / n, r.w, r.h / n + 0.5, f, true);
       }
       break;
     }
     case 'checker': {
-      // quadriculado 3D: peças viram escalonadas da esquerda p/ a direita (vert: de cima p/ baixo)
-      const vert = dir === 'vert';
-      const cols = 10, rows = 6;
-      for (let rI = 0; rI < rows; rI++) {
-        for (let c = 0; c < cols; c++) {
-          const lead = vert ? rI / (rows - 1) : c / (cols - 1);
-          const f = (p - 0.5 * lead - 0.05 * hash01(c, rI)) / 0.45;
-          flipTile(ctx, from, to, r.x + (c * r.w) / cols, r.y + (rI * r.h) / rows, r.w / cols + 0.5, r.h / rows + 0.5, f, vert);
-        }
+      // measured: seven by five tiles turn on their own axis, one column (row) after another
+      const vert = dir === 'vert', cols = 7, rows = 5;
+      for (let j = 0; j < rows; j++) for (let c = 0; c < cols; c++) {
+        const lead = vert ? j / (rows - 1) : c / (cols - 1), f = (p - 0.4 * lead - 0.15 * hash01(c, j)) / 0.42;
+        flipTile(ctx, from, to, r.x + (c * r.w) / cols, r.y + (j * r.h) / rows, r.w / cols + 0.5, r.h / rows + 0.5, f, vert);
       }
       break;
     }
@@ -384,81 +339,88 @@ export function paintTransition(ctx: CanvasRenderingContext2D, from: CanvasImage
       }
       break;
     }
-    case 'wedge': {
-      // cunha: duas frentes simétricas a partir das 12h, bordas suaves (como a roda)
-      const h = p / 2, sw = Math.min(0.06, p, 1 - p);
-      let ok = false;
+    case 'wedge': case 'wheel': case 'wheelReverse': {
+      // the masks of the effects of the same names; the reverse is the wheel in a mirror
+      const n = Math.max(1, parseInt(a['spokes'] ?? (tr.type === 'wheel' ? '4' : '1'), 10) || 1);
       softOver(ctx, from, to, r, canvasW, canvasH, (m) => {
-        ok = conicMask(m, r, [[0, 1], [h - sw / 2, 1], [h + sw / 2, 0], [1 - h - sw / 2, 0], [1 - h + sw / 2, 1], [1, 1]]);
+        if (tr.type === 'wheelReverse') { m.translate(2 * r.x + r.w, 0); m.scale(-1, 1); }
+        applySoftReveal(m, tr.type === 'wedge' ? 'wedge' : `wheel(${n})`, p, false, r.x, r.y, r.w, r.h);
       });
-      if (!ok) revealOver(ctx, from, to, r, 'wedge', p);
       break;
     }
-    case 'wheel': {
-      // roda/relógio (medido): com 1–2 raios a borda de ataque é ESFUMADA; com 3+
-      // raios as cunhas têm bordas nítidas
-      const n = Math.max(1, parseInt(a['spokes'] ?? '4', 10) || 4);
-      let ok = false;
-      if (n <= 2) softOver(ctx, from, to, r, canvasW, canvasH, (m) => { ok = conicMask(m, r, wheelPts(n, p, 0.06)); });
-      if (!ok) revealOver(ctx, from, to, r, `wheel(${n})`, p);
-      break;
-    }
-    case 'wheelReverse': {
-      const n = Math.max(1, parseInt(a['spokes'] ?? '1', 10) || 1);
-      let ok = false;
-      softOver(ctx, from, to, r, canvasW, canvasH, (m) => { ok = conicMask(m, r, wheelPts(n, p, 0.06), true); });
-      if (ok) break;
-      // anti-horário: espelha a roda
+    case 'dissolve': {
+      // one cell after another, in no order
+      const nx = 60, ny = 45;
       draw(ctx, from, r);
-      ctx.save();
-      ctx.translate(r.x + r.w, 0); ctx.scale(-1, 1); ctx.translate(-r.x, 0);
-      applyReveal(ctx, `wheel(${a['spokes'] ?? '1'})`, p, r.x, r.y, r.w, r.h);
-      ctx.translate(r.x + r.w, 0); ctx.scale(-1, 1); ctx.translate(-r.x, 0);
+      ctx.beginPath();
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (hash01(i, j) < p) ctx.rect(r.x + (i * r.w) / nx, r.y + (j * r.h) / ny, r.w / nx + 0.5, r.h / ny + 0.5);
+      ctx.clip();
       draw(ctx, to, r);
-      ctx.restore();
       break;
     }
-    case 'dissolve': revealOver(ctx, from, to, r, 'dissolve', p); break;
     case 'comb': {
-      // pente: tiras alternadas do destino entram por lados opostos
-      const n = 8, e = easeInOut(p);
-      draw(ctx, from, r);
-      const vert = dir === 'vert';
+      // measured: ten strips; upright ones all together, every other one up and down; lying ones one after another from the
+      // bottom, in groups of one (to the right) and two (to the left). The old slide moves with them
+      const n = 10, vert = dir === 'vert';
       for (let i = 0; i < n; i++) {
+        const k = n - 1 - i, late = Math.floor(k / 3) * 2 + (k % 3 ? 1 : 0), s = vert ? (i % 2 ? 1 : -1) : k % 3 ? -1 : 1;
+        const e = s * (vert ? course(p, COMB_UP) : course(p - 0.047 * late, COMB_LYING));
         ctx.save();
         ctx.beginPath();
         if (vert) ctx.rect(r.x + (i * r.w) / n, r.y, r.w / n + 0.5, r.h);
         else ctx.rect(r.x, r.y + (i * r.h) / n, r.w, r.h / n + 0.5);
         ctx.clip();
-        const s = i % 2 === 0 ? 1 : -1;
-        if (vert) draw(ctx, to, r, 0, s * r.h * (1 - e));
-        else draw(ctx, to, r, s * r.w * (1 - e), 0);
+        if (vert) { draw(ctx, from, r, 0, r.h * e); draw(ctx, to, r, 0, r.h * (e - s)); }
+        else { draw(ctx, from, r, r.w * e, 0); draw(ctx, to, r, r.w * (e - s), 0); }
         ctx.restore();
       }
       break;
     }
+    case 'ripple': {
+      // measured: a ring of soft sides that grows from the middle, or from the corner it goes away from
+      const corner = dir.length === 2, reach = r.h * (corner ? RIPPLE_CORNER * (p - 0.1) : RIPPLE_MIDDLE * (p - 0.06)), band = 0.4 * r.h;
+      const cx = corner ? (dir[0] === 'l' ? r.x + r.w : r.x) : r.x + r.w / 2, cy = corner ? (dir[1] === 'u' ? r.y + r.h : r.y) : r.y + r.h / 2;
+      softOver(ctx, from, to, r, canvasW, canvasH, (m) => {
+        const outer = Math.max(0.01, reach + band / 2), g = m.createRadialGradient(cx, cy, 0, cx, cy, outer), inner = clamp01((reach - band / 2) / outer);
+        g.addColorStop(0, `rgba(255,255,255,${clamp01(inner > 0 ? 1 : outer / band)})`);
+        if (inner > 0) g.addColorStop(inner, 'rgba(255,255,255,1)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        m.fillStyle = g;
+        m.fillRect(r.x, r.y, r.w, r.h);
+      });
+      break;
+    }
     case 'newsflash': {
-      // manchete: o destino gira e cresce a partir do centro
+      // measured: the other slide grows evenly as it turns 7 radians, and soon stops being see-through
       draw(ctx, from, r);
-      drawScaled(ctx, to, r, p, p, (1 - p) * Math.PI * 4);
+      drawScaled(ctx, to, r, p, p, 7 * (1 - p), course(p, NEWS));
       break;
     }
     case 'flash': {
-      // flash (medido): estoura p/ branco rápido, segura e só revela o destino no fim (meio em ~85%)
-      if (p < 0.62) { draw(ctx, from, r); ctx.fillStyle = `rgba(255,255,255,${clamp01(p / 0.12).toFixed(3)})`; }
-      else { draw(ctx, to, r); ctx.fillStyle = `rgba(255,255,255,${clamp01((0.95 - p) / 0.33).toFixed(3)})`; }
+      // an exposure: the picture gains light (n steps, each a fifth more of itself and 7 % of white) in the first fifth of the
+      // time, holds and loses it until 90 %
+      const first = p < 0.3, n = first ? clamp01((p - 0.0125) / 0.19) * 15 : Math.max(0, 0.9 - p) * 20;
+      const img = first ? from : to;
+      draw(ctx, img, r);
+      ctx.globalCompositeOperation = 'lighter';
+      for (let k = 0.19 * n; k > 0; k -= 1) { ctx.globalAlpha = Math.min(1, k); draw(ctx, img, r); }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = `rgba(255,255,255,${clamp01(0.069 * n).toFixed(3)})`;
       ctx.fillRect(r.x, r.y, r.w, r.h);
       break;
     }
     case 'reveal': {
       // revelar (medido): suave = esmaecer cruzado com mergulho escuro no meio;
-      // pelo preto = a origem sai até ~45%, preto, e o destino entra de 60% a 80%
+      // pelo preto: abaixo
       const [vx] = dirVec(dir === 'r' ? 'r' : 'l');
       if (thruBlk) {
-        const out = clamp01(p / 0.45);
-        if (out < 1) { ctx.globalAlpha = 1 - out; draw(ctx, from, r, vx * r.w * 0.15 * out, 0); }
-        const inn = clamp01((p - 0.6) / 0.2);
-        if (inn > 0) { ctx.globalAlpha = inn; draw(ctx, to, r); }
+        // each slide goes into the dark and comes out of it from one side, a little before the other
+        const q = p < 0.5 ? p : 1 - p;
+        draw(ctx, p < 0.5 ? from : to, r);
+        const g = ctx.createLinearGradient(vx > 0 ? r.x : r.x + r.w, 0, vx > 0 ? r.x + r.w : r.x, 0);
+        for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, `rgba(0,0,0,${(1 - clamp01((0.5 - 0.1 * (i / 8) - q) / 0.36)).toFixed(3)})`);
+        ctx.fillStyle = g;
+        ctx.fillRect(r.x, r.y, r.w, r.h);
       } else {
         // suave (medido): o FUNDO funde linearmente e o CONTEÚDO passa pela cor de
         // fundo misturada — o anterior some, o novo surge; no meio, só fundo
@@ -473,95 +435,6 @@ export function paintTransition(ctx: CanvasRenderingContext2D, from: CanvasImage
           ctx.fillStyle = `rgb(${mix(0)},${mix(1)},${mix(2)})`;
           ctx.fillRect(r.x, r.y, r.w, r.h);
         }
-      }
-      break;
-    }
-    // ── aproximações 2D das transições 3D/dinâmicas ──
-    case 'pan': case 'conveyor': case 'gallery': case 'ferris': {
-      const e = easeInOut(p);
-      const [vx, vy] = dirVec(dir === 'r' ? 'r' : dir === 'u' ? 'u' : dir === 'd' ? 'd' : 'l');
-      const k = tr.type === 'pan' ? 1 : 1 - 0.15 * Math.sin(Math.PI * p);
-      drawScaled(ctx, from, r, k, k, 0, 1, r.x + r.w / 2 + vx * r.w * e, r.y + r.h / 2 + vy * r.h * e);
-      drawScaled(ctx, to, r, k, k, 0, 1, r.x + r.w / 2 + vx * r.w * (e - 1), r.y + r.h / 2 + vy * r.h * (e - 1));
-      break;
-    }
-    case 'prism': {
-      // cubo/caixa/girar/órbita: face que sai achata e a que entra estica
-      const e = easeInOut(p);
-      const [vx] = dirVec(dir === 'r' ? 'r' : 'l');
-      const fromW = 1 - e, toW = e;
-      ctx.save();
-      ctx.translate(vx < 0 ? r.x : r.x + r.w, 0);
-      ctx.scale(fromW || 0.001, 1);
-      ctx.translate(-(vx < 0 ? r.x : r.x + r.w), 0);
-      draw(ctx, from, r);
-      ctx.restore();
-      ctx.save();
-      ctx.translate(vx < 0 ? r.x + r.w : r.x, 0);
-      ctx.scale(toW || 0.001, 1);
-      ctx.translate(-(vx < 0 ? r.x + r.w : r.x), 0);
-      draw(ctx, to, r);
-      ctx.restore();
-      break;
-    }
-    case 'flip': case 'switch': {
-      // gira no eixo vertical: a origem fecha até o meio, o destino abre
-      const e = easeInOut(p);
-      if (e < 0.5) drawScaled(ctx, from, r, 1 - 2 * e, 1 - 0.1 * e);
-      else drawScaled(ctx, to, r, 2 * e - 1, 1 - 0.1 * (1 - e));
-      break;
-    }
-    case 'doors': case 'window': {
-      // portas: metades da origem abrem p/ os lados; o destino aproxima
-      const e = easeInOut(p);
-      const vert = (a['dir'] ?? 'vert') === 'vert';
-      drawScaled(ctx, to, r, 0.8 + 0.2 * e, 0.8 + 0.2 * e, 0, Math.min(1, e * 1.4));
-      for (const side of [0, 1]) {
-        ctx.save();
-        ctx.beginPath();
-        if (vert) ctx.rect(r.x + (side * r.w) / 2, r.y, r.w / 2, r.h);
-        else ctx.rect(r.x, r.y + (side * r.h) / 2, r.w, r.h / 2);
-        ctx.clip();
-        const ox = vert ? (side === 0 ? r.x : r.x + r.w) : r.x + r.w / 2;
-        const oy = vert ? r.y + r.h / 2 : (side === 0 ? r.y : r.y + r.h);
-        ctx.translate(ox, oy);
-        if (vert) ctx.scale(Math.max(0.001, 1 - e), 1); else ctx.scale(1, Math.max(0.001, 1 - e));
-        ctx.translate(-ox, -oy);
-        draw(ctx, from, r);
-        ctx.restore();
-      }
-      break;
-    }
-    case 'warp': case 'flythrough': {
-      const e = easeInOut(p);
-      const inward = (a['dir'] ?? 'in') === 'in';
-      if (inward) {
-        drawScaled(ctx, from, r, 1 + e, 1 + e, 0, 1 - e);
-        drawScaled(ctx, to, r, 0.5 + 0.5 * e, 0.5 + 0.5 * e, 0, e);
-      } else {
-        drawScaled(ctx, from, r, 1 - 0.5 * e, 1 - 0.5 * e, 0, 1 - e);
-        drawScaled(ctx, to, r, 2 - e, 2 - e, 0, e);
-      }
-      break;
-    }
-    case 'prstTrans': {
-      // 2013 (cair, cortinas, vento, fratura, origami…): a origem sai (cai/encolhe) sobre o destino
-      const e = easeInOut(p);
-      draw(ctx, to, r);
-      const prst = a['prst'] ?? '';
-      if (prst === 'fallOver') drawScaled(ctx, from, r, 1, Math.max(0.001, Math.cos((e * Math.PI) / 2)), 0, 1, r.x + r.w / 2, r.y + r.h);
-      else if (prst === 'curtains' || prst === 'drape') {
-        for (const side of [0, 1]) {
-          ctx.save();
-          ctx.beginPath(); ctx.rect(r.x + (side * r.w) / 2, r.y, r.w / 2, r.h); ctx.clip();
-          const ox = side === 0 ? r.x : r.x + r.w;
-          ctx.translate(ox, 0); ctx.scale(Math.max(0.001, 1 - e), 1); ctx.translate(-ox, 0);
-          draw(ctx, from, r);
-          ctx.restore();
-        }
-      } else {
-        ctx.globalAlpha = 1 - e;
-        draw(ctx, from, r, (a['invX'] === '1' ? 1 : -1) * r.w * e * 0.2, 0);
       }
       break;
     }

@@ -21,12 +21,12 @@ pb-entrada.ppt/8 fade	0.52
 pb-entrada.ppt/9 fade	0.38
 pb-entrada/1.6 entr wipe(down) box	3
 pb-entrada/1.6 entr wipe(down) part	0.84
-pb-entrada/3.2 entr blinds(horizontal) box	2
-pb-entrada/3.2 entr blinds(horizontal) part	2.68
-pb-entrada/5.1 entr strips(downLeft) box	69
-pb-entrada/5.1 entr strips(downLeft) part	16.56
-pb-entrada/5.2 entr wedge box	47.63
-pb-entrada/5.2 entr wedge part	10.8
+pb-entrada/3.2 entr blinds(horizontal) box	3
+pb-entrada/3.2 entr blinds(horizontal) part	0.81
+pb-entrada/5.1 entr strips(downLeft) box	36
+pb-entrada/5.1 entr strips(downLeft) part	15.78
+pb-entrada/5.2 entr wedge box	33.38
+pb-entrada/5.2 entr wedge part	10.67
 pb-graficos-partes.ppt/1 fade	0.81
 pb-graficos-partes.ppt/2 fade	0.52
 pb-graficos-partes.ppt/3 fade	0.52
@@ -70,32 +70,32 @@ pb-saida.ppt/2 fade	0.81
 pb-saida.ppt/3 fade	0.66
 pb-saida.ppt/4 fade	0.81
 pb-saida.ppt/5 fade	0.66
-pb-saida/1.5 exit barn(inVertical) box	60
-pb-saida/1.5 exit barn(inVertical) part	2.47
-pb-saida/1.6 exit wipe(down) box	85
+pb-saida/1.5 exit barn(inVertical) box	0
+pb-saida/1.5 exit barn(inVertical) part	0.62
+pb-saida/1.6 exit wipe(down) box	3
 pb-saida/1.6 exit wipe(down) part	0.78
-pb-saida/2.1 exit circle(in) box	69.67
-pb-saida/2.1 exit circle(in) part	14.3
-pb-saida/2.2 exit wheel(1) box	113.33
-pb-saida/2.2 exit wheel(1) part	2.53
-pb-saida/2.3 exit randombar(horizontal) box	6
-pb-saida/2.3 exit randombar(horizontal) part	4.45
+pb-saida/2.1 exit circle(in) box	20.33
+pb-saida/2.1 exit circle(in) part	8.51
+pb-saida/2.2 exit wheel(1) box	4.67
+pb-saida/2.2 exit wheel(1) part	0.54
+pb-saida/2.3 exit randombar(horizontal) box	3
+pb-saida/2.3 exit randombar(horizontal) part	1.57
 pb-saida/3.2 exit blinds(horizontal) box	1
-pb-saida/3.2 exit blinds(horizontal) part	2.38
-pb-saida/3.3 exit box(in) box	64.5
-pb-saida/3.3 exit box(in) part	25.43
-pb-saida/3.4 exit checkerboard(across) box	6
-pb-saida/3.4 exit checkerboard(across) part	2.98
-pb-saida/3.6 exit diamond(in) box	58.88
-pb-saida/3.6 exit diamond(in) part	4.7
+pb-saida/3.2 exit blinds(horizontal) part	0.79
+pb-saida/3.3 exit box(in) box	2.5
+pb-saida/3.3 exit box(in) part	0.5
+pb-saida/3.4 exit checkerboard(across) box	0
+pb-saida/3.4 exit checkerboard(across) part	0.78
+pb-saida/3.6 exit diamond(in) box	17.63
+pb-saida/3.6 exit diamond(in) part	5.96
 pb-saida/4.1 exit dissolve box	9
-pb-saida/4.1 exit dissolve part	8.47
+pb-saida/4.1 exit dissolve part	0.53
 pb-saida/4.3 exit plus(in) box	3
-pb-saida/4.3 exit plus(in) part	9.74
-pb-saida/4.5 exit strips(downLeft) box	10.5
-pb-saida/4.5 exit strips(downLeft) part	1.38
-pb-saida/4.6 exit wedge box	68.63
-pb-saida/4.6 exit wedge part	3.04
+pb-saida/4.3 exit plus(in) part	13.89
+pb-saida/4.5 exit strips(downLeft) box	3
+pb-saida/4.5 exit strips(downLeft) part	0.87
+pb-saida/4.6 exit wedge box	6
+pb-saida/4.6 exit wedge part	0.75
 pb-tempo-2.ppt/1 fade	0.81
 pb-tempo-2.ppt/2 fade	1.51
 pb-tempo-2.ppt/3 fade	0.52
@@ -105,7 +105,7 @@ pb-tempo.ppt/10 fade	0.38
 pb-tempo.ppt/12 fade	0.66
 pb-tempo.ppt/13 fade	0.64
 pb-tempo.ppt/14 push	2.05
-pb-tempo.ppt/15 cut	5.43
+pb-tempo.ppt/15 cut	2.36
 pb-tempo.ppt/2 fade	0.64
 pb-tempo.ppt/3 fade	0.38
 pb-tempo.ppt/4 fade	0.52
@@ -117,7 +117,7 @@ pb-tempo.ppt/9 fade	0.64
 pb-tempo/1.4 entr wipe(down) box	1.29
 pb-tempo/1.4 entr wipe(down) part	0.93
 pb-tempo/14 PushLeft	5.59
-pb-tempo/15 CutThroughBlack	13.05
+pb-tempo/15 CutThroughBlack	0.3
 pb-tempo/9.2 entr wipe(down) box	3.5
 pb-tempo/9.2 entr wipe(down) part	0.68
 pb-texto-2.ppt/1 fade	0.81
@@ -158,22 +158,22 @@ pb-transicoes-classicas.ppt/15 diamond	1.14
 pb-transicoes-classicas.ppt/16 plus	3.94
 pb-transicoes-classicas.ppt/17 zoom	0.34
 pb-transicoes-classicas.ppt/18 zoom	1.06
-pb-transicoes-classicas.ppt/19 pull	4.82
+pb-transicoes-classicas.ppt/19 pull	2.59
 pb-transicoes-classicas.ppt/20 cover	1.68
-pb-transicoes-classicas.ppt/21 cover	4.69
+pb-transicoes-classicas.ppt/21 cover	0.84
 pb-transicoes-classicas.ppt/22 fade	1.15
 pb-transicoes-classicas.ppt/23 strips	3.02
-pb-transicoes-classicas.ppt/24 blinds	3.31
-pb-transicoes-classicas.ppt/25 blinds	2.97
-pb-transicoes-classicas.ppt/26 wheel	2.36
-pb-transicoes-classicas.ppt/27 wheel	5.54
-pb-transicoes-classicas.ppt/28 wedge	2.05
+pb-transicoes-classicas.ppt/24 blinds	3.97
+pb-transicoes-classicas.ppt/25 blinds	2.45
+pb-transicoes-classicas.ppt/26 wheel	0.86
+pb-transicoes-classicas.ppt/27 wheel	1.52
+pb-transicoes-classicas.ppt/28 wedge	2.83
 pb-transicoes-classicas.ppt/29 fade	0.6
-pb-transicoes-classicas.ppt/3 cut	17.64
-pb-transicoes-classicas.ppt/30 checker	6.33
-pb-transicoes-classicas.ppt/31 dissolve	6.71
-pb-transicoes-classicas.ppt/32 comb	4.42
-pb-transicoes-classicas.ppt/33 newsflash	3.46
+pb-transicoes-classicas.ppt/3 cut	2.41
+pb-transicoes-classicas.ppt/30 checker	4.89
+pb-transicoes-classicas.ppt/31 dissolve	6.21
+pb-transicoes-classicas.ppt/32 comb	2.9
+pb-transicoes-classicas.ppt/33 newsflash	0.29
 pb-transicoes-classicas.ppt/4 fade	1.87
 pb-transicoes-classicas.ppt/5 push	1.28
 pb-transicoes-classicas.ppt/6 push	0.8
@@ -183,29 +183,29 @@ pb-transicoes-classicas.ppt/9 split	1.95
 pb-transicoes-classicas/1 FadeSmoothly	1.69
 pb-transicoes-classicas/10 SplitVerticalIn	2.15
 pb-transicoes-classicas/11 RevealSmoothLeft	6.08
-pb-transicoes-classicas/12 RevealBlackRight	15.73
+pb-transicoes-classicas/12 RevealBlackRight	3.41
 pb-transicoes-classicas/13 RandomBarsHorizontal	6.22
 pb-transicoes-classicas/14 CircleOut	4.54
 pb-transicoes-classicas/15 DiamondOut	1.95
 pb-transicoes-classicas/16 PlusOut	4.73
 pb-transicoes-classicas/17 BoxOut	0.75
 pb-transicoes-classicas/18 BoxIn	1.33
-pb-transicoes-classicas/19 UncoverLeft	13.02
+pb-transicoes-classicas/19 UncoverLeft	2.79
 pb-transicoes-classicas/20 CoverRight	4.44
-pb-transicoes-classicas/21 CoverLeftDown	5.69
-pb-transicoes-classicas/22 Flashbulb	12.32
+pb-transicoes-classicas/21 CoverLeftDown	2.15
+pb-transicoes-classicas/22 Flashbulb	2.51
 pb-transicoes-classicas/23 StripsRightDown	4.08
-pb-transicoes-classicas/24 BlindsHorizontal	29.03
-pb-transicoes-classicas/25 BlindsVertical	25.13
-pb-transicoes-classicas/26 Wheel1Spoke	2.83
-pb-transicoes-classicas/27 Wheel4Spokes	5.44
-pb-transicoes-classicas/28 Wedge	2.46
-pb-transicoes-classicas/29 WheelReverse1Spoke	2.86
-pb-transicoes-classicas/3 CutThroughBlack	17.82
-pb-transicoes-classicas/30 CheckerboardAcross	23.99
-pb-transicoes-classicas/31 Dissolve	6.53
-pb-transicoes-classicas/32 CombHorizontal	30.54
-pb-transicoes-classicas/33 Newsflash	14.53
+pb-transicoes-classicas/24 BlindsHorizontal	13.71
+pb-transicoes-classicas/25 BlindsVertical	13.42
+pb-transicoes-classicas/26 Wheel1Spoke	1.76
+pb-transicoes-classicas/27 Wheel4Spokes	0.96
+pb-transicoes-classicas/28 Wedge	2.57
+pb-transicoes-classicas/29 WheelReverse1Spoke	1.6
+pb-transicoes-classicas/3 CutThroughBlack	0.31
+pb-transicoes-classicas/30 CheckerboardAcross	17.58
+pb-transicoes-classicas/31 Dissolve	5.47
+pb-transicoes-classicas/32 CombHorizontal	13.6
+pb-transicoes-classicas/33 Newsflash	1.96
 pb-transicoes-classicas/4 Fade	2.1
 pb-transicoes-classicas/5 PushLeft	6.24
 pb-transicoes-classicas/6 PushUp	4.73
@@ -244,38 +244,38 @@ pb-transicoes-dinamicas.ppt/6 fade	1.14
 pb-transicoes-dinamicas.ppt/7 fade	1.15
 pb-transicoes-dinamicas.ppt/8 fade	0.87
 pb-transicoes-dinamicas.ppt/9 fade	0.86
-pb-transicoes-dinamicas/1 FallOverLeft	20.11
-pb-transicoes-dinamicas/10 AirplaneLeft	38.75
-pb-transicoes-dinamicas/11 OrigamiLeft	38.74
-pb-transicoes-dinamicas/12 Honeycomb	69.27
-pb-transicoes-dinamicas/13 GlitterDiamondLeft	31.2
-pb-transicoes-dinamicas/14 VortexLeft	71.41
-pb-transicoes-dinamicas/15 ShredStripsIn	59.3
-pb-transicoes-dinamicas/16 SwitchLeft	54.09
-pb-transicoes-dinamicas/17 FlipLeft	25.77
-pb-transicoes-dinamicas/18 RippleCenter	19.78
-pb-transicoes-dinamicas/19 GalleryLeft	37
-pb-transicoes-dinamicas/2 DrapeLeft	32.5
-pb-transicoes-dinamicas/20 CubeLeft	26.77
-pb-transicoes-dinamicas/21 DoorsVertical	38.11
-pb-transicoes-dinamicas/22 BoxLeft	41.96
-pb-transicoes-dinamicas/23 RotateLeft	29.51
-pb-transicoes-dinamicas/24 WindowVertical	20.33
-pb-transicoes-dinamicas/25 OrbitLeft	27.16
-pb-transicoes-dinamicas/26 FlyThroughIn	29.68
-pb-transicoes-dinamicas/27 FerrisWheelLeft	59.95
-pb-transicoes-dinamicas/28 ConveyorLeft	38.08
-pb-transicoes-dinamicas/29 PanLeft	42.46
-pb-transicoes-dinamicas/3 Curtains	30.77
-pb-transicoes-dinamicas/30 WarpIn	14.91
+pb-transicoes-dinamicas/1 FallOverLeft	16.89
+pb-transicoes-dinamicas/10 AirplaneLeft	19.6
+pb-transicoes-dinamicas/11 OrigamiLeft	12.61
+pb-transicoes-dinamicas/12 Honeycomb	25.08
+pb-transicoes-dinamicas/13 GlitterDiamondLeft	9.45
+pb-transicoes-dinamicas/14 VortexLeft	18.22
+pb-transicoes-dinamicas/15 ShredStripsIn	30.22
+pb-transicoes-dinamicas/16 SwitchLeft	9.53
+pb-transicoes-dinamicas/17 FlipLeft	6.82
+pb-transicoes-dinamicas/18 RippleCenter	5.16
+pb-transicoes-dinamicas/19 GalleryLeft	9.62
+pb-transicoes-dinamicas/2 DrapeLeft	8.85
+pb-transicoes-dinamicas/20 CubeLeft	7.9
+pb-transicoes-dinamicas/21 DoorsVertical	6.93
+pb-transicoes-dinamicas/22 BoxLeft	7.86
+pb-transicoes-dinamicas/23 RotateLeft	7.87
+pb-transicoes-dinamicas/24 WindowVertical	6.41
+pb-transicoes-dinamicas/25 OrbitLeft	7.8
+pb-transicoes-dinamicas/26 FlyThroughIn	5.87
+pb-transicoes-dinamicas/27 FerrisWheelLeft	4.44
+pb-transicoes-dinamicas/28 ConveyorLeft	4.18
+pb-transicoes-dinamicas/29 PanLeft	4.41
+pb-transicoes-dinamicas/3 Curtains	11.03
+pb-transicoes-dinamicas/30 WarpIn	3.64
 pb-transicoes-dinamicas/31 FadeSmoothly	1.28
 pb-transicoes-dinamicas/32 3954	14.93
-pb-transicoes-dinamicas/4 WindLeft	19.31
-pb-transicoes-dinamicas/5 Prestige	23.95
-pb-transicoes-dinamicas/6 Fracture	22.07
-pb-transicoes-dinamicas/7 Crush	17.42
-pb-transicoes-dinamicas/8 PeelOffLeft	18.84
-pb-transicoes-dinamicas/9 PageCurlDoubleLeft	26.1
+pb-transicoes-dinamicas/4 WindLeft	12.98
+pb-transicoes-dinamicas/5 Prestige	6.42
+pb-transicoes-dinamicas/6 Fracture	15.41
+pb-transicoes-dinamicas/7 Crush	6.54
+pb-transicoes-dinamicas/8 PeelOffLeft	4.86
+pb-transicoes-dinamicas/9 PageCurlDoubleLeft	7.92
 pb-transicoes-variantes-3d.ppt/1 fade	1.27
 pb-transicoes-variantes-3d.ppt/10 fade	0.56
 pb-transicoes-variantes-3d.ppt/11 fade	0.86
@@ -332,74 +332,74 @@ pb-transicoes-variantes-3d.ppt/6 fade	1.14
 pb-transicoes-variantes-3d.ppt/7 fade	1.15
 pb-transicoes-variantes-3d.ppt/8 fade	0.87
 pb-transicoes-variantes-3d.ppt/9 fade	0.86
-pb-transicoes-variantes-3d/1 VortexUp	37.86
-pb-transicoes-variantes-3d/10 GlitterDiamondDown	35.65
-pb-transicoes-variantes-3d/11 GlitterHexagonLeft	34.06
-pb-transicoes-variantes-3d/12 GlitterHexagonUp	23.84
-pb-transicoes-variantes-3d/13 GlitterHexagonRight	30.28
-pb-transicoes-variantes-3d/14 GlitterHexagonDown	34.85
-pb-transicoes-variantes-3d/15 GalleryRight	54.45
-pb-transicoes-variantes-3d/16 ConveyorRight	38.66
-pb-transicoes-variantes-3d/17 DoorsHorizontal	30.78
-pb-transicoes-variantes-3d/18 WindowHorizontal	25.73
-pb-transicoes-variantes-3d/19 WarpOut	28.25
-pb-transicoes-variantes-3d/2 VortexRight	72.99
-pb-transicoes-variantes-3d/20 FlyThroughOut	19.66
-pb-transicoes-variantes-3d/21 FlyThroughInBounce	26.52
-pb-transicoes-variantes-3d/22 FlyThroughOutBounce	27.83
-pb-transicoes-variantes-3d/23 FerrisWheelRight	57.92
-pb-transicoes-variantes-3d/24 SwitchRight	62.14
-pb-transicoes-variantes-3d/25 SwitchRight	63.52
-pb-transicoes-variantes-3d/26 SwitchRight	69.44
-pb-transicoes-variantes-3d/27 FlipRight	31.63
-pb-transicoes-variantes-3d/28 FlipRight	24.44
-pb-transicoes-variantes-3d/29 FlipRight	25.73
-pb-transicoes-variantes-3d/3 VortexDown	67.46
-pb-transicoes-variantes-3d/30 ShredStripsOut	60.26
-pb-transicoes-variantes-3d/31 ShredRectangleIn	54.77
-pb-transicoes-variantes-3d/32 ShredRectangleOut	59.81
-pb-transicoes-variantes-3d/33 CubeUp	48.57
-pb-transicoes-variantes-3d/34 CubeRight	29.17
-pb-transicoes-variantes-3d/35 CubeDown	45.66
-pb-transicoes-variantes-3d/36 RotateUp	29.02
-pb-transicoes-variantes-3d/37 RotateRight	25.26
-pb-transicoes-variantes-3d/38 RotateDown	35.85
-pb-transicoes-variantes-3d/39 BoxUp	51.85
-pb-transicoes-variantes-3d/4 RippleRightUp	12.09
-pb-transicoes-variantes-3d/40 BoxRight	36.35
-pb-transicoes-variantes-3d/41 BoxDown	45.47
-pb-transicoes-variantes-3d/42 OrbitUp	32.06
-pb-transicoes-variantes-3d/43 OrbitRight	21.96
-pb-transicoes-variantes-3d/44 OrbitDown	32.36
-pb-transicoes-variantes-3d/45 PanUp	47.67
-pb-transicoes-variantes-3d/46 PanRight	48.56
-pb-transicoes-variantes-3d/47 PanDown	44.48
-pb-transicoes-variantes-3d/48 FallOverRight	14.66
-pb-transicoes-variantes-3d/49 DrapeRight	30.07
-pb-transicoes-variantes-3d/5 RippleLeftUp	19.58
-pb-transicoes-variantes-3d/50 WindRight	26.66
-pb-transicoes-variantes-3d/51 PeelOffRight	24.61
-pb-transicoes-variantes-3d/52 PageCurlSingleLeft	16.59
-pb-transicoes-variantes-3d/53 PageCurlSingleRight	22.67
-pb-transicoes-variantes-3d/54 PageCurlDoubleRight	19.46
-pb-transicoes-variantes-3d/55 AirplaneRight	19.71
-pb-transicoes-variantes-3d/56 OrigamiRight	27.81
-pb-transicoes-variantes-3d/6 RippleLeftDown	20.35
-pb-transicoes-variantes-3d/7 RippleRightDown	13.54
-pb-transicoes-variantes-3d/8 GlitterDiamondUp	26.53
-pb-transicoes-variantes-3d/9 GlitterDiamondRight	35.81
+pb-transicoes-variantes-3d/1 VortexUp	6.07
+pb-transicoes-variantes-3d/10 GlitterDiamondDown	12.15
+pb-transicoes-variantes-3d/11 GlitterHexagonLeft	9.14
+pb-transicoes-variantes-3d/12 GlitterHexagonUp	10.84
+pb-transicoes-variantes-3d/13 GlitterHexagonRight	14.57
+pb-transicoes-variantes-3d/14 GlitterHexagonDown	13.62
+pb-transicoes-variantes-3d/15 GalleryRight	11.68
+pb-transicoes-variantes-3d/16 ConveyorRight	4.7
+pb-transicoes-variantes-3d/17 DoorsHorizontal	4.67
+pb-transicoes-variantes-3d/18 WindowHorizontal	5.48
+pb-transicoes-variantes-3d/19 WarpOut	4.61
+pb-transicoes-variantes-3d/2 VortexRight	18.1
+pb-transicoes-variantes-3d/20 FlyThroughOut	6.43
+pb-transicoes-variantes-3d/21 FlyThroughInBounce	4.96
+pb-transicoes-variantes-3d/22 FlyThroughOutBounce	8.05
+pb-transicoes-variantes-3d/23 FerrisWheelRight	6.45
+pb-transicoes-variantes-3d/24 SwitchRight	10.13
+pb-transicoes-variantes-3d/25 SwitchRight	9.97
+pb-transicoes-variantes-3d/26 SwitchRight	11.18
+pb-transicoes-variantes-3d/27 FlipRight	8.59
+pb-transicoes-variantes-3d/28 FlipRight	6.71
+pb-transicoes-variantes-3d/29 FlipRight	6.51
+pb-transicoes-variantes-3d/3 VortexDown	14.97
+pb-transicoes-variantes-3d/30 ShredStripsOut	31.68
+pb-transicoes-variantes-3d/31 ShredRectangleIn	17.89
+pb-transicoes-variantes-3d/32 ShredRectangleOut	17.55
+pb-transicoes-variantes-3d/33 CubeUp	9.85
+pb-transicoes-variantes-3d/34 CubeRight	8.97
+pb-transicoes-variantes-3d/35 CubeDown	9.25
+pb-transicoes-variantes-3d/36 RotateUp	8.8
+pb-transicoes-variantes-3d/37 RotateRight	8.13
+pb-transicoes-variantes-3d/38 RotateDown	9.6
+pb-transicoes-variantes-3d/39 BoxUp	8.71
+pb-transicoes-variantes-3d/4 RippleRightUp	2.71
+pb-transicoes-variantes-3d/40 BoxRight	7.65
+pb-transicoes-variantes-3d/41 BoxDown	6.79
+pb-transicoes-variantes-3d/42 OrbitUp	7.37
+pb-transicoes-variantes-3d/43 OrbitRight	7.49
+pb-transicoes-variantes-3d/44 OrbitDown	6.83
+pb-transicoes-variantes-3d/45 PanUp	4.73
+pb-transicoes-variantes-3d/46 PanRight	5.48
+pb-transicoes-variantes-3d/47 PanDown	5.13
+pb-transicoes-variantes-3d/48 FallOverRight	9.06
+pb-transicoes-variantes-3d/49 DrapeRight	7.65
+pb-transicoes-variantes-3d/5 RippleLeftUp	3.58
+pb-transicoes-variantes-3d/50 WindRight	13.25
+pb-transicoes-variantes-3d/51 PeelOffRight	5.38
+pb-transicoes-variantes-3d/52 PageCurlSingleLeft	5
+pb-transicoes-variantes-3d/53 PageCurlSingleRight	5.48
+pb-transicoes-variantes-3d/54 PageCurlDoubleRight	5.14
+pb-transicoes-variantes-3d/55 AirplaneRight	10.42
+pb-transicoes-variantes-3d/56 OrigamiRight	9.09
+pb-transicoes-variantes-3d/6 RippleLeftDown	4
+pb-transicoes-variantes-3d/7 RippleRightDown	3.09
+pb-transicoes-variantes-3d/8 GlitterDiamondUp	11.01
+pb-transicoes-variantes-3d/9 GlitterDiamondRight	16.15
 pb-transicoes-variantes.ppt/1 random	1.86
-pb-transicoes-variantes.ppt/10 pull	5.16
-pb-transicoes-variantes.ppt/11 pull	7
-pb-transicoes-variantes.ppt/12 pull	1.72
-pb-transicoes-variantes.ppt/13 pull	2.07
-pb-transicoes-variantes.ppt/14 pull	1.96
-pb-transicoes-variantes.ppt/15 pull	1.04
+pb-transicoes-variantes.ppt/10 pull	2.47
+pb-transicoes-variantes.ppt/11 pull	1.5
+pb-transicoes-variantes.ppt/12 pull	0.54
+pb-transicoes-variantes.ppt/13 pull	0.51
+pb-transicoes-variantes.ppt/14 pull	0.6
+pb-transicoes-variantes.ppt/15 pull	0.13
 pb-transicoes-variantes.ppt/16 randomBar	5.97
 pb-transicoes-variantes.ppt/17 strips	3.59
 pb-transicoes-variantes.ppt/18 strips	3.36
 pb-transicoes-variantes.ppt/19 strips	2.69
-pb-transicoes-variantes.ppt/2 checker	4.76
+pb-transicoes-variantes.ppt/2 checker	2.66
 pb-transicoes-variantes.ppt/20 strips	3.48
 pb-transicoes-variantes.ppt/21 strips	3.24
 pb-transicoes-variantes.ppt/22 strips	2.96
@@ -408,13 +408,13 @@ pb-transicoes-variantes.ppt/24 wipe	3.28
 pb-transicoes-variantes.ppt/25 wipe	1.79
 pb-transicoes-variantes.ppt/26 split	1.58
 pb-transicoes-variantes.ppt/27 split	1.86
-pb-transicoes-variantes.ppt/29 comb	11.1
+pb-transicoes-variantes.ppt/29 comb	2.54
 pb-transicoes-variantes.ppt/3 cover	1.69
 pb-transicoes-variantes.ppt/30 push	0.75
 pb-transicoes-variantes.ppt/31 push	2.89
-pb-transicoes-variantes.ppt/32 wheel	4.44
-pb-transicoes-variantes.ppt/33 wheel	5.65
-pb-transicoes-variantes.ppt/34 wheel	2
+pb-transicoes-variantes.ppt/32 wheel	1.47
+pb-transicoes-variantes.ppt/33 wheel	0.71
+pb-transicoes-variantes.ppt/34 wheel	1.01
 pb-transicoes-variantes.ppt/35 fade	0.86
 pb-transicoes-variantes.ppt/36 fade	1.57
 pb-transicoes-variantes.ppt/37 fade	0.81
@@ -423,22 +423,22 @@ pb-transicoes-variantes.ppt/39 fade	0.81
 pb-transicoes-variantes.ppt/4 cover	1.27
 pb-transicoes-variantes.ppt/40 fade	0.71
 pb-transicoes-variantes.ppt/5 cover	1.69
-pb-transicoes-variantes.ppt/6 cover	3.52
-pb-transicoes-variantes.ppt/7 cover	5.27
-pb-transicoes-variantes.ppt/8 cover	3.42
-pb-transicoes-variantes.ppt/9 pull	5.78
+pb-transicoes-variantes.ppt/6 cover	0.95
+pb-transicoes-variantes.ppt/7 cover	2.84
+pb-transicoes-variantes.ppt/8 cover	0.72
+pb-transicoes-variantes.ppt/9 pull	1.85
 pb-transicoes-variantes/1 Random	27.37
-pb-transicoes-variantes/10 UncoverRight	15.4
-pb-transicoes-variantes/11 UncoverDown	14.96
-pb-transicoes-variantes/12 UncoverLeftUp	3.05
-pb-transicoes-variantes/13 UncoverRightUp	3.09
-pb-transicoes-variantes/14 UncoverLeftDown	4.19
-pb-transicoes-variantes/15 UncoverRightDown	3.39
+pb-transicoes-variantes/10 UncoverRight	4.05
+pb-transicoes-variantes/11 UncoverDown	3.42
+pb-transicoes-variantes/12 UncoverLeftUp	1.18
+pb-transicoes-variantes/13 UncoverRightUp	1.12
+pb-transicoes-variantes/14 UncoverLeftDown	1.23
+pb-transicoes-variantes/15 UncoverRightDown	1.24
 pb-transicoes-variantes/16 RandomBarsVertical	3.6
 pb-transicoes-variantes/17 StripsLeftUp	4.74
 pb-transicoes-variantes/18 StripsRightUp	4.64
 pb-transicoes-variantes/19 StripsLeftDown	3.12
-pb-transicoes-variantes/2 CheckerboardDown	22.37
+pb-transicoes-variantes/2 CheckerboardDown	17.11
 pb-transicoes-variantes/20 StripsLeftUp	3.99
 pb-transicoes-variantes/21 StripsRightUp	6.53
 pb-transicoes-variantes/22 StripsLeftDown	6.27
@@ -447,46 +447,46 @@ pb-transicoes-variantes/24 WipeLeft	1.83
 pb-transicoes-variantes/25 WipeUp	3.05
 pb-transicoes-variantes/26 SplitHorizontalIn	3.57
 pb-transicoes-variantes/27 SplitVerticalOut	3.78
-pb-transicoes-variantes/29 CombVertical	28.22
+pb-transicoes-variantes/29 CombVertical	8.53
 pb-transicoes-variantes/3 CoverLeft	4.34
 pb-transicoes-variantes/30 PushDown	4.06
 pb-transicoes-variantes/31 PushRight	5.34
-pb-transicoes-variantes/32 Wheel2Spokes	2.69
-pb-transicoes-variantes/33 Wheel3Spokes	18.16
-pb-transicoes-variantes/34 Wheel8Spokes	30.76
+pb-transicoes-variantes/32 Wheel2Spokes	1.22
+pb-transicoes-variantes/33 Wheel3Spokes	1.98
+pb-transicoes-variantes/34 Wheel8Spokes	2.1
 pb-transicoes-variantes/35 RevealSmoothRight	7.97
-pb-transicoes-variantes/36 RevealBlackLeft	14.89
+pb-transicoes-variantes/36 RevealBlackLeft	3.35
 pb-transicoes-variantes/37 FadeSmoothly	1.71
 pb-transicoes-variantes/38 3955	1.86
 pb-transicoes-variantes/39 FadeSmoothly	0.2
 pb-transicoes-variantes/4 CoverUp	3.31
 pb-transicoes-variantes/40 3956	0.98
 pb-transicoes-variantes/5 CoverDown	3.38
-pb-transicoes-variantes/6 CoverLeftUp	6
-pb-transicoes-variantes/7 CoverRightUp	6.2
-pb-transicoes-variantes/8 CoverRightDown	6.11
-pb-transicoes-variantes/9 UncoverUp	14.19
+pb-transicoes-variantes/6 CoverLeftUp	2.29
+pb-transicoes-variantes/7 CoverRightUp	2.37
+pb-transicoes-variantes/8 CoverRightDown	2.36
+pb-transicoes-variantes/9 UncoverUp	4.37
 showcase_animado.ppt/1 fade	2.71
-showcase_animado.ppt/10 comb	17
-showcase_animado.ppt/11 newsflash	12.58
-showcase_animado.ppt/12 wheel	4.28
+showcase_animado.ppt/10 comb	12.05
+showcase_animado.ppt/11 newsflash	5.59
+showcase_animado.ppt/12 wheel	1.92
 showcase_animado.ppt/2 push	2.38
 showcase_animado.ppt/3 wipe	3.05
 showcase_animado.ppt/4 cover	32.97
 showcase_animado.ppt/5 split	2.53
-showcase_animado.ppt/6 blinds	42.62
-showcase_animado.ppt/7 checker	225.43
+showcase_animado.ppt/6 blinds	15.46
+showcase_animado.ppt/7 checker	221.98
 showcase_animado.ppt/8 circle	2.21
-showcase_animado.ppt/9 dissolve	5.87
-showcase_animado/10 CombHorizontal	3.75
-showcase_animado/11 Newsflash	4.32
-showcase_animado/12 Wheel4Spokes	32.83
+showcase_animado.ppt/9 dissolve	6.24
+showcase_animado/10 CombHorizontal	3.16
+showcase_animado/11 Newsflash	3.49
+showcase_animado/12 Wheel4Spokes	15.34
 showcase_animado/2 PushLeft	5.36
 showcase_animado/3 WipeRight	1.36
 showcase_animado/4 CoverDown	0.73
 showcase_animado/5 SplitHorizontalOut	1.24
-showcase_animado/6 BlindsHorizontal	43.79
-showcase_animado/7 CheckerboardAcross	46.05
+showcase_animado/6 BlindsHorizontal	25.69
+showcase_animado/7 CheckerboardAcross	33.79
 showcase_animado/8 CircleOut	7.24
-showcase_animado/9 Dissolve	22.41
+showcase_animado/9 Dissolve	18.26
 way fade	0.97

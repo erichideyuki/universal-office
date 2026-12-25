@@ -45,8 +45,18 @@ import type { LightTables, PaintImage, ScratchFactory } from './slides-effects.t
 
 export type { PaintImage, LightTables, ScratchFactory, PatternRowsOf };
 
+/** The masks of the effects that uncover a shape. */
+export interface Masks {
+  applyReveal: typeof applyReveal;
+  applySoftReveal: typeof applySoftReveal;
+  softRevealFilter: typeof softRevealFilter;
+}
+const MASKS: Masks = { applyReveal, applySoftReveal, softRevealFilter };
+
 /** What the host (component, test recorder) gives the painter. */
 export interface SlidesEnv {
+  /** the masks of the effects; default: slides-reveal.ts (the parity tests give the ones their captures were painted with) */
+  reveal?: Masks;
   /** the CSS font-family stack of a face (T2); default: the TS's fixed stack */
   fontStack?(family: string, bold: boolean, italic: boolean): string;
   /**
@@ -100,7 +110,7 @@ const layerPool = new WeakMap<object, LayerCtx[]>();
 const layerBusy = new WeakSet<object>();
 
 /** Revelação com borda esfumada pendente (aplicada como máscara numa camada). */
-interface SoftReveal { filter: string; q: number }
+interface SoftReveal { filter: string; p: number; out: boolean }
 
 interface SlidePx { ox: number; oy: number; sw: number; sh: number }
 
@@ -253,7 +263,7 @@ function chartFontStr(env: SlidesEnv, face: FaceKey, sizePx: number): string {
  * transition string.
  */
 function applyPart(ctx: CanvasRenderingContext2D, st: PartState, base: Rect4,
-  x: number, y: number, w: number, h: number, m: SlidePx, baseRotRad = 0, soft?: SoftReveal[]): boolean {
+  x: number, y: number, w: number, h: number, m: SlidePx, masks: Masks, baseRotRad = 0, soft?: SoftReveal[]): boolean {
   if (!st.visible || st.opacity <= 0) return false;
   const kx = (base.w > 0 ? st.w / base.w : 1) * st.sx;
   const ky = (base.h > 0 ? st.h / base.h : 1) * st.sy;
@@ -269,10 +279,9 @@ function applyPart(ctx: CanvasRenderingContext2D, st: PartState, base: Rect4,
     ctx.translate(-bcx, -bcy);
   }
   for (const f of st.filters) {
-    const q = f.out ? 1 - f.p : f.p;
-    // borda esfumada: quem chama pinta numa camada e aplica a máscara
-    if (soft && q > 0 && q < 1 && softRevealFilter(f.filter)) { soft.push({ filter: f.filter, q }); continue; }
-    ctx.globalAlpha = ctx.globalAlpha * applyReveal(ctx, f.filter, q, x, y, w, h);
+    // a mask with a ramp: the caller paints in a layer and applies it
+    if (soft && f.p > 0 && f.p < 1 && masks.softRevealFilter(f.filter)) { soft.push({ filter: f.filter, p: f.p, out: !!f.out }); continue; }
+    ctx.globalAlpha = ctx.globalAlpha * masks.applyReveal(ctx, f.filter, f.p, !!f.out, x, y, w, h);
     if (ctx.globalAlpha <= 0) return false;
   }
   return true;
@@ -338,7 +347,7 @@ export class SlidesPainter {
 
   /** Aplica as máscaras esfumadas na camada, compõe em `ctx` (alfa e recorte de `ctx` valem) e a devolve ao pool. */
   private compositeLayer(ctx: CanvasRenderingContext2D, lc: LayerCtx, soft: SoftReveal[], x: number, y: number, w: number, h: number): void {
-    for (const s of soft) applySoftReveal(lc, s.filter, s.q, x, y, w, h);
+    for (const s of soft) (this.env.reveal ?? MASKS).applySoftReveal(lc, s.filter, s.p, s.out, x, y, w, h);
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(lc.canvas as unknown as CanvasImageSource, 0, 0);
@@ -906,7 +915,7 @@ export class SlidesPainter {
               if (!lc) {
                 if (pending && pending.length) {
                   const bx = shapeSlot!.def.bx;
-                  for (const s of pending) c.globalAlpha = c.globalAlpha * applyReveal(c, s.filter, s.q, bx.x, bx.y, bx.w, bx.h);
+                  for (const s of pending) c.globalAlpha = c.globalAlpha * (this.env.reveal ?? MASKS).applyReveal(c, s.filter, s.p, s.out, bx.x, bx.y, bx.w, bx.h);
                 }
                 pc = Math.min(afterLayerEnd(pc, it.layer), n);
                 break;
@@ -990,10 +999,10 @@ export class SlidesPainter {
                 if (value.op <= 0) ok = false;
                 else {
                   if (value.op < 1) c.globalAlpha = c.globalAlpha * value.op;
-                  if (value.all) ok = applyPart(c, value.all, def.base, def.bx.x, def.bx.y, def.bx.w, def.bx.h, m, def.baseRotRad, soft);
+                  if (value.all) ok = applyPart(c, value.all, def.base, def.bx.x, def.bx.y, def.bx.w, def.bx.h, m, this.env.reveal ?? MASKS, def.baseRotRad, soft);
                 }
               } else if (value.t === 'state') {
-                ok = applyPart(c, value, def.base, def.bx.x, def.bx.y, def.bx.w, def.bx.h, m, def.baseRotRad, soft);
+                ok = applyPart(c, value, def.base, def.bx.x, def.bx.y, def.bx.w, def.bx.h, m, this.env.reveal ?? MASKS, def.baseRotRad, soft);
               }
               if (!ok) {
                 if (own) { c.restore(); t.saves--; t.clips.pop(); itemDepth--; closeRange(); }

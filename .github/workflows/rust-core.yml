@@ -83,7 +83,7 @@ jobs:
             crates/uo-wasm/js/session-completion.d.ts crates/uo-wasm/js/session-format.d.ts \
             crates/uo-wasm/js/slides-editor-engine.ts crates/uo-wasm/js/slides-editor-engine.check.ts \
             ../slides/packages/slides/src/slides-editor-engine.d.ts \
-            crates/uo-wasm/js/slides-light.ts crates/uo-wasm/js/slides-transition.ts \
+            crates/uo-wasm/js/slides-light.ts crates/uo-wasm/js/slides-transition.ts crates/uo-wasm/js/slides-transition-3d.ts \
             crates/uo-wasm/js/slides-export-engine.ts crates/uo-wasm/js/slides-export-engine.check.ts \
             ../slides/packages/slides/src/slides-export-engine.d.ts
       # the Slides painter and the draw-op recorder (R-S3/R-S4) against hand-built display lists

@@ -3,11 +3,19 @@
 import { createHash } from 'node:crypto';
 import { SlidesPainter } from '../../../uo-wasm/js/paint-slides.ts';
 import { createRecorder } from './record-ctx.mjs';
+import * as ts from './ts-reveal.ts';
 import { imageSize } from './ts-paint.mjs';
 // the TS tables of shared/drawingml (the ones the frozen painter imports), frozen as test data when the TS engines left the
 // repository (core/tests/fixtures/drawingml-ts, rust-only plan Step 3)
 import * as light3d from '../../../../tests/fixtures/drawingml-ts/light3d.ts';
 import { patternRows as sharedPatternRows } from '../../../../tests/fixtures/drawingml-ts/patterns.ts';
+
+/** The masks of the frozen TS: an exit was the entrance backwards, and only the wipe had a ramp. */
+const TS_REVEAL = {
+  softRevealFilter: ts.softRevealFilter,
+  applyReveal: (ctx, filter, p, out, x, y, w, h) => ts.applyReveal(ctx, filter, out ? 1 - p : p, x, y, w, h),
+  applySoftReveal: (ctx, filter, p, out, x, y, w, h) => ts.applySoftReveal(ctx, filter, out ? 1 - p : p, x, y, w, h),
+};
 
 /**
  * Paint a decoded list on a fresh recording context.
@@ -26,6 +34,7 @@ export function recordList({ list, tables, frame, replacements, width, height, c
   const metaRec = createRecorder({ width: 8, height: 8, caps, measure });
   const images = new Map();
   const env = {
+    reveal: TS_REVEAL,
     media(index) {
       if (images.has(index)) return images.get(index);
       const bytes = media ? media(index) : null;

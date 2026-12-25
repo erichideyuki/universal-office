@@ -134,13 +134,13 @@ function unsqueeze(s) {
   return out;
 }
 
-/** What is seen of a box (points) under the filter with the part `q` revealed: the part, and the box around it. */
-function revealed(filter, q, b) {
+/** What is seen of a box (points) under the filter at the progress `p` (an exit when `out`): the part, and the box around it. */
+function revealed(filter, p, out, b) {
   const k = 3, c = new SoftCanvas(Math.ceil((b.w + 24) / k), Math.ceil((b.h + 24) / k)), x = c.getContext('2d');
   const [X, Y, w, h] = [4, 4, b.w / k, b.h / k];
-  const soft = q > 0 && q < 1 && softRevealFilter(filter);
+  const soft = p > 0 && p < 1 && softRevealFilter(filter);
   x.save();
-  if (!soft) x.globalAlpha *= applyReveal(x, filter, q, X, Y, w, h);
+  if (!soft) x.globalAlpha *= applyReveal(x, filter, p, out, X, Y, w, h);
   x.fillStyle = '#fff';
   x.beginPath();
   // the boxes of the decks have round corners of a sixth of their smaller side
@@ -149,7 +149,7 @@ function revealed(filter, q, b) {
   for (const [cx, cy, a] of [[X + w - r, Y + r, -0.5], [X + w - r, Y + h - r, 0], [X + r, Y + h - r, 0.5], [X + r, Y + r, 1]]) x.arc(cx, cy, r, a * Math.PI, (a + 0.5) * Math.PI);
   x.fill();
   x.restore();
-  if (soft) applySoftReveal(x, filter, q, X, Y, w, h);
+  if (soft) applySoftReveal(x, filter, p, out, X, Y, w, h);
   let sum = 0, e = [1e9, 1e9, -1e9, -1e9];
   for (let j = 0; j < c.h; j++) for (let i = 0; i < c.w; i++) {
     const a = c.data[(j * c.w + i) * 4 + 3];
@@ -180,8 +180,8 @@ test('the masks of the effects', () => {
       if (!whole.length) continue;
       const box = { x: Math.min(...whole.map((b) => b[0])), y: Math.min(...whole.map((b) => b[1])) };
       box.w = Math.max(...whole.map((b) => b[2])) - box.x; box.h = Math.max(...whole.map((b) => b[3])) - box.y;
-      const full = revealed(m[2], 1, box).sum;
-      const curve = Array.from({ length: 41 }, (_, i) => revealed(m[2], i / 40, box).sum / full);
+      const full = revealed(m[2], 1, false, box).sum;
+      const curve = Array.from({ length: 41 }, (_, i) => revealed(m[2], i / 40, out, box).sum / full);
       const ours = (q) => { const v = Math.max(0, Math.min(1, q)) * 40, i = Math.min(39, Math.floor(v)); return curve[i] + (curve[i + 1] - curve[i]) * (v - i); };
       const seen = out ? part.map((v) => v) : part;
       const start = seen.findIndex((v, i) => (out ? v < 0.98 : v > 0.02) && i > 0);
@@ -192,7 +192,7 @@ test('the masks of the effects', () => {
         let sum = 0, c = 0;
         for (let i = Math.max(0, Math.floor(s0)); i < Math.min(seen.length, s0 + frames + 2); i++, c++) {
           const p = (i - s0) / frames;
-          sum += Math.abs(ours(out ? 1 - p : p) - seen[i]);
+          sum += Math.abs(ours(p) - seen[i]);
         }
         if (sum / c < best[0]) best = [sum / c, s0];
       }
@@ -200,10 +200,10 @@ test('the masks of the effects', () => {
       for (const [k, b] of boxes) {
         const p = (k - first - best[1]) / frames;
         if (p < 0.08 || p > 0.92 || !b) continue;
-        const o = revealed(m[2], out ? 1 - p : p, box).box;
+        const o = revealed(m[2], p, out, box).box;
         count++;
         if (o) edge += Math.max(...o.map((v, i) => Math.abs(v - b[i])));
-        if (show && `${d.name} ${m[2]}`.includes(show)) console.log(`${d.name}/${s.n} ${m[0]} q ${p.toFixed(2)}: ${b} ours ${o?.map(Math.round)}, part ${seen[k - first]?.toFixed(2)} ours ${ours(out ? 1 - p : p).toFixed(2)}`);
+        if (show && `${d.name} ${m[2]}`.includes(show)) console.log(`${d.name}/${s.n} ${m[0]} q ${p.toFixed(2)}: ${b} ours ${o?.map(Math.round)}, part ${seen[k - first]?.toFixed(2)} ours ${ours(p).toFixed(2)}`);
       }
       n++;
       put(`${d.name}/${s.n}.${Number(head[0]) + 1} ${m[1]} ${m[2]} part`, best[0] * 100);
