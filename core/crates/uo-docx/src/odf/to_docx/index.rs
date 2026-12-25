@@ -137,7 +137,7 @@ impl<'d> Index<'d> {
 
 /// `'Liberation Serif', serif` → `Liberation Serif`.
 fn family_name(v: &str) -> String {
-    super::super::styles::strip_quotes(v.split(',').next().unwrap_or(v)).to_string()
+    super::short(&super::super::styles::strip_quotes(v.split(',').next().unwrap_or(v))).to_owned()
 }
 
 /// The name of a style as people read it: `Heading_20_1` → `Heading 1`.

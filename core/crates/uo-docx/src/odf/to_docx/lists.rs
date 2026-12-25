@@ -124,7 +124,7 @@ impl<'d> Conv<'_, 'd> {
                         self.paragraph_of(Some(c), part, at, Some(Item { num, level, left }));
                     }
                     "text:list" => self.list(c, part, at, Some(&open)),
-                    "table:table" => self.table(c, part),
+                    "table:table" => self.table(c, part, at),
                     _ => {}
                 }
             }

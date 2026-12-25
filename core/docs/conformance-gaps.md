@@ -159,6 +159,9 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 - files/xls/xls1-0073: a cell that adds 1 to itself keeps the empty text the file has in Excel; the engine calculates 0.
 - files/ppt/lo-stress-shapes: PowerPoint reads four shapes (a trapezoid, a heart, a donut and a block arc of LibreOffice) as custom
   geometry; the engine names the preset, which draws the same.
+- Saving a document with tracked changes as `.odt` writes the final text, without the changes (`text:tracked-changes` is read, not
+  written).
+- `.odt` of word/numbering2/ovr-after-virtual: a number that overrides the start of an upper level starts the list again.
 - files/revisions/size-font: the record has the size set by a macro (`Font.Size`), which writes `w:sz` alone. The commands of
   Word's ribbon write `w:sz` and `w:szCs` (measured with Grow Font), and so does the engine.
 - Deleting a selection from the middle of a paragraph to the middle of the next one: with another format in each, Word leaves two

@@ -10,13 +10,14 @@
 //! borders, text effects, math as an object (its text stays) and the geometry of shapes other than a rectangle and an ellipse.
 //! The writer of 0.9, which wrote the direct formatting only, is `super::write_odt_ts` (the replays of the TS captures).
 
+mod comments;
 mod objects;
 mod pages;
 mod props;
 mod styles;
 mod table;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use indexmap::IndexSet;
 use uo_jsnum::format::to_js_string;
@@ -122,8 +123,10 @@ struct Writer<'a> {
     pictures: Vec<Picture<'a>>,
     omit_images: bool,
     comments: HashMap<NumKey, &'a Comment>,
-    /// comments, once each
-    said: HashSet<NumKey>,
+    /// comments, once each: the number of each one said
+    said: HashMap<NumKey, usize>,
+    /// how many runs with each comment are still to come
+    commented: HashMap<NumKey, usize>,
     /// the numbers used, and the last list of each definition (`xml:id`)
     nums: IndexSet<NumKey>,
     lists: HashMap<String, String>,
@@ -221,7 +224,8 @@ pub fn write_odt(doc: &Document, options: &OdtOptions) -> Result<Vec<u8>, DocxEr
         pictures: Vec::new(),
         omit_images: options.images == OdtImages::Omit,
         comments: doc.comments.iter().map(|c| (NumKey::new(c.id.to_number()), c)).collect(),
-        said: HashSet::new(),
+        said: HashMap::new(),
+        commented: comments::runs(doc),
         nums: IndexSet::new(),
         lists: HashMap::new(),
         list_ids: 0,
@@ -399,6 +403,8 @@ impl<'a> Writer<'a> {
 
     fn paragraph(&mut self, p: &Paragraph, lists: &mut Lists, x: &mut String) -> Result<(), DocxError> {
         let fmt = self.fmt;
+        // of this paragraph, not of the first one in a note or a box of it
+        let mut master = self.master.take();
         let mut direct = direct_ppr(p.ppr.as_deref(), &p.props);
         let all = effective_ppr(fmt, &mut self.resolver, p.ppr.as_deref(), &p.props);
         let style = StyleResolver::para_style_id(fmt, direct.p_style.as_deref()).map(str::to_owned);
@@ -443,17 +449,18 @@ impl<'a> Writer<'a> {
                     let (before, after) = rest.split_at(at);
                     self.run_text(r, before, size, switches, &mut line);
                     let done = std::mem::replace(&mut line, Line::new());
-                    let name = self.para_style(&direct, &all, &parent, &mark, breaks);
+                    let name = self.para_style(&direct, &all, &parent, &mark, breaks, master.take());
                     x.push_str(&format!("<{open} text:style-name=\"{name}\">{}</{close}>", done.finish()));
                     breaks = Some(if after.starts_with('\u{c}') { "page" } else { "column" });
                     rest = after.get(1..).unwrap_or("");
                 }
                 self.run_text(r, rest, size, switches, &mut line);
-                continue;
+            } else {
+                self.run(r, size, switches, &mut line)?;
             }
-            self.run(r, size, switches, &mut line)?;
+            self.end_comments(r, &mut line);
         }
-        let name = self.para_style(&direct, &all, &parent, &mark, breaks);
+        let name = self.para_style(&direct, &all, &parent, &mark, breaks, master);
         x.push_str(&format!("<{open} text:style-name=\"{name}\">{}</{close}>", line.finish()));
         Ok(())
     }
@@ -467,13 +474,12 @@ impl<'a> Writer<'a> {
 
     /// The style of a paragraph: the named one, or an automatic one over it. After a break inside the paragraph (`page`,
     /// `column`) the first line is one of the middle.
-    fn para_style(&mut self, direct: &PPr, all: &PPr, parent: &str, mark: &str, after: Option<&str>) -> String {
+    fn para_style(&mut self, direct: &PPr, all: &PPr, parent: &str, mark: &str, after: Option<&str>, master: Option<String>) -> String {
         let (mut attrs, stops) = para_xml(direct, all, &self.fmt.theme);
         if let Some(kind) = after {
             attrs = attrs.replace(" fo:break-before=\"page\"", "");
             attrs.push_str(&format!(" fo:break-before=\"{kind}\""));
         }
-        let master = self.master.take();
         if attrs.is_empty() && stops.is_empty() && mark.is_empty() && master.is_none() {
             return parent.to_owned();
         }
@@ -555,8 +561,10 @@ impl<'a> Writer<'a> {
     fn comments_of(&mut self, r: &Run, line: &mut Line) {
         for id in r.props.comment_ids.iter().flatten() {
             let key = NumKey::new(id.to_number());
-            let Some(c) = self.comments.get(&key).copied().filter(|_| self.said.insert(key)) else { continue };
-            line.x.push_str("<office:annotation>");
+            let Some(c) = self.comments.get(&key).copied().filter(|_| !self.said.contains_key(&key)) else { continue };
+            let n = self.said.len() + 1;
+            self.said.insert(key, n);
+            line.x.push_str(&format!("<office:annotation office:name=\"comment{n}\">"));
             if let Some(a) = c.author.as_deref().filter(|a| !a.is_empty()) {
                 line.x.push_str(&format!("<dc:creator>{}</dc:creator>", esc(a)));
             }
@@ -566,6 +574,18 @@ impl<'a> Writer<'a> {
                 line.x.push_str(&format!("<text:p>{}</text:p>", l.finish()));
             }
             line.x.push_str("</office:annotation>");
+        }
+    }
+
+    /// Ends the comments whose last run this is.
+    fn end_comments(&mut self, r: &Run, line: &mut Line) {
+        for id in r.props.comment_ids.iter().flatten() {
+            let key = NumKey::new(id.to_number());
+            let Some(left) = self.commented.get_mut(&key).filter(|n| **n > 0) else { continue };
+            *left -= 1;
+            if let Some(n) = self.said.get(&key).filter(|_| *left == 0) {
+                line.x.push_str(&format!("<office:annotation-end office:name=\"comment{n}\"/>"));
+            }
         }
     }
 

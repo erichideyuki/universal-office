@@ -1,6 +1,6 @@
 //! The named styles, the list styles and the defaults of `styles.xml`.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use uo_jsnum::format::to_js_string;
 
@@ -46,7 +46,8 @@ pub struct Names {
 impl Names {
     pub fn new(fmt: &DocFormatting) -> Names {
         let mut names = Names::default();
-        let mut used: HashSet<(bool, String)> = HashSet::from([(true, STANDARD.to_owned())]);
+        // the names said, and the last number each one was given
+        let mut used: HashMap<(bool, String), u32> = HashMap::from([((true, STANDARD.to_owned()), 1)]);
         let default = fmt.styles.defaults.paragraph.as_deref();
         for (id, s) in fmt.styles.styles.iter() {
             let para = match &*s.r#type {
@@ -60,9 +61,13 @@ impl Names {
             if para && default == Some(id) {
                 name = STANDARD.to_owned();
             } else {
-                while !used.insert((para, name.clone())) {
-                    name.push('_');
+                let key = (para, name.clone());
+                while used.contains_key(&(para, name.clone())) {
+                    let n = used.get(&key).copied().unwrap_or(1).saturating_add(1);
+                    used.insert(key.clone(), n);
+                    name = format!("{}_{n}", key.1);
                 }
+                used.insert((para, name.clone()), 1);
             }
             (if para { &mut names.para } else { &mut names.char }).insert(id.into(), (name, shown));
         }

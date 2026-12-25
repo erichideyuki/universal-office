@@ -365,3 +365,17 @@ of Word kept neither its fonts nor its headings' look). They stay, for the repla
 - Evidence: `core/tests/corpus/files/odt.uoc` (12 documents written by hand from the ODF text: read as expected, and the same after
   being written and read again) and the sweep of `files/sweep.uoc` (the text of all documents of `word/` in the `.odt` and in the
   `.docx` saved after opening it). LibreOffice was not run: not installed on the machine.
+
+Review (2026-12-25):
+
+- **What a file can ask for**: the repetitions (`…-repeated`, `text:s`, the cells a merge covers) add at most 32 MB to the document
+  (`MAX_REPEATED`), past which each element is there once; names of fonts, styles and authors stop at 253 characters, tab stops at 64;
+  spans, links and fields nest 64 deep in all, through the boxes in them (the stack stays under 384 KiB). Allocation while reading is
+  56 bytes per byte of the parts (budget 65; the reader of 0.9 had 45): it counts every allocation, also what is freed at once, and
+  the text of the `.docx` is one. The peak budget did not change (19).
+- **Comments** say where they end (`office:annotation-end`); without it a comment went to the text before its own when read again.
+- A section that starts with a table, or with a paragraph that has a text box or a note, keeps its page.
+- Word opened 31 written files (sections, headers, tables, notes, lists, fields, comments, revisions): paragraphs, tables, sections,
+  notes, shapes, comments and list numbers as in the `.docx`, but for what the final view leaves out, a page break inside a paragraph
+  (two paragraphs), a list number with an override at an upper level (`numbering2/ovr-after-virtual`: 5.1 for 1.3) and the levels of a list
+  whose first one has no number (Word shows the dot).

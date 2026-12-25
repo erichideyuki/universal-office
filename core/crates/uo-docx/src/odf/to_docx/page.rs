@@ -31,10 +31,10 @@ pub struct Pages<'d> {
 }
 
 impl<'d> Conv<'_, 'd> {
-    /// A paragraph that names a master page starts a section there.
-    pub fn new_page(&mut self, style: Option<&'d str>, master: Option<&'d str>, part: &mut Part) {
+    /// A paragraph or a table that names a master page starts a section there.
+    pub fn new_page(&mut self, family: &'d str, style: Option<&'d str>, master: Option<&'d str>, part: &mut Part) {
         let Some(master) = master else { return };
-        let number = self.ix.property("paragraph", style, "style:paragraph-properties", "style:page-number");
+        let number = self.ix.property(family, style, &format!("style:{family}-properties"), "style:page-number");
         let next = Section { master: Some(master), first_page: number.and_then(|n| n.parse::<u32>().ok()), ..Section::default() };
         if !part.x.is_empty() {
             self.close_section(part);
@@ -211,7 +211,7 @@ impl<'d> Conv<'_, 'd> {
     }
 
     fn add_story(&mut self, kind: &'static str, part: Part, body: &mut Part) -> String {
-        let n = self.pages.parts.iter().filter(|p| p.1 == kind).count() + 1;
+        let n = self.pages.parts.len() + 1;
         let name = format!("{kind}{n}.xml");
         let id = body.rel(kind, &name, false);
         self.pages.parts.push((name, kind, part));

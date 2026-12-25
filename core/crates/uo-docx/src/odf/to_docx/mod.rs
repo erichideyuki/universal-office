@@ -30,10 +30,15 @@ use crate::error::DocxError;
 use crate::limits::DocxLimits;
 use crate::read::DOCX;
 
-/// Spans, links and fields nested deeper are read as their text.
+/// Spans, links and fields nested deeper, through the boxes and notes in them too, are read as their text.
 const MAX_INLINE: u32 = 64;
 /// The most spaces a `text:s` stands for.
 const MAX_SPACES: f64 = 4096.0;
+/// What the repetitions (`…-repeated`, `text:s`, the cells a merge covers) may add to the document, in bytes. Past it each
+/// element is there once: a file of a few kilobytes cannot ask for gigabytes.
+const MAX_REPEATED: usize = 32 << 20;
+/// The longest name of a font, a style or an author, which each use of it repeats (Word: 253 characters for a style).
+const MAX_NAME: usize = 253;
 
 const OFFICE_REL: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
 const HEAD: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>";
@@ -66,6 +71,11 @@ fn esc(s: &str) -> String {
 fn int(v: f64) -> String {
     let v = uo_jsnum::math::round(v);
     if v == 0.0 || !v.is_finite() { "0".to_owned() } else { uo_jsnum::format::to_js_string(v) }
+}
+
+/// The start of a name, as long as names are.
+fn short(name: &str) -> &str {
+    name.char_indices().nth(MAX_NAME).map_or(name, |(at, _)| name.get(..at).unwrap_or(name))
 }
 
 /// `v` between two bounds.
@@ -145,6 +155,14 @@ struct Conv<'p, 'd> {
     next_id: u32,
     drawings: u32,
     depth: u32,
+    /// spans, links and fields around, through the blocks in them
+    inlines: u32,
+    /// bytes the repetitions added ([`MAX_REPEATED`])
+    repeated: usize,
+    /// a note is being written: one inside it is its text
+    in_note: bool,
+    /// a comment is being written: it has no other in it
+    in_comment: bool,
     /// the next paragraph starts a page (`fo:break-after` of the one before)
     pending_break: bool,
     /// runs for the start of the next paragraph: the number of a note, a frame anchored to a page
@@ -203,6 +221,10 @@ pub fn odt_to_docx(pkg: &Package, limits: &DocxLimits) -> Result<Package, DocxEr
         next_id: 1,
         drawings: 0,
         depth: 0,
+        inlines: 0,
+        repeated: 0,
+        in_note: false,
+        in_comment: false,
         pending_break: false,
         prefix: String::new(),
         page_frames: Vec::new(),
@@ -234,10 +256,8 @@ impl<'d> Conv<'_, 'd> {
             let Some(id) = region.attr("xml:id").or_else(|| region.attr("text:id")) else { continue };
             let Some(kind) = region.child_elements().find(|k| matches!(k.name(), "text:insertion" | "text:deletion")) else { continue };
             let info = kind.first_child("office:change-info");
-            let of = |k: &str| info.and_then(|i| i.first_child(k)).map(|e| esc(&e.text_content())).unwrap_or_default();
-            let date = of("dc:date");
-            let date = if date.is_empty() { date } else { format!(" w:date=\"{}Z\"", second(&date)) };
-            let by = format!("w:author=\"{}\"{date}", of("dc:creator")).into();
+            let of = |k: &str| info.and_then(|i| i.first_child(k)).map(|e| e.text_content()).unwrap_or_default();
+            let by = format!("w:author=\"{}\"{}", esc(short(&of("dc:creator"))), date(&of("dc:date"))).into();
             self.changes.insert(id, Change { by, deleted: (kind.name() == "text:deletion").then_some(kind) });
         }
         self.ranges = text.descendants().filter(|e| e.name() == "office:annotation-end").filter_map(|e| e.attr("office:name")).collect();
@@ -246,6 +266,12 @@ impl<'d> Conv<'_, 'd> {
     fn id(&mut self) -> u32 {
         self.next_id = self.next_id.saturating_add(1);
         self.next_id
+    }
+
+    /// Whether a repetition may add `bytes` more; they are counted.
+    fn repeat(&mut self, bytes: usize) -> bool {
+        self.repeated = self.repeated.saturating_add(bytes);
+        self.repeated <= MAX_REPEATED
     }
 
     /// What `f` writes, apart from the content of the part but with its relationships.
@@ -268,7 +294,7 @@ impl<'d> Conv<'_, 'd> {
             match e.name() {
                 "text:p" | "text:h" => self.paragraph_of(Some(e), part, at, None),
                 "text:list" => self.list(e, part, at, list),
-                "table:table" => self.table(e, part),
+                "table:table" => self.table(e, part, at),
                 "text:section" => self.section_block(e, part, at),
                 "text:change-start" | "text:change-end" => self.change_mark(e),
                 "text:tracked-changes" => {}
@@ -340,7 +366,7 @@ impl<'d> Conv<'_, 'd> {
         let named = auto.map_or(name, |a| a.attr("style:parent-style-name")).unwrap_or("Standard");
         if at == Place::Body {
             let master = auto.or_else(|| self.ix.named.get(&("paragraph", named)).copied()).and_then(|s| s.attr("style:master-page-name"));
-            self.new_page(name, master.filter(|m| !m.is_empty()), part);
+            self.new_page("paragraph", name, master.filter(|m| !m.is_empty()), part);
         }
         const GROUP: &str = "style:paragraph-properties";
         let property = |ix: &Index<'d>, attr: &str| ix.property("paragraph", name.or(Some("Standard")), GROUP, attr);
@@ -394,7 +420,7 @@ impl<'d> Conv<'_, 'd> {
                 c.drawing(f, &mut st, &direct);
             }
             if let Some(e) = e {
-                c.inline(e, &mut st, &direct, 0);
+                c.inline(e, &mut st, &direct);
             }
             // the white space before the end tag is not text
             if st.after_space && st.buf.ends_with(' ') {
@@ -500,11 +526,12 @@ impl<'d> Conv<'_, 'd> {
         out
     }
 
-    fn inline(&mut self, parent: Element<'d>, st: &mut Inline<'_>, f: &RunFormat, level: u32) {
-        if level >= MAX_INLINE {
+    fn inline(&mut self, parent: Element<'d>, st: &mut Inline<'_>, f: &RunFormat) {
+        if self.inlines >= MAX_INLINE {
             self.text(st, f, &parent.text_content());
             return;
         }
+        self.inlines += 1;
         for node in parent.children() {
             let e = match node {
                 Node::Text(t) | Node::CData(t) => {
@@ -517,31 +544,33 @@ impl<'d> Conv<'_, 'd> {
             match e.name() {
                 "text:span" => {
                     let f = self.span_format(st, f, e.attr("text:style-name"));
-                    self.inline(e, st, &f, level + 1);
+                    self.inline(e, st, &f);
                 }
                 "text:s" => {
                     let n = parse_int(e.attr("text:c").unwrap_or("1"), 10);
                     let n = if n >= 1.0 { uo_jsnum::math::min(n, MAX_SPACES) } else { 1.0 };
-                    self.push(st, f, &" ".repeat(uo_jsnum::conv::to_uint32(n) as usize));
+                    let n = uo_jsnum::conv::to_uint32(n) as usize;
+                    let n = if n == 1 || self.repeat(n) { n } else { 1 };
+                    self.push(st, f, &" ".repeat(n));
                 }
                 "text:tab" => self.push(st, f, "\t"),
                 "text:line-break" => self.push(st, f, "\n"),
-                "text:a" => self.link(e, st, f, level),
+                "text:a" => self.link(e, st, f),
                 "text:page-number" => match e.attr("text:select-page") {
-                    None | Some("current") => self.field("PAGE", e, st, f, level),
-                    _ => self.inline(e, st, f, level + 1),
+                    None | Some("current") => self.field("PAGE", e, st, f),
+                    _ => self.inline(e, st, f),
                 },
-                "text:page-count" => self.field("NUMPAGES", e, st, f, level),
+                "text:page-count" => self.field("NUMPAGES", e, st, f),
                 "text:sequence" => {
                     let name = esc(e.attr("text:name").unwrap_or("Illustration")).replace(' ', "_");
-                    self.field(&format!("SEQ {name} \\* ARABIC"), e, st, f, level);
+                    self.field(&format!("SEQ {name} \\* ARABIC"), e, st, f);
                 }
                 "text:bookmark-ref" => match e.attr("text:ref-name") {
                     Some(n) => {
                         let kind = if e.attr("text:reference-format") == Some("page") { "PAGEREF" } else { "REF" };
-                        self.field(&format!("{kind} {} \\h", esc(n)), e, st, f, level);
+                        self.field(&format!("{kind} {} \\h", esc(n)), e, st, f);
                     }
-                    None => self.inline(e, st, f, level + 1),
+                    None => self.inline(e, st, f),
                 },
                 "text:bookmark"
                 | "text:bookmark-start"
@@ -563,17 +592,18 @@ impl<'d> Conv<'_, 'd> {
                 }
                 "text:change" => self.deletion(e, st, f),
                 "text:soft-page-break" | "text:ruby-text" | "office:event-listeners" => {}
-                "draw:a" => self.inline(e, st, f, level + 1),
+                "draw:a" => self.inline(e, st, f),
                 name if name.starts_with("draw:") || name.starts_with("dr3d:") => self.drawing(e, st, f),
                 // fields with their text, and what is not known
-                _ => self.inline(e, st, f, level + 1),
+                _ => self.inline(e, st, f),
             }
         }
+        self.inlines -= 1;
     }
 
-    fn link(&mut self, e: Element<'d>, st: &mut Inline<'_>, f: &RunFormat, level: u32) {
+    fn link(&mut self, e: Element<'d>, st: &mut Inline<'_>, f: &RunFormat) {
         let href = e.attr("xlink:href").map(trim).filter(|h| !h.is_empty() && !st.in_link);
-        let Some(href) = href else { return self.inline(e, st, f, level + 1) };
+        let Some(href) = href else { return self.inline(e, st, f) };
         let style = e.attr("text:style-name").or(Some("Internet_20_link"));
         let mut f = self.span_format(st, f, style);
         if f.get(R::Style).is_none() && e.attr("text:style-name").is_none() {
@@ -592,21 +622,21 @@ impl<'d> Conv<'_, 'd> {
         };
         st.part.x.push_str(&open);
         st.in_link = true;
-        self.inline(e, st, &f, level + 1);
+        self.inline(e, st, &f);
         self.flush(st);
         st.in_link = false;
         st.part.x.push_str("</w:hyperlink>");
     }
 
     /// A field with the text it has.
-    fn field(&mut self, code: &str, e: Element<'d>, st: &mut Inline<'_>, f: &RunFormat, level: u32) {
+    fn field(&mut self, code: &str, e: Element<'d>, st: &mut Inline<'_>, f: &RunFormat) {
         self.flush(st);
         let rpr = f.xml();
         let rpr = if rpr.is_empty() { rpr } else { format!("<w:rPr>{rpr}</w:rPr>") };
         let mark = |kind: &str| format!("<w:r>{rpr}<w:fldChar w:fldCharType=\"{kind}\"/></w:r>");
         let instr = format!("<w:r>{rpr}<w:instrText xml:space=\"preserve\"> {code} </w:instrText></w:r>");
         st.part.x.push_str(&format!("{}{instr}{}", mark("begin"), mark("separate")));
-        self.inline(e, st, f, level + 1);
+        self.inline(e, st, f);
         self.flush(st);
         st.part.x.push_str(&mark("end"));
     }
@@ -629,6 +659,9 @@ impl<'d> Conv<'_, 'd> {
     fn note(&mut self, e: Element<'d>, st: &mut Inline<'_>, f: &RunFormat) {
         let end = e.attr("text:note-class") == Some("endnote");
         let Some(body) = e.first_child("text:note-body") else { return };
+        if self.in_note {
+            return self.text(st, f, &body.text_content());
+        }
         self.flush(st);
         let kind = if end { "endnote" } else { "footnote" };
         let (mut part, n) = std::mem::take(&mut self.notes[usize::from(end)]);
@@ -637,6 +670,7 @@ impl<'d> Conv<'_, 'd> {
         let raised = "<w:rPr><w:vertAlign w:val=\"superscript\"/></w:rPr>";
         let mark = label.map_or_else(|| format!("<w:{kind}Ref/>"), |l| format!("<w:t>{}</w:t>", esc(l)));
         let before = std::mem::replace(&mut self.prefix, format!("<w:r>{raised}{mark}</w:r>"));
+        self.in_note = true;
         let content = self.apart(&mut part, |c, part| {
             c.blocks(body, part, Place::Inside, None);
             if part.last_ppr.is_none() {
@@ -644,6 +678,7 @@ impl<'d> Conv<'_, 'd> {
             }
         });
         self.prefix = before;
+        self.in_note = false;
         part.x.push_str(&format!("<w:{kind} w:id=\"{id}\">{content}</w:{kind}>"));
         self.notes[usize::from(end)] = (part, id);
         let mut f = f.clone();
@@ -657,14 +692,18 @@ impl<'d> Conv<'_, 'd> {
     }
 
     fn annotation(&mut self, e: Element<'d>, st: &mut Inline<'_>) {
+        if self.in_comment {
+            return;
+        }
         self.flush(st);
         let (mut part, n) = std::mem::take(&mut self.comments);
-        let of = |k: &str| e.first_child(k).map(|c| esc(&c.text_content()));
-        let mut by = format!(" w:author=\"{}\"", of("dc:creator").unwrap_or_default());
-        of("dc:date").into_iter().for_each(|d| by.push_str(&format!(" w:date=\"{}Z\"", second(&d))));
+        let of = |k: &str| e.first_child(k).map(|c| c.text_content());
+        let mut by = format!(" w:author=\"{}\"", esc(short(&of("dc:creator").unwrap_or_default())));
+        by.push_str(&of("dc:date").map(|d| date(&d)).unwrap_or_default());
         let initials = of("meta:creator-initials").or_else(|| of("loext:sender-initials"));
-        initials.into_iter().for_each(|i| by.push_str(&format!(" w:initials=\"{i}\"")));
+        initials.into_iter().for_each(|i| by.push_str(&format!(" w:initials=\"{}\"", esc(short(&i)))));
         let before = std::mem::take(&mut self.prefix);
+        self.in_comment = true;
         let content = self.apart(&mut part, |c, part| {
             c.blocks(e, part, Place::Inside, None);
             if part.last_ppr.is_none() {
@@ -672,6 +711,7 @@ impl<'d> Conv<'_, 'd> {
             }
         });
         self.prefix = before;
+        self.in_comment = false;
         part.x.push_str(&format!("<w:comment w:id=\"{n}\"{by}>{content}</w:comment>"));
         self.comments = (part, n + 1);
         let start = format!("<w:commentRangeStart w:id=\"{n}\"/>");
@@ -683,8 +723,9 @@ impl<'d> Conv<'_, 'd> {
             None => {
                 // a comment on a place: on the text before it, since a comment of Word is on some text
                 match st.last_run {
-                    Some(at) => st.part.x.insert_str(at, &start),
-                    None => st.part.x.push_str(&start),
+                    // not far back: each one moves what follows
+                    Some(at) if st.part.x.len().saturating_sub(at) < 1 << 20 => st.part.x.insert_str(at, &start),
+                    _ => st.part.x.push_str(&start),
                 }
                 st.part.x.push_str(&comment_end(n));
             }
@@ -693,13 +734,13 @@ impl<'d> Conv<'_, 'd> {
 
     /// The text a tracked deletion took from here: its paragraphs one after the other.
     fn deletion(&mut self, e: Element<'d>, st: &mut Inline<'_>, f: &RunFormat) {
-        let Some(c) = e.attr("text:change-id").and_then(|id| self.changes.get(id)) else { return };
-        let (Some(content), by) = (c.deleted, Rc::clone(&c.by)) else { return };
+        // once: it was in one place
+        let Some(c) = e.attr("text:change-id").and_then(|id| self.changes.get_mut(id)) else { return };
+        let (Some(content), by) = (c.deleted.take(), Rc::clone(&c.by)) else { return };
         self.flush(st);
         for p in content.descendants().filter(|e| matches!(e.name(), "text:p" | "text:h")) {
-            let text: String = p.text_content();
-            let words: Vec<&str> = text.split([' ', '\n', '\t', '\r']).collect();
-            let text = words.join(" ");
+            let mut text = String::new();
+            deleted_text(p, 0, &mut text);
             if !text.is_empty() {
                 let run = run_xml(&f.xml(), &text, "delText");
                 st.part.x.push_str(&format!("<w:del w:id=\"{}\" {by}>{run}</w:del>", self.id()));
@@ -814,9 +855,34 @@ fn size_of(f: &RunFormat) -> f64 {
     f.get(R::Sz).map(uo_jsnum::parse::to_number).filter(|s| s.is_finite()).unwrap_or(24.0)
 }
 
-/// `2026-01-15T10:00:00.123` without what follows the seconds.
-fn second(date: &str) -> &str {
-    date.get(..19).unwrap_or(date)
+/// ` w:date="…"` of `2026-01-15T10:00:00.123`, without what follows the seconds; nothing for what is not a date and a time.
+fn date(v: &str) -> String {
+    let shape = b"0000-00-00T00:00:00";
+    let fits = |s: &&str| s.bytes().zip(shape).all(|(c, of)| if *of == b'0' { c.is_ascii_digit() } else { c == *of });
+    trim(v).get(..shape.len()).filter(fits).map(|s| format!(" w:date=\"{s}Z\"")).unwrap_or_default()
+}
+
+/// The text of a deleted paragraph, with its spaces, tabs and line breaks.
+fn deleted_text(e: Element<'_>, level: u32, out: &mut String) {
+    for node in e.children() {
+        match node {
+            Node::Text(t) | Node::CData(t) => out.extend(t.chars().map(|c| if matches!(c, '\n' | '\t' | '\r') { ' ' } else { c })),
+            Node::Element(c) => match c.name() {
+                "text:s" => {
+                    let n = parse_int(c.attr("text:c").unwrap_or("1"), 10);
+                    let n = if n >= 1.0 { uo_jsnum::math::min(n, 64.0) } else { 1.0 };
+                    out.push_str(&" ".repeat(uo_jsnum::conv::to_uint32(n) as usize));
+                }
+                "text:tab" => out.push('\t'),
+                "text:line-break" => out.push('\n'),
+                // a paragraph in it (of a comment, a note, a frame) is not its text
+                "text:p" | "text:h" => {}
+                _ if level < MAX_INLINE => deleted_text(c, level + 1, out),
+                _ => {}
+            },
+            Node::Comment(_) | Node::Pi(_) => {}
+        }
+    }
 }
 
 fn comment_end(id: u32) -> String {

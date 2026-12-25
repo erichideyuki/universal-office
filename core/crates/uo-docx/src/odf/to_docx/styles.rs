@@ -1,6 +1,6 @@
 //! `styles.xml` and `settings.xml` of the converted document.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use super::index::{Index, display_name};
 use super::props::{ParaFormat, R, length, run_format};
@@ -9,22 +9,25 @@ use super::{Conv, HEAD, NS, esc, int};
 /// The id of every named style of paragraphs and of text: its name without what an id does not have.
 pub fn ids<'d>(ix: &Index<'d>) -> HashMap<(&'d str, &'d str), String> {
     let mut out = HashMap::new();
-    let mut used: HashSet<String> = HashSet::new();
+    // the ids said, and the last number each one was given
+    let mut used: HashMap<String, u32> = HashMap::new();
     for (&(family, name), e) in &ix.named {
         if !matches!(family, "paragraph" | "text") {
             continue;
         }
-        let mut id: String = display_name(*e, name).chars().filter(|c| c.is_alphanumeric()).collect();
+        let mut id: String = display_name(*e, name).chars().filter(|c| c.is_alphanumeric()).take(super::MAX_NAME).collect();
         if id.is_empty() {
             id = "Style".into();
         }
-        let mut n = 1;
         let mut unique = id.clone();
         // the ids of Word do not tell capitals apart
-        while !used.insert(uo_text::case::to_lowercase_str(&unique)) {
-            n += 1;
+        let key = uo_text::case::to_lowercase_str(&id);
+        while used.contains_key(&uo_text::case::to_lowercase_str(&unique)) {
+            let n = used.get(&key).copied().unwrap_or(1).saturating_add(1);
+            used.insert(key.clone(), n);
             unique = format!("{id}{n}");
         }
+        used.insert(uo_text::case::to_lowercase_str(&unique), 1);
         out.insert((family, name), unique);
     }
     out
