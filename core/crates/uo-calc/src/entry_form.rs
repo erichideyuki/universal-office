@@ -13,7 +13,7 @@ use crate::ast::{Ast, Node, NodeId, RefPart, TableItem};
 use crate::jstext::js_trim;
 use crate::key::{MAX_COL, MAX_ROW};
 use crate::parse::{ParseOptions, Piece, pieces};
-use crate::print::{PrintOptions, col_special, print_into, push_escaped_col, push_sheet_prefix};
+use crate::print::{PrintOptions, print_into, push_escaped_col, push_sheet_prefix, row_col_special, spaced};
 use crate::strings::{JsStr, JsString};
 
 /// The longest number Excel writes without an exponent (sign apart).
@@ -95,10 +95,9 @@ pub fn entry_form(text: JsStr<'_>, ui: bool, names: &dyn Spelling) -> JsString {
             Piece::Sheet(ix) => w.sheet(ix),
             Piece::Table(id) => w.table(id, a, b),
             Piece::Ref(id) => {
-                // A1:B2, when it is not a part of A1:B2:C3
+                // A1:B2, of A1:B2:C3 and A1:B2# too
                 if let Some(Piece::Ref(to)) = kind(i + 1)
                     && kind(i) == Some(Piece::Colon)
-                    && kind(i + 2) != Some(Piece::Colon)
                     && (i < 2 || kind(i - 2) != Some(Piece::Colon))
                     && w.range(id, to)
                 {
@@ -262,7 +261,7 @@ impl Writer<'_> {
         }
         let bracketed = |c: &JsString, out: &mut Vec<u16>| {
             out.push(0x5b);
-            push_escaped_col(out, c.as_js());
+            push_escaped_col(out, c.as_js(), true);
             out.push(0x5d);
         };
         match (&c1, &c2) {
@@ -279,7 +278,7 @@ impl Writer<'_> {
             (None, _) => {}
             (Some(c), None) if this_row => {
                 list.push(0x40);
-                if col_special(c.as_js()) { bracketed(c, &mut list) } else { push_escaped_col(&mut list, c.as_js()) }
+                if row_col_special(c.as_js()) { bracketed(c, &mut list) } else { push_escaped_col(&mut list, c.as_js(), true) }
             }
             (Some(c), None) if items.is_empty() => {
                 // the spaces around the brackets stay
@@ -292,7 +291,11 @@ impl Writer<'_> {
                     (0, 0)
                 };
                 list.extend(spaces(lead));
-                push_escaped_col(&mut list, c.as_js());
+                if spaced(c.as_js()) {
+                    bracketed(c, &mut list)
+                } else {
+                    push_escaped_col(&mut list, c.as_js(), true)
+                }
                 list.extend(spaces(trail));
             }
             (Some(c), _) => {
@@ -348,7 +351,7 @@ mod tests {
         let form = |f: &str| entry_form(JsString::from_str_js(f).as_js(), true, &AsTyped).as_js().to_string_lossy();
         for (typed, back) in [
             ("SUM( a1 ,B1 )", "SUM( A1 ,B1 )"),
-            ("A1:B2:A5", "A1:B2:A5"),
+            ("B2:A1:A5", "A1:B2:A5"),
             ("-0+(-0)*A1-0", "0+(0)*A1-0"),
             ("'P2'!A1:P2!A2", "'P2'!A1:'P2'!A2"),
             ("SUM(1", "SUM(1"),

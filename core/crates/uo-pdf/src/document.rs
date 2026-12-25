@@ -9,6 +9,7 @@
 //! page object, and last the outline root and its items. The catalog is defined last, so the
 //! objects after it are held until then: the page contents, compressed since their page ended.
 
+use std::collections::HashMap;
 use std::fmt::Write as _;
 use std::sync::Arc;
 
@@ -71,6 +72,8 @@ pub struct PdfDocument<S: PdfSink> {
     /// the object number of each image, by the index of its `Im<index>` name
     images: Vec<u32>,
     shadings: Vec<u32>,
+    /// The functions of [`PdfDocument::add_shading_shared`] by their samples.
+    shading_functions: HashMap<Box<[u8]>, u32>,
     /// the opacity states in creation order (`GS<index>`): the rounded `ca` and `CA`
     alpha_states: Vec<(f64, f64)>,
     alpha_index: FxHashMap<(u64, u64), u32>,
@@ -101,6 +104,7 @@ impl<S: PdfSink> PdfDocument<S> {
             fonts: Vec::new(),
             images: Vec::new(),
             shadings: Vec::new(),
+            shading_functions: HashMap::new(),
             alpha_states: Vec::new(),
             alpha_index: FxHashMap::default(),
             ext_states: Vec::new(),
@@ -243,15 +247,37 @@ impl<S: PdfSink> PdfDocument<S> {
     /// samples, as the Word writes it). Coordinates in points with y from the TOP; the end colours
     /// extend.
     pub fn add_shading(&mut self, geom: &ShadingGeom, samples: &[u8], page_height_pt: f64) -> Result<PdfShading> {
+        let func = self.sampled_function(samples)?;
+        self.shading_of(geom, func, page_height_pt)
+    }
+
+    /// [`PdfDocument::add_shading`] for a host with many gradients of the same colours (the cells of a sheet): they share one
+    /// function.
+    pub fn add_shading_shared(&mut self, geom: &ShadingGeom, samples: &[u8], page_height_pt: f64) -> Result<PdfShading> {
+        let func = match self.shading_functions.get(samples) {
+            Some(f) => *f,
+            None => {
+                let f = self.sampled_function(samples)?;
+                self.shading_functions.insert(samples.into(), f);
+                f
+            }
+        };
+        self.shading_of(geom, func, page_height_pt)
+    }
+
+    fn sampled_function(&mut self, samples: &[u8]) -> Result<u32> {
         let n = (samples.len() / 3).max(2);
         let mut dict = String::new();
         let _ =
             write!(dict, "/FunctionType 0 /Domain [0 1] /Range [0 1 0 1 0 1] /Size [{n}] /BitsPerSample 8 /Order 1 /Encode [0 {}]", n - 1);
         // `samples.subarray(0, n * 3)` clamps to the data
         let data = samples.get(..n * 3).unwrap_or(samples);
-        let func = self.w.add_stream(&dict, data, true)?;
+        self.w.add_stream(&dict, data, true)
+    }
+
+    fn shading_of(&mut self, geom: &ShadingGeom, func: u32, page_height_pt: f64) -> Result<PdfShading> {
         let h = page_height_pt;
-        dict.clear();
+        let mut dict = String::new();
         let coords = match *geom {
             ShadingGeom::Axial { x0, y0, x1, y1 } => {
                 format!("/ShadingType 2 /Coords [{} {} {} {}]", F(x0), F(h - y0), F(x1), F(h - y1))

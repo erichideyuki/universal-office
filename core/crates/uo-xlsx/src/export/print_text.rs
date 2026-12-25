@@ -9,25 +9,42 @@
 //! - A General number takes one character less than the column has; one of a single character is never `#`.
 //! - A superscript is raised half an em and a subscript lowered a fifth, both 2/3 of the size.
 
+use std::cell::RefCell;
 use std::collections::HashMap;
 
 use uo_jsnum::math;
 
 use super::print_cells::Crossed;
-use super::{DEV, Fonts, PFont, PT, PageItems, Placed, RFont, SheetPlan, TextItem, resolve};
+use super::{BLACK, Css, DEV, Fonts, PFont, PT, PageItems, Placed, RFont, SheetPlan, TextItem, resolve};
 use crate::book::Book;
-use crate::export::model::{Grid, GridCell, GridRow, at};
+use crate::export::model::{Ctx, Grid, GridCell, GridRow, TsCell, at};
 use crate::grid::CellPaint;
 use crate::read::model::{CellXf, Font, RunProps};
 
 /// The resolved fonts of a sheet by `fonts[]` id, bold and italic.
-pub(super) type FontCache = HashMap<(usize, bool, bool), RFont>;
+pub(super) type FontCache = HashMap<(usize, bool, bool), CachedFont>;
+
+/// A font of the cells of a sheet.
+pub(super) struct CachedFont {
+    pub f: RFont,
+    /// The width of its digits on the screen (px).
+    mdw: Option<f64>,
+}
+
+impl CachedFont {
+    pub fn new(fonts: &Fonts, family: &str, bold: bool, italic: bool, size: f64, zoom: f64) -> Self {
+        let f = resolve(fonts, family, bold, italic, size, zoom);
+        let on_screen = f.emp / (zoom / 100.0) * 72.0 / super::DPI;
+        let mdw = crate::grid::excel_mdw(Some(&f.family), on_screen).map(f64::from);
+        CachedFont { f, mdw }
+    }
+}
 
 /// How a run of a cell's text looks.
 #[derive(Clone)]
 struct Look {
     f: RFont,
-    color: String,
+    color: Css,
     underline: Option<Under>,
     strike: bool,
     italic: bool,
@@ -55,8 +72,11 @@ struct Text<'a> {
     units: Vec<u16>,
     look: Vec<u16>,
     rtl: bool,
-    /// The font of the cell.
+    /// The font of the cell, and the width of its digits on the screen (px).
     base: RFont,
+    mdw: Option<f64>,
+    /// [`Text::char_width`].
+    chars: RefCell<HashMap<(u16, u16, u16), f64>>,
 }
 
 impl Text<'_> {
@@ -78,6 +98,9 @@ impl Text<'_> {
     }
 
     fn width(&self, a: usize, b: usize) -> f64 {
+        if let [k] = self.looks.as_slice() {
+            return self.fonts.line_width(k.f.var, self.slice(a, b.min(self.units.len())), k.f.emp, self.rtl);
+        }
         let one = |&(a, b, l): &(usize, usize, usize)| {
             self.looks.get(l).map_or(0.0, |k| self.fonts.line_width(k.f.var, self.slice(a, b), k.f.emp, self.rtl))
         };
@@ -109,6 +132,10 @@ impl Text<'_> {
 
     /// Lines of at most `max` dots: `(from, to, ends a paragraph)`. A word that is wider is cut where it fits.
     fn wrap(&self, max: f64) -> Vec<(usize, usize, bool)> {
+        #[cfg(feature = "shape")]
+        let shaped = super::super::print_shape::needs_shaping(&self.units, self.rtl);
+        #[cfg(not(feature = "shape"))]
+        let shaped = false;
         let n = self.units.len();
         let mut out = Vec::new();
         let mut from = 0;
@@ -118,6 +145,8 @@ impl Text<'_> {
             let stop = if end > from && self.units.get(end - 1) == Some(&0x0D) { end - 1 } else { end };
             let mut line = from;
             let mut k = from;
+            // the width of `line..k`
+            let mut so_far = 0.0;
             while k < stop {
                 let mut e = k;
                 while e < stop && self.units.get(e) != Some(&0x20) {
@@ -126,20 +155,31 @@ impl Text<'_> {
                 while e < stop && self.units.get(e) == Some(&0x20) {
                     e += 1;
                 }
-                if k > line && self.width(line, self.trimmed(line, e)) > max {
+                let word = self.trimmed(k, e);
+                if k > line {
+                    let sum = so_far + self.width(k, word);
+                    // a shaped line is not always as wide as its words are, but nearly: it is shaped whole again only when that
+                    // can decide
+                    let over = if shaped && (sum - max).abs() < max * 0.05 { self.wider(line, word, max) } else { sum > max };
+                    if !over {
+                        so_far += self.width(k, e);
+                        k = e;
+                        continue;
+                    }
                     out.push((line, k, false));
                     line = k;
                 }
                 // the word alone: as many characters as fit, one at least, and its spaces with the last one
-                while self.width(line, self.trimmed(line, e)) > max {
-                    let cut = self.fitting(line, self.trimmed(line, e), max);
-                    let cut = if cut == self.trimmed(line, e) { e } else { cut };
+                while !shaped || self.wider(line, word, max) {
+                    let cut = self.fitting(line, word, max);
+                    let cut = if cut == word { e } else { cut };
                     if cut >= e {
                         break;
                     }
                     out.push((line, cut, false));
                     line = cut;
                 }
+                so_far = self.width(line, e);
                 k = e;
             }
             out.push((line, stop, true));
@@ -148,13 +188,43 @@ impl Text<'_> {
         out
     }
 
+    /// Whether `a..b` is wider than `max`; of a long word only the start is measured, not all of it at each line.
+    fn wider(&self, a: usize, b: usize, max: f64) -> bool {
+        let mut n: usize = 8;
+        loop {
+            let to = b.min(a.saturating_add(n));
+            if self.width(a, to) > max {
+                return true;
+            }
+            if to >= b {
+                return false;
+            }
+            n = n.saturating_mul(2);
+        }
+    }
+
+    /// The width of one character. A shaped one, or one of another font, costs what a line does, and a text has few different.
+    fn char_width(&self, a: usize, b: usize) -> f64 {
+        let (unit, look) = (self.units.get(a).copied().unwrap_or(0), self.look.get(a).copied().unwrap_or(0));
+        if unit < 0x80 {
+            return self.width(a, b);
+        }
+        let key = (look, unit, if b > a + 1 { self.units.get(a + 1).copied().unwrap_or(0) } else { 0 });
+        if let Some(w) = self.chars.borrow().get(&key) {
+            return *w;
+        }
+        let w = self.width(a, b);
+        self.chars.borrow_mut().insert(key, w);
+        w
+    }
+
     fn fitting(&self, a: usize, b: usize, max: f64) -> usize {
         let mut w = 0.0;
         let mut i = a;
         while i < b {
             let high = |u: Option<&u16>| u.is_some_and(|u| (0xd800..0xdc00).contains(u));
             let next = (i + 1 + usize::from(high(self.units.get(i)) && i + 1 < b)).min(b);
-            w += self.width(i, next);
+            w += self.char_width(i, next);
             if w > max && i > a {
                 return i;
             }
@@ -167,10 +237,11 @@ impl Text<'_> {
 /// The underline's middle under the baseline and its thickness, in ems. The open twins of Office's fonts have other lines
 /// than the fonts they stand for.
 fn underline(fonts: &Fonts, f: &RFont) -> (f64, f64) {
-    let (pos, thick, upem) = match f.family.as_str() {
+    let (pos, thick, upem) = match &*f.family {
         "calibri" => (232.0, 134.0, 2048.0),
         "arial" => (217.0, 150.0, 2048.0),
         "times new roman" => (223.0, 100.0, 2048.0),
+        "aptos" | "aptos narrow" | "aptos display" => (100.0, 50.0, 2048.0),
         _ => fonts.vars.get(f.var).map_or((205.0, 102.0, 2048.0), |v| {
             let m = v.face.metrics();
             (-f64::from(m.underline_position), f64::from(m.underline_thickness), f64::from(m.units_per_em.max(1)))
@@ -205,6 +276,9 @@ pub(super) struct Args<'a, 'b> {
     pub cache: &'a mut FontCache,
     /// `SheetGeom::row_text` of the row.
     pub row_info: (bool, f64, f64),
+    /// A pixel of the screen (dots).
+    pub px: f64,
+    pub buf: &'b mut uo_numfmt::FormatBuf,
     pub plan: &'a SheetPlan,
     pub grid: &'a mut Grid,
     pub row: &'a GridRow,
@@ -223,7 +297,6 @@ pub(super) struct Args<'a, 'b> {
     pub prows: &'a Placed,
     pub pcols: &'a Placed,
     pub cols: &'a [(u32, f64)],
-    pub col_ix: &'a HashMap<u32, usize>,
     pub area_x: &'a [f64],
     pub page_of: &'b dyn Fn(f64) -> f64,
     pub clip_x: [f64; 2],
@@ -234,17 +307,18 @@ fn text_of<'a>(a: &mut Args<'a, '_>, xf: Option<&CellXf>, zoom: f64) -> Text<'a>
     let styles = &a.book.styles;
     let font: Option<&Font> = xf.and_then(|x| at(&styles.fonts, x.font_id));
     let fid = xf.and_then(|x| uo_jsnum::conv::js_index(x.font_id, styles.fonts.len())).unwrap_or(0);
-    let family = a.plan.geom.families.get(fid).and_then(Option::as_deref).unwrap_or(&a.plan.normal.family).to_owned();
+    let plan: &'a SheetPlan = a.plan;
+    let family = plan.geom.families.get(fid).and_then(Option::as_deref).unwrap_or(&plan.normal.family);
     let size = font.and_then(|f| f.size).unwrap_or(a.plan.geom.normal_size);
     let black = a.plan.setup.black_and_white;
     let paint = a.paint.font;
-    let color = a.g.color.clone().or_else(|| paint.color.map(|c| a.pal.text(c))).filter(|_| !black).unwrap_or_else(|| "#000000".into());
+    let color = if black { None } else { a.g.color.clone().or_else(|| paint.color.map(|c| a.pal.text(c))) }.map_or(BLACK, Css::from);
     let fonts = a.fonts;
-    let base = a
+    let cached = a
         .cache
         .entry((fid, paint.bold, paint.italic))
-        .or_insert_with(|| resolve(fonts, &family, paint.bold, paint.italic, size, zoom))
-        .clone();
+        .or_insert_with(|| CachedFont::new(fonts, family, paint.bold, paint.italic, size, zoom));
+    let (base, mdw) = (cached.f.clone(), cached.mdw);
     let raised = |f: RFont, va: Option<&str>| -> (RFont, f64) {
         let Some(va) = va else { return (f, 0.0) };
         let emp = math::round(f.emp * 2.0 / 3.0);
@@ -263,27 +337,36 @@ fn text_of<'a>(a: &mut Args<'a, '_>, xf: Option<&CellXf>, zoom: f64) -> Text<'a>
             shift,
         }
     };
-    let mut t = Text { fonts, looks: Vec::new(), units: Vec::new(), look: Vec::new(), rtl: false, base: base.clone() };
-    match a.g.print.as_ref().and_then(|p| p.runs.as_ref()) {
-        Some(runs) => {
-            for (text, props) in runs {
-                let p: Option<&RunProps> = props.and_then(|id| a.book.run_props.get(id));
+    let mut t = Text {
+        fonts,
+        looks: Vec::new(),
+        units: Vec::new(),
+        look: Vec::new(),
+        rtl: false,
+        base: base.clone(),
+        mdw,
+        chars: RefCell::default(),
+    };
+    match a.g.print.as_ref().and_then(|p| p.rich.as_ref()) {
+        Some(rich) => {
+            for run in rich.runs(a.book) {
+                let p: Option<&RunProps> = run.props.and_then(|id| a.book.run_props.get(id));
                 let look = match p {
                     // a run without properties is as the cell
                     None => of_cell(None),
                     Some(p) => {
                         let (bold, italic) = (p.bold.unwrap_or(false), p.italic.unwrap_or(false));
-                        let f = resolve(fonts, p.font.as_deref().unwrap_or(&family), bold, italic, p.size.unwrap_or(size), zoom);
+                        let f = resolve(fonts, p.font.as_deref().unwrap_or(family), bold, italic, p.size.unwrap_or(size), zoom);
                         let (f, shift) = raised(f, p.vert_align);
                         // with properties and without a colour it is black, whatever the cell's is
-                        let color = p.color.clone().filter(|_| !black).unwrap_or_else(|| "#000000".into());
+                        let color = p.color.clone().filter(|_| !black).map_or(BLACK, Css::from);
                         let underline = p.underline.unwrap_or(false).then_some(Under::of(p.underline_style));
                         Look { f, color, underline, strike: p.strike.unwrap_or(false), italic, shift }
                     }
                 };
                 let k = u16::try_from(t.looks.len()).unwrap_or(u16::MAX);
                 t.looks.push(look);
-                t.units.extend_from_slice(text);
+                t.units.extend(run.text.as_js().units());
                 t.look.resize(t.units.len(), k);
             }
         }
@@ -303,15 +386,21 @@ pub(super) fn wraps(xf: &CellXf) -> bool {
 }
 
 /// The General number `v` in a column `px` pixels wide of a font whose digits have `mdw`.
-fn general(v: f64, px: f64, mdw: f64, loc: &uo_numfmt::FormatLocale, buf: &mut uo_numfmt::FormatBuf) -> Vec<u16> {
+/// `text` is the number in a column wide enough.
+/// `None`: as it is.
+fn general(v: f64, text: &[u16], px: f64, mdw: f64, loc: &uo_numfmt::FormatLocale, buf: &mut uo_numfmt::FormatBuf) -> Option<Vec<u16>> {
     let places = math::max(1.0, math::min(11.0, math::floor(px / math::max(1.0, mdw)) - 1.0));
     // the sign takes a place
     let places = places - f64::from(u8::from(v < 0.0));
+    // what fits with all its digits is not rounded
+    if (text.len() as f64) <= places && !text.contains(&u16::from(b'E')) {
+        return None;
+    }
     let mut out = String::new();
     uo_numfmt::format_general_into(v, loc, uo_jsnum::conv::to_int32(places), buf, &mut out);
     let units: Vec<u16> = out.encode_utf16().collect();
     let long = units.len() as f64 > math::max(1.0, places + f64::from(u8::from(v < 0.0)));
-    if long { Vec::new() } else { units }
+    Some(if long { Vec::new() } else { units })
 }
 
 struct Place {
@@ -339,8 +428,8 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
                 return;
             }
             let of = |p: &Placed, from: f64, to: f64, or: f64| {
-                let inside = || p.iter().filter(|q| f64::from(q.0) >= from && f64::from(q.0) <= to);
-                (inside().next().map_or(or, |q| q.1), inside().map(|q| q.2).sum::<f64>())
+                let inside = super::print_cells::between(p, |id| f64::from(id) < from, |id| f64::from(id) <= to);
+                (inside.first().map_or(or, |q| q.1), inside.iter().map(|q| q.2).sum::<f64>())
             };
             let ((x, w), (y, h)) = (of(a.pcols, mg.c0, mg.c1, a.x), of(a.prows, mg.r0, mg.r1, a.y));
             Place { x, w, y, h, merged: true }
@@ -378,11 +467,11 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
         let fit = |s: &[u16]| a.fonts.width(rf.var, s, rf.emp) <= b.w - ends(0) - indent;
         let shrink = xf.is_some_and(|x| x.shrink_to_fit);
         if let Some(v) = facts.and_then(|f| f.general) {
+            let mdw = text.mdw.unwrap_or(a.plan.geom.mdw_s);
             // the column in screen pixels
-            let k = a.plan.geom.normal(a.fonts, 100.0).p().mdw() / a.plan.geom.mdw_s * (zoom / 100.0);
-            let size = rf.emp / (zoom / 100.0) * 72.0 / super::DPI;
-            let mdw = crate::grid::excel_mdw(Some(&rf.family), size).map_or(a.plan.geom.mdw_s, f64::from);
-            text.units = general(v, math::round((b.w - indent) / k), mdw, loc, &mut uo_numfmt::FormatBuf::new());
+            if let Some(t) = general(v, &a.g.text, math::round((b.w - indent) / a.px), mdw, loc, a.buf) {
+                text.units = t;
+            }
         } else if !shrink && !fit(&text.units) {
             text.units.clear();
         }
@@ -395,7 +484,8 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
             hashes = n;
             text.units = vec![u16::from(b'#'); uo_jsnum::conv::to_uint32(math::min(n, 4096.0)) as usize];
         }
-        text.look = vec![0; text.units.len()];
+        text.look.clear();
+        text.look.resize(text.units.len(), 0);
     }
     let n = text.units.len();
     // without wrapping only the first line of the text shows
@@ -419,6 +509,8 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
         let w = text.width(0, one);
         let times = if w > 0.0 { math::floor((b.w - ends(0)) / w) } else { 1.0 };
         let times = uo_jsnum::conv::to_uint32(math::max(1.0, math::min(times, 1024.0))) as usize;
+        // no more than a cell holds: characters without a width would fill nothing
+        let times = times.min((32_767 / one.max(1)).max(1));
         text.units = text.slice(0, one).repeat(times);
         text.look = text.look.get(..one).unwrap_or(&[]).repeat(times);
         lines = vec![(0, text.units.len(), true)];
@@ -456,7 +548,7 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
     let (mut clip_l, mut clip_r) = (b.x, b.x + b.w);
     let mut across = (b.x, b.w);
     if !numeric && !wrap && !b.merged && ha != "fill" {
-        let ci = a.col_ix.get(&a.c).copied().unwrap_or(0);
+        let ci = a.cols.binary_search_by_key(&a.c, |x| x.0).unwrap_or(0);
         let (row, cols, r, styles) = (a.row, a.cols, a.r, styles);
         let grid = &mut *a.grid;
         let mut empty = |k: usize| -> bool {
@@ -507,7 +599,7 @@ pub(super) fn cell_text(items: &mut PageItems, crossed: &mut Vec<Crossed>, mut a
     let cell = [b.x, b.x + b.w];
     for ((&(from, to, ends_par), &base), m) in lines.iter().zip(&bases).zip(&m) {
         // a line past the cell's edge
-        if base - m.0 >= clip[3] || base + m.1 <= clip[1] {
+        if base - m.0 >= math::min(clip[3], a.plan.page_h) || base + m.1 <= math::max(clip[1], 0.0) {
             continue;
         }
         let end = text.trimmed(from, to);
@@ -597,7 +689,7 @@ fn accounting(items: &mut PageItems, t: &Text<'_>, (from, to): (usize, usize), b
     let first = base + l.f.m.win_descent * l.f.emp / l.f.m.upem + thick / 2.0;
     for k in 0..1 + u8::from(u.double) {
         let y = first + f64::from(k) * 2.0 * thick;
-        items.lines.push(([x0, y, x1, y], thick, l.color.clone(), &[]));
+        items.lines.push(([x0, y, x1, y], thick, l.color.to_string(), &[]));
     }
 }
 
@@ -663,7 +755,14 @@ fn turned(items: &mut PageItems, a: &Args<'_, '_>, t: &Text<'_>, b: &Place, turn
         let tall = row * chars.len() as f64;
         let mut base = place(va, b.y, b.y + b.h, tall) + asc - if va == "bottom" { 1.0 } else { 0.0 };
         for (i, j) in chars {
-            put(items, t, (i, j), x + (row - t.width(i, j)) / 2.0, base, Some(clip), cell, false, None);
+            // the rest is under the page
+            if base - asc > a.plan.page_h {
+                break;
+            }
+            // and what comes before may be over it
+            if base + desc >= 0.0 {
+                put(items, t, (i, j), x + (row - t.width(i, j)) / 2.0, base, Some(clip), cell, false, None);
+            }
             base += row;
         }
         return;
@@ -695,8 +794,22 @@ fn turned(items: &mut PageItems, a: &Args<'_, '_>, t: &Text<'_>, b: &Place, turn
 
 /// The last column a text without wrapping reaches over the empty cells after it (`last` = its cell's when it does not):
 /// Excel prints them too. `cols(c)` is the width of a column (dots at 100 %).
-pub(super) fn reach(book: &Book, fonts: &Fonts, geom: &super::SheetGeom, row: &GridRow, last: u32, cols: &dyn Fn(u32) -> f64) -> u32 {
-    let Some((c, g)) = row.cells.iter().rev().find(|(_, g)| !g.text.is_empty()) else { return last };
+pub(super) fn reach(
+    ctx: &mut Ctx<'_>,
+    fonts: &Fonts,
+    geom: &super::SheetGeom,
+    row: &[(u32, TsCell)],
+    last: u32,
+    cols: &dyn Fn(u32) -> f64,
+) -> u32 {
+    let book = ctx.book;
+    let mut g = GridCell::default();
+    let found = row.iter().rev().find(|(_, cell)| {
+        ctx.display(cell, &mut g);
+        g.xf = cell.style();
+        !g.text.is_empty()
+    });
+    let Some((c, _)) = found else { return last };
     let Some(xf) = g.xf.and_then(|s| at(&book.styles.cell_xfs, s)).or(book.styles.cell_xfs.first()) else { return last };
     let how = xf.horizontal.as_deref().filter(|h| *h != "general");
     let left = match how {

@@ -86,6 +86,166 @@ fn a_merge_over_the_whole_sheet_is_a_limit_for_the_dense_formats() {
     }
 }
 
+/// A workbook of one sheet: the `<xf>`s after the first and the parts of the worksheet.
+fn sheet_book(xfs: &str, sheet: &str) -> Vec<u8> {
+    const NS: &str = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    const RELS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    const PKG: &str = "http://schemas.openxmlformats.org/package/2006/relationships";
+    let files = [
+        (
+            "[Content_Types].xml",
+            "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" \
+             ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" \
+             ContentType=\"application/xml\"/></Types>"
+                .to_owned(),
+        ),
+        (
+            "_rels/.rels",
+            format!(
+                "<Relationships xmlns=\"{PKG}\"><Relationship Id=\"r1\" Type=\"{RELS}/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>"
+            ),
+        ),
+        (
+            "xl/workbook.xml",
+            format!(
+                "<workbook xmlns=\"{NS}\" xmlns:r=\"{RELS}\"><sheets><sheet name=\"A\" sheetId=\"1\" r:id=\"r1\"/></sheets></workbook>"
+            ),
+        ),
+        (
+            "xl/_rels/workbook.xml.rels",
+            format!(
+                "<Relationships xmlns=\"{PKG}\"><Relationship Id=\"r1\" Type=\"{RELS}/worksheet\" Target=\"worksheets/sheet1.xml\"/>\
+                 <Relationship Id=\"r2\" Type=\"{RELS}/styles\" Target=\"styles.xml\"/></Relationships>"
+            ),
+        ),
+        (
+            "xl/styles.xml",
+            format!(
+                "<styleSheet xmlns=\"{NS}\"><fonts><font><sz val=\"11\"/><name val=\"Calibri\"/></font></fonts><fills><fill/><fill/><fill>\
+                 <gradientFill><stop position=\"0\"><color rgb=\"FFFF0000\"/></stop><stop position=\"1\"><color rgb=\"FF00FF00\"/></stop>\
+                 </gradientFill></fill></fills><cellXfs><xf/>{xfs}</cellXfs></styleSheet>"
+            ),
+        ),
+        ("xl/worksheets/sheet1.xml", format!("<worksheet xmlns=\"{NS}\">{sheet}</worksheet>")),
+    ];
+    uo_opc::zip::write(files.iter().map(|(n, d)| (*n, d.as_bytes())), uo_opc::zip::WriteOptions::default()).unwrap()
+}
+
+fn text_cell(r: &str, s: u32, t: &str) -> String {
+    format!("<c r=\"{r}\" s=\"{s}\" t=\"inlineStr\"><is><t>{t}</t></is></c>")
+}
+
+/// Texts as long as a cell can hold: linear, not a measure of the rest at each line (which took a minute a cell).
+#[test]
+fn the_longest_texts_print_at_once() {
+    let (x, half) = ("x".repeat(32_767), "x".repeat(16_383));
+    let words = "a ".repeat(16_383);
+    let han = "\u{4e2d}".repeat(32_767);
+    let xfs = "<xf applyAlignment=\"1\"><alignment wrapText=\"1\"/></xf><xf applyAlignment=\"1\"><alignment textRotation=\"255\"/></xf>\
+               <xf applyAlignment=\"1\"><alignment horizontal=\"distributed\" vertical=\"distributed\"/></xf>\
+               <xf applyAlignment=\"1\"><alignment horizontal=\"fill\"/></xf>";
+    let cells = [
+        text_cell("A1", 1, &x),
+        format!("<c r=\"A2\" s=\"1\" t=\"inlineStr\"><is><r><t>{half}</t></r><r><rPr><b/></rPr><t>{half}</t></r></is></c>"),
+        text_cell("A3", 1, &han),
+        text_cell("A4", 2, &x),
+        text_cell("A5", 3, &words),
+        text_cell("A6", 1, &words),
+        text_cell("A7", 4, &"\u{200b}".repeat(32_767)),
+        text_cell("A8", 0, &x),
+    ];
+    let rows: String = cells.iter().enumerate().map(|(i, c)| format!("<row r=\"{}\">{c}</row>", i + 1)).collect();
+    let book =
+        sheet_book(xfs, &format!("<cols><col min=\"1\" max=\"1\" width=\"2\" customWidth=\"1\"/></cols><sheetData>{rows}</sheetData>"));
+    let start = std::time::Instant::now();
+    let len = run(&book, "pdf", SheetRules::default()).unwrap();
+    // what is out of the page is not written
+    assert!((10_000..1_000_000).contains(&len), "{len}");
+    assert!(start.elapsed().as_secs() < 30, "{:?}", start.elapsed());
+}
+
+/// A page has the cells of its columns and those that reach it or stop a text: the text of A1 goes over the empty ones and a
+/// hidden column that is not empty, on every page until the next text; turned text goes on by itself.
+#[test]
+fn a_text_goes_on_over_the_pages_of_a_wide_sheet() {
+    let xfs = "<xf applyAlignment=\"1\"><alignment textRotation=\"1\"/></xf>";
+    let cells =
+        [text_cell("A1", 0, &"long ".repeat(200)), text_cell("C1", 0, "hidden"), text_cell("AG1", 0, "end"), text_cell("AH1", 0, "last")];
+    let turned = [text_cell("A2", 1, &"turned ".repeat(100)), text_cell("B2", 0, "b"), text_cell("AH2", 0, "z")];
+    let sheet = format!(
+        "<cols><col min=\"3\" max=\"3\" width=\"9\" hidden=\"1\"/></cols><sheetData><row r=\"1\">{}</row><row r=\"2\">{}</row></sheetData>",
+        cells.concat(),
+        turned.concat()
+    );
+    let mut book = export::open(&sheet_book(xfs, &sheet), ReadLimits::default(), SheetRules::default()).unwrap();
+    let pages = export::printed_pages(&mut book, &PdfOptions { fonts: vec![font()], ..PdfOptions::default() }).unwrap();
+    let on = |t: &str| -> Vec<usize> {
+        let has = |p: &export::PrintedPage| p.runs.iter().any(|r| r.text.starts_with(t));
+        pages.iter().enumerate().filter(|(_, p)| has(p)).map(|(i, _)| i).collect()
+    };
+    assert_eq!(pages.len(), 4);
+    assert_eq!(on("long"), [0, 1, 2, 3]);
+    assert_eq!(on("hidden"), [] as [usize; 0]);
+    assert_eq!(on("end"), [3]);
+    assert_eq!(on("last"), [3]);
+    assert!(on("turned").len() > 1, "{:?}", on("turned"));
+}
+
+/// The contents of a PDF's streams.
+fn streams(pdf: &[u8]) -> Vec<String> {
+    let find = |from: usize, what: &[u8]| pdf.get(from..).and_then(|s| s.windows(what.len()).position(|w| w == what)).map(|i| from + i);
+    let mut out = Vec::new();
+    let mut at = 0;
+    while let Some(i) = find(at, b"stream\n") {
+        let from = i + 7;
+        let Some(to) = find(from, b"endstream") else { break };
+        // zlib: two bytes of header
+        if let Ok(d) = uo_opc::flate::inflate_raw(&pdf[from + 2..to], None, 1 << 26) {
+            out.push(String::from_utf8_lossy(&d).into_owned());
+        }
+        at = to + 9;
+    }
+    out
+}
+
+/// The cells of a sheet repeat their looks: a clip only where the text reaches it, one function for the gradients of the same
+/// colours.
+#[test]
+fn a_page_of_cells_repeats_little() {
+    let xfs = "<xf fillId=\"2\" applyFill=\"1\"/>";
+    let row = |r: u32| format!("<row r=\"{r}\"><c r=\"A{r}\" s=\"1\"><v>{r}</v></c>{}</row>", text_cell(&format!("B{r}"), 0, "short"));
+    let rows: String = (1..=40).map(row).collect();
+    let long = format!("<row r=\"41\">{}{}</row>", text_cell("A41", 0, "longer than its column"), text_cell("B41", 0, "b"));
+    let bytes = sheet_book(xfs, &format!("<sheetData>{rows}{long}</sheetData>"));
+    let mut book = export::open(&bytes, ReadLimits::default(), SheetRules::default()).unwrap();
+    let pdf = export::to_pdf(&mut book, &PdfOptions { fonts: vec![font()], ..PdfOptions::default() }).unwrap();
+    assert_eq!(streams(&pdf).concat().matches(" re W n").count(), 1);
+    let functions = String::from_utf8_lossy(&pdf).matches("/FunctionType 0").count();
+    let shadings = String::from_utf8_lossy(&pdf).matches("/ShadingType 2").count();
+    assert_eq!((functions, shadings), (1, 40));
+}
+
+/// Printed small, the descenders go under every row: the cells of a row share one clip, but not one whose text goes on beyond
+/// its cell.
+#[test]
+fn the_cells_of_a_row_share_a_clip() {
+    let cells =
+        |r: u32, d: &str| [("A", "gypsy"), ("B", "jog"), ("C", d), ("D", "peg")].map(|(c, t)| text_cell(&format!("{c}{r}"), 0, t)).concat();
+    let sheet = format!(
+        "<sheetData><row r=\"1\">{}</row><row r=\"2\">{}</row></sheetData><pageSetup scale=\"15\"/>",
+        cells(1, "pay"),
+        cells(2, "a gypsy that is longer than its column")
+    );
+    let mut book = export::open(&sheet_book("", &sheet), ReadLimits::default(), SheetRules::default()).unwrap();
+    let pdf = export::to_pdf(&mut book, &PdfOptions { fonts: vec![font()], ..PdfOptions::default() }).unwrap();
+    let s = streams(&pdf).into_iter().find(|s| s.contains(" TJ")).unwrap();
+    // one of row 1; in row 2 one before the long text, its own, and one after
+    assert_eq!(s.matches(" re W n").count(), 4);
+    // each is closed
+    let count = |op: &str| s.lines().filter(|l| *l == op).count();
+    assert_eq!((count("Q"), count("BT")), (count("q"), 8));
+}
+
 #[test]
 fn damaged_workbooks_never_panic() {
     let mut rng = 0x2545_F491u32;

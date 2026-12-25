@@ -152,3 +152,108 @@ uo-corpus 1
 12 E2 legacy	=INDEX(IF(A1:A3>1,1),2)	#REF!	=INDEX(IF(@A1:A3>1,1),2)
 13 E2 legacy	=INDEX(-A1,1)	-1
 14 E2 legacy	=INDEX(A1%,1)	0.01
+
+=== table-names
+--- !cases
+:cells	A1:P3	" A","A ","@x","x@y","a:b","a;b","a!b","a""b","A1","TRUE","1.5","a  b","'","[x]","a'b","#x";1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16;1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
+:table	Tbl	A1:P3
+1	=SUM(Tbl[[ A]])	2
+2 R2	=Tbl[[#This Row],[ A]]	1	=Tbl[@[ A]]	~=Tbl[@[ A]]
+3	=SUM(Tbl[[A ]])	4
+4 R2	=Tbl[[#This Row],[A ]]	2	=Tbl[@[A ]]	~=Tbl[@[A ]]
+5	=SUM(Tbl[['@x]])	6	=SUM(Tbl['@x])	~=SOMA(Tbl['@x])
+6 R2	=Tbl[[#This Row],['@x]]	3	=Tbl[@['@x]]	~=Tbl[@['@x]]
+7	=SUM(Tbl[[x'@y]])	8	=SUM(Tbl[x'@y])	~=SOMA(Tbl[x'@y])
+8 R2	=Tbl[[#This Row],[x'@y]]	4	=Tbl[@[x'@y]]	~=Tbl[@[x'@y]]
+9	=SUM(Tbl[[a:b]])	10	=SUM(Tbl[a:b])	~=SOMA(Tbl[a:b])
+10 R2	=Tbl[[#This Row],[a:b]]	5	=Tbl[@[a:b]]	~=Tbl[@[a:b]]
+11	=SUM(Tbl[[a;b]])	12	=SUM(Tbl[a;b])	~=SOMA(Tbl[a;b])
+12 R2	=Tbl[[#This Row],[a;b]]	6	=Tbl[@[a;b]]	~=Tbl[@[a;b]]
+13	=SUM(Tbl[[a!b]])	14	=SUM(Tbl[a!b])	~=SOMA(Tbl[a!b])
+14 R2	=Tbl[[#This Row],[a!b]]	7	=Tbl[@[a!b]]	~=Tbl[@[a!b]]
+15	=SUM(Tbl[[a"b]])	16	=SUM(Tbl[a"b])	~=SOMA(Tbl[a"b])
+16 R2	=Tbl[[#This Row],[a"b]]	8	=Tbl[@[a"b]]	~=Tbl[@[a"b]]
+17	=SUM(Tbl[[A1]])	18	=SUM(Tbl[A1])	~=SOMA(Tbl[A1])
+18 R2	=Tbl[[#This Row],[A1]]	9	=Tbl[@A1]	~=Tbl[@A1]
+19	=SUM(Tbl[[TRUE]])	20	=SUM(Tbl[TRUE])	~=SOMA(Tbl[TRUE])
+20 R2	=Tbl[[#This Row],[TRUE]]	10	=Tbl[@TRUE]	~=Tbl[@TRUE]
+21	=SUM(Tbl[[1.5]])	22	=SUM(Tbl[1.5])	~=SOMA(Tbl[1.5])
+22 R2	=Tbl[[#This Row],[1.5]]	11	=Tbl[@[1.5]]	~=Tbl[@[1.5]]
+23	=SUM(Tbl[[a  b]])	24	=SUM(Tbl[a  b])	~=SOMA(Tbl[a  b])
+24 R2	=Tbl[[#This Row],[a  b]]	12	=Tbl[@[a  b]]	~=Tbl[@[a  b]]
+25	=SUM(Tbl[['']])	refused
+26 R2	=Tbl[[#This Row],['']]	refused
+27	=SUM(Tbl[['[x']]])	28	=SUM(Tbl['[x']])	~=SOMA(Tbl['[x']])
+28 R2	=Tbl[[#This Row],['[x']]]	14	=Tbl[@['[x']]]	~=Tbl[@['[x']]]
+29	=SUM(Tbl[[a''b]])	30	=SUM(Tbl[a''b])	~=SOMA(Tbl[a''b])
+30 R2	=Tbl[[#This Row],[a''b]]	15	=Tbl[@[a''b]]	~=Tbl[@[a''b]]
+31	=SUM(Tbl[['#x]])	32	=SUM(Tbl['#x])	~=SOMA(Tbl['#x])
+32 R2	=Tbl[[#This Row],['#x]]	16	=Tbl[@['#x]]	~=Tbl[@['#x]]
+33 R2	=SUM(Tbl[@x])	refused
+34 R2	=SUM(Tbl['@x])	6
+
+=== spill-range
+--- !cases
+:cells	A1:C3	1,2,3;4,5,6;7,8,9
+1	=SUM(B3:A1:C2)	45	=SUM(A1:B3:C2)	~=SOMA(A1:B3:C2)
+2	=SUM((B3:A1,C3:B2))	55	=SUM((A1:B3,B2:C3))	~=SOMA((A1:B3;B2:C3))
+3	=SUM(B3:A1 C2:A2)	9	=SUM(A1:B3 A2:C2)	~=SOMA(A1:B3 A2:C2)
+4	=2^-0	1	=2^0	~=2^0
+5	=1--0	1	=1-0	~=1-0
+6	=-0^2	0	=0^2	~=0^2
+7	=SUM({-0,1})	1	=SUM({0,1})	~=SOMA({0\\1})
+8	=(-0)+1	1	=(0)+1	~=(0)+1
+9	=SUM($B$3:A$1)	27	=SUM(A$1:$B$3)	~=SOMA(A$1:$B$3)
+10	=SUM(A1:INDEX(B:B,3))	27
+11	=ROWS(A3:A1048576)	1048574
+12	=SUM(OFFSET(A1,0,0):B2)	12
+13	=SUM(B3:A1#)	#REF!	=SUM(A1:B3#)	~=SOMA(A1:B3#)
+14	=SUM(A1:A1048576:B2)	27	=SUM(A:A:B2)	~=SOMA(A:A:B2)
+15	=SUM(B3:A1:INDEX(C:C,2))	45	=SUM(A1:B3:INDEX(C:C,2))	~=SOMA(A1:B3:ÍNDICE(C:C;2))
+
+=== table-spaces
+--- !cases
+:cells	A1:B3	" A","B";1,2;1,2
+:table	Tbl	A1:B3
+1	=SUM(Tbl[ A])	2	=SUM(Tbl[ [ A] ])	~=SOMA(Tbl[ [ A] ])
+2	=SUM(Tbl[ B])	refused
+3	=SUM(Tbl[B ])	refused
+4 R2	=Tbl[@ B]	2	=Tbl[ @B ]	~=Tbl[ @B ]
+5 R2	=Tbl[@ A]	refused
+6	=SUM(Tbl[[ B ]])	refused
+7	=SUM(Tbl[ [ A] ])	2
+8 R2	=Tbl[@ [B] ]	2	=Tbl[ @B ]	~=Tbl[ @B ]
+
+=== table-marks
+--- !cases
+:cells	A1:J2	"a%b","a|b","a~b","a?b","ab","a`b","a_b","a€b","a b","a§b";1,2,3,4,5,6,7,8,9,10
+:table	Tbl	A1:J2
+1 L2	=Tbl[[#This Row],[a%b]]	1	=Tbl[@[a%b]]	~=Tbl[@[a%b]]
+2 L2	=Tbl[[#This Row],[a|b]]	2	=Tbl[@a|b]	~=Tbl[@a|b]
+3 L2	=Tbl[[#This Row],[a~b]]	3	=Tbl[@[a~b]]	~=Tbl[@[a~b]]
+4 L2	=Tbl[[#This Row],[a?b]]	4	=Tbl[@[a?b]]	~=Tbl[@[a?b]]
+5 L2	=Tbl[[#This Row],[ab]]	5	=Tbl[@ab]	~=Tbl[@ab]
+6 L2	=Tbl[[#This Row],[a`b]]	6	=Tbl[@[a`b]]	~=Tbl[@[a`b]]
+7 L2	=Tbl[[#This Row],[a_b]]	7	=Tbl[@[a_b]]	~=Tbl[@[a_b]]
+8 L2	=Tbl[[#This Row],[a€b]]	8	=Tbl[@a€b]	~=Tbl[@a€b]
+9 L2	=Tbl[[#This Row],[a b]]	9	=Tbl[@a b]	~=Tbl[@a b]
+10 L2	=Tbl[[#This Row],[a§b]]	10	=Tbl[@a§b]	~=Tbl[@a§b]
+
+=== spill-corner
+--- !cases
+:cells	A1	=SEQUENCE(4,2)
+1	=SUM(A1#)	36
+2	=SUM(B2:A1#)	#REF!	=SUM(A1:B2#)	~=SOMA(A1:B2#)
+3	=SUM(A1:B2#)	#REF!
+4	=ROWS(A1:A1#)	4
+
+=== table-digits
+--- !cases
+:cells	A1:E2	"2024","1a","_x","½","ação 1";1,2,3,4,5
+:table	Tbl	A1:E2
+1 G2	=Tbl[[#This Row],[2024]]	1	=Tbl[@2024]	~=Tbl[@2024]
+2 G2	=Tbl[[#This Row],[1a]]	2	=Tbl[@1a]	~=Tbl[@1a]
+3 G2	=Tbl[[#This Row],[_x]]	3	=Tbl[@[_x]]	~=Tbl[@[_x]]
+4 G2	=Tbl[[#This Row],[½]]	4	=Tbl[@½]	~=Tbl[@½]
+5 G2	=Tbl[[#This Row],[ação 1]]	5	=Tbl[@[ação 1]]	~=Tbl[@[ação 1]]
+6 G2	=SUM(Tbl[[2024]:[1a]])	3

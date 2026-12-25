@@ -15,6 +15,7 @@ use super::daycount::{
     Bond, CDate, coup_day_bs, coup_days, coup_days_nc, coup_ncd, coup_num, coup_pcd, days_in_year, diff_date, year_frac, year_frac_parts,
 };
 use super::{F64Buf, LOOP_BUDGET, PRICE_BUDGET, Steps, type_error};
+use crate::dates::serial_to_ymd;
 use crate::fnreg::{CallArgs, FnBody, FnContext};
 use crate::functions::shared::mathu::{MAX_NUM_ARGS, NumSpec, Nums, Raw, atp_fn, atp_num, atp_raw, each_number_ref, lift_scalars, num_fn};
 use crate::functions::shared::{EMPTY, R, Stop, arg, bodies, err, len, num, num_or_err, scalar, to_num};
@@ -1090,26 +1091,50 @@ fn coup_fn(a: &CallArgs<'_>, ctx: &mut dyn FnContext, f: fn(&Bond) -> Option<f64
     })
 }
 
-/// Settlement on day 0, an empty cell (measured with basis 1, `calc/fin/COUP…` of the conformance corpus): the coupon before
-/// the calendar counts as day 0 too, the days are plain differences, and the coupons are not counted.
-fn of_day_0(b: &Bond) -> bool {
-    b.settle < 1.0 && b.basis != 0.0 && b.basis != 4.0
+/// Whether the coupon before the settlement falls before the calendar. Excel then counts it as day 0: COUPPCD gives 0, the
+/// days are counted from it, and COUPNUM is `#NUM!` (measured on every basis, `calc/rates/COUP-day-0` of the conformance
+/// corpus).
+fn before_calendar(b: &Bond) -> bool {
+    coup_pcd(b).is_some_and(|p| p < 0.0)
+}
+
+/// A basis of months of 30 days.
+fn days_30(b: &Bond) -> bool {
+    b.basis == 0.0 || b.basis == 4.0
 }
 
 fn coupdaybs(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    coup_fn(a, ctx, |b| if of_day_0(b) { Some(b.settle) } else { coup_day_bs(b) })
+    coup_fn(a, ctx, |b| {
+        if !days_30(b) {
+            return Some(b.settle - max(0.0, coup_pcd(b)?));
+        }
+        if !before_calendar(b) {
+            return coup_day_bs(b);
+        }
+        if b.settle < 1.0 {
+            return Some(b.settle);
+        }
+        // from day 0 of the first year
+        let (d, y0) = (serial_to_ymd(b.settle, b.d1904), serial_to_ymd(1.0, b.d1904).y);
+        let day = if b.basis == 4.0 { min(d.d, 30.0) } else { d.d };
+        Some((d.y - y0) * 360.0 + (d.m - 1.0) * 30.0 + day)
+    })
 }
 fn coupdays(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    coup_fn(a, ctx, coup_days)
+    coup_fn(a, ctx, |b| {
+        // the days of the real calendar: the 29 February 1900 of the serial numbers is not one of them
+        let extra = b.basis == 1.0 && !b.d1904 && before_calendar(b) && coup_ncd(b)? > 60.0;
+        Some(coup_days(b)? - f64::from(u8::from(extra)))
+    })
 }
 fn coupdaysnc(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    coup_fn(a, ctx, |b| if of_day_0(b) { Some(coup_ncd(b)? - b.settle) } else { coup_days_nc(b) })
+    coup_fn(a, ctx, |b| if days_30(b) { coup_days_nc(b) } else { Some(coup_ncd(b)? - b.settle) })
 }
 fn coupncd(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     coup_fn(a, ctx, coup_ncd)
 }
 fn coupnum(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
-    coup_fn(a, ctx, |b| if of_day_0(b) { None } else { coup_num(b) })
+    coup_fn(a, ctx, |b| if before_calendar(b) { None } else { coup_num(b) })
 }
 fn couppcd(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     coup_fn(a, ctx, |b| Some(max(0.0, coup_pcd(b)?)))

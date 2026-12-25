@@ -3,6 +3,7 @@
 
 use std::fmt::{self, Write as _};
 
+use uo_jsnum::conv::to_uint32;
 use uo_jsnum::format::Js;
 use uo_jsnum::math;
 
@@ -63,8 +64,48 @@ pub fn utf16be_hex(s: &str) -> String {
 pub(crate) struct F(pub f64);
 
 impl fmt::Display for F {
+    /// The digits of `Js(fmt_value(n))`, which are those of the whole number of thousandths: a content stream is mostly these.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        Js(fmt_value(self.0)).fmt(f)
+        if self.0.is_nan() {
+            return f.write_str("0");
+        }
+        // at most 1e12, exact
+        let n = math::round(math::max(-MAX_REAL, math::min(MAX_REAL, self.0)) * 1000.0);
+        let k = n.abs();
+        let whole = math::floor(k / 1000.0);
+        let (mut int, mut frac) = (to_uint32(whole), to_uint32(k - whole * 1000.0));
+        // sign, 10 digits, point, 3 decimals
+        let mut buf = [0u8; 15];
+        let mut at = buf.len();
+        let mut digit = |d: u8| {
+            at -= 1;
+            if let Some(b) = buf.get_mut(at) {
+                *b = d;
+            }
+        };
+        if frac != 0 {
+            let mut places = 3;
+            while frac % 10 == 0 {
+                frac /= 10;
+                places -= 1;
+            }
+            for _ in 0..places {
+                digit(b'0' + (frac % 10) as u8);
+                frac /= 10;
+            }
+            digit(b'.');
+        }
+        loop {
+            digit(b'0' + (int % 10) as u8);
+            int /= 10;
+            if int == 0 {
+                break;
+            }
+        }
+        if n < 0.0 {
+            digit(b'-');
+        }
+        f.write_str(std::str::from_utf8(buf.get(at..).unwrap_or(&[])).unwrap_or(""))
     }
 }
 
@@ -113,3 +154,24 @@ macro_rules! put {
     }};
 }
 pub(crate) use put;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_digits_are_those_of_the_js_number() {
+        let mut all = vec![0.0, -0.0, f64::NAN, f64::INFINITY, f64::NEG_INFINITY, 1e9, 999_999_999.999_5, 1e300, 5e-324, 0.0005, -0.0005];
+        let mut x = 1.234_567_891_234e-5;
+        while x < 1e11 {
+            all.extend([x, -x, math::round(x), math::round(x * 10.0) / 10.0, math::round(x * 100.0) / 100.0]);
+            x *= 1.003;
+        }
+        for i in 0..20_000 {
+            all.extend([f64::from(i) / 1000.0, f64::from(i) / -2000.0]);
+        }
+        for n in all {
+            assert_eq!(F(n).to_string(), fmt(n), "{n}");
+        }
+    }
+}

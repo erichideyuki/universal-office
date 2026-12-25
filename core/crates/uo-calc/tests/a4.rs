@@ -368,10 +368,12 @@ fn print(t: &Tally, what: &str) {
 /// Excel does.
 const DIVERGENCES: &[(&str, &str)] = &[
     ("fin-coupdaybs-224", "calc/fin/COUPDAYBS: settlement on day 0"),
+    ("fin-coupdays-224", "calc/fin/COUPDAYS: the 29 February 1900 is not a day of the period"),
     ("fin-coupdaysnc-224", "calc/fin/COUPDAYSNC: settlement on day 0"),
     ("fin-coupnum-224", "calc/fin/COUPNUM: settlement on day 0"),
     ("fin-couppcd-224", "calc/fin/COUPPCD: settlement on day 0"),
     ("COUPDAYBS#p0", "calc/fin/COUPDAYBS: settlement on day 0"),
+    ("COUPDAYS#p0", "calc/fin/COUPDAYS: the 29 February 1900 is not a day of the period"),
     ("COUPDAYSNC#p0", "calc/fin/COUPDAYSNC: settlement on day 0"),
     ("COUPNUM#p0", "calc/fin/COUPNUM: settlement on day 0"),
     ("COUPPCD#p0", "calc/fin/COUPPCD: a coupon before day 0 is day 0"),

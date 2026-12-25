@@ -458,22 +458,9 @@ fn plain_name(s: &[u16]) -> bool {
     !first
 }
 
-/// `/^[\p{L}_][\p{L}\p{N}_]*$/u` (code points).
+/// Whether a column (as written, with its escapes) goes after `@` without brackets.
 fn simple_col(s: &[u16]) -> bool {
-    let mut first = true;
-    for c in uo_text::utf16::code_points(s) {
-        let m = uo_text::props::mask(c);
-        let ok = if first {
-            m & uo_text::props::LETTER != 0 || c == 0x5F
-        } else {
-            m & (uo_text::props::LETTER | uo_text::props::NUMBER) != 0 || c == 0x5F
-        };
-        if !ok {
-            return false;
-        }
-        first = false;
-    }
-    !first
+    !s.is_empty() && !crate::print::row_col_special(JsStr::Utf16(s))
 }
 
 // ------------------------------------------------------------------ translator

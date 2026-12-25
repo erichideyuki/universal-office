@@ -990,8 +990,9 @@ impl Session {
             None if values_only => self.value_text(sheet, col, row),
             None => self.copy_text(sheet, col, row, dcol, drow, shift),
         };
-        self.set_cell_value(dcol, drow, &text);
-        if from.is_none() && !self.opts.rules.ts_fill_retypes {
+        // a refused entry (a part of an array) leaves the cell as it is
+        let written = self.set_cell_value(dcol, drow, &text).ok();
+        if written && from.is_none() && !self.opts.rules.ts_fill_retypes {
             self.keep_digits(sheet, col, row, dcol, drow);
         }
         if values_only {

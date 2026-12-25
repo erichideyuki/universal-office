@@ -117,15 +117,28 @@ fn quoted(out: &mut Vec<u16>, s: JsStr<'_>) {
     out.push(0x22);
 }
 
-/// `COL_SPECIAL`: `[\s,:.[\]#'"{}$^&*+=\-<>/]`, and the parentheses (measured, `calc/entry`).
-pub(crate) fn col_special(s: JsStr<'_>) -> bool {
-    s.units().any(|u| is_js_space(u) || b",:.[]#'\"{}()$^&*+=-<>/".iter().any(|&c| u16::from(c) == u))
+/// `COL_SPECIAL`: a column name that goes in brackets of its own: `[\s,:.[\]#'"{}$^&*+=\-<>/]`, the parentheses, and `@`,
+/// which alone after the bracket is the row.
+fn col_special(s: JsStr<'_>) -> bool {
+    s.units().any(|u| is_js_space(u) || b",:.[]#'\"{}()$^&*+=-<>/@".iter().any(|&c| u16::from(c) == u))
 }
 
-/// `escapeCol`: `[`, `]`, `#`, `'` prefixed with `'`.
-pub(crate) fn push_escaped_col(out: &mut Vec<u16>, s: JsStr<'_>) {
+/// The names Excel puts in brackets after `@`: also those with `;!%~?`, a grave accent or `_`, but not those with a no-break
+/// space (measured, `calc/entry/table-marks`).
+pub(crate) fn row_col_special(s: JsStr<'_>) -> bool {
+    s.units().any(|u| u != 0xa0 && (is_js_space(u) || b",:.[]#'\"{}()$^&*+=-<>/@;!%~?`_".iter().any(|&c| u16::from(c) == u)))
+}
+
+/// Whether the name begins or ends with a space, which only brackets of its own keep.
+pub(crate) fn spaced(s: JsStr<'_>) -> bool {
+    let u = s.to_utf16();
+    u.first() == Some(&0x20) || u.last() == Some(&0x20)
+}
+
+/// `escapeCol`: `[`, `]`, `#`, `'` prefixed with `'`; on screen (`ui`) `@` too, which the file has as it is (measured).
+pub(crate) fn push_escaped_col(out: &mut Vec<u16>, s: JsStr<'_>, ui: bool) {
     for u in s.units() {
-        if matches!(u, 0x5b | 0x5d | 0x23 | 0x27) {
+        if matches!(u, 0x5b | 0x5d | 0x23 | 0x27) || (ui && u == 0x40) {
             out.push(0x27);
         }
         out.push(u);
@@ -462,17 +475,17 @@ impl Printer<'_> {
 
     #[inline(never)]
     fn table(&mut self, table: StrIx, items: &[TableItem], col1: u32, col2: u32) {
-        let ast = self.ast;
+        let (ast, ui) = (self.ast, self.o.ui);
         let c1 = (col1 != 0).then(|| ast.str(StrIx(col1 - 1)));
         let c2 = (col2 != 0).then(|| ast.str(StrIx(col2 - 1)));
         let cols0 = |out: &mut Vec<u16>| {
             if let Some(c1) = c1 {
                 out.push(0x5b);
-                push_escaped_col(out, c1);
+                push_escaped_col(out, c1, ui);
                 out.push(0x5d);
                 if let Some(c2) = c2 {
                     push_ascii(out, ":[");
-                    push_escaped_col(out, c2);
+                    push_escaped_col(out, c2, ui);
                     out.push(0x5d);
                 }
             }
@@ -482,9 +495,9 @@ impl Printer<'_> {
         if self.o.ui && this_row {
             match c1 {
                 None => push_ascii(self.out, "[@]"),
-                Some(c) if c2.is_none() && !col_special(c) => {
+                Some(c) if c2.is_none() && !row_col_special(c) => {
                     push_ascii(self.out, "[@");
-                    push_escaped_col(self.out, c);
+                    push_escaped_col(self.out, c, ui);
                     self.out.push(0x5d);
                 }
                 Some(_) => {
@@ -500,7 +513,7 @@ impl Printer<'_> {
                 None => push_ascii(self.out, "[]"),
                 Some(c) if c2.is_none() && !col_special(c) => {
                     self.out.push(0x5b);
-                    push_escaped_col(self.out, c);
+                    push_escaped_col(self.out, c, ui);
                     self.out.push(0x5d);
                 }
                 Some(_) => {

@@ -373,8 +373,7 @@ impl crate::entry_form::Spelling for super::Graph {
 
 impl super::Graph {
     fn table_named(&self, name: JsStr<'_>) -> Option<&TableDef> {
-        let up = super::upper(name);
-        self.tables.iter().find(|t| super::upper(t.name.as_js()) == up)
+        self.table_by_name.get(&super::upper(name)).and_then(|&i| self.tables.get(i))
     }
 }
 
