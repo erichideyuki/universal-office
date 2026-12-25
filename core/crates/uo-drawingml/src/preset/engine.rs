@@ -9,9 +9,9 @@
 //! with NaN returns NaN; the arc guard `rx <= 0 || ry <= 0 || sw === 0` lets NaN through; an
 //! adjust value that is NaN is kept (`??` only replaces `undefined`); `Some(&[])` is truthy.
 
-use std::collections::HashMap;
 use std::f64::consts::PI;
 
+use rustc_hash::FxHashMap;
 use uo_jsnum::conv::truthy;
 use uo_jsnum::math;
 use uo_jsnum::parse::to_number;
@@ -42,7 +42,8 @@ const DIVISORS: [(f64, &str, &str, &str); 10] = [
 /// shadow a built-in. Only lookups are exposed, so the hash order never shows.
 #[derive(Debug, Clone, Default)]
 pub struct Guides<'a> {
-    vars: HashMap<&'a str, f64>,
+    // (a shape is evaluated some times in each paint; a file's own names are at most twice `Limits::max_custom_guides`)
+    vars: FxHashMap<&'a str, f64>,
 }
 
 impl<'a> Guides<'a> {
@@ -130,7 +131,7 @@ fn or_one(z: f64) -> f64 {
 fn builtins(w: f64, h: f64) -> Guides<'static> {
     let ss = math::min(w, h);
     let ls = math::max(w, h);
-    let mut vars: HashMap<&'static str, f64> = HashMap::with_capacity(64);
+    let mut vars: FxHashMap<&'static str, f64> = FxHashMap::with_capacity_and_hasher(64, Default::default());
     let fixed: [(&'static str, f64); 17] = [
         ("l", 0.0),
         ("t", 0.0),

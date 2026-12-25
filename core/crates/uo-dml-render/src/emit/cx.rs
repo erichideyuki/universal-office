@@ -164,6 +164,8 @@ pub struct Cx<'a> {
     pub cur: CurShape<'a>,
     /// B4b: a playback list (every shape in its shape slot); a still list has plain `save`/`restore` per shape
     pub stage: bool,
+    /// the preset drawn last
+    pub(super) last_preset: super::shape::LastPreset,
     /// chart part boxes computed in this pass (model key, bounds key, box): committed to the bounds cache only by a
     /// complete pass, so whether the TS probe missed the cache is the same in every round of the two-phase protocol
     pub(super) pending_bounds: Vec<(String, String, Option<uo_charts::emit::Rect>)>,
@@ -236,6 +238,7 @@ impl<'a> Cx<'a> {
             slot_stack: Vec::new(),
             cur: CurShape::default(),
             stage: false,
+            last_preset: super::shape::LastPreset::default(),
             pending_bounds: Vec::new(),
             links: Vec::new(),
             covers: Vec::new(),

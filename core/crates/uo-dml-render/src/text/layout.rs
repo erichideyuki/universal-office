@@ -746,27 +746,51 @@ fn measure_run(m: &mut Meter<'_>, text: &str, r: &DRun<'_>, f: &LayoutFont, env:
     let text = if env.ppt { drawn(text) } else { Cow::Borrowed(text) };
     let text = text.as_ref();
     if env.stacked {
+        let mut cells = Cells::new(f);
         return uo_text::grapheme::graphemes(text)
-            .map(|g| cell(g, f) * EMU_PER_POINT + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra))
+            .map(|g| cells.of(first_char(g)).0 * EMU_PER_POINT + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra))
             .sum();
     }
     measure_emu(m, text, f) + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra * cp_len(text))
 }
 
-/// The font numbers of what draws `c` in the font `f`: those of the script's own font where the latin one is not asked.
-fn numbers_of(c: char, f: &LayoutFont) -> super::face_numbers::FaceNumbers {
-    let family = drawing_family(c, &f.family);
-    super::face_numbers::face_numbers(family.as_deref().unwrap_or(&f.family), f.bold, f.italic)
+fn first_char(g: &str) -> char {
+    g.chars().next().unwrap_or(' ')
+}
+
+/// The cells of the letters of a run of stacked text, looked up again only for a letter another font draws.
+struct Cells<'f> {
+    font: &'f LayoutFont,
+    families: Families<'f>,
+    /// of the last letter: what decides its font, whether it is a space; its cell and the descent of its font, pt
+    last: Option<((Drawer, bool), (f64, f64))>,
+}
+
+impl<'f> Cells<'f> {
+    fn new(font: &'f LayoutFont) -> Cells<'f> {
+        Cells { font, families: Families::new(&font.family), last: None }
+    }
+
+    /// The cell of a letter and the descent of the font that draws it, pt.
+    fn of(&mut self, c: char) -> (f64, f64) {
+        let key = (self.families.drawer(c), c == ' ');
+        if let Some((_, v)) = self.last.filter(|l| l.0 == key) {
+            return v;
+        }
+        let family = self.families.drawing(c);
+        let n = super::face_numbers::face_numbers(family.unwrap_or(&self.font.family), self.font.bold, self.font.italic);
+        let v = (cell(c, &n, family.is_some(), self.font.size_pt), n.descent / 1000.0 * self.font.size_pt);
+        self.last = Some((key, v));
+        v
+    }
 }
 
 /// How far a letter takes the pen down in stacked text, pt, in whole dots of 1/600 inch: the line of its font and a sixth of it
 /// more (measured in Liberation Sans, Serif and Mono, Carlito and Caladea from 12 to 40 pt: `slides/text/stacked`). A
-/// letter of the font of another script has the line with its gap and 0.15 em (Yu Gothic: `slides/text/vertical`).
-fn cell(g: &str, f: &LayoutFont) -> f64 {
-    let c = g.chars().next().unwrap_or(' ');
-    let n = numbers_of(c, f);
-    let dots = |part: f64| round(part * f.size_pt * 600.0 / 72.0 / 1000.0);
-    let cell = if drawing_family(c, &f.family).is_some() {
+/// letter of the font of another script (`other`) has the line with its gap and 0.15 em (Yu Gothic: `slides/text/vertical`).
+fn cell(c: char, n: &super::face_numbers::FaceNumbers, other: bool, size_pt: f64) -> f64 {
+    let dots = |part: f64| round(part * size_pt * 600.0 / 72.0 / 1000.0);
+    let cell = if other {
         n.line.iter().map(|v| dots(*v)).sum::<f64>() + dots(150.0)
     } else {
         // (a space is 3 dots less at 18 pt and 1 or 2 more at 40: an approximation)
@@ -822,14 +846,54 @@ fn has_script(family: &str, c: char) -> bool {
 /// The family PowerPoint draws `c` with where that is not the run's own (`face`: its name with the fallback context): the one of
 /// the East Asian or complex-script slot, else the first of the script's defaults. `None`: a latin character.
 fn drawing_family(c: char, face: &str) -> Option<Box<str>> {
-    use super::fallback::{CharClass, FallbackCtx, char_class, fallback_families};
-    let u = u32::from(c);
-    if u < 0x0590 {
-        return None;
+    Families::new(face).drawing(c).map(Into::into)
+}
+
+/// What decides the font of a character, whatever the run: its class in the run, its script, and whether it is Bopomofo.
+#[derive(Clone, Copy, PartialEq)]
+struct Drawer(super::fallback::CharClass, Option<uo_fonts::catalog::script_fallbacks::Script>, bool);
+
+/// [`drawing_family`] of the characters of a run, looked up again only where the [`Drawer`] changes.
+struct Families<'f> {
+    face: &'f str,
+    /// the family and the fallback context `face` has, split when the first letter asks
+    split: Option<(&'f str, Option<crate::model::FontFallback>)>,
+    last: Option<(Drawer, Option<Box<str>>)>,
+}
+
+impl<'f> Families<'f> {
+    fn new(face: &'f str) -> Families<'f> {
+        Families { face, split: None, last: None }
     }
-    let (family, own) = super::measure::split_face(face);
-    let ctx = own.as_ref().map(FallbackCtx::from).unwrap_or_default();
-    match char_class(u, &ctx) {
+
+    fn drawer(&mut self, c: char) -> Drawer {
+        use super::fallback::{CharClass, FallbackCtx, bopomofo, char_class};
+        let u = u32::from(c);
+        if u < 0x0590 {
+            return Drawer(CharClass::Latin, None, false);
+        }
+        let (_, own) = self.split.get_or_insert_with(|| super::measure::split_face(self.face));
+        let ctx = own.as_ref().map(FallbackCtx::from).unwrap_or_default();
+        Drawer(char_class(u, &ctx), uo_fonts::catalog::script_fallbacks::script_of(u), bopomofo(u))
+    }
+
+    fn drawing(&mut self, c: char) -> Option<&str> {
+        let key = self.drawer(c);
+        if key.0 == super::fallback::CharClass::Latin {
+            return None;
+        }
+        if self.last.as_ref().is_none_or(|l| l.0 != key) {
+            let (family, own) = self.split.get_or_insert_with(|| super::measure::split_face(self.face));
+            let ctx = own.as_ref().map(super::fallback::FallbackCtx::from).unwrap_or_default();
+            self.last = Some((key, family_of(c, key.0, family, &ctx)));
+        }
+        self.last.as_ref().and_then(|l| l.1.as_deref())
+    }
+}
+
+fn family_of(c: char, class: super::fallback::CharClass, family: &str, ctx: &super::fallback::FallbackCtx<'_>) -> Option<Box<str>> {
+    use super::fallback::{CharClass, fallback_families};
+    match class {
         CharClass::Latin => return None,
         CharClass::EastAsian if has_script(family, c) => return None,
         _ => {}
@@ -849,7 +913,7 @@ fn drawing_family(c: char, face: &str) -> Option<Box<str>> {
     ]
     .iter()
     .any(|n| n.eq_ignore_ascii_case(family));
-    fallback_families(u, &ctx, serif).into_iter().find(|f| has_script(f, c)).map(Into::into)
+    fallback_families(u32::from(c), ctx, serif).into_iter().find(|f| has_script(f, c)).map(Into::into)
 }
 
 /// Whether an East Asian character stands upright in a turned line (`eaVert`, `mongolianVert`); the brackets and the long marks
@@ -861,14 +925,34 @@ pub fn upright_glyph(c: char) -> bool {
     !turned && (is_cjk(c) || matches!(u32::from(c), 0x1100..=0x11FF | 0x3130..=0x318F | 0xAC00..=0xD7A3))
 }
 
-/// Where the glyph of an upright character starts in a turned line, from the line's pen and baseline: how far along (its ascent)
-/// and how far below the baseline of the run, EMU.
-#[must_use]
-pub fn upright_origin(c: char, f: &LayoutFont) -> (f64, f64) {
-    let (n, own) = (numbers_of(c, f), super::face_numbers::face_numbers(&f.family, f.bold, f.italic));
-    let em = f.size_pt * EMU_PER_POINT / 1000.0;
-    // both are centred across the line
-    (n.ascent * em, ((n.ascent + n.descent) - (own.ascent - own.descent)) / 2.0 * em)
+/// Where the glyphs of the upright characters of a run start in a turned line, from the line's pen and baseline.
+pub(crate) struct Uprights<'f> {
+    font: &'f LayoutFont,
+    families: Families<'f>,
+    own: super::face_numbers::FaceNumbers,
+    last: Option<(Drawer, (f64, f64))>,
+}
+
+impl<'f> Uprights<'f> {
+    pub(crate) fn new(font: &'f LayoutFont) -> Uprights<'f> {
+        let own = super::face_numbers::face_numbers(&font.family, font.bold, font.italic);
+        Uprights { font, families: Families::new(&font.family), own, last: None }
+    }
+
+    /// How far along (its ascent) and how far below the baseline of the run, EMU.
+    pub(crate) fn origin(&mut self, c: char) -> (f64, f64) {
+        let key = self.families.drawer(c);
+        if let Some((_, v)) = self.last.filter(|l| l.0 == key) {
+            return v;
+        }
+        let f = self.font;
+        let n = super::face_numbers::face_numbers(self.families.drawing(c).unwrap_or(&f.family), f.bold, f.italic);
+        let em = f.size_pt * EMU_PER_POINT / 1000.0;
+        // both are centred across the line
+        let v = (n.ascent * em, ((n.ascent + n.descent) - (self.own.ascent - self.own.descent)) / 2.0 * em);
+        self.last = Some((key, v));
+        v
+    }
 }
 
 /// The ascent and the descent of the font of a run, EMU.
@@ -1211,7 +1295,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     kern: false,
                 };
                 if env.stacked {
-                    raw_bullet.chars().map(|c| cell(c.encode_utf8(&mut [0; 4]), &bf) * EMU_PER_POINT).sum()
+                    let mut cells = Cells::new(&bf);
+                    raw_bullet.chars().map(|c| cells.of(c).0 * EMU_PER_POINT).sum()
                 } else {
                     measure_emu(m, &raw_bullet, &bf)
                 }
@@ -1293,9 +1378,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             }
             // stacked letters: the lines are as far apart as the letters are
             let single = if env.stacked {
-                let cells = line.runs.iter().filter_map(|t| {
-                    let f = font_of(runs.get(t.run)?, &env);
-                    Some(t.text.chars().filter(|c| !is_js_space(*c)).fold(0.0, |w, c| max(w, cell(c.encode_utf8(&mut [0; 4]), &f))))
+                let cells = line.runs.chunk_by(|a, b| a.run == b.run).filter_map(|pcs| {
+                    let f = font_of(runs.get(pcs.first()?.run)?, &env);
+                    let mut cells = Cells::new(&f);
+                    Some(pcs.iter().flat_map(|t| t.text.chars()).filter(|c| !is_js_space(*c)).fold(0.0, |w, c| max(w, cells.of(c).0)))
                 });
                 let widest = cells.fold(0.0, max);
                 (if widest > 0.0 { widest } else { 1.3 * max_pt }) * EMU_PER_POINT
@@ -1561,19 +1647,21 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         for (i, pl) in proto.iter().enumerate() {
             let runs = proto_runs.get(i).and_then(|&p| para_runs.get(p));
             let mut faces: Vec<(f64, f64)> = Vec::with_capacity(pl.runs.len());
-            for pc in &pl.runs {
-                if let Some(r) = runs.and_then(|rs| rs.get(pc.run)) {
+            // (a line of ideographs has a piece for each)
+            for pcs in pl.runs.chunk_by(|a, b| a.run == b.run) {
+                if let Some(r) = pcs.first().and_then(|pc| runs.and_then(|rs| rs.get(pc.run))) {
                     let f = font_of(r, &env);
                     // the letters another font draws have the box of that one
                     let mut latin = !ppt;
                     let mut last: Option<Box<str>> = None;
-                    for c in pc.text.chars().filter(|_| ppt) {
-                        match drawing_family(c, &f.family) {
+                    let mut families = Families::new(&f.family);
+                    for c in pcs.iter().filter(|_| ppt).flat_map(|pc| pc.text.chars()) {
+                        match families.drawing(c) {
                             None => latin = true,
-                            Some(fam) if last.as_ref() != Some(&fam) => {
-                                let n = super::face_numbers::face_numbers(&fam, f.bold, f.italic);
+                            Some(fam) if last.as_deref() != Some(fam) => {
+                                let n = super::face_numbers::face_numbers(fam, f.bold, f.italic);
                                 faces.push((f.size_pt, n.ascent / (n.ascent + n.descent)));
-                                last = Some(fam);
+                                last = Some(fam.into());
                             }
                             Some(_) => {}
                         }
@@ -1625,7 +1713,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 Flow::Horizontal => ppt_baseline(h, sz, le, &faces),
                 // the letters stand in the middle of a single line at the foot of the space of the line
                 Flow::EastAsian | Flow::Mongolian => {
-                    let runs = pl.runs.iter().filter_map(|pc| runs.and_then(|rs| rs.get(pc.run)));
+                    let pieces = pl.runs.chunk_by(|a, b| a.run == b.run).filter_map(<[Piece]>::first);
+                    let runs = pieces.filter_map(|pc| runs.and_then(|rs| rs.get(pc.run)));
                     let below = runs.map(|r| off_middle(&font_of(r, &env))).fold(0.0, max);
                     let base = h - 0.5 * LINE_FACTOR * sz + below;
                     Some((base, h - base))
@@ -2153,24 +2242,27 @@ fn stack_line(
     let para = u32::try_from(para).unwrap_or(u32::MAX);
     let mut put = |line: PlacedLine| lines.push(line);
     // from the top of its cell to the baseline of a letter
-    let down =
-        |c: char, f: &LayoutFont| (cell(c.encode_utf8(&mut [0; 4]), f) - numbers_of(c, f).descent / 1000.0 * f.size_pt) * EMU_PER_POINT;
+    let down = |(cell, descent): (f64, f64)| (cell - descent) * EMU_PER_POINT;
     if let Some(mut b) = bullet {
         let c = b.text.chars().next().unwrap_or(' ');
-        let baseline = b.x + down(c, &b.font);
+        let baseline = b.x + down(Cells::new(&b.font).of(c));
         b.x = middle - measure_emu(m, &b.text, &b.font) / 2.0;
         put(PlacedLine { runs: Vec::new(), top: b.x, baseline, height, bullet: Some(b), para, marks: Vec::new() });
     }
-    for r in placed {
+    for mut r in placed {
         let mut at = r.x;
-        for g in uo_text::grapheme::graphemes(&r.text) {
-            let c = g.chars().next().unwrap_or(' ');
-            let step = cell(g, &r.font) * EMU_PER_POINT + r.spc.unwrap_or(0.0);
+        // (each letter is a copy of the run without the text of the others)
+        let text = std::mem::take(&mut r.text);
+        let mut cells = Cells::new(&r.font);
+        for g in uo_text::grapheme::graphemes(&text) {
+            let c = first_char(g);
+            let room = cells.of(c);
+            let step = room.0 * EMU_PER_POINT + r.spc.unwrap_or(0.0);
             if !is_js_space(c) {
                 let w = measure_emu(m, g, &r.font);
                 let run =
                     PlacedRun { text: g.to_string(), x: middle - w / 2.0, w, spc: None, underline: false, strike: false, ..r.clone() };
-                let baseline = at + down(c, &r.font);
+                let baseline = at + down(room);
                 put(PlacedLine { runs: vec![run], top: baseline, baseline, height: 0.0, bullet: None, para, marks: Vec::new() });
             }
             at += step;

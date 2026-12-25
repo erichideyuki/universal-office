@@ -17,6 +17,8 @@ legacy = []
 uo-jsnum = { path = "../uo-jsnum" }
 # the XML element the colour and theme readers take (uo-docx plan G12)
 uo-opc = { path = "../uo-opc" }
+# the names of the guides of a shape (the same pinned version as the other crates)
+rustc-hash = "=2.1.3"
 
 [dev-dependencies]
 uo-alloc = { path = "../uo-alloc", features = ["global"] }

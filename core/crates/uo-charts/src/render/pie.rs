@@ -779,6 +779,9 @@ fn whole_percents(values: &[Option<f64>], total: f64) -> Vec<f64> {
     let exact: Vec<f64> = values.iter().map(|v| 100.0 * max(0.0, v.unwrap_or(0.0)) / total).collect();
     let mut out: Vec<f64> = exact.iter().map(|v| uo_jsnum::math::round(*v)).collect();
     let mut off = 100.0 - out.iter().sum::<f64>();
+    if !off.is_finite() {
+        return Vec::new();
+    }
     // at most half a percent for each slice
     for _ in 0..values.len() {
         if off == 0.0 {

@@ -668,6 +668,10 @@ fn paint_mark(cx: &mut Cx<'_>, k: &Mark, x: f64, by: f64, scale: f64) {
                     break;
                 }
                 let end = at + step * scale;
+                if end <= at && *step > 0.0 {
+                    // far from the origin the step is less than the numbers can tell apart
+                    break;
+                }
                 if i % 2 == 0 && end > at {
                     ops.push(rect(at, y0, math::min(end, x1) - at, y1 - y0));
                 }
@@ -685,8 +689,8 @@ fn paint_mark(cx: &mut Cx<'_>, k: &Mark, x: f64, by: f64, scale: f64) {
             // the upper edge there and the lower one back
             let mut edge = Vec::new();
             let (mut at, mut up) = (x0, false);
-            // whole periods
-            while at < x1 + half || up {
+            // whole periods (far from the origin a step may be less than the numbers can tell apart)
+            while (at < x1 + half || up) && at + half > at {
                 edge.push((at, if up { y0 } else { y1 - t }));
                 (at, up) = (at + half, !up);
             }
@@ -727,7 +731,7 @@ fn draw_upright(
     shape_shadow: Option<&OuterShadow>,
     st: Style<'_>,
 ) {
-    use crate::text::layout::{upright_glyph, upright_origin};
+    use crate::text::layout::{Uprights, upright_glyph};
     let n = r.text.chars().count() as f64;
     let mut pieces: Vec<(bool, String)> = Vec::new();
     for c in r.text.chars() {
@@ -743,11 +747,15 @@ fn draw_upright(
     let em = r.font.size_pt * EMU_PER_POINT + spc;
     let rest = math::max(0.0, r.w - ems * em) / math::max(1.0, n - ems);
     let mut at = r.x;
+    // (each piece is a copy of the run without the text of the others)
+    let bare = PlacedRun { text: String::new(), ..r.clone() };
+    let mut uprights = Uprights::new(&r.font);
     for (up, text) in pieces {
         let w = if up { em } else { rest * text.chars().count() as f64 };
-        let piece = PlacedRun { x: at, w, text, ..r.clone() };
+        let piece = PlacedRun { x: at, w, text, ..bare.clone() };
         if up {
-            let (along, below) = upright_origin(piece.text.chars().next().unwrap_or(' '), &r.font);
+            let c = piece.text.chars().next().unwrap_or(' ');
+            let (along, below) = uprights.origin(c);
             let (px, py) = (x + (at + along) * scale, by - (r.rise.unwrap_or(0.0) - below) * scale);
             cx.save();
             cx.translate(px, py);

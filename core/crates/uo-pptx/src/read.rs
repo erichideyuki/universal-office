@@ -985,13 +985,18 @@ impl PhLink {
 /// it has none, as a title), and the type is the one it has there.
 fn layout_placeholders(rd: &Rd<'_>, theme: &Theme, memo: &mut ShapeMemo, part: &str, shapes: &[Shape]) -> R<Vec<PhLink>> {
     let own = memo.get(rd, theme, part, true)?;
+    fn index(s: &Shape) -> &str {
+        s.ph_idx.as_deref().unwrap_or("0")
+    }
+    let mut by_index: HashMap<&str, &Shape> = HashMap::new();
+    for s in own.iter().filter(|s| has_ph(s)) {
+        by_index.entry(index(s)).or_insert(s);
+    }
     let find = |sh: &Shape| {
         if sh.inherited == Some(true) || !has_ph(sh) {
             return PhLink::Unread;
         }
-        let idx = |s: &Shape| s.ph_idx.as_deref().unwrap_or("0").to_owned();
-        let mine = own.iter().filter(|s| has_ph(s)).find(|s| idx(s) == idx(sh));
-        mine.map_or(PhLink::Absent, |s| PhLink::Is(s.ph_type.clone(), s.ph_idx.clone()))
+        by_index.get(index(sh)).map_or(PhLink::Absent, |s| PhLink::Is(s.ph_type.clone(), s.ph_idx.clone()))
     };
     Ok(shapes.iter().map(find).collect())
 }
