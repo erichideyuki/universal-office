@@ -4102,7 +4102,8 @@ format), so `Ctx`'s `GridCell` only gives the displayed value. Measured with Exc
 Not there: the height of a row with an accounting underline of its own is estimated; the second line of a rich text with a
 smaller font is 6 dots too low.
 
-**What keeps it fast** (100,000 to 200,000 cells take the time of the first cut, -12 to +11 %; without this +48 to +82 %):
+**What keeps it fast** (against the first cut, seven sheets of 50,000 to 200,000
+cells cost -40 to +8 % in CPU cycles; before this, +48 to +82 % in CPU time):
 
 - A page loads of each row its own columns, the turned texts, and on each side only as far as a cell with a text
   (`GridRow::load_print`): a sheet of n columns no longer formats n cells on each of its n / 10 pages.
