@@ -67,6 +67,11 @@ fn flag(v: Option<&str>) -> bool {
     matches!(v, Some("1" | "true"))
 }
 
+/// A time of a transition: an `xsd:unsignedInt`, so nothing beyond it (an infinite one would leave the show without a clock).
+fn unsigned_ms(v: &str) -> f64 {
+    uo_jsnum::math::min(parse::parse_int(v, 10), f64::from(u32::MAX))
+}
+
 /// `parseSlideTransition` (`timing.ts:274`).
 pub fn parse_slide_transition(sld: Element<'_>) -> Option<TransitionInfo> {
     let el = unwrap_alternate(sld, "p:transition")?;
@@ -81,7 +86,7 @@ pub fn parse_slide_transition(sld: Element<'_>) -> Option<TransitionInfo> {
     if let Some(p) = el.attr("p14:dur")
         && all_digits(p)
     {
-        dur_ms = parse::parse_int(p, 10);
+        dur_ms = unsigned_ms(p);
     }
     let fx = el.child_elements().find(|c| !c.name().ends_with(":sndAc") && c.name() != "p:extLst");
     let (kind, ns, attrs): (Box<str>, Box<str>, Attrs) = match fx {
@@ -102,7 +107,7 @@ pub fn parse_slide_transition(sld: Element<'_>) -> Option<TransitionInfo> {
     if let Some(adv) = el.attr("advTm")
         && all_digits(adv)
     {
-        info.adv_tm_ms = Some(parse::parse_int(adv, 10));
+        info.adv_tm_ms = Some(unsigned_ms(adv));
     }
     Some(info)
 }
@@ -168,7 +173,7 @@ fn parse_ctn(tag: &str, c_tn: Element<'_>) -> TimeNode {
     let ends: Vec<Box<str>> =
         parse_conds(c_tn.first_child("p:endCondLst")).into_iter().filter_map(|c| c.evt).filter(|e| !e.is_empty()).collect();
     if !ends.is_empty() {
-        node.ctn_x_mut().end_evts = Some(ends);
+        node.ctn_x_mut().end_evts = Some(ends.into());
     }
     if flag(g("autoRev")) {
         node.ctn_x_mut().auto_rev = Some(true);
@@ -272,7 +277,11 @@ fn bounce_in_behaviours(arena: &mut TimeArena) {
             }
         }
         let x = arena.nodes[i].ctn_x_mut();
-        (x.accel, x.decel, x.ending_mut().bounce) = (None, None, None);
+        (x.accel, x.decel) = (None, None);
+        x.ending = x.ending.take().filter(|e| e.after.is_some()).map(|mut e| {
+            e.bounce = None;
+            e
+        });
     }
 }
 

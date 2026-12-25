@@ -1327,7 +1327,8 @@ the ones of the frozen TS: `SlidesRules::ts_strict` keeps those (`ts_timing`, `T
   t - sin(2 pi t) / (2 pi). Exact to the pixel on pb-tempo, pb-trajetorias and pb-saida.
 - **Bounce** (`p14:bounceEnd`, `p14:presetBounceEnd` = B): the movement arrives at 1 - B with the speed it has and goes on as
   1 + A e^(-4 s) sin(3 pi s). Fitted to 0.005 of the way on one film (B = 38 %); other values of B are not measured.
-- **After-effects** (`p:subTnLst`): dim or hide at the end of the effect (`sameClick`) or when the next effect begins (`nextClick`). After the
+- **After-effects** (`p:subTnLst`): dim or hide at the end of the effect (`sameClick`; the next click, for one
+  repeated until then) or when the next effect begins (`nextClick`). After the
   last effect of a slide "hide on next click" asks for one more click, which shares the free time of an export.
 - **Until the next click**: such a repetition counts one of its times when the free time is shared.
 - **First slide with a plain cut**: the black frame of the start of a film is one of the two of the change of phase, not a third.

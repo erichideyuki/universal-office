@@ -11,6 +11,7 @@ use uo_pptx::Limits;
 use uo_pptx::anim::{AnimBase, PartState};
 use uo_pptx::anim_engine::{AnimCaches, ShapeAnimContext, ease, ease_bounce, shape_anim_hooks};
 use uo_pptx::playback::{PlaybackOptions, PlaybackTimeline, build_playback_timeline};
+use uo_pptx::show::{SlideShow, SlideShowAction, SlideShowOptions};
 use uo_pptx::timing::TimingModel;
 use uo_pptx::timing_parse::{TimingInputs, parse_slide_timing};
 
@@ -150,4 +151,66 @@ fn a_first_slide_with_a_plain_cut_has_one_frame_less() {
         build_playback_timeline(&[Some(Arc::new(m))], &export).slides[0].anim_start_ms
     };
     assert!((start(true) - start(false) - 33.0).abs() < 1e-9);
+}
+
+/// An effect that hides its shape afterwards: at its end, or on the next click.
+fn then_hidden(when: &str) -> String {
+    let hide = behaviour(
+        "set",
+        "",
+        &format!(r#"dur="1" fill="hold" masterRel="{when}""#),
+        "style.visibility",
+        r#"<p:to><p:strVal val="hidden"/></p:to>"#,
+    );
+    format!("<p:subTnLst>{hide}</p:subTnLst>")
+}
+
+#[test]
+fn an_effect_repeated_until_the_next_click_hides_its_shape_when_the_click_ends_it() {
+    let until = r#"presetClass="emph" fill="hold" repeatCount="indefinite""#;
+    let rest = format!(
+        r#"<p:endCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:endCondLst>{}"#,
+        then_hidden("sameClick")
+    );
+    let turn = behaviour("animRot", r#"by="21600000""#, r#"dur="1000" fill="hold""#, "r", "");
+    let other = SHOW.replace("spid=\"4\"", "spid=\"5\"");
+    let tl = timeline(model(false, "", &[(until, &turn, &rest), (r#"presetClass="entr" fill="hold""#, &other, "")]));
+    let next = tl.slides[0].effects[1].t0;
+    assert!(at(&tl, next - 5.0).visible);
+    assert!(!at(&tl, next + 5.0).visible);
+}
+
+#[test]
+fn the_live_show_hides_on_the_click_and_going_back_shows_again() {
+    let m = Arc::new(model(false, "", &[(r#"presetClass="entr" fill="hold""#, SHOW, &then_hidden("nextClick"))]));
+    let mut show = SlideShow::new(vec![Some(m.clone()), Some(m)], 0.0, 0.0, SlideShowOptions::default());
+    let seen = |show: &SlideShow, now: f64| {
+        let f = show.frame(now);
+        let ps = f.slide.unwrap();
+        let base = AnimBase { x: 0.5, y: 0.5, w: 0.2, h: 0.1, rot: None, fill: None, line: None, text: None };
+        let hooks = shape_anim_hooks(&ps.effects, &ps.model.nodes, &["4"], f.anim_ms, &ShapeAnimContext::default());
+        hooks.unwrap().all(&base, &mut AnimCaches::new()).visible
+    };
+    assert!(!seen(&show, 50.0));
+    assert_eq!(show.next(100.0, true), SlideShowAction::Step);
+    assert!(seen(&show, 200.0) && show.wake_at(200.0).is_infinite());
+    assert_eq!(show.next(300.0, true), SlideShowAction::Step);
+    assert!(!seen(&show, 300.0));
+    assert_eq!(show.prev(400.0), SlideShowAction::Step);
+    assert!(seen(&show, 500.0));
+    show.next(600.0, true);
+    assert_eq!(show.next(700.0, true), SlideShowAction::Slide);
+    // back to it: as it ended
+    assert_eq!(show.prev(800.0), SlideShowAction::Slide);
+    assert!(!seen(&show, 900.0));
+}
+
+#[test]
+fn a_transition_longer_than_its_type_does_not_stop_the_clock_of_the_show() {
+    let long = format!(r#"<p:transition p14:dur="{0}" advTm="{0}"><p:fade/></p:transition>"#, "9".repeat(400));
+    let m = Arc::new(model(false, &long, &[(r#"presetClass="entr" fill="hold""#, SHOW, "")]));
+    let mut show = SlideShow::new(vec![Some(m)], 0.0, 0.0, SlideShowOptions::default());
+    assert_eq!(show.next(100.0, true), SlideShowAction::Transition);
+    let f = show.frame(150.0);
+    assert!((f.anim_ms - 50.0).abs() < 1e-3 && f.transition_progress >= 1.0, "{} {}", f.anim_ms, f.transition_progress);
 }
