@@ -133,6 +133,8 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
   cells meet in a corner, up to 2 pt of a line.
 - sheet/cells/cell-cf: Excel prints the icons of a conditional format as pictures of 24 pixels; ours are vectors.
 - sheet/cells/cell-rich: the last line of a wrapped rich text in a smaller font is 0.7 pt too low.
+- sheet/cells/cell-turned-auto, -80: the automatic height of a row of turned text is up to 3 px off, since Excel measures it
+  without whole-pixel widths. cell-turned-wrap: Excel breaks a wrapped turned text into lines; ours stays on one.
 - The circular references of files/xls/b-book and sheet/values/b-book move on at every calculation.
 
 ## Formulas (`calc/`)

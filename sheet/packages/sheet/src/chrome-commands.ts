@@ -2,7 +2,7 @@
 // atalho (os do Excel) e estado. Comando cuja API não existe fica oculto
 // (`supports`), como no Write; nada aqui promete o que o componente não faz.
 import type { Command, CommandRegistry } from '@universal-office/ui';
-import type { UniversalSheetElement } from './universal-sheet.js';
+import type { BorderLineStyle, BorderPen, SheetPageSetup, UniversalSheetElement } from './universal-sheet.js';
 import type { SheetApp } from './chrome-app.js';
 import type { NumberFormatKind } from './number-formats.js';
 import { ICONS } from './chrome-icons.js';
@@ -10,12 +10,31 @@ import { ICONS } from './chrome-icons.js';
 /** Zooms da lista (como o Excel). */
 export const ZOOMS = [25, 50, 75, 100, 125, 150, 200, 300];
 
+/** The paper sizes of Page Setup (Excel's `paperSize` codes). */
+export const PAPER_SIZES: [number, { en: string; pt: string; es: string }][] = [
+  [1, { en: 'Letter', pt: 'Carta', es: 'Carta' }],
+  [5, { en: 'Legal', pt: 'Ofício', es: 'Oficio' }],
+  [9, { en: 'A4', pt: 'A4', es: 'A4' }],
+  [8, { en: 'A3', pt: 'A3', es: 'A3' }],
+  [11, { en: 'A5', pt: 'A5', es: 'A5' }],
+  [13, { en: 'B5 (JIS)', pt: 'B5 (JIS)', es: 'B5 (JIS)' }],
+  [7, { en: 'Executive', pt: 'Executivo', es: 'Ejecutivo' }],
+  [3, { en: 'Tabloid', pt: 'Tabloide', es: 'Tabloide' }],
+];
+
+/** The margin presets of Page Layout › Margins (inches: left, right, top, bottom, header, footer). */
+export const MARGIN_PRESETS: [string, { en: string; pt: string; es: string }, [number, number, number, number, number, number]][] = [
+  ['normal', { en: 'Normal', pt: 'Normal', es: 'Normal' }, [0.7, 0.7, 0.75, 0.75, 0.3, 0.3]],
+  ['wide', { en: 'Wide', pt: 'Largo', es: 'Ancho' }, [1, 1, 1, 1, 0.5, 0.5]],
+  ['narrow', { en: 'Narrow', pt: 'Estreito', es: 'Estrecho' }, [0.25, 0.25, 0.75, 0.75, 0.3, 0.3]],
+];
+
 /** O que a barra montada oferece aos comandos (diálogos, painéis, modo). */
 export interface ChromeCtl {
   flash(msg: string): void;
   find(replace: boolean): void;
   goTo(): void;
-  formatCells(tab?: 'number' | 'alignment' | 'font' | 'fill'): void;
+  formatCells(tab?: 'number' | 'alignment' | 'font' | 'border' | 'fill' | 'protection'): void;
   customNumberFormat(): void;
   columnWidth(): void;
   rowHeight(): void;
@@ -28,6 +47,37 @@ export interface ChromeCtl {
   paste(valuesOnly: boolean): void;
   copy(cut: boolean): void;
   insertSheet(): void;
+  /** Sheet tabs: rename edits the active tab in place; delete asks first (it can't be undone, as in Excel) */
+  renameSheet(): void;
+  deleteSheet(): void;
+  moveSheet(): void;
+  hideSheet(): void;
+  unhideSheet(): void;
+  setTabColor(color: string | null): void;
+  /** Insert/Delete: no `mode` = the selection's whole rows/columns, or the dialog (as Excel's Ctrl++ and Ctrl+-) */
+  lines(insert: boolean, mode?: 'shift' | 'rows' | 'cols'): void;
+  /** Data › Sort & Filter and Data Tools: `quick` = A to Z / Z to A of the current region, `custom` = the Sort dialog */
+  sort(how: 'asc' | 'desc' | 'custom'): void;
+  removeDuplicates(): void;
+  /** Data › Data Tools › Data Validation: the dialog (Settings, Input Message, Error Alert) */
+  validation(): void;
+  /** Formulas › Defined Names: the Name Manager, and Define Name (the New Name dialog over the selection) */
+  nameManager(): void;
+  defineName(): void;
+  /** Insert › Link (Ctrl+K): Insert Hyperlink, or Edit Hyperlink over a cell that has one */
+  hyperlink(): void;
+  /** Home › Clear › Clear Hyperlinks: flashes a refusal */
+  clearHyperlinks(): void;
+  /** Review › Protect: Protect Sheet (password and the allowed actions) and Unprotect Sheet (the password, if it has one) */
+  protectSheet(): void;
+  unprotectSheet(): void;
+  /** Page Layout › Page Setup: the dialog on a tab; `setPage` changes the active sheet's setup and flashes a refusal */
+  pageSetup(tab?: 'page' | 'margins' | 'headerFooter' | 'sheet'): void;
+  setPage(change: (p: SheetPageSetup) => void): void;
+  pasteSpecial(): void;
+  /** The Format Painter button: on for one paint; a second press within a double click keeps it on; a press while on ends it. */
+  formatPainter(): void;
+  filter(how: 'toggle' | 'clear' | 'reapply'): void;
   toolbarMode(): 'compact' | 'ribbon';
   setToolbarMode(m: 'compact' | 'ribbon'): void;
   formulaBarOn(): boolean;
@@ -75,11 +125,20 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'cut', label: L('Cut', 'Recortar', 'Cortar'), icon: 'content_cut', shortcut: 'Ctrl+X', supports: has('cut'), isEnabled: loaded, run: () => ctl.copy(true) });
   cmd({ id: 'copy', label: L('Copy', 'Copiar', 'Copiar'), icon: 'content_copy', shortcut: 'Ctrl+C', supports: has('copy'), isEnabled: loaded, run: () => ctl.copy(false) });
   cmd({ id: 'paste', label: L('Paste', 'Colar', 'Pegar'), icon: 'content_paste', shortcut: 'Ctrl+V', supports: has('paste'), isEnabled: loaded, run: () => ctl.paste(false) });
+  cmd({
+    id: 'paste:special', label: L('Paste special…', 'Colar especial…', 'Pegado especial…'), icon: 'content_paste_go', shortcut: 'Ctrl+Alt+V',
+    supports: has('pasteSpecial'), isEnabled: () => loaded() && el.hasClipboard, run: () => ctl.pasteSpecial(),
+  });
+  cmd({
+    id: 'formatPainter', label: L('Format painter', 'Pincel de formatação', 'Copiar formato'), icon: 'format_paint', supports: has('formatPainter'),
+    isEnabled: loaded, isChecked: () => el.formatPainterMode !== 'off', run: () => ctl.formatPainter(),
+  });
   cmd({ id: 'paste:values', label: L('Paste values', 'Colar valores', 'Pegar valores'), icon: ICONS.pasteValues, supports: has('paste'), isEnabled: () => loaded() && el.hasClipboard, run: () => ctl.paste(true) });
   cmd({ id: 'fill:down', label: L('Fill down', 'Preencher abaixo', 'Rellenar hacia abajo'), icon: ICONS.arrowDown, shortcut: 'Ctrl+D', supports: has('fill'), isEnabled: loaded, run: () => el.fill('down') });
   cmd({ id: 'fill:right', label: L('Fill right', 'Preencher à direita', 'Rellenar hacia la derecha'), icon: 'arrow_forward', shortcut: 'Ctrl+R', supports: has('fill'), isEnabled: loaded, run: () => el.fill('right') });
   cmd({ id: 'clear:all', label: L('Clear all', 'Limpar tudo', 'Borrar todo'), icon: 'delete_sweep', supports: has('clear'), isEnabled: loaded, run: () => el.clear('all') });
   cmd({ id: 'clear:formats', label: L('Clear formats', 'Limpar formatos', 'Borrar formatos'), icon: 'format_clear', supports: has('clear'), isEnabled: loaded, run: () => el.clear('formats') });
+  cmd({ id: 'clear:hyperlinks', label: L('Clear hyperlinks', 'Limpar hiperlinks', 'Borrar hipervínculos'), icon: 'link_off', supports: has('clearHyperlinks'), isEnabled: loaded, run: () => ctl.clearHyperlinks() });
   cmd({ id: 'clear:contents', label: L('Clear contents', 'Limpar conteúdo', 'Borrar contenido'), icon: 'ink_eraser', shortcut: 'Delete', supports: has('clear'), isEnabled: loaded, run: () => el.clear('contents') });
   cmd({ id: 'find', label: L('Find…', 'Localizar…', 'Buscar…'), icon: 'search', shortcut: 'Ctrl+F', supports: has('find'), isEnabled: loaded, run: () => ctl.find(false) });
   cmd({ id: 'replace', label: L('Replace…', 'Substituir…', 'Reemplazar…'), icon: 'find_replace', shortcut: 'Ctrl+H', supports: has('replaceAll'), isEnabled: loaded, run: () => ctl.find(true) });
@@ -101,11 +160,88 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'statusbar', label: L('Status bar', 'Barra de status', 'Barra de estado'), icon: 'call_to_action', isChecked: () => el.bottombar, run: () => { el.bottombar = !el.bottombar; } });
   cmd({ id: 'toolbar:compact', label: L('Simplified toolbar', 'Barra simplificada', 'Barra de herramientas simplificada'), icon: 'toolbar', isChecked: () => ctl.toolbarMode() === 'compact', run: () => ctl.setToolbarMode('compact') });
   cmd({ id: 'toolbar:ribbon', label: L('Ribbon', 'Faixa de opções', 'Cinta de opciones'), icon: 'view_agenda', isChecked: () => ctl.toolbarMode() === 'ribbon', run: () => ctl.setToolbarMode('ribbon') });
-  cmd({ id: 'sheet:prev', label: L('Previous sheet', 'Planilha anterior', 'Hoja anterior'), icon: 'navigate_before', shortcut: 'Ctrl+PageUp', isEnabled: () => el.getSheetNames().length > 1, run: () => { const n = el.getSheetNames().length; el.selectSheet((el.activeSheet + n - 1) % n); } });
-  cmd({ id: 'sheet:next', label: L('Next sheet', 'Próxima planilha', 'Hoja siguiente'), icon: 'navigate_next', shortcut: 'Ctrl+PageDown', isEnabled: () => el.getSheetNames().length > 1, run: () => { const n = el.getSheetNames().length; el.selectSheet((el.activeSheet + 1) % n); } });
+  // the tab indexes a user can reach (hidden sheets have no tab)
+  const visible = (): number[] => {
+    const st = typeof el.getSheetStates === 'function' ? el.getSheetStates() : null;
+    return el.getSheetNames().map((_, i) => i).filter((i) => !st || st[i] === 'visible');
+  };
+  const step = (d: 1 | -1): void => {
+    const v = visible();
+    if (v.length < 2) return;
+    const at = v.indexOf(el.activeSheet);
+    el.selectSheet(at < 0 ? v[0]! : v[(at + d + v.length) % v.length]!);
+  };
+  cmd({ id: 'sheet:prev', label: L('Previous sheet', 'Planilha anterior', 'Hoja anterior'), icon: 'navigate_before', shortcut: 'Ctrl+PageUp', isEnabled: () => visible().length > 1, run: () => step(-1) });
+  cmd({ id: 'sheet:next', label: L('Next sheet', 'Próxima planilha', 'Hoja siguiente'), icon: 'navigate_next', shortcut: 'Ctrl+PageDown', isEnabled: () => visible().length > 1, run: () => step(1) });
+  const hidden = (): boolean => typeof el.getSheetStates === 'function' && el.getSheetStates().includes('hidden');
+  cmd({ id: 'sheet:rename', label: L('Rename sheet', 'Renomear planilha', 'Cambiar nombre de hoja'), icon: 'edit', supports: has('renameSheet'), isEnabled: loaded, run: () => ctl.renameSheet() });
+  cmd({ id: 'sheet:delete', label: L('Delete sheet', 'Excluir planilha', 'Eliminar hoja'), icon: 'delete', supports: has('deleteSheet'), isEnabled: () => visible().length > 1, run: () => ctl.deleteSheet() });
+  cmd({ id: 'sheet:move', label: L('Move sheet…', 'Mover planilha…', 'Mover hoja…'), icon: 'swap_horiz', supports: has('moveSheet'), isEnabled: () => visible().length > 1, run: () => ctl.moveSheet() });
+  cmd({ id: 'sheet:hide', label: L('Hide sheet', 'Ocultar planilha', 'Ocultar hoja'), icon: 'visibility_off', supports: has('setSheetHidden'), isEnabled: () => visible().length > 1, run: () => ctl.hideSheet() });
+  cmd({ id: 'sheet:unhide', label: L('Unhide sheet…', 'Reexibir planilha…', 'Mostrar hoja…'), icon: 'visibility', supports: has('setSheetHidden'), isEnabled: hidden, run: () => ctl.unhideSheet() });
 
   // ── Inserir ──
   cmd({ id: 'sheet:insert', label: L('Insert sheet', 'Inserir planilha', 'Insertar hoja'), icon: ICONS.addSheet, shortcut: 'Shift+F11', supports: has('addSheet'), isEnabled: loaded, run: () => ctl.insertSheet() });
+  cmd({ id: 'cells:insert', label: L('Insert…', 'Inserir…', 'Insertar…'), icon: 'add_box', shortcut: 'Ctrl+Shift+=', supports: has('insertCells'), isEnabled: loaded, run: () => ctl.lines(true) });
+  cmd({ id: 'cells:insertShift', label: L('Insert cells…', 'Inserir células…', 'Insertar celdas…'), icon: 'add_box', supports: has('insertCells'), isEnabled: loaded, run: () => ctl.lines(true, 'shift') });
+  cmd({ id: 'rows:insert', label: L('Insert sheet rows', 'Inserir linhas na planilha', 'Insertar filas de hoja'), icon: 'add_row_above', supports: has('insertCells'), isEnabled: loaded, run: () => ctl.lines(true, 'rows') });
+  cmd({ id: 'cols:insert', label: L('Insert sheet columns', 'Inserir colunas na planilha', 'Insertar columnas de hoja'), icon: 'add_column_left', supports: has('insertCells'), isEnabled: loaded, run: () => ctl.lines(true, 'cols') });
+  cmd({ id: 'cells:delete', label: L('Delete…', 'Excluir…', 'Eliminar…'), icon: 'disabled_by_default', shortcut: 'Ctrl+-', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false) });
+  cmd({ id: 'cells:deleteShift', label: L('Delete cells…', 'Excluir células…', 'Eliminar celdas…'), icon: 'disabled_by_default', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'shift') });
+  cmd({ id: 'rows:delete', label: L('Delete sheet rows', 'Excluir linhas da planilha', 'Eliminar filas de hoja'), icon: 'delete', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'rows') });
+  cmd({ id: 'cols:delete', label: L('Delete sheet columns', 'Excluir colunas da planilha', 'Eliminar columnas de hoja'), icon: 'delete', supports: has('deleteCells'), isEnabled: loaded, run: () => ctl.lines(false, 'cols') });
+
+  // ── Dados ──
+  cmd({ id: 'sort:asc', label: L('Sort A to Z', 'Classificar de A a Z', 'Ordenar de A a Z'), icon: 'sort_by_alpha', supports: has('sort'), isEnabled: loaded, run: () => ctl.sort('asc') });
+  cmd({ id: 'sort:desc', label: L('Sort Z to A', 'Classificar de Z a A', 'Ordenar de Z a A'), icon: 'sort_by_alpha', supports: has('sort'), isEnabled: loaded, run: () => ctl.sort('desc') });
+  cmd({ id: 'sort:custom', label: L('Custom sort…', 'Classificação personalizada…', 'Orden personalizado…'), icon: 'sort', supports: has('sort'), isEnabled: loaded, run: () => ctl.sort('custom') });
+  cmd({ id: 'filter:toggle', label: L('Filter', 'Filtro', 'Filtro'), icon: ICONS.filter, shortcut: 'Ctrl+Shift+L', supports: has('toggleFilter'), isEnabled: loaded, isChecked: () => loaded() && el.filterRange !== null, run: () => ctl.filter('toggle') });
+  cmd({ id: 'filter:clear', label: L('Clear', 'Limpar', 'Borrar'), icon: 'format_clear', supports: has('clearFilters'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('clear') });
+  cmd({ id: 'filter:reapply', label: L('Reapply', 'Reaplicar', 'Volver a aplicar'), icon: 'refresh', supports: has('reapplyFilter'), isEnabled: () => loaded() && el.filterRange !== null, run: () => ctl.filter('reapply') });
+  cmd({ id: 'data:removeDuplicates', label: L('Remove duplicates…', 'Remover duplicatas…', 'Quitar duplicados…'), icon: 'remove_done', supports: has('removeDuplicates'), isEnabled: loaded, run: () => ctl.removeDuplicates() });
+  cmd({ id: 'data:validation', label: L('Data validation…', 'Validação de dados…', 'Validación de datos…'), icon: 'list_alt', supports: has('setValidation'), isEnabled: loaded, run: () => ctl.validation() });
+  // Insert › Links
+  cmd({ id: 'dlg:hyperlink', label: L('Link…', 'Link…', 'Vínculo…'), icon: 'link', shortcut: 'Ctrl+K', supports: has('setHyperlink'), isEnabled: loaded, run: () => ctl.hyperlink() });
+  // Review › Protect (also Home › Format): the sheet's protection and the active cell's Locked
+  const prot = (): { on: boolean } => (loaded() ? el.getSheetProtection() : { on: false });
+  cmd({ id: 'review:protectSheet', label: L('Protect Sheet…', 'Proteger Planilha…', 'Proteger hoja…'), icon: 'gpp_maybe', supports: has('protectSheet'), isEnabled: () => loaded() && !prot().on, run: () => ctl.protectSheet() });
+  cmd({ id: 'review:unprotectSheet', label: L('Unprotect Sheet…', 'Desproteger Planilha…', 'Desproteger hoja…'), icon: 'gpp_maybe', supports: has('unprotectSheet'), isEnabled: () => loaded() && prot().on, run: () => ctl.unprotectSheet() });
+  cmd({
+    id: 'format:lockCell', label: L('Lock Cell', 'Bloquear Célula', 'Bloquear celda'), supports: has('protectSheet'), isEnabled: () => loaded() && !prot().on,
+    isChecked: () => loaded() && fmt().locked, run: () => el.setFormat({ protection: { locked: !fmt().locked } }),
+  });
+  // Formulas › Defined Names
+  cmd({ id: 'dlg:nameManager', label: L('Name Manager…', 'Gerenciador de Nomes…', 'Administrador de nombres…'), icon: 'bookmarks', shortcut: 'Ctrl+F3', supports: has('setDefinedName'), isEnabled: loaded, run: () => ctl.nameManager() });
+  cmd({ id: 'dlg:defineName', label: L('Define Name…', 'Definir Nome…', 'Definir nombre…'), icon: 'bookmark_add', supports: has('setDefinedName'), isEnabled: loaded, run: () => ctl.defineName() });
+  // Page Layout › Page Setup and Sheet Options (the active sheet's print setup)
+  // one read per bar refresh: every page command's state asks within the same task
+  let pageMemo: SheetPageSetup | null | undefined;
+  const page = (): SheetPageSetup | null => {
+    if (pageMemo === undefined) {
+      pageMemo = loaded() ? el.getPageSetup() : null;
+      queueMicrotask(() => { pageMemo = undefined; });
+    }
+    return pageMemo;
+  };
+  const pageCmd = { supports: has('setPageSetup'), isEnabled: (): boolean => page() !== null };
+  cmd({ id: 'dlg:pageSetup', label: L('Page setup…', 'Configurar página…', 'Configurar página…'), icon: 'description', ...pageCmd, run: () => ctl.pageSetup() });
+  cmd({ id: 'page:orientation:portrait', label: L('Portrait', 'Retrato', 'Vertical'), icon: 'crop_portrait', ...pageCmd, isChecked: () => page()?.landscape === false, run: () => ctl.setPage((p) => { p.landscape = false; }) });
+  cmd({ id: 'page:orientation:landscape', label: L('Landscape', 'Paisagem', 'Horizontal'), icon: 'crop_landscape', ...pageCmd, isChecked: () => page()?.landscape === true, run: () => ctl.setPage((p) => { p.landscape = true; }) });
+  for (const [key, label, m] of MARGIN_PRESETS) {
+    const same = (a: readonly number[] | null | undefined): boolean => !!a && a.every((v, k) => Math.abs(v - m[k]!) < 0.001);
+    cmd({ id: `page:margins:${key}`, label, icon: 'margin', ...pageCmd, isChecked: () => same(page()?.margins), run: () => ctl.setPage((p) => { p.margins = [...m]; }) });
+  }
+  cmd({ id: 'page:margins:custom', label: L('Custom margins…', 'Margens personalizadas…', 'Márgenes personalizados…'), icon: 'margin', ...pageCmd, run: () => ctl.pageSetup('margins') });
+  for (const [code, label] of PAPER_SIZES) {
+    cmd({ id: `page:size:${code}`, label, icon: 'description', ...pageCmd, isChecked: () => page()?.paper === code, run: () => ctl.setPage((p) => { p.paper = code; }) });
+  }
+  cmd({ id: 'page:size:more', label: L('More paper sizes…', 'Mais tamanhos de papel…', 'Más tamaños de papel…'), icon: 'description', ...pageCmd, run: () => ctl.pageSetup('page') });
+  cmd({ id: 'page:printArea:set', label: L('Set print area', 'Definir área de impressão', 'Establecer área de impresión'), icon: 'print', ...pageCmd, run: () => ctl.setPage((p) => { p.printArea = el.getSelection().range; }) });
+  cmd({ id: 'page:printArea:clear', label: L('Clear print area', 'Limpar área de impressão', 'Borrar área de impresión'), icon: 'print', ...pageCmd, isEnabled: () => !!page()?.printArea, run: () => ctl.setPage((p) => { p.printArea = ''; }) });
+  cmd({ id: 'page:printTitles', label: L('Print titles', 'Imprimir títulos', 'Imprimir títulos'), icon: 'title', ...pageCmd, run: () => ctl.pageSetup('sheet') });
+  cmd({ id: 'page:gridlines', label: L('Print gridlines', 'Imprimir linhas de grade', 'Imprimir líneas de división'), icon: 'grid_on', ...pageCmd, isChecked: () => page()?.gridlines === true, run: () => ctl.setPage((p) => { p.gridlines = !p.gridlines; }) });
+  cmd({ id: 'page:headings', label: L('Print headings', 'Imprimir títulos de linha e coluna', 'Imprimir encabezados'), icon: 'view_headline', ...pageCmd, isChecked: () => page()?.headings === true, run: () => ctl.setPage((p) => { p.headings = !p.headings; }) });
+
   cmd({ id: 'function', label: L('Insert function…', 'Inserir função…', 'Insertar función…'), icon: ICONS.fx, shortcut: 'Shift+F3', supports: has('insertFunction'), isEnabled: loaded, run: () => ctl.insertFunction() });
   for (const [fn, en, pt, es] of [['SUM', 'Sum', 'Soma', 'Suma'], ['AVERAGE', 'Average', 'Média', 'Promedio'], ['COUNT', 'Count numbers', 'Contar números', 'Contar números'], ['MAX', 'Max', 'Máx', 'Máx.'], ['MIN', 'Min', 'Mín', 'Mín.']] as const) {
     cmd({ id: `autosum:${fn.toLowerCase()}`, label: L(en, pt, es), icon: fn === 'SUM' ? 'functions' : undefined, ...(fn === 'SUM' ? { shortcut: 'Alt+=' } : {}), supports: has('autoSum'), isEnabled: loaded, run: () => el.autoSum(fn) });
@@ -138,6 +274,17 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
   cmd({ id: 'indent', label: L('Increase indent', 'Aumentar recuo', 'Aumentar sangría'), icon: 'format_indent_increase', supports: has('setAlignment'), isEnabled: loaded, run: () => el.setAlignment({ horizontal: fmt().horizontal === 'right' ? 'right' : 'left', indent: indentOf(el) + 1 }) });
   cmd({ id: 'outdent', label: L('Decrease indent', 'Diminuir recuo', 'Disminuir sangría'), icon: 'format_indent_decrease', supports: has('setAlignment'), isEnabled: () => loaded() && indentOf(el) > 0, run: () => el.setAlignment({ indent: Math.max(0, indentOf(el) - 1) }) });
   cmd({ id: 'wrap', label: L('Wrap text', 'Quebrar texto automaticamente', 'Ajustar texto'), icon: 'wrap_text', supports: has('setAlignment'), isEnabled: loaded, isChecked: () => loaded() && fmt().wrap, run: () => el.setAlignment({ wrapText: !fmt().wrap }) });
+  // Orientation: each angle a toggle, as Excel's menu (the checked one takes the text back to straight)
+  const rotate = (id: string, label: ReturnType<typeof L>, icon: string, r: number): void => cmd({
+    id, label, icon, supports: has('setAlignment'), isEnabled: loaded, isChecked: () => loaded() && fmt().rotation === r,
+    run: () => el.setAlignment({ rotation: fmt().rotation === r ? 0 : r }),
+  });
+  rotate('rotate:ccw', L('Angle counterclockwise', 'Inclinar no sentido anti-horário', 'Ángulo ascendente'), 'text_rotate_up', 45);
+  rotate('rotate:cw', L('Angle clockwise', 'Inclinar no sentido horário', 'Ángulo descendente'), 'text_rotation_down', 135);
+  rotate('rotate:vertical', L('Vertical text', 'Texto vertical', 'Texto vertical'), 'text_rotate_vertical', 255);
+  rotate('rotate:up', L('Rotate text up', 'Girar texto para cima', 'Girar texto hacia arriba'), 'rotate_90_degrees_ccw', 90);
+  rotate('rotate:down', L('Rotate text down', 'Girar texto para baixo', 'Girar texto hacia abajo'), 'rotate_90_degrees_cw', 180);
+  cmd({ id: 'rotate:format', label: L('Format cell alignment…', 'Formatar alinhamento da célula…', 'Formato de alineación de celdas…'), icon: 'tune', supports: has('setFormat'), isEnabled: loaded, run: () => ctl.formatCells('alignment') });
   cmd({ id: 'merge:center', label: L('Merge & center', 'Mesclar e centralizar', 'Combinar y centrar'), icon: 'cell_merge', supports: has('merge'), isEnabled: loaded, isChecked: () => loaded() && fmt().merged, run: () => (fmt().merged ? el.unmerge() : ctl.merge('center')) });
   cmd({ id: 'merge:across', label: L('Merge across', 'Mesclar através', 'Combinar horizontalmente'), icon: 'cell_merge', supports: has('merge'), isEnabled: loaded, run: () => ctl.merge('across') });
   cmd({ id: 'merge:cells', label: L('Merge cells', 'Mesclar células', 'Combinar celdas'), icon: 'cell_merge', supports: has('merge'), isEnabled: loaded, run: () => ctl.merge('cells') });
@@ -172,7 +319,17 @@ export function registerSheetCommands(reg: CommandRegistry, el: UniversalSheetEl
     ['all', 'All borders', 'Todas as bordas', 'Todos los bordes', 'border_all', undefined],
     ['outside', 'Outside borders', 'Bordas externas', 'Bordes externos', 'border_outer', 'Ctrl+Shift+7'],
     ['thickOutside', 'Thick outside borders', 'Bordas externas espessas', 'Borde de cuadro grueso', 'border_style', undefined],
-  ] as const) cmd({ id: `borders:${k}`, label: L(en, pt, es), icon, ...(sc ? { shortcut: sc } : {}), supports: has('setBorders'), isEnabled: loaded, run: () => el.setBorders(k) });
+  ] as const) cmd({ id: `borders:${k}`, label: L(en, pt, es), icon, ...(sc ? { shortcut: sc } : {}), supports: has('setBorders'), isEnabled: loaded, run: () => el.setBorders(k, app.borderColor) });
+  // the other presets of Excel's Borders gallery, drawn in the Line Color
+  const pen = (style: BorderLineStyle): BorderPen => ({ style, color: app.borderColor });
+  for (const [k, en, pt, es, icon, edges] of [
+    ['bottomDouble', 'Bottom double border', 'Borda dupla inferior', 'Borde doble inferior', 'border_bottom', () => ({ bottom: pen('double') })],
+    ['thickBottom', 'Thick bottom border', 'Borda inferior espessa', 'Borde inferior grueso', 'border_bottom', () => ({ bottom: pen('medium') })],
+    ['topBottom', 'Top and bottom border', 'Borda superior e inferior', 'Borde superior e inferior', 'border_horizontal', () => ({ top: pen('thin'), bottom: pen('thin') })],
+    ['topThickBottom', 'Top and thick bottom border', 'Borda superior e inferior espessa', 'Borde superior e inferior grueso', 'border_horizontal', () => ({ top: pen('thin'), bottom: pen('medium') })],
+    ['topDoubleBottom', 'Top and double bottom border', 'Borda superior e inferior dupla', 'Borde superior e inferior doble', 'border_horizontal', () => ({ top: pen('thin'), bottom: pen('double') })],
+  ] as const) cmd({ id: `borders:${k}`, label: L(en, pt, es), icon, supports: has('setBorderEdges'), isEnabled: loaded, run: () => el.setBorderEdges(edges()) });
+  cmd({ id: 'borders:more', label: L('More borders…', 'Mais bordas…', 'Más bordes…'), icon: 'border_style', supports: has('setBorderEdges'), isEnabled: loaded, run: () => ctl.formatCells('border') });
 
   // ── células: tamanho e visibilidade ──
   cmd({ id: 'row:height', label: L('Row height…', 'Altura da linha…', 'Alto de fila…'), icon: 'height', supports: has('setRowHeight'), isEnabled: loaded, run: () => ctl.rowHeight() });

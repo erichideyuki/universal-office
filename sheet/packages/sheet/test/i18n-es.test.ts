@@ -93,7 +93,7 @@ describe('lang="es": interface em espanhol', () => {
     el.use(probe(got));
     el.setAttribute('topbar', '');
     await settle();
-    expect(texts(top(), '.uo-mbtn')).toEqual(['Archivo', 'Editar', 'Vista', 'Insertar', 'Formato', 'Herramientas', 'Ayuda']);
+    expect(texts(top(), '.uo-mbtn')).toEqual(['Archivo', 'Editar', 'Vista', 'Insertar', 'Formato', 'Datos', 'Herramientas', 'Ayuda']);
     expect(top().querySelector<HTMLInputElement>('.uo-title')!.value).toBe('Libro1');
     const reg = got.reg!;
     expect(reg.lang).toBe('es');
@@ -109,7 +109,7 @@ describe('lang="es": interface em espanhol', () => {
     el.setAttribute('toolbar', 'ribbon');
     el.setAttribute('topbar', '');
     await settle();
-    expect(texts(top(), '.uo-tab')).toEqual(['Archivo', 'Inicio', 'Insertar', 'Fórmulas', 'Vista', 'Ayuda']);
+    expect(texts(top(), '.uo-tab')).toEqual(['Archivo', 'Inicio', 'Insertar', 'Disposición de página', 'Fórmulas', 'Datos', 'Revisar', 'Vista', 'Ayuda']);
     const groups = [...top().querySelectorAll<HTMLElement>('.uo-rgroup')].map((g) => g.getAttribute('aria-label'));
     expect(groups).toEqual(expect.arrayContaining(['Portapapeles', 'Fuente', 'Alineación', 'Número', 'Celdas', 'Edición']));
   });

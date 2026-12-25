@@ -197,6 +197,389 @@ test('the viewport shows the edit', () => {
   ed.free();
 });
 
+test('insert and delete rows, columns and cells: formulas follow, refusals change nothing, undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  for (const [ref, v] of [['A1', '1'], ['A2', '2'], ['A3', '3'], ['B1', '=SUM(A1:A3)'], ['C1', '=A3*2']]) { ed.cmd('select', ref); ed.cmd('enter', v); }
+  ed.cmd('select', '2:2');
+  let r = ed.cmd('insert_lines', 'rows');
+  assert.equal(r.result, 'ok');
+  assert.equal(r.state.undoLabel, 'insertRows');
+  assert.equal(at('B1'), '=SUM(A1:A4)');
+  assert.equal(at('C1'), '=A4*2');
+  assert.equal(at('A4'), '3');
+  ed.cmd('select', 'A:A');
+  r = ed.cmd('delete_lines', 'cols');
+  assert.equal(r.result, 'ok');
+  assert.equal(at('A1'), '=SUM(#REF!)');
+  assert.equal(ed.cmd('undo').result, true);
+  assert.equal(at('B1'), '=SUM(A1:A4)');
+  ed.cmd('select', 'A2');
+  assert.equal(ed.cmd('delete_cells', 'up').result, 'ok');
+  assert.equal(at('B1'), '=SUM(A1:A3)');
+  assert.equal(at('A3'), '3');
+  ed.cmd('select', 'A1');
+  assert.equal(ed.cmd('insert_cells', 'right').result, 'ok');
+  // as Excel, a range that leaves the shifted band (A1:A3 across row 1 only) stays where it is
+  assert.equal(at('C1'), '=SUM(A1:A3)');
+  assert.equal(at('B1'), '1');
+  // a cell shift through merged cells is refused and changes nothing
+  ed.cmd('select', 'E5:F5');
+  ed.cmd('merge', 'cells');
+  ed.cmd('select', 'E1');
+  const label = ed.state().undoLabel;
+  r = ed.cmd('insert_cells', 'down');
+  assert.equal(r.result, 'merge');
+  assert.equal(r.state.undoLabel, label);
+  ed.free();
+});
+
+test('sort, remove duplicates and the AutoFilter: Excel order, formulas move, hidden rows, refusals, undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  for (const [ref, v] of [['A1', 'Name'], ['B1', 'Qty'], ['A2', 'pear'], ['B2', '3'], ['A3', 'Apple'], ['B3', '1'], ['A4', 'apple'], ['B4', '2'], ['C2', '=B2*10'], ['C3', '=B3*10'], ['C4', '=B4*10']]) { ed.cmd('select', ref); ed.cmd('enter', v); }
+  ed.cmd('select', 'B3');
+  assert.deepEqual(ed.cmd('current_region').result, { c1: 1, r1: 1, c2: 3, r2: 4, header: true });
+  let r = ed.cmd('sort', '1', '1:a,2:d', '-');
+  assert.equal(r.result, 'ok');
+  assert.equal(r.state.undoLabel, 'sort');
+  // case ignored, ties keep the second key (descending), the formulas follow their rows
+  assert.equal(at('A2'), 'apple');
+  assert.equal(at('C2'), '=B2*10');
+  assert.equal(at('B2'), '2');
+  assert.equal(at('A4'), 'pear');
+  assert.equal(ed.cmd('undo').result, true);
+  assert.equal(at('A2'), 'pear');
+  r = ed.cmd('remove_duplicates', '1', '1', '1,1,3,4');
+  assert.deepEqual(r.result, { removed: 1, remaining: 2 });
+  assert.equal(at('A3'), 'Apple');
+  assert.equal(at('A4'), '');
+  ed.cmd('undo');
+  ed.cmd('select', 'A1');
+  assert.equal(ed.cmd('toggle_filter').result, 'on');
+  assert.deepEqual(ed.cmd('filter_range').result, { c1: 1, r1: 1, c2: 3, r2: 4 });
+  const items = ed.cmd('filter_items', '1').result;
+  assert.deepEqual(items.values.map(([t]) => t), ['Apple', 'pear']);
+  assert.equal(items.active, false);
+  assert.equal(ed.cmd('set_filter', '1', '0', 'pear').result, 'ok');
+  assert.equal(ed.cmd('filter_items', '1').result.active, true);
+  assert.equal(ed.cmd('row_height_pt', '3').result, 0);
+  assert.equal(items.truncated, false);
+  // the long-list form: every value but the unticked ones stays shown
+  assert.equal(ed.cmd('set_filter_except', '1', '1', 'apple').result, 'ok');
+  assert.equal(ed.cmd('row_height_pt', '3').result, 0);
+  assert.notEqual(ed.cmd('row_height_pt', '2').result, 0);
+  assert.equal(ed.cmd('clear_filters').result, 'ok');
+  assert.notEqual(ed.cmd('row_height_pt', '3').result, 0);
+  assert.equal(ed.cmd('toggle_filter').result, 'off');
+  assert.equal(ed.cmd('filter_range').result, null);
+  // an empty sheet region is refused and changes nothing
+  ed.cmd('select', 'K20');
+  const label = ed.state().undoLabel;
+  r = ed.cmd('sort', '0', '11:a', '-');
+  assert.equal(r.result, 'empty');
+  assert.equal(r.state.undoLabel, label);
+  ed.free();
+});
+
+test('sheet tabs: rename rewrites formulas, hide, tab color, move and delete with #REF!', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  assert.equal(ed.cmd('add_sheet', '').result, 'Sheet2');
+  ed.cmd('select', 'A1'); ed.cmd('enter', '7');
+  assert.equal(ed.cmd('select_sheet', '0').state.sheet, 0);
+  ed.cmd('select', 'A1'); ed.cmd('enter', '=Sheet2!A1*2');
+  let r = ed.cmd('rename_sheet', '1', 'Data 2026');
+  assert.equal(r.result, 'ok');
+  assert.deepEqual(r.state.sheets, ['Sheet1', 'Data 2026']);
+  assert.equal(r.state.dirty, true);
+  assert.equal(at('A1'), "='Data 2026'!A1*2");
+  assert.equal(ed.cmd('rename_sheet', '1', 'sheet1').result, 'taken');
+  assert.equal(ed.cmd('rename_sheet', '1', 'a/b').result, 'badName');
+  r = ed.cmd('set_tab_color', '1', '#00B050');
+  assert.deepEqual(r.state.tabColors, [null, '#00B050']);
+  r = ed.cmd('set_sheet_hidden', '1', '1');
+  assert.deepEqual(r.state.sheetStates, ['visible', 'hidden']);
+  assert.equal(ed.cmd('set_sheet_hidden', '0', '1').result, 'lastVisible');
+  ed.cmd('set_sheet_hidden', '1', '0');
+  r = ed.cmd('move_sheet', '1', '0');
+  assert.deepEqual(r.state.sheets, ['Data 2026', 'Sheet1']);
+  assert.equal(r.state.sheet, 0);
+  r = ed.cmd('delete_sheet', '0');
+  assert.deepEqual(r.state.sheets, ['Sheet1']);
+  assert.equal(at('A1'), '=#REF!*2');
+  assert.equal(ed.cmd('delete_sheet', '0').result, 'lastVisible');
+  ed.free();
+});
+
+test('AutoFill: the fill handle drag, Ctrl, the double click and a refusal', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  ed.cmd('select', 'A1'); ed.cmd('enter', '1');
+  ed.cmd('select', 'A2'); ed.cmd('enter', '3');
+  ed.cmd('select', 'A1:A2');
+  let r = ed.cmd('auto_fill', '1,1,1,4', '0');
+  assert.equal(r.result, 'ok');
+  assert.deepEqual(r.state.range, [1, 1, 1, 4]);
+  assert.equal(at('A4'), '7');
+  ed.cmd('select', 'B1'); ed.cmd('enter', 'Mon');
+  ed.cmd('select', 'B1');
+  assert.equal(ed.cmd('auto_fill', '2,1,2,2', '1').result, 'ok');
+  assert.equal(at('B2'), 'Mon');
+  ed.cmd('select', 'C1'); ed.cmd('enter', '=A1*2');
+  ed.cmd('select', 'C1');
+  r = ed.cmd('auto_fill_down');
+  assert.equal(r.result, 'ok');
+  // the column on the left (B, two rows) sets how far
+  assert.deepEqual(r.state.range, [3, 1, 3, 2]);
+  assert.equal(at('C2'), '=A2*2');
+  ed.cmd('select', 'A4');
+  assert.equal(ed.cmd('auto_fill_down').result, 'none');
+  ed.cmd('select', 'A1');
+  assert.equal(ed.cmd('auto_fill', '1,1,2,2', '0').result, 'shape');
+  ed.free();
+});
+
+test('Border tab: edges in any style, the state, undo and bad pens', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'en-US' });
+  ed.cmd('select', 'B2'); ed.cmd('enter', '1');
+  ed.cmd('select', 'C3'); ed.cmd('enter', '1');
+  ed.cmd('select', 'B2:C3');
+  ed.cmd('border_edges', 'top=double:#FF0000', 'insideH=dotted:#00B050', 'diagUp=thin:#000000');
+  let st = ed.cmd('border_state').result;
+  assert.deepEqual(st.top, { style: 'double', color: '#FF0000' });
+  assert.deepEqual(st.insideH, { style: 'dotted', color: '#00B050' });
+  assert.deepEqual(st.diagUp, { style: 'thin', color: '#000000' });
+  assert.equal(st.bottom, null);
+  assert.equal(st.diagDown, null);
+  assert.equal(st.multiRow, true);
+  assert.equal(st.multiCol, true);
+  ed.cmd('select', 'B2');
+  ed.cmd('border_edges', 'top=none');
+  ed.cmd('select', 'B2:C3');
+  assert.equal(ed.cmd('border_state').result.top, 'mixed');
+  ed.cmd('undo');
+  assert.deepEqual(ed.cmd('border_state').result.top, { style: 'double', color: '#FF0000' });
+  assert.throws(() => ed.cmd('border_edges', 'top=wavy:#000000'), SheetEditError);
+  assert.throws(() => ed.cmd('border_edges', 'top=thin:red'), SheetEditError);
+  assert.throws(() => ed.cmd('border_edges', 'middle=thin:#000000'), SheetEditError);
+  ed.free();
+});
+
+test('data validation: the dialog state, a list dropdown, the entry check, refusals and undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  ed.cmd('select', 'A2:A4');
+  assert.equal(ed.cmd('validation_state').result.rule, null);
+  assert.equal(ed.cmd('set_validation', 'list', 'between', 'Sim;Não', '', '1101', 'warning', 'Resposta', 'Escolha', 'Ops', 'Só sim ou não').result, 'ok');
+  ed.cmd('select', 'A3');
+  const st = ed.cmd('validation_state').result;
+  assert.deepEqual(st.rule, {
+    kind: 'list', operator: 'between', source1: 'Sim;Não', source2: '', ignoreBlank: true, dropdown: true, showInput: false,
+    promptTitle: 'Resposta', prompt: 'Escolha', showError: true, errorStyle: 'warning', errorTitle: 'Ops', error: 'Só sim ou não',
+  });
+  assert.equal(st.mixed, false);
+  assert.deepEqual(ed.cmd('info', 0).result.lists, ['A2:A4']);
+  assert.deepEqual(ed.cmd('validation_list', 1, 3).result, ['Sim', 'Não']);
+  assert.equal(ed.cmd('validation_list', 2, 3).result, null);
+  assert.equal(ed.cmd('validation_prompt', 1, 3).result, null);
+  assert.equal(ed.cmd('check_entry', 'sim').result, null);
+  assert.deepEqual(ed.cmd('check_entry', 'Talvez').result, { style: 'warning', title: 'Ops', message: 'Só sim ou não' });
+  ed.cmd('select', 'B2');
+  assert.equal(ed.cmd('set_validation', 'whole', 'between', '10', '1', '1001', 'stop', '', '', '', '').result, 'order');
+  assert.equal(ed.cmd('set_validation', 'list', 'between', '1,5;2', '', '1101', 'stop', '', '', '', '').result, 'listComma');
+  assert.equal(ed.cmd('set_validation', 'whole', 'greaterThan', '0', '', '1011', 'stop', 'Dica', 'Linha\tum', '', '').result, 'ok');
+  assert.deepEqual(ed.cmd('validation_prompt', 2, 2).result, { title: 'Dica', text: 'Linha\tum' });
+  assert.deepEqual(ed.cmd('check_entry', '-1').result, { style: 'stop', title: '', message: '' });
+  assert.equal(ed.state().canUndo, true);
+  ed.cmd('undo');
+  assert.equal(ed.cmd('validation_state').result.rule, null);
+  ed.cmd('select', 'A2:B2');
+  assert.equal(ed.cmd('clear_validation').result, 'ok');
+  ed.cmd('select', 'A3');
+  assert.equal(ed.cmd('validation_state').result.rule.kind, 'list');
+  assert.equal(ed.cmd('clear_validation').result, 'ok');
+  assert.equal(ed.cmd('clear_validation').result, 'same');
+  // the in-cell dropdown off: no arrow beside the cell (showDropDown="1")
+  assert.equal(ed.cmd('set_validation', 'list', 'between', 'a;b', '', '1001', 'stop', '', '', '', '').result, 'ok');
+  assert.deepEqual(ed.cmd('info', 0).result.lists, ['A4']);
+  assert.equal(ed.cmd('validation_state').result.rule.dropdown, false);
+  ed.free();
+});
+
+test('paste special, paste link and the format painter', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  const bar = (c, r) => { const b = ed.cmd('bar_text', c, r).result; return b.formula || b.edit; };
+  ed.cmd('select', 'A1'); ed.cmd('enter', '2');
+  ed.cmd('select', 'A2'); ed.cmd('enter', '=A1*3');
+  assert.deepEqual(ed.cmd('clip_state').result, { has: false, cut: false, painter: false });
+  assert.equal(ed.cmd('paste_special', 'all', 'none', '00').result, 'noClip');
+  ed.cmd('select', 'A1:A2');
+  ed.cmd('copy');
+  assert.deepEqual(ed.cmd('clip_state').result, { has: true, cut: false, painter: false });
+  ed.cmd('select', 'C1');
+  assert.equal(ed.cmd('paste_special', 'all', 'none', '01').result, 'ok');
+  assert.equal(bar(3, 1), '2');
+  assert.equal(bar(4, 1), '=C1*3');
+  ed.cmd('select', 'C3');
+  assert.equal(ed.cmd('paste_special', 'values', 'add', '00').result, 'ok');
+  assert.deepEqual([bar(3, 3), bar(3, 4)], ['2', '6']);
+  assert.equal(ed.cmd('paste_link').result, 'ok');
+  assert.equal(bar(3, 4), '=A2');
+  ed.cmd('select', 'E1:E3');
+  assert.equal(ed.cmd('paste_special', 'values', 'none', '00').result, 'size');
+  assert.throws(() => ed.cmd('paste_special', 'everything', 'none', '00'), SheetEditError);
+  ed.cmd('select', 'A1');
+  ed.cmd('numfmt', 'code:0.00');
+  assert.equal(ed.cmd('painter_pick').result, 'ok');
+  assert.equal(ed.cmd('clip_state').result.painter, true);
+  ed.cmd('select', 'C3:C4');
+  assert.equal(ed.cmd('painter_apply').result, 'ok');
+  ed.cmd('painter_clear');
+  assert.equal(ed.cmd('painter_apply').result, 'noClip');
+  ed.cmd('undo');
+  ed.cmd('select', 'A1');
+  ed.cmd('cut');
+  assert.equal(ed.cmd('paste_special', 'all', 'none', '00').result, 'cut');
+  ed.free();
+});
+
+test('page setup: the dialog state, a change, refusals and undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  const start = ed.cmd('page_setup').result;
+  assert.equal(start.scale, 100);
+  assert.equal(start.fit, null);
+  assert.deepEqual(start.header, ['', '', '']);
+  const r = ed.cmd('set_page_setup', '9', 'landscape', '100', '1,0', '', '000001011', '0.5,0.5,1,1,0.4,0.4', '', 'Orçamento', '', '', 'Página &P', '', 'A1:C10', '1:1', '');
+  assert.equal(r.result, 'ok');
+  const p = ed.cmd('page_setup').result;
+  assert.equal(p.paper, 9);
+  assert.equal(p.landscape, true);
+  assert.deepEqual(p.fit, [1, 0]);
+  assert.deepEqual(p.margins, [0.5, 0.5, 1, 1, 0.4, 0.4]);
+  assert.equal(p.gridlines, true);
+  assert.equal(p.headings, false);
+  assert.equal(p.scaleWithDoc, true);
+  assert.deepEqual(p.header, ['', 'Orçamento', '']);
+  assert.equal(p.printArea, '$A$1:$C$10');
+  assert.equal(p.titleRows, '$1:$1');
+  assert.equal(ed.cmd('set_page_setup', '9', 'landscape', '5', '', '', '000000011', '', '', '', '', '', '', '', '', '', '').result, 'scale');
+  assert.equal(ed.cmd('set_page_setup', '9', 'landscape', '100', '', '', '000000011', '', '', '', '', '', '', '', 'Plan2!A1', '', '').result, 'area');
+  // a first page number that is no number, and a scale past 2^32 that would wrap back into 10..400
+  assert.equal(ed.cmd('set_page_setup', '9', 'landscape', '100', '', '-3', '000000011', '', '', '', '', '', '', '', '', '', '').result, 'firstPage');
+  assert.equal(ed.cmd('set_page_setup', '9', 'landscape', '4294967396', '', '', '000000011', '', '', '', '', '', '', '', '', '', '').result, 'scale');
+  ed.cmd('undo');
+  assert.deepEqual(ed.cmd('page_setup').result, start);
+  ed.free();
+});
+
+test('defined names: the list, a new name in the formula language, a rename that formulas follow, refusals, delete and undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  const at = (ref) => { ed.cmd('select', ref); return ed.cmd('bar_text').result.edit; };
+  assert.deepEqual(ed.cmd('defined_names').result, []);
+  assert.equal(ed.cmd('set_name', '', '', 'Taxa', '', '=0,1').result, 'ok');
+  assert.equal(ed.cmd('set_name', '', '', 'Faixa', '0', '=A1:A2').result, 'ok');
+  assert.deepEqual(ed.cmd('defined_names').result, [
+    { name: 'Taxa', scope: null, refersTo: '=0,1' },
+    { name: 'Faixa', scope: 0, refersTo: '=Planilha1!A1:A2' },
+  ]);
+  ed.cmd('select', 'B1'); ed.cmd('enter', '=Taxa*100');
+  assert.equal(ed.cmd('display', 2, 1).result, '10');
+  // a rename rewrites the formulas that use the name
+  assert.equal(ed.cmd('set_name', 'Taxa', '', 'Juros', '', '=0,2').result, 'ok');
+  assert.equal(at('B1'), '=Juros*100');
+  assert.equal(ed.cmd('display', 2, 1).result, '20');
+  assert.equal(ed.cmd('set_name', 'Juros', '', 'Juros', '', '=0,2').result, 'same');
+  assert.equal(ed.cmd('set_name', '', '', 'A1', '', '=1').result, 'name');
+  assert.equal(ed.cmd('set_name', '', '', 'juros', '', '=1').result, 'taken');
+  assert.equal(ed.cmd('set_name', '', '', 'Nova', '', '=SOMA(').result, 'formula');
+  assert.equal(ed.cmd('set_name', 'Nada', '', 'Nada', '', '=1').result, 'missing');
+  assert.equal(ed.cmd('set_name', '', 'x', 'Nova', '', '=1').result, 'noBook');
+  // delete leaves #NOME? and undo brings the name back
+  assert.equal(ed.cmd('delete_names', ':Juros', '0:Faixa').result, 'ok');
+  assert.deepEqual(ed.cmd('defined_names').result, []);
+  assert.equal(ed.cmd('display', 2, 1).result, '#NOME?');
+  ed.cmd('undo');
+  assert.equal(ed.cmd('defined_names').result.length, 2);
+  assert.equal(ed.cmd('display', 2, 1).result, '20');
+  ed.free();
+});
+
+test('hyperlinks: the state, an address with its text and tip, a place in the workbook, refusals, clear and undo', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  ed.cmd('select', 'B1');
+  assert.deepEqual(ed.cmd('hyperlink_state').result, { has: false, target: null, location: null, tooltip: null, text: '' });
+  assert.equal(ed.cmd('set_hyperlink', 'https://x.example/', '', 'Dica', '').result, 'ok');
+  assert.deepEqual(ed.cmd('hyperlink_state').result,
+    { has: true, target: 'https://x.example/', location: null, tooltip: 'Dica', text: 'https://x.example/' });
+  assert.equal(ed.cmd('display', 2, 1).result, 'https://x.example/');
+  // a place in the workbook, with the text given
+  ed.cmd('select', 'C2');
+  assert.equal(ed.cmd('set_hyperlink', '', 'Planilha1!A1', '', 'Ir').result, 'ok');
+  assert.equal(ed.cmd('display', 3, 2).result, 'Ir');
+  assert.equal(ed.cmd('hyperlink_state').result.location, 'Planilha1!A1');
+  assert.equal(ed.cmd('set_hyperlink', '', '', '', '').result, 'address');
+  assert.equal(ed.cmd('set_hyperlink', '', 'Nada!A1', '', '').result, 'location');
+  // clear keeps the text, undo brings the link back
+  assert.equal(ed.cmd('clear_hyperlinks').result, 'ok');
+  assert.equal(ed.cmd('hyperlink_state').result.has, false);
+  assert.equal(ed.cmd('display', 3, 2).result, 'Ir');
+  assert.equal(ed.cmd('clear_hyperlinks').result, 'same');
+  ed.cmd('undo');
+  assert.equal(ed.cmd('hyperlink_state').result.location, 'Planilha1!A1');
+  ed.free();
+});
+
+test('protect sheet: the state, a password, locked and unlocked cells, the refused edit, Hidden, unprotect', () => {
+  const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
+  ed.cmd('set_cell', 1, 1, '5');
+  ed.cmd('set_cell', 2, 1, '=A1*2');
+  const off = ed.cmd('sheet_protection').result;
+  assert.equal(off.on, false);
+  assert.equal(off.allow.selectLockedCells, true);
+  // C1 unlocked, B1 hidden
+  ed.cmd('select', 'C1');
+  ed.cmd('format', 'locked=0');
+  assert.equal(ed.cmd('cell_format').result.locked, false);
+  ed.cmd('select', 'B1');
+  ed.cmd('format', 'hidden=1');
+  assert.equal(ed.cmd('cell_format').result.hidden, true);
+  // protect with a password, Format Cells allowed
+  const bits = '111' + '0'.repeat(12);
+  assert.equal(ed.cmd('protect_sheet', 'segredo', bits).result, 'ok');
+  const on = ed.cmd('sheet_protection').result;
+  assert.deepEqual([on.on, on.password, on.allow.formatCells, on.allow.formatColumns], [true, true, true, false]);
+  const refused = (f) => assert.throws(f, (e) => e instanceof SheetEditError && e.detail === 'protected');
+  assert.deepEqual([ed.cmd('can_edit', 1, 1).result, ed.cmd('can_edit', 3, 1).result], [false, true]);
+  refused(() => ed.cmd('set_cell', 1, 1, '9'));
+  refused(() => ed.cmd('begin_edit', 1, 1, 'empty'));
+  refused(() => ed.cmd('col_width', 20));
+  refused(() => ed.cmd('merge', 'center'));
+  ed.cmd('select', 'B1');
+  refused(() => ed.cmd('format', 'locked=0'));
+  assert.equal(ed.cmd('bar_text', 2, 1).result.edit, '');
+  ed.cmd('format', 'bold=1');
+  ed.cmd('set_cell', 3, 1, '7');
+  assert.equal(ed.cmd('display', 3, 1).result, '7');
+  // Replace All counts only its matches: C1 (unlocked) changes, A1 (locked) refuses
+  assert.equal(ed.cmd('replace_all', '7', '8', '').result, 1);
+  refused(() => ed.cmd('replace_all', '5', '6', ''));
+  // AutoSum on the unlocked C1 alone opens its formula; a transposed paste into locked cells is refused
+  ed.cmd('select', 'C1');
+  ed.cmd('autosum');
+  ed.cmd('cancel');
+  ed.cmd('select', 'D1:F1');
+  ed.cmd('copy');
+  ed.cmd('select', 'C1');
+  refused(() => ed.cmd('paste_special', 'all', 'none', '01'));
+  // the wrong password keeps it
+  assert.equal(ed.cmd('unprotect_sheet', 'Segredo').result, 'password');
+  assert.equal(ed.cmd('unprotect_sheet', 'segredo').result, 'ok');
+  assert.equal(ed.cmd('can_edit', 1, 1).result, true);
+  ed.cmd('set_cell', 1, 1, '9');
+  assert.equal(ed.cmd('display', 1, 1).result, '9');
+  ed.free();
+});
+
 test('blank workbook, refusals, junk and null handles', () => {
   const ed = ue.open(new Uint8Array(), { locale: 'pt-BR' });
   assert.deepEqual(ed.state().sheets, ['Planilha1']);
@@ -254,7 +637,11 @@ test('S1: the reads of the session (facts, format, display, stats, edges, Ctrl+a
   assert.ok(Array.isArray(ed.cmd('names').result));
   ed.cmd('select', 'B2');
   const f = ed.cmd('cell_format').result;
-  for (const k of ['bold', 'italic', 'underline', 'strike', 'fontName', 'fontSize', 'wrap', 'indent', 'numFmtCode', 'merged']) assert.ok(k in f, k);
+  for (const k of ['bold', 'italic', 'underline', 'strike', 'fontName', 'fontSize', 'wrap', 'indent', 'rotation', 'numFmtCode', 'merged']) assert.ok(k in f, k);
+  ed.cmd('align', 'rotate=90');
+  assert.equal(ed.cmd('cell_format').result.rotation, 90);
+  ed.cmd('align', 'rotate=0');
+  assert.equal(ed.cmd('cell_format').result.rotation, 0);
   ed.cmd('select', 'A1');
   ed.cmd('enter', '1234,5');
   assert.equal(ed.cmd('display', 1, 1).result, '1234,5');

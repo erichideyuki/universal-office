@@ -14,7 +14,8 @@ change (`cargo conformance`, `core/tests/corpus/README.md`). The differences the
   them.
 - **Sheet**: printed pages as Excel prints them (page scaling, wrapping, borders, overflow, headers, charts); formulas shown and
   saved as Excel writes them (`@`, structured references, chains of ranges); the COUP* functions near the start of the calendar;
-  Fill Down and Fill Right leave the cells of an array alone.
+  Fill Down and Fill Right leave the cells of an array alone; a row of turned text
+  is as tall as Excel makes it, on the screen and printed.
 - **Slides**: text (line pitch, autofit, columns, tabs, hanging punctuation, stacked and vertical text), colours, gradients,
   compound and dashed lines, table borders, charts (axis steps, labels, markers, pies), and the playback of effects and
   transitions as PowerPoint; `.ppt` pictures of text and groups.
@@ -23,6 +24,139 @@ change (`cargo conformance`, `core/tests/corpus/README.md`). The differences the
 - **Robustness**: hostile `.docx`, `.odt`, `.xlsx`, `.xls` and `.pptx` files that asked for gigabytes or minutes are bounded.
 
 What still differs is listed in `core/docs/conformance-gaps.md`.
+
+## 0.11.1 — 2026-12-23
+
+All npm and NuGet packages ship as 0.11.1: a fix in applying content to a template in .NET, and the Sheet editor's new commands
+(sort, filter, borders, data validation, page setup, names, links and protection, among others).
+
+### .NET (Docx): applying content keeps the size of the template's pictures
+
+- `DocxTemplate.ApplyContent` with `FitPictures` (the default) shrinks only the pictures of the applied content that do not
+  fit the template's page or column. It also shrank the template's own: a full-page cover anchored to the page came out at
+  the width of the text area (71% on A4 with 3 cm margins). `DocxPictures.FitToPage` still fits the whole body.
+
+### Sheet: Protect Sheet and cell protection
+
+- Review tab (new) › Protect, Tools menu and Home › Format: Protect Sheet protects the active sheet with an optional
+  password (typed twice) and Excel's "Allow all users of this worksheet to" boxes; Unprotect Sheet asks for the password.
+  The password is saved as Excel saves it (SHA-512, salted, 100,000 rounds), never in clear; files protected by Excel,
+  also with the older short hash, open with their password.
+- While a sheet is protected, its locked cells refuse typing, pasting, filling, clearing and the other changes, with
+  Excel's message; formatting, inserting, deleting, sorting, filtering and links follow the boxes. Hidden formulas leave
+  the formula bar.
+- Format Cells › Protection (new tab) and Home › Format › Lock Cell set a cell's Locked and Hidden.
+- New API: `getSheetProtection`, `protectSheet`, `unprotectSheet`, `canEditCell`, `setFormat({ protection })`,
+  `getCellFormat().locked/hidden`, the `us-protected` event, `PROTECT_BOXES` and types `SheetProtection`, `ProtectBox`,
+  `ProtectRefusal`.
+
+### Sheet: Insert Link and Clear Hyperlinks
+
+- Insert › Links (new ribbon group), the Insert menu, the grid's context menu and Ctrl+K: Insert Hyperlink links the
+  selection to a web page or file address, a place in the workbook (a sheet and a cell, or a defined name) or an e-mail
+  address with a subject, with Text to display and ScreenTip; over a link it opens as Edit Hyperlink, with Remove Link.
+  The cells take the hyperlink look (underline and the theme's hyperlink color). One undo step, saved in the sheet.
+- Home › Clear › Clear hyperlinks removes the selection's links and keeps their text and look.
+- New API: `getHyperlinkState`, `setHyperlink`, `clearHyperlinks`, types `HyperlinkState`, `HyperlinkRefusal`.
+
+### Sheet: Name Manager and Define Name
+
+- Formulas › Defined Names (new ribbon group) and the Insert menu: the Name Manager (Ctrl+F3) lists the workbook's names
+  with what they refer to and their scope, with New, Edit and Delete (several at once); Define Name opens New Name with the
+  selection in Refers to. A new name, an edited formula and a deletion are one undo step each; a rename rewrites every
+  formula that uses the name, also where a sheet's own name of the same spelling hides the workbook's.
+- New API: `getDefinedNames`, `setDefinedName`, `deleteDefinedNames`, types `SheetDefinedName`, `NameRefusal`.
+
+### Sheet: Page Setup
+
+- Page Layout (new ribbon tab), File › Page Setup and Format › Page layout: Margins (Normal, Wide, Narrow, Custom),
+  Orientation, Size, Print Area (set from the selection, or clear), Print Titles, and print Gridlines and Headings.
+- The Page Setup dialog, as Excel's: Page (orientation, adjust to a percentage or fit to pages wide by tall, paper size,
+  first page number), Margins (in cm, or inches in English, and center on page), Header/Footer (left, center and right
+  sections of each, with `&P`, `&N`, `&D`, `&T`, `&F` and `&A`) and Sheet (print area, rows and columns to repeat, print
+  options, page order). Print and PDF follow what it saves. One undo step; what the dialog does not show is kept.
+- New API: `getPageSetup`, `setPageSetup`, types `SheetPageSetup`, `PageSetupRefusal`.
+
+### Sheet: insert and delete rows, columns and cells
+
+- Home › Cells › Insert and Delete, the Insert menu, the grid's context menu and Ctrl+Shift+= / Ctrl+- insert or delete cells
+  (shifting right or down, left or up), whole rows or whole columns, as Excel: formulas in every sheet, defined names, formats,
+  sizes, hidden lines, merges, conditional formats, data validations, hyperlinks and the autofilter follow; references to
+  deleted cells become `#REF!`. One undo step. New API: `insertCells`, `deleteCells`, `selectionLines`, type `LinesRefusal`.
+- Refused, with a message and nothing changed, where the editor cannot move something yet: tables, pivot tables and their
+  source ranges, comments, drawings and charts in the moving area, charts reading the sheet, multi-cell arrays or merges cut
+  by the change, data tables, and column changes across a filter with criteria.
+
+### Sheet: sort, filter and remove duplicates
+
+- Data (new ribbon tab and menu) and Home › Editing › Sort & Filter: Sort A to Z / Z to A by the active column, Custom sort
+  (up to three levels, "My data has headers"), Filter (Ctrl+Shift+L) with a menu on each arrow (sort, clear, search, value
+  list with Select All and Blanks), Clear, Reapply and Remove Duplicates, as Excel: numbers, then text ignoring case, then
+  logicals and errors, blanks last; formulas follow their rows; filtered rows are hidden and the criteria saved in the file.
+  One undo step each. New API: `sort`, `sortQuick`, `removeDuplicates`, `currentRegion`, `toggleFilter`, `filterRange`,
+  `filterItems`, `setFilter`, `setFilterExcept`, `clearFilters`, `reapplyFilter`, `sortFilterColumn`, `cellText`, event `us-filter-menu`, types
+  `SortRefusal`, `SheetRange`, `SheetFilterItems`.
+- Refused, with a message and nothing changed: merges, CSE arrays, data tables and spilling formulas in the range, tables or
+  pivot tables overlapping it, comments and multi-cell links in it, and Remove Duplicates over hidden rows. Filter criteria other than value lists (dates, custom,
+  top 10, colors) are kept as they were.
+
+
+### Sheet: text orientation
+
+- Home › Alignment › Orientation turns the text: angle counterclockwise or clockwise, vertical text, rotate up or down,
+  each a toggle as in Excel, and Format Cells › Alignment takes any angle from -90 to 90 degrees or vertical text.
+- The row's height grows to hold turned text, as it does for wrapped text.
+- `setAlignment({ rotation })` writes `textRotation`; `getCellFormat().rotation` reads it.
+- Fixed: two styles that differed only in their text rotation could be merged into one when a format was applied.
+
+### Sheet: Paste Special and Format Painter
+
+- Home › Paste › Paste Special (Ctrl+Alt+V, also in the Edit and context menus) pastes the last Copy as all, formulas,
+  values, formats, validation, all except borders, column widths, or formulas or values with number formats; with add,
+  subtract, multiply or divide; with Skip blanks and Transpose; Paste Link writes formulas to the copied cells. A
+  selection holding several copies is filled with them. One undo step each.
+- Home › Clipboard › Format Painter: one press paints the next selection, two quick presses keep painting until Escape.
+- API: `pasteSpecial`, `pasteLink`, `getClipState`, `formatPainter`, `cancelFormatPainter`, `formatPainterMode` and the
+  `us-painter` event.
+
+### Sheet: data validation
+
+- Data › Data Tools › Data Validation: the dialog with Settings (any value, whole number, decimal, list, date, time, text
+  length or a custom formula, the eight comparisons, Ignore blank, In-cell dropdown), Input Message and Error Alert (Stop,
+  Warning, Information), and Clear All. A list cell shows its arrow beside it when selected; click it or press Alt+Down to
+  pick an item (typed lists, ranges, other sheets and names). A value typed against the rule opens Excel's alert under the
+  editor, and the input message shows beside the selected cell. Validations follow the existing file's rules and the save
+  keeps the others in place. One undo step. New API: `getValidationState`, `setValidation`, `clearValidation`,
+  `validationList`, `validationPrompt`, types `SheetValidation`, `ValidationState`, `ValidationRefusal`, `ValidationKind`,
+  `ValidationOperator`, `ValidationErrorStyle`, `ValidationAlert`.
+
+### Sheet: full borders
+
+- Format Cells has a Border tab (also Home › Font › Borders › More Borders): 13 line styles, any color, the None, Outline and
+  Inside presets, a button per edge including the lines inside the selection and both diagonals, and a preview that shows
+  mixed edges. The Borders menu adds Excel's other presets (bottom double, thick bottom, top and bottom, top and thick bottom,
+  top and double bottom) and Line Color, which the border buttons then draw with. Diagonal borders are now saved. One undo
+  step. New API: `setBorderEdges`, `getBorderState`, `BORDER_LINE_STYLES`, `BORDER_EDGE_KEYS`, types `BorderPen`,
+  `BorderEdges`, `BorderState`, `BorderLineStyle`, `BorderEdgeKey`.
+
+### Sheet: fill handle
+
+- The fill handle on the selection's corner: drag it down, up, right or left to copy the cells or continue their series, as
+  Excel: numbers (one is copied, two or more follow their trend), dates by day or by month, times by hour, month and weekday
+  names in English, Portuguese and Spanish (case kept) and text ending in a number (`Item 9` → `Item 10`); formulas are
+  copied with their references shifted. Ctrl at release swaps series and copy; a double click fills down beside the data.
+  One undo step. New API: `autoFill`, `autoFillDown`, type `FillRefusal`.
+
+### Sheet: rename, delete, move, hide and color sheet tabs
+
+- Double-click a tab to rename it; right-click for Insert, Delete, Rename, Move, Tab Color, Hide and Unhide (also in Home ›
+  Cells › Format and the Format menu), as Excel: a rename rewrites formulas in every sheet, defined names, validations,
+  conditional formats, links, charts and pivot sources; a delete asks first, turns references to the sheet into `#REF!` and
+  removes its drawings, tables and comments. Hidden sheets have no tab and Ctrl+PageUp/PageDown skip them. Not undoable, as in
+  Excel. New API: `getSheetStates`, `getTabColors`, `renameSheet`, `deleteSheet`, `moveSheet`, `setSheetHidden`,
+  `setTabColor`, types `SheetVisibility`, `SheetTabResult`.
+- Refused, with a message and nothing changed: invalid or taken names, hiding or deleting the last visible sheet, deleting a
+  sheet a pivot table reads, and any of them when the workbook structure is protected.
 
 ## 0.11.0 — 2026-12-14
 

@@ -125,7 +125,7 @@ describe('barra compacta (padrão)', () => {
     await settle();
     expect(top().querySelector('.uo-compact')).not.toBeNull();
     expect(top().querySelector('.uo-titlebar.uo-stacked')).not.toBeNull();
-    expect(menus()).toEqual(['file', 'edit', 'view', 'insert', 'format', 'tools', 'help']);
+    expect(menus()).toEqual(['file', 'edit', 'view', 'insert', 'format', 'data', 'tools', 'help']);
     expect((top().querySelector<HTMLInputElement>('.uo-title'))!.value).toBe('Book1');
     for (const id of ['undo', 'redo', 'print', 'bold', 'italic', 'strike', 'decimal:inc', 'wrap']) expect(button(id), id).not.toBeNull();
     expect(top().querySelector('.us-formula')).not.toBeNull();
@@ -186,7 +186,7 @@ describe('barra compacta (padrão)', () => {
     el.use(plugin);
     el.setAttribute('topbar', '');
     await settle();
-    expect(menus()).toEqual(['file', 'edit', 'view', 'insert', 'format', 'tools', 'acme-menu', 'help']);
+    expect(menus()).toEqual(['file', 'edit', 'view', 'insert', 'format', 'data', 'tools', 'acme-menu', 'help']);
     button('acme:hello')!.click();
     expect(run).toHaveBeenCalledTimes(1);
     expect(el.pluginIds()).toEqual(['acme']);
@@ -237,7 +237,7 @@ describe('ribbon e barra inferior', () => {
     el.setAttribute('topbar', '');
     await settle();
     expect(top().querySelector('.uo-ribbon')).not.toBeNull();
-    expect(tabs()).toEqual(['file', 'home', 'insert', 'formulas', 'view', 'help']);
+    expect(tabs()).toEqual(['file', 'home', 'insert', 'pageLayout', 'formulas', 'data', 'review', 'view', 'help']);
     const groups = [...top().querySelectorAll<HTMLElement>('.uo-rpanel[data-tab="home"] .uo-rgroup, .uo-rgroup')].map((g) => g.dataset['g']);
     for (const g of ['clipboard', 'font', 'alignment', 'number', 'cells', 'editing']) expect(groups).toContain(g);
   });

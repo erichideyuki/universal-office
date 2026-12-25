@@ -192,6 +192,9 @@ sheet/cells/cell-cf	p1:fills=0.28 p1:pictures=20 p1:pictures-lost=20
 sheet/cells/cell-edges	p2:edge-look=0.01 p2:edges=0.01
 sheet/cells/cell-gradient	p1:fills=0.77 p1:pictures=3 p1:pictures-lost=3
 sheet/cells/cell-rich	p1:far=0.84 p1:moved=2.24
+sheet/cells/cell-turned-auto	p1:far=6.65 p1:moved=103.26
+sheet/cells/cell-turned-auto-80	p1:far=4.85 p1:moved=81.8
+sheet/cells/cell-turned-wrap	p1:extra=1 p1:far=32.81 p1:lost=3 p1:moved=47.13
 sheet/edit	documents=34
 sheet/find	documents=12
 sheet/open	documents=31

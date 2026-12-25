@@ -144,6 +144,21 @@ impl Session {
             && uo_numfmt::builtin_format_code(0, self.format.as_ref().unwrap_or_else(|| uo_numfmt::pt_br())).is_none_or(|c| c == "General")
     }
 
+    /// The number-format category typing in (`col`, `row`) reads the text with (`parse_entry`'s `current`).
+    pub(crate) fn entry_category(&self, vi: usize, col: u32, row: u32) -> FmtCategory {
+        self.xf_category(self.xf_at(vi, col, row))
+    }
+
+    /// The number-format category of an xf (General without building the code).
+    pub(crate) fn xf_category(&self, xf: f64) -> FmtCategory {
+        if self.general_xf(xf) {
+            FmtCategory::General
+        } else {
+            let (_, code) = format_of(&self.book.styles, xf, self.format.as_ref());
+            format_category(Some(&code))
+        }
+    }
+
     /// The cell exists in the model.
     pub(crate) fn cell_exists(&self, vi: usize, col: u32, row: u32) -> bool {
         col >= 1 && row >= 1 && self.book.store.get(self.ix(vi), row - 1, col - 1).is_some()
@@ -306,6 +321,10 @@ impl Session {
         }
         let ix = self.ix(vi);
         let (r0, c0) = (row - 1, col - 1);
+        // a protected sheet hides the formula of a Hidden cell
+        if self.has_formula_cell(vi, col, row) && self.formula_hidden(vi, col, row) {
+            return BarText::default();
+        }
         if (self.has_formula_cell(vi, col, row) || self.has_arrays(vi) || self.book.engine.is_some())
             && self.ensure_engine().is_ok()
             && let Some(e) = self.book.engine.as_ref()
@@ -438,12 +457,7 @@ impl Session {
         }
         let existed = self.cell_exists(vi, col, row);
         let xf = self.xf_at(vi, col, row);
-        let current = if self.general_xf(xf) {
-            FmtCategory::General
-        } else {
-            let (_, code) = format_of(&self.book.styles, xf, self.format.as_ref());
-            format_category(Some(&code))
-        };
+        let current = self.xf_category(xf);
         let fast = if current == FmtCategory::General { plain_int_entry(text) } else { None };
         let entry = if text.is_empty() {
             // `parseEntry` clears an empty text before reading anything else

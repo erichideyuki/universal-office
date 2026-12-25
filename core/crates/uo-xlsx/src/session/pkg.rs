@@ -10,7 +10,7 @@ fn esc(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
-fn opts() -> OpenOptions {
+pub(super) fn opts() -> OpenOptions {
     OpenOptions { case_fold: CaseFold::Ascii, ..OpenOptions::default() }
 }
 

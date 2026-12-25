@@ -18,7 +18,7 @@ use super::geometry::{MergeIndex, MergeRect, Runs, SheetGrid};
 use super::measure::{FontEnv, FontRequest, MeasureTable};
 use super::metrics::row_pt_to_px;
 use super::style::{FitFacts, HAlign, StyleTable, VAlign};
-use super::text::{CellKind, FontMetrics, autofit_wrap_width_px, wrap_lines};
+use super::text::{CellKind, FontMetrics, autofit_wrap_width_px, text_width, wrap_lines};
 use crate::book::Book;
 use crate::read::model::{Font, Styles};
 use crate::read::sst::RunPropsTable;
@@ -29,6 +29,9 @@ use uo_calc::store::{
     CHUNK_ROWS, CellKind as LaneKind, InlineExtra, Kinds, Payload, RawCell, RichRun, RowMeta, Store, StyleLane, ValueTag,
 };
 use uo_jsnum::conv::to_uint32;
+
+/// The tallest row of Excel (px): 409.5 pt.
+const MAX_ROW_PX: i32 = 546;
 
 /// Rows per fold block (a multiple of the chunk height).
 const BLOCK: u32 = 64 * CHUNK_ROWS;
@@ -70,11 +73,21 @@ struct Acc {
     maxpx: Vec<i32>,
     pdesc: Vec<i32>,
     known: Vec<bool>,
+    /// The turned texts: they share no baseline with the rest of the row.
+    turned: Vec<i32>,
 }
 
 impl Acc {
     fn new(n: usize) -> Self {
-        Acc { present: vec![false; n], above: vec![0; n], below: vec![0; n], maxpx: vec![0; n], pdesc: vec![0; n], known: vec![true; n] }
+        Acc {
+            present: vec![false; n],
+            above: vec![0; n],
+            below: vec![0; n],
+            maxpx: vec![0; n],
+            pdesc: vec![0; n],
+            known: vec![true; n],
+            turned: vec![0; n],
+        }
     }
 
     fn reset(&mut self, n: usize) {
@@ -84,6 +97,7 @@ impl Acc {
         self.maxpx[..n].fill(0);
         self.pdesc[..n].fill(0);
         self.known[..n].fill(true);
+        self.turned[..n].fill(0);
     }
 
     #[inline]
@@ -120,6 +134,8 @@ struct Shared<'a> {
     zero_height: bool,
     /// `SheetRules::ts_fit_wrap_only`.
     wrap_only: bool,
+    /// Turned text grows its row ([`crate::rules::SheetRules::ts_fit_ignores_rotation`] off).
+    fit_turned: bool,
 }
 
 /// A cell to fit: a live one of the store or a shadowed duplicate of the file order.
@@ -132,6 +148,7 @@ enum Src<'a> {
 /// Shared strings the sheet references are decoded here (rich runs and wrapped text need them).
 pub fn fit_row_heights(book: &mut Book, sheet: usize, styles: &StyleTable, grid: &SheetGrid, env: &mut FitEnv<'_>) -> RowFit {
     let ix = SheetIx(u32::try_from(sheet).unwrap_or(u32::MAX));
+    let fit_turned = !book.rules.ts_fit_ignores_rotation;
     preload_shared_strings(book, ix);
     let mut out = RowFit::default();
     let Some(ws) = book.sheets.get(sheet).and_then(Option::as_ref) else { return out };
@@ -200,6 +217,7 @@ pub fn fit_row_heights(book: &mut Book, sheet: usize, styles: &StyleTable, grid:
         loose_ht,
         zero_height: sfp.is_some_and(|s| s.zero_height),
         wrap_only: book.rules.ts_fit_wrap_only,
+        fit_turned,
     };
     let mut scratch: Vec<u16> = Vec::new();
     let mut wrap_buf: Vec<(u32, u32)> = Vec::new();
@@ -281,6 +299,7 @@ pub fn fit_row_heights(book: &mut Book, sheet: usize, styles: &StyleTable, grid:
                     && (*s != 0 || !any_row_style)
                     && simple_kinds
                     && !styles.xf(if *s == 0 { 0.0 } else { f64::from(*s - 1) }).wrap
+                    && (!fit_turned || styles.xf(if *s == 0 { 0.0 } else { f64::from(*s - 1) }).rotation == 0.0)
                 {
                     let f = styles.fit_of(if *s == 0 { 0.0 } else { f64::from(*s - 1) });
                     for i in 0..chunk.len() {
@@ -371,6 +390,22 @@ fn rich_runs<'s>(x: &Shared<'s>, src: &Src<'s>, row: u32, col0: u32) -> Option<&
     }
 }
 
+/// The value of the cell as its text is drawn.
+fn read_input<'a>(
+    x: &Shared<'a>,
+    src: &'a Src<'a>,
+    row: u32,
+    col0: u32,
+    code: &'a super::style::ResolvedXf,
+    ctx: &CellCtx<'a>,
+    scratch: &'a mut Vec<u16>,
+) -> CellRead<'a> {
+    match src {
+        Src::Live(cell) => text_input(x.store, x.ix, row, col0, *cell, &code.code16, ctx, scratch),
+        Src::Shadow(fc) => file_text_input(x.store, fc, &code.code16, ctx, scratch),
+    }
+}
+
 /// One cell's contribution to its row: the font's line, rich runs, wrapped text.
 #[allow(clippy::too_many_arguments)]
 fn apply_cell(
@@ -391,9 +426,30 @@ fn apply_cell(
     // `xfs[c.style ?? row.style ?? 0]`
     let xf_ix = own.or_else(|| meta.and_then(|m| m.style)).unwrap_or(0.0);
     let f = styles.fit_of(xf_ix);
+    let xf = styles.xf(xf_ix);
+    let col1 = col0.saturating_add(1);
+    let code_xf = styles.xf(own.unwrap_or(0.0));
+    let ctx = env.ctx;
+    let font = f.font_ix.and_then(|k| x.book_styles.fonts.get(k as usize));
+    // turned text, as the paint draws it (text only, one line, wrapped or not): the height of its turned box, without the
+    // line and the descent of its font (Excel: a letter in 18 pt turned up leaves the row at one line of the Normal font)
+    if x.fit_turned
+        && xf.rotation != 0.0
+        && x.wrap_merges.at(col1, row + 1).is_none()
+        && let CellRead::Input(inp) = read_input(x, &src, row, col0, code_xf, &ctx, scratch)
+        && inp.kind == CellKind::Text
+    {
+        let text = display_text(&inp);
+        if !text.is_empty() {
+            out.wrap_fit = true;
+            let fid = env.fonts.font(&font_request(font, styles), env.env);
+            let metrics = env.fonts.metrics(fid);
+            acc.turned[l] = acc.turned[l].max(rotated_height_px(&metrics, &text, xf.rotation, f.px));
+            return;
+        }
+    }
     acc.add(l, f.px, f.desc);
     acc.pdesc[l] = acc.pdesc[l].max(f.paint_desc);
-    let font = f.font_ix.and_then(|k| x.book_styles.fonts.get(k as usize));
     if let Some(runs) = rich_runs(x, &src, row, col0) {
         for r in runs {
             let p = r.props.and_then(|id| x.run_props.get(id));
@@ -405,23 +461,15 @@ fn apply_cell(
             acc.add(l, rf.px, rf.desc);
         }
     }
-    let xf = styles.xf(xf_ix);
     // a justified or distributed text goes on several lines too (Excel; `sheet/cells/cell-align` of the conformance corpus)
     let justified = matches!(xf.align, HAlign::Justify | HAlign::Distributed) || matches!(xf.valign, VAlign::Justify | VAlign::Distributed);
     if !xf.wrap && (!justified || x.wrap_only) {
         return;
     }
-    let col1 = col0.saturating_add(1);
     if x.wrap_merges.at(col1, row + 1).is_some() {
         return;
     }
-    let code_xf = styles.xf(own.unwrap_or(0.0));
-    let ctx = env.ctx;
-    let read = match &src {
-        Src::Live(cell) => text_input(x.store, x.ix, row, col0, *cell, &code_xf.code16, &ctx, scratch),
-        Src::Shadow(fc) => file_text_input(x.store, fc, &code_xf.code16, &ctx, scratch),
-    };
-    let CellRead::Input(inp) = read else { return };
+    let CellRead::Input(inp) = read_input(x, &src, row, col0, code_xf, &ctx, scratch) else { return };
     let text = display_text(&inp);
     if text.is_empty() || (!xf.wrap && inp.kind == CellKind::Number) {
         return;
@@ -492,6 +540,33 @@ fn apply_cell(
     acc.add(l, lines.saturating_mul(f.px), f.desc);
 }
 
+/// The height (px) Excel gives a row for a one-line text turned by `textRotation`. `255` (vertical text): its code points
+/// stacked, a line each, and 2 px. Otherwise (`1..=90` counterclockwise, `91..=180` clockwise) the width and the line height
+/// projected on the vertical and a margin that grows with the font, wider straight up or down. Never over 409.5 pt.
+///
+/// Fitted to 312 rows of Excel 365 (Calibri and Arial, 8 to 36 pt, 1 to 359 characters): the vertical text is exact, the
+/// others 2 px off on average, since Excel measures turned text without the whole-pixel widths of the straight one. The cell's
+/// font only (rich runs in other sizes are not measured).
+fn rotated_height_px<M: FontMetrics + ?Sized>(m: &M, text: &[u16], rotation: f64, line_px: i32) -> i32 {
+    if rotation == 255.0 {
+        let n = char::decode_utf16(text.iter().copied()).count();
+        return i32::try_from(n).unwrap_or(i32::MAX).saturating_mul(line_px).saturating_add(2).min(MAX_ROW_PX);
+    }
+    let deg = if rotation <= 90.0 { rotation } else { rotation - 90.0 };
+    let rad = deg * std::f64::consts::PI / 180.0;
+    let w = text_width(m, text, f64::INFINITY);
+    let ppem = f64::from(m.ppem());
+    let h = if deg == 90.0 {
+        w * 1.025 + 4.0 + ppem / 4.0
+    } else {
+        w * uo_jsnum::math::abs(uo_jsnum::math::sin(rad)) + f64::from(line_px) * uo_jsnum::math::abs(uo_jsnum::math::cos(rad)) + ppem / 5.0
+    };
+    // a whole pixel (`as` saturates)
+    #[allow(clippy::cast_possible_truncation)]
+    let px = uo_jsnum::math::round(h) as i32;
+    px.min(MAX_ROW_PX)
+}
+
 /// The height and the paint descent of a finished row.
 fn finish_row(x: &Shared<'_>, out: &mut RowFit, acc: &Acc, l: usize, row: u32, meta: Option<&RowMeta>) {
     let styles = x.styles;
@@ -532,7 +607,7 @@ fn finish_row(x: &Shared<'_>, out: &mut RowFit, acc: &Acc, l: usize, row: u32, m
                 }
             }
         }
-        let mut h = if k { a + b } else { m };
+        let mut h = (if k { a + b } else { m }).max(acc.turned[l]);
         // thick borders flagged on the row: +1 px each (measured)
         if meta.is_some_and(|m| m.flags & RowMeta::THICK_TOP != 0) {
             h += 1;

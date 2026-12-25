@@ -255,7 +255,7 @@ pub struct Fill {
 }
 
 /// One border edge.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct BorderEdge {
     /// `style`.
     pub style: String,
@@ -358,6 +358,10 @@ pub struct CellXf {
     pub reading_order: Option<f64>,
     /// `justifyLastLine`.
     pub justify_last_line: bool,
+    /// `<protection locked="0">`: the cell can be edited while its sheet is protected (cells are locked by default).
+    pub unlocked: bool,
+    /// `<protection hidden="1">`: the formula is hidden from the formula bar while the sheet is protected.
+    pub hidden: bool,
 }
 
 /// `<dxf>`.

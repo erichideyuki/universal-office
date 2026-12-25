@@ -154,6 +154,8 @@ pub struct UndoEntry {
     /// Bytes this entry holds (the byte cap's measure: the heap it owns).
     pub bytes: usize,
     pub(crate) sheets: Vec<SheetStep>,
+    /// The XML of the workbook the step changed besides the cells (insert/delete of lines).
+    pub(crate) extra: Option<Box<super::lines::BookStep>>,
 }
 
 impl UndoEntry {
@@ -178,7 +180,8 @@ impl UndoEntry {
     fn measure(&mut self) {
         self.bytes = std::mem::size_of::<UndoEntry>()
             + self.sheets.capacity() * std::mem::size_of::<SheetStep>()
-            + self.sheets.iter().map(|s| s.heap_bytes() - std::mem::size_of::<SheetStep>()).sum::<usize>();
+            + self.sheets.iter().map(|s| s.heap_bytes() - std::mem::size_of::<SheetStep>()).sum::<usize>()
+            + self.extra.as_ref().map_or(0, |x| x.heap_bytes());
     }
 }
 
@@ -330,6 +333,13 @@ impl Session {
         // the redo of a clear under Excel's rule clears the whole arrays of its range again (`SheetRules::ts_clear_refuses_arrays`)
         let clear = after && matches!(e.label, "clearAll" | "clearContents") && !self.opts.rules.ts_clear_refuses_arrays;
         self.clear_scope = clear.then_some(e.sel.range);
+        // an insert or delete moves whole arrays: its cells are emptied first (arrays whole, the sheet in scope) and
+        // written after, as the change itself did
+        let lines = matches!(e.label, "insertRows" | "insertCols" | "deleteRows" | "deleteCols" | "insertCells" | "deleteCells")
+            && !self.opts.rules.ts_undo_reenters_text;
+        if lines {
+            self.clear_scope = Some(super::Rect { c1: 1, r1: 1, c2: super::MAX_COLS, r2: super::MAX_ROWS });
+        }
         let mut fit = Vec::new();
         for s in &e.sheets {
             let vi = s.sheet;
@@ -340,6 +350,12 @@ impl Session {
                 self.restore_struct(vi, st);
             }
             if let Some(cells) = &s.cells {
+                if lines {
+                    let mut cur = cells.cursor(after);
+                    while let Some(c) = cur.next() {
+                        self.restore_stored(vi, c.col, c.row, &[]);
+                    }
+                }
                 let mut cur = cells.cursor(after);
                 while let Some(c) = cur.next() {
                     self.restore_cell(vi, c);
@@ -358,6 +374,9 @@ impl Session {
         }
         self.clear_scope = None;
         self.end_batch(batch);
+        if let Some(x) = &e.extra {
+            self.apply_book_step(x, after);
+        }
         for vi in fit {
             self.fit_rows(vi);
         }
@@ -395,7 +414,12 @@ impl Session {
 
     /// `pushUndo(label, before, after)`.
     pub(crate) fn push_undo(&mut self, label: &'static str, sheets: Vec<SheetStep>) {
-        let mut e = UndoEntry { label, sel: self.sel, bytes: 0, sheets };
+        self.push_undo_with(label, sheets, None);
+    }
+
+    /// `pushUndo` of a step that also changed the workbook's XML.
+    pub(crate) fn push_undo_with(&mut self, label: &'static str, sheets: Vec<SheetStep>, extra: Option<Box<super::lines::BookStep>>) {
+        let mut e = UndoEntry { label, sel: self.sel, bytes: 0, sheets, extra };
         e.measure();
         self.history_bytes += e.bytes;
         self.undo.push_back(e);

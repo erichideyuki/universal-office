@@ -80,6 +80,9 @@ pub struct AlignChange {
     pub wrap_text: Option<bool>,
     /// Indent.
     pub indent: Option<f64>,
+    /// `textRotation`: 0 none, `1..=90` degrees counterclockwise, `91..=180` 1 to 90 degrees clockwise, 255 vertical
+    /// text (anything else counts as 0).
+    pub rotation: Option<f64>,
 }
 
 /// `StyleChange`: what the bars apply to a cell. `fill: Some(None)` = no fill; `border: Some(None)` = no borders
@@ -98,6 +101,17 @@ pub struct StyleChange {
     pub border: Option<Option<Border>>,
     /// Alignment.
     pub align: Option<AlignChange>,
+    /// Protection (Format Cells > Protection): `locked`, `hidden`.
+    pub protection: Option<ProtectionChange>,
+}
+
+/// The Protection tab of Format Cells; `None` keeps the cell's value.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct ProtectionChange {
+    /// Locked.
+    pub locked: Option<bool>,
+    /// Hidden (the formula).
+    pub hidden: Option<bool>,
 }
 
 #[derive(Clone, Debug)]
@@ -143,6 +157,9 @@ fn same_xf(a: &PoolXf, b: &PoolXf) -> bool {
         && a.xf.vertical == b.xf.vertical
         && a.xf.wrap_text == b.xf.wrap_text
         && a.xf.indent == b.xf.indent
+        && a.xf.text_rotation == b.xf.text_rotation
+        && a.xf.unlocked == b.xf.unlocked
+        && a.xf.hidden == b.xf.hidden
 }
 
 fn same_font(a: &Font, b: &Font) -> bool {
@@ -305,6 +322,18 @@ impl XfPool {
             if let Some(i) = a.indent {
                 rec.xf.indent = if i > 0.0 { Some(i) } else { None };
             }
+            if let Some(r) = a.rotation {
+                let valid = r == 255.0 || ((1.0..=180.0).contains(&r) && r == uo_jsnum::math::floor(r));
+                rec.xf.text_rotation = valid.then_some(r);
+            }
+        }
+        if let Some(pc) = change.protection {
+            if let Some(l) = pc.locked {
+                rec.xf.unlocked = !l;
+            }
+            if let Some(h) = pc.hidden {
+                rec.xf.hidden = h;
+            }
         }
         if rec.xf.font_id != src.xf.font_id {
             rec.xf.apply_font = true;
@@ -318,7 +347,30 @@ impl XfPool {
         if change.align.is_some() {
             rec.xf.apply_alignment = true;
         }
-        if same_xf(&rec, &src) {
+        self.intern(styles, from, &src, rec)
+    }
+
+    /// The xf equal to `from` with the number format (`num_fmt`) and/or the border (`border`) of `other` (Paste
+    /// Special's Formulas/Values and number formats, All except borders).
+    pub fn graft(&mut self, styles: &mut Styles, from: usize, other: usize, num_fmt: bool, border: bool) -> usize {
+        let src = self.xf_at(styles, from).or_else(|| self.xf_at(styles, 0)).unwrap_or_default();
+        let o = self.xf_at(styles, other).or_else(|| self.xf_at(styles, 0)).unwrap_or_default();
+        let mut rec = src.clone();
+        if num_fmt {
+            rec.xf.num_fmt_id = o.xf.num_fmt_id;
+            rec.xf.apply_number_format = o.xf.apply_number_format;
+        }
+        if border {
+            rec.xf.border_id = o.xf.border_id;
+            rec.xf.apply_border = o.xf.apply_border;
+        }
+        self.intern(styles, from, &src, rec)
+    }
+
+    /// `rec` (derived from `from`, whose record is `src`) as an xf index: `from` itself, one already derived, the
+    /// file's origin, or a new one.
+    fn intern(&mut self, styles: &mut Styles, from: usize, src: &PoolXf, rec: PoolXf) -> usize {
+        if same_xf(&rec, src) {
             return from;
         }
         let origin = if from >= self.base { self.added.get(from - self.base).map_or(from, |a| a.src) } else { from };
@@ -428,6 +480,8 @@ impl XfPool {
             top: edge(&b.top),
             bottom: edge(&b.bottom),
             diagonal: edge(&b.diagonal),
+            diagonal_up: b.diagonal_up,
+            diagonal_down: b.diagonal_down,
             ..Border::default()
         };
         styles.borders.push(nb.clone());
@@ -689,8 +743,14 @@ fn border_xml(b: &Border, p: &str) -> String {
         Some(e) if !e.style.is_empty() => format!("<{p}{k} style=\"{}\"><{p}color rgb=\"{}\"/></{p}{k}>", e.style, argb(&e.color)),
         _ => format!("<{p}{k}/>"),
     };
+    let diag = match (b.diagonal_up, b.diagonal_down) {
+        (true, true) => " diagonalUp=\"1\" diagonalDown=\"1\"",
+        (true, false) => " diagonalUp=\"1\"",
+        (false, true) => " diagonalDown=\"1\"",
+        (false, false) => "",
+    };
     format!(
-        "<{p}border>{}{}{}{}{}</{p}border>",
+        "<{p}border{diag}>{}{}{}{}{}</{p}border>",
         edge("left", &b.left),
         edge("right", &b.right),
         edge("top", &b.top),
@@ -763,7 +823,8 @@ fn rewrite_xf(xml: &str, src: Option<&CellXf>, x: &PoolXf, p: &str) -> Result<St
     let align_changed = s.horizontal != xf.horizontal
         || s.vertical != xf.vertical
         || s.wrap_text != xf.wrap_text
-        || s.indent.unwrap_or(0.0) != xf.indent.unwrap_or(0.0);
+        || s.indent.unwrap_or(0.0) != xf.indent.unwrap_or(0.0)
+        || s.text_rotation.unwrap_or(0.0) != xf.text_rotation.unwrap_or(0.0);
     if align_changed {
         open = set_attr(&open, "applyAlignment", Some("1"))?;
         let al = alignment_xml(xf, p);
@@ -783,6 +844,35 @@ fn rewrite_xf(xml: &str, src: Option<&CellXf>, x: &PoolXf, p: &str) -> Result<St
         // `<alignment>` is the first child of CT_Xf
         body = format!("{al}{body}");
         rest = if body.is_empty() { "/>".to_owned() } else { format!(">{body}</{p}xf>") };
+    }
+    if s.unlocked != xf.unlocked || s.hidden != xf.hidden {
+        open = set_attr(&open, "applyProtection", Some("1"))?;
+        let mut body = if rest.starts_with("/>") {
+            String::new()
+        } else {
+            let r1 = &rest[1..];
+            match Rx::new(&format!(r"</{p}xf>$"))?.find(r1, 0) {
+                Some(m) => format!("{}{}", &r1[..m.start()], &r1[m.end()..]),
+                None => r1.to_owned(),
+            }
+        };
+        if let Some(m) = Rx::new(&format!(r"<{p}protection\b[^>]*?(?:/>|>[\s\S]*?</{p}protection>)"))?.find(&body, 0) {
+            body = format!("{}{}", &body[..m.start()], &body[m.end()..]);
+        }
+        let mut pr = String::new();
+        if xf.unlocked {
+            pr.push_str(" locked=\"0\"");
+        }
+        if xf.hidden {
+            pr.push_str(" hidden=\"1\"");
+        }
+        // CT_Xf: alignment, protection, extLst
+        let at = match Rx::new(&format!(r"</{p}alignment>|<{p}alignment\b[^>]*?/>"))?.find(&body, 0) {
+            Some(m) => m.end(),
+            None => 0,
+        };
+        body = format!("{}<{p}protection{pr}/>{}", &body[..at], &body[at..]);
+        rest = format!(">{body}</{p}xf>");
     }
     Ok(format!("{open}{rest}"))
 }

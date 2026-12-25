@@ -70,6 +70,11 @@ pub struct SheetRules {
     /// The automatic height of a row: the TS wraps only the texts with `wrapText`, with the cell's font. Excel also those
     /// justified or distributed, narrower by their indent, and a rich text with the font of each run (`sheet/cells`).
     pub ts_fit_wrap_only: bool,
+    /// Row auto-fit of turned text (`textRotation`): the TS fits a row to its fonts only, so turned text is clipped to a
+    /// one-line row; Excel grows the row to the turned box (`grid::fit::rotated_height_px`, measured).
+    pub ts_fit_ignores_rotation: bool,
+    /// The selection has no fill handle on its corner (the 0.9 editor could not drag it).
+    pub ts_no_fill_handle: bool,
 }
 
 impl SheetRules {
@@ -90,6 +95,8 @@ impl SheetRules {
             ts_fill_retypes: true,
             ts_last_clr: true,
             ts_fit_wrap_only: true,
+            ts_fit_ignores_rotation: true,
+            ts_no_fill_handle: true,
         }
     }
 

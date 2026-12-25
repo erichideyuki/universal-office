@@ -1272,7 +1272,7 @@ Run: `node core/crates/uo-xlsx/js/capture-edit.mjs` (3.2 s; `--only <substring o
 
 ### What the element does NOT have (so C5b does not port it)
 
-The TS element has no: insert/delete rows, columns or cells; sort; filter UI (the autofilter/table layer is read and painted only); series fill and the fill handle
+The TS element has no (insert/delete rows, columns and cells, sort and the filter UI were added natively later, see "Insert and delete rows, columns and cells" and "Sort, Remove Duplicates and the AutoFilter" below): insert/delete rows, columns or cells; sort; filter UI (the autofilter/table layer is read and painted only); series fill and the fill handle
 (Fill Down/Right only); delete, rename, move or copy of a sheet (only `addSheet` at the end); defined-name editing (`updateDefinedNames` is a `sheet-core` library
 function the host calls, `save-calc.ts:190`; the element never does); conditional-format, table, validation, comment, hyperlink or chart editing; page setup; outline
 groups; paste-special other than values. They are absent from the inventory and from the capture; a backlog item, not part of the port.
@@ -1931,9 +1931,336 @@ ghost }`, the editor `begin_edit(col, row, initial, keep_current)` / `set_editor
 count`, `freeze_panes(cols?, rows?)`, `set_show_gridlines`, `set_column_width(chars, cols?)`, `set_row_height(pt, rows?)`,
 `resize_drag(cols, index, px)`, `autofit_columns`, `autofit_rows`, `set_hidden(cols, hidden)`, `column_width`, `row_height_pt`,
 `auto_sum(fn) -> AutoSum`, `insert_function(name)`, `function_names()`, `recalculate()`, `add_sheet(name?) -> name`, `new_workbook()`,
+`insert_lines(cols)`, `delete_lines(cols)`, `insert_cells(right)`, `delete_cells(left)` (each `Result<(), LinesRefusal>`),
+`current_region()`, `guess_header(rect)`, `sort(range?, keys, header)`, `remove_duplicates(range?, cols, header) -> (removed, remaining)`,
+`toggle_auto_filter() -> on`, `auto_filter_range()`, `filter_items(col) -> FilterItems`, `set_column_filter(col, values?, blanks)`,
+`set_column_filter_except(col, excluded, blanks)`,
+`clear_filters()`, `reapply_filter()`, `sort_filter_column(col, descending)` (each `Result<_, SortRefusal>`),
 `undo()`, `redo()`, `can_undo/can_redo`, `undo_label/redo_label`, `undo_entries/redo_entries`, `save() -> bytes`, `is_dirty/set_dirty`,
 `history_bytes`, `clear_caches`. Public state: `book`, `pool`, `styles`, `views` (per sheet the `SheetGrid` the TS `SheetView` is),
 `dirty_sheets`/`merge_dirty`/`view_dirty`, `editing`, `measure`/`measurer`.
+
+### Insert and delete rows, columns and cells (`session/lines.rs`, `save/lines.rs`; added 2026-12-16)
+
+Not a port: the TS element never had it. Rules, as Excel:
+
+- **What moves.** Whole rows/columns (`insert_lines`/`delete_lines`, the selection's rows or columns) or a band of cells
+  (`insert_cells(right)` shifts the selection's rows right / its columns down; `delete_cells(left)` the reverse). Cells, styles,
+  row heights and column widths (runs), hidden lines, merges, and the sheet's XML that names cells move: conditional formats,
+  data validations, their x14 forms, sparklines, hyperlinks, ignored errors, protected ranges, the autoFilter ref, its
+  sortState (shifted once), the dimension. Defined names and formulas in every sheet are rewritten by `uo_calc::shift`.
+- **References.** A reference to a deleted cell becomes `#REF!`; a range loses the deleted lines and is `#REF!` only when all are
+  gone; an insert inside a range grows it; a range that leaves the band of a cell shift stays as written. A conditional format or
+  validation whose first cell is deleted keeps its formula, translated to the new first cell (relative references follow).
+- **Inserted lines** take the format of the line before them (above or left), are never hidden, and the inherited formats stop
+  past 1,048,576 cells (`MAX_INHERITED`) so a huge insert stays cheap.
+- **Arrays.** A multi-cell CSE array that moves whole goes with its cells; one that does not move but reads moved cells is cleared
+  and rewritten (its `clear_scope`), so the store never holds two copies.
+- **Refusals** (`LinesRefusal`, nothing changes and no undo entry): `NoSheet` (a chartsheet), `OffSheet` (cells would be pushed past
+  the last row or column), `Array` (a multi-cell array cut by the change, or any data table on the sheet), `Merge` (a merge cut
+  by a cell shift), `Table` (a table or pivot table in the moving zone, or a pivot cache whose source range is on the sheet in
+  the zone, or reads a defined name on it), `Object` (comments, drawings or chart anchors in the zone, or a chart that reads the
+  sheet), `Filter` (a column change across an autoFilter with criteria). These are things the save cannot yet rewrite.
+- **Undo** holds the cells of the whole moved area (as other entries) plus a `BookStep`: each touched sheet's XML frame and the
+  defined names before and after. Undo and redo of these entries clear the sheet's cells first (whole-sheet `clear_scope`), then
+  write the snapshot.
+- Not adjusted yet: frozen panes, print areas set as sheet XML (the defined name moves), rich-text runs of moved cells (kept as text).
+
+### Sort, Remove Duplicates and the AutoFilter (`session/sort.rs`, `session/filter.rs`; added 2026-12-16)
+
+Not a port: the TS element never had them. Rules, as Excel:
+
+- **Range.** An explicit range, or the current region: the selection when it has several cells, else the block of filled cells
+  around the active cell (grown by filled rows and columns, diagonals included). The header guess: the first row is all text and
+  some column holds a non-text value below it.
+- **Order.** Per key: numbers, then text (locale collation of `uo_text`, case ignored), then logicals, then errors; blanks last
+  in both directions. The sort is stable, so ties keep their order. Only rows move (top to bottom); no case-sensitive or
+  left-to-right option yet.
+- **What moves.** Contents and styles of the range's cells, row by row; formulas are adjusted as if copied to their new row
+  (relative references move with them, absolute ones stay), as Excel does. Hyperlinks of single cells move with their row.
+  When the AutoFilter has criteria and the range meets the filter range, only shown rows are sorted (hidden ones stay in place).
+- **Remove Duplicates.** Rows whose compared columns are equal (case ignored, numbers to 15 digits, errors by kind) after the
+  first are removed (one hash pass); the kept rows are packed up, the freed rows at the bottom are cleared, the links of removed
+  rows dropped. Refused (`hidden`) when a row of the range is hidden, filtered or by hand, as the kept rows would move into it.
+- **AutoFilter.** `toggle_auto_filter` writes `<autoFilter ref="current region"/>` in the sheet frame (or removes it and shows
+  every row). A column's criteria are a value list (`<filters blank="1"><filter val/>…</filters>`); a row passes when the text it
+  displays (number format applied) matches a value, case ignored, or is blank with `blank`. Rows that fail are hidden (row
+  attribute `hidden`), the rest shown. Criteria this editor cannot evaluate (date groups, custom, top 10, dynamic, color, icon)
+  are kept and leave their rows as they were; a new value list for that column replaces them. Clear removes every
+  `<filterColumn>`; Reapply evaluates again. Setting a column, Clear and Reapply first grow the `ref` over the filled rows right
+  below it, as Excel does. The menu lists at most 10,000 values (`truncated`); for such a column the shell sends what was
+  unticked (`set_column_filter_except`) and the list written is every other distinct value. Only the worksheet's own
+  `<autoFilter>` is read and written, never one inside `<customSheetViews>`. The filter arrows are painted from the parsed `auto_filter`, re-read after each change.
+- **Refusals** (`SortRefusal`, nothing changes): `empty` (no data), `merge` (a merge inside the range), `array` (a CSE array,
+  a data table or a dynamic formula that spills over several cells, or a cell an array or a spill fills from anywhere), `hidden`
+  (Remove Duplicates over hidden rows), `table` (a table or pivot table overlaps), `object` (a comment,
+  or a hyperlink over several cells, in the range), `noSheet` (a chartsheet).
+- **Undo.** One entry (`sort`, `removeDuplicates`, `filter`): cells, row attributes and the sheet frame (`BookStep`).
+- Not written yet: the `_xlnm._FilterDatabase` defined name Excel adds with a filter, `<sortState>` after a sort.
+
+### Sheet tabs: rename, delete, move, hide, tab color (`session/tabs.rs`, `save/tabs.rs`; added 2026-12-16)
+
+Not a port: the TS element never had them. Each command, like `add_sheet`, saves the session, edits the package and opens it
+again (`Book::open_owned_with_rules`), so the undo history restarts and unsaved edits are carried by the save; Excel cannot undo
+these either. Indexes are view (tab) indexes; the package side works on `<sheet>` positions in `workbook.xml`.
+
+- **Rename.** Name rules as Excel (`BadName`): not blank, at most 31 UTF-16 units, none of `: \ / ? * [ ]`, no leading or
+  trailing `'`, not `History`; `Taken` when another sheet has it (case ignored). Every formula naming the sheet is rewritten
+  through `uo_calc::sheets::edit_sheet_refs` (case-insensitive, 3-D endpoints too, external references untouched): cell
+  formulas (`<f>`), defined names, data validations and conditional formats (`formula1`/`formula2`/`formula`), table
+  calculated columns and totals, hyperlink `location`, shape `textlink`, form control `fmlaLink`/`fmlaRange` (and the VML
+  controls' `FmlaLink`/`FmlaRange`), and the formulas of charts, drawings, control properties, chartsheets and pivot cache
+  sources (`worksheetSource@sheet`). A part is only parsed when it contains the old name (also in its quoted form, `'Bob''s'`;
+  a name with an XML special character always parses). A rewritten formula is printed again from its tree, so spaces and line
+  breaks typed in it are not kept (Excel keeps them).
+- **Delete.** References to the sheet become `#REF!` (a 3-D range whose endpoint is the sheet moves inward, or collapses to one
+  sheet); structured references to its tables become `#REF!`. Defined names scoped to it go and `localSheetId` of later sheets
+  shifts; an emptied `<definedNames>` is removed. The sheet's relationship and every part reachable only through it (drawings,
+  charts, tables, comments, printer settings…) leave the package with their content-type overrides; `calcChain.xml` is dropped
+  (Excel rebuilds it). Deleting the active sheet shows the next visible one; deleting another keeps the active sheet and its
+  selection. Refused: the last visible sheet (`LastVisible`), a sheet a pivot cache reads (`Pivot`: `worksheetSource@sheet`, or
+  a `name` that is one of its tables or a defined name whose formula names it).
+- **Move.** `<sheet>` order changes; `localSheetId` and `activeTab` follow; the moved sheet is selected.
+- **Hide / unhide.** `state="hidden"` on `<sheet>` (`veryHidden` is never set or cleared here, and Unhide lists only `hidden`);
+  hiding the active sheet selects the next visible one, hiding another keeps it; Unhide shows the sheet. `LastVisible` keeps one
+  sheet visible.
+- **The shown sheet.** After every command the file's first `<workbookView activeTab>` points at the sheet shown, and only that
+  sheet's `<sheetView workbookViewId="0">` keeps `tabSelected` (one left elsewhere opens the two grouped in Excel). When the
+  active sheet stays, its selection stays too (the shell keeps its scroll).
+- **Recalculation.** Rename, Delete and Move recalculate the book after reopening it: a book Excel saved (current `calcId`)
+  would otherwise keep the cached values of formulas that now read `#REF!` or a different 3-D span.
+- **Tab color.** `<sheetPr><tabColor rgb="FFRRGGBB"/>` (first child of `sheetPr`); no color removes it (and an emptied
+  `sheetPr`). `tab_colors()` resolves theme and indexed colors for the tabs.
+- **Protection.** Every command is refused (`Protected`) when `<workbookProtection lockStructure="1">`.
+- Not done: Copy sheet; `docProps/app.xml` titles of parts are left as they were (Excel rewrites them on its next save).
+
+### AutoFill, the fill handle (`session/autofill.rs`; added 2026-12-16)
+
+Not a port: the TS element had only Fill Down/Right. `auto_fill(target, ctrl)` fills `target`, the selection extended on
+exactly one side (`Shape` otherwise), and selects it; one undo entry `autoFill`. Each line along the drag (a column for a
+vertical drag, a row for a horizontal one) repeats the source cells as a block (`i mod n`, the block index `i div n`, negative
+when dragging up or left, so series run backwards there), and consecutive source cells of one kind form a run that continues
+as one series:
+
+- **Numbers.** One number is copied; two follow their step; three or more their linear least-squares fit over 0, 1, 2…
+  (Excel's Fill Series trend). One date (Date format category) counts by a day, one time (Time category) by an hour. Dates that
+  share a day of the month and a time of day and step by a constant number of months continue by months, the day capped at the
+  month's end (31 Jan, 31 Mar → 31 May, 31 Jul, 30 Sep); other dates follow the linear fit.
+- **Names.** Month and weekday names, full and short, in English, Portuguese and Spanish (the workbook's language first, short
+  lists before full ones, so `mar` is a month); a run must share one list and step evenly (otherwise it is copied). The case
+  typed is kept: all capitals, a capital first, or lower case.
+- **Counted text.** Text ending in 1-15 digits counts that number up by its step (`Item 9` → `Item 10`; `Lote 007` → `Lote
+  008`, zero padding kept). Below zero the number's absolute value is written. A leading number (`1st`) and Excel's quarter
+  cycle (`Q1`…`Q4`) are not recognised.
+- **Copies.** Formulas (relative references shifted, through `copy_text`), plain text, logicals, errors and empty cells.
+- **Ctrl** (`ctrl`): a lone plain number counts by 1; every other run is copied.
+
+Series values are written as stored content (`restore_stored`, no entry parse), then the source cell's style: a number keeps
+every digit of its trend and stays a number over a Text-formatted cell, a name or a count stays text (`1-2` is not read as a
+date). Copies go through `write_copy` (the entry of `copy_text`, as Fill Down). Refused, nothing changed: merged cells meeting
+the target (`Merge`), a data table, a legacy array formula over more than one cell, or a cell of an array or spill outside the
+source in the target (`Array`); a one-cell legacy array is written over like any formula. `auto_fill_down_target()` is the
+double click: the selection filled down while the column on its left (else its right) holds data and no selected column below
+holds anything. The view draws the handle (6 px, the accent, on a white square) on the bottom-right corner of the selection,
+except on whole rows or columns and while editing.
+
+### Borders: edges, styles, diagonals (`session/borders.rs`; added 2026-12-16)
+
+Not a port: the TS element had only the Borders button (`set_borders`, thin or medium, black or one colour). `set_border_edges(
+spec)` is Format Cells ▸ Border and the Borders gallery's other presets: a `BorderSpec` holds eight edges of the selection
+(clamped to the used range), each `None` (left as it is), `Some(None)` (cleared) or `Some(Some(edge))` (drawn): the range's
+top, bottom, left and right, the lines between its rows (`inside_h`) and columns (`inside_v`), and the cells' diagonals. Per
+cell, an outline edge applies on the range's side and the inside edge elsewhere, so a cell's top is `top` on the first row and
+`inside_h` below it. The file has one `<diagonal>` per border with `diagonalUp`/`diagonalDown` flags, so the last diagonal
+drawn gives the line both directions share; clearing both drops it. One undo entry `borders` (`apply_style`; nothing at all
+when the spec is empty, and a cell whose border would not change keeps its xf). A border left with no edge falls back to the
+empty border (`border: Some(None)`). Any of the 13 `ST_BorderStyle` line styles (`BORDER_STYLES`, Excel's Style list order) and
+any colour; the save writes `diagonalUp`/`diagonalDown`, which `border_xml` and the pool's new borders dropped before.
+`border_state()` is what the tab shows: each edge `None`, `Edge(edge)` (the same line on every cell; colours compared in upper
+case) or `Mixed`. An inside line counts as drawn by either neighbour (the upper cell's bottom, else the lower cell's top; the
+left cell's right, else the right cell's left), and is `None` on a one-row or one-column range; `multi_row`/`multi_col` say
+whether the range has inside lines at all (a range that is exactly one merged cell has none, and `set_border_edges` drops
+the inside edges there rather than write them onto the hidden cells). Past `MAX_FORMAT_CELLS` cells only the existing cells
+are read; a cell that does not exist counts as no border for the edges it lies on (an outline edge only when its own row or
+column has a gap). Not done: Draw Border and
+Draw Border Grid (the pen tools), Erase Border, Line Style as a pen for the buttons (the buttons use the Line Color only), and
+the shared edge of a neighbouring cell outside the range (as Excel, clearing a range's top leaves the bottom line of the cell
+above).
+
+### Data validation (`session/validation.rs`, `save/validations.rs`; added 2026-12-16)
+
+Not a port: the TS element only painted the list arrow (`listValidations`). The rules live in the sheet frame's suffix, the main
+`<dataValidations>` block (`save/validations.rs` reads and rewrites it; the `x14:dataValidation`s of `extLst` are read for their
+ranges only). `set_validation(&ValidationRule)` is the dialog's OK: the selection (cut at the grid) leaves every validation first
+(`subtract`: a validation's `sqref` loses those cells, a validation left empty is dropped; when its first range's top-left moves,
+its relative formulas are moved by the same offset), then the new element is appended with the selection as its `sqref`, so the
+rule other cells keep is untouched (a formula `uo_calc` cannot parse keeps its text rather than drop the rest of its cells). The
+dialog shows relative formulas from the selection's top-left (`shift_formula`), the cell OK reads them back at, so OK on part of a
+validation keeps every cell checking the same neighbours. A rule of kind `any` with no input message text only clears
+(`clear_validation`). One undo entry
+(`validation` / `clearValidation`, a `BookStep` on the frame, as the filter). The sources are typed as the dialog shows them, in
+the locale's formula language: a number, date or time (`parse_entry`), `=` and a formula, or for a list its items with the
+locale's list separator (`;` in pt-BR; an item with a comma there is refused as `ListComma`, as Excel; over 255 characters is
+`ListTooLong`); a list may also be a reference, a reference to another sheet or a defined name (local first). Refusals
+(`ValidationRefusal`): no worksheet, a selection that touches an x14 validation (`Locked`: read-only here), a bad kind or style, a
+source missing or unreadable, a minimum above the maximum (`Order`), titles over 32 and messages over 255 (error 225).
+`validation_state()` is what the dialog opens on: the active cell's rule, `mixed` (the selection holds more than one), `partial`
+(one covers only part of it), `locked`. `validation_list(col,row)` gives a list cell's items as displayed (a one-row or
+one-column range of at most 10 000 cells, relative references shifted from the validation's anchor); `validation_prompt` the
+input message; `check_entry(text)` the alert of a typed value as Excel checks it: empty text and formulas pass, the value is typed
+as the cell would type it (its number-format category, `entry_category`, as the commit), a list compares without case (and numbers by value), a custom rule is evaluated with the CF formula
+evaluator (`eval_validation_formula`, the typed value standing in the cell), text length ignores a leading quote, and a source
+that cannot be evaluated accepts. `showDropDown="1"` (the in-cell dropdown OFF) keeps a list out of `list_validations`, so no
+arrow is painted. Not done: typed formulas are not checked before they are committed; INDIRECT, OFFSET and other formula sources
+of a list give no dropdown and no check; x14 validations are not edited; Circle Invalid Data; paste and fill are not checked
+(as Excel).
+
+### Sheet protection (`session/protection.rs`, `save/protection.rs`; added 2026-12-16)
+
+Not a port, and nothing here was measured in Excel. `sheet_protection()` reads the active worksheet's `<sheetProtection>`
+(`sheet="1"` on), whether it carries a password (`hashValue` or the legacy `password`) and its fifteen flags, each read
+against its schema default (`objects`, `scenarios`, `selectLockedCells`, `selectUnlockedCells` default to false; the others
+to true, where true means the action is protected). `protect_sheet(pw, allow)` writes the element with `algorithmName=
+"SHA-512"`, a 16-byte salt the host passes (the shell's `crypto.getRandomValues`; without one, derived from the password
+and the sheet, never from RAND's source), `spinCount="100000"`, `sheet="1"` and only the flags that
+differ from their defaults, placed before the first of the elements that follow it in `CT_Worksheet`. The hash is ECMA-376
+Part 1 §18.3.1.85's: SHA-512 of salt + UTF-16LE password, then `spinCount` rounds of SHA-512 of hash + the round as a
+little-endian u32 (SHA-512 and base64 are written here, with FIPS 180-4 test vectors). An empty password writes no hash.
+`unprotect_sheet(pw)` checks SHA-512 and the legacy 16-bit hash (`password="CBEB"`); another algorithm, a bad base64 or a
+`spinCount` over 10,000,000 is `Unsupported`, never a pass. Both are `Ok(false)` when nothing changes and clear the undo
+history (as Excel's Protect Sheet does), so no step can bring a protection back or take it off.
+
+Locked: a cell format's `<protection locked="0">` (and `hidden="1"`) on the `cellXfs` record; every cell is locked unless
+its xf says otherwise. `any_locked(rect)` looks at the present cells, then at rows with a custom format (their row style),
+then at the column styles for plain rows, so an empty cell of an unlocked column is unlocked; the `cellStyleXfs` record is
+not consulted. `protection_refusal(act)` is the one gate: content changes need every cell unlocked; formatting cells,
+columns and rows, inserting columns and rows, sorting, AutoFilter and hyperlinks follow their flags (sort and hyperlinks
+also need the cells unlocked; deleting rows or columns needs them allowed and every cell of the whole rows or columns
+unlocked); the Format Painter needs Format Cells and must change no painted cell's Locked or Hidden; merges, validation,
+Remove Duplicates and Insert/Delete Cells are refused. The wasm layer maps each op to its act before it runs: a paste
+checks the cells it writes (transposed for a transposed Paste Special; Column Widths is Format Columns), AutoSum the
+active cell or the row under a range, and Replace All each of its matches (on every sheet with All sheets,
+`replace_all_locked`). The shell opens no editor on a locked cell, and an editor left empty over a hidden formula keeps it. `set_cell_protection(locked, hidden)` writes `applyProtection="1"` and the `<protection>` child (after
+`<alignment>`), refused while the sheet is protected. A hidden formula's cell gives an empty formula bar while protected.
+Not done: the selection flags are stored but not enforced; objects, scenarios and pivot tables are stored only; workbook
+structure protection and Allow Edit Ranges have no editor; Format Cells shows the active cell's Locked and Hidden only.
+
+### Hyperlinks (`session/links.rs`, `save/hyperlinks.rs`; added 2026-12-16)
+
+Not a port, and nothing here was measured in Excel. `hyperlink_state()` reads the active cell's link from the frame's
+`<hyperlinks>` (the address through the sheet's relationships), with the text to display only for one cell (or the active
+merge) that holds no formula. `set_hyperlink(spec)` takes exactly one of an address (at most `MAX_LINK_LEN` UTF-16 units)
+or a place (`Sheet!A1` with a known sheet, an A1 reference, or a defined name that is not hidden). The link covers the
+whole selection (a whole column links `A1:A1048576`), widened to the one link that holds it, so one cell of `B2:C3` edits
+or clears all of `B2:C3`; the look and the text go only to cells of the used range. Links wholly inside are replaced; one
+that only overlaps is refused (`Partial`), where Excel would split it. The new element is written in the order `ref`,
+`r:id`, `location`, `tooltip`, `display`, the `<hyperlinks>` block before the elements that follow it in `CT_Worksheet`;
+`r:id` is always spelled so (the reader looks for it), with its own `xmlns:r` when the root binds `r` otherwise. An
+address gets a new external relationship, and relationships no kept link uses go. Text: the given text on the active cell,
+else the address or place only when that cell is empty. It is written as typed when the cell then shows it (`5` stays a
+number), else with the text prefix (`007`, `1/2`, `TRUE`); a leading `=`, `@`, `'` or a sign before something that is no
+number always gets it. Look: each cell's font gets a single underline and the theme's `hlink` color (`#0563C1` without a
+theme), not the built-in Hyperlink cell style. The same link, look and text again change nothing (`Ok(false)`, no undo
+step). `clear_hyperlinks()` removes the selection's links (the cells keep text and look, as Excel's Clear Hyperlinks
+without its Clear Formats). Both are one undo step (label `hyperlink`): the cells, the frame and the relationships part
+through `BookStep.parts`. Not done: Create New Document and Browse; a Text to display over several cells. The dialog
+(`chrome-dialogs.ts`) gives a web address typed without a scheme `http://`, as Excel does, and keeps a `mailto:`'s cc and
+body.
+
+### Defined names (`session/names.rs`, `save/tabs.rs` `rename_name`, `uo_calc::sheets::rename_name_refs`; added 2026-12-16)
+
+Not a port. `defined_names()` lists the user's names (not `hidden`, not `_xlnm.`), with the scope as a view index and Refers
+to in the formula language. `set_defined_name(old, name, scope, refers_to)` makes or edits one and `delete_defined_names`
+removes several; both go through a `BookStep` of the names (undo label `name`), so the engine is rebuilt and recalculated.
+Name rules (Excel's documented ones, not measured here): 1 to 255 characters; a letter, `_` or `\` first, then letters,
+digits, `_`, `.`, `\` or `?`; not an A1 reference up to XFD1048576 nor an R1C1 one (`R`, `C`, `R2`, `C3`, `R2C3`); no
+`_xlnm.` prefix; unique, case ignored, within its scope, hidden and built-in names included (`Taken`; the file keeps one
+definedName per spelling and scope). A rename takes a spelling that no scope has, a limit of this editor (Excel allows it):
+otherwise uses on a sheet would come to mean that sheet's own name, or the workbook's. Refers to is read as a cell entry at A1
+of the active sheet: a formula (unqualified cell and area references get the active sheet, as Excel writes them; Excel reads
+relative references from the active cell, this dialog from A1), a number, `TRUE`/`FALSE`, or text, written as a quoted
+string (unmeasured). An edited name keeps its scope, as Excel's Edit Name. A rename rewrites the workbook (cells, conditional
+formats, validations, charts, tables, hyperlinks, controls, the other names, and the `worksheetSource name` of pivot caches
+for a workbook name) with `rename_name`, through `rebuild` like a sheet rename, so the undo history starts over. A use
+follows when it means the renamed name: unqualified, on its host sheet (a sheet's own name of the same spelling hides the
+workbook's); `Fev!Total`, by its sheet; `[0]!Total`, the workbook's. A table, drawing, chart or control part reads names as
+the sheet whose relationships reach it (`owners`; a part two sheets reach has no host). The bar shows a sheet's name used
+through another sheet as `@Fev!Loc` (the `@` rule looks the name up on the host sheet), an older limit of `implicit.rs`.
+
+### Page Setup (`session/page_setup.rs`, `save/page_setup.rs`; added 2026-12-16)
+
+Not a port. `page_setup()` reads the active worksheet's print setup from its frame (`None` on a chart sheet or without a
+frame) and `set_page_setup(&PageSetup)` writes it back in one undo step (`pageSetup`, a `BookStep` carrying the frame and the
+defined names). Only what changed against the current setup is written, so attributes and elements the dialog does not show
+(`r:id`, `copies`, `useFirstPageNumber` pairs, `differentFirst` and `differentOddEven` with their `firstHeader`, `evenHeader`…,
+`printOptions@gridLinesSet`, page breaks) are kept. The search for each element starts after `</customSheetViews>`, whose
+views hold their own copies of `printOptions`, `pageMargins`, `pageSetup` and `headerFooter`. New elements go in the schema's
+place (`AFTER_MERGES` in `save/frame.rs`); an element left with no attributes (or, for `headerFooter`, no children) is removed.
+Fit to pages is `sheetPr/pageSetUpPr@fitToPage` plus `pageSetup@fitToWidth`/`fitToHeight` (0 = automatic, 1 omitted, as
+Excel writes them); Adjust to is `scale` with `fitToPage` off. A header or footer is split into its `&L`, `&C` and `&R`
+sections (`split_sections`; text before any section code is the center section, a `&"font"` code is kept whole) and joined
+back with only the non-empty ones; each joined text has at most 255 characters (`TooLong`, as Excel's limit).
+Print area and print titles are the sheet's `_xlnm.Print_Area` and `_xlnm.Print_Titles` names (`localSheetId` = the sheet's
+index in the workbook): typed text is checked as an A1 range (an optional sheet name must be this sheet's), written as
+`'Sheet'!$A$1:$D$20`, and titles as `'Sheet'!$A:$B,'Sheet'!$1:$2` (columns first, as Excel); a cell range is taken for rows or
+columns too. Unchanged text keeps the name as it was, so a name Excel wrote in another form is not rewritten. Undo of a step
+that added a name now removes it (`apply_book_step` passes the other side's missing names to `update_defined_names`).
+The shell's margin presets (Normal 0.7/0.7/0.75/0.75/0.3/0.3, Wide 1/1/1/1/0.5/0.5, Narrow 0.25/0.25/0.75/0.75/0.3/0.3
+inches) are Excel's English presets from its documentation, not measured here. A sheet without `pageMargins` or `<pageSetup>`
+shows what print and the PDF use for it (the pt-BR margins and A4, `PT_BR_DEFAULT_MARGINS` and the export's default paper) and
+keeps them unset until edited; a `<pageSetup>` without `paperSize` reads as Letter (1), the schema's default, so a
+`<pageSetup>` created for another change (orientation, scale…) names A4 (`DEFAULT_PAPER`) and the sheet keeps printing on the
+paper it printed on. The first page number is refused above 32767 (`FirstPage`), a limit of this editor, not measured in Excel. Not done: page breaks, the header and footer presets, Different first page and odd and even pages, and chart
+sheets.
+
+### Text orientation (`AlignChange::rotation`; added 2026-12-16)
+
+Not a port. `set_alignment(AlignChange { rotation })` writes the xf's `textRotation`: 1..=90 degrees counterclockwise,
+91..=180 for 1 to 90 degrees clockwise, 255 vertical text; 0, a fraction or any other value clears it. The pool now tells xfs
+apart by their rotation (`same_xf`), and a changed rotation rewrites `<alignment>` (`applyAlignment`). The shell's
+Orientation menu offers Excel's five angles (45, 135, 255, 90, 180), each a toggle, and Format Cells ▸ Alignment any whole angle
+from -90 to 90 (positive counterclockwise) or vertical text. A rotation change refits the rows as a wrap change does: turned text
+(text values only, one line whether wrapped or not, as the paint draws it; the fit's one-style fast path is skipped for a turned xf) asks for the height of its turned box (`grid::fit::rotated_height_px`; the cell's font
+only, not rich runs), measured in Excel 365 (2026-12-25, 312 rows of Calibri and Arial, 8 to 36 pt, 1 to 359 characters):
+one line per code point and 2 px for vertical text (exact); straight up or down `1.025·width + 4 + ppem/4`, other angles
+`width·|sin| + line·|cos| + ppem/5` (2 px off on average); never over 409.5 pt. The turned text adds neither the line nor the
+descent of its own font to the row. Paste Special and the Format Painter refit the rows when they change styles.
+**Rule** `SheetRules::ts_fit_ignores_rotation` (on in `ts_strict()`, so the TS parity replays keep their font-only rows; off
+= the default): turned text grows its row on open as well as after an edit. Numbers are not turned
+(the paint turns text only). The print takes the same height, not the saved `ht` (an edit does not clear it), and stands the
+other texts of the row on its bottom (`RowFacts::turned`; `sheet/cells/cell-turned-auto`, `-80`).
+`SheetRules::ts_no_fill_handle` (on in `ts_strict()`): the selection of the parity replays has no fill handle.
+
+### Paste Special, Paste Link and the Format Painter (`session/paste_special.rs`; added 2026-12-16)
+
+Not a port. `paste_special(&PasteSpecial)` pastes the internal clip (the last Copy made here; after a Cut it refuses `Cut`, as
+Excel offers it only after Copy) at the selection: one copy at its top-left, or tiled when the selection holds a whole number of
+copies (otherwise `Size`; past the grid `Edge`). Everything is read before anything is written, so the copy may cover its source.
+What is pasted (`PasteWhat`): formulas move as Ctrl+V moves them (`copy_text`); values and constants are stored as they are,
+without the entry rules (`restore_stored` with the value's code), so a number keeps every digit, stays a number in a Text cell
+and brings no number format, and a text such as `123` or `1/2` stays text; formats
+are the cell style; the "and number formats" kinds graft the source's `numFmtId` onto the destination's xf and All except borders
+grafts the destination's `borderId` onto the source's (`XfPool::graft`); Column widths copies the source columns' widths
+(`columnWidth` undo label, structural). An operation (add, subtract, multiply, divide) combines two numbers, an empty cell
+counting as 0 (an empty source over an empty cell leaves it empty); a number held as text in the destination counts as that
+number and is written back as one (`parse_number_text`, the `VALUE` rules: Excel's way of converting text to numbers); when either
+side is a formula the result is one formula `=(dest)op(src)`; text, logicals and errors in the source paste as they are and in the
+destination stay; a division by zero writes `#DIV/0!`. Skip blanks leaves the destination of an
+empty source cell untouched. Transpose swaps rows and columns of the block and of every reference whose row and column are both
+relative (`transpose_formula`: the parsed AST's `Cell`/`Area` parts swapped); a reference with an absolute part (`$A1`, `A$1`,
+`$A$1`) keeps pointing at the same cells. Not measured in Excel for mixed references. Column widths checks only the last column
+against the grid's edge.
+All, All except borders and Validation also carry the source's data validations: each one cut to the copied range, moved (or
+transposed) to every tile, its formulas re-anchored (`pasted_validations`), each element rebuilt from its attributes (`Dv::element`: no `xr:uid` or other attribute of a namespace
+the destination sheet may not declare), and the destination range taken out of the others
+(`validation_step`); an x14 validation on either side refuses `Locked`. Cells and the frame change in one undo step
+(`pasteSpecial`). `paste_link()` writes `=$A$1` for one cell and relative references for a range, with the quoted sheet name when
+copied from another sheet (`pasteLink`). The Format Painter keeps its own clip (`format_painter_pick`), apart from the copy:
+`format_painter_apply` paints the styles over the selection from its top-left, the picked block repeated and cut at the
+selection's edge (one cell takes the block's size); one undo step (`formatPainter`). Not done: Paste Special of text from the
+system clipboard (HTML, Unicode text, picture); comments, merges and conditional formats are not carried by Paste Special or the
+painter; the painter does not copy row heights or column widths; Paste Special does not check the destination's validations (as
+Excel).
 
 ### Undo design and cap
 

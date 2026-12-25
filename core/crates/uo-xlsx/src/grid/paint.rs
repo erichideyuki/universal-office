@@ -655,6 +655,7 @@ impl PaintFrame {
     }
 
     /// The cells of the frame, those around its region too.
+    #[cfg(feature = "export")]
     pub(crate) fn cells(&self) -> &[CellPaint] {
         &self.cells
     }

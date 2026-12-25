@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use uo_calc::JsString;
 use uo_calc::store::RowMeta;
 
+use super::borders::{BorderSpec, edges_border};
 use super::cell::{format_of, xf_index};
 use super::excel::{excel_fold, excel_fold_units};
 use super::glob::Glob;
@@ -459,6 +460,11 @@ enum StyleOp<'a> {
         color: &'a str,
         rect: Rect,
     },
+    /// Format Cells ▸ Border: the edges of `rect`.
+    Edges {
+        spec: &'a BorderSpec,
+        rect: Rect,
+    },
 }
 
 impl Session {
@@ -652,6 +658,16 @@ impl Session {
                     self.pool.apply(&mut self.book.styles, from, &StyleChange { border: Some(Some(b)), ..StyleChange::default() })
                 }
             }
+            StyleOp::Edges { spec, rect } => {
+                let bid = self.book.styles.cell_xfs.get(from).map_or(0.0, |x| x.border_id);
+                let cur = xf_index(bid).and_then(|i| self.book.styles.borders.get(i)).cloned().unwrap_or_default();
+                let b = edges_border(&cur, spec, col, row, *rect);
+                if b == cur {
+                    return xf;
+                }
+                let border = if b.is_empty() { None } else { Some(b) };
+                self.pool.apply(&mut self.book.styles, from, &StyleChange { border: Some(border), ..StyleChange::default() })
+            }
         };
         nx as f64
     }
@@ -812,7 +828,7 @@ impl Session {
         }
         let refit = c.font.as_ref().is_some_and(|f| {
             f.size.is_some_and(|s| s != 0.0 && !s.is_nan()) || f.name.as_deref().is_some_and(|n| !n.is_empty()) || f.bold.is_some()
-        }) || c.align.as_ref().is_some_and(|a| a.wrap_text.is_some());
+        }) || c.align.as_ref().is_some_and(|a| a.wrap_text.is_some() || a.rotation.is_some());
         self.apply_style("format", &StyleOp::Change(&c), refit, None);
     }
 
@@ -856,6 +872,24 @@ impl Session {
     pub fn set_borders(&mut self, kind: BorderKind, color: &str) {
         let r = self.clamped_range(self.sel.range);
         self.apply_style("borders", &StyleOp::Borders { kind, color, rect: r }, false, Some(r));
+    }
+
+    /// `setBorderEdges(spec)`: Format Cells ▸ Border, and the Borders menu's presets drawn with the chosen line style and
+    /// colour. Each edge of the selection is drawn, cleared or left as it is.
+    pub fn set_border_edges(&mut self, spec: &BorderSpec) {
+        if spec.is_empty() {
+            return;
+        }
+        let r = self.clamped_range(self.sel.range);
+        if self.is_one_merge(self.sel.sheet, r) && (spec.inside_h.is_some() || spec.inside_v.is_some()) {
+            // one merged cell has no inside lines: none written onto its hidden cells
+            let outer = BorderSpec { inside_h: None, inside_v: None, ..spec.clone() };
+            if !outer.is_empty() {
+                self.apply_style("borders", &StyleOp::Edges { spec: &outer, rect: r }, false, Some(r));
+            }
+            return;
+        }
+        self.apply_style("borders", &StyleOp::Edges { spec, rect: r }, false, Some(r));
     }
 
     // ---------------------------------------------------------------- merges
@@ -973,7 +1007,7 @@ impl Session {
 
     /// `writeCopy(col, row, dcol, drow, shift, valuesOnly, from)`.
     #[allow(clippy::too_many_arguments)]
-    fn write_copy(
+    pub(super) fn write_copy(
         &mut self,
         col: u32,
         row: u32,
@@ -1345,25 +1379,12 @@ impl Session {
         if srch.is_empty() {
             return 0;
         }
-        let sheets: Vec<usize> = if o.all_sheets { (0..self.views.len()).collect() } else { vec![self.sel.sheet] };
+        let found = self.replace_hits(&srch, o);
         let mut steps = Vec::new();
         let mut count = 0;
         // Excel: one calculation for the whole Replace All
         let batch = self.begin_batch();
-        for sheet in sheets {
-            if sheet >= self.views.len() || self.is_chartsheet(sheet) {
-                continue;
-            }
-            let mut hits = Vec::new();
-            for (col, row) in self.cells_in(sheet, Rect { c1: 1, r1: 1, c2: MAX_COLS, r2: MAX_ROWS }) {
-                let t = self.search_text(sheet, col, row, false);
-                if srch.matches(&t) {
-                    hits.push((col, row));
-                }
-            }
-            if hits.is_empty() {
-                continue;
-            }
+        for (sheet, hits) in found {
             let pending = self.begin_cells(sheet, &hits);
             for &(col, row) in &hits {
                 if self.replace_in(sheet, col, row, &srch, repl) {
@@ -1379,6 +1400,40 @@ impl Session {
             self.after_cells();
         }
         count
+    }
+
+    /// The cells Replace All would change: per searched sheet (the active one, or every worksheet), its matches.
+    fn replace_hits(&mut self, srch: &Search<'_>, o: FindOptions) -> Vec<(usize, Vec<(u32, u32)>)> {
+        let sheets: Vec<usize> = if o.all_sheets { (0..self.views.len()).collect() } else { vec![self.sel.sheet] };
+        let mut out = Vec::new();
+        for sheet in sheets {
+            if sheet >= self.views.len() || self.is_chartsheet(sheet) {
+                continue;
+            }
+            let mut hits = Vec::new();
+            for (col, row) in self.cells_in(sheet, Rect { c1: 1, r1: 1, c2: MAX_COLS, r2: MAX_ROWS }) {
+                let t = self.search_text(sheet, col, row, false);
+                if srch.matches(&t) {
+                    hits.push((col, row));
+                }
+            }
+            if !hits.is_empty() {
+                out.push((sheet, hits));
+            }
+        }
+        out
+    }
+
+    /// Whether Replace All would write a locked cell of a protected sheet (it then changes nothing).
+    pub fn replace_all_locked(&mut self, query: &[u16], o: FindOptions) -> bool {
+        let srch = self.search(query, o);
+        if srch.is_empty() {
+            return false;
+        }
+        let found = self.replace_hits(&srch, o);
+        found.iter().any(|(vi, hits)| {
+            self.protected_el(*vi).is_some() && hits.iter().any(|&(c, r)| self.any_locked(*vi, Rect { c1: c, r1: r, c2: c, r2: r }))
+        })
     }
 
     // ---------------------------------------------------------------- panes, grid lines
@@ -1480,7 +1535,7 @@ impl Session {
     }
 
     /// `applyResizePreview(kind, index, px)`.
-    fn apply_resize(&mut self, vi: usize, cols: bool, index: u32, size_px: f64) {
+    pub(super) fn apply_resize(&mut self, vi: usize, cols: bool, index: u32, size_px: f64) {
         let px = uo_jsnum::math::max(0.0, uo_jsnum::math::round(size_px));
         let g = &mut self.views[vi].grid;
         if cols {
@@ -1504,7 +1559,7 @@ impl Session {
     }
 
     /// `commitResize(kind, index)`: the size into the model (`<col>` run split + `customWidth`; `<row ht customHeight>`).
-    fn commit_resize(&mut self, vi: usize, cols: bool, index: u32) {
+    pub(super) fn commit_resize(&mut self, vi: usize, cols: bool, index: u32) {
         let si = self.views[vi].sheet;
         if cols {
             let g = &self.views[vi].grid;

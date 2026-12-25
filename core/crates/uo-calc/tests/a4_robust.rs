@@ -147,7 +147,7 @@ fn random_calls() {
             for _ in 0..3 {
                 let t = Instant::now();
                 let _ = call_fn(name, &args, &mut m, legacy);
-                ms = ms.min(t.elapsed().as_secs_f64() * 1e3);
+                ms = uo_jsnum::math::min(ms, t.elapsed().as_secs_f64() * 1e3);
                 if ms < 1000.0 {
                     break;
                 }

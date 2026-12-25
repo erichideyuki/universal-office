@@ -11,7 +11,7 @@ public sealed record DocxApplyContentOptions
     /// </summary>
     public IReadOnlyCollection<string> SampleMarkers { get; init; } = [];
 
-    /// <summary>Shrinks the body pictures that do not fit the template's page (or column).</summary>
+    /// <summary>Shrinks the content's pictures that do not fit the template's page (or column); the template's own keep their size.</summary>
     public bool FitPictures { get; init; } = true;
 
     /// <summary>

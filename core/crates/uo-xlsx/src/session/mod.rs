@@ -13,21 +13,47 @@
 //! ([`StructSnap`]). 100 entries (`UNDO_LIMIT`, Excel's depth) and a byte cap (SH5: 64 MiB on wasm32, 1 GiB native;
 //! oldest first, the newest kept), the cells of a step in compact lanes (`lanes.rs`).
 
+mod autofill;
+mod borders;
 mod cell;
 mod excel;
+mod filter;
 mod glob;
 mod history;
 mod lanes;
+mod lines;
+mod links;
+mod names;
 mod ops;
+mod page_setup;
+mod paste_special;
 mod pkg;
+mod protection;
 mod read;
+mod sort;
 mod stored;
 mod syntax;
+mod tabs;
+mod validation;
 
+pub use autofill::FillRefusal;
+pub use borders::{BORDER_STYLES, BorderSpec, BorderState, EdgeSet, EdgeState};
 pub use cell::{BarText, EditResult};
+pub use filter::FilterItems;
 pub use history::{CellSnap, HistoryLimits, SheetSnap, StructSnap, UndoEntry};
+pub use lines::LinesRefusal;
+pub use links::{LinkRefusal, LinkSpec, LinkState};
+pub use names::{NameEntry, NameRefusal};
 pub use ops::{AutoSum, BorderKind, ClearKind, FindOptions, MergeKind, NumFmtArg};
+pub use page_setup::{PageSetup, PageSetupRefusal};
+pub use paste_special::{PASTE_WHATS, PasteOp, PasteRefusal, PasteSpecial, PasteWhat};
+pub use protection::{Act, DEFAULT_ALLOW, PROTECT_BOXES, ProtectRefusal, SheetProtection};
 pub use read::{CellFormat, LinkFact, ResizePreview, SelectionStats, SheetFacts, TextWidths, normal_font, text_width_key};
+pub use sort::{SortKey, SortRefusal};
+pub use tabs::{SheetState, TabRefusal};
+pub use validation::{
+    ERROR_STYLES, EntryAlert, VALIDATION_KINDS, VALIDATION_OPERATORS, ValidationRefusal, ValidationRule, ValidationState,
+};
 
 use std::collections::BTreeSet;
 
@@ -261,6 +287,8 @@ pub struct Session {
     pub(crate) redo: Vec<UndoEntry>,
     pub(crate) history_bytes: usize,
     pub(crate) clip: Option<Clip>,
+    /// The Format Painter's picked formats.
+    pub(crate) painter: Option<Clip>,
     pub(crate) random: RandomSource,
     pub(crate) opts: SessionOpts,
     pub(crate) translator: std::cell::RefCell<uo_calc::i18n::Translator>,
@@ -320,6 +348,7 @@ impl Session {
             redo: Vec::new(),
             history_bytes: 0,
             clip: None,
+            painter: None,
             random,
             opts,
             translator: std::cell::RefCell::new(uo_calc::i18n::Translator::new()),
@@ -411,6 +440,7 @@ impl Session {
         self.redo.clear();
         self.history_bytes = 0;
         self.clip = None;
+        self.painter = None;
         self.dirty = false;
         self.editing = None;
         // `calc.reset()`: the open-recalc decision (its writes mark their sheets, the `touched` hook)
@@ -760,6 +790,12 @@ impl Session {
     #[must_use]
     pub fn has_clipboard(&self) -> bool {
         self.clip.is_some()
+    }
+
+    /// The internal clipboard holds a Cut.
+    #[must_use]
+    pub fn clipboard_cut(&self) -> bool {
+        self.clip.as_ref().is_some_and(|c| c.cut)
     }
 
     /// The text the internal clipboard holds (the last copy).

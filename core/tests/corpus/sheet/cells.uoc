@@ -3720,3 +3720,254 @@ page 595.32 841.92
 468.31 11.04	424.03 e
 482.83 11.04	425.59 i
 497.35 11.04	423.91 o
+
+=== cell-turned-auto-80
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml < cell-edges
+@@ 4 1
+<dcterms:modified xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-25T21:43:29Z</dcterms:modified>
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < cell-rotate
+@@ 6 1
+<dimension ref="A1:C9"/>
+@@ 23 22
+<row r="1">
+<c r="A1" s="37" t="inlineStr">
+@@ 46 1
+<t>Total geral</t>
+@@ 49 1
+<c r="B1" s="38" t="inlineStr">
+@@ 51 1
+<t>Item 1</t>
+@@ 54 2
+<c r="C1" s="37" t="n">
+<v>1234</v>
+@@ 58 22
+<row r="2">
+<c r="A2" s="39" t="inlineStr">
+@@ 81 1
+<t>Total geral</t>
+@@ 84 1
+<c r="B2" s="38" t="inlineStr">
+@@ 86 1
+<t>Item 2</t>
+@@ 89 2
+<c r="C2" s="38" t="n">
+<v>1234</v>
+@@ 93 22
+<row r="3">
+<c r="A3" s="40" t="inlineStr">
+@@ 116 1
+<t>Total geral</t>
+@@ 119 1
+<c r="B3" s="38" t="inlineStr">
+@@ 121 1
+<t>Item 3</t>
+@@ 124 2
+<c r="C3" s="40" t="n">
+<v>1234</v>
+@@ 128 7
+<row r="4">
+<c r="A4" s="41" t="inlineStr">
+@@ 136 1
+<t>Total geral</t>
+@@ 139 1
+<c r="B4" s="38" t="inlineStr">
+@@ 141 1
+<t>Item 4</t>
+@@ 144 4
+<c r="C4" s="38" t="n">
+<v>1234</v>
+@@ 149 1
+</row>
+<row r="5">
+<c r="A5" s="42" t="inlineStr">
+@@ 151 1
+<t>Total</t>
+@@ 154 1
+<c r="B5" s="38" t="inlineStr">
+@@ 156 1
+<t>Item 5</t>
+@@ 159 2
+<c r="C5" s="42" t="n">
+<v>1234</v>
+@@ 163 7
+<row r="6">
+<c r="A6" s="43" t="inlineStr">
+@@ 171 1
+<t>Nome</t>
+@@ 174 1
+<c r="B6" s="38" t="inlineStr">
+@@ 176 1
+<t>Item 6</t>
+@@ 179 4
+<c r="C6" s="38" t="n">
+<v>1234</v>
+@@ 184 1
+</row>
+<row r="7">
+<c r="A7" s="44" t="inlineStr">
+@@ 186 1
+<t>Uma</t>
+@@ 189 1
+<c r="B7" s="38" t="inlineStr">
+@@ 191 1
+<t>Item 7</t>
+@@ 194 2
+<c r="C7" s="44" t="n">
+<v>1234</v>
+@@ 198 7
+<row r="8">
+<c r="A8" s="37" t="inlineStr">
+@@ 206 1
+<t>x</t>
+@@ 209 1
+<c r="B8" s="38" t="inlineStr">
+@@ 211 1
+<t>Item 8</t>
+@@ 214 4
+<c r="C8" s="38" t="n">
+<v>1234</v>
+@@ 219 1
+</row>
+<row r="9">
+<c r="A9" s="37" t="inlineStr">
+@@ 221 1
+<t>Texto bem mais longo que os outros</t>
+@@ 224 1
+<c r="B9" s="38" t="inlineStr">
+@@ 226 1
+<t>Item 9</t>
+@@ 229 2
+<c r="C9" s="37" t="n">
+<v>1234</v>
+@@ 236 1
+<pageSetup paperSize="9" scale="80"/>
+--- xl/styles.xml < cell-rotate
+@@ 3 1
+<fonts count="4">
+@@ 16 0
+@+ 11 2
+<sz val="11"/>
+@+ 10 3
+<sz val="18"/>
+</font>
+@@ 37 1
+<cellXfs count="45">
+@@ 146 0
+</xf>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyAlignment="1" pivotButton="0" quotePrefix="0" xfId="0">
+@+ 40 2
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyAlignment="1" pivotButton="0" quotePrefix="0" xfId="0">
+@+ 58 2
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyAlignment="1" pivotButton="0" quotePrefix="0" xfId="0">
+@+ 112 2
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyAlignment="1" pivotButton="0" quotePrefix="0" xfId="0">
+@+ 94 2
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyAlignment="1" pivotButton="0" quotePrefix="0" xfId="0">
+@+ 130 2
+<xf numFmtId="0" fontId="3" fillId="0" borderId="0" applyAlignment="1" pivotButton="0" quotePrefix="0" xfId="0">
+@+ 40 2
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyAlignment="1" pivotButton="0" quotePrefix="0" xfId="0">
+<alignment textRotation="20"/>
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = cell-align
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+113.42 8.76 r270	104.18 Total geral	212.45 1234
+111.5 8.76	110.3 Item 1
+149.3 8.76 r315	62.78 Total geral
+148.1 8.76	110.3 Item 2	197.45 1234
+159.38 8.76 r45	73.58 Total geral
+184.7 8.76	110.3 Item 3
+173.54 8.76 r45	196.01 1234
+190.58 8.76 r90	58.68 Total geral
+226.46 8.76	110.3 Item 4	197.45 1234
+238.34 8.76	79.46 T
+250.1 8.76	79.34 o	187.73 1
+261.89 8.76	80.18 t	= 2
+273.65 8.76	79.58 a	= 3
+285.41 8.76	80.66 l	= 4
+285.77 8.76	110.3 Item 5
+327.05 14.4 r270	102.26 Nome
+325.85 8.76	110.3 Item 6	197.45 1234
+346.37 8.76 r340	59.3 Uma	167.54 1234
+344.93 8.76	110.3 Item 7
+358.49 8.76 r270	104.18 x
+356.57 8.76	110.3 Item 8	197.45 1234
+494.95 8.76 r270	104.18 Texto bem mais longo que os outros	212.45 1234
+493.03 8.76	110.3 Item 9
+
+=== cell-turned-auto
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = cell-turned-auto-80
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < cell-turned-auto-80
+@@ 161 1
+<pageSetup paperSize="9" scale="100"/>
+--- xl/styles.xml = cell-turned-auto-80
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = cell-align
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+123.62 11.04 r270	116.78 Total geral	252.17 1234
+121.1 11.04	124.1 Item 1
+168.26 11.04 r315	64.46 Total geral
+166.82 11.04	124.1 Item 2	233.09 1234
+180.26 11.04 r45	78.14 Total geral
+212.54 11.04	124.1 Item 3
+198.02 11.04 r45	231.29 1234
+219.62 11.04 r90	59.18 Total geral
+264.77 11.04	124.1 Item 4	233.09 1234
+280.61 11.04	85.7 T
+295.13 11.04	85.46 o	220.97 1
+309.65 11.04	86.54 t	= 2
+324.17 11.04	85.7 a	= 3
+338.69 11.04	87.14 l	= 4
+338.81 11.04	124.1 Item 5
+390.53 18 r270	114.26 Nome
+388.85 11.04	124.1 Item 6	233.09 1234
+414.29 11.04 r340	60.26 Uma	195.65 1234
+412.73 11.04	124.1 Item 7
+429.77 11.04 r270	116.78 x
+427.25 11.04	124.1 Item 8	233.09 1234
+600.31 11.04 r270	116.78 Texto bem mais longo que os outros	252.17 1234
+597.79 11.04	124.1 Item 9
+
+=== cell-turned-wrap
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = cell-turned-auto-80
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < cell-turned-auto
+@@ 6 1
+<dimension ref="A1:C1"/>
+@@ 26 1
+<t>Duas partes</t>
+@@ 34 121
+<c r="C1" s="39" t="n">
+--- xl/styles.xml < cell-turned-auto-80
+@@ 3 1
+<fonts count="3">
+@@ 20 4
+@@ 45 1
+<cellXfs count="40">
+@@ 156 1
+<alignment textRotation="90" wrapText="1"/>
+@@ 160 12
+@@ 173 3
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = cell-align
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+98.18 11.04 r270	87.74 Duas 	102.26 part	116.78 es	252.17 1234
+95.66 11.04	124.1 Item 1

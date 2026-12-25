@@ -554,6 +554,13 @@ impl Ast {
         if ix == 0 { None } else { Some(&self.specs[ix as usize - 1]) }
     }
 
+    /// Replaces sheet spec `ix` (index + 1, as the nodes hold it; `0` is ignored).
+    pub fn set_spec(&mut self, ix: u32, s: SheetSpec) {
+        if let Some(x) = ix.checked_sub(1).and_then(|i| self.specs.get_mut(i as usize)) {
+            *x = s;
+        }
+    }
+
     /// Appends a sheet spec; returns its index + 1.
     pub fn push_spec(&mut self, s: SheetSpec) -> u32 {
         self.specs.push(s);

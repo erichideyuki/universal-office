@@ -943,6 +943,80 @@ impl SheetNames for Names {
     }
 }
 
+/// A data validation's formula (`session/validation.rs`), read as a conditional format's formula is: on sheet `sheet`,
+/// at `cx` (relative references moved by its `dc`/`dr`), with the cell `own` (when given) read as the value about to be
+/// typed there. `None`: a formula the evaluator does not read.
+#[cfg(feature = "edit")]
+pub(crate) fn eval_validation_formula(
+    book: &mut crate::book::Book,
+    sheet: usize,
+    src: &str,
+    cx: FCtx,
+    own: Option<(f64, f64, FScalar)>,
+) -> Option<FScalar> {
+    let views: Vec<(String, SheetIx)> = book
+        .workbook
+        .sheets
+        .iter()
+        .enumerate()
+        .filter(|(_, s)| s.target.is_some())
+        .map(|(i, s)| (s.name.clone(), SheetIx(u32::try_from(i).unwrap_or(u32::MAX))))
+        .collect();
+    let names = Names { lower: views.iter().map(|(n, ix)| (uo_text::case::to_lowercase(&u16s(n)).into_owned(), *ix)).collect() };
+    let f = parse_formula(src, &names)?;
+    // the sheets the text names (and its own) loaded, their shared strings decoded
+    let lower = uo_text::case::to_lowercase(&u16s(src)).into_owned();
+    for (n, ix) in &names.lower {
+        let named = !n.is_empty() && lower.windows(n.len()).any(|w| w == n.as_slice());
+        if ix.0 as usize == sheet || named {
+            book.load_sheet(ix.0 as usize).ok()?;
+            decode_strings(book, *ix).ok()?;
+        }
+    }
+    struct Typed<'a> {
+        inner: StoreCells<'a>,
+        own: Option<(f64, f64, FScalar)>,
+    }
+    impl CfCells for Typed<'_> {
+        fn cell(&self, s: SheetSel, col: f64, row: f64) -> FScalar {
+            if let (SheetSel::Own, Some((c, r, v))) = (s, &self.own)
+                && *c == col
+                && *r == row
+            {
+                return v.clone();
+            }
+            self.inner.cell(s, col, row)
+        }
+        fn each(&self, s: SheetSel, c1: f64, r1: f64, c2: f64, r2: f64, f: &mut dyn FnMut(FScalar, f64, f64)) {
+            let hit = match (s, &self.own) {
+                (SheetSel::Own, Some((c, r, _))) => c1 <= *c && *c <= c2 && r1 <= *r && *r <= r2,
+                _ => false,
+            };
+            if !hit {
+                return self.inner.each(s, c1, r1, c2, r2, f);
+            }
+            let Some((oc, or, ov)) = &self.own else { return };
+            let mut done = false;
+            self.inner.each(s, c1, r1, c2, r2, &mut |v, c, r| {
+                if !done && (r > *or || (r == *or && c > *oc)) {
+                    done = true;
+                    f(ov.clone(), *oc, *or);
+                }
+                if c == *oc && r == *or {
+                    return;
+                }
+                f(v, c, r);
+            });
+            if !done {
+                f(ov.clone(), *oc, *or);
+            }
+        }
+    }
+    let missing = Cell::new(0);
+    let cells = Typed { inner: StoreCells { store: &book.store, own: SheetIx(u32::try_from(sheet).ok()?), missing: &missing }, own };
+    Some(eval_formula(&f, &cells, cx))
+}
+
 /// The conditional formats of one sheet.
 pub struct CfEngine {
     sheet: SheetIx,

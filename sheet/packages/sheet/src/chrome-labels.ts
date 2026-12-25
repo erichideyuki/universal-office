@@ -22,7 +22,39 @@ export const LABELS = {
     mergeLoses: 'Merging cells only keeps the upper-left value and discards other values.',
     copied: 'Copied — paste with Ctrl+V',
     clipboardBlocked: 'Use Ctrl+V to paste from the clipboard',
+    linesRefused: (why: string) => ({
+      offSheet: '⚠ Cells with data would be pushed off the end of the sheet',
+      array: '⚠ You can\'t change part of an array or data table',
+      merge: '⚠ This would change part of a merged cell',
+      table: '⚠ A table or PivotTable is in the way',
+      object: '⚠ A picture, chart or comment is in the way',
+      filter: '⚠ This would change part of a filtered range',
+    } as Record<string, string>)[why] ?? '⚠ Nothing was inserted or deleted',
+    fillRefused: (why: string) => ({
+      merge: '⚠ To do this, all the merged cells need to be the same size',
+      array: '⚠ You can\'t change part of an array',
+    } as Record<string, string>)[why] ?? '⚠ Nothing was filled',
+    sortRefused: (why: string) => ({
+      empty: '⚠ Select a cell in a block of data first',
+      array: '⚠ You can\'t change part of an array or data table',
+      merge: '⚠ To do this, all the merged cells need to be the same size',
+      table: '⚠ A table or PivotTable is in the way',
+      object: '⚠ A comment or a link over several cells is in the way',
+      hidden: '⚠ Show the hidden or filtered rows first',
+    } as Record<string, string>)[why] ?? '⚠ Nothing was changed',
+    tabRefused: (why: string) => ({
+      badName: '⚠ A sheet name can\'t be blank, be longer than 31 characters, use : \\ / ? * [ ] or start or end with an apostrophe',
+      taken: '⚠ That name is already taken. Try a different one',
+      lastVisible: '⚠ A workbook must contain at least one visible sheet',
+      pivot: '⚠ A PivotTable uses data on this sheet',
+      protected: '⚠ The workbook structure is protected',
+      noSheet: '⚠ That sheet no longer exists',
+    } as Record<string, string>)[why] ?? '⚠ Nothing was changed',
+    duplicates: (removed: number, remaining: number) => removed
+      ? `${removed} duplicate ${removed === 1 ? 'value' : 'values'} found and removed; ${remaining} unique ${remaining === 1 ? 'value remains' : 'values remain'}`
+      : 'No duplicate values found',
     unsaved: 'You have unsaved changes',
+    sheetProtected: '⚠ The cell or chart you\'re trying to change is on a protected sheet. To make a change, unprotect the sheet (Review › Unprotect Sheet)',
   },
   pt: {
     untitled: 'Pasta1',
@@ -45,7 +77,39 @@ export const LABELS = {
     mergeLoses: 'Mesclar células só mantém o valor superior esquerdo e descarta os outros valores.',
     copied: 'Copiado — cole com Ctrl+V',
     clipboardBlocked: 'Use Ctrl+V para colar da área de transferência',
+    linesRefused: (why: string) => ({
+      offSheet: '⚠ Células com dados seriam empurradas para fora da planilha',
+      array: '⚠ Não é possível alterar parte de uma matriz ou tabela de dados',
+      merge: '⚠ Isso alteraria parte de uma célula mesclada',
+      table: '⚠ Uma tabela ou tabela dinâmica está no caminho',
+      object: '⚠ Uma imagem, gráfico ou comentário está no caminho',
+      filter: '⚠ Isso alteraria parte de um intervalo filtrado',
+    } as Record<string, string>)[why] ?? '⚠ Nada foi inserido nem excluído',
+    fillRefused: (why: string) => ({
+      merge: '⚠ Para fazer isso, todas as células mescladas precisam ter o mesmo tamanho',
+      array: '⚠ Não é possível alterar parte de uma matriz',
+    } as Record<string, string>)[why] ?? '⚠ Nada foi preenchido',
+    sortRefused: (why: string) => ({
+      empty: '⚠ Selecione antes uma célula de um bloco de dados',
+      array: '⚠ Não é possível alterar parte de uma matriz ou tabela de dados',
+      merge: '⚠ Para isso, todas as células mescladas precisam ter o mesmo tamanho',
+      table: '⚠ Uma tabela ou Tabela Dinâmica está no caminho',
+      object: '⚠ Um comentário ou um link sobre várias células está no caminho',
+      hidden: '⚠ Reexiba antes as linhas ocultas ou filtradas',
+    } as Record<string, string>)[why] ?? '⚠ Nada foi alterado',
+    tabRefused: (why: string) => ({
+      badName: '⚠ O nome da planilha não pode ficar em branco, passar de 31 caracteres, usar : \\ / ? * [ ] nem começar ou terminar com apóstrofo',
+      taken: '⚠ Esse nome já está em uso. Tente outro',
+      lastVisible: '⚠ A pasta de trabalho precisa ter ao menos uma planilha visível',
+      pivot: '⚠ Uma Tabela Dinâmica usa dados desta planilha',
+      protected: '⚠ A estrutura da pasta de trabalho está protegida',
+      noSheet: '⚠ Essa planilha não existe mais',
+    } as Record<string, string>)[why] ?? '⚠ Nada foi alterado',
+    duplicates: (removed: number, remaining: number) => removed
+      ? `${removed} ${removed === 1 ? 'valor duplicado encontrado e removido' : 'valores duplicados encontrados e removidos'}; ${remaining} ${remaining === 1 ? 'valor exclusivo permanece' : 'valores exclusivos permanecem'}`
+      : 'Nenhum valor duplicado encontrado',
     unsaved: 'Há alterações não salvas',
+    sheetProtected: '⚠ A célula ou o gráfico que você está tentando alterar está em uma planilha protegida. Para fazer uma alteração, desproteja a planilha (Revisão › Desproteger Planilha)',
   },
   es: {
     untitled: 'Libro1',
@@ -68,7 +132,39 @@ export const LABELS = {
     mergeLoses: 'Al combinar celdas, solo se conserva el valor superior izquierdo y se descartan los demás valores.',
     copied: 'Copiado — pega con Ctrl+V',
     clipboardBlocked: 'Usa Ctrl+V para pegar desde el portapapeles',
+    linesRefused: (why: string) => ({
+      offSheet: '⚠ Las celdas con datos quedarían fuera de la hoja',
+      array: '⚠ No se puede cambiar parte de una matriz o tabla de datos',
+      merge: '⚠ Esto cambiaría parte de una celda combinada',
+      table: '⚠ Hay una tabla o tabla dinámica en el camino',
+      object: '⚠ Hay una imagen, gráfico o comentario en el camino',
+      filter: '⚠ Esto cambiaría parte de un rango filtrado',
+    } as Record<string, string>)[why] ?? '⚠ No se insertó ni eliminó nada',
+    fillRefused: (why: string) => ({
+      merge: '⚠ Para hacer esto, todas las celdas combinadas deben tener el mismo tamaño',
+      array: '⚠ No se puede cambiar parte de una matriz',
+    } as Record<string, string>)[why] ?? '⚠ No se rellenó nada',
+    sortRefused: (why: string) => ({
+      empty: '⚠ Seleccione antes una celda de un bloque de datos',
+      array: '⚠ No se puede cambiar parte de una matriz o tabla de datos',
+      merge: '⚠ Para hacerlo, todas las celdas combinadas deben tener el mismo tamaño',
+      table: '⚠ Hay una tabla o tabla dinámica en el camino',
+      object: '⚠ Hay un comentario o un vínculo sobre varias celdas en el camino',
+      hidden: '⚠ Muestre antes las filas ocultas o filtradas',
+    } as Record<string, string>)[why] ?? '⚠ No se cambió nada',
+    tabRefused: (why: string) => ({
+      badName: '⚠ El nombre de la hoja no puede estar en blanco, tener más de 31 caracteres, usar : \\ / ? * [ ] ni empezar o terminar con apóstrofo',
+      taken: '⚠ Ese nombre ya está en uso. Pruebe con otro',
+      lastVisible: '⚠ Un libro debe contener al menos una hoja visible',
+      pivot: '⚠ Una tabla dinámica usa datos de esta hoja',
+      protected: '⚠ La estructura del libro está protegida',
+      noSheet: '⚠ Esa hoja ya no existe',
+    } as Record<string, string>)[why] ?? '⚠ No se cambió nada',
+    duplicates: (removed: number, remaining: number) => removed
+      ? `Se encontraron y quitaron ${removed} ${removed === 1 ? 'valor duplicado' : 'valores duplicados'}; ${remaining === 1 ? 'queda 1 valor único' : `quedan ${remaining} valores únicos`}`
+      : 'No se encontraron valores duplicados',
     unsaved: 'Tienes cambios sin guardar',
+    sheetProtected: '⚠ La celda o el gráfico que intentas cambiar está en una hoja protegida. Para hacer un cambio, desprotege la hoja (Revisar › Desproteger hoja)',
   },
 };
 

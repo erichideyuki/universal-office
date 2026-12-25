@@ -104,6 +104,8 @@ export class SheetApp {
   /** últimas cores escolhidas: os botões divididos de cor aplicam a última, como o Excel */
   lastFontColor = '#C00000';
   lastFill = '#FFFF00';
+  /** the Borders menu's Line Color: the border buttons draw with it */
+  borderColor = '#000000';
   private fileHandle: FileSystemFileHandle | null = null;
   /** onde o host guarda a pasta aberta/salva por ele (Electron: caminho) */
   private hostPath: string | null = null;

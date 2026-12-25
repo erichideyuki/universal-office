@@ -168,7 +168,7 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
   - **View** — Formula bar, Gridlines, Sheet tabs, Status bar, Freeze (panes
     at the active cell, top row, first column, unfreeze), Zoom, previous/next
     sheet, Theme, Accent color, Toolbar (compact or ribbon).
-  - **Insert** — Sheet, Function, AutoSum (Sum, Average, Count numbers, Max,
+  - **Insert** — Cells…, Rows, Columns, Sheet, Function, AutoSum (Sum, Average, Count numbers, Max,
     Min).
   - **Format** — Number (General, Number, Currency, Accounting, Short date,
     Long date, Time, Percentage, Fraction, Scientific, Text, More number
@@ -176,11 +176,45 @@ both products share menus, dialogs, keyboard handling, colors and plugins.
     (bold, italic, underline, strikethrough, bigger/smaller), Font color,
     Fill color, Alignment (horizontal, vertical, indent, wrap), Merge cells
     (merge & center, merge across, merge cells, unmerge), Borders (bottom,
-    top, left, right, none, all, outside, thick outside), Rows and Columns
-    (height/width, AutoFit, hide, unhide), Format Cells… (Number, Alignment,
-    Font and Fill tabs), Clear formats.
+    top, left, right, none, all, outside, thick outside, bottom double, thick
+    bottom, top and bottom, top and thick bottom, top and double bottom, Line
+    color, More borders…), Rows and Columns (height/width, AutoFit, hide,
+    unhide), Format Cells… (Number, Alignment, Font, Border and Fill tabs; the
+    Border tab has 13 line styles, colors, the None/Outline/Inside presets, the
+    inside lines and both diagonals), Clear formats.
   - **Tools** — Calculate now. **Help** — Keyboard shortcuts, About.
-- Context menu on the grid (cut, copy, paste, paste values, insert function,
+- Home › Cells: Insert and Delete (cells, rows, columns; Ctrl+Shift+= and Ctrl+-).
+- Data (ribbon tab and menu) and Home › Editing › Sort & Filter: Sort A to Z, Sort Z to A, Custom sort (three levels,
+  headers), Filter (Ctrl+Shift+L), Clear, Reapply, Remove Duplicates; the filter arrow's menu (sort, clear, search, values).
+- Sheet tabs: double-click to rename, right-click for Insert, Delete, Rename, Move, Tab Color, Hide and Unhide (also under
+  Home › Cells › Format › Organize sheets and Hide & unhide, and the Format menu); Ctrl+PageUp/PageDown skip hidden sheets.
+- Fill handle: drag the square on the selection's corner to copy or continue a series (numbers, dates by day or month,
+  month and weekday names in English, Portuguese and Spanish, text ending in a number); Ctrl swaps series and copy;
+  double-click fills down beside the data.
+- Data validation (Data › Data Tools): the dialog with Settings (any value, whole number, decimal, list, date, time,
+  text length, custom formula, with the eight comparisons), Input Message and Error Alert (Stop, Warning, Information),
+  and Clear All. A list cell shows its arrow; click it or press Alt+Down to pick an item. A typed value that breaks the
+  rule opens the alert under the editor (Retry/Cancel, Yes/No/Cancel or OK/Cancel), and the input message shows beside
+  the selected cell.
+- Text orientation (Home › Alignment › Orientation, and Format Cells › Alignment): angle up or down, vertical text,
+  rotate up or down, or any angle from -90 to 90 degrees; the row grows to hold the turned text.
+- Paste Special (Home › Paste, Ctrl+Alt+V): all, formulas, values, formats, validation, all except borders, column
+  widths, formulas or values with number formats; add, subtract, multiply or divide; Skip blanks, Transpose and Paste
+  Link. Format Painter (Home › Clipboard): one press paints the next selection, two quick presses keep it on until
+  Escape.
+- Page Setup (Page Layout tab, File › Page Setup, Format › Page layout): margins (Normal, Wide, Narrow or custom),
+  orientation, paper size, print area, print titles, gridlines and headings; the Page Setup dialog adds scaling (adjust
+  to a percentage or fit to pages), first page number, centering, header and footer sections, black and white, draft and
+  page order. Saved in the sheet and followed by print and PDF.
+- Defined names (Formulas › Defined Names, Insert menu): the Name Manager lists the workbook's names with what they refer
+  to and their scope, and makes, edits, renames and deletes them; Define Name makes one from the selection. A rename
+  rewrites every formula that uses the name.
+- Hyperlinks (Insert › Links, Ctrl+K): link the selection to a web page or file, a place in the workbook or an e-mail
+  address, with the text to display and a ScreenTip; edit or remove a link, and Clear hyperlinks from Home › Clear.
+- Sheet protection (Review › Protect, Home › Format): Protect Sheet with an optional password and the actions every
+  user keeps, Unprotect Sheet, and a cell's Locked and Hidden in Format Cells › Protection or Lock Cell. Locked cells of a
+  protected sheet refuse changes with Excel's message.
+- Context menu on the grid (cut, copy, paste, paste values, paste special, insert, delete, insert function, link,
   clear, merge, rows, columns, Format Cells), drag and drop of a spreadsheet
   to open it, unsaved-changes prompt on leaving the page.
 - A command whose API the element does not have stays hidden.
@@ -280,14 +314,27 @@ sheet.use({
 | `selectRange('B2:D8')` · `getSelection()` · `selectAll()` | Range selection (`'C:C'` columns, `'3:5'` rows, `'Sheet2!A1'`); `getSelection()` → `{ sheet, ref, range, col, row, c1, r1, c2, r2 }`. |
 | `setZoom(z)` · `getZoom()` | Zoom, 0.4–3. |
 | `setCellValue(col, row, text)` | Writes text as if typed (1-based column and row): `''` clears, `=…` is a formula. Returns `{ ok: true }` or `{ ok: false, message }`. |
-| `setActiveCellText(text)` | Same, for the active cell (formula-bar commit; undoable). |
+| `setActiveCellText(text, { validate })` | Same, for the active cell (formula-bar commit; undoable). `validate: true` runs the cell's data validation first, as typing does: a Stop rule refuses, Warning and Information ask. |
 | `beginEdit(col, row, text?)` · `commitEdit()` · `cancelEdit()` | Inline editor. |
 | `undo()` · `redo()` · `canUndo()` · `canRedo()` | Undo and redo of typing, pasting, clearing, filling, formatting, merging, sizes, hiding, freezing and gridlines (100 steps). |
 | `copy()` · `cut()` · `paste(text?, { valuesOnly })` | The selection as tab-separated text (what goes to the clipboard); pasting inside the element brings formulas (relative references adjusted; a cut moves them unchanged) and formats; outside text becomes cells, as typed. |
+| `getPageSetup()` · `setPageSetup(p)` | The active sheet's Page Setup as a `SheetPageSetup`: `paper` (Excel's `paperSize` code, `null` = not set), `landscape`, `scale` (10 to 400), `fit` (`[wide, tall]` pages, 0 = automatic; `null` = adjust to `scale`), `firstPage` (`null` = auto), `overThenDown`, `blackAndWhite`, `draft`, `margins` (left, right, top, bottom, header, footer in inches; `null` = not set), `centerH`, `centerV`, `gridlines`, `headings`, `header` and `footer` (left, center and right sections, with Excel's `&P`, `&N`, `&D`, `&T`, `&F`, `&A` codes), `scaleWithDoc`, `alignWithMargins`, `printArea`, `titleRows`, `titleCols` (as typed, like `A1:D20`, `$1:$2`, `$A:$B`). `getPageSetup()` is `null` on a chart sheet. `setPageSetup` writes only what changed, in one undo step, and returns `'ok'`, `'same'` or a `PageSetupRefusal` (`'noSheet'`, `'scale'`, `'fit'`, `'firstPage'`, `'margins'`, `'tooLong'`, `'area'`, `'titleRows'`, `'titleCols'`, `'error'`). |
+| `getDefinedNames()` · `setDefinedName(name, scope, refersTo, old?)` · `deleteDefinedNames(names)` | The Name Manager. `getDefinedNames()` lists the names the user made as `SheetDefinedName` (`name`, `scope`: the sheet tab index or `null` for the workbook, `refersTo` in the formula language); hidden and built-in names (print area, print titles, filter range) are left out. `setDefinedName` makes a name (no `old`) or edits the one `old` names (`{ name, scope }`, as listed; the scope stays); references without a sheet take the active sheet's. A new name, a changed formula and a deletion are one undo step each; a rename rewrites every formula that uses the name and, like a sheet rename, starts the undo history over. Returns `'ok'`, `'same'` or a `NameRefusal` (`'noBook'`, `'name'`, `'taken'`, `'formula'`, `'missing'`, `'error'`). |
+| `getHyperlinkState()` · `setHyperlink(link)` · `clearHyperlinks()` | Insert Link. `getHyperlinkState()` is the active cell's link as a `HyperlinkState` (`has`, `target`, `location`, `tooltip`, and `text`: the text to display, `null` when it cannot be changed, on a formula or several cells). `setHyperlink({ target?, location?, tooltip?, text? })` links the selection to an address (`target`, also `mailto:`) or a place (`location`: `Sheet!A1` or a defined name), one of the two; an empty cell gets the address or place as text, `text` replaces the active cell's; the cells take the hyperlink look; links inside the selection are replaced. `clearHyperlinks()` removes the selection's links and keeps text and look. One undo step each; they return `'ok'`, `'same'` or a `HyperlinkRefusal` (`'noSheet'`, `'address'`, `'location'`, `'partial'`, `'large'`, `'error'`). |
+| `getSheetProtection()` · `protectSheet(password, allow?)` · `unprotectSheet(password?)` · `canEditCell(col, row)` | Sheet protection. `getSheetProtection()` is a `SheetProtection` (`on`, `password`: whether it has one, `allow`: the boxes of `PROTECT_BOXES`, from `selectLockedCells` to `scenarios`). `protectSheet` protects the active sheet; the password (may be empty) is saved hashed as Excel does (SHA-512, salted, 100,000 rounds) and `allow` sets the boxes (the others as Excel opens them: only the two selections). `unprotectSheet` lifts it when the password matches (SHA-512 or the older short hash; another algorithm answers `'unsupported'`). Both clear the undo history, as Excel does, and return `'ok'`, `'same'` or a `ProtectRefusal` (`'nosheet'`, `'password'`, `'unsupported'`, `'protected'`, `'failed'`, `'error'`). While protected, a change to a locked cell, or one a box forbids, is refused with the `us-protected` event and changes nothing; `canEditCell` says whether a cell takes typing. A cell's Locked and Hidden are `setFormat({ protection: { locked, hidden } })` (refused while protected) and `getCellFormat().locked/hidden`; a hidden formula leaves the formula bar while the sheet is protected. |
+| `pasteSpecial({ what, operation, skipBlanks, transpose })` · `pasteLink()` · `getClipState()` | Paste Special of the last Copy made in the element: `what` is a `PasteWhat` (`'all'`, `'formulas'`, `'values'`, `'formats'`, `'validation'`, `'allExceptBorders'`, `'columnWidths'`, `'formulasAndNumberFormats'`, `'valuesAndNumberFormats'`), `operation` a `PasteOperation` (`'none'`, `'add'`, `'subtract'`, `'multiply'`, `'divide'`). One copy at the selection's top-left, or tiled over a selection that holds a whole number of copies; one undo step. Returns `'ok'`, `'same'` or a `PasteRefusal` (`'noClip'`, `'cut'`, `'size'`, `'edge'`, `'locked'`, `'error'`). `pasteLink()` writes formulas that point at the copied cells. `getClipState()` says whether a copy is held, whether it was a Cut and whether the Format Painter is on. |
+| `formatPainter(lock?)` · `cancelFormatPainter()` · `formatPainterMode` | Format Painter: picks the selection's formats and paints them on the next selection made with the mouse (`lock`: on every one, until Escape or `cancelFormatPainter()`). The `us-painter` event reports `{ active, locked }`. |
 | `fill('down' \| 'right')` · `clear('contents' \| 'formats' \| 'all')` | Fill down/right (formulas adjusted) and Clear. |
-| `setFormat({ font, fill, border, align, numFmt })` | Formats the selection in one undo step: `font: { bold, italic, underline, strike, size, name, color }`, `fill: '#RRGGBB' \| null`, `align: { horizontal, vertical, wrapText, indent }`, `numFmt: 'percent' \| { code }`. Also `setFont`, `setAlignment`, `setNumberFormat`, `adjustDecimals(±1)`, `setBorders(kind)`. Whole columns/rows get the column/row style, like Excel. |
-| `getCellFormat()` | Formatting of the active cell (font, fill, alignment, wrap, number format code, merged). |
+| `autoFill(target, { copy })` · `autoFillDown()` | AutoFill, the fill handle: fills `target` (the selection extended down, up, right or left) with copies or series as Excel, formulas shifted; `copy` swaps a series and a copy (Ctrl). `autoFillDown()` is the double click (down as far as the column beside holds data). Return `null`, or a `FillRefusal` (`'shape'`, `'merge'`, `'array'`, `'noSheet'`, `'error'`); nothing changes then. |
+| `setFormat({ font, fill, border, align, numFmt })` | Formats the selection in one undo step: `font: { bold, italic, underline, strike, size, name, color }`, `fill: '#RRGGBB' \| null`, `align: { horizontal, vertical, wrapText, indent, rotation }` (`rotation` is the file's `textRotation`: 1 to 90 degrees up, 91 to 180 for 1 to 90 down, 255 vertical, 0 straight), `numFmt: 'percent' \| { code }`. Also `setFont`, `setAlignment`, `setNumberFormat`, `adjustDecimals(±1)`, `setBorders(kind)`. Whole columns/rows get the column/row style, like Excel. |
+| `setBorderEdges(edges)` · `getBorderState()` | Format Cells › Border: each edge of the selection (`top`, `bottom`, `left`, `right`, `insideH`, `insideV`, `diagUp`, `diagDown`) drawn with a pen `{ style, color }` (`BORDER_LINE_STYLES`: the 13 Excel line styles), cleared (`null`) or left out (kept). One undo step. `getBorderState()` reads each edge as a pen, `null` or `'mixed'`, and `multiRow`/`multiCol` (whether the selection has inside lines). |
+| `getCellFormat()` | Formatting of the active cell (font, fill, alignment, wrap, indent, `rotation` as the file's `textRotation`, number format code, merged). |
 | `merge('center' \| 'across' \| 'cells')` · `unmerge()` · `mergeLosesData()` | Merge cells (only the upper-left value is kept, like Excel). |
+| `insertCells('down' \| 'right' \| 'rows' \| 'cols')` · `deleteCells('up' \| 'left' \| 'rows' \| 'cols')` · `selectionLines()` | Insert or delete cells, whole rows or whole columns at the selection (formulas, names, formats, conditional formats and validations follow, as Excel). Returns `null` when done, or a `LinesRefusal` (`'offSheet'`, `'array'`, `'merge'`, `'table'`, `'object'`, `'filter'`, `'noSheet'`, `'error'`) when it would break something the editor cannot move yet; nothing changes then. `selectionLines()` says whether whole rows or columns are selected. |
+| `sort(keys, { header, range })` · `sortQuick(descending?)` · `removeDuplicates(cols, { header, range })` · `currentRegion()` | Sort rows by up to any number of columns, as Excel (numbers, text ignoring case, logicals, errors; blanks last; ties keep their order; formulas follow their rows), and Remove Duplicates. Without `range`, the block around the active cell. Return `null` (or `{ removed, remaining }`) when done, or a `SortRefusal` (`'empty'`, `'merge'`, `'array'`, `'table'`, `'object'`, `'hidden'`, `'noSheet'`, `'error'`); nothing changes then. |
+| `getValidationState()` · `setValidation(rule)` · `clearValidation()` · `validationList(col, row)` · `validationPrompt(col, row)` | Data Validation: `setValidation` sets a `SheetValidation` (`kind`, `operator`, `source1`/`source2` typed in the workbook's formula language, the dropdown, blank, input message and error alert options) on the selection, whose cells leave any other validation first; one undo step. Returns `'ok'`, `'same'` or a `ValidationRefusal` (`'noSheet'`, `'locked'`, `'bad'`, `'source1'`, `'source2'`, `'order'`, `'listTooLong'`, `'listComma'`, `'tooLong'`, `'error'`). `getValidationState()` reads the active cell's rule and whether the selection holds several (`mixed`), one only in part (`partial`) or one this editor does not change (`locked`). Typing in a cell runs its rule as Excel does (the `us-validation-alert` event), and a refused value keeps the editor open: clicks and commands wait until it is fixed or cancelled. |
+| `toggleFilter()` · `filterRange` · `filterItems(col)` · `setFilter(col, values \| null, blanks?)` · `setFilterExcept(col, excluded, blanks?)` · `clearFilters()` · `reapplyFilter()` · `sortFilterColumn(col, descending?)` | The AutoFilter: arrows on the header row, value lists per column (rows that fail are hidden and the criteria saved in the file). A click on an arrow fires `us-filter-menu` (`{ col, x, y }`); the bars open the filter menu. |
+| `getSheetStates()` · `getTabColors()` · `renameSheet(i, name)` · `deleteSheet(i)` · `moveSheet(i, to)` · `setSheetHidden(i, hidden)` · `setTabColor(i, color \| null)` | Sheet tabs, as Excel: a rename rewrites every formula, name, link and chart that names the sheet; a delete turns references to it into `#REF!` and removes its parts. Not undoable (as in Excel); unsaved edits stay. Return a `SheetTabResult`: `'ok'`, or `'badName'`, `'taken'`, `'lastVisible'`, `'pivot'`, `'protected'`, `'noSheet'`, `'error'` (nothing changes). `getSheetStates()` gives `SheetVisibility` per sheet (`'visible'`, `'hidden'`, `'veryHidden'`). |
 | `freezePanes(cols?, rows?)` · `frozenPanes` | Freeze panes (no arguments: at the active cell; `0, 0` unfreezes). |
 | `showGridlines` | Gridlines on the active sheet (saved). |
 | `columnWidth(col?)` · `setColumnWidth(w)` · `rowHeightPt(row?)` · `setRowHeight(pt)` · `autofitColumns()` · `autofitRows()` · `setHidden('cols' \| 'rows', hidden)` | Sizes (column width in characters, as Excel shows it; row height in points) and hide/unhide for the selection. |
@@ -323,6 +370,7 @@ bar.addEventListener('keydown', (e) => {
 | `us-ready` | — | The loaded workbook is open in the engine (`ready` resolved). |
 | `us-error` | `{ code, message }` | Something failed: `no-webassembly`, `open` (the workbook could not be opened), `engine` (the engine stopped; open the workbook again), `command` (one operation failed and changed nothing). |
 | `us-link-click` | `{ ref, address, location }` | Cancelable: a hyperlink was clicked. Not cancelled, an `http:`, `https:` or `mailto:` address opens in a new window and an internal location selects its sheet and cell; other schemes open only if the page handles the event. |
+| `us-protected` | `{ op }` | The protection of the sheet refused a change (a locked cell, or an action its boxes forbid); nothing changed. |
 | `us-entry-error` | `{ message }` | Input was refused (invalid formula, part of an array) — Excel's message, in the formula language. |
 | `us-zoom` | `{ zoom }` | Zoom changed. |
 | `us-theme-change` | `{ theme }` | The effective light/dark theme changed. |
@@ -386,12 +434,10 @@ they work on any keyboard layout). Help › Keyboard shortcuts lists them all.
 
 ## Current limitations
 
-Not yet available (and so not in the bars): inserting or deleting rows,
-columns and cells; sorting and filtering; inserting charts, images, shapes,
-comments and hyperlinks; editing conditional formatting, data validation and
-cell styles; renaming, deleting and moving sheets; Paste Special beyond
-values; page setup and print options (print and PDF follow the workbook's own
-page setup, paginated as Excel); right-to-left editing (right-to-left sheets are drawn only by
+Not yet available (and so not in the bars): inserting charts, images, shapes,
+comments and hyperlinks; editing conditional formatting and cell styles;
+copying sheets; page breaks, the header and footer presets and a different
+first or odd and even page header in Page Setup; right-to-left editing (right-to-left sheets are drawn only by
 `renderRegionToCanvas`); hiding the row and column headings.
 
 ## License

@@ -13,7 +13,7 @@ import {
   pickLabels, showToast, extendCompact, extendRibbon, hideInCompact, hideInRibbon,
   type BarContext, type BarContribution, type BarHandle, type BarNoticeTone, type MenuEntry, type UiLang,
 } from '@universal-office/ui';
-import type { UniversalSheetElement } from './universal-sheet.js';
+import type { SheetTabResult, UniversalSheetElement } from './universal-sheet.js';
 import { appFor, looksLikeWorkbook, type SheetApp } from './chrome-app.js';
 import { registerSheetCommands, type ChromeCtl } from './chrome-commands.js';
 import { compactLayout, ribbonLayout } from './chrome-layout.js';
@@ -22,10 +22,10 @@ import { LABELS, type ChromeLabels } from './chrome-labels.js';
 import { applyTheme } from './chrome-theme.js';
 import { bindHostFonts, hostOf } from './chrome-host.js';
 import {
-  aboutDialog, columnWidthDialog, confirmMerge, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog,
+  aboutDialog, columnWidthDialog, confirmDeleteSheet, confirmMerge, moveSheetDialog, renameSheetDialog, unhideSheetDialog, customNumberFormatDialog, findDialog, formatCellsDialog, goToDialog, linesDialog, sortDialog, removeDuplicatesDialog, validationDialog, pasteSpecialDialog, pageSetupDialog, pageSetupRefused, nameManagerDialog, defineNameDialog, hyperlinkDialog, linkRefused, protectSheetDialog, unprotectSheetDialog, filterMenu,
   insertFunctionDialog, propertiesDialog, rowHeightDialog, shortcutsDialog, type DialogEnv,
 } from './chrome-dialogs.js';
-import type { WidgetEnv } from './chrome-widgets.js';
+import { sheetMenu, type WidgetEnv } from './chrome-widgets.js';
 
 export type { UniversalSheetHost, UniversalSheetHostFile, UniversalSheetExportKind } from './chrome-host.js';
 
@@ -103,6 +103,13 @@ export const CHROME_CSS = /* css */ `
   color: var(--u-color-primary, #2e8b4e); font-weight: 600;
   background: color-mix(in srgb, var(--u-color-primary, #2e8b4e) 12%, transparent);
 }
+.us-tab.us-tab-colored { box-shadow: inset 0 -3px 0 var(--us-tab-color); }
+.us-tab.us-tab-colored.uo-on { box-shadow: inset 0 -2px 0 var(--us-tab-color); }
+.us-tab-rename {
+  font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 8px; flex: none; min-width: 4ch;
+  border: 1px solid var(--u-color-primary, #2e8b4e); background: var(--u-color-surface, light-dark(#fff, #1b1b1f)); color: inherit;
+}
+.us-sheet-list { width: 100%; }
 .us-tabs-row .uo-btn { height: 28px; min-width: 28px; }
 .us-tabs-row .uo-ic { width: 18px; height: 18px; }
 
@@ -126,10 +133,35 @@ export const CHROME_CSS = /* css */ `
 .us-find-opts .uo-field { flex: 1 1 0; }
 .us-find-msg { min-height: 18px; font-size: 12.5px; color: var(--u-color-on-surface-variant, #44474f); }
 .us-check { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.us-ps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+.us-check:has(input:disabled) { opacity: .5; cursor: default; }
+.us-filter-list { display: flex; flex-direction: column; gap: 2px; max-height: min(45vh, 320px); overflow: auto; box-sizing: border-box; }
 .us-fn-list {
   width: 100%; border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 8px; padding: 4px;
   background: var(--u-color-surface-container-lowest, light-dark(#fff, #121316)); color: inherit; font: inherit; font-size: 13px;
 }
+/* Format Cells › Border */
+.us-bd { flex-direction: row; gap: 16px; align-items: flex-start; }
+.us-bd-line { display: flex; flex-direction: column; gap: 6px; }
+.us-bd-head { font-size: 12.5px; color: var(--u-color-on-surface-variant, #44474f); }
+.us-bd-styles { display: grid; grid-template-columns: repeat(2, auto); gap: 2px; border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 8px; padding: 4px; }
+.us-bd-style, .us-bd-edge, .us-bd-preset { border: 1px solid transparent; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; padding: 3px 4px; font: inherit; }
+.us-bd-style svg { display: block; }
+.us-bd-style[aria-selected=true], .us-bd-edge[aria-pressed=true] { border-color: var(--u-color-primary, #2e8b4e); background: color-mix(in srgb, var(--u-color-primary, #2e8b4e) 14%, transparent); }
+.us-bd-edge[aria-pressed=mixed] { border-style: dashed; border-color: var(--u-color-outline, #74777f); }
+.us-bd-style:focus-visible, .us-bd-edge:focus-visible, .us-bd-preset:focus-visible { outline: 2px solid var(--u-color-primary, #2e8b4e); outline-offset: 1px; }
+.us-bd-right { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.us-bd-presets { display: flex; gap: 6px; }
+.us-bd-preset { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; min-width: 64px; border-color: var(--u-color-outline-variant, #c4c6d0); }
+.us-bd-preset:disabled, .us-bd-edge:disabled { opacity: .4; cursor: default; }
+.us-bd-preview { border: 1px solid var(--u-color-outline-variant, #c4c6d0); border-radius: 8px; background: var(--u-color-surface-container-lowest, light-dark(#fff, #121316)); }
+.us-bd-edges { display: grid; grid-template-columns: repeat(4, 32px); gap: 4px; }
+.us-bd-edge { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border-color: var(--u-color-outline-variant, #c4c6d0); }
+.us-bd-edge .uo-ic { width: 20px; height: 20px; }
+.us-bd-diag { font-size: 18px; line-height: 1; }
+.us-bd-note { font-size: 12px; color: var(--u-color-on-surface-variant, #44474f); max-width: 220px; }
+.us-dialog-note { margin: 0; font-size: 12px; color: var(--u-color-on-surface-variant, #44474f); }
+@media (max-width: 560px) { .us-bd { flex-direction: column; } }
 .us-fmt-pane input[type=color] { width: 56px; height: 32px; padding: 2px; border-radius: 8px; border: 1px solid var(--u-color-outline-variant, #c4c6d0); background: transparent; }
 .us-props { border-collapse: collapse; width: 100%; font-size: 13px; }
 .us-props th { text-align: left; font-weight: 500; color: var(--u-color-on-surface-variant, #44474f); padding: 4px 16px 4px 0; vertical-align: top; white-space: nowrap; }
@@ -154,7 +186,7 @@ const GRID_KEYS = new Set(['Ctrl+Z', 'Ctrl+Y', 'Ctrl+A', 'Ctrl+C', 'Ctrl+X', 'Ct
 /** Atalhos de APLICATIVO (valem com o foco num campo e fora do elemento). */
 const APP_SHORTCUTS = new Set(['open', 'save', 'saveAs', 'print', 'find', 'replace', 'goto']);
 /** Atalhos extras do Excel para o mesmo comando. */
-const ALIASES: Record<string, string> = { F5: 'goto', 'Ctrl+Shift+F': 'dlg:formatCells', 'Ctrl+Shift+P': 'dlg:formatCells' };
+const ALIASES: Record<string, string> = { F5: 'goto', 'Ctrl++': 'cells:insert', 'Ctrl+Shift++': 'cells:insert', 'Ctrl+Shift+F': 'dlg:formatCells', 'Ctrl+Shift+P': 'dlg:formatCells' };
 
 let lastFocused: WeakRef<UniversalSheetElement> | null = null;
 
@@ -184,6 +216,8 @@ class SheetChrome {
   private readonly L: ChromeLabels;
   private readonly lang: UiLang;
   private bar: BarHandle | null = null;
+  /** When the Format Painter button was last pressed (two presses close together = Excel's double click). */
+  private painterPress = 0;
   private formula: FormulaBar | null = null;
   private tabs: SheetTabs | null = null;
   private status: StatusBar | null = null;
@@ -248,6 +282,12 @@ class SheetChrome {
       if (!hidden.has('view:sheetTabs') && !hidden.has('sheetTabs')) {
         this.tabs = new SheetTabs(el, this.ctx);
         this.tabs.el.hidden = app.prefs.get('sheetTabs') === '0';
+        this.tabs.onRefused = (why) => this.flash(this.L.tabRefused(why));
+        // a tab's own menu (right-click), as Excel's
+        this.tabs.el.addEventListener('us-tab-menu', ((e: CustomEvent<{ x: number; y: number }>) => {
+          const items: MenuEntry[] = ['sheet:insert', 'sheet:delete', '-', ...sheetMenu(env, this.ctx)];
+          openMenu(items, { x: e.detail.x, y: e.detail.y }, { lang: this.lang, registry: this.reg, layer: this.layer, onClose: () => this.after() });
+        }) as EventListener, { signal: this.ac.signal });
         bottomEl.appendChild(this.tabs.el);
       }
       this.status = new StatusBar(el, app, this.ctx);
@@ -290,7 +330,7 @@ class SheetChrome {
       flash: (m) => this.flash(m),
       find: (replace) => findDialog(d(), replace),
       goTo: () => { void goToDialog(d()); },
-      formatCells: (tab) => { void formatCellsDialog(d(), tab); },
+      formatCells: (tab) => { void formatCellsDialog(d(), tab, this.app.borderColor); },
       customNumberFormat: () => { void customNumberFormatDialog(d()); },
       columnWidth: () => { void columnWidthDialog(d()); },
       rowHeight: () => { void rowHeightDialog(d()); },
@@ -315,10 +355,109 @@ class SheetChrome {
         if (valuesOnly || !navigator.clipboard?.readText) { internal(); return; }
         void navigator.clipboard.readText().then((t) => { if (t) { this.el.paste(t, opts); this.after(); } else internal(); }, internal);
       },
+      lines: (insert, mode) => {
+        void (async () => {
+          const whole = mode === 'rows' || mode === 'cols' ? mode : mode === 'shift' ? null : this.el.selectionLines();
+          const m = whole ?? await linesDialog(d(), insert);
+          if (!m) return;
+          const why = insert
+            ? this.el.insertCells(m as 'down' | 'right' | 'rows' | 'cols')
+            : this.el.deleteCells(m as 'up' | 'left' | 'rows' | 'cols');
+          if (why && why !== 'error') this.flash(this.L.linesRefused(why));
+          this.after();
+        })();
+      },
+      sort: (how) => {
+        void (async () => {
+          let why: string | null;
+          if (how === 'custom') {
+            const o = await sortDialog(d());
+            if (!o) return;
+            why = this.el.sort(o.keys, { header: o.header, range: o.range });
+          } else why = this.el.sortQuick(how === 'desc');
+          if (why && why !== 'error') this.flash(this.L.sortRefused(why));
+          this.after();
+        })();
+      },
+      removeDuplicates: () => {
+        void (async () => {
+          const o = await removeDuplicatesDialog(d());
+          if (!o) return;
+          const r = this.el.removeDuplicates(o.cols, { header: o.header, range: o.range });
+          if (typeof r === 'string') { if (r !== 'error') this.flash(this.L.sortRefused(r)); } else this.flash(this.L.duplicates(r.removed, r.remaining));
+          this.after();
+        })();
+      },
+      validation: () => { void validationDialog(d()); },
+      nameManager: () => { void nameManagerDialog(d()); },
+      defineName: () => { const env = d(); void defineNameDialog(env).then(() => env.after()); },
+      hyperlink: () => { void hyperlinkDialog(d()); },
+      protectSheet: () => { void protectSheetDialog(d()); },
+      unprotectSheet: () => { void unprotectSheetDialog(d()); },
+      clearHyperlinks: () => {
+        const why = this.el.clearHyperlinks();
+        if (why !== 'ok' && why !== 'same') { const m = linkRefused(d(), why); if (m) this.flash(m); }
+        this.after();
+      },
+      pageSetup: (tab) => { void pageSetupDialog(d(), tab); },
+      setPage: (change) => {
+        const p = this.el.getPageSetup();
+        if (!p) { const m = pageSetupRefused(d(), 'noSheet'); if (m) this.flash(m); return; }
+        change(p);
+        const why = this.el.setPageSetup(p);
+        const m = why === 'ok' || why === 'same' ? null : pageSetupRefused(d(), why);
+        if (m) this.flash(m);
+        this.after();
+      },
+      pasteSpecial: () => { void pasteSpecialDialog(d()); },
+      formatPainter: () => {
+        const now = Date.now();
+        const double = now - this.painterPress < 500 && this.el.formatPainterMode === 'once';
+        this.painterPress = now;
+        if (double) this.el.formatPainter(true);
+        else if (this.el.formatPainterMode !== 'off') this.el.cancelFormatPainter();
+        else this.el.formatPainter(false);
+        this.after();
+      },
+      filter: (how) => {
+        const why = how === 'toggle' ? this.el.toggleFilter() : how === 'clear' ? this.el.clearFilters() : this.el.reapplyFilter();
+        if (typeof why === 'string' && why !== 'error') this.flash(this.L.sortRefused(why));
+        this.after();
+      },
       insertSheet: () => {
         try { this.flash(this.L.sheetAdded(this.el.addSheet())); } catch (e) { this.flash(this.L.failed(String(e))); }
         this.after();
       },
+      renameSheet: () => {
+        if (this.tabs?.beginRename(this.el.activeSheet)) return;
+        void (async () => {
+          const v = await renameSheetDialog(d());
+          if (v !== null) this.tabResult(this.el.renameSheet(this.el.activeSheet, v));
+        })();
+      },
+      deleteSheet: () => {
+        void (async () => {
+          const i = this.el.activeSheet;
+          if (!(await confirmDeleteSheet(d(), this.el.getSheetNames()[i] ?? ''))) return;
+          this.tabResult(this.el.deleteSheet(i));
+        })();
+      },
+      moveSheet: () => {
+        void (async () => {
+          const i = this.el.activeSheet;
+          const to = await moveSheetDialog(d());
+          if (to !== null) this.tabResult(this.el.moveSheet(i, to));
+        })();
+      },
+      hideSheet: () => this.tabResult(this.el.setSheetHidden(this.el.activeSheet, true)),
+      unhideSheet: () => {
+        void (async () => {
+          const i = await unhideSheetDialog(d());
+          if (i === null) return;
+          if (this.tabResult(this.el.setSheetHidden(i, false))) this.el.selectSheet(i);
+        })();
+      },
+      setTabColor: (color) => { this.tabResult(this.el.setTabColor(this.el.activeSheet, color)); },
       toolbarMode: () => this.mode(),
       setToolbarMode: (m) => {
         this.app.prefs.set('toolbar', m);
@@ -381,6 +520,14 @@ class SheetChrome {
     this.status?.sync();
   }
 
+  /** A sheet tab command's answer: refusals are flashed; true when it went through. */
+  private tabResult(r: SheetTabResult): boolean {
+    // 'error' was already reported by the component
+    if (r !== 'ok' && r !== 'error') this.flash(this.L.tabRefused(r));
+    this.after();
+    return r === 'ok';
+  }
+
   flash(msg: string): void {
     if (this.status) this.status.flash(msg);
     else if (msg) showToast(this.layer, msg);
@@ -411,8 +558,11 @@ class SheetChrome {
     const { el } = this;
     const signal = this.ac.signal;
     const resync = (): void => this.sync();
-    for (const t of ['us-selection', 'us-change', 'us-zoom', 'us-edit']) el.addEventListener(t, resync, { signal });
+    for (const t of ['us-selection', 'us-change', 'us-zoom', 'us-edit', 'us-painter']) el.addEventListener(t, resync, { signal });
     el.addEventListener('us-entry-error', ((e: CustomEvent<{ message: string }>) => { if (e.detail.message) this.flash(`⚠ ${e.detail.message}`); }) as EventListener, { signal });
+    el.addEventListener('us-protected', () => { this.flash(this.L.sheetProtected); }, { signal });
+    el.addEventListener('us-fill-refused', ((e: CustomEvent<{ why: string }>) => { this.flash(this.L.fillRefused(e.detail.why)); }) as EventListener, { signal });
+    el.addEventListener('us-filter-menu', ((e: CustomEvent<{ col: number }>) => { void filterMenu(this.dialogEnv(), e.detail.col); }) as EventListener, { signal });
     el.addEventListener('us-theme-change', () => { this.titleTheme(); this.sync(); }, { signal });
     el.addEventListener('focusin', () => { lastFocused = new WeakRef(el); }, { signal });
   }
@@ -462,7 +612,7 @@ class SheetChrome {
       if (isField(path[0])) return;
       e.preventDefault();
       const items: MenuEntry[] = [
-        'cut', 'copy', 'paste', 'paste:values', '-', 'function', '-', 'clear:contents', 'clear:formats', '-',
+        'cut', 'copy', 'paste', 'paste:values', 'paste:special', '-', 'cells:insert', 'cells:delete', 'clear:contents', 'clear:formats', '-', 'function', 'dlg:hyperlink', '-',
         { id: 'ctx:merge', label: { en: 'Merge', pt: 'Mesclar', es: 'Combinar' }, icon: 'cell_merge', submenu: ['merge:center', 'merge:across', 'merge:cells', 'merge:off'] },
         { id: 'ctx:rows', label: { en: 'Rows', pt: 'Linhas', es: 'Filas' }, icon: 'table_rows', submenu: ['row:height', 'row:autofit', '-', 'row:hide', 'row:unhide'] },
         { id: 'ctx:cols', label: { en: 'Columns', pt: 'Colunas', es: 'Columnas' }, icon: 'view_column', submenu: ['col:width', 'col:autofit', '-', 'col:hide', 'col:unhide'] },

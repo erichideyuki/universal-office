@@ -272,6 +272,10 @@ pub fn read_styles(root: Option<El<'_>>, cx: &ColorContext) -> Styles {
                 });
                 rec.justify_last_line = on(al.attr("justifyLastLine"));
             }
+            if let Some(pr) = xf.first_child("protection") {
+                rec.unlocked = pr.attr("locked").is_some_and(|v| v == "0" || v == "false");
+                rec.hidden = on(pr.attr("hidden"));
+            }
             cell_xfs.push(rec);
         }
     }

@@ -440,6 +440,8 @@ struct RowFacts {
     runs: HashMap<u32, Vec<RunFont>>,
     /// Rows with a wrapped text (their auto height is the saved `ht`).
     wrapped: std::collections::HashSet<u32>,
+    /// Rows with a turned text: the fit grows them past their fonts.
+    turned: std::collections::HashSet<u32>,
     /// The automatic heights of the screen (px), which the print scales.
     fit: crate::grid::RowFit,
 }
@@ -494,6 +496,7 @@ impl SheetGeom {
         }
         if let Some(ht) = self.ws_default_custom
             && !facts.fonts.contains_key(&r)
+            && !facts.turned.contains(&r)
         {
             return self.ht_dots(ht, normal);
         }
@@ -535,6 +538,7 @@ impl SheetGeom {
         let meta = facts.metas.binary_search_by_key(&(r - 1), |(k, _)| *k).ok().and_then(|i| facts.metas.get(i)).map(|(_, m)| *m);
         let custom = meta.is_some_and(|m| m.flags & uo_calc::store::RowMeta::CUSTOM_HEIGHT != 0 && m.height.is_some())
             || facts.wrapped.contains(&r)
+            || facts.turned.contains(&r)
             || (self.ws_default_custom.is_some() && !facts.fonts.contains_key(&r));
         let mut h = n.p().row();
         let mut d = n.p().descent();
@@ -617,6 +621,7 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
     let mut fonts: HashMap<u32, Vec<usize>> = HashMap::new();
     let mut runs: HashMap<u32, Vec<RunFont>> = HashMap::new();
     let mut wrapped = std::collections::HashSet::new();
+    let mut turned = std::collections::HashSet::new();
     let mut max_r = 0;
     let mut max_c = 0;
     // the raw cells (no formatting): a value is content
@@ -657,6 +662,11 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
             if print_text::wraps(xf) {
                 wrapped.insert(r);
             }
+            // a turned text adds neither the line nor the descent of its font to the row
+            if xf.text_rotation.is_some_and(|t| t != 0.0) {
+                turned.insert(r);
+                continue;
+            }
             let fid = uo_jsnum::conv::js_index(xf.font_id, styles.fonts.len()).unwrap_or(0);
             if let Some(f) = styles.fonts.get(fid).filter(|f| f.vert_align.is_some() && seen_raised.insert(fid)) {
                 runs.entry(r).or_default().push((f.name.clone(), f.size, f.bold, f.italic, f.vert_align));
@@ -676,7 +686,7 @@ fn scan(book: &Book, ctx: &mut Ctx<'_>, grid: &Grid, sheet: usize) -> (Option<Re
         }
     }
     let range = (max_r > 0).then_some(Rect { r0: 1, c0: 1, r1: max_r, c1: max_c });
-    (range, RowFacts { metas, fonts, runs, wrapped, fit: crate::grid::RowFit::default() })
+    (range, RowFacts { metas, fonts, runs, wrapped, turned, fit: crate::grid::RowFit::default() })
 }
 
 /// Bands of sizes: a band ends before the size that would pass `avail` (with the device pad), at a manual break, and
