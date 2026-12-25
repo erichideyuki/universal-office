@@ -140,6 +140,20 @@ impl<'d, S: PdfSink> PageWriter<'d, S> {
         self.end();
     }
 
+    /// Rectangles of one colour (`[x, y, w, h]`, y from the top) in one path: where two of them meet they fill what each one would.
+    pub fn fill_rects(&mut self, rects: &[[f64; 4]], color: &PdfColor) {
+        if rects.is_empty() || !self.begin(rects.len() as u64) {
+            return;
+        }
+        put!(self.content, "{} rg\n", Rgb(color));
+        for &[x, y_top, w, h] in rects {
+            let y = self.flip_y(y_top + h);
+            put!(self.content, "{} {} {} {} re\n", F(x), F(y), F(w), F(h));
+        }
+        self.content.extend_from_slice(b"f\n");
+        self.end();
+    }
+
     /// A line segment (borders, underline, dividers); y from the top.
     #[allow(clippy::too_many_arguments)]
     pub fn line(&mut self, x0: f64, y0_top: f64, x1: f64, y1_top: f64, color: &PdfColor, width_pt: f64, dash: &[f64]) {
@@ -236,7 +250,7 @@ impl<'d, S: PdfSink> PageWriter<'d, S> {
                             pen -= (n * size_pt) / 1000.0;
                         }
                     }
-                    put!(*c, "<{:04x}>", g.gid);
+                    put_cid(c, g.gid);
                     pen += (font.width_thousandths(g.gid) * size_pt) / 1000.0;
                 }
                 c.extend_from_slice(b"] TJ\n");
@@ -432,4 +446,14 @@ impl<S: PdfSink> Drop for PageWriter<'_, S> {
     fn drop(&mut self) {
         let _ = self.finish_inner();
     }
+}
+
+/// `<{:04x}>`, without the formatter: a sheet has half a million of them.
+fn put_cid(out: &mut Vec<u8>, gid: u32) {
+    if gid > 0xffff {
+        put!(*out, "<{gid:04x}>");
+        return;
+    }
+    let digit = |shift: u32| b"0123456789abcdef"[((gid >> shift) & 15) as usize];
+    out.extend_from_slice(&[b'<', digit(12), digit(8), digit(4), digit(0), b'>']);
 }

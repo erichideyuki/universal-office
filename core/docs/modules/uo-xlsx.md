@@ -4102,6 +4102,17 @@ format), so `Ctx`'s `GridCell` only gives the displayed value. Measured with Exc
 Not there: the height of a row with an accounting underline of its own is estimated; the second line of a rich text with a
 smaller font is 6 dots too low.
 
+**What keeps it fast** (100,000 to 200,000 cells take the time of the first cut, -12 to +11 %; without this +48 to +82 %):
+
+- A page loads of each row its own columns, the turned texts, and on each side only as far as a cell with a text
+  (`GridRow::load_print`): a sheet of n columns no longer formats n cells on each of its n / 10 pages.
+- A text is written with a clip only when its ink reaches it (`outside_clip`, the outlines of the ASCII glyphs), and the texts of
+  a row that only go under it (every descender of a page printed small) share one; the fills and
+  the solid lines of one look that follow each other go in one path; the gradients of the same colours share one function.
+- Nothing is quadratic in a text: lines add the widths of their words (a shaped line is measured whole only within 5 % of the
+  limit), and what is over or under the page is not written. The width of a character and its fallback font are kept.
+- A page has at most 200,000 rectangles of data bars, and a path gradient no more pixels than the page shows.
+
 **Rules that came with it** (`SheetRules`, all on in `ts_strict()`, off = Excel): `ts_unwritten_zero` (a formula without a stored
 value whose result is 0 stays empty; Excel shows 0), `ts_fill_retypes` (Fill Down enters the text of a number again, 15 digits;
 Excel copies the value), `ts_last_clr` (a theme's `sysClr` is its `lastClr`; Excel takes the system's window and text colours),

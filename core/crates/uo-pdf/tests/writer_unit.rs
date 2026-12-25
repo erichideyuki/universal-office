@@ -292,6 +292,8 @@ fn content_of(draw: impl FnOnce(&mut uo_pdf::PageWriter<'_, Vec<u8>>)) -> String
 fn drawing_calls_write_the_ts_operators() {
     let got = content_of(|p| {
         p.fill_rect(10.0, 20.0, 100.0, 30.0, &RED);
+        p.fill_rects(&[], &RED);
+        p.fill_rects(&[[10.0, 20.0, 100.0, 30.0], [110.0, 20.0, 5.0, 30.0]], &RED);
         p.line(0.0, 0.0, 50.0, 100.0, &[0.0, 0.5, 1.0], 2.0, &[]);
         p.line(0.0, 0.0, 50.0, 100.0, &[0.0, 0.0, 0.0], 1.0, &[3.0, 1.5]);
         p.push_clip_rect(5.0, 6.0, 7.0, 8.0);
@@ -300,6 +302,7 @@ fn drawing_calls_write_the_ts_operators() {
         p.pop_clip();
     });
     let want = "1 0 0 rg\n10 750 100 30 re f\n\
+                1 0 0 rg\n10 750 100 30 re\n110 750 5 30 re\nf\n\
                 0 0.5 1 RG\n2 w\n[] 0 d\n0 800 m 50 700 l S\n\
                 0 0 0 RG\n1 w\n[3 1.5] 0 d\n0 800 m 50 700 l S\n\
                 q\n5 786 7 8 re W n\nQ\n\

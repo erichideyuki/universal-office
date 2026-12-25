@@ -142,6 +142,10 @@ fn hostile_trees_rewrite() {
         format!("{}A1:A3{}", "IF(1,".repeat(500), ")".repeat(500)),
         format!("INDEX({}A1:A3{},1)", "(".repeat(n), ")".repeat(n)),
         format!("XLOOKUP(1,A1:A3,{}B1:B3{})", "(".repeat(n), ")".repeat(n)),
+        // each level asks about the one inside it more than once
+        format!("{}A1:A3{}", "INDEX(".repeat(60), ",1)".repeat(60)),
+        format!("{}A1:A3{}", "XLOOKUP(1,A1:A3,".repeat(60), ")".repeat(60)),
+        format!("{}A1:A3{}", "INDEX(A1:A3,".repeat(60), ")".repeat(60)),
     ] {
         let mut ast = Ast::new();
         let u = units(&f);

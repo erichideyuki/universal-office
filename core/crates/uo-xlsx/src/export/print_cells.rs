@@ -24,6 +24,8 @@ use crate::grid::{
 const INSET: f64 = 4.0;
 /// The samples of a gradient.
 const SAMPLES: usize = 256;
+/// The rectangles of the data bars of a page: the axis of one alone has up to 65,536, and a page can have thousands of cells.
+const MAX_BAR_RECTS: usize = 200_000;
 
 /// The paint tables of a workbook.
 pub(super) struct Styles {
@@ -111,6 +113,18 @@ impl crate::grid::Measurer for Advances<'_> {
     }
 }
 
+/// Lines of one width and colour.
+pub(super) fn paint_lines<'l>(
+    page: &mut uo_pdf::PageWriter<'_, Vec<u8>>,
+    lines: impl Iterator<Item = &'l [f64; 4]>,
+    width: f64,
+    color: &str,
+) {
+    use uo_pdf::PathCmd::{L, M};
+    let path: Vec<uo_pdf::PathCmd> = lines.flat_map(|l| [M { x: l[0] * PT, y: l[1] * PT }, L { x: l[2] * PT, y: l[3] * PT }]).collect();
+    page.path(&path, None, Some(&uo_pdf::Stroke { color: uo_pdf::hex_color(color), width_pt: width * PT, dash: &[] }), false);
+}
+
 /// A dashed line. The dashes of every line begin at the corner of the page, so that those of a row of cells go on.
 pub(super) fn dashed(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, l: &[f64; 4], width: f64, color: &str, dash: &[f64], page_h: f64) {
     let c = rgb(color).map(|v| f64::from(v) / 255.0);
@@ -137,7 +151,20 @@ pub(super) fn merges(grid: &crate::export::model::Grid) -> MergeIndex {
 
 /// The formats of the cells of a page.
 pub(super) struct PageCells {
+    /// By run of rows, then by run of columns.
     frames: Vec<PaintFrame>,
+    rows: Vec<(u32, u32)>,
+    cols: Vec<(u32, u32)>,
+    none: CellPaint,
+    /// Whether a cell has a border, and a diagonal one.
+    borders: bool,
+    diagonals: bool,
+}
+
+/// The rows or columns of a page, which are in order, from the first that is not `before` to the last that is `upto`.
+pub(super) fn between(p: &Placed, before: impl Fn(u32) -> bool, upto: impl Fn(u32) -> bool) -> &[(u32, f64, f64)] {
+    let (a, b) = (p.partition_point(|x| before(x.0)), p.partition_point(|x| upto(x.0)));
+    p.get(a..b).unwrap_or(&[])
 }
 
 /// The runs of consecutive ids of a page's rows or columns.
@@ -163,18 +190,27 @@ impl PageCells {
             ix: super::sheet_ix(plan.index),
         };
         let mut frames = Vec::new();
-        for (r0, r1) in runs(rows) {
-            for (c0, c1) in runs(cols) {
+        let (rows, cols) = (runs(rows), runs(cols));
+        for &(r0, r1) in &rows {
+            for &(c0, c1) in &cols {
                 let mut f = PaintFrame::new();
                 f.resolve(&inp, layers.cf.as_mut().map(|(e, p)| (e, &*p)), c0, c1, r0, r1);
                 frames.push(f);
             }
         }
-        PageCells { frames }
+        let (mut borders, mut diagonals) = (false, false);
+        for p in frames.iter().flat_map(PaintFrame::cells) {
+            borders |= p.border.iter().chain(&p.table_border).any(|e| e.is_some());
+            diagonals |= styles.book.border(p.border_ix).is_some_and(|s| s.up || s.down);
+        }
+        PageCells { frames, rows, cols, none: CellPaint::default(), borders, diagonals }
     }
 
-    pub fn get(&self, c: u32, r: u32) -> CellPaint {
-        self.frames.iter().find_map(|f| f.cell(c, r)).copied().unwrap_or_default()
+    pub fn get(&self, c: u32, r: u32) -> &CellPaint {
+        // a frame has the cells around its run too
+        let run = |v: &[(u32, u32)], id: u32| v.partition_point(|x| x.1.saturating_add(1) < id);
+        let i = run(&self.rows, r) * self.cols.len() + run(&self.cols, c);
+        self.frames.get(i).and_then(|f| f.cell(c, r)).unwrap_or(&self.none)
     }
 }
 
@@ -206,6 +242,17 @@ pub(crate) enum Paint {
     },
 }
 
+impl Paint {
+    /// What two fills that can go in one path have in common.
+    fn look(&self) -> (u8, &str, &str, [u8; 8]) {
+        match self {
+            Paint::Solid(c) => (0, c, "", [0; 8]),
+            Paint::Tile { rows, fg, bg } => (1, fg, bg, *rows),
+            _ => (2, "", "", [0; 8]),
+        }
+    }
+}
+
 /// `SAMPLES` colours along the stops `(0 to 1, RGB)`.
 fn samples(stops: &[(f64, [u8; 3])]) -> Vec<u8> {
     let mut out = Vec::with_capacity(SAMPLES * 3);
@@ -229,9 +276,11 @@ fn rgb(css: &str) -> [u8; 3] {
     p.hex_rgb(c)
 }
 
-/// The paint of a cell's fill; `px` is the size of the rectangle on the screen.
-fn paint_of(styles: &Styles, st: &CellPaint, px: (f64, f64)) -> Option<Paint> {
+/// The paint of a cell's fill; `px` is the size of the rectangle on the screen. A page printed smaller (`k` < 1) has no more
+/// pixels in its gradients than it shows: at 10 % they would be a hundred times those of the page.
+fn paint_of(styles: &Styles, st: &CellPaint, px: (f64, f64), k: f64) -> Option<Paint> {
     let pal = styles.book.palette();
+    let small = |v: f64| math::max(1.0, math::round(v * math::min(1.0, k)));
     Some(match styles.book.fill_paint(st.fill, 0.0, 0.0, px.0, px.1, 0.0, 0.0) {
         FillPaint::Nothing => return None,
         FillPaint::Solid(c) => Paint::Solid(pal.text(c)),
@@ -242,7 +291,11 @@ fn paint_of(styles: &Styles, st: &CellPaint, px: (f64, f64)) -> Option<Paint> {
             s.sort_by(|a, b| a.0.total_cmp(&b.0));
             Paint::Linear { p0: at(p0), p1: at(p1), samples: samples(&s) }
         }
-        FillPaint::Path { inner, stops, w, h } => {
+        FillPaint::Path { .. } => {
+            let FillPaint::Path { inner, stops, w, h } = styles.book.fill_paint(st.fill, 0.0, 0.0, small(px.0), small(px.1), 0.0, 0.0)
+            else {
+                return None;
+            };
             if u64::from(w) * u64::from(h) > PATH_GRADIENT_MAX_PIXELS {
                 return stops.first().map(|s| Paint::Solid(pal.text(s.color)));
             }
@@ -255,6 +308,37 @@ fn paint_of(styles: &Styles, st: &CellPaint, px: (f64, f64)) -> Option<Paint> {
 
 /// The text of one cell went from `x0` to `x1` in row `r`: the gridlines it crosses are not drawn.
 pub(crate) type Crossed = (u32, f64, f64);
+
+/// The stretches of the rows the texts go over, apart and in order.
+pub(super) struct Crossings(std::collections::HashMap<u32, Vec<(f64, f64)>>);
+
+impl Crossings {
+    pub fn new(all: &[Crossed]) -> Self {
+        let mut rows: std::collections::HashMap<u32, Vec<(f64, f64)>> = std::collections::HashMap::new();
+        for &(r, a, b) in all {
+            rows.entry(r).or_default().push((a, b));
+        }
+        for v in rows.values_mut() {
+            v.sort_by(|p, q| p.0.total_cmp(&q.0));
+            // two that only touch leave the line between them
+            v.dedup_by(|next, kept| {
+                let over = next.0 < kept.1;
+                if over {
+                    kept.1 = math::max(kept.1, next.1);
+                }
+                over
+            });
+        }
+        Crossings(rows)
+    }
+
+    /// Whether a text of row `r` goes over the line at `x`.
+    fn at(&self, r: u32, x: f64) -> bool {
+        let Some(v) = self.0.get(&r) else { return false };
+        // the first that ends after it
+        v.get(v.partition_point(|t| t.1 <= x)).is_some_and(|t| t.0 < x)
+    }
+}
 
 /// The width of a border, its dashes and whether it is two lines 8 dots apart (dots).
 fn stroke(style: BStyle) -> (f64, &'static [f64], bool) {
@@ -292,7 +376,7 @@ pub(super) struct Page<'a> {
     pub cols: &'a Placed,
     /// The top left corner, headings included.
     pub origin: (f64, f64),
-    pub crossed: &'a [Crossed],
+    pub crossed: Crossings,
 }
 
 impl Page<'_> {
@@ -300,29 +384,32 @@ impl Page<'_> {
     fn merged(&self, c: u32, r: u32) -> Option<((u32, u32), [f64; 4])> {
         let m = self.merges.merge_at(c, r)?;
         let of = |p: &Placed, a: u32, b: u32| -> (f64, f64) {
-            let inside = || p.iter().filter(|x| x.0 >= a && x.0 <= b);
-            (inside().map(|x| x.1).fold(f64::INFINITY, math::min), inside().map(|x| x.1 + x.2).fold(0.0, math::max))
+            let inside = between(p, |id| id < a, |id| id <= b);
+            (inside.first().map_or(f64::INFINITY, |x| x.1), inside.last().map_or(0.0, |x| x.1 + x.2))
         };
         let ((x0, x1), (y0, y1)) = (of(self.cols, m.first_col, m.last_col), of(self.rows, m.first_row, m.last_row));
         Some(((m.first_col, m.first_row), [x0, y0, x1 - x0, y1 - y0]))
     }
 
     fn same_merge(&self, a: (u32, u32), b: (u32, u32)) -> bool {
+        if self.merges.is_empty() {
+            return false;
+        }
         let first = |(c, r)| self.merges.merge_at(c, r).map(|m| (m.first_col, m.first_row));
-        first(a).is_some() && first(a) == first(b)
+        first(a).is_some_and(|m| first(b) == Some(m))
     }
 
     /// The fills of the cells and the bars and icons of the conditional formats.
     fn fills(&self, items: &mut PageItems, book: &Book, layers: &mut Layers) {
-        let mut seen: Vec<(u32, u32)> = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        let mut bars = 0;
         for &(r, y, h) in self.rows {
             for &(c, x, w) in self.cols {
                 let ((c, r), b) = match self.merged(c, r) {
                     Some((first, b)) => {
-                        if seen.contains(&first) {
+                        if !seen.insert(first) {
                             continue;
                         }
-                        seen.push(first);
                         (first, b)
                     }
                     None => ((c, r), [x, y, w, h]),
@@ -331,7 +418,7 @@ impl Page<'_> {
                 let (pw, ph) = screen(self.plan, b[2], b[3]);
                 let box4 = [b[0] + INSET, b[1] + INSET, b[2], b[3]];
                 if !self.plan.setup.black_and_white
-                    && let Some(p) = paint_of(self.styles, &st, (pw, ph))
+                    && let Some(p) = paint_of(self.styles, st, (pw, ph), self.plan.zoom / 100.0)
                 {
                     items.fills.push((box4, p));
                 }
@@ -340,10 +427,12 @@ impl Page<'_> {
                 }
                 let Some((eng, _)) = layers.cf.as_mut() else { continue };
                 let Some(cell) = eng.at(&book.store, r - 1, c - 1) else { continue };
-                if let Some(bar) = eng.bar_paint(&cell) {
+                if let Some(bar) = eng.bar_paint(&cell).filter(|_| bars < MAX_BAR_RECTS) {
                     for q in bar_rects(&bar, 0.0, 0.0, pw, ph) {
                         // the bar's pixels, 2 to width - 1 and 2 to height - 2, are 16 to width - 8 and 16 to height - 16 dots
-                        let (k, kv) = ((b[2] - 24.0) / math::max(1.0, pw - 3.0), (b[3] - 32.0) / math::max(1.0, ph - 4.0));
+                        // (a cell smaller than that, on a page printed smaller, has no place for them)
+                        let k = math::max(0.0, b[2] - 24.0) / math::max(1.0, pw - 3.0);
+                        let kv = math::max(0.0, b[3] - 32.0) / math::max(1.0, ph - 4.0);
                         let r = [b[0] + 16.0 + (q.x - 2.0) * k, b[1] + 16.0 + (q.y - 2.0) * kv, q.w * k, q.h * kv];
                         let fill = match q.fill {
                             BarFill::Solid(c) => Paint::Solid(c),
@@ -353,6 +442,7 @@ impl Page<'_> {
                             }
                         };
                         items.fills.push((r, fill));
+                        bars += 1;
                     }
                 }
                 if let Some(icon) = cell.icon()
@@ -365,17 +455,19 @@ impl Page<'_> {
                 }
             }
         }
+        // the cells do not cover each other (a bar covers its cell): those of one look go together
+        if bars == 0 {
+            items.fills.sort_by(|a, b| a.1.look().cmp(&b.1.look()));
+        }
     }
 
     /// The winning border between two cells (`side` of the first, the opposite one of the second).
     fn border(&self, a: (u32, u32), b: (u32, u32), side: usize) -> Edge {
-        if self.same_merge(a, b) {
-            return Edge::NONE;
-        }
         let (p, q) = (self.cells.get(a.0, a.1), self.cells.get(b.0, b.1));
         let of = |s: &[Edge; 4], i: usize| s.get(i).copied().unwrap_or(Edge::NONE);
         let own = winning_edge(of(&p.border, side), of(&q.border, side - 1));
-        if own.is_some() { own } else { winning_edge(of(&p.table_border, side), of(&q.table_border, side - 1)) }
+        let e = if own.is_some() { own } else { winning_edge(of(&p.table_border, side), of(&q.table_border, side - 1)) };
+        if e.is_some() && self.same_merge(a, b) { Edge::NONE } else { e }
     }
 
     /// The border of an edge, by the cell on each of its sides (0: this page has no cell there, and the border is the other's).
@@ -447,7 +539,7 @@ impl Page<'_> {
         !self.same_merge(a, b) && !filled(a) && !filled(b)
     }
 
-    fn fill_cell(&self, (c, r): (u32, u32)) -> CellPaint {
+    fn fill_cell(&self, (c, r): (u32, u32)) -> &CellPaint {
         let first = self.merges.merge_at(c, r).map_or((c, r), |m| (m.first_col, m.first_row));
         self.cells.get(first.0, first.1)
     }
@@ -455,6 +547,9 @@ impl Page<'_> {
     /// The borders and the gridlines: along each row's and column's edges, the pieces that go on joined.
     fn edges(&self, items: &mut PageItems) {
         let grid = self.plan.setup.gridlines;
+        if !grid && !self.cells.borders {
+            return;
+        }
         let id = |p: &Placed, i: usize| p.get(i).map(|x| x.0);
         for down in [true, false] {
             // `along` is the line's direction, `over` the cells on its two sides
@@ -477,7 +572,7 @@ impl Page<'_> {
                     let inner = i > 0;
                     if !e.is_some() {
                         // a text that goes on past the page is cut at its last edge
-                        let crossed = down && i < over.len() && self.crossed.iter().any(|t| t.0 == k && t.1 < at && t.2 > at);
+                        let crossed = down && i < over.len() && self.crossed.at(k, at);
                         if grid && inner && !crossed && self.has_grid(cell(prev), cell(next)) {
                             push_line(&mut items.grid, down, at + INSET + 0.5, from + INSET + 0.5, from + size + INSET + 0.5);
                         }
@@ -556,11 +651,14 @@ pub(super) fn paint(p: &Page<'_>, book: &Book, layers: &mut Layers, items: &mut 
 }
 
 fn diagonals(p: &Page<'_>, items: &mut PageItems) {
+    if !p.cells.diagonals {
+        return;
+    }
     let pal = p.styles.book.palette();
     for &(r, y, h) in p.rows {
         for &(c, x, w) in p.cols {
             let st = p.cells.get(c, r);
-            let Some(set) = p.styles.book.border(st.border_ix) else { continue };
+            let Some(set) = p.styles.book.border(st.border_ix).filter(|s| s.up || s.down) else { continue };
             let b = match p.merged(c, r) {
                 Some((first, _)) if first != (c, r) => continue,
                 Some((_, b)) => b,
@@ -608,7 +706,7 @@ pub(super) fn make(
             Paint::Linear { p0, p1, samples } => {
                 let at = |p: &(f64, f64)| ((r[0] + p.0 * r[2]) * PT, (r[1] + p.1 * r[3]) * PT);
                 let ((x0, y0), (x1, y1)) = (at(p0), at(p1));
-                Made::Shading(doc.add_shading(&uo_pdf::ShadingGeom::Axial { x0, y0, x1, y1 }, samples, page_h * PT)?)
+                Made::Shading(doc.add_shading_shared(&uo_pdf::ShadingGeom::Axial { x0, y0, x1, y1 }, samples, page_h * PT)?)
             }
             Paint::Image { w, h, rgba } => Made::Image(doc.embed_rgba(rgba, *w, *h)?),
             Paint::Dots { color, down } => {
@@ -666,19 +764,51 @@ fn tile(
     doc.add_pattern(&format!("/BBox [0 0 8 8] /XStep 8 /YStep 8 /Matrix [{k} 0 0 {k} 0 {}]", page_h * PT), c.into_bytes())
 }
 
-pub(super) fn paint_fill(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, r: &[f64; 4], made: &Made, page_h: f64) {
+/// The fills of a page; those of one colour or one pattern that follow each other go in one path.
+pub(super) fn paint_fills(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, fills: &[([f64; 4], Paint)], made: &[Made], page_h: f64) {
+    let mut rects = Vec::new();
+    let mut i = 0;
+    while let (Some((r, _)), Some(m)) = (fills.get(i), made.get(i)) {
+        let same = |n: &Made| match (m, n) {
+            (Made::Solid(a), Made::Solid(b)) => a == b,
+            (Made::Tile(a), Made::Tile(b)) => a == b,
+            _ => false,
+        };
+        rects.clear();
+        while let (Some((r, _)), Some(n)) = (fills.get(i), made.get(i))
+            && same(n)
+        {
+            rects.push(r.map(|v| v * PT));
+            i += 1;
+        }
+        match m {
+            Made::Solid(c) => page.fill_rects(&rects, c),
+            Made::Tile(t) => {
+                use std::fmt::Write as _;
+                let mut out = format!("q\n/Pattern cs\n/Pt{t} scn\n");
+                for [x, y, w, h] in &rects {
+                    let _ = writeln!(out, "{x:.3} {:.3} {w:.3} {h:.3} re", page_h * PT - y - h);
+                }
+                out.push_str("f\nQ\n");
+                page.raw(rects.len() as u64, out.as_bytes());
+            }
+            _ => {
+                paint_fill(page, r, m);
+                i += 1;
+            }
+        }
+    }
+}
+
+fn paint_fill(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, r: &[f64; 4], made: &Made) {
     use uo_pdf::PathCmd::{L, M, Z};
     let [x, y, w, h] = r.map(|v| v * PT);
     match made {
-        Made::Solid(c) => page.fill_rect(x, y, w, h, c),
         Made::Shading(s) => {
             let path = [M { x, y }, L { x: x + w, y }, L { x: x + w, y: y + h }, L { x, y: y + h }, Z];
             page.fill_shaded(&path, *s, false);
         }
-        Made::Tile(i) => {
-            let bottom = page_h * PT - y - h;
-            page.raw(1, format!("q\n/Pattern cs\n/Pt{i} scn\n{x:.3} {bottom:.3} {w:.3} {h:.3} re f\nQ\n").as_bytes());
-        }
+        Made::Solid(_) | Made::Tile(_) => {}
         Made::Image(i) => page.draw_image(*i, x, y, w, h),
     }
 }
@@ -795,6 +925,18 @@ mod tests {
         // one stop, or none
         assert!(samples(&[(0.3, [1, 2, 3])]).chunks(3).all(|c| c == [1, 2, 3]));
         assert!(samples(&[]).is_empty());
+    }
+
+    #[test]
+    fn crossings_answer_as_each_text_does() {
+        let all: Vec<Crossed> =
+            [(1, 0.0, 10.0), (1, 10.0, 20.0), (1, 12.0, 15.0), (1, 14.0, 30.0), (1, 40.0, 41.0), (2, 5.0, 6.0), (1, -3.0, 2.0)].to_vec();
+        let c = Crossings::new(&all);
+        for r in 0..4 {
+            for x in (-10..100).map(|i| f64::from(i) / 2.0) {
+                assert_eq!(c.at(r, x), all.iter().any(|t| t.0 == r && t.1 < x && t.2 > x), "{r} {x}");
+            }
+        }
     }
 
     #[test]

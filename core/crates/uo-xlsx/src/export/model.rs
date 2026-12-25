@@ -11,7 +11,7 @@ use std::collections::{BTreeMap, HashMap};
 
 use uo_calc::cell::FileCell;
 use uo_calc::key::{Area, MAX_COL, MAX_ROW, SheetIx};
-use uo_calc::store::{CellKind, RawCell, RowMeta, ValueTag};
+use uo_calc::store::{CellKind, RawCell, RichRun, RowMeta, ValueTag};
 use uo_calc::strings::{JsStr, JsString};
 use uo_jsnum::conv::js_index;
 use uo_jsnum::math;
@@ -353,8 +353,27 @@ pub(crate) struct PrintFacts {
     pub num: Option<f64>,
     /// A boolean or an error: centred without an alignment.
     pub center: bool,
-    /// The runs of a rich text: the text and its properties (`Book::run_props`).
-    pub runs: Option<Vec<(Vec<u16>, Option<u32>)>>,
+    /// The runs of a rich text, read only where the cell is drawn: a page loads the whole of its rows.
+    pub rich: Option<Rich>,
+}
+
+/// Where the runs of a rich text are.
+#[derive(Clone, Debug)]
+pub(crate) enum Rich {
+    /// The key of [`uo_calc::Store::rich_runs`].
+    Shared(u32),
+    Inline(Box<FileCell>),
+}
+
+impl Rich {
+    /// The texts and their properties (`Book::run_props`).
+    pub fn runs<'a>(&'a self, book: &'a Book) -> &'a [RichRun] {
+        match self {
+            Rich::Shared(k) => book.store.rich_runs(*k),
+            Rich::Inline(c) => c.is.as_ref().and_then(|is| is.runs.as_deref()),
+        }
+        .unwrap_or_default()
+    }
 }
 
 /// `TypedValue`.
@@ -796,6 +815,46 @@ pub(crate) struct GridRow {
     scratch: Vec<(u32, TsCell)>,
 }
 
+/// A cell with the facts of the print.
+fn print_cell(ctx: &mut Ctx<'_>, cell: &TsCell, general: &[u16]) -> GridCell {
+    let mut g = GridCell::default();
+    ctx.display(cell, &mut g);
+    g.xf = cell.style();
+    let mut f = PrintFacts::default();
+    let mut index = None;
+    match cell {
+        TsCell::Num { x, .. } => f.num = Some(*x),
+        TsCell::Bool { .. } => f.center = true,
+        TsCell::Sst { index: i, .. } => index = usize::try_from(*i).ok(),
+        TsCell::File(c) => {
+            let t = c.t.as_ref();
+            if js_eq(t, "s") {
+                index = c.v.as_ref().and_then(|v| js_index(uo_jsnum::parse::parse_int(&lossy(v), 10), ctx.book.store.sst.len()));
+            } else if js_eq(t, "inlineStr") {
+                if c.is.as_ref().and_then(|is| is.runs.as_ref()).is_some_and(|r| !r.is_empty()) {
+                    f.rich = Some(Rich::Inline(c.clone()));
+                }
+            } else if js_eq(t, "b") || js_eq(t, "e") {
+                f.center = true;
+                if js_eq(t, "e") && in_portuguese(ctx.loc) {
+                    g.text = crate::grid::text::localize_error(&g.text);
+                }
+            } else if g.numeric {
+                f.num = c.v.as_ref().map(|v| uo_jsnum::parse::parse_float(&lossy(v)));
+            }
+        }
+    }
+    if let Some(i) = index {
+        let rich = ctx.book.store.sst.get(i).and_then(Option::as_ref).and_then(|s| s.rich);
+        f.rich = rich.filter(|&k| ctx.book.store.rich_runs(k).is_some_and(|r| !r.is_empty())).map(Rich::Shared);
+    }
+    if ctx.code(g.xf) == general {
+        f.general = f.num;
+    }
+    g.print = Some(Box::new(f));
+    g
+}
+
 impl GridRow {
     pub fn new() -> Self {
         GridRow { cells: Vec::new(), scratch: Vec::new() }
@@ -813,49 +872,45 @@ impl GridRow {
         }
     }
 
-    /// [`GridRow::load`] with the facts of the print; errors in the language of the workbook's formats.
-    pub fn load_print(&mut self, ctx: &mut Ctx<'_>, grid: &Grid, r: u32) {
+    /// [`GridRow::load`] with the facts of the print; errors in the language of the workbook's formats. Of a page with the columns
+    /// `band`, only the cells that can be drawn on it or stop a text: those in it, and on each side as far as a cell with a text (a
+    /// sheet of a thousand columns has a hundred pages across). `always`: a cell drawn wherever it is; `None`, one that does not
+    /// print.
+    pub fn load_print(
+        &mut self,
+        ctx: &mut Ctx<'_>,
+        grid: &Grid,
+        r: u32,
+        band: (u32, u32),
+        always: &dyn Fn(u32, Option<f64>) -> Option<bool>,
+    ) {
         grid.row(ctx.book, r, &mut self.scratch);
         self.cells.clear();
         let general: Vec<u16> = "General".encode_utf16().collect();
-        for (c, cell) in self.scratch.drain(..) {
-            let mut g = GridCell::default();
-            ctx.display(&cell, &mut g);
-            g.xf = cell.style();
-            let mut f = PrintFacts::default();
-            let mut index = None;
-            match &cell {
-                TsCell::Num { x, .. } => f.num = Some(*x),
-                TsCell::Bool { .. } => f.center = true,
-                TsCell::Sst { index: i, .. } => index = usize::try_from(*i).ok(),
-                TsCell::File(c) => {
-                    let t = c.t.as_ref();
-                    if js_eq(t, "s") {
-                        index = c.v.as_ref().and_then(|v| js_index(uo_jsnum::parse::parse_int(&lossy(v), 10), ctx.book.store.sst.len()));
-                    } else if js_eq(t, "inlineStr") {
-                        let runs = c.is.as_ref().and_then(|is| is.runs.as_ref()).filter(|r| !r.is_empty());
-                        f.runs = runs.map(|r| r.iter().map(|r| (r.text.as_js().units().collect(), r.props)).collect());
-                    } else if js_eq(t, "b") || js_eq(t, "e") {
-                        f.center = true;
-                        if js_eq(t, "e") && in_portuguese(ctx.loc) {
-                            g.text = crate::grid::text::localize_error(&g.text);
-                        }
-                    } else if g.numeric {
-                        f.num = c.v.as_ref().map(|v| uo_jsnum::parse::parse_float(&lossy(v)));
-                    }
-                }
+        let scratch = std::mem::take(&mut self.scratch);
+        let (from, to) = (scratch.partition_point(|x| x.0 < band.0), scratch.partition_point(|x| x.0 <= band.1));
+        // a conditional format can still hide the text of the cell next to the page
+        let stops = |c: u32, g: &GridCell| !g.text.is_empty() && c.saturating_add(1) < band.0;
+        let mut open = true;
+        for (c, cell) in scratch.get(..from).unwrap_or(&[]).iter().rev() {
+            let Some(always) = always(*c, cell.style()) else { continue };
+            if open || always {
+                let g = print_cell(ctx, cell, &general);
+                open = open && !stops(*c, &g);
+                self.cells.push((*c, g));
             }
-            if let Some(i) = index {
-                let rich = ctx.book.store.sst.get(i).and_then(Option::as_ref).and_then(|s| s.rich);
-                let runs = rich.and_then(|k| ctx.book.store.rich_runs(k)).filter(|r| !r.is_empty());
-                f.runs = runs.map(|r| r.iter().map(|r| (r.text.as_js().units().collect(), r.props)).collect());
-            }
-            if ctx.code(g.xf) == general {
-                f.general = f.num;
-            }
-            g.print = Some(Box::new(f));
-            self.cells.push((c, g));
         }
+        self.cells.reverse();
+        let mut open = true;
+        for (i, (c, cell)) in scratch.iter().enumerate().skip(from) {
+            let Some(always) = always(*c, cell.style()) else { continue };
+            if i < to || open || always {
+                let g = print_cell(ctx, cell, &general);
+                open = open && (i < to || g.text.is_empty() || *c <= band.1.saturating_add(1));
+                self.cells.push((*c, g));
+            }
+        }
+        self.scratch = scratch;
     }
 
     /// The cell at column `c` (1-based).

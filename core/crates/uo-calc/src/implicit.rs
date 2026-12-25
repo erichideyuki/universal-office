@@ -259,9 +259,14 @@ fn prefix_is_udf(ast: &Ast, prefix: u32) -> bool {
     starts("_xludf.") || starts("_xll.")
 }
 
+/// The answers of [`Shape::multi`] for the functions of a formula. The shape tests of INDEX and XLOOKUP ask about the same
+/// nested function more than once: without them the time doubles with each level.
+type MultiMemo = core::cell::RefCell<std::collections::HashMap<NodeId, bool>>;
+
 struct Shape<'a, H: LegacyHost + ?Sized> {
     ast: &'a Ast,
     host: &'a H,
+    memo: &'a MultiMemo,
 }
 
 impl<H: LegacyHost + ?Sized> Shape<'_, H> {
@@ -287,10 +292,16 @@ impl<H: LegacyHost + ?Sized> Shape<'_, H> {
                 }
                 Node::Bin { op, .. } => matches!(op, BinOp::Range | BinOp::Isect | BinOp::Union),
                 Node::Fn { name, args, .. } => {
-                    name_is(self.ast, name, "ANCHORARRAY") || is_anchor_or_tro(self.ast, name) || {
-                        let info = class_of(self.ast, name);
-                        self.needs_at(name, self.ast.kids(args), &info)
+                    if name_is(self.ast, name, "ANCHORARRAY") || is_anchor_or_tro(self.ast, name) {
+                        return true;
                     }
+                    let known = self.memo.borrow().get(&id).copied();
+                    known.unwrap_or_else(|| {
+                        let info = class_of(self.ast, name);
+                        let v = self.needs_at(name, self.ast.kids(args), &info);
+                        self.memo.borrow_mut().insert(id, v);
+                        v
+                    })
                 }
                 _ => false,
             };
@@ -468,13 +479,16 @@ pub struct LegacyBufs {
     tasks: Vec<Task>,
     res: Vec<NodeId>,
     kids: Vec<NodeId>,
+    memo: MultiMemo,
 }
 
 /// [`legacy_to_dynamic`] with reused buffers (the only allocation of a rewrite that inserts nothing is none).
 pub fn legacy_to_dynamic_in<H: LegacyHost + ?Sized>(ast: &mut Ast, root: NodeId, host: &H, bufs: &mut LegacyBufs) -> Legacy {
     let single = single_ix();
     debug_assert_eq!(FN_TABLE[single.0 as usize].name, "SINGLE");
-    let LegacyBufs { tasks, res, kids } = bufs;
+    let LegacyBufs { tasks, res, kids, memo } = bufs;
+    memo.get_mut().clear();
+    let memo = &*memo;
     tasks.clear();
     res.clear();
     tasks.push(Task::Visit(root, Ctx::V));
@@ -499,7 +513,7 @@ pub fn legacy_to_dynamic_in<H: LegacyHost + ?Sized>(ast: &mut Ast, root: NodeId,
                         res.push(r);
                     }
                     Node::Name { .. } => {
-                        let multi = Shape { ast: &*ast, host }.name_multi(&n);
+                        let multi = Shape { ast: &*ast, host, memo }.name_multi(&n);
                         let r = if is_value(ctx) && multi { wrap(ast, id, &mut inserted) } else { id };
                         res.push(r);
                     }
@@ -541,7 +555,7 @@ pub fn legacy_to_dynamic_in<H: LegacyHost + ?Sized>(ast: &mut Ast, root: NodeId,
                             prefix_is_udf(ast, prefix) || (matches!(name, FnName::Other(_)) && !host.is_name(ast, fn_text(ast, name)));
                         let info = if udf { UDF_CLASS } else { class_of(ast, name) };
                         let argv = ast.kids(args);
-                        let shape = Shape { ast: &*ast, host };
+                        let shape = Shape { ast: &*ast, host, memo };
                         // IF with A1# in the condition: the condition becomes an array and the @ goes on the IF
                         let if_anchor = name_is(ast, name, "IF") && argv.first().is_some_and(|&a| shape.has_anchor(a));
                         let at = if if_anchor {

@@ -117,14 +117,13 @@ pub(crate) fn shape_line(fonts: &Fonts, var: usize, text: &[u16], emp: f64, rtl:
                 let mut starts: Vec<u32> = glyphs.iter().map(|g| g.cluster).collect();
                 starts.sort_unstable();
                 starts.dedup();
-                let mut seen: Vec<u32> = Vec::new();
+                let mut seen = std::collections::HashSet::new();
                 for g in &glyphs {
                     let c0 = g.cluster;
-                    let c1 = starts.iter().copied().find(|&c| c > c0).unwrap_or(u32::try_from(r.end).ok()?);
-                    let cluster = if seen.contains(&c0) {
+                    let c1 = starts.get(starts.partition_point(|&c| c <= c0)).copied().unwrap_or(u32::try_from(r.end).ok()?);
+                    let cluster = if !seen.insert(c0) {
                         Vec::new()
                     } else {
-                        seen.push(c0);
                         let mut v = Vec::new();
                         let mut j = c0 as usize;
                         while j < c1 as usize {

@@ -654,6 +654,11 @@ impl PaintFrame {
         self.too_big
     }
 
+    /// The cells of the frame, those around its region too.
+    pub(crate) fn cells(&self) -> &[CellPaint] {
+        &self.cells
+    }
+
     /// The paint of the cell (1-based), inside the frame's region.
     #[must_use]
     pub fn cell(&self, col: u32, row: u32) -> Option<&CellPaint> {
