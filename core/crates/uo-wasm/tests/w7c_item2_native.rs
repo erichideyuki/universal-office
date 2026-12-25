@@ -1,10 +1,13 @@
 //! Wave 7c, frontier W, fix round 1 (reviewer W/2; record uo-bindings.md "Wave 7c — W"): the attribution of the
 //! `editor_switch_format` `tables|ruler` difference to item 2 (a package without `word/settings.xml` is laid out in Word's
 //! compatibility mode 12). The shell's ruler line (`uo_shell_fmt_ruler`, what `getRulerInfo` reads) of `tables.docx` (the d3
-//! fixture: no settings part, the caret in the first cell) is taken from the session's layout twice: with the default
-//! options (Word's rules) and with ONLY the wasm layout bit 13 (`LAYOUT_TS_MISSING_SETTINGS` = `ts_missing_settings_mode15`)
-//! — the frozen TS's mode 15. With the bit the answer is the one the TS editor gives in the harness (1701..10205: the text
-//! width); without it Word's (the cell's frame 1701..3485).
+//! fixture: no settings part, the caret in the first cell) is taken from the session's layout with the default options (Word's
+//! rules) and with the wasm layout bits 13 (`LAYOUT_TS_MISSING_SETTINGS` = `ts_missing_settings_mode15`, the frozen TS's mode
+//! 15) and 20 (`LAYOUT_TS_WC_TABLES`: it has `ts_table_borders`, the frozen TS's 108 tw at the sides of a cell of a table
+//! without a style). With both, as the parity harnesses pass them, the answer is the one the TS editor gives (1701..10205: the
+//! text width); without them Word's: the cell's frame 1701..3701, as wide as the cell. Word gives a cell of a table without a
+//! style no side margins (corpus `word/looks/table`; `word/textrules/tr-cell-nostyle` is this document without its empty
+//! tables, which Word refuses, and with its text on the right, where the margin would show).
 //!
 //!   cargo test -j 3 --release -p uo-wasm --test w7c_item2_native -- --test-threads=3 --nocapture
 
@@ -103,12 +106,13 @@ fn tables_docx_ruler_frame_follows_item_2() {
     let docx = std::fs::read(repo().join("core/crates/uo-docx/tests/parity/d3/fixtures/tables.docx")).unwrap();
     let h = open(env, &docx);
     let word = ruler(h, env, 0);
-    let ts = ruler(h, env, LAYOUT_TS_MISSING_SETTINGS);
+    let ts = ruler(h, env, LAYOUT_TS_MISSING_SETTINGS | LAYOUT_TS_WC_TABLES);
     println!("tables.docx ruler line, Word's rules: {word}");
-    println!("tables.docx ruler line, only ts_missing_settings_mode15: {ts}");
-    // Word's mode 12: the caret's line at x 1701 with the cell's frame [0, 1784] → the ruler's 1701..3485
-    assert!(word.contains("\"x\":1701,") && word.contains("\"frame\":[0,1784]"), "{word}");
-    // the TS's mode 15 (only bit 13): the line's frame is the text width [0, 8504] → the ruler's 1701..10205, the TS editor's
+    println!("tables.docx ruler line, ts_missing_settings_mode15 and the tables' TS rules: {ts}");
+    // Word's mode 12: the caret's line at x 1701 with the cell's frame [0, 2000] → the ruler's 1701..3701
+    assert!(word.contains("\"x\":1701,") && word.contains("\"frame\":[0,2000]"), "{word}");
+    // the TS's mode 15 and its cell margins: the line's frame is the text width [0, 8504] → the ruler's 1701..10205, the TS
+    // editor's
     assert_ne!(word, ts);
     assert!(ts.contains("\"x\":1701,") && ts.contains("\"frame\":[0,8504]"), "{ts}");
     // SAFETY: freed once.

@@ -84,6 +84,19 @@ fn fixture(group: &str, name: &str) -> Vec<u8> {
     std::fs::read(repo().join("core/crates/uo-docx-layout/tests/oracle_wc").join(group).join(format!("{name}.docx"))).unwrap()
 }
 
+/// The document without the borders of its tables.
+fn without_borders(docx: &[u8]) -> Vec<u8> {
+    let options = uo_opc::package::OpenOptions::default();
+    let mut pkg = uo_opc::Package::open(docx, &uo_opc::Limits::DEFAULT, &options).unwrap();
+    let mut xml = pkg.part_text("word/document.xml").unwrap().unwrap().into_owned();
+    let end = "</w:tblBorders>";
+    while let Some((a, b)) = xml.find("<w:tblBorders>").zip(xml.find(end)) {
+        xml.replace_range(a..b + end.len(), "");
+    }
+    pkg.set_part_text("word/document.xml", xml);
+    pkg.save(&uo_opc::package::SaveOptions::default()).unwrap()
+}
+
 #[test]
 fn bit_20_is_the_tables_area_ts_rules() {
     let env = env_with_fonts();
@@ -100,9 +113,16 @@ fn bit_20_is_the_tables_area_ts_rules() {
         let (word, ts) = (pages(env, &docx, 0), pages(env, &docx, LAYOUT_TS_WC_TABLES));
         assert_ne!(word, ts, "{group}/{name}: bit 20 gives the frozen TS's rule");
     }
-    // the TS and Word agree (the first cell's first paragraph keeps the row): the bit changes nothing
+    // `ts_table_borders`: Word draws the horizontal border at the table's left edge from the outer side of the corner (corpus
+    // `word/wc-rowkeep/kn-cell1`), the TS from the inner one; nothing else of the document differs
     let docx = fixture("rowkeep", "kn-cell1");
-    assert_eq!(pages(env, &docx, 0), pages(env, &docx, LAYOUT_TS_WC_TABLES), "rowkeep/kn-cell1");
+    assert_ne!(pages(env, &docx, 0), pages(env, &docx, LAYOUT_TS_WC_TABLES), "rowkeep/kn-cell1: the corners");
+    // the TS and Word agree (the first cell's first paragraph keeps the row): the bit changes nothing
+    let docx = without_borders(&docx);
+    assert_eq!(pages(env, &docx, 0), pages(env, &docx, LAYOUT_TS_WC_TABLES), "rowkeep/kn-cell1 without borders");
+    // (and it is not the borders that make the second cell's differ)
+    let docx = without_borders(&fixture("rowkeep", "kn-cell2"));
+    assert_ne!(pages(env, &docx, 0), pages(env, &docx, LAYOUT_TS_WC_TABLES), "rowkeep/kn-cell2 without borders");
     // SAFETY: freed once.
     unsafe { uo_write_env_free(env) };
 }
