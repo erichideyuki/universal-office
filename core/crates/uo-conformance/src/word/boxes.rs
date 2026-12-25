@@ -659,7 +659,8 @@ fn theirs(page: &office::Page) -> Theirs<'_> {
     theirs
 }
 
-fn rest(theirs: &Theirs<'_>) -> Rest {
+/// `outlined`: our text that is drawn as outlines; the contour of a straight letter of Word's there (an l) is no rule.
+fn rest(theirs: &Theirs<'_>, outlined: &[Rect]) -> Rest {
     let look = |o: &office::Object| {
         let p = o.paint.as_ref().filter(|p| p.opacity == 255)?;
         Some((p.stroke.or(p.fill)?, !p.dash.is_empty()))
@@ -670,7 +671,9 @@ fn rest(theirs: &Theirs<'_>) -> Rest {
     let mut out = Rest { rules: Vec::new(), squares: Vec::new(), fills: Vec::new(), boxes: Vec::new() };
     for (k, o) in theirs.objects.iter().enumerate() {
         let r = theirs.at[k];
-        if o.kind == "path" && r.small() && !stroked(o) && !theirs.used[k] {
+        let contour = o.kind == "path" && o.paint.as_ref().is_some_and(|p| p.stroke.is_some() && p.dash.is_empty());
+        if contour && theirs.used[k] && outlined.iter().any(|a| a.holds(&r)) {
+        } else if o.kind == "path" && r.small() && !stroked(o) && !theirs.used[k] {
             out.squares.push(Piece { at: r, look: look(o), own: true });
         } else if o.kind == "path"
             && let Some(rule) = match Rule::of(r, look(o)) {
@@ -735,7 +738,7 @@ pub fn compare(word: &[office::Page], layout: &Layout) -> Diff {
         theirs.take(|_, r| o.effects.iter().any(|e| e.grown(12.0).holds(r)));
         d.unseen |= theirs.used.iter().filter(|u| **u).count() > before;
         let has_looks = w.objects.iter().any(|o| o.paint.is_some());
-        let Rest { mut rules, squares, fills, boxes } = rest(&theirs);
+        let Rest { mut rules, squares, fills, boxes } = rest(&theirs, &o.outlined);
         on_page(&mut rules, w.w, w.h);
         let gap = gap(&rules, &o.rules);
         compare_fills(i, whole(fills, has_looks, gap), whole(o.fills, has_looks, gap), &mut d);
@@ -817,7 +820,7 @@ pub fn compare_free(word: &[office::Page], ours_: &[&Layout]) -> Diff {
     let mut left: Vec<(usize, Rect, bool)> = Vec::new();
     let mut theirs_ = Tally::new();
     for (i, p) in word.iter().enumerate() {
-        let mut r = rest(&theirs(p));
+        let mut r = rest(&theirs(p), &[]);
         on_page(&mut r.rules, p.w, p.h);
         left.extend(r.boxes.into_iter().map(|(r, path)| (i, r, path)));
         // a plain shape is a fill of Word's: one of ours has its size
@@ -1157,7 +1160,7 @@ pub fn dump(word: &[office::Page], layout: &Layout) {
         }
         let o = ours(p, layout, |_, _| false);
         let mut both = vec![("O", with_squares(o.rules, o.squares, true))];
-        both.extend(word.get(i).map(|w| rest(&theirs(w))).map(|r| ("W", with_squares(r.rules, r.squares, true))));
+        both.extend(word.get(i).map(|w| rest(&theirs(w), &[])).map(|r| ("W", with_squares(r.rules, r.squares, true))));
         for (side, rules) in both {
             join(rules, true).iter().for_each(|r| println!("{side} p{} {r} {:02X?}", i + 1, r.paint));
         }
@@ -1223,7 +1226,18 @@ mod tests {
         let t = theirs(&page);
         assert!(same_box(&t.at[0], &Rect { x0: 1.0, y0: 1.0, x1: 5.0, y1: 4.0 }, 0.0));
         assert!(!same_box(&t.at[0], &Rect { x0: 1.0, y0: 1.0, x1: 6.0, y1: 4.0 }, 0.0));
-        assert_eq!(rest(&t).boxes.len(), 1);
+        assert_eq!(rest(&t, &[]).boxes.len(), 1);
+        // a straight letter drawn as an outline is no rule, but only where our text is outlined too
+        let paint = |dash: Vec<f64>| Some(office::Paint { fill: None, stroke: Some([0, 0, 0]), dash, opacity: 255 });
+        let bar = |dash| office::Object { kind: "path".into(), x0: 10.0, y0: 10.0, x1: 10.6, y1: 18.0, paint: paint(dash), frame: None };
+        let text = [Rect { x0: 5.0, y0: 5.0, x1: 60.0, y1: 20.0 }];
+        let rules = |dash: Vec<f64>, outlined: &[Rect]| {
+            let page = office::Page { objects: vec![bar(dash)], ..office::Page::default() };
+            let mut t = theirs(&page);
+            t.take(|_, r| outlined.iter().any(|a| a.holds(r)));
+            rest(&t, outlined).rules.len()
+        };
+        assert_eq!((rules(vec![], &text), rules(vec![], &[]), rules(vec![1.0, 1.0], &text)), (0, 1, 1));
     }
 
     #[test]

@@ -610,7 +610,6 @@ word/rc-para	documents=21
 word/rc-sdt	documents=5 in-part=1
 word/rc-table	documents=10
 word/rc-toggles	documents=19
-word/rc-toggles/tg-outline	rules=30
 word/rc-vml	documents=9
 word/refs	documents=5
 word/revisions	documents=10 in-part=10
@@ -687,7 +686,6 @@ word/textrules/tr-align-sizes	dy=0.34
 word/textrules/tr-align-spaced	dy=21.69 dy-n=6 dy-sum=76.01
 word/textrules/tr-align-wrap	dy=0.34
 word/textrules/tr-bdr-wrap	rules=2.07
-word/textrules/tr-legacy-fx	rules=36
 word/tightempty	documents=17
 word/tocdots	documents=25 in-part=6
 word/tocdots/tocdots-font-Calibri	leaders=1

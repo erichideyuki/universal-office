@@ -205,7 +205,6 @@ l 171.26 = 142.72 = Fimdoteste.
 --- !office = tg-emboss
 
 === tg-outline
-@ why comparison: the contour of a straight letter (l) counts as a rule
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
