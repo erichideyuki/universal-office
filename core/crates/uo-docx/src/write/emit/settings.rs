@@ -572,6 +572,43 @@ pub fn remove_override(ct: &str, path: &str) -> String {
     ct.to_owned()
 }
 
+/// [`remove_override`] of each of `paths`, in one pass (a path named twice takes two).
+fn remove_overrides(ct: &str, paths: &[String]) -> String {
+    let mut wanted: std::collections::HashMap<&str, usize> = std::collections::HashMap::with_capacity(paths.len());
+    for p in paths {
+        *wanted.entry(p).or_default() += 1;
+    }
+    let open = "<Override PartName=\"/";
+    let mut cuts = Vec::new();
+    let mut from = 0;
+    let (mut gts, mut quotes) = (NextFind::new(ct, ">", false), NextFind::new(ct, "\"", false));
+    while let Some(i) = find_from(ct, open, from) {
+        from = i + 1;
+        let start = i + open.len();
+        let Some(q) = quotes.at(start) else { break };
+        let Some(left) = ct.get(start..q).and_then(|p| wanted.get_mut(p)).filter(|n| **n > 0) else { continue };
+        let Some(gt) = gts.at(q + 1) else { break };
+        if gt > q + 1 && ct.as_bytes().get(gt - 1) == Some(&b'/') {
+            *left -= 1;
+            cuts.push((i, gt + 1));
+            from = gt + 1;
+        }
+    }
+    without(ct, &cuts)
+}
+
+/// The text without the byte ranges `cuts`, which are in order and apart.
+fn without(s: &str, cuts: &[(usize, usize)]) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut at = 0;
+    for &(a, b) in cuts {
+        out.push_str(s.get(at..a).unwrap_or(""));
+        at = b;
+    }
+    out.push_str(s.get(at..).unwrap_or(""));
+    out
+}
+
 /// `` `word/${target.replace(/^\.\//, '').replace(/^\/?word\//, '')}` ``: the part a header/footer
 /// relationship target names.
 #[must_use]
@@ -589,14 +626,11 @@ pub fn is_hf_relationship(tag: &str) -> bool {
 
 /// The text half of `dropUnusedHfParts`: the document relationships and the content types without
 /// the header/footer relationships whose id is in `drop` and their `Override`s, and the paths of the
-/// parts they named, in order (the TS loop over the relationships of the original text, each tag
-/// taken out by its first occurrence in the current text).
+/// parts they named, in order. One pass over each text: the TS took every tag out of a copy of the whole.
 #[must_use]
 pub fn drop_hf_text(rels: &str, ct: &str, drop: &HashSet<String>) -> (String, String, Vec<String>) {
-    let mut rels = rels.to_owned();
-    let mut ct = ct.to_owned();
-    let mut gone: Vec<(String, String)> = Vec::new();
-    for (a, b) in self_closing_matches(&rels, "Relationship") {
+    let (mut cuts, mut paths) = (Vec::new(), Vec::new());
+    for (a, b) in self_closing_matches(rels, "Relationship") {
         let Some(tag) = rels.get(a..b) else { continue };
         if !is_hf_relationship(tag) {
             continue;
@@ -605,17 +639,10 @@ pub fn drop_hf_text(rels: &str, ct: &str, drop: &HashSet<String>) -> (String, St
         if !drop.contains(id) {
             continue;
         }
-        gone.push((tag.to_owned(), hf_target_path(target)));
+        cuts.push((a, b));
+        paths.push(hf_target_path(target));
     }
-    let mut paths = Vec::with_capacity(gone.len());
-    for (tag, path) in gone {
-        if let Some(i) = rels.find(&tag) {
-            rels = splice(&rels, i, i + tag.len(), "");
-        }
-        ct = remove_override(&ct, &path);
-        paths.push(path);
-    }
-    (rels, ct, paths)
+    (without(rels, &cuts), remove_overrides(ct, &paths), paths)
 }
 
 /// `dropUnusedHfParts(pkg, drop)`: the header/footer parts no longer referenced are taken out of the
