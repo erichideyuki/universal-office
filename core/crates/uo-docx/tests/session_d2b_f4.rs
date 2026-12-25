@@ -69,6 +69,44 @@ fn has(cs: &ChangeSet, e: &Event) -> bool {
     cs.events.iter().any(|x| x == e)
 }
 
+/// The mark deleted has the section break: the text after it does not go into the section before.
+#[test]
+fn a_paragraph_joined_over_a_section_break_takes_the_break_out() {
+    let text = |s: &Session| -> Vec<String> {
+        s.paras().unwrap().iter().map(|p| p.runs.iter().map(|r| r.text.to_string_lossy()).collect()).collect()
+    };
+    let mut s = open(doc(3, 2));
+    assert_eq!(s.document().sections.len(), 2);
+    let before = text(&s);
+    let end = u32::try_from(before[0].len()).unwrap();
+    select(&mut s, (0, end), (0, end));
+    exec(&mut s, Command::Text(TextCmd::Delete));
+    assert_eq!(text(&s), [format!("{}{}", before[0], before[1]), before[2].clone()]);
+    assert_eq!(s.document().sections.len(), 1);
+    undo(&mut s);
+    assert_eq!(text(&s), before);
+    assert_eq!(s.document().sections.len(), 2);
+    redo(&mut s);
+    assert_eq!((text(&s).len(), s.document().sections.len()), (2, 1));
+}
+
+/// Undo gives back the word, the space that went with it and the selection.
+#[test]
+fn undo_after_a_deleted_word() {
+    let mut s = open(doc(1, 1));
+    let text =
+        |s: &Session| -> String { s.paras().unwrap().iter().flat_map(|p| p.runs.iter()).map(|r| r.text.to_string_lossy()).collect() };
+    select(&mut s, (0, 10), (0, 11));
+    exec(&mut s, Command::Text(TextCmd::Backspace));
+    assert_eq!(text(&s), "Paragraph of the text");
+    assert_eq!(s.selection().focus, DocPosition::new(0, 10));
+    undo(&mut s);
+    assert_eq!(text(&s), "Paragraph 0 of the text");
+    assert_eq!((s.selection().anchor, s.selection().focus), (DocPosition::new(0, 10), DocPosition::new(0, 11)));
+    redo(&mut s);
+    assert_eq!(text(&s), "Paragraph of the text");
+}
+
 #[test]
 fn landscape_rotates_the_margins_and_undo_returns() {
     let mut s = open(doc(3, 1));
