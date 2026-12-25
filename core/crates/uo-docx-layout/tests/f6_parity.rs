@@ -574,7 +574,7 @@ impl Dec<'_> {
                     };
                     nl.push(NestLine { obj, at });
                 }
-                v.push(NestRow { top, row: Box::new(row), items: ids, lines: nl });
+                v.push(NestRow { top, row: std::sync::Arc::new(row), items: ids, lines: nl });
             }
             Some(v)
         } else {

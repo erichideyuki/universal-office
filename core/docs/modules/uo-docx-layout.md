@@ -4252,6 +4252,8 @@ every cell's text once, on its own shading, inside the page body.
 - **Cell spacing**: a merged cell has one box of borders over its rows, over the spacing between them too; it closes at the foot of
   the page, and on the next one it is open at the top, its sides up to the frame. The shading of a cell is between its borders.
 
+Not done: the shading of a merged cell in header rows that are themselves cut between two pages is painted whole on the first one.
+
 A cell of hundreds of pages is still quadratic (each page copies the rest of it): 1,000 lines 0.4 s, 12,000 lines on 200 pages about
 6 s.
 

@@ -230,7 +230,10 @@ fn every_cell_is_painted_once_on_its_shading() {
     let fonts = OpenFonts::at(&common::repo());
     let mut wrong = Vec::new();
     for (n, kind) in kinds().into_iter().enumerate() {
-        for seed in 0..3 {
+        // (UO_TABLES_SEEDS: more of them; and those that once found an error)
+        let seeds = std::env::var("UO_TABLES_SEEDS").ok().and_then(|s| s.parse().ok()).unwrap_or(3);
+        let found = [(8, 19), (18, 11), (56, 26), (78, 29)].into_iter().filter(|f| f.0 == n && f.1 >= seeds).map(|f| f.1);
+        for seed in (0..seeds).chain(found) {
             let mut rng = Rng(0x9e37_79b9 ^ (n as u32 * 131 + seed * 7 + 1));
             let (mut cells, mut id) = (Cells::default(), 0);
             let before = rng.below(if kind.columns { 60 } else { 30 }) as usize;
@@ -268,7 +271,8 @@ fn every_cell_is_painted_once_on_its_shading() {
                     continue;
                 };
                 if cells.header.contains(color) {
-                    if s.chars % chars != 0 || s.chars / chars != s.pages.len() {
+                    // (a header row may itself be cut between two pages: then it is once on both)
+                    if s.chars % chars != 0 || s.chars / chars > s.pages.len() {
                         wrong.push(format!("{what}: a header cell of {chars} characters painted {} on {:?}", s.chars, s.pages));
                     }
                 } else if s.chars != *chars {

@@ -824,7 +824,10 @@ impl Engine {
                 // (Word: with the border that would close the page under the last row, which goes down when it does not fit)
                 let mut fits = |h: f64, end: usize| {
                     let whole = match t.rows.get(end).filter(|_| word) {
-                        Some(e) if end + 1 < n_rows => h + base.height - row0.height + or0(e.break_w) <= bb - y0 + 0.05,
+                        Some(e) => {
+                            let bw = if end + 1 < n_rows { or0(e.break_w) } else { 0.0 };
+                            h + base.height - row0.height + bw <= bb - y0 + 0.05
+                        }
                         _ => y0 + h <= bb + 0.5,
                     };
                     whole && js_eq(below_floats_in(&floats, tx, t.width, y0, h), y0)
@@ -1606,7 +1609,10 @@ impl Engine {
                 if let Some(rk) = rk {
                     let (here, own) = (row.height, t.rows.get(rk).map_or(row.height, |r| r.height));
                     let mut fits = |h: f64, end: usize| match t.rows.get(end).filter(|_| word && split) {
-                        Some(e) if end + 1 < t.rows.len() => y + h + here - own + or0(e.break_w) <= body_bottom + 0.05,
+                        Some(e) => {
+                            let bw = if end + 1 < t.rows.len() { or0(e.break_w) } else { 0.0 };
+                            y + h + here - own + bw <= body_bottom + 0.05
+                        }
                         _ => !split || y + h <= body_bottom + 0.5,
                     };
                     let m = merge_text_first(&t.rows, rk, &row, moved, &mut fits)?;
@@ -1870,7 +1876,13 @@ impl Engine {
             // (oracle tblhdr2)
             let hdr_n = header_rows(&c.t);
             let carried = c.rows.len();
-            let first_is_hdr = matches!(c.rows.first().map(|r| r.1), Some(RowTag::Orig(k)) if (k as usize) < hdr_n);
+            // (also when the first is the rest of one of them; the frozen TS repeated them over it)
+            let word = !cx.opts.ts_table_borders;
+            let first_is_hdr = match c.rows.first().map(|r| r.1) {
+                Some(RowTag::Orig(k)) => (k as usize) < hdr_n,
+                Some(t) if word => t.ri().is_some_and(|k| (k as usize) < hdr_n),
+                _ => false,
+            };
             let rows: Vec<(RowLayout, RowTag)> = if hdr_n > 0 && hdr_n < c.t.rows.len() && !first_is_hdr {
                 let mut v: Vec<(RowLayout, RowTag)> =
                     c.t.rows
@@ -2301,7 +2313,7 @@ impl Engine {
                 }
             }
             acc.sf.merges.append(&mut nested);
-            acc.sf.nest.push(crate::table::NestRow { top: y, row: Box::new(row.clone()), items: ni, lines: nl });
+            acc.sf.nest.push(crate::table::NestRow { top: y, row: std::sync::Arc::new(row.clone()), items: ni, lines: nl });
             *acc.y += row.height;
         }
         // a frame anchored in this table (header/footer): its text goes before the table's first

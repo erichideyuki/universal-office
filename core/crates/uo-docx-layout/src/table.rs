@@ -86,7 +86,8 @@ pub struct CellContent {
 #[derive(Clone, Debug)]
 pub struct NestRow {
     pub top: f64,
-    pub row: Box<RowLayout>,
+    /// shared by the copies of the content (a cell cut by pages copies its rest on each one)
+    pub row: Arc<RowLayout>,
     /// the row's item objects (ids of objects of the content's `items`; one that left the content
     /// stays named, as the TS keeps the object)
     pub items: Vec<ObjId>,
@@ -616,7 +617,7 @@ fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, a: &mut CellContent, b
     }
     lines.extend(b.lines.iter().filter(|l| !l.obj.is_some_and(|o| own_lines.contains(&o))).map(|l| moved_line(l, more)));
     b.lines = lines;
-    *first.row = open;
+    first.row = Arc::new(open);
     b.height += more;
     for n in nb.iter_mut().skip(1) {
         n.top += more;
@@ -706,8 +707,8 @@ fn split_at_nest(c: &CellContent, k: usize, p0: RowLayout, p1: RowLayout) -> LRe
     let after: Vec<NestRow> =
         c.nest.iter().flatten().filter(|n| n.top >= end - 0.5).map(|n| NestRow { top: n.top + dy, ..n.clone() }).collect();
     let mut nest_a = before;
-    nest_a.push(NestRow { top: nr.top, row: Box::new(p0.clone()), items: p0_ids, lines: p0_lines });
-    let mut nest_b = vec![NestRow { top: 0.0, row: Box::new(p1.clone()), items: p1_ids, lines: p1_lines }];
+    nest_a.push(NestRow { top: nr.top, row: Arc::new(p0.clone()), items: p0_ids, lines: p0_lines });
+    let mut nest_b = vec![NestRow { top: 0.0, row: Arc::new(p1.clone()), items: p1_ids, lines: p1_lines }];
     nest_b.extend(after);
     // (the borders that close the row take room too)
     let close = nr.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.break_w());

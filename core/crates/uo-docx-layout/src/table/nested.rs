@@ -102,10 +102,8 @@ pub(super) fn split(
         if m.first >= na || m.last < from {
             // whole on one side: its text goes with its first row
             if m.last < from {
-                if let Some(t) = &m.text {
-                    move_text(&mut a, c, t, 0.0)?;
-                }
-                ma.push(NestMerge { fill: own_fill(&mut a, c, m, 0.0)?, ..m.clone() });
+                let text = m.text.as_ref().map(|t| move_text(&mut a, c, t, 0.0)).transpose()?;
+                ma.push(NestMerge { fill: own_fill(&mut a, c, m, 0.0)?, text, ..m.clone() });
             } else {
                 // (below, when its rows have their heights)
                 whole.push((mb.len(), m));
@@ -140,8 +138,9 @@ pub(super) fn split(
         }
         let new_fill = match fill {
             Some((_, old)) => {
-                // (a first row that is itself cut has lost it)
-                let (at, ix) = match fill_item(&a, m) {
+                // (a first row that is itself cut has lost it; an item of the content was left out, and its name may be another's)
+                let kept = fill_item(&a, m).filter(|_| matches!(m.fill, Some(NestFill::Row(_))));
+                let (at, ix) = match kept {
                     Some((ix, _)) => (m.fill, Some(ix)),
                     None => {
                         let o = first_item(&mut a, &one_item(&old))?;
@@ -196,12 +195,10 @@ pub(super) fn split(
         let new = mb.get(k).and_then(|m| b.nest.as_ref()?.get(m.first)).map(|n| n.top + placed_band(&n.row));
         if let (Some(old), Some(new)) = (nest.get(m.first), new) {
             let dy = new - (old.top + placed_band(&old.row));
-            if let Some(t) = &m.text {
-                move_text(&mut b, c, t, dy)?;
-            }
+            let text = m.text.as_ref().map(|t| move_text(&mut b, c, t, dy)).transpose()?;
             let fill = own_fill(&mut b, c, m, dy)?;
             if let Some(m) = mb.get_mut(k) {
-                m.fill = fill;
+                (m.fill, m.text) = (fill, text);
             }
         }
     }
@@ -276,17 +273,29 @@ fn fill_item(a: &CellContent, m: &NestMerge) -> Option<(usize, Item)> {
     Some((ix, a.items.list.items.get(ix)?.clone()))
 }
 
-/// The objects of the text `t` of `src` go to `to`, `dy` lower, with their names.
-fn move_text(to: &mut CellContent, src: &CellContent, t: &NestText, dy: f64) -> LResult<()> {
+/// The objects of the text `t` of `src` go to `to`, `dy` lower; answers it with their names there (the ones they had may be
+/// others' by now).
+fn move_text(to: &mut CellContent, src: &CellContent, t: &NestText, dy: f64) -> LResult<NestText> {
+    let mut next = next_obj(to);
+    let mut out = NestText { items: Vec::with_capacity(t.items.len()), lines: Vec::with_capacity(t.lines.len()), ..t.clone() };
     let items: rustc_hash::FxHashSet<ObjId> = t.items.iter().copied().collect();
     for i in 0..src.items.len() {
         if src.items.side.get(i).and_then(|s| s.obj).is_some_and(|o| items.contains(&o)) {
-            super::push_moved(&mut to.items, &src.items, i, dy)?;
+            to.items.push_shifted(&src.items, i, dy, 0.0)?;
+            let o = fresh(&mut next);
+            if let Some(s) = to.items.side.last_mut() {
+                s.obj = Some(o);
+            }
+            out.items.push(o);
         }
     }
     let lines: rustc_hash::FxHashSet<ObjId> = t.lines.iter().copied().collect();
-    to.lines.extend(src.lines.iter().filter(|l| l.obj.is_some_and(|o| lines.contains(&o))).map(|l| super::moved_line(l, dy)));
-    Ok(())
+    for l in src.lines.iter().filter(|l| l.obj.is_some_and(|o| lines.contains(&o))) {
+        let o = fresh(&mut next);
+        to.lines.push(PassLine { obj: Some(o), ..l.shifted(dy) });
+        out.lines.push(o);
+    }
+    Ok(out)
 }
 
 /// Paints the text `t` at `y` with `free` room under it; answers it with its objects.
@@ -384,7 +393,7 @@ fn replace_row(c: &mut CellContent, k: usize, row: RowLayout) -> LResult<()> {
     }
     for (i, n) in c.nest.iter_mut().flatten().enumerate() {
         if i == k {
-            *n = NestRow { top: old.top, row: Box::new(row.clone()), items: std::mem::take(&mut ids), lines: std::mem::take(&mut lines) };
+            *n = NestRow { top: old.top, row: Arc::new(row.clone()), items: std::mem::take(&mut ids), lines: std::mem::take(&mut lines) };
         } else if n.top >= end - 0.5 {
             n.top += more;
         }

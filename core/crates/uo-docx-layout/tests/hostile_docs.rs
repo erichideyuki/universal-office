@@ -247,7 +247,8 @@ const BORDERS: &str = r#"<w:tblBorders><w:top w:val="double" w:sz="12" w:color="
 #[test]
 fn large_tables() {
     let fonts = OpenFonts::at(&common::repo());
-    let merge = |r: usize, len: usize| if r % len == 0 { r#"<w:vMerge w:val="restart"/>"#.to_owned() } else { "<w:vMerge/>".to_owned() };
+    let merge =
+        |r: usize, len: usize| if r.is_multiple_of(len) { r#"<w:vMerge w:val="restart"/>"#.to_owned() } else { "<w:vMerge/>".to_owned() };
     let float = r#"<w:tblpPr w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="60" w:tblpY="200"/>"#;
     linear(&fonts, "rows", 1_000, |n| table(BORDERS, n, |r, c| (String::new(), format!("r{r} c{c}"))));
     linear(&fonts, "rows with short merges", 1_000, |n| {
