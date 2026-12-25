@@ -53,6 +53,30 @@ pub struct PrevPara {
     pub box_bottom: OptF64,
     /// `boxPage`: the items array the box went into (K2f)
     pub box_page: Option<ContainerId>,
+    /// its shading (`!ts_text_rules`; [`Shade`])
+    pub shade: Option<Shade>,
+}
+
+/// The shading of a paragraph, which goes on over the space after it down to a shaded paragraph of the same indents and
+/// borders (`looks/paragraph-shading`, `textrules/tr-shd-*`).
+#[derive(Clone, Debug)]
+pub struct Shade {
+    ind: [f64; 3],
+    bottom: f64,
+    /// where its rectangle is in the items of its page
+    item: usize,
+    page: Option<ContainerId>,
+}
+
+impl Shade {
+    pub(super) fn of(cx: &Cx<'_, '_>, p: &PreparedPara, last: Option<LastBox>) -> Option<Shade> {
+        if cx.opts.ts_text_rules {
+            return None;
+        }
+        word::shading_fill_with(p.ppr.shd.as_deref(), cx.ldoc.theme, cx.opts.tint_rule()).filter(|f| !f.is_empty())?;
+        let b = last?;
+        Some(Shade { ind: [p.ind_left, p.ind_right, p.first_line], bottom: b.bottom, item: b.item, page: b.page })
+    }
 }
 
 /// `CtxNeighbor` (engine.ts:171).
@@ -92,6 +116,8 @@ pub struct RtPara {
     pub first_from: u32,
     /// `CONTINUATION.has(para)` (chain.ts:15): this object is a chain continuation (F7d)
     pub continuation: bool,
+    /// [`ParaEnv::run_styles`]
+    pub run_styles: Vec<(u32, Arc<crate::model::RPr>)>,
 }
 
 /// `HiddenJoin` (engine.ts:186): a hidden-mark paragraph waiting for the next one.
@@ -107,6 +133,8 @@ pub struct HiddenJoin {
 #[derive(Clone, Copy, Debug)]
 pub struct LastBox {
     pub bottom: f64,
+    /// where its items start in the page's
+    pub item: usize,
     pub page: Option<ContainerId>,
 }
 
@@ -418,7 +446,8 @@ impl Engine {
             path: base_lp.path.clone(),
         });
         let mut tcx = with_ldoc!(cx, &tiny);
-        let mut p = prepare_paragraph(&mut tcx, self, LParaId(1), env)?;
+        let env = ParaEnv { run_styles: rt.run_styles.clone(), ..env.clone() };
+        let mut p = prepare_paragraph(&mut tcx, self, LParaId(1), &env)?;
         let map = |k: Option<RunKey>| k.and_then(|k| back.get(k.ix()).copied());
         for g in &mut p.glyphs {
             g.obj = map(g.obj);
@@ -445,7 +474,16 @@ impl Engine {
         });
         let mut runs = carried;
         runs.extend_from_slice(&lp.runs);
-        Ok(PSrc::Rt(Box::new(RtPara { base: next, ppr: None, props: None, runs, rev_joins: vec![n], first_from, continuation: false })))
+        Ok(PSrc::Rt(Box::new(RtPara {
+            base: next,
+            ppr: None,
+            props: None,
+            runs,
+            rev_joins: vec![n],
+            first_from,
+            continuation: false,
+            run_styles: Vec::new(),
+        })))
     }
 
     /// `resolvePPr(ctx, para, env).ppr` (para.ts:681).
@@ -485,6 +523,14 @@ impl Engine {
             PSrc::Rt(rt) => rt.first_from,
             PSrc::Doc(_) => 0,
         };
+        let mut run_styles = match &join.para {
+            PSrc::Rt(rt) => rt.run_styles.clone(),
+            PSrc::Doc(_) => Vec::new(),
+        };
+        if !cx.opts.ts_text_rules {
+            let from = u32::try_from(jruns.len()).map_err(|_| LayoutError::Limit(LimitKind::Capacity))?;
+            run_styles.push((from, Arc::clone(&r.style_rpr)));
+        }
         let mut runs = jruns.to_vec();
         runs.extend_from_slice(nruns);
         Ok(PSrc::Rt(Box::new(RtPara {
@@ -495,6 +541,7 @@ impl Engine {
             rev_joins: joins.to_vec(),
             first_from,
             continuation: false,
+            run_styles,
         })))
     }
 
@@ -813,13 +860,33 @@ impl Engine {
         grouped_next: bool,
         page: Option<ContainerId>,
     ) -> LResult<()> {
-        let has_fill = word::shading_fill(p.ppr.shd.as_deref(), cx.ldoc.theme).is_some_and(|f| !f.is_empty());
-        self.last_box = Some(LastBox { bottom, page });
+        let has_fill = word::shading_fill_with(p.ppr.shd.as_deref(), cx.ldoc.theme, cx.opts.tint_rule()).is_some_and(|f| !f.is_empty());
+        self.last_box = Some(LastBox { bottom, item: at, page });
         if p.ppr.p_bdr.is_none() && !has_fill {
             return Ok(());
         }
         let key = bdr_key(&p.ppr);
         let grouped = prev.is_some_and(|pv| pv.p_bdr_key.is_some() && same_key(pv.p_bdr_key.as_ref(), key.as_ref()));
+        // the gap below a paragraph shaded the same way: its space after in its fill, the rest in this one's
+        let shade = prev.filter(|_| has_fill).and_then(|pv| Some((pv, pv.shade.as_ref()?))).filter(|(pv, s)| {
+            (grouped || (!pv.p_bdr && p.ppr.p_bdr.is_none()))
+                && s.page == page
+                && s.bottom < top
+                && s.ind == [p.ind_left, p.ind_right, p.first_line]
+        });
+        let gap = shade.map(|(pv, s)| {
+            let after = if pv.contextual && pv.style_id == p.style_id { 0.0 } else { pv.after };
+            (s.item, s.bottom, jm::min(top, s.bottom + after))
+        });
+        let mut fill_top = None;
+        if let Some((item, from, to)) = gap
+            && let Some(Item::Rect { y, h, .. }) = out.list.items.get_mut(item)
+            && (*y + *h - from).abs() < 0.01
+        {
+            *h = to - *y;
+            top = from;
+            fill_top = Some(to);
+        }
         // in a group the box starts at the foot of the one before: the sides run through the gap
         if grouped
             && let Some(pv) = prev
@@ -832,7 +899,20 @@ impl Engine {
         let left = x + p.ind_left + jm::min(0.0, p.first_line);
         let right = x + width - p.ind_right;
         let mut bx = PassItems::new();
-        crate::paint::paint_para_box(cx, &mut bx, p, p.ppr.p_bdr.as_deref(), left, right, top, bottom, !grouped, !grouped_next, grouped)?;
+        crate::paint::paint_para_box(
+            cx,
+            &mut bx,
+            p,
+            p.ppr.p_bdr.as_deref(),
+            left,
+            right,
+            top,
+            bottom,
+            !grouped,
+            !grouped_next,
+            grouped,
+            fill_top,
+        )?;
         splice_items(out, at, &bx)
     }
 
@@ -1403,6 +1483,20 @@ impl Engine {
                         moved.insert(0, f);
                     }
                 }
+                // Word (mode 15; `hyphpara`, `hyphword`): the page does not end with an automatic hyphen — the line goes
+                // down with the rest, ONCE (the line then last may end with one) and not leaving the first line alone
+                let hyphen =
+                    frag.last().is_some_and(|f| f.line.placed.last().is_some_and(|q| matches!(q.g, crate::lines::GlyphSrc::AutoHyphen(_))));
+                if hyphen
+                    && compat >= 15.0
+                    && !cx.opts.ts_text_rules
+                    && (frag.len() > 1 || (frag_has_first && frag_top > self.cur_ps()?.body_top + 0.5))
+                {
+                    moved.splice(0..0, frag.pop());
+                    if widow && frag.len() == 1 && frag_has_first {
+                        moved.splice(0..0, frag.pop());
+                    }
+                }
                 // all went down: the first line stays in the fragment (now on the new page)
                 let all_moved = frag_has_first && frag.is_empty();
                 self.flush_frag(cx, &p, &rf, &pfmt, &mut frag, frag_top, false, grouped_next)?;
@@ -1472,13 +1566,27 @@ impl Engine {
                     self.y += push_gap;
                     nf = self.frame_here(&p, mark_h)?;
                 }
-                if rebreak || !js_eq(nf.left, frame.left) || !js_eq(nf.right, frame.right) || nf.segs.is_some() || frame.segs.is_some() {
+                // w:consecutiveHyphenLimit counts the lines of ONE page (Word)
+                let recount = !cx.opts.ts_text_rules && br.hyphen_limit_reached(&cx.ldoc.view.formatting().settings, &mark);
+                if recount
+                    || rebreak
+                    || !js_eq(nf.left, frame.left)
+                    || !js_eq(nf.right, frame.right)
+                    || nf.segs.is_some()
+                    || frame.segs.is_some()
+                {
                     br.reset(mark);
+                    if !cx.opts.ts_text_rules {
+                        br.new_page();
+                    }
                     frame = nf;
                     let (k, sf) = Self::pick_seg(&br, &p, &frame);
                     seg_k = k;
                     line = br.next(cx, &p, sf)?;
                     note_need = self.note_need(cx, &p, &line)?;
+                }
+                if !cx.opts.ts_text_rules {
+                    br.first_on_page();
                 }
             }
             if !note_need.0.is_empty() {
@@ -1623,6 +1731,7 @@ impl Engine {
             box_bottom_item_idx: None,
             box_bottom: lb.map_or(OptF64::NONE, |b| OptF64::some(b.bottom)),
             box_page: lb.and_then(|b| b.page),
+            shade: Shade::of(cx, &p, self.last_box),
         });
         Ok(())
     }
@@ -1821,6 +1930,44 @@ impl Engine {
         Ok(AnchorAt { ps: self.cur_ix()?, top: self.y, x: fr.x, w: fr.w, para_ref })
     }
 
+    /// The PAGE fields of the lines that go on page `cur`, when it is not the page the paragraph was prepared on (Word
+    /// writes the page of the field, not of the paragraph's start): the next pass reads them.
+    fn note_page_fields(
+        &mut self,
+        cx: &Cx<'_, '_>,
+        p: &PreparedPara,
+        rf: &LineRef,
+        frag: &[FragLine],
+        cur: crate::keys::PageIx,
+    ) -> LResult<()> {
+        let Some((on, _)) = self.field_at.filter(|(on, _)| *on != cur) else { return Ok(()) };
+        let [block] = rf.path.0[..] else { return Ok(()) };
+        if cx.opts.ts_text_rules || cx.opts.view.is_continuous() {
+            return Ok(());
+        }
+        let Some(lp) = cx.ldoc.para(p.para) else { return Ok(()) };
+        let is_page = |idx: u32| {
+            let run = lp.runs.get(idx as usize).and_then(|&k| crate::paint::model_run(cx.ldoc, k));
+            run.and_then(crate::model::Run::ext).and_then(|e| e.field.as_deref()).is_some_and(|f| {
+                uo_jsnum::text::trim(f).split(uo_jsnum::text::is_js_space).next().is_some_and(|n| n.eq_ignore_ascii_case("PAGE"))
+            })
+        };
+        if !(0..lp.runs.len()).any(|i| u32::try_from(i).is_ok_and(is_page)) {
+            return Ok(());
+        }
+        let later = self.ps(cur)?.page.number - self.ps(on)?.page.number;
+        let mut before = None;
+        for q in frag.iter().flat_map(|f| &f.line.placed) {
+            let crate::lines::GlyphSrc::Para(k) = q.g else { continue };
+            let Some(g) = p.glyphs.get(k as usize) else { continue };
+            if before != Some(g.run_idx) && is_page(g.run_idx) {
+                self.found.page_fields.insert((block, g.offset), later);
+            }
+            before = Some(g.run_idx);
+        }
+        Ok(())
+    }
+
     /// `flushFrag(isLast)` of `placeParagraph`: paints the fragment's lines on the current page,
     /// records them, and paints the paragraph box around them.
     #[expect(clippy::too_many_arguments, reason = "the TS closure's captures")]
@@ -1839,9 +1986,19 @@ impl Engine {
         let frame_x = f0.frame_x;
         let box_top = frag_top;
         let cur = self.cur_ix()?;
-        let box_at = self.ps(cur)?.body.len();
         let ln_on = self.geom(self.ps(cur)?.geom)?.ln_num.is_some() && p.ppr.suppress_line_numbers != Some(true);
         let col_w = self.col_frame()?.w;
+        // the bar tab stops: from the space before the paragraph to the space after it
+        if let Some(l) = frag.last().filter(|_| !p.tabs.is_empty()) {
+            let first = f0.line.start == 0;
+            let top = f0.y - if first && f0.y - p.space_before >= self.ps(cur)?.body_top - 0.5 { p.space_before } else { 0.0 };
+            let bottom = l.y + l.line.height + if is_last { p.space_after } else { 0.0 };
+            let mut body = std::mem::take(&mut self.ps_mut(cur)?.body);
+            let r = crate::paint::paint_bars(cx, p, f0.frame_x, top, bottom, &mut body);
+            self.ps_mut(cur)?.body = body;
+            r?;
+        }
+        let box_at = self.ps(cur)?.body.len();
         for f in frag.iter() {
             if ln_on {
                 self.paint_line_number(cx, f.frame_x, f.y + f.line.baseline)?;
@@ -1862,6 +2019,7 @@ impl Engine {
             let l = line_record(rf, p, &f.line, f.frame_x, f.y, Some(col_w), pfmt);
             self.ps_mut(cur)?.page.lines.push(l);
         }
+        self.note_page_fields(cx, p, rf, frag, cur)?;
         let last = frag.last().ok_or(LayoutError::Internal("flushFrag"))?;
         let mut bottom = last.y + last.line.height;
         self.note_col_content(bottom)?;

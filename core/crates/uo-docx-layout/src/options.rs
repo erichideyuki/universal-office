@@ -241,11 +241,9 @@ pub struct LayoutOptions {
     /// `1-i`; uo-bindings.md "Wave 7 — merge fixer F2, round 2"). Only the strict parity replays against the frozen
     /// TS captures set it.
     pub ts_pageref_without_chapter: bool,
-    /// Wave 7c (W, item 1): reserved for the theme tint/shade rounding (the frozen TS's `applyTintShade`, resolve.ts:327:
-    /// HSL lightness, channels floored). Word's rule is NOT found yet (3,356 measured samples in
-    /// `tests/oracle_w7c/tint`: the TS rule hits 2,323, the best candidate 2,662; item 1 is OPEN, uo-bindings.md
-    /// "Wave 7c — W"), so both values give the TS rule today; the strict replays set it already, so the rule can land
-    /// without touching them.
+    /// Wave 7c (W, item 1): `true` = the frozen TS's tint and shade of a theme colour (`applyTintShade`, resolve.ts:327:
+    /// HSL lightness in floating point, channels floored; 2,323 of 3,356 measured samples); the default `false` follows
+    /// Word's integer arithmetic (`uo_docx::word::apply_tint_shade`, found 2026-12-24: all of them). Strict replays only.
     pub ts_theme_tint: bool,
     /// Wave 7c (W, item 2): `true` = the frozen TS's compatibility mode 15 for a package WITHOUT `word/settings.xml`
     /// (parts.ts:411); the default `false` follows Word, which opens such a package in mode 12 (COM
@@ -375,9 +373,18 @@ pub struct LayoutOptions {
     /// order; the default `false` follows Word, for which a `w:tblStyle` naming an existing table style AFTER other
     /// children discards the direct properties read before it. Strict replays only.
     pub ts_tbl_style_order: bool,
+    /// The conformance corpus, text and paragraphs (2026-12-24; record "Conformance — text and paragraphs"): `true` = the
+    /// frozen TS where Word's PDFs differ; the default `false` follows Word. Strict replays only.
+    pub ts_text_rules: bool,
 }
 
 impl LayoutOptions {
+    /// The arithmetic of a theme colour's tint and shade (`ts_theme_tint`).
+    #[must_use]
+    pub fn tint_rule(&self) -> crate::word::TintRule {
+        if self.ts_theme_tint { crate::word::TintRule::Ts } else { crate::word::TintRule::Word }
+    }
+
     /// Wave 7c (W): every `ts_*` switch on — the frozen TS's behaviour where Word (the authority) differs. For the
     /// strict parity replays against the frozen TS captures ONLY; no product path calls it.
     #[must_use]
@@ -436,6 +443,7 @@ impl LayoutOptions {
             ts_cell_float_no_clamp: true,
             ts_gap_word_any_mode: true,
             ts_tbl_style_order: true,
+            ts_text_rules: true,
             ..self
         }
     }
@@ -512,6 +520,7 @@ impl Default for LayoutOptions {
             ts_cell_float_no_clamp: false,
             ts_gap_word_any_mode: false,
             ts_tbl_style_order: false,
+            ts_text_rules: false,
         }
     }
 }

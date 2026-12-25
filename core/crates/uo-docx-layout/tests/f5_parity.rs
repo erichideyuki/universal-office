@@ -899,7 +899,13 @@ fn replay_doc(key: &str, dump: &[u8], t: &mut Tally) -> R<(String, String)> {
             }
             b'R' => {
                 let id = r.u32()?;
-                let m = BreakMark { pos: r.num()? as u32, line_idx: r.num()? as u32, trailing_break: r.bool()?, hyphen_run: r.num()? };
+                let m = BreakMark {
+                    pos: r.num()? as u32,
+                    line_idx: r.num()? as u32,
+                    trailing_break: r.bool()?,
+                    hyphen_run: r.num()?,
+                    after_hyphen: false,
+                };
                 let ts = r.bytes()?;
                 let (_, br, _, _) = breakers.get_mut(&id).ok_or("reset of an unknown breaker")?;
                 br.reset(m);

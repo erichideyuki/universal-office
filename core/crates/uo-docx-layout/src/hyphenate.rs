@@ -458,7 +458,7 @@ pub fn choose_hyphenation_with<E: crate::lines::LineEnv + ?Sized>(
     u: &HyphenUnit,
     fragment: Option<&[u32]>,
 ) -> crate::error::LResult<Option<HyphenChoice>> {
-    use crate::para::GlyphKind;
+    use crate::para::{GlyphFlags, GlyphKind};
     use uo_jsnum::math as jm;
     let s = env.settings();
     let word_cont = if s.word.hyphenation { u.cont } else { Continuation::None };
@@ -538,7 +538,10 @@ pub fn choose_hyphenation_with<E: crate::lines::LineEnv + ?Sized>(
                 nx += 1;
             }
             let next_adv = if nx < u.e { gs.get(nx as usize).map_or(f64::NAN, |q| q.adv) } else { 0.0 };
-            let end = jm::max(end_of(n) + hyphen_w(env, k)?, end_of(n) + next_adv);
+            // (after ONE letter — German — both: `hw-de-one14`, a line two characters wide breaks "el|ena")
+            let one = s.word.hyphenation && u.line_start && gs.get(k as usize).is_some_and(|g| g.flags.has(GlyphFlags::HYPH_ONE));
+            let hw = hyphen_w(env, k)?;
+            let end = end_of(n) + if one { hw + next_adv } else { jm::max(hw, next_adv) };
             if end - u.right <= 1e-3 {
                 return Ok(Some(HyphenChoice { k, w: hyphen_w(env, k)? }));
             }

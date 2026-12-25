@@ -880,7 +880,7 @@ impl Engine {
         let solid = s
             .filter(|s| s.gradient.is_none() && s.pattern.is_none() && s.blip.is_none() && s.fill_ref.is_none())
             .and_then(|s| s.fill.as_ref());
-        let dark = crate::para::is_dark(solid.and_then(|c| crate::drawing::resolve_color(c, theme)).as_deref());
+        let dark = crate::para::is_dark(solid.and_then(|c| crate::drawing::resolve_color(c, theme)).as_deref(), cx.opts.ts_text_rules);
         (dark, fc.filter(|c| !c.is_empty()).map(Into::into))
     }
 

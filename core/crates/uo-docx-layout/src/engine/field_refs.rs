@@ -41,6 +41,11 @@ fn ieq(u: u16, c: u8) -> bool {
     u8::try_from(u).is_ok_and(|b| b.eq_ignore_ascii_case(&c))
 }
 
+/// Whether a REF shows its source's formatting: its text (no `\n`, `\r`, `\w`, `\p`) without `\* CHARFORMAT`.
+pub(crate) fn ref_keeps_format(instr: &[u16]) -> bool {
+    !has_switch(instr, b"pnrw") && !star_format(instr).is_some_and(|f| String::from_utf16_lossy(f).eq_ignore_ascii_case("CHARFORMAT"))
+}
+
 /// `/\\[letters]\b/i.test(s)`: a backslash, one of `letters`, then a non-word unit or the end.
 fn has_switch(s: &[u16], letters: &[u8]) -> bool {
     (0..s.len()).any(|i| {
@@ -254,6 +259,42 @@ pub(crate) enum BmWhere {
     Elsewhere(Vec<u16>),
     /// a name the body index lacks, in a document read without bookmark marks: not knowable here
     Unknown,
+}
+
+/// The question [`Engine::ref_runs`] answers, asked as a field so the paragraph memo of the incremental relayout records
+/// and checks it like a value.
+pub(crate) const REF_RUNS: &str = "REF RUNS";
+
+/// A piece of a REF's text: `len` units of run `run` of paragraph `para`; without one, the break between two paragraphs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct RefPiece {
+    pub len: usize,
+    pub source: Option<(LParaId, usize)>,
+}
+
+const REF_PIECE_UNITS: usize = 9;
+
+impl RefPiece {
+    /// The piece as code units; `format`: a hash of the formatting of its run, so a change of it changes the answer.
+    fn encode(self, format: u64, out: &mut Vec<u16>) {
+        let words = |v: u32| [u16::try_from(v >> 16).unwrap_or(0), u16::try_from(v & 0xffff).unwrap_or(0)];
+        let (para, run) = self.source.map_or((u32::MAX, 0), |(p, r)| (p.0, u32::try_from(r).unwrap_or(u32::MAX)));
+        out.extend(words(u32::try_from(self.len).unwrap_or(u32::MAX)));
+        out.extend(words(para));
+        out.extend(words(run));
+        out.extend([format, format >> 16, format >> 32].map(|h| u16::try_from(h & 0xffff).unwrap_or(0)));
+    }
+
+    pub(crate) fn decode(units: &[u16]) -> Vec<RefPiece> {
+        let word = |c: &[u16], i: usize| (u32::from(c.get(i).copied().unwrap_or(0)) << 16) | u32::from(c.get(i + 1).copied().unwrap_or(0));
+        units
+            .chunks_exact(REF_PIECE_UNITS)
+            .map(|c| RefPiece {
+                len: word(c, 0) as usize,
+                source: (word(c, 2) != u32::MAX).then(|| (LParaId(word(c, 2)), word(c, 4) as usize)),
+            })
+            .collect()
+    }
 }
 
 /// `ToIntegerOrInfinity(x)`.
@@ -717,6 +758,58 @@ impl Engine {
         }
         let t = clean_text(&all);
         Ok((!t.is_empty()).then_some(t))
+    }
+
+    /// The runs a REF's text comes from (the text of [`Engine::ref_value`], piece by piece): Word shows it with their
+    /// formatting, over the style of the field's paragraph (`textrules/tr-ref-format`, `w7c-refbm/rb-multi`). Nothing for
+    /// a bookmark outside the body.
+    pub(crate) fn ref_runs(&mut self, cx: &mut Cx<'_, '_>, instr: &[u16]) -> LResult<Option<Box<[u16]>>> {
+        let Some(bm) = tok(instr, 1).filter(|t| !t.is_empty()).map(String::from_utf16_lossy) else { return Ok(None) };
+        let bmk = cx.ldoc.view.bookmarks();
+        let (Some(st), Some(end)) = (bmk.starts.get(bm.as_str()), bmk.ends.get(bm.as_str())) else { return Ok(None) };
+        if cx.opts.ts_ref_bookmarks || !matches!(self.bookmark_where(cx, &bm)?, BmWhere::Body) {
+            return Ok(None);
+        }
+        let (first, last) = (st.block.to_number(), end.block.to_number());
+        let mut out = Vec::new();
+        let mut i = first;
+        while i <= last {
+            cx.budget.charge(1)?;
+            let Some(k) = self.bookmark_para(cx, i) else {
+                i += 1.0;
+                continue;
+            };
+            if i > first {
+                RefPiece { len: 1, source: None }.encode(0, &mut out);
+            }
+            let from = if js_eq(i, first) { st.offset.to_number() } else { 0.0 };
+            let to = if js_eq(i, last) { end.offset.to_number() } else { f64::INFINITY };
+            let runs = cx.ldoc.para(k).map_or(&[][..], |lp| &lp.runs[..]);
+            let mut acc = 0.0;
+            for (r, &rk) in runs.iter().enumerate() {
+                let (at, t) = (acc, cx.ldoc.run_text(rk));
+                acc += num(t.len());
+                let run = crate::paint::model_run(cx.ldoc, rk);
+                if run
+                    .and_then(|r| r.ext())
+                    .is_some_and(|e| e.image.is_some() || e.textbox.is_some() || e.shape.is_some() || e.group.is_some())
+                {
+                    continue;
+                }
+                let len = js_slice(t, jm::max(0.0, from - at), jm::max(0.0, to - at)).len();
+                if len > 0 {
+                    let format = run.map_or(0, |r| {
+                        use std::hash::{Hash, Hasher};
+                        let mut h = rustc_hash::FxHasher::default();
+                        format!("{:?}", self.ctx.rev.direct_rpr(r)).hash(&mut h);
+                        h.finish()
+                    });
+                    RefPiece { len, source: Some((k, r)) }.encode(format, &mut out);
+                }
+            }
+            i += 1.0;
+        }
+        Ok((!out.is_empty()).then(|| out.into_boxed_slice()))
     }
 
     /// `listNumberOf(block)` (engine.ts:525): the list number of each paragraph of the flow (block

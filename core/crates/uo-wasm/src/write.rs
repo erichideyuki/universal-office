@@ -844,6 +844,7 @@ fn layout_options(
         o.ts_bar_tab_counts = true;
         o.ts_no_emphasis_marks = true;
         o.ts_supsub_formula_above_24 = true;
+        o.ts_text_rules = true; // (the conformance corpus, text and paragraphs)
     }
     if flags & LAYOUT_TS_WC_PAGE != 0 {
         // WordCraft study (page): the whole area's TS rules

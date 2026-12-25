@@ -546,7 +546,10 @@ impl Engine {
                             put(cx, &line)?;
                             Engine::more_segs(cx, &mut br, pp, &frame, seg_k, line, &mut put)?;
                         }
+                        let bars = y - if y == box_top { p.space_before } else { 0.0 };
                         y += lh;
+                        let below = if br.done(&p) { p.space_after } else { 0.0 };
+                        crate::paint::paint_bars(cx, &p, x, bars, y + below, &mut items)?;
                         if br.done(&p) {
                             break;
                         }
@@ -622,6 +625,7 @@ impl Engine {
                         box_bottom_item_idx: None,
                         box_bottom: if has_bdr { OptF64::some(y) } else { OptF64::NONE },
                         box_page: if has_bdr { Some(box_page) } else { None },
+                        shade: super::flow::Shade::of(cx, &p, self.last_box),
                     });
                 }
                 SBlock::Table(t) => {

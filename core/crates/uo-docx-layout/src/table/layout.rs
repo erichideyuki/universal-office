@@ -25,8 +25,7 @@ use crate::output::{LineRef, RefPath};
 use crate::paint::{Outer, border_width, paint_border};
 use crate::para::{ParaEnv, is_dark};
 use crate::word::obj::{assign, delete, js_sort, set, spread};
-use crate::word::{COND_ORDER, merge_ppr, merge_rpr, merge_tbl_pr, merge_tc_pr, shading_fill};
-use uo_docx::model::formatting::Theme;
+use crate::word::{COND_ORDER, merge_ppr, merge_rpr, merge_tbl_pr, merge_tc_pr, shading_fill_with};
 use uo_render::OptF64;
 use uo_render::types::Item;
 
@@ -240,14 +239,14 @@ fn nn(v: Option<JsNumber>) -> Option<f64> {
 
 /// `cellFill(tcPr, theme)` (table.ts:1267): only the CELL's `w:shd`; an empty string is falsy for
 /// every `if (fill)` of the TS.
-fn fill_of(tc: &TcPr, theme: &Theme) -> Option<String> {
-    shd_fill(tc.shd.as_deref(), theme)
+fn fill_of(cx: &Cx<'_, '_>, tc: &TcPr) -> Option<String> {
+    shd_fill(cx, tc.shd.as_deref())
 }
 
 /// `shdFill(shd, theme)` (table.ts:1271), empty = none (every caller tests it with `if`).
 // wave 7 (B, gate-O3): the layout's theme (`LDoc::theme`), not the model's
-fn shd_fill(shd: Option<&ShadingSpec>, theme: &Theme) -> Option<String> {
-    shading_fill(shd, theme).filter(|f| !f.is_empty())
+fn shd_fill(cx: &Cx<'_, '_>, shd: Option<&ShadingSpec>) -> Option<String> {
+    shading_fill_with(shd, cx.ldoc.theme, cx.opts.tint_rule()).filter(|f| !f.is_empty())
 }
 
 // ───────────────────────── swapLR ─────────────────────────
@@ -1338,7 +1337,7 @@ pub fn layout_table(
                 bx1 - jm::max(wr - mar_r, wr / 2.0)
             };
             // a dark background in the cell: automatic text colour turns white
-            let dark = is_dark(fill_of(&s.tc, ldoc.theme).as_deref());
+            let dark = is_dark(fill_of(cx, &s.tc).as_deref(), cx.opts.ts_text_rules);
             let env = CellEnv {
                 table_ppr: Some(Arc::clone(&s.ppr)),
                 table_rpr: Some(Arc::clone(&s.rpr)),
@@ -1617,7 +1616,7 @@ pub fn layout_table(
         let sum_rows = |a: usize, b: f64| slice(&row_heights, a as f64, Some(b)).iter().fold(0.0, |x, y| x + y);
         let h = sum_rows(m.start_row, end_row as f64 + 1.0) - band_top_of(m.start_row) - band_bottom_of(end_row);
         let target_ix = if out_rows.get(end_row).is_some() { end_row } else { m.start_row };
-        if let Some(fill) = fill_of(&s.tc, ldoc.theme) {
+        if let Some(fill) = fill_of(cx, &s.tc) {
             let o = ObjId(ids);
             ids = ids.saturating_add(1);
             let mut one = PassItems::new();
@@ -1816,7 +1815,6 @@ fn paint_row(
     let t = &*rc.tbl;
     let ri = rc.ri;
     let x = t.x;
-    let ldoc = cx.ldoc;
     cx.budget.charge(1 + rc.infos.len() as u64)?;
     // the cell boxes of the nested tables in the content placed in this row
     let mut nest: Vec<RowCell> = Vec::new();
@@ -1859,7 +1857,7 @@ fn paint_row(
         let cy0 = b_top - js_at(&t.sep_wt, ri as f64);
         let cy1 = b_top + ch + (if b_bottom > 0.0 { js_at(&t.sep_wb, ri as f64) } else { 0.0 });
         // the TABLE's w:shd paints only the spacing around the cells (oracle tblshd, ts-cellsp)
-        if let Some(tbl_fill) = shd_fill(t.tbl_shd.as_deref(), ldoc.theme) {
+        if let Some(tbl_fill) = shd_fill(cx, t.tbl_shd.as_deref()) {
             let xl = x + t.g0;
             let xr = x + t.gn;
             let strip = |cx: &mut Cx<'_, '_>, its: &mut PassItems, x0: f64, y0: f64, x1: f64, y1: f64| -> LResult<()> {
@@ -1884,7 +1882,7 @@ fn paint_row(
             if s.merged {
                 continue;
             }
-            let fill = fill_of(&s.tc, ldoc.theme);
+            let fill = fill_of(cx, &s.tc);
             let content = content_of(k);
             if let Some(f) = &fill {
                 rect(cx, &mut its, x + ci.bx0, cy0, ci.bx1 - ci.bx0, cy1 - cy0, f)?;
@@ -1975,7 +1973,7 @@ fn paint_row(
     let mut own_band: f64 = 0.0;
     for (k, ci) in rc.infos.iter().enumerate() {
         let s = rc.slot(ci)?;
-        let fill = fill_of(&s.tc, ldoc.theme);
+        let fill = fill_of(cx, &s.tc);
         let content = content_of(k);
         if !s.merged && s.row_span > 1 {
             merge_at.push(MergeAt { col: s.col, at: pos(&its), end_row: u32::try_from(ri + s.row_span - 1).unwrap_or(u32::MAX) });
