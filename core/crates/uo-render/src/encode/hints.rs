@@ -247,7 +247,9 @@ pub fn shape_hints(sh: &ShapeItem, res: &Resources, lim: &PaintLimits) -> ShapeH
         out.grad_geom = Some(wire_geom(gradient_geometry(g, &res.symbols, frame, pb)));
         out.grad_samples = gradient_samples(&stops_of(g, &res.symbols), 64, lim).ok();
     }
-    out.parts =
-        parts.iter().map(|p| w::ShapePart { cmds: wire_cmds(&p.cmds), fill: p.fill, stroke: p.stroke, even_odd: p.even_odd }).collect();
+    out.parts = parts
+        .iter()
+        .map(|p| w::ShapePart { cmds: wire_cmds(&p.cmds), fill: p.fill, stroke: p.stroke, even_odd: p.even_odd, shade: p.shade })
+        .collect();
     out
 }

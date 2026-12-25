@@ -199,6 +199,10 @@ fn open_book(raw: &[u8]) -> Book {
     Book::open_with_rules(raw, ReadLimits::default(), SheetRules::ts_strict()).unwrap()
 }
 
+/// The committed `.xls` files the converter reads as the TS did; the others as Excel does.
+const XLS_AS_THE_TS: [&str; 2] = ["biff5-merge", "biff5-smoke"];
+const AS_EXCEL: &str = "a .xls read as Excel does (tests/xls_parity.rs, DIVERGENCES)";
+
 fn run(cap_path: &Path, lines_dir: Option<PathBuf>) -> (Totals, String) {
     let cap: &'static Capture = Box::leak(Box::new(Capture::read(cap_path).unwrap()));
     let mut rep = Replay::new(cap);
@@ -257,8 +261,11 @@ fn run(cap_path: &Path, lines_dir: Option<PathBuf>) -> (Totals, String) {
                 t.ops += lines.len() as u64;
                 let d = dig(&lines.join("\n"));
                 let facet = format!("v{vi}@{k}");
-                let odd = odd_ref(&book, si);
-                let ok = if odd { rep.accept(&key, &facet, &d, ODD) } else { rep.check(&key, &facet, &d) };
+                // the converter reads a `.xls` as Excel (`xls_parity.rs`, DIVERGENCES): what it says of the file is its own
+                let as_excel = key.starts_with("xls/") && !XLS_AS_THE_TS.iter().any(|f| key == format!("xls/{f}.xls"));
+                let why = if as_excel { AS_EXCEL } else { ODD };
+                let odd = as_excel || odd_ref(&book, si);
+                let ok = if odd { rep.accept(&key, &facet, &d, why) } else { rep.check(&key, &facet, &d) };
                 if odd && !ok {
                     t.odd += 1;
                     t.ops -= lines.len() as u64;
@@ -310,7 +317,7 @@ fn ci_viewport() {
     }
     let (t, msg) = run(&cap, std::env::var_os("UO_VP_LINES").map(PathBuf::from));
     eprintln!(
-        "viewport: {} workbooks, {} streams ({} accepted as odd-ref), {} ops compared, {} equal; {msg}",
+        "viewport: {} workbooks, {} streams ({} accepted), {} ops compared, {} equal; {msg}",
         t.workbooks, t.streams, t.odd, t.ops, t.equal
     );
     assert_eq!(t.ops, t.equal, "op streams differ");
@@ -330,7 +337,7 @@ fn ci_viewport_xls() {
     }
     let (t, msg) = run(&cap, std::env::var_os("UO_VP_LINES").map(PathBuf::from));
     eprintln!(
-        "viewport (.xls): {} workbooks, {} streams ({} accepted as odd-ref), {} ops compared, {} equal; {msg}",
+        "viewport (.xls): {} workbooks, {} streams ({} accepted), {} ops compared, {} equal; {msg}",
         t.workbooks, t.streams, t.odd, t.ops, t.equal
     );
     assert_eq!(t.ops, t.equal, "op streams differ");
@@ -343,7 +350,7 @@ fn local_viewport() {
     let Some(cap) = std::env::var_os("UO_VP_CAPTURE") else { return };
     let (t, msg) = run(Path::new(&cap), std::env::var_os("UO_VP_LINES").map(PathBuf::from));
     eprintln!(
-        "viewport (local): {} workbooks, {} streams ({} accepted as odd-ref), {} ops compared, {} equal; {msg}",
+        "viewport (local): {} workbooks, {} streams ({} accepted), {} ops compared, {} equal; {msg}",
         t.workbooks, t.streams, t.odd, t.ops, t.equal
     );
     assert_eq!(t.ops, t.equal, "op streams differ");

@@ -152,7 +152,7 @@ pub fn format_general(x: f64, loc: &FormatLocale, budget: i32) -> String {
 }
 
 fn general_body(a: f64, loc: &FormatLocale, budget: i32) -> String {
-    let (ip, _) = decimal_digits(a, 0);
+    let (ip, _) = decimal_digits(math::floor(a), 0);
     let int_len = i64::try_from(ip.len().max(1)).unwrap_or(i64::MAX);
     let budget64 = i64::from(budget);
     if int_len > budget64 {

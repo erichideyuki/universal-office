@@ -1351,6 +1351,15 @@ impl<'r> Painter<'r> {
                 page.with_alpha(a, a, |pg| pg.path(&sc, shadow_fill.as_ref(), ss.as_ref(), p.even_odd));
             }
         }
+        // the darker and lighter faces of a preset over a fill that is not one colour
+        let faces = |page: &mut PageWriter<'_, S>, alpha: Option<f64>| {
+            for p in parts.iter().filter(|p| p.fill) {
+                let Some(v) = p.shade else { continue };
+                let col = if v < 0.0 { [0.0; 3] } else { [1.0; 3] };
+                let a = math::min(1.0, math::abs(v)) * alpha.unwrap_or(1.0);
+                page.with_alpha(Some(a), None, |pg| pg.path(&pt_path(&p.cmds), Some(&col), None, p.even_odd));
+            }
+        };
         // pattern (a:pattFill) and image/texture (a:blipFill): a raster clipped by the path
         if it.pattern.is_some() || it.blip.is_some() {
             for p in parts.iter().filter(|p| p.fill) {
@@ -1393,6 +1402,7 @@ impl<'r> Painter<'r> {
                     return;
                 }
             }
+            faces(page, it.blip.as_ref().and_then(|b| b.alpha.get()));
             if let Some(s) = &st_pdf {
                 for p in parts.iter().filter(|p| p.stroke) {
                     let cmds = pt_path(&p.cmds);
@@ -1414,6 +1424,7 @@ impl<'r> Painter<'r> {
                     page.pop_clip();
                 }
             }
+            faces(page, st.fill_alpha.get());
             if let Some(s) = &st_pdf {
                 for p in parts.iter().filter(|p| p.stroke) {
                     let cmds = pt_path(&p.cmds);
@@ -1436,6 +1447,7 @@ impl<'r> Painter<'r> {
                     page.with_alpha(st.fill_alpha.get(), None, |pg| pg.fill_shaded(&cmds, sh, p.even_odd));
                 }
             }
+            faces(page, st.fill_alpha.get());
             if let Some(s) = &st_pdf {
                 for p in parts.iter().filter(|p| p.stroke) {
                     let cmds = pt_path(&p.cmds);
@@ -1447,8 +1459,9 @@ impl<'r> Painter<'r> {
         // transparency of the fill/outline (a:alpha, v:fill opacity)
         for p in &parts {
             let cmds = pt_path(&p.cmds);
+            let face = fill.filter(|_| p.fill).map(|c| geom::shaded(c, p.shade));
             page.with_alpha(st.fill_alpha.get(), st.line_alpha.get(), |pg| {
-                pg.path(&cmds, if p.fill { fill.as_ref() } else { None }, if p.stroke { st_pdf.as_ref() } else { None }, p.even_odd);
+                pg.path(&cmds, face.as_ref(), if p.stroke { st_pdf.as_ref() } else { None }, p.even_odd);
             });
             if page.failure().is_some() {
                 return;

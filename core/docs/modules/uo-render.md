@@ -1725,6 +1725,17 @@ once; the colour is applied after. Bounded (2^20 px per mask, 16 MiB, emptied wh
 keep nothing. Same layers byte for byte (`tests/g_text_fx.rs` `the_fx_memo_changes_nothing`). Numbers and the screen cache
 cap (`js/paint.ts` `capFx`/`capFxPx`): uo-bindings.md "Gate W5 and W7".
 
+## Presets outside the compact set (conformance, 2026-12-24)
+
+`geom::shape_parts` draws the presets that `preset_path_local` does not know (shapes with `GeomEval::Office`, which Write makes;
+`Compact` alone is the 0.9 behaviour of the parity tests) from the official definitions (`uo_drawingml::eval_preset`),
+one `ShapePart` per `<a:path>`, as Word writes them in its PDF: callouts, scrolls, stars, flowchart, `moon`, `cloud`, `curvedConnector3`…
+were rectangles. An arc is cut in whole quarters from its start with the rest last, so the control points are Word's too.
+`ShapePart::shade` is the darker or lighter face of `can`, `cube`, `bevel` or `foldedCorner` (`fill="darkenLess"`…: black by `-shade`,
+white by `shade`): the PDF and XPS paint the shaded colour, or black/white over a gradient, pattern or picture; the canvas always paints
+over (`paint.ts`). `ShapePart.shade` is on the wire (schema hash `db8b31c06f0dccfb`). Corpus: word/txgeom, word/presetfill (all 187
+presets, filled).
+
 ## Masks and transitions as PowerPoint (the canvas painter)
 
 `uo-wasm/js/slides-reveal.ts`, `slides-transition.ts` and `slides-transition-3d.ts` follow PowerPoint's films, not the frozen TS any more;

@@ -710,7 +710,7 @@ impl Xps<'_> {
     fn shape(&mut self, p: &mut PageOut, it: &ShapeItem) {
         let res = self.res;
         let st = &it.geom;
-        let fill = it.fill.map(|f| res.sym(f)).filter(|f| is_hex6(f)).map(color_of);
+        let fill = it.fill.map(|f| res.sym(f)).filter(|f| is_hex6(f)).map(hex_color_units);
         let stroke = it.stroke.as_ref().and_then(|s| stroke_attrs(res, s, true));
         if fill.is_none() && stroke.is_none() && it.grad.is_none() && it.blip.is_none() {
             return;
@@ -784,8 +784,18 @@ impl Xps<'_> {
                 match (&fill_attr, &fill) {
                     (Some((brush, op)), _) => {
                         let _ = write!(p.xml, "<Path{op} Data=\"{data}\"><Path.Fill>{brush}</Path.Fill></Path>");
+                        // a darker or lighter face of a preset
+                        if let Some(v) = part.shade {
+                            let over = if v < 0.0 { "#000000" } else { "#FFFFFF" };
+                            let _ = write!(
+                                p.xml,
+                                "<Path Fill=\"{over}\" Opacity=\"{}\" Data=\"{data}\"/>",
+                                fmt(math::min(1.0, math::abs(v)) * st.fill_alpha.or(1.0))
+                            );
+                        }
                     }
                     (None, Some(f)) => {
+                        let f = argb(geom::shaded(*f, part.shade));
                         let _ = write!(p.xml, "<Path Fill=\"{f}\"{} Data=\"{data}\"/>", opacity(st.fill_alpha));
                     }
                     _ => {}

@@ -329,7 +329,8 @@ const FIXED_ALLOC: u64 = 400_000;
 const FIXED_PEAK: u64 = 360_000;
 const WRITE_ALLOC_FACTOR: f64 = 25.0;
 const WRITE_PEAK_FACTOR: f64 = 10.0;
-const READ_ALLOC_FACTOR: f64 = 45.0;
+// the text of the `.docx` it becomes, then the model (56.3 measured; 45 was the budget of the direct reader)
+const READ_ALLOC_FACTOR: f64 = 65.0;
 const READ_PEAK_FACTOR: f64 = 19.0;
 
 #[test]

@@ -1,6 +1,7 @@
 // SH6: the `.xls` converter module `uo-xls.wasm` (feature `sheet-xls`, src/sheet_xls.rs, `bindSheetXls` of js/sheet.mjs; record
 // core/docs/modules/uo-xlsx.md "SH3/SH6 — as built") at its JS boundary: every committed `.xls` converts to a zip whose parts are,
-// name by name and byte by byte, the C2 capture's (`uo-xlsx/tests/captures/xls.capture`: the frozen TS converter), and the viewer
+// name by name and byte by byte, the C2 capture's (`uo-xlsx/tests/captures/xls.capture`: the frozen TS converter) for the files the
+// converter does not read closer to Excel (`uo-xlsx/tests/xls_parity.rs`, DIVERGENCES; those are compared natively), and the viewer
 // module opens the result and paints a frame; errors come back as statuses; the heap reserve covers each conversion (no
 // `memory.grow` inside the call: iOS 15.4); M4: 10,000 conversions of a refused input and 300 of a workbook in one instance leave the
 // live bytes where they were.
@@ -60,6 +61,9 @@ function unzipStored(b) {
 
 const dig = (b) => `${b.length}:${createHash('sha256').update(b).digest('hex').slice(0, 32)}`;
 
+/** The files read as the TS did (`uo-xlsx/tests/viewport_parity.rs`, XLS_AS_THE_TS). */
+const AS_THE_TS = new Set(['biff5-merge.xls', 'biff5-smoke.xls']);
+
 test('every committed .xls: the parts of the C2 capture, byte for byte, and a frame in the viewer module', async () => {
   const cap = capture();
   const conv = await fresh();
@@ -75,8 +79,11 @@ test('every committed .xls: the parts of the C2 capture, byte for byte, and a fr
     }
     const zip = conv.convert(bytes);
     const entries = unzipStored(zip);
-    assert.equal(entries.map(([n]) => n).join('|'), want.get('names'), `${f}: part names`);
-    entries.forEach(([n, d], i) => { assert.equal(dig(d), want.get(`p${i}`), `${f}: ${n}`); parts++; });
+    parts += entries.length;
+    if (AS_THE_TS.has(f)) {
+      assert.equal(entries.map(([n]) => n).join('|'), want.get('names'), `${f}: part names`);
+      entries.forEach(([n, d], i) => assert.equal(dig(d), want.get(`p${i}`), `${f}: ${n}`));
+    }
     const book = viewer.open(zip);
     const sheets = book.sheets();
     const si = Math.max(0, sheets.findIndex((s) => s.active && s.kind === 'sheet'));

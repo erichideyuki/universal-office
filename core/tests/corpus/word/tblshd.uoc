@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === ts-cellsp
-@ why engine: automatic text turns white only on a darker fill in Word than in ours
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -97,7 +96,6 @@ o path = 113.9 95.06 125.42 =
 o path 375.19 = 385.15 = =
 
 === ts-cond-cell
-@ why engine: automatic text turns white only on a darker fill in Word than in ours
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -131,7 +129,6 @@ o path = = = = =
 @@ 7 2
 
 === ts-mixed
-@ why engine: automatic text turns white only on a darker fill in Word than in ours
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

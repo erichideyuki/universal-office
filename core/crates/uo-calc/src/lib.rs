@@ -37,6 +37,7 @@ pub mod collate;
 pub mod criteria;
 pub mod dates;
 pub mod engine;
+pub mod entry_form;
 pub mod error;
 pub mod eval;
 #[cfg(feature = "facet")]

@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === frb-1770
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -300,7 +299,6 @@ o path 335.11 345.89 335.59 375.89
 @+ 195 2
 
 === frb-1774
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -416,7 +414,6 @@ o path 335.11 739.66 335.59 769.78
 o path = 769.78 = 770.26
 
 === frb-1778
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -533,7 +530,6 @@ o path 335.11 739.9 335.59 769.9
 o path = 769.9 = 770.38
 
 === frb-1782
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -650,7 +646,6 @@ o path 335.11 740.14 335.59 770.14
 o path = 770.14 = 770.62
 
 === frb-1786
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -766,7 +761,6 @@ o path 335.11 740.26 335.59 770.38
 o path = 770.38 = 770.86
 
 === frb-1790
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -883,7 +877,6 @@ o path 335.11 740.5 335.59 770.5
 o path = 770.5 = 770.98
 
 === frb-1794
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1016,7 +1009,6 @@ o path 335.11 376.37 335.59 406.37
 o path = 406.37 = 406.85
 
 === frb-1798
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1128,7 +1120,6 @@ o path 335.11 710.38 335.59 740.38
 o path = 740.38 = 740.86
 
 === frb-1802
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1240,7 +1231,6 @@ o path 335.11 710.62 335.59 740.62
 o path = 740.62 = 741.1
 
 === frb-1806
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1352,7 +1342,6 @@ o path 335.11 710.74 335.59 740.86
 o path = 740.86 = 741.34
 
 === frb-1810
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1463,7 +1452,6 @@ o path 335.11 710.98 335.59 740.98
 o path = 740.98 = 741.46
 
 === frb-1814
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1575,7 +1563,6 @@ o path 335.11 711.22 335.59 741.22
 o path = 741.22 = 741.7
 
 === frb-1818
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1687,7 +1674,6 @@ o path 335.11 711.34 335.59 741.46
 o path = 741.46 = 741.94
 
 === frb-1822
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1799,7 +1785,6 @@ o path 335.11 711.58 335.59 741.58
 o path = 741.58 = 742.06
 
 === frb-1826
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1911,7 +1896,6 @@ o path 335.11 711.82 335.59 741.82
 o path = 741.82 = 742.3
 
 === frb-1830
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

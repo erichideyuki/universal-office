@@ -219,7 +219,7 @@ t entrelinha e meia
 p line=360/auto; style=Standard
 r 17; font=Liberation Serif; font-cs=~; sz=24
 t sombreado com borda
-p border-bottom=single/8; border-left=single/8; border-right=single/8; border-top=single/8; shd=FFEECC; style=Standard
+p border-bottom=single/8/336699; border-left=single/8/336699; border-right=single/8/336699; border-top=single/8/336699; shd=FFEECC; style=Standard
 r 19; font=Liberation Serif; font-cs=~; sz=24
 t em outra página
 p pageBreakBefore=1; style=Standard

@@ -370,12 +370,12 @@ fn slot_frames_round_trip_and_check_against_the_list() {
     }
 }
 
-/// Write's schema is a separate one: its magic and hash are pinned (they were `0836c72ae39d3a59` before the Slides schemas
-/// existed), and the Slides schemas have their own magic and hash.
+/// Write's schema is a separate one: its magic and hash are pinned (`0836c72ae39d3a59` until `ShapePart.shade` came), and the
+/// Slides schemas have their own magic and hash.
 #[test]
 fn write_schema_identity_is_unchanged_and_slides_has_its_own() {
     assert_eq!(uo_render::codec::MAGIC, *b"UORP");
-    assert_eq!(uo_render::codec::SCHEMA_HASH, [0x08, 0x36, 0xc7, 0x2a, 0xe3, 0x9d, 0x3a, 0x59]);
+    assert_eq!(uo_render::codec::SCHEMA_HASH, [0xdb, 0x8b, 0x31, 0xc0, 0x6f, 0x0d, 0xcc, 0xfb]);
     assert_eq!(MAGIC, *b"UORS");
     assert_ne!(SCHEMA_HASH, uo_render::codec::SCHEMA_HASH);
     assert_eq!(uo_render::codec::slots_generated::MAGIC, *b"UORF");

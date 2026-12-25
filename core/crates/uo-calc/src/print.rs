@@ -117,13 +117,13 @@ fn quoted(out: &mut Vec<u16>, s: JsStr<'_>) {
     out.push(0x22);
 }
 
-/// `COL_SPECIAL`: `[\s,:.[\]#'"{}$^&*+=\-<>/]`.
-fn col_special(s: JsStr<'_>) -> bool {
-    s.units().any(|u| is_js_space(u) || b",:.[]#'\"{}$^&*+=-<>/".iter().any(|&c| u16::from(c) == u))
+/// `COL_SPECIAL`: `[\s,:.[\]#'"{}$^&*+=\-<>/]`, and the parentheses (measured, `calc/entry`).
+pub(crate) fn col_special(s: JsStr<'_>) -> bool {
+    s.units().any(|u| is_js_space(u) || b",:.[]#'\"{}()$^&*+=-<>/".iter().any(|&c| u16::from(c) == u))
 }
 
 /// `escapeCol`: `[`, `]`, `#`, `'` prefixed with `'`.
-fn push_escaped_col(out: &mut Vec<u16>, s: JsStr<'_>) {
+pub(crate) fn push_escaped_col(out: &mut Vec<u16>, s: JsStr<'_>) {
     for u in s.units() {
         if matches!(u, 0x5b | 0x5d | 0x23 | 0x27) {
             out.push(0x27);
@@ -148,24 +148,29 @@ fn tro(name: JsStr<'_>) -> Option<&'static str> {
 /// `sheetPrefix(s)`.
 fn sheet_prefix(ast: &Ast, out: &mut Vec<u16>, s: Option<&SheetSpec>) {
     let Some(s) = s else { return };
+    push_sheet_prefix(out, s.ext, ast.str(s.sheet), s.sheet2.map(|s2| ast.str(s2)));
+}
+
+/// `[ext]sheet:sheet2!`, between quotes when a name needs them.
+pub(crate) fn push_sheet_prefix(out: &mut Vec<u16>, ext: Option<f64>, sheet: JsStr<'_>, sheet2: Option<JsStr<'_>>) {
+    let number = ext;
     let mut ext: Vec<u16> = Vec::new();
-    if let Some(e) = s.ext {
+    if let Some(e) = number {
         ext.push(0x5b);
         push_num(&mut ext, e);
         ext.push(0x5d);
     }
-    let sheet = ast.str(s.sheet);
     if sheet.is_empty() {
         out.extend_from_slice(&ext);
         out.push(0x21);
         return;
     }
-    let need = sheet_name_needs_quote(sheet) || s.sheet2.is_some_and(|s2| sheet_name_needs_quote(ast.str(s2)));
+    let need = sheet_name_needs_quote(sheet) || sheet2.is_some_and(sheet_name_needs_quote);
     let mut body = ext;
     push_js(&mut body, sheet);
-    if let Some(s2) = s.sheet2 {
+    if let Some(s2) = sheet2 {
         body.push(0x3a);
-        push_js(&mut body, ast.str(s2));
+        push_js(&mut body, s2);
     }
     if need {
         out.push(0x27);

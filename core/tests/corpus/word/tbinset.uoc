@@ -143,7 +143,6 @@ l 118.22 = 223.01 = emtreslinhascompalavrascurtase #FFFFFF
 l 127.46 = 149.67 = longasdeprova #FFFFFF
 
 === ti-style-noln
-@ why engine: the outline of a text box from its style, 0.5 pt
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

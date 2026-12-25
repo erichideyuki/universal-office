@@ -63,7 +63,6 @@ o path 81.74 117.86 82.7 133.34 =
 o path 512.74 = 513.7 = =
 
 === pa-between
-@ why engine: the between border comes after the space after the paragraph; ours is right under the text
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === rp-auto-bd8
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -147,7 +146,6 @@ o path 284.45 = 285.41 =
 o path 285.41 = 385.15 =
 
 === rp-min-bd12
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -297,7 +295,6 @@ o path 284.45 = 285.89 =
 o path 285.89 = 385.15 =
 
 === rp-min-bd4
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -415,7 +412,6 @@ o path 284.45 = 284.93 =
 o path 284.93 = 385.15 =
 
 === rp-min-bd8-center
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -531,7 +527,6 @@ o path 85.1 200.78 185.09 201.74
 o path 84.38 217.58 185.08 218.54
 
 === rp-min-bd8-hidemark
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -589,7 +584,6 @@ o path 84.38 217.58 185.08 218.54
 --- !office = rp-min-bd8-center
 
 === rp-min-bd8
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -677,7 +671,6 @@ l 201.26 = = = r7aHxgr7bHxgr7cHxg
 l 219.86 85.1 141.25 11.04 DepoisHxg
 
 === rp-min-topnil
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

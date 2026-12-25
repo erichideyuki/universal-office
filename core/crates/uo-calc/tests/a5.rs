@@ -725,6 +725,10 @@ fn replay_a5(path: &Path) -> Tally {
                 let (row, col) = (at[0].num().unwrap() as u32, at[1].num().unwrap() as u32);
                 let mut ast = Ast::new();
                 let f = js(j.get("f").unwrap());
+                if DIVERGENCES.contains(&f.as_js().to_string_lossy().as_str()) {
+                    t.skipped += 1;
+                    continue;
+                }
                 let Ok(n) = parser.parse(&mut ast, f.as_js(), &ParseOptions { row, col, ..Default::default() }) else {
                     t.bad.push(format!("{k} parse failed: {}", f.as_js().to_string_lossy()));
                     continue;
@@ -791,6 +795,10 @@ fn replay_a5(path: &Path) -> Tally {
     }
     t
 }
+
+/// Legacy formulas where the 0.9 engine was not Excel: one index into a calculated or constant array gets the `@`
+/// (measured, `calc/entry/implicit` of the conformance corpus: `=@INDEX({1;2;3},2)`).
+const DIVERGENCES: &[&str] = &["INDEX({1;2;3},2)"];
 
 #[test]
 fn a5_capture() {

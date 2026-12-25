@@ -668,6 +668,25 @@ fn has_rel_attr(xml: &str) -> bool {
     false
 }
 
+/// A shape the binary only has the picture of: its `<p:spPr>` and its `<p:txBody>` as they are. `None` for a shape without text, for
+/// one whose text is masked (its characters are in the binary) and for one with relationships.
+#[must_use]
+pub fn metro_text_box(root: &XmlElement) -> Option<(String, String)> {
+    let sp = Some(root).filter(|r| r.name == "p:sp")?;
+    let (pr, tx) = (sp.first_child("p:spPr")?, sp.first_child("p:txBody")?);
+    let mut text = String::new();
+    for r in tx.child_elements(Some("a:p")).flat_map(|p| p.child_elements(None)) {
+        for t in r.first_child("a:t").into_iter().flat_map(|t| &t.children) {
+            if let XNode::Text(t) = t {
+                text.push_str(t);
+            }
+        }
+    }
+    let masked = text.chars().all(|c| c == '_' || uo_jsnum::text::is_js_space(c));
+    let (pr, tx) = (serialize_xml(pr), serialize_xml(tx));
+    (!masked && !has_rel_attr(&pr) && !has_rel_attr(&tx)).then_some((pr, tx))
+}
+
 /// `metroTextBody(sh, text)`: the `<p:txBody>` of the original shape with the CHARACTERS of the
 /// binary. PowerPoint writes the text masked ("____ ___") but with the same structure of
 /// paragraphs and runs and the same length; accepted only when the structure matches exactly

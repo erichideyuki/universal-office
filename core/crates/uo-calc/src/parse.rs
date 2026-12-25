@@ -432,6 +432,45 @@ impl FormulaParser {
     }
 }
 
+/// A token with its text, for [`crate::entry_form`].
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum Piece {
+    Num(f64),
+    /// The sheet of a reference, with its `!`.
+    Sheet(u32),
+    Ref(NodeId),
+    /// A table with its brackets.
+    Table(NodeId),
+    /// A name with its `(`.
+    Func,
+    Ident,
+    Colon,
+    Other,
+}
+
+/// The tokens of `s` with their ranges, which cover the whole text (`None`: not a formula).
+pub(crate) fn pieces(ast: &mut Ast, s: &[u16], o: &ParseOptions<'_>) -> Option<Vec<(Piece, usize, usize)>> {
+    let (mut toks, mut scratch, mut out) = (Vec::new(), Vec::new(), Vec::new());
+    let mut lx = Lexer { s, o, toks: &mut toks, ast, scratch: &mut scratch };
+    let mut i = 0;
+    while i < s.len() {
+        let end = lx.next(i).ok()?;
+        let piece = match lx.toks.last()?.k {
+            TokK::Num { v, .. } => Piece::Num(v),
+            TokK::Sheet(x) => Piece::Sheet(x),
+            TokK::Ref(n) => Piece::Ref(n),
+            TokK::Table(n) => Piece::Table(n),
+            TokK::Func(..) => Piece::Func,
+            TokK::Ident(..) => Piece::Ident,
+            TokK::Op(Op::Colon) => Piece::Colon,
+            _ => Piece::Other,
+        };
+        out.push((piece, i, end));
+        i = end;
+    }
+    Some(out)
+}
+
 // ------------------------------------------------------------------------------------------------ lexer
 
 struct Lexer<'a, 'o> {
@@ -632,8 +671,11 @@ impl Lexer<'_, '_> {
             return Ok(j);
         }
         if ch == 0x24 || ident_start(ch) {
+            // after `Sheet1!` comes a reference: `A1:P2!A2` is not the sheets A1 to P2
+            let sheet_before = matches!(self.toks.last(), Some(Tok { k: TokK::Sheet(_), .. }));
             if ch != 0x24
                 && let Some((end, _, Some(_))) = sheet_re(s, i)
+                && !(sheet_before && s[i..end].contains(&0x3a))
             {
                 let spec = self.sheet_spec(&s[i..end - 1]);
                 self.push(TokK::Sheet(spec), i);

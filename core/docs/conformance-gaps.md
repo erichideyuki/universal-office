@@ -11,54 +11,31 @@ the line and the `@ why`.
 
 ## Word (`word/`)
 
-- Presets that Write does not know (callouts, scrolls, moon …) are drawn as rectangles: txgeom/tg-02, tg-09, tg-12,
-  tg-17, tg-18 (13 documents).
-- Text is laid out against the wrong side of the picture with wrapping on the largest side of a centred contour:
-  wrapcontour/ct-diamond-tight-center-largest.
 - w:outline, emboss and imprint are not drawn: rc-toggles/tg-outline, tg-emboss, tg-imprint.
 - w:vanish in both the paragraph and the character style is a toggle, so the text is seen in Word:
   rc-toggles/tg-vanish.
-- A linked text box with id 0 shows the overflow of the first one; Word shows nothing: txbxlink/lk-id0.
+- Wavy borders (w:val wave, doubleWave) are pictures in Word, and lines of another form in ours: tblbdrs/gaps-other.
+- A box around characters between two others with another border is about 1 pt lower on both sides: tblbdrs/run-border.
 - In mode 12 a table does not go to the right of a text box of its own cell with layoutInCell 0:
   w7c-txbxcell/lc-cell-lic0-c12.
 - Text wider than a centred or right tab stop allows starts left of the margin; Word starts it at the margin in mode
   14: tabs/tabs-overflow-c14.
-- wp14:sizeRelH and sizeRelV are not applied: rc-draw/dw-sizerel-margin, rc-draw/dw-sizerel-page.
-- Word draws the empty nodes of a SmartArt without text: dgmspace/dgm-empty-189.
-- The picture anchored to a paragraph with space before is 10 to 20 pt too low: anchorbefore/ab-after-b400 (7).
+- Of a SmartArt without a node and with an empty drawing part, Word lays out three empty nodes from the layout
+  definition: dgmspace/dgm-empty-189. Real files carry the drawing part, which is what we draw.
+- The built-in geometry of a VML shape whose v:shapetype is not in the document: vmlpath/vp-type-missing.
+- Word rasterizes the shadow of a shape, and with it its text, as pictures; the comparison finds no partner for them:
+  rc-draw/dw-shadow.
 - docDefaults without w:pPrDefault: Word puts 10 pt after each paragraph: looks/no-pprdefault.
 - w:beforeLines and w:afterLines without w:before and w:after are ignored: rc-para/pa-lines.
-- Automatic text colour: white on a dark run shading in Word; on paragraph and cell shading it turns white only on a
-  darker fill than in ours: looks/run-shading, looks/paragraph-shading, tblshd/ts-cellsp, rc-table/tb-corners-all.
-- Word fills the space between two shaded paragraphs: looks/paragraph-shading.
 - Some words are divided at another point than by Word's own patterns: wc-hyphen/hw-en-03, wc-hyphword/hw-de-0,
   wc-hyphpara/hp-pt-lim2 (89 documents, up to 1 page apart).
 - A page of 11.5 pt lines (Times New Roman) holds one line more: wc-hyphpara/hp-pp-serif, hp-de-serif (7).
-- A table going on to the next page has no bottom border under its last row (floating tables, tables with a header row
-  or a nested table): ftrowbdr/frb-1770, tblhdr2/hdr-float, tblstyletr/tst-header-cant (28).
-- A table cut inside vertically merged cells leaves the merged column open at the cut, on both pages:
-  vmsplit/vms-center, vmshd/vmsh-cont, ftvmsplit/ftvm-page-fit, wc-rowkeep/kn-vmcont-kn (15).
-- The height of a row with a nested table cut by the page, and the nested table's border at the cut:
-  nestsplit/ns-orphan, ns-space.
-- Without a table style the cells have no side margins in Word, 5.4 pt in ours: looks/table, lab/D-d1-after-table, and the
-  lines of lab/tblind break elsewhere for it.
-- A cell border of w:val none removes the border of the neighbour: rc-table/tb-noneborders; the border between rows of
-  different extent: rc-table/tb-wafter.
-- A VML shape without mso-wrap-distance-left and -right keeps the text 9 pt away in Word, 0 in ours: rc-vml/vm-rect,
-  vm-gradient, vm-path (6).
-- Word keeps the text away by the effectExtent of the shadow: rc-draw/dw-shadow.
 - A PAGE field after a page break in its paragraph gives the page the paragraph starts on: rc-fields/fl-simple.
 - w:wordWrap 0 also breaks where the word would fit less than whole: rc-para/pa-off-wordWrap.
 - w:textAlignment is not applied: rc-para/pa-textalign-bottom (3).
-- A table in a linked text box is 9 pt narrower: txbxlink/lk-table2.
-- In a cell, a line beside a tight or through picture breaks one word earlier: wc-cellclamp/lic-tight-l (8).
 - The vertical line of a bar tab stop is not drawn: wc-l-tabs/tabs-bar-c14.
 - A form drop-down without a result has no gap (Word: about 30 pt): hidetext/ff-dropdown; an empty form text field is
   15 pt too wide: objects/form-fields; the box of a check box is 0.6 to 1.9 pt too small: cbline/cbl-l240-s0.
-- The between border of paragraphs comes after the space after the paragraph in Word: rc-para/pa-between.
-- Corners of double and thick borders: Word ends the inner line at the inner corner; ours do not (they cross in
-  tables): bdrw/bdrw-p-double, bdrw-t-double, tables/tb-styles-c14, vmdouble/vmd-merge-both, looks/paragraph-borders,
-  pbdrshadow/pbs-c11.
 - A last justified line that only fits with squeezed spaces is drawn up to 7 pt past the margin:
   justify/just-times-new-roman, compat-text/txt-arial-c15, formtext/ft-en5-both.
 - A hyphenated line of a justified paragraph ends up to 5 pt before the margin in Word: hyphfit/hf-just8,
@@ -70,35 +47,23 @@ the line and the `@ why`.
 - 'Segoe UI Baltic', 'Segoe UI CE' and 'CalibriLight' are Segoe UI and Calibri Light in Word, no known font in ours:
   wc-fonts_sys/c2x-segoe_ui_baltic, c2y-segoe_ui_ce, c5x-calibrilight.
 - The font Word takes for a character the text's font does not have: fallback/set-cambria, han-unset-calibri (9).
-- The text beside a frame with a border starts 3.3 pt further right in Word: frames/fr-body-border.
-- Autofit columns: 1.2 to 1.7 pt in tables squeezed into the page (tblsqueeze/to-pct-letters), 2 pt with cell spacing
-  (cellsp2/cs2f-200-3col), 3 pt with 6 pt borders, whose side borders are also cut between two rows
-  (tblbdmin/tbm-pct-m0), 0.4 pt fitted to pictures (cellpic/cp-hdr-full).
-- A horizontal line (o:hr) is 1.3 to 1.7 pt too far right: hrfont/hrf-body-0 (7).
 - The strikeout stands on yStrikeoutPosition in ours and hangs from it in Word, 0.7 pt: rc-toggles/tg-dstrike,
   looks/text.
 - The strike and underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word: revisions/mk-text.
-- A border around characters changes the height of the line (1.1 pt) and moves its text: rc-toggles/tv-bdr.
 - The highlight colours darkBlue, darkCyan, darkGreen, darkRed, darkGray and lightGray have other values in Word's
   PDF: looks/highlight; w:themeTint A5 of black: answers/tint.
-- A table border without side borders starts 0.7 pt further left in Word: rowpitch/rp-min-bd8,
-  docgrid/grid-calibri-after, colbreak/cb-tbl-sp-text (27).
-- The side borders of a floating table are 0.3 to 0.4 pt too far right: ftanchor/fa-text-break,
-  cellftbl/cft-text-margin-left-0, hftable/hft-hdr-mid (20).
 - Small ones: a REF of several paragraphs (w7c-refbm/rb-multi), the bold formula error message in an English document
   (wc-formula25/b25-en-US), the colour of a cut ligature (ligwidth/lw-calibri), a line with en spaces in Calibri
   (enspace/es-calibri), the character grid (wc-l-cgrid/cgrid-lc-4096, wc-l-charsind/charsind-grid), a word or a leader
   dot that fits by hundredths of a point (jsweep/js-arial-11, wc-l-jdist/m-jdist-carlito, tdsweep/tds-arb11), metafile
-  text (wmftext/wt-vml), the paragraph after a VML group (rc-vml/vm-group), one subscript size of Courier New
-  (supraise/sr-courier-new), an empty paragraph with a text shadow (shadowh/shh-empty-18), the outline of a styled
-  text box (tbinset/ti-style-noln).
+  text without its own spacing (wmftext/wt-vml: Windows sets each letter to whole pixels of the picture's size, by the
+  hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures), one subscript size of Courier New (supraise/sr-courier-new).
 - A text box without wrapping that fits its text (wrap none, spAutoFit) and is aligned to the left of the page: Word puts its
   right side on the left margin: lab/hdr-ind, lab/hdr-noind. In a document without styles Word's text is 12 pt, 10 in ours.
 - The en spaces of a MERGEFIELD result make the line higher in Word: lab/A-a9-mergefield-5en.
 - Without w:pPrDefault a paragraph has 1.15 lines and 10 pt after it in Word: lab/Arial-left (5), looks/no-pprdefault.
 - A subscript of Cambria after letters of 100 pt and more is 65 % of the text, 60 % in Word:
   wc-l-supbig/supbig-cambria.
-- A double diagonal border of a cell is drawn as one line: rc-table/tb-diagonal.
 
 ## PowerPoint (`slides/`)
 
@@ -127,8 +92,7 @@ the line and the `@ why`.
   spacing is 5.8 pt too long; one size is 13.5 for 14.29; underline 0.3 to 0.7 pt lower and strikethrough about 1.2 pt
   lower. 0.75 pt outlines are 1 pt thick, also in gaps-smoke and stress-advanced.
 - samples/gaps-smoke: 'TituloHerdado' (inherited title) is 15 pt lower than PowerPoint's.
-- samples/pb-texto-2 and its .ppt twin: the vertical text on page 6 is off by 3.5 pt on both axes; the .ppt also lacks
-  8 lines of page 5, such as 'Um'.
+- samples/pb-texto-2 and its .ppt twin: the vertical text on page 6 is off by 3.5 pt on both axes.
 - ppt/lo-footer-test, lo-reference, lo-wordart-test: the subtitle placeholder prompt PowerPoint prints ('Clique para
   editar o estilo do subtitulo Mestre') is missing.
 - samples/reference and stress-text: bullet items after the first are 0.5 to 1.6 pt higher than PowerPoint's.
@@ -162,7 +126,6 @@ the line and the `@ why`.
 - b3a/0095, b1a/0151, ppt/lo-wordart-test: WordArt on a circle or a wave has another letter size and breaks its lines
   elsewhere.
 - samples/stress-text page 4: roman list numbers ('i)') are arabic ('6.') in ours.
-- ppt/pb-texto-2 page 5, ppt/showcase_animado page 3: a text box is drawn as one picture, without its lines.
 - c1d/0016, 0031, 0033, 0043: chart dates such as 'jan/20' are written in another form.
 
 ## PowerPoint: a presentation that plays (`playback/`)
@@ -188,14 +151,6 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 
 ## Excel: printing, values and editing (`sheet/`)
 
-- sheet/print/gridlines (and nearly every document that prints gridlines): Excel draws the outer frame of the
-  gridlines 8 dots wide (1 pt), the engine 1 dot.
-- sheet/print/headings, grid-head, dr-center-head: Excel draws the lines of the printed headings 8 dots wide, the
-  engine 1 dot.
-- sheet/print/dr-draft, bw-draft: in draft Excel prints no gridlines; the engine does.
-- sheet/print/bw-draft: in black and white Excel prints the text in black and no fill; the engine keeps the colours.
-- sheet/print/s-showcase: the print has no table style and no data bars; underlines and double borders have other
-  widths, and booleans, errors and dates sit at other places.
 - sheet/print/dr-chart-one (also dr-chart-col, -bar, -stacked, -line, -area and dr-chartsheet): axes, labels and plot
   area are up to about 5 pt from Excel's.
 - sheet/print/dr-chart-one, dr-chart-line: chart lines are printed 1 pt wide where Excel has 0.5 pt (axes, gridlines)
@@ -208,85 +163,43 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
   is 4:3 line widths, the engine's 5:3 (dash_pattern in uo-dml-render).
 - sheet/print/dr-shapes: Excel rasterizes the shadow of a shape and of its text as pictures; the engine has no such
   pictures.
-- sheet/print/dr-rich, s-gaps-smoke: rich text in a cell is painted as one run; in dr-rich its row also has another
-  height.
-- sheet/print/s-gaps-smoke: a gradient fill of a cell is printed in one colour.
-- sheet/print/merge-break, cal-calibri, fonts-cal: Excel prints no gridlines inside a merged cell, where a text
-  overflows its column, or under a filled cell; the engine does.
-- sheet/print/nf-calibri-20: Excel cuts the last column of a page at the right margin; the engine prints it whole.
-- sheet/print/dr-widths, numbers-hash: General numbers in narrow columns are shortened or replaced by #### at other
-  widths.
-- sheet/print/dr-hf-text-image: Excel lays the picture of a header inline with its text; the engine puts it at the
-  edge of the section.
+- sheet/print/dr-rich: in a row made higher by another size, the texts of a rich cell stand 1.3 to 2.2 pt higher.
+- sheet/print/overflow, fonts, s-showcase: right-aligned and centred texts in Aptos Narrow (a workbook without a theme, whose
+  font the suite does not have) are up to 10 pt from Excel's: the stand-in has other widths.
 - sheet/print/dr-group-cxn: Excel fills the outline of a connector and the engine strokes it; the turned shape of the
   group is about 2 pt off.
 - sheet/print/dr-formats: the shapes of a metafile have a black outline here and none in Excel.
 - sheet/print/dr-crop-rot: Excel embeds only the cropped pixels; the engine embeds the whole picture and clips it.
 - sheet/print/dr-pic-offsets: Excel prints a sliver of a picture whose offset is past its cell, and resamples a low
   picture; the engine does neither.
-- sheet/print/papers, overflow, hf-codes, hf-styles, s-demo, cal-calibri16: single texts moved by 0.7 pt up to tens of
-  points (header text, overflowing text, accounting format, 16 pt Normal font).
-- sheet/open/sh1-other-row (and the other sh1 and sh7 documents): a formula without a stored value whose result is 0
-  is shown empty; Excel shows 0.
-- sheet/find/find-part, find-whole: for a lone ~ Excel finds the cell the search starts from; the engine finds
-  nothing.
-- sheet/edit/undo-restore: Fill Down writes a 17-digit number with 15 digits.
-- sheet/text/right-to-left: lines with an indent or past the left edge of the page start about 20 pt from where Excel
-  puts them.
-- Not explained, may be Excel: in files/xls/a-cells and sheet/values/a-cells Excel stores #NAME? for TRANSPOSE and an
-  array SUM, and the engine calculates them. The circular references of b-book move on at every calculation.
+- sheet/print/papers: a Letter page on an A4 printer (the driver scales it). hf-codes: a header in 14 pt Arial is 0.7 pt lower
+  in Excel. hf-styles: Excel prints `a&&b` after other codes as `a&B`. s-demo, cal-calibri16: single texts 0.7 pt apart.
+- sheet/cells/cell-gradient: Excel prints oblique and path gradients as pictures of the screen's pixels; ours are shadings.
+- sheet/cells/cell-borders, -borders-grid, -bw, cell-edges, sheet/print/fonts-cal: where borders or gridlines of different
+  cells meet in a corner, up to 2 pt of a line.
+- sheet/cells/cell-cf: Excel prints the icons of a conditional format as pictures of 24 pixels; ours are vectors.
+- sheet/cells/cell-rich: the last line of a wrapped rich text in a smaller font is 0.7 pt too low.
+- The circular references of files/xls/b-book and sheet/values/b-book move on at every calculation.
 
 ## Formulas (`calc/`)
 
-- Excel rewrites a formula on entry and the engine keeps it as typed: 1E-10 becomes 0.0000000001, literals are cut to
-  15 digits, P2!A1 becomes 'P2'!A1, A1:A1048576 becomes A:A, Tbl[[:]] becomes Tbl[:]. Nearly all of the `formula` and
-  `local` distances: math/COS, cmp/NUM, stat-dist/F.INV.RT.
-- GROUPBY and PIVOTBY with PERCENTOF give #VALUE!: dyn/GROUPBY, dyn/PIVOTBY.
-- General in a narrow column loses a digit when the number rounds up to one more integer digit (9.5168879 is 9,51689
-  here and 9,516888 in Excel): `text` distances, eng/BESSELI. Probably `general_body` in `uo-numfmt/src/digits.rs`.
-- The legacy formula =INDEX(A1:A3*10,2) is shown by Excel 365 with an @: core/II.
-- The COUP* functions with settlement on serial 0: fin/COUPDAYBS.
+- The bar shows ='TRUE'!A1 where Portuguese Excel has =TRUE!A1: the quotes follow the language: entry/rewrite.
 - The 15th digit of some statistical, complex and financial functions (order of the operations): stat-dist, eng/IMCSC,
   fin/PPMT.
+- XIRR: Excel ends at a value `guess * n / 2^k` 1E-9 to 6E-9 from the root, so it halves an interval; when it stops was not
+  found: rates/XIRR, fin/XIRR. RATE, IRR and YIELD stop before full convergence too.
+- COUPDAYS on basis 1 with four coupons a year, settled on 31 August: 92 days in Excel: fin/COUPDAYS.
 
 ## Other formats and saving (`files/`)
 
-- files/xls/biff5-demo (also sheet/values/biff5-demo): the five formulas of a BIFF5 file are read as constant values,
-  0 in this file.
-- files/xls/xls1-0040, xls1-0058, xls1-0073: IFERROR, COUNTIFS and XLOOKUP keep a `_xludf._xlfn.` prefix, and their
-  values then differ.
-- files/xls/a-cells: EDATE, YEARFRAC and ISEVEN come out as _xll.DATAM, _xll.FRAÇÃOANO and _xll.ÉPAR, and IFERROR
-  keeps the prefix.
-- files/xls/d-sheet, xls1-0058: colour scale, data bar, icon set and above-average rules end up on C instead of their
-  range (Excel: B1:B30, and the data bars on A).
-- files/xls/d-sheet, xls1-0040, xls1-0058: top-10 and contains-text rules become formula rules.
-- files/xls/d-sheet: the criterion of the AutoFilter and a split that is not frozen are lost.
-- files/xls/d-sheet: hyperlink cells are 0000FF; Excel gives 467886.
-- files/xls/e-charts: chart sheets become worksheets with cells, every legend goes to the right, some automatic titles
-  are missing, and a hidden secondary axis comes back.
-- files/xls/f-shapes: shapes take the Office 2007 theme (fill 4F81BD, 2 pt lines) where Excel uses 156082 and 1.5 pt.
-- files/xls/f-shapes: Excel anchors WordArt by one corner and the engine by two; row 3 is 39.75 pt instead of 39.95.
-- files/xls/biff5-gaps: fill of A3 is E3E3E3 instead of C0C0C0, default row height 19.5 instead of 20.1, and an extra
-  width for columns B to XFD.
-- files/xls/c-styles: row 22 is 4.5 pt high instead of 5.1.
-- files/ppt/pb-texto-2: the text box in columns on slide 5 (8 paragraphs) becomes a picture.
-- files/ppt/pb-texto-2: a box with East Asian vertical text comes out as vert=vert instead of eaVert.
-- files/ppt/lo-stress-shapes: PowerPoint reads four shapes as custom geometry; the engine names a trapezoid, a heart,
-  a donut and a block arc, and flips the trapezoid.
-- files/odt/notes: the text of footnotes and endnotes is put inside the paragraph instead of in notes.
-- files/odt/page: the header or footer text with the page number is lost, and the page settings differ.
-- files/odt/text-box, links: the text box and the hyperlink are lost.
-- files/odt/lists, table, table-merged: indents and numbering of lists, cell widths, vertical alignment and merges
-  differ from the .odt.
-- files/odt/characters, paragraphs, styles, text: extra highlight and shading, border widths, automatic style names
-  instead of the named style, lost keep-with-next and outline level, and spaces at another place.
+- files/xls/biff5-gaps: the fill of A3 has the index 47 of the workbook's own palette (E3E3E3) and is C0C0C0 in Excel; the font
+  with the same index is E3E3E3 there too.
+- files/xls/xls1-0073: a cell that adds 1 to itself keeps the empty text the file has in Excel; the engine calculates 0.
+- files/ppt/lo-stress-shapes: PowerPoint reads four shapes (a trapezoid, a heart, a donut and a block arc of LibreOffice) as custom
+  geometry; the engine names the preset, which draws the same.
+- files/revisions/size-font: the record has the size set by a macro (`Font.Size`), which writes `w:sz` alone. The commands of
+  Word's ribbon write `w:sz` and `w:szCs` (measured with Grow Font), and so does the engine.
+- Deleting a selection from the middle of a paragraph to the middle of the next one: with another format in each, Word leaves two
+  paragraphs when nothing is tracked (measured); the engine joins them, with the format of the last.
 - files/sweep/word on word/lab/lab-mention: HTML, Markdown and `.odt` lose the text of an inline content control written by a
   plugin of the editor (the `@Ada Lovelace` of a mention).
-- files/edits/font-change: setting a size also writes w:szCs; Word writes only w:sz.
-- files/revisions/size-font, join-props-untracked, other-del-all: the tracked changes are written differently from
-  Word (one paragraph in each document).
-- Outside `files/`'s single documents, from its sweeps of the Word corpus: `.docx` to `.odt` loses the text of notes;
-  Markdown loses nested tables; HTML drops list items when a list starts at a deeper level than a later item; HTML and
-  Markdown lose the text of text boxes.
-- files/revisions/join-props-untracked: joining two paragraphs with Backspace keeps the alignment of the second; Word
-  keeps the first's.

@@ -33,6 +33,7 @@ pub mod style_names_es;
 pub mod styles;
 pub mod table_styles;
 pub mod text_effects;
+pub mod vml_path;
 pub mod vml_shape;
 pub mod watermark;
 

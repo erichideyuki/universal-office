@@ -25,8 +25,9 @@ use crate::js::{JsNumber, JsObject, JsRecord};
 use crate::model::color::DrawingColor;
 use crate::model::drawing::{
     AnchorPos, DrawingAnchor, FxInner, FxOuter, FxShapeGlow, FxShapeReflection, GradStop, LineInset, Ltrb, ShapeFx, ShapeGradient,
-    ShapeLine, ShapePattern, ShapeShadow, ShapeStyle, StyleRef, WrapBox, Xy,
+    ShapeLine, ShapePattern, ShapeShadow, ShapeStyle, StyleRef, VmlLook, WrapBox, Xy,
 };
+use crate::model::picture::SizeRel;
 
 /// `EMU_PER_TWIP_D`.
 pub const EMU_PER_TWIP_D: f64 = 635.0;
@@ -257,6 +258,13 @@ pub fn read_wp_anchor(anchor: Option<Element<'_>>) -> Option<DrawingAnchor> {
     anchor.map(read_anchor)
 }
 
+/// `wp14:sizeRelH`/`sizeRelV`. Office writes them with 0 % for an object with a size of its own: none then.
+fn size_rel(anchor: Element<'_>, name: &str, child: &str) -> Option<SizeRel> {
+    let el = anchor_child(anchor, name)?;
+    let pct = parse_int(trim(&text_of_drawing(el.first_child(child)?)), 10);
+    (pct > 0.0).then(|| SizeRel { relative_from: el.attr("relativeFrom").unwrap_or("margin").into(), pct: n(pct), ..SizeRel::default() })
+}
+
 fn read_anchor(anchor: Element<'_>) -> DrawingAnchor {
     let mut wrap = "none";
     let mut wrap_text: Option<Box<str>> = None;
@@ -341,6 +349,8 @@ fn read_anchor(anchor: Element<'_>) -> DrawingAnchor {
             ..Ltrb::default()
         });
     }
+    out.size_rel_h = size_rel(anchor, "wp14:sizeRelH", "wp14:pctWidth");
+    out.size_rel_v = size_rel(anchor, "wp14:sizeRelV", "wp14:pctHeight");
     out
 }
 
@@ -788,6 +798,20 @@ pub fn vml_color(v: Option<&str>) -> Option<String> {
     vml_named(&s).map(String::from)
 }
 
+/// A `v:shadow`: a copy of the shape in its colour, 2 pt to the right and down without an `offset`.
+fn vml_shadow(el: Element<'_>) -> ShapeShadow {
+    let mut offset = el.attr("offset").unwrap_or("2pt,2pt").split(',').map(|v| vml_len_twips(Some(trim(v))).filter(|v| v.is_finite()));
+    let (dx, dy) = (offset.next().flatten().unwrap_or(40.0), offset.next().flatten().unwrap_or(40.0));
+    let color = vml_color(el.attr("color")).unwrap_or_else(|| "808080".to_string());
+    let alpha = el.attr("opacity").map(vml_fraction).filter(|a| a.is_finite());
+    ShapeShadow { dx: n(dx), dy: n(dy), color: DrawingColor::plain(&color), alpha: alpha.map(n), ..ShapeShadow::default() }
+}
+
+/// A VML fraction: `.5`, or 32768f of 65536.
+pub(super) fn vml_fraction(v: &str) -> f64 {
+    if v.ends_with('f') { parse_int(v, 10) / 65536.0 } else { parse_float(v) }
+}
+
 /// `vmlShapeStyle`: fill and stroke from the attributes and the `v:fill` / `v:stroke` children.
 #[must_use]
 pub fn vml_shape_style(el: Element<'_>, geom: &str) -> ShapeStyle {
@@ -804,8 +828,7 @@ pub fn vml_shape_style(el: Element<'_>, geom: &str) -> ShapeStyle {
             st.mark("fill");
         }
         if let Some(op) = fill_el.and_then(|f| f.attr("opacity")).filter(|o| !o.is_empty()) {
-            let a = if op.ends_with('f') { parse_int(op, 10) / 65536.0 } else { parse_float(op) };
-            st.fill_alpha = Some(n(a));
+            st.fill_alpha = Some(n(vml_fraction(op)));
             st.mark("fillAlpha");
         }
     }
@@ -829,6 +852,9 @@ pub fn vml_shape_style(el: Element<'_>, geom: &str) -> ShapeStyle {
         }
         st.line = Some(Box::new(line));
         st.mark("line");
+    }
+    if let Some(sh) = el.first_child("v:shadow").filter(|s| matches!(s.attr("on"), Some("t" | "true"))) {
+        st.vml = Some(Box::new(VmlLook { shadow: Some(vml_shadow(sh)), ..VmlLook::default() }));
     }
     let style = parse_vml_style(el.attr("style"));
     let rot = parse_float(style.get("rotation").unwrap_or("0"));

@@ -134,7 +134,6 @@ page 595.32 841.92
 l 80.4 85.1 130.13 9.96 DepoisHxg
 
 === cb-emptysect-aftertbl-c11
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -186,7 +185,6 @@ page 595.32 841.92
 l 80.4 85.1 130.13 9.96 DepoisHxg
 
 === cb-emptysect-aftertbl-c14
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -196,7 +194,6 @@ l 80.4 85.1 130.13 9.96 DepoisHxg
 --- !office = cb-emptysect-aftertbl-c11
 
 === cb-emptysect-aftertbl
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -533,7 +530,6 @@ l 166.22 = 124.49 = EmpresaHxg
 --- !office = cb-sig2col-c11
 
 === cb-tbl-sp-empty-text-c11
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -557,7 +553,6 @@ l 125.3 = 141.15 = TextodepoisHxg
 l 80.4 85.1 130.13 = DepoisHxg
 
 === cb-tbl-sp-empty-text-c14
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -567,7 +562,6 @@ l 80.4 85.1 130.13 = DepoisHxg
 --- !office = cb-tbl-sp-empty-text-c11
 
 === cb-tbl-sp-empty-text
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -581,7 +575,6 @@ l 149.42 72.02 141.15 = TextodepoisHxg
 l 80.4 85.1 130.13 = DepoisHxg
 
 === cb-tbl-sp-text
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

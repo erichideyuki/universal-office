@@ -11,8 +11,8 @@
 
 use uo_docx_layout::Layout;
 use uo_jsnum::math as jm;
-use uo_render::geom::{LineUnit, path_bounds, shape_parts};
-use uo_render::types::{ShapeItem, Stroke};
+use uo_render::geom::{LineUnit, ShapePart, path_bounds, shaded, shape_parts};
+use uo_render::types::{PathCmd, ShapeItem, Stroke};
 use uo_render::{Item, Sym};
 
 use super::lines::{IDENTITY, Matrix, Transforms, apply, colour};
@@ -54,9 +54,20 @@ impl Rect {
         [self.x0 - r.x0, self.y0 - r.y0, self.x1 - r.x1, self.y1 - r.y1].into_iter().fold(0.0, |a, d| jm::max(a, d.abs()))
     }
 
-    /// The square where two borders meet: Word draws it apart, and we do not always.
+    /// How far the edges are from being between those of `a` and of `b`, which is around it: of the points of an outline
+    /// pdfium counts some and others not.
+    fn between(&self, a: &Rect, b: &Rect) -> f64 {
+        let off = |v: f64, p: f64, q: f64| jm::max(jm::min(p, q) - v, v - jm::max(p, q));
+        [off(self.x0, a.x0, b.x0), off(self.y0, a.y0, b.y0), off(self.x1, a.x1, b.x1), off(self.y1, a.y1, b.y1)]
+            .into_iter()
+            .fold(0.0, jm::max)
+    }
+
+    /// The square where two borders meet: Word draws it apart, and we do not always. It belongs to the rules it is in line
+    /// with ([`with_squares`]).
     fn small(&self) -> bool {
-        self.x1 - self.x0 < THIN && self.y1 - self.y0 < THIN
+        let (w, h) = (self.x1 - self.x0, self.y1 - self.y0);
+        (w < THIN && h < 1.5 * THIN) || (h < THIN && w < 1.5 * THIN)
     }
 
     /// At the origin: its size only.
@@ -101,6 +112,14 @@ struct Rule {
     wave: bool,
 }
 
+/// A piece short both ways, the corner of a border for example; `own`: a rule of its own when it is in line with nothing.
+#[derive(Clone, Debug)]
+struct Piece {
+    at: Rect,
+    look: Look,
+    own: bool,
+}
+
 /// The colour of a rule and whether it is dashed (none: not in the record).
 type Look = Option<(Rgb, bool)>;
 
@@ -119,10 +138,11 @@ impl Rule {
 
     fn of(r: Rect, paint: Look) -> Option<Rule> {
         let (w, h) = (r.x1 - r.x0, r.y1 - r.y0);
-        // (a piece of a border may be short: it is joined to the others before the short ones are left out)
-        if w < THIN && h > 1.5 * w {
+        // (a piece of a border may be short: it is joined to the others before the short ones are left out; the shortest is
+        // the 0.72 pt of a border of 0.48 pt between two rows, one and a half times as long but for the rounding of the record)
+        if w < THIN && h >= 1.5 * w - 0.005 {
             Some(Rule { vertical: true, c: (r.x0 + r.x1) / 2.0, t: w, a: r.y0, b: r.y1, paint, wave: false })
-        } else if h < THIN && w > 1.5 * h {
+        } else if h < THIN && w >= 1.5 * h - 0.005 {
             Some(Rule { vertical: false, c: (r.y0 + r.y1) / 2.0, t: h, a: r.x0, b: r.x1, paint, wave: false })
         } else {
             None
@@ -225,6 +245,8 @@ struct Plain {
 /// A picture or a shape of ours.
 struct Thing {
     at: Rect,
+    /// with the points of its outline at the sharp corners, which pdfium counts
+    pointed: Rect,
     outline: f64,
     /// a picture or a plain rectangle, which is one object of Word's; of any other shape, Word's paths together have its
     /// bounds, within what the corners of an outline go further
@@ -240,6 +262,8 @@ struct Thing {
 #[derive(Default)]
 struct Ours {
     rules: Vec<Rule>,
+    /// the squares in the corners of the borders, and other short pieces
+    squares: Vec<Piece>,
     things: Vec<Thing>,
     fills: Vec<(Rect, Look)>,
     /// text drawn as outlines: Word has a path (or a picture) per piece
@@ -277,29 +301,110 @@ impl Theirs<'_> {
     }
 }
 
-fn shape(s: &ShapeItem, layout: &Layout, m: &Matrix) -> Option<Thing> {
+/// The paths of a shape: Word draws each `<a:path>` of a preset as one object, so ours are compared one by one. The faces
+/// of a shape with effects are one thing.
+fn shape(s: &ShapeItem, layout: &Layout, m: &Matrix) -> Vec<Thing> {
     if s.fill.is_none() && s.stroke.is_none() && s.grad.is_none() && s.pattern.is_none() && s.blip.is_none() && s.fx.is_none() {
-        return None;
+        return Vec::new();
     }
     let parts = shape_parts(LineUnit::CanvasTwips, &s.geom, &layout.resources, [s.x, s.y, s.w, s.h], s.line);
-    let bounds = parts
-        .iter()
-        .map(|p| path_bounds(&p.cmds))
-        .reduce(|a, b| (jm::min(a.0, b.0), jm::min(a.1, b.1), jm::max(a.2, b.2), jm::max(a.3, b.3)));
-    let (x0, y0, x1, y1) = bounds?;
-    let at = rect(x0, y0, x1 - x0, y1 - y0);
     let outline = s.stroke.as_ref().map_or(0.0, |s| s.width_pt);
     let is_rect = String::from_utf16_lossy(layout.resources.symbols.get(s.geom.geom)) == "rect";
     let of = |c: Sym| colour(layout, c);
     let effects = s.grad.is_some() || s.pattern.is_some() || s.blip.is_some() || s.shadow.is_some() || s.fx.is_some();
-    let plain = if effects {
-        Plain::default()
-    } else {
-        let fill = s.fill.filter(|_| parts.iter().any(|p| p.fill)).and_then(of);
-        Plain { fill: Some(fill), stroke: Some(s.stroke.as_ref().and_then(|k| Some((of(k.color)?, k.dash.is_some())))) }
-    };
     let exact = is_rect && s.geom.rot.get().unwrap_or(0.0) == 0.0 && *m == IDENTITY;
-    Some(Thing { at: if exact { at } else { at.turned(m) }, outline, exact, image: false, across: false, plain })
+    // (a fill that lets everything through paints nothing)
+    let filled = s.fill.is_some() && s.geom.fill_alpha.get() != Some(0.0);
+    if !effects && !filled && s.stroke.is_none() {
+        return Vec::new();
+    }
+    let several = parts.len() > 1;
+    let thing = |parts: &[ShapePart]| {
+        let bounds = parts
+            .iter()
+            .map(|p| path_bounds(&p.cmds))
+            .reduce(|a, b| (jm::min(a.0, b.0), jm::min(a.1, b.1), jm::max(a.2, b.2), jm::max(a.3, b.3)));
+        let (x0, y0, x1, y1) = bounds?;
+        let at = rect(x0, y0, x1 - x0, y1 - y0);
+        let plain = if effects {
+            Plain::default()
+        } else {
+            let filled = parts.iter().rev().find(|p| p.fill);
+            let fill = filled.and_then(|p| Some(shaded(of(s.fill?)?.map(|c| f64::from(c) / 255.0), p.shade)));
+            let fill = fill.map(|c| c.map(|v| uo_jsnum::conv::to_uint8_clamp(jm::round(v * 255.0))));
+            let stroke = s.stroke.as_ref().filter(|_| parts.iter().any(|p| p.stroke));
+            let stroke = stroke.and_then(|k| Some((of(k.color)?, k.dash.is_some())));
+            // (of several paths, one in the same place may have what this one does not)
+            Plain { fill: (!several || fill.is_some()).then_some(fill), stroke: (!several || stroke.is_some()).then_some(stroke) }
+        };
+        let points = points(parts, outline * 20.0);
+        let pointed = points.into_iter().fold(at, |r, (x, y)| r.with(rect(x, y, 0.0, 0.0)));
+        Some(Thing {
+            at: if exact { at } else { at.turned(m) },
+            pointed: pointed.turned(m),
+            outline,
+            exact,
+            image: false,
+            across: false,
+            plain,
+        })
+    };
+    if effects {
+        return thing(&parts).into_iter().collect();
+    }
+    let painted = parts.iter().filter(|p| (p.fill && s.fill.is_some()) || (p.stroke && s.stroke.is_some()));
+    painted.filter_map(|p| thing(std::slice::from_ref(p))).collect()
+}
+
+/// The points of an outline of `width` where two sides meet: the corner goes further the sharper it is.
+fn points(parts: &[ShapePart], width: f64) -> Vec<(f64, f64)> {
+    let mut out = Vec::new();
+    let mut corner = |a: (f64, f64), p: (f64, f64), b: (f64, f64)| {
+        let unit = |q: (f64, f64)| {
+            let (x, y) = (q.0 - p.0, q.1 - p.1);
+            let l = jm::sqrt(x * x + y * y);
+            (l > 1e-6).then(|| (x / l, y / l))
+        };
+        let (Some(u), Some(v)) = (unit(a), unit(b)) else { return };
+        let (x, y) = (u.0 + v.0, u.1 + v.1);
+        let l = jm::sqrt(x * x + y * y);
+        // the half of the angle between the sides: its sine is half of the distance of the two directions
+        let sine = jm::sqrt((u.0 - v.0) * (u.0 - v.0) + (u.1 - v.1) * (u.1 - v.1)) / 2.0;
+        if l > 1e-6 && sine > 0.1 {
+            out.push((p.0 - x / l * width / sine, p.1 - y / l * width / sine));
+        }
+    };
+    for part in parts.iter().filter(|p| p.stroke) {
+        // of each subpath, the vertices with the point before and the point after them (of a curve, its control points)
+        let mut sides: Vec<[(f64, f64); 4]> = Vec::new();
+        let (mut at, mut start) = ((0.0, 0.0), (0.0, 0.0));
+        for c in &part.cmds {
+            let side = match *c {
+                PathCmd::M { x, y } => {
+                    (at, start) = ((x, y), (x, y));
+                    sides.clear();
+                    continue;
+                }
+                PathCmd::L { x, y } => [at, (x, y), at, (x, y)],
+                PathCmd::C { x1, y1, x2, y2, x, y } => [at, (x1, y1), (x2, y2), (x, y)],
+                PathCmd::Z => [at, start, at, start],
+            };
+            let long = (side[0].0 - side[3].0).abs() + (side[0].1 - side[3].1).abs() > 0.5;
+            if long {
+                if let Some(before) = sides.last() {
+                    corner(before[2], side[0], side[1]);
+                }
+                sides.push(side);
+            }
+            at = side[3];
+            if matches!(c, PathCmd::Z)
+                && let (Some(first), Some(last)) = (sides.first(), sides.last())
+            {
+                corner(last[2], start, first[1]);
+            }
+        }
+    }
+    out
 }
 
 /// The bounds of a box turned around its centre.
@@ -332,7 +437,15 @@ fn ours(p: &uo_docx_layout::output::LayoutPage, layout: &Layout, boxed: impl Fn(
             Item::ClipPush { x, y, w, h } if p.clip_src.iter().any(|(at, _)| *at as usize == index) => {
                 let (Some(x), Some(y), Some(w), Some(h)) = (x.get(), y.get(), w.get(), h.get()) else { continue };
                 let at_frame = rect(x, y, w, h).turned(&at.now);
-                out.things.push(Thing { at: at_frame, outline: 0.0, exact: straight, image: true, across: false, plain: Plain::default() });
+                out.things.push(Thing {
+                    at: at_frame,
+                    pointed: at_frame,
+                    outline: 0.0,
+                    exact: straight,
+                    image: true,
+                    across: false,
+                    plain: Plain::default(),
+                });
                 let mut depth = 1;
                 while let Some((inner, tail)) = rest.split_first().filter(|_| depth > 0) {
                     depth += i32::from(matches!(inner, Item::ClipPush { .. })) - i32::from(matches!(inner, Item::ClipPop));
@@ -368,7 +481,7 @@ fn ours(p: &uo_docx_layout::output::LayoutPage, layout: &Layout, boxed: impl Fn(
                     && boxed(&b, *width_pt)
                 {
                     let plain = Plain { fill: None, stroke: Some(colour(layout, *color).map(|c| (c, dash.is_some()))) };
-                    out.things.push(Thing { at: b, outline: *width_pt, exact: true, image: false, across: false, plain });
+                    out.things.push(Thing { at: b, pointed: b, outline: *width_pt, exact: true, image: false, across: false, plain });
                     rest = &four[4..];
                     continue;
                 }
@@ -388,6 +501,7 @@ fn ours(p: &uo_docx_layout::output::LayoutPage, layout: &Layout, boxed: impl Fn(
                     let plain = Plain { fill: None, stroke: Some(colour(layout, *color).map(|c| (c, dash.is_some()))) };
                     out.things.push(Thing {
                         at: r.turned(&at.now),
+                        pointed: r.turned(&at.now),
                         outline: *width_pt,
                         exact: false,
                         image: false,
@@ -413,16 +527,19 @@ fn ours(p: &uo_docx_layout::output::LayoutPage, layout: &Layout, boxed: impl Fn(
                 if !straight {
                     out.things.push(Thing {
                         at: r.turned(&at.now),
+                        pointed: r.turned(&at.now),
                         outline: 0.0,
                         exact: false,
                         image: false,
                         across: false,
                         plain: Plain::default(),
                     });
+                } else if r.small() {
+                    out.squares.push(Piece { at: r, look, own: true });
                 } else if let Some(rule) = Rule::of(r, look) {
                     out.rules.push(rule);
                 } else {
-                    out.fills.extend((!r.small()).then_some((r, look)));
+                    out.fills.push((r, look));
                 }
             }
             Item::Image(im) => {
@@ -437,11 +554,29 @@ fn ours(p: &uo_docx_layout::output::LayoutPage, layout: &Layout, boxed: impl Fn(
                         out.effects.push(Rect { y1: r.y1 + down, ..r });
                     }
                 }
-                out.things.push(Thing { at: r, outline: 0.0, exact, image: true, across: false, plain: Plain::default() });
+                out.things.push(Thing { at: r, pointed: r, outline: 0.0, exact, image: true, across: false, plain: Plain::default() });
             }
-            Item::Shape(s) => match shape(s, layout, &at.now) {
-                // a line is a shape without a height or a width
-                Some(t) if jm::min(t.at.x1 - t.at.x0, t.at.y1 - t.at.y0) < 0.05 && t.outline > 0.0 => {
+            Item::Shape(s) => {
+                // the plain shadow of a VML shape is a fill of Word's, in its own place
+                if let Some(sh) = s.shadow.as_ref()
+                    && sh.blur.get().unwrap_or(0.0) == 0.0
+                {
+                    let r = rect(s.x + sh.dx, s.y + sh.dy, s.w, s.h).turned(&at.now);
+                    let ink = colour(layout, sh.color).filter(|_| sh.alpha.get().is_none_or(|a| a == 1.0));
+                    let plain = Plain {
+                        fill: ink.filter(|_| s.fill.is_some()).map(Some),
+                        // (of a thin outline Word draws no shadow)
+                        stroke: s.stroke.as_ref().filter(|_| s.fill.is_none()).and_then(|k| ink.map(|c| Some((c, k.dash.is_some())))),
+                    };
+                    let outline = s.stroke.as_ref().map_or(0.0, |k| k.width_pt);
+                    out.things.push(Thing { at: r, pointed: r, outline, exact: false, image: false, across: false, plain });
+                }
+                for t in shape(s, layout, &at.now) {
+                    // a line is a shape without a height or a width
+                    if t.outline <= 0.0 || jm::min(t.at.x1 - t.at.x0, t.at.y1 - t.at.y0) >= 0.05 {
+                        out.things.push(t);
+                        continue;
+                    }
                     let half = t.outline / 2.0;
                     let look = t.plain.stroke.flatten();
                     let r = if t.at.x1 - t.at.x0 < 0.05 {
@@ -451,21 +586,14 @@ fn ours(p: &uo_docx_layout::output::LayoutPage, layout: &Layout, boxed: impl Fn(
                     };
                     out.rules.extend(Rule::stroked(r, look));
                 }
-                t => out.things.extend(t),
-            },
+            }
             Item::Path { cmds, fill, stroke, .. } => {
                 let (x0, y0, x1, y1) = path_bounds(list.cmds_of(*cmds));
                 let dashed = |k: &Stroke| Some((colour(layout, k.color)?, k.dash.is_some()));
                 let plain = Plain { fill: Some(fill.and_then(|c| colour(layout, c))), stroke: Some(stroke.as_ref().and_then(dashed)) };
                 let outline = stroke.as_ref().map_or(0.0, |s| s.width_pt);
-                out.things.push(Thing {
-                    at: rect(x0, y0, x1 - x0, y1 - y0).turned(&at.now),
-                    outline,
-                    exact: false,
-                    image: false,
-                    across: false,
-                    plain,
-                });
+                let r = rect(x0, y0, x1 - x0, y1 - y0).turned(&at.now);
+                out.things.push(Thing { at: r, pointed: r, outline, exact: false, image: false, across: false, plain });
             }
             Item::Glyphs { size_pt, y, glyphs, flags, run, .. } => {
                 let as_path = flags.has(uo_render::types::RunFlags::AS_PATH);
@@ -512,6 +640,7 @@ fn on_page(rules: &mut Vec<Rule>, w: f64, h: f64) {
 /// What a page of Word's PDF has besides the pictures and the shapes that have a partner.
 struct Rest {
     rules: Vec<Rule>,
+    squares: Vec<Piece>,
     fills: Vec<(Rect, Look)>,
     /// pictures, metafiles and outlined shapes
     boxes: Vec<(Rect, bool)>,
@@ -538,18 +667,27 @@ fn rest(theirs: &Theirs<'_>) -> Rest {
     // (a dashed path of Word's is a border, however thick)
     let dashed = |o: &office::Object| o.paint.as_ref().is_some_and(|p| p.fill.is_none() && !p.dash.is_empty());
     let stroked = |o: &office::Object| o.paint.as_ref().is_some_and(|p| p.fill.is_none() && p.stroke.is_some());
-    let mut out = Rest { rules: Vec::new(), fills: Vec::new(), boxes: Vec::new() };
+    let mut out = Rest { rules: Vec::new(), squares: Vec::new(), fills: Vec::new(), boxes: Vec::new() };
     for (k, o) in theirs.objects.iter().enumerate() {
         let r = theirs.at[k];
-        if o.kind == "path"
+        if o.kind == "path" && r.small() && !stroked(o) && !theirs.used[k] {
+            out.squares.push(Piece { at: r, look: look(o), own: true });
+        } else if o.kind == "path"
             && let Some(rule) = match Rule::of(r, look(o)) {
                 Some(_) if stroked(o) => stroke_of(r, look(o)),
-                None if dashed(o) => stroke_of(r, look(o)),
+                None if dashed(o) && !theirs.used[k] => stroke_of(r, look(o)),
                 rule => rule,
             }
         {
             out.rules.push(rule);
-        } else if theirs.used[k] || (o.kind == "path" && (r.small() || dashed(o))) {
+        } else if theirs.used[k] {
+        } else if o.kind == "path" && (r.small() || dashed(o)) {
+            // (the bounds of a stroke have all of its width on every side, which is half of the smaller one of a short piece)
+            let t = if stroked(o) { jm::min(r.x1 - r.x0, r.y1 - r.y0) / 2.0 } else { 0.0 };
+            let level = r.x1 - r.x0 > r.y1 - r.y0;
+            let (dx, dy) = if level { (t, t / 2.0) } else { (t / 2.0, t) };
+            let at = Rect { x0: r.x0 + dx, y0: r.y0 + dy, x1: r.x1 - dx, y1: r.y1 - dy };
+            out.squares.push(Piece { at, look: look(o), own: false });
         } else if o.kind == "path" && o.paint.as_ref().is_none_or(|p| p.stroke.is_none()) {
             out.fills.push((r, look(o)));
         } else {
@@ -572,7 +710,7 @@ pub fn compare(word: &[office::Page], layout: &Layout) -> Diff {
         let w = word.get(i).unwrap_or(&empty);
         let mut theirs = theirs(w);
         let boxed = |b: &Rect, width: f64| w.objects.iter().any(|o| o.kind == "path" && place(o).far(b) < THIN / 2.0 + width);
-        let o = layout.pages.get(i).map(|p| ours(p, layout, boxed)).unwrap_or_default();
+        let mut o = layout.pages.get(i).map(|p| ours(p, layout, boxed)).unwrap_or_default();
         if let Some(p) = layout.pages.get(i).filter(|_| i < word.len()) {
             let (pw, ph) = (p.page.w / 20.0, p.page.h / 20.0);
             if (pw - w.w).abs() > 0.5 || (ph - w.h).abs() > 0.5 {
@@ -585,16 +723,24 @@ pub fn compare(word: &[office::Page], layout: &Layout) -> Diff {
         theirs.take(|_, r| o.outlined.iter().any(|a| a.holds(r)));
         theirs.take(|k, r| k.kind == "image" && o.clips.iter().any(|c| c.grown(1.0).holds(r) && r.grown(2.0).holds(c)));
         // Word makes a dashSmallGap border of small pictures in a row
-        theirs.take(|k, r| k.kind == "image" && o.rules.iter().any(|b| b.dashed() && b.at().grown(1.0).holds(r)));
+        o.rules.retain(|b| {
+            let tiles = if b.dashed() { theirs.take(|k, r| k.kind == "image" && b.at().grown(1.0).holds(r)) } else { Vec::new() };
+            let covered = tiles.iter().fold(0.0, |a, &k| {
+                let r = theirs.at[k];
+                a + if b.vertical { r.y1 - r.y0 } else { r.x1 - r.x0 }
+            });
+            covered < 0.95 * (b.b - b.a)
+        });
         let before = theirs.used.iter().filter(|u| **u).count();
         theirs.take(|_, r| o.effects.iter().any(|e| e.grown(12.0).holds(r)));
         d.unseen |= theirs.used.iter().filter(|u| **u).count() > before;
         let has_looks = w.objects.iter().any(|o| o.paint.is_some());
-        let Rest { mut rules, fills, boxes } = rest(&theirs);
+        let Rest { mut rules, squares, fills, boxes } = rest(&theirs);
         on_page(&mut rules, w.w, w.h);
         let gap = gap(&rules, &o.rules);
         compare_fills(i, whole(fills, has_looks, gap), whole(o.fills, has_looks, gap), &mut d);
-        compare_rules(i, join(rules, has_looks), join(o.rules, has_looks), &mut d);
+        let (rules, ours) = (with_squares(rules, squares, has_looks), with_squares(o.rules, o.squares, has_looks));
+        compare_rules(i, join(rules, has_looks), join(ours, has_looks), &mut d);
         for (r, _) in boxes {
             let near = o.things.iter().map(|t| t.at.far(&r)).reduce(jm::min);
             d.lost += lone(near);
@@ -607,9 +753,9 @@ pub fn compare(word: &[office::Page], layout: &Layout) -> Diff {
 /// The rules and the fills of the pages, by colour (none: not in the record): how many.
 type Tally = std::collections::BTreeMap<(bool, Look), usize>;
 
-fn tally(into: &mut Tally, rules: Vec<Rule>, fills: Vec<(Rect, Look)>, has_looks: bool) {
+fn tally(into: &mut Tally, rules: Vec<Rule>, squares: Vec<Piece>, fills: Vec<(Rect, Look)>, has_looks: bool) {
     let gap = gap(&rules, &[]);
-    let looks = join(rules, has_looks).into_iter().map(|r| (true, r.paint));
+    let looks = join(with_squares(rules, squares, has_looks), has_looks).into_iter().map(|r| (true, r.paint));
     for (rule, look) in looks.chain(whole(fills, has_looks, gap).into_iter().map(|f| (false, f.1))) {
         *into.entry((rule, look.filter(|_| has_looks))).or_default() += 1;
     }
@@ -665,7 +811,7 @@ pub fn compare_free(word: &[office::Page], ours_: &[&Layout]) -> Diff {
                 });
                 classes[at].of[n] += 1;
             }
-            tally(&mut counts[n], o.rules, o.fills, has_looks);
+            tally(&mut counts[n], o.rules, o.squares, o.fills, has_looks);
         }
     }
     let mut left: Vec<(usize, Rect, bool)> = Vec::new();
@@ -677,7 +823,7 @@ pub fn compare_free(word: &[office::Page], ours_: &[&Layout]) -> Diff {
         // a plain shape is a fill of Word's: one of ours has its size
         let (shapes, fills): (Vec<_>, Vec<_>) = r.fills.into_iter().partition(|(r, _)| classes.iter().any(|c| c.is(r)));
         left.extend(shapes.into_iter().map(|(r, _)| (i, r, true)));
-        tally(&mut theirs_, r.rules, fills, has_looks);
+        tally(&mut theirs_, r.rules, r.squares, fills, has_looks);
     }
     let keys: std::collections::BTreeSet<(bool, Look)> = counts.iter().chain([&theirs_]).flat_map(|t| t.keys().copied()).collect();
     for key in keys {
@@ -738,22 +884,24 @@ fn things(page: usize, things: &[Thing], theirs: &mut Theirs<'_>, d: &mut Diff) 
     for t in things {
         // (a sharp corner of the outline goes further than half of its width)
         let more = EDGE + 1.0 + 1.5 * t.outline;
-        let around = t.at.grown(more);
+        let around = t.at.with(t.pointed).grown(more);
         let found = if t.across {
             theirs.one(|o, r| o.kind == "path" && r.far(&t.at) <= more).into_iter().collect()
         } else {
             theirs.take(|_, r| if t.exact { same_box(r, &t.at, t.outline) } else { around.holds(r) })
         };
         let all = found.iter().map(|&k| theirs.at[k]).reduce(Rect::with);
-        if all.is_none_or(|r| !t.exact && !t.image && r.far(&t.at) > more) {
+        if all.is_none_or(|r| !t.exact && !t.image && r.between(&t.at, &t.pointed) > more) {
             d.boxes += lone(theirs.at.iter().map(|r| r.far(&t.at)).reduce(jm::min));
             d.note(page, || format!("our box {}", t.at));
             continue;
         }
         // the fill and the stroke are often two paths
         // (and an arrow head another, smaller)
-        let of_it = found.iter().filter(|&&k| theirs.at[k].far(&t.at) <= more);
-        let paints: Vec<&Paint> = of_it.filter_map(|&k| theirs.objects[k].paint.as_ref()).collect();
+        let of_it = found.iter().filter(|&&k| theirs.at[k].between(&t.at, &t.pointed) <= more);
+        let of_place: Vec<(f64, &Paint)> =
+            of_it.filter_map(|&k| Some((theirs.at[k].far(&t.at), theirs.objects[k].paint.as_ref()?))).collect();
+        let paints: Vec<&Paint> = of_place.iter().map(|p| p.1).collect();
         if paints.is_empty() || paints.iter().any(|p| p.opacity != 255) {
             continue;
         }
@@ -765,7 +913,10 @@ fn things(page: usize, things: &[Thing], theirs: &mut Theirs<'_>, d: &mut Diff) 
             continue;
         }
         if let Some(fill) = t.plain.fill {
-            d.colours(page, "a fill", paints.iter().rev().find_map(|p| p.fill), fill);
+            // of several fills around, the nearest one (a shadow is another), and of those in one place the last
+            let filled = of_place.iter().rev().filter(|(_, p)| p.fill.is_some());
+            let word = filled.min_by(|a, b| a.0.total_cmp(&b.0)).and_then(|(_, p)| p.fill);
+            d.colours(page, "a fill", word, fill);
         }
         if let Some(stroke) = t.plain.stroke {
             let word = paints.iter().rev().find(|p| p.stroke.is_some());
@@ -867,6 +1018,60 @@ fn waves(rs: Vec<Rule>, by_look: bool) -> Vec<Rule> {
     out
 }
 
+/// The rules with the squares that are in line with them, as thick as they are and touch their ends: Word draws the corners
+/// of a border apart from its sides, some twice, one inside of the other.
+fn with_squares(mut rs: Vec<Rule>, mut squares: Vec<Piece>, by_look: bool) -> Vec<Rule> {
+    // (each turn takes a square or is the last)
+    loop {
+        let before = squares.len();
+        squares.retain(|Piece { at: q, look, .. }| {
+            let mut free = true;
+            for r in rs.iter_mut().filter(|r| !by_look || r.paint == *look) {
+                let (c, t, a, b) = if r.vertical {
+                    ((q.x0 + q.x1) / 2.0, q.x1 - q.x0, q.y0, q.y1)
+                } else {
+                    ((q.y0 + q.y1) / 2.0, q.y1 - q.y0, q.x0, q.x1)
+                };
+                if (c - r.c).abs() <= 0.11 && (t - r.t).abs() <= 0.06 && a <= r.b + 0.05 && b >= r.a - 0.05 {
+                    (r.a, r.b, free) = (jm::min(r.a, a), jm::max(r.b, b), false);
+                }
+            }
+            free
+        });
+        if squares.len() == before {
+            break;
+        }
+    }
+    // a short piece in line with nothing is a rule of its own
+    rs.extend(squares.into_iter().filter(|q| q.own).filter_map(|q| Rule::of(q.at, q.look)));
+    into_corners(&mut rs, by_look);
+    rs
+}
+
+/// A rule that ends at or in one that crosses it goes to the far side of it: what is painted is the same whichever of the
+/// two has the corner.
+fn into_corners(rs: &mut [Rule], by_look: bool) {
+    let long = |r: &Rule| r.b - r.a > THIN;
+    let all: Vec<Rule> = rs.iter().filter(|r| long(r)).cloned().collect();
+    for r in rs.iter_mut().filter(|r| long(r)) {
+        let (mut a, mut b) = (r.a, r.b);
+        for p in all.iter().filter(|p| p.vertical != r.vertical && !p.wave && (!by_look || p.paint == r.paint)) {
+            let (near, far) = (p.c - p.t / 2.0, p.c + p.t / 2.0);
+            if r.c + r.t / 2.0 < p.a - 0.05 || r.c - r.t / 2.0 > p.b + 0.05 {
+                continue;
+            }
+            if r.a >= near && r.a <= far + 0.13 {
+                a = jm::min(a, near);
+            }
+            if r.b <= far && r.b >= near - 0.13 {
+                b = jm::max(b, far);
+            }
+        }
+        (r.a, r.b) = (a, b);
+    }
+}
+
+/// (Word's places are whole 1/600 in: the pieces of one border may be one, 0.12 pt, apart.)
 /// Collinear pieces of the same thickness (and colour) that touch are one rule: Word cuts a border at every corner of a cell.
 fn join(rs: Vec<Rule>, by_look: bool) -> Vec<Rule> {
     let mut rs = waves(rs, by_look);
@@ -880,10 +1085,10 @@ fn join(rs: Vec<Rule>, by_look: bool) -> Vec<Rule> {
     for r in rs {
         let next = |l: &&mut Rule| {
             l.vertical == r.vertical
-                && (l.c - r.c).abs() <= 0.11
+                && (l.c - r.c).abs() <= 0.13
                 && (l.t - r.t).abs() <= 0.06
                 && look(l) == look(&r)
-                && r.a <= l.b + 0.6 + 2.0 * jm::max(r.t, if r.vertical { cross_v } else { cross_h })
+                && r.a <= l.b + 0.5 + 2.0 * jm::max(r.t, if r.vertical { cross_v } else { cross_h })
         };
         let off = |l: &&mut Rule| (l.c - r.c).abs();
         match out.iter_mut().filter(next).min_by(|p, q| off(p).total_cmp(&off(q))) {
@@ -950,8 +1155,9 @@ pub fn dump(word: &[office::Page], layout: &Layout) {
         for item in p.page.list.items.iter().filter(|x| !matches!(x, Item::Glyphs { .. })) {
             println!("O p{} {item:?}", i + 1);
         }
-        let mut both = vec![("O", ours(p, layout, |_, _| false).rules)];
-        both.extend(word.get(i).map(|w| ("W", rest(&theirs(w)).rules)));
+        let o = ours(p, layout, |_, _| false);
+        let mut both = vec![("O", with_squares(o.rules, o.squares, true))];
+        both.extend(word.get(i).map(|w| rest(&theirs(w))).map(|r| ("W", with_squares(r.rules, r.squares, true))));
         for (side, rules) in both {
             join(rules, true).iter().for_each(|r| println!("{side} p{} {r} {:02X?}", i + 1, r.paint));
         }
@@ -973,6 +1179,18 @@ mod tests {
 
     fn flat(a: f64, b: f64) -> Rule {
         Rule { vertical: false, c: 100.0, t: 0.5, a, b, paint: None, wave: false }
+    }
+
+    #[test]
+    fn the_corners_of_a_border_belong_to_its_sides() {
+        // the corner of a 6 pt border and the piece next to it, two squares, then the side (bdrw/bdrw-t-thick)
+        let side = Rule { t: 6.0, c: 316.5, ..flat(94.2, 282.3) };
+        let square = |x0: f64| Piece { at: Rect { x0, y0: 313.5, x1: x0 + 6.0, y1: 319.5 }, look: None, own: true };
+        let whole = with_squares(vec![side.clone()], vec![square(82.2), square(82.2), square(88.2)], true);
+        assert_eq!((whole[0].a, whole[0].b), (82.2, 282.3));
+        // one of another thickness, or apart, is not
+        let apart = with_squares(vec![Rule { t: 3.0, ..side }], vec![square(88.2), square(300.0)], true);
+        assert_eq!((apart[0].a, apart[0].b), (94.2, 282.3));
     }
 
     #[test]

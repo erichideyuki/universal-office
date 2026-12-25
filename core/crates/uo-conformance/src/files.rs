@@ -49,6 +49,9 @@ impl Files {
         }
         let bytes = crate::pack::bytes(case)?;
         let mut out = Outcome::default();
+        if std::env::var("UO_CONF_DUMP").is_ok_and(|n| n == case.name) {
+            println!("{}", description(case, &bytes)?);
+        }
         let ext = case.prop("ext").unwrap_or("docx");
         match ext {
             "doc" => dump::compare(office(case)?, &wordx::dump(&from_doc(&bytes)?)?, &mut out),
@@ -63,6 +66,17 @@ impl Files {
             _ => return Err(format!("a .{ext} without steps has nothing to compare")),
         }
         Ok(out)
+    }
+}
+
+/// Our description of a document, for `UO_CONF_DUMP`.
+fn description(case: &Case, bytes: &[u8]) -> Result<String, String> {
+    match case.prop("ext").unwrap_or("docx") {
+        "doc" => wordx::dump(&from_doc(bytes)?),
+        "xls" => book::dump(&from_xls(bytes)?),
+        "ppt" => deck::dump(&from_ppt(bytes)?),
+        "odt" => wordx::dump(&steps::odt_as_docx(bytes)?),
+        _ => Ok(String::new()),
     }
 }
 

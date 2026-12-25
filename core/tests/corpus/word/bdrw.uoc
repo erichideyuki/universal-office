@@ -315,7 +315,6 @@ o path 72.98 298.25 81.86 311.57 /000000~4.44:4.44
 o path 70.7 334.37 82.7 352.37 /000000~6:6
 
 === bdrw-p-double
-@ why engine: the corners of the paragraph borders: Word ends the inner line of a double border at the inner corner, and starts a side border at the top of the one above it
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -855,7 +854,6 @@ l 319.49 = = = thick36Hxg
 l 358.61 = = = thick48Hxg
 
 === bdrw-t-dashed
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1122,7 +1120,6 @@ o path 276.29 = 294.29 = =
 o path = = = = =
 
 === bdrw-t-dotted
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1231,7 +1228,6 @@ o path 80.66 274.73 89.54 288.17 /000000~4.44:4.44
 o path 79.22 307.49 91.22 325.49 /000000~6:6
 
 === bdrw-t-double
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1576,7 +1572,6 @@ o path = 399.05 282.53 405.05
 o path = = = =
 
 === bdrw-t-single
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1772,7 +1767,6 @@ o path 82.22 332.09 88.22 338.09
 @+ 135 5
 
 === bdrw-t-thick
-@ why engine: the corners of thick and double table borders: Word ends the inner lines at the inner corner; ours cross them
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

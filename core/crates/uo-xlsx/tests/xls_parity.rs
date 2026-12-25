@@ -1,4 +1,4 @@
-//! C2 parity: the `.xls` converter against the frozen TS (`js/capture-xls.mjs`). For every file of the capture the package parts
+//! C2 parity: the `.xls` converter against the frozen TS (`js/capture-xls.mjs`), but for what it reads as Excel ([`DIVERGENCES`]). For every file of the capture the package parts
 //! (names in order, every part's bytes) and then the C1a facets of the model and the store read from the converted package
 //! (`wb`, `styles`, `theme`, `sst`, `ws<i>`, `st<i>`, `fo<i>`, `rw<i>`).
 //!
@@ -15,6 +15,66 @@ use uo_testkit::{Capture, Replay};
 use uo_xlsx::book::{Book, ReadLimits};
 use uo_xlsx::read::facet;
 use uo_xlsx::xls::{self, XlsError, XlsOpenError};
+
+/// What the converter reads as Excel does and the TS did not: the file, the facets that are another and why. Excel's own
+/// reading of the same files is in `core/tests/corpus/files/xls.uoc`, and `cargo conformance files/xls` compares with it; the
+/// rules are in `core/docs/modules/uo-xlsx.md`, "What Excel reads and the TS did not".
+const DIVERGENCES: [(&str, &str, &str); 17] = [
+    ("a-cells", "p9 styles theme", THEME),
+    ("a-cells", "p4 st0", FUNCTIONS),
+    ("b-book", "p11 styles theme", THEME),
+    ("biff5-demo", "p4 st0", "the formulas of BIFF5/7"),
+    ("biff5-gaps", "p4 ws0 rw0", "row heights in points; a column with the default width is not written"),
+    ("c-styles", "p4 rw0", "row heights in points"),
+    ("d-sheet", "p11 styles theme", THEME),
+    ("d-sheet", "p4 p7 ws0 ws1", "conditional formats of CFEX, the criteria of the AutoFilter, a split that is not frozen"),
+    ("e-charts", "p57 styles theme", THEME),
+    ("e-charts", "names p0 p3 p4 p6 wb ws0 st0 ws1 st1", "a chart sheet is a chart sheet"),
+    (
+        "e-charts",
+        "p9 p11 p15 p18 p19 p21 p22 p23 p25 p26 p27 p29 p30 p31 p32 p33 p34 p35 p36 p37 p38 p39 p40 p41 p42 p43 p44 p45 p46 p47 p48 \
+         p49 p50 p51 p52 p53 p54 p55 p56 ws2",
+        "charts: the place of the legend, automatic titles, hidden axes, charts without series, series in depth",
+    ),
+    ("f-shapes", "p16 styles theme", THEME),
+    ("f-shapes", "p4 p11 ws0 rw0", "row heights in points; one corner for a shape that fits its line of text"),
+    ("smoke", "p7 styles theme", THEME),
+    ("xls1-0040", "p4 ws0 st0", FUNCTIONS),
+    ("xls1-0058", "p4 ws0 st0", FUNCTIONS),
+    ("xls1-0073", "p4 st0", FUNCTIONS),
+];
+const THEME: &str = "the default theme of the version in the THEME record";
+const FUNCTIONS: &str = "functions newer than the format and of the Analysis ToolPak by their name; the rule types of CFEX; edge spaces";
+
+/// Why a facet of a file is another one than the TS's.
+fn divergence(key: &str, facet: &str) -> Option<&'static str> {
+    let file = key.strip_prefix("xls/")?.strip_suffix(".xls")?;
+    let mut of = DIVERGENCES.iter().filter(|d| d.0 == file);
+    let own = of.clone().find(|d| d.1.split(' ').any(|f| f == facet)).map(|d| d.2);
+    // the digest of all the parts together
+    own.or_else(|| (facet == "parts").then(|| of.next().map(|d| d.2)).flatten())
+}
+
+/// The replay with the differences that are accepted.
+struct Checks<'c> {
+    replay: Replay<'c>,
+    /// files with a difference that is listed and is not one
+    stale: Vec<String>,
+}
+
+impl Checks<'_> {
+    fn check(&mut self, key: &str, facet: &str, value: &str) -> bool {
+        match divergence(key, facet) {
+            Some(why) => {
+                if self.replay.accept(key, facet, value, why) {
+                    self.stale.push(format!("{key} {facet}"));
+                }
+                true
+            }
+            None => self.replay.check(key, facet, value),
+        }
+    }
+}
 
 type Side = BTreeMap<String, BTreeMap<String, Vec<String>>>;
 
@@ -91,7 +151,7 @@ struct Totals {
     facets: usize,
 }
 
-fn chk(rep: &mut Replay<'_>, t: &mut Totals, side: &Side, key: &str, facet_name: &str, text: &str) {
+fn chk(rep: &mut Checks<'_>, t: &mut Totals, side: &Side, key: &str, facet_name: &str, text: &str) {
     t.facets += 1;
     if !rep.check(key, facet_name, &dig_bytes(text.as_bytes())) {
         explain(side, key, facet_name, text);
@@ -108,7 +168,7 @@ fn err_class(e: &XlsError) -> &'static str {
 fn run(capture: &Path, side_path: &Path, dir: &Path, t: &mut Totals) {
     let cap = Capture::read(capture).unwrap();
     let side = sidecar(side_path);
-    let mut rep = Replay::new(&cap);
+    let mut rep = Checks { replay: Replay::new(&cap), stale: Vec::new() };
     for rec in cap.records() {
         let key = rec.key.as_str();
         let Some(name) = key.strip_prefix("xls/") else { continue };
@@ -216,7 +276,8 @@ fn run(capture: &Path, side_path: &Path, dir: &Path, t: &mut Totals) {
         t.facets += 1;
         book.store.check_invariants().unwrap_or_else(|e| panic!("{key}: {e}"));
     }
-    let report = rep.finish();
+    assert!(rep.stale.is_empty(), "equal to the TS again: {:?}", rep.stale);
+    let report = rep.replay.finish();
     eprintln!("{}: {}", capture.display(), report.summary());
     assert!(report.mismatches.is_empty(), "{}", report.describe(12));
 }

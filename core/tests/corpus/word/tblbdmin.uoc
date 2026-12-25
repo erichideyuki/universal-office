@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === tbm-pct-m0
-@ why engine: the side borders of a table with 6 pt borders are cut between two rows, and an autofit column is up to 3 pt narrower
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -161,7 +160,6 @@ o path 207.53 374.45 213.53 387.17
 o path 232.01 399.77 238.01 412.37
 
 === tbm-pct-m40
-@ why engine: the side borders of a table with 6 pt borders are cut between two rows, and an autofit column is up to 3 pt narrower
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -244,7 +242,6 @@ o path 208.49 374.45 214.49 387.17
 o path 232.97 399.77 238.97 412.37
 
 === tbm-pct
-@ why engine: the side borders of a table with 6 pt borders are cut between two rows, and an autofit column is up to 3 pt narrower
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

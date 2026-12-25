@@ -48,15 +48,19 @@ fn hex6_upper(s: &str) -> String {
     format!("#{}", String::from_utf16_lossy(tail).to_uppercase())
 }
 
-fn scheme_slot_color(slot: El<'_>) -> Option<String> {
+fn scheme_slot_color(slot: El<'_>, last_clr: bool) -> Option<String> {
     for c in slot.child_elements() {
         if c.name() == "a:srgbClr" {
             return Some(hex6_upper(c.attr("val").unwrap_or("000000")));
         }
         if c.name() == "a:sysClr" {
-            return Some(match c.attr("lastClr") {
-                Some(last) => hex6_upper(last),
-                None => if c.attr("val") == Some("window") { "#FFFFFF" } else { "#000000" }.to_owned(),
+            // the colours of the system as it is, not as it was when the file was saved (Excel prints black for a windowText
+            // whose lastClr is 111111); `SheetRules::ts_last_clr` takes the latter
+            let val = c.attr("val").filter(|_| !last_clr || c.attr("lastClr").is_none());
+            return Some(match (val, c.attr("lastClr")) {
+                (Some("window"), _) => "#FFFFFF".to_owned(),
+                (Some("windowText"), _) | (_, None) => "#000000".to_owned(),
+                (_, last) => hex6_upper(last.unwrap_or("000000")),
             });
         }
     }
@@ -106,7 +110,7 @@ pub fn theme_path(pkg: &Package) -> String {
 }
 
 /// `readTheme`: the palette; any failure falls back to the Office palette.
-pub fn read_theme(pkg: &Package) -> Theme {
+pub fn read_theme(pkg: &Package, last_clr: bool) -> Theme {
     let Ok(doc) = pkg.xml_part(&theme_path(pkg), &SHEET_XML) else { return default_theme() };
     let root = doc.root();
     let Some(theme_els) = root.first_child("a:themeElements") else { return default_theme() };
@@ -114,7 +118,7 @@ pub fn read_theme(pkg: &Package) -> Theme {
     let mut theme = default_theme();
     for slot in scheme.child_elements() {
         let name = slot.name().strip_prefix("a:").unwrap_or_else(|| slot.name());
-        let Some(color) = scheme_slot_color(slot) else { continue };
+        let Some(color) = scheme_slot_color(slot, last_clr) else { continue };
         match theme.by_name.iter_mut().find(|(k, _)| k == name) {
             Some(e) => e.1.clone_from(&color),
             None => theme.by_name.push((name.to_owned(), color.clone())),
@@ -166,8 +170,9 @@ pub fn indexed_from(root: Option<El<'_>>) -> Vec<String> {
 }
 
 /// `colorContext(pkg)`: the theme and the effective indexed palette (`styles.xml` parsed once by the caller).
-pub fn color_context(pkg: &Package, styles_root: Option<El<'_>>) -> ColorContext {
-    ColorContext { theme: read_theme(pkg), indexed: indexed_from(styles_root) }
+/// `last_clr`: [`crate::rules::SheetRules::ts_last_clr`].
+pub fn color_context(pkg: &Package, styles_root: Option<El<'_>>, last_clr: bool) -> ColorContext {
+    ColorContext { theme: read_theme(pkg, last_clr), indexed: indexed_from(styles_root) }
 }
 
 /// `resolveColorEl`: `rgb`/`theme`/`indexed`/`auto` of a `<color>` with its tint; `None` = no color declared.

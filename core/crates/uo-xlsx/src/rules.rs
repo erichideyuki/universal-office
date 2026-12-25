@@ -58,6 +58,18 @@ pub struct SheetRules {
     /// them as constants), Clear Formats. A range holding only PART of an array is refused by Excel as a whole ("You
     /// can't change part of an array"), not measurable through COM: the session keeps refusing just the array's cells.
     pub ts_clear_refuses_arrays: bool,
+    /// A formula the file has no value for whose result is 0: the TS leaves the cell without a value, so it shows nothing.
+    /// Excel shows 0 (`sheet/open/sh1-other-row` of the conformance corpus): `EngineOptions::write_zero`.
+    pub ts_unwritten_zero: bool,
+    /// Fill Down and Right of a number with 16 or 17 digits: the TS types the edit text, which has 15. Excel copies the value
+    /// (`sheet/edit/undo-restore`).
+    pub ts_fill_retypes: bool,
+    /// A theme colour of the system (`a:sysClr`): the TS takes its `lastClr`, Excel the system's window and text colours
+    /// (`sheet/print/s-gaps-smoke`: black for a `windowText` saved as 111111).
+    pub ts_last_clr: bool,
+    /// The automatic height of a row: the TS wraps only the texts with `wrapText`, with the cell's font. Excel also those
+    /// justified or distributed, narrower by their indent, and a rich text with the font of each run (`sheet/cells`).
+    pub ts_fit_wrap_only: bool,
 }
 
 impl SheetRules {
@@ -74,6 +86,10 @@ impl SheetRules {
             ts_circular: true,
             ts_undo_reenters_text: true,
             ts_clear_refuses_arrays: true,
+            ts_unwritten_zero: true,
+            ts_fill_retypes: true,
+            ts_last_clr: true,
+            ts_fit_wrap_only: true,
         }
     }
 

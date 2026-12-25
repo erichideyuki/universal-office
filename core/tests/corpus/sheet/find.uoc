@@ -610,7 +610,6 @@ A35	'{}
 > replace	part case	x*a?b	{}
 
 === find-part
-@ why for a lone ~ Excel stops at the cell the search starts from
 --- !steps
 > open
 > set	A1	abc
@@ -1069,7 +1068,6 @@ A19	'{}
 > replace	whole case	x*a?b	{}
 
 === find-whole
-@ why for a lone ~ Excel stops at the cell the search starts from
 --- !steps < find-part
 @@ 72 5
 > find	whole	A35	a*c

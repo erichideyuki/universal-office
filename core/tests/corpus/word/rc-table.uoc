@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === tb-corners-all
-@ why engine: automatic text turns white only on a darker fill in Word than in ours (FF0000 stays black)
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -372,7 +371,6 @@ o path 505.18 128.3 505.66 158.78
 o path = 158.78 = 159.26
 
 === tb-diagonal
-@ why engine: a double diagonal border is drawn as one line
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -435,7 +433,6 @@ o path 505.18 94.34 505.66 116.9
 o path = 116.9 = 117.38
 
 === tb-noneborders
-@ why engine: a cell border of w:val none leaves the border of the neighbour or of the table; ours removes it
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -800,7 +797,6 @@ o path 505.66 96.14 506.14 118.58 =
 o path = 118.58 = 121.58 =
 
 === tb-wafter
-@ why engine: the border between rows of different extent (w:wAfter, w:wBefore) goes over the longer one
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
