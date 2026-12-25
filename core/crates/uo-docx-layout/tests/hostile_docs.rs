@@ -268,6 +268,10 @@ fn large_tables() {
     linear(&fonts, "rows of a floating table under one merge", 500, |n| {
         table(&(float.to_owned() + BORDERS), n, |r, c| (if c == 0 { merge(r, n) } else { String::new() }, format!("r{r} c{c}")))
     });
+    let auto = |n: usize| {
+        table(BORDERS, n, |r, c| (String::new(), common::docgen::words(6, r * 3 + c))).replace(r#"<w:tblLayout w:type="fixed"/>"#, "")
+    };
+    linear(&fonts, "rows of a table that fits its contents", 1_000, auto);
     // (a cell of many pages copies what is left of it on each one: quadratic, but some hundred pages take seconds)
     let long = "palavra ".repeat(12);
     let (l, t) = lay(&fonts, &table(BORDERS, 1, |_, _| (String::new(), long.repeat(1_500))));
