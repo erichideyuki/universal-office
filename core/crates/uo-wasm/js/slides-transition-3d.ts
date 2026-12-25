@@ -120,12 +120,24 @@ function spare(i: number, w: number, h: number): Canvas {
 /** A slide in two: the colour of its background and the rest of it (a picture the size of the canvas). */
 interface Layers { bg: [number, number, number]; content: Img }
 
+/** The layers last taken from each slide, and of what: reading the pixels back costs far more than the frame. */
+const taken: ({ key: string; layers: Layers | null } | undefined)[] = [];
+
+/** `layers`, once for the frames with the same `key` (the pictures do not change between them); without a key, always. */
+function layersOf(img: Img, r: Rect3, slot: number, cw: number, ch: number, key: string | undefined): Layers | null {
+  const k = key === undefined ? undefined : `${key}|${[r.x, r.y, r.w, r.h, cw, ch].join()}`, had = taken[slot];
+  if (k !== undefined && had?.key === k) return had.layers;
+  const l = layers(img, r, slot, cw, ch);
+  taken[slot] = k === undefined ? undefined : { key: k, layers: l };
+  return l;
+}
+
 /**
  * The transitions of the content leave the background where it is. The two are told apart by the colour: with a background of
  * one colour (its four corners) that colour becomes transparent; else the whole slide moves.
  */
 function layers(img: Img, r: Rect3, slot: number, cw: number, ch: number): Layers | null {
-  const c = spare(slot, cw, ch), x = c.getContext('2d') as Ctx;
+  const c = spare(slot, cw, ch), x = c.getContext('2d', { willReadFrequently: true }) as Ctx;
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.globalAlpha = 1;
   x.globalCompositeOperation = 'source-over';
@@ -146,35 +158,50 @@ function layers(img: Img, r: Rect3, slot: number, cw: number, ch: number): Layer
   return { bg, content: c as Img };
 }
 
-const DARK_SIDE = 0.35;
+/**
+ * How dark a side is at the cosine of its angle to the viewer, read from the white of the films: a side of a cube or of a box
+ * (and what is on it) is in full light until it is almost edge on; a sheet that flips darkens as it turns.
+ */
+const sideShade = (cos: number): number => 0.75 * Math.max(0, 0.53 - cos), flipShade = (cos: number): number => 0.42 * (1 - Math.abs(cos));
 
-/** The transition `type`, `false` when it is not one of these. The canvas is black under it. */
+/**
+ * The transition `type`, `false` when it is not one of these. The canvas is black under it. `keys`: what the pictures of the two
+ * slides are, when they stay the same from one frame to the next.
+ */
 export function paint3d(ctx: Ctx, from: Img, to: Img, type: string, attrs: Record<string, string>, p: number, r: Rect3,
-  canvasW: number, canvasH: number, draw: (img: Img, dx?: number, dy?: number) => void): boolean {
+  canvasW: number, canvasH: number, draw: (img: Img, dx?: number, dy?: number) => void, keys: readonly [string?, string?] = []): boolean {
   const dir = attrs['dir'] ?? '', on = (k: string): boolean => attrs[k] === '1' || attrs[k] === 'true';
   const aspect = r.w / r.h;
   const content = (type === 'prism' && on('isContent')) || type === 'window' || type === 'flythrough' || type === 'ferris' || type === 'conveyor' || type === 'pan';
-  let [a, b] = [from, to];
+  let [a, b] = [from, to], loose = false;
   if (content) {
     // the backgrounds blend, the contents move
     const mix = type === 'pan' ? pan(p) : ease(p);
-    const [la, lb] = [layers(from, r, 0, canvasW, canvasH), layers(to, r, 1, canvasW, canvasH)];
+    const [la, lb] = [layersOf(from, r, 0, canvasW, canvasH, keys[0]), layersOf(to, r, 1, canvasW, canvasH, keys[1])];
     if (la && lb) {
       ctx.fillStyle = `rgb(${[0, 1, 2].map((i) => Math.round(la.bg[i]! + (lb.bg[i]! - la.bg[i]!) * mix)).join(',')})`;
       ctx.fillRect(r.x, r.y, r.w, r.h);
       [a, b] = [la.content, lb.content];
+      loose = true;
     }
   }
   /** a sheet with an opacity */
   const put = (img: Img, at: (u: number, v: number) => P3, alpha = 1, dark = 0, nu = 12, nv = 8, part?: readonly [number, number, number, number]): void => {
     if (alpha <= 0.003) return;
-    const shade = dark > 0 ? (): number => dark : undefined;
-    if (alpha >= 0.997) { sheet(ctx, img, r, at, nu, nv, part, shade); return; }
+    // the shade of a content without its background is on what is there, not on the whole sheet
+    const over = loose && dark > 0.004, shade = dark > 0 && !over ? (): number => dark : undefined;
+    if (alpha >= 0.997 && !over) { sheet(ctx, img, r, at, nu, nv, part, shade); return; }
     // see-through: in one piece, or the cells would show where they meet
     const c = spare(2, canvasW, canvasH), x = c.getContext('2d') as Ctx;
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.clearRect(0, 0, canvasW, canvasH);
     sheet(x, img, r, at, nu, nv, part, shade);
+    if (over) {
+      x.globalCompositeOperation = 'source-atop';
+      x.fillStyle = `rgba(0,0,0,${clamp01(dark).toFixed(3)})`;
+      x.fillRect(0, 0, canvasW, canvasH);
+      x.globalCompositeOperation = 'source-over';
+    }
     ctx.save();
     ctx.globalAlpha *= clamp01(alpha);
     ctx.drawImage(c as Img, 0, 0);
@@ -189,18 +216,18 @@ export function paint3d(ctx: Ctx, from: Img, to: Img, type: string, attrs: Recor
         const radius = -len / 2, zc = (len / 2) * (Math.cos(turned) + Math.sin(turned));
         const faces: [Img, number][] = [[a, turned], [b, turned - Math.PI / 2]];
         faces.sort((x, y) => Math.cos(x[1]) - Math.cos(y[1]));
-        for (const [img, angle] of faces) if (Math.cos(angle) > 0.01) put(img, side(r, vertical, mirror * angle, radius, zc, len), 1, DARK_SIDE * (1 - Math.cos(angle)));
+        for (const [img, angle] of faces) if (Math.cos(angle) > 0.01) put(img, side(r, vertical, mirror * angle, radius, zc, len), 1, sideShade(Math.cos(angle)));
       } else {
         // the inside of a cube
         const radius = len * BOX_R, zc = (vertical ? 0.38 : 0.56) * len * Math.sin(2 * turned) - radius;
-        put(a, side(r, vertical, -mirror * turned, radius, zc, len, 1.6), 1, DARK_SIDE * (1 - Math.cos(turned)));
-        put(b, side(r, vertical, mirror * (Math.PI / 2 - turned), radius, zc, len, 1.6), 1, DARK_SIDE * (1 - Math.sin(turned)));
+        put(a, side(r, vertical, -mirror * turned, radius, zc, len, 1.6), 1, sideShade(Math.cos(turned)));
+        put(b, side(r, vertical, mirror * (Math.PI / 2 - turned), radius, zc, len, 1.6), 1, sideShade(Math.sin(turned)));
       }
       return true;
     }
     case 'flip': {
       const e = course(p, FLIP), angle = mirror * e * Math.PI, z = 0.6 * Math.sin(e * Math.PI);
-      put(e < 0.5 ? a : b, flat(aspect, { turn: e < 0.5 ? angle : angle - mirror * Math.PI, z }), 1, DARK_SIDE * Math.sin(e * Math.PI));
+      put(e < 0.5 ? a : b, flat(aspect, { turn: e < 0.5 ? angle : angle - mirror * Math.PI, z }), 1, flipShade(Math.cos(e * Math.PI)));
       return true;
     }
     case 'switch': {
@@ -314,6 +341,8 @@ export function paint3d(ctx: Ctx, from: Img, to: Img, type: string, attrs: Recor
   }
 }
 
+const PIECES_A_FILL = 64;
+
 /**
  * Both slides in pieces (diamonds for 4 corners, hexagons for 6) of the same grid, `across` of them in a row: `size` says how
  * much of each one is there (0..1), of the slide that goes and of the one that comes. `k`: a number of each piece, 0..1.
@@ -329,18 +358,24 @@ function pieces(ctx: Ctx, from: Img, to: Img, r: Rect3, across: number, corners:
   }
   for (const n of [0, 1] as const) {
     if (!paths[n]!.length) continue;
+    // the picture is the paint: a clip of thousands of pieces takes 100 to 200 ms, and so does one path with all of them
+    const paint = ctx.createPattern(n ? to : from, 'no-repeat');
+    if (!paint) continue;
     ctx.save();
+    ctx.fillStyle = paint;
+    // on the black there is under them, so that the parts of a pixel two pieces share add up and no seam shows
+    ctx.globalCompositeOperation = 'lighter';
     ctx.beginPath();
+    let some = 0;
     for (const [x, y, s] of paths[n]!) {
-      // whole pieces overlap a little, over the seams
-      const a = (w / 2) * s * (s >= 1 ? 1.03 : 1), b = (h / 2) * s * (s >= 1 ? 1.03 : 1);
+      if (++some % PIECES_A_FILL === 0) { ctx.fill(); ctx.beginPath(); }
+      const a = (w / 2) * s, b = (h / 2) * s;
       ctx.moveTo(x - a, y);
       if (corners === 6) { ctx.lineTo(x - a / 2, y - b); ctx.lineTo(x + a / 2, y - b); ctx.lineTo(x + a, y); ctx.lineTo(x + a / 2, y + b); ctx.lineTo(x - a / 2, y + b); }
       else { ctx.lineTo(x, y - b); ctx.lineTo(x + a, y); ctx.lineTo(x, y + b); }
       ctx.closePath();
     }
-    ctx.clip();
-    ctx.drawImage(n ? to : from, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+    ctx.fill();
     ctx.restore();
   }
 }

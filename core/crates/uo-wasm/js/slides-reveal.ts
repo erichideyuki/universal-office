@@ -76,11 +76,11 @@ function turn(name: string, arg: string, u: number, v: number, px: number, py: n
 /** The part of the picture (0..1) the filter shows of the point (u, v) at the progress `p` of the effect. */
 export function revealAlpha(filter: string, p: number, out: boolean, u: number, v: number, px = 0, py = 0): number {
   const [name, arg] = parseFilter(filter);
-  return alphaOf(name, arg, p, out, u, v, px, py);
+  return alphaAt(name, turn(name, arg, u, v, px, py), p, out);
 }
 
-function alphaOf(name: string, arg: string, p: number, out: boolean, u: number, v: number, px: number, py: number): number {
-  let d = turn(name, arg, u, v, px, py);
+/** The part seen of a point whose turn is `d`. */
+function alphaAt(name: string, d: number, p: number, out: boolean): number {
   let a: number;
   if (name === 'randombar') a = (p - 0.11 - 0.74 * d) / 0.04;
   else if (name === 'dissolve') a = (p - d) / 0.02;
@@ -105,8 +105,24 @@ function maskCanvas(w: number, h: number): Canvas | undefined {
   return spare;
 }
 
-/** The filters whose mask is one linear ramp. */
-function applyLinear(ctx: CanvasRenderingContext2D, arg: string, p: number, out: boolean, x: number, y: number, w: number, h: number): void {
+/** The turns of the points of the last masks (they are the same in every frame of an effect). */
+const turns: { key: string; d: Float32Array }[] = [];
+/** The turns of `mw` x `mh` points over the box and `eu`, `ev` more of it on each side, where they are those of its edge; `at`: the
+ *  first point of the box (the random ones begin there). */
+function turnsOf(name: string, arg: string, mw: number, mh: number, eu: number, ev: number, at: number): Float32Array {
+  const key = `${name}(${arg})${mw}x${mh}+${eu.toFixed(4)}+${ev.toFixed(4)}@${at}`, i = turns.findIndex((t) => t.key === key);
+  if (i >= 0) return turns[i]!.d;
+  const d = new Float32Array(mw * mh), edge = (v: number): number => Math.max(1e-4, Math.min(1 - 1e-4, v));
+  for (let j = 0, o = 0; j < mh; j++) for (let k = 0; k < mw; k++) {
+    d[o++] = turn(name, arg, edge(((k + 0.5) / mw) * (1 + 2 * eu) - eu), edge(((j + 0.5) / mh) * (1 + 2 * ev) - ev), k - at, j - at);
+  }
+  turns.push({ key, d });
+  if (turns.length > 4) turns.shift();
+  return d;
+}
+
+/** The filters whose mask is one linear ramp over the box, painted `mx`, `my` further on each side. */
+function applyLinear(ctx: CanvasRenderingContext2D, arg: string, p: number, out: boolean, x: number, y: number, w: number, h: number, mx: number, my: number): void {
   const vertical = arg === 'down' || arg === 'up';
   const len = vertical ? h : w, b = Math.max(1e-3, RAMP * len), travel = p * (len + b);
   // the ramp: from the point that has it all (behind the front) to the front
@@ -115,40 +131,47 @@ function applyLinear(ctx: CanvasRenderingContext2D, arg: string, p: number, out:
   g.addColorStop(0, `rgba(0,0,0,${out ? 1 : 0})`);
   g.addColorStop(1, `rgba(0,0,0,${out ? 0 : 1})`);
   ctx.fillStyle = g;
-  ctx.fillRect(x, y, w, h);
+  ctx.fillRect(x - mx, y - my, w + 2 * mx, h + 2 * my);
 }
 
+/** The least side of a mask: a straight line has a box without a height, and is seen all the same. */
+const LEAST = 8;
+
 /**
- * Masks what the context holds (a layer) with the filter at the progress `p` (0..1) of the effect, an exit when `out`; outside of
- * the box nothing is left.
+ * Masks what the context holds (a layer) with the filter at the progress `p` (0..1) of the effect, an exit when `out`. What a shape
+ * has outside of its box (half of its outline, a shadow, text that does not fit) goes with the edge of the box it is next to, as far
+ * as a quarter of the box; further away nothing is left.
  */
 export function applySoftReveal(ctx: CanvasRenderingContext2D, filter: string, p: number, out: boolean,
   x: number, y: number, w: number, h: number): void {
   p = Math.max(0, Math.min(1, p));
   const [name, arg] = parseFilter(filter);
+  if (w < LEAST) { x -= (LEAST - w) / 2; w = LEAST; }
+  if (h < LEAST) { y -= (LEAST - h) / 2; h = LEAST; }
+  // the bars and the grains are one pixel of a slide 1280 wide
+  const grain = Math.max(1, Math.round((ctx.canvas?.width ?? 1280) / 1280)), around = Math.ceil((Math.max(w, h) / 4 + LEAST) / grain), more = around * grain;
   ctx.save();
   ctx.globalCompositeOperation = 'destination-in';
   ctx.globalAlpha = 1;
-  if (name === 'wipe') applyLinear(ctx, arg, p, out, x, y, w, h);
+  if (name === 'wipe') applyLinear(ctx, arg, p, out, x, y, w, h, more, more);
   else {
-    // smooth forms need few points; the bars and the grains are one pixel of a slide 1280 wide
-    const grain = Math.max(1, Math.round((ctx.canvas?.width ?? 1280) / 1280));
+    // smooth forms need few points
     const fine = name === 'randombar' || name === 'dissolve' || name === 'strips' || name === 'blinds' || name === 'checkerboard';
-    const most = fine ? 1024 : 256;
-    const mw = Math.max(1, Math.min(most, Math.ceil(w / grain))), mh = Math.max(1, Math.min(most, Math.ceil(h / grain)));
+    const most = fine ? 1024 : 256, W = w + 2 * more, H = h + 2 * more;
+    // bands and bars change along one side only
+    const lying = name === 'blinds' || name === 'randombar' ? arg !== 'vertical' : undefined;
+    const mw = lying === true ? 1 : Math.max(1, Math.min(most, Math.ceil(W / grain))), mh = lying === false ? 1 : Math.max(1, Math.min(most, Math.ceil(H / grain)));
     const c = maskCanvas(mw, mh), m = c?.getContext('2d') as CanvasRenderingContext2D | null | undefined;
     if (!c || !m) {
       // no canvas for the mask: all of it by its opacity
       ctx.globalAlpha = out ? 1 - p : p;
       ctx.fillStyle = '#000';
-      ctx.fillRect(x, y, w, h);
+      ctx.fillRect(x - more, y - more, W, H);
     } else {
-      const id = m.createImageData(mw, mh), d = id.data;
-      for (let j = 0, o = 3; j < mh; j++) for (let i = 0; i < mw; i++, o += 4) {
-        d[o] = Math.round(255 * alphaOf(name, arg, p, out, (i + 0.5) / mw, (j + 0.5) / mh, i, j));
-      }
+      const id = m.createImageData(mw, mh), d = id.data, t = turnsOf(name, arg, mw, mh, more / w, more / h, around);
+      for (let i = 0; i < t.length; i++) d[i * 4 + 3] = Math.round(255 * alphaAt(name, t[i]!, p, out));
       m.putImageData(id, 0, 0);
-      ctx.drawImage(c as CanvasImageSource, x, y, w, h);
+      ctx.drawImage(c as CanvasImageSource, x - more, y - more, W, H);
     }
   }
   ctx.restore();

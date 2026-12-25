@@ -53,6 +53,8 @@ function hash01(a: number, b: number): number {
 
 type Scratch = HTMLCanvasElement | OffscreenCanvas;
 const scratches: Scratch[] = [];
+/** The scratch whose pixels are read back. */
+const READ = 3;
 /** Tela de rascunho reutilizável (máscaras suaves). */
 function scratch(slot: number, w: number, h: number): { c: Scratch; x: CanvasRenderingContext2D } {
   let c = scratches[slot];
@@ -62,7 +64,7 @@ function scratch(slot: number, w: number, h: number): { c: Scratch; x: CanvasRen
   }
   if (c.width !== w) c.width = w;
   if (c.height !== h) c.height = h;
-  const x = c.getContext('2d') as unknown as CanvasRenderingContext2D;
+  const x = c.getContext('2d', slot === READ ? { willReadFrequently: true } : undefined) as unknown as CanvasRenderingContext2D;
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.globalAlpha = 1;
   x.globalCompositeOperation = 'source-over';
@@ -72,7 +74,7 @@ function scratch(slot: number, w: number, h: number): { c: Scratch; x: CanvasRen
 
 /** Cor média de um cantinho (inferior esquerdo) da imagem — o FUNDO do slide. */
 function cornerColor(img: CanvasImageSource, r: TransitionRect): [number, number, number] {
-  const t = scratch(3, 1, 1);
+  const t = scratch(READ, 1, 1);
   t.x.drawImage(img, r.x + r.w * 0.005, r.y + r.h * 0.955, r.w * 0.03, r.h * 0.04, 0, 0, 1, 1);
   const d = t.x.getImageData(0, 0, 1, 1).data;
   return [d[0] ?? 0, d[1] ?? 0, d[2] ?? 0];
@@ -181,9 +183,10 @@ function drawScaled(ctx: CanvasRenderingContext2D, img: CanvasImageSource, r: Tr
 /**
  * Compõe a transição no contexto (coordenadas de canvas, sem transform).
  * `p` = progresso linear 0..1 do tempo da transição.
+ * `keys`: names of the two pictures that change when the pictures do; with them, what is read from their pixels is read once.
  */
 export function paintTransition(ctx: CanvasRenderingContext2D, from: CanvasImageSource, to: CanvasImageSource,
-  tr: TransitionInfo, p: number, r: TransitionRect, canvasW: number, canvasH: number): void {
+  tr: TransitionInfo, p: number, r: TransitionRect, canvasW: number, canvasH: number, keys?: readonly [string?, string?]): void {
   const a = tr.attrs;
   const dir = a['dir'] ?? '';
   const thruBlk = a['thruBlk'] === '1' || a['thruBlk'] === 'true';
@@ -191,7 +194,7 @@ export function paintTransition(ctx: CanvasRenderingContext2D, from: CanvasImage
   ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, canvasW, canvasH);
   ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
-  if (paint3d(ctx, from, to, tr.type, a, p, r, canvasW, canvasH, (img, dx, dy) => draw(ctx, img, r, dx, dy))) { ctx.restore(); return; }
+  if (paint3d(ctx, from, to, tr.type, a, p, r, canvasW, canvasH, (img, dx, dy) => draw(ctx, img, r, dx, dy), keys)) { ctx.restore(); return; }
   switch (tr.type) {
     case 'cut': {
       // "cortar pelo preto": metade no anterior, metade em preto

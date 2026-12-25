@@ -21,7 +21,7 @@ pb-entrada.ppt/8 fade	0.52
 pb-entrada.ppt/9 fade	0.38
 pb-entrada/1.6 entr wipe(down) box	3
 pb-entrada/1.6 entr wipe(down) part	0.84
-pb-entrada/3.2 entr blinds(horizontal) box	3
+pb-entrada/3.2 entr blinds(horizontal) box	0
 pb-entrada/3.2 entr blinds(horizontal) part	0.81
 pb-entrada/5.1 entr strips(downLeft) box	36
 pb-entrada/5.1 entr strips(downLeft) part	15.78
@@ -80,8 +80,8 @@ pb-saida/2.2 exit wheel(1) box	4.67
 pb-saida/2.2 exit wheel(1) part	0.54
 pb-saida/2.3 exit randombar(horizontal) box	3
 pb-saida/2.3 exit randombar(horizontal) part	1.57
-pb-saida/3.2 exit blinds(horizontal) box	1
-pb-saida/3.2 exit blinds(horizontal) part	0.79
+pb-saida/3.2 exit blinds(horizontal) box	0
+pb-saida/3.2 exit blinds(horizontal) part	0.77
 pb-saida/3.3 exit box(in) box	2.5
 pb-saida/3.3 exit box(in) part	0.5
 pb-saida/3.4 exit checkerboard(across) box	0
@@ -199,7 +199,7 @@ pb-transicoes-classicas/24 BlindsHorizontal	13.71
 pb-transicoes-classicas/25 BlindsVertical	13.42
 pb-transicoes-classicas/26 Wheel1Spoke	1.76
 pb-transicoes-classicas/27 Wheel4Spokes	0.96
-pb-transicoes-classicas/28 Wedge	2.57
+pb-transicoes-classicas/28 Wedge	2.56
 pb-transicoes-classicas/29 WheelReverse1Spoke	1.6
 pb-transicoes-classicas/3 CutThroughBlack	0.31
 pb-transicoes-classicas/30 CheckerboardAcross	17.58
@@ -247,21 +247,21 @@ pb-transicoes-dinamicas.ppt/9 fade	0.86
 pb-transicoes-dinamicas/1 FallOverLeft	16.89
 pb-transicoes-dinamicas/10 AirplaneLeft	19.6
 pb-transicoes-dinamicas/11 OrigamiLeft	12.61
-pb-transicoes-dinamicas/12 Honeycomb	25.08
-pb-transicoes-dinamicas/13 GlitterDiamondLeft	9.45
-pb-transicoes-dinamicas/14 VortexLeft	18.22
+pb-transicoes-dinamicas/12 Honeycomb	25.05
+pb-transicoes-dinamicas/13 GlitterDiamondLeft	9.22
+pb-transicoes-dinamicas/14 VortexLeft	18.08
 pb-transicoes-dinamicas/15 ShredStripsIn	30.22
 pb-transicoes-dinamicas/16 SwitchLeft	9.53
-pb-transicoes-dinamicas/17 FlipLeft	6.82
+pb-transicoes-dinamicas/17 FlipLeft	5.34
 pb-transicoes-dinamicas/18 RippleCenter	5.16
 pb-transicoes-dinamicas/19 GalleryLeft	9.62
 pb-transicoes-dinamicas/2 DrapeLeft	8.85
-pb-transicoes-dinamicas/20 CubeLeft	7.9
+pb-transicoes-dinamicas/20 CubeLeft	6.92
 pb-transicoes-dinamicas/21 DoorsVertical	6.93
-pb-transicoes-dinamicas/22 BoxLeft	7.86
-pb-transicoes-dinamicas/23 RotateLeft	7.87
+pb-transicoes-dinamicas/22 BoxLeft	6.73
+pb-transicoes-dinamicas/23 RotateLeft	5.79
 pb-transicoes-dinamicas/24 WindowVertical	6.41
-pb-transicoes-dinamicas/25 OrbitLeft	7.8
+pb-transicoes-dinamicas/25 OrbitLeft	5.59
 pb-transicoes-dinamicas/26 FlyThroughIn	5.87
 pb-transicoes-dinamicas/27 FerrisWheelLeft	4.44
 pb-transicoes-dinamicas/28 ConveyorLeft	4.18
@@ -332,18 +332,18 @@ pb-transicoes-variantes-3d.ppt/6 fade	1.14
 pb-transicoes-variantes-3d.ppt/7 fade	1.15
 pb-transicoes-variantes-3d.ppt/8 fade	0.87
 pb-transicoes-variantes-3d.ppt/9 fade	0.86
-pb-transicoes-variantes-3d/1 VortexUp	6.07
-pb-transicoes-variantes-3d/10 GlitterDiamondDown	12.15
-pb-transicoes-variantes-3d/11 GlitterHexagonLeft	9.14
-pb-transicoes-variantes-3d/12 GlitterHexagonUp	10.84
-pb-transicoes-variantes-3d/13 GlitterHexagonRight	14.57
-pb-transicoes-variantes-3d/14 GlitterHexagonDown	13.62
+pb-transicoes-variantes-3d/1 VortexUp	6.05
+pb-transicoes-variantes-3d/10 GlitterDiamondDown	12.02
+pb-transicoes-variantes-3d/11 GlitterHexagonLeft	8.89
+pb-transicoes-variantes-3d/12 GlitterHexagonUp	10.68
+pb-transicoes-variantes-3d/13 GlitterHexagonRight	14.42
+pb-transicoes-variantes-3d/14 GlitterHexagonDown	13.41
 pb-transicoes-variantes-3d/15 GalleryRight	11.68
 pb-transicoes-variantes-3d/16 ConveyorRight	4.7
 pb-transicoes-variantes-3d/17 DoorsHorizontal	4.67
 pb-transicoes-variantes-3d/18 WindowHorizontal	5.48
 pb-transicoes-variantes-3d/19 WarpOut	4.61
-pb-transicoes-variantes-3d/2 VortexRight	18.1
+pb-transicoes-variantes-3d/2 VortexRight	17.98
 pb-transicoes-variantes-3d/20 FlyThroughOut	6.43
 pb-transicoes-variantes-3d/21 FlyThroughInBounce	4.96
 pb-transicoes-variantes-3d/22 FlyThroughOutBounce	8.05
@@ -351,26 +351,26 @@ pb-transicoes-variantes-3d/23 FerrisWheelRight	6.45
 pb-transicoes-variantes-3d/24 SwitchRight	10.13
 pb-transicoes-variantes-3d/25 SwitchRight	9.97
 pb-transicoes-variantes-3d/26 SwitchRight	11.18
-pb-transicoes-variantes-3d/27 FlipRight	8.59
-pb-transicoes-variantes-3d/28 FlipRight	6.71
-pb-transicoes-variantes-3d/29 FlipRight	6.51
-pb-transicoes-variantes-3d/3 VortexDown	14.97
+pb-transicoes-variantes-3d/27 FlipRight	6.4
+pb-transicoes-variantes-3d/28 FlipRight	5.02
+pb-transicoes-variantes-3d/29 FlipRight	4.91
+pb-transicoes-variantes-3d/3 VortexDown	14.89
 pb-transicoes-variantes-3d/30 ShredStripsOut	31.68
-pb-transicoes-variantes-3d/31 ShredRectangleIn	17.89
-pb-transicoes-variantes-3d/32 ShredRectangleOut	17.55
-pb-transicoes-variantes-3d/33 CubeUp	9.85
-pb-transicoes-variantes-3d/34 CubeRight	8.97
-pb-transicoes-variantes-3d/35 CubeDown	9.25
-pb-transicoes-variantes-3d/36 RotateUp	8.8
-pb-transicoes-variantes-3d/37 RotateRight	8.13
-pb-transicoes-variantes-3d/38 RotateDown	9.6
-pb-transicoes-variantes-3d/39 BoxUp	8.71
+pb-transicoes-variantes-3d/31 ShredRectangleIn	17.84
+pb-transicoes-variantes-3d/32 ShredRectangleOut	17.51
+pb-transicoes-variantes-3d/33 CubeUp	7.83
+pb-transicoes-variantes-3d/34 CubeRight	7.63
+pb-transicoes-variantes-3d/35 CubeDown	7.44
+pb-transicoes-variantes-3d/36 RotateUp	5.78
+pb-transicoes-variantes-3d/37 RotateRight	5.86
+pb-transicoes-variantes-3d/38 RotateDown	5.93
+pb-transicoes-variantes-3d/39 BoxUp	6.38
 pb-transicoes-variantes-3d/4 RippleRightUp	2.71
-pb-transicoes-variantes-3d/40 BoxRight	7.65
-pb-transicoes-variantes-3d/41 BoxDown	6.79
-pb-transicoes-variantes-3d/42 OrbitUp	7.37
-pb-transicoes-variantes-3d/43 OrbitRight	7.49
-pb-transicoes-variantes-3d/44 OrbitDown	6.83
+pb-transicoes-variantes-3d/40 BoxRight	6.63
+pb-transicoes-variantes-3d/41 BoxDown	5.26
+pb-transicoes-variantes-3d/42 OrbitUp	4.61
+pb-transicoes-variantes-3d/43 OrbitRight	5.11
+pb-transicoes-variantes-3d/44 OrbitDown	4.48
 pb-transicoes-variantes-3d/45 PanUp	4.73
 pb-transicoes-variantes-3d/46 PanRight	5.48
 pb-transicoes-variantes-3d/47 PanDown	5.13
@@ -386,8 +386,8 @@ pb-transicoes-variantes-3d/55 AirplaneRight	10.42
 pb-transicoes-variantes-3d/56 OrigamiRight	9.09
 pb-transicoes-variantes-3d/6 RippleLeftDown	4
 pb-transicoes-variantes-3d/7 RippleRightDown	3.09
-pb-transicoes-variantes-3d/8 GlitterDiamondUp	11.01
-pb-transicoes-variantes-3d/9 GlitterDiamondRight	16.15
+pb-transicoes-variantes-3d/8 GlitterDiamondUp	10.81
+pb-transicoes-variantes-3d/9 GlitterDiamondRight	15.96
 pb-transicoes-variantes.ppt/1 random	1.86
 pb-transicoes-variantes.ppt/10 pull	2.47
 pb-transicoes-variantes.ppt/11 pull	1.5
@@ -469,7 +469,7 @@ pb-transicoes-variantes/9 UncoverUp	4.37
 showcase_animado.ppt/1 fade	2.71
 showcase_animado.ppt/10 comb	12.05
 showcase_animado.ppt/11 newsflash	5.59
-showcase_animado.ppt/12 wheel	1.92
+showcase_animado.ppt/12 wheel	1.91
 showcase_animado.ppt/2 push	2.38
 showcase_animado.ppt/3 wipe	3.05
 showcase_animado.ppt/4 cover	32.97
@@ -480,7 +480,7 @@ showcase_animado.ppt/8 circle	2.21
 showcase_animado.ppt/9 dissolve	6.24
 showcase_animado/10 CombHorizontal	3.16
 showcase_animado/11 Newsflash	3.49
-showcase_animado/12 Wheel4Spokes	15.34
+showcase_animado/12 Wheel4Spokes	15.33
 showcase_animado/2 PushLeft	5.36
 showcase_animado/3 WipeRight	1.36
 showcase_animado/4 CoverDown	0.73
