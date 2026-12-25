@@ -636,6 +636,31 @@ word/cellsp2/cs2f-200-3col	end=1.75 end-n=3 end-sum=5.25 rules=55.13
 word/cellsp2/cs2f-200-3col-thick	end=2.2 end-n=3 end-sum=6.6 rules=91.13
 word/cellwrap	documents=26
 word/cjkbreak	documents=29 in-part=29
+word/cjkbreak/c11	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/c12	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/c14	starts=174.35
+word/cjkbreak/d12-Arial	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/d12-Arial_Unicode_MS	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/d12-Calibri	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/d12-NoSuchFont_Xyz	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/d12-Times_New_Roman	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/def-cal	starts=174.35
+word/cjkbreak/def-en	pages=1 starts=174.35 starts-n=5 starts-sum=421.06
+word/cjkbreak/def-ja	pages=1 starts=174.35 starts-n=5 starts-sum=421.06
+word/cjkbreak/def-tnr	starts=174.35
+word/cjkbreak/ea-doc-11	starts=174.35
+word/cjkbreak/ea-doc-12	starts=174.35
+word/cjkbreak/ea-font-11	starts=174.35
+word/cjkbreak/ea-font-12	starts=174.35
+word/cjkbreak/ea-lang-11	starts=174.35 starts-n=4 starts-sum=400
+word/cjkbreak/ea-lang-12	starts=174.35 starts-n=4 starts-sum=400
+word/cjkbreak/ea-tfl-11	starts=174.35 starts-n=4 starts-sum=400
+word/cjkbreak/ea-tfl-12	starts=174.35 starts-n=4 starts-sum=400
+word/cjkbreak/f-en	pages=1 starts=174.35 starts-n=6 starts-sum=442.12
+word/cjkbreak/fonts	sequence=66 starts=174.35 starts-n=3 starts-sum=300
+word/cjkbreak/m11	starts=174.35 starts-n=16 starts-sum=1600
+word/cjkbreak/m12	starts=174.35 starts-n=16 starts-sum=1600
+word/cjkbreak/m14	starts=174.35
 word/colbal	documents=16
 word/colbal3	documents=10
 word/colbreak	documents=34
