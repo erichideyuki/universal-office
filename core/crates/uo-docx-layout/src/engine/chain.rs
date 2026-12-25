@@ -65,6 +65,15 @@ fn keep_first_lines(cx: &mut Cx<'_, '_>, c: &CellContent, ih: f64) -> LResult<Op
     crate::table::split_content(cx, &bare, first)
 }
 
+/// The blocks of the rest of a chain that a box lays out at first: all of the rest, for every box, is quadratic.
+const FIRST_BLOCKS: usize = 8;
+
+/// The blocks of `c` go on at least two past the one that crosses `ih`: what comes after them does not change the cut there.
+fn past(c: &CellContent, ih: f64) -> bool {
+    let below = || c.lines.iter().filter(|l| l.y >= ih).filter_map(|l| top_block_of(&l.at));
+    below().min().zip(below().max()).is_some_and(|(a, b)| b >= a.saturating_add(2))
+}
+
 /// `{ items: [], lines: [], height: 0 }`.
 fn empty() -> CellContent {
     CellContent {
@@ -205,7 +214,7 @@ fn remap_lines(lines: Vec<PassLine>, map: &[u32], cont: u32, rows: u32) -> Vec<P
             l.start = l.start.saturating_add(cont);
             l.end = l.end.saturating_add(cont);
             if let Some(cs) = &mut l.chars {
-                for c in cs.iter_mut() {
+                for c in Arc::make_mut(cs) {
                     c.0 = c.0.saturating_add(cont);
                 }
             }
@@ -356,15 +365,24 @@ impl Engine {
                 let mut cx2 = super::flow::with_ldoc!(cx, cx.ldoc);
                 let iw = jm::max(1.0, fr.iw);
                 let field_ps = env0.field_ps;
-                self.pure_static(&mut cx2, |e, cx| {
-                    let saved = e.field_page;
-                    if field_ps.is_some() {
-                        e.field_page = field_ps;
+                // the last box takes all that is left; for the others, blocks that fill the box and some more are enough
+                let mut n = if k + 1 < n_members { FIRST_BLOCKS } else { usize::MAX };
+                loop {
+                    let some = blocks.get(..n).unwrap_or(&blocks);
+                    let c = self.pure_static(&mut cx2, |e, cx| {
+                        let saved = e.field_page;
+                        if field_ps.is_some() {
+                            e.field_page = field_ps;
+                        }
+                        let r = e.layout_static(cx, some, 0.0, iw, &env, &txbx, None, 0.0, None);
+                        e.field_page = saved;
+                        r
+                    })?;
+                    if some.len() == blocks.len() || past(&c, fr.ih) {
+                        break c;
                     }
-                    let r = e.layout_static(cx, &blocks, 0.0, iw, &env, &txbx, None, 0.0, None);
-                    e.field_page = saved;
-                    r
-                })?
+                    n = n.saturating_mul(2);
+                }
             };
             // the continuation's first line is not the paragraph's first (widows/orphans)
             if cur_cont != 0

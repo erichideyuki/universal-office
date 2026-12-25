@@ -3487,8 +3487,6 @@ fn size_of(r: &RPr, fmt: &DocFormatting) -> f64 {
     num_or(r.sz.or(dd), 20.0) / 2.0
 }
 
-/// WordCraft study (L5, `wcl2/l-cgrid-*`, `wcl3/m-cgrid-*`): the grid of the section that holds the paragraph (a body
-/// paragraph: by its top-level block; elsewhere the last section — unmeasured, plan "residual").
 /// The section of a paragraph (the last one's outside the body).
 fn section_of<'l>(ldoc: &'l LDoc<'_>, lp: &crate::ldoc::LPara<'_>) -> Option<&'l uo_docx::model::Section> {
     let sections = ldoc.view.sections();
@@ -3511,6 +3509,8 @@ fn section_line_unit(ldoc: &LDoc<'_>, lp: &crate::ldoc::LPara<'_>) -> f64 {
         .unwrap_or(240.0)
 }
 
+/// WordCraft study (L5, `wcl2/l-cgrid-*`, `wcl3/m-cgrid-*`): the grid of the section that holds the paragraph (a body
+/// paragraph: by its top-level block; elsewhere the last section — unmeasured, plan "residual").
 fn section_char_grid(
     ldoc: &LDoc<'_>,
     lp: &crate::ldoc::LPara<'_>,

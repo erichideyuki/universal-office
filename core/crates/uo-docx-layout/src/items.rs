@@ -104,10 +104,10 @@ pub struct PassLine {
     /// baseline, before the line spacing) — the shell's field-shading band (Word's text-height band, ED-304)
     pub desc: f64,
     pub width: f64,
-    /// `chars`: `(o, x, w)`
-    pub chars: Option<Box<[(u32, f64, f64)]>>,
+    /// `chars`: `(o, x, w)`; shared by the copies of the line (a cell cut by pages copies its rest on each one)
+    pub chars: Option<Arc<[(u32, f64, f64)]>>,
     /// front C: `None`, or per character of `chars` whether it is drawn right to left
-    pub rtl: Option<Box<[bool]>>,
+    pub rtl: Option<Arc<[bool]>>,
     pub hyph: Option<u32>,
     pub rev: Option<(f64, f64)>,
     pub frame: Option<(f64, f64)>,

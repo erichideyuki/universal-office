@@ -2043,7 +2043,7 @@ pub(crate) fn line_record(
     let start = first.map_or(0, |g| g.offset);
     let end = last_g.map_or(start, |g| g.offset.wrapping_add(if g.ch.len == 0 { 1 } else { u32::from(g.ch.len) }));
     // the position of each character (offset in the paragraph → absolute x and width)
-    let chars: Box<[(u32, f64, f64)]> = line
+    let chars: Arc<[(u32, f64, f64)]> = line
         .placed
         .iter()
         .filter_map(|pg| {
@@ -2055,7 +2055,7 @@ pub(crate) fn line_record(
         })
         .collect();
     // front C: the direction of each character (a line with bidi levels)
-    let rtl: Option<Box<[bool]>> = line.placed.iter().any(|q| q.rtl).then(|| {
+    let rtl: Option<Arc<[bool]>> = line.placed.iter().any(|q| q.rtl).then(|| {
         line.placed
             .iter()
             .filter(|pg| {

@@ -1430,7 +1430,7 @@ impl LineBreaker {
         // a line break (w:br) on a line with an inline object: like the paragraph mark, it gives no
         // height — the image's line keeps its height (oracle imgbr)
         let with_obj = content.iter().any(|v| v.kind == GlyphKind::Obj);
-        let boxes = s.word.run_borders && p.bidi.is_none() && p.styles.iter().any(|st| run_border(st).is_some());
+        let boxes = s.word.run_borders && p.bidi.is_none() && p.run_borders;
         for v in &content {
             if v.kind == GlyphKind::Pb || v.kind == GlyphKind::Cb {
                 continue;

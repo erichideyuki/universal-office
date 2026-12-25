@@ -223,10 +223,20 @@ impl Engine {
     pub(crate) fn row_note_ids(&self, cx: &Cx<'_, '_>, lines: &[PassLine]) -> LResult<Vec<NumKey>> {
         let mut ids: Vec<NumKey> = Vec::new();
         let cur = self.cur_ps()?;
+        if self.en_blocks.is_none() && !cx.ldoc.body_footnotes() {
+            if let Some(&b) = lines.first().filter(|l| l.at.story == LineStory::Body).and_then(|l| l.at.path.0.first()) {
+                self.note_read(b as usize);
+            }
+            return Ok(ids);
+        }
+        let mut last: Option<(&LineRef, Option<RunNotes>)> = None;
         for l in lines {
-            let Some(runs) = self.para_by_ref(cx, &l.at)? else { continue };
+            if last.as_ref().is_none_or(|(at, _)| **at != l.at) {
+                last = Some((&l.at, self.para_by_ref(cx, &l.at)?));
+            }
+            let Some((_, Some(runs))) = &last else { continue };
             let mut off = 0.0;
-            for (len, note) in runs {
+            for &(len, note) in runs {
                 if let Some(id) = note
                     && off + jm::max(len, 1.0) > f64::from(l.start)
                     && off < jm::max(f64::from(l.end), f64::from(l.start) + 1.0)
