@@ -25,8 +25,8 @@ pb-entrada/3.2 entr blinds(horizontal) box	3
 pb-entrada/3.2 entr blinds(horizontal) part	0.81
 pb-entrada/5.1 entr strips(downLeft) box	36
 pb-entrada/5.1 entr strips(downLeft) part	15.78
-pb-entrada/5.2 entr wedge box	33.38
-pb-entrada/5.2 entr wedge part	10.67
+pb-entrada/5.2 entr wedge box	19.13
+pb-entrada/5.2 entr wedge part	6.48
 pb-graficos-partes.ppt/1 fade	0.81
 pb-graficos-partes.ppt/2 fade	0.52
 pb-graficos-partes.ppt/3 fade	0.52
@@ -74,8 +74,8 @@ pb-saida/1.5 exit barn(inVertical) box	0
 pb-saida/1.5 exit barn(inVertical) part	0.62
 pb-saida/1.6 exit wipe(down) box	3
 pb-saida/1.6 exit wipe(down) part	0.78
-pb-saida/2.1 exit circle(in) box	20.33
-pb-saida/2.1 exit circle(in) part	8.51
+pb-saida/2.1 exit circle(in) box	9.67
+pb-saida/2.1 exit circle(in) part	3.75
 pb-saida/2.2 exit wheel(1) box	4.67
 pb-saida/2.2 exit wheel(1) part	0.54
 pb-saida/2.3 exit randombar(horizontal) box	3
@@ -86,12 +86,12 @@ pb-saida/3.3 exit box(in) box	2.5
 pb-saida/3.3 exit box(in) part	0.5
 pb-saida/3.4 exit checkerboard(across) box	0
 pb-saida/3.4 exit checkerboard(across) part	0.78
-pb-saida/3.6 exit diamond(in) box	17.63
-pb-saida/3.6 exit diamond(in) part	5.96
+pb-saida/3.6 exit diamond(in) box	4.29
+pb-saida/3.6 exit diamond(in) part	0.92
 pb-saida/4.1 exit dissolve box	9
 pb-saida/4.1 exit dissolve part	0.53
 pb-saida/4.3 exit plus(in) box	3
-pb-saida/4.3 exit plus(in) part	13.89
+pb-saida/4.3 exit plus(in) part	9.13
 pb-saida/4.5 exit strips(downLeft) box	3
 pb-saida/4.5 exit strips(downLeft) part	0.87
 pb-saida/4.6 exit wedge box	6

@@ -186,9 +186,10 @@ test('the masks of the effects', () => {
       const seen = out ? part.map((v) => v) : part;
       const start = seen.findIndex((v, i) => (out ? v < 0.98 : v > 0.02) && i > 0);
       if (start < 0) continue;
-      // the frame it begins at, to a quarter of one: the timing is not compared here
+      // the frame it begins at, to a quarter of one: the timing is not compared here. A mask that begins at the corners (which
+      // are round) is seen late: up to a seventh of its time before the first change
       let best = [Infinity, 0];
-      for (let s0 = start - 6; s0 <= start; s0 += 0.25) {
+      for (let s0 = Math.floor(start - Math.max(6, frames / 7)); s0 <= start; s0 += 0.25) {
         let sum = 0, c = 0;
         for (let i = Math.max(0, Math.floor(s0)); i < Math.min(seen.length, s0 + frames + 2); i++, c++) {
           const p = (i - s0) / frames;
