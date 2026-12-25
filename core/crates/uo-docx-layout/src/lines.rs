@@ -98,6 +98,8 @@ pub struct BreakMark {
     pub line_idx: u32,
     pub trailing_break: bool,
     pub hyphen_run: f64,
+    /// the line before ended with an automatic hyphen (whatever the count of `hyphen_run`, which starts again on a page)
+    pub after_hyphen: bool,
 }
 
 /// `ctx.opts.justifyShrink` (fixed to the TS default: the lab override is dropped, LQ12).
@@ -176,6 +178,8 @@ pub struct WordLineRules {
     /// W14 (`!ts_hyphenation_patterns`; record "Hyphenation equal to Word (as built)"): Word's line-end hyphenation
     /// rules (the mode-15 gap `HYPHEN_GAP15_WORD`, …) besides its points
     pub hyphenation: bool,
+    /// The conformance corpus (`!ts_text_rules`; record "Conformance — text and paragraphs")
+    pub text: bool,
 }
 
 /// `SPACE_LIKE` (para.ts:674): the characters that are spaces of the breaker (and, Word, L1: give a line no height).
@@ -453,10 +457,9 @@ pub(crate) fn run_boxes<'p>(p: &'p PreparedPara, placed: &[PlacedGlyph]) -> Vec<
 }
 
 /// Word gives the borders around characters room: at both sides of the text, and above and below it (corpus
-/// `tblbdrs/run-border`); a line of an exact height keeps it.
+/// `tblbdrs/run-border`); a line of an exact height keeps it. The room above and below is in the height of the line already.
 fn make_room(p: &PreparedPara, line: &mut Line) -> LResult<()> {
     let boxes = run_boxes(p, &line.placed);
-    let (mut asc, mut desc) = (line.asc, line.desc);
     let mut by = 0.0;
     let mut next = boxes.iter().peekable();
     let mut open: Option<&RunBox<'_>> = None;
@@ -475,26 +478,12 @@ fn make_room(p: &PreparedPara, line: &mut Line) -> LResult<()> {
         } else {
             q.x += by;
         }
-        if let Some(b) = open {
-            asc = jm::max(asc, g.asc + b.edge);
-            desc = jm::max(desc, g.desc + b.edge);
-            if b.last == k {
-                by += b.edge;
-                open = None;
-            }
+        if let Some(b) = open.filter(|b| b.last == k) {
+            by += b.edge;
+            open = None;
         }
     }
     line.width += by;
-    if p.line_rule != LineRule::Exact {
-        let (above, below) = (asc - line.asc, desc - line.desc);
-        let natural = line.asc + line.desc + above + below;
-        // (at least: only what does not fit in the height)
-        let more =
-            if p.line_rule == LineRule::AtLeast { jm::max(0.0, jm::min(above + below, natural - line.height)) } else { above + below };
-        line.height += more;
-        line.baseline += jm::min(above, more);
-    }
-    (line.asc, line.desc) = (asc, desc);
     Ok(())
 }
 
@@ -633,6 +622,8 @@ pub struct LineBreaker {
     trailing_break: bool,
     /// consecutive lines ending in a hyphen (`w:consecutiveHyphenLimit`)
     hyphen_run: f64,
+    /// the line before ended with an automatic hyphen
+    after_hyphen: bool,
     /// `grid`: the line-grid pitch of the section (twips) — body only, when the paragraph snaps
     pub grid: Option<f64>,
 }
@@ -680,7 +671,13 @@ impl LineBreaker {
     /// `mark()`.
     #[must_use]
     pub fn mark(&self) -> BreakMark {
-        BreakMark { pos: self.pos, line_idx: self.line_idx, trailing_break: self.trailing_break, hyphen_run: self.hyphen_run }
+        BreakMark {
+            pos: self.pos,
+            line_idx: self.line_idx,
+            trailing_break: self.trailing_break,
+            hyphen_run: self.hyphen_run,
+            after_hyphen: self.after_hyphen,
+        }
     }
 
     /// `reset(m)`.
@@ -689,6 +686,23 @@ impl LineBreaker {
         self.line_idx = m.line_idx;
         self.trailing_break = m.trailing_break;
         self.hyphen_run = m.hyphen_run;
+        self.after_hyphen = m.after_hyphen;
+    }
+
+    /// The next line opens a page or column: `w:consecutiveHyphenLimit` counts from it (Word; `hyphpara/hp-*-lim*`).
+    pub fn new_page(&mut self) {
+        self.hyphen_run = 0.0;
+    }
+
+    /// The same when the line just broken is the one that opens the page.
+    pub fn first_on_page(&mut self) {
+        self.hyphen_run = if self.after_hyphen { 1.0 } else { 0.0 };
+    }
+
+    /// Whether the line from `m` was broken under a full count of `w:consecutiveHyphenLimit`.
+    #[must_use]
+    pub fn hyphen_limit_reached(&self, s: &crate::model::Settings, m: &BreakMark) -> bool {
+        s.consecutive_hyphen_limit.and_then(crate::model::JsNumber::as_f64).is_some_and(|l| l > 0.0 && m.hyphen_run >= l)
     }
 
     /// `fitRight(frame, xStart, first)` (lines.ts:196): the right edge of the "fits" test, the
@@ -842,6 +856,8 @@ impl LineBreaker {
         let mut spaces_w = 0.0; // sum of the line's spaces (after the last tab)
         let mut spaces_xavg = 0.0; // Word, L9: their faces' xAvgCharWidth at their sizes (twips; jc=distribute only)
         let dist_rule = s.word.distribute && &*p.jc == "distribute";
+        // Word: `w:wordWrap` 0 breaks a word that does not fit at any character (`rc-para/pa-off-wordWrap`)
+        let any_char = s.word.text && p.ppr.word_wrap == Some(false);
         let mut n_spaces = 0.0;
         // spaces BEFORE the segment's first word (line start / after a tab) neither compress nor
         // expand (oracle jlead)
@@ -855,6 +871,7 @@ impl LineBreaker {
         let mut fe_shrink_w = 0.0;
         let mut word_ok = false; // the current word was accepted whole
         let mut squeezed = false; // a word of the line only fit by compressing/hanging
+        let mut hung = false; // … with its punctuation past the margin
         let mut prev_was_gap = true;
         let mut width_at_break = 0.0; // content width up to the break point (no trailing gaps)
         let mut content_end = x_start; // x of the end of the last non-blank glyph
@@ -1142,6 +1159,7 @@ impl LineBreaker {
                     Some(q) if q.flags.has(GlyphFlags::HANG) && (justify || s.compatibility_mode < 15.0) => q.adv,
                     _ => 0.0,
                 };
+                let mut hangs = false;
                 if !word_ok && (hang_w > 0.0 || fe_shrink_w > 0.0) && i > start {
                     // modes ≤ 14: the spaces still compress to each one's minimum — but the last
                     // word of the paragraph that hangs its punctuation adds no compression (oracle
@@ -1152,17 +1170,32 @@ impl LineBreaker {
                         .all(|q| q.kind == GlyphKind::Pb || q.kind == GlyphKind::Cb || (q.kind == GlyphKind::Obj && q.adv == 0.0));
                     work += (n - e.min(n)) as u64;
                     word_ok = over - hang_w <= (if hang_w > 0.0 && para_end { 0.0 } else { fe_shrink_w }) + FIT_EPS;
+                    // Word: the mark hangs only when the spaces cannot take it in — in modes ≤ 14 when less than some 3/10 of it
+                    // fits (`fehangcomp/fhc-c11`: 1.03 of 3.06 pt is taken in, 0.78 hangs), in 15 by the rule below
+                    hangs = word_ok && hang_w > 0.0 && (over > fe_shrink_w || over > hang_w * 0.7);
                 }
-                if !word_ok && justify && lb(last_break) && i > start {
+                let whole = s.word.text && hangs && justify;
+                if (!word_ok || whole) && justify && lb(last_break) && i > start {
                     // Word compares the two outcomes: compressing the n spaces so the word fits ×
                     // moving it to the next line and expanding the spaces left. It compresses if
                     // each space loses ≤ 25% AND ≤ half of what it would gain (oracle jsweep;
                     // slacks = sub-twip quantization measured in Word). The fractions are relative
                     // to the WIDTH of the spaces (spaces of different sizes on the line, double
                     // gap: each one compresses/expands in proportion — oracle jmixsp)
-                    let slack = x + word_w - unit_x + unit_gap_w - over;
-                    let rest = unit_spaces_w - unit_gap_sp;
-                    let ov = over - hang_w; // the hanging punctuation need not fit (oracle hang15)
+                    let mut slack = x + word_w - unit_x + unit_gap_w - over;
+                    let mut rest = unit_spaces_w - unit_gap_sp;
+                    if any_char {
+                        // (the other outcome is a break inside the word: what is left after its last character that fits)
+                        let mut to = x;
+                        for q in gs.get(i..e).unwrap_or(&[]) {
+                            if to + q.adv > right_q + FIT_EPS {
+                                break;
+                            }
+                            to += q.adv;
+                        }
+                        work += (e - i) as u64;
+                        (slack, rest) = (right_q - to, spaces_w);
+                    }
                     // Word (L3, jsweep + `wcl/l-jboth-*`): slacks 0.035 tw on the cap and 0.0125 tw per space — the 993-document
                     // corpus against Word's PDFs (17,973 decisions this test settles): Word compresses up to a per-space excess of
                     // 0.0116 tw and moves the word from 0.0132 tw (0.025 compressed 10 lines Word moves down); jc=distribute
@@ -1172,11 +1205,21 @@ impl LineBreaker {
                     let (cap_tol, sp_tol) =
                         if dist || s.word.justify_tolerance { (0.035, if dist { 0.0 } else { 0.0125 }) } else { (0.0175, 0.0075) };
                     let f = if dist && spaces_w > 0.0 { spaces_w / (spaces_w + 0.1271 * spaces_xavg) } else { 1.0 };
-                    word_ok = n_spaces > 0.0
-                        && ov <= shrink.ratio * spaces_w + cap_tol
-                        && (n_spaces <= 1.0
-                            || rest <= 0.0
-                            || ov / spaces_w <= (shrink.expand_ratio * slack * f) / rest + sp_tol * n_spaces / spaces_w);
+                    let compresses = |ov: f64| {
+                        n_spaces > 0.0
+                            && ov <= shrink.ratio * spaces_w + cap_tol
+                            && (n_spaces <= 1.0
+                                || rest <= 0.0
+                                || ov / spaces_w <= (shrink.expand_ratio * slack * f) / rest + sp_tol * n_spaces / spaces_w)
+                    };
+                    // the hanging punctuation need not fit (oracle hang15), but Word takes it in when the spaces allow it
+                    // (`fecompress/fh-ko-c15`)
+                    if s.word.text && hang_w > 0.0 && compresses(over) {
+                        (word_ok, hangs) = (true, false);
+                    } else if !word_ok {
+                        word_ok = compresses(over - hang_w);
+                        hangs = word_ok && hang_w > 0.0;
+                    }
                 }
                 // a word that only fit by compressing the spaces (or hanging the punctuation): the
                 // line ends with it — the next goes down, even if it would fit compressing more
@@ -1185,6 +1228,7 @@ impl LineBreaker {
                     word_ok = false;
                 } else if word_ok && over > FIT_EPS {
                     squeezed = true;
+                    hung = hangs;
                 }
                 // not whole: hyphenate (automatic points and optional hyphens), if Word would —
                 // otherwise it goes down (or, opening the line, breaks by character)
@@ -1207,7 +1251,7 @@ impl LineBreaker {
                         cont: match gi.checked_sub(1).and_then(|p| gs.get(p as usize)) {
                             Some(q) if !lb(last_break) && q.kind == GlyphKind::Shy => Continuation::AfterHyphen,
                             Some(q) if !lb(last_break) && q.kind == GlyphKind::Char && crate::hyphenate::letter_not_mark(q) => {
-                                if self.hyphen_run > 0.0 { Continuation::AfterHyphen } else { Continuation::AfterCharBreak }
+                                if self.after_hyphen { Continuation::AfterHyphen } else { Continuation::AfterCharBreak }
                             }
                             _ => Continuation::None,
                         },
@@ -1251,7 +1295,7 @@ impl LineBreaker {
                 }
                 work += placed.len() as u64;
                 if content {
-                    if let Some(lbk) = last_break.filter(|&k| k >= start) {
+                    if let Some(lbk) = last_break.filter(|&k| k >= start && !(any_char && g.kind == GlyphKind::Char)) {
                         // back to the break point
                         let keep = lbk + 1;
                         let at = GlyphSrc::Para(u32::try_from(lbk).map_err(|_| LayoutError::Internal("lines: glyph index"))?);
@@ -1340,6 +1384,7 @@ impl LineBreaker {
             self.pos = u32::try_from(start + 1).map_err(|_| LayoutError::Internal("lines: glyph index"))?;
         }
         self.hyphen_run = if ended_hyphen { self.hyphen_run + 1.0 } else { 0.0 };
+        self.after_hyphen = ended_hyphen;
         // a line or COLUMN break at the paragraph end: the mark goes to its own line (on the next
         // column/page — oracle colbreak); a page break's does not (pbfit) (a page break's too,
         // with splitPgBreakAndParaMark in modes ≤ 14 — oracle pbmark) (anchors after the break at
@@ -1385,6 +1430,7 @@ impl LineBreaker {
         // a line break (w:br) on a line with an inline object: like the paragraph mark, it gives no
         // height — the image's line keeps its height (oracle imgbr)
         let with_obj = content.iter().any(|v| v.kind == GlyphKind::Obj);
+        let boxes = s.word.run_borders && p.bidi.is_none() && p.styles.iter().any(|st| run_border(st).is_some());
         for v in &content {
             if v.kind == GlyphKind::Pb || v.kind == GlyphKind::Cb {
                 continue;
@@ -1401,13 +1447,18 @@ impl LineBreaker {
             {
                 continue;
             }
-            asc = jm::max(asc, v.asc);
-            desc = jm::max(desc, v.desc);
+            // (a border around the character is part of its height, before the line spacing multiplies it: `textrules/tr-bdr-lines`)
+            let e = match p.styles.get(v.style.0 as usize) {
+                Some(st) if boxes => run_border(st).map_or(0.0, border_edge),
+                _ => 0.0,
+            };
+            asc = jm::max(asc, v.asc + e);
+            desc = jm::max(desc, v.desc + e);
             // (the check box counts as text — oracle cbline)
             if v.kind != GlyphKind::Obj {
-                t_asc = jm::max(t_asc, v.n_asc.or(v.asc));
-                t_desc = jm::max(t_desc, v.n_desc.or(v.desc));
-                t_own = jm::max(t_own, v.n_asc.or(v.asc) + v.n_desc.or(v.desc));
+                t_asc = jm::max(t_asc, v.n_asc.or(v.asc) + e);
+                t_desc = jm::max(t_desc, v.n_desc.or(v.desc) + e);
+                t_own = jm::max(t_own, v.n_asc.or(v.asc) + v.n_desc.or(v.desc) + 2.0 * e);
             } else {
                 let om = env.face_metrics(v.face)?;
                 o_asc = jm::max(o_asc, om.ascent * v.size_pt * 20.0);
@@ -1574,7 +1625,7 @@ impl LineBreaker {
             views.push(v);
         }
         let align_w = match last_c {
-            Some(k) if views.get(k).is_some_and(|v| v.flags.has(GlyphFlags::HANG)) && width > avail + FIT_EPS => {
+            Some(k) if (hung || !s.word.text) && views.get(k).is_some_and(|v| v.flags.has(GlyphFlags::HANG)) && width > avail + FIT_EPS => {
                 width - placed.get(k).map_or(f64::NAN, |q| q.w)
             }
             _ => width,
@@ -1584,6 +1635,11 @@ impl LineBreaker {
         // (jc=distribute still is)
         if justified && jc == "both" && s.word.no_expand_shift_return && lk == Some(GlyphKind::Lb) {
             justified = false;
+        }
+        // Word (mode 15): the last line that only fits with its spaces compressed is drawn compressed (`justify/just-*`,
+        // `hyphfit/hf-just8`)
+        if s.word.text && justify && jc == "both" && squeezed && !hung && !justified && align_w > avail + FIT_EPS {
+            justified = true;
         }
         if !justified && align_w > avail + FIT_EPS {
             // `(lastC?.x ?? 0)`
@@ -1616,7 +1672,12 @@ impl LineBreaker {
             dx = (avail - align_w) / 2.0;
         } else if jc == "right" {
             dx = avail - align_w;
-        } else if justified {
+        }
+        // Word (modes ≤ 14, `tabs/tabs-overflow-c14`): a line whose tabs take it past the margin starts at its margin
+        if s.word.text && dx < 0.0 && s.compatibility_mode < 15.0 && views.iter().any(|v| v.kind == GlyphKind::Tab) {
+            dx = 0.0;
+        }
+        if justified {
             // inner spaces (not trailing, after the last tab)
             let mut last_tab: Option<usize> = None;
             let mut last_content: Option<usize> = None;
@@ -1806,6 +1867,7 @@ impl LineEnv for Cx<'_, '_> {
                 cjk_justify: !self.opts.ts_kinsoku_lists,
                 multiple_own_height: !self.opts.ts_multiple_text_height, // WordCraft study (fields, C1b)
                 hyphenation: !self.opts.ts_hyphenation_patterns,         // W14
+                text: !self.opts.ts_text_rules,
             },
         }
     }

@@ -142,49 +142,46 @@ files/ppt/lo-stress-shapes	sp.flipV=1 sp.geom=7.29
 files/revisions	documents=64
 files/revisions/size-font	paragraphs=1.07
 files/sweep	documents=3
-files/sweep/word	html:lab/lab-mention=1 md:lab/lab-mention=1 odt:lab/lab-mention=1
 files/xls	documents=14 in-part=3
 files/xls/b-book	values=2
 files/xls/biff5-gaps	c.fill=1.14
 files/xls/xls1-0073	values=4
 playback/decks	documents=21 in-part=6
 playback/decks/pb-config	seen=1
-playback/decks/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
-playback/decks/pb-entrada	boxes=53 boxes-by=5707.72 parts=56 parts-by=23.92 still=1
+playback/decks/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=6
+playback/decks/pb-entrada	boxes=40 boxes-by=5519.04 parts=51 parts-by=24.01 still=1
 playback/decks/pb-midia	frames=1 moves=1 starts=1 starts-by=1.1
-playback/decks/pb-midia-2	film=103 film-by=317
-playback/decks/pb-saida	boxes=7 boxes-by=152.24
-playback/decks/pb-saida-2	boxes=28 boxes-by=4279.11 parts=23 parts-by=9.65
-playback/decks/pb-tempo	boxes=18 boxes-by=952.66 moves=6 parts=4 parts-by=2.38 seen=1
-playback/decks/pb-tempo-2	boxes=2 boxes-by=37.77 moves=13 parts=41 parts-by=13.16
-playback/decks/pb-texto	ink=130 ink-by=59.63
-playback/decks/pb-texto-2	ink=337 ink-by=130.41 moves=42 still=1
-playback/decks/pb-trajetorias	boxes=176 boxes-by=8110.62 parts=34 parts-by=7.5
-playback/decks/pb-trajetorias-2	boxes=374 boxes-by=10906.38 parts=38 parts-by=5.17
+playback/decks/pb-midia-2	film=4 film-by=20
+playback/decks/pb-saida	boxes=4 boxes-by=58.84
+playback/decks/pb-saida-2	boxes=16 boxes-by=3088.91 parts=3 parts-by=0.34
+playback/decks/pb-tempo	boxes=2 boxes-by=60 moves=6 parts=4 parts-by=2.38 seen=1
+playback/decks/pb-tempo-2	boxes=1 boxes-by=7.77 moves=6 parts=1 parts-by=0.95
+playback/decks/pb-texto	ink=9 ink-by=1.5
+playback/decks/pb-texto-2	ink=221 ink-by=65.47 moves=9 still=1
+playback/decks/pb-trajetorias	boxes=23 boxes-by=5477.03
+playback/decks/pb-trajetorias-2	boxes=29 boxes-by=4989.81 parts=2 parts-by=0.25
 playback/decks/pb-transicoes-dinamicas	seen=1
 playback/decks/pb-transicoes-variantes	seen=1
 playback/decks/pb-transicoes-variantes-3d	seen=3
 playback/decks/showcase_animado	boxes=16 boxes-by=474.6 frames=1 moves=76 parts=220 parts-by=67.71
 playback/ppt	documents=21 in-part=6
 playback/ppt/pb-config	seen=1
-playback/ppt/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
-playback/ppt/pb-entrada	boxes=53 boxes-by=5707.72 parts=56 parts-by=23.92 still=1
+playback/ppt/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=6
+playback/ppt/pb-entrada	boxes=40 boxes-by=5519.04 parts=51 parts-by=24.01 still=1
 playback/ppt/pb-midia	frames=1 moves=2 starts=1 starts-by=1.1
-playback/ppt/pb-midia-2	film=131 film-by=8788
-playback/ppt/pb-saida	boxes=7 boxes-by=152.24
-playback/ppt/pb-saida-2	boxes=28 boxes-by=4279.11 parts=23 parts-by=9.65
-playback/ppt/pb-tempo	boxes=8 boxes-by=111.2 moves=6 parts=3 parts-by=2.11 seen=1
-playback/ppt/pb-tempo-2	boxes=2 boxes-by=37.77 moves=13 parts=41 parts-by=13.16
-playback/ppt/pb-texto	ink=129 ink-by=59.32
-playback/ppt/pb-texto-2	ink=352 ink-by=137.87 moves=42 still=1
-playback/ppt/pb-trajetorias	boxes=176 boxes-by=8110.62 parts=34 parts-by=7.5
-playback/ppt/pb-trajetorias-2	boxes=374 boxes-by=10906.38 parts=38 parts-by=5.17
+playback/ppt/pb-midia-2	film=129 film-by=8523
+playback/ppt/pb-saida	boxes=4 boxes-by=58.84
+playback/ppt/pb-saida-2	boxes=16 boxes-by=3088.91 parts=3 parts-by=0.34
+playback/ppt/pb-tempo	boxes=2 boxes-by=60 moves=6 parts=3 parts-by=2.11 seen=1
+playback/ppt/pb-tempo-2	boxes=1 boxes-by=7.77 moves=6 parts=1 parts-by=0.95
+playback/ppt/pb-texto	ink=8 ink-by=1.19
+playback/ppt/pb-texto-2	ink=236 ink-by=72.93 moves=9 still=1
+playback/ppt/pb-trajetorias	boxes=23 boxes-by=5477.03
+playback/ppt/pb-trajetorias-2	boxes=29 boxes-by=4989.81 parts=2 parts-by=0.25
 playback/ppt/pb-transicoes-variantes	seen=1
 playback/probes	documents=6
-playback/probes/bg-probe	boxes=1 boxes-by=30 frames=3 parts=17 parts-by=14.26 starts=11 starts-by=21
+playback/probes/bg-probe	boxes=1 boxes-by=30 frames=4 parts=24 parts-by=20.02 starts=5 starts-by=10
 playback/probes/calib	frames=1 moves=3 seen=1
-playback/probes/calib-iter	frames=1
-playback/probes/media-probe	frames=1 starts=5 starts-by=4.8
 sheet/cells	documents=15 in-part=4
 sheet/cells/cell-borders	p1:edge-look=0.24 p1:edges=1.22
 sheet/cells/cell-borders-grid	p1:edge-look=0.95 p1:edges=1.03
@@ -369,7 +366,6 @@ word/altname	documents=16 in-part=13
 word/anchorbefore	documents=16
 word/anctrail	documents=2
 word/answers	documents=2
-word/answers/tint	tint=1000
 word/autosp	documents=10
 word/autosp2	documents=28
 word/autosphtml	documents=4
@@ -378,10 +374,7 @@ word/bdrthin	documents=4
 word/bdrw	documents=10
 word/bidi	documents=121 in-part=5
 word/bidi-layout	documents=45 in-part=41
-word/bidi/bdo-ltr-in-rtl	order=1
-word/bidi/bdo-rtl-in-ltr	order=1
 word/bidi/ctl-depth-overflow	order=2
-word/bidi/dir-ltr-in-rtl	order=1
 word/bodyfit	documents=23
 word/botfloat	documents=2
 word/brclear	documents=4
@@ -389,12 +382,6 @@ word/breakopp	documents=9
 word/breaks	documents=3
 word/brfirst	documents=8
 word/cbline	documents=6
-word/cbline/cbl-l240-s0	boxes=1.1 lost=1.1
-word/cbline/cbl-l240-s22	boxes=1.12 lost=1.12
-word/cbline/cbl-l240-s36	boxes=1.23 end=1.92 lost=1.23
-word/cbline/cbl-l360-s0	boxes=1.1 lost=1.1
-word/cbline/cbl-l360-s22	boxes=1.12 lost=1.12
-word/cbline/cbl-l360-s36	boxes=1.23 end=1.92 lost=1.23
 word/cellftbl	documents=7
 word/cellnote	documents=4
 word/cellout	documents=16
@@ -402,12 +389,37 @@ word/cellpic	documents=6
 word/cellsp	documents=7
 word/cellsp2	documents=14
 word/cellwrap	documents=26
+word/cjkbreak	documents=29 in-part=29
+word/cjkbreak/c11	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/c12	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/c14	starts=174.35
+word/cjkbreak/d12-Arial	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/d12-Arial_Unicode_MS	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/d12-Calibri	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/d12-NoSuchFont_Xyz	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/d12-Times_New_Roman	starts=174.35 starts-n=2 starts-sum=200
+word/cjkbreak/def-cal	starts=174.35
+word/cjkbreak/def-en	pages=1 starts=174.35 starts-n=5 starts-sum=421.06
+word/cjkbreak/def-ja	pages=1 starts=174.35 starts-n=5 starts-sum=421.06
+word/cjkbreak/def-tnr	starts=174.35
+word/cjkbreak/ea-doc-11	starts=174.35
+word/cjkbreak/ea-doc-12	starts=174.35
+word/cjkbreak/ea-font-11	starts=174.35
+word/cjkbreak/ea-font-12	starts=174.35
+word/cjkbreak/ea-lang-11	starts=174.35 starts-n=4 starts-sum=400
+word/cjkbreak/ea-lang-12	starts=174.35 starts-n=4 starts-sum=400
+word/cjkbreak/ea-tfl-11	starts=174.35 starts-n=4 starts-sum=400
+word/cjkbreak/ea-tfl-12	starts=174.35 starts-n=4 starts-sum=400
+word/cjkbreak/f-en	pages=1 starts=174.35 starts-n=6 starts-sum=442.12
+word/cjkbreak/fonts	sequence=66 starts=174.35 starts-n=3 starts-sum=300
+word/cjkbreak/m11	starts=174.35 starts-n=16 starts-sum=1600
+word/cjkbreak/m12	starts=174.35 starts-n=16 starts-sum=1600
+word/cjkbreak/m14	starts=174.35
 word/colbal	documents=16
 word/colbal3	documents=10
 word/colbreak	documents=34
 word/coltbl	documents=2
 word/compat-text	documents=12 in-part=3
-word/compat-text/txt-arial-c15	end=5.75
 word/contband	documents=6
 word/ctlspace	documents=1
 word/ctxmark	documents=5
@@ -437,9 +449,7 @@ word/fallback/han-unset-calibri	faces=56
 word/fallback/han-unset-times-new-roman	faces=31
 word/fallback/set-cambria	faces=18
 word/fecompress	documents=39 in-part=14
-word/fecompress/fh-ko-c15	end=3.59 end-n=8 end-sum=24.86
 word/fehangcomp	documents=1
-word/fehangcomp/fhc-c11	end=3.04 end-n=4 end-sum=9.13
 word/fejust	documents=15
 word/feknown	documents=9
 word/felayout	documents=10
@@ -455,7 +465,6 @@ word/fontsub2	documents=5 in-part=4
 word/fontsubmark	documents=2 in-part=2
 word/formjust	documents=3
 word/formtext	documents=10
-word/formtext/ft-en5-both	end=6.91 end-n=2 end-sum=9.34
 word/frameborder	documents=9
 word/frames	documents=18
 word/ftable	documents=9
@@ -477,14 +486,7 @@ word/gapind	documents=5
 word/glyphfb	documents=3 in-part=3
 word/gwfit	documents=3
 word/hang15	documents=9
-word/hang15/h15-ja-jp-cjk-c15-both	end=2.16 end-n=2 end-sum=3.24
-word/hang15/h15-ko-kr-cjk-c15-both	end=2.16
-word/hang15/h15-pt-br-cjk-c15-both	end=2.16 end-n=2 end-sum=3.24
-word/hang15/h15-zh-cn-cjk-c15-both	end=2.16
-word/hang15/h15-zh-cn-sem-c15-both	end=2.16 end-n=2 end-sum=3.24
-word/hang15/h15-zh-tw-cjk-c15-both	end=2.16 end-n=2 end-sum=3.24
 word/hangalt	documents=5
-word/hangalt/ha-ko-kr-c15-both	end=2.16
 word/hdrrow	documents=9
 word/hf	documents=16
 word/hfclamp	documents=3
@@ -502,13 +504,11 @@ word/hidden	documents=29
 word/hidemark	documents=7
 word/hidetext	documents=33 in-part=3
 word/hidetext/emoji	sequence=1
-word/hidetext/ff-dropdown	end=30.75
 word/hlink	documents=6
 word/hrfont	documents=7
 word/hrind	documents=22
 word/hyphcomp	documents=1
 word/hyphfit	documents=5
-word/hyphfit/hf-just8	end=5.26 end-n=2 end-sum=8.59
 word/hyphlang	documents=13
 word/hyphmin	documents=6
 word/hyphmix	documents=1
@@ -528,15 +528,12 @@ word/inlinegrp	documents=2
 word/inside	documents=10
 word/invischars	documents=2
 word/jkind	documents=18
-word/jkind/jk-arial-hyph	end=2.04 end-n=5 end-sum=8.05
-word/jkind/jk-calibri-hyph	end=1.64 end-n=4 end-sum=5.48
 word/jlead	documents=2
 word/jmixsp	documents=6
 word/jspacing	documents=5
 word/jsweep	documents=2
 word/jsweep/js-arial-11	extra=2 lines=2
 word/justify	documents=10 in-part=4
-word/justify/just-times-new-roman	end=6.7
 word/justify2	documents=9 in-part=1
 word/justify3	documents=9 in-part=1
 word/justify4	documents=16
@@ -558,28 +555,21 @@ word/lab	documents=87 in-part=23
 word/lab/A-a8-nbsp	dy=2.64 dy-n=2 dy-sum=4.81
 word/lab/A-a9-mergefield-5en	dy=11
 word/lab/A-enspace	dy=8.82 dy-n=8 dy-sum=50.84
-word/lab/Arial-left	dy=24.13 dy-n=12 dy-sum=156.56
-word/lab/Calibri-left	dy=2.1 end=1.67 extra=10 lines=10
-word/lab/Cambria-left	dy=24.56 dy-n=12 dy-sum=159.54 end=2.18 end-n=5 end-sum=8.27
-word/lab/TimesNewRoman-left	dy=22.15 dy-n=11 dy-sum=132.96
-word/lab/hdr-ind	dx=22.12 dy=1.89 end=20.77 end-n=2 end-sum=24.92 font-size=2.04
-word/lab/hdr-ind-fill	boxes=3.22 dx=22.12 dy=1.89 end=20.77 end-n=2 end-sum=24.92 fills=6 font-size=2.04
-word/lab/hdr-noind	dx=34.36 dy=1.89 end=33.01 end-n=2 end-sum=37.16 font-size=2.04
-word/lab/lab-mention	end=9.44
+word/lab/hdr-aptos	font-size=2.04
+word/lab/hdr-arial	dy=2.06 end=3.54 font-size=2.04
+word/lab/hdr-ind	dx=22.12 end=20.86
+word/lab/hdr-ind-fill	boxes=3.22 dx=22.12 end=20.86 fills=6
+word/lab/hdr-noind	extra=2 lines=1
 word/lab/tblind	rules=8.49
 word/latefloat	documents=5
 word/liftref	documents=7
 word/ligwidth	documents=1
-word/ligwidth/lw-calibri	colour=21.04
 word/lnnum	documents=2
 word/lnnum2	documents=9
 word/lnnum2/ln-objects	extra=1 lines=2
 word/lnnum3	documents=18
 word/looks	documents=7
-word/looks/highlight	paint=6.47
-word/looks/no-pprdefault	dy=20.15 dy-n=2 dy-sum=30.27
 word/looks/table	rules=1.21
-word/looks/text	rules=6.52
 word/marborder	documents=17
 word/markers	documents=18
 word/metrics	documents=72 in-part=52
@@ -598,7 +588,6 @@ word/numstyind	documents=6
 word/numtab	documents=4
 word/numtabind	documents=4
 word/objects	documents=3
-word/objects/form-fields	boxes=3.16 end=15.14 lost=1.08
 word/omath	documents=6 in-part=6
 word/pagefit	documents=25
 word/pagination	documents=16
@@ -614,30 +603,14 @@ word/presetfill	documents=16
 word/rc-draw	documents=15 in-part=1
 word/rc-draw/dw-shadow	lost=4.68
 word/rc-fields	documents=5
-word/rc-fields/fl-simple	extra=1 lines=1
 word/rc-lists	documents=8
 word/rc-para	documents=21
-word/rc-para/pa-lines	dy=27.99 dy-n=2 dy-sum=39.96
-word/rc-para/pa-off-wordWrap	extra=3 lines=3
-word/rc-para/pa-textalign-bottom	dy=1.72
-word/rc-para/pa-textalign-center	dy=4.4
-word/rc-para/pa-textalign-top	extra=1 lines=3
 word/rc-sdt	documents=5 in-part=1
 word/rc-table	documents=10
 word/rc-toggles	documents=19
-word/rc-toggles/tg-dstrike	rules=28.98
-word/rc-toggles/tg-emboss	colour=94.4
-word/rc-toggles/tg-imprint	colour=94.4
-word/rc-toggles/tg-outline	extra=4 lines=3 rules=30
-word/rc-toggles/tg-strike	rules=10.72
-word/rc-toggles/tg-vanish	extra=1 lines=2
 word/rc-vml	documents=9
 word/refs	documents=5
 word/revisions	documents=10 in-part=10
-word/revisions/mk-marks	rules=2.16
-word/revisions/mk-move	rules=4.36
-word/revisions/mk-table	rules=6.44
-word/revisions/mk-text	rules=15.05
 word/rotwrap	documents=5
 word/rowfitbdr	documents=48
 word/rowjc	documents=3
@@ -672,7 +645,6 @@ word/tabgap	documents=8
 word/tables	documents=10
 word/tabnextline	documents=2
 word/tabs	documents=6
-word/tabs/tabs-overflow-c14	dx=168.58 dx-n=8 dx-sum=608.64 end=168.48 end-n=8 end-sum=608.5
 word/tabwrap	documents=4
 word/tallwrap	documents=8
 word/tbinset	documents=7
@@ -706,6 +678,12 @@ word/tdsweep/tds-arb11	leaders=2
 word/tdsweep/tds-cal11	leaders=2
 word/tdsweep2	documents=4
 word/tdsweep3	documents=4
+word/textrules	documents=45
+word/textrules/tr-align-fonts	dy=0.55
+word/textrules/tr-align-sizes	dy=0.34
+word/textrules/tr-align-spaced	dy=21.69 dy-n=6 dy-sum=76.01
+word/textrules/tr-align-wrap	dy=0.34
+word/textrules/tr-bdr-wrap	rules=2.07
 word/tightempty	documents=17
 word/tocdots	documents=25 in-part=6
 word/tocdots/tocdots-font-Calibri	leaders=1
@@ -743,7 +721,6 @@ word/vmsplit	documents=4
 word/w7c-keeptall	documents=64
 word/w7c-nosettings	documents=25
 word/w7c-refbm	documents=10
-word/w7c-refbm/rb-multi	end=1.97 style=5
 word/w7c-txbxcell	documents=22
 word/w7c-txbxcell/lc-cell-lic0-c12	dx=116.96 end=64.35 rules=52.18
 word/wc-c1	documents=11
@@ -762,110 +739,37 @@ word/wc-fonts_sys/c2y-segoe_ui_baltic-notable	dy=5.64 extra=3 lines=3
 word/wc-fonts_sys/c2y-segoe_ui_ce	dy=3.88 extra=3 lines=3
 word/wc-fonts_sys/c5-bahnschrift	lost=18
 word/wc-fonts_sys/c5-bahnschrift_light	lost=18
-word/wc-fonts_sys/c5x-calibrilight	dy=1.76 extra=3 lines=3
 word/wc-formula25	documents=2
-word/wc-formula25/b25-en-US	end=6.19 end-n=7 end-sum=43.32 style=112
 word/wc-ftedge	documents=102
 word/wc-gutter	documents=35
 word/wc-hyphen	documents=20
-word/wc-hyphen/hw-en-03	dy=25.45 dy-n=60 dy-sum=1521.53 extra=5 lines=5 moved=1
-word/wc-hyphen/hw-en-04	dy=25.45 dy-n=119 dy-sum=3017.65 extra=1 lines=1 moved=3
-word/wc-hyphen/hw-en-05	dy=75.95 dy-n=231 dy-sum=10993.64 extra=1 lines=1 moved=20
+word/wc-hyphen/hw-en-03	extra=4 lines=4
 word/wc-hyphen/hw-en-06	extra=2 lines=2
 word/wc-hyphen/hw-en-07	extra=2 lines=2
-word/wc-hyphen/hw-en-08	dy=25.45 dy-n=59 dy-sum=1496.12 extra=1 lines=1 moved=1
-word/wc-hyphen/hw-en-09	dy=25.45 dy-n=121 dy-sum=2296.82 extra=1 lines=1 moved=2
-word/wc-hyphen/hw-en-16	dy=38.03 dy-n=124 dy-sum=3232.57 extra=3 lines=3 moved=4
+word/wc-hyphen/hw-en-16	extra=2 lines=2
 word/wc-hyphen/hw-en-19	extra=2 lines=2
 word/wc-hyphpara	documents=96
-word/wc-hyphpara/hp-de-both15	dy=50.76 dy-n=368 dy-sum=12238.32 extra=24 lines=25 moved=13
-word/wc-hyphpara/hp-de-caps	dy=12.81 dy-n=373 dy-sum=4740.8 extra=6 lines=6 moved=3
-word/wc-hyphpara/hp-de-capson	dy=76.05 dy-n=410 dy-sum=19808.46 extra=19 lines=20 moved=31
-word/wc-hyphpara/hp-de-carlito	dy=102.67 dy-n=394 dy-sum=26062.46 extra=13 lines=13 moved=39
+word/wc-hyphpara/hp-de-both15	dy=38.11 dy-n=373 dy-sum=9038.27 extra=21 lines=22 moved=11
+word/wc-hyphpara/hp-de-caps	extra=2 lines=2
+word/wc-hyphpara/hp-de-capson	dy=12.81 dy-n=181 dy-sum=2301 extra=14 lines=15 moved=1
 word/wc-hyphpara/hp-de-left14	extra=2 lines=2
 word/wc-hyphpara/hp-de-left14z	extra=8 lines=8
-word/wc-hyphpara/hp-de-left15	dy=69.34 dy-n=440 dy-sum=17686.4 extra=8 lines=8 moved=26
-word/wc-hyphpara/hp-de-lim1	dy=12.81 dy-n=165 dy-sum=2097.39 extra=1 lines=1 moved=2
-word/wc-hyphpara/hp-de-lim2	extra=19 lines=19
-word/wc-hyphpara/hp-de-serif	dy=23.16 dy-n=164 dy-sum=3103.44 extra=4 lines=4 moved=4
-word/wc-hyphpara/hp-de-shy	dy=101.35 dy-n=413 dy-sum=27386.84 extra=13 lines=13 moved=43
-word/wc-hyphpara/hp-en-both15	dy=31.42 dy-n=197 dy-sum=4552.92 extra=8 lines=8 moved=5
-word/wc-hyphpara/hp-en-caps	dy=25.46 dy-n=229 dy-sum=3605.65 extra=4 lines=4 moved=4
-word/wc-hyphpara/hp-en-capson	dy=50.76 dy-n=266 dy-sum=9726.58 extra=2 lines=2 moved=15
-word/wc-hyphpara/hp-en-carlito	dy=14.78 dy-n=79 dy-sum=1159.58 extra=1 lines=1 moved=1
-word/wc-hyphpara/hp-en-left15	dy=12.81 dy-n=164 dy-sum=2084.6 extra=3 lines=3 moved=1
-word/wc-hyphpara/hp-en-serif	dy=34.6 dy-n=145 dy-sum=3021.21 extra=1 lines=1 moved=5
-word/wc-hyphpara/hp-en-shy	dy=44.05 dy-n=129 dy-sum=2327.53 extra=1 lines=1 moved=4
-word/wc-hyphpara/hp-es-both15	dy=25.46 dy-n=210 dy-sum=5325.54 extra=2 lines=2 moved=6
-word/wc-hyphpara/hp-es-caps	dy=63.34 dy-n=180 dy-sum=5034.43 extra=2 lines=2 moved=9
+word/wc-hyphpara/hp-de-left15	extra=2 lines=2
+word/wc-hyphpara/hp-de-lim2	extra=2 lines=2
+word/wc-hyphpara/hp-de-serif	extra=2 lines=2
+word/wc-hyphpara/hp-de-shy	extra=5 lines=5
+word/wc-hyphpara/hp-en-both15	extra=4 lines=4
 word/wc-hyphpara/hp-es-capson	extra=2 lines=2
-word/wc-hyphpara/hp-es-carlito	dy=43.97 dy-n=192 dy-sum=5379.96 extra=4 lines=4 moved=8
-word/wc-hyphpara/hp-es-left15	dy=63.4 dy-n=311 dy-sum=13741.14 extra=3 lines=3 moved=22
-word/wc-hyphpara/hp-es-lim1	dy=50.74 dy-n=319 dy-sum=9898.43 extra=10 lines=11 moved=15
-word/wc-hyphpara/hp-es-lim2	extra=4 lines=4
-word/wc-hyphpara/hp-es-serif	dy=11.66 dy-n=67 dy-sum=774.36 extra=3 lines=3
-word/wc-hyphpara/hp-es-shy	dy=38.06 dy-n=188 dy-sum=3767.72 extra=3 lines=3 moved=5
-word/wc-hyphpara/hp-fr-both15	dy=63.4 dy-n=332 dy-sum=12924.02 extra=11 lines=11 moved=19
-word/wc-hyphpara/hp-fr-caps	dy=25.4 dy-n=73 dy-sum=1180.2 extra=3 lines=3 moved=1
-word/wc-hyphpara/hp-fr-capson	dy=38.07 dy-n=192 dy-sum=4628.09 extra=3 lines=3 moved=5
-word/wc-hyphpara/hp-fr-carlito	dy=58.67 dy-n=286 dy-sum=8710.68 extra=5 lines=5 moved=11
-word/wc-hyphpara/hp-fr-left15	dy=50.74 dy-n=338 dy-sum=13133.36 extra=7 lines=7 moved=16
-word/wc-hyphpara/hp-fr-lim1	dy=25.46 dy-n=116 dy-sum=2157.08 extra=3 lines=3 moved=3
-word/wc-hyphpara/hp-fr-lim2	extra=11 lines=11
-word/wc-hyphpara/hp-fr-serif	dy=11.66 dy-n=141 dy-sum=1629.77 extra=4 lines=4 moved=1
-word/wc-hyphpara/hp-fr-shy	dy=50.76 dy-n=259 dy-sum=9819.28 extra=4 lines=4 moved=16 pages=1
-word/wc-hyphpara/hp-it-both15	dy=63.36 dy-n=390 dy-sum=14439.4 extra=4 lines=4 moved=22
-word/wc-hyphpara/hp-it-caps	dy=38.09 dy-n=258 dy-sum=6441.37 extra=4 lines=4 moved=7
-word/wc-hyphpara/hp-it-capson	dy=25.42 dy-n=202 dy-sum=3060.26 extra=4 lines=4 moved=2
-word/wc-hyphpara/hp-it-carlito	dy=102.67 dy-n=340 dy-sum=20589.51 extra=7 lines=7 moved=32 pages=1
-word/wc-hyphpara/hp-it-left15	dy=50.76 dy-n=260 dy-sum=8847.56 extra=2 lines=2 moved=11
-word/wc-hyphpara/hp-it-lim1	dy=69.32 dy-n=420 dy-sum=17279.07 extra=4 lines=4 moved=27
-word/wc-hyphpara/hp-it-lim2	extra=8 lines=8
-word/wc-hyphpara/hp-it-shy	dy=25.46 dy-n=366 dy-sum=6017.74 extra=7 lines=7 moved=4
-word/wc-hyphpara/hp-nl-both15	dy=12.81 dy-n=185 dy-sum=2350.9 extra=5 lines=5 moved=2
-word/wc-hyphpara/hp-nl-caps	dy=12.81 dy-n=200 dy-sum=2541.68 extra=2 lines=2 moved=3
-word/wc-hyphpara/hp-nl-capson	dy=76.04 dy-n=201 dy-sum=10361.81 extra=5 lines=5 moved=21 pages=1
-word/wc-hyphpara/hp-nl-carlito	dy=58.61 dy-n=366 dy-sum=10105.55 extra=8 lines=8 moved=13
-word/wc-hyphpara/hp-nl-left14	extra=2 lines=2
-word/wc-hyphpara/hp-nl-left14z	extra=1 lines=1
-word/wc-hyphpara/hp-nl-left15	dy=25.42 dy-n=89 dy-sum=1586.02 extra=10 lines=10 moved=1
-word/wc-hyphpara/hp-nl-lim1	dy=50.76 dy-n=320 dy-sum=10451.29 extra=2 lines=2 moved=17
-word/wc-hyphpara/hp-nl-lim2	extra=1 lines=1
-word/wc-hyphpara/hp-nl-serif	dy=11.68 dy-n=117 dy-sum=1352.62 extra=5 lines=5
-word/wc-hyphpara/hp-nl-shy	dy=44.09 dy-n=311 dy-sum=8042.96 extra=4 lines=4 moved=10
-word/wc-hyphpara/hp-pp-both15	dy=38.02 dy-n=171 dy-sum=3121.65 extra=3 lines=3 moved=5
-word/wc-hyphpara/hp-pp-caps	dy=50.76 dy-n=274 dy-sum=9073.26 extra=6 lines=6 moved=12
-word/wc-hyphpara/hp-pp-capson	dy=38.11 dy-n=285 dy-sum=8112.76 extra=6 lines=6 moved=9
-word/wc-hyphpara/hp-pp-carlito	dy=64.73 dy-n=249 dy-sum=8826.74 extra=7 lines=7 moved=10
+word/wc-hyphpara/hp-es-lim1	dy=12.81 dy-n=82 dy-sum=1042.96 extra=7 lines=8 moved=1
+word/wc-hyphpara/hp-fr-both15	extra=5 lines=5
+word/wc-hyphpara/hp-fr-lim1	extra=2 lines=2
+word/wc-hyphpara/hp-nl-both15	extra=2 lines=2
+word/wc-hyphpara/hp-nl-left15	extra=6 lines=6
+word/wc-hyphpara/hp-nl-serif	extra=2 lines=2
 word/wc-hyphpara/hp-pp-left14	extra=2 lines=2
-word/wc-hyphpara/hp-pp-left15	dy=38.11 dy-n=359 dy-sum=10988.64 extra=6 lines=6 moved=14
-word/wc-hyphpara/hp-pp-lim1	dy=38.11 dy-n=359 dy-sum=10950.94 extra=5 lines=5 moved=12
-word/wc-hyphpara/hp-pp-lim2	dy=31.46 dy-n=281 dy-sum=5527.1 extra=13 lines=14 moved=6
-word/wc-hyphpara/hp-pp-serif	dy=11.66 dy-n=60 dy-sum=693.68 end=1.93 extra=2 lines=2
-word/wc-hyphpara/hp-pp-shy	dy=12.81 dy-n=219 dy-sum=2783.76 extra=2 lines=2 moved=2
-word/wc-hyphpara/hp-pt-both15	dy=75.97 dy-n=369 dy-sum=14425.73 extra=8 lines=8 moved=21
-word/wc-hyphpara/hp-pt-caps	dy=25.46 dy-n=288 dy-sum=4533.13 extra=3 lines=3 moved=5
-word/wc-hyphpara/hp-pt-capson	dy=12.81 dy-n=205 dy-sum=2605.22 extra=3 lines=3 moved=1
-word/wc-hyphpara/hp-pt-carlito	dy=102.62 dy-n=238 dy-sum=12364.31 extra=5 lines=5 moved=21
 word/wc-hyphpara/hp-pt-left14z	extra=2 lines=2
-word/wc-hyphpara/hp-pt-left15	dy=12.78 dy-n=43 dy-sum=546.14 extra=2 lines=2
-word/wc-hyphpara/hp-pt-lim1	dy=25.46 dy-n=268 dy-sum=6113.53 extra=2 lines=2 moved=7
-word/wc-hyphpara/hp-pt-lim2	extra=2 lines=2
-word/wc-hyphpara/hp-pt-serif	dy=46.15 dy-n=226 dy-sum=8135.55 end=2.46 extra=3 lines=3 moved=11
-word/wc-hyphpara/hp-pt-shy	dy=50.76 dy-n=293 dy-sum=10200.18 extra=6 lines=6 moved=12
 word/wc-hyphword	documents=27
-word/wc-hyphword/hw-de-0	dy=25.38 dy-n=11 dy-sum=278.46 extra=3 lines=3 moved=1
-word/wc-hyphword/hw-de-1	dy=25.45 dy-n=74 dy-sum=1875.97 extra=1 lines=1 moved=3
-word/wc-hyphword/hw-de-2	dy=76.05 dy-n=351 dy-sum=17097.75 extra=1 lines=1 moved=27
-word/wc-hyphword/hw-de-one14	dx=5.98 dx-n=6 dx-sum=35.88 dy=24.02 dy-n=12 dy-sum=288.14 end=6 end-n=6 end-sum=36 extra=16 lines=16
-word/wc-hyphword/hw-de-one14z	dx=5.98 dx-n=6 dx-sum=35.88 dy=24.02 dy-n=12 dy-sum=288.14 end=6 end-n=6 end-sum=36 extra=16 lines=16
-word/wc-hyphword/hw-fr-0	dy=76 dy-n=381 dy-sum=13291.35 extra=1 lines=1 moved=20
-word/wc-hyphword/hw-fr-2	dy=25.45 dy-n=198 dy-sum=5020.43 extra=1 lines=1 moved=7
-word/wc-hyphword/hw-it-0	dy=12.81 dy-n=60 dy-sum=762.53 extra=2 lines=2
-word/wc-hyphword/hw-it-2	dy=25.44 dy-n=56 dy-sum=1419.9 extra=1 lines=1 moved=1
-word/wc-hyphword/hw-nl-0	extra=1 lines=1
-word/wc-hyphword/hw-nl-1	dy=88.7 dy-n=428 dy-sum=22819.49 extra=3 lines=3 moved=34
-word/wc-hyphword/hw-pp-2	dy=25.45 dy-n=60 dy-sum=1521.53 extra=1 lines=1 moved=1
+word/wc-hyphword/hw-de-0	extra=2 lines=2
 word/wc-l-cgrid	documents=9
 word/wc-l-cgrid/cgrid-lc-4096	glyphs-by=0.82 glyphs-by-n=8 glyphs-by-sum=5.8
 word/wc-l-charsind	documents=4
@@ -880,10 +784,8 @@ word/wc-l-ptab	documents=2
 word/wc-l-shiftret	documents=4
 word/wc-l-spaceh	documents=3 in-part=3
 word/wc-l-supbig	documents=4
-word/wc-l-supbig/supbig-cambria	dy=0.38 dy-n=5 dy-sum=1.74 end=9.74 end-n=7 end-sum=29.96 font-size=0.48
+word/wc-l-supbig/supbig-cambria	dy=0.38 dy-n=5 dy-sum=1.74
 word/wc-l-tabs	documents=3
-word/wc-l-tabs/tabs-bar-c14	rules=36
-word/wc-l-tabs/tabs-bar-c15	rules=36
 word/wc-lists	documents=14
 word/wc-lists26	documents=7
 word/wc-lists27	documents=10

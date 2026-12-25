@@ -452,6 +452,10 @@ fn read_math_nodes(el: Element<'_>) -> Vec<MathNode> {
 /// What happens when a container frame of the run walk is done.
 enum Finish {
     Plain,
+    /// `w:dir` and `w:bdo`: the control that ends them
+    Embedding {
+        list: usize,
+    },
     /// `w:fldSimple`: the runs read are its result
     FldSimple {
         instr: Str,
@@ -499,10 +503,13 @@ fn is_object_element(name: &str) -> bool {
 }
 
 /// The text of a `w:t`/`w:delText` added to the run's text (soft hyphens as U+2011, line breaks
-/// as spaces).
+/// as spaces). Without its own `xml:space="preserve"` Word drops the spaces, tabs and line breaks at both ends of a
+/// `w:t` (an ancestor's does not count; `textrules/tr-space`).
 #[inline(never)]
-fn run_text(text: &mut String, child: Element<'_>) {
-    text.push_str(&newlines_to_space(&replace_char(&direct_text(child), '\u{AD}', '\u{2011}')));
+fn run_text(text: &mut String, child: Element<'_>, ts: bool) {
+    let own = direct_text(child);
+    let kept = if ts || child.attr("xml:space") == Some("preserve") { &*own } else { own.trim_matches([' ', '\t', '\r', '\n']) };
+    text.push_str(&newlines_to_space(&replace_char(kept, '\u{AD}', '\u{2011}')));
 }
 
 /// The base of a `w:ruby` whose run frame is on top of `stack`: read next, into the list of the
@@ -738,10 +745,17 @@ impl<'c, 'p> ReadContext<'c, 'p> {
         }
     }
 
+    /// A bidirectional control as a run of its own.
+    fn push_control(&mut self, list: &mut RunList, control: &str) -> Result<(), DocxError> {
+        let run = Run { text: Utf16::from(control), props: Arc::clone(&self.default_props), ..Run::default() };
+        self.push_target(list, run, RunSide::default())
+    }
+
     #[inline(never)]
     fn finish_container(&mut self, finish: Finish, base: &mut RunList, lists: &mut Vec<RunList>) -> Result<(), DocxError> {
         match finish {
             Finish::Plain => {}
+            Finish::Embedding { list } => self.push_control(pick(base, lists, list), "\u{202C}")?,
             Finish::FldSimple { instr, parent } => {
                 let inner = lists.pop().unwrap_or_default();
                 let first = inner.runs.iter().position(|r| !is_object_run(r));
@@ -948,6 +962,22 @@ impl<'c, 'p> ReadContext<'c, 'p> {
                     }
                 }
             }
+            "w:dir" | "w:bdo" if !self.ctx.ts_text => {
+                // Word writes the bidirectional controls of the text as these elements: read back as the characters
+                let control = match (child.name(), child.attr("w:val")) {
+                    ("w:bdo", Some("rtl")) => "\u{202E}",
+                    ("w:bdo", _) => "\u{202D}",
+                    (_, Some("rtl")) => "\u{202B}",
+                    _ => "\u{202A}",
+                };
+                self.push_control(pick(base, lists, list), control)?;
+                stack.push(Frame::Container {
+                    kids: child.child_elements().collect::<Vec<_>>().into_iter(),
+                    inherit: Arc::clone(inherit),
+                    list,
+                    finish: Finish::Embedding { list },
+                });
+            }
             "w:smartTag" | "w:customXml" | "w:dir" | "w:bdo" => {
                 stack.push(Frame::Container {
                     kids: child.child_elements().collect::<Vec<_>>().into_iter(),
@@ -1056,7 +1086,7 @@ impl<'c, 'p> ReadContext<'c, 'p> {
             "w:rPr" => {}
             "w:fldChar" => self.run_fld_char(rf, child, pick(base, lists, li))?,
             "w:instrText" | "w:delInstrText" => self.run_instr_text(rf, child),
-            "w:t" | "w:delText" => run_text(&mut rf.text, child),
+            "w:t" | "w:delText" => run_text(&mut rf.text, child, self.ctx.ts_text),
             "w:tab" => rf.text.push('\t'),
             "w:br" | "w:cr" => rf.text.push(break_char(child)),
             "w:noBreakHyphen" => rf.text.push('\u{2011}'),

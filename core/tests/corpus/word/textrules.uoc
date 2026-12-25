@@ -1,0 +1,4608 @@
+uo-corpus 1
+
+=== tr-align-fonts
+@ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
+--- [Content_Types].xml < @[Content_Types].xml-9
+@@ 5 1
+--- _rels/.rels < @.rels-5
+@@ 3 1
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+--- word/_rels/document.xml.rels < @document.xml.rels-12
+@@ 3 2
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+--- word/styles.xml < @styles.xml-34
+@@ 2 1
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+@@ 6 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+@@ 8 2
+<w:lang w:val="en-US"/>
+@@ 12 5
+<w:pPrDefault/>
+@@ 18 5
+@@ 25 25
+--- word/settings.xml < @settings.xml-11
+@@ 2 6
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+@@ 10 3
+@@ 14 17
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:pPr>
+<w:textAlignment w:val="top"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">Arial </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:sz w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">Times </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New" w:eastAsia="Courier New"/>
+<w:sz w:val="28"/>
+</w:rPr>
+<w:t xml:space="preserve">Courier </w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">next</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:textAlignment w:val="center"/>
+@+ 7 26
+<w:textAlignment w:val="bottom"/>
+@+ 34 24
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.6 85.1 106.34 11.04 Arial
+l 89.66 110.18 159.52 20.04 Times
+l 82.8 165.26 223.22 14.04 Courier
+l 104.18 85.1 105.86 11.04 next
+l 122.3 = 223.22 20.04 ArialTimesCourier
+l 139.82 = 105.86 11.04 next
+l 161.78 = 223.22 20.04 ArialTimesCourier
+l 175.46 = 105.86 11.04 next
+
+=== tr-align-sizes
+@ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-align-fonts
+@@ 9 1
+<w:t xml:space="preserve">small </w:t>
+@@ 13 2
+<w:sz w:val="48"/>
+@@ 16 1
+<w:t xml:space="preserve">Big </w:t>
+@@ 20 2
+<w:sz w:val="32"/>
+@@ 23 1
+<w:t xml:space="preserve">mid </w:t>
+@@ 25 0
+<w:r>
+<w:t xml:space="preserve">small again</w:t>
+</w:r>
+@@ 36 1
+<w:t xml:space="preserve">small </w:t>
+@@ 40 2
+<w:sz w:val="48"/>
+@@ 43 1
+<w:t xml:space="preserve">Big </w:t>
+@@ 47 2
+<w:sz w:val="32"/>
+@@ 50 1
+<w:t xml:space="preserve">mid </w:t>
+@@ 52 0
+<w:r>
+<w:t xml:space="preserve">small again</w:t>
+</w:r>
+@@ 60 0
+<w:textAlignment w:val="baseline"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">small </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">Big </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">mid </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">small again</w:t>
+@+ 51 9
+@@ 63 1
+<w:t xml:space="preserve">small </w:t>
+@@ 67 2
+<w:sz w:val="48"/>
+@@ 70 1
+<w:t xml:space="preserve">Big </w:t>
+@@ 74 2
+<w:sz w:val="32"/>
+@@ 77 1
+<w:t xml:space="preserve">mid </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">small again</w:t>
+@+ 51 9
+<w:textAlignment w:val="auto"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">small </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">Big </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">mid </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">small again</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.48 85.1 110.05 11.04 small
+l 93.02 113.9 146.88 24 Big
+l 85.82 155.18 179.81 15.96 mid
+l 81.48 185.45 240.24 11.04 smallagain
+l 108.74 85.1 105.86 = next
+l 129.14 = 240.24 24 smallBigmidsmallagain
+l 149.06 = 105.86 11.04 next
+l 173.9 = 240.24 24 smallBigmidsmallagain
+l 189.26 = 105.86 11.04 next
+l 215.54 = 240.24 24 smallBigmidsmallagain
+l 229.58 = 105.86 11.04 next
+l 254.42 = 240.24 24 smallBigmidsmallagain
+l 269.81 = 105.86 11.04 next
+
+=== tr-align-spaced
+@ why engine: w:textAlignment in a line of an exact height: Word lets the text leave the line in another way
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-align-sizes
+@@ 6 0
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 18 0
+@+ 108 10
+<w:spacing w:line="800" w:lineRule="exact"/>
+@+ 6 6
+@@ 19 1
+<w:sz w:val="48"/>
+@@ 21 1
+<w:t xml:space="preserve">Big </w:t>
+@@ 34 1
+<w:spacing w:line="900" w:lineRule="atLeast"/>
+<w:textAlignment w:val="top"/>
+@@ 46 0
+@+ 108 10
+<w:spacing w:line="360" w:lineRule="auto"/>
+@+ 34 6
+@@ 47 1
+<w:sz w:val="48"/>
+@@ 49 1
+<w:t xml:space="preserve">Big </w:t>
+@@ 62 1
+<w:spacing w:line="800" w:lineRule="exact"/>
+<w:textAlignment w:val="center"/>
+@@ 74 0
+@+ 108 10
+<w:spacing w:line="900" w:lineRule="atLeast"/>
+@+ 34 6
+@@ 75 1
+<w:sz w:val="48"/>
+@@ 77 1
+<w:t xml:space="preserve">Big </w:t>
+@@ 90 0
+<w:spacing w:line="360" w:lineRule="auto"/>
+@@ 102 6
+@@ 118 1
+<w:spacing w:line="800" w:lineRule="exact"/>
+<w:textAlignment w:val="bottom"/>
+@@ 130 0
+@+ 108 10
+<w:spacing w:line="900" w:lineRule="atLeast"/>
+@+ 90 6
+@@ 131 1
+<w:sz w:val="48"/>
+@@ 133 1
+<w:t xml:space="preserve">Big </w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.48 85.1 110.05 11.04 small
+l 93.02 113.9 146.88 24 Big
+l 81.48 155.18 210.1 11.04 smallagain
+l 122.54 85.1 105.86 = next
+l 166.82 = 110.05 = small
+l 178.34 113.9 146.88 24 Big
+l 166.82 155.18 210.1 11.04 smallagain
+l 175.22 85.1 105.86 = next
+l 205.7 = 110.05 = small
+l 217.22 113.9 146.88 24 Big
+l 205.7 155.18 210.1 11.04 smallagain
+l 232.94 85.1 105.86 = next
+l 253.22 = 210.1 24 smallBigsmallagain
+l 286.97 = 105.86 11.04 next
+l 325.13 = 210.1 24 smallBigsmallagain
+l 339.65 = 105.86 11.04 next
+l 377.33 = 210.1 24 smallBigsmallagain
+l 397.25 = 105.86 11.04 next
+l 423.41 = 210.1 24 smallBigsmallagain
+l 451.27 = 105.86 11.04 next
+l 484.51 = 210.1 24 smallBigsmallagain
+l 503.95 = 105.86 11.04 next
+l 547.63 = 210.1 24 smallBigsmallagain
+l 561.67 = 105.86 11.04 next
+
+=== tr-align-wrap
+@ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-align-sizes
+@@ 9 1
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+@@ 18 12
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it.</w:t>
+@@ 37 29
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+@@ 74 12
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it.</w:t>
+@@ 93 29
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+@@ 130 12
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it.</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.48 85.1 413.12 11.04 Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 93.02 417.31 450.29 24 Big
+l 81.48 458.62 506.33 11.04 Thequick
+l 108.62 85.1 362.27 = brownfoxjumpsoverthelazydogandrunsawayfromit.
+l 129.14 = 506.33 24 Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.BigThequick
+l 149.06 = 362.27 11.04 brownfoxjumpsoverthelazydogandrunsawayfromit.
+l 175.22 = 506.33 24 Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.BigThequick
+l 189.14 = 362.27 11.04 brownfoxjumpsoverthelazydogandrunsawayfromit.
+
+=== tr-auto-para
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:pPr>
+<w:shd w:val="clear" w:color="auto" w:fill="383838"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 383838</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:shd w:val="clear" w:color="auto" w:fill="393939"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 393939</w:t>
+@+ 10 4
+<w:shd w:val="clear" w:color="auto" w:fill="3A3A3A"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 3A3A3A</w:t>
+@+ 18 4
+<w:shd w:val="clear" w:color="auto" w:fill="3B3B3B"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 3B3B3B</w:t>
+@+ 26 4
+<w:shd w:val="clear" w:color="auto" w:fill="3C3C3C"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 3C3C3C</w:t>
+@+ 34 4
+<w:shd w:val="clear" w:color="auto" w:fill="3D3D3D"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 3D3D3D</w:t>
+@+ 42 4
+<w:shd w:val="clear" w:color="auto" w:fill="3E3E3E"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 3E3E3E</w:t>
+@+ 50 4
+<w:shd w:val="clear" w:color="auto" w:fill="3F3F3F"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 3F3F3F</w:t>
+@+ 58 4
+<w:shd w:val="clear" w:color="auto" w:fill="404040"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 404040</w:t>
+@+ 66 4
+<w:shd w:val="clear" w:color="auto" w:fill="C00000"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on C00000</w:t>
+@+ 74 4
+<w:shd w:val="clear" w:color="auto" w:fill="C80000"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on C80000</w:t>
+@+ 82 4
+<w:shd w:val="clear" w:color="auto" w:fill="D00000"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on D00000</w:t>
+@+ 90 4
+<w:shd w:val="clear" w:color="auto" w:fill="0000FF"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 0000FF</w:t>
+@+ 98 4
+<w:shd w:val="clear" w:color="auto" w:fill="006000"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 006000</w:t>
+@+ 106 4
+<w:shd w:val="clear" w:color="auto" w:fill="006400"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 006400</w:t>
+@+ 114 4
+<w:shd w:val="clear" w:color="auto" w:fill="006800"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 006800</w:t>
+@+ 122 4
+<w:shd w:val="clear" w:color="auto" w:fill="006C00"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 006C00</w:t>
+@+ 130 4
+<w:shd w:val="clear" w:color="auto" w:fill="500050"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 500050</w:t>
+@+ 138 4
+<w:shd w:val="clear" w:color="auto" w:fill="700070"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 700070</w:t>
+@+ 146 4
+<w:shd w:val="clear" w:color="auto" w:fill="004080"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 004080</w:t>
+@+ 154 4
+<w:shd w:val="clear" w:color="auto" w:fill="1F6040"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 1F6040</w:t>
+@+ 162 4
+<w:shd w:val="clear" w:color="auto" w:fill="602020"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on 602020</w:t>
+@+ 170 4
+<w:shd w:val="clear" w:color="auto" w:fill="B00020"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">on B00020</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 136.74 11.04 on383838 #FFFFFF
+l 93.86 = = = on393939 #FFFFFF
+l 106.46 = 140.84 = on3A3A3A #FFFFFF
+l 119.18 = 140.25 = on3B3B3B #FFFFFF
+l 131.78 = 142.22 = on3C3C3C
+l 144.38 = 142.07 = on3D3D3D
+l 157.1 = 140.24 = on3E3E3E
+l 169.7 = 138.52 = on3F3F3F
+l 182.42 = 136.69 = on404040
+l 195.02 = 138.47 = onC00000 #FFFFFF
+l 207.62 = = = onC80000
+l 220.34 = = = onD00000
+l 232.94 = 137.93 = on0000FF #FFFFFF
+l 245.66 = 136.69 = on006000 #FFFFFF
+l 258.26 = = = on006400 #FFFFFF
+l 271.01 = = = on006800
+l 283.61 = 138.49 = on006C00
+l 296.21 = 136.69 = on500050 #FFFFFF
+l 308.93 = = = on700070 #FFFFFF
+l 321.53 = = = on004080 #FFFFFF
+l 334.25 = 137.29 = on1F6040
+l 346.85 = 136.69 = on602020 #FFFFFF
+l 359.45 = 137.88 = onB00020 #FFFFFF
+o path 83.66 70.8 511.77 83.54 383838
+o path = 83.54 = 96.14 393939
+o path = 96.14 = 108.86 3A3A3A
+o path = 108.86 = 121.46 3B3B3B
+o path = 121.46 = 134.06 3C3C3C
+o path = 134.06 = 146.78 3D3D3D
+o path = 146.78 = 159.38 3E3E3E
+o path = 159.38 = 172.1 3F3F3F
+o path = 172.1 = 184.7 404040
+o path = 184.7 = 197.3 C00000
+o path = 197.3 = 210.02 C80000
+o path = 210.02 = 222.62 D00000
+o path = 222.62 = 235.34 0000FF
+o path = 235.34 = 247.94 006000
+o path = 247.94 = 260.66 006400
+o path = 260.67 = 273.29 006800
+o path = 273.29 = 285.89 006C00
+o path = 285.89 = 298.61 500050
+o path = 298.61 = 311.21 700070
+o path = 311.21 = 323.93 004080
+o path = 323.93 = 336.53 1F6040
+o path = 336.53 = 349.13 602020
+o path = 349.13 = 361.85 B00020
+
+=== tr-auto-run
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-auto-para
+@@ 5 3
+@@ 9 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="383838"/>
+</w:rPr>
+@@ 13 3
+@@ 17 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="393939"/>
+</w:rPr>
+@@ 21 3
+@@ 25 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="3A3A3A"/>
+</w:rPr>
+@@ 29 3
+@@ 33 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="3B3B3B"/>
+</w:rPr>
+@@ 37 3
+@@ 41 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="3C3C3C"/>
+</w:rPr>
+@@ 45 3
+@@ 49 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="3D3D3D"/>
+</w:rPr>
+@@ 53 3
+@@ 57 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="3E3E3E"/>
+</w:rPr>
+@@ 61 3
+@@ 65 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="3F3F3F"/>
+</w:rPr>
+@@ 69 3
+@@ 73 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="404040"/>
+</w:rPr>
+@@ 77 3
+@@ 81 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="C00000"/>
+</w:rPr>
+@@ 85 3
+@@ 89 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="C80000"/>
+</w:rPr>
+@@ 93 3
+@@ 97 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="D00000"/>
+</w:rPr>
+@@ 101 3
+@@ 105 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="0000FF"/>
+</w:rPr>
+@@ 109 3
+@@ 113 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="006000"/>
+</w:rPr>
+@@ 117 3
+@@ 121 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="006400"/>
+</w:rPr>
+@@ 125 3
+@@ 129 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="006800"/>
+</w:rPr>
+@@ 133 3
+@@ 137 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="006C00"/>
+</w:rPr>
+@@ 141 3
+@@ 145 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="500050"/>
+</w:rPr>
+@@ 149 3
+@@ 153 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="700070"/>
+</w:rPr>
+@@ 157 3
+@@ 161 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="004080"/>
+</w:rPr>
+@@ 165 3
+@@ 169 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="1F6040"/>
+</w:rPr>
+@@ 173 3
+@@ 177 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="602020"/>
+</w:rPr>
+@@ 181 3
+@@ 185 0
+<w:rPr>
+<w:shd w:val="clear" w:color="auto" w:fill="B00020"/>
+</w:rPr>
+--- !office < tr-auto-para
+@@ 26 1
+o path 85.1 70.8 137.06 83.54 383838
+@@ 28 1
+o path = 96.14 140.78 108.86 3A3A3A
+@@ 30 1
+o path = 121.46 142.58 134.06 3C3C3C
+@@ 32 4
+o path = 146.78 140.78 159.38 3E3E3E
+o path = 159.38 138.86 172.1 3F3F3F
+o path = 172.1 137.06 184.7 404040
+o path = 184.7 138.98 197.3 C00000
+@@ 38 2
+o path = 222.62 138.26 235.34 0000FF
+o path = 235.34 137.06 247.94 006000
+@@ 42 2
+o path = 273.29 138.98 285.89 006C00
+o path = 285.89 137.06 298.61 500050
+@@ 46 3
+o path = 323.93 137.66 336.53 1F6040
+o path = 336.53 137.06 349.13 602020
+o path = 349.13 138.38 361.85 B00020
+
+=== tr-bar
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-align-sizes
+@@ 6 1
+<w:tabs>
+<w:tab w:val="bar" w:pos="3000"/>
+</w:tabs>
+<w:ind w:left="600" w:hanging="300"/>
+@@ 9 21
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+@@ 34 1
+<w:tabs>
+<w:tab w:val="bar" w:pos="-300"/>
+<w:tab w:val="bar" w:pos="9000"/>
+</w:tabs>
+@@ 37 21
+<w:t xml:space="preserve">x</w:t>
+@@ 62 1
+<w:tabs>
+<w:tab w:val="bar" w:pos="2000"/>
+</w:tabs>
+@@ 65 3
+@@ 71 10
+<w:t xml:space="preserve">big</w:t>
+@@ 84 3
+<w:pPr>
+<w:tabs>
+<w:tab w:val="bar" w:pos="2000"/>
+</w:tabs>
+</w:pPr>
+@@ 90 1
+<w:tabs>
+<w:tab w:val="bar" w:pos="2000"/>
+</w:tabs>
+@@ 93 3
+@@ 97 7
+<w:color w:val="FF0000"/>
+@@ 105 9
+<w:t xml:space="preserve">red</w:t>
+@@ 118 1
+<w:tabs>
+<w:tab w:val="bar" w:pos="2000"/>
+</w:tabs>
+<w:spacing w:before="200" w:after="200" w:line="360" w:lineRule="auto"/>
+@@ 121 16
+<w:t xml:space="preserve">spaced</w:t>
+@@ 141 1
+<w:t xml:space="preserve">end</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 100.1 479.72 11.04 Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequick
+l 93.86 115.1 494.81 = brownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 106.46 = 341.63 = jumpsoverthelazydogandrunsawayfromit.
+l 119.18 85.1 90.55 = x
+l 144.02 = 115.44 24 big
+l 171.98 = 100.3 11.04 red #FF0000
+l 194.78 = 119.87 = spaced
+l 223.7 = 102.69 = end
+o path 235.05 70.72 235.33 83.6 /000000
+o path = 83.46 = 96.22 =
+o path = 96.06 = 108.94 =
+o path 70.02 108.78 70.3 121.54 =
+o path 535.1 = 535.38 = =
+o path 185.01 121.38 185.29 149.14 =
+o path = 148.98 = 161.74 =
+o path = 161.58 = 174.46 =
+o path = 174.3 = 213.46 =
+
+=== tr-bdr-kind
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Before </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:bdr w:val="double" w:sz="8" w:space="1" w:color="FF0000"/>
+</w:rPr>
+<w:t xml:space="preserve">boxed text</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> after. </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+</w:r>
+</w:p>
+@+ 4 6
+<w:bdr w:val="dashed" w:sz="8" w:space="1" w:color="FF0000"/>
+@+ 11 16
+<w:bdr w:val="dotted" w:sz="8" w:space="1" w:color="FF0000"/>
+@+ 28 16
+<w:bdr w:val="thick" w:sz="8" w:space="1" w:color="FF0000"/>
+@+ 45 10
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 85.1 85.1 502.38 11.04 Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 101.78 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 116.54 = 498.54 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 131.18 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 145.82 = 498.54 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 160.46 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 175.1 = 498.6 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 189.74 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+o path 120.74 70.92 121.7 74.76 FF0000
+o path = = 124.58 71.88 =
+o path 122.66 72.84 123.62 74.76 =
+o path = = 124.58 73.8 =
+o path 124.58 70.92 175.22 71.88 =
+o path = 72.84 = 73.8 =
+o path 178.1 70.92 179.06 74.76 =
+o path 175.22 = = 71.88 =
+o path 176.18 72.84 177.14 74.76 =
+o path 175.22 = = 73.8 =
+o path 120.74 74.76 121.7 87.5 =
+o path 122.66 = 123.62 = =
+o path 178.1 = 179.06 = =
+o path 176.18 = 177.14 = =
+o path 120.74 87.5 121.7 91.34 =
+o path = 90.38 124.58 = =
+o path 122.66 87.5 123.62 89.42 =
+o path = 88.46 124.58 = =
+o path 124.58 90.38 175.22 91.34 =
+o path = 88.46 = 89.42 =
+o path 178.1 87.5 179.06 91.34 =
+o path 175.22 90.38 = = =
+o path 176.18 87.5 177.14 89.42 =
+o path 175.22 88.46 = = =
+o path 120.26 103.34 122.18 107.18 /FF0000~2.88:0.96
+o path 119.78 102.38 123.62 = /FF0000~5.76:1.92
+o path 121.7 103.82 174.26 105.74 /FF0000~2.88:0.96
+o path 173.78 103.34 175.7 107.18 =
+o path 172.34 102.38 176.18 = /FF0000~5.76:1.92
+o path 120.26 105.26 122.18 119.9 /FF0000~2.88:0.96
+o path 173.78 = 175.7 = =
+o path 118.82 117.98 123.62 121.82 /FF0000~5.76:1.92
+o path 119.78 119.42 = 121.34 /FF0000~2.88:0.96
+o path 121.7 = 174.26 = =
+o path 172.34 117.98 177.14 121.82 /FF0000~5.76:1.92
+o path = 119.42 176.18 121.34 /FF0000~2.88:0.96
+o path 120.26 132.62 122.18 136.46 /FF0000~0.96:0.96
+o path 119.78 131.66 123.62 = /FF0000~1.92:1.92
+o path 121.7 133.1 174.26 135.02 /FF0000~0.96:0.96
+o path 173.78 132.62 175.7 136.46 =
+o path 172.34 131.66 176.18 = /FF0000~1.92:1.92
+o path 120.26 134.54 122.18 149.18 /FF0000~0.96:0.96
+o path 173.78 = 175.7 = =
+o path 118.82 147.26 123.62 151.1 /FF0000~1.92:1.92
+o path 119.78 148.7 = 150.62 /FF0000~0.96:0.96
+o path 121.7 = 174.26 = =
+o path 172.34 147.26 177.14 151.1 /FF0000~1.92:1.92
+o path = 148.7 176.18 150.62 /FF0000~0.96:0.96
+o path 120.74 162.86 121.7 164.78 FF0000
+o path = = 122.66 163.82 =
+o path 122.66 = 173.3 = =
+o path 174.26 = 175.22 164.78 =
+o path 173.3 = = 163.82 =
+o path 120.74 164.78 121.7 177.5 =
+o path 174.26 = 175.22 = =
+o path 120.74 177.5 121.7 179.42 =
+o path = 178.46 122.66 = =
+o path 122.66 = 173.3 = =
+o path 174.26 177.5 175.22 = =
+o path 173.3 178.46 = = =
+
+=== tr-bdr-lines
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-bdr-kind
+@@ 5 17
+<w:pPr>
+<w:spacing w:line="360" w:lineRule="auto"/>
+</w:pPr>
+@@ 27 1
+<w:bdr w:val="single" w:sz="8" w:space="1" w:color="auto"/>
+@@ 29 4
+<w:t xml:space="preserve">boxed</w:t>
+@@ 35 1
+<w:t xml:space="preserve"> after</w:t>
+@@ 39 0
+<w:pPr>
+<w:spacing w:line="300" w:lineRule="exact"/>
+</w:pPr>
+@@ 44 1
+<w:bdr w:val="single" w:sz="8" w:space="1" w:color="auto"/>
+@@ 46 4
+<w:t xml:space="preserve">boxed</w:t>
+@@ 52 1
+<w:t xml:space="preserve"> after</w:t>
+@@ 56 0
+<w:pPr>
+<w:spacing w:line="400" w:lineRule="atLeast"/>
+</w:pPr>
+@@ 61 1
+<w:bdr w:val="single" w:sz="8" w:space="1" w:color="auto"/>
+@@ 63 4
+<w:t xml:space="preserve">boxed</w:t>
+@@ 69 1
+<w:t xml:space="preserve"> after</w:t>
+--- !office
+look
+page 595.32 841.92
+l 83.16 85.1 179.63 11.04 Beforeboxedafter
+l 107.9 = = = Beforeboxedafter
+l 126.5 = = = Beforeboxedafter
+o path 120.74 70.92 121.7 72.84
+o path = = 122.66 71.88
+o path 122.66 = 152.54 =
+o path 153.5 = 154.46 72.84
+o path 152.54 = = 71.88
+o path 120.74 72.84 121.7 85.58
+o path 153.5 = 154.46 =
+o path 120.74 85.58 121.7 87.5
+o path = 86.54 122.66 =
+o path 122.66 = 152.54 =
+o path 153.5 85.58 154.46 =
+o path 152.54 86.54 = =
+o path 120.74 95.9 121.7 97.82
+o path = = 122.66 96.86
+o path 122.66 = 152.54 =
+o path 153.5 = 154.46 97.82
+o path 152.54 = = 96.86
+o path 120.74 97.82 121.7 108.98
+o path 153.5 = 154.46 =
+o path 120.74 108.98 121.7 110.9
+o path = 109.94 122.66 =
+o path 122.66 = 152.54 =
+o path 153.5 108.98 154.46 =
+o path 152.54 109.94 = =
+o path 120.74 114.26 121.7 116.18
+o path = = 122.66 115.22
+o path 122.66 = 152.54 =
+o path 153.5 = 154.46 116.18
+o path 152.54 = = 115.22
+o path 120.74 116.18 121.7 128.9
+o path 153.5 = 154.46 =
+o path 120.74 128.9 121.7 130.82
+o path = 129.86 122.66 =
+o path 122.66 = 152.54 =
+o path 153.5 128.9 154.46 =
+o path 152.54 129.86 = =
+
+=== tr-bdr-space
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-bdr-kind
+@@ 10 1
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 27 1
+<w:bdr w:val="single" w:sz="4" w:space="1" w:color="auto"/>
+@@ 44 1
+<w:bdr w:val="single" w:sz="4" w:space="4" w:color="auto"/>
+@@ 61 1
+<w:bdr w:val="single" w:sz="4" w:space="10" w:color="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.6 85.1 495.66 11.04 Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 94.82 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 108.98 = 497.58 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 123.14 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 140.18 = 503.58 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 157.46 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 180.5 = 486.62 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandruns
+l 203.78 = 478.51 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+o path 120.74 70.8 121.22 71.28
+o path = = = =
+o path 121.22 = 171.86 =
+o path 171.86 = 172.34 =
+o path = = = =
+o path 120.74 71.28 121.22 84.02
+o path 171.86 = 172.34 =
+o path 120.74 84.02 121.22 84.5
+@+ 12 4
+o path 120.74 97.22 121.22 98.66
+o path = = 122.18 97.7
+o path 122.18 = 172.82 =
+o path 173.78 = 174.26 98.66
+o path 172.82 = = 97.7
+o path 120.74 98.66 121.22 111.38
+o path 173.78 = 174.26 =
+o path 120.74 111.38 121.22 112.82
+o path = 112.34 122.18 =
+o path 122.18 = 172.82 =
+o path 173.78 111.38 174.26 =
+o path 172.82 112.34 = =
+o path 120.74 125.42 121.22 129.86
+o path = = 125.18 125.9
+o path 125.18 = 175.82 =
+o path 179.78 = 180.26 129.86
+o path 175.82 = = 125.9
+o path 120.74 129.86 121.22 142.58
+o path 179.78 = 180.26 =
+o path 120.74 142.58 121.22 147.02
+o path = 146.54 125.18 =
+o path 125.18 = 175.82 =
+o path 179.78 142.58 180.26 =
+o path 175.82 146.54 = =
+o path 120.74 159.74 121.22 170.18
+o path = = 131.18 160.22
+o path 131.18 = 181.82 =
+o path 191.81 = 192.29 170.18
+o path 181.82 = 192.28 160.22
+o path 120.74 170.18 121.22 182.9
+o path 191.81 = 192.29 =
+o path 120.74 182.9 121.22 193.34
+o path = 192.86 131.18 =
+o path 131.18 = 181.82 =
+o path 191.81 182.9 192.29 =
+o path 181.82 192.86 192.28 =
+
+=== tr-bdr-width
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-bdr-space
+@@ 10 0
+<w:bdr w:val="single" w:sz="2" w:space="0" w:color="auto"/>
+@+ 45 16
+@@ 27 1
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 44 1
+<w:bdr w:val="single" w:sz="12" w:space="0" w:color="auto"/>
+@@ 61 1
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+--- !office
+look
+page 595.32 841.92
+l 81.36 85.1 495.18 11.04 Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 94.34 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 107.42 = 495.66 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 120.62 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 134.3 = 496.62 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 147.98 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 162.02 = 497.64 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 176.18 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 191.9 = 500.7 = Beforeboxedtextafter.Thequickbrownfoxjumpsoverthelazydogandrunsaway
+l 207.5 = 449.67 = fromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+o path 120.74 70.8 120.98 71.04
+o path = = = =
+o path 120.98 = 171.62 =
+o path 171.62 = 171.86 =
+o path = = = =
+o path 120.74 71.04 120.98 83.78
+o path 171.62 = 171.86 =
+o path 120.74 83.78 120.98 84.02
+@+ 14 4
+o path 120.74 96.62 121.22 97.1
+o path = = = =
+o path 121.22 = 171.86 =
+o path 171.86 = 172.34 =
+o path = = = =
+o path 120.74 97.1 121.22 109.82
+o path 171.86 = 172.34 =
+o path 120.74 109.82 121.22 110.3
+@+ 26 4
+o path 120.74 123.02 121.7 123.98
+o path = = = =
+o path 121.7 = 172.34 =
+o path 172.34 = 173.3 =
+o path = = = =
+o path 120.74 123.98 121.7 136.7
+o path 172.34 = 173.3 =
+o path 120.74 136.7 121.7 137.66
+@+ 38 4
+o path 120.74 150.26 122.18 151.7
+o path = = = =
+o path 122.18 = 172.82 =
+o path 172.82 = 174.26 =
+o path = = = =
+o path 120.74 151.7 122.18 164.42
+o path 172.82 = 174.26 =
+o path 120.74 164.42 122.18 165.86
+@+ 50 4
+o path 120.74 178.58 123.74 181.58
+o path = = = =
+o path 123.74 = 174.38 =
+o path 174.38 = 177.38 =
+o path = = = =
+o path 120.74 181.58 123.74 194.18
+o path 174.38 = 177.38 =
+o path 120.74 194.18 123.74 197.18
+@+ 62 4
+
+=== tr-bdr-wrap
+@ why engine: the border around characters broken over two lines is 0.4 pt lower in Word on one of them
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-bdr-width
+@@ 10 1
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="0070C0"/>
+@@ 12 4
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+@@ 18 1
+<w:t xml:space="preserve">after.</w:t>
+@@ 23 1
+@+ 26 3
+<w:t xml:space="preserve">one </w:t>
+@@ 28 0
+<w:b/>
+@@ 29 1
+<w:t xml:space="preserve">two </w:t>
+@@ 32 1
+<w:rPr>
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="FF0000"/>
+</w:rPr>
+<w:t xml:space="preserve">three</w:t>
+@@ 35 1
+@+ 60 3
+<w:t xml:space="preserve">four</w:t>
+@@ 40 3
+@@ 44 1
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 46 1
+<w:t xml:space="preserve">small </w:t>
+@@ 49 1
+@+ 26 2
+<w:sz w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">big</w:t>
+@@ 52 1
+@+ 26 3
+<w:t xml:space="preserve"> small</w:t>
+@@ 57 3
+@@ 61 1
+<w:shd w:val="clear" w:color="auto" w:fill="FFFF00"/>
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 63 4
+<w:t xml:space="preserve">sha</w:t>
+@@ 69 1
+<w:rPr>
+<w:highlight w:val="cyan"/>
+@+ 27 2
+<w:t xml:space="preserve">high</w:t>
+@@ 74 3
+@@ 78 1
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@@ 80 4
+<w:t xml:space="preserve">spaces     </w:t>
+@@ 85 0
+</w:p>
+<w:p>
+@@ 86 1
+<w:t xml:space="preserve">end</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 501.29 11.04 BeforeThequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequick
+l 96.74 86.06 498.02 = brownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumps
+l 111.5 = 309.35 = overthelazydogandrunsawayfromit.after.
+l 126.62 85.58 176.17 = onetwothreefour 3,3b
+l 153.5 = 174.37 24 smallbigsmall
+l 169.82 = 123.39 11.04 shahigh
+l 183.5 = 120.1 = spaces
+l 196.7 85.1 102.69 = end
+o path 120.74 70.8 121.7 71.76 0070C0
+o path = = = = =
+o path 121.7 = 501.33 = =
+o path 501.34 = 502.3 = =
+o path = = = = =
+o path 120.74 71.76 121.7 84.5 =
+o path 501.34 = 502.3 = =
+o path 120.74 84.5 121.7 85.46 =
+@+ 12 4
+o path 85.1 85.46 86.06 86.42 =
+o path = = = = =
+o path 86.06 = 498.33 = =
+o path 498.34 = 499.3 = =
+o path = = = = =
+o path 85.1 86.42 86.06 99.14 =
+o path 498.34 = 499.3 = =
+o path 85.1 99.14 86.06 100.1 =
+@+ 24 4
+o path 85.1 100.22 86.06 101.18 =
+o path = = = = =
+o path 86.06 = 284.32 = =
+o path 284.33 = 285.29 = =
+o path = = = = =
+o path 85.1 101.18 86.06 113.9 =
+o path 284.33 = 285.29 = =
+o path 85.1 113.9 86.06 114.86 =
+@+ 36 4
+o path 85.1 115.46 85.58 115.94
+o path = = = =
+o path 85.58 = 129.02 =
+o path 129.02 = 129.5 =
+o path = = = =
+o path 85.1 115.94 85.58 129.14
+o path 129.02 = 129.5 =
+o path 85.1 129.14 85.58 129.62
+@+ 48 4
+o path 129.5 115.82 129.98 116.3 FF0000
+o path = = = = =
+o path 129.98 = 155.06 = =
+o path 155.06 = 155.54 = =
+o path = = = = =
+o path 129.5 116.3 129.98 129.02 =
+o path 155.06 = 155.54 = =
+o path 129.5 129.02 129.98 129.5 =
+@+ 60 4
+o path 155.54 114.86 156.98 116.3
+o path = = = =
+o path 156.98 = 175.94 =
+o path 175.94 = 177.38 =
+o path = = = =
+o path 155.54 116.3 156.98 129.02
+o path 175.94 = 177.38 =
+o path 155.54 129.02 156.98 130.46
+@+ 72 4
+o path 85.1 130.7 85.58 131.18
+o path = = = =
+o path 85.58 = 175.1 =
+o path 175.1 = 175.58 =
+o path = = = =
+o path 85.1 131.18 85.58 158.54
+o path 175.1 = 175.58 =
+o path 85.1 158.54 85.58 159.02
+@+ 84 4
+o path 85.58 159.5 103.34 172.22 FFFF00
+o path 103.34 159.02 124.1 172.7 00FFFF
+o path 85.1 = 85.58 159.5
+o path = = = =
+o path 85.58 = 124.1 =
+o path 124.1 = 124.58 =
+o path = = = =
+o path 85.1 159.5 85.58 172.22
+o path 124.1 = 124.58 =
+o path 85.1 172.22 85.58 172.7
+@+ 98 4
+o path 85.1 172.7 85.58 173.18
+o path = = = =
+o path 85.58 = 120.5 =
+o path 120.5 = 120.98 =
+o path = = = =
+o path 85.1 173.18 85.58 185.9
+o path 120.5 = 120.98 =
+o path 85.1 185.9 85.58 186.38
+@+ 110 4
+
+=== tr-check-font
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">a </w:t>
+</w:r>
+@+ 5 5
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="c"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:checkBox>
+<w:sizeAuto/>
+<w:default w:val="0"/>
+</w:checkBox>
+</w:ffData>
+</w:fldChar>
+@+ 11 6
+<w:instrText xml:space="preserve"> FORMCHECKBOX </w:instrText>
+@+ 28 6
+<w:fldChar w:fldCharType="separate"/>
+@+ 35 6
+<w:fldChar w:fldCharType="end"/>
+@+ 42 6
+<w:t xml:space="preserve"> auto Arial 16</w:t>
+</w:r>
+</w:p>
+@+ 4 4
+<w:sz w:val="20"/>
+@+ 9 6
+@+ 62 2
+@+ 17 7
+<w:default w:val="1"/>
+@+ 25 7
+@+ 69 2
+@+ 34 5
+@+ 86 2
+@+ 41 5
+@+ 93 2
+@+ 48 5
+@+ 100 2
+<w:t xml:space="preserve"> auto Arial 20</w:t>
+@+ 56 6
+<w:sz w:val="22"/>
+@+ 63 6
+@+ 116 2
+@+ 17 15
+@+ 123 2
+@+ 88 5
+@+ 140 2
+@+ 95 5
+@+ 147 2
+@+ 102 5
+@+ 154 2
+<w:t xml:space="preserve"> auto Arial 22</w:t>
+@+ 110 6
+<w:sz w:val="28"/>
+@+ 117 6
+@+ 170 2
+@+ 125 15
+@+ 177 2
+@+ 142 5
+@+ 194 2
+@+ 149 5
+@+ 201 2
+@+ 156 5
+@+ 208 2
+<w:t xml:space="preserve"> auto Arial 28</w:t>
+@+ 164 6
+<w:sz w:val="40"/>
+@+ 171 6
+@+ 224 2
+@+ 179 15
+@+ 231 2
+@+ 196 5
+@+ 248 2
+@+ 203 5
+@+ 255 2
+@+ 210 5
+@+ 262 2
+<w:t xml:space="preserve"> auto Arial 40</w:t>
+@+ 218 5
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>
+@+ 8 6
+@+ 277 3
+@+ 233 14
+@+ 284 3
+@+ 250 4
+@+ 301 3
+@+ 257 4
+@+ 308 3
+@+ 264 4
+@+ 315 3
+<w:t xml:space="preserve"> auto Calibri 16</w:t>
+@+ 272 6
+@+ 62 6
+@+ 331 3
+@+ 71 14
+@+ 338 3
+@+ 304 5
+@+ 93 6
+@+ 362 3
+@+ 318 5
+@+ 370 2
+<w:t xml:space="preserve"> auto Calibri 20</w:t>
+@+ 326 6
+@+ 116 6
+@+ 385 3
+@+ 287 15
+@+ 140 6
+@+ 409 3
+@+ 365 5
+@+ 154 6
+@+ 423 3
+<w:t xml:space="preserve"> auto Calibri 22</w:t>
+@+ 380 6
+@+ 170 6
+@+ 439 3
+@+ 395 15
+@+ 194 6
+@+ 463 3
+@+ 419 5
+@+ 208 6
+@+ 477 3
+<w:t xml:space="preserve"> auto Calibri 28</w:t>
+@+ 434 6
+@+ 224 6
+@+ 493 3
+@+ 449 15
+@+ 248 6
+@+ 517 3
+@+ 473 5
+@+ 262 6
+@+ 531 3
+<w:t xml:space="preserve"> auto Calibri 40</w:t>
+@+ 488 5
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+@+ 278 6
+@+ 547 3
+@+ 503 14
+@+ 554 3
+@+ 520 4
+@+ 571 3
+@+ 527 4
+@+ 578 3
+@+ 534 4
+@+ 585 3
+<w:t xml:space="preserve"> auto Times New Roman 16</w:t>
+@+ 542 6
+@+ 332 6
+@+ 601 3
+@+ 341 14
+@+ 608 3
+@+ 574 5
+@+ 363 6
+@+ 632 3
+@+ 588 5
+@+ 640 2
+<w:t xml:space="preserve"> auto Times New Roman 20</w:t>
+@+ 596 6
+@+ 386 6
+@+ 655 3
+@+ 557 15
+@+ 410 6
+@+ 679 3
+@+ 635 5
+@+ 424 6
+@+ 693 3
+<w:t xml:space="preserve"> auto Times New Roman 22</w:t>
+@+ 650 6
+@+ 440 6
+@+ 709 3
+@+ 665 15
+@+ 464 6
+@+ 733 3
+@+ 689 5
+@+ 478 6
+@+ 747 3
+<w:t xml:space="preserve"> auto Times New Roman 28</w:t>
+@+ 704 6
+@+ 494 6
+@+ 763 3
+@+ 719 15
+@+ 518 6
+@+ 787 3
+@+ 743 5
+@+ 532 6
+@+ 801 3
+<w:t xml:space="preserve"> auto Times New Roman 40</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 78.36 85.1 147.85 8.04 aautoArial16
+l 89.42 = 163.31 9.96 aautoArial20
+l 101.9 = 171.17 11.04 aautoArial22
+l 117.26 = 194.84 14.04 aautoArial28
+l 139.1 = 241.78 20.04 aautoArial40
+l 150.86 = 149.11 8.04 aautoCalibri16
+l 162.62 = 165.35 9.96 aautoCalibri20
+l 175.7 = 173.21 11.04 aautoCalibri22
+l 192.02 = 197.39 14.04 aautoCalibri28
+l 214.82 = 245.59 20.04 aautoCalibri40
+l 227.78 = 189.56 8.04 aautoTimesNewRoman16
+l 238.7 = 215.61 9.96 aautoTimesNewRoman20
+l 251.06 = 228.63 11.04 aautoTimesNewRoman22
+l 266.69 = 267.44 14.04 aautoTimesNewRoman28
+l 288.41 = 346.28 20.04 aautoTimesNewRoman40
+o path 92.18 71.28 100.58 79.68 /000000
+o path 93.86 80.4 104.54 91.1 =
+o path 93.79 80.32 104.62 91.18 =
+o path = = = = =
+o path 94.58 92.06 106.34 103.82 =
+o path 97.1 104.66 112.34 119.9 =
+o path 102.14 120.86 124.34 143.06 =
+o path 91.1 143.66 99.98 152.54 =
+o path 92.54 153.38 103.94 164.78 =
+o path 92.47 153.3 104.02 164.86 =
+o path = = = = =
+o path 93.26 165.62 105.86 178.22 =
+o path 95.3 179.06 111.5 195.26 =
+o path 99.62 196.22 123.14 219.74 =
+o path 90.98 220.82 99.38 229.22 =
+o path 92.42 229.94 103.1 240.62 =
+o path 92.35 229.86 103.18 240.7 =
+o path = = = = =
+o path 93.14 241.46 104.9 253.22 =
+o path 95.18 254.31 110.42 269.57 =
+o path 99.38 270.29 121.58 292.49 =
+
+=== tr-check-size
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-check-font
+@@ 6 11
+@@ 23 1
+<w:size w:val="12"/>
+@@ 30 4
+@@ 37 4
+@@ 44 4
+@@ 51 5
+<w:t xml:space="preserve"> box 12</w:t>
+@@ 60 11
+@@ 77 2
+<w:size w:val="14"/>
+<w:default w:val="0"/>
+@@ 84 4
+@@ 91 4
+@@ 98 4
+@@ 105 5
+<w:t xml:space="preserve"> box 14</w:t>
+@@ 114 11
+@@ 131 1
+<w:size w:val="16"/>
+@@ 138 4
+@@ 145 4
+@@ 152 4
+@@ 159 5
+<w:t xml:space="preserve"> box 16</w:t>
+@@ 168 11
+@@ 185 1
+<w:size w:val="17"/>
+@@ 192 4
+@@ 199 4
+@@ 206 4
+@@ 213 5
+<w:t xml:space="preserve"> box 17</w:t>
+@@ 222 11
+@@ 239 1
+<w:size w:val="18"/>
+@@ 246 4
+@@ 253 4
+@@ 260 4
+@@ 267 5
+<w:t xml:space="preserve"> box 18</w:t>
+@@ 276 11
+@@ 293 1
+<w:size w:val="19"/>
+@@ 300 4
+@@ 307 4
+@@ 314 4
+@@ 321 5
+<w:t xml:space="preserve"> box 19</w:t>
+@@ 330 11
+@@ 347 2
+<w:size w:val="20"/>
+<w:default w:val="0"/>
+@@ 354 4
+@@ 361 4
+@@ 368 4
+@@ 375 5
+<w:t xml:space="preserve"> box 20</w:t>
+@@ 384 11
+@@ 401 1
+<w:size w:val="21"/>
+@@ 408 4
+@@ 415 4
+@@ 422 4
+@@ 429 5
+<w:t xml:space="preserve"> box 21</w:t>
+@@ 438 11
+@@ 455 1
+<w:size w:val="22"/>
+@@ 462 4
+@@ 469 4
+@@ 476 4
+@@ 483 5
+<w:t xml:space="preserve"> box 22</w:t>
+@@ 492 11
+@@ 509 1
+<w:size w:val="24"/>
+@@ 516 4
+@@ 523 4
+@@ 530 4
+@@ 537 5
+<w:t xml:space="preserve"> box 24</w:t>
+@@ 546 11
+@@ 563 1
+<w:size w:val="26"/>
+@@ 570 4
+@@ 577 4
+@@ 584 4
+@@ 591 5
+<w:t xml:space="preserve"> box 26</w:t>
+@@ 600 11
+@@ 617 2
+<w:size w:val="28"/>
+<w:default w:val="0"/>
+@@ 624 4
+@@ 631 4
+@@ 638 4
+@@ 645 5
+<w:t xml:space="preserve"> box 28</w:t>
+@@ 654 5
+@+ 773 6
+<w:size w:val="32"/>
+@+ 780 4
+@@ 661 4
+@+ 790 3
+@+ 797 3
+@+ 804 3
+<w:t xml:space="preserve"> box 32</w:t>
+@+ 758 4
+@@ 671 1
+<w:size w:val="36"/>
+@@ 678 4
+@@ 685 4
+@@ 692 4
+@@ 699 5
+<w:t xml:space="preserve"> box 36</w:t>
+@@ 708 5
+@+ 773 6
+<w:size w:val="40"/>
+@+ 780 4
+@@ 715 4
+@+ 790 3
+@+ 797 3
+@+ 804 3
+<w:t xml:space="preserve"> box 40</w:t>
+@+ 758 4
+@@ 725 1
+<w:size w:val="48"/>
+@@ 732 4
+@@ 739 4
+@@ 746 4
+@@ 753 5
+<w:t xml:space="preserve"> box 48</w:t>
+@@ 762 5
+@+ 773 6
+<w:size w:val="60"/>
+@+ 780 4
+@@ 769 4
+@+ 790 3
+@+ 797 3
+@+ 804 3
+<w:t xml:space="preserve"> box 60</w:t>
+@+ 758 4
+@@ 779 1
+<w:size w:val="72"/>
+@@ 786 4
+@@ 793 4
+@@ 800 4
+@@ 807 5
+<w:t xml:space="preserve"> box 72</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 95.06 127.63 11.04 box12
+l 93.86 96.26 128.89 = box14
+l 106.46 97.46 130.11 = box16
+l 119.18 97.94 130.6 = box17
+l 131.78 98.54 131.21 = box18
+l 144.38 99.14 131.81 = box19
+l 157.1 99.74 132.37 = box20
+l 169.7 100.34 131.47 = box21
+l 182.42 100.82 133.39 = box22
+l 195.98 102.02 134.64 = box24
+l 210.74 103.22 135.87 = box26
+l 226.58 104.3 136.97 = box28
+l 244.58 106.58 139.15 = box32
+l 264.77 108.86 141.51 = box36
+l 287.45 111.26 143.88 = box40
+l 314.21 115.82 148.49 = box48
+l 347.33 122.66 155.28 = box60
+l 387.53 129.62 162.19 = box72
+o path 85.46 75.96 91.46 81.96 /000000
+o path = 87.74 92.66 94.94 =
+o path = 99.38 93.86 107.78 =
+o path = 111.74 94.34 120.62 =
+o path = 123.74 94.94 133.22 =
+o path = 135.86 95.54 145.94 =
+o path = 148.1 96.14 158.78 =
+o path = 160.34 96.74 171.62 =
+o path = 172.58 97.22 184.34 =
+o path = 185.18 98.42 198.14 =
+o path = 198.86 99.62 213.02 =
+o path = 213.98 100.7 229.22 =
+o path = 230.18 102.98 247.7 =
+o path = 248.43 105.26 268.25 =
+o path = 269.21 107.66 291.41 =
+o path = 292.25 112.22 319.01 =
+o path = 319.73 119.06 353.33 =
+o path = 354.17 126.02 394.73 =
+
+=== tr-hypage-cell
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml < tr-align-fonts
+@@ 3 0
+<w:autoHyphenation/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="3400" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+<w:tblCellMar>
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="3400"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="3400" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration </w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration </w:t>
+@+ 24 4
+<w:t xml:space="preserve">international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration </w:t>
+@+ 29 4
+<w:t xml:space="preserve">international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration international communication establishment representative administration </w:t>
+@+ 34 4
+@+ 23 20
+@+ 23 40
+@+ 23 80
+@+ 43 138
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">end</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 90.5 241.72 11.04 internationalcommunicationes
+l 93.86 = 234.04 = tablishmentrepresentativead
+l 106.46 = 232.88 = ministrationinternationalcom
+l 119.18 = 243.02 = municationestablishmentrepre
+l 131.78 = 242.44 = sentativeadministrationinterna
+l 144.38 = 239.5 = tionalcommunicationestablish
+l 157.1 = 241.08 = mentrepresentativeadministra
+l 169.7 = 107.53 = tion
+l 182.42 = 241.72 = internationalcommunicationes
+l 195.02 = 234.04 = tablishmentrepresentativead
+l 207.62 = 232.88 = ministrationinternationalcom
+l 220.34 = 243.02 = municationestablishmentrepre
+l 232.94 = 242.44 = sentativeadministrationinterna
+l 245.66 = 239.5 = tionalcommunicationestablish
+l 258.26 = 241.08 = mentrepresentativeadministra
+l 271.01 = 247.49 = tioninternationalcommunication
+l 283.61 = 230.7 = establishmentrepresentative
+l 296.21 = 158.26 = administration
+l 308.93 = 241.72 = internationalcommunicationes
+l 321.53 = 234.04 = tablishmentrepresentativead
+l 334.25 = 232.88 = ministrationinternationalcom
+l 346.85 = 243.02 = municationestablishmentrepre
+l 359.45 = 242.44 = sentativeadministrationinterna
+l 372.17 = 239.5 = tionalcommunicationestablish
+l 384.77 = 241.08 = mentrepresentativeadministra
+l 397.49 = 247.49 = tioninternationalcommunication
+l 410.09 = 230.7 = establishmentrepresentative
+l 422.69 = 245.09 = administrationinternationalcom
+l 435.41 = 243.02 = municationestablishmentrepre
+l 448.03 = 205.42 = sentativeadministration
+l 460.75 = 241.72 = internationalcommunicationes
+l 473.35 = 234.04 = tablishmentrepresentativead
+l 485.95 = 232.88 = ministrationinternationalcom
+l 498.67 = 243.02 = municationestablishmentrepre
+l 511.27 = 242.44 = sentativeadministrationinterna
+l 523.99 = 239.5 = tionalcommunicationestablish
+l 536.59 = 241.08 = mentrepresentativeadministra
+l 549.31 = 247.49 = tioninternationalcommunication
+l 561.91 = 230.7 = establishmentrepresentative
+l 574.51 = 245.09 = administrationinternationalcom
+l 587.23 = 243.02 = municationestablishmentrepre
+l 599.83 = 242.44 = sentativeadministrationinterna
+l 612.55 = 239.5 = tionalcommunicationestablish
+l 625.18 = 241.08 = mentrepresentativeadministra
+l 637.78 = 107.53 = tion
+l 650.5 = 241.72 = internationalcommunicationes
+l 663.1 = 234.04 = tablishmentrepresentativead
+l 675.82 = 232.88 = ministrationinternationalcom
+l 688.42 = 243.02 = municationestablishmentrepre
+l 701.02 = 242.44 = sentativeadministrationinterna
+l 713.74 = 239.5 = tionalcommunicationestablish
+l 726.34 = 241.08 = mentrepresentativeadministra
+l 739.06 = 107.53 = tion
+page 595.32 841.92
+l 81.12 = 241.72 = internationalcommunicationes
+@+ 4 6
+l 169.7 = 247.49 = tioninternationalcommunication
+l 182.42 = 230.7 = establishmentrepresentative
+l 195.02 = 158.26 = administration
+l 207.62 = 241.72 = internationalcommunicationes
+l 220.34 = 234.04 = tablishmentrepresentativead
+l 232.94 = 232.88 = ministrationinternationalcom
+l 245.66 = 243.02 = municationestablishmentrepre
+l 258.26 = 242.44 = sentativeadministrationinterna
+l 271.01 = 239.5 = tionalcommunicationestablish
+l 283.61 = 241.08 = mentrepresentativeadministra
+l 296.21 = 247.49 = tioninternationalcommunication
+l 308.93 = 230.7 = establishmentrepresentative
+l 321.53 = 245.09 = administrationinternationalcom
+l 334.25 = 243.02 = municationestablishmentrepre
+l 346.85 = 205.42 = sentativeadministration
+l 359.45 = 241.72 = internationalcommunicationes
+l 372.17 = 234.04 = tablishmentrepresentativead
+l 384.77 = 232.88 = ministrationinternationalcom
+l 397.49 = 243.02 = municationestablishmentrepre
+l 410.09 = 242.44 = sentativeadministrationinterna
+l 422.69 = 239.5 = tionalcommunicationestablish
+l 435.41 = 241.08 = mentrepresentativeadministra
+l 448.03 = 247.49 = tioninternationalcommunication
+l 460.75 = 230.7 = establishmentrepresentative
+l 473.35 = 245.09 = administrationinternationalcom
+l 485.95 = 243.02 = municationestablishmentrepre
+l 498.67 = 242.44 = sentativeadministrationinterna
+l 511.27 = 239.5 = tionalcommunicationestablish
+l 523.99 = 241.08 = mentrepresentativeadministra
+l 536.59 = 107.53 = tion
+l 549.31 = 241.72 = internationalcommunicationes
+l 561.91 = 234.04 = tablishmentrepresentativead
+l 574.51 = 232.88 = ministrationinternationalcom
+@+ 43 12
+l 739.06 = 247.49 = tioninternationalcommunication
+l 751.66 = 230.7 = establishmentrepresentative
+l 764.26 = 158.26 = administration
+@+ 56 10
+l 195.02 = 245.09 = administrationinternationalcom
+l 207.62 = 243.02 = municationestablishmentrepre
+l 220.34 = 205.42 = sentativeadministration
+l 232.94 = 241.72 = internationalcommunicationes
+l 245.66 = 234.04 = tablishmentrepresentativead
+l 258.26 = 232.88 = ministrationinternationalcom
+l 271.01 = 243.02 = municationestablishmentrepre
+l 283.61 = 242.44 = sentativeadministrationinterna
+l 296.21 = 239.5 = tionalcommunicationestablish
+l 308.93 = 241.08 = mentrepresentativeadministra
+l 321.53 = 247.49 = tioninternationalcommunication
+l 334.25 = 230.7 = establishmentrepresentative
+l 346.85 = 245.09 = administrationinternationalcom
+l 359.45 = 243.02 = municationestablishmentrepre
+l 372.17 = 242.44 = sentativeadministrationinterna
+l 384.77 = 239.5 = tionalcommunicationestablish
+l 397.49 = 241.08 = mentrepresentativeadministra
+l 410.09 = 107.53 = tion
+l 422.69 = 241.72 = internationalcommunicationes
+l 435.41 = 234.04 = tablishmentrepresentativead
+l 448.03 = 232.88 = ministrationinternationalcom
+l 460.75 = 243.02 = municationestablishmentrepre
+l 473.35 = 242.44 = sentativeadministrationinterna
+l 485.95 = 239.5 = tionalcommunicationestablish
+l 498.67 = 241.08 = mentrepresentativeadministra
+l 511.27 = 107.53 = tion
+l 523.99 = 241.72 = internationalcommunicationes
+l 536.59 = 234.04 = tablishmentrepresentativead
+l 549.31 = 232.88 = ministrationinternationalcom
+l 561.91 = 243.02 = municationestablishmentrepre
+l 574.51 = 242.44 = sentativeadministrationinterna
+l 587.23 = 239.5 = tionalcommunicationestablish
+l 599.83 = 241.08 = mentrepresentativeadministra
+l 612.55 = 247.49 = tioninternationalcommunication
+l 625.18 = 230.7 = establishmentrepresentative
+l 637.78 = 158.26 = administration
+@+ 102 9
+page 595.32 841.92
+l 81.12 = 245.09 = administrationinternationalcom
+l 93.86 = 243.02 = municationestablishmentrepre
+l 106.46 = 205.42 = sentativeadministration
+l 119.18 = 241.72 = internationalcommunicationes
+l 131.78 = 234.04 = tablishmentrepresentativead
+l 144.38 = 232.88 = ministrationinternationalcom
+l 157.1 = 243.02 = municationestablishmentrepre
+l 169.7 = 242.44 = sentativeadministrationinterna
+l 182.42 = 239.5 = tionalcommunicationestablish
+l 195.02 = 241.08 = mentrepresentativeadministra
+l 207.62 = 247.49 = tioninternationalcommunication
+l 220.34 = 230.7 = establishmentrepresentative
+l 232.94 = 245.09 = administrationinternationalcom
+@+ 70 4
+l 296.21 = 107.53 = tion
+@+ 21 7
+l 397.49 = 107.53 = tion
+l 410.09 = 241.72 = internationalcommunicationes
+l 422.69 = 234.04 = tablishmentrepresentativead
+l 435.41 = 232.88 = ministrationinternationalcom
+l 448.03 = 243.02 = municationestablishmentrepre
+l 460.75 = 242.44 = sentativeadministrationinterna
+l 473.35 = 239.5 = tionalcommunicationestablish
+l 485.95 = 241.08 = mentrepresentativeadministra
+l 498.67 = 247.49 = tioninternationalcommunication
+l 511.27 = 230.7 = establishmentrepresentative
+l 523.99 = 158.26 = administration
+l 536.59 = 241.72 = internationalcommunicationes
+l 549.31 = 234.04 = tablishmentrepresentativead
+l 561.91 = 232.88 = ministrationinternationalcom
+l 574.51 = 243.02 = municationestablishmentrepre
+l 587.23 = 242.44 = sentativeadministrationinterna
+l 599.83 = 239.5 = tionalcommunicationestablish
+l 612.55 = 241.08 = mentrepresentativeadministra
+l 625.18 = 247.49 = tioninternationalcommunication
+l 637.78 = 230.7 = establishmentrepresentative
+l 650.5 = 245.09 = administrationinternationalcom
+l 663.1 = 243.02 = municationestablishmentrepre
+l 675.82 = 205.42 = sentativeadministration
+l 688.42 = 241.72 = internationalcommunicationes
+l 701.02 = 234.04 = tablishmentrepresentativead
+l 713.74 = 232.88 = ministrationinternationalcom
+l 726.34 = 243.02 = municationestablishmentrepre
+l 739.06 = 242.44 = sentativeadministrationinterna
+l 751.66 = 243.58 = tionalcommunicationestablish-
+page 595.32 841.92
+l 81.12 = 241.08 = mentrepresentativeadministra
+l 93.86 = 247.49 = tioninternationalcommunication
+l 106.46 = 230.7 = establishmentrepresentative
+l 119.18 = 245.09 = administrationinternationalcom
+l 131.78 = 243.02 = municationestablishmentrepre
+l 144.38 = 242.44 = sentativeadministrationinterna
+l 157.1 = 239.5 = tionalcommunicationestablish
+l 169.7 = 241.08 = mentrepresentativeadministra
+l 182.42 = 107.53 = tion
+l 195.02 = 241.72 = internationalcommunicationes
+l 207.62 = 234.04 = tablishmentrepresentativead
+l 220.34 = 232.88 = ministrationinternationalcom
+l 232.94 = 243.02 = municationestablishmentrepre
+l 245.66 = 242.44 = sentativeadministrationinterna
+l 258.26 = 239.5 = tionalcommunicationestablish
+l 271.01 = 241.08 = mentrepresentativeadministra
+l 283.61 = 107.53 = tion
+l 296.21 = 241.72 = internationalcommunicationes
+l 308.93 = 234.04 = tablishmentrepresentativead
+l 321.53 = 232.88 = ministrationinternationalcom
+l 334.25 = 243.02 = municationestablishmentrepre
+l 346.85 = 242.44 = sentativeadministrationinterna
+l 359.45 = 239.5 = tionalcommunicationestablish
+l 372.17 = 241.08 = mentrepresentativeadministra
+l 384.77 = 247.49 = tioninternationalcommunication
+l 397.49 = 230.7 = establishmentrepresentative
+l 410.09 = 158.26 = administration
+@+ 140 7
+l 511.27 = 247.49 = tioninternationalcommunication
+l 523.99 = 230.7 = establishmentrepresentative
+l 536.59 = 245.09 = administrationinternationalcom
+l 549.31 = 243.02 = municationestablishmentrepre
+l 561.91 = 205.42 = sentativeadministration
+l 574.51 = 241.72 = internationalcommunicationes
+l 587.23 = 234.04 = tablishmentrepresentativead
+l 599.83 = 232.88 = ministrationinternationalcom
+l 612.55 = 243.02 = municationestablishmentrepre
+l 625.18 = 242.44 = sentativeadministrationinterna
+l 637.78 = 239.5 = tionalcommunicationestablish
+l 650.5 = 241.08 = mentrepresentativeadministra
+l 663.1 = 247.49 = tioninternationalcommunication
+l 675.82 = 230.7 = establishmentrepresentative
+l 688.42 = 245.09 = administrationinternationalcom
+l 701.02 = 243.02 = municationestablishmentrepre
+l 713.74 = 242.44 = sentativeadministrationinterna
+l 726.34 = 239.5 = tionalcommunicationestablish
+l 739.06 = 241.08 = mentrepresentativeadministra
+l 751.66 = 107.53 = tion
+@+ 112 8
+@+ 10 275
+@+ 285 130
+l 422.69 85.1 102.69 = end
+
+=== tr-hypage-cols
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-hypage-cell
+--- word/document.xml < tr-hypage-cell
+@@ 4 17
+@@ 321 8
+@@ 332 0
+<w:cols w:num="3" w:space="300"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 203.89 11.04 internationalcommunica
+l 93.86 = 202.09 = tionestablishmentrepre
+l 106.46 = 211.53 = sentativeadministrationin
+l 119.18 = 212.73 = ternationalcommunication
+l 131.78 = 208.11 = establishmentrepresenta
+l 144.38 = 209.98 = tiveadministrationinterna
+l 157.1 = 202.72 = tionalcommunicationes
+l 169.7 = 213.63 = tablishmentrepresentative
+l 182.42 = 152.86 = administration
+l 195.02 = 203.89 = internationalcommunica
+l 207.62 = 202.09 = tionestablishmentrepre
+l 220.34 = 211.53 = sentativeadministrationin
+l 232.94 = 212.73 = ternationalcommunication
+l 245.66 = 208.11 = establishmentrepresenta
+l 258.26 = 209.98 = tiveadministrationinterna
+l 271.01 = 202.72 = tionalcommunicationes
+l 283.61 = 213.63 = tablishmentrepresentative
+l 296.21 = 215.71 = administrationinternational
+l 308.93 = 204.8 = communicationestablish
+l 321.53 = 196.95 = mentrepresentativead
+l 334.25 = 140.61 = ministration
+l 346.85 = 203.89 = internationalcommunica
+l 359.45 = 202.09 = tionestablishmentrepre
+l 372.17 = 211.53 = sentativeadministrationin
+l 384.77 = 212.73 = ternationalcommunication
+l 397.49 = 208.11 = establishmentrepresenta
+l 410.09 = 209.98 = tiveadministrationinterna
+l 422.69 = 202.72 = tionalcommunicationes
+l 435.41 = 213.63 = tablishmentrepresentative
+l 448.03 = 215.71 = administrationinternational
+l 460.75 = 204.8 = communicationestablish
+l 473.35 = 196.95 = mentrepresentativead
+l 485.95 = 203.62 = ministrationinternational
+l 498.67 = 204.8 = communicationestablish
+l 511.27 = 196.95 = mentrepresentativead
+l 523.99 = 140.61 = ministration
+l 536.59 = 203.89 = internationalcommunica
+l 549.31 = 202.09 = tionestablishmentrepre
+l 561.91 = 211.53 = sentativeadministrationin
+l 574.51 = 212.73 = ternationalcommunication
+l 587.23 = 208.11 = establishmentrepresenta
+l 599.83 = 209.98 = tiveadministrationinterna
+l 612.55 = 202.72 = tionalcommunicationes
+l 625.18 = 213.63 = tablishmentrepresentative
+l 637.78 = 215.71 = administrationinternational
+l 650.5 = 204.8 = communicationestablish
+l 663.1 = 196.95 = mentrepresentativead
+l 675.82 = 203.62 = ministrationinternational
+l 688.42 = 204.8 = communicationestablish
+l 701.02 = 196.95 = mentrepresentativead
+l 713.74 = 203.62 = ministrationinternational
+l 726.34 = 204.8 = communicationestablish
+l 739.06 = 196.95 = mentrepresentativead
+l 751.66 = 140.61 = ministration
+l 81.12 231.77 350.56 = internationalcommunica
+l 93.86 = 348.76 = tionestablishmentrepre
+l 106.46 = 358.2 = sentativeadministrationin
+l 119.18 = 359.39 = ternationalcommunication
+l 131.78 = 354.78 = establishmentrepresenta
+l 144.38 = 356.64 = tiveadministrationinterna
+l 157.1 = 349.39 = tionalcommunicationes
+l 169.7 = 360.3 = tablishmentrepresentative
+l 182.42 = 299.52 = administration
+l 195.02 = 350.56 = internationalcommunica
+l 207.62 = 348.76 = tionestablishmentrepre
+l 220.34 = 358.2 = sentativeadministrationin
+l 232.94 = 359.39 = ternationalcommunication
+l 245.66 = 354.78 = establishmentrepresenta
+l 258.26 = 356.64 = tiveadministrationinterna
+l 271.01 = 349.39 = tionalcommunicationes
+l 283.61 = 360.3 = tablishmentrepresentative
+l 296.21 = 362.37 = administrationinternational
+l 308.93 = 351.47 = communicationestablish
+l 321.53 = 343.62 = mentrepresentativead
+l 334.25 = 287.28 = ministration
+l 346.85 = 350.56 = internationalcommunica
+l 359.45 = 348.76 = tionestablishmentrepre
+l 372.17 = 358.2 = sentativeadministrationin
+l 384.77 = 359.39 = ternationalcommunication
+l 397.49 = 354.78 = establishmentrepresenta
+l 410.09 = 356.64 = tiveadministrationinterna
+l 422.69 = 349.39 = tionalcommunicationes
+l 435.41 = 360.3 = tablishmentrepresentative
+l 448.03 = 362.37 = administrationinternational
+l 460.75 = 351.47 = communicationestablish
+l 473.35 = 343.62 = mentrepresentativead
+l 485.95 = 350.28 = ministrationinternational
+l 498.67 = 351.47 = communicationestablish
+l 511.27 = 343.62 = mentrepresentativead
+l 523.99 = 287.28 = ministration
+l 536.59 = 350.56 = internationalcommunica
+l 549.31 = 348.76 = tionestablishmentrepre
+l 561.91 = 358.2 = sentativeadministrationin
+l 574.51 = 359.39 = ternationalcommunication
+l 587.23 = 354.78 = establishmentrepresenta
+l 599.83 = 356.64 = tiveadministrationinterna
+l 612.55 = 349.39 = tionalcommunicationes
+l 625.18 = 360.3 = tablishmentrepresentative
+l 637.78 = 362.37 = administrationinternational
+l 650.5 = 351.47 = communicationestablish
+l 663.1 = 343.62 = mentrepresentativead
+l 675.82 = 350.28 = ministrationinternational
+l 688.42 = 351.47 = communicationestablish
+l 701.02 = 343.62 = mentrepresentativead
+l 713.74 = 350.28 = ministrationinternational
+l 726.34 = 351.47 = communicationestablish
+l 739.06 = 343.62 = mentrepresentativead
+l 751.66 = 287.28 = ministration
+l 81.12 378.55 497.34 = internationalcommunica
+l 93.86 = 495.54 = tionestablishmentrepre
+l 106.46 = 504.98 = sentativeadministrationin
+l 119.18 = 506.17 = ternationalcommunication
+l 131.78 = 501.56 = establishmentrepresenta
+l 144.38 = 503.42 = tiveadministrationinterna
+l 157.1 = 496.17 = tionalcommunicationes
+l 169.7 = 507.08 = tablishmentrepresentative
+l 182.42 = 446.3 = administration
+l 195.02 = 497.34 = internationalcommunica
+l 207.62 = 495.54 = tionestablishmentrepre
+l 220.34 = 504.98 = sentativeadministrationin
+l 232.94 = 506.17 = ternationalcommunication
+l 245.66 = 501.56 = establishmentrepresenta
+l 258.26 = 503.42 = tiveadministrationinterna
+l 271.01 = 496.17 = tionalcommunicationes
+l 283.61 = 507.08 = tablishmentrepresentative
+l 296.21 = 509.15 = administrationinternational
+l 308.93 = 498.25 = communicationestablish
+l 321.53 = 490.4 = mentrepresentativead
+l 334.25 = 434.06 = ministration
+l 346.85 = 497.34 = internationalcommunica
+l 359.45 = 495.54 = tionestablishmentrepre
+l 372.17 = 504.98 = sentativeadministrationin
+l 384.77 = 506.17 = ternationalcommunication
+l 397.49 = 501.56 = establishmentrepresenta
+l 410.09 = 503.42 = tiveadministrationinterna
+l 422.69 = 496.17 = tionalcommunicationes
+l 435.41 = 507.08 = tablishmentrepresentative
+l 448.03 = 509.15 = administrationinternational
+l 460.75 = 498.25 = communicationestablish
+l 473.35 = 490.4 = mentrepresentativead
+l 485.95 = 497.06 = ministrationinternational
+l 498.67 = 498.25 = communicationestablish
+l 511.27 = 490.4 = mentrepresentativead
+l 523.99 = 434.06 = ministration
+l 536.59 = 497.34 = internationalcommunica
+l 549.31 = 495.54 = tionestablishmentrepre
+l 561.91 = 504.98 = sentativeadministrationin
+l 574.51 = 506.17 = ternationalcommunication
+l 587.23 = 501.56 = establishmentrepresenta
+l 599.83 = 503.42 = tiveadministrationinterna
+l 612.55 = 496.17 = tionalcommunicationes
+l 625.18 = 507.08 = tablishmentrepresentative
+l 637.78 = 509.15 = administrationinternational
+l 650.5 = 498.25 = communicationestablish
+l 663.1 = 490.4 = mentrepresentativead
+l 675.82 = 497.06 = ministrationinternational
+l 688.42 = 498.25 = communicationestablish
+l 701.02 = 490.4 = mentrepresentativead
+l 713.74 = 497.06 = ministrationinternational
+l 726.34 = 498.25 = communicationestablish
+l 739.06 = 490.4 = mentrepresentativead
+l 751.66 = 434.06 = ministration
+page 595.32 841.92
+l 81.12 85.1 203.89 = internationalcommunica
+@+ 4 163
+@+ 4 326
+@+ 493 161
+
+=== tr-hypage-note
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-hypage-cell
+--- word/document.xml < tr-hypage-cols
+@@ 5 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 10 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 15 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 20 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 25 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 30 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 35 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 40 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 45 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 50 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 55 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 60 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 65 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 70 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 75 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 80 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 85 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 90 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 95 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 100 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 105 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 110 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 115 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 120 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 125 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 130 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 135 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 140 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 145 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 150 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 155 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 160 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 165 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 170 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 175 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 180 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 185 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 190 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 195 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 200 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 205 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 210 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 215 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 220 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 225 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 230 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 235 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 240 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 245 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 250 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 255 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 260 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 265 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 270 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 275 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 280 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 285 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 290 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 295 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 300 0
+<w:pPr>
+<w:ind w:right="5200"/>
+<w:keepLines/>
+</w:pPr>
+@@ 307 1
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 236.32 11.04 internationalcommunicationes
+l 93.86 = 228.64 = tablishmentrepresentativead
+l 106.46 = 242.78 = ministrationinternationalcommu
+l 119.18 = 222.25 = nicationestablishmentrepre
+l 131.78 = 237.04 = sentativeadministrationinterna
+l 144.38 = 234.1 = tionalcommunicationestablish
+l 157.1 = 235.68 = mentrepresentativeadministra
+l 169.7 = 102.13 = tion
+l 182.42 = 236.32 = internationalcommunicationes
+l 195.02 = 228.64 = tablishmentrepresentativead
+l 207.62 = 242.78 = ministrationinternationalcommu
+l 220.34 = 222.25 = nicationestablishmentrepre
+l 232.94 = 237.04 = sentativeadministrationinterna
+l 245.66 = 234.1 = tionalcommunicationestablish
+l 258.26 = 235.68 = mentrepresentativeadministra
+l 271.01 = 242.09 = tioninternationalcommunication
+l 283.61 = 240.32 = establishmentrepresentativead
+l 296.21 = 140.61 = ministration
+l 308.93 = 236.32 = internationalcommunicationes
+l 321.53 = 228.64 = tablishmentrepresentativead
+l 334.25 = 242.78 = ministrationinternationalcommu
+l 346.85 = 222.25 = nicationestablishmentrepre
+l 359.45 = 237.04 = sentativeadministrationinterna
+l 372.17 = 234.1 = tionalcommunicationestablish
+l 384.77 = 235.68 = mentrepresentativeadministra
+l 397.49 = 242.09 = tioninternationalcommunication
+l 410.09 = 240.32 = establishmentrepresentativead
+l 422.69 = 242.78 = ministrationinternationalcommu
+l 435.41 = 222.25 = nicationestablishmentrepre
+l 448.03 = 200.02 = sentativeadministration
+l 460.75 = 236.32 = internationalcommunicationes
+l 473.35 = 228.64 = tablishmentrepresentativead
+l 485.95 = 242.78 = ministrationinternationalcommu
+l 498.67 = 222.25 = nicationestablishmentrepre
+l 511.27 = 237.04 = sentativeadministrationinterna
+l 523.99 = 234.1 = tionalcommunicationestablish
+l 536.59 = 235.68 = mentrepresentativeadministra
+l 549.31 = 242.09 = tioninternationalcommunication
+l 561.91 = 240.32 = establishmentrepresentativead
+l 574.51 = 242.78 = ministrationinternationalcommu
+l 587.23 = 222.25 = nicationestablishmentrepre
+l 599.83 = 237.04 = sentativeadministrationinterna
+l 612.55 = 234.1 = tionalcommunicationestablish
+l 625.18 = 235.68 = mentrepresentativeadministra
+l 637.78 = 102.13 = tion
+l 650.5 = 236.32 = internationalcommunicationes
+l 663.1 = 228.64 = tablishmentrepresentativead
+l 675.82 = 242.78 = ministrationinternationalcommu
+l 688.42 = 222.25 = nicationestablishmentrepre
+l 701.02 = 237.04 = sentativeadministrationinterna
+l 713.74 = 234.1 = tionalcommunicationestablish
+l 726.34 = 235.68 = mentrepresentativeadministra
+l 739.06 = 102.13 = tion
+page 595.32 841.92
+l 81.12 = 236.32 = internationalcommunicationes
+@+ 4 6
+l 169.7 = 242.09 = tioninternationalcommunication
+l 182.42 = 240.32 = establishmentrepresentativead
+l 195.02 = 140.61 = ministration
+l 207.62 = 236.32 = internationalcommunicationes
+l 220.34 = 228.64 = tablishmentrepresentativead
+l 232.94 = 242.78 = ministrationinternationalcommu
+l 245.66 = 222.25 = nicationestablishmentrepre
+l 258.26 = 237.04 = sentativeadministrationinterna
+l 271.01 = 234.1 = tionalcommunicationestablish
+l 283.61 = 235.68 = mentrepresentativeadministra
+l 296.21 = 242.09 = tioninternationalcommunication
+l 308.93 = 240.32 = establishmentrepresentativead
+l 321.53 = 242.78 = ministrationinternationalcommu
+l 334.25 = 222.25 = nicationestablishmentrepre
+l 346.85 = 200.02 = sentativeadministration
+l 359.45 = 236.32 = internationalcommunicationes
+l 372.17 = 228.64 = tablishmentrepresentativead
+l 384.77 = 242.78 = ministrationinternationalcommu
+l 397.49 = 222.25 = nicationestablishmentrepre
+l 410.09 = 237.04 = sentativeadministrationinterna
+l 422.69 = 234.1 = tionalcommunicationestablish
+l 435.41 = 235.68 = mentrepresentativeadministra
+l 448.03 = 242.09 = tioninternationalcommunication
+l 460.75 = 240.32 = establishmentrepresentativead
+l 473.35 = 242.78 = ministrationinternationalcommu
+l 485.95 = 222.25 = nicationestablishmentrepre
+l 498.67 = 237.04 = sentativeadministrationinterna
+l 511.27 = 234.1 = tionalcommunicationestablish
+l 523.99 = 235.68 = mentrepresentativeadministra
+l 536.59 = 102.13 = tion
+l 549.31 = 236.32 = internationalcommunicationes
+l 561.91 = 228.64 = tablishmentrepresentativead
+@+ 42 13
+l 739.06 = 242.09 = tioninternationalcommunication
+l 751.66 = 240.32 = establishmentrepresentativead
+l 764.26 = 140.61 = ministration
+@+ 56 10
+l 195.02 = 242.78 = ministrationinternationalcommu
+l 207.62 = 222.25 = nicationestablishmentrepre
+l 220.34 = 200.02 = sentativeadministration
+l 232.94 = 236.32 = internationalcommunicationes
+l 245.66 = 228.64 = tablishmentrepresentativead
+l 258.26 = 242.78 = ministrationinternationalcommu
+l 271.01 = 222.25 = nicationestablishmentrepre
+l 283.61 = 237.04 = sentativeadministrationinterna
+l 296.21 = 234.1 = tionalcommunicationestablish
+l 308.93 = 235.68 = mentrepresentativeadministra
+l 321.53 = 242.09 = tioninternationalcommunication
+l 334.25 = 240.32 = establishmentrepresentativead
+l 346.85 = 242.78 = ministrationinternationalcommu
+l 359.45 = 222.25 = nicationestablishmentrepre
+l 372.17 = 237.04 = sentativeadministrationinterna
+l 384.77 = 234.1 = tionalcommunicationestablish
+l 397.49 = 235.68 = mentrepresentativeadministra
+l 410.09 = 102.13 = tion
+l 422.69 = 236.32 = internationalcommunicationes
+l 435.41 = 228.64 = tablishmentrepresentativead
+l 448.03 = 242.78 = ministrationinternationalcommu
+l 460.75 = 222.25 = nicationestablishmentrepre
+l 473.35 = 237.04 = sentativeadministrationinterna
+l 485.95 = 234.1 = tionalcommunicationestablish
+l 498.67 = 235.68 = mentrepresentativeadministra
+l 511.27 = 102.13 = tion
+l 523.99 = 236.32 = internationalcommunicationes
+l 536.59 = 228.64 = tablishmentrepresentativead
+l 549.31 = 242.78 = ministrationinternationalcommu
+l 561.91 = 222.25 = nicationestablishmentrepre
+l 574.51 = 237.04 = sentativeadministrationinterna
+l 587.23 = 234.1 = tionalcommunicationestablish
+l 599.83 = 235.68 = mentrepresentativeadministra
+l 612.55 = 242.09 = tioninternationalcommunication
+l 625.18 = 240.32 = establishmentrepresentativead
+l 637.78 = 140.61 = ministration
+@+ 112 46
+@+ 112 92
+@+ 112 184
+@+ 250 212
+
+=== tr-hypage-widow0
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-hypage-cell
+--- word/document.xml < tr-hypage-note
+@@ 6 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 15 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 24 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 33 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 42 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 51 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 60 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 69 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 78 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 87 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 96 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 105 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 114 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 123 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 132 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 141 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 150 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 159 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 168 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 177 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 186 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 195 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 204 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 213 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 222 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 231 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 240 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 249 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 258 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 267 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 276 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 285 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 294 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 303 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 312 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 321 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 330 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 339 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 348 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 357 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 366 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 375 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 384 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 393 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 402 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 411 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 420 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 429 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 438 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 447 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 456 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 465 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 474 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 483 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 492 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 501 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 510 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 519 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 528 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+@@ 537 2
+<w:widowControl w:val="0"/>
+<w:ind w:right="4500"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 267.79 11.04 internationalcommunicationestablish
+l 93.86 = 278.47 = mentrepresentativeadministrationinter
+l 106.46 = 271.68 = nationalcommunicationestablishment
+l 119.18 = 262.69 = representativeadministrationinterna
+l 131.78 = 277.97 = tionalcommunicationestablishmentrep
+l 144.38 = 209.71 = resentativeadministration
+l 157.1 = 267.79 = internationalcommunicationestablish
+l 169.7 = 278.47 = mentrepresentativeadministrationinter
+l 182.42 = 271.68 = nationalcommunicationestablishment
+l 195.02 = 262.69 = representativeadministrationinterna
+l 207.62 = 277.97 = tionalcommunicationestablishmentrep
+l 220.34 = 272.71 = resentativeadministrationinternational
+l 232.94 = 258.43 = communicationestablishmentrepre
+l 245.66 = 200.02 = sentativeadministration
+l 258.26 = 267.79 = internationalcommunicationestablish
+l 271.01 = 278.47 = mentrepresentativeadministrationinter
+l 283.61 = 271.68 = nationalcommunicationestablishment
+l 296.21 = 262.69 = representativeadministrationinterna
+l 308.93 = 277.97 = tionalcommunicationestablishmentrep
+l 321.53 = 272.71 = resentativeadministrationinternational
+l 334.25 = 258.43 = communicationestablishmentrepre
+l 346.85 = 262.91 = sentativeadministrationinternational
+l 359.45 = 258.35 = communicationestablishmentrepre
+l 372.17 = 200.02 = sentativeadministration
+l 384.77 = 267.79 = internationalcommunicationestablish
+l 397.49 = 278.47 = mentrepresentativeadministrationinter
+l 410.09 = 271.68 = nationalcommunicationestablishment
+l 422.69 = 262.69 = representativeadministrationinterna
+l 435.41 = 277.97 = tionalcommunicationestablishmentrep
+l 448.03 = 272.71 = resentativeadministrationinternational
+l 460.75 = 258.43 = communicationestablishmentrepre
+l 473.35 = 262.91 = sentativeadministrationinternational
+l 485.95 = 258.35 = communicationestablishmentrepre
+l 498.67 = 262.91 = sentativeadministrationinternational
+l 511.27 = 258.35 = communicationestablishmentrepre
+l 523.99 = 200.02 = sentativeadministration
+l 536.59 = 267.79 = internationalcommunicationestablish
+l 549.31 = 278.47 = mentrepresentativeadministrationinter
+l 561.91 = 271.68 = nationalcommunicationestablishment
+l 574.51 = 262.69 = representativeadministrationinterna
+l 587.23 = 277.97 = tionalcommunicationestablishmentrep
+l 599.83 = 209.71 = resentativeadministration
+l 612.55 = 267.79 = internationalcommunicationestablish
+l 625.18 = 278.47 = mentrepresentativeadministrationinter
+l 637.78 = 271.68 = nationalcommunicationestablishment
+l 650.5 = 262.69 = representativeadministrationinterna
+l 663.1 = 277.97 = tionalcommunicationestablishmentrep
+l 675.82 = 272.71 = resentativeadministrationinternational
+l 688.42 = 258.43 = communicationestablishmentrepre
+l 701.02 = 200.02 = sentativeadministration
+l 713.74 = 267.79 = internationalcommunicationestablish
+l 726.34 = 278.47 = mentrepresentativeadministrationinter
+l 739.06 = 271.68 = nationalcommunicationestablishment
+l 751.66 = 266.36 = representativeadministrationinterna-
+page 595.32 841.92
+l 81.12 = 277.97 = tionalcommunicationestablishmentrep
+l 93.86 = 272.71 = resentativeadministrationinternational
+l 106.46 = 258.35 = communicationestablishmentrepre
+l 119.18 = 262.91 = sentativeadministrationinternational
+l 131.78 = 258.35 = communicationestablishmentrepre
+l 144.38 = 200.02 = sentativeadministration
+@+ 9 7
+l 245.66 = 262.91 = sentativeadministrationinternational
+l 258.26 = 258.35 = communicationestablishmentrepre
+l 271.01 = 262.91 = sentativeadministrationinternational
+l 283.61 = 258.35 = communicationestablishmentrepre
+l 296.21 = 200.02 = sentativeadministration
+l 308.93 = 267.79 = internationalcommunicationestablish
+l 321.53 = 278.47 = mentrepresentativeadministrationinter
+l 334.25 = 271.68 = nationalcommunicationestablishment
+l 346.85 = 262.69 = representativeadministrationinterna
+l 359.45 = 277.97 = tionalcommunicationestablishmentrep
+l 372.17 = 209.71 = resentativeadministration
+@+ 27 7
+l 473.35 = 200.02 = sentativeadministration
+l 485.95 = 267.79 = internationalcommunicationestablish
+l 498.67 = 278.47 = mentrepresentativeadministrationinter
+l 511.27 = 271.68 = nationalcommunicationestablishment
+l 523.99 = 262.69 = representativeadministrationinterna
+l 536.59 = 277.97 = tionalcommunicationestablishmentrep
+l 549.31 = 272.71 = resentativeadministrationinternational
+l 561.91 = 258.43 = communicationestablishmentrepre
+l 574.51 = 262.91 = sentativeadministrationinternational
+l 587.23 = 258.35 = communicationestablishmentrepre
+l 599.83 = 200.02 = sentativeadministration
+@+ 45 7
+l 701.02 = 262.91 = sentativeadministrationinternational
+l 713.74 = 258.35 = communicationestablishmentrepre
+l 726.34 = 262.91 = sentativeadministrationinternational
+l 739.06 = 258.35 = communicationestablishmentrepre
+l 751.66 = 200.02 = sentativeadministration
+page 595.32 841.92
+l 81.12 = 267.79 = internationalcommunicationestablish
+@+ 4 110
+@+ 4 220
+@+ 334 108
+
+=== tr-legacy-fx
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-check-font
+@@ 7 101
+<w:outline/>
+<w:sz w:val="22"/>
+@@ 109 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 115 46
+<w:emboss/>
+@@ 163 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 169 47
+<w:imprint/>
+<w:sz w:val="22"/>
+@@ 217 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 223 47
+<w:shadow/>
+<w:sz w:val="22"/>
+@@ 271 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 277 47
+<w:outline/>
+<w:color w:val="FF0000"/>
+<w:sz w:val="22"/>
+@@ 325 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 331 47
+<w:emboss/>
+<w:color w:val="FF0000"/>
+<w:sz w:val="22"/>
+@@ 379 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 385 46
+<w:outline/>
+<w:shadow/>
+@@ 433 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 439 47
+<w:outline/>
+<w:sz w:val="48"/>
+@@ 487 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 493 47
+<w:emboss/>
+<w:sz w:val="48"/>
+@@ 541 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 547 47
+<w:imprint/>
+<w:sz w:val="48"/>
+@@ 595 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 601 47
+<w:shadow/>
+<w:sz w:val="48"/>
+@@ 649 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 655 47
+<w:outline/>
+<w:color w:val="FF0000"/>
+<w:sz w:val="48"/>
+@@ 703 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 709 47
+<w:emboss/>
+<w:color w:val="FF0000"/>
+<w:sz w:val="48"/>
+@@ 757 1
+<w:t xml:space="preserve">Effects of text</w:t>
+@@ 763 47
+<w:outline/>
+<w:shadow/>
+<w:sz w:val="48"/>
+@@ 811 1
+<w:t xml:space="preserve">Effects of text</w:t>
+--- !office
+look
+page 595.32 841.92
+l 93.86 85.1 151.69 11.04 Effectsoftext #999999
+l 106.46 = = = Effectsoftext #999999
+l 119.18 = = = Effectsoftext
+l 144.38 = = = Effectsoftext #999999
+l 157.58 85.58 152.17 = Effectsoftext #C0C0C0
+l 209.54 85.1 230.35 24 Effectsoftext #999999
+l 237.14 = = = Effectsoftext #999999
+l 264.77 = = = Effectsoftext
+l 319.97 = = = Effectsoftext #999999
+l 348.53 86.06 231.31 = Effectsoftext #C0C0C0
+o path 85.8 73.06 91.96 81.26 /000000
+o path 92.4 72.94 96.06 = =
+o path 95.52 = 99.18 = =
+o path 98.88 75.1 104.56 81.38 =
+o path 105.12 = 110.34 = =
+o path 110.16 73.07 113.34 = =
+o path 113.5 75.05 118.48 = =
+o path 122.16 75.1 127.84 = =
+o path 127.92 72.94 131.59 81.26 =
+o path 134.04 73.07 137.22 81.38 =
+o path 137.4 75.1 143.08 = =
+o path 143.23 75.22 148.97 81.31 =
+o path 148.68 73.07 151.86 81.38 =
+o path 85.8 123.72 91.96 131.92 /FF0000
+o path 92.4 123.6 96.06 = =
+o path 95.52 = 99.18 = =
+o path 98.88 125.76 104.56 132.04 =
+o path 105.12 = 110.34 = =
+o path 110.16 123.87 113.34 = =
+o path 113.5 125.76 118.48 = =
+o path 122.16 = 127.84 = =
+o path 127.92 123.6 131.59 131.92 =
+o path 134.04 123.87 137.22 132.04 =
+o path 137.4 125.76 143.08 = =
+o path 143.23 125.88 148.98 131.97 =
+o path 148.68 123.87 151.86 132.04 =
+o path 85.8 149.04 91.96 157.24 FFFFFF/000000
+o path 92.4 148.92 96.06 = =
+o path 95.52 = 99.18 = =
+o path 98.88 151.08 104.56 157.36 =
+o path 105.12 = 110.34 = =
+o path 110.16 149.19 113.34 = =
+o path 113.5 151.08 118.48 = =
+o path 122.16 = 127.84 = =
+o path 127.92 148.92 131.59 157.24 =
+o path 134.04 149.19 137.22 157.36 =
+o path 137.4 151.08 143.08 = =
+o path 143.23 151.2 148.97 157.29 =
+o path 148.68 149.19 151.86 157.36 =
+o path 86.88 164.64 100 182.08 /000000
+o path 101.16 164.28 108.66 = =
+o path 107.88 = 115.38 = =
+o path 115.2 169.08 127 182.32 =
+o path 128.64 = 139.74 = =
+o path 140.04 164.89 146.46 182.2 =
+o path 147.1 169.08 157.72 182.32 =
+o path 165.96 = 177.88 = =
+o path 178.68 164.28 186.21 182.08 =
+o path 192.15 164.89 198.57 182.2 =
+o path 199.23 169.08 211.03 182.32 =
+o path 211.77 169.27 223.88 182.14 =
+o path 224.07 164.89 230.49 182.2 =
+o path 86.88 275.07 100 292.51 /FF0000
+o path 101.16 274.71 108.66 = =
+o path 107.88 = 115.38 = =
+o path 115.2 279.51 127 292.75 =
+o path 128.64 = 139.74 = =
+o path 140.04 275.32 146.46 292.63 =
+o path 147.1 279.51 157.72 292.75 =
+o path 165.96 = 177.88 = =
+o path 178.68 274.71 186.21 292.51 =
+o path 192.15 275.32 198.57 292.63 =
+o path 199.23 279.51 211.03 292.75 =
+o path 211.77 279.7 223.88 292.57 =
+o path 224.07 275.32 230.49 292.63 =
+o path 86.88 330.27 100 347.71 FFFFFF/000000
+o path 101.16 329.91 108.66 = =
+o path 107.88 = 115.38 = =
+o path 115.2 334.71 127 347.95 =
+o path 128.64 = 139.74 = =
+o path 140.04 330.52 146.46 347.83 =
+o path 147.1 334.71 157.72 347.95 =
+o path 165.96 = 177.88 = =
+o path 178.68 329.91 186.21 347.71 =
+o path 192.15 330.52 198.57 347.83 =
+o path 199.23 334.71 211.03 347.95 =
+o path 211.77 334.9 223.88 347.77 =
+o path 224.07 330.52 230.49 347.83 =
+
+=== tr-lines-c12
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml < tr-align-fonts
+@@ 4 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="12"/>
+--- word/document.xml < tr-bar
+@@ 6 4
+<w:spacing w:beforeLines="100"/>
+@@ 12 1
+<w:t xml:space="preserve">para 0</w:t>
+@@ 17 4
+<w:spacing w:afterLines="100"/>
+@@ 23 1
+<w:t xml:space="preserve">para 1</w:t>
+@@ 28 3
+<w:spacing w:beforeLines="100" w:before="100"/>
+@@ 33 4
+<w:t xml:space="preserve">para 2</w:t>
+@@ 41 3
+<w:spacing w:beforeLines="100" w:before="600"/>
+@@ 45 0
+<w:r>
+<w:t xml:space="preserve">para 3</w:t>
+</w:r>
+@@ 48 3
+<w:spacing w:beforeLines="0" w:before="200"/>
+@@ 53 4
+<w:t xml:space="preserve">para 4</w:t>
+@@ 61 4
+<w:spacing w:beforeLines="50" w:afterLines="150" w:line="360" w:lineRule="auto"/>
+@@ 67 1
+<w:t xml:space="preserve">para 5</w:t>
+@+ 57 4
+<w:spacing w:beforeLines="100" w:beforeAutospacing="1"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">para 6</w:t>
+--- !office
+look
+page 595.32 841.92
+l 93.14 85.1 115.87 11.04 para0
+l 105.86 = 114.38 = para1
+l 130.46 = 115.82 = para2
+l 155.18 = 115.91 = para3
+l 177.86 = 115.87 = para4
+l 196.46 = 115.96 = para5
+l 233.42 = 115.89 = para6
+l 246.02 = 102.69 = end
+
+=== tr-lines-grid
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-lines-c12
+@@ 68 0
+<w:docGrid w:type="lines" w:linePitch="312"/>
+--- !office
+look
+page 595.32 841.92
+l 98.3 85.1 115.87 11.04 para0
+l 113.9 = 114.38 = para1
+l 145.1 = 115.82 = para2
+l 176.3 = 115.91 = para3
+l 201.86 = 115.87 = para4
+l 229.22 = 115.96 = para5
+l 272.21 = 115.89 = para6
+l 287.81 = 102.69 = end
+
+=== tr-lines-nogrid
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml = tr-lines-c12
+--- !office = tr-lines-c12
+
+=== tr-lines-pitch
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-lines-grid
+@@ 68 1
+<w:docGrid w:linePitch="360"/>
+--- !office = tr-lines-c12
+
+=== tr-nopprd-c12
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml < tr-align-fonts
+@@ 11 1
+--- word/settings.xml = tr-lines-c12
+--- word/document.xml < tr-bdr-wrap
+@@ 6 74
+<w:t xml:space="preserve">paragraph 0</w:t>
+@@ 84 4
+<w:t xml:space="preserve">paragraph 1</w:t>
+@@ 92 1
+<w:t xml:space="preserve">paragraph 2</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 143.97 11.04 paragraph0
+l 103.94 = 142.48 = paragraph1
+l 126.62 = 143.91 = paragraph2
+
+=== tr-nopprd-style
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml < tr-nopprd-c12
+@@ 15 0
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="S">
+<w:name w:val="S"/>
+<w:basedOn w:val="Normal"/>
+<w:pPr>
+<w:spacing w:after="60"/>
+</w:pPr>
+</w:style>
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-lines-c12
+@@ 6 33
+<w:pStyle w:val="S"/>
+@@ 41 1
+<w:t xml:space="preserve">styled</w:t>
+@@ 46 1
+<w:pStyle w:val="S"/>
+@@ 49 1
+<w:t xml:space="preserve">styled</w:t>
+@@ 54 1
+<w:spacing w:after="0"/>
+@@ 57 1
+<w:t xml:space="preserve">direct</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 113.13 11.04 styled
+l 98.9 = = = styled
+l 116.54 = 111.99 = direct
+l 131.3 = 102.69 = end
+
+=== tr-nopprd-wrap
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-nopprd-c12
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-bdr-wrap
+@@ 6 6
+@@ 13 75
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 497.14 11.04 Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrown
+l 95.9 = 506.5 = foxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 110.66 = 236.44 = lazydogandrunsawayfromit.
+l 133.22 = 102.69 = end
+
+=== tr-nopprd
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-nopprd-c12
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml = tr-nopprd-c12
+--- !office = tr-nopprd-c12
+
+=== tr-page-breaks
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-check-size
+@@ 6 212
+<w:t xml:space="preserve">a </w:t>
+@@ 219 2
+@@ 222 11
+<w:fldChar w:fldCharType="begin"/>
+@@ 235 1
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+@@ 241 25
+<w:t xml:space="preserve">0</w:t>
+@@ 271 25
+<w:br w:type="page"/>
+@@ 298 1
+<w:t xml:space="preserve">b </w:t>
+@@ 300 2
+@@ 303 11
+<w:fldChar w:fldCharType="begin"/>
+@@ 316 1
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+@@ 322 25
+<w:t xml:space="preserve">0</w:t>
+@@ 352 25
+<w:br w:type="page"/>
+@@ 379 1
+<w:t xml:space="preserve">c </w:t>
+@@ 381 2
+@@ 384 11
+<w:fldChar w:fldCharType="begin"/>
+@@ 397 1
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+@@ 403 25
+<w:t xml:space="preserve">0</w:t>
+@@ 433 1
+<w:t xml:space="preserve"> </w:t>
+@@ 435 2
+@@ 438 11
+<w:fldChar w:fldCharType="begin"/>
+@@ 451 1
+<w:instrText xml:space="preserve"> SECTIONPAGES </w:instrText>
+@@ 457 25
+<w:t xml:space="preserve">0</w:t>
+@@ 485 3
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 98.46 11.04 a1
+page 595.32 841.92
+l = = 99.9 = b2
+page 595.32 841.92
+l = = 108.62 = c33
+
+=== tr-page-over
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="begin"/>
+</w:r>
+<w:r>
+<w:instrText xml:space="preserve"> PAGE </w:instrText>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">0</w:t>
+</w:r>
+<w:r>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+@+ 10 18
+@+ 28 18
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">last </w:t>
+@+ 48 17
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 497.14 11.04 Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrown
+l 93.86 = 506.5 = foxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 106.46 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 119.18 = 501.04 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 131.78 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 144.38 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 157.1 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 169.7 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 182.42 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 195.02 = 488.95 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 207.62 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 220.34 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 232.94 = 493.49 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 245.66 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 258.26 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 271.01 = 501.11 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 283.61 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 296.21 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 308.93 = 503.51 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 321.53 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 334.25 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 346.85 = 489 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 359.45 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 372.17 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 384.77 = 493.58 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 397.49 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 410.09 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 422.69 = 501.15 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 435.41 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 448.03 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 460.75 = 503.55 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 473.35 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 485.95 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 498.67 = 489.08 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 511.27 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 523.99 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 536.59 = 493.63 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 549.31 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 561.91 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 574.51 = 478.65 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.
+l 587.23 = 497.14 = Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrown
+l 599.83 = 506.5 = foxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 612.55 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 625.18 = 501.04 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 637.78 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 650.5 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 663.1 = 509.64 = lazydogandrunsawayfromit.1Thequickbrownfoxjumpsoverthelazydogandruns
+l 675.82 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 688.42 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 701.02 = 489.01 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 713.74 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 726.34 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 739.06 = 499.78 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.1Thequickbrownfox
+l 751.66 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 764.26 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+page 595.32 841.92
+l 81.12 = 501.05 = awayfromit.Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.The
+l 93.86 = 493.46 = quickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 106.46 = 488.93 = jumpsoverthelazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthe
+l 119.18 = 503.44 = lazydogandrunsawayfromit.Thequickbrownfoxjumpsoverthelazydogandruns
+l 131.78 = 156.17 = awayfromit.2
+l 144.38 = 110.93 = last2
+
+=== tr-ref-format
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml < tr-nopprd-style
+@@ 11 0
+<w:pPrDefault/>
+@@ 15 2
+<w:style w:type="character" w:customStyle="1" w:styleId="C">
+<w:name w:val="C"/>
+<w:rPr>
+<w:b/>
+<w:color w:val="0070C0"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:customStyle="1" w:styleId="H">
+<w:name w:val="H"/>
+@@ 18 3
+<w:rPr>
+<w:b/>
+<w:sz w:val="36"/>
+</w:rPr>
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-page-over
+@@ 6 1
+<w:t xml:space="preserve">source </w:t>
+@@ 8 0
+<w:bookmarkStart w:id="1" w:name="one"/>
+<w:r>
+<w:t xml:space="preserve">plain </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">bold </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:color w:val="FF0000"/>
+<w:sz w:val="32"/>
+</w:rPr>
+<w:t xml:space="preserve">red</w:t>
+</w:r>
+<w:bookmarkEnd w:id="1"/>
+@@ 10 0
+<w:bookmarkStart w:id="2" w:name="styled"/>
+@@ 11 1
+<w:rPr>
+<w:rStyle w:val="C"/>
+</w:rPr>
+<w:t xml:space="preserve">character style</w:t>
+@@ 13 0
+<w:bookmarkEnd w:id="2"/>
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="H"/>
+</w:pPr>
+<w:bookmarkStart w:id="3" w:name="heading"/>
+@@ 14 0
+<w:t xml:space="preserve">of a paragraph style</w:t>
+</w:r>
+<w:bookmarkEnd w:id="3"/>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">REF </w:t>
+</w:r>
+<w:r>
+@@ 17 1
+<w:instrText xml:space="preserve"> REF one </w:instrText>
+@@ 23 1
+<w:t xml:space="preserve">cached</w:t>
+@@ 29 1
+<w:t xml:space="preserve"> end</w:t>
+@@ 31 0
+</w:p>
+<w:p>
+@@ 32 0
+<w:t xml:space="preserve">REF </w:t>
+</w:r>
+<w:r>
+@@ 35 1
+<w:instrText xml:space="preserve"> REF one \\* MERGEFORMAT </w:instrText>
+@@ 41 1
+<w:t xml:space="preserve">cached</w:t>
+@@ 47 1
+<w:t xml:space="preserve"> end</w:t>
+@@ 49 0
+</w:p>
+<w:p>
+@@ 50 0
+<w:t xml:space="preserve">REF </w:t>
+</w:r>
+<w:r>
+@@ 53 1
+<w:instrText xml:space="preserve"> REF one \\* CHARFORMAT </w:instrText>
+@@ 59 1
+<w:t xml:space="preserve">cached</w:t>
+@@ 64 0
+<w:r>
+<w:t xml:space="preserve"> end</w:t>
+</w:r>
+@@ 67 1
+<w:t xml:space="preserve">REF </w:t>
+@@ 73 1
+<w:instrText xml:space="preserve"> REF styled </w:instrText>
+@@ 79 1
+<w:t xml:space="preserve">cached</w:t>
+@@ 82 0
+@+ 44 3
+<w:t xml:space="preserve"> end</w:t>
+@+ 63 4
+<w:t xml:space="preserve">REF </w:t>
+@+ 68 5
+<w:instrText xml:space="preserve"> REF heading </w:instrText>
+@+ 74 5
+<w:t xml:space="preserve">cached</w:t>
+@+ 42 5
+<w:t xml:space="preserve"> end</w:t>
+@+ 63 4
+<w:t xml:space="preserve">REF </w:t>
+@+ 68 5
+<w:instrText xml:space="preserve"> REF one \\* Upper </w:instrText>
+@+ 74 5
+<w:t xml:space="preserve">cached</w:t>
+@+ 42 5
+<w:t xml:space="preserve"> end</w:t>
+@+ 63 4
+<w:t xml:space="preserve">italic field </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:i/>
+</w:rPr>
+@+ 70 3
+<w:rPr>
+<w:i/>
+</w:rPr>
+<w:instrText xml:space="preserve"> REF one </w:instrText>
+</w:r>
+<w:r>
+<w:rPr>
+<w:i/>
+</w:rPr>
+@+ 76 3
+<w:rPr>
+<w:i/>
+</w:rPr>
+<w:t xml:space="preserve">cached</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:i/>
+</w:rPr>
+--- !office
+look
+page 595.32 841.92
+l 85.82 85.1 195.81 15.96 sourceplainboldred 11,4b,#FF0000
+l 99.62 = 162.46 11.04 characterstyle b#0070C0
+l 118.7 = 255.44 18 ofaparagraphstyle b
+l 137.66 = 206.63 15.96 REFplainboldredend 8,4b,3#FF0000
+l 156.02 = = = REFplainboldredend 8,4b,3#FF0000
+l 169.7 = 197 11.04 REFplainboldredend
+l 182.42 = 208.44 = REFcharacterstyleend 3,14b#0070C0
+l 195.02 = 228.11 = REFofaparagraphstyleend
+l 212.3 = 233.75 15.96 REFPLAINBOLDREDend 8,4b,3#FF0000
+l 230.78 = 207.94 = italicfieldplainboldred 16,4b,#FF0000
+
+=== tr-space
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-bdr-width
+@@ 6 1
+<w:t> lead</w:t>
+@@ 9 4
+<w:t>mid </w:t>
+@@ 15 1
+<w:t> both </w:t>
+@@ 18 1
+<w:t>end</w:t>
+@@ 23 7
+<w:t>a</w:t>
+@@ 32 1
+<w:t>   </w:t>
+@@ 35 1
+<w:t>b</w:t>
+@@ 40 10
+<w:t>one\n
+two</w:t>
+@@ 52 1
+<w:t>	three</w:t>
+@@ 57 10
+<w:t>no&#160;break&#160;</w:t>
+@@ 69 1
+<w:t>x</w:t>
+@@ 72 10
+<w:p xml:space="preserve">
+@@ 83 1
+<w:t> kept </w:t>
+@@ 86 1
+<w:t>x</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 162.7 11.04 leadmidbothend
+l 93.86 = 96.91 = ab
+l 106.46 = 148.39 = onetwothree
+l 119.18 = 136.5 = nobreakx
+l 131.78 = 111.42 = keptx
+
+=== tr-strike-mix
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-bdr-wrap
+@@ 6 3
+@@ 10 1
+<w:strike/>
+@@ 12 4
+<w:t xml:space="preserve">small </w:t>
+@@ 17 2
+@@ 21 1
+<w:strike/>
+<w:sz w:val="48"/>
+@@ 23 1
+<w:t xml:space="preserve">big </w:t>
+@@ 27 2
+<w:strike/>
+<w:color w:val="FF0000"/>
+@@ 30 1
+<w:t xml:space="preserve">red </w:t>
+@@ 34 1
+<w:strike/>
+<w:vertAlign w:val="superscript"/>
+@@ 36 1
+<w:t xml:space="preserve">sup</w:t>
+@@ 40 1
+<w:strike/>
+<w:position w:val="12"/>
+@@ 42 1
+<w:t xml:space="preserve"> up</w:t>
+@@ 48 1
+<w:dstrike/>
+@@ 54 1
+<w:dstrike/>
+@@ 57 1
+<w:t xml:space="preserve">big </w:t>
+@@ 61 1
+<w:dstrike/>
+<w:vertAlign w:val="subscript"/>
+@@ 63 1
+<w:t xml:space="preserve">sub</w:t>
+@@ 69 2
+<w:strike/>
+<w:smallCaps/>
+@@ 72 1
+<w:t xml:space="preserve">caps </w:t>
+@@ 76 2
+<w:strike/>
+<w:b/>
+@@ 79 1
+<w:t xml:space="preserve">Bold</w:t>
+@@ 81 2
+@@ 85 1
+<w:strike/>
+<w:i/>
+@@ 87 6
+<w:t xml:space="preserve">Italic</w:t>
+--- !office
+look
+page 595.32 841.92
+l 93.38 85.1 167.73 24 smallbigred 8,#FF0000
+l 89.42 171.62 197.75 11.04 supup
+l 120.98 85.1 163.45 24 smallbigsub
+l 136.34 = 159.37 11.04 CAPSBoldItalic 4,4b,i
+o path 85.1 90.5 113.9 91.1
+o path 113.9 87.14 152.54 88.34
+o path 152.54 90.5 171.62 91.1 FF0000
+o path 171.62 87.62 182.78 87.98
+o path 182.78 84.5 198.04 85.1
+o path 85.1 118.7 113.9 119.3
+o path = 117.5 = 118.1
+o path 113.9 115.94 152.54 117.14
+o path = 113.54 = 114.74
+o path 152.54 120.5 163.82 120.86
+o path = 119.78 = 120.14
+o path 85.1 133.46 159.14 134.06
+
+=== tr-strike
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Arial 16 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/>
+<w:strike/>
+<w:sz w:val="16"/>
+</w:rPr>
+<w:t xml:space="preserve">struck</w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> </w:t>
+@+ 7 4
+<w:dstrike/>
+@+ 12 2
+<w:t xml:space="preserve">and twice</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Arial 22 </w:t>
+@+ 7 5
+<w:sz w:val="22"/>
+@+ 13 10
+@+ 36 2
+@+ 25 5
+<w:t xml:space="preserve">Arial 40 </w:t>
+@+ 31 5
+<w:sz w:val="40"/>
+@+ 37 10
+@+ 60 2
+@+ 49 5
+<w:t xml:space="preserve">Arial 72 </w:t>
+@+ 55 5
+<w:sz w:val="72"/>
+@+ 61 10
+@+ 84 2
+@+ 73 5
+<w:t xml:space="preserve">Calibri 16 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>
+@+ 11 10
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>
+@+ 22 8
+<w:t xml:space="preserve">Calibri 22 </w:t>
+@+ 103 5
+@+ 36 9
+@+ 117 2
+@+ 47 7
+<w:t xml:space="preserve">Calibri 40 </w:t>
+@+ 127 5
+@+ 60 9
+@+ 141 2
+@+ 71 7
+<w:t xml:space="preserve">Calibri 72 </w:t>
+@+ 151 5
+@+ 84 9
+@+ 165 2
+@+ 95 7
+<w:t xml:space="preserve">Times New Roman 16 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+@+ 107 10
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>
+@+ 118 8
+<w:t xml:space="preserve">Times New Roman 22 </w:t>
+@+ 199 5
+@+ 132 9
+@+ 213 2
+@+ 143 7
+<w:t xml:space="preserve">Times New Roman 40 </w:t>
+@+ 223 5
+@+ 156 9
+@+ 237 2
+@+ 167 7
+<w:t xml:space="preserve">Times New Roman 72 </w:t>
+@+ 247 5
+@+ 180 9
+@+ 261 2
+@+ 191 7
+<w:t xml:space="preserve">Courier New 16 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New" w:eastAsia="Courier New"/>
+@+ 203 10
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New" w:eastAsia="Courier New"/>
+@+ 214 8
+<w:t xml:space="preserve">Courier New 22 </w:t>
+@+ 295 5
+@+ 228 9
+@+ 309 2
+@+ 239 7
+<w:t xml:space="preserve">Courier New 40 </w:t>
+@+ 319 5
+@+ 252 9
+@+ 333 2
+@+ 263 7
+<w:t xml:space="preserve">Courier New 72 </w:t>
+@+ 343 5
+@+ 276 9
+@+ 357 2
+@+ 287 7
+<w:t xml:space="preserve">Cambria 16 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria" w:eastAsia="Cambria"/>
+@+ 299 10
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria" w:eastAsia="Cambria"/>
+@+ 310 8
+<w:t xml:space="preserve">Cambria 22 </w:t>
+@+ 391 5
+@+ 324 9
+@+ 405 2
+@+ 335 7
+<w:t xml:space="preserve">Cambria 40 </w:t>
+@+ 415 5
+@+ 348 9
+@+ 429 2
+@+ 359 7
+<w:t xml:space="preserve">Cambria 72 </w:t>
+@+ 439 5
+@+ 372 9
+@+ 453 2
+@+ 383 5
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 183.41 11.04 Arial16struckandtwice
+l 93.86 = 203.93 = Arial22struckandtwice
+l 114.98 = 265.69 20.04 Arial40struckandtwice
+l 152.9 = 375.16 36 Arial72struckandtwice
+l 170.9 = 188.67 11.04 Calibri16struckandtwice
+l 183.62 = 207.9 = Calibri22struckandtwice
+l 205.58 = 265.55 20.04 Calibri40struckandtwice
+l 245.42 = 367.77 36 Calibri72struckandtwice
+l 265.37 = 250.33 11.04 TimesNewRoman16struckandtwice
+l 277.97 = 269.1 = TimesNewRoman22struckandtwice
+l 299.09 = 325.7 20.04 TimesNewRoman40struckandtwice
+l 337.01 = 426 36 TimesNewRoman72struckandtwice
+l 355.13 = 239.09 11.04 CourierNew16struckandtwice
+l 367.73 = 265.86 = CourierNew22struckandtwice
+l 387.77 = 346.17 20.04 CourierNew40struckandtwice
+l 423.77 = 488.92 36 CourierNew72struckandtwice
+l 444.91 = 202.56 11.04 Cambria16struckandtwice
+l 457.63 = 222.98 = Cambria22struckandtwice
+l 479.11 = 284.11 20.04 Cambria40struckandtwice
+l 517.75 = 392.89 36 Cambria72struckandtwice
+o path 125.54 79.08 146.9 79.44
+o path 150.02 79.44 183.62 79.8
+o path = 78.72 = 79.08
+o path 125.54 90.98 154.82 91.58
+o path 157.94 91.58 204.4 92.18
+o path = 90.38 = 90.98
+o path 125.54 109.82 178.82 110.78
+o path 181.94 110.78 266.44 111.74
+o path = 108.86 = 109.82
+o path 125.54 143.54 221.44 145.34
+o path 224.57 145.34 376.63 147.14
+o path = 141.74 = 143.54
+o path 134.66 168.86 154.34 169.34
+o path 157.46 169.34 189.16 169.82
+o path = 168.38 = 168.86
+o path 134.66 180.86 161.9 181.58
+o path 165.02 181.58 208.48 182.3
+o path = 180.14 = 180.86
+o path 134.66 200.54 184.22 201.86
+o path 187.37 201.86 266.45 203.18
+o path = 199.22 = 200.54
+o path 134.66 236.42 223.84 238.82
+o path 226.97 238.82 369.43 241.22
+o path = 234.02 = 236.42
+o path 197.09 263.33 216.65 263.69
+o path 219.65 263.69 250.49 264.05
+o path = 262.97 = 263.33
+o path 197.09 275.09 223.85 275.69
+o path 226.97 275.69 269.33 276.29
+o path = 274.49 = 275.09
+o path 197.09 293.93 245.93 294.89
+o path 249.05 294.89 326.11 295.85
+o path = 292.97 = 293.93
+o path 196.97 327.65 284.93 329.45
+o path 288.05 329.45 427.03 331.25
+o path = 325.85 = 327.65
+o path 164.66 353.09 193.48 353.45
+o path 196.61 353.45 239.69 353.81
+o path = 352.73 = 353.09
+o path 164.66 364.85 204.28 365.45
+o path 207.29 365.45 266.69 366.05
+o path = 364.25 = 364.85
+o path 164.66 382.61 236.56 383.57
+o path 239.69 383.57 347.71 384.53
+o path = 381.65 = 382.61
+o path 164.66 414.41 294.16 416.21
+o path 297.29 416.21 491.74 418.01
+o path = 412.61 = 414.41
+o path 145.1 442.87 166.7 443.23
+o path 169.7 443.23 202.84 443.59
+o path = 442.51 = 442.87
+o path 145.1 454.87 174.74 455.47
+o path 177.86 455.47 223.36 456.07
+o path = 454.27 = 454.87
+o path 145.1 474.07 199.12 475.03
+o path 202.13 475.03 284.93 475.99
+o path = 473.11 = 474.07
+o path 145.1 508.75 242.2 510.55
+o path 245.33 510.55 394.39 512.35
+o path = 506.95 = 508.75
+
+=== tr-nodefaults-c12
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml < tr-nopprd-c12
+@@ 3 9
+--- word/settings.xml = tr-lines-c12
+--- word/document.xml < tr-check-font
+@@ 5 39
+<w:pPr>
+@@ 46 1
+@@ 48 2
+</w:pPr>
+@@ 53 1
+@@ 55 1
+<w:t xml:space="preserve">paragraph 0</w:t>
+@@ 59 39
+<w:pPr>
+@@ 100 1
+@@ 102 2
+</w:pPr>
+@@ 107 1
+@@ 109 1
+<w:t xml:space="preserve">paragraph 1</w:t>
+@@ 113 39
+<w:pPr>
+@@ 154 1
+@@ 156 2
+</w:pPr>
+@@ 161 1
+@@ 163 1
+<w:t xml:space="preserve">paragraph 2</w:t>
+@@ 167 39
+<w:pPr>
+@@ 208 1
+@@ 210 2
+</w:pPr>
+@@ 215 1
+@@ 217 1
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. The quick brown fox jumps over the lazy dog and runs away from it. </w:t>
+@@ 221 39
+<w:pPr>
+@@ 262 1
+@@ 264 2
+</w:pPr>
+@@ 269 1
+@@ 271 541
+<w:t xml:space="preserve">end</w:t>
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 149.22 12 paragraph0
+l 106.1 = 147.6 = paragraph1
+l 130.1 = 149.16 = paragraph2
+l 154.1 = 498.89 = Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequick
+l 170.06 = 498.97 = brownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 186.02 = 332.11 = jumpsoverthelazydogandrunsawayfromit.
+l 210.02 = 104.35 = end
+
+=== tr-nodefaults-size
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-nodefaults-c12
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-nodefaults-c12
+@@ 13 26
+<w:sz w:val="40"/>
+@@ 40 1
+<w:t xml:space="preserve">AVATAR To We AV</w:t>
+@@ 51 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>
+<w:sz w:val="40"/>
+@@ 53 1
+<w:t xml:space="preserve">office fit</w:t>
+@@ 57 5
+--- !office
+look
+page 595.32 841.92
+l 89.66 85.1 250.35 20.04 AVATARToWeAV
+l 124.58 = 151.56 = officefit
+l 153.02 = 104.35 12 end
+
+=== tr-nodefaults-theme
+--- [Content_Types].xml < tr-align-fonts
+@@ 8 0
+<Override PartName="/word/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels < tr-align-fonts
+@@ 5 0
+<Relationship Id="r9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+--- word/styles.xml = tr-nodefaults-c12
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-nopprd-wrap
+@@ 6 1
+<w:t xml:space="preserve">Theme font of the text without any defaults</w:t>
+@+ 7 4
+<w:t xml:space="preserve">AVATAR To We AV</w:t>
+--- word/theme/theme1.xml < @theme1.xml-2
+@@ 1 2
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="T">
+@@ 4 1
+<a:clrScheme name="T">
+@@ 6 1
+<a:srgbClr val="000000"/>
+@@ 9 1
+<a:srgbClr val="FFFFFF"/>
+@@ 12 1
+<a:srgbClr val="44546A"/>
+@@ 15 1
+<a:srgbClr val="E7E6E6"/>
+@@ 18 1
+<a:srgbClr val="4472C4"/>
+@@ 21 1
+<a:srgbClr val="ED7D31"/>
+@@ 24 1
+<a:srgbClr val="A5A5A5"/>
+@@ 27 1
+<a:srgbClr val="FFC000"/>
+@@ 30 1
+<a:srgbClr val="5B9BD5"/>
+@@ 33 1
+<a:srgbClr val="70AD47"/>
+@@ 36 1
+<a:srgbClr val="0563C1"/>
+@@ 39 1
+<a:srgbClr val="954F72"/>
+@@ 42 1
+<a:fontScheme name="T">
+@@ 44 1
+<a:latin typeface="Cambria"/>
+@@ 47 47
+@@ 96 1
+<a:latin typeface="Calibri"/>
+@@ 99 47
+@@ 148 1
+<a:fmtScheme name="T">
+@@ 153 52
+@+ 247 4
+@+ 248 2
+@@ 207 1
+<a:ln w="6350">
+@@ 211 2
+@@ 214 1
+<a:ln w="6350">
+@@ 218 2
+@@ 221 1
+<a:ln w="6350">
+@@ 225 2
+@@ 237 7
+<a:effectLst/>
+@@ 251 4
+<a:schemeClr val="phClr"/>
+@@ 256 27
+@+ 247 3
+@@ 286 27
+--- !office
+look
+page 595.32 841.92
+l 82.2 85.1 296.99 12 Themefontofthetextwithoutanydefaults
+l 107.18 = 170.65 = AVATARToWeAV
+l 132.26 = 102.86 = end
+
+=== tr-nodefaults
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-nodefaults-c12
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml = tr-nodefaults-c12
+--- !office < tr-nodefaults-c12
+@@ 6 1
+l 154.1 = 498.92 = Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequick
+@@ 8 1
+l 186.02 = 332.12 = jumpsoverthelazydogandrunsawayfromit.
+
+=== tr-norprdefault
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml < tr-align-fonts
+@@ 4 7
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml = tr-nodefaults-c12
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 149.22 12 paragraph0
+l 95.9 = 147.6 = paragraph1
+l 109.7 = 149.16 = paragraph2
+l 123.5 = 498.92 = Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequick
+l 137.3 = 498.97 = brownfoxjumpsoverthelazydogandrunsawayfromit.Thequickbrownfox
+l 151.1 = 332.12 = jumpsoverthelazydogandrunsawayfromit.
+l 164.9 = 104.35 = end
+
+=== tr-sub-cambria
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria" w:eastAsia="Cambria"/>
+<w:sz w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">H</w:t>
+</w:r>
+@+ 5 4
+<w:vertAlign w:val="subscript"/>
+</w:rPr>
+<w:t xml:space="preserve">xxxx</w:t>
+@+ 11 5
+@+ 9 3
+</w:p>
+@+ 4 4
+<w:sz w:val="56"/>
+@+ 9 6
+<w:sz w:val="56"/>
+@+ 16 7
+@+ 32 4
+@+ 27 5
+<w:sz w:val="64"/>
+@+ 33 6
+<w:sz w:val="64"/>
+@+ 40 7
+@+ 56 4
+@+ 51 5
+<w:sz w:val="72"/>
+@+ 57 6
+<w:sz w:val="72"/>
+@+ 64 7
+@+ 80 4
+@+ 75 5
+<w:sz w:val="80"/>
+@+ 81 6
+<w:sz w:val="80"/>
+@+ 88 7
+@+ 104 4
+@+ 99 5
+<w:sz w:val="88"/>
+@+ 105 6
+<w:sz w:val="88"/>
+@+ 112 7
+@+ 128 4
+@+ 123 5
+<w:sz w:val="92"/>
+@+ 129 6
+<w:sz w:val="92"/>
+@+ 136 7
+@+ 152 4
+@+ 147 5
+<w:sz w:val="96"/>
+@+ 153 6
+<w:sz w:val="96"/>
+@+ 160 7
+@+ 176 4
+@+ 171 5
+<w:sz w:val="98"/>
+@+ 177 6
+<w:sz w:val="98"/>
+@+ 184 7
+@+ 200 4
+@+ 195 5
+<w:sz w:val="100"/>
+@+ 201 6
+<w:sz w:val="100"/>
+@+ 208 7
+@+ 224 4
+@+ 219 5
+<w:sz w:val="104"/>
+@+ 225 6
+<w:sz w:val="104"/>
+@+ 232 7
+@+ 248 4
+@+ 243 5
+<w:sz w:val="112"/>
+@+ 249 6
+<w:sz w:val="112"/>
+@+ 256 7
+@+ 272 4
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 93.62 85.1 146.47 24 HxxxxH
+l 125.54 = 156.75 27.96 HxxxxH
+l 162.26 = 167.83 32.04 HxxxxH
+l 203.54 = 177.99 36 HxxxxH
+l 249.62 = 188.03 39.96 HxxxxH
+l 300.29 = 198.15 44.04 HxxxxH
+l 353.69 = 203.56 45.96 HxxxxH
+l 409.61 = 208.08 48 HxxxxH
+l 466.87 = 211.32 48.96 HxxxxH
+l 525.31 = 213.68 50.04 HxxxxH
+l 585.79 = 219.11 51.96 HxxxxH
+l 650.5 = 229.35 56.04 HxxxxH
+
+=== tr-shd-bdr
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:pPr>
+<w:pBdr>
+<w:top w:val="single" w:sz="8" w:space="4" w:color="FF0000"/>
+<w:left w:val="single" w:sz="8" w:space="4" w:color="FF0000"/>
+<w:bottom w:val="single" w:sz="8" w:space="4" w:color="FF0000"/>
+<w:right w:val="single" w:sz="8" w:space="4" w:color="FF0000"/>
+</w:pBdr>
+<w:shd w:val="clear" w:color="auto" w:fill="FFE699"/>
+<w:spacing w:before="0" w:after="300"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">boxed</w:t>
+</w:r>
+</w:p>
+@+ 4 8
+<w:shd w:val="clear" w:color="auto" w:fill="C6E0B4"/>
+<w:spacing w:before="300" w:after="300"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">boxed the same</w:t>
+@+ 17 4
+<w:shd w:val="clear" w:color="auto" w:fill="BDD7EE"/>
+@+ 28 3
+<w:t xml:space="preserve">only shaded</w:t>
+@+ 17 5
+<w:bottom w:val="single" w:sz="8" w:space="4" w:color="FF0000"/>
+@+ 11 2
+@+ 37 3
+<w:t xml:space="preserve">bottom border</w:t>
+@+ 17 6
+@+ 26 5
+<w:t xml:space="preserve">top border</w:t>
+@+ 32 8
+<w:t xml:space="preserve">shaded</w:t>
+@+ 17 10
+@+ 70 3
+<w:t xml:space="preserve">boxed, no fill</w:t>
+@+ 74 4
+@+ 48 4
+@+ 73 4
+<w:r>
+<w:t xml:space="preserve">end</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 86.18 85.1 114.35 11.04 boxed
+l 113.78 = 163 = boxedthesame
+l 146.54 = 143.73 = onlyshaded
+l 174.14 = 153.82 = bottomborder
+l 211.82 = 135.48 = topborder
+l 239.42 = 120.45 = shaded
+l 272.21 = 146.16 = boxed,nofill
+l 304.73 = 120.45 = shaded
+l 332.45 = 102.69 = end
+o path 79.7 71.88 515.73 103.46 FFE699
+o path 78.74 70.92 79.7 71.88 FF0000
+o path = = = = =
+o path 79.7 = 515.73 = =
+o path 515.74 = 516.7 = =
+o path = = = = =
+o path 78.74 71.88 79.7 103.46 =
+o path 515.74 = 516.7 = =
+o path 79.7 103.46 515.73 120.14 C6E0B4
+o path 78.74 120.14 79.7 121.1 FF0000
+@+ 14 4
+o path 78.74 103.46 79.7 120.14 =
+o path 515.74 = 516.7 = =
+o path 83.66 136.22 511.77 148.82 BDD7EE
+o path = 163.82 = 180.38 FFE699
+o path = 180.38 = 181.34 FF0000
+o path = 197.54 = 214.1 C6E0B4
+o path = 196.58 = 197.54 FF0000
+o path = 229.1 = 241.82 BDD7EE
+o path 78.74 256.94 79.7 257.9 FF0000
+@+ 22 4
+o path 78.74 278.33 79.7 279.29 =
+@+ 35 4
+o path 78.74 257.91 79.7 278.33 =
+o path 515.74 = 516.7 = =
+o path 83.66 294.41 511.77 307.13 FFE699
+
+=== tr-shd-cell
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml < tr-shd-bdr
+@@ 4 0
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="5000" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+<w:tblCellMar>
+<w:left w:w="108" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="5000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5000" w:type="dxa"/>
+</w:tcPr>
+@@ 6 6
+@@ 16 1
+<w:t xml:space="preserve">cell one</w:t>
+@@ 21 6
+@@ 31 1
+<w:t xml:space="preserve">cell two</w:t>
+@@ 35 4
+@@ 40 1
+<w:t xml:space="preserve">cell end</w:t>
+@@ 43 0
+</w:tc>
+</w:tr>
+</w:tbl>
+@@ 44 7
+@@ 52 1
+<w:t xml:space="preserve">between</w:t>
+@@ 57 5
+@+ 12 2
+@@ 64 1
+<w:t xml:space="preserve">page end</w:t>
+@@ 69 2
+<w:shd w:val="clear" w:color="auto" w:fill="C6E0B4"/>
+<w:spacing w:before="400" w:after="300"/>
+<w:pageBreakBefore/>
+@@ 73 1
+<w:t xml:space="preserve">next page</w:t>
+@@ 78 6
+<w:shd w:val="clear" w:color="auto" w:fill="FFE699"/>
+@@ 85 0
+<w:contextualSpacing/>
+@@ 87 1
+<w:t xml:space="preserve">contextual</w:t>
+@@ 92 1
+<w:shd w:val="clear" w:color="auto" w:fill="C6E0B4"/>
+@@ 94 0
+<w:contextualSpacing/>
+@@ 96 1
+<w:t xml:space="preserve">contextual</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 90.5 127.98 11.04 cellone
+l 108.86 = 126.81 = celltwo
+l 136.46 = 127.64 = cellend
+l 149.18 85.1 126 = between
+l 161.78 = 130.29 = pageend
+o path 89.06 70.8 331.15 98.54 FFE699
+o path = 98.54 = 111.14 C6E0B4
+o path 83.66 151.46 511.77 164.06 FFE699
+page 595.32 841.92
+l 81.24 = 133.16 = nextpage
+l 108.86 = 134.66 = contextual
+l 121.46 = = = contextual
+l 134.18 = 102.69 = end
+o path = 70.92 = 98.54 C6E0B4
+o path = 98.54 = 111.14 FFE699
+o path = 111.14 = 123.86 C6E0B4
+
+=== tr-shd-gap-c12
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-lines-c12
+--- word/document.xml < tr-shd-cell
+@@ 4 17
+@@ 27 1
+<w:t xml:space="preserve">gap after</w:t>
+@@ 33 1
+<w:spacing w:before="400" w:after="300"/>
+@@ 36 1
+<w:t xml:space="preserve">gap before</w:t>
+@@ 40 0
+@+ 62 3
+</w:pPr>
+@@ 41 1
+<w:t xml:space="preserve">same fill</w:t>
+@@ 44 3
+@@ 48 0
+<w:pPr>
+<w:spacing w:before="400" w:after="300"/>
+</w:pPr>
+@@ 49 1
+<w:t xml:space="preserve">plain</w:t>
+@@ 55 1
+<w:spacing w:before="400" w:after="300"/>
+<w:ind w:left="600" w:right="900"/>
+@@ 58 1
+<w:t xml:space="preserve">indented</w:t>
+@@ 65 1
+<w:ind w:left="200" w:right="300"/>
+@@ 68 1
+<w:t xml:space="preserve">less indented</w:t>
+@@ 73 0
+<w:shd w:val="clear" w:color="auto" w:fill="BDD7EE"/>
+<w:spacing w:before="400" w:after="300"/>
+<w:ind w:left="1200" w:right="1500"/>
+</w:pPr>
+<w:r>
+<w:t xml:space="preserve">more indented</w:t>
+@+ 89 4
+<w:t xml:space="preserve">plain</w:t>
+@+ 79 4
+@@ 74 2
+<w:spacing w:before="0" w:after="300"/>
+@@ 78 1
+<w:t xml:space="preserve">two plain gaps</w:t>
+@@ 83 0
+<w:spacing w:before="0" w:after="0"/>
+</w:pPr>
+</w:p>
+<w:p>
+<w:pPr>
+@@ 84 2
+<w:spacing w:before="300" w:after="0"/>
+@@ 88 1
+<w:t xml:space="preserve">after empty</w:t>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 128.79 11.04 gapafter
+l 113.9 = 137.32 = gapbefore
+l 146.54 = 124.68 = samefill
+l 179.18 = 107.53 = plain
+l 211.82 115.1 156.58 = indented
+l 244.46 95.06 159.2 = lessindented
+l 277.13 145.1 214.76 = moreindented
+l 304.73 85.1 107.53 = plain
+l 317.45 = 155.13 = twoplaingaps
+l 372.65 = 140.13 = afterempty
+l 385.37 = 102.69 = end
+o path 83.66 70.8 511.77 98.54 FFE699
+o path = 98.54 = 131.18 C6E0B4
+o path = 131.18 = 148.82 =
+o path 113.66 201.5 466.77 214.1 FFE699
+o path 93.62 234.14 496.77 246.74 C6E0B4
+o path 143.66 266.81 436.75 279.41 BDD7EE
+o path 83.66 307.13 511.77 319.73 FFE699
+o path = 362.33 = 375.05 C6E0B4
+
+=== tr-shd-gap
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml = tr-shd-gap-c12
+--- !office = tr-shd-gap-c12
+
+=== tr-field-en
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml = tr-align-fonts
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">ref Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">five runs </w:t>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">texto Hxg </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="40"/>
+</w:rPr>
+<w:fldChar w:fldCharType="begin"/>
+@+ 15 5
+<w:instrText xml:space="preserve"> MERGEFIELD x </w:instrText>
+@+ 21 5
+<w:fldChar w:fldCharType="separate"/>
+@+ 27 5
+<w:t xml:space="preserve"> </w:t>
+@+ 33 6
+@+ 33 12
+@+ 45 11
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> fim</w:t>
+@+ 7 4
+@+ 6 5
+<w:t xml:space="preserve">one run </w:t>
+@+ 12 26
+<w:t xml:space="preserve">   </w:t>
+@+ 63 18
+<w:t xml:space="preserve">one </w:t>
+@+ 12 32
+@+ 114 13
+<w:t xml:space="preserve">QUOTE </w:t>
+@+ 128 14
+<w:instrText xml:space="preserve"> QUOTE x </w:instrText>
+@+ 27 54
+<w:t xml:space="preserve">HYPERLINK </w:t>
+@+ 174 14
+<w:instrText xml:space="preserve"> HYPERLINK "http://a.test" </w:instrText>
+@+ 97 30
+<w:t xml:space="preserve">plain five runs </w:t>
+@+ 244 8
+@+ 200 27
+@+ 279 10
+<w:t xml:space="preserve">text </w:t>
+@+ 128 29
+<w:t xml:space="preserve">ab</w:t>
+@+ 271 16
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 119.88 11.04 refHxg
+l 93.86 = 252.01 = fiverunstextoHxgfim
+l 106.46 = 119.88 = refHxg
+l 119.18 = 225.5 = oneruntextoHxgfim
+l 131.78 = 119.88 = refHxg
+l 144.38 = 184.3 = onetextoHxgfim
+l 157.1 = 119.88 = refHxg
+l 169.7 = 249.61 = QUOTEtextoHxgfim
+l 182.42 = 119.88 = refHxg
+l 195.02 = 250.57 = HYPERLINKtextoHxgfim
+l 207.62 = 119.88 = refHxg
+l 220.34 = 278.29 = plainfiverunstextoHxgfim
+l 232.94 = 119.88 = refHxg
+l 245.66 = 195.83 = texttextoHxgabfim
+l 258.26 = 119.88 = refHxg
+
+=== tr-field-en-cal
+--- [Content_Types].xml = tr-align-fonts
+--- _rels/.rels = tr-align-fonts
+--- word/_rels/document.xml.rels = tr-align-fonts
+--- word/styles.xml < tr-align-fonts
+@@ 6 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>
+--- word/settings.xml = tr-align-fonts
+--- word/document.xml = tr-field-en
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 116.86 11.04 refHxg
+l 94.7 = 237.54 = fiverunstextoHxgfim
+l 108.14 = 116.86 = refHxg
+l 121.58 = 214 = oneruntextoHxgfim
+l 135.02 = 116.86 = refHxg
+l 148.46 = 176.17 = onetextoHxgfim
+l 161.9 = 116.86 = refHxg
+l 175.34 = 231.54 = QUOTEtextoHxgfim
+l 188.66 = 116.86 = refHxg
+l 202.1 = 228.54 = HYPERLINKtextoHxgfim
+l 215.54 = 116.86 = refHxg
+l 228.98 = 261.9 = plainfiverunstextoHxgfim
+l 242.42 = 116.86 = refHxg
+l 255.86 = 187.81 = texttextoHxgabfim
+l 269.33 = 116.86 = refHxg

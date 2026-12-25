@@ -264,7 +264,7 @@ l 283.94 285.26 392.6 260.54 x
 l 416.9 398.06 754.67 399.98 Hx
 
 === supbig-cambria
-@ why engine: a subscript of Cambria after large letters is 65 % of the text, 60 % in Word
+@ why font: Caladea is in 1/1000 em, and its rounded metrics add up to 0.4 pt over a page of Cambria
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

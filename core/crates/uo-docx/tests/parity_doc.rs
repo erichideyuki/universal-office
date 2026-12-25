@@ -66,7 +66,7 @@ fn parts_and_model(zip: &[u8]) -> (String, String) {
         s.str(n).digest_of(pkg.part(n).unwrap().unwrap_or(&[]));
     }
     let parts = summary(s);
-    let model = match read_document(&pkg, &ReadOptions::default()) {
+    let model = match read_document(&pkg, &ReadOptions { ts_text: true, ..ReadOptions::default() }) {
         Ok(doc) => {
             let mut main = Sink(Stream::new());
             let mut order = Sink(Stream::new());

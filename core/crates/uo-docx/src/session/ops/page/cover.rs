@@ -140,7 +140,7 @@ impl Session {
     fn read_cover_fragment(&mut self, xml: &str, with_sources: bool) -> Option<(Story, Vec<StoryGroup>)> {
         use crate::read::ctx::ReadCtx;
         let limits = crate::limits::DocxLimits::default();
-        let opts = crate::read::ReadOptions { sources: false, limits };
+        let opts = crate::read::ReadOptions { sources: false, limits, ..Default::default() };
         let doc: &mut Document = &mut self.doc;
         let mut ctx = ReadCtx::new(&self.pkg, &opts);
         ctx.ids = std::mem::take(&mut doc.ids);

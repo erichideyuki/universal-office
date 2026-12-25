@@ -156,7 +156,7 @@ impl Converter {
         } else {
             bytes
         };
-        let opened = open(bytes, &ReadOptions { sources: false, limits: read_limits(self.trust) })?;
+        let opened = open(bytes, &ReadOptions { sources: false, limits: read_limits(self.trust), ..Default::default() })?;
         // one registry per call: its ledger is this document's font budget (several documents
         // convert at once); the index and the face cache underneath are shared
         let cache = Arc::clone(self.source.cache());

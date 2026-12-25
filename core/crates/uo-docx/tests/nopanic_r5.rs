@@ -75,7 +75,7 @@ fn package(parts: Vec<(String, Vec<u8>)>) -> Package {
 
 /// Reads, digests and queries a document; the number of paragraphs of the body (0 on an error).
 fn read_all(pkg: &Package, sources: bool, limits: &DocxLimits) -> Result<usize, DocxError> {
-    let opts = ReadOptions { sources, limits: limits.clone() };
+    let opts = ReadOptions { sources, limits: limits.clone(), ..ReadOptions::default() };
     let doc: Document = read_document(pkg, &opts)?;
     let mut sink = Count(0);
     {

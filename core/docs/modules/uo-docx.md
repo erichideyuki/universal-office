@@ -2722,6 +2722,21 @@ Replay (`cargo test --release -p uo-docx --features doc,canon --test parity_doc`
 
 <!-- D4-END -->
 
+## Text and defaults as Word reads them (2026-12)
+
+Measured for the conformance corpus (`core/tests/corpus/word/textrules.uoc`). The frozen TS's reading stays behind
+`ReadOptions::ts_text` and the session's `OpenOptions::ts_text`, which the strict replays of the captures turn on.
+
+| Rule | Word | 0.9 | Where |
+|---|---|---|---|
+| Spaces at the ends of a `w:t` | dropped (space, tab, line break) without its OWN `xml:space="preserve"`; an ancestor's does not count | kept | `read/paragraph.rs` `run_text` |
+| `w:bdo`, `w:dir` | the bidirectional controls LRO/RLO, LRE/RLE … PDF of the text | dropped, their runs kept | `read/paragraph.rs` `push_control` |
+| No `styles.xml`, no `w:docDefaults`, or without `w:rPrDefault` or `w:pPrDefault` | for the missing one Word's own: the theme's body font (Aptos without a theme part) at 12 pt, kerned, with contextual ligatures; 8 pt after, lines of 1.16. One that is there and empty sets nothing | nothing (Times New Roman 10 pt) | `read/parts.rs` `WORD_DOC_DEFAULTS`, `read/styles.rs` |
+| `w:dstrike` in a paragraph and a character style | struck: it is no toggle (nor in ECMA-376 17.7.3) | not struck | `word/resolve.rs` `TOGGLES` |
+| `w:themeTint`, `w:themeShade` | integer HLS on a circle of 1,530 steps, every division truncated: 3,356 of 3,356 measured samples | HSL in floats, 2,323 of them | `word/resolve.rs` `apply_tint_shade` (`ts_apply_tint_shade`) |
+| Highlight names | six dark and grey ones have the web colours in Word's PDF | the VGA ones | `word_highlight_hex` |
+
+Tests: `tests/word_text_rules.rs`; the samples in uo-docx-layout `word_w7c` `tint_shade_samples`.
 ## Conformance: VML shapes (2026-12-24)
 
 Measured in Word (corpus rc-vml, wrapextent, vmlpath, hrind):

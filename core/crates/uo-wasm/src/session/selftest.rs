@@ -659,6 +659,20 @@ pub unsafe extern "C" fn uo_session_test_ts_save_compat(h: *mut UoWriteSession, 
     buf(OK, Vec::new())
 }
 
+static TS_TEXT_AT_OPEN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub(super) fn ts_text_at_open() -> bool {
+    TS_TEXT_AT_OPEN.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// Whether the sessions opened from now on read the text and the missing defaults as the frozen TS
+/// (`OpenOptions::ts_text`), for the strict replays of TS captures. Of the module, not of a handle: the reading is done
+/// when the document opens.
+#[unsafe(no_mangle)]
+pub extern "C" fn uo_session_test_ts_text(on: u32) {
+    TS_TEXT_AT_OPEN.store(on != 0, std::sync::atomic::Ordering::Relaxed);
+}
+
 /// WordCraft study (fields, B25–B27): the frozen TS's session rules on a handle (bit 0: the table-formula error texts
 /// and ROUND, `OpenOptions::ts_formula_errors`; bit 1: the list words and `w:isLgl` of the outline, TOC sources and
 /// cross-reference items, `OpenOptions::ts_numbering`), for the strict replays of TS captures (`Session::set_ts_wc_fields`;

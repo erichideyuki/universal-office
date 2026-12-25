@@ -570,7 +570,7 @@ impl<'a> Writer<'a> {
     }
 
     fn run(&mut self, r: &Run, size: f64, switches: (bool, bool), line: &mut Line) -> Result<(), DocxError> {
-        let text = r.text.to_string_lossy();
+        let text = r.seen_text().to_string_lossy();
         let Some(ext) = r.ext() else {
             self.run_text(r, &text, size, switches, line);
             return Ok(());

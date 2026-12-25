@@ -662,16 +662,13 @@ fn adhoc_documents_against_word() {
     }
 }
 
-/// Item 1 — OPEN (record uo-bindings.md "Wave 7c — W"): Word's theme tint/shade rounding is not known. The 3,356
-/// measured samples (`oracle_w7c/tint/word-samples.tsv`: 48 bases × 34 tint and 34 shade bytes through Word's PDF, plus
-/// 92 hex values Word wrote in its own documents) pin how far the frozen TS rule (`applyTintShade`: HSL lightness,
-/// channels truncated — the layout and the session use it) is from Word: 2,323 equal. No candidate reproduces Word
-/// (best: exact HSL with L′ truncated to 1/1020 and S to 1/1000, 2,662); when one does, it replaces the TS rule behind
-/// `ts_theme_tint` and this count becomes 3,356.
+/// Item 1: Word's theme tint/shade against the 3,356 measured samples (`oracle_w7c/tint/word-samples.tsv`: 48 bases × 34
+/// tint and 34 shade bytes through Word's PDF, plus 92 hex values Word wrote in its own documents), and how many of them
+/// the frozen TS rule (`ts_apply_tint_shade`) gives.
 #[test]
-fn tint_shade_samples_against_the_ts_rule() {
+fn tint_shade_samples() {
     let data = std::fs::read_to_string(oracle_dir("tint").join("word-samples.tsv")).unwrap();
-    let (mut n, mut hit) = (0, 0);
+    let (mut n, mut hit, mut ts) = (0, 0, 0);
     for line in data.lines().filter(|l| !l.starts_with('#') && !l.is_empty()) {
         let f: Vec<&str> = line.split('\t').collect();
         let (tint, shade) = if f[1] == "tint" { (Some(f[2]), None) } else { (None, Some(f[2])) };
@@ -679,8 +676,11 @@ fn tint_shade_samples_against_the_ts_rule() {
         if uo_docx::word::apply_tint_shade(f[0], tint, shade) == f[3] {
             hit += 1;
         }
+        if uo_docx::word::ts_apply_tint_shade(f[0], tint, shade) == f[3] {
+            ts += 1;
+        }
     }
-    assert_eq!((hit, n), (2_323, 3_356), "the TS rule against Word's samples");
+    assert_eq!((hit, ts, n), (3_356, 2_323, 3_356), "the rules against Word's samples");
 }
 
 /// Opt-in (`UO_W7C_LINES=<dir>`; item 5, the `hyphword` measurement): for each `<stem>.docx` with a `<stem>.word.json` in

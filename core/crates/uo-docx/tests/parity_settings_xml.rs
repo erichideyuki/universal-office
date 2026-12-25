@@ -280,7 +280,7 @@ fn num_key_positions(story: &uo_docx::model::sources::StorySource, parts: &[uo_d
 
 fn page_numbers(replay: &mut Replay<'_>, key: &str, pkg: &Package) {
     let ckey = format!("pn#{key}");
-    let Ok(doc) = read_document(pkg, &ReadOptions { sources: true, ..ReadOptions::default() }) else {
+    let Ok(doc) = read_document(pkg, &ReadOptions { sources: true, ts_text: true, ..ReadOptions::default() }) else {
         return;
     };
     let Some(store) = doc.sources.as_ref() else { return };

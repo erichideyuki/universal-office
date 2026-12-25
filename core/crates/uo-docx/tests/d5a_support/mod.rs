@@ -49,7 +49,7 @@ pub fn package_of(parts: Vec<(String, Vec<u8>)>) -> Package {
 }
 
 pub fn read(pkg: &Package) -> Option<Document> {
-    read_document(pkg, &ReadOptions::default()).ok()
+    read_document(pkg, &ReadOptions { ts_text: true, ..ReadOptions::default() }).ok()
 }
 
 pub fn shard_of(container: &str, shards: u32) -> u32 {

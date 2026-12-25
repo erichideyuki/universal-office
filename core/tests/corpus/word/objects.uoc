@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === form-fields
-@ why engine: an empty form text field is 15 pt wider than Word's, and the box of the check box 0.6 to 1.9 pt smaller
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

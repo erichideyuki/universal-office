@@ -55,7 +55,6 @@ ThewordsملاعلابابحرمareArabic.
 يبرعصناذه،ملاعلابابحرم.
 
 === bdo-ltr-in-rtl
-@ why engine: the bidirectional order inside w:bdo and w:dir that go against the paragraph
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -76,7 +75,6 @@ ThewordsملاعلابابحرمareArabic.
 םולשעולםףוס
 
 === bdo-rtl-in-ltr
-@ why engine: the bidirectional order inside w:bdo and w:dir that go against the paragraph
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -665,7 +663,6 @@ abc۱۲۳def
 لایر۱,۲۳۴.۵۶تمیق
 
 === dir-ltr-in-rtl
-@ why engine: the bidirectional order inside w:bdo and w:dir that go against the paragraph
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

@@ -380,6 +380,9 @@ impl SlideShow {
             if a < math::min(e.t0 + e.fx.dur_ms, e.end_at.unwrap_or(f64::INFINITY)) {
                 return now;
             }
+            if let Some(x) = e.after_at.filter(|x| a < *x && *x < STEP_PENDING) {
+                at = math::min(at, anim_start + x);
+            }
         }
         at
     }

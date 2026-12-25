@@ -11,59 +11,37 @@ the line and the `@ why`.
 
 ## Word (`word/`)
 
-- w:outline, emboss and imprint are not drawn: rc-toggles/tg-outline, tg-emboss, tg-imprint.
-- w:vanish in both the paragraph and the character style is a toggle, so the text is seen in Word:
-  rc-toggles/tg-vanish.
 - Wavy borders (w:val wave, doubleWave) are pictures in Word, and lines of another form in ours: tblbdrs/gaps-other.
 - A box around characters between two others with another border is about 1 pt lower on both sides: tblbdrs/run-border.
 - In mode 12 a table does not go to the right of a text box of its own cell with layoutInCell 0:
   w7c-txbxcell/lc-cell-lic0-c12.
-- Text wider than a centred or right tab stop allows starts left of the margin; Word starts it at the margin in mode
-  14: tabs/tabs-overflow-c14.
 - Of a SmartArt without a node and with an empty drawing part, Word lays out three empty nodes from the layout
   definition: dgmspace/dgm-empty-189. Real files carry the drawing part, which is what we draw.
 - The built-in geometry of a VML shape whose v:shapetype is not in the document: vmlpath/vp-type-missing.
 - Word rasterizes the shadow of a shape, and with it its text, as pictures; the comparison finds no partner for them:
   rc-draw/dw-shadow.
-- docDefaults without w:pPrDefault: Word puts 10 pt after each paragraph: looks/no-pprdefault.
-- w:beforeLines and w:afterLines without w:before and w:after are ignored: rc-para/pa-lines.
-- Some words are divided at another point than by Word's own patterns: wc-hyphen/hw-en-03, wc-hyphword/hw-de-0,
-  wc-hyphpara/hp-pt-lim2 (89 documents, up to 1 page apart).
-- A page of 11.5 pt lines (Times New Roman) holds one line more: wc-hyphpara/hp-pp-serif, hp-de-serif (7).
-- A PAGE field after a page break in its paragraph gives the page the paragraph starts on: rc-fields/fl-simple.
-- w:wordWrap 0 also breaks where the word would fit less than whole: rc-para/pa-off-wordWrap.
-- w:textAlignment is not applied: rc-para/pa-textalign-bottom (3).
-- The vertical line of a bar tab stop is not drawn: wc-l-tabs/tabs-bar-c14.
-- A form drop-down without a result has no gap (Word: about 30 pt): hidetext/ff-dropdown; an empty form text field is
-  15 pt too wide: objects/form-fields; the box of a check box is 0.6 to 1.9 pt too small: cbline/cbl-l240-s0.
-- A last justified line that only fits with squeezed spaces is drawn up to 7 pt past the margin:
-  justify/just-times-new-roman, compat-text/txt-arial-c15, formtext/ft-en5-both.
-- A hyphenated line of a justified paragraph ends up to 5 pt before the margin in Word: hyphfit/hf-just8,
-  jkind/jk-arial-hyph.
-- Squeezed punctuation at the end of an East Asian justified line, 1 to 3.6 pt: fecompress/fh-ko-c15,
-  fehangcomp/fhc-c11, hang15/h15-ko-kr-cjk-c15-both (9).
-- Order inside w:bdo and w:dir that go against the paragraph: bidi/bdo-rtl-in-ltr, bdo-ltr-in-rtl, dir-ltr-in-rtl;
-  more embeddings than Unicode allows: bidi/ctl-depth-overflow.
-- 'Segoe UI Baltic', 'Segoe UI CE' and 'CalibriLight' are Segoe UI and Calibri Light in Word, no known font in ours:
-  wc-fonts_sys/c2x-segoe_ui_baltic, c2y-segoe_ui_ce, c5x-calibrilight.
-- The font Word takes for a character the text's font does not have: fallback/set-cambria, han-unset-calibri (9).
-- The strikeout stands on yStrikeoutPosition in ours and hangs from it in Word, 0.7 pt: rc-toggles/tg-dstrike,
-  looks/text.
-- The strike and underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word: revisions/mk-text.
-- The highlight colours darkBlue, darkCyan, darkGreen, darkRed, darkGray and lightGray have other values in Word's
-  PDF: looks/highlight; w:themeTint A5 of black: answers/tint.
-- Small ones: a REF of several paragraphs (w7c-refbm/rb-multi), the bold formula error message in an English document
-  (wc-formula25/b25-en-US), the colour of a cut ligature (ligwidth/lw-calibri), a line with en spaces in Calibri
-  (enspace/es-calibri), the character grid (wc-l-cgrid/cgrid-lc-4096, wc-l-charsind/charsind-grid), a word or a leader
-  dot that fits by hundredths of a point (jsweep/js-arial-11, wc-l-jdist/m-jdist-carlito, tdsweep/tds-arb11), metafile
+- Words that are in none of the measured lists of `core/tools/hyphen/word-points` are divided at another point than by
+  Word's own dictionary, which is Microsoft's and cannot be copied: wc-hyphen/hw-en-03, wc-hyphword/hw-de-0,
+  wc-hyphpara/hp-de-left14z (about 25 documents). In five of some 450 justified lines Word moves the whole word although
+  its first piece fits: wc-hyphpara/hp-en-both15.
+- A line in the middle of more embeddings than Unicode allows (130 controls): bidi/ctl-depth-overflow.
+- 'Segoe UI Baltic' and 'Segoe UI CE' are Segoe UI in Word and in ours, but no open font has its widths, so the documents
+  differ except with the installed fonts (UO_CONF_INSTALLED=1): wc-fonts_sys/c2x-segoe_ui_baltic, c2y-segoe_ui_ce (3).
+- The font Word takes for a character the text's font does not have: for Chinese it changes from one character to the next
+  within a run, and no rule was found: fallback/set-cambria, han-unset-calibri (9).
+- Small ones: a line with en spaces in Calibri, which Word breaks with their nominal width and draws narrower
+  (enspace/es-calibri), the character grid, whose rounding drifts by up to 1 pt along a line (wc-l-cgrid/cgrid-lc-4096,
+  wc-l-charsind/charsind-grid), a word or a leader dot that fits by hundredths of a point (jsweep/js-arial-11,
+  wc-l-jdist/m-jdist-carlito, tdsweep/tds-arb11), metafile
   text without its own spacing (wmftext/wt-vml: Windows sets each letter to whole pixels of the picture's size, by the
-  hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures), one subscript size of Courier New (supraise/sr-courier-new).
+  hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures),
+  one subscript size of Courier New (supraise/sr-courier-new), w:textAlignment by 0.3 to 0.6 pt with several sizes and
+  fonts (textrules/tr-align-sizes, tr-align-fonts) and in lines of an exact height (textrules/tr-align-spaced).
 - A text box without wrapping that fits its text (wrap none, spAutoFit) and is aligned to the left of the page: Word puts its
-  right side on the left margin: lab/hdr-ind, lab/hdr-noind. In a document without styles Word's text is 12 pt, 10 in ours.
-- The en spaces of a MERGEFIELD result make the line higher in Word: lab/A-a9-mergefield-5en.
-- Without w:pPrDefault a paragraph has 1.15 lines and 10 pt after it in Word: lab/Arial-left (5), looks/no-pprdefault.
-- A subscript of Cambria after letters of 100 pt and more is 65 % of the text, 60 % in Word:
-  wc-l-supbig/supbig-cambria.
+  right side on the left margin: lab/hdr-ind, lab/hdr-noind.
+- The en spaces of a MERGEFIELD result make the line higher in Word, below its text: lab/A-a9-mergefield-5en. Word does it
+  in this file each time, and in none of 28 others with the same field (textrules/tr-field-en, tr-field-en-cal: one run or
+  several, other fields, other fonts), so no rule was found.
 
 ## PowerPoint (`slides/`)
 
@@ -108,29 +86,21 @@ the line and the `@ why`.
 The times are frames of the export (33 ms). `painter:` is what the canvas painter does (`uo-wasm/js/slides-transition.ts`,
 `slides-reveal.ts`), measured by `core/tests/playback/painter.test.mjs`; the rest is the engine.
 
-- decks/pb-texto (slides 5 and 6), pb-texto-2 (slide 4): `p:subTnLst` is not read, so a text is neither dimmed nor hidden after
-  its animation, nor hidden on the next click.
-- decks/pb-trajetorias, pb-trajetorias-2, pb-tempo (slide 7): with a smooth start and end (accel and decel 50 %) PowerPoint goes
-  t - sin(2 pi t) / (2 pi) of the way at the time t; ours goes two parabolas, up to 6 % of the way off.
-- decks/pb-tempo (slide 7): a path with a bounce at its end does not bounce.
-- decks/pb-tempo-2 (slide 2): an effect repeated until the next click counts one of its times (0.5 s here) when the free time
-  is shared between the clicks; ours counts none, so the click comes 0.25 s early.
-- painter: a mask of an EXIT is the inverse of the entrance at the same time (what `box(in)` has not uncovered yet stays): ours
-  runs the entrance backwards, so the other half of the shape stays. pb-saida: box, circle, diamond and wheel, wipe, split and wedge.
-- painter: PowerPoint's wedge has soft edges too; ours only the wipe.
-- probes/calib-iter, bg-probe, media-probe: a first slide with a plain cut lasts one frame less in the film than in ours.
+- probes/bg-probe: slide 2 lasts 2 frames less and slide 7 about 2 more than the same slides next to them, a hiccup of that film. Before the
+  frame of the first slide was right the two errors hid each other, so this one grew (3 to 4 frames).
 - decks/pb-enfase, pb-midia, showcase_animado: one frame less in all: a slide with repeated or turned effects of emphasis ends
   one frame later in PowerPoint (slides 3 and 4 of pb-enfase).
-- decks/pb-enfase (slide 3, shape 6): a complementary colour goes through the hues at another pace and from another side.
-- decks/pb-entrada, pb-saida-2: the course of Zipper, Compress, Curve up, Boomerang, Center revolve and Rise up differs (up to
-  60 pt), and Curve down, Float and Pinwheel on the way out; slide 5 of pb-entrada: the first effect is seen 0.5 s late.
+- decks/pb-entrada, pb-saida-2: slide 5 of pb-entrada: the first effect is seen 0.5 s late (the film stops for that time); on slides 6
+  and 8 the record takes another shape of a like colour for the letters that come in.
+- decks/pb-trajetorias, pb-trajetorias-2, pb-saida-2: what is left is of the record: the box of the film joins two shapes of a like colour.
 - decks/pb-texto-2 (slide 7): PowerPoint shows all the text from the start; ours brings it in by paragraphs.
-- decks/pb-midia-2: at its end a film is 2 to 4 frames behind ours in the export; ppt/pb-midia-2 (slide 7): PowerPoint does not
-  play the linked film of a `.ppt`.
+- ppt/pb-midia-2 (slide 7): PowerPoint does not play the linked film of a `.ppt`.
 - decks/showcase_animado: effects of a hand-made main sequence begin up to 12 frames apart from PowerPoint's.
-- painter: the 3D transitions (cube, box, rotate, orbit, doors, gallery, vortex, honeycomb, shred …) are 2D approximations, 15 to 70 levels of
-  255 away; also checkerboard and blinds (perspective), comb, reveal through black, and random ones.
-- painter: Cut through black holds the old slide for one frame more than ours.
+- painter: the transitions that take the picture to pieces (honeycomb, shred, vortex, fracture, checkerboard) have pieces of the size and the
+  course of PowerPoint's, not the same pieces; origami and airplane are the outline of the folded paper, wind, curtains, drape and the page
+  curls a sheet without the light of PowerPoint's. The ones of the content (rotate, orbit, window, fly through, ferris wheel, conveyor,
+  pan) tell the content from the background by its colour: with a background that is not of one colour the whole slide moves.
+- painter: Random is one of the others, at random in PowerPoint too; ours is a cross-fade.
 
 ## Excel: printing, values and editing (`sheet/`)
 
@@ -173,5 +143,3 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
   Word's ribbon write `w:sz` and `w:szCs` (measured with Grow Font), and so does the engine.
 - Deleting a selection from the middle of a paragraph to the middle of the next one: with another format in each, Word leaves two
   paragraphs when nothing is tracked (measured); the engine joins them, with the format of the last.
-- files/sweep/word on word/lab/lab-mention: HTML, Markdown and `.odt` lose the text of an inline content control written by a
-  plugin of the editor (the `@Ada Lovelace` of a mention).

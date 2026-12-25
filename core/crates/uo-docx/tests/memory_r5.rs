@@ -234,7 +234,7 @@ fn m1_error_paths() {
         DocxLimits { max_field_depth: 0, ..DocxLimits::DEFAULT },
     ] {
         for sources in [false, true] {
-            assert_no_leak(|| black_box(read_document(&rich, &ReadOptions { sources, limits: limits.clone() })));
+            assert_no_leak(|| black_box(read_document(&rich, &ReadOptions { sources, limits: limits.clone(), ..ReadOptions::default() })));
         }
     }
 }

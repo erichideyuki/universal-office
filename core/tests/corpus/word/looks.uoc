@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === highlight
-@ why engine: darkBlue, darkCyan, darkGreen, darkRed, darkGray and lightGray are 00008B, 008B8B, 006400, 8B0000, A9A9A9 and D3D3D3 in Word's PDF
 --- [Content_Types].xml < @[Content_Types].xml-9
 @@ 5 1
 --- _rels/.rels = @.rels-2
@@ -860,7 +859,6 @@ o path 505.18 241.46 505.66 254.06 =
 @+ 229 2
 
 === text
-@ why engine: the strikeout hangs from yStrikeoutPosition in Word; ours stands on it
 --- [Content_Types].xml = highlight
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -987,7 +985,6 @@ o path 172.1 154.82 235 155.42 00B050
 o path = 153.62 = 154.22 =
 
 === no-pprdefault
-@ why engine: docDefaults without w:pPrDefault: Word puts 10 pt after each paragraph
 --- [Content_Types].xml = highlight
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

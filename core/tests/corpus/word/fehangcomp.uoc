@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === fhc-c11
-@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
 --- word/fontTable.xml = @fontTable.xml-2
 --- [Content_Types].xml = @[Content_Types].xml-5
 --- _rels/.rels = @.rels-1

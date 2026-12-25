@@ -256,6 +256,16 @@ impl Session {
         let xml = self.styles.xml().map(|x| x.to_string());
         let limits = DocxLimits::default();
         let (styles, sheet) = match xml.as_deref() {
+            _ if !self.opts.ts_text => {
+                let doc = xml.as_deref().map(crate::read::parts::parse_text).transpose();
+                match doc.map(Option::flatten) {
+                    Ok(d) => (
+                        crate::read::styles::read_word_styles_xml(d.as_ref(), &limits).ok(),
+                        crate::read::parts::read_word_style_sheet(d.as_ref()).ok(),
+                    ),
+                    Err(_) => (None, None),
+                }
+            }
             Some(x) => (crate::read::styles::read_styles_text(x, &limits).ok(), crate::read::parts::read_style_sheet_text(x).ok()),
             None => (crate::read::styles::read_styles_xml(None, &limits).ok(), Some(StyleSheet::default())),
         };

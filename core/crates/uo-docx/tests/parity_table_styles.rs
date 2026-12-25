@@ -253,7 +253,7 @@ fn replay_docs(replay: &mut Replay<'_>, shard: u32, shards: u32) {
         }
         let bytes = std::fs::read(&file).unwrap();
         let pkg = Package::open(&bytes, &limits, &options).unwrap();
-        let opts = ReadOptions::default();
+        let opts = ReadOptions { ts_text: true, ..ReadOptions::default() };
         let mut ctx = ReadCtx::new(&pkg, &opts);
         let f = read_doc_formatting(&mut ctx).unwrap();
         let mut st = Stream::new();

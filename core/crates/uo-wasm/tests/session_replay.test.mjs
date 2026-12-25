@@ -259,6 +259,8 @@ function replayF8() {
     const s = ss.open(bytes, { protected: false, author: 'A', seed, clock: { local: T, utc: T }, sessionId: idx + 1 });
     s.setUiLang('pt');
     assert.equal(take(w.uo_session_test_f8_open(s.ptr, ext ? 1 : 0)).status, 0);
+    // (as the native F8 replay: the frozen TS's fields, numbering, Backspace and Delete)
+    assert.equal(take(w.uo_session_test_ts_wc_fields(s.ptr, 7)).status, 0);
     // the carried state of the group goes in as exec actions of the pseudo-code `@setup` (through the codec like every action)
     for (let k = 0; ; k++) {
       const data = testNext(s, 'f8', '@setup', k);
@@ -563,6 +565,8 @@ function replayFamily(family) {
 
 for (const family of FAMILIES) {
   test(`replay ${family} through the wasm exports`, { skip }, () => {
+    // (the frozen TS's reading of the text and of missing defaults, as the native replays open with `ts_text`)
+    w.uo_session_test_ts_text(1);
     const t0 = performance.now();
     const { counts, first } = replayFamily(family);
     const ms = Math.round(performance.now() - t0);

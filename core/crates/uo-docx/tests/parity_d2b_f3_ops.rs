@@ -47,7 +47,7 @@ fn d2b_f3_model_files_match_the_ts() {
         } else {
             let bytes = std::fs::read(uo_testkit::fixtures::path(&root, rel)).unwrap();
             let pkg = Package::open(&bytes, &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
-            let doc = read_document(&pkg, &ReadOptions { sources: true, ..ReadOptions::default() }).unwrap();
+            let doc = read_document(&pkg, &ReadOptions { sources: true, ts_text: true, ..ReadOptions::default() }).unwrap();
             (doc.ids.clone(), doc.media.clone(), (*doc.body.tables.get(ti).unwrap().table).clone())
         };
         replay.check(&rec.key, "tbl", &canon_digest(&t, &media));

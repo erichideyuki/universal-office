@@ -69,6 +69,16 @@ impl GlyphKind {
     }
 }
 
+/// The effects of Word 97 that draw a run more than once.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum LegacyFx {
+    #[default]
+    None,
+    Shadow,
+    Emboss,
+    Imprint,
+}
+
 /// `RunStyle` (para.ts:20), one per TS `RunStyle` object (shared by the glyphs of a run; F5's run
 /// merging compares the objects, so one entry per object, math styles included).
 #[derive(Clone, Debug, Default)]
@@ -93,6 +103,10 @@ pub struct RunStyle {
     pub alpha: OptF64,
     pub outline: bool,
     pub fx: Option<TextFxId>,
+    /// `w:outline`: only the outline of the characters is drawn (in `fx`)
+    pub hollow: bool,
+    /// `w:emboss`, `w:imprint`, `w:shadow`
+    pub legacy: LegacyFx,
     /// `fxKey` (a `JSON.stringify` key with the JS rules, K9)
     pub fx_key: Option<Box<str>>,
 }
@@ -415,6 +429,9 @@ pub struct ParaEnv {
     pub table_rpr: Option<Arc<RPr>>,
     /// `field` (`None` = no callback)
     pub field: Option<FieldSource>,
+    /// The run style properties of a paragraph joined to the one before it by a hidden mark, by the index of its first run:
+    /// its text keeps its own paragraph style in Word (`rc-toggles/tg-vanish`)
+    pub run_styles: Vec<(u32, Arc<RPr>)>,
     /// `numbering` (absent = true)
     pub numbering: Option<bool>,
     pub dark_background: bool,
@@ -756,7 +773,7 @@ fn cjk_font_name(name: &str) -> bool {
 }
 
 /// Whether automatic text is white on a shading of this colour (`isDark(hex)`, para.ts:608): in Word, on a luminance below
-/// 60 of 255 (corpus `tblbdrs/auto-colour`: C00000, 006400 and 800080 are, 3C3C3C, CC0000 and 006900 are not); `ts` = the
+/// 60 of 255 (corpus `tblbdrs/auto-colour`: C00000, 006400 and 800080 are, 3C3C3C, CC0000 and 006900 are not; `textrules/tr-auto-*`: nor C80000); `ts` = the
 /// frozen TS's limit.
 #[must_use]
 pub fn is_dark(hex: Option<&str>, ts: bool) -> bool {
@@ -767,7 +784,7 @@ pub fn is_dark(hex: Option<&str>, ts: bool) -> bool {
     }
     let ch = |i: usize| h.get(i..i + 2).map_or(f64::NAN, |s| uo_jsnum::parse::parse_int(s, 16));
     if !ts {
-        return 299.0 * ch(0) + 587.0 * ch(2) + 114.0 * ch(4) < 60_000.0;
+        return 30.0 * ch(0) + 59.0 * ch(2) + 11.0 * ch(4) < 6_000.0;
     }
     0.299 * ch(0) + 0.587 * ch(2) + 0.114 * ch(4) < 80.0
 }
@@ -1281,6 +1298,8 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
     /// `resolveRunStyle(ctx, rpr, env, link)` (para.ts:206).
     fn resolve_run_style(&mut self, rpr: Arc<RPr>, link: Option<&[u16]>) -> LResult<RunStyle> {
         let theme = self.ldoc.theme; // wave 7 (B, gate-O3)
+        let tint = self.cx.opts.tint_rule();
+        let ts = self.cx.opts.ts_text_rules;
         let sz = num_or(rpr.sz, 20.0) / 2.0;
         let va = rpr.vert_align.as_deref();
         let sup_sub = matches!(va, Some("superscript" | "subscript"));
@@ -1291,7 +1310,7 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             Some(tf) => match &tf.color {
                 Some(c) => Some(c.to_string()),
                 None if str_truthy(tf.theme_color.as_deref()) => {
-                    word::resolve_color(Some(ColorRef { theme_color: tf.theme_color.as_deref(), ..ColorRef::default() }), theme)
+                    word::resolve_color_with(Some(ColorRef { theme_color: tf.theme_color.as_deref(), ..ColorRef::default() }), theme, tint)
                 }
                 None => None,
             },
@@ -1299,15 +1318,15 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         };
         let color = match tf_color {
             Some(c) => Some(c),
-            None => word::resolve_color(rpr.color.as_deref().map(ColorRef::of_color), theme),
+            None => word::resolve_color_with(rpr.color.as_deref().map(ColorRef::of_color), theme, tint),
         };
-        let u_color = rpr.u.as_deref().and_then(|u| word::resolve_color(Some(ColorRef::of_underline(u)), theme));
+        let u_color = rpr.u.as_deref().and_then(|u| word::resolve_color_with(Some(ColorRef::of_underline(u)), theme, tint));
         let underline = rpr
             .u
             .as_deref()
             .filter(|u| &*u.val != "none" && !u.val.is_empty())
             .map(|u| (u.val.clone(), u_color.as_deref().filter(|c| !c.is_empty()).map(Into::into)));
-        let shading = word::shading_fill(rpr.shd.as_deref(), theme).map(String::into_boxed_str);
+        let shading = word::shading_fill_with(rpr.shd.as_deref(), theme, tint).map(String::into_boxed_str);
         let env = &self.env;
         let shown: String = match &color {
             Some(c) => c.clone(),
@@ -1338,7 +1357,8 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             underline,
             strike: rpr.strike == Some(true),
             dstrike: rpr.dstrike == Some(true),
-            highlight: word::highlight_hex(rpr.highlight.as_deref()).map(Into::into),
+            highlight: if ts { word::highlight_hex(rpr.highlight.as_deref()) } else { word::word_highlight_hex(rpr.highlight.as_deref()) }
+                .map(Into::into),
             shading,
             shift,
             hidden: rpr.vanish == Some(true) || rpr.spec_vanish == Some(true),
@@ -1347,6 +1367,13 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             outline: rpr.text_outline == Some(true),
             fx: None,
             fx_key: None,
+            hollow: false,
+            legacy: match (ts, &*rpr) {
+                (false, r) if r.emboss == Some(true) => LegacyFx::Emboss,
+                (false, r) if r.imprint == Some(true) => LegacyFx::Imprint,
+                (false, r) if r.shadow == Some(true) => LegacyFx::Shadow,
+                _ => LegacyFx::None,
+            },
         };
         // solid w14 fill: the colour through DrawingML and the opacity
         if let Some(f) = rpr.fx.as_deref().and_then(|fx| fx.fill.as_ref())
@@ -1376,6 +1403,34 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             }
             style.fx = Some(self.cx.res.add_text_fx(fx).ok_or(LayoutError::Limit(LimitKind::Capacity))?);
         }
+        // w:outline (`textrules/tr-legacy-fx`): the contour of each character, 0.14 pt, in the colour of the text
+        if !ts && rpr.outline == Some(true) && style.fx.is_none() && matches!(style.legacy, LegacyFx::None | LegacyFx::Shadow) {
+            use uo_render::types as t;
+            let hex = self.cx.res.symbols.intern(&style.color).ok_or(LayoutError::Limit(LimitKind::Capacity))?;
+            let outline = t::FxOutline {
+                width_pt: 0.14,
+                fill: t::ResolvedFill::Solid { hex, alpha: 1.0 },
+                dash: None,
+                cap: t::LineCap::Butt,
+                join: t::LineJoin::Round,
+            };
+            // (over its shadow the inside is white)
+            let fill = if style.legacy == LegacyFx::Shadow {
+                let white = self
+                    .cx
+                    .res
+                    .symbols
+                    .intern(&"FFFFFF".encode_utf16().collect::<Vec<u16>>())
+                    .ok_or(LayoutError::Limit(LimitKind::Capacity))?;
+                t::ResolvedFill::Solid { hex: white, alpha: 1.0 }
+            } else {
+                t::ResolvedFill::None
+            };
+            let fx = t::ResolvedTextFx { fill: Some(fill), outline: Some(outline), ..t::ResolvedTextFx::default() };
+            style.fx_key = Some(fx_json(&fx, self.cx.res).0);
+            style.fx = Some(self.cx.res.add_text_fx(fx).ok_or(LayoutError::Limit(LimitKind::Capacity))?);
+            style.hollow = true;
+        }
         if sup_sub {
             // measured in Word (oracle supraise): the raise/drop by the run's OWN font
             let face = self.face_for(&rpr, 0x41, style.bold, style.italic, None)?;
@@ -1401,6 +1456,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
                     style.size_pt = sup_size;
                     style.shift += raise * 20.0;
                 } else {
+                    // (the size measured is the subscript's too: 60 % for Cambria — `wc-l-supbig/supbig-cambria`)
+                    if !ts {
+                        style.size_pt = sup_size;
+                    }
                     style.shift -= drop * 20.0;
                 }
             } else if va == Some("superscript") {
@@ -1665,7 +1724,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
     /// `fieldValueRun(ctx, run, v, glued)` (para.ts:548).
     fn field_value_run<'r>(&mut self, run: &'r Run, at: &FieldRun, v: Box<[u16]>, glued: bool, idx: u32, offset: u32) -> DRun<'r> {
         // wave 7c (W, item 4; oracle refbm): Word writes its reference error texts in bold
-        let bold = !self.cx.opts.ts_ref_bookmarks && crate::engine::field_refs::is_ref_error_text(&v);
+        // (and the ones of a formula, which start with "!" — `wc-formula25/b25-en-US`)
+        let formula = || run.ext().and_then(|e| e.field.as_deref()).is_some_and(|f| uo_jsnum::text::trim(f).starts_with('='));
+        let bold = (!self.cx.opts.ts_ref_bookmarks && crate::engine::field_refs::is_ref_error_text(&v))
+            || (!self.cx.opts.ts_text_rules && v.first() == Some(&u16::from(b'!')) && formula());
         // the model run of `at` (F8): the keyed run, or the field result `sub[0]` of it (a
         // PAGEREF in a TOC's result); a run nested deeper in field results has no `RunRef` (F8-6)
         let model = field_model_ref(self.ldoc, self.cx.opts.collect_fields.is_some(), at);
@@ -1676,6 +1738,54 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             .and_then(|fr| fr.iter().find(|r| r.ext().is_none_or(|e| e.image.is_none() && e.textbox.is_none())))
             .unwrap_or(run);
         DRun { run: base, text: Cow::Owned(v.into_vec()), key: None, no_form: false, glued, bold, idx, offset }
+    }
+
+    /// The text of a REF in the runs it comes from ([`crate::engine::field_refs::RefPiece`]); `None` when it has no formatting of
+    /// its own to show.
+    #[expect(clippy::too_many_arguments, reason = "the field's place and value")]
+    fn ref_format_runs<'r>(
+        &mut self,
+        run: &'r Run,
+        at: &FieldRun,
+        src: FieldSource,
+        instr: &[u16],
+        v: &[u16],
+        idx: u32,
+        offset: u32,
+    ) -> LResult<Option<Vec<DRun<'r>>>>
+    where
+        'c: 'r,
+    {
+        use crate::engine::field_refs as refs;
+        if !refs::ref_keeps_format(instr) || refs::is_ref_error_text(v) {
+            return Ok(None);
+        }
+        let name: Vec<u16> = refs::REF_RUNS.encode_utf16().collect();
+        let cx = &mut *self.cx;
+        let Some(pieces) = self.flow.field_in(cx, src, &name, instr, f64::from(offset), None)? else { return Ok(None) };
+        let pieces = refs::RefPiece::decode(&pieces);
+        // (the switches of case keep the length; anything else is not the text of these runs)
+        if pieces.iter().map(|p| p.len).sum::<usize>() != v.len() {
+            return Ok(None);
+        }
+        let ldoc = self.ldoc;
+        let mut out = Vec::with_capacity(pieces.len());
+        let (mut from, mut model) = (0, field_model_ref(ldoc, self.cx.opts.collect_fields.is_some(), at));
+        self.flow.on_field(at, model.take(), v);
+        for p in pieces {
+            let text = v.get(from..from + p.len).unwrap_or(&[]).to_vec();
+            let offset = offset.wrapping_add(u32::try_from(from).unwrap_or(0));
+            from += p.len;
+            let source = p.source.and_then(|(k, r)| ldoc.para(k)?.runs.get(r).copied()).and_then(|k| crate::paint::model_run(ldoc, k));
+            let source = source.filter(|r| {
+                r.ext().is_none_or(|e| {
+                    e.custom.is_none() && e.ptab.is_none() && e.note_ref.is_none() && e.math.is_none() && e.form_field.is_none()
+                })
+            });
+            let run = source.unwrap_or(run);
+            out.push(DRun { run, text: Cow::Owned(text), key: None, no_form: true, glued: false, bold: false, idx, offset });
+        }
+        Ok(Some(out))
     }
 
     /// WordCraft study (fields, B22): the language of a field's `\*` words — the `w:lang` of its instruction run's
@@ -1697,7 +1807,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
     }
 
     /// `fieldRuns(ctx, run, env, at)` (para.ts:557).
-    fn field_runs<'r>(&mut self, run: &'r Run, at: FieldRun, idx: u32, offset: u32, depth: u32) -> LResult<Option<Vec<DRun<'r>>>> {
+    fn field_runs<'r>(&mut self, run: &'r Run, at: FieldRun, idx: u32, offset: u32, depth: u32) -> LResult<Option<Vec<DRun<'r>>>>
+    where
+        'c: 'r,
+    {
         if depth > self.cx.opts.limits.max_depth {
             return Err(LayoutError::Limit(LimitKind::Depth));
         }
@@ -1732,6 +1845,12 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         if dynamic && let Some(src) = self.env.field {
             let cx = &mut *self.cx;
             if let Some(v) = self.flow.field_in(cx, src, &name, &instr16, at_num, field_lang.as_deref())? {
+                if name_s == "REF"
+                    && !self.cx.opts.ts_text_rules
+                    && let Some(runs) = self.ref_format_runs(run, &at, src, &instr16, &v, idx, offset)?
+                {
+                    return Ok(Some(runs));
+                }
                 let glued = self.env.hf && name_s == "PAGE";
                 return Ok(Some(vec![self.field_value_run(run, &at, v, glued, idx, offset)]));
             }
@@ -1843,6 +1962,8 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
                 // FORMDROPDOWN: the chosen entry with the formatting of the fldChar begin
                 let sel = num_or(f.selected, 0.0);
                 let entry = uo_jsnum::conv::js_index(sel, entries.len()).and_then(|k| entries.get(k)).map_or(&[][..], |e| e.units());
+                // (Word: five en spaces for a list without entries — `hidetext/ff-dropdown`)
+                let entry = if entry.is_empty() && entries.is_empty() && !self.cx.opts.ts_text_rules { &[0x2002u16; 5][..] } else { entry };
                 if !entry.is_empty() {
                     out.push(DRun {
                         run,
@@ -2159,6 +2280,12 @@ fn apply_ligatures(cx: &mut Cx<'_, '_>, styles: &[RunStyle], glyphs: &mut [Glyph
                 if synth(cx, first.face) {
                     delta -= (((len - 1) as f64) * first.size_pt * 20.0) / 2048.0;
                 }
+                // (Word draws a ligature over two runs in the look of the first — `ligwidth/lw-calibri`)
+                if !cx.opts.ts_text_rules {
+                    for q in glyphs.get_mut(pos + 1..=last_ix).unwrap_or(&mut []) {
+                        q.style = first.style;
+                    }
+                }
                 // no kerning inside the ligature
                 for j in pos..last_ix {
                     if let Some(q) = glyphs.get_mut(j)
@@ -2422,6 +2549,11 @@ pub fn para_visibility(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPara
     Ok((mark_hidden, visible))
 }
 
+/// The run properties of the paragraph style of run `idx` ([`ParaEnv::run_styles`]).
+fn own_style<'s>(joined: &'s [(u32, Arc<RPr>)], idx: u32, base: &'s Arc<RPr>) -> &'s RPr {
+    joined.iter().rev().find(|(from, _)| *from <= idx).map_or(base, |(_, r)| r)
+}
+
 /// `prepareParagraph(ctx, para, env)` (para.ts:729): the paragraph ready to break into lines.
 pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LParaId, env0: &ParaEnv) -> LResult<PreparedPara> {
     let ldoc = cx.ldoc;
@@ -2435,7 +2567,7 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
     let ppr = Arc::new(resolved.ppr);
     let style_rpr = resolved.style_rpr;
     // dark paragraph shading: automatic text turns white
-    let para_fill = word::shading_fill(ppr.shd.as_deref(), theme);
+    let para_fill = word::shading_fill_with(ppr.shd.as_deref(), theme, cx.opts.tint_rule());
     let mut env = env0.clone();
     env.field_style_rpr = Some(Arc::clone(&style_rpr)); // WordCraft study (fields, B22)
     if para_fill.as_deref().is_some_and(|f| !f.is_empty()) {
@@ -2457,7 +2589,8 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
     };
     let yen = settings.compat.get("doNotLeaveBackslashAlone") == Some(&true) && p.doc_east_asia_cjk()?;
     let empty = RPr::default();
-    let mark_rpr = Arc::new(p.run_rpr(&style_rpr, ppr.r_pr.as_deref().unwrap_or(&empty)));
+    let joined = std::mem::take(&mut p.env.run_styles);
+    let mark_rpr = Arc::new(p.run_rpr(own_style(&joined, u32::MAX, &style_rpr), ppr.r_pr.as_deref().unwrap_or(&empty)));
     let mark_style_v = p.resolve_run_style(Arc::clone(&mark_rpr), None)?;
     let (mb, mi) = (mark_style_v.bold, mark_style_v.italic);
     let mark_style = p.push_style(mark_style_v)?;
@@ -2488,7 +2621,7 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
             direct.b = Some(true); // wave 7c (W, item 4)
             direct.b_cs = Some(true);
         }
-        let rpr = Arc::new(p.run_rpr(&style_rpr, &direct));
+        let rpr = Arc::new(p.run_rpr(own_style(&joined, d.idx, &style_rpr), &direct));
         let link: Option<Vec<u16>> = run.props.link.as_deref().map(utf16);
         let mut style = p.resolve_run_style(Arc::clone(&rpr), link.as_deref())?;
         if style.hidden {
@@ -2569,10 +2702,14 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
             } else {
                 ff.size_half_pt.map_or(0.0, JsNumber::to_number) / 2.0
             };
-            let side = 1.07 * size * 20.0;
             let fm = p.metrics(face)?;
+            // Word: the box fills the cell of its font at its size, 9.5 px (of 600 dpi) inside it, whatever the character
+            // (`textrules/tr-check-*`)
+            let ts = p.cx.opts.ts_text_rules;
+            let cell = (fm.ascent + fm.descent) * size * 20.0;
+            let side = if ts { 1.07 * size * 20.0 } else { jm::max(1.0, jm::round(cell / 2.4) - 19.0) * 2.4 };
             let mut g = Glyph::new(GlyphKind::Box, Ch::of(&[0x2610]), 0x2610, face, six);
-            g.adv = side + 18.0;
+            g.adv = if ts { side + 18.0 } else { cell };
             g.asc = fm.ascent * size * 20.0;
             g.desc = fm.descent * size * 20.0;
             g.offset = offset;
@@ -3271,6 +3408,13 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
     if rtl {
         std::mem::swap(&mut ind_left, &mut ind_right);
     }
+    // w:beforeLines and w:afterLines (hundredths of a line) win over w:before and w:after, 0 is absent; a line is the pitch
+    // of the section's line grid, 12 pt without one (`rc-para/pa-lines`, `textrules/tr-lines-*`)
+    let line_unit = if p.cx.opts.ts_text_rules { 0.0 } else { section_line_unit(ldoc, lp) };
+    let lines_or = |lines: Option<JsNumber>, twips: Option<JsNumber>| match lines.and_then(JsNumber::as_f64) {
+        Some(n) if n != 0.0 && line_unit > 0.0 => n / 100.0 * line_unit,
+        _ => num_or(twips, 0.0),
+    };
     Ok(PreparedPara {
         para,
         style_id: resolved.style_id,
@@ -3294,8 +3438,8 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
             }
             t
         },
-        space_before: if continuation { 0.0 } else { num_or(sp.and_then(|s| s.before), 0.0) },
-        space_after: num_or(sp.and_then(|s| s.after), 0.0),
+        space_before: if continuation { 0.0 } else { lines_or(sp.and_then(|s| s.before_lines), sp.and_then(|s| s.before)) },
+        space_after: lines_or(sp.and_then(|s| s.after_lines), sp.and_then(|s| s.after)),
         // w:doNotUseHTMLParagraphAutoSpacing: the automatic ("HTML", 14 pt) spacing is off
         before_auto: !continuation && sp.and_then(|s| s.before_autospacing) == Some(true) && !compat_html,
         after_auto: sp.and_then(|s| s.after_autospacing) == Some(true) && !compat_html,
@@ -3342,20 +3486,35 @@ fn size_of(r: &RPr, fmt: &DocFormatting) -> f64 {
 
 /// WordCraft study (L5, `wcl2/l-cgrid-*`, `wcl3/m-cgrid-*`): the grid of the section that holds the paragraph (a body
 /// paragraph: by its top-level block; elsewhere the last section — unmeasured, plan "residual").
+/// The section of a paragraph (the last one's outside the body).
+fn section_of<'l>(ldoc: &'l LDoc<'_>, lp: &crate::ldoc::LPara<'_>) -> Option<&'l uo_docx::model::Section> {
+    let sections = ldoc.view.sections();
+    match lp.story {
+        uo_docx::view::StoryRef::Body => {
+            let top = f64::from(lp.path.top());
+            sections.iter().find(|s| s.block_start.to_number() <= top && top <= s.block_end.to_number()).or_else(|| sections.last())
+        }
+        _ => sections.last(),
+    }
+}
+
+/// The line (twips) `w:beforeLines` and `w:afterLines` count in: the pitch of a `w:docGrid` with lines, else 12 pt.
+fn section_line_unit(ldoc: &LDoc<'_>, lp: &crate::ldoc::LPara<'_>) -> f64 {
+    let dg = section_of(ldoc, lp).and_then(|s| s.sect.as_deref()).and_then(|s| s.doc_grid.as_ref());
+    dg.filter(|g| matches!(g.r#type.as_deref(), Some("lines" | "linesAndChars" | "snapToChars")))
+        .and_then(|g| g.line_pitch)
+        .and_then(JsNumber::as_f64)
+        .filter(|p| *p > 0.0)
+        .unwrap_or(240.0)
+}
+
 fn section_char_grid(
     ldoc: &LDoc<'_>,
     lp: &crate::ldoc::LPara<'_>,
     fmt: &DocFormatting,
     resolver: &mut word::StyleResolver,
 ) -> Option<CharGridSpec> {
-    let sections = ldoc.view.sections();
-    let sect = match lp.story {
-        uo_docx::view::StoryRef::Body => {
-            let top = f64::from(lp.path.top());
-            sections.iter().find(|s| s.block_start.to_number() <= top && top <= s.block_end.to_number()).or_else(|| sections.last())
-        }
-        _ => sections.last(),
-    }?;
+    let sect = section_of(ldoc, lp)?;
     let dg = sect.sect.as_deref()?.doc_grid.as_ref()?;
     let add = num_or(dg.char_space, 0.0) / 4096.0 * 20.0;
     match dg.r#type.as_deref() {

@@ -23,9 +23,10 @@ use crate::model::color::DrawingColor;
 use crate::model::formatting::{DocDefaults, DocFormatting, StyleDef, TblStylePart, Theme};
 use crate::model::props::{BorderSpec, ColorSpec, PPr, RFonts, RPr, ShadingSpec, TabSpec, TblPr, TcPr, TrPr, UnderlineSpec};
 
-/// `TOGGLES` (resolve.ts:17): the toggle properties, combined by XOR between style levels.
-pub const TOGGLES: [&str; 13] =
-    ["b", "bCs", "i", "iCs", "caps", "smallCaps", "strike", "dstrike", "outline", "shadow", "emboss", "imprint", "vanish"];
+/// The toggle properties, combined by XOR between style levels: `TOGGLES` (resolve.ts:17) without `dstrike`, which is no
+/// toggle for Word (nor in ECMA-376 17.7.3): struck in the paragraph and in the character style is struck
+/// (`rc-toggles/tg-dstrike`).
+pub const TOGGLES: [&str; 12] = ["b", "bCs", "i", "iCs", "caps", "smallCaps", "strike", "outline", "shadow", "emboss", "imprint", "vanish"];
 
 /// The field of toggle `k` (index into [`TOGGLES`]).
 fn toggle_mut(r: &mut RPr, k: usize) -> Option<&mut Option<bool>> {
@@ -37,12 +38,11 @@ fn toggle_mut(r: &mut RPr, k: usize) -> Option<&mut Option<bool>> {
         4 => &mut r.caps,
         5 => &mut r.small_caps,
         6 => &mut r.strike,
-        7 => &mut r.dstrike,
-        8 => &mut r.outline,
-        9 => &mut r.shadow,
-        10 => &mut r.emboss,
-        11 => &mut r.imprint,
-        12 => &mut r.vanish,
+        7 => &mut r.outline,
+        8 => &mut r.shadow,
+        9 => &mut r.emboss,
+        10 => &mut r.imprint,
+        11 => &mut r.vanish,
         _ => return None,
     })
 }
@@ -56,12 +56,11 @@ fn toggle(r: &RPr, k: usize) -> Option<bool> {
         4 => r.caps,
         5 => r.small_caps,
         6 => r.strike,
-        7 => r.dstrike,
-        8 => r.outline,
-        9 => r.shadow,
-        10 => r.emboss,
-        11 => r.imprint,
-        12 => r.vanish,
+        7 => r.outline,
+        8 => r.shadow,
+        9 => r.emboss,
+        10 => r.imprint,
+        11 => r.vanish,
         _ => None,
     }
 }
@@ -494,7 +493,7 @@ impl StyleResolver {
 #[must_use]
 pub fn cascade_rpr(doc_defaults: Option<&RPr>, style_levels: &[Option<&RPr>], direct: Option<&RPr>) -> RPr {
     let mut out = doc_defaults.cloned().unwrap_or_default();
-    let mut toggled: [Option<bool>; 13] = [None; 13];
+    let mut toggled: [Option<bool>; TOGGLES.len()] = [None; TOGGLES.len()];
     for lvl in style_levels.iter().flatten() {
         let mut rest = (*lvl).clone();
         for (k, name) in TOGGLES.iter().enumerate() {
@@ -581,11 +580,26 @@ const HIGHLIGHT: [(&str, &str); 16] = [
     ("white", "FFFFFF"),
 ];
 
-/// `highlightHex(name)` (resolve.ts:305).
+/// `highlightHex(name)` (resolve.ts:305): the colours of the frozen TS ([`word_highlight_hex`]: Word's).
 #[must_use]
 pub fn highlight_hex(name: Option<&str>) -> Option<&'static str> {
     let n = name?;
     HIGHLIGHT.iter().find(|(k, _)| *k == n).map(|(_, v)| *v)
+}
+
+/// The highlight as Word writes it in its PDF (`looks/highlight`): the named web colours for six of the dark and grey
+/// ones.
+#[must_use]
+pub fn word_highlight_hex(name: Option<&str>) -> Option<&'static str> {
+    Some(match name? {
+        "darkBlue" => "00008B",
+        "darkCyan" => "008B8B",
+        "darkGreen" => "006400",
+        "darkRed" => "8B0000",
+        "darkGray" => "A9A9A9",
+        "lightGray" => "D3D3D3",
+        n => return highlight_hex(Some(n)),
+    })
 }
 
 /// `rgb(hex)` (resolve.ts:312) over UTF-16 units: `parseInt` of each pair.
@@ -593,10 +607,78 @@ fn rgb(hex: &[u16]) -> [f64; 3] {
     [parse_int_slice(hex, 0, 2, 16), parse_int_slice(hex, 2, 4, 16), parse_int_slice(hex, 4, 6, 16)]
 }
 
-/// `applyTintShade(hex, tint, shade)` (resolve.ts:327): Word's theme tint/shade on the HSL
-/// lightness, channels truncated.
+/// How a theme colour takes its `w:themeTint`/`w:themeShade`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum TintRule {
+    /// Word's integer arithmetic ([`apply_tint_shade`])
+    #[default]
+    Word,
+    /// the frozen TS's ([`ts_apply_tint_shade`]; strict replays only)
+    Ts,
+}
+
+/// Word's theme tint and shade: hue, lightness and saturation as integers of a circle of 1,530 (6 × 255) steps, every
+/// division truncated. Equal to Word on the 3,264 measured samples (`answers/tint`: 48 colours, 34 tints, 34 shades).
 #[must_use]
 pub fn apply_tint_shade(hex: &str, tint: Option<&str>, shade: Option<&str>) -> String {
+    let byte = |s: Option<&str>| s.filter(|s| !s.is_empty()).map(|s| i32::from(u8::from_str_radix(s, 16).unwrap_or(0xFF)));
+    let (tint, shade) = (byte(tint), byte(shade));
+    if (tint.is_none() && shade.is_none()) || !uo_drawingml::dml::is_hex6(hex) {
+        return upper(hex);
+    }
+    const FULL: i32 = 1530;
+    const SIXTH: i32 = 255;
+    let at = |i: usize| hex.get(i..i + 2).and_then(|h| u8::from_str_radix(h, 16).ok()).map_or(0, i32::from);
+    let (r, g, b) = (at(0), at(2), at(4));
+    let (mx, mn) = (r.max(g).max(b), r.min(g).min(b));
+    let (d, sum) = (mx - mn, mx + mn);
+    let mut l = sum * 3;
+    let (mut h, mut s) = (0, 0);
+    if d != 0 {
+        s = d * FULL / if l <= FULL / 2 { sum } else { 510 - sum };
+        h = if r == mx {
+            (g - b) * SIXTH / d
+        } else if g == mx {
+            2 * SIXTH + (b - r) * SIXTH / d
+        } else {
+            4 * SIXTH + (r - g) * SIXTH / d
+        };
+    }
+    if let Some(v) = shade {
+        l = l * v / 255;
+    }
+    if let Some(v) = tint {
+        l = (l * v + FULL * (255 - v)) / 255;
+    }
+    let high = if l <= FULL / 2 { l * (FULL + s) / FULL } else { l + s - l * s / FULL };
+    let low = 2 * l - high;
+    let channel = |hue: i32| {
+        let hue = hue.rem_euclid(FULL);
+        let v = if hue < SIXTH {
+            low + (high - low) * hue / SIXTH
+        } else if hue < 3 * SIXTH {
+            high
+        } else if hue < 4 * SIXTH {
+            low + (high - low) * (4 * SIXTH - hue) / SIXTH
+        } else {
+            low
+        };
+        v * 255 / FULL
+    };
+    format!("{:02X}{:02X}{:02X}", channel(h + 2 * SIXTH), channel(h), channel(h - 2 * SIXTH))
+}
+
+fn tinted(hex: &str, tint: Option<&str>, shade: Option<&str>, rule: TintRule) -> String {
+    match rule {
+        TintRule::Word => apply_tint_shade(hex, tint, shade),
+        TintRule::Ts => ts_apply_tint_shade(hex, tint, shade),
+    }
+}
+
+/// `applyTintShade(hex, tint, shade)` (resolve.ts:327): the theme tint/shade of the frozen TS, on the HSL lightness,
+/// channels truncated.
+#[must_use]
+pub fn ts_apply_tint_shade(hex: &str, tint: Option<&str>, shade: Option<&str>) -> String {
     let tint = tint.filter(|s| !s.is_empty());
     let shade = shade.filter(|s| !s.is_empty());
     if tint.is_none() && shade.is_none() {
@@ -696,11 +778,17 @@ impl<'a> ColorRef<'a> {
 /// `resolveColor(spec, theme)` (resolve.ts:351): RRGGBB, or `None` for automatic.
 #[must_use]
 pub fn resolve_color(spec: Option<ColorRef<'_>>, theme: &Theme) -> Option<String> {
+    resolve_color_with(spec, theme, TintRule::Word)
+}
+
+/// [`resolve_color`] with the tint and shade of `rule`.
+#[must_use]
+pub fn resolve_color_with(spec: Option<ColorRef<'_>>, theme: &Theme, rule: TintRule) -> Option<String> {
     let spec = spec?;
     if let Some(tc) = spec.theme_color.filter(|s| !s.is_empty()) {
         let key = word_theme_slot(tc);
         if let Some(base) = theme.colors.get(key).filter(|s| !s.is_empty()) {
-            return Some(apply_tint_shade(base, spec.theme_tint, spec.theme_shade));
+            return Some(tinted(base, spec.theme_tint, spec.theme_shade, rule));
         }
     }
     let v = spec.val.filter(|s| !s.is_empty())?;
@@ -738,19 +826,25 @@ fn is_pct(v: &str) -> bool {
 /// pattern over the fill; `None` = no shading.
 #[must_use]
 pub fn shading_fill(shd: Option<&ShadingSpec>, theme: &Theme) -> Option<String> {
+    shading_fill_with(shd, theme, TintRule::Word)
+}
+
+/// [`shading_fill`] with the tint and shade of `rule`.
+#[must_use]
+pub fn shading_fill_with(shd: Option<&ShadingSpec>, theme: &Theme, rule: TintRule) -> Option<String> {
     let shd = shd?;
     if shd.val.as_deref() == Some("nil") {
         return None;
     }
     let fg = || -> String {
-        resolve_color(Some(ColorRef { val: shd.color.as_deref(), theme_color: shd.theme_color.as_deref(), ..ColorRef::default() }), theme)
-            .unwrap_or_else(|| "000000".into())
+        let c = ColorRef { val: shd.color.as_deref(), theme_color: shd.theme_color.as_deref(), ..ColorRef::default() };
+        resolve_color_with(Some(c), theme, rule).unwrap_or_else(|| "000000".into())
     };
     if shd.val.as_deref() == Some("solid") {
         return Some(fg());
     }
     let fill = if shd.theme_fill.as_deref().is_some_and(|s| !s.is_empty()) {
-        resolve_color(
+        resolve_color_with(
             Some(ColorRef {
                 val: None,
                 theme_color: shd.theme_fill.as_deref(),
@@ -758,6 +852,7 @@ pub fn shading_fill(shd: Option<&ShadingSpec>, theme: &Theme) -> Option<String> 
                 theme_shade: shd.theme_fill_shade.as_deref(),
             }),
             theme,
+            rule,
         )
     } else {
         match shd.fill.as_deref() {
@@ -809,7 +904,9 @@ mod tests {
         assert_eq!(apply_tint_shade("156082", Some("33"), None), "C1E4F5");
         assert_eq!(apply_tint_shade("156082", Some("99"), None), "45B0E1");
         assert_eq!(apply_tint_shade("156082", None, Some("BF")), "0F4761");
-        assert_eq!(apply_tint_shade("zz", Some("10"), None), "NANNANNAN");
+        assert_eq!(apply_tint_shade("000000", Some("A5"), None), "5A5A5A");
+        assert_eq!(apply_tint_shade("zz", Some("10"), None), "ZZ");
+        assert_eq!(ts_apply_tint_shade("zz", Some("10"), None), "NANNANNAN");
     }
 
     #[test]

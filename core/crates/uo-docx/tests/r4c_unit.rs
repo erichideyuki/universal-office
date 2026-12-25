@@ -46,7 +46,7 @@ fn doc(body: &str) -> String {
 
 fn read_with(limits: DocxLimits, sources: bool, body: &str) -> Result<(Vec<Paragraph>, Vec<BookmarkEvent>), DocxError> {
     let pkg = package();
-    let opts = ReadOptions { sources, limits };
+    let opts = ReadOptions { sources, limits, ..ReadOptions::default() };
     let mut ctx = ReadCtx::new(&pkg, &opts);
     let d = parse(doc(body), if sources { &DOCX_POS } else { &DOCX }).unwrap();
     let part = if sources { ctx.source_part("word/document.xml", &d) } else { None };

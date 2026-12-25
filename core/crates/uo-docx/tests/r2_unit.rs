@@ -396,7 +396,10 @@ fn based_on_chain_limit_and_missing_parts() {
     let ctx = ReadCtx::new(&pkg, &opts);
     assert_eq!(read_styles(&ctx).unwrap().len(), 7);
     let none = package(&[]);
-    assert!(read_styles(&ReadCtx::new(&none, &opts)).unwrap().is_empty());
+    // (Word's own defaults without the part; the frozen TS's reading has none)
+    assert_eq!(read_styles(&ReadCtx::new(&none, &opts)).unwrap().keys().map(|k| &**k).collect::<Vec<_>>(), ["docDefaults"]);
+    let ts = ReadOptions { ts_text: true, ..ReadOptions::default() };
+    assert!(read_styles(&ReadCtx::new(&none, &ts)).unwrap().is_empty());
 }
 
 // ───────────────────────── table-styles.ts ─────────────────────────

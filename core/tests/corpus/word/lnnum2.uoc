@@ -647,7 +647,7 @@ l 369.65 = = = 18i3Hxg
 l 382.97 = = = 19i4Hxg
 
 === ln-objects
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
+@ why comparison: Word writes the number of a line with a note reference after its text, so the extraction makes two lines of it
 --- word/headerdefault.xml < @headerdefault.xml-1
 @@ 5 16
 <w:t xml:space="preserve">cabecalho Hxg</w:t>

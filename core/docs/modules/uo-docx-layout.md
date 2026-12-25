@@ -4065,7 +4065,7 @@ documented.
 | linked text boxes (`ts_linked_box_cell_chain`) | a box of a chain is never left empty: when widows/orphans (or its height) would send everything on, it keeps the lines that fit without the widow rule, at least the first line; mode 15 wraps a cell's text around a `layoutInCell="0"` box too | box 1 empty, the chain starts in box 2; no wrap | `engine/chain.rs` `keep_first_lines`, `engine/floats.rs` |
 | REF/PAGEREF/NOTEREF to an undefined bookmark (`ts_ref_bookmarks`) | missing, without `w:bookmarkEnd` or ending before it starts: REF (every switch) "Erro! Fonte de referência não encontrada.", PAGEREF/NOTEREF "Erro! Indicador não definido." — in BOLD (also STYLEREF's error); a range over several paragraphs = all of them (line breaks); a bookmark in a cell, a text box or a header = its range's text (with the bookmark marks of a lossless read) | the start paragraph's text, the page of its paragraph, the cached result | `engine/field_refs.rs` (`bookmark_where`, `ref_error`, `bookmark_error`, `is_ref_error_text`), `engine/fields.rs` PAGEREF, `para.rs` `DRun::bold` |
 
-Open (not applied): the theme tint/shade rounding (`ts_theme_tint` reserved: no model reproduces Word's 3,356 samples in
+Open then, solved since (see "Conformance — text and paragraphs"): the theme tint/shade rounding (`ts_theme_tint` reserved: no model reproduces Word's 3,356 samples in
 `tests/oracle_w7c/tint/word-samples.tsv` — the TS rule hits 2,323, pinned by `word_w7c` `tint_shade_samples_against_the_ts_rule`)
 and the hyphenation patterns (`ts_hyphenation_patterns` reserved; the `hyphword` measurement: line splits equal to Word in
 pt 877/900, en 809/900, es 898/900 paragraphs) — uo-bindings.md "Wave 7c — W". The .NET port
@@ -5286,6 +5286,46 @@ chain, before the open installed families `OPEN_SYMBOL_FALLBACKS`); the measured
 `segoe_ui_symbol_stand_in_keeps_words_advances` (with the generated face). Not checked on a host without the Microsoft
 fonts end to end (the Windows corpus run has Segoe UI Symbol itself).
 
+## Conformance — text and paragraphs (2026-12)
+
+Rules found with the conformance corpus (`core/tests/corpus/word`, group `textrules` for the ones measured for this
+work; Word 365 through `tools/conformance/office.mjs`). All behind ONE switch, `LayoutOptions::ts_text_rules` (`ts_strict`
+and the wasm strict bit of the lines keep 0.9), except the reader rules (`uo-docx.md`) and the tint (`ts_theme_tint`).
+
+| Rule | Word | Where | Documents |
+|---|---|---|---|
+| A page does not end with an automatic hyphen (mode 15) | after widow and orphan control the last hyphenated line goes to the next page, once, unless it would leave the first line alone; the same at the cut of a table cell | `engine/flow.rs`, `table.rs` `widow_cut` | wc-hyphpara/hp-pp-serif, tr-hypage* |
+| `w:consecutiveHyphenLimit` | counts again on each page | `engine/flow.rs`, `lines.rs` `new_page` | tr-hyplimit* |
+| One-letter piece at the start of a line, modes ≤ 14 | only when the hyphen and the next letter also fit | `hyphenate.rs` | wc-hyphpara |
+| Squeezed last line of `jc=both` | drawn with the squeezed spaces, never past the margin; final punctuation is taken in when the spaces allow it (modes ≤ 14: when some 3/10 of it fits), else hangs | `lines.rs` `squeezed`/`hung` | justify, fecompress, fehangcomp, hang15 |
+| Centred or right tab text wider than the room, modes ≤ 14 | starts at the margin | `lines.rs` | tabs/tabs-overflow-c14 |
+| Bar tab | a black 0.14 pt line 2.8 tw right of the stop, the height of each line | `paint.rs` `paint_bars` | wc-l-tabs/tabs-bar-c14 |
+| `w:wordWrap` 0 | a word that does not fit breaks at any character; a justified line still squeezes its spaces for the whole word when that costs less than the room the break would leave | `lines.rs` `any_char` | rc-para/pa-off-wordWrap |
+| `w:textAlignment` | top: the ascents meet; center: the middles; bottom: the descents; against the tallest glyph of the line | `paint.rs` `text_align_drop` | rc-para/pa-textalign-*, tr-align-* |
+| `w:beforeLines`, `w:afterLines` | hundredths of a line of 240 tw, or of the pitch of the section's grid | `para.rs` `section_line_unit` | rc-para/pa-lines, tr-lines* |
+| PAGE after a page break in its paragraph | the page the FIELD is on | `engine/flow.rs` `note_page_fields`, `engine/fields.rs` | rc-fields/fl-simple |
+| Toggles in a paragraph whose mark is hidden | each joined paragraph keeps its own style | `RtPara::run_styles` | rc-toggles/tg-vanish |
+| Strikeout | OS/2 `yStrikeoutPosition` is the TOP of the line; the double one stands a thickness above and below | `paint.rs`, `FontMetrics::strikeout` | rc-toggles/tg-dstrike, looks/text |
+| Outline, emboss, imprint, shadow | the outline is a 0.14 pt contour without fill; the others are offset copies | `para.rs` `LegacyFx`, `paint.rs` `push_with` | rc-toggles/tg-*, tr-legacy-fx |
+| Highlight | six dark and grey names have the web colours | `uo-docx` `word_highlight_hex` | looks/highlight |
+| Theme tint and shade | integer HLS on a circle of 1,530: 3,356 of 3,356 samples | `uo-docx` `apply_tint_shade` | answers/tint, `word_w7c` `tint_shade_samples` |
+| Check box | a square stroked 0.72 pt, its side the cell less 19 device pixels | `paint.rs`, `para.rs` | cbline, tr-check* |
+| Drop-down without entries | five en spaces | `para.rs` | hidetext/ff-dropdown |
+| REF of several paragraphs | each paragraph with the formatting of its source | `engine/field_refs.rs` `ref_runs` | w7c-refbm/rb-multi |
+| Formula error message | bold in every language | `para.rs` | wc-formula25/b25-en-US |
+| Subscript | the measured size of the table also for Cambria past 100 pt (60 %) | `para.rs` | wc-l-supbig/supbig-cambria |
+| "Segoe UI Baltic", "Segoe UI CE" | Segoe UI | `fonts.rs` | wc-fonts_sys |
+| Dutch ë after a break inside the word | written e at the start of the line | `paint.rs` `dutch_line_start` | wc-hyphpara nl |
+
+Left, with what is known:
+
+- **Hyphenation points** of words that are in none of the measured lists. No points were added in this work: a residue is a
+  word whose points our patterns guess wrong, and only Word's own dictionary has the answer. Not closed by rule.
+- 5 of 446 measured justified first-piece hyphenations: Word moves the whole word though the piece fits ("there-fore",
+  "con-trac-tual"); neither the ratio of the spaces nor the rest of the word separates them from the 441.
+- **Han characters without a font**: Word's choice changes from one character to the next within a run; no rule found.
+- `bidi/ctl-depth-overflow`: Word breaks a line inside 130 control characters.
+- `enspace/es-calibri`: Word breaks lines with the nominal U+2004 and U+2006 but draws them as 1/3 and 1/6 of an em dash.
 ## Conformance: drawings and wrapping (2026-12-24)
 
 `LayoutOptions::ts_drawings` is the frozen TS behaviour (parity replays only). Measured in Word 365 (the groups of `core/tests/corpus/word` in parentheses); modes 12, 14 and 15 agree unless said.

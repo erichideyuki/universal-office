@@ -187,7 +187,7 @@ fn run_html(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
                     joined.push_unit(0x20);
                 }
                 for r in &np.runs {
-                    escape_html_into(&mut joined, r.text.units());
+                    escape_html_into(&mut joined, if ctx.ts_losses { &r.text } else { r.seen_text() }.units());
                 }
             }
             if ctx.ts_losses {
@@ -212,7 +212,7 @@ fn run_html(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
         return b;
     }
     let mut text = U16Buf::new();
-    escape_html_into(&mut text, run.text.units());
+    escape_html_into(&mut text, if ctx.ts_losses { &run.text } else { run.seen_text() }.units());
     if text.is_empty() {
         return out;
     }

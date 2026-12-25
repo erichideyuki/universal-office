@@ -72,7 +72,7 @@ fn read_all(sources: bool, limits: DocxLimits) -> usize {
     let pkg = package();
     let mut n = 0;
     for body in bodies() {
-        let opts = ReadOptions { sources, limits: limits.clone() };
+        let opts = ReadOptions { sources, limits: limits.clone(), ..ReadOptions::default() };
         let mut ctx = ReadCtx::new(&pkg, &opts);
         let d = parse(format!("<w:document {NS}><w:body>{body}</w:body></w:document>"), if sources { &DOCX_POS } else { &DOCX }).unwrap();
         let part = if sources { ctx.source_part("word/document.xml", &d) } else { None };

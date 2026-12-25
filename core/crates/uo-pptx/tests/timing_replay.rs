@@ -917,7 +917,7 @@ fn b6a_timing_matches_the_ts() {
 fn formula_evaluator_matches_the_ts() {
     let cap = Capture::read(captures().join("timing-formula.capture")).unwrap();
     let text = gunzip(&std::fs::read(captures().join("timing-formula.formulas.gz")).unwrap());
-    let mk = |x: f64, y: f64, w: f64, h: f64, r: f64, d: Option<f64>| FormulaVars { x, y, w, h, r, dollar: d };
+    let mk = |x: f64, y: f64, w: f64, h: f64, r: f64, d: Option<f64>| FormulaVars { x, y, w, h, r, dollar: d, now: None };
     let vars = [mk(0.5, 0.4, 0.2, 0.1, 15.0, None), mk(0.0, 0.0, 0.0, 0.0, 0.0, None), mk(1.25, -0.3, 3.0, 0.007, -90.0, Some(0.37))];
     let mut cache = FormulaCache::new();
     let mut bad: Vec<String> = Vec::new();

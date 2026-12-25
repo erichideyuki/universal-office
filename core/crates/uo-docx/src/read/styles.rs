@@ -196,16 +196,43 @@ enum Base<'a> {
 /// `basedOn` chain over the document defaults, by styleId in the TS `Map` order, and the
 /// reserved `docDefaults` entry last.
 pub fn read_styles_xml(doc: Option<&XmlDocument>, limits: &DocxLimits) -> Result<StylesMap, DocxError> {
-    let mut out = StylesMap::new();
-    let Some(doc) = doc else { return Ok(out) };
-    let root = doc.root();
+    let Some(doc) = doc else { return Ok(StylesMap::new()) };
+    let (def_run, def_para) = default_props(doc.root().first_child("w:docDefaults"));
+    styles_over(Some(doc), def_run, def_para, limits)
+}
 
-    let defaults = root.first_child("w:docDefaults");
-    let def_run = read_style_run_props(defaults.and_then(|d| d.first_child("w:rPrDefault").unwrap_or(d).first_child("w:rPr")));
-    let def_para = read_style_para_props(defaults.and_then(|d| d.first_child("w:pPrDefault").unwrap_or(d).first_child("w:pPr")));
+/// [`read_styles_xml`] over Word's own defaults for the ones the file does not have
+/// ([`super::parts::read_word_style_sheet`]).
+pub fn read_word_styles_xml(doc: Option<&XmlDocument>, limits: &DocxLimits) -> Result<StylesMap, DocxError> {
+    let (mut def_run, mut def_para) = default_props(doc.and_then(|d| d.root().first_child("w:docDefaults")));
+    let (run, para) = super::parts::missing_doc_defaults(doc);
+    if (run || para)
+        && let Some(d) = super::parts::parse_text(super::parts::WORD_DOC_DEFAULTS)?
+    {
+        let (r, p) = default_props(Some(d.root()));
+        if run {
+            def_run = r;
+        }
+        if para {
+            def_para = p;
+        }
+    }
+    styles_over(doc, def_run, def_para, limits)
+}
+
+/// The run and paragraph properties of a `w:docDefaults`.
+fn default_props(defaults: Option<Element<'_>>) -> (RunProps, ParaProps) {
+    (
+        read_style_run_props(defaults.and_then(|d| d.first_child("w:rPrDefault").unwrap_or(d).first_child("w:rPr"))),
+        read_style_para_props(defaults.and_then(|d| d.first_child("w:pPrDefault").unwrap_or(d).first_child("w:pPr"))),
+    )
+}
+
+fn styles_over(doc: Option<&XmlDocument>, def_run: RunProps, def_para: ParaProps, limits: &DocxLimits) -> Result<StylesMap, DocxError> {
+    let mut out = StylesMap::new();
 
     let mut raw: JsMap<Str, Raw> = JsMap::new();
-    for st in root.children_named("w:style") {
+    for st in doc.into_iter().flat_map(|d| d.root().children_named("w:style")) {
         let type_ = st.attr("w:type");
         if type_ != Some("paragraph") && type_ != Some("character") {
             continue;
@@ -283,5 +310,6 @@ pub fn read_styles_text(xml: &str, limits: &DocxLimits) -> Result<StylesMap, Doc
 
 /// `readStyles(pkg)` (styles.ts:77): the resolved styles of `word/styles.xml`.
 pub fn read_styles(ctx: &ReadCtx<'_>) -> Result<StylesMap, DocxError> {
-    read_styles_xml(part_doc(ctx, "word/styles.xml")?.as_ref(), &ctx.limits).map_err(|e| e.in_part("word/styles.xml"))
+    let read = if ctx.ts_text { read_styles_xml } else { read_word_styles_xml };
+    read(part_doc(ctx, "word/styles.xml")?.as_ref(), &ctx.limits).map_err(|e| e.in_part("word/styles.xml"))
 }

@@ -218,8 +218,10 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
 /// 14) before front D (2026-12-13: right-to-left paragraphs laid out mirrored and cut at their bidi levels, so a linked run of
 /// mixed direction is several pieces and a mirrored line can come back onto the page), and (11634, 9054,
 /// 1478, 14) before the click of a turned shape reached to its text object, and (11640, 9059, 1478, 14) before
-/// `!SlidesRules::ts_text` (2026-12: the text bodies break and stand as PowerPoint's, so linked runs take other lines).
-const PP_LINKS: (u64, u64, u64, usize) = (11930, 9623, 1491, 14);
+/// `!SlidesRules::ts_text` (2026-12: the text bodies break and stand as PowerPoint's, so linked runs take other lines), and
+/// (11930, 9623, 1491, 14) before d0af1e3f (emoji drawn as pictures, the
+/// colour of levels without a style).
+const PP_LINKS: (u64, u64, u64, usize) = (11925, 9620, 1491, 14);
 
 /// The text of the PDF is the text of the lists: the multiset of characters the runs draw (those the face has a glyph
 /// for) equals the multiset read back through the ToUnicode maps, over the samples and some generated decks.

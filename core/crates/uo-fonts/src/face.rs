@@ -37,6 +37,8 @@ pub struct FontMetrics {
     pub x_avg_char_width: Option<i16>,
     /// OS/2 length >= 42
     pub panose: Option<[u8; 10]>,
+    /// OS/2 length >= 30: `yStrikeoutPosition` and `yStrikeoutSize`
+    pub strikeout: Option<(i16, i16)>,
     /// 0 unless the post table is at least 12 bytes
     pub underline_position: i16,
     pub underline_thickness: i16,
@@ -113,6 +115,9 @@ impl Face {
         }
         if os2.length >= 4 {
             metrics.x_avg_char_width = Some(view.i16(o + 2)?);
+        }
+        if os2.length >= 30 {
+            metrics.strikeout = Some((view.i16(o + 28)?, view.i16(o + 26)?));
         }
         if os2.length >= 42 {
             metrics.panose = Some(<[u8; 10]>::try_from(view.slice(o + 32, 10)?).map_err(|_| FontError::OutOfBounds)?);

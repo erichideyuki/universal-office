@@ -614,7 +614,7 @@ fn documents_are_empty_without_content() {
 fn links_join_neighbours_with_the_same_target_and_split_anchors() {
     let rels = "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\
 <Relationship Id=\"l1\" Type=\"x\" Target=\"https://a.test/\" TargetMode=\"External\"/><Relationship Id=\"l2\" Type=\"x\" Target=\"mailto:b@c\" TargetMode=\"External\"/></Relationships>";
-    let body = "<w:p><w:hyperlink r:id=\"l1\"><w:r><w:t>one </w:t></w:r><w:r><w:t>two</w:t></w:r></w:hyperlink><w:hyperlink r:id=\"l2\"><w:r><w:t>m</w:t></w:r></w:hyperlink>\
+    let body = "<w:p><w:hyperlink r:id=\"l1\"><w:r><w:t xml:space=\"preserve\">one </w:t></w:r><w:r><w:t>two</w:t></w:r></w:hyperlink><w:hyperlink r:id=\"l2\"><w:r><w:t>m</w:t></w:r></w:hyperlink>\
 <w:hyperlink w:anchor=\"bm\"><w:r><w:t>jump</w:t></w:r></w:hyperlink><w:r><w:t>plain</w:t></w:r><w:hyperlink r:id=\"l1\"><w:r><w:t>again</w:t></w:r></w:hyperlink></w:p>";
     let package = package(vec![part("word/document.xml", &doc_xml(body)), part("word/_rels/document.xml.rels", rels)]);
     let links = document_links(&read(&package).body);

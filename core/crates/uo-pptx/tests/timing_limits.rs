@@ -66,7 +66,7 @@ fn units(_: Option<&AnimTarget>, kind: &str) -> f64 {
 fn parse_model(doc: &uo_opc::xml::Document, limits: &Limits) -> TimingModel {
     let color = |_: uo_opc::xml::Element<'_>| Some(CssColor::new("#112233"));
     let hb = |_: &str| true;
-    let inp = TimingInputs { units: &units, color: Some(&color), has_background: Some(&hb) };
+    let inp = TimingInputs { units: &units, color: Some(&color), has_background: Some(&hb), ts: false };
     parse_slide_timing(doc.root(), &inp, limits)
 }
 
@@ -226,7 +226,7 @@ fn m2_slideshow_soak_is_flat() {
 
 #[test]
 fn m5_formula_cache_is_capped_and_neutral() {
-    let vars = FormulaVars { x: 0.5, y: 0.25, w: 0.2, h: 0.1, r: 0.0, dollar: Some(0.3) };
+    let vars = FormulaVars { x: 0.5, y: 0.25, w: 0.2, h: 0.1, r: 0.0, dollar: Some(0.3), now: None };
     let mut small = FormulaCache::with_cap(16);
     let mut big = FormulaCache::new();
     let mut plain = FormulaCache::with_cap(1);
@@ -290,7 +290,7 @@ fn effect_over(a: TimeArena, id: NodeId) -> (uo_pptx::playback::PlaybackSlide, A
         anim_start_ms: 0.0,
         step_start_ms: vec![0.0],
         end_ms: 5000.0,
-        effects: vec![PlacedEffect { fx, t0: 0.0, step: 0, end_at: None }],
+        effects: vec![PlacedEffect { fx, t0: 0.0, step: 0, end_at: None, after_at: None }],
         model: model.clone(),
     };
     (ps, model)
@@ -426,7 +426,7 @@ fn hostile_hand_built_models_do_not_panic() {
         c.accel = Some(nan);
         c.decel = Some(1e308);
         c.spd = Some(0.0);
-        c.tm_filter = Some(vec![]);
+        c.tm_filter = Some(Box::default());
         let b = n.bhvr_mut();
         b.tav = Some(vec![]);
         b.attr_names = Some(vec!["ppt_x".into(), "style.color".into(), "fillcolor".into()]);

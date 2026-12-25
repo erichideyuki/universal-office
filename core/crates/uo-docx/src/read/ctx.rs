@@ -56,6 +56,8 @@ pub struct ReadCtx<'p> {
     pub counters: ReadCounters,
     /// the source store (`{ sources: true }`)
     pub sources: Option<SourceStore>,
+    /// [`ReadOptions::ts_text`]
+    pub ts_text: bool,
     /// stories open below the body (cells, textboxes, groups): see [`ReadCtx::enter_nested`]
     nesting: u32,
     /// the part being read and its counts
@@ -77,6 +79,7 @@ impl<'p> ReadCtx<'p> {
             media: MediaStore::new(),
             counters: ReadCounters::default(),
             sources: opts.sources.then(SourceStore::default),
+            ts_text: opts.ts_text,
             nesting: 0,
             part: None,
             counts: PartCounts::default(),

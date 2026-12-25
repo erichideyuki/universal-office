@@ -77,7 +77,7 @@ fn render(bytes: Vec<u8>, o: &PdfOptions) -> (usize, Result<Vec<u8>, PdfError>) 
         hyphenation_loaded: hyphenation.ids().into_iter().map(Box::<str>::from).collect::<IndexSet<_>>(),
         ..LayoutOptions::default()
     };
-    let opened = open(bytes, &ReadOptions { sources: false, limits: DocxLimits::DEFAULT }).unwrap();
+    let opened = open(bytes, &ReadOptions { sources: false, limits: DocxLimits::DEFAULT, ..ReadOptions::default() }).unwrap();
     let cache = Arc::clone(source.cache());
     let src: Arc<dyn FaceSource> = Arc::clone(&source) as Arc<dyn FaceSource>;
     let registry = Arc::new(FontRegistry::new(FontBudget::NATIVE_DESKTOP, Arc::clone(&cache)).with_source(src));

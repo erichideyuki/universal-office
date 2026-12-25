@@ -457,7 +457,7 @@ fn split_content_at(
     if cut > 0.0
         && let Some(ps) = paras
     {
-        cut = widow_cut(c, ps, cut);
+        cut = widow_cut(c, ps, cut, cx.ldoc.compat_mode() >= 15.0 && !cx.opts.ts_text_rules);
         if keep {
             cut = keep_cut(c, ps, cut);
         }
@@ -760,8 +760,9 @@ fn nested_row_cut(c: &CellContent, mut cut: f64) -> f64 {
 }
 
 /// `widowCut(c, paras, cut)` (table.ts:227): widows/orphans of the cell paragraphs the cut
-/// crosses, as in the body — mode 15 only (oracle rowwidow).
-fn widow_cut(c: &CellContent, paras: &IndexMap<LineRef, ParaSplitInfo>, cut: f64) -> f64 {
+/// crosses, as in the body — mode 15 only (oracle rowwidow). `hyphens`: the page does not end with an automatic hyphen, as
+/// in the body too (mode 15; `textrules/tr-hypage-cell`).
+fn widow_cut(c: &CellContent, paras: &IndexMap<LineRef, ParaSplitInfo>, cut: f64, hyphens: bool) -> f64 {
     let mut by_ref: IndexMap<&LineRef, Vec<&PassLine>> = IndexMap::new();
     for l in &c.lines {
         by_ref.entry(&l.at).or_default().push(l);
@@ -769,7 +770,7 @@ fn widow_cut(c: &CellContent, paras: &IndexMap<LineRef, ParaSplitInfo>, cut: f64
     let mut out = cut;
     for (r, mine) in &by_ref {
         let Some(info) = paras.get(*r) else { continue };
-        if !info.widow {
+        if !info.widow && !hyphens {
             continue;
         }
         let n1 = mine.iter().filter(|l| l.y + l.height <= cut + 0.5).count();
@@ -780,11 +781,17 @@ fn widow_cut(c: &CellContent, paras: &IndexMap<LineRef, ParaSplitInfo>, cut: f64
         #[expect(clippy::float_cmp, reason = "the TS `mine.length === info.lines`")]
         let has_first = mine.len() as f64 == info.lines;
         let mut keep = n1;
-        if keep == 1 && has_first {
+        if info.widow && keep == 1 && has_first {
             keep = 0;
-        } else if mine.len() - n1 == 1 && n1 >= 2 {
+        } else if info.widow && mine.len() - n1 == 1 && n1 >= 2 {
             keep -= 1;
             if keep == 1 && has_first {
+                keep = 0;
+            }
+        }
+        if hyphens && keep > 1 && mine.get(keep - 1).is_some_and(|l| l.hyph.is_some()) {
+            keep -= 1;
+            if info.widow && keep == 1 && has_first {
                 keep = 0;
             }
         }

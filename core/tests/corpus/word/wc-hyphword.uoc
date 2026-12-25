@@ -1282,7 +1282,6 @@ l 177.86 = 49.7 = rung
 l 190.46 = 100.47 = verknöcherung
 
 === hw-de-1
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -2534,7 +2533,6 @@ l 215.78 = 89.7 = fernöstliches
 l 228.38 = = = fernöstliches
 
 === hw-de-2
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -3780,7 +3778,6 @@ l 177.86 = 95.8 = phantasielose
 l 190.46 = = = phantasielose
 
 === hw-de-one14
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -3947,7 +3944,6 @@ l 387.62 145.32 150.78 = E
 l 399.62 18 41.98 = LENA
 
 === hw-de-one14z
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -12286,7 +12282,6 @@ l 367.61 = 77.88 = quijotesca
 l 380.21 = 58.56 = mente
 
 === hw-fr-0
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -15284,7 +15279,6 @@ l 241.1 = 91.45 = démoustiqua
 l 253.7 = = = démoustiqua
 
 === hw-fr-2
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -16479,7 +16473,6 @@ l 266.45 = 49.08 = sent
 l 279.05 = 101.17 = dégorgeassent
 
 === hw-it-0
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -19508,7 +19501,6 @@ l 519.43 = 51.74 = sene
 l 532.03 = 100.07 = rimbucatasene
 
 === hw-it-2
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -20739,7 +20731,6 @@ l 747.1 = 90.83 = infurbirgliene
 l 759.7 = = = infurbirgliene
 
 === hw-nl-0
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -22583,7 +22574,6 @@ l 89.3 = 93.11 = schemerachti
 l 101.9 = 44.05 = ger
 
 === hw-nl-1
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -28014,7 +28004,6 @@ l 430.85 = 89.77 = vassourásse
 l 443.47 = 48.81 = mos
 
 === hw-pp-2
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13

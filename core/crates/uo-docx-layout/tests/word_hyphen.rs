@@ -279,18 +279,20 @@ fn hyphenation_words_1k_equal_word() {
 // 2-character line of mode 14 by character, not modelled: the 16 `hw-de-one14*` paragraphs at i = 1 differ, their line
 // counts are equal). The differences left are points of words not measured ("starkniederschläge", "Choramingavam",
 // "éléphantesque", "Gorgheggiamoglieli").
+// (2026-12: the end of a page, the limit per page and the one-letter pieces of the conformance corpus; record "Conformance
+// — text and paragraphs")
 const HYPHPARA: &Expect = &[
-    ("de", (288, 275, 286), (183, 276)),
+    ("de", (288, 277, 286), (183, 276)),
     ("en", (288, 287, 288), (168, 274)),
-    ("es", (288, 285, 287), (248, 284)),
-    ("fr", (288, 284, 288), (167, 280)),
-    ("it", (288, 287, 288), (252, 286)),
+    ("es", (288, 286, 287), (248, 284)),
+    ("fr", (288, 286, 288), (167, 280)),
+    ("it", (288, 288, 288), (252, 286)),
     ("nl", (288, 285, 288), (221, 281)),
-    ("pp", (288, 286, 287), (212, 283)),
-    ("pt", (288, 286, 288), (246, 285)),
+    ("pp", (288, 287, 288), (212, 283)),
+    ("pt", (288, 287, 288), (246, 285)),
 ];
 const HYPHWORD: &Expect = &[
-    ("de", (948, 931, 948), (888, 940)),
+    ("de", (948, 947, 948), (888, 940)),
     ("en", (900, 900, 900), (809, 880)),
     ("es", (900, 900, 900), (898, 899)),
     ("fr", (900, 900, 900), (820, 884)),

@@ -5,13 +5,15 @@
 //!
 //! Time of each node (SMIL 2.0): local time → (`spd`) → repetition → auto-reverse → accel/decel →
 //! `tmFilter` → progress. After the active end `fill="hold"` freezes the last value; without it the
-//! behaviour stops applying.
+//! behaviour stops applying, but for an `anim`. Where PowerPoint's films differ from the TS ([`ease`], [`ease_bounce`], the
+//! after-effects, the hue), `TimeArena::ts` keeps the TS (`uo-pptx.md`, "Playback measured on the films").
 //!
 //! The TS is lazy (`ShapeAnimHooks`): the painter calls the hooks with the box of each part. [`ShapeHooks`]
 //! is the same structure; the caches (`pathCache`, the formula cache) live in [`AnimCaches`], owned by the
 //! caller and capped (M5).
 
 use std::collections::{HashMap, VecDeque};
+use std::f64::consts::PI;
 use std::rc::Rc;
 
 use uo_dml_render::color::CssColor;
@@ -52,6 +54,43 @@ pub fn accel_decel(f: f64, a: f64, d: f64) -> f64 {
     }
     let td = 1.0 - f;
     1.0 - (r * td * td) / (2.0 * d)
+}
+
+/// The easing of PowerPoint, measured on its films to a pixel (paths with 50 % of acceleration and of deceleration): the speed
+/// grows and falls as a half cosine, not in a line; the times and the constant speed between them are SMIL's.
+pub fn ease(f: f64, a: f64, d: f64) -> f64 {
+    let (mut a, mut d) = (math::max(0.0, a), math::max(0.0, d));
+    if a + d > 1.0 {
+        let k = 1.0 / (a + d);
+        a *= k;
+        d *= k;
+    }
+    let r = 1.0 / (1.0 - a / 2.0 - d / 2.0);
+    // the way of the first `t` of a ramp `w` long
+    let ramp = |t: f64, w: f64| r * (t / 2.0 - w / (2.0 * PI) * math::sin(PI * t / w));
+    if f < a {
+        ramp(f, a)
+    } else if f <= 1.0 - d {
+        r * (f - a / 2.0)
+    } else {
+        1.0 - ramp(1.0 - f, d)
+    }
+}
+
+/// An effect with a bounce at its end: it arrives at `1 - b` of the time, accelerating as [`ease`] does, goes past the end with
+/// the speed it has and comes back twice (three half waves that fade as e^-4). Measured on one film (`b` = 38 %, within 0.005 of
+/// the way); that the number of waves does not depend on `b` is not measured.
+pub fn ease_bounce(f: f64, a: f64, b: f64) -> f64 {
+    let arrive = 1.0 - b;
+    if f < arrive {
+        return ease(f / arrive, a, 0.0);
+    }
+    if f >= 1.0 {
+        return 1.0;
+    }
+    let s = (f - arrive) / b;
+    let speed = 1.0 / (1.0 - math::min(1.0, math::max(0.0, a)) / 2.0) / arrive * b;
+    1.0 + speed / (3.0 * PI) * math::exp(-4.0 * s) * math::sin(3.0 * PI * s)
 }
 
 /// `tmFilter`: piecewise linear map `[[x,y]…]` (x increasing).
@@ -103,7 +142,7 @@ pub fn active_dur_of(a: &TimeArena, n: &TimeNode) -> f64 {
 
 /// Local time (ms since the node began) → fraction 0..1 of the simple time, with repetition,
 /// auto-reverse, accel/decel and `tmFilter`. `None` = ended without holding. Indefinite → 0.
-fn progress_of(n: &TimeNode, local: f64, simple: f64) -> Option<f64> {
+fn progress_of(n: &TimeNode, local: f64, simple: f64, ts: bool) -> Option<f64> {
     if !simple.is_finite() {
         return Some(0.0);
     }
@@ -113,7 +152,9 @@ fn progress_of(n: &TimeNode, local: f64, simple: f64) -> Option<f64> {
     let reps = n.ctn_x().repeat.unwrap_or(1.0);
     let active = if reps == f64::INFINITY { f64::INFINITY } else { period * reps };
     let it = if t >= active {
-        if n.fill.as_deref() != Some("hold") && n.fill.as_deref() != Some("freeze") {
+        // an `anim` that does not say it holds its last value while its effect goes on (measured: the first of two movements)
+        let moved = !ts && n.fill.is_none() && !auto_rev && &*n.tag == "anim";
+        if !moved && n.fill.as_deref() != Some("hold") && n.fill.as_deref() != Some("freeze") {
             return None;
         }
         let frac = reps - math::floor(reps);
@@ -125,7 +166,12 @@ fn progress_of(n: &TimeNode, local: f64, simple: f64) -> Option<f64> {
     };
     let s = if auto_rev && it > simple { 2.0 * simple - it } else { math::min(it, simple) };
     let mut f = if simple > 0.0 { s / simple } else { 1.0 };
-    f = accel_decel(f, n.ctn_x().accel.unwrap_or(0.0), n.ctn_x().decel.unwrap_or(0.0));
+    let (accel, decel) = (n.ctn_x().accel.unwrap_or(0.0), n.ctn_x().decel.unwrap_or(0.0));
+    f = match n.ctn_x().bounce() {
+        _ if ts => accel_decel(f, accel, decel),
+        Some(b) => ease_bounce(f, accel, b),
+        None => ease(f, accel, decel),
+    };
     if let Some(pts) = &n.ctn_x().tm_filter {
         f = tm_filter_map(f, pts);
     }
@@ -438,7 +484,8 @@ fn point_on_path(mp: &MotionPath, f: f64) -> [f64; 2] {
     if mp.total <= 0.0 || mp.pts.len() < 2 {
         return mp.pts[0];
     }
-    let d = math::max(0.0, math::min(1.0, f)) * mp.total;
+    // a bounce goes past the end, on in the direction of the last piece
+    let d = math::max(0.0, math::min(2.0, f)) * mp.total;
     let mut k = 1;
     while k < mp.cum.len() - 1 && mp.cum[k] < d {
         k += 1;
@@ -452,8 +499,19 @@ fn point_on_path(mp: &MotionPath, f: f64) -> [f64; 2] {
 // ───────────────────────── behaviours ─────────────────────────
 
 fn vars(base: &AnimBase) -> FormulaVars {
-    // EXIT effects write the variables without '#': "ppt_w", "1+ppt_h/2"
-    FormulaVars { x: base.x, y: base.y, w: base.w, h: base.h, r: base.rot.unwrap_or(0.0), dollar: None }
+    FormulaVars { x: base.x, y: base.y, w: base.w, h: base.h, r: base.rot.unwrap_or(0.0), dollar: None, now: None }
+}
+
+/// `#ppt_x` is the place of the shape on the slide; `ppt_x`, which the exits write, is in an `anim` of `ppt_x` where the one
+/// before it left the shape (measured: the exits that step back before they leave) and in the others the place on the slide too.
+fn own_value(attr: &str, st: &PartState) -> Option<(&'static str, f64)> {
+    match attr {
+        "ppt_x" => Some(("ppt_x", st.x)),
+        "ppt_y" => Some(("ppt_y", st.y)),
+        "ppt_w" => Some(("ppt_w", st.w)),
+        "ppt_h" => Some(("ppt_h", st.h)),
+        _ => None,
+    }
 }
 
 /// Numeric attributes (the values of `set` can be formulas: "(#ppt_y+0.4)").
@@ -589,7 +647,7 @@ fn image_opacity(s: &str) -> Option<&str> {
 }
 
 /// Applies ONE behaviour at progress `p` to the state.
-fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: &mut AnimCaches) {
+fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: &mut AnimCaches, ts: bool) {
     let attrs: &[Box<str>] = n.bhvr().attr_names.as_deref().unwrap_or(&[]);
     let vr = vars(base);
     match &*n.tag {
@@ -609,6 +667,7 @@ fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: 
         }
         "anim" => {
             for a in attrs {
+                let vr = FormulaVars { now: if ts { None } else { own_value(a, st) }, ..vr };
                 let mut v: Option<V> = None;
                 match n.bhvr().tav.as_deref().filter(|t| !t.is_empty()) {
                     Some(tav) => {
@@ -664,7 +723,9 @@ fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: 
                                     Some(V::Num(xq))
                                 };
                             } else {
-                                let f = if kb.tm > ka.tm { clamp01((p - ka.tm) / (kb.tm - ka.tm)) } else { 0.0 };
+                                let f = if kb.tm > ka.tm { (p - ka.tm) / (kb.tm - ka.tm) } else { 0.0 };
+                                // only a bounce goes past the end
+                                let f = if p > 1.0 { f } else { clamp01(f) };
                                 let mut x = if !nb.is_finite() { na } else { na + (nb - na) * f };
                                 if let Some(fm) = ka.fmla.as_deref().filter(|f| !f.is_empty()) {
                                     x = c.formulas.eval(fm, &FormulaVars { dollar: Some(x), ..vr });
@@ -765,8 +826,16 @@ fn apply_behavior(n: &TimeNode, p: f64, st: &mut PartState, base: &AnimBase, c: 
                     v = Some(mix_color(&from_c, to, p, n));
                 } else if let Some((bh, bs, bl)) = n.bhvr_x().by_hsl {
                     let [h, s, l] = rgb_hsl(hex_rgb(&from_c));
-                    let sign = if n.bhvr_x().clr_dir.as_deref() == Some("ccw") { -1.0 } else { 1.0 };
-                    v = Some(hsl_hex(h + sign * bh * p, clamp01(s + bs * p), clamp01(l + bl * p)));
+                    let ccw = n.bhvr_x().clr_dir.as_deref() == Some("ccw");
+                    // clockwise is clockwise: -120 degrees go the 240 of the other way round
+                    let turn = if ccw {
+                        -bh
+                    } else if bh < 0.0 && !ts {
+                        bh + 360.0
+                    } else {
+                        bh
+                    };
+                    v = Some(hsl_hex(h + turn * p, clamp01(s + bs * p), clamp01(l + bl * p)));
                 }
                 if let Some(v) = v.filter(|s| !s.is_empty()) {
                     assign(a, &V::Str(v), st);
@@ -782,9 +851,9 @@ fn eval_node(a: &TimeArena, id: NodeId, local: f64, st: &mut PartState, base: &A
     let n = a.node(id);
     let container = matches!(&*n.tag, "par" | "seq" | "excl");
     let simple = simple_dur_of(a, n);
-    let Some(f) = progress_of(n, local, simple) else { return };
+    let Some(f) = progress_of(n, local, simple, a.ts) else { return };
     if !container {
-        apply_behavior(n, f, st, base, c);
+        apply_behavior(n, f, st, base, c, a.ts);
         return;
     }
     let t = if simple.is_finite() { f * simple } else { local };
@@ -935,6 +1004,18 @@ fn eval_tracks(
             local = end_at - tr.e.t0;
         }
         eval_node(a, tr.e.fx.node, local, &mut st, base, c);
+        if tr.e.after_at.is_some_and(|at| anim_ms >= at) {
+            match a.node(tr.e.fx.node).ctn_x().after().map(|x| &x.dim) {
+                Some(Some(dim)) => {
+                    st.text_color = Some(dim.clone());
+                    if base.fill.is_some() {
+                        st.fill_color = Some(dim.clone());
+                    }
+                }
+                Some(None) => st.visible = false,
+                None => {}
+            }
+        }
     }
     st
 }
@@ -1161,11 +1242,11 @@ impl<'a> ShapeHooks<'a> {
 
     /// The STRUCTURE of these hooks (B4b): which hooks exist, the paragraph ranges, the unit ranges and the chart parts,
     /// none of which depends on the time. The emitter writes a slot where the TS painter calls each of them. `soft` is a
-    /// superset of the frames where `all` (or a chart part) yields a soft-edged reveal: an `animEffect` whose filter names a
-    /// wipe.
+    /// superset of the frames where `all` (or a chart part) yields a soft-edged reveal: an `animEffect` whose filter is a
+    /// mask.
     pub fn plan(&self) -> uo_dml_render::emit::ShapeAnim {
         use uo_dml_render::emit::{ChartPart, ShapeAnim, UnitHook};
-        let soft = |tracks: &[Track<'_>]| tracks.iter().any(|t| has_wipe(self.arena, t.e.fx.node));
+        let soft = |tracks: &[Track<'_>]| tracks.iter().any(|t| has_mask(self.arena, t.e.fx.node));
         ShapeAnim {
             bg: self.bg.is_some(),
             paras: self.paras.iter().map(|(_, r)| *r).collect(),
@@ -1194,8 +1275,13 @@ impl<'a> ShapeHooks<'a> {
     }
 }
 
-/// The effect subtree of `id` has an `animEffect` whose filter names a wipe (the only soft-edged reveal, `softRevealFilter`).
-fn has_wipe(a: &TimeArena, id: NodeId) -> bool {
+/// The filters that are a mask with a soft edge (`softRevealFilter` of `uo-wasm/js/slides-reveal.ts`): all but `fade`, `slide` and
+/// `image`. In the frozen TS only the wipe was.
+const MASKS: [&str; 13] =
+    ["wipe", "barn", "box", "circle", "diamond", "plus", "blinds", "checkerboard", "randombar", "dissolve", "strips", "wedge", "wheel"];
+
+/// The effect subtree of `id` has an `animEffect` whose filter is a mask with a soft edge.
+fn has_mask(a: &TimeArena, id: NodeId) -> bool {
     let mut stack = vec![id];
     let mut seen = 0usize;
     while let Some(n) = stack.pop() {
@@ -1204,7 +1290,8 @@ fn has_wipe(a: &TimeArena, id: NodeId) -> bool {
             return true;
         }
         let node = a.node(n);
-        if node.bhvr().filter.as_deref().is_some_and(|f| f.to_ascii_lowercase().contains("wipe")) {
+        let names = if a.ts { &MASKS[..1] } else { &MASKS[..] };
+        if node.bhvr().filter.as_deref().map(str::to_ascii_lowercase).is_some_and(|f| names.iter().any(|n| f.contains(n))) {
             return true;
         }
         stack.extend_from_slice(a.kids(node));

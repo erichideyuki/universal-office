@@ -119,7 +119,7 @@ enum Source<'a> {
 }
 
 fn read_part(pkg: &Package, source: &Source<'_>, rels: &str, sources: bool, traced: bool) -> Result<Option<Read>, DocxError> {
-    let opts = ReadOptions { sources, ..ReadOptions::default() };
+    let opts = ReadOptions { sources, ts_text: true, ..ReadOptions::default() };
     let mut ctx = ReadCtx::new(pkg, &opts);
     let doc: Document = match source {
         Source::Part(name) => match ctx.xml_part(name) {

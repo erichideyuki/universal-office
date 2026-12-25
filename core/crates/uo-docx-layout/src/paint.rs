@@ -17,9 +17,9 @@ use crate::keys::{LineSeq, RunKey};
 use crate::ldoc::{LDoc, RunSrc};
 use crate::lines::{BreakSettings, GlyphSrc, Line, LineEnv, PlacedGlyph, glyph_of};
 use crate::math::MathBox;
-use crate::model::{BorderSpec, ColorRef, FontSlot, PBdr, PageBorders, RPr, Run, font_of_slot, resolve_color, shading_fill};
+use crate::model::{BorderSpec, ColorRef, FontSlot, PBdr, PageBorders, RPr, Run, font_of_slot, resolve_color_with, shading_fill_with};
 use crate::output::{GlyphMeta, LineBox, TabLeader};
-use crate::para::{Glyph, GlyphKind, PreparedPara, RunStyle, WORD_UNIT};
+use crate::para::{Glyph, GlyphKind, LegacyFx, PreparedPara, RunStyle, WORD_UNIT};
 use crate::underline::{UlFont, paint_underlines};
 use uo_jsnum::math as jm;
 use uo_render::types::{LineDash, PathCmd, RunFlags, Stroke};
@@ -87,6 +87,10 @@ pub trait PaintEnv {
     fn glyph_id(&mut self, _face: FaceId, _cp: u32) -> LResult<Option<u32>> {
         Ok(None)
     }
+    /// The strikeout of the face (OS/2; position of its top above the baseline and thickness, em); `None`: the frozen TS's.
+    fn strikeout(&mut self, _face: FaceId) -> LResult<Option<(f64, f64)>> {
+        Ok(None)
+    }
     /// Front C: the face's units per em (the scale of shaped glyph offsets).
     fn units_per_em(&mut self, _face: FaceId) -> LResult<f64> {
         Ok(1000.0)
@@ -149,6 +153,8 @@ struct RunBuf {
     line_box: Option<LineBox>,
     glyphs: Vec<(u32, f64, Option<u32>)>,
     text: Vec<u16>,
+    /// `w:emboss`, `w:imprint`, `w:shadow`: copies of the run beside it
+    legacy: LegacyFx,
 }
 
 impl RunBuf {
@@ -165,6 +171,62 @@ impl RunBuf {
             line_box: None,
             glyphs: Vec::new(),
             text: Vec::new(),
+            legacy: LegacyFx::None,
+        }
+    }
+
+    /// A copy of the run (`by` twips to the right and down) drawn as curves, without text.
+    fn copy(&self, by: f64, color: Sym) -> RunBuf {
+        RunBuf {
+            face: self.face,
+            size_pt: self.size_pt,
+            color,
+            y: self.y + by,
+            scale_x: self.scale_x,
+            alpha: self.alpha,
+            fx: None,
+            flags: self.flags.with(RunFlags::AS_PATH, true),
+            line_box: None,
+            glyphs: self.glyphs.iter().map(|&(cp, x, gid)| (cp, x + by, gid)).collect(),
+            text: Vec::new(),
+            legacy: LegacyFx::None,
+        }
+    }
+
+    /// [`RunBuf::push`] with the copies of `w:emboss`, `w:imprint` and `w:shadow` as Word draws them (`textrules/
+    /// tr-legacy-fx`): the text itself in grey with two copies up and left of it (emboss) or down and right (imprint), the
+    /// nearer one in its own colour; or the text over a grey copy.
+    fn push_with<E: PaintEnv + ?Sized>(mut self, env: &mut E, out: &mut PassItems) -> LResult<()> {
+        let hex = |env: &mut E, h: &str| env.intern(&h.encode_utf16().collect::<Vec<u16>>());
+        const STEP: f64 = 19.2; // 8 px of 600 dpi, at every size
+        match self.legacy {
+            LegacyFx::None => self.push(out),
+            LegacyFx::Shadow => {
+                let by = jm::round(self.size_pt * 600.0 / 72.0 / 24.0) * 2.4;
+                let grey = hex(env, "C0C0C0")?;
+                let mut shadow = self.copy(by, grey);
+                if self.fx.is_some() && self.flags.has(RunFlags::AS_PATH) {
+                    // (w:outline has no text of its own: the shadow is the text, as in Word's PDF)
+                    shadow.flags = shadow.flags.with(RunFlags::AS_PATH, false);
+                    (shadow.line_box, shadow.text) = (self.line_box, std::mem::take(&mut self.text));
+                }
+                shadow.push(out)?;
+                self.push(out)
+            }
+            LegacyFx::Emboss | LegacyFx::Imprint => {
+                let by = if self.legacy == LegacyFx::Emboss { -STEP } else { STEP };
+                let black = hex(env, "000000")?;
+                let (far, near) = (self.copy(2.0 * by, black), self.copy(by, self.color));
+                self.color = hex(env, "999999")?;
+                if by > 0.0 {
+                    far.push(out)?;
+                    self.push(out)?;
+                } else {
+                    self.push(out)?;
+                    far.push(out)?;
+                }
+                near.push(out)
+            }
         }
     }
 
@@ -204,6 +266,8 @@ struct RunKeyParts {
     colr: bool,
     /// `st.fxKey ?? ''`
     fx_key: Box<str>,
+    /// (not in the TS's key)
+    legacy: LegacyFx,
     /// 0: by code point; 1: an OpenType-swapped glyph (curves in the PDF); 2: front C, a shaped or mirrored glyph
     /// (a glyph id with its text: [`RunFlags::SHAPED`])
     gid: u8,
@@ -271,6 +335,8 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
     }
     let glyph = |q: &PlacedGlyph| glyph_of(p, q.g).ok_or(LayoutError::Internal("paint: placed glyph out of range"));
     let style = |g: &Glyph| p.styles.get(g.style.0 as usize).ok_or(LayoutError::Internal("paint: glyph style"));
+    let word_rules = env.settings().word;
+    let (emph, rules) = (word_rules.emphasis_marks, word_rules.text);
     // backgrounds: run shading and highlight (behind the text)
     for pg in &all {
         let g = glyph(pg)?;
@@ -281,31 +347,33 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
             continue;
         }
         let m = env.face_metrics(g.face)?;
-        let asc = m.ascent * st.size_pt * 20.0;
-        let desc = m.descent * st.size_pt * 20.0;
+        // (Word: the highlight of characters in a box goes up to its outer edge)
+        let more = if rules && st.highlight.is_some() { crate::lines::run_border(st).map_or(0.0, crate::lines::border_edge) } else { 0.0 };
+        let asc = m.ascent * st.size_pt * 20.0 + more;
+        let desc = m.descent * st.size_pt * 20.0 + more;
         let fill = env.intern(&fill.encode_utf16().collect::<Vec<u16>>())?;
         rect(out, frame_x + pg.x, base_y - asc, pg.w, asc + desc, fill);
     }
     // glyphs, grouped by face/size/colour/shift
     // (WordCraft study, L12: the emphasis marks of a run follow its glyphs, as in Word's PDF)
-    let emph = env.settings().word.emphasis_marks;
     let mut pending_marks: Vec<PlacedGlyph> = Vec::new();
     let mut run_em = false;
     let mut run: Option<RunBuf> = None;
     let mut run_key: Option<(RunKeyParts, [f64; 4])> = None;
-    let flush = |run: &mut Option<RunBuf>, run_key: &mut Option<(RunKeyParts, [f64; 4])>, out: &mut PassItems| -> LResult<()> {
-        if let Some(r) = run.take()
-            && !r.glyphs.is_empty()
-        {
-            r.push(out)?;
-        }
-        *run_key = None;
-        Ok(())
-    };
+    let flush =
+        |env: &mut E, run: &mut Option<RunBuf>, run_key: &mut Option<(RunKeyParts, [f64; 4])>, out: &mut PassItems| -> LResult<()> {
+            if let Some(r) = run.take()
+                && !r.glyphs.is_empty()
+            {
+                r.push_with(env, out)?;
+            }
+            *run_key = None;
+            Ok(())
+        };
     for (k, pg) in all.iter().enumerate() {
         let g = glyph(pg)?;
         if let Some(mi) = g.math {
-            flush(&mut run, &mut run_key, out)?;
+            flush(env, &mut run, &mut run_key, out)?;
             emph_flush(env, p, &mut pending_marks, out, frame_x, base_y)?;
             let mb = p.math.get(mi as usize).ok_or(LayoutError::Internal("paint: g.math"))?;
             paint_math(env, p, out, mb, frame_x, pg.x, base_y, line, line_id)?;
@@ -315,7 +383,7 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
             if g.kind == GlyphKind::Space {
                 continue;
             }
-            flush(&mut run, &mut run_key, out)?;
+            flush(env, &mut run, &mut run_key, out)?;
             emph_flush(env, p, &mut pending_marks, out, frame_x, base_y)?;
             if g.kind == GlyphKind::Tab && pg.leader.is_some() {
                 paint_leader(env, p, out, &all, k, frame_x, base_y)?;
@@ -356,7 +424,7 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
         // text WITHOUT fill (w14:noFill / alpha 100%) and without outline: Word neither draws nor
         // writes it to the PDF (oracle hidetext/tf-nofill, tf-alpha100)
         if st.alpha.get() == Some(0.0) && !st.outline && !st.fx.is_some_and(|fx| env.fx_draws(fx)) {
-            flush(&mut run, &mut run_key, out)?;
+            flush(env, &mut run, &mut run_key, out)?;
             emph_flush(env, p, &mut pending_marks, out, frame_x, base_y)?;
             continue;
         }
@@ -380,6 +448,7 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
             alpha: num_eq_key(alpha_key),
             colr,
             fx_key: st.fx_key.clone().unwrap_or_default(),
+            legacy: st.legacy,
             gid: if g.shaped.is_some() || (pg.rtl && g.sub_gid.is_none() && uo_text::bidi::mirror(g.cp).is_some()) {
                 2
             } else {
@@ -401,7 +470,8 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
                         let ambiguous = |k: &RunKeyParts| -> bool {
                             env.sym_text(k.face_key).contains(&bar) || env.sym_text(k.color).contains(&bar) || k.fx_key.contains('|')
                         };
-                        ambiguous(prev)
+                        prev.legacy == parts.legacy
+                            && ambiguous(prev)
                             && ambiguous(&parts)
                             && prev.text(*prev_nums, &env.sym_text(prev.color), &env.sym_text(prev.face_key))
                                 == parts.text(nums, &env.sym_text(parts.color), &env.sym_text(parts.face_key))
@@ -410,10 +480,12 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
                 None => false,
             };
         if !same {
-            flush(&mut run, &mut run_key, out)?;
+            flush(env, &mut run, &mut run_key, out)?;
             emph_flush(env, p, &mut pending_marks, out, frame_x, base_y)?;
             run_em = em_now;
-            let mut r = RunBuf::new(g.face, g.size_pt, color, base_y - st.shift);
+            let drop = text_align_drop(env, p, line, &g)?;
+            let mut r = RunBuf::new(g.face, g.size_pt, color, base_y - st.shift + drop);
+            r.legacy = st.legacy;
             // `st.rpr.w && st.rpr.w !== 100`
             if let Some(w) = w_num.filter(|&w| uo_jsnum::conv::truthy(w) && w != 100.0) {
                 r.scale_x = OptF64::some(w / 100.0);
@@ -432,6 +504,10 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
                 r.flags = r.flags.with(RunFlags::AS_PATH, true).with(RunFlags::COLR, true);
             }
             r.fx = st.fx;
+            // w:outline: curves, as Word writes it
+            if st.hollow {
+                r.flags = r.flags.with(RunFlags::AS_PATH, true);
+            }
             // a swapped glyph (OpenType): no character in the PDF — as curves, like WordArt
             if parts.gid == 1 {
                 r.flags = r.flags.with(RunFlags::AS_PATH, true);
@@ -444,6 +520,7 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
             run_key = Some((parts.clone(), nums));
         }
         let cp = if g.kind == GlyphKind::Shy { 0x2d } else { g.cp };
+        let cp = if pg.g == GlyphSrc::Para(line.start) && rules { dutch_line_start(p, line.start, cp) } else { cp };
         if parts.gid == 2 {
             shaped_glyphs(env, p, &g, pg, frame_x, &mut run, out)?;
         } else if let Some(r) = run.as_mut() {
@@ -454,10 +531,83 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
             pending_marks.push(*pg);
         }
     }
-    flush(&mut run, &mut run_key, out)?;
+    flush(env, &mut run, &mut run_key, out)?;
     emph_flush(env, p, &mut pending_marks, out, frame_x, base_y)?;
     // underline / strike — by contiguous stretches with the same style
-    paint_decorations(env, p, out, &all, frame_x, base_y)
+    paint_decorations(env, p, out, line, &all, frame_x, base_y)
+}
+
+/// `w:textAlignment` of a line with characters of several sizes: how much lower the glyph stands than the baseline of the
+/// line. Word aligns the tops or the middles of the characters (their ascent and descent, without the line gap); at the
+/// bottom the baselines differ by half of the descents (measured, no reason known: `textrules/tr-align-*`,
+/// `rc-para/pa-textalign-*`). A line with a picture is not aligned here (not measured).
+fn text_align_drop<E: PaintEnv + ?Sized>(env: &mut E, p: &PreparedPara, line: &Line, g: &Glyph) -> LResult<f64> {
+    // (the factors of the ascent and of the descent in the place of the character's reference over its baseline)
+    let (up, down) = match p.ppr.text_alignment.as_deref() {
+        Some("top") => (1.0, 0.0),
+        Some("center") => (0.5, 0.5),
+        Some("bottom") => (0.0, 0.5),
+        _ => return Ok(0.0),
+    };
+    if !env.settings().word.text || g.kind == GlyphKind::Obj {
+        return Ok(0.0);
+    }
+    let mut place = |g: &Glyph| -> LResult<f64> {
+        let m = env.face_metrics(g.face)?;
+        Ok((up * m.bare_ascent - down * m.descent) * g.size_pt * 20.0)
+    };
+    // the glyph that gives the line its ascent stands on its baseline
+    let mut tallest: Option<(f64, Glyph)> = None;
+    for q in &line.placed {
+        let Some(v) = glyph_of(p, q.g) else { continue };
+        if v.kind == GlyphKind::Obj && v.adv > 0.0 {
+            return Ok(0.0);
+        }
+        if matches!(v.kind, GlyphKind::Char | GlyphKind::Nbsp) && tallest.as_ref().is_none_or(|(a, _)| v.asc > *a) {
+            tallest = Some((v.asc, v.into_owned()));
+        }
+    }
+    let Some((_, t)) = tallest.filter(|(_, t)| t.face != g.face || (t.size_pt - g.size_pt).abs() > 0.01) else { return Ok(0.0) };
+    Ok(place(g)? - place(&t)?)
+}
+
+/// The line of a bar tab stop (`textrules/tr-bar`): 0.28 pt wide right of the stop, over the whole height of the line, on
+/// every line of the paragraph whatever its tabs, in black.
+pub fn paint_bars(cx: &mut Cx<'_, '_>, p: &PreparedPara, frame_x: f64, top: f64, bottom: f64, out: &mut PassItems) -> LResult<()> {
+    if cx.opts.ts_text_rules || !p.tabs.iter().any(|t| t.val == crate::output::TabAlign::Bar) {
+        return Ok(());
+    }
+    let color = PaintEnv::intern(cx, &"000000".encode_utf16().collect::<Vec<u16>>())?;
+    for t in p.tabs.iter().filter(|t| t.val == crate::output::TabAlign::Bar) {
+        let x = frame_x + t.pos + 2.8;
+        line_item(out, [x, top, x, bottom], color, 0.14, None);
+    }
+    Ok(())
+}
+
+/// Word's Dutch: a vowel with a diaeresis that opens a line after a break inside its word loses it ("indus-|trieel",
+/// "be-|eindig"; `wc-hyphword/hw-nl-*`) — the diaeresis says that the vowel starts a syllable, and now the line does.
+fn dutch_line_start(p: &PreparedPara, start: u32, cp: u32) -> u32 {
+    let plain = match cp {
+        0xe4 => 'a',
+        0xeb => 'e',
+        0xef => 'i',
+        0xf6 => 'o',
+        0xfc => 'u',
+        _ => return cp,
+    };
+    let inside = start
+        .checked_sub(1)
+        .and_then(|k| p.glyphs.get(k as usize))
+        .is_some_and(|q| q.kind == GlyphKind::Char && crate::hyphenate::letter_not_mark(q));
+    let dutch = p
+        .glyphs
+        .get(start as usize)
+        .and_then(|g| p.styles.get(g.style.0 as usize))
+        .and_then(|st| st.rpr.lang.as_deref())
+        .and_then(|l| l.val.as_deref())
+        .is_some_and(|l| l.get(..2).is_some_and(|t| t.eq_ignore_ascii_case("nl")));
+    if inside && dutch { u32::from(plain) } else { cp }
 }
 
 /// The borders around characters (`w:bdr`) of a line, from the top of the font to its foot plus `w:space`; in a line of an
@@ -786,11 +936,24 @@ fn paint_check_box<E: PaintEnv + ?Sized>(
     base_y: f64,
 ) -> LResult<()> {
     let (side, checked) = b;
+    let st = p.styles.get(g.style.0 as usize).ok_or(LayoutError::Internal("paint: check box style"))?;
+    let c = env.intern(&st.color)?;
+    if env.settings().word.text {
+        // Word: a square stroked 0.72 pt, 9 px of 600 dpi inside the cell of the font (`textrules/tr-check-*`)
+        let (l, t) = (x + 21.6, base_y - g.asc + 22.8);
+        let (r, b) = (l + side, t + side);
+        let stroke = Some(Stroke { color: c, width_pt: 0.72, dash: None });
+        let (m, line) = (|x, y| PathCmd::M { x, y }, |x, y| PathCmd::L { x, y });
+        push_path(out, &[m(l, t), line(r, t), line(r, b), line(l, b), PathCmd::Z], None, stroke, false)?;
+        if checked {
+            push_path(out, &[m(l, t), line(r, b)], None, stroke, false)?;
+            push_path(out, &[m(r, t), line(l, b)], None, stroke, false)?;
+        }
+        return Ok(());
+    }
     // the box's foot ≈ 0.18 × the body below the baseline (measured)
     let top = base_y + 0.18 * (side / 1.07) - side;
     let w = jm::max(0.5, side / 20.0 / 16.0);
-    let st = p.styles.get(g.style.0 as usize).ok_or(LayoutError::Internal("paint: check box style"))?;
-    let c = env.intern(&st.color)?;
     line_item(out, [x, top, x + side, top], c, w, None);
     line_item(out, [x, top + side, x + side, top + side], c, w, None);
     line_item(out, [x, top, x, top + side], c, w, None);
@@ -870,6 +1033,7 @@ fn paint_decorations<E: PaintEnv + ?Sized>(
     env: &mut E,
     p: &PreparedPara,
     out: &mut PassItems,
+    line: &Line,
     all: &[PlacedGlyph],
     frame_x: f64,
     base_y: f64,
@@ -912,10 +1076,22 @@ fn paint_decorations<E: PaintEnv + ?Sized>(
     }
     for s in &res {
         let st: &RunStyle = style(&s.g).ok_or(LayoutError::Internal("paint: strike style"))?;
-        let m = env.face_metrics(s.g.face)?;
-        let y = base_y - st.shift - m.ascent * st.size_pt * 20.0 * 0.3;
-        let w = jm::max(0.5, m.underline_thick * st.size_pt);
         let color = env.intern(&st.color)?;
+        let base = base_y - st.shift + text_align_drop(env, p, line, &s.g)?;
+        // Word: the strike hangs from the font's strikeout position, both rounded to 1/600 in; the two of a double one are
+        // one thickness above and below it (`textrules/tr-strike*`)
+        if let Some((pos, size)) = env.strikeout(s.g.face)? {
+            let em = st.size_pt * 600.0 / 72.0;
+            let (top, t) = (jm::round(pos * em), jm::max(1.0, jm::round(size * em)));
+            let offsets = if st.dstrike { [Some(-t), Some(t)] } else { [Some(0.0), None] };
+            for off in offsets.into_iter().flatten() {
+                rect(out, s.x0, base - (top + off) * 2.4, s.x1 - s.x0, t * 2.4, color);
+            }
+            continue;
+        }
+        let m = env.face_metrics(s.g.face)?;
+        let y = base - m.ascent * st.size_pt * 20.0 * 0.3;
+        let w = jm::max(0.5, m.underline_thick * st.size_pt);
         line_item(out, [s.x0, y, s.x1, y], color, w, None);
         if st.dstrike {
             line_item(out, [s.x0, y - w * 40.0, s.x1, y - w * 40.0], color, w, None);
@@ -1119,12 +1295,12 @@ fn border_color(cx: &mut Cx<'_, '_>, b: &BorderSpec) -> LResult<Option<Box<[u16]
         theme_tint: b.theme_tint.as_deref(),
         theme_shade: b.theme_shade.as_deref(),
     };
-    Ok(resolve_color(Some(spec), cx.ldoc.theme).map(|c| c.encode_utf16().collect()))
+    Ok(resolve_color_with(Some(spec), cx.ldoc.theme, cx.opts.tint_rule()).map(|c| c.encode_utf16().collect()))
 }
 
 /// `shadingFill(p.ppr.shd, ctx.fmt.theme)` (resolve.ts, F2's `uo_docx::word`).
 fn shading_fill_of(cx: &mut Cx<'_, '_>, p: &PreparedPara) -> LResult<Option<Box<[u16]>>> {
-    Ok(shading_fill(p.ppr.shd.as_deref(), cx.ldoc.theme).map(|c| c.encode_utf16().collect()))
+    Ok(shading_fill_with(p.ppr.shd.as_deref(), cx.ldoc.theme, cx.opts.tint_rule()).map(|c| c.encode_utf16().collect()))
 }
 
 /// `paintBorder(ctx, out, b, x1, y1, x2, y2, outer?)` (paint.ts:368): a horizontal/vertical border
@@ -1720,6 +1896,15 @@ impl PaintEnv for Cx<'_, '_> {
 
     fn glyph_id(&mut self, face: FaceId, cp: u32) -> LResult<Option<u32>> {
         Ok(Some(font_of(self, face)?.glyph_id(cp)))
+    }
+
+    fn strikeout(&mut self, face: FaceId) -> LResult<Option<(f64, f64)>> {
+        if self.opts.ts_text_rules {
+            return Ok(None);
+        }
+        let m = font_of(self, face)?.metrics();
+        let em = f64::from(m.units_per_em.max(1));
+        Ok(m.strikeout.filter(|s| s.1 > 0).map(|(pos, size)| (f64::from(pos) / em, f64::from(size) / em)))
     }
 
     fn units_per_em(&mut self, face: FaceId) -> LResult<f64> {

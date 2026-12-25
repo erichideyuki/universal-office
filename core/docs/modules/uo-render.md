@@ -1735,3 +1735,15 @@ were rectangles. An arc is cut in whole quarters from its start with the rest la
 white by `shade`): the PDF and XPS paint the shaded colour, or black/white over a gradient, pattern or picture; the canvas always paints
 over (`paint.ts`). `ShapePart.shade` is on the wire (schema hash `db8b31c06f0dccfb`). Corpus: word/txgeom, word/presetfill (all 187
 presets, filled).
+
+## Masks and transitions as PowerPoint (the canvas painter)
+
+`uo-wasm/js/slides-reveal.ts`, `slides-transition.ts` and `slides-transition-3d.ts` follow PowerPoint's films, not the frozen TS any more;
+`core/tests/playback/painter.test.mjs` measures the distance (`painter.tsv`). The draw-op tests give the painter the frozen masks
+(`SlidesEnv.reveal`, `uo-pptx/js/lib/ts-reveal.ts`), and `AnimPlan` keeps the frozen layers under `ts_timing`: an intended divergence.
+
+- One law for every mask: a point has a turn d in 0..1 and is seen by (1.14 p - d) / 0.14, cut to 0..1; the box is the unit square. An exit is
+  1 minus the entrance at the same time (blinds and checkerboards run back). Fitted on every filter of pb-entrada and pb-saida, to 0.5-3 % of the
+  shape at each instant. The other directions of strips, wedge and split follow by symmetry.
+- The transitions that are sheets in space are meshes of affine cells with one camera (2.4 slide heights away), their poses fitted at twelve
+  instants of the films. Wheel, wedge and clock use the masks.
