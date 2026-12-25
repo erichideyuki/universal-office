@@ -142,6 +142,15 @@ pub fn parse_grad_fill(grad: Element<'_>, theme: &Theme) -> Option<Fill> {
             out.fill_to = Some(Inset { l: n("l"), t: n("t"), r: n("r"), b: n("b") });
         }
     }
+    if let Some(tile) = grad.first_child("a:tileRect").filter(|_| !theme.rules.ts_gradients) {
+        let n = |k: &str| tile.attr(k).map_or(0.0, |v| pint(v) / 100000.0);
+        let r = Inset { l: n("l"), t: n("t"), r: n("r"), b: n("b") };
+        // (a box turned inside out is none)
+        let sides = [r.l, r.t, r.r, r.b];
+        if sides.iter().any(|v| *v != 0.0) && sides.iter().all(|v| v.is_finite()) && r.l + r.r < 1.0 && r.t + r.b < 1.0 {
+            out.tile_rect = Some(Box::new(r));
+        }
+    }
     Some(out)
 }
 

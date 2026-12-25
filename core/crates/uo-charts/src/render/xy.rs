@@ -91,7 +91,8 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 let shadow = dp.and_then(|d| d.sp.shadow.clone()).or_else(|| s.sp.shadow.clone());
                 // inverted without its own outline: white with the outline of the default lines (measured, syn-a-mso16
                 // #12: black 0.75 pt; the positive ones stay without outline)
-                let def = self.default_line();
+                // (not as wide as the theme's line: `slides/charts/mixed`)
+                let def = LineProps { w: Some(0.75), ..self.default_line() };
                 let inner = merge_line(s.sp.line.as_deref(), dp.and_then(|d| d.sp.line.as_deref()));
                 let line = merge_line(if inverted { Some(&def) } else { None }, inner.as_ref());
                 if self.depth.is_some() {

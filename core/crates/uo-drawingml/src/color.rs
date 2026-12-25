@@ -163,14 +163,33 @@ pub fn hsl_color(hue: f64, sat: f64, lum: f64) -> Rgb {
 
 /// The modifiers as PowerPoint and Excel apply them (`slides/draw/color-*` of the conformance corpus): [`apply_color_mods`],
 /// where `inv` inverts the linear channels and `gamma`/`invGamma` are conversions of the colour itself (the sRGB curve once
-/// more, and undone), not a mode.
+/// more, and undone), not a mode; a saturation may be less than nothing (the colour turns to its opposite), and a grey, which
+/// has no hue, gets the one of no colour ([`saturate_grey`]).
 pub fn office_color_mods(c: Rgb, mods: &[(ColorModKind, Option<f64>)]) -> Rgb {
     mods.iter().fold(c, |c, m| match m.0 {
         ColorModKind::Gamma => c.map(lin_to_srgb),
         ColorModKind::InvGamma => c.map(srgb_to_lin),
         ColorModKind::Inv => c.map(|v| lin_to_srgb(1.0 - srgb_to_lin(v))),
+        ColorModKind::Sat | ColorModKind::SatOff => {
+            let Some(val) = m.1.filter(|r| r.is_finite()).map(|r| r / 100_000.0) else { return c };
+            let grey = max_n(&c) == min_n(&c);
+            match m.0 {
+                _ if grey => saturate_grey(c, val),
+                ColorModKind::Sat => hsl(c, |h, _, l| [h, val, l]),
+                _ => hsl(c, |h, s, l| [h, s + val, l]),
+            }
+        }
         _ => apply_color_mods(c, std::slice::from_ref(m)),
     })
+}
+
+/// A grey with the saturation `s` as PowerPoint makes it: a red whose blue it takes from the hue `0 - 1/3` without bringing
+/// that back into the circle, so the blue falls five times as far as the red rises (`slides/draw/color-greys`: E0E0E0 with half
+/// of the saturation is EFD092).
+fn saturate_grey(c: Rgb, s: f64) -> Rgb {
+    let l = c[0];
+    let d = (1.0 - abs(2.0 * l - 1.0)) * s / 2.0;
+    [clamp01(l + d), clamp01(l - d), clamp01(l - 5.0 * d)]
 }
 
 /// The opacity `a:alpha`, `a:alphaMod` and `a:alphaOff` leave, applied in order from 1 (`mods`: the local names and the
@@ -246,4 +265,26 @@ pub fn apply_color_mods(c: Rgb, mods: &[(ColorModKind, Option<f64>)]) -> Rgb {
         };
     }
     c
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Read from PowerPoint's PDF (`slides/draw/color-greys*`).
+    #[test]
+    fn greys_and_saturations_below_nothing() {
+        let rgb = |h: u32| [h >> 16, (h >> 8) & 255, h & 255].map(|v| f64::from(v) / 255.0);
+        for (base, kind, val, want) in [
+            (0xE0E0E0, ColorModKind::Sat, 50_000.0, 0xEFD092),
+            (0xE0E0E0, ColorModKind::Sat, 100_000.0, 0xFFC145),
+            (0x808080, ColorModKind::SatOff, 40_000.0, 0xB34D00),
+            (0x808080, ColorModKind::SatOff, -20_000.0, 0x6799FF),
+            (0x4472C4, ColorModKind::SatOff, -90_000.0, 0xB39155),
+        ] {
+            let got = office_color_mods(rgb(base), &[(kind, Some(val))]);
+            let near = got.iter().zip(rgb(want)).all(|(a, b)| abs(a - b) * 255.0 < 1.01);
+            assert!(near, "{base:06X} {kind:?} {val}: {got:?} for {want:06X}");
+        }
+    }
 }

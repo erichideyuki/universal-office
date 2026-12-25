@@ -10,7 +10,7 @@
 #![expect(clippy::neg_cmp_op_on_partial_ord, reason = "the TS `!(x > y)` tests: NaN takes the negated branch")]
 
 use uo_jsnum::format::to_fixed;
-use uo_jsnum::math::{abs, ceil, cos, floor, max, max_n, min, min_n, round, sin};
+use uo_jsnum::math::{abs, ceil, cos, floor, log10, max, max_n, min, min_n, round, sin};
 use uo_jsnum::sort::js_sort_by;
 use uo_numfmt::{FormatOptions, Value, builtin_format_code, format_value};
 
@@ -489,11 +489,16 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             max(1.0, min(10.0, floor(l / if inf.dir == AxisDir::H { max(33.0 * s, lbl_w + em) } else { lh })))
         } else if inf.dir == AxisDir::H && !is_3d && !self.rules().ts_layout {
             // Office (`slides/charts/density-h`, `scatter-x3`, `bar-x3`; `sheet/print/dr-chart-scatter`): a horizontal axis
-            // counts with what the frame has beside the legend, not with the plot area: 3.9 em a label
-            max(1.0, min(10.0, min(floor((self.rest_w - 28.0 * s) / (3.9 * em)), floor(l / (lbl_w + 0.5 * s)))))
+            // counts with what the frame has beside the legend, not with the plot area, and with the digits of the largest
+            // value, six at least, and a third of one more (`density-label`: the labels as they are written may touch)
+            let digit = self.measure("0", &t2);
+            let n = floor(log10(max(1.0, max(abs(lo), abs(hi)))) + 1e-9) + 1.0;
+            max(1.0, min(10.0, floor((self.rest_w - 28.0 * s) / ((max(6.0, n) + 1.35) * digit))))
         } else if !is_3d && !self.rules().ts_layout {
-            // the ones of a vertical axis 1.28 em (`density-v`)
-            max(1.0, min(10.0, floor(l / (1.28 * em))))
+            // the ones of a vertical axis a line of their font (0.99 of it, as in a legend), with 10.35 pt left over: the numbers that
+            // fit 90 charts of 60 to 180 pt in five fonts (`density-font`) and Aptos from 8 to 18 pt (`density-v`)
+            let line = self.line_h(&t2) + self.host.line_gap(&t2.font) * em;
+            max(1.0, min(10.0, floor((l - 10.35 * s) / (0.9925 * line))))
         } else if inf.dir == AxisDir::H && !is_3d {
             max(2.0, min(10.0, floor(l / wide)))
         } else {
@@ -1055,7 +1060,10 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                                 }
                             }
                             ext = gap + if steep { max_w } else { (max_w + lh) * std::f64::consts::FRAC_1_SQRT_2 };
-                            ext = min(ext, self.area.h * 0.45);
+                            // longer than this PowerPoint cuts the labels, and the room is less (one chart: `density-v`)
+                            if ext > self.area.h * 0.45 {
+                                ext = self.area.h * 0.39;
+                            }
                         } else {
                             inf.label_rot = -45.0;
                             inf.label_lines = cats.iter().map(|c| vec![c.clone()]).collect();
@@ -1577,7 +1585,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                         self.cv.line_dash(&[]);
                     }
                     if let Some(m) = self.marker_of(g, *sr, -1) {
-                        self.paint_marker(&m, x + kw / 2.0, yc, *sr, Some(min(m.size, 7.0)))?;
+                        self.paint_marker(&m, x + kw / 2.0, yc, *sr, Some(min(m.size, self.key_marker(&t))))?;
                     }
                     x += kw + 2.25 * s;
                 } else {

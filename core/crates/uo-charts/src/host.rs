@@ -76,6 +76,10 @@ pub trait ChartHost {
     fn user_shapes(&self) -> Option<Element<'_>>;
     /// `a:lnStyleLst` widths in pt (empty = none: the PowerPoint rule).
     fn theme_line_widths(&self) -> &[f64];
+    /// The external leading of a font, em (Arial 0.033): the room its lines have besides ascent and descent, which a title has too.
+    fn line_gap(&self, _family: &str) -> f64 {
+        0.0
+    }
     /// `cs:chartStyle`, the root of the style part of the chart (Office 2013 on): what an automatic title looks like.
     fn chart_style(&self) -> Option<Element<'_>> {
         None

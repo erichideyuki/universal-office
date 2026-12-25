@@ -197,6 +197,29 @@ pub fn paint_table(cx: &mut Cx<'_>, t: &Table, x: f64, y: f64, w: f64, h: f64, f
             stroke_table_line(cx, &s);
         }
     }
+    for e in &cells_at {
+        // from corner to corner of the cell, over all that it covers
+        for (i, l) in e.cell.across.iter().flat_map(|a| a.iter().enumerate()).filter_map(|(i, l)| Some((i, l.as_ref()?))) {
+            let w = l.width * scale;
+            let w = if cx.env.rules.on_paper { math::max(0.0, w) } else { math::max(1.0, w) };
+            let (y1, y2) = if i == 0 { (e.y, e.y + e.h) } else { (e.y + e.h, e.y) };
+            cx.save();
+            match l.alpha {
+                Some(a) => cx.stroke_css(&rgba_of(l.color.as_str(), a)),
+                None => cx.stroke_css(l.color.as_str()),
+            }
+            cx.push(SItem::LineCap(Cap::Butt));
+            if let Some(d) = l.dash.as_deref().filter(|d| !d.is_empty()) {
+                cx.line_dash(&dash_pattern(d, w, cx.env.rules.ts_presets));
+            }
+            cx.line_width(w);
+            cx.begin_path();
+            let point = |x: f64, y: f64| uo_render::slides::Pair { x, y };
+            cx.path(vec![PathOp::MoveTo(point(e.x, y1)), PathOp::LineTo(point(e.x + e.w, y2))]);
+            cx.stroke();
+            cx.restore();
+        }
+    }
     let neutral = Shape { id: "".into(), name: "tc".into(), ..Shape::default() };
     for e in &cells_at {
         if e.cell.tx_body.is_some()

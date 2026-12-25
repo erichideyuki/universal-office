@@ -555,7 +555,7 @@ fn read_graphic_frame(rd: &Rd<'_>, gf: Element<'_>, rels: &RelMap, theme: &Theme
             }
         }
         let style = read_table_style(style_id.as_deref(), theme, &paint)?;
-        apply_table_style(&mut table, style.as_ref(), &pr);
+        apply_table_style(&mut table, style.as_ref(), &pr, theme.rules.ts_presets);
         let fx = read_effects(tbl_pr, style.as_ref().and_then(|s| s.effect_el()), theme);
         if let Some(sh) = fx.shadow {
             table.shadow = Some(sh);
@@ -1074,6 +1074,16 @@ fn read_table(rd: &Rd<'_>, tbl: Element<'_>, theme: &Theme, paint: PaintResolver
                         }
                     }
                     PaintOutcome::Null | PaintOutcome::Undefined => {}
+                }
+                if !theme.rules.ts_presets {
+                    let of = |name: &str| match cell_line(tc_pr.first_child(name)?, theme)? {
+                        LineOrNull::Line(l) => Some(l),
+                        LineOrNull::Null => None,
+                    };
+                    let across = [of("a:lnTlToBr"), of("a:lnBlToTr")];
+                    if across.iter().any(Option::is_some) {
+                        cell.across = Some(Box::new(across));
+                    }
                 }
                 // borders PER SIDE (the reference application treats each side independently)
                 for (key, name) in [(0usize, "a:lnL"), (1, "a:lnR"), (2, "a:lnT"), (3, "a:lnB")] {

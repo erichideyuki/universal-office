@@ -541,6 +541,19 @@ const KINSOKU_NO_START: &str = "!%),.:;?]}¢°’”‰′″℃、。々〉》�
 const KINSOKU_NO_END: &str = "$([\\{£¥‘“〈《「『【〔＄（［｛｢￡￥";
 const KINSOKU_HANG: &str = "、。，．､｡";
 
+/// What may not start a line of Chinese text: the closing signs, and not the signs of percent, the middle dot of Japanese nor
+/// the small and the long kana (`slides/text/hanging*`).
+const NO_START_ZH: &str = "!),.:;?]}¢°’”‰′″℃、。々〉》」』】〕！），．：；？］｝｡｣､…—·";
+
+/// The signs that hang past the margin in the language of their run, one at the end of a line (`slides/text/hanging*`).
+fn hanging(lang: &str) -> &'static str {
+    match lang.as_bytes().first().map(u8::to_ascii_lowercase) {
+        Some(b'z') => "、。，．！？：；）」』】》〉〕］｝”’.,!?:;)]}",
+        Some(b'k') => ".,!?)]}”’。，、．！？）」』】》",
+        _ => "、。，．.,",
+    }
+}
+
 /// `/^(ja|zh|ko)\b/i`.
 fn ea_lang(lang: &str) -> bool {
     let b = lang.as_bytes();
@@ -746,14 +759,20 @@ fn numbers_of(c: char, f: &LayoutFont) -> super::face_numbers::FaceNumbers {
     super::face_numbers::face_numbers(family.as_deref().unwrap_or(&f.family), f.bold, f.italic)
 }
 
-/// How far a letter takes the pen down in stacked text, pt: the line of its font and 0.15 em, each in whole dots of 1/600 inch
-/// (measured in Liberation Sans, at three sizes, and Yu Gothic: `slides/text/vertical`).
+/// How far a letter takes the pen down in stacked text, pt, in whole dots of 1/600 inch: the line of its font and a sixth of it
+/// more (measured in Liberation Sans, Serif and Mono, Carlito and Caladea from 12 to 40 pt: `slides/text/stacked`). A
+/// letter of the font of another script has the line with its gap and 0.15 em (Yu Gothic: `slides/text/vertical`).
 fn cell(g: &str, f: &LayoutFont) -> f64 {
     let c = g.chars().next().unwrap_or(' ');
-    let em = round(f.size_pt * 600.0 / 72.0);
-    let dots = |part: f64| round(part * em / 1000.0);
-    let more = if c == ' ' { 133.0 } else { 150.0 };
-    (numbers_of(c, f).line.iter().map(|v| dots(*v)).sum::<f64>() + dots(more)) * 72.0 / 600.0
+    let n = numbers_of(c, f);
+    let dots = |part: f64| round(part * f.size_pt * 600.0 / 72.0 / 1000.0);
+    let cell = if drawing_family(c, &f.family).is_some() {
+        n.line.iter().map(|v| dots(*v)).sum::<f64>() + dots(150.0)
+    } else {
+        // (a space is 3 dots less at 18 pt and 1 or 2 more at 40: an approximation)
+        floor((dots(n.ascent) + dots(n.descent)) * 7.0 / 6.0) - if c == ' ' { 3.0 } else { 0.0 }
+    };
+    cell * 72.0 / 600.0
 }
 
 /// The East Asian and the complex-script fonts whose numbers are known, by the script they have.
@@ -896,34 +915,46 @@ impl TabCtx<'_> {
     }
 }
 
-/// The decimal sign of a language: a comma, or the period of English, the East Asian languages, Hebrew and a few more.
-fn decimal_sign(lang: &str) -> char {
-    let main = lang.split(['-', '_']).next().unwrap_or("").to_ascii_lowercase();
-    let period =
-        matches!(main.as_str(), "" | "en" | "ja" | "zh" | "ko" | "he" | "th" | "hi" | "ar" | "bn" | "ta" | "te" | "ml" | "ga" | "mt")
-            || matches!(
-                lang.to_ascii_lowercase().as_str(),
-                "es-mx"
-                    | "es-us"
-                    | "es-pr"
-                    | "es-do"
-                    | "es-gt"
-                    | "es-hn"
-                    | "es-ni"
-                    | "es-pa"
-                    | "es-pe"
-                    | "es-sv"
-                    | "de-ch"
-                    | "de-li"
-                    | "it-ch"
-            );
-    if period { '.' } else { ',' }
+/// What a language puts between the thousands of a number: a comma, a period or neither of them (a space, an apostrophe).
+fn thousands_sign(lang: &str) -> Option<char> {
+    let lang = lang.to_ascii_lowercase().replace('_', "-");
+    let main = lang.split('-').next().unwrap_or("");
+    match lang.as_str() {
+        "en-za" | "de-at" | "de-ch" | "de-li" | "it-ch" | "es-cr" | "pt-pt" => return None,
+        "es-mx" | "es-us" | "es-pr" | "es-do" | "es-gt" | "es-hn" | "es-ni" | "es-pa" | "es-pe" | "es-sv" | "es-419" => return Some(','),
+        "fr-be" => return Some('.'),
+        _ => {}
+    }
+    match main {
+        "" | "en" | "ja" | "zh" | "ko" | "he" | "th" | "ar" | "fa" | "ur" | "hi" | "bn" | "gu" | "kn" | "ml" | "mr" | "ne" | "or"
+        | "pa" | "si" | "ta" | "te" | "as" | "kok" | "sa" | "am" | "sw" | "ms" | "fil" | "cy" | "ga" | "mt" | "mn" | "my" | "km" | "hy"
+        | "zu" => Some(','),
+        "pt" | "es" | "de" | "it" | "nl" | "da" | "id" | "tr" | "ro" | "vi" | "el" | "hr" | "sr" | "bs" | "sl" | "ca" | "eu" | "gl"
+        | "is" | "fo" | "fy" | "az" | "mk" | "lo" => Some('.'),
+        _ => None,
+    }
+}
+
+/// Where a decimal tab puts its place in `text`: behind the whole part of the first number (digits and the thousands sign of
+/// the language), or at the first period or comma that is not that sign when no digit is before it. `digits`: whether a digit
+/// was seen, in the pieces before too. Measured in 64 languages (`slides/text/decimal-tab*`).
+fn number_end(text: &str, lang: &str, digits: &mut bool) -> Option<usize> {
+    let group = thousands_sign(lang);
+    for (i, c) in text.char_indices() {
+        if c.is_ascii_digit() {
+            *digits = true;
+        } else if Some(c) != group && (*digits || c == '.' || c == ',') {
+            return Some(i);
+        }
+    }
+    None
 }
 
 /// `segOf`: the width of the stretch after a tab and its part before the decimal separator.
 fn seg_of(m: &mut Meter<'_>, items: &[Piece], from: usize, runs: &[DRun<'_>], env: &Env<'_>) -> (f64, f64) {
     let mut w_all = 0.0;
     let mut w_dec = -1.0;
+    let mut digits = false;
     for it in items.iter().skip(from) {
         if it.text == "\t" || it.text == "\n" {
             break;
@@ -931,7 +962,7 @@ fn seg_of(m: &mut Meter<'_>, items: &[Piece], from: usize, runs: &[DRun<'_>], en
         let Some(r) = runs.get(it.run) else { continue };
         let fo = font_of(r, env);
         if w_dec < 0.0
-            && let Some(ix) = if env.ppt { it.text.find(decimal_sign(r.lang())) } else { it.text.find(['.', ',']) }
+            && let Some(ix) = if env.ppt { number_end(&it.text, r.lang(), &mut digits) } else { it.text.find(['.', ',']) }
         {
             w_dec = w_all + measure_run(m, it.text.get(..ix).unwrap_or(""), r, &fo, env);
         }
@@ -1004,7 +1035,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
     let num_col = max(1.0, tb.x().num_col.unwrap_or(1.0));
     let spc_col = tb.x().spc_col.unwrap_or(0.0);
     let col_w = if num_col > 1.0 { max(0.0, (usable_w - (num_col - 1.0) * spc_col) / num_col) } else { usable_w };
-    let wrap = tb.wrap.as_deref() != Some("none");
+    // several columns break their lines even with `wrap="none"` (`slides/text/columns-nowrap`)
+    let wrap = tb.wrap.as_deref() != Some("none") || (ppt && num_col > 1.0);
     let env = Env { sc, default_sz, default_font, ppt, stacked: opts.flow.stacked() };
     let caps = m.caps();
 
@@ -1394,12 +1426,30 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 let chars: Vec<char> = trim_end(&joined).chars().collect();
                 let ea_text = ea_lang(runs.get(wd.run).map_or("", |r| r.lang()));
                 let ea = p.x().ea_ln_brk != Some(false) && ea_text;
-                // 、。 hang past the margin, also with `eaLnBrk="0"`
-                if (ea || (ppt && ea_text))
-                    && p.x().hanging_punct != Some(false)
-                    && chars.len() == 1
-                    && chars.first().is_some_and(|c| KINSOKU_HANG.contains(*c))
-                {
+                let lang = runs.get(wd.run).map_or("", |r| r.lang());
+                let last = chars.last().copied();
+                let no_start_in = if ppt && lang.starts_with(['z', 'Z']) { NO_START_ZH } else { KINSOKU_NO_START };
+                // 、。 hang past the margin, also with `eaLnBrk="0"`; and so does the sign at the end of a word
+                let hangs = if !ppt {
+                    ea && chars.len() == 1 && last.is_some_and(|c| KINSOKU_HANG.contains(c))
+                } else if !ea_text || !last.is_some_and(|c| hanging(lang).contains(c)) {
+                    false
+                } else if chars.len() == 1 {
+                    // one sign alone: with another before or after it the letter before them goes down
+                    let sign = |pc: Option<&Piece>, last: bool| {
+                        let c = pc.and_then(|pc| if last { trim_end(&pc.text).chars().next_back() } else { pc.text.chars().next() });
+                        c.is_some_and(|c| no_start_in.contains(c))
+                    };
+                    !(ea && lang.starts_with(['z', 'Z'])
+                        && (sign(cur.runs.last(), true) || sign(units.get(ui + 1).and_then(|u| u.first()), false)))
+                } else {
+                    let sign = u.iter().rev().find(|pc| !trim_end(&pc.text).is_empty()).and_then(|pc| runs.get(pc.run)).zip(last);
+                    let w = sign.map_or(0.0, |(r, c)| measure_run(m, c.encode_utf8(&mut [0; 4]), r, &font_of(r, &env), &env));
+                    // (a Korean word, when a space comes after it)
+                    let ends = !lang.starts_with(['k', 'K']) || joined.ends_with(is_js_space);
+                    ends && cur_w + kp + w_core - w <= avail_w
+                };
+                if p.x().hanging_punct != Some(false) && hangs {
                     u_starts.push(cur.runs.len());
                     cur.runs.extend(u.iter().cloned());
                     cur_w += kp + w_emu;
@@ -1414,7 +1464,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         let own = p.x().ea_ln_brk != Some(false) && ea_lang(runs.get(pc.run).map_or("", |r| r.lang()));
                         pc.text.chars().next().filter(|_| own)
                     };
-                    while u_starts.len() > back + 1 && first_of(back).is_some_and(|c| KINSOKU_NO_START.contains(c)) {
+                    while u_starts.len() > back + 1 && first_of(back).is_some_and(|c| no_start_in.contains(c)) {
                         back += 1;
                     }
                 }
@@ -1425,7 +1475,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 let prev_ea =
                     p.x().ea_ln_brk != Some(false) && ea_lang(prev_u.last().and_then(|pc| runs.get(pc.run)).map_or("", |r| r.lang()));
                 kp = 0.0;
-                let no_start = ea && chars.first().is_some_and(|c| KINSOKU_NO_START.contains(*c));
+                let no_start = ea && chars.first().is_some_and(|c| no_start_in.contains(*c));
                 let no_end = prev_ea && prev_ch.is_some_and(|c| KINSOKU_NO_END.contains(c));
                 if u_starts.len() > 1 && prev_u.first().is_none_or(|pc| pc.text != "\t") && (no_start || no_end) {
                     // the previous unit goes down too (it cannot end the line / the next cannot start it)
@@ -2472,5 +2522,31 @@ impl Counters {
                 e.1 = 0;
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::number_end;
+
+    #[test]
+    fn a_decimal_tab_ends_the_whole_part_of_the_first_number() {
+        for (text, lang, at) in [
+            ("12.345,6 x", "en-US", Some(2)),
+            ("12.345,6 x", "pt-BR", Some(6)),
+            // neither a period nor a comma groups the thousands
+            ("12.345,6 x", "fr-FR", Some(2)),
+            ("7,89.5", "de-CH", Some(1)),
+            ("7,89.5", "hi-IN", Some(4)),
+            ("12 kg", "pt-BR", Some(2)),
+            ("12%", "en-US", Some(2)),
+            ("3,5", "en-US", None),
+            ("abc.def", "en-US", Some(3)),
+            ("abc.def", "pt-BR", None),
+        ] {
+            assert_eq!(number_end(text, lang, &mut false), at, "{text} {lang}");
+        }
+        // the digits may be in the run before
+        assert_eq!(number_end(" kg", "en-US", &mut true), Some(0));
     }
 }

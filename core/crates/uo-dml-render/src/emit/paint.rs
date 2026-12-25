@@ -121,6 +121,15 @@ fn stops_span(cx: &mut Cx<'_>, raw: &[GradientStop], path: bool) -> Span {
 
 /// `makeLinearGradient`: the paint of a gradient `Fill` on the box `(x, y, w, h)`.
 pub fn make_linear_gradient(cx: &mut Cx<'_>, fill: &Fill, x: f64, y: f64, w: f64, h: f64) -> Paint {
+    if let Some(t) = fill.tile_rect.as_deref() {
+        // the gradient is as large as its tile; it still starts from the same point of the shape (`slides/draw/gradients-tile`)
+        let (fx, fy) = focus(fill);
+        let (tw, th) = (1.0 - t.l - t.r, 1.0 - t.t - t.b);
+        let (u, v) = ((fx - t.l) / tw, (fy - t.t) / th);
+        let mut whole = Fill { tile_rect: None, ..fill.clone() };
+        whole.fill_to = Some(Inset { l: u, t: v, r: 1.0 - u, b: 1.0 - v });
+        return make_linear_gradient(cx, &whole, x + t.l * w, y + t.t * h, w * tw, h * th);
+    }
     let stops: &[GradientStop] = fill.stops.as_deref().unwrap_or(&[]);
     if fill.path.as_deref() == Some("circle") && !cx.env.rules.ts_gradients && w > 0.0 && h > 0.0 {
         // PowerPoint's circles: from the middle of `fillToRect` to the one around the box

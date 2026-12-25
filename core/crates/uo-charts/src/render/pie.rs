@@ -241,8 +241,16 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                     rr = sl.r1;
                 }
                 let sh = self.label_shift(pd);
-                let x = cx + sl.ox + cos(mid) * rr + aside.0 + sh.0;
-                let y = cy + sl.oy + sin(mid) * rr * tilt + aside.1 + sh.1;
+                let mut x = cx + sl.ox + cos(mid) * rr + aside.0;
+                let mut y = cy + sl.oy + sin(mid) * rr * tilt + aside.1;
+                if office {
+                    // the box of the text does not leave the chart (`slides/charts/pie-labels4`)
+                    let a = self.area;
+                    let (bw, bh) = (min(a.w, tw + 6.2 * s) / 2.0, min(a.h, th + 3.3 * s) / 2.0);
+                    x = max(a.x + bw, min(a.x + a.w - bw, x));
+                    y = max(a.y + bh, min(a.y + a.h - bh, y));
+                }
+                let (x, y) = (x + sh.0, y + sh.1);
                 // moved label: leader line from the slice outline to the box
                 if let Some(ll0) = &dl.common.leader_lines
                     && (uo_jsnum::conv::truthy(sh.0) || uo_jsnum::conv::truthy(sh.1))

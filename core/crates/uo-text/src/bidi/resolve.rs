@@ -441,7 +441,8 @@ fn isolating_run_sequence(
                 }
                 false
             }
-            EN if strong == L => {
+            // (PowerPoint: a number in a left-to-right language is one of its words, also after right-to-left letters)
+            EN if strong == L || (by_language && lang(k) == Some(false)) => {
                 set(types, k, L);
                 true
             }

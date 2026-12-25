@@ -89,13 +89,15 @@ pub struct Fill {
     /// `<a:path path>` of a path gradient (`circle`, `rect`, `shape`).
     pub path: Option<Box<str>>,
     pub fill_to: Option<Inset>,
+    /// `<a:tileRect>`: the box the gradient is laid over, as insets of the shape's (`!SlidesRules::ts_gradients`).
+    pub tile_rect: Option<Box<Inset>>,
     pub pattern: Option<Box<PatternFill>>,
 }
 
 impl Fill {
     /// A fill of the given kind with every optional field absent.
     pub fn of_kind(kind: FillKind) -> Fill {
-        Fill { kind, color: None, stops: None, angle_deg: None, scaled: None, path: None, fill_to: None, pattern: None }
+        Fill { kind, color: None, stops: None, angle_deg: None, scaled: None, path: None, fill_to: None, tile_rect: None, pattern: None }
     }
 }
 
@@ -990,6 +992,8 @@ pub struct TableCell {
     pub fill_image: Option<Box<ImageRef>>,
     pub fill_tile: Option<bool>,
     pub lines: Option<Box<Sides<CellLine>>>,
+    /// `a:lnTlToBr` and `a:lnBlToTr`, the lines across the cell (`!SlidesRules::ts_presets`)
+    pub across: Option<Box<[Option<TableLine>; 2]>>,
 }
 
 /// `<a:tr>` (`model.ts:461`).

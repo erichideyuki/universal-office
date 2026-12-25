@@ -52,8 +52,7 @@ the line and the `@ why`.
 - slides/charts/radar: PowerPoint breaks a category that does not fit beside the chart and makes the radar smaller.
 - slides/charts/pie-labels, pie-labels2, pie-labels3: labels at the edge of a slice are up to 3 pt off, and a long one that
   PowerPoint breaks ('Categoria 2; 3,2') is one line here.
-- samples/showcase_animado, slides/charts/radar-scale: a chart title in Arial and all under it are 0.45 pt too high (the line
-  gap of the font); the values of a radar chart in Arial start 1.6 pt too far right.
+- samples/showcase_animado, slides/charts/radar-scale: the values of a radar chart in Arial start 1.6 pt too far right.
 - slides/charts/markers: PowerPoint also fills the two strokes of an x, star or plus marker, which leaves no ink.
 - b5b/0016, b5b/0036: a pen without a width in a WMF that maps no window is about twice as wide here.
 - slides/draw/arrow-sizes: an open arrowhead (`arrow`) of the shortest length has 2 to 4 % more ink.
@@ -80,6 +79,14 @@ the line and the `@ why`.
   are not explained.
 - text/vertical, text/breaks, text/decoration: upright and turned letters mixed in one column, Thai, and the ends of
   some underlines.
+- slides/text: digits of a Hindi, Bengali, Tamil or Thai run are drawn in the font of the script in PowerPoint, up to 5 % wider or
+  narrower (decimal-tab*, draw/arrow-thin); Hebrew in a run marked as Chinese is laid left to right there (bidi-language, hanging4).
+- slides/text: vertical2, stacked: insets and spaces of stacked letters, up to 1 pt a line; a turned shape with vertical text is
+  outlines in PowerPoint. bullet2: bullets of 400 % are told apart by the reader of the suite, not by their place.
+- slides/charts/mixed2: the steps of a radar axis; a long label of a pie or a bar is broken by PowerPoint.
+- slides/draw/lines, arrow-lines: dashes of compound lines on closed shapes start elsewhere; round dots with an arrowhead are one shape
+  here and one each there.
+- bidi-pages: the decks of `bidi` exported whole: a mark over a sign beside a bracket is 14 pt off, the word rial is one ligature.
 
 ## PowerPoint: a presentation that plays (`playback/`)
 

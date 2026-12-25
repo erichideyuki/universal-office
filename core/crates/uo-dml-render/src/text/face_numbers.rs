@@ -19,6 +19,15 @@ pub struct FaceNumbers {
     pub strike_size: f64,
 }
 
+impl FaceNumbers {
+    /// The line gap that is not in the ascent and the descent already (the external leading of GDI).
+    #[must_use]
+    pub fn external_leading(&self) -> f64 {
+        let [up, down, gap] = self.line;
+        uo_jsnum::math::max(0.0, gap - (self.ascent + self.descent - up - down))
+    }
+}
+
 /// `[ascent, descent, hhea ascent, hhea descent, line gap, underline, underline size, strike, strike size]` of the regular face; with two, of the bold one;
 /// with four, of the italic and the bold italic ones too.
 type Row = (&'static str, &'static [[i16; 9]]);

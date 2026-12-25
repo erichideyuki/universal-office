@@ -971,7 +971,10 @@ wave 5 used, for the replays only. `asc`, `desc` = ascent and descent of the fon
 | Title | text 7.5 from the top, the box L + 3 from 6 on; broken at 3/4 of the width; the title of an axis takes L + 9. Excel: 0.25 higher, 0.75 less below, 2.8 to the left (it measures the text rounded: 1.5 to 3.4) |
 | Automatic title | as the `cs:title` of the style part (regular, 18.62 pt, 595959), else as before |
 | Legend | rows of 0.99 L + 6; key 0.45 L, text after 0.675 L − 0.35; with a line in it every key is 19.2 wide and the text starts at 21.24; an entry takes 1.2 × text + 1.08 L (29.5 − 0.082 L with lines); at a side: text + 0.9 L + 6 (30 with lines), a third of the frame at most, longer names are broken; too wide below: a table of the fewest rows. A series whose line is `noFill` has no line key |
-| Steps of a value axis | {1, 2, 5} × 10^k, at most 10: a vertical one 1.28 em a label; a horizontal one (frame without the side legend − 28) ÷ 3.9 em. The width of the frame counts, not the one of the plot area. Minimum = maximum: an axis 1 long; a main unit of 0: marks at the ends only |
+| Steps of a value axis | {1, 2, 5} × 10^k, at most 10. A vertical one: (length − 10.35 pt) ÷ 0.9925 of the line of its font with its gap (`density-font`: 90 charts, five fonts; Aptos 8 to 18 pt). A horizontal one: (frame without the side legend − 28 pt) ÷ (the digits of the largest value, 6 at least, and 1.35 more, in the width of a 0) (`density-label`: 70 charts); the labels may touch. The width of the frame counts, not the one of the plot area. Minimum = maximum: an axis 1 long; a main unit of 0: marks at the ends only. Radar axes have other steps (not explained) |
+| Title | its line has the external leading of the font above it (`ChartHost::line_gap`: Arial 0.033 em, Times 0.042) |
+| Markers | an automatic one has the automatic colour, not that of the line; in a legend 0.6 em at most, in whole points; a label is as much farther from a point as half the marker is larger than one of 5 |
+| Labels of a pie | the box of a label (its text, 3.1 pt at the sides, 1.65 above and below) stays inside the chart (`pie-labels4`) |
 | Dates | the points of a date axis stand on the days, months or years between them (`render/dates.rs`); the built-in date codes follow the locale ("mmm-yy" → "mmm/yy") |
 | Lines | the first line of the theme for axes and gridlines, three times that for the lines of the series, the first one for the border of markers; no rounding to px on paper. No gridline under the line of the other axis (Excel: only when that one is of categories) |
 | Markers | the size is in pt; automatic: 6 for points, 8.9 in a radar chart (7 in its legend) |
@@ -980,7 +983,7 @@ wave 5 used, for the replays only. `asc`, `desc` = ascent and descent of the fon
 | Radar | radius H/2 − (1.256 L + 5.7); no slack above the largest value; each side of the grid is its own line; the spokes are the gridlines of the categories |
 
 Not matched: PowerPoint draws labels turned by 45° as outlines without text, so the corpus has no text to compare them with
-(`cat-long`, `dates`, `density-v*`); a title in Arial is 0.45 pt lower (its line gap, which `FontBox` does not carry); the
+(`cat-long`, `dates`, `density-v*`); the
 words of a radar chart that do not fit beside it are broken (`radar`); x, star and plus markers are strokes of their own.
 
 ## BIFF8 charts (`uo_charts::biff`, wave 5)

@@ -419,8 +419,10 @@ struct Sty {
 /// the style's fill/colour/bold/italic where their XML defines none. Borders (measured): the edge
 /// between two cells is the TOP/LEFT cell's (`lnB`/`lnR`); `lnT`/`lnL` only on the table's outline;
 /// without an explicit border the style's holds. A merge-covered cell inherits the origin's borders
-/// only on the origin's row/column.
-pub fn apply_table_style(t: &mut Table, def: Option<&TableStyleDef>, f: &TblFlags) {
+/// only on the origin's row/column. Inside the table the right one is only in its first row and the lower one in its first column; the rest of
+/// these two edges is of the `lnL`/`lnT` of the cell on the other side (`slides/draw/table-merged`; `ts`: 0.9 drew them all along
+/// a merge in one direction).
+pub fn apply_table_style(t: &mut Table, def: Option<&TableStyleDef>, f: &TblFlags, ts: bool) {
     let n_r = t.rows.len();
     let n_c = t.col_widths_emu.len();
     if n_r == 0 || n_c == 0 {
@@ -526,11 +528,25 @@ pub fn apply_table_style(t: &mut Table, def: Option<&TableStyleDef>, f: &TblFlag
             } else {
                 None
             };
+            if !ts && (or, oc) != (r, c) {
+                // the edges the cell that covers this one leaves to the cell on their other side
+                let beyond = |r: usize, c: usize| t.rows.get(r).and_then(|row| row.cells.get(c)).and_then(|s| s.lines.as_deref());
+                if or != r
+                    && let Some(l) = beyond(r, c + 1).and_then(|s| s.l.as_ref())
+                {
+                    v_l.set(r, c + 1, cell_edge(l));
+                }
+                if oc != c
+                    && let Some(l) = beyond(r + 1, c).and_then(|s| s.t.as_ref())
+                {
+                    h_l.set(r + 1, c, cell_edge(l));
+                }
+            }
             let Some(ex) = src.and_then(|s| s.lines.as_deref()) else { continue };
-            if let Some(l) = &ex.r {
+            if let Some(l) = ex.r.as_ref().filter(|_| ts || or == r || c + 1 == n_c) {
                 v_l.set(r, c + 1, cell_edge(l));
             }
-            if let Some(l) = &ex.b {
+            if let Some(l) = ex.b.as_ref().filter(|_| ts || oc == c || r + 1 == n_r) {
                 h_l.set(r + 1, c, cell_edge(l));
             }
             if c == 0

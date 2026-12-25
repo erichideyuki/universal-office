@@ -410,7 +410,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 }
                 let m = if e.trendline.is_some() { None } else { self.marker_of(g, e.series, -1) };
                 if let Some(m) = m {
-                    self.paint_marker(&m, x + kw / 2.0, r.y, e.series, Some(min(m.size, 7.0)))?;
+                    self.paint_marker(&m, x + kw / 2.0, r.y, e.series, Some(min(m.size, self.key_marker(&l.style))))?;
                 }
                 x += kw;
             } else {

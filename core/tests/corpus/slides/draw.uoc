@@ -10691,3 +10691,7059 @@ s 160 = 220 = = 2d
 f 298.5 248.5 361.5 291.5 g:fb0036-3700fb-bb00ba-fb0036-3700fb 21,50,50,0
 i 373.5 248.5 436.5 291.5 ff1add-ff22e5-ff22e5-ff1add 21,50,50,0
 s 450 = 510 = 203040@40 3
+
+=== arcs
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml < @theme1.xml-1
+@@ 44 1
+<a:latin typeface="Liberation Sans" panose="02110004020202020204"/>
+@@ 96 1
+<a:latin typeface="Liberation Sans" panose="02110004020202020204"/>
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/slides/slide1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="s2"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm >
+<a:off x="381000" y="381000"/>
+<a:ext cx="2540000" cy="762000"/>
+</a:xfrm>
+<a:custGeom>
+<a:avLst/>
+<a:gdLst/>
+<a:ahLst/>
+<a:cxnLst/>
+<a:rect l="0" t="0" r="r" b="b"/>
+<a:pathLst>
+<a:path w="1000" h="1000">
+<a:moveTo>
+<a:pt x="100" y="900"/>
+</a:moveTo>
+<a:arcTo wR="400" hR="400" stAng="10800000" swAng="3600000"/>
+<a:lnTo>
+<a:pt x="900" y="900"/>
+</a:lnTo>
+<a:close/>
+</a:path>
+</a:pathLst>
+</a:custGeom>
+<a:solidFill>
+<a:srgbClr val="4472C4"/>
+</a:solidFill>
+</p:spPr>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="s3"/>
+@+ 21 5
+<a:off x="381000" y="1651000"/>
+<a:ext cx="762000" cy="2540000"/>
+@+ 28 21
+<a:srgbClr val="ED7D31"/>
+@+ 50 5
+<p:cNvPr id="4" name="s4"/>
+@+ 56 5
+<a:off x="1651000" y="1651000"/>
+<a:ext cx="1270000" cy="1270000"/>
+@+ 63 21
+<a:srgbClr val="70AD47"/>
+</a:solidFill>
+<a:ln w="12700">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+</a:ln>
+@+ 86 4
+<p:cNvPr id="5" name="s5"/>
+@+ 91 5
+<a:off x="3175000" y="381000"/>
+@+ 27 11
+<a:pt x="100" y="500"/>
+</a:moveTo>
+<a:arcTo wR="400" hR="200" stAng="12000000" swAng="7800000"/>
+<a:lnTo>
+<a:pt x="500" y="900"/>
+@+ 43 12
+<p:cNvPr id="6" name="s6"/>
+@+ 131 5
+<a:off x="3175000" y="1651000"/>
+@+ 62 11
+@+ 148 11
+@+ 84 6
+<p:cNvPr id="7" name="s7"/>
+@+ 166 5
+<a:off x="4445000" y="1651000"/>
+@+ 97 11
+@+ 183 11
+@+ 119 11
+<p:cNvPr id="8" name="s8"/>
+@+ 201 5
+<a:off x="5969000" y="381000"/>
+@+ 137 9
+<a:path w="1000" h="500">
+<a:moveTo>
+<a:pt x="500" y="400"/>
+</a:moveTo>
+<a:arcTo wR="300" hR="200" stAng="1800000" swAng="6000000"/>
+@+ 154 11
+<p:cNvPr id="9" name="s9"/>
+@+ 241 5
+<a:off x="5969000" y="1651000"/>
+@+ 172 9
+@+ 256 10
+@+ 194 6
+<p:cNvPr id="10" name="s10"/>
+@+ 273 5
+<a:off x="7239000" y="1651000"/>
+@+ 207 9
+@+ 288 10
+@+ 229 11
+<p:cNvPr id="11" name="s11"/>
+@+ 305 5
+<a:off x="8763000" y="381000"/>
+@+ 137 11
+<a:pt x="500" y="500"/>
+</a:moveTo>
+<a:arcTo wR="400" hR="400" stAng="0" swAng="2700000"/>
+<a:arcTo wR="200" hR="200" stAng="2700000" swAng="-6000000"/>
+<a:lnTo>
+<a:pt x="100" y="100"/>
+@+ 153 12
+<p:cNvPr id="12" name="s12"/>
+@+ 342 5
+<a:off x="8763000" y="1651000"/>
+@+ 172 11
+@+ 359 12
+@+ 298 6
+<p:cNvPr id="13" name="s13"/>
+@+ 378 5
+<a:off x="10033000" y="1651000"/>
+@+ 207 11
+@+ 395 12
+@+ 330 11
+<p:cNvPr id="14" name="s14"/>
+@+ 414 5
+<a:off x="381000" y="4572000"/>
+<a:ext cx="3810000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="arc">
+<a:avLst>
+<a:gd name="adj1" fmla="val 1000000"/>
+<a:gd name="adj2" fmla="val 8000000"/>
+</a:avLst>
+</a:prstGeom>
+<a:noFill/>
+@+ 445 9
+<p:cNvPr id="15" name="s15"/>
+@+ 455 5
+<a:off x="4572000" y="4572000"/>
+@+ 461 2
+<a:prstGeom prst="pie">
+@+ 464 5
+@+ 370 3
+@+ 470 9
+<p:cNvPr id="16" name="s16"/>
+@+ 480 5
+<a:off x="381000" y="5588000"/>
+@+ 486 2
+<a:prstGeom prst="blockArc">
+<a:avLst>
+<a:gd name="adj1" fmla="val 12000000"/>
+<a:gd name="adj2" fmla="val 2000000"/>
+<a:gd name="adj3" fmla="val 30000"/>
+@+ 492 5
+@+ 502 4
+<p:cNvPr id="17" name="s17"/>
+@+ 507 5
+<a:off x="4572000" y="5588000"/>
+@+ 513 2
+<a:prstGeom prst="circularArrow">
+<a:avLst>
+@+ 520 9
+<p:cNvPr id="18" name="s18"/>
+@+ 530 5
+<a:off x="8890000" y="4572000"/>
+<a:ext cx="762000" cy="1905000"/>
+</a:xfrm>
+<a:prstGeom prst="cloud">
+@+ 539 6
+@+ 497 9
+<p:cNvPr id="19" name="s19"/>
+@+ 550 5
+<a:off x="10160000" y="4572000"/>
+@+ 556 2
+<a:prstGeom prst="chord">
+@+ 559 13
+</p:spTree>
+</p:cSld>
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels < pictures
+@@ 4 1
+<Relationship Id="rL" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.org/" TargetMode="External"/>
+--- !office
+clock 20261225071058
+page 960 540
+f 50 63.22 210 84 4472c4 55,39,65,20
+f 36 240.72 84 310 ed7d31 =
+f 140 185.36 220 220 70ad47 =
+s 140 185.36 220 220 000000 1 83,45,70,38
+f 270 55.06 387.05 84 4472c4 53,55,36,9
+f 256 213.54 291.12 310 ed7d31 =
+f 360 171.77 418.53 220 70ad47 =
+s 360 171.77 418.53 = = 1 77,54,38,17
+f 495.35 78 570 86.29 4472c4 44,51,57,-37
+f 477.61 290 500 317.63 ed7d31 =
+f 582.68 210 620 223.82 70ad47 =
+s 582.68 210 620 223.82 = 1 80,52,53,-62
+f 710 36 790 76.97 4472c4 14,66,48,48
+f 696 150 720 286.57 ed7d31 =
+f 800 140 840 208.28 70ad47 =
+s 800 140 840 208.28 = 1 78,59,48,89
+s 152.19 414.95 263.32 420 = 1 48,50,75,-87
+f 482.19 390 593.32 420 4472c4 52,42,64,9
+s 482.19 390 593.32 = = 1 85,48,68,12
+f 107.76 439.99 330.03 498.7 = 38,57,40,40
+f 363.75 443.75 650.2 470 = 29,52,33,0
+f 699.95 360.49 760.03 510.56 = 75,50,48,-10
+s 699.95 360.49 760.03 510.56 = 1 95,51,47,-15
+s 703 448.13 706.52 450.95 = 1 38,43,64,103
+s 708.08 481.18 709.62 482.5 = 1
+s 721.96 489.69 722.89 495.73 = 1
+s 739.67 480.66 740.04 487.29 = 1
+s 747.4 439.7 751.92 464.48 = 1 43,71,49,93
+s 756.04 413.31 758.05 422.6 = 1 42,58,50,-99
+s 753.23 378.84 753.33 383.23 = 1
+s 740.39 368.13 741.42 373.72 = 1
+s 730.75 371.56 731.25 376.39 = 1
+s 719.44 378.03 721.25 382.71 = 1
+s 705.42 409.9 705.73 414.82 = 1
+f 799.99 360 857.85 510.02 = 68,46,54,15
+s 799.99 360 857.85 510.02 = 1 81,46,51,18
+
+=== arrow-lines
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = arcs
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/slides/slide1.xml < presets-4
+@@ 10 1
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+@@ 18 3
+<a:xfrm >
+<a:off x="254000" y="127000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 22 1
+<a:prstGeom prst="line">
+@@ 26 5
+<a:noFill/>
+<a:ln w="3175" >
+@@ 32 2
+<a:srgbClr val="C00000"/>
+@@ 35 0
+<a:headEnd type="triangle" w="lg" len="sm"/>
+<a:tailEnd type="stealth" w="sm" len="lg"/>
+@@ 45 3
+<a:xfrm >
+<a:off x="254000" y="635000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 49 1
+<a:prstGeom prst="line">
+@@ 53 5
+<a:noFill/>
+<a:ln w="3175" >
+@@ 59 2
+<a:srgbClr val="C00000"/>
+@@ 62 0
+<a:headEnd type="stealth" w="lg" len="sm"/>
+<a:tailEnd type="arrow" w="sm" len="lg"/>
+@@ 72 3
+<a:xfrm >
+<a:off x="254000" y="1143000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 76 1
+<a:prstGeom prst="line">
+@@ 80 5
+<a:noFill/>
+<a:ln w="3175" >
+@@ 86 2
+<a:srgbClr val="C00000"/>
+@@ 89 0
+<a:headEnd type="arrow" w="lg" len="sm"/>
+<a:tailEnd type="oval" w="sm" len="lg"/>
+@@ 99 3
+<a:xfrm >
+<a:off x="254000" y="1651000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 103 1
+<a:prstGeom prst="line">
+@@ 107 5
+<a:noFill/>
+<a:ln w="3175" >
+@@ 113 2
+<a:srgbClr val="C00000"/>
+@@ 116 0
+<a:headEnd type="oval" w="lg" len="sm"/>
+<a:tailEnd type="diamond" w="sm" len="lg"/>
+@@ 126 3
+<a:xfrm >
+<a:off x="254000" y="2159000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 130 1
+<a:prstGeom prst="line">
+@@ 134 5
+<a:noFill/>
+<a:ln w="3175" >
+@@ 140 2
+<a:srgbClr val="C00000"/>
+@@ 143 0
+<a:headEnd type="diamond" w="lg" len="sm"/>
+<a:tailEnd type="triangle" w="sm" len="lg"/>
+@@ 153 3
+<a:xfrm >
+<a:off x="381000" y="2921000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 157 1
+<a:prstGeom prst="bentConnector3">
+@@ 161 5
+<a:noFill/>
+<a:ln w="3175" >
+@@ 167 2
+<a:srgbClr val="000000"/>
+@@ 170 0
+<a:headEnd type="triangle" w="med" len="med"/>
+<a:tailEnd type="arrow" w="med" len="med"/>
+@@ 180 3
+<a:xfrm >
+<a:off x="381000" y="3937000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 184 1
+<a:prstGeom prst="curvedConnector3">
+@@ 188 5
+<a:noFill/>
+<a:ln w="3175" >
+@@ 194 2
+<a:srgbClr val="000000"/>
+@@ 197 0
+<a:headEnd type="stealth" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 207 3
+<a:xfrm >
+<a:off x="381000" y="4953000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 211 1
+<a:prstGeom prst="bentConnector2">
+@@ 215 5
+<a:noFill/>
+<a:ln w="3175" >
+@@ 221 2
+<a:srgbClr val="000000"/>
+@@ 224 0
+<a:prstDash val="dash"/>
+<a:headEnd type="oval" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 234 3
+<a:xfrm >
+<a:off x="381000" y="5969000"/>
+<a:ext cx="2286000" cy="0"/>
+@@ 238 1
+<a:prstGeom prst="line">
+@@ 242 5
+<a:noFill/>
+<a:ln w="3175" cap="rnd">
+@@ 248 2
+<a:srgbClr val="000000"/>
+@@ 251 0
+<a:prstDash val="sysDot"/>
+<a:round/>
+<a:headEnd type="none" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 261 3
+<a:xfrm >
+<a:off x="3175000" y="127000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 265 1
+<a:prstGeom prst="line">
+@@ 269 5
+<a:noFill/>
+<a:ln w="19050" >
+@@ 275 2
+<a:srgbClr val="C00000"/>
+@@ 278 0
+<a:headEnd type="triangle" w="lg" len="sm"/>
+<a:tailEnd type="stealth" w="sm" len="lg"/>
+@@ 288 3
+<a:xfrm >
+<a:off x="3175000" y="635000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 292 1
+<a:prstGeom prst="line">
+@@ 296 5
+<a:noFill/>
+<a:ln w="19050" >
+@@ 302 2
+<a:srgbClr val="C00000"/>
+@@ 305 0
+<a:headEnd type="stealth" w="lg" len="sm"/>
+<a:tailEnd type="arrow" w="sm" len="lg"/>
+@@ 315 3
+<a:xfrm >
+<a:off x="3175000" y="1143000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 319 1
+<a:prstGeom prst="line">
+@@ 323 5
+<a:noFill/>
+<a:ln w="19050" >
+@@ 329 2
+<a:srgbClr val="C00000"/>
+@@ 332 0
+<a:headEnd type="arrow" w="lg" len="sm"/>
+<a:tailEnd type="oval" w="sm" len="lg"/>
+@@ 342 3
+<a:xfrm >
+<a:off x="3175000" y="1651000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 346 1
+<a:prstGeom prst="line">
+@@ 350 5
+<a:noFill/>
+<a:ln w="19050" >
+@@ 356 2
+<a:srgbClr val="C00000"/>
+@@ 359 0
+<a:headEnd type="oval" w="lg" len="sm"/>
+<a:tailEnd type="diamond" w="sm" len="lg"/>
+@@ 369 3
+<a:xfrm >
+<a:off x="3175000" y="2159000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 373 1
+<a:prstGeom prst="line">
+@@ 377 5
+<a:noFill/>
+<a:ln w="19050" >
+@@ 383 2
+<a:srgbClr val="C00000"/>
+@@ 386 0
+<a:headEnd type="diamond" w="lg" len="sm"/>
+<a:tailEnd type="triangle" w="sm" len="lg"/>
+@@ 396 3
+<a:xfrm >
+<a:off x="3302000" y="2921000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 400 1
+<a:prstGeom prst="bentConnector3">
+@@ 404 5
+<a:noFill/>
+<a:ln w="19050" >
+@@ 410 2
+<a:srgbClr val="000000"/>
+@@ 413 0
+<a:headEnd type="triangle" w="med" len="med"/>
+<a:tailEnd type="arrow" w="med" len="med"/>
+@@ 423 3
+<a:xfrm >
+<a:off x="3302000" y="3937000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 427 1
+<a:prstGeom prst="curvedConnector3">
+@@ 431 5
+<a:noFill/>
+<a:ln w="19050" >
+@@ 437 2
+<a:srgbClr val="000000"/>
+@@ 440 0
+<a:headEnd type="stealth" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 450 3
+<a:xfrm >
+<a:off x="3302000" y="4953000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 454 1
+<a:prstGeom prst="bentConnector2">
+@@ 458 5
+<a:noFill/>
+<a:ln w="19050" >
+@@ 464 2
+<a:srgbClr val="000000"/>
+@@ 467 0
+<a:prstDash val="dash"/>
+<a:headEnd type="oval" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 477 3
+<a:xfrm >
+<a:off x="3302000" y="5969000"/>
+<a:ext cx="2286000" cy="0"/>
+@@ 481 1
+<a:prstGeom prst="line">
+@@ 485 5
+<a:noFill/>
+<a:ln w="19050" cap="rnd">
+@@ 491 2
+<a:srgbClr val="000000"/>
+@@ 494 0
+<a:prstDash val="sysDot"/>
+<a:round/>
+<a:headEnd type="none" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 504 3
+<a:xfrm >
+<a:off x="6096000" y="127000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 508 1
+<a:prstGeom prst="line">
+@@ 512 5
+<a:noFill/>
+<a:ln w="31750" >
+@@ 518 2
+<a:srgbClr val="C00000"/>
+@@ 521 0
+<a:headEnd type="triangle" w="lg" len="sm"/>
+<a:tailEnd type="stealth" w="sm" len="lg"/>
+@@ 531 3
+<a:xfrm >
+<a:off x="6096000" y="635000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 535 1
+<a:prstGeom prst="line">
+@@ 539 5
+<a:noFill/>
+<a:ln w="31750" >
+@@ 545 2
+<a:srgbClr val="C00000"/>
+@@ 548 0
+<a:headEnd type="stealth" w="lg" len="sm"/>
+<a:tailEnd type="arrow" w="sm" len="lg"/>
+@@ 558 3
+<a:xfrm >
+<a:off x="6096000" y="1143000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 562 1
+<a:prstGeom prst="line">
+@@ 566 5
+<a:noFill/>
+<a:ln w="31750" >
+@@ 572 2
+<a:srgbClr val="C00000"/>
+@@ 575 0
+<a:headEnd type="arrow" w="lg" len="sm"/>
+<a:tailEnd type="oval" w="sm" len="lg"/>
+@@ 585 3
+<a:xfrm >
+<a:off x="6096000" y="1651000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 589 1
+<a:prstGeom prst="line">
+@@ 593 5
+<a:noFill/>
+<a:ln w="31750" >
+@@ 599 2
+<a:srgbClr val="C00000"/>
+@@ 602 0
+<a:headEnd type="oval" w="lg" len="sm"/>
+<a:tailEnd type="diamond" w="sm" len="lg"/>
+@@ 612 3
+<a:xfrm >
+<a:off x="6096000" y="2159000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 616 1
+<a:prstGeom prst="line">
+@@ 620 5
+<a:noFill/>
+<a:ln w="31750" >
+@@ 626 2
+<a:srgbClr val="C00000"/>
+@@ 629 0
+<a:headEnd type="diamond" w="lg" len="sm"/>
+<a:tailEnd type="triangle" w="sm" len="lg"/>
+@@ 639 3
+<a:xfrm >
+<a:off x="6223000" y="2921000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 643 1
+<a:prstGeom prst="bentConnector3">
+@@ 647 5
+<a:noFill/>
+<a:ln w="31750" >
+@@ 653 2
+<a:srgbClr val="000000"/>
+@@ 656 0
+<a:headEnd type="triangle" w="med" len="med"/>
+<a:tailEnd type="arrow" w="med" len="med"/>
+@@ 666 3
+<a:xfrm >
+<a:off x="6223000" y="3937000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 670 1
+<a:prstGeom prst="curvedConnector3">
+@@ 674 5
+<a:noFill/>
+<a:ln w="31750" >
+@@ 680 2
+<a:srgbClr val="000000"/>
+@@ 683 0
+<a:headEnd type="stealth" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 693 3
+<a:xfrm >
+<a:off x="6223000" y="4953000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 697 1
+<a:prstGeom prst="bentConnector2">
+@@ 701 5
+<a:noFill/>
+<a:ln w="31750" >
+@@ 707 2
+<a:srgbClr val="000000"/>
+@@ 710 0
+<a:prstDash val="dash"/>
+<a:headEnd type="oval" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 720 3
+<a:xfrm >
+<a:off x="6223000" y="5969000"/>
+<a:ext cx="2286000" cy="0"/>
+@@ 724 1
+<a:prstGeom prst="line">
+@@ 728 5
+<a:noFill/>
+<a:ln w="31750" cap="rnd">
+@@ 734 2
+<a:srgbClr val="000000"/>
+@@ 737 0
+<a:prstDash val="sysDot"/>
+<a:round/>
+<a:headEnd type="none" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 747 3
+<a:xfrm >
+<a:off x="9017000" y="127000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 751 1
+<a:prstGeom prst="line">
+@@ 755 5
+<a:noFill/>
+<a:ln w="101600" >
+@@ 761 2
+<a:srgbClr val="C00000"/>
+@@ 764 0
+<a:headEnd type="triangle" w="lg" len="sm"/>
+<a:tailEnd type="stealth" w="sm" len="lg"/>
+@@ 774 3
+<a:xfrm >
+<a:off x="9017000" y="635000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 778 1
+<a:prstGeom prst="line">
+@@ 782 5
+<a:noFill/>
+<a:ln w="101600" >
+@@ 788 2
+<a:srgbClr val="C00000"/>
+@@ 791 0
+<a:headEnd type="stealth" w="lg" len="sm"/>
+<a:tailEnd type="arrow" w="sm" len="lg"/>
+@@ 801 3
+<a:xfrm >
+<a:off x="9017000" y="1143000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 805 1
+<a:prstGeom prst="line">
+@@ 809 5
+<a:noFill/>
+<a:ln w="101600" >
+@@ 815 2
+<a:srgbClr val="C00000"/>
+@@ 818 0
+<a:headEnd type="arrow" w="lg" len="sm"/>
+<a:tailEnd type="oval" w="sm" len="lg"/>
+@@ 828 3
+<a:xfrm >
+<a:off x="9017000" y="1651000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 832 1
+<a:prstGeom prst="line">
+@@ 836 5
+<a:noFill/>
+<a:ln w="101600" >
+@@ 842 2
+<a:srgbClr val="C00000"/>
+@@ 845 0
+<a:headEnd type="oval" w="lg" len="sm"/>
+<a:tailEnd type="diamond" w="sm" len="lg"/>
+@@ 855 3
+<a:xfrm >
+<a:off x="9017000" y="2159000"/>
+<a:ext cx="2540000" cy="254000"/>
+@@ 859 1
+<a:prstGeom prst="line">
+@@ 863 5
+<a:noFill/>
+<a:ln w="101600" >
+@@ 869 2
+<a:srgbClr val="C00000"/>
+@@ 872 0
+<a:headEnd type="diamond" w="lg" len="sm"/>
+<a:tailEnd type="triangle" w="sm" len="lg"/>
+@@ 882 3
+<a:xfrm >
+<a:off x="9144000" y="2921000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 886 1
+<a:prstGeom prst="bentConnector3">
+@@ 890 5
+<a:noFill/>
+<a:ln w="101600" >
+@@ 896 2
+<a:srgbClr val="000000"/>
+@@ 899 0
+<a:headEnd type="triangle" w="med" len="med"/>
+<a:tailEnd type="arrow" w="med" len="med"/>
+@@ 909 3
+<a:xfrm >
+<a:off x="9144000" y="3937000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 913 1
+<a:prstGeom prst="curvedConnector3">
+@@ 917 5
+<a:noFill/>
+<a:ln w="101600" >
+@@ 923 2
+<a:srgbClr val="000000"/>
+@@ 926 0
+<a:headEnd type="stealth" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 936 3
+<a:xfrm >
+<a:off x="9144000" y="4953000"/>
+<a:ext cx="2286000" cy="762000"/>
+@@ 940 1
+<a:prstGeom prst="bentConnector2">
+@@ 944 5
+<a:noFill/>
+<a:ln w="101600" >
+@@ 950 2
+<a:srgbClr val="000000"/>
+@@ 953 0
+<a:prstDash val="dash"/>
+<a:headEnd type="oval" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 963 30
+<a:xfrm >
+<a:off x="9144000" y="5969000"/>
+<a:ext cx="2286000" cy="0"/>
+@@ 994 1
+<a:prstGeom prst="line">
+@@ 998 5
+<a:noFill/>
+<a:ln w="101600" cap="rnd">
+@@ 1004 2
+<a:srgbClr val="000000"/>
+@@ 1007 0
+<a:prstDash val="sysDot"/>
+<a:round/>
+<a:headEnd type="none" w="med" len="med"/>
+<a:tailEnd type="triangle" w="med" len="med"/>
+@@ 1012 3
+--- ppt/slides/_rels/slide1.xml.rels = arcs
+--- !office
+clock 20261225071059
+page 960 540
+f 20 5.42 220 31 c00000 2,45,53,128
+f = 45.42 = 71.67 = 1,47,53,105
+f = 85.31 224.98 112.05 = 2,66,68,106
+f 17.95 125.02 = 151.99 = 2,43,51,141
+f 18.01 165.02 220 190.99 = 2,49,56,136
+f 30 227 210 293.62 000000 0,29,30,106
+f = 307.07 = 372.91 = 1,52,52,182
+f 27 387 213 450 = 2,50,12,43
+f 29.88 467 210 473 = 4,71,50,0
+f 250 5.42 450 31 c00000 6,48,56,85
+f = 45.42 = 72.06 = 6,52,56,84
+f = 84.77 454.98 112.05 = 6,50,57,88
+f 247.95 125.02 = 151.99 = 6,47,54,89
+f 248.01 165.02 450 190.99 = 6,49,56,85
+f 260 227 440 294.25 000000 3,37,24,69
+f = 307.07 = 372.91 = 3,50,50,123
+f 270.5 389.25 276.5 390.75 =
+f 281 = 287 = =
+f 291.5 = 297.5 = =
+f 302 = 308 = =
+f 312.5 = 318.5 = =
+f 323 = 329 = =
+f 333.5 = 339.5 = =
+f 344 = 350 = =
+f 354.5 = 360.5 = =
+f 365 = 371 = =
+f 375.5 = 381.5 = =
+f 386 = 392 = =
+f 396.5 = 402.5 = =
+f 407 = 413 = =
+f 417.5 = 423.5 = =
+f 428 = 434 = =
+f 438.5 = 440.75 394.5 = 75,60,46,26
+f 439.25 399 = 405 =
+f = 409.5 = 415.5 =
+f = 420 = 426 =
+f = 430.5 = 436.5 =
+f 257 387 266 393 = 61,40,50,0
+f 437 441 443 450 = 41,50,48,0
+f 259.25 469.25 260.75 470.75 =
+f 262.25 = 263.75 = =
+f 265.25 = 266.75 = =
+f 268.25 = 269.76 = =
+f 271.26 = 272.76 = =
+f 274.26 = 275.76 = =
+f 277.26 = 278.76 = =
+f 280.26 = 281.76 = =
+f 283.26 = 284.76 = =
+f 286.26 = 287.76 = =
+f 289.26 = 290.77 = =
+f 292.27 = 293.77 = =
+f 295.27 = 296.77 = =
+f 298.27 = 299.77 = =
+f 301.27 = 302.77 = =
+f 304.27 = 305.77 = =
+f 307.27 = 308.78 = =
+f 310.28 = 311.78 = =
+f 313.28 = 314.78 = =
+f 316.28 = 317.78 = =
+f 319.28 = 320.78 = =
+f 322.28 = 323.78 = =
+f 325.28 = 326.78 = =
+f 328.28 = 329.79 = =
+f 331.29 = 332.79 = =
+f 334.29 = 335.79 = =
+f 337.29 = 338.79 = =
+f 340.29 = 341.79 = =
+f 343.29 = 344.79 = =
+f 346.29 = 347.79 = =
+f 349.29 = 350.8 = =
+f 352.3 = 353.8 = =
+f 355.3 = 356.8 = =
+f 358.3 = 359.8 = =
+f 361.3 = 362.8 = =
+f 364.3 = 365.8 = =
+f 367.3 = 368.81 = =
+f 370.31 = 371.81 = =
+f 373.31 = 374.81 = =
+f 376.31 = 377.81 = =
+f 379.31 = 380.81 = =
+f 382.31 = 383.81 = =
+f 385.31 = 386.81 = =
+f 388.31 = 389.82 = =
+f 391.32 = 392.82 = =
+f 394.32 = 395.82 = =
+f 397.32 = 398.82 = =
+f 400.32 = 401.82 = =
+f 403.32 = 404.82 = =
+f 406.32 = 407.82 = =
+f 409.32 = 410.83 = =
+f 412.33 = 413.83 = =
+f 415.33 = 416.83 = =
+f 418.33 = 419.83 = =
+f 421.33 = 422.83 = =
+f 424.33 = 425.83 = =
+f 427.33 = 428.84 = =
+f 430.34 = 431.84 = =
+f 433.34 467 440 473 = 47,39,50,0
+f 480 4.28 680 31.24 c00000 10,48,57,78
+f = 44.28 = 72.78 = 10,52,57,77
+f = 83.19 686.23 112.57 = 9,49,57,81
+f 477.43 123.77 686.22 152.49 = 9,47,55,82
+f 477.51 163.78 680 191.24 = 9,48,57,78
+f 490 226.25 670.01 295.62 000000 5,52,50,106
+f = 306.36 670 373.61 = 4,50,50,115
+f 507.5 388.75 517.5 391.25 =
+f 525 = 535 = =
+f 542.5 = 552.5 = =
+f 560 = 570 = =
+f 577.5 = 587.5 = =
+f 595 = 605 = =
+f 612.5 = 622.5 = =
+f 630 = 640 = =
+f 647.5 = 657.5 = =
+f 665 = 671.25 395 = 64,61,39,44
+f 668.75 402.5 = 412.5 =
+f = 420 = 430 =
+f 486.25 386.25 500 393.75 = 57,40,50,0
+f 666.25 437.5 673.75 450 = 43,50,48,0
+f 488.75 468.75 491.25 471.25 = 78,50,50,0
+f 493.75 = 496.25 = = =
+f 498.75 = 501.26 = = =
+f 503.76 = 506.26 = = =
+f 508.76 = 511.26 = = =
+f 513.76 = 516.26 = = =
+f 518.76 = 521.27 = = =
+f 523.77 = 526.27 = = =
+f 528.77 = 531.27 = = =
+f 533.77 = 536.27 = = =
+f 538.77 = 541.28 = = =
+f 543.78 = 546.28 = = =
+f 548.78 = 551.28 = = =
+f 553.78 = 556.28 = = =
+f 558.78 = 561.29 = = =
+f 563.79 = 566.29 = = =
+f 568.79 = 571.29 = = =
+f 573.79 = 576.29 = = =
+f 578.79 = 581.3 = = =
+f 583.8 = 586.3 = = =
+f 588.8 = 591.3 = = =
+f 593.8 = 596.3 = = =
+f 598.8 = 601.31 = = =
+f 603.81 = 606.31 = = =
+f 608.81 = 611.31 = = =
+f 613.81 = 616.31 = = =
+f 618.81 = 621.32 = = =
+f 623.82 = 626.32 = = =
+f 628.82 = 631.32 = = =
+f 633.82 = 636.32 = = =
+f 638.82 = 641.33 = = =
+f 643.83 = 646.33 = = =
+f 648.83 = 651.33 = = =
+f 653.83 = 656.33 = = =
+f 658.83 = 661.34 = = =
+f 662.5 466.25 670 473.75 = 50,33,50,0
+f 710 0 910 33.98 c00000 26,45,56,57
+f = 31.69 909.98 78.88 = 22,53,61,43
+f = 68.2 929.92 118.21 = 21,46,64,55
+f 701.79 110.08 929.9 157.96 = 21,43,60,57
+f 702.04 150.1 910 193.98 = 21,45,65,51
+f 720 218 900.02 308 000000 15,54,50,86
+f = 298.94 900 380.61 = 12,51,51,95
+f 776 386 808 394 =
+f 832 = 864 = =
+f 888 = 904 410 = 66,62,42,40
+f 708 378 752 402 = 57,40,50,0
+f 888 426 912 450 = 50,50,33,0
+f 716 466 724.01 474 = 78,50,50,0
+f 732.01 = 740.02 = = =
+f 748.02 = 756.02 = = =
+f 764.02 = 772.03 = = =
+f 780.03 = 788.04 = = =
+f 796.04 = 804.05 = = =
+f 812.05 = 820.06 = = =
+f 828.06 = 836.06 = = =
+f 844.06 = 852.07 = = =
+f 860.07 = 868.08 = = =
+f 876 458 900 482 = 50,33,50,0
+
+=== arrow-thin
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = arcs
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/slides/slide1.xml < arrow-lines
+@@ 26 2
+<a:off x="127000" y="127000"/>
+<a:ext cx="2921000" cy="635000"/>
+@@ 29 1
+<a:prstGeom prst="rect">
+@@ 34 7
+@@ 42 0
+<p:txBody>
+<a:bodyPr >
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="hi-IN" sz="1800">
+</a:rPr>
+<a:t>नमः 12.5 abc</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+@@ 51 2
+<a:off x="3111500" y="127000"/>
+<a:ext cx="2921000" cy="635000"/>
+@@ 54 1
+<a:prstGeom prst="rect">
+@@ 59 7
+@@ 67 0
+<p:txBody>
+<a:bodyPr >
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="hi-IN" sz="1800">
+</a:rPr>
+<a:t>2024 में</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+@@ 76 2
+<a:off x="6096000" y="127000"/>
+<a:ext cx="2921000" cy="635000"/>
+@@ 79 1
+<a:prstGeom prst="rect">
+@@ 84 7
+@@ 92 0
+<p:txBody>
+<a:bodyPr >
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="bn-BD" sz="1800">
+</a:rPr>
+<a:t>১২ 12 বল</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+@@ 101 2
+<a:off x="9080500" y="127000"/>
+<a:ext cx="2921000" cy="635000"/>
+@@ 104 1
+<a:prstGeom prst="rect">
+@@ 109 7
+@@ 117 0
+<p:txBody>
+<a:bodyPr >
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="th-TH" sz="1800">
+</a:rPr>
+<a:t>ไทย 12.5 abc</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+@@ 126 2
+<a:off x="127000" y="889000"/>
+<a:ext cx="2921000" cy="635000"/>
+@@ 129 1
+<a:prstGeom prst="rect">
+@@ 134 7
+@@ 142 0
+<p:txBody>
+<a:bodyPr >
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="ar-SA" sz="1800">
+</a:rPr>
+<a:t>السلام 12.5</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+@@ 151 2
+<a:off x="3111500" y="889000"/>
+<a:ext cx="2921000" cy="635000"/>
+@@ 154 1
+<a:prstGeom prst="rect">
+@@ 159 7
+@@ 167 0
+<p:txBody>
+<a:bodyPr >
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="ta-IN" sz="1800">
+</a:rPr>
+<a:t>தமழ 34</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+@@ 176 2
+<a:off x="6096000" y="889000"/>
+<a:ext cx="2921000" cy="635000"/>
+@@ 179 1
+<a:prstGeom prst="rect">
+@@ 184 7
+@@ 192 0
+<p:txBody>
+<a:bodyPr >
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="he-IL" sz="1800">
+</a:rPr>
+<a:t>שלום 56</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+@@ 201 2
+<a:off x="9080500" y="889000"/>
+<a:ext cx="2921000" cy="635000"/>
+@@ 204 1
+<a:prstGeom prst="rect">
+@@ 209 8
+@@ 218 0
+<p:txBody>
+<a:bodyPr >
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="hi-IN" sz="1800">
+</a:rPr>
+<a:t>plain 12</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+@@ 227 2
+<a:off x="127000" y="1905000"/>
+<a:ext cx="1905000" cy="0"/>
+@@ 235 1
+<a:ln w="3175">
+@@ 239 4
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 254 2
+<a:off x="127000" y="2413000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 257 1
+<a:prstGeom prst="bentConnector3">
+@@ 262 1
+<a:ln w="3175">
+@@ 264 1
+<a:srgbClr val="000000"/>
+@@ 266 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 279 2
+<a:off x="127000" y="3556000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 282 1
+<a:prstGeom prst="bentConnector3">
+@@ 287 1
+<a:ln w="3175">
+@@ 289 1
+<a:srgbClr val="000000"/>
+@@ 291 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="none"/>
+@@ 304 2
+<a:off x="127000" y="4699000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 307 1
+<a:prstGeom prst="bentConnector3">
+@@ 312 1
+<a:ln w="3175">
+@@ 314 1
+<a:srgbClr val="000000"/>
+@@ 316 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="arrow"/>
+@@ 329 2
+<a:off x="127000" y="5842000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 332 1
+<a:prstGeom prst="bentConnector3">
+@@ 337 1
+<a:ln w="3175">
+@@ 339 1
+<a:srgbClr val="000000"/>
+@@ 341 2
+@@ 354 2
+<a:off x="2476500" y="1905000"/>
+<a:ext cx="1905000" cy="0"/>
+@@ 362 1
+<a:ln w="6350">
+@@ 364 1
+<a:srgbClr val="000000"/>
+@@ 366 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 379 2
+<a:off x="2476500" y="2413000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 387 1
+<a:ln w="6350">
+@@ 391 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 404 2
+<a:off x="2476500" y="3556000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 407 1
+<a:prstGeom prst="bentConnector3">
+@@ 412 1
+<a:ln w="6350">
+@@ 416 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="none"/>
+@@ 429 2
+<a:off x="2476500" y="4699000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 432 1
+<a:prstGeom prst="bentConnector3">
+@@ 437 1
+<a:ln w="6350">
+@@ 441 3
+<a:headEnd type="triangle"/>
+<a:tailEnd type="arrow"/>
+@@ 455 2
+<a:off x="2476500" y="5842000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 458 1
+<a:prstGeom prst="bentConnector3">
+@@ 463 1
+<a:ln w="6350">
+@@ 467 4
+@@ 482 2
+<a:off x="4826000" y="1905000"/>
+<a:ext cx="1905000" cy="0"/>
+@@ 490 1
+<a:ln w="9525">
+@@ 492 1
+<a:srgbClr val="000000"/>
+@@ 494 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 507 2
+<a:off x="4826000" y="2413000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 510 1
+<a:prstGeom prst="bentConnector3">
+@@ 515 1
+<a:ln w="9525">
+@@ 517 1
+<a:srgbClr val="000000"/>
+@@ 519 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 532 2
+<a:off x="4826000" y="3556000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 535 1
+<a:prstGeom prst="bentConnector3">
+@@ 540 1
+<a:ln w="9525">
+@@ 542 1
+<a:srgbClr val="000000"/>
+@@ 544 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="none"/>
+@@ 557 2
+<a:off x="4826000" y="4699000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 560 1
+<a:prstGeom prst="bentConnector3">
+@@ 565 1
+<a:ln w="9525">
+@@ 567 1
+<a:srgbClr val="000000"/>
+@@ 569 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="arrow"/>
+@@ 582 2
+<a:off x="4826000" y="5842000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 585 1
+<a:prstGeom prst="bentConnector3">
+@@ 590 1
+<a:ln w="9525">
+@@ 592 1
+<a:srgbClr val="000000"/>
+@@ 594 2
+@@ 607 2
+<a:off x="7175500" y="1905000"/>
+<a:ext cx="1905000" cy="0"/>
+@@ 610 1
+<a:prstGeom prst="line">
+@@ 615 1
+<a:ln w="12700">
+@@ 619 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 632 2
+<a:off x="7175500" y="2413000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 635 1
+<a:prstGeom prst="bentConnector3">
+@@ 640 1
+<a:ln w="12700">
+@@ 644 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 657 2
+<a:off x="7175500" y="3556000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 660 1
+<a:prstGeom prst="bentConnector3">
+@@ 665 1
+<a:ln w="12700">
+@@ 669 3
+<a:headEnd type="triangle"/>
+<a:tailEnd type="none"/>
+@@ 683 2
+<a:off x="7175500" y="4699000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 686 1
+<a:prstGeom prst="bentConnector3">
+@@ 691 1
+<a:ln w="12700">
+@@ 695 4
+<a:headEnd type="triangle"/>
+<a:tailEnd type="arrow"/>
+@@ 710 2
+<a:off x="7175500" y="5842000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 713 1
+<a:prstGeom prst="bentConnector3">
+@@ 718 1
+<a:ln w="12700">
+@@ 720 1
+<a:srgbClr val="000000"/>
+@@ 722 2
+@@ 735 2
+<a:off x="9525000" y="1905000"/>
+<a:ext cx="1905000" cy="0"/>
+@@ 743 1
+<a:ln w="19050">
+@@ 745 1
+<a:srgbClr val="000000"/>
+@@ 747 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 760 77
+<a:off x="9525000" y="2413000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 843 1
+<a:ln w="19050">
+@@ 847 2
+<a:headEnd type="none"/>
+<a:tailEnd type="arrow"/>
+@@ 854 1
+<p:cNvPr id="32" name="s32"/>
+@@ 860 2
+<a:off x="9525000" y="3556000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 863 1
+<a:prstGeom prst="bentConnector3">
+@@ 868 1
+<a:ln w="19050">
+@@ 872 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="none"/>
+@@ 879 1
+<p:cNvPr id="33" name="s33"/>
+@@ 885 2
+<a:off x="9525000" y="4699000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 888 1
+<a:prstGeom prst="bentConnector3">
+@@ 893 1
+<a:ln w="19050">
+@@ 897 3
+<a:headEnd type="triangle"/>
+<a:tailEnd type="arrow"/>
+@@ 905 1
+<p:cNvPr id="34" name="s34"/>
+@@ 911 2
+<a:off x="9525000" y="5842000"/>
+<a:ext cx="1905000" cy="762000"/>
+@@ 914 1
+<a:prstGeom prst="bentConnector3">
+@@ 919 1
+<a:ln w="19050">
+@@ 923 4
+--- ppt/slides/_rels/slide1.xml.rels = arcs
+--- !office
+clock 20261225071059
+page 960 540
+f 10 146.38 160 153.62 000000 7,52,50,0
+f = 189.87 = 253.62 = 0,60,57,45
+f = 277 = 340.12 = 2,26,9,12
+f = 367 = 433.62 = 0,29,30,105
+s 10 460 160 520 000000 0.25 50,50,50,107
+f 195 146.25 345 153.75 = 7,54,50,0
+f = 189.75 = 253.75 = 0,60,57,44
+f = 277 = 340.25 = 2,28,12,20
+f = 367 = 433.75 = 2,31,15,43
+s 195 = 345 = = 0.5 =
+f 380 146.12 530 153.88 = 13,53,50,0
+f = 189.62 = 253.88 = 1,60,57,44
+f = 277 = 340.37 = 2,30,15,26
+f = 367 = 433.88 = 2,33,18,55
+s 380 = 530 = = 0.75 =
+f 565 146 715 154 = 14,54,50,0
+f = 189.5 = 254 = 1,60,57,44
+f = 277 = 340.5 = 4,49,51,120
+f = 367 = 434 = 2,35,22,64
+s 565 = 715 = = 1 =
+f 750 145.75 900 154.25 = 20,53,50,0
+f = 189.25 = 254.25 = 3,40,25,75
+f = 277 = 340.75 = 4,49,51,111
+f = 367 = 434.25 = 3,39,27,73
+s 750 = 900 = = 1.5 =
+n 1 Mangal
+n 2 LiberationSans
+t 29.93 17.21 126.89 18 000000 1*5,2*5 नमः12.5abc
+t 29.57 252.24 315.9 = = 1 2024में
+n 3 Vrinda
+t 29.21 487.27 565.65 = = 3 ১২12বল
+n 4 CordiaNew
+t 28.61 722.28 807.14 = = 4*5,2*5 ไทย12.5abc
+n 5 ArialMT
+t 91.15 17.21 90.87 = = 5 12.5ملاسلا
+n 6 Latha
+t 89.35 252.24 330.24 = = 6 தமழ34
+t 91.15 487.27 548.27 = = 5 56םולש
+t 89.95 722.28 785.95 = = 2*5,1*2 plain12
+w 1 0124ःनम␣ 576,576,576,576,313,678,730,500
+c 1 मः,में 1043,730
+w 3 12বল১২␣ 405,557,588,588,535,493,598
+w 4 12ทยไ␣ 365,365,429,400,260,182
+w 5 ולםשاسلمﺍﺴﻟﻡﻼ 247,463,599,694,207,531,207,338,207,531,207,338,601
+w 6 34தமழ␣ 500,500,836,965,960,578
+
+=== color-greys
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = arcs
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/slides/slide1.xml < arrow-thin
+@@ 26 861
+<a:off x="127000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+@+ 52 6
+<a:off x="762000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+@+ 84 6
+<a:off x="1397000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+@+ 116 6
+<a:off x="2032000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+@+ 148 6
+<a:off x="2667000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+@+ 180 6
+<a:off x="3302000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+@+ 212 6
+<a:off x="3937000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+@+ 244 6
+<a:off x="4572000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+@+ 276 6
+<a:off x="5207000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 297 10
+<a:off x="5842000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 322 10
+<a:off x="6477000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 347 10
+<a:off x="7112000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:sat val="100000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 372 10
+<a:off x="127000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 395 10
+<a:off x="762000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 420 10
+<a:off x="1397000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 445 10
+<a:off x="2032000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 470 10
+<a:off x="2667000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 495 10
+<a:off x="3302000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 518 10
+<a:off x="3937000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 543 10
+<a:off x="4572000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 568 10
+<a:off x="5207000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 593 10
+<a:off x="5842000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 618 10
+<a:off x="6477000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 641 10
+<a:off x="7112000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:sat val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 666 10
+<a:off x="127000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 691 10
+<a:off x="762000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 716 10
+<a:off x="1397000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 741 10
+<a:off x="2032000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 764 10
+<a:off x="2667000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 789 10
+<a:off x="3302000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 814 10
+<a:off x="3937000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 839 10
+<a:off x="4572000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 10
+<a:off x="5207000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="35" name="s35"/>
+@+ 869 5
+<a:off x="5842000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="36" name="s36"/>
+@+ 869 5
+<a:off x="6477000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="37" name="s37"/>
+@+ 869 5
+<a:off x="7112000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:satMod val="300000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="38" name="s38"/>
+@+ 869 5
+<a:off x="127000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="39" name="s39"/>
+@+ 869 5
+<a:off x="762000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="40" name="s40"/>
+@+ 869 5
+<a:off x="1397000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="41" name="s41"/>
+@+ 869 5
+<a:off x="2032000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="42" name="s42"/>
+@+ 869 5
+<a:off x="2667000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="43" name="s43"/>
+@+ 869 5
+<a:off x="3302000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="44" name="s44"/>
+@+ 869 5
+<a:off x="3937000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="45" name="s45"/>
+@+ 869 5
+<a:off x="4572000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="46" name="s46"/>
+@+ 869 5
+<a:off x="5207000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="47" name="s47"/>
+@+ 869 5
+<a:off x="5842000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="48" name="s48"/>
+@+ 869 5
+<a:off x="6477000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="49" name="s49"/>
+@+ 869 5
+<a:off x="7112000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:satOff val="40000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="50" name="s50"/>
+@+ 869 5
+<a:off x="127000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="51" name="s51"/>
+@+ 869 5
+<a:off x="762000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="52" name="s52"/>
+@+ 869 5
+<a:off x="1397000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="53" name="s53"/>
+@+ 869 5
+<a:off x="2032000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="54" name="s54"/>
+@+ 869 5
+<a:off x="2667000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="55" name="s55"/>
+@+ 869 5
+<a:off x="3302000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="56" name="s56"/>
+@+ 869 5
+<a:off x="3937000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="57" name="s57"/>
+@+ 869 5
+<a:off x="4572000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="58" name="s58"/>
+@+ 869 5
+<a:off x="5207000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="59" name="s59"/>
+@+ 869 5
+<a:off x="5842000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="60" name="s60"/>
+@+ 869 5
+<a:off x="6477000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="61" name="s61"/>
+@+ 869 5
+<a:off x="7112000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:satOff val="-20000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="62" name="s62"/>
+@+ 869 5
+<a:off x="127000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="63" name="s63"/>
+@+ 869 5
+<a:off x="762000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="64" name="s64"/>
+@+ 869 5
+<a:off x="1397000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="65" name="s65"/>
+@+ 869 5
+<a:off x="2032000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="66" name="s66"/>
+@+ 869 5
+<a:off x="2667000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="67" name="s67"/>
+@+ 869 5
+<a:off x="3302000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="68" name="s68"/>
+@+ 869 5
+<a:off x="3937000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="69" name="s69"/>
+@+ 869 5
+<a:off x="4572000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="70" name="s70"/>
+@+ 869 5
+<a:off x="5207000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="71" name="s71"/>
+@+ 869 5
+<a:off x="5842000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="72" name="s72"/>
+@+ 869 5
+<a:off x="6477000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="73" name="s73"/>
+@+ 869 5
+<a:off x="7112000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:hueOff val="7200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="74" name="s74"/>
+@+ 869 5
+<a:off x="127000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="75" name="s75"/>
+@+ 869 5
+<a:off x="762000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="76" name="s76"/>
+@+ 869 5
+<a:off x="1397000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="77" name="s77"/>
+@+ 869 5
+<a:off x="2032000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="78" name="s78"/>
+@+ 869 5
+<a:off x="2667000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="79" name="s79"/>
+@+ 869 5
+<a:off x="3302000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="80" name="s80"/>
+@+ 869 5
+<a:off x="3937000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="81" name="s81"/>
+@+ 869 5
+<a:off x="4572000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="82" name="s82"/>
+@+ 869 5
+<a:off x="5207000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="83" name="s83"/>
+@+ 869 5
+<a:off x="5842000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="84" name="s84"/>
+@+ 869 5
+<a:off x="6477000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="85" name="s85"/>
+@+ 869 5
+<a:off x="7112000" y="2425700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="86" name="s86"/>
+@+ 869 5
+<a:off x="127000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="87" name="s87"/>
+@+ 869 5
+<a:off x="762000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="88" name="s88"/>
+@+ 869 5
+<a:off x="1397000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="89" name="s89"/>
+@+ 869 5
+<a:off x="2032000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="90" name="s90"/>
+@+ 869 5
+<a:off x="2667000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="91" name="s91"/>
+@+ 869 5
+<a:off x="3302000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="92" name="s92"/>
+@+ 869 5
+<a:off x="3937000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="93" name="s93"/>
+@+ 869 5
+<a:off x="4572000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="94" name="s94"/>
+@+ 869 5
+<a:off x="5207000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="95" name="s95"/>
+@+ 869 5
+<a:off x="5842000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="96" name="s96"/>
+@+ 869 5
+<a:off x="6477000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="97" name="s97"/>
+@+ 869 5
+<a:off x="7112000" y="2819400"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:lumMod val="150000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="98" name="s98"/>
+@+ 869 5
+<a:off x="127000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="99" name="s99"/>
+@+ 869 5
+<a:off x="762000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="100" name="s100"/>
+@+ 869 5
+<a:off x="1397000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="101" name="s101"/>
+@+ 869 5
+<a:off x="2032000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="102" name="s102"/>
+@+ 869 5
+<a:off x="2667000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="103" name="s103"/>
+@+ 869 5
+<a:off x="3302000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="104" name="s104"/>
+@+ 869 5
+<a:off x="3937000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="105" name="s105"/>
+@+ 869 5
+<a:off x="4572000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="106" name="s106"/>
+@+ 869 5
+<a:off x="5207000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="107" name="s107"/>
+@+ 869 5
+<a:off x="5842000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="108" name="s108"/>
+@+ 869 5
+<a:off x="6477000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="109" name="s109"/>
+@+ 869 5
+<a:off x="7112000" y="3213100"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:hueMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="110" name="s110"/>
+@+ 869 5
+<a:off x="127000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="111" name="s111"/>
+@+ 869 5
+<a:off x="762000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="112" name="s112"/>
+@+ 869 5
+<a:off x="1397000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="113" name="s113"/>
+@+ 869 5
+<a:off x="2032000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="114" name="s114"/>
+@+ 869 5
+<a:off x="2667000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="115" name="s115"/>
+@+ 869 5
+<a:off x="3302000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="116" name="s116"/>
+@+ 869 5
+<a:off x="3937000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="117" name="s117"/>
+@+ 869 5
+<a:off x="4572000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="118" name="s118"/>
+@+ 869 5
+<a:off x="5207000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="119" name="s119"/>
+@+ 869 5
+<a:off x="5842000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="120" name="s120"/>
+@+ 869 5
+<a:off x="6477000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="121" name="s121"/>
+@+ 869 5
+<a:off x="7112000" y="3606800"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:hue val="14400000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="122" name="s122"/>
+@+ 869 5
+<a:off x="127000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="123" name="s123"/>
+@+ 869 5
+<a:off x="762000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="124" name="s124"/>
+@+ 869 5
+<a:off x="1397000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="125" name="s125"/>
+@+ 869 5
+<a:off x="2032000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="126" name="s126"/>
+@+ 869 5
+<a:off x="2667000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="127" name="s127"/>
+@+ 869 5
+<a:off x="3302000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="128" name="s128"/>
+@+ 869 5
+<a:off x="3937000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="129" name="s129"/>
+@+ 869 5
+<a:off x="4572000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="130" name="s130"/>
+@+ 869 5
+<a:off x="5207000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="131" name="s131"/>
+@+ 869 5
+<a:off x="5842000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="132" name="s132"/>
+@+ 869 5
+<a:off x="6477000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="133" name="s133"/>
+@+ 869 5
+<a:off x="7112000" y="4000500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:tint val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="134" name="s134"/>
+@+ 869 5
+<a:off x="127000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="135" name="s135"/>
+@+ 869 5
+<a:off x="762000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="136" name="s136"/>
+@+ 869 5
+<a:off x="1397000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="137" name="s137"/>
+@+ 869 5
+<a:off x="2032000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="138" name="s138"/>
+@+ 869 5
+<a:off x="2667000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="139" name="s139"/>
+@+ 869 5
+<a:off x="3302000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="140" name="s140"/>
+@+ 869 5
+<a:off x="3937000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="141" name="s141"/>
+@+ 869 5
+<a:off x="4572000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="142" name="s142"/>
+@+ 869 5
+<a:off x="5207000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="143" name="s143"/>
+@+ 869 5
+<a:off x="5842000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="144" name="s144"/>
+@+ 869 5
+<a:off x="6477000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="145" name="s145"/>
+@+ 869 5
+<a:off x="7112000" y="4394200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:shade val="37500"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="146" name="s146"/>
+@+ 869 5
+<a:off x="127000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="147" name="s147"/>
+@+ 869 5
+<a:off x="762000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="148" name="s148"/>
+@+ 869 5
+<a:off x="1397000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="149" name="s149"/>
+@+ 869 5
+<a:off x="2032000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="150" name="s150"/>
+@+ 869 5
+<a:off x="2667000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="151" name="s151"/>
+@+ 869 5
+<a:off x="3302000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="152" name="s152"/>
+@+ 869 5
+<a:off x="3937000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="153" name="s153"/>
+@+ 869 5
+<a:off x="4572000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="154" name="s154"/>
+@+ 869 5
+<a:off x="5207000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="155" name="s155"/>
+@+ 869 5
+<a:off x="5842000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="156" name="s156"/>
+@+ 869 5
+<a:off x="6477000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="157" name="s157"/>
+@+ 869 5
+<a:off x="7112000" y="4787900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:comp/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="158" name="s158"/>
+@+ 869 5
+<a:off x="127000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="159" name="s159"/>
+@+ 869 5
+<a:off x="762000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="160" name="s160"/>
+@+ 869 5
+<a:off x="1397000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="161" name="s161"/>
+@+ 869 5
+<a:off x="2032000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="162" name="s162"/>
+@+ 869 5
+<a:off x="2667000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="163" name="s163"/>
+@+ 869 5
+<a:off x="3302000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="164" name="s164"/>
+@+ 869 5
+<a:off x="3937000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="165" name="s165"/>
+@+ 869 5
+<a:off x="4572000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="166" name="s166"/>
+@+ 869 5
+<a:off x="5207000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="167" name="s167"/>
+@+ 869 5
+<a:off x="5842000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="168" name="s168"/>
+@+ 869 5
+<a:off x="6477000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="169" name="s169"/>
+@+ 869 5
+<a:off x="7112000" y="5181600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:gray/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="170" name="s170"/>
+@+ 869 5
+<a:off x="127000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="171" name="s171"/>
+@+ 869 5
+<a:off x="762000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="172" name="s172"/>
+@+ 869 5
+<a:off x="1397000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="173" name="s173"/>
+@+ 869 5
+<a:off x="2032000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="174" name="s174"/>
+@+ 869 5
+<a:off x="2667000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="175" name="s175"/>
+@+ 869 5
+<a:off x="3302000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="176" name="s176"/>
+@+ 869 5
+<a:off x="3937000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="177" name="s177"/>
+@+ 869 5
+<a:off x="4572000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="178" name="s178"/>
+@+ 869 5
+<a:off x="5207000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="179" name="s179"/>
+@+ 869 5
+<a:off x="5842000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="180" name="s180"/>
+@+ 869 5
+<a:off x="6477000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="181" name="s181"/>
+@+ 869 5
+<a:off x="7112000" y="5575300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="182" name="s182"/>
+@+ 869 5
+<a:off x="127000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="183" name="s183"/>
+@+ 869 5
+<a:off x="762000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="184" name="s184"/>
+@+ 869 5
+<a:off x="1397000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="185" name="s185"/>
+@+ 869 5
+<a:off x="2032000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="186" name="s186"/>
+@+ 869 5
+<a:off x="2667000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="187" name="s187"/>
+@+ 869 5
+<a:off x="3302000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="188" name="s188"/>
+@+ 869 5
+<a:off x="3937000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="189" name="s189"/>
+@+ 869 5
+<a:off x="4572000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="190" name="s190"/>
+@+ 869 5
+<a:off x="5207000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="191" name="s191"/>
+@+ 869 5
+<a:off x="5842000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="192" name="s192"/>
+@+ 869 5
+<a:off x="6477000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="193" name="s193"/>
+@+ 869 5
+<a:off x="7112000" y="5969000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:satMod val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="194" name="s194"/>
+@+ 869 5
+<a:off x="127000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="195" name="s195"/>
+@+ 869 5
+<a:off x="762000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="196" name="s196"/>
+@+ 869 5
+<a:off x="1397000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="197" name="s197"/>
+@+ 869 5
+<a:off x="2032000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="198" name="s198"/>
+@+ 869 5
+<a:off x="2667000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="199" name="s199"/>
+@+ 869 5
+<a:off x="3302000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="200" name="s200"/>
+@+ 869 5
+<a:off x="3937000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="4472C4">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="201" name="s201"/>
+@+ 869 5
+<a:off x="4572000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFC000">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="202" name="s202"/>
+@+ 869 5
+<a:off x="5207000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="123456">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="203" name="s203"/>
+@+ 869 5
+<a:off x="5842000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="F0E0FF">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="204" name="s204"/>
+@+ 869 5
+<a:off x="6477000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="7F7F7E">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="205" name="s205"/>
+@+ 869 5
+<a:off x="7112000" y="6362700"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="A5A5A5">
+<a:sat val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="206" name="s206"/>
+@+ 869 5
+<a:off x="7874000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:sat val="100000"/>
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="207" name="s207"/>
+@+ 869 5
+<a:off x="8509000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:sat val="100000"/>
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="208" name="s208"/>
+@+ 869 5
+<a:off x="9144000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:sat val="100000"/>
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="209" name="s209"/>
+@+ 869 5
+<a:off x="9779000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:sat val="100000"/>
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="210" name="s210"/>
+@+ 869 5
+<a:off x="10414000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:sat val="100000"/>
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="211" name="s211"/>
+@+ 869 5
+<a:off x="11049000" y="63500"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:sat val="100000"/>
+<a:lum val="50000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="212" name="s212"/>
+@+ 869 5
+<a:off x="7874000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:satOff val="50000"/>
+<a:hue val="3000000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="213" name="s213"/>
+@+ 869 5
+<a:off x="8509000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:satOff val="50000"/>
+<a:hue val="3000000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="214" name="s214"/>
+@+ 869 5
+<a:off x="9144000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:satOff val="50000"/>
+<a:hue val="3000000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="215" name="s215"/>
+@+ 869 5
+<a:off x="9779000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:satOff val="50000"/>
+<a:hue val="3000000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="216" name="s216"/>
+@+ 869 5
+<a:off x="10414000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:satOff val="50000"/>
+<a:hue val="3000000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="217" name="s217"/>
+@+ 869 5
+<a:off x="11049000" y="457200"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:satOff val="50000"/>
+<a:hue val="3000000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="218" name="s218"/>
+@+ 869 5
+<a:off x="7874000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:lumMod val="75000"/>
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="219" name="s219"/>
+@+ 869 5
+<a:off x="8509000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:lumMod val="75000"/>
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="220" name="s220"/>
+@+ 869 5
+<a:off x="9144000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:lumMod val="75000"/>
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="221" name="s221"/>
+@+ 869 5
+<a:off x="9779000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:lumMod val="75000"/>
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="222" name="s222"/>
+@+ 869 5
+<a:off x="10414000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:lumMod val="75000"/>
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="223" name="s223"/>
+@+ 869 5
+<a:off x="11049000" y="850900"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:lumMod val="75000"/>
+<a:lumOff val="25000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="224" name="s224"/>
+@+ 869 5
+<a:off x="7874000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:tint val="50000"/>
+<a:satMod val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="225" name="s225"/>
+@+ 869 5
+<a:off x="8509000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:tint val="50000"/>
+<a:satMod val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="226" name="s226"/>
+@+ 869 5
+<a:off x="9144000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:tint val="50000"/>
+<a:satMod val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="227" name="s227"/>
+@+ 869 5
+<a:off x="9779000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:tint val="50000"/>
+<a:satMod val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="228" name="s228"/>
+@+ 869 5
+<a:off x="10414000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:tint val="50000"/>
+<a:satMod val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="229" name="s229"/>
+@+ 869 5
+<a:off x="11049000" y="1244600"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:tint val="50000"/>
+<a:satMod val="200000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="230" name="s230"/>
+@+ 869 5
+<a:off x="7874000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:shade val="50000"/>
+<a:sat val="80000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="231" name="s231"/>
+@+ 869 5
+<a:off x="8509000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:shade val="50000"/>
+<a:sat val="80000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="232" name="s232"/>
+@+ 869 5
+<a:off x="9144000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:shade val="50000"/>
+<a:sat val="80000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="233" name="s233"/>
+@+ 869 5
+<a:off x="9779000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:shade val="50000"/>
+<a:sat val="80000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="234" name="s234"/>
+@+ 869 5
+<a:off x="10414000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:shade val="50000"/>
+<a:sat val="80000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="235" name="s235"/>
+@+ 869 5
+<a:off x="11049000" y="1638300"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:shade val="50000"/>
+<a:sat val="80000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="236" name="s236"/>
+@+ 869 5
+<a:off x="7874000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="1F1F1F">
+<a:hueOff val="5000000"/>
+<a:satOff val="30000"/>
+<a:lumOff val="-10000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="237" name="s237"/>
+@+ 869 5
+<a:off x="8509000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808080">
+<a:hueOff val="5000000"/>
+<a:satOff val="30000"/>
+<a:lumOff val="-10000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="238" name="s238"/>
+@+ 869 5
+<a:off x="9144000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="FFFFFF">
+<a:hueOff val="5000000"/>
+<a:satOff val="30000"/>
+<a:lumOff val="-10000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="239" name="s239"/>
+@+ 869 5
+<a:off x="9779000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="000000">
+<a:hueOff val="5000000"/>
+<a:satOff val="30000"/>
+<a:lumOff val="-10000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="240" name="s240"/>
+@+ 869 5
+<a:off x="10414000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="E0E0E0">
+<a:hueOff val="5000000"/>
+<a:satOff val="30000"/>
+<a:lumOff val="-10000"/>
+</a:srgbClr>
+</a:solidFill>
+@+ 864 4
+<p:cNvPr id="241" name="s241"/>
+@+ 869 5
+<a:off x="11049000" y="2032000"/>
+<a:ext cx="571500" cy="355600"/>
+@+ 252 5
+<a:solidFill>
+<a:srgbClr val="808180">
+<a:hueOff val="5000000"/>
+<a:satOff val="30000"/>
+<a:lumOff val="-10000"/>
+</a:srgbClr>
+</a:solidFill>
+--- ppt/slides/_rels/slide1.xml.rels = arcs
+--- !office
+clock 20261225071100
+page 960 540
+f 10 5 55 33 3e0000
+f 60 5 105 = ff0100
+f 110 5 155 = ffffff
+f 160 5 205 = 000000
+f 210 5 255 = ffc145
+f 260 5 305 = 02ff02
+f 310 5 355 = 0961ff
+f 360 5 405 = ffc000
+f 410 5 455 = 003468
+f 460 5 505 = f0e0ff
+f 510 5 555 = fdfd00
+f 560 5 605 = ff4b00
+f 10 36 55 64 2e1000
+f 60 = 105 = bf4000
+f 110 = 155 = ffffff
+f 160 = 205 = 000000
+f 210 = 255 = efd092
+f 260 = 305 = 41c041
+f 310 = 355 = 4773c2
+f 360 = 405 = bfa040
+f 410 = 455 = 1a344e
+f 460 = 505 = f0e8f7
+f 510 = 555 = bebe3f
+f 560 = 605 = d27800
+f 10 67 55 95 1f1f1f
+f 60 = 105 = 808080
+@+ 17 2
+f 210 = 255 = e0e0e0
+f 260 = 305 = 7f827f
+f 310 = 355 = 004eff
+f 360 = 405 = ffff00
+f 410 = 455 = 00349a
+f 460 = 505 = f1c1ff
+f 510 = 555 = 80807d
+f 560 = 605 = a5a5a5
+f 10 98 55 126 2b1300
+f 60 = 105 = b34d00
+@+ 29 2
+f 210 = 255 = ecd4a2
+f 260 = 305 = 4db44d
+f 310 = 355 = 1364f5
+f 360 = 405 = ffda00
+f 410 = 455 = 00346b
+f 460 = 505 = f0daff
+f 510 = 555 = b2b24b
+f 560 = 605 = c98100
+f 10 129 55 157 19253e
+f 60 = 105 = 6799ff
+@+ 41 2
+f 210 = 255 = dae6ff
+f 260 = 305 = 996899
+f 310 = 355 = 5d79ab
+f 360 = 405 = e5b319
+f 410 = 455 = 1c344c
+f 460 = 505 = f0e3fc
+f 510 = 555 = 666697
+f 560 = 605 = 93b7ff
+f 10 160 55 188 1f1f1f
+@+ 28 4
+f 260 = 305 = 808081
+f 310 = 355 = c44472
+f 360 = 405 = 00ffc0
+f 410 = 455 = 561234
+f 460 = 505 = fff0e0
+f 510 = 555 = 7e7f7f
+f 560 = 605 = a5a5a5
+f 10 191 55 219 7f7f7f
+f 60 = 105 = =
+f 110 = 155 = =
+f 160 = 205 = =
+f 210 = 255 = =
+f 260 = 305 = 7f807f
+f 310 = 355 = 3d6dc2
+f 360 = 405 = ffc000
+f 410 = 455 = 2c7fd3
+f 460 = 505 = 8400ff
+f 510 = 555 = 80807f
+f 560 = 605 = 7f7f7f
+f 10 222 55 250 2e2e2e
+f 60 = 105 = c0c0c0
+@+ 65 2
+f 210 = 255 = ffffff
+f 260 = 305 = c1c1c1
+f 310 = 355 = a8bee4
+f 360 = 405 = ffdf7f
+f 410 = 455 = 1b4e81
+f 460 = 505 = ffffff
+f 510 = 555 = bebebd
+f 560 = 605 = f7f7f7
+f 10 253 55 281 1f1f1f
+@+ 64 4
+f 260 = 305 = 818180
+f 310 = 355 = 5bc444
+f 360 = 405 = ff6000
+f 410 = 455 = 235612
+f 460 = 505 = e0ffe8
+f 510 = 555 = 7f7f7e
+f 560 = 605 = a5a5a5
+f 10 284 55 312 1f1f1f
+@+ 64 5
+f 310 = 355 = 4444c4
+f 360 = 405 = 0000ff
+f 410 = 455 = 121256
+f 460 = 505 = e0e0ff
+f 510 = 555 = 7e7e7f
+f 560 = 605 = a5a5a5
+f 10 315 55 343 d0d0d0
+f 60 = 105 = dbdbdb
+f 110 = 155 = ffffff
+f 160 = 205 = cfcfcf
+f 210 = 255 = f4f4f4
+f 260 = 305 = dbdbdb
+f 310 = 355 = d2d8eb
+f 360 = 405 = ffeacf
+f 410 = 455 = cfd1d4
+f 460 = 505 = faf4ff
+f 510 = 555 = dadada
+f 560 = 605 = e3e3e3
+f 10 346 55 374 101010
+f 60 = 105 = 505050
+f 110 = 155 = a5a5a5
+f 160 = 205 = 000000
+f 210 = 255 = 909090
+f 260 = 305 = 505150
+f 310 = 355 = 28477e
+f 360 = 405 = a57b00
+f 410 = 455 = 071e34
+f 460 = 505 = 9b90a5
+f 510 = 555 = 50504f
+f 560 = 605 = 696969
+f 10 377 55 405 1f1f1f
+@+ 112 4
+f 260 = 305 = 818081
+f 310 = 355 = c49644
+f 360 = 405 = 003fff
+f 410 = 455 = 563412
+f 460 = 505 = efffe0
+@+ 121 2
+f 10 408 55 436 1f1f1f
+@+ 148 4
+f 260 = 305 = 818181
+f 310 = 355 = 6e6e6e
+f 360 = 405 = c0c0c0
+f 410 = 455 = 2f2f2f
+f 460 = 505 = e6e6e6
+f 510 = 555 = 7f7f7f
+f 560 = 605 = a5a5a5
+f 10 439 55 467 5f5f5f
+@+ 88 2
+f 160 = 205 = 404040
+f 210 = 255 = ffffff
+f 260 = 305 = c0c0c0
+f 310 = 355 = a5bbe3
+f 360 = 405 = ffdf7f
+f 410 = 455 = 2874bf
+f 460 = 505 = ffffff
+f 510 = 555 = bfbfbe
+f 560 = 605 = e5e5e5
+f 10 470 55 498 1f1f1f
+@+ 160 4
+f 260 = 305 = 808180
+f 310 = 355 = 647ba4
+f 360 = 405 = bfa040
+f 410 = 455 = 233445
+f 460 = 505 = f0e8f7
+@+ 109 2
+f 10 501 55 529 5d0000
+f 60 = 105 = ff0000
+@+ 185 2
+f 210 = 255 = ffa200
+f 260 = 305 = 00ff00
+f 310 = 355 = 003fff
+f 360 = 405 = ffff00
+f 410 = 455 = 00349c
+f 460 = 505 = f1d0ff
+f 510 = 555 = ffff00
+f 560 = 605 = ff0000
+f 620 5 665 33 =
+f 670 5 715 = ff0100
+f 720 5 765 = 7f7f7f
+f 770 5 815 = =
+f 820 5 865 = ffaa00
+f 870 5 915 = 00ff00
+f 620 36 665 64 2e2700
+f 670 = 715 = bfa000
+f 720 = 765 = ffffff
+f 770 = 815 = 000000
+f 820 = 865 = efe092
+f 870 = 915 = c0ab41
+f 620 67 665 95 575757
+f 670 = 715 = a0a0a0
+f 720 = 765 = ffffff
+f 770 = 815 = 404040
+f 820 = 865 = e8e8e8
+f 870 = 915 = a0a1a0
+f 620 98 665 126 bdbdbd
+f 670 = 715 = cdcdcd
+f 720 = 765 = ffffff
+f 770 = 815 = bcbcbc
+f 820 = 865 = f0f0f0
+f 870 = 915 = cccdcc
+f 620 129 665 157 230400
+f 670 = 715 = a61200
+f 720 = 765 = f28600
+f 770 = 815 = 000000
+f 820 = 865 = ed5c00
+f 870 = 915 = 13a713
+f 620 160 665 188 000000
+f 670 = 715 = 733e00
+f 720 = 765 = e5e5e5
+f 770 = 815 = 000000
+f 820 = 865 = dec28a
+f 870 = 915 = 486e86
+
+=== color-greys2
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = arcs
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/slides/slide1.xml < color-greys
+@@ 34 5303
+<a:srgbClr val="E06666">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 42 14
+<a:srgbClr val="C00000">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 64 14
+<a:srgbClr val="E06667">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 86 14
+<a:srgbClr val="E07066">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 108 14
+<a:srgbClr val="806060">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 130 14
+<a:srgbClr val="4472C4">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 152 14
+<a:srgbClr val="70AD47">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 174 14
+<a:srgbClr val="D0D0D0">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 196 14
+<a:srgbClr val="606060">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 218 14
+<a:srgbClr val="0B0C0B">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 240 14
+<a:srgbClr val="FF99FF">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 262 14
+<a:srgbClr val="F2F2F2">
+<a:lumMod val="75000"/>
+@+ 5312 6
+@+ 284 14
+<a:srgbClr val="E06666">
+@+ 4237 7
+@+ 306 14
+<a:srgbClr val="C00000">
+@+ 4237 7
+@+ 328 14
+<a:srgbClr val="E06667">
+@+ 4237 7
+@+ 350 14
+<a:srgbClr val="E07066">
+@+ 4237 7
+@+ 372 14
+<a:srgbClr val="806060">
+@+ 4237 7
+@+ 394 14
+@+ 4126 8
+@+ 416 14
+<a:srgbClr val="70AD47">
+@+ 4237 7
+@+ 438 14
+<a:srgbClr val="D0D0D0">
+@+ 4237 7
+@+ 460 14
+<a:srgbClr val="606060">
+@+ 4237 7
+@+ 482 14
+<a:srgbClr val="0B0C0B">
+@+ 4237 7
+@+ 504 14
+<a:srgbClr val="FF99FF">
+@+ 4237 7
+@+ 526 14
+<a:srgbClr val="F2F2F2">
+@+ 4237 7
+@+ 548 14
+<a:srgbClr val="E06666">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 570 14
+<a:srgbClr val="C00000">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 592 14
+<a:srgbClr val="E06667">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 614 14
+<a:srgbClr val="E07066">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 636 14
+<a:srgbClr val="806060">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 658 14
+<a:srgbClr val="4472C4">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 680 14
+<a:srgbClr val="70AD47">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 702 14
+<a:srgbClr val="D0D0D0">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 724 14
+<a:srgbClr val="606060">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 746 14
+<a:srgbClr val="0B0C0B">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 768 14
+<a:srgbClr val="FF99FF">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 790 14
+<a:srgbClr val="F2F2F2">
+<a:satOff val="-40000"/>
+@+ 5312 6
+@+ 812 14
+<a:srgbClr val="E06666">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 834 14
+<a:srgbClr val="C00000">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 856 14
+<a:srgbClr val="E06667">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 878 14
+<a:srgbClr val="E07066">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 900 14
+<a:srgbClr val="806060">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 922 14
+<a:srgbClr val="4472C4">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 944 14
+<a:srgbClr val="70AD47">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 966 14
+<a:srgbClr val="D0D0D0">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 988 14
+<a:srgbClr val="606060">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 1010 14
+<a:srgbClr val="0B0C0B">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 1032 14
+<a:srgbClr val="FF99FF">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 1054 14
+<a:srgbClr val="F2F2F2">
+<a:satOff val="-90000"/>
+@+ 5312 6
+@+ 1076 14
+<a:srgbClr val="E06666">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1098 14
+<a:srgbClr val="C00000">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1120 14
+<a:srgbClr val="E06667">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1142 14
+<a:srgbClr val="E07066">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1164 14
+<a:srgbClr val="806060">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1186 14
+<a:srgbClr val="4472C4">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1208 14
+<a:srgbClr val="70AD47">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1230 14
+<a:srgbClr val="D0D0D0">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1252 14
+<a:srgbClr val="606060">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1274 14
+<a:srgbClr val="0B0C0B">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1296 14
+<a:srgbClr val="FF99FF">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1318 14
+<a:srgbClr val="F2F2F2">
+<a:hue val="0"/>
+@+ 5312 6
+@+ 1340 14
+<a:srgbClr val="E06666">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1362 14
+<a:srgbClr val="C00000">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1384 14
+<a:srgbClr val="E06667">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1406 14
+<a:srgbClr val="E07066">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1428 14
+<a:srgbClr val="806060">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1450 14
+<a:srgbClr val="4472C4">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1472 14
+<a:srgbClr val="70AD47">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1494 14
+<a:srgbClr val="D0D0D0">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1516 14
+<a:srgbClr val="606060">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1538 14
+<a:srgbClr val="0B0C0B">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1560 14
+<a:srgbClr val="FF99FF">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1582 14
+<a:srgbClr val="F2F2F2">
+<a:sat val="30000"/>
+@+ 5312 6
+@+ 1604 14
+<a:srgbClr val="E06666">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1626 14
+<a:srgbClr val="C00000">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1648 14
+<a:srgbClr val="E06667">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1670 14
+<a:srgbClr val="E07066">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1692 14
+<a:srgbClr val="806060">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1714 14
+<a:srgbClr val="4472C4">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1736 14
+<a:srgbClr val="70AD47">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1758 14
+<a:srgbClr val="D0D0D0">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1780 14
+<a:srgbClr val="606060">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1802 14
+<a:srgbClr val="0B0C0B">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1824 14
+<a:srgbClr val="FF99FF">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1846 14
+<a:srgbClr val="F2F2F2">
+<a:sat val="70000"/>
+@+ 5312 6
+@+ 1868 14
+<a:srgbClr val="E06666">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 1890 14
+<a:srgbClr val="C00000">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 1912 14
+<a:srgbClr val="E06667">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 1934 14
+<a:srgbClr val="E07066">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 1956 14
+<a:srgbClr val="806060">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 1978 14
+<a:srgbClr val="4472C4">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 2000 14
+<a:srgbClr val="70AD47">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 2022 14
+<a:srgbClr val="D0D0D0">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 2044 14
+<a:srgbClr val="606060">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 2066 14
+<a:srgbClr val="0B0C0B">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 2088 14
+<a:srgbClr val="FF99FF">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 2110 14
+<a:srgbClr val="F2F2F2">
+<a:satOff val="10000"/>
+@+ 5312 6
+@+ 2132 14
+<a:srgbClr val="E06666">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2154 14
+<a:srgbClr val="C00000">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2176 14
+<a:srgbClr val="E06667">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2198 14
+<a:srgbClr val="E07066">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2220 14
+<a:srgbClr val="806060">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2242 14
+<a:srgbClr val="4472C4">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2264 14
+<a:srgbClr val="70AD47">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2286 14
+<a:srgbClr val="D0D0D0">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2308 14
+<a:srgbClr val="606060">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2330 14
+<a:srgbClr val="0B0C0B">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2352 14
+<a:srgbClr val="FF99FF">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2374 14
+<a:srgbClr val="F2F2F2">
+<a:lum val="60000"/>
+@+ 5312 6
+@+ 2396 14
+<a:srgbClr val="E06666">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2418 14
+<a:srgbClr val="C00000">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2440 14
+<a:srgbClr val="E06667">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2462 14
+<a:srgbClr val="E07066">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2484 14
+<a:srgbClr val="806060">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2506 14
+<a:srgbClr val="4472C4">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2528 14
+<a:srgbClr val="70AD47">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2550 14
+<a:srgbClr val="D0D0D0">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2572 14
+<a:srgbClr val="606060">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2594 14
+<a:srgbClr val="0B0C0B">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2616 14
+<a:srgbClr val="FF99FF">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2638 14
+<a:srgbClr val="F2F2F2">
+<a:hueOff val="-60000"/>
+@+ 5312 6
+@+ 2660 14
+<a:srgbClr val="E06666">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2682 14
+<a:srgbClr val="C00000">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2704 14
+<a:srgbClr val="E06667">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2726 14
+<a:srgbClr val="E07066">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2748 14
+<a:srgbClr val="806060">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2770 14
+<a:srgbClr val="4472C4">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2792 14
+<a:srgbClr val="70AD47">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2814 14
+<a:srgbClr val="D0D0D0">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2836 14
+<a:srgbClr val="606060">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2858 14
+<a:srgbClr val="0B0C0B">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2880 14
+<a:srgbClr val="FF99FF">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2902 14
+<a:srgbClr val="F2F2F2">
+<a:hueMod val="200000"/>
+@+ 5312 6
+@+ 2924 14
+<a:srgbClr val="E06666">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 2946 14
+<a:srgbClr val="C00000">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 2968 14
+<a:srgbClr val="E06667">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 2990 14
+<a:srgbClr val="E07066">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3012 14
+<a:srgbClr val="806060">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3034 14
+<a:srgbClr val="4472C4">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3056 14
+<a:srgbClr val="70AD47">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3078 14
+<a:srgbClr val="D0D0D0">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3100 14
+<a:srgbClr val="606060">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3122 14
+<a:srgbClr val="0B0C0B">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3144 14
+<a:srgbClr val="FF99FF">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3166 14
+<a:srgbClr val="F2F2F2">
+<a:lumOff val="-60000"/>
+@+ 5312 6
+@+ 3188 14
+<a:srgbClr val="E06666">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3210 14
+<a:srgbClr val="C00000">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3232 14
+<a:srgbClr val="E06667">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3254 14
+<a:srgbClr val="E07066">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3276 14
+<a:srgbClr val="806060">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3298 14
+<a:srgbClr val="4472C4">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3320 14
+<a:srgbClr val="70AD47">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3342 14
+<a:srgbClr val="D0D0D0">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3364 14
+<a:srgbClr val="606060">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3386 14
+<a:srgbClr val="0B0C0B">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3408 14
+<a:srgbClr val="FF99FF">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3430 14
+<a:srgbClr val="F2F2F2">
+<a:lumMod val="300000"/>
+@+ 5312 6
+@+ 3452 6
+<a:off x="127000" y="6096000"/>
+@+ 5325 7
+<a:hslClr hue="0" sat="50000" lum="60000"/>
+@+ 5313 5
+@+ 3474 6
+<a:off x="762000" y="6096000"/>
+@+ 5325 7
+<a:hslClr hue="0" sat="100000" lum="30000"/>
+@+ 5313 5
+@+ 3496 6
+<a:off x="1397000" y="6096000"/>
+@+ 5325 7
+<a:hslClr hue="21599999" sat="50000" lum="60000"/>
+@+ 5313 5
+@+ 3518 6
+<a:off x="2032000" y="6096000"/>
+@+ 5325 7
+<a:hslClr hue="60000" sat="50000" lum="60000"/>
+@+ 5313 5
+@+ 3540 6
+<a:off x="2667000" y="6096000"/>
+@+ 5325 7
+<a:hslClr hue="10800000" sat="20000" lum="50000"/>
+@+ 5313 5
+@+ 3562 6
+<a:off x="3302000" y="6096000"/>
+@+ 5325 7
+<a:hslClr hue="7200000" sat="50000" lum="60000"/>
+@+ 5313 5
+@+ 3584 6
+<a:off x="3937000" y="6096000"/>
+@+ 5325 7
+<a:hslClr hue="14400000" sat="50000" lum="60000"/>
+--- ppt/slides/_rels/slide1.xml.rels = arcs
+--- !office
+clock 20261225071101
+page 960 540
+f 10 5 55 33 cb2929
+f 60 5 105 = 900000
+f 110 5 155 = cb292b
+f 160 5 205 = cb3629
+f 210 5 255 = 604848
+f 260 5 305 = 2f5597
+f 310 5 355 = 548235
+f 360 5 405 = 9c9c9c
+f 410 5 455 = 484848
+f 460 5 505 = 080908
+f 510 5 555 = ff33ff
+f 560 5 605 = b5b5b5
+f 10 36 55 64 c18484
+f 60 = 105 = 903030
+f 110 = 155 = c18485
+f 160 = 205 = c18984
+f 210 = 255 = 786868
+f 260 = 305 = 647ba4
+f 310 = 355 = 759460
+f 360 = 405 = d0d0d0
+f 410 = 455 = 606060
+f 460 = 505 = 0b0c0b
+f 510 = 555 = e5b3e5
+f 560 = 605 = f2f2f2
+f 10 67 55 95 bb8b8b
+f 60 = 105 = 9a2626
+f 110 = 155 = bb8b8b
+f 160 = 205 = bb8f8b
+f 210 = 255 = 538d8d
+f 260 = 305 = 758093
+f 310 = 355 = 7a7c78
+f 360 = 405 = bde3ff
+f 410 = 455 = 3a86ff
+f 460 = 505 = 100710
+f 510 = 555 = ebadeb
+f 560 = 605 = edf7ff
+f 10 98 55 126 8db9b9
+f 60 = 105 = 6a5656
+f 110 = 155 = 8db9b8
+f 160 = 205 = 8db5b9
+f 210 = 255 = 1bc5c5
+f 260 = 305 = b39155
+f 310 = 355 = 863fb5
+f 360 = 405 = a6faff
+f 410 = 455 = 0ab6ff
+f 460 = 505 = 150215
+f 510 = 555 = d1c7d1
+f 560 = 605 = e6feff
+f 10 129 55 157 e06666
+f 60 = 105 = c00000
+f 110 = 155 = e06666
+f 160 = 205 = =
+f 210 = 255 = 806060
+f 260 = 305 = c44444
+f 310 = 355 = ad4747
+@+ 22 2
+f 460 = 505 = 0c0b0b
+f 510 = 555 = ff9999
+f 560 = 605 = f2f2f2
+f 10 160 55 188 bf8787
+f 60 = 105 = 7d4343
+f 110 = 155 = bf8788
+f 160 = 205 = bf8c87
+f 210 = 255 = 924e4e
+f 260 = 305 = 5f7aa9
+f 310 = 355 = 739f55
+f 360 = 405 = dec28a
+f 410 = 455 = 7d4300
+f 460 = 505 = 080f08
+f 510 = 555 = dbbddb
+f 560 = 605 = f6eede
+f 10 191 55 219 e36363
+f 60 = 105 = a31d1d
+f 110 = 155 = e36364
+f 160 = 205 = e36d63
+f 210 = 255 = be2222
+f 260 = 305 = 2e6cda
+f 310 = 355 = 69cf25
+f 360 = 405 = f1af2c
+f 410 = 455 = a31d00
+f 460 = 505 = 031403
+f 510 = 555 = f0a8f0
+f 560 = 605 = fbe9c4
+f 10 222 55 250 e95d5d
+f 60 = 105 = ca0000
+f 110 = 155 = e95d5e
+f 160 = 205 = e9685d
+f 210 = 255 = 8b5555
+f 260 = 305 = 386fd0
+f 310 = 355 = 6eb93b
+f 360 = 405 = d5cbb9
+f 410 = 455 = 6a5630
+f 460 = 505 = 0a0d0a
+f 510 = 555 = ff94ff
+f 560 = 605 = f3f1eb
+f 10 253 55 281 dd5555
+f 60 = 105 = ff3333
+f 110 = 155 = dd5556
+f 160 = 205 = dd6055
+f 210 = 255 = a88a8a
+f 260 = 305 = 648ace
+f 310 = 355 = 91c46e
+f 360 = 405 = 999999
+f 410 = 455 = =
+f 460 = 505 = 959d95
+f 510 = 555 = ff33ff
+f 560 = 605 = 999999
+f 10 284 55 312 e06668
+f 60 = 105 = c00003
+f 110 = 155 = e06669
+f 160 = 205 = e06e66
+f 210 = 255 = 806061
+f 260 = 305 = 4474c4
+f 310 = 355 = 72ad47
+@+ 22 3
+f 510 = 555 = fd99ff
+f 560 = 605 = f2f2f2
+f 10 315 55 343 e06666
+f 60 = 105 = c00000
+f 110 = 155 = e06668
+f 160 = 205 = e07a66
+f 210 = 255 = 806060
+f 260 = 305 = a0c444
+f 310 = 355 = 4799ad
+@+ 118 2
+f 460 = 505 = 0b0b0c
+f 510 = 555 = 9999ff
+f 560 = 605 = f2f2f2
+f 10 346 55 374 110303
+f 60 = 105 = 000000
+f 110 = 155 = 110303
+f 160 = 205 = 110403
+f 210 = 255 = 000000
+f 260 = 305 = =
+f 310 = 355 = =
+f 360 = 405 = 373737
+f 410 = 455 = 000000
+f 460 = 505 = =
+f 510 = 555 = 660066
+f 560 = 605 = 595959
+f 10 377 55 405 ffffff
+f 60 = 105 = =
+f 110 = 155 = =
+f 160 = 205 = =
+f 210 = 255 = =
+@+ 140 2
+f 360 = 405 = =
+f 410 = 455 = =
+f 460 = 505 = 212421
+f 510 = 555 = ffffff
+f 560 = 605 = =
+f 10 480 55 508 cc6666
+f 60 = 105 = 990000
+f 110 = 155 = cc6666
+f 160 = 205 = cc6866
+f 210 = 255 = 669999
+f 260 = 305 = 66cc66
+f 310 = 355 = 6666cc
+
+=== gradients-tile
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = arcs
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/slides/slide1.xml < style-refs
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 10 1
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+@@ 18 1
+<a:xfrm >
+@@ 20 1
+<a:ext cx="2286000" cy="1524000"/>
+@@ 23 1
+<a:avLst>
+</a:avLst>
+@@ 25 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="circle">
+<a:fillToRect l="100000" t="100000"/>
+</a:path>
+<a:tileRect r="-100000" b="-100000"/>
+</a:gradFill>
+@@ 26 12
+@@ 46 3
+<a:xfrm >
+<a:off x="2514600" y="127000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 51 1
+<a:avLst>
+</a:avLst>
+@@ 53 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="circle">
+<a:fillToRect r="100000" b="100000"/>
+</a:path>
+<a:tileRect l="-100000" t="-100000"/>
+</a:gradFill>
+@@ 54 12
+@@ 74 3
+<a:xfrm >
+<a:off x="4902200" y="127000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 79 1
+<a:avLst>
+</a:avLst>
+@@ 81 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="circle">
+<a:fillToRect l="100000" b="100000"/>
+</a:path>
+<a:tileRect t="-100000" r="-100000"/>
+</a:gradFill>
+@@ 82 12
+@@ 102 3
+<a:xfrm >
+<a:off x="7289800" y="127000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 107 1
+<a:avLst>
+</a:avLst>
+@@ 109 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="circle">
+<a:fillToRect t="100000" r="100000"/>
+</a:path>
+<a:tileRect l="-100000" b="-100000"/>
+</a:gradFill>
+@@ 110 12
+@@ 130 3
+<a:xfrm >
+<a:off x="9677400" y="127000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 135 1
+<a:avLst>
+</a:avLst>
+@@ 137 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="circle">
+<a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
+</a:path>
+<a:tileRect />
+</a:gradFill>
+@@ 138 12
+@@ 158 3
+<a:xfrm >
+<a:off x="127000" y="1778000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 163 1
+<a:avLst>
+</a:avLst>
+@@ 165 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="rect">
+<a:fillToRect l="100000" t="100000"/>
+</a:path>
+<a:tileRect r="-100000" b="-100000"/>
+</a:gradFill>
+@@ 166 12
+@@ 186 3
+<a:xfrm >
+<a:off x="2514600" y="1778000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 191 1
+<a:avLst>
+</a:avLst>
+@@ 193 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="rect">
+<a:fillToRect r="100000" b="100000"/>
+</a:path>
+<a:tileRect l="-100000" t="-100000"/>
+</a:gradFill>
+@@ 194 12
+@@ 214 3
+<a:xfrm >
+<a:off x="4902200" y="1778000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 219 1
+<a:avLst>
+</a:avLst>
+@@ 221 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="rect">
+<a:fillToRect l="100000" b="100000"/>
+</a:path>
+<a:tileRect t="-100000" r="-100000"/>
+</a:gradFill>
+@@ 222 12
+@@ 242 3
+<a:xfrm >
+<a:off x="7289800" y="1778000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 247 1
+<a:avLst>
+</a:avLst>
+@@ 249 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="rect">
+<a:fillToRect t="100000" r="100000"/>
+</a:path>
+<a:tileRect l="-100000" b="-100000"/>
+</a:gradFill>
+@@ 250 12
+@@ 270 3
+<a:xfrm >
+<a:off x="9677400" y="1778000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 275 1
+<a:avLst>
+</a:avLst>
+@@ 277 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="rect">
+<a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
+</a:path>
+<a:tileRect />
+</a:gradFill>
+@@ 278 12
+@@ 298 3
+<a:xfrm >
+<a:off x="127000" y="3429000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 303 1
+<a:avLst>
+</a:avLst>
+@@ 305 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:lin ang="2700000" scaled="0"/>
+<a:tileRect/>
+</a:gradFill>
+@@ 306 12
+@@ 326 3
+<a:xfrm >
+<a:off x="127000" y="5080000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 330 2
+<a:prstGeom prst="ellipse">
+<a:avLst>
+</a:avLst>
+@@ 333 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:lin ang="2700000" scaled="0"/>
+<a:tileRect/>
+</a:gradFill>
+@@ 334 12
+@@ 354 3
+<a:xfrm >
+<a:off x="2514600" y="3429000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 359 1
+<a:avLst>
+</a:avLst>
+@@ 361 0
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:lin ang="0" scaled="0"/>
+<a:tileRect r="-50000"/>
+</a:gradFill>
+@@ 362 12
+@@ 382 3
+<a:xfrm >
+<a:off x="2514600" y="5080000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 386 2
+<a:prstGeom prst="ellipse">
+<a:avLst>
+</a:avLst>
+@@ 389 5
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:lin ang="0" scaled="0"/>
+<a:tileRect r="-50000"/>
+</a:gradFill>
+@@ 395 12
+@@ 415 3
+<a:xfrm >
+<a:off x="4902200" y="3429000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 420 1
+<a:avLst>
+</a:avLst>
+@@ 422 5
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="shape">
+<a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
+</a:path>
+<a:tileRect/>
+</a:gradFill>
+@@ 428 12
+@@ 448 3
+<a:xfrm >
+<a:off x="4902200" y="5080000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 452 2
+<a:prstGeom prst="ellipse">
+<a:avLst>
+</a:avLst>
+@@ 455 5
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="shape">
+<a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
+</a:path>
+<a:tileRect/>
+</a:gradFill>
+@@ 461 12
+@@ 481 3
+<a:xfrm >
+<a:off x="7289800" y="3429000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 486 1
+<a:avLst>
+</a:avLst>
+@@ 488 5
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="circle">
+<a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
+</a:path>
+<a:tileRect l="20000" t="20000" r="20000" b="20000"/>
+</a:gradFill>
+@@ 494 12
+@@ 514 3
+<a:xfrm >
+<a:off x="7289800" y="5080000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 518 2
+<a:prstGeom prst="ellipse">
+<a:avLst>
+</a:avLst>
+@@ 521 1
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 4
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="circle">
+<a:fillToRect l="50000" t="50000" r="50000" b="50000"/>
+</a:path>
+<a:tileRect l="20000" t="20000" r="20000" b="20000"/>
+</a:gradFill>
+@@ 523 12
+@@ 543 183
+<a:xfrm >
+<a:off x="9677400" y="3429000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 728 1
+<a:avLst>
+</a:avLst>
+@@ 730 2
+<a:gradFill flip="none" rotWithShape="1">
+@@ 736 0
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+</a:gs>
+@@ 740 1
+<a:path path="circle">
+<a:fillToRect l="100000" t="100000"/>
+</a:path>
+<a:tileRect r="-50000" b="-50000"/>
+@@ 742 1
+@@ 747 1
+<p:cNvPr id="21" name="s21"/>
+@@ 752 3
+<a:xfrm >
+<a:off x="9677400" y="5080000"/>
+<a:ext cx="2286000" cy="1524000"/>
+@@ 756 2
+<a:prstGeom prst="ellipse">
+<a:avLst>
+</a:avLst>
+@@ 759 3
+<a:gradFill flip="none" rotWithShape="1">
+@+ 732 2
+@@ 763 29
+</a:gs>
+<a:gs pos="50000">
+<a:srgbClr val="FFFF00"/>
+@+ 735 5
+<a:path path="circle">
+<a:fillToRect l="100000" t="100000"/>
+</a:path>
+<a:tileRect r="-50000" b="-50000"/>
+</a:gradFill>
+@@ 796 4
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels = arcs
+--- !office
+clock 20261225071102
+page 960 540
+f 10 10 190 130 g:3333cc-fcfc03-ffff00-7f7f80-ff3300
+f 198 = 378 = g:ff3300-7f7f80-ffff00-fcfc03-3333cc
+f 386 = 566 = g:7f7f80-ff3300-ffff00-3333cc-fcfc03
+f 574 = 754 = g:fcfc03-3333cc-ffff00-ff3300-7f7f80
+f 762 = 942 = g:666699-666699-ff0000-666699-666699
+i 10 140 190 260 5353ac-7e7e81-7e7e81-ffab00
+i 198 = 378 = ffa800-80807f-81817e-5656a9
+i 386 = 566 = 7e7e81-ffa900-5555aa-81817e
+i 574 = 754 = 7e7e81-5555aa-ffaa00-80807f
+i 762 = 942 = 8d7a73-947f6b-957f6a-9d8562
+f 10 270 190 390 g:ff3300-d6d629-ffff00-ffd600-3333cc
+f = 400 = 520 = 78,50,50,0
+f 198 270 378 390 g:ff2200-cccc33-ffaa00-ff2200-cccc33
+f = 400 = 520 = =
+i 386 270 566 390 =
+f 386 = 566 = g:0000ff-0000ff-ff0000-0000ff-0000ff =
+f 574 270 754 390 =
+f = 400 = 520 = =
+f 762 270 942 390 g:4444bb-fbfb04-ffaa00-8a8a75-ff6600
+f = 400 = 520 = =
+
+=== lines
+@ ext pptx
+--- [Content_Types].xml < @[Content_Types].xml-10
+@@ 25 0
+<Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
+--- _rels/.rels = @.rels-4
+--- ppt/_rels/presentation.xml.rels < @presentation.xml.rels-3
+@@ 9 0
+<Relationship Id="rS2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = arcs
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/presentation.xml < @presentation.xml-2
+@@ 8 0
+<p:sldId id="257" r:id="rS2"/>
+--- ppt/slides/slide1.xml < arcs
+@@ 26 2
+<a:off x="254000" y="190500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 29 19
+<a:prstGeom prst="triangle">
+@+ 584 3
+@@ 49 0
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+<a:solidFill>
+@@ 51 0
+<a:miter lim="800000"/>
+</a:ln>
+@@ 61 2
+<a:off x="254000" y="1270000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 64 19
+<a:prstGeom prst="triangle">
+@+ 584 3
+@@ 84 1
+<a:srgbClr val="DDDDDD"/>
+@@ 86 0
+<a:ln w="76200" >
+@+ 587 3
+<a:round/>
+</a:ln>
+@@ 96 2
+<a:off x="254000" y="2349500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 99 19
+<a:prstGeom prst="triangle">
+@+ 584 3
+@@ 119 1
+<a:srgbClr val="DDDDDD"/>
+@@ 121 1
+<a:ln w="76200" >
+@@ 123 1
+<a:srgbClr val="4472C4"/>
+@@ 125 0
+<a:bevel/>
+@@ 136 2
+<a:off x="254000" y="3429000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 139 19
+<a:prstGeom prst="triangle">
+@+ 584 3
+@@ 159 0
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="dbl">
+<a:solidFill>
+@@ 161 0
+</a:ln>
+@@ 171 2
+<a:off x="254000" y="4508500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 174 19
+<a:prstGeom prst="triangle">
+@+ 584 3
+@@ 194 1
+<a:srgbClr val="DDDDDD"/>
+@@ 196 0
+<a:ln w="76200" cmpd="thickThin">
+@+ 587 3
+<a:prstDash val="dash"/>
+</a:ln>
+@@ 206 2
+<a:off x="254000" y="5588000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 209 19
+<a:prstGeom prst="triangle">
+@+ 584 3
+@@ 229 1
+<a:srgbClr val="DDDDDD"/>
+@@ 231 1
+<a:ln w="76200" cap="sq">
+@@ 233 1
+<a:srgbClr val="4472C4"/>
+@@ 235 0
+<a:custDash>
+<a:ds d="300000" sp="150000"/>
+<a:ds d="100000" sp="50000"/>
+</a:custDash>
+@@ 246 2
+<a:off x="2222500" y="190500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 249 16
+<a:prstGeom prst="star5">
+@+ 584 3
+@@ 266 0
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+<a:solidFill>
+@@ 268 0
+<a:miter lim="800000"/>
+</a:ln>
+@@ 278 2
+<a:off x="2222500" y="1270000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 281 16
+<a:prstGeom prst="star5">
+@+ 584 3
+@@ 298 1
+<a:srgbClr val="DDDDDD"/>
+@@ 300 0
+<a:ln w="76200" >
+@+ 587 3
+<a:round/>
+</a:ln>
+@@ 310 2
+<a:off x="2222500" y="2349500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 313 16
+<a:prstGeom prst="star5">
+@+ 584 3
+@@ 330 1
+<a:srgbClr val="DDDDDD"/>
+@@ 332 1
+<a:ln w="76200" >
+@@ 334 1
+<a:srgbClr val="4472C4"/>
+@@ 336 0
+<a:bevel/>
+@@ 347 2
+<a:off x="2222500" y="3429000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 350 20
+<a:prstGeom prst="star5">
+@+ 584 3
+@@ 371 0
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="dbl">
+<a:solidFill>
+@@ 373 0
+</a:ln>
+@@ 383 2
+<a:off x="2222500" y="4508500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 386 20
+<a:prstGeom prst="star5">
+@+ 584 3
+@@ 407 1
+<a:srgbClr val="DDDDDD"/>
+@@ 409 0
+<a:ln w="76200" cmpd="thickThin">
+@+ 587 3
+<a:prstDash val="dash"/>
+</a:ln>
+@@ 419 2
+<a:off x="2222500" y="5588000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 422 20
+<a:prstGeom prst="star5">
+@+ 584 3
+@@ 443 1
+<a:srgbClr val="DDDDDD"/>
+@@ 445 1
+<a:ln w="76200" cap="sq">
+@@ 447 1
+<a:srgbClr val="4472C4"/>
+@@ 449 0
+<a:custDash>
+<a:ds d="300000" sp="150000"/>
+<a:ds d="100000" sp="50000"/>
+</a:custDash>
+@@ 460 2
+<a:off x="4191000" y="190500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 463 1
+<a:prstGeom prst="rect">
+@@ 465 2
+@@ 469 2
+@@ 472 1
+<a:srgbClr val="DDDDDD"/>
+@@ 474 0
+<a:ln w="76200" >
+@+ 587 3
+<a:miter lim="800000"/>
+@@ 485 2
+<a:off x="4191000" y="1270000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 488 1
+<a:prstGeom prst="rect">
+@@ 490 2
+@@ 495 1
+<a:srgbClr val="DDDDDD"/>
+@@ 497 1
+<a:ln w="76200" >
+@@ 499 1
+<a:srgbClr val="4472C4"/>
+@@ 501 0
+<a:round/>
+@@ 512 2
+<a:off x="4191000" y="2349500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 515 1
+<a:prstGeom prst="rect">
+@@ 517 3
+@@ 523 0
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+<a:solidFill>
+@@ 525 0
+<a:bevel/>
+</a:ln>
+@@ 535 2
+<a:off x="4191000" y="3429000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 538 1
+<a:prstGeom prst="rect">
+@@ 543 0
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="dbl">
+<a:solidFill>
+@@ 545 0
+</a:ln>
+@@ 555 2
+<a:off x="4191000" y="4508500"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 558 1
+<a:prstGeom prst="rect">
+@@ 563 1
+<a:srgbClr val="DDDDDD"/>
+@@ 565 1
+<a:ln w="76200" cmpd="thickThin">
+@@ 567 1
+<a:srgbClr val="4472C4"/>
+@@ 569 0
+<a:prstDash val="dash"/>
+@@ 580 2
+<a:off x="4191000" y="5588000"/>
+<a:ext cx="1524000" cy="762000"/>
+@@ 583 1
+<a:prstGeom prst="rect">
+@@ 588 0
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cap="sq">
+<a:solidFill>
+@@ 590 1
+<a:custDash>
+<a:ds d="300000" sp="150000"/>
+<a:ds d="100000" sp="50000"/>
+</a:custDash>
+@+ 569 5
+<p:cNvPr id="20" name="s20"/>
+@+ 575 5
+<a:off x="6159500" y="190500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="ellipse">
+@+ 584 3
+@@ 592 1
+<a:srgbClr val="DDDDDD"/>
+@@ 594 0
+<a:ln w="76200" >
+@+ 587 3
+<a:miter lim="800000"/>
+@+ 569 5
+<p:cNvPr id="21" name="s21"/>
+@+ 575 5
+<a:off x="6159500" y="1270000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="ellipse">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+@+ 587 3
+<a:round/>
+@+ 569 5
+<p:cNvPr id="22" name="s22"/>
+@+ 575 5
+<a:off x="6159500" y="2349500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="ellipse">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+@+ 587 3
+<a:bevel/>
+@+ 569 5
+<p:cNvPr id="23" name="s23"/>
+@+ 575 5
+<a:off x="6159500" y="3429000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="ellipse">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="dbl">
+@+ 587 3
+@+ 569 5
+<p:cNvPr id="24" name="s24"/>
+@+ 575 5
+<a:off x="6159500" y="4508500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="ellipse">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="thickThin">
+@+ 587 3
+<a:prstDash val="dash"/>
+@+ 569 5
+<p:cNvPr id="25" name="s25"/>
+@+ 575 5
+<a:off x="6159500" y="5588000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="ellipse">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cap="sq">
+@+ 587 3
+<a:custDash>
+<a:ds d="300000" sp="150000"/>
+<a:ds d="100000" sp="50000"/>
+</a:custDash>
+@+ 569 5
+<p:cNvPr id="26" name="s26"/>
+@+ 575 5
+<a:off x="8128000" y="190500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+@+ 587 3
+<a:miter lim="800000"/>
+@+ 569 5
+<p:cNvPr id="27" name="s27"/>
+@+ 575 5
+<a:off x="8128000" y="1270000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+@+ 587 3
+<a:round/>
+@+ 569 5
+<p:cNvPr id="28" name="s28"/>
+@+ 575 5
+<a:off x="8128000" y="2349500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+@+ 587 3
+<a:bevel/>
+@+ 569 5
+<p:cNvPr id="29" name="s29"/>
+@+ 575 5
+<a:off x="8128000" y="3429000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="dbl">
+@+ 587 3
+@+ 569 5
+<p:cNvPr id="30" name="s30"/>
+@+ 575 5
+<a:off x="8128000" y="4508500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="thickThin">
+@+ 587 3
+<a:prstDash val="dash"/>
+@+ 569 5
+<p:cNvPr id="31" name="s31"/>
+@+ 575 5
+<a:off x="8128000" y="5588000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="roundRect">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cap="sq">
+@+ 587 3
+<a:custDash>
+<a:ds d="300000" sp="150000"/>
+<a:ds d="100000" sp="50000"/>
+</a:custDash>
+@+ 569 5
+<p:cNvPr id="32" name="s32"/>
+@+ 575 5
+<a:off x="10096500" y="190500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="heart">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+@+ 587 3
+<a:miter lim="800000"/>
+@+ 569 5
+<p:cNvPr id="33" name="s33"/>
+@+ 575 5
+<a:off x="10096500" y="1270000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="heart">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+@+ 587 3
+<a:round/>
+@+ 569 5
+<p:cNvPr id="34" name="s34"/>
+@+ 575 5
+<a:off x="10096500" y="2349500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="heart">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" >
+@+ 587 3
+<a:bevel/>
+@+ 569 5
+<p:cNvPr id="35" name="s35"/>
+@+ 575 5
+<a:off x="10096500" y="3429000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="heart">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="dbl">
+@+ 587 3
+@+ 569 5
+<p:cNvPr id="36" name="s36"/>
+@+ 575 5
+<a:off x="10096500" y="4508500"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="heart">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cmpd="thickThin">
+@+ 587 3
+<a:prstDash val="dash"/>
+@+ 569 5
+<p:cNvPr id="37" name="s37"/>
+@+ 575 5
+<a:off x="10096500" y="5588000"/>
+<a:ext cx="1524000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="heart">
+@+ 584 4
+<a:srgbClr val="DDDDDD"/>
+</a:solidFill>
+<a:ln w="76200" cap="sq">
+@+ 587 3
+<a:custDash>
+<a:ds d="300000" sp="150000"/>
+<a:ds d="100000" sp="50000"/>
+</a:custDash>
+--- ppt/slides/_rels/slide1.xml.rels = arcs
+--- ppt/slides/slide2.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="s2"/>
+<p:cNvSpPr/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm >
+<a:off x="190500" y="190500"/>
+<a:ext cx="1270000" cy="762000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst>
+</a:avLst>
+</a:prstGeom>
+<a:gradFill>
+<a:gsLst>
+<a:gs pos="0">
+<a:srgbClr val="FF0000"/>
+</a:gs>
+<a:gs pos="35000">
+<a:srgbClr val="FFFF00"/>
+</a:gs>
+<a:gs pos="100000">
+<a:srgbClr val="0000FF"/>
+</a:gs>
+</a:gsLst>
+<a:lin ang="0" scaled="0"/>
+</a:gradFill>
+</p:spPr>
+</p:sp>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="3" name="s3"/>
+@+ 21 5
+<a:off x="190500" y="1460500"/>
+@+ 27 2
+<a:prstGeom prst="ellipse">
+@+ 30 21
+<p:cNvPr id="4" name="s4"/>
+@+ 52 5
+<a:off x="190500" y="2730500"/>
+@+ 58 2
+<a:prstGeom prst="triangle">
+@+ 61 21
+<p:cNvPr id="5" name="s5"/>
+@+ 83 4
+<a:xfrm rot="1200000">
+<a:off x="190500" y="4000500"/>
+@+ 89 2
+<a:prstGeom prst="roundRect">
+@+ 92 21
+<p:cNvPr id="6" name="s6"/>
+@+ 83 5
+<a:off x="190500" y="5461000"/>
+@+ 27 6
+<a:noFill/>
+<a:ln w="76200">
+@+ 126 14
+</a:ln>
+@+ 140 4
+<p:cNvPr id="7" name="s7"/>
+@+ 145 5
+<a:off x="1676400" y="190500"/>
+@+ 27 18
+<a:lin ang="2700000" scaled="1"/>
+@+ 139 5
+<p:cNvPr id="8" name="s8"/>
+@+ 179 5
+<a:off x="1676400" y="1460500"/>
+@+ 58 18
+@+ 203 6
+<p:cNvPr id="9" name="s9"/>
+@+ 210 5
+<a:off x="1676400" y="2730500"/>
+@+ 89 18
+@+ 234 6
+<p:cNvPr id="10" name="s10"/>
+@+ 114 5
+<a:off x="1676400" y="4000500"/>
+@+ 120 18
+@+ 265 6
+<p:cNvPr id="11" name="s11"/>
+@+ 241 5
+<a:off x="1676400" y="5461000"/>
+@+ 151 20
+@+ 296 2
+@+ 173 5
+<p:cNvPr id="12" name="s12"/>
+@+ 303 5
+<a:off x="3162300" y="190500"/>
+@+ 185 18
+<a:lin ang="2700000" scaled="0"/>
+@+ 297 5
+<p:cNvPr id="13" name="s13"/>
+@+ 337 5
+<a:off x="3162300" y="1460500"/>
+@+ 216 18
+@+ 361 6
+<p:cNvPr id="14" name="s14"/>
+@+ 368 5
+<a:off x="3162300" y="2730500"/>
+@+ 247 18
+@+ 392 6
+<p:cNvPr id="15" name="s15"/>
+@+ 272 5
+<a:off x="3162300" y="4000500"/>
+@+ 278 18
+@+ 423 6
+<p:cNvPr id="16" name="s16"/>
+@+ 399 5
+<a:off x="3162300" y="5461000"/>
+@+ 309 20
+@+ 454 2
+@+ 331 5
+<p:cNvPr id="17" name="s17"/>
+@+ 461 5
+<a:off x="4648200" y="190500"/>
+@+ 343 18
+<a:lin ang="7000000" scaled="0"/>
+@+ 455 5
+<p:cNvPr id="18" name="s18"/>
+@+ 495 5
+<a:off x="4648200" y="1460500"/>
+@+ 374 18
+@+ 519 6
+<p:cNvPr id="19" name="s19"/>
+@+ 526 5
+<a:off x="4648200" y="2730500"/>
+@+ 405 18
+@+ 550 6
+<p:cNvPr id="20" name="s20"/>
+@+ 430 5
+<a:off x="4648200" y="4000500"/>
+@+ 436 18
+@+ 581 6
+<p:cNvPr id="21" name="s21"/>
+@+ 557 5
+<a:off x="4648200" y="5461000"/>
+@+ 467 20
+@+ 612 2
+@+ 489 5
+<p:cNvPr id="22" name="s22"/>
+@+ 619 5
+<a:off x="6134100" y="190500"/>
+@+ 501 18
+<a:path path="circle">
+<a:fillToRect l="100000" b="100000"/>
+</a:path>
+@+ 613 5
+<p:cNvPr id="23" name="s23"/>
+@+ 653 5
+<a:off x="6134100" y="1460500"/>
+@+ 532 18
+@+ 677 8
+<p:cNvPr id="24" name="s24"/>
+@+ 686 5
+<a:off x="6134100" y="2730500"/>
+@+ 563 18
+@+ 710 8
+<p:cNvPr id="25" name="s25"/>
+@+ 588 5
+<a:off x="6134100" y="4000500"/>
+@+ 594 18
+@+ 743 8
+<p:cNvPr id="26" name="s26"/>
+@+ 719 5
+<a:off x="6134100" y="5461000"/>
+@+ 625 20
+@+ 776 4
+@+ 647 5
+<p:cNvPr id="27" name="s27"/>
+@+ 785 5
+<a:off x="7620000" y="190500"/>
+@+ 659 18
+<a:path path="rect">
+<a:fillToRect l="20000" t="80000" r="80000" b="20000"/>
+@+ 778 6
+<p:cNvPr id="28" name="s28"/>
+@+ 821 5
+<a:off x="7620000" y="1460500"/>
+@+ 692 18
+@+ 845 8
+<p:cNvPr id="29" name="s29"/>
+@+ 854 5
+<a:off x="7620000" y="2730500"/>
+@+ 725 18
+@+ 878 8
+<p:cNvPr id="30" name="s30"/>
+@+ 752 5
+<a:off x="7620000" y="4000500"/>
+@+ 758 18
+@+ 911 8
+<p:cNvPr id="31" name="s31"/>
+@+ 887 5
+<a:off x="7620000" y="5461000"/>
+@+ 791 20
+@+ 944 4
+@+ 815 5
+<p:cNvPr id="32" name="s32"/>
+@+ 953 5
+<a:off x="9105900" y="190500"/>
+@+ 827 18
+<a:path path="shape"/>
+@+ 947 5
+<p:cNvPr id="33" name="s33"/>
+@+ 989 5
+<a:off x="9105900" y="1460500"/>
+@+ 860 18
+@+ 1013 6
+<p:cNvPr id="34" name="s34"/>
+@+ 1020 5
+<a:off x="9105900" y="2730500"/>
+@+ 893 18
+@+ 1044 6
+<p:cNvPr id="35" name="s35"/>
+@+ 920 5
+<a:off x="9105900" y="4000500"/>
+@+ 926 18
+@+ 1075 6
+<p:cNvPr id="36" name="s36"/>
+@+ 1051 5
+<a:off x="9105900" y="5461000"/>
+@+ 959 20
+@+ 1106 2
+@+ 983 5
+<p:cNvPr id="37" name="s37"/>
+@+ 1113 5
+<a:off x="10591800" y="190500"/>
+@+ 659 19
+<a:fillToRect l="30000" t="30000" r="30000" b="30000"/>
+</a:path>
+<a:tileRect r="-50000" b="-50000"/>
+@+ 1107 5
+<p:cNvPr id="38" name="s38"/>
+@+ 1147 5
+<a:off x="10591800" y="1460500"/>
+@+ 692 19
+@+ 1172 8
+<p:cNvPr id="39" name="s39"/>
+@+ 1181 5
+<a:off x="10591800" y="2730500"/>
+@+ 725 19
+@+ 1206 8
+<p:cNvPr id="40" name="s40"/>
+@+ 1082 5
+<a:off x="10591800" y="4000500"/>
+@+ 758 19
+@+ 1240 8
+<p:cNvPr id="41" name="s41"/>
+@+ 1215 5
+<a:off x="10591800" y="5461000"/>
+@+ 791 21
+@+ 1274 4
+@+ 1141 3
+</p:spTree>
+</p:cSld>
+</p:sld>
+--- ppt/slides/_rels/slide2.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rLay" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout7.xml"/>
+<Relationship Id="rL" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.org/" TargetMode="External"/>
+</Relationships>
+--- !office
+clock 20261225071103
+page 960 540
+f 20 15 140 75 dddddd 50,50,67,0
+s 20 15 140 75 4472c4 6 80,50,71,0
+f = 100 = 160 = =
+s = 100 = 160 = 6 =
+f = 185 = 245 = =
+s = 185 = 245 = 6 =
+f = 270 = 330 = =
+f 17 267 143 333 4472c4 14,50,69,0
+f 20 355 140 415 dddddd 50,50,67,0
+f 116 414.4 = 418 4472c4
+f = 412 = 413.2 =
+f 74 414.4 98 418 =
+f = 412 = 413.2 =
+f 32 414.4 56 418 =
+f 22.12 391.67 = 413.2 = 20,38,59,5
+f 51.82 361.97 73.03 383.18 = 26,49,49,-60
+f 81.52 356.52 102.73 377.73 = 26,51,49,60
+f 111.22 386.22 132.43 407.43 = =
+f 20 440 140 500 dddddd 50,50,67,0
+s = 440 = 500 = 6d =
+f 175 15 295 75 = 33,50,55,0
+s 175 15 295 75 = 6 100,50,55,0
+@+ 5 5
+f 158.74 264.29 311.26 335.97 4472c4 14,50,53,0
+f 175 355 295 415 dddddd 33,50,55,0
+f 239.56 364.93 259.75 380.92 4472c4 34,49,60,53
+f 277.75 374.92 311.26 383.13 = 50,43,31,-8
+f 253.46 383.95 272.95 401.36 = 33,50,45,-31
+f 248.49 403.59 273.05 417.76 = 33,50,52,52
+f 177.3 357.23 235.2 413.06 = 18,54,55,4
+f 175 440 295 500 dddddd 33,50,55,0
+s = 440 = 500 = 6d =
+f 330 15 450 75 =
+s 330 15 450 75 = 6
+f = 100 = 160 =
+s = 100 = 160 = 6
+f = 185 = 245 =
+s = 185 = 245 = 6
+f = 270 = 330 =
+f 327 267 453 333 4472c4 18,50,50,0
+f 330 355 450 415 dddddd
+f 327 352 336 373 4472c4 61,37,45,-28
+f 354 = 378 355.6 =
+f = 356.8 = 358 =
+f 396 352 420 355.6 =
+f = 356.8 = 358 =
+f 438 352 453 367 = 53,61,37,47
+f 449.4 385 = 409 =
+f 447 = 448.2 = =
+f 414 414.4 438 418 =
+f = 412 = 413.2 =
+f 372 414.4 396 418 =
+f = 412 = 413.2 =
+f 327 391 354 418 = 29,32,66,65
+f 330 440 450 500 dddddd
+s = 440 = 500 = 6d
+f 485 15 605 75 = 78,50,50,0
+s 485 15 605 75 = 6 81,50,50,0
+@+ 25 5
+f 482.01 267 608 333 4472c4 14,50,50,0
+f 485 355 605 415 dddddd 78,50,50,0
+f 482.01 364.52 498.65 386.7 4472c4 32,41,50,-65
+f 512.32 352.3 536.99 362.42 = 46,51,43,-38
+f 554.51 352.42 579.18 362.89 = 45,49,43,39
+f 592.63 365.5 608 388.85 = 33,61,49,61
+f 571.54 399.74 595.89 414.63 = 32,50,55,-54
+f 530.24 413.53 554.8 418 = 80,50,55,11
+f 530.79 411.15 554.38 413.21 = 58,50,60,23
+f 489.95 396.95 513.92 413.24 = 30,50,54,57
+f 485 440 605 500 dddddd 78,50,50,0
+s = 440 = 500 = 6d =
+f 640 15 760 75 = 99,50,50,0
+s 640 15 760 75 = 6 95,50,50,0
+@+ 65 5
+f 637 267 763 333 4472c4 17,50,50,0
+f 640 355 760 415 dddddd 99,50,50,0
+f 637.24 352 660.31 363.46 4472c4 45,50,38,-51
+f 678.31 = 702.31 355.6 =
+f = 356.8 = 358 =
+f 720.31 352 744.31 355.6 =
+f = 356.8 = 358 =
+f 758.86 360.64 763 385.6 = 85,56,51,2
+f 756.6 362.29 758.21 = =
+f 743.11 403.6 763 418 = 40,56,61,-68
+f 701.11 414.4 725.11 = =
+f = 412 = 413.2 =
+f 659.11 414.4 683.11 418 =
+f = 412 = 413.2 =
+f 637 381 644.65 413.08 = 61,37,48,8
+f 640 440 760 500 dddddd 99,50,50,0
+s = 440 = 500 = 6d =
+f 794.56 15.74 915.44 75 = 67,50,43,0
+s 794.56 15.74 915.44 75 = 6 82,50,40,0
+f = 100.74 = 160 = =
+s = 100.74 = 160 = 6 =
+f = 185.74 = 245 = =
+s = 185.74 = 245 = 6 =
+f = 270.74 = 330 = =
+f 791.56 267.69 918.4 332.98 4472c4 14,50,41,0
+f 794.56 355.74 915.44 415 dddddd 67,50,43,0
+f 892.05 353.02 915.94 367.5 4472c4 34,49,42,57
+f 891.41 380.67 913.79 400.21 = 26,51,52,-60
+f 853.79 403.23 878.27 417.97 = 33,49,53,-57
+f 815.11 394.89 839.27 411.02 = 30,50,53,56
+f 791.56 363.69 804.35 388.88 = 37,38,51,43
+f 811.47 352.69 836.66 360.33 = 60,50,41,7
+f 849.34 354.51 875.28 373.01 = 28,50,47,-62
+f 794.56 440.74 915.44 500 dddddd 67,50,43,0
+s = 440.74 = 500 = 6d =
+page 960 540
+f 15 15 115 75 g:ff4900-2727d8-c4c43b-ff4900-2727d8
+f = 115 = 175 = 78,50,50,0
+f = 215 = 275 = 50,50,67,0
+f 10.57 302.52 119.43 387.48 g:ff1200-5151ae-c4c43b-ff9700-0a0af5 64,50,50,22
+f 12 427 118 493 g:ff4900-2727d8-c4c43b-ff4900-2727d8 28,50,50,0
+f 132 15 232 75 g:ff4900-c4c43b-c4c43b-c4c43b-2727d8
+@+ 126 2
+f 127.57 302.52 236.43 387.48 g:ff4500-ffbb00-c4c43b-65659a-2525da 64,50,50,22
+f 129 427 235 493 g:ff4900-c4c43b-c4c43b-c4c43b-2727d8 28,50,50,0
+f 249 15 349 75 g:ff4900-9d9d62-c4c43b-ebeb14-2727d8
+@+ 131 2
+f 244.57 302.52 353.43 387.48 g:ff2f00-efef10-c4c43b-999966-1a1ae5 64,50,50,22
+f 246 427 352 493 g:ff4900-a0a05f-c4c43b-e9e916-2727d8 28,50,50,0
+f 366 15 466 75 g:d2d22d-ff4900-c4c43b-2727d8-b6b649
+@+ 136 2
+f 361.57 302.52 470.43 387.48 g:a3a35c-ff2a00-c4c43b-1717e8-e5e51a 64,50,50,22
+f 363 427 469 493 g:d5d52a-ff4900-c4c43b-2727d8-b3b34c 28,50,50,0
+f 483 15 583 75 g:4e4eb1-4e4eb1-ff0000-4e4eb1-4e4eb1
+@+ 141 2
+f 478.57 302.52 587.43 387.48 g:1515ea-1515ea-ff0000-1515ea-1515ea 64,50,50,22
+f 480 427 586 493 g:4e4eb1-4e4eb1-ff0000-4e4eb1-4e4eb1 28,50,50,0
+i 600 15 700 75 6e6e91-5555aa-bc9243-75758a
+i = 115 = 175 9c6798-8550af-e18353-a16c93 78,50,50,0
+i = 215 = 275 e829d6-e526d9-dc7463-a96996 50,50,67,0
+i 595.57 302.52 704.43 387.48 a26299-a52ad5-e14f99-8a4eb1 64,50,50,22
+i 597 427 703 493 c00bf4-bb05fa-cc16e9-c30ef2 28,50,50,0
+i 717 15 817 75 797086-82767e-796f87-81757f
+f 717 115 817 175 g:0000ff-0000ff-ff0000-0000ff-0000ff 78,50,50,0
+i = 215 = 275 e01fe4-e220dc-a059a6-a1599e 50,50,67,0
+i 712.57 302.52 821.43 387.48 9a57a2-ba3ac1-bd3bbe-9e5a9d 64,50,50,22
+f 714 427 820 493 g:4e4eb1-4e4eb1-ff0000-4e4eb1-4e4eb1 28,50,50,0
+f 834 15 934 75 g:3434cb-cdcd32-fff300-62629d-ff9200
+@+ 146 2
+f 829.57 302.52 938.43 387.48 g:1010ef-72728d-fff300-6e6e91-ffe600 64,50,50,22
+f 831 427 937 493 g:3434cb-c9c936-fff300-65659a-ff9200 28,50,50,0
+
+=== table-merged
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = arcs
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/slides/slide1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="0" cy="0"/>
+<a:chOff x="0" y="0"/>
+<a:chExt cx="0" cy="0"/>
+</a:xfrm>
+</p:grpSpPr>
+<p:graphicFrame>
+<p:nvGraphicFramePr>
+<p:cNvPr id="2" name="t2"/>
+<p:cNvGraphicFramePr/>
+<p:nvPr/>
+</p:nvGraphicFramePr>
+<p:xfrm>
+<a:off x="254000" y="254000"/>
+<a:ext cx="3810000" cy="1143000"/>
+</p:xfrm>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">
+<a:tbl>
+<a:tblPr>
+<a:tableStyleId>{2D5ABB26-0587-4C30-8999-92F81FD0307C}</a:tableStyleId>
+</a:tblPr>
+<a:tblGrid>
+<a:gridCol w="1270000"/>
+<a:gridCol w="1270000"/>
+<a:gridCol w="1270000"/>
+</a:tblGrid>
+<a:tr h="381000">
+<a:tc gridSpan="2">
+<a:txBody>
+<a:bodyPr/>
+<a:lstStyle/>
+<a:p>
+<a:pPr >
+</a:pPr>
+<a:r>
+<a:rPr lang="en-US" sz="1200">
+</a:rPr>
+<a:t>span</a:t>
+</a:r>
+</a:p>
+</a:txBody>
+<a:tcPr >
+<a:lnL w="25400">
+<a:solidFill>
+<a:srgbClr val="C00000"/>
+</a:solidFill>
+</a:lnL>
+<a:lnR w="25400">
+@+ 56 3
+</a:lnR>
+<a:lnT w="25400">
+@+ 61 3
+</a:lnT>
+<a:lnB w="25400">
+@+ 66 3
+</a:lnB>
+</a:tcPr>
+</a:tc>
+<a:tc hMerge="1">
+@+ 41 4
+<a:endParaRPr lang="en-US" sz="1200"/>
+@+ 52 3
+</a:tcPr>
+</a:tc>
+<a:tc >
+@+ 41 9
+<a:t>x</a:t>
+@+ 51 4
+</a:tcPr>
+</a:tc>
+</a:tr>
+<a:tr h="381000">
+@+ 88 10
+<a:t>a</a:t>
+@+ 99 6
+@+ 107 10
+<a:t>b</a:t>
+@+ 118 16
+<a:t>c</a:t>
+@+ 99 18
+<a:t>d</a:t>
+@+ 135 16
+<a:t>e</a:t>
+@+ 171 16
+<a:t>f</a:t>
+@+ 152 7
+</a:tbl>
+</a:graphicData>
+</a:graphic>
+</p:graphicFrame>
+@+ 18 2
+<p:cNvPr id="3" name="t3"/>
+@+ 21 4
+<a:off x="4318000" y="254000"/>
+@+ 26 60
+<a:lnL w="12700">
+<a:solidFill>
+<a:srgbClr val="00A000"/>
+</a:solidFill>
+</a:lnL>
+<a:lnR w="12700">
+@+ 285 3
+</a:lnR>
+<a:lnT w="12700">
+@+ 290 3
+</a:lnT>
+<a:lnB w="12700">
+@+ 295 3
+@+ 272 3
+@+ 88 51
+@+ 284 2
+<a:srgbClr val="0000FF"/>
+@+ 287 4
+@+ 359 2
+@+ 293 3
+@+ 364 2
+@+ 298 3
+@+ 369 2
+@+ 303 13
+@+ 151 67
+<p:cNvPr id="4" name="t4"/>
+@+ 219 4
+<a:off x="8382000" y="254000"/>
+<a:ext cx="3556000" cy="1143000"/>
+@+ 225 8
+<a:gridCol w="1143000"/>
+<a:gridCol w="1143000"/>
+<a:gridCol w="1143000"/>
+@+ 236 2
+<a:tc rowSpan="2" gridSpan="2">
+@+ 239 36
+<a:tc hMerge="1" rowSpan="2">
+@+ 78 29
+<a:tc vMerge="1" gridSpan="2">
+@+ 514 10
+<a:tc hMerge="1" vMerge="1">
+@+ 514 20
+@+ 389 67
+<p:cNvPr id="5" name="t5"/>
+@+ 457 4
+<a:off x="254000" y="1905000"/>
+@+ 224 14
+<a:tc rowSpan="3">
+@+ 619 9
+<a:t>v</a:t>
+@+ 487 26
+@+ 618 10
+<a:t>y</a:t>
+@+ 612 16
+@+ 534 9
+<a:tc vMerge="1">
+@+ 555 20
+@+ 352 10
+@+ 563 21
+@+ 735 21
+@+ 611 31
+<p:cNvPr id="6" name="t6"/>
+@+ 643 4
+<a:off x="4318000" y="1905000"/>
+@+ 648 14
+@+ 815 10
+<a:t>d1</a:t>
+@+ 826 4
+<a:lnTlToBr w="12700">
+<a:solidFill>
+<a:srgbClr val="000000"/>
+</a:solidFill>
+</a:lnTlToBr>
+@+ 813 12
+<a:t>d2</a:t>
+@+ 870 4
+<a:lnBlToTr w="25400">
+<a:solidFill>
+<a:srgbClr val="FF00FF"/>
+</a:solidFill>
+</a:lnBlToTr>
+@+ 879 12
+<a:t>d3</a:t>
+@+ 892 4
+<a:lnTlToBr w="38100">
+<a:solidFill>
+<a:srgbClr val="00AA00"/>
+</a:solidFill>
+<a:prstDash val="dash"/>
+</a:lnTlToBr>
+<a:lnBlToTr w="6350">
+@+ 762 3
+</a:lnBlToTr>
+<a:solidFill>
+<a:srgbClr val="EEEEEE"/>
+</a:solidFill>
+@+ 830 3
+<a:tr h="762000">
+@+ 238 10
+<a:t>d4</a:t>
+@+ 870 6
+@+ 694 2
+@+ 878 3
+@+ 77 16
+@+ 963 6
+@+ 832 7
+<p:cNvPr id="7" name="t7"/>
+@+ 840 4
+<a:off x="254000" y="3556000"/>
+<a:ext cx="5080000" cy="1524000"/>
+@+ 846 8
+<a:gridCol w="1651000"/>
+<a:gridCol w="1651000"/>
+<a:gridCol w="1778000"/>
+@+ 857 12
+<a:t>L0</a:t>
+@+ 947 4
+<a:lnB w="9525">
+@+ 693 16
+<a:t>M</a:t>
+@+ 1018 4
+<a:lnR w="50800">
+<a:solidFill>
+<a:srgbClr val="0000C0"/>
+@+ 365 4
+<a:srgbClr val="00C000"/>
+</a:solidFill>
+</a:lnT>
+@+ 1027 12
+<a:t>R</a:t>
+@+ 757 6
+<a:srgbClr val="C0C000"/>
+</a:solidFill>
+</a:lnL>
+@+ 687 2
+@+ 876 2
+@+ 1053 3
+@+ 582 12
+<a:t>L1</a:t>
+@+ 1067 4
+<a:lnB w="22225">
+@+ 1023 72
+<a:t>L2</a:t>
+@+ 1145 4
+<a:lnB w="34925">
+@+ 1101 72
+<a:t>L3</a:t>
+@+ 1223 4
+<a:lnB w="47625">
+@+ 1179 61
+@+ 981 4
+</p:spTree>
+</p:cSld>
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels = arcs
+--- !office
+clock 20261225071104
+page 960 540
+s 220 19 220 50 c00000 2
+s 19 50 120 = = 2
+s 20 19 20 51 = 2
+s 19 20 221 20 = 2
+s 540 19 540 50.5 = 2
+s = 50.5 = 80.5 0000ff 1
+s 339 50 440 50 c00000 2
+s 440 = 541 = 0000ff 1
+s = 80 540.5 80 = 1
+s 340 19 340 51 c00000 2
+s 339 20 541 20 = 2
+s 840 19 840 50 = 2
+s 659 80 750 80 = 2
+s 660 19 660 81 = 2
+s 659 20 841 20 = 2
+s 120 149 120 180 = 2
+s = 180 = 210 0000ff 1
+s 20 149 20 241 c00000 2
+s 19 150 121 150 = 2
+s = 240 120 240 = 2
+f 540 150 640 180 eeeeee
+s 340 150 440 180 000000 1 40,50,50,100
+s 440 = 540 = ff00ff 2 40,50,50,-100
+s 540 = 640 = 00aa00 3d 40,50,50,100
+s = = = = 0000ff 0.5 40,50,50,-100
+s 340 180 540 240 c00000 1 40,50,50,100
+s 280 279 280 400 0000c0 4
+s 20 310 150 310 c00000 0.75
+s = 340 = 340 = 1.75
+s = 370 = 370 = 2.75
+s 150 280 278 280 00c000 1
+s 278 = 420 = 000000 2
+s 20 400 150 400 c00000 3.75
+n 1 LiberationSans
+t 35.26 27.22 53.3 12 000000 1 span
+t = 227.23 233.23 = = 1 x
+t 65.26 27.22 33.89 = = 1 a
+t = 127.22 133.89 = = 1 b
+t = 227.23 233.23 = = 1 c
+t 95.26 27.22 33.89 = = 1 d
+t = 127.22 133.89 = = 1 e
+t = 227.23 230.57 = = 1 f
+t 35.26 347.23 373.37 = = 1 span
+t = 547.27 553.27 = = 1 x
+t 65.26 347.23 353.9 = = 1 a
+t = 447.26 453.93 = = 1 b
+t = 547.27 553.27 = = 1 c
+t 95.26 347.23 353.9 = = 1 d
+t = 447.26 453.93 = = 1 e
+t = 547.27 550.61 = = 1 f
+t 35.26 667.27 693.36 = = 1 span
+t = 847.3 853.3 = = 1 x
+t 65.26 = = = = 1 c
+t 95.26 667.27 673.94 = = 1 d
+t = 757.3 763.97 = = 1 e
+t = 847.3 850.64 = = 1 f
+t 165.29 27.22 33.22 = = 1 v
+t = 127.22 133.22 = = 1 y
+t = 227.23 233.23 = = 1 x
+t 195.29 127.22 133.89 = = 1 b
+t = 227.23 233.23 = = 1 c
+t 225.29 127.22 133.89 = = 1 e
+t = 227.23 230.57 = = 1 f
+t 165.29 347.23 360.65 = = 1 d1
+t = 447.26 460.65 = = 1 d2
+t = 547.27 560.66 = = 1 d3
+t 195.29 347.23 360.65 = = 1 d4
+t 295.3 27.22 40.62 12.02 = 1 L0
+t = 157.22 167.24 = = 1 M
+t = 287.23 295.91 = = 1 R
+t 325.32 27.22 40.61 12 = 1 L1
+t = 157.22 167.22 = = 1 M
+t = 287.23 295.89 = = 1 R
+t 355.32 27.22 40.61 = = 1 L2
+@+ 74 2
+t 385.32 27.22 40.61 = = 1 L3
+@+ 77 2
