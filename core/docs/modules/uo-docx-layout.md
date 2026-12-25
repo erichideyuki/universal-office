@@ -4255,7 +4255,9 @@ every cell's text once, on its own shading, inside the page body.
 Not done: the shading of a merged cell in header rows that are themselves cut between two pages is painted whole on the first one.
 
 A cell of hundreds of pages is still quadratic (each page copies the rest of it): 1,000 lines 0.4 s, 12,000 lines on 200 pages about
-6 s.
+6 s. So is a nested table: processor time of 300, 1,200 and 4,800 rows with merges (11, 42 and 166 pages) 0.09, 0.4 and 4.4 s; it
+was 0.09, 0.6 and 26 s while each merge of the rest looked through the whole rest for its text on every page (`nested.rs`
+`Places`).
 
 ## WordCraft study — fields
 
@@ -5293,10 +5295,14 @@ compatibility mode varied; generator and analysis outside git, Word PDFs through
 | the same, any other eastAsia font (35 tried: Calibri, Arial, Cambria, Segoe UI, Georgia, MS Mincho, SimSun, a missing font…), modes 14 and 15 | a break after each (kinsoku as before) | same |
 | modes 11 and 12 | a break after each only when the document's default eastAsia font is an East Asian one (MS Mincho, MS PGothic, Yu Gothic, SimSun, Malgun Gothic); with Calibri, Arial, Times New Roman, a missing font, Arial Unicode MS or only `w:themeFontLang` ja-JP, none — even under an eastAsia MS Mincho run | a break after each |
 | `w:lang w:eastAsia`, `w:hint="eastAsia"` | change nothing above | — |
+| no `w:rPrDefault` (no styles part, no `w:docDefaults`, or one with only `w:pPrDefault`), modes 12, 14 and 15 (2026-12-25, `word/cjkbreak/nd-*`) | Word's own run defaults take its place and make the document an East Asian one: a break after each with kinsoku in mode 12 too, hanging punctuation, and jc=both spreads the characters. A `w:rPrDefault` that is there, also empty, is not that | one word in mode 12, cut anywhere; nothing hung |
+| the word that alone is wider than the line, in the cases of "none" above | cut at the last character that fits, WITHOUT kinsoku (a line may begin with ！) | same |
 
 Where: `para.rs` `push_chars` (`hangul`, `Prep::ideographic_breaks`, `Prep::default_east_asian_font`), the kinsoku pass
-(no break before an ideograph of such a run; the hanging-punctuation break neither). TS parity: `ts_cjk_break_everywhere`
-(`ts_strict`, wasm bit 18). Test: `tests/word_corpus_rules.rs` `cjk_breaks_between_ideographs_but_not_in_every_run`;
+(no break before an ideograph of such a run; the hanging-punctuation break neither); `Prep::word_run_defaults` (the reader's
+`ReadFacts::run_defaults_absent`). TS parity: `ts_cjk_break_everywhere`
+(`ts_strict`, wasm bit 18). Tests: `tests/word_corpus_rules.rs` `cjk_breaks_between_ideographs_but_not_in_every_run`,
+`a_document_without_run_defaults_is_east_asian`;
 `scripts-check` now breaks every CJK line as Word. Corpus: no document changes (993 documents, `report-diff.py`).
 
 ### Segoe UI Symbol's stand-in: Casement Signs (2026-12-14)

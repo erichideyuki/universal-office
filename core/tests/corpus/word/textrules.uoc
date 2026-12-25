@@ -4605,3 +4605,70 @@ l 228.98 = 261.9 = plainfiverunstextoHxgfim
 l 242.42 = 116.86 = refHxg
 l 255.86 = 187.81 = texttextoHxgabfim
 l 269.33 = 116.86 = refHxg
+
+=== tr-cell-nostyle
+--- [Content_Types].xml < @[Content_Types].xml-7
+@@ 6 1
+@@ 8 4
+--- _rels/.rels = @.rels-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="2000"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="2000" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:jc w:val="right"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Liberation Sans" w:hAnsi="Liberation Sans"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">Vers&#227;o</w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+@+ 11 14
+<w:t xml:space="preserve">#{Version} the</w:t>
+@+ 26 18
+<w:t xml:space="preserve">#{Date}</w:t>
+@+ 45 4
+</w:tbl>
+@+ 4 6
+@+ 9 16
+<w:t xml:space="preserve">#{A} the a</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 78 13
+<w:t xml:space="preserve">#{B}</w:t>
+@+ 64 5
+<w:p/>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/_rels/document.xml.rels < @document.xml.rels-9
+@@ 3 4
+--- !office
+look
+page 595.32 841.92
+l 80.16 153.5 184.07 9.96 Versão
+l 101.54 122.3 184.02 = #{Version}the
+l 122.9 151.22 184.27 = #{Date}
+l 144.14 140.66 284.27 = #{A}thea#{B}

@@ -773,6 +773,7 @@ pub fn read_doc_formatting_facts(ctx: &mut ReadCtx<'_>) -> Result<(DocFormatting
     let facts = crate::model::ReadFacts {
         settings_absent: settings.is_none(),
         default_tab_absent: settings.as_ref().is_none_or(|d| d.root().first_child("w:defaultTabStop").is_none()),
+        run_defaults_absent: missing_doc_defaults(styles.as_ref()).0,
         // WordCraft study (page): print settings Word's layout applies
         gutter_at_top: settings.as_ref().is_some_and(|d| d.root().first_child("w:gutterAtTop").is_some_and(on_off_val)),
         book_fold: settings.as_ref().and_then(|d| {

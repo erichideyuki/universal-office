@@ -1506,8 +1506,17 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         Ok(fam == uo_text::case::to_lowercase_str(name) && (self.glyph_id(f, 0x4e00)? != 0 || self.glyph_id(f, 0xac00)? != 0))
     }
 
+    /// The document has no run defaults, so Word takes its own, whose eastAsia font is an East Asian one (record "CJK line
+    /// breaks"; an empty `w:rPrDefault` is not that, and the frozen TS had no such defaults).
+    fn word_run_defaults(&self) -> bool {
+        self.ldoc.view.document().read_facts.run_defaults_absent
+    }
+
     /// `docEastAsiaCjk(ctx)` (para.ts:634).
     fn doc_east_asia_cjk(&mut self) -> LResult<bool> {
+        if !self.cx.opts.ts_kinsoku_lists && self.word_run_defaults() {
+            return Ok(true);
+        }
         let fmt = self.fmt;
         let rf = fmt.styles.doc_defaults.r_pr.as_deref().and_then(|r| r.r_fonts.as_deref());
         let name = word::font_of_slot(rf, FontSlot::EastAsia, &fmt.theme).filter(|n| !n.is_empty());
@@ -1550,7 +1559,11 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
     /// its font-table charset when it has one (Shift-JIS, Hangul, Johab, GB2312, Big5), else its name. Measured in mode 12
     /// ("CJK line breaks"): MS Mincho, MS PGothic, Yu Gothic, SimSun and Malgun Gothic are; Calibri, Arial, Times New
     /// Roman, a missing font and Arial Unicode MS (Han glyphs, Latin charset) are not; the theme language alone is not.
+    /// Word's own defaults, for a document without any, are ([`Self::word_run_defaults`]).
     fn default_east_asian_font(&self) -> bool {
+        if self.word_run_defaults() {
+            return true;
+        }
         let fmt = self.fmt;
         let rf = fmt.styles.doc_defaults.r_pr.as_deref().and_then(|r| r.r_fonts.as_deref());
         let Some(name) = word::font_of_slot(rf, FontSlot::EastAsia, &fmt.theme).filter(|n| !n.is_empty()) else {
@@ -3059,7 +3072,10 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
                 let word_hang = if p.cx.opts.ts_kinsoku_lists || alt_kinsoku {
                     None
                 } else {
-                    kinsoku_lang(rpr).and_then(|l| KINSOKU_HANG.get(l)).map(|s| (*s).to_owned())
+                    let ea = rpr.lang.as_deref().and_then(|l| l.east_asia.as_deref()).unwrap_or("");
+                    // (Korean: the other list, without this mark — `cjkbreak/nd-ko-c12`)
+                    let ko = || starts_ci(ea, "ko").then(|| hang_punct(rpr, false).replace('！', ""));
+                    kinsoku_lang(rpr).and_then(|l| KINSOKU_HANG.get(l)).map(|s| (*s).to_owned()).or_else(ko)
                 };
                 if is_cjk_lang(rpr)
                     && includes(&word_hang.as_deref().map_or_else(|| hang_punct(rpr, alt_kinsoku), str::to_owned), g.ch.as_units())

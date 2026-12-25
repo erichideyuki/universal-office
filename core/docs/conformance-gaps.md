@@ -24,6 +24,8 @@ the line and the `@ why`.
   Word's own dictionary, which is Microsoft's and cannot be copied: wc-hyphen/hw-en-03, wc-hyphword/hw-de-0,
   wc-hyphpara/hp-de-left14z (about 25 documents). In five of some 450 justified lines Word moves the whole word although
   its first piece fits: wc-hyphpara/hp-en-both15.
+- Seen while measuring the documents without run defaults, not in the corpus: a left-aligned line that ends in hanging
+  punctuation is spread to the margin (zh-CN); several punctuation marks in a row, some of them full-width, are set closer in MS Gothic.
 - A line in the middle of more embeddings than Unicode allows (130 controls): bidi/ctl-depth-overflow.
 - 'Segoe UI Baltic' and 'Segoe UI CE' are Segoe UI in Word and in ours, but no open font has its widths, so the documents
   differ except with the installed fonts (UO_CONF_INSTALLED=1): wc-fonts_sys/c2x-segoe_ui_baltic, c2y-segoe_ui_ce (3).

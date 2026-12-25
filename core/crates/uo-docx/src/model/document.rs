@@ -86,6 +86,9 @@ pub struct ReadFacts {
     pub settings_absent: bool,
     /// the settings (part or not) have no `w:defaultTabStop` (Word uses 708 tw, measured; the TS model says 720)
     pub default_tab_absent: bool,
+    /// the styles (part or not) have no `w:rPrDefault`: Word's own defaults take its place, and with them the document is an
+    /// East Asian one (measured; `uo-docx-layout.md` "CJK line breaks")
+    pub run_defaults_absent: bool,
     /// WordCraft study (page): `w:settings/w:gutterAtTop` (Word puts the gutter above the top margin and ignores
     /// mirrorMargins and rtlGutter; measured)
     pub gutter_at_top: bool,

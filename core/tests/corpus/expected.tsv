@@ -391,7 +391,7 @@ word/cellpic	documents=6
 word/cellsp	documents=7
 word/cellsp2	documents=14
 word/cellwrap	documents=26
-word/cjkbreak	documents=29 in-part=29
+word/cjkbreak	documents=37 in-part=37
 word/cjkbreak/c11	starts=174.35 starts-n=2 starts-sum=200
 word/cjkbreak/c12	starts=174.35 starts-n=2 starts-sum=200
 word/cjkbreak/c14	starts=174.35
@@ -680,7 +680,7 @@ word/tdsweep/tds-arb11	leaders=2
 word/tdsweep/tds-cal11	leaders=2
 word/tdsweep2	documents=4
 word/tdsweep3	documents=4
-word/textrules	documents=45
+word/textrules	documents=46
 word/textrules/tr-align-fonts	dy=0.55
 word/textrules/tr-align-sizes	dy=0.34
 word/textrules/tr-align-spaced	dy=21.69 dy-n=6 dy-sum=76.01
