@@ -16,10 +16,10 @@ use uo_opc::xml::Element;
 
 use crate::limits::Limits;
 use crate::timing::{
-    AnimStep, AnimTarget, BookmarkTrigger, ChartTarget, EffectTiming, Iterate, Keyframe, MediaNodeOpts, NodeId, SlideMediaInfo, TavValue,
-    TimeArena, TimeCond, TimeNode, TimingModel, TransitionInfo,
+    AfterEffect, AnimStep, AnimTarget, BookmarkTrigger, ChartTarget, EffectTiming, Iterate, Keyframe, MediaNodeOpts, NodeId,
+    SlideMediaInfo, TavValue, TimeArena, TimeCond, TimeNode, TimingModel, TransitionInfo,
 };
-use crate::timing_eval::{EvalCtx, begin_offset, collect_group, first_target, step_from, whole_shape};
+use crate::timing_eval::{EvalCtx, begin_offset, collect_group, first_target, step_from, waits_for_next, whole_shape};
 
 /// `ResolveColor` (`timing.ts:387`): a DrawingML colour element to `#RRGGBB`.
 pub type ResolveColor<'a> = &'a dyn Fn(Element<'_>) -> Option<CssColor>;
@@ -32,6 +32,8 @@ pub struct TimingInputs<'a> {
     pub color: Option<ResolveColor<'a>>,
     /// `hasBackground(shapes)`; without it the `<p:bldP animBg>` of the file decides.
     pub has_background: Option<&'a dyn Fn(&str) -> bool>,
+    /// `SlidesRules::ts_timing`.
+    pub ts: bool,
 }
 
 /// `unwrapAlternate` (`timing.ts:258`): the child `name`, else inside the first `mc:Choice`/`mc:Fallback`
@@ -201,7 +203,7 @@ fn parse_ctn(tag: &str, c_tn: Element<'_>) -> TimeNode {
             })
             .collect();
         if pts.len() >= 2 {
-            node.ctn_x_mut().tm_filter = Some(pts);
+            node.ctn_x_mut().tm_filter = Some(pts.into());
         }
     }
     if let Some(it) = c_tn.first_child("p:iterate") {
@@ -217,7 +219,61 @@ fn parse_ctn(tag: &str, c_tn: Element<'_>) -> TimeNode {
         }
         node.ctn_x_mut().iterate = Some(iter);
     }
+    if let Some(b) = bounce_of(c_tn, "p14:presetBounceEnd") {
+        node.ctn_x_mut().ending_mut().bounce = Some(b);
+    }
     node
+}
+
+/// The bounce at the end of an effect: the part of its time, inside (0, 1).
+fn bounce_of(el: Element<'_>, name: &str) -> Option<f64> {
+    num(el.attr(name)).map(|v| v / 100_000.0).filter(|v| *v > 0.0 && *v < 1.0)
+}
+
+/// `<p:subTnLst>`: what an effect does to its target afterwards. A sound (`p:audio`) is not one.
+fn after_effect(c_tn: Element<'_>, color: Option<ResolveColor<'_>>) -> Option<AfterEffect> {
+    let list = c_tn.first_child("p:subTnLst")?;
+    list.child_elements().find_map(|el| {
+        let bhvr = el.first_child("p:cBhvr")?;
+        let on_next = bhvr.first_child("p:cTn").and_then(|t| t.attr("masterRel")) == Some("nextClick");
+        let named = |n: &str| {
+            let names = bhvr.first_child("p:attrNameLst");
+            names.is_some_and(|l| l.children_named("p:attrName").any(|a| a.children().filter_map(|c| c.as_text()).collect::<String>() == n))
+        };
+        match el.name() {
+            "p:set" if named("style.visibility") => {
+                let hidden = matches!(read_val(el.first_child("p:to"), color).0, Some(ValKind::Str(s)) if &*s == "hidden");
+                hidden.then_some(AfterEffect { dim: None, on_next })
+            }
+            "p:animClr" if named("ppt_c") => {
+                let to = color_child(el.first_child("p:to"))?;
+                let dim = color?(to).filter(|c| !c.as_str().is_empty())?;
+                Some(AfterEffect { dim: Some(dim), on_next })
+            }
+            _ => None,
+        }
+    })
+}
+
+/// The easing of an effect that bounces belongs to its behaviours: they go past their end and come back, the time does not.
+fn bounce_in_behaviours(arena: &mut TimeArena) {
+    for i in 0..arena.nodes.len() {
+        let x = arena.nodes[i].ctn_x();
+        if x.bounce().is_none() || !is_container(&arena.nodes[i].tag) {
+            continue;
+        }
+        let accel = x.accel;
+        for k in arena.kids(&arena.nodes[i]).to_vec() {
+            if let Some(n) = arena.nodes.get_mut(k.0 as usize)
+                && n.ctn_x().bounce().is_some()
+                && !is_container(&n.tag)
+            {
+                n.ctn_x_mut().accel = accel;
+            }
+        }
+        let x = arena.nodes[i].ctn_x_mut();
+        (x.accel, x.decel, x.ending_mut().bounce) = (None, None, None);
+    }
 }
 
 fn parse_int10(v: Option<&str>, dflt: &str) -> f64 {
@@ -325,6 +381,9 @@ fn parse_leaf(el: Element<'_>, tag: &str, color: Option<ResolveColor<'_>>) -> Op
         let c_bhvr = el.first_child("p:cBhvr")?;
         let c_tn = c_bhvr.first_child("p:cTn")?;
         let mut node = parse_ctn(tag, c_tn);
+        if let Some(b) = bounce_of(el, "p14:bounceEnd").or_else(|| bounce_of(c_tn, "p14:bounceEnd")) {
+            node.ctn_x_mut().ending_mut().bounce = Some(b);
+        }
         node.bhvr_mut().target = parse_target(c_bhvr.first_child("p:tgtEl"));
         if let Some(names) = c_bhvr.first_child("p:attrNameLst") {
             node.bhvr_mut().attr_names = Some(
@@ -494,7 +553,10 @@ fn open_node<'d>(arena: &mut TimeArena, el: Element<'d>, color: Option<ResolveCo
     let tag = local_tag(el);
     if is_container(tag) {
         let Some(c_tn) = el.first_child("p:cTn") else { return Parsed::Nothing };
-        let node = parse_ctn(tag, c_tn);
+        let mut node = parse_ctn(tag, c_tn);
+        if let Some(a) = after_effect(c_tn, color) {
+            node.ctn_x_mut().ending_mut().after = Some(a);
+        }
         let kids_src: Vec<Element<'d>> = c_tn.first_child("p:childTnLst").map(|l| l.child_elements().collect()).unwrap_or_default();
         return match push_node(arena, node, max_nodes) {
             Some(id) => Parsed::Container(id, kids_src),
@@ -559,12 +621,15 @@ pub fn parse_slide_timing(sld: Element<'_>, inp: &TimingInputs<'_>, limits: &Lim
     let timing = unwrap_alternate(sld, "p:timing");
     let tn_lst = timing.and_then(|t| t.first_child("p:tnLst"));
     let root_el = tn_lst.and_then(|l| l.child_elements().next());
-    let mut arena = TimeArena::default();
+    let mut arena = TimeArena { ts: inp.ts, ..TimeArena::default() };
     let root = root_el.and_then(|e| parse_time_tree(&mut arena, e, inp.color, limits));
     let Some(root) = root else {
         model.nodes = arena;
         return model;
     };
+    if !arena.ts {
+        bounce_in_behaviours(&mut arena);
+    }
     // shapes that animate the BACKGROUND with the text (bldLst)
     let mut bg_set: HashSet<String> = HashSet::new();
     if let Some(bld) = timing.and_then(|t| t.first_child("p:bldLst")) {
@@ -680,6 +745,10 @@ pub fn parse_slide_timing(sld: Element<'_>, inp: &TimingInputs<'_>, limits: &Lim
                 }
                 if !cur.is_empty() {
                     steps.push(step_from(&arena, &cur, cur_auto, &ctx));
+                }
+                // what the last effect does "on the next click" is a click of its own (measured: its wait counts too)
+                if steps.last().is_some_and(|s| waits_for_next(&arena, s)) {
+                    steps.push(AnimStep { auto: false, dur_ms: 0.0, has_indefinite: false, effects: Vec::new() });
                 }
             }
             Some("interactiveSeq") => {

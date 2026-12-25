@@ -266,42 +266,40 @@ files/xls/xls1-0058	c.f=4.85 cond=4 values=11.5
 files/xls/xls1-0073	c.f=13.97 values=27.98
 playback/decks	documents=21 in-part=6
 playback/decks/pb-config	seen=1
-playback/decks/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
-playback/decks/pb-entrada	boxes=53 boxes-by=5707.72 parts=56 parts-by=23.92 still=1
+playback/decks/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=6
+playback/decks/pb-entrada	boxes=40 boxes-by=5519.04 parts=51 parts-by=24.01 still=1
 playback/decks/pb-midia	frames=1 moves=1 starts=1 starts-by=1.1
-playback/decks/pb-midia-2	film=103 film-by=317
-playback/decks/pb-saida	boxes=7 boxes-by=152.24
-playback/decks/pb-saida-2	boxes=28 boxes-by=4279.11 parts=23 parts-by=9.65
-playback/decks/pb-tempo	boxes=18 boxes-by=952.66 moves=6 parts=4 parts-by=2.38 seen=1
-playback/decks/pb-tempo-2	boxes=2 boxes-by=37.77 moves=13 parts=41 parts-by=13.16
-playback/decks/pb-texto	ink=130 ink-by=59.63
-playback/decks/pb-texto-2	ink=337 ink-by=130.41 moves=42 still=1
-playback/decks/pb-trajetorias	boxes=176 boxes-by=8110.62 parts=34 parts-by=7.5
-playback/decks/pb-trajetorias-2	boxes=374 boxes-by=10906.38 parts=38 parts-by=5.17
+playback/decks/pb-midia-2	film=4 film-by=20
+playback/decks/pb-saida	boxes=4 boxes-by=58.84
+playback/decks/pb-saida-2	boxes=16 boxes-by=3088.91 parts=3 parts-by=0.34
+playback/decks/pb-tempo	boxes=2 boxes-by=60 moves=6 parts=4 parts-by=2.38 seen=1
+playback/decks/pb-tempo-2	boxes=1 boxes-by=7.77 moves=6 parts=1 parts-by=0.95
+playback/decks/pb-texto	ink=9 ink-by=1.5
+playback/decks/pb-texto-2	ink=221 ink-by=65.47 moves=9 still=1
+playback/decks/pb-trajetorias	boxes=23 boxes-by=5477.03
+playback/decks/pb-trajetorias-2	boxes=29 boxes-by=4989.81 parts=2 parts-by=0.25
 playback/decks/pb-transicoes-dinamicas	seen=1
 playback/decks/pb-transicoes-variantes	seen=1
 playback/decks/pb-transicoes-variantes-3d	seen=3
 playback/decks/showcase_animado	boxes=16 boxes-by=474.6 frames=1 moves=76 parts=220 parts-by=67.71
 playback/ppt	documents=21 in-part=6
 playback/ppt/pb-config	seen=1
-playback/ppt/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
-playback/ppt/pb-entrada	boxes=53 boxes-by=5707.72 parts=56 parts-by=23.92 still=1
+playback/ppt/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=6
+playback/ppt/pb-entrada	boxes=40 boxes-by=5519.04 parts=51 parts-by=24.01 still=1
 playback/ppt/pb-midia	frames=1 moves=2 starts=1 starts-by=1.1
-playback/ppt/pb-midia-2	film=131 film-by=8788
-playback/ppt/pb-saida	boxes=7 boxes-by=152.24
-playback/ppt/pb-saida-2	boxes=28 boxes-by=4279.11 parts=23 parts-by=9.65
-playback/ppt/pb-tempo	boxes=8 boxes-by=111.2 moves=6 parts=3 parts-by=2.11 seen=1
-playback/ppt/pb-tempo-2	boxes=2 boxes-by=37.77 moves=13 parts=41 parts-by=13.16
-playback/ppt/pb-texto	ink=129 ink-by=59.32
-playback/ppt/pb-texto-2	ink=352 ink-by=137.87 moves=42 still=1
-playback/ppt/pb-trajetorias	boxes=176 boxes-by=8110.62 parts=34 parts-by=7.5
-playback/ppt/pb-trajetorias-2	boxes=374 boxes-by=10906.38 parts=38 parts-by=5.17
+playback/ppt/pb-midia-2	film=129 film-by=8523
+playback/ppt/pb-saida	boxes=4 boxes-by=58.84
+playback/ppt/pb-saida-2	boxes=16 boxes-by=3088.91 parts=3 parts-by=0.34
+playback/ppt/pb-tempo	boxes=2 boxes-by=60 moves=6 parts=3 parts-by=2.11 seen=1
+playback/ppt/pb-tempo-2	boxes=1 boxes-by=7.77 moves=6 parts=1 parts-by=0.95
+playback/ppt/pb-texto	ink=8 ink-by=1.19
+playback/ppt/pb-texto-2	ink=236 ink-by=72.93 moves=9 still=1
+playback/ppt/pb-trajetorias	boxes=23 boxes-by=5477.03
+playback/ppt/pb-trajetorias-2	boxes=29 boxes-by=4989.81 parts=2 parts-by=0.25
 playback/ppt/pb-transicoes-variantes	seen=1
 playback/probes	documents=6
-playback/probes/bg-probe	boxes=1 boxes-by=30 frames=3 parts=17 parts-by=14.26 starts=11 starts-by=21
+playback/probes/bg-probe	boxes=1 boxes-by=30 frames=4 parts=24 parts-by=20.02 starts=5 starts-by=10
 playback/probes/calib	frames=1 moves=3 seen=1
-playback/probes/calib-iter	frames=1
-playback/probes/media-probe	frames=1 starts=5 starts-by=4.8
 sheet/edit	documents=34
 sheet/edit/undo-restore	9:A9=2
 sheet/find	documents=12
@@ -637,6 +635,7 @@ word/cellsp2/cs2-200-thick	rules=25.12
 word/cellsp2/cs2f-200-3col	end=1.75 end-n=3 end-sum=5.25 rules=55.13
 word/cellsp2/cs2f-200-3col-thick	end=2.2 end-n=3 end-sum=6.6 rules=91.13
 word/cellwrap	documents=26
+word/cjkbreak	documents=29 in-part=29
 word/colbal	documents=16
 word/colbal3	documents=10
 word/colbreak	documents=34
