@@ -142,7 +142,6 @@ files/ppt/lo-stress-shapes	sp.flipV=1 sp.geom=7.29
 files/revisions	documents=64
 files/revisions/size-font	paragraphs=1.07
 files/sweep	documents=3
-files/sweep/word	html:lab/lab-mention=1 md:lab/lab-mention=1 odt:lab/lab-mention=1
 files/xls	documents=14 in-part=3
 files/xls/b-book	values=2
 files/xls/biff5-gaps	c.fill=1.14
@@ -415,6 +414,7 @@ word/cellpic	documents=6
 word/cellsp	documents=7
 word/cellsp2	documents=14
 word/cellwrap	documents=26
+word/cjkbreak	documents=29 in-part=29
 word/cjkbreak/c11	starts=174.35 starts-n=2 starts-sum=200
 word/cjkbreak/c12	starts=174.35 starts-n=2 starts-sum=200
 word/cjkbreak/c14	starts=174.35

@@ -543,6 +543,12 @@ impl Run {
     pub fn ext_mut(&mut self) -> &mut RunExt {
         self.ext.get_or_insert_with(Box::default)
     }
+
+    /// What a reader sees of the text: the inline of a plugin, whose `text` is the mark of an object, says what its content
+    /// control has in the file.
+    pub fn seen_text(&self) -> &Utf16 {
+        self.ext().and_then(|e| e.custom.as_deref()).map_or(&self.text, |c| &c.fallback_text)
+    }
 }
 
 impl JsValue for Run {

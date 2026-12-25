@@ -201,5 +201,3 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
   Word's ribbon write `w:sz` and `w:szCs` (measured with Grow Font), and so does the engine.
 - Deleting a selection from the middle of a paragraph to the middle of the next one: with another format in each, Word leaves two
   paragraphs when nothing is tracked (measured); the engine joins them, with the format of the last.
-- files/sweep/word on word/lab/lab-mention: HTML, Markdown and `.odt` lose the text of an inline content control written by a
-  plugin of the editor (the `@Ada Lovelace` of a mention).
