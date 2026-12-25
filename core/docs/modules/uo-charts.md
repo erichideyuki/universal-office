@@ -975,7 +975,7 @@ wave 5 used, for the replays only. `asc`, `desc` = ascent and descent of the fon
 | Title | its line has the external leading of the font above it (`ChartHost::line_gap`: Arial 0.033 em, Times 0.042) |
 | Markers | an automatic one has the automatic colour, not that of the line; in a legend 0.6 em at most, in whole points; a label is as much farther from a point as half the marker is larger than one of 5 |
 | Labels of a pie | the box of a label (its text, 3.1 pt at the sides, 1.65 above and below) stays inside the chart (`pie-labels4`) |
-| Dates | the points of a date axis stand on the days, months or years between them (`render/dates.rs`); the built-in date codes follow the locale ("mmm-yy" → "mmm/yy") |
+| Dates | the points of a date axis stand on the days, months or years between them (`render/dates.rs`; not past 20,000 units, nor 1,000,000 points in all its series); the built-in date codes follow the locale ("mmm-yy" → "mmm/yy") |
 | Lines | the first line of the theme for axes and gridlines, three times that for the lines of the series, the first one for the border of markers; no rounding to px on paper. No gridline under the line of the other axis (Excel: only when that one is of categories) |
 | Markers | the size is in pt; automatic: 6 for points, 8.9 in a radar chart (7 in its legend) |
 | Pie labels | in the end of the slice: the box of the text (3.1 and 1.65 around it) 3.6 from the edge; `bestFit`: its far corner 1.2 from the edge; outside: the text turns around the pie. Whole per cents add up to 100. Category and per cent: two lines |

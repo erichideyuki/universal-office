@@ -1045,3 +1045,14 @@ approximation; the digits of a run in Hindi, Bengali, Tamil or Thai are drawn in
 one here; a run marked as Chinese lays Hebrew letters left to right, and one marked as Hebrew the Han right to left (`bidi-language`); text on a path
 (`textArchUp`, `textCircle`...) is outlines here and single letters in PowerPoint's PDF. In a right-to-left paragraph both draw
 "1)" with the mirrored bracket; PowerPoint's PDF also names it so in its text, ours keeps the character of the number.
+
+### What a long or a hostile slide costs (review, 2026-12-25; `uo-pptx/tests/hostile_draw.rs`)
+
+- A line drawn as an area (arrowheads, `cmpd`, a gradient or a pattern on `a:ln`) has 24 points for each curve while the path has at
+  most `MAX_LINE_POINTS` (100,000) together, fewer in longer ones: 200,000 curves with a gradient and `cmpd="tri"` took 3.9 GB, now 0.2.
+- The dashes and the waves of an underline end where a step no longer moves the place (a shape 1.4e21 EMU away: the loop never ended).
+- The points an arrowhead covers, the stops of a gradient at one place, and the letters of `eaVert`/`wordArtVert` are linear.
+- `emit::shape::LastPreset` keeps the preset path evaluated last: the fill, its faces, the outline and the effects of a shape ask for the
+  same one. `text::layout::Families` keeps the font that draws a script in a run: it is asked per letter. The emission of the samples
+  is 0 to 16 % over the one before these rules (it was up to 106 %), the PDF within 6 %.
+- Not changed: a chart of 65,536 points (a `c:ptCount` alone makes one) takes some seconds, as before these rules.
