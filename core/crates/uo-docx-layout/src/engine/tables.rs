@@ -2313,7 +2313,7 @@ impl Engine {
                 }
             }
             acc.sf.merges.append(&mut nested);
-            acc.sf.nest.push(crate::table::NestRow { top: y, row: std::sync::Arc::new(row.clone()), items: ni, lines: nl });
+            acc.sf.nest.push(crate::table::NestRow { top: y, row: std::sync::Arc::new(row.clone()), items: ni.into(), lines: nl.into() });
             *acc.y += row.height;
         }
         // a frame anchored in this table (header/footer): its text goes before the table's first

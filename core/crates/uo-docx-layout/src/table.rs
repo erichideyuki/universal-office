@@ -89,11 +89,11 @@ pub struct NestRow {
     /// shared by the copies of the content (a cell cut by pages copies its rest on each one)
     pub row: Arc<RowLayout>,
     /// the row's item objects (ids of objects of the content's `items`; one that left the content
-    /// stays named, as the TS keeps the object)
-    pub items: Vec<ObjId>,
+    /// stays named, as the TS keeps the object); shared, like the row
+    pub items: Arc<[ObjId]>,
     /// the row's line objects, with their (immutable) ref: the engine reads it even for a line
     /// that left the content (engine.ts:3313)
-    pub lines: Vec<NestLine>,
+    pub lines: Arc<[NestLine]>,
 }
 
 /// A line object of a [`NestRow`].
@@ -393,10 +393,10 @@ fn next_obj(c: &CellContent) -> u32 {
         }
     }
     for n in c.nest.iter().flatten() {
-        for o in &n.items {
+        for o in n.items.iter() {
             m = m.max(o.0);
         }
-        for l in &n.lines {
+        for l in n.lines.iter() {
             m = m.max(l.obj.0);
         }
     }
@@ -576,14 +576,16 @@ fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, a: &mut CellContent, b
         return Ok(());
     }
     if let Some(brk) = &last.row.break_border_items {
+        let mut items = last.items.to_vec();
         for i in 0..brk.len() {
             a.items.push_shifted(brk, i, last.top, 0.0)?;
             let o = fresh(&mut next);
             if let Some(s) = a.items.side.last_mut() {
                 s.obj = Some(o);
             }
-            last.items.push(o);
+            items.push(o);
         }
+        last.items = items.into();
     }
     a.height = jm::max(a.height, end) + last.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.break_w());
     let Some(open) = open_page(cx, &first.row, false)? else { return Ok(()) };
@@ -593,7 +595,7 @@ fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, a: &mut CellContent, b
     let old = std::mem::take(&mut b.items);
     let at = first.top;
     let more = open.height - first.row.height;
-    (first.items, first.lines) = (Vec::new(), Vec::new());
+    let (mut open_items, mut open_lines) = (Vec::new(), Vec::new());
     for src in [&open.items, &open.border_items] {
         for i in 0..src.len() {
             b.items.push_shifted(src, i, at, 0.0)?;
@@ -601,7 +603,7 @@ fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, a: &mut CellContent, b
             if let Some(s) = b.items.side.last_mut() {
                 s.obj = Some(o);
             }
-            first.items.push(o);
+            open_items.push(o);
         }
     }
     for i in 0..old.len() {
@@ -612,12 +614,12 @@ fn cut_between_rows(cx: &mut Cx<'_, '_>, c: &CellContent, a: &mut CellContent, b
     let mut lines = Vec::with_capacity(b.lines.len());
     for l in &open.lines {
         let o = fresh(&mut next);
-        first.lines.push(NestLine { obj: o, at: l.at.clone() });
+        open_lines.push(NestLine { obj: o, at: l.at.clone() });
         lines.push(PassLine { obj: Some(o), ..l.shifted(at) });
     }
     lines.extend(b.lines.iter().filter(|l| !l.obj.is_some_and(|o| own_lines.contains(&o))).map(|l| moved_line(l, more)));
     b.lines = lines;
-    first.row = Arc::new(open);
+    (first.row, first.items, first.lines) = (Arc::new(open), open_items.into(), open_lines.into());
     b.height += more;
     for n in nb.iter_mut().skip(1) {
         n.top += more;
@@ -707,8 +709,8 @@ fn split_at_nest(c: &CellContent, k: usize, p0: RowLayout, p1: RowLayout) -> LRe
     let after: Vec<NestRow> =
         c.nest.iter().flatten().filter(|n| n.top >= end - 0.5).map(|n| NestRow { top: n.top + dy, ..n.clone() }).collect();
     let mut nest_a = before;
-    nest_a.push(NestRow { top: nr.top, row: Arc::new(p0.clone()), items: p0_ids, lines: p0_lines });
-    let mut nest_b = vec![NestRow { top: 0.0, row: Arc::new(p1.clone()), items: p1_ids, lines: p1_lines }];
+    nest_a.push(NestRow { top: nr.top, row: Arc::new(p0.clone()), items: p0_ids.into(), lines: p0_lines.into() });
+    let mut nest_b = vec![NestRow { top: 0.0, row: Arc::new(p1.clone()), items: p1_ids.into(), lines: p1_lines.into() }];
     nest_b.extend(after);
     // (the borders that close the row take room too)
     let close = nr.row.rc.as_ref().map_or(0.0, |(rc, _)| rc.break_w());
@@ -731,56 +733,42 @@ fn split_at_nest(c: &CellContent, k: usize, p0: RowLayout, p1: RowLayout) -> LRe
     Ok((a, b))
 }
 
-/// One segment of a TS ref string (`ref.split('/')`): the story prefix of a non-body ref, then the
-/// path numbers (their letters `b`/`r`/`c` follow from the position).
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-enum Seg {
-    Story(LineStory),
-    N(u32),
-}
-
-fn segs(at: &LineRef) -> Vec<Seg> {
-    let mut v = Vec::with_capacity(at.path.0.len() + 1);
-    if at.story != LineStory::Body {
-        v.push(Seg::Story(at.story));
-    }
-    v.extend(at.path.0.iter().map(|&n| Seg::N(n)));
-    v
-}
-
 /// `nestedRowCut(c, cut)` (table.ts:198): a nested row crossed by the cut where a cell (with text)
 /// keeps no line above goes down whole, as in the body (oracle nestwidow).
 fn nested_row_cut(c: &CellContent, mut cut: f64) -> f64 {
-    let depth = |l: &PassLine| l.at.path.0.len() + usize::from(l.at.story != LineStory::Body);
+    // the segments of the TS ref string (`ref.split('/')`): the story prefix of a non-body ref, then the path numbers
+    type Key<'a> = (LineStory, &'a [u32]);
+    let prefix = |l: &PassLine| usize::from(l.at.story != LineStory::Body);
+    let depth = |l: &PassLine| l.at.path.0.len() + prefix(l);
     let (low, high) = c.lines.iter().map(depth).fold((usize::MAX, 0), |(a, b), n| (a.min(n), b.max(n)));
     // (no line, or none in a nested table)
     if high < low.saturating_add(3) {
         return cut;
     }
-    let all: Vec<Vec<Seg>> = c.lines.iter().map(|l| segs(&l.at)).collect();
-    let base = all.iter().map(Vec::len).min().unwrap_or(0) as f64 - 1.0;
-    let mut rows: IndexMap<Vec<Seg>, Vec<usize>> = IndexMap::new();
-    for (i, s) in all.iter().enumerate() {
-        if (s.len() as f64) < base + 4.0 {
-            continue;
+    fn first<'a>(l: &'a PassLine, n: usize, prefix: usize) -> Key<'a> {
+        (l.at.story, l.at.path.0.get(..n.saturating_sub(prefix)).unwrap_or(&l.at.path.0))
+    }
+    // (row and cell of the table in the cell: with `base = low - 1`, the first `base + 2` and `base + 3` segments)
+    let row = |l: &'_ PassLine| depth(l) >= low + 3;
+    // the rows with a line above the cut (the others are not asked: most of a cell of many pages is below)
+    let begun: FxHashSet<Key<'_>> = c.lines.iter().filter(|l| l.y < cut && row(l)).map(|l| first(l, low + 1, prefix(l))).collect();
+    let mut rows: IndexMap<Key<'_>, Vec<&PassLine>, rustc_hash::FxBuildHasher> = IndexMap::default();
+    for l in c.lines.iter().filter(|l| row(l)) {
+        let of = first(l, low + 1, prefix(l));
+        if begun.contains(&of) {
+            rows.entry(of).or_default().push(l);
         }
-        let k = s.get(..rel(base + 2.0, s.len())).unwrap_or(&[]).to_vec();
-        rows.entry(k).or_default().push(i);
     }
     for ls in rows.values() {
-        let line = |i: usize| c.lines.get(i);
-        let above: Vec<usize> = ls.iter().copied().filter(|&i| line(i).is_some_and(|l| l.y < cut)).collect();
+        let above: Vec<&PassLine> = ls.iter().copied().filter(|l| l.y < cut).collect();
         if above.is_empty() || above.len() == ls.len() {
             continue;
         }
-        let cells: IndexSet<&[Seg]> =
-            ls.iter().filter_map(|&i| all.get(i).map(|s| s.get(..rel(base + 3.0, s.len())).unwrap_or(&[]))).collect();
-        // `l.ref.startsWith(ck + '/')`: a longer ref with these first segments
-        let starts = |i: usize, ck: &[Seg]| all.get(i).is_some_and(|s| s.len() > ck.len() && s.starts_with(ck));
-        if !cells.iter().any(|ck| !above.iter().any(|&i| starts(i, ck))) {
+        let cells: IndexSet<Key<'_>> = ls.iter().map(|l| first(l, low + 2, prefix(l))).collect();
+        if !cells.iter().any(|ck| !above.iter().any(|l| first(l, low + 2, prefix(l)) == *ck)) {
             continue;
         }
-        let ys: Vec<f64> = ls.iter().filter_map(|&i| line(i).map(|l| l.y)).collect();
+        let ys: Vec<f64> = ls.iter().map(|l| l.y).collect();
         let top = jm::min_n(&ys);
         let mut prev = 0.0;
         for l in &c.lines {

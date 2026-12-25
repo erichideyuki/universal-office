@@ -98,12 +98,15 @@ pub(super) fn split(
     let mut rest: Vec<(usize, NestText, CellContent)> = Vec::new();
     let mut grow: Vec<(usize, f64)> = Vec::new();
     let mut whole: Vec<(usize, &NestMerge)> = Vec::new();
+    // (once for the merges of the whole table: they may be thousands)
+    let places = Places::of(c);
+    let (mut next_a, mut next_b) = (next_obj(&a), next_obj(&b));
     for m in merges {
         if m.first >= na || m.last < from {
             // whole on one side: its text goes with its first row
             if m.last < from {
-                let text = m.text.as_ref().map(|t| move_text(&mut a, c, t, 0.0)).transpose()?;
-                ma.push(NestMerge { fill: own_fill(&mut a, c, m, 0.0)?, text, ..m.clone() });
+                let text = m.text.as_ref().map(|t| move_text((&mut a, &mut next_a), (c, &places), t, 0.0)).transpose()?;
+                ma.push(NestMerge { fill: own_fill((&mut a, &mut next_a), c, m, 0.0)?, text, ..m.clone() });
             } else {
                 // (below, when its rows have their heights)
                 whole.push((mb.len(), m));
@@ -143,7 +146,7 @@ pub(super) fn split(
                 let (at, ix) = match kept {
                     Some((ix, _)) => (m.fill, Some(ix)),
                     None => {
-                        let o = first_item(&mut a, &one_item(&old))?;
+                        let o = first_item((&mut a, &mut next_a), &one_item(&old))?;
                         (Some(NestFill::Item(o)), Some(0))
                     }
                 };
@@ -156,13 +159,13 @@ pub(super) fn split(
         };
         let fill_a = new_fill.as_ref().and_then(|f| f.0);
         let text = match text_a {
-            Some((t, y, free)) => Some(put_text(&mut a, t, y, free)?),
+            Some((t, y, free)) => Some(put_text((&mut a, &mut next_a), t, y, free)?),
             None => None,
         };
         ma.push(NestMerge { first: m.first, last: na.saturating_sub(1), fill: fill_a, text });
         // (its height, when the rows below have theirs)
         let below = match new_fill {
-            Some((_, it)) => Some(NestFill::Item(first_item(&mut b, &one_item(&it))?)),
+            Some((_, it)) => Some(NestFill::Item(first_item((&mut b, &mut next_b), &one_item(&it))?)),
             None => None,
         };
         mb.push(NestMerge { first: 0, last: last_b, fill: below, text: None });
@@ -180,7 +183,7 @@ pub(super) fn split(
         }
         let Some(row) = b.nest.as_ref().and_then(|n| n.get(k)).map(|n| (*n.row).clone()) else { continue };
         if let Some(r) = grow_row(cx, &row, by - moved)? {
-            replace_row(&mut b, k, r)?;
+            replace_row((&mut b, &mut next_b), k, r)?;
             for m in mb.iter().filter(|m| m.first <= k && k <= m.last && matches!(m.fill, Some(NestFill::Row(_)))) {
                 if let Some((ix, _)) = fill_item(&b, m)
                     && let Some(Item::Rect { h, .. }) = b.items.list.items.get_mut(ix)
@@ -195,8 +198,8 @@ pub(super) fn split(
         let new = mb.get(k).and_then(|m| b.nest.as_ref()?.get(m.first)).map(|n| n.top + placed_band(&n.row));
         if let (Some(old), Some(new)) = (nest.get(m.first), new) {
             let dy = new - (old.top + placed_band(&old.row));
-            let text = m.text.as_ref().map(|t| move_text(&mut b, c, t, dy)).transpose()?;
-            let fill = own_fill(&mut b, c, m, dy)?;
+            let text = m.text.as_ref().map(|t| move_text((&mut b, &mut next_b), (c, &places), t, dy)).transpose()?;
+            let fill = own_fill((&mut b, &mut next_b), c, m, dy)?;
             if let Some(m) = mb.get_mut(k) {
                 (m.fill, m.text) = (fill, text);
             }
@@ -212,7 +215,7 @@ pub(super) fn split(
         let free = jm::max(0.0, y1 - y0 - t.mar_t - below.height);
         let t = NestText { content: Arc::new(below), items: Vec::new(), lines: Vec::new(), ..t };
         let y = y0 + t.mar_t;
-        let t = put_text(&mut b, t, y, free)?;
+        let t = put_text((&mut b, &mut next_b), t, y, free)?;
         if let Some(m) = mb.get_mut(k) {
             m.text = Some(t);
         }
@@ -240,7 +243,17 @@ fn without_text(c: &CellContent, merges: &[NestMerge]) -> LResult<CellContent> {
     });
     let items: rustc_hash::FxHashSet<ObjId> = texts().flat_map(|t| t.items.iter().copied()).chain(fills).collect();
     let lines: rustc_hash::FxHashSet<ObjId> = texts().flat_map(|t| t.lines.iter().copied()).collect();
-    let mut out = CellContent { items: PassItems::new(), lines: Vec::new(), merges: None, ..c.clone() };
+    // (its objects are copied once, below)
+    let mut out = CellContent {
+        height: c.height,
+        keep_next: c.keep_next,
+        first_keep_next: c.first_keep_next,
+        paras: c.paras.clone(),
+        nest: c.nest.clone(),
+        align_h: c.align_h,
+        shape: c.shape,
+        ..CellContent::default()
+    };
     for i in 0..c.items.len() {
         if !c.items.side.get(i).and_then(|s| s.obj).is_some_and(|o| items.contains(&o)) {
             out.items.push_same(&c.items, i)?;
@@ -251,7 +264,7 @@ fn without_text(c: &CellContent, merges: &[NestMerge]) -> LResult<CellContent> {
 }
 
 /// The background of the merge `m` of `src`, which is whole in `to`: an item of the content goes with it, `dy` lower.
-fn own_fill(to: &mut CellContent, src: &CellContent, m: &NestMerge, dy: f64) -> LResult<Option<NestFill>> {
+fn own_fill(to: (&mut CellContent, &mut u32), src: &CellContent, m: &NestMerge, dy: f64) -> LResult<Option<NestFill>> {
     let (Some(NestFill::Item(_)), Some((ix, _))) = (m.fill, fill_item(src, m)) else { return Ok(m.fill) };
     let mut one = PassItems::new();
     super::push_moved(&mut one, &src.items, ix, dy)?;
@@ -273,25 +286,45 @@ fn fill_item(a: &CellContent, m: &NestMerge) -> Option<(usize, Item)> {
     Some((ix, a.items.list.items.get(ix)?.clone()))
 }
 
-/// The objects of the text `t` of `src` go to `to`, `dy` lower; answers it with their names there (the ones they had may be
-/// others' by now).
-fn move_text(to: &mut CellContent, src: &CellContent, t: &NestText, dy: f64) -> LResult<NestText> {
-    let mut next = next_obj(to);
-    let mut out = NestText { items: Vec::with_capacity(t.items.len()), lines: Vec::with_capacity(t.lines.len()), ..t.clone() };
-    let items: rustc_hash::FxHashSet<ObjId> = t.items.iter().copied().collect();
-    for i in 0..src.items.len() {
-        if src.items.side.get(i).and_then(|s| s.obj).is_some_and(|o| items.contains(&o)) {
-            to.items.push_shifted(&src.items, i, dy, 0.0)?;
-            let o = fresh(&mut next);
-            if let Some(s) = to.items.side.last_mut() {
-                s.obj = Some(o);
-            }
-            out.items.push(o);
-        }
+/// Where the objects of a content are, by their names.
+struct Places {
+    items: Vec<(ObjId, usize)>,
+    lines: Vec<(ObjId, usize)>,
+}
+
+impl Places {
+    fn of(c: &CellContent) -> Places {
+        let mut items: Vec<_> = c.items.side.iter().enumerate().filter_map(|(i, s)| Some((s.obj?, i))).collect();
+        let mut lines: Vec<_> = c.lines.iter().enumerate().filter_map(|(i, l)| Some((l.obj?, i))).collect();
+        items.sort_unstable();
+        lines.sort_unstable();
+        Places { items, lines }
     }
-    let lines: rustc_hash::FxHashSet<ObjId> = t.lines.iter().copied().collect();
-    for l in src.lines.iter().filter(|l| l.obj.is_some_and(|o| lines.contains(&o))) {
-        let o = fresh(&mut next);
+
+    /// The places of `names` in `all`, from the first one.
+    fn find(all: &[(ObjId, usize)], names: &[ObjId]) -> Vec<usize> {
+        let of = |o: ObjId| all.get(all.partition_point(|p| p.0 < o)..).unwrap_or(&[]).iter().take_while(move |p| p.0 == o).map(|p| p.1);
+        let mut at: Vec<usize> = names.iter().flat_map(|&o| of(o)).collect();
+        at.sort_unstable();
+        at.dedup();
+        at
+    }
+}
+
+/// The objects of the text `t` of `src` go to `to`, `dy` lower; answers it with their names there (the ones they had may be
+/// others' by now). `next`: the first name that is free in `to`.
+fn move_text((to, next): (&mut CellContent, &mut u32), (src, places): (&CellContent, &Places), t: &NestText, dy: f64) -> LResult<NestText> {
+    let mut out = NestText { items: Vec::with_capacity(t.items.len()), lines: Vec::with_capacity(t.lines.len()), ..t.clone() };
+    for i in Places::find(&places.items, &t.items) {
+        to.items.push_shifted(&src.items, i, dy, 0.0)?;
+        let o = fresh(next);
+        if let Some(s) = to.items.side.last_mut() {
+            s.obj = Some(o);
+        }
+        out.items.push(o);
+    }
+    for l in Places::find(&places.lines, &t.lines).into_iter().filter_map(|i| src.lines.get(i)) {
+        let o = fresh(next);
         to.lines.push(PassLine { obj: Some(o), ..l.shifted(dy) });
         out.lines.push(o);
     }
@@ -299,8 +332,7 @@ fn move_text(to: &mut CellContent, src: &CellContent, t: &NestText, dy: f64) -> 
 }
 
 /// Paints the text `t` at `y` with `free` room under it; answers it with its objects.
-fn put_text(to: &mut CellContent, mut t: NestText, y: f64, free: f64) -> LResult<NestText> {
-    let mut next = next_obj(to);
+fn put_text((to, next): (&mut CellContent, &mut u32), mut t: NestText, y: f64, free: f64) -> LResult<NestText> {
     let y = y + match t.v_align.as_deref() {
         Some("center") => free / 2.0,
         Some("bottom") => free,
@@ -309,14 +341,14 @@ fn put_text(to: &mut CellContent, mut t: NestText, y: f64, free: f64) -> LResult
     let content = Arc::clone(&t.content);
     for i in 0..content.items.len() {
         to.items.push_shifted(&content.items, i, y, 0.0)?;
-        let o = fresh(&mut next);
+        let o = fresh(next);
         if let Some(s) = to.items.side.last_mut() {
             s.obj = Some(o);
         }
         t.items.push(o);
     }
     for l in &content.lines {
-        let o = fresh(&mut next);
+        let o = fresh(next);
         to.lines.push(PassLine { obj: Some(o), ..l.shifted(y) });
         t.lines.push(o);
     }
@@ -331,8 +363,8 @@ fn one_item(it: &Item) -> PassItems {
 }
 
 /// Puts the item of `one` before those of the content.
-fn first_item(to: &mut CellContent, one: &PassItems) -> LResult<ObjId> {
-    let o = fresh(&mut next_obj(to));
+fn first_item((to, next): (&mut CellContent, &mut u32), one: &PassItems) -> LResult<ObjId> {
+    let o = fresh(next);
     let mut items = PassItems::new();
     items.push_same(one, 0)?;
     if let Some(s) = items.side.last_mut() {
@@ -346,13 +378,12 @@ fn first_item(to: &mut CellContent, one: &PassItems) -> LResult<ObjId> {
 }
 
 /// The nested row `k` as `row`: what is under it moves by what its height changes.
-fn replace_row(c: &mut CellContent, k: usize, row: RowLayout) -> LResult<()> {
-    let mut next = next_obj(c);
+fn replace_row((c, next): (&mut CellContent, &mut u32), k: usize, row: RowLayout) -> LResult<()> {
     let Some(old) = c.nest.as_ref().and_then(|n| n.get(k)).cloned() else { return Ok(()) };
     let (end, more) = (old.top + old.row.height, row.height - old.row.height);
     let own: rustc_hash::FxHashSet<ObjId> = old.items.iter().copied().chain(old.lines.iter().map(|l| l.obj)).collect();
     let mut items = PassItems::new();
-    let (mut ids, mut lines) = (Vec::new(), Vec::with_capacity(old.lines.len()));
+    let mut ids = Vec::new();
     let mut put = |items: &mut PassItems, next: &mut u32| -> LResult<()> {
         for src in [&row.items, &row.border_items] {
             for i in 0..src.len() {
@@ -370,7 +401,7 @@ fn replace_row(c: &mut CellContent, k: usize, row: RowLayout) -> LResult<()> {
     for i in 0..c.items.len() {
         if c.items.side.get(i).and_then(|s| s.obj).is_some_and(|o| own.contains(&o)) {
             if !placed {
-                put(&mut items, &mut next)?;
+                put(&mut items, next)?;
                 placed = true;
             }
             continue;
@@ -379,21 +410,19 @@ fn replace_row(c: &mut CellContent, k: usize, row: RowLayout) -> LResult<()> {
         super::push_moved(&mut items, &c.items, i, if below { more } else { 0.0 })?;
     }
     if !placed {
-        put(&mut items, &mut next)?;
+        put(&mut items, next)?;
     }
     c.items = items;
-    // (its lines stay where they are)
-    for l in &old.lines {
-        lines.push(l.clone());
-    }
     for l in &mut c.lines {
         if l.y >= end - 0.5 && !l.obj.is_some_and(|o| own.contains(&o)) {
             *l = super::moved_line(l, more);
         }
     }
+    // (its lines stay where they are)
+    let new = NestRow { top: old.top, row: Arc::new(row), items: ids.into(), lines: old.lines };
     for (i, n) in c.nest.iter_mut().flatten().enumerate() {
         if i == k {
-            *n = NestRow { top: old.top, row: Arc::new(row.clone()), items: std::mem::take(&mut ids), lines: std::mem::take(&mut lines) };
+            *n = new.clone();
         } else if n.top >= end - 0.5 {
             n.top += more;
         }
