@@ -1806,7 +1806,7 @@ fn pictured_text_box(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, c_nv_pr: &str, 
         .flat_map(|t| &t.children)
         .filter_map(|x| if let XNode::Text(s) = x { Some(s.as_str()) } else { None })
         .collect();
-    if !text.chars().any(|c| c != '_' && !c.is_whitespace()) {
+    if !text.chars().any(|c| c != '_' && !uo_jsnum::text::is_js_space(c)) {
         return None;
     }
     let parts: String = root.child_elements(None).filter(|c| c.name != "p:nvSpPr").map(serialize_xml).collect();
