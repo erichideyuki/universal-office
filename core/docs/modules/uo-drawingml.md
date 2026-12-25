@@ -294,7 +294,7 @@ A11/G9/G10). No handles cross in this module.
 | `palette` (HSL) | own port | different operation order, platform `powf` |
 | `base64` | not needed | tables generated at build time |
 | `libm` 0.2.16 / Rust std math | **never directly** | 400k-sample probe vs Node 24 (V8 13.6): libm differs on sin (3,623), cos (3,633), log (732), pow (25k–39k), hypot (143k); std on Windows differs everywhere and differs from wasm — all through `uo-jsnum` (G1, G2) |
-| `std::collections::HashMap` | use | `Guides`; no iteration exposed |
+| `rustc_hash::FxHashMap` | use | `Guides` (std's `HashMap` until 2026-12-25: its hash was most of the time of a preset); no iteration exposed; a file's own names are at most 2 × `max_custom_guides` |
 
 ## JS semantics: rules and traps (for the stage-3 port and the verifiers)
 

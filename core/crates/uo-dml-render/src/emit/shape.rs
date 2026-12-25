@@ -2,6 +2,7 @@
 //! geometry paths (`render.ts` 324-1553 minus the pixel-reading `applyBevel`, which is an `Effect` the shell runs).
 
 use std::f64::consts::PI;
+use std::rc::Rc;
 
 use uo_drawingml::{PathSeg, PresetPath, Pt, light_at, light_table};
 use uo_jsnum::conv::truthy;
@@ -90,16 +91,54 @@ fn rule_of(even_odd: bool) -> Option<FillRule> {
     if even_odd { Some(FillRule::EvenOdd) } else { None }
 }
 
-/// The path of the shape's preset, in a box at the origin (`ts`: as 0.9 drew it).
-fn preset_of(sh: &Shape, w: f64, h: f64, ts: bool) -> PresetPath {
-    let names = names_of(sh);
-    let path = if ts { uo_drawingml::preset_path } else { uo_drawingml::office_preset_path };
-    path(sh.geom.as_deref(), w, h, sh.x().adj.as_deref(), names.as_deref())
+/// The last preset drawn: the fill, its faces, the outline and the effects of a shape all ask for the same one.
+#[derive(Default)]
+pub struct LastPreset(Option<(PresetKey, Rc<PresetPath>)>);
+
+#[derive(PartialEq)]
+struct PresetKey {
+    geom: Box<str>,
+    size: [u64; 2],
+    adj: Option<Box<[f64]>>,
+    names: Option<Box<[Box<str>]>>,
+    ts: bool,
+}
+
+impl LastPreset {
+    /// The path of the shape's preset, in a box at the origin (`ts`: as 0.9 drew it).
+    fn of(&mut self, sh: &Shape, w: f64, h: f64, ts: bool) -> Rc<PresetPath> {
+        let geom = sh.geom.as_deref().unwrap_or("");
+        let size = [w.to_bits(), h.to_bits()];
+        let x = sh.x();
+        if let Some((k, p)) = &self.0
+            && (&*k.geom, k.size, &k.adj, &k.names, k.ts) == (geom, size, &x.adj, &x.adj_names, ts)
+        {
+            return Rc::clone(p);
+        }
+        let names = names_of(sh);
+        let path = if ts { uo_drawingml::preset_path } else { uo_drawingml::office_preset_path };
+        let p = Rc::new(path(sh.geom.as_deref(), w, h, x.adj.as_deref(), names.as_deref()));
+        if matches!(&*p, PresetPath::Path(_)) {
+            let key = PresetKey { geom: geom.into(), size, adj: x.adj.clone(), names: x.adj_names.clone(), ts };
+            self.0 = Some((key, Rc::clone(&p)));
+        }
+        p
+    }
 }
 
 /// The operations of `shapePath` and the fill rule (the `beginPath` is the caller's).
 /// `ts`: the drawings of 0.9 (`SlidesRules::ts_presets`).
-pub fn shape_ops(sh: &Shape, x: f64, y: f64, w: f64, h: f64, mode: Option<Mode>, ts: bool) -> (Vec<PathOp>, Option<FillRule>) {
+#[allow(clippy::too_many_arguments)]
+pub fn shape_ops(
+    last: &mut LastPreset,
+    sh: &Shape,
+    x: f64,
+    y: f64,
+    w: f64,
+    h: f64,
+    mode: Option<Mode>,
+    ts: bool,
+) -> (Vec<PathOp>, Option<FillRule>) {
     let mut ops = Vec::new();
     if let Some(cg) = sh.cust_geom.as_deref() {
         let sx = w / cg.w;
@@ -115,8 +154,8 @@ pub fn shape_ops(sh: &Shape, x: f64, y: f64, w: f64, h: f64, mode: Option<Mode>,
         let one = cg.subs.iter().enumerate().filter(|(i, _)| keep(*i)).count() == 1;
         return (ops, rule_of(one && !ts));
     }
-    let p = preset_of(sh, w, h, ts);
-    match p {
+    let p = last.of(sh, w, h, ts);
+    match &*p {
         PresetPath::Path(ps) => {
             let keep = |i: usize| -> bool {
                 match mode {
@@ -135,7 +174,7 @@ pub fn shape_ops(sh: &Shape, x: f64, y: f64, w: f64, h: f64, mode: Option<Mode>,
             (ops, None)
         }
         PresetPath::RoundRect { r } => {
-            round_rect(&mut ops, x, y, w, h, r);
+            round_rect(&mut ops, x, y, w, h, *r);
             (ops, None)
         }
         PresetPath::Poly(pts) => {
@@ -173,7 +212,7 @@ pub fn shape_path(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, m
     if !append {
         cx.begin_path();
     }
-    let (ops, rule) = shape_ops(sh, x, y, w, h, mode, cx.env.rules.ts_presets);
+    let (ops, rule) = shape_ops(&mut cx.last_preset, sh, x, y, w, h, mode, cx.env.rules.ts_presets);
     cx.path(ops);
     rule
 }
@@ -379,15 +418,15 @@ fn segs_to(out: &mut Vec<Poly>, subs: &[&[PathSeg]], ox: f64, oy: f64, sx: f64, 
 }
 
 /// `outlinePolys`: the geometry's outline flattened to polygons in the box's coordinates.
-fn outline_polys(sh: &Shape, x: f64, y: f64, w: f64, h: f64, ts: bool) -> Vec<Poly> {
+fn outline_polys(last: &mut LastPreset, sh: &Shape, x: f64, y: f64, w: f64, h: f64, ts: bool) -> Vec<Poly> {
     let mut out: Vec<Poly> = Vec::new();
     if let Some(cg) = sh.cust_geom.as_deref() {
         let subs: Vec<&[PathSeg]> = cg.subs.iter().collect();
         segs_to(&mut out, &subs, x, y, w / cg.w, h / cg.h);
         return out;
     }
-    let p = preset_of(sh, w, h, ts);
-    match p {
+    let p = last.of(sh, w, h, ts);
+    match &*p {
         PresetPath::Path(ps) => {
             let all: Vec<&[PathSeg]> = ps.subs.iter().collect();
             let subs: Vec<&[PathSeg]> = if ps.even_odd && ts {
@@ -411,7 +450,7 @@ fn outline_polys(sh: &Shape, x: f64, y: f64, w: f64, h: f64, ts: bool) -> Vec<Po
             out.push(poly);
         }
         PresetPath::RoundRect { r } => {
-            let r = math::min(math::min(r, w / 2.0), h / 2.0);
+            let r = math::min(math::min(*r, w / 2.0), h / 2.0);
             let mut poly = Vec::new();
             for (cx, cy, a0) in [(x + w - r, y + r, -90.0), (x + w - r, y + h - r, 0.0), (x + r, y + h - r, 90.0), (x + r, y + r, 180.0)] {
                 for i in 0..=6 {
@@ -480,7 +519,7 @@ fn paint_extrusion(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, 
         uo_drawingml::srgb_lin_f32(u8::try_from((base >> 8) & 255).unwrap_or(0)),
         uo_drawingml::srgb_lin_f32(u8::try_from(base & 255).unwrap_or(0)),
     ];
-    for poly in outline_polys(sh, x, y, w, h, cx.env.rules.ts_presets) {
+    for poly in outline_polys(&mut cx.last_preset, sh, x, y, w, h, cx.env.rules.ts_presets) {
         let mut area = 0.0;
         for i in 0..poly.len() {
             let a = poly[i];
@@ -766,6 +805,9 @@ fn outline(out: &mut Vec<PathOp>, pts: &[[f64; 2]], lw: f64) {
     polygon(out, &left);
 }
 
+/// A line of more curves than this many points allow has fewer in each: its area is as many times larger, whatever a file has.
+const MAX_LINE_POINTS: usize = 100_000;
+
 /// The only open line of a path, as points; `None` when it has another part or is closed.
 fn open_line(ops: &[PathOp]) -> Option<Vec<[f64; 2]>> {
     let mut pts: Vec<[f64; 2]> = Vec::new();
@@ -775,14 +817,15 @@ fn open_line(ops: &[PathOp]) -> Option<Vec<[f64; 2]>> {
         }
     };
     let mut at = [0.0, 0.0];
+    let steps = u32::try_from((MAX_LINE_POINTS / ops.len().max(1)).clamp(1, 24)).unwrap_or(1);
     for (i, op) in ops.iter().enumerate() {
         match op {
             PathOp::MoveTo(p) if i == 0 => at = [p.x, p.y],
             PathOp::LineTo(p) => at = [p.x, p.y],
             PathOp::BezierTo(c) => {
                 let p0 = at;
-                for k in 1..=24 {
-                    let t = f64::from(k) / 24.0;
+                for k in 1..=steps {
+                    let t = f64::from(k) / f64::from(steps);
                     let m = 1.0 - t;
                     let (a, b, c2, d) = (m * m * m, 3.0 * t * m * m, 3.0 * t * t * m, t * t * t);
                     add([a * p0[0] + b * c.x1 + c2 * c.x2 + d * c.x, a * p0[1] + b * c.y1 + c2 * c.y2 + d * c.y]);
@@ -791,16 +834,16 @@ fn open_line(ops: &[PathOp]) -> Option<Vec<[f64; 2]>> {
             }
             PathOp::QuadTo(q) => {
                 let p0 = at;
-                for k in 1..=24 {
-                    let t = f64::from(k) / 24.0;
+                for k in 1..=steps {
+                    let t = f64::from(k) / f64::from(steps);
                     let m = 1.0 - t;
                     add([m * m * p0[0] + 2.0 * t * m * q.x1 + t * t * q.x, m * m * p0[1] + 2.0 * t * m * q.y1 + t * t * q.y]);
                 }
                 at = [q.x, q.y];
             }
             PathOp::Ellipse(e) if e.rot == 0.0 => {
-                for k in 0..=48 {
-                    let a = e.a0 + (e.a1 - e.a0) * f64::from(k) / 48.0;
+                for k in 0..=2 * steps {
+                    let a = e.a0 + (e.a1 - e.a0) * f64::from(k) / f64::from(2 * steps);
                     at = [e.x + e.rx * math::cos(a), e.y + e.ry * math::sin(a)];
                     add(at);
                 }
@@ -989,20 +1032,23 @@ fn shorten(pts: &mut Vec<[f64; 2]>, by: f64) -> (f64, f64) {
     let tip = pts[0];
     // the direction is the one of a line even when nothing is taken
     let mut left = math::max(by, 0.0);
-    while pts.len() > 1 {
-        let (a, b) = (pts[0], pts[1]);
+    // the points taken
+    let mut n = 0;
+    while pts.len() - n > 1 {
+        let (a, b) = (pts[n], pts[n + 1]);
         let l = math::hypot(b[0] - a[0], b[1] - a[1]);
         if l > left {
             let k = left / l;
-            pts[0] = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+            pts[n] = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
             break;
         }
-        if pts.len() == 2 {
+        if pts.len() - n == 2 {
             break;
         }
         left -= l;
-        pts.remove(0);
+        n += 1;
     }
+    pts.drain(..n);
     let from = if by > 0.0 { pts[0] } else { pts.get(1).copied().unwrap_or(tip) };
     let l = math::hypot(tip[0] - from[0], tip[1] - from[1]);
     if l > 0.0 { ((tip[0] - from[0]) / l, (tip[1] - from[1]) / l) } else { (1.0, 0.0) }
@@ -1229,7 +1275,7 @@ fn paint_picture(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, fi
                     let side = f64::from(size.get()) * fit.scale;
                     [x + (w - side) / 2.0, y + (h - side) / 2.0, side, side]
                 }
-                None if clip_geom && !cx.env.rules.ts_presets => reach(sh, x, y, w, h),
+                None if clip_geom && !cx.env.rules.ts_presets => reach(&mut cx.last_preset, sh, x, y, w, h),
                 None => [x, y, w, h],
             };
             draw_pic(cx, sh, &img, whole[0], whole[1], whole[2], whole[3]);
@@ -1250,7 +1296,7 @@ fn paint_picture(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, fi
         if round && sh.cust_geom.is_none() {
             shape_path(cx, sh, x - out, y - out, w + 2.0 * out, h + 2.0 * out, Some(Mode::Stroke), false);
         } else {
-            let (ops, _) = shape_ops(sh, x, y, w, h, Some(Mode::Stroke), cx.env.rules.ts_presets);
+            let (ops, _) = shape_ops(&mut cx.last_preset, sh, x, y, w, h, Some(Mode::Stroke), cx.env.rules.ts_presets);
             cx.begin_path();
             cx.path(around(&lines_of(&ops), out));
         }
@@ -1259,8 +1305,8 @@ fn paint_picture(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, fi
 }
 
 /// The box of a shape with what its path has outside.
-fn reach(sh: &Shape, x: f64, y: f64, w: f64, h: f64) -> [f64; 4] {
-    let (ops, _) = shape_ops(sh, x, y, w, h, Some(Mode::Fill), false);
+fn reach(last: &mut LastPreset, sh: &Shape, x: f64, y: f64, w: f64, h: f64) -> [f64; 4] {
+    let (ops, _) = shape_ops(last, sh, x, y, w, h, Some(Mode::Fill), false);
     let (mut a, mut b) = ([x, y], [x + w, y + h]);
     for p in lines_of(&ops).iter().flat_map(|l| &l.pts) {
         for i in 0..2 {
@@ -1364,7 +1410,7 @@ fn overlay_op_over(blend: &str) -> CompositeOp {
 /// The faces of a preset or custom geometry shaded with the solid fill (`can`, `cube`, `<a:path fill="darken">`).
 fn solid_fill(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, rule: Option<FillRule>, color: &str) {
     let cg = sh.cust_geom.as_deref();
-    let desc = if cg.is_some() { None } else { Some(preset_of(sh, w, h, cx.env.rules.ts_presets)) };
+    let desc = if cg.is_some() { None } else { Some(cx.last_preset.of(sh, w, h, cx.env.rules.ts_presets)) };
     if let Some(cg) = cg.filter(|c| c.lum.is_some()) {
         let lum = cg.lum.as_deref().unwrap_or(&[]);
         for (i, sub) in cg.subs.iter().enumerate() {
@@ -1383,7 +1429,7 @@ fn solid_fill(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, rule:
             }
             cx.fill(rule_of(!cx.env.rules.ts_presets));
         }
-    } else if let Some(PresetPath::Path(ps)) = desc.as_ref().filter(|d| matches!(d, PresetPath::Path(p) if p.sub_lum.is_some())) {
+    } else if let Some(PresetPath::Path(ps)) = desc.as_deref().filter(|d| matches!(d, PresetPath::Path(p) if p.sub_lum.is_some())) {
         let sl = ps.sub_lum.as_deref().unwrap_or(&[]);
         for (i, sub) in ps.subs.iter().enumerate() {
             let Some(Some(l)) = sl.get(i).copied() else { continue };
@@ -1407,9 +1453,9 @@ fn solid_fill(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, rule:
 /// The faces over a non-solid fill: black or white with the alpha `|v|`.
 fn shaded_faces_over(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64) {
     let cg = sh.cust_geom.as_deref();
-    let d = if cg.is_some() { None } else { Some(preset_of(sh, w, h, cx.env.rules.ts_presets)) };
+    let d = if cg.is_some() { None } else { Some(cx.last_preset.of(sh, w, h, cx.env.rules.ts_presets)) };
     // lums per sub (None = absent entry), subs
-    let (lums, subs): (Option<Vec<Option<f64>>>, Option<Vec<&[PathSeg]>>) = match (cg, d.as_ref()) {
+    let (lums, subs): (Option<Vec<Option<f64>>>, Option<Vec<&[PathSeg]>>) = match (cg, d.as_deref()) {
         (Some(cg), _) => (cg.lum.as_ref().map(|l| l.iter().map(|v| Some(*v)).collect()), Some(cg.subs.iter().collect())),
         (None, Some(PresetPath::Path(ps))) => (ps.sub_lum.clone(), Some(ps.subs.iter().collect())),
         _ => (None, None),
@@ -1638,7 +1684,7 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         && !line_geom
         && (fill.is_some_and(|f| f.kind != FillKind::None) || sh.paint().fill_image.is_some() || ov_fill)
     {
-        let (ops, rule) = shape_ops(sh, x, y, w, h, Some(Mode::Fill), cx.env.rules.ts_presets);
+        let (ops, rule) = shape_ops(&mut cx.last_preset, sh, x, y, w, h, Some(Mode::Fill), cx.env.rules.ts_presets);
         let path = cx.path_span(&ops);
         let prst = cx.opt_sym(b.prst.as_deref());
         let rig = cx.opt_sym(b.rig.as_deref());
@@ -1725,7 +1771,7 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         let tail = extras.and_then(|e| e.tail_arrow.as_deref()).filter(|a| !a.is_empty());
         let arrows = head.is_some() || tail.is_some();
         let ts = cx.env.rules.ts_presets;
-        let line = if arrows && !ts { open_line(&shape_ops(sh, x, y, w, h, Some(Mode::Stroke), ts).0) } else { None };
+        let line = if arrows && !ts { open_line(&shape_ops(&mut cx.last_preset, sh, x, y, w, h, Some(Mode::Stroke), ts).0) } else { None };
         let line_fill = more.and_then(|m| m.fill.as_deref()).filter(|_| line_ov.is_none());
         let stripes = more.and_then(|m| m.cmpd.as_deref()).and_then(super::table::stripes);
         if let Some(pts) = line {
@@ -1744,7 +1790,7 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         }
         // a compound line, a gradient or a pattern: the area of the line, filled (as PowerPoint writes it)
         let area = (line_fill.is_some() || stripes.is_some()).then(|| {
-            let (ops, _) = shape_ops(sh, x, y, w, h, Some(Mode::Stroke), ts);
+            let (ops, _) = shape_ops(&mut cx.last_preset, sh, x, y, w, h, Some(Mode::Stroke), ts);
             let lines = lines_of(&ops);
             let lines = match &dash {
                 Some(d) => dashed(&lines, d),

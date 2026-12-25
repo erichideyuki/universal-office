@@ -541,6 +541,19 @@ const KINSOKU_NO_START: &str = "!%),.:;?]}¢°’”‰′″℃、。々〉》�
 const KINSOKU_NO_END: &str = "$([\\{£¥‘“〈《「『【〔＄（［｛｢￡￥";
 const KINSOKU_HANG: &str = "、。，．､｡";
 
+/// What may not start a line of Chinese text: the closing signs, and not the signs of percent, the middle dot of Japanese nor
+/// the small and the long kana (`slides/text/hanging*`).
+const NO_START_ZH: &str = "!),.:;?]}¢°’”‰′″℃、。々〉》」』】〕！），．：；？］｝｡｣､…—·";
+
+/// The signs that hang past the margin in the language of their run, one at the end of a line (`slides/text/hanging*`).
+fn hanging(lang: &str) -> &'static str {
+    match lang.as_bytes().first().map(u8::to_ascii_lowercase) {
+        Some(b'z') => "、。，．！？：；）」』】》〉〕］｝”’.,!?:;)]}",
+        Some(b'k') => ".,!?)]}”’。，、．！？）」』】》",
+        _ => "、。，．.,",
+    }
+}
+
 /// `/^(ja|zh|ko)\b/i`.
 fn ea_lang(lang: &str) -> bool {
     let b = lang.as_bytes();
@@ -733,27 +746,57 @@ fn measure_run(m: &mut Meter<'_>, text: &str, r: &DRun<'_>, f: &LayoutFont, env:
     let text = if env.ppt { drawn(text) } else { Cow::Borrowed(text) };
     let text = text.as_ref();
     if env.stacked {
+        let mut cells = Cells::new(f);
         return uo_text::grapheme::graphemes(text)
-            .map(|g| cell(g, f) * EMU_PER_POINT + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra))
+            .map(|g| cells.of(first_char(g)).0 * EMU_PER_POINT + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra))
             .sum();
     }
     measure_emu(m, text, f) + spc.map_or(0.0, |s| s * EMU_PER_POINT * sc.extra * cp_len(text))
 }
 
-/// The font numbers of what draws `c` in the font `f`: those of the script's own font where the latin one is not asked.
-fn numbers_of(c: char, f: &LayoutFont) -> super::face_numbers::FaceNumbers {
-    let family = drawing_family(c, &f.family);
-    super::face_numbers::face_numbers(family.as_deref().unwrap_or(&f.family), f.bold, f.italic)
+fn first_char(g: &str) -> char {
+    g.chars().next().unwrap_or(' ')
 }
 
-/// How far a letter takes the pen down in stacked text, pt: the line of its font and 0.15 em, each in whole dots of 1/600 inch
-/// (measured in Liberation Sans, at three sizes, and Yu Gothic: `slides/text/vertical`).
-fn cell(g: &str, f: &LayoutFont) -> f64 {
-    let c = g.chars().next().unwrap_or(' ');
-    let em = round(f.size_pt * 600.0 / 72.0);
-    let dots = |part: f64| round(part * em / 1000.0);
-    let more = if c == ' ' { 133.0 } else { 150.0 };
-    (numbers_of(c, f).line.iter().map(|v| dots(*v)).sum::<f64>() + dots(more)) * 72.0 / 600.0
+/// The cells of the letters of a run of stacked text, looked up again only for a letter another font draws.
+struct Cells<'f> {
+    font: &'f LayoutFont,
+    families: Families<'f>,
+    /// of the last letter: what decides its font, whether it is a space; its cell and the descent of its font, pt
+    last: Option<((Drawer, bool), (f64, f64))>,
+}
+
+impl<'f> Cells<'f> {
+    fn new(font: &'f LayoutFont) -> Cells<'f> {
+        Cells { font, families: Families::new(&font.family), last: None }
+    }
+
+    /// The cell of a letter and the descent of the font that draws it, pt.
+    fn of(&mut self, c: char) -> (f64, f64) {
+        let key = (self.families.drawer(c), c == ' ');
+        if let Some((_, v)) = self.last.filter(|l| l.0 == key) {
+            return v;
+        }
+        let family = self.families.drawing(c);
+        let n = super::face_numbers::face_numbers(family.unwrap_or(&self.font.family), self.font.bold, self.font.italic);
+        let v = (cell(c, &n, family.is_some(), self.font.size_pt), n.descent / 1000.0 * self.font.size_pt);
+        self.last = Some((key, v));
+        v
+    }
+}
+
+/// How far a letter takes the pen down in stacked text, pt, in whole dots of 1/600 inch: the line of its font and a sixth of it
+/// more (measured in Liberation Sans, Serif and Mono, Carlito and Caladea from 12 to 40 pt: `slides/text/stacked`). A
+/// letter of the font of another script (`other`) has the line with its gap and 0.15 em (Yu Gothic: `slides/text/vertical`).
+fn cell(c: char, n: &super::face_numbers::FaceNumbers, other: bool, size_pt: f64) -> f64 {
+    let dots = |part: f64| round(part * size_pt * 600.0 / 72.0 / 1000.0);
+    let cell = if other {
+        n.line.iter().map(|v| dots(*v)).sum::<f64>() + dots(150.0)
+    } else {
+        // (a space is 3 dots less at 18 pt and 1 or 2 more at 40: an approximation)
+        floor((dots(n.ascent) + dots(n.descent)) * 7.0 / 6.0) - if c == ' ' { 3.0 } else { 0.0 }
+    };
+    cell * 72.0 / 600.0
 }
 
 /// The East Asian and the complex-script fonts whose numbers are known, by the script they have.
@@ -803,14 +846,54 @@ fn has_script(family: &str, c: char) -> bool {
 /// The family PowerPoint draws `c` with where that is not the run's own (`face`: its name with the fallback context): the one of
 /// the East Asian or complex-script slot, else the first of the script's defaults. `None`: a latin character.
 fn drawing_family(c: char, face: &str) -> Option<Box<str>> {
-    use super::fallback::{CharClass, FallbackCtx, char_class, fallback_families};
-    let u = u32::from(c);
-    if u < 0x0590 {
-        return None;
+    Families::new(face).drawing(c).map(Into::into)
+}
+
+/// What decides the font of a character, whatever the run: its class in the run, its script, and whether it is Bopomofo.
+#[derive(Clone, Copy, PartialEq)]
+struct Drawer(super::fallback::CharClass, Option<uo_fonts::catalog::script_fallbacks::Script>, bool);
+
+/// [`drawing_family`] of the characters of a run, looked up again only where the [`Drawer`] changes.
+struct Families<'f> {
+    face: &'f str,
+    /// the family and the fallback context `face` has, split when the first letter asks
+    split: Option<(&'f str, Option<crate::model::FontFallback>)>,
+    last: Option<(Drawer, Option<Box<str>>)>,
+}
+
+impl<'f> Families<'f> {
+    fn new(face: &'f str) -> Families<'f> {
+        Families { face, split: None, last: None }
     }
-    let (family, own) = super::measure::split_face(face);
-    let ctx = own.as_ref().map(FallbackCtx::from).unwrap_or_default();
-    match char_class(u, &ctx) {
+
+    fn drawer(&mut self, c: char) -> Drawer {
+        use super::fallback::{CharClass, FallbackCtx, bopomofo, char_class};
+        let u = u32::from(c);
+        if u < 0x0590 {
+            return Drawer(CharClass::Latin, None, false);
+        }
+        let (_, own) = self.split.get_or_insert_with(|| super::measure::split_face(self.face));
+        let ctx = own.as_ref().map(FallbackCtx::from).unwrap_or_default();
+        Drawer(char_class(u, &ctx), uo_fonts::catalog::script_fallbacks::script_of(u), bopomofo(u))
+    }
+
+    fn drawing(&mut self, c: char) -> Option<&str> {
+        let key = self.drawer(c);
+        if key.0 == super::fallback::CharClass::Latin {
+            return None;
+        }
+        if self.last.as_ref().is_none_or(|l| l.0 != key) {
+            let (family, own) = self.split.get_or_insert_with(|| super::measure::split_face(self.face));
+            let ctx = own.as_ref().map(super::fallback::FallbackCtx::from).unwrap_or_default();
+            self.last = Some((key, family_of(c, key.0, family, &ctx)));
+        }
+        self.last.as_ref().and_then(|l| l.1.as_deref())
+    }
+}
+
+fn family_of(c: char, class: super::fallback::CharClass, family: &str, ctx: &super::fallback::FallbackCtx<'_>) -> Option<Box<str>> {
+    use super::fallback::{CharClass, fallback_families};
+    match class {
         CharClass::Latin => return None,
         CharClass::EastAsian if has_script(family, c) => return None,
         _ => {}
@@ -830,7 +913,7 @@ fn drawing_family(c: char, face: &str) -> Option<Box<str>> {
     ]
     .iter()
     .any(|n| n.eq_ignore_ascii_case(family));
-    fallback_families(u, &ctx, serif).into_iter().find(|f| has_script(f, c)).map(Into::into)
+    fallback_families(u32::from(c), ctx, serif).into_iter().find(|f| has_script(f, c)).map(Into::into)
 }
 
 /// Whether an East Asian character stands upright in a turned line (`eaVert`, `mongolianVert`); the brackets and the long marks
@@ -842,14 +925,34 @@ pub fn upright_glyph(c: char) -> bool {
     !turned && (is_cjk(c) || matches!(u32::from(c), 0x1100..=0x11FF | 0x3130..=0x318F | 0xAC00..=0xD7A3))
 }
 
-/// Where the glyph of an upright character starts in a turned line, from the line's pen and baseline: how far along (its ascent)
-/// and how far below the baseline of the run, EMU.
-#[must_use]
-pub fn upright_origin(c: char, f: &LayoutFont) -> (f64, f64) {
-    let (n, own) = (numbers_of(c, f), super::face_numbers::face_numbers(&f.family, f.bold, f.italic));
-    let em = f.size_pt * EMU_PER_POINT / 1000.0;
-    // both are centred across the line
-    (n.ascent * em, ((n.ascent + n.descent) - (own.ascent - own.descent)) / 2.0 * em)
+/// Where the glyphs of the upright characters of a run start in a turned line, from the line's pen and baseline.
+pub(crate) struct Uprights<'f> {
+    font: &'f LayoutFont,
+    families: Families<'f>,
+    own: super::face_numbers::FaceNumbers,
+    last: Option<(Drawer, (f64, f64))>,
+}
+
+impl<'f> Uprights<'f> {
+    pub(crate) fn new(font: &'f LayoutFont) -> Uprights<'f> {
+        let own = super::face_numbers::face_numbers(&font.family, font.bold, font.italic);
+        Uprights { font, families: Families::new(&font.family), own, last: None }
+    }
+
+    /// How far along (its ascent) and how far below the baseline of the run, EMU.
+    pub(crate) fn origin(&mut self, c: char) -> (f64, f64) {
+        let key = self.families.drawer(c);
+        if let Some((_, v)) = self.last.filter(|l| l.0 == key) {
+            return v;
+        }
+        let f = self.font;
+        let n = super::face_numbers::face_numbers(self.families.drawing(c).unwrap_or(&f.family), f.bold, f.italic);
+        let em = f.size_pt * EMU_PER_POINT / 1000.0;
+        // both are centred across the line
+        let v = (n.ascent * em, ((n.ascent + n.descent) - (self.own.ascent - self.own.descent)) / 2.0 * em);
+        self.last = Some((key, v));
+        v
+    }
 }
 
 /// The ascent and the descent of the font of a run, EMU.
@@ -896,34 +999,46 @@ impl TabCtx<'_> {
     }
 }
 
-/// The decimal sign of a language: a comma, or the period of English, the East Asian languages, Hebrew and a few more.
-fn decimal_sign(lang: &str) -> char {
-    let main = lang.split(['-', '_']).next().unwrap_or("").to_ascii_lowercase();
-    let period =
-        matches!(main.as_str(), "" | "en" | "ja" | "zh" | "ko" | "he" | "th" | "hi" | "ar" | "bn" | "ta" | "te" | "ml" | "ga" | "mt")
-            || matches!(
-                lang.to_ascii_lowercase().as_str(),
-                "es-mx"
-                    | "es-us"
-                    | "es-pr"
-                    | "es-do"
-                    | "es-gt"
-                    | "es-hn"
-                    | "es-ni"
-                    | "es-pa"
-                    | "es-pe"
-                    | "es-sv"
-                    | "de-ch"
-                    | "de-li"
-                    | "it-ch"
-            );
-    if period { '.' } else { ',' }
+/// What a language puts between the thousands of a number: a comma, a period or neither of them (a space, an apostrophe).
+fn thousands_sign(lang: &str) -> Option<char> {
+    let lang = lang.to_ascii_lowercase().replace('_', "-");
+    let main = lang.split('-').next().unwrap_or("");
+    match lang.as_str() {
+        "en-za" | "de-at" | "de-ch" | "de-li" | "it-ch" | "es-cr" | "pt-pt" => return None,
+        "es-mx" | "es-us" | "es-pr" | "es-do" | "es-gt" | "es-hn" | "es-ni" | "es-pa" | "es-pe" | "es-sv" | "es-419" => return Some(','),
+        "fr-be" => return Some('.'),
+        _ => {}
+    }
+    match main {
+        "" | "en" | "ja" | "zh" | "ko" | "he" | "th" | "ar" | "fa" | "ur" | "hi" | "bn" | "gu" | "kn" | "ml" | "mr" | "ne" | "or"
+        | "pa" | "si" | "ta" | "te" | "as" | "kok" | "sa" | "am" | "sw" | "ms" | "fil" | "cy" | "ga" | "mt" | "mn" | "my" | "km" | "hy"
+        | "zu" => Some(','),
+        "pt" | "es" | "de" | "it" | "nl" | "da" | "id" | "tr" | "ro" | "vi" | "el" | "hr" | "sr" | "bs" | "sl" | "ca" | "eu" | "gl"
+        | "is" | "fo" | "fy" | "az" | "mk" | "lo" => Some('.'),
+        _ => None,
+    }
+}
+
+/// Where a decimal tab puts its place in `text`: behind the whole part of the first number (digits and the thousands sign of
+/// the language), or at the first period or comma that is not that sign when no digit is before it. `digits`: whether a digit
+/// was seen, in the pieces before too. Measured in 64 languages (`slides/text/decimal-tab*`).
+fn number_end(text: &str, lang: &str, digits: &mut bool) -> Option<usize> {
+    let group = thousands_sign(lang);
+    for (i, c) in text.char_indices() {
+        if c.is_ascii_digit() {
+            *digits = true;
+        } else if Some(c) != group && (*digits || c == '.' || c == ',') {
+            return Some(i);
+        }
+    }
+    None
 }
 
 /// `segOf`: the width of the stretch after a tab and its part before the decimal separator.
 fn seg_of(m: &mut Meter<'_>, items: &[Piece], from: usize, runs: &[DRun<'_>], env: &Env<'_>) -> (f64, f64) {
     let mut w_all = 0.0;
     let mut w_dec = -1.0;
+    let mut digits = false;
     for it in items.iter().skip(from) {
         if it.text == "\t" || it.text == "\n" {
             break;
@@ -931,7 +1046,7 @@ fn seg_of(m: &mut Meter<'_>, items: &[Piece], from: usize, runs: &[DRun<'_>], en
         let Some(r) = runs.get(it.run) else { continue };
         let fo = font_of(r, env);
         if w_dec < 0.0
-            && let Some(ix) = if env.ppt { it.text.find(decimal_sign(r.lang())) } else { it.text.find(['.', ',']) }
+            && let Some(ix) = if env.ppt { number_end(&it.text, r.lang(), &mut digits) } else { it.text.find(['.', ',']) }
         {
             w_dec = w_all + measure_run(m, it.text.get(..ix).unwrap_or(""), r, &fo, env);
         }
@@ -1004,7 +1119,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
     let num_col = max(1.0, tb.x().num_col.unwrap_or(1.0));
     let spc_col = tb.x().spc_col.unwrap_or(0.0);
     let col_w = if num_col > 1.0 { max(0.0, (usable_w - (num_col - 1.0) * spc_col) / num_col) } else { usable_w };
-    let wrap = tb.wrap.as_deref() != Some("none");
+    // several columns break their lines even with `wrap="none"` (`slides/text/columns-nowrap`)
+    let wrap = tb.wrap.as_deref() != Some("none") || (ppt && num_col > 1.0);
     let env = Env { sc, default_sz, default_font, ppt, stacked: opts.flow.stacked() };
     let caps = m.caps();
 
@@ -1179,7 +1295,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                     kern: false,
                 };
                 if env.stacked {
-                    raw_bullet.chars().map(|c| cell(c.encode_utf8(&mut [0; 4]), &bf) * EMU_PER_POINT).sum()
+                    let mut cells = Cells::new(&bf);
+                    raw_bullet.chars().map(|c| cells.of(c).0 * EMU_PER_POINT).sum()
                 } else {
                     measure_emu(m, &raw_bullet, &bf)
                 }
@@ -1261,9 +1378,10 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
             }
             // stacked letters: the lines are as far apart as the letters are
             let single = if env.stacked {
-                let cells = line.runs.iter().filter_map(|t| {
-                    let f = font_of(runs.get(t.run)?, &env);
-                    Some(t.text.chars().filter(|c| !is_js_space(*c)).fold(0.0, |w, c| max(w, cell(c.encode_utf8(&mut [0; 4]), &f))))
+                let cells = line.runs.chunk_by(|a, b| a.run == b.run).filter_map(|pcs| {
+                    let f = font_of(runs.get(pcs.first()?.run)?, &env);
+                    let mut cells = Cells::new(&f);
+                    Some(pcs.iter().flat_map(|t| t.text.chars()).filter(|c| !is_js_space(*c)).fold(0.0, |w, c| max(w, cells.of(c).0)))
                 });
                 let widest = cells.fold(0.0, max);
                 (if widest > 0.0 { widest } else { 1.3 * max_pt }) * EMU_PER_POINT
@@ -1394,12 +1512,30 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 let chars: Vec<char> = trim_end(&joined).chars().collect();
                 let ea_text = ea_lang(runs.get(wd.run).map_or("", |r| r.lang()));
                 let ea = p.x().ea_ln_brk != Some(false) && ea_text;
-                // 、。 hang past the margin, also with `eaLnBrk="0"`
-                if (ea || (ppt && ea_text))
-                    && p.x().hanging_punct != Some(false)
-                    && chars.len() == 1
-                    && chars.first().is_some_and(|c| KINSOKU_HANG.contains(*c))
-                {
+                let lang = runs.get(wd.run).map_or("", |r| r.lang());
+                let last = chars.last().copied();
+                let no_start_in = if ppt && lang.starts_with(['z', 'Z']) { NO_START_ZH } else { KINSOKU_NO_START };
+                // 、。 hang past the margin, also with `eaLnBrk="0"`; and so does the sign at the end of a word
+                let hangs = if !ppt {
+                    ea && chars.len() == 1 && last.is_some_and(|c| KINSOKU_HANG.contains(c))
+                } else if !ea_text || !last.is_some_and(|c| hanging(lang).contains(c)) {
+                    false
+                } else if chars.len() == 1 {
+                    // one sign alone: with another before or after it the letter before them goes down
+                    let sign = |pc: Option<&Piece>, last: bool| {
+                        let c = pc.and_then(|pc| if last { trim_end(&pc.text).chars().next_back() } else { pc.text.chars().next() });
+                        c.is_some_and(|c| no_start_in.contains(c))
+                    };
+                    !(ea && lang.starts_with(['z', 'Z'])
+                        && (sign(cur.runs.last(), true) || sign(units.get(ui + 1).and_then(|u| u.first()), false)))
+                } else {
+                    let sign = u.iter().rev().find(|pc| !trim_end(&pc.text).is_empty()).and_then(|pc| runs.get(pc.run)).zip(last);
+                    let w = sign.map_or(0.0, |(r, c)| measure_run(m, c.encode_utf8(&mut [0; 4]), r, &font_of(r, &env), &env));
+                    // (a Korean word, when a space comes after it)
+                    let ends = !lang.starts_with(['k', 'K']) || joined.ends_with(is_js_space);
+                    ends && cur_w + kp + w_core - w <= avail_w
+                };
+                if p.x().hanging_punct != Some(false) && hangs {
                     u_starts.push(cur.runs.len());
                     cur.runs.extend(u.iter().cloned());
                     cur_w += kp + w_emu;
@@ -1414,7 +1550,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                         let own = p.x().ea_ln_brk != Some(false) && ea_lang(runs.get(pc.run).map_or("", |r| r.lang()));
                         pc.text.chars().next().filter(|_| own)
                     };
-                    while u_starts.len() > back + 1 && first_of(back).is_some_and(|c| KINSOKU_NO_START.contains(c)) {
+                    while u_starts.len() > back + 1 && first_of(back).is_some_and(|c| no_start_in.contains(c)) {
                         back += 1;
                     }
                 }
@@ -1425,7 +1561,7 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 let prev_ea =
                     p.x().ea_ln_brk != Some(false) && ea_lang(prev_u.last().and_then(|pc| runs.get(pc.run)).map_or("", |r| r.lang()));
                 kp = 0.0;
-                let no_start = ea && chars.first().is_some_and(|c| KINSOKU_NO_START.contains(*c));
+                let no_start = ea && chars.first().is_some_and(|c| no_start_in.contains(*c));
                 let no_end = prev_ea && prev_ch.is_some_and(|c| KINSOKU_NO_END.contains(c));
                 if u_starts.len() > 1 && prev_u.first().is_none_or(|pc| pc.text != "\t") && (no_start || no_end) {
                     // the previous unit goes down too (it cannot end the line / the next cannot start it)
@@ -1511,19 +1647,21 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
         for (i, pl) in proto.iter().enumerate() {
             let runs = proto_runs.get(i).and_then(|&p| para_runs.get(p));
             let mut faces: Vec<(f64, f64)> = Vec::with_capacity(pl.runs.len());
-            for pc in &pl.runs {
-                if let Some(r) = runs.and_then(|rs| rs.get(pc.run)) {
+            // (a line of ideographs has a piece for each)
+            for pcs in pl.runs.chunk_by(|a, b| a.run == b.run) {
+                if let Some(r) = pcs.first().and_then(|pc| runs.and_then(|rs| rs.get(pc.run))) {
                     let f = font_of(r, &env);
                     // the letters another font draws have the box of that one
                     let mut latin = !ppt;
                     let mut last: Option<Box<str>> = None;
-                    for c in pc.text.chars().filter(|_| ppt) {
-                        match drawing_family(c, &f.family) {
+                    let mut families = Families::new(&f.family);
+                    for c in pcs.iter().filter(|_| ppt).flat_map(|pc| pc.text.chars()) {
+                        match families.drawing(c) {
                             None => latin = true,
-                            Some(fam) if last.as_ref() != Some(&fam) => {
-                                let n = super::face_numbers::face_numbers(&fam, f.bold, f.italic);
+                            Some(fam) if last.as_deref() != Some(fam) => {
+                                let n = super::face_numbers::face_numbers(fam, f.bold, f.italic);
                                 faces.push((f.size_pt, n.ascent / (n.ascent + n.descent)));
-                                last = Some(fam);
+                                last = Some(fam.into());
                             }
                             Some(_) => {}
                         }
@@ -1575,7 +1713,8 @@ fn layout(tb: &TextBody, box_w: f64, box_h: f64, m: &mut Meter<'_>, opts: &Layou
                 Flow::Horizontal => ppt_baseline(h, sz, le, &faces),
                 // the letters stand in the middle of a single line at the foot of the space of the line
                 Flow::EastAsian | Flow::Mongolian => {
-                    let runs = pl.runs.iter().filter_map(|pc| runs.and_then(|rs| rs.get(pc.run)));
+                    let pieces = pl.runs.chunk_by(|a, b| a.run == b.run).filter_map(<[Piece]>::first);
+                    let runs = pieces.filter_map(|pc| runs.and_then(|rs| rs.get(pc.run)));
                     let below = runs.map(|r| off_middle(&font_of(r, &env))).fold(0.0, max);
                     let base = h - 0.5 * LINE_FACTOR * sz + below;
                     Some((base, h - base))
@@ -2103,24 +2242,27 @@ fn stack_line(
     let para = u32::try_from(para).unwrap_or(u32::MAX);
     let mut put = |line: PlacedLine| lines.push(line);
     // from the top of its cell to the baseline of a letter
-    let down =
-        |c: char, f: &LayoutFont| (cell(c.encode_utf8(&mut [0; 4]), f) - numbers_of(c, f).descent / 1000.0 * f.size_pt) * EMU_PER_POINT;
+    let down = |(cell, descent): (f64, f64)| (cell - descent) * EMU_PER_POINT;
     if let Some(mut b) = bullet {
         let c = b.text.chars().next().unwrap_or(' ');
-        let baseline = b.x + down(c, &b.font);
+        let baseline = b.x + down(Cells::new(&b.font).of(c));
         b.x = middle - measure_emu(m, &b.text, &b.font) / 2.0;
         put(PlacedLine { runs: Vec::new(), top: b.x, baseline, height, bullet: Some(b), para, marks: Vec::new() });
     }
-    for r in placed {
+    for mut r in placed {
         let mut at = r.x;
-        for g in uo_text::grapheme::graphemes(&r.text) {
-            let c = g.chars().next().unwrap_or(' ');
-            let step = cell(g, &r.font) * EMU_PER_POINT + r.spc.unwrap_or(0.0);
+        // (each letter is a copy of the run without the text of the others)
+        let text = std::mem::take(&mut r.text);
+        let mut cells = Cells::new(&r.font);
+        for g in uo_text::grapheme::graphemes(&text) {
+            let c = first_char(g);
+            let room = cells.of(c);
+            let step = room.0 * EMU_PER_POINT + r.spc.unwrap_or(0.0);
             if !is_js_space(c) {
                 let w = measure_emu(m, g, &r.font);
                 let run =
                     PlacedRun { text: g.to_string(), x: middle - w / 2.0, w, spc: None, underline: false, strike: false, ..r.clone() };
-                let baseline = at + down(c, &r.font);
+                let baseline = at + down(room);
                 put(PlacedLine { runs: vec![run], top: baseline, baseline, height: 0.0, bullet: None, para, marks: Vec::new() });
             }
             at += step;
@@ -2472,5 +2614,31 @@ impl Counters {
                 e.1 = 0;
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::number_end;
+
+    #[test]
+    fn a_decimal_tab_ends_the_whole_part_of_the_first_number() {
+        for (text, lang, at) in [
+            ("12.345,6 x", "en-US", Some(2)),
+            ("12.345,6 x", "pt-BR", Some(6)),
+            // neither a period nor a comma groups the thousands
+            ("12.345,6 x", "fr-FR", Some(2)),
+            ("7,89.5", "de-CH", Some(1)),
+            ("7,89.5", "hi-IN", Some(4)),
+            ("12 kg", "pt-BR", Some(2)),
+            ("12%", "en-US", Some(2)),
+            ("3,5", "en-US", None),
+            ("abc.def", "en-US", Some(3)),
+            ("abc.def", "pt-BR", None),
+        ] {
+            assert_eq!(number_end(text, lang, &mut false), at, "{text} {lang}");
+        }
+        // the digits may be in the run before
+        assert_eq!(number_end(" kg", "en-US", &mut true), Some(0));
     }
 }

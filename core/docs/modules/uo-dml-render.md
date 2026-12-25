@@ -1000,8 +1000,9 @@ the preset shapes themselves are in `uo-drawingml.md`.
   without characters has the size of the break that ends it, an empty paragraph without `endParaRPr` that of the paragraph
   before.
 - **Alignment.** `justLow` and `thaiDist` are `just`; `dist` spreads every character of the line, from the first that is no space,
-  after the last tab; lines with Hebrew or Arabic only spread their words, and one word is centred. The decimal tab looks for the sign of
-  the run's language. `defTabSz="0"` is no tab stop.
+  after the last tab; lines with Hebrew or Arabic only spread their words, and one word is centred. The decimal tab puts its
+  place behind the whole part of the first number: its digits and the thousands sign of the run's language (a comma, a period or
+  neither: 100 languages, `slides/text/decimal-tab*`); before any digit, at the first period or comma that is not that sign. `defTabSz="0"` is no tab stop.
 - **Font alignment** (`fontAlgn` t, ctr, b): each run by itself against the top, the middle or the foot of a single line.
 - **Bullets.** A character bullet is regular whatever the text is; a number is as bold and as slanted as the text. Superscript
   and small capitals do not reduce it. It moves with centred and right-aligned text. A picture is 0.7 of the size high. Thai
@@ -1010,12 +1011,14 @@ the preset shapes themselves are in `uo-drawingml.md`.
   paragraph without a number of its level or above ends it, an empty paragraph does not. `circleNumWd*` are the signs of
   Wingdings.
 - **Columns.** They are as high as the box; when the lines do not fit, one more line at a time until they do. The tallest one
-  is anchored: by the full height of its lines, or, when the columns had to grow, down to the foot of its last letters.
+  is anchored (a body in columns breaks its lines also with `wrap="none"`): by the full height of its lines, or, when the columns had to grow, down to the foot of its last letters.
 - **Vertical text.** The insets of `vert`, `vert270` and `eaVert` are those of the page's sides. `eaVert` and `mongolianVert`
   centre the letters in the line and stand Han, kana and their brackets upright. `wordArtVert` and `wordArtVertRtl` stack single
-  letters. A vertical flip turns the text by 180 degrees; no flip mirrors it. `upright` keeps it level.
+  letters, 7/6 of the ascent and the descent apart (five fonts from 12 to 40 pt, `slides/text/stacked`; Yu Gothic: its line and 0.15 em). A vertical flip turns the text by 180 degrees; no flip mirrors it. `upright` keeps it level.
 - **Breaking.** `latinLnBrk="1"` breaks Latin words anywhere; a soft hyphen shows at the break; a line does not break at a
-  non-breaking hyphen.
+  non-breaking hyphen. One sign at the end of a line hangs past the margin: in Japanese 、。，．., ; in Chinese every closing sign (`hanging`),
+  unless another one is before or after it; in Korean the last sign of a word before a space. What may not start a line of Chinese
+  is `NO_START_ZH` (`slides/text/hanging*`).
 - **Kerning.** None for the fonts that only have it in GPOS (Carlito, Caladea, Georgia...).
 
 Highlights, underlines and strikethroughs (`text/marks.rs`) are boxes of the line, not of the glyphs: the underline's place and
@@ -1030,6 +1033,26 @@ Emoji (`text/emoji.rs`): the signs with `Emoji=Yes`, but for U+00A9 and U+00AE, 
 that would draw them as text; with a selector they have the room of the emoji. A bullet is never one. The PDF does so (`place_plain`,
 not in shaped runs); the canvas leaves them to the browser, which draws text.
 
-Not followed: Thai is broken by a dictionary in PowerPoint and by letter here; the filler cell of stacked text is 0.133 em, an approximation; text on a path
+Tables (`table_style.rs`, `slides/draw/table-merged`): inside the table the lower border of a merged cell is drawn under its first
+column only and the right one beside its first row; the rest of these edges is of the cell on the other side. On the outline of the table
+they are whole. `a:lnTlToBr` and `a:lnBlToTr` go from corner to corner of all that the cell covers.
+
+Gradients: `a:tileRect` is the box the colours are laid over, `a:fillToRect` stays a place of the shape: the radial presets of
+PowerPoint's gallery that start at a corner (`slides/draw/gradients-tile`). A tile smaller than the shape is not repeated here.
+
+Not followed: Thai is broken by a dictionary in PowerPoint and by letter here; the space of stacked text is 3 dots less than a letter, an
+approximation; the digits of a run in Hindi, Bengali, Tamil or Thai are drawn in the font of that script by PowerPoint and in the latin
+one here; a run marked as Chinese lays Hebrew letters left to right, and one marked as Hebrew the Han right to left (`bidi-language`); text on a path
 (`textArchUp`, `textCircle`...) is outlines here and single letters in PowerPoint's PDF. In a right-to-left paragraph both draw
 "1)" with the mirrored bracket; PowerPoint's PDF also names it so in its text, ours keeps the character of the number.
+
+### What a long or a hostile slide costs (review, 2026-12-25; `uo-pptx/tests/hostile_draw.rs`)
+
+- A line drawn as an area (arrowheads, `cmpd`, a gradient or a pattern on `a:ln`) has 24 points for each curve while the path has at
+  most `MAX_LINE_POINTS` (100,000) together, fewer in longer ones: 200,000 curves with a gradient and `cmpd="tri"` took 3.9 GB, now 0.2.
+- The dashes and the waves of an underline end where a step no longer moves the place (a shape 1.4e21 EMU away: the loop never ended).
+- The points an arrowhead covers, the stops of a gradient at one place, and the letters of `eaVert`/`wordArtVert` are linear.
+- `emit::shape::LastPreset` keeps the preset path evaluated last: the fill, its faces, the outline and the effects of a shape ask for the
+  same one. `text::layout::Families` keeps the font that draws a script in a run: it is asked per letter. The emission of the samples
+  is 0 to 16 % over the one before these rules (it was up to 106 %), the PDF within 6 %.
+- Not changed: a chart of 65,536 points (a `c:ptCount` alone makes one) takes some seconds, as before these rules.

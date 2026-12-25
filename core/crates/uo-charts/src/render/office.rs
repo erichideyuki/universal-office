@@ -115,6 +115,11 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         0.45 * self.line_h(t)
     }
 
+    /// The size a marker has at most in the key of a legend: 0.6 em in whole points (`slides/charts/line-labels2`, `mixed2`).
+    pub(super) fn key_marker(&self, t: &ResolvedText) -> f64 {
+        if self.p.rules.ts_layout { 7.0 } else { floor(0.6 * t.sz) }
+    }
+
     /// Where the text of a legend entry starts, from its key.
     pub(super) fn legend_text_at(&mut self, k: KeyKind, t: &ResolvedText) -> f64 {
         if k == KeyKind::Line { LINE_TEXT * self.s } else { 0.675 * self.line_h(t) - 0.35 * self.s }

@@ -556,6 +556,8 @@ to UAX #9 with the POWERPOINT preset's isolates as BN, no overrides and NSM → 
 - In a right-to-left language, a number after Latin letters is left to right (W7) but an ISLAND of its own: "abc 123 def" in
   one `he-IL` run is drawn def, 123, abc. `BidiParagraph::islands` gives the units where one starts; the layout keeps a
   virtual entry of the paragraph's level between two of them when it reorders.
+- In a left-to-right language a number is one of its words (L), also after right-to-left letters: "שלום, 12 abc" in one
+  `en-US` run puts ", 12 abc" after the Hebrew (`slides/text/bidi-language`).
 - L1 leaves the white space at the end of a line alone. A line that wraps after text running against the paragraph keeps that
   space inside the line (`bidi/wrap-heb-rtl`).
 

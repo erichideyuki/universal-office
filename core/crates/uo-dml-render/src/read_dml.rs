@@ -2,6 +2,7 @@
 //! bevel, blips and image effects, media, custom geometry): the parts of the shape half that do not
 //! walk the shape tree. Same order of operations as the TS.
 
+use rustc_hash::FxHashSet;
 use uo_drawingml::{GuideDef, PathSeg, Subpaths, arc_to_seg, custom_guides, pattern_density};
 use uo_jsnum::conv::to_int32;
 use uo_jsnum::math;
@@ -109,17 +110,20 @@ pub fn parse_patt_fill(el: Element<'_>, theme: &Theme) -> Fill {
 pub fn parse_grad_fill(grad: Element<'_>, theme: &Theme) -> Option<Fill> {
     let gs_lst = grad.first_child("a:gsLst")?;
     let mut stops: Vec<GradientStop> = Vec::new();
+    let mut places: FxHashSet<u64> = FxHashSet::default();
+    let place = |pos: f64| (pos + 0.0).to_bits();
     for gs in gs_lst.children_named("a:gs") {
         let pos = gs.attr("pos").map_or(0.0, |p| pint(p) / 100000.0);
         let color_el = gs.child_elements().next();
         let Some(color) = color_from_dml(color_el, theme) else { continue };
         // of the stops at one place PowerPoint keeps the first (`slides/draw/gradients`)
-        if !theme.rules.ts_gradients && stops.iter().any(|s: &GradientStop| s.pos == pos) {
+        if !theme.rules.ts_gradients && !pos.is_nan() && places.contains(&place(pos)) {
             continue;
         }
         let mut stop = GradientStop { pos: math::max(0.0, math::min(1.0, pos)), color, alpha: None };
         // alpha per stop (template overlays use transparent → dark)
         stop.alpha = alpha_from_dml(color_el, theme);
+        places.insert(place(stop.pos));
         stops.push(stop);
     }
     if stops.len() < 2 {
@@ -139,7 +143,16 @@ pub fn parse_grad_fill(grad: Element<'_>, theme: &Theme) -> Option<Fill> {
         out.path = Some(path_el.attr("path").unwrap_or("shape").into());
         if let Some(ftr) = path_el.first_child("a:fillToRect") {
             let n = |k: &str| ftr.attr(k).map_or(0.0, |v| pint(v) / 100000.0);
-            out.fill_to = Some(Inset { l: n("l"), t: n("t"), r: n("r"), b: n("b") });
+            out.fill_to = Some(Box::new(Inset { l: n("l"), t: n("t"), r: n("r"), b: n("b") }));
+        }
+    }
+    if let Some(tile) = grad.first_child("a:tileRect").filter(|_| !theme.rules.ts_gradients) {
+        let n = |k: &str| tile.attr(k).map_or(0.0, |v| pint(v) / 100000.0);
+        let r = Inset { l: n("l"), t: n("t"), r: n("r"), b: n("b") };
+        // (a box turned inside out is none)
+        let sides = [r.l, r.t, r.r, r.b];
+        if sides.iter().any(|v| *v != 0.0) && sides.iter().all(|v| v.is_finite()) && r.l + r.r < 1.0 && r.t + r.b < 1.0 {
+            out.tile_rect = Some(Box::new(r));
         }
     }
     Some(out)

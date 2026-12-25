@@ -1,0 +1,1514 @@
+uo-corpus 1
+
+=== ara-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:cSld>
+<p:spTree>
+<p:nvGrpSpPr>
+<p:cNvPr id="1" name=""/>
+<p:cNvGrpSpPr/>
+<p:nvPr/>
+</p:nvGrpSpPr>
+<p:grpSpPr/>
+<p:sp>
+<p:nvSpPr>
+<p:cNvPr id="2" name="ara-rtl"/>
+<p:cNvSpPr txBox="1"/>
+<p:nvPr/>
+</p:nvSpPr>
+<p:spPr>
+<a:xfrm>
+<a:off x="508000" y="762000"/>
+<a:ext cx="11176000" cy="5080000"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+</p:spPr>
+<p:txBody>
+<a:bodyPr wrap="square" rtlCol="1" anchor="t">
+<a:noAutofit/>
+</a:bodyPr>
+<a:lstStyle/>
+<a:p>
+<a:pPr algn="r" rtl="1"/>
+<a:r>
+<a:rPr lang="ar-SA" sz="2400" dirty="0">
+<a:latin typeface="Times New Roman"/>
+<a:cs typeface="Times New Roman"/>
+</a:rPr>
+<a:t>مرحبا بالعالم، هذا نص عربي.</a:t>
+</a:r>
+</a:p>
+</p:txBody>
+</p:sp>
+</p:spTree>
+</p:cSld>
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052222
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 684.72 912.58 24 000000 1 .يبرعصناذه،ملاعلابابحرم
+w 1 ،ابحذرصعلمنهيﺍﺎﺑﺒﺣﺬﺮﺺﻋﻌﻟﻢﻣﻧﻫﻲ 319,207,244,530,337,489,1098,526,207,394,244,450,588,207,229,244,244,530,337,489,1098,526,394,207,338,394,244,450,588
+
+=== br-crossed-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ara-rtl
+@@ 13 1
+<p:cNvPr id="2" name="br-crossed-rtl"/>
+@@ 35 1
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@@ 39 1
+<a:t>x [</a:t>
+</a:r>
+<a:r>
+<a:rPr lang="he-IL" sz="2400" dirty="0">
+@+ 36 3
+<a:t>א(ב]ג) </a:t>
+</a:r>
+<a:r>
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@+ 36 3
+<a:t>y</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052223
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 814.46 912.93 24 000000 1 y)ג]ב(אx[
+w 1 אבג 481,455,335
+
+=== br-guillemets-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-crossed-rtl
+@@ 13 1
+<p:cNvPr id="2" name="br-guillemets-rtl"/>
+@@ 35 0
+@+ 42 4
+<a:t>שלום «</a:t>
+</a:r>
+<a:r>
+@@ 39 1
+<a:t>abc» </a:t>
+@@ 46 1
+<a:t>עולם ‹</a:t>
+@@ 53 1
+<a:t>x› </a:t>
+@+ 40 6
+<a:t>סוף</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052225
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 690.48 912.72 24 000000 1 ףוסx›‹םלועabc»«םולש
+w 1 ולםסעףש 279,432,507,475,454,454,610
+
+=== br-latin-in-heb-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-guillemets-rtl
+@@ 13 1
+<p:cNvPr id="2" name="br-latin-in-heb-rtl"/>
+@@ 39 15
+<a:t>שלום (</a:t>
+@@ 60 1
+<a:t>abc) </a:t>
+@@ 67 1
+<a:t>עולם</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052226
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 767.54 912.72 24 000000 1 םלועabc)(םולש
+w 1 ולםעש 279,432,507,454,610
+
+=== br-next-strong-digits-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-latin-in-heb-rtl
+@@ 13 1
+<p:cNvPr id="2" name="br-next-strong-digits-rtl"/>
+@@ 39 1
+<a:t>א (</a:t>
+@@ 46 1
+<a:t>b) 12 </a:t>
+@@ 53 1
+<a:t>ד</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < br-latin-in-heb-rtl
+@@ 4 2
+t 86.78 821.18 912.76 24 000000 1 דb)12(א
+w 1 אד 481,419
+
+=== br-next-strong-ltr
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-crossed-rtl
+@@ 13 1
+<p:cNvPr id="2" name="br-next-strong-ltr"/>
+@@ 28 1
+<a:bodyPr wrap="square" rtlCol="0" anchor="t">
+@@ 33 1
+<a:pPr algn="l" rtl="0"/>
+@@ 39 1
+<a:t>x (</a:t>
+@@ 46 1
+<a:t>א) ב </a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052227
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 47.21 127.61 24 000000 1 x(ב)אy
+w 1 אב 481,455
+
+=== br-next-strong-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-next-strong-digits-rtl
+@@ 13 1
+<p:cNvPr id="2" name="br-next-strong-rtl"/>
+@@ 46 1
+<a:t>b) c </a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < br-next-strong-digits-rtl
+@@ 1 1
+clock 20261225052228
+@@ 4 1
+t 86.78 834.5 912.76 24 000000 1 דb)c(א
+
+=== br-probe-heb-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-next-strong-rtl
+@@ 13 1
+<p:cNvPr id="2" name="br-probe-heb-rtl"/>
+@@ 39 1
+<a:t>המחיר הוא 1,234.56 ש&quot;ח (</a:t>
+@@ 46 1
+<a:t>abc) English 5% </a:t>
+@@ 53 1
+<a:t>סוף.</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052229
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 479.74 912.76 24 000000 1 .ףוסabc)English5%(ח"ש1,234.56אוהריחמה
+w 1 אהוחימסףרש 481,471,279,477,267,485,475,454,469,610
+
+=== br-unmatched-open-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-latin-in-heb-rtl
+@@ 13 1
+<p:cNvPr id="2" name="br-unmatched-open-rtl"/>
+@@ 46 1
+<a:t>abc </a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < br-latin-in-heb-rtl
+@@ 1 1
+clock 20261225052259
+@@ 4 1
+t 86.78 775.58 912.72 24 000000 1 םלועabc(םולש
+
+=== ctl-fsi-r
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-next-strong-ltr
+@@ 13 1
+<p:cNvPr id="2" name="ctl-fsi-r"/>
+@@ 39 1
+<a:t>abc ⁨</a:t>
+@@ 46 1
+<a:t>שלום </a:t>
+@@ 53 1
+<a:t>abc⁩ def</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052301
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 47.21 254.28 24 000000 1 abcםולשabcdef
+w 1 ולםש⁨⁩ 279,432,507,610,1000,1000
+
+=== ctl-lre
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-unmatched-open-rtl
+@@ 13 1
+<p:cNvPr id="2" name="ctl-lre"/>
+@@ 39 1
+<a:t>שלום ‪</a:t>
+@@ 46 1
+<a:t>abc, def‬ </a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < br-unmatched-open-rtl
+@@ 1 1
+clock 20261225052302
+@@ 4 1
+t 86.78 740.88 912.72 24 000000 1 םלועabc,defםולש
+
+=== ctl-lri
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ctl-lre
+@@ 13 1
+<p:cNvPr id="2" name="ctl-lri"/>
+@@ 39 1
+<a:t>שלום ⁦</a:t>
+@@ 46 1
+<a:t>abc, def⁩ </a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052303
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 868.92 912.72 24 000000 1 םולש
+t = 692.88 808.99 = = 1 םלועabc,def
+w 1 ולםעש⁦⁩ 279,432,507,454,610,1000,1000
+
+=== ctl-lrm
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ctl-lri
+@@ 13 1
+<p:cNvPr id="2" name="ctl-lrm"/>
+@@ 39 1
+<a:t>שלום </a:t>
+@@ 46 1
+<a:t>abc!‎ </a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < ctl-lre
+@@ 1 1
+clock 20261225052304
+@@ 4 1
+t 86.78 775.34 912.72 24 000000 1 םלועabc!םולש
+
+=== ctl-rlo
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ctl-fsi-r
+@@ 13 1
+<p:cNvPr id="2" name="ctl-rlo"/>
+@@ 39 15
+<a:t>abc ‮xyz 123‬ def</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052305
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 47.21 199.8 24 000000 1 abcxyz123def
+
+=== digits-arabic-indic-sep
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ara-rtl
+@@ 13 1
+<p:cNvPr id="2" name="digits-arabic-indic-sep"/>
+@@ 39 1
+<a:t>السعر ١٬٢٣٤٫٥٦ ريال</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052306
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 736.44 912.79 24 000000 1 ريال١٬٢٣٤٫٥٦رعسلا
+w 1 ارسعل١٢٣٤٥٦٫٬ﺍﺮﺴﻌﻟ 207,489,531,394,207,526,526,526,526,526,526,319,319,207,489,531,394,207
+
+=== digits-persian
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < digits-arabic-indic-sep
+@@ 13 1
+<p:cNvPr id="2" name="digits-persian"/>
+@@ 39 1
+<a:t>قیمت ۱,۲۳۴.۵۶ ریال</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052307
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 745.8 912.67 24 000000 1 ریال۱,۲۳۴.۵۶تمیق
+w 1 تقمی۱۲۳۴۵۶ﺖﻕﻣ 713,268,394,244,526,526,526,526,526,526,713,268,394
+
+=== en-in-heb-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ctl-lrm
+@@ 13 1
+<p:cNvPr id="2" name="en-in-heb-rtl"/>
+@@ 39 1
+<a:t>זה </a:t>
+@@ 46 1
+<a:t>English phrase </a:t>
+@@ 53 1
+<a:t>בתוך משפט.</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052343
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 639.96 912.79 24 000000 1 .טפשמךותבEnglishphraseהז
+w 1 בהוזטךמפשת 455,471,279,286,476,452,485,440,610,500
+
+=== en-only-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-crossed-rtl
+@@ 13 1
+<p:cNvPr id="2" name="en-only-rtl"/>
+@@ 39 15
+<a:t>Hello world.</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052345
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 791.54 912.84 24 000000 1 Helloworld.
+
+=== heb-in-ltr
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < ctl-fsi-r
+@@ 13 1
+<p:cNvPr id="2" name="heb-in-ltr"/>
+@@ 39 1
+<a:t>The word </a:t>
+@@ 46 1
+<a:t>שלום עולם </a:t>
+@@ 53 1
+<a:t>is Hebrew.</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < ctl-lrm
+@@ 1 1
+clock 20261225052346
+@@ 4 1
+t 86.78 47.21 344.21 24 000000 1 ThewordםלועםולשisHebrew.
+
+=== heb-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < en-in-heb-rtl
+@@ 13 1
+<p:cNvPr id="2" name="heb-rtl"/>
+@@ 39 15
+<a:t>שלום עולם, זה טקסט בעברית.</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052346
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 666.72 912.72 24 000000 1 .תירבעבטסקטהז,םלועםולש
+w 1 בהוזטילםסעקרשת 455,471,279,286,476,267,432,507,475,454,474,469,610,500
+
+=== nsm-after-bracket-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < br-unmatched-open-rtl
+@@ 13 1
+<p:cNvPr id="2" name="nsm-after-bracket-rtl"/>
+@@ 46 1
+<a:t>abc)</a:t>
+@@ 53 1
+<a:t>ּ עולם</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052347
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 767.3 912.72 24 000000 1 םלועּabc)(םולש
+w 1 ּולםעש 0,279,432,507,454,610
+
+=== num-ara-rtl-comma-dot
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < digits-persian
+@@ 13 1
+<p:cNvPr id="2" name="num-ara-rtl-comma-dot"/>
+@@ 39 1
+<a:t>السعر 1,234.56 اليوم</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052349
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 738.48 912.79 24 000000 1 مويلا1,234.56رعسلا
+w 1 ارسعلمويﺍﺮﺴﻌﻟﻡﻮﻴ 207,489,531,394,207,338,432,244,207,489,531,394,207,338,432,244
+
+=== num-heb-rtl-comma-dot
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < heb-rtl
+@@ 13 1
+<p:cNvPr id="2" name="num-heb-rtl-comma-dot"/>
+@@ 39 1
+<a:t>המחיר 1,234.56 היום</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052350
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 728.28 912.84 24 000000 1 םויה1,234.56ריחמה
+w 1 הוחיםמר 471,279,477,267,507,485,469
+
+=== num-heb-rtl-date
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < num-heb-rtl-comma-dot
+@@ 13 1
+<p:cNvPr id="2" name="num-heb-rtl-date"/>
+@@ 39 1
+<a:t>המחיר 12/05/2026 היום</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < num-heb-rtl-comma-dot
+@@ 1 1
+clock 20261225052351
+@@ 4 1
+t 86.78 702.96 912.84 24 000000 1 םויה12/05/2026ריחמה
+
+=== num-heb-rtl-minus
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < num-heb-rtl-date
+@@ 13 1
+<p:cNvPr id="2" name="num-heb-rtl-minus"/>
+@@ 39 1
+<a:t>המחיר -5 היום</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < num-heb-rtl-date
+@@ 1 1
+clock 20261225052409
+@@ 4 1
+t 86.78 792.26 912.84 24 000000 1 םויה5-ריחמה
+
+=== num-heb-rtl-percent
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < num-heb-rtl-minus
+@@ 13 1
+<p:cNvPr id="2" name="num-heb-rtl-percent"/>
+@@ 39 1
+<a:t>המחיר 5% היום</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < num-heb-rtl-minus
+@@ 1 1
+clock 20261225052411
+@@ 4 1
+t 86.78 780.26 912.84 24 000000 1 םויה5%ריחמה
+
+=== num-heb-rtl-phone
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < num-heb-rtl-percent
+@@ 13 1
+<p:cNvPr id="2" name="num-heb-rtl-phone"/>
+@@ 39 1
+<a:t>המחיר +972-3-555-1234 היום</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office < num-heb-rtl-percent
+@@ 4 1
+t 86.78 642.72 912.84 24 000000 1 םויה972-3-555-1234+ריחמה
+
+=== tab-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < nsm-after-bracket-rtl
+@@ 13 1
+<p:cNvPr id="2" name="tab-rtl"/>
+@@ 39 1
+<a:t>שלום</a:t>
+@@ 42 0
+@+ 49 4
+<a:t>	</a:t>
+</a:r>
+<a:r>
+@@ 46 1
+<a:t>abc</a:t>
+@@ 49 1
+<a:rPr lang="en-US" sz="2400" dirty="0">
+@@ 53 1
+<a:t>	</a:t>
+@+ 40 6
+<a:t>123</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052412
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 807.5 912.74 24 000000 1 abcםולש
+t = 732.84 768.84 = = 1 123
+w 1 ולםש 279,432,507,610
+
+=== wrap-heb-rtl
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = ara-rtl
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < nsm-after-bracket-rtl
+@@ 13 1
+<p:cNvPr id="2" name="wrap-heb-rtl"/>
+@@ 39 1
+<a:t>זהו משפט ארוך מאוד בעברית שכולל מילים באנגלית </a:t>
+@@ 46 1
+<a:t>like this example </a:t>
+@@ 53 1
+<a:t>ומספרים כמו 1,234.56 ו 10:30 כדי לבדוק את שבירת השורות. המשפט ממשיך עם עוד מילים (</a:t>
+@+ 40 6
+<a:t>and some English in brackets) </a:t>
+@+ 47 6
+<a:t>ועוד טקסט בעברית עד שהפסקה מתפרשת על כמה שורות בדף. עוד משפט אחד קצר בסוף, </a:t>
+@+ 40 6
+<a:t>with a final English clause that wraps.</a:t>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261225052413
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 105.89 912.7 24 000000 1 ו1,234.56ומכםירפסמוlikethisexampleתילגנאבםילימללוכשתירבעבדואמךוראטפשמוהז
+t 115.58 53.69 912.81 = = 1 andsomeEnglishinbrackets)(םילימדועםעךישממטפשמה.תורושהתריבשתאקודבלידכ10:30
+t 144.38 70.01 912.64 24.02 = 1 withafinal,ףוסברצקדחאטפשמדוע.ףדבתורושהמכלעתשרפתמהקספהשדעתירבעבטסקטדועו
+t 173.21 662.52 912.72 24 = 1 Englishclausethatwraps.
+w 1 אבגדהוזחטיךכלםמנסעףפצקרשת 481,455,335,419,471,279,286,477,476,267,452,433,432,507,485,305,475,454,454,440,460,474,469,610,500

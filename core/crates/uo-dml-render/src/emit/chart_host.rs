@@ -162,6 +162,10 @@ impl ChartHost for SlidesHost<'_> {
         &self.line_widths
     }
 
+    fn line_gap(&self, family: &str) -> f64 {
+        crate::text::face_numbers::face_numbers(family, false, false).external_leading() / 1000.0
+    }
+
     fn chart_style(&self) -> Option<Element<'_>> {
         self.style.as_deref().map(|d| d.root())
     }

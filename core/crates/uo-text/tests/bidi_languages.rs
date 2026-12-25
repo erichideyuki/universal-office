@@ -41,3 +41,10 @@ fn brackets_of_two_languages_are_no_pair() {
     assert_eq!(levels(BaseDirection::Rtl, &[("א (", true), ("a) ", false), ("ב", true)]).0, "1112221");
     assert_eq!(levels(BaseDirection::Rtl, &[("א (a) ב", true)]).0, "1112111");
 }
+
+#[test]
+fn a_number_of_a_left_to_right_language_is_a_word_of_it() {
+    // (`slides/text/bidi-language`: typed as `en-US`, as a program writes it)
+    assert_eq!(levels(BaseDirection::Ltr, &[("א, 12 b", false)]).0, "1000000");
+    assert_eq!(levels(BaseDirection::Ltr, &[("א, 12 b", true)]).0, "1112210");
+}

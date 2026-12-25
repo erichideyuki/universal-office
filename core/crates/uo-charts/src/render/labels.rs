@@ -248,10 +248,21 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 } else {
                     4.5
                 } * s;
+                // and as far as the marker is larger than one of size 5
+                let marker =
+                    if ts || g.kind == GroupKind::Bar { None } else { self.marker_of(g, sref, i64::from(u32::try_from(i).unwrap_or(0))) };
+                let wide = marker.map_or(0.0, |m| (m.size - 5.0) / 2.0 * s);
                 let (mut x, mut y);
                 if let Some(xp) = &xy_pts {
                     let Some(p) = xp.get(i).copied().flatten() else { continue };
-                    let b = Self::beside_label(eff.pos.as_deref().unwrap_or("r"), p, tw, th, gap, if ts { gap } else { 3.5 * s });
+                    let b = Self::beside_label(
+                        eff.pos.as_deref().unwrap_or("r"),
+                        p,
+                        tw,
+                        th,
+                        gap + wide / 2.0,
+                        if ts { gap } else { 3.5 * s + wide / 2.0 },
+                    );
                     (x, y) = (b.x, b.y);
                 } else if g.kind == GroupKind::Bar && vs.is_some() {
                     let Some(vs) = vs else { continue };
@@ -293,7 +304,14 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                         let q = self.pt(ci, vi, plot, fi, if g.grouping == Grouping::Standard { 0.0 } else { v0 })?;
                         (x, y) = (p.x, (p.y + q.y) / 2.0);
                     } else {
-                        let b = Self::beside_label(eff.pos.as_deref().unwrap_or("r"), p, tw, th, gap, if ts { gap } else { 3.5 * s });
+                        let b = Self::beside_label(
+                            eff.pos.as_deref().unwrap_or("r"),
+                            p,
+                            tw,
+                            th,
+                            gap + wide / 2.0,
+                            if ts { gap } else { 3.5 * s + wide / 2.0 },
+                        );
                         (x, y) = (b.x, b.y);
                     }
                 }

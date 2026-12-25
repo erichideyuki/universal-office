@@ -972,7 +972,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
 
     /// `paintMarker(m, x, y, s, g, sizeOverride)`.
     pub fn paint_marker(&mut self, m: &MarkerOf, x: f64, y: f64, r: SeriesRef, size_override: Option<f64>) -> R<()> {
-        let col = self.series_color(r)?;
+        // an automatic marker has the automatic colour, whatever the line of the series has (`slides/charts/line-labels2`)
+        let col = if self.rules().ts_layout { self.series_color(r)? } else { self.auto_color(self.series_k(r), self.total_series)? };
         // (a marker of size 5 is 5 pt wide in PowerPoint's PDF)
         let sz = size_override.unwrap_or(m.size) * self.s * if self.rules().ts_layout { 1.33 } else { 1.0 };
         let rad = sz / 2.0;

@@ -321,6 +321,7 @@ dependencies = [
 name = "uo-drawingml"
 version = "0.10.0-dev"
 dependencies = [
+ "rustc-hash",
  "uo-alloc",
  "uo-jsnum",
  "uo-opc",

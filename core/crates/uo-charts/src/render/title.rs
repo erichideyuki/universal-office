@@ -134,9 +134,14 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             return self.line_ts(t);
         }
         if !self.rules().ts_layout {
-            return self.line_h(t);
+            return self.line_h(t) + self.title_gap(t);
         }
         t.sz * self.s * self.font_k(t) * 1.22
+    }
+
+    /// The external leading of the font of a title, which is above its line (`slides/charts/title-gap`).
+    fn title_gap(&self, t: &crate::layout::ResolvedText) -> f64 {
+        if self.rules().ts_layout { 0.0 } else { self.host.line_gap(&t.font) * t.sz * self.s }
     }
 
     /// `paintTitle(T)`.
@@ -154,7 +159,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             let mut asc = 0.0;
             let ts = self.rules().ts_layout;
             for r in ln.iter().filter(|_| !ts) {
-                asc = uo_jsnum::math::max(asc, self.font_ad(&r.style).0);
+                asc = uo_jsnum::math::max(asc, self.font_ad(&r.style).0 + self.title_gap(&r.style));
             }
             let mut lw = 0.0;
             for r in ln {

@@ -11,6 +11,8 @@ use crate::model::{AxisKind, ChartSpace, DispBlanksAs, GroupKind, JsNumKey, Poin
 
 /// An axis of more units than this stays as it is.
 const MAX_UNITS: f64 = 20_000.0;
+/// Nor one whose series would have more points than this together (each series is written out whole).
+const MAX_POINTS: f64 = 1_000_000.0;
 
 /// The base unit of a date axis.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -94,7 +96,10 @@ pub(super) fn spread(cs: &ChartSpace) -> Cow<'_, ChartSpace> {
         let n = last - first + 1.0;
         // where each point goes
         let Some(to) = at.iter().map(|v| usize::try_from(to_int32(v - first)).ok()).collect::<Option<Vec<usize>>>() else { continue };
-        if n > MAX_UNITS || (n == dates.len() as f64 && to.iter().enumerate().all(|(i, k)| i == *k)) {
+        if n > MAX_UNITS
+            || n * series().count() as f64 > MAX_POINTS
+            || (n == dates.len() as f64 && to.iter().enumerate().all(|(i, k)| i == *k))
+        {
             continue;
         }
         let n = usize::try_from(to_int32(n)).unwrap_or(0);

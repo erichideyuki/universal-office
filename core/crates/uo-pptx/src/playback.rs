@@ -14,7 +14,7 @@ use uo_jsnum::math;
 
 use crate::media::{media_commands, play_from_prefix_arg};
 use crate::timing::{AnimStep, EffectTiming, TimingModel, TransitionInfo};
-use crate::timing_eval::{STEP_PENDING, after_at};
+use crate::timing_eval::{STEP_PENDING, after_times};
 
 /// Options of [`build_playback_timeline`] (`PlaybackOptions`).
 #[derive(Clone, Copy, PartialEq, Debug, Default)]
@@ -110,15 +110,14 @@ pub fn place_slide_effects(model: &TimingModel, step_start_ms: &[Option<f64>], e
         // "until next click": ends when the next step begins (else at the end of the slide)
         let next = if si + 1 < steps.len() { start_of(si + 1) } else { end_ms };
         let start = start_of(si);
-        for (i, e) in st.effects.iter().enumerate() {
+        for (e, after) in st.effects.iter().zip(after_times(&model.nodes, st, next - start)) {
             let mut pe = PlacedEffect {
                 fx: e.clone(),
                 t0: start + e.start_ms,
                 step: i32::try_from(si).unwrap_or(i32::MAX),
                 end_at: None,
-                after_at: None,
+                after_at: after.map(|at| start + at),
             };
-            pe.after_at = after_at(&model.nodes, st, i, next - start).map(|at| start + at);
             if e.end_on_next == Some(true) {
                 pe.end_at = Some(next);
             }

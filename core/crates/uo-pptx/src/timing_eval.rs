@@ -143,29 +143,39 @@ fn finite_or_zero(d: f64) -> f64 {
     if d.is_finite() { d } else { 0.0 }
 }
 
-/// Whether effect `i` of a step waits for the next one of the sequence to dim or hide its target, and that one is not in the
-/// step: the effects that begin with it (`withEffect`) are not a next one.
-fn next_in_step(step: &AnimStep, i: usize) -> Option<&EffectTiming> {
-    step.effects.get(i + 1..)?.iter().find(|e| e.node_type.as_deref() == Some("afterEffect"))
+/// The next one of the sequence, which an after-effect "on the next click" waits for: not the effects that begin with it
+/// (`withEffect`).
+fn is_next(e: &EffectTiming) -> bool {
+    e.node_type.as_deref() == Some("afterEffect")
 }
 
 /// The after-effect of the last effects of a step is still to come when the step is over.
 pub fn waits_for_next(a: &TimeArena, step: &AnimStep) -> bool {
     let on_next = |e: &EffectTiming| a.node(e.node).ctn_x().after().is_some_and(|x| x.on_next);
-    !a.ts && step.effects.iter().enumerate().any(|(i, e)| on_next(e) && next_in_step(step, i).is_none())
+    let last = step.effects.iter().rposition(is_next).unwrap_or(0);
+    !a.ts && step.effects.iter().skip(last).any(on_next)
 }
 
-/// When effect `i` of a step dims or hides its target, from the start of the step; `next` is when the next step begins. An effect
-/// repeated until the next click ends there.
-pub fn after_at(a: &TimeArena, step: &AnimStep, i: usize, next: f64) -> Option<f64> {
-    let e = step.effects.get(i)?;
-    let after = a.node(e.node).ctn_x().after().filter(|_| !a.ts)?;
-    let end = e.start_ms + e.dur_ms;
-    Some(match (after.on_next, e.end_on_next) {
-        (true, _) => next_in_step(step, i).map_or(next, |n| n.start_ms),
-        (_, Some(true)) => math::min(end, next),
-        _ => end,
-    })
+/// When each effect of a step dims or hides its target, from the start of the step; `step_end` is when the next step begins.
+/// An effect repeated until the next click ends there.
+pub fn after_times(a: &TimeArena, step: &AnimStep, step_end: f64) -> Vec<Option<f64>> {
+    let mut next = step_end;
+    let mut out: Vec<Option<f64>> = Vec::with_capacity(step.effects.len());
+    // from the last one, so the next of each is known
+    for e in step.effects.iter().rev() {
+        let after = a.node(e.node).ctn_x().after().filter(|_| !a.ts);
+        let end = e.start_ms + e.dur_ms;
+        out.push(after.map(|x| match (x.on_next, e.end_on_next) {
+            (true, _) => next,
+            (_, Some(true)) => math::min(end, step_end),
+            _ => end,
+        }));
+        if is_next(e) {
+            next = e.start_ms;
+        }
+    }
+    out.reverse();
+    out
 }
 
 fn first_of<'a>(a: &'a TimeArena, id: NodeId, tag: &str) -> Option<&'a TimeNode> {
