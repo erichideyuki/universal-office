@@ -28,8 +28,13 @@ pub const CONVERTER_DOCS: &str = "core/tests/fixtures/converter-docs";
 pub const CONVERTER_SHEETS: &str = "core/tests/fixtures/converter-sheets";
 pub const CONVERTER_SLIDES: &str = "core/tests/fixtures/converter-slides";
 
+/// The pictures of the old Excel lab's results that `uo-image`'s capture keys (was `sheet/tools/excel-lab/results`).
+pub const EXCEL_LAB: &str = "core/tests/fixtures/excel-lab-images";
+/// The embedded workbooks of the old PowerPoint lab's results that `uo-opc`'s capture keys (was `slides/tools/ppt-lab/results`).
+pub const PPT_LAB: &str = "core/tests/fixtures/ppt-lab-embeddings";
+
 /// Every moved tree: (the key prefix = its old repository path, its directory under the repository root).
-pub const MOVED: [(&str, &str); 8] = [
+pub const MOVED: [(&str, &str); 10] = [
     ("write/packages/docx-layout/test/oracle", WORD_LAYOUT_ORACLE),
     ("write/packages/docx-core/test/fixtures", DOCX),
     ("sheet/packages/calc/test/oracle", CALC_ORACLE),
@@ -38,6 +43,8 @@ pub const MOVED: [(&str, &str); 8] = [
     ("converter/packages/docs-processing/test/fixtures", CONVERTER_DOCS),
     ("converter/packages/sheets-processing/test/fixtures", CONVERTER_SHEETS),
     ("converter/packages/slides-processing/test/fixtures", CONVERTER_SLIDES),
+    ("sheet/tools/excel-lab/results", EXCEL_LAB),
+    ("slides/tools/ppt-lab/results", PPT_LAB),
 ];
 
 /// `prefix` and the rest of `p` past it when `p` is `prefix` or `prefix/…`.

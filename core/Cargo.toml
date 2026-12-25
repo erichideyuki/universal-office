@@ -3,6 +3,8 @@
 [workspace]
 resolver = "3"
 members = ["crates/*", "tools/uo-schema"]
+# third-party code kept as it came: not linted, formatted or tested with every feature (one needs nightly)
+exclude = ["vendor/regress"]
 
 [workspace.package]
 version = "0.10.0-dev"
