@@ -760,8 +760,8 @@ pub const LAYOUT_TS_KEEP_LINES: u32 = 1 << 17;
 pub const LAYOUT_TS_WC_LINES: u32 = 1 << 18;
 /// bit 19 (WordCraft study, page): every `ts_*` switch of the page area (`ts_page_break_keeps_space_before`,
 /// `ts_section_parity`, `ts_no_gutter_mirror`, `ts_page_parity_by_number`, `ts_float_anchor_first_line`,
-/// `ts_float_no_reflow`, `ts_no_mirror_indents`, `ts_no_print_fold`; and the corpus rule `ts_metafile_text_unstretched`):
-/// only the parity tests against the TS captures set it; the product follows Word.
+/// `ts_float_no_reflow`, `ts_no_mirror_indents`, `ts_no_print_fold`; and the corpus rules `ts_metafile_text_unstretched`
+/// and `ts_drawings`): only the parity tests against the TS captures set it; the product follows Word.
 pub const LAYOUT_TS_WC_PAGE: u32 = 1 << 19;
 /// bit 20 (WordCraft study, tables): every `ts_*` switch of the tables area (`ts_row_keep_any_paragraph`,
 /// `ts_table_style_cell_borders`, `ts_float_table_wrap_edge`, `ts_cell_float_no_clamp`, `ts_gap_word_any_mode`,
@@ -857,6 +857,7 @@ fn layout_options(
         o.ts_float_no_reflow = true;
         o.ts_no_mirror_indents = true;
         o.ts_no_print_fold = true;
+        o.ts_drawings = true; // (the conformance corpus, shapes and pictures)
     }
     if flags & LAYOUT_TS_WC_TABLES != 0 {
         // WordCraft study (tables): the whole area's TS rules

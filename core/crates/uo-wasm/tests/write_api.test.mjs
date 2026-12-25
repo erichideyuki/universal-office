@@ -61,15 +61,17 @@ const PINNED = {
   // WordCraft study (fields, C1b and B22; record uo-docx-layout.md "WordCraft study — fields"): page 2 only — multiple spacing
   // over the largest OWN text height, and `PAGE \* upperLetter` in header2 is Word's unknown-switch error text (`upperLetter`
   // is no field keyword); bit 21 gives the old pages back (was ea592122/8cea474e/…/c28b3c53/28d8e9a7)
-  f8__7__0: 'pages=3 messages=05fc37d7 sections=58a6a885 annotations=4ceffb56 navigation=77ac1ff2 links=fed3646f pdf=d8c35a91 raw=a3d68b20',
+  f8__7__0: 'pages=3 messages=46b5d19b sections=ef34b141 annotations=4ceffb56 navigation=77ac1ff2 links=fed3646f pdf=d8c35a91 raw=a3d68b20',
+  // the corpus of Word's answers (2026-12): boxes, borders and the format of the page message, which moves the message digests
+  // of the three documents (in f8__7__0 and f8__7__10 every item is as before)
   // WordCraft study (page, B10/B11): its line-relative box on page 2 sits on its anchor line, measured after the earlier
   // float Word lays the page out again around (uo-docx-layout word_wc_page.rs; was 2d10de80/0f5959f7/…/8484558e)
-  f8__7__3: 'pages=4 messages=0ef108a7 sections=f99ce431 annotations=9be17165 navigation=a6fffdf2 links=efdc3cac pdf=96122dcc raw=0b45c8da',
+  f8__7__3: 'pages=4 messages=f9226b26 sections=e58be830 annotations=9be17165 navigation=a6fffdf2 links=efdc3cac pdf=ff12c015 raw=d62a2aed',
   // wave 7c (W, item 4): its REF to the unterminated bm1 is Word's bold error text now (was f48e4c99/…/7b595536)
   // WordCraft study (fields, C1b and B22): pages 2–5 — C1b on page 2, and the header's `PAGE \* upperLetter` (Word's
   // unknown-switch error) on every page from 2; bit 21 gives the old pages back (was 06bed89e/321c2b87/6ebaa664/14697a8d/
   // 2c7c1968/7b35354f/1900cff5)
-  f8__7__10: 'pages=5 messages=335e3ea3 sections=ba9074e5 annotations=d5ee2e6d navigation=352b6253 links=d974a1ae pdf=5e0a6e8b raw=87f42761',
+  f8__7__10: 'pages=5 messages=e9d17dcf sections=d1c7b259 annotations=d5ee2e6d navigation=352b6253 links=d974a1ae pdf=5e0a6e8b raw=87f42761',
 };
 
 function session(key) {

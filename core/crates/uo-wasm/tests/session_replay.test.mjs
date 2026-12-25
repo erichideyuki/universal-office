@@ -38,14 +38,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Rng, readCapture } from '../../uo-testkit/js/testkit.mjs';
+import { Rng, corpusPath, readCapture } from '../../uo-testkit/js/testkit.mjs';
 import * as codec from '../js/gen/session.ts';
 import { loadModule, repo } from './session_support.mjs';
 import { frozenPath } from '../../../../tools/lib/frozen-ts.mjs';
 
-// a captured document: in this repository, or (since the rust-only plan's Step 3 deleted the TS packages and their oracle
-// documents, e.g. write/packages/docx-layout/test/oracle) at the same path in the frozen TS checkout (UO_TS_ROOT)
-const docBytes = (rel) => readFileSync(existsSync(join(repo, rel)) ? join(repo, rel) : frozenPath(rel));
+// a captured document: in this repository (the trees that moved to core/tests/fixtures keep their old path as the key), or at
+// the same path in the frozen TS checkout (UO_TS_ROOT)
+const docBytes = (rel) => readFileSync(existsSync(corpusPath(repo, rel)) ? corpusPath(repo, rel) : frozenPath(rel));
 
 const { has, names: exportsOf, w, uo, ss } = await loadModule();
 const skip = has && exportsOf.includes('uo_session_test_next') ? false : 'this build has no session self-test (--features session-selftest)';

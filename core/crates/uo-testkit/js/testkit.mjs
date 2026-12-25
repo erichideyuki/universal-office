@@ -191,6 +191,8 @@ export const MOVED_FIXTURES = [
   ['converter/packages/docs-processing/test/fixtures', 'core/tests/fixtures/converter-docs'],
   ['converter/packages/sheets-processing/test/fixtures', 'core/tests/fixtures/converter-sheets'],
   ['converter/packages/slides-processing/test/fixtures', 'core/tests/fixtures/converter-slides'],
+  ['sheet/tools/excel-lab/results', 'core/tests/fixtures/excel-lab-images'],
+  ['slides/tools/ppt-lab/results', 'core/tests/fixtures/ppt-lab-embeddings'],
 ];
 const under = (p, prefix) => (p === prefix || p.startsWith(`${prefix}/`) ? p.slice(prefix.length) : null);
 
