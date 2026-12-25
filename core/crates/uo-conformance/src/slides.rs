@@ -43,6 +43,8 @@
 //! weight and the end of a symbol that is a picture); the emoji, which are pictures in PowerPoint's file: that there is one
 //! in the place of each picture, not which one nor its size, and not that it moved inside the picture.
 //!
+//! `UO_CONF_DUMP=<name>` (or `all`) prints every difference of a document and the lines and boxes of both sides.
+//!
 //! `@ file <path>`: the deck is that file of the repository (a `.ppt` too big to be text). The fonts are the open ones
 //! ([`fonts`]). The decks come from `tools/conformance/pptx-corpus.py` (sounds, films and the workbooks behind charts are
 //! empty parts, big pictures mosaics of the same size with the same mean colours) and `pptx-oracles.py`.
@@ -93,6 +95,8 @@ impl Slides {
         let made = uo_pptx::pdf(&mut deck, &options).map_err(|e| e.to_string())?;
         let ours = pdf::read(&made.bytes)?;
         let mut t = Tally::default();
+        let dump = std::env::var("UO_CONF_DUMP").is_ok_and(|n| n == case.name || n == "all");
+        t.log = dump.then(String::new);
         if office.pages.is_empty() {
             return Err("nothing to compare: no page in the record".into());
         }
@@ -107,6 +111,13 @@ impl Slides {
                 t.whole(p, o);
             }
             t.links(p, o);
+            if let Some(log) = &mut t.log {
+                log.push_str(&lines("p", i + 1, p));
+                log.push_str(&lines("o", i + 1, o));
+            }
+        }
+        if let Some(log) = &t.log {
+            println!("=== {}\n{log}", case.name);
         }
         t.in_part |= fonts.lacking();
         Ok(t.outcome())
@@ -114,7 +125,7 @@ impl Slides {
 
     /// The font the engine takes for each character its run's font lacks.
     fn faces(&self, deck: &mut Deck, office: &drawing::Record) -> Result<Outcome, String> {
-        let probe = self.fonts.probe();
+        let probe = self.fonts.probe(&office.without);
         uo_pptx::pdf(deck, &PdfOptions { compress: false, ..PdfOptions::new(&probe) }).map_err(|e| e.to_string())?;
         let asked = probe.asked();
         // a run whose language decides nothing is asked for without it
@@ -132,6 +143,20 @@ impl Slides {
         }
         Ok(out)
     }
+}
+
+/// The lines of a page for `UO_CONF_DUMP`, PowerPoint's (`p`) or ours (`o`): angle, start, length, size, style, colour, text.
+fn lines(side: &str, page: usize, of: &drawing::Page) -> String {
+    let mut out = String::new();
+    for l in &of.lines {
+        let (style, paint) = (l.styles.first().copied().unwrap_or(0), l.paints.first().map_or("", String::as_str));
+        out.push_str(&format!("{side}{page} {:.0} {:.2} {:.2} {:.2} {:.2} {style} {paint} {}\n", l.angle, l.x, l.y, l.len, l.size, l.text));
+    }
+    for b in &of.objects {
+        let (kind, b, paint) = (["f", "s", "i"][b.kind as usize], b.b, format!("{} {:.2}", b.paint, b.width));
+        out.push_str(&format!("{side}{page} {kind} {:.2} {:.2} {:.2} {:.2} {paint}\n", b[0], b[1], b[2], b[3]));
+    }
+    out
 }
 
 /// The text of the fields of the deck, in order: the type and the words (spaces too: they are not all the same one).

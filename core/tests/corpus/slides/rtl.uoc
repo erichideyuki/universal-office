@@ -260,7 +260,7 @@ e 0 12 484.61 640.87
 
 === bullets
 @ ext pptx
-@ why engine: the bracket of '1)' is mirrored and on the other side; '.a' starts 1 pt to the left
+@ why suite: the bracket of '1)' is the same glyph; our PDF names it by the character of the number and PowerPoint's by the glyph; '.a' is measured with another font (the deck of the lab had another theme)
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -375,7 +375,6 @@ e 0 13 208.46 378.62
 
 === columns
 @ ext pptx
-@ why engine: the columns of a right-to-left text are in the other order and end at another line
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -482,7 +481,6 @@ e 0 18 374.45 597.89
 
 === columns2
 @ ext pptx
-@ why engine: the columns of a right-to-left text are in the other order and end at another line
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -707,7 +705,6 @@ e 0 13 67.2 237.36
 
 === mixed
 @ ext pptx
-@ why engine: a number beside Latin text in a Hebrew line is on its other side ('abc123' for '123abc'); a bold run is 6.2 pt to the left
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -866,7 +863,6 @@ e 0 8 256.11 345.58
 
 === onerun
 @ ext pptx
-@ why engine: '!' and brackets between Hebrew and Latin text are on the other side, and brackets are not mirrored alike
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -991,7 +987,6 @@ e 12 4 596.35 645.62
 
 === rundir
 @ ext pptx
-@ why engine: '!' and brackets between Hebrew and Latin text are on the other side, and brackets are not mirrored alike
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -1154,7 +1149,6 @@ e 8 4 596.35 645.62
 
 === runlang
 @ ext pptx
-@ why engine: '!' and '.' between Hebrew and Latin text are on the other side
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2

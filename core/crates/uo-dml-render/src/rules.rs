@@ -53,6 +53,10 @@ pub struct SlidesRules {
     /// (`MeasureReq::SymbolFace`) — and converts only where it has neither (`uo_fonts::symbol::stand_in`, the rule Write uses
     /// too). Read by the Slides layout (shapes, tables, the Sheet drawings).
     pub ts_symbol_unicode: bool,
+    /// The text of a body laid out and read as the TS did, where the conformance corpus measured PowerPoint otherwise
+    /// (`uo-dml-render.md` "The text body as PowerPoint lays it out": anchors, columns, vertical text, `upright`, numbering,
+    /// alignment, line spacing under an autofit, underlines, highlights, the placeholders a slide matches).
+    pub ts_text: bool,
     /// The chart engine's switches.
     pub charts: ChartRules,
 }
@@ -73,6 +77,7 @@ impl SlidesRules {
             ts_hidden_shapes: true,
             ts_no_bidi: true,
             ts_symbol_unicode: true,
+            ts_text: true,
             charts: ChartRules::ts_strict(),
         }
     }

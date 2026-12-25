@@ -49,6 +49,14 @@ pub fn read_tx_body(el: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip:
         if let Some(v) = body_pr.attr("rtlCol") {
             tb.x_mut().rtl_col = Some(on(v));
         }
+        if !theme.rules.ts_text {
+            if let Some(v) = body_pr.attr("anchorCtr") {
+                tb.x_mut().anchor_ctr = Some(on(v));
+            }
+            if body_pr.attr("upright").is_some_and(on) {
+                tb.x_mut().upright = Some(true);
+            }
+        }
         // WordArt: <a:prstTxWarp prst="textArchUp"><a:avLst><a:gd fmla="val N"/>…
         if let Some(warp) = body_pr.first_child("a:prstTxWarp")
             && let Some(prst) = ta(warp, "prst").filter(|p| *p != "textNoShape")
@@ -119,6 +127,12 @@ pub fn read_paragraph(p: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip
         if let Some(v) = ppr.attr("rtl") {
             para.x_mut().rtl = Some(on(v));
         }
+        if !theme.rules.ts_text && ppr.first_child("a:defRPr").is_some() {
+            para.x_mut().more_mut().own_run = crate::text_style::parse_ppr_level(ppr, theme, None).run;
+        }
+        if !theme.rules.ts_text && ppr.attr("latinLnBrk").is_some_and(on) {
+            para.x_mut().latin_ln_brk = Some(true);
+        }
         // line and paragraph spacing
         if let Some(ln_spc) = ppr.first_child("a:lnSpc") {
             let pct = ln_spc.first_child("a:spcPct").and_then(|e| ta(e, "val"));
@@ -146,6 +160,9 @@ pub fn read_paragraph(p: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip
         } else if let Some(ba) = bu_auto {
             para.bullet = Some(true);
             para.bu_mut().bullet_auto_num = Some(ba.attr("type").unwrap_or("arabicPeriod").into());
+            if !theme.rules.ts_text && ba.attr("startAt").is_some() {
+                para.x_mut().more_mut().bullet_start_at = ba.attr("startAt").map(pint);
+            }
         } else if ppr.first_child("a:buNone").is_some() {
             para.bullet = Some(false);
         }
@@ -166,10 +183,20 @@ pub fn read_paragraph(p: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip
     if let Some(sz) = p.first_child("a:endParaRPr").and_then(|e| ta(e, "sz")) {
         para.end_sz = Some(pint(sz) / 100.0);
     }
+    if !theme.rules.ts_text
+        && let Some(end) = p.first_child("a:endParaRPr")
+    {
+        let font = end.first_child("a:latin").and_then(|l| ta(l, "typeface")).unwrap_or("");
+        para.x_mut().more_mut().end_font = Some(font.into());
+    }
     for child in p.child_elements() {
         match child.name() {
             "a:r" => para.runs.push(read_run(child, theme, rels, blip)),
-            "a:br" => para.runs.push(Run { text: "\n".into(), ..Run::default() }),
+            "a:br" => {
+                // the size of the break is the one of the line it ends, when that line has nothing else
+                let own = child.first_child("a:rPr").filter(|_| !theme.rules.ts_text).and_then(|r| ta(r, "sz"));
+                para.runs.push(Run { text: "\n".into(), sz: own.map(|v| pint(v) / 100.0), ..Run::default() });
+            }
             "a:fld" => {
                 // field: its own formatting as a run (rPr); the type stays for the live value
                 let mut fr = read_run(child, theme, rels, blip);
@@ -180,6 +207,9 @@ pub fn read_paragraph(p: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip
             }
             _ => {}
         }
+    }
+    if !theme.rules.ts_text && para.runs.iter().all(|r| r.text.is_empty()) && p.first_child("a:endParaRPr").is_none() {
+        para.x_mut().bare = Some(true);
     }
     para
 }
@@ -227,13 +257,25 @@ pub fn read_run(r: Element<'_>, theme: &Theme, rels: Option<&RelMap>, blip: Opti
         run.lang = ta(rpr, "lang").map(Into::into);
         // explicit b/i (including "0", which BLOCKS inheritance from the cascade)
         if let Some(b) = rpr.attr("b") {
-            run.bold = Some(b == "1");
+            run.bold = Some(if theme.rules.ts_text { b == "1" } else { on(b) });
         }
         if let Some(i) = rpr.attr("i") {
-            run.italic = Some(i == "1");
+            run.italic = Some(if theme.rules.ts_text { i == "1" } else { on(i) });
         }
         if ta(rpr, "u").is_some_and(|u| u != "none") {
             run.underline = Some(true);
+        }
+        if !theme.rules.ts_text {
+            if ta(rpr, "u") == Some("none") {
+                run.underline = Some(false);
+            }
+            let marks = crate::model::RunMarks {
+                highlight: crate::text_style::highlight_of(rpr, theme),
+                deco: crate::text_style::deco_of(rpr, theme),
+            };
+            if marks != crate::model::RunMarks::default() {
+                ex.marks = Some(Box::new(marks));
+            }
         }
         let e = read_run_extras(rpr);
         ex.baseline = e.baseline;

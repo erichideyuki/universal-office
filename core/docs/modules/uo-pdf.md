@@ -1122,7 +1122,7 @@ Measured on 5 synthetic decks (`l1`-`l4`, `pp-rules`; 60 link cases) and checked
   0.30 em for Aptos), 2.1 em tall, and the rectangle is the union of the shape's box and that object: the box grows by
   `max(0, 0.6 em − left inset)` to the left and, top-anchored, by `max(0, 0.34 em − top inset)` upwards and down to the object's
   bottom (60 pt text in an 80 pt box: 26 pt below it). The em is the shape's first run size. A shape without text keeps its box;
-  a turned shape keeps its turned box (PowerPoint places the object in the turned frame: not followed). `pp-clicks`: 10 of 10
+  a turned shape's rectangle joins its turned box to the object's first corner, turned with it. `pp-clicks`: 11 of 11
   matched within 0.78 pt (`click_reach`, `pdf/mod.rs`).
 
 Implementation: `uo_pptx::links::run_ranges` reads the ranges from the slide XML, table cells included (each cell its own text;

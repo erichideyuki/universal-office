@@ -134,6 +134,11 @@ What it does not answer, or answers with care:
   session, and the answer then depends on the document before.
 - **Measured in a lab, not read from a PDF** (`slides/links`, `fallback`, `rtl`, `bidi`, `dates`): `pptx-oracles.py` made
   these records from the measurements in `core/tests/fixtures`. Do not ask `office.mjs` for them.
+- **`without FONT` in a record of `slides/fallback`**: a font the measured machine did not have, with its spaces as `_`. Office's
+  cloud fonts (MS Mincho, PMingLiU) load only for a run that names them, so a character that falls back to one is drawn in the
+  next font of the engine's list, and the suite passes over the font and its open stand-in; a run whose slot names the font
+  still gets it. `without FONT CHARS` is a font that is there but has no glyph for these characters (Hangul in Yu Gothic).
+  Neither line changes what the engine asks for: on a machine with MS Mincho the engine takes it first.
 - **A workbook that prints the date or its folder** is refused, since `@ now` and `@ path` have to change with the answer:
   `xlsx-corpus.py answer`. `@ printer` names the printer driver its page depends on.
 - **Formulas**: `calc-cases.py excel <group>` asks Excel for the values, `calc-cases.py readback <group>` for the formula as

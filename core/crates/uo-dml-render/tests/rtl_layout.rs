@@ -126,8 +126,16 @@ fn body_of(case: &J) -> TextBody {
             let t = r.get("t").and_then(J::str).unwrap();
             let fam = r.get("font").and_then(J::str).unwrap_or("Liberation Serif");
             let b = if r.get("b").and_then(J::num) == Some(1.0) { " b=\"1\"" } else { "" };
+            // the lab's languages: the one named, none, or the script's
+            let lang = match r.get("lang") {
+                Some(J::Str(l)) => format!(" lang=\"{l}\""),
+                Some(_) => String::new(),
+                None if t.chars().any(|c| ('\u{590}'..='\u{5fe}').contains(&c)) => " lang=\"he-IL\"".into(),
+                None if t.chars().any(|c| ('\u{600}'..='\u{6ff}').contains(&c)) => " lang=\"ar-SA\"".into(),
+                None => " lang=\"en-US\"".into(),
+            };
             for (i, part) in t.split('\t').enumerate() {
-                let rpr = format!("<a:rPr sz=\"2400\"{b}><a:latin typeface=\"{fam}\"/><a:cs typeface=\"{fam}\"/></a:rPr>");
+                let rpr = format!("<a:rPr{lang} sz=\"2400\"{b}><a:latin typeface=\"{fam}\"/><a:cs typeface=\"{fam}\"/></a:rPr>");
                 if i > 0 {
                     xml.push_str(&format!("<a:r>{rpr}<a:t>\t</a:t></a:r>"));
                 }
@@ -225,15 +233,10 @@ fn sorted(mut v: Vec<(String, f64, f64)>) -> Vec<(String, f64, f64)> {
 /// Cases left out of the replay, with the reason.
 const SKIP: &[(&str, &str)] = &[
     ("ara-", "Times New Roman (Arabic): not in the repository; checked locally (uo-pptx `rtl_pdf` shaping notes)"),
-    ("rundir", "bidi order of hand-made run languages: oracle round 2, `uo-text-bidi.md` (the POWERPOINT preset is round 1's)"),
-    ("runlang", "bidi order of hand-made run languages: oracle round 2"),
-    ("onerun", "bidi order of hand-made run languages: oracle round 2"),
-    ("rtl-wrap-mixed", "bidi order of a wrapped mixed line: oracle round 2"),
     (
         "columns",
         "the column break: PowerPoint keeps a line whose top is inside the box (3 lines of 28.8 pt in 58 pt), the layout moves it when its bottom passes — an LTR rule, recorded, not front D; the column order is `columns_run_right_to_left`",
     ),
-    ("rtl-mixed-", "a space between a number and Hebrew in a run of another language: oracle round 2 (run languages)"),
 ];
 
 #[test]

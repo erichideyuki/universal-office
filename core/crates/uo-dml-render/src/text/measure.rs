@@ -651,6 +651,13 @@ impl<'t> Meter<'t> {
         got.unwrap_or(false)
     }
 
+    /// A12: the natural size of a picture (a picture bullet).
+    pub(crate) fn image_size(&mut self, media: MediaId) -> Option<(f64, f64)> {
+        let got = self.table.image_size(media);
+        self.ask(|| MeasureReq::ImageSize { media }, got.is_some());
+        got
+    }
+
     /// The layout's `measure(text, font)` in points.
     pub(crate) fn measure(&mut self, text: &str, f: &MFont<'_>) -> f64 {
         match self.kind {

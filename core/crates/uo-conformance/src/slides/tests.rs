@@ -109,7 +109,7 @@ fn letters_no_open_font_has() {
     // the advances are PowerPoint's: a line of each script as long as PowerPoint's
     let scripts = ['\u{e01}'..='\u{e5b}', '\u{900}'..='\u{97f}', '\u{620}'..='\u{6ff}', '\u{4e00}'..='\u{9fff}', '\u{ac00}'..='\u{d7a3}'];
     let mut n = [0; 5];
-    for c in group("b3a").iter().take(6) {
+    for c in group("b3a").iter().chain(group("text")) {
         let office = drawing::parse(c.record("office").unwrap()).unwrap();
         let ours = readings(c, &office);
         for (p, o) in office.pages.iter().zip(&ours) {
@@ -434,9 +434,9 @@ fn an_emoji_is_in_its_place() {
     assert_eq!((off("")["emoji"], off("m 130 50 130 50")["emoji"]), (1.0, 2.0));
     assert!(between("", "m 110 50 110 50").0["emoji"] == 1.0 && !off("").contains_key("boxes"));
     noticed("b1a/0019", "emoji", |x| x.replace(['\u{1f468}', '\u{1f469}', '\u{1f467}'], "x"));
-    // the arrows are emoji in PowerPoint's file and letters in ours, and the text before them is in its place
+    // the arrows are emoji without a selector: a picture in the room of the letter
     for at in ["samples/pb-trajetorias", "ppt/pb-trajetorias"] {
-        let o = check(case(at)).off;
-        assert!(o.iter().any(|(k, n)| k == "emoji" && *n == 2.0) && !o.iter().any(|(k, _)| k.starts_with("moved")), "{o:?}");
+        assert!(check(case(at)).equal(), "{at}: {:?}", check(case(at)));
     }
+    noticed("samples/pb-trajetorias", "emoji", |x| x.replace('\u{2197}', "x"));
 }

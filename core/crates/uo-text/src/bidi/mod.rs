@@ -295,6 +295,11 @@ pub enum RunModel {
     /// isolate (a plain run in a right-to-left paragraph is ordered as an LTR isolate, a `w:rtl` run in a left-to-right
     /// paragraph as an RTL isolate).
     Isolate,
+    /// PowerPoint: the direction of each run's LANGUAGE is the one its neutrals and brackets fall back to (N0, N2)
+    /// instead of the embedding's, the white space after a right-to-left letter goes with it, and in a right-to-left
+    /// language Latin letters and the numbers after them are islands of their own ([`BidiParagraph::islands`]).
+    /// [`RunSpan::rtl`] is the language's direction.
+    Language,
 }
 
 /// Rule N0 (paired brackets).
@@ -421,6 +426,16 @@ impl BidiRules {
         l1: L1Rule::Uax9,
         scope: ResolveScope::Paragraph,
     };
+    /// PowerPoint 365 with the runs of the file (`uo-text-bidi.md`, "Oracle round 3"): UAX #9 with the run's language as
+    /// the fallback direction. [`BidiRules::POWERPOINT`] is what the same rules give a typed text whose runs are not
+    /// known: PowerPoint splits it into runs by script.
+    pub const POWERPOINT_LANGUAGES: BidiRules = BidiRules {
+        runs: RunModel::Language,
+        brackets: BracketRule::Uax9,
+        neutrals: NeutralRule::Uax9,
+        l1: L1Rule::SegmentSeparatorsOnly,
+        ..BidiRules::POWERPOINT
+    };
     /// Excel 365 (29/29, context reading order 4/4; front D: the bracket context falls back to before the pair).
     pub const EXCEL: BidiRules = BidiRules {
         runs: RunModel::Plain,
@@ -465,9 +480,17 @@ pub struct BidiParagraph {
     seq: Seq,
     seq_levels: Vec<u8>,
     controls: Vec<u32>,
+    islands: Vec<u32>,
 }
 
 impl BidiParagraph {
+    /// [`RunModel::Language`]: the units (ascending) where a new island of the same level starts, ordered on its own in a
+    /// right-to-left paragraph although the level does not change.
+    #[must_use]
+    pub fn islands(&self) -> &[u32] {
+        &self.islands
+    }
+
     /// The paragraph embedding level.
     #[must_use]
     pub fn base_level(&self) -> Level {
@@ -602,6 +625,8 @@ pub struct BidiScratch {
     levels: Vec<u8>,
     line: Vec<line::Entry>,
     order: Vec<u32>,
+    /// the characters of right-to-left languages ([`RunModel::Language`])
+    langs: Vec<bool>,
     work: resolve::Work,
 }
 
@@ -619,6 +644,7 @@ impl BidiScratch {
         shrink(&mut self.levels);
         shrink(&mut self.line);
         shrink(&mut self.order);
+        shrink(&mut self.langs);
         self.work.shrink();
     }
 }
@@ -705,6 +731,7 @@ fn resolve_chars<I: Iterator<Item = (u32, u32)>>(
     out.seq.clear();
     out.seq_levels.clear();
     out.controls.clear();
+    out.islands.clear();
     let Ok(len32) = u32::try_from(len) else {
         return all_zero(out, 0);
     };
@@ -712,7 +739,7 @@ fn resolve_chars<I: Iterator<Item = (u32, u32)>>(
         return all_zero(out, 0);
     }
     let has_spans = spans.iter().any(|s| clamp(&s.range, len32).is_some());
-    let rtl_runs = rules.runs == RunModel::Isolate && runs.iter().any(|r| r.rtl && clamp(&r.range, len32).is_some());
+    let rtl_runs = rules.runs != RunModel::Plain && runs.iter().any(|r| r.rtl && clamp(&r.range, len32).is_some());
 
     // the fast path: one scan, nothing allocated
     let mut first_strong = None;
@@ -737,7 +764,7 @@ fn resolve_chars<I: Iterator<Item = (u32, u32)>>(
             BaseDirection::Rtl => Dir::Rtl,
             BaseDirection::FirstStrong { default } => first_strong.unwrap_or(default),
         };
-        // a run isolate in an LTR paragraph raises its text
+        // a run isolate in an LTR paragraph raises its text, a run's language its neutrals
         if para == Dir::Ltr && !rtl_runs {
             return all_zero(out, len32);
         }
@@ -766,7 +793,21 @@ fn resolve_chars<I: Iterator<Item = (u32, u32)>>(
         insert_virtual(scratch, len32, runs, spans, para, isolate_runs);
     }
     let seq = &scratch.seq;
-    resolve::resolve(&seq.cls, &seq.brk, para, rules, &mut scratch.work, &mut scratch.levels);
+    scratch.langs.clear();
+    if rules.runs == RunModel::Language {
+        scratch.langs.resize(seq.len(), false);
+        for run in runs.iter().filter(|r| r.rtl) {
+            let Some((start, end)) = clamp(&run.range, len32) else { continue };
+            let (from, to) = (seq.position(start), seq.position(end));
+            if let Some(slots) = scratch.langs.get_mut(from..to) {
+                slots.fill(true);
+            }
+        }
+    }
+    resolve::resolve(&seq.cls, &seq.brk, &scratch.langs, para, rules, &mut scratch.work, &mut scratch.levels);
+    let unit_of = |&i: &u32| usize::try_from(i).ok().and_then(|i| seq.unit.get(i)).copied();
+    out.islands.extend(scratch.work.islands.iter().filter_map(unit_of));
+    out.islands.sort_unstable();
 
     // per unit
     let mut levels = match std::mem::take(&mut out.levels) {
@@ -1029,7 +1070,7 @@ fn line_entries(p: &BidiParagraph, line: Range<u32>, scratch: &mut BidiScratch) 
                 sub.brk.extend_from_slice(br);
                 sub.unit.extend_from_slice(u);
             }
-            resolve::resolve(&sub.cls, &sub.brk, p.base.0, &p.rules, work, sub_levels);
+            resolve::resolve(&sub.cls, &sub.brk, &[], p.base.0, &p.rules, work, sub_levels);
             (&sub.cls[prefix..], &sub.unit[prefix..], &sub_levels[prefix..], 0)
         } else {
             (&seq.cls[..], &seq.unit[..], &p.seq_levels[..], a)

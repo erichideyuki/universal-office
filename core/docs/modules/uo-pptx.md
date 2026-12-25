@@ -1304,3 +1304,15 @@ Measured with the twins of `core/tests/corpus/files/ppt.uoc`; off in `ConvertOpt
 - A text box in columns has no properties in the binary: PowerPoint writes its picture and, in the `metroBlob`, the shape itself
   with its text. The converter gives the shape (its `p:spPr` and `p:txBody` as they are); the picture has a margin around it.
 - `txflTextFlow` 1 (msotxflTtoBA) is `vert="eaVert"`; 3 and 5 stay `vert`.
+
+## Placeholders a slide matches (2026-12, corpus `slides/text` `holder`, `holder-idx`)
+
+`!SlidesRules::ts_text`: a slide's placeholder belongs to the one of the layout with the same `idx` (0 when absent); the type
+does not decide, and the one of the layout is what the styles are chosen by. A date, footer or number without a partner stands at
+the corner of the slide, one line, not wrapped. Any other one without a partner and without a frame of its own is not
+drawn. `anchorCtr` and `upright` are inherited as the insets are.
+
+## The subtitle of a `.ppt` master (2026-12) — `ConvertOptions::ts_master_subtitle`
+
+A main master has no subtitle placeholder in PowerPoint. LibreOffice writes one;
+PowerPoint takes it for a shape of the master and prints its text on every slide.
