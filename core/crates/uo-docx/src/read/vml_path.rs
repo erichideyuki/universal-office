@@ -50,6 +50,12 @@ impl ShapeType {
 }
 
 impl ShapeType {
+    /// What reading the geometry of one shape of this type takes (characters).
+    #[must_use]
+    pub fn cost(&self) -> usize {
+        self.formulas.iter().fold(self.path.len() + self.adj.len(), |n, f| n + f.len())
+    }
+
     /// Takes from the look of the shape `el` what the type says it does not have.
     pub fn bare(&self, el: Element<'_>, style: &mut crate::model::drawing::ShapeStyle) {
         let says = |k: &str, child: &str| el.attr(k).is_some() || el.first_child(child).is_some_and(|c| c.attr("on").is_some());

@@ -4232,6 +4232,31 @@ From the conformance corpus (`core/tests/corpus/word`), Word 365 16.0; where a d
 Not done: the form of the wavy borders (gaps-other); a box around characters between two different ones
 (run-border); in mode 12 a table beside the text box of its own cell (w7c-txbxcell/lc-cell-lic0-c12).
 
+### Vertical merges cut by pages
+
+Measured in Word (corpus vmpages, vmsplit) and checked for what the corpus lacks by `tests/table_pages.rs`: 240 generated tables,
+every cell's text once, on its own shading, inside the page body.
+
+- **The row that ends a merge** whose text needs more than the page has stays when its own cells fit. Its part here ends where the
+  last line of the merged text that fits does, not at the foot of the page, and the text goes on in the rest of the row
+  (`RowSplit::split_merged`, `MergeNeed`). When its own cells do not fit either, the part above also goes down to that line. Before,
+  the row went down whole, and a text longer than a page ran past its foot. `MergeRests` keeps what is left of a text, so a long
+  merge is not cut from its beginning on every page.
+- **The height of that row** on the last page is its top band, the rest of the text and what is the row's own under it (the closing
+  border of the table; with cell spacing also the spacing and the frame): not the border over the next row (`merge_foot`).
+- **Where the text stands** on each page: under the band of the row that is the first there, not that of the merge's first row.
+- **Floating tables**: the same, and the background is a band on each page (`PageFills`); it was painted whole on the first page.
+  The columns of a page are places of their own.
+- **Nested merges at a cut** (`table/nested.rs`): the same. `CellContent.merges` names the merges of a nested table's rows, with
+  their background and text, which are divided with the cell.
+- **Cell spacing**: a merged cell has one box of borders over its rows, over the spacing between them too; it closes at the foot of
+  the page, and on the next one it is open at the top, its sides up to the frame. The shading of a cell is between its borders.
+
+Not done: the shading of a merged cell in header rows that are themselves cut between two pages is painted whole on the first one.
+
+A cell of hundreds of pages is still quadratic (each page copies the rest of it): 1,000 lines 0.4 s, 12,000 lines on 200 pages about
+6 s.
+
 ## WordCraft study — fields
 
 Fields, lists, font names and the English hyphenation data (plan `core/target/wordcraft-study/PLAN-fields.md`, verdicts

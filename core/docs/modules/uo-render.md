@@ -1747,3 +1747,11 @@ presets, filled).
   shape at each instant. The other directions of strips, wedge and split follow by symmetry.
 - The transitions that are sheets in space are meshes of affine cells with one camera (2.4 slide heights away), their poses fitted at twelve
   instants of the films. Wheel, wedge and clock use the masks.
+- The light of the sides (the white of the films of cube, rotate, box and orbit, four variants, every third frame): full until the cosine of the angle
+  to the viewer is 0.53, then darker by 0.75 of what is missing; a sheet that flips is darker by 0.42 (1 - cos). The shade of a transition of the
+  content is on the content only: the sheet it is on is not seen.
+- A mask goes on past the box with the turn of its edge (outline, shadow, text that does not fit), and a straight line has a box 8 px high: with
+  the bare box a line was not seen until its wipe ended. Not measured on a film: the decks have no lines.
+- Cost at 1920 x 1080 in the script, headless Chromium: the pixels of the two slides are read once a transition (`paintTransition` `keys`, about 40 ms before
+  in each frame of the seven transitions of the content), and the pieces are painted 64 to a fill (vortex 100 to 2 ms, crumbs 195 to 3 ms:
+  one clip with all of them is worse than linear).

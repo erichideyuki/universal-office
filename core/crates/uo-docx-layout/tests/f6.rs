@@ -151,7 +151,7 @@ impl CellLayouter for Synth {
                             c.lines.push(s);
                         }
                         let h = row.height;
-                        nest.push(NestRow { top: y, row: Box::new(row), items: ids, lines: nl });
+                        nest.push(NestRow { top: y, row: std::sync::Arc::new(row), items: ids, lines: nl });
                         y += h;
                     }
                 }
@@ -187,6 +187,7 @@ impl CellLayouter for Synth {
             }
         }
         Ok(PreparedPara {
+            run_borders: false,
             para: LParaId(0),
             ppr: Arc::default(),
             style_id: None,
@@ -415,7 +416,7 @@ fn scenario(doc: &Document, ts: &[Table], o: &LayoutOptions) -> (usize, usize) {
             rows += tl.rows.len();
             let mut moved = IndexSet::new();
             for (ri, r) in tl.rows.iter().enumerate() {
-                let r2 = merge_text_first(&tl.rows, ri, r, &mut moved, &mut |_| true).unwrap();
+                let r2 = merge_text_first(&tl.rows, ri, r, &mut moved, &mut |_, _| true).unwrap();
                 let r3 = drop_moved(r2.as_ref().unwrap_or(r), &moved);
                 let _ = at_page_top(r3.as_ref().or(r2.as_ref()).unwrap_or(r)).unwrap();
                 if let Some(sp) = &r.split {

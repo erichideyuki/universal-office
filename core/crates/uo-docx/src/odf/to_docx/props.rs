@@ -41,6 +41,9 @@ pub enum R {
     Lang,
 }
 
+/// The tab stops of a paragraph in Word.
+const MAX_TABS: usize = 64;
+
 const COUNT: usize = R::Lang as usize + 1;
 
 /// The properties that switch: set in a paragraph and in a character style, they cancel out in Word.
@@ -255,8 +258,9 @@ pub fn run_format(e: Option<Element<'_>>, ix: &Index<'_>, inherited: impl Fn() -
         f.set(R::Vert, v);
     }
     let lang = |l: &str, c: &str| {
-        let l = a(l).filter(|l| !matches!(*l, "none" | "zxx" | "") && l.bytes().all(|b| b.is_ascii_alphanumeric()))?;
-        let c = a(c).filter(|c| *c != "none" && !c.is_empty() && c.bytes().all(|b| b.is_ascii_alphanumeric()));
+        let is_tag = |t: &&str| (1..=8).contains(&t.len()) && t.bytes().all(|b| b.is_ascii_alphanumeric());
+        let l = a(l).filter(|l| !matches!(*l, "none" | "zxx")).filter(is_tag)?;
+        let c = a(c).filter(|c| *c != "none").filter(is_tag);
         Some(c.map_or_else(|| l.to_owned(), |c| format!("{l}-{c}")))
     };
     let langs = [
@@ -444,7 +448,7 @@ impl ParaFormat {
                 _ => return None,
             })
         });
-        for t in e.first_child("style:tab-stops").into_iter().flat_map(|t| t.children_named("style:tab-stop")) {
+        for t in e.first_child("style:tab-stops").into_iter().flat_map(|t| t.children_named("style:tab-stop")).take(MAX_TABS) {
             let Some(pos) = length(t.attr("style:position")) else { continue };
             let kind = match t.attr("style:type") {
                 Some("right") => "right",

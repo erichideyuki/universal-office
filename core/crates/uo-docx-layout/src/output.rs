@@ -154,9 +154,9 @@ pub struct LineRef {
     pub path: RefPath,
 }
 
-/// The segments of a TS ref path.
+/// The segments of a TS ref path (shared by the copies of a line).
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Default)]
-pub struct RefPath(pub Box<[u32]>);
+pub struct RefPath(pub std::sync::Arc<[u32]>);
 
 /// The story of a line ref.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

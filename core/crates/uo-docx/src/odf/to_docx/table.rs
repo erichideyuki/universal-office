@@ -49,11 +49,16 @@ fn flat<'d>(e: Element<'d>, item: &str, header: bool, depth: u32, out: &mut Vec<
 }
 
 impl<'d> Conv<'_, 'd> {
-    pub fn table(&mut self, e: Element<'d>, part: &mut Part) {
+    pub fn table(&mut self, e: Element<'d>, part: &mut Part, at: Place) {
         if self.depth >= self.limits.max_nesting {
             let text = e.text_content();
             self.plain(&text, part);
             return;
+        }
+        if at == Place::Body {
+            let style = e.attr("table:style-name");
+            let master = style.and_then(|n| self.ix.automatic("table", n)).and_then(|s| s.attr("style:master-page-name"));
+            self.new_page("table", style, master.filter(|m| !m.is_empty()), part);
         }
         self.depth += 1;
         self.table_inner(e, part);
@@ -75,6 +80,8 @@ impl<'d> Conv<'_, 'd> {
                 of("style:rel-column-width").and_then(|v| Some(uo_jsnum::parse::to_number(v.strip_suffix('*')?))).filter(|v| *v > 0.0);
             let column = Column { width: length(of("style:column-width")), share, cell: c.attr("table:default-cell-style-name") };
             let n = count(c, "table:number-columns-repeated", MAX_COLUMNS.saturating_sub(columns.len()).max(1));
+            // each one is said in the grid
+            let n = if n == 1 || self.repeat(n * 32) { n } else { 1 };
             columns.resize((columns.len() + n).min(MAX_COLUMNS), column);
         }
         let mut rows = Vec::new();
@@ -113,8 +120,15 @@ impl<'d> Conv<'_, 'd> {
         let start = part.x.len();
         let mut merged: Vec<Option<Merged>> = vec![None; columns.len()];
         for (r, header) in rows {
-            for _ in 0..count(r, "table:number-rows-repeated", MAX_REPEAT) {
+            for i in 0..count(r, "table:number-rows-repeated", MAX_REPEAT) {
+                let before = part.x.len();
+                if i > 0 && !self.repeat(0) {
+                    break;
+                }
                 self.row(r, header, &columns, &widths, &mut merged, part);
+                if i > 0 {
+                    self.repeat(part.x.len() - before);
+                }
             }
         }
         if part.x.len() == start {
@@ -146,15 +160,19 @@ impl<'d> Conv<'_, 'd> {
             pr.push_str("<w:tblHeader/>");
         }
         let fill = of(self, "fo:background-color").and_then(hex);
+        if !self.repeat(0) {
+            merged.fill(None);
+        }
         let mut x = String::new();
         let mut at = 0usize;
         // covered cells that belong to the one before
         let mut skip = 0usize;
         for c in r.child_elements().filter(|c| matches!(c.name(), "table:table-cell" | "table:covered-table-cell")) {
-            for _ in 0..count(c, "table:number-columns-repeated", MAX_COLUMNS) {
-                if at >= columns.len() && skip == 0 {
+            for i in 0..count(c, "table:number-columns-repeated", MAX_COLUMNS) {
+                if at >= columns.len() && skip == 0 || i > 0 && !self.repeat(0) {
                     break;
                 }
+                let start = x.len();
                 let covered = c.name() == "table:covered-table-cell";
                 if covered && skip > 0 {
                     skip -= 1;
@@ -165,6 +183,7 @@ impl<'d> Conv<'_, 'd> {
                     while let Some(n) = go_on(merged, at, widths, &mut x) {
                         at += n;
                     }
+                    self.repeat(x.len() - start);
                 }
                 if covered {
                     if let Some(n) = go_on(merged, at, widths, &mut x) {
@@ -196,11 +215,16 @@ impl<'d> Conv<'_, 'd> {
                 }
                 at += span;
                 skip = span - 1;
+                if i > 0 {
+                    self.repeat(x.len() - start);
+                }
             }
         }
+        let start = x.len();
         while let Some(n) = go_on(merged, at, widths, &mut x) {
             at += n;
         }
+        self.repeat(x.len() - start);
         if x.is_empty() {
             return;
         }

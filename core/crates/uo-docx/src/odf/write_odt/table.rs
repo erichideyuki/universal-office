@@ -19,6 +19,24 @@ struct Slot<'c> {
     span: usize,
 }
 
+/// `n` cells a merge covers.
+fn covered_cells(n: usize) -> String {
+    match n {
+        0 => String::new(),
+        1 => "<table:covered-table-cell/>".to_owned(),
+        n => format!("<table:covered-table-cell table:number-columns-repeated=\"{n}\"/>"),
+    }
+}
+
+/// `n` columns a row leaves out.
+fn empty_cells(n: usize, x: &mut String) {
+    match n {
+        0 => {}
+        1 => x.push_str("<table:table-cell><text:p/></table:table-cell>"),
+        n => x.push_str(&format!("<table:table-cell table:number-columns-repeated=\"{n}\"><text:p/></table:table-cell>")),
+    }
+}
+
 /// Which parts of a table style a table shows.
 struct Look {
     first_row: bool,
@@ -99,8 +117,15 @@ impl Writer<'_> {
         if pr.bidi_visual == Some(true) {
             attrs.push_str(" style:writing-mode=\"rl-tb\"");
         }
-        let master = self.master.take().and_then(|m| m.split_once('|').map(|m| m.0.to_owned()));
-        let master = master.map(|m| format!(" style:master-page-name=\"{m}\"")).unwrap_or_default();
+        let mut master = String::new();
+        if let Some(m) = self.master.take() {
+            // the page number is after the name
+            let (m, number) = m.split_once('|').unwrap_or((&m, ""));
+            master = format!(" style:master-page-name=\"{m}\"");
+            if !number.is_empty() {
+                attrs.push_str(&format!(" style:page-number=\"{number}\""));
+            }
+        }
         let name = self.auto.name("Table", format!(" style:family=\"table\"{master}><style:table-properties{attrs}/></style:style>"));
         self.frames += 1;
         x.push_str(&format!("<table:table table:name=\"Table{}\" table:style-name=\"{name}\">", self.frames));
@@ -144,12 +169,12 @@ impl Writer<'_> {
             let mut at = 0;
             for (c, s) in slots.iter().enumerate() {
                 // the columns a row leaves out before its cells
-                x.push_str(&"<table:table-cell><text:p/></table:table-cell>".repeat(s.at.saturating_sub(at)));
+                empty_cells(s.at.saturating_sub(at), x);
                 at = s.at + s.span;
                 let pos = ((r, rows.len()), (c, c + 1 == slots.len()));
                 self.cell(s, &rows, &style, &pr, &look, pos, x)?;
             }
-            x.push_str(&"<table:table-cell><text:p/></table:table-cell>".repeat(widths.len().saturating_sub(at)));
+            empty_cells(widths.len().saturating_sub(at), x);
             x.push_str("</table:table-row>");
             if r + 1 == headers {
                 x.push_str("</table:table-header-rows>");
@@ -171,10 +196,10 @@ impl Writer<'_> {
         ((r, n), (c, last)): ((usize, usize), (usize, bool)),
         x: &mut String,
     ) -> Result<(), DocxError> {
-        let covered = "<table:covered-table-cell/>".repeat(s.span - 1);
+        let covered = covered_cells(s.span - 1);
         let merge = |c: &Cell| c.tc_pr.as_deref().and_then(|p| p.v_merge.clone());
         if merge(s.cell).as_deref() == Some("continue") && r > 0 {
-            x.push_str(&format!("<table:covered-table-cell/>{covered}"));
+            x.push_str(&covered_cells(s.span));
             return Ok(());
         }
         let mut down = 1;

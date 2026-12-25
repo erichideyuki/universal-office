@@ -155,11 +155,17 @@ pub fn waits_for_next(a: &TimeArena, step: &AnimStep) -> bool {
     !a.ts && step.effects.iter().enumerate().any(|(i, e)| on_next(e) && next_in_step(step, i).is_none())
 }
 
-/// When effect `i` of a step dims or hides its target, from the start of the step; `next` is when the next step begins.
+/// When effect `i` of a step dims or hides its target, from the start of the step; `next` is when the next step begins. An effect
+/// repeated until the next click ends there.
 pub fn after_at(a: &TimeArena, step: &AnimStep, i: usize, next: f64) -> Option<f64> {
     let e = step.effects.get(i)?;
     let after = a.node(e.node).ctn_x().after().filter(|_| !a.ts)?;
-    Some(if after.on_next { next_in_step(step, i).map_or(next, |n| n.start_ms) } else { e.start_ms + e.dur_ms })
+    let end = e.start_ms + e.dur_ms;
+    Some(match (after.on_next, e.end_on_next) {
+        (true, _) => next_in_step(step, i).map_or(next, |n| n.start_ms),
+        (_, Some(true)) => math::min(end, next),
+        _ => end,
+    })
 }
 
 fn first_of<'a>(a: &'a TimeArena, id: NodeId, tag: &str) -> Option<&'a TimeNode> {

@@ -198,6 +198,7 @@ fn para(text: &str) -> PreparedPara {
         })
         .collect();
     PreparedPara {
+        run_borders: false,
         para: LParaId(0),
         ppr: Arc::default(),
         style_id: None,

@@ -65,6 +65,15 @@ fn keep_first_lines(cx: &mut Cx<'_, '_>, c: &CellContent, ih: f64) -> LResult<Op
     crate::table::split_content(cx, &bare, first)
 }
 
+/// The blocks of the rest of a chain that a box lays out at first: all of the rest, for every box, is quadratic.
+const FIRST_BLOCKS: usize = 8;
+
+/// The blocks of `c` go on at least two past the one that crosses `ih`: what comes after them does not change the cut there.
+fn past(c: &CellContent, ih: f64) -> bool {
+    let below = || c.lines.iter().filter(|l| l.y >= ih).filter_map(|l| top_block_of(&l.at));
+    below().min().zip(below().max()).is_some_and(|(a, b)| b >= a.saturating_add(2))
+}
+
 /// `{ items: [], lines: [], height: 0 }`.
 fn empty() -> CellContent {
     CellContent {
@@ -75,6 +84,7 @@ fn empty() -> CellContent {
         first_keep_next: false,
         paras: None,
         nest: None,
+        merges: None,
         align_h: OptF64::NONE,
         shape: false,
     }
@@ -204,7 +214,7 @@ fn remap_lines(lines: Vec<PassLine>, map: &[u32], cont: u32, rows: u32) -> Vec<P
             l.start = l.start.saturating_add(cont);
             l.end = l.end.saturating_add(cont);
             if let Some(cs) = &mut l.chars {
-                for c in cs.iter_mut() {
+                for c in Arc::make_mut(cs) {
                     c.0 = c.0.saturating_add(cont);
                 }
             }
@@ -355,15 +365,24 @@ impl Engine {
                 let mut cx2 = super::flow::with_ldoc!(cx, cx.ldoc);
                 let iw = jm::max(1.0, fr.iw);
                 let field_ps = env0.field_ps;
-                self.pure_static(&mut cx2, |e, cx| {
-                    let saved = e.field_page;
-                    if field_ps.is_some() {
-                        e.field_page = field_ps;
+                // the last box takes all that is left; for the others, blocks that fill the box and some more are enough
+                let mut n = if k + 1 < n_members { FIRST_BLOCKS } else { usize::MAX };
+                loop {
+                    let some = blocks.get(..n).unwrap_or(&blocks);
+                    let c = self.pure_static(&mut cx2, |e, cx| {
+                        let saved = e.field_page;
+                        if field_ps.is_some() {
+                            e.field_page = field_ps;
+                        }
+                        let r = e.layout_static(cx, some, 0.0, iw, &env, &txbx, None, 0.0, None);
+                        e.field_page = saved;
+                        r
+                    })?;
+                    if some.len() == blocks.len() || past(&c, fr.ih) {
+                        break c;
                     }
-                    let r = e.layout_static(cx, &blocks, 0.0, iw, &env, &txbx, None, 0.0, None);
-                    e.field_page = saved;
-                    r
-                })?
+                    n = n.saturating_mul(2);
+                }
             };
             // the continuation's first line is not the paragraph's first (widows/orphans)
             if cur_cont != 0
@@ -413,10 +432,17 @@ impl Engine {
                 {
                     let fl = c.lines.get(fi).ok_or(LayoutError::Internal("chain: line"))?;
                     let (jt, r0) = (block_num(&fl.at), row);
-                    let nr = c
-                        .nest
-                        .as_ref()
-                        .and_then(|ns| ns.iter().find(|n| n.lines.iter().any(|l| block_num(&l.at) == jt && row_num(&l.at) == r0)));
+                    let nr = c.nest.as_ref().and_then(|ns| {
+                        let own = ns.iter().find(|n| n.lines.iter().any(|l| block_num(&l.at) == jt && row_num(&l.at) == r0));
+                        // (a line of a merged cell: the row where the merge begins)
+                        let merge = || {
+                            let of = |m: &&crate::table::NestMerge| {
+                                m.text.as_ref().is_some_and(|t| fl.obj.is_some_and(|o| t.lines.contains(&o)))
+                            };
+                            ns.get(c.merges.iter().flatten().find(of)?.first)
+                        };
+                        own.or_else(merge)
+                    });
                     if let Some(nr) = nr
                         && nr.top < cut - 0.01
                     {

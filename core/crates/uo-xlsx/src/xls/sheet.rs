@@ -1258,7 +1258,7 @@ pub fn read_sheet(
                 }
             }
             rt::AUTOFILTERINFO => rd.sh.has_auto_filter = true,
-            rt::AUTOFILTER => rd.sh.filter_columns.extend(read_auto_filter(&r, b8, &cp)),
+            rt::AUTOFILTER => super::filter::add(&mut rd.sh.filter_columns, read_auto_filter(&r, b8, &cp)),
             rt::AUTOFILTER12 => read_auto_filter12(&r, &mut rd.sh.filter_columns),
             rt::CONTINUEFRT12 => more_criteria(&r, &cp, &mut rd.sh.filter_columns),
             rt::MSODRAWING => rd.add_drawing(&rec.data),

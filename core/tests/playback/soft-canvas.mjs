@@ -162,10 +162,22 @@ export class SoftContext {
       } else if (op === 'source-over') {
         for (let q = 0; q < 3; q++) data[o + q] = data[o + q] * (1 - a) + p[q] * a;
         data[o + 3] = data[o + 3] * (1 - a) + a;
+      } else if (op === 'source-atop') {
+        for (let q = 0; q < 3; q++) data[o + q] = data[o + q] * (1 - a) + p[q] * a * data[o + 3];
       } else throw new Error(op);
     }
   }
+  /** a picture that is painted once, from the origin */
+  createPattern(img) { return { img }; }
   #paint() {
+    if (this.fillStyle.img) {
+      const inv = inverse(this.m), { w, h, data } = this.fillStyle.img;
+      return (x, y) => {
+        const u = Math.floor(inv[0] * x + inv[2] * y + inv[4]), v = Math.floor(inv[1] * x + inv[3] * y + inv[5]), o = (v * w + u) * 4;
+        if (u < 0 || v < 0 || u >= w || v >= h || !data[o + 3]) return [0, 0, 0, 0];
+        return [data[o] / data[o + 3], data[o + 1] / data[o + 3], data[o + 2] / data[o + 3], data[o + 3]];
+      };
+    }
     if (this.fillStyle instanceof Gradient) {
       const inv = inverse(this.m), g = this.fillStyle;
       return (x, y) => g.pick(inv[0] * x + inv[2] * y + inv[4], inv[1] * x + inv[3] * y + inv[5]);

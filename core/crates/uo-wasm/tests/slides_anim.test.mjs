@@ -49,6 +49,19 @@ function deckBytes(key) {
   return existsSync(f) ? new Uint8Array(readFileSync(f)) : new Uint8Array(buildGroupDeck(m[1], Number(m[2])).bytes);
 }
 
+/**
+ * Whether slide `n` has a cloud. Its arcs are Office's, not the TS's: the TS measured their
+ * angles after the stretch to the shape (uo-drawingml preset_parity.rs `office_arcs`; record uo-drawingml, "Conformance: the arcs of
+ * a stretched path").
+ */
+function hasCloud(deck, n) {
+  const text = (part) => { const b = deck.part(part); return b ? Buffer.from(b).toString('utf8') : ''; };
+  return /prst="cloud(Callout)?"/.test(text(`ppt/slides/slide${n + 1}.xml`));
+}
+
+/** The stream without the arguments of the arcs: the number of arcs and every other line still count. */
+const withoutArcs = (lines) => (typeof lines === 'string' ? lines.split('\n').filter((l) => l.length) : lines).map((l) => (l.startsWith('ellipse ') ? 'ellipse' : l));
+
 /** `[{ deck, frames: [{ slide, header, lines, error }] }]` of an `anim-*.ops.gz`. */
 function parseAnim(text) {
   const decks = [];
@@ -90,7 +103,7 @@ function animGate(capture) {
   const file = join(process.env.UO_ANIM_DIR ?? capturesDir, `${capture}.ops.gz`);
   test(`the stage list + slot frame equal the frozen TS animated frames (${capture})`, { skip: !existsSync(file) && `${capture}.ops.gz not captured` }, () => {
     const decks = parseAnim(gunzipSync(readFileSync(file)).toString('utf8'));
-    let nDecks = 0, compared = 0, equal = 0, reemit = 0, slotsTotal = 0, reused = 0, probed = 0;
+    let nDecks = 0, compared = 0, equal = 0, reemit = 0, slotsTotal = 0, reused = 0, probed = 0, clouds = 0;
     const bad = [];
     for (const { deck: key, frames } of decks) {
       if (nDecks >= DECKS) break;
@@ -110,8 +123,9 @@ function animGate(capture) {
         compared++;
         slotsTotal += r.slots;
         if (r.replaced) reemit++;
-        const c = compare(form(f.lines, 'draw'), r.text, { which: 'draw', eps: 0 });
+        let c = compare(form(f.lines, 'draw'), r.text, { which: 'draw', eps: 0 });
         if (c.equal) equal++;
+        else if (hasCloud(deck, f.slide) && (c = compare(withoutArcs(form(f.lines, 'draw')), withoutArcs(r.text), { which: 'draw', eps: 0 })).equal) clouds++;
         else bad.push(`${label} line ${c.index}: TS ${c.a?.slice(0, 120)} | RUST ${c.b?.slice(0, 120)}`);
         // the stage reused across the frames of the deck gives the same stream, except the `chartPartBounds` probes, which
         // the TS draws only while its bounds cache misses (the first frame of a stage: a fresh view always is one)
@@ -124,7 +138,7 @@ function animGate(capture) {
       tl.free();
       deck.free();
     }
-    console.log(`  ${capture}: ${nDecks} decks, ${compared} frames compared, ${equal} equal, ${reused} equal through a reused stage (+${probed} without the first frame's chart probes), ${reemit} with re-emitted shapes, ${slotsTotal} slots`);
+    console.log(`  ${capture}: ${nDecks} decks, ${compared} frames compared, ${equal} equal, ${clouds} equal but for the arcs of a cloud, ${reused} equal through a reused stage (+${probed} without the first frame's chart probes), ${reemit} with re-emitted shapes, ${slotsTotal} slots`);
     if (process.env.UO_ANIM_LIST) for (const b of bad) console.log("  BAD", b.slice(0, 200));
     assert.deepEqual(bad.slice(0, 5), [], `${bad.length} frames differ`);
     assert.ok(compared > 0);

@@ -144,6 +144,9 @@ const PREV_KEYS = new Set(['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace', 'p', '
 
 const stopped = (): Error => new Error('uo-slides: the engine instance stopped');
 
+/** The transitions put on a stage, of all the viewers of the page (`passKey`). */
+let passes = 0;
+
 /**
  * <universal-slides-viewer> — a pure VIEWER of .pptx presentations, faithful to PowerPoint: loads bytes (or `src` by URL),
  * navigates, paints each slide on a canvas, presents (animations and transitions), opens hyperlinks and renders thumbnails. It
@@ -287,7 +290,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
       fontStack: this.fontStackFor,
       image: (part) => { const e = this.imageCache.get(part); return e?.ready ? e.img : null; },
       source: () => UniversalSlidesViewerElement.engineSource,
-      prepared: () => { if (this.isConnected) { this.paint(); this.controls?.renderThumbs(); } },
+      prepared: () => { if (this.isConnected) { this.passKey = ''; this.paint(); this.controls?.renderThumbs(); } },
       fallbackFamilies: this.scriptFallbacksFor,
     };
   }
@@ -489,7 +492,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
   private remeasureFrame = 0;
   private remeasureTimer = 0;
   private remeasureLater(): void {
-    const again = (): void => { if (this.isConnected) { this.rust?.fontsChanged(); this.paint(); } };
+    const again = (): void => { if (this.isConnected) { this.passKey = ''; this.rust?.fontsChanged(); this.paint(); } };
     if (!this.remeasureFrame && typeof requestAnimationFrame === 'function') {
       this.remeasureFrame = requestAnimationFrame(() => { this.remeasureFrame = requestAnimationFrame(() => { this.remeasureFrame = 0; again(); }); });
     }
@@ -520,6 +523,10 @@ export class UniversalSlidesViewerElement extends HTMLElement {
   private fromCanvas: HTMLCanvasElement | null = null;
   private toCanvas: HTMLCanvasElement | null = null;
   private fromKey = '';
+  /** the transition on the stage (its two slides) and its number, never given again in the page: the painter keeps what it reads
+   *  from the two pictures under it */
+  private passKey = '';
+  private pass = 0;
   /** Video/audio/GIF of the stage. */
   protected media = new MediaPlayer(() => this.paint());
 
@@ -604,7 +611,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
         // the frame is a pure function of time: seeking = moving the clock's origin
         a.t0 = this.now() - f * a.tl.durationMs;
         a.pos = -1;
-        this.fromKey = '';
+        this.fromKey = this.passKey = '';
       },
       hasMedia: () => this.deckHasMedia(),
       isMuted: () => this.media.muted,
@@ -1041,7 +1048,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     this.media.clock = {};
     for (let i = 0; i < this.slideCount(); i++) this.warmGifsOf(i);
     this.show = { ss: new ShowMachine(rs, now), rafId: 0, timer: 0, fullscreen: full, kiosk };
-    this.fromKey = '';
+    this.fromKey = this.passKey = '';
     this.badge.style.display = 'none';
     if (full) {
       document.addEventListener('fullscreenchange', this.onFullscreenChange);
@@ -1149,7 +1156,7 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     const blob = new Blob([buf], { type: mime });
     const url = URL.createObjectURL(blob);
     img.onload = () => {
-      entry.ready = true; this.rust?.imageReady(part, img); this.paint(); URL.revokeObjectURL(url);
+      entry.ready = true; this.passKey = ''; this.rust?.imageReady(part, img); this.paint(); URL.revokeObjectURL(url);
       // consumers (the thumbnail pane) paint again
       this.dispatchEvent(new CustomEvent('us-image', { detail: { part } }));
     };
@@ -1206,14 +1213,14 @@ export class UniversalSlidesViewerElement extends HTMLElement {
     const info = rtl?.info() ?? { durationMs: 0, tickMs: 0, mediaClock: 1, slides: [] };
     const tl: PlaybackTimeline = { slides: info.slides, durationMs: info.durationMs, tickMs: info.tickMs, mediaClock: info.mediaClock };
     this.media.mode = opts.media ?? 'realtime';
-    // emulated export (tickMs): media starts 2 ticks after the command and runs on the transitions' clock
+    // emulated export (tickMs): media starts 4 ticks after the command and runs on the transitions' clock
     this.media.clock = tl.tickMs > 0 ? { latencyMs: 4 * tl.tickMs, scale: tl.mediaClock } : {};
     for (let i = 0; i < this.slideCount(); i++) this.warmGifsOf(i);
     const from = opts.from ?? 0;
     const first = tl.slides.find((s) => s.index >= from);
     const now = (window.performance ?? Date).now();
     this.auto = { tl, t0: now - (first?.startMs ?? 0), loop: opts.loop ?? false, rafId: 0, pos: -1, ended: false, rtl };
-    this.fromKey = '';
+    this.fromKey = this.passKey = '';
     this.badge.style.display = 'none';
     // ended: the LAST frame stays (the stage) but it is no longer "playing" — any navigation or Esc goes back to normal
     const finish = (a: NonNullable<typeof this.auto>): void => {
@@ -1421,8 +1428,13 @@ export class UniversalSlidesViewerElement extends HTMLElement {
       x: fit.ox * dpr, y: fit.oy * dpr,
       w: z.w * fit.scale * dpr, h: z.h * fit.scale * dpr,
     };
+    const pass = `${key}>${slide.index}`;
+    if (pass !== this.passKey) { this.passKey = pass; this.pass = ++passes; }
+    // the slide that comes stays as it is until the end, but for a video that loads and, going back, an effect that never ends
+    const still = !this.slideHasMedia(slide.index) && !(from && slide.index < from.slide.index);
     // the transition painter is engine-side shell code (core/crates/uo-wasm/js/slides-transition.ts), loaded with the engine
-    this.rustModLoaded?.paintTransition(ctx, fromCv, to, tr, progress, rect, this.canvas.width, this.canvas.height);
+    this.rustModLoaded?.paintTransition(ctx, fromCv, to, tr, progress, rect, this.canvas.width, this.canvas.height,
+      [`${this.pass}<`, still ? `${this.pass}>` : undefined]);
     ctx.restore();
     if (this.media.mode === 'realtime') this.media.syncRealtime();
   }

@@ -744,6 +744,7 @@ fn map_prepared(p: &mut PreparedPara, f: &mut impl FnMut(RunKey) -> Option<RunKe
         rev_bars: _,
         math: _,
         char_grid: _,
+        run_borders: _,
         rtl: _,
         bidi: _,
         shaped: _,

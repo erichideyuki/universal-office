@@ -98,7 +98,7 @@ pub struct CtnExtras {
     pub decel: Option<f64>,
     pub spd: Option<f64>,
     pub tm_filter: Option<Box<[(f64, f64)]>>,
-    pub end_evts: Option<Vec<Box<str>>>,
+    pub end_evts: Option<Box<[Box<str>]>>,
     pub iterate: Option<Iterate>,
     /// A bounce and an after-effect, which few effects have.
     pub ending: Option<Box<Ending>>,
@@ -404,11 +404,6 @@ impl TimingModel {
         self.nodes.children.shrink_to_fit();
         for n in &mut self.nodes.nodes {
             n.st.shrink_to_fit();
-            if let Some(x) = n.ctn_extras.as_deref_mut() {
-                for v in x.end_evts.iter_mut() {
-                    v.shrink_to_fit();
-                }
-            }
             if let Some(b) = n.behavior.as_deref_mut() {
                 for v in b.attr_names.iter_mut() {
                     v.shrink_to_fit();

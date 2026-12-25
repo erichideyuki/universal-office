@@ -160,7 +160,7 @@ impl<'d> Conv<'_, 'd> {
             let before = std::mem::take(&mut self.prefix);
             text = self.apart(st.part, |c, part| {
                 if is_table {
-                    c.table(content, part);
+                    c.table(content, part, Place::Inside);
                 } else {
                     c.blocks(content, part, Place::Inside, None);
                 }

@@ -108,9 +108,13 @@ pub trait ObjectHost {
     }
     /// Keeps a `v:shapetype` for the shapes after it; a host of one object needs none.
     fn add_vml_type(&mut self, _id: &str, _ty: ShapeType) {}
-    /// The `v:shapetype` met before under this id.
-    fn vml_type(&self, _id: &str) -> Option<Arc<ShapeType>> {
+    /// The `v:shapetype` met before under this id, to read the geometry of a shape from it.
+    fn vml_type(&mut self, _id: &str) -> Option<Arc<ShapeType>> {
         None
+    }
+    /// Whether there is one.
+    fn has_vml_type(&self, _id: &str) -> bool {
+        false
     }
 }
 
@@ -1652,7 +1656,7 @@ fn vml_textbox_finish(
 /// The fill, the outline and the geometry of a VML shape of a size, and how far its text stands from the sides (fractions
 /// of the size).
 #[inline(never)]
-fn vml_style_of(el: Element<'_>, (w, h): (f64, f64), host: &dyn ObjectHost) -> (ShapeStyle, Option<[f64; 4]>) {
+fn vml_style_of(el: Element<'_>, (w, h): (f64, f64), host: &mut dyn ObjectHost) -> (ShapeStyle, Option<[f64; 4]>) {
     let ty = el.attr("type").unwrap_or("");
     let geom = match strip_vml_prefix(el.name()) {
         "oval" => "ellipse",
@@ -1854,7 +1858,7 @@ fn vml_shape_start<'d>(el: Element<'d>, in_group: Option<(f64, f64)>, host: &mut
             let (mut style, _) = vml_style_of(el, (w, h), host);
             // a plain shape says no colour and is white with a black outline; without a path there is nothing to draw, nor of
             // an empty picture frame (corpus vmlpath)
-            let has_path = el.attr("path").is_some() || host.vml_type(ty.strip_prefix('#').unwrap_or(ty)).is_some();
+            let has_path = el.attr("path").is_some() || host.has_vml_type(ty.strip_prefix('#').unwrap_or(ty));
             let frame = ty.contains("_x0000_t75");
             let nothing =
                 if has_path { frame && style.fill.is_none() && style.line.is_none() } else { frame || !declared || ty.is_empty() };
@@ -2114,8 +2118,12 @@ impl ObjectHost for ReadContext<'_, '_> {
         self.ctx.add_vml_type(id, ty);
     }
 
-    fn vml_type(&self, id: &str) -> Option<Arc<ShapeType>> {
+    fn vml_type(&mut self, id: &str) -> Option<Arc<ShapeType>> {
         self.ctx.vml_type(id)
+    }
+
+    fn has_vml_type(&self, id: &str) -> bool {
+        self.ctx.has_vml_type(id)
     }
 
     fn read_textbox_content(&mut self, content: Element<'_>) -> Result<TextboxRead, DocxError> {

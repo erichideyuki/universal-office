@@ -214,6 +214,82 @@ test('the masks of the effects', () => {
   assert.ok(n > 15, `${n} masks`);
 });
 
+/** A slide of one colour with a white square in its middle. */
+const card = (bg) => {
+  const c = new SoftCanvas(W, H), x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#fff'; x.fillRect(W / 2 - 40, H / 2 - 40, 80, 80);
+  return c;
+};
+const stage = (type, attrs, p, keys, from = card('#204060'), to = card('#802040')) => {
+  const c = new SoftCanvas(W, H);
+  paintTransition(c.getContext('2d'), from, to, { type, attrs, durMs: 1000 }, p, { x: 0, y: 0, w: W, h: H }, W, H, keys);
+  return c;
+};
+
+test('the background of a content that turns has no shade', () => {
+  // the side that is almost edge on is dark, what is on it only: not the sheet it is on
+  for (const isInverted of ['0', '1']) for (const p of [0.3, 0.5, 0.7]) {
+    const c = stage('prism', { isContent: '1', isInverted }, p), shades = new Set();
+    for (let x = 0; x < W; x++) shades.add([0, 1, 2].map((q) => Math.round(c.data[(4 * W + x) * 4 + q])).join());
+    assert.equal(shades.size, 1, `${isInverted} ${p}: ${[...shades].slice(0, 5).join(' ')}`);
+  }
+});
+
+test('the pixels of a slide are read once while its name is the same', () => {
+  const read = SoftCanvas.prototype.getContext.call(new SoftCanvas(1, 1)).constructor.prototype, real = read.getImageData;
+  let reads = 0;
+  read.getImageData = function (...a) { reads++; return real.apply(this, a); };
+  try {
+    const [from, to] = [card('#204060'), card('#802040')];
+    const first = stage('pan', { dir: 'l' }, 0.3, ['1<', '1>'], from, to);
+    for (const p of [0.4, 0.5]) stage('pan', { dir: 'l' }, p, ['1<', '1>'], from, to);
+    assert.equal(reads, 2);
+    // the next one has other slides under other names; without a name it is read every time
+    const other = stage('pan', { dir: 'l' }, 0.3, ['2<', '2>'], to, from);
+    assert.equal(reads, 4);
+    assert.notDeepEqual(first.cells(4, 4), other.cells(4, 4));
+    assert.deepEqual(stage('pan', { dir: 'l' }, 0.3, undefined, from, to).cells(4, 4), first.cells(4, 4));
+    stage('pan', { dir: 'l' }, 0.3, ['2<', undefined], to, from);
+    assert.equal(reads, 8);
+  } finally { read.getImageData = real; }
+});
+
+test('a straight line, and what a shape has around its box, are uncovered too', () => {
+  for (const filter of ['wipe(left)', 'wipe(up)', 'barn(inVertical)', 'box(in)', 'circle(out)', 'wheel(1)', 'blinds(vertical)', 'checkerboard(across)', 'strips(downLeft)']) {
+    const sums = [0.02, 0.5, 0.98].map((p) => {
+      const c = new SoftCanvas(W, H), x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(60, 88, 200, 4);
+      // the box of a horizontal line
+      applySoftReveal(x, filter, p, false, 60, 90, 200, 0);
+      return c.data.reduce((t, v, i) => (i % 4 === 3 ? t + v : t), 0) / 800;
+    });
+    assert.ok(sums[0] < 0.3 && sums[2] > 0.8 && sums[1] >= sums[0] && sums[1] <= sums[2], `${filter}: ${sums}`);
+    assert.ok(sums[1] > 0.1, `${filter}: ${sums}`);
+  }
+  // half of an outline, outside of the box: at 98 % of a wipe from the left it is there but at the end
+  const c = new SoftCanvas(W, H), x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(57, 37, 206, 106);
+  applySoftReveal(x, 'wipe(left)', 0.98, false, 60, 40, 200, 100);
+  assert.ok(c.data[(38 * W + 100) * 4 + 3] > 0.9 && c.data[(90 * W + 58) * 4 + 3] > 0.9);
+});
+
+test('no transition breaks on a slide of an odd size, a time out of range or unknown attributes', () => {
+  const kinds = ['prism', 'flip', 'switch', 'gallery', 'conveyor', 'pan', 'ferris', 'warp', 'flythrough', 'doors', 'window', 'glitter', 'vortex',
+    'honeycomb', 'shred', 'ripple', 'wheel', 'wheelReverse', 'wedge', 'comb', 'blinds', 'checker', 'flash', 'reveal', 'newsflash', 'dissolve', 'zoom', 'morph'];
+  const presets = ['fallOver', 'drape', 'curtains', 'wind', 'prestige', 'fracture', 'crush', 'peelOff', 'pageCurlSingle', 'pageCurlDouble', 'airplane', 'origami', 'x'];
+  for (const [w, h] of [[3, 60], [60, 2], [40, 40.5]]) for (const p of [0, 0.5, 1, 1.5, -1]) {
+    const [from, to] = [new SoftCanvas(64, 64), new SoftCanvas(64, 64)];
+    const paint = (type, attrs) => {
+      const c = new SoftCanvas(64, 64);
+      paintTransition(c.getContext('2d'), from, to, { type, attrs, durMs: 0 }, p, { x: (64 - w) / 2, y: (64 - h) / 2, w, h }, 64, 64);
+      assert.ok(c.data.every(Number.isFinite), `${type} ${w}x${h} ${p}`);
+    };
+    for (const k of kinds) for (const dir of ['', 'u', 'in', '?']) paint(k, { dir, isContent: '1', spokes: '0' });
+    for (const prst of presets) paint('prstTrans', { prst, invX: '1' });
+  }
+});
+
 test('no distance grew', () => {
   if (process.env.UO_PAINTER_BLESS) {
     const text = [...got].map(([k, v]) => `${k}\t${v}\n`).sort().join('');

@@ -673,6 +673,7 @@ impl Engine {
             first_keep_next: first_keep_next.unwrap_or(false),
             paras: (!paras.is_empty()).then(|| Arc::new(paras)),
             nest: (!sf.nest.is_empty()).then(|| std::mem::take(&mut sf.nest)),
+            merges: (!sf.merges.is_empty()).then(|| std::mem::take(&mut sf.merges)),
             align_h: if sf.align_bottom > height { OptF64::some(sf.align_bottom) } else { OptF64::NONE },
             shape: cell_shape,
         })

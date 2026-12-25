@@ -114,6 +114,11 @@ uo-corpus 1
 --- part < [Content_Types].xml-1
 @@ 5 2
 
+=== [Content_Types].xml-15
+--- part < [Content_Types].xml-14
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+
 === [Content_Types].xml-2
 --- part < [Content_Types].xml-1
 @@ 10 0
@@ -150,10 +155,9 @@ uo-corpus 1
 <Default Extension="emf" ContentType="image/x-emf"/>
 
 === [Content_Types].xml-9
---- part < [Content_Types].xml-1
-@@ 1 1
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
-@@ 6 1
+--- part < [Content_Types].xml-15
+@@ 5 0
+<Default Extension="png" ContentType="image/png"/>
 
 === app.xml-1
 --- part

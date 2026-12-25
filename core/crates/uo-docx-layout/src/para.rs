@@ -377,6 +377,8 @@ pub struct PreparedPara {
     pub math: Vec<MathBox>,
     /// WordCraft study (L5): the section's character grid (`None`: none, or the frozen TS's `ts_no_char_grid`)
     pub char_grid: Option<CharGrid>,
+    /// a run has a border around its characters (`w:bdr`)
+    pub run_borders: bool,
     /// front C: a right-to-left paragraph (`w:bidi`; never with `ts_no_bidi`). `ind_left`/`ind_right` are then the
     /// PHYSICAL indents (Word: `w:ind left` is the start, the right side) and `first_line` applies at the right
     pub rtl: bool,
@@ -3418,6 +3420,7 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
     Ok(PreparedPara {
         para,
         style_id: resolved.style_id,
+        run_borders: p.styles.iter().any(|s| crate::lines::run_border(s).is_some()),
         styles: std::mem::take(&mut p.styles),
         mark_style,
         mark_face,
@@ -3484,8 +3487,6 @@ fn size_of(r: &RPr, fmt: &DocFormatting) -> f64 {
     num_or(r.sz.or(dd), 20.0) / 2.0
 }
 
-/// WordCraft study (L5, `wcl2/l-cgrid-*`, `wcl3/m-cgrid-*`): the grid of the section that holds the paragraph (a body
-/// paragraph: by its top-level block; elsewhere the last section — unmeasured, plan "residual").
 /// The section of a paragraph (the last one's outside the body).
 fn section_of<'l>(ldoc: &'l LDoc<'_>, lp: &crate::ldoc::LPara<'_>) -> Option<&'l uo_docx::model::Section> {
     let sections = ldoc.view.sections();
@@ -3508,6 +3509,8 @@ fn section_line_unit(ldoc: &LDoc<'_>, lp: &crate::ldoc::LPara<'_>) -> f64 {
         .unwrap_or(240.0)
 }
 
+/// WordCraft study (L5, `wcl2/l-cgrid-*`, `wcl3/m-cgrid-*`): the grid of the section that holds the paragraph (a body
+/// paragraph: by its top-level block; elsewhere the last section — unmeasured, plan "residual").
 fn section_char_grid(
     ldoc: &LDoc<'_>,
     lp: &crate::ldoc::LPara<'_>,

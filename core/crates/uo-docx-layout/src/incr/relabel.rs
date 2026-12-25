@@ -100,9 +100,21 @@ impl<A: Relabel, B> Relabel for (A, B) {
 
 impl Relabel for CellContent {
     fn relabel(&mut self, maps: &[LineMap]) {
-        let CellContent { items, lines: _, height: _, keep_next: _, first_keep_next: _, paras: _, nest, align_h: _, shape: _ } = self;
+        let CellContent { items, lines: _, height: _, keep_next: _, first_keep_next: _, paras: _, nest, align_h: _, shape: _, merges } =
+            self;
         items.relabel(maps);
         nest.relabel(maps);
+        merges.relabel(maps);
+    }
+}
+
+impl Relabel for crate::table::NestMerge {
+    fn relabel(&mut self, maps: &[LineMap]) {
+        let crate::table::NestMerge { first: _, last: _, fill: _, text } = self;
+        if let Some(t) = text {
+            let crate::table::NestText { content, mar_t: _, foot: _, v_align: _, items: _, lines: _ } = t;
+            content.relabel(maps);
+        }
     }
 }
 
@@ -219,7 +231,7 @@ impl Relabel for PageState {
 
 impl Relabel for FloatCarry {
     fn relabel(&mut self, maps: &[LineMap]) {
-        let FloatCarry { id: _, t, rows, fp: _, ref_x: _ } = self;
+        let FloatCarry { id: _, t, rows, fp: _, ref_x: _, cont: _ } = self;
         t.relabel(maps);
         rows.relabel(maps);
     }
@@ -227,8 +239,11 @@ impl Relabel for FloatCarry {
 
 impl Relabel for FloatFlow {
     fn relabel(&mut self, maps: &[LineMap]) {
-        let FloatFlow { moved: _, seen: _, emits: _, merges } = self;
+        let FloatFlow { moved: _, seen: _, emits: _, merges, rests, needed: _ } = self;
         merges.relabel(maps);
+        for r in &mut rests.0 {
+            r.2.relabel(maps);
+        }
     }
 }
 

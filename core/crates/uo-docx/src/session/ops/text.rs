@@ -53,7 +53,8 @@ fn join_with_previous(paras: &mut crate::pvec::PVec<crate::model::Paragraph>, pa
     let pos = guarded::merge_with_previous(paras, para)?;
     if let (Some((props, ppr, edited)), Some(p)) = (kept, paras.make_mut(pos.para as usize)) {
         let mark = std::mem::replace(&mut p.props, props);
-        if mark.section_break.is_some() || mark.mark_ins.is_some() || mark.mark_del.is_some() {
+        // the first one's go with its mark, so an absent one is copied too
+        if p.props.section_break != mark.section_break || p.props.mark_ins != mark.mark_ins || p.props.mark_del != mark.mark_del {
             let own = std::sync::Arc::make_mut(&mut p.props);
             own.section_break.clone_from(&mark.section_break);
             own.mark_ins.clone_from(&mark.mark_ins);
@@ -63,6 +64,38 @@ fn join_with_previous(paras: &mut crate::pvec::PVec<crate::model::Paragraph>, pa
         p.ppr_edited = edited;
     }
     Ok(pos)
+}
+
+/// What a key deletes of `text` when `s..e` is selected: the words with the space that would be left over. `None`: no words.
+fn word_range(text: &[u16], s: usize, e: usize) -> Option<(usize, usize)> {
+    let at = |i: Option<usize>| i.and_then(|i| text.get(i)).and_then(|c| char::from_u32(u32::from(*c)));
+    let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || matches!(c, '_' | '\'' | '\u{2019}'));
+    let space = |c: Option<char>| c == Some(' ');
+    if !(s..e).any(|i| word(at(Some(i)))) {
+        return None;
+    }
+    let (first, last) = (at(Some(s)), at(e.checked_sub(1)));
+    let (before, after) = (at(s.checked_sub(1)), at(Some(e)));
+    let two_before = space(before) && space(at(s.checked_sub(2)));
+    let two_after = space(after) && space(at(Some(e + 1)));
+    if space(first) && space(last) && word(before) && word(after) && word(at(e.checked_sub(2))) {
+        return Some((s, e - 1));
+    }
+    // the space after: where a word may start, and the words do not end with a mark of their own (`(two)`, `two.`)
+    let opens = s == 0 || matches!(before, Some(' ' | '\t' | '(' | '\u{201c}' | '\u{2018}' | '\u{2014}'));
+    if space(after) && !two_after && opens && (word(last) || matches!(last, Some(' ' | ','))) {
+        return Some((s, e + 1));
+    }
+    // the space before: what follows stands against a word
+    let closes = match after {
+        Some('.' | ',' | ';' | ':' | '!' | '?' | ')' | ']' | '\u{201d}' | '\u{2014}' | '\t') => true,
+        Some('\u{2019}') => !word(at(Some(e + 1))),
+        _ => two_after,
+    };
+    if closes && space(before) && !two_before && !space(first) && !space(last) {
+        return Some((s - 1, e));
+    }
+    Some((s, e))
 }
 
 impl Session {
@@ -360,7 +393,7 @@ impl Session {
                     pos
                 } else if para > 1 {
                     let paras = self.paras_mut().ok_or(CommandError::Position)?;
-                    let pos = guarded::merge_with_previous(paras, para - 1)?;
+                    let pos = if word { join_with_previous(paras, para - 1)? } else { guarded::merge_with_previous(paras, para - 1)? };
                     self.shift_anchors(para - 2, -1);
                     self.touch_structure();
                     pos
@@ -382,45 +415,20 @@ impl Session {
         Ok(Outcome::Done(self.finish()))
     }
 
-    /// Word's "smart cut and paste" (on by default), for a key that deletes whole words of a paragraph (measured): the words go
-    /// with one of the spaces beside them, and one stays. `One [two] three` deletes `two `, `One [two], three` the space before,
-    /// `One[ two ]three` leaves the last one.
+    /// Word's "smart cut and paste" (on by default), for a key that deletes whole words of a paragraph (measured, 95 cases): the
+    /// words go with one of the spaces beside them, and one stays. `One [two] three` deletes `two `, `One [two], three` the space
+    /// before, `One[ two ]three` leaves the last one.
     fn fit_selected_words(&mut self) {
         let r = normalize_range(DocRange::new(self.selection.anchor, self.selection.focus));
-        if r.start.para != r.end.para || self.table_sel.is_some() {
+        if r.start.para != r.end.para || self.table_sel.is_some() || !self.extra_ranges().is_empty() {
             return;
         }
         let Some(p) = self.paras().and_then(|ps| ps.get(r.start.para as usize)) else { return };
         let text: Vec<u16> = p.runs.iter().flat_map(|r| r.text.units().iter().copied()).collect();
         let (s, e) = (r.start.offset as usize, r.end.offset as usize);
-        let at = |i: Option<usize>| i.and_then(|i| text.get(i)).copied();
-        let space = |c: Option<u16>| c == Some(0x20);
-        let word = |c: Option<u16>| {
-            c.and_then(|c| char::from_u32(u32::from(c))).is_some_and(|c| c.is_alphanumeric() || matches!(c, '_' | '\'' | '\u{2019}'))
-        };
-        let (first, last) = (at(Some(s)), at(e.checked_sub(1)));
-        let (before, after) = (at(s.checked_sub(1)), at(Some(e)));
-        let words = text.get(s..e).is_some_and(|t| t.iter().any(|c| word(Some(*c))));
-        // a part of a word at either end
-        if !words || (word(before) && word(first)) || (word(last) && word(after)) {
-            return;
-        }
-        let (mut from, mut to) = (s, e);
-        if space(first) && space(last) && !space(before) && before.is_some() && word(after) {
-            to -= 1;
-        } else if !space(first) && !space(last) {
-            // two spaces on a side are not the ones between words
-            let alone = !space(at(s.checked_sub(2))) && !space(at(Some(e + 1)));
-            if space(after) && alone && (space(before) || before.is_none()) {
-                to += 1;
-            } else if space(before) && alone && matches!(after, Some(0x21 | 0x2c | 0x2e | 0x3a | 0x3b | 0x3f)) {
-                from -= 1;
-            }
-        }
-        if (from, to) != (s, e) {
-            let pos = |offset: usize| DocPosition::new(r.start.para, u32_of(offset));
-            self.selection = Selection { anchor: pos(from), focus: pos(to) };
-        }
+        let Some((from, to)) = word_range(&text, s, e).filter(|to| *to != (s, e)) else { return };
+        let pos = |offset: usize| DocPosition::new(r.start.para, u32_of(offset));
+        self.selection = Selection { anchor: pos(from), focus: pos(to) };
     }
 
     /// `pressDelete()`.
@@ -616,4 +624,69 @@ pub fn caret_props(s: &Session) -> Option<CarriedProps> {
     let paras = s.paras()?;
     let p = props_at(paras, s.selection().focus);
     Some(CarriedProps { props: without_revisions(&p.props), link: p.link })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::word_range;
+
+    /// The answers of Word 365: the selection between `[` and `]`, and what Backspace and Delete left.
+    #[test]
+    fn whole_words_go_with_a_space_as_in_word() {
+        for (case, left) in [
+            ("One [two], three", "One, three"),
+            ("One [two]; three", "One; three"),
+            ("One [two]: three", "One: three"),
+            ("One [two]! Three", "One! Three"),
+            ("One [two]? Three", "One? Three"),
+            ("One [two]... three", "One... three"),
+            ("One [two]) three", "One) three"),
+            ("One [two]\u{201d} x", "One\u{201d} x"),
+            ("One [two]\u{2026} x", "One \u{2026} x"),
+            ("One [two]\" three", "One \" three"),
+            ("One [two]'s three", "One 's three"),
+            ("One [two]% x", "One % x"),
+            ("One [two]-three", "One -three"),
+            ("One ([two]) three", "One () three"),
+            ("One ([two] three)", "One (three)"),
+            ("x \u{201c}[two] y", "x \u{201c}y"),
+            ("x \"[two] y", "x \" y"),
+            ("One [two] (three)", "One (three)"),
+            ("[One], two", ", two"),
+            ("One [two] three", "One three"),
+            ("[One] two", "two"),
+            ("[One]  two", "  two"),
+            ("One [two]", "One "),
+            ("One[ two ]three", "One three"),
+            ("One[ two] three", "One three"),
+            ("One [two ]three", "One three"),
+            ("x [ two] y", "x y"),
+            ("x [two ] y", "x y"),
+            ("x[ two ], y", "x, y"),
+            ("x[ two, ]y", "xy"),
+            ("One [two]  three", "One  three"),
+            ("One  [two] three", "One  three"),
+            ("One  [two]  three", "One    three"),
+            ("One  [two], x", "One  , x"),
+            ("One [two three]; four", "One; four"),
+            ("One [two,] three", "One three"),
+            ("One [two,]; x", "One; x"),
+            ("x [(two)] y", "x  y"),
+            ("x [(two)], y", "x, y"),
+            ("x [two.] Y", "x  Y"),
+            ("a [,] b", "a  b"),
+            ("x t[wo] y", "x t y"),
+            ("x [tw]o y", "x o y"),
+            ("x\t[two] y", "x\ty"),
+            ("x [two]\ty", "x\ty"),
+        ] {
+            let (a, rest) = case.split_once('[').unwrap();
+            let (b, c) = rest.split_once(']').unwrap();
+            let len = |s: &str| s.encode_utf16().count();
+            let text: Vec<u16> = [a, b, c].iter().flat_map(|s| s.encode_utf16()).collect();
+            let (s, e) = (len(a), len(a) + len(b));
+            let (s, e) = word_range(&text, s, e).unwrap_or((s, e));
+            assert_eq!(String::from_utf16_lossy(&[&text[..s], &text[e..]].concat()), left, "{case}");
+        }
+    }
 }

@@ -114,6 +114,7 @@ mod nopanic_w4;
 mod nopanic_w5;
 mod nopanic_w6;
 mod nopanic_word;
+mod odt_round_trip;
 mod parity_compare;
 mod parity_contour;
 mod parity_custom_tag;

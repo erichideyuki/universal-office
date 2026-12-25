@@ -1,8 +1,7 @@
 uo-corpus 1
 
 === highlight
---- [Content_Types].xml < @[Content_Types].xml-9
-@@ 5 1
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
 --- word/styles.xml < @styles.xml-4
@@ -142,7 +141,7 @@ o path = 247.94 184.82 260.66
 o path = 260.67 = 273.29 FFFFFF
 
 === paragraph-borders
---- [Content_Types].xml = highlight
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
 --- word/styles.xml = highlight
@@ -375,7 +374,7 @@ o path 78.26 284.81 79.7 305.33 =
 o path 515.74 = 517.18 = =
 
 === paragraph-shading
---- [Content_Types].xml = highlight
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
 --- word/styles.xml = highlight
@@ -443,7 +442,7 @@ o path = 182.78 = 201.38 D59588
 o path = 201.38 = 214.1 191919
 
 === run-shading
---- [Content_Types].xml = highlight
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
 --- word/styles.xml = highlight
@@ -503,7 +502,7 @@ o path = 159.38 209.92 172.1 404040
 
 === table
 @ why Word: its PDF has a line of 0.12 pt of a cell's shading under the border above it, not seen on the page
---- [Content_Types].xml = highlight
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
 --- word/styles.xml = highlight
@@ -859,7 +858,7 @@ o path 505.18 241.46 505.66 254.06 =
 @+ 229 2
 
 === text
---- [Content_Types].xml = highlight
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
 --- word/styles.xml = highlight
@@ -985,7 +984,7 @@ o path 172.1 154.82 235 155.42 00B050
 o path = 153.62 = 154.22 =
 
 === no-pprdefault
---- [Content_Types].xml = highlight
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
 --- word/styles.xml < highlight

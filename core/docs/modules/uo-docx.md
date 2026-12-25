@@ -2745,6 +2745,8 @@ Measured in Word (corpus rc-vml, wrapextent, vmlpath, hrind):
   `coordsize` and `coordorigin`, becomes numeric paths (`ShapeStyle.vml`). The types are kept per read (`ReadCtx::vml_type`):
   Word writes each one once, before its first shape. A shape whose type is nowhere in the document is still a rectangle (Word knows
   the built-in numbers: vmlpath/vp-type-missing). A path that is the whole box stays `rect`. `v:roundrect` keeps its `arcsize`.
+  The shapes of a document read at most 16 Mi characters of the geometry of their types (`MAX_VML_GEOMETRY`); after that they are
+  rectangles.
 - **Text distance**: 9 pt on each side without `mso-wrap-distance-left/-right`. `DrawingAnchor.vml_extent` is how far the outline
   (half of it in whole pixels of 0.75 pt, at least one; exact in a group) and the shadow go outside the box; the layout uses it as
   `effectExtent`, for the wrap and for an aligned position.

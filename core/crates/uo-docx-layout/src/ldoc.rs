@@ -62,6 +62,8 @@ pub struct LDoc<'a> {
     /// wave 7c (W, item 4, fix round 1): the bookmark marks of every derived paragraph by name, built once per call on
     /// the first reference that needs it (`Engine::bookmark_where`; its building charges the budget)
     pub bookmark_mark_index: std::cell::OnceCell<BookmarkMarkIndex>,
+    /// [`LDoc::body_footnotes`]
+    footnotes: std::cell::OnceCell<bool>,
 }
 
 /// Wave 7c (W, item 4, fix round 1): for each bookmark name, what the FIRST derived paragraph that opens it holds:
@@ -203,7 +205,22 @@ impl<'a> LDoc<'a> {
             bookmark_marks: false,
             ts_drawings: false,
             bookmark_mark_index: std::cell::OnceCell::new(),
+            footnotes: std::cell::OnceCell::new(),
         }
+    }
+
+    /// Whether a run of the body, or of its tables, has a footnote: without one, no row has to be asked which it has.
+    pub fn body_footnotes(&self) -> bool {
+        fn any(s: &uo_docx::model::story::Story) -> bool {
+            use uo_docx::model::story::Block;
+            s.blocks().any(|b| match b {
+                Block::Paragraph(p) => {
+                    p.runs.iter().any(|r| r.ext().is_some_and(|e| e.note_ref.as_ref().is_some_and(|n| &*n.kind == "footnote")))
+                }
+                Block::Table(t) => t.rows.iter().flat_map(|r| &r.cells).any(|c| any(&c.content)),
+            })
+        }
+        *self.footnotes.get_or_init(|| any(&self.view.document().body))
     }
 
     /// The compatibility mode the layout follows (wave 7c, W, item 2): Word's for a package without settings, else the

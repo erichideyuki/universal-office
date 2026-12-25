@@ -71,3 +71,19 @@ fn missing_document_defaults_are_those_of_a_new_document() {
     let d = defaults(Some(""), true);
     assert!(d.r_pr.is_none() && d.p_pr.is_none());
 }
+
+/// What was deleted is in no export: not in a table inside a cell either (the TS showed it there).
+#[cfg(feature = "export")]
+#[test]
+fn deleted_text_of_a_nested_table_is_not_exported() {
+    use uo_docx::export::{ExportDoc, HtmlOptions, MarkdownOptions, to_html, to_markdown};
+    let p = "<w:p><w:r><w:t>kept</w:t></w:r><w:del w:id=\"1\" w:author=\"A\"><w:r><w:delText>gone</w:delText></w:r></w:del></w:p>";
+    let table = |inner: &str| format!("<w:tbl><w:tblGrid><w:gridCol w:w=\"900\"/></w:tblGrid><w:tr><w:tc>{inner}</w:tc></w:tr></w:tbl>");
+    let d = read_document(&package(&table(&format!("{}{p}", table(p))), None), &ReadOptions::default()).unwrap();
+    let doc = ExportDoc::from_document(&d);
+    let strict = to_html(&doc, &HtmlOptions { ts_losses: true, ..HtmlOptions::default() });
+    assert_eq!(strict.matches("gone").count(), 1);
+    for text in [to_html(&doc, &HtmlOptions::default()), to_markdown(&doc, &MarkdownOptions::default()).unwrap()] {
+        assert_eq!((text.matches("kept").count(), text.matches("gone").count()), (2, 0), "{text}");
+    }
+}
