@@ -36,6 +36,18 @@ function groupBytes(group, i) {
   return existsSync(f) ? new Uint8Array(readFileSync(f)) : new Uint8Array(buildGroupDeck(group, i).bytes);
 }
 
+/**
+ * Whether slide `n` has a cloud. Its arcs are Office's, not the TS's: the TS measured their angles after the stretch to the shape
+ * (uo-drawingml preset_parity.rs `office_arcs`; record uo-drawingml, "Conformance: the arcs of a stretched path"). As slides_anim.
+ */
+function hasCloud(deck, n) {
+  const b = deck.part(`ppt/slides/slide${n + 1}.xml`);
+  return !!b && /prst="cloud(Callout)?"/.test(Buffer.from(b).toString('utf8'));
+}
+
+/** The stream without the arguments of the arcs and the digests of the scratch pictures they are painted on: the number of arcs, the sizes and every other line still count. */
+const withoutArcs = (lines) => (typeof lines === 'string' ? lines.split('\n').filter((l) => l.length) : lines).map((l) => l.replace(/^((?:@cv\d+ )?ellipse) .*/, '$1').replace(/(canvas\(\d+x\d+):\w+\)/g, '$1)'));
+
 /** Every (slide, view) of the capture, a fresh view per slide as the TS capture's fresh renderer. */
 function drawopsGate(capture, deckOf, label) {
   test(`the wasm list equals the frozen TS draw-op stream (${label})`, () => {
@@ -45,7 +57,7 @@ function drawopsGate(capture, deckOf, label) {
       if (!byDeck.has(e.deck)) byDeck.set(e.deck, []);
       byDeck.get(e.deck).push(e);
     }
-    let decks = 0, compared = 0, equal = 0, charts = 0;
+    let decks = 0, compared = 0, equal = 0, charts = 0, clouds = 0;
     const bad = [];
     for (const [key, slides] of byDeck) {
       if (decks >= DECKS) break;
@@ -69,12 +81,13 @@ function drawopsGate(capture, deckOf, label) {
         if (r.charts.length) { charts++; view.free(); continue; } // frames the list did not paint (none since C-6: charts are list items)
         compared++;
         if (compare(form(s.lines, 'draw'), rec.text, { which: 'draw', eps: 0 }).equal) equal++;
+        else if (hasCloud(deck, s.slide) && compare(withoutArcs(form(s.lines, 'draw')), withoutArcs(rec.text), { which: 'draw', eps: 0 }).equal) clouds++;
         else bad.push(`${key} s${s.slide}.${s.view}`);
         view.free();
       }
       deck.free();
     }
-    console.log(`  ${label}: ${decks} decks, ${compared} views compared, ${equal} equal, ${charts} views with chart frames skipped`);
+    console.log(`  ${label}: ${decks} decks, ${compared} views compared, ${equal} equal, ${clouds} equal but for the arcs of a cloud, ${charts} views with chart frames skipped`);
     assert.deepEqual(bad.slice(0, 5), [], `${bad.length} views differ`);
     assert.ok(compared > 0);
   });
