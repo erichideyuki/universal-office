@@ -9,17 +9,10 @@ dist/
 dotnet/**/bin/
 dotnet/**/obj/
 
-# Lab — artefatos binários intermediários (XML extraídos e diffs SÃO versionados)
-**/tools/word-lab/results/**/*.docx
-**/tools/excel-lab/results/**/*.xlsx
-**/tools/ppt-lab/results/**/*.pptx
-**/tools/ppt-lab/results/**/*.png
-**/tools/excel-lab/results/pixel/**
-# Lab de playback (slides) — vídeos, fontes copiadas e intermediários (run-playback.mjs regera)
-**/tools/ppt-lab/results/playback/**/*.mp4
-**/tools/ppt-lab/results/playback/**/*.mkv
-**/tools/ppt-lab/results/playback/_assets/
-**/tools/ppt-lab/results/playback/_probe/
+# What the Office labs write on this machine; the answers the tests need are in core/tests/corpus
+**/tools/word-lab/results/
+**/tools/excel-lab/results/
+**/tools/ppt-lab/results/
 **/tools/ppt-lab/playback/.fonts/
 **/tools/ppt-lab/playback/harness.bundle.js
 **/tools/ppt-lab/playback/.ppt-convert.bundle.mjs
