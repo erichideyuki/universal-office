@@ -109,6 +109,8 @@ class Device(PDFTextDevice):
             points = [apply_matrix_pt(self.ctm, p[i:i + 2]) for i in range(0, len(p), 2)]
             if op == 'm' or not parts:
                 parts.append([])
+            if op == 'c' and parts[-1]:
+                points = curve(parts[-1][-1][1][-1], *points)
             parts[-1].append((op, points))
         block = self.blocks[-1]
         if stroke:  # the edges of cells have no other stroke
@@ -162,6 +164,19 @@ class Interpreter(PDFPageInterpreter):
         super().do_n()
 
 
+def curve(*p):
+    """Where a cubic turns back, in x or in y, and its end: its box is theirs, not the one of the points that steer it."""
+    turns = []
+    for a, b, c, d in zip(*p):
+        i, j, k = -a + 3 * b - 3 * c + d, 2 * (a - 2 * b + c), b - a
+        if abs(i) < 1e-9:
+            turns += [-k / j] if abs(j) > 1e-9 else []
+        elif j * j >= 4 * i * k:
+            turns += [(-j + sign * (j * j - 4 * i * k) ** .5) / (2 * i) for sign in (1, -1)]
+    at = [((1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3) for t in sorted(turns) if 0 < t < 1]
+    return [tuple(sum(m * q[i] for m, q in zip(ms, p)) for i in (0, 1)) for ms in at] + [p[3]]
+
+
 def box(points):
     return [min(p[0] for p in points), min(p[1] for p in points), max(p[0] for p in points), max(p[1] for p in points)]
 
@@ -197,6 +212,13 @@ def of_drawing(run, w, h, cells):
         return not (c and c[0] <= .01 and c[1] <= .01 and c[2] >= w - .01)
     # a header or footer: its box holds the ones of the cells whole, the box of a chart does not
     return not (c[1] <= min(k[1] for k in cells) and c[3] >= max(k[3] for k in cells) and c[3] - c[1] > h * .8)
+
+
+def in_clip(run):
+    c = run['clip']
+    a, b = sorted((run['x'], run['end'][0]))
+    turned = run['size'] if abs(run['end'][1] - run['base']) > .1 else 0
+    return c is None or a - turned < c[2] and b + turned > c[0]
 
 
 def merge(spans, gap):
@@ -353,7 +375,8 @@ def record(path):
             cells = [r['clip'] for r in found if r['tag'] == 'P' and r['clip']]
             drawn = [r for r in found if of_drawing(r, w, h, cells)]
             out += lines_of([r for r in found if r not in drawn])
-            out += ['d ' + l for l in lines_of(drawn)]
+            # Excel also writes the texts of a chart next to the part of it that is on the page; the clip hides them
+            out += ['d ' + l for l in lines_of([r for r in drawn if in_clip(r)])]
             fills, strips, shapes = paints(device.paths, w, h)
             by = {}
             for c, *b in joined(fills):

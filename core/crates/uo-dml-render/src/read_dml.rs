@@ -13,18 +13,13 @@ use uo_opc::xml::Element;
 use crate::color::CssColor;
 use crate::model::*;
 use crate::source::{PartSource, R, RelMap, int_attr, int_or, is_int_text, pint, read_rels, rels_path_for, ta};
-use crate::theme::{Theme, color_from_dml, solid_fill_color};
+use crate::theme::{Theme, alpha_from_dml, color_from_dml, fill_alpha, solid_fill_color};
 
 /// Reader context: the package and the caps.
 #[derive(Clone, Copy)]
 pub struct Rd<'a> {
     pub src: &'a dyn PartSource,
     pub limits: crate::source::Limits,
-}
-
-/// `fillAlphaEl(fill)?.attrs['val']` (`xml.ts`): the LAST `<a:alpha>` of the fill's colour.
-pub(crate) fn fill_alpha_val<'d>(fill: Element<'d>) -> Option<&'d str> {
-    fill.child_elements().next().and_then(|c| c.last_child("a:alpha")).and_then(|a| a.attr("val"))
 }
 
 /// `/val (-?\d+)/.exec(s)?.[1]`: the first number written after `val `.
@@ -102,10 +97,7 @@ pub fn parse_patt_fill(el: Element<'_>, theme: &Theme) -> Fill {
         avg.push_str(&format!("{:02x}", uo_jsnum::conv::to_uint8(v)));
     }
     // alpha of each colour of the pattern (measured, syn-pattalpha)
-    let alpha_of = |e: Option<Element<'_>>| -> Option<f64> {
-        let v = e.and_then(fill_alpha_val)?;
-        Some(math::max(0.0, math::min(1.0, pint(v) / 100000.0)))
-    };
+    let alpha_of = |e: Option<Element<'_>>| -> Option<f64> { Some(math::max(0.0, math::min(1.0, fill_alpha(e?, theme)?))) };
     let (fg_a, bg_a) = (alpha_of(fg_el), alpha_of(bg_el));
     let mut f = Fill::of_kind(FillKind::Solid);
     f.color = Some(CssColor::new(&avg));
@@ -121,11 +113,13 @@ pub fn parse_grad_fill(grad: Element<'_>, theme: &Theme) -> Option<Fill> {
         let pos = gs.attr("pos").map_or(0.0, |p| pint(p) / 100000.0);
         let color_el = gs.child_elements().next();
         let Some(color) = color_from_dml(color_el, theme) else { continue };
+        // of the stops at one place PowerPoint keeps the first (`slides/draw/gradients`)
+        if !theme.rules.ts_gradients && stops.iter().any(|s: &GradientStop| s.pos == pos) {
+            continue;
+        }
         let mut stop = GradientStop { pos: math::max(0.0, math::min(1.0, pos)), color, alpha: None };
         // alpha per stop (template overlays use transparent → dark)
-        if let Some(a) = color_el.and_then(|c| c.last_child("a:alpha")).and_then(|a| ta(a, "val")) {
-            stop.alpha = Some(pint(a) / 100000.0);
-        }
+        stop.alpha = alpha_from_dml(color_el, theme);
         stops.push(stop);
     }
     if stops.len() < 2 {
@@ -158,7 +152,7 @@ pub fn group_fill(grp_sp_pr: Element<'_>, theme: &Theme) -> Option<(Fill, Option
     }
     if let Some(sf) = grp_sp_pr.first_child("a:solidFill") {
         let c = color_from_dml(sf.child_elements().next(), theme)?;
-        let alpha = fill_alpha_val(sf).filter(|a| !a.is_empty()).map(|a| pint(a) / 100000.0);
+        let alpha = fill_alpha(sf, theme);
         return Some((solid_fill(c), alpha));
     }
     let g = grp_sp_pr.first_child("a:gradFill").and_then(|g| parse_grad_fill(g, theme))?;
@@ -229,8 +223,8 @@ pub fn read_image_fx(blip: Element<'_>, theme: &Theme) -> Option<Box<ImageFx>> {
                 let to_el = to.and_then(|t| t.child_elements().next());
                 let tc = color_from_dml(to_el, theme);
                 if let (Some(from), Some(to)) = (fc, tc) {
-                    let a = to_el.and_then(|t| t.last_child("a:alpha")).and_then(|a| a.attr("val"));
-                    fx.clr_change = Some(ClrChange { from, to, to_alpha: a.map_or(1.0, |a| pint(a) / 100000.0) });
+                    let a = alpha_from_dml(to_el, theme);
+                    fx.clr_change = Some(ClrChange { from, to, to_alpha: a.unwrap_or(1.0) });
                     any = true;
                 }
             }
@@ -495,8 +489,8 @@ pub fn read_effects(sp_pr: Option<Element<'_>>, style_el: Option<Element<'_>>, t
     let num = |e: Element<'_>, k: &str, d: f64| e.attr(k).map_or(d, pint);
     let color_of = |e: Element<'_>| -> (CssColor, f64) {
         let c = e.child_elements().next();
-        let a = c.and_then(|c| c.last_child("a:alpha")).and_then(|a| a.attr("val"));
-        (c.and_then(|c| color_from_dml(Some(c), th)).unwrap_or_else(|| CssColor::new("#000000")), a.map_or(1.0, |a| pint(a) / 100000.0))
+        let a = alpha_from_dml(c, th);
+        (c.and_then(|c| color_from_dml(Some(c), th)).unwrap_or_else(|| CssColor::new("#000000")), a.unwrap_or(1.0))
     };
     // preset shadow (prstShdw) ≈ outer without blur
     if let Some(shd) = eff.first_child("a:outerShdw").or_else(|| eff.first_child("a:prstShdw")) {

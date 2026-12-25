@@ -49,7 +49,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         }
         let paras = self.title_text()?;
         let s = self.s;
-        let max_w = inner.w * 0.8;
+        let max_w = inner.w * if self.rules().ts_layout { 0.8 } else { 0.75 };
         let mut lines: Vec<Vec<TextPiece>> = Vec::new();
         let has_text = t.text.as_deref().is_some_and(|x| !x.is_empty());
         for p in &paras {
@@ -96,6 +96,14 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             v.push(floor_line);
             h += max_n(&v);
         }
+        if !self.rules().ts_layout {
+            // the space at the end of a broken line does not count when it is centred (`slides/charts/title-wrap`)
+            for ln in &mut lines {
+                while ln.last().is_some_and(|p| !has_non_space(&p.text)) {
+                    ln.pop();
+                }
+            }
+        }
         let mut widths = Vec::with_capacity(lines.len());
         for ln in &lines {
             let mut a = 0.0;
@@ -123,6 +131,9 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
     /// font box: Aptos 1.2207 em — measured, title boxes of 24.97/25.73/20.09/32.295 pt for 18/18.62/14/24-pt text = line + 3).
     fn title_line_h(&mut self, t: &crate::layout::ResolvedText) -> f64 {
         if self.rules().ts_insets {
+            return self.line_ts(t);
+        }
+        if !self.rules().ts_layout {
             return self.line_h(t);
         }
         t.sz * self.s * self.font_k(t) * 1.22
@@ -140,6 +151,11 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             }
             v.push(1.0);
             let lh = max_n(&v);
+            let mut asc = 0.0;
+            let ts = self.rules().ts_layout;
+            for r in ln.iter().filter(|_| !ts) {
+                asc = uo_jsnum::math::max(asc, self.font_ad(&r.style).0);
+            }
             let mut lw = 0.0;
             for r in ln {
                 lw += self.measure(&r.text, &r.style);
@@ -148,9 +164,14 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             for r in ln {
                 self.cv.font(&r.style, self.s);
                 self.cv.fill_style_css(&rgba(r.style.color.as_str(), r.style.alpha));
-                self.cv.text_baseline(TextBaseline::Middle);
                 self.cv.text_align(TextAlign::Left);
-                self.cv.fill_text(&r.text, x, y + lh / 2.0);
+                if self.rules().ts_layout {
+                    self.cv.text_baseline(TextBaseline::Middle);
+                    self.cv.fill_text(&r.text, x, y + lh / 2.0);
+                } else {
+                    self.cv.text_baseline(TextBaseline::Alphabetic);
+                    self.cv.fill_text(&r.text, x, y + asc);
+                }
                 x += self.mw(&r.text);
             }
             y += lh;

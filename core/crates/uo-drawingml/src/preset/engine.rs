@@ -300,6 +300,18 @@ pub struct PresetGeometry {
 /// values (`adj`, by name in `adj_names` or in the order of the `avLst`). `None` = no
 /// definition.
 pub fn eval_preset(name: &str, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>) -> Option<PresetGeometry> {
+    eval_preset_with(name, w, h, adj, adj_names, false)
+}
+
+/// [`eval_preset`]; `ts`: the angles of every arc are measured in the rectangle, as 0.9 did (only for its replays).
+pub(super) fn eval_preset_with(
+    name: &str,
+    w: f64,
+    h: f64,
+    adj: Option<&[f64]>,
+    adj_names: Option<&[&str]>,
+    ts: bool,
+) -> Option<PresetGeometry> {
     let def = lookup(name)?;
     let vars = preset_vars(def, w, h, adj, adj_names);
     let mut out =
@@ -352,7 +364,7 @@ pub fn eval_preset(name: &str, w: f64, h: f64, adj: Option<&[f64]>, adj_names: O
                     let ry = arg(1) * sy;
                     // (at whole quarters both ellipses have the same angles)
                     let quarters = [arg(2), arg(3)].iter().all(|a| math::rem(*a, 5_400_000.0) == 0.0);
-                    let own = if quarters { [rx, ry] } else { [arg(0), arg(1)] };
+                    let own = if ts || quarters { [rx, ry] } else { [arg(0), arg(1)] };
                     let st = arg(2) * DEG;
                     let sw = arg(3) * DEG;
                     if rx <= 0.0 || ry <= 0.0 || sw == 0.0 {

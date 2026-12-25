@@ -19,6 +19,7 @@ mod adjust;
 mod bevel;
 mod blip;
 mod color;
+mod color_names;
 mod cust;
 pub mod dml;
 mod effects;
@@ -40,7 +41,8 @@ pub mod theme;
 pub use adjust::{adjust_brightness_contrast, adjust_saturation, adjust_sharpen, adjust_temperature};
 pub use bevel::{BevelSpec, shade_bevel};
 pub use blip::{ClrChange, ImageEffects, PictureAdjust, apply_image_effects, apply_picture_adjust, effect_decode, effect_line};
-pub use color::{ColorModKind, Rgb, apply_color_mods, lin_to_srgb, srgb_to_lin};
+pub use color::{ColorModKind, Rgb, apply_color_mods, hsl_color, lin_to_srgb, office_alpha, office_color_mods, sc_rgb_color, srgb_to_lin};
+pub use color_names::preset_color;
 pub use cust::{CustCmd, CustPath};
 pub use effects::{
     Align, BoxF, Reflection, ShadowSpec, align_point, glow_mask, inner_shadow_mask, outer_shadow_mask, reflection_alpha, shadow_affine,
@@ -54,7 +56,7 @@ pub use path::{PathSeg, Pt, Subpaths};
 pub use patterns::{pattern_density, pattern_rows, preset_patterns};
 pub use preset::{
     GuideDef, Guides, PathShape, PresetGeometry, PresetPath, TextRect, arc_to_seg, custom_guides, eval_preset, has_preset_def,
-    preset_guides, preset_names, preset_path, preset_text_rect,
+    office_preset_path, preset_guides, preset_names, preset_path, preset_text_rect,
 };
 pub use raster::{
     Affine, DEFAULT_TOL, Mask, Polygons, distance_to, fill_polygons, flatten_path, gaussian_blur, morph, shift_mask, warp_mask,

@@ -281,7 +281,7 @@ impl Playback {
             let gif = case.package().find(|p| p.name.ends_with(".gif")).map(|p| delays(&p.data));
             stage.gifs(&s.gifs, gif.as_deref().unwrap_or_default(), &name, &mut t);
         }
-        if std::env::var("UO_CONF_DUMP").is_ok_and(|d| case.name.contains(&d)) {
+        if crate::dump() {
             for n in &t.notes {
                 eprintln!("{}: {n}", case.name);
             }

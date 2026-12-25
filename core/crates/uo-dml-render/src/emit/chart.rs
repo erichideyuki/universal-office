@@ -28,7 +28,7 @@ use super::shape::box_base;
 use crate::model::{ChartImage, ChartRef, EMU_PER_POINT, Shape};
 
 /// The Slides host's `RenderOptions`: the PowerPoint rules (a chart area without `spPr` is transparent and has no frame).
-const PROFILE: HostProfile = HostProfile { area_fill_bg1: false, area_line: None, excel_axis_density: false };
+const PROFILE: HostProfile = HostProfile { area_fill_bg1: false, area_line: None, excel: false };
 
 /// Resolves one picture of the chart as `chartImageResolver` does (render.ts:428): the package's image without colour
 /// effects, its decoded size and the natural size in pt from the file's resolution. Only plain pictures (a metafile, PICT

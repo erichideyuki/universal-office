@@ -21,10 +21,12 @@ pub enum GradMode {
     Srgb,
 }
 
-pub fn grad_mode(stops: &[GradientStop]) -> GradMode {
+/// `ts`: also for stops of different alphas, which PowerPoint mixes in sRGB.
+pub fn grad_mode(stops: &[GradientStop], ts: bool) -> GradMode {
     let n = stops.len();
     let (Some(first), Some(last)) = (stops.first(), stops.last()) else { return GradMode::Srgb };
-    if n < 2 || first.pos > 0.0 || last.pos < 1.0 {
+    let alphas = stops.iter().any(|s| s.alpha.unwrap_or(1.0) != first.alpha.unwrap_or(1.0));
+    if n < 2 || first.pos > 0.0 || last.pos < 1.0 || (alphas && !ts) {
         return GradMode::Srgb;
     }
     if n == 2 {
@@ -81,7 +83,7 @@ fn mix_linear_rgb(c1: &str, c2: &str, f: f64) -> String {
 }
 
 /// `addGradientStops`: the stops the canvas gradient receives, with the PowerPoint sub-stops.
-pub fn gradient_stops(raw: &[GradientStop], path: bool) -> Vec<(f64, String)> {
+pub fn gradient_stops(raw: &[GradientStop], path: bool, ts: bool) -> Vec<(f64, String)> {
     struct S<'a> {
         pos: f64,
         color: &'a str,
@@ -91,7 +93,7 @@ pub fn gradient_stops(raw: &[GradientStop], path: bool) -> Vec<(f64, String)> {
         .iter()
         .map(|s| S { pos: math::max(0.0, math::min(1.0, s.pos)), color: s.color.as_str(), alpha: s.alpha.unwrap_or(1.0) })
         .collect();
-    let mode = grad_mode(raw);
+    let mode = grad_mode(raw, ts);
     let sig = mode == GradMode::Sigma || (mode == GradMode::Sym && !path);
     let rgba = |hex: &str, a: f64| -> String { if a >= 1.0 { hex.to_string() } else { rgba_fixed3(hex, a) } };
     let mut out = Vec::new();
@@ -113,13 +115,20 @@ pub fn gradient_stops(raw: &[GradientStop], path: bool) -> Vec<(f64, String)> {
 }
 
 fn stops_span(cx: &mut Cx<'_>, raw: &[GradientStop], path: bool) -> Span {
-    let st = gradient_stops(raw, path);
+    let st = gradient_stops(raw, path, cx.env.rules.ts_gradients);
     cx.add_stops(&st)
 }
 
 /// `makeLinearGradient`: the paint of a gradient `Fill` on the box `(x, y, w, h)`.
 pub fn make_linear_gradient(cx: &mut Cx<'_>, fill: &Fill, x: f64, y: f64, w: f64, h: f64) -> Paint {
     let stops: &[GradientStop] = fill.stops.as_deref().unwrap_or(&[]);
+    if fill.path.as_deref() == Some("circle") && !cx.env.rules.ts_gradients && w > 0.0 && h > 0.0 {
+        // PowerPoint's circles: from the middle of `fillToRect` to the one around the box
+        let (fx, fy) = focus(fill);
+        let sp = stops_span(cx, stops, true);
+        let g = cx.gradient([x + fx * w, y + fy * h, 0.0, x + w / 2.0, y + h / 2.0, math::hypot(w, h) / 2.0], sp);
+        return Paint::Radial(g);
+    }
     if fill.path.as_deref().is_some_and(|p| !p.is_empty()) {
         if let Some(p) = path_gradient(cx, fill, x, y, w, h) {
             return p;
@@ -147,6 +156,22 @@ pub fn make_linear_gradient(cx: &mut Cx<'_>, fill: &Fill, x: f64, y: f64, w: f64
     let sp = stops_span(cx, stops, false);
     let g = cx.gradient([cx0 - dx * half, cy0 - dy * half, cx0 + dx * half, cy0 + dy * half, 0.0, 0.0], sp);
     Paint::Linear(g)
+}
+
+/// The middle of the rectangle a path gradient starts from (`a:fillToRect`), as fractions of the box: PowerPoint starts at
+/// that point, not at the edges of the rectangle.
+fn focus(fill: &Fill) -> (f64, f64) {
+    let r = fill.fill_to.unwrap_or(Inset { l: 0.5, t: 0.5, r: 0.5, b: 0.5 });
+    let mid = |a: f64, b: f64| math::max(0.0, math::min(1.0, (a + 1.0 - b) / 2.0));
+    (mid(r.l, r.r), mid(r.t, r.b))
+}
+
+/// `a:path path="shape"` in an ellipse, whose rings PowerPoint draws as ellipses: the paint for the box 0..1 (the caller scales
+/// the canvas to the shape).
+pub fn ellipse_gradient(cx: &mut Cx<'_>, fill: &Fill) -> Paint {
+    let (fx, fy) = focus(fill);
+    let sp = stops_span(cx, fill.stops.as_deref().unwrap_or(&[]), true);
+    Paint::Radial(cx.gradient([fx, fy, 0.0, 0.5, 0.5, 0.5], sp))
 }
 
 /// `Fill` is a usable gradient: `type === 'gradient' && stops && stops.length >= 2`.
@@ -199,7 +224,13 @@ fn path_gradient(cx: &mut Cx<'_>, fill: &Fill, x: f64, y: f64, w: f64, h: f64) -
     if stops.len() < 2 || !(w > 0.0) || !(h > 0.0) {
         return None;
     }
-    let ft = fill.fill_to.unwrap_or(Inset { l: 0.5, t: 0.5, r: 0.5, b: 0.5 });
+    let ts = cx.env.rules.ts_gradients;
+    let ft = if ts {
+        fill.fill_to.unwrap_or(Inset { l: 0.5, t: 0.5, r: 0.5, b: 0.5 })
+    } else {
+        let (fx, fy) = focus(fill);
+        Inset { l: fx, t: fy, r: 1.0 - fx, b: 1.0 - fy }
+    };
     let k = 192.0 / math::max(w, h);
     let gw_f = math::max(2.0, math::round(w * k));
     let gh_f = math::max(2.0, math::round(h * k));
@@ -251,7 +282,7 @@ fn path_gradient(cx: &mut Cx<'_>, fill: &Fill, x: f64, y: f64, w: f64, h: f64) -
         };
         let lin = |v: f64| math::pow(v / 255.0, 2.2);
         let srgb = |v: f64| math::pow(math::max(0.0, math::min(1.0, v)), 1.0 / 2.2) * 255.0;
-        let mode = grad_mode(raw);
+        let mode = grad_mode(raw, ts);
         for j in 0..gh {
             for i in 0..gw {
                 let px = f64::from(i) + 0.5;
@@ -356,8 +387,24 @@ pub fn inset_rect(fr: Option<&Inset>, x: f64, y: f64, w: f64, h: f64) -> [f64; 4
 }
 
 /// `dashPattern`: `prstDash` as a canvas line-dash pattern in multiples of the line width (measured in the app).
-pub fn dash_pattern(prst: &str, lw: f64) -> Vec<f64> {
+pub fn dash_pattern(prst: &str, lw: f64, ts: bool) -> Vec<f64> {
     let m = |v: &[f64]| v.iter().map(|k| k * lw).collect::<Vec<f64>>();
+    if !ts {
+        // the lengths of the format, which Excel and PowerPoint write in their PDFs
+        return match prst {
+            "dash" => m(&[4.0, 3.0]),
+            "lgDash" => m(&[8.0, 3.0]),
+            "dashDot" => m(&[4.0, 3.0, 1.0, 3.0]),
+            "lgDashDot" => m(&[8.0, 3.0, 1.0, 3.0]),
+            "lgDashDotDot" => m(&[8.0, 3.0, 1.0, 3.0, 1.0, 3.0]),
+            "dot" => m(&[1.0, 3.0]),
+            "sysDot" => m(&[1.0, 1.0]),
+            "sysDash" => m(&[3.0, 1.0]),
+            "sysDashDot" => m(&[3.0, 1.0, 1.0, 1.0]),
+            "sysDashDotDot" => m(&[3.0, 1.0, 1.0, 1.0, 1.0, 1.0]),
+            _ => Vec::new(),
+        };
+    }
     match prst {
         "dash" => m(&[5.0, 3.0]),
         "lgDash" => m(&[9.5, 3.0]),

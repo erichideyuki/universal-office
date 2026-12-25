@@ -1845,16 +1845,18 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
         && ph.is_none()
         && pib.is_some()
         && let Some(root) = pc.conv.rt.metro_shape(sh.props.get(0x3a9).and_then(|p| p.complex))
-        && let Some((own, tx)) = metro_text_box(&root)
+        && let Some(sp) = metro_text_box(&root)
+        && pc.conv.take_text(sp.rest.len())
     {
         // the picture has a margin around the shape, and the outline of a picture: nothing of it is the shape's
         let sp_pr = if in_group {
             let v = visual_parts(sh, pc, &mut xf, VisKind::Shape, in_group);
             el("p:spPr", vec![], &(xfrm_xml(&xf, "a:xfrm", "") + &v.geom + &v.fill + &v.line + &v.effects))
         } else {
-            own
+            sp.sp_pr
         };
-        return Ok(el("p:sp", vec![], &(el("p:nvSpPr", vec![], &(c_nv_pr + "<p:cNvSpPr txBox=\"1\"/>" + &ph_xml(None))) + &sp_pr + &tx)));
+        let nv = el("p:nvSpPr", vec![], &(c_nv_pr + "<p:cNvSpPr txBox=\"1\"/>" + &ph_xml(None)));
+        return Ok(format!("<p:sp{}>{nv}{sp_pr}{}</p:sp>", sp.ns, sp.rest));
     }
 
     // picture (PictureFrame or any shape with a pib)
@@ -1920,10 +1922,7 @@ pub fn shape_xml(sh: &OaShape<'_>, pc: &mut PartCtx<'_, '_>, opts: ShapeOpts) ->
     }
     let mut tx_body = String::new();
     if let Some(bk) = &block {
-        #[allow(clippy::cast_precision_loss)]
-        let len = bk.text.len() as f64;
-        pc.conv.text_budget -= len;
-        if pc.conv.text_budget < 0.0 {
+        if !pc.conv.take_text(bk.text.len()) {
             return Err(PptError::Internal("texto convertido excede o limite (blocos repetidos demais)".to_owned()));
         }
         // round trip: formatting of the shapexml + characters of the binary (only outside

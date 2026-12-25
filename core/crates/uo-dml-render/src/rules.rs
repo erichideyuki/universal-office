@@ -12,7 +12,9 @@ use uo_charts::rules::ChartRules;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[allow(clippy::struct_excessive_bools)]
 pub struct SlidesRules {
-    /// `a:sysClr` resolved from `lastClr` as the TS does (PowerPoint uses the system colour).
+    /// Colours read as the TS does: `a:sysClr` from `lastClr` (PowerPoint uses the system colour), seven of the preset
+    /// names, and neither `a:scrgbClr`, `a:hslClr` nor the channel modifiers (`a:red`, `a:greenMod`, `a:blueOff`…; group
+    /// `slides/colors` of the conformance corpus).
     pub ts_sys_clr: bool,
     /// First-line baseline as the TS places it (PowerPoint measured per font).
     pub ts_first_baseline: bool,
@@ -53,6 +55,16 @@ pub struct SlidesRules {
     /// (`MeasureReq::SymbolFace`) — and converts only where it has neither (`uo_fonts::symbol::stand_in`, the rule Write uses
     /// too). Read by the Slides layout (shapes, tables, the Sheet drawings).
     pub ts_symbol_unicode: bool,
+    /// Gradients and backgrounds as 0.9 read them: of the stops at one place the last one counts too, a gradient whose
+    /// stops have different alphas is mixed like any other, a flip mirrors it, a `path="shape"` in an ellipse is a square, and
+    /// a `p:bgRef` past the theme's list is nothing (group `slides/draw` of the conformance corpus).
+    pub ts_gradients: bool,
+    /// The preset shapes as 0.9 drew them: some by hand (moon, heart, sun, cube, the action buttons, the connectors…). Office
+    /// draws the official definition of each one (groups `slides/draw/presets-*` and `arrow-*` of the conformance corpus).
+    pub ts_presets: bool,
+    /// The drawing goes to a page (a PDF, the Sheet print), not to the screen: a line keeps its width there, while on the
+    /// screen it has at least 1 px. Set for the emission by those hosts ([`SlidesRules::for_paper`]).
+    pub on_paper: bool,
     /// The text of a body laid out and read as the TS did, where the conformance corpus measured PowerPoint otherwise
     /// (`uo-dml-render.md` "The text body as PowerPoint lays it out": anchors, columns, vertical text, `upright`, numbering,
     /// alignment, line spacing under an autofit, underlines, highlights, the placeholders a slide matches).
@@ -62,7 +74,7 @@ pub struct SlidesRules {
     /// measured on its films (`core/tests/corpus/playback`; `uo-pptx.md` "Playback measured on the films"). Copied into the
     /// slide's `TimeArena::ts` when the slide is read.
     pub ts_timing: bool,
-    /// The chart engine's switches.
+    /// The chart engine's switches (`ts_pixel_lines` counts for the shapes too).
     pub charts: ChartRules,
 }
 
@@ -82,9 +94,19 @@ impl SlidesRules {
             ts_hidden_shapes: true,
             ts_no_bidi: true,
             ts_symbol_unicode: true,
+            ts_gradients: true,
+            ts_presets: true,
+            on_paper: false,
             ts_text: true,
             ts_timing: true,
             charts: ChartRules::ts_strict(),
         }
+    }
+
+    /// These rules for a page instead of the screen (the frozen TS makes no difference).
+    #[must_use]
+    pub fn for_paper(self) -> SlidesRules {
+        let on_paper = !self.charts.ts_pixel_lines;
+        SlidesRules { on_paper, charts: ChartRules { on_paper, ..self.charts }, ..self }
     }
 }

@@ -57,7 +57,22 @@ pub fn emit_slide(
     res: &mut SlidesResources,
     caches: &mut EmitCaches,
 ) -> Result<Emission, EmitFail> {
-    emit_slide_suppressed(deck, index, view, None, table, res, caches)
+    emit_with(deck, index, view, None, deck.rules(), table, res, caches)
+}
+
+/// [`emit_slide`] for a page (the PDF): its lines are not rounded to px (`SlidesRules::for_paper`).
+///
+/// # Errors
+/// As [`emit_slide`].
+pub fn emit_page(
+    deck: &mut Deck,
+    index: u32,
+    view: View,
+    table: &MeasureTable,
+    res: &mut SlidesResources,
+    caches: &mut EmitCaches,
+) -> Result<Emission, EmitFail> {
+    emit_with(deck, index, view, None, deck.rules().for_paper(), table, res, caches)
 }
 
 /// [`emit_slide`] with the text of shape `suppress` (an index of the slide's shapes) left out: the editor's inline overlay
@@ -74,15 +89,34 @@ pub fn emit_slide_suppressed(
     res: &mut SlidesResources,
     caches: &mut EmitCaches,
 ) -> Result<Emission, EmitFail> {
+    emit_with(deck, index, view, suppress, deck.rules(), table, res, caches)
+}
+
+#[expect(clippy::too_many_arguments, reason = "the arguments of its three callers")]
+fn emit_with(
+    deck: &mut Deck,
+    index: u32,
+    view: View,
+    suppress: Option<u32>,
+    rules: uo_dml_render::SlidesRules,
+    table: &MeasureTable,
+    res: &mut SlidesResources,
+    caches: &mut EmitCaches,
+) -> Result<Emission, EmitFail> {
     let (slide_w, slide_h) = {
         let p = deck.presentation()?;
         (p.slide_w, p.slide_h)
     };
     let slide = deck.slide(index)?;
     let src = deck.source();
-    let env = Env { src: &src, table, rules: deck.rules() };
+    let env = Env { src: &src, table, rules };
     let params =
         EmitParams { scale: view.scale, ox: view.ox, oy: view.oy, slide_w, slide_h, clip_overflow: false, suppress_text: suppress };
-    let bg = SlideBg { bg: slide.bg.as_ref(), bg_image: slide.bg_image.as_ref(), bg_tile: slide.bg_tile.unwrap_or(false) };
+    let bg = SlideBg {
+        bg: slide.bg.as_ref(),
+        bg_image: slide.bg_image.as_ref(),
+        bg_tile: slide.bg_tile.unwrap_or(false),
+        bg_alpha: slide.bg_alpha,
+    };
     uo_dml_render::emit::emit_slide(&bg, &slide.shapes, &params, &env, res, caches).map_err(EmitFail::Need)
 }

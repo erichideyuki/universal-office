@@ -122,14 +122,14 @@ pub fn summarize(cs: &ChartSpace) -> ChartSummary;                              
   host = `ChartRef.theme` with the `FALLBACK` palette merged (chart-engine.ts:65–73), `color_from_dml`, `fill_style`
   via `parse_paint` over `theme.fill_styles[idx-1]` with `phClr`, `blip` → `ChartRef.images` by `r:embed` → media id,
   `file_format` = `ChartRef.format`. Emit with `HostProfile { area_fill_bg1: false, area_line: None,
-  excel_axis_density: false }`, `px_per_pt = EMU_PER_POINT × fit.scale`, locale pt-BR. Animated chart parts
+  excel: false }`, `px_per_pt = EMU_PER_POINT × fit.scale`, locale pt-BR. Animated chart parts
   (render.ts:776–797): per part `Save`, `SlotBegin(ChartPart j)` with `bx = part_bounds(sel)` (the frame for `bg`
   parts), soft-reveal `LayerBegin` → `emit_chart(sel)` → `LayerEnd(Composite)`, else block `emit_chart(sel)` again
   (the no-layer fallback), `SlotEnd`, `Restore` — the B4 slot/layer contracts (R-S3 rules 1–2).
 - **Sheet** (track C): parse after `refreshChartData` (the Sheet rewrites the caches from the cells as XML text and
   parses it: behaviour-identical to the TS tree rewrite, no engine hook), host = `dml_color` over the workbook scheme
   (Office 2023 theme without a theme part), `theme_line_widths` (default `[0.5, 1, 1.5]`), `HostProfile {
-  area_fill_bg1: true, area_line: Some(Auto2010 | Color), excel_axis_density: true }`, `px_per_pt = zoom × 96/72`.
+  area_fill_bg1: true, area_line: Some(Auto2010 | Color), excel: true }`, `px_per_pt = zoom × 96/72`.
   The Sheet viewport list implements `Canvas` the same way (or reuses `uo-dml-render`'s context).
 
 ## Text through MeasureTable
@@ -954,6 +954,34 @@ unit tests of the amounts in `errbars.rs`; the uo-charts parity replays stay equ
 
 **Still open in charts (1):** the first-key inset of horizontal legends varies with the size (0.11–0.49 pt, a constant
 0.4 used).
+
+## Layout as Office prints it (2026-12-24) — `ChartRules::{ts_layout, ts_pixel_lines, on_paper}`
+
+Measured in the PDFs PowerPoint makes of the group `slides/charts` of the conformance corpus (45 decks of four charts and
+more: frames of 190 × 75 to 600 × 300 pt, texts of 6 to 28 pt, Aptos, Arial, Times New Roman and Calibri) and Excel of
+`sheet/print/dr-chart-*`. The code is `render/office.rs`; `ts_layout` keeps the margins calibrated on the screen that 0.9 and
+wave 5 used, for the replays only. `asc`, `desc` = ascent and descent of the font, `L` = their sum, pt.
+
+| What | Office |
+|---|---|
+| Plot area | 11 from the frame, 6.5 from the frame to a label; a value label on the end of a vertical axis: max(11, 5 + L/2) |
+| Labels of a vertical axis | 0.8354 asc + 0.481 desc from the axis; every label (and legend text) has its baseline 0.2212 asc − 0.6994 desc + 0.2703 em under the middle of its line |
+| Labels of a horizontal axis | 0.671 asc under the axis (`lblOffset`: 0.3 em more for each 100) |
+| Main ticks, small ticks | 0.256 L; 0.74 of that. Categories have small ticks in the middle between two main ones |
+| Title | text 7.5 from the top, the box L + 3 from 6 on; broken at 3/4 of the width; the title of an axis takes L + 9. Excel: 0.25 higher, 0.75 less below, 2.8 to the left (it measures the text rounded: 1.5 to 3.4) |
+| Automatic title | as the `cs:title` of the style part (regular, 18.62 pt, 595959), else as before |
+| Legend | rows of 0.99 L + 6; key 0.45 L, text after 0.675 L − 0.35; with a line in it every key is 19.2 wide and the text starts at 21.24; an entry takes 1.2 × text + 1.08 L (29.5 − 0.082 L with lines); at a side: text + 0.9 L + 6 (30 with lines), a third of the frame at most, longer names are broken; too wide below: a table of the fewest rows. A series whose line is `noFill` has no line key |
+| Steps of a value axis | {1, 2, 5} × 10^k, at most 10: a vertical one 1.28 em a label; a horizontal one (frame without the side legend − 28) ÷ 3.9 em. The width of the frame counts, not the one of the plot area. Minimum = maximum: an axis 1 long; a main unit of 0: marks at the ends only |
+| Dates | the points of a date axis stand on the days, months or years between them (`render/dates.rs`); the built-in date codes follow the locale ("mmm-yy" → "mmm/yy") |
+| Lines | the first line of the theme for axes and gridlines, three times that for the lines of the series, the first one for the border of markers; no rounding to px on paper. No gridline under the line of the other axis (Excel: only when that one is of categories) |
+| Markers | the size is in pt; automatic: 6 for points, 8.9 in a radar chart (7 in its legend) |
+| Pie labels | in the end of the slice: the box of the text (3.1 and 1.65 around it) 3.6 from the edge; `bestFit`: its far corner 1.2 from the edge; outside: the text turns around the pie. Whole per cents add up to 100. Category and per cent: two lines |
+| `c:dPt` | one with a shape of its own takes no line of the series |
+| Radar | radius H/2 − (1.256 L + 5.7); no slack above the largest value; each side of the grid is its own line; the spokes are the gridlines of the categories |
+
+Not matched: PowerPoint draws labels turned by 45° as outlines without text, so the corpus has no text to compare them with
+(`cat-long`, `dates`, `density-v*`); a title in Arial is 0.45 pt lower (its line gap, which `FontBox` does not carry); the
+words of a radar chart that do not fit beside it are broken (`radar`); x, star and plus markers are strokes of their own.
 
 ## BIFF8 charts (`uo_charts::biff`, wave 5)
 

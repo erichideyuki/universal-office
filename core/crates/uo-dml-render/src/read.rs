@@ -17,7 +17,7 @@ use crate::read_text::read_tx_body;
 use crate::source::*;
 use crate::table_style::*;
 use crate::text_style::BlipResolver;
-use crate::theme::{Theme, apply_clr_map, color_from_dml, read_theme, solid_fill_color};
+use crate::theme::{Theme, apply_clr_map, color_from_dml, fill_alpha, read_theme, solid_fill_color};
 
 /// `mc:AlternateContent` and groups both recurse: one counter for the nesting.
 fn deeper(rd: &Rd<'_>, depth: u32) -> R<u32> {
@@ -43,6 +43,13 @@ fn read_shapes_at(rd: &Rd<'_>, sp_tree: Element<'_>, theme: &Theme, rels: &RelMa
                 // not draw — the Fallback is the image the application made
                 if let Some(alt) = c.first_child("mc:Fallback").or_else(|| c.first_child("mc:Choice")) {
                     out.extend(read_shapes_at(rd, alt, theme, rels, deeper(rd, depth)?)?);
+                }
+                // the picture of a 3-D model is as large as its viewport (`samples/pb-365`)
+                let model = c.first_child("mc:Choice").and_then(|e| e.descend("am3d:objViewport"));
+                if let Some(size) = model.filter(|_| !theme.rules.ts_presets).and_then(|v| v.attr("viewportSz")?.parse().ok()) {
+                    for sh in out.iter_mut().skip(from).filter(|s| s.paint().image.is_some()) {
+                        sh.paint_mut().viewport = Some(size);
+                    }
                 }
             }
             _ => {}
@@ -311,10 +318,16 @@ pub fn theme_style_fill(ref_el: Element<'_>, theme: &Theme, src: Option<&dyn Par
         return Ok(None);
     }
     let Some(styles) = theme.styles.as_ref() else { return Ok(None) };
+    let past = |list: &Option<Vec<uo_opc::xml::ElementId>>| list.as_ref().map_or(0, |l| l.len().saturating_sub(1));
     let el = if idx >= 1001.0 {
-        usize_of(idx - 1001.0).and_then(|i| styles.bg_fill_style(i))
+        // past the list PowerPoint takes the last one (`slides/draw/bg-ref1004`)
+        let last = past(&styles.bg_fill);
+        let at = |i: usize| if theme.rules.ts_gradients { i } else { i.min(last) };
+        usize_of(idx - 1001.0).and_then(|i| styles.bg_fill_style(at(i)))
     } else {
-        usize_of(idx - 1.0).and_then(|i| styles.fill_style(i))
+        let last = past(&styles.fill);
+        let at = |i: usize| if theme.rules.ts_gradients || idx > 999.0 { i } else { i.min(last) };
+        usize_of(idx - 1.0).and_then(|i| styles.fill_style(at(i)))
     };
     let Some(el) = el else { return Ok(None) };
     let ph = color_from_dml(ref_el.child_elements().next(), theme);
@@ -377,7 +390,7 @@ fn cell_paint_of(el: Element<'_>, theme: &Theme, src: &dyn PartSource, rels: &Re
     }
     if let Some(sf) = el.first_child("a:solidFill") {
         let Some(color) = color_from_dml(sf.child_elements().next(), theme) else { return Ok(PaintOutcome::Undefined) };
-        let a = fill_alpha_val(sf).map(|a| pint(a) / 100000.0);
+        let a = fill_alpha(sf, theme);
         return Ok(paint(Some(solid_fill(color)), a, None, false));
     }
     if let Some(gf) = el.first_child("a:gradFill") {
@@ -1149,6 +1162,39 @@ fn side_slot<T>(s: &mut Sides<T>, key: usize, v: T) {
     }
 }
 
+/// The opacity, the gradient or pattern, the cap, the compound, the dashes and the sizes of the arrowheads of an `a:ln`.
+fn line_more(ln: Element<'_>, theme: &Theme) -> LineMore {
+    let alpha = ln.first_child("a:solidFill").and_then(|s| fill_alpha(s, theme)).map(|a| math::max(0.0, math::min(1.0, a)));
+    if theme.rules.ts_presets {
+        return LineMore { alpha, ..LineMore::default() };
+    }
+    let kept = |k: &str, plain: &str| ta(ln, k).filter(|v| *v != plain).map(Into::into);
+    // thousandths of a per cent of the width; the count is bounded, a document may carry any
+    let share = |d: Element<'_>, k: &str| ta(d, k).map_or(0.0, |v| math::max(0.0, pint(v)) / 100_000.0);
+    let dash = ln
+        .first_child("a:custDash")
+        .map(|c| c.child_elements().take(32).flat_map(|d| [share(d, "d"), share(d, "sp")]).collect::<Box<[f64]>>());
+    let size = |end: &str| ln.first_child(end).map_or([1, 1], |e| ["w", "len"].map(|k| arrow_size(e.attr(k))));
+    let gradient = ln.first_child("a:gradFill").and_then(|g| parse_grad_fill(g, theme));
+    LineMore {
+        alpha,
+        fill: gradient.or_else(|| ln.first_child("a:pattFill").map(|p| parse_patt_fill(p, theme))).map(Box::new),
+        cap: kept("cap", "flat"),
+        cmpd: kept("cmpd", "sng"),
+        arrow_sizes: Some((size("a:headEnd"), size("a:tailEnd"))).filter(|s| *s != ([1; 2], [1; 2])),
+        dash: dash.filter(|d| d.iter().sum::<f64>() > 0.0),
+    }
+}
+
+/// `sm`, `med` (the default) or `lg` of an arrowhead: 0, 1 or 2.
+fn arrow_size(v: Option<&str>) -> u8 {
+    match v {
+        Some("sm") => 0,
+        Some("lg") => 2,
+        _ => 1,
+    }
+}
+
 /// `readShape` (`read.ts:1313`): `<p:sp>` or `<p:cxnSp>`.
 pub fn read_shape(rd: &Rd<'_>, sp: Element<'_>, theme: &Theme, rels: Option<&RelMap>) -> R<Shape> {
     let src = rd.src;
@@ -1231,9 +1277,9 @@ pub fn read_shape(rd: &Rd<'_>, sp: Element<'_>, theme: &Theme, rels: Option<&Rel
         }
         // alpha of the fill: <a:solidFill><a:srgbClr><a:alpha val=60000/></a:srgbClr></a:solidFill>
         if let Some(sf) = sp_pr.first_child("a:solidFill")
-            && let Some(a) = fill_alpha_val(sf).filter(|a| !a.is_empty())
+            && let Some(a) = fill_alpha(sf, theme)
         {
-            shape.paint_mut().fill_alpha = Some(pint(a) / 100000.0);
+            shape.paint_mut().fill_alpha = Some(a);
         }
         if let Some(ln) = sp_pr.first_child("a:ln") {
             if ln.first_child("a:noFill").is_some() {
@@ -1242,14 +1288,20 @@ pub fn read_shape(rd: &Rd<'_>, sp: Element<'_>, theme: &Theme, rels: Option<&Rel
             if let Some(lc) = solid_fill_color(ln, theme) {
                 shape.line_color = Some(lc);
             }
-            if let Some(la) = ln.first_child("a:solidFill").and_then(fill_alpha_val) {
-                shape.x_mut().line_alpha = Some(math::max(0.0, math::min(1.0, pint(la) / 100000.0)));
-            }
             if let Some(w) = ta(ln, "w") {
                 shape.line_width = Some(pint(w));
             }
             if let Some(d) = ln.first_child("a:prstDash").and_then(|d| ta(d, "val")) {
                 shape.x_mut().line_dash = Some(d.into());
+            }
+            let more = line_more(ln, theme);
+            if shape.line_color.is_none() {
+                // a gradient or a pattern: the colour of those who know no other
+                let first = |f: &Fill| f.stops.as_ref().and_then(|s| s.first()).map(|s| s.color.clone());
+                shape.line_color = more.fill.as_ref().and_then(|f| f.color.clone().or_else(|| first(f)));
+            }
+            if more != LineMore::default() {
+                shape.x_mut().line_more = Some(Box::new(more));
             }
             // line arrows (headEnd/tailEnd; type=none omits)
             if let Some(h) = ln.first_child("a:headEnd").and_then(|e| ta(e, "type")).filter(|t| *t != "none") {
@@ -1286,7 +1338,7 @@ pub fn read_shape(rd: &Rd<'_>, sp: Element<'_>, theme: &Theme, rels: Option<&Rel
     if let Some(style_el) = style_el {
         let ref_color = |name: &str| -> Option<CssColor> {
             let r = style_el.first_child(name)?;
-            if r.attr("idx") == Some("0") {
+            if r.attr("idx") == Some("0") || (!theme.rules.ts_gradients && r.attr("idx") == Some("1000")) {
                 return None; // idx=0 = no style
             }
             color_from_dml(r.child_elements().next(), theme)
@@ -1337,20 +1389,24 @@ pub fn read_shape(rd: &Rd<'_>, sp: Element<'_>, theme: &Theme, rels: Option<&Rel
                 }
             }
         }
+        // width comes from the theme's lnStyleLst by the lnRef idx (PowerPoint: past the list, the last one)
+        let style_width = || {
+            let idx = style_el.first_child("a:lnRef").and_then(|l| l.attr("idx")).map_or(0.0, pint);
+            let widths = theme.line_widths.as_ref().filter(|_| idx >= 1.0)?;
+            let i = usize_of(idx - 1.0)?;
+            widths.get(if theme.rules.ts_presets { i } else { i.min(widths.len().saturating_sub(1)) }).copied()
+        };
         if shape.line_color.is_none() && shape.line_none != Some(true) {
             let lc = ref_color("a:lnRef");
             if let Some(lc) = lc {
                 shape.line_color = Some(lc);
-                // width comes from the theme's lnStyleLst by the lnRef idx
                 if shape.line_width.is_none() {
-                    let ln_ref = style_el.first_child("a:lnRef");
-                    let idx = ln_ref.and_then(|l| l.attr("idx")).map_or(0.0, pint);
-                    let w = if idx >= 1.0 { usize_of(idx - 1.0).and_then(|i| theme.line_widths.as_ref()?.get(i).copied()) } else { None };
-                    if let Some(w) = w {
-                        shape.line_width = Some(w);
-                    }
+                    shape.line_width = style_width();
                 }
             }
+        } else if shape.line_color.is_some() && shape.line_width.is_none() && !theme.rules.ts_presets {
+            // a colour of its own and no width: the style's too (`slides/draw/style-refs`)
+            shape.line_width = style_width();
         }
         if let Some(font_ref) = style_el.first_child("a:fontRef") {
             if let Some(fc) = color_from_dml(font_ref.child_elements().next(), theme) {
@@ -1457,8 +1513,8 @@ pub fn read_pic(rd: &Rd<'_>, pic: Element<'_>, theme: &Theme, rels: &RelMap) -> 
         let sc = sf.and_then(|_| solid_fill_color(sp_pr, theme));
         if let Some(sc) = sc {
             shape.fill = Some(Box::new(solid_fill(sc)));
-            if let Some(a) = sf.and_then(fill_alpha_val).filter(|a| !a.is_empty()) {
-                shape.paint_mut().fill_alpha = Some(pint(a) / 100000.0);
+            if let Some(a) = sf.and_then(|s| fill_alpha(s, theme)) {
+                shape.paint_mut().fill_alpha = Some(a);
             }
         } else if let Some(g) = sp_pr.first_child("a:gradFill").and_then(|g| parse_grad_fill(g, theme)) {
             shape.fill = Some(Box::new(g));

@@ -718,6 +718,8 @@ pub struct ShapePaint {
     pub fill_image: Option<Box<ImageRef>>,
     pub fill_tile: Option<bool>,
     pub fill_no_rot: Option<bool>,
+    /// The side (EMU) of the picture of a 3-D model, a square around the middle of the frame and larger than it.
+    pub viewport: Option<std::num::NonZeroU32>,
 }
 
 impl ShapePaint {
@@ -731,6 +733,7 @@ impl ShapePaint {
         fill_image: None,
         fill_tile: None,
         fill_no_rot: None,
+        viewport: None,
     };
 }
 
@@ -747,10 +750,11 @@ pub struct ShapeExtras {
     pub group_ids: Option<Box<[Box<str>]>>,
     pub adj: Option<Box<[f64]>>,
     pub adj_names: Option<Box<[Box<str>]>>,
-    pub line_alpha: Option<f64>,
     pub line_dash: Option<Box<str>>,
     pub head_arrow: Option<Box<str>>,
     pub tail_arrow: Option<Box<str>>,
+    /// What few outlines have; absent in a plain line.
+    pub line_more: Option<Box<LineMore>>,
     pub media: Option<Box<MediaRef>>,
     pub chart: Option<Box<ChartRef>>,
     pub table: Option<Box<Table>>,
@@ -767,16 +771,38 @@ impl ShapeExtras {
         group_ids: None,
         adj: None,
         adj_names: None,
-        line_alpha: None,
         line_dash: None,
         head_arrow: None,
         tail_arrow: None,
+        line_more: None,
         media: None,
         chart: None,
         table: None,
         paint: None,
         fx: None,
     };
+}
+
+/// What few outlines have ([`ShapeExtras::line_more`]).
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct LineMore {
+    pub alpha: Option<f64>,
+    /// A gradient or a pattern.
+    pub fill: Option<Box<Fill>>,
+    /// `rnd`, `sq`.
+    pub cap: Option<Box<str>>,
+    /// `dbl`, `thickThin`…
+    pub cmpd: Option<Box<str>>,
+    /// The width and the length of the head's and the tail's arrow: 0 small, 1 medium, 2 large.
+    pub arrow_sizes: Option<([u8; 2], [u8; 2])>,
+    /// `a:custDash`: dash, gap, dash… in widths of the line.
+    pub dash: Option<Box<[f64]>>,
+}
+
+impl ShapeExtras {
+    pub fn line_alpha(&self) -> Option<f64> {
+        self.line_more.as_deref()?.alpha
+    }
 }
 
 static EMPTY_SHAPE_EXTRAS: ShapeExtras = ShapeExtras::EMPTY;

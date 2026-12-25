@@ -11,7 +11,7 @@ use std::f64::consts::PI;
 use uo_jsnum::conv::truthy;
 use uo_jsnum::math;
 
-use super::engine::eval_preset;
+use super::engine::eval_preset_with;
 use crate::path::{PathSeg, Pt, Subpaths};
 
 /// The descriptor of a preset path for a `w x h` rectangle.
@@ -172,18 +172,29 @@ fn or_one(x: f64) -> f64 {
     if truthy(x) { x } else { 1.0 }
 }
 
-/// The official formulas as a generic path, when the preset has paths.
-fn official(geom: &str, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>) -> Option<PresetPath> {
-    let g = eval_preset(geom, w, h, adj, adj_names)?;
+/// The official formulas as a generic path, when the preset has paths (`ts`: the arcs and the nonzero fill of 0.9).
+fn official(geom: &str, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>, ts: bool) -> Option<PresetPath> {
+    let g = eval_preset_with(geom, w, h, adj, adj_names, ts)?;
     if g.subs.is_empty() {
         return None;
     }
     let sub_stroke = if g.stroke.iter().any(|s| !*s) { Some(g.stroke) } else { None };
-    Some(PresetPath::Path(PathShape { even_odd: false, subs: g.subs, sub_lum: Some(g.fill), sub_stroke }))
+    Some(PresetPath::Path(PathShape { even_odd: !ts, subs: g.subs, sub_lum: Some(g.fill), sub_stroke }))
 }
 
-/// The path descriptor of the preset `geom` in a `w x h` rectangle. Unknown presets, `""` and
-/// `None` fall into `Rect`.
+/// The path descriptor of the preset `geom` as Office draws it: the official definition of every shape (the 187 presets of
+/// the conformance groups `slides/draw/presets-*`), and `Rect` for a name that has none.
+pub fn office_preset_path(geom: Option<&str>, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>) -> PresetPath {
+    match geom {
+        None | Some("" | "rect") => PresetPath::Rect,
+        Some("ellipse") => PresetPath::Ellipse,
+        Some("line" | "straightConnector1") => PresetPath::Line { x1: 0.0, y1: 0.0, x2: w, y2: h },
+        Some(g) => official(g, w, h, adj, adj_names, false).unwrap_or(PresetPath::Rect),
+    }
+}
+
+/// The path descriptor of the preset `geom` in a `w x h` rectangle as 0.9 drew it, kept for its replays. Unknown
+/// presets, `""` and `None` fall into `Rect`.
 pub fn preset_path(geom: Option<&str>, w: f64, h: f64, adj: Option<&[f64]>, adj_names: Option<&[&str]>) -> PresetPath {
     let ss = math::min(w, h);
     // `geom &&` is false for ''
@@ -194,7 +205,7 @@ pub fn preset_path(geom: Option<&str>, w: f64, h: f64, adj: Option<&[f64]>, adj_
     // with the shape's OWN adjusts, the official formulas
     if let Some(g) = geom
         && ((adj_len > 0 && ADJUSTED_OFFICIAL.contains(&g)) || g == "arc")
-        && let Some(p) = official(g, w, h, adj, adj_names)
+        && let Some(p) = official(g, w, h, adj, adj_names, true)
     {
         return p;
     }
@@ -421,7 +432,7 @@ pub fn preset_path(geom: Option<&str>, w: f64, h: f64, adj: Option<&[f64]>, adj_
             // the other presets: the OFFICIAL formulas and paths
             if let Some(g) = geom
                 && g != "rect"
-                && let Some(p) = official(g, w, h, adj, adj_names)
+                && let Some(p) = official(g, w, h, adj, adj_names, true)
             {
                 return p;
             }

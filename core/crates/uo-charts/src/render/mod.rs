@@ -17,9 +17,11 @@ mod axes;
 mod canvases;
 mod cv;
 mod cx;
+mod dates;
 mod errbars;
 mod labels;
 mod legend;
+mod office;
 mod pie;
 mod radar;
 mod title;
@@ -34,7 +36,7 @@ use uo_jsnum::format::to_js_string;
 use uo_jsnum::math::{abs, floor, max, min, rem, round};
 use uo_jsnum::parse::parse_int;
 use uo_jsnum::text::{is_js_space, trim_end, trim_start};
-use uo_numfmt::{FormatLocale, FormatOptions, Value, builtin_format_code, format_value};
+use uo_numfmt::{FormatLocale, FormatOptions, Value, builtin_format, builtin_format_code, format_value};
 
 pub use canvases::{BoundsCanvas, NullCanvas};
 use cv::{Cv, R, check_stops};
@@ -267,6 +269,11 @@ pub(crate) struct Renderer<'a, C: Canvas + ?Sized> {
     pub dtab: Option<DataTableLayout>,
     /// `fontKCache`: the font factor per `font(...)` string
     pub font_k_cache: HashMap<(Box<str>, bool, bool, String), f64>,
+    /// ascent and descent (em) of the fonts asked, and whether the plot area is laid out as Office does ([`office`])
+    pub metrics: HashMap<(Box<str>, bool, bool), (f64, f64)>,
+    pub office: bool,
+    /// the width of the frame without the legend beside it (px)
+    pub rest_w: f64,
     /// PowerPoint's automatic title when the chart has no `c:title` (`ChartRules::ts_auto_title` off)
     auto_title: bool,
 }
@@ -317,6 +324,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             depth: None,
             dtab: None,
             font_k_cache: HashMap::new(),
+            metrics: HashMap::new(),
+            office: false,
+            rest_w: 0.0,
             auto_title: auto_title_of(cs, p.rules),
         }
     }
@@ -324,7 +334,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     /// The title element: `c:title`, else PowerPoint's automatic title.
     pub(crate) fn title_el(&self) -> Option<&'a crate::model::ChartTitle> {
         let cs: &'a ChartSpace = self.cs;
-        cs.title.as_ref().or_else(|| self.auto_title.then(auto_title_el))
+        cs.title.as_ref().or_else(|| self.auto_title.then(|| cs.style_title.as_deref().unwrap_or_else(|| auto_title_el())))
     }
 
     /// The switches of this emit.
@@ -423,7 +433,16 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         self.mw(s)
     }
 
-    pub fn line_h(&self, t: &ResolvedText) -> f64 {
+    pub fn line_h(&mut self, t: &ResolvedText) -> f64 {
+        if self.rules().ts_layout {
+            return self.line_ts(t);
+        }
+        let (asc, desc) = self.font_ad(t);
+        asc + desc
+    }
+
+    /// The line of 0.9 (1.2 em), which the density of the value labels is calibrated with.
+    pub fn line_ts(&self, t: &ResolvedText) -> f64 {
         t.sz * self.s * 1.2
     }
 
@@ -483,21 +502,27 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
 
     /// `drawLines(lines, t, cx, cy, align, rot)`: lines centred on (cx, cy), rotated by `rot` degrees.
     pub fn draw_lines(&mut self, lines: &[&str], t: &ResolvedText, cx: f64, cy: f64, align: TextAlign, rot: f64) {
-        let s = self.s;
+        let below = if self.rules().ts_layout { None } else { Some(self.middle(t)) };
+        self.draw_lines_at(lines, t, (cx, cy), align, rot, below);
+    }
+
+    /// [`Self::draw_lines`] with the baseline `below` the middle of each line (`None`: the canvas's own middle).
+    pub fn draw_lines_at(&mut self, lines: &[&str], t: &ResolvedText, at: (f64, f64), align: TextAlign, rot: f64, below: Option<f64>) {
+        let ((cx, cy), s) = (at, self.s);
+        let lh = self.line_h(t);
         self.cv.save();
         self.cv.font(t, s);
         self.cv.fill_style_css(&rgba(t.color.as_str(), t.alpha));
-        self.cv.text_baseline(TextBaseline::Middle);
+        self.cv.text_baseline(if below.is_some() { TextBaseline::Alphabetic } else { TextBaseline::Middle });
         self.cv.text_align(align);
         self.cv.translate(cx, cy);
         if rot != 0.0 && !rot.is_nan() {
             self.cv.rotate(rot * std::f64::consts::PI / 180.0);
         }
-        let lh = self.line_h(t);
         let y0 = -(((lines.len() as f64) - 1.0) * lh) / 2.0;
         for (i, ln) in lines.iter().enumerate() {
             let yy = y0 + (i as f64) * lh;
-            self.cv.fill_text(ln, 0.0, yy);
+            self.cv.fill_text(ln, 0.0, yy + below.unwrap_or(0.0));
             if t.u {
                 let tw = self.mw(ln);
                 let x0 = match align {
@@ -517,8 +542,16 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let opts = FormatOptions { locale: Some(self.loc), ..FormatOptions::default() };
         let name = String::from_utf16_lossy(code);
         let owned: Vec<u16>;
-        let units: &[u16] = match (is_short_date(&name), builtin_format_code(14, self.loc)) {
-            (true, Some(c)) => {
+        let local = if is_short_date(&name) {
+            builtin_format_code(14, self.loc)
+        } else if self.p.rules.ts_layout {
+            None
+        } else {
+            // the other built-in dates and times too: "mmm-yy" is "mmm/yy" in Portuguese (`c1d/0033`)
+            (15..=22).find(|id| builtin_format(*id) == Some(name.as_str())).and_then(|id| builtin_format_code(id, self.loc))
+        };
+        let units: &[u16] = match local {
+            Some(c) => {
                 owned = c.encode_utf16().collect();
                 &owned
             }
@@ -652,7 +685,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         }
         // a stroke thinner than 1 px comes out as a full 1 px (measured, gdx-545393: a 0.27 pt axis is crisp black in
         // PowerPoint; w="0" = hairline), as in the shapes
-        let w = max(1.0, l.w.unwrap_or(def_w) * self.s);
+        let w = if self.rules().on_paper { max(0.0, l.w.unwrap_or(def_w) * self.s) } else { max(1.0, l.w.unwrap_or(def_w) * self.s) };
         self.cv.line_width(w);
         self.cv.line_dash(&dash_pattern(l.dash.as_deref(), w));
         self.cv.line_cap(match l.cap.as_deref() {
@@ -661,6 +694,11 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             _ => LineCap::Butt,
         });
         Ok(true)
+    }
+
+    /// The place of a thin line: the middle of its px on the screen, where it is on a page.
+    pub(crate) fn px_mid(&self, v: f64) -> f64 {
+        if self.rules().on_paper { v } else { round(v) + 0.5 }
     }
 
     /// `setLine` with the default width of 0.75 pt.
@@ -672,9 +710,10 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     pub fn shape_rect(&mut self, r: Rect, sp: &ShapeProps, def_fill: Option<&Paint>, def_line: Option<&LineProps>, radius: f64) -> R<()> {
         let fill = sp.fill.as_ref().or(def_fill);
         if radius > 0.0 {
+            let k = if self.rules().on_paper { 0.0 } else { 0.5 };
             let path = |me: &mut Self| -> R<()> {
                 me.cv.begin_path();
-                me.cv.round_rect(r.x + 0.5, r.y + 0.5, r.w - 1.0, r.h - 1.0, radius)
+                me.cv.round_rect(r.x + k, r.y + k, r.w - 2.0 * k, r.h - 2.0 * k, radius)
             };
             if let Some(f) = fill
                 && self.set_fill(f, r)?
@@ -719,7 +758,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             && self.set_line_d(&line)?
         {
             // a thin stroke aligned to the pixel (the frame and the legend crisp as in the app)
-            if self.cv.lw() <= 1.5 {
+            if self.cv.lw() <= 1.5 && !self.rules().on_paper {
                 let x0 = round(r.x) + 0.5;
                 let y0 = round(r.y) + 0.5;
                 self.cv.stroke_rect(x0, y0, round(r.x + r.w) - x0 - 0.5 + 0.5 - 1.0, round(r.y + r.h) - y0 - 1.0 + 0.5);
@@ -802,7 +841,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         }
         let pie = is_pie_like(g);
         if let Some(f) = &s.sp.fill
-            && !(g.vary_colors && g.series.len() == 1 && pie)
+            && !(g.vary_colors && g.series.len() == 1 && pie && self.rules().ts_layout)
         {
             return Ok(f.clone());
         }
@@ -877,7 +916,10 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     pub fn default_line(&self) -> LineProps {
         let base = self.cs.tx1.as_str();
         let color = if self.cs.office2010 { tint_linear(base, 0.75) } else { base.to_owned() };
-        LineProps { paint: Some(Paint::Solid { color: ChartColor::new(&color), alpha: None }), w: Some(0.75), dash: None, cap: None }
+        // Office takes the width of the first line of the theme
+        let theme = self.cs.theme_ln.as_deref().and_then(|l| l.first().copied()).filter(|w| *w > 0.0 && !self.rules().ts_layout);
+        let w = Some(theme.unwrap_or(0.75));
+        LineProps { paint: Some(Paint::Solid { color: ChartColor::new(&color), alpha: None }), w, dash: None, cap: None }
     }
 
     // ───────────── markers and series lines (legend keys; the axes charts of C-4 reuse them) ─────────────
@@ -897,7 +939,10 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         }
         let k = self.series_k(r);
         let symbol = if sym == "auto" { AUTO_SYMBOLS.get(k % AUTO_SYMBOLS.len()).copied().unwrap_or("diamond") } else { sym };
-        let size = dp.and_then(|m| m.size).or_else(|| s.marker.as_deref().and_then(|m| m.size)).unwrap_or(if self.style_row() == 0.0 {
+        let scatter = g.kind == GroupKind::Scatter && !self.rules().ts_layout;
+        let size = dp.and_then(|m| m.size).or_else(|| s.marker.as_deref().and_then(|m| m.size)).unwrap_or(if scatter {
+            6.0
+        } else if self.style_row() == 0.0 {
             5.0
         } else {
             7.0
@@ -908,13 +953,33 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         Some(MarkerOf { symbol: symbol.into(), size, sp })
     }
 
+    /// Whether the key of a legend entry is a line that is seen (points without a line have a key as wide as a box).
+    pub(super) fn line_key(&self, e: &crate::layout::LegendEntry) -> bool {
+        let group = self.cs.groups.get(e.series.group as usize);
+        let line = group.and_then(|g| g.series.get(e.series.series as usize)).and_then(|s| s.sp.line.as_deref());
+        e.kind == crate::layout::KeyKind::Line && (e.trendline.is_some() || line.is_none_or(|l| l.paint != Some(Paint::None)))
+    }
+
+    /// The outline of a point (or of its key). A `c:dPt` with a shape of its own takes nothing of the series' (its line is
+    /// the one it writes, or none: `samples/showcase_animado`).
+    pub(super) fn point_border(&self, s: &crate::model::Series, i: f64) -> Option<LineProps> {
+        let own = if i >= 0.0 { s.d_pts.get(i).map(|d| &d.sp) } else { None };
+        match own {
+            Some(sp) if !self.rules().ts_layout && (sp.fill.is_some() || sp.line.is_some()) => sp.line.as_deref().cloned(),
+            own => merge_line(s.sp.line.as_deref(), own.and_then(|sp| sp.line.as_deref())),
+        }
+    }
+
     /// `paintMarker(m, x, y, s, g, sizeOverride)`.
     pub fn paint_marker(&mut self, m: &MarkerOf, x: f64, y: f64, r: SeriesRef, size_override: Option<f64>) -> R<()> {
         let col = self.series_color(r)?;
-        let sz = size_override.unwrap_or(m.size) * self.s * 1.33;
+        // (a marker of size 5 is 5 pt wide in PowerPoint's PDF)
+        let sz = size_override.unwrap_or(m.size) * self.s * if self.rules().ts_layout { 1.33 } else { 1.0 };
         let rad = sz / 2.0;
         let fill = m.sp.fill.clone().unwrap_or(Paint::Solid { color: col.clone(), alpha: None });
-        let def = LineProps { paint: Some(Paint::Solid { color: col.clone(), alpha: None }), w: Some(0.75), dash: None, cap: None };
+        // (as wide as the thinnest line of the theme)
+        let w = self.cs.theme_ln.as_ref().and_then(|w| w.first().copied()).filter(|_| !self.rules().ts_layout).unwrap_or(0.75);
+        let def = LineProps { paint: Some(Paint::Solid { color: col.clone(), alpha: None }), w: Some(w), dash: None, cap: None };
         let line = merge_line(Some(&def), m.sp.line.as_deref());
         self.cv.begin_path();
         let pi = std::f64::consts::PI;
@@ -934,9 +999,48 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                 self.cv.close_path();
             }
             "square" => self.cv.rect(x - rad, y - rad, sz, sz),
+            // (Office: strokes of a fifth of the size, the dot from the middle to the right)
+            "dot" if !self.rules().ts_layout => self.cv.rect(x, y - sz / 10.0, rad, sz / 5.0),
+            "dash" if !self.rules().ts_layout => self.cv.rect(x - rad, y - sz / 10.0, sz, sz / 5.0),
             "dot" => self.cv.rect(x - rad / 2.0, y - rad / 2.0, rad, rad),
             "dash" => self.cv.rect(x - rad, y - rad / 4.0, sz, rad / 2.0),
             sym @ ("x" | "star" | "plus") => {
+                // a fill of its own paints the square behind the strokes
+                if let Some(f) = m.sp.fill.as_ref().filter(|_| !self.rules().ts_layout) {
+                    let r = Rect { x: x - rad, y: y - rad, w: sz, h: sz };
+                    if self.set_fill(f, r)? {
+                        self.cv.fill_rect(r.x, r.y, r.w, r.h);
+                        if let Some(line) = line.as_ref()
+                            && self.set_line_d(line)?
+                        {
+                            self.cv.stroke_rect(r.x, r.y, r.w, r.h);
+                        }
+                    }
+                    self.cv.begin_path();
+                }
+                if !self.rules().ts_layout {
+                    // each stroke on its own
+                    let ln = merge_line(Some(&def), m.sp.line.as_deref()).unwrap_or(def);
+                    if self.set_line_d(&ln)? {
+                        let cross: &[[f64; 2]] = &[[1.0, 1.0], [-1.0, 1.0]];
+                        let sides: &[[f64; 2]] = &[[1.0, 0.0], [0.0, 1.0]];
+                        let star: &[[f64; 2]] = &[[1.0, 1.0], [-1.0, 1.0], [0.0, 1.0]];
+                        for [dx, dy] in if sym == "x" {
+                            cross
+                        } else if sym == "plus" {
+                            sides
+                        } else {
+                            star
+                        } {
+                            self.cv.begin_path();
+                            self.cv.move_to(x - rad * dx, y - rad * dy);
+                            self.cv.line_to(x + rad * dx, y + rad * dy);
+                            self.cv.stroke();
+                        }
+                        self.cv.line_dash(&[]);
+                    }
+                    return Ok(());
+                }
                 self.cv.move_to(x - rad, y - rad);
                 self.cv.line_to(x + rad, y + rad);
                 self.cv.move_to(x + rad, y - rad);
@@ -1057,7 +1161,11 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             };
             let def_line: Option<LineProps> = match &self.p.profile.area_line {
                 Some(AreaLine::Auto) => Some(self.default_line()),
-                Some(AreaLine::Auto2010) => Some(line(&tint_linear(cs.tx1.as_str(), 0.75), 0.75)),
+                Some(AreaLine::Auto2010) => {
+                    // (as wide as the axes: `sheet/print/s-showcase`)
+                    let w = cs.theme_ln.as_ref().and_then(|w| w.first().copied()).filter(|_| !self.rules().ts_layout);
+                    Some(line(&tint_linear(cs.tx1.as_str(), 0.75), w.unwrap_or(0.75)))
+                }
                 Some(AreaLine::Color(c)) => Some(line(c.as_str(), 0.75)),
                 None if row == 4.0 => Some(line(&adjust_lum(cs.tx1.as_str(), 0.7), 0.75)),
                 None => None,
@@ -1088,6 +1196,21 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             {
                 inner = l.rest;
             }
+            (title, legend)
+        } else if !self.p.rules.ts_layout {
+            self.office = self.office_axes(axes);
+            let (title, legend, r) = self.layout_office();
+            inner = if self.office {
+                r
+            } else if pie {
+                let e = PPT_PLOT_GAP * s;
+                Rect { x: r.x + e, y: r.y + e, w: r.w - 2.0 * e, h: r.h - 2.0 * e }
+            } else if cs.groups.iter().any(|g| g.kind == GroupKind::Radar) {
+                r
+            } else {
+                // the families whose own margins are still the ones of 0.9
+                Rect { x: r.x + PAD_L * s, y: r.y + PAD_T * s, w: r.w - (PAD_L + PAD_R) * s, h: r.h - (PAD_T + pad_b) * s }
+            };
             (title, legend)
         } else {
             let (title, legend, ppt_inner) = self.layout_ppt(inner, pie);
@@ -1156,7 +1279,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             below_title = t.y + t.h + (1.5 + PPT_LEGEND_EDGE) * s;
             // (axes: the TS's plot top, which already lands on PowerPoint's within 0.3 pt)
             // (axes: with the TS's 1.2-em title lines, whose calibrated margins land on PowerPoint's plot)
-            let h_ts: f64 = t.lines.iter().map(|ln| ln.iter().map(|r| self.line_h(&r.style)).fold(self.line_h(&self.base), max)).sum();
+            let h_ts: f64 = t.lines.iter().map(|ln| ln.iter().map(|r| self.line_ts(&r.style)).fold(self.line_ts(&self.base), max)).sum();
             top = if pie { t.y + t.h + (1.5 + PPT_PLOT_GAP) * s } else { t.y + h_ts + (PAD_T + TITLE_TOP + TITLE_GAP - PPT_TITLE_TOP) * s };
         }
         let pos = self.cs.legend.as_ref().map(|l| (l.pos.clone(), l.overlay));
@@ -1260,7 +1383,8 @@ fn run(
     canvas: &mut dyn Canvas,
     trace: Option<&mut LayoutTrace>,
 ) -> EmitResult {
-    let mut r = Renderer::new(canvas, cs, host, m, p, trace);
+    let spread = if p.rules.ts_layout { std::borrow::Cow::Borrowed(cs) } else { dates::spread(cs) };
+    let mut r = Renderer::new(canvas, &spread, host, m, p, trace);
     let res = r.paint_chart_space();
     let misses = r.take_misses();
     if !misses.is_empty() {
@@ -1288,7 +1412,7 @@ pub fn need_measures(cs: &ChartSpace, host: &dyn ChartHost, p: &EmitParams<'_>, 
 pub fn part_bounds(cs: &ChartSpace, host: &dyn ChartHost, p: &EmitParams<'_>, m: &dyn ChartMeasure) -> Result<Option<Rect>, ChartError> {
     let mut q = p.clone();
     q.images = false;
-    q.profile = crate::emit::HostProfile { area_fill_bg1: false, area_line: None, excel_axis_density: false };
+    q.profile = crate::emit::HostProfile { area_fill_bg1: false, area_line: None, excel: false };
     let mut b = BoundsCanvas::new();
     run(cs, host, &q, m, &mut b, None)?;
     Ok(b.bounds())

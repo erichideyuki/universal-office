@@ -172,7 +172,7 @@ pub fn paint_table(cx: &mut Cx<'_>, t: &Table, x: f64, y: f64, w: f64, h: f64, f
             cells_at.iter().filter(|e| cell_paint(e.cell).is_some()).map(|e| [e.x, e.y, e.w, e.h]).collect()
         };
         if let (Some(hl), Some(vl)) = (t.h_lines.as_ref(), t.v_lines.as_ref()) {
-            for s in table_line_segs(hl, vl, &xs, &ys, scale) {
+            for s in table_line_segs(hl, vl, &xs, &ys, scale, cx.env.rules.on_paper) {
                 rects.push(if s.vertical {
                     [s.x1 - s.w / 2.0, s.y1, s.w, s.y2 - s.y1]
                 } else {
@@ -193,7 +193,7 @@ pub fn paint_table(cx: &mut Cx<'_>, t: &Table, x: f64, y: f64, w: f64, h: f64, f
         }
     }
     if let (Some(hl), Some(vl)) = (t.h_lines.as_ref(), t.v_lines.as_ref()) {
-        for s in table_line_segs(hl, vl, &xs, &ys, scale) {
+        for s in table_line_segs(hl, vl, &xs, &ys, scale, cx.env.rules.on_paper) {
             stroke_table_line(cx, &s);
         }
     }
@@ -325,12 +325,13 @@ fn at(v: &[f64], i: usize) -> f64 {
 }
 
 /// `tableLineSegs`: the straight pieces of the border grid, the ends advanced, the thickness in px.
-fn table_line_segs<'a>(hl: &'a LineGrid, vl: &'a LineGrid, xs: &[f64], ys: &[f64], scale: f64) -> Vec<Seg<'a>> {
+fn table_line_segs<'a>(hl: &'a LineGrid, vl: &'a LineGrid, xs: &[f64], ys: &[f64], scale: f64, on_paper: bool) -> Vec<Seg<'a>> {
     let mut out = Vec::new();
     let n_r = ys.len().saturating_sub(1);
     let n_c = xs.len().saturating_sub(1);
     let px = |l: Option<&TableLine>| -> f64 {
         match l {
+            Some(l) if on_paper => math::max(0.0, l.width * scale),
             Some(l) => math::max(1.0, if l.width * scale < 1.5 { 1.0 } else { l.width * scale }),
             None => 0.0,
         }
@@ -392,7 +393,7 @@ fn table_line_segs<'a>(hl: &'a LineGrid, vl: &'a LineGrid, xs: &[f64], ys: &[f64
     out
 }
 
-fn stripes(cmpd: &str) -> Option<&'static [(f64, f64)]> {
+pub(super) fn stripes(cmpd: &str) -> Option<&'static [(f64, f64)]> {
     match cmpd {
         "dbl" => Some(&[(0.0, 1.0 / 3.0), (2.0 / 3.0, 1.0)]),
         "thickThin" => Some(&[(0.0, 0.6), (0.8, 1.0)]),
@@ -413,7 +414,7 @@ fn stroke_table_line(cx: &mut Cx<'_>, s: &Seg<'_>) {
     cx.push(SItem::LineCap(Cap::Butt));
     let st = l.cmpd.as_deref().filter(|c| !c.is_empty()).and_then(stripes);
     if let Some(d) = l.dash.as_deref().filter(|d| !d.is_empty()) {
-        cx.line_dash(&dash_pattern(d, s.w));
+        cx.line_dash(&dash_pattern(d, s.w, cx.env.rules.ts_presets));
     }
     let one: &[(f64, f64)] = &[(0.0, 1.0)];
     for &(a, b) in st.unwrap_or(one) {

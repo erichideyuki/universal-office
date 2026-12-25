@@ -27,7 +27,8 @@ pub struct ConvertOptions {
     /// What PowerPoint reads and the TS did not, as the TS converts it: charts (embedded `Excel.Chart` OLE objects) and text boxes
     /// in columns as the fallback picture the `.ppt` keeps, East Asian vertical text as rotated text.
     /// PowerPoint (measured, Slides wave 5: `Shape.Type` = msoChart, `HasChart`) opens them as native charts from the
-    /// BIFF8 chart substream of the embedded workbook (`uo_charts::biff`). Default: false (PowerPoint).
+    /// BIFF8 chart substream of the embedded workbook (`uo_charts::biff`). Default: false (PowerPoint). The same for a text
+    /// box the `.ppt` cannot hold (columns, text of a kind PowerPoint 97 does not know): a picture that carries the box.
     pub ts_ppt_charts: bool,
     /// true = TS: a subtitle placeholder of a main master is one of the master's, whose prompt is not drawn. PowerPoint knows
     /// none there (LibreOffice writes them): it is a shape of the master as any other, and its text is on every slide.
@@ -197,6 +198,15 @@ pub struct ConvCtx<'a> {
     pub today: (i32, u32, u32),
     /// the counter of `a:fld` GUIDs (`fieldSeq`): per conversion, starting at 1
     pub field_seq: Rc<Cell<u32>>,
+}
+
+impl ConvCtx<'_> {
+    /// Takes `len` characters from [`ConvCtx::text_budget`]; `false` when it is spent.
+    #[allow(clippy::cast_precision_loss)]
+    pub fn take_text(&mut self, len: usize) -> bool {
+        self.text_budget -= len as f64;
+        self.text_budget >= 0.0
+    }
 }
 
 /// Cap of converted text per document (characters) — far above any real deck.

@@ -41,7 +41,7 @@ use uo_pdf::{FontId, PdfDocument, PdfError, PdfImage, PdfLimits};
 use uo_render::slides::{SlidesList, SlidesResources, validate};
 
 use crate::deck::Deck;
-use crate::emit::{EmitFail, View, emit_slide};
+use crate::emit::{EmitFail, View, emit_page};
 use crate::error::PptxError;
 use crate::links::{LinkSource, LinkTarget, ShowJump};
 use measure::PdfFonts;
@@ -612,7 +612,7 @@ impl Writer<'_> {
     }
 }
 
-/// `emit_slide` with the measure rounds answered from the options' fonts (at most [`MAX_ROUNDS`]).
+/// `emit_page` with the measure rounds answered from the options' fonts (at most [`MAX_ROUNDS`]).
 fn emit_with_measures(
     deck: &mut Deck,
     index: u32,
@@ -623,7 +623,7 @@ fn emit_with_measures(
 ) -> Option<uo_dml_render::emit::Emission> {
     let view = View { scale: PX_PER_EMU, ox: 0.0, oy: 0.0 };
     for _ in 0..=MAX_ROUNDS {
-        match emit_slide(deck, index, view, table, res, caches) {
+        match emit_page(deck, index, view, table, res, caches) {
             Ok(e) => return Some(e),
             Err(EmitFail::Need(n)) => fill_measures(deck, options.fonts, table, &n.0),
             Err(EmitFail::Deck(_)) => return None,

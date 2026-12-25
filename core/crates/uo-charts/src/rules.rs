@@ -26,12 +26,29 @@ pub struct ChartRules {
     /// percentage of |value| / std error (sample σ ÷ √n, on each point) / std dev (val × sample σ around the series MEAN,
     /// every point) / custom `c:plus`·`c:minus`; the auto scale includes their ends.
     pub ts_err_bars: bool,
+    /// The layout of the charts with axes as 0.9 and wave 5 computed it (margins calibrated on the screen, lines of 1.2 em).
+    /// Office measures with the font: ascent and descent decide the lines, the room of the labels and of the legend
+    /// (`render/office.rs`; group `slides/charts` of the conformance corpus).
+    pub ts_layout: bool,
+    /// The lines of a page rounded to whole px with at least 1 px, as on the screen. The PDF of PowerPoint and Excel has no
+    /// px: a line keeps its place and its width (0.75 pt for the axes; group `slides/lines` of the conformance corpus).
+    pub ts_pixel_lines: bool,
+    /// The chart goes to a page (a PDF, the Sheet print), not to the screen: see `ts_pixel_lines`. Set by those hosts.
+    pub on_paper: bool,
 }
 
 impl ChartRules {
     /// Every switch on: the frozen TS behaviour, for parity replays only.
     #[must_use]
     pub fn ts_strict() -> ChartRules {
-        ChartRules { ts_insets: true, ts_auto_title: true, ts_pie_size: true, ts_err_bars: true }
+        ChartRules {
+            ts_insets: true,
+            ts_auto_title: true,
+            ts_pie_size: true,
+            ts_err_bars: true,
+            ts_layout: true,
+            ts_pixel_lines: true,
+            on_paper: false,
+        }
     }
 }

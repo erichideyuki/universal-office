@@ -68,7 +68,7 @@ const OFFICE_2023: [(&str, &str); 12] = [
 /// The Excel profile of `paintChart`: the chart area without `spPr` white (`bg1`) with the 2010 automatic frame, denser axes.
 #[must_use]
 pub fn sheet_profile() -> uo_charts::emit::HostProfile {
-    uo_charts::emit::HostProfile { area_fill_bg1: true, area_line: Some(uo_charts::emit::AreaLine::Auto2010), excel_axis_density: true }
+    uo_charts::emit::HostProfile { area_fill_bg1: true, area_line: Some(uo_charts::emit::AreaLine::Auto2010), excel: true }
 }
 
 // ------------------------------------------------------------------------------------------------ the host

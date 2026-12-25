@@ -84,6 +84,9 @@ fn colour_profile_matches_the_measured_values() {
     assert_eq!(color("<a:schemeClr val=\"zzz\"/>", &th).as_deref(), Some("#000000"));
     // a non-colour element resolves to nothing
     assert_eq!(color("<a:ln/>", &th), None);
+    // the TS (PowerPoint skips a modifier without a number, and converts at `a:gamma`: `slides/draw/color-mods`)
+    let mut th = theme();
+    th.rules = uo_dml_render::rules::SlidesRules::ts_strict();
     // garbage values flow like in the JS: NaN channels print `NaN`
     assert_eq!(color("<a:srgbClr val=\"000000\"><a:lumMod val=\"x\"/></a:srgbClr>", &th).as_deref(), Some("#NaNNaNNaN"));
     // the sRGB mode between gamma and invGamma

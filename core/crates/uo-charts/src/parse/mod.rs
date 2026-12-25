@@ -1257,6 +1257,7 @@ pub fn parse_chart_space(root: Element<'_>, host: &dyn ChartHost) -> ChartSpace 
         rounded_corners,
         title: None,
         auto_title_deleted: false,
+        style_title: None,
         auto_title_written: false,
         groups: Vec::new(),
         axes: Vec::new(),
@@ -1288,6 +1289,15 @@ pub fn parse_chart_space(root: Element<'_>, host: &dyn ChartHost) -> ChartSpace 
     cs.title = p.title(first(Some(chart), "c:title"));
     cs.auto_title_deleted = p.bool_of(Some(chart), "c:autoTitleDeleted").unwrap_or(false);
     cs.auto_title_written = first(Some(chart), "c:autoTitleDeleted").is_some();
+    cs.style_title = host.chart_style().and_then(|st| st.first_child("cs:title")).map(|t| {
+        let mut tx_pr = p.run_props(t.first_child("cs:defRPr"));
+        if tx_pr.color.is_none() {
+            let own = t.first_child("cs:fontRef").and_then(|f| f.child_elements().next());
+            tx_pr.color = own.and_then(|c| host.color(ColorSource::Element(c)));
+        }
+        let sp = ShapeProps::default();
+        Box::new(ChartTitle { paras: None, text: None, overlay: false, layout: None, sp, tx_pr })
+    });
     if let Some(v3) = first(Some(chart), "c:view3D") {
         cs.view_3d = Some(View3D {
             rot_x: val_num(Some(v3), "c:rotX"),

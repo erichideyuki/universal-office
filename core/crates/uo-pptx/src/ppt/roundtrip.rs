@@ -668,10 +668,20 @@ fn has_rel_attr(xml: &str) -> bool {
     false
 }
 
-/// A shape the binary only has the picture of: its `<p:spPr>` and its `<p:txBody>` as they are. `None` for a shape without text, for
-/// one whose text is masked (its characters are in the binary) and for one with relationships.
+/// A shape the binary only has the picture of, from its `metroBlob` ([`metro_text_box`]).
+pub struct MetroTextBox {
+    /// the prefixes it declares besides the ones of a slide, as attributes
+    pub ns: String,
+    /// `<p:spPr>`
+    pub sp_pr: String,
+    /// `<p:style>` and `<p:txBody>`
+    pub rest: String,
+}
+
+/// The text box a picture stands for. `None` for a shape without text, for one whose text is masked (its characters are in the
+/// binary) and for one with relationships.
 #[must_use]
-pub fn metro_text_box(root: &XmlElement) -> Option<(String, String)> {
+pub fn metro_text_box(root: &XmlElement) -> Option<MetroTextBox> {
     let sp = Some(root).filter(|r| r.name == "p:sp")?;
     let (pr, tx) = (sp.first_child("p:spPr")?, sp.first_child("p:txBody")?);
     let mut text = String::new();
@@ -682,9 +692,14 @@ pub fn metro_text_box(root: &XmlElement) -> Option<(String, String)> {
             }
         }
     }
-    let masked = text.chars().all(|c| c == '_' || uo_jsnum::text::is_js_space(c));
-    let (pr, tx) = (serialize_xml(pr), serialize_xml(tx));
-    (!masked && !has_rel_attr(&pr) && !has_rel_attr(&tx)).then_some((pr, tx))
+    if text.chars().all(|c| c == '_' || uo_jsnum::text::is_js_space(c)) {
+        return None;
+    }
+    let own = |k: &str| k.starts_with("xmlns:") && !["xmlns:a", "xmlns:p", "xmlns:r"].contains(&k);
+    let ns = sp.attrs.iter().filter(|(k, _)| own(k)).map(|(k, v)| format!(" {k}=\"{}\"", super::xmlw::esc_attr(v))).collect();
+    let rest = sp.first_child("p:style").map(serialize_xml).unwrap_or_default() + &serialize_xml(tx);
+    let out = MetroTextBox { ns, sp_pr: serialize_xml(pr), rest };
+    (!has_rel_attr(&out.sp_pr) && !has_rel_attr(&out.rest)).then_some(out)
 }
 
 /// `metroTextBody(sh, text)`: the `<p:txBody>` of the original shape with the CHARACTERS of the

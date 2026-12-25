@@ -391,8 +391,8 @@ pub fn read_text_shadow(shd: El<'_>, theme: &Theme, default_alpha: f64) -> Outer
         if let Some(c) = color_from_dml(Some(ce), theme) {
             color = c;
         }
-        if let Some(a) = ce.last_child("a:alpha").and_then(|a| ta(a, "val")) {
-            alpha = pint(a) / 100000.0;
+        if let Some(a) = crate::theme::alpha_from_dml(Some(ce), theme) {
+            alpha = a;
         }
     }
     OuterShadow {

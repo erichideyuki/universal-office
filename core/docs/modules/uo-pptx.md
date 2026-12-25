@@ -1303,6 +1303,7 @@ Measured with the twins of `core/tests/corpus/files/ppt.uoc`; off in `ConvertOpt
 
 - A text box in columns has no properties in the binary: PowerPoint writes its picture and, in the `metroBlob`, the shape itself
   with its text. The converter gives the shape (its `p:spPr` and `p:txBody` as they are); the picture has a margin around it.
+  Its `p:style` and the prefixes it declares come along; masked text (`____`) and a box with relationships leave the picture.
 - `txflTextFlow` 1 (msotxflTtoBA) is `vert="eaVert"`; 3 and 5 stay `vert`.
 
 ## Placeholders a slide matches (2026-12, corpus `slides/text` `holder`, `holder-idx`)
@@ -1316,6 +1317,8 @@ drawn. `anchorCtr` and `upright` are inherited as the insets are.
 
 A main master has no subtitle placeholder in PowerPoint. LibreOffice writes one;
 PowerPoint takes it for a shape of the master and prints its text on every slide.
+
+A slide background with `a:noFill` is the white page, not the background of the layout (`b1a/0067`; `SlidesRules::ts_gradients`).
 
 ## Playback measured on the films
 

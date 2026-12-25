@@ -956,6 +956,33 @@ bullets dropped). On Windows the screen now draws Wingdings' own ➢ ✓ ❖ (th
 table); `uo-pptx/tests/pdf_symbol_fonts.rs` (the deck's PDF with the stand-ins: nothing missing, PowerPoint's copied text;
 without them the codes are never drawn as raw letters). The PDF digests of the decks with symbol fonts were re-blessed.
 
+## Colours, gradients, presets and lines as PowerPoint prints them (2026-12-24) — `ts_sys_clr`, `ts_gradients`, `ts_presets`
+
+Measured in the PDFs of the group `slides/draw` of the conformance corpus (33 decks). `ts_strict` keeps 0.9; the colour math and
+the preset shapes themselves are in `uo-drawingml.md`.
+
+- **Colours:** every modifier, in the order written; `a:prstClr` and `a:scrgbClr` as the crate reads them; `alpha`, `alphaMod`
+  and `alphaOff` in order. The opacity of a background of one colour counts (`Slide::bg_alpha`, over white).
+- **Style references:** a number past the end of the list of the theme is its last entry (`fillRef`, `lnRef`, `bgRef`);
+  `fillRef` 1000 is no fill; a line with a colour of its own and no width takes the width of `lnRef`.
+- **Gradients:** mixed in linear RGB when all the stops have one opacity, in sRGB when they differ; of two stops in one place the
+  first counts; `path="circle"` is a circle through the corners of the box around the middle of `fillToRect`, drawn as a
+  radial gradient; `rotWithShape="0"` stays with the page (and is not mirrored).
+- **Lines on paper** (`SlidesRules::on_paper`, set by the PDF and by the Sheet print): no width of at least one px; 0.14 pt is
+  the least PowerPoint draws. The dashes are the ones of the format (dash 4:3, long 8:3, dot 1:3, `sys*` with gaps of 1);
+  `a:custDash` is read; round and square ends are part of the dashes.
+- **Lines PowerPoint fills** (`shape.rs` `line_area`): a gradient or a pattern on a line (over the box and half the line more),
+  a compound line (thirds, sixths), and every line with arrowheads, dashes included. One path with nonzero winding.
+- **Arrowheads:** 2, 3 or 5 times the line, which counts as 2 pt at least; the open `arrow` 2.5, 3.5 and 5; the notch of
+  `stealth` at 0.58; the line ends inside its head.
+- **Pictures:** the outline goes around the picture (its middle is half its width outside, with pointed joints), and a shape
+  that reaches out of its box (a callout) has the picture over all it covers.
+- **Metafiles on a page** (`metafile::rasterize_for`, `Gx::thin`): a pen without a width is 0.14 pt too (Excel, an EMF), or one
+  unit of the window of a WMF (PowerPoint), not one px of the screen.
+- **3-D models:** the picture of an `am3d:model3d` is a square of `viewportSz` around the middle of its frame.
+- Not matched: where the dashes of a compound line start on a closed shape (`b1a/0061`, `b1a/0175`); the shadows, glows and soft
+  edges PowerPoint turns into pictures of its own (`ppt/showcase_animado`), which only their box is compared with.
+
 ## The text body as PowerPoint lays it out (2026-12, conformance corpus `slides/text`)
 
 `SlidesRules::ts_text` (in `ts_strict`) keeps the TS for every rule of this section. Measured with the decks of

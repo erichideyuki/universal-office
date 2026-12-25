@@ -9,6 +9,7 @@
 
 use std::sync::Arc;
 
+use uo_drawingml::{ColorModKind, office_alpha, office_color_mods};
 use uo_jsnum::math;
 use uo_opc::xml::{Document, Element, ElementId};
 
@@ -362,6 +363,7 @@ fn hex(r: f64, g: f64, b: f64) -> String {
     out
 }
 
+/// The preset colours the TS knew.
 fn preset_color(name: &str) -> Option<&'static str> {
     Some(match name {
         "black" => "#000000",
@@ -428,14 +430,18 @@ pub fn sys_clr_base(el: Element<'_>, ts_sys_clr: bool) -> String {
     format!("#{}", sys.or_else(|| el.attr("lastClr")).unwrap_or("000000"))
 }
 
-/// `colorFromDml` over a bare colour table with the `a:sysClr` rule chosen (`ts_sys_clr`: from `lastClr`, the TS).
+/// `colorFromDml` over a bare colour table. `ts_sys_clr`: as the TS reads a colour (`a:sysClr` from `lastClr`, seven preset
+/// names, no `a:scrgbClr`, `a:hslClr` nor channel modifiers).
 pub(crate) fn color_in_rules(el: Option<Element<'_>>, colors: &JsRecord<CssColor>, ts_sys_clr: bool) -> Option<CssColor> {
     let el = el?;
     let name = el.name();
     let base: String = match name {
         "a:srgbClr" => format!("#{}", el.attr("val").unwrap_or("000000")),
         "a:sysClr" => sys_clr_base(el, ts_sys_clr),
-        "a:prstClr" => preset_color(el.attr("val").unwrap_or("black")).unwrap_or("#000000").to_string(),
+        "a:prstClr" => {
+            let v = el.attr("val").unwrap_or("black");
+            if ts_sys_clr { preset_color(v) } else { uo_drawingml::preset_color(v) }.unwrap_or("#000000").to_string()
+        }
         "a:schemeClr" => {
             let v = el.attr("val").unwrap_or("");
             match colors.get(v).or_else(|| colors.get(std_map(v).unwrap_or(v))) {
@@ -443,13 +449,30 @@ pub(crate) fn color_in_rules(el: Option<Element<'_>>, colors: &JsRecord<CssColor
                 None => "#000000".to_string(),
             }
         }
+        // absolute colours, never read by the TS
+        "a:scrgbClr" | "a:hslClr" if !ts_sys_clr => String::new(),
         _ => return None,
     };
     // modifiers in FLOATING POINT (no rounding to 8 bits between one and the next); between
     // `<a:gamma/>` and `<a:invGamma/>` the shade/tint operate in sRGB
-    let mut c = rgb_f(&base);
+    let at = |n: &str| int_attr(el, n).unwrap_or(0.0);
+    let mut c = match name {
+        "a:scrgbClr" => uo_drawingml::sc_rgb_color(at("r"), at("g"), at("b")),
+        "a:hslClr" => uo_drawingml::hsl_color(at("hue"), at("sat"), at("lum")),
+        _ => rgb_f(&base),
+    };
     let mut srgb_mode = false;
-    let mut touched = false;
+    let mut touched = base.is_empty();
+    if !ts_sys_clr {
+        let mut mods = Vec::new();
+        for m in el.child_elements() {
+            let mn = m.name().strip_prefix("a:").unwrap_or(m.name());
+            touched |= !matches!(mn, "alpha" | "alphaMod" | "alphaOff");
+            mods.extend(ColorModKind::office_from_name(mn).map(|k| (k, int_attr(m, "val"))));
+        }
+        c = office_color_mods(c, &mods);
+        return Some(if touched { CssColor::new(&hex(c[0] * 255.0, c[1] * 255.0, c[2] * 255.0)) } else { CssColor::new(&base) });
+    }
     for m in el.child_elements() {
         let mn = m.name();
         if mn != "a:alpha" && mn != "a:alphaMod" && mn != "a:alphaOff" {
@@ -503,6 +526,21 @@ pub(crate) fn color_in_rules(el: Option<Element<'_>>, colors: &JsRecord<CssColor
 /// `#RRGGBB` with its modifiers applied; `None` for anything else.
 pub fn color_from_dml(el: Option<Element<'_>>, theme: &Theme) -> Option<CssColor> {
     color_in_rules(el, &theme.colors, theme.rules.ts_sys_clr)
+}
+
+/// The opacity of a DrawingML colour element: `a:alpha`, `a:alphaMod` and `a:alphaOff` in order (the TS read the last
+/// `a:alpha` only); `None` without them.
+pub(crate) fn alpha_from_dml(el: Option<Element<'_>>, theme: &Theme) -> Option<f64> {
+    let el = el?;
+    if theme.rules.ts_sys_clr {
+        return el.last_child("a:alpha").and_then(|a| a.attr("val")).filter(|a| !a.is_empty()).map(|a| pint(a) / 100_000.0);
+    }
+    office_alpha(el.child_elements().filter_map(|m| Some((m.name().strip_prefix("a:")?, int_attr(m, "val")?))))
+}
+
+/// The opacity of the colour of a fill (`a:solidFill`…).
+pub fn fill_alpha(fill: Element<'_>, theme: &Theme) -> Option<f64> {
+    alpha_from_dml(fill.child_elements().next(), theme)
 }
 
 /// Text colour of an `rPr`/`defRPr`: `<a:solidFill>`; with `<a:gradFill>` (2007–2013 theme titles)

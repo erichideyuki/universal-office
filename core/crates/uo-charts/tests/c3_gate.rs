@@ -56,7 +56,7 @@ fn params(rect: Rect, ppt: f64, sel: ChartSel, images: bool) -> EmitParams<'stat
     EmitParams {
         rect,
         px_per_pt: ppt,
-        profile: HostProfile { area_fill_bg1: false, area_line: None, excel_axis_density: false },
+        profile: HostProfile { area_fill_bg1: false, area_line: None, excel: false },
         locale: uo_numfmt::pt_br(),
         sel,
         images,

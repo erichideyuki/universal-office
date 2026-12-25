@@ -143,7 +143,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 self.cv.fill();
             }
             let se = &rings[sl.ring];
-            let line = merge_line(se.sp.line.as_deref(), se.d_pts.get(sl.i as f64).and_then(|p| p.sp.line.as_deref()));
+            let line = self.point_border(se, sl.i as f64);
             if let Some(line) = line
                 && self.set_line_d(&line)?
             {
@@ -157,6 +157,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             let sref = SeriesRef { group: 0, series: u32::try_from(ri).unwrap_or(u32::MAX) };
             let Some(dl) = merge_dlbls(g.d_lbls.as_deref(), se.d_lbls.as_deref()) else { continue };
             let total = se.values.iter().fold(0.0, |a, v| a + max(0.0, v.unwrap_or(0.0)));
+            let shares = if self.rules().ts_layout { Vec::new() } else { whole_percents(&se.values, total) };
             for sl in slices.iter().filter(|x| x.ring == ri) {
                 let pd = dl.points.as_ref().and_then(|p| p.get(sl.i as f64));
                 let merged;
@@ -175,6 +176,8 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 } else {
                     0.0
                 };
+                let whole = eff.num_fmt.as_ref().is_none_or(|f| f.linked || String::from_utf16_lossy(f.code.units()) == "0%");
+                let pct = shares.get(sl.i).copied().filter(|_| whole).unwrap_or(pct);
                 let txt = self.point_label(eff, pd, sref, sl.i, Some(pct), true, 1.0);
                 if txt.is_empty() {
                     continue;
@@ -204,7 +207,13 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 }
                 let tw = max_n(&ws);
                 let th = lines.len() as f64 * self.line_h(&t);
-                let rr = match pos {
+                let office = !self.rules().ts_layout && tilt == 1.0 && g.kind == GroupKind::Pie;
+                // the text in its box: 3.1 pt at the sides, 1.65 pt above and below, 3.6 pt from the edge of the pie
+                let (dx, dy) = (max(1e-6, abs(cos(mid))), max(1e-6, abs(sin(mid))));
+                let inside = sl.r1 - 3.6 * s - min((tw / 2.0 + 3.1 * s) / dx, (th / 2.0 + 1.65 * s) / dy);
+                let mut aside = (0.0, 0.0);
+                let mut rr = match pos {
+                    "inEnd" if office => inside,
                     "ctr" => (sl.r0 + sl.r1) / 2.0,
                     "inEnd" => sl.r1 - max(tw, th) * 0.6,
                     "outEnd" => sl.r1 + max(tw, th) * 0.6 + 4.0 * s,
@@ -212,12 +221,28 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                         // bestFit: inside if it fits the slice, else outside
                         let arc_len = (sl.a1 - sl.a0) * sl.r1 * 0.65;
                         let outside = arc_len < max(tw, th) * 1.1;
-                        if outside { sl.r1 + max(tw, th) * 0.6 + 4.0 * s } else { sl.r1 * 0.62 }
+                        if office && !outside {
+                            // the far corner of its box is 1.2 pt from the edge (`sheet/print/dr-chart-pie`)
+                            let (bw, bh, far) = (tw / 2.0 + 3.1 * s, th / 2.0 + 1.65 * s, sl.r1 - 1.2 * s);
+                            let along = bw * dx + bh * dy;
+                            max(0.0, uo_jsnum::math::sqrt(max(0.0, along * along - bw * bw - bh * bh + far * far)) - along)
+                        } else if outside {
+                            sl.r1 + max(tw, th) * 0.6 + 4.0 * s
+                        } else {
+                            sl.r1 * 0.62
+                        }
                     }
                 };
+                if office && rr > sl.r1 {
+                    // outside the text turns around the pie: beside it at the sides, over it at the top
+                    let out = (min(1.0, 3.4 * dx / dy) * tw / 2.0 + 7.8 * s * dx, min(1.0, dy / dx) * th / 2.0 + 5.25 * s * dy);
+                    let sign = |v: f64| if v < 0.0 { -1.0 } else { 1.0 };
+                    aside = (out.0 * sign(cos(mid)), out.1 * sign(sin(mid)));
+                    rr = sl.r1;
+                }
                 let sh = self.label_shift(pd);
-                let x = cx + sl.ox + cos(mid) * rr + sh.0;
-                let y = cy + sl.oy + sin(mid) * rr * tilt + sh.1;
+                let x = cx + sl.ox + cos(mid) * rr + aside.0 + sh.0;
+                let y = cy + sl.oy + sin(mid) * rr * tilt + aside.1 + sh.1;
                 // moved label: leader line from the slice outline to the box
                 if let Some(ll0) = &dl.common.leader_lines
                     && (uo_jsnum::conv::truthy(sh.0) || uo_jsnum::conv::truthy(sh.1))
@@ -472,7 +497,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                     Ok(())
                 })?;
             }
-            let line = merge_line(ser.sp.line.as_deref(), ser.d_pts.get(q.i as f64).and_then(|p| p.sp.line.as_deref()));
+            let line = self.point_border(ser, q.i as f64);
             if let Some(line) = line
                 && self.set_line_d(&line)?
             {
@@ -603,7 +628,8 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         let r1 = d1 / 2.0;
         let cx1 = x0 + r1;
         let s_idx = super::util::i32_of(self.series_k(sref));
-        let line_of = |i: usize| merge_line(ser.sp.line.as_deref(), ser.d_pts.get(i as f64).and_then(|p| p.sp.line.as_deref()));
+        let lines: Vec<_> = (0..=vals.len()).map(|i| self.point_border(ser, i as f64)).collect();
+        let line_of = |i: usize| lines.get(i).cloned().flatten();
         let mut labels: Vec<(usize, f64, f64)> = Vec::new();
         // 1st chart: "Other" centred at 0 rad, the rest clockwise after it
         let th_o = other / total * PI * 2.0;
@@ -734,4 +760,28 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
         }
         Ok(())
     }
+}
+
+/// The shares of the slices in whole percents whose sum is 100, as Office shows them: of the ones rounded the wrong way the
+/// largest give first (8.2, 3.2, 1.4 and 1.2 are 58 %, 23 %, 10 % and 9 %).
+fn whole_percents(values: &[Option<f64>], total: f64) -> Vec<f64> {
+    if !(total > 0.0) {
+        return Vec::new();
+    }
+    let exact: Vec<f64> = values.iter().map(|v| 100.0 * max(0.0, v.unwrap_or(0.0)) / total).collect();
+    let mut out: Vec<f64> = exact.iter().map(|v| uo_jsnum::math::round(*v)).collect();
+    let mut off = 100.0 - out.iter().sum::<f64>();
+    // at most half a percent for each slice
+    for _ in 0..values.len() {
+        if off == 0.0 {
+            break;
+        }
+        let step = if off > 0.0 { 1.0 } else { -1.0 };
+        // how much nearer the next whole number is, to a thousandth
+        let gain = |i: usize| uo_jsnum::math::round((exact[i] - out[i]) * step * 1000.0);
+        let best = (0..out.len()).fold(0, |b, i| if (gain(i), exact[i]) > (gain(b), exact[b]) { i } else { b });
+        out[best] += step;
+        off -= step;
+    }
+    out.iter().map(|v| v / 100.0).collect()
 }

@@ -76,4 +76,8 @@ pub trait ChartHost {
     fn user_shapes(&self) -> Option<Element<'_>>;
     /// `a:lnStyleLst` widths in pt (empty = none: the PowerPoint rule).
     fn theme_line_widths(&self) -> &[f64];
+    /// `cs:chartStyle`, the root of the style part of the chart (Office 2013 on): what an automatic title looks like.
+    fn chart_style(&self) -> Option<Element<'_>> {
+        None
+    }
 }

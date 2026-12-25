@@ -376,7 +376,7 @@ fn run_preset(replay: &mut Replay<'_>, key: &str, name: Option<&str>, av: &[Stri
                 }
             }
         }
-        check(replay, key, &format!("path.s{si}"), &summary(sp));
+        replay.check(key, &format!("path.s{si}"), &summary(sp));
         check(replay, key, &format!("eval.s{si}"), &summary(se));
         replay.check(key, &format!("guides.s{si}"), &summary(sg));
         replay.check(key, &format!("rect.s{si}"), &summary(sr));

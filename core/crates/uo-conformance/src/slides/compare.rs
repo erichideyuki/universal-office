@@ -102,12 +102,12 @@ impl Tally {
         let o = self.off.entry(key).or_default();
         (o.n, o.by) = (o.n + n, o.by + by);
         if self.first.is_empty() || self.log.is_some() {
-            let text = format!("page {}: {}", self.page, text());
+            let (page, text) = (self.page, text());
             if let Some(log) = &mut self.log {
-                log.push_str(&format!("{key} {text}\n"));
+                log.push_str(&format!("page {page} {key} {n} ({by:.1}): {text}\n"));
             }
             if self.first.is_empty() {
-                self.first = text;
+                self.first = format!("page {page}: {text}");
             }
         }
     }

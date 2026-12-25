@@ -164,7 +164,12 @@ pub fn emit_stage(
     let env = Env { src: &src, table, rules: deck.rules() };
     let plan = anim_plan(&ps, &slide.shapes);
     let media = media && has_media(&slide.shapes);
-    let bg = SlideBg { bg: slide.bg.as_ref(), bg_image: slide.bg_image.as_ref(), bg_tile: slide.bg_tile.unwrap_or(false) };
+    let bg = SlideBg {
+        bg: slide.bg.as_ref(),
+        bg_image: slide.bg_image.as_ref(),
+        bg_tile: slide.bg_tile.unwrap_or(false),
+        bg_alpha: slide.bg_alpha,
+    };
     let emission = emit_slide_anim(&bg, &slide.shapes, &params, &env, res, caches, AnimPlan { shapes: &plan, media, states: None })
         .map_err(EmitFail::Need)?;
     let template = template_of(&emission.slots, &slide.shapes, media);

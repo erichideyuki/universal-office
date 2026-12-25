@@ -494,9 +494,9 @@ impl SheetDraws {
         out
     }
 
-    /// A chart sheet's page: its charts from the top-left margins, clipped to the page.
+    /// A chart sheet's page: its charts from the top-left margins, cut at the other two (`sheet/print/dr-chartsheet-p`).
     pub(super) fn place_chartsheet(&self, m: [f64; 6], page_w: f64, page_h: f64) -> Vec<PrintPlaced> {
-        let clip = DRect { x: 0.0, y: 0.0, w: page_w * PT, h: page_h * PT };
+        let clip = DRect { x: 0.0, y: 0.0, w: (page_w - m[1]) * PT, h: (page_h - m[3]) * PT };
         self.objs
             .iter()
             .map(|(kind, b, _)| PrintPlaced {

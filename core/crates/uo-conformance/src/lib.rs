@@ -45,6 +45,22 @@ pub struct Outcome {
     pub in_part: bool,
 }
 
+thread_local! {
+    static DUMP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Whether the document this thread compares is printed in full: every difference and, where an area has them, both sides.
+/// `UO_CONF_DUMP=<name>`, or `all` (or `1`) for every one of the run.
+#[must_use]
+pub fn dump() -> bool {
+    DUMP.get()
+}
+
+/// The thread begins with the document `name` ([`dump`]).
+pub(crate) fn begin(name: &str) {
+    DUMP.set(std::env::var("UO_CONF_DUMP").is_ok_and(|n| n == name || n == "all" || n == "1"));
+}
+
 impl Outcome {
     /// Records a distance, unless it is 0 (rounded to 0.01).
     pub fn add(&mut self, key: impl Into<String>, by: f64) {
@@ -54,9 +70,11 @@ impl Outcome {
         }
     }
 
-    /// Keeps the first difference.
+    /// Keeps the first difference (`UO_CONF_DUMP`: prints each one).
     pub fn note(&mut self, text: impl FnOnce() -> String) {
-        if self.note.is_empty() {
+        if dump() {
+            println!("{}", text());
+        } else if self.note.is_empty() {
             self.note = text();
         }
     }

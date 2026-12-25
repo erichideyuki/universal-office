@@ -1124,6 +1124,18 @@ script already loads both TS readers; extend it with their `.ppt` samples (`slid
 The Slides/Sheet tree and master functions above; a wasm run of the odraw tests (no wasm export
 uses odraw yet: D4 adds the convert entry point); the Opus security review (milestone).
 
+## What Office does and 0.9 did not (2026-12-24)
+
+Measured in PowerPoint (`slides/draw/color-*`, `presets-*` of the conformance corpus):
+
+- `a:red`, `a:green`, `a:blue` and their `Mod`/`Off` (`ColorModKind::{Channel, ChannelMod, ChannelOff}`) work on the linear
+  channel; `a:inv` too (`ColorModKind::office_from_name`). Word reads its colours with `from_name`, without the channel
+  modifiers: it was not asked.
+- `office_color_mods`: `a:gamma` and `a:invGamma` convert the colour; `office_alpha`: the opacity modifiers in order.
+- `sc_rgb_color`, `hsl_color`, `preset_color` (the 140 names and their `dk`/`lt`/`med` forms).
+- `office_preset_path`: every shape from its official definition (`eval_preset`, which Word draws with too), each path of a shape
+  filled by the even-odd rule. `preset_path` keeps the hand drawings of 0.9 for the replays.
+
 ## Verification (gate 2 — YYYY-MM-DD)
 
 ### Parity
@@ -1176,5 +1188,6 @@ Implementation skeptic findings and decisions. `tools/bench` table (main × rust
 `eval_preset` measures the angles of `arcTo` in the coordinate system of its `<a:path w h>` and then stretches the arc to the shape.
 The TS measured them after the stretch, so `cloud` and `cloudCallout` (43200 x 43200) left a shape that is not square by up to 9 pt.
 Only those two presets have arcs that do not begin and end at whole quarters in such a path; every other preset is bit for bit the
-TS's. Declared in `tests/preset_parity.rs` (`office_arcs`), `tests/raster_parity.rs` and uo-render's `g_picture.rs`. Slides draws its
-clouds with the same function, so they change too.
+TS's. Declared in `tests/preset_parity.rs` (`office_arcs`), `tests/raster_parity.rs` and uo-render's `g_picture.rs`. Slides and
+Sheet draw their clouds with the same rule (`office_preset_path`); `preset_path`, the drawing of 0.9 that only its replays use,
+keeps the arcs of the TS.

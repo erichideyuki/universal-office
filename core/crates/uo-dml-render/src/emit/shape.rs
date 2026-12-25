@@ -3,12 +3,12 @@
 
 use std::f64::consts::PI;
 
-use uo_drawingml::{PathSeg, PresetPath, Pt, light_at, light_table, preset_path};
+use uo_drawingml::{PathSeg, PresetPath, Pt, light_at, light_table};
 use uo_jsnum::conv::truthy;
 use uo_jsnum::format::to_fixed;
 use uo_jsnum::math;
 use uo_render::slides::{
-    BevelEffect, CompositeOp, CtmAxis, CtmOperand, Effect, FillRule, ImageSrc, LayerThen, Paint, PathOp, Rect4, SItem,
+    BevelEffect, Cap, CompositeOp, CtmAxis, CtmOperand, Effect, FillRule, ImageSrc, LayerThen, Paint, PathOp, Rect4, SItem,
 };
 
 use super::anim::{EmitSlot, EmitSlotKind};
@@ -90,8 +90,16 @@ fn rule_of(even_odd: bool) -> Option<FillRule> {
     if even_odd { Some(FillRule::EvenOdd) } else { None }
 }
 
+/// The path of the shape's preset, in a box at the origin (`ts`: as 0.9 drew it).
+fn preset_of(sh: &Shape, w: f64, h: f64, ts: bool) -> PresetPath {
+    let names = names_of(sh);
+    let path = if ts { uo_drawingml::preset_path } else { uo_drawingml::office_preset_path };
+    path(sh.geom.as_deref(), w, h, sh.x().adj.as_deref(), names.as_deref())
+}
+
 /// The operations of `shapePath` and the fill rule (the `beginPath` is the caller's).
-pub fn shape_ops(sh: &Shape, x: f64, y: f64, w: f64, h: f64, mode: Option<Mode>) -> (Vec<PathOp>, Option<FillRule>) {
+/// `ts`: the drawings of 0.9 (`SlidesRules::ts_presets`).
+pub fn shape_ops(sh: &Shape, x: f64, y: f64, w: f64, h: f64, mode: Option<Mode>, ts: bool) -> (Vec<PathOp>, Option<FillRule>) {
     let mut ops = Vec::new();
     if let Some(cg) = sh.cust_geom.as_deref() {
         let sx = w / cg.w;
@@ -104,10 +112,10 @@ pub fn shape_ops(sh: &Shape, x: f64, y: f64, w: f64, h: f64, mode: Option<Mode>)
             }
         };
         draw_segs(&mut ops, cg.subs.iter().enumerate().filter(|(i, _)| keep(*i)).map(|(_, s)| s), x, y, sx, sy);
-        return (ops, None);
+        let one = cg.subs.iter().enumerate().filter(|(i, _)| keep(*i)).count() == 1;
+        return (ops, rule_of(one && !ts));
     }
-    let names = names_of(sh);
-    let p = preset_path(sh.geom.as_deref(), w, h, sh.x().adj.as_deref(), names.as_deref());
+    let p = preset_of(sh, w, h, ts);
     match p {
         PresetPath::Path(ps) => {
             let keep = |i: usize| -> bool {
@@ -118,7 +126,9 @@ pub fn shape_ops(sh: &Shape, x: f64, y: f64, w: f64, h: f64, mode: Option<Mode>)
                 }
             };
             draw_segs(&mut ops, ps.subs.iter().enumerate().filter(|(i, _)| keep(*i)).map(|(_, s)| s), x, y, 1.0, 1.0);
-            (ops, rule_of(ps.even_odd))
+            // the parts of one `a:path` cut holes in each other, those of different ones do not
+            let one = ps.subs.iter().enumerate().filter(|(i, _)| keep(*i)).count() == 1;
+            (ops, rule_of(ps.even_odd && (ts || one)))
         }
         PresetPath::Ellipse => {
             ops.push(ellipse_op(x + w / 2.0, y + h / 2.0, math::max(0.0, w / 2.0), math::max(0.0, h / 2.0), 0.0, PI * 2.0));
@@ -163,7 +173,7 @@ pub fn shape_path(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, m
     if !append {
         cx.begin_path();
     }
-    let (ops, rule) = shape_ops(sh, x, y, w, h, mode);
+    let (ops, rule) = shape_ops(sh, x, y, w, h, mode, cx.env.rules.ts_presets);
     cx.path(ops);
     rule
 }
@@ -369,19 +379,18 @@ fn segs_to(out: &mut Vec<Poly>, subs: &[&[PathSeg]], ox: f64, oy: f64, sx: f64, 
 }
 
 /// `outlinePolys`: the geometry's outline flattened to polygons in the box's coordinates.
-fn outline_polys(sh: &Shape, x: f64, y: f64, w: f64, h: f64) -> Vec<Poly> {
+fn outline_polys(sh: &Shape, x: f64, y: f64, w: f64, h: f64, ts: bool) -> Vec<Poly> {
     let mut out: Vec<Poly> = Vec::new();
     if let Some(cg) = sh.cust_geom.as_deref() {
         let subs: Vec<&[PathSeg]> = cg.subs.iter().collect();
         segs_to(&mut out, &subs, x, y, w / cg.w, h / cg.h);
         return out;
     }
-    let names = names_of(sh);
-    let p = preset_path(sh.geom.as_deref(), w, h, sh.x().adj.as_deref(), names.as_deref());
+    let p = preset_of(sh, w, h, ts);
     match p {
         PresetPath::Path(ps) => {
             let all: Vec<&[PathSeg]> = ps.subs.iter().collect();
-            let subs: Vec<&[PathSeg]> = if ps.even_odd {
+            let subs: Vec<&[PathSeg]> = if ps.even_odd && ts {
                 all.into_iter().take(1).collect()
             } else {
                 all.into_iter()
@@ -471,7 +480,7 @@ fn paint_extrusion(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, 
         uo_drawingml::srgb_lin_f32(u8::try_from((base >> 8) & 255).unwrap_or(0)),
         uo_drawingml::srgb_lin_f32(u8::try_from(base & 255).unwrap_or(0)),
     ];
-    for poly in outline_polys(sh, x, y, w, h) {
+    for poly in outline_polys(sh, x, y, w, h, cx.env.rules.ts_presets) {
         let mut area = 0.0;
         for i in 0..poly.len() {
             let a = poly[i];
@@ -652,6 +661,404 @@ fn paint_reflection(cx: &mut Cx<'_>, lc: u32, sh: &Shape, x: f64, y: f64, w: f64
     cx.layer_fallback_end(begin);
 }
 
+/// Where the notch of a `stealth` arrow is, from its tip.
+const STEALTH: f64 = 0.58;
+
+/// The outline of a line with arrowheads, as PowerPoint draws it: one filled path of the line, shortened under the heads, and the
+/// heads (`slides/draw/arrow-*`). A head is 2, 3 or 5 widths of the line (`sm`, `med`, `lg`), of 2 pt at least.
+struct ArrowLine {
+    lw: f64,
+    /// the width the heads are measured with
+    base: f64,
+}
+
+impl ArrowLine {
+    /// Width and length of a head.
+    fn size(&self, ty: &str, size: [u8; 2]) -> (f64, f64) {
+        let k = |s: u8| match (s, ty) {
+            (0, "arrow") => 2.5,
+            (0, _) => 2.0,
+            (1, "arrow") => 3.5,
+            (1, _) => 3.0,
+            _ => 5.0,
+        };
+        (k(size[0]) * self.base, k(size[1]) * self.base)
+    }
+
+    /// How much of the line the head takes the place of.
+    fn cut(&self, ty: &str, len: f64) -> f64 {
+        match ty {
+            "diamond" | "oval" => 0.0,
+            "arrow" => self.lw / 2.0,
+            "stealth" => len * STEALTH,
+            // (the line ends in the triangle, so the two are one shape)
+            _ => len * 0.9,
+        }
+    }
+
+    /// The head at `tip`, in the direction `(dx, dy)` (of length 1).
+    fn head(&self, out: &mut Vec<PathOp>, ty: &str, size: [u8; 2], tip: [f64; 2], (dx, dy): (f64, f64)) {
+        let (w, len) = self.size(ty, size);
+        // `a` back along the line, `b` to its side
+        let at = |a: f64, b: f64| [tip[0] - a * dx - b * dy, tip[1] - a * dy + b * dx];
+        let hw = w / 2.0;
+        match ty {
+            "oval" => {
+                let rot = math::atan2(dy, dx);
+                let start = at(-len / 2.0, 0.0);
+                out.push(PathOp::MoveTo(pair(start[0], start[1])));
+                out.push(PathOp::Ellipse(uo_render::slides::EllipseOp {
+                    x: tip[0],
+                    y: tip[1],
+                    rx: len / 2.0,
+                    ry: hw,
+                    rot,
+                    a0: 0.0,
+                    a1: PI * 2.0,
+                    ccw: false,
+                }));
+                out.push(PathOp::Close);
+            }
+            "diamond" => polygon(out, &[at(-len / 2.0, 0.0), at(0.0, hw), at(len / 2.0, 0.0), at(0.0, -hw)]),
+            "stealth" => polygon(out, &[at(0.0, 0.0), at(len, hw), at(len * STEALTH, 0.0), at(len, -hw)]),
+            "arrow" => {
+                // two strokes with round ends and a round joint, in one contour (as `a` back, `b` to the side)
+                let r = self.lw / 2.0;
+                let (a, b) = (len - r, hw);
+                let l = math::hypot(a, b);
+                let turn = math::atan2(b, a);
+                let mut contour: Vec<[f64; 2]> = Vec::new();
+                let mut arc = |c: [f64; 2], from: f64, to: f64| {
+                    for i in 0..=12 {
+                        let t = from + (to - from) * f64::from(i) / 12.0;
+                        contour.push(at(c[0] + r * math::cos(t), c[1] + r * math::sin(t)));
+                    }
+                };
+                // around the end of one side, the tip, the end of the other side
+                arc([len, b], turn - PI / 2.0, turn + PI / 2.0);
+                arc([r, 0.0], turn + PI / 2.0, PI * 1.5 - turn);
+                arc([len, -b], PI * 1.5 - turn, PI * 2.5 - turn);
+                // and the corner inside
+                contour.push(at(r + r * l / b, 0.0));
+                polygon(out, &contour);
+            }
+            _ => polygon(out, &[at(0.0, 0.0), at(len, hw), at(len, -hw)]),
+        }
+    }
+}
+
+/// A closed polygon, clockwise on the screen whatever the order given (the pieces of one path must turn the same way).
+fn polygon(out: &mut Vec<PathOp>, pts: &[[f64; 2]]) {
+    let next = |i: usize| pts[(i + 1) % pts.len()];
+    let area: f64 = pts.iter().enumerate().map(|(i, a)| a[0] * next(i)[1] - next(i)[0] * a[1]).sum();
+    let n = pts.len();
+    for i in 0..n {
+        let p = pts[if area >= 0.0 { i } else { n - 1 - i }];
+        out.push(if i == 0 { PathOp::MoveTo(pair(p[0], p[1])) } else { PathOp::LineTo(pair(p[0], p[1])) });
+    }
+    out.push(PathOp::Close);
+}
+
+/// The outline of an open polyline of width `lw`, with flat ends and pointed joints.
+fn outline(out: &mut Vec<PathOp>, pts: &[[f64; 2]], lw: f64) {
+    let mut left = beside(pts, false, lw / 2.0);
+    left.extend(beside(pts, false, -lw / 2.0).into_iter().rev());
+    polygon(out, &left);
+}
+
+/// The only open line of a path, as points; `None` when it has another part or is closed.
+fn open_line(ops: &[PathOp]) -> Option<Vec<[f64; 2]>> {
+    let mut pts: Vec<[f64; 2]> = Vec::new();
+    let mut add = |p: [f64; 2]| {
+        if pts.last().is_none_or(|q| math::hypot(p[0] - q[0], p[1] - q[1]) > 1e-6) {
+            pts.push(p);
+        }
+    };
+    let mut at = [0.0, 0.0];
+    for (i, op) in ops.iter().enumerate() {
+        match op {
+            PathOp::MoveTo(p) if i == 0 => at = [p.x, p.y],
+            PathOp::LineTo(p) => at = [p.x, p.y],
+            PathOp::BezierTo(c) => {
+                let p0 = at;
+                for k in 1..=24 {
+                    let t = f64::from(k) / 24.0;
+                    let m = 1.0 - t;
+                    let (a, b, c2, d) = (m * m * m, 3.0 * t * m * m, 3.0 * t * t * m, t * t * t);
+                    add([a * p0[0] + b * c.x1 + c2 * c.x2 + d * c.x, a * p0[1] + b * c.y1 + c2 * c.y2 + d * c.y]);
+                }
+                at = [c.x, c.y];
+            }
+            PathOp::QuadTo(q) => {
+                let p0 = at;
+                for k in 1..=24 {
+                    let t = f64::from(k) / 24.0;
+                    let m = 1.0 - t;
+                    add([m * m * p0[0] + 2.0 * t * m * q.x1 + t * t * q.x, m * m * p0[1] + 2.0 * t * m * q.y1 + t * t * q.y]);
+                }
+                at = [q.x, q.y];
+            }
+            PathOp::Ellipse(e) if e.rot == 0.0 => {
+                for k in 0..=48 {
+                    let a = e.a0 + (e.a1 - e.a0) * f64::from(k) / 48.0;
+                    at = [e.x + e.rx * math::cos(a), e.y + e.ry * math::sin(a)];
+                    add(at);
+                }
+            }
+            _ => return None,
+        }
+        add(at);
+    }
+    let finite = pts.iter().all(|p| p[0].is_finite() && p[1].is_finite());
+    (finite && pts.len() > 1).then_some(pts)
+}
+
+/// A line of a path as points, and whether it is closed (the last point is then not the first one).
+struct Line {
+    pts: Vec<[f64; 2]>,
+    closed: bool,
+}
+
+/// The lines of a path.
+fn lines_of(ops: &[PathOp]) -> Vec<Line> {
+    let mut out = Vec::new();
+    let mut start = 0;
+    for end in 1..=ops.len() {
+        // a line ends where the next one starts
+        if end < ops.len()
+            && !matches!(ops[end], PathOp::MoveTo(_) | PathOp::Rect(_))
+            && !matches!(ops[end - 1], PathOp::Close | PathOp::Rect(_))
+        {
+            continue;
+        }
+        let part = &ops[start..end];
+        start = end;
+        let pts = match part {
+            [PathOp::Rect(r)] => Some(vec![[r.x, r.y], [r.x + r.w, r.y], [r.x + r.w, r.y + r.h], [r.x, r.y + r.h]]),
+            [line @ .., PathOp::Close] => open_line(line),
+            line => open_line(line),
+        };
+        let Some(mut pts) = pts else { continue };
+        let closed = matches!(part.last(), Some(PathOp::Close | PathOp::Rect(_)))
+            || matches!(part, [PathOp::Ellipse(e)] if math::abs(e.a1 - e.a0) > PI * 2.0 - 1e-3);
+        let meets = pts.first().zip(pts.last()).is_some_and(|(a, b)| math::hypot(a[0] - b[0], a[1] - b[1]) < 1e-3);
+        if closed && pts.len() > 2 && meets {
+            pts.pop();
+        }
+        out.push(Line { pts, closed });
+    }
+    out
+}
+
+/// The dashes of lines (`pattern`: dash, gap…); `None` when there would be too many to draw one by one.
+fn dashed(lines: &[Line], pattern: &[f64]) -> Option<Vec<Line>> {
+    const MAX: usize = 20_000;
+    let mut out: Vec<Line> = Vec::new();
+    for line in lines {
+        let (mut i, mut left) = (0, pattern.first().copied()?);
+        let mut dash: Vec<[f64; 2]> = Vec::new();
+        let ends = line.pts.iter().skip(1).chain(line.pts.first().filter(|_| line.closed));
+        for (from, to) in line.pts.iter().zip(ends) {
+            let (dx, dy) = (to[0] - from[0], to[1] - from[1]);
+            let l = math::hypot(dx, dy);
+            let mut at = 0.0;
+            let point = |at: f64| [from[0] + dx * at / l, from[1] + dy * at / l];
+            if i % 2 == 0 && dash.is_empty() {
+                dash.push(*from);
+            }
+            while l - at > left {
+                at += left;
+                if i % 2 == 0 {
+                    dash.push(point(at));
+                    out.push(Line { pts: core::mem::take(&mut dash), closed: false });
+                } else {
+                    dash = vec![point(at)];
+                }
+                i += 1;
+                if i > MAX || out.len() > MAX {
+                    return None;
+                }
+                left = *pattern.get(i % pattern.len())?;
+            }
+            left -= l - at;
+            if i % 2 == 0 {
+                dash.push(*to);
+            }
+        }
+        if dash.len() > 1 {
+            out.push(Line { pts: dash, closed: false });
+        }
+    }
+    out.retain_mut(|l| {
+        l.pts.dedup_by(|a, b| math::hypot(a[0] - b[0], a[1] - b[1]) < 1e-6);
+        l.pts.len() > 1
+    });
+    Some(out)
+}
+
+/// The area lines cover: `stripes` are the parts of the width that have ink, from the outside of a shape drawn clockwise.
+fn line_area(lines: &[Line], stripes: &[(f64, f64)], lw: f64, cap: Option<&str>) -> Vec<PathOp> {
+    let mut out = Vec::new();
+    let mut ring = |pts: &mut dyn Iterator<Item = [f64; 2]>| {
+        for (i, p) in pts.enumerate() {
+            let p = pair(p[0], p[1]);
+            out.push(if i == 0 { PathOp::MoveTo(p) } else { PathOp::LineTo(p) });
+        }
+        out.push(PathOp::Close);
+    };
+    for line in lines {
+        for (from, to) in stripes {
+            let (a, b) = (beside(&line.pts, line.closed, (from - 0.5) * lw), beside(&line.pts, line.closed, (to - 0.5) * lw));
+            if line.closed {
+                ring(&mut a.into_iter());
+                ring(&mut b.into_iter().rev());
+            } else {
+                ring(&mut a.into_iter().chain(b.into_iter().rev()));
+            }
+        }
+    }
+    if cap.is_some() {
+        for line in lines.iter().filter(|l| !l.closed) {
+            let n = line.pts.len();
+            for (end, next) in [(line.pts[0], line.pts[1]), (line.pts[n - 1], line.pts[n - 2])] {
+                let l = math::max(1e-9, math::hypot(end[0] - next[0], end[1] - next[1]));
+                let to = [end[0] + (end[0] - next[0]) * lw / 2.0 / l, end[1] + (end[1] - next[1]) * lw / 2.0 / l];
+                if cap == Some("rnd") {
+                    out.push(PathOp::MoveTo(pair(end[0] + lw / 2.0, end[1])));
+                    out.push(ellipse_op(end[0], end[1], lw / 2.0, lw / 2.0, 0.0, PI * 2.0));
+                    out.push(PathOp::Close);
+                } else {
+                    outline(&mut out, &[end, to], lw);
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The closed lines moved `by` to the outside, whatever way they turn; the open ones as they are.
+fn around(lines: &[Line], by: f64) -> Vec<PathOp> {
+    let mut out = Vec::new();
+    for line in lines {
+        let next = line.pts.iter().skip(1).chain(line.pts.first());
+        let area: f64 = line.pts.iter().zip(next).map(|(a, b)| a[0] * b[1] - b[0] * a[1]).sum();
+        let d = if !line.closed {
+            0.0
+        } else if area > 0.0 {
+            -by
+        } else {
+            by
+        };
+        for (i, p) in beside(&line.pts, line.closed, d).into_iter().enumerate() {
+            let p = pair(p[0], p[1]);
+            out.push(if i == 0 { PathOp::MoveTo(p) } else { PathOp::LineTo(p) });
+        }
+        if line.closed {
+            out.push(PathOp::Close);
+        }
+    }
+    out
+}
+
+/// The points of a line at the distance `d` to the right of it (inside a shape drawn clockwise), with pointed joints; one
+/// that turns back is cut.
+fn beside(pts: &[[f64; 2]], closed: bool, d: f64) -> Vec<[f64; 2]> {
+    let n = pts.len();
+    if n < 2 {
+        return Vec::new();
+    }
+    let normal = |i: usize, j: usize| {
+        let (dx, dy) = (pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]);
+        let l = math::max(1e-9, math::hypot(dx, dy));
+        [-dy / l, dx / l]
+    };
+    (0..n)
+        .map(|i| {
+            let p = pts[i];
+            let before = if i > 0 || closed { normal((i + n - 1) % n, i) } else { normal(0, 1) };
+            let after = if i + 1 < n || closed { normal(i, (i + 1) % n) } else { before };
+            // (the miter limit of the format: 8 times the line)
+            let k = d / math::max(2.0 / 64.0, 1.0 + before[0] * after[0] + before[1] * after[1]);
+            [p[0] + (before[0] + after[0]) * k, p[1] + (before[1] + after[1]) * k]
+        })
+        .collect()
+}
+
+/// Takes `by` from the start of a line (its last point always stays); the direction from what is left to the old start.
+fn shorten(pts: &mut Vec<[f64; 2]>, by: f64) -> (f64, f64) {
+    let tip = pts[0];
+    // the direction is the one of a line even when nothing is taken
+    let mut left = math::max(by, 0.0);
+    while pts.len() > 1 {
+        let (a, b) = (pts[0], pts[1]);
+        let l = math::hypot(b[0] - a[0], b[1] - a[1]);
+        if l > left {
+            let k = left / l;
+            pts[0] = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+            break;
+        }
+        if pts.len() == 2 {
+            break;
+        }
+        left -= l;
+        pts.remove(0);
+    }
+    let from = if by > 0.0 { pts[0] } else { pts.get(1).copied().unwrap_or(tip) };
+    let l = math::hypot(tip[0] - from[0], tip[1] - from[1]);
+    if l > 0.0 { ((tip[0] - from[0]) / l, (tip[1] - from[1]) / l) } else { (1.0, 0.0) }
+}
+
+/// The line `pts` with its arrowheads (type and size at the start and at the end) as one path.
+fn arrow_line(
+    mut pts: Vec<[f64; 2]>,
+    lw: f64,
+    min_base: f64,
+    ends: [Option<(&str, [u8; 2])>; 2],
+    (dash, stripes, cap): (Option<&[f64]>, Option<&[(f64, f64)]>, Option<&str>),
+) -> Vec<PathOp> {
+    let line = ArrowLine { lw, base: math::max(lw, min_base) };
+    let mut heads = Vec::new();
+    for end in ends {
+        // the start, then the end turned to the front
+        if let Some((ty, size)) = end {
+            let tip = pts[0];
+            let (_, len) = line.size(ty, size);
+            let dir = shorten(&mut pts, line.cut(ty, len));
+            line.head(&mut heads, ty, size, tip, dir);
+        }
+        pts.reverse();
+    }
+    let mut out = Vec::new();
+    if dash.is_none() && stripes.is_none() {
+        outline(&mut out, &pts, lw);
+    } else {
+        let whole = vec![Line { pts, closed: false }];
+        let lines = dash.and_then(|d| dashed(&whole, d)).unwrap_or(whole);
+        out.extend(line_area(&lines, stripes.unwrap_or(&[(0.0, 1.0)]), lw, cap.filter(|_| dash.is_some())));
+    }
+    out.extend(heads);
+    out
+}
+
+/// Fills the area of a line of the shape in `rect`: with the colour `lc`, or its gradient (over the box and half the line more)
+/// or pattern.
+fn fill_line(cx: &mut Cx<'_>, area: Vec<PathOp>, fill: Option<&Fill>, lc: &str, rect: [f64; 4], lw: f64, fit: &Fit) {
+    let [x, y, w, h] = rect;
+    let half = lw / 2.0;
+    let paint = match fill {
+        Some(f) if is_gradient(f) => Some(make_linear_gradient(cx, f, x - half, y - half, w + 2.0 * half, h + 2.0 * half)),
+        Some(f) => f.pattern.as_deref().and_then(|p| preset_pattern(cx, p, fit.ox, fit.oy, fit.scale)),
+        None => None,
+    };
+    match paint {
+        Some(p) => cx.push(SItem::FillStyle(p)),
+        None => cx.fill_css(lc),
+    }
+    cx.begin_path();
+    cx.path(area);
+    cx.fill(None);
+}
+
 fn paint_arrowhead(cx: &mut Cx<'_>, ty: &str, px: f64, py: f64, ang: f64, lw: f64) {
     let l = lw * 3.5 + 2.0;
     let w = lw * 1.6 + 1.0;
@@ -816,7 +1223,16 @@ fn paint_picture(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, fi
                 poster: Some(poster),
             }));
         } else {
-            draw_pic(cx, sh, &img, x, y, w, h);
+            // a shape that reaches out of its box (the point of a callout) has the picture over all of it
+            let whole = match sh.paint().viewport {
+                Some(size) => {
+                    let side = f64::from(size.get()) * fit.scale;
+                    [x + (w - side) / 2.0, y + (h - side) / 2.0, side, side]
+                }
+                None if clip_geom && !cx.env.rules.ts_presets => reach(sh, x, y, w, h),
+                None => [x, y, w, h],
+            };
+            draw_pic(cx, sh, &img, whole[0], whole[1], whole[2], whole[3]);
         }
         if clip_geom {
             cx.restore();
@@ -826,11 +1242,38 @@ fn paint_picture(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, fi
         }
     }
     if let Some(lc) = sh.line_color.as_ref() {
+        // PowerPoint draws the outline of a picture around it: its middle is half its width outside (`slides/draw/pictures`)
+        let out = if cx.env.rules.ts_presets { 0.0 } else { cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale) / 2.0 };
         cx.stroke_css(lc.as_str());
-        cx.line_width(math::max(1.0, sh.line_width.unwrap_or(9525.0) * fit.scale));
-        shape_path(cx, sh, x, y, w, h, Some(Mode::Stroke), false);
+        cx.line_width(cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale));
+        let round = cx.env.rules.ts_presets || matches!(sh.geom.as_deref(), None | Some("rect" | "ellipse"));
+        if round && sh.cust_geom.is_none() {
+            shape_path(cx, sh, x - out, y - out, w + 2.0 * out, h + 2.0 * out, Some(Mode::Stroke), false);
+        } else {
+            let (ops, _) = shape_ops(sh, x, y, w, h, Some(Mode::Stroke), cx.env.rules.ts_presets);
+            cx.begin_path();
+            cx.path(around(&lines_of(&ops), out));
+        }
         cx.stroke();
     }
+}
+
+/// The box of a shape with what its path has outside.
+fn reach(sh: &Shape, x: f64, y: f64, w: f64, h: f64) -> [f64; 4] {
+    let (ops, _) = shape_ops(sh, x, y, w, h, Some(Mode::Fill), false);
+    let (mut a, mut b) = ([x, y], [x + w, y + h]);
+    for p in lines_of(&ops).iter().flat_map(|l| &l.pts) {
+        for i in 0..2 {
+            // (what a rounding leaves is nothing)
+            if p[i] < a[i] - 0.01 {
+                a[i] = p[i];
+            }
+            if p[i] > b[i] + 0.01 {
+                b[i] = p[i];
+            }
+        }
+    }
+    [a[0], a[1], b[0] - a[0], b[1] - a[1]]
 }
 
 fn shadow_anchor(algn: Option<&str>, x: f64, y: f64, w: f64, h: f64) -> (f64, f64) {
@@ -921,8 +1364,7 @@ fn overlay_op_over(blend: &str) -> CompositeOp {
 /// The faces of a preset or custom geometry shaded with the solid fill (`can`, `cube`, `<a:path fill="darken">`).
 fn solid_fill(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, rule: Option<FillRule>, color: &str) {
     let cg = sh.cust_geom.as_deref();
-    let names = names_of(sh);
-    let desc = if cg.is_some() { None } else { Some(preset_path(sh.geom.as_deref(), w, h, sh.x().adj.as_deref(), names.as_deref())) };
+    let desc = if cg.is_some() { None } else { Some(preset_of(sh, w, h, cx.env.rules.ts_presets)) };
     if let Some(cg) = cg.filter(|c| c.lum.is_some()) {
         let lum = cg.lum.as_deref().unwrap_or(&[]);
         for (i, sub) in cg.subs.iter().enumerate() {
@@ -939,7 +1381,7 @@ fn solid_fill(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, rule:
             } else {
                 cx.fill_css(&shade_rgb(color, l));
             }
-            cx.fill(None);
+            cx.fill(rule_of(!cx.env.rules.ts_presets));
         }
     } else if let Some(PresetPath::Path(ps)) = desc.as_ref().filter(|d| matches!(d, PresetPath::Path(p) if p.sub_lum.is_some())) {
         let sl = ps.sub_lum.as_deref().unwrap_or(&[]);
@@ -954,7 +1396,7 @@ fn solid_fill(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, rule:
             } else {
                 cx.fill_css(&shade_rgb(color, l));
             }
-            cx.fill(None);
+            cx.fill(rule_of(ps.even_odd));
         }
     } else {
         cx.fill_css(color);
@@ -965,8 +1407,7 @@ fn solid_fill(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, rule:
 /// The faces over a non-solid fill: black or white with the alpha `|v|`.
 fn shaded_faces_over(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64) {
     let cg = sh.cust_geom.as_deref();
-    let names = names_of(sh);
-    let d = if cg.is_some() { None } else { Some(preset_path(sh.geom.as_deref(), w, h, sh.x().adj.as_deref(), names.as_deref())) };
+    let d = if cg.is_some() { None } else { Some(preset_of(sh, w, h, cx.env.rules.ts_presets)) };
     // lums per sub (None = absent entry), subs
     let (lums, subs): (Option<Vec<Option<f64>>>, Option<Vec<&[PathSeg]>>) = match (cg, d.as_ref()) {
         (Some(cg), _) => (cg.lum.as_ref().map(|l| l.iter().map(|v| Some(*v)).collect()), Some(cg.subs.iter().collect())),
@@ -991,7 +1432,7 @@ fn shaded_faces_over(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64
             None => draw_segs(&mut ops, [*sub], x, y, 1.0, 1.0),
         }
         cx.path(ops);
-        cx.fill(None);
+        cx.fill(rule_of(!cx.env.rules.ts_presets));
         cx.restore();
     }
 }
@@ -1019,10 +1460,18 @@ fn paint_fill_block(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
     let mut faces_shaded = false;
     let (mut fx, mut fy, mut fw, mut fh) = (x, y, w, h);
     let xf = x_of(sh);
-    if sh.paint().fill_no_rot.unwrap_or(false) && truthy(xf.rot.unwrap_or(0.0)) {
-        let flips = u8::from(xf.flip_h.unwrap_or(false)) + u8::from(xf.flip_v.unwrap_or(false));
+    let (flip_h, flip_v) = (xf.flip_h.unwrap_or(false), xf.flip_v.unwrap_or(false));
+    let unflip = !cx.env.rules.ts_gradients && (flip_h || flip_v);
+    if sh.paint().fill_no_rot.unwrap_or(false) && (truthy(xf.rot.unwrap_or(0.0)) || unflip) {
         let cxm = x + w / 2.0;
         let cym = y + h / 2.0;
+        // PowerPoint's fill does not turn over with the shape either
+        if unflip {
+            cx.translate(cxm, cym);
+            cx.scale(if flip_h { -1.0 } else { 1.0 }, if flip_v { -1.0 } else { 1.0 });
+            cx.translate(-cxm, -cym);
+        }
+        let flips = if unflip { 0 } else { u8::from(flip_h) + u8::from(flip_v) };
         let th = xf.rot.unwrap_or(0.0) / 60000.0 * PI / 180.0;
         cx.translate(cxm, cym);
         cx.rotate((if flips == 1 { 1.0 } else { -1.0 }) * th);
@@ -1113,6 +1562,16 @@ fn paint_fill_block(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
     } else if let Some(p) = fill.and_then(|f| f.pattern.as_deref()).and_then(|p| preset_pattern(cx, p, fit.ox, fit.oy, fit.scale)) {
         cx.fill_style(p);
         cx.fill(rule);
+    } else if let Some(f) = fill.filter(|f| {
+        let ellipse = sh.cust_geom.is_none() && sh.geom.as_deref() == Some("ellipse");
+        is_gradient(f) && f.path.as_deref() == Some("shape") && ellipse && !cx.env.rules.ts_gradients
+    }) {
+        cx.clip(rule);
+        cx.translate(fx, fy);
+        cx.scale(fw, fh);
+        let p = paint::ellipse_gradient(cx, f);
+        cx.fill_style(p);
+        cx.fill_rect(0.0, 0.0, 1.0, 1.0);
     } else if let Some(f) = fill.filter(|f| is_gradient(f)) {
         let p = make_linear_gradient(cx, f, fx, fy, fw, fh);
         cx.fill_style(p);
@@ -1154,7 +1613,8 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
     let wire = is_wireframe(extras.and_then(|e| e.fx().extrusion.as_ref()).and_then(|e| e.mat.as_deref()));
     let ov_fill = cx.cur.fill_ov.is_some();
     let fill_present = ov_fill || sh.paint().fill_image.is_some() || fill.is_some_and(|f| f.kind != FillKind::None);
-    if !line_geom && !wire && fill_present {
+    let inverted_line = sh.geom.as_deref() == Some("lineInv") && !cx.env.rules.ts_presets;
+    if !line_geom && !inverted_line && !wire && fill_present {
         paint_fill_block(cx, sh, x, y, w, h, fit);
     }
     if let Some(o) = extras.and_then(|e| e.fx().fill_overlay.as_ref())
@@ -1178,7 +1638,7 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         && !line_geom
         && (fill.is_some_and(|f| f.kind != FillKind::None) || sh.paint().fill_image.is_some() || ov_fill)
     {
-        let (ops, rule) = shape_ops(sh, x, y, w, h, Some(Mode::Fill));
+        let (ops, rule) = shape_ops(sh, x, y, w, h, Some(Mode::Fill), cx.env.rules.ts_presets);
         let path = cx.path_span(&ops);
         let prst = cx.opt_sym(b.prst.as_deref());
         let rig = cx.opt_sym(b.rig.as_deref());
@@ -1232,28 +1692,80 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
     let line_ov = cx.cur.line_ov.clone();
     if let Some(lc) = line_ov.as_ref().or(sh.line_color.as_ref()) {
         let lc = lc.as_str();
-        let line_alpha = sh.x().line_alpha.filter(|a| *a < 1.0);
+        let line_alpha = sh.x().line_alpha().filter(|a| *a < 1.0);
         // `prevAlpha = ctx.globalAlpha` ... `ctx.globalAlpha = prevAlpha`: the list tracks the canvas's alpha
         let prev_alpha = cx.alpha();
         if let Some(a) = line_alpha {
             cx.global_alpha_mul(a);
         }
+        let more = sh.x().line_more.as_deref();
         cx.stroke_css(lc);
-        let lw = math::max(1.0, sh.line_width.unwrap_or(9525.0) * fit.scale);
-        cx.line_width(lw);
-        let dash = sh.x().line_dash.as_deref().filter(|d| !d.is_empty());
-        if let Some(d) = dash {
-            cx.line_dash(&dash_pattern(d, lw));
+        let cap = more.and_then(|m| m.cap.as_deref());
+        if let Some(cap) = cap {
+            cx.push(SItem::LineCap(if cap == "rnd" { Cap::Round } else { Cap::Square }));
         }
-        shape_path(cx, sh, x, y, w, h, Some(Mode::Stroke), false);
-        cx.stroke();
-        if dash.is_some() {
-            cx.line_dash(&[]);
+        let lw = cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale);
+        cx.line_width(lw);
+        let mut dash = match (more.and_then(|m| m.dash.as_deref()), sh.x().line_dash.as_deref()) {
+            (Some(own), _) => own.iter().map(|v| v * lw).collect(),
+            (None, Some(d)) if !d.is_empty() => dash_pattern(d, lw, cx.env.rules.ts_presets),
+            _ => Vec::new(),
+        };
+        if cap.is_some() {
+            // the caps are part of the dashes
+            for (i, v) in dash.iter_mut().enumerate() {
+                *v = math::max(0.0, *v + if i % 2 == 0 { -lw } else { lw });
+            }
+        }
+        let dash = (!dash.is_empty()).then_some(dash);
+        if let Some(d) = &dash {
+            cx.line_dash(d);
         }
         let head = extras.and_then(|e| e.head_arrow.as_deref()).filter(|a| !a.is_empty());
         let tail = extras.and_then(|e| e.tail_arrow.as_deref()).filter(|a| !a.is_empty());
+        let arrows = head.is_some() || tail.is_some();
+        let ts = cx.env.rules.ts_presets;
+        let line = if arrows && !ts { open_line(&shape_ops(sh, x, y, w, h, Some(Mode::Stroke), ts).0) } else { None };
+        let line_fill = more.and_then(|m| m.fill.as_deref()).filter(|_| line_ov.is_none());
+        let stripes = more.and_then(|m| m.cmpd.as_deref()).and_then(super::table::stripes);
+        if let Some(pts) = line {
+            let sizes = more.and_then(|m| m.arrow_sizes).unwrap_or(([1; 2], [1; 2]));
+            let ends = [head.map(|t| (t, sizes.0)), tail.map(|t| (t, sizes.1))];
+            // the heads of a thin line are the ones of a 2 pt line
+            let path = arrow_line(pts, lw, 25_400.0 * fit.scale, ends, (dash.as_deref(), stripes, cap));
+            fill_line(cx, path, line_fill, lc, [x, y, w, h], lw, fit);
+            if dash.is_some() {
+                cx.line_dash(&[]);
+            }
+            if line_alpha.is_some() {
+                cx.global_alpha(prev_alpha);
+            }
+            return;
+        }
+        // a compound line, a gradient or a pattern: the area of the line, filled (as PowerPoint writes it)
+        let area = (line_fill.is_some() || stripes.is_some()).then(|| {
+            let (ops, _) = shape_ops(sh, x, y, w, h, Some(Mode::Stroke), ts);
+            let lines = lines_of(&ops);
+            let lines = match &dash {
+                Some(d) => dashed(&lines, d),
+                None => Some(lines),
+            };
+            lines.map(|l| line_area(&l, stripes.unwrap_or(&[(0.0, 1.0)]), lw, cap)).filter(|a| !a.is_empty())
+        });
+        if let Some(area) = area.flatten() {
+            fill_line(cx, area, line_fill, lc, [x, y, w, h], lw, fit);
+        } else {
+            shape_path(cx, sh, x, y, w, h, Some(Mode::Stroke), false);
+            cx.stroke();
+        }
+        if cap.is_some() {
+            cx.push(SItem::LineCap(Cap::Butt));
+        }
+        if dash.is_some() {
+            cx.line_dash(&[]);
+        }
         if line_geom
-            && (head.is_some() || tail.is_some())
+            && arrows
             && let Some(ends) = line_endpoints(sh.geom.as_deref(), x, y, w, h)
         {
             cx.fill_css(lc);

@@ -49,7 +49,7 @@ impl Files {
         }
         let bytes = crate::pack::bytes(case)?;
         let mut out = Outcome::default();
-        if std::env::var("UO_CONF_DUMP").is_ok_and(|n| n == case.name) {
+        if crate::dump() {
             println!("{}", description(case, &bytes)?);
         }
         let ext = case.prop("ext").unwrap_or("docx");

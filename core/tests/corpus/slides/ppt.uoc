@@ -59,7 +59,7 @@ k 4 exrexa -15,-15,-9
 === lo-stress-shapes
 @ ext ppt
 @ file slides/samples/legacy/lo-stress-shapes.ppt
-@ why engine: some preset shapes have another form or are missing; another gradient, and one filled with a picture; the chart has the axis labels '15' and '45', which PowerPoint does not draw; a line of 0.5 pt is 1 pt thick
+@ why engine: some preset shapes have another form; the turned labels '15' and '45' of the chart are outlines without text in PowerPoint; an effect is a picture there
 --- !office
 clock 20261214143027
 page 720 405
@@ -444,7 +444,7 @@ k 1 /cAsFaFoPeVecaezgorarcrergrorsréstswtetotóxaçã -59,12,-24,-10,-32,-44,-1
 === pb-graficos-partes
 @ ext ppt
 @ file slides/samples/playback/pb-graficos-partes.ppt
-@ why engine: the axis labels, bars and lines of the charts are about 0.5 to 1.2 pt higher; the keys of the legend are 5 to 12 pt too far to the left; the chart title 'Vendas' is black for 595959
+@ why engine: the chart title 'Vendas' is black for 595959
 --- !office
 clock 20261214143041
 page 960 540 f4f4f0
@@ -638,7 +638,7 @@ k 1 (á/ocaexfararcrero -10,-62,-8,-16,-17,-27,-12,-13,-13
 === pb-midia
 @ ext ppt
 @ file slides/samples/playback/pb-midia.ppt
-@ why engine: the axis labels, bars and lines of the charts are about 0.5 to 1.2 pt higher
+@ why engine: the lines of a table on page 6 are 0.5 pt shorter where they meet
 --- !office
 clock 20261214143048
 page 960 540 141418
@@ -966,7 +966,6 @@ k 1 /fLTTOcagaozr,rarergrorvrês,vavevozoçã -17,-64,-20,-11,-13,-16,-80,-30,-1
 === pb-texto-2
 @ ext ppt
 @ file slides/samples/playback/pb-texto-2.ppt
-@ why engine: the text box in columns of page 5 is one picture, without its eight lines
 --- !office
 clock 20261214143058
 page 960 540 f4f4f0
@@ -1150,7 +1149,6 @@ k 1 Trm)ra -41,-9,-30
 === pb-trajetorias
 @ ext ppt
 @ file slides/samples/playback/pb-trajetorias.ppt
-@ why engine: the arrows after 'Diagonal' are letters; PowerPoint draws them as emoji pictures
 --- !office < pb-trajetorias-2
 @@ 1 1
 clock 20261214143103
@@ -1687,7 +1685,7 @@ k 2 ROrorá -14,-10,-29
 === showcase_animado
 @ ext ppt
 @ file slides/samples/playback/showcase_animado.ppt
-@ why engine: a text of page 3 is a picture; the charts have another plot area, other axis steps, colours and labels; the shadow pictures of page 2 have other colours; a dotted line is one line for separate dots; outlines of 0.75 pt are 1 pt thick
+@ why engine: the shadow pictures of pages 2 to 4 are PowerPoint's own pixels; a chart title in Arial and what is under it are 0.45 pt higher; the numbers of the radar chart start 1.6 pt further right
 --- !office
 clock 20261214143119
 page 960 540

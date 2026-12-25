@@ -171,6 +171,7 @@ fn check_all(cases: &[(&'static str, String, Case)]) -> Vec<(Outcome, u128)> {
     let results: Vec<OnceLock<(Outcome, u128)>> = cases.iter().map(|_| OnceLock::new()).collect();
     let work = || {
         while let Some((i, (area, _, case))) = Some(next.fetch_add(1, Ordering::Relaxed)).and_then(|i| Some((i, cases.get(i)?))) {
+            crate::begin(&case.name);
             let t = Instant::now();
             let failed = |key: &str, note| Outcome { off: vec![(key.to_owned(), 1.0)], note, in_part: false };
             let out = match catch_unwind(AssertUnwindSafe(|| engines.check(area, case))) {

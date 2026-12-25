@@ -184,6 +184,7 @@ impl Emf<'_> {
             hairline: self.hairline,
             min_width: self.min_width,
             dev_px: 0.0,
+            unit: 0.0,
             clip: self.dc.clip.clone(),
             rop2: Some(self.dc.rop2),
         }

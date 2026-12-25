@@ -72,8 +72,8 @@ pub struct HostProfile {
     /// `defaultAreaFill: 'bg1'` (Excel) vs `'none'` (PowerPoint)
     pub area_fill_bg1: bool,
     pub area_line: Option<AreaLine>,
-    /// Excel's denser value axes
-    pub excel_axis_density: bool,
+    /// The host is Excel, whose charts differ here and there (denser value axes, a title a little higher and to the left)
+    pub excel: bool,
 }
 
 /// One emit: the chart rectangle in px, px per pt, the host profile, the number-format locale (pt-BR

@@ -325,7 +325,7 @@ pub fn chart_emit(data: &[u8]) {
         2 => ChartSel { bg: false, data: DataSel::Point { series: 0, category: 2 } },
         _ => ChartSel { bg: false, data: DataSel::NotCovered(Box::new([DataSel::Series(0)])) },
     };
-    let profile = HostProfile { area_fill_bg1: flags & 16 != 0, area_line: None, excel_axis_density: flags & 32 != 0 };
+    let profile = HostProfile { area_fill_bg1: flags & 16 != 0, area_line: None, excel: flags & 32 != 0 };
     let rules = if flags & 16 != 0 { uo_charts::rules::ChartRules::ts_strict() } else { uo_charts::rules::ChartRules::default() };
     let p = EmitParams { rect, px_per_pt: ppt, profile, locale: uo_numfmt::pt_br(), sel, images: flags & 8 != 0, rules };
     let m = FuzzMeasure(mode / 4);

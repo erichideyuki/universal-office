@@ -92,6 +92,10 @@ pub struct SlidesHost<'a> {
     colors: JsRecord<CssColor>,
     images: &'a [ChartImage],
     format: Option<ChartFormat>,
+    /// the lines of the theme (pt): the axes are as wide as the first, the lines of the series three times that
+    line_widths: Vec<f64>,
+    /// the style part of the chart, only while its model is read
+    style: Option<Arc<uo_opc::xml::Document>>,
 }
 
 impl<'a> SlidesHost<'a> {
@@ -101,6 +105,11 @@ impl<'a> SlidesHost<'a> {
             colors: merged_colors(&chart.theme),
             images: chart.images.as_deref().unwrap_or(&[]),
             format: chart.format,
+            line_widths: match &chart.theme.line_widths {
+                Some(w) if !chart.theme.rules.charts.ts_layout => w.iter().map(|w| w / 12_700.0).collect(),
+                _ => Vec::new(),
+            },
+            style: None,
         }
     }
 }
@@ -150,7 +159,11 @@ impl ChartHost for SlidesHost<'_> {
     }
 
     fn theme_line_widths(&self) -> &[f64] {
-        &[]
+        &self.line_widths
+    }
+
+    fn chart_style(&self) -> Option<Element<'_>> {
+        self.style.as_deref().map(|d| d.root())
     }
 }
 
@@ -317,7 +330,13 @@ pub fn model_of(src: &dyn PartSource, caches: &mut ChartCache, chart: &ChartRef)
     if let Some(m) = caches.get(&key) {
         return Some(m);
     }
-    let host = SlidesHost::new(chart);
+    let mut host = SlidesHost::new(chart);
+    if !chart.theme.rules.charts.ts_layout {
+        let style = crate::read_dml::rels_of(src, &chart.part)
+            .ok()
+            .and_then(|r| r.values().find(|t| t.rsplit('/').next().is_some_and(|n| n.starts_with("style"))).map(str::to_owned));
+        host.style = style.and_then(|s| src.xml(&s).ok().flatten());
+    }
     let space = match src.xml(&chart.part) {
         Ok(Some(doc)) => parse_chart_space(doc.root(), &host),
         _ => {

@@ -45,11 +45,31 @@ pub enum ColorModKind {
     HueMod,
     HueOff,
     Hue,
+    /// `red`, `green`, `blue` (the channel, 0..2): the linear channel is the value (`slides/draw/color-channels`)
+    Channel(u8),
+    /// `redMod`, `greenMod`, `blueMod`: the linear channel times the value
+    ChannelMod(u8),
+    /// `redOff`, `greenOff`, `blueOff`: the value added to the linear channel
+    ChannelOff(u8),
 }
 
 impl ColorModKind {
-    /// The modifier of an element name (`lumMod`, `satOff`...); `None` for unknown names (the
-    /// TS ignores them: `red`, `green`, `blue` and their `Mod`/`Off` are not measured).
+    /// [`ColorModKind::from_name`] and the channel modifiers, which 0.9 did not know (measured in PowerPoint; Word, which reads
+    /// the names of 0.9, was not asked).
+    pub fn office_from_name(name: &str) -> Option<Self> {
+        let channel = ["red", "green", "blue"].into_iter().zip(0..).find_map(|(c, i)| Some((name.strip_prefix(c)?, i)));
+        if let Some((rest, i)) = channel {
+            return match rest {
+                "" => Some(ColorModKind::Channel(i)),
+                "Mod" => Some(ColorModKind::ChannelMod(i)),
+                "Off" => Some(ColorModKind::ChannelOff(i)),
+                _ => None,
+            };
+        }
+        ColorModKind::from_name(name)
+    }
+
+    /// The modifier of an element name (`lumMod`, `satOff`...); `None` for the names the TS ignores.
     pub fn from_name(name: &str) -> Option<Self> {
         Some(match name {
             "gamma" => ColorModKind::Gamma,
@@ -121,6 +141,57 @@ fn hsl(c: Rgb, f: impl FnOnce(f64, f64, f64) -> [f64; 3]) -> Rgb {
     [clamp01(r2 + m), clamp01(g2 + m), clamp01(b2 + m)]
 }
 
+/// One channel (0..2) changed in linear light.
+fn channel(mut c: Rgb, i: u8, f: impl FnOnce(f64) -> f64) -> Rgb {
+    if let Some(v) = c.get_mut(usize::from(i)) {
+        *v = lin_to_srgb(f(srgb_to_lin(*v)));
+    }
+    c
+}
+
+/// The colour of `a:scrgbClr`: linear channels, in 1/100000 as written.
+pub fn sc_rgb_color(r: f64, g: f64, b: f64) -> Rgb {
+    [r, g, b].map(|v| if v.is_finite() { lin_to_srgb(v / 100_000.0) } else { 0.0 })
+}
+
+/// The colour of `a:hslClr`: the hue in 1/60000 of a degree, the saturation and the luminance in 1/100000, as written.
+pub fn hsl_color(hue: f64, sat: f64, lum: f64) -> Rgb {
+    let v = |v: f64, k: f64| if v.is_finite() { v / k } else { 0.0 };
+    let (h, s, l) = (v(hue, 21_600_000.0), max(0.0, v(sat, 100_000.0)), v(lum, 100_000.0));
+    hsl([0.0; 3], |_, _, _| [h, s, l])
+}
+
+/// The modifiers as PowerPoint and Excel apply them (`slides/draw/color-*` of the conformance corpus): [`apply_color_mods`],
+/// where `inv` inverts the linear channels and `gamma`/`invGamma` are conversions of the colour itself (the sRGB curve once
+/// more, and undone), not a mode.
+pub fn office_color_mods(c: Rgb, mods: &[(ColorModKind, Option<f64>)]) -> Rgb {
+    mods.iter().fold(c, |c, m| match m.0 {
+        ColorModKind::Gamma => c.map(lin_to_srgb),
+        ColorModKind::InvGamma => c.map(srgb_to_lin),
+        ColorModKind::Inv => c.map(|v| lin_to_srgb(1.0 - srgb_to_lin(v))),
+        _ => apply_color_mods(c, std::slice::from_ref(m)),
+    })
+}
+
+/// The opacity `a:alpha`, `a:alphaMod` and `a:alphaOff` leave, applied in order from 1 (`mods`: the local names and the
+/// values in 1/100000); `None` without any of them.
+pub fn office_alpha<'a>(mods: impl IntoIterator<Item = (&'a str, f64)>) -> Option<f64> {
+    let mut alpha = None;
+    for (name, raw) in mods {
+        let (now, v) = (alpha.unwrap_or(1.0), raw / 100_000.0);
+        let next = match name {
+            "alpha" => v,
+            "alphaMod" => now * v,
+            "alphaOff" => now + v,
+            _ => continue,
+        };
+        if next.is_finite() {
+            alpha = Some(clamp01(next));
+        }
+    }
+    alpha
+}
+
 /// Applies the modifiers in order; `raw` is the value in 1/100000 as read (`None` = absent). A
 /// valued modifier whose `raw` is absent or not finite has no effect; `gamma`, `invGamma`,
 /// `comp`, `inv` and `gray` always apply.
@@ -168,6 +239,9 @@ pub fn apply_color_mods(c: Rgb, mods: &[(ColorModKind, Option<f64>)]) -> Rgb {
             ColorModKind::HueMod => hsl(c, |h, s, l| [h * val, s, l]),
             ColorModKind::HueOff => hsl(c, |h, s, l| [h + raw / 21_600_000.0, s, l]),
             ColorModKind::Hue => hsl(c, |_, s, l| [raw / 21_600_000.0, s, l]),
+            ColorModKind::Channel(i) => channel(c, i, |_| val),
+            ColorModKind::ChannelMod(i) => channel(c, i, |v| v * val),
+            ColorModKind::ChannelOff(i) => channel(c, i, |v| v + val),
             _ => c,
         };
     }
