@@ -38,12 +38,19 @@ pub struct FormulaVars {
     pub h: f64,
     pub r: f64,
     pub dollar: Option<f64>,
+    /// the attribute being animated and the value it has: what its name without `#` stands for
+    pub now: Option<(&'static str, f64)>,
 }
 
 impl FormulaVars {
     /// `vars[name] ?? vars[name.toLowerCase()] ?? NaN` over the keys `#ppt_x`… `ppt_x`… and `$`.
     fn get(&self, name: &str) -> f64 {
         let key = name.to_ascii_lowercase();
+        if let Some((attr, v)) = self.now
+            && key == attr
+        {
+            return v;
+        }
         match key.as_str() {
             "#ppt_x" | "ppt_x" => self.x,
             "#ppt_y" | "ppt_y" => self.y,

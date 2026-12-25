@@ -142,7 +142,7 @@ fn run_md(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
                     txt.push_unit(0x20);
                 }
                 for r in &np.runs {
-                    txt.push_units(r.text.units());
+                    txt.push_units(if ctx.ts_losses { &r.text } else { r.seen_text() }.units());
                 }
             }
         }
@@ -156,8 +156,9 @@ fn run_md(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
     if !ctx.ts_losses && ext.is_some_and(|e| e.textbox.is_some() || e.group.is_some()) {
         return drawing_md(run, ctx);
     }
-    let mut escaped = Vec::with_capacity(run.text.len());
-    escape_md_into(&mut escaped, run.text.units());
+    let text = if ctx.ts_losses { &run.text } else { run.seen_text() };
+    let mut escaped = Vec::with_capacity(text.len());
+    escape_md_into(&mut escaped, text.units());
     let mut t = emphasize(&escaped, &run.props);
     if let Some(link) = run.props.link.as_deref().filter(|l| !l.is_empty()) {
         let mut linked = U16Buf::new();

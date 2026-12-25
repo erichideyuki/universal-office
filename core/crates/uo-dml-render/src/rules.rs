@@ -57,6 +57,11 @@ pub struct SlidesRules {
     /// (`uo-dml-render.md` "The text body as PowerPoint lays it out": anchors, columns, vertical text, `upright`, numbering,
     /// alignment, line spacing under an autofit, underlines, highlights, the placeholders a slide matches).
     pub ts_text: bool,
+    /// Animations as the 0.9.2 TS timed them: accel/decel as two parabolas, no bounce, no after-effects (`p:subTnLst`), a repeat
+    /// until the next click not counted in the waits between clicks, a colour by HSL turned the short way. PowerPoint was
+    /// measured on its films (`core/tests/corpus/playback`; `uo-pptx.md` "Playback measured on the films"). Copied into the
+    /// slide's `TimeArena::ts` when the slide is read.
+    pub ts_timing: bool,
     /// The chart engine's switches.
     pub charts: ChartRules,
 }
@@ -78,6 +83,7 @@ impl SlidesRules {
             ts_no_bidi: true,
             ts_symbol_unicode: true,
             ts_text: true,
+            ts_timing: true,
             charts: ChartRules::ts_strict(),
         }
     }

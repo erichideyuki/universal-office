@@ -14,7 +14,7 @@ use uo_jsnum::math;
 
 use crate::media::{media_commands, play_from_prefix_arg};
 use crate::timing::{AnimStep, EffectTiming, TimingModel, TransitionInfo};
-use crate::timing_eval::STEP_PENDING;
+use crate::timing_eval::{STEP_PENDING, after_at};
 
 /// Options of [`build_playback_timeline`] (`PlaybackOptions`).
 #[derive(Clone, Copy, PartialEq, Debug, Default)]
@@ -39,6 +39,8 @@ pub struct PlacedEffect {
     pub step: i32,
     /// Forced end (same base as `t0`): "until next click" ends when the next step fires (or at the end of the slide).
     pub end_at: Option<f64>,
+    /// When its after-effect dims or hides the target (same base as `t0`).
+    pub after_at: Option<f64>,
 }
 
 /// A slide of the timeline (`PlaybackSlide`). The effects' `NodeId`s resolve in `model.nodes`.
@@ -108,8 +110,15 @@ pub fn place_slide_effects(model: &TimingModel, step_start_ms: &[Option<f64>], e
         // "until next click": ends when the next step begins (else at the end of the slide)
         let next = if si + 1 < steps.len() { start_of(si + 1) } else { end_ms };
         let start = start_of(si);
-        for e in &st.effects {
-            let mut pe = PlacedEffect { fx: e.clone(), t0: start + e.start_ms, step: i32::try_from(si).unwrap_or(i32::MAX), end_at: None };
+        for (i, e) in st.effects.iter().enumerate() {
+            let mut pe = PlacedEffect {
+                fx: e.clone(),
+                t0: start + e.start_ms,
+                step: i32::try_from(si).unwrap_or(i32::MAX),
+                end_at: None,
+                after_at: None,
+            };
+            pe.after_at = after_at(&model.nodes, st, i, next - start).map(|at| start + at);
             if e.end_on_next == Some(true) {
                 pe.end_at = Some(next);
             }
@@ -131,11 +140,11 @@ pub fn place_slide_effects(model: &TimingModel, step_start_ms: &[Option<f64>], e
         }
         let at = play.at_ms + (if tick > 0.0 { 2.0 * tick } else { 0.0 }) + media_ms / clock_scale;
         for e in &bt.effects {
-            effects.push(PlacedEffect { fx: e.clone(), t0: at + e.start_ms, step: -1, end_at: None });
+            effects.push(PlacedEffect { fx: e.clone(), t0: at + e.start_ms, step: -1, end_at: None, after_at: None });
         }
     }
     for e in &model.interactive {
-        effects.push(PlacedEffect { fx: e.clone(), t0: INTERACTIVE_PENDING + e.start_ms, step: -2, end_at: None });
+        effects.push(PlacedEffect { fx: e.clone(), t0: INTERACTIVE_PENDING + e.start_ms, step: -2, end_at: None, after_at: None });
     }
     effects
 }
@@ -180,14 +189,19 @@ pub fn build_playback_timeline(models: &[Option<Arc<TimingModel>>], opts: &Playb
         {
             transition_ms = math::ceil((transition_ms * f) / 1000.0 - 0.5) * tick;
         }
-        // export: the 1st video frame is always BLACK — a 1st slide with a hard cut enters 1 tick later
-        if slides.is_empty() && tick > 0.0 && tr.is_some_and(|t| &*t.kind == "cut") && transition_ms == 0.0 {
+        // export: the 1st video frame is always BLACK — a 1st slide with a hard cut enters 1 tick later, and its animations wait 1 tick less
+        let first_cut = slides.is_empty() && tick > 0.0 && tr.is_some_and(|t| &*t.kind == "cut") && transition_ms == 0.0;
+        if first_cut {
             transition_ms = tick;
         }
         let start_ms = cursor;
         // a 1st slide without a transition starts straight; else the animations wait 2 ticks
         let has_phase = !slides.is_empty() || tr.is_some_and(|t| &*t.kind != "none");
-        let anim_start_ms = start_ms + transition_ms + if has_phase { 2.0 * tick } else { 0.0 };
+        let mut anim_start_ms = start_ms + transition_ms + if has_phase { 2.0 * tick } else { 0.0 };
+        if first_cut && !model.nodes.ts {
+            // the black frame is one of the two (measured on the films of the probes)
+            anim_start_ms -= tick;
+        }
         let d = match tr.and_then(|t| t.adv_tm_ms) {
             Some(a) if use_timings => a,
             _ => default_ms,

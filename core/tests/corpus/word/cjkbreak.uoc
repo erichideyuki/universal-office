@@ -1,0 +1,1588 @@
+uo-corpus 1
+
+=== c11
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml < @[Content_Types].xml-9
+@@ 5 1
+--- _rels/.rels = @.rels-2
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">#00 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@+ 8 3
+<w:t xml:space="preserve">こんにちは世界。これは日本語のフォントをテストする段落です。</w:t>
+</w:r>
+</w:p>
+@+ 4 7
+<w:t xml:space="preserve">#01 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Calibri"/>
+@+ 16 7
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="720" w:right="1134" w:bottom="720" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/_rels/document.xml.rels < @document.xml.rels-12
+@@ 4 1
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+--- word/styles.xml < @styles.xml-32
+@@ 2 1
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+@@ 6 1
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/>
+@@ 17 1
+</w:docDefaults>
+@@ 21 41
+</w:style>
+--- word/settings.xml < @settings.xml-7
+@@ 1 2
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+@@ 4 1
+--- !office
+look
+page 595.32 841.92
+l 47.16 56.64 226.85 12 #00Japanese(TimesNewRoman):
+l 61.92 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 82.56 = 226.85 = #01Japanese(TimesNewRoman):
+l 97.34 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+
+=== c12
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = c11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = c11
+--- word/settings.xml < c11
+@@ 5 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="12"/>
+--- !office = c11
+
+=== c14
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = c11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = c11
+--- word/settings.xml < c12
+@@ 5 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="14"/>
+--- !office < c11
+@@ 5 2
+l 83.4 = 528.87 = #01Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 99.02 = 108.06 = 段落です。
+
+=== d12-Arial
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml < c11
+@@ 15 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+@@ 34 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho"/>
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < c11
+@@ 6 0
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="Arial" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office = c11
+
+=== d12-Arial_Unicode_MS
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = d12-Arial
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-Arial
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="Arial Unicode MS" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office = c11
+
+=== d12-Calibri
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = d12-Arial
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-Arial_Unicode_MS
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="Calibri" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office = c11
+
+=== d12-MS_PGothic
+@ needs-font MS Mincho, MS PGothic
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = d12-Arial
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-Calibri
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="MS PGothic" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office
+look
+page 595.32 841.92
+l 48.12 56.64 532.49 12 #00Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする段落で
+l 63.72 = 72.61 = す。
+l 85.22 = 528.87 = #01Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 100.82 = 108.06 = 段落です。
+
+=== d12-Malgun_Gothic
+@ needs-font MS Mincho, Malgun Gothic
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = d12-Arial
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-MS_PGothic
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="Malgun Gothic" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office
+look
+page 595.32 841.92
+l 51.48 56.64 528.61 12 #00Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 72.24 = 108.32 = 段落です。
+l 95.66 = 528.87 = #01Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 111.26 = 108.06 = 段落です。
+
+=== d12-NoSuchFont_Xyz
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = d12-Arial
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-Malgun_Gothic
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="NoSuchFont Xyz" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office = c11
+
+=== d12-SimSun
+@ needs-font MS Mincho, SimSun
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = d12-Arial
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-NoSuchFont_Xyz
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="SimSun" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office < d12-MS_PGothic
+@@ 3 2
+l 48.12 56.64 528.49 12 #00Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 63.72 = 108.9 = 段落です。
+
+=== d12-Times_New_Roman
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = d12-Arial
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-SimSun
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office = c11
+
+=== d12-Yu_Gothic
+@ needs-font MS Mincho, Yu Gothic
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = d12-Arial
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-Times_New_Roman
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="Yu Gothic" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c12
+--- !office
+look
+page 595.32 841.92
+l 50.16 56.64 528.67 12 #00Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 70.2 = 108.56 = 段落です。
+l 94.22 = 528.87 = #01Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 109.82 = 108.06 = 段落です。
+
+=== def-cal
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml < d12-Arial
+@@ 24 0
+<w:pPr>
+<w:pStyle w:val="EaStyle"/>
+</w:pPr>
+@@ 34 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-Yu_Gothic
+@@ 6 1
+<w:rFonts w:ascii="Calibri" w:eastAsia="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 21 0
+</w:style>
+<w:style w:type="paragraph" w:styleId="EaStyle">
+<w:name w:val="Ea Style"/>
+<w:basedOn w:val="Normal"/>
+<w:rPr>
+<w:rFonts w:eastAsia="Times New Roman"/>
+</w:rPr>
+--- word/settings.xml < c14
+@@ 5 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
+--- !office
+look
+page 595.32 841.92
+l 48.12 56.64 528.87 12 #00Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 63.72 = 108.06 = 段落です。
+l 84.26 = 226.85 = #01Japanese(TimesNewRoman):
+l 99.02 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+
+=== def-en
+@ needs-font Batang, MS Mincho, Malgun Gothic, Microsoft JhengHei
+@ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml < d12-Arial
+@@ 15 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman" w:hint="eastAsia"/>
+@@ 34 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@+ 16 14
+<w:t xml:space="preserve">#02 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman" w:hint="eastAsia"/>
+@+ 17 13
+<w:t xml:space="preserve">#03 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@+ 17 13
+<w:t xml:space="preserve">#04 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri" w:hint="eastAsia"/>
+@+ 16 14
+<w:t xml:space="preserve">#05 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@+ 16 14
+<w:t xml:space="preserve">#06 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri" w:hint="eastAsia"/>
+@+ 17 13
+<w:t xml:space="preserve">#07 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@+ 17 13
+<w:t xml:space="preserve">#08 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:hint="eastAsia"/>
+@+ 16 14
+<w:t xml:space="preserve">#09 Japanese (Times New Roman): </w:t>
+@+ 12 18
+<w:t xml:space="preserve">#10 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:hint="eastAsia"/>
+@+ 17 13
+<w:t xml:space="preserve">#11 Japanese (Times New Roman): </w:t>
+@+ 12 4
+@+ 17 13
+<w:t xml:space="preserve">#12 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho" w:hint="eastAsia"/>
+@+ 16 14
+<w:t xml:space="preserve">#13 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+@+ 16 14
+<w:t xml:space="preserve">#14 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho" w:hint="eastAsia"/>
+@+ 17 13
+<w:t xml:space="preserve">#15 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+@+ 17 13
+<w:t xml:space="preserve">#16 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho" w:hint="eastAsia"/>
+@+ 16 14
+<w:t xml:space="preserve">#17 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+@@ 40 0
+@+ 21 9
+<w:t xml:space="preserve">#18 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho" w:hint="eastAsia"/>
+@+ 17 13
+<w:t xml:space="preserve">#19 Japanese (Times New Roman): </w:t>
+@+ 31 4
+@+ 17 13
+<w:t xml:space="preserve">#20 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#21 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#22 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#23 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#24 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#25 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#26 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#27 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#28 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#29 Japanese (Times New Roman): </w:t>
+@+ 12 4
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#30 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#31 Japanese (Times New Roman): </w:t>
+@+ 12 4
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#32 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#33 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#34 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#35 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#36 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#37 Japanese (Times New Roman): </w:t>
+@+ 31 4
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#38 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#39 Japanese (Times New Roman): </w:t>
+@+ 31 4
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#40 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#41 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#42 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#43 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#44 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#45 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#46 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#47 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#48 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#49 Japanese (Times New Roman): </w:t>
+@+ 12 4
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#50 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#51 Japanese (Times New Roman): </w:t>
+@+ 12 4
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#52 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#53 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#54 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#55 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#56 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho" w:hint="eastAsia"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#57 Japanese (Times New Roman): </w:t>
+@+ 31 4
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#58 Japanese (Times New Roman): </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho" w:hint="eastAsia"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#59 Japanese (Times New Roman): </w:t>
+@+ 31 4
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#60 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@+ 35 4
+<w:t xml:space="preserve">こんにちは世界。これは日本語のフォントをテストする段落です。こんにちは世界。これは日本語のフォントをテストする段落です。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#61 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+@+ 35 4
+<w:t xml:space="preserve">こんにちは世界。これは日本語のフォントをテストする段落です。こんにちは世界。これは日本語のフォントをテストする段落です。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#62 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@+ 35 4
+<w:t xml:space="preserve">こんにちは世界。これは日本語のフォントをテストする段落です。こんにちは世界。これは日本語のフォントをテストする段落です。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#63 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#64 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#65 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@+ 36 3
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落。你好，世界。这是一个用于测试简体中文字体的段落。</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#66 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#67 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="MS Mincho" w:hAnsi="MS Mincho" w:eastAsia="MS Mincho" w:cs="MS Mincho"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#68 </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+<w:lang w:val="en-US" w:eastAsia="ko-KR"/>
+@+ 36 3
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < d12-Yu_Gothic
+@@ 6 1
+<w:rFonts w:asciiTheme="minorHAnsi" w:eastAsiaTheme="minorHAnsi" w:hAnsiTheme="minorHAnsi" w:cstheme="minorBidi"/>
+--- word/settings.xml = def-cal
+--- !office
+look
+page 595.32 841.92
+l 47.16 56.64 226.85 12 #00Japanese(TimesNewRoman):
+l 61.92 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 82.56 = 226.85 = #01Japanese(TimesNewRoman):
+l 97.34 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 117.86 = 226.85 = #02Japanese(TimesNewRoman):
+l 132.62 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 153.26 = 226.85 = #03Japanese(TimesNewRoman):
+l 168.02 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 189.5 = 528.87 = #04Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 205.1 = 108.06 = 段落です。
+l 226.7 = 528.87 = #05Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 242.3 = 108.06 = 段落です。
+l 263.81 = 528.87 = #06Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 279.41 = 108.06 = 段落です。
+l 301.01 = 528.87 = #07Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 316.61 = 108.06 = 段落です。
+l 338.09 = 528.87 = #08Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 353.69 = 108.06 = 段落です。
+l 375.17 = 528.87 = #09Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 390.77 = 108.06 = 段落です。
+l 412.37 = 528.87 = #10Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 427.97 = 108.06 = 段落です。
+l 449.47 = 528.87 = #11Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 465.07 = 108.06 = 段落です。
+l 486.55 = 528.87 = #12Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 502.15 = 108.06 = 段落です。
+l 523.75 = 528.87 = #13Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 539.35 = 108.06 = 段落です。
+l 560.83 = 528.87 = #14Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 576.43 = 108.06 = 段落です。
+l 598.03 = 528.87 = #15Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 613.63 = 108.06 = 段落です。
+l 635.14 = 528.87 = #16Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 650.74 = 108.06 = 段落です。
+l 672.22 = 528.87 = #17Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 687.82 = 108.06 = 段落です。
+l 709.42 = 528.87 = #18Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 725.02 = 108.06 = 段落です。
+l 746.5 = 528.87 = #19Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 762.1 = 108.06 = 段落です。
+l 785.74 = 511.19 = #20Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+page 595.32 841.92
+l 50.16 = = = #21Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 76.2 = = = #22Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 102.38 = = = #23Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 129.62 = 510.37 = #24Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 156.86 = = = #25Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 184.1 = = = #26Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 211.34 = = = #27Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 238.58 = = = #28Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 265.85 = = = #29Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 293.09 = = = #30Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 320.33 = = = #31Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 347.57 = = = #32Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 374.81 = = = #33Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 402.05 = = = #34Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 429.29 = = = #35Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 456.55 = = = #36Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 483.91 = = = #37Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 511.15 = = = #38Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 538.39 = = = #39Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落。
+l 562.39 = 503.37 = #40Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 577.99 = 118.81 = 단락입니다.
+l 599.59 = 503.37 = #41Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 615.19 = 118.81 = 단락입니다.
+l 636.82 = 503.37 = #42Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 652.42 = 118.81 = 단락입니다.
+l 674.02 = 503.37 = #43Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 689.62 = 118.81 = 단락입니다.
+l 714.58 = 501.9 = #44Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 735.34 = 118.81 = 단락입니다.
+l 762.1 = 501.9 = #45Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 782.86 = 118.81 = 단락입니다.
+page 595.32 841.92
+l 51.48 = 501.9 = #46Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 72.24 = 118.81 = 단락입니다.
+l 99.02 = 501.9 = #47Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 119.78 = 118.81 = 단락입니다.
+l 146.54 = 503.22 = #48Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 167.3 = 118.81 = 단락입니다.
+l 194.06 = 503.22 = #49Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 214.82 = 118.81 = 단락입니다.
+l 241.58 = 503.22 = #50Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 262.37 = 118.81 = 단락입니다.
+l 289.01 = 503.22 = #51Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 309.77 = 118.81 = 단락입니다.
+l 336.53 = 524.22 = #52Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 357.29 = 118.87 = 단락입니다.
+l 384.05 = 524.22 = #53Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 404.81 = 118.87 = 단락입니다.
+l 431.57 = 524.22 = #54Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 452.35 = 118.87 = 단락입니다.
+l 479.11 = 524.22 = #55Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 499.87 = 118.87 = 단락입니다.
+l 526.63 = 503.22 = #56Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 547.39 = 118.81 = 단락입니다.
+l 574.15 = 503.22 = #57Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 594.91 = 118.81 = 단락입니다.
+l 621.7 = 503.22 = #58Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 642.46 = 118.81 = 단락입니다.
+l 669.22 = 503.22 = #59Japanese(TimesNewRoman):안녕하세요,세계.이것은한국어글꼴을테스트하는
+l 689.98 = 118.81 = 단락입니다.
+l 712.42 = 74.21 = #60
+l 727.06 = 536.17 = こんにちは世界。これは日本語のフォントをテストする段落です。こんにちは世界。これ
+l 742.66 = 288.06 = は日本語のフォントをテストする段落です。
+l 764.26 = 525.08 = #61こんにちは世界。これは日本語のフォントをテストする段落です。こんにちは世界。
+l 779.86 = 312.06 = これは日本語のフォントをテストする段落です。
+page 595.32 841.92
+l 48.12 = 525.08 = #62こんにちは世界。これは日本語のフォントをテストする段落です。こんにちは世界。
+l 63.72 = 312.06 = これは日本語のフォントをテストする段落です。
+l 84.26 = 73.64 = #63
+l 101.06 = 536.14 = 你好，世界。这是一个用于测试简体中文字体的段落。你好，世界。这是一个用于测试简体
+l 119.18 = 144.06 = 中文字体的段落。
+l 143.9 = 533.09 = #64你好，世界。这是一个用于测试简体中文字体的段落。你好，世界。这是一个用于测试
+l 165.14 = 168.08 = 简体中文字体的段落。
+l 191.9 = 533.09 = #65你好，世界。这是一个用于测试简体中文字体的段落。你好，世界。这是一个用于测试
+l 213.14 = 168.08 = 简体中文字体的段落。
+l 236.66 = 508.89 = #66안녕하세요,세계.이것은한국어글꼴을테스트하는단락입니다.안녕하세요,세계.
+l 252.26 = 298.84 = 이것은한국어글꼴을테스트하는단락입니다.
+l 277.25 = 506.03 = #67안녕하세요,세계.이것은한국어글꼴을테스트하는단락입니다.안녕하세요,
+l 298.01 = 346.92 = 세계.이것은한국어글꼴을테스트하는단락입니다.
+l 324.77 = 506.97 = #68안녕하세요,세계.이것은한국어글꼴을테스트하는단락입니다.안녕하세요,세계.
+l 345.53 = 297.76 = 이것은한국어글꼴을테스트하는단락입니다.
+
+=== def-ja
+@ needs-font Batang, MS Mincho, Malgun Gothic, Microsoft JhengHei
+@ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = def-en
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < def-en
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="ja-JP" w:bidi="ar-SA"/>
+--- word/settings.xml = def-cal
+--- !office = def-en
+
+=== def-tnr
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml < def-cal
+@@ 24 0
+@+ 27 10
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Calibri"/>
+@+ 16 8
+@@ 33 1
+<w:t xml:space="preserve">#02 Japanese (Times New Roman): </w:t>
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < def-cal
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 26 1
+<w:rFonts w:eastAsia="Calibri"/>
+--- word/settings.xml = def-cal
+--- !office < c14
+@@ 7 0
+l 120.62 = 528.87 = #02Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 136.22 = 108.06 = 段落です。
+
+=== ea-doc-11
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml < c11
+@@ 15 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho"/>
+@@ 35 0
+@+ 16 14
+<w:t xml:space="preserve">#02 Japanese (Times New Roman): </w:t>
+@+ 12 18
+<w:t xml:space="preserve">#03 Japanese (Times New Roman): </w:t>
+</w:r>
+@+ 24 3
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < def-ja
+@@ 6 1
+<w:rFonts w:ascii="Times New Roman" w:eastAsia="MS Mincho" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = c11
+--- !office
+look
+page 595.32 841.92
+l 48.12 56.64 528.87 12 #00Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 63.72 = 108.06 = 段落です。
+l 85.22 = 528.87 = #01Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 100.82 = 108.06 = 段落です。
+l 121.46 = 226.85 = #02Japanese(TimesNewRoman):
+l 136.22 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 157.7 = 528.87 = #03Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 173.3 = 108.06 = 段落です。
+
+=== ea-doc-12
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = ea-doc-11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = ea-doc-11
+--- word/settings.xml = c12
+--- !office = ea-doc-11
+
+=== ea-font-11
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = ea-doc-11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < ea-doc-11
+@@ 9 1
+<w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="ar-SA"/>
+--- word/settings.xml = c11
+--- !office = ea-doc-11
+
+=== ea-font-12
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = ea-doc-11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = ea-font-11
+--- word/settings.xml = c12
+--- !office = ea-doc-11
+
+=== ea-lang-11
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = ea-doc-11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml < ea-doc-11
+@@ 6 1
+--- word/settings.xml = c11
+--- !office < def-en
+@@ 11 115
+
+=== ea-lang-12
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = ea-doc-11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = ea-lang-11
+--- word/settings.xml = c12
+--- !office = ea-lang-11
+
+=== ea-tfl-11
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = ea-doc-11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = c11
+--- word/settings.xml < c11
+@@ 3 0
+<w:themeFontLang w:val="en-US" w:eastAsia="ja-JP"/>
+--- !office = ea-lang-11
+
+=== ea-tfl-12
+@ needs-font MS Mincho
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = ea-doc-11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = c11
+--- word/settings.xml < c12
+@@ 3 0
+<w:themeFontLang w:val="en-US" w:eastAsia="ja-JP"/>
+--- !office = ea-lang-11
+
+=== f-en
+@ needs-font Aptos, Arial Narrow, Batang, Book Antiqua, Candara, Century Gothic, Constantia, Garamond, Georgia, MS Mincho, Malgun Gothic, Microsoft JhengHei, Palatino Linotype, Segoe UI, Tahoma, Trebuchet MS, Verdana
+@ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml < def-en
+@@ 15 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 34 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>
+@@ 53 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 71 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 89 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="Segoe UI" w:cs="Segoe UI"/>
+@@ 108 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+@@ 127 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:eastAsia="Courier New" w:cs="Courier New"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 145 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:eastAsia="Verdana" w:cs="Verdana"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 163 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Tahoma" w:cs="Tahoma"/>
+@@ 182 1
+<w:rFonts w:ascii="Garamond" w:hAnsi="Garamond" w:eastAsia="Garamond" w:cs="Garamond"/>
+@@ 201 1
+<w:rFonts w:ascii="Book Antiqua" w:hAnsi="Book Antiqua" w:eastAsia="Book Antiqua" w:cs="Book Antiqua"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 219 1
+<w:rFonts w:ascii="Century Gothic" w:hAnsi="Century Gothic" w:eastAsia="Century Gothic" w:cs="Century Gothic"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 237 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+@@ 256 1
+<w:rFonts w:ascii="Liberation Serif" w:hAnsi="Liberation Serif" w:eastAsia="Liberation Serif" w:cs="Liberation Serif"/>
+@@ 275 1
+<w:rFonts w:ascii="NoSuchFont Xyz" w:hAnsi="NoSuchFont Xyz" w:eastAsia="NoSuchFont Xyz" w:cs="NoSuchFont Xyz"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 293 1
+<w:rFonts w:ascii="Candara" w:hAnsi="Candara" w:eastAsia="Candara" w:cs="Candara"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 311 1
+<w:rFonts w:ascii="Constantia" w:hAnsi="Constantia" w:eastAsia="Constantia" w:cs="Constantia"/>
+@@ 330 1
+<w:rFonts w:ascii="Arial Narrow" w:hAnsi="Arial Narrow" w:eastAsia="Arial Narrow" w:cs="Arial Narrow"/>
+@@ 349 1
+<w:rFonts w:ascii="Palatino Linotype" w:hAnsi="Palatino Linotype" w:eastAsia="Palatino Linotype" w:cs="Palatino Linotype"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 367 1
+<w:rFonts w:ascii="Trebuchet MS" w:hAnsi="Trebuchet MS" w:eastAsia="Trebuchet MS" w:cs="Trebuchet MS"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 385 2
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Times New Roman"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 390 1
+<w:t xml:space="preserve">こんにちは世界。これは日本語のフォントをテストする段落です。</w:t>
+@@ 404 2
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Calibri"/>
+<w:lang w:val="en-US" w:eastAsia="ja-JP"/>
+@@ 409 1
+<w:t xml:space="preserve">こんにちは世界。これは日本語のフォントをテストする段落です。</w:t>
+@@ 423 1
+@+ 1182 2
+@@ 427 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 441 1
+@+ 1220 2
+@@ 445 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 459 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/>
+@@ 464 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 478 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:eastAsia="Cambria" w:cs="Cambria"/>
+@@ 483 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 497 1
+<w:rFonts w:ascii="Segoe UI" w:hAnsi="Segoe UI" w:eastAsia="Segoe UI" w:cs="Segoe UI"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 501 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 515 1
+<w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:eastAsia="Georgia" w:cs="Georgia"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 519 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 533 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:eastAsia="Courier New" w:cs="Courier New"/>
+@@ 538 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 552 1
+<w:rFonts w:ascii="Verdana" w:hAnsi="Verdana" w:eastAsia="Verdana" w:cs="Verdana"/>
+@@ 557 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 571 1
+<w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma" w:eastAsia="Tahoma" w:cs="Tahoma"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 575 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 589 1
+<w:rFonts w:ascii="Garamond" w:hAnsi="Garamond" w:eastAsia="Garamond" w:cs="Garamond"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 593 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 607 1
+<w:rFonts w:ascii="Book Antiqua" w:hAnsi="Book Antiqua" w:eastAsia="Book Antiqua" w:cs="Book Antiqua"/>
+@@ 612 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 626 1
+<w:rFonts w:ascii="Century Gothic" w:hAnsi="Century Gothic" w:eastAsia="Century Gothic" w:cs="Century Gothic"/>
+@@ 631 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 645 1
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Aptos"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 649 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 663 1
+<w:rFonts w:ascii="Liberation Serif" w:hAnsi="Liberation Serif" w:eastAsia="Liberation Serif" w:cs="Liberation Serif"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 667 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 681 1
+<w:rFonts w:ascii="NoSuchFont Xyz" w:hAnsi="NoSuchFont Xyz" w:eastAsia="NoSuchFont Xyz" w:cs="NoSuchFont Xyz"/>
+@@ 686 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 700 1
+<w:rFonts w:ascii="Candara" w:hAnsi="Candara" w:eastAsia="Candara" w:cs="Candara"/>
+@@ 705 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 719 1
+<w:rFonts w:ascii="Constantia" w:hAnsi="Constantia" w:eastAsia="Constantia" w:cs="Constantia"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 723 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 737 1
+<w:rFonts w:ascii="Arial Narrow" w:hAnsi="Arial Narrow" w:eastAsia="Arial Narrow" w:cs="Arial Narrow"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 741 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 755 2
+<w:rFonts w:ascii="Palatino Linotype" w:hAnsi="Palatino Linotype" w:eastAsia="Palatino Linotype" w:cs="Palatino Linotype"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 760 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 774 2
+<w:rFonts w:ascii="Trebuchet MS" w:hAnsi="Trebuchet MS" w:eastAsia="Trebuchet MS" w:cs="Trebuchet MS"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 779 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 793 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Times New Roman"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 797 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 811 20
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Calibri"/>
+<w:lang w:val="en-US" w:eastAsia="zh-CN"/>
+@@ 834 1
+<w:t xml:space="preserve">你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。</w:t>
+@@ 844 1
+<w:t xml:space="preserve">#44 </w:t>
+@@ 848 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+@@ 853 19
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@@ 881 1
+<w:t xml:space="preserve">#45 </w:t>
+@@ 886 18
+@@ 908 204
+<w:t xml:space="preserve">안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.안녕하세요, 세계. 이것은 한국어 글꼴을 테스트하는 단락입니다.</w:t>
+@@ 1121 1
+<w:t xml:space="preserve">#46 </w:t>
+@@ 1130 20
+<w:t xml:space="preserve">こんにちは 世界。これは 日本語の フォントを テストする 段落です。こんにちは 世界。これは 日本語の フォントを テストする 段落です。</w:t>
+@@ 1159 1
+<w:t xml:space="preserve">#47 </w:t>
+@@ 1168 58
+<w:t xml:space="preserve">こんにちは 世界。これは 日本語の フォントを テストする 段落です。こんにちは 世界。これは 日本語の フォントを テストする 段落です。</w:t>
+@@ 1235 1
+<w:t xml:space="preserve">#48 </w:t>
+@@ 1244 20
+<w:t xml:space="preserve">안녕하세요세계이것은한국어글꼴을테스트하는단락입니다안녕하세요세계이것은한국어글꼴을테스트하는단락입니다</w:t>
+@@ 1273 1
+<w:t xml:space="preserve">#49 </w:t>
+@@ 1282 1
+<w:t xml:space="preserve">안녕하세요세계이것은한국어글꼴을테스트하는단락입니다안녕하세요세계이것은한국어글꼴을테스트하는단락입니다</w:t>
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = def-en
+--- word/settings.xml = def-cal
+--- !office
+look
+page 595.32 841.92
+l 47.16 56.64 226.85 12 #00Japanese(TimesNewRoman):
+l 61.92 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 83.4 = 528.87 = #01Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 99.02 = 108.06 = 段落です。
+l 120.62 = 528.87 = #02Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 136.22 = 108.06 = 段落です。
+l 157.7 = 528.87 = #03Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 173.3 = 108.06 = 段落です。
+l 194.78 = 528.87 = #04Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 210.38 = 108.06 = 段落です。
+l 231.98 = 528.87 = #05Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 247.58 = 108.06 = 段落です。
+l 269.09 = 528.87 = #06Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 284.69 = 108.06 = 段落です。
+l 306.29 = 528.87 = #07Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 321.89 = 108.06 = 段落です。
+l 343.37 = 528.87 = #08Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 358.97 = 108.06 = 段落です。
+l 380.45 = 528.87 = #09Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 396.05 = 108.06 = 段落です。
+l 417.65 = 528.87 = #10Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 433.25 = 108.06 = 段落です。
+l 454.75 = 528.87 = #11Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 470.35 = 108.06 = 段落です。
+l 491.83 = 528.87 = #12Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 507.43 = 108.06 = 段落です。
+l 529.03 = 528.87 = #13Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 544.63 = 108.06 = 段落です。
+l 566.11 = 528.87 = #14Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 581.71 = 108.06 = 段落です。
+l 603.31 = 528.87 = #15Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 618.94 = 108.06 = 段落です。
+l 640.42 = 528.87 = #16Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 656.02 = 108.06 = 段落です。
+l 677.5 = 528.87 = #17Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 693.1 = 108.06 = 段落です。
+l 714.7 = 528.87 = #18Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 730.3 = 108.06 = 段落です。
+l 751.78 = 528.87 = #19Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 767.38 = 108.06 = 段落です。
+page 595.32 841.92
+l 47.16 = 226.85 = #20Japanese(TimesNewRoman):
+l 61.92 = 409.09 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 83.4 = 528.87 = #21Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 99.02 = 108.06 = 段落です。
+l 119.66 = 226.85 = #22Japanese(TimesNewRoman):
+l 136.46 = 432.92 = 你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。
+l 163.7 = 530.67 = #23Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 184.94 = 132.08 = 多加几个汉字。
+l 211.7 = 530.67 = #24Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 232.94 = 132.08 = 多加几个汉字。
+l 259.7 = 530.67 = #25Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 280.97 = 132.08 = 多加几个汉字。
+l 307.73 = 530.67 = #26Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 328.97 = 132.08 = 多加几个汉字。
+l 355.73 = 530.67 = #27Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 376.97 = 132.08 = 多加几个汉字。
+l 403.73 = 530.67 = #28Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 424.97 = 132.08 = 多加几个汉字。
+l 451.75 = 530.67 = #29Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 472.99 = 132.08 = 多加几个汉字。
+l 499.75 = 530.67 = #30Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 520.99 = 132.08 = 多加几个汉字。
+l 547.75 = 530.67 = #31Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 568.99 = 132.08 = 多加几个汉字。
+l 595.75 = 530.67 = #32Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 616.99 = 132.08 = 多加几个汉字。
+l 643.78 = 530.67 = #33Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 665.02 = 132.08 = 多加几个汉字。
+l 691.78 = 530.67 = #34Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 713.02 = 132.08 = 多加几个汉字。
+l 739.78 = 530.67 = #35Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 761.02 = 132.08 = 多加几个汉字。
+page 595.32 841.92
+l 51.36 = 530.67 = #36Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 72.6 = 132.08 = 多加几个汉字。
+l 99.38 = 530.67 = #37Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 120.62 = 132.08 = 多加几个汉字。
+l 147.38 = 530.67 = #38Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 168.62 = 132.08 = 多加几个汉字。
+l 195.38 = 530.67 = #39Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 216.62 = 132.08 = 多加几个汉字。
+l 243.38 = 530.67 = #40Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 264.65 = 132.08 = 多加几个汉字。
+l 291.41 = 530.67 = #41Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 312.65 = 132.08 = 多加几个汉字。
+l 335.21 = 226.85 = #42Japanese(TimesNewRoman):
+l 353.21 = 435.92 = 你好，世界。这是一个用于测试简体中文字体的段落，再多加几个汉字。
+l 379.97 = 530.67 = #43Japanese(TimesNewRoman):你好，世界。这是一个用于测试简体中文字体的段落，再
+l 401.21 = 132.08 = 多加几个汉字。
+l 424.73 = 508.89 = #44안녕하세요,세계.이것은한국어글꼴을테스트하는단락입니다.안녕하세요,세계.
+l 440.35 = 298.84 = 이것은한국어글꼴을테스트하는단락입니다.
+l 465.31 = 506.97 = #45안녕하세요,세계.이것은한국어글꼴을테스트하는단락입니다.안녕하세요,세계.
+l 486.07 = 297.76 = 이것은한국어글꼴을테스트하는단락입니다.
+l 509.47 = 511.97 = #46こんにちは世界。これは日本語のフォントをテストする段落です。こんにちは
+l 525.07 = 360.11 = 世界。これは日本語のフォントをテストする段落です。
+l 546.55 = 525.82 = #47こんにちは世界。これは日本語のフォントをテストする段落です。こんにちは世
+l 562.15 = 347.03 = 界。これは日本語のフォントをテストする段落です。
+l 582.79 = 73.94 = #48
+l 597.55 = 536.1 = 안녕하세요세계이것은한국어글꼴을테스트하는단락입니다안녕하세요세계이것은한국어글
+l 613.15 = 200.32 = 꼴을테스트하는단락입니다
+l 633.82 = 74.12 = #49
+l 651.94 = 535.88 = 안녕하세요세계이것은한국어글꼴을테스트하는단락입니다안녕하세요세계이것은한국어글
+l 672.7 = 200.18 = 꼴을테스트하는단락입니다
+
+=== fonts
+@ needs-font Calibri Light, Cambria Math, Lucida Sans Unicode, MS Gothic, MS Mincho, Microsoft Sans Serif, SimSun, Sylfaen, Symbol, Wingdings
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml < f-en
+@@ 15 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times"/>
+@@ 34 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Arial Unicode MS"/>
+@@ 53 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Microsoft Sans Serif"/>
+@@ 72 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Lucida Sans Unicode"/>
+@@ 91 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Sylfaen"/>
+@@ 110 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Symbol"/>
+@@ 129 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Wingdings"/>
+@@ 148 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Courier"/>
+@@ 167 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Helvetica"/>
+@@ 186 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman Bold"/>
+@@ 205 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="times new roman"/>
+@@ 224 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="TimesNewRoman"/>
+@@ 243 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Calibri Light"/>
+@@ 262 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Cambria Math"/>
+@@ 281 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Gothic"/>
+@@ 300 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="SimSun"/>
+@@ 319 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman"/>
+@@ 338 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman"/>
+@@ 343 1
+<w:t xml:space="preserve">abcこんにちは世界。これは日本語のフォントをテストする段落です。</w:t>
+@@ 357 552
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman"/>
+@@ 913 39
+<w:t xml:space="preserve">こんにちは世界。これは日本語のフォントをabcdefghij klm</w:t>
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = c11
+--- word/settings.xml = def-cal
+--- !office
+look
+page 595.32 841.92
+l 48.12 56.64 528.87 12 #00Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 63.72 = 108.06 = 段落です。
+l 85.22 = 528.87 = #01Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 100.82 = 108.06 = 段落です。
+l 122.3 = 528.87 = #02Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 137.9 = 108.06 = 段落です。
+l 159.5 = 528.87 = #03Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 175.1 = 108.06 = 段落です。
+l 196.58 = 528.87 = #04Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 212.18 = 108.06 = 段落です。
+l 233.78 = 528.87 = #05Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 249.38 = 108.06 = 段落です。
+l 270.89 = 528.87 = #06Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 286.49 = 108.06 = 段落です。
+l 307.97 = 528.87 = #07Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 323.57 = 108.06 = 段落です。
+l 345.17 = 528.87 = #08Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 360.77 = 108.06 = 段落です。
+l 382.25 = 528.87 = #09Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 397.85 = 108.06 = 段落です。
+l 418.49 = 226.85 = #10Japanese(TimesNewRoman):
+l 433.25 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 454.75 = 528.87 = #11Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 470.35 = 108.06 = 段落です。
+l 491.83 = 528.87 = #12Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 507.43 = 108.06 = 段落です。
+l 529.03 = 528.87 = #13Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 544.63 = 108.06 = 段落です。
+l 566.11 = 529.29 = #14Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 581.71 = 109.09 = 段落です。
+l 603.31 = 528.49 = #15Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 618.94 = 108.9 = 段落です。
+l 639.46 = 226.85 = #16Japanese(TimesNewRoman):
+l 654.22 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 674.86 = 226.85 = #17Japanese(TimesNewRoman):
+l 689.62 = 424.75 = abcこんにちは世界。これは日本語のフォントをテストする段落です。
+l 711.1 = 520.6 = #18Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをabcdefghij
+l 725.74 = 75.25 = klm
+
+=== m11
+@ needs-font Batang, MS Gothic, MS Mincho, MS PGothic, Malgun Gothic, Meiryo, Microsoft YaHei, PMingLiU, Segoe UI, SimSun, Yu Gothic
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml < fonts
+@@ 15 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Mincho"/>
+@@ 34 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS Gothic"/>
+@@ 53 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="SimSun"/>
+@@ 72 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Malgun Gothic"/>
+@@ 91 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Yu Gothic"/>
+@@ 110 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Meiryo"/>
+@@ 129 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Microsoft YaHei"/>
+@@ 148 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="PMingLiU"/>
+@@ 167 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Batang"/>
+@@ 186 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Arial Unicode MS"/>
+@@ 205 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Calibri"/>
+@@ 224 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Arial"/>
+@@ 243 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="NoSuchFont Xyz"/>
+@@ 262 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Segoe UI"/>
+@@ 281 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman"/>
+@@ 300 20
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="MS PGothic"/>
+@@ 325 38
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = c11
+--- word/settings.xml = c11
+--- !office
+look
+page 595.32 841.92
+l 47.16 56.64 226.85 12 #00Japanese(TimesNewRoman):
+l 61.92 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 82.56 = 226.85 = #01Japanese(TimesNewRoman):
+l 97.34 = 409.09 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 117.86 = 226.85 = #02Japanese(TimesNewRoman):
+l 132.62 = 408.9 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 153.26 = 226.85 = #03Japanese(TimesNewRoman):
+l 171.38 = 408.32 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 193.82 = 226.85 = #04Japanese(TimesNewRoman):
+l 210.62 = 408.56 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 233.66 = 226.85 = #05Japanese(TimesNewRoman):
+l 251.78 = 408.82 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 276.89 = 226.85 = #06Japanese(TimesNewRoman):
+l 294.65 = 408.35 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 317.33 = 226.85 = #07Japanese(TimesNewRoman):
+l 331.37 = 411.95 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 352.73 = 226.85 = #08Japanese(TimesNewRoman):
+l 367.49 = 408.32 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 388.13 = 226.85 = #09Japanese(TimesNewRoman):
+l 402.89 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 423.53 = 226.85 = #10Japanese(TimesNewRoman):
+l 438.29 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 458.83 = 226.85 = #11Japanese(TimesNewRoman):
+l 473.59 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 494.23 = 226.85 = #12Japanese(TimesNewRoman):
+l 508.99 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 529.63 = 226.85 = #13Japanese(TimesNewRoman):
+l 544.39 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 564.91 = 226.85 = #14Japanese(TimesNewRoman):
+l 579.67 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 600.31 = 226.85 = #15Japanese(TimesNewRoman):
+l 615.07 = 374.5 = こんにちは世界。これは日本語のフォントをテストする段落です。
+
+=== m12
+@ needs-font Batang, MS Gothic, MS Mincho, MS PGothic, Malgun Gothic, Meiryo, Microsoft YaHei, PMingLiU, Segoe UI, SimSun, Yu Gothic
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = m11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = c11
+--- word/settings.xml = c12
+--- !office = m11
+
+=== m14
+@ needs-font Batang, MS Gothic, MS Mincho, MS PGothic, Malgun Gothic, Meiryo, Microsoft YaHei, PMingLiU, Segoe UI, SimSun, Yu Gothic
+@ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
+--- [Content_Types].xml = c11
+--- _rels/.rels = @.rels-2
+--- word/document.xml = m11
+--- word/_rels/document.xml.rels = c11
+--- word/styles.xml = c11
+--- word/settings.xml = c14
+--- !office
+look
+page 595.32 841.92
+l 48.12 56.64 528.87 12 #00Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 63.72 = 108.06 = 段落です。
+l 85.22 = 529.29 = #01Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 100.82 = 109.09 = 段落です。
+l 122.3 = 528.49 = #02Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 137.9 = 108.9 = 段落です。
+l 162.86 = 528.61 = #03Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 183.62 = 108.32 = 段落です。
+l 209.06 = 528.67 = #04Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 229.1 = 108.56 = 段落です。
+l 256.58 = 529.69 = #05Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 280.01 = 108.82 = 段落です。
+l 308.93 = 529.17 = #06Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 329.57 = 108.35 = 段落です。
+l 352.49 = 529.05 = #07Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 368.09 = 111.95 = 段落です。
+l 390.41 = 528.17 = #08Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 406.01 = 108.32 = 段落です。
+l 427.61 = 528.87 = #09Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 443.23 = 108.06 = 段落です。
+l 464.71 = 528.87 = #10Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 480.31 = 108.06 = 段落です。
+l 501.79 = 528.87 = #11Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 517.39 = 108.06 = 段落です。
+l 538.99 = 528.87 = #12Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 554.59 = 108.06 = 段落です。
+l 576.07 = 528.87 = #13Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする
+l 591.67 = 108.06 = 段落です。
+l 612.31 = 226.85 = #14Japanese(TimesNewRoman):
+l 627.1 = 408.06 = こんにちは世界。これは日本語のフォントをテストする段落です。
+l 648.58 = 532.49 = #15Japanese(TimesNewRoman):こんにちは世界。これは日本語のフォントをテストする段落で
+l 664.18 = 72.61 = す。

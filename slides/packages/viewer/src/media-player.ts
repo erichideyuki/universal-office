@@ -1,7 +1,7 @@
 import { mediaFadeAlpha, gifFrameAt } from './media-math.js';
 import type { PaintImage, MediaRefWire as MediaRef, MediaInfoWire as SlideMediaInfo, MediaStateWire as MediaPlayState } from '@universal-office/slides-engine';
 
-/** The media clock of the stage (the emulated export: 2 ticks of latency, 1/30 s per frame). */
+/** The media clock of the stage (the emulated export: 4 ticks of latency, 1/30 s per frame). */
 export interface MediaClock {
   /** delay between the command and the first frame (ms of the timeline). Default 0. */
   latencyMs?: number;
@@ -166,8 +166,9 @@ export class MediaPlayer {
   gifFrame(part: string, t: number): MediaFrame | null {
     const g = this.gifs.get(part);
     if (!g) return null;
-    // o GIF anda desde o INÍCIO DAS ANIMAÇÕES do slide (medido; na transição, 1º quadro)
-    const elapsed = Math.max(0, t) * (this.clock.scale ?? 1);
+    // the GIF goes on from the START OF THE ANIMATIONS of the slide (measured; in the transition, its 1st frame), on the clock of
+    // the film: not the one of the videos, whose frames are read at 30 a second (`clock.scale`)
+    const elapsed = Math.max(0, t);
     const i = gifFrameAt(g.delays, elapsed, g.repeat);
     this.gifShown.set(part, i);
     return g.frames[i] ?? null;

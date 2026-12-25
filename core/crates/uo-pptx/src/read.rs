@@ -851,7 +851,12 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
         let units = |t: Option<&AnimTarget>, k: &str| count_text_units(&shapes, t, k);
         let color = |el: Element<'_>| uo_dml_render::theme::color_from_dml(Some(el), &theme);
         let has_bg = |spid: &str| has_background(&shapes, spid);
-        let inp = crate::timing_parse::TimingInputs { units: &units, color: Some(&color), has_background: Some(&has_bg) };
+        let inp = crate::timing_parse::TimingInputs {
+            units: &units,
+            color: Some(&color),
+            has_background: Some(&has_bg),
+            ts: src.rules().ts_timing,
+        };
         let mut tm = crate::timing_parse::parse_slide_timing(root, &inp, time_limits);
         // media bookmarks: the position in the file comes from the shape (p14:bmkLst)
         for bt in tm.bookmark_triggers.iter_mut().flatten() {

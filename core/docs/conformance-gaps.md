@@ -114,29 +114,21 @@ the line and the `@ why`.
 The times are frames of the export (33 ms). `painter:` is what the canvas painter does (`uo-wasm/js/slides-transition.ts`,
 `slides-reveal.ts`), measured by `core/tests/playback/painter.test.mjs`; the rest is the engine.
 
-- decks/pb-texto (slides 5 and 6), pb-texto-2 (slide 4): `p:subTnLst` is not read, so a text is neither dimmed nor hidden after
-  its animation, nor hidden on the next click.
-- decks/pb-trajetorias, pb-trajetorias-2, pb-tempo (slide 7): with a smooth start and end (accel and decel 50 %) PowerPoint goes
-  t - sin(2 pi t) / (2 pi) of the way at the time t; ours goes two parabolas, up to 6 % of the way off.
-- decks/pb-tempo (slide 7): a path with a bounce at its end does not bounce.
-- decks/pb-tempo-2 (slide 2): an effect repeated until the next click counts one of its times (0.5 s here) when the free time
-  is shared between the clicks; ours counts none, so the click comes 0.25 s early.
-- painter: a mask of an EXIT is the inverse of the entrance at the same time (what `box(in)` has not uncovered yet stays): ours
-  runs the entrance backwards, so the other half of the shape stays. pb-saida: box, circle, diamond and wheel, wipe, split and wedge.
-- painter: PowerPoint's wedge has soft edges too; ours only the wipe.
-- probes/calib-iter, bg-probe, media-probe: a first slide with a plain cut lasts one frame less in the film than in ours.
+- probes/bg-probe: slide 2 lasts 2 frames less and slide 7 about 2 more than the same slides next to them, a hiccup of that film. Before the
+  frame of the first slide was right the two errors hid each other, so this one grew (3 to 4 frames).
 - decks/pb-enfase, pb-midia, showcase_animado: one frame less in all: a slide with repeated or turned effects of emphasis ends
   one frame later in PowerPoint (slides 3 and 4 of pb-enfase).
-- decks/pb-enfase (slide 3, shape 6): a complementary colour goes through the hues at another pace and from another side.
-- decks/pb-entrada, pb-saida-2: the course of Zipper, Compress, Curve up, Boomerang, Center revolve and Rise up differs (up to
-  60 pt), and Curve down, Float and Pinwheel on the way out; slide 5 of pb-entrada: the first effect is seen 0.5 s late.
+- decks/pb-entrada, pb-saida-2: slide 5 of pb-entrada: the first effect is seen 0.5 s late (the film stops for that time); on slides 6
+  and 8 the record takes another shape of a like colour for the letters that come in.
+- decks/pb-trajetorias, pb-trajetorias-2, pb-saida-2: what is left is of the record: the box of the film joins two shapes of a like colour.
 - decks/pb-texto-2 (slide 7): PowerPoint shows all the text from the start; ours brings it in by paragraphs.
-- decks/pb-midia-2: at its end a film is 2 to 4 frames behind ours in the export; ppt/pb-midia-2 (slide 7): PowerPoint does not
-  play the linked film of a `.ppt`.
+- ppt/pb-midia-2 (slide 7): PowerPoint does not play the linked film of a `.ppt`.
 - decks/showcase_animado: effects of a hand-made main sequence begin up to 12 frames apart from PowerPoint's.
-- painter: the 3D transitions (cube, box, rotate, orbit, doors, gallery, vortex, honeycomb, shred …) are 2D approximations, 15 to 70 levels of
-  255 away; also checkerboard and blinds (perspective), comb, reveal through black, and random ones.
-- painter: Cut through black holds the old slide for one frame more than ours.
+- painter: the transitions that take the picture to pieces (honeycomb, shred, vortex, fracture, checkerboard) have pieces of the size and the
+  course of PowerPoint's, not the same pieces; origami and airplane are the outline of the folded paper, wind, curtains, drape and the page
+  curls a sheet without the light of PowerPoint's. The ones of the content (rotate, orbit, window, fly through, ferris wheel, conveyor,
+  pan) tell the content from the background by its colour: with a background that is not of one colour the whole slide moves.
+- painter: Random is one of the others, at random in PowerPoint too; ours is a cross-fade.
 
 ## Excel: printing, values and editing (`sheet/`)
 
@@ -190,5 +182,3 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
   Word's ribbon write `w:sz` and `w:szCs` (measured with Grow Font), and so does the engine.
 - Deleting a selection from the middle of a paragraph to the middle of the next one: with another format in each, Word leaves two
   paragraphs when nothing is tracked (measured); the engine joins them, with the format of the last.
-- files/sweep/word on word/lab/lab-mention: HTML, Markdown and `.odt` lose the text of an inline content control written by a
-  plugin of the editor (the `@Ada Lovelace` of a mention).
