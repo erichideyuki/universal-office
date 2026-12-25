@@ -18,7 +18,17 @@ internal static class Fixtures
         .Cast<System.Reflection.AssemblyMetadataAttribute>().Single(a => a.Key == "CoreDir").Value!;
     internal static readonly string Repo = Path.GetFullPath(Path.Combine(Core, ".."));
 
-    internal static string[] OpenFontDirs => [Path.Combine(Repo, "shared", "fonts", "files"), Path.Combine(Repo, "site", "assets", "fonts")];
+    /// <summary>The open fonts of the repository. site/assets/fonts also has what `npm run fonts:sync` put there from this machine
+    /// (not versioned), so only its Liberation Sans is taken, through a folder of its own.</summary>
+    internal static readonly string[] OpenFontDirs = [Path.Combine(Repo, "shared", "fonts", "files"), LiberationSans()];
+
+    private static string LiberationSans()
+    {
+        var dir = Directory.CreateDirectory(Path.Combine(AppContext.BaseDirectory, "liberation-sans")).FullName;
+        foreach (var f in Directory.GetFiles(Path.Combine(Repo, "site", "assets", "fonts"), "liberationsans-*.ttf"))
+            File.Copy(f, Path.Combine(dir, Path.GetFileName(f)), overwrite: true);
+        return dir;
+    }
 
     internal static SlidesPdfConverter OpenFonts(bool trusted = false) =>
         new(new SlidesPdfConverterOptions { SystemFonts = false, FontDirectories = OpenFontDirs, TrustedInput = trusted });

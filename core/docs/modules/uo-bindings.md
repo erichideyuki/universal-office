@@ -6081,7 +6081,8 @@ model's mode 15. Fixed:
 - `uo-wasm/tests/w7c_item2_native.rs` (new): the shell's ruler line (`uo_shell_fmt_ruler`, what `getRulerInfo` reads) of
   `tables.docx` (no settings part) on the session's layout with the default options = `{"x":1701,"frame":[0,1784]}`
   (1701..3485, the first cell), with ONLY the layout bit 13 (`LAYOUT_TS_MISSING_SETTINGS`) = `{"x":1701,"frame":[0,8504]}`
-  (1701..10205, the TS editor's answer in the harness).
+  (1701..10205, the TS editor's answer in the harness). Since the cells of a table without a style have no margins (Word;
+  `ts_table_borders`, 2026-12), Word's is `[0,2000]` and the TS's needs bit 20 (`LAYOUT_TS_WC_TABLES`) with bit 13.
 - `word_w7c.rs` `item2_attribution_of_the_editor_harness_documents`: `tables.docx`, and `hyperlinks.docx` with a 2×2 table
   inserted at its start (the `print-cell` scenario): Word's rules with only `ts_missing_settings_mode15` on lay out exactly as
   `ts_strict()` (every line's x and frame, every painted page) and differently from Word's rules; the first cell's text at

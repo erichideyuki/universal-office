@@ -151,7 +151,7 @@ impl CellLayouter for Synth {
                             c.lines.push(s);
                         }
                         let h = row.height;
-                        nest.push(NestRow { top: y, row: std::sync::Arc::new(row), items: ids, lines: nl });
+                        nest.push(NestRow { top: y, row: std::sync::Arc::new(row), items: ids.into(), lines: nl.into() });
                         y += h;
                     }
                 }

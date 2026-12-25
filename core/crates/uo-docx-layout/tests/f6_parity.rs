@@ -574,7 +574,7 @@ impl Dec<'_> {
                     };
                     nl.push(NestLine { obj, at });
                 }
-                v.push(NestRow { top, row: std::sync::Arc::new(row), items: ids, lines: nl });
+                v.push(NestRow { top, row: std::sync::Arc::new(row), items: ids.into(), lines: nl.into() });
             }
             Some(v)
         } else {
@@ -779,7 +779,7 @@ impl Enc<'_> {
                 self.row(&n.row);
                 self.idx_items(n.items.iter().map(|o| Some(*o)), &c.items);
                 self.s.u32(u32::try_from(n.lines.len()).unwrap());
-                for l in &n.lines {
+                for l in n.lines.iter() {
                     self.s.i32(c.lines.iter().position(|x| x.obj == Some(l.obj))).str(&l.at.to_ts());
                 }
             }

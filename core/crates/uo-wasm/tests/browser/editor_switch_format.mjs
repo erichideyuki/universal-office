@@ -811,8 +811,8 @@ const W7C_FIELDS_REF = { from: 5, facets: ['pages'], end: ['end pages', 'screen 
 const W7C_DEFTAB = { from: 0, facets: ['defTab'], end: [], id: 'Word manda sobre o TS (item 2, default tab stop 708)', why: 'no w:defaultTabStop: Word 708 tw (measured), the TS 720' };
 /** wave 7c (W, item 2, fix round 1; reviewer W/2): tables.docx has no settings part, so Word lays it out in mode 12 — the first
  *  cell's text at the margin (x 1701; the TS's mode 15: 1809) — and the ruler line of the caret (steps 0–2, the caret in the
- *  first table) is the cell's frame 1701..3485 against the TS's 1701..10205. Attributed: uo-wasm tests/w7c_item2_native.rs
- *  (the shell's ruler line with ONLY the layout bit 13, ts_missing_settings_mode15, = the TS's answer) and uo-docx-layout
+ *  first table) is the cell's frame 1701..3701 (a cell of a table without a style has no margins) against the TS's 1701..10205. Attributed: uo-wasm tests/w7c_item2_native.rs
+ *  (the shell's ruler line with the layout bits 13, ts_missing_settings_mode15, and 20 = the TS's answer) and uo-docx-layout
  *  word_w7c.rs item2_attribution_of_the_editor_harness_documents (only that switch gives the TS's layout); the end screen
  *  shows the table placed as Word places it. Word's own ruler over that cell is not measured. */
 const W7C_TABLES_RULER = { from: 0, to: 2, facets: ['ruler'], end: ['screen (A1 overlays on)'], id: 'Word manda sobre o TS (item 2, mode 12 table)', why: 'a package without settings: the mode-12 cell geometry (the ruler frame of the caret cell)' };

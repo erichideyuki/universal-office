@@ -37,8 +37,17 @@ fn settings(mode: u32) -> String {
 }
 
 fn layout_of(reg: &Arc<FontRegistry>, body: &str, sect: &str, mode: u32) -> Layout {
+    layout_with_styles(reg, body, sect, mode, None)
+}
+
+/// [`layout_of`] with other styles (the inside of `w:styles`).
+fn layout_with_styles(reg: &Arc<FontRegistry>, body: &str, sect: &str, mode: u32, styles: Option<&str>) -> Layout {
     let bytes = common::docgen::docx(body, sect, &settings(mode));
-    let pkg = uo_opc::Package::open(&bytes, &Default::default(), &Default::default()).unwrap();
+    let mut pkg = uo_opc::Package::open(&bytes, &Default::default(), &Default::default()).unwrap();
+    if let Some(s) = styles {
+        let xml = format!(r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">{s}</w:styles>"#);
+        pkg.set_part_text("word/styles.xml", xml);
+    }
     let doc = read_document(&pkg, &ReadOptions::default()).unwrap();
     let p = provider(reg, PolicyName::Viewer).unwrap();
     let mut eng = LayoutEngine::with_hyphenation(common::hyph::hyph_registry());
@@ -223,6 +232,38 @@ fn cjk_breaks_between_ideographs_but_not_in_every_run() {
     let at = first_of_second_line("Calibri", &ko, 15) as usize;
     let units: Vec<u16> = format!("Primeiro {ko}").encode_utf16().collect();
     assert_eq!(units[at - 1], u16::from(b' '), "Hangul breaks at a space, not at offset {at}");
+}
+
+/// A document without `w:rPrDefault` takes Word's own run defaults and is an East Asian one: in mode 12 too a line breaks
+/// between ideographs, with kinsoku. One that is there, also empty, is not that: the run is a word, cut where the line ends
+/// (corpus `word/cjkbreak/nd-*`).
+#[test]
+fn a_document_without_run_defaults_is_east_asian() {
+    let Some(reg) = registry() else { return };
+    let starts = |styles: &str, right: u32| {
+        let body = format!(
+            r#"<w:p><w:pPr><w:ind w:right="{right}"/></w:pPr>{}<w:r><w:rPr><w:rFonts w:eastAsia="MS Gothic"/><w:lang w:eastAsia="ja-JP"/></w:rPr><w:t>{}</w:t></w:r></w:p>"#,
+            r("Primeiro "),
+            "ああああ！ああ（いい".repeat(40)
+        );
+        let l = layout_with_styles(&reg, &body, SECT, 12, Some(styles));
+        lines(&l).iter().skip(1).map(|g| CharsView::of(&l.pages[0], g).o[0]).collect::<Vec<_>>()
+    };
+    // (the text begins at offset 9: a line may not begin with its fifth character nor with the one after its eighth)
+    let forbidden = |at: &u32| matches!((at - 9) % 10, 4 | 8);
+    let (mut cut, mut kept) = (0, 0);
+    for right in (0..1_000).step_by(100) {
+        for none in ["", "<w:docDefaults/>", "<w:docDefaults><w:pPrDefault/></w:docDefaults>"] {
+            let at = starts(none, right);
+            assert!(at[0] > 9 && at.len() > 1, "{none:?}: the line breaks inside the run: {at:?}");
+            assert!(!at.iter().any(forbidden), "{none:?}, right {right}: kinsoku: {at:?}");
+            kept += at.len();
+        }
+        let at = starts("<w:docDefaults><w:rPrDefault/></w:docDefaults>", right);
+        assert_eq!(at[0], 9, "empty defaults: the run goes down whole");
+        cut += at.iter().filter(|a| forbidden(a)).count();
+    }
+    assert!(cut > 0 && kept > 0, "the word wider than the line is cut without kinsoku");
 }
 
 /// Segoe UI Symbol's open stand-in is Casement Signs (corpus t165/t169: ☐ 1 em in Noto Sans Symbols 2's place moved a

@@ -35,8 +35,20 @@ fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..")
 }
 
+/// The open fonts of the repository. `site/assets/fonts` also has what `npm run fonts:sync` put there from this machine (not
+/// versioned), so only its Liberation Sans is taken, through a folder of its own.
 fn open_dirs() -> Vec<PathBuf> {
-    vec![repo().join("shared/fonts/files"), repo().join("site/assets/fonts")]
+    static SANS: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+    let sans = SANS.get_or_init(|| {
+        let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("open-sans-dir");
+        std::fs::create_dir_all(&dir).unwrap();
+        for f in ["regular", "italic", "bold", "bolditalic"] {
+            let name = format!("liberationsans-{f}.ttf");
+            std::fs::copy(repo().join("site/assets/fonts").join(&name), dir.join(&name)).unwrap();
+        }
+        dir
+    });
+    vec![repo().join("shared/fonts/files"), sans.clone()]
 }
 
 // ───────────────────────────── fixtures ─────────────────────────────
