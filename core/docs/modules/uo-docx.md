@@ -2737,3 +2737,26 @@ Measured for the conformance corpus (`core/tests/corpus/word/textrules.uoc`). Th
 | Highlight names | six dark and grey ones have the web colours in Word's PDF | the VGA ones | `word_highlight_hex` |
 
 Tests: `tests/word_text_rules.rs`; the samples in uo-docx-layout `word_w7c` `tint_shade_samples`.
+## Conformance: VML shapes (2026-12-24)
+
+Measured in Word (corpus rc-vml, wrapextent, vmlpath, hrind):
+
+- **Geometry** (`read/vml_path.rs`): the `path` of a `v:shape`, or of the `v:shapetype` it names, with its formulas, `adj`,
+  `coordsize` and `coordorigin`, becomes numeric paths (`ShapeStyle.vml`). The types are kept per read (`ReadCtx::vml_type`):
+  Word writes each one once, before its first shape. A shape whose type is nowhere in the document is still a rectangle (Word knows
+  the built-in numbers: vmlpath/vp-type-missing). A path that is the whole box stays `rect`. `v:roundrect` keeps its `arcsize`.
+- **Text distance**: 9 pt on each side without `mso-wrap-distance-left/-right`. `DrawingAnchor.vml_extent` is how far the outline
+  (half of it in whole pixels of 0.75 pt, at least one; exact in a group) and the shadow go outside the box; the layout uses it as
+  `effectExtent`, for the wrap and for an aligned position.
+- **Text rectangle**: `DrawingTextbox.vml_text`, from `v:path textboxrect`, the oval or the corners of a `v:roundrect`: fractions
+  of the room that is left inside the insets (a DrawingML shape adds its text rectangle to the insets instead).
+- **Shadow**: `v:shadow on="t"` is read (`offset` 2 pt without one, grey 808080).
+- **`o:hr`**: without `o:hrpct` the line has the whole width, whatever `width` says; `o:hrpct="0"` is a width in points; the relief
+  is only of the standard line (`o:hrstd`).
+
+- **Default look**: a `v:shape` that names no colour is white with a black 0.75 pt outline and is drawn (it was dropped), unless its
+  type says `filled="f"` or `stroked="f"`; a `v:shape` without a path and a type is nothing.
+
+DrawingML: `DrawingAnchor.size_rel_h/v` (`wp14:sizeRelH/V` above 0 %); a size set by hand clears them.
+
+All of it is in fields that the canon of the TS model does not have (`hidden` in `js_object!`), so the parity captures hold.

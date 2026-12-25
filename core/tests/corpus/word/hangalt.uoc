@@ -149,7 +149,6 @@ l 523.99 = 307.97 = documento'fimdalinhaseguinteemaistexto
 --- !office = ha-ja-jp-c11-left
 
 === ha-ko-kr-c15-both
-@ why engine: the squeezed punctuation at the end of an East Asian justified line: ours ends 1 to 3.6 pt further right
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

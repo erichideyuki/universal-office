@@ -29,8 +29,8 @@ pub const BODY: u32 = 0;
 /// The derived document of `view` for one call.
 pub fn build<'a>(view: DocView<'a>, opts: &LayoutOptions) -> LResult<LDoc<'a>> {
     let mut b = Builder { ldoc: LDoc::empty(view), max_depth: opts.limits.max_depth };
+    b.ldoc.ts_drawings = opts.ts_drawings;
     b.ldoc.theme = crate::theme_word::theme_of(view, opts.ts_empty_theme); // wave 7 (B, gate-O3)
-    b.ldoc.ts_text_rules = opts.ts_text_rules;
     // wave 7c (W, item 2; oracle nosettings): Word opens a package without settings in mode 12, and a missing
     // `w:defaultTabStop` is 708 tw (the frozen TS: 15 and 720)
     if !opts.ts_missing_settings_mode15 {
@@ -459,8 +459,6 @@ fn frame_run(ldoc: &mut LDoc<'_>, paras: &[LParaId], f: &crate::model::FramePr) 
     use crate::model::JsNumber;
     let num = |v: Option<JsNumber>| v.and_then(JsNumber::as_f64);
     let mut inner = Vec::with_capacity(paras.len());
-    // the side borders of the paragraphs stand outside the frame: the text keeps away from them (`frames/fr-body-border`)
-    let (mut out_l, mut out_r) = (0.0, 0.0);
     for &p in paras {
         let lp = ldoc.para(p).ok_or(LayoutError::Internal("frameRun: paragraph"))?;
         let ppr0 = match (&lp.ppr, lp.src) {
@@ -470,15 +468,6 @@ fn frame_run(ldoc: &mut LDoc<'_>, paras: &[LParaId], f: &crate::model::FramePr) 
         };
         let mut ppr = ppr0.unwrap_or_default();
         crate::word::obj::delete(&mut ppr, "framePr");
-        if !ldoc.ts_text_rules {
-            let side = |b: Option<&crate::model::BorderSpec>| match crate::paint::border_width(b) {
-                w if w > 0.0 => crate::paint::PARA_BOX_EXT + num(b.and_then(|b| b.space)).unwrap_or(0.0) * 20.0 + w,
-                _ => 0.0,
-            };
-            let bdr = ppr.p_bdr.as_deref();
-            out_l = uo_jsnum::math::max(out_l, side(bdr.and_then(|b| b.left.as_deref())));
-            out_r = uo_jsnum::math::max(out_r, side(bdr.and_then(|b| b.right.as_deref())));
-        }
         let q = LPara {
             src: ParaSrc::Copy { base: p },
             ppr: Some(std::sync::Arc::new(ppr)),
@@ -518,13 +507,27 @@ fn frame_run(ldoc: &mut LDoc<'_>, paras: &[LParaId], f: &crate::model::FramePr) 
         _ => "margin",
     };
     let hs = num(f.h_space).unwrap_or(0.0);
+    // the side borders stand outside the frame, and the text keeps away from them (corpus frameborder)
+    let border = |side: fn(&uo_docx::model::props::PBdr) -> Option<&crate::model::BorderSpec>| {
+        let of = |p: &LParaId| {
+            let q = ldoc.para(*p)?;
+            let ppr = match (&q.ppr, q.src) {
+                (Some(ppr), _) => ppr,
+                (None, ParaSrc::Model { para, .. }) => para.ppr.as_ref()?,
+                (None, ParaSrc::Copy { .. }) => return None,
+            };
+            Some(crate::paint::side_border_extent(side(ppr.p_bdr.as_ref()?)))
+        };
+        paras.iter().filter_map(of).fold(0.0, uo_jsnum::math::max)
+    };
+    let (border_l, border_r) = if ldoc.ts_drawings { (0.0, 0.0) } else { (border(|b| b.left.as_deref()), border(|b| b.right.as_deref())) };
     let vs = num(f.v_space).unwrap_or(0.0);
     let mut anchor = crate::model::DrawingAnchor {
         wrap: wrap.into(),
         wrap_text: Some("bothSides".into()),
         // (the gap left of the frame measures 1 twip less — ws-a-fr-l18, ws-fr-l30)
-        dist_l: Some(JsNumber::Num(hs + 1.0 + out_l)),
-        dist_r: Some(JsNumber::Num(hs + out_r)),
+        dist_l: Some(JsNumber::Num(hs + 1.0 + border_l)),
+        dist_r: Some(JsNumber::Num(hs + border_r)),
         dist_t: Some(JsNumber::Num(vs)),
         dist_b: Some(JsNumber::Num(vs)),
         layout_in_cell: Some(true),

@@ -42,6 +42,8 @@ struct Totals {
     throws: u32,
 }
 
+const CLOUD: &str = "the angles of a stretched path's arcs, measured in Word";
+
 fn replay_capture(cap: &Capture, spec_of: &dyn Fn(&str) -> (String, Sources), min_records: u32) -> Totals {
     let mut replay = Replay::new(cap);
     let mut t = Totals { records: 0, objects: 0, ts_deflated: 0, rust_deflated: 0, flips: 0, throws: 0 };
@@ -76,14 +78,25 @@ fn replay_capture(cap: &Capture, spec_of: &dyn Fn(&str) -> (String, Sources), mi
         {
             eprintln!("{key}: {}", first_diff(&raw, &ts));
         }
-        replay.check(key, "raw", &got);
+        // (a picture cut to a cloud has Word's arcs now, not the TS's: uo-drawingml preset_parity.rs `office_arcs`)
+        let cloud = text.contains("cloud");
+        if cloud {
+            replay.accept(key, "raw", &got, CLOUD);
+        } else {
+            replay.check(key, "raw", &got);
+        }
         let comp =
             render_pdf(&pages, &res, nav.as_ref(), &PdfOptions { frozen_text_fx: true, frozen_notdef: true, ..PdfOptions::default() })
                 .unwrap();
         let n = normalize(&comp).unwrap_or_else(|e| panic!("{key}: the compressed file is not valid: {e}"));
         let r = normalize(&raw).unwrap_or_else(|e| panic!("{key}: the stored file is not valid: {e}"));
         assert_eq!((n.objects, &n.digest), (r.objects, &r.digest), "{key}: the file differs between modes");
-        replay.check(key, "norm", &format!("{}:{}", n.objects, n.digest));
+        let got = format!("{}:{}", n.objects, n.digest);
+        if cloud {
+            replay.accept(key, "norm", &got, CLOUD);
+        } else {
+            replay.check(key, "norm", &got);
+        }
         t.objects += u64::from(n.objects);
         let ts_def: u32 = cap.get(key, "deflated").unwrap().parse().unwrap();
         t.ts_deflated += u64::from(ts_def);

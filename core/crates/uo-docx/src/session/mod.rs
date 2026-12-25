@@ -106,6 +106,9 @@ pub struct SessionOptions {
     pub ts_numbering: bool,
     /// the frozen TS's reading of an edited `styles.xml` without defaults (`OpenOptions::ts_text`)
     pub ts_text: bool,
+    /// the frozen TS's Backspace and Delete: a joined paragraph has the format of the second, and a selected word is deleted
+    /// without its space (`OpenOptions::ts_editing`)
+    pub ts_editing: bool,
 }
 
 impl Default for SessionOptions {
@@ -122,6 +125,7 @@ impl Default for SessionOptions {
             ts_formula_errors: false,
             ts_numbering: false,
             ts_text: false,
+            ts_editing: false,
         }
     }
 }
@@ -201,10 +205,6 @@ pub struct Session {
     /// `loadedFormat === 'odt'` (universal-write.ts 2129; wave 7, A1): set by [`Session::open_odt`]; the style sheet is
     /// not editable (`stylesEditable()` 4582)
     loaded_odt: bool,
-    /// wave 7c (S): `this.pkg === null` of the TS for an `.odt` (`loadOdt` 2240): every save writes into a fresh
-    /// empty package (`this.pkg ?? DocxPackage.empty()`, 8552) until the watermark or the cover page makes one (11877,
-    /// 12041); the paths the TS guards with `this.pkg ?` / `if (this.pkg)` treat it as no package
-    pkg_scratch: bool,
     /// wave 7c (S): `pendingTableStyles` (19268): the built-in table styles a table took where the style sheet is not
     /// editable (an `.odt`, a `.docx` without a styles part), written by the save (`addStylesXml`, 8641). A step of the
     /// history holds it (Word manda sobre o TS: an undone table takes its style out of the file;

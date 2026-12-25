@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === tabs-bar-c14
-@ why engine: the vertical line of a bar tab stop is not drawn
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -136,7 +135,6 @@ o path 185.01 146.7 185.29 159.46 =
 o path 285.09 = 285.37 = =
 
 === tabs-bar-c15
-@ why engine: the vertical line of a bar tab stop is not drawn
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

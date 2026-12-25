@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === ftvm-page-fit
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -199,7 +198,6 @@ o path 447.46 84.5 447.94 97.22
 @+ 62 2
 
 === ftvm-page-top
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -236,7 +234,6 @@ o path 447.46 84.5 447.94 109.34
 o path = 109.34 = 109.82
 
 === ftvm-page-wide-before
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -321,7 +318,6 @@ o path 509.98 84.5 510.46 109.34
 @+ 66 2
 
 === ftvm-text-center
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -545,7 +541,6 @@ o path 447.46 71.28 447.94 96.74
 @+ 113 2
 
 === ftvm-text-top
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -565,7 +560,6 @@ l 749.5 = = = mescla3Hxg
 l 762.1 = = = mescla4Hxg
 
 === ftvm-text-wide-before
-@ why engine: where a table is cut inside vertically merged cells, Word closes the merged column with a border on both pages; ours leaves it open
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

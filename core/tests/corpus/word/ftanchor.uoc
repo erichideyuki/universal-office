@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === fa-anchors-break
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -160,7 +159,6 @@ page 595.32 841.92
 l 81.12 85.1 141.25 = DepoisHxg
 
 === fa-anchors-only
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -174,7 +172,6 @@ l 100.22 = 141.25 = DepoisHxg
 @@ 36 2
 
 === fa-empty-anchors-break
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -189,7 +186,6 @@ l 100.22 = 141.25 = DepoisHxg
 l 403.73 292.25 354.05 = Marca1Hxg
 
 === fa-overlap-anchors-only
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -229,7 +225,6 @@ o path = 145.1 = 145.82
 @@ 36 2
 
 === fa-overlap-empty-anchors-break
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -247,7 +242,6 @@ page 595.32 841.92
 l 81.12 85.1 141.25 = DepoisHxg
 
 === fa-overlap-text-break
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -334,7 +328,6 @@ l 397.49 292.25 354.05 = Marca1Hxg
 @@ 6 2
 
 === fa-text-break
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

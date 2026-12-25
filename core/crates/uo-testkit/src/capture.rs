@@ -240,6 +240,22 @@ pub struct Report {
 }
 
 impl Report {
+    /// Moves the mismatches that `is` holds for to the accepted ones, with `reason` (a decision named in the module
+    /// record). Fails when there is none: the declaration is out of date.
+    #[allow(clippy::panic)] // for tests
+    pub fn declare(&mut self, reason: &str, is: impl Fn(&str, &str) -> bool) {
+        let (declared, left): (Vec<_>, Vec<_>) = std::mem::take(&mut self.mismatches).into_iter().partition(|m| is(&m.key, &m.facet));
+        self.mismatches = left;
+        assert!(!declared.is_empty(), "nothing differs any more: {reason}");
+        self.accepted.extend(declared.into_iter().map(|m| Accepted {
+            key: m.key,
+            facet: m.facet,
+            expected: m.expected.unwrap_or_default(),
+            actual: m.actual,
+            reason: reason.to_owned(),
+        }));
+    }
+
     /// One line: counts of equal, mismatched, accepted and missing facets, and the accepted
     /// differences grouped by reason.
     pub fn summary(&self) -> String {

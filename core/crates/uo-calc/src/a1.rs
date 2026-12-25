@@ -258,9 +258,8 @@ fn plain_sheet_name(s: &[u16]) -> bool {
     if first {
         return false;
     }
-    // !/^[A-Za-z]{1,3}\d+$/
-    let letters = s.iter().take_while(|&&u| is_ascii_alpha(u)).count();
-    if (1..=3).contains(&letters) && s.len() > letters && s[letters..].iter().all(|&u| is_ascii_digit(u)) {
+    // a cell of the sheet; XFE1 is past the last column and needs no quotes (measured, `calc/entry`)
+    if a1_to_cell_units(s).is_some() {
         return false;
     }
     // !/^(R\d*C\d*|R\d*|C\d*)$/i

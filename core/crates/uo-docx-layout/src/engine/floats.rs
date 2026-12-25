@@ -88,6 +88,12 @@ const MIN_GAP: f64 = 359.5;
 /// `VERT_PITCH` (engine.ts:3849).
 const VERT_PITCH: f64 = 1.0 / 36.8;
 
+/// The side of a `largest` wrap of an object centred by its alignment.
+const LARGEST_OF_CENTRED: &str = "largestOfCentred";
+
+/// The side of a `largest` wrap as the frozen TS chose it, line by line (`ts_drawings`).
+const LARGEST_AT_LINE: &str = "largestAtLine";
+
 /// `n ?? 0` of a model number (`null` is nullish).
 fn n0(v: Option<JsNumber>) -> f64 {
     v.and_then(JsNumber::as_f64).unwrap_or(0.0)
@@ -318,6 +324,14 @@ fn tb_insets(tb: &DrawingTextbox, theme: &crate::model::Theme, w: f64, h: f64) -
         Some(i) => Ins { l: i.l.to_number(), t: i.t.to_number(), r: i.r.to_number(), b: i.b.to_number() },
         None => Ins { l: 144.0, t: 72.0, r: 144.0, b: 72.0 },
     };
+    // the text rectangle of a VML shape is a part of what its insets leave (corpus vmlpath)
+    let ins0 = match &tb.vml_text {
+        Some(f) => {
+            let (iw, ih) = (jm::max(0.0, w - ins0.l - ins0.r), jm::max(0.0, h - ins0.t - ins0.b));
+            Ins { l: ins0.l + iw * f[0], t: ins0.t + ih * f[1], r: ins0.r + iw * f[2], b: ins0.b + ih * f[3] }
+        }
+        None => ins0,
+    };
     let tr = tb.geom.as_ref().and_then(|g| text_rect_insets(&GeomRef { prst: &g.prst, adj: g.adj.as_ref() }, w, h));
     let ins = match tr {
         Some(t) => Ins { l: ins0.l + t.l, t: ins0.t + t.t, r: ins0.r + t.r, b: ins0.b + t.b },
@@ -328,13 +342,7 @@ fn tb_insets(tb: &DrawingTextbox, theme: &crate::model::Theme, w: f64, h: f64) -
         Some(li) => match li.w.and_then(JsNumber::as_f64) {
             Some(w) => w,
             None => match li.r#ref.filter(|r| r.truthy()) {
-                Some(r) => {
-                    let i = r.to_number() - 1.0;
-                    let from_theme =
-                        theme.line_widths_pt.as_ref().and_then(|v| super::index_of(i).and_then(|k| v.get(k))).and_then(|x| x.as_f64());
-                    let dflt = super::index_of(i).and_then(|k| [1.0, 1.5, 2.0].get(k).copied());
-                    from_theme.or(dflt).unwrap_or(0.75)
-                }
+                Some(r) => super::objects::theme_line_pt(theme, r).unwrap_or(0.75),
                 None => 0.0,
             },
         },
@@ -546,6 +554,38 @@ fn tb_content_placement(
     (lines, mul_m(&around, &vertical_matrix(fr.rot, x, y, w, h)))
 }
 
+/// Whether the text goes around the contour of the object, not its box.
+fn tight(wrap: &str) -> bool {
+    matches!(wrap, "tight" | "through")
+}
+
+/// The contour that is the box.
+fn whole_box() -> crate::model::WrapBox {
+    let (zero, one) = (JsNumber::Num(0.0), JsNumber::Num(1.0));
+    crate::model::WrapBox { x0: zero, y0: zero, x1: one, y1: one, ..crate::model::WrapBox::default() }
+}
+
+/// The contour of a text box without a fill and an outline (nothing is seen of it but its text): as wide as the box, and as
+/// high as the text, from the side the text stands at and without the insets, whatever contour the file has (corpus
+/// tightempty, wc-cellclamp; a header keeps the contour of the file, hfgroup). Answers how
+/// far from the top of the box and how high; `None`: something is painted, or no horizontal text.
+fn text_band(tb: Option<&DrawingTextbox>, content: Option<&CellContent>, h: f64) -> Option<(f64, f64)> {
+    let (tb, c) = (tb?, content?);
+    let painted = |s: &crate::model::ShapeStyle| {
+        s.fill.is_some() || s.line.is_some() || s.gradient.is_some() || s.pattern.is_some() || s.blip.is_some() || s.fill_ref.is_some()
+    };
+    if tb.shape.as_deref().is_some_and(painted) || vert_kind(tb.vert.as_deref()) != TbRot::None || c.height <= 0.0 || c.height >= h {
+        return None;
+    }
+    let free = h - c.height;
+    let top = match tb.v_anchor.as_deref() {
+        Some("ctr") => free / 2.0,
+        Some("b") => free,
+        _ => 0.0,
+    };
+    Some((top, c.height))
+}
+
 /// `narrower(a, b)` (engine.ts:4133).
 #[must_use]
 pub fn narrower(a: &WrapFrame, b: &WrapFrame) -> bool {
@@ -751,7 +791,16 @@ impl Engine {
             let blocks: Vec<(f64, f64)> = match side {
                 "left" => vec![(fl, f64::INFINITY)],
                 "right" => vec![(f64::NEG_INFINITY, fr)],
-                "largest" => vec![if fl - tl >= tr - fr { (fl, f64::INFINITY) } else { (f64::NEG_INFINITY, fr) }],
+                LARGEST_AT_LINE => vec![if fl - tl >= tr - fr { (fl, f64::INFINITY) } else { (f64::NEG_INFINITY, fr) }],
+                "largest" | LARGEST_OF_CENTRED => {
+                    // beside the whole object, not its contour at this line, and in the column, not between the indents of
+                    // the paragraph (corpus wrapside)
+                    let col = self.col_frame()?;
+                    let (from, to) = if jm::abs(frame_x - col.x) < 0.5 { (0.0, col.w) } else { (tl, tr) };
+                    let more_left = (f.x - f.dist_l - frame_x - from) - (to - (f.x + f.w + f.dist_r - frame_x));
+                    let left = if side == "largest" { more_left > -0.5 } else { more_left > 0.5 };
+                    vec![if left { (fl, f64::INFINITY) } else { (f64::NEG_INFINITY, fr) }]
+                }
                 _ => match (&parts, side) {
                     (Some(p), "bothSides") => p.clone(),
                     _ => vec![(fl, fr)],
@@ -880,7 +929,7 @@ impl Engine {
         let solid = s
             .filter(|s| s.gradient.is_none() && s.pattern.is_none() && s.blip.is_none() && s.fill_ref.is_none())
             .and_then(|s| s.fill.as_ref());
-        let dark = crate::para::is_dark(solid.and_then(|c| crate::drawing::resolve_color(c, theme)).as_deref(), cx.opts.ts_text_rules);
+        let dark = crate::para::is_dark(solid.and_then(|c| crate::drawing::resolve_color(c, theme)).as_deref(), cx.opts.ts_table_borders);
         (dark, fc.filter(|c| !c.is_empty()).map(Into::into))
     }
 
@@ -1021,6 +1070,24 @@ impl Engine {
         }
         let anchor = float_anchor(run);
         let (mut w, mut h) = float_size(run);
+        let mut drawn: Option<(f64, f64)> = None;
+        if let Some(a) = anchor.filter(|_| !cx.opts.ts_drawings) {
+            // a size in percent of the page, a margin or the text area (corpus rc-draw, sizerel)
+            let of = |r: &Option<uo_docx::model::picture::SizeRel>, span: &dyn Fn(&str) -> f64| {
+                r.as_ref().map(|r| span(&r.relative_from) * r.pct.to_number() / 100_000.0).filter(|v| v.is_finite() && *v > 0.0)
+            };
+            let (rw, rh) = (
+                of(&a.size_rel_h, &|from| horiz_ref(from, &g, col_x, col_w).1),
+                of(&a.size_rel_v, &|from| vert_ref(from, &g, g.mar_t, para_top).1),
+            );
+            let (rw, rh) = (rw.unwrap_or(w), rh.unwrap_or(h));
+            // (a picture keeps its proportions inside that size, and the text goes around all of it)
+            if image.is_some() && w > 0.0 && h > 0.0 {
+                let k = jm::min(rw / w, rh / h);
+                drawn = Some((w * k, h * k));
+            }
+            (w, h) = (rw, rh);
+        }
         // mode 15: "behind the text" only without wrapping; with wrapping the object goes into the
         // front layer, in relativeHeight order — body and header. Modes ≤ 14: behindDoc always holds
         let wraps_text = anchor.is_some_and(|a| &*a.wrap != "none");
@@ -1111,7 +1178,7 @@ impl Engine {
             if cx.opts.ts_page_parity_by_number { js_eq(jm::rem(self.ps(ps)?.page.number, 2.0), 0.0) } else { self.ps(ps)?.doc_even };
         let h_align = side_of(anchor.and_then(|a| a.pos_h.align.as_deref()), even, true);
         let v_align = side_of(anchor.and_then(|a| a.pos_v.align.as_deref()), even, false);
-        let ee = anchor.and_then(|a| a.effect_extent.as_ref());
+        let ee = anchor.and_then(|a| a.effect_extent.as_ref().or(a.vml_extent.as_ref().filter(|_| !cx.opts.ts_drawings)));
         let (ee_l, ee_r, ee_t, ee_b) =
             ee.map_or((0.0, 0.0, 0.0, 0.0), |e| (e.l.to_number(), e.r.to_number(), e.t.to_number(), e.b.to_number()));
         let off_h = anchor.and_then(|a| a.pos_h.offset).and_then(JsNumber::as_f64);
@@ -1206,7 +1273,19 @@ impl Engine {
                 tb_content = Some(self.pure_static(cx, |e, cx| e.tb_final_layout(cx, tf, bx, by, ps))?);
             }
             let mut cell_items = PassItems::new();
-            self.paint_object(cx, run, false, x, y, w, h, tb_content.as_ref(), ps, false, &mut cell_items)?;
+            self.paint_object(
+                cx,
+                run,
+                false,
+                x,
+                y,
+                drawn.map_or(w, |d| d.0),
+                drawn.map_or(h, |d| d.1),
+                tb_content.as_ref(),
+                ps,
+                false,
+                &mut cell_items,
+            )?;
             if let Some(fl) = flow {
                 if behind {
                     let old = std::mem::take(fl);
@@ -1232,7 +1311,10 @@ impl Engine {
                 Some(a)
                     if wrapping(&a.wrap) && (a.layout_in_cell != Some(false) || (compat >= 15.0 && !cx.opts.ts_linked_box_cell_chain)) =>
                 {
-                    Some(self.float_box(a, wb, csw, x, y, w, h))
+                    Some(match text_band(textbox, tb_content.as_ref(), h).filter(|_| tight(&a.wrap) && !cx.opts.ts_drawings) {
+                        Some((dy, th)) => Self::float_box(cx.opts.ts_drawings, a, Some(&whole_box()), false, x, y + dy, w, th),
+                        None => Self::float_box(cx.opts.ts_drawings, a, wb, csw, x, y, w, h),
+                    })
                 }
                 _ => None,
             };
@@ -1272,7 +1354,19 @@ impl Engine {
             tb_content = Some(self.tb_final_layout(cx, tf, x, y, ps)?);
         }
         let mut items = PassItems::new();
-        self.paint_object(cx, run, false, x, y, w, h, tb_content.as_ref(), ps, false, &mut items)?;
+        self.paint_object(
+            cx,
+            run,
+            false,
+            x,
+            y,
+            drawn.map_or(w, |d| d.0),
+            drawn.map_or(h, |d| d.1),
+            tb_content.as_ref(),
+            ps,
+            false,
+            &mut items,
+        )?;
         let body_top = self.ps(ps)?.body_top;
         let mut obj = PlacedObject {
             run: run_ref,
@@ -1358,8 +1452,12 @@ impl Engine {
             // turned between 45° and 135° (or 225° and 315°): the box swaps width and height about
             // its centre (oracle tb-rot90)
             let sw = wb.is_none() && swaps_box(float_rot(run));
-            let mut fb = self.float_box(a, wb, sw, x, y, w, h);
-            if let (Some(poly), Some(_)) = (&a.wrap_poly, wb) {
+            let band = text_band(textbox, tb_content.as_ref(), h).filter(|_| tight(&a.wrap) && !self.in_hf && !cx.opts.ts_drawings);
+            let mut fb = match band {
+                Some((dy, th)) => Self::float_box(cx.opts.ts_drawings, a, Some(&whole_box()), false, x, y + dy, w, th),
+                None => Self::float_box(cx.opts.ts_drawings, a, wb, sw, x, y, w, h),
+            };
+            if let (Some(poly), Some(_), None) = (&a.wrap_poly, wb, band) {
                 fb.poly = Some(poly.iter().map(|(u, v)| (x + w * u.to_number(), y + h * v.to_number())).collect());
             }
             // (the body's tables go below them too — oracle tblfloat)
@@ -1430,7 +1528,7 @@ impl Engine {
 
     /// The wrap box of a float (`FloatBox` of `placeFloat`).
     #[expect(clippy::too_many_arguments, reason = "the TS expression's inputs")]
-    fn float_box(&self, a: &DrawingAnchor, wb: Option<&crate::model::WrapBox>, sw: bool, x: f64, y: f64, w: f64, h: f64) -> FloatBox {
+    fn float_box(ts: bool, a: &DrawingAnchor, wb: Option<&crate::model::WrapBox>, sw: bool, x: f64, y: f64, w: f64, h: f64) -> FloatBox {
         let (bx, by, bw, bh) = match wb {
             Some(b) => {
                 let (x0, y0, x1, y1) = (b.x0.to_number(), b.y0.to_number(), b.x1.to_number(), b.y1.to_number());
@@ -1439,17 +1537,32 @@ impl Engine {
             None if sw => (x + (w - h) / 2.0, y + (h - w) / 2.0, h, w),
             None => (x, y, w, h),
         };
+        // the text keeps away from the effects and the outline too; a contour says itself where it goes (corpus wrapextent)
+        let vml = !ts && a.vml_extent.is_some();
+        let extent = match wb {
+            _ if ts => None,
+            Some(_) => a.vml_extent.as_ref(),
+            None => a.effect_extent.as_ref().or(a.vml_extent.as_ref()),
+        };
+        let out = |side: fn(&crate::model::Ltrb) -> JsNumber| extent.map_or(0.0, |e| side(e).to_number());
         FloatBox {
             x: bx,
             y: by,
             w: bw,
             h: bh,
             wrap: a.wrap.to_string().into(),
-            side: Some(a.wrap_text.as_deref().map_or_else(|| "bothSides".into(), Into::into)),
-            dist_l: n0(a.dist_l),
-            dist_r: n0(a.dist_r),
-            dist_t: n0(a.dist_t),
-            dist_b: n0(a.dist_b),
+            side: Some(match a.wrap_text.as_deref() {
+                Some("largest") if ts => LARGEST_AT_LINE.into(),
+                // (with the same room on both sides Word takes the left one, but of a centred object the right one)
+                Some("largest") if a.pos_h.align.as_deref() == Some("center") => LARGEST_OF_CENTRED.into(),
+                side => side.unwrap_or("bothSides").into(),
+            }),
+            // (a VML object keeps the text 9 pt away on each side unless its style says how much)
+            dist_l: if vml && a.dist_l.is_none() { 180.0 } else { n0(a.dist_l) } + out(|e| e.l),
+            dist_r: if vml && a.dist_r.is_none() { 180.0 } else { n0(a.dist_r) } + out(|e| e.r),
+            dist_t: n0(a.dist_t) + out(|e| e.t),
+            // (Word's line below a VML object, not the one beside it, stands a third of a point further down)
+            dist_b: n0(a.dist_b) + out(|e| e.b) + if vml && &*a.wrap == "topAndBottom" { 7.0 } else { 0.0 },
             body_only: false,
             poly: None,
         }

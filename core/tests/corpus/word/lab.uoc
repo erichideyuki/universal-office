@@ -1,0 +1,4744 @@
+uo-corpus 1
+
+=== A-a1-one-en-run
+--- [Content_Types].xml < @[Content_Types].xml-9
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8"?>
+--- _rels/.rels < @.rels-2
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8"?>
+--- word/_rels/document.xml.rels < @document.xml.rels-13
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8"?>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<w:body>
+<w:p>
+<w:pPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">ref Hxg</w:t>
+</w:r>
+</w:p>
+@+ 4 6
+<w:t xml:space="preserve">texto Hxg </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve"> fim</w:t>
+@+ 11 8
+@+ 10 3
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="624" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml < @styles.xml-23
+@@ 1 2
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+@@ 8 2
+<w:lang w:val="pt-BR"/>
+@@ 17 1
+</w:docDefaults>
+@@ 20 42
+</w:style>
+--- word/settings.xml < @settings.xml-6
+@@ 2 4
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 116.86 11.04 refHxg
+l 94.7 = 156.61 = textoHxgfim
+l 108.14 = 116.86 = refHxg
+
+=== A-a10-noproof-5en-runs
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a1-one-en-run
+@@ 24 0
+<w:noProof/>
+@+ 24 5
+<w:sz w:val="40"/>
+<w:noProof/>
+@+ 24 5
+<w:sz w:val="40"/>
+<w:noProof/>
+@+ 24 5
+<w:sz w:val="40"/>
+<w:noProof/>
+@+ 24 5
+<w:sz w:val="40"/>
+<w:noProof/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < A-a1-one-en-run
+@@ 4 1
+l 94.7 = 196.59 = textoHxgfim
+
+=== A-a11-bold-5en-runs
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a10-noproof-5en-runs
+@@ 24 1
+<w:b/>
+@@ 31 1
+<w:b/>
+@@ 38 1
+<w:b/>
+@@ 45 1
+<w:b/>
+@@ 52 1
+<w:b/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office = A-a10-noproof-5en-runs
+
+=== A-a2-five-en-runs
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a11-bold-5en-runs
+@@ 24 1
+@@ 31 1
+@@ 38 1
+@@ 45 1
+@@ 52 1
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office = A-a10-noproof-5en-runs
+
+=== A-a3-one-run-5en
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a1-one-en-run
+@@ 25 1
+<w:t xml:space="preserve">     </w:t>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office = A-a10-noproof-5en-runs
+
+=== A-a4-formtext-5en-runs
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a10-noproof-5en-runs
+@@ 24 0
+</w:rPr>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val=""/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+@+ 48 4
+</w:rPr>
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+@+ 48 4
+</w:rPr>
+<w:fldChar w:fldCharType="separate"/>
+@+ 48 4
+@@ 55 0
+@+ 48 4
+</w:rPr>
+<w:fldChar w:fldCharType="end"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < A-a10-noproof-5en-runs
+@@ 4 2
+l 103.22 = 196.59 = textoHxgfim
+l 119.18 = 116.86 = refHxg
+
+=== A-a5-formtext-5en-runs-fldplain
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a4-formtext-5en-runs
+@@ 23 1
+@@ 36 1
+@@ 42 1
+@@ 83 1
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office = A-a4-formtext-5en-runs
+
+=== A-a6-formtext-1en
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a4-formtext-5en-runs
+@@ 49 29
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < A-a4-formtext-5en-runs
+@@ 4 1
+l 103.22 = 156.61 = textoHxgfim
+
+=== A-a7-formtext-5sp
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a6-formtext-1en
+@@ 50 1
+<w:t xml:space="preserve"> </w:t>
+@+ 51 5
+<w:t xml:space="preserve"> </w:t>
+@+ 51 5
+<w:t xml:space="preserve"> </w:t>
+@+ 51 5
+<w:t xml:space="preserve"> </w:t>
+@+ 51 5
+<w:t xml:space="preserve"> </w:t>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < A-a10-noproof-5en-runs
+@@ 4 1
+l 94.7 = 169.33 = textoHxgfim
+
+=== A-a8-nbsp
+@ why font: equal with Word's fonts; the open one gives a line with 20 pt no-break spaces another height
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a3-one-run-5en
+@@ 25 1
+<w:t xml:space="preserve"> </w:t>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < A-a6-formtext-1en
+@@ 4 1
+l 103.22 = 151.21 = textoHxgfim
+
+=== A-a9-mergefield-5en
+@ why engine: twenty-point en spaces of a MERGEFIELD result make the line higher in Word; in this file only (textrules/tr-field-en)
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a4-formtext-5en-runs
+@@ 25 8
+<w:fldChar w:fldCharType="begin"/>
+@@ 38 1
+<w:instrText xml:space="preserve"> MERGEFIELD x </w:instrText>
+@@ 49 1
+@@ 56 1
+@@ 63 1
+@@ 70 1
+@@ 77 1
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < A-a10-noproof-5en-runs
+@@ 5 1
+l 119.18 = 116.86 = refHxg
+
+=== A-enspace
+@ why engine: as A-a9-mergefield-5en
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-a4-formtext-5en-runs
+@@ 10 0
+<w:t xml:space="preserve">inicio Hxg</w:t>
+@+ 91 8
+<w:t xml:space="preserve">a1-one-en-run Hxg </w:t>
+@+ 80 5
+@+ 79 4
+@+ 89 10
+@@ 19 1
+<w:t xml:space="preserve">a2-five-en-runs Hxg </w:t>
+@@ 25 0
+@+ 79 6
+@+ 79 6
+@+ 79 6
+@+ 79 6
+@+ 79 4
+@+ 89 13
+@+ 93 6
+<w:t xml:space="preserve">a3-one-run-5en Hxg </w:t>
+@+ 80 5
+<w:t xml:space="preserve">     </w:t>
+@+ 86 16
+@+ 93 6
+<w:t xml:space="preserve">a4-formtext-5en-runs Hxg </w:t>
+@+ 80 5
+@@ 86 0
+@+ 86 16
+@+ 93 6
+<w:t xml:space="preserve">a5-formtext-5en-runs-fldplain Hxg </w:t>
+@+ 86 4
+@+ 25 11
+@+ 37 5
+@+ 43 40
+@+ 84 18
+@+ 93 6
+<w:t xml:space="preserve">a6-formtext-1en Hxg </w:t>
+@+ 20 29
+@+ 78 24
+@+ 93 6
+<w:t xml:space="preserve">a7-formtext-5sp Hxg </w:t>
+@+ 20 29
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 80 5
+<w:t xml:space="preserve"> </w:t>
+@+ 80 5
+<w:t xml:space="preserve"> </w:t>
+@+ 80 5
+<w:t xml:space="preserve"> </w:t>
+@+ 80 5
+<w:t xml:space="preserve"> </w:t>
+@+ 80 22
+@+ 93 6
+<w:t xml:space="preserve">a8-nbsp Hxg </w:t>
+@+ 80 5
+<w:t xml:space="preserve"> </w:t>
+@+ 86 16
+@+ 93 6
+<w:t xml:space="preserve">a9-mergefield-5en Hxg </w:t>
+@+ 80 5
+<w:fldChar w:fldCharType="begin"/>
+@+ 80 5
+<w:instrText xml:space="preserve"> MERGEFIELD x </w:instrText>
+@+ 39 10
+@+ 78 7
+@+ 79 6
+@+ 79 6
+@+ 79 6
+@+ 79 23
+@+ 93 6
+<w:t xml:space="preserve">a10-noproof-5en-runs Hxg </w:t>
+@+ 45 38
+@+ 89 13
+@+ 93 6
+<w:t xml:space="preserve">a11-bold-5en-runs Hxg </w:t>
+@+ 80 4
+<w:b/>
+@+ 78 6
+<w:b/>
+@+ 78 6
+<w:b/>
+@+ 78 6
+<w:b/>
+@+ 78 6
+<w:b/>
+@+ 78 2
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 128.01 11.04 inicioHxg
+l 94.7 = 197.89 = a1-one-en-runHxgfim
+l 108.14 = 116.86 = refHxg
+l 121.58 = 241.38 = a2-five-en-runsHxgfim
+l 135.02 = 116.86 = refHxg
+l 148.46 = 243.42 = a3-one-run-5enHxgfim
+l 161.9 = 116.86 = refHxg
+l 183.86 = 270.06 = a4-formtext-5en-runsHxgfim
+l 199.7 = 116.86 = refHxg
+l 221.66 = 307.02 = a5-formtext-5en-runs-fldplainHxgfim
+l 237.5 = 116.86 = refHxg
+l 259.46 = 207.04 = a6-formtext-1enHxgfim
+l 275.45 = 116.86 = refHxg
+l 288.89 = 218.58 = a7-formtext-5spHxgfim
+l 302.33 = 116.86 = refHxg
+l 324.29 = 163.69 = a8-nbspHxgfim
+l 340.13 = 116.86 = refHxg
+l 353.57 = 256.02 = a9-mergefield-5enHxgfim
+l 377.93 = 116.86 = refHxg
+l 391.37 = 272.34 = a10-noproof-5en-runsHxgfim
+l 404.81 = 116.86 = refHxg
+l 418.25 = 256.14 = a11-bold-5en-runsHxgfim
+l 431.69 = 116.86 = refHxg
+
+=== Aptos-left
+@ needs-font Aptos
+--- [Content_Types].xml < A-a1-one-en-run
+@@ 5 1
+@@ 7 1
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels < A-a1-one-en-run
+@@ 3 2
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+<w:ind w:left="0" w:right="0"/>
+<w:jc w:val="left"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:sz w:val="22"/>
+<w:lang w:val="en-US"/>
+</w:rPr>
+<w:t xml:space="preserve">When the wind turns to the north the small boats of the harbour come back one after another, and whoever waits on the pier counts the lamps in a low voice so that nobody notices how long the evening has become. When the wind turns to the north the small boats of the harbour come back one after another, and whoever waits on the pier counts the lamps in a low voice so that nobody notices how long the evening has become. When the wind turns to the north the small boats of the harbour come back one after another, and whoever waits on the pier counts the lamps in a low voice so that nobody notices how long the evening has become. When the wind turns to the north the small boats of the harbour come back one after another, and whoever waits on the pier counts the lamps in a low voice so that nobody notices how long the evening has become. When the wind turns to the north the small boats of the harbour come back one after another, and whoever waits on the pier counts the lamps in a low voice so that nobody notices how long the evening has become. When the wind turns</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1710" w:right="1701" w:bottom="1417" w:left="1701" w:header="709" w:footer="0" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/settings.xml < A-a1-one-en-run
+@@ 2 1
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 482.46 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafter
+l 111.38 = 489.28 = another,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 126.98 = 487.37 = noticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmall
+l 142.46 = 498.84 = boatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+l 158.06 = 501.21 = thelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.When
+l 173.66 = 494.01 = thewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 189.14 = 507.27 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+l 204.74 = 485.73 = longtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsofthe
+l 220.22 = 509.01 = harbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsina
+l 235.82 = 502.59 = lowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+l 251.42 = 487.36 = tothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 266.93 = 484.58 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 282.53 = 284.29 = eveninghasbecome.Whenthewindturns
+
+=== Arial-left
+--- [Content_Types].xml = Aptos-left
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = Aptos-left
+--- word/document.xml < Aptos-left
+@@ 12 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+--- word/settings.xml = Aptos-left
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 495.6 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafter
+l 110.54 = 504.51 = another,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 125.18 = 501.38 = noticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmall
+l 139.82 = 478.32 = boatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepier
+l 154.46 = 477.79 = countsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghas
+l 169.1 = 494.13 = become.Whenthewindturnstothenorththesmallboatsoftheharbourcomeback
+l 183.74 = 490.2 = oneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoiceso
+l 198.38 = 487.05 = thatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothe
+l 213.02 = 498.15 = norththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaits
+l 227.66 = 470.64 = onthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 242.3 = 500.41 = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbour
+l 257.06 = 503.34 = comebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalow
+l 271.73 = 499.95 = voicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== B-b1-hdr-tight-behind
+--- [Content_Types].xml < A-a1-one-en-run
+@@ 9 0
+<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels < A-a1-one-en-run
+@@ 5 0
+<Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
+--- word/document.xml < A-a9-mergefield-5en
+@@ 10 78
+<w:t xml:space="preserve">BODY Hxg</w:t>
+@@ 91 0
+<w:headerReference w:type="default" r:id="rId10"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+</w:tblBorders>
+<w:tblCellMar>
+<w:left w:w="0" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="280"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8000" w:type="dxa"/>
+<w:gridSpan w:val="2"/>
+<w:vAlign w:val="center"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:spacing w:before="20" w:after="20"/>
+<w:jc w:val="center"/>
+<w:rPr>
+<w:b/>
+<w:sz w:val="16"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>2142490</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="margin">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2033270" cy="191770"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+<wp:docPr id="1" name="Img"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="i.png"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rId20"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2033270" cy="191770"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="229"/>
+@+ 24 3
+<w:tcW w:w="4000" w:type="dxa"/>
+@+ 29 12
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">ROWTWO Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 98 17
+<w:t xml:space="preserve">right</w:t>
+@+ 90 4
+</w:tbl>
+<w:p/>
+</w:hdr>
+--- word/_rels/header1.xml.rels
+<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId20" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/i.png"/>
+</Relationships>
+--- word/media/i.png : base64
+iVBORw0KGgoAAAANSUhEUgAAACgAAAAECAIAAABz8up3AAAAEUlEQVR4nGNoGCDAMGoxvQAA7yLwASqmhWwAAAAASUVORK5CYII=
+--- !office
+look
+page 595.32 841.92
+l 58.8 152.66 395.21 11.04 ROWTWOHxgright
+l 87.14 85.1 129.56 = BODYHxg
+o path 85.1 31.2 485.13 31.68
+o path = 46.8 285.16 47.28
+o path 285.17 = 285.65 =
+o path 285.65 = 485.14 =
+o path 84.38 62.76 285.16 63.24
+o path 284.45 = 284.93 =
+o path 284.93 = 485.14 =
+o image 253.75 31.7 413.85 46.8
+
+=== B-b10-tall-poly50
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b1-hdr-tight-behind
+@@ 50 1
+<wp:extent cx="2033270" cy="508000"/>
+@@ 55 2
+<wp:lineTo x="0" y="10800"/>
+<wp:lineTo x="21600" y="10800"/>
+@@ 79 1
+<a:ext cx="2033270" cy="508000"/>
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-b1-hdr-tight-behind
+@@ 3 2
+l 63.72 152.66 395.21 11.04 ROWTWOHxgright
+l 92.06 85.1 129.56 = BODYHxg
+@@ 6 1
+o path = 51.72 285.16 52.2
+@@ 9 1
+o path 84.38 67.68 285.16 68.16
+@@ 12 1
+o image 253.75 31.7 413.85 71.7
+
+=== B-b11-tall-poly100
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b10-tall-poly50
+@@ 55 2
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-b10-tall-poly50
+@@ 3 2
+l 83.78 152.66 395.21 11.04 ROWTWOHxgright
+l 111.98 85.1 129.56 = BODYHxg
+@@ 6 1
+o path = 71.76 285.16 72.24
+@@ 9 1
+o path 84.38 87.62 285.16 88.1
+
+=== B-b12-tall-poly50-front
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b10-tall-poly50
+@@ 42 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-b10-tall-poly50
+
+=== B-b2-hdr-tight-front
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b12-tall-poly50-front
+@@ 50 1
+<wp:extent cx="2033270" cy="191770"/>
+@@ 55 2
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+@@ 79 1
+<a:ext cx="2033270" cy="191770"/>
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-b1-hdr-tight-behind
+
+=== B-b3-hdr-square-front
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b2-hdr-tight-front
+@@ 52 9
+<wp:wrapSquare wrapText="bothSides"/>
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-b1-hdr-tight-behind
+
+=== B-b4-hdr-none-behind
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b1-hdr-tight-behind
+@@ 52 9
+<wp:wrapNone/>
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-b11-tall-poly100
+@@ 3 2
+l 57.72 152.66 395.21 11.04 ROWTWOHxgright
+l 86.06 85.1 129.56 = BODYHxg
+o image 253.75 31.7 413.85 46.8
+@@ 6 1
+o path = 45.72 285.16 46.2
+@@ 9 1
+o path 84.38 61.68 285.16 62.16
+@@ 12 1
+
+=== B-b5-hdr-tight-behind-tall
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml = B-b11-tall-poly100
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-b11-tall-poly100
+
+=== B-b6-hdr-tight-behind-para
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b1-hdr-tight-behind
+@@ 47 1
+<wp:positionV relativeFrom="paragraph">
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-b1-hdr-tight-behind
+
+=== B-b7-hdr-tight-front-tall
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b12-tall-poly50-front
+@@ 55 2
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-b11-tall-poly100
+
+=== B-b8-hdr-square-para-tall
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b7-hdr-tight-front-tall
+@@ 47 1
+<wp:positionV relativeFrom="paragraph">
+@@ 52 9
+<wp:wrapSquare wrapText="bothSides"/>
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-b11-tall-poly100
+@@ 6 1
+o path = 71.64 285.16 72.12
+
+=== B-b9-poly894
+--- [Content_Types].xml = B-b1-hdr-tight-behind
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
+--- word/document.xml = B-b1-hdr-tight-behind
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/header1.xml < B-b1-hdr-tight-behind
+@@ 55 2
+<wp:lineTo x="0" y="19311"/>
+<wp:lineTo x="21600" y="19311"/>
+--- word/_rels/header1.xml.rels = B-b1-hdr-tight-behind
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-b4-hdr-none-behind
+@@ 5 1
+@@ 13 0
+o image 253.75 31.97 413.85 47.07
+
+=== B-body-b1-hdr-tight-behind
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels < B-b1-hdr-tight-behind
+@@ 5 1
+<Relationship Id="rId20" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/i.png"/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="8000" w:type="dxa"/>
+<w:tblLayout w:type="fixed"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+</w:tblBorders>
+<w:tblCellMar>
+<w:left w:w="0" w:type="dxa"/>
+<w:right w:w="0" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="4000"/>
+<w:gridCol w:w="4000"/>
+</w:tblGrid>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="280"/>
+</w:trPr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="8000" w:type="dxa"/>
+<w:gridSpan w:val="2"/>
+<w:vAlign w:val="center"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:spacing w:before="20" w:after="20"/>
+<w:jc w:val="center"/>
+<w:rPr>
+<w:b/>
+<w:sz w:val="16"/>
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="margin">
+<wp:posOffset>2142490</wp:posOffset>
+</wp:positionH>
+<wp:positionV relativeFrom="margin">
+<wp:posOffset>0</wp:posOffset>
+</wp:positionV>
+<wp:extent cx="2033270" cy="191770"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:wrapTight wrapText="bothSides">
+<wp:wrapPolygon edited="0">
+<wp:start x="0" y="0"/>
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+<wp:lineTo x="21600" y="0"/>
+<wp:lineTo x="0" y="0"/>
+</wp:wrapPolygon>
+</wp:wrapTight>
+<wp:docPr id="1" name="Img"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="1" name="i.png"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rId20"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2033270" cy="191770"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+<w:tr>
+<w:trPr>
+<w:trHeight w:val="229"/>
+@+ 25 3
+<w:tcW w:w="4000" w:type="dxa"/>
+@+ 30 12
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">ROWTWO Hxg</w:t>
+</w:r>
+</w:p>
+</w:tc>
+@+ 99 17
+<w:t xml:space="preserve">right</w:t>
+@+ 91 4
+</w:tbl>
+<w:p/>
+<w:p>
+<w:pPr>
+@+ 133 4
+<w:t xml:space="preserve">AFTER Hxg</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="624" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-b9-poly894
+@@ 3 4
+l 98.54 152.66 395.21 11.04 ROWTWOHxgright
+l 126.74 85.1 132.32 = AFTERHxg
+o path 85.1 70.8 485.13 71.28
+o path = 86.42 285.16 86.9
+@@ 9 1
+o path 84.38 102.38 285.16 102.86
+@@ 12 1
+o image 253.75 71.35 413.85 86.45
+
+=== B-body-b10-tall-poly50
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b1-hdr-tight-behind
+@@ 51 1
+<wp:extent cx="2033270" cy="508000"/>
+@@ 56 2
+<wp:lineTo x="0" y="10800"/>
+<wp:lineTo x="21600" y="10800"/>
+@@ 80 1
+<a:ext cx="2033270" cy="508000"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-body-b1-hdr-tight-behind
+@@ 3 2
+l 103.34 152.66 395.21 11.04 ROWTWOHxgright
+l 131.66 85.1 132.32 = AFTERHxg
+@@ 6 1
+o path = 91.34 285.16 91.82
+@@ 9 1
+o path 84.38 107.3 285.16 107.78
+@@ 12 1
+o image 253.75 71.35 413.85 111.35
+
+=== B-body-b11-tall-poly100
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b10-tall-poly50
+@@ 56 2
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-body-b10-tall-poly50
+@@ 3 2
+l 123.38 152.66 395.21 11.04 ROWTWOHxgright
+l 151.7 85.1 132.32 = AFTERHxg
+@@ 6 1
+o path = 111.38 285.16 111.86
+@@ 9 1
+o path 84.38 127.34 285.16 127.82
+
+=== B-body-b12-tall-poly50-front
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b10-tall-poly50
+@@ 43 1
+<wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-body-b10-tall-poly50
+
+=== B-body-b2-hdr-tight-front
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b12-tall-poly50-front
+@@ 51 1
+<wp:extent cx="2033270" cy="191770"/>
+@@ 56 2
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+@@ 80 1
+<a:ext cx="2033270" cy="191770"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-body-b1-hdr-tight-behind
+
+=== B-body-b3-hdr-square-front
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b2-hdr-tight-front
+@@ 53 9
+<wp:wrapSquare wrapText="bothSides"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-body-b1-hdr-tight-behind
+
+=== B-body-b4-hdr-none-behind
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b1-hdr-tight-behind
+@@ 53 9
+<wp:wrapNone/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-body-b11-tall-poly100
+@@ 3 2
+l 97.34 152.66 395.21 11.04 ROWTWOHxgright
+l 125.66 85.1 132.32 = AFTERHxg
+o image 253.75 71.35 413.85 86.45
+@@ 6 1
+o path = 85.34 285.16 85.82
+@@ 9 1
+o path 84.38 101.3 285.16 101.78
+@@ 12 1
+
+=== B-body-b5-hdr-tight-behind-tall
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml = B-body-b11-tall-poly100
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-body-b11-tall-poly100
+
+=== B-body-b6-hdr-tight-behind-para
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b1-hdr-tight-behind
+@@ 48 1
+<wp:positionV relativeFrom="paragraph">
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-body-b1-hdr-tight-behind
+
+=== B-body-b7-hdr-tight-front-tall
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b12-tall-poly50-front
+@@ 56 2
+<wp:lineTo x="0" y="21600"/>
+<wp:lineTo x="21600" y="21600"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-body-b11-tall-poly100
+
+=== B-body-b8-hdr-square-para-tall
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b7-hdr-tight-front-tall
+@@ 48 1
+<wp:positionV relativeFrom="paragraph">
+@@ 53 9
+<wp:wrapSquare wrapText="bothSides"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office = B-body-b11-tall-poly100
+
+=== B-body-b9-poly894
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
+--- word/document.xml < B-body-b1-hdr-tight-behind
+@@ 56 2
+<wp:lineTo x="0" y="19311"/>
+<wp:lineTo x="21600" y="19311"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- word/media/i.png = B-b1-hdr-tight-behind
+--- !office < B-body-b4-hdr-none-behind
+@@ 5 1
+@@ 13 0
+o image 253.75 71.63 413.85 86.73
+
+=== C-c1-cb-first-b200
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < A-enspace
+@@ 6 429
+<w:sectPr>
+<w:type w:val="continuous"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="720"/>
+</w:sectPr>
+@@ 439 1
+<w:t xml:space="preserve">TOP Hxg</w:t>
+@@ 448 12
+<w:t xml:space="preserve">LEFT1 Hxg</w:t>
+@@ 468 1
+<w:t xml:space="preserve">LEFT2 Hxg</w:t>
+@@ 473 0
+<w:spacing w:before="200"/>
+@@ 475 62
+<w:br w:type="column"/>
+@@ 538 4
+@@ 545 1
+<w:t xml:space="preserve">RIGHT1 Hxg</w:t>
+@@ 554 41
+<w:t xml:space="preserve">RIGHT2 Hxg</w:t>
+@@ 603 1
+<w:t xml:space="preserve">RIGHT3 Hxg</w:t>
+@@ 608 0
+<w:sectPr>
+<w:type w:val="continuous"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:num="2" w:space="720"/>
+</w:sectPr>
+@@ 612 41
+<w:t xml:space="preserve">RIGHT4 Hxg</w:t>
+@@ 661 1
+<w:t xml:space="preserve">NEXT Hxg</w:t>
+@@ 665 0
+<w:type w:val="continuous"/>
+@@ 666 1
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="720"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 122.49 11.04 TOPHxg
+l 94.7 = 130.17 = LEFT1Hxg
+l 108.14 = = = LEFT2Hxg
+l 104.66 315.67 368.29 = RIGHT1Hxg
+l 118.1 = = = RIGHT2Hxg
+l 131.54 = = = RIGHT3Hxg
+l 144.98 = = = RIGHT4Hxg
+l 158.42 85.1 127.74 = NEXTHxg
+
+=== C-c2-cb-after-text-b200
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < C-c1-cb-first-b200
+@@ 42 0
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">antes </w:t>
+</w:r>
+<w:r>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < C-c1-cb-first-b200
+@@ 6 5
+l 131.54 = 109.25 = antes
+l 94.7 315.67 368.29 = RIGHT1Hxg
+l 108.14 = = = RIGHT2Hxg
+l 121.58 = = = RIGHT3Hxg
+l 135.02 = = = RIGHT4Hxg
+l 148.46 85.1 127.74 = NEXTHxg
+
+=== C-c3-cb-first-b0
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < C-c1-cb-first-b200
+@@ 39 1
+<w:spacing w:before="0"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < C-c2-cb-after-text-b200
+@@ 6 1
+
+=== Calibri-left
+--- [Content_Types].xml = Aptos-left
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = Aptos-left
+--- word/document.xml < Arial-left
+@@ 12 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>
+--- word/settings.xml = Aptos-left
+--- !office
+look
+page 595.32 841.92
+l 96.02 85.1 507.09 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 111.5 = 488.86 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+l 127.1 = 510.12 = longtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbour
+l 142.58 = 508.3 = comebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoiceso
+l 158.18 = 502.56 = thatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththe
+l 173.78 = 507.07 = smallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+l 189.26 = 500.31 = thelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthe
+l 204.86 = 479.61 = windturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,and
+l 220.34 = 508.59 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 235.94 = 497.6 = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 251.54 = 502.21 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+l 267.05 = 407.77 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== CalibriLight-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = Aptos-left
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = Aptos-left
+--- word/document.xml < Calibri-left
+@@ 12 1
+<w:rFonts w:ascii="Calibri Light" w:hAnsi="Calibri Light"/>
+--- word/settings.xml = Aptos-left
+--- !office
+look
+page 595.32 841.92
+l 96.02 85.1 502 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 111.5 = 505.36 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlong
+l 127.1 = 483.77 = theeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbour
+l 142.58 = 503.18 = comebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoiceso
+l 158.18 = 497.71 = thatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththe
+l 173.78 = 501.98 = smallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+l 189.26 = 495.34 = thelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthe
+l 204.86 = 474.89 = windturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,and
+l 220.34 = 503.31 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 235.94 = 493.03 = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 251.54 = 496.92 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+l 267.05 = 404.04 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== Cambria-left
+--- [Content_Types].xml = Aptos-left
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = Aptos-left
+--- word/document.xml < CalibriLight-left
+@@ 12 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/>
+--- word/settings.xml = Aptos-left
+--- !office
+look
+page 595.32 841.92
+l 96.02 85.1 482.14 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafter
+l 110.9 = 487.74 = another,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 125.78 = 485.54 = noticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmall
+l 140.78 = 495.51 = boatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+l 155.66 = 497.07 = thelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.When
+l 170.66 = 492.52 = thewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 185.54 = 506.17 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+l 200.54 = 484.1 = longtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsofthe
+l 215.42 = 506.43 = harbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsina
+l 230.42 = 500.53 = lowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+l 245.3 = 484.52 = tothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 260.3 = 482.82 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 275.21 = 282.81 = eveninghasbecome.Whenthewindturns
+
+=== D-d1-after-table
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < B-body-b8-hdr-square-para-tall
+@@ 4 0
+@+ 136 6
+<w:t xml:space="preserve">TOP Hxg</w:t>
+</w:r>
+</w:p>
+@@ 7 1
+@@ 11 1
+@@ 13 4
+@@ 19 2
+<w:gridCol w:w="8000"/>
+@@ 23 3
+@@ 29 2
+@@ 33 8
+@@ 42 41
+<w:t>cell</w:t>
+@@ 87 9
+</w:tbl>
+@@ 98 6
+<w:spacing w:before="240" w:after="120"/>
+@@ 106 3
+<w:br w:type="page"/>
+@@ 110 16
+@@ 129 1
+<w:t xml:space="preserve">PAGE2 Hxg</w:t>
+@@ 132 4
+@@ 142 1
+<w:t xml:space="preserve">NEXT Hxg</w:t>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 122.49 11.04 TOPHxg
+l 95.18 85.58 100 = cell
+o path 85.1 84.26 485.13 84.74
+o path 84.38 98.3 = 98.78
+page 595.32 841.92
+l 81.24 85.1 134.12 = PAGE2Hxg
+l 100.7 = 127.74 = NEXTHxg
+
+=== D-d2-after-para
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < D-d1-after-table
+@@ 13 16
+@@ 30 0
+<w:pPr>
+</w:pPr>
+@@ 31 1
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">prev para</w:t>
+@@ 34 3
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < D-d1-after-table
+@@ 4 3
+l 94.7 = 127.17 = prevpara
+@@ 8 1
+l 81.24 = 134.12 = PAGE2Hxg
+
+=== D-d3-after-table-text-first
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < D-d1-after-table
+@@ 42 0
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">antes </w:t>
+</w:r>
+<w:r>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < D-d1-after-table
+@@ 5 0
+l 121.1 85.1 109.25 = antes
+@@ 8 1
+l 81.24 = 134.12 = PAGE2Hxg
+
+=== E-e1-like
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0" w:line="226" w:lineRule="exact"/>
+<w:ind w:left="100"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">TITLE Hxg</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+<w:sectPr>
+<w:type w:val="continuous"/>
+<w:pgSz w:w="11920" w:h="16840"/>
+<w:pgMar w:top="620" w:right="620" w:bottom="280" w:left="620" w:header="720" w:footer="720" w:gutter="0"/>
+<w:cols w:space="720"/>
+</w:sectPr>
+</w:pPr>
+</w:p>
+<w:p>
+<w:pPr>
+<w:spacing w:before="14" w:after="0" w:line="250" w:lineRule="auto"/>
+<w:ind w:left="100" w:right="-54"/>
+@+ 8 6
+<w:t xml:space="preserve">LEFT ONE TWO THREE FOUR FIVE SIX</w:t>
+@+ 15 4
+<w:spacing w:after="0" w:line="250" w:lineRule="auto"/>
+<w:ind w:left="100" w:right="146"/>
+@+ 32 6
+<w:t xml:space="preserve">LEFT TAIL</w:t>
+</w:r>
+@+ 46 5
+<w:tab/>
+@+ 39 4
+<w:spacing w:before="14" w:after="0" w:line="240" w:lineRule="auto"/>
+<w:ind w:right="-20" w:firstLine="720"/>
+</w:pPr>
+<w:r>
+<w:br w:type="column"/>
+</w:r>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">RIGHT ONE</w:t>
+@+ 59 4
+<w:spacing w:before="10" w:after="0" w:line="250" w:lineRule="auto"/>
+<w:ind w:right="2121" w:firstLine="720"/>
+@+ 45 6
+<w:t xml:space="preserve">RIGHT TWO</w:t>
+@+ 73 12
+<w:t xml:space="preserve">RIGHT THREE</w:t>
+@+ 86 4
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+@+ 64 3
+@+ 94 4
+<w:t xml:space="preserve">RIGHT FOUR</w:t>
+@+ 99 4
+<w:spacing w:after="0" w:line="276" w:lineRule="auto"/>
+<w:ind w:firstLine="720"/>
+@+ 20 4
+<w:cols w:num="2" w:space="720" w:equalWidth="0">
+<w:col w:w="2556" w:space="3300"/>
+<w:col w:w="4824"/>
+</w:cols>
+</w:sectPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">RIGHT LAST</w:t>
+@+ 112 4
+<w:spacing w:before="6" w:after="0" w:line="200" w:lineRule="exact"/>
+<w:rPr>
+@+ 109 2
+@+ 26 4
+<w:spacing w:after="0" w:line="226" w:lineRule="exact"/>
+<w:ind w:left="65" w:right="174"/>
+<w:jc w:val="center"/>
+@+ 105 5
+<w:b/>
+<w:position w:val="-1"/>
+</w:rPr>
+<w:t xml:space="preserve">NEXT SECTION Hxg</w:t>
+</w:r>
+</w:p>
+@+ 20 6
+</w:body>
+</w:document>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office
+look
+page 596.04 842.04
+l 39.96 36 82.96 9.96 TITLEHxg
+l 52.44 = 147.01 = LEFTONETWOTHREE
+l 64.32 = 108.05 = FOURFIVESIX
+l 76.32 = 83.88 = LEFTTAIL
+l 53.4 359.83 409.5 11.04 RIGHTONE
+l 66.24 = 416.44 9.96 RIGHTTWO
+l 78.72 = 426.97 = RIGHTTHREE
+l 90.74 = 421.81 = RIGHTFOUR
+l 103.34 = 411.66 11.04 RIGHTLAST
+l 128.18 247.49 342.3 9.96 NEXTSECTIONHxg b
+
+=== E-e2-b0
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < E-e1-like
+@@ 63 1
+<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < E-e1-like
+@@ 7 6
+l 52.68 359.83 409.5 11.04 RIGHTONE
+l 65.52 = 416.44 9.96 RIGHTTWO
+l 78 = 426.97 = RIGHTTHREE
+l 90.02 = 421.81 = RIGHTFOUR
+l 102.62 = 411.66 11.04 RIGHTLAST
+l 127.46 247.49 342.3 9.96 NEXTSECTIONHxg b
+
+=== E-e3-b0-last240
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < E-e2-b0
+@@ 116 1
+<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < E-e2-b0
+@@ 12 1
+l 125.42 247.49 342.3 9.96 NEXTSECTIONHxg b
+
+=== E-e4-b0-noempty
+--- [Content_Types].xml = A-a1-one-en-run
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = A-a1-one-en-run
+--- word/document.xml < E-e2-b0
+@@ 136 8
+--- word/styles.xml = A-a1-one-en-run
+--- word/settings.xml = A-a1-one-en-run
+--- !office < E-e3-b0-last240
+@@ 12 1
+l 117.14 247.49 342.3 9.96 NEXTSECTIONHxg b
+
+=== TimesNewRoman-left
+--- [Content_Types].xml = Aptos-left
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = Aptos-left
+--- word/document.xml < Cambria-left
+@@ 12 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>
+--- word/settings.xml = Aptos-left
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 493.31 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 110.54 = 504.16 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlong
+l 125.18 = 501.4 = theeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 139.82 = 493.57 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+l 154.46 = 497.34 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmall
+l 169.1 = 485.53 = boatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthe
+l 183.74 = 502.2 = lampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewind
+l 198.38 = 508.69 = turnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaits
+l 213.02 = 489.84 = onthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghas
+l 227.66 = 495.49 = become.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafter
+l 242.3 = 497.86 = another,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+l 257.06 = 331.32 = howlongtheeveninghasbecome.Whenthewindturns
+
+=== ensp
+--- [Content_Types].xml < B-b1-hdr-tight-behind
+@@ 7 1
+@@ 9 1
+<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels < B-body-b1-hdr-tight-behind
+@@ 3 3
+<Relationship Id="rS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+<Relationship Id="rT" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+--- word/document.xml < E-e4-b0-noempty
+@@ 2 1
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+@@ 6 2
+@+ 141 2
+</w:rPr>
+@@ 12 1
+@@ 14 1
+<w:t>X</w:t>
+@@ 19 7
+@+ 141 2
+</w:rPr>
+@@ 30 2
+@+ 141 2
+</w:rPr>
+@@ 36 1
+@@ 38 1
+<w:t>X</w:t>
+@@ 43 2
+@+ 141 2
+</w:rPr>
+@@ 48 0
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 132 4
+<w:rPr>
+@@ 49 1
+@@ 51 1
+@+ 139 4
+</w:rPr>
+<w:t>X</w:t>
+@@ 53 0
+</w:p>
+<w:p>
+<w:pPr>
+@+ 141 2
+</w:rPr>
+</w:pPr>
+@@ 55 0
+</w:rPr>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Texto1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+@+ 68 4
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+@+ 68 4
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 68 4
+<w:fldChar w:fldCharType="end"/>
+@+ 132 4
+<w:rPr>
+@@ 56 1
+@@ 58 1
+@+ 139 4
+</w:rPr>
+<w:t>X</w:t>
+@@ 63 2
+@+ 141 2
+</w:rPr>
+@@ 67 1
+@+ 141 2
+</w:rPr>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Texto1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+@@ 71 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+@@ 72 1
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+@@ 74 0
+@+ 140 3
+</w:rPr>
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+</w:rPr>
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+@@ 77 2
+@+ 141 2
+</w:rPr>
+@@ 83 1
+@@ 85 1
+<w:t>X</w:t>
+@@ 90 2
+@+ 141 2
+</w:rPr>
+@@ 95 0
+</w:rPr>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Texto1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+@+ 68 4
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+@+ 68 4
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:rPr>
+@@ 96 1
+<w:noProof/>
+@@ 98 1
+<w:t xml:space="preserve"> </w:t>
+@@ 100 0
+@+ 140 3
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 68 4
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+@@ 103 2
+@+ 141 2
+</w:rPr>
+@@ 109 1
+@@ 111 1
+<w:t>X</w:t>
+@@ 116 11
+@+ 141 2
+</w:rPr>
+@@ 131 1
+<w:fldChar w:fldCharType="begin">
+</w:fldChar>
+@@ 133 0
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:instrText xml:space="preserve"> QUOTE "x" </w:instrText>
+@+ 68 4
+<w:fldChar w:fldCharType="separate"/>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 68 4
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+@@ 136 3
+@+ 141 2
+</w:rPr>
+@@ 143 3
+@@ 147 1
+<w:t>X</w:t>
+@@ 150 0
+<w:p>
+<w:pPr>
+@+ 141 2
+</w:rPr>
+@+ 139 4
+</w:rPr>
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Texto1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+@+ 52 4
+</w:rPr>
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+@+ 52 4
+</w:rPr>
+<w:fldChar w:fldCharType="separate"/>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 52 4
+</w:rPr>
+<w:fldChar w:fldCharType="end"/>
+@+ 132 4
+@+ 141 2
+</w:rPr>
+@+ 139 4
+</w:rPr>
+<w:t>X</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="9344"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="9344" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+@+ 141 2
+</w:rPr>
+@+ 127 4
+<w:fldChar w:fldCharType="begin">
+<w:ffData>
+<w:name w:val="Texto1"/>
+<w:enabled/>
+<w:calcOnExit w:val="0"/>
+<w:textInput/>
+</w:ffData>
+</w:fldChar>
+@+ 68 4
+<w:instrText xml:space="preserve"> FORMTEXT </w:instrText>
+@+ 68 4
+<w:fldChar w:fldCharType="separate"/>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+@+ 68 4
+<w:fldChar w:fldCharType="end"/>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:pPr>
+@+ 141 2
+</w:rPr>
+@+ 139 4
+</w:rPr>
+<w:t>X</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="9344"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="9344" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+@+ 141 2
+</w:rPr>
+</w:pPr>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:pPr>
+@+ 141 2
+</w:rPr>
+@+ 139 4
+</w:rPr>
+<w:t>X</w:t>
+</w:r>
+</w:p>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="0" w:type="auto"/>
+<w:tblBorders>
+<w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="9344"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="9344" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+@+ 141 2
+</w:rPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p>
+<w:pPr>
+@+ 141 2
+</w:rPr>
+@+ 139 4
+</w:rPr>
+<w:t>X</w:t>
+</w:r>
+</w:p>
+@@ 151 4
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+--- word/settings.xml < @settings.xml-6
+@@ 2 1
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+@@ 4 2
+--- word/styles.xml < A-a1-one-en-run
+@@ 2 1
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+@@ 8 0
+<w:szCs w:val="22"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 92.4 11.04 X
+l 106.46 = = = X
+l 131.78 = = = X
+l 157.82 = = = X
+l 183.98 = = = X
+l 209.18 = = = X
+l 234.5 = = = X
+l 259.82 = = = X
+l 286.97 = = = X
+l 313.25 = = = X
+l 339.53 = = = X
+o path 85.1 262.25 510.33 262.73
+o path 84.38 276.17 = 276.65
+o path 85.1 289.25 = 289.73
+o path 84.38 302.45 = 302.93
+o path 85.1 315.53 = 316.01
+o path 84.38 328.73 = 329.21
+
+=== ensp2
+--- [Content_Types].xml = ensp
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = ensp
+--- word/document.xml < ensp
+@@ 489 0
+@+ 403 11
+@+ 420 6
+@+ 342 4
+@+ 191 62
+@+ 172 27
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 224 29
+@+ 411 3
+@+ 181 72
+@+ 172 27
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 224 29
+@+ 172 27
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 669 5
+<w:t xml:space="preserve"> </w:t>
+@+ 468 21
+--- word/settings.xml = ensp
+--- word/styles.xml = ensp
+--- !office < ensp
+@@ 11 9
+l 285.17 = = = X
+l 310.49 = = = X
+l 336.53 = = = X
+l 361.85 = = = X
+l 387.17 = = = X
+l 414.17 = = = X
+l 440.47 = = = X
+l 466.87 = = = X
+o path 85.1 389.45 510.33 389.93
+o path 84.38 403.37 = 403.85
+o path 85.1 416.57 = 417.05
+o path 84.38 429.65 = 430.13
+o path 85.1 442.87 = 443.35
+o path 84.38 456.07 = 456.55
+
+=== hdr-aptos
+@ why comparison: the 10 pt of this answer cannot be made again: Word does not open this file, and gives 12 pt for the same text in hdr-ind
+@ needs-font Aptos
+--- [Content_Types].xml < B-b1-hdr-tight-behind
+@@ 5 1
+@@ 7 2
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels < ensp
+@@ 3 2
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14 wp14">
+<w:body>
+<w:p>
+<w:r>
+<w:t>Body.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:headerReference w:type="default" r:id="rId1"/>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/header1.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14 wp14">
+<w:p>
+<w:r>
+<mc:AlternateContent>
+<mc:Choice Requires="wps">
+<w:drawing>
+<wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1">
+<wp:simplePos x="0" y="0"/>
+<wp:positionH relativeFrom="page">
+<wp:align>left</wp:align>
+</wp:positionH>
+<wp:positionV relativeFrom="page">
+<wp:align>top</wp:align>
+</wp:positionV>
+<wp:extent cx="798830" cy="350520"/>
+<wp:effectExtent l="0" t="0" r="1270" b="11430"/>
+<wp:wrapNone/>
+<wp:docPr id="1" name="Caixa 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic>
+<a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+<wps:wsp>
+<wps:cNvSpPr txBox="1"/>
+<wps:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="798830" cy="350520"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+<a:noFill/>
+<a:ln>
+<a:noFill/>
+</a:ln>
+</wps:spPr>
+<wps:txbx>
+<w:txbxContent>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t>Interna</w:t>
+</w:r>
+</w:p>
+</w:txbxContent>
+</wps:txbx>
+<wps:bodyPr rot="0" vert="horz" wrap="none" lIns="254000" tIns="190500" rIns="0" bIns="0" anchor="t" anchorCtr="0">
+<a:noAutofit/>
+<a:spAutoFit/>
+</wps:bodyPr>
+</wps:wsp>
+</a:graphicData>
+</a:graphic>
+</wp:anchor>
+</w:drawing>
+</mc:Choice>
+</mc:AlternateContent>
+</w:r>
+</w:p>
+</w:hdr>
+--- !office
+look
+page 595.3 841.9
+l 24.39 20 50.04 9.96 Interna
+l 80.19 85.05 108.51 = Body.
+
+=== hdr-arial
+@ why comparison: the 10 pt of this answer cannot be made again: Word does not open this file, and gives 12 pt for the same text in hdr-ind
+--- [Content_Types].xml = hdr-aptos
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = hdr-aptos
+--- word/document.xml = hdr-aptos
+--- word/header1.xml < hdr-aptos
+@@ 46 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+--- !office < hdr-aptos
+@@ 3 1
+l 24.38 20 50.69 9.96 Interna
+
+=== hdr-ind-fill
+@ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin
+--- [Content_Types].xml = hdr-aptos
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = hdr-aptos
+--- word/document.xml = hdr-aptos
+--- word/header1.xml < hdr-aptos
+@@ 33 1
+<a:solidFill>
+<a:srgbClr val="FFFF00"/>
+</a:solidFill>
+@@ 43 0
+<w:ind w:left="10" w:right="243" w:hanging="10"/>
+@@ 55 1
+--- !office
+look
+page 595.32 841.92
+l 24.48 42.12 72.18 9.96 Interna
+l 82.08 85.1 112.66 12 Body.
+o path 22.15 -0 85.05 29.15 FFFF00
+
+=== hdr-ind
+@ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin
+--- [Content_Types].xml = hdr-aptos
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = hdr-aptos
+--- word/document.xml = hdr-aptos
+--- word/header1.xml < hdr-ind-fill
+@@ 33 3
+<a:noFill/>
+--- !office < hdr-ind-fill
+@@ 5 1
+
+=== hdr-noind
+@ why engine: as hdr-ind
+--- [Content_Types].xml = hdr-aptos
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = hdr-aptos
+--- word/document.xml = hdr-aptos
+--- word/header1.xml < hdr-ind
+@@ 43 1
+--- !office < hdr-ind
+@@ 3 1
+l 24.48 54.36 84.42 9.96 Interna
+
+=== lab-image
+@ needs-font Aptos
+--- [Content_Types].xml < @[Content_Types].xml-5
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+@@ 3 0
+<Default Extension="jpeg" ContentType="image/jpeg"/>
+@@ 5 2
+@@ 10 0
+<Override PartName="/word/webSettings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.webSettings+xml"/>
+@@ 11 0
+<Override PartName="/word/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+--- _rels/.rels < A-a1-one-en-run
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du wp14">
+<w:body>
+<w:p>
+<w:r>
+<w:t xml:space="preserve">Antes da imagem: </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:noProof/>
+</w:rPr>
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="49F707A8" wp14:editId="782DEF22">
+<wp:extent cx="5400040" cy="3375025"/>
+<wp:effectExtent l="0" t="0" r="0" b="0"/>
+<wp:docPr id="1413932286" name="Imagem 1"/>
+<wp:cNvGraphicFramePr/>
+<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:nvPicPr>
+<pic:cNvPr id="1413932286" name=""/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rId4" cstate="print">
+<a:extLst>
+<a:ext uri="{28A0092B-C50C-407E-A947-70E740481C1C}">
+<a14:useLocalDpi xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" val="0"/>
+</a:ext>
+</a:extLst>
+</a:blip>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="5400040" cy="3375025"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+</w:r>
+<w:r>
+<w:t xml:space="preserve"> depois.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/_rels/document.xml.rels
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/webSettings" Target="webSettings.xml"/>
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.jpeg"/>
+</Relationships>
+--- word/media/image1.jpeg : base64
+/9j/4AAQSkZJRgABAQEA3ADcAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkK
+Cgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAMsBRQDASIAAhEB
+AxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS
+0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKz
+tLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgEC
+BAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpj
+ZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6
+/9oADAMBAAIRAxEAPwD57ooor/Qg/wA8wooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooo
+oAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK
+KKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAC
+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/9k=
+--- word/theme/theme1.xml < @theme1.xml-1
+@@ 207 1
+<a:ln w="6350" cap="flat" cmpd="sng" algn="ctr">
+@@ 214 1
+<a:ln w="12700" cap="flat" cmpd="sng" algn="ctr">
+@@ 221 1
+<a:ln w="19050" cap="flat" cmpd="sng" algn="ctr">
+@@ 286 21
+<a:objectDefaults/>
+@@ 310 1
+<thm15:themeFamily xmlns:thm15="http://schemas.microsoft.com/office/thememl/2012/main" name="Office Theme" id="{62F939B6-93AF-4DB8-9C6B-D6C7DFDC589F}" vid="{4A3C46E8-61CC-4603-A589-7422A47A8E4A}"/>
+--- word/settings.xml < @settings.xml-11
+@@ 1 2
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<w:settings xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:sl="http://schemas.openxmlformats.org/schemaLibrary/2006/main" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du">
+@@ 4 1
+@@ 13 0
+<w:compatSetting w:name="differentiateMultirowTableHeaders" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+<w:compatSetting w:name="useWord2013TrackBottomHyphenation" w:uri="http://schemas.microsoft.com/office/word" w:val="0"/>
+@@ 29 0
+<w:shapeDefaults>
+<o:shapedefaults v:ext="edit" spidmax="1026"/>
+<o:shapelayout v:ext="edit">
+<o:idmap v:ext="edit" data="1"/>
+</o:shapelayout>
+</w:shapeDefaults>
+@@ 31 0
+<w14:docId w14:val="40C507C0"/>
+<w15:chartTrackingRefBased/>
+<w15:docId w15:val="{9A043596-665A-4B22-9068-F83F832725EA}"/>
+--- word/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<w:styles xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du">
+<w:docDefaults>
+<w:rPrDefault>
+<w:rPr>
+<w:rFonts w:asciiTheme="minorHAnsi" w:eastAsiaTheme="minorHAnsi" w:hAnsiTheme="minorHAnsi" w:cstheme="minorBidi"/>
+<w:kern w:val="2"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="pt-BR" w:eastAsia="en-US" w:bidi="ar-SA"/>
+<w14:ligatures w14:val="standardContextual"/>
+</w:rPr>
+</w:rPrDefault>
+<w:pPrDefault>
+<w:pPr>
+<w:spacing w:after="160" w:line="259" w:lineRule="auto"/>
+</w:pPr>
+</w:pPrDefault>
+</w:docDefaults>
+<w:latentStyles w:defLockedState="0" w:defUIPriority="99" w:defSemiHidden="0" w:defUnhideWhenUsed="0" w:defQFormat="0" w:count="376">
+<w:lsdException w:name="Normal" w:uiPriority="0" w:qFormat="1"/>
+<w:lsdException w:name="heading 1" w:uiPriority="9" w:qFormat="1"/>
+<w:lsdException w:name="heading 2" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 3" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 4" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 5" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 6" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 7" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 8" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 9" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="index 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 6" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 7" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 8" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 9" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 1" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 2" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 3" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 4" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 5" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 6" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 7" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 8" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 9" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Normal Indent" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="footnote text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="annotation text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="header" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="footer" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index heading" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="caption" w:semiHidden="1" w:uiPriority="35" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="table of figures" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="envelope address" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="envelope return" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="footnote reference" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="annotation reference" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="line number" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="page number" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="endnote reference" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="endnote text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="table of authorities" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="macro" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toa heading" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Title" w:uiPriority="10" w:qFormat="1"/>
+<w:lsdException w:name="Closing" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Signature" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Default Paragraph Font" w:semiHidden="1" w:uiPriority="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text Indent" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Message Header" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Subtitle" w:uiPriority="11" w:qFormat="1"/>
+<w:lsdException w:name="Salutation" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Date" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text First Indent" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text First Indent 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Note Heading" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text Indent 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text Indent 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Block Text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Hyperlink" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="FollowedHyperlink" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Strong" w:uiPriority="22" w:qFormat="1"/>
+<w:lsdException w:name="Emphasis" w:uiPriority="20" w:qFormat="1"/>
+<w:lsdException w:name="Document Map" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Plain Text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="E-mail Signature" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Top of Form" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Bottom of Form" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Normal (Web)" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Acronym" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Address" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Cite" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Code" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Definition" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Keyboard" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Preformatted" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Sample" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Typewriter" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Variable" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Normal Table" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="annotation subject" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="No List" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Outline List 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Outline List 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Outline List 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Simple 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Simple 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Simple 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Classic 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Classic 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Classic 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Classic 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Colorful 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Colorful 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Colorful 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 6" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 7" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 8" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 6" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 7" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 8" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table 3D effects 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table 3D effects 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table 3D effects 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Contemporary" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Elegant" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Professional" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Subtle 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Subtle 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Web 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Web 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Web 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Balloon Text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid" w:uiPriority="39"/>
+<w:lsdException w:name="Table Theme" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Placeholder Text" w:semiHidden="1"/>
+<w:lsdException w:name="No Spacing" w:uiPriority="1" w:qFormat="1"/>
+<w:lsdException w:name="Light Shading" w:uiPriority="60"/>
+<w:lsdException w:name="Light List" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 1" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 1" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 1" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 1" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 1" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 1" w:uiPriority="65"/>
+<w:lsdException w:name="Revision" w:semiHidden="1"/>
+<w:lsdException w:name="List Paragraph" w:uiPriority="34" w:qFormat="1"/>
+<w:lsdException w:name="Quote" w:uiPriority="29" w:qFormat="1"/>
+<w:lsdException w:name="Intense Quote" w:uiPriority="30" w:qFormat="1"/>
+<w:lsdException w:name="Medium List 2 Accent 1" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 1" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 1" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 1" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 1" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 1" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 1" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 1" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 2" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 2" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 2" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 2" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 2" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 2" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 2" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 2" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 2" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 2" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 2" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 2" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 2" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 2" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 3" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 3" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 3" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 3" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 3" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 3" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 3" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 3" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 3" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 3" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 3" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 3" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 3" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 3" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 4" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 4" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 4" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 4" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 4" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 4" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 4" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 4" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 4" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 4" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 4" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 4" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 4" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 4" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 5" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 5" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 5" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 5" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 5" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 5" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 5" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 5" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 5" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 5" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 5" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 5" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 5" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 5" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 6" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 6" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 6" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 6" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 6" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 6" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 6" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 6" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 6" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 6" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 6" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 6" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 6" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 6" w:uiPriority="73"/>
+<w:lsdException w:name="Subtle Emphasis" w:uiPriority="19" w:qFormat="1"/>
+<w:lsdException w:name="Intense Emphasis" w:uiPriority="21" w:qFormat="1"/>
+<w:lsdException w:name="Subtle Reference" w:uiPriority="31" w:qFormat="1"/>
+<w:lsdException w:name="Intense Reference" w:uiPriority="32" w:qFormat="1"/>
+<w:lsdException w:name="Book Title" w:uiPriority="33" w:qFormat="1"/>
+<w:lsdException w:name="Bibliography" w:semiHidden="1" w:uiPriority="37" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="TOC Heading" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="Plain Table 1" w:uiPriority="41"/>
+<w:lsdException w:name="Plain Table 2" w:uiPriority="42"/>
+<w:lsdException w:name="Plain Table 3" w:uiPriority="43"/>
+<w:lsdException w:name="Plain Table 4" w:uiPriority="44"/>
+<w:lsdException w:name="Plain Table 5" w:uiPriority="45"/>
+<w:lsdException w:name="Grid Table Light" w:uiPriority="40"/>
+<w:lsdException w:name="Grid Table 1 Light" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 1" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 1" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 1" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 1" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 1" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 1" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 1" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 2" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 2" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 2" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 2" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 2" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 2" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 2" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 3" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 3" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 3" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 3" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 3" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 3" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 3" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 4" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 4" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 4" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 4" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 4" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 4" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 4" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 5" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 5" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 5" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 5" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 5" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 5" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 5" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 6" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 6" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 6" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 6" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 6" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 6" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 6" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 1" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 1" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 1" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 1" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 1" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 1" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 1" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 2" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 2" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 2" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 2" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 2" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 2" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 2" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 3" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 3" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 3" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 3" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 3" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 3" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 3" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 4" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 4" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 4" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 4" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 4" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 4" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 4" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 5" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 5" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 5" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 5" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 5" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 5" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 5" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 6" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 6" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 6" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 6" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 6" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 6" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 6" w:uiPriority="52"/>
+<w:lsdException w:name="Mention" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Smart Hyperlink" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Hashtag" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Unresolved Mention" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Smart Link" w:semiHidden="1" w:unhideWhenUsed="1"/>
+</w:latentStyles>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+<w:name w:val="Normal"/>
+<w:qFormat/>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo1">
+<w:name w:val="heading 1"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:link w:val="Ttulo1Char"/>
+<w:uiPriority w:val="9"/>
+<w:qFormat/>
+<w:rsid w:val="00D34B31"/>
+<w:pPr>
+<w:keepNext/>
+<w:keepLines/>
+<w:spacing w:before="360" w:after="80"/>
+<w:outlineLvl w:val="0"/>
+</w:pPr>
+<w:rPr>
+<w:rFonts w:asciiTheme="majorHAnsi" w:eastAsiaTheme="majorEastAsia" w:hAnsiTheme="majorHAnsi" w:cstheme="majorBidi"/>
+<w:color w:val="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo2">
+<w:name w:val="heading 2"/>
+@+ 404 2
+<w:link w:val="Ttulo2Char"/>
+<w:uiPriority w:val="9"/>
+<w:semiHidden/>
+<w:unhideWhenUsed/>
+@+ 408 5
+<w:spacing w:before="160" w:after="80"/>
+<w:outlineLvl w:val="1"/>
+@+ 415 4
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo3">
+<w:name w:val="heading 3"/>
+@+ 425 2
+<w:link w:val="Ttulo3Char"/>
+@+ 428 9
+<w:outlineLvl w:val="2"/>
+</w:pPr>
+<w:rPr>
+<w:rFonts w:eastAsiaTheme="majorEastAsia" w:cstheme="majorBidi"/>
+<w:color w:val="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo4">
+<w:name w:val="heading 4"/>
+@+ 448 2
+<w:link w:val="Ttulo4Char"/>
+@+ 451 8
+<w:spacing w:before="80" w:after="40"/>
+<w:outlineLvl w:val="3"/>
+@+ 461 3
+<w:i/>
+<w:iCs/>
+<w:color w:val="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo5">
+<w:name w:val="heading 5"/>
+@+ 471 2
+<w:link w:val="Ttulo5Char"/>
+@+ 474 9
+<w:outlineLvl w:val="4"/>
+@+ 461 4
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo6">
+<w:name w:val="heading 6"/>
+@+ 494 2
+<w:link w:val="Ttulo6Char"/>
+@+ 497 8
+<w:spacing w:before="40" w:after="0"/>
+<w:outlineLvl w:val="5"/>
+@+ 484 5
+<w:color w:val="595959" w:themeColor="text1" w:themeTint="A6"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo7">
+<w:name w:val="heading 7"/>
+@+ 515 2
+<w:link w:val="Ttulo7Char"/>
+@+ 518 9
+<w:outlineLvl w:val="6"/>
+@+ 528 3
+@+ 533 3
+<w:style w:type="paragraph" w:styleId="Ttulo8">
+<w:name w:val="heading 8"/>
+@+ 538 2
+<w:link w:val="Ttulo8Char"/>
+@+ 541 8
+<w:spacing w:after="0"/>
+<w:outlineLvl w:val="7"/>
+@+ 528 5
+<w:color w:val="272727" w:themeColor="text1" w:themeTint="D8"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo9">
+<w:name w:val="heading 9"/>
+@+ 559 2
+<w:link w:val="Ttulo9Char"/>
+@+ 562 9
+<w:outlineLvl w:val="8"/>
+@+ 572 3
+@+ 577 3
+<w:style w:type="character" w:default="1" w:styleId="Fontepargpadro">
+<w:name w:val="Default Paragraph Font"/>
+<w:uiPriority w:val="1"/>
+@+ 586 2
+</w:style>
+<w:style w:type="table" w:default="1" w:styleId="Tabelanormal">
+<w:name w:val="Normal Table"/>
+<w:uiPriority w:val="99"/>
+@+ 604 2
+<w:tblPr>
+<w:tblInd w:w="0" w:type="dxa"/>
+<w:tblCellMar>
+<w:top w:w="0" w:type="dxa"/>
+<w:left w:w="108" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+</w:style>
+<w:style w:type="numbering" w:default="1" w:styleId="Semlista">
+<w:name w:val="No List"/>
+@+ 609 3
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo1Char">
+<w:name w:val="Título 1 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo1"/>
+<w:uiPriority w:val="9"/>
+<w:rsid w:val="00D34B31"/>
+@+ 416 7
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo2Char">
+<w:name w:val="Título 2 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo2"/>
+@+ 585 2
+@+ 633 4
+@+ 442 4
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo3Char">
+<w:name w:val="Título 3 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo3"/>
+@+ 645 4
+@+ 463 6
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo4Char">
+<w:name w:val="Título 4 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo4"/>
+@+ 659 5
+@+ 487 5
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo5Char">
+<w:name w:val="Título 5 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo5"/>
+@+ 659 6
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo6Char">
+<w:name w:val="Título 6 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo6"/>
+@+ 673 7
+@+ 554 3
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo7Char">
+<w:name w:val="Título 7 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo7"/>
+@+ 699 5
+@+ 706 3
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo8Char">
+<w:name w:val="Título 8 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo8"/>
+@+ 699 7
+@+ 598 3
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo9Char">
+<w:name w:val="Título 9 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo9"/>
+@+ 725 5
+@+ 732 3
+<w:style w:type="paragraph" w:styleId="Ttulo">
+<w:name w:val="Title"/>
+@+ 582 2
+<w:link w:val="TtuloChar"/>
+<w:uiPriority w:val="10"/>
+@+ 588 3
+<w:spacing w:after="80" w:line="240" w:lineRule="auto"/>
+<w:contextualSpacing/>
+@+ 438 3
+<w:spacing w:val="-10"/>
+<w:kern w:val="28"/>
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="TtuloChar">
+<w:name w:val="Título Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo"/>
+<w:uiPriority w:val="10"/>
+@+ 647 3
+@+ 761 6
+<w:style w:type="paragraph" w:styleId="Subttulo">
+<w:name w:val="Subtitle"/>
+@+ 749 2
+<w:link w:val="SubttuloChar"/>
+<w:uiPriority w:val="11"/>
+@+ 753 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+</w:numPr>
+@+ 551 4
+<w:spacing w:val="15"/>
+@+ 665 4
+<w:style w:type="character" w:customStyle="1" w:styleId="SubttuloChar">
+<w:name w:val="Subtítulo Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Subttulo"/>
+<w:uiPriority w:val="11"/>
+@+ 715 4
+@+ 797 5
+<w:style w:type="paragraph" w:styleId="Citao">
+<w:name w:val="Quote"/>
+@+ 783 2
+<w:link w:val="CitaoChar"/>
+<w:uiPriority w:val="29"/>
+@+ 787 3
+<w:spacing w:before="160"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:rPr>
+<w:i/>
+<w:iCs/>
+<w:color w:val="404040" w:themeColor="text1" w:themeTint="BF"/>
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="CitaoChar">
+<w:name w:val="Citação Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Citao"/>
+<w:uiPriority w:val="29"/>
+@+ 807 2
+@+ 829 5
+<w:style w:type="paragraph" w:styleId="PargrafodaLista">
+<w:name w:val="List Paragraph"/>
+<w:basedOn w:val="Normal"/>
+<w:uiPriority w:val="34"/>
+@+ 822 3
+<w:ind w:left="720"/>
+@+ 757 2
+</w:style>
+<w:style w:type="character" w:styleId="nfaseIntensa">
+<w:name w:val="Intense Emphasis"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:uiPriority w:val="21"/>
+@+ 850 2
+<w:rPr>
+@+ 678 5
+<w:style w:type="paragraph" w:styleId="CitaoIntensa">
+<w:name w:val="Intense Quote"/>
+@+ 818 2
+<w:link w:val="CitaoIntensaChar"/>
+<w:uiPriority w:val="30"/>
+@+ 850 3
+<w:pBdr>
+<w:top w:val="single" w:sz="4" w:space="10" w:color="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+<w:bottom w:val="single" w:sz="4" w:space="10" w:color="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+</w:pBdr>
+<w:spacing w:before="360" w:after="360"/>
+<w:ind w:left="864" w:right="864"/>
+@+ 826 5
+@+ 866 3
+<w:style w:type="character" w:customStyle="1" w:styleId="CitaoIntensaChar">
+<w:name w:val="Citação Intensa Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="CitaoIntensa"/>
+<w:uiPriority w:val="30"/>
+@+ 862 7
+<w:style w:type="character" w:styleId="RefernciaIntensa">
+<w:name w:val="Intense Reference"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:uiPriority w:val="32"/>
+@+ 861 3
+<w:b/>
+<w:bCs/>
+<w:smallCaps/>
+<w:color w:val="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+<w:spacing w:val="5"/>
+</w:rPr>
+</w:style>
+</w:styles>
+--- word/webSettings.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<w:webSettings xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du">
+<w:optimizeForBrowser/>
+<w:allowPNG/>
+</w:webSettings>
+--- word/fontTable.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<w:fonts xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du">
+<w:font w:name="Aptos">
+<w:charset w:val="00"/>
+<w:family w:val="swiss"/>
+<w:pitch w:val="variable"/>
+<w:sig w:usb0="20000287" w:usb1="00000003" w:usb2="00000000" w:usb3="00000000" w:csb0="0000019F" w:csb1="00000000"/>
+</w:font>
+<w:font w:name="Times New Roman">
+<w:panose1 w:val="02020603050405020304"/>
+<w:charset w:val="00"/>
+<w:family w:val="roman"/>
+<w:pitch w:val="variable"/>
+<w:sig w:usb0="E0002EFF" w:usb1="C000785B" w:usb2="00000009" w:usb3="00000000" w:csb0="000001FF" w:csb1="00000000"/>
+</w:font>
+<w:font w:name="Aptos Display">
+@+ 4 5
+</w:fonts>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 169.42 11.04 Antesdaimagem:
+l 362.57 = 119.52 = depois.
+o image 85.05 85.34 510.25 351.09
+
+=== lab-line
+@ needs-font Aptos
+--- [Content_Types].xml < lab-image
+@@ 3 1
+--- _rels/.rels = lab-image
+--- word/document.xml < lab-image
+@@ 6 48
+<w:t>The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. Fim de teste com palavras variadas: paralelepipedo, otorrinolaringologista, microcomputador.</w:t>
+--- word/_rels/document.xml.rels < lab-image
+@@ 6 3
+<Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>
+<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>
+--- word/theme/theme1.xml = lab-image
+--- word/settings.xml < lab-image
+@@ 38 1
+<w14:docId w14:val="09B3254A"/>
+@@ 40 1
+<w15:docId w15:val="{569E8B4F-9E9C-477C-A7E4-C0F5E87C2A85}"/>
+--- word/styles.xml < lab-image
+@@ 409 1
+<w:rsid w:val="00A6194D"/>
+@@ 432 1
+<w:rsid w:val="00A6194D"/>
+@@ 455 1
+<w:rsid w:val="00A6194D"/>
+@@ 478 1
+<w:rsid w:val="00A6194D"/>
+@@ 501 1
+<w:rsid w:val="00A6194D"/>
+@@ 522 1
+<w:rsid w:val="00A6194D"/>
+@@ 545 1
+<w:rsid w:val="00A6194D"/>
+@@ 566 1
+<w:rsid w:val="00A6194D"/>
+@@ 589 1
+<w:rsid w:val="00A6194D"/>
+@@ 633 1
+<w:rsid w:val="00A6194D"/>
+@@ 647 1
+<w:rsid w:val="00A6194D"/>
+@@ 661 1
+<w:rsid w:val="00A6194D"/>
+@@ 675 1
+<w:rsid w:val="00A6194D"/>
+@@ 689 1
+<w:rsid w:val="00A6194D"/>
+@@ 701 1
+<w:rsid w:val="00A6194D"/>
+@@ 715 1
+<w:rsid w:val="00A6194D"/>
+@@ 727 1
+<w:rsid w:val="00A6194D"/>
+@@ 741 1
+<w:rsid w:val="00A6194D"/>
+@@ 754 1
+<w:rsid w:val="00A6194D"/>
+@@ 772 1
+<w:rsid w:val="00A6194D"/>
+@@ 788 1
+<w:rsid w:val="00A6194D"/>
+@@ 807 1
+<w:rsid w:val="00A6194D"/>
+@@ 823 1
+<w:rsid w:val="00A6194D"/>
+@@ 839 1
+<w:rsid w:val="00A6194D"/>
+@@ 851 1
+<w:rsid w:val="00A6194D"/>
+@@ 862 1
+<w:rsid w:val="00A6194D"/>
+@@ 876 1
+<w:rsid w:val="00A6194D"/>
+@@ 897 1
+<w:rsid w:val="00A6194D"/>
+@@ 909 1
+<w:rsid w:val="00A6194D"/>
+--- word/webSettings.xml = lab-image
+--- word/fontTable.xml = lab-image
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 505.04 11.04 Thequickbrownfoxjumpsoverthelazydog.Thequickbrownfoxjumpsoverthelazydog.
+l 95.66 = = = Thequickbrownfoxjumpsoverthelazydog.Thequickbrownfoxjumpsoverthelazydog.
+l 110.18 = 505.35 = Thequickbrownfoxjumpsoverthelazydog.Thequickbrownfoxjumpsoverthelazydog.
+l 124.7 = 505.04 = Thequickbrownfoxjumpsoverthelazydog.Thequickbrownfoxjumpsoverthelazydog.
+l 139.1 = 437.09 = Fimdetestecompalavrasvariadas:paralelepipedo,otorrinolaringologista,
+l 153.62 = 172.67 = microcomputador.
+
+=== lab-mention
+--- [Content_Types].xml < @[Content_Types].xml-14
+@@ 6 2
+--- _rels/.rels = @.rels-1
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+<w:body>
+<w:p>
+<w:r>
+<w:rPr>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+</w:rPr>
+<w:t xml:space="preserve">Olá, </w:t>
+</w:r>
+<w:sdt>
+<w:sdtPr>
+<w:alias w:val="@Ada Lovelace"/>
+<w:tag w:val="wordnext:inline:mention:%7B%22id%22%3A%22ada-lovelace%22%2C%22label%22%3A%22Ada%20Lovelace%22%7D"/>
+<w:lock w:val="sdtLocked"/>
+</w:sdtPr>
+<w:sdtContent>
+@+ 5 5
+<w:t>@Ada Lovelace</w:t>
+</w:r>
+</w:sdtContent>
+</w:sdt>
+@+ 19 5
+<w:t>! Este inline foi criado por um plugin do &lt;word-next&gt;.</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 426.9 11.04 Olá,@AdaLovelace!Esteinlinefoicriadoporumplugindo<word-next>.
+
+=== lab-probe
+@ needs-font Aptos Display
+--- [Content_Types].xml = lab-line
+--- _rels/.rels = lab-image
+--- word/document.xml < lab-image
+@@ 5 3
+<w:pPr>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>
+</w:rPr>
+</w:pPr>
+@@ 10 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>
+@@ 12 39
+<w:t xml:space="preserve">The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. </w:t>
+@@ 52 0
+</w:p>
+<w:p>
+<w:pPr>
+<w:pStyle w:val="Ttulo1"/>
+</w:pPr>
+@@ 53 1
+<w:t>Um título</w:t>
+--- word/_rels/document.xml.rels = lab-line
+--- word/theme/theme1.xml = lab-image
+--- word/settings.xml < lab-line
+@@ 38 1
+<w14:docId w14:val="3DFB6DE1"/>
+@@ 40 1
+<w15:docId w15:val="{83939824-0B4B-4843-8A8A-3BBE93CCC5CE}"/>
+--- word/styles.xml < lab-line
+@@ 409 1
+<w:rsid w:val="00574F70"/>
+@@ 432 1
+<w:rsid w:val="00574F70"/>
+@@ 455 1
+<w:rsid w:val="00574F70"/>
+@@ 478 1
+<w:rsid w:val="00574F70"/>
+@@ 501 1
+<w:rsid w:val="00574F70"/>
+@@ 522 1
+<w:rsid w:val="00574F70"/>
+@@ 545 1
+<w:rsid w:val="00574F70"/>
+@@ 566 1
+<w:rsid w:val="00574F70"/>
+@@ 589 1
+<w:rsid w:val="00574F70"/>
+@@ 633 1
+<w:rsid w:val="00574F70"/>
+@@ 647 1
+<w:rsid w:val="00574F70"/>
+@@ 661 1
+<w:rsid w:val="00574F70"/>
+@@ 675 1
+<w:rsid w:val="00574F70"/>
+@@ 689 1
+<w:rsid w:val="00574F70"/>
+@@ 701 1
+<w:rsid w:val="00574F70"/>
+@@ 715 1
+<w:rsid w:val="00574F70"/>
+@@ 727 1
+<w:rsid w:val="00574F70"/>
+@@ 741 1
+<w:rsid w:val="00574F70"/>
+@@ 754 1
+<w:rsid w:val="00574F70"/>
+@@ 772 1
+<w:rsid w:val="00574F70"/>
+@@ 788 1
+<w:rsid w:val="00574F70"/>
+@@ 807 1
+<w:rsid w:val="00574F70"/>
+@@ 823 1
+<w:rsid w:val="00574F70"/>
+@@ 839 1
+<w:rsid w:val="00574F70"/>
+@@ 851 1
+<w:rsid w:val="00574F70"/>
+@@ 862 1
+<w:rsid w:val="00574F70"/>
+@@ 876 1
+<w:rsid w:val="00574F70"/>
+@@ 897 1
+<w:rsid w:val="00574F70"/>
+@@ 909 1
+<w:rsid w:val="00574F70"/>
+--- word/webSettings.xml = lab-image
+--- word/fontTable.xml < lab-image
+@@ 22 0
+<w:font w:name="Calibri">
+<w:panose1 w:val="020F0502020204030204"/>
+@+ 17 3
+<w:sig w:usb0="E4002EFF" w:usb1="C200247B" w:usb2="00000009" w:usb3="00000000" w:csb0="000001FF" w:csb1="00000000"/>
+</w:font>
+--- !office
+look
+page 595.32 841.92
+l 81.24 85.1 508.45 11.04 Thequickbrownfoxjumpsoverthelazydog.Thequickbrownfoxjumpsoverthelazydog.The
+l 95.78 = 489.37 = quickbrownfoxjumpsoverthelazydog.Thequickbrownfoxjumpsoverthelazydog.The
+l 110.3 = 489.46 = quickbrownfoxjumpsoverthelazydog.Thequickbrownfoxjumpsoverthelazydog.The
+l 124.82 = 470.05 = quickbrownfoxjumpsoverthelazydog.Thequickbrownfoxjumpsoverthelazydog.
+l 165.62 = 158.71 20.04 Umtítulo #0F4761
+
+=== lab-style
+@ needs-font Aptos
+--- [Content_Types].xml = lab-line
+--- _rels/.rels = lab-image
+--- word/document.xml < lab-probe
+@@ 7 0
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@+ 8 4
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+</w:rPr>
+<w:t>A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances. A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances.</w:t>
+@+ 15 4
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:b/>
+@+ 8 4
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:b/>
+</w:rPr>
+<w:t>A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances. A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances.</w:t>
+@+ 15 4
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:i/>
+@+ 8 4
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:i/>
+</w:rPr>
+<w:t>A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances. A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances.</w:t>
+@+ 15 4
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:b/>
+<w:i/>
+@+ 8 4
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:b/>
+<w:i/>
+</w:rPr>
+<w:t>A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances. A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances.</w:t>
+@+ 15 4
+<w:rPr>
+@@ 14 1
+<w:t>A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances. A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances.</w:t>
+@@ 19 1
+@+ 11 2
+<w:b/>
+</w:rPr>
+@@ 22 1
+@+ 11 2
+<w:b/>
+</w:rPr>
+<w:t>A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances. A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances.</w:t>
+@+ 15 4
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:sz w:val="28"/>
+@+ 8 4
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:sz w:val="28"/>
+</w:rPr>
+<w:t>A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances. A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances.</w:t>
+@+ 15 4
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:b/>
+<w:sz w:val="18"/>
+@+ 8 4
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:b/>
+<w:sz w:val="18"/>
+</w:rPr>
+<w:t>A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances. A raposa veloz salta sobre o cachorro preguicoso outra vez e de novo ate quebrar a linha com folga suficiente para medir advances.</w:t>
+@+ 15 4
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+@+ 8 4
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+</w:rPr>
+<w:t xml:space="preserve">Misturando </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">negrito </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+<w:i/>
+</w:rPr>
+<w:t xml:space="preserve">italico </w:t>
+</w:r>
+@+ 10 4
+<w:t xml:space="preserve">Calibri </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/>
+</w:rPr>
+<w:t>e normal na mesma linha para testar segmentos consecutivos com fontes diferentes ate quebrar.</w:t>
+--- word/_rels/document.xml.rels = lab-line
+--- word/theme/theme1.xml = lab-image
+--- word/settings.xml < lab-probe
+@@ 38 1
+<w14:docId w14:val="1D74224E"/>
+@@ 40 1
+<w15:docId w15:val="{DF373EAF-CFAB-4D06-901B-E3B3E01C5106}"/>
+--- word/styles.xml < lab-probe
+@@ 409 1
+<w:rsid w:val="009D79D5"/>
+@@ 432 1
+<w:rsid w:val="009D79D5"/>
+@@ 455 1
+<w:rsid w:val="009D79D5"/>
+@@ 478 1
+<w:rsid w:val="009D79D5"/>
+@@ 501 1
+<w:rsid w:val="009D79D5"/>
+@@ 522 1
+<w:rsid w:val="009D79D5"/>
+@@ 545 1
+<w:rsid w:val="009D79D5"/>
+@@ 566 1
+<w:rsid w:val="009D79D5"/>
+@@ 589 1
+<w:rsid w:val="009D79D5"/>
+@@ 633 1
+<w:rsid w:val="009D79D5"/>
+@@ 647 1
+<w:rsid w:val="009D79D5"/>
+@@ 661 1
+<w:rsid w:val="009D79D5"/>
+@@ 675 1
+<w:rsid w:val="009D79D5"/>
+@@ 689 1
+<w:rsid w:val="009D79D5"/>
+@@ 701 1
+<w:rsid w:val="009D79D5"/>
+@@ 715 1
+<w:rsid w:val="009D79D5"/>
+@@ 727 1
+<w:rsid w:val="009D79D5"/>
+@@ 741 1
+<w:rsid w:val="009D79D5"/>
+@@ 754 1
+<w:rsid w:val="009D79D5"/>
+@@ 772 1
+<w:rsid w:val="009D79D5"/>
+@@ 788 1
+<w:rsid w:val="009D79D5"/>
+@@ 807 1
+<w:rsid w:val="009D79D5"/>
+@@ 823 1
+<w:rsid w:val="009D79D5"/>
+@@ 839 1
+<w:rsid w:val="009D79D5"/>
+@@ 851 1
+<w:rsid w:val="009D79D5"/>
+@@ 862 1
+<w:rsid w:val="009D79D5"/>
+@@ 876 1
+<w:rsid w:val="009D79D5"/>
+@@ 897 1
+<w:rsid w:val="009D79D5"/>
+@@ 909 1
+<w:rsid w:val="009D79D5"/>
+--- word/webSettings.xml = lab-image
+--- word/fontTable.xml < lab-probe
+@@ 25 1
+<w:family w:val="modern"/>
+@@ 27 1
+<w:sig w:usb0="00000003" w:usb1="00000000" w:usb2="00000000" w:usb3="00000000" w:csb0="00000001" w:csb1="00000000"/>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 497.13 11.04 Araposavelozsaltasobreocachorropreguicosooutravezedenovoatequebraralinha
+l 95.66 = 462.45 = comfolgasuficienteparamediradvances.Araposavelozsaltasobreocachorro
+l 110.18 = 471.27 = preguicosooutravezedenovoatequebraralinhacomfolgasuficienteparamedir
+l 124.7 = 132.96 = advances.
+l 147.14 = 491.7 = Araposavelozsaltasobreocachorropreguicosooutravezedenovoatequebrara b
+l 161.66 = 462.51 = linhacomfolgasuficienteparamediradvances.Araposavelozsaltasobreo b
+l 176.18 = 507.52 = cachorropreguicosooutravezedenovoatequebraralinhacomfolgasuficientepara b
+l 190.58 = 167.23 = mediradvances. b
+l 213.14 = 497.34 = Araposavelozsaltasobreocachorropreguicosooutravezedenovoatequebraralinha i
+l 227.66 = 462.19 = comfolgasuficienteparamediradvances.Araposavelozsaltasobreocachorro i
+l 242.06 = 471.37 = preguicosooutravezedenovoatequebraralinhacomfolgasuficienteparamedir i
+l 256.58 = 132.65 = advances. i
+l 279.05 = 492.95 = Araposavelozsaltasobreocachorropreguicosooutravezedenovoatequebrara bi
+l 293.57 = 463.39 = linhacomfolgasuficienteparamediradvances.Araposavelozsaltasobreo bi
+l 308.09 = 508.52 = cachorropreguicosooutravezedenovoatequebraralinhacomfolgasuficientepara bi
+l 322.61 = 167.08 = mediradvances. bi
+l 345.17 = 499.59 = Araposavelozsaltasobreocachorropreguicosooutravezedenovoatequebraralinhacom
+l 359.69 = 495.48 = folgasuficienteparamediradvances.Araposavelozsaltasobreocachorropreguicosooutra
+l 374.21 = 421.8 = vezedenovoatequebraralinhacomfolgasuficienteparamediradvances.
+l 396.65 = 508.27 = Araposavelozsaltasobreocachorropreguicosooutravezedenovoatequebraralinhacom b
+l 411.17 = 504.7 = folgasuficienteparamediradvances.Araposavelozsaltasobreocachorropreguicosooutra b
+l 425.69 = 429.06 = vezedenovoatequebraralinhacomfolgasuficienteparamediradvances. b
+l 450.91 = 494.89 14.04 Araposavelozsaltasobreocachorropreguicosooutravezedenovo
+l 469.39 = 509.18 = atequebraralinhacomfolgasuficienteparamediradvances.Araposa
+l 487.75 = 461.52 = velozsaltasobreocachorropreguicosooutravezedenovoate
+l 506.23 = 431.83 = quebraralinhacomfolgasuficienteparamediradvances.
+l 527.95 = 482.2 9 Araposavelozsaltasobreocachorropreguicosooutravezedenovoatequebraralinhacomfolga b
+l 539.83 = 509.55 = suficienteparamediradvances.Araposavelozsaltasobreocachorropreguicosooutravezedenovoate b
+l 551.59 = 320.14 = quebraralinhacomfolgasuficienteparamediradvances. b
+l 573.55 = 467.69 11.04 MisturandonegritoitalicoCalibrienormalnamesmalinhaparatestarsegmentos 10,7b,7i
+l 588.07 = 311.91 = consecutivoscomfontesdiferentesatequebrar.
+
+=== lab-tab
+--- [Content_Types].xml = lab-line
+--- _rels/.rels = lab-image
+--- word/document.xml < lab-image
+@@ 6 1
+<w:t>a</w:t>
+@@ 9 42
+<w:tab/>
+<w:t>bb</w:t>
+@@ 53 1
+<w:tab/>
+<w:t>ccc</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+<w:t>dddd</w:t>
+</w:r>
+<w:r>
+<w:tab/>
+<w:t>e</w:t>
+--- word/_rels/document.xml.rels = lab-line
+--- word/theme/theme1.xml = lab-image
+--- word/settings.xml < lab-style
+@@ 38 1
+<w14:docId w14:val="46AC4EDA"/>
+@@ 40 1
+<w15:docId w15:val="{CE748454-BADC-42A9-8A26-FA59C3D35A03}"/>
+--- word/styles.xml < lab-style
+@@ 409 1
+<w:rsid w:val="004A7349"/>
+@@ 432 1
+<w:rsid w:val="004A7349"/>
+@@ 455 1
+<w:rsid w:val="004A7349"/>
+@@ 478 1
+<w:rsid w:val="004A7349"/>
+@@ 501 1
+<w:rsid w:val="004A7349"/>
+@@ 522 1
+<w:rsid w:val="004A7349"/>
+@@ 545 1
+<w:rsid w:val="004A7349"/>
+@@ 566 1
+<w:rsid w:val="004A7349"/>
+@@ 589 1
+<w:rsid w:val="004A7349"/>
+@@ 633 1
+<w:rsid w:val="004A7349"/>
+@@ 647 1
+<w:rsid w:val="004A7349"/>
+@@ 661 1
+<w:rsid w:val="004A7349"/>
+@@ 675 1
+<w:rsid w:val="004A7349"/>
+@@ 689 1
+<w:rsid w:val="004A7349"/>
+@@ 701 1
+<w:rsid w:val="004A7349"/>
+@@ 715 1
+<w:rsid w:val="004A7349"/>
+@@ 727 1
+<w:rsid w:val="004A7349"/>
+@@ 741 1
+<w:rsid w:val="004A7349"/>
+@@ 754 1
+<w:rsid w:val="004A7349"/>
+@@ 772 1
+<w:rsid w:val="004A7349"/>
+@@ 788 1
+<w:rsid w:val="004A7349"/>
+@@ 807 1
+<w:rsid w:val="004A7349"/>
+@@ 823 1
+<w:rsid w:val="004A7349"/>
+@@ 839 1
+<w:rsid w:val="004A7349"/>
+@@ 851 1
+<w:rsid w:val="004A7349"/>
+@@ 862 1
+<w:rsid w:val="004A7349"/>
+@@ 876 1
+<w:rsid w:val="004A7349"/>
+@@ 897 1
+<w:rsid w:val="004A7349"/>
+@@ 909 1
+<w:rsid w:val="004A7349"/>
+--- word/webSettings.xml = lab-image
+--- word/fontTable.xml = lab-image
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 231.97 11.04 abbcccdddde
+
+=== m14-l-993-r-994-both
+@ needs-font Calibri Light
+--- [Content_Types].xml < ensp
+@@ 5 1
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels < Aptos-left
+@@ 4 0
+<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+--- word/document.xml < CalibriLight-left
+@@ 7 2
+<w:ind w:left="-993" w:right="-994"/>
+<w:jc w:val="both"/>
+--- word/settings.xml < Aptos-left
+@@ 4 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="14"/>
+--- word/styles.xml < ensp
+@@ 2 1
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+@@ 6 1
+<w:rFonts w:ascii="Calibri Light" w:hAnsi="Calibri Light"/>
+@@ 8 2
+<w:lang w:val="en-US"/>
+@@ 13 3
+<w:pPr/>
+--- !office
+look
+page 595.32 841.92
+l 95.9 35.4 558.75 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitson
+l 109.34 = 558.64 = thepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewind
+l 122.78 = 559.07 = turnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+l 136.22 = 558.76 = thelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorth
+l 149.66 = 559.29 = thesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalow
+l 163.1 = 559.65 = voicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsof
+l 176.54 = 559.28 = theharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+l 189.98 = 559.49 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbour
+l 203.42 = 559.09 = comebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+l 216.74 = 284.33 = howlongtheeveninghasbecome.Whenthewindturns
+
+=== m14-l-993-r-994-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml < m14-l-993-r-994-both
+@@ 8 1
+<w:jc w:val="left"/>
+--- word/settings.xml = m14-l-993-r-994-both
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 35.4 553.78 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitson
+l 109.34 = 539.43 = thepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewind
+l 122.78 = 553.21 = turnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+l 136.22 = 551.9 = thelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorth
+l 149.66 = 554.39 = thesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalow
+l 163.1 = 551.39 = voicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsof
+l 176.54 = 531.76 = theharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+l 189.98 = 547.5 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbour
+l 203.42 = 546.59 = comebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+l 216.74 = 284.33 = howlongtheeveninghasbecome.Whenthewindturns
+
+=== m14-l-993-r0-both
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml < m14-l-993-r-994-both
+@@ 7 1
+<w:ind w:left="-993" w:right="0"/>
+--- word/settings.xml = m14-l-993-r-994-both
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 35.4 509.14 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,and
+l 109.34 = 509.57 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghas
+l 122.78 = 509.06 = become.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 136.22 = 509.36 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 149.66 = = = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackone
+l 163.1 = 509.65 = afteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+l 176.54 = 509.76 = longtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomeback
+l 189.98 = 509.42 = oneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+l 203.42 = 509.29 = howlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 216.74 = 509.93 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 230.18 = 318.73 = noticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m14-l-993-r0-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml < m14-l-993-r0-both
+@@ 8 1
+<w:jc w:val="left"/>
+--- word/settings.xml = m14-l-993-r-994-both
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 35.4 473.16 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,and
+l 109.34 = 509.25 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghas
+l 122.78 = 495.02 = become.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 136.22 = 473.26 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 149.66 = 485.89 = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackone
+l 163.1 = 499.02 = afteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+l 176.54 = 505.64 = longtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomeback
+l 189.98 = 496.5 = oneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+l 203.42 = 503.95 = howlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 216.74 = 485.41 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 230.18 = 318.73 = noticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m14-l0-r-994-both
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml < m14-l-993-r0-both
+@@ 7 1
+<w:ind w:left="0" w:right="-994"/>
+--- word/settings.xml = m14-l-993-r-994-both
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 558.84 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,and
+l 109.34 = 559.37 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghas
+l 122.78 = 558.76 = become.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 136.22 = 559.06 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 149.66 = 559.07 = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackone
+l 163.1 = 559.47 = afteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+l 176.54 = 559.43 = longtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomeback
+l 189.98 = 559.13 = oneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+l 203.42 = 559 = howlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 216.74 = 559.61 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 230.18 = 368.43 = noticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m14-l0-r-994-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml < m14-l0-r-994-both
+@@ 8 1
+<w:jc w:val="left"/>
+--- word/settings.xml = m14-l-993-r-994-both
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 522.86 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,and
+l 109.34 = 558.95 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghas
+l 122.78 = 544.72 = become.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 136.22 = 522.96 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 149.66 = 535.59 = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackone
+l 163.1 = 548.73 = afteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+l 176.54 = 555.34 = longtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomeback
+l 189.98 = 546.2 = oneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+l 203.42 = 553.65 = howlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 216.74 = 535.12 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 230.18 = 368.43 = noticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m14-l0-r0-both
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml < m14-l0-r-994-both
+@@ 7 1
+<w:ind w:left="0" w:right="0"/>
+--- word/settings.xml = m14-l-993-r-994-both
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 509.28 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 109.34 = 509.74 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlong
+l 122.78 = 509.87 = theeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbour
+l 136.22 = 509.5 = comebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoiceso
+l 149.66 = 509.55 = thatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththe
+l 163.1 = 509.68 = smallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+l 176.54 = 509.43 = thelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthe
+l 189.98 = 509.18 = windturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,and
+l 203.42 = 509.54 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 216.74 = 509.39 = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 230.18 = 509.69 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+l 243.62 = 404.29 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m14-l0-r0-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = CalibriLight-left
+--- word/settings.xml = m14-l-993-r-994-both
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 503.79 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 109.34 = 505.96 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlong
+l 122.78 = 484.02 = theeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbour
+l 136.22 = 505.37 = comebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoiceso
+l 149.66 = 498.4 = thatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththe
+l 163.1 = 503.99 = smallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+l 176.54 = 496.02 = thelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthe
+l 189.98 = 476.41 = windturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,and
+l 203.42 = 504.04 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 216.74 = 493.36 = eveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 230.18 = 499.07 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+l 243.62 = 404.29 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m15-l-993-r-994-both
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = m14-l-993-r-994-both
+--- word/settings.xml = Aptos-left
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 35.4 558.74 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitson
+l 109.34 = 559.33 = thepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+l 122.78 = 558.93 = tothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthe
+l 136.22 = 559.06 = lampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththe
+l 149.66 = 559.32 = smallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoice
+l 163.1 = 558.92 = sothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsofthe
+l 176.54 = 559.74 = harbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 189.98 = 559.67 = noticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomeback
+l 203.42 = 559.47 = oneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+l 216.74 = 223.99 = eveninghasbecome.Whenthewindturns
+
+=== m15-l-993-r-994-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = m14-l-993-r-994-left
+--- word/settings.xml = Aptos-left
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office < m14-l-993-r-994-left
+@@ 5 1
+l 122.78 = 553.34 = turnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+@@ 7 1
+l 149.66 = 554.62 = thesmallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalow
+@@ 9 1
+l 176.54 = 532.01 = theharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+@@ 12 1
+l 216.74 = 284.34 = howlongtheeveninghasbecome.Whenthewindturns
+
+=== m15-l-993-r0-both
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = m14-l-993-r0-both
+--- word/settings.xml = Aptos-left
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 35.4 510.19 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 109.34 = 509.27 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 122.78 = 510.25 = Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 136.22 = 509.27 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 149.66 = 510.33 = Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 163.1 = 509.27 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 176.54 = 510.19 = Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 189.98 = 509.36 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 203.42 = 510.19 = Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 216.74 = 509.51 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 230.18 = 128.4 = Whenthewindturns
+
+=== m15-l-993-r0-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = m14-l-993-r0-left
+--- word/settings.xml = Aptos-left
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office < m14-l-993-r0-left
+@@ 5 1
+l 122.78 = 495.19 = become.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+@@ 8 1
+l 163.1 = 499.09 = afteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+@@ 10 1
+l 189.98 = 496.69 = oneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+@@ 13 1
+l 230.18 = 318.78 = noticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m15-l0-r-994-both
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = m14-l0-r-994-both
+--- word/settings.xml = Aptos-left
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 559.86 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 109.34 = 559.03 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 122.78 = 559.94 = Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 136.22 = 559.03 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 149.66 = 560.01 = Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 163.1 = 559.03 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 176.54 = 559.86 = Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 189.98 = 559.12 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 203.42 = 559.86 = Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 216.74 = 559.25 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.
+l 230.18 = 178.1 = Whenthewindturns
+
+=== m15-l0-r-994-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = m14-l0-r-994-left
+--- word/settings.xml = Aptos-left
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office < m14-l0-r-994-left
+@@ 5 1
+l 122.78 = 544.89 = become.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+@@ 8 1
+l 163.1 = 548.77 = afteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
+@@ 10 1
+l 189.98 = 546.39 = oneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynotices
+@@ 13 1
+l 230.18 = 368.45 = noticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m15-l0-r0-both
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = m14-l0-r0-both
+--- word/settings.xml = Aptos-left
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 85.1 509.28 11.04 Whenthewindturnstothenorththesmallboatsoftheharbourcomebackoneafteranother,
+l 109.34 = 509.74 = andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlong
+l 122.78 = 509.78 = theeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcome
+l 136.22 = 509.69 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothat
+l 149.66 = 509.19 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturnstothenorththesmall
+l 163.1 = 509.61 = boatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercountsthe
+l 176.54 = 509.07 = lampsinalowvoicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewind
+l 189.98 = 509.88 = turnstothenorththesmallboatsoftheharbourcomebackoneafteranother,andwhoever
+l 203.42 = 509.65 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongtheevening
+l 216.74 = 509.4 = hasbecome.Whenthewindturnstothenorththesmallboatsoftheharbourcomebackone
+l 230.18 = 509.71 = afteranother,andwhoeverwaitsonthepiercountsthelampsinalowvoicesothatnobody
+l 243.62 = 368.45 = noticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== m15-l0-r0-left
+@ needs-font Calibri Light
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = CalibriLight-left
+--- word/settings.xml = Aptos-left
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office < m14-l0-r0-left
+@@ 5 1
+l 122.78 = 484.22 = theeveninghasbecome.Whenthewindturnstothenorththesmallboatsoftheharbour
+@@ 8 1
+l 163.1 = 504.18 = smallboatsoftheharbourcomebackoneafteranother,andwhoeverwaitsonthepiercounts
+@@ 11 1
+l 203.42 = 504.15 = whoeverwaitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshowlongthe
+@@ 14 1
+l 243.62 = 404.34 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
+
+=== negtab2-m14
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:after="0"/>
+<w:ind w:left="-2124" w:right="0"/>
+</w:pPr>
+<w:r>
+<w:tab/>
+</w:r>
+<w:r>
+<w:t xml:space="preserve">X</w:t>
+</w:r>
+</w:p>
+@+ 4 9
+@+ 10 12
+<w:t xml:space="preserve">a</w:t>
+@+ 23 11
+<w:ind w:left="-1770" w:right="0"/>
+@+ 8 11
+@+ 49 6
+@+ 52 12
+@+ 37 12
+<w:ind w:left="-1416" w:right="0"/>
+@+ 50 11
+@+ 91 6
+@+ 94 12
+@+ 79 12
+<w:ind w:left="-1062" w:right="0"/>
+@+ 92 11
+@+ 133 6
+@+ 136 12
+@+ 121 12
+<w:ind w:left="-708" w:right="0"/>
+@+ 134 11
+@+ 175 6
+@+ 178 12
+@+ 163 12
+<w:ind w:left="-354" w:right="0"/>
+@+ 176 11
+@+ 217 6
+@+ 220 12
+@+ 205 12
+<w:ind w:left="-1" w:right="0"/>
+@+ 218 11
+@+ 259 6
+@+ 262 12
+@+ 247 12
+<w:ind w:left="0" w:right="0"/>
+@+ 260 11
+@+ 301 6
+@+ 304 12
+@+ 289 12
+<w:ind w:left="354" w:right="0"/>
+@+ 302 11
+@+ 343 6
+@+ 346 12
+@+ 331 9
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1710" w:right="1701" w:bottom="1417" w:left="1701" w:header="709" w:footer="0" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/settings.xml < m14-l-993-r-994-both
+@@ 3 0
+<w:defaultTabStop w:val="708"/>
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office
+look
+page 595.32 841.92
+l 95.9 -21.12 -15.89 11.04 X
+l 109.34 14.28 19.51 = X
+l 122.78 -21.12 = = aX
+l 136.22 14.28 = = X
+l 149.66 49.68 54.91 = X
+l 163.1 -3.48 19.51 = aX
+l 176.54 14.28 = = X
+l 189.98 49.68 54.91 = X
+l 203.42 14.28 = = aX
+l 216.74 49.68 = = X
+l 230.18 85.1 90.34 = X
+l 243.62 31.92 54.91 = aX
+l 257.06 85.1 90.34 = X
+l 270.53 120.5 125.73 = X
+l 283.97 49.68 90.34 = aX
+l 297.41 85.1 = = X
+l 310.85 120.5 125.73 = X
+l 324.29 67.46 90.34 = aX
+l 337.73 85.1 = = X
+l 351.05 120.5 125.73 = X
+l 364.49 85.1 = = aX
+l 377.93 120.5 = = X
+l 391.37 155.9 161.13 = X
+l 404.81 85.1 125.73 = aX
+l 418.25 120.5 = = X
+l 431.69 155.9 161.13 = X
+l 445.15 102.74 125.73 = aX
+
+=== negtab2-m15
+--- [Content_Types].xml = m14-l-993-r-994-both
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = m14-l-993-r-994-both
+--- word/document.xml = negtab2-m14
+--- word/settings.xml < Aptos-left
+@@ 3 0
+<w:defaultTabStop w:val="708"/>
+--- word/styles.xml = m14-l-993-r-994-both
+--- !office < negtab2-m14
+@@ 4 2
+l 109.34 = = = X
+l 122.78 = 19.51 = aX
+@@ 7 2
+l 149.66 = = = X
+l 163.1 -3.48 = = aX
+@@ 10 2
+l 189.98 = = = X
+l 203.42 = 54.91 = aX
+@@ 13 5
+l 230.18 = = = X
+l 243.62 31.92 = = aX
+l 257.06 49.68 = = X
+l 270.53 = = = X
+l 283.97 = 90.34 = aX
+
+=== tabs-c11
+--- [Content_Types].xml = ensp
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = ensp
+--- word/document.xml < ensp
+@@ 6 244
+<w:ind w:left="-709"/>
+<w:jc w:val="both"/>
+@@ 253 57
+<w:b/>
+<w:color w:val="D9D9D9"/>
+<w:sz w:val="28"/>
+@@ 311 1
+<w:tab/>
+<w:tab/>
+@@ 313 7
+@@ 321 4
+<w:t>Primeira linha de teste com texto bastante longo para quebrar em duas linhas no corpo da pagina sem problemas.</w:t>
+@@ 329 3
+<w:ind w:left="-709"/>
+<w:jc w:val="both"/>
+@@ 335 51
+<w:b/>
+<w:color w:val="D9D9D9"/>
+<w:sz w:val="28"/>
+@@ 387 1
+<w:tab/>
+@@ 389 7
+@@ 397 4
+<w:t>Primeira linha de teste com texto bastante longo para quebrar em duas linhas no corpo da pagina sem problemas.</w:t>
+@@ 405 3
+<w:ind w:left="-709"/>
+<w:jc w:val="both"/>
+@@ 411 61
+<w:b/>
+<w:color w:val="D9D9D9"/>
+<w:sz w:val="28"/>
+@@ 473 1
+<w:tab/>
+<w:tab/>
+<w:tab/>
+@@ 475 7
+@@ 483 4
+<w:t>Primeira linha de teste com texto bastante longo para quebrar em duas linhas no corpo da pagina sem problemas.</w:t>
+@@ 489 16
+@@ 507 3
+<w:ind w:left="0"/>
+<w:jc w:val="both"/>
+@@ 513 47
+<w:b/>
+<w:color w:val="D9D9D9"/>
+<w:sz w:val="28"/>
+@@ 561 1
+<w:tab/>
+<w:tab/>
+@@ 564 3
+<w:t>Primeira linha de teste com texto bastante longo para quebrar em duas linhas no corpo da pagina sem problemas.</w:t>
+@@ 569 3
+@@ 574 3
+<w:ind w:left="-300"/>
+<w:jc w:val="both"/>
+@@ 580 1
+<w:b/>
+<w:color w:val="D9D9D9"/>
+<w:sz w:val="28"/>
+@@ 582 1
+<w:tab/>
+<w:tab/>
+@@ 584 33
+@@ 618 4
+<w:t>Primeira linha de teste com texto bastante longo para quebrar em duas linhas no corpo da pagina sem problemas.</w:t>
+@@ 624 16
+@@ 642 3
+<w:ind w:left="-709"/>
+<w:jc w:val="both"/>
+@@ 648 25
+<w:b/>
+<w:color w:val="D9D9D9"/>
+<w:sz w:val="28"/>
+@@ 674 1
+@@ 676 10
+@@ 687 4
+<w:t>Primeira linha de teste com texto bastante longo para quebrar em duas linhas no corpo da pagina sem problemas.</w:t>
+--- word/settings.xml < ensp
+@@ 5 1
+<w:doNotBreakWrappedTables/>
+<w:doNotSnapToGridInCell/>
+<w:selectFldWithFirstOrLastChar/>
+<w:doNotWrapTextWithPunct/>
+<w:doNotUseEastAsianBreakRules/>
+<w:useWord2002TableStyleRules/>
+<w:growAutofit/>
+<w:useNormalStyleForList/>
+<w:doNotUseIndentAsNumberingTabStop/>
+<w:useAltKinsokuLineBreakRules/>
+<w:allowSpaceOfSameStyleInTable/>
+<w:doNotSuppressIndentation/>
+<w:doNotAutofitConstrainedTables/>
+<w:autofitToFirstFixedWidthCell/>
+<w:displayHangulFixedWidth/>
+<w:splitPgBreakAndParaMark/>
+<w:doNotVertAlignCellWithSp/>
+<w:doNotBreakConstrainedForcedTable/>
+<w:doNotVertAlignInTxbx/>
+<w:useAnsiKerningPairs/>
+<w:cachedColBalance/>
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="11"/>
+--- word/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+<w:docDefaults>
+<w:rPrDefault>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="24"/>
+<w:szCs w:val="24"/>
+<w:lang w:val="pt-BR"/>
+</w:rPr>
+</w:rPrDefault>
+<w:pPrDefault/>
+</w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+<w:name w:val="Normal"/>
+</w:style>
+</w:styles>
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.1 509.46 12 Primeiralinhadetestecomtextobastantelongoparaquebraremduaslinhas
+l 95.9 49.68 240.1 = nocorpodapaginasemproblemas.
+l 109.7 = 509.4 = Primeiralinhadetestecomtextobastantelongoparaquebraremduaslinhasno
+l 123.5 = 223.32 = corpodapaginasemproblemas.
+l 137.3 120.5 509.47 = Primeiralinhadetestecomtextobastantelongoparaquebraremduas
+l 151.1 49.68 274.76 = linhasnocorpodapaginasemproblemas.
+l 164.9 155.9 509.2 = Primeiralinhadetestecomtextobastantelongoparaquebrarem
+l 178.7 85.1 339.41 = duaslinhasnocorpodapaginasemproblemas.
+l 192.5 120.5 509.47 = Primeiralinhadetestecomtextobastantelongoparaquebraremduas
+l 206.3 70.1 295.19 = linhasnocorpodapaginasemproblemas.
+l 220.1 49.68 509.4 = Primeiralinhadetestecomtextobastantelongoparaquebraremduaslinhasno
+l 233.9 = 223.32 = corpodapaginasemproblemas.
+
+=== tabs-c15
+--- [Content_Types].xml = ensp
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = ensp
+--- word/document.xml = tabs-c11
+--- word/settings.xml = ensp
+--- word/styles.xml = tabs-c11
+--- !office
+look
+page 595.32 841.92
+l 82.08 49.68 509.62 12 Primeiralinhadetestecomtextobastantelongoparaquebraremduaslinhasnocorpo
+l 95.9 = 190.09 = dapaginasemproblemas.
+l 109.7 = 509.62 = Primeiralinhadetestecomtextobastantelongoparaquebraremduaslinhasnocorpo
+l 123.5 = 190.09 = dapaginasemproblemas.
+l 137.3 = 509.62 = Primeiralinhadetestecomtextobastantelongoparaquebraremduaslinhasnocorpo
+l 151.1 = 190.09 = dapaginasemproblemas.
+l 164.9 155.9 509.2 = Primeiralinhadetestecomtextobastantelongoparaquebrarem
+l 178.7 85.1 339.41 = duaslinhasnocorpodapaginasemproblemas.
+l 192.5 120.5 509.48 = Primeiralinhadetestecomtextobastantelongoparaquebraremduas
+l 206.3 70.1 295.19 = linhasnocorpodapaginasemproblemas.
+l 220.1 49.68 509.63 = Primeiralinhadetestecomtextobastantelongoparaquebraremduaslinhasnocorpo
+l 233.9 = 190.09 = dapaginasemproblemas.
+
+=== tblind
+@ why engine: without a table style the cells have no side margins in Word, 5.4 pt in ours, so the lines beside the picture break elsewhere (looks/table)
+--- [Content_Types].xml = ensp
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels < ensp
+@@ 5 0
+<Relationship Id="rImg" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/i.png"/>
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
+<w:body>
+<w:tbl>
+<w:tblPr>
+<w:tblW w:w="10031" w:type="dxa"/>
+<w:tblBorders>
+<w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+<w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+</w:tblBorders>
+<w:tblLook w:val="04A0"/>
+</w:tblPr>
+<w:tblGrid>
+<w:gridCol w:w="5102"/>
+<w:gridCol w:w="4929"/>
+</w:tblGrid>
+<w:tr>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="5778" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:r>
+<w:t>Regar as plantas da varanda depois do almoco e antes da chuva fina.</w:t>
+</w:r>
+</w:p>
+</w:tc>
+<w:tc>
+<w:tcPr>
+<w:tcW w:w="4253" w:type="dxa"/>
+</w:tcPr>
+<w:p>
+<w:pPr>
+<w:ind w:right="-103"/>
+<w:jc w:val="both"/>
+</w:pPr>
+<w:r>
+<w:drawing>
+<wp:inline distT="0" distB="0" distL="0" distR="0">
+<wp:extent cx="2992755" cy="1744345"/>
+<wp:docPr id="1" name="I1"/>
+<a:graphic>
+<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+<pic:pic>
+<pic:nvPicPr>
+<pic:cNvPr id="0" name="i.png"/>
+<pic:cNvPicPr/>
+</pic:nvPicPr>
+<pic:blipFill>
+<a:blip r:embed="rImg"/>
+<a:stretch>
+<a:fillRect/>
+</a:stretch>
+</pic:blipFill>
+<pic:spPr>
+<a:xfrm>
+<a:off x="0" y="0"/>
+<a:ext cx="2992755" cy="1744345"/>
+</a:xfrm>
+<a:prstGeom prst="rect">
+<a:avLst/>
+</a:prstGeom>
+</pic:spPr>
+</pic:pic>
+</a:graphicData>
+</a:graphic>
+</wp:inline>
+</w:drawing>
+</w:r>
+</w:p>
+</w:tc>
+</w:tr>
+</w:tbl>
+<w:p/>
+@+ 4 30
+<w:ind w:right="0"/>
+@+ 35 6
+<wp:docPr id="2" name="I2"/>
+@+ 42 63
+<w:ind w:right="-500"/>
+@+ 106 6
+<wp:docPr id="3" name="I3"/>
+@+ 113 63
+<w:ind w:right="200"/>
+@+ 177 6
+<wp:docPr id="4" name="I4"/>
+@+ 184 33
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/settings.xml = ensp
+--- word/styles.xml = tabs-c11
+--- word/media/i.png : base64
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC
+--- !office
+look
+page 595.32 841.92
+l 82.08 85.58 346.42 12 Regarasplantasdavarandadepoisdoalmocoe
+l 95.9 = 191.93 = antesdachuvafina.
+l 233.3 = 346.42 = Regarasplantasdavarandadepoisdoalmocoe
+l 247.1 = 191.93 = antesdachuvafina.
+l 384.53 = 346.42 = Regarasplantasdavarandadepoisdoalmocoe
+l 398.33 = 191.93 = antesdachuvafina.
+l 535.63 = 336.42 = Regarasplantasdavarandadepoisdoalmoco
+l 549.43 = 202 = eantesdachuvafina.
+o path 349.87 70.8 350.35 208.22
+o path = 222.03 = 359.45
+o path = 373.25 = 510.55
+o path 339.79 524.36 340.27 661.78
+o image 350.45 70.85 586.1 208.2
+o image = 222 = 359.35
+o image = 373.15 = 510.5
+o image 340.45 524.3 576.1 661.65
+
+=== tblind2
+--- [Content_Types].xml = ensp
+--- _rels/.rels = A-a1-one-en-run
+--- word/_rels/document.xml.rels = tblind
+--- word/document.xml = tblind
+--- word/settings.xml = ensp
+--- word/styles.xml < @styles.xml-9
+@@ 1 2
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+@@ 6 4
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+<w:sz w:val="24"/>
+@@ 12 6
+<w:pPrDefault/>
+</w:docDefaults>
+@@ 20 8
+</w:style>
+@@ 30 3
+@@ 42 20
+</w:style>
+--- word/media/i.png = tblind
+--- !office
+look
+page 595.32 841.92
+l 82.08 90.5 299.48 12 Regarasplantasdavarandadepoisdo
+l 95.9 = 248.78 = almocoeantesdachuvafina.
+l 233.3 = 299.48 = Regarasplantasdavarandadepoisdo
+l 247.1 = 248.78 = almocoeantesdachuvafina.
+l 384.53 = 299.48 = Regarasplantasdavarandadepoisdo
+l 398.33 = 248.78 = almocoeantesdachuvafina.
+l 535.63 = 299.48 = Regarasplantasdavarandadepoisdo
+l 549.43 = 248.78 = almocoeantesdachuvafina.
+o path 340.03 70.8 340.51 208.22
+o path = 222.03 = 359.45
+o path = 373.25 = 510.55
+o path 330.07 524.36 330.55 661.78
+o image 345.55 70.85 581.2 208.2
+o image = 222 = 359.35
+o image = 373.15 = 510.5
+o image 335.55 524.3 571.2 661.65

@@ -63,7 +63,6 @@ o path 81.74 117.86 82.7 133.34 =
 o path 512.74 = 513.7 = =
 
 === pa-between
-@ why engine: the between border comes after the space after the paragraph; ours is right under the text
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -243,7 +242,6 @@ l 306.65 = 118.26 = voltam.
 l 329.21 = 142.72 = Fimdoteste.
 
 === pa-lines
-@ why engine: w:beforeLines and w:afterLines without w:before and w:after are ignored
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -375,7 +373,6 @@ l 147.26 = 142.72 = Fimdoteste.
 --- !office = pa-off-adjustRightInd
 
 === pa-off-wordWrap
-@ why engine: w:wordWrap 0 also breaks where the word would fit less than whole; ours keeps the last word
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -495,7 +492,6 @@ l 157.94 = 142.72 = Fimdoteste.
 --- !office = pa-textalign-auto
 
 === pa-textalign-bottom
-@ why engine: w:textAlignment (characters of several sizes on a line) is not applied
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -512,7 +508,6 @@ l 95.42 85.1 283.04 24 PequenoGrandepequenodenovo
 l 121.1 = 477.18 11.04 Obarcoazulcruzaolagodevagarenquantooventomudadeladoeatardecaisobreas
 
 === pa-textalign-center
-@ why engine: w:textAlignment (characters of several sizes on a line) is not applied
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -530,7 +525,6 @@ l 89.3 85.1 283.04 24 PequenoGrandepequenodenovo
 l 135.5 = 413.1 = pedrasclarasdamargem,ondedoismeninoscontamasavesquevoltam.
 
 === pa-textalign-top
-@ why engine: w:textAlignment (characters of several sizes on a line) is not applied
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

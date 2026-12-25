@@ -48,8 +48,6 @@ pub struct LDoc<'a> {
     /// wave 7 (B, gate-O3): the theme every colour resolves with ([`crate::theme_word::theme_of`]): the document's,
     /// or Word's Office 2023 colours for a package without a theme part
     pub theme: &'a uo_docx::model::formatting::Theme,
-    /// `LayoutOptions::ts_text_rules` (the frames are lifted without the options)
-    pub ts_text_rules: bool,
     /// wave 7c (W, item 2; oracle nosettings): Word's compatibility mode for a package WITHOUT `word/settings.xml` (12,
     /// measured: COM `CompatibilityMode`); `None` = the model's (the frozen TS reads 15, `ts_missing_settings_mode15`)
     pub compat_word: Option<f64>,
@@ -59,6 +57,8 @@ pub struct LDoc<'a> {
     /// wave 7c (W, item 4): the document carries bookmark marks in its runs (a lossless read, `sources`: the editor's session), so
     /// a reference can find a bookmark outside the body index
     pub bookmark_marks: bool,
+    /// `LayoutOptions::ts_drawings`
+    pub ts_drawings: bool,
     /// wave 7c (W, item 4, fix round 1): the bookmark marks of every derived paragraph by name, built once per call on
     /// the first reference that needs it (`Engine::bookmark_where`; its building charges the budget)
     pub bookmark_mark_index: std::cell::OnceCell<BookmarkMarkIndex>,
@@ -198,10 +198,10 @@ impl<'a> LDoc<'a> {
             tb_of_drawing: rustc_hash::FxHashMap::default(),
             en_sep: None,
             theme: crate::theme_word::theme_of(view, false),
-            ts_text_rules: false,
             compat_word: None,
             default_tab_word: None,
             bookmark_marks: false,
+            ts_drawings: false,
             bookmark_mark_index: std::cell::OnceCell::new(),
         }
     }

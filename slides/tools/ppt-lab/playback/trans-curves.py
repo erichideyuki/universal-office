@@ -4,12 +4,15 @@
 # transição adianta/atrasa/difere em forma.
 #
 # Uso: python tools/ppt-lab/playback/trans-curves.py <deck> [pos1,pos2,…]
-import subprocess, json, sys
+import os, subprocess, json, sys
 import numpy as np
 
+LAB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'playback', '')
 deck = sys.argv[1]
 only = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else None
-base = f'D:/Projects/OfficeNext/slides/tools/ppt-lab/results/playback/{deck}/pptx/'
+base = LAB + f'{deck}/pptx/'
+if not os.path.exists(base + 'ppt.mp4'):
+    sys.exit(base + ': no film of PowerPoint. run-playback.mjs makes it again (PowerPoint); what the films measured is in core/tests/corpus/playback')
 tl = json.load(open(base + 'ours-timeline.json', encoding='utf8'))
 W, H = 160, 90
 step = 33  # passo inteiro do export (1000/33 fps) — o mesmo da captura nossa

@@ -66,7 +66,7 @@ mod native {
             let bytes = std::fs::read(path).unwrap();
 
             let t0 = Instant::now();
-            let opened = open(bytes, &ReadOptions { sources: false, limits: DocxLimits::DEFAULT }).unwrap();
+            let opened = open(bytes, &ReadOptions { sources: false, limits: DocxLimits::DEFAULT, ..ReadOptions::default() }).unwrap();
             let t1 = Instant::now();
             let cache = Arc::clone(source.cache());
             let src: Arc<dyn FaceSource> = Arc::clone(&source) as Arc<dyn FaceSource>;

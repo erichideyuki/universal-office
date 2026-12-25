@@ -71,6 +71,11 @@ fn bool_opt(props: &PropTable<'_>, id: u16, bit: u32) -> Option<bool> {
     None
 }
 
+/// Whether the box of a text grows with it in both directions: the lines do not wrap and the shape fits the text.
+pub fn fits_its_line(s: &XlsShape<'_>) -> bool {
+    prop(s, 0x85) == Some(2) && bool_prop(s, 0xbf, 1, false)
+}
+
 fn bool_prop(s: &XlsShape<'_>, id: u16, bit: u32, dflt: bool) -> bool {
     bool_opt(&s.props, id, bit).unwrap_or(dflt)
 }
@@ -675,8 +680,9 @@ fn tx_body(env: &Env<'_, '_, '_>, s: &XlsShape<'_>, obj: Option<&ObjInfo>) -> St
         _ => "",
     };
     let wrap = if prop(s, 0x85).unwrap_or(0) == 2 { "none" } else { "square" };
+    let end = if fits_its_line(s) { "><a:spAutoFit/></a:bodyPr>" } else { "/>" };
     let body = format!(
-        "<a:bodyPr vertOverflow=\"clip\" wrap=\"{wrap}\" lIns=\"{}\" tIns=\"{}\" rIns=\"{}\" bIns=\"{}\" anchor=\"{anchor}\"{vert}/>",
+        "<a:bodyPr vertOverflow=\"clip\" wrap=\"{wrap}\" lIns=\"{}\" tIns=\"{}\" rIns=\"{}\" bIns=\"{}\" anchor=\"{anchor}\"{vert}{end}",
         ins(0x81, 91440, 27432),
         ins(0x82, 45720, 22860),
         ins(0x83, 91440, 0),

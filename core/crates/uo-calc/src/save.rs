@@ -283,7 +283,8 @@ pub fn prepare_for_save(engine: &mut Engine, store: &mut Store, o: &mut SaveOpti
             if !file_dyn {
                 // typed in this session (365 semantics): legacy when it gives the same, else a dynamic array
                 let host = EngineNames { g: &engine.g, sheet: r.sheet, exclude_tables: true };
-                let ff2 = to_file_formula(&mut engine.ast, NodeId(r.node), row, col, &host);
+                let mut ff2 = to_file_formula(&mut engine.ast, NodeId(r.node), row, col, &host);
+                ff2.text = crate::entry_form::entry_form(ff2.text.as_js(), false, &engine.g);
                 if formula != ff2.text {
                     formula = ff2.text;
                     changed = true;

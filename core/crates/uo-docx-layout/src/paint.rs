@@ -44,6 +44,8 @@ pub struct HrShape {
     /// `sh.style.fill ?? 'A0A0A0'`
     pub fill: Box<[u16]>,
     pub hr_no_shade: bool,
+    /// where Word puts it, not the frozen TS (`LayoutOptions::ts_drawings`)
+    pub office: bool,
 }
 
 /// What painting reads outside the line and its prepared paragraph (the TS `ctx`, `face.font` and
@@ -88,10 +90,6 @@ pub trait PaintEnv {
     /// The strikeout of the face (OS/2; position of its top above the baseline and thickness, em); `None`: the frozen TS's.
     fn strikeout(&mut self, _face: FaceId) -> LResult<Option<(f64, f64)>> {
         Ok(None)
-    }
-    /// The colour of a border around characters.
-    fn run_border_color(&mut self, _b: &BorderSpec) -> LResult<Vec<u16>> {
-        Ok("000000".encode_utf16().collect())
     }
     /// Front C: the face's units per em (the scale of shaped glyph offsets).
     fn units_per_em(&mut self, _face: FaceId) -> LResult<f64> {
@@ -314,7 +312,8 @@ impl RunKeyParts {
 
 /// `paintLine(ctx, out, line, frameX, top)` through the engine's context.
 pub fn paint_line(cx: &mut Cx<'_, '_>, p: &PreparedPara, line: &Line, at: LinePlacement, out: &mut PassItems) -> LResult<()> {
-    paint_line_in(cx, p, line, at.frame_x, at.top, out)
+    paint_line_in(cx, p, line, at.frame_x, at.top, out)?;
+    paint_run_boxes(cx, p, line, out, at.frame_x, at.top + line.baseline)
 }
 
 /// `paintLine(ctx, out, line, frameX, top)` (paint.ts:19): a text line → display items (grouped
@@ -349,7 +348,7 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
         }
         let m = env.face_metrics(g.face)?;
         // (Word: the highlight of characters in a box goes up to its outer edge)
-        let more = if rules && st.highlight.is_some() { run_border(st.rpr.bdr.as_deref()).map_or(0.0, |(s, w)| s + w) } else { 0.0 };
+        let more = if rules && st.highlight.is_some() { crate::lines::run_border(st).map_or(0.0, crate::lines::border_edge) } else { 0.0 };
         let asc = m.ascent * st.size_pt * 20.0 + more;
         let desc = m.descent * st.size_pt * 20.0 + more;
         let fill = env.intern(&fill.encode_utf16().collect::<Vec<u16>>())?;
@@ -398,7 +397,8 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
                 && g.hr.is_some()
                 && let (Some(sh), Some(fr)) = (env.hr_shape(p, &g)?, line.hr_frame)
             {
-                paint_hr(env, p, out, &g, &sh, frame_x, fr, base_y)?;
+                let first_line = if line.start == 0 { p.first_line } else { 0.0 };
+                paint_hr(env, p, out, &g, &sh, (frame_x, first_line), fr, base_y)?;
             }
             if g.kind == GlyphKind::Box
                 && let Some(b) = g.check_box
@@ -470,7 +470,8 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
                         let ambiguous = |k: &RunKeyParts| -> bool {
                             env.sym_text(k.face_key).contains(&bar) || env.sym_text(k.color).contains(&bar) || k.fx_key.contains('|')
                         };
-                        ambiguous(prev)
+                        prev.legacy == parts.legacy
+                            && ambiguous(prev)
                             && ambiguous(&parts)
                             && prev.text(*prev_nums, &env.sym_text(prev.color), &env.sym_text(prev.face_key))
                                 == parts.text(nums, &env.sym_text(parts.color), &env.sym_text(parts.face_key))
@@ -533,8 +534,7 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
     flush(env, &mut run, &mut run_key, out)?;
     emph_flush(env, p, &mut pending_marks, out, frame_x, base_y)?;
     // underline / strike — by contiguous stretches with the same style
-    paint_decorations(env, p, out, line, &all, frame_x, base_y)?;
-    if rules { paint_run_borders(env, p, out, line, &all, frame_x, base_y) } else { Ok(()) }
+    paint_decorations(env, p, out, line, &all, frame_x, base_y)
 }
 
 /// `w:textAlignment` of a line with characters of several sizes: how much lower the glyph stands than the baseline of the
@@ -569,108 +569,6 @@ fn text_align_drop<E: PaintEnv + ?Sized>(env: &mut E, p: &PreparedPara, line: &L
     }
     let Some((_, t)) = tallest.filter(|(_, t)| t.face != g.face || (t.size_pt - g.size_pt).abs() > 0.01) else { return Ok(0.0) };
     Ok(place(g)? - place(&t)?)
-}
-
-/// The space and the width (twips) of a border around characters (`w:bdr`), rounded to 1/600 in as Word draws it.
-#[must_use]
-pub fn run_border(b: Option<&BorderSpec>) -> Option<(f64, f64)> {
-    let b = border_on(b)?;
-    let px = |tw: f64| jm::floor(tw / 2.4 + 1e-9) * 2.4;
-    let width = border_bands(&b.val, border_paint_width(b)).iter().fold(0.0, |s, x| s + x.t);
-    Some((px(b.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0).clamp(0.0, 31.0) * 20.0), width))
-}
-
-/// How much a border around characters adds above and below them (twips): its space and width, not rounded to 1/600 in.
-#[must_use]
-pub fn run_border_height(b: Option<&BorderSpec>) -> f64 {
-    border_on(b)
-        .map_or(0.0, |b| b.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0).clamp(0.0, 31.0) * 20.0 + border_width(Some(b)))
-}
-
-/// Whether two runs stand in one box: the same border.
-#[must_use]
-pub fn same_run_border(a: &RunStyle, b: &RunStyle) -> bool {
-    match (a.rpr.bdr.as_deref(), b.rpr.bdr.as_deref()) {
-        (Some(x), Some(y)) => {
-            let num = |n: Option<crate::model::JsNumber>| n.and_then(crate::model::JsNumber::as_f64);
-            std::ptr::eq(x, y)
-                || (x.val == y.val
-                    && num(x.sz) == num(y.sz)
-                    && num(x.space) == num(y.space)
-                    && x.color == y.color
-                    && x.theme_color == y.theme_color
-                    && x.theme_tint == y.theme_tint
-                    && x.theme_shade == y.theme_shade)
-        }
-        _ => false,
-    }
-}
-
-/// The boxes around the characters of a line (`w:bdr`; `textrules/tr-bdr-*`): one for the characters in a row with the same
-/// border, closed at the end of the line, as high as the highest of them.
-fn paint_run_borders<E: PaintEnv + ?Sized>(
-    env: &mut E,
-    p: &PreparedPara,
-    out: &mut PassItems,
-    line: &Line,
-    all: &[PlacedGlyph],
-    frame_x: f64,
-    base_y: f64,
-) -> LResult<()> {
-    if !p.styles.iter().any(|s| s.rpr.bdr.is_some()) {
-        return Ok(());
-    }
-    let marker = line.marker.as_ref().map_or(0, Vec::len);
-    let blank = |g: &Glyph| matches!(g.kind, GlyphKind::Space | GlyphKind::Lb | GlyphKind::Pb | GlyphKind::Cb);
-    let end = all.iter().rposition(|q| glyph_of(p, q.g).is_some_and(|g| !blank(&g))).map_or(0, |k| k + 1);
-    let mut k = marker;
-    while k < end {
-        let style = |k: usize| all.get(k).and_then(|q| glyph_of(p, q.g)).and_then(|g| p.styles.get(g.style.0 as usize));
-        let Some((spec, (space, width))) = style(k).and_then(|s| s.rpr.bdr.as_deref()).and_then(|b| Some((b, run_border(Some(b))?))) else {
-            k += 1;
-            continue;
-        };
-        let first = k;
-        let (mut asc, mut desc, mut x0, mut x1) = (0.0, 0.0, f64::INFINITY, f64::NEG_INFINITY);
-        while k < end && style(first).zip(style(k)).is_some_and(|(a, b)| same_run_border(a, b)) {
-            if let Some((q, g)) = all.get(k).and_then(|q| Some((q, glyph_of(p, q.g)?))) {
-                (asc, desc) = (jm::max(asc, g.asc), jm::max(desc, g.desc));
-                (x0, x1) = (jm::min(x0, q.x), jm::max(x1, q.x + q.w));
-            }
-            k += 1;
-        }
-        let out_by = space + width;
-        let left = frame_x + x0 - out_by;
-        let (mut top, mut foot) = (base_y - asc - out_by, base_y + desc + out_by);
-        if p.line_rule == crate::para::LineRule::Exact {
-            // (a line of a fixed height cuts the box)
-            let line_top = base_y - line.baseline;
-            (top, foot) = (jm::max(top, line_top), jm::min(foot, line_top + line.height));
-        }
-        let (w, h) = (x1 - x0 + 2.0 * out_by, jm::max(foot - top, 0.0));
-        let color = env.run_border_color(spec)?;
-        let color = env.intern(&color)?;
-        if let Some(dash) = border_dash(&spec.val) {
-            let (c, t) = (width / 2.0, width / 20.0);
-            let (l, r, t0, b) = (left + c, left + w - c, top + c, top + h - c);
-            for seg in [[l, t0, r, t0], [l, b, r, b], [l, t0, l, b], [r, t0, r, b]] {
-                line_item(out, seg, color, t, Some(dash));
-            }
-            continue;
-        }
-        let mut at = 0.0;
-        for band in border_bands(&spec.val, border_paint_width(spec)) {
-            if band.c.is_some() {
-                let (l, t0, bw, bh) = (left + at, top + at, w - 2.0 * at, h - 2.0 * at);
-                rect(out, l, t0, bw, band.t, color);
-                rect(out, l, t0 + bh - band.t, bw, band.t, color);
-                rect(out, l, t0 + band.t, band.t, bh - 2.0 * band.t, color);
-                rect(out, l + bw - band.t, t0 + band.t, band.t, bh - 2.0 * band.t, color);
-            }
-            at += band.t;
-        }
-    }
-    Ok(())
 }
 
 /// The line of a bar tab stop (`textrules/tr-bar`): 0.28 pt wide right of the stop, over the whole height of the line, on
@@ -710,6 +608,30 @@ fn dutch_line_start(p: &PreparedPara, start: u32, cp: u32) -> u32 {
         .and_then(|l| l.val.as_deref())
         .is_some_and(|l| l.get(..2).is_some_and(|t| t.eq_ignore_ascii_case("nl")));
     if inside && dutch { u32::from(plain) } else { cp }
+}
+
+/// The borders around characters (`w:bdr`) of a line, from the top of the font to its foot plus `w:space`; in a line of an
+/// exact height, as high as the line.
+fn paint_run_boxes(cx: &mut Cx<'_, '_>, p: &PreparedPara, line: &Line, out: &mut PassItems, frame_x: f64, base_y: f64) -> LResult<()> {
+    if cx.opts.ts_table_borders || !p.styles.iter().any(|s| s.rpr.bdr.is_some()) {
+        return Ok(());
+    }
+    for b in crate::lines::run_boxes(p, &line.placed) {
+        let (mut asc, mut desc) = (0.0, 0.0);
+        let (mut x0, mut x1) = (f64::INFINITY, f64::NEG_INFINITY);
+        for q in line.placed.get(b.first..=b.last).unwrap_or(&[]) {
+            let g = crate::lines::glyph_of(p, q.g).ok_or(LayoutError::Internal("paint: placed glyph"))?;
+            (asc, desc) = (jm::max(asc, g.asc), jm::max(desc, g.desc));
+            (x0, x1) = (jm::min(x0, q.x), jm::max(x1, q.x + q.w));
+        }
+        let (mut top, mut foot) = (base_y - asc - b.edge, base_y + desc + b.edge);
+        if p.line_rule == crate::para::LineRule::Exact {
+            (top, foot) = (base_y - line.baseline, base_y - line.baseline + line.height);
+        }
+        let side = Some(b.border);
+        frame(cx, out, [side, side, side, side], [frame_x + x0 - b.edge, top, frame_x + x1 + b.edge, foot])?;
+    }
+    Ok(())
 }
 
 /// Front C: the glyphs of a shaped cluster (or a mirrored character at an odd level) into a [`RunFlags::SHAPED`] run:
@@ -1055,11 +977,13 @@ fn paint_hr<E: PaintEnv + ?Sized>(
     out: &mut PassItems,
     g: &Glyph,
     sh: &HrShape,
-    frame_x: f64,
+    (frame_x, first_line): (f64, f64),
     fr: (f64, f64),
     base_y: f64,
 ) -> LResult<()> {
     let (left, right) = fr;
+    // (Word gives the rule the whole width and moves it by the first line's indent, past the margin too — corpus hrind)
+    let frame_x = frame_x + if sh.office { first_line } else { 0.0 };
     let avail = right - left;
     let mut w = match sh.hr_pct.filter(|&v| uo_jsnum::conv::truthy(v)) {
         Some(pct) => (avail * pct) / 1000.0,
@@ -1078,7 +1002,9 @@ fn paint_hr<E: PaintEnv + ?Sized>(
         };
     let m = env.face_metrics(g.face)?;
     let st = p.styles.get(g.style.0 as usize).ok_or(LayoutError::Internal("paint: hr style"))?;
-    let bottom = base_y - st.shift + m.descent * g.size_pt * 20.0 - 50.0;
+    // (in a line of exact height nothing goes below the baseline: corpus hrfont)
+    let desc = if sh.office && p.line_rule == crate::para::LineRule::Exact { 0.0 } else { m.descent * g.size_pt * 20.0 };
+    let bottom = base_y - st.shift + desc - 50.0;
     // `g.hr ?? sh.heightTwips`
     let h = g.hr.or(sh.height_twips);
     let fill = env.intern(&sh.fill)?;
@@ -1194,17 +1120,36 @@ pub fn border_width(b: Option<&BorderSpec>) -> f64 {
     let tw = jm::floor(jm::max(1.0, sz_or(b, 4.0)) * 2.5 + 1e-9);
     match &*b.val {
         "double" => tw * 3.0,
-        "thinThickSmallGap" | "thickThinSmallGap" => tw + 40.0,
+        // the thin lines and the small gaps are 15 tw each, the thick line of the large gaps 30 (corpus tblbdrs/gaps-*)
+        "thinThickSmallGap" | "thickThinSmallGap" => tw + 30.0,
         // the other composites: the sum of the bands Word draws (table-lab border probe)
         "triple" => tw * 5.0,
-        "thinThickThinSmallGap" => tw + 58.0,
+        "thinThickThinSmallGap" => tw + 60.0,
         "thinThickMediumGap" | "thickThinMediumGap" => tw * 2.0,
         "thinThickThinMediumGap" => tw * 3.0,
-        "thinThickLargeGap" | "thickThinLargeGap" => tw + 43.0,
-        "thinThickThinLargeGap" => tw * 2.0 + 58.0,
-        "threeDEmboss" | "threeDEngrave" => tw + 2.0 * jm::max(14.0, jm::floor(tw / 2.0)),
+        "thinThickLargeGap" | "thickThinLargeGap" => tw + 45.0,
+        "thinThickThinLargeGap" => tw * 2.0 + 60.0,
+        // (a wave has a fixed height, higher at 1.5 pt, the thicker of the two Word offers)
+        "wave" => {
+            if (9.0..=18.0).contains(&sz_or(b, 4.0)) {
+                75.0
+            } else {
+                60.0
+            }
+        }
+        "doubleWave" => 105.0,
+        "threeDEmboss" | "threeDEngrave" => tw + 2.0 * jm::min(30.0, jm::max(15.0, jm::floor(tw / 2.0))),
         _ => tw,
     }
+}
+
+/// How far the box of a paragraph goes past its text on each side (twips), without the space and the width of its border.
+const SIDE_BORDER_GAP: f64 = 29.0;
+
+/// How far a side border of a paragraph goes past the text (twips).
+pub(crate) fn side_border_extent(b: Option<&BorderSpec>) -> f64 {
+    let Some(on) = border_on(b) else { return 0.0 };
+    SIDE_BORDER_GAP + on.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0) * 20.0 + border_width(b)
 }
 
 /// A band of a composite border (`Band`, paint.ts:310): thickness (twips) and colour (`None` = gap).
@@ -1244,15 +1189,55 @@ pub fn border_bands(val: &str, w: f64) -> Vec<Band> {
         "thickThinLargeGap" => vec![ink(thin), gap(w), ink(thick)],
         "thinThickThinLargeGap" => vec![ink(thin), gap(w), ink(thick), gap(w), ink(thin)],
         "threeDEmboss" => {
-            let t = jm::max(thin, half);
+            let t = jm::min(thick, jm::max(thin, half));
             vec![Band { t, c: Some(BandInk::Light) }, Band { t: w, c: Some(BandInk::Mid) }, Band { t, c: Some(BandInk::Ink) }]
         }
         "threeDEngrave" => {
-            let t = jm::max(thin, half);
+            let t = jm::min(thick, jm::max(thin, half));
             vec![Band { t, c: Some(BandInk::Ink) }, Band { t: w, c: Some(BandInk::Mid) }, Band { t, c: Some(BandInk::Light) }]
         }
         _ => vec![ink(w)],
     }
+}
+
+/// A line of a composite border across its thickness (twips from the outer face of the first one).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct InkBand {
+    pub off: f64,
+    pub t: f64,
+    pub ink: BandInk,
+}
+
+/// The lines of a border, from the left or from the top, and their thickness together; a dashed or a wavy one is one line.
+pub(crate) fn ink_bands(b: &BorderSpec) -> (Vec<InkBand>, f64) {
+    let w = border_paint_width(b);
+    if border_dash(&b.val).is_some() || matches!(&*b.val, "wave" | "doubleWave") {
+        return (vec![InkBand { off: 0.0, t: w, ink: BandInk::Ink }], w);
+    }
+    let mut off = 0.0;
+    let mut out = Vec::new();
+    for x in border_bands(&b.val, w) {
+        if let Some(ink) = x.c {
+            out.push(InkBand { off, t: x.t, ink });
+        }
+        off += x.t;
+    }
+    (out, off)
+}
+
+/// Paints one line of a composite border over `[x0, y0, x1, y1]`.
+pub(crate) fn paint_ink(cx: &mut Cx<'_, '_>, out: &mut PassItems, b: &BorderSpec, ink: BandInk, [x0, y0, x1, y1]: [f64; 4]) -> LResult<()> {
+    if x1 <= x0 || y1 <= y0 {
+        return Ok(());
+    }
+    let color: Vec<u16> = border_color(cx, b)?.map_or_else(|| "000000".encode_utf16().collect(), Into::into);
+    let fill = match ink {
+        BandInk::Ink => PaintEnv::intern(cx, &color)?,
+        BandInk::Light => PaintEnv::intern(cx, &to_white(&color, 192.0 / 255.0))?,
+        BandInk::Mid => PaintEnv::intern(cx, &to_white(&color, 96.0 / 255.0))?,
+    };
+    rect(out, x0, y0, x1 - x0, y1 - y0, fill);
+    Ok(())
 }
 
 /// `toWhite(hex, f)` (paint.ts:342): mixes with white (3D relief: black → C0C0C0 / 606060).
@@ -1340,6 +1325,25 @@ pub fn paint_border(
     paint_border_in(cx, out, b, &color, [x1, y1, x2, y2], outer)
 }
 
+/// A diagonal border of a cell (`w:tl2br`, `w:tr2bl`). A double one is a line as thick as its lines and the gap between
+/// them, with one as thick as `w:sz` on it: white, or of the colour of the border when it names one (Word's PDF, corpus
+/// `rc-table/tb-diagonal`, `tblbdrs/diagonal`).
+pub(crate) fn paint_diagonal(cx: &mut Cx<'_, '_>, out: &mut PassItems, b: &BorderSpec, [x1, y1, x2, y2]: [f64; 4]) -> LResult<()> {
+    let Some(b) = border_on(Some(b)) else { return Ok(()) };
+    let color: Vec<u16> = border_color(cx, b)?.map_or_else(|| "000000".encode_utf16().collect(), Into::into);
+    let c = PaintEnv::intern(cx, &color)?;
+    let w = border_paint_width(b) / 20.0;
+    let mut top = c;
+    if &*b.val == "double" {
+        line_item(out, [x1, y1, x2, y2], c, 3.0 * w, None);
+        if border_color(cx, b)?.is_none() {
+            top = PaintEnv::intern(cx, &"FFFFFF".encode_utf16().collect::<Vec<u16>>())?;
+        }
+    }
+    line_item(out, [x1, y1, x2, y2], top, w, border_dash(&b.val));
+    Ok(())
+}
+
 /// The body of `paintBorder` after the colour is resolved.
 pub fn paint_border_in<E: PaintEnv + ?Sized>(
     env: &mut E,
@@ -1425,12 +1429,28 @@ fn paint_wave<E: PaintEnv + ?Sized>(
     Ok(())
 }
 
-/// How far (twips) the side borders and the shading of a paragraph stand from its text besides their space.
-pub const PARA_BOX_EXT: f64 = 29.0;
+/// The space between two shaded paragraphs, over which the shading of the one above goes on.
+#[derive(Clone, Copy, Debug)]
+pub struct ShadedGap {
+    pub fill: Sym,
+    pub top: f64,
+    pub bottom: f64,
+}
+
+/// How the box of a paragraph joins those above and below it.
+#[derive(Clone, Copy, Debug)]
+pub struct BoxEnds {
+    /// the top and the bottom border are drawn; without the top one, the paragraph is in the group of the one above
+    pub top: bool,
+    pub bottom: bool,
+    /// where the room of the border between it and the one above starts: after the space of the one above, before its own
+    pub between: f64,
+    pub gap: Option<ShadedGap>,
+}
 
 /// `paintParaBox(ctx, out, p, pBdr, left, right, top, bottom, drawTop, drawBottom, between)`
 /// (paint.ts:430): the border/shading box of a block of paragraphs with equal borders, as Word
-/// writes it (oracle pbdr). `fill_top`: where its shading starts when it is not the top of the box.
+/// writes it (oracle pbdr). `page`: what is painted already, with the box of the paragraph above.
 #[expect(clippy::too_many_arguments, reason = "the TS signature")]
 pub fn paint_para_box(
     cx: &mut Cx<'_, '_>,
@@ -1441,13 +1461,12 @@ pub fn paint_para_box(
     right: f64,
     top: f64,
     bottom: f64,
-    draw_top: bool,
-    draw_bottom: bool,
-    between: bool,
-    fill_top: Option<f64>,
+    ends: BoxEnds,
+    page: &mut PassItems,
 ) -> LResult<()> {
     let fill = shading_fill_of(cx, p)?;
-    const EXT: f64 = PARA_BOX_EXT;
+    const EXT: f64 = SIDE_BORDER_GAP;
+    let ts = cx.opts.ts_table_borders;
     let bl = p_bdr.and_then(|b| b.left.as_deref());
     let br = p_bdr.and_then(|b| b.right.as_deref());
     let space = |b: &BorderSpec| b.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0) * 20.0;
@@ -1458,51 +1477,143 @@ pub fn paint_para_box(
     // shadow (w:shadow): the reserved top/bottom band is twice the thickness; the top border sits
     // in its LOWER half and the shadow is a copy of the right and bottom borders moved by the
     // thickness right and down (Word's PDF)
-    let top_b = p_bdr.and_then(|b| b.top.as_deref());
-    let bot_b = p_bdr.and_then(|b| b.bottom.as_deref());
-    let sh_t = if draw_top && top_b.is_some_and(|b| b.shadow == Some(true)) { border_width(top_b) } else { 0.0 };
-    let sh_b = if draw_bottom && bot_b.is_some_and(|b| b.shadow == Some(true)) { border_width(bot_b) } else { 0.0 };
+    let top_b = p_bdr.and_then(|b| b.top.as_deref()).filter(|_| ends.top || ts);
+    let bot_b = p_bdr.and_then(|b| b.bottom.as_deref()).filter(|_| ends.bottom || ts);
+    let sh_t = if ends.top && top_b.is_some_and(|b| b.shadow == Some(true)) { border_width(top_b) } else { 0.0 };
+    let sh_b = if ends.bottom && bot_b.is_some_and(|b| b.shadow == Some(true)) { border_width(bot_b) } else { 0.0 };
     let sh_r = if br.is_some_and(|b| b.shadow == Some(true)) { border_width(br) } else { 0.0 };
-    // (Word: the shading ends at the horizontal borders, `textrules/tr-shd-bdr`; the TS's goes under them without a shadow)
-    let inside = !cx.opts.ts_text_rules;
-    let f_top = if uo_jsnum::conv::truthy(sh_t) || (inside && draw_top) { top + sh_t + border_width(top_b) } else { top };
-    let f_bot = if uo_jsnum::conv::truthy(sh_b) || (inside && draw_bottom) { bottom - sh_b - border_width(bot_b) } else { bottom };
+    // (Word: the shading is between the borders)
+    let f_top = if !ts || uo_jsnum::conv::truthy(sh_t) { top + sh_t + border_width(top_b) } else { top };
+    let f_bot = if !ts || uo_jsnum::conv::truthy(sh_b) { bottom - sh_b - border_width(bot_b) } else { bottom };
+    let between = p_bdr.and_then(|pb| border_on(pb.between.as_deref())).filter(|_| !ends.top);
+    let between_y = between.map_or(0.0, |bt| (if ts { top } else { ends.between }) + space(bt));
+    let mut f_top = f_top;
+    if let Some(g) = ends.gap {
+        let to = if between.is_some() { between_y } else { g.bottom };
+        // the box of the paragraph above goes on; without it (it is far above), the space is painted alone
+        let above = page.list.items.iter_mut().rev().take(4096).find_map(|it| match it {
+            Item::Rect { x, y, h, fill, .. } if *fill == g.fill && (*x - in_l).abs() < 0.01 && (*y + *h - g.top).abs() < 0.01 => {
+                Some((y, h))
+            }
+            _ => None,
+        });
+        match above {
+            Some((y, h)) => *h = to - *y,
+            None => rect(out, in_l, g.top, in_r - in_l, to - g.top, g.fill),
+        }
+        f_top = to + border_width(between);
+    }
     if let Some(fill) = fill.filter(|f| !f.is_empty()) {
         let c = PaintEnv::intern(cx, &fill)?;
-        let f_top = fill_top.unwrap_or(f_top);
         rect(out, in_l, f_top, in_r - in_l, f_bot - f_top, c);
     }
     let Some(pb) = p_bdr else { return Ok(()) };
     let out_l = in_l - border_width(bl);
     let out_r = in_r + border_width(br);
-    if draw_top {
+    if let Some(bt) = between {
+        let yb = between_y + border_width(Some(bt)) / 2.0;
+        let (x0, x1) = if ts { (out_l, out_r) } else { (in_l, in_r) };
+        paint_border(cx, out, Some(bt), x0, yb, x1, yb, None)?;
+    }
+    if !ts && !uo_jsnum::conv::truthy(sh_t) && !uo_jsnum::conv::truthy(sh_b) && !uo_jsnum::conv::truthy(sh_r) {
+        return frame_at(cx, out, [top_b, bl, bot_b, br], [out_l, top, out_r, bottom], 1.0);
+    }
+    if ends.top {
         let y = top + sh_t + border_width(top_b) / 2.0;
         paint_border(cx, out, top_b, out_l, y, out_r, y, None)?;
     }
-    if let (true, Some(bt)) = (between, border_on(pb.between.as_deref())) {
-        let yb = top + space(bt) + border_width(Some(bt)) / 2.0;
-        paint_border(cx, out, Some(bt), out_l, yb, out_r, yb, None)?;
-    }
-    if draw_bottom {
+    if ends.bottom {
         let y = bottom - sh_b - border_width(bot_b) / 2.0;
-        paint_border(cx, out, bot_b, out_l, y, out_r, y, None)?;
+        paint_border(cx, out, pb.bottom.as_deref(), out_l, y, out_r, y, None)?;
         if uo_jsnum::conv::truthy(sh_b) {
-            paint_border(cx, out, bot_b, out_l + sh_b, bottom - sh_b / 2.0, out_r + sh_b, bottom - sh_b / 2.0, None)?;
+            // (it starts and ends further right by the borders at the sides)
+            let by = |side: Option<&BorderSpec>| if ts || border_on(side).is_some() { sh_b } else { 0.0 };
+            paint_border(cx, out, bot_b, out_l + by(bl), bottom - sh_b / 2.0, out_r + by(br), bottom - sh_b / 2.0, None)?;
         }
     }
     paint_border(cx, out, bl, in_l - border_width(bl) / 2.0, top + sh_t, in_l - border_width(bl) / 2.0, bottom - sh_b, None)?;
-    paint_border(cx, out, br, in_r + border_width(br) / 2.0, top + sh_t, in_r + border_width(br) / 2.0, bottom - sh_b, None)?;
     if uo_jsnum::conv::truthy(sh_r) {
         paint_border(
             cx,
             out,
             br,
             in_r + border_width(br) + sh_r / 2.0,
-            top + sh_t + sh_r,
+            top + sh_t + if ts || top_b.is_some() { sh_r } else { 0.0 },
             in_r + border_width(br) + sh_r / 2.0,
             bottom,
             None,
         )?;
+    }
+    paint_border(cx, out, br, in_r + border_width(br) / 2.0, top + sh_t, in_r + border_width(br) / 2.0, bottom - sh_b, None)?;
+    Ok(())
+}
+
+/// The borders `[top, left, bottom, right]` around the box `outer` (their outer faces). The lines of composite borders are
+/// mitred: line `i` from the outside of one side meets line `i` of the next; where the two are not alike, the horizontal
+/// border has the corner.
+pub(crate) fn frame(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec>; 4], outer: [f64; 4]) -> LResult<()> {
+    frame_at(cx, out, sides, outer, 0.5)
+}
+
+/// [`frame`]: `inward` = where a border is in the room it takes, which is up to 0.3 pt wider than what is painted: 0.5 in its
+/// middle, 1 at its inner side (the borders of a paragraph; corpus bdrw).
+fn frame_at(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec>; 4], outer: [f64; 4], inward: f64) -> LResult<()> {
+    let sides = sides.map(border_on);
+    let bands = sides.map(|b| b.map(ink_bands));
+    let widths = sides.map(border_width);
+    // the far face of a side from the outside of the box, and its line `i` from the outside
+    let line = |side: usize, i: usize| -> Option<(f64, f64)> {
+        let (b, total) = bands.get(side)?.as_ref()?;
+        let near = side < 2;
+        let k = if near { i } else { b.len().checked_sub(1 + i)? };
+        let x = b.get(k)?;
+        let slack = (widths.get(side).copied()? - total) * inward;
+        Some(if near { (slack + x.off, slack + x.off + x.t) } else { (slack + total - x.off - x.t, slack + total - x.off) })
+    };
+    let alike = |a: usize, b: usize| match (bands.get(a).and_then(Option::as_ref), bands.get(b).and_then(Option::as_ref)) {
+        // (their lines are in the same order, from the top and from the left)
+        (Some((x, _)), Some((y, _))) => x.len() > 1 && x.len() == y.len() && x.iter().zip(y).all(|(p, q)| (p.t - q.t).abs() < 0.01),
+        _ => false,
+    };
+    let [x0, y0, x1, y1] = outer;
+    for (side, b) in [0, 2, 1, 3].into_iter().filter_map(|k| Some((k, sides.get(k)?))) {
+        let (Some(b), Some((lines, _))) = (b, bands.get(side).and_then(Option::as_ref)) else { continue };
+        let level = side == 0 || side == 2;
+        let (before, after) = if level { (1, 3) } else { (0, 2) };
+        // the middle of a single line, from the outer face
+        let mid = line(side, 0).map_or(0.0, |(a, z)| (a + z) / 2.0);
+        // where the side begins and ends, from the outer face of the neighbour
+        let end = |other: usize, i: usize| {
+            if alike(side, other) {
+                line(other, i).map_or(0.0, |l| l.0)
+            } else if level || (lines.len() < 2 && bands.get(other).and_then(Option::as_ref).is_none_or(|o| o.0.len() < 2)) {
+                0.0
+            } else {
+                widths.get(other).copied().unwrap_or(0.0)
+            }
+        };
+        if lines.len() < 2 {
+            let (a, z) = (end(before, 0), end(after, 0));
+            match side {
+                0 => paint_border(cx, out, Some(b), x0 + a, y0 + mid, x1 - z, y0 + mid, None)?,
+                1 => paint_border(cx, out, Some(b), x0 + mid, y0 + a, x0 + mid, y1 - z, None)?,
+                2 => paint_border(cx, out, Some(b), x0 + a, y1 - mid, x1 - z, y1 - mid, None)?,
+                _ => paint_border(cx, out, Some(b), x1 - mid, y0 + a, x1 - mid, y1 - z, None)?,
+            }
+            continue;
+        }
+        for i in 0..lines.len() {
+            let Some((near, far)) = line(side, i) else { continue };
+            let ink = lines.get(if side < 2 { i } else { lines.len() - 1 - i }).map_or(BandInk::Ink, |l| l.ink);
+            let (a, z) = (end(before, i), end(after, i));
+            let at = match side {
+                0 => [x0 + a, y0 + near, x1 - z, y0 + far],
+                1 => [x0 + near, y0 + a, x0 + far, y1 - z],
+                2 => [x0 + a, y1 - far, x1 - z, y1 - near],
+                _ => [x1 - far, y0 + a, x1 - near, y1 - z],
+            };
+            paint_ink(cx, out, b, ink, at)?;
+        }
     }
     Ok(())
 }
@@ -1766,13 +1877,16 @@ impl PaintEnv for Cx<'_, '_> {
             Some(c) => c.0.to_ts_string().encode_utf16().collect(),
             None => "A0A0A0".encode_utf16().collect(),
         };
+        let office = !self.opts.ts_drawings;
         Ok(Some(HrShape {
             hr_pct: sh.hr_pct.and_then(crate::model::JsNumber::as_f64),
-            width_twips: sh.width_twips.to_number(),
+            // without `o:hrpct` the line has the whole width, whatever the style says (corpus hrind)
+            width_twips: if office && !sh.hr_fixed { 0.0 } else { sh.width_twips.to_number() },
             height_twips: sh.height_twips.to_number(),
             hr_align: sh.hr_align.clone(),
             fill,
-            hr_no_shade: sh.hr_no_shade == Some(true),
+            hr_no_shade: sh.hr_no_shade == Some(true) || (office && sh.hr_flat),
+            office,
         }))
     }
 
@@ -1791,10 +1905,6 @@ impl PaintEnv for Cx<'_, '_> {
         let m = font_of(self, face)?.metrics();
         let em = f64::from(m.units_per_em.max(1));
         Ok(m.strikeout.filter(|s| s.1 > 0).map(|(pos, size)| (f64::from(pos) / em, f64::from(size) / em)))
-    }
-
-    fn run_border_color(&mut self, b: &BorderSpec) -> LResult<Vec<u16>> {
-        Ok(border_color(self, b)?.map_or_else(|| "000000".encode_utf16().collect(), Into::into))
     }
 
     fn units_per_em(&mut self, face: FaceId) -> LResult<f64> {

@@ -772,8 +772,9 @@ fn cjk_font_name(name: &str) -> bool {
         })
 }
 
-/// `isDark(hex)` (para.ts:608): a dark background (automatic text turns white). Word's luminance: below 60 of 255
-/// (`textrules/tr-auto-*`); the frozen TS's: below 80 (`ts`).
+/// Whether automatic text is white on a shading of this colour (`isDark(hex)`, para.ts:608): in Word, on a luminance below
+/// 60 of 255 (corpus `tblbdrs/auto-colour`: C00000, 006400 and 800080 are, 3C3C3C, CC0000 and 006900 are not; `textrules/tr-auto-*`: nor C80000); `ts` = the
+/// frozen TS's limit.
 #[must_use]
 pub fn is_dark(hex: Option<&str>, ts: bool) -> bool {
     let Some(h) = hex else { return false };
@@ -782,7 +783,10 @@ pub fn is_dark(hex: Option<&str>, ts: bool) -> bool {
         return false;
     }
     let ch = |i: usize| h.get(i..i + 2).map_or(f64::NAN, |s| uo_jsnum::parse::parse_int(s, 16));
-    if ts { 0.299 * ch(0) + 0.587 * ch(2) + 0.114 * ch(4) < 80.0 } else { 30.0 * ch(0) + 59.0 * ch(2) + 11.0 * ch(4) < 6000.0 }
+    if !ts {
+        return 30.0 * ch(0) + 59.0 * ch(2) + 11.0 * ch(4) < 6_000.0;
+    }
+    0.299 * ch(0) + 0.587 * ch(2) + 0.114 * ch(4) < 80.0
 }
 
 /// `isMarkRun(r)` (para.ts:583): a zero-width mark of the editor's model (bookmark, field begin or
@@ -1328,8 +1332,9 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             Some(c) => c.clone(),
             None => match &env.default_color {
                 Some(d) => d.to_string(),
-                // (Word: the shading of the run decides before the paragraph's or the cell's — `looks/run-shading`)
+                // (the nearest shading decides: the run's, the paragraph's, the cell's)
                 None => {
+                    let ts = self.cx.opts.ts_table_borders;
                     let own = shading.as_deref().filter(|f| !ts && !f.is_empty());
                     let dark = own.map_or(env.dark_background, |f| is_dark(Some(f), ts));
                     (if dark { "FFFFFF" } else { "000000" }).to_owned()
@@ -2565,9 +2570,9 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
     let para_fill = word::shading_fill_with(ppr.shd.as_deref(), theme, cx.opts.tint_rule());
     let mut env = env0.clone();
     env.field_style_rpr = Some(Arc::clone(&style_rpr)); // WordCraft study (fields, B22)
-    if para_fill.as_deref().is_some_and(|f| !f.is_empty()) && is_dark(para_fill.as_deref(), cx.opts.ts_text_rules) && !env0.dark_background
-    {
-        env.dark_background = true;
+    if para_fill.as_deref().is_some_and(|f| !f.is_empty()) {
+        let ts = cx.opts.ts_table_borders;
+        env.dark_background = is_dark(para_fill.as_deref(), ts) || (ts && env0.dark_background);
     }
     let mut p = Prep {
         cap: word::text_cap(&cx.opts.limits),

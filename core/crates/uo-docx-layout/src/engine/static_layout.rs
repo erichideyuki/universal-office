@@ -625,7 +625,7 @@ impl Engine {
                         box_bottom_item_idx: None,
                         box_bottom: if has_bdr { OptF64::some(y) } else { OptF64::NONE },
                         box_page: if has_bdr { Some(box_page) } else { None },
-                        shade: super::flow::Shade::of(cx, &p, self.last_box),
+                        shaded: self.last_box.filter(|b| b.shade.is_some()),
                     });
                 }
                 SBlock::Table(t) => {

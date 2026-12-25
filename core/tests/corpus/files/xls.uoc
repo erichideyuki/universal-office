@@ -681,7 +681,6 @@ sheet 4; dh=15; name=Visible 5
 
 === biff5-demo
 @ ext xls
-@ why the engine reads the five formulas of a BIFF5 file as their values: nothing is left to recalculate (values-lost)
 --- !raw.deflate : base64
 7VprbBTXFT4zO/uyMdiAAfOwB2OD8Quzu7wK8WIwapEMIo5xW0FEFu9us4rtpfaawo/Em9D+6SOqTEK1DYqaKqhNkzaFNkSR2sb8aVq6SaM2UdsolXhE
 RChCaWijRk3D9Lt3ZnbncTN1SZQqErOa2bnnnvt9554599zZe/fl39dceOz04ovkOLrJRze0MAUsMglnjVmoJtRrGrs1vyEi7dbxqTrCoRCR308VAy8G

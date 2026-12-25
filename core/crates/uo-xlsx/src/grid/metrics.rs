@@ -276,10 +276,11 @@ pub fn default_col_px(mdw: i32, default_col_width: Option<f64>, base_col_width: 
     math::ceil((base * m + 2.0 * math::ceil(m / 4.0) + 1.0) / 8.0) * 8.0
 }
 
-/// Saved height (pt) → px as Excel shows it, truncating to the pixel (`rowPtToPx`).
+/// Saved height (pt) → px as Excel shows it (`rowPtToPx`): the pixel below, but for what is within a tenth of the next one
+/// (measured over 764 rows of `.xls` files: 14.1 pt = 18.8 px → 18, 11.2 pt = 14.93 px → 15; the TS truncates).
 #[must_use]
 pub fn row_pt_to_px(pt: f64) -> f64 {
-    math::floor((pt * 96.0) / 72.0 + 1e-6)
+    math::floor((pt * 96.0) / 72.0 + 0.1)
 }
 
 /// The GDI advance corrections of one (family, bold, ppem): pairs (character, width) of the glyphs whose GDI

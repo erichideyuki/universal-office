@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === sh1-other-row
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml < @[Content_Types].xml-9
@@ -116,7 +115,6 @@ D20		=COUNT(A3:Z3)
 E20		=COUNT(A5:Z5)
 
 === sh1-earlier-row
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -138,7 +136,6 @@ C20	0	f:=SUM(A1:Z9)	t:0
 @@ 7 2
 
 === sh1-collide
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -167,7 +164,6 @@ row 5
 B5		8
 
 === sh1-collide-later
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -192,7 +188,6 @@ row 3
 B3		1
 
 === sh1-noref-after-other
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -367,7 +362,6 @@ B20		=A2
 C20		=SUM(A1:Z9)
 
 === sh1-cells-out-of-order
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -397,7 +391,6 @@ A20		=A3
 B20		=C3
 
 === sh1-rows-out-of-order
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -493,7 +486,6 @@ C20		=C3
 D20		=SUM(A3:Z3)
 
 === sh7-dup-row-apart
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -630,7 +622,6 @@ B3		2
 C3		3
 
 === sh7-dup-row-noref
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired no
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -651,7 +642,6 @@ D20	12	f:=SUM(A3:Z3)	t:12
 @@ 4 1
 
 === sh1-rows-5-3-4
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -684,7 +674,6 @@ C20		=A5
 D20		=SUM(A1:Z9)
 
 === sh1-rows-5-3-6
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -716,7 +705,6 @@ B20		=A5
 C20		=A6
 
 === sh1-rows-5-3-noref
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -743,7 +731,6 @@ D20		=A6
 E20		=SUM(A1:Z9)
 
 === sh1-rows-back-attrs
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -758,7 +745,6 @@ E20		=SUM(A1:Z9)
 --- !saved = sh1-rows-out-of-order
 
 === sh1-cells-c-a-b
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -785,7 +771,6 @@ D20	3	f:=SUM(A1:Z9)	t:3
 D20		=SUM(A1:Z9)
 
 === sh1-other-then-lower
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row
@@ -814,7 +799,6 @@ A3		1
 C20		=B5
 
 === sh1-dropped-then-noref
-@ why a formula without a stored value whose result is 0 is empty, also on the painted grid; Excel shows 0
 @ repaired yes
 @ ext xlsx
 --- [Content_Types].xml = sh1-other-row

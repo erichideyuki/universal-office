@@ -362,7 +362,7 @@ fn default_tab_stop_of_a_package_without_one_follows_the_session() {
 /// `word/settings.xml` (the d3 fixtures `tables.docx` and `hyperlinks.docx`), in the session the editor runs: under Word's
 /// rules with ONLY `ts_missing_settings_mode15` switched on, the layout equals `ts_strict()`'s — the ruler frame of the
 /// first cell's line (`getRulerInfo` reads `LineGeom::frame`) and every painted page — and differs from Word's rules.
-/// `tables.docx`: the frame 1701..3485 (Word's mode 12: the cell's text at the margin; the TS's 1701..10205);
+/// `tables.docx`: the frame 1701..3701 (Word's mode 12: the cell's text at the margin, without cell margins; the TS's 1701..10205);
 /// `hyperlinks.docx` with a 2×2 table inserted at its start (the `print-cell` scenario): the table placement.
 #[test]
 fn item2_attribution_of_the_editor_harness_documents() {
@@ -372,7 +372,8 @@ fn item2_attribution_of_the_editor_harness_documents() {
     use uo_docx_layout::oracle::EngineOracle;
     let fonts = OpenFonts::at(&common::repo());
     let d3 = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../uo-docx/tests/parity/d3/fixtures");
-    let only_item2 = LayoutOptions { ts_missing_settings_mode15: true, ..opts() };
+    // (and `ts_table_borders`: these documents have no table style, so in Word their cells have no margins)
+    let only_item2 = LayoutOptions { ts_missing_settings_mode15: true, ts_table_borders: true, ..opts() };
     // (x, frame) of every line — the ruler reads `x + frame` — and every painted page
     // (x, frame) per line, debug text per page
     type Lines = Vec<(f64, Option<(f64, f64)>)>;
@@ -391,9 +392,9 @@ fn item2_attribution_of_the_editor_harness_documents() {
         t.0.first(),
         i2.0.first()
     );
-    // Word's mode 12: the first cell's text at the margin (x 1701, the table's edge 108 tw to its left); the TS's mode 15: the
-    // table's edge at the margin, the text at 1701 + 108
-    assert_eq!(w.0.first().copied(), Some((1701.0, Some((0.0, 1784.0)))), "tables.docx: Word's rules");
+    // Word's mode 12: the first cell's text at the margin (x 1701), as wide as the cell: without a table style there are no
+    // cell margins (corpus `word/looks/table`); the TS's mode 15: the table's edge at the margin, the text at 1701 + 108
+    assert_eq!(w.0.first().copied(), Some((1701.0, Some((0.0, 2000.0)))), "tables.docx: Word's rules");
     assert_eq!(t.0.first().copied(), Some((1809.0, Some((0.0, 1784.0)))), "tables.docx: ts_strict");
     assert_eq!(i2, t, "tables.docx: only item 2's switch gives the TS's layout");
     assert_ne!(w, t);

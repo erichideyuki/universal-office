@@ -1902,7 +1902,6 @@ o path 296.45 = 446.02 =
 o path 446.02 84.02 446.5 165.98
 
 === lic-through-l-c14
-@ why engine: in a table cell, a line beside a picture with tight or through wrapping breaks one word earlier than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1936,7 +1935,6 @@ o path 429.55 84.02 430.03 147.26
 o path = 147.26 = 147.74
 
 === lic-through-l
-@ why engine: in a table cell, a line beside a picture with tight or through wrapping breaks one word earlier than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1954,7 +1952,6 @@ l 106.94 = 378.19 = segundadoisHxg
 l 119.66 = 372.64 = terceiradoisHxg
 
 === lic-through-r-c14
-@ why engine: in a table cell, a line beside a picture with tight or through wrapping breaks one word earlier than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1972,7 +1969,6 @@ l 132.26 = 193.7 = terceiraHxg
 l 108.5 199.49 249.58 = CaixaHxg
 
 === lic-through-r
-@ why engine: in a table cell, a line beside a picture with tight or through wrapping breaks one word earlier than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1988,7 +1984,6 @@ l 132.26 = 199.34 = terceiraHxg
 l 108.38 205.13 255.22 = CaixaHxg
 
 === lic-tight-l-c14
-@ why engine: in a table cell, a line beside a picture with tight or through wrapping breaks one word earlier than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -2002,7 +1997,6 @@ l 108.38 205.13 255.22 = CaixaHxg
 --- !office = lic-through-l-c14
 
 === lic-tight-l
-@ why engine: in a table cell, a line beside a picture with tight or through wrapping breaks one word earlier than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -2012,7 +2006,6 @@ l 108.38 205.13 255.22 = CaixaHxg
 --- !office = lic-through-l
 
 === lic-tight-r-c14
-@ why engine: in a table cell, a line beside a picture with tight or through wrapping breaks one word earlier than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -2024,7 +2017,6 @@ l 108.38 205.13 255.22 = CaixaHxg
 --- !office = lic-through-r-c14
 
 === lic-tight-r
-@ why engine: in a table cell, a line beside a picture with tight or through wrapping breaks one word earlier than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

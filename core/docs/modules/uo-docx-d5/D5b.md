@@ -342,3 +342,26 @@ the files touched are clean; `parity_odf` (7 tests) unchanged.
 | Rework | clippy-only rewrites of 2026-11-05 (D5a's, see `D5a.md`); fixes (a) and (b) above. **Verification pass 2026-11-05**: `OdfStyleIndex::clear_cache` kept the bucket table of the map (205 KB at the cap); now it replaces the map (found by the M5 test); no result changes |
 | Time | not recorded (the session that wrote the code was not timed; this record was written afterwards from the code and a fresh test run) |
 | Tool calls | not recorded |
+
+## Reading by conversion, writing with the styles (2026-12-24)
+
+The reader and the writer of 0.9 above lost what an `.odt` has beside its text: notes became text of the paragraph, headers, links
+in the saved `.docx`, list definitions and named styles were gone, and the writer gave only the direct formatting (a document
+of Word kept neither its fonts nor its headings' look). They stay, for the replays of the TS captures only (`odf::reader::read_odt`,
+`odf::write_odt_ts`; `tests/parity_odf.rs`). The product uses:
+
+- **`odf::to_docx`** (`odt_to_docx`): the package becomes the equivalent `.docx`, as a `.doc` does, and the normal reader opens it
+  (`Session::open_odt`: a document with its own package and style sheet). Styles by their display name, `Standard` as the default
+  one; automatic styles as direct formatting; each list a `w:num` of its own unless it continues one, and only the first
+  paragraph of an item has the mark; master pages and `style:next-style-name` as sections with headers and `titlePg`, sections with
+  columns as continuous ones; merged cells with a cell in every row; notes, comments, bookmarks, links, page numbers, tracked
+  changes; frames, pictures and simple shapes as DrawingML. White space collapses as ODF 1.3 part 3, 6.1.2 says. Lengths are exact
+  (29.7 cm are 16838 twips; `length_to_twips` counts 567 to the centimetre).
+- **`odf::write_odt`**: the named styles and the defaults from `Document::formatting`, the direct `pPr`/`rPr` over them, list styles
+  `WWNum<n>` with `text:continue-list` for a number that goes on, a page layout and a master page per section, the borders,
+  shading and conditional formats of the table style in the cells, notes, headers, anchored frames, groups as their drawings. The
+  final view of the revisions, as before.
+- Left out: drop caps, ruby, formulas and charts as objects, the outline of shapes other than a rectangle and an ellipse, crop.
+- Evidence: `core/tests/corpus/files/odt.uoc` (12 documents written by hand from the ODF text: read as expected, and the same after
+  being written and read again) and the sweep of `files/sweep.uoc` (the text of all documents of `word/` in the `.odt` and in the
+  `.docx` saved after opening it). LibreOffice was not run: not installed on the machine.

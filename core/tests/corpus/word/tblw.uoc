@@ -1331,7 +1331,6 @@ o path 579.6 643.3 580.08 674.38
 @+ 357 2
 
 === tblw-b-c15
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

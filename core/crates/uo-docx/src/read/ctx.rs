@@ -66,6 +66,8 @@ pub struct ReadCtx<'p> {
     /// the props interning of this read ([`super::intern`]), on the heap: the context is on the
     /// frame of the read
     interner: Box<Interner>,
+    /// the `v:shapetype`s met so far, by id: Word writes each one once, before the first shape that uses it
+    vml_types: std::collections::HashMap<Box<str>, std::sync::Arc<super::vml_path::ShapeType>>,
 }
 
 impl<'p> ReadCtx<'p> {
@@ -82,7 +84,22 @@ impl<'p> ReadCtx<'p> {
             part: None,
             counts: PartCounts::default(),
             interner: Box::default(),
+            vml_types: std::collections::HashMap::new(),
         }
+    }
+
+    /// Keeps the `v:shapetype` `id`.
+    pub fn add_vml_type(&mut self, id: &str, ty: super::vml_path::ShapeType) {
+        // (a document that declares more than this many has them made up)
+        if self.vml_types.len() < 4096 {
+            self.vml_types.insert(id.into(), std::sync::Arc::new(ty));
+        }
+    }
+
+    /// The `v:shapetype` `id` met before.
+    #[must_use]
+    pub fn vml_type(&self, id: &str) -> Option<std::sync::Arc<super::vml_path::ShapeType>> {
+        self.vml_types.get(id).cloned()
     }
 
     /// The props value as an `Arc` shared with every equal value of this read ([`super::intern`];

@@ -162,7 +162,6 @@ l 137.66 90.5 258.59 = customYHxg
 l 149.18 85.1 136.03 = DepoisHxg
 
 === tabs-overflow-c14
-@ why engine: text wider than a centred or right tab stop allows starts at the margin in Word 2010 mode, to the left of it in ours
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

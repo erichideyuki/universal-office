@@ -142,6 +142,9 @@ unchanged!(
     // in `stringifyState`)
     crate::model::table::TableTag,
     crate::model::sources::NumSet,
+    // read from the VML, not from the model of the TS
+    crate::model::drawing::VmlLook,
+    [f64; 4],
 );
 
 /// The textbox's views become copies (the JSON round trip; the canon then writes both).

@@ -367,6 +367,7 @@ fn d2b_f5_session_matches_the_element() {
             ts_formula_errors: true,
             ts_numbering: true,
             ts_text: true,
+            ts_editing: true,
             ..OpenOptions::default()
         };
         let mut s = Session::open(bytes, o, Box::new(FixedEnv::default())).unwrap();

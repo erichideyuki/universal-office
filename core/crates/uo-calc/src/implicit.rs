@@ -353,8 +353,7 @@ impl<H: LegacyHost + ?Sized> Shape<'_, H> {
         match nm {
             "INDEX" => {
                 let Some(&arr) = args.first() else { return false };
-                let an = self.ast.node(arr);
-                if !self.multi(arr) && !matches!(an, Node::Fn { .. }) {
+                if !self.is_array(arr) {
                     return false;
                 }
                 let never0 = |a: NodeId| match *self.ast.node(a) {
@@ -367,12 +366,20 @@ impl<H: LegacyHost + ?Sized> Shape<'_, H> {
                     count += 1;
                     all &= never0(a);
                 }
+                // a single index picks one cell of a vector only when Excel knows it is one: of a reference, not of a
+                // calculated array (`calc/entry/implicit`)
+                let mut inner = arr;
+                let mut an = self.ast.node(arr);
+                while let Node::Paren(e) = *an {
+                    inner = e;
+                    an = self.ast.node(e);
+                }
                 let direct = match *an {
                     Node::Area { .. } | Node::Name { .. } | Node::Table { .. } => true,
-                    Node::Paren(e) => matches!(self.ast.node(e), Node::Bin { op: BinOp::Union, .. }),
+                    Node::Bin { op: BinOp::Union, .. } => inner != arr,
                     _ => false,
                 };
-                !(direct && count > 0 && all)
+                !(count > if direct { 0 } else { 1 } && all)
             }
             "IF" | "CHOOSE" | "IFERROR" | "IFNA" => args.iter().skip(1).any(|&a| self.multi(a)),
             "OFFSET" => {
@@ -394,6 +401,31 @@ impl<H: LegacyHost + ?Sized> Shape<'_, H> {
             }
             _ => info.top,
         }
+    }
+
+    /// Does the first argument of INDEX give an array? A function in its place does, but IF and its like only
+    /// through their results; under an operator it does when an array goes through it.
+    fn is_array(&self, root: NodeId) -> bool {
+        let mut st = vec![(root, true)];
+        while let Some((id, direct)) = st.pop() {
+            if self.multi(id) {
+                return true;
+            }
+            match *self.ast.node(id) {
+                Node::Arr { rows, cols, .. } if rows > 1 || cols > 1 => return true,
+                Node::Paren(e) | Node::Unary { e, .. } => st.push((e, false)),
+                Node::Bin { a, b, .. } => st.extend([(a, false), (b, false)]),
+                Node::Fn { name: FnName::Known(ix), .. } if NO_ARRAY_PROPAGATION.contains(&ix.entry().name) => {}
+                Node::Fn { .. } if direct => return true,
+                Node::Fn { name, args, .. } => {
+                    let info = class_of(self.ast, name);
+                    let values = self.ast.kids(args).iter().enumerate().filter(|&(i, _)| param_class(&info, i) == ParamClass::V);
+                    st.extend(values.map(|(_, &a)| (a, false)));
+                }
+                _ => {}
+            }
+        }
+        false
     }
 
     /// `dir(n)` of XLOOKUP: a vertical ('v') or horizontal ('h') vector area with all four parts.

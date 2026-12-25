@@ -395,7 +395,10 @@ impl Session {
             media: &store,
             image_data_uris: None,
         };
-        Some(crate::export::to_html(&doc, &crate::export::HtmlOptions { full_document: Some(false), title: None, images: None }))
+        Some(crate::export::to_html(
+            &doc,
+            &crate::export::HtmlOptions { full_document: Some(false), title: None, images: None, ts_losses: self.opts.ts_editing },
+        ))
     }
 
     #[cfg(not(feature = "export"))]

@@ -376,6 +376,12 @@ pub struct LayoutOptions {
     /// The conformance corpus, text and paragraphs (2026-12-24; record "Conformance — text and paragraphs"): `true` = the
     /// frozen TS where Word's PDFs differ; the default `false` follows Word. Strict replays only.
     pub ts_text_rules: bool,
+    /// Conformance corpus (2026-12, `word/tblbdrs` and the groups it names; record "Tables against Word: borders"): `true` =
+    /// the frozen TS's borders, cell margins and shading; the default `false` follows Word. Strict replays only.
+    pub ts_table_borders: bool,
+    /// The drawings as the frozen TS places and wraps them: without what the conformance corpus measured in Word (record
+    /// "Conformance: drawings and wrapping").
+    pub ts_drawings: bool,
 }
 
 impl LayoutOptions {
@@ -444,6 +450,8 @@ impl LayoutOptions {
             ts_gap_word_any_mode: true,
             ts_tbl_style_order: true,
             ts_text_rules: true,
+            ts_table_borders: true,
+            ts_drawings: true,
             ..self
         }
     }
@@ -521,6 +529,8 @@ impl Default for LayoutOptions {
             ts_gap_word_any_mode: false,
             ts_tbl_style_order: false,
             ts_text_rules: false,
+            ts_table_borders: false,
+            ts_drawings: false,
         }
     }
 }

@@ -1,0 +1,1460 @@
+uo-corpus 1
+
+=== align-center
+--- word/document.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du wp14">
+<w:body>
+<w:p>
+<w:r>
+<w:t>Texto centralizado</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+<w:cols w:space="708"/>
+<w:docGrid w:linePitch="360"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- word/styles.xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<w:styles xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du">
+<w:docDefaults>
+<w:rPrDefault>
+<w:rPr>
+<w:rFonts w:asciiTheme="minorHAnsi" w:eastAsiaTheme="minorHAnsi" w:hAnsiTheme="minorHAnsi" w:cstheme="minorBidi"/>
+<w:kern w:val="2"/>
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="pt-BR" w:eastAsia="en-US" w:bidi="ar-SA"/>
+<w14:ligatures w14:val="standardContextual"/>
+</w:rPr>
+</w:rPrDefault>
+<w:pPrDefault>
+<w:pPr>
+<w:spacing w:after="160" w:line="259" w:lineRule="auto"/>
+</w:pPr>
+</w:pPrDefault>
+</w:docDefaults>
+<w:latentStyles w:defLockedState="0" w:defUIPriority="99" w:defSemiHidden="0" w:defUnhideWhenUsed="0" w:defQFormat="0" w:count="376">
+<w:lsdException w:name="Normal" w:uiPriority="0" w:qFormat="1"/>
+<w:lsdException w:name="heading 1" w:uiPriority="9" w:qFormat="1"/>
+<w:lsdException w:name="heading 2" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 3" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 4" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 5" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 6" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 7" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 8" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="heading 9" w:semiHidden="1" w:uiPriority="9" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="index 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 6" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 7" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 8" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index 9" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 1" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 2" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 3" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 4" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 5" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 6" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 7" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 8" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toc 9" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Normal Indent" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="footnote text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="annotation text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="header" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="footer" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="index heading" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="caption" w:semiHidden="1" w:uiPriority="35" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="table of figures" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="envelope address" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="envelope return" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="footnote reference" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="annotation reference" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="line number" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="page number" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="endnote reference" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="endnote text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="table of authorities" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="macro" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="toa heading" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Bullet 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Number 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Title" w:uiPriority="10" w:qFormat="1"/>
+<w:lsdException w:name="Closing" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Signature" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Default Paragraph Font" w:semiHidden="1" w:uiPriority="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text Indent" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="List Continue 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Message Header" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Subtitle" w:uiPriority="11" w:qFormat="1"/>
+<w:lsdException w:name="Salutation" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Date" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text First Indent" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text First Indent 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Note Heading" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text Indent 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Body Text Indent 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Block Text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Hyperlink" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="FollowedHyperlink" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Strong" w:uiPriority="22" w:qFormat="1"/>
+<w:lsdException w:name="Emphasis" w:uiPriority="20" w:qFormat="1"/>
+<w:lsdException w:name="Document Map" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Plain Text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="E-mail Signature" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Top of Form" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Bottom of Form" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Normal (Web)" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Acronym" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Address" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Cite" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Code" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Definition" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Keyboard" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Preformatted" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Sample" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Typewriter" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="HTML Variable" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Normal Table" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="annotation subject" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="No List" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Outline List 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Outline List 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Outline List 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Simple 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Simple 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Simple 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Classic 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Classic 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Classic 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Classic 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Colorful 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Colorful 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Colorful 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Columns 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 6" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 7" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid 8" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 4" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 5" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 6" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 7" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table List 8" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table 3D effects 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table 3D effects 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table 3D effects 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Contemporary" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Elegant" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Professional" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Subtle 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Subtle 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Web 1" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Web 2" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Web 3" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Balloon Text" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Table Grid" w:uiPriority="39"/>
+<w:lsdException w:name="Table Theme" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Placeholder Text" w:semiHidden="1"/>
+<w:lsdException w:name="No Spacing" w:uiPriority="1" w:qFormat="1"/>
+<w:lsdException w:name="Light Shading" w:uiPriority="60"/>
+<w:lsdException w:name="Light List" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 1" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 1" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 1" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 1" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 1" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 1" w:uiPriority="65"/>
+<w:lsdException w:name="Revision" w:semiHidden="1"/>
+<w:lsdException w:name="List Paragraph" w:uiPriority="34" w:qFormat="1"/>
+<w:lsdException w:name="Quote" w:uiPriority="29" w:qFormat="1"/>
+<w:lsdException w:name="Intense Quote" w:uiPriority="30" w:qFormat="1"/>
+<w:lsdException w:name="Medium List 2 Accent 1" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 1" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 1" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 1" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 1" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 1" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 1" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 1" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 2" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 2" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 2" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 2" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 2" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 2" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 2" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 2" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 2" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 2" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 2" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 2" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 2" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 2" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 3" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 3" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 3" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 3" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 3" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 3" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 3" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 3" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 3" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 3" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 3" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 3" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 3" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 3" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 4" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 4" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 4" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 4" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 4" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 4" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 4" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 4" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 4" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 4" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 4" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 4" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 4" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 4" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 5" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 5" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 5" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 5" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 5" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 5" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 5" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 5" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 5" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 5" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 5" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 5" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 5" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 5" w:uiPriority="73"/>
+<w:lsdException w:name="Light Shading Accent 6" w:uiPriority="60"/>
+<w:lsdException w:name="Light List Accent 6" w:uiPriority="61"/>
+<w:lsdException w:name="Light Grid Accent 6" w:uiPriority="62"/>
+<w:lsdException w:name="Medium Shading 1 Accent 6" w:uiPriority="63"/>
+<w:lsdException w:name="Medium Shading 2 Accent 6" w:uiPriority="64"/>
+<w:lsdException w:name="Medium List 1 Accent 6" w:uiPriority="65"/>
+<w:lsdException w:name="Medium List 2 Accent 6" w:uiPriority="66"/>
+<w:lsdException w:name="Medium Grid 1 Accent 6" w:uiPriority="67"/>
+<w:lsdException w:name="Medium Grid 2 Accent 6" w:uiPriority="68"/>
+<w:lsdException w:name="Medium Grid 3 Accent 6" w:uiPriority="69"/>
+<w:lsdException w:name="Dark List Accent 6" w:uiPriority="70"/>
+<w:lsdException w:name="Colorful Shading Accent 6" w:uiPriority="71"/>
+<w:lsdException w:name="Colorful List Accent 6" w:uiPriority="72"/>
+<w:lsdException w:name="Colorful Grid Accent 6" w:uiPriority="73"/>
+<w:lsdException w:name="Subtle Emphasis" w:uiPriority="19" w:qFormat="1"/>
+<w:lsdException w:name="Intense Emphasis" w:uiPriority="21" w:qFormat="1"/>
+<w:lsdException w:name="Subtle Reference" w:uiPriority="31" w:qFormat="1"/>
+<w:lsdException w:name="Intense Reference" w:uiPriority="32" w:qFormat="1"/>
+<w:lsdException w:name="Book Title" w:uiPriority="33" w:qFormat="1"/>
+<w:lsdException w:name="Bibliography" w:semiHidden="1" w:uiPriority="37" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="TOC Heading" w:semiHidden="1" w:uiPriority="39" w:unhideWhenUsed="1" w:qFormat="1"/>
+<w:lsdException w:name="Plain Table 1" w:uiPriority="41"/>
+<w:lsdException w:name="Plain Table 2" w:uiPriority="42"/>
+<w:lsdException w:name="Plain Table 3" w:uiPriority="43"/>
+<w:lsdException w:name="Plain Table 4" w:uiPriority="44"/>
+<w:lsdException w:name="Plain Table 5" w:uiPriority="45"/>
+<w:lsdException w:name="Grid Table Light" w:uiPriority="40"/>
+<w:lsdException w:name="Grid Table 1 Light" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 1" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 1" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 1" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 1" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 1" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 1" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 1" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 2" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 2" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 2" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 2" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 2" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 2" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 2" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 3" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 3" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 3" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 3" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 3" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 3" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 3" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 4" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 4" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 4" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 4" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 4" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 4" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 4" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 5" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 5" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 5" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 5" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 5" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 5" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 5" w:uiPriority="52"/>
+<w:lsdException w:name="Grid Table 1 Light Accent 6" w:uiPriority="46"/>
+<w:lsdException w:name="Grid Table 2 Accent 6" w:uiPriority="47"/>
+<w:lsdException w:name="Grid Table 3 Accent 6" w:uiPriority="48"/>
+<w:lsdException w:name="Grid Table 4 Accent 6" w:uiPriority="49"/>
+<w:lsdException w:name="Grid Table 5 Dark Accent 6" w:uiPriority="50"/>
+<w:lsdException w:name="Grid Table 6 Colorful Accent 6" w:uiPriority="51"/>
+<w:lsdException w:name="Grid Table 7 Colorful Accent 6" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 1" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 1" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 1" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 1" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 1" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 1" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 1" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 2" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 2" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 2" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 2" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 2" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 2" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 2" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 3" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 3" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 3" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 3" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 3" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 3" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 3" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 4" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 4" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 4" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 4" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 4" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 4" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 4" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 5" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 5" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 5" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 5" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 5" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 5" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 5" w:uiPriority="52"/>
+<w:lsdException w:name="List Table 1 Light Accent 6" w:uiPriority="46"/>
+<w:lsdException w:name="List Table 2 Accent 6" w:uiPriority="47"/>
+<w:lsdException w:name="List Table 3 Accent 6" w:uiPriority="48"/>
+<w:lsdException w:name="List Table 4 Accent 6" w:uiPriority="49"/>
+<w:lsdException w:name="List Table 5 Dark Accent 6" w:uiPriority="50"/>
+<w:lsdException w:name="List Table 6 Colorful Accent 6" w:uiPriority="51"/>
+<w:lsdException w:name="List Table 7 Colorful Accent 6" w:uiPriority="52"/>
+<w:lsdException w:name="Mention" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Smart Hyperlink" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Hashtag" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Unresolved Mention" w:semiHidden="1" w:unhideWhenUsed="1"/>
+<w:lsdException w:name="Smart Link" w:semiHidden="1" w:unhideWhenUsed="1"/>
+</w:latentStyles>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+<w:name w:val="Normal"/>
+<w:qFormat/>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo1">
+<w:name w:val="heading 1"/>
+<w:basedOn w:val="Normal"/>
+<w:next w:val="Normal"/>
+<w:link w:val="Ttulo1Char"/>
+<w:uiPriority w:val="9"/>
+<w:qFormat/>
+<w:rsid w:val="004F5343"/>
+<w:pPr>
+<w:keepNext/>
+<w:keepLines/>
+<w:spacing w:before="360" w:after="80"/>
+<w:outlineLvl w:val="0"/>
+</w:pPr>
+<w:rPr>
+<w:rFonts w:asciiTheme="majorHAnsi" w:eastAsiaTheme="majorEastAsia" w:hAnsiTheme="majorHAnsi" w:cstheme="majorBidi"/>
+<w:color w:val="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+<w:sz w:val="40"/>
+<w:szCs w:val="40"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo2">
+<w:name w:val="heading 2"/>
+@+ 404 2
+<w:link w:val="Ttulo2Char"/>
+<w:uiPriority w:val="9"/>
+<w:semiHidden/>
+<w:unhideWhenUsed/>
+@+ 408 5
+<w:spacing w:before="160" w:after="80"/>
+<w:outlineLvl w:val="1"/>
+@+ 415 4
+<w:sz w:val="32"/>
+<w:szCs w:val="32"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo3">
+<w:name w:val="heading 3"/>
+@+ 425 2
+<w:link w:val="Ttulo3Char"/>
+@+ 428 9
+<w:outlineLvl w:val="2"/>
+</w:pPr>
+<w:rPr>
+<w:rFonts w:eastAsiaTheme="majorEastAsia" w:cstheme="majorBidi"/>
+<w:color w:val="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+<w:sz w:val="28"/>
+<w:szCs w:val="28"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo4">
+<w:name w:val="heading 4"/>
+@+ 448 2
+<w:link w:val="Ttulo4Char"/>
+@+ 451 8
+<w:spacing w:before="80" w:after="40"/>
+<w:outlineLvl w:val="3"/>
+@+ 461 3
+<w:i/>
+<w:iCs/>
+<w:color w:val="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo5">
+<w:name w:val="heading 5"/>
+@+ 471 2
+<w:link w:val="Ttulo5Char"/>
+@+ 474 9
+<w:outlineLvl w:val="4"/>
+@+ 461 4
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo6">
+<w:name w:val="heading 6"/>
+@+ 494 2
+<w:link w:val="Ttulo6Char"/>
+@+ 497 8
+<w:spacing w:before="40" w:after="0"/>
+<w:outlineLvl w:val="5"/>
+@+ 484 5
+<w:color w:val="595959" w:themeColor="text1" w:themeTint="A6"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo7">
+<w:name w:val="heading 7"/>
+@+ 515 2
+<w:link w:val="Ttulo7Char"/>
+@+ 518 9
+<w:outlineLvl w:val="6"/>
+@+ 528 3
+@+ 533 3
+<w:style w:type="paragraph" w:styleId="Ttulo8">
+<w:name w:val="heading 8"/>
+@+ 538 2
+<w:link w:val="Ttulo8Char"/>
+@+ 541 8
+<w:spacing w:after="0"/>
+<w:outlineLvl w:val="7"/>
+@+ 528 5
+<w:color w:val="272727" w:themeColor="text1" w:themeTint="D8"/>
+</w:rPr>
+</w:style>
+<w:style w:type="paragraph" w:styleId="Ttulo9">
+<w:name w:val="heading 9"/>
+@+ 559 2
+<w:link w:val="Ttulo9Char"/>
+@+ 562 9
+<w:outlineLvl w:val="8"/>
+@+ 572 3
+@+ 577 3
+<w:style w:type="character" w:default="1" w:styleId="Fontepargpadro">
+<w:name w:val="Default Paragraph Font"/>
+<w:uiPriority w:val="1"/>
+@+ 586 2
+</w:style>
+<w:style w:type="table" w:default="1" w:styleId="Tabelanormal">
+<w:name w:val="Normal Table"/>
+<w:uiPriority w:val="99"/>
+@+ 604 2
+<w:tblPr>
+<w:tblInd w:w="0" w:type="dxa"/>
+<w:tblCellMar>
+<w:top w:w="0" w:type="dxa"/>
+<w:left w:w="108" w:type="dxa"/>
+<w:bottom w:w="0" w:type="dxa"/>
+<w:right w:w="108" w:type="dxa"/>
+</w:tblCellMar>
+</w:tblPr>
+</w:style>
+<w:style w:type="numbering" w:default="1" w:styleId="Semlista">
+<w:name w:val="No List"/>
+@+ 609 3
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo1Char">
+<w:name w:val="Título 1 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo1"/>
+<w:uiPriority w:val="9"/>
+<w:rsid w:val="004F5343"/>
+@+ 416 7
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo2Char">
+<w:name w:val="Título 2 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo2"/>
+@+ 585 2
+@+ 633 4
+@+ 442 4
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo3Char">
+<w:name w:val="Título 3 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo3"/>
+@+ 645 4
+@+ 463 6
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo4Char">
+<w:name w:val="Título 4 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo4"/>
+@+ 659 5
+@+ 487 5
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo5Char">
+<w:name w:val="Título 5 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo5"/>
+@+ 659 6
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo6Char">
+<w:name w:val="Título 6 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo6"/>
+@+ 673 7
+@+ 554 3
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo7Char">
+<w:name w:val="Título 7 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo7"/>
+@+ 699 5
+@+ 706 3
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo8Char">
+<w:name w:val="Título 8 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo8"/>
+@+ 699 7
+@+ 598 3
+<w:style w:type="character" w:customStyle="1" w:styleId="Ttulo9Char">
+<w:name w:val="Título 9 Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo9"/>
+@+ 725 5
+@+ 732 3
+<w:style w:type="paragraph" w:styleId="Ttulo">
+<w:name w:val="Title"/>
+@+ 582 2
+<w:link w:val="TtuloChar"/>
+<w:uiPriority w:val="10"/>
+@+ 588 3
+<w:spacing w:after="80" w:line="240" w:lineRule="auto"/>
+<w:contextualSpacing/>
+@+ 438 3
+<w:spacing w:val="-10"/>
+<w:kern w:val="28"/>
+<w:sz w:val="56"/>
+<w:szCs w:val="56"/>
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="TtuloChar">
+<w:name w:val="Título Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Ttulo"/>
+<w:uiPriority w:val="10"/>
+@+ 647 3
+@+ 761 6
+<w:style w:type="paragraph" w:styleId="Subttulo">
+<w:name w:val="Subtitle"/>
+@+ 749 2
+<w:link w:val="SubttuloChar"/>
+<w:uiPriority w:val="11"/>
+@+ 753 3
+<w:numPr>
+<w:ilvl w:val="1"/>
+</w:numPr>
+@+ 551 4
+<w:spacing w:val="15"/>
+@+ 665 4
+<w:style w:type="character" w:customStyle="1" w:styleId="SubttuloChar">
+<w:name w:val="Subtítulo Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Subttulo"/>
+<w:uiPriority w:val="11"/>
+@+ 715 4
+@+ 797 5
+<w:style w:type="paragraph" w:styleId="Citao">
+<w:name w:val="Quote"/>
+@+ 783 2
+<w:link w:val="CitaoChar"/>
+<w:uiPriority w:val="29"/>
+@+ 787 3
+<w:spacing w:before="160"/>
+<w:jc w:val="center"/>
+</w:pPr>
+<w:rPr>
+<w:i/>
+<w:iCs/>
+<w:color w:val="404040" w:themeColor="text1" w:themeTint="BF"/>
+</w:rPr>
+</w:style>
+<w:style w:type="character" w:customStyle="1" w:styleId="CitaoChar">
+<w:name w:val="Citação Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="Citao"/>
+<w:uiPriority w:val="29"/>
+@+ 807 2
+@+ 829 5
+<w:style w:type="paragraph" w:styleId="PargrafodaLista">
+<w:name w:val="List Paragraph"/>
+<w:basedOn w:val="Normal"/>
+<w:uiPriority w:val="34"/>
+@+ 822 3
+<w:ind w:left="720"/>
+@+ 757 2
+</w:style>
+<w:style w:type="character" w:styleId="nfaseIntensa">
+<w:name w:val="Intense Emphasis"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:uiPriority w:val="21"/>
+@+ 850 2
+<w:rPr>
+@+ 678 5
+<w:style w:type="paragraph" w:styleId="CitaoIntensa">
+<w:name w:val="Intense Quote"/>
+@+ 818 2
+<w:link w:val="CitaoIntensaChar"/>
+<w:uiPriority w:val="30"/>
+@+ 850 3
+<w:pBdr>
+<w:top w:val="single" w:sz="4" w:space="10" w:color="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+<w:bottom w:val="single" w:sz="4" w:space="10" w:color="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+</w:pBdr>
+<w:spacing w:before="360" w:after="360"/>
+<w:ind w:left="864" w:right="864"/>
+@+ 826 5
+@+ 866 3
+<w:style w:type="character" w:customStyle="1" w:styleId="CitaoIntensaChar">
+<w:name w:val="Citação Intensa Char"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:link w:val="CitaoIntensa"/>
+<w:uiPriority w:val="30"/>
+@+ 862 7
+<w:style w:type="character" w:styleId="RefernciaIntensa">
+<w:name w:val="Intense Reference"/>
+<w:basedOn w:val="Fontepargpadro"/>
+<w:uiPriority w:val="32"/>
+@+ 861 3
+<w:b/>
+<w:bCs/>
+<w:smallCaps/>
+<w:color w:val="0F4761" w:themeColor="accent1" w:themeShade="BF"/>
+<w:spacing w:val="5"/>
+</w:rPr>
+</w:style>
+</w:styles>
+--- word/settings.xml < @settings.xml-11
+@@ 1 2
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+<w:settings xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:sl="http://schemas.openxmlformats.org/schemaLibrary/2006/main" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du">
+@@ 4 1
+@@ 13 0
+<w:compatSetting w:name="differentiateMultirowTableHeaders" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>
+<w:compatSetting w:name="useWord2013TrackBottomHyphenation" w:uri="http://schemas.microsoft.com/office/word" w:val="0"/>
+@@ 29 0
+<w:shapeDefaults>
+<o:shapedefaults v:ext="edit" spidmax="1026"/>
+<o:shapelayout v:ext="edit">
+<o:idmap v:ext="edit" data="1"/>
+</o:shapelayout>
+</w:shapeDefaults>
+@@ 31 0
+<w14:docId w14:val="1EB609FE"/>
+<w15:chartTrackingRefBased/>
+<w15:docId w15:val="{6032C2B0-2A99-4C14-89AD-608B1D4D0C72}"/>
+--- word/_rels/document.xml.rels < @document.xml.rels-13
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+@@ 3 1
+@@ 5 0
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+--- _rels/.rels < @.rels-2
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+--- [Content_Types].xml < @[Content_Types].xml-14
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n
+--- !steps
+select 0:18
+align center
+--- !office
+<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:t>Texto centralizado</w:t></w:r></w:p>
+
+=== backspace-merge
+--- word/document.xml < align-center
+@@ 6 1
+<w:t>Hello</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:r>
+<w:rPr>
+<w:b/>
+</w:rPr>
+<w:t>world</w:t>
+--- word/styles.xml < align-center
+@@ 409 1
+<w:rsid w:val="00567705"/>
+@@ 432 1
+<w:rsid w:val="00567705"/>
+@@ 455 1
+<w:rsid w:val="00567705"/>
+@@ 478 1
+<w:rsid w:val="00567705"/>
+@@ 501 1
+<w:rsid w:val="00567705"/>
+@@ 522 1
+<w:rsid w:val="00567705"/>
+@@ 545 1
+<w:rsid w:val="00567705"/>
+@@ 566 1
+<w:rsid w:val="00567705"/>
+@@ 589 1
+<w:rsid w:val="00567705"/>
+@@ 633 1
+<w:rsid w:val="00567705"/>
+@@ 647 1
+<w:rsid w:val="00567705"/>
+@@ 661 1
+<w:rsid w:val="00567705"/>
+@@ 675 1
+<w:rsid w:val="00567705"/>
+@@ 689 1
+<w:rsid w:val="00567705"/>
+@@ 701 1
+<w:rsid w:val="00567705"/>
+@@ 715 1
+<w:rsid w:val="00567705"/>
+@@ 727 1
+<w:rsid w:val="00567705"/>
+@@ 741 1
+<w:rsid w:val="00567705"/>
+@@ 754 1
+<w:rsid w:val="00567705"/>
+@@ 772 1
+<w:rsid w:val="00567705"/>
+@@ 788 1
+<w:rsid w:val="00567705"/>
+@@ 807 1
+<w:rsid w:val="00567705"/>
+@@ 823 1
+<w:rsid w:val="00567705"/>
+@@ 839 1
+<w:rsid w:val="00567705"/>
+@@ 851 1
+<w:rsid w:val="00567705"/>
+@@ 862 1
+<w:rsid w:val="00567705"/>
+@@ 876 1
+<w:rsid w:val="00567705"/>
+@@ 897 1
+<w:rsid w:val="00567705"/>
+@@ 909 1
+<w:rsid w:val="00567705"/>
+--- word/settings.xml < align-center
+@@ 38 1
+<w14:docId w14:val="4FE882E4"/>
+@@ 40 1
+<w15:docId w15:val="{860576AC-4077-4B65-9EE6-7CD5FD9D3DBC}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps
+select 1:0
+backspace
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>world</w:t></w:r></w:p>
+
+=== bold-word
+--- word/document.xml < backspace-merge
+@@ 6 9
+<w:t>Hello world</w:t>
+--- word/styles.xml < backspace-merge
+@@ 409 1
+<w:rsid w:val="00642C89"/>
+@@ 432 1
+<w:rsid w:val="00642C89"/>
+@@ 455 1
+<w:rsid w:val="00642C89"/>
+@@ 478 1
+<w:rsid w:val="00642C89"/>
+@@ 501 1
+<w:rsid w:val="00642C89"/>
+@@ 522 1
+<w:rsid w:val="00642C89"/>
+@@ 545 1
+<w:rsid w:val="00642C89"/>
+@@ 566 1
+<w:rsid w:val="00642C89"/>
+@@ 589 1
+<w:rsid w:val="00642C89"/>
+@@ 633 1
+<w:rsid w:val="00642C89"/>
+@@ 647 1
+<w:rsid w:val="00642C89"/>
+@@ 661 1
+<w:rsid w:val="00642C89"/>
+@@ 675 1
+<w:rsid w:val="00642C89"/>
+@@ 689 1
+<w:rsid w:val="00642C89"/>
+@@ 701 1
+<w:rsid w:val="00642C89"/>
+@@ 715 1
+<w:rsid w:val="00642C89"/>
+@@ 727 1
+<w:rsid w:val="00642C89"/>
+@@ 741 1
+<w:rsid w:val="00642C89"/>
+@@ 754 1
+<w:rsid w:val="00642C89"/>
+@@ 772 1
+<w:rsid w:val="00642C89"/>
+@@ 788 1
+<w:rsid w:val="00642C89"/>
+@@ 807 1
+<w:rsid w:val="00642C89"/>
+@@ 823 1
+<w:rsid w:val="00642C89"/>
+@@ 839 1
+<w:rsid w:val="00642C89"/>
+@@ 851 1
+<w:rsid w:val="00642C89"/>
+@@ 862 1
+<w:rsid w:val="00642C89"/>
+@@ 876 1
+<w:rsid w:val="00642C89"/>
+@@ 897 1
+<w:rsid w:val="00642C89"/>
+@@ 909 1
+<w:rsid w:val="00642C89"/>
+--- word/settings.xml < backspace-merge
+@@ 38 1
+<w14:docId w14:val="757E25BF"/>
+@@ 40 1
+<w15:docId w15:val="{DCEC2F1E-EE78-4616-9DE3-FC1206EF340D}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps
+select 0:6 0:11
+bold
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>world</w:t></w:r></w:p>
+
+=== bullet-list
+--- word/document.xml < backspace-merge
+@@ 6 1
+<w:t>Primeiro item</w:t>
+@@ 11 4
+<w:t>Segundo item</w:t>
+@+ 7 4
+<w:t>Terceiro item</w:t>
+--- word/styles.xml < bold-word
+@@ 409 1
+<w:rsid w:val="00FF6142"/>
+@@ 432 1
+<w:rsid w:val="00FF6142"/>
+@@ 455 1
+<w:rsid w:val="00FF6142"/>
+@@ 478 1
+<w:rsid w:val="00FF6142"/>
+@@ 501 1
+<w:rsid w:val="00FF6142"/>
+@@ 522 1
+<w:rsid w:val="00FF6142"/>
+@@ 545 1
+<w:rsid w:val="00FF6142"/>
+@@ 566 1
+<w:rsid w:val="00FF6142"/>
+@@ 589 1
+<w:rsid w:val="00FF6142"/>
+@@ 633 1
+<w:rsid w:val="00FF6142"/>
+@@ 647 1
+<w:rsid w:val="00FF6142"/>
+@@ 661 1
+<w:rsid w:val="00FF6142"/>
+@@ 675 1
+<w:rsid w:val="00FF6142"/>
+@@ 689 1
+<w:rsid w:val="00FF6142"/>
+@@ 701 1
+<w:rsid w:val="00FF6142"/>
+@@ 715 1
+<w:rsid w:val="00FF6142"/>
+@@ 727 1
+<w:rsid w:val="00FF6142"/>
+@@ 741 1
+<w:rsid w:val="00FF6142"/>
+@@ 754 1
+<w:rsid w:val="00FF6142"/>
+@@ 772 1
+<w:rsid w:val="00FF6142"/>
+@@ 788 1
+<w:rsid w:val="00FF6142"/>
+@@ 807 1
+<w:rsid w:val="00FF6142"/>
+@@ 823 1
+<w:rsid w:val="00FF6142"/>
+@@ 839 1
+<w:rsid w:val="00FF6142"/>
+@@ 851 1
+<w:rsid w:val="00FF6142"/>
+@@ 862 1
+<w:rsid w:val="00FF6142"/>
+@@ 876 1
+<w:rsid w:val="00FF6142"/>
+@@ 897 1
+<w:rsid w:val="00FF6142"/>
+@@ 909 1
+<w:rsid w:val="00FF6142"/>
+--- word/settings.xml < bold-word
+@@ 38 1
+<w14:docId w14:val="41A10C60"/>
+@@ 40 1
+<w15:docId w15:val="{DB9C6055-97D6-49CD-92B5-D5E8FDEE98D8}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps
+select 0:0 2:13
+bullet
+--- !office
+<w:p><w:pPr><w:pStyle w:val="PargrafodaLista"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Primeiro item</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="PargrafodaLista"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Segundo item</w:t></w:r></w:p>
+<w:p><w:pPr><w:pStyle w:val="PargrafodaLista"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>Terceiro item</w:t></w:r></w:p>
+
+=== enter-split
+--- word/document.xml = bold-word
+--- word/styles.xml < bullet-list
+@@ 409 1
+<w:rsid w:val="00D30D64"/>
+@@ 432 1
+<w:rsid w:val="00D30D64"/>
+@@ 455 1
+<w:rsid w:val="00D30D64"/>
+@@ 478 1
+<w:rsid w:val="00D30D64"/>
+@@ 501 1
+<w:rsid w:val="00D30D64"/>
+@@ 522 1
+<w:rsid w:val="00D30D64"/>
+@@ 545 1
+<w:rsid w:val="00D30D64"/>
+@@ 566 1
+<w:rsid w:val="00D30D64"/>
+@@ 589 1
+<w:rsid w:val="00D30D64"/>
+@@ 633 1
+<w:rsid w:val="00D30D64"/>
+@@ 647 1
+<w:rsid w:val="00D30D64"/>
+@@ 661 1
+<w:rsid w:val="00D30D64"/>
+@@ 675 1
+<w:rsid w:val="00D30D64"/>
+@@ 689 1
+<w:rsid w:val="00D30D64"/>
+@@ 701 1
+<w:rsid w:val="00D30D64"/>
+@@ 715 1
+<w:rsid w:val="00D30D64"/>
+@@ 727 1
+<w:rsid w:val="00D30D64"/>
+@@ 741 1
+<w:rsid w:val="00D30D64"/>
+@@ 754 1
+<w:rsid w:val="00D30D64"/>
+@@ 772 1
+<w:rsid w:val="00D30D64"/>
+@@ 788 1
+<w:rsid w:val="00D30D64"/>
+@@ 807 1
+<w:rsid w:val="00D30D64"/>
+@@ 823 1
+<w:rsid w:val="00D30D64"/>
+@@ 839 1
+<w:rsid w:val="00D30D64"/>
+@@ 851 1
+<w:rsid w:val="00D30D64"/>
+@@ 862 1
+<w:rsid w:val="00D30D64"/>
+@@ 876 1
+<w:rsid w:val="00D30D64"/>
+@@ 897 1
+<w:rsid w:val="00D30D64"/>
+@@ 909 1
+<w:rsid w:val="00D30D64"/>
+--- word/settings.xml < bullet-list
+@@ 38 1
+<w14:docId w14:val="03501AEA"/>
+@@ 40 1
+<w15:docId w15:val="{7B8FA7E4-FD88-415F-8879-8C347EA35C20}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps
+select 0:5
+enter
+--- !office
+<w:p><w:r><w:t>Hello</w:t></w:r></w:p>
+<w:p><w:r><w:t xml:space="preserve"> world</w:t></w:r></w:p>
+
+=== font-change
+--- word/document.xml = bold-word
+--- word/styles.xml < enter-split
+@@ 409 1
+<w:rsid w:val="00E86280"/>
+@@ 432 1
+<w:rsid w:val="00E86280"/>
+@@ 455 1
+<w:rsid w:val="00E86280"/>
+@@ 478 1
+<w:rsid w:val="00E86280"/>
+@@ 501 1
+<w:rsid w:val="00E86280"/>
+@@ 522 1
+<w:rsid w:val="00E86280"/>
+@@ 545 1
+<w:rsid w:val="00E86280"/>
+@@ 566 1
+<w:rsid w:val="00E86280"/>
+@@ 589 1
+<w:rsid w:val="00E86280"/>
+@@ 633 1
+<w:rsid w:val="00E86280"/>
+@@ 647 1
+<w:rsid w:val="00E86280"/>
+@@ 661 1
+<w:rsid w:val="00E86280"/>
+@@ 675 1
+<w:rsid w:val="00E86280"/>
+@@ 689 1
+<w:rsid w:val="00E86280"/>
+@@ 701 1
+<w:rsid w:val="00E86280"/>
+@@ 715 1
+<w:rsid w:val="00E86280"/>
+@@ 727 1
+<w:rsid w:val="00E86280"/>
+@@ 741 1
+<w:rsid w:val="00E86280"/>
+@@ 754 1
+<w:rsid w:val="00E86280"/>
+@@ 772 1
+<w:rsid w:val="00E86280"/>
+@@ 788 1
+<w:rsid w:val="00E86280"/>
+@@ 807 1
+<w:rsid w:val="00E86280"/>
+@@ 823 1
+<w:rsid w:val="00E86280"/>
+@@ 839 1
+<w:rsid w:val="00E86280"/>
+@@ 851 1
+<w:rsid w:val="00E86280"/>
+@@ 862 1
+<w:rsid w:val="00E86280"/>
+@@ 876 1
+<w:rsid w:val="00E86280"/>
+@@ 897 1
+<w:rsid w:val="00E86280"/>
+@@ 909 1
+<w:rsid w:val="00E86280"/>
+--- word/settings.xml < enter-split
+@@ 38 1
+<w14:docId w14:val="26AE6B5D"/>
+@@ 40 1
+<w15:docId w15:val="{878BBCC3-AB63-4BD4-A6AF-4A30BFC697BB}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps
+select 0:6 0:11
+font Arial
+size 14
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="28"/></w:rPr><w:t>world</w:t></w:r></w:p>
+
+=== heading1
+--- word/document.xml < bold-word
+@@ 6 1
+<w:t>Um título de seção</w:t>
+--- word/styles.xml < font-change
+@@ 409 1
+<w:rsid w:val="00F45B93"/>
+@@ 432 1
+<w:rsid w:val="00F45B93"/>
+@@ 455 1
+<w:rsid w:val="00F45B93"/>
+@@ 478 1
+<w:rsid w:val="00F45B93"/>
+@@ 501 1
+<w:rsid w:val="00F45B93"/>
+@@ 522 1
+<w:rsid w:val="00F45B93"/>
+@@ 545 1
+<w:rsid w:val="00F45B93"/>
+@@ 566 1
+<w:rsid w:val="00F45B93"/>
+@@ 589 1
+<w:rsid w:val="00F45B93"/>
+@@ 633 1
+<w:rsid w:val="00F45B93"/>
+@@ 647 1
+<w:rsid w:val="00F45B93"/>
+@@ 661 1
+<w:rsid w:val="00F45B93"/>
+@@ 675 1
+<w:rsid w:val="00F45B93"/>
+@@ 689 1
+<w:rsid w:val="00F45B93"/>
+@@ 701 1
+<w:rsid w:val="00F45B93"/>
+@@ 715 1
+<w:rsid w:val="00F45B93"/>
+@@ 727 1
+<w:rsid w:val="00F45B93"/>
+@@ 741 1
+<w:rsid w:val="00F45B93"/>
+@@ 754 1
+<w:rsid w:val="00F45B93"/>
+@@ 772 1
+<w:rsid w:val="00F45B93"/>
+@@ 788 1
+<w:rsid w:val="00F45B93"/>
+@@ 807 1
+<w:rsid w:val="00F45B93"/>
+@@ 823 1
+<w:rsid w:val="00F45B93"/>
+@@ 839 1
+<w:rsid w:val="00F45B93"/>
+@@ 851 1
+<w:rsid w:val="00F45B93"/>
+@@ 862 1
+<w:rsid w:val="00F45B93"/>
+@@ 876 1
+<w:rsid w:val="00F45B93"/>
+@@ 897 1
+<w:rsid w:val="00F45B93"/>
+@@ 909 1
+<w:rsid w:val="00F45B93"/>
+--- word/settings.xml < font-change
+@@ 38 1
+<w14:docId w14:val="2B416000"/>
+@@ 40 1
+<w15:docId w15:val="{0DC4FC0B-0F36-4E3A-9E53-DA2AAA91A428}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps
+select 0:0 0:18
+style Ttulo1
+--- !office
+<w:p><w:pPr><w:pStyle w:val="Ttulo1"/></w:pPr><w:r><w:t>Um título de seção</w:t></w:r></w:p>
+
+=== italic-underline
+--- word/document.xml = bold-word
+--- word/styles.xml < heading1
+@@ 409 1
+<w:rsid w:val="00B25072"/>
+@@ 432 1
+<w:rsid w:val="00B25072"/>
+@@ 455 1
+<w:rsid w:val="00B25072"/>
+@@ 478 1
+<w:rsid w:val="00B25072"/>
+@@ 501 1
+<w:rsid w:val="00B25072"/>
+@@ 522 1
+<w:rsid w:val="00B25072"/>
+@@ 545 1
+<w:rsid w:val="00B25072"/>
+@@ 566 1
+<w:rsid w:val="00B25072"/>
+@@ 589 1
+<w:rsid w:val="00B25072"/>
+@@ 633 1
+<w:rsid w:val="00B25072"/>
+@@ 647 1
+<w:rsid w:val="00B25072"/>
+@@ 661 1
+<w:rsid w:val="00B25072"/>
+@@ 675 1
+<w:rsid w:val="00B25072"/>
+@@ 689 1
+<w:rsid w:val="00B25072"/>
+@@ 701 1
+<w:rsid w:val="00B25072"/>
+@@ 715 1
+<w:rsid w:val="00B25072"/>
+@@ 727 1
+<w:rsid w:val="00B25072"/>
+@@ 741 1
+<w:rsid w:val="00B25072"/>
+@@ 754 1
+<w:rsid w:val="00B25072"/>
+@@ 772 1
+<w:rsid w:val="00B25072"/>
+@@ 788 1
+<w:rsid w:val="00B25072"/>
+@@ 807 1
+<w:rsid w:val="00B25072"/>
+@@ 823 1
+<w:rsid w:val="00B25072"/>
+@@ 839 1
+<w:rsid w:val="00B25072"/>
+@@ 851 1
+<w:rsid w:val="00B25072"/>
+@@ 862 1
+<w:rsid w:val="00B25072"/>
+@@ 876 1
+<w:rsid w:val="00B25072"/>
+@@ 897 1
+<w:rsid w:val="00B25072"/>
+@@ 909 1
+<w:rsid w:val="00B25072"/>
+--- word/settings.xml < heading1
+@@ 38 1
+<w14:docId w14:val="152D4575"/>
+@@ 40 1
+<w15:docId w15:val="{96E4F043-ECF8-4E10-AAA9-5F26A4C089F2}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps < font-change
+@@ 2 2
+italic
+underline
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:r><w:rPr><w:i/><w:u w:val="single"/></w:rPr><w:t>world</w:t></w:r></w:p>
+
+=== text-color
+--- word/document.xml = bold-word
+--- word/styles.xml < italic-underline
+@@ 409 1
+<w:rsid w:val="009D0226"/>
+@@ 432 1
+<w:rsid w:val="009D0226"/>
+@@ 455 1
+<w:rsid w:val="009D0226"/>
+@@ 478 1
+<w:rsid w:val="009D0226"/>
+@@ 501 1
+<w:rsid w:val="009D0226"/>
+@@ 522 1
+<w:rsid w:val="009D0226"/>
+@@ 545 1
+<w:rsid w:val="009D0226"/>
+@@ 566 1
+<w:rsid w:val="009D0226"/>
+@@ 589 1
+<w:rsid w:val="009D0226"/>
+@@ 633 1
+<w:rsid w:val="009D0226"/>
+@@ 647 1
+<w:rsid w:val="009D0226"/>
+@@ 661 1
+<w:rsid w:val="009D0226"/>
+@@ 675 1
+<w:rsid w:val="009D0226"/>
+@@ 689 1
+<w:rsid w:val="009D0226"/>
+@@ 701 1
+<w:rsid w:val="009D0226"/>
+@@ 715 1
+<w:rsid w:val="009D0226"/>
+@@ 727 1
+<w:rsid w:val="009D0226"/>
+@@ 741 1
+<w:rsid w:val="009D0226"/>
+@@ 754 1
+<w:rsid w:val="009D0226"/>
+@@ 772 1
+<w:rsid w:val="009D0226"/>
+@@ 788 1
+<w:rsid w:val="009D0226"/>
+@@ 807 1
+<w:rsid w:val="009D0226"/>
+@@ 823 1
+<w:rsid w:val="009D0226"/>
+@@ 839 1
+<w:rsid w:val="009D0226"/>
+@@ 851 1
+<w:rsid w:val="009D0226"/>
+@@ 862 1
+<w:rsid w:val="009D0226"/>
+@@ 876 1
+<w:rsid w:val="009D0226"/>
+@@ 897 1
+<w:rsid w:val="009D0226"/>
+@@ 909 1
+<w:rsid w:val="009D0226"/>
+--- word/settings.xml < italic-underline
+@@ 38 1
+<w14:docId w14:val="2507D67C"/>
+@@ 40 1
+<w15:docId w15:val="{F806E57C-DB6E-473F-A482-2488B77ED83D}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps < italic-underline
+@@ 2 2
+color FF0000
+--- !office
+<w:p><w:r><w:t xml:space="preserve">Hello </w:t></w:r><w:r><w:rPr><w:color w:val="FF0000"/></w:rPr><w:t>world</w:t></w:r></w:p>
+
+=== type-text
+--- word/document.xml < heading1
+@@ 4 5
+<w:p/>
+--- word/styles.xml < text-color
+@@ 409 1
+<w:rsid w:val="003D651B"/>
+@@ 432 1
+<w:rsid w:val="003D651B"/>
+@@ 455 1
+<w:rsid w:val="003D651B"/>
+@@ 478 1
+<w:rsid w:val="003D651B"/>
+@@ 501 1
+<w:rsid w:val="003D651B"/>
+@@ 522 1
+<w:rsid w:val="003D651B"/>
+@@ 545 1
+<w:rsid w:val="003D651B"/>
+@@ 566 1
+<w:rsid w:val="003D651B"/>
+@@ 589 1
+<w:rsid w:val="003D651B"/>
+@@ 633 1
+<w:rsid w:val="003D651B"/>
+@@ 647 1
+<w:rsid w:val="003D651B"/>
+@@ 661 1
+<w:rsid w:val="003D651B"/>
+@@ 675 1
+<w:rsid w:val="003D651B"/>
+@@ 689 1
+<w:rsid w:val="003D651B"/>
+@@ 701 1
+<w:rsid w:val="003D651B"/>
+@@ 715 1
+<w:rsid w:val="003D651B"/>
+@@ 727 1
+<w:rsid w:val="003D651B"/>
+@@ 741 1
+<w:rsid w:val="003D651B"/>
+@@ 754 1
+<w:rsid w:val="003D651B"/>
+@@ 772 1
+<w:rsid w:val="003D651B"/>
+@@ 788 1
+<w:rsid w:val="003D651B"/>
+@@ 807 1
+<w:rsid w:val="003D651B"/>
+@@ 823 1
+<w:rsid w:val="003D651B"/>
+@@ 839 1
+<w:rsid w:val="003D651B"/>
+@@ 851 1
+<w:rsid w:val="003D651B"/>
+@@ 862 1
+<w:rsid w:val="003D651B"/>
+@@ 876 1
+<w:rsid w:val="003D651B"/>
+@@ 897 1
+<w:rsid w:val="003D651B"/>
+@@ 909 1
+<w:rsid w:val="003D651B"/>
+--- word/settings.xml < text-color
+@@ 38 1
+<w14:docId w14:val="6E246E4F"/>
+@@ 40 1
+<w15:docId w15:val="{9848B133-716F-44C5-A3AD-59A7B8B1B51E}"/>
+--- word/_rels/document.xml.rels = align-center
+--- _rels/.rels = align-center
+--- [Content_Types].xml = align-center
+--- !steps
+type Hello world
+--- !office
+<w:p><w:r><w:t>Hello world</w:t></w:r></w:p>

@@ -420,6 +420,8 @@ pub struct RunProps {
     pub italic: Option<bool>,
     /// `<u>`.
     pub underline: Option<bool>,
+    /// The style of `<u>` when not `single` (read by the print; the screen draws the cell's).
+    pub underline_style: Option<&'static str>,
     /// `<strike>`.
     pub strike: Option<bool>,
     /// `<sz val>`.

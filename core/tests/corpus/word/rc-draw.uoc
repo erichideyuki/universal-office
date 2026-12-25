@@ -334,7 +334,7 @@ o image 184.32 174.12 305.76 255.6
 o path 185.05 90.85 305.05 150.85 8EAADB
 
 === dw-shadow
-@ why engine: Word keeps the text away by the wp:effectExtent of the shadow; ours wraps at the box
+@ why comparison: Word rasterizes the shadow of the shape and of its text as pictures, which have no partner
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -366,7 +366,6 @@ o path 184.04 89.84 306.04 151.84 /1F3864
 o image 185.52 94.92 304.56 146.76
 
 === dw-sizerel-margin
-@ why engine: wp14:sizeRelH and sizeRelV (a size in percent of the page or the margins) are not applied
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -402,7 +401,6 @@ o path 185.05 90.85 355.15 160.85 8EAADB
 o path 184.05 89.85 356.15 161.85 /1F3864
 
 === dw-sizerel-page
-@ why engine: wp14:sizeRelH and sizeRelV (a size in percent of the page or the margins) are not applied
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

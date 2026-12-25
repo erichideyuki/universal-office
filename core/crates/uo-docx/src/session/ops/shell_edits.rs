@@ -390,6 +390,7 @@ fn live_form_into(r: &mut crate::model::run::Run, f: &LiveForm) {
         if let Some((w, h)) = f.size {
             obj::set(img, "widthTwips", |i| i.width_twips = n(w));
             obj::set(img, "heightTwips", |i| i.height_twips = n(h));
+            absolute_size(img.anchor.as_deref_mut());
         }
         if let Some((x, y)) = f.offset {
             obj::set(img, "offsetXTwips", |i| i.offset_x_twips = Some(n(x)));
@@ -405,6 +406,7 @@ fn live_form_into(r: &mut crate::model::run::Run, f: &LiveForm) {
         if let Some((w, h)) = f.size {
             obj::set(tb, "widthTwips", |t| t.width_twips = n(w));
             obj::set(tb, "heightTwips", |t| t.height_twips = n(h));
+            absolute_size(tb.anchor.as_deref_mut());
         }
         if let Some((x, y)) = f.offset {
             obj::set(tb, "offsetXTwips", |t| t.offset_x_twips = Some(n(x)));
@@ -420,6 +422,7 @@ fn live_form_into(r: &mut crate::model::run::Run, f: &LiveForm) {
         if let Some((w, h)) = f.size {
             obj::set(sh, "widthTwips", |t| t.width_twips = n(w));
             obj::set(sh, "heightTwips", |t| t.height_twips = n(h));
+            absolute_size(sh.anchor.as_deref_mut());
         }
         if let (Some((x, y)), Some(a)) = (f.page_at, sh.anchor.as_deref_mut()) {
             anchor_to(a, x, y);
@@ -431,6 +434,7 @@ fn live_form_into(r: &mut crate::model::run::Run, f: &LiveForm) {
         if let Some((w, h)) = f.size {
             obj::set(g, "widthTwips", |t| t.width_twips = n(w));
             obj::set(g, "heightTwips", |t| t.height_twips = n(h));
+            absolute_size(g.anchor.as_deref_mut());
         }
         if let (Some((x, y)), Some(a)) = (f.page_at, g.anchor.as_deref_mut()) {
             anchor_to(a, x, y);
@@ -545,5 +549,12 @@ impl Session {
         self.apply_drawing_xml(&path, xml, true);
         self.after_picture_edit();
         Ok(Outcome::Done(self.finish_if_stepped()))
+    }
+}
+
+/// A size given by hand is not in percent of the page any more.
+fn absolute_size(anchor: Option<&mut crate::model::drawing::DrawingAnchor>) {
+    if let Some(a) = anchor {
+        (a.size_rel_h, a.size_rel_v) = (None, None);
     }
 }

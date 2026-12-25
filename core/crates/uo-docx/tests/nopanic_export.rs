@@ -60,7 +60,11 @@ fn tight() -> ReadOptions {
 fn export_all(doc: &Document) -> usize {
     let ed = ExportDoc::from_document(doc);
     let mut n = to_html(&ed, &HtmlOptions::default()).len();
-    n += to_html(&ed, &HtmlOptions { full_document: Some(false), images: Some(ImagesMode::Omit), title: Some("a<b>&\"'") }).len();
+    n += to_html(
+        &ed,
+        &HtmlOptions { full_document: Some(false), images: Some(ImagesMode::Omit), title: Some("a<b>&\"'"), ts_losses: false },
+    )
+    .len();
     n += to_html_units(&ed, &HtmlOptions::default()).len();
     match to_markdown(&ed, &MarkdownOptions::default()) {
         Ok(s) => n += s.len(),
@@ -68,7 +72,8 @@ fn export_all(doc: &Document) -> usize {
             black_box(e.to_string());
         }
     }
-    n += to_markdown_units(&ed, &MarkdownOptions { title: Some("T"), images: Some(ImagesMode::Omit) }).map_or(0, |u| u.len());
+    n += to_markdown_units(&ed, &MarkdownOptions { title: Some("T"), images: Some(ImagesMode::Omit), ts_losses: false })
+        .map_or(0, |u| u.len());
     n
 }
 

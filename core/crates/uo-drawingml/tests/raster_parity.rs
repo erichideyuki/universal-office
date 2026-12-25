@@ -353,6 +353,15 @@ fn run(prefix: &str, body: impl FnOnce(&mut Replay<'_>)) {
 
 // ── flatten ─────────────────────────────────────────────────────────────────────────────────────
 
+/// The clouds have other arcs than the TS's (preset_parity.rs `office_arcs`).
+fn check(replay: &mut Replay<'_>, key: &str, actual: &str) {
+    if key.contains("/preset/cloud") {
+        replay.accept(key, "v", actual, "the angles of a stretched path's arcs, measured in Word");
+    } else {
+        replay.check(key, "v", actual);
+    }
+}
+
 #[test]
 fn flatten_matches_the_ts_bit_for_bit() {
     run("flatten/", |replay| flatten_body(replay, 1));
@@ -378,7 +387,7 @@ fn flatten_body(replay: &mut Replay<'_>, every: usize) {
                     }
                 }
             });
-            replay.check(&format!("flatten/preset/{name}/{si}"), "v", &v);
+            check(replay, &format!("flatten/preset/{name}/{si}"), &v);
         }
     }
     for b in 0..40u32 {
@@ -439,7 +448,7 @@ fn fill_body(replay: &mut Replay<'_>, every: usize) {
         for (si, &(w, h)) in [(48u32, 32u32), (21, 21)].iter().enumerate() {
             for eo in [false, true] {
                 let v = dig(|s| mask_out(s, &preset_sil(name, w, h, eo)));
-                replay.check(&format!("fill/preset/{name}/{si}/{}", if eo { "eo" } else { "nz" }), "v", &v);
+                check(replay, &format!("fill/preset/{name}/{si}/{}", if eo { "eo" } else { "nz" }), &v);
             }
         }
     }

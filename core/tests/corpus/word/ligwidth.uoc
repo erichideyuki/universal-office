@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === lw-calibri
-@ why engine: a run cut inside a ligature is drawn by Word in the colour of the run before it
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

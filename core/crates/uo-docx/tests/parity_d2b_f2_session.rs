@@ -242,7 +242,14 @@ fn d2b_f2_session_matches_the_element() {
         uo_docx::session::Env::random_u32(&mut env);
         let mut s = Session::open(
             bytes,
-            OpenOptions { sig_mode: SigMode::Ts, ts_formula_errors: true, ts_numbering: true, ts_text: true, ..OpenOptions::default() },
+            OpenOptions {
+                sig_mode: SigMode::Ts,
+                ts_formula_errors: true,
+                ts_numbering: true,
+                ts_editing: true,
+                ts_text: true,
+                ..OpenOptions::default()
+            },
             Box::new(env),
         )
         .unwrap();

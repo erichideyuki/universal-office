@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === cp-body-1
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- word/media/image1.png : base64
 iVBORw0KGgoAAAANSUhEUgAAACgAAAAMCAIAAACfoWgaAAAAG0lEQVR4nGM4ISc3IGjU4lGLRy0etXjUYqIRABqE55CdTIhvAAAAAElFTkSuQmCC
 --- [Content_Types].xml = @[Content_Types].xml-1
@@ -249,7 +248,6 @@ o image = 492.95 200 523.4
 o image = 579.82 129.2 599.82
 
 === cp-body-2
-@ why engine: a table border without a border at the sides starts 0.7 pt further left in Word
 --- word/media/image1.png = cp-body-1
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -387,7 +385,6 @@ o image = 477.95 200 508.4
 o image = 559.82 129.2 579.82
 
 === cp-hdr-cont0
-@ why engine: the columns of a table fitted to its pictures are 0.4 pt off
 --- word/headerdefault.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
@@ -619,7 +616,6 @@ o path 552.7 56.16 553.18 82.92
 o image 49.4 36.65 150.2 67.1
 
 === cp-hdr-full
-@ why engine: the columns of a table fitted to its pictures are 0.4 pt off
 --- word/headerdefault.xml < cp-hdr-cont0
 @@ 206 5
 <w:p/>
@@ -642,7 +638,6 @@ o image 49.4 36.65 150.2 67.1
 --- !office = cp-hdr-cont0
 
 === cp-hdr-noauto
-@ why engine: the columns of a table fitted to its pictures are 0.4 pt off
 --- word/headerdefault.xml < cp-hdr-full
 @@ 42 1
 <w:spacing w:after="100"/>
@@ -687,7 +682,6 @@ o path 552.7 56.16 553.18 87.86
 o path = 87.86 = 88.34
 
 === cp-hdr-noimg
-@ why engine: the columns of a table fitted to its pictures are 0.4 pt off
 --- word/headerdefault.xml < cp-hdr-full
 @@ 45 43
 --- word/_rels/headerdefault.xml.rels = @footerdefault.xml.rels-1

@@ -3,7 +3,7 @@
 // divergem do PowerPoint. Usa compare.json + ours-timeline.json do deck.
 //
 // Uso: node tools/ppt-lab/playback/diag-effects.mjs <deck> [ext=pptx] [top=20]
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +11,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const [deck, ext = 'pptx', topArg = '20'] = process.argv.slice(2);
 if (!deck) { console.error('uso: diag-effects.mjs <deck> [ext] [top]'); process.exit(1); }
 const dir = join(here, '..', 'results', 'playback', deck, ext);
+if (!existsSync(join(dir, 'compare.json'))) {
+  console.error(`${dir}: no compare.json. run-playback.mjs makes it again (PowerPoint); what the films measured is in core/tests/corpus/playback`);
+  process.exit(1);
+}
 const cmp = JSON.parse(readFileSync(join(dir, 'compare.json'), 'utf8'));
 const tl = JSON.parse(readFileSync(join(dir, 'ours-timeline.json'), 'utf8'));
 const man = JSON.parse(readFileSync(join(dir, 'ppt-manifest.json'), 'utf8').replace(/^﻿/, '').replace(/:\s*-?(Infinity|NaN)\b/g, ': null'));

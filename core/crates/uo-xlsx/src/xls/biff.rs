@@ -21,6 +21,9 @@ pub mod rt {
     pub const CFEX: u16 = 0x087b;
     pub const DV: u16 = 0x01be;
     pub const AUTOFILTERINFO: u16 = 0x009d;
+    pub const AUTOFILTER: u16 = 0x009e;
+    pub const AUTOFILTER12: u16 = 0x087e;
+    pub const CONTINUEFRT12: u16 = 0x087f;
     pub const SUPBOOK: u16 = 0x01ae;
     pub const AI: u16 = 0x1051;
     pub const DATEMODE: u16 = 0x0022;

@@ -20,6 +20,8 @@ cargo conformance unpack <text> <folder>
     writes the documents as Office files
 cargo conformance office <area/group> <folder>
     takes Office's answers of the documents of a group (<name>.word.json, or the record itself: <name>.office, <name>.print)
+cargo conformance timeline <deck> <file.json> [seconds of a slide without its own]
+    our timeline of a presentation, for tools/conformance/playback.py
 cargo conformance fmt
     rewrites every group in its shortest form";
 
@@ -41,8 +43,14 @@ fn command(args: &[String]) -> Result<bool, String> {
         (Some("pack"), [group, files @ ..]) if !files.is_empty() => pack_files(group, files),
         (Some("unpack"), [text, dir]) => unpack(text, Path::new(dir)),
         (Some("office"), [group, dir]) => office(group, Path::new(dir)),
+        (Some("timeline"), [deck, out, rest @ ..]) if rest.len() < 2 => {
+            let seconds = rest.first().map_or(Ok(3.0), |s| s.parse::<f64>()).map_err(|e| e.to_string())?;
+            let bytes = std::fs::read(deck).map_err(|e| format!("{deck}: {e}"))?;
+            std::fs::write(out, uo_conformance::playback::timeline(&bytes, seconds)?).map_err(|e| format!("{out}: {e}"))?;
+            Ok(true)
+        }
         (Some("fmt"), []) => fmt(),
-        (Some("pack" | "unpack" | "office" | "fmt" | "help" | "--help" | "-h"), _) => Err(USAGE.into()),
+        (Some("pack" | "unpack" | "office" | "timeline" | "fmt" | "help" | "--help" | "-h"), _) => Err(USAGE.into()),
         (Some("check"), rest) => check(rest),
         _ => check(args),
     }

@@ -177,7 +177,8 @@ pub(crate) fn general_into(x: f64, loc: &FormatLocale, budget: i32, out: &mut St
 
 fn general_body(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, g: &mut GenScratch) {
     let GenScratch { d, dec, sci, tmp } = g;
-    decimal_digits_into(a, 0, &mut d.int, &mut d.frac);
+    // the digits of the integer part itself, not of the rounded number: 9.5168879 has one (Excel: 9.516888)
+    decimal_digits_into(math::floor(a), 0, &mut d.int, &mut d.frac);
     let int_len = i64::try_from(d.int.len().max(1)).unwrap_or(i64::MAX);
     let budget64 = i64::from(budget);
     if int_len > budget64 {

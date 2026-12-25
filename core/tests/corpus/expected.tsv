@@ -2,39 +2,18 @@
 # A line of a group says how many documents it has, and how many of them are compared only in part.
 # Written by `cargo conformance --bless`: review the difference before committing it.
 calc/cmp	documents=2 in-part=2
-calc/cmp/NUM	core-cmpnum-133:formula=30 core-cmpnum-133:local=30 core-cmpnum-134:formula=28 core-cmpnum-134:local=28 core-cmpnum-135:formula=30 core-cmpnum-135:local=30 core-cmpnum-136:formula=30 core-cmpnum-136:local=30 core-cmpnum-137:formula=28 core-cmpnum-137:local=28 core-cmpnum-138:formula=30 core-cmpnum-138:local=30 core-cmpnum-139:formula=30 core-cmpnum-139:local=30 core-cmpnum-140:formula=28 core-cmpnum-140:local=28 core-cmpnum-141:formula=30 core-cmpnum-141:local=30 core-cmpnum-142:formula=30 core-cmpnum-142:local=30 core-cmpnum-143:formula=28 core-cmpnum-143:local=28 core-cmpnum-144:formula=30 core-cmpnum-144:local=30 core-cmpnum-145:formula=30 core-cmpnum-145:local=30 core-cmpnum-146:formula=28 core-cmpnum-146:local=28 core-cmpnum-147:formula=30 core-cmpnum-147:local=30 core-cmpnum-148:formula=30 core-cmpnum-148:local=30 core-cmpnum-149:formula=28 core-cmpnum-149:local=28 core-cmpnum-150:formula=30 core-cmpnum-150:local=30 core-cmpnum-151:formula=30 core-cmpnum-151:local=30 core-cmpnum-152:formula=28 core-cmpnum-152:local=28 core-cmpnum-153:formula=30 core-cmpnum-153:local=30 core-cmpnum-161:formula=1 core-cmpnum-161:local=1
 calc/contract	documents=1
 calc/core	documents=14 in-part=11
-calc/core/CMP	100:formula=17 100:local=17 101:formula=18 101:local=18 102:formula=17 102:local=17
-calc/core/CONCAT	73:formula=19 73:local=19 76:formula=1 76:local=1 77:formula=3 77:local=3 79:formula=11 79:local=11 81:formula=1 81:local=1 82:formula=1 82:local=1 87:formula=15 87:local=15
-calc/core/II	271:formula=1 309:formula=1 347:formula=1
-calc/core/NEARZERO	153:formula=17 153:local=17 154:formula=30 154:local=30 163:formula=19 163:local=19 172:formula=16 172:local=16 173:formula=15 173:local=15 223:formula=19 223:local=19
-calc/core/OP	49:formula=9 49:local=9
-calc/core/SHEETS	670:formula=2 670:local=2 672:formula=2 672:local=2 674:formula=2 674:local=2 675:formula=2 675:local=2 676:formula=2 676:local=2 679=9 679:formula=2 679:local=2 680=8 682:formula=2 682:local=2 683:formula=2 683:local=2
-calc/core/TABLE	701:formula=2 703:formula=12 704:formula=14 713:formula=12
+calc/core/SHEETS	679=9 680=8
 calc/date	documents=23 in-part=9
-calc/date/DAY	256:formula=9 256:local=9 259:formula=11 259:local=11
-calc/date/HOUR	299:formula=9 299:local=9 302:formula=11 302:local=11
-calc/date/MINUTE	342:formula=9 342:local=9 345:formula=11 345:local=11
-calc/date/MONTH	213:formula=9 213:local=9 216:formula=11 216:local=11
-calc/date/SECOND	385:formula=9 385:local=9 388:formula=11 388:local=11 390=15 390:text=1
-calc/date/YEAR	170:formula=9 170:local=9 173:formula=11 173:local=11
+calc/date/SECOND	390=15 390:text=1
 calc/db	documents=12 in-part=12
-calc/db/DAVERAGE	apple_or_pear:text=2 or2:text=1
 calc/dyn	documents=21 in-part=2
-calc/dyn/GROUPBY	291=16 291:cells=64 292=16 292:cells=64 293=16 293:cells=80
-calc/dyn/PIVOTBY	294=16 294:cells=176
 calc/eng	documents=54
-calc/eng/BESSELI	124:formula=11 124:local=11 125:formula=11 125:local=11 43:text=2
-calc/eng/BESSELJ	124:formula=11 124:local=11 125:formula=11 125:local=11
-calc/eng/BESSELK	124:formula=11 124:local=11 125:formula=11 125:local=11 2:text=1 54:text=1 76=1
-calc/eng/BESSELY	124:formula=11 124:local=11 125:formula=11 125:local=11 29:text=3
-calc/eng/COMPLEX	20:formula=11 20:local=11 21:formula=18 21:local=18 22:formula=13 22:local=13 25:formula=11 25:local=11 26:formula=21 26:local=21 29:formula=1 29:local=1
-calc/eng/CONVERT	115=1 211=1 296:text=1 615=1
-calc/eng/ERF	9:formula=11 9:local=11
-calc/eng/ERF.PRECISE	9:formula=11 9:local=11
-calc/eng/ERFC	21=1 6=1 9:formula=11 9:local=11
-calc/eng/ERFC.PRECISE	21=1 6=1 9:formula=11 9:local=11
+calc/eng/BESSELK	76=1
+calc/eng/CONVERT	115=1 211=1 615=1
+calc/eng/ERFC	21=1 6=1
+calc/eng/ERFC.PRECISE	21=1 6=1
 calc/eng/IMCOS	44=15
 calc/eng/IMCOT	42=3 44=10
 calc/eng/IMCSC	10=1 11=1 15=2 44=7
@@ -44,29 +23,22 @@ calc/eng/IMSEC	15=2 44=2
 calc/eng/IMSECH	44=2
 calc/eng/IMSIN	44=2
 calc/eng/IMTAN	15=1
+calc/entry	documents=3 in-part=1
+calc/entry/rewrite	79:local=2
 calc/fin	documents=55 in-part=11
 calc/fin/ACCRINT	5=13 5:text=5
-calc/fin/COUPDAYBS	224=15 224:text=2
 calc/fin/COUPDAYS	224=13 224:text=1 72=14 72:text=1
-calc/fin/COUPDAYSNC	224=13 224:text=1
-calc/fin/COUPNUM	224=16 224:text=5
-calc/fin/COUPPCD	224=15 224:text=3
 calc/fin/CUMIPMT	16=1
 calc/fin/CUMPRINC	1=1 7=1
-calc/fin/DURATION	15:text=1 18=1 29=1
-calc/fin/FV	49:formula=11 49:local=11 50:formula=11 50:local=11 51:formula=11 51:local=11 52:formula=11 52:local=11 53:formula=11 53:local=11 54:formula=11 54:local=11 55:formula=11 55:local=11 56:formula=11 56:local=11
+calc/fin/DURATION	18=1 29=1
 calc/fin/IPMT	2=1 43=1 8=2
 calc/fin/IRR	10=1 11=1 2=3 3=3 4=1 5=3 6=1
 calc/fin/MDURATION	43=1
-calc/fin/NPER	13:formula=11 13:local=11 13:text=8 3:text=2
 calc/fin/ODDFPRICE	4=9
 calc/fin/ODDFYIELD	1=4 12=4 17=4 2=4 22=4 27=4 3=6 32=4 37=4 42=4 47=4 48=4 49=4 50=4 7=4
-calc/fin/ODDLPRICE	10:text=2 15:text=2 1:text=2 20:text=2 25:text=2 2:text=2 30:text=2 35:text=2 3:text=2 40:text=2 45:text=2 46:text=2 47:text=2 48:text=2 4:text=2 5:text=1
-calc/fin/PMT	101=1 105=1 106=1 108=1 109=1 112=1 112:cells=2 113=1 23=2 24=1 49:formula=11 49:local=11 50:formula=11 50:local=11 51:formula=11 51:local=11 52:formula=11 52:local=11 53:formula=11 53:local=11 54:formula=11 54:local=11 55:formula=11 55:local=11 56:formula=11 56:local=11 64=1 65=1 67=1 69=1 86=1 91=1 95=1 96=1 97=1
+calc/fin/PMT	101=1 105=1 106=1 108=1 109=1 112=1 112:cells=2 113=1 23=2 24=1 64=1 65=1 67=1 69=1 86=1 91=1 95=1 96=1 97=1
 calc/fin/PPMT	12=1 13=1 33=1 9=1
 calc/fin/PRICE	16=1 20=1
-calc/fin/PRICEMAT	11:text=2 15:text=1 17:text=1 18:text=3 2:text=2 3:text=2 4:text=3 8:text=2 9:text=1
-calc/fin/PV	49:formula=11 49:local=11 50:formula=11 50:local=11 51:formula=11 51:local=11 52:formula=11 52:local=11 53:formula=11 53:local=11 54:formula=11 54:local=11 55:formula=11 55:local=11 56:formula=11 56:local=11
 calc/fin/RATE	1=2 10=3 12=4 14=3 15=1 16=5 17=15 2=16 20=16 20:text=5 21=3 22=15 26=2 2:text=5 3=3 31=2 36=2 4=15 40=2 41=2 42=2 45=2 46=2 47=2 5=4 50=16 50:text=5 51=2 52=3 53=2 54=2 57=2 57:cells=4 58=2 6=2 7=3 9=1
 calc/fin/VDB	33=2 57=15
 calc/fin/XIRR	1=7 10=16 10:text=5 11=8 13=8 14=6 2=6 3=8 4=8 5=8 9=16 9:text=5
@@ -77,23 +49,13 @@ calc/fix-cube/ERROR.TYPE	65=16
 calc/fix-cube/ISERROR	64=16
 calc/fix-db	documents=2
 calc/fix-elapsed	documents=1
-calc/fix-elapsed/TEXT	100:formula=1 100:local=1 106:formula=1 106:local=1 112:formula=1 112:local=1 118:formula=1 118:local=1 124:formula=1 124:local=1 130:formula=1 130:local=1 136:formula=1 136:local=1 34:formula=1 34:local=1 40:formula=1 40:local=1 417:formula=1 417:local=1 431:formula=1 431:local=1 445:formula=1 445:local=1 457:formula=1 457:local=1 46:formula=1 46:local=1 471:formula=1 471:local=1 483:formula=1 483:local=1 494:formula=1 494:local=1 506:formula=1 506:local=1 518:formula=1 518:local=1 52:formula=1 52:local=1 544:formula=1 544:local=1 553:formula=1 553:local=1 558:formula=1 558:local=1 563:formula=1 563:local=1 572=1 574=1 576=1 578=1 580=1 581=3 582=1 583=3 584=1 585=6 58:formula=1 58:local=1 64:formula=1 64:local=1 70:formula=1 70:local=1 76:formula=1 76:local=1 82:formula=1 82:local=1 88:formula=1 88:local=1 94:formula=1 94:local=1
+calc/fix-elapsed/TEXT	572=1 574=1 576=1 578=1 580=1 581=3 582=1 583=3 584=1 585=6
 calc/fix-libm	documents=19
-calc/fix-libm/COSH	877:text=1
-calc/fix-libm/SINH	876:text=1
 calc/fix-math	documents=6 in-part=1
-calc/fix-math/COS	135:formula=1 135:local=1
-calc/fix-math/DEGREES	140:formula=1 140:local=1
-calc/fix-math/ECMA.CEILING	245:formula=1 245:local=1 246:formula=1 246:local=1 247:formula=1 247:local=1 248:formula=1 248:local=1 249:formula=1 249:local=1 250:formula=1 250:local=1 251:formula=1 251:local=1 252:formula=1 252:local=1 253:formula=1 253:local=1 254:formula=1 254:local=1 255:formula=1 255:local=1 256:formula=1 256:local=1 257:formula=1 257:local=1 258:formula=16 258:local=16 259:formula=16 259:local=16 260:formula=16 260:local=16 261:formula=16 261:local=16 262:formula=16 262:local=16 263:formula=16 263:local=16 264:formula=16 264:local=16 265:formula=16 265:local=16 266:formula=16 266:local=16 267:formula=16 267:local=16 268:formula=16 268:local=16 269:formula=16 269:local=16 270:formula=16 270:local=16
-calc/fix-math/RADIANS	133:formula=1 133:local=1 81:text=2
-calc/fix-math/SIN	134:formula=1 134:local=1
-calc/fix-math/TAN	136:formula=1 136:local=1
 calc/fix-stat	documents=5
 calc/fix-sum	documents=18
-calc/fix-sum/SUM	121:formula=2 121:local=2 142:formula=2 142:local=2 205:formula=18 205:local=18 226:formula=18 226:local=18 268:formula=30 268:local=30
-calc/fix-sum/operators	122:formula=2 122:local=2 143:formula=2 143:local=2 206:formula=18 206:local=18 227:formula=18 227:local=18 269:formula=30 269:local=30
 calc/fix-text	documents=1
-calc/fix-text/TEXT	683:formula=9 683:local=9 685:formula=9 685:local=9 687:formula=9 687:local=9 689:formula=9 689:local=9 691:formula=9 691:local=9 693:formula=9 693:local=9 695:formula=9 695:local=9 697:formula=9 697:local=9 699:formula=9 699:local=9 701:formula=9 701:local=9 703:formula=9 703:local=9 705:formula=9 705:local=9 707:formula=9 707:local=9 709:formula=9 709:local=9 711:formula=9 711:local=9 713:formula=9 713:local=9 715:formula=9 715:local=9 717:formula=9 717:local=9 719:formula=9 719:local=9 721:formula=9 721:local=9 723:formula=9 723:local=9 725:formula=9 725:local=9 727:formula=9 727:local=9 729:formula=9 729:local=9 731:formula=9 731:local=9 733:formula=9 733:local=9 735:formula=9 735:local=9 737:formula=9 737:local=9 739:formula=9 739:local=9 741:formula=9 741:local=9 743:formula=9 743:local=9 745:formula=9 745:local=9 747:formula=9 747:local=9 749:formula=9 749:local=9 751:formula=9 751:local=9 753:formula=9 753:local=9 755:formula=9 755:local=9 756=2 757:formula=9 757:local=9 759:formula=9 759:local=9 761:formula=9 761:local=9 763:formula=9 763:local=9 765:formula=9 765:local=9
+calc/fix-text/TEXT	756=2
 calc/fix-value	documents=3
 calc/implicit	documents=1
 calc/info	documents=15 in-part=10
@@ -101,57 +63,14 @@ calc/locale	documents=5
 calc/locale/syntax	fn-single:shown=1 ref-at:shown=1
 calc/lookup	documents=13 in-part=1
 calc/math	documents=76
-calc/math/ABS	12:formula=11 12:local=11
-calc/math/ACOS	12:formula=11 12:local=11
-calc/math/ACOSH	12:formula=11 12:local=11
-calc/math/ACOT	12:formula=11 12:local=11
-calc/math/ACOTH	12:formula=11 12:local=11
-calc/math/ASIN	12:formula=11 12:local=11
-calc/math/ASINH	12:formula=11 12:local=11
-calc/math/ATAN	12:formula=11 12:local=11
-calc/math/ATANH	12:formula=11 12:local=11 37:formula=10 37:local=10
-calc/math/CEILING.MATH	27=15 27:text=1
-calc/math/CEILING.PRECISE	15=15 15:text=1
 calc/math/COMBIN	13=1
 calc/math/COMBINA	11=1
-calc/math/COS	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/COSH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/COT	11:text=8 12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/COTH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/CSC	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/CSCH	11:text=8 12:formula=11 12:local=11 32:formula=11 32:local=11 37:text=1
-calc/math/DEGREES	12:formula=11 12:local=11
-calc/math/EVEN	12:formula=11 12:local=11
-calc/math/EXP	12:formula=11 12:local=11 31:text=5 33:text=7
-calc/math/FACT	12:formula=11 12:local=11
-calc/math/FACTDOUBLE	12:formula=11 12:local=11
-calc/math/FLOOR.MATH	27=15 27:text=1
-calc/math/FLOOR.PRECISE	15=15 15:text=1
-calc/math/INT	12:formula=11 12:local=11
-calc/math/ISO.CEILING	15=15 15:text=1
-calc/math/LN	12:formula=11 12:local=11
-calc/math/LOG	18:formula=11 18:local=11 50:formula=11 50:local=11
-calc/math/LOG10	12:formula=11 12:local=11
-calc/math/MDETERM	9:formula=11 9:local=11
-calc/math/MINVERSE	13=1 9:formula=11 9:local=11
-calc/math/MOD	30:formula=19 30:local=19 31:formula=17 31:local=17 32:formula=18 32:local=18 41:formula=15 41:local=15
+calc/math/EXP	31:text=5 33:text=7
+calc/math/MINVERSE	13=1
 calc/math/MULTINOMIAL	10=2 13=3 25=1 9=2
-calc/math/ODD	12:formula=11 12:local=11
-calc/math/PRODUCT	27:formula=8 27:local=8
-calc/math/RADIANS	12:formula=11 12:local=11
-calc/math/SEC	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/SECH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/SIGN	12:formula=11 12:local=11
-calc/math/SIN	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/SINH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/SQRT	12:formula=11 12:local=11
-calc/math/SQRTPI	12:formula=11 12:local=11
-calc/math/SUM	27:formula=8 27:local=8
-calc/math/SUMSQ	27:formula=8 27:local=8
-calc/math/TAN	12:formula=11 12:local=11 48:formula=11 48:local=11
-calc/math/TANH	12:formula=11 12:local=11 32:formula=11 32:local=11
-calc/math/TRUNC	21:formula=11 21:local=11 22:formula=11 22:local=11 23:formula=11 23:local=11 24:formula=11 24:local=11 82:formula=11 82:local=11
-calc/numfmt	documents=9
+calc/numfmt	documents=10
+calc/rates	documents=1
+calc/rates/XIRR	1=8 10=8 11=8 12=8 13=7 14=8 15=8 16=8 17=8 18=8 19=8 2=8 20=7 21=8 22=8 23=8 24=8 25=7 26=16 26:text=5 27=8 28=8 29=8 3=8 30=7 31=8 32=7 33=7 34=8 35=7 36=8 37=7 38=8 39=8 4=8 40=8 5=8 6=8 7=8 8=8 9=8
 calc/stat	documents=56 in-part=2
 calc/stat-dist	documents=70
 calc/stat-dist/BETA.DIST	0d001_0d5_8_false=1 0d001_1_8_true=1 0d001_2d5_0d5_false=1 0d001_2d5_2_false=1 0d001_2d5_8_false=1 0d001_30_0d5_false=2 0d001_30_0d5_true=2 0d001_30_2_false=2 0d001_30_2_true=2 0d001_30_8_false=2 0d001_30_8_true=1 0d2_0d5_8_false=1 0d2_2d5_2_true=1 0d2_2d5_8_false=1 0d2_30_0d5_true=1 0d2_30_2_false=1 0d2_30_2_true=1 0d2_30_8_false=1 0d2_30_8_true=1 0d5_1_0d5_false=1 0d5_1_0d5_true=1 0d5_30_0d5_true=1 0d5_30_2_false=1 0d5_30_8_false=1 0d8_0d5_2_true=1 0d8_0d5_8_false=1 0d8_30_2_true=1 0d8_30_8_false=1 0d999_0d5_0d5_true=1 0d999_1_8_false=1 0d999_2d5_0d5_true=1 0d999_2d5_2_false=1
@@ -164,17 +83,17 @@ calc/stat-dist/CHIDIST	30_10=1 3d84_1=1 500_1=2 500_10=2
 calc/stat-dist/CHIINV	0d999_10=1
 calc/stat-dist/CHISQ.DIST	0d001_100_false=2 0d001_100_true=2 0d001_10_true=1 0d001_2_true=1 0d001_3d7_true=1 0d5_100_false=1 0d5_100_true=2 0d5_3d7_true=1 100_100_false=2 100_10_false=1 100_3d7_false=1 10_100_false=2 10_100_true=1 10_10_false=1 10_3d7_false=1 1500_100_false=2 1_100_false=1 1_100_true=1 1_10_false=1 1_10_true=1 30_100_false=2 30_100_true=2 30_10_false=1 3d84_100_false=2 3d84_100_true=2 3d84_10_true=1 500_100_false=2 500_10_false=2 500_3d7_false=2
 calc/stat-dist/CHISQ.DIST.RT	100_10=1 100_3d7=1 1500_100=2 30_10=1 3d84_1=1 500_1=2 500_10=2 500_3d7=1
-calc/stat-dist/CHISQ.INV	0d001_10=1 0d05_100=1 0d999_10=1 0d999_3d7=1 1en10_100:formula=11 1en10_100:local=11 1en10_10:formula=11 1en10_10:local=11 1en10_1:formula=11 1en10_1:local=11 1en10_2:formula=11 1en10_2:local=11 1en10_3d7=1 1en10_3d7:formula=11 1en10_3d7:local=11
-calc/stat-dist/CHISQ.INV.RT	0d95_100=1 0d9999999999_3d7=1 0d999_10=1 0d999_100=1 0d999_3d7=2 1en10_100:formula=11 1en10_100:local=11 1en10_10:formula=11 1en10_10:local=11 1en10_1:formula=11 1en10_1:local=11 1en10_2:formula=11 1en10_2:local=11 1en10_3d7:formula=11 1en10_3d7:local=11
+calc/stat-dist/CHISQ.INV	0d001_10=1 0d05_100=1 0d999_10=1 0d999_3d7=1 1en10_3d7=1
+calc/stat-dist/CHISQ.INV.RT	0d95_100=1 0d9999999999_3d7=1 0d999_10=1 0d999_100=1 0d999_3d7=2
 calc/stat-dist/CONFIDENCE.T	0d001_2d5_50d9=1 0d5_0d5_50d9=1 0d5_2d5_10=1 0d999_0d5_10=2 0d999_0d5_50d9=2 0d999_2d5_10=2 0d999_2d5_2=1 0d999_2d5_50d9=2
-calc/stat-dist/EXPON.DIST	0d001_10_false:text=3 1_10_false=1 1en10_0d5_false:formula=11 1en10_0d5_false:local=11 1en10_0d5_true:formula=11 1en10_0d5_true:local=11 1en10_10_false:formula=11 1en10_10_false:local=11 1en10_10_true:formula=11 1en10_10_true:local=11 1en10_1_false:formula=11 1en10_1_false:local=11 1en10_1_true:formula=11 1en10_1_true:local=11
+calc/stat-dist/EXPON.DIST	1_10_false=1
 calc/stat-dist/F.DIST	0d001_10d5_1_true=1 0d001_10d5_4_false=1 0d001_10d5_50_false=1 0d001_1_1_false=1 0d001_1_4_true=1 0d001_1_50_false=1 0d001_3_1_true=1 0d001_3_50_false=1 0d5_10d5_4_false=1 0d5_10d5_50_false=2 0d5_1_4_false=1 0d5_1_4_true=1 0d5_1_50_true=1 0d5_3_1_false=1 0d5_3_50_false=1 10000_10d5_1_true=2 10000_10d5_4_false=1 10000_10d5_4_true=1 10000_10d5_50_false=2 10000_1_1_false=1 10000_1_1_true=1 10000_1_50_false=2 10000_3_1_true=1 10000_3_4_false=1 10000_3_50_false=2 100_10d5_1_true=1 100_10d5_4_false=1 100_10d5_50_false=2 100_1_50_false=2 100_3_4_false=1 100_3_50_false=2 10_10d5_1_false=1 10_10d5_4_false=1 10_10d5_50_false=2 10_1_4_false=1 10_3_1_false=1 10_3_4_false=1 10_3_50_false=1 1_10d5_4_false=1 1_1_50_false=1 1_3_50_false=2 2d5_10d5_1_false=1 2d5_10d5_50_false=2 2d5_1_4_true=1 2d5_1_50_false=1
 calc/stat-dist/F.DIST.RT	0d001_10d5_4=1 0d001_1_1=1 0d001_1_4=1 0d001_1_50=2 0d5_1_4=1 0d5_1_50=1 10000_10d5_1=1 10000_10d5_50=2 10000_1_50=2 10000_3_50=2 100_10d5_50=2 100_1_50=1 100_3_1=1 100_3_50=2 10_10d5_50=1 10_1_50=1 10_3_50=1 2d5_10d5_50=1 2d5_3_50=1
-calc/stat-dist/F.INV	0d001_10d5_4=1 0d001_3_4=1 0d05_10d5_1=1 0d05_1_1=1 0d05_1_50=1 0d5_1_4=1 0d5_3_50=1 0d95_10d5_50=1 0d95_1_4=1 0d95_1_50=1 0d999_10d5_1=1 0d999_3_1=1 0d999_3_50=1 1en10_10d5_1:formula=11 1en10_10d5_1:local=11 1en10_10d5_4:formula=11 1en10_10d5_4:local=11 1en10_10d5_50:formula=11 1en10_10d5_50:local=11 1en10_1_1:formula=11 1en10_1_1:local=11 1en10_1_4:formula=11 1en10_1_4:local=11 1en10_1_50=1 1en10_1_50:formula=11 1en10_1_50:local=11 1en10_3_1:formula=11 1en10_3_1:local=11 1en10_3_4:formula=11 1en10_3_4:local=11 1en10_3_50:formula=11 1en10_3_50:local=11
-calc/stat-dist/F.INV.RT	0d001_10d5_1=1 0d001_10d5_4=1 0d001_1_4=1 0d05_10d5_4=1 0d05_10d5_50=1 0d05_1_1=1 0d05_1_50=1 0d95_1_1=1 0d999_10d5_4=1 0d999_3_1=1 0d999_3_50=1 1en10_10d5_1=1 1en10_10d5_1:formula=11 1en10_10d5_1:local=11 1en10_10d5_4:formula=11 1en10_10d5_4:local=11 1en10_10d5_50=1 1en10_10d5_50:formula=11 1en10_10d5_50:local=11 1en10_1_1=1 1en10_1_1:formula=11 1en10_1_1:local=11 1en10_1_4=1 1en10_1_4:formula=11 1en10_1_4:local=11 1en10_1_50:formula=11 1en10_1_50:local=11 1en10_3_1=1 1en10_3_1:formula=11 1en10_3_1:local=11 1en10_3_4:formula=11 1en10_3_4:local=11 1en10_3_50:formula=11 1en10_3_50:local=11
+calc/stat-dist/F.INV	0d001_10d5_4=1 0d001_3_4=1 0d05_10d5_1=1 0d05_1_1=1 0d05_1_50=1 0d5_1_4=1 0d5_3_50=1 0d95_10d5_50=1 0d95_1_4=1 0d95_1_50=1 0d999_10d5_1=1 0d999_3_1=1 0d999_3_50=1 1en10_1_50=1
+calc/stat-dist/F.INV.RT	0d001_10d5_1=1 0d001_10d5_4=1 0d001_1_4=1 0d05_10d5_4=1 0d05_10d5_50=1 0d05_1_1=1 0d05_1_50=1 0d95_1_1=1 0d999_10d5_4=1 0d999_3_1=1 0d999_3_50=1 1en10_10d5_1=1 1en10_10d5_50=1 1en10_1_1=1 1en10_1_4=1 1en10_3_1=1
 calc/stat-dist/F.TEST	f.test-text=1
 calc/stat-dist/FDIST	100_3_50=2 2d5_3_50=1
-calc/stat-dist/GAMMA	0d001=1 0d1:text=2 100d5=2 170d5=2 171=1 171d2=2 33d3=2 n170d5=3
+calc/stat-dist/GAMMA	0d001=1 100d5=2 170d5=2 171=1 171d2=2 33d3=2 n170d5=3
 calc/stat-dist/GAMMA.DIST	0d001_10_0d5_false=1 0d001_10_0d5_true=1 0d001_10_2_false=1 0d001_10_2_true=2 0d001_1_2_true=1 0d001_2d5_0d5_true=1 0d5_100_0d5_false=2 0d5_100_0d5_true=2 0d5_100_2_false=2 0d5_100_2_true=2 0d5_10_0d5_false=1 0d5_10_0d5_true=1 0d5_10_2_false=1 0d5_10_2_true=1 0d5_2d5_2_true=1 10_100_0d5_false=1 10_100_0d5_true=1 10_100_2_false=2 10_100_2_true=2 1_100_0d5_false=1 1_100_0d5_true=2 1_100_2_false=2 1_100_2_true=2 1_10_0d5_true=1 1_10_2_true=1 200_100_0d5_false=2 200_10_0d5_false=2 200_10_2_false=1 200_2d5_0d5_false=1 200_2d5_2_false=1 3_100_0d5_false=1 3_100_2_false=2 3_100_2_true=2 3_10_0d5_true=1 3_10_2_false=1 3_10_2_true=1 50_100_0d5_false=1 50_100_2_false=1 50_10_0d5_false=1 50_10_2_false=1 50_1_0d5_false=1 50_2d5_0d5_false=1
 calc/stat-dist/GAMMA.INV	0d001_0d3_0d5=1 0d5_0d3_0d5=1 0d5_10_0d5=1 0d5_2d5_2=1
 calc/stat-dist/GAMMADIST	0d5_2d5_2_true=1
@@ -183,17 +102,17 @@ calc/stat-dist/LOGNORM.DIST	0d001_0_0d5_false=2 0d001_0_2_false=1 0d001_1d2_0d5_
 calc/stat-dist/LOGNORM.INV	0d3_0_2=1
 calc/stat-dist/NEGBINOM.DIST	100_10_0d3_false=1 100_10_0d5_false=1 100_1_0d3_false=1 100_1_0d3_true=1 100_3_0d3_false=2 100_3_0d9_false=2 1_10_0d05_false=1 20_10_0d05_false=1 20_10_0d05_true=1 20_3_0d3_false=1 20_3_0d5_true=1 20_3_0d9_false=1 5_1_0d9_false:text=7 5_3_0d05_true=1
 calc/stat-dist/NEGBINOMDIST	20_3_0d3=1 20_3_0d9=1
-calc/stat-dist/NORM.INV	0d999999_0_2:text=2 0d9_n2d5_2=1
+calc/stat-dist/NORM.INV	0d9_n2d5_2=1
 calc/stat-dist/NORM.S.DIST	n10_true=1 n37d5_true=1
-calc/stat-dist/NORM.S.INV	0d2=1 0d8=1 1en10:formula=11 1en10:local=11
+calc/stat-dist/NORM.S.INV	0d2=1 0d8=1
 calc/stat-dist/NORMSDIST	n10=1 n37d5=1
-calc/stat-dist/NORMSINV	0d2=1 0d8=1 1en10:formula=11 1en10:local=11
+calc/stat-dist/NORMSINV	0d2=1 0d8=1
 calc/stat-dist/POISSON.DIST	1000_900_false=1 100_1_false=2 100_900_true=3 1_0d001_false=1 1_50_false=1 1_50_true=1 20_0d001_false=2 20_1_false=1 2d9_50_true=1 5_0d001_false=1
 calc/stat-dist/T.DIST	0_3d7_false=1 100000_2_false=1 100000_3d7_false=1 100_2_false=1 10_2_false=1 1d96_1000_true=1 1d96_3d7_false=1 2d5_1000_true=1 2d5_30_false=1 4_1000_false=1 4_10_false=1 n10_1000_true=1 n10_10_true=1 n10_2_false=1 n10_30_true=1 n1d5_1000_true=1 n1d5_10_true=1 n1d5_30_true=1 n1d5_3d7_true=1 n3_1000_true=2 n3_10_true=1 n3_30_true=1 n40_1000_false=2 n40_1000_true=2 n40_10_false=1 n40_10_true=1 n40_1_true=1 n40_30_true=1 n40_3d7_true=1
 calc/stat-dist/T.DIST.2T	100000_10=1 100000_2=1 100_10=1 100_2=1 10_1000=1 10_2=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1 4_2=1
 calc/stat-dist/T.DIST.RT	100000_1=1 100000_10=1 100000_2=1 100_10=1 100_2=1 10_10=1 10_1000=1 1d96_10=1 1d96_1000=2 2d5_1000=2 4_1000=1
-calc/stat-dist/T.INV	0d05_1000=2 0d1_1000=1 0d1_30=1 0d25_1000=1 0d25_30=1 0d75_1000=1 0d75_30=1 0d95_1000=2 0d9_1000=1 0d9_30=1 1en10_1000:formula=11 1en10_1000:local=11 1en10_10:formula=11 1en10_10:local=11 1en10_1:formula=11 1en10_1:local=11 1en10_2:formula=11 1en10_2:local=11 1en10_30:formula=11 1en10_30:local=11 1en10_3d7:formula=11 1en10_3d7:local=11
-calc/stat-dist/T.INV.2T	0d001_1=1 0d001_10=1 0d001_1000=1 0d025_1000=1 0d025_2=1 0d1_1000=2 0d25_1000=2 0d25_30=1 0d5_1000=1 0d5_30=1 0d75_1000=3 0d75_30=1 0d95_1000=1 0d975_1000=1 0d975_30=1 0d999_1000=2 0d999_3d7=2 0d9_10=2 0d9_1000=3 0d9_2=1 0d9_30=2 0d9_3d7=1 1en10_1=1 1en10_1000:formula=11 1en10_1000:local=11 1en10_10:formula=11 1en10_10:local=11 1en10_1:formula=11 1en10_1:local=11 1en10_2=1 1en10_2:formula=11 1en10_2:local=11 1en10_30:formula=11 1en10_30:local=11 1en10_30:text=1 1en10_3d7:formula=11 1en10_3d7:local=11
+calc/stat-dist/T.INV	0d05_1000=2 0d1_1000=1 0d1_30=1 0d25_1000=1 0d25_30=1 0d75_1000=1 0d75_30=1 0d95_1000=2 0d9_1000=1 0d9_30=1
+calc/stat-dist/T.INV.2T	0d001_1=1 0d001_10=1 0d001_1000=1 0d025_1000=1 0d025_2=1 0d1_1000=2 0d25_1000=2 0d25_30=1 0d5_1000=1 0d5_30=1 0d75_1000=3 0d75_30=1 0d95_1000=1 0d975_1000=1 0d975_30=1 0d999_1000=2 0d999_3d7=2 0d9_10=2 0d9_1000=3 0d9_2=1 0d9_30=2 0d9_3d7=1 1en10_1=1 1en10_2=1
 calc/stat-dist/T.TEST	1-1=1 1.9-1=1 2-2=1 2-3=1 arr=1 pair-text=1 text=1
 calc/stat-dist/TDIST	100_10_1=1 100_10_1d5=1 100_10_2=1 1d96_10_1=1 1d96_10_1d5=1 1d96_10_2=1
 calc/stat-dist/TINV	0d001_1=1 0d001_10=1
@@ -210,183 +129,114 @@ calc/stat-reg/GROWTH	colin=2 simple=1
 calc/stat-reg/LINEST	big=1 big:cells=5 col-GH-noconst=1 col-GH-noconst:cells=5 col-GJ=2 col-GJ-noconst=2 col-GJ-noconst:cells=14 col-GJ:cells=9 col-HJ=2 col-HJ:cells=9 col-dup=1 colin-false_true=1 colin-qomitqtrue_qomitqtrue=1 colin-true_false=1 colin-true_true=1 colin2=15 colin2:cells=18 colin2:text=8 colinAE=1 colinAE:text=8 nox=2 nox-stats=2 nox-stats:cells=5 row=1 simple-false_true=1 simple-qomitqtrue_qomitqtrue=1 simple-true_false=1 simple-true_true=1 three-false_false=1 three-false_false:cells=2 three-false_true=1 three-false_true:cells=7 three-qomitqtrue_qomitqtrue=2 three-qomitqtrue_qomitqtrue:cells=4 three-true_false=2 three-true_false:cells=4 three-true_true=2 three-true_true:cells=5 two-false_true=1 two-false_true:cells=5 two-qomitqtrue_qomitqtrue=1 two-qomitqtrue_qomitqtrue:cells=2 two-true_false=1 two-true_false:cells=2 two-true_true=2 two-true_true:cells=9
 calc/stat-reg/LOGEST	arr=1 big=1 big:cells=2 col-GH=1 col-GH-noconst=1 col-GH-noconst:cells=5 col-GJ=1 col-GJ-noconst=2 col-GJ-noconst:cells=10 col-HJ=1 colin-false_true=1 colin2=2 colin2:cells=16 colinAE=1 colinAE:cells=4 n2=1 n3two=1 perfect=1 perfect:cells=5 simple-false_true=1 three-true_true=1 three-true_true:cells=2 two-false_true=1 two-false_true:cells=2 two-true_true=1 two-true_true:cells=3
 calc/stat-reg/TREND	colin=2 const0=1 nox=1 nox:cells=2 simple=1
-calc/stat/AGGREGATE	10-clean:text=2 10-filtered0:text=2 10-filtered:text=2
-calc/stat/FISHER	1en10:formula=11 1en10:local=11
-calc/stat/FISHERINV	1en10:formula=11 1en10:local=11
-calc/stat/VAR	rand:text=2
-calc/stat/VAR.S	rand:text=2
-calc/stat/VARA	mix:text=1 rand:text=2
 calc/structref	documents=1 in-part=1
-calc/structref/colon	16:formula=2 18:formula=2 18:local=2 1:formula=2 1:local=2 2:formula=2 2:local=2 3:formula=2 3:local=2
 calc/text	documents=62 in-part=3
-calc/text/CONCATENATE	27=15 6:formula=11 6:local=11
-calc/text/DOLLAR	1626:formula=2 1626:local=2
-calc/text/FIXED	1594:formula=2 1594:local=2
-calc/text/LEN	611:formula=11 611:local=11 627:formula=16 627:local=16 629:formula=1 629:local=1
-calc/text/LENB	637:formula=11 637:local=11 653:formula=16 653:local=16 655:formula=1 655:local=1
-calc/text/TEXT	2540:formula=9 2540:local=9 2541:formula=9 2541:local=9 2547:formula=9 2547:local=9 2556:formula=9 2556:local=9 2558:formula=9 2558:local=9 2559:formula=9 2559:local=9 2611:formula=9 2611:local=9 2613:formula=9 2613:local=9 2616:formula=9 2616:local=9 2631:formula=9 2631:local=9 2700:formula=9 2700:local=9 2717:formula=9 2717:local=9 2721:formula=9 2721:local=9 2725:formula=9 2725:local=9 2781:formula=9 2781:local=9 2812:formula=9 2812:local=9 2821:formula=9 2821:local=9
-calc/text/USDOLLAR	1658:formula=2 1658:local=2
+calc/text/CONCATENATE	27=15
 files/doc	documents=11
+files/edits	documents=10
+files/edits/font-change	paragraphs=1.11
 files/formulas	documents=2
 files/odt	documents=12 in-part=12
-files/odt/characters	again.p.style=6 again.sect.page=1 r.highlight=5 r.shd=5
-files/odt/image	again.p.style=4 again.sect.page=1
-files/odt/links	again.p.style=4 again.sect.page=1 field=2
-files/odt/lists	again.p.style=22 again.sect.page=1 p.first=5 p.left=7.5 p.num=5.32
-files/odt/notes	again.p.style=4 again.sect.page=1 again.story=1 again.text=2 story=2 text=5.64
-files/odt/page	again.p.style=2 again.sect.page=1 field=1 sect.page=1 story=2 text=4
-files/odt/paragraphs	again.sect.page=1 p.border-bottom=1.47 p.border-left=1.47 p.border-right=1.47 p.border-top=1.47 p.line=1 p.style=18
-files/odt/styles	again.p.style=3.92 again.sect.page=1 p.keepNext=2 p.outline=2 p.style=3.56 r.color=20
-files/odt/table	again.p.style=14 again.sect.page=1 cell.valign=2 cell.w=8
-files/odt/table-merged	again.p.style=16 again.sect.page=1 cell=1 cell.merge=2 cell.w=14 text=2
-files/odt/text	again.p.style=10 again.sect.page=1 text=1.03
-files/odt/text-box	again.p.style=2 again.sect.page=1 box=1 text=1.07
 files/ppt	documents=10
 files/ppt/lo-stress-shapes	sp.flipV=1 sp.geom=7.29
-files/ppt/pb-texto-2	pic=1 sp=1 sp.vert=1.5 text=16
 files/revisions	documents=64
-files/revisions/join-props-untracked	paragraphs=1.06
-files/revisions/other-del-all	paragraphs=1.31
 files/revisions/size-font	paragraphs=1.07
 files/sweep	documents=3
-files/sweep/word	html:box=100 html:numbering2/ovr-after-virtual=2 html:numbering2/ovr-parent-start=2 html:numbering2/ovr-pending-other=3 html:numbering2/ovr-start5=2 html:numbering2/skip-noref=2 html:numbering2/skip-parent=6 html:numbering2/skip-start10=2 html:wc-lists27/b27-deep-first=2 html:wc-lists27/b27-deep-first-ovr=1 md:box=100 md:nested=100 odt-docx:box=99.23 odt:box=0.9 odt:note=99.25
+files/sweep/word	html:lab/lab-mention=1 md:lab/lab-mention=1 odt:lab/lab-mention=1
 files/xls	documents=14 in-part=3
-files/xls/a-cells	c.f=8.44 values=11.67
 files/xls/b-book	values=2
-files/xls/biff5-demo	c.f=5 c.v=5 values-lost=5
-files/xls/biff5-gaps	c.fill=1.14 col=1 sheet.dh=1.03
-files/xls/c-styles	row.h=1.12
-files/xls/d-sheet	c.color=9.85 cond=12 sheet.filter2=1 sheet.split=1
-files/xls/e-charts	c=18 chart=7 chart.axes=9.15 chart.legend=26 chart.title=10.45 chart.type=15.66 draw=7 draw.at=23.86 draw.off=18.98 ser=42 ser.bubbleSize=6 ser.cat=7.11 ser.tx=8 ser.val=7.11 ser.xVal=6 ser.yVal=6 sheet.dh=2 sheet.showGridLines=2 sheet.showZeros=2
-files/xls/f-shapes	draw.at=18.86 draw.fill=106.45 draw.line=10.76 draw.lw=167.5 draw.off=19.32 row.h=1.01
-files/xls/xls1-0040	c.f=9.11 cond=2 values=21.2
-files/xls/xls1-0058	c.f=4.85 cond=4 values=11.5
-files/xls/xls1-0073	c.f=13.97 values=27.98
+files/xls/biff5-gaps	c.fill=1.14
+files/xls/xls1-0073	values=4
+playback/decks	documents=21 in-part=6
+playback/decks/pb-config	seen=1
+playback/decks/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
+playback/decks/pb-entrada	boxes=53 boxes-by=5707.72 parts=56 parts-by=23.92 still=1
+playback/decks/pb-midia	frames=1 moves=1 starts=1 starts-by=1.1
+playback/decks/pb-midia-2	film=103 film-by=317
+playback/decks/pb-saida	boxes=7 boxes-by=152.24
+playback/decks/pb-saida-2	boxes=28 boxes-by=4279.11 parts=23 parts-by=9.65
+playback/decks/pb-tempo	boxes=18 boxes-by=952.66 moves=6 parts=4 parts-by=2.38 seen=1
+playback/decks/pb-tempo-2	boxes=2 boxes-by=37.77 moves=13 parts=41 parts-by=13.16
+playback/decks/pb-texto	ink=130 ink-by=59.63
+playback/decks/pb-texto-2	ink=337 ink-by=130.41 moves=42 still=1
+playback/decks/pb-trajetorias	boxes=176 boxes-by=8110.62 parts=34 parts-by=7.5
+playback/decks/pb-trajetorias-2	boxes=374 boxes-by=10906.38 parts=38 parts-by=5.17
+playback/decks/pb-transicoes-dinamicas	seen=1
+playback/decks/pb-transicoes-variantes	seen=1
+playback/decks/pb-transicoes-variantes-3d	seen=3
+playback/decks/showcase_animado	boxes=16 boxes-by=474.6 frames=1 moves=76 parts=220 parts-by=67.71
+playback/ppt	documents=21 in-part=6
+playback/ppt/pb-config	seen=1
+playback/ppt/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=20
+playback/ppt/pb-entrada	boxes=53 boxes-by=5707.72 parts=56 parts-by=23.92 still=1
+playback/ppt/pb-midia	frames=1 moves=2 starts=1 starts-by=1.1
+playback/ppt/pb-midia-2	film=131 film-by=8788
+playback/ppt/pb-saida	boxes=7 boxes-by=152.24
+playback/ppt/pb-saida-2	boxes=28 boxes-by=4279.11 parts=23 parts-by=9.65
+playback/ppt/pb-tempo	boxes=8 boxes-by=111.2 moves=6 parts=3 parts-by=2.11 seen=1
+playback/ppt/pb-tempo-2	boxes=2 boxes-by=37.77 moves=13 parts=41 parts-by=13.16
+playback/ppt/pb-texto	ink=129 ink-by=59.32
+playback/ppt/pb-texto-2	ink=352 ink-by=137.87 moves=42 still=1
+playback/ppt/pb-trajetorias	boxes=176 boxes-by=8110.62 parts=34 parts-by=7.5
+playback/ppt/pb-trajetorias-2	boxes=374 boxes-by=10906.38 parts=38 parts-by=5.17
+playback/ppt/pb-transicoes-variantes	seen=1
+playback/probes	documents=6
+playback/probes/bg-probe	boxes=1 boxes-by=30 frames=3 parts=17 parts-by=14.26 starts=11 starts-by=21
+playback/probes/calib	frames=1 moves=3 seen=1
+playback/probes/calib-iter	frames=1
+playback/probes/media-probe	frames=1 starts=5 starts-by=4.8
+sheet/cells	documents=15 in-part=4
+sheet/cells/cell-borders	p1:edge-look=0.24 p1:edges=1.22
+sheet/cells/cell-borders-grid	p1:edge-look=0.95 p1:edges=1.03
+sheet/cells/cell-bw	p1:edge-look=5.8 p1:edges=0.01
+sheet/cells/cell-cf	p1:fills=0.28 p1:pictures=20 p1:pictures-lost=20
+sheet/cells/cell-edges	p2:edge-look=0.01 p2:edges=0.01
+sheet/cells/cell-gradient	p1:fills=0.77 p1:pictures=3 p1:pictures-lost=3
+sheet/cells/cell-rich	p1:far=0.84 p1:moved=2.24
 sheet/edit	documents=34
-sheet/edit/undo-restore	9:A9=2
 sheet/find	documents=12
-sheet/find/find-part	49:find=1
-sheet/find/find-whole	49:find=1
 sheet/open	documents=31
-sheet/open/sh1-cells-c-a-b	1:A20:text=1 1:B20:text=1
-sheet/open/sh1-cells-out-of-order	1:A20:text=1
-sheet/open/sh1-collide	1:A20:text=1
-sheet/open/sh1-collide-later	1:B20:text=1
-sheet/open/sh1-dropped-then-noref	1:A20:text=1 1:B20:text=1 1:D20:text=1
-sheet/open/sh1-earlier-row	1:A20:text=1 1:B20:text=1 1:C20:text=1
-sheet/open/sh1-noref-after-other	1:A20:text=1 1:B20:text=1 1:D20:text=1
-sheet/open/sh1-other-row	1:A20:text=1 1:B20:text=1 1:E20:text=1
-sheet/open/sh1-other-then-lower	1:B20:text=1 1:C20:text=1
-sheet/open/sh1-rows-5-3-4	1:A20:text=1 1:B20:text=1
-sheet/open/sh1-rows-5-3-6	1:A20:text=1
-sheet/open/sh1-rows-5-3-noref	1:A20:text=1 1:B20:text=1 1:D20:text=1
-sheet/open/sh1-rows-back-attrs	1:A20:text=1
-sheet/open/sh1-rows-out-of-order	1:A20:text=1
-sheet/open/sh7-dup-row-apart	1:C20:text=1
-sheet/open/sh7-dup-row-noref	1:C20:text=1
 sheet/print	documents=141 in-part=28
-sheet/print/bw-draft	p1:edges=32.1 p1:fills=0.45 p1:look=3
-sheet/print/cal-aptosn	p1:edge-look=32.04 p1:edges=9.22 p2:edge-look=23.01 p2:edges=4.94 p3:edge-look=31.16 p4:edge-look=22.14 p5:edge-look=30.09 p6:edge-look=21.06 p7:edge-look=27.69
-sheet/print/cal-arial10	p1:edge-look=30.83 p1:edges=8.79 p2:edge-look=22.28 p2:edges=4.71 p3:edge-look=29.97 p4:edge-look=21.42 p5:edge-look=28.92 p6:edge-look=20.37 p7:edge-look=26.58
-sheet/print/cal-calibri	p1:edge-look=31.13 p1:edges=8.78 p2:edge-look=22.54 p2:edges=4.71 p3:edge-look=30.26 p4:edge-look=21.67 p5:edge-look=29.19 p6:edge-look=20.6 p7:edge-look=26.79
-sheet/print/cal-calibri16	p10:edge-look=18.72 p11:edge-look=30.84 p1:edge-look=31.72 p1:edges=8.86 p1:far=0.83 p1:moved=0.83 p2:edge-look=22.88 p2:edges=4.75 p3:edge-look=30.91 p4:edge-look=22.07 p5:edge-look=28.57 p6:edge-look=19.73 p7:edge-look=25.1 p8:edge-look=16.26 p9:edge-look=27.56
-sheet/print/cal-liberation	p1:edge-look=29.9 p1:edges=8.63 p2:edge-look=21.47 p2:edges=4.63 p3:edge-look=28.67 p4:edge-look=20.24 p5:edge-look=27.2 p6:edge-look=18.77 p7:edge-look=24.71 p8:edge-look=16.28 p9:edge-look=27.22
-sheet/print/center	p1:edge-look=8.39
-sheet/print/colwidth-default	p1:edge-look=16.41 p2:edge-look=16.41 p3:edge-look=9.02
-sheet/print/dr-area	p1:edge-look=13.27
-sheet/print/dr-areas2	p1:edge-look=6.78 p2:edge-look=11.03
-sheet/print/dr-break-col	p1:drawing-far=1.58 p1:drawing-moved=6.78 p1:drawing-parts=10.28 p1:drawing-parts-lost=1 p1:drawing-stroke=5.25 p1:edge-look=29.09 p2:drawing-far=4.3 p2:drawing-lost=1 p2:drawing-moved=8.74 p2:drawing-parts=63.84 p2:drawing-parts-lost=1 p2:drawing-stroke=12.25 p2:edge-look=29.09 p3:edge-look=19.06
-sheet/print/dr-break-man	p1:edge-look=13.86 p2:edge-look=13.86 p3:edge-look=16.72 p4:edge-look=16.72
-sheet/print/dr-break-row	p1:drawing-extra=3 p1:drawing-far=4.32 p1:drawing-moved=13.25 p1:drawing-parts=2.77 p1:drawing-parts-lost=1 p1:drawing-stroke=1.75 p1:edge-look=33.13 p2:drawing-extra=2 p2:drawing-far=1.93 p2:drawing-moved=6.74 p2:drawing-stroke=0.25 p2:edge-look=33.13 p3:edge-look=16.99 p4:edge-look=21.66 p5:edge-look=21.66 p6:edge-look=5.52
-sheet/print/dr-center-head	p1:edge-look=19.05 p1:edges=7.07
-sheet/print/dr-chart-area	p1:drawing-far=4.19 p1:drawing-moved=10.73 p1:drawing-parts=7.6 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p1:edge-look=23.04 p2:drawing-parts=7.43 p2:drawing-parts-lost=1 p2:drawing-stroke=3.25 p2:edge-look=15.87
-sheet/print/dr-chart-bar	p1:drawing-far=4.56 p1:drawing-moved=69.4 p1:drawing-parts=12.05 p1:drawing-parts-lost=1 p1:drawing-stroke=2.75 p1:edge-look=23.04 p2:drawing-far=4.17 p2:drawing-lost=1 p2:drawing-moved=14.92 p2:drawing-parts=5.46 p2:drawing-stroke=1.75 p2:edge-look=15.87
-sheet/print/dr-chart-col	p1:drawing-far=4.19 p1:drawing-moved=10.73 p1:drawing-parts=6.47 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p1:edge-look=23.04 p2:drawing-parts=7.43 p2:drawing-parts-lost=1 p2:drawing-stroke=3.25 p2:edge-look=15.87
-sheet/print/dr-chart-doughnut	p1:drawing-far=4.19 p1:drawing-moved=4.19 p1:drawing-parts=11.5 p1:drawing-stroke=0.25 p1:edge-look=23.04 p2:drawing-parts=2.21 p2:drawing-stroke=0.25 p2:edge-look=15.87
-sheet/print/dr-chart-line	p1:drawing-far=5.29 p1:drawing-lost=1 p1:drawing-moved=17.99 p1:drawing-parts=34.73 p1:drawing-parts-lost=1 p1:drawing-stroke=9.25 p1:edge-look=23.04 p2:drawing-far=0.91 p2:drawing-lost=1 p2:drawing-moved=0.91 p2:drawing-parts=23.07 p2:drawing-parts-lost=1 p2:drawing-stroke=8.25 p2:edge-look=15.87
-sheet/print/dr-chart-one	p1:drawing-far=3.79 p1:drawing-moved=10.14 p1:drawing-parts=5.72 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p1:edge-look=25.06 p2:edge-look=13.59
-sheet/print/dr-chart-pie	p1:drawing-far=31.29 p1:drawing-moved=114.64 p1:drawing-parts=8.34 p1:drawing-stroke=0.25 p1:edge-look=23.04 p2:drawing-far=24.14 p2:drawing-lost=2 p2:drawing-moved=21.36 p2:drawing-parts=1.2 p2:drawing-stroke=0.25 p2:edge-look=15.87
-sheet/print/dr-chart-scatter	p1:drawing-far=9.47 p1:drawing-moved=21.99 p1:drawing-parts=165.27 p1:drawing-stroke=10.25 p1:edge-look=23.04 p2:drawing-far=14.05 p2:drawing-lost=1 p2:drawing-moved=17.92 p2:drawing-parts=287.98 p2:drawing-parts-lost=6 p2:drawing-stroke=8.25 p2:edge-look=15.87
-sheet/print/dr-chart-stacked	p1:drawing-far=4.19 p1:drawing-lost=1 p1:drawing-moved=18.79 p1:drawing-parts=6.16 p1:drawing-parts-lost=1 p1:drawing-stroke=5.75 p1:edge-look=23.04 p2:drawing-far=0.91 p2:drawing-moved=2.48 p2:drawing-parts=7.2 p2:drawing-parts-lost=1 p2:drawing-stroke=5.25 p2:edge-look=15.87
+sheet/print/cal-calibri16	p1:far=0.83 p1:moved=0.83
+sheet/print/dr-break-col	p1:drawing-far=1.58 p1:drawing-moved=6.78 p1:drawing-parts=10.28 p1:drawing-parts-lost=1 p1:drawing-stroke=5.25 p2:drawing-far=4.3 p2:drawing-lost=1 p2:drawing-moved=8.74 p2:drawing-parts=63.84 p2:drawing-parts-lost=1 p2:drawing-stroke=12.25
+sheet/print/dr-break-row	p1:drawing-extra=3 p1:drawing-far=4.32 p1:drawing-moved=13.25 p1:drawing-parts=2.77 p1:drawing-parts-lost=1 p1:drawing-stroke=1.75 p2:drawing-extra=2 p2:drawing-far=1.93 p2:drawing-moved=6.74 p2:drawing-stroke=0.25
+sheet/print/dr-chart-area	p1:drawing-far=4.19 p1:drawing-moved=10.73 p1:drawing-parts=7.6 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p2:drawing-parts=7.43 p2:drawing-parts-lost=1 p2:drawing-stroke=3.25
+sheet/print/dr-chart-bar	p1:drawing-far=4.56 p1:drawing-moved=69.4 p1:drawing-parts=12.05 p1:drawing-parts-lost=1 p1:drawing-stroke=2.75 p2:drawing-far=4.17 p2:drawing-lost=1 p2:drawing-moved=14.92 p2:drawing-parts=5.46 p2:drawing-stroke=1.75
+sheet/print/dr-chart-col	p1:drawing-far=4.19 p1:drawing-moved=10.73 p1:drawing-parts=6.47 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p2:drawing-parts=7.43 p2:drawing-parts-lost=1 p2:drawing-stroke=3.25
+sheet/print/dr-chart-doughnut	p1:drawing-far=4.19 p1:drawing-moved=4.19 p1:drawing-parts=11.5 p1:drawing-stroke=0.25 p2:drawing-parts=2.21 p2:drawing-stroke=0.25
+sheet/print/dr-chart-line	p1:drawing-far=5.29 p1:drawing-lost=1 p1:drawing-moved=17.99 p1:drawing-parts=34.73 p1:drawing-parts-lost=1 p1:drawing-stroke=9.25 p2:drawing-far=0.91 p2:drawing-lost=1 p2:drawing-moved=0.91 p2:drawing-parts=23.07 p2:drawing-parts-lost=1 p2:drawing-stroke=8.25
+sheet/print/dr-chart-one	p1:drawing-far=3.79 p1:drawing-moved=10.14 p1:drawing-parts=5.72 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75
+sheet/print/dr-chart-pie	p1:drawing-far=31.29 p1:drawing-moved=114.64 p1:drawing-parts=8.34 p1:drawing-stroke=0.25 p2:drawing-far=24.14 p2:drawing-lost=2 p2:drawing-moved=21.36 p2:drawing-parts=1.2 p2:drawing-stroke=0.25
+sheet/print/dr-chart-scatter	p1:drawing-far=9.47 p1:drawing-moved=21.99 p1:drawing-parts=165.27 p1:drawing-stroke=10.25 p2:drawing-far=14.05 p2:drawing-lost=1 p2:drawing-moved=17.92 p2:drawing-parts=287.98 p2:drawing-parts-lost=6 p2:drawing-stroke=8.25
+sheet/print/dr-chart-stacked	p1:drawing-far=4.19 p1:drawing-lost=1 p1:drawing-moved=18.79 p1:drawing-parts=6.16 p1:drawing-parts-lost=1 p1:drawing-stroke=5.75 p2:drawing-far=0.91 p2:drawing-moved=2.48 p2:drawing-parts=7.2 p2:drawing-parts-lost=1 p2:drawing-stroke=5.25
 sheet/print/dr-chartsheet	p2:drawing-far=4.48 p2:drawing-moved=9.37 p2:drawing-parts=24.65 p2:drawing-parts-lost=1 p2:drawing-stroke=3.75
 sheet/print/dr-chartsheet-default	p2:drawing-far=2.55 p2:drawing-moved=11.97 p2:drawing-parts=89.41 p2:drawing-parts-lost=1 p2:drawing-stroke=14.25
 sheet/print/dr-chartsheet-p	p2:drawing-extra=1 p2:drawing-far=88.51 p2:drawing-moved=153.87 p2:drawing-parts=90.91 p2:drawing-stroke=0.25
-sheet/print/dr-crop-rot	p1:drawing-parts=1.54 p1:edge-look=29.09 p1:pictures=2 p1:pictures-by=16 p2:drawing-parts=1.54 p2:edge-look=17.63
-sheet/print/dr-draft	p1:edges=344.94 p2:edges=45.5
-sheet/print/dr-fit	p1:drawing-far=13.45 p1:drawing-moved=72.03 p1:drawing-parts=3.28 p1:drawing-stroke=0.75 p1:edge-look=28.58
-sheet/print/dr-formats	p1:drawing-parts-lost=2 p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-group-cxn	p1:drawing-parts=3.58 p1:drawing-parts-lost=6 p1:drawing-stroke=0.25 p1:edge-look=27.08 p2:edge-look=15.61
-sheet/print/dr-hf-text-image	p1:far=59.18 p1:moved=51.57 p1:pictures=4 p1:pictures-by=9.12
-sheet/print/dr-hidden	p1:edge-look=26.05
-sheet/print/dr-land	p1:drawing-far=4.53 p1:drawing-moved=79.92 p1:drawing-parts=14.66 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75 p1:edge-look=29.36
-sheet/print/dr-noprint	p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-one-scale	p1:edge-look=18.39
+sheet/print/dr-crop-rot	p1:drawing-parts=1.54 p1:pictures=2 p1:pictures-by=16 p2:drawing-parts=1.54
+sheet/print/dr-fit	p1:drawing-far=13.45 p1:drawing-moved=72.03 p1:drawing-parts=3.28 p1:drawing-stroke=0.75
+sheet/print/dr-formats	p1:drawing-parts-lost=2
+sheet/print/dr-group-cxn	p1:drawing-parts=3.58 p1:drawing-parts-lost=6 p1:drawing-stroke=0.25
+sheet/print/dr-land	p1:drawing-far=4.53 p1:drawing-moved=79.92 p1:drawing-parts=14.66 p1:drawing-parts-lost=1 p1:drawing-stroke=3.75
 sheet/print/dr-outside-chart	p4:drawing-far=4.22 p4:drawing-moved=10.73 p4:drawing-parts=8.88 p4:drawing-parts-lost=1 p4:drawing-stroke=3.75 p6:drawing-lost=1 p6:drawing-parts=6.4 p6:drawing-parts-lost=1 p6:drawing-stroke=3.25
-sheet/print/dr-pic-abs	p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-pic-offsets	p1:edge-look=29.09 p1:pictures=4 p1:pictures-by=38.18 p2:edge-look=17.63
-sheet/print/dr-pic-one	p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-pic-two	p1:edge-look=29.09 p2:edge-look=17.63
-sheet/print/dr-rich	p1:edge-look=8.8 p1:edges=99.51 p1:extra=4 p1:far=16.63 p1:lost=10 p1:moved=232.47 p2:edge-look=6.45 p2:edges=50.3 p2:extra=1 p2:far=16.58 p2:lost=2 p2:moved=116.06
-sheet/print/dr-scale150	p1:edge-look=32.98 p2:edge-look=32.98 p3:edge-look=21.45 p4:drawing-far=6.4 p4:drawing-font=0.71 p4:drawing-moved=15.84 p4:drawing-parts=14.44 p4:drawing-parts-lost=1 p4:drawing-stroke=2.63 p4:edge-look=32.98 p5:edge-look=32.98 p6:edge-look=21.45 p7:drawing-font=0.17 p7:edge-look=24.38 p8:edge-look=24.38 p9:edge-look=12.85
-sheet/print/dr-scale50	p1:drawing-far=2.11 p1:drawing-moved=2.11 p1:drawing-parts=4 p1:drawing-parts-lost=1 p1:drawing-stroke=5.87 p1:edge-look=26.36
-sheet/print/dr-shapes	p1:drawing-stroke=2.5 p1:edge-look=27.08 p1:pictures=2 p1:pictures-lost=2 p2:edge-look=15.61 p2:pictures=1 p2:pictures-lost=1
-sheet/print/dr-titlecols	p1:edge-look=25.06 p2:drawing-far=4.18 p2:drawing-moved=11.08 p2:drawing-parts=5.34 p2:drawing-parts-lost=1 p2:drawing-stroke=3.75 p2:edge-look=25.06 p3:drawing-parts=1.2 p3:drawing-stroke=0.25 p3:edge-look=25.06 p4:edge-look=16.46
-sheet/print/dr-titles	p1:edge-look=33.13 p2:edge-look=33.13 p3:edge-look=22.64 p4:edge-look=21.66 p5:edge-look=21.66 p6:edge-look=11.17
-sheet/print/dr-widths	p1:edge-look=22.69 p1:edges=0.18 p1:lost=6 p2:edge-look=23.74
-sheet/print/fonts	p1:edge-look=15.08 p1:edges=3.34 p1:far=1.83 p1:moved=2.53 p2:edge-look=8.76 p2:far=1.58 p2:moved=1.58
-sheet/print/fonts-cal	p1:edge-look=14.9 p1:edges=3.31 p2:edge-look=8.62
-sheet/print/grid-head	p10:edge-look=39.24 p10:edges=12.5 p11:edge-look=39.24 p11:edges=12.5 p12:edge-look=27.51 p12:edges=9.07 p1:edge-look=49.04 p1:edges=16.8 p2:edge-look=49.04 p2:edges=16.8 p3:edge-look=37.31 p3:edges=13.37 p4:edge-look=49.04 p4:edges=16.8 p5:edge-look=49.04 p5:edges=16.8 p6:edge-look=37.31 p6:edges=13.37 p7:edge-look=49.04 p7:edges=16.8 p8:edge-look=49.04 p8:edges=16.8 p9:edge-look=37.31 p9:edges=13.37
-sheet/print/gridlines	p1:edge-look=33.13 p2:edge-look=21.03 p3:edge-look=24.53 p4:edge-look=12.42
-sheet/print/headings	p1:edge-look=33.65 p1:edges=32.18 p2:edge-look=22.35 p2:edges=18.52 p3:edge-look=25.05 p3:edges=26.68 p4:edge-look=13.75 p4:edges=13.03
+sheet/print/dr-pic-offsets	p1:pictures=4 p1:pictures-by=38.18
+sheet/print/dr-rich	p1:far=2.18 p1:moved=8.3
+sheet/print/dr-scale150	p4:drawing-far=6.4 p4:drawing-font=0.71 p4:drawing-moved=15.84 p4:drawing-parts=14.44 p4:drawing-parts-lost=1 p4:drawing-stroke=2.63 p7:drawing-font=0.17
+sheet/print/dr-scale50	p1:drawing-far=2.11 p1:drawing-moved=2.11 p1:drawing-parts=4 p1:drawing-parts-lost=1 p1:drawing-stroke=5.87
+sheet/print/dr-shapes	p1:drawing-stroke=2.5 p1:pictures=2 p1:pictures-lost=2 p2:pictures=1 p2:pictures-lost=1
+sheet/print/dr-titlecols	p2:drawing-far=4.18 p2:drawing-moved=11.08 p2:drawing-parts=5.34 p2:drawing-parts-lost=1 p2:drawing-stroke=3.75 p3:drawing-parts=1.2 p3:drawing-stroke=0.25
+sheet/print/fonts	p1:edges=0.01 p1:far=1.83 p1:moved=2.53 p2:far=1.58 p2:moved=1.58
+sheet/print/fonts-cal	p1:edges=0.01
 sheet/print/hf-codes	p1:far=0.74 p1:moved=1.46 p2:far=0.74 p2:moved=1.46
 sheet/print/hf-styles	p1:extra=1 p1:far=0.83 p1:lost=1 p1:moved=0.83
-sheet/print/hidden	p1:edge-look=33.13 p2:edge-look=19.41 p3:edge-look=23.09 p4:edge-look=9.38
-sheet/print/letter-land	p1:edge-look=29.45 p2:edge-look=29.45 p3:edge-look=17.18
-sheet/print/margins	p1:edge-look=31.51 p2:edge-look=22.64 p3:edge-look=22.91 p4:edge-look=14.04
-sheet/print/merge-break	p1:edge-look=33.13 p1:edges=16.8 p2:edge-look=33.13 p2:edges=14.52 p3:edge-look=24.53 p3:edges=2.87 p4:edge-look=24.53
-sheet/print/nf-aptos-11	p1:edge-look=31.49 p2:edge-look=16.24
-sheet/print/nf-aptosnarrow-10	p1:edge-look=29.73 p2:edge-look=12.71
-sheet/print/nf-aptosnarrow-12	p1:edge-look=31.71 p2:edge-look=18.92
-sheet/print/nf-arial-11	p1:edge-look=31.76 p2:edge-look=14.28
-sheet/print/nf-arial-12	p1:edge-look=32.8 p2:edge-look=17.22
-sheet/print/nf-arial-8	p1:edge-look=25.53
-sheet/print/nf-calibri-10	p1:edge-look=29.96 p2:edge-look=11.07
-sheet/print/nf-calibri-12	p1:edge-look=31.55 p2:edge-look=17.68
-sheet/print/nf-calibri-14	p1:edge-look=33.35 p2:edge-look=23.35
-sheet/print/nf-calibri-20	p1:edge-look=22.43 p2:edge-look=22.43 p3:edge-look=5.47 p4:edge-look=23.67 p4:edges=35.29 p5:edge-look=23.67 p5:edges=35.29 p6:edge-look=15.19 p6:edges=5.2 p7:edge-look=22.43
-sheet/print/nf-calibri-8	p1:edge-look=25.84
-sheet/print/nf-calibri-9	p1:edge-look=28.56
-sheet/print/nf-cambria-11	p1:edge-look=31.94 p2:edge-look=14.3
-sheet/print/nf-couriernew-10	p1:edge-look=30.59
-sheet/print/nf-liberationsans-10	p1:edge-look=30.64 p2:edge-look=11.22
-sheet/print/nf-segoeui-9	p1:edge-look=29.35 p2:edge-look=11.87
-sheet/print/nf-tahoma-10	p1:edge-look=30.46 p2:edge-look=11.74
-sheet/print/nf-timesnewroman-11	p1:edge-look=30.64 p2:edge-look=13.62
-sheet/print/nf-timesnewroman-12	p1:edge-look=31.55 p2:edge-look=16.43
-sheet/print/nf-verdana-10	p1:edge-look=32.23 p2:edge-look=13.51
-sheet/print/numbers-hash	p1:extra=1 p1:far=0.6 p1:lost=1 p1:moved=0.6
 sheet/print/overflow	p1:far=9.84 p1:moved=13.66 p2:far=9.43 p2:moved=12.97
 sheet/print/papers	p1:far=46.08 p1:moved=26.02
-sheet/print/rowheight-default	p1:edge-look=24.21 p2:edge-look=22.07
 sheet/print/s-demo	p1:far=0.66 p1:moved=0.66
-sheet/print/s-gaps-smoke	p1:edges=0.41 p1:extra=1 p1:far=8.92 p1:fills=0.92 p1:lost=3 p1:moved=43.41
-sheet/print/s-showcase	p10:edges=18.79 p10:fills=0.8 p10:look=6 p11:drawing-far=4.72 p11:drawing-moved=44.19 p11:drawing-parts=55.07 p11:drawing-parts-lost=3 p12:drawing-far=5.55 p12:drawing-moved=28.07 p12:drawing-parts=163.03 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edge-look=7.69 p1:edges=0.01 p2:far=28.97 p2:moved=38.92 p3:far=5.86 p3:moved=22.13 p4:edge-look=0.7 p4:far=2.69 p4:moved=4.74 p5:edges=34.98 p5:far=2.98 p5:moved=30.24 p7:far=1.31 p7:moved=1.31 p8:fills=2.11
-sheet/print/s-smoke	p1:far=0.93 p1:moved=2.78
-sheet/print/scale10	p1:edge-look=8.84
-sheet/print/scale150	p10:edge-look=32.98 p11:edge-look=32.98 p12:edge-look=31.77 p13:edge-look=32.98 p14:edge-look=32.98 p15:edge-look=32.98 p16:edge-look=31.77 p17:edge-look=22.23 p18:edge-look=22.23 p19:edge-look=22.23 p1:edge-look=32.98 p20:edge-look=21.01 p2:edge-look=32.98 p3:edge-look=32.98 p4:edge-look=31.77 p5:edge-look=32.98 p6:edge-look=32.98 p7:edge-look=32.98 p8:edge-look=31.77 p9:edge-look=32.98
-sheet/print/scale400	p100:edge-look=30.89 p101:edge-look=30.89 p102:edge-look=30.89 p103:edge-look=30.89 p104:edge-look=30.89 p105:edge-look=30.89 p106:edge-look=30.89 p107:edge-look=30.89 p108:edge-look=30.89 p109:edge-look=30.89 p10:edge-look=30.89 p110:edge-look=27.66 p111:edge-look=30.89 p112:edge-look=30.89 p113:edge-look=30.89 p114:edge-look=30.89 p115:edge-look=30.89 p116:edge-look=30.89 p117:edge-look=30.89 p118:edge-look=30.89 p119:edge-look=30.89 p11:edge-look=27.66 p120:edge-look=30.89 p121:edge-look=27.66 p122:edge-look=30.89 p123:edge-look=30.89 p124:edge-look=30.89 p125:edge-look=30.89 p126:edge-look=30.89 p127:edge-look=30.89 p128:edge-look=30.89 p129:edge-look=30.89 p12:edge-look=30.89 p130:edge-look=30.89 p131:edge-look=30.89 p132:edge-look=27.66 p133:edge-look=25.15 p134:edge-look=25.15 p135:edge-look=25.15 p136:edge-look=25.15 p137:edge-look=25.15 p138:edge-look=25.15 p139:edge-look=25.15 p13:edge-look=30.89 p140:edge-look=25.15 p141:edge-look=25.15 p142:edge-look=25.15 p143:edge-look=21.92 p14:edge-look=30.89 p15:edge-look=30.89 p16:edge-look=30.89 p17:edge-look=30.89 p18:edge-look=30.89 p19:edge-look=30.89 p1:edge-look=30.89 p20:edge-look=30.89 p21:edge-look=30.89 p22:edge-look=27.66 p23:edge-look=30.89 p24:edge-look=30.89 p25:edge-look=30.89 p26:edge-look=30.89 p27:edge-look=30.89 p28:edge-look=30.89 p29:edge-look=30.89 p2:edge-look=30.89 p30:edge-look=30.89 p31:edge-look=30.89 p32:edge-look=30.89 p33:edge-look=27.66 p34:edge-look=30.89 p35:edge-look=30.89 p36:edge-look=30.89 p37:edge-look=30.89 p38:edge-look=30.89 p39:edge-look=30.89 p3:edge-look=30.89 p40:edge-look=30.89 p41:edge-look=30.89 p42:edge-look=30.89 p43:edge-look=30.89 p44:edge-look=27.66 p45:edge-look=30.89 p46:edge-look=30.89 p47:edge-look=30.89 p48:edge-look=30.89 p49:edge-look=30.89 p4:edge-look=30.89 p50:edge-look=30.89 p51:edge-look=30.89 p52:edge-look=30.89 p53:edge-look=30.89 p54:edge-look=30.89 p55:edge-look=27.66 p56:edge-look=30.89 p57:edge-look=30.89 p58:edge-look=30.89 p59:edge-look=30.89 p5:edge-look=30.89 p60:edge-look=30.89 p61:edge-look=30.89 p62:edge-look=30.89 p63:edge-look=30.89 p64:edge-look=30.89 p65:edge-look=30.89 p66:edge-look=27.66 p67:edge-look=30.89 p68:edge-look=30.89 p69:edge-look=30.89 p6:edge-look=30.89 p70:edge-look=30.89 p71:edge-look=30.89 p72:edge-look=30.89 p73:edge-look=30.89 p74:edge-look=30.89 p75:edge-look=30.89 p76:edge-look=30.89 p77:edge-look=27.66 p78:edge-look=30.89 p79:edge-look=30.89 p7:edge-look=30.89 p80:edge-look=30.89 p81:edge-look=30.89 p82:edge-look=30.89 p83:edge-look=30.89 p84:edge-look=30.89 p85:edge-look=30.89 p86:edge-look=30.89 p87:edge-look=30.89 p88:edge-look=27.66 p89:edge-look=30.89 p8:edge-look=30.89 p90:edge-look=30.89 p91:edge-look=30.89 p92:edge-look=30.89 p93:edge-look=30.89 p94:edge-look=30.89 p95:edge-look=30.89 p96:edge-look=30.89 p97:edge-look=30.89 p98:edge-look=30.89 p99:edge-look=27.66 p9:edge-look=30.89
-sheet/print/scale50	p1:edge-look=34.01 p2:edge-look=19.78 p3:edge-look=24.69 p4:edge-look=10.46
-sheet/print/scale75	p1:edge-look=33.3 p2:edge-look=32.09 p3:edge-look=33.3 p4:edge-look=32.09 p5:edge-look=21.46 p6:edge-look=20.24
-sheet/print/widths	p1:edge-look=32.81 p2:edge-look=16.67 p3:edge-look=29.66 p4:edge-look=13.51
+sheet/print/s-showcase	p11:drawing-far=4.72 p11:drawing-moved=44.19 p11:drawing-parts=55.07 p11:drawing-parts-lost=3 p12:drawing-far=5.55 p12:drawing-moved=28.07 p12:drawing-parts=163.03 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edge-look=7.69 p1:edges=0.01 p2:far=0.74 p2:moved=0.74 p3:far=5.86 p3:moved=22.13 p4:edge-look=0.7 p4:far=2.69 p4:moved=4.74 p5:edges=0.04 p5:far=1.13 p5:moved=1.13
 sheet/text	documents=4
-sheet/text/right-to-left	1!C10:moved=20.9 1!C11:moved=20.86 1!C12:moved=20.9 2!C10:moved=19.99 2!C11:moved=21.74 2!C12:moved=19.99
 sheet/values	documents=12 in-part=2
-sheet/values/a-cells	Valores!H11=1 Valores!H21=16 Valores!Q1=16 Valores!Q2=16 Valores!R1=16 Valores!R2=16 Valores!S1=16
+sheet/values/a-cells	Valores!H11=1
 sheet/values/b-book	D1904!B1:circular=1 D1904!B2:circular=1
-sheet/values/biff5-demo	1:D2:formula=6 1:D6:formula=11
-sheet/values/xls1-0040	Plan1!E16=16 Plan1!E3=16 Plan1!E31=2 Plan1!E40=2 Plan1!E46=16 Plan1!E64=2 Plan1!F15=16 Plan1!F21=16 Plan1!F31=2 Plan1!F32=16 Plan1!F46=16 Plan1!P2=16 Plan1!P3=16
-sheet/values/xls1-0058	Plan1!E17=16 Plan1!F5=16 Plan1!F8=16 Plan1!F9=16 Plan1!P2=16 Plan1!P3=16
-sheet/values/xls1-0073	Plan1!E13=16 Plan1!E34=16 Plan1!E45=16 Plan1!F23=16 Plan1!F24=16 Plan1!F28=16 Plan1!F4=16 Plan1!F9=16 Plan1!G2=16 Plan1!G25=16 Plan1!G28=16 Plan1!G38=16 Plan1!G44=16 Plan1!Q2=16 Plan1!Q3=16
+sheet/values/xls1-0073	Plan1!E45=16 Plan1!G44=16
 slides/b1a	documents=38 in-part=36
 slides/b1a/0003	boxes=53 boxes-extra=6 boxes-far=239.36 boxes-moved=8 boxes-moved-by=56.79 chars=3 colours=15 colours-by=1499 dx=61.03 dy=36.57 edits=53 extra=10 lines=7 links=2 links-moved=12 links-moved-by=502.8 moved=17 moved-by=185.78 paint=5 paint-by=736 pictures=1 pictures-by=89.33 shapes=3 shapes-by=528 sizes=2 sizes-by=36.21 stroke=2 stroke-by=1.9 width=3 width-by=9.88
 slides/b1a/0010	boxes=403 boxes-extra=318 boxes-far=7880.17 boxes-moved=7 boxes-moved-by=21.52 chars=8 colours=14 colours-by=126 dx=69.24 dy=6.26 edits=10 extra=5 lines=4 links=10 links-moved=6 links-moved-by=166.46 moved=14 moved-by=66.26 paint=134 paint-by=23673 shapes=52 shapes-by=5012 stroke=33 stroke-by=6.21 width=7 width-by=92.71
@@ -398,7 +248,7 @@ slides/b1a/0050	back=1 back-by=17 boxes=91 boxes-extra=16 boxes-far=342.09 boxes
 slides/b1a/0055	back=1 back-by=227 boxes=77 boxes-extra=14 boxes-far=494.7 chars=32 dx=329.02 dy=88.91 edits=142 extra=14 lines=28 links=17 links-moved=4 links-moved-by=147.72 moved=10 moved-by=249.06 paint=2 paint-by=314 pictures=9 pictures-by=81.33 sizes=4 sizes-by=26.97 width=2 width-by=4
 slides/b1a/0057	boxes=403 boxes-extra=69 boxes-far=2243.33 boxes-moved=9 boxes-moved-by=77.94 chars=88 colours=58 colours-by=10762 dx=163.37 dy=333.53 edits=166 extra=44 lines=44 links=5 links-moved=8 links-moved-by=211.67 moved=61 moved-by=1442.61 paint=39 paint-by=5671 pictures=3 pictures-by=40 shapes=10 shapes-by=403 sizes=8 sizes-by=99.21 stroke=6 stroke-by=3.6 style=1 width=12 width-by=73.24
 slides/b1a/0061	boxes=230 boxes-extra=41 boxes-far=1159.76 boxes-moved=5 boxes-moved-by=36.19 chars=27 dx=61.13 dy=7.65 edits=53 extra=31 lines=15 links=16 links-moved=18 links-moved-by=959.47 moved=19 moved-by=248.98 paint=40 paint-by=6244 pictures=4 pictures-by=63.92 shapes=3 shapes-by=449 sizes=1 sizes-by=20.02 stroke=12 stroke-by=14.94 width=8 width-by=34.36
-slides/b1a/0067	back=3 back-by=117 boxes=466 boxes-extra=181 boxes-far=4990.46 boxes-moved=25 boxes-moved-by=143.67 chars=162 colours=66 colours-by=6851 dx=81.12 dy=418.3 edits=296 extra=115 lines=28 links-moved=18 links-moved-by=737.49 moved=84 moved-by=1616.34 paint=82 paint-by=10869.3 pictures=37 pictures-by=526 shapes=67 shapes-by=4434 sizes=10 sizes-by=26.21 stroke=57 stroke-by=63.97 style=2 width=9 width-by=69.7
+slides/b1a/0067	back=3 back-by=117 boxes=466 boxes-extra=181 boxes-far=4990.46 boxes-moved=24 boxes-moved-by=121.68 chars=162 colours=66 colours-by=6851 dx=81.12 dy=418.3 edits=296 extra=115 lines=28 links-moved=18 links-moved-by=737.49 moved=84 moved-by=1616.34 paint=82 paint-by=10869.3 pictures=37 pictures-by=526 shapes=67 shapes-by=4434 sizes=10 sizes-by=26.21 stroke=57 stroke-by=63.97 style=2 width=9 width-by=69.7
 slides/b1a/0068	boxes=48 boxes-extra=11 boxes-far=117.82 boxes-moved=8 boxes-moved-by=15.79 chars=44 colours=1 colours-by=38 dx=258.94 dy=167.73 edits=58 extra=13 lines=25 moved=25 moved-by=564.88 paint=1 paint-by=29 pictures=2 pictures-by=66.08 shapes=1 shapes-by=54 sizes=8 sizes-by=60.48 style=1 width=3 width-by=15.62
 slides/b1a/0069	boxes=33 boxes-extra=2 boxes-far=62.12 boxes-moved=4 boxes-moved-by=22.85 chars=10 dx=795.93 dy=5.42 edits=32 extra=14 lines=3 links=5 links-moved=1 links-moved-by=32.38 moved=7 moved-by=144.25 paint=5 paint-by=538 pictures=2 pictures-by=25.92 shapes=1 shapes-by=82 sizes=1 sizes-by=1.96 stroke=3 stroke-by=1.86
 slides/b1a/0085	boxes=23 boxes-extra=12 boxes-far=382.21 boxes-moved=8 boxes-moved-by=41.21 chars=24 colours=26 colours-by=1757 dx=38.19 dy=53.44 edits=74 extra=23 lines=22 links=2 links-moved=11 links-moved-by=424.41 moved=16 moved-by=333.75 paint=3 paint-by=362 pictures=2 pictures-by=61.67 shapes=1 shapes-by=112 width=2 width-by=4.58
@@ -425,7 +275,7 @@ slides/b1a/0192	boxes=18 boxes-extra=8 boxes-far=223.06 boxes-moved=59 boxes-mov
 slides/b1a/0193	boxes=7 boxes-extra=5 boxes-far=105.16 boxes-moved=3 boxes-moved-by=21.77 links=1 paint=1 paint-by=234 pictures=1 pictures-by=4.92 stroke=1 stroke-by=1.02 style=2 width=1 width-by=3.06
 slides/b1a/0195	boxes=42 boxes-extra=11 boxes-far=339.93 boxes-moved=9 boxes-moved-by=51.06 chars=77 dx=85.67 dy=30.21 edits=105 extra=17 lines=30 moved=20 moved-by=237.73 paint=13 paint-by=1463.9 pictures=6 pictures-by=170.92 shapes=7 shapes-by=545 sizes=3 sizes-by=13.2 stroke=5 stroke-by=2.04 style=1 width=2 width-by=16.52
 slides/b1a/0197	boxes=181 boxes-extra=95 boxes-far=3003.51 boxes-moved=12 boxes-moved-by=46.65 chars=28 colours=22 colours-by=5555 dx=213.92 dy=282.27 edits=82 emoji=1 extra=22 lines=13 links=26 links-moved=16 links-moved-by=901.39 moved=25 moved-by=533.07 paint=78 paint-by=13031 pictures=3 pictures-by=19.5 shapes=4 shapes-by=377 sizes=12 sizes-by=68.38 stroke=9 stroke-by=5.26 style=4 width=9 width-by=63.51
-slides/b1a/0199	boxes=135 boxes-extra=219 boxes-far=3409.8 boxes-moved=22 boxes-moved-by=155.69 chars=56 colours=55 colours-by=4723 dx=200.28 dy=406.51 edits=110 extra=27 lines=11 moved=56 moved-by=857.83 paint=50 paint-by=8895.5 pictures=12 pictures-by=362.17 shapes=43 shapes-by=4094 sizes=2 sizes-by=32.08 stroke=3 stroke-by=1.5 style=1 width=7 width-by=49.26
+slides/b1a/0199	boxes=134 boxes-extra=218 boxes-far=3382.37 boxes-moved=22 boxes-moved-by=155.69 chars=56 colours=55 colours-by=4723 dx=200.28 dy=406.51 edits=110 extra=27 lines=11 moved=56 moved-by=857.83 paint=50 paint-by=8895.5 pictures=12 pictures-by=362.17 shapes=42 shapes-by=4078 sizes=2 sizes-by=32.08 stroke=3 stroke-by=1.5 style=1 width=7 width-by=49.26
 slides/b3a	documents=24 in-part=24
 slides/b3a/0000	boxes=77 boxes-extra=167 boxes-far=1906.79 boxes-moved=32 boxes-moved-by=324.98 chars=503 colours=105 colours-by=23988 dx=729.22 dy=440.18 edits=4031 emoji=64 extra=288 lines=415 links=101 links-moved=181 links-moved-by=4411.3 moved=336 moved-by=7422.77 paint=8 paint-by=1819 pictures=1 pictures-by=4.83 sizes=112 sizes-by=817.19 style=79 width=69 width-by=526.95
 slides/b3a/0005	boxes=12 boxes-extra=10 boxes-far=61 boxes-moved=2 boxes-moved-by=29.31 chars=187 colours=20 colours-by=4240 dx=103.82 dy=79.41 edits=519 emoji=1 extra=35 lines=37 moved=28 moved-by=369.27 sizes=16 sizes-by=31.4 style=21 width=11 width-by=83.49
@@ -504,9 +354,9 @@ slides/ppt/lo-stress-shapes	boxes=11 boxes-extra=13 boxes-far=167.46 boxes-moved
 slides/ppt/lo-wordart-test	boxes=11 boxes-extra=5 boxes-far=126.85 chars=40 dy=0.53 edits=40 lines=1 moved=1 moved-by=0.54 shapes=5 shapes-by=194
 slides/ppt/pb-graficos-partes	boxes=3 boxes-extra=3 boxes-far=34.96 boxes-moved=86 boxes-moved-by=151.91 colours=6 colours-by=534 dx=7.57 dy=0.71 moved=46 moved-by=46.62
 slides/ppt/pb-midia	boxes-moved=25 boxes-moved-by=40.04 dy=0.71 moved=6 moved-by=4.91
-slides/ppt/pb-texto-2	boxes-extra=1 chars=33 dx=3.52 dy=3.58 edits=33 lines=8 moved=3 moved-by=21.31
+slides/ppt/pb-texto-2	dx=3.52 dy=3.58 moved=3 moved-by=21.31
 slides/ppt/pb-trajetorias	chars=2 edits=2 emoji=2 extra=2 lines=2
-slides/ppt/showcase_animado	boxes=131 boxes-extra=65 boxes-far=996.13 boxes-moved=102 boxes-moved-by=574.94 chars=135 colours=99 colours-by=4810 dx=20.67 dy=117.99 edits=137 extra=5 lines=11 moved=70 moved-by=325.47 paint=72 paint-by=5707 pictures=11 pictures-by=110.92 shapes=14 shapes-by=1542 stroke=33 stroke-by=8.25 width=4 width-by=10.43
+slides/ppt/showcase_animado	boxes=129 boxes-extra=64 boxes-far=996.13 boxes-moved=103 boxes-moved-by=576.87 chars=25 colours=99 colours-by=4810 dx=20.67 dy=117.99 edits=27 extra=5 lines=5 moved=70 moved-by=325.47 paint=72 paint-by=5707 pictures=11 pictures-by=110.92 shapes=14 shapes-by=1542 stroke=33 stroke-by=8.25 width=4 width-by=10.43
 slides/rtl	documents=10
 slides/rtl/bullets	chars=2 edits=2 extra=1 lines=1 pieces=1 pieces-by=1.01
 slides/rtl/columns	dx=307.57 dy=147.64 moved=12 moved-by=327.7 pieces=3 pieces-by=238.26
@@ -532,34 +382,17 @@ slides/samples/stress-table-chart	boxes=42 boxes-extra=19 boxes-far=522.6 boxes-
 slides/samples/stress-text	boxes=5 boxes-extra=1 boxes-moved=2 boxes-moved-by=3.9 chars=14 dx=31.56 dy=1.6 edits=16 extra=4 lines=7 moved=7 moved-by=51.02 sizes=1 sizes-by=0.79 stroke=10 stroke-by=3.5 width=1 width-by=5.79
 word/altname	documents=16 in-part=13
 word/anchorbefore	documents=16
-word/anchorbefore/ab-after-b400	boxes=2 lost=2
-word/anchorbefore/ab-body-0	boxes=3 lost=3
-word/anchorbefore/ab-body-10	boxes=3 lost=3
-word/anchorbefore/ab-c11-after-b400	boxes=2 lost=2
-word/anchorbefore/ab-c11-body-0	boxes=3 lost=3
-word/anchorbefore/ab-c14-after-b400	boxes=2 lost=2
-word/anchorbefore/ab-c14-body-0	boxes=3 lost=3
 word/anctrail	documents=2
 word/answers	documents=2
-word/answers/tint	tint=1000
 word/autosp	documents=10
 word/autosp2	documents=28
 word/autosphtml	documents=4
 word/autosplist	documents=6
 word/bdrthin	documents=4
 word/bdrw	documents=10
-word/bdrw/bdrw-p-double	rules=65.48
-word/bdrw/bdrw-t-dashed	rules=7.62
-word/bdrw/bdrw-t-dotted	rules=7.62
-word/bdrw/bdrw-t-double	rules=91.66
-word/bdrw/bdrw-t-single	rules=14.28
-word/bdrw/bdrw-t-thick	rules=14.28
 word/bidi	documents=121 in-part=5
 word/bidi-layout	documents=45 in-part=41
-word/bidi/bdo-ltr-in-rtl	order=1
-word/bidi/bdo-rtl-in-ltr	order=1
 word/bidi/ctl-depth-overflow	order=2
-word/bidi/dir-ltr-in-rtl	order=1
 word/bodyfit	documents=23
 word/botfloat	documents=2
 word/brclear	documents=4
@@ -567,55 +400,19 @@ word/breakopp	documents=9
 word/breaks	documents=3
 word/brfirst	documents=8
 word/cbline	documents=6
-word/cbline/cbl-l240-s0	boxes=1.1 lost=1.1
-word/cbline/cbl-l240-s22	boxes=1.12 lost=1.12
-word/cbline/cbl-l240-s36	boxes=1.23 end=1.92 lost=1.23
-word/cbline/cbl-l360-s0	boxes=1.1 lost=1.1
-word/cbline/cbl-l360-s22	boxes=1.12 lost=1.12
-word/cbline/cbl-l360-s36	boxes=1.23 end=1.92 lost=1.23
 word/cellftbl	documents=7
-word/cellftbl/cft-text-margin-left-0	rules=2.1
-word/cellftbl/cft-text-margin-left-0-empty	rules=2.1
-word/cellftbl/cft-text-margin-right-425	rules=6.31
-word/cellftbl/cft-text-margin-right-425-empty	rules=6.31
-word/cellftbl/cft-text-page-x5000-300	rules=2.1
-word/cellftbl/cft-text-page-x5000-300-empty	rules=2.1
 word/cellnote	documents=4
 word/cellout	documents=16
 word/cellpic	documents=6
-word/cellpic/cp-body-1	rules=17.07
-word/cellpic/cp-body-2	rules=17.07
-word/cellpic/cp-hdr-cont0	rules=13.39
-word/cellpic/cp-hdr-full	rules=13.39
-word/cellpic/cp-hdr-noauto	rules=13.39
-word/cellpic/cp-hdr-noimg	rules=13.39
 word/cellsp	documents=7
 word/cellsp2	documents=14
-word/cellsp2/cs2-0-thick-mar0	rules=2.91
-word/cellsp2/cs2-100-thick-mar0	rules=19.63
-word/cellsp2/cs2-200-thick	rules=25.12
-word/cellsp2/cs2f-200-3col	end=1.75 end-n=3 end-sum=5.25 rules=55.13
-word/cellsp2/cs2f-200-3col-thick	end=2.2 end-n=3 end-sum=6.6 rules=91.13
 word/cellwrap	documents=26
 word/colbal	documents=16
 word/colbal3	documents=10
 word/colbreak	documents=34
-word/colbreak/cb-emptysect-aftertbl	rules=2.14
-word/colbreak/cb-emptysect-aftertbl-c11	rules=2.14
-word/colbreak/cb-emptysect-aftertbl-c14	rules=2.14
-word/colbreak/cb-tbl-sp-empty-text	rules=2.14
-word/colbreak/cb-tbl-sp-empty-text-c11	rules=2.14
-word/colbreak/cb-tbl-sp-empty-text-c14	rules=2.14
-word/colbreak/cb-tbl-sp-text	rules=2.14
 word/coltbl	documents=2
 word/compat-text	documents=12 in-part=3
-word/compat-text/txt-arial-c15	end=5.75
 word/contband	documents=6
-word/contband/cb-float-bottom	rules=4.71
-word/contband/cb-float-inside	rules=4.71
-word/contband/cb-flow-bottom	rules=4.27
-word/contband/cb-flow-inside	rules=4.27
-word/contband/cb-flow-top	rules=2.55
 word/ctlspace	documents=1
 word/ctxmark	documents=5
 word/dashsym	documents=3
@@ -623,12 +420,6 @@ word/delmark	documents=1
 word/dgmspace	documents=3
 word/dgmspace/dgm-empty-189	fills=6 lost=18
 word/docgrid	documents=6
-word/docgrid/grid-calibri-after	rules=2.13
-word/docgrid/grid-chars360-c15	rules=2.13
-word/docgrid/grid-lines312-c11	rules=2.13
-word/docgrid/grid-lines312-c15	rules=2.13
-word/docgrid/grid-lines360-c11	rules=2.13
-word/docgrid/grid-lines360-c15	rules=2.13
 word/eafont	documents=3 in-part=3
 word/easpace	documents=16 in-part=2
 word/effext	documents=5
@@ -650,9 +441,7 @@ word/fallback/han-unset-calibri	faces=56
 word/fallback/han-unset-times-new-roman	faces=31
 word/fallback/set-cambria	faces=18
 word/fecompress	documents=39 in-part=14
-word/fecompress/fh-ko-c15	end=3.59 end-n=8 end-sum=24.86
 word/fehangcomp	documents=1
-word/fehangcomp/fhc-c11	end=3.04 end-n=4 end-sum=9.13
 word/fejust	documents=15
 word/feknown	documents=9
 word/felayout	documents=10
@@ -668,74 +457,28 @@ word/fontsub2	documents=5 in-part=4
 word/fontsubmark	documents=2 in-part=2
 word/formjust	documents=3
 word/formtext	documents=10
-word/formtext/ft-en5-both	end=6.91 end-n=2 end-sum=9.34
+word/frameborder	documents=9
 word/frames	documents=18
-word/frames/fr-body-border	dx=3.27 dx-n=2 dx-sum=6.54
 word/ftable	documents=9
-word/ftable/ft-split-rows	rules=2.33
 word/ftable2	documents=22
 word/ftaftdist	documents=52
 word/ftafter	documents=14
 word/ftanchor	documents=9
-word/ftanchor/fa-anchors-break	rules=4.29
-word/ftanchor/fa-anchors-only	rules=4.29
-word/ftanchor/fa-empty-anchors-break	rules=4.29
-word/ftanchor/fa-overlap-anchors-only	rules=4.3
-word/ftanchor/fa-overlap-empty-anchors-break	rules=4.3
-word/ftanchor/fa-overlap-text-break	rules=4.3
-word/ftanchor/fa-text-break	rules=4.29
 word/ftcellmar	documents=10
 word/ftmin	documents=5
-word/ftmin/ftm-min48	rules=3.88
-word/ftmin/ftm-min49	rules=3.87
 word/ftnegind	documents=4
 word/ftnobreak	documents=29
-word/ftnobreak/ftnb-min48	rules=3.88
-word/ftnobreak/ftnb-min48-c11-sem	rules=3.88
-word/ftnobreak/ftnb-min49	rules=3.87
-word/ftnobreak/ftnb-min49-c11-sem	rules=3.87
-word/ftnobreak/ftnb-r0b	rules=4.21
-word/ftnobreak/ftnb-tall	rules=4.22
 word/ftpage	documents=5
 word/ftrowbdr	documents=16
-word/ftrowbdr/frb-1770	rules=4.06
-word/ftrowbdr/frb-1774	rules=4.07
-word/ftrowbdr/frb-1778	rules=4.06
-word/ftrowbdr/frb-1782	rules=4.06
-word/ftrowbdr/frb-1786	rules=4.07
-word/ftrowbdr/frb-1790	rules=4.06
-word/ftrowbdr/frb-1794	rules=4.06
-word/ftrowbdr/frb-1798	rules=4.06
-word/ftrowbdr/frb-1802	rules=4.06
-word/ftrowbdr/frb-1806	rules=4.06
-word/ftrowbdr/frb-1810	rules=4.06
-word/ftrowbdr/frb-1814	rules=4.06
-word/ftrowbdr/frb-1818	rules=4.06
-word/ftrowbdr/frb-1822	rules=4.06
-word/ftrowbdr/frb-1826	rules=4.06
-word/ftrowbdr/frb-1830	rules=4.06
 word/ftrtabs	documents=18
 word/ftsplit	documents=7
 word/ftvmsplit	documents=6
-word/ftvmsplit/ftvm-page-fit	rules=10.9
-word/ftvmsplit/ftvm-page-top	rules=14.27
-word/ftvmsplit/ftvm-page-wide-before	rules=18.59
-word/ftvmsplit/ftvm-text-center	rules=24.76
-word/ftvmsplit/ftvm-text-top	rules=24.76
-word/ftvmsplit/ftvm-text-wide-before	rules=26.88
 word/ftwidow	documents=6
 word/gapind	documents=5
 word/glyphfb	documents=3 in-part=3
 word/gwfit	documents=3
 word/hang15	documents=9
-word/hang15/h15-ja-jp-cjk-c15-both	end=2.16 end-n=2 end-sum=3.24
-word/hang15/h15-ko-kr-cjk-c15-both	end=2.16
-word/hang15/h15-pt-br-cjk-c15-both	end=2.16 end-n=2 end-sum=3.24
-word/hang15/h15-zh-cn-cjk-c15-both	end=2.16
-word/hang15/h15-zh-cn-sem-c15-both	end=2.16 end-n=2 end-sum=3.24
-word/hang15/h15-zh-tw-cjk-c15-both	end=2.16 end-n=2 end-sum=3.24
 word/hangalt	documents=5
-word/hangalt/ha-ko-kr-c15-both	end=2.16
 word/hdrrow	documents=9
 word/hf	documents=16
 word/hfclamp	documents=3
@@ -748,28 +491,16 @@ word/hfmargin	documents=3
 word/hfmix	documents=5
 word/hfopts	documents=32
 word/hftable	documents=4
-word/hftable/hft-ftr-below	rules=4.24
-word/hftable/hft-ftr-below-nobefore	rules=4.24
-word/hftable/hft-hdr-after	rules=2.1
-word/hftable/hft-hdr-mid	rules=2.11
 word/hftpl	documents=31
 word/hidden	documents=29
 word/hidemark	documents=7
 word/hidetext	documents=33 in-part=3
 word/hidetext/emoji	sequence=1
-word/hidetext/ff-dropdown	end=30.75
 word/hlink	documents=6
 word/hrfont	documents=7
-word/hrfont/hrf-body-0	fills=9.24 rules=79.12
-word/hrfont/hrf-body-1	fills=11.55 rules=81.71
-word/hrfont/hrf-body-2	fills=9.24 rules=79.12
-word/hrfont/hrf-body-3	fills=11.55 rules=81.95
-word/hrfont/hrf-hdr-12-11	rules=7
-word/hrfont/hrf-hdr-12-n	rules=7
-word/hrfont/hrf-hdr-8-16	rules=7
+word/hrind	documents=22
 word/hyphcomp	documents=1
 word/hyphfit	documents=5
-word/hyphfit/hf-just8	end=5.26 end-n=2 end-sum=8.59
 word/hyphlang	documents=13
 word/hyphmin	documents=6
 word/hyphmix	documents=1
@@ -789,15 +520,12 @@ word/inlinegrp	documents=2
 word/inside	documents=10
 word/invischars	documents=2
 word/jkind	documents=18
-word/jkind/jk-arial-hyph	end=2.04 end-n=5 end-sum=8.05
-word/jkind/jk-calibri-hyph	end=1.64 end-n=4 end-sum=5.48
 word/jlead	documents=2
 word/jmixsp	documents=6
 word/jspacing	documents=5
 word/jsweep	documents=2
 word/jsweep/js-arial-11	extra=2 lines=2
 word/justify	documents=10 in-part=4
-word/justify/just-times-new-roman	end=6.7
 word/justify2	documents=9 in-part=1
 word/justify3	documents=9 in-part=1
 word/justify4	documents=16
@@ -815,31 +543,31 @@ word/kern	documents=5
 word/kernlig	documents=4 in-part=4
 word/kernrun	documents=1
 word/kinsoku	documents=10
+word/lab	documents=87 in-part=23
+word/lab/A-a8-nbsp	dy=2.64 dy-n=2 dy-sum=4.81
+word/lab/A-a9-mergefield-5en	dy=11
+word/lab/A-enspace	dy=8.82 dy-n=8 dy-sum=50.84
+word/lab/hdr-aptos	font-size=2.04
+word/lab/hdr-arial	dy=2.06 end=3.54 font-size=2.04
+word/lab/hdr-ind	dx=22.12 end=20.86
+word/lab/hdr-ind-fill	boxes=3.22 dx=22.12 end=20.86 fills=6
+word/lab/hdr-noind	extra=2 lines=1
+word/lab/tblind	rules=8.49
 word/latefloat	documents=5
 word/liftref	documents=7
 word/ligwidth	documents=1
-word/ligwidth/lw-calibri	colour=21.04
 word/lnnum	documents=2
 word/lnnum2	documents=9
-word/lnnum2/ln-objects	extra=1 lines=2 rules=2.13
+word/lnnum2/ln-objects	extra=1 lines=2
 word/lnnum3	documents=18
 word/looks	documents=7
-word/looks/highlight	paint=6.47
-word/looks/no-pprdefault	dy=20.15 dy-n=2 dy-sum=30.27
-word/looks/paragraph-borders	rules=23.57
-word/looks/paragraph-shading	colour=60 fills=22.42
-word/looks/run-shading	colour=102
-word/looks/table	dx=4.89 dx-n=9 dx-sum=42.38 end=4.86 end-n=9 end-sum=41.95 fills=11.11 rules=18.3
-word/looks/text	rules=6.52
+word/looks/table	rules=1.21
 word/marborder	documents=17
 word/markers	documents=18
 word/metrics	documents=72 in-part=52
 word/metrics/wrap-cambria	dy=0.35 dy-n=3 dy-sum=1.01
 word/nbspglue	documents=2
 word/nestsplit	documents=3
-word/nestsplit/ns-orphan	rules=18.28
-word/nestsplit/ns-plain	rules=8.13
-word/nestsplit/ns-space	rules=25.67
 word/nestwidow	documents=3
 word/notefmt	documents=18
 word/notes	documents=4
@@ -852,76 +580,36 @@ word/numstyind	documents=6
 word/numtab	documents=4
 word/numtabind	documents=4
 word/objects	documents=3
-word/objects/form-fields	boxes=3.16 end=15.14 lost=1.08
 word/omath	documents=6 in-part=6
 word/pagefit	documents=25
 word/pagination	documents=16
 word/partbl	documents=11
 word/pbanc	documents=8
 word/pbdr	documents=2
-word/pbdr/pbdr-group-a120	rules=6.41
 word/pbdrshadow	documents=2
-word/pbdrshadow/pbs-c11	rules=2.59
-word/pbdrshadow/pbs-c15	rules=2.59
 word/pbfit	documents=8
 word/pbmark	documents=12
 word/pichidden	documents=4
 word/position	documents=35
+word/presetfill	documents=16
 word/rc-draw	documents=15 in-part=1
-word/rc-draw/dw-shadow	end=4.1 end-n=3 end-sum=12.28 extra=2 lines=2 lost=4.68
-word/rc-draw/dw-sizerel-margin	boxes=6 dy=14.56 dy-n=5 dy-sum=72.49 extra=7 fills=6 lines=8 lost=6
-word/rc-draw/dw-sizerel-page	boxes=6 dy=29.01 dy-n=5 dy-sum=144.88 extra=7 fills=6 lines=9 lost=6
+word/rc-draw/dw-shadow	lost=4.68
 word/rc-fields	documents=5
-word/rc-fields/fl-simple	extra=1 lines=1
 word/rc-lists	documents=8
 word/rc-para	documents=21
-word/rc-para/pa-between	rules=7.2
-word/rc-para/pa-lines	dy=27.99 dy-n=2 dy-sum=39.96
-word/rc-para/pa-off-wordWrap	extra=3 lines=3
-word/rc-para/pa-textalign-bottom	dy=1.72
-word/rc-para/pa-textalign-center	dy=4.4
-word/rc-para/pa-textalign-top	extra=1 lines=3
 word/rc-sdt	documents=5 in-part=1
 word/rc-table	documents=10
-word/rc-table/tb-corners-all	colour=8
-word/rc-table/tb-diagonal	lost=1.06
-word/rc-table/tb-noneborders	rules=16.71
-word/rc-table/tb-wafter	rules=18.2
 word/rc-toggles	documents=19
-word/rc-toggles/tg-dstrike	rules=28.98
-word/rc-toggles/tg-emboss	colour=94.4
-word/rc-toggles/tg-imprint	colour=94.4
-word/rc-toggles/tg-outline	extra=4 lines=3 lost=30 rules=30
-word/rc-toggles/tg-strike	rules=10.72
-word/rc-toggles/tg-vanish	extra=1 lines=2
-word/rc-toggles/tv-bdr	dy=1.11 dy-n=4 dy-sum=3.66 end=1.13 rules=24
+word/rc-toggles/tg-outline	rules=30
 word/rc-vml	documents=9
-word/rc-vml/vm-gradient	end=12.07 extra=4 fills=6 lines=4
-word/rc-vml/vm-group	dy=0.82 dy-n=11 dy-sum=8.25
-word/rc-vml/vm-path	end=10.51 extra=4 lines=4 lost=1.2 paint=2
-word/rc-vml/vm-rect	end=10.51 extra=4 lines=4
-word/rc-vml/vm-rect-nofill	end=9.16 end-n=5 end-sum=45.61
-word/rc-vml/vm-textbox	end=9.79 extra=4 lines=4
-word/rc-vml/vm-textbox-fit	end=9.79 extra=2 lines=2
 word/refs	documents=5
 word/revisions	documents=10 in-part=10
-word/revisions/mk-marks	rules=2.16
-word/revisions/mk-move	rules=4.36
-word/revisions/mk-table	rules=6.44
-word/revisions/mk-text	rules=15.05
 word/rotwrap	documents=5
 word/rowfitbdr	documents=48
 word/rowjc	documents=3
 word/rowmar	documents=4
 word/rowmin	documents=17
 word/rowpitch	documents=9
-word/rowpitch/rp-auto-bd8	rules=2.13
-word/rowpitch/rp-min-bd12	rules=2.13
-word/rowpitch/rp-min-bd4	rules=2.13
-word/rowpitch/rp-min-bd8	rules=2.13
-word/rowpitch/rp-min-bd8-center	rules=2.13
-word/rowpitch/rp-min-bd8-hidemark	rules=2.13
-word/rowpitch/rp-min-topnil	rules=2.13
 word/rowsplit	documents=11
 word/rowwidow	documents=52
 word/runfx	documents=4
@@ -932,7 +620,7 @@ word/sectfit	documents=11
 word/sections	documents=33
 word/selffloat	documents=20
 word/shadowh	documents=64 in-part=63
-word/shadowh/shh-empty-18	lost=12
+word/sizerel	documents=12
 word/spacerun	documents=2
 word/spacing	documents=9 in-part=2
 word/splitbdr	documents=4
@@ -948,24 +636,18 @@ word/synthbold	documents=2 in-part=2
 word/tabbeyond	documents=22
 word/tabgap	documents=8
 word/tables	documents=10
-word/tables/tb-styles-c14	rules=11.3
-word/tables/tb-styles-c15	rules=11.3
 word/tabnextline	documents=2
 word/tabs	documents=6
-word/tabs/tabs-overflow-c14	dx=168.58 dx-n=8 dx-sum=608.64 end=168.48 end-n=8 end-sum=608.5
 word/tabwrap	documents=4
 word/tallwrap	documents=8
 word/tbinset	documents=7
-word/tbinset/ti-style-noln	boxes=1.15 lost=1.15
 word/tblbdmin	documents=3
-word/tblbdmin/tbm-pct	rules=21.19
-word/tblbdmin/tbm-pct-m0	end=1.61 end-n=2 end-sum=3.18 rules=26.43
-word/tblbdmin/tbm-pct-m40	rules=25.57
+word/tblbdrs	documents=30
+word/tblbdrs/gaps-other	boxes=21.49 lost=427.98
+word/tblbdrs/run-border	rules=8.56
 word/tblfloat	documents=18
 word/tblfoot	documents=3
 word/tblhdr2	documents=2
-word/tblhdr2/hdr-float	rules=2.32
-word/tblhdr2/hdr-nested	rules=4.44
 word/tblindctr	documents=3
 word/tblmincol	documents=1
 word/tblnum	documents=1
@@ -975,22 +657,11 @@ word/tblpctmin	documents=3
 word/tblround	documents=2
 word/tblrtl	documents=6
 word/tblshd	documents=10
-word/tblshd/ts-cellsp	colour=12
-word/tblshd/ts-cond-cell	colour=12
-word/tblshd/ts-mixed	colour=12
 word/tblsp	documents=2 in-part=1
 word/tblsqueeze	documents=8
-word/tblsqueeze/to-auto	dx=1.19 dx-n=13 dx-sum=13.15 end=1.11 end-n=10 end-sum=10.57 rules=8.68
-word/tblsqueeze/to-dxa-9000	dx=1.19 dx-n=13 dx-sum=13.15 end=1.11 end-n=10 end-sum=10.57 rules=8.68
-word/tblsqueeze/to-pct	dx=1.19 dx-n=13 dx-sum=13.15 end=1.11 end-n=10 end-sum=10.57 rules=8.68
-word/tblsqueeze/to-pct-80	dx=1.19 dx-n=13 dx-sum=13.15 end=1.11 end-n=10 end-sum=10.57 rules=8.68
-word/tblsqueeze/to-pct-letters	dx=1.67 dx-n=26 dx-sum=31.2 end=1.6 end-n=20 end-sum=28.11 rules=8.95
 word/tblstyletr	documents=2
-word/tblstyletr/tst-header-cant	rules=8.54
-word/tblstyletr/tst-nofirstrow	rules=8.54
 word/tblvert	documents=2
 word/tblw	documents=17
-word/tblw/tblw-b-c15	rules=2.11
 word/tbover	documents=10
 word/tcell	documents=21
 word/tdend	documents=4
@@ -1000,6 +671,14 @@ word/tdsweep/tds-arb11	leaders=2
 word/tdsweep/tds-cal11	leaders=2
 word/tdsweep2	documents=4
 word/tdsweep3	documents=4
+word/textrules	documents=45
+word/textrules/tr-align-fonts	dy=0.55
+word/textrules/tr-align-sizes	dy=0.34
+word/textrules/tr-align-spaced	dy=21.69 dy-n=6 dy-sum=76.01
+word/textrules/tr-align-wrap	dy=0.34
+word/textrules/tr-bdr-wrap	rules=2.07
+word/textrules/tr-legacy-fx	rules=36
+word/tightempty	documents=17
 word/tocdots	documents=25 in-part=6
 word/tocdots/tocdots-font-Calibri	leaders=1
 word/tocdots/tocdots-font-Cambria	leaders=1
@@ -1010,28 +689,12 @@ word/trailsp	documents=9
 word/txbxctr	documents=2 in-part=2
 word/txbxhide	documents=3
 word/txbxlink	documents=14
-word/txbxlink/lk-id0	extra=16
-word/txbxlink/lk-table2	dx=9.19 dx-n=12 dx-sum=110.28 end=9.37 end-n=22 end-sum=204.3 rules=53.05
 word/txbxln	documents=1
 word/txbxscale	documents=3
 word/txbxvert	documents=8
 word/txgeom	documents=19
-word/txgeom/tg-02	boxes=3.61 lost=3.61
-word/txgeom/tg-04	boxes=12.21 lost=7.26
-word/txgeom/tg-05	boxes=8.66 lost=2.66
-word/txgeom/tg-09	boxes=14.75
-word/txgeom/tg-10	boxes=7.68
-word/txgeom/tg-11	boxes=3.58 lost=3.58
-word/txgeom/tg-12	rules=6
-word/txgeom/tg-13	boxes=1.25 lost=1.25
-word/txgeom/tg-14	boxes=2.6 lost=2.6
-word/txgeom/tg-15	boxes=1.26 lost=1.26
-word/txgeom/tg-16	boxes=13.01 lost=31.01
-word/txgeom/tg-17	boxes=36 lost=48 rules=18
-word/txgeom/tg-18	lost=18 rules=18
 word/txrect	documents=5
 word/ulstyles	documents=17
-word/ulstyles/ul-dashLongHeavy	rules=8.84
 word/ulstyles/ul-dotted	rules=2.52
 word/ulstyles/ul-wavyDouble	rules=7
 word/ulstyles/ul-wavyHeavy	rules=10.32
@@ -1039,27 +702,19 @@ word/vcfloat	documents=57
 word/vertalign	documents=3
 word/views	documents=6
 word/vmdouble	documents=6
-word/vmdouble/vmd-merge-both	rules=17.58
-word/vmdouble/vmd-plain-both	rules=17.59
 word/vmea	documents=9 in-part=9
 word/vmetrics	documents=18 in-part=13
 word/vmetrics/vm-cambria	dy=0.4 dy-n=9 dy-sum=3.04
 word/vmexact	documents=7
 word/vmlhr	documents=10
+word/vmlpath	documents=13
+word/vmlpath/vp-type-missing	boxes=2.6 fills=6 lost=3.99 paint=2
 word/vmorder	documents=6
 word/vmshd	documents=4
-word/vmshd/vmsh-cont	fills=2.13 rules=14.53
-word/vmshd/vmsh-ini	fills=2.13 rules=14.53
-word/vmshd/vmsh-socont	rules=14.53
 word/vmsplit	documents=4
-word/vmsplit/vms-center	rules=25.67
-word/vmsplit/vms-fit	rules=15.59
-word/vmsplit/vms-one	rules=14.25
-word/vmsplit/vms-top	rules=25.67
 word/w7c-keeptall	documents=64
 word/w7c-nosettings	documents=25
 word/w7c-refbm	documents=10
-word/w7c-refbm/rb-multi	end=1.97 style=5
 word/w7c-txbxcell	documents=22
 word/w7c-txbxcell/lc-cell-lic0-c12	dx=116.96 end=64.35 rules=52.18
 word/wc-c1	documents=11
@@ -1067,14 +722,6 @@ word/wc-c1v	documents=1
 word/wc-c2	documents=17
 word/wc-c6	documents=2
 word/wc-cellclamp	documents=110
-word/wc-cellclamp/lic-through-l	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-through-l-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-through-r	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-through-r-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-tight-l	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-tight-l-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-tight-r	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
-word/wc-cellclamp/lic-tight-r-c14	dy=12.65 dy-n=2 dy-sum=25.23 extra=2 lines=1 rules=18.41
 word/wc-condbd	documents=37
 word/wc-fields	documents=20
 word/wc-fields22	documents=16
@@ -1086,110 +733,37 @@ word/wc-fonts_sys/c2y-segoe_ui_baltic-notable	dy=5.64 extra=3 lines=3
 word/wc-fonts_sys/c2y-segoe_ui_ce	dy=3.88 extra=3 lines=3
 word/wc-fonts_sys/c5-bahnschrift	lost=18
 word/wc-fonts_sys/c5-bahnschrift_light	lost=18
-word/wc-fonts_sys/c5x-calibrilight	dy=1.76 extra=3 lines=3
 word/wc-formula25	documents=2
-word/wc-formula25/b25-en-US	end=6.19 end-n=7 end-sum=43.32 style=112
 word/wc-ftedge	documents=102
 word/wc-gutter	documents=35
 word/wc-hyphen	documents=20
-word/wc-hyphen/hw-en-03	dy=25.45 dy-n=60 dy-sum=1521.53 extra=5 lines=5 moved=1
-word/wc-hyphen/hw-en-04	dy=25.45 dy-n=119 dy-sum=3017.65 extra=1 lines=1 moved=3
-word/wc-hyphen/hw-en-05	dy=75.95 dy-n=231 dy-sum=10993.64 extra=1 lines=1 moved=20
+word/wc-hyphen/hw-en-03	extra=4 lines=4
 word/wc-hyphen/hw-en-06	extra=2 lines=2
 word/wc-hyphen/hw-en-07	extra=2 lines=2
-word/wc-hyphen/hw-en-08	dy=25.45 dy-n=59 dy-sum=1496.12 extra=1 lines=1 moved=1
-word/wc-hyphen/hw-en-09	dy=25.45 dy-n=121 dy-sum=2296.82 extra=1 lines=1 moved=2
-word/wc-hyphen/hw-en-16	dy=38.03 dy-n=124 dy-sum=3232.57 extra=3 lines=3 moved=4
+word/wc-hyphen/hw-en-16	extra=2 lines=2
 word/wc-hyphen/hw-en-19	extra=2 lines=2
 word/wc-hyphpara	documents=96
-word/wc-hyphpara/hp-de-both15	dy=50.76 dy-n=368 dy-sum=12238.32 extra=24 lines=25 moved=13
-word/wc-hyphpara/hp-de-caps	dy=12.81 dy-n=373 dy-sum=4740.8 extra=6 lines=6 moved=3
-word/wc-hyphpara/hp-de-capson	dy=76.05 dy-n=410 dy-sum=19808.46 extra=19 lines=20 moved=31
-word/wc-hyphpara/hp-de-carlito	dy=102.67 dy-n=394 dy-sum=26062.46 extra=13 lines=13 moved=39
+word/wc-hyphpara/hp-de-both15	dy=38.11 dy-n=373 dy-sum=9038.27 extra=21 lines=22 moved=11
+word/wc-hyphpara/hp-de-caps	extra=2 lines=2
+word/wc-hyphpara/hp-de-capson	dy=12.81 dy-n=181 dy-sum=2301 extra=14 lines=15 moved=1
 word/wc-hyphpara/hp-de-left14	extra=2 lines=2
 word/wc-hyphpara/hp-de-left14z	extra=8 lines=8
-word/wc-hyphpara/hp-de-left15	dy=69.34 dy-n=440 dy-sum=17686.4 extra=8 lines=8 moved=26
-word/wc-hyphpara/hp-de-lim1	dy=12.81 dy-n=165 dy-sum=2097.39 extra=1 lines=1 moved=2
-word/wc-hyphpara/hp-de-lim2	extra=19 lines=19
-word/wc-hyphpara/hp-de-serif	dy=23.16 dy-n=164 dy-sum=3103.44 extra=4 lines=4 moved=4
-word/wc-hyphpara/hp-de-shy	dy=101.35 dy-n=413 dy-sum=27386.84 extra=13 lines=13 moved=43
-word/wc-hyphpara/hp-en-both15	dy=31.42 dy-n=197 dy-sum=4552.92 extra=8 lines=8 moved=5
-word/wc-hyphpara/hp-en-caps	dy=25.46 dy-n=229 dy-sum=3605.65 extra=4 lines=4 moved=4
-word/wc-hyphpara/hp-en-capson	dy=50.76 dy-n=266 dy-sum=9726.58 extra=2 lines=2 moved=15
-word/wc-hyphpara/hp-en-carlito	dy=14.78 dy-n=79 dy-sum=1159.58 extra=1 lines=1 moved=1
-word/wc-hyphpara/hp-en-left15	dy=12.81 dy-n=164 dy-sum=2084.6 extra=3 lines=3 moved=1
-word/wc-hyphpara/hp-en-serif	dy=34.6 dy-n=145 dy-sum=3021.21 extra=1 lines=1 moved=5
-word/wc-hyphpara/hp-en-shy	dy=44.05 dy-n=129 dy-sum=2327.53 extra=1 lines=1 moved=4
-word/wc-hyphpara/hp-es-both15	dy=25.46 dy-n=210 dy-sum=5325.54 extra=2 lines=2 moved=6
-word/wc-hyphpara/hp-es-caps	dy=63.34 dy-n=180 dy-sum=5034.43 extra=2 lines=2 moved=9
+word/wc-hyphpara/hp-de-left15	extra=2 lines=2
+word/wc-hyphpara/hp-de-lim2	extra=2 lines=2
+word/wc-hyphpara/hp-de-serif	extra=2 lines=2
+word/wc-hyphpara/hp-de-shy	extra=5 lines=5
+word/wc-hyphpara/hp-en-both15	extra=4 lines=4
 word/wc-hyphpara/hp-es-capson	extra=2 lines=2
-word/wc-hyphpara/hp-es-carlito	dy=43.97 dy-n=192 dy-sum=5379.96 extra=4 lines=4 moved=8
-word/wc-hyphpara/hp-es-left15	dy=63.4 dy-n=311 dy-sum=13741.14 extra=3 lines=3 moved=22
-word/wc-hyphpara/hp-es-lim1	dy=50.74 dy-n=319 dy-sum=9898.43 extra=10 lines=11 moved=15
-word/wc-hyphpara/hp-es-lim2	extra=4 lines=4
-word/wc-hyphpara/hp-es-serif	dy=11.66 dy-n=67 dy-sum=774.36 extra=3 lines=3
-word/wc-hyphpara/hp-es-shy	dy=38.06 dy-n=188 dy-sum=3767.72 extra=3 lines=3 moved=5
-word/wc-hyphpara/hp-fr-both15	dy=63.4 dy-n=332 dy-sum=12924.02 extra=11 lines=11 moved=19
-word/wc-hyphpara/hp-fr-caps	dy=25.4 dy-n=73 dy-sum=1180.2 extra=3 lines=3 moved=1
-word/wc-hyphpara/hp-fr-capson	dy=38.07 dy-n=192 dy-sum=4628.09 extra=3 lines=3 moved=5
-word/wc-hyphpara/hp-fr-carlito	dy=58.67 dy-n=286 dy-sum=8710.68 extra=5 lines=5 moved=11
-word/wc-hyphpara/hp-fr-left15	dy=50.74 dy-n=338 dy-sum=13133.36 extra=7 lines=7 moved=16
-word/wc-hyphpara/hp-fr-lim1	dy=25.46 dy-n=116 dy-sum=2157.08 extra=3 lines=3 moved=3
-word/wc-hyphpara/hp-fr-lim2	extra=11 lines=11
-word/wc-hyphpara/hp-fr-serif	dy=11.66 dy-n=141 dy-sum=1629.77 extra=4 lines=4 moved=1
-word/wc-hyphpara/hp-fr-shy	dy=50.76 dy-n=259 dy-sum=9819.28 extra=4 lines=4 moved=16 pages=1
-word/wc-hyphpara/hp-it-both15	dy=63.36 dy-n=390 dy-sum=14439.4 extra=4 lines=4 moved=22
-word/wc-hyphpara/hp-it-caps	dy=38.09 dy-n=258 dy-sum=6441.37 extra=4 lines=4 moved=7
-word/wc-hyphpara/hp-it-capson	dy=25.42 dy-n=202 dy-sum=3060.26 extra=4 lines=4 moved=2
-word/wc-hyphpara/hp-it-carlito	dy=102.67 dy-n=340 dy-sum=20589.51 extra=7 lines=7 moved=32 pages=1
-word/wc-hyphpara/hp-it-left15	dy=50.76 dy-n=260 dy-sum=8847.56 extra=2 lines=2 moved=11
-word/wc-hyphpara/hp-it-lim1	dy=69.32 dy-n=420 dy-sum=17279.07 extra=4 lines=4 moved=27
-word/wc-hyphpara/hp-it-lim2	extra=8 lines=8
-word/wc-hyphpara/hp-it-shy	dy=25.46 dy-n=366 dy-sum=6017.74 extra=7 lines=7 moved=4
-word/wc-hyphpara/hp-nl-both15	dy=12.81 dy-n=185 dy-sum=2350.9 extra=5 lines=5 moved=2
-word/wc-hyphpara/hp-nl-caps	dy=12.81 dy-n=200 dy-sum=2541.68 extra=2 lines=2 moved=3
-word/wc-hyphpara/hp-nl-capson	dy=76.04 dy-n=201 dy-sum=10361.81 extra=5 lines=5 moved=21 pages=1
-word/wc-hyphpara/hp-nl-carlito	dy=58.61 dy-n=366 dy-sum=10105.55 extra=8 lines=8 moved=13
-word/wc-hyphpara/hp-nl-left14	extra=2 lines=2
-word/wc-hyphpara/hp-nl-left14z	extra=1 lines=1
-word/wc-hyphpara/hp-nl-left15	dy=25.42 dy-n=89 dy-sum=1586.02 extra=10 lines=10 moved=1
-word/wc-hyphpara/hp-nl-lim1	dy=50.76 dy-n=320 dy-sum=10451.29 extra=2 lines=2 moved=17
-word/wc-hyphpara/hp-nl-lim2	extra=1 lines=1
-word/wc-hyphpara/hp-nl-serif	dy=11.68 dy-n=117 dy-sum=1352.62 extra=5 lines=5
-word/wc-hyphpara/hp-nl-shy	dy=44.09 dy-n=311 dy-sum=8042.96 extra=4 lines=4 moved=10
-word/wc-hyphpara/hp-pp-both15	dy=38.02 dy-n=171 dy-sum=3121.65 extra=3 lines=3 moved=5
-word/wc-hyphpara/hp-pp-caps	dy=50.76 dy-n=274 dy-sum=9073.26 extra=6 lines=6 moved=12
-word/wc-hyphpara/hp-pp-capson	dy=38.11 dy-n=285 dy-sum=8112.76 extra=6 lines=6 moved=9
-word/wc-hyphpara/hp-pp-carlito	dy=64.73 dy-n=249 dy-sum=8826.74 extra=7 lines=7 moved=10
+word/wc-hyphpara/hp-es-lim1	dy=12.81 dy-n=82 dy-sum=1042.96 extra=7 lines=8 moved=1
+word/wc-hyphpara/hp-fr-both15	extra=5 lines=5
+word/wc-hyphpara/hp-fr-lim1	extra=2 lines=2
+word/wc-hyphpara/hp-nl-both15	extra=2 lines=2
+word/wc-hyphpara/hp-nl-left15	extra=6 lines=6
+word/wc-hyphpara/hp-nl-serif	extra=2 lines=2
 word/wc-hyphpara/hp-pp-left14	extra=2 lines=2
-word/wc-hyphpara/hp-pp-left15	dy=38.11 dy-n=359 dy-sum=10988.64 extra=6 lines=6 moved=14
-word/wc-hyphpara/hp-pp-lim1	dy=38.11 dy-n=359 dy-sum=10950.94 extra=5 lines=5 moved=12
-word/wc-hyphpara/hp-pp-lim2	dy=31.46 dy-n=281 dy-sum=5527.1 extra=13 lines=14 moved=6
-word/wc-hyphpara/hp-pp-serif	dy=11.66 dy-n=60 dy-sum=693.68 end=1.93 extra=2 lines=2
-word/wc-hyphpara/hp-pp-shy	dy=12.81 dy-n=219 dy-sum=2783.76 extra=2 lines=2 moved=2
-word/wc-hyphpara/hp-pt-both15	dy=75.97 dy-n=369 dy-sum=14425.73 extra=8 lines=8 moved=21
-word/wc-hyphpara/hp-pt-caps	dy=25.46 dy-n=288 dy-sum=4533.13 extra=3 lines=3 moved=5
-word/wc-hyphpara/hp-pt-capson	dy=12.81 dy-n=205 dy-sum=2605.22 extra=3 lines=3 moved=1
-word/wc-hyphpara/hp-pt-carlito	dy=102.62 dy-n=238 dy-sum=12364.31 extra=5 lines=5 moved=21
 word/wc-hyphpara/hp-pt-left14z	extra=2 lines=2
-word/wc-hyphpara/hp-pt-left15	dy=12.78 dy-n=43 dy-sum=546.14 extra=2 lines=2
-word/wc-hyphpara/hp-pt-lim1	dy=25.46 dy-n=268 dy-sum=6113.53 extra=2 lines=2 moved=7
-word/wc-hyphpara/hp-pt-lim2	extra=2 lines=2
-word/wc-hyphpara/hp-pt-serif	dy=46.15 dy-n=226 dy-sum=8135.55 end=2.46 extra=3 lines=3 moved=11
-word/wc-hyphpara/hp-pt-shy	dy=50.76 dy-n=293 dy-sum=10200.18 extra=6 lines=6 moved=12
 word/wc-hyphword	documents=27
-word/wc-hyphword/hw-de-0	dy=25.38 dy-n=11 dy-sum=278.46 extra=3 lines=3 moved=1
-word/wc-hyphword/hw-de-1	dy=25.45 dy-n=74 dy-sum=1875.97 extra=1 lines=1 moved=3
-word/wc-hyphword/hw-de-2	dy=76.05 dy-n=351 dy-sum=17097.75 extra=1 lines=1 moved=27
-word/wc-hyphword/hw-de-one14	dx=5.98 dx-n=6 dx-sum=35.88 dy=24.02 dy-n=12 dy-sum=288.14 end=6 end-n=6 end-sum=36 extra=16 lines=16
-word/wc-hyphword/hw-de-one14z	dx=5.98 dx-n=6 dx-sum=35.88 dy=24.02 dy-n=12 dy-sum=288.14 end=6 end-n=6 end-sum=36 extra=16 lines=16
-word/wc-hyphword/hw-fr-0	dy=76 dy-n=381 dy-sum=13291.35 extra=1 lines=1 moved=20
-word/wc-hyphword/hw-fr-2	dy=25.45 dy-n=198 dy-sum=5020.43 extra=1 lines=1 moved=7
-word/wc-hyphword/hw-it-0	dy=12.81 dy-n=60 dy-sum=762.53 extra=2 lines=2
-word/wc-hyphword/hw-it-2	dy=25.44 dy-n=56 dy-sum=1419.9 extra=1 lines=1 moved=1
-word/wc-hyphword/hw-nl-0	extra=1 lines=1
-word/wc-hyphword/hw-nl-1	dy=88.7 dy-n=428 dy-sum=22819.49 extra=3 lines=3 moved=34
-word/wc-hyphword/hw-pp-2	dy=25.45 dy-n=60 dy-sum=1521.53 extra=1 lines=1 moved=1
+word/wc-hyphword/hw-de-0	extra=2 lines=2
 word/wc-l-cgrid	documents=9
 word/wc-l-cgrid/cgrid-lc-4096	glyphs-by=0.82 glyphs-by-n=8 glyphs-by-sum=5.8
 word/wc-l-charsind	documents=4
@@ -1204,10 +778,8 @@ word/wc-l-ptab	documents=2
 word/wc-l-shiftret	documents=4
 word/wc-l-spaceh	documents=3 in-part=3
 word/wc-l-supbig	documents=4
-word/wc-l-supbig/supbig-cambria	dy=0.38 dy-n=5 dy-sum=1.74 end=9.74 end-n=7 end-sum=29.96 font-size=0.48
+word/wc-l-supbig/supbig-cambria	dy=0.38 dy-n=5 dy-sum=1.74
 word/wc-l-tabs	documents=3
-word/wc-l-tabs/tabs-bar-c14	rules=36
-word/wc-l-tabs/tabs-bar-c15	rules=36
 word/wc-lists	documents=14
 word/wc-lists26	documents=7
 word/wc-lists27	documents=10
@@ -1216,8 +788,6 @@ word/wc-pgbreak	documents=26
 word/wc-printfold	documents=17
 word/wc-refs24	documents=4
 word/wc-rowkeep	documents=26
-word/wc-rowkeep/kn-gridbefore-none	rules=4.64
-word/wc-rowkeep/kn-vmcont-kn	extra=1 rules=16.64
 word/wc-sections23	documents=5
 word/wc-sectparity	documents=88
 word/wc-styleref	documents=12
@@ -1227,6 +797,7 @@ word/wmftext	documents=2
 word/wmftext/wt-vml	end=1.07
 word/wmftext/wt-vml-pos	end=1.07
 word/wrapcontour	documents=25
-word/wrapcontour/ct-diamond-tight-center-largest	dx=272.62 dx-n=10 dx-sum=1000 end=272.63 end-n=10 end-sum=1000
+word/wrapextent	documents=53
 word/wrappoly	documents=9
+word/wrapside	documents=21
 word/wrapsides	documents=80

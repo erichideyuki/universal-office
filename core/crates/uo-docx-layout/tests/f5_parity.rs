@@ -512,6 +512,7 @@ fn glyph(r: &mut Rd<'_>, ls: &mut LocalStyles<'_>, extras: &mut Extras, math: &m
                 hr_align: r.opt_string()?.map(String::into_boxed_str),
                 fill: r.u16s()?.into(),
                 hr_no_shade: r.bool()?,
+                office: false,
             })
         } else {
             None

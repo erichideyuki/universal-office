@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === ftnb-min48-c11-sem
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -318,7 +317,6 @@ o path = 782.38 = 782.86
 --- !office = ftnb-min48-c11
 
 === ftnb-min48
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -330,7 +328,6 @@ o path = 782.38 = 782.86
 --- !office = ftnb-min48-c11-sem
 
 === ftnb-min49-c11-sem
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -386,7 +383,6 @@ o path 497.5 767.86 497.98 795.1
 o path = 795.1 = 795.58
 
 === ftnb-min49
-@ why engine: where a table goes on to the next page, Word draws the bottom border under its last row; ours does not in these tables (floating ones, and ones with a header row or a table inside)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -808,7 +804,6 @@ o path 510.1 110.3 510.58 135.62
 o path = 135.62 = 136.1
 
 === ftnb-r0b
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1141,7 +1136,6 @@ o path = 299.09 = 299.57
 --- !office = ftnb-tall-c11
 
 === ftnb-tall
-@ why engine: the side borders of a floating table are 0.3 to 0.4 pt to the right of Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

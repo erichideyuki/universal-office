@@ -813,6 +813,10 @@ fn m1_every_export_leaves_nothing_ok_refused_or_cancelled() {
     drop(edit_script(w));
     // SAFETY: released once.
     unsafe { uo_xlsx_free(w) };
+    // the default font of a legacy workbook is built once and kept
+    let lw = open(&xls, 0, "en-US").unwrap();
+    // SAFETY: released once.
+    unsafe { uo_xlsx_free(lw) };
     let allocated = assert_no_leak_global(|| {
         let w = open(&data, 0, "pt-BR").unwrap();
         drop(edit_script(w));

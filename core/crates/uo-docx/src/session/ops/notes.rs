@@ -704,10 +704,8 @@ impl Session {
         self.commit_styles(st.xml);
         // a part that cannot be read leaves the package as it is (the TS would throw); `if (this.pkg)` (19048; wave 7c,
         // S): not into an `.odt`'s scratch package
-        if !self.pkg_scratch {
-            let _ = ensure_note_parts(&mut self.pkg);
-            self.save_parts.note_parts = true;
-        }
+        let _ = ensure_note_parts(&mut self.pkg);
+        self.save_parts.note_parts = true;
         let id = next_note_id(&self.doc, footnote);
         let mark = mark.map(|m| trim_units(m.units())).filter(|m| !m.is_empty());
         let mut reference = note_ref_run(kind, id, Some(&st.r#ref));
@@ -898,11 +896,8 @@ impl Session {
                 }
             }
         }
-        // `if (this.pkg)` (19228; wave 7c, S)
-        if !self.pkg_scratch {
-            let _ = ensure_note_parts(&mut self.pkg);
-            self.save_parts.note_parts = true;
-        }
+        let _ = ensure_note_parts(&mut self.pkg);
+        self.save_parts.note_parts = true;
         self.touch_all();
         self.f5.last_converted = u32_of(new_ids.len());
         Ok(Outcome::Done(self.finish()))

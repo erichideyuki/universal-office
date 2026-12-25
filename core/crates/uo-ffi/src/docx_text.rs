@@ -149,9 +149,9 @@ pub fn docx_to_text(bytes: &[u8], html: bool, flags: u32, title: Option<&str>) -
     let images = Some(if flags & DOCX_TEXT_OMIT_IMAGES != 0 { ImagesMode::Omit } else { ImagesMode::Data });
     if html {
         let full_document = Some(flags & DOCX_TEXT_FRAGMENT == 0);
-        Ok(to_html(&ed, &HtmlOptions { full_document, title, images }))
+        Ok(to_html(&ed, &HtmlOptions { full_document, title, images, ts_losses: false }))
     } else {
-        to_markdown(&ed, &MarkdownOptions { title, images }).map_err(export_error)
+        to_markdown(&ed, &MarkdownOptions { title, images, ts_losses: false }).map_err(export_error)
     }
 }
 

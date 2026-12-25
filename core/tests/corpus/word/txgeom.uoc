@@ -247,7 +247,6 @@ o path 79.31 619.4 200.9 700.6 =
 o path 309.33 619.44 430.66 700.5 =
 
 === tg-02
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -372,7 +371,6 @@ o path 309.31 = 431.65 360.93 =
 o path 309.29 619.29 430.71 = =
 
 === tg-04
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -448,7 +446,6 @@ o path 17.5 593.33 262.5 700.56 =
 o path 308.49 619.29 432.56 701.52 =
 
 === tg-05
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -737,7 +734,6 @@ o path 79.5 619.5 200.71 700.5 =
 o path 309.5 = 430.5 700.71 =
 
 === tg-09
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -813,7 +809,6 @@ o path 95.41 650.09 184.59 669.91 =
 o path 332.91 630.7 407.09 689.3 =
 
 === tg-10
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -889,7 +884,6 @@ o path 324.5 = 415.5 700.5 =
 o path 309.5 = 430.5 = =
 
 === tg-11
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -968,7 +962,6 @@ o path 79.38 619.38 200.67 700.5 =
 o path 309.5 619.5 430.5 = =
 
 === tg-12
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1048,7 +1041,6 @@ o path 79.31 619.4 200.9 700.6 =
 o path 309.3 619.17 431 700.7 =
 
 === tg-13
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1127,7 +1119,6 @@ o path 79.33 619.5 200.5 700.5 =
 o path 308.35 618.61 432.5 701.62 =
 
 === tg-14
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1209,7 +1200,6 @@ o path 79.32 619.45 200.68 700.55 =
 o path 309.33 619.31 431.18 700.69 =
 
 === tg-15
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1281,7 +1271,6 @@ o path 79.26 619.17 200.91 700.83 =
 o path 309.5 619.5 430.5 700.5 =
 
 === tg-16
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1356,7 +1345,6 @@ o path 309.5 619.5 430.5 700.5 =
 o path 263.33 634.33 300.67 710.67 =
 
 === tg-17
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1427,7 +1415,6 @@ o path 23.33 634.5 70.5 710.67 =
 o path 289.5 = 300.71 711.08 =
 
 === tg-18
-@ why engine: Write draws the presets that preset_path_local does not know (callouts, scrolls, moon …) as a rectangle
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

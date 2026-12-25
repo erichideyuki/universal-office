@@ -254,8 +254,8 @@ fn b_commands_exports_and_odt() {
     let o = unsafe { uo_shell_open_odt(env, op, ol, dp, dl) };
     assert!(!o.is_null());
     assert!(json(o, 16, &[]).1.contains("#a"));
-    // fix round 2: the .odt is the loaded format, its styles the ODF's (stylesEditable() false)
-    assert_eq!(json(o, 18, &[]).1, "{\"format\":\"odt\",\"odtStyles\":true}");
+    // the .odt is the loaded format, and its styles are the document's
+    assert_eq!(json(o, 18, &[]).1, "{\"format\":\"odt\",\"odtStyles\":false}");
     // SAFETY: freed once.
     unsafe {
         uo_session_free(o);

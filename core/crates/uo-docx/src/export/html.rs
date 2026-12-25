@@ -3,10 +3,10 @@
 //! comments as highlights plus a list. The output is built in UTF-16 code units and converted at the
 //! end (see [`crate::u16buf`]).
 //!
-//! Faithful to the TS, quirks included: a note's text is HTML-escaped twice; `HIGHLIGHTS[name]` of an
-//! `Object.prototype` name gives the function's source text; the list builder of a run of list items
-//! stops at the first item shallower than the first one (the rest of the run is dropped); the
-//! cells of a table are finalized (top-level paragraphs only) and its nested tables are not.
+//! Faithful to the TS, quirks included: `HIGHLIGHTS[name]` of an `Object.prototype` name gives the function's source text; the
+//! cells of a table are finalized (top-level paragraphs only) and its nested tables are not. What the TS lost is kept, but for
+//! [`HtmlOptions::ts_losses`]: the text of text boxes, the items of a list after the first one shallower than its start, and
+//! the characters of a note, which it escaped twice.
 
 use std::borrow::Cow;
 
@@ -43,6 +43,8 @@ pub struct HtmlOptions<'a> {
     pub full_document: Option<bool>,
     pub title: Option<&'a str>,
     pub images: Option<ImagesMode>,
+    /// what the TS lost is lost (the strict replays of its captures)
+    pub ts_losses: bool,
 }
 
 /// The deepest table nesting rendered (the reader stops at `max_nesting` = 64 stories; a model built
@@ -55,6 +57,9 @@ struct Ctx<'a, 'd> {
     used_comments: OrderedNumbers,
     notes: Vec<U16Buf>,
     images_omit: bool,
+    ts_losses: bool,
+    /// text boxes around
+    boxes: usize,
 }
 
 /// `HIGHLIGHTS[name] ?? name`: the table, and what V8 gives for the names `Object.prototype` has.
@@ -185,7 +190,11 @@ fn run_html(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
                     escape_html_into(&mut joined, r.text.units());
                 }
             }
-            escape_html_into(&mut note, trim_units(joined.units()));
+            if ctx.ts_losses {
+                escape_html_into(&mut note, trim_units(joined.units()));
+            } else {
+                note.push_units(trim_units(joined.units()));
+            }
         }
         ctx.notes.push(note);
         out.push_str("<sup class=\"uw-note\"><a id=\"noteref-");
@@ -196,6 +205,11 @@ fn run_html(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
         out.push_str(&seq.to_string());
         out.push_str("</a></sup>");
         return out;
+    }
+    if !ctx.ts_losses
+        && let Some(b) = drawing_html(run, ctx)
+    {
+        return b;
     }
     let mut text = U16Buf::new();
     escape_html_into(&mut text, run.text.units());
@@ -287,6 +301,36 @@ fn run_html(run: &Run, ctx: &mut Ctx<'_, '_>) -> U16Buf {
         out.push_str("</span>");
     }
     out
+}
+
+/// The text of a text box or of the drawings of a group, where the drawing is. Text only: a `<p>` holds no other block.
+fn drawing_html(run: &Run, ctx: &mut Ctx<'_, '_>) -> Option<U16Buf> {
+    let ext = run.ext()?;
+    let mut out = U16Buf::new();
+    if ctx.boxes >= MAX_TABLE_DEPTH {
+        return Some(out);
+    }
+    ctx.boxes += 1;
+    if let Some(tb) = ext.textbox.as_deref() {
+        let mut inner = U16Buf::new();
+        for (i, p) in final_paragraphs(tb.content.flat_paragraphs()).paras.iter().enumerate() {
+            if i > 0 {
+                inner.push_str("<br>");
+            }
+            for r in &p.runs {
+                inner.push_buf(&run_html(r, ctx));
+            }
+        }
+        if !inner.is_empty() {
+            out.push_str("<span class=\"uw-box\" style=\"display:inline-block;padding:.2em .4em\">");
+            out.push_buf(&inner);
+            out.push_str("</span>");
+        }
+    } else if let Some(g) = ext.group.as_deref() {
+        g.items.iter().for_each(|i| out.push_buf(&run_html(&i.run, ctx)));
+    }
+    ctx.boxes -= 1;
+    (ext.textbox.is_some() || ext.group.is_some()).then_some(out)
 }
 
 /// `[…].join(',')` of a number: `null` is the empty string.
@@ -436,10 +480,13 @@ fn open_frame(items: &[ListItem], i: usize) -> Option<ListFrame> {
 /// `listHtml`: the nested list of a run of list items, built as the TS `build` does (one call from
 /// the first item's level; an item shallower than that, or deeper after a shallower one, ends the
 /// list and the items left are dropped), with an explicit stack instead of the recursion.
-fn list_html(items: &[ListItem]) -> U16Buf {
+/// Without `ts` nothing is dropped: an item between two levels is in a list of its own, and one shallower than the first starts
+/// another list.
+fn list_html(items: &[ListItem], ts: bool) -> U16Buf {
     let Some(first) = open_frame(items, 0) else { return U16Buf::new() };
     let mut stack = vec![first];
     let mut i = 0usize;
+    let mut out = U16Buf::new();
     loop {
         let Some(top) = stack.last_mut() else { return U16Buf::new() };
         let level = top.level;
@@ -463,10 +510,24 @@ fn list_html(items: &[ListItem]) -> U16Buf {
         let Some(mut done) = stack.pop() else { return U16Buf::new() };
         done.html.push_str(&format!("</{}>", done.tag));
         match stack.last_mut() {
-            None => return done.html,
+            None => {
+                out.push_buf(&done.html);
+                match open_frame(items, i).filter(|_| !ts) {
+                    Some(next) => stack.push(next),
+                    None => return out,
+                }
+            }
             Some(parent) => {
                 let mut li = parent.li.take().unwrap_or_default();
                 li.push_buf(&done.html);
+                if !ts
+                    && items.get(i).is_some_and(|n| n.ilvl > parent.level)
+                    && let Some(child) = open_frame(items, i)
+                {
+                    parent.li = Some(li);
+                    stack.push(child);
+                    continue;
+                }
                 li.push_str("</li>");
                 parent.html.push_buf(&li);
             }
@@ -483,11 +544,14 @@ fn body_html(fin: &FinalDoc<'_>, ctx: &mut Ctx<'_, '_>) -> U16Buf {
             && let Some(num) = &p.props.numbering
         {
             let inner = para_inner(p, ctx);
-            list_buf.push(ListItem { ilvl: num.ilvl.to_number(), decimal: &*num.kind == "decimal", inner });
+            let ilvl = num.ilvl.to_number();
+            // a level that is not a number equals none, itself included
+            let ilvl = if ilvl.is_nan() && !ctx.ts_losses { 0.0 } else { ilvl };
+            list_buf.push(ListItem { ilvl, decimal: &*num.kind == "decimal", inner });
             continue;
         }
         if !list_buf.is_empty() {
-            parts.push(list_html(&list_buf));
+            parts.push(list_html(&list_buf, ctx.ts_losses));
             list_buf.clear();
         }
         match b {
@@ -496,7 +560,7 @@ fn body_html(fin: &FinalDoc<'_>, ctx: &mut Ctx<'_, '_>) -> U16Buf {
         }
     }
     if !list_buf.is_empty() {
-        parts.push(list_html(&list_buf));
+        parts.push(list_html(&list_buf, ctx.ts_losses));
         list_buf.clear();
     }
 
@@ -562,6 +626,8 @@ pub fn to_html_units(doc: &ExportDoc<'_>, opts: &HtmlOptions<'_>) -> Vec<u16> {
         used_comments: OrderedNumbers::default(),
         notes: Vec::new(),
         images_omit: opts.images == Some(ImagesMode::Omit),
+        ts_losses: opts.ts_losses,
+        boxes: 0,
     };
     let body = body_html(&fin, &mut ctx);
     if opts.full_document == Some(false) {

@@ -1,0 +1,4785 @@
+uo-corpus 1
+
+=== pb-365
+@ ext ppt
+@ file slides/samples/playback/pb-365.ppt
+--- !office
+clock 33
+frames 142
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+fx Zoom 3 0.5 0 1 -
+moves 18-33
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 48.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.98
+fx Fade 3 0.5 0 1 -
+fx Spin 3 2 0 1 -
+moves 66-141
+
+=== pb-config
+@ ext ppt
+@ file slides/samples/playback/pb-config.ppt
+@ why measure: the frame before a push already differs
+--- !office
+clock 33
+frames 127
+slide 1
+enter PushLeft 1 advance 1
+way push 30 | 3:0.02 8:0.14 12:0.31 15:0.49 18:0.67 22:0.85 27:0.98
+fx Fade 3 0.5 0 1 -
+fx Fly 3 0.5 0 1 -
+moves 31-63
+track 0 31 C0392B F4F4F0 entr:fade/500
+part 0049DHKPTXafjnquy*17;
+box 32 -
+box 36 120 159 399 360
+box 48 120 159 396 360
+track 1 31 2980B9 F4F4F0 entr/500
+part 0*17;6ELTaiqxy*8;
+box 32 -
+box 48 546 519 819 540
+box 52 540 417 816 540
+box 56 540 318 816 519
+box 60 540 216 816 420
+slide 2
+enter PushLeft 1 advance 1
+seen 63 94 30
+way push 30 | 3:0.09 8:0.49 12:0.82 15:0.73 18:0.92 22:0.98 27:0.99
+fx Zoom 3 0.5 0 1 -
+moves 95-112
+track 0 95 27AE60 F4F4F0 entr/500
+part 00012479DHMQWbjpyz*15;
+box 96 -
+box 100 441 231 519 288
+box 104 405 207 555 315
+box 108 372 180 591 339
+box 112 342 159 621 360
+
+=== pb-enfase
+@ ext ppt
+@ file slides/samples/playback/pb-enfase.ppt
+@ why engine: repeated and turned effects of emphasis end one frame early; the effects that change a colour through the others go another way round
+--- !office
+clock 33
+frames 1129
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.82 14:0.99
+fx GrowShrink 3 2 0 1 -
+fx Spin 3 2 0 1 -
+fx Transparency 3 - 0 1 -
+fx ChangeFillColor 3 2 0 1 -
+fx ChangeLineColor 3 2 0 1 -
+fx ChangeFontColor 3 2 0 1 -
+moves 16-143 146-155 158-158 161-163 166-167 170-181 185-193 198-199 202-202 210-211 240-241 270-271 274-274 300-301
+track 0 16 C0392B F4F4F0 emph/2000
+part yyz*304;
+box 17 30 99 306 270
+box 21 27 96 312 273
+box 25 27 96 315 273
+box 29 18 90 324 279
+box 33 12 87 327 282
+box 37 6 84 330 285
+box 41 6 81 336 288
+box 45 0 78 339 291
+box 49 0 75 342 294
+box 53 0 72 348 297
+box 57 0 72 348 300
+box 61 0 69 354 303
+box 65 0 66 360 306
+box 69 0 63 366 309
+box 73 0 60 372 309
+box 77 0 57 375 312
+box 81 27 96 315 273
+track 1 16 2980B9 F4F4F0 emph/2000
+part y*63;xwwvvuutts*4;rrs*4;ttuuuvvwwxyxwwvvuuutts*9;ttuuuvvwwxy*184;
+box 17 342 99 618 270
+box 81 336 63 624 306
+box 85 336 36 624 306
+box 89 360 30 600 306
+box 93 396 42 567 306
+box 97 354 30 606 306
+box 101 336 39 624 306
+box 105 336 69 624 303
+box 109 336 87 624 282
+box 113 336 51 624 306
+box 117 342 33 618 306
+box 121 375 33 588 306
+box 125 378 33 585 306
+box 129 342 30 621 306
+box 133 336 48 624 306
+box 137 336 84 624 285
+box 141 342 99 618 270
+track 2 16 27AE60 F4F4F0 emph:image
+part y*123;V*183;
+tone 16 25AD5E
+box 17 648 99 930 270
+box 33 654 99 930 270
+tone 139 8BD0A7
+box 139 648 99 930 270
+track 3 16 8E44AD F4F4F0 emph/2000
+part y*130;xxxw4110*169;
+tone 16 8B42AB
+box 17 30 315 306 486
+tone 143 9345A2
+tone 146 98489B
+tone 150 9E4A93
+tone 153 A14D8B
+box 153 78 396 240 405
+box 157 -
+tone 158 A95182
+tone 163 B05477
+tone 167 B75870
+tone 171 BD5A67
+tone 176 C45E5F
+tone 179 C86158
+tone 182 CB6151
+tone 186 D2654A
+tone 191 DB693E
+tone 195 E26C37
+tone 198 E56E30
+track 4 16 F39C12 F4F4F0 emph/2000
+part y*183;w*46;xy*76;
+tone 16 F09A11
+box 17 342 315 618 486
+box 201 342 318 618 483
+box 245 342 318 618 486
+box 249 342 315 618 486
+track 5 16 16A085 F4F4F0 emph/2000
+part y*306;
+tone 16 139F83
+box 17 654 315 930 486
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 322.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx ChangeFontSize 3 2 0 1 -
+fx ChangeFontStyle 3 - 0 1 -
+fx ChangeFont 3 - 0 1 -
+fx BoldFlash 3 2 0 1 -
+fx Blast 3 2 0 1 -
+fx BoldReveal 3 - 0 1 -
+moves 346-346 353-353 359-360 366-366 373-373 380-380 387-390 393-393 400-400 419-420 430-430 436-436 449-450 461-473 479-480 509-510 519-519
+track 0 338 2C3E50 F4F4F0 emph/2000
+part z*35;y*159;
+tone 338 2A3C4C
+box 339 30 99 312 270
+track 1 338 D35400 F4F4F0 emph
+part y*163;z*31;
+tone 338 D05200
+box 339 342 99 618 270
+box 471 342 99 618 300
+box 475 342 99 618 273
+box 499 315 99 618 309
+box 503 312 99 648 384
+track 2 338 7F8C8D F4F4F0 emph
+part z*194;
+tone 338 7C8B8B
+box 339 648 99 930 270
+track 3 338 34495E F4F4F0 emph/2000
+part z*194;
+tone 338 31465B
+box 339 30 315 312 486
+track 4 338 E74C3C F4F4F0 emph/2000
+part y*123;rhYPF6ETiz*44;2210*15;
+box 339 342 315 618 486
+box 463 342 351 618 450
+box 467 336 381 624 420
+box 468 336 360 624 441
+box 469 324 339 624 462
+box 470 324 318 636 480
+box 471 318 297 642 501
+box 475 312 270 648 528
+box 514 312 270 642 522
+box 519 -
+track 5 338 1ABC9C F4F4F0 emph
+part y*194;
+tone 338 18BB99
+box 339 654 315 930 486
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 532.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.98
+fx BrushOnColor 3 0.5 0 1 -
+fx BrushOnUnderline 3 0.5 0 1 -
+fx ColorBlend 3 0.5 0 1 -
+fx ColorWave 3 1 0 1 -
+fx ComplementaryColor 3 0.5 0 1 -
+fx ComplementaryColor2 3 0.5 0 1 -
+moves 549-549 565-570 598-599 621-636 658-659 666-666 670-670 673-673 676-676 679-679 682-682 685-685 688-691 718-751
+track 0 548 C0392B F4F4F0 emph/1200
+part y0*203;
+tone 548 BE3728
+tone 549 E66F2F
+box 549 -
+track 1 548 2980B9 F4F4F0 emph/1160
+part y*204;
+tone 548 267FB7
+box 549 342 99 618 270
+track 2 548 27AE60 F4F4F0 emph/500
+part y*74;x0*129;
+tone 548 28AC5F
+box 549 654 99 930 270
+box 621 648 99 930 270
+tone 622 37A658
+tone 623 43A054
+box 623 648 126 816 243
+tone 624 519D54
+tone 625 5E9854
+box 625 -
+tone 626 6B964F
+tone 627 779149
+tone 628 848D46
+tone 629 918A46
+tone 630 9E8542
+tone 631 AB8142
+tone 632 B97D3B
+tone 633 C47837
+tone 634 D17537
+tone 635 DE7131
+tone 636 E66F31
+track 3 548 8E44AD F4F4F0 emph/2800
+part y*88;0*116;
+tone 548 8B42A9
+box 549 30 315 306 486
+tone 636 E66F2F
+box 636 -
+track 4 548 F39C12 F4F4F0 emph/500
+part y*173;x10*29;
+tone 548 F09A11
+box 549 342 315 618 486
+tone 721 F0A90F
+box 721 342 315 621 486
+tone 722 F0C60F
+box 722 339 336 621 462
+tone 723 F2E20D
+tone 724 E1F20F
+tone 725 C1F00D
+box 725 -
+tone 726 A6F20F
+tone 727 88F00D
+tone 728 68F20F
+tone 729 4DF20F
+tone 730 2DF20F
+tone 731 10F20F
+tone 732 0FF22D
+tone 733 0DF049
+tone 734 0FF269
+tone 735 0FF086
+tone 736 0FF299
+track 5 548 16A085 F4F4F0 emph/500
+part y*189;0*15;
+tone 548 139F83
+box 549 654 315 930 486
+tone 736 139E8D
+tone 737 14899E
+box 737 768 396 909 486
+tone 738 14649E
+tone 739 133F9E
+tone 740 141B9E
+tone 741 30149F
+box 741 -
+tone 742 54139E
+tone 743 7A149D
+tone 744 9E169D
+tone 745 9E1477
+tone 746 9E1353
+tone 747 9D142F
+tone 748 9D1C13
+tone 749 9E3F13
+tone 750 9E6614
+tone 751 9D8314
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 753.1 15
+way fade 15 | 2:0.01 4:0.09 6:0.24 8:0.44 9:0.55 11:0.74 14:0.95
+fx ContrastingColor 3 0.5 0 1 -
+fx Darken 3 0.5 0 1 -
+fx Desaturate 3 0.5 0 1 -
+fx FlashBulb 3 0.5 0 1 -
+fx Flicker 3 0.5 0 1 w
+fx GrowWithColor 3 0.5 0 1 -
+moves 768-768 771-802 807-808 816-891
+track 0 768 2C3E50 F4F4F0 emph/500
+part z*8;40*116;
+tone 768 293C4F
+box 769 30 99 312 270
+tone 771 2A344C
+tone 772 292D4F
+tone 774 342A4F
+tone 775 3B294D
+box 776 30 99 309 270
+tone 777 4B2A4F
+box 777 108 180 240 189
+tone 779 4B2C42
+tone 780 4D293B
+box 781 -
+tone 782 4D2A2E
+tone 784 4F342A
+tone 785 4D3C2A
+track 1 768 D35400 F4F4F0 emph/500
+part y*21;0*104;
+tone 768 D05200
+box 769 342 99 618 270
+tone 786 C95000
+tone 787 C04B00
+tone 788 B54900
+tone 789 AC4600
+box 789 441 177 513 192
+tone 790 A44202
+tone 791 9B3F02
+tone 792 933B02
+tone 793 893802
+box 793 -
+tone 794 7F3602
+tone 795 773104
+tone 796 6E2E03
+tone 797 672A02
+tone 798 5F2704
+tone 799 562502
+tone 800 4D2002
+track 2 768 7F8C8D F4F4F0 emph/500
+part z*125;
+tone 768 7C8B8A
+box 769 648 99 930 270
+tone 802 848484
+track 3 768 34495E F4F4F0 emph:fade/500
+part z*48;ulcXXY*5;XXakuz*62;
+tone 768 31465B
+box 769 30 315 312 486
+tone 816 43566B
+tone 817 647381
+box 817 27 312 312 486
+tone 818 818F99
+tone 819 919BA5
+box 821 27 312 315 489
+tone 828 84929D
+tone 829 647683
+box 829 27 312 312 486
+tone 830 46596C
+tone 831 31465B
+box 833 30 315 312 486
+track 4 768 E74C3C F4F4F0 emph/500
+part y*63;vneWNF704BKTcksy*47;
+box 769 342 315 618 486
+box 837 -
+box 841 339 315 621 486
+box 845 342 315 618 486
+track 5 768 1ABC9C F4F4F0 emph/1550
+part y*79;w10*44;
+box 769 654 315 930 486
+box 848 648 342 846 456
+box 849 648 339 846 459
+box 853 -
+slide 5
+enter FadeSmoothly 0.5 advance 1
+start 894.1 15
+way fade 15 | 2:0.01 4:0.10 6:0.25 8:0.44 9:0.55 11:0.75 14:0.95
+fx Lighten 3 0.5 0 1 -
+fx StyleEmphasis 3 0.5 0 1 -
+fx Teeter 3 1 0 1 -
+fx VerticalGrow 3 3 0 1 w
+fx Wave 3 0.5 0 1 -
+fx FlashOnce 3 1 0 1 -
+moves 909-909 912-927 942-945 948-972 975-995 1016-1017 1040-1060 1063-1098 1106-1107
+track 0 909 C0392B F4F4F0 emph/500
+part yyyzyxvtrpnljifdbZ*202;
+tone 909 BE3728
+box 910 30 99 306 270
+tone 912 C63829
+tone 913 CD3A2C
+box 914 30 99 309 270
+tone 915 D34433
+tone 916 D7493A
+tone 918 DB5445
+tone 919 DD5A4C
+tone 920 E06152
+tone 921 E16659
+tone 923 E57366
+tone 924 E6776D
+tone 925 E87E73
+tone 926 EB857B
+track 1 909 2980B9 F4F4F0 emph/500
+part y*18;x*15;y*124;x*4;yx*4;y*53;
+tone 909 267FB7
+box 910 342 99 618 270
+track 2 909 27AE60 F4F4F0 emph/1000
+part y*34;z*7;yyz*4;yyyzzzyyz*5;y*159;
+box 910 654 99 930 270
+box 926 648 99 930 270
+box 930 654 99 930 270
+box 942 648 99 933 273
+box 946 648 96 933 273
+box 950 648 99 930 273
+box 954 648 96 933 273
+box 962 648 99 930 273
+box 966 648 96 933 273
+box 970 648 99 933 273
+box 974 648 99 930 270
+box 990 654 99 930 270
+box 1046 648 99 930 270
+box 1050 654 99 930 270
+box 1106 648 99 930 270
+box 1110 654 99 930 270
+track 3 909 8E44AD F4F4F0 emph/3000
+part y*67;z*7;y0*68;z*7;y*69;
+box 910 30 315 306 486
+box 978 30 312 306 489
+box 984 -
+box 1052 30 312 306 489
+box 1058 30 312 306 486
+box 1062 30 315 306 486
+track 4 909 F39C12 F4F4F0 emph/1150
+part y*155;xwvuuvvvuuuwxy*51;
+box 910 342 315 618 486
+box 1066 336 279 624 510
+box 1070 342 279 618 450
+box 1074 336 279 624 510
+box 1078 342 315 618 486
+track 5 909 16A085 F4F4F0 entr/1000
+part 0*189;y*30;
+box 910 -
+box 1098 654 315 930 486
+
+=== pb-entrada
+@ ext ppt
+@ file slides/samples/playback/pb-entrada.ppt
+@ why engine: the course of some entrances (Zipper, Compress, Curve up, Rise up …) and the first effect of slide 5, half a second late in the film
+--- !office
+clock 33
+frames 2657
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+fx Appear 3 0.001 0 1 -
+fx Fade 3 0.5 0 1 -
+fx Fly 3 0.5 0 1 -
+fx Float 3 1 0 1 -
+fx Split 3 0.5 0 1 -
+fx Wipe 3 0.5 0 1 -
+moves 17-108
+track 0 16 C0392B F4F4F0 entr/1
+part 000y*35;xxxy*53;
+box 17 -
+box 19 30 99 306 270
+track 1 16 2980B9 F4F4F0 entr:fade/500
+part 0009DHKPTWafimqvy*17;xwUahotwy*53;
+box 17 -
+box 21 339 99 621 270
+box 25 342 99 621 270
+box 29 342 99 618 270
+track 2 16 27AE60 F4F4F0 entr/500
+part 0*17;9JTeoy*72;
+box 17 -
+box 33 654 513 930 540
+box 37 648 399 930 540
+box 41 648 282 930 453
+box 45 648 165 930 339
+box 49 648 99 930 270
+box 61 654 99 930 270
+track 3 16 8E44AD F4F4F0 entr:fade/1000
+part 0*33;369EKQWchknqrtvwwxwwv*5;wy*35;
+box 17 -
+box 49 387 72 573 369
+box 53 216 207 498 456
+box 57 96 243 405 504
+box 61 30 315 324 528
+box 65 0 354 279 537
+box 69 0 366 261 540
+box 77 24 324 300 498
+box 81 30 315 306 486
+track 4 16 F39C12 F4F4F0 entr:barn(inVertical)/500!
+part 0*63;25AFJOTXchlquxy*17;
+box 17 -
+box 81 342 315 618 486
+track 5 16 16A085 F4F4F0 entr:wipe(down)/500!
+part 0*78;26AFKOTXcglpuxyy
+box 17 -
+box 45 675 336 903 339
+box 49 -
+box 97 648 432 930 486
+box 101 651 381 930 486
+box 105 654 330 930 486
+box 109 654 315 930 486
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 110.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Circle 3 2 0 1 -
+fx Wheel 3 2 0 1 -
+fx RandomBars 3 0.5 0 1 -
+fx GrowAndTurn 3 1 0 1 -
+fx Zoom 3 0.5 0 1 -
+fx Swivel 3 5 0 1 -
+moves 132-460
+track 0 126 2C3E50 F4F4F0 entr:circle(in)/2000!
+part 0*9;1112345679BDFHKMORTVXZbdegijqmnpqrstuvvwxxyyyz*282;
+box 127 -
+box 135 30 99 309 270
+box 139 30 99 312 270
+track 1 126 D35400 F4F4F0 entr:wheel(1)/2000!
+part 0*65;112345689ABDEFFGHIKLMNPQRSTUVWXYabcdfghijklmnoprstuvwxxy*216;
+box 127 -
+box 191 480 99 522 177
+box 195 480 99 606 180
+box 199 480 99 621 183
+box 203 480 99 621 198
+box 207 480 99 621 246
+box 211 480 99 618 270
+box 219 411 99 618 270
+box 223 342 99 618 270
+track 2 126 7F8C8D F4F4F0 entr:randombar(horizontal)/500!
+part 0*124;25BHNSYdjotxz*200;
+box 127 -
+box 251 651 114 930 261
+box 255 648 99 930 270
+track 3 126 34495E F4F4F0 entr:fade/1000
+part 0*144;1112345679ACEHKNQTXbglqwz*168;
+box 127 -
+box 267 159 384 180 417
+box 271 138 363 201 438
+box 275 117 342 222 459
+box 279 93 324 246 477
+box 283 69 312 270 489
+box 287 51 306 291 495
+box 291 36 309 303 492
+box 295 30 315 312 486
+track 4 126 E74C3C F4F4F0 entr/500
+part 0*170;1357BEINSXeksy*153;
+box 127 -
+box 295 468 393 492 408
+box 299 432 369 531 432
+box 303 396 348 564 453
+box 307 354 324 606 477
+box 311 342 315 618 486
+track 5 126 1ABC9C F4F4F0 entr/5000
+part 0*184;469CGIMPRUXZcehilmpqrtuvwxxy*5;xxwvutrqpnljhfcZYURPMJHDA741147AEHKMQSVYadfhkmnprstuvwxy*6;xxwvutrqomlihecZWUROLIFC9630269CEILORUWZcegikmoprtuvwxxy*4;
+box 127 -
+box 311 774 315 807 486
+box 315 750 315 834 486
+box 319 720 315 858 486
+box 323 696 315 882 486
+box 327 678 315 900 486
+box 331 666 315 918 486
+box 335 654 315 924 486
+box 339 654 315 930 486
+box 343 654 315 924 486
+box 347 660 315 921 486
+box 351 678 315 906 486
+box 355 696 315 882 486
+box 359 720 315 858 486
+box 363 744 315 837 486
+box 367 774 315 804 486
+box 371 780 315 798 486
+box 375 750 315 828 486
+box 379 726 315 858 486
+box 383 702 315 882 486
+box 387 678 315 903 486
+box 391 666 315 912 486
+box 395 654 315 924 486
+box 399 654 315 930 486
+box 403 654 315 924 486
+box 407 660 315 918 486
+box 411 672 315 909 486
+box 415 690 315 891 486
+box 419 714 315 867 486
+box 423 744 315 840 486
+box 427 768 315 813 486
+box 431 786 315 798 486
+box 435 756 315 822 486
+box 439 726 315 855 486
+box 443 702 315 876 486
+box 447 684 315 894 486
+box 451 666 315 912 486
+box 455 654 315 927 486
+box 459 654 315 930 486
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 462.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Bounce 3 2 0 1 -
+fx Blinds 3 0.5 0 1 -
+fx Box 3 2 0 1 -
+fx Checkerboard 3 0.5 0 1 -
+fx Crawl 3 5 0 1 -
+fx Diamond 3 2 0 1 -
+moves 480-613 616-782 787-841
+track 0 478 C0392B F4F4F0 entr:wipe(down)/2000
+part 00013579CFIKNPSVYeiklfhkorsttuvvwwxxy*4;zuvwxy*6;wxyyyxxy*308;
+box 479 -
+box 483 0 48 117 93
+box 487 0 9 159 96
+box 491 0 0 180 111
+box 495 0 0 201 156
+box 499 0 108 222 255
+box 503 0 48 246 216
+box 507 0 39 255 210
+box 511 0 39 264 210
+box 515 0 45 276 216
+box 519 12 99 288 261
+box 523 18 78 297 252
+box 527 24 81 300 252
+box 531 27 93 306 264
+box 535 30 99 306 270
+track 1 478 2980B9 F4F4F0 entr:blinds(horizontal)/500!
+part 0*63;26BFKOTYchmqvxy*289;
+box 479 -
+box 543 342 99 618 249
+box 547 342 99 618 258
+box 551 342 99 618 267
+box 555 342 99 618 270
+track 2 478 27AE60 F4F4F0 entr:box(in)/2000!
+part 0*79;1234579BDFHJLNOQSUVXYabdefhijklmnopqrsttuvvwwx*4;y*238;
+box 479 -
+box 559 648 99 930 270
+box 571 654 99 930 270
+track 3 478 8E44AD F4F4F0 entr:checkerboard(across)/500!
+part 0*139;159EJNSXcglqwy*214;
+box 479 -
+box 619 30 315 297 486
+box 623 30 315 306 486
+track 4 478 F39C12 F4F4F0 entr/5000
+part 0*154;11223344556677899AABBCCDDEEFFGGHIIJJKKLLMMNNOPPQQRRSSTTUUVVVWWXYYZZaabbccddeeffghhiijjkkllmmnooppqqrrssttuuvwwxxy*100;
+box 479 -
+box 631 366 537 597 540
+box 635 354 531 606 540
+box 639 348 525 612 540
+box 643 342 519 618 540
+box 647 342 513 618 540
+box 651 342 507 618 540
+box 655 342 504 618 540
+box 659 342 498 618 540
+box 663 342 492 618 540
+box 667 342 486 618 540
+box 671 342 480 618 540
+box 675 342 474 618 540
+box 679 342 468 618 540
+box 683 342 462 618 540
+box 687 342 456 618 540
+box 691 342 450 618 540
+box 695 342 444 618 540
+box 699 342 438 618 540
+box 703 342 432 618 540
+box 707 342 426 618 540
+box 711 342 420 618 540
+box 715 342 414 618 540
+box 719 342 408 618 540
+box 723 342 402 618 540
+box 727 342 396 618 540
+box 731 342 390 618 540
+box 735 342 384 618 540
+box 739 342 378 618 540
+box 743 342 372 618 540
+box 747 342 366 618 537
+box 751 342 360 618 531
+box 755 342 354 618 528
+box 759 342 348 618 522
+box 763 342 342 618 516
+box 767 342 336 618 510
+box 771 342 330 618 504
+box 775 342 324 618 498
+box 779 342 318 618 492
+box 783 342 315 618 486
+track 5 478 16A085 F4F4F0 entr:diamond(in)/2000!
+part 0*313;11223456789BCEFHJLNPRTVXacefhjlmopqrstuvwwxxy*9;
+box 479 -
+box 791 654 315 930 486
+box 795 651 315 930 486
+box 799 648 315 930 486
+box 803 654 315 930 486
+box 807 651 315 930 486
+box 811 654 315 930 486
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 844.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Dissolve 3 0.5 0 1 -
+fx FlashOnce 3 1 0 1 -
+fx Peek 3 0.5 0 1 -
+fx Plus 3 2 0 1 -
+fx Spiral 3 1 0 1 -
+fx Stretch 3 0.5 0 1 -
+moves 862-877 907-922 927-982 985-1028
+track 0 860 2C3E50 F4F4F0 entr:dissolve/500!
+part 000126CJRZhotxyz*112;yxwxz*38;
+box 861 -
+box 865 30 99 309 270
+box 869 30 99 312 270
+track 1 860 D35400 F4F4F0 entr/1000
+part 0*17;y*30;0*122;
+box 861 -
+box 877 342 99 618 270
+box 907 -
+box 993 507 195 597 240
+box 997 -
+track 2 860 7F8C8D F4F4F0 entr:wipe(up)/500
+part 0*49;59EINSWbfkotyz*72;yvwz*32;
+box 861 -
+box 909 657 258 924 273
+box 913 648 207 930 273
+box 917 648 156 930 273
+box 921 648 105 930 273
+box 925 648 99 930 270
+track 3 860 34495E F4F4F0 entr:plus(in)/2000!
+part 0*72;1*4;22334556789ABCDEFGHJKMNOQRTVWYacefhjlnqsuvxyyz*48;
+box 861 -
+box 929 39 318 300 483
+box 933 33 315 306 486
+box 937 30 315 309 486
+box 945 30 315 312 486
+track 4 860 E74C3C F4F4F0 entr/1000
+part 0*126;112345679BCEGILNQSVYbfilptxy*16;
+box 861 -
+box 985 0 366 6 381
+box 989 198 192 258 228
+box 993 492 177 597 240
+box 997 648 276 786 360
+box 1001 588 378 762 486
+box 1005 432 402 648 534
+box 1009 336 357 582 510
+box 1013 342 315 618 486
+track 5 860 1ABC9C F4F4F0 entr/500
+part 0*153;159DHMPUYcgknswy
+box 861 -
+box 1013 786 315 792 486
+box 1017 750 315 828 486
+box 1021 714 315 870 486
+box 1025 678 315 906 486
+slide 5
+enter FadeSmoothly 0.5 advance 1
+start 1029.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx Strips 3 0.5 0 1 -
+fx Wedge 3 2 0 1 -
+fx Boomerang 3 1 0 1 -
+fx ColorReveal 3 0.08 0 1 -
+fx Credits 3 15 0 1 -
+fx EaseIn 3 1 0 1 -
+moves 1075-1122 1125-1167 1196-1197 1226-1227 1256-1257 1286-1287 1301-1600 1616-1617 1623-1653
+track 0 1045 C0392B F4F4F0 entr:strips(downLeft)/500!
+part 0*30;y*579;
+box 1046 -
+box 1075 30 99 306 270
+track 1 1045 2980B9 F4F4F0 entr:wedge/2000!
+part 0*30;BCEFHIJLMNOPQRSTUVVWXYZabcefgijlmnpqrstuvwxxy*296;xwvuutsrrqponnmlkjihgfeedcbaaZYXWVVUTTSRQPONMLKKJIHGGFEDCBA98876544321001123455678AABCDEEFGHIIJKLMNOPQQRSTUUVWXYYZabccdefghijkklmnoopqrsstuvwwxy*96;
+box 1046 -
+box 1078 342 99 618 183
+box 1082 339 99 621 183
+box 1086 342 99 621 183
+box 1090 342 99 621 192
+box 1094 339 99 621 213
+box 1098 342 99 621 237
+box 1102 342 99 618 264
+box 1106 342 99 618 270
+box 1418 342 99 618 264
+box 1422 342 99 618 255
+box 1426 342 99 618 252
+box 1430 342 99 618 240
+box 1434 342 99 618 231
+box 1438 342 99 618 222
+box 1442 342 99 618 213
+box 1446 342 99 618 204
+box 1450 342 99 618 195
+box 1454 342 99 618 183
+box 1458 342 99 618 174
+box 1462 342 99 618 165
+box 1466 342 99 618 156
+box 1470 342 99 618 147
+box 1474 342 99 618 138
+box 1478 342 99 618 126
+box 1482 351 99 606 111
+box 1486 -
+box 1490 342 249 612 270
+box 1494 342 240 618 270
+box 1498 342 231 618 270
+box 1502 342 222 618 270
+box 1506 342 213 618 270
+box 1510 342 204 618 270
+box 1514 342 195 618 270
+box 1518 342 183 618 270
+box 1522 342 174 618 270
+box 1526 342 165 618 270
+box 1530 342 156 618 270
+box 1534 342 147 618 270
+box 1538 342 135 618 270
+box 1542 342 126 618 270
+box 1546 342 117 618 270
+box 1550 342 114 618 270
+box 1554 342 108 618 270
+box 1558 342 99 618 270
+track 2 1045 27AE60 F4F4F0 entr:fade/1000
+part 0*81;1246765332*4;3469DIOTZejoty*502;
+box 1046 -
+box 1126 918 93 960 198
+box 1130 825 102 960 285
+box 1134 786 147 816 321
+box 1138 786 153 798 324
+box 1142 765 144 816 318
+box 1146 720 126 861 300
+box 1150 678 108 906 282
+box 1154 654 99 930 270
+box 1166 648 99 930 270
+box 1170 654 99 930 270
+box 1226 648 99 930 270
+box 1230 654 99 930 270
+box 1286 648 99 930 270
+box 1290 654 99 930 270
+box 1346 648 99 930 270
+box 1350 654 99 930 270
+box 1406 648 99 930 270
+box 1410 654 99 930 270
+box 1466 648 99 930 270
+box 1470 654 99 930 270
+box 1526 648 99 930 270
+box 1530 654 99 930 270
+box 1586 648 99 930 270
+box 1590 654 99 930 270
+box 1646 648 99 930 270
+box 1650 654 99 930 270
+track 3 1045 8E44AD F4F4F0 entr/520
+part 0*110;zzy*497;
+box 1046 -
+box 1155 30 315 306 486
+track 4 1045 F39C12 F4F4F0 entr/15000
+part 0*257;1234556789AABCDEFGGHIJKLMMNOPQRSSTUVVWXYZZabcdeffghijkllmnopqrsstuvwxxy*43;xy*4;xxyyyxxyyxxxyyxxxyyxxyyyxxyyyxxyyxxxyyxxxyyxxyyyxxyyyxxyyxxxyyxxxyxyyyxxyyxxxyyxxxyyxxyyyxxyyyxxyyxxxyyxxxyyxwwvutssrqpoonmlkjihgffedccbaZYYXWVUUTSRQQPONMLKKJIHGFFEDCBA998765433210*55;
+box 1046 -
+box 1302 354 534 606 540
+box 1306 348 525 612 540
+box 1310 342 516 618 540
+box 1314 342 507 618 540
+box 1318 342 498 618 540
+box 1322 342 489 618 540
+box 1326 342 477 618 540
+box 1330 342 468 618 540
+box 1334 342 459 618 540
+box 1338 342 450 618 540
+box 1342 342 441 618 540
+box 1346 342 432 618 540
+box 1350 342 420 618 540
+box 1354 342 411 618 540
+box 1358 342 402 618 540
+box 1362 342 393 618 540
+box 1366 342 384 618 540
+box 1370 342 372 618 540
+box 1374 342 363 618 537
+box 1378 342 354 618 528
+box 1382 342 345 618 516
+box 1386 342 336 618 507
+box 1390 342 327 618 498
+box 1394 342 315 618 489
+box 1398 342 306 618 480
+box 1402 342 297 618 471
+box 1406 342 288 618 459
+box 1410 342 279 618 450
+box 1414 342 270 618 441
+box 1418 342 261 618 432
+box 1422 342 252 618 423
+box 1426 342 243 618 414
+box 1430 342 234 618 402
+box 1434 342 225 618 393
+box 1438 342 213 618 384
+box 1442 342 204 618 375
+box 1446 342 195 618 366
+box 1450 342 186 618 357
+box 1454 342 177 618 345
+box 1458 342 168 618 336
+box 1462 342 156 618 327
+box 1466 342 147 618 318
+box 1470 342 138 618 309
+box 1474 342 129 618 300
+box 1478 342 120 618 288
+box 1482 342 111 618 279
+box 1486 342 99 618 267
+box 1490 342 87 618 258
+box 1494 342 78 618 249
+box 1498 342 69 618 240
+box 1502 342 60 618 231
+box 1506 342 51 618 222
+box 1510 342 42 618 210
+box 1514 342 30 618 201
+box 1518 342 21 618 192
+box 1522 342 12 618 183
+box 1526 342 3 618 174
+box 1530 342 0 618 165
+box 1534 342 0 618 153
+box 1538 342 0 618 144
+box 1542 342 0 618 135
+box 1546 342 0 618 126
+box 1550 342 0 618 117
+box 1554 342 0 618 108
+box 1558 342 0 618 99
+box 1562 342 0 618 90
+box 1566 342 0 618 81
+box 1570 342 0 618 72
+box 1574 342 0 618 60
+box 1578 342 0 618 51
+box 1582 342 0 618 42
+box 1586 342 0 618 33
+box 1590 342 0 621 24
+box 1594 348 0 612 15
+box 1598 354 0 603 3
+box 1602 -
+track 5 1045 16A085 F4F4F0 entr:wipe(right)/1000
+part 0*579;12468BDFIKMORTVYacehjmoqtvxyyy
+box 1046 -
+box 1626 726 315 762 486
+box 1630 711 315 789 486
+box 1634 693 315 810 486
+box 1638 678 315 834 486
+box 1642 660 315 861 486
+box 1646 642 315 888 486
+box 1650 633 315 915 486
+slide 6
+enter FadeSmoothly 0.5 advance 1
+start 1654.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.98
+fx LightSpeed 3 1 0 1 -
+fx Pinwheel 3 2 0 1 -
+fx RiseUp 3 1 0 1 -
+fx Swish 3 1 0 1 s
+fx ThinLine 3 0.5 0 1 s
+fx Unfold 3 1 0 1 -
+moves 1672-1702 1705-1762 1765-1826 1830-1937 1940-1941 1944-2044
+track 0 1670 2C3E50 F4F4F0 entr/1000
+part 0037BFJMQUXbfjmquyzzwspon*4;oruyz*343;
+box 1671 -
+box 1675 0 99 69 270
+box 1679 0 99 138 270
+box 1683 0 99 207 270
+box 1687 0 99 273 270
+box 1691 90 99 393 270
+box 1695 117 99 483 270
+box 1699 102 99 411 270
+box 1703 30 99 312 270
+box 1799 30 96 312 270
+box 1803 27 96 315 273
+box 1807 30 99 312 273
+box 1811 27 99 315 273
+box 1815 30 99 312 273
+box 1823 30 99 312 270
+track 1 1670 D35400 F4F4F0 entr:fade/2000
+part 0*44;1*5;2*4;33445566789AABCDEGHIJLMOQRUVXZbdfiknqswy*283;
+box 1671 -
+box 1711 462 162 498 207
+box 1715 447 159 513 210
+box 1719 438 147 522 225
+box 1723 444 132 516 240
+box 1727 420 120 540 249
+box 1731 408 135 552 234
+box 1735 396 105 564 267
+box 1739 426 96 537 273
+box 1743 378 84 582 288
+box 1747 372 117 588 255
+box 1751 366 60 594 309
+box 1755 396 54 567 315
+box 1759 336 51 624 318
+box 1763 342 99 618 270
+track 2 1670 7F8C8D F4F4F0 entr:fade/1000
+part 0*95;147BFHKMNQRUWXabegijlopsuvyz*253;
+box 1671 -
+box 1767 651 438 930 540
+box 1771 651 300 930 471
+box 1775 648 195 930 366
+box 1779 648 126 930 300
+box 1783 648 93 930 264
+box 1787 648 84 930 255
+box 1791 648 87 930 261
+box 1795 648 99 930 270
+track 3 1670 34495E F4F4F0 entr/5000
+part 0*123;2236DPesz*143;yw*8;xxxuuyz*86;
+box 1671 -
+box 1795 96 0 930 270
+box 1799 21 0 930 270
+box 1803 21 75 930 372
+box 1807 21 99 930 516
+box 1811 15 99 930 417
+box 1815 15 99 930 501
+box 1819 21 99 930 480
+box 1823 30 99 930 486
+box 1947 30 315 312 486
+track 4 1670 E74C3C F4F4F0 entr/500
+part 0*274;4445*7;69Vnxy*4;xqqqrrssttvvwwxxy*66;
+box 1671 -
+box 1947 0 396 486 405
+box 1951 0 396 570 405
+box 1955 204 393 762 408
+box 1956 234 375 729 426
+box 1957 270 354 693 447
+box 1959 342 315 618 486
+box 1967 342 315 597 486
+box 1971 342 315 603 486
+box 1975 342 315 612 486
+box 1979 342 315 618 486
+track 5 1670 1ABC9C F4F4F0 entr:fade/2800
+part 0*291;4689BDFHJLNPRTVYadfhjlopstwxz*37;y*19;
+box 1671 -
+box 1963 609 315 846 483
+box 1967 609 315 858 486
+box 1971 612 315 873 486
+box 1975 618 315 882 486
+box 1979 621 315 897 486
+box 1983 630 315 912 486
+box 1987 642 315 924 486
+box 1991 654 315 930 486
+slide 7
+enter FadeSmoothly 0.5 advance 1
+start 2045.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Whip 3 0.5 0 1 -
+fx Ascend 3 1 0 1 -
+fx CenterRevolve 3 1 0 1 -
+fx FadedSwivel 3 2 0 1 -
+fx Descend 3 1 0 1 -
+fx Sling 3 1 0 1 s
+moves 2063-2136 2144-2253 2266-2284
+track 0 2061 C0392B F4F4F0 entr:fade/1300
+part 00026CLYrz*14;y*183;wxy*16;
+box 2062 -
+box 2066 135 132 303 237
+box 2068 132 111 360 258
+box 2069 126 102 390 267
+box 2070 120 96 402 273
+box 2074 72 99 348 273
+box 2078 30 99 306 270
+track 1 2061 2980B9 F4F4F0 entr:fade/1000
+part 0*43;68ACFGIKMOQSUWYacegikmoqrtwyzy*152;
+box 2062 -
+box 2106 342 147 621 315
+box 2110 339 138 621 309
+box 2114 342 132 621 303
+box 2118 342 123 621 297
+box 2122 342 117 618 288
+box 2126 342 108 618 282
+box 2130 342 102 618 273
+box 2134 342 99 618 270
+track 2 2061 27AE60 F4F4F0 entr:fade/1000
+part 0*71;7Rky*10;xqkfbZZbdiotxy*117;x*7;yyy
+box 2062 -
+box 2133 648 267 930 438
+box 2138 654 267 930 438
+box 2146 720 255 960 429
+box 2150 798 195 960 366
+box 2154 756 123 960 297
+box 2158 672 99 951 273
+box 2162 648 99 930 270
+box 2186 654 99 930 270
+box 2214 648 99 930 270
+box 2218 654 99 930 270
+box 2274 648 99 930 270
+box 2278 654 99 930 270
+track 3 2061 8E44AD F4F4F0 entr:fade/2000
+part 0*106;35689ABDEEFFEEDB964126ADHKOSVXZbccbaYWSOKF933AGNTZflpswy*44;xOZy*16;
+box 2062 -
+box 2170 51 315 288 486
+box 2174 30 315 309 486
+box 2178 48 315 294 486
+box 2182 96 315 243 486
+box 2186 168 315 174 486
+box 2190 108 315 237 486
+box 2194 54 315 288 486
+box 2198 30 315 309 486
+box 2202 48 315 297 486
+box 2206 96 315 249 486
+box 2210 162 315 177 486
+box 2214 108 315 228 486
+box 2218 54 315 282 486
+box 2222 30 315 306 486
+box 2266 36 315 306 486
+box 2267 108 315 306 486
+box 2269 30 315 306 486
+track 4 2061 F39C12 F4F4F0 entr:fade/1000
+part 0*165;79BDFIJMNPRTVXZbdfgjlnprtvwy*15;uNdy*14;
+box 2062 -
+box 2226 342 270 618 435
+box 2230 339 273 621 444
+box 2234 342 282 621 453
+box 2238 342 288 618 459
+box 2242 342 294 618 468
+box 2246 342 303 618 474
+box 2250 342 309 618 480
+box 2254 342 315 618 486
+box 2270 342 315 609 486
+box 2271 342 315 618 486
+track 5 2061 16A085 F4F4F0 entr:fade/1000
+part 0*71;510*132;37A8HTPUYdgiloqtvyy
+box 2062 -
+box 2134 747 348 864 357
+box 2138 759 351 864 357
+box 2146 747 339 930 429
+box 2150 -
+box 2266 0 261 39 540
+box 2270 522 258 693 540
+box 2274 804 258 960 540
+box 2278 762 261 930 540
+box 2282 654 273 954 528
+slide 8
+enter FadeSmoothly 0.5 advance 1
+start 2285.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Spinner 3 0.5 0 1 e
+fx Stretchy 3 1 0 1 e
+fx Zip 3 2 0 1 -
+fx ArcUp 3 1 0 1 -
+fx FadedZoom 3 0.5 0 1 -
+fx Glide 3 0.5 0 1 s
+moves 2303-2370 2373-2409 2421-2469
+track 0 2301 2C3E50 F4F4F0 entr:fade/500
+part 000148ELTbjpuxyzzzyijlnpqsuvwxyz*25;yxwvuttssr*13;sssttuuvwwxyz*79;
+box 2302 -
+box 2306 99 141 240 228
+box 2310 51 54 288 315
+box 2314 27 90 312 279
+box 2318 30 99 312 270
+box 2320 30 99 285 270
+box 2322 30 99 273 270
+box 2326 30 99 294 270
+box 2330 30 99 306 270
+box 2334 30 99 312 270
+box 2358 30 99 315 273
+box 2362 30 96 315 273
+box 2394 30 99 312 270
+track 1 2301 D35400 F4F4F0 entr:fade/1000
+part 0*18;DIOTXcgkmpsuwyyyzyzyyzy*11;tiXPH820*35;148DHMQVZekpuy*63;
+box 2302 -
+box 2319 297 102 744 270
+box 2322 294 99 720 270
+box 2326 300 99 684 270
+box 2330 306 99 657 270
+box 2334 324 99 636 270
+box 2338 336 99 624 270
+box 2342 342 99 618 270
+box 2354 342 99 618 201
+box 2358 357 99 606 105
+box 2362 -
+box 2394 342 114 348 255
+box 2398 342 99 426 270
+box 2402 342 99 510 270
+box 2406 342 99 606 270
+box 2410 342 99 618 270
+track 2 2301 7F8C8D F4F4F0 entr:fade/2000
+part 0*17;20*30;28JVixz*115;
+box 2302 -
+box 2350 408 312 552 492
+box 2353 345 264 615 540
+box 2354 324 219 636 540
+box 2358 261 105 699 540
+box 2362 222 48 738 540
+box 2366 204 21 756 540
+box 2370 198 18 762 540
+box 2374 201 18 762 540
+box 2378 204 18 762 540
+box 2382 219 21 768 540
+box 2386 246 24 777 540
+box 2390 288 33 795 540
+box 2394 348 45 816 540
+box 2398 420 57 846 534
+box 2402 504 72 876 435
+box 2406 600 90 912 327
+box 2410 648 99 930 270
+track 3 2301 34495E F4F4F0 entr:fade/1000
+part 0*54;12468ABDEFFGH*10;GGGFFEDCBA976420*17;1*12;3BKSaipwxvutuuvwyz*32;
+box 2302 -
+box 2358 261 312 315 489
+box 2362 222 312 315 489
+box 2366 204 312 315 489
+box 2370 198 312 315 489
+box 2374 201 312 315 489
+box 2378 204 312 315 489
+box 2382 219 312 315 489
+box 2386 246 312 315 489
+box 2390 288 312 315 489
+box 2394 -
+box 2410 648 117 930 270
+box 2422 165 117 930 540
+box 2426 192 120 930 540
+box 2430 120 120 930 513
+box 2434 45 120 930 489
+box 2438 30 120 930 486
+box 2442 30 315 312 486
+track 4 2301 E74C3C F4F4F0 entr:fade/500
+part 0*141;12358BGLSZjsy*7;wwxy*6;
+box 2302 -
+box 2442 447 378 513 420
+box 2446 408 357 552 444
+box 2450 372 333 588 468
+box 2454 342 315 618 486
+box 2462 342 315 624 486
+box 2466 342 315 618 486
+track 5 2301 1ABC9C F4F4F0 entr:fade/500
+part 0*159;1247CJRcpy
+box 2302 -
+box 2462 612 315 684 486
+box 2466 630 315 816 486
+box 2468 648 315 900 486
+slide 9
+enter FadeSmoothly 0.5 advance 1
+start 2470.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx Expand 3 1 0 1 -
+fx Flip 3 1 0 1 -
+fx Fold 3 0.5 0 1 s
+fx Shimmer 3 0.5 0 1 -
+moves 2488-2548 2561-2599 2602-2603 2608-2654
+track 0 2486 C0392B F4F4F0 entr:fade/1000
+part 0003578ABDFGIKMOQSUWYadfhjmortwy*140;
+box 2487 -
+box 2491 66 102 273 270
+box 2495 60 99 279 270
+box 2499 54 99 285 270
+box 2503 48 99 291 270
+box 2507 48 99 297 270
+box 2511 42 99 303 270
+box 2515 36 99 309 270
+box 2519 30 99 306 270
+track 1 2486 2980B9 F4F4F0 entr/2700
+part 0*32;2454320039FLSailgbVOG808FNVdmuz*20;yz*5;y*83;
+box 2487 -
+box 2519 450 0 588 42
+box 2523 474 0 555 27
+box 2527 516 0 687 69
+box 2531 492 0 744 147
+box 2535 504 0 732 186
+box 2539 504 72 672 144
+box 2543 444 57 630 231
+box 2547 354 81 621 279
+box 2551 342 99 618 270
+track 2 2486 27AE60 F4F4F0 entr:fade/500
+part 0*123;CLVgry*43;
+box 2487 -
+box 2611 561 351 960 456
+box 2615 648 99 930 270
+box 2619 654 99 930 270
+track 3 2486 8E44AD F4F4F0 emph/1350
+part y*129;xvtrpomlmoqstvxy*27;
+box 2487 30 315 306 486
+box 2615 36 312 309 486
+box 2619 60 297 315 486
+box 2623 72 291 315 483
+box 2627 48 303 312 486
+box 2631 30 315 306 486
+
+=== pb-graficos
+@ ext ppt
+@ file slides/samples/playback/pb-graficos.ppt
+--- !office < pb-entrada
+@@ 2 1
+frames 384
+@@ 6 50
+@@ 58 1
+start 48.1 15
+@@ 60 88
+@@ 150 1
+start 96.1 15
+@@ 152 92
+@@ 246 1
+start 144.1 15
+@@ 248 52
+@@ 302 1
+start 192.1 15
+@@ 304 180
+@@ 486 90
+start 240.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.98
+@@ 578 1
+start 288.1 15
+@@ 580 87
+@@ 669 1
+start 336.1 15
+@@ 671 141
+
+=== pb-graficos-partes
+@ ext ppt
+@ file slides/samples/playback/pb-graficos-partes.ppt
+--- !office
+clock 33
+frames 1014
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+fx Wipe 2 0.5 0 1 -
+fx Wipe 3 0.5 0 1 -
+fx Wipe 3 0.5 0 1 -
+fx Wipe 3 0.5 0 1 -
+moves 18-21 24-78
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 79.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.82 14:0.99
+@+ 6 4
+fx Wipe 3 0.5 0 1 -
+moves 97-100 103-172
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 173.1 15
+@+ 14 6
+@+ 26 4
+@+ 30 4
+moves 191-194 197-388
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 389.1 15
+@+ 24 14
+moves 407-603
+slide 5
+enter FadeSmoothly 0.5 advance 1
+start 605.1 15
+@+ 42 6
+moves 623-625 635-682 685-698
+slide 6
+enter FadeSmoothly 0.5 advance 1
+start 699.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.64 11:0.83 14:0.99
+@+ 61 4
+moves 717-720 723-776
+slide 7
+enter FadeSmoothly 0.5 advance 1
+start 778.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.82 14:0.99
+@+ 61 5
+moves 796-871
+slide 8
+enter FadeSmoothly 0.5 advance 1
+start 872.1 15
+way fade 15 | 2:0.05 4:0.16 6:0.34 8:0.55 9:0.64 11:0.83 14:0.98
+fx Wipe 2 0.5 0 1 -
+fx Wipe 2 0.5 0 1 -
+@+ 90 2
+fx Wipe 2 0.5 0 1 -
+moves 890-904
+slide 9
+enter FadeSmoothly 0.5 advance 1
+start 920.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.64 11:0.83 14:0.98
+@+ 80 5
+moves 938-1013
+
+=== pb-midia
+@ ext ppt
+@ file slides/samples/playback/pb-midia.ppt
+@ why engine: a slide with the zoom and turn of a picture ends one frame early
+--- !office
+clock 33
+frames 640
+slide 1
+enter FadeSmoothly 0.5 advance 5
+way fade 15 | 2:0.04 4:0.15 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+slide 2
+enter FadeSmoothly 0.5 advance 3
+start 169.0 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
+fx MediaPlay 1 2 0 1 -
+moves\s
+slide 3
+enter FadeSmoothly 0.5 advance 3
+start 277.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 384.9 15
+way fade 15 | 2:0.06 4:0.18 6:0.35 8:0.55 9:0.65 11:0.83 14:0.99
+fx Wipe 3 0.5 0 1 -
+moves 403-421
+slide 5
+enter FadeSmoothly 0.5 advance 1
+start 433.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.82 14:0.99
+fx Fade 3 0.5 0 1 -
+moves 451-466
+slide 6
+enter FadeSmoothly 0.5 advance 1
+start 481.1 15
+way fade 15 | 2:0.05 4:0.16 6:0.34 8:0.55 9:0.64 11:0.83 14:0.98
+fx Fade 3 0.5 0 1 -
+fx Zoom 3 0.5 0 1 -
+fx Spin 3 2 0 1 -
+moves 499-589
+slide 7
+enter FadeSmoothly 0.5 advance 1
+start 591.1 15
+way fade 15 | 2:0.01 4:0.09 6:0.25 8:0.44 9:0.55 11:0.74 14:0.95
+fx GrowAndTurn 3 1 0 1 -
+moves 610-638
+
+=== pb-midia-2
+@ ext ppt
+@ file slides/samples/playback/pb-midia-2.ppt
+@ why engine: the film goes on 3 frames ahead of the export at its end; the linked film of the .ppt is not played by PowerPoint
+--- !office
+clock 33
+frames 1690
+slide 1
+enter FadeSmoothly 0.5 advance 4
+way fade 15 | 2:0.03 4:0.15 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+film 16:29=
+slide 2
+enter FadeSmoothly 0.5 advance 5
+start 139.0 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+film 155:1=
+slide 3
+enter FadeSmoothly 0.5 advance 9
+start 308.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.82 14:0.99
+film 324:1=
+slide 4
+enter FadeSmoothly 0.5 advance 6
+start 598.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+film 614:1=
+slide 5
+enter FadeSmoothly 0.5 advance 7
+start 797.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+film 813:1=
+slide 6
+enter FadeSmoothly 0.5 advance 5
+start 1027.0 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+film 1043:1=
+slide 7
+enter FadeSmoothly 0.5 advance 5
+start 1196.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+fx MediaPlay 1 4 0 1 -
+film 1212:1=
+moves 1224-1225 1254-1255 1284-1285 1314-1315 1344-1345
+slide 8
+enter FadeSmoothly 0.5 advance 5
+start 1365.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.82 14:0.99
+film 1381:1=
+slide 9
+enter FadeSmoothly 0.5 advance 2
+start 1534.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx MediaPlay 1 0.001 0 1 -
+moves\s
+slide 10
+enter FadeSmoothly 0.5 advance 2
+start 1612.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+
+=== pb-saida
+@ ext ppt
+@ file slides/samples/playback/pb-saida.ppt
+@ why engine: Float out goes another way; Spinner and Pinwheel out are up to 20 pt off
+--- !office
+clock 33
+frames 1685
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.82 14:0.99
+fx Appear 3 0.001 0 1 x
+fx Fade 3 0.5 0 1 x
+fx Fly 3 0.5 0 1 x
+fx Float 3 1 0 1 x
+fx Split 3 0.5 0 1 x
+fx Wipe 3 0.5 0 1 x
+moves 16-108
+track 0 16 C0392B F4F4F0 exit/1
+part y0*93;
+box 17 -
+track 1 16 2980B9 F4F4F0 exit:fade/500
+part yyvqnjfbXTPLIE950*45;20*32;
+box 17 342 99 618 270
+box 29 339 99 621 270
+box 33 -
+track 2 16 27AE60 F4F4F0 exit/500
+part y*18;vlbRG64FKJJKD30*62;
+box 17 648 99 930 270
+box 33 648 123 930 297
+box 37 654 240 930 333
+box 41 648 468 930 528
+box 45 648 480 930 540
+box 49 -
+track 3 16 8E44AD F4F4F0 exit:fade/1000
+part y*34;xwvuuuvw*5;vtrplgcXURMIEB80*33;
+box 17 30 315 306 486
+box 49 6 342 282 516
+box 53 0 369 258 540
+box 57 0 366 267 540
+box 61 0 345 288 537
+box 65 39 297 336 522
+box 69 126 219 414 495
+box 73 258 129 528 411
+box 77 -
+track 4 16 F39C12 F4F4F0 exit:barn(inVertical)/500!
+part y*63;xtokfaWRMID8410*17;
+box 17 342 315 618 486
+box 81 360 315 600 486
+box 85 402 315 558 486
+box 89 444 315 516 486
+box 93 -
+track 5 16 16A085 F4F4F0 exit:wipe(down)/500!
+part y*78;wsojfaWRNID94100
+box 17 654 315 930 486
+box 97 651 315 930 453
+box 101 651 315 930 402
+box 105 654 315 930 351
+box 109 -
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 110.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
+fx Circle 3 2 0 1 x
+fx Wheel 3 2 0 1 x
+fx RandomBars 3 0.5 0 1 x
+fx GrowAndTurn 3 1 0 1 x
+fx Zoom 3 0.5 0 1 x
+fx Swivel 3 5 0 1 x
+moves 126-126 132-461
+track 0 126 2C3E50 F4F4F0 exit:circle(in)/2000!
+part z*10;yyxwvutsqomkigdbZXUSQONLJIGFDCA98762443221*4;0*281;
+box 127 30 99 312 270
+box 151 36 105 303 267
+box 155 51 114 288 258
+box 159 66 123 273 249
+box 163 81 132 258 237
+box 167 96 141 243 228
+box 171 129 159 213 210
+box 179 144 168 195 201
+box 183 162 177 180 192
+box 187 -
+track 1 126 D35400 F4F4F0 exit:wheel(1)/2000!
+part y*65;xxwvutsqponmlkjihgedcbZYXWVUTSRQONMLJIHGFEDCBA9865432110*216;
+box 127 342 99 618 270
+box 203 342 99 621 270
+box 215 342 99 591 270
+box 219 342 99 510 270
+box 223 342 99 480 270
+box 227 342 99 480 267
+box 231 342 99 480 216
+box 235 342 99 480 183
+box 239 342 99 480 180
+box 243 405 99 480 177
+box 247 474 102 480 156
+box 251 -
+track 2 126 7F8C8D F4F4F0 exit:randombar(horizontal)/500!
+part z*124;yvrmhbVQKE8410*199;
+box 127 648 99 930 270
+box 259 648 99 930 264
+box 263 -
+track 3 126 34495E F4F4F0 exit:fade/1000
+part z*138;wqlgbYUQNKHECA97654321110*174;
+box 127 30 315 312 486
+box 267 39 306 303 492
+box 271 54 306 285 495
+box 275 75 315 264 486
+box 279 99 327 240 471
+box 283 123 345 219 453
+box 287 144 366 195 432
+box 291 -
+track 4 126 E74C3C F4F4F0 exit/500
+part y*168;z*15;0*153;
+box 127 342 315 618 486
+box 295 300 291 654 510
+box 299 192 225 768 540
+box 303 78 156 882 540
+box 307 0 90 960 540
+box 309 -
+track 5 126 1ABC9C F4F4F0 exit/5000
+part y*176;x*7;yyxwvvuusrpnmkihecZWUROLIEC9630258CEHKNQTVYadgiklmpqsuuuvwxxyyxxwvuuusqpmljhfdaYVSQNKHEB8510479CGIMPRUWZcehikmoprtuuvvxxyyyxxwvuutrpomkihecZXURPMJGD97410
+box 127 654 315 930 486
+box 307 654 315 930 483
+box 311 654 315 924 486
+box 315 660 315 918 486
+box 319 672 315 906 486
+box 323 690 315 894 486
+box 327 708 315 873 486
+box 331 732 315 849 486
+box 335 762 315 819 486
+box 339 -
+box 343 762 315 819 486
+box 347 738 315 846 486
+box 351 714 315 870 486
+box 355 690 315 894 486
+box 359 672 315 906 486
+box 363 660 315 918 486
+box 367 654 315 924 486
+box 375 660 315 918 486
+box 379 672 315 912 486
+box 383 684 315 897 486
+box 387 708 315 876 486
+box 391 732 315 852 486
+box 395 756 315 825 486
+box 399 786 315 792 486
+box 403 768 315 810 486
+box 407 738 315 843 486
+box 411 714 315 867 486
+box 415 690 315 888 486
+box 419 678 315 906 486
+box 423 660 315 918 486
+box 427 654 315 924 486
+box 431 654 315 930 486
+box 435 660 315 924 486
+box 439 666 315 912 486
+box 443 684 315 894 486
+box 447 702 315 876 486
+box 451 726 315 855 486
+box 455 756 315 828 486
+box 459 780 315 801 486
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 462.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+fx Bounce 3 2 0 1 x
+fx Blinds 3 0.5 0 1 x
+fx Box 3 2 0 1 x
+fx Checkerboard 3 0.5 0 1 x
+fx Crawl 3 5 0 1 x
+fx Diamond 3 2 0 1 x
+moves 479-613 616-782 787-841
+track 0 478 C0392B F4F4F0 exit:wipe(down)/2000
+part y*5;wvtsrpnjfbYVROLFELOQQR*4;Q*5;PPPOOMHLLM*7;JL*4;KJC4210*304;
+box 479 30 99 306 270
+box 483 72 114 348 288
+box 487 108 141 384 312
+box 491 132 180 408 354
+box 495 156 237 435 411
+box 499 183 285 462 444
+box 503 210 225 486 399
+box 507 216 219 495 393
+box 511 228 219 504 390
+box 515 240 225 516 396
+box 519 252 279 528 441
+box 523 258 255 537 426
+box 527 264 255 540 429
+box 531 267 267 546 435
+box 535 270 273 546 444
+box 539 312 414 339 441
+box 543 -
+track 1 478 2980B9 F4F4F0 exit:blinds(horizontal)/500!
+part y*63;wsnjeZVQMHC8410*289;
+box 479 342 99 618 270
+box 543 342 99 618 267
+box 547 342 99 618 258
+box 551 342 99 618 249
+box 555 -
+track 2 478 27AE60 F4F4F0 exit:box(in)/2000!
+part y*80;xwvusqoljhgecaYXVTSQPNMKJIHFEDCBA9877654433221*4;0*237;
+box 479 648 99 930 270
+box 511 654 99 930 270
+box 555 648 99 930 270
+box 563 654 102 924 267
+box 567 666 108 915 261
+box 571 675 114 906 255
+box 575 687 120 894 249
+box 579 696 129 882 243
+box 583 708 135 873 234
+box 587 717 141 864 228
+box 591 729 147 852 222
+box 595 738 153 840 216
+box 599 750 159 831 210
+box 603 759 165 822 204
+box 607 771 174 810 198
+box 611 783 180 798 189
+box 615 -
+track 3 478 8E44AD F4F4F0 exit:checkerboard(across)/500!
+part y*139;vpkgbWRNIE9410*214;
+box 479 30 315 306 486
+box 535 30 315 309 486
+box 539 30 315 312 486
+box 543 30 315 306 486
+box 627 30 315 297 486
+box 631 -
+track 4 478 F39C12 F4F4F0 exit/5000
+part y*191;xxwwvvuuttsrrqqppoonnmllkkjjiihhggffeeddcbbaaZZYYXWWVVVUUUTTSSRRQPPOONNMMLLKKJIIHHGGFFEEDDCCBAA998877665543322110*63;
+box 479 342 315 618 486
+box 635 342 321 618 492
+box 639 342 327 618 498
+box 643 342 333 618 504
+box 647 342 339 618 510
+box 651 342 345 618 516
+box 655 342 351 618 522
+box 659 342 357 618 528
+box 663 342 363 618 534
+box 667 342 369 618 540
+box 671 342 375 618 540
+box 675 342 381 618 540
+box 679 342 387 621 540
+box 683 342 393 618 540
+box 687 342 399 618 540
+box 691 342 405 618 540
+box 695 342 411 618 540
+box 699 342 417 618 540
+box 703 342 423 618 540
+box 707 342 426 618 540
+box 711 342 432 618 540
+box 715 342 438 618 540
+box 719 342 444 618 540
+box 723 342 450 618 540
+box 727 342 456 618 540
+box 731 342 462 618 540
+box 735 342 468 618 540
+box 739 342 474 618 540
+box 743 342 480 618 540
+box 747 342 486 618 540
+box 751 342 492 618 540
+box 755 342 498 618 540
+box 759 342 504 618 540
+box 763 342 510 618 540
+box 767 342 516 618 540
+box 771 342 522 618 540
+box 775 345 528 615 540
+box 779 354 534 606 540
+box 783 -
+track 5 478 16A085 F4F4F0 exit:diamond(in)/2000!
+part y*313;xxxwvutsrqpomljhfecZXVTRPNLJHFECB9876543221110*8;
+box 479 654 315 930 486
+box 803 651 315 930 486
+box 815 654 315 927 483
+box 819 675 330 906 471
+box 823 696 342 885 459
+box 827 717 354 864 447
+box 831 738 366 843 432
+box 835 759 381 819 420
+box 839 783 393 795 402
+box 843 -
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 844.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
+fx Dissolve 3 0.5 0 1 x
+fx Peek 3 0.5 0 1 x
+fx Plus 3 2 0 1 x
+fx Spiral 3 1 0 1 x
+fx Strips 3 0.5 0 1 x
+fx Wedge 3 2 0 1 x
+moves 862-892 897-979 983-1058
+track 0 860 2C3E50 F4F4F0 exit:dissolve/500!
+part z*4;xupiaSKD7310*185;
+box 861 30 99 312 270
+box 873 39 108 303 267
+box 877 -
+track 1 860 D35400 F4F4F0 exit:wipe(down)/500
+part y*17;vrmhdYUQMHC830*170;
+box 861 342 99 618 270
+box 877 342 108 618 273
+box 881 342 159 618 273
+box 885 342 210 618 273
+box 889 351 261 612 273
+box 893 -
+track 2 860 7F8C8D F4F4F0 exit:plus(in)/2000!
+part z*43;yyyxxwwvuutsrqponmlkjhgfdcaZXWUSRPNLJHFDB97542110*109;
+box 861 648 99 930 270
+box 949 651 99 930 270
+box 953 -
+track 3 860 34495E F4F4F0 exit/1000
+part z*92;yvrnkgdaXURPMKHFD85310123210*81;
+box 861 30 315 312 486
+box 953 24 321 297 486
+box 957 3 324 237 468
+box 961 15 300 213 420
+box 965 111 279 273 378
+box 969 249 312 366 387
+box 973 327 405 336 456
+box 977 258 507 309 540
+box 981 -
+track 4 860 E74C3C F4F4F0 exit:strips(downLeft)/500!
+part y*124;xvsnhaTLF9520*64;
+box 861 342 315 618 486
+box 985 339 315 618 486
+box 993 444 315 621 423
+box 997 -
+track 5 860 1ABC9C F4F4F0 exit:wedge/2000!
+part y*141;xxwvutsrqpomljihfedcaZYXXWVUTSRQPONMLKIHFEDBA97654322110*4;
+box 861 654 315 930 486
+box 1017 648 321 930 486
+box 1021 648 348 930 486
+box 1025 648 372 930 486
+box 1029 648 393 930 486
+box 1033 648 399 930 486
+box 1041 651 402 930 486
+box 1045 675 402 906 486
+box 1049 720 405 861 486
+box 1053 756 405 822 486
+box 1057 789 447 792 471
+slide 5
+enter FadeSmoothly 0.5 advance 1
+start 1060.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+fx Credits 3 15 0 1 x
+fx Ascend 3 1 0 1 x
+fx FadedSwivel 3 2 0 1 x
+fx FadedZoom 3 0.5 0 1 x
+fx Expand 3 1 0 1 x
+fx Fold 3 0.5 0 1 xe
+moves 1077-1077 1107-1107 1136-1137 1166-1167 1191-1425 1429-1490 1496-1497 1526-1527 1532-1673
+track 0 1076 C0392B F4F4F0 exit/15000
+part y0*115;12334567899ABCDEEFGHIJKLLMNOPQQRSTUUVWXYYZabcdeefghijkklmnopqrrstuvwwxy*63;xwvuutsrqqponmlkkiihgfeddcbaZYXXWVUUTSRQQPONMLKJJIHGFEDDCBA98776543211011234567789ABCDDEFGHIJJK*12;J*23;K*9;J*5;IHGGFEDCBAA98765433210*196;
+box 1077 -
+box 1193 42 0 294 6
+box 1197 36 0 306 15
+box 1201 30 0 306 27
+box 1205 30 0 306 36
+box 1209 30 0 306 45
+box 1213 30 0 306 54
+box 1217 30 0 306 63
+box 1221 30 0 306 72
+box 1225 30 0 306 84
+box 1229 30 0 306 93
+box 1233 30 0 306 102
+box 1237 30 0 306 111
+box 1241 30 0 306 120
+box 1245 30 0 306 129
+box 1249 30 0 306 141
+box 1253 30 0 306 150
+box 1257 30 0 306 159
+box 1261 30 0 306 168
+box 1265 30 6 306 177
+box 1269 30 15 306 186
+box 1273 30 24 306 198
+box 1277 30 33 306 207
+box 1281 30 42 306 216
+box 1285 30 54 306 225
+box 1289 30 63 306 234
+box 1293 30 72 306 243
+box 1297 30 81 306 255
+box 1301 30 90 306 264
+box 1305 30 99 306 273
+box 1309 30 111 306 282
+box 1313 30 120 306 291
+box 1317 30 129 306 300
+box 1321 30 138 306 312
+box 1325 30 147 306 315
+box 1329 30 156 306 318
+box 1333 30 168 306 324
+box 1337 30 177 306 327
+box 1341 30 186 306 327
+box 1345 30 195 306 327
+box 1349 30 204 306 327
+box 1353 30 213 306 327
+box 1357 30 225 306 327
+box 1361 30 234 306 327
+box 1365 30 243 306 327
+box 1369 30 252 306 327
+box 1373 30 261 306 327
+box 1377 30 270 306 327
+box 1381 30 282 306 327
+box 1385 30 291 306 327
+box 1389 30 300 306 327
+box 1393 51 309 297 315
+box 1397 51 483 297 492
+box 1401 30 471 306 501
+box 1405 30 471 306 510
+box 1409 30 471 306 519
+box 1413 30 471 306 528
+box 1417 30 471 306 540
+box 1453 30 474 306 540
+box 1457 30 477 306 540
+box 1461 30 483 306 540
+box 1469 30 489 306 540
+box 1473 30 501 306 540
+box 1477 30 510 306 540
+box 1481 36 519 306 540
+box 1485 36 528 300 540
+box 1489 51 537 288 540
+box 1493 -
+track 1 1076 2980B9 F4F4F0 exit:fade/1000
+part y*457;wusqomkigecaYWVSQPMKJGFCB8640*124;
+box 1077 342 99 618 270
+box 1533 342 102 618 273
+box 1537 342 108 618 282
+box 1541 342 114 618 288
+box 1545 342 123 618 294
+box 1549 342 129 621 303
+box 1553 339 138 621 309
+box 1557 339 144 621 315
+box 1561 -
+track 2 1076 27AE60 F4F4F0 exit:fade/2000
+part y*487;wtrmhcWPJC606CHMQUWZbbcbaYWTPMJFB741258ACDEEFEEDCAA876430*66;
+box 1077 648 99 930 270
+box 1109 654 99 930 270
+box 1565 660 99 918 270
+box 1569 705 99 873 270
+box 1573 771 99 807 270
+box 1577 735 99 843 270
+box 1581 681 99 900 270
+box 1585 654 99 927 270
+box 1589 660 99 921 270
+box 1593 702 99 879 270
+box 1597 768 99 813 270
+box 1601 741 99 840 270
+box 1605 684 99 897 270
+box 1609 654 99 924 270
+box 1613 660 99 918 270
+box 1617 -
+track 3 1076 8E44AD F4F4F0 exit:fade/500
+part y*320;x*70;y*157;tiZRLGB853210*50;
+box 1077 30 315 306 486
+box 1397 30 315 306 483
+box 1429 30 315 306 486
+box 1437 30 315 306 483
+box 1469 30 315 306 486
+box 1625 54 327 285 471
+box 1629 90 351 246 450
+box 1633 126 375 213 426
+box 1637 -
+track 4 1076 F39C12 F4F4F0 exit:fade/1000
+part y*563;wtqomjgedbYVUSQOMKIGFDBA8640*19;
+box 1077 342 315 618 486
+box 1641 348 315 612 486
+box 1645 348 315 606 486
+box 1649 354 315 606 486
+box 1653 360 315 600 486
+box 1657 366 315 594 486
+box 1661 372 315 588 486
+box 1665 -
+track 5 1076 16A085 F4F4F0 exit:fade/500
+part y*592;zsfM70*12;
+box 1077 654 315 930 486
+box 1669 624 369 960 519
+box 1670 594 420 960 540
+box 1671 570 468 960 540
+box 1672 546 513 960 540
+box 1673 -
+
+=== pb-saida-2
+@ ext ppt
+@ file slides/samples/playback/pb-saida-2.ppt
+@ why engine: the course of some exits (Boomerang, Rise down, Center revolve, Curve down …)
+--- !office
+clock 33
+frames 974
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.82 14:0.99
+fx Stretch 3 0.5 0 1 x
+fx Boomerang 3 1 0 1 x
+fx ColorReveal 3 0.08 0 1 x
+fx EaseIn 3 1 0 1 x
+fx LightSpeed 3 1 0 1 x
+fx Pinwheel 3 2 0 1 x
+moves 16-131 139-197
+track 0 16 C0392B F4F4F0 exit/500
+part yyuqmieaWSOKGC840*169;
+box 17 30 99 306 270
+box 21 66 99 270 270
+box 25 105 99 237 270
+box 29 144 99 201 270
+box 33 -
+track 1 16 2980B9 F4F4F0 exit:fade/1000
+part y*19;wvrmhbVQKFA736AEHJKHECA9640*140;
+box 17 342 99 618 270
+box 37 357 105 603 276
+box 41 402 123 558 294
+box 45 450 141 510 315
+box 49 441 144 525 315
+box 53 423 102 660 315
+box 57 507 15 837 366
+box 61 -
+track 2 16 27AE60 F4F4F0 exit/520
+part y*37;z*8;yy0*138;
+box 17 648 99 930 270
+box 33 654 99 930 270
+box 53 648 99 930 270
+box 61 654 99 930 270
+box 63 -
+track 3 16 8E44AD F4F4F0 exit:fade/1000
+part y*64;wtrpmkhecZWTRPMKIHEDB9865430*94;
+box 17 30 315 306 486
+box 81 12 315 288 486
+box 85 0 315 264 486
+box 89 0 315 243 486
+box 93 0 315 216 486
+box 97 0 315 192 486
+box 101 0 315 165 486
+box 105 0 315 138 483
+box 109 -
+track 4 16 F39C12 F4F4F0 exit/1000
+part y*94;vohaTMGB8666777654320*71;
+box 17 342 315 618 486
+box 57 342 315 624 486
+box 61 342 315 618 486
+box 109 354 315 636 486
+box 113 438 315 663 486
+box 117 540 315 954 486
+box 121 915 315 960 480
+box 125 915 318 960 486
+box 129 924 432 960 486
+box 133 -
+track 5 16 16A085 F4F4F0 exit:fade/2000
+part y*124;vsqnkigdbZXVTRQOMLJIHFEDCBA9987665544332*4;1*5;0*13;
+box 17 654 315 930 486
+box 57 645 312 930 486
+box 61 654 315 930 486
+box 141 642 276 936 525
+box 145 690 264 894 537
+box 149 678 273 900 528
+box 153 678 318 903 483
+box 157 684 300 897 498
+box 161 732 306 852 492
+box 165 708 315 873 486
+box 169 720 354 861 444
+box 173 726 336 855 465
+box 177 756 348 825 453
+box 181 744 357 837 444
+box 185 756 375 825 423
+box 189 768 375 813 426
+box 193 -
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 201.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
+fx RiseUp 3 1 0 1 x
+fx Swish 3 1 0 1 xs
+fx ThinLine 3 0.5 0 1 xe
+fx Unfold 3 1 0 1 x
+fx Whip 3 0.5 0 1 x
+fx CenterRevolve 3 1 0 1 x
+moves 219-247 250-277 284-292 299-306 314-321 329-337 344-352 359-362 375-382 389-391 400-484 500-534 540-557 567-570
+track 0 217 2C3E50 F4F4F0 exit:fade/1000
+part zzywurqolkhgdcaYVQLGC731454320*165;1110*157;
+box 218 30 99 312 453
+box 222 30 81 312 453
+box 226 30 87 312 453
+box 230 30 111 312 453
+box 234 30 168 312 453
+box 238 30 261 312 453
+box 242 30 465 309 540
+box 246 -
+box 410 249 180 315 189
+box 414 -
+track 1 217 D35400 F4F4F0 exit/5000
+part y*40;xsmfYQH97AFJLLIEA7410*294;
+box 218 342 99 618 270
+box 250 342 99 618 273
+box 254 342 111 621 288
+box 258 336 153 627 321
+box 262 330 222 630 381
+box 266 330 303 630 540
+box 270 330 480 630 540
+box 274 366 486 516 540
+box 278 -
+track 2 217 7F8C8D F4F4F0 exit/500
+part z*184;vfN678*8;110*155;
+box 218 648 99 930 270
+box 402 30 144 960 486
+box 403 30 165 960 486
+box 404 30 180 960 486
+box 406 30 180 951 486
+box 410 30 180 819 486
+box 414 30 315 312 486
+box 418 -
+track 3 217 34495E F4F4F0 exit:fade/2800
+part z*199;ywtsqnmjhgdbYWTRPNLIHFDB98640*127;
+box 218 30 315 312 486
+box 234 30 312 312 486
+box 242 30 315 312 489
+box 246 30 315 312 486
+box 418 18 315 300 486
+box 422 6 315 288 486
+box 426 0 315 276 486
+box 430 0 315 264 486
+box 434 0 315 252 486
+box 438 0 315 237 486
+box 442 -
+track 4 217 E74C3C F4F4F0 exit:fade/1300
+part y*283;zzzywtrogUKB520*57;
+box 218 342 315 618 486
+box 502 366 312 648 486
+box 506 414 312 681 489
+box 510 444 339 645 462
+box 514 462 384 522 417
+box 518 -
+track 5 217 1ABC9C F4F4F0 exit:fade/1000
+part y*324;smgcXTPNL*18;HB40
+box 218 654 315 930 486
+box 542 738 330 960 504
+box 546 798 396 960 540
+box 550 744 462 960 540
+box 554 666 480 942 540
+box 558 654 480 930 540
+box 570 -
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 571.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+fx Descend 3 1 0 1 x
+fx Sling 3 1 0 1 xe
+fx Spinner 3 0.5 0 1 xs
+fx Stretchy 3 1 0 1 xs
+fx Zip 3 2 0 1 x
+fx ArcUp 3 1 0 1 x
+moves 589-636 650-729 733-753 756-773
+track 0 587 C0392B F4F4F0 exit:fade/1000
+part yyxvtrpnljhgdcZYVTRPNLKIFDC9750*170;
+box 588 30 99 306 270
+box 592 30 90 306 264
+box 596 30 84 309 258
+box 600 30 78 309 249
+box 604 30 69 309 243
+box 608 30 63 312 234
+box 612 30 57 309 228
+box 616 -
+track 1 587 2980B9 F4F4F0 exit:fade/1000
+part y*32;wqkdVNGEDDFCEOMJC0*151;
+box 588 342 99 618 270
+box 620 396 45 660 321
+box 624 612 42 780 327
+box 628 762 42 933 318
+box 632 441 45 612 315
+box 636 -
+track 2 587 27AE60 F4F4F0 exit:fade/500
+part y*38;z*4;yyzy*20;wsnhaRJC7310*124;
+box 588 648 99 930 270
+box 600 654 99 930 270
+box 620 651 99 930 270
+box 624 654 99 930 270
+box 628 648 99 930 270
+box 636 654 99 930 270
+box 652 645 87 933 282
+box 656 681 57 900 312
+box 660 720 135 861 234
+box 664 -
+track 3 587 8E44AD F4F4F0 exit:fade/1000
+part y*81;z*8;y*4;wurokhcYUPLGB0*94;
+box 588 30 315 306 486
+box 668 30 315 309 486
+box 672 27 315 312 486
+box 676 18 315 324 486
+box 680 0 315 336 486
+box 684 0 315 348 486
+box 688 0 315 357 486
+box 692 0 315 354 486
+box 696 -
+track 4 587 F39C12 F4F4F0 exit:fade/2000
+part y*108;z*51;whTH9410*34;
+box 588 342 315 618 486
+box 692 336 315 618 486
+box 696 324 306 636 540
+box 700 294 288 660 540
+box 704 270 273 693 540
+box 708 246 258 714 540
+box 712 228 249 732 540
+box 716 216 240 744 540
+box 720 204 237 756 540
+box 724 204 234 756 540
+box 728 198 231 762 540
+box 736 204 237 759 540
+box 740 222 261 738 540
+box 744 258 318 696 540
+box 747 306 381 657 540
+box 748 324 405 639 540
+box 752 408 522 552 540
+box 756 -
+track 5 587 16A085 F4F4F0 exit:fade/1000
+part y*169;wuttrnjdYTMHDA7410*14;
+box 588 654 315 930 486
+box 624 648 315 930 486
+box 628 654 315 930 486
+box 756 654 315 933 486
+box 760 678 312 960 492
+box 764 768 327 960 528
+box 768 816 414 960 540
+box 772 783 528 960 540
+box 776 -
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 787.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.82 14:0.99
+fx Glide 3 0.5 0 1 xe
+fx Flip 3 1 0 1 x
+fx Shimmer 3 0.5 0 1 -
+fx FlashOnce 3 1 0 1 x
+moves 805-815 820-850 853-893 897-898 901-942 958-959 973-973
+track 0 803 2C3E50 F4F4F0 exit:fade/500
+part zzlZOGA6310*161;
+box 804 30 99 312 270
+box 805 21 99 267 270
+box 808 0 99 150 270
+box 812 0 99 36 270
+box 816 -
+track 1 803 D35400 F4F4F0 exit/2700
+part y*17;obPE29LXhrz*9;ocTJA2245520*124;
+box 804 342 99 618 270
+box 820 366 96 615 297
+box 821 396 105 606 318
+box 824 468 207 612 306
+box 828 486 195 684 432
+box 832 402 261 834 534
+box 836 384 279 861 540
+box 840 480 351 711 540
+box 844 468 501 561 540
+box 848 420 498 582 540
+box 852 -
+track 2 803 7F8C8D F4F4F0 emph/1350
+part z*99;xvtrqommoprtvxz*58;
+box 804 648 99 930 270
+box 904 669 87 933 270
+box 908 693 72 933 267
+box 912 675 84 933 270
+box 916 651 99 930 270
+box 920 648 99 930 270
+track 3 803 34495E F4F4F0 exit/1000
+part z*139;0*16;z*15;0
+box 804 30 315 312 486
+box 942 -
+box 958 30 315 312 486
+box 973 -
+
+=== pb-tempo
+@ ext ppt
+@ file slides/samples/playback/pb-tempo.ppt
+@ why engine: a path ending with a bounce does not bounce, and the speed of a path with a smooth start and end
+--- !office
+clock 33
+frames 1498
+hidden 11
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+fx Fade 3 1 0 1 -
+fx Fly 2 1 0 1 -
+fx Zoom 2 1 0.5 1 -
+fx Wipe 3 1 0 1 -
+moves 18-93
+track 0 16 C0392B F4F4F0 entr:fade/1000
+part 000479BDEHJLMPRTVXZacfhikmoqsuwy*47;
+box 17 -
+box 21 42 111 300 258
+box 25 39 111 300 261
+box 29 39 108 300 261
+box 33 42 108 300 261
+track 1 16 2980B9 F4F4F0 entr/1000
+part 005BHNTXdjpvy*66;
+box 17 -
+box 21 342 483 600 540
+box 25 342 426 600 540
+box 29 342 369 600 522
+box 33 342 312 600 465
+box 37 342 255 600 408
+box 41 342 198 600 351
+box 45 342 141 600 294
+box 49 342 108 600 261
+track 2 16 27AE60 F4F4F0 entr/1000
+part 0*19;1122345689BCFGJLNQSVYcfilptxy*31;
+box 17 -
+box 33 765 183 774 189
+box 37 750 171 792 198
+box 41 732 162 807 207
+box 45 714 153 822 219
+box 49 696 141 843 228
+box 53 684 132 861 237
+box 57 666 123 879 249
+box 61 648 114 894 258
+box 65 642 108 900 261
+track 3 16 8E44AD F4F4F0 entr:wipe(down)/1000!
+part 0*48;12468BDFIKMPRTVXZbegilnpsuwxyy
+box 17 -
+box 65 348 459 591 471
+box 69 342 435 600 471
+box 73 342 414 600 471
+box 77 342 390 600 471
+box 81 342 369 600 471
+box 85 342 345 600 471
+box 89 342 324 600 471
+box 93 342 318 600 471
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 94.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.98
+fx Fade 3 0.5 0.25 1 -
+fx Fade 3 0.5 0.5 1 -
+fx Fade 3 0.5 1 1 -
+moves 119-134 150-164 195-210
+track 0 110 F39C12 F4F4F0 entr:fade/500
+part 0*10;6BEIMQVZcgkoswy*77;
+box 111 -
+box 123 39 159 300 360
+box 127 42 159 300 360
+track 1 110 16A085 F4F4F0 entr:fade/500
+part 0*40;59DHLPUXbfjnrvy*47;
+box 111 -
+box 151 342 162 600 360
+box 155 339 159 600 360
+box 159 342 159 600 360
+track 2 110 2C3E50 F4F4F0 entr:fade/500
+part 0*86;7BFKNRWaehlqtyz
+box 111 -
+box 199 639 159 900 360
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 211.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx Fade 3 0.5 0 1 -
+fx Fade 3 1 0 1 -
+fx Fade 3 2 0 1 -
+fx Fade 3 3 0 1 -
+moves 229-273 283-283 289-290 295-295 298-299 305-305 311-315 319-321 324-324 328-329 332-334 337-337 342-342 350-350 358-359 366-366 388-389 399-399 417-419
+track 0 227 2C3E50 F4F4F0 entr:fade/500
+part 0049DHLPTXbfjnrvz*184;
+box 228 -
+box 232 30 159 240 360
+track 1 227 D35400 F4F4F0 entr:fade/1000
+part 0*18;468BCEGIKMOQRUWYacdfhklnprtvx*154;
+box 228 -
+box 248 261 159 468 360
+box 252 264 159 471 360
+box 260 264 159 468 360
+track 2 227 7F8C8D F4F4F0 entr:fade/2000
+part 0*52;7899BBDEFFHIJKLLNOPQRSTUVWXYaabcdefghijklmnopqrstuvwxyz*94;
+box 228 -
+box 280 492 162 699 360
+box 284 489 159 699 360
+box 300 489 159 702 360
+track 3 227 34495E F4F4F0 entr:fade/3000
+part 0*112;455677899ABCDDDEFFGHIIJKKLLMNOOPQQRRSTUUVVWXYYZaabccddefgghhijkklmmnooppqrsstuvvwwxyyzzz
+box 228 -
+box 348 720 159 930 360
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 427.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Spin 3 1 0 2 -
+fx FlashBulb 3 0.5 0 3 -
+moves 445-551
+track 0 443 2980B9 F4F4F0 emph/2000
+part yyxw*4;v*4;w*5;yxw*5;vvvw*5;yxw*5;vvvw*5;xxw*5;vwvwwvwwxy*47;
+box 444 120 150 396 351
+box 448 108 93 414 408
+box 452 150 105 369 396
+box 456 102 99 417 402
+box 460 117 132 405 369
+box 464 117 90 405 411
+box 468 138 96 384 405
+box 472 102 108 417 393
+box 476 108 117 414 384
+box 480 126 93 396 408
+box 484 120 90 396 408
+box 488 108 120 417 381
+box 492 102 105 417 396
+box 496 138 96 378 402
+box 500 117 90 405 411
+box 504 117 135 405 363
+box 508 120 150 396 351
+track 1 443 F39C12 F4F4F0 emph:fade/1500
+part y*62;vmdXXXYYYXXXZjsxofXXXYYYX*4;irypfX*4;YYX*4;gpyy
+tone 443 EF9A12
+box 444 540 150 816 351
+tone 505 F2A01F
+tone 506 F2AE45
+tone 507 F2BD67
+tone 508 F0C67D
+box 508 540 147 822 354
+box 512 537 147 825 354
+box 516 540 147 825 354
+tone 517 F2C274
+tone 518 F0B450
+tone 519 F3A52C
+tone 520 F09E18
+box 520 540 150 816 351
+tone 521 F0AC3C
+tone 522 F2BA60
+tone 523 F0C67D
+box 524 540 147 825 354
+box 528 537 147 825 354
+box 532 540 147 822 354
+tone 533 F2B654
+tone 534 F0A731
+tone 535 F29D14
+tone 536 F2A938
+box 536 540 147 822 351
+tone 537 F2B95D
+tone 538 F0C67D
+box 540 537 147 825 354
+box 544 537 147 822 354
+tone 548 F0B75B
+box 548 540 147 822 354
+tone 549 F2AB36
+tone 550 F29B13
+slide 5
+enter FadeSmoothly 0.5 advance 1
+start 552.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.55 9:0.65 11:0.82 14:0.99
+fx GrowShrink 3 1 0 1 r
+fx Fly 3 1 0 1 r
+moves 570-691
+track 0 568 27AE60 F4F4F0 emph/2000
+part z*124;
+box 569 120 150 399 351
+box 573 117 147 405 354
+box 577 99 135 420 366
+box 581 96 129 429 372
+box 585 81 123 438 378
+box 589 72 117 447 384
+box 593 63 108 456 390
+box 597 54 102 465 399
+box 605 66 108 459 393
+box 609 72 114 447 384
+box 613 84 120 438 378
+box 617 90 129 429 372
+box 621 99 135 420 366
+box 625 108 144 411 357
+box 629 117 147 402 351
+box 633 120 150 399 351
+track 1 568 8E44AD F4F4F0 entr/2000
+part 0*62;159DHLPTWaeimquxy*29;xtplhdZVSOKGC8410
+box 569 -
+box 633 540 495 816 540
+box 637 540 444 816 540
+box 641 540 393 816 540
+box 645 540 342 816 540
+box 649 540 288 816 492
+box 653 540 237 816 441
+box 657 540 186 816 390
+box 661 540 162 816 366
+box 665 540 213 816 417
+box 669 540 267 816 468
+box 673 540 318 816 519
+box 677 540 369 816 540
+box 681 540 420 816 540
+box 685 540 471 816 540
+box 689 546 522 810 540
+slide 6
+enter FadeSmoothly 0.5 advance 1
+start 692.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.98
+fx Fade 3 1 0 1 w
+fx Spin 3 1 0 1 w
+moves 710-770
+track 0 708 16A085 F4F4F0 entr:fade/1000
+part 000579ADFHJLNPRTVXZadehilmoqsuwy0*31;
+box 709 -
+box 713 120 150 399 348
+box 717 120 150 399 351
+box 733 120 150 396 351
+box 740 -
+track 1 708 2C3E50 F4F4F0 emph/1000
+part z*32;yx*5;wwwx*5;yyx*5;wwwx*5;yz
+box 709 540 150 822 351
+box 741 522 117 837 384
+box 745 543 93 816 408
+box 749 540 90 819 408
+box 753 525 120 837 381
+box 757 519 105 840 396
+box 761 558 96 801 402
+box 765 537 90 825 411
+box 769 537 135 825 363
+slide 7
+enter FadeSmoothly 0.5 advance 1
+start 771.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx PathRight 3 2 0 1 -
+fx PathRight 2 2 0 1 se
+fx PathRight 2 2 0 1 s
+moves 789-849
+track 0 787 D35400 F4F4F0 path/2000
+part zzzyzzyzzyzzyzzyzxyzxyzxxzxxzxyzyyzxxzyxzyzzyzzyzzyzzyzzyzzyzzz
+box 788 60 111 258 219
+box 792 78 111 276 219
+box 796 96 111 288 219
+box 800 108 111 306 219
+box 804 126 111 318 219
+box 808 144 111 336 219
+box 812 156 111 354 219
+box 816 174 111 366 219
+box 820 192 111 384 219
+box 824 204 111 402 219
+box 828 222 111 414 219
+box 832 234 111 432 219
+box 836 252 111 450 219
+box 840 270 111 462 219
+box 844 282 111 480 219
+box 848 300 111 498 219
+track 1 787 7F8C8D F4F4F0 path/2000
+part z*63;
+box 788 60 252 258 360
+box 792 63 252 261 360
+box 796 66 252 264 360
+box 800 72 252 270 360
+box 804 87 252 285 360
+box 808 108 252 306 360
+box 812 132 252 330 360
+box 816 162 252 360 360
+box 820 195 252 393 360
+box 824 225 252 423 360
+box 828 252 252 450 360
+box 832 273 252 471 360
+box 836 288 252 486 360
+box 840 297 252 495 360
+box 844 300 252 498 360
+track 2 787 34495E F4F4F0 path/2000
+part z*6;yyxxyzzyzzxzxzyyzyxzzzyxxyz*4;yxxyz*4;yyxyz*4;yxxyyz*4;yz
+box 788 60 390 258 498
+box 796 66 390 258 498
+box 800 69 390 264 498
+box 804 78 390 276 498
+box 808 93 390 288 498
+box 812 108 390 306 498
+box 816 132 390 324 498
+box 820 150 390 348 498
+box 824 174 390 366 498
+box 828 192 390 390 498
+box 832 216 390 411 498
+box 836 234 390 432 498
+box 840 258 390 450 498
+box 844 276 390 474 498
+box 848 300 390 495 498
+slide 8
+enter FadeSmoothly 0.5 advance 4
+start 850.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Fade 1 0.5 0 1 -
+fx Fade 1 0.5 0 1 -
+fx Fade 1 0.5 0 1 -
+moves 887-901 922-936 953-970 983-984
+track 0 866 C0392B F4F4F0 entr:fade/500
+part 0*21;49DHKPTXafinquy*88;
+box 867 -
+box 891 39 159 300 360
+box 895 42 159 300 360
+track 1 866 2980B9 F4F4F0 entr:fade/500
+part 0*57;9DHKPTWafjmrvy*53;
+box 867 -
+box 923 342 162 600 360
+box 927 342 159 600 360
+track 2 866 27AE60 F4F4F0 entr:fade/500
+part 0*90;59CHLPTXaejmrvy*19;
+box 867 -
+box 959 639 159 900 360
+box 967 642 159 900 360
+slide 9
+enter FadeSmoothly 0.5 advance -
+start 989.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.98
+fx Wipe 1 1 0 1 -
+fx Wipe 1 1 0 1 -
+moves 1018-1048 1058-1088
+track 0 1005 8E44AD F4F4F0 entr:wipe(down)/1000!
+part 0*14;13579CEGILNPSUWYadfhkmoqtvwxy*50;
+box 1006 -
+box 1018 162 354 417 360
+box 1022 141 324 441 360
+box 1026 141 294 441 360
+box 1030 141 264 441 360
+box 1034 141 234 441 360
+box 1038 141 204 441 360
+box 1042 144 174 438 360
+box 1046 144 159 438 360
+track 1 1005 F39C12 F4F4F0 entr:wipe(down)/1000!
+part 0*54;13579BEGILNPSUWYadfhkmortvxy*11;
+box 1006 -
+box 1058 525 354 777 360
+box 1062 504 324 801 360
+box 1066 498 294 801 360
+box 1070 498 264 801 360
+box 1074 498 234 798 360
+box 1078 498 204 798 360
+box 1082 498 174 798 360
+box 1086 498 159 798 360
+slide 10
+enter FadeSmoothly 0.5 advance 0
+start 1097.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx Fade 3 1 0 1 -
+fx Zoom 3 1 0 1 -
+moves 1115-1175
+track 0 1113 16A085 F4F4F0 entr:fade/1000
+part 000579ADFHJLNPRTVXZadehilmoqsuwy*32;
+box 1114 -
+box 1118 120 150 399 348
+box 1122 120 150 399 351
+box 1142 120 150 396 351
+track 1 1113 2C3E50 F4F4F0 entr/1000
+part 0*35;112345689BDEGJLNQTVYbeilptwz
+box 1114 -
+box 1146 672 243 690 258
+box 1150 651 231 708 270
+box 1154 633 216 726 282
+box 1158 615 204 744 297
+box 1162 597 192 762 309
+box 1166 579 177 780 324
+box 1170 561 165 801 336
+box 1174 543 150 819 348
+slide 12
+enter FadeSmoothly 0.5 advance 2
+start 1176.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+fx Fade 3 1 0 1 -
+moves 1194-1223
+track 0 1192 27AE60 F4F4F0 entr:fade/1000
+part 000579ACFHJLNPQTVXaadehjknprtvxz*31;
+box 1193 -
+box 1197 660 141 900 258
+box 1201 660 141 900 261
+box 1209 660 138 900 261
+slide 13
+enter FadeSmoothly 0.5 advance 1
+start 1254.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.98
+fx Appear 3 0.001 0 1 -
+fx Fade 3 0.5 0.5 1 x
+fx Zoom 3 1 0.3 1 -
+moves 1271-1272 1279-1281 1287-1301 1312-1341
+track 0 1270 7F8C8D F4F4F0 entr/1 exit:fade/500 entr/1000
+part 001z*14;xtpkgdZVQMIFB70*13;112345679BCEGILNQSVYbehlptwz
+box 1271 -
+box 1273 339 150 621 351
+box 1303 -
+box 1315 459 234 501 267
+box 1319 438 222 522 279
+box 1323 420 207 540 294
+box 1327 402 195 558 306
+box 1331 384 180 576 318
+box 1335 366 168 594 333
+box 1339 345 153 615 345
+slide 14
+enter PushLeft 1 advance 2
+seen 1341 1373 30
+way push 30 | 3:0.03 8:0.19 12:0.38 15:0.46 18:0.53 22:0.71 27:0.92
+slide 15
+enter CutThroughBlack 1 advance 1
+seen 1451 1466 30
+way cut 30 thruBlk=1 | 3:0.00 8:0.00 12:0.00 15:0.00 18:-0.16 22:-0.16 27:-0.16
+
+=== pb-tempo-2
+@ ext ppt
+@ file slides/samples/playback/pb-tempo-2.ppt
+@ why engine: an effect repeated until the next click counts one time of its own in the waits between clicks (0.25 s later here)
+--- !office
+clock 33
+frames 633
+slide 1
+enter FadeSmoothly 0.5 advance 4
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+fx Spin 3 1 0 -2.14748e+09 -
+moves 18-138
+track 0 16 2980B9 F4F4F0 emph
+part yywwvvwv*4;wvvwwyxwvvwv*7;wwyxwvvwv*4;wwvwwxxwvvwv*5;wwvwxywvvwwv*4;wvvwxywwvvwv*4;wvvwwywwvvwv*4;wvvwwywwvvwv*7;wwy
+box 17 342 159 618 360
+box 21 327 102 633 417
+box 25 372 114 591 408
+box 29 324 108 636 411
+box 33 336 141 624 378
+box 37 336 99 624 420
+box 41 354 105 606 414
+box 45 324 117 636 402
+box 49 324 126 639 393
+box 53 348 102 612 420
+box 57 342 99 621 420
+box 61 324 129 636 390
+box 65 324 114 636 405
+box 69 360 108 600 414
+box 73 336 99 624 420
+box 77 336 147 624 375
+box 81 324 105 636 414
+box 85 378 117 585 405
+box 89 324 102 636 417
+box 93 336 156 624 363
+box 97 336 102 624 420
+box 101 366 111 594 408
+box 105 324 111 636 411
+box 109 336 135 624 384
+box 113 336 99 624 420
+box 117 354 102 606 417
+box 121 324 120 636 399
+box 125 324 123 636 399
+box 129 348 102 612 417
+box 133 342 99 621 420
+box 137 336 135 624 387
+slide 2
+enter FadeSmoothly 0.5 advance 5
+start 138.8 15
+way fade 15 | 2:0.08 4:0.19 6:0.37 8:0.56 9:0.66 11:0.84 14:0.99
+fx Flicker 3 0.5 0 -2.14748e+09 w
+fx Fade 1 1 0 1 -
+moves 157-255
+track 0 155 F39C12 F4F4F0 emph
+part yyqiZRJA009HQZhpysjbSKB207GOXfowtlcULC406FNVemvuldVME505DMVdluwnfWOF603y*82;
+box 156 120 159 396 360
+box 160 120 159 402 360
+box 164 -
+box 168 120 159 399 360
+box 172 120 159 396 360
+box 176 120 159 402 360
+box 180 204 270 228 276
+box 184 120 159 399 360
+box 188 120 159 396 360
+box 192 120 159 399 360
+box 196 120 159 402 360
+box 200 120 159 396 360
+box 204 120 159 399 360
+box 208 -
+box 212 120 159 402 360
+box 216 120 159 396 360
+box 220 120 159 399 360
+box 224 -
+box 226 120 159 396 360
+track 1 155 16A085 F4F4F0 entr:fade/1000
+part 0*72;579ADFHJLNPRTVXZbdehikmoqsuwy*53;
+box 156 -
+box 232 540 159 819 360
+box 236 540 159 822 360
+box 240 540 159 819 360
+box 244 540 159 816 360
+box 272 540 159 819 360
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 308.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.55 9:0.65 11:0.83 14:0.99
+fx Zoom 3 2 0 1 -
+fx Fade 3 0.5 3 1 -
+moves 326-359 388-389 418-419 448-449 477-492
+track 0 324 2C3E50 F4F4F0 entr/2000
+part 0*4;1122345789BDFHJMORTWZcgjmquyz*137;
+box 325 -
+box 329 240 246 279 273
+box 333 222 231 297 288
+box 337 204 219 315 300
+box 341 186 207 336 315
+box 345 165 192 354 327
+box 349 147 180 372 339
+box 353 129 165 390 354
+box 357 120 159 402 360
+track 1 324 D35400 F4F4F0 entr:fade/500
+part 0*154;7BFJMRUZcgkoswy
+box 325 -
+box 481 540 159 819 360
+box 485 540 159 816 360
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 493.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx GrowShrink 3 1 0 2 rs
+moves 512-569 573-630
+track 0 509 7F8C8D F4F4F0 emph/4000
+part z*124;
+box 510 339 159 621 360
+box 514 339 159 621 363
+box 518 336 156 624 363
+box 522 324 150 636 372
+box 526 312 141 648 381
+box 530 300 132 660 387
+box 534 288 123 672 396
+box 538 276 114 684 405
+box 542 273 111 687 408
+box 546 285 120 675 399
+box 550 297 129 663 390
+box 554 312 138 648 381
+box 558 324 147 636 372
+box 562 336 156 624 363
+box 566 339 159 621 363
+box 570 339 159 621 360
+box 578 336 156 624 363
+box 582 327 150 633 369
+box 586 315 141 645 378
+box 590 303 132 657 387
+box 594 291 123 669 396
+box 598 276 114 684 405
+box 602 273 111 687 408
+box 606 285 120 675 399
+box 610 297 129 663 390
+box 614 309 138 651 381
+box 618 321 147 639 375
+box 622 336 156 624 363
+box 626 336 159 624 363
+box 630 339 159 621 360
+
+=== pb-texto
+@ ext ppt
+@ file slides/samples/playback/pb-texto.ppt
+@ why engine: what an effect does to the text afterwards (dim, hide: p:subTnLst) is not read
+--- !office
+clock 33
+frames 1281
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+fx Fade 3 0.5 0 1 -
+fx Fade 3 0.5 0 1 -
+@+ 6 2
+fx Fade 3 0.5 0 1 -
+moves 18-93
+ink 16 00123456789ABCCDEFGIJKLMNOPQRSTUVWWXXYYZZaabbccdeghijklmnoprsttuvvwwxyyz*7;
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 94.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Fly 3 0.5 0 1 -
+fx Fly 3 0.5 0 1 -
+@+ 17 2
+fx Fly 3 0.5 0 1 -
+moves 112-187
+ink 110 007FE*13;FV*15;c*6;dc*8;ru*5;tutu*5;txz*14;
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 188.1 15
+@+ 16 2
+moves 207-231
+ink 204 0008DIQUXenz*21;
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 236.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
+fx Appear 3 0.001 0 1 -
+fx Fade 3 0.5 0 1 -
+moves 253-253 269-269 284-284 297-299 314-314 327-329 344-344 357-360 375-375 387-390 405-405 417-420 435-435 447-450 466-466 477-478 481-481 496-496 507-508 511-511 526-526 537-538 541-541 557-557 567-568 572-572 587-587 597-598 602-602 617-617 627-628 632-632 647-647 657-658 663-663 678-678 687-688 693-739
+ink 252 03*16;5*15;7*15;9*30;B*15;D*16;F*15;G*15;I*15;K*15;L*15;M*15;O*16;P*15;R*30;S*15;T*15;U*16;W*30;Y*15;a*15;b*15;d*15;e*16;f*15;g*15;h*5;iijjkllmnoopqrrsttuvvwxxyz*18;
+slide 5
+enter FadeSmoothly 0.5 advance 1
+start 741.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+@+ 6 5
+moves 759-834
+ink 757 00123456789ABCCDE46789ABCDEGGIJK899AABBCCDDEEFFACDEFGHJKLMNOPQEFGGHHIIJJKKLMMO
+slide 6
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.28 4:0.37 6:0.51 8:0.66 9:0.74 11:0.87 14:0.99
+fx Wipe 3 0.5 0 1 -
+fx Wipe 3 0.5 0 1 -
+@+ 53 2
+fx Wipe 3 0.5 0 1 -
+moves 858-868 873-879 883-883 889-898 904-909 913-913 919-924
+ink 851 0*8;37BE*6;0*6;37CFG*5;0*6;13578*5;0*6;16BFH*5;0*7;2578*6;
+slide 7
+enter FadeSmoothly 0.5 advance 1
+start 929.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx Fade 3 0.5 0 1 -
+fx Fade 1 0.5 0 1 -
+fx Fade 1 0.5 0 1 -
+@+ 65 2
+moves 947-1022
+ink 945 0011223344556778889BCDEFGHIJLMNOPQQRRSSTTUUVVWWXYZabdefghijklmnopqrstuvwxyz*4;
+slide 8
+enter FadeSmoothly 0.5 advance 1
+start 1023.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+fx Wave 3 0.5 0 1 -
+fx ChangeFontColor 3 2 0 1 -
+moves 1041-1089 1103-1104 1115-1115 1122-1122 1126-1130 1133-1139 1142-1153 1163-1166 1170-1170 1176-1178
+ink 1039 z*95;yyyx*4;w*5;v*4;u*4;t*5;s*5;r*6;q*10;p*7;
+slide 9
+enter FadeSmoothly 0.5 advance 1
+start 1187.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
+@+ 53 5
+moves 1210-1216 1222-1223 1226-1231 1241-1246 1252-1253 1256-1261 1271-1276
+ink 1203 0*8;158AB*11;DGKNO*11;QTXac*11;dgjmop*11;swz*7;
+
+=== pb-texto-2
+@ ext ppt
+@ file slides/samples/playback/pb-texto-2.ppt
+@ why engine: hide on the next click (p:subTnLst) is not read; slide 7: PowerPoint shows all the text from the start
+--- !office < pb-texto
+@@ 2 1
+frames 1121
+@@ 11 2
+@+ 46 2
+moves 18-123
+ink 16 0001122334455666778899AABBCCDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTTTUVVWWXXYYZZZaabcdefghijkllmnopqrstuvwxyz*7;
+@@ 15 9
+start 125.1 15
+@+ 42 6
+@+ 46 2
+moves 143-248
+ink 141 0001122334455666778899AABBCCFDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTTTUVVWWXXYYZZZaabcdefghijkllmnopqrstuvwxyz*7;
+@@ 26 1
+start 250.1 15
+@@ 28 8
+@@ 37 6
+@@ 48 16
+@@ 65 0
+moves 268-373
+ink 266 0001122334455666778899AABBCCDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTTTUVVWWXXYYZZZaabcdefghijkllmnopqrstuvwxyz*7;
+slide 4
+enter FadeSmoothly 0.5 advance 6
+start 375.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+@@ 69 3
+moves 414-428 447-463 477-478 483-498 507-508 519-534 537-538 554-554 567-568
+ink 391 0*23;12345789ABCDEFG*20;01345689ABCEFGHJ*20;0123456789ABCDEF*21;01234567889ABCDE*20;0*20;
+slide 5
+@@ 73 7
+start 574.1 15
+@+ 16 6
+@+ 19 3
+moves 592-713
+ink 590 0036*14;7D*15;K*15;TW*14;af*14;gm*15;svuvuv*6;u*4;xz*14;
+slide 6
+@@ 81 6
+start 714.1 15
+@+ 63 2
+moves 732-773
+ink 730 00011235679ACEHJMOQTVXadfiknpsuxz*13;
+@+ 60 2
+start 775.1 15
+@+ 27 2
+fx Zoom 3 0.5 0 1 -
+fx Swivel 3 5 0 1 -
+@@ 88 2
+fx ChangeFontColor 3 2 0 1 -
+moves 804-805 834-835 864-865 894-895 924-925 954-955 984-985 1014-1015 1044-1045
+ink 791 z*260;
+@+ 71 2
+start 1051.1 15
+@+ 63 2
+fx Fade 3 0.5 0 1 -
+moves 1069-1120
+ink 1067 0048CFJNRUYbfjmqtu*5;v*4;wwwxxyyyz*20;
+
+=== pb-trajetorias
+@ ext ppt
+@ file slides/samples/playback/pb-trajetorias.ppt
+@ why engine: with a smooth start and end, a path goes as t - sin(2 pi t) / (2 pi) of its time, not as two parabolas
+--- !office
+clock 33
+frames 316
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+fx PathLeft 3 2 0 1 se
+fx PathUp 2 2 0 1 se
+fx PathRight 2 2 0 1 se
+fx PathDown 2 2 0 1 se
+fx PathDiagonalDownRight 2 2 0 1 se
+fx PathDiagonalUpRight 2 2 0 1 se
+moves 16-17 20-75
+track 0 16 C0392B F4F4F0 path/2000
+part x*5;y*4;xvyxvyvxyxwxxxwwxyyxxyxvspjgdaYURONKIFDC998665543*6;
+box 17 120 150 246 228
+box 29 114 150 234 228
+box 33 96 150 222 228
+box 37 78 150 204 228
+box 41 48 150 174 228
+box 45 18 150 144 228
+box 49 0 150 114 228
+box 53 0 150 84 228
+box 57 0 150 57 228
+box 61 0 150 36 228
+box 65 0 150 18 228
+box 69 0 153 12 228
+box 73 0 153 6 228
+box 77 0 153 6 225
+track 1 16 2980B9 F4F4F0 path/2000
+part x*9;yyxyxyxxyx*4;yxxxyxyx*8;yxxxyyxyyxxyx*7;yyxy*4;
+box 17 420 150 546 228
+box 29 420 144 546 222
+box 33 420 138 546 216
+box 37 420 126 546 204
+box 41 420 111 546 189
+box 45 420 93 546 171
+box 49 420 75 546 153
+box 53 420 60 546 138
+box 57 420 45 546 123
+box 61 420 33 546 111
+box 65 420 24 546 102
+box 69 420 18 546 96
+box 77 420 15 546 93
+track 2 16 27AE60 F4F4F0 path/2000
+part y*5;vvwyyyvy*5;wxy*6;xvyyxwvsmjgbYVTQNKIFCB8653320*10;
+box 17 720 150 846 228
+box 21 726 150 846 228
+box 25 726 150 852 228
+box 29 732 150 858 228
+box 33 750 150 873 228
+box 37 768 150 894 228
+box 41 792 150 918 228
+box 45 822 150 948 228
+box 49 858 150 960 228
+box 53 888 150 960 228
+box 57 912 150 960 228
+box 61 936 150 960 228
+box 65 948 153 960 222
+box 69 -
+track 3 16 8E44AD F4F4F0 path/2000
+part x*6;yywyxyyxyyxyw*4;yxywyyyxwxwxwxyyxywyxvtrpomkjihhffe*7;
+box 17 120 351 246 429
+box 25 120 354 246 432
+box 29 120 357 246 435
+box 33 120 366 246 444
+box 37 120 378 246 453
+box 41 120 393 246 468
+box 45 120 408 246 486
+box 49 120 426 246 504
+box 53 120 444 246 522
+box 57 120 459 246 537
+box 61 120 471 246 540
+box 65 120 480 246 540
+box 69 120 483 246 540
+box 73 120 486 246 540
+track 4 16 F39C12 F4F4F0 path/2000
+part x*5;vvwwyxvy*5;wvwwwyxywvyyxvxwwwyvwxywyyvtrpokkiiggfe*8;
+box 17 420 351 546 429
+box 21 426 351 546 429
+box 25 426 354 552 432
+box 29 432 357 558 435
+box 33 450 366 573 444
+box 37 468 378 594 453
+box 41 492 393 618 468
+box 45 522 408 648 486
+box 49 558 426 681 504
+box 53 588 444 711 522
+box 57 612 459 738 537
+box 61 636 471 762 540
+box 65 648 480 774 540
+box 69 660 483 783 540
+box 73 660 486 786 540
+track 5 16 16A085 F4F4F0 path/2000
+part x*5;vvxwyyvyxyyyxw*4;yyxwvyyxvvqmigaYVSPNKIFCB9653320*10;
+box 17 720 351 846 429
+box 21 726 351 846 429
+box 25 726 348 852 426
+box 29 732 345 858 423
+box 33 750 336 873 414
+box 37 768 327 894 402
+box 41 792 312 918 387
+box 45 822 294 948 372
+box 49 858 276 960 354
+box 53 888 258 960 336
+box 57 912 243 960 321
+box 61 936 231 960 309
+box 65 948 225 960 300
+box 69 -
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 79.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx PathArcDown 3 2 0 1 se
+fx PathArcUp 2 2 0 1 se
+fx PathArcLeft 2 2 0 1 se
+fx PathArcRight 2 2 0 1 se
+fx PathTurnRight 2 2 0 1 se
+fx PathTurnUp 2 2 0 1 se
+moves 98-155
+track 0 95 2C3E50 F4F4F0 path/2000
+part z*5;yz*4;yyxzyxzyyzzxyyzzzxzy*8;zzyyzzy*5;xy*4;xz*4;y*5;
+box 96 120 150 249 228
+box 100 123 150 249 228
+box 104 126 153 252 417
+box 108 129 156 258 420
+box 112 144 159 270 390
+box 116 165 165 291 441
+box 120 177 174 318 468
+box 124 222 180 348 258
+box 128 198 180 384 432
+box 132 165 174 414 510
+box 136 315 168 441 246
+box 140 336 159 462 237
+box 144 252 156 474 501
+box 148 150 153 483 525
+box 152 123 150 486 540
+box 156 360 150 489 228
+track 1 95 D35400 F4F4F0 path/2000
+part x*5;vvvxxxwxxuxxyxywvuuvxxyuxvyxxxvxxxvvuvxxxwxyx*4;ux*9;
+box 96 420 150 546 228
+box 100 426 150 546 228
+box 104 426 150 552 228
+box 108 432 147 558 225
+box 112 444 144 570 222
+box 116 468 138 588 216
+box 120 492 129 618 207
+box 124 522 123 648 201
+box 128 558 123 684 201
+box 132 588 126 714 204
+box 136 618 135 738 213
+box 140 636 141 762 219
+box 144 648 147 774 225
+box 148 660 150 780 228
+box 152 660 150 786 228
+track 2 95 7F8C8D F4F4F0 path/2000
+part z*9;yz*15;yzyzyz*4;yz*12;yzyz*5;yz*7;
+box 96 720 150 849 228
+box 104 720 153 846 231
+box 108 714 156 843 234
+box 112 708 165 834 243
+box 116 696 177 822 255
+box 120 681 189 807 267
+box 124 672 207 798 285
+box 128 669 228 798 306
+box 132 678 246 807 324
+box 136 693 261 822 339
+box 140 213 270 834 510
+box 144 714 279 840 357
+box 148 720 285 846 363
+box 152 720 285 849 363
+track 3 95 34495E F4F4F0 path/2000
+part xy*5;xxvzyyxwxyyxzxyyyzwyyyxy*5;zxyvzyxzxwsrnnmjkihhfe*4;f*4;
+box 96 120 351 246 429
+box 104 126 195 252 432
+box 108 129 357 252 435
+box 112 138 366 264 441
+box 116 150 375 276 453
+box 120 162 390 288 468
+box 124 174 408 300 486
+box 128 174 426 300 504
+box 132 165 447 288 522
+box 136 150 459 276 537
+box 140 138 471 264 540
+box 144 132 195 420 540
+box 148 126 483 252 540
+box 152 123 486 246 540
+box 156 120 486 246 540
+track 4 95 E74C3C F4F4F0 path/2000
+part x*6;ywxyxyx*5;yxwyxxywxxuvwyvtpljge*5;cededcccdececeeed*5;
+box 96 420 351 546 429
+box 104 420 354 546 432
+box 108 420 363 546 441
+box 112 420 375 546 453
+box 116 420 396 546 474
+box 120 420 423 546 501
+box 124 444 450 567 528
+box 128 480 474 606 540
+box 132 528 486 654 540
+box 136 576 486 702 540
+box 140 612 486 738 540
+box 144 642 486 762 540
+box 148 654 486 780 540
+box 152 660 486 786 540
+track 5 95 1ABC9C F4F4F0 path/2000
+part x*5;vwx*7;vvwxxwxxwvxpidYTNKFC630*27;
+box 96 720 351 846 429
+box 100 726 351 846 429
+box 104 726 351 852 429
+box 108 744 351 870 429
+box 112 768 351 894 429
+box 116 804 351 930 429
+box 120 852 351 960 429
+box 124 900 339 960 417
+box 128 936 318 960 396
+box 132 -
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 158.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
+fx PathCircle 3 2 0 1 se
+fx PathDiamond 2 2 0 1 se
+fx Path5PointStar 2 2 0 1 se
+fx PathHeart 2 2 0 1 se
+fx PathLoopdeLoop 2 2 0 1 se
+fx PathHorizontalFigure8 2 2 0 1 se
+moves 174-235
+track 0 174 C0392B F4F4F0 path/2000
+part x*4;vwxywyyyxxwxywvxyyx*4;yxxvywvvxwyxxxvyxwxyyvywyxyyxxxyx*5;
+box 175 120 150 246 228
+box 179 126 150 249 228
+box 183 132 150 258 228
+box 187 156 153 282 231
+box 191 198 165 321 243
+box 195 234 195 360 273
+box 199 234 240 360 318
+box 203 180 279 300 357
+box 207 84 282 204 360
+box 211 12 246 138 324
+box 215 6 201 132 279
+box 219 42 168 168 246
+box 223 84 156 207 234
+box 227 108 153 234 231
+box 231 120 150 246 228
+track 1 174 2980B9 F4F4F0 path/2000
+part x*4;vvwxywxxxyyyvxyyxwxyyxxyxxywvyyywtrnjeqyyyxxxyx*5;yyxvx*4;
+box 175 420 150 546 228
+box 179 426 150 546 228
+box 183 432 147 552 225
+box 187 444 144 570 222
+box 191 474 132 600 210
+box 195 516 117 639 195
+box 199 564 114 690 192
+box 203 624 138 750 216
+box 207 636 162 762 240
+box 211 576 183 702 261
+box 215 522 189 645 267
+box 219 480 171 606 249
+box 223 450 162 576 240
+box 227 432 153 558 231
+box 231 426 153 549 231
+box 235 420 150 546 228
+track 2 174 27AE60 F4F4F0 path/2000
+part x*5;vuwxxxwxwxxvx*5;vx*4;vwxwwvvvxvyyx*8;wx*5;vx*4;yx*4;
+box 175 720 150 846 228
+box 179 726 153 846 231
+box 183 726 159 852 237
+box 187 738 174 861 252
+box 191 756 201 882 279
+box 195 834 201 960 279
+box 199 768 231 894 309
+box 203 780 273 906 351
+box 207 684 267 804 345
+box 211 672 240 798 318
+box 215 606 201 732 279
+box 219 678 201 804 279
+box 223 708 177 834 255
+box 227 720 159 840 237
+box 231 720 153 846 231
+box 235 720 150 846 228
+track 3 174 8E44AD F4F4F0 path/2000
+part x*5;vvyywyvy*4;vwwywywywwyxxvyyuxwyyvwywyyyvyywxyyywyuywyyyxxx
+box 175 120 351 246 429
+box 179 126 351 246 429
+box 183 132 345 252 423
+box 187 144 336 270 414
+box 191 186 327 309 405
+box 195 234 345 360 423
+box 199 222 387 342 465
+box 203 162 426 282 504
+box 207 96 432 222 510
+box 211 36 393 159 468
+box 215 6 351 132 429
+box 219 54 327 180 405
+box 223 96 333 222 411
+box 227 114 345 240 423
+box 231 120 351 246 429
+track 4 174 F39C12 F4F4F0 path/2000
+part x*4;vvxyxyxwyywywvwywwxyvwywwvwxwwwxxuwwyyxwwvwy*4;wxwyvxyx*5;
+box 175 420 351 546 429
+box 179 426 351 546 429
+box 183 432 351 558 429
+box 187 450 354 576 432
+box 191 480 366 600 444
+box 195 516 384 642 459
+box 199 522 363 648 438
+box 203 468 384 588 462
+box 207 390 390 516 465
+box 211 336 363 459 438
+box 215 318 381 444 459
+box 219 366 369 486 447
+box 223 390 354 516 432
+box 227 414 351 537 429
+box 231 420 351 546 429
+track 5 174 16A085 F4F4F0 path/2000
+part x*5;ywxvvx*4;wx*4;uyxxvsngVKC3006FPbjpuxxxyvyxxxwwwxvvxyvx*5;
+box 175 720 351 846 429
+box 183 726 357 846 435
+box 187 732 369 858 447
+box 191 768 384 894 459
+box 195 822 372 948 450
+box 199 852 333 960 408
+box 203 936 324 960 402
+box 207 948 372 960 450
+box 211 864 375 960 453
+box 215 828 336 954 414
+box 219 774 318 900 396
+box 223 738 330 861 408
+box 227 726 345 849 420
+box 231 720 351 846 426
+box 235 720 351 846 429
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 237.0 15
+way fade 15 | 2:0.04 4:0.17 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx PathZigzag 3 2 0 1 se
+fx PathSineWave 2 2 0 1 se
+fx PathSpiralRight 2 2 0 1 se
+fx PathSpring 2 2 0 1 se
+fx PathBounceLeft 2 2 0 1 se
+fx PathStairsDown 2 2 0 1 se
+moves 255-315
+track 0 253 2C3E50 F4F4F0 path/2000
+part y*4;zyyzyzyzzzyzyyyzyyyzyyyzyyz*7;yyyzyyzzyzzyyzyzzyzzyyyzzz
+box 254 120 150 246 228
+box 258 123 153 249 231
+box 262 69 165 252 420
+box 266 132 192 258 435
+box 270 147 168 273 246
+box 274 168 201 294 279
+box 278 192 192 318 270
+box 282 75 192 348 465
+box 286 108 198 381 519
+box 290 288 201 414 279
+box 294 174 189 438 540
+box 298 336 159 462 237
+box 302 348 198 474 276
+box 306 189 168 483 540
+box 310 360 153 486 231
+box 314 120 150 486 537
+track 1 253 D35400 F4F4F0 path/2000
+part x*6;vwvwxxxyxxwxxxwwvxxyx*4;yyyvwxyxvxxvyxxvywwxxwxyx*4;yx*4;
+box 254 420 150 546 228
+box 262 426 147 546 225
+box 266 432 135 558 213
+box 270 450 147 576 225
+box 274 474 174 594 252
+box 278 492 132 618 210
+box 282 522 171 648 249
+box 286 558 132 678 210
+box 290 588 174 714 252
+box 294 612 135 732 213
+box 298 636 156 756 234
+box 302 654 171 780 249
+box 306 660 159 786 237
+box 310 660 153 786 231
+box 314 660 150 786 228
+track 2 253 7F8C8D F4F4F0 path/2000
+part z*9;yzzyz*5;vfSF649OhzzyzzydMJVoz*4;nbXcpzyzyuoklnnrrs*4;
+box 254 720 150 849 228
+box 262 723 138 849 216
+box 266 738 111 867 189
+box 270 810 84 939 162
+box 272 873 84 960 162
+box 273 903 93 960 171
+box 274 930 105 960 183
+box 278 912 192 960 270
+box 279 870 201 960 279
+box 280 822 201 951 279
+box 282 756 162 882 240
+box 286 879 105 960 183
+box 287 915 123 960 201
+box 290 855 186 960 264
+box 294 816 117 945 195
+box 298 879 162 960 240
+box 299 852 168 960 246
+box 302 816 144 945 222
+box 306 861 141 960 219
+box 310 849 150 960 228
+box 314 846 150 960 228
+track 3 253 34495E F4F4F0 path/2000
+part y*6;zvywxxyxzxyywxxxvyxyyxywyvyyXyxyWtwuhFbytifNB03ENSWYaaacc
+box 254 120 351 246 429
+box 258 114 351 240 429
+box 262 69 357 192 432
+box 266 66 378 189 456
+box 270 192 363 318 441
+box 274 132 396 258 471
+box 278 72 408 198 486
+box 282 72 228 315 501
+box 286 96 231 291 519
+box 287 216 435 327 513
+box 288 138 426 264 504
+box 290 102 456 228 534
+box 291 210 453 330 528
+box 292 156 441 276 519
+box 294 54 468 180 540
+box 295 144 471 249 540
+box 296 228 465 348 540
+box 297 165 456 285 534
+box 298 90 201 429 537
+box 302 150 486 222 540
+box 306 189 471 306 540
+box 310 132 189 390 540
+box 314 120 474 219 540
+track 4 253 E74C3C F4F4F0 path/2000
+part x*4;yyxyvwxuxxyxxxwxxvwvxxvmxxxywwyxtmxyyxqlvyqlpqlolnlkjml*5;
+box 254 420 351 546 429
+box 262 414 348 540 423
+box 266 390 345 516 423
+box 270 366 366 492 444
+box 274 354 405 474 483
+box 278 342 453 468 531
+box 282 336 447 462 525
+box 286 294 426 420 501
+box 290 282 474 405 540
+box 294 252 459 378 537
+box 298 240 462 366 540
+box 302 228 474 354 540
+box 306 222 477 348 540
+box 310 216 477 342 540
+track 5 253 1ABC9C F4F4F0 path/2000
+part x*4;vvwyyvywy*4;xyywxxwyxyxxwwulllgaVUVPHFEEB830*16;
+box 254 720 351 846 429
+box 258 726 351 846 429
+box 262 732 351 852 429
+box 266 744 351 870 429
+box 270 756 360 882 438
+box 274 780 372 906 447
+box 278 798 390 924 468
+box 282 828 408 951 486
+box 286 858 426 960 501
+box 290 894 441 960 516
+box 294 930 450 960 528
+box 298 942 468 960 540
+box 302 -
+
+=== pb-trajetorias-2
+@ ext ppt
+@ file slides/samples/playback/pb-trajetorias-2.ppt
+@ why engine: as pb-trajetorias
+--- !office
+clock 33
+frames 553
+slide 1
+enter FadeSmoothly 0.5 advance 1
+way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
+fx PathRightTriangle 3 2 0 1 se
+fx PathHexagon 2 2 0 1 se
+fx PathCrescentMoon 2 2 0 1 se
+fx PathSquare 2 2 0 1 se
+fx PathTrapezoid 2 2 0 1 se
+fx PathOctagon 2 2 0 1 se
+moves 16-77
+track 0 16 C0392B F4F4F0 path/2000
+part x*10;wwwx*5;wxxwuxxvx*5;uvxxxwx*21;vx*4;
+box 17 120 150 246 228
+box 25 120 147 246 225
+box 29 120 135 246 213
+box 33 120 111 246 189
+box 37 120 81 246 159
+box 41 174 87 294 165
+box 45 240 111 366 189
+box 49 318 135 444 213
+box 53 330 150 456 228
+box 57 258 150 384 228
+box 61 198 150 324 228
+box 65 156 150 282 228
+box 69 132 150 258 228
+box 73 126 150 252 228
+box 77 120 150 246 228
+track 1 16 2980B9 F4F4F0 path/2000
+part x*4;vwxxwxyxxyvyyxveWLC79IQLCJUdvwxyyxwyxwyxyxvx*7;wyx*7;
+box 17 420 150 546 228
+box 21 426 150 549 228
+box 25 432 150 558 228
+box 29 456 150 582 228
+box 33 498 150 624 228
+box 35 528 150 639 228
+box 37 552 159 669 237
+box 41 594 198 714 276
+box 45 570 243 696 321
+box 48 528 267 648 345
+box 49 504 267 627 345
+box 53 414 264 540 342
+box 57 378 222 501 300
+box 61 378 192 504 270
+box 65 402 171 528 249
+box 69 414 156 540 234
+box 73 420 153 546 231
+box 77 420 150 546 228
+track 2 16 27AE60 F4F4F0 path/2000
+part y*4;xxxvwwxxxvxwuwxxwuvxwwvxyxyx*5;wuxxwwvyxxwxyvwwuxxwxyx*5;
+box 17 720 150 846 228
+box 25 714 150 837 228
+box 29 690 147 813 225
+box 33 642 150 768 228
+box 37 594 168 714 246
+box 41 558 210 684 288
+box 45 588 258 714 336
+box 49 678 282 804 360
+box 53 684 261 804 339
+box 57 648 219 771 297
+box 61 660 183 786 261
+box 65 690 162 810 240
+box 69 708 153 834 231
+box 73 720 153 846 231
+box 77 720 150 846 228
+track 3 16 8E44AD F4F4F0 path/2000
+part xxxyvwy*4;wy*5;vyyvy*8;wwykfdf*6;nywwwxy*5;xwyywywyyyxx
+box 17 120 351 246 429
+box 21 126 351 249 429
+box 25 138 351 264 429
+box 29 168 351 294 429
+box 33 222 351 348 429
+box 37 306 351 432 429
+box 41 360 378 486 456
+box 45 360 447 486 522
+box 47 360 480 486 540
+box 49 312 486 432 540
+box 53 186 486 312 540
+box 57 120 462 246 540
+box 61 120 414 246 492
+box 65 120 381 246 459
+box 69 120 360 246 438
+box 73 120 354 246 429
+box 77 120 351 246 429
+track 4 16 F39C12 F4F4F0 path/2000
+part x*4;vwxxwyxyxywxyxvyxwwxxuwyxyw*5;xxxvxyuyxwwwxvyywwwyyywy*5;
+box 17 420 351 546 429
+box 21 426 351 549 429
+box 25 432 351 558 429
+box 29 456 351 582 429
+box 33 498 351 624 429
+box 37 564 351 687 429
+box 41 600 384 720 459
+box 45 618 432 744 510
+box 49 546 441 669 519
+box 53 450 441 576 519
+box 57 390 435 510 510
+box 61 402 399 528 474
+box 65 414 372 540 450
+box 69 420 360 546 435
+box 73 420 354 546 429
+box 77 420 351 546 429
+track 5 16 16A085 F4F4F0 path/2000
+part x*4;vwwyywy*6;xyyywtjYQKB30*4;5ENUgtyyxyvxywyxxxwxyyxxywx*5;
+box 17 720 351 846 429
+box 21 726 351 846 429
+box 25 732 348 858 423
+box 29 750 336 876 414
+box 33 780 318 906 396
+box 37 846 312 960 390
+box 41 918 327 960 405
+box 45 -
+box 49 930 426 960 501
+box 53 846 447 960 525
+box 57 768 432 894 510
+box 61 720 405 846 480
+box 65 720 375 846 453
+box 69 720 360 846 438
+box 73 720 354 846 429
+box 77 720 351 846 429
+slide 2
+enter FadeSmoothly 0.5 advance 1
+start 79.0 15
+way fade 15 | 2:0.03 4:0.17 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx Path6PointStar 3 2 0 1 se
+fx PathFootball 2 2 0 1 se
+fx PathEqualTriangle 2 2 0 1 se
+fx PathParallelogram 2 2 0 1 se
+fx PathPentagon 2 2 0 1 se
+fx Path4PointStar 2 2 0 1 se
+moves 98-157
+track 0 95 2C3E50 F4F4F0 path/2000
+part yyzyzzyyzyzzzyz*9;xz*6;y*8;xyyxz*6;yyzyzyyyzyz*5;
+box 96 120 150 246 228
+box 100 123 153 249 417
+box 104 126 156 252 234
+box 108 141 171 267 354
+box 112 174 186 300 354
+box 116 216 195 342 354
+box 120 210 240 411 435
+box 124 153 255 441 396
+box 128 99 264 453 465
+box 132 24 246 150 324
+box 136 36 201 213 453
+box 140 60 186 186 450
+box 144 99 174 225 252
+box 148 114 159 240 393
+box 152 120 153 246 414
+box 156 120 150 249 417
+track 1 95 D35400 F4F4F0 path/2000
+part x*5;vvxyxuxvwxxxvxyxxxvxxvxxwvx*4;yxvsqrxyxxvxxxyywxuxxuvvx*4;
+box 96 420 150 546 228
+box 100 426 150 546 228
+box 104 426 147 552 225
+box 108 438 141 564 219
+box 112 468 129 588 207
+box 116 510 120 636 198
+box 120 570 120 696 198
+box 124 630 135 756 213
+box 128 642 165 768 243
+box 132 582 183 702 261
+box 136 516 183 642 261
+box 140 474 174 594 252
+box 144 444 162 570 240
+box 148 432 156 552 234
+box 152 426 153 546 231
+box 156 420 150 546 228
+track 2 95 7F8C8D F4F4F0 path/2000
+part z*5;yyzyzyzyyzzyzzyzztgceZnwyyyzyzzyzyzyyyzyzxyzyz*4;yzyz*6;
+box 96 720 150 849 228
+box 100 723 153 849 231
+box 104 726 156 855 234
+box 108 738 168 867 246
+box 112 759 189 888 267
+box 116 789 219 918 297
+box 118 807 237 936 315
+box 120 828 255 957 333
+box 122 822 267 948 345
+box 124 777 267 903 345
+box 128 681 267 807 345
+box 132 606 261 735 339
+box 136 648 222 774 300
+box 140 678 192 807 270
+box 144 702 171 828 249
+box 148 714 156 843 234
+box 152 720 153 849 231
+box 156 720 150 849 228
+track 3 95 34495E F4F4F0 path/2000
+part y*5;xyzzyxyyzy*12;xzyyxusqqnkjjlrtywwwyxzzxzwzzzwywy*4;
+box 96 120 351 246 429
+box 100 126 351 249 429
+box 104 132 351 258 429
+box 108 150 213 276 429
+box 112 186 351 312 429
+box 116 240 351 366 429
+box 120 300 357 426 435
+box 124 336 393 462 471
+box 128 330 417 453 495
+box 132 252 417 378 495
+box 136 186 411 309 489
+box 140 159 387 285 462
+box 144 138 366 264 444
+box 148 126 357 252 435
+box 152 123 195 246 429
+box 156 120 351 246 429
+track 4 95 E74C3C F4F4F0 path/2000
+part y*4;vvxwyxyxyyywxyxyywwxyvwwmkijiiiryyxwuwywxwvyvwwyxvywwxxyyxx
+box 96 420 351 546 429
+box 100 426 351 546 429
+box 104 432 354 558 432
+box 108 450 363 576 441
+box 112 486 378 612 456
+box 116 534 399 660 474
+box 120 522 441 645 516
+box 124 480 480 606 540
+box 128 384 480 504 540
+box 132 330 447 456 525
+box 136 306 402 429 480
+box 140 354 381 480 456
+box 144 390 366 516 441
+box 148 414 357 537 432
+box 152 420 351 546 429
+track 5 95 1ABC9C F4F4F0 path/2000
+part x*4;vwyyuyyxwyywxwyywyyusmjgYQE36ITdhmosvywwwy*6;wyvwwyyvx*4;
+box 96 720 351 846 429
+box 100 726 351 849 429
+box 104 732 348 858 426
+box 108 756 345 882 423
+box 112 798 336 921 414
+box 116 828 306 954 384
+box 120 858 303 960 381
+box 124 906 339 960 417
+box 128 924 360 960 438
+box 132 858 393 960 471
+box 136 828 402 954 480
+box 140 804 369 930 447
+box 144 762 360 888 438
+box 148 738 354 858 432
+box 152 726 351 852 429
+box 156 720 351 846 429
+slide 3
+enter FadeSmoothly 0.5 advance 1
+start 158.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.82 14:0.98
+fx Path8PointStar 3 2 0 1 se
+fx PathTeardrop 2 2 0 1 se
+fx PathPointyStar 2 2 0 1 se
+fx PathCurvedSquare 2 2 0 1 se
+fx PathCurvedX 2 2 0 1 se
+fx PathVerticalFigure8 2 2 0 1 se
+moves 174-235
+track 0 174 C0392B F4F4F0 path/2000
+part x*4;vwxxwxyyxwxwxxuxxxyvx*8;wx*4;yxvxxxuvxyux*15;
+box 175 120 150 246 228
+box 179 126 150 249 228
+box 183 132 150 258 228
+box 187 162 150 285 228
+box 191 198 138 324 216
+box 195 246 150 372 228
+box 199 294 174 420 252
+box 203 300 216 426 294
+box 207 246 246 372 324
+box 211 174 249 300 327
+box 215 120 225 246 303
+box 219 90 195 216 273
+box 223 120 174 246 252
+box 227 120 159 246 237
+box 231 120 153 246 231
+box 235 120 150 246 228
+track 1 174 2980B9 F4F4F0 path/2000
+part x*8;vuvwxxxvx*4;vxyvuyxxxwwx*5;uxxux*6;yxxwx*13;
+box 175 420 150 546 228
+box 179 420 153 546 231
+box 183 426 156 546 234
+box 187 426 168 552 246
+box 191 438 186 564 264
+box 195 468 210 594 288
+box 199 498 240 624 318
+box 203 468 279 591 357
+box 207 390 282 516 360
+box 211 348 246 474 324
+box 215 366 213 492 291
+box 219 402 189 528 267
+box 223 420 171 543 249
+box 227 420 156 546 234
+box 231 420 153 546 231
+box 235 420 150 546 228
+track 2 174 27AE60 F4F4F0 path/2000
+part x*4;vwxxwx*5;wxxwxxwxvvusmgYPF38KSdjosuuvvxvxyxvxxvvwyxyxvvxxx
+box 175 720 150 846 228
+box 179 726 150 849 228
+box 183 732 150 858 228
+box 187 756 147 882 225
+box 191 798 138 921 216
+box 195 834 108 960 186
+box 199 846 105 960 183
+box 203 906 144 960 222
+box 207 918 156 960 234
+box 211 852 192 960 270
+box 215 840 201 960 279
+box 219 804 168 930 246
+box 223 762 156 888 234
+box 227 738 153 861 231
+box 231 726 150 852 228
+box 235 720 150 846 228
+track 3 174 8E44AD F4F4F0 path/2000
+part xxxyyzwyuxywyyzwyw*4;uxwywwywzxmZZWUTkwwyywuxy*4;zyyxyxyywyyxxx
+box 175 120 351 246 429
+box 183 126 345 249 423
+box 187 138 330 264 408
+box 191 180 321 306 396
+box 195 258 321 378 396
+box 199 342 330 468 405
+box 203 360 387 486 465
+box 206 360 435 480 510
+box 207 342 447 465 525
+box 211 234 456 360 531
+box 215 144 447 270 525
+box 219 120 408 246 486
+box 223 120 378 246 456
+box 227 120 360 246 438
+box 231 120 354 246 429
+box 235 120 351 246 429
+track 4 174 F39C12 F4F4F0 path/2000
+part x*4;vwwyvywxxvywyvxwywyxyxvstyyywwvvyyywyxywxxyxyyxyxywxyyyx*4;
+box 175 420 351 546 429
+box 179 426 351 549 429
+box 183 432 357 558 435
+box 187 456 351 579 426
+box 191 504 333 627 408
+box 195 540 357 666 432
+box 199 510 402 636 480
+box 203 516 453 642 531
+box 207 414 438 540 513
+box 211 330 432 456 510
+box 215 366 384 489 462
+box 219 324 339 450 417
+box 223 378 333 504 411
+box 227 408 345 534 423
+box 231 420 351 546 429
+track 5 174 16A085 F4F4F0 path/2000
+part x*4;vwyywywyyxyyxyxxvwzzyxyzyphefjuwvwyytwxuwywwywwvwyyxxyx*5;
+box 175 720 351 846 429
+box 179 726 351 849 429
+box 183 732 351 858 429
+box 187 756 357 882 435
+box 191 780 375 906 453
+box 195 762 408 885 486
+box 199 690 426 813 504
+box 203 678 471 801 540
+box 207 762 477 882 540
+box 211 768 432 894 507
+box 215 696 411 819 489
+box 219 666 381 792 459
+box 223 684 360 810 435
+box 227 708 351 834 429
+box 231 720 351 846 429
+slide 4
+enter FadeSmoothly 0.5 advance 1
+start 237.0 15
+way fade 15 | 2:0.04 4:0.17 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx PathCurvyStar 3 2 0 1 se
+fx PathBuzzsaw 2 2 0 1 se
+fx PathPeanut 2 2 0 1 se
+fx PathFigure8Four 2 2 0 1 se
+fx PathNeutron 2 2 0 1 se
+fx PathSwoosh 2 2 0 1 se
+moves 256-314
+track 0 253 2C3E50 F4F4F0 path/2000
+part y*4;zzyyzy*9;zyyyzyyyxyyzyyyxzyzzyyzy*7;zzy*9;zyzz
+box 254 120 150 246 228
+box 258 123 153 249 417
+box 262 138 159 264 393
+box 266 162 177 288 255
+box 270 195 213 321 291
+box 274 93 273 324 420
+box 278 78 255 204 333
+box 282 30 192 219 540
+box 286 192 186 318 264
+box 290 93 249 309 501
+box 294 54 279 180 357
+box 298 48 222 174 459
+box 302 78 180 204 429
+box 306 105 159 231 237
+box 310 120 153 246 231
+box 314 120 150 246 420
+track 1 253 D35400 F4F4F0 path/2000
+part x*10;ux*4;uxyx*5;vwxyxvxxxwx*5;yyxvuuxxvxxvvvxxxwxxyyxxx
+box 254 420 150 546 228
+box 262 408 144 534 222
+box 266 396 123 522 201
+box 270 414 108 540 186
+box 274 468 96 594 174
+box 278 510 117 636 195
+box 282 540 138 666 216
+box 286 552 171 678 249
+box 290 504 204 630 282
+box 294 408 207 528 285
+box 298 408 177 534 255
+box 302 360 147 480 225
+box 306 402 153 528 231
+box 310 420 153 546 231
+box 314 420 150 546 228
+track 2 253 7F8C8D F4F4F0 path/2000
+part z*4;yyzy*4;z*4;yz*5;ytoswyyzyzzzyzyzyzzyyzzyzzzyz*6;yzyz*5;
+box 254 720 150 849 228
+box 258 723 150 849 228
+box 262 732 153 858 231
+box 266 750 156 879 234
+box 270 777 168 906 246
+box 274 786 198 912 276
+box 278 744 231 873 309
+box 282 762 273 888 351
+box 286 690 279 816 357
+box 290 696 237 822 315
+box 294 660 204 786 282
+box 298 660 171 789 249
+box 302 687 156 816 234
+box 306 708 153 837 231
+box 310 720 150 846 228
+box 314 720 150 849 228
+track 3 253 34495E F4F4F0 path/2000
+part y*4;xxyyxxzxyxyyyxxyyywwyyxyywmfhryzwyyzxyyyxyyyxwzyxxy*9;
+box 254 120 351 246 429
+box 258 126 351 249 429
+box 262 132 354 258 429
+box 266 150 363 276 438
+box 270 138 384 264 459
+box 274 90 402 216 480
+box 278 150 429 276 507
+box 282 96 465 219 540
+box 286 150 471 276 540
+box 290 93 438 216 516
+box 294 150 408 276 486
+box 298 114 384 240 462
+box 302 93 366 216 441
+box 306 108 354 234 429
+box 310 120 351 246 429
+track 4 253 E74C3C F4F4F0 path/2000
+part x*4;wwyvyyyuuxwvyyvywyywwxwwxyxvxvwyvwy*8;xwtxvywywyuywx*4;
+box 254 420 351 546 429
+box 258 426 351 552 426
+box 262 438 339 564 417
+box 266 456 306 582 384
+box 270 402 312 528 390
+box 274 378 399 504 477
+box 278 414 327 537 405
+box 282 384 354 510 432
+box 286 432 342 552 420
+box 290 348 357 474 432
+box 294 498 324 624 402
+box 298 342 354 468 432
+box 302 342 387 468 465
+box 306 402 366 528 444
+box 310 420 354 546 432
+box 314 420 351 546 429
+track 5 253 1ABC9C F4F4F0 path/2000
+part x*5;yuwxyyyvwywy*4;wwywwldTH930036CIPYksywywyywyyyuywywvuyx*4;
+box 254 720 351 846 429
+box 262 726 345 852 423
+box 266 732 333 858 408
+box 270 744 309 870 387
+box 274 780 282 906 357
+box 278 858 285 960 360
+box 282 942 285 960 363
+box 286 954 279 960 354
+box 290 906 324 960 399
+box 294 828 324 954 402
+box 298 768 312 894 390
+box 302 732 330 858 408
+box 306 726 345 852 420
+box 310 726 351 846 426
+box 314 720 351 846 429
+slide 5
+enter FadeSmoothly 0.5 advance 1
+start 316.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.98
+fx PathBean 3 2 0 1 se
+fx PathPlus 2 2 0 1 se
+fx PathInvertedTriangle 2 2 0 1 se
+fx PathInvertedSquare 2 2 0 1 se
+fx PathSCurve2 2 2 0 1 se
+fx PathHeartbeat 2 2 0 1 se
+moves 335-394
+track 0 332 C0392B F4F4F0 path/2000
+part y*5;vvwxxxyxxxyxxxwxxwx*7;tfirvupmyxxwx*4;wxxxvxwwx*5;y*4;
+box 333 120 150 246 228
+box 337 126 150 246 228
+box 341 126 147 252 225
+box 345 138 138 264 216
+box 349 174 135 300 213
+box 353 222 141 348 219
+box 357 276 120 402 198
+box 361 348 123 471 201
+box 363 354 144 480 222
+box 365 348 165 471 243
+box 369 282 189 390 267
+box 373 216 192 339 270
+box 377 162 183 288 261
+box 381 132 168 258 246
+box 385 126 156 246 234
+box 389 120 153 246 231
+box 393 120 150 246 228
+track 1 332 2980B9 F4F4F0 path/2000
+part yyyxyyxyxyxvxxyxyvvwxxvyx*5;vvyvxxxvxvxvyxxvyxxyxxyyyx*4;yyxxx
+box 333 420 150 546 228
+box 341 414 144 540 222
+box 345 396 132 522 210
+box 349 414 105 534 183
+box 353 462 126 588 204
+box 357 474 135 600 213
+box 361 498 174 618 252
+box 365 462 180 588 258
+box 369 390 189 516 267
+box 373 390 171 516 249
+box 377 336 150 462 228
+box 381 378 135 504 213
+box 385 408 144 534 222
+box 389 420 150 546 228
+track 2 332 27AE60 F4F4F0 path/2000
+part x*4;vvvxxuwvwxvxwvxwvxxxvwvwxxwxwxxxwwwuxwuwwuwvxxwxwwwxxwx*5;
+box 333 720 150 846 228
+box 337 726 153 846 231
+box 341 732 156 852 234
+box 345 744 168 870 246
+box 349 786 186 909 264
+box 353 822 180 948 258
+box 357 744 159 870 237
+box 361 642 165 768 243
+box 365 642 186 768 264
+box 369 714 144 840 222
+box 373 726 93 852 171
+box 377 702 99 822 177
+box 381 702 129 828 207
+box 385 714 144 840 222
+box 389 720 150 846 228
+track 3 332 8E44AD F4F4F0 path/2000
+part x*4;vxxvyyyvxwuwyyvyxvnitxxwzyxpjvzwwy*4;vzzyyywzzzwyxwwyxyyxxx
+box 333 120 351 246 429
+box 337 126 351 249 429
+box 341 138 348 264 426
+box 345 168 363 291 441
+box 349 180 402 306 480
+box 353 174 459 294 537
+box 357 144 456 270 531
+box 361 294 450 420 528
+box 365 306 462 426 540
+box 369 300 375 426 453
+box 373 336 375 456 453
+box 377 228 384 354 462
+box 381 150 378 276 456
+box 385 120 363 243 441
+box 389 120 354 246 429
+box 393 120 351 246 429
+track 4 332 F39C12 F4F4F0 path/2000
+part x*6;ywyxuvvyyxxvxyywxywyywyxyytyyywyyyvyw*4;uwty*5;xwyyx*5;
+box 333 420 351 546 429
+box 341 420 354 546 432
+box 345 426 360 552 438
+box 349 438 372 558 450
+box 353 462 384 588 459
+box 357 498 384 624 462
+box 361 534 366 660 444
+box 365 546 339 672 417
+box 369 576 321 702 399
+box 373 618 318 744 396
+box 377 648 330 774 405
+box 381 660 339 786 417
+box 385 660 348 786 426
+box 389 660 351 786 429
+track 5 332 16A085 F4F4F0 path/2000
+part y*4;vvy*4;xy*6;wwyywyywwy*4;xy*4;vvyyyrmhbVQNIFEB86330*8;
+box 333 720 351 846 429
+box 337 726 351 846 429
+box 341 732 351 858 429
+box 345 750 348 876 426
+box 349 780 348 900 426
+box 353 810 339 936 414
+box 357 816 303 942 378
+box 361 816 267 942 345
+box 365 822 312 948 390
+box 369 828 354 954 432
+box 373 858 348 960 426
+box 377 906 339 960 417
+box 381 930 348 960 426
+box 385 954 354 960 426
+box 389 -
+slide 6
+enter FadeSmoothly 0.5 advance 1
+start 395.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
+fx PathWave 3 2 0 1 se
+fx PathCurvyLeft 2 2 0 1 se
+fx PathTurnDown 2 2 0 1 se
+fx PathFunnel 2 2 0 1 se
+fx PathBounceRight 2 2 0 1 se
+fx PathSpiralLeft 2 2 0 1 se
+moves 413-472
+track 0 411 2C3E50 F4F4F0 path/2000
+part y*8;zzy*6;zyzyzyzzzyzwrZOXRjenkWbqnXcmtvvvyyzxzyzyzyzyzzz
+box 412 120 150 246 228
+box 416 120 153 246 231
+box 420 123 165 249 435
+box 424 129 195 360 390
+box 428 150 171 276 249
+box 432 171 207 321 432
+box 436 189 198 315 276
+box 440 219 198 342 432
+box 444 252 204 378 282
+box 448 282 207 405 285
+box 450 282 159 426 468
+box 452 306 195 432 513
+box 456 333 159 459 237
+box 460 246 204 480 498
+box 464 360 168 486 465
+box 468 216 153 486 540
+box 472 222 150 486 474
+track 1 411 D35400 F4F4F0 path/2000
+part x*4;vvxxxvx*5;vxxxvvxvvxvxxwx*5;vx*5;vx*6;vx*15;
+box 412 420 150 546 228
+box 416 426 153 546 231
+box 420 432 156 555 234
+box 424 444 168 570 246
+box 428 450 192 576 270
+box 432 432 225 558 303
+box 436 360 243 480 321
+box 440 288 210 414 288
+box 444 330 168 456 246
+box 448 348 213 474 291
+box 452 270 228 396 306
+box 456 222 204 348 282
+box 460 210 180 336 258
+box 464 210 162 336 240
+box 468 210 156 336 234
+track 2 411 7F8C8D F4F4F0 path/2000
+part z*5;yyzyzzzyzzyyzyyyzyyyrkfaUPLGC7420*26;
+box 412 720 150 849 228
+box 416 723 150 849 228
+box 420 726 150 855 228
+box 424 741 150 870 228
+box 428 765 150 894 228
+box 432 801 150 930 228
+box 436 849 150 960 228
+box 440 897 162 960 240
+box 444 936 183 960 261
+box 448 -
+track 3 411 34495E F4F4F0 path/2000
+part y*4;xxywzxyyxzyoxyyxyyyzxywzwwyyxwzxyzy*4;zyyxyvxysuyzxyzxttuuu
+box 412 120 351 246 429
+box 416 126 354 249 432
+box 420 159 369 282 447
+box 424 270 378 396 456
+box 428 264 348 390 426
+box 432 276 390 402 468
+box 436 210 402 336 480
+box 440 246 417 372 492
+box 444 300 411 426 486
+box 448 180 432 306 510
+box 452 300 444 426 522
+box 456 216 447 342 522
+box 460 204 456 330 534
+box 464 258 459 384 537
+box 468 204 465 330 540
+box 472 210 468 336 540
+track 4 411 E74C3C F4F4F0 path/2000
+part x*5;wuyyuxwxxwwvxyyvyywknpowywyywyvuouvywrouypmrpmplmlmmmkj*4;
+box 412 420 351 546 429
+box 416 426 351 546 429
+box 420 432 348 555 423
+box 424 456 345 579 423
+box 428 474 366 600 444
+box 432 492 405 618 483
+box 436 504 453 630 531
+box 440 510 447 636 525
+box 444 552 426 678 501
+box 448 564 474 690 540
+box 452 594 459 717 537
+box 456 606 462 732 540
+box 460 618 474 744 540
+box 464 624 477 750 540
+box 472 630 477 750 540
+track 5 411 1ABC9C F4F4F0 path/2000
+part y*5;wy*5;vvyvyvywwyvuyyuvuwywywwy*4;xywwywywwuwyyyxwyxyxyvwxx
+box 412 720 351 846 429
+box 416 720 351 846 426
+box 420 720 339 846 417
+box 424 702 312 828 390
+box 428 630 282 756 360
+box 432 516 306 636 384
+box 436 534 393 654 468
+box 440 690 363 816 441
+box 444 564 306 690 381
+box 448 588 384 714 462
+box 452 630 318 750 396
+box 456 564 363 690 438
+box 460 624 342 750 420
+box 464 582 342 708 417
+box 468 594 351 720 429
+box 472 600 351 723 429
+slide 7
+enter FadeSmoothly 0.5 advance 1
+start 474.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+fx PathTurnUpRight 3 2 0 1 se
+fx PathSCurve1 2 2 0 1 se
+fx PathDecayingWave 2 2 0 1 se
+fx PathCurvyRight 2 2 0 1 se
+fx PathRight 2 2 0 1 se
+moves 490-490 493-551
+track 0 490 C0392B F4F4F0 path/2000
+part x*27;uvvvrtsuwx*6;wx*4;wwvxxwxvx*8;
+box 491 120 150 246 228
+box 499 120 147 246 225
+box 503 120 141 246 219
+box 507 120 126 246 204
+box 511 120 105 246 183
+box 515 120 81 246 159
+box 519 144 51 267 129
+box 523 180 30 306 108
+box 527 228 18 354 96
+box 531 276 15 402 93
+box 535 312 15 438 93
+box 539 342 15 462 93
+box 543 354 15 480 93
+box 547 360 15 486 93
+track 1 490 2980B9 F4F4F0 path/2000
+part x*10;uvvxyxxvyyxxyxwxyxyxyxuxxxwxxxvxwxxxuxuxyx*12;
+box 491 420 150 546 228
+box 499 420 147 546 225
+box 503 426 141 552 219
+box 507 438 129 558 207
+box 511 462 120 588 198
+box 515 498 120 624 198
+box 519 534 135 660 213
+box 523 546 162 672 240
+box 527 576 183 702 261
+box 531 618 183 744 261
+box 535 648 174 774 252
+box 539 660 162 786 240
+box 543 660 156 786 234
+box 547 660 153 786 231
+box 551 660 150 786 228
+track 2 490 27AE60 F4F4F0 path/2000
+part x*6;wxuuuwxxyxvxwxxwxwxyx*6;vxulljigVSSPNFECC9620*11;
+box 491 720 150 846 228
+box 495 720 153 846 231
+box 499 726 159 846 237
+box 503 726 177 852 255
+box 507 732 210 858 288
+box 511 762 186 888 264
+box 515 780 126 906 204
+box 519 816 108 942 186
+box 523 828 183 954 261
+box 527 864 153 960 231
+box 531 900 135 960 213
+box 535 930 168 960 246
+box 539 942 135 960 213
+box 543 -
+track 3 490 8E44AD F4F4F0 path/2000
+part xxxy*5;vwvyyyxyyvy*6;wwywywy*5;wyvyvywywwyvyyvqpmjjighhf*4;
+box 491 120 351 246 429
+box 499 114 357 240 432
+box 503 102 366 228 444
+box 507 96 393 219 468
+box 511 114 426 240 504
+box 515 186 444 312 519
+box 519 258 411 381 489
+box 523 216 369 342 447
+box 527 198 414 318 492
+box 531 270 429 396 504
+box 535 324 405 450 483
+box 539 330 378 456 456
+box 543 330 363 447 441
+box 547 330 357 447 435
+box 551 330 357 423 432
+track 4 490 F39C12 F4F4F0 path/2000
+part x*6;vyzywwywyxyzxxzwxvyyxyzxyvvxvuyxyxywyxyyvxwzxuvyvyxwvx*4;
+box 491 420 351 546 429
+box 495 426 351 546 429
+box 499 426 345 552 423
+box 503 444 333 567 411
+box 507 480 321 606 399
+box 511 540 336 663 414
+box 515 600 369 726 447
+box 519 684 372 810 450
+box 523 672 375 792 453
+box 527 600 414 726 492
+box 531 534 417 660 492
+box 535 486 387 612 465
+box 539 450 369 576 447
+box 543 432 357 558 435
+box 547 426 351 549 429
+box 551 420 351 546 429
+
+=== pb-transicoes-classicas
+@ ext ppt
+@ file slides/samples/playback/pb-transicoes-classicas.ppt
+--- !office
+clock 33
+frames 2034
+slide 1
+enter FadeSmoothly 1 advance 1
+way fade 30 | 3:0.02 8:0.15 12:0.33 15:0.48 18:0.65 22:0.83 27:0.97
+slide 2
+enter Cut 1 advance 1
+start 63 0
+slide 3
+enter CutThroughBlack 1 advance 1
+seen 112 127 30
+way cut 30 thruBlk=1 | 3:0.00 8:-0.00 12:0.00 15:0.00 18:1.01 22:1.01 27:1.01
+slide 4
+enter Fade 1 advance 1
+seen 160 189 30
+way fade 30 thruBlk=1 | 3:0.02 8:0.15 12:0.24 15:0.27 18:0.32 22:0.58 27:0.91
+slide 5
+enter PushLeft 1 advance 1
+seen 223 253 30
+way push 30 | 3:0.05 8:0.17 12:0.33 15:0.46 18:0.60 22:0.75 27:0.93
+slide 6
+enter PushUp 0.5 advance 1
+seen 286 300 15
+way push 15 dir=u | 2:0.08 4:0.24 6:0.38 8:0.56 9:0.60 11:0.73 14:0.98
+slide 7
+enter WipeRight 1 advance 1
+seen 336 361 30
+way wipe 30 dir=r | 3:0.01 8:0.15 12:0.39 15:0.60 18:0.76 22:0.91 27:0.99
+slide 8
+enter WipeDown 1 advance 1
+seen 398 424 30
+way wipe 30 dir=d | 3:0.01 8:0.13 12:0.35 15:0.54 18:0.72 22:0.89 27:0.99
+slide 9
+enter SplitHorizontalOut 1 advance 1
+seen 462 488 30
+way split 30 | 3:0.01 8:0.10 12:0.26 15:0.43 18:0.62 22:0.85 27:0.99
+slide 10
+enter SplitVerticalIn 1 advance 1
+seen 525 549 30
+way split 30 orient=vert dir=in | 3:0.01 8:0.13 12:0.35 15:0.56 18:0.74 22:0.91 27:0.99
+slide 11
+enter FadeSmoothly 1 advance 1
+start 585.2 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.82 27:0.96
+slide 12
+enter FadeSmoothly 1 advance 1
+start 648.1 30
+way fade 30 | 3:0.03 8:0.17 12:0.34 15:0.49 18:0.64 22:0.82 27:0.97
+slide 13
+enter RandomBarsHorizontal 1 advance 1
+seen 714 740 30
+way randomBar 30 | 3:0.01 8:0.10 12:0.31 15:0.51 18:0.71 22:0.90 27:0.99
+slide 14
+enter CircleOut 1 advance 1
+seen 778 802 30
+way circle 30 | 3:0.00 8:0.04 12:0.18 15:0.37 18:0.58 22:0.82 27:0.99
+slide 15
+enter DiamondOut 1 advance 1
+seen 842 864 30
+way diamond 30 | 3:0.00 8:0.05 12:0.20 15:0.42 18:0.66 22:0.89 27:1.00
+slide 16
+enter PlusOut 1 advance 1
+seen 902 927 30
+way plus 30 | 3:0.03 8:0.29 12:0.53 15:0.69 18:0.82 22:0.94 27:1.00
+slide 17
+enter BoxOut 1 advance 1
+seen 979 994 30
+way zoom 30 | 3:0.00 8:-0.00 12:0.00 15:0.00 18:0.03 22:0.17 27:0.57
+slide 18
+enter BoxIn 1 advance 1
+seen 1027 1041 30
+way zoom 30 dir=in | 3:0.39 8:0.82 12:0.97 15:1.00 18:1.00 22:1.00 27:1.00
+slide 19
+enter UncoverLeft 1 advance 1
+seen 1089 1115 30
+way pull 30 | 3:0.07 8:0.17 12:0.31 15:0.56 18:0.80 22:0.93 27:1.00
+slide 20
+enter CoverRight 1 advance 1
+seen 1157 1184 30
+way cover 30 dir=r | 3:0.00 8:0.07 12:0.23 15:0.48 18:0.68 22:0.87 27:0.98
+slide 21
+enter CoverLeftDown 1 advance 1
+seen 1218 1247 30
+way cover 30 dir=ld | 3:0.01 8:0.22 12:0.53 15:0.71 18:0.82 22:0.92 27:0.99
+slide 22
+enter FadeSmoothly 1 advance 1
+start 1278.3 30
+way fade 30 | 3:0.03 8:0.17 12:0.33 15:0.49 18:0.63 22:0.83 27:0.96
+slide 23
+enter StripsRightDown 1 advance 1
+seen 1345 1367 30
+way strips 30 dir=rd | 3:0.00 8:0.08 12:0.30 15:0.55 18:0.77 22:0.95 27:1.00
+slide 24
+enter BlindsHorizontal 1 advance 1
+seen 1406 1428 30
+way blinds 30 | 3:0.00 8:0.08 12:0.38 15:0.65 18:0.90 22:0.99 27:1.00
+slide 25
+enter BlindsVertical 1 advance 1
+seen 1469 1492 30
+way blinds 30 dir=vert | 3:0.00 8:0.09 12:0.43 15:0.70 18:0.91 22:0.99 27:1.00
+slide 26
+enter Wheel1Spoke 1 advance 1
+seen 1531 1560 30
+way wheel 30 spokes=1 | 3:0.04 8:0.25 12:0.33 15:0.39 18:0.50 22:0.71 27:0.94
+slide 27
+enter Wheel4Spokes 1 advance 1
+seen 1595 1622 30
+way wheel 30 | 3:0.04 8:0.22 12:0.38 15:0.52 18:0.68 22:0.82 27:0.96
+slide 28
+enter Wedge 1 advance 1
+seen 1658 1684 30
+way wedge 30 | 3:0.01 8:0.19 12:0.42 15:0.56 18:0.67 22:0.85 27:0.99
+slide 29
+enter FadeSmoothly 1 advance 1
+start 1719.0 30
+way fade 30 | 3:0.03 8:0.16 12:0.34 15:0.49 18:0.66 22:0.84 27:0.98
+slide 30
+enter CheckerboardAcross 1 advance 1
+seen 1786 1808 30
+way checker 30 | 3:0.00 8:0.09 12:0.43 15:0.70 18:0.90 22:0.99 27:1.00
+slide 31
+enter Dissolve 1 advance 1
+seen 1847 1874 30
+way dissolve 30 | 3:0.04 8:0.22 12:0.38 15:0.50 18:0.61 22:0.76 27:0.96
+slide 32
+enter CombHorizontal 1 advance 1
+seen 1910 1937 30
+way comb 30 | 3:0.00 8:0.09 12:0.23 15:0.38 18:0.55 22:0.74 27:0.97
+slide 33
+enter Newsflash 1 advance 1
+seen 1975 2002 30
+way newsflash 30 | 3:0.00 8:0.02 12:0.06 15:0.14 18:0.25 22:0.37 27:0.53
+
+=== pb-transicoes-dinamicas
+@ ext ppt
+@ file slides/samples/playback/pb-transicoes-dinamicas.ppt
+--- !office
+clock 33
+frames 2001
+slide 1
+enter FadeSmoothly 1 advance 1
+way fade 30 | 3:0.01 8:0.15 12:0.33 15:0.48 18:0.64 22:0.83 27:0.98
+slide 2
+enter FadeSmoothly 1 advance 1
+start 63.0 30
+way fade 30 | 3:0.03 8:0.16 12:0.34 15:0.49 18:0.66 22:0.84 27:0.98
+slide 3
+enter FadeSmoothly 1 advance 1
+start 126.2 30
+way fade 30 | 3:0.01 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.98
+slide 4
+enter FadeSmoothly 1 advance 1
+start 189.0 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.50 18:0.65 22:0.83 27:0.98
+slide 5
+enter FadeSmoothly 1 advance 1
+start 251.9 30
+way fade 30 | 3:0.03 8:0.17 12:0.35 15:0.50 18:0.65 22:0.83 27:0.98
+slide 6
+enter FadeSmoothly 1 advance 1
+start 315.3 30
+way fade 30 | 3:0.01 8:0.16 12:0.33 15:0.48 18:0.65 22:0.82 27:0.97
+slide 7
+enter FadeSmoothly 1 advance 1
+start 378.3 30
+way fade 30 | 3:0.03 8:0.17 12:0.33 15:0.49 18:0.63 22:0.83 27:0.96
+slide 8
+enter FadeSmoothly 1 advance 1
+start 441.2 30
+way fade 30 | 3:0.03 8:0.16 12:0.34 15:0.49 18:0.65 22:0.82 27:0.96
+slide 9
+enter FadeSmoothly 1 advance 1
+start 504.1 30
+way fade 30 | 3:0.03 8:0.17 12:0.34 15:0.49 18:0.64 22:0.82 27:0.97
+slide 10
+enter FadeSmoothly 1 advance 1
+start 567.1 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.83 27:0.98
+slide 11
+enter FadeSmoothly 1 advance 1
+start 630.1 30
+way fade 30 | 3:0.02 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.96
+slide 12
+enter FadeSmoothly 1 advance 1
+start 693.3 30
+way fade 30 | 3:0.00 8:0.12 12:0.34 15:0.49 18:0.65 22:0.82 27:0.97
+slide 13
+enter FadeSmoothly 1 advance 1
+start 756.1 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.48 18:0.64 22:0.83 27:0.96
+slide 14
+enter FadeSmoothly 1 advance 1
+start 819.0 30
+way fade 30 | 3:0.03 8:0.16 12:0.34 15:0.49 18:0.66 22:0.84 27:0.98
+slide 15
+enter FadeSmoothly 1 advance 1
+start 882.2 30
+way fade 30 | 3:0.01 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.98
+slide 16
+enter FadeSmoothly 1 advance 1
+start 945.0 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.50 18:0.65 22:0.83 27:0.98
+slide 17
+enter FadeSmoothly 1 advance 1
+start 1007.9 30
+way fade 30 | 3:0.03 8:0.17 12:0.35 15:0.50 18:0.65 22:0.83 27:0.98
+slide 18
+enter FadeSmoothly 1 advance 1
+start 1071.3 30
+way fade 30 | 3:0.01 8:0.16 12:0.33 15:0.48 18:0.65 22:0.82 27:0.97
+slide 19
+enter FadeSmoothly 1 advance 1
+start 1134.3 30
+way fade 30 | 3:0.03 8:0.17 12:0.33 15:0.49 18:0.63 22:0.83 27:0.96
+slide 20
+enter FadeSmoothly 1 advance 1
+start 1197.2 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.82 27:0.96
+slide 21
+enter FadeSmoothly 1 advance 1
+start 1260.1 30
+way fade 30 | 3:0.03 8:0.17 12:0.34 15:0.49 18:0.64 22:0.82 27:0.97
+slide 22
+enter FadeSmoothly 1 advance 1
+start 1323.1 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.83 27:0.98
+slide 23
+enter FadeSmoothly 1 advance 1
+start 1386.1 30
+way fade 30 | 3:0.03 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.96
+slide 24
+enter FadeSmoothly 1 advance 1
+start 1449.3 30
+way fade 30 | 3:0.00 8:0.12 12:0.34 15:0.49 18:0.65 22:0.82 27:0.97
+slide 25
+enter FadeSmoothly 1 advance 1
+start 1512.1 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.48 18:0.64 22:0.83 27:0.96
+slide 26
+enter FadeSmoothly 1 advance 1
+start 1575.0 30
+way fade 30 | 3:0.03 8:0.16 12:0.34 15:0.49 18:0.66 22:0.84 27:0.98
+slide 27
+enter FadeSmoothly 1 advance 1
+start 1638.2 30
+way fade 30 | 3:0.01 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.98
+slide 28
+enter FadeSmoothly 1 advance 1
+start 1701.0 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.50 18:0.65 22:0.83 27:0.98
+slide 29
+enter FadeSmoothly 1 advance 1
+start 1763.9 30
+way fade 30 | 3:0.03 8:0.17 12:0.35 15:0.50 18:0.65 22:0.83 27:0.98
+slide 30
+enter FadeSmoothly 1 advance 1
+start 1827.3 30
+way fade 30 | 3:0.01 8:0.16 12:0.33 15:0.48 18:0.65 22:0.82 27:0.97
+slide 31
+enter FadeSmoothly 0.5 advance 1
+start 1890.1 15
+way fade 15 | 2:0.04 4:0.17 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
+slide 32
+enter FadeSmoothly 1 advance 1
+start 1938.1 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.82 27:0.97
+
+=== pb-transicoes-variantes
+@ ext ppt
+@ file slides/samples/playback/pb-transicoes-variantes.ppt
+@ why measure: the frame before Wipe left already differs
+--- !office
+clock 33
+frames 2460
+slide 1
+enter Random 1 advance 1
+way random 30 | 3:0.08 8:0.26 12:0.39 15:0.49 18:0.57 22:0.71 27:0.93
+slide 2
+enter CheckerboardDown 1 advance 1
+seen 66 90 30
+way checker 30 dir=vert | 3:0.00 8:0.04 12:0.23 15:0.39 18:0.65 22:0.92 27:1.00
+slide 3
+enter CoverLeft 1 advance 1
+seen 131 158 30
+way cover 30 | 3:0.00 8:0.07 12:0.18 15:0.37 18:0.67 22:0.87 27:0.99
+slide 4
+enter CoverUp 1 advance 1
+seen 189 221 30
+way cover 30 dir=u | 3:0.00 8:0.08 12:0.19 15:0.35 18:0.60 22:0.83 27:0.99
+slide 5
+enter CoverDown 1 advance 1
+seen 257 284 30
+way cover 30 dir=d | 3:0.00 8:0.08 12:0.26 15:0.47 18:0.68 22:0.87 27:0.99
+slide 6
+enter CoverLeftUp 1 advance 1
+seen 318 347 30
+way cover 30 dir=lu | 3:0.01 8:0.11 12:0.47 15:0.70 18:0.82 22:0.94 27:0.99
+slide 7
+enter CoverRightUp 1 advance 1
+seen 381 410 30
+way cover 30 dir=ru | 3:0.01 8:0.21 12:0.35 15:0.52 18:0.66 22:0.84 27:0.99
+slide 8
+enter CoverRightDown 1 advance 1
+seen 444 473 30
+way cover 30 dir=rd | 3:0.01 8:0.19 12:0.46 15:0.63 18:0.76 22:0.90 27:0.99
+slide 9
+enter UncoverUp 1 advance 1
+seen 504 531 30
+way pull 30 dir=u | 3:0.03 8:0.15 12:0.33 15:0.53 18:0.74 22:0.93 27:1.00
+slide 10
+enter UncoverRight 1 advance 1
+seen 567 594 30
+way pull 30 dir=r | 3:0.04 8:0.19 12:0.37 15:0.64 18:0.80 22:0.93 27:1.00
+slide 11
+enter UncoverDown 1 advance 1
+seen 630 657 30
+way pull 30 dir=d | 3:0.02 8:0.14 12:0.37 15:0.60 18:0.79 22:0.93 27:1.00
+slide 12
+enter UncoverLeftUp 1 advance 1
+seen 693 705 30
+way pull 30 dir=lu | 3:0.18 8:0.90 12:1.00 15:1.00 18:1.00 22:1.00 27:1.00
+slide 13
+enter UncoverRightUp 1 advance 1
+seen 756 769 30
+way pull 30 dir=ru | 3:0.18 8:0.80 12:1.00 15:1.00 18:1.00 22:1.00 27:1.00
+slide 14
+enter UncoverLeftDown 1 advance 1
+seen 819 831 30
+way pull 30 dir=ld | 3:0.14 8:0.78 12:1.00 15:1.00 18:1.00 22:1.00 27:1.00
+slide 15
+enter UncoverRightDown 1 advance 1
+seen 882 894 30
+way pull 30 dir=rd | 3:0.15 8:0.92 12:1.00 15:1.00 18:1.00 22:1.00 27:1.00
+slide 16
+enter RandomBarsVertical 1 advance 1
+seen 948 972 30
+way randomBar 30 dir=vert | 3:0.01 8:0.12 12:0.35 15:0.55 18:0.74 22:0.92 27:1.00
+slide 17
+enter StripsLeftUp 1 advance 1
+seen 1013 1035 30
+way strips 30 dir=lu | 3:0.00 8:0.04 12:0.20 15:0.43 18:0.68 22:0.92 27:1.00
+slide 18
+enter StripsRightUp 1 advance 1
+seen 1075 1098 30
+way strips 30 dir=ru | 3:0.00 8:0.07 12:0.27 15:0.50 18:0.72 22:0.92 27:1.00
+slide 19
+enter StripsLeftDown 1 advance 1
+seen 1139 1161 30
+way strips 30 dir=ld | 3:0.00 8:0.07 12:0.25 15:0.47 18:0.70 22:0.91 27:1.00
+slide 20
+enter StripsLeftUp 1 advance 1
+seen 1202 1224 30
+way strips 30 dir=lu | 3:0.00 8:0.04 12:0.20 15:0.42 18:0.67 22:0.91 27:1.00
+slide 21
+enter StripsRightUp 1 advance 1
+seen 1264 1287 30
+way strips 30 dir=ru | 3:0.00 8:0.07 12:0.28 15:0.50 18:0.73 22:0.92 27:1.00
+slide 22
+enter StripsLeftDown 1 advance 1
+seen 1327 1350 30
+way strips 30 dir=ld | 3:0.00 8:0.07 12:0.26 15:0.48 18:0.71 22:0.92 27:1.00
+slide 23
+enter StripsRightDown 1 advance 1
+seen 1390 1413 30
+way strips 30 dir=rd | 3:0.00 8:0.07 12:0.30 15:0.54 18:0.77 22:0.95 27:1.00
+slide 24
+enter WipeLeft 1 advance 1
+seen 1448 1478 30
+way wipe 30 | 3:0.01 8:0.08 12:0.23 15:0.39 18:0.59 22:0.84 27:0.99
+slide 25
+enter WipeUp 1 advance 1
+seen 1515 1540 30
+way wipe 30 dir=u | 3:0.01 8:0.11 12:0.28 15:0.45 18:0.64 22:0.86 27:0.99
+slide 26
+enter SplitHorizontalIn 1 advance 1
+seen 1577 1603 30
+way split 30 dir=in | 3:0.01 8:0.13 12:0.35 15:0.54 18:0.72 22:0.89 27:0.99
+slide 27
+enter SplitVerticalOut 1 advance 1
+seen 1642 1666 30
+way split 30 orient=vert | 3:0.00 8:0.08 12:0.26 15:0.45 18:0.65 22:0.87 27:0.99
+slide 28
+enter Cut 1 advance 1
+start 1701 0
+slide 29
+enter CombVertical 1 advance 1
+seen 1740 1754 30
+way comb 30 dir=vert | 3:0.00 8:0.11 12:0.37 15:0.54 18:0.80 22:1.00 27:1.00
+slide 30
+enter PushDown 1 advance 1
+seen 1798 1827 30
+way push 30 dir=d | 3:0.07 8:0.30 12:0.46 15:0.56 18:0.70 22:0.81 27:0.96
+slide 31
+enter PushRight 1 advance 1
+seen 1861 1891 30
+way push 30 dir=r | 3:0.04 8:0.12 12:0.25 15:0.34 18:0.44 22:0.61 27:0.85
+slide 32
+enter Wheel2Spokes 1 advance 1
+seen 1925 1952 30
+way wheel 30 spokes=2 | 3:0.03 8:0.25 12:0.45 15:0.55 18:0.65 22:0.79 27:0.96
+slide 33
+enter Wheel3Spokes 1 advance 1
+seen 1987 2016 30
+way wheel 30 spokes=3 | 3:0.04 8:0.21 12:0.35 15:0.45 18:0.56 22:0.73 27:0.94
+slide 34
+enter Wheel8Spokes 1 advance 1
+seen 2050 2079 30
+way wheel 30 spokes=8 | 3:0.07 8:0.27 12:0.41 15:0.51 18:0.60 22:0.74 27:0.93
+slide 35
+enter FadeSmoothly 1 advance 1
+start 2112.1 30
+way fade 30 | 3:0.02 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.96
+slide 36
+enter FadeSmoothly 1 advance 1
+start 2175.3 30
+way fade 30 | 3:0.00 8:0.12 12:0.34 15:0.49 18:0.65 22:0.82 27:0.97
+slide 37
+enter FadeSmoothly 0.5 advance 1
+start 2238.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
+slide 38
+enter FadeSmoothly 1 advance 1
+start 2286.2 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.64 22:0.83 27:0.97
+slide 39
+enter FadeSmoothly 0.5 advance 1
+start 2349.1 15
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
+slide 40
+enter FadeSmoothly 1 advance 1
+start 2397.2 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.64 22:0.83 27:0.97
+
+=== pb-transicoes-variantes-3d
+@ ext ppt
+@ file slides/samples/playback/pb-transicoes-variantes-3d.ppt
+--- !office < pb-transicoes-dinamicas
+@@ 2 1
+frames 3528
+@@ 123 3
+enter FadeSmoothly 1 advance 1
+start 1890.3 30
+way fade 30 | 3:0.03 8:0.17 12:0.33 15:0.49 18:0.63 22:0.83 27:0.96
+@@ 128 2
+start 1953.2 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.82 27:0.96
+slide 33
+enter FadeSmoothly 1 advance 1
+start 2016.1 30
+way fade 30 | 3:0.03 8:0.17 12:0.34 15:0.49 18:0.64 22:0.82 27:0.97
+slide 34
+enter FadeSmoothly 1 advance 1
+start 2079.1 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.83 27:0.98
+slide 35
+enter FadeSmoothly 1 advance 1
+start 2142.1 30
+way fade 30 | 3:0.02 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.96
+slide 36
+enter FadeSmoothly 1 advance 1
+start 2205.3 30
+way fade 30 | 3:0.00 8:0.12 12:0.34 15:0.49 18:0.65 22:0.82 27:0.97
+slide 37
+enter FadeSmoothly 1 advance 1
+start 2268.1 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.48 18:0.64 22:0.83 27:0.96
+slide 38
+enter FadeSmoothly 1 advance 1
+start 2331.0 30
+way fade 30 | 3:0.03 8:0.16 12:0.34 15:0.49 18:0.66 22:0.84 27:0.98
+slide 39
+enter FadeSmoothly 1 advance 1
+start 2394.1 30
+way fade 30 | 3:0.01 8:0.15 12:0.34 15:0.49 18:0.65 22:0.84 27:0.98
+slide 40
+enter FadeSmoothly 1 advance 1
+start 2457.0 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.50 18:0.65 22:0.83 27:0.98
+slide 41
+enter FadeSmoothly 1 advance 1
+start 2519.9 30
+way fade 30 | 3:0.03 8:0.17 12:0.35 15:0.50 18:0.65 22:0.83 27:0.98
+slide 42
+enter FadeSmoothly 1 advance 1
+start 2583.3 30
+way fade 30 | 3:0.01 8:0.16 12:0.33 15:0.48 18:0.65 22:0.82 27:0.97
+slide 43
+enter FadeSmoothly 1 advance 1
+start 2646.3 30
+way fade 30 | 3:0.03 8:0.17 12:0.33 15:0.49 18:0.63 22:0.83 27:0.96
+slide 44
+enter FadeSmoothly 1 advance 1
+start 2709.2 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.82 27:0.96
+slide 45
+enter FadeSmoothly 1 advance 1
+start 2772.1 30
+way fade 30 | 3:0.03 8:0.17 12:0.34 15:0.49 18:0.64 22:0.82 27:0.97
+slide 46
+enter FadeSmoothly 1 advance 1
+start 2835.2 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.64 22:0.82 27:0.97
+slide 47
+enter FadeSmoothly 1 advance 1
+start 2898.1 30
+way fade 30 | 3:0.02 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.98
+slide 48
+enter FadeSmoothly 1 advance 1
+start 2961.3 30
+way fade 30 | 3:0.00 8:0.12 12:0.34 15:0.49 18:0.65 22:0.82 27:0.97
+slide 49
+enter FadeSmoothly 1 advance 1
+start 3024.1 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.48 18:0.64 22:0.83 27:0.96
+slide 50
+enter FadeSmoothly 1 advance 1
+start 3087.0 30
+way fade 30 | 3:0.03 8:0.16 12:0.34 15:0.49 18:0.66 22:0.84 27:0.98
+slide 51
+enter FadeSmoothly 1 advance 1
+start 3150.2 30
+way fade 30 | 3:0.01 8:0.15 12:0.34 15:0.49 18:0.65 22:0.83 27:0.98
+slide 52
+enter FadeSmoothly 1 advance 1
+start 3213.0 30
+way fade 30 | 3:0.02 8:0.17 12:0.34 15:0.50 18:0.65 22:0.83 27:0.98
+slide 53
+enter FadeSmoothly 1 advance 1
+start 3275.9 30
+way fade 30 | 3:0.03 8:0.17 12:0.35 15:0.50 18:0.65 22:0.83 27:0.98
+slide 54
+enter FadeSmoothly 1 advance 1
+start 3339.3 30
+way fade 30 | 3:0.01 8:0.16 12:0.33 15:0.48 18:0.65 22:0.82 27:0.97
+slide 55
+enter FadeSmoothly 1 advance 1
+start 3402.3 30
+way fade 30 | 3:0.03 8:0.17 12:0.33 15:0.49 18:0.63 22:0.83 27:0.96
+slide 56
+enter FadeSmoothly 1 advance 1
+start 3465.2 30
+way fade 30 | 3:0.02 8:0.16 12:0.34 15:0.49 18:0.65 22:0.82 27:0.96
+
+=== showcase_animado
+@ ext ppt
+@ file slides/samples/playback/showcase_animado.ppt
+--- !office
+clock 33
+frames 1380
+slide 1
+enter FadeSmoothly 0.75 advance -
+way fade 22 | 2:0.01 6:0.14 9:0.33 11:0.46 13:0.60 16:0.80 20:0.97
+slide 2
+enter PushLeft 0.75 advance -
+seen 116 138 22
+way push 22 | 2:0.03 6:0.16 9:0.32 11:0.47 13:0.62 16:0.80 20:0.96
+slide 3
+enter WipeRight 0.75 advance -
+seen 234 249 22
+way wipe 22 dir=r | 2:0.00 6:0.12 9:0.36 11:0.55 13:0.74 16:0.92 20:1.00
+slide 4
+enter CoverDown 0.75 advance -
+seen 352 369 22
+way cover 22 dir=d | 2:0.00 6:0.00 9:0.02 11:0.03 13:0.14 16:0.57 20:0.95
+slide 5
+enter SplitHorizontalOut 0.75 advance -
+seen 463 478 22
+way split 22 | 2:0.01 6:0.15 9:0.46 11:0.69 13:0.87 16:0.98 20:1.00
+slide 6
+enter BlindsHorizontal 0.75 advance -
+seen 577 593 22
+way blinds 22 | 2:-0.00 6:0.07 9:0.59 11:0.84 13:0.92 16:0.99 20:1.00
+slide 7
+enter CheckerboardAcross 0.75 advance -
+seen 692 710 22
+way checker 22 | 2:-0.00 6:0.02 9:0.35 11:0.83 13:0.87 16:1.02 20:1.00
+slide 8
+enter CircleOut 0.75 advance -
+seen 808 826 22
+way circle 22 | 2:0.00 6:0.07 9:0.23 11:0.39 13:0.56 16:0.80 20:0.99
+slide 9
+enter Dissolve 0.75 advance -
+seen 921 943 22
+way dissolve 22 | 2:0.03 6:0.22 9:0.38 11:0.49 13:0.59 16:0.73 20:0.94
+slide 10
+enter CombHorizontal 0.75 advance -
+seen 1037 1056 22
+way comb 22 | 2:0.00 6:0.04 9:0.16 11:0.28 13:0.45 16:0.79 20:1.00
+slide 11
+enter Newsflash 0.75 advance -
+seen 1153 1173 22
+way newsflash 22 | 2:0.00 6:0.08 9:0.22 11:0.40 13:0.49 16:0.46 20:0.71
+slide 12
+enter Wheel4Spokes 0.75 advance -
+seen 1266 1288 22
+way wheel 22 | 2:0.04 6:0.20 9:0.35 11:0.48 13:0.62 16:0.78 20:0.94

@@ -31,7 +31,10 @@ use uo_docx::DocxLimits;
 use uo_docx::canon::{CanonWriter, canon_boxed};
 use uo_docx::js::JsValue;
 use uo_docx::model::Document;
-use uo_docx::odf::{OdtImages, OdtOptions, is_odt, length_to_half_pt, length_to_twips, length_to_twips_or, read_odt, write_odt};
+// the reader and the writer of 0.9: the product reads by conversion and writes the styles, which conformance checks
+use uo_docx::odf::reader::read_odt;
+use uo_docx::odf::write_odt_ts::write_odt;
+use uo_docx::odf::{OdtImages, OdtOptions, is_odt, length_to_half_pt, length_to_twips, length_to_twips_or};
 use uo_docx::read::{ReadOptions, read_document};
 use uo_opc::package::{OpenOptions, SaveOptions};
 use uo_opc::{Limits, Package};

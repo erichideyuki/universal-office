@@ -4,9 +4,10 @@
 # anterior durou a mais no app). Só slides com `fade` simples.
 #
 # Uso: python tools/ppt-lab/playback/slide-phase.py <deck>[,<deck>…] [--ext ppt]
-import subprocess, json, sys, math
+import os, subprocess, json, sys, math
 import numpy as np
 
+LAB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results', 'playback', '')
 decks = sys.argv[1].split(',')
 ext = sys.argv[sys.argv.index('--ext') + 1] if '--ext' in sys.argv else 'pptx'
 W, H = 160, 90
@@ -26,7 +27,9 @@ def alpha(F, k, old, new, mask):
     return float((f * d).sum() / den) if den else 1.0
 
 for deck in decks:
-    base = f'D:/Projects/OfficeNext/slides/tools/ppt-lab/results/playback/{deck}/{ext}/'
+    base = LAB + f'{deck}/{ext}/'
+    if not os.path.exists(base + 'ppt.mp4'):
+        sys.exit(base + ': no film of PowerPoint. run-playback.mjs makes it again (PowerPoint); what the films measured is in core/tests/corpus/playback')
     tl = json.load(open(base + 'ours-timeline.json', encoding='utf8'))
     A = frames(base + 'ppt.mp4', True)
     prev = None

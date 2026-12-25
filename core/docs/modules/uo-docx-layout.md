@@ -4197,6 +4197,41 @@ above — the row keep by the first cell, `region_tc` + the band offsets, the fl
 cell clamp, the mode-dependent gap word, `read_tbl_pr_word` + the layout accessor — then the parity dumps regenerated
 (`tools/gen-parity-layout.mjs`).
 
+## Tables against Word: borders (2026-12)
+
+From the conformance corpus (`core/tests/corpus/word`), Word 365 16.0; where a document was missing, the group
+`word/tblbdrs` asks one question per document. All of it is behind one switch, `ts_table_borders` (`ts_strict()`, wasm bit
+20), which keeps the frozen TS's painter for the strict replays. Code: `table/borders.rs` (collapsed borders),
+`table/layout.rs` (cell spacing, page starts and ends), `paint.rs` `frame`, `table.rs` `open_page`/`cut_between_rows`.
+
+| Rule | Word | Evidence |
+|---|---|---|
+| Corners | The lines of a composite border are mitred with those of an equal one (line i from the outside meets line i) and open where another border joins; borders that differ are not mitred: a vertical one that comes from above and goes on below passes, in a corner and a T the horizontal one does, and a composite one on both sides crosses a single line. Of single borders the wider has the corner | bdrw, tb-styles, vmdouble, join-mixed, join-kinds |
+| Order of the lines | Thin and thick lines are in the same order, from the top and from the left, on all sides (not mirrored on the right and at the bottom) | join-kinds, para-kinds |
+| Widths | Thin lines and small gaps 15 tw, the thick line of the large gaps 30; the relief's edges 15 to 30; a wave 60 (75 at 1.5 pt), a double one 105 | gaps-\* |
+| Page end | The last row closes with each cell's OWN bottom border, else the TABLE's bottom one (never insideH nor the next row's top), also under a merged cell that goes on (the continuation cell's own), in floating and nested tables | vmsplit, ftrowbdr, contband, cut-own, cut-top-only, cut-merge-\*, cut-thick |
+| Page start | The first row, or a further part of it, has the cell's own top border, else the TABLE's, also over a merged cell that goes on; its top band is as high as that border. Under repeated header rows: the boundary's border, with the merged cells closed | cut-\*, tblstyletr |
+| `w:val="none"` on a cell | No border of its own: the table's applies (also over the one of a table style's part). `nil` is no border | none-cell, tb-noneborders |
+| Rows of different extent | The boundary's border covers the longer row | tb-wafter |
+| No side border | The border under a table or at a page end starts 15 tw left of the grid | rowpitch, contband |
+| Cell spacing | The cells have their own borders or the inside ones; the outer ones are the frame, which closes and opens with the page | cut-spaced-\*, spaced-kinds |
+| Shading | Of a cell: between its borders. Of a paragraph: between its borders, and over its space after when the next one is shaded too, with the same edges and borders | looks, para-shade |
+| Automatic colour | White on a luminance (299 R + 587 G + 114 B)/1000 below 60; the nearest shading decides: the run's, the paragraph's, the cell's; a highlight does not | auto-colour |
+| Between border | After the space after the paragraph above, before the next one's own | between, pa-between |
+| Paragraph borders | At the inner side of the room they take | bdrw |
+| `w:bdr` | Its width and `w:space` at both sides of the text on each line, above and below it (not in an exact line); one box for consecutive runs with an equal border | run-border |
+| Cell margins | None without a table style and a default one | looks/table |
+| Margins against borders | Both sides of a cell together take the margins, or the halves of the two boundary borders if wider; a wide left border moves the text into the right margin | tblbdmin |
+| Squeezed columns | The content shrinks, not the margins (as with noWrap); the stored grid is not used | tblsqueeze |
+| Fixed table asking for more than its width | The excess is taken from width − margins − borders − 40 tw of each column; cell spacing is on top of the widths asked for | spacing-fixed, tblw-b |
+| Floating tables | Centred by the grid (mode 15); in a cell, the outer edge of the left border is at the place asked for | ftanchor, hftable, cellftbl |
+| Linked text boxes | A table that goes on in the next box keeps its columns | txbxlink/lk-table2 |
+| Nested rows | A cut between two rows of a nested table closes and opens them as in the body, and the borders take room; the space after the last paragraph above a cut stays above it | nestsplit, cut-nested\* |
+| Merged text | A row grows by what the text of a merge from another page still needs, borders included | vmsplit |
+
+Not done: the form of the wavy borders (gaps-other); a box around characters between two different ones
+(run-border); in mode 12 a table beside the text box of its own cell (w7c-txbxcell/lc-cell-lic0-c12).
+
 ## WordCraft study — fields
 
 Fields, lists, font names and the English hyphenation data (plan `core/target/wordcraft-study/PLAN-fields.md`, verdicts
@@ -5272,9 +5307,6 @@ and the wasm strict bit of the lines keep 0.9), except the reader rules (`uo-doc
 | Toggles in a paragraph whose mark is hidden | each joined paragraph keeps its own style | `RtPara::run_styles` | rc-toggles/tg-vanish |
 | Strikeout | OS/2 `yStrikeoutPosition` is the TOP of the line; the double one stands a thickness above and below | `paint.rs`, `FontMetrics::strikeout` | rc-toggles/tg-dstrike, looks/text |
 | Outline, emboss, imprint, shadow | the outline is a 0.14 pt contour without fill; the others are offset copies | `para.rs` `LegacyFx`, `paint.rs` `push_with` | rc-toggles/tg-*, tr-legacy-fx |
-| `w:bdr` on a run | takes room at both ends and in the height of the line; equal neighbours share one box; an exact line clips it | `lines.rs` `box_ext`, `paint.rs` `run_border` | rc-toggles/tv-bdr, tr-bdr-* |
-| Paragraph shading | goes on over the space after the paragraph when the next one is shaded too, with the same indents and borders; the rest of a larger space before is the next one's | `engine/flow.rs` `Shade` | looks/paragraph-shading, tr-shd-* |
-| Automatic text colour | white when 30 R + 59 G + 11 B of the fill is under 6,000 (of 25,500), run shading included | `para.rs` `is_dark` | looks/*-shading |
 | Highlight | six dark and grey names have the web colours | `uo-docx` `word_highlight_hex` | looks/highlight |
 | Theme tint and shade | integer HLS on a circle of 1,530: 3,356 of 3,356 samples | `uo-docx` `apply_tint_shade` | answers/tint, `word_w7c` `tint_shade_samples` |
 | Check box | a square stroked 0.72 pt, its side the cell less 19 device pixels | `paint.rs`, `para.rs` | cbline, tr-check* |
@@ -5282,7 +5314,6 @@ and the wasm strict bit of the lines keep 0.9), except the reader rules (`uo-doc
 | REF of several paragraphs | each paragraph with the formatting of its source | `engine/field_refs.rs` `ref_runs` | w7c-refbm/rb-multi |
 | Formula error message | bold in every language | `para.rs` | wc-formula25/b25-en-US |
 | Subscript | the measured size of the table also for Cambria past 100 pt (60 %) | `para.rs` | wc-l-supbig/supbig-cambria |
-| Frame with side borders | the text beside it keeps the distance from the borders | `derive.rs` `frame_run` | frames/fr-body-border |
 | "Segoe UI Baltic", "Segoe UI CE" | Segoe UI | `fonts.rs` | wc-fonts_sys |
 | Dutch ë after a break inside the word | written e at the start of the line | `paint.rs` `dutch_line_start` | wc-hyphpara nl |
 
@@ -5295,3 +5326,25 @@ Left, with what is known:
 - **Han characters without a font**: Word's choice changes from one character to the next within a run; no rule found.
 - `bidi/ctl-depth-overflow`: Word breaks a line inside 130 control characters.
 - `enspace/es-calibri`: Word breaks lines with the nominal U+2004 and U+2006 but draws them as 1/3 and 1/6 of an em dash.
+## Conformance: drawings and wrapping (2026-12-24)
+
+`LayoutOptions::ts_drawings` is the frozen TS behaviour (parity replays only). Measured in Word 365 (the groups of `core/tests/corpus/word` in parentheses); modes 12, 14 and 15 agree unless said.
+
+- The text keeps away from the `effectExtent` too, on every side, with square and top-and-bottom wrapping; a contour says itself where
+  it goes (wrapextent, rc-draw).
+- A text box without a fill and an outline, with tight or through wrapping: Word's contour is as wide as the box and as high as its
+  text (not the insets), standing where the text stands (top, middle or bottom), whatever `wrapPolygon` the file has (tightempty,
+  wc-cellclamp). This closes follow-up T-1 of the WordCraft tables study. In a header the contour of the file still holds (hfgroup).
+- `wrapText="largest"` compares the room beside the whole object in the column, not at each line of its contour nor between the
+  paragraph's indents; with the same room, left, and right for an object centred by its alignment (wrapside, wrapcontour).
+- The side borders of a `w:framePr` paragraph stand outside the frame, and the text (with `hSpace` on top) keeps away from them
+  (frameborder, frames).
+- An object relative to its paragraph measures from the end of the previous paragraph's space after, also when the first line stays
+  where it was (anchorbefore: the reference had been lost for the common case).
+- `wp14:sizeRelH/V`: percent of the page, the margin area or a margin. A picture keeps its proportions inside that size, and the text
+  goes around all of it (sizerel).
+- `o:hr` moves by the first line's indent, keeping its whole width; in a line of exact height nothing of it is below the baseline
+  (hrind, hrfont).
+- An outline from `a:lnRef` in a document without a theme has 1, 1.5 or 2 pt (tbinset).
+- The rows of a table that go on in the next linked box keep the columns of the box the table began in (txbxlink).
+- Boxes linked to the story 0 stay empty, the first one too (txbxlink).

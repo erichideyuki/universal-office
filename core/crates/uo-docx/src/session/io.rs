@@ -77,6 +77,10 @@ pub struct OpenOptions {
     pub ts_numbering: bool,
     /// [`ReadOptions::ts_text`], also for the re-read of an edited `styles.xml`. For the strict replays of TS captures.
     pub ts_text: bool,
+    /// The frozen TS's Backspace and Delete: a joined paragraph has the format of the second one, and a selected word is deleted
+    /// without the space beside it. Default `false`: Word's (measured: the first one's, unless it is empty; the options
+    /// "smart cut and paste"). For the strict replays of TS captures.
+    pub ts_editing: bool,
 }
 
 impl Default for OpenOptions {
@@ -95,6 +99,7 @@ impl Default for OpenOptions {
             ts_formula_errors: false,
             ts_numbering: false,
             ts_text: false,
+            ts_editing: false,
         }
     }
 }
@@ -156,18 +161,16 @@ impl Session {
         Session::from_package(pkg, o, env)
     }
 
-    /// `loadOdt(bytes, opts)` (universal-write.ts 2275; wave 7, A1): an `.odt` read by the ODF reader over the empty
-    /// package (`DocxPackage.empty()`: the TS `pkg = null`, saved from scratch), no styles or numbering part
-    /// (`new DocStyles(null)`, `resetNumbering(null)`), tracking off.
+    /// `loadOdt(bytes, opts)`: an `.odt` becomes the equivalent `.docx` (`crate::odf::to_docx`), which opens as any other. The
+    /// package is the document's own: what the editor does not know of it stays in what it saves.
     #[cfg(feature = "odf")]
     pub fn open_odt(bytes: &[u8], o: OpenOptions, env: Box<dyn Env>) -> Result<Session, OpenError> {
-        let doc = crate::odf::reader::read_odt(bytes, &o.limits)?;
-        let pkg = crate::read::blank::empty_docx_package();
-        let mut s = Session::from_parts(pkg, doc, VersionStore::new(None), VersionStore::new(None), false, o, env)?;
-        // `this.loadedFormat = 'odt'` (2248): the sheet is the ODF's, read-only (`stylesEditable()` 4582)
+        let pkg = Package::open(bytes, &o.limits.package, &PkgOpenOptions::default())?;
+        pkg.verify()?;
+        let docx = crate::odf::odt_to_docx(&pkg, &o.limits)?;
+        drop(pkg);
+        let mut s = Session::from_package(docx, o, env)?;
         s.loaded_odt = true;
-        // `this.pkg = null` (2240; wave 7c, S): each save starts from an empty package
-        s.pkg_scratch = true;
         Ok(s)
     }
 
@@ -178,10 +181,10 @@ impl Session {
         if self.loaded_odt { "odt" } else { "docx" }
     }
 
-    /// `stylesEditable()` (universal-write.ts 4582): the `.odt` has no editable style sheet.
+    /// `stylesEditable()` (universal-write.ts 4582): the document has a style sheet, which the `.odt` of the TS had not.
     #[must_use]
     pub fn styles_editable(&self) -> bool {
-        !self.loaded_odt
+        !self.loaded_odt || self.styles.xml().is_some()
     }
 
     /// The parts whose text had invalid UTF-8 replaced by U+FFFD when they were read (gate SEC2 round 2): Word refuses
@@ -218,6 +221,7 @@ impl Session {
         opts.ts_formula_errors |= o.ts_formula_errors; // WordCraft study (fields, B25)
         opts.ts_numbering |= o.ts_numbering; // WordCraft study (fields, B26/B27)
         opts.ts_text |= o.ts_text;
+        opts.ts_editing |= o.ts_editing;
         let settings_path = part_by_rel_type(&pkg, "settings", "word/settings.xml")?;
         let loaded_settings = settings_path.and_then(|p| part_text(&pkg, &p).filter(|t| !t.is_empty()).map(|t| (p, t)));
         let numbering_path = part_by_rel_type(&pkg, "numbering", "word/numbering.xml")?.filter(|p| pkg.contains(p));
@@ -269,7 +273,6 @@ impl Session {
             quiet: false,
             tx: Tx::default(),
             loaded_odt: false,
-            pkg_scratch: false,
             pending_tables: Arc::default(),
             save_parts,
         };
@@ -369,21 +372,6 @@ impl Session {
         crate::view::DocView::new(&self.doc)
     }
 
-    /// `saveDocx()` (`saveDocxBody`): writes the document into the session's package (the same
-    /// package at every save, as the TS) and returns its bytes. An `.odt` without a package of its own writes into a
-    /// fresh empty one each time (`this.pkg ?? DocxPackage.empty()`, 8552; wave 7c, S).
-    pub fn save_docx(&mut self) -> Result<Vec<u8>, DocxError> {
-        if !self.pkg_scratch {
-            return self.save_docx_into();
-        }
-        let keep = std::mem::replace(&mut self.pkg, crate::read::blank::empty_docx_package());
-        let bg = self.f4.bg_written.take();
-        let out = self.save_docx_into();
-        self.pkg = keep;
-        self.f4.bg_written = bg;
-        out
-    }
-
     /// Wave 7c (S): the frozen TS's save behaviour for the strict replays of TS captures on an open session
     /// (`OpenOptions::ts_stale_parts`, `OpenOptions::ts_table_style_survives_undo`; the wasm self-test sets them through
     /// `uo_session_test_ts_save_compat`, the production open has no field for them).
@@ -400,24 +388,15 @@ impl Session {
         self.opts.ts_numbering = numbering;
     }
 
-    /// Whether the session's package is the `.odt`'s scratch one (the TS `this.pkg === null`; wave 7c, S).
-    #[must_use]
-    pub fn package_is_scratch(&self) -> bool {
-        self.pkg_scratch
+    /// The frozen TS's Backspace and Delete on an open session (`OpenOptions::ts_editing`), for the strict replays.
+    pub fn set_ts_editing(&mut self, on: bool) {
+        self.opts.ts_editing = on;
     }
 
-    /// `this.pkg ?? (this.pkg = DocxPackage.empty())` (the watermark 11877, the cover page 12041; wave 7c, S): the
-    /// `.odt`'s scratch package becomes the document's (a fresh empty one, as the TS makes).
-    pub(crate) fn own_package(&mut self) {
-        if self.pkg_scratch {
-            self.pkg = crate::read::blank::empty_docx_package();
-            self.pkg_scratch = false;
-        }
-    }
-
-    fn save_docx_into(&mut self) -> Result<Vec<u8>, DocxError> {
-        // a fresh package (the `.odt`'s) has nothing of an earlier save to take back
-        let stale = self.save_parts.ts_stale_parts || self.pkg_scratch;
+    /// `saveDocx()` (`saveDocxBody`): writes the document into the session's package (the same package at every save, as the TS)
+    /// and returns its bytes.
+    pub fn save_docx(&mut self) -> Result<Vec<u8>, DocxError> {
+        let stale = self.save_parts.ts_stale_parts;
         // wave 7c (S; Word manda sobre o TS): what an earlier save wrote outside the writer goes back first, so the saved
         // file holds what the document has now (an undone edit's part is not in it)
         if !stale {

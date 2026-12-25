@@ -291,6 +291,8 @@ pub(crate) struct WidthIn<'g> {
     pub avail: f64,
     /// `max_table_cells` (the `Array.from` lengths)
     pub max_cols: u32,
+    /// `ts_table_borders`: the frozen TS's squeeze
+    pub ts: bool,
 }
 
 /// `columnWidths(…)` (table.ts:396): the exact widths rounded to whole twips (`Math.round`).
@@ -336,6 +338,23 @@ fn column_widths_exact(cells: &[GeoCell], i: &WidthIn<'_>, measure: &mut Measure
         };
         let w = boundary_widths(cells, n_cols, &mut v, None)?;
         let s = sum(&w);
+        // (Word: the spacing is on top of the widths asked for, and what does not fit in the table's is taken from the
+        // room of the text, less 40 tw a column; corpus tblbdrs/spacing-fixed, tblw/tblw-b-c15)
+        if let Some(t) = t0.filter(|t| !i.ts && s > *t) {
+            let room: Vec<f64> = w
+                .iter()
+                .enumerate()
+                .map(|(j, x)| {
+                    let own = cells.iter().filter(|c| c.span == 1.0 && c.col == j as f64);
+                    jm::max(0.0, x - own.fold(0.0, |m, c| jm::max(m, c.pad.unwrap_or(0.0))) - 40.0)
+                })
+                .collect();
+            let all = sum(&room);
+            if all > s - t {
+                let less: Vec<f64> = w.iter().zip(&room).map(|(x, r)| x - (s - t) * r / all).collect();
+                return fixed_mins(cells, &less, i.max_cols);
+            }
+        }
         let scaled: Vec<f64> = match t0 {
             Some(t) if s > 0.0 => w.iter().map(|x| (x * t) / s).collect(),
             _ => w,
@@ -514,7 +533,7 @@ fn column_widths_exact(cells: &[GeoCell], i: &WidthIn<'_>, measure: &mut Measure
     // noWrap floors (tcW dxa) that do not fit: the table passes its tblW up to the available
     // width (if the tblW is already past it, it stays at the sum of the floors); beyond that the
     // floors shrink in proportion to the text area, width − margins (oracle nowrap, nw-piso)
-    if cells.iter().any(|c| c.floor) && !is_pct.iter().any(|x| *x) && !(explicit && t > i.avail) && s1 > i.avail + 0.5 {
+    let shrink = |by: f64| -> Vec<f64> {
         let pad: Vec<f64> = (0..n_cols)
             .map(|j| {
                 let mut v = vec![0.0];
@@ -524,8 +543,10 @@ fn column_widths_exact(cells: &[GeoCell], i: &WidthIn<'_>, measure: &mut Measure
             .collect();
         let inner: Vec<f64> = g1.iter().enumerate().map(|(j, x)| jm::max(0.0, x - at(&pad, j as f64))).collect();
         let si = sum(&inner);
-        let cut = s1 - i.avail;
-        return Ok(g1.iter().enumerate().map(|(j, x)| x - (if si > 0.0 { (cut * at(&inner, j as f64)) / si } else { cut / nc })).collect());
+        g1.iter().enumerate().map(|(j, x)| x - (if si > 0.0 { (by * at(&inner, j as f64)) / si } else { by / nc })).collect()
+    };
+    if cells.iter().any(|c| c.floor) && !is_pct.iter().any(|x| *x) && !(explicit && t > i.avail) && s1 > i.avail + 0.5 {
+        return Ok(shrink(s1 - i.avail));
     }
     // not even the minimums fit: with a tblW the table grows (f6) — but when they pass the
     // available width and the request is pct up to 100% or twips below it, the table goes to the
@@ -539,6 +560,10 @@ fn column_widths_exact(cells: &[GeoCell], i: &WidthIn<'_>, measure: &mut Measure
         }
         r += i.avail - t;
         t = i.avail;
+    }
+    // (Word: the content shrinks, not the margins, as with the floors; corpus tblsqueeze)
+    if !i.ts && !is_pct.iter().any(|x| *x) && s1 > t {
+        return Ok(shrink(s1 - t));
     }
     let sg = sum(doc_grid);
     if !is_pct.iter().any(|x| *x) && jm::abs(sg - t) <= jm::max(20.0, 0.005 * t) {
@@ -609,7 +634,17 @@ pub(crate) fn para_content_widths(p: &PreparedPara, default_tab: f64) -> MinMax 
         *seg = 0.0;
         *seg_obj = false;
     };
+    // the borders around characters take room (`w:bdr`)
+    let boxed = p.styles.iter().any(|s| crate::lines::run_border(s).is_some());
+    let mut border: Option<&crate::model::BorderSpec> = None;
     for g in &p.glyphs {
+        if boxed {
+            let b = p.styles.get(g.style.0 as usize).and_then(crate::lines::run_border);
+            if b != border {
+                let edges = [border, b].into_iter().flatten().fold(0.0, |a, b| a + crate::lines::border_edge(b));
+                (x, seg, border) = (x + edges, seg + edges, b);
+            }
+        }
         match g.kind {
             GlyphKind::Pb | GlyphKind::Cb => continue,
             GlyphKind::Lb => {

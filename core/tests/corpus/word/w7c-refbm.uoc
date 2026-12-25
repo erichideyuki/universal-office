@@ -212,7 +212,6 @@ l 131.78 = 345.8 = REFN=[Erro!Fontedereferêncianãoencontrada.] 6,36b
 l 144.38 = 345.2 = REFP=[Erro!Fontedereferêncianãoencontrada.] 6,36b
 
 === rb-multi
-@ why engine: a REF of several paragraphs keeps the bold of its last piece in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

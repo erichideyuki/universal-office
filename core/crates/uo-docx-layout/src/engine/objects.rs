@@ -255,17 +255,20 @@ fn fill_of(s: &ShapeStyle, theme: &Theme) -> Option<String> {
     ts.fill.as_ref().and_then(|c| resolve_color(c, theme))
 }
 
+/// The width of the line style `r` (`a:lnRef idx`) of the theme. Without a theme in the file, Word's own: 1, 1.5 and 2 pt
+/// (oracle tbinset).
+pub(crate) fn theme_line_pt(theme: &Theme, r: JsNumber) -> Option<f64> {
+    let i = crate::engine::index_of(r.to_number() - 1.0)?;
+    let from_theme = theme.line_widths_pt.as_ref().and_then(|v| v.get(i)).copied().and_then(JsNumber::as_f64);
+    from_theme.or_else(|| [1.0, 1.5, 2.0].get(i).copied())
+}
+
 /// `s.line ? { color: resolveDrawingColor(s.line.color) ?? '000000', widthPt: lw, dash? }` with the
 /// theme line width of a `lnRef` without `a:ln@w` (oracle txbxln).
 fn stroke_of(s: &ShapeStyle, theme: &Theme, w: &mut ResWriter<'_>) -> LResult<Option<Stroke>> {
     let Some(ln) = s.line.as_deref() else { return Ok(None) };
     let lw = match ln.r#ref {
-        Some(r) if r.truthy() => {
-            let i = r.to_number() - 1.0;
-            let from_theme = theme.line_widths_pt.as_ref().and_then(|v| crate::engine::index_of(i).and_then(|k| v.get(k))).copied();
-            // `?.[ref - 1] ?? s.line.widthPt`: a theme entry of `null` is nullish too
-            from_theme.and_then(JsNumber::as_f64).unwrap_or_else(|| ln.width_pt.to_number())
-        }
+        Some(r) if r.truthy() => theme_line_pt(theme, r).unwrap_or_else(|| ln.width_pt.to_number()),
         _ => ln.width_pt.to_number(),
     };
     let color = resolve_color(&ln.color, theme).unwrap_or_else(|| "000000".to_owned());
@@ -287,9 +290,13 @@ pub(crate) fn push_shape_item(
 ) -> LResult<()> {
     let theme = cx.ldoc.theme; // wave 7 (B, gate-O3)
     let [x, y, w, h] = r;
+    let ts = cx.opts.ts_drawings;
     let mut item = {
         let mut rw = ResWriter::new(&mut *cx.res, &mut cx.images.origins);
-        let geom = shape_geom(style, &mut rw)?;
+        let mut geom = shape_geom(style, &mut rw)?;
+        if ts {
+            geom.eval = uo_render::types::GeomEval::Compact;
+        }
         ShapeItem { x, y, w, h, geom, fill: None, stroke: None, line: None, grad: None, shadow: None, pattern: None, blip: None, fx: None }
     };
     if let Some(lk) = look {

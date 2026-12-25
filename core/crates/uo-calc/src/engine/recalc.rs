@@ -151,8 +151,18 @@ impl Run<'_> {
     /// `write(st, r, c, rec, v)`: only when the value changed.
     fn write(&mut self, s: u32, r: u32, c: u32, v: Scalar) {
         let Some((cur, _)) = self.g.view(self.store, SheetIx(s), r, c) else { return };
-        if !self.same(cur, v) {
-            self.store_write(s, r, c, v);
+        // a formula the file has no value for counts as 0 until it is calculated: the 0 it gives is written too (Excel shows
+        // it; `sheet/open/sh1-other-row` of the conformance corpus)
+        let bare = || {
+            if !self.g.write_zero {
+                return false;
+            }
+            let has = self.store.get(SheetIx(s), r, c).map(|x| x.kind);
+            has.is_some_and(|k| k.has(CellKind::HAS_FORMULA) && !k.has(CellKind::HAS_VALUE)) && self.g.current(s, r, c).is_some()
+        };
+        let same = self.same(cur, v);
+        if !same || bare() {
+            self.store_write(s, r, c, if same { cur } else { v });
             self.g.touch(s, r, c);
         }
     }

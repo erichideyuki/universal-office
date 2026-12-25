@@ -408,6 +408,7 @@ fn d2b_f8_session_matches_the_element() {
                 ts_formula_errors: true,
                 ts_numbering: true,
                 ts_text: true,
+                ts_editing: true,
                 ..OpenOptions::default()
             },
             Box::new(env),

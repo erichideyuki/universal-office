@@ -29,8 +29,8 @@ use crate::output::{GlyphMeta, LineParaFormat, LineRef};
 use crate::para::{FieldSource, GlyphKind, LineRule, ParaEnv, ParaMarker, PrepFlow, PreparedPara, prepare_paragraph};
 use crate::word;
 use uo_jsnum::math as jm;
-use uo_render::OptF64;
 use uo_render::types::Item;
+use uo_render::{OptF64, Sym};
 
 use super::page::SectGeom;
 use super::{Cx, Engine, js_eq, splice_items};
@@ -53,30 +53,8 @@ pub struct PrevPara {
     pub box_bottom: OptF64,
     /// `boxPage`: the items array the box went into (K2f)
     pub box_page: Option<ContainerId>,
-    /// its shading (`!ts_text_rules`; [`Shade`])
-    pub shade: Option<Shade>,
-}
-
-/// The shading of a paragraph, which goes on over the space after it down to a shaded paragraph of the same indents and
-/// borders (`looks/paragraph-shading`, `textrules/tr-shd-*`).
-#[derive(Clone, Debug)]
-pub struct Shade {
-    ind: [f64; 3],
-    bottom: f64,
-    /// where its rectangle is in the items of its page
-    item: usize,
-    page: Option<ContainerId>,
-}
-
-impl Shade {
-    pub(super) fn of(cx: &Cx<'_, '_>, p: &PreparedPara, last: Option<LastBox>) -> Option<Shade> {
-        if cx.opts.ts_text_rules {
-            return None;
-        }
-        word::shading_fill_with(p.ppr.shd.as_deref(), cx.ldoc.theme, cx.opts.tint_rule()).filter(|f| !f.is_empty())?;
-        let b = last?;
-        Some(Shade { ind: [p.ind_left, p.ind_right, p.first_line], bottom: b.bottom, item: b.item, page: b.page })
-    }
+    /// the box of a shaded paragraph: its shading goes on over the space to a shaded one that follows
+    pub shaded: Option<LastBox>,
 }
 
 /// `CtxNeighbor` (engine.ts:171).
@@ -133,9 +111,9 @@ pub struct HiddenJoin {
 #[derive(Clone, Copy, Debug)]
 pub struct LastBox {
     pub bottom: f64,
-    /// where its items start in the page's
-    pub item: usize,
     pub page: Option<ContainerId>,
+    /// the shading, and the edges of the paragraph
+    pub shade: Option<(Sym, f64, f64)>,
 }
 
 /// One level of `nextBlockLead`.
@@ -861,32 +839,33 @@ impl Engine {
         page: Option<ContainerId>,
     ) -> LResult<()> {
         let has_fill = word::shading_fill_with(p.ppr.shd.as_deref(), cx.ldoc.theme, cx.opts.tint_rule()).is_some_and(|f| !f.is_empty());
-        self.last_box = Some(LastBox { bottom, item: at, page });
+        let left = x + p.ind_left + jm::min(0.0, p.first_line);
+        let right = x + width - p.ind_right;
+        let shade = match word::shading_fill_with(p.ppr.shd.as_deref(), cx.ldoc.theme, cx.opts.tint_rule()).filter(|_| has_fill) {
+            Some(f) => Some((cx.res.symbols.intern_str(&f).ok_or(LayoutError::Limit(LimitKind::Capacity))?, left, right)),
+            None => None,
+        };
+        self.last_box = Some(LastBox { bottom, page, shade });
         if p.ppr.p_bdr.is_none() && !has_fill {
             return Ok(());
         }
         let key = bdr_key(&p.ppr);
         let grouped = prev.is_some_and(|pv| pv.p_bdr_key.is_some() && same_key(pv.p_bdr_key.as_ref(), key.as_ref()));
-        // the gap below a paragraph shaded the same way: its space after in its fill, the rest in this one's
-        let shade = prev.filter(|_| has_fill).and_then(|pv| Some((pv, pv.shade.as_ref()?))).filter(|(pv, s)| {
-            (grouped || (!pv.p_bdr && p.ppr.p_bdr.is_none()))
-                && s.page == page
-                && s.bottom < top
-                && s.ind == [p.ind_left, p.ind_right, p.first_line]
-        });
-        let gap = shade.map(|(pv, s)| {
-            let after = if pv.contextual && pv.style_id == p.style_id { 0.0 } else { pv.after };
-            (s.item, s.bottom, jm::min(top, s.bottom + after))
-        });
-        let mut fill_top = None;
-        if let Some((item, from, to)) = gap
-            && let Some(Item::Rect { y, h, .. }) = out.list.items.get_mut(item)
-            && (*y + *h - from).abs() < 0.01
+        // (Word) the shading of a paragraph goes on over the space after it when the next one is shaded too, between the same
+        // edges and in the same borders; the rest of the space, of the next one's space before, is the next one's
+        let mut between = top;
+        if grouped
+            && let Some((pv, bb)) = prev.and_then(|pv| Some((pv, pv.box_bottom.get()?))).filter(|(pv, bb)| pv.box_page == page && *bb < top)
         {
-            *h = to - *y;
-            top = from;
-            fill_top = Some(to);
+            between = bb + jm::min(pv.after, top - bb);
         }
+        let above = prev.filter(|pv| !cx.opts.ts_table_borders && (grouped || (!pv.p_bdr && p.ppr.p_bdr.is_none())));
+        let above = above.and_then(|pv| Some((pv.shaded?, pv.after))).filter(|(b, _)| b.page == page && b.bottom <= top);
+        let gap = shade.and(above).and_then(|(b, after)| {
+            let (fill, x0, x1) = b.shade?;
+            let same = (x0 - left).abs() < 0.5 && (x1 - right).abs() < 0.5;
+            same.then_some(crate::paint::ShadedGap { fill, top: b.bottom, bottom: b.bottom + jm::min(after, top - b.bottom) })
+        });
         // in a group the box starts at the foot of the one before: the sides run through the gap
         if grouped
             && let Some(pv) = prev
@@ -896,23 +875,9 @@ impl Engine {
         {
             top = bb;
         }
-        let left = x + p.ind_left + jm::min(0.0, p.first_line);
-        let right = x + width - p.ind_right;
         let mut bx = PassItems::new();
-        crate::paint::paint_para_box(
-            cx,
-            &mut bx,
-            p,
-            p.ppr.p_bdr.as_deref(),
-            left,
-            right,
-            top,
-            bottom,
-            !grouped,
-            !grouped_next,
-            grouped,
-            fill_top,
-        )?;
+        let ends = crate::paint::BoxEnds { top: !grouped, bottom: !grouped_next, between, gap };
+        crate::paint::paint_para_box(cx, &mut bx, p, p.ppr.p_bdr.as_deref(), left, right, top, bottom, ends, out)?;
         splice_items(out, at, &bx)
     }
 
@@ -1539,7 +1504,10 @@ impl Engine {
                 // paragraph's objects keep measuring from where it began (oracle ftanchor); pushed past
                 // the page foot, from there (corpus t20)
                 let cur = self.cur_ix()?;
-                if anchor_at.ps != cur || self.y <= anchor_at.top + 0.5 || self.y > self.cur_ps()?.body_bottom {
+                // (not moved at all: the reference of the objects, the end of the previous paragraph's "after", holds too —
+                // corpus anchorbefore)
+                let moved = cx.opts.ts_drawings || (self.y - anchor_at.top).abs() > 0.5 || !js_eq(self.col_frame()?.x, anchor_at.x);
+                if anchor_at.ps != cur || (moved && (self.y <= anchor_at.top + 0.5 || self.y > self.cur_ps()?.body_bottom)) {
                     anchor_at = self.anchor_here(None)?;
                 }
             }
@@ -1731,7 +1699,7 @@ impl Engine {
             box_bottom_item_idx: None,
             box_bottom: lb.map_or(OptF64::NONE, |b| OptF64::some(b.bottom)),
             box_page: lb.and_then(|b| b.page),
-            shade: Shade::of(cx, &p, self.last_box),
+            shaded: self.last_box.filter(|b| b.shade.is_some()),
         });
         Ok(())
     }

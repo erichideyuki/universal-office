@@ -40,7 +40,8 @@ fn export_all(doc: &Document) -> (usize, usize) {
     let units = to_html_units(&ed, &HtmlOptions::default());
     black_box((frag.len(), titled.len(), units.len()));
     let md = to_markdown(&ed, &MarkdownOptions::default()).map_or(0, |s| s.len());
-    let md_omit = to_markdown(&ed, &MarkdownOptions { title: Some("Doc"), images: Some(ImagesMode::Omit) }).map_or(0, |s| s.len());
+    let md_omit =
+        to_markdown(&ed, &MarkdownOptions { title: Some("Doc"), images: Some(ImagesMode::Omit), ts_losses: false }).map_or(0, |s| s.len());
     let md_units = to_markdown_units(&ed, &MarkdownOptions::default()).map_or(0, |u| u.len());
     black_box((md_omit, md_units));
     (full.len(), md)
