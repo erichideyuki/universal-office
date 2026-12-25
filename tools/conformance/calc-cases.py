@@ -12,8 +12,8 @@ are formulas nobody asked about.
 
     python tools/conformance/calc-cases.py pack --oracle <folder> --structref <jsonl> --numfmt <json> …
 
-is how the first corpus was made, from the JSON of tag v0.9.2 (sheet/packages/calc/test/oracle, <area>.cases.json with the
-formulas and <area>.excel.json with the answers, and shared/charts/src/numfmt-oracle.json).
+is how the first corpus was made, from the JSON of tag v0.9.2 (the oracle folder of its calc package, <area>.cases.json with the
+formulas and <area>.excel.json with the answers, and numfmt-oracle.json of its charts package).
 """
 import argparse
 import collections
