@@ -66,7 +66,13 @@ pub struct ReadCtx<'p> {
     interner: Box<Interner>,
     /// the `v:shapetype`s met so far, by id: Word writes each one once, before the first shape that uses it
     vml_types: std::collections::HashMap<Box<str>, std::sync::Arc<super::vml_path::ShapeType>>,
+    /// what the shapes may still read of the paths of their types
+    vml_left: usize,
 }
+
+/// The characters of `v:shapetype` geometry that the shapes of a document read together: each shape reads those of its type
+/// again, so a small file could ask for any amount. The shapes after it are rectangles.
+const MAX_VML_GEOMETRY: usize = 1 << 24;
 
 impl<'p> ReadCtx<'p> {
     pub fn new(pkg: &'p Package, opts: &ReadOptions) -> ReadCtx<'p> {
@@ -82,6 +88,7 @@ impl<'p> ReadCtx<'p> {
             counts: PartCounts::default(),
             interner: Box::default(),
             vml_types: std::collections::HashMap::new(),
+            vml_left: MAX_VML_GEOMETRY,
         }
     }
 
@@ -93,10 +100,17 @@ impl<'p> ReadCtx<'p> {
         }
     }
 
-    /// The `v:shapetype` `id` met before.
+    /// Whether a `v:shapetype` `id` was met before.
     #[must_use]
-    pub fn vml_type(&self, id: &str) -> Option<std::sync::Arc<super::vml_path::ShapeType>> {
-        self.vml_types.get(id).cloned()
+    pub fn has_vml_type(&self, id: &str) -> bool {
+        self.vml_types.contains_key(id)
+    }
+
+    /// The `v:shapetype` `id` met before, to read the geometry of a shape from it.
+    pub fn vml_type(&mut self, id: &str) -> Option<std::sync::Arc<super::vml_path::ShapeType>> {
+        let ty = self.vml_types.get(id)?;
+        self.vml_left = self.vml_left.checked_sub(ty.cost())?;
+        Some(std::sync::Arc::clone(ty))
     }
 
     /// The props value as an `Arc` shared with every equal value of this read ([`super::intern`];
