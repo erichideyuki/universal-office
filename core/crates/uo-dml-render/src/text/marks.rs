@@ -32,6 +32,8 @@ pub struct Mark {
     pub pen: Pen,
     /// under the letters (a highlight)
     pub behind: bool,
+    /// the outline of the letters, which the lines of the text have too: its colour and its width, EMU
+    pub outline: Option<(CssColor, f64)>,
 }
 
 /// What a mark needs of a placed run and the run does not tell.
@@ -64,7 +66,7 @@ fn underline(kind: &str, y: f64, t: f64) -> Vec<(f64, f64, Pen)> {
         "wavy" => vec![(y - 0.5 * t, y + 1.5 * t, Pen::Wave(3.64 * t, 0.7 * t))],
         "wavyHeavy" => vec![(y - 0.5 * t, y + 1.5 * t, Pen::Wave(4.37 * t, 1.1 * t))],
         "wavyDbl" => vec![(y - t, y, Pen::Wave(3.64 * t, 0.4 * t)), (y, y + t, Pen::Wave(3.64 * t, 0.4 * t))],
-        k if k.ends_with("Heavy") || k == "heavy" => vec![(y - t, y + 0.5 * t, pen)],
+        k if k.ends_with("Heavy") || k == "heavy" => vec![(y - t, y + uo_jsnum::math::floor(t / DOT / 2.0) * DOT, pen)],
         _ => vec![(y, y + t, pen)],
     }
 }
@@ -77,7 +79,7 @@ pub(super) fn marks(runs: &[PlacedRun], kinds: &[Kind], (foot, height): (f64, f6
     for (r, k) in runs.iter().zip(kinds) {
         if let Some(color) = &k.highlight {
             let (x0, x1) = (r.x, r.x + r.w);
-            out.push(Mark { x0, x1, y0: foot - height, y1: foot, color: color.clone(), pen: Pen::Solid, behind: true });
+            out.push(Mark { x0, x1, y0: foot - height, y1: foot, color: color.clone(), pen: Pen::Solid, behind: true, outline: None });
         }
     }
     // an underline goes on through the runs that touch with one place and one thickness, the mean of theirs by their widths; a
@@ -106,7 +108,7 @@ pub(super) fn marks(runs: &[PlacedRun], kinds: &[Kind], (foot, height): (f64, f6
         }
         let (y, t) = (place / wide * UNIT - low(first).unwrap_or(0.0), thick / wide * UNIT);
         for (y0, y1, pen) in underline(kind.underline.as_deref().unwrap_or("sng"), y, t) {
-            out.push(Mark { x0: first.x, x1: end, y0, y1, color: ink(first, kind), pen, behind: false });
+            out.push(Mark { x0: first.x, x1: end, y0, y1, color: ink(first, kind), pen, behind: false, outline: first.outline.clone() });
         }
         i = j.max(i + 1);
     }
@@ -131,7 +133,16 @@ pub(super) fn marks(runs: &[PlacedRun], kinds: &[Kind], (foot, height): (f64, f6
             m.x1 = r.x + r.w;
             continue;
         }
-        let line = |y0: f64| Mark { x0: r.x, x1: r.x + r.w, y0, y1: y0 + t, color: color.clone(), pen: Pen::Solid, behind: false };
+        let line = |y0: f64| Mark {
+            x0: r.x,
+            x1: r.x + r.w,
+            y0,
+            y1: y0 + t,
+            color: color.clone(),
+            pen: Pen::Solid,
+            behind: false,
+            outline: r.outline.clone(),
+        };
         if k.double_strike {
             out.extend([line(top - t), line(top + t)]);
             last = None;

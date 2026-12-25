@@ -434,9 +434,9 @@ fn an_emoji_is_in_its_place() {
     assert_eq!((off("")["emoji"], off("m 130 50 130 50")["emoji"]), (1.0, 2.0));
     assert!(between("", "m 110 50 110 50").0["emoji"] == 1.0 && !off("").contains_key("boxes"));
     noticed("b1a/0019", "emoji", |x| x.replace(['\u{1f468}', '\u{1f469}', '\u{1f467}'], "x"));
-    // the arrows are emoji in PowerPoint's file and letters in ours, and the text before them is in its place
+    // the arrows are emoji without a selector: a picture in the room of the letter
     for at in ["samples/pb-trajetorias", "ppt/pb-trajetorias"] {
-        let o = check(case(at)).off;
-        assert!(o.iter().any(|(k, n)| k == "emoji" && *n == 2.0) && !o.iter().any(|(k, _)| k.starts_with("moved")), "{o:?}");
+        assert!(check(case(at)).equal(), "{at}: {:?}", check(case(at)));
     }
+    noticed("samples/pb-trajetorias", "emoji", |x| x.replace('\u{2197}', "x"));
 }

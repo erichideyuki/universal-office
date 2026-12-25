@@ -118,8 +118,7 @@ the line and the `@ why`.
 - samples/stress-shapes, ppt/lo-stress-shapes, samples/stress-advanced: paths of another form in the same box (blocks
   with full ink for 78 %, inner boxes 4 pt smaller) and another gradient fill. The chart in samples/stress-shapes also
   has two axis labels ('15', '45') that PowerPoint does not draw.
-- samples/stress-text: 'Subscript' line: the 'e' is joined in ours and a separate line in PowerPoint; expanded letter
-  spacing is 5.8 pt too long; one size is 13.5 for 14.29; underline 0.3 to 0.7 pt lower and strikethrough about 1.2 pt
+- samples/stress-text: 'Subscript' line: the 'e' is joined in ours and a separate line in PowerPoint; one size is 13.5 for 14.29; underline 0.3 to 0.7 pt lower and strikethrough about 1.2 pt
   lower. 0.75 pt outlines are 1 pt thick, also in gaps-smoke and stress-advanced.
 - samples/pb-texto-2 and its .ppt twin: the vertical text on page 6 is off by 3.5 pt on both axes; the .ppt also lacks
   8 lines of page 5, such as 'Um'.
@@ -136,10 +135,9 @@ the line and the `@ why`.
   text of b3a); text on a path or a wave (`textArchUp`, `textCircle`, `textWave1`: b1a/0146, 0151, 0197, b3a/0070, 0095,
   0100, 0105, ppt/lo-wordart-test) is outlines here and turned letters in PowerPoint's PDF, and its place on an ellipse is not
   explained (`uo-dml-render.md`); some stacked letters (`wordArtVert`) and columns of `eaVert` are 1 to 25 pt away.
-- samples/pb-trajetorias (and its .ppt twin), b1a/0028, text/emoji: symbols such as U+2714, U+263A, U+2122 are text glyphs
-  in ours and emoji pictures in PowerPoint.
 - links/pp-jumps: the areas are up to 1.5 pt off. The deck is in Aptos, which is not in the repository and whose widths were not measured.
-- bidi/digits-persian: Persian digits with separators start 1.1 pt to the left.
+- bidi/digits-persian: PowerPoint draws the word rial as one ligature, 6 pt narrower; and 1.2 pt of the digits with their separators
+  are not explained.
 - text/vertical, text/breaks, text/decoration: upright and turned letters mixed in one column, Thai, and the ends of
   some underlines.
 

@@ -17,8 +17,8 @@ use uo_dml_render::read::{StyleFill, read_shapes, theme_style_fill};
 use uo_dml_render::read_dml::{Rd, apply_tile, parse_grad_fill, parse_patt_fill, resolve_blip, usize_of};
 use uo_dml_render::source::{Limits, PartSource, R, ReadError, RelMap, find_rel_target, int_attr, pint, read_rels, rels_path_for, ta};
 use uo_dml_render::text_style::{
-    PhMap, StyleLevels, TextStyleContext, TextStyleLevel, apply_shape_text_cascade, apply_text_styles, merge_style_levels,
-    parse_tx_style_levels,
+    PhMap, StyleLevels, TextStyleContext, TextStyleLevel, apply_shape_text_cascade, apply_text_styles, master_style_for,
+    merge_style_levels, parse_tx_style_levels,
 };
 use uo_dml_render::theme::{Theme, apply_clr_map, clr_map_attrs, read_theme, solid_fill_color};
 use uo_opc::xml::{Document, Element};
@@ -709,15 +709,23 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
             sh.ph_type.clone_from(t);
         }
         apply_shape_text_cascade(sh, &style_ctx, &theme, &keys, &master_keys);
+        // a deck that colours the text of some levels only leaves the text of the others black, not `tx1`
+        let base = if has_ph(sh) { master_style_for(&style_ctx, sh.ph_type.as_deref()) } else { &*style_ctx.default_style };
+        let some = !theme.rules.ts_text && base.iter().any(|l| l.r().color.is_some());
+        let plain = |level: Option<f64>| {
+            let level = uo_jsnum::conv::js_index(level.unwrap_or(0.0), base.len()).and_then(|i| base.get(i));
+            some && level.is_some_and(|l| l.r().color.is_none())
+        };
         sh.ph_type = own;
         // no layer defined the colour: the application default is tx1 (already through the clrMap — white in a dark theme)
         if let Some(tx1) = theme.colors.get("tx1").filter(|c| !c.as_str().is_empty())
             && let Some(tb) = sh.tx_body.as_deref_mut()
         {
             for p in &mut tb.paragraphs {
+                let black = plain(p.level);
                 for r in &mut p.runs {
                     if r.color.is_none() {
-                        r.color = Some(tx1.clone());
+                        r.color = Some(if black { CssColor::new("#000000") } else { tx1.clone() });
                     }
                 }
             }

@@ -195,14 +195,39 @@ fn family(font: &str) -> String {
     name
 }
 
+/// The advances of Segoe UI Symbol for the signs PowerPoint draws as emoji pictures in the room of its glyphs: its PDF has no
+/// text for them.
+fn signs() -> Widths {
+    #[rustfmt::skip]
+    const EM: [i16; 200] = [
+        480, 654, 773, 826, 862, 472, 733, 732, 733, 733, 863, 863, 843, 596, 1120, 684, 747, 747, 723, 723, 822, 822, 609,
+        1000, 904, 1000, 596, 1000, 861, 861, 861, 861, 861, 861, 861, 861, 861, 861, 861, 843, 869, 769, 704, 910, 1000, 861,
+        769, 830, 800, 500, 1000, 815, 900, 610, 861, 861, 861, 861, 1000, 1000, 551, 694, 968, 969, 859, 973, 800, 968, 905,
+        958, 839, 1101, 1096, 710, 1000, 685, 685, 685, 685, 861, 882, 815, 646, 778, 684, 761, 479, 935, 741, 843, 816, 881,
+        861, 456, 774, 843, 843, 1000, 546, 902, 861, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000,
+        1000, 861, 1000, 861, 1000, 1000, 1000, 1000, 861, 1000, 1000, 998, 992, 1000, 1000, 500, 720, 1000, 1000, 801, 817,
+        610, 690, 1000, 888, 888, 888, 888, 1000, 1000, 1000, 1000, 500, 500, 492, 972, 1000, 1000, 1000, 1000, 1000, 1000,
+        733, 733, 1000, 546, 546, 861, 861, 861, 861, 1000, 1000, 1000, 1000, 702, 655, 861, 861, 861, 861, 861, 977, 977,
+        977, 977, 977, 977, 977, 977, 977, 977, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000,
+        1000, 1000,
+    ];
+    let signs = ('\u{a0}'..='\u{1f2ff}').filter(|c| uo_dml_render::text::emoji::is_emoji(*c));
+    Widths { font: "SegoeUISymbol".into(), em: signs.zip(EM).collect(), syllables: Vec::new(), kern: Vec::new() }
+}
+
+/// The advance of nearly every glyph of Segoe UI Emoji, and of no sign of a text font.
+pub const EMOJI: i16 = 1373;
+
 /// The advances of Segoe UI Emoji: every deck has it, since PowerPoint draws the emoji as pictures and its PDF does not tell
 /// (`norm` leaves them out of the text; what is compared is the room they take in it). The letters of the flags have their own.
 fn emoji() -> Widths {
     const FLAGS: [i16; 26] =
         [469, 484, 462, 550, 417, 417, 529, 577, 320, 298, 497, 385, 702, 586, 586, 462, 586, 454, 424, 410, 534, 479, 723, 459, 417, 452];
-    let of = |r: std::ops::RangeInclusive<char>| r.map(|c| (c, 1373));
+    let of = |r: std::ops::RangeInclusive<char>| r.map(|c| (c, EMOJI));
     let mut em: HashMap<char, i16> = of('\u{1f300}'..='\u{1f64f}').chain(of('\u{1f680}'..='\u{1f6ff}')).collect();
     em.extend(of('\u{1f900}'..='\u{1f9ff}').chain(of('\u{1fa70}'..='\u{1faff}')).chain(of('\u{fe0f}'..='\u{fe0f}')).chain(of('❤'..='❤')));
+    // the signs that are emoji without a selector: only that the font has them counts, their room is the one of the text
+    em.extend(('\u{a0}'..='\u{1f2ff}').filter(|c| uo_dml_render::text::emoji::is_emoji(*c)).map(|c| (c, EMOJI)));
     em.extend(('\u{1f1e6}'..='\u{1f1ff}').zip(FLAGS));
     Widths { font: "SegoeUIEmoji".into(), em, syllables: Vec::new(), kern: Vec::new() }
 }
@@ -212,6 +237,7 @@ type Map = Arc<Vec<(u32, u16)>>;
 
 /// The open fonts, for every document.
 pub struct Open {
+    signs: Widths,
     set: FaceSet,
     emoji: Widths,
     /// the character maps of the ones a stand-in was made of, by the address of the file
@@ -232,7 +258,7 @@ impl Open {
             let bytes: Arc<[u8]> = std::fs::read(path).unwrap().into();
             set.insert(family, false, false, Arc::new(Face::parse(bytes, &FontLimits::NATIVE).unwrap()));
         }
-        Open { set, emoji: emoji(), maps: Mutex::default() }
+        Open { set, emoji: emoji(), signs: signs(), maps: Mutex::default() }
     }
 
     /// A source that only tells which fonts are asked for.
@@ -253,6 +279,10 @@ impl Open {
         let mut have: BTreeMap<String, [Option<&Widths>; 4]> = BTreeMap::new();
         for w in widths.iter().chain([&self.emoji]) {
             have.entry(family(&w.font)).or_default()[usize::from(style(&w.font))] = Some(w);
+        }
+        // (next to the record's own of that font)
+        if let Some(free) = have.entry(family(&self.signs.font)).or_default().iter_mut().find(|h| h.is_none()) {
+            *free = Some(&self.signs);
         }
         let all = |have: &[Option<&Widths>; 4], i: usize| {
             let mut near = [i, i ^ 2, i ^ 1, i ^ 3].into_iter().filter_map(|k| have[k]);

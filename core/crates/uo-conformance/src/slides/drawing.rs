@@ -163,7 +163,9 @@ pub fn parse(text: &str) -> Result<Record, String> {
                     r.widths.last_mut().ok_or_else(bad)?.syllables = word(1)?.split(',').map(str::to_owned).zip(em).collect();
                 } else {
                     let pairs = chars.as_chunks::<2>().0.iter().copied();
-                    r.widths.last_mut().ok_or_else(bad)?.kern = pairs.zip(em).collect();
+                    // a pair met only in text with letter spacing, or spread over the line, has that for its kerning: no font
+                    // of the corpus moves two letters a tenth of an em apart
+                    r.widths.last_mut().ok_or_else(bad)?.kern = pairs.zip(em).filter(|(_, v)| *v < 100).collect();
                 }
             }
             "page" => {

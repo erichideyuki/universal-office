@@ -993,9 +993,16 @@ without them the codes are never drawn as raw letters). The PDF digests of the d
 
 Highlights, underlines and strikethroughs (`text/marks.rs`) are boxes of the line, not of the glyphs: the underline's place and
 thickness come from the faces it joins; `u="words"` leaves the spaces out; the heavy, double, dashed and wavy kinds have their own
-strokes; a highlight has the space a line breaks at. Not implemented: `a:uLn` (the outline of the underline).
+strokes (dots are one shape, dashes one each); a highlight has the space a line breaks at. The outline of the letters (`a:ln`) goes
+around the lines too. Not implemented: `a:uLn` (an outline of their own).
 
-Not followed: Thai is broken by a dictionary in PowerPoint and by letter here; symbols PowerPoint draws as pictures by default
-(U+2714, U+263A, U+2122...) are glyphs here; the filler cell of stacked text is 0.133 em, an approximation; text on a path
+A paragraph whose level has no colour in the style of its text, when other levels of that style have one, is black and not `tx1`
+(`uo-pptx` `read.rs`; decks whose `defaultTextStyle` has the first level only).
+
+Emoji (`text/emoji.rs`): the signs with `Emoji=Yes`, but for U+00A9 and U+00AE, are pictures in the room their glyph has in the font
+that would draw them as text; with a selector they have the room of the emoji. A bullet is never one. The PDF does so (`place_plain`,
+not in shaped runs); the canvas leaves them to the browser, which draws text.
+
+Not followed: Thai is broken by a dictionary in PowerPoint and by letter here; the filler cell of stacked text is 0.133 em, an approximation; text on a path
 (`textArchUp`, `textCircle`...) is outlines here and single letters in PowerPoint's PDF. In a right-to-left paragraph both draw
 "1)" with the mirrored bracket; PowerPoint's PDF also names it so in its text, ours keeps the character of the number.

@@ -647,9 +647,21 @@ fn paint_mark(cx: &mut Cx<'_>, k: &Mark, x: f64, by: f64, scale: f64) {
     if !(x1 > x0 && y1 > y0 && x0.is_finite() && x1.is_finite() && y0.is_finite() && y1.is_finite()) {
         return;
     }
+    let outlined = |cx: &mut Cx<'_>| {
+        cx.fill(None);
+        if let Some((color, width)) = &k.outline {
+            cx.stroke_css(color.as_str());
+            cx.line_width(width * scale);
+            cx.stroke();
+        }
+    };
+    let rect = |x: f64, y: f64, w: f64, h: f64| PathOp::Rect(uo_render::slides::Rect4 { x, y, w, h });
     match k.pen {
         Pen::Dashes(d) if d.iter().sum::<f64>() * scale * MOST > x1 - x0 => {
             cx.fill_css(k.color.as_str());
+            // dots are one shape, dashes are one each
+            let dots = d.iter().all(|v| *v == d[0]);
+            let mut ops = Vec::new();
             let mut at = x0;
             for (i, step) in d.iter().cycle().enumerate() {
                 if at >= x1 {
@@ -657,9 +669,15 @@ fn paint_mark(cx: &mut Cx<'_>, k: &Mark, x: f64, by: f64, scale: f64) {
                 }
                 let end = at + step * scale;
                 if i % 2 == 0 && end > at {
-                    cx.fill_rect(at, y0, math::min(end, x1) - at, y1 - y0);
+                    ops.push(rect(at, y0, math::min(end, x1) - at, y1 - y0));
                 }
                 at = end;
+            }
+            let each = if dots { ops.len() } else { 1 };
+            for piece in ops.chunks(each.max(1)) {
+                cx.begin_path();
+                cx.path(piece.to_vec());
+                outlined(cx);
             }
         }
         Pen::Wave(period, thick) if period * scale * MOST > x1 - x0 && period > 0.0 => {
@@ -681,11 +699,17 @@ fn paint_mark(cx: &mut Cx<'_>, k: &Mark, x: f64, by: f64, scale: f64) {
             cx.fill_css(k.color.as_str());
             cx.begin_path();
             cx.path(ops);
-            cx.fill(None);
+            outlined(cx);
         }
         _ => {
             cx.fill_css(k.color.as_str());
-            cx.fill_rect(x0, y0, x1 - x0, y1 - y0);
+            if k.outline.is_some() {
+                cx.begin_path();
+                cx.path(vec![rect(x0, y0, x1 - x0, y1 - y0)]);
+                outlined(cx);
+            } else {
+                cx.fill_rect(x0, y0, x1 - x0, y1 - y0);
+            }
         }
     }
 }

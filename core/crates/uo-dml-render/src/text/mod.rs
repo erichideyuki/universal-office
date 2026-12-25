@@ -4,6 +4,7 @@
 //! - [`layout`]: [`layout_text_body`], [`need_measures`], [`format_auto_num`], [`cell_body`] and the result types.
 //! - [`measure`]: [`MeasureTable`] (the advance-table input) and the requests of the two-phase protocol.
 
+pub mod emoji;
 pub mod face_numbers;
 pub mod fallback;
 pub mod layout;

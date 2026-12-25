@@ -428,6 +428,8 @@ pub(crate) struct FaceChooser<'a> {
     memo: FxHashMap<u32, Option<Arc<Face>>>,
     /// the run is drawn right to left (`TextRun::rtl`, front D): its text is ordered with an RTL base
     pub rtl: bool,
+    /// a bullet: PowerPoint draws its signs with the font, never as emoji pictures
+    pub bullet: bool,
 }
 
 impl<'a> FaceChooser<'a> {
@@ -439,7 +441,7 @@ impl<'a> FaceChooser<'a> {
         italic: bool,
         ctx: Option<FontFallback>,
     ) -> FaceChooser<'a> {
-        FaceChooser { primary, fonts, bold, italic, ctx, memo: FxHashMap::default(), rtl: false }
+        FaceChooser { primary, fonts, bold, italic, ctx, memo: FxHashMap::default(), rtl: false, bullet: false }
     }
 
     /// The emoji font, when the host has it with `cp`.
@@ -549,7 +551,16 @@ pub(crate) fn place_plain(ch: &mut FaceChooser<'_>, size_px: f64, kerning: bool,
         {
             x += f64::from(adv_face.kern_units(pg, gid)) * size_px / upem;
         }
-        out.push(Placed { face: face.clone(), gid, cp, x, shaped: None });
+        // an emoji that no selector follows is a picture too, in the room its glyph has as text; not in a bullet, nor in the font
+        // that stands for the symbol fonts the host lacks
+        let sign = !ch.bullet && it.peek() != Some(&'\u{fe0e}') && uo_dml_render::text::emoji::is_emoji(c);
+        let symbols =
+            |ch: &FaceChooser<'_>| ch.fonts.face_known("Segoe UI Symbol", ch.bold, ch.italic).is_some_and(|f| Arc::ptr_eq(&f, &ch.primary));
+        let picture = if sign && !symbols(ch) { ch.emoji_face(cp) } else { None };
+        out.push(match picture {
+            Some(f) => Placed { gid: f.glyph_id(cp), face: Some(f), cp, x, shaped: None },
+            None => Placed { face: face.clone(), gid, cp, x, shaped: None },
+        });
         x += f64::from(adv_face.advance_width(gid)) * size_px / upem + spacing_px;
         prev = face.is_some().then_some((gid, id));
     }
