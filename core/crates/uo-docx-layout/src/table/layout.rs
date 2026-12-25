@@ -221,6 +221,11 @@ impl TblState {
         self.own_edge(s, side).or(inside)
     }
 
+    /// Whether the cell of row `ri` is a merged one that has more rows.
+    fn goes_on(&self, ri: usize, s: &Slot) -> bool {
+        if s.merged { self.row_slots(ri + 1).iter().any(|n| n.merged && n.col.total_cmp(&s.col).is_eq()) } else { s.row_span > 1 }
+    }
+
     /// `covering(ri, c0, c1)` (table.ts:774): the slots of row `ri` over columns `[c0, c1)`.
     fn covering(&self, ri: i64, c0: f64, c1: f64) -> impl Iterator<Item = &Slot> {
         usize::try_from(ri).ok().and_then(|r| self.slots.get(r)).into_iter().flatten().filter(move |o| o.col < c1 && o.col + o.span > c0)
@@ -316,6 +321,11 @@ impl RowCtx {
     /// What the border that closes the page under the row takes, when the row goes whole on it.
     pub(super) fn break_w(&self) -> f64 {
         if self.tbl.separated { bw(self.tbl.outer_b(self.ri, Side::Bottom)) } else { self.brk_w }
+    }
+
+    /// [`RowSplit::part_foot`]
+    pub(super) fn part_foot(&self) -> f64 {
+        if self.tbl.separated && !self.tbl.ts_borders { self.brk_w - self.break_w() } else { 0.0 }
     }
 
     pub(super) fn slot(&self, ci: &CellInfo) -> LResult<&Slot> {
@@ -1897,8 +1907,9 @@ fn build(
 /// above every id of the table's rows.
 const SPLIT_OBJ_BASE: u32 = 1 << 30;
 
-/// The body of `r.split = (avail) => …` (table.ts:1193).
-pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bool) -> LResult<Option<(RowLayout, RowLayout)>> {
+/// The body of `r.split = (avail) => …` (table.ts:1193). `text`: where the text of the merges that end in the row ends on this
+/// page, which the part above goes down to.
+pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bool, text: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
     let rc = &sp.rc;
     cx.budget.charge(1 + rc.infos.len() as u64)?;
     if sp.above != Above::Part && rc.min_row > avail + 0.5 {
@@ -1946,11 +1957,11 @@ pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bo
     if !any {
         return Ok(None);
     }
+    h1 = jm::max(h1, jm::min(text, avail - rc.brk_w) - rc.band_top);
     let mut ids = SPLIT_OBJ_BASE;
     // the cell's vertical alignment applies inside EACH part (oracle splitvalign)
     // (with cell spacing the cells of the upper part are closed, and the spacing is under them)
-    let foot = if rc.tbl.separated && !rc.tbl.ts_borders { rc.brk_w - rc.break_w() } else { 0.0 };
-    let mut first = paint_row(cx, rc, h1, &a, false, sp.above, rc.band_top, foot, &mut ids)?;
+    let mut first = paint_row(cx, rc, h1, &a, false, sp.above, rc.band_top, rc.part_foot(), &mut ids)?;
     // the upper part closes with the cell's bottom border (at the page foot)
     if let Some(brk) = first.break_border_items.take() {
         for i in 0..brk.len() {
@@ -1958,6 +1969,9 @@ pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bo
         }
     }
     first.break_border_items = Some(PassItems::new());
+    if !rc.tbl.ts_borders {
+        first.rc = Some((Arc::clone(rc), sp.above));
+    }
     // the rest on the next page also has the minimum height (oracle rowmin, rm3-cont-*)
     let min = match rc.th {
         Some((val, false)) => val + rc.max_mar,
@@ -1968,27 +1982,32 @@ pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bo
     Ok(Some((first, second)))
 }
 
-/// The row cut under its contents, which all end above the cut, at the foot of the page: a merged cell that ends in the row
-/// goes on. `None`: a content does not fit, or there is no room.
-pub(super) fn split_blank(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
+/// [`RowSplit::split_blank`]. `None`: a content does not fit, or there is no room.
+pub(super) fn split_blank(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, text: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
     let rc = &sp.rc;
     cx.budget.charge(1 + rc.infos.len() as u64)?;
-    let h1 = avail - rc.band_top - rc.brk_w;
-    let fits = |(k, ci): (usize, &CellInfo)| {
-        let c = sp.contents.get(k).and_then(Option::as_deref).filter(|_| rc.slot(ci).is_ok_and(|s| !s.merged && s.row_span == 1));
-        c.is_none_or(|c| c.height + ci.mar_t + ci.mar_b <= h1)
-    };
-    if h1 <= 0.0 || !rc.infos.iter().enumerate().all(fits) {
+    if sp.above != Above::Part && rc.min_row > avail + 0.5 {
+        return Ok(None);
+    }
+    let room = avail - rc.band_top - rc.brk_w;
+    let mut h1 = jm::min(room, text - rc.band_top);
+    for (k, ci) in rc.infos.iter().enumerate() {
+        let s = rc.slot(ci)?;
+        if let Some(c) = sp.contents.get(k).and_then(Option::as_deref).filter(|_| !s.merged && s.row_span == 1) {
+            h1 = jm::max(h1, c.height + ci.mar_t + ci.mar_b);
+        }
+    }
+    if h1 <= 0.0 || h1 > room + 0.01 {
         return Ok(None);
     }
     let mut ids = SPLIT_OBJ_BASE;
-    let foot = if rc.tbl.separated { rc.brk_w - rc.break_w() } else { 0.0 };
-    let mut first = paint_row(cx, rc, h1, &sp.contents, false, sp.above, rc.band_top, foot, &mut ids)?;
+    let mut first = paint_row(cx, rc, h1, &sp.contents, false, sp.above, rc.band_top, rc.part_foot(), &mut ids)?;
     if let Some(brk) = first.break_border_items.replace(PassItems::new()) {
         for i in 0..brk.len() {
             first.border_items.push_same(&brk, i)?;
         }
     }
+    first.rc = Some((Arc::clone(rc), sp.above));
     let rc2 = Arc::new(rc.at_page(true));
     let second = build(cx, &rc2, 1.0, vec![None; rc.infos.len()], false, Above::Part, &mut ids)?;
     Ok(Some((first, second)))
@@ -2080,8 +2099,9 @@ fn paint_row(
             }
             let fill = fill_of(cx, &s.tc);
             let content = content_of(k);
-            if let Some(f) = &fill {
-                let [x0, y0, x1, y1] = spaced_box(t, s, ci, [cy0, cy1]);
+            // (that of a merged cell is a band over its rows: `merge_fills`)
+            if let Some(f) = fill.as_ref().filter(|_| t.ts_borders || s.row_span == 1 || rc.header) {
+                let [x0, y0, x1, y1] = spaced_fill(t, s, ci, [cy0, cy1]);
                 rect(cx, &mut its, x + x0, y0, x1 - x0, y1 - y0, f)?;
             }
             if s.row_span > 1 {
@@ -2154,7 +2174,7 @@ fn paint_row(
         } else {
             let last = ri + 1 == t.n_rows && b_bottom >= rc.band_bottom;
             brd = spaced_borders(cx, rc, above, [b_top, b_top + ch, rh], last)?;
-            brk = spaced_foot(cx, rc, rh)?;
+            brk = spaced_foot(cx, rc, b_top + ch, rh)?;
         }
         let mut cells = cell_boxes(rc)?;
         cells.extend(nest);
@@ -2329,8 +2349,19 @@ fn spaced_box(t: &Tbl, s: &Slot, ci: &CellInfo, [y0, y1]: [f64; 2]) -> [f64; 4] 
     [ci.bx0 + less(Side::Left), y0 + less(Side::Top), ci.bx1 - less(Side::Right), y1 - less(Side::Bottom)]
 }
 
+/// The shading of a cell with spacing around it: between its borders.
+fn spaced_fill(t: &Tbl, s: &Slot, ci: &CellInfo, y: [f64; 2]) -> [f64; 4] {
+    let [x0, y0, x1, y1] = spaced_box(t, s, ci, y);
+    if t.ts_borders {
+        return [x0, y0, x1, y1];
+    }
+    let w = |side: Side| bw(t.spaced_edge(s, side));
+    [x0 + w(Side::Left), y0 + w(Side::Top), x1 - w(Side::Right), y1 - w(Side::Bottom)]
+}
+
 /// The borders of a row with cell spacing: each cell's, and the frame of the table around the rows of the page. `y` = the
-/// content's top and foot, and the row's height; `last`: the table ends with the row.
+/// content's top and foot, and the row's height; `last`: the table ends with the row. A merged cell has one box over its rows
+/// on the page (corpus vmpages/vmf-spaced-long).
 fn spaced_borders(cx: &mut Cx<'_, '_>, rc: &RowCtx, above: Above, [top, foot, h]: [f64; 3], last: bool) -> LResult<PassItems> {
     let t = &*rc.tbl;
     let ri = rc.ri;
@@ -2338,11 +2369,20 @@ fn spaced_borders(cx: &mut Cx<'_, '_>, rc: &RowCtx, above: Above, [top, foot, h]
     let y = [top - js_at(&t.sep_wt, ri as f64), foot + js_at(&t.sep_wb, ri as f64)];
     for ci in &rc.infos {
         let s = rc.slot(ci)?;
-        if s.merged {
-            continue;
-        }
         let [x0, y0, x1, y1] = spaced_box(t, s, ci, y);
-        let sides = [Side::Top, Side::Left, Side::Bottom, Side::Right].map(|side| t.spaced_edge(s, side));
+        // from the row above, over the spacing between the two; on a further page it is open at the top, up to the frame
+        let from_above = s.merged && above != Above::Header;
+        let has = |side: Side| match side {
+            Side::Top => !from_above,
+            Side::Bottom => !t.goes_on(ri, s),
+            _ => true,
+        };
+        let sides = [Side::Top, Side::Left, Side::Bottom, Side::Right].map(|side| t.spaced_edge(s, side).filter(|_| has(side)));
+        let y0 = match above {
+            Above::Row if from_above => -y[0],
+            _ if from_above => 0.0,
+            _ => y0,
+        };
         crate::paint::frame(cx, &mut out, sides, [t.x + x0, y0, t.x + x1, y1])?;
     }
     let opens = ri == 0 || matches!(above, Above::Page | Above::Part);
@@ -2360,10 +2400,21 @@ fn frame_x(rc: &RowCtx) -> [f64; 2] {
     [t.x + t.g0 - half(Side::Left), t.x + t.gn + half(Side::Right)]
 }
 
-/// The frame of a table with cell spacing closes under a row where the page ends.
-fn spaced_foot(cx: &mut Cx<'_, '_>, rc: &RowCtx, h: f64) -> LResult<PassItems> {
+/// The frame of a table with cell spacing closes under a row where the page ends, and so do the merged cells that go on (at
+/// `foot`, that of the content).
+fn spaced_foot(cx: &mut Cx<'_, '_>, rc: &RowCtx, foot: f64, h: f64) -> LResult<PassItems> {
     let t = &*rc.tbl;
     let mut out = PassItems::new();
+    let y1 = foot + js_at(&t.sep_wb, rc.ri as f64);
+    for ci in &rc.infos {
+        let s = rc.slot(ci)?;
+        if t.goes_on(rc.ri, s)
+            && let Some(b) = t.spaced_edge(s, Side::Bottom)
+        {
+            let [x0, _, x1, y1] = spaced_box(t, s, ci, [y1, y1]);
+            crate::paint::frame(cx, &mut out, [None, None, Some(b), None], [t.x + x0, y1 - bw(Some(b)), t.x + x1, y1])?;
+        }
+    }
     let [x0, x1] = frame_x(rc);
     let bottom = t.outer_b(rc.ri, Side::Bottom);
     let sides = [None, t.outer_b(rc.ri, Side::Left), bottom, t.outer_b(rc.ri, Side::Right)];
@@ -2443,12 +2494,23 @@ fn is_diagonal(items: &PassItems, i: usize) -> bool {
 pub(super) fn grow_row(cx: &mut Cx<'_, '_>, row: &RowLayout, by: f64) -> LResult<Option<RowLayout>> {
     let Some((rc, above)) = row.rc.clone() else { return Ok(None) };
     let mut out = row.clone();
+    // where the shading of the cells is
     let (top, foot) = (rc.band_top, out.height - rc.band_bottom);
+    let mut shades = vec![[top, foot]];
+    if rc.tbl.separated {
+        let (t, ri) = (&*rc.tbl, rc.ri as f64);
+        let y = [top - js_at(&t.sep_wt, ri), foot + js_at(&t.sep_wb, ri)];
+        shades.clear();
+        for ci in &rc.infos {
+            let [_, y0, _, y1] = spaced_fill(t, rc.slot(ci)?, ci, y);
+            shades.push([y0, y1]);
+        }
+    }
     for it in &mut out.items.list.items {
-        match it {
-            // the shading of a cell
-            Item::Rect { y, h, .. } if (*y - top).abs() < 0.01 && (*y + *h - foot).abs() < 0.01 => *h += by,
-            _ => {}
+        if let Item::Rect { y, h, .. } = it
+            && shades.iter().any(|[a, b]| (*y - a).abs() < 0.01 && (*y + *h - b).abs() < 0.01)
+        {
+            *h += by;
         }
     }
     out.height += by;
@@ -2470,7 +2532,7 @@ fn repaint_borders(cx: &mut Cx<'_, '_>, out: &mut RowLayout, rc: &Arc<RowCtx>, a
         out.border_items.push_same(&old, i)?;
     }
     if rc.tbl.separated {
-        out.break_border_items = Some(spaced_foot(cx, rc, out.height)?);
+        out.break_border_items = Some(spaced_foot(cx, rc, out.height - close, out.height)?);
     } else if close <= 0.0 {
         out.break_border_items = Some(borders::page_end_borders(cx, rc, out.height)?);
     }

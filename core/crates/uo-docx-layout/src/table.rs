@@ -174,18 +174,32 @@ impl RowSplit {
     /// `row.split(avail)` (table.ts:1193): `[part that fits, rest]`, or `None` when no text line
     /// fits (the whole row goes down).
     pub fn split(&self, cx: &mut Cx<'_, '_>, avail: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
-        layout::split_row(cx, self, avail, false)
+        layout::split_row(cx, self, avail, false, 0.0)
     }
 
-    /// The row cut at `avail`, under its contents, which all end above it: a merged text goes on.
-    pub(crate) fn split_blank(&self, cx: &mut Cx<'_, '_>, avail: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
-        layout::split_blank(cx, self, avail)
+    /// The row that ends a merge whose text goes on, cut at `avail`: its part here goes down to that text (at `foot`). When its own
+    /// contents all end above the cut, they stay.
+    pub(crate) fn split_merged(&self, cx: &mut Cx<'_, '_>, avail: f64, keep: bool, foot: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
+        match layout::split_blank(cx, self, avail, foot)? {
+            None => layout::split_row(cx, self, avail, keep, foot),
+            parts => Ok(parts),
+        }
+    }
+
+    /// The spacing and the borders under the cells of the part above a cut (with cell spacing).
+    pub(crate) fn part_foot(&self) -> f64 {
+        self.rc.part_foot()
+    }
+
+    /// What the borders that close the row at the foot of a page take.
+    pub(crate) fn close(&self) -> f64 {
+        self.rc.brk_w
     }
 
     /// [`RowSplit::split`] that also keeps the cells' keepLines paragraphs whole when `keep` (wave 7c, W: the row is
     /// not at the top of a page).
     pub fn split_keep(&self, cx: &mut Cx<'_, '_>, avail: f64, keep: bool) -> LResult<Option<(RowLayout, RowLayout)>> {
-        layout::split_row(cx, self, avail, keep)
+        layout::split_row(cx, self, avail, keep, 0.0)
     }
 }
 
@@ -448,8 +462,10 @@ fn split_content_at(
     // the last line of each paragraph fits only with its space after (oracle rowwidow, *-after*)
     let mut last_of: FxHashMap<&LineRef, usize> = FxHashMap::default();
     if let Some(ps) = paras {
-        for (i, l) in c.lines.iter().enumerate() {
-            if ps.contains_key(&l.at) {
+        // (the lines of a paragraph stand together: one lookup for all of them)
+        let mut lines = c.lines.iter().enumerate().peekable();
+        while let Some((i, l)) = lines.next() {
+            if lines.peek().is_none_or(|(_, n)| n.at != l.at) && ps.contains_key(&l.at) {
                 last_of.insert(&l.at, i);
             }
         }
@@ -734,7 +750,10 @@ fn segs(at: &LineRef) -> Vec<Seg> {
 /// `nestedRowCut(c, cut)` (table.ts:198): a nested row crossed by the cut where a cell (with text)
 /// keeps no line above goes down whole, as in the body (oracle nestwidow).
 fn nested_row_cut(c: &CellContent, mut cut: f64) -> f64 {
-    if c.lines.is_empty() {
+    let depth = |l: &PassLine| l.at.path.0.len() + usize::from(l.at.story != LineStory::Body);
+    let (low, high) = c.lines.iter().map(depth).fold((usize::MAX, 0), |(a, b), n| (a.min(n), b.max(n)));
+    // (no line, or none in a nested table)
+    if high < low.saturating_add(3) {
         return cut;
     }
     let all: Vec<Vec<Seg>> = c.lines.iter().map(|l| segs(&l.at)).collect();
@@ -773,14 +792,31 @@ fn nested_row_cut(c: &CellContent, mut cut: f64) -> f64 {
     cut
 }
 
+/// The lines of each paragraph with a line above the cut (the others are not asked: a cell of many pages has them all below).
+fn crossed_paras(c: &CellContent, cut: f64) -> IndexMap<&LineRef, Vec<&PassLine>, rustc_hash::FxBuildHasher> {
+    let mut out: IndexMap<&LineRef, Vec<&PassLine>, rustc_hash::FxBuildHasher> = IndexMap::default();
+    for l in c.lines.iter().filter(|l| l.y + l.height <= cut + 0.5) {
+        out.entry(&l.at).or_default();
+    }
+    let mut last: Option<(&LineRef, Option<usize>)> = None;
+    for l in &c.lines {
+        let ix = match last {
+            Some((at, ix)) if *at == l.at => ix,
+            _ => out.get_index_of(&l.at),
+        };
+        last = Some((&l.at, ix));
+        if let Some((_, v)) = ix.and_then(|ix| out.get_index_mut(ix)) {
+            v.push(l);
+        }
+    }
+    out
+}
+
 /// `widowCut(c, paras, cut)` (table.ts:227): widows/orphans of the cell paragraphs the cut
 /// crosses, as in the body — mode 15 only (oracle rowwidow). `hyphens`: the page does not end with an automatic hyphen, as
 /// in the body too (mode 15; `textrules/tr-hypage-cell`).
 fn widow_cut(c: &CellContent, paras: &IndexMap<LineRef, ParaSplitInfo>, cut: f64, hyphens: bool) -> f64 {
-    let mut by_ref: IndexMap<&LineRef, Vec<&PassLine>> = IndexMap::new();
-    for l in &c.lines {
-        by_ref.entry(&l.at).or_default().push(l);
-    }
+    let by_ref = crossed_paras(c, cut);
     let mut out = cut;
     for (r, mine) in &by_ref {
         let Some(info) = paras.get(*r) else { continue };
@@ -835,10 +871,7 @@ fn widow_cut(c: &CellContent, paras: &IndexMap<LineRef, ParaSplitInfo>, cut: f64
 /// cell (mode 15) that the cut crosses and that starts in this part goes down whole — the cut moves to the end of the
 /// content before it (none: the row goes down whole). Not called at the top of a page (there Word splits it as usual).
 fn keep_cut(c: &CellContent, paras: &IndexMap<LineRef, ParaSplitInfo>, cut: f64) -> f64 {
-    let mut by_ref: IndexMap<&LineRef, Vec<&PassLine>> = IndexMap::new();
-    for l in &c.lines {
-        by_ref.entry(&l.at).or_default().push(l);
-    }
+    let by_ref = crossed_paras(c, cut);
     let mut out = cut;
     for (r, mine) in &by_ref {
         let Some(info) = paras.get(*r) else { continue };
@@ -1037,8 +1070,14 @@ pub(crate) fn placed_band(row: &RowLayout) -> f64 {
     row.rc.as_ref().map_or(0.0, |(rc, _)| rc.band_top)
 }
 
-/// What is under the shading of the cells of a row of a table with cell spacing: the borders, the spacing and the frame.
-pub(crate) fn spaced_foot(row: &RowLayout) -> f64 {
+/// What the text of a merge that ends in `row` leaves free at the foot of it: the borders, the spacing and the frame that are
+/// the row's own (the border over the next row is that one's); `ts`: the frozen TS's.
+pub(crate) fn merge_foot(row: &RowLayout, ts: f64) -> f64 {
+    row.rc.as_ref().map_or(ts, |(rc, _)| rc.band_bottom)
+}
+
+/// The spacing and the borders under the cells of a row of a table with cell spacing.
+pub(crate) fn spaced_under(row: &RowLayout) -> f64 {
     row.rc.as_ref().filter(|(rc, _)| rc.tbl.separated).map_or(0.0, |(rc, _)| rc.band_bottom)
 }
 

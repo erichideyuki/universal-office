@@ -22,8 +22,8 @@ use crate::model::{Cell, CellKey, Paragraph, Table, TblpPr};
 use crate::output::{LineRef, LineStory, PlacedCell, RefPath};
 use crate::para::{FieldSource, ParaEnv, PreparedPara, para_visibility, prepare_paragraph};
 use crate::table::{
-    CellContent, CellEnv, CellLayouter, MergeFill, RowLayout, TableLayout, drop_moved, grow_row, layout_table, merge_text_first, open_page,
-    open_under_header, placed_band, spaced_foot, split_content,
+    CellContent, CellEnv, CellLayouter, MergeFill, RowLayout, TableLayout, drop_moved, grow_row, layout_table, merge_foot,
+    merge_text_first, open_page, open_under_header, placed_band, spaced_under, split_content,
 };
 use uo_docx::model::story::Block;
 use uo_jsnum::math as jm;
@@ -100,6 +100,8 @@ pub struct FlowEmit {
     pub y_origin: f64,
     pub ref_x: f64,
     pub cut: f64,
+    /// what is under the cells ([`spaced_under`])
+    pub foot: f64,
 }
 
 /// `merges` entry: a vertical merge crossing the page.
@@ -160,9 +162,24 @@ impl MergeRests {
     }
 }
 
+/// From the top of a merge's part on a page to its text there: `(off, cut)`, whose difference it is. The margin and the band of
+/// the row on this page (a part of a row, or the first one of a page, has a band of its own); `ts`: the frozen TS's, from the
+/// band of the merge's first row and what the page took of it.
+fn text_off(mt: &crate::table::MergeText, ts: bool) -> f64 {
+    or0(mt.mar_t) + if ts { or0(mt.band) } else { 0.0 }
+}
+
+/// The `cut` of [`text_off`].
+fn text_cut(row: &RowLayout, ts: bool) -> f64 {
+    if ts { or0(row.cut) } else { -placed_band(row) }
+}
+
+/// A part of a row: its place (page, column), its top, its bottom and what its band lacks (`cut`).
+type Placed = ((PageIx, f64), f64, f64, f64);
+
 /// The parts of a merge in the places (page, column) before `here`: the height of each, and the `cut` of its first row.
-fn parts_before(rows: impl Iterator<Item = ((PageIx, f64), f64, f64, f64)>, here: (PageIx, f64)) -> Vec<(f64, f64)> {
-    let mut out: Vec<((PageIx, f64), f64, f64, f64)> = Vec::new();
+fn parts_before(rows: impl Iterator<Item = Placed>, here: (PageIx, f64)) -> Vec<(f64, f64)> {
+    let mut out: Vec<Placed> = Vec::new();
     for r in rows.filter(|r| r.0 != here) {
         match out.last_mut() {
             Some(l) if l.0 == r.0 => l.2 = r.2,
@@ -172,34 +189,72 @@ fn parts_before(rows: impl Iterator<Item = ((PageIx, f64), f64, f64, f64)>, here
     out.into_iter().map(|(_, top, bottom, cut)| (bottom - top, cut)).collect()
 }
 
-fn place_of_flow(e: &FlowEmit) -> ((PageIx, f64), f64, f64, f64) {
-    ((e.ps, 0.0), e.y, e.y + e.h, e.cut)
+fn place_of_flow(e: &FlowEmit) -> Placed {
+    ((e.ps, 0.0), e.y, e.y + e.h - e.foot, e.cut)
 }
 
-/// The height that row `r`, a part of `row0` at the top of a page, needs for the rest of the text of the merges that end in it
-/// and began on another page (`None`: there is none).
+/// What the vertical merges that end in a row ask of it where it stands.
+struct MergeNeed {
+    /// the height that the rest of their text needs of the row
+    height: f64,
+    /// what is left of the text
+    rest: f64,
+    /// one of them began on another page
+    began: bool,
+    /// the texts ([`MergeRests`]) and where they start, from the top of the row
+    texts: Vec<((u32, u32), f64)>,
+}
+
+impl MergeNeed {
+    /// The foot of the texts that end above `room`, from the top of the row.
+    fn foot(&self, cx: &mut Cx<'_, '_>, rests: &MergeRests, room: f64) -> LResult<f64> {
+        let mut out = 0.0;
+        for (key, top) in &self.texts {
+            let Some((_, _, rest)) = rests.0.iter().find(|r| r.0 == *key) else { continue };
+            let height =
+                if top + rest.height <= room { rest.height } else { split_content(cx, rest, room - top)?.map_or(0.0, |(a, _)| a.height) };
+            out = jm::max(out, top + height);
+        }
+        Ok(out)
+    }
+}
+
+/// The first row of the merges that end in `row`.
+fn merge_start(row: &RowLayout) -> f64 {
+    row.merge_text.iter().flatten().filter_map(|m| m.start.get()).fold(f64::INFINITY, jm::min)
+}
+
+/// [`MergeNeed`] of `r`, row `ri` (`row0`) or a part of it, at `y` of the place `here`; `emits`: the parts of the table's rows
+/// already placed, with their rows, from [`merge_start`] on. `None`: no merge ends in it, or its text is written.
+#[expect(clippy::too_many_arguments, reason = "the row and its place")]
 fn merge_need(
     cx: &mut Cx<'_, '_>,
     rests: &mut MergeRests,
-    row0: &RowLayout,
+    (ri, row0): (u32, &RowLayout),
     r: &RowLayout,
-    emits: &[RowEmit],
+    emits: &(impl Iterator<Item = (f64, Placed)> + Clone),
     here: (PageIx, f64),
+    y: f64,
     moved: &IndexSet<ObjId>,
-) -> LResult<Option<f64>> {
-    let mut need: Option<f64> = None;
+) -> LResult<Option<MergeNeed>> {
+    let mut out: Option<MergeNeed> = None;
     for (mi, mt) in row0.merge_text.iter().flatten().enumerate() {
         let (Some(start), Some(content)) = (mt.start.get(), mt.content.as_ref()) else { continue };
-        let began = emits.iter().find(|e| js_eq(e.ri as f64, start)).is_some_and(|e| (e.ps, e.dx) != here);
-        if !began || written(mt, moved) {
-            continue;
-        }
-        let parts = parts_before(emits.iter().filter(|e| e.ri as f64 >= start).map(|e| ((e.ps, e.dx), e.y, e.y + e.h, e.cut)), here);
-        let off = or0(mt.band) + or0(mt.mar_t);
-        let rest = rests.rest(cx, (0, u32::try_from(mi).unwrap_or(u32::MAX)), content, off, &parts)?;
-        need = Some(jm::max(need.unwrap_or(0.0), off - or0(r.cut) + rest.height + jm::max(or0(mt.band), spaced_foot(r))));
+        let Some((_, first)) = emits.clone().find(|e| js_eq(e.0, start)).filter(|_| !written(mt, moved)) else { continue };
+        let of = || emits.clone().filter(|e| e.0 >= start).map(|e| e.1);
+        let off = text_off(mt, false);
+        let key = (ri, u32::try_from(mi).unwrap_or(u32::MAX));
+        let rest = rests.rest(cx, key, content, off, &parts_before(of(), here))?;
+        let (top, cut) = of().find(|e| e.0 == here).map_or((y, text_cut(r, false)), |e| (e.1, e.3));
+        let at = off - cut - (y - top);
+        let height = at + rest.height + merge_foot(r, or0(mt.band));
+        let o = out.get_or_insert(MergeNeed { height, rest: 0.0, began: false, texts: Vec::new() });
+        o.texts.push((key, at));
+        o.height = jm::max(o.height, height);
+        o.rest += rest.height;
+        o.began |= first.0 != here;
     }
-    Ok(need)
+    Ok(out)
 }
 
 /// A part of a body table row emitted on a page (`rowEmits`).
@@ -212,8 +267,9 @@ struct RowEmit {
     at: usize,
     cut: f64,
     dx: f64,
-    /// the row's top band here
+    /// the row's top band here, and what is under its cells ([`spaced_under`])
     band: f64,
+    foot: f64,
 }
 
 /// A merged-cell segment on one page.
@@ -662,22 +718,29 @@ impl Engine {
                 }
                 // nothing of the table's own is above the row on this page
                 let page_top = self.at_top || (word && after_header);
-                // Word: the last row of a merge that began on another page is as high as the rest of the text asks for; text
-                // that is longer than the page goes on
-                let mut long = false;
-                if word && page_top && row0.merge_text.is_some() {
+                // Word: the last row of a merge that began on another page is as high as the rest of the text asks for; a row whose
+                // own text fits stays, and the merged text goes on, as long as every page takes some of it
+                let mut long = None;
+                let whole = row.is_none();
+                if word && row0.merge_text.is_some() {
                     let r: &RowLayout = row.as_ref().unwrap_or(row0);
-                    let here = (self.cur_ix()?, dx);
-                    let need = merge_need(cx, &mut rests, row0, r, &row_emits, here, &merge_moved)?;
-                    if let Some(need) = need {
-                        let want = jm::max(jm::min(r.natural.or(r.height), r.height), need);
-                        if (want > r.height + 0.5 || r.height + bw > avail + 0.05)
+                    let from = merge_start(row0);
+                    let emits = row_emits.get(row_emits.partition_point(|e| (e.ri as f64) < from)..).unwrap_or(&[]);
+                    let emits = emits.iter().map(|e| (e.ri as f64, ((e.ps, e.dx), e.y, e.y + e.h - e.foot, e.cut)));
+                    let (of, here) = ((u32::try_from(ri).unwrap_or(u32::MAX), row0), (self.cur_ix()?, dx));
+                    if let Some(need) = merge_need(cx, &mut rests, of, r, &emits, here, self.y, &merge_moved)? {
+                        let want = jm::max(jm::min(r.natural.or(r.height), r.height), need.height);
+                        if need.began
+                            && (want > r.height + 0.5 || r.height + bw > avail + 0.05)
                             && let Some(nr) = grow_row(cx, r, want - r.height)?
                         {
                             row = Some(nr);
                         }
-                        long = need < needed - 0.5;
-                        needed = need;
+                        let goes_on = need.height + bw > avail + 0.05 && (!page_top || need.rest < needed - 0.5);
+                        if page_top {
+                            needed = need.rest;
+                        }
+                        long = goes_on.then_some(need);
                     }
                 }
                 let r: &RowLayout = row.as_ref().unwrap_or(row0);
@@ -701,16 +764,16 @@ impl Engine {
                 // that fits — but if the CONTENT fits and only the minimum height does not, the row
                 // goes down whole
                 let only_min = r.natural.or(r.height) + bw <= avail + 0.05;
-                let parts = match (&r.split, only_min) {
+                let foot = r.split.as_ref().map_or(0.0, |s| s.part_foot());
+                let parts = match (&r.split, only_min, &long) {
+                    (Some(s), _, Some(need)) => {
+                        let text = need.foot(cx, &rests, avail - s.close())?;
+                        s.split_merged(cx, avail, !self.at_top, text)?
+                    }
                     // wave 7c (W, item 6): the cells' keepLines paragraphs stay whole, except at the top of a page
-                    (Some(s), false) => s.split_keep(cx, avail, !self.at_top)?,
+                    (Some(s), false, None) => s.split_keep(cx, avail, !self.at_top)?,
                     _ => None,
                 };
-                let parts = match (parts, &r.split) {
-                    (None, Some(s)) if long => s.split_blank(cx, avail)?,
-                    (p, _) => p,
-                };
-                let r_cut = if word { or0(r.cut) } else { 0.0 };
                 match parts {
                     Some((a, b)) if a.height > 0.0 => {
                         let cur = self.cur_ix()?;
@@ -721,9 +784,10 @@ impl Engine {
                             y: self.y,
                             h: a.height,
                             at,
-                            cut: r_cut,
+                            cut: if word { text_cut(&a, false) } else { 0.0 },
                             dx: self.col_frame()?.x - fr.x,
                             band: placed_band(&a),
+                            foot,
                         });
                         self.emit_row(cx, &a)?;
                         row = Some(b);
@@ -732,6 +796,9 @@ impl Engine {
                         if page_top {
                             // not one line fits on an empty page: placed as it is
                             break;
+                        }
+                        if whole {
+                            row = None;
                         }
                     }
                 }
@@ -775,7 +842,7 @@ impl Engine {
             // (the columns of a page are places of their own; the frozen TS took them for one)
             let word = !cx.opts.ts_table_borders;
             let here = (cur, if word { self.col_frame()?.x - fr.x } else { 0.0 });
-            let place_of = |e: &RowEmit| ((e.ps, if word { e.dx } else { 0.0 }), e.y, e.y + e.h, e.cut);
+            let place_of = |e: &RowEmit| ((e.ps, if word { e.dx } else { 0.0 }), e.y, e.y + e.h - e.foot, e.cut);
             for (mi, mt) in row0.merge_text.iter().flatten().enumerate() {
                 let Some(start) = mt.start.get() else { continue };
                 let Some(s) = row_emits.iter().find(|e| js_eq(e.ri as f64, start)) else { continue };
@@ -794,7 +861,7 @@ impl Engine {
                         merge_moved.insert(o);
                     }
                 }
-                let off = or0(mt.band) + or0(mt.mar_t);
+                let off = text_off(mt, !word);
                 flow_merges.push(FlowMerge {
                     start,
                     end: u32::try_from(ri).unwrap_or(u32::MAX),
@@ -806,15 +873,16 @@ impl Engine {
                 // this page's part grows what the rest of the text lacks: the cut on the earlier
                 // pages loses the room below the last line that fitted (vms-top)
                 let parts = parts_before(row_emits.iter().filter(|e| (e.ri as f64) >= start).map(place_of), here);
-                let rest = rests.rest(cx, (0, u32::try_from(mi).unwrap_or(u32::MAX)), content, off, &parts)?;
+                let rest =
+                    rests.rest(cx, (u32::try_from(ri).unwrap_or(u32::MAX), u32::try_from(mi).unwrap_or(u32::MAX)), content, off, &parts)?;
                 let here_e = row_emits.iter().find(|e| (e.ri as f64) >= start && place_of(e).0 == here);
                 let top = here_e.map_or(self.y, |e| e.y);
                 let rr = row.as_ref().unwrap_or(row0);
                 let here_cut = match here_e {
                     Some(e) => e.cut,
-                    None => or0(rr.cut),
+                    None => text_cut(rr, !word),
                 };
-                grow = jm::max(grow, off - here_cut + rest.height + jm::max(or0(mt.band), spaced_foot(rr)) - (self.y - top + rr.height));
+                grow = jm::max(grow, off - here_cut + rest.height + merge_foot(rr, or0(mt.band)) - (self.y - top + rr.height));
             }
             if row0.merge_text.is_some()
                 && !merge_moved.is_empty()
@@ -837,9 +905,10 @@ impl Engine {
                 y: self.y,
                 h: rr.height + jm::max(0.0, grow),
                 at,
-                cut: or0(rr.cut),
+                cut: text_cut(rr, !word),
                 dx: self.col_frame()?.x - fr.x,
                 band: placed_band(rr),
+                foot: spaced_under(rr),
             });
             self.emit_row(cx, rr)?;
             if grow > 0.5 {
@@ -854,13 +923,11 @@ impl Engine {
         for m in &flow_merges {
             // the merge's parts per page (top of the first part, bottom of the last)
             let mut segs: Vec<Seg> = Vec::new();
-            for e in &row_emits {
-                if (e.ri as f64) < m.start || e.ri as f64 > f64::from(m.end) {
-                    continue;
-                }
+            let from = row_emits.partition_point(|e| (e.ri as f64) < m.start);
+            for e in row_emits.iter().skip(from).take_while(|e| e.ri as f64 <= f64::from(m.end)) {
                 match segs.last_mut() {
-                    Some(last) if last.ps == e.ps && js_eq(last.dx, e.dx) => last.bottom = e.y + e.h,
-                    _ => segs.push(Seg { ps: e.ps, top: e.y, bottom: e.y + e.h, at: e.at, cut: e.cut, dx: e.dx }),
+                    Some(last) if last.ps == e.ps && js_eq(last.dx, e.dx) => last.bottom = e.y + e.h - e.foot,
+                    _ => segs.push(Seg { ps: e.ps, top: e.y, bottom: e.y + e.h - e.foot, at: e.at, cut: e.cut, dx: e.dx }),
                 }
             }
             // the merge column's place among the first row's cells (first part); the row's merge
@@ -915,18 +982,23 @@ impl Engine {
                 let end = f.end as usize;
                 let short = rows_height(t.rows.get(start..=end.min(n_rows.saturating_sub(1))).unwrap_or(&[])) - fy - fh;
                 let mut segs: Vec<Seg> = Vec::new();
-                for e in &row_emits {
-                    if e.ri < start || e.ri > end {
-                        continue;
-                    }
+                let from = row_emits.partition_point(|e| e.ri < start);
+                let mut foot = Vec::new();
+                for e in row_emits.iter().skip(from).take_while(|e| e.ri <= end) {
                     match segs.last_mut() {
                         Some(last) if last.ps == e.ps && js_eq(last.dx, e.dx) => last.bottom = e.y + e.h,
-                        _ => segs.push(Seg { ps: e.ps, top: e.y + e.band, bottom: e.y + e.h, at: e.at, cut: 0.0, dx: e.dx }),
+                        _ => {
+                            segs.push(Seg { ps: e.ps, top: e.y + e.band, bottom: e.y + e.h, at: e.at, cut: 0.0, dx: e.dx });
+                            foot.push(0.0);
+                        }
+                    }
+                    if let Some(f) = foot.last_mut() {
+                        *f = e.foot;
                     }
                 }
                 let n_segs = segs.len();
-                for (k, sg) in segs.iter().enumerate() {
-                    let h = sg.bottom - sg.top - if k + 1 == n_segs { short } else { 0.0 };
+                for (k, (sg, foot)) in segs.iter().zip(&foot).enumerate() {
+                    let h = sg.bottom - sg.top - if k + 1 == n_segs { short } else { *foot };
                     if h > 0.0 {
                         let mut its = PassItems::new();
                         its.list.push_plain(Item::Rect { x: fx + sg.dx, y: sg.top, w: rect_w(&r0.items, ix), h, fill, alpha });
@@ -1461,34 +1533,33 @@ impl Engine {
             let word = !cx.opts.ts_table_borders;
             // (as in the flow: nothing of the table's own is above the row on this page, and the rest of a merged text)
             let page_top = word && split && carry.cont == Some(n);
-            let mut long = false;
-            if page_top && let (Some(f), Some(ri)) = (fl.as_mut(), ri) {
-                let src_row = t.rows.get(ri as usize).ok_or(LayoutError::Internal("emitFloatRows: row"))?;
-                let mut need: Option<f64> = None;
-                for (mi, mt) in src_row.merge_text.iter().flatten().enumerate() {
-                    let mkey = (ri, u32::try_from(mi).unwrap_or(u32::MAX));
-                    let (Some(start), Some(content)) = (mt.start.get(), mt.content.as_ref()) else { continue };
-                    let began = f.emits.iter().find(|e| js_eq(f64::from(e.ri), start)).is_some_and(|e| e.ps != ps);
-                    if !began || f.seen.contains(&mkey) || written(mt, &f.moved) {
-                        continue;
-                    }
-                    let parts = parts_before(f.emits.iter().filter(|e| f64::from(e.ri) >= start).map(place_of_flow), (ps, 0.0));
-                    let off = or0(mt.band) + or0(mt.mar_t);
-                    let rest = f.rests.rest(cx, mkey, content, off, &parts)?;
-                    need = Some(jm::max(need.unwrap_or(0.0), off - or0(row.cut) + rest.height + jm::max(or0(mt.band), spaced_foot(&row))));
-                }
-                if let Some(need) = need {
-                    let want = jm::max(jm::min(row.natural.or(row.height), row.height), need);
-                    if (want > row.height + 0.5 || y + row.height + bw > body_bottom + 0.05)
+            let mut long = None;
+            if word
+                && split
+                && let (Some(f), Some(ri)) = (fl.as_mut(), ri)
+                && let Some(src_row) = t.rows.get(ri as usize).filter(|r| r.merge_text.is_some())
+            {
+                let from = merge_start(src_row);
+                let emits = f.emits.get(f.emits.partition_point(|e| f64::from(e.ri) < from)..).unwrap_or(&[]);
+                let emits = emits.iter().map(|e| (f64::from(e.ri), place_of_flow(e)));
+                if let Some(need) = merge_need(cx, &mut f.rests, (ri, src_row), &row, &emits, (ps, 0.0), y, &f.moved)? {
+                    let want = jm::max(jm::min(row.natural.or(row.height), row.height), need.height);
+                    if need.began
+                        && (want > row.height + 0.5 || y + row.height + bw > body_bottom + 0.05)
                         && let Some(nr) = grow_row(cx, &row, want - row.height)?
                     {
                         row = nr;
                     }
-                    long = f.needed.is_none_or(|(of, last)| of != ri || need < last - 0.5);
-                    f.needed = Some((ri, need));
+                    let goes_on = y + need.height + bw > body_bottom + 0.05
+                        && (!page_top || f.needed.is_none_or(|(of, last)| of != ri || need.rest < last - 0.5));
+                    if page_top {
+                        f.needed = Some((ri, need.rest));
+                    }
+                    long = goes_on.then_some(need);
                 }
             }
             let mut cut_here = false;
+            let mut foot = spaced_under(&row);
             let place = tag.ri();
             let mut cur_tag = rows.get(i).map_or(tag, |r| r.1);
             if split && !no_break && y + row.height + bw > body_bottom + 0.05 {
@@ -1496,19 +1567,21 @@ impl Engine {
                 // the flow
                 let avail = body_bottom - y;
                 let only_min = row.natural.or(row.height) + bw <= avail + 0.05;
-                let parts = match &row.split {
-                    Some(s) if !only_min && !row.cant_split => s.split(cx, avail)?,
+                let parts = match (&row.split, (&long, &fl)) {
+                    (Some(s), (Some(need), Some(f))) if !row.cant_split => {
+                        let text = need.foot(cx, &f.rests, avail - s.close())?;
+                        s.split_merged(cx, avail, false, text)?
+                    }
+                    (Some(s), _) if !only_min && !row.cant_split => s.split(cx, avail)?,
                     _ => None,
                 };
-                let parts = match (parts, &row.split) {
-                    (None, Some(s)) if long => s.split_blank(cx, avail)?,
-                    (p, _) => p,
-                };
+                let under = row.split.as_ref().map_or(0.0, |s| s.part_foot());
                 match parts {
                     Some((a, b)) if a.height > 0.0 => {
                         let pt = RowTag::Part(place);
                         rows.splice(i..=i, [(a.clone(), pt), (b, pt)]);
                         cut_here = true;
+                        foot = under;
                         row = a;
                         cur_tag = pt;
                     }
@@ -1573,7 +1646,7 @@ impl Engine {
                             f.moved.insert(o);
                         }
                     }
-                    let off = or0(mt.band) + or0(mt.mar_t);
+                    let off = text_off(mt, !word);
                     f.merges.push(FlowMerge {
                         start,
                         end: ri,
@@ -1588,9 +1661,9 @@ impl Engine {
                     let here = here_e.map_or(y, |e| e.y);
                     let here_cut = match here_e {
                         Some(e) => e.cut,
-                        None => or0(row.cut),
+                        None => text_cut(&row, !word),
                     };
-                    grow = jm::max(grow, off - here_cut + rest.height + jm::max(or0(mt.band), spaced_foot(&row)) - (y - here + row.height));
+                    grow = jm::max(grow, off - here_cut + rest.height + merge_foot(&row, or0(mt.band)) - (y - here + row.height));
                 }
                 if !f.moved.is_empty()
                     && let Some(r) = drop_moved(&row, &f.moved)
@@ -1613,13 +1686,14 @@ impl Engine {
                     at: out.len(),
                     y_origin,
                     ref_x,
-                    cut: or0(row.cut),
+                    cut: text_cut(&row, !word),
+                    foot,
                 });
             }
             if let Some(ri) = place.filter(|_| fills.on) {
                 fills.goes_on(cx, t, ri, &row, y, y_origin, ref_x, out)?;
                 fills.begins(t, ri, &row, y, y_origin, ref_x, out)?;
-                fills.reach(ri, y + row.height + jm::max(0.0, grow), !cut_here);
+                fills.reach(ri, y + row.height + jm::max(0.0, grow), foot, !cut_here);
             }
             let own: &[MergeFill] = row.merge_fills.as_deref().filter(|_| fills.on).unwrap_or(&[]);
             for k in 0..row.items.len() {
@@ -1719,11 +1793,11 @@ impl Engine {
                     continue;
                 }
                 match segs.last_mut() {
-                    Some(last) if last.ps == e.ps => last.bottom = e.y + e.h,
+                    Some(last) if last.ps == e.ps => last.bottom = e.y + e.h - e.foot,
                     _ => segs.push(FSeg {
                         ps: e.ps,
                         top: e.y,
-                        bottom: e.y + e.h,
+                        bottom: e.y + e.h - e.foot,
                         out: e.out,
                         at: e.at,
                         y_origin: e.y_origin,
@@ -2285,6 +2359,8 @@ struct PageFill {
     at: usize,
     top: f64,
     bottom: f64,
+    /// what is under the cells of the last row here
+    foot: f64,
     /// it is whole: the merge begins and ends on this page
     whole: bool,
     /// the last row of the merge ends here
@@ -2329,7 +2405,7 @@ impl PageFills {
             out.push_shifted(&r0.items, ix, top - y_origin - fy, ref_x).map_err(|_| LayoutError::Limit(LimitKind::Capacity))?;
             // (the row itself, not a part of it)
             let whole = start == ri && row.merge_fills.is_some();
-            self.list.push(PageFill { start, end: f.end as usize, at, top, bottom: top, whole, ended: false, all: (fh, fy) });
+            self.list.push(PageFill { start, end: f.end as usize, at, top, bottom: top, foot: 0.0, whole, ended: false, all: (fh, fy) });
         }
         Ok(())
     }
@@ -2366,10 +2442,10 @@ impl PageFills {
     }
 
     /// The row `ri` ends at `bottom`; `ended`: not only a part of it.
-    fn reach(&mut self, ri: u32, bottom: f64, ended: bool) {
+    fn reach(&mut self, ri: u32, bottom: f64, foot: f64, ended: bool) {
         let ri = ri as usize;
         for f in self.list.iter_mut().filter(|f| f.start <= ri && ri <= f.end) {
-            f.bottom = bottom;
+            (f.bottom, f.foot) = (bottom, foot);
             f.ended = ended && ri == f.end;
         }
     }
@@ -2378,7 +2454,7 @@ impl PageFills {
     fn close(&self, t: &TableLayout, out: &mut PassItems) {
         for f in self.list.iter().filter(|f| !(f.whole && f.ended)) {
             // (the last band ends where the whole background would)
-            let short = if f.ended { rows_height(t.rows.get(f.start..=f.end).unwrap_or(&[])) - f.all.1 - f.all.0 } else { 0.0 };
+            let short = if f.ended { rows_height(t.rows.get(f.start..=f.end).unwrap_or(&[])) - f.all.1 - f.all.0 } else { f.foot };
             if let Some(Item::Rect { h, .. }) = out.list.items.get_mut(f.at) {
                 *h = jm::max(0.0, f.bottom - f.top - short);
             }

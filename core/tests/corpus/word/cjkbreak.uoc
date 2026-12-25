@@ -3,8 +3,7 @@ uo-corpus 1
 === c11
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml < @[Content_Types].xml-9
-@@ 5 1
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
@@ -69,7 +68,7 @@ l 97.34 = 408.06 = こんにちは世界。これは日本語のフォントを�
 === c12
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = c11
 --- word/_rels/document.xml.rels = c11
@@ -82,7 +81,7 @@ l 97.34 = 408.06 = こんにちは世界。これは日本語のフォントを�
 === c14
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = c11
 --- word/_rels/document.xml.rels = c11
@@ -98,7 +97,7 @@ l 99.02 = 108.06 = 段落です。
 === d12-Arial
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < c11
 @@ 15 1
@@ -115,7 +114,7 @@ l 99.02 = 108.06 = 段落です。
 === d12-Arial_Unicode_MS
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = d12-Arial
 --- word/_rels/document.xml.rels = c11
@@ -128,7 +127,7 @@ l 99.02 = 108.06 = 段落です。
 === d12-Calibri
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = d12-Arial
 --- word/_rels/document.xml.rels = c11
@@ -140,7 +139,7 @@ l 99.02 = 108.06 = 段落です。
 
 === d12-MS_PGothic
 @ needs-font MS Mincho, MS PGothic
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = d12-Arial
 --- word/_rels/document.xml.rels = c11
@@ -158,7 +157,7 @@ l 100.82 = 108.06 = 段落です。
 
 === d12-Malgun_Gothic
 @ needs-font MS Mincho, Malgun Gothic
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = d12-Arial
 --- word/_rels/document.xml.rels = c11
@@ -177,7 +176,7 @@ l 111.26 = 108.06 = 段落です。
 === d12-NoSuchFont_Xyz
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = d12-Arial
 --- word/_rels/document.xml.rels = c11
@@ -189,7 +188,7 @@ l 111.26 = 108.06 = 段落です。
 
 === d12-SimSun
 @ needs-font MS Mincho, SimSun
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = d12-Arial
 --- word/_rels/document.xml.rels = c11
@@ -205,7 +204,7 @@ l 63.72 = 108.9 = 段落です。
 === d12-Times_New_Roman
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = d12-Arial
 --- word/_rels/document.xml.rels = c11
@@ -217,7 +216,7 @@ l 63.72 = 108.9 = 段落です。
 
 === d12-Yu_Gothic
 @ needs-font MS Mincho, Yu Gothic
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = d12-Arial
 --- word/_rels/document.xml.rels = c11
@@ -236,7 +235,7 @@ l 109.82 = 108.06 = 段落です。
 === def-cal
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < d12-Arial
 @@ 24 0
@@ -271,7 +270,7 @@ l 99.02 = 408.06 = こんにちは世界。これは日本語のフォントを�
 === def-en
 @ needs-font Batang, MS Mincho, Malgun Gothic, Microsoft JhengHei
 @ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < d12-Arial
 @@ 15 1
@@ -905,7 +904,7 @@ l 345.53 = 297.76 = 이것은한국어글꼴을테스트하는단락입니다.
 === def-ja
 @ needs-font Batang, MS Mincho, Malgun Gothic, Microsoft JhengHei
 @ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = def-en
 --- word/_rels/document.xml.rels = c11
@@ -918,7 +917,7 @@ l 345.53 = 297.76 = 이것은한국어글꼴을테스트하는단락입니다.
 === def-tnr
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < def-cal
 @@ 24 0
@@ -942,7 +941,7 @@ l 136.22 = 108.06 = 段落です。
 === ea-doc-11
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < c11
 @@ 15 1
@@ -974,7 +973,7 @@ l 173.3 = 108.06 = 段落です。
 === ea-doc-12
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = ea-doc-11
 --- word/_rels/document.xml.rels = c11
@@ -985,7 +984,7 @@ l 173.3 = 108.06 = 段落です。
 === ea-font-11
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = ea-doc-11
 --- word/_rels/document.xml.rels = c11
@@ -998,7 +997,7 @@ l 173.3 = 108.06 = 段落です。
 === ea-font-12
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = ea-doc-11
 --- word/_rels/document.xml.rels = c11
@@ -1009,7 +1008,7 @@ l 173.3 = 108.06 = 段落です。
 === ea-lang-11
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = ea-doc-11
 --- word/_rels/document.xml.rels = c11
@@ -1022,7 +1021,7 @@ l 173.3 = 108.06 = 段落です。
 === ea-lang-12
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = ea-doc-11
 --- word/_rels/document.xml.rels = c11
@@ -1033,7 +1032,7 @@ l 173.3 = 108.06 = 段落です。
 === ea-tfl-11
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = ea-doc-11
 --- word/_rels/document.xml.rels = c11
@@ -1046,7 +1045,7 @@ l 173.3 = 108.06 = 段落です。
 === ea-tfl-12
 @ needs-font MS Mincho
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = ea-doc-11
 --- word/_rels/document.xml.rels = c11
@@ -1059,7 +1058,7 @@ l 173.3 = 108.06 = 段落です。
 === f-en
 @ needs-font Aptos, Arial Narrow, Batang, Book Antiqua, Candara, Century Gothic, Constantia, Garamond, Georgia, MS Mincho, Malgun Gothic, Microsoft JhengHei, Palatino Linotype, Segoe UI, Tahoma, Trebuchet MS, Verdana
 @ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < def-en
 @@ 15 1
@@ -1363,7 +1362,7 @@ l 672.7 = 200.18 = 꼴을테스트하는단락입니다
 === fonts
 @ needs-font Calibri Light, Cambria Math, Lucida Sans Unicode, MS Gothic, MS Mincho, Microsoft Sans Serif, SimSun, Sylfaen, Symbol, Wingdings
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < f-en
 @@ 15 1
@@ -1456,7 +1455,7 @@ l 725.74 = 75.25 = klm
 === m11
 @ needs-font Batang, MS Gothic, MS Mincho, MS PGothic, Malgun Gothic, Meiryo, Microsoft YaHei, PMingLiU, Segoe UI, SimSun, Yu Gothic
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < fonts
 @@ 15 1
@@ -1534,7 +1533,7 @@ l 615.07 = 374.5 = こんにちは世界。これは日本語のフォントを�
 === m12
 @ needs-font Batang, MS Gothic, MS Mincho, MS PGothic, Malgun Gothic, Meiryo, Microsoft YaHei, PMingLiU, Segoe UI, SimSun, Yu Gothic
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = m11
 --- word/_rels/document.xml.rels = c11
@@ -1545,7 +1544,7 @@ l 615.07 = 374.5 = こんにちは世界。これは日本語のフォントを�
 === m14
 @ needs-font Batang, MS Gothic, MS Mincho, MS PGothic, Malgun Gothic, Meiryo, Microsoft YaHei, PMingLiU, Segoe UI, SimSun, Yu Gothic
 @ why font: where a line ends depends on the widths of the East Asian fonts; equal to Word with the fonts of a machine (UO_CONF_INSTALLED=1)
---- [Content_Types].xml = c11
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = m11
 --- word/_rels/document.xml.rels = c11

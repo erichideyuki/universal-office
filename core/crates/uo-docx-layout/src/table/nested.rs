@@ -8,7 +8,8 @@ use uo_jsnum::math as jm;
 use uo_render::Item;
 
 use super::{
-    CellContent, NestRow, RowLayout, fresh, grow_row, item_top, layout, next_obj, placed_band, spaced_foot, split_at_nest, split_content_at,
+    CellContent, NestRow, RowLayout, fresh, grow_row, item_top, merge_foot, next_obj, placed_band, spaced_under, split_at_nest,
+    split_content_at,
 };
 use crate::engine::Cx;
 use crate::error::LResult;
@@ -63,18 +64,28 @@ pub(super) fn split(
     let nest = c.nest.as_deref().unwrap_or(&[]);
     cx.budget.charge(1 + merges.len() as u64 + c.items.len() as u64 / 16)?;
     let bare = without_text(c, merges)?;
-    // the last row of a merge is as high as the merged text asks for: when its own cells end above the cut, the row is cut
-    // under them, at the foot of the page
+    // the last row of a merge is as high as the merged text asks for: it is cut where that text is
     let crossed = nest.iter().position(|n| n.top < avail - 0.5 && n.top + n.row.height > avail + 0.05);
-    let blank = match crossed.and_then(|k| Some((k, nest.get(k)?))) {
-        Some((k, n)) if merges.iter().any(|m| m.last == k && m.text.is_some()) => match &n.row.split {
-            Some(sp) => layout::split_blank(cx, sp, avail - n.top)?.map(|p| (k, p)),
-            None => None,
-        },
-        _ => None,
+    let ends = crossed.and_then(|k| Some((k, nest.get(k)?))).filter(|(k, _)| merges.iter().any(|m| m.last == *k && m.text.is_some()));
+    let cut = match ends.and_then(|(k, n)| Some((k, n, n.row.split.as_ref()?))) {
+        Some((k, n, sp)) => {
+            let mut foot = 0.0;
+            for m in merges.iter().filter(|m| m.last == k) {
+                let (Some(t), Some(first)) = (&m.text, nest.get(m.first)) else { continue };
+                let top = first.top + placed_band(&first.row) + t.mar_t;
+                let part = super::split_content(cx, &t.content, avail - sp.close() - top)?;
+                foot = jm::max(foot, top + part.map_or(0.0, |(a, _)| a.height) - n.top);
+            }
+            cx.depth += 1;
+            let r = sp.split_merged(cx, avail - n.top, keep, foot);
+            cx.depth -= 1;
+            r?.map(|p| (k, p))
+        }
+        None => None,
     };
-    let at_blank = blank.is_some();
-    let parts = match blank {
+    // (nothing of the row's own is above)
+    let at_blank = cut.as_ref().is_some_and(|(_, (p0, _))| p0.lines.is_empty());
+    let parts = match cut {
         Some((k, (p0, p1))) => Some(split_at_nest(&bare, k, p0, p1)?),
         None => split_content_at(cx, &bare, avail, depth, keep)?,
     };
@@ -94,7 +105,7 @@ pub(super) fn split(
                 if let Some(t) = &m.text {
                     move_text(&mut a, c, t, 0.0)?;
                 }
-                ma.push(m.clone());
+                ma.push(NestMerge { fill: own_fill(&mut a, c, m, 0.0)?, ..m.clone() });
             } else {
                 // (below, when its rows have their heights)
                 whole.push((mb.len(), m));
@@ -104,7 +115,9 @@ pub(super) fn split(
         }
         // cut: the part here ends with the last row above, the rest starts under the band of the first row below
         let Some((top, end)) = a.nest.as_ref().and_then(|n| Some((n.get(m.first)?, n.last()?))) else { continue };
-        let (y0, y1) = (top.top + placed_band(&top.row), end.top + end.row.height);
+        let part = nest.get(from).filter(|_| na > from).and_then(|n| n.row.split.as_ref());
+        let under = part.map_or_else(|| spaced_under(&end.row), |s| s.part_foot());
+        let (y0, y1) = (top.top + placed_band(&top.row), end.top + end.row.height - under);
         let fill = fill_item(c, m);
         let last_b = m.last - from;
         let mut text_a = None;
@@ -120,7 +133,7 @@ pub(super) fn split(
             if let Some(n) = b.nest.as_ref()
                 && let (Some(r0), Some(r1)) = (n.first(), n.get(last_b))
             {
-                let need = r0.top + placed_band(&r0.row) + t.mar_t + below.height + jm::max(t.foot, spaced_foot(&r1.row));
+                let need = r0.top + placed_band(&r0.row) + t.mar_t + below.height + merge_foot(&r1.row, t.foot);
                 grow.push((last_b, need - (r1.top + r1.row.height)));
             }
             rest.push((mb.len(), t.clone(), below));
@@ -181,14 +194,21 @@ pub(super) fn split(
     }
     for (k, m) in whole {
         let new = mb.get(k).and_then(|m| b.nest.as_ref()?.get(m.first)).map(|n| n.top + placed_band(&n.row));
-        if let (Some(t), Some(old), Some(new)) = (&m.text, nest.get(m.first), new) {
-            move_text(&mut b, c, t, new - (old.top + placed_band(&old.row)))?;
+        if let (Some(old), Some(new)) = (nest.get(m.first), new) {
+            let dy = new - (old.top + placed_band(&old.row));
+            if let Some(t) = &m.text {
+                move_text(&mut b, c, t, dy)?;
+            }
+            let fill = own_fill(&mut b, c, m, dy)?;
+            if let Some(m) = mb.get_mut(k) {
+                m.fill = fill;
+            }
         }
     }
     for (k, t, below) in rest {
         let Some((y0, y1)) = b.nest.as_ref().and_then(|n| {
             let (r0, r1) = (n.first()?, n.get(mb.get(k)?.last)?);
-            Some((r0.top + placed_band(&r0.row), r1.top + r1.row.height - jm::max(t.foot, spaced_foot(&r1.row))))
+            Some((r0.top + placed_band(&r0.row), r1.top + r1.row.height - merge_foot(&r1.row, t.foot)))
         }) else {
             continue;
         };
@@ -214,10 +234,14 @@ pub(super) fn split(
     Ok(Some((a, b)))
 }
 
-/// The content without the text of its merges (and without the merges).
+/// The content without the text of its merges and without the backgrounds that are items of it (and without the merges).
 fn without_text(c: &CellContent, merges: &[NestMerge]) -> LResult<CellContent> {
     let texts = || merges.iter().filter_map(|m| m.text.as_ref());
-    let items: rustc_hash::FxHashSet<ObjId> = texts().flat_map(|t| t.items.iter().copied()).collect();
+    let fills = merges.iter().filter_map(|m| match m.fill {
+        Some(NestFill::Item(o)) => Some(o),
+        _ => None,
+    });
+    let items: rustc_hash::FxHashSet<ObjId> = texts().flat_map(|t| t.items.iter().copied()).chain(fills).collect();
     let lines: rustc_hash::FxHashSet<ObjId> = texts().flat_map(|t| t.lines.iter().copied()).collect();
     let mut out = CellContent { items: PassItems::new(), lines: Vec::new(), merges: None, ..c.clone() };
     for i in 0..c.items.len() {
@@ -227,6 +251,14 @@ fn without_text(c: &CellContent, merges: &[NestMerge]) -> LResult<CellContent> {
     }
     out.lines = c.lines.iter().filter(|l| !l.obj.is_some_and(|o| lines.contains(&o))).cloned().collect();
     Ok(out)
+}
+
+/// The background of the merge `m` of `src`, which is whole in `to`: an item of the content goes with it, `dy` lower.
+fn own_fill(to: &mut CellContent, src: &CellContent, m: &NestMerge, dy: f64) -> LResult<Option<NestFill>> {
+    let (Some(NestFill::Item(_)), Some((ix, _))) = (m.fill, fill_item(src, m)) else { return Ok(m.fill) };
+    let mut one = PassItems::new();
+    super::push_moved(&mut one, &src.items, ix, dy)?;
+    Ok(Some(NestFill::Item(first_item(to, &one)?)))
 }
 
 /// The background of the merge in `a`: its index, and the rectangle.

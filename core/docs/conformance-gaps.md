@@ -42,6 +42,9 @@ the line and the `@ why`.
 - The en spaces of a MERGEFIELD result make the line higher in Word, below its text: lab/A-a9-mergefield-5en. Word does it
   in this file each time, and in none of 28 others with the same field (textrules/tr-field-en, tr-field-en-cal: one run or
   several, other fields, other fonts), so no rule was found.
+- The line of a paragraph beside a floating table that goes on from the page before is 1 pt lower, the width of the table's
+  border: vmpages/vmf-float-fill, vmf-float-long.
+- A hairline of the shading of the cells under a double border (0.12 pt): vmpages/vmf-nest-double.
 
 ## PowerPoint (`slides/`)
 

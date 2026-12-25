@@ -2,8 +2,7 @@ uo-corpus 1
 
 === tr-align-fonts
 @ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
---- [Content_Types].xml < @[Content_Types].xml-9
-@@ 5 1
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels < @.rels-5
 @@ 3 1
 <Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
@@ -84,7 +83,7 @@ l 175.46 = 105.86 11.04 next
 
 === tr-align-sizes
 @ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -191,7 +190,7 @@ l 269.81 = 105.86 11.04 next
 
 === tr-align-spaced
 @ why engine: w:textAlignment in a line of an exact height: Word lets the text leave the line in another way
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -273,7 +272,7 @@ l 561.67 = 105.86 11.04 next
 
 === tr-align-wrap
 @ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -304,7 +303,7 @@ l 175.22 = 506.33 24 Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.BigThe
 l 189.14 = 362.27 11.04 brownfoxjumpsoverthelazydogandrunsawayfromit.
 
 === tr-auto-para
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -491,7 +490,7 @@ o path = 336.53 = 349.13 602020
 o path = 349.13 = 361.85 B00020
 
 === tr-auto-run
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -636,7 +635,7 @@ o path = 336.53 137.06 349.13 602020
 o path = 349.13 138.38 361.85 B00020
 
 === tr-bar
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -709,7 +708,7 @@ o path = 161.58 = 174.46 =
 o path = 174.3 = 213.46 =
 
 === tr-bdr-kind
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -821,7 +820,7 @@ o path 174.26 177.5 175.22 = =
 o path 173.3 178.46 = = =
 
 === tr-bdr-lines
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -901,7 +900,7 @@ o path 153.5 128.9 154.46 =
 o path 152.54 129.86 = =
 
 === tr-bdr-space
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -973,7 +972,7 @@ o path 191.81 182.9 192.29 =
 o path 181.82 192.86 192.28 =
 
 === tr-bdr-width
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -1049,7 +1048,7 @@ o path 120.74 194.18 123.74 197.18
 
 === tr-bdr-wrap
 @ why engine: the border around characters broken over two lines is 0.4 pt lower in Word on one of them
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -1206,7 +1205,7 @@ o path 85.1 185.9 85.58 186.38
 @+ 110 4
 
 === tr-check-font
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -1456,7 +1455,7 @@ o path 95.18 254.31 110.42 269.57 =
 o path 99.38 270.29 121.58 292.49 =
 
 === tr-check-size
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -1653,7 +1652,7 @@ o path = 319.73 119.06 353.33 =
 o path = 354.17 126.02 394.73 =
 
 === tr-hypage-cell
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -1947,7 +1946,7 @@ l 751.66 = 107.53 = tion
 l 422.69 85.1 102.69 = end
 
 === tr-hypage-cols
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -2129,7 +2128,7 @@ l 81.12 85.1 203.89 = internationalcommunica
 @+ 493 161
 
 === tr-hypage-note
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -2574,7 +2573,7 @@ l 637.78 = 140.61 = ministration
 @+ 250 212
 
 === tr-hypage-widow0
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -2861,7 +2860,7 @@ l 81.12 = 267.79 = internationalcommunicationestablish
 @+ 334 108
 
 === tr-legacy-fx
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3034,7 +3033,7 @@ o path 211.77 334.9 223.88 347.77 =
 o path 224.07 330.52 230.49 347.83 =
 
 === tr-lines-c12
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3086,7 +3085,7 @@ l 233.42 = 115.89 = para6
 l 246.02 = 102.69 = end
 
 === tr-lines-grid
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3107,7 +3106,7 @@ l 272.21 = 115.89 = para6
 l 287.81 = 102.69 = end
 
 === tr-lines-nogrid
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3116,7 +3115,7 @@ l 287.81 = 102.69 = end
 --- !office = tr-lines-c12
 
 === tr-lines-pitch
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3127,7 +3126,7 @@ l 287.81 = 102.69 = end
 --- !office = tr-lines-c12
 
 === tr-nopprd-c12
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml < tr-align-fonts
@@ -3148,7 +3147,7 @@ l 103.94 = 142.48 = paragraph1
 l 126.62 = 143.91 = paragraph2
 
 === tr-nopprd-style
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml < tr-nopprd-c12
@@ -3183,7 +3182,7 @@ l 116.54 = 111.99 = direct
 l 131.3 = 102.69 = end
 
 === tr-nopprd-wrap
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-nopprd-c12
@@ -3200,7 +3199,7 @@ l 110.66 = 236.44 = lazydogandrunsawayfromit.
 l 133.22 = 102.69 = end
 
 === tr-nopprd
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-nopprd-c12
@@ -3209,7 +3208,7 @@ l 133.22 = 102.69 = end
 --- !office = tr-nopprd-c12
 
 === tr-page-breaks
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3266,7 +3265,7 @@ page 595.32 841.92
 l = = 108.62 = c33
 
 === tr-page-over
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3379,7 +3378,7 @@ l 131.78 = 156.17 = awayfromit.2
 l 144.38 = 110.93 = last2
 
 === tr-ref-format
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml < tr-nopprd-style
@@ -3549,7 +3548,7 @@ l 212.3 = 233.75 15.96 REFPLAINBOLDREDend 8,4b,3#FF0000
 l 230.78 = 207.94 = italicfieldplainboldred 16,4b,#FF0000
 
 === tr-space
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3594,7 +3593,7 @@ l 119.18 = 136.5 = nobreakx
 l 131.78 = 111.42 = keptx
 
 === tr-strike-mix
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3674,7 +3673,7 @@ o path = 119.78 = 120.14
 o path 85.1 133.46 159.14 134.06
 
 === tr-strike
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -3906,7 +3905,7 @@ o path 245.33 510.55 394.39 512.35
 o path = 506.95 = 508.75
 
 === tr-nodefaults-c12
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml < tr-nopprd-c12
@@ -3965,7 +3964,7 @@ l 186.02 = 332.11 = jumpsoverthelazydogandrunsawayfromit.
 l 210.02 = 104.35 = end
 
 === tr-nodefaults-size
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-nodefaults-c12
@@ -3989,7 +3988,7 @@ l 124.58 = 151.56 = officefit
 l 153.02 = 104.35 12 end
 
 === tr-nodefaults-theme
---- [Content_Types].xml < tr-align-fonts
+--- [Content_Types].xml < @[Content_Types].xml-15
 @@ 8 0
 <Override PartName="/word/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
 --- _rels/.rels = tr-align-fonts
@@ -4070,7 +4069,7 @@ l 107.18 = 170.65 = AVATARToWeAV
 l 132.26 = 102.86 = end
 
 === tr-nodefaults
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-nodefaults-c12
@@ -4083,7 +4082,7 @@ l 154.1 = 498.92 = Thequickbrownfoxjumpsoverthelazydogandrunsawayfromit.Thequick
 l 186.02 = 332.12 = jumpsoverthelazydogandrunsawayfromit.
 
 === tr-norprdefault
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml < tr-align-fonts
@@ -4102,7 +4101,7 @@ l 151.1 = 332.12 = jumpsoverthelazydogandrunsawayfromit.
 l 164.9 = 104.35 = end
 
 === tr-sub-cambria
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -4216,7 +4215,7 @@ l 585.79 = 219.11 51.96 HxxxxH
 l 650.5 = 229.35 56.04 HxxxxH
 
 === tr-shd-bdr
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -4316,7 +4315,7 @@ o path 515.74 = 516.7 = =
 o path 83.66 294.41 511.77 307.13 FFE699
 
 === tr-shd-cell
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -4399,7 +4398,7 @@ o path = 98.54 = 111.14 FFE699
 o path = 111.14 = 123.86 C6E0B4
 
 === tr-shd-gap-c12
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -4481,7 +4480,7 @@ o path 83.66 307.13 511.77 319.73 FFE699
 o path = 362.33 = 375.05 C6E0B4
 
 === tr-shd-gap
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -4490,7 +4489,7 @@ o path = 362.33 = 375.05 C6E0B4
 --- !office = tr-shd-gap-c12
 
 === tr-field-en
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml = tr-align-fonts
@@ -4580,7 +4579,7 @@ l 245.66 = 195.83 = texttextoHxgabfim
 l 258.26 = 119.88 = refHxg
 
 === tr-field-en-cal
---- [Content_Types].xml = tr-align-fonts
+--- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
 --- word/styles.xml < tr-align-fonts
