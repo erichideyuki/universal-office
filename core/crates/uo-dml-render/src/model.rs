@@ -88,7 +88,7 @@ pub struct Fill {
     pub scaled: Option<bool>,
     /// `<a:path path>` of a path gradient (`circle`, `rect`, `shape`).
     pub path: Option<Box<str>>,
-    pub fill_to: Option<Inset>,
+    pub fill_to: Option<Box<Inset>>,
     /// `<a:tileRect>`: the box the gradient is laid over, as insets of the shape's (`!SlidesRules::ts_gradients`).
     pub tile_rect: Option<Box<Inset>>,
     pub pattern: Option<Box<PatternFill>>,

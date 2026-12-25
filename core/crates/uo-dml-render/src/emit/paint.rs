@@ -127,7 +127,7 @@ pub fn make_linear_gradient(cx: &mut Cx<'_>, fill: &Fill, x: f64, y: f64, w: f64
         let (tw, th) = (1.0 - t.l - t.r, 1.0 - t.t - t.b);
         let (u, v) = ((fx - t.l) / tw, (fy - t.t) / th);
         let mut whole = Fill { tile_rect: None, ..fill.clone() };
-        whole.fill_to = Some(Inset { l: u, t: v, r: 1.0 - u, b: 1.0 - v });
+        whole.fill_to = Some(Box::new(Inset { l: u, t: v, r: 1.0 - u, b: 1.0 - v }));
         return make_linear_gradient(cx, &whole, x + t.l * w, y + t.t * h, w * tw, h * th);
     }
     let stops: &[GradientStop] = fill.stops.as_deref().unwrap_or(&[]);
@@ -170,7 +170,7 @@ pub fn make_linear_gradient(cx: &mut Cx<'_>, fill: &Fill, x: f64, y: f64, w: f64
 /// The middle of the rectangle a path gradient starts from (`a:fillToRect`), as fractions of the box: PowerPoint starts at
 /// that point, not at the edges of the rectangle.
 fn focus(fill: &Fill) -> (f64, f64) {
-    let r = fill.fill_to.unwrap_or(Inset { l: 0.5, t: 0.5, r: 0.5, b: 0.5 });
+    let r = fill.fill_to.as_deref().copied().unwrap_or(Inset { l: 0.5, t: 0.5, r: 0.5, b: 0.5 });
     let mid = |a: f64, b: f64| math::max(0.0, math::min(1.0, (a + 1.0 - b) / 2.0));
     (mid(r.l, r.r), mid(r.t, r.b))
 }
@@ -235,7 +235,7 @@ fn path_gradient(cx: &mut Cx<'_>, fill: &Fill, x: f64, y: f64, w: f64, h: f64) -
     }
     let ts = cx.env.rules.ts_gradients;
     let ft = if ts {
-        fill.fill_to.unwrap_or(Inset { l: 0.5, t: 0.5, r: 0.5, b: 0.5 })
+        fill.fill_to.as_deref().copied().unwrap_or(Inset { l: 0.5, t: 0.5, r: 0.5, b: 0.5 })
     } else {
         let (fx, fy) = focus(fill);
         Inset { l: fx, t: fy, r: 1.0 - fx, b: 1.0 - fy }

@@ -894,7 +894,7 @@ fn warp_paint(cx: &mut Cx<'_>, r: &PlacedRun) -> Option<WarpPaint> {
             scaled: g.scaled.unwrap_or(false),
             stops: sp,
             path: path_sym,
-            fill_to: g.fill_to.map(|f| Edges { l: f.l, t: f.t, r: f.r, b: f.b }),
+            fill_to: g.fill_to.as_deref().map(|f| Edges { l: f.l, t: f.t, r: f.r, b: f.b }),
             raw,
             image: None,
             tile: None,

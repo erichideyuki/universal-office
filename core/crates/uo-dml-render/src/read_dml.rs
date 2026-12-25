@@ -139,7 +139,7 @@ pub fn parse_grad_fill(grad: Element<'_>, theme: &Theme) -> Option<Fill> {
         out.path = Some(path_el.attr("path").unwrap_or("shape").into());
         if let Some(ftr) = path_el.first_child("a:fillToRect") {
             let n = |k: &str| ftr.attr(k).map_or(0.0, |v| pint(v) / 100000.0);
-            out.fill_to = Some(Inset { l: n("l"), t: n("t"), r: n("r"), b: n("b") });
+            out.fill_to = Some(Box::new(Inset { l: n("l"), t: n("t"), r: n("r"), b: n("b") }));
         }
     }
     if let Some(tile) = grad.first_child("a:tileRect").filter(|_| !theme.rules.ts_gradients) {

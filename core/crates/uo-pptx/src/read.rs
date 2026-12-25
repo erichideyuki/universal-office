@@ -816,7 +816,7 @@ pub fn read_slide_with(src: &dyn PartSource, slide_path: &str, limits: Limits, t
             && !h.is_nan()
             && let Some(b) = slide.bg.as_mut()
         {
-            b.fill_to = Some(Inset { l: t.x / w, t: t.y / h, r: 1.0 - (t.x + t.cx) / w, b: 1.0 - (t.y + t.cy) / h });
+            b.fill_to = Some(Box::new(Inset { l: t.x / w, t: t.y / h, r: 1.0 - (t.x + t.cx) / w, b: 1.0 - (t.y + t.cy) / h }));
         }
     }
     // shapes with useBgFill (also those inherited from master/layout) get the resolved background

@@ -352,7 +352,7 @@ impl Canon<'_> {
             );
         }
         o.num("angleDeg", f.angle_deg).boolean("scaled", f.scaled).string("path", f.path.as_deref());
-        o.json("fillTo", f.fill_to.map(inset));
+        o.json("fillTo", f.fill_to.as_deref().copied().map(inset));
         o.json("pattern", f.pattern.as_deref().map(pattern));
         o.done()
     }
