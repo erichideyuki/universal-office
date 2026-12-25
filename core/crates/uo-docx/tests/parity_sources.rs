@@ -84,7 +84,7 @@ fn facets(store: &SourceStore, trace: Option<&Path>) -> Vec<(String, String)> {
 fn replay_package(replay: &mut Replay<'_>, key: &str, pkg: &Package, trace: Option<&str>) {
     let dir = std::env::var("UO_PARITY_TRACE_DIR").unwrap_or_else(|_| ".".into());
     let traced = (trace == Some(key)).then(|| PathBuf::from(dir));
-    let opts = ReadOptions { sources: true, ..ReadOptions::default() };
+    let opts = ReadOptions { sources: true, ts_text: true, ..ReadOptions::default() };
     match read_document(pkg, &opts) {
         Ok(doc) => {
             let store = doc.sources.as_deref().expect("a read with sources keeps the store");

@@ -151,6 +151,9 @@ pub struct PassInput {
     pub chapters_guess: ChapterIndex,
     /// `sectionPagesGuess` (SECTIONPAGES)
     pub section_pages_guess: IndexMap<u32, f64>,
+    /// The PAGE fields of the body that stand on a later page than the one their paragraph was prepared on, by block and
+    /// text offset: how many pages later (`textrules/tr-page-*`)
+    pub page_fields: IndexMap<(u32, u32), f64>,
     /// `noteMarks` (`noteMarkOverride` of the new context): marks of "restart each page" notes
     pub note_marks: Option<IndexMap<Box<str>, Box<[u16]>>>,
 }
@@ -175,6 +178,8 @@ pub struct PassFindings {
     pub late_tables_found: IndexMap<u32, LateTable>,
     /// `balanceFound`
     pub balance_found: IndexMap<i64, BalanceInfo>,
+    /// See [`PassInput::page_fields`]
+    pub page_fields: IndexMap<(u32, u32), f64>,
     /// `headingMarks`: ref → level and number (for `chapterIndex()`)
     pub heading_marks: IndexMap<Box<str>, (f64, Box<[u16]>)>,
 }
@@ -441,6 +446,10 @@ pub(crate) const SCRATCH: PageIx = PageIx(u32::MAX);
 pub(crate) fn index_of(x: f64) -> Option<usize> {
     let i = uo_jsnum::conv::to_uint32(x);
     (js_eq(f64::from(i), x)).then(|| usize::try_from(i).ok()).flatten()
+}
+
+fn same_page_fields(a: &IndexMap<(u32, u32), f64>, b: &IndexMap<(u32, u32), f64>) -> bool {
+    a.len() == b.len() && a.iter().all(|(k, v)| b.get(k).is_some_and(|w| js_eq(*v, *w)))
 }
 
 impl Engine {
@@ -1015,7 +1024,7 @@ impl Engine {
         // the page background (`w:background`): Word writes it in the PDF; white = nothing
         let bg_spec = view.background();
         let bg = bg_spec.and_then(|b| {
-            word::resolve_color(
+            word::resolve_color_with(
                 Some(word::ColorRef {
                     val: b.color.as_deref().filter(|s| !s.is_empty()),
                     theme_color: b.theme_color.as_deref().filter(|s| !s.is_empty()),
@@ -1023,6 +1032,7 @@ impl Engine {
                     theme_shade: b.theme_shade.as_deref().filter(|s| !s.is_empty()),
                 }),
                 cx.ldoc.theme, // wave 7 (B, gate-O3)
+                cx.opts.tint_rule(),
             )
         });
         let bg_fill = match bg_spec {
@@ -1425,6 +1435,7 @@ impl<'r, 'a> Call<'r, 'a> {
             && new_mark_nums.as_ref().is_none_or(|n| same_counts(n, &input.marks_num_guess))
             && new_note_refs.as_ref().is_none_or(|n| same_map(n, &input.note_ref_guess))
             && new_ranges.as_ref().is_none_or(|n| *n == input.page_ranges_guess)
+            && same_page_fields(&f.page_fields, &input.page_fields)
             && new_late.is_none()
             && new_pushed.is_empty()
             && new_late_tables.is_none()
@@ -1453,6 +1464,7 @@ impl<'r, 'a> Call<'r, 'a> {
         if let Some(r) = new_ranges {
             next.page_ranges_guess = r;
         }
+        next.page_fields.clone_from(&f.page_fields);
         if let Some(l) = new_late {
             next.late_floats = l;
         }

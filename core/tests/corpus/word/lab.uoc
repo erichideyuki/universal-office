@@ -227,7 +227,7 @@ l 94.7 = 169.33 = textoHxgfim
 l 103.22 = 151.21 = textoHxgfim
 
 === A-a9-mergefield-5en
-@ why engine: twenty-point en spaces of a MERGEFIELD result make the line higher in Word
+@ why engine: twenty-point en spaces of a MERGEFIELD result make the line higher in Word; in this file only (textrules/tr-field-en)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = A-a1-one-en-run
@@ -369,7 +369,6 @@ l 431.69 = 116.86 = refHxg
 
 === Aptos-left
 @ needs-font Aptos
-@ why engine: without w:pPrDefault Word puts 10 pt after a paragraph and 1.15 lines (looks/no-pprdefault)
 --- [Content_Types].xml < A-a1-one-en-run
 @@ 5 1
 @@ 7 1
@@ -423,7 +422,6 @@ l 266.93 = 484.58 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticesho
 l 282.53 = 284.29 = eveninghasbecome.Whenthewindturns
 
 === Arial-left
-@ why engine: without w:pPrDefault Word puts 10 pt after a paragraph and 1.15 lines (looks/no-pprdefault)
 --- [Content_Types].xml = Aptos-left
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = Aptos-left
@@ -449,7 +447,6 @@ l 257.06 = 503.34 = comebackoneafteranother,andwhoeverwaitsonthepiercountsthelam
 l 271.73 = 499.95 = voicesothatnobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
 
 === B-b1-hdr-tight-behind
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml < A-a1-one-en-run
 @@ 9 0
 <Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
@@ -598,7 +595,6 @@ o path 284.93 = 485.14 =
 o image 253.75 31.7 413.85 46.8
 
 === B-b10-tall-poly50
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -627,7 +623,6 @@ o path 84.38 67.68 285.16 68.16
 o image 253.75 31.7 413.85 71.7
 
 === B-b11-tall-poly100
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -650,7 +645,6 @@ o path = 71.76 285.16 72.24
 o path 84.38 87.62 285.16 88.1
 
 === B-b12-tall-poly50-front
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -665,7 +659,6 @@ o path 84.38 87.62 285.16 88.1
 --- !office = B-b10-tall-poly50
 
 === B-b2-hdr-tight-front
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -685,7 +678,6 @@ o path 84.38 87.62 285.16 88.1
 --- !office = B-b1-hdr-tight-behind
 
 === B-b3-hdr-square-front
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -700,7 +692,6 @@ o path 84.38 87.62 285.16 88.1
 --- !office = B-b1-hdr-tight-behind
 
 === B-b4-hdr-none-behind
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -724,7 +715,6 @@ o path 84.38 61.68 285.16 62.16
 @@ 12 1
 
 === B-b5-hdr-tight-behind-tall
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -737,7 +727,6 @@ o path 84.38 61.68 285.16 62.16
 --- !office = B-b11-tall-poly100
 
 === B-b6-hdr-tight-behind-para
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -752,7 +741,6 @@ o path 84.38 61.68 285.16 62.16
 --- !office = B-b1-hdr-tight-behind
 
 === B-b7-hdr-tight-front-tall
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -768,7 +756,6 @@ o path 84.38 61.68 285.16 62.16
 --- !office = B-b11-tall-poly100
 
 === B-b8-hdr-square-para-tall
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -787,7 +774,6 @@ o path 84.38 61.68 285.16 62.16
 o path = 71.64 285.16 72.12
 
 === B-b9-poly894
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = B-b1-hdr-tight-behind
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-b1-hdr-tight-behind
@@ -806,7 +792,6 @@ o path = 71.64 285.16 72.12
 o image 253.75 31.97 413.85 47.07
 
 === B-body-b1-hdr-tight-behind
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels < B-b1-hdr-tight-behind
@@ -951,7 +936,6 @@ o path 84.38 102.38 285.16 102.86
 o image 253.75 71.35 413.85 86.45
 
 === B-body-b10-tall-poly50
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -978,7 +962,6 @@ o path 84.38 107.3 285.16 107.78
 o image 253.75 71.35 413.85 111.35
 
 === B-body-b11-tall-poly100
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -999,7 +982,6 @@ o path = 111.38 285.16 111.86
 o path 84.38 127.34 285.16 127.82
 
 === B-body-b12-tall-poly50-front
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1012,7 +994,6 @@ o path 84.38 127.34 285.16 127.82
 --- !office = B-body-b10-tall-poly50
 
 === B-body-b2-hdr-tight-front
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1030,7 +1011,6 @@ o path 84.38 127.34 285.16 127.82
 --- !office = B-body-b1-hdr-tight-behind
 
 === B-body-b3-hdr-square-front
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1043,7 +1023,6 @@ o path 84.38 127.34 285.16 127.82
 --- !office = B-body-b1-hdr-tight-behind
 
 === B-body-b4-hdr-none-behind
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1065,7 +1044,6 @@ o path 84.38 101.3 285.16 101.78
 @@ 12 1
 
 === B-body-b5-hdr-tight-behind-tall
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1076,7 +1054,6 @@ o path 84.38 101.3 285.16 101.78
 --- !office = B-body-b11-tall-poly100
 
 === B-body-b6-hdr-tight-behind-para
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1089,7 +1066,6 @@ o path 84.38 101.3 285.16 101.78
 --- !office = B-body-b1-hdr-tight-behind
 
 === B-body-b7-hdr-tight-front-tall
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1103,7 +1079,6 @@ o path 84.38 101.3 285.16 101.78
 --- !office = B-body-b11-tall-poly100
 
 === B-body-b8-hdr-square-para-tall
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1118,7 +1093,6 @@ o path 84.38 101.3 285.16 101.78
 --- !office = B-body-b11-tall-poly100
 
 === B-body-b9-poly894
-@ why engine: without a table style the cells have no side margins in Word (the borders start 0.7 pt to the left, looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = B-body-b1-hdr-tight-behind
@@ -1228,7 +1202,6 @@ l 148.46 85.1 127.74 = NEXTHxg
 @@ 6 1
 
 === Calibri-left
-@ why engine: without w:pPrDefault Word puts 10 pt after a paragraph and 1.15 lines (looks/no-pprdefault)
 --- [Content_Types].xml = Aptos-left
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = Aptos-left
@@ -1254,7 +1227,6 @@ l 267.05 = 407.77 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
 
 === CalibriLight-left
 @ needs-font Calibri Light
-@ why engine: without w:pPrDefault Word puts 10 pt after a paragraph and 1.15 lines (looks/no-pprdefault)
 --- [Content_Types].xml = Aptos-left
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = Aptos-left
@@ -1279,7 +1251,6 @@ l 251.54 = 496.92 = backoneafteranother,andwhoeverwaitsonthepiercountsthelampsin
 l 267.05 = 404.04 = nobodynoticeshowlongtheeveninghasbecome.Whenthewindturns
 
 === Cambria-left
-@ why engine: without w:pPrDefault Word puts 10 pt after a paragraph and 1.15 lines (looks/no-pprdefault)
 --- [Content_Types].xml = Aptos-left
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = Aptos-left
@@ -1305,7 +1276,6 @@ l 260.3 = 482.82 = waitsonthepiercountsthelampsinalowvoicesothatnobodynoticeshow
 l 275.21 = 282.81 = eveninghasbecome.Whenthewindturns
 
 === D-d1-after-table
-@ why engine: without a table style the cells have no side margins in Word, 5.4 pt in ours (looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = A-a1-one-en-run
@@ -1351,7 +1321,6 @@ l 81.24 85.1 134.12 = PAGE2Hxg
 l 100.7 = 127.74 = NEXTHxg
 
 === D-d2-after-para
-@ why engine: without a table style the cells have no side margins in Word, 5.4 pt in ours (looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = A-a1-one-en-run
@@ -1374,7 +1343,6 @@ l 94.7 = 127.17 = prevpara
 l 81.24 = 134.12 = PAGE2Hxg
 
 === D-d3-after-table-text-first
-@ why engine: without a table style the cells have no side margins in Word, 5.4 pt in ours (looks/table)
 --- [Content_Types].xml = A-a1-one-en-run
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = A-a1-one-en-run
@@ -1554,7 +1522,6 @@ l 125.42 247.49 342.3 9.96 NEXTSECTIONHxg b
 l 117.14 247.49 342.3 9.96 NEXTSECTIONHxg b
 
 === TimesNewRoman-left
-@ why engine: without w:pPrDefault Word puts 10 pt after a paragraph and 1.15 lines (looks/no-pprdefault)
 --- [Content_Types].xml = Aptos-left
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = Aptos-left
@@ -1579,7 +1546,6 @@ l 242.3 = 497.86 = another,andwhoeverwaitsonthepiercountsthelampsinalowvoicesoth
 l 257.06 = 331.32 = howlongtheeveninghasbecome.Whenthewindturns
 
 === ensp
-@ why engine: the borders of a table start 0.7 pt to the left in Word and are drawn between the columns
 --- [Content_Types].xml < B-b1-hdr-tight-behind
 @@ 7 1
 @@ 9 1
@@ -2122,7 +2088,6 @@ o path 85.1 315.53 = 316.01
 o path 84.38 328.73 = 329.21
 
 === ensp2
-@ why engine: the borders of a table start 0.7 pt to the left in Word and are drawn between the columns
 --- [Content_Types].xml = ensp
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = ensp
@@ -2187,6 +2152,7 @@ o path 85.1 442.87 = 443.35
 o path 84.38 456.07 = 456.55
 
 === hdr-aptos
+@ why comparison: the 10 pt of this answer cannot be made again: Word does not open this file, and gives 12 pt for the same text in hdr-ind
 @ needs-font Aptos
 --- [Content_Types].xml < B-b1-hdr-tight-behind
 @@ 5 1
@@ -2286,6 +2252,7 @@ l 24.39 20 50.04 9.96 Interna
 l 80.19 85.05 108.51 = Body.
 
 === hdr-arial
+@ why comparison: the 10 pt of this answer cannot be made again: Word does not open this file, and gives 12 pt for the same text in hdr-ind
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = hdr-aptos
@@ -2298,7 +2265,7 @@ l 80.19 85.05 108.51 = Body.
 l 24.38 20 50.69 9.96 Interna
 
 === hdr-ind-fill
-@ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin; the text of a document without styles is 12 pt in Word, 10 in ours
+@ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = hdr-aptos
@@ -2319,7 +2286,7 @@ l 82.08 85.1 112.66 12 Body.
 o path 22.15 -0 85.05 29.15 FFFF00
 
 === hdr-ind
-@ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin; the text of a document without styles is 12 pt in Word, 10 in ours
+@ why engine: a text box without wrapping that fits its text, aligned to the left of the page: Word puts its right side on the left margin
 --- [Content_Types].xml = hdr-aptos
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = hdr-aptos
@@ -3487,7 +3454,6 @@ l 139.1 = 437.09 = Fimdetestecompalavrasvariadas:paralelepipedo,otorrinolaringol
 l 153.62 = 172.67 = microcomputador.
 
 === lab-mention
-@ why engine: the spaces between runs of a document without styles are of another size
 --- [Content_Types].xml < @[Content_Types].xml-14
 @@ 6 2
 --- _rels/.rels = @.rels-1
@@ -4736,7 +4702,6 @@ o image = 373.15 = 510.5
 o image 340.45 524.3 576.1 661.65
 
 === tblind2
-@ why engine: without a table style the cells have no side margins in Word, 5.4 pt in ours, so the lines beside the picture break elsewhere (looks/table)
 --- [Content_Types].xml = ensp
 --- _rels/.rels = A-a1-one-en-run
 --- word/_rels/document.xml.rels = tblind

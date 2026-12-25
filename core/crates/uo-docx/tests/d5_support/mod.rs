@@ -236,5 +236,5 @@ pub fn paragraph_count(doc: &Document) -> usize {
 
 /// Reads with default options (the fuzz-sized limits are in the fuzz targets).
 pub fn read_default(pkg: &Package) -> Option<Document> {
-    read_document(pkg, &ReadOptions::default()).ok()
+    read_document(pkg, &ReadOptions { ts_text: true, ..ReadOptions::default() }).ok()
 }

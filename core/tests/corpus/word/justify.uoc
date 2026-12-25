@@ -382,7 +382,6 @@ l 653.26 = 509.56 = análiseserviçoáreaexecuçãoprocessoparaqualidadeaprovaç
 l 667.9 = 436.42 = responsávelconformecomregistroúltimotécnicaseráclienteumaque.
 
 === just-times-new-roman
-@ why engine: the last line of a justified paragraph that only fits with its spaces squeezed is drawn unsqueezed, up to 7 pt past the margin
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

@@ -19,12 +19,13 @@ pub use uo_docx::word::{
 pub use uo_docx::word::{
     COND_ORDER, CellNumber, ColorRef, FieldValue, FontSlot, FormulaError, LevelCount, LevelSrc, ListItemValue, LocalDateTime, MarkKind,
     NumberMarker, NumberedItem, NumberingState, OutlineHeading, OutlineParagraph, ResolvedPPr, ResolvedParaStyle, ResolvedTableStyle,
-    RevisionRanges, RunRevision, StyleResolver, TOGGLES, TextCap, apply_tint_shade, author_color, bar_x, cascade_rpr, date_field_value,
-    direct_ppr, direct_rpr, direct_rpr_with, document_hyphenation_languages, document_outline, effective_ppr, evaluate_field_formula,
-    field_name, font_of_slot, format_formula_result, format_number, format_picture, format_word_date, has_cover_page, has_nested_field,
-    heading_text, highlight_hex, inherited_ppr, join_offset, list_item_values, merge_ppr, merge_rfonts, merge_rpr, merge_tbl_pr,
-    merge_tc_pr, merge_tr_pr, num_pages_shown, numbered_items, outline_level_of, outline_paragraphs, own, resolve_color,
-    resolve_drawing_color, resolve_ppr, revision_ranges, shading_fill, style_chain, time_clip,
+    RevisionRanges, RunRevision, StyleResolver, TOGGLES, TextCap, TintRule, apply_tint_shade, author_color, bar_x, cascade_rpr,
+    date_field_value, direct_ppr, direct_rpr, direct_rpr_with, document_hyphenation_languages, document_outline, effective_ppr,
+    evaluate_field_formula, field_name, font_of_slot, format_formula_result, format_number, format_picture, format_word_date,
+    has_cover_page, has_nested_field, heading_text, highlight_hex, inherited_ppr, join_offset, list_item_values, merge_ppr, merge_rfonts,
+    merge_rpr, merge_tbl_pr, merge_tc_pr, merge_tr_pr, num_pages_shown, numbered_items, outline_level_of, outline_paragraphs, own,
+    resolve_color, resolve_color_with, resolve_drawing_color, resolve_ppr, revision_ranges, shading_fill, shading_fill_with, style_chain,
+    time_clip, word_highlight_hex,
 };
 
 use crate::options::{Clock, LayoutLimits, RevisionMode, RevisionView, TimeZoneRule};

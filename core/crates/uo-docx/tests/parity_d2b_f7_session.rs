@@ -829,7 +829,14 @@ fn d2b_f7_session_matches_the_element() {
         let env = SharedEnv::new();
         let mut s = Session::open(
             bytes,
-            OpenOptions { sig_mode: SigMode::Ts, ts_formula_errors: true, ts_numbering: true, ts_editing: true, ..OpenOptions::default() },
+            OpenOptions {
+                sig_mode: SigMode::Ts,
+                ts_formula_errors: true,
+                ts_numbering: true,
+                ts_editing: true,
+                ts_text: true,
+                ..OpenOptions::default()
+            },
             Box::new(env.clone()),
         )
         .unwrap();

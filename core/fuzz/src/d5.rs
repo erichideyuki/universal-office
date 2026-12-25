@@ -120,7 +120,7 @@ pub fn export_docx(data: &[u8]) {
     };
     let limits = limits_for(sel >> 1);
     let Ok(pkg) = Package::open(file, &DOCX_PACKAGE_LIMITS, &OpenOptions::default()) else { return };
-    let opts = ReadOptions { sources: false, limits: limits.clone() };
+    let opts = ReadOptions { sources: false, limits: limits.clone(), ..ReadOptions::default() };
     let doc = match read_document(&pkg, &opts) {
         Ok(d) => d,
         Err(e) => {
@@ -190,7 +190,7 @@ pub fn compare_docx(data: &[u8]) {
     let fb = if fb.is_empty() { fa } else { fb };
     let read = |bytes: &[u8]| {
         let pkg = Package::open(bytes, &DOCX_PACKAGE_LIMITS, &OpenOptions::default()).ok()?;
-        read_document(&pkg, &ReadOptions { sources: false, limits: DOCX_READ_LIMITS }).ok()
+        read_document(&pkg, &ReadOptions { sources: false, limits: DOCX_READ_LIMITS, ..ReadOptions::default() }).ok()
     };
     let (Some(a), Some(b)) = (read(fa), read(fb)) else { return };
     let limits = match (sel >> 2) & 3 {

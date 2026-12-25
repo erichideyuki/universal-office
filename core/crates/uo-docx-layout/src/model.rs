@@ -13,7 +13,7 @@ pub use uo_docx::model::formatting::Settings;
 pub use uo_docx::model::props::{BorderSpec, PBdr, RFonts, RPr, ShadingSpec, TextShadow};
 pub use uo_docx::model::run::{DrawingShape, InlineImage, Ptab};
 pub use uo_docx::model::section::PageBorders;
-pub use uo_docx::word::resolve::{ColorRef, FontSlot, font_of_slot, resolve_color, shading_fill};
+pub use uo_docx::word::resolve::{ColorRef, FontSlot, font_of_slot, resolve_color, resolve_color_with, shading_fill, shading_fill_with};
 // F1 (fonts): the font table the face resolver reads and the embedded fonts of `withEmbeddedFonts`
 pub use uo_docx::js::JsRecord;
 pub use uo_docx::model::formatting::FontInfo;

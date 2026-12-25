@@ -177,7 +177,7 @@ fn docx_to_odt(replay: &mut Replay<'_>, key: &str, pkg: &Package) {
         Some(r) => replay.accept(key, facet, value, r),
         None => replay.check(key, facet, value),
     };
-    let doc = match read_document(pkg, &ReadOptions::default()) {
+    let doc = match read_document(pkg, &ReadOptions { ts_text: true, ..ReadOptions::default() }) {
         Ok(d) => d,
         Err(_) => {
             put(replay, &k, "rderr", "err");

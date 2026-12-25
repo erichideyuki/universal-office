@@ -156,7 +156,7 @@ pub fn read_nested(levels: usize, how: NestedRead) -> Option<(Vec<Paragraph>, Me
         &uo_opc::Limits::DEFAULT,
         &uo_opc::package::OpenOptions::default(),
     );
-    let opts = ReadOptions { sources: how.sources, limits: DocxLimits::DEFAULT };
+    let opts = ReadOptions { sources: how.sources, limits: DocxLimits::DEFAULT, ..ReadOptions::default() };
     let mut ctx = ReadCtx::new(&pkg, &opts);
     let part = if how.sources { ctx.source_part("word/document.xml", &d) } else { None };
     let mut paras: Vec<Paragraph> = Vec::new();

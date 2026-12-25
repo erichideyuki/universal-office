@@ -4709,7 +4709,6 @@ l 165.14 = = = microscopic
 l 177.86 = = = microscopic
 
 === hw-en-04
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -5869,7 +5868,6 @@ l 671.26 = 88.74 = antisemitism
 l 683.86 = = = antisemitism
 
 === hw-en-05
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -9404,7 +9402,6 @@ l 139.94 = = = tribulation
 l 152.54 = = = tribulation
 
 === hw-en-08
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -10577,7 +10574,6 @@ l 785.02 = 92.57 = backstopping
 l 797.76 = = = backstopping
 
 === hw-en-09
-@ why engine: some words are divided at another point than by Word's own patterns
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

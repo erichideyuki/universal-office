@@ -622,6 +622,7 @@ fn d2b_f10_session_matches_the_element() {
             ts_stale_parts: true,
             ts_formula_errors: true,
             ts_numbering: true,
+            ts_text: true,
             ts_editing: true,
             ..OpenOptions::default()
         };

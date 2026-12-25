@@ -83,6 +83,10 @@ pub struct ReadOptions {
     /// keep the XML sources for the lossless save (`{ sources: true }`, the editor)
     pub sources: bool,
     pub limits: DocxLimits,
+    /// the frozen TS's reading of the text and of missing defaults: the spaces at the ends of a `w:t` without
+    /// `xml:space="preserve"` kept, `w:bdo`/`w:dir` dropped, no defaults without `w:docDefaults`. `false`: Word's
+    /// (record uo-docx.md, "Text and defaults as Word reads them"). For the strict replays of TS captures.
+    pub ts_text: bool,
 }
 
 /// Reads a docx package into a [`Document`] (A5): the TS `readFullDocument(pkg, { sources })`

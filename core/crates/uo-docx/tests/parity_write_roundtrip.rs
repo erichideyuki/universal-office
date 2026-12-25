@@ -124,7 +124,7 @@ fn round_trip_pkg(
 ) -> Result<Vec<(String, String)>, DocxError> {
     let limits = uo_opc::Limits::DEFAULT;
     let options = OpenOptions::default();
-    let mut doc = read_document(&pkg, &ReadOptions { sources, ..ReadOptions::default() })?;
+    let mut doc = read_document(&pkg, &ReadOptions { sources, ts_text: true, ..ReadOptions::default() })?;
     let mut state = install(&mut doc, mode);
     save(&mut pkg, &doc, &mut state, dirty)?;
     let saved = pkg.save(&uo_opc::package::SaveOptions::default())?;

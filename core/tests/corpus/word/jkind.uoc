@@ -4195,7 +4195,6 @@ l 473.35 = 412.61 = "palavrasegundalinhacontinua
 l 498.67 = 412.61 = "palavrasegundalinhacontinua
 
 === jk-arial-hyph
-@ why engine: a hyphenated line of a justified paragraph ends up to 5 pt before the margin in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -11098,7 +11097,6 @@ l 524.47 = 417.09 = "palavrasegundalinhacontinua
 l 551.35 = 417.09 = "palavrasegundalinhacontinua
 
 === jk-calibri-hyph
-@ why engine: a hyphenated line of a justified paragraph ends up to 5 pt before the margin in Word
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

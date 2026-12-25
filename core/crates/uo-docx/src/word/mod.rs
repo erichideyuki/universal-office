@@ -54,9 +54,9 @@ pub use outline::{
 };
 pub use refs::{cell_at_grid, paragraph_at_path};
 pub use resolve::{
-    COND_ORDER, ColorRef, FontSlot, ResolvedParaStyle, ResolvedTableStyle, StyleResolver, TOGGLES, apply_tint_shade, cascade_rpr,
+    COND_ORDER, ColorRef, FontSlot, ResolvedParaStyle, ResolvedTableStyle, StyleResolver, TOGGLES, TintRule, apply_tint_shade, cascade_rpr,
     font_of_slot, highlight_hex, merge_ppr, merge_rfonts, merge_rpr, merge_tbl_pr, merge_tc_pr, merge_tr_pr, own, resolve_color,
-    resolve_drawing_color, shading_fill, style_chain,
+    resolve_color_with, resolve_drawing_color, shading_fill, shading_fill_with, style_chain, ts_apply_tint_shade, word_highlight_hex,
 };
 pub use revisions::{
     AUTHOR_PALETTE, BAR_COLOR, BAR_WIDTH, MOVE_COLOR, MarkKind, RevisionDisplay, RevisionMode, RevisionRanges, RunRevision,

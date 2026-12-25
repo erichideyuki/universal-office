@@ -156,7 +156,7 @@ fn paragraph_facets(doc: &Document, index: usize) -> Result<Facets, DocxError> {
 /// A whole-document round trip in one of the capture's variants.
 fn document_facets(input: Package, mut pkg: Package, variant: &str) -> Result<Facets, DocxError> {
     let sources = variant != "gen";
-    let mut doc = read_document(&pkg, &ReadOptions { sources, ..ReadOptions::default() })?;
+    let mut doc = read_document(&pkg, &ReadOptions { sources, ts_text: true, ..ReadOptions::default() })?;
     let mut state = install(&mut doc, SigMode::Canonical);
     if sources {
         for pi in 0..doc.body.paras.len() {
@@ -238,7 +238,7 @@ fn run(shard: u32, shards: u32) {
         let Some(keys) = by_doc.remove(&rel) else { continue };
         let bytes = std::fs::read(&file).unwrap();
         let doc = Package::open(&bytes, &limits, &options)
-            .map(|p| read_document(&p, &ReadOptions { sources: false, ..ReadOptions::default() }))
+            .map(|p| read_document(&p, &ReadOptions { sources: false, ts_text: true, ..ReadOptions::default() }))
             .ok()
             .and_then(Result::ok);
         for key in keys {

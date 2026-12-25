@@ -824,7 +824,7 @@ impl Session {
     pub(crate) fn read_hf_part_story(&mut self, path: &str, xml: &str) -> Result<Option<Story>, CommandError> {
         use crate::read::ctx::ReadCtx;
         let limits = crate::limits::DocxLimits::default();
-        let opts = crate::read::ReadOptions { sources: false, limits };
+        let opts = crate::read::ReadOptions { sources: false, limits, ..Default::default() };
         let old_next = self.doc.sources.as_deref().map_or(0, |s| s.next);
         let story = {
             let doc: &mut Document = &mut self.doc;
@@ -851,7 +851,7 @@ impl Session {
     pub(crate) fn read_part_story_no_sources(&mut self, path: &str, xml: &str) -> Result<Option<Story>, CommandError> {
         use crate::read::ctx::ReadCtx;
         let limits = crate::limits::DocxLimits::default();
-        let opts = crate::read::ReadOptions { sources: false, limits };
+        let opts = crate::read::ReadOptions { sources: false, limits, ..Default::default() };
         let doc: &mut Document = &mut self.doc;
         let mut ctx = ReadCtx::new(&self.pkg, &opts);
         ctx.ids = std::mem::take(&mut doc.ids);

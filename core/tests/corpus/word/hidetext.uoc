@@ -236,7 +236,6 @@ l 111.98 85.1 159.38 = ⚠SimboloHxg
 l 126.62 = 232.99 = LetrasABCnafonteemojiHxg
 
 === ff-dropdown
-@ why engine: a form drop-down without a result shows five en spaces of a gap in Word, nothing in ours
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

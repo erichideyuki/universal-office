@@ -769,6 +769,8 @@ fn map_prepared(p: &mut PreparedPara, f: &mut impl FnMut(RunKey) -> Option<RunKe
             outline: _,
             fx,
             fx_key: _,
+            hollow: _,
+            legacy: _,
         } = s;
         if fx.is_some() {
             return false;

@@ -90,7 +90,7 @@ fn package() -> Package {
 fn read_part(text: &str, sources: bool, limits: &DocxLimits) -> usize {
     let Ok(d) = parse(text.to_owned(), if sources { &DOCX_POS } else { &DOCX }) else { return 0 };
     let pkg = package();
-    let opts = ReadOptions { sources, limits: limits.clone() };
+    let opts = ReadOptions { sources, limits: limits.clone(), ..ReadOptions::default() };
     let mut ctx = ReadCtx::new(&pkg, &opts);
     let part = if sources { ctx.source_part("word/document.xml", &d) } else { None };
     let mut paras: Vec<Paragraph> = Vec::new();

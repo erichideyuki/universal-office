@@ -677,6 +677,8 @@ fn charset_base(fam: &str, lower: &str) -> Option<String> {
         }
     }
     match lower {
+        // (measured: these two of Segoe UI, not its Cyr and Greek, and none of Calibri, Tahoma and Verdana)
+        "segoe ui baltic" | "segoe ui ce" => return Some("Segoe UI".to_owned()),
         "arabic transparent" | "arabic transparent bold" => return Some("Arial".to_owned()),
         "tahoma armenian" => return Some("Tahoma".to_owned()),
         _ => {}
@@ -716,8 +718,11 @@ fn spaced(s: &str) -> String {
 /// takes the SHORTEST installed family whose name (spaces removed) the name starts with, followed only by style tokens
 /// (measured: "ArialNarrow", "ArialNarrowBold" and "ArialNarrow-Bold" → Arial, "TimesNewRoman" and "CourierNewPSMT" →
 /// their family, "SegoeUISemibold" → Segoe UI). Each candidate is asked in turn; the provider says which exists.
-/// (Not explained: "CalibriLight" stays unresolved in Word — kept open in the tests, not special-cased.)
+/// "CalibriLight" is a missing font for Word (measured, `wc-fonts_sys/c5x-calibrilight`; no reason known).
 fn camel_candidates(name: &str) -> Vec<String> {
+    if name.eq_ignore_ascii_case("CalibriLight") {
+        return Vec::new();
+    }
     let head = name.split(['-', ',']).next().unwrap_or(name);
     if head.is_empty()
         || head.contains(' ')

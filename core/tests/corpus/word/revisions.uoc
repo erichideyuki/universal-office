@@ -439,7 +439,6 @@ l 245.66 = 222.36 = AntesYdepoissubstituicao.
 
 === mk-marks
 @ revisions all
-@ why engine: the strike and the underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word, whatever the font
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -476,7 +475,6 @@ o path = 134.06 = 159.38
 
 === mk-move
 @ revisions all
-@ why engine: the strike and the underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word, whatever the font
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -505,7 +503,6 @@ o path 48.96 70.8 49.68 96.14
 
 === mk-table
 @ revisions all
-@ why engine: the strike and the underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word, whatever the font
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -552,7 +549,6 @@ o path 48.96 84.02 49.68 147.74
 
 === mk-text
 @ revisions all
-@ why engine: the strike and the underline of a tracked change are 0.6 pt thick and 0.5 pt lower in Word, whatever the font
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

@@ -108,7 +108,7 @@ pub fn read_docx(data: &[u8]) {
     };
     let limits = DocxLimits { max_nesting: if sel & 2 == 2 { 3 } else { 64 }, ..DOCX_READ_LIMITS };
     let Ok(pkg) = Package::open(file, &DOCX_PACKAGE_LIMITS, &OpenOptions::default()) else { return };
-    let opts = ReadOptions { sources: sel & 1 == 1, limits: limits.clone() };
+    let opts = ReadOptions { sources: sel & 1 == 1, limits: limits.clone(), ..ReadOptions::default() };
     match read_document(&pkg, &opts) {
         Ok(doc) => {
             let shape = shape_of(&doc.body, limits.max_nesting);

@@ -377,7 +377,14 @@ fn d2b_f6_session_matches_the_element() {
         let bytes = std::fs::read(uo_testkit::fixtures::path(&root, rel)).unwrap();
         let mut s = Session::open(
             bytes,
-            OpenOptions { sig_mode: SigMode::Ts, ts_formula_errors: true, ts_numbering: true, ts_editing: true, ..OpenOptions::default() },
+            OpenOptions {
+                sig_mode: SigMode::Ts,
+                ts_formula_errors: true,
+                ts_numbering: true,
+                ts_editing: true,
+                ts_text: true,
+                ..OpenOptions::default()
+            },
             Box::new(FixedEnv::default()),
         )
         .unwrap();

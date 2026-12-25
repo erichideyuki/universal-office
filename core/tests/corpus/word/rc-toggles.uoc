@@ -106,7 +106,6 @@ l 148.82 = 154.46 = DoisestilosFIM
 l 171.26 = 142.72 = Fimdoteste.
 
 === tg-dstrike
-@ why engine: the strikeout hangs from yStrikeoutPosition in Word; ours stands on it, 0.7 pt higher
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -141,7 +140,6 @@ o path 85.1 146.78 152.78 147.5
 o path = 145.34 = 146.06
 
 === tg-emboss
-@ why engine: emboss is not drawn (Word: the text in 999999 over black copies, which the extraction leaves out)
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -190,7 +188,6 @@ l 148.82 = 152.17 = Doisestilosfim 11,i
 l 171.26 = 142.72 = Fimdoteste.
 
 === tg-imprint
-@ why engine: imprint is not drawn (Word: the text in 999999 over black copies, which the extraction leaves out)
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -208,7 +205,6 @@ l 171.26 = 142.72 = Fimdoteste.
 --- !office = tg-emboss
 
 === tg-outline
-@ why engine: w:outline is drawn as plain text (Word draws the outlines of the glyphs)
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -335,7 +331,6 @@ l 148.82 = 151.54 = DoisestilosFIM
 l 171.26 = 142.72 = Fimdoteste.
 
 === tg-strike
-@ why engine: the strikeout hangs from yStrikeoutPosition in Word; ours stands on it, 0.7 pt higher
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
@@ -359,7 +354,6 @@ o path 120.98 123.5 192.4 124.22
 o path 138.26 146.06 152.78 146.78
 
 === tg-vanish
-@ why engine: w:vanish in both the paragraph and the character style is a toggle, so the text is seen
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

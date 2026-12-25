@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === cbl-l240-s0
-@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -70,7 +69,6 @@ l 105.74 = 134.83 11.04 DepoisHxg
 o path 184.1 84.62 194.32 94.82 /000000
 
 === cbl-l240-s22
-@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -86,7 +84,6 @@ l 108.14 = 134.83 11.04 DepoisHxg
 o path 184.1 84.62 196.72 97.22 /000000
 
 === cbl-l240-s36
-@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -104,7 +101,6 @@ l 116.66 = 134.83 11.04 DepoisHxg
 o path 184.1 84.62 205.24 105.74 /000000
 
 === cbl-l360-s0
-@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -120,7 +116,6 @@ l 111.26 = 134.83 11.04 DepoisHxg
 o path 184.1 84.5 194.32 94.7 /000000
 
 === cbl-l360-s22
-@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -134,7 +129,6 @@ o path 184.1 84.5 194.32 94.7 /000000
 l 114.86 = 134.83 11.04 DepoisHxg
 
 === cbl-l360-s36
-@ why engine: the box of a check box field is 0.6 to 1.9 pt smaller than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

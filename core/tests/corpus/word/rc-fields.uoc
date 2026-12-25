@@ -132,7 +132,6 @@ l 124.82 = 353.01 = ondedoismeninoscontamasavesquevoltam.palavrafinal
 l 147.26 = 142.72 = Fimdoteste.
 
 === fl-simple
-@ why engine: a PAGE field after a page break in its paragraph gives the page the paragraph starts on
 --- [Content_Types].xml = @[Content_Types].xml-9
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12

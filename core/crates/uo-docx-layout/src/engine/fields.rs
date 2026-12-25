@@ -226,11 +226,15 @@ impl Engine {
                 Some(self.ctx.note_mark_of(crate::context::NoteKindFlow::Endnote, id).map(Into::into).unwrap_or_default())
             }
             "REF" => self.ref_value(cx, instr.unwrap_or(&[]), block, at)?.map(|t| self.text_switches(&t, &sw, &lang)),
+            super::field_refs::REF_RUNS => self.ref_runs(cx, instr.unwrap_or(&[]))?,
             "NOTEREF" => self.note_ref_value(cx, instr.unwrap_or(&[]), block, at)?,
             "STYLEREF" => self.style_ref_at(cx, instr.unwrap_or(&[]), block, ps)?.map(|t| self.text_switches(&t, &sw, &lang)),
             "PAGE" => {
                 let p = self.ps(ps)?;
                 let (number, gi) = (p.page.number, p.geom);
+                // (the page of the field's line, when the paragraph went over the page before it)
+                let key = block.and_then(|b| u32::try_from(b).ok()).zip(at.map(uo_jsnum::conv::to_uint32));
+                let number = number + key.and_then(|k| cx.input.page_fields.get(&k)).copied().unwrap_or(0.0);
                 let g = self.geom(gi)?;
                 let fmt = g.pg_fmt.clone().unwrap_or_else(|| "decimal".into());
                 let chap_style = g.chap.clone();

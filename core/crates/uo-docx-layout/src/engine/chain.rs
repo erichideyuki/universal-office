@@ -159,7 +159,16 @@ fn slice_paragraph_from(
         pos += len;
     }
     // `{ ...p, runs }`: the copy keeps `p`'s fields (and its `REV_JOINS`); `CONTINUATION.add(out)`
-    Ok(RtPara { base, ppr: None, props: None, runs: out, rev_joins: rev_joins.to_vec(), first_from: cut, continuation: true })
+    Ok(RtPara {
+        base,
+        ppr: None,
+        props: None,
+        runs: out,
+        rev_joins: rev_joins.to_vec(),
+        first_from: cut,
+        continuation: true,
+        run_styles: Vec::new(),
+    })
 }
 
 /// `remapLines(lines, map, cont, rows)` (chain.ts:86): the refs and offsets of the rest's lines

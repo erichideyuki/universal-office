@@ -884,7 +884,7 @@ l 123.86 = 208.44 = jumpsoverthelazydog.
 l 136.94 = 126.93 11.04 AfterHxg
 
 === c2x-segoe_ui_baltic
-@ why engine: "Segoe UI Baltic" and "Segoe UI CE" are Segoe UI in Word, no known font in ours
+@ why font: ours takes Segoe UI too, as Word, but no open font has its widths; equal with UO_CONF_INSTALLED=1
 --- word/fontTable.xml < c2x-calibri_ce
 @@ 15 2
 <w:font w:name="Segoe UI Baltic">
@@ -966,7 +966,7 @@ l 142.58 = 126.93 11.04 AfterHxg
 --- !office = c2x-calibri_ce
 
 === c2y-segoe_ui_baltic-notable
-@ why engine: "Segoe UI Baltic" and "Segoe UI CE" are Segoe UI in Word, no known font in ours
+@ why font: ours takes Segoe UI too, as Word, but no open font has its widths; equal with UO_CONF_INSTALLED=1
 --- word/fontTable.xml = @fontTable.xml-1
 --- [Content_Types].xml = @[Content_Types].xml-5
 --- _rels/.rels = @.rels-1
@@ -977,7 +977,7 @@ l 142.58 = 126.93 11.04 AfterHxg
 --- !office = c2x-segoe_ui_baltic
 
 === c2y-segoe_ui_ce
-@ why engine: "Segoe UI Baltic" and "Segoe UI CE" are Segoe UI in Word, no known font in ours
+@ why font: ours takes Segoe UI too, as Word, but no open font has its widths; equal with UO_CONF_INSTALLED=1
 --- word/fontTable.xml < c2x-calibri_ce
 @@ 15 1
 <w:font w:name="Segoe UI CE">
@@ -1634,7 +1634,6 @@ l 124.94 = 127.02 = lazydog. i
 l 138.62 = 126.93 11.04 AfterHxg
 
 === c5x-calibrilight
-@ why engine: "CalibriLight" (without a space) is Calibri Light in Word, no known font in ours
 --- word/fontTable.xml = @fontTable.xml-1
 --- [Content_Types].xml = @[Content_Types].xml-5
 --- _rels/.rels = @.rels-1

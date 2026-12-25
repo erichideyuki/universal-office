@@ -177,7 +177,14 @@ fn d2b_f3_session_matches_the_element() {
         let sig_mode = if std::env::var("UO_D2A_SIG").is_ok_and(|v| v == "canon") { SigMode::Canonical } else { SigMode::Ts };
         let mut s = Session::open(
             bytes,
-            OpenOptions { sig_mode, ts_formula_errors: true, ts_numbering: true, ts_editing: true, ..OpenOptions::default() },
+            OpenOptions {
+                sig_mode,
+                ts_formula_errors: true,
+                ts_numbering: true,
+                ts_editing: true,
+                ts_text: true,
+                ..OpenOptions::default()
+            },
             Box::new(FixedEnv::default()),
         )
         .unwrap();

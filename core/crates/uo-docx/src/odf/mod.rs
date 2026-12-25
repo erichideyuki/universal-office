@@ -51,5 +51,5 @@ pub fn read_odt(bytes: &[u8], limits: &DocxLimits) -> Result<Document, DocxError
 /// # Errors
 /// As [`read_odt`], but for the zip.
 pub fn read_package(pkg: &Package, limits: &DocxLimits) -> Result<Document, DocxError> {
-    read_document(&odt_to_docx(pkg, limits)?, &ReadOptions { sources: false, limits: limits.clone() })
+    read_document(&odt_to_docx(pkg, limits)?, &ReadOptions { sources: false, limits: limits.clone(), ..ReadOptions::default() })
 }
