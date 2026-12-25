@@ -4,6 +4,26 @@ Changes per version of the published UniversalOffice packages (npm
 `@universal-office/*` and NuGet `UniversalOffice.*`). How to publish:
 `docs/publishing.md`.
 
+## Unreleased
+
+About 5,900 documents, with the answers of Word, Excel and PowerPoint kept as text, are now compared with Office on every
+change (`cargo conformance`, `core/tests/corpus/README.md`). The differences they showed, closed in this version:
+
+- **Write**: line heights, justification, tabs, character formatting, borders, merged cells that go on over pages, nested and
+  floating tables, footnotes, and shapes, text boxes and WordArt read from VML and DrawingML as Word lays them out and draws
+  them.
+- **Sheet**: printed pages as Excel prints them (page scaling, wrapping, borders, overflow, headers, charts); formulas shown and
+  saved as Excel writes them (`@`, structured references, chains of ranges); the COUP* functions near the start of the calendar;
+  Fill Down and Fill Right leave the cells of an array alone.
+- **Slides**: text (line pitch, autofit, columns, tabs, hanging punctuation, stacked and vertical text), colours, gradients,
+  compound and dashed lines, table borders, charts (axis steps, labels, markers, pies), and the playback of effects and
+  transitions as PowerPoint; `.ppt` pictures of text and groups.
+- **Conversions**: `.odt` keeps page sizes, headers and the place of comments; HTML has no tracked deletions of nested tables;
+  spaces around deleted words as Word has them.
+- **Robustness**: hostile `.docx`, `.odt`, `.xlsx`, `.xls` and `.pptx` files that asked for gigabytes or minutes are bounded.
+
+What still differs is listed in `core/docs/conformance-gaps.md`.
+
 ## 0.11.0 — 2026-12-14
 
 All npm and NuGet packages ship as 0.11.0 (the products depend on `@universal-office/fonts` 0.11.0 and name
