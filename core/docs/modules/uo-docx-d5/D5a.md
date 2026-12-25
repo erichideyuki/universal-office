@@ -439,4 +439,5 @@ unchanged (the parity replay above still passes). Record: `core/docs/modules/uo-
 - a list that starts at a deeper level than a later item goes on in HTML (the TS dropped the rest), and an item between two levels has
   a list of its own;
 - a table inside a cell is an HTML table in the Markdown cell;
-- the characters of a note are escaped once in HTML.
+- the characters of a note are escaped once in HTML;
+- what was deleted in a table inside a cell is not in the HTML (the TS showed it).

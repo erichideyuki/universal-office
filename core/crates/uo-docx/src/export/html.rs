@@ -4,9 +4,9 @@
 //! end (see [`crate::u16buf`]).
 //!
 //! Faithful to the TS, quirks included: `HIGHLIGHTS[name]` of an `Object.prototype` name gives the function's source text; the
-//! cells of a table are finalized (top-level paragraphs only) and its nested tables are not. What the TS lost is kept, but for
+//! cells of a table are finalized (top-level paragraphs only). What the TS lost is kept, but for
 //! [`HtmlOptions::ts_losses`]: the text of text boxes, the items of a list after the first one shallower than its start, and
-//! the characters of a note, which it escaped twice.
+//! the characters of a note, which it escaped twice; and what was deleted in a table inside a cell is not in the text.
 
 use std::borrow::Cow;
 
@@ -410,7 +410,7 @@ fn para_html(p: &Paragraph, ctx: &mut Ctx<'_, '_>) -> U16Buf {
 }
 
 /// `tableHtml`: `finalize` is true for the tables of the body (their cells' paragraphs are in the
-/// final view) and false for the tables nested in a cell (`cell.tables` is not finalized).
+/// final view) and, with [`HtmlOptions::ts_losses`], false for the tables nested in a cell (the TS showed their deleted text).
 fn table_html(t: &Table, ctx: &mut Ctx<'_, '_>, finalize: bool, depth: usize) -> U16Buf {
     let mut html = U16Buf::new();
     html.push_str("<table>");
@@ -443,7 +443,7 @@ fn table_html(t: &Table, ctx: &mut Ctx<'_, '_>, finalize: bool, depth: usize) ->
                 }
             }
             for a in cell.content.tables.iter() {
-                let h = table_html(&a.table, ctx, false, depth + 1);
+                let h = table_html(&a.table, ctx, !ctx.ts_losses, depth + 1);
                 inner.push_buf(&h);
             }
             html.push_str(&format!("<td{span}{style}>"));
