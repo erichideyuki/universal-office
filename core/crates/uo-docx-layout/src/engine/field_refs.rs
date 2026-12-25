@@ -288,7 +288,9 @@ impl RefPiece {
     pub(crate) fn decode(units: &[u16]) -> Vec<RefPiece> {
         let word = |c: &[u16], i: usize| (u32::from(c.get(i).copied().unwrap_or(0)) << 16) | u32::from(c.get(i + 1).copied().unwrap_or(0));
         units
-            .chunks_exact(REF_PIECE_UNITS)
+            .as_chunks::<REF_PIECE_UNITS>()
+            .0
+            .iter()
             .map(|c| RefPiece {
                 len: word(c, 0) as usize,
                 source: (word(c, 2) != u32::MAX).then(|| (LParaId(word(c, 2)), word(c, 4) as usize)),
