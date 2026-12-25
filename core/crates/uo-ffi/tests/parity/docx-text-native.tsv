@@ -55,11 +55,11 @@ core/tests/fixtures/docx/doc/formas.doc	md-omit-title	363:6447e3dafeecd853b0deec
 core/tests/fixtures/docx/doc/formas.doc	html-data	1834:73aa9ad973d9f68528720a0f6bb967a923e675871cac4a828a26ce72ba5bed53
 core/tests/fixtures/docx/doc/formas.doc	html-omit-title	1832:cab4f93bb770d1673bdbbc4ad513f26d1924b068620987a0bbacf7fc50d3fc19
 core/tests/fixtures/docx/doc/formas.doc	html-fragment	376:16b07fbca1bd8440ceddcc7ee7d60cb051d38c0868cfd762e35f447f35d78fe6
-core/tests/fixtures/docx/doc/formas.word.docx	md-data	349:4542e345cd14266ee98fa9ff7317af7df220032bfe533808c833456b8d846ea5
-core/tests/fixtures/docx/doc/formas.word.docx	md-omit-title	360:c206a967572abb7646e9a13cbbf081d94d31c7c1ae774f14a4837cdd44c04308
-core/tests/fixtures/docx/doc/formas.word.docx	html-data	1831:18a795c10eae2fc555446d331ab432b98157d8784c2fa0b22f5d049b945f0eba
-core/tests/fixtures/docx/doc/formas.word.docx	html-omit-title	1829:b4a4346b85423a1d7785307b24192a3b00ce14ada55118df499532ebc760109e
-core/tests/fixtures/docx/doc/formas.word.docx	html-fragment	373:2612481592193b1f36c397d3ca8f149b5133ddeef058627f5b53d684862ed4c4
+core/tests/fixtures/docx/doc/formas.word.docx	md-data	352:197b1b3e5371e6634b7208dcb35d0f5012d39b878be0ed7bc545c4d1f25a95c0
+core/tests/fixtures/docx/doc/formas.word.docx	md-omit-title	363:6447e3dafeecd853b0deecbdb530b3e69821f54f22dd1b8677b750f1f97012a4
+core/tests/fixtures/docx/doc/formas.word.docx	html-data	1834:73aa9ad973d9f68528720a0f6bb967a923e675871cac4a828a26ce72ba5bed53
+core/tests/fixtures/docx/doc/formas.word.docx	html-omit-title	1832:cab4f93bb770d1673bdbbc4ad513f26d1924b068620987a0bbacf7fc50d3fc19
+core/tests/fixtures/docx/doc/formas.word.docx	html-fragment	376:16b07fbca1bd8440ceddcc7ee7d60cb051d38c0868cfd762e35f447f35d78fe6
 core/tests/fixtures/docx/doc/imagens.doc	doc	6035:cc63ff9a095fe2b5ec108d812844ff36c3ea02c75b6f56861e5f77ca214e4977
 core/tests/fixtures/docx/doc/imagens.doc	doc-noprops	5691:9672bc1a4532ce9b17add4d9f23733a734f7c471a4a558d3d9561b73b8185835
 core/tests/fixtures/docx/doc/imagens.doc	md-data	1943:df8eb8d4059ce7089833e0da06f8f24df4dc779adff6fd902ee33170b6120962
