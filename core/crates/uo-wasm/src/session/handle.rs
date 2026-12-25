@@ -377,6 +377,8 @@ fn open_options(m: w::SessionOpen) -> Result<(OpenOptions, LocalNow, u32), Strin
         history,
         session_id: m.session_id.unwrap_or_else(|| NEXT_SESSION.fetch_add(1, Ordering::Relaxed)),
         lang: m.lang.map(String::from_wire).transpose().map_err(e)?.map(String::into_boxed_str),
+        #[cfg(all(feature = "session-selftest", not(test)))]
+        ts_text: super::selftest::ts_text_at_open(),
         ..OpenOptions::default()
     };
     Ok((o, now, m.seed))
