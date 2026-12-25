@@ -4232,6 +4232,20 @@ From the conformance corpus (`core/tests/corpus/word`), Word 365 16.0; where a d
 Not done: the form of the wavy borders (gaps-other); a box around characters between two different ones
 (run-border); in mode 12 a table beside the text box of its own cell (w7c-txbxcell/lc-cell-lic0-c12).
 
+### Vertical merges cut by pages
+
+The rules of `vmsplit` (the body) now hold in every table; what follows from them in cases the corpus lacks is by analogy, not
+measured. Tests: `tests/table_pages.rs` (240 generated tables: every cell's text once, on its own shading, inside the page body).
+
+- **Floating tables**: the background of a merge is a band on each page (`PageFills`); it was painted whole on the first page. The
+  columns of a page are places of their own.
+- **A merged text longer than what is left of the page** goes on from page to page: the last row of the merge is cut under its own
+  cells (`split_blank`) while the rest of the text gets shorter; before, the text ran past the foot of the page. `MergeRests`
+  keeps what is left, so a long merge is not cut from its beginning on every page.
+- **Nested merges at a cut** (`table/nested.rs`): `CellContent.merges` names the merges of a nested table's rows, with their
+  background and text; when the cell is cut they are divided as in the body.
+- With cell spacing the row that ends the merge keeps the spacing, the borders and the frame free under the text (`spaced_foot`).
+
 ## WordCraft study — fields
 
 Fields, lists, font names and the English hyphenation data (plan `core/target/wordcraft-study/PLAN-fields.md`, verdicts

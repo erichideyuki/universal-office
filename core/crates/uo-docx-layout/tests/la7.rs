@@ -133,6 +133,7 @@ fn generated(paragraphs: usize) -> Vec<Fixture> {
             bytes: common::docgen::big_doc_pages(paragraphs, true),
             provider: open_fonts(),
         },
+        Fixture { stem: format!("tables{}", paragraphs / 20), bytes: common::docgen::tables_doc(paragraphs / 20), provider: open_fonts() },
     ]
 }
 

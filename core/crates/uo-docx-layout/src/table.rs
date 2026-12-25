@@ -18,7 +18,10 @@
 
 mod borders;
 mod layout;
+mod nested;
 mod widths;
+
+pub use nested::{NestFill, NestMerge, NestText};
 
 use std::sync::Arc;
 
@@ -75,6 +78,8 @@ pub struct CellContent {
     pub nest: Option<Vec<NestRow>>,
     pub align_h: OptF64,
     pub shape: bool,
+    /// the vertical merges of the rows of `nest` (none with `ts_table_borders`)
+    pub merges: Option<Vec<NestMerge>>,
 }
 
 /// `NestRow` (table.ts:38): a nested table row inside a cell content.
@@ -140,6 +145,7 @@ pub struct MergeText {
 pub struct MergeFill {
     pub item: ObjId,
     pub end: u32,
+    pub col: f64,
 }
 
 /// `cells` entry of a row: a cell's box (x absolute, height = the row's), or one of a nested
@@ -169,6 +175,11 @@ impl RowSplit {
     /// fits (the whole row goes down).
     pub fn split(&self, cx: &mut Cx<'_, '_>, avail: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
         layout::split_row(cx, self, avail, false)
+    }
+
+    /// The row cut at `avail`, under its contents, which all end above it: a merged text goes on.
+    pub(crate) fn split_blank(&self, cx: &mut Cx<'_, '_>, avail: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
+        layout::split_blank(cx, self, avail)
     }
 
     /// [`RowSplit::split`] that also keeps the cells' keepLines paragraphs whole when `keep` (wave 7c, W: the row is
@@ -405,6 +416,9 @@ fn split_content_at(
         return Err(LayoutError::Limit(LimitKind::Depth));
     }
     cx.budget.charge(1 + c.lines.len() as u64)?;
+    if nested::has_text(c) {
+        return nested::split(cx, c, avail, depth, keep);
+    }
     // a nested table row crossed by the foot splits as a table row — each cell at its cut,
     // widows/orphans per cell, the continuation at the top with the top border (oracle
     // nestsplit; corpus t191); when it cannot split, it goes down whole
@@ -846,14 +860,14 @@ fn keep_cut(c: &CellContent, paras: &IndexMap<LineRef, ParaSplitInfo>, cut: f64)
 
 /// `mergeTextFirst(rows, ri, row, moved, fits)` (table.ts:1330): Word writes the text of a
 /// vertically merged cell in the merge's first row, in column order (oracle vmorder); it moves to
-/// row `ri` when `fits(h)` says the whole merge stays on the page, and `moved` receives the
+/// row `ri` when `fits(h, end)` (`end`: its last row) says the whole merge stays on the page, and `moved` receives the
 /// objects taken from the last row. `None` = the row itself (the TS returns `row`).
 pub fn merge_text_first(
     rows: &[RowLayout],
     ri: usize,
     row: &RowLayout,
     moved: &mut IndexSet<ObjId>,
-    fits: &mut dyn FnMut(f64) -> bool,
+    fits: &mut dyn FnMut(f64, usize) -> bool,
 ) -> LResult<Option<RowLayout>> {
     let Some(ma) = row.merge_at.as_ref().filter(|m| !m.is_empty()) else { return Ok(None) };
     let mut order = ma.clone();
@@ -868,7 +882,7 @@ pub fn merge_text_first(
         let mt = rows.get(end).and_then(|r| r.merge_text.as_ref()).and_then(|v| v.iter().find(|x| x.col == m.col));
         let Some(mt) = mt else { continue };
         let h = slice(rows, ri as f64, Some(end as f64 + 1.0)).iter().fold(0.0, |a, r| a + r.height);
-        if !fits(h) {
+        if !fits(h, end) {
             continue;
         }
         let (items, lines) = out.get_or_insert_with(|| (row.items.clone(), row.lines.clone()));
@@ -1011,9 +1025,14 @@ impl RowLayout {
     }
 }
 
-/// The height of a row's top band on its page: the shading of its cells starts under it.
-pub(crate) fn top_band(row: &RowLayout, cut: f64) -> f64 {
-    row.rc.as_ref().map_or(0.0, |(rc, _)| rc.band_top - cut)
+/// The height of the top band of a row as it is on its page: the shading of its cells starts under it.
+pub(crate) fn placed_band(row: &RowLayout) -> f64 {
+    row.rc.as_ref().map_or(0.0, |(rc, _)| rc.band_top)
+}
+
+/// What is under the shading of the cells of a row of a table with cell spacing: the borders, the spacing and the frame.
+pub(crate) fn spaced_foot(row: &RowLayout) -> f64 {
+    row.rc.as_ref().filter(|(rc, _)| rc.tbl.separated).map_or(0.0, |(rc, _)| rc.band_bottom)
 }
 
 /// The row `by` twips higher: the text of a merged cell that goes on from another page needs the room. Its borders and the

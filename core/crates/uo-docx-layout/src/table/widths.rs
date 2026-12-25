@@ -635,7 +635,7 @@ pub(crate) fn para_content_widths(p: &PreparedPara, default_tab: f64) -> MinMax 
         *seg_obj = false;
     };
     // the borders around characters take room (`w:bdr`)
-    let boxed = p.styles.iter().any(|s| crate::lines::run_border(s).is_some());
+    let boxed = p.run_borders;
     let mut border: Option<&crate::model::BorderSpec> = None;
     for g in &p.glyphs {
         if boxed {

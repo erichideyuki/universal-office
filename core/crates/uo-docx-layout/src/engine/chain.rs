@@ -75,6 +75,7 @@ fn empty() -> CellContent {
         first_keep_next: false,
         paras: None,
         nest: None,
+        merges: None,
         align_h: OptF64::NONE,
         shape: false,
     }
@@ -404,10 +405,17 @@ impl Engine {
                 {
                     let fl = c.lines.get(fi).ok_or(LayoutError::Internal("chain: line"))?;
                     let (jt, r0) = (block_num(&fl.at), row);
-                    let nr = c
-                        .nest
-                        .as_ref()
-                        .and_then(|ns| ns.iter().find(|n| n.lines.iter().any(|l| block_num(&l.at) == jt && row_num(&l.at) == r0)));
+                    let nr = c.nest.as_ref().and_then(|ns| {
+                        let own = ns.iter().find(|n| n.lines.iter().any(|l| block_num(&l.at) == jt && row_num(&l.at) == r0));
+                        // (a line of a merged cell: the row where the merge begins)
+                        let merge = || {
+                            let of = |m: &&crate::table::NestMerge| {
+                                m.text.as_ref().is_some_and(|t| fl.obj.is_some_and(|o| t.lines.contains(&o)))
+                            };
+                            ns.get(c.merges.iter().flatten().find(of)?.first)
+                        };
+                        own.or_else(merge)
+                    });
                     if let Some(nr) = nr
                         && nr.top < cut - 0.01
                     {

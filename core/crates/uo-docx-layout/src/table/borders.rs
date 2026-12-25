@@ -5,7 +5,7 @@
 
 use uo_jsnum::math as jm;
 
-use super::layout::{RowCtx, Side, Slot, Tbl, heavier};
+use super::layout::{RowCtx, Side, Slot, TblState, heavier};
 use crate::engine::Cx;
 use crate::error::LResult;
 use crate::items::PassItems;
@@ -118,7 +118,7 @@ fn upright(up: bool, down: bool, v: &Lines, left: Option<&Lines>, right: Option<
     up && down && !(v.simple && composite(left) && composite(right))
 }
 
-impl Tbl {
+impl TblState {
     /// The vertical border at grid line `g` of row `ri`: the heavier of the two cells' (a tie: the left one's).
     pub(super) fn vertical(&self, ri: usize, g: f64) -> Option<&BorderSpec> {
         let row = self.row_slots(ri);

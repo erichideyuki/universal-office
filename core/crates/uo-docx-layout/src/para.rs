@@ -363,6 +363,8 @@ pub struct PreparedPara {
     pub math: Vec<MathBox>,
     /// WordCraft study (L5): the section's character grid (`None`: none, or the frozen TS's `ts_no_char_grid`)
     pub char_grid: Option<CharGrid>,
+    /// a run has a border around its characters (`w:bdr`)
+    pub run_borders: bool,
     /// front C: a right-to-left paragraph (`w:bidi`; never with `ts_no_bidi`). `ind_left`/`ind_right` are then the
     /// PHYSICAL indents (Word: `w:ind left` is the start, the right side) and `first_line` applies at the right
     pub rtl: bool,
@@ -3274,6 +3276,7 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
     Ok(PreparedPara {
         para,
         style_id: resolved.style_id,
+        run_borders: p.styles.iter().any(|s| crate::lines::run_border(s).is_some()),
         styles: std::mem::take(&mut p.styles),
         mark_style,
         mark_face,

@@ -487,7 +487,7 @@ impl Dec<'_> {
                     Some(s) => *s.obj.get_or_insert_with(|| doc.fresh()),
                     None => doc.fresh(),
                 };
-                v.push(MergeFill { item: id, end: num_u32(r.num()?)? });
+                v.push(MergeFill { item: id, end: num_u32(r.num()?)?, col: 0.0 });
             }
             Some(v)
         } else {
@@ -580,7 +580,7 @@ impl Dec<'_> {
         } else {
             None
         };
-        Ok(CellContent { items, lines, height, keep_next, first_keep_next: false, paras, nest, align_h, shape })
+        Ok(CellContent { items, lines, height, keep_next, first_keep_next: false, paras, nest, align_h, shape, merges: None })
     }
 }
 
@@ -1018,6 +1018,7 @@ fn read_prep(r: &mut Rd<'_>) -> R<PreparedPara> {
         glyphs.push(g);
     }
     Ok(PreparedPara {
+        run_borders: false,
         para: LParaId(0),
         ppr: Arc::default(),
         style_id: None,

@@ -85,13 +85,51 @@ pub(crate) struct Slot {
 
 /// The table-wide state every row's paint reads (the closure scope of `layoutTable`): owned, shared
 /// by the rows' split closures.
-#[derive(Debug)]
 pub(crate) struct Tbl {
+    of: TblState,
+    /// what `Debug` writes, made once: every row holds the table, and the convergence test of an incremental relayout
+    /// (`incr/bits.rs`) writes every row of a table that goes on to the next page
+    print: std::sync::OnceLock<[u64; 2]>,
+}
+
+impl std::ops::Deref for Tbl {
+    type Target = TblState;
+    fn deref(&self) -> &TblState {
+        &self.of
+    }
+}
+
+impl std::fmt::Debug for Tbl {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        /// Two hashes of the `Debug` string of the state, which is equal exactly when the state is.
+        struct Digest([std::hash::DefaultHasher; 2]);
+        impl std::fmt::Write for Digest {
+            fn write_str(&mut self, s: &str) -> std::fmt::Result {
+                use std::hash::Hasher;
+                self.0.iter_mut().for_each(|h| h.write(s.as_bytes()));
+                Ok(())
+            }
+        }
+        let print = self.print.get_or_init(|| {
+            use std::fmt::Write;
+            use std::hash::Hasher;
+            let mut d = Digest(Default::default());
+            d.0[1].write_u8(1);
+            let _ = write!(d, "{:?}", self.of);
+            d.0.map(|h| h.finish())
+        });
+        write!(f, "Tbl({:016x}{:016x})", print[0], print[1])
+    }
+}
+
+/// What a [`Tbl`] says.
+#[derive(Debug)]
+pub(crate) struct TblState {
     at: LineRef,
     pub(super) x: f64,
     pub(super) n_rows: usize,
     pub(super) nc: f64,
-    separated: bool,
+    pub(super) separated: bool,
     slots: Vec<Vec<Slot>>,
     /// `tblBorders` (mirrored), and per row `exb ? { ...tblBorders, ...exb } : tblBorders`
     tbl_borders: TblBorders,
@@ -113,7 +151,7 @@ pub(crate) struct Tbl {
     ts_borders: bool,
 }
 
-impl Tbl {
+impl TblState {
     fn slot(&self, ri: usize, j: usize) -> Option<&Slot> {
         self.slots.get(ri)?.get(j)
     }
@@ -1031,7 +1069,7 @@ pub fn layout_table(
         ex_borders.iter().map(|e| e.as_ref().map_or_else(|| tbl_borders.clone(), |e| spread(&tbl_borders, e))).collect();
     let cell_mar_of = |m: Option<&CellMargins>| -> Option<CellMargins> { m.map(|m| if rtl { swap_mar(m) } else { m.clone() }) };
 
-    let mut tbl = Tbl {
+    let mut tbl = TblState {
         at: at.clone(),
         x: 0.0,
         n_rows,
@@ -1366,7 +1404,7 @@ pub fn layout_table(
     let row_shifts: Vec<f64> = (0..n_rows).map(row_shift).collect();
     tbl.row_shifts.clone_from(&row_shifts);
     tbl.grid_x.clone_from(&col_x);
-    let tbl = Arc::new(tbl);
+    let tbl = Arc::new(Tbl { of: tbl, print: std::sync::OnceLock::new() });
     let mut out_rows: Vec<RowLayout> = Vec::with_capacity(n_rows);
     let mut pending: Vec<Pending> = Vec::new();
     let mut row_heights: Vec<f64> = Vec::with_capacity(n_rows);
@@ -1756,7 +1794,11 @@ pub fn layout_table(
                 a.at = a.at.saturating_add(1);
             }
             if !first.header {
-                first.merge_fills.get_or_insert_with(Vec::new).push(MergeFill { item: o, end: u32::try_from(end_row).unwrap_or(u32::MAX) });
+                first.merge_fills.get_or_insert_with(Vec::new).push(MergeFill {
+                    item: o,
+                    end: u32::try_from(end_row).unwrap_or(u32::MAX),
+                    col: s.col,
+                });
             }
         }
         let (mar_t, mar_b) = (m.mar_t, m.mar_b);
@@ -1924,6 +1966,32 @@ pub(crate) fn split_row(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64, keep: bo
     };
     let rc2 = if rc.tbl.ts_borders { Arc::clone(rc) } else { Arc::new(rc.at_page(true)) };
     let second = build(cx, &rc2, jm::max_n(&[h2, 1.0, min]), rest, false, Above::Part, &mut ids)?;
+    Ok(Some((first, second)))
+}
+
+/// The row cut under its contents, which all end above the cut, at the foot of the page: a merged cell that ends in the row
+/// goes on. `None`: a content does not fit, or there is no room.
+pub(super) fn split_blank(cx: &mut Cx<'_, '_>, sp: &RowSplit, avail: f64) -> LResult<Option<(RowLayout, RowLayout)>> {
+    let rc = &sp.rc;
+    cx.budget.charge(1 + rc.infos.len() as u64)?;
+    let h1 = avail - rc.band_top - rc.brk_w;
+    let fits = |(k, ci): (usize, &CellInfo)| {
+        let c = sp.contents.get(k).and_then(Option::as_deref).filter(|_| rc.slot(ci).is_ok_and(|s| !s.merged && s.row_span == 1));
+        c.is_none_or(|c| c.height + ci.mar_t + ci.mar_b <= h1)
+    };
+    if h1 <= 0.0 || !rc.infos.iter().enumerate().all(fits) {
+        return Ok(None);
+    }
+    let mut ids = SPLIT_OBJ_BASE;
+    let foot = if rc.tbl.separated { rc.brk_w - rc.break_w() } else { 0.0 };
+    let mut first = paint_row(cx, rc, h1, &sp.contents, false, sp.above, rc.band_top, foot, &mut ids)?;
+    if let Some(brk) = first.break_border_items.replace(PassItems::new()) {
+        for i in 0..brk.len() {
+            first.border_items.push_same(&brk, i)?;
+        }
+    }
+    let rc2 = Arc::new(rc.at_page(true));
+    let second = build(cx, &rc2, 1.0, vec![None; rc.infos.len()], false, Above::Part, &mut ids)?;
     Ok(Some((first, second)))
 }
 

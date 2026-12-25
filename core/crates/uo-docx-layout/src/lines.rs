@@ -738,7 +738,7 @@ impl LineBreaker {
 
     /// [`LineBreaker::next_in`] in logical order; a line with borders around characters is broken in the room they leave.
     fn next_logical<E: LineEnv + ?Sized>(&mut self, env: &mut E, p: &PreparedPara, frame: LineFrame, ind: (f64, f64)) -> LResult<Line> {
-        if p.bidi.is_some() || !env.settings().word.run_borders || !p.styles.iter().any(|s| run_border(s).is_some()) {
+        if p.bidi.is_some() || !env.settings().word.run_borders || !p.run_borders {
             return self.next_plain(env, p, frame, ind);
         }
         let start = self.clone();

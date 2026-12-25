@@ -92,3 +92,61 @@ pub fn big_doc_pages(paragraphs: usize, numpages: bool) -> Vec<u8> {
     }
     docx(&b, &sect(1, "", ""), "")
 }
+
+/// A document whose pages end in tables: collapsed borders, vertical merges, repeated header rows, a nested table, floating
+/// tables that split, cell spacing, right-to-left, and shaded or bordered paragraphs and runs between them. The paragraphs
+/// have few words, so that an edit moves the page cuts from row to row. `groups` of about a page and a half.
+#[must_use]
+pub fn tables_doc(groups: usize) -> Vec<u8> {
+    let borders = |val: &str| {
+        let side = |s: &str| format!(r#"<w:{s} w:val="{val}" w:sz="12" w:color="000000"/>"#);
+        format!("<w:tblBorders>{}</w:tblBorders>", ["top", "left", "bottom", "right", "insideH", "insideV"].map(side).concat())
+    };
+    let small = r#"<w:tbl><w:tblPr><w:tblBorders><w:top w:val="double" w:sz="4" w:color="FF0000"/><w:insideH w:val="single" w:sz="18" w:color="FF0000"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="900"/></w:tblGrid>"#
+        .to_owned()
+        + &r#"<w:tr><w:tc><w:p><w:r><w:t>dentro da tabela</w:t></w:r></w:p></w:tc></w:tr>"#.repeat(5)
+        + "</w:tbl>";
+    let table = |props: &str, header: bool, seed: usize| {
+        let mut t = format!(
+            r#"<w:tbl><w:tblPr>{props}</w:tblPr><w:tblGrid><w:gridCol w:w="2400"/><w:gridCol w:w="2600"/><w:gridCol w:w="2400"/></w:tblGrid>"#
+        );
+        for r in 0..18 {
+            t.push_str(if header && r == 0 { "<w:tr><w:trPr><w:tblHeader/></w:trPr>" } else { "<w:tr>" });
+            for c in 0..3 {
+                let merge = match (c, r % 6) {
+                    (0, 1) => r#"<w:vMerge w:val="restart"/><w:shd w:val="clear" w:color="auto" w:fill="DDEEFF"/>"#,
+                    (0, 2..=4) => "<w:vMerge/>",
+                    _ => "",
+                };
+                let nested = if c == 1 && r % 9 == 4 { small.as_str() } else { "" };
+                t.push_str(&format!("<w:tc><w:tcPr>{merge}</w:tcPr>{nested}{}</w:tc>", para("", 1 + (r * 5 + c + seed) % 9, seed + r)));
+            }
+            t.push_str("</w:tr>");
+        }
+        t + "</w:tbl>"
+    };
+    let shade = r#"<w:shd w:val="clear" w:color="auto" w:fill="EEEEAA"/>"#;
+    let boxed = r#"<w:pBdr><w:top w:val="double" w:sz="6" w:space="1" w:color="0000FF"/><w:bottom w:val="single" w:sz="12" w:space="1" w:color="0000FF"/><w:between w:val="single" w:sz="4" w:space="1" w:color="0000FF"/></w:pBdr>"#;
+    let mut b = String::new();
+    for g in 0..groups {
+        for k in 0..4 {
+            b.push_str(&para(if g % 2 == 0 { shade } else { boxed }, 9 + (g + k) % 13, g + k));
+        }
+        b.push_str(r#"<w:p><w:r><w:t xml:space="preserve">um texto </w:t></w:r><w:r><w:rPr><w:bdr w:val="single" w:sz="8" w:space="1" w:color="FF0000"/></w:rPr><w:t>com moldura em volta dos caracteres que pode quebrar no fim de uma linha da coluna</w:t></w:r><w:r><w:t xml:space="preserve"> e o resto da linha</w:t></w:r></w:p>"#);
+        b.push_str(&match g % 5 {
+            0 => table(&borders("single"), true, g),
+            1 => table(
+                &(r#"<w:tblpPr w:leftFromText="141" w:rightFromText="141" w:vertAnchor="text" w:horzAnchor="margin" w:tblpX="700" w:tblpY="100"/>"#
+                    .to_owned()
+                    + &borders("double")),
+                false,
+                g,
+            ),
+            2 => table(&(r#"<w:tblCellSpacing w:w="30" w:type="dxa"/>"#.to_owned() + &borders("single")), false, g),
+            3 => table(&("<w:bidiVisual/>".to_owned() + &borders("triple")), true, g),
+            _ => table("", false, g),
+        });
+        b.push_str(&para("", 25, g));
+    }
+    docx(&b, &sect(1, "", ""), "")
+}

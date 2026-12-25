@@ -463,7 +463,7 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
 /// The borders around characters (`w:bdr`) of a line, from the top of the font to its foot plus `w:space`; in a line of an
 /// exact height, as high as the line.
 fn paint_run_boxes(cx: &mut Cx<'_, '_>, p: &PreparedPara, line: &Line, out: &mut PassItems, frame_x: f64, base_y: f64) -> LResult<()> {
-    if cx.opts.ts_table_borders || !p.styles.iter().any(|s| s.rpr.bdr.is_some()) {
+    if cx.opts.ts_table_borders || !p.run_borders {
         return Ok(());
     }
     for b in crate::lines::run_boxes(p, &line.placed) {

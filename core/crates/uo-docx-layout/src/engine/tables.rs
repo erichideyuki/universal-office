@@ -22,8 +22,8 @@ use crate::model::{Cell, CellKey, Paragraph, Table, TblpPr};
 use crate::output::{LineRef, LineStory, PlacedCell, RefPath};
 use crate::para::{FieldSource, ParaEnv, PreparedPara, para_visibility, prepare_paragraph};
 use crate::table::{
-    CellContent, CellEnv, CellLayouter, RowLayout, TableLayout, drop_moved, grow_row, layout_table, merge_text_first, open_page,
-    open_under_header, split_content,
+    CellContent, CellEnv, CellLayouter, MergeFill, RowLayout, TableLayout, drop_moved, grow_row, layout_table, merge_text_first, open_page,
+    open_under_header, placed_band, spaced_foot, split_content,
 };
 use uo_docx::model::story::Block;
 use uo_jsnum::math as jm;
@@ -75,6 +75,8 @@ pub struct FloatCarry {
     /// `fp`: the table's own `tblPr.tblpPr`
     pub fp: Box<TblpPr>,
     pub ref_x: f64,
+    /// on a further page: the repeated header rows above the rows
+    pub cont: Option<usize>,
 }
 
 /// The items array a floating table's rows went into: the `ZObj` (page, layer, `seq`) it is pushed
@@ -120,6 +122,84 @@ pub struct FloatFlow {
     pub seen: IndexSet<(u32, u32)>,
     pub emits: Vec<FlowEmit>,
     pub merges: Vec<FlowMerge>,
+    /// the texts that go on, and what those that end in a row needed on the last page
+    pub rests: MergeRests,
+    pub needed: Option<(u32, f64)>,
+}
+
+/// What is left of the text of the vertical merges that end in a row, by merge, after the parts on so many pages.
+#[derive(Clone, Debug, Default)]
+pub struct MergeRests(pub(crate) Vec<((u32, u32), usize, CellContent)>);
+
+impl MergeRests {
+    /// The rest of `content` after `parts` (the height of each and what its first row's band lacks), which are those of the
+    /// last time and maybe more.
+    fn rest(
+        &mut self,
+        cx: &mut Cx<'_, '_>,
+        key: (u32, u32),
+        content: &CellContent,
+        off: f64,
+        parts: &[(f64, f64)],
+    ) -> LResult<&CellContent> {
+        let k = match self.0.iter().position(|r| r.0 == key) {
+            Some(k) => k,
+            None => {
+                self.0.push((key, 0, content.clone()));
+                self.0.len() - 1
+            }
+        };
+        let (_, done, rest) = self.0.get_mut(k).ok_or(LayoutError::Internal("merge rest"))?;
+        for (h, cut) in parts.iter().skip(*done) {
+            if let Some((_, b)) = split_content(cx, rest, h - (off - cut))? {
+                *rest = b;
+            }
+            *done += 1;
+        }
+        Ok(rest)
+    }
+}
+
+/// The parts of a merge in the places (page, column) before `here`: the height of each, and the `cut` of its first row.
+fn parts_before(rows: impl Iterator<Item = ((PageIx, f64), f64, f64, f64)>, here: (PageIx, f64)) -> Vec<(f64, f64)> {
+    let mut out: Vec<((PageIx, f64), f64, f64, f64)> = Vec::new();
+    for r in rows.filter(|r| r.0 != here) {
+        match out.last_mut() {
+            Some(l) if l.0 == r.0 => l.2 = r.2,
+            _ => out.push(r),
+        }
+    }
+    out.into_iter().map(|(_, top, bottom, cut)| (bottom - top, cut)).collect()
+}
+
+fn place_of_flow(e: &FlowEmit) -> ((PageIx, f64), f64, f64, f64) {
+    ((e.ps, 0.0), e.y, e.y + e.h, e.cut)
+}
+
+/// The height that row `r`, a part of `row0` at the top of a page, needs for the rest of the text of the merges that end in it
+/// and began on another page (`None`: there is none).
+fn merge_need(
+    cx: &mut Cx<'_, '_>,
+    rests: &mut MergeRests,
+    row0: &RowLayout,
+    r: &RowLayout,
+    emits: &[RowEmit],
+    here: (PageIx, f64),
+    moved: &IndexSet<ObjId>,
+) -> LResult<Option<f64>> {
+    let mut need: Option<f64> = None;
+    for (mi, mt) in row0.merge_text.iter().flatten().enumerate() {
+        let (Some(start), Some(content)) = (mt.start.get(), mt.content.as_ref()) else { continue };
+        let began = emits.iter().find(|e| js_eq(e.ri as f64, start)).is_some_and(|e| (e.ps, e.dx) != here);
+        if !began || written(mt, moved) {
+            continue;
+        }
+        let parts = parts_before(emits.iter().filter(|e| e.ri as f64 >= start).map(|e| ((e.ps, e.dx), e.y, e.y + e.h, e.cut)), here);
+        let off = or0(mt.band) + or0(mt.mar_t);
+        let rest = rests.rest(cx, (0, u32::try_from(mi).unwrap_or(u32::MAX)), content, off, &parts)?;
+        need = Some(jm::max(need.unwrap_or(0.0), off - or0(r.cut) + rest.height + jm::max(or0(mt.band), spaced_foot(r))));
+    }
+    Ok(need)
 }
 
 /// A part of a body table row emitted on a page (`rowEmits`).
@@ -132,6 +212,8 @@ struct RowEmit {
     at: usize,
     cut: f64,
     dx: f64,
+    /// the row's top band here
+    band: f64,
 }
 
 /// A merged-cell segment on one page.
@@ -539,7 +621,11 @@ impl Engine {
                 }
             }
             let mut guard = 0;
-            while guard < 500 {
+            let mut rests = MergeRests::default();
+            // what the text of the merges that end here needed on the last page
+            let mut needed = f64::INFINITY;
+            let word = !cx.opts.ts_table_borders;
+            while guard < if word { cx.opts.limits.max_pages } else { 500 } {
                 guard += 1;
                 let r: &RowLayout = row.as_ref().unwrap_or(row0);
                 let dx = self.col_frame()?.x - fr.x;
@@ -574,6 +660,26 @@ impl Engine {
                 {
                     row = Some(nr);
                 }
+                // nothing of the table's own is above the row on this page
+                let page_top = self.at_top || (word && after_header);
+                // Word: the last row of a merge that began on another page is as high as the rest of the text asks for; text
+                // that is longer than the page goes on
+                let mut long = false;
+                if word && page_top && row0.merge_text.is_some() {
+                    let r: &RowLayout = row.as_ref().unwrap_or(row0);
+                    let here = (self.cur_ix()?, dx);
+                    let need = merge_need(cx, &mut rests, row0, r, &row_emits, here, &merge_moved)?;
+                    if let Some(need) = need {
+                        let want = jm::max(jm::min(r.natural.or(r.height), r.height), need);
+                        if (want > r.height + 0.5 || r.height + bw > avail + 0.05)
+                            && let Some(nr) = grow_row(cx, r, want - r.height)?
+                        {
+                            row = Some(nr);
+                        }
+                        long = need < needed - 0.5;
+                        needed = need;
+                    }
+                }
                 let r: &RowLayout = row.as_ref().unwrap_or(row0);
                 // (no tolerance, as the body lines — oracle bodyfit)
                 if r.height + bw <= avail + 0.05 {
@@ -600,16 +706,30 @@ impl Engine {
                     (Some(s), false) => s.split_keep(cx, avail, !self.at_top)?,
                     _ => None,
                 };
+                let parts = match (parts, &r.split) {
+                    (None, Some(s)) if long => s.split_blank(cx, avail)?,
+                    (p, _) => p,
+                };
+                let r_cut = if word { or0(r.cut) } else { 0.0 };
                 match parts {
                     Some((a, b)) if a.height > 0.0 => {
                         let cur = self.cur_ix()?;
                         let at = self.ps(cur)?.body.len();
-                        row_emits.push(RowEmit { ri, ps: cur, y: self.y, h: a.height, at, cut: 0.0, dx: self.col_frame()?.x - fr.x });
+                        row_emits.push(RowEmit {
+                            ri,
+                            ps: cur,
+                            y: self.y,
+                            h: a.height,
+                            at,
+                            cut: r_cut,
+                            dx: self.col_frame()?.x - fr.x,
+                            band: placed_band(&a),
+                        });
                         self.emit_row(cx, &a)?;
                         row = Some(b);
                     }
                     _ => {
-                        if self.at_top {
+                        if page_top {
                             // not one line fits on an empty page: placed as it is
                             break;
                         }
@@ -634,7 +754,14 @@ impl Engine {
                 let (y0, bb) = (self.y, self.cur_ps()?.body_bottom);
                 let tx = t.x + self.col_frame()?.x - fr.x;
                 let floats = self.cur_ps()?.floats.clone();
-                let mut fits = |h: f64| y0 + h <= bb + 0.5 && js_eq(below_floats_in(&floats, tx, t.width, y0, h), y0);
+                // (Word: with the border that would close the page under the last row, which goes down when it does not fit)
+                let mut fits = |h: f64, end: usize| {
+                    let whole = match t.rows.get(end).filter(|_| word) {
+                        Some(e) if end + 1 < n_rows => h + base.height - row0.height + or0(e.break_w) <= bb - y0 + 0.05,
+                        _ => y0 + h <= bb + 0.5,
+                    };
+                    whole && js_eq(below_floats_in(&floats, tx, t.width, y0, h), y0)
+                };
                 let m = merge_text_first(&t.rows, ri, base, &mut merge_moved, &mut fits)?;
                 let m2 = drop_moved(m.as_ref().unwrap_or(base), &merge_moved);
                 if let Some(r) = m2.or(m) {
@@ -645,12 +772,16 @@ impl Engine {
             // merge top on each page), as a splitting cell (oracle vmsplit)
             let mut grow = 0.0_f64;
             let cur = self.cur_ix()?;
-            for mt in row0.merge_text.iter().flatten() {
+            // (the columns of a page are places of their own; the frozen TS took them for one)
+            let word = !cx.opts.ts_table_borders;
+            let here = (cur, if word { self.col_frame()?.x - fr.x } else { 0.0 });
+            let place_of = |e: &RowEmit| ((e.ps, if word { e.dx } else { 0.0 }), e.y, e.y + e.h, e.cut);
+            for (mi, mt) in row0.merge_text.iter().flatten().enumerate() {
                 let Some(start) = mt.start.get() else { continue };
                 let Some(s) = row_emits.iter().find(|e| js_eq(e.ri as f64, start)) else { continue };
                 let Some(content) = mt.content.as_ref() else { continue };
                 // (its text may be on the first row already, when the rows still fitted there and keepNext then took them on)
-                if s.ps == cur || (!cx.opts.ts_table_borders && written(mt, &merge_moved)) {
+                if place_of(s).0 == here || (word && written(mt, &merge_moved)) {
                     continue;
                 }
                 for i in 0..mt.items.len() {
@@ -674,45 +805,16 @@ impl Engine {
                 });
                 // this page's part grows what the rest of the text lacks: the cut on the earlier
                 // pages loses the room below the last line that fitted (vms-top)
-                let mut rest: Option<CellContent> = Some((**content).clone());
-                let (mut seg_ps, mut seg_top, mut seg_bot, mut seg_cut) = (None::<PageIx>, 0.0, 0.0, 0.0);
-                for e in &row_emits {
-                    if (e.ri as f64) < start || e.ps == cur || rest.is_none() {
-                        continue;
-                    }
-                    if Some(e.ps) != seg_ps {
-                        if seg_ps.is_some()
-                            && let Some(r0) = rest.take()
-                        {
-                            rest = Some(match split_content(cx, &r0, seg_bot - seg_top - (off - seg_cut))? {
-                                Some((_, b)) => b,
-                                None => r0,
-                            });
-                        }
-                        seg_ps = Some(e.ps);
-                        seg_top = e.y;
-                        seg_cut = e.cut;
-                    }
-                    seg_bot = e.y + e.h;
-                }
-                if seg_ps.is_some()
-                    && let Some(r0) = rest.take()
-                {
-                    rest = Some(match split_content(cx, &r0, seg_bot - seg_top - (off - seg_cut))? {
-                        Some((_, b)) => b,
-                        None => r0,
-                    });
-                }
-                let here_e = row_emits.iter().find(|e| (e.ri as f64) >= start && e.ps == cur);
-                let here = here_e.map_or(self.y, |e| e.y);
+                let parts = parts_before(row_emits.iter().filter(|e| (e.ri as f64) >= start).map(place_of), here);
+                let rest = rests.rest(cx, (0, u32::try_from(mi).unwrap_or(u32::MAX)), content, off, &parts)?;
+                let here_e = row_emits.iter().find(|e| (e.ri as f64) >= start && place_of(e).0 == here);
+                let top = here_e.map_or(self.y, |e| e.y);
                 let rr = row.as_ref().unwrap_or(row0);
                 let here_cut = match here_e {
                     Some(e) => e.cut,
                     None => or0(rr.cut),
                 };
-                if let Some(rest) = &rest {
-                    grow = jm::max(grow, off - here_cut + rest.height + or0(mt.band) - (self.y - here + rr.height));
-                }
+                grow = jm::max(grow, off - here_cut + rest.height + jm::max(or0(mt.band), spaced_foot(rr)) - (self.y - top + rr.height));
             }
             if row0.merge_text.is_some()
                 && !merge_moved.is_empty()
@@ -737,6 +839,7 @@ impl Engine {
                 at,
                 cut: or0(rr.cut),
                 dx: self.col_frame()?.x - fr.x,
+                band: placed_band(rr),
             });
             self.emit_row(cx, rr)?;
             if grow > 0.5 {
@@ -818,10 +921,7 @@ impl Engine {
                     }
                     match segs.last_mut() {
                         Some(last) if last.ps == e.ps && js_eq(last.dx, e.dx) => last.bottom = e.y + e.h,
-                        _ => {
-                            let band = t.rows.get(e.ri).map_or(0.0, |r| crate::table::top_band(r, e.cut));
-                            segs.push(Seg { ps: e.ps, top: e.y + band, bottom: e.y + e.h, at: e.at, cut: 0.0, dx: e.dx });
-                        }
+                        _ => segs.push(Seg { ps: e.ps, top: e.y + e.band, bottom: e.y + e.h, at: e.at, cut: 0.0, dx: e.dx }),
                     }
                 }
                 let n_segs = segs.len();
@@ -1288,7 +1388,7 @@ impl Engine {
         }
         let rows: Vec<(RowLayout, RowTag)> =
             t.rows.iter().enumerate().map(|(k, r)| (r.clone(), RowTag::Orig(u32::try_from(k).unwrap_or(u32::MAX)))).collect();
-        let carry = FloatCarry { id, t: Box::new(t), rows: Vec::new(), fp: Box::new(fp.clone()), ref_x };
+        let carry = FloatCarry { id, t: Box::new(t), rows: Vec::new(), fp: Box::new(fp.clone()), ref_x, cont: None };
         self.emit_float_rows(cx, carry, rows, ps, top, out, out_tag, y_origin, wrap, split)
     }
 
@@ -1316,6 +1416,7 @@ impl Engine {
         let mut n = 0usize;
         // the border that closes the page under the last row placed, and where the row is
         let mut close: Option<(PassItems, f64)> = None;
+        let mut fills = PageFills { on: split && !cx.opts.ts_table_borders, header: header_rows(t), ..PageFills::default() };
         let mut fl: Option<FloatFlow> = if split { self.float_flow.shift_remove(&id) } else { None };
         if split && fl.is_none() && t.rows.iter().any(|r| r.merge_text.as_ref().is_some_and(|m| !m.is_empty())) {
             fl = Some(FloatFlow::default());
@@ -1357,7 +1458,38 @@ impl Engine {
             // except the last, the border that would close the page right below it must fit too,
             // as in the flow; no tolerance (oracles rowfitbdr, ftrowbdr, bodyfit)
             let bw = if i + 1 < rows.len() { or0(row.break_w) } else { 0.0 };
+            let word = !cx.opts.ts_table_borders;
+            // (as in the flow: nothing of the table's own is above the row on this page, and the rest of a merged text)
+            let page_top = word && split && carry.cont == Some(n);
+            let mut long = false;
+            if page_top && let (Some(f), Some(ri)) = (fl.as_mut(), ri) {
+                let src_row = t.rows.get(ri as usize).ok_or(LayoutError::Internal("emitFloatRows: row"))?;
+                let mut need: Option<f64> = None;
+                for (mi, mt) in src_row.merge_text.iter().flatten().enumerate() {
+                    let mkey = (ri, u32::try_from(mi).unwrap_or(u32::MAX));
+                    let (Some(start), Some(content)) = (mt.start.get(), mt.content.as_ref()) else { continue };
+                    let began = f.emits.iter().find(|e| js_eq(f64::from(e.ri), start)).is_some_and(|e| e.ps != ps);
+                    if !began || f.seen.contains(&mkey) || written(mt, &f.moved) {
+                        continue;
+                    }
+                    let parts = parts_before(f.emits.iter().filter(|e| f64::from(e.ri) >= start).map(place_of_flow), (ps, 0.0));
+                    let off = or0(mt.band) + or0(mt.mar_t);
+                    let rest = f.rests.rest(cx, mkey, content, off, &parts)?;
+                    need = Some(jm::max(need.unwrap_or(0.0), off - or0(row.cut) + rest.height + jm::max(or0(mt.band), spaced_foot(&row))));
+                }
+                if let Some(need) = need {
+                    let want = jm::max(jm::min(row.natural.or(row.height), row.height), need);
+                    if (want > row.height + 0.5 || y + row.height + bw > body_bottom + 0.05)
+                        && let Some(nr) = grow_row(cx, &row, want - row.height)?
+                    {
+                        row = nr;
+                    }
+                    long = f.needed.is_none_or(|(of, last)| of != ri || need < last - 0.5);
+                    f.needed = Some((ri, need));
+                }
+            }
             let mut cut_here = false;
+            let place = tag.ri();
             let mut cur_tag = rows.get(i).map_or(tag, |r| r.1);
             if split && !no_break && y + row.height + bw > body_bottom + 0.05 {
                 // it does not fit: the row splits (except cantSplit / only the minimum height) as in
@@ -1368,16 +1500,20 @@ impl Engine {
                     Some(s) if !only_min && !row.cant_split => s.split(cx, avail)?,
                     _ => None,
                 };
+                let parts = match (parts, &row.split) {
+                    (None, Some(s)) if long => s.split_blank(cx, avail)?,
+                    (p, _) => p,
+                };
                 match parts {
                     Some((a, b)) if a.height > 0.0 => {
-                        let pt = RowTag::Part(ri);
+                        let pt = RowTag::Part(place);
                         rows.splice(i..=i, [(a.clone(), pt), (b, pt)]);
                         cut_here = true;
                         row = a;
                         cur_tag = pt;
                     }
                     _ => {
-                        if n > 0 {
+                        if n > 0 && !page_top {
                             break;
                         }
                     }
@@ -1395,7 +1531,11 @@ impl Engine {
                     None => &mut vm_local,
                 };
                 if let Some(rk) = rk {
-                    let mut fits = |h: f64| !split || y + h <= body_bottom + 0.5;
+                    let (here, own) = (row.height, t.rows.get(rk).map_or(row.height, |r| r.height));
+                    let mut fits = |h: f64, end: usize| match t.rows.get(end).filter(|_| word && split) {
+                        Some(e) if end + 1 < t.rows.len() => y + h + here - own + or0(e.break_w) <= body_bottom + 0.05,
+                        _ => !split || y + h <= body_bottom + 0.5,
+                    };
                     let m = merge_text_first(&t.rows, rk, &row, moved, &mut fits)?;
                     let base = m.unwrap_or(row);
                     row = drop_moved(&base, moved).unwrap_or(base);
@@ -1410,7 +1550,8 @@ impl Engine {
             let mut grow = 0.0_f64;
             if let (Some(f), Some(ri)) = (fl.as_mut(), ri) {
                 let src_row = t.rows.get(ri as usize).ok_or(LayoutError::Internal("emitFloatRows: row"))?;
-                for (mi, mt) in src_row.merge_text.iter().flatten().enumerate() {
+                // (of a row that goes on, the rest of it has the end of the merges)
+                for (mi, mt) in src_row.merge_text.iter().flatten().enumerate().filter(|_| !(word && cut_here)) {
                     let mkey = (ri, u32::try_from(mi).unwrap_or(u32::MAX));
                     if f.seen.contains(&mkey) {
                         continue;
@@ -1441,44 +1582,15 @@ impl Engine {
                         off,
                         v_align: mt.v_align.clone().filter(|v| !v.is_empty()),
                     });
-                    let mut rest: Option<CellContent> = Some((**content).clone());
-                    let (mut seg_ps, mut seg_top, mut seg_bot, mut seg_cut) = (None::<PageIx>, 0.0, 0.0, 0.0);
-                    for e in &f.emits {
-                        if f64::from(e.ri) < start || e.ps == ps || rest.is_none() {
-                            continue;
-                        }
-                        if Some(e.ps) != seg_ps {
-                            if seg_ps.is_some()
-                                && let Some(r0) = rest.take()
-                            {
-                                rest = Some(match split_content(cx, &r0, seg_bot - seg_top - (off - seg_cut))? {
-                                    Some((_, b)) => b,
-                                    None => r0,
-                                });
-                            }
-                            seg_ps = Some(e.ps);
-                            seg_top = e.y;
-                            seg_cut = e.cut;
-                        }
-                        seg_bot = e.y + e.h;
-                    }
-                    if seg_ps.is_some()
-                        && let Some(r0) = rest.take()
-                    {
-                        rest = Some(match split_content(cx, &r0, seg_bot - seg_top - (off - seg_cut))? {
-                            Some((_, b)) => b,
-                            None => r0,
-                        });
-                    }
+                    let parts = parts_before(f.emits.iter().filter(|e| f64::from(e.ri) >= start).map(place_of_flow), (ps, 0.0));
+                    let rest = f.rests.rest(cx, mkey, content, off, &parts)?;
                     let here_e = f.emits.iter().find(|e| f64::from(e.ri) >= start && e.ps == ps);
                     let here = here_e.map_or(y, |e| e.y);
                     let here_cut = match here_e {
                         Some(e) => e.cut,
                         None => or0(row.cut),
                     };
-                    if let Some(rest) = &rest {
-                        grow = jm::max(grow, off - here_cut + rest.height + or0(mt.band) - (y - here + row.height));
-                    }
+                    grow = jm::max(grow, off - here_cut + rest.height + jm::max(or0(mt.band), spaced_foot(&row)) - (y - here + row.height));
                 }
                 if !f.moved.is_empty()
                     && let Some(r) = drop_moved(&row, &f.moved)
@@ -1491,6 +1603,7 @@ impl Engine {
                     row = r;
                     grow = 0.0;
                 }
+                fills.goes_on(cx, t, ri, &row, y, y_origin, ref_x, out)?;
                 f.emits.push(FlowEmit {
                     ri,
                     ps,
@@ -1503,7 +1616,16 @@ impl Engine {
                     cut: or0(row.cut),
                 });
             }
+            if let Some(ri) = place.filter(|_| fills.on) {
+                fills.goes_on(cx, t, ri, &row, y, y_origin, ref_x, out)?;
+                fills.begins(t, ri, &row, y, y_origin, ref_x, out)?;
+                fills.reach(ri, y + row.height + jm::max(0.0, grow), !cut_here);
+            }
+            let own: &[MergeFill] = row.merge_fills.as_deref().filter(|_| fills.on).unwrap_or(&[]);
             for k in 0..row.items.len() {
+                if !own.is_empty() && row.items.side.get(k).and_then(|s| s.obj).is_some_and(|o| own.iter().any(|f| f.item == o)) {
+                    continue;
+                }
                 out.push_shifted(&row.items, k, y - y_origin, ref_x).map_err(|_| LayoutError::Limit(LimitKind::Capacity))?;
             }
             for k in 0..row.border_items.len() {
@@ -1526,6 +1648,7 @@ impl Engine {
                 break;
             }
         }
+        fills.close(t, out);
         if wrap {
             let bl = t.border_left.or(0.0);
             let lft = carry.fp.left_from_text.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0);
@@ -1667,11 +1790,12 @@ impl Engine {
     /// of the new page's body.
     pub(crate) fn place_float_carry(&mut self, cx: &mut Cx<'_, '_>) -> LResult<()> {
         let carry = std::mem::take(&mut self.float_carry);
-        for c in carry {
+        for mut c in carry {
             let cur = self.cur_ix()?;
             // header rows (w:tblHeader) repeat at the top of the continuation, as in the flow
             // (oracle tblhdr2)
-            let hdr_n = c.t.rows.iter().take_while(|r| r.header).count();
+            let hdr_n = header_rows(&c.t);
+            let carried = c.rows.len();
             let first_is_hdr = matches!(c.rows.first().map(|r| r.1), Some(RowTag::Orig(k)) if (k as usize) < hdr_n);
             let rows: Vec<(RowLayout, RowTag)> = if hdr_n > 0 && hdr_n < c.t.rows.len() && !first_is_hdr {
                 let mut v: Vec<(RowLayout, RowTag)> =
@@ -1681,16 +1805,16 @@ impl Engine {
                         .enumerate()
                         .map(|(k, r)| (r.clone(), RowTag::Orig(u32::try_from(k).unwrap_or(u32::MAX))))
                         .collect();
-                v.extend(c.rows.iter().cloned());
+                v.append(&mut c.rows);
                 v
             } else {
-                c.rows.clone()
+                std::mem::take(&mut c.rows)
             };
+            c.cont = Some(rows.len().saturating_sub(carried));
             let body_top = self.ps(cur)?.body_top;
             let out_tag = FloatOut { ps: cur, hf: false, seq: self.z_seq };
             let mut items = PassItems::new();
-            let carry = FloatCarry { rows: Vec::new(), ..c };
-            self.emit_float_rows(cx, carry, rows, cur, body_top, &mut items, out_tag, 0.0, true, true)?;
+            self.emit_float_rows(cx, c, rows, cur, body_top, &mut items, out_tag, 0.0, true, true)?;
             self.z_seq += 1.0;
             self.ps_mut(cur)?.front.push(ZObj { z: -1.0, seq: out_tag.seq, items });
         }
@@ -1814,6 +1938,8 @@ pub struct StaticFloats {
     pub float_lines: Vec<PassLine>,
     /// `nest`
     pub nest: Vec<crate::table::NestRow>,
+    /// the vertical merges of `nest`
+    pub merges: Vec<crate::table::NestMerge>,
     /// the next `ObjId` of the content's nested-row objects (F6-9: unique in the content, from 1)
     pub next_obj: u32,
 }
@@ -2017,16 +2143,61 @@ impl Engine {
         for (ri, row0) in t.rows.iter().enumerate() {
             cx.budget.charge(1)?;
             // the text of a vertical merge in its first row, in column order (oracle vmorder)
-            let mut always = |_: f64| true;
-            let m = merge_text_first(&t.rows, ri, row0, &mut merge_moved, &mut always)?;
+            let mut always = |_: f64, _: usize| true;
+            let word = !cx.opts.ts_table_borders;
+            let mut merges = if word { merges_from(&t.rows, ri) } else { Vec::new() };
+            let m = if word { None } else { merge_text_first(&t.rows, ri, row0, &mut merge_moved, &mut always)? };
             let base = m.as_ref().unwrap_or(row0);
             let d = drop_moved(base, &merge_moved);
             let row = d.as_ref().unwrap_or(base);
             let y = *acc.y;
+            let base_row = acc.sf.nest.len();
+            let mut late: Vec<(usize, &crate::table::MergeText)> = Vec::new();
             let mut ni: Vec<ObjId> = Vec::new();
             let mut nl: Vec<crate::table::NestLine> = Vec::new();
-            for (src, k) in (0..row.items.len()).map(|k| (&row.items, k)).chain((0..row.border_items.len()).map(|k| (&row.border_items, k)))
+            let next_id = |acc: &mut StaticAcc<'_>| -> LResult<ObjId> {
+                acc.sf.next_obj = acc.sf.next_obj.checked_add(1).ok_or(LayoutError::Limit(LimitKind::Capacity))?;
+                Ok(ObjId(acc.sf.next_obj))
+            };
+            let mut nested: Vec<crate::table::NestMerge> = Vec::with_capacity(merges.len());
+            for (src, k) in
+                (0..=row.items.len()).map(|k| (&row.items, k)).chain((0..row.border_items.len()).map(|k| (&row.border_items, k)))
             {
+                // (the text of the merges that begin here, in column order, before the item at its place)
+                while std::ptr::eq(src, &row.items)
+                    && let Some(m) = merges.first().filter(|m| m.0 as usize <= k || k == row.items.len()).cloned()
+                {
+                    merges.remove(0);
+                    let mut to = crate::table::NestMerge { first: base_row, last: base_row - ri + m.2, fill: m.3, text: None };
+                    if let Some(mt) = m.1 {
+                        let mut ids = Vec::with_capacity(mt.items.len());
+                        for i in 0..mt.items.len() {
+                            acc.items.push_shifted(&mt.items, i, y + mt.dy, 0.0).map_err(|_| LayoutError::Limit(LimitKind::Capacity))?;
+                            let id = next_id(acc)?;
+                            if let Some(s) = acc.items.side.last_mut() {
+                                s.obj = Some(id);
+                            }
+                            ids.push(id);
+                        }
+                        let own = mt.items.side.iter().filter_map(|s| s.obj).chain(mt.lines.iter().filter_map(|l| l.obj));
+                        merge_moved.extend(own);
+                        if let Some(content) = &mt.content {
+                            to.text = Some(crate::table::NestText {
+                                content: std::sync::Arc::clone(content),
+                                mar_t: or0(mt.mar_t),
+                                foot: or0(mt.band),
+                                v_align: mt.v_align.clone().filter(|v| !v.is_empty()),
+                                items: ids,
+                                lines: Vec::new(),
+                            });
+                        }
+                        late.push((nested.len(), mt));
+                    }
+                    nested.push(to);
+                }
+                if std::ptr::eq(src, &row.items) && k == row.items.len() {
+                    continue;
+                }
                 let before = acc.items.len();
                 acc.items.push_shifted(src, k, y, 0.0).map_err(|_| LayoutError::Limit(LimitKind::Capacity))?;
                 if acc.items.len() > before {
@@ -2045,6 +2216,17 @@ impl Engine {
                 nl.push(crate::table::NestLine { obj: id, at: s.at.clone() });
                 acc.lines.push(s);
             }
+            // (the last one first, as the text goes into the row)
+            for (k, mt) in late.into_iter().rev() {
+                for l in &mt.lines {
+                    let id = next_id(acc)?;
+                    acc.lines.push(PassLine { obj: Some(id), ..l.shifted(mt.dy).shifted(y) });
+                    if let Some(x) = nested.get_mut(k).and_then(|m| m.text.as_mut()) {
+                        x.lines.push(id);
+                    }
+                }
+            }
+            acc.sf.merges.append(&mut nested);
             acc.sf.nest.push(crate::table::NestRow { top: y, row: Box::new(row.clone()), items: ni, lines: nl });
             *acc.y += row.height;
         }
@@ -2068,6 +2250,139 @@ impl Engine {
         }
         *acc.prev = Some(self.row_end_prev(cx));
         Ok(true)
+    }
+}
+
+/// The vertical merges of more than a row that begin in row `ri`, in the order of their text: its place in the row's items,
+/// the text (in the last row), the last row and the background.
+type RowMerge<'t> = (u32, Option<&'t crate::table::MergeText>, usize, Option<crate::table::NestFill>);
+
+fn merges_from(rows: &[RowLayout], ri: usize) -> Vec<RowMerge<'_>> {
+    let Some(row) = rows.get(ri) else { return Vec::new() };
+    let mut out: Vec<(f64, RowMerge<'_>)> = Vec::new();
+    for m in row.merge_at.iter().flatten().filter(|m| m.end_row as usize > ri) {
+        let last = m.end_row as usize;
+        let text = rows.get(last).and_then(|r| r.merge_text.as_ref()).and_then(|v| v.iter().find(|x| js_eq(x.col, m.col)));
+        let fill = row.merge_fills.as_ref().and_then(|f| f.iter().position(|f| js_eq(f.col, m.col)));
+        if last < rows.len() {
+            out.push((m.col, (m.at, text, last, fill.map(crate::table::NestFill::Row))));
+        }
+    }
+    out.sort_by(|a, b| a.1.0.cmp(&b.1.0).then(a.0.total_cmp(&b.0)));
+    out.into_iter().map(|x| x.1).collect()
+}
+
+/// The repeated header rows of a table.
+fn header_rows(t: &TableLayout) -> usize {
+    t.rows.iter().take_while(|r| r.header).count()
+}
+
+/// The background of a vertical merge on one page of a split floating table.
+struct PageFill {
+    start: usize,
+    end: usize,
+    /// its rectangle in the page's items
+    at: usize,
+    top: f64,
+    bottom: f64,
+    /// it is whole: the merge begins and ends on this page
+    whole: bool,
+    /// the last row of the merge ends here
+    ended: bool,
+    /// the height of the whole background, and where it starts in the first row
+    all: (f64, f64),
+}
+
+/// The backgrounds of the vertical merges of a floating table on one page: a band from the first of the merge's rows here to
+/// the last one, as in the flow (`placeTable`).
+#[derive(Default)]
+struct PageFills {
+    on: bool,
+    /// the repeated header rows, whose backgrounds are in the rows themselves
+    header: usize,
+    /// the merges from the pages before were looked for
+    seen: bool,
+    list: Vec<PageFill>,
+}
+
+impl PageFills {
+    #[expect(clippy::too_many_arguments, reason = "the row and its place")]
+    fn push(
+        &mut self,
+        t: &TableLayout,
+        start: usize,
+        ri: usize,
+        row: &RowLayout,
+        y: f64,
+        y_origin: f64,
+        ref_x: f64,
+        out: &mut PassItems,
+    ) -> LResult<()> {
+        let Some(r0) = t.rows.get(start) else { return Ok(()) };
+        for f in r0.merge_fills.iter().flatten().filter(|f| f.end as usize >= ri) {
+            let Some(ix) = item_index(&r0.items, f.item) else { continue };
+            let Some(Item::Rect { y: fy, h: fh, .. }) = r0.items.list.items.get(ix).cloned() else {
+                return Err(LayoutError::Internal("emitFloatRows: merge fill item"));
+            };
+            let top = y + placed_band(row);
+            let at = out.len();
+            out.push_shifted(&r0.items, ix, top - y_origin - fy, ref_x).map_err(|_| LayoutError::Limit(LimitKind::Capacity))?;
+            // (the row itself, not a part of it)
+            let whole = start == ri && row.merge_fills.is_some();
+            self.list.push(PageFill { start, end: f.end as usize, at, top, bottom: top, whole, ended: false, all: (fh, fy) });
+        }
+        Ok(())
+    }
+
+    /// The merges that go on from another page, before the first row of the table's body here.
+    #[expect(clippy::too_many_arguments, reason = "the row and its place")]
+    fn goes_on(
+        &mut self,
+        cx: &mut Cx<'_, '_>,
+        t: &TableLayout,
+        ri: u32,
+        row: &RowLayout,
+        y: f64,
+        y_origin: f64,
+        ref_x: f64,
+        out: &mut PassItems,
+    ) -> LResult<()> {
+        let ri = ri as usize;
+        if !self.on || self.seen || ri < self.header {
+            return Ok(());
+        }
+        self.seen = true;
+        cx.budget.charge(ri as u64 / 16)?;
+        for start in self.header..ri {
+            self.push(t, start, ri, row, y, y_origin, ref_x, out)?;
+        }
+        Ok(())
+    }
+
+    /// The merges that begin in row `ri`.
+    #[expect(clippy::too_many_arguments, reason = "the row and its place")]
+    fn begins(&mut self, t: &TableLayout, ri: u32, row: &RowLayout, y: f64, y_origin: f64, ref_x: f64, out: &mut PassItems) -> LResult<()> {
+        self.push(t, ri as usize, ri as usize, row, y, y_origin, ref_x, out)
+    }
+
+    /// The row `ri` ends at `bottom`; `ended`: not only a part of it.
+    fn reach(&mut self, ri: u32, bottom: f64, ended: bool) {
+        let ri = ri as usize;
+        for f in self.list.iter_mut().filter(|f| f.start <= ri && ri <= f.end) {
+            f.bottom = bottom;
+            f.ended = ended && ri == f.end;
+        }
+    }
+
+    /// The heights, when the page is done.
+    fn close(&self, t: &TableLayout, out: &mut PassItems) {
+        for f in self.list.iter().filter(|f| !(f.whole && f.ended)) {
+            // (the last band ends where the whole background would)
+            let short = if f.ended { rows_height(t.rows.get(f.start..=f.end).unwrap_or(&[])) - f.all.1 - f.all.0 } else { 0.0 };
+            if let Some(Item::Rect { h, .. }) = out.list.items.get_mut(f.at) {
+                *h = jm::max(0.0, f.bottom - f.top - short);
+            }
+        }
     }
 }
 

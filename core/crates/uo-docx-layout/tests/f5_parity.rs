@@ -625,6 +625,7 @@ fn para(r: &mut Rd<'_>, env: &Env) -> R<Para> {
     let styles = ls.styles()?;
     Ok(Para {
         p: PreparedPara {
+            run_borders: false,
             para: LParaId(0),
             ppr: Arc::default(),
             style_id: None,
