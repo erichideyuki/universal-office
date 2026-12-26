@@ -221,7 +221,9 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 self.cv.stroke();
                 self.cv.line_dash(&[]);
             }
-            if g.radar_style.as_deref() == Some("marker") {
+            // (a series may ask for them in the other style: `samples/showcase_animado`)
+            let own = s.marker.as_deref().and_then(|m| m.symbol.as_deref()).is_some_and(|m| m != "none");
+            if g.radar_style.as_deref() == Some("marker") || (office && own && !filled) {
                 for (i, v) in s.values.iter().enumerate() {
                     if let Some(m) = self.marker_of(g, sref, i64::try_from(i).unwrap_or(i64::MAX)) {
                         let a = ang(i as f64);

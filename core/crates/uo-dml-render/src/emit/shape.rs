@@ -1416,6 +1416,20 @@ fn paint_outer_shadow(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f6
     let sx = sd.dist * math::cos(sd.dir_deg * PI / 180.0) * fit.scale;
     let sy = sd.dist * math::sin(sd.dir_deg * PI / 180.0) * fit.scale;
     cx.save();
+    // PowerPoint draws one shadow of the shape with its line, and nothing of it under an opaque shape that has a line
+    // (`slides/draw/shadow-line`)
+    let lw = if cx.env.rules.ts_presets || sh.line_none == Some(true) || sh.line_color.is_none() {
+        0.0
+    } else {
+        cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale)
+    };
+    let filled = sh.fill.is_some() || sh.paint().fill_image.is_some();
+    if lw > 0.0 && filled && sh.paint().fill_alpha.is_none_or(|a| a >= 1.0) {
+        cx.begin_path();
+        cx.path(vec![PathOp::Rect(Rect4 { x: fit.ox - K, y: fit.oy - K, w: 2.0 * K, h: 2.0 * K })]);
+        shape_path(cx, sh, x, y, w, h, Some(Mode::Fill), true);
+        cx.clip(Some(FillRule::EvenOdd));
+    }
     cx.shadow_color(&rgba_sliced(sd.color.as_str(), sd.alpha));
     cx.shadow_blur(sd.blur_rad * fit.scale * SHADOW_BLUR_K);
     let ov_fill = cx.cur.fill_ov.clone();
@@ -1448,8 +1462,48 @@ fn paint_outer_shadow(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f6
     } else {
         off_screen(cx, sx, sy);
     }
-    let rule = shape_path(cx, sh, x, y, w, h, Some(Mode::Fill), false);
-    cx.fill(rule);
+    let lined = if lw > 0.0 {
+        let (ops, _) = shape_ops(&mut cx.last_preset, sh, x, y, w, h, Some(Mode::Fill), false);
+        Some(around(&lines_of(&ops), lw / 2.0)).filter(|a| !a.is_empty())
+    } else {
+        None
+    };
+    if let Some(area) = lined {
+        cx.begin_path();
+        cx.path(area);
+        cx.fill(None);
+    } else {
+        let rule = shape_path(cx, sh, x, y, w, h, Some(Mode::Fill), false);
+        cx.fill(rule);
+    }
+    cx.restore();
+}
+
+/// The shadow of a shape without a fill is the one of its line (`slides/draw/shadow-lab`).
+fn paint_line_shadow(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64, fit: &Fit) {
+    let Some(sd) = sh.extras.as_ref().and_then(|e| e.fx().shadow.as_ref()) else { return };
+    if sh.line_none == Some(true) || sh.line_color.is_none() {
+        return;
+    }
+    let (sin, cos) = (math::sin(sd.dir_deg * PI / 180.0), math::cos(sd.dir_deg * PI / 180.0));
+    cx.save();
+    cx.shadow_color(&rgba_sliced(sd.color.as_str(), sd.alpha));
+    cx.shadow_blur(sd.blur_rad * fit.scale * SHADOW_BLUR_K);
+    off_screen(cx, sd.dist * cos * fit.scale, sd.dist * sin * fit.scale);
+    if sd.sx.is_some() || sd.sy.is_some() {
+        let (ax, ay) = shadow_anchor(sd.algn.as_deref(), x, y, w, h);
+        cx.translate(ax, ay);
+        cx.scale(sd.sx.unwrap_or(1.0), sd.sy.unwrap_or(1.0));
+        cx.translate(-ax, -ay);
+    }
+    let lw = cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale);
+    cx.stroke_css("#000");
+    cx.line_width(lw);
+    if let Some(d) = sh.x().line_dash.as_deref().filter(|d| !d.is_empty()) {
+        cx.line_dash(&dash_pattern(d, lw, false));
+    }
+    shape_path(cx, sh, x, y, w, h, Some(Mode::Stroke), false);
+    cx.stroke();
     cx.restore();
 }
 
@@ -1719,6 +1773,8 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         || (sh.paint().fill_image.is_some() && sh.paint().use_bg_fill.unwrap_or(false));
     if extras.is_some_and(|e| e.fx().shadow.is_some()) && has_visible_fill {
         paint_outer_shadow(cx, sh, x, y, w, h, fit);
+    } else if sh.paint().fill_image.is_none() && !cx.env.rules.ts_presets {
+        paint_line_shadow(cx, sh, x, y, w, h, fit);
     }
     let line_geom = is_line_geom(sh.geom.as_deref());
     let wire = is_wireframe(extras.and_then(|e| e.fx().extrusion.as_ref()).and_then(|e| e.mat.as_deref()));

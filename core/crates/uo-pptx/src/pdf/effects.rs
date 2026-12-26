@@ -177,8 +177,16 @@ impl Interp<'_, '_> {
         }) else {
             return;
         };
-        let m = 3.0 * sigma + 1.0;
-        let Some(rect) = intersect([b[0] + dx - m, b[1] + dy - m, b[2] + dx + m, b[3] + dy + m], [0.0, 0.0, self.page_w, self.page_h])
+        // the picture is as large as PowerPoint's: the blur radius of the format (`sigma` is 0.32 of it) more on each side, a
+        // little less on the right and below, where the size of its pixels cuts it (`slides/draw/shadow-lab`)
+        let (before, after) = if self.w.opts.ts_link_rects {
+            (3.0 * sigma + 1.0, 3.0 * sigma + 1.0)
+        } else {
+            let radius = sigma / 0.32;
+            (radius + 0.18, 0.94 * radius + 0.04)
+        };
+        let Some(rect) =
+            intersect([b[0] + dx - before, b[1] + dy - before, b[2] + dx + after, b[3] + dy + after], [0.0, 0.0, self.page_w, self.page_h])
         else {
             return;
         };
@@ -192,7 +200,9 @@ impl Interp<'_, '_> {
             return;
         }
         let (w, h) = (uo_jsnum::conv::to_uint32(wf), uo_jsnum::conv::to_uint32(hf));
-        let r = Mat([k, 0.0, 0.0, k, -rect[0] * k, -rect[1] * k]);
+        // (whole pixels, so a little less than square)
+        let (kx, ky) = if self.w.opts.ts_link_rects { (k, k) } else { (wf / (rect[2] - rect[0]), hf / (rect[3] - rect[1])) };
+        let r = Mat([kx, 0.0, 0.0, ky, -rect[0] * kx, -rect[1] * ky]);
         let Some(rinv) = r.inverse() else { return };
         let Some(mut plane) = rs::empty_mask(w, h) else { return };
         let ga = self.t.cur.alpha * sh.alpha;
@@ -259,7 +269,7 @@ impl Interp<'_, '_> {
         self.put("q\n");
         self.sync_gs(1.0, None);
         let [a, b2, c, d, e, f] = inv.0;
-        let (iw, ih) = (wf / k, hf / k);
+        let (iw, ih) = (wf / kx, hf / ky);
         self.put(&format!(
             "{} {} {} {} {} {} cm\n{} 0 0 {} {} {} cm\n/{} Do\nQ\n",
             nm(a),
