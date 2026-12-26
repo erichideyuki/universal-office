@@ -5,9 +5,10 @@
 //
 //   node write/tools/fallback-lab/office-metrics.mjs
 //   node write/tools/fallback-lab/office-metrics.mjs --faces   the rows of office_faces.rs: the four faces of the families
-//                                                              that have an open metric twin, with their VDMX
+//                                                              that have an open metric twin, with the heights Windows gives them
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const WIN = join(process.env.SystemRoot ?? 'C:\\Windows', 'Fonts');
 const CLOUD = join(process.env.LOCALAPPDATA ?? '', 'Microsoft', 'FontCache', '4', 'CloudFonts');
@@ -69,7 +70,7 @@ function files(family, where) {
   const d = join(CLOUD, family);
   return existsSync(d) ? readdirSync(d).map((f) => join(d, f)) : [];
 }
-/** The four faces of a family with a metric twin: also the lines (post, OS/2), the average width and the VDMX. */
+/** The four faces of a family with a metric twin: also the lines (post, OS/2), the average width and the heights in Windows. */
 const TWINS = [
   ['Calibri', ['calibri.ttf', 'calibrib.ttf', 'calibrii.ttf', 'calibriz.ttf']],
   ['Cambria', ['cambria.ttc', 'cambriab.ttf', 'cambriai.ttf', 'cambriaz.ttf']],
@@ -77,31 +78,52 @@ const TWINS = [
   ['Times New Roman', ['times.ttf', 'timesbd.ttf', 'timesi.ttf', 'timesbi.ttf']],
   ['Courier New', ['cour.ttf', 'courbd.ttf', 'couri.ttf', 'courbi.ttf']],
 ];
-/** The yMax and -yMin (px) that the VDMX of a square device gives the sizes 1, 1.5 … 30.5 pt at 600 dpi, each as its
- *  distance from usWinAscent and usWinDescent at that size, 'm' for 0. */
-function device(b, o, upm, win) {
-  if (o === undefined) return ['', ''];
-  const ratios = b.readUInt16BE(o + 4);
-  for (let i = 0; i < ratios; i++) {
-    const [x, y0, y1] = [1, 2, 3].map((k) => b[o + 6 + i * 4 + k]);
-    if (x !== 0 && !(y0 <= x && x <= y1)) continue;
-    const g = o + b.readUInt16BE(o + 6 + ratios * 4 + i * 2), at = new Map();
-    for (let k = 0; k < b.readUInt16BE(g); k++) at.set(b.readUInt16BE(g + 4 + k * 6), [b.readInt16BE(g + 6 + k * 6), -b.readInt16BE(g + 8 + k * 6)]);
-    return [0, 1].map((side) => Array.from({ length: 60 }, (_, k) => {
-      const ppem = Math.round(((k + 2) * 25) / 6);
-      return String.fromCharCode(109 + at.get(ppem)[side] - Math.round((win[side] * ppem) / upm));
-    }).join(''));
+/** The ascent and descent (px) that Windows itself gives a face (GDI, GetTextMetrics) at the sizes 1, 1.5 … 30.5 pt of 600 dpi:
+ *  asked, not read from a table of the font. */
+const GDI = String.raw`
+Add-Type -TypeDefinition @'
+using System; using System.Text; using System.Runtime.InteropServices;
+public static class Gdi {
+  [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct TM {
+    public int height, ascent, descent, internalLeading, externalLeading, ave, max, weight, overhang, ax, ay;
+    public char first, last, deflt, brk; public byte italic, underlined, struck, pitch, charset; }
+  [DllImport("gdi32", CharSet = CharSet.Unicode)] static extern IntPtr CreateFontW(int h, int w, int e, int o, int weight, uint i, uint u, uint s, uint c, uint p, uint cp, uint q, uint f, string name);
+  [DllImport("gdi32")] static extern IntPtr CreateCompatibleDC(IntPtr dc);
+  [DllImport("gdi32")] static extern IntPtr SelectObject(IntPtr dc, IntPtr o);
+  [DllImport("gdi32")] static extern bool DeleteObject(IntPtr o);
+  [DllImport("gdi32", CharSet = CharSet.Unicode)] static extern bool GetTextMetricsW(IntPtr dc, out TM t);
+  public static string Heights(string family, bool bold, bool italic) {
+    var dc = CreateCompatibleDC(IntPtr.Zero); var s = new StringBuilder();
+    for (int k = 2; k < 62; k++) {
+      var f = CreateFontW(-((k * 50 + 6) / 12), 0, 0, 0, bold ? 700 : 400, italic ? 1u : 0, 0, 0, 0, 0, 0, 0, 0, family);
+      var old = SelectObject(dc, f); TM t; GetTextMetricsW(dc, out t); SelectObject(dc, old); DeleteObject(f);
+      s.Append(t.ascent).Append(',').Append(t.descent).Append(' ');
+    }
+    return s.ToString().Trim();
   }
-  return ['', ''];
+}
+'@
+foreach ($f in $args[0] -split ';') { foreach ($i in 0..3) { [Gdi]::Heights($f, ($i -band 1) -ne 0, ($i -band 2) -ne 0) } }
+`;
+function heights(families) {
+  const r = spawnSync('powershell', ['-NoProfile', '-Command', `& {${GDI}} '${families.join(';')}'`], { encoding: 'utf8', windowsHide: true });
+  if (r.status !== 0) throw new Error(r.stderr);
+  return r.stdout.trim().split(/\r?\n/).map((l) => l.split(' ').map((p) => p.split(',').map(Number)));
+}
+/** How far they are from usWinAscent and usWinDescent at that size, 'm' for 0; empty for a font that has no other heights. */
+function device(at, upm, win) {
+  const off = [0, 1].map((side) => at.map((v, k) => v[side] - Math.round((win[side] * Math.floor(((k + 2) * 50 + 6) / 12)) / upm)));
+  return off.flat().some((d) => d !== 0) ? off.map((l) => l.map((d) => String.fromCharCode(109 + d)).join('')) : ['', ''];
 }
 if (process.argv.includes('--faces')) {
-  for (const [family, list] of TWINS) {
+  const measured = heights(TWINS.map((t) => t[0]));
+  for (const [n, [family, list]] of TWINS.entries()) {
     list.forEach((file, i) => {
       const b = readFileSync(join(WIN, file));
       const t = tables(b, b.toString('latin1', 0, 4) === 'ttcf' ? b.readUInt32BE(12) : 0);
       const os2 = t['OS/2'], i16 = (at) => b.readInt16BE(at), u16 = (at) => b.readUInt16BE(at);
       const upm = u16(t.head + 18), win = [u16(os2 + 74), u16(os2 + 76)];
-      const [up, down] = device(b, t.VDMX, upm, win);
+      const [up, down] = device(measured[n * 4 + i], upm, win);
       console.log(`    face(\n        row("${family.toLowerCase()}", ${upm}, (${[4, 6, 8].map((k) => i16(t.hhea + k)).join(', ')}), (${[68, 70, 72].map((k) => i16(os2 + k)).join(', ')}), (${win.join(', ')}), 0x${u16(os2 + 62).toString(16).padStart(4, '0')}, 0x${b.readUInt32BE(os2 + 78).toString(16).padStart(8, '0')}),`);
       console.log(`        ${i},\n        ${i16(os2 + 2)},\n        (${i16(os2 + 28)}, ${i16(os2 + 26)}),\n        (${i16(t.post + 8)}, ${i16(t.post + 10)}),\n        ${i16(os2 + 24)},\n        "${up}",\n        "${down}",\n    ),`);
     });

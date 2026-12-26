@@ -1,12 +1,12 @@
 //! The numbers of the Microsoft text fonts that have an open metric twin (Calibri and Carlito, Cambria and Caladea, Arial,
 //! Times New Roman and Courier New and the Liberation fonts), so a host that draws with the twin lays a line out as Office
 //! does with the font. The twins have the advances, and other vertical numbers: Caladea is in 1/1000 em (0.4 pt over a page
-//! of Cambria), the lines of the post table are their own, and none has the VDMX, by which Windows gives Arial, Times New
-//! Roman and Courier New other heights at small sizes (Courier New 10 pt: 65 px over the baseline for the 69 of its
+//! of Cambria), the lines of the post table are their own, and none has the heights in whole pixels that Windows gives Arial, Times
+//! New Roman and Courier New at small sizes (Courier New 10 pt: 65 px over the baseline for the 69 of its
 //! `usWinAscent`). Word draws the underlines, compresses the lines and aligns the characters by them.
 //!
-//! The rows are printed by `write/tools/fallback-lab/office-metrics.mjs --faces` from the fonts of a Windows. Numbers only,
-//! as [`super::office_metrics`]: no font file is kept.
+//! The rows are printed by `write/tools/fallback-lab/office-metrics.mjs --faces` on a Windows: the header numbers as
+//! [`super::office_metrics`], the heights as `GetTextMetrics` answers them. No font file and no table of one is kept.
 
 use super::office_metrics::{OfficeVertical, row};
 use crate::face::FontMetrics;
@@ -26,8 +26,8 @@ pub struct OfficeFace {
     pub underline: (i16, i16),
     /// OS/2 `ySuperscriptYOffset`
     pub superscript: i16,
-    /// the VDMX of a square device at the sizes 1, 1.5 … 30.5 pt of 600 dpi: how far (`'m'`: 0) the `yMax` and the `-yMin`
-    /// are from `usWinAscent` and `usWinDescent` at that size; empty: the font has none
+    /// the ascent and the descent that Windows reports at the sizes 1, 1.5 … 30.5 pt of 600 dpi: how far (`'m'`: 0) they are
+    /// from `usWinAscent` and `usWinDescent` at that size; empty: they are those
     pub device: [&'static str; 2],
 }
 
@@ -45,7 +45,7 @@ impl OfficeFace {
         }
     }
 
-    /// `Face::vdmx` of the font, at the sizes of [`OfficeFace::device`].
+    /// The heights of the font in the form of `Face::vdmx`, at the sizes of [`OfficeFace::device`].
     #[must_use]
     pub fn vdmx(&self, ppem: u16) -> Option<VdmxEntry> {
         // the size of half points whose em this is
