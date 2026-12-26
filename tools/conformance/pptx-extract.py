@@ -725,12 +725,13 @@ def pixels(x):
     else:
         space, bits = x['/ColorSpace'].get_object(), int(x['/BitsPerComponent'])
         if isinstance(space, ArrayObject):
-            assert space[0] == '/Indexed' and space[1] == '/DeviceRGB' and bits == 1, space
+            assert space[0] == '/Indexed' and space[1] == '/DeviceRGB' and bits in (1, 8), space
             table = space[3].get_object()
             table = table.get_data() if hasattr(table, 'get_data') else table.original_bytes if hasattr(table, 'original_bytes') else bytes(table)
             im = gray(x)
-            lo, hi = table[:3], table[3:6]
-            im = Image.merge('RGB', [im.point([lo[j]] * 128 + [hi[j]] * 128) for j in range(3)])
+            table = table.ljust(768, b'\0')
+            colour = [table[:3]] * 128 + [table[3:6]] * 128 if bits == 1 else [table[i:i + 3] for i in range(0, 768, 3)]
+            im = Image.merge('RGB', [im.point([c[j] for c in colour]) for j in range(3)])
         else:
             assert bits == 8 and space in ('/DeviceRGB', '/DeviceGray'), space
             im = Image.frombytes('RGB' if space == '/DeviceRGB' else 'L', (w, h), data).convert('RGB')
@@ -882,7 +883,8 @@ def norm(text):
 
 
 def lines(chars, w, h):
-    """Glyphs into lines: the ones near each other on a baseline, left to right."""
+    """Glyphs into lines: the ones near each other on a baseline, left to right. How far off it may be goes by the smallest
+    size of the line: a bullet of four times the size of its text reaches over the next lines."""
     out, cur = [], None
     for x, y, ex, ey, size, ang, paint, font, text, sign, shapes in chars:
         text = norm(text)
@@ -891,15 +893,15 @@ def lines(chars, w, h):
         ang = 0.0 if min(ang, 360 - ang) < 0.05 else ang
         c, d = math.cos(math.radians(ang)), math.sin(math.radians(ang))
         u, v, eu = x * c + y * d, -x * d + y * c, ex * c + ey * d
-        if not (cur and abs(cur['ang'] - ang) < 0.05 and abs(cur['v'] - v) <= max(1.0, 0.3 * size)
+        if not (cur and abs(cur['ang'] - ang) < 0.05 and abs(cur['v'] - v) <= max(1.0, 0.3 * min(size, cur['least']))
                 and cur['u0'] - 1.5 * size <= max(u, eu) and min(u, eu) <= cur['u1'] + 1.5 * size):
-            cur = dict(ang=ang, v=v, u0=u, u1=eu, size=size, g=[], signs=[], shapes=[])
+            cur = dict(ang=ang, v=v, u0=u, u1=eu, size=size, least=size, g=[], signs=[], shapes=[])
             out.append(cur)
         # the outline of a glyph already there, or the same glyph again
         if any(abs(g[0] - u) < 0.2 and abs(g[5] - v) < 0.2 and g[2] == text for g in cur['g']):
             continue
         cur['u0'], cur['u1'] = min(cur['u0'], u, eu), max(cur['u1'], u, eu)
-        cur['size'] = max(cur['size'], size)
+        cur['size'], cur['least'] = max(cur['size'], size), min(cur['least'], size)
         cur['g'].append((u, len(cur['g']), text, paint, font, v, eu))
         if sign:
             cur['signs'].append(eu)
@@ -922,6 +924,7 @@ def lines(chars, w, h):
         l['signs'] += o['signs']
         l['shapes'] += o['shapes']
         l['u0'], l['u1'], l['size'] = min(l['u0'], o['u0']), max(l['u1'], o['u1']), max(l['size'], o['size'])
+        l['least'] = min(l['least'], o['least'])
     for l in out:
         base = {g[1]: g[0] for g in l['g']}
         l['g'].sort(key=lambda g: (int(base[g[7]] * 100 + 0.5), g[7], g[7] != g[1], g[1]))
@@ -957,7 +960,7 @@ def joins(a, b):
     """Two pieces of one line: the same baseline, side by side and not over each other."""
     size = min(a['size'], b['size'])
     gap = max(a['u0'], b['u0']) - min(a['u1'], b['u1'])
-    return abs(a['ang'] - b['ang']) < 0.05 and abs(a['v'] - b['v']) <= max(1.0, 0.3 * size) and -0.3 * size <= gap <= 1.5 * size
+    return abs(a['ang'] - b['ang']) < 0.05 and abs(a['v'] - b['v']) <= max(1.0, 0.3 * min(a['least'], b['least'])) and -0.3 * size <= gap <= 1.5 * size
 
 
 def counted(l, i):
@@ -1032,7 +1035,10 @@ def arabic(chars, seen):
 
 def clusters(chars, seen):
     """Counts in `seen[font][syllable]` the widths of the syllables of the Indic scripts, whose glyphs PowerPoint draws, or
-    names, in another order than their characters."""
+    names, in another order than their characters; and of the Arabic words that are one glyph (the rial)."""
+    for c in chars:
+        if len(c[8]) > 2 and all('\u0620' <= v <= '\u06d3' for v in c[8]):
+            seen.setdefault(c[7], {}).setdefault(c[8], collections.Counter())[advance(c)] += 1
     run = []
     for c in list(chars) + [None]:
         if c and (not run or c[7] == run[0][7]) and any('\u0900' <= v < '\u0d80' for v in c[8]):
@@ -1047,6 +1053,11 @@ def clusters(chars, seen):
             # a sign that ends the syllable takes no room; drawn on its own it has a width of nothing in particular
             while len(wide) > 1 and is_mark(glyphs[len(wide) - 1][8]) and sum(wide[:-1]):
                 wide.pop()
+            # one that takes some (a visarga) may have none in the font of the file, and the glyph after it is moved
+            after, end = of[m.end()] if m.end() < len(of) else c, glyphs[-1]
+            if len(wide) == len(glyphs) and unicodedata.category(m[0][-1]) == 'Mc' and advance(end) == 0 and after:
+                gap = math.hypot(after[0] - end[2], after[1] - end[3]) / end[4] * 1000
+                wide[-1] = gap if gap < 600 else 0
             seen.setdefault(run[0][7], {}).setdefault(m[0], collections.Counter())[sum(wide)] += 1
         run = [c] if c and any('\u0900' <= v < '\u0d80' for v in c[8]) else []
 

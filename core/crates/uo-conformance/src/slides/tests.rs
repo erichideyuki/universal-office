@@ -143,6 +143,7 @@ fn a_mark_is_read_after_its_letter() {
             paint: "000000".into(),
             style: 0,
             text: (*text).into(),
+            rest: false,
         };
         let lines = drawing::group(list.iter().map(glyph).collect(), 100.0, 100.0);
         lines.into_iter().map(|l| l.text).collect::<Vec<_>>()
@@ -172,7 +173,9 @@ fn where_a_right_to_left_line_is() {
             if x.contains(" algn=\"r\"") { x.replace(" algn=\"r\"", " algn=\"l\"") } else { x.replace(" algn=\"l\"", " algn=\"r\"") }
         };
         for new in [changed(c, flip), changed(c, |x| add(x, "<a:off x=\"", 12700))] {
-            assert!(worse(c, &new.unwrap()).iter().any(|w| w.starts_with("pieces")), "{}", c.name);
+            // (`ctl-lri` has the answer of a whole page, its lines have no pieces)
+            let term = if c.name == "ctl-lri" { "moved" } else { "pieces" };
+            assert!(worse(c, &new.unwrap()).iter().any(|w| w.starts_with(term)), "{}", c.name);
             n += 1;
         }
     }
@@ -190,7 +193,7 @@ fn where_a_right_to_left_line_is() {
     }
     assert!(n >= 20, "{n} gaps noticed");
     // a line whose text is another one already
-    noticed("bidi/ctl-lri", "pieces", |x| add(x, "<a:off x=\"", 127_000));
+    noticed("bidi/ctl-lre", "pieces", |x| add(x, "<a:off x=\"", 127_000));
     // a word that moves inside its line, which is where it was
     let c = case("rtl/align");
     let mut new = c.clone();

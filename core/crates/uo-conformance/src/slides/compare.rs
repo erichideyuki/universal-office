@@ -140,7 +140,9 @@ impl Tally {
             self.miss("back", 1.0, gap(&p.back, &o.back), || format!("background {} for {}", o.back, p.back));
         }
         // the letters PowerPoint draws as shapes are compared as text where ours are text, and as shapes elsewhere
-        let mut p = p.clone();
+        let (mut p, mut o) = (p.clone(), o.clone());
+        regroup(&mut p, &mut o);
+        let o = &o;
         let (of_p, _) = twins(&p, o);
         let words: Vec<Vec<char>> = o.lines.iter().map(|b| b.text.chars().collect()).collect();
         for (l, twin) in std::mem::take(&mut p.lines).into_iter().zip(of_p) {
@@ -419,6 +421,132 @@ fn twins(p: &Page, o: &Page) -> (Vec<Option<usize>>, Vec<Option<usize>>) {
         }
     }
     pair(pairs, p.lines.len(), o.lines.len())
+}
+
+/// How far off the baseline of a line a piece of it may stand: a raised or a lowered text is drawn at 30 % of the size.
+const OFF_LINE: f64 = 0.35;
+/// A line is not looked for in more pieces than this.
+const PIECES: usize = 12;
+
+/// Gives a line the same pieces on both sides. A line of a reading is what lies near on a baseline (`drawing::group`), and what
+/// is just that near falls on either side with the last digit of PowerPoint's PDF: a raised text stands off the baseline by the
+/// 30 % of the size that the rule allows (`2` and `abc` of `x²abc` are one line or two), a number at a tab one and a half times the
+/// size away. The same letters in the same places are then one line on one side and several on the other. They are compared
+/// as the longer one; where each piece starts and ends is still compared ([`Tally::pieces`]), or its place in the text is.
+fn regroup(p: &mut Page, o: &mut Page) {
+    // ours in pieces: their letters, put in the order they stand in, are the text of PowerPoint's line
+    let (of_p, of_o) = twins(p, o);
+    let mut free: Vec<bool> = of_o.iter().map(Option::is_none).collect();
+    for a in p.lines.iter().zip(&of_p).filter(|(_, t)| t.is_none()).map(|(a, _)| a) {
+        let of: Vec<usize> = (0..o.lines.len()).filter(|j| free[*j] && holds(a, &o.lines[*j])).collect();
+        if (2..=PIECES).contains(&of.len())
+            && let Some(l) = joined(&of.iter().map(|j| &o.lines[*j]).collect::<Vec<_>>()).filter(|l| l.text == a.text)
+        {
+            of.iter().for_each(|j| free[*j] = false);
+            o.lines[of[0]] = l;
+            of[1..].iter().for_each(|j| o.lines[*j].text.clear());
+        }
+    }
+    o.lines.retain(|l| !l.text.is_empty());
+    // PowerPoint's in pieces: each one is the letters of ours that stand where it does
+    let (of_p, of_o) = twins(p, o);
+    let mut free: Vec<bool> = of_p.iter().map(Option::is_none).collect();
+    for b in o.lines.iter().zip(&of_o).filter(|(_, t)| t.is_none()).map(|(b, _)| b) {
+        let of: Vec<usize> = (0..p.lines.len()).filter(|i| free[*i] && p.lines[*i].shapes.is_empty() && holds(b, &p.lines[*i])).collect();
+        if (2..=PIECES).contains(&of.len())
+            && let Some(l) = pieced(b, &of.iter().map(|i| &p.lines[*i]).collect::<Vec<_>>())
+        {
+            of.iter().for_each(|i| free[*i] = false);
+            p.lines[of[0]] = l;
+            of[1..].iter().for_each(|i| p.lines[*i].text.clear());
+        }
+    }
+    p.lines.retain(|l| !l.text.is_empty());
+}
+
+/// The start of a line along its baseline, and the baseline.
+fn along(l: &Line) -> (f64, f64) {
+    let (c, d) = super::drawing::turn(l.angle);
+    (l.x * c + l.y * d, l.y * c - l.x * d)
+}
+
+/// Whether `piece` lies on `line`, between its ends.
+fn holds(line: &Line, piece: &Line) -> bool {
+    let ((u, v), (pu, pv)) = (along(line), along(piece));
+    // (an edge that was not measured is NaN, and rules nothing out)
+    let outside = pu < u - DW || pu + piece.len > u + line.len + DW;
+    !turned(line, piece)
+        && abs(v - pv) <= OFF_LINE * max(line.size, piece.size)
+        && !outside
+        && line.text.contains(piece.text.chars().next().unwrap_or(' '))
+}
+
+/// Some lines of ours as the one that has all of their letters; the baseline is the one of the first that was drawn.
+fn joined(of: &[&Line]) -> Option<Line> {
+    let first = of.first()?;
+    let mut all: Vec<_> = of
+        .iter()
+        .flat_map(|l| {
+            l.text.chars().zip(&l.at).zip(l.paints.iter().zip(&l.styles)).map(|((ch, at), (paint, style))| (*at, ch, paint, *style))
+        })
+        .collect();
+    all.sort_by(|a, b| (a.0.0 + a.0.1).total_cmp(&(b.0.0 + b.0.1)));
+    let (c, d) = super::drawing::turn(first.angle);
+    let (u, end) = of.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |m, l| (min(m.0, along(l).0), max(m.1, along(l).0 + l.len)));
+    let v = along(first).1;
+    Some(Line {
+        x: u * c - v * d,
+        y: u * d + v * c,
+        len: end - u,
+        size: of.iter().fold(0.0, |m, l| max(m, l.size)),
+        text: all.iter().map(|g| g.1).collect(),
+        at: all.iter().map(|g| g.0).collect(),
+        paints: all.iter().map(|g| g.2.clone()).collect(),
+        styles: all.iter().map(|g| g.3).collect(),
+        ..(*first).clone()
+    })
+}
+
+/// Some lines of PowerPoint as the one line `b` of ours, when each has the letters of `b` in its place and none is left; their ends
+/// are the pieces to compare.
+fn pieced(b: &Line, of: &[&Line]) -> Option<Line> {
+    let first = of.first()?;
+    let text: Vec<char> = b.text.chars().collect();
+    let mut from: Vec<Option<(usize, usize)>> = vec![None; text.len()];
+    let mut pieces = Vec::new();
+    // the short ones first: one may stand in a gap of a longer one
+    let mut order: Vec<usize> = (0..of.len()).collect();
+    order.sort_by(|i, j| of[*i].len.total_cmp(&of[*j].len));
+    for i in order {
+        let (l, u) = (of[i], along(of[i]).0);
+        let own: Vec<usize> =
+            (0..text.len()).filter(|k| from[*k].is_none() && (u..=u + l.len).contains(&((b.at[*k].0 + b.at[*k].1) / 2.0))).collect();
+        if own.iter().map(|k| text[*k]).ne(l.text.chars()) {
+            return None;
+        }
+        own.iter().enumerate().for_each(|(n, k)| from[*k] = Some((i, n)));
+        if let (Some(a), Some(z)) = (own.first(), own.last())
+            && z - a + 1 == own.len()
+        {
+            pieces.push((*a, own.len(), u, u + l.len));
+        }
+    }
+    let from: Vec<(usize, usize)> = from.into_iter().collect::<Option<_>>()?;
+    let (c, d) = super::drawing::turn(first.angle);
+    let (u, end) = of.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |m, l| (min(m.0, along(l).0), max(m.1, along(l).0 + l.len)));
+    let v = along(first).1;
+    Some(Line {
+        x: u * c - v * d,
+        y: u * d + v * c,
+        len: end - u,
+        size: of.iter().fold(0.0, |m, l| max(m, l.size)),
+        slanted: of.iter().any(|l| l.slanted),
+        text: b.text.clone(),
+        paints: from.iter().map(|(i, n)| of[*i].paints[*n].clone()).collect(),
+        styles: from.iter().map(|(i, n)| of[*i].styles[*n]).collect(),
+        pieces,
+        ..(*first).clone()
+    })
 }
 
 /// How far from its place a box still is the same one.

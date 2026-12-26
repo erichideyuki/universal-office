@@ -34,6 +34,11 @@
 //! compared as in any other line and the paths are left out of `boxes`. Where it has not (a WordArt in a form, which we draw
 //! as paths without the words; a letter alone; a text that is missing), the paths are compared as boxes, colour included.
 //!
+//! What is one line is the reader's word, not PowerPoint's: a raised letter or a number at a tab is near enough to belong to the text
+//! beside it or just not. A line that is several on the other side, the same letters in the same places, is compared as one, the ends
+//! of its pieces too (`compare::regroup`); the reader takes the smaller of two sizes for the distance (here and in
+//! `tools/conformance/pptx-extract.py`).
+//!
 //! Not compared: the family of a font (the text is laid out with open fonts; only bold and italic are checked); the order
 //! in which things are painted; a word that moves inside its line when both ends stay (except in `rtl` and `bidi`); the
 //! detail of a picture smaller than a quarter of its box. A curve is compared by its ink ([`shape`]), not point by point.

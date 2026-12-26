@@ -534,6 +534,7 @@ impl Reader<'_, '_> {
                     style,
                     // no text: the rest of a cluster, whose first glyph has it all
                     text: if emoji { String::new() } else { norm(raw) },
+                    rest: raw.is_empty(),
                 };
                 if s.mode == 7 { &mut self.clipped } else { &mut self.glyphs }.push(glyph);
             }
