@@ -416,6 +416,8 @@ pub(crate) struct Graph {
     pub free: Vec<u32>,
     pub live: u32,
     pub next_seq: u32,
+    /// The formulas of the file come before this one of `next_seq`; the others were entered.
+    pub file_end: u32,
     pub masters: Vec<u32>,
     pub areas: HashMap<u32, Area>,
     /// `ignoreCache`: the file value of a formula (`cached`), texts as arena literals.
@@ -652,6 +654,7 @@ impl Engine {
                 }
             }
         }
+        e.g.file_end = e.g.next_seq;
         Ok(e)
     }
 

@@ -934,7 +934,7 @@ impl Run<'_> {
                                 if self.g.view(self.store, SheetIx(r.sheet), r.row, c).is_some() {
                                     self.store_write(r.sheet, r.row, c, v);
                                 }
-                            } else if excel_off {
+                            } else if excel_off && !self.has_file_value(m) {
                                 // Excel: a formula entered into a circular reference shows 0
                                 self.put(m, Scalar::Num(0.0));
                             }
@@ -1030,9 +1030,23 @@ impl Run<'_> {
     /// else 0) and it joins `Graph::frozen`.
     fn keep_uncalculated(&mut self, f: u32, before: Scalar) {
         let r = self.g.recs[f as usize];
-        let v = if r.has(fl::COMPUTED) { before } else { self.g.cached.get(&f).copied().unwrap_or(Scalar::Num(0.0)) };
+        let v = if r.has(fl::COMPUTED) || !matches!(before, Scalar::Empty) && self.of_file(f) {
+            before
+        } else {
+            self.g.cached.get(&f).copied().unwrap_or(Scalar::Num(0.0))
+        };
         self.put(f, v);
         self.g.frozen.insert(f);
+    }
+
+    /// A formula of the file whose cell still has what the file says, as long as nothing calculated it.
+    fn of_file(&self, f: u32) -> bool {
+        !self.g.ignore_cache && self.g.recs[f as usize].seq < self.g.file_end
+    }
+
+    /// Excel leaves a circular reference the value of the file, also an empty text (measured with a full calculation).
+    fn has_file_value(&self, f: u32) -> bool {
+        self.of_file(f) && !matches!(self.cell_value(f), Scalar::Empty)
     }
 
     /// Excel's iterative calculation (measured, `EngineOptions::excel_circular`): the cycles found by the pass AND every

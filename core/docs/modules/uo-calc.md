@@ -708,6 +708,10 @@ implementor has to change) with the engine's lane fast path (`engine/host.rs`, A
 uniform_kind`; `EvalState::set_bodies` (A4a-10); `load::SheetLoader::strings`; `Engine::new` builds its arena with
 `Ast::new()` (A4a-11).
 
+With iteration off a formula of the FILE in a cycle, or that reads one, keeps the value of the file also through a full calculation, an empty
+text too (measured on `files/xls/xls1-0073`, `CalculateFull` twice and `CalculateFullRebuild`); only one that is entered shows 0
+(`Graph::file_end`). With iteration on, one full calculation of `b-book` gives Excel's value (`!recalculated` of the corpus).
+
 ### The family contract
 
 A family is a module `functions::<family>` (file or directory) exporting one item, a list per TS file:
