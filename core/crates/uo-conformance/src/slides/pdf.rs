@@ -440,6 +440,9 @@ enum Paint {
 struct State {
     ctm: M,
     clip: Box4,
+    /// the box of the last clip, not cut to the page: a gradient is ours a shading through the outline of its shape, and PowerPoint's a
+    /// pattern in it, whose colours the extractor takes over all of the shape
+    around: Box4,
     /// the clips that are not a rectangle
     clips: Vec<Rc<Area>>,
     fill: Paint,
@@ -627,6 +630,7 @@ impl Reader<'_, '_> {
                         }
                         if clip {
                             s.clip = cut(s.clip, b);
+                            s.around = b;
                             s.clips.extend(own);
                         }
                     }
@@ -637,7 +641,7 @@ impl Reader<'_, '_> {
                     let sh = self.doc.resource(res, "Shading", &name(0))?;
                     let p = Paint::Shading(sh, s.ctm);
                     if self.clipped.is_empty() {
-                        let p = self.paint(&p, s.fa, Some(s.clip))?;
+                        let p = self.paint(&p, s.fa, Some(s.around))?;
                         self.draw(Kind::Fill, s.clip, s.clip, p, (0.0, false), |v| filled(s.clips.iter().map(|a| &**a), v));
                     } else {
                         let p = self.paint(&p, s.fa, None)?;
@@ -756,6 +760,7 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Page>, String> {
         let state = State {
             ctm: IDENT,
             clip: [0.0, 0.0, w, h],
+            around: [0.0, 0.0, w, h],
             clips: Vec::new(),
             fill: black.clone(),
             stroke: black,
