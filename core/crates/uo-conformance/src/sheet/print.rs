@@ -111,7 +111,7 @@ fn installed(families: &str) -> Vec<PdfFont> {
     use uo_fonts::registry::FaceSource as _;
     let index = uo_fonts::system::SystemFontIndex::shared();
     let mut out = Vec::new();
-    for family in families.split(',').map(str::trim) {
+    for family in families.split(',').map(uo_jsnum::text::trim) {
         for (bold, italic) in [(false, false), (true, false), (false, true), (true, true)] {
             if let Some(f) = index.pick(family, bold, italic).filter(|f| !f.synth_bold && !f.synth_italic) {
                 // the name tells the reader of the PDF the weight and the slope
@@ -132,7 +132,7 @@ fn installed(_: &str) -> Vec<PdfFont> {
 /// Fonts called `families`, `wide` times as wide as the one the engine has in their place.
 fn stand_ins(fonts: &[PdfFont], families: &str, wide: f64) -> Result<Vec<PdfFont>, String> {
     let mut out = Vec::new();
-    for family in families.split(',').map(str::trim) {
+    for family in families.split(',').map(uo_jsnum::text::trim) {
         // the first four are the four styles of the first families; the engine takes the first font there is
         for (bold, italic) in [(false, false), (true, false), (false, true), (true, true)] {
             let base = fonts.iter().find(|f| f.bold == bold && f.italic == italic).ok_or("no font")?;

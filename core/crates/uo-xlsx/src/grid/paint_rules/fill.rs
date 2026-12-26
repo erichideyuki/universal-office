@@ -374,7 +374,7 @@ mod tests {
         for (x, y, want) in [(0.0, 0.0, 0.0), (100.0, 0.0, 0.5), (0.0, 50.0, 0.5), (100.0, 50.0, 1.0)] {
             assert!((t(x, y) - want).abs() < 1e-9, "{x} {y}");
         }
-        assert_eq!(ts_axis(45.0, 0.0, 0.0, 100.0, 50.0).0.0.round(), 0.0);
+        assert!(ts_axis(45.0, 0.0, 0.0, 100.0, 50.0).0.0.abs() < 1e-9);
         assert_eq!(fill_paint(&arena, f, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0), FillPaint::Nothing);
         let pat = FillRef::resolve(&Fill { pattern: Some("darkUp".into()), ..Fill::default() }, &mut pal, &mut arena);
         let FillPaint::Pattern { phase, .. } = fill_paint(&arena, pat, 0.0, 0.0, 9.0, 9.0, -13.5, 0.0) else { panic!("pattern") };

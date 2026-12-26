@@ -562,7 +562,7 @@ fn margins_px(mdw: i32) -> f64 {
 
 /// The height (px) of a text straight up or down whose longest line is `w` px long: 2 px more, or 1 for each 28.
 fn upright_height_px(w: f64, mdw: i32) -> i32 {
-    let h = w + margins_px(mdw) + uo_jsnum::math::floor(w / 28.0).max(2.0);
+    let h = w + margins_px(mdw) + uo_jsnum::math::max(2.0, uo_jsnum::math::floor(w / 28.0));
     // whole pixels (`as` saturates)
     #[allow(clippy::cast_possible_truncation)]
     let px = h as i32;
@@ -573,7 +573,7 @@ fn upright_height_px(w: f64, mdw: i32) -> i32 {
 /// by side in the column allow (measured with 24 texts and columns, `sheet/cells/turned-wrap-*`).
 fn turned_wrap_px<M: FontMetrics + ?Sized>(m: &M, text: &[u16], lines: f64, buf: &mut Vec<(u32, u32)>) -> f64 {
     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    let lines = lines.max(1.0) as usize;
+    let lines = uo_jsnum::math::max(1.0, lines) as usize;
     // the longest paragraph on one line, and a pixel
     let (mut lo, mut hi) = (1.0, text_width(m, text, f64::from(MAX_ROW_PX)) + 1.0);
     while hi - lo > 0.5 {
@@ -785,12 +785,10 @@ mod tests {
             (60.0, [79, 135, 248, 360]),
             (90.0, [74, 141, 276, 410]),
         ];
-        let sets: [(&[(f64, [i32; 4])], (i32, i32, i32)); 2] = [(&excel_11, (8, 20, 7)), (&excel_18, (13, 31, 12))];
-        for (rows, (adv, line, mdw)) in sets {
-            for (rotation, heights) in rows {
-                let got = [5, 10, 20, 30].map(|k| rotated_height_px(&Even(adv), &n(k), *rotation, line, mdw));
-                assert_eq!(got, *heights, "{rotation} degrees, {adv} px");
-            }
+        let rows = excel_11.iter().map(|r| (r, (8, 20, 7))).chain(excel_18.iter().map(|r| (r, (13, 31, 12))));
+        for ((rotation, heights), (adv, line, mdw)) in rows {
+            let got = [5, 10, 20, 30].map(|k| rotated_height_px(&Even(adv), &n(k), *rotation, line, mdw));
+            assert_eq!(got, *heights, "{rotation} degrees, {adv} px");
         }
         // stacked, and no row is over 409.5 pt
         assert_eq!(rotated_height_px(&Even(8), &n(3), 255.0, 20, 7), 62);
