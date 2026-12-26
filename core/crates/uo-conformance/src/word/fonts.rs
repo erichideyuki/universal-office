@@ -177,7 +177,8 @@ impl FontProvider for Provider {
 
 /// The twins, with the families of `missing` (no open font has their widths) as a twin with the widths times `wide` and
 /// the heights times `high`: what two of these layouts agree on does not come from the font. `chars`: the characters of the
-/// document, which Word's font had; one that the twin does not have gets the glyph of the x.
+/// document, which Word's font had; one that the twin does not have gets the glyph of the x, and an East Asian one that fills
+/// its cell the em dash: any of its fonts gives it about an em, twice the x, which even 1.45 times is still narrower.
 pub fn scaled(
     fonts: &Arc<TwinFonts>,
     missing: &str,
@@ -194,8 +195,9 @@ pub fn scaled(
         for i in 0..4 {
             let of = |family: &str| fonts.answer(family, i & 1 == 1, i & 2 == 2);
             let base = of(family).or_else(|| of("Arial")).ok_or("no base font")?;
-            let x = base.face().glyph_id(u32::from('x'));
+            let [x, em] = ['x', '\u{2014}'].map(|c| base.face().glyph_id(u32::from(c)));
             let glyph = |c: u32| match base.face().glyph_id(c) {
+                0 if full_width(c) => em,
                 0 => x,
                 g => g,
             };
@@ -213,6 +215,12 @@ pub fn scaled(
         twins: fonts.provider(),
         asked: std::sync::Mutex::default(),
     }))
+}
+
+/// Whether a character is East Asian and fills its cell (the blocks of UAX #11 that are wide or full-width).
+fn full_width(cp: u32) -> bool {
+    matches!(cp, 0x1100..=0x115f | 0x2e80..=0xa4cf | 0xa960..=0xa97c | 0xac00..=0xd7a3 | 0xf900..=0xfaff | 0xfe30..=0xfe6f
+        | 0xff01..=0xff60 | 0xffe0..=0xffe6 | 0x20000..=0x3fffd)
 }
 
 /// The advances times `wide`, the ascents, descents and gaps times `high`.
@@ -406,7 +414,7 @@ mod tests {
     #[test]
     fn a_scaled_family_has_other_advances_and_the_twins_do_not() {
         let twins = Arc::new(TwinFonts::at(&crate::repo()));
-        let scaled = scaled(&twins, "Verdana, Tahoma", &BTreeSet::from(['\u{e01}']), [1.5, 1.6]).unwrap();
+        let scaled = scaled(&twins, "Verdana, Tahoma", &BTreeSet::from(['\u{e01}', '\u{6f22}']), [1.5, 1.6]).unwrap();
         let advance = |p: &Arc<dyn FontProvider>, family: &str| {
             let a = p.face(family, true, false)?;
             Some((a.face().advance_width(a.face().glyph_id(u32::from('m'))), a.face().metrics().units_per_em))
@@ -420,5 +428,8 @@ mod tests {
         assert_eq!(advance(&scaled, "Arial"), Some(twin));
         let wide = advance(&scaled, "tahoma").unwrap();
         assert!((f64::from(wide.0) - 1.5 * f64::from(twin.0)).abs() <= 1.0 && wide.1 == twin.1, "{wide:?} {twin:?}");
+        // an ideograph is an em wide in every font, so the wide one has to be wider than that
+        let tahoma = scaled.face("Tahoma", false, false).unwrap();
+        assert_eq!(tahoma.face().advance_width(tahoma.face().glyph_id(0x6f22)), 3 * twin.1 / 2);
     }
 }
