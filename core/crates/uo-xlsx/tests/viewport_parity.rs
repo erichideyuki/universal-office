@@ -263,8 +263,15 @@ fn run(cap_path: &Path, lines_dir: Option<PathBuf>) -> (Totals, String) {
                 let facet = format!("v{vi}@{k}");
                 // the converter reads a `.xls` as Excel (`xls_parity.rs`, DIVERGENCES): what it says of the file is its own
                 let as_excel = key.starts_with("xls/") && !XLS_AS_THE_TS.iter().any(|f| key == format!("xls/{f}.xls"));
-                let why = if as_excel { AS_EXCEL } else { ODD };
-                let odd = as_excel || odd_ref(&book, si);
+                let subnormal = key == "gen/x1/0007";
+                let why = if as_excel {
+                    AS_EXCEL
+                } else if subnormal {
+                    "a subnormal number shows as 0 (uo-numfmt)"
+                } else {
+                    ODD
+                };
+                let odd = as_excel || subnormal || odd_ref(&book, si);
                 let ok = if odd { rep.accept(&key, &facet, &d, why) } else { rep.check(&key, &facet, &d) };
                 if odd && !ok {
                     t.odd += 1;

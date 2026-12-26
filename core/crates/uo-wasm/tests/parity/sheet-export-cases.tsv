@@ -166,14 +166,14 @@
 164	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-sheets.xlsx	pdf	sheet=0 locale=en now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	59345:d9e21c704c7a41f7a9e54f950fbbf4a2
 165	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-sheets.xlsx	csv	strict	9:aa02c395e7ecbb04f410929abacdc2a0
 166	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-sheets.xlsx	pdf	now=46000.25	60490:8d3c3b5a946006fef09f514ab837cf10
-167	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	csv		801:900cea02bc80bcb0669a77a44ffca406
-168	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	tsv		799:173e53ebd489cc47ac98b3be92d6779c
-169	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	ods		2437:360ee7a9917922200157ceb312965f79
+167	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	csv		796:9da7862547cfbf34666f3cf93edcaabf
+168	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	tsv		794:0ecb3937f6f748629d53192b026cb9a9
+169	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	ods		2433:686b530e6a63685d66df2a8e736dd0be
 170	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	xml2003		7887:59ebbc746d053e4297cadde3e40088f9
-171	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	html	full	7253:c5ad87c4f937f47abf4dda8cc3674f99
-172	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	markdown		1200:fbcaa03afad560045ebe86f848d85b42
-173	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	82874:48695fab6e2369aec8fe57198ce8799f
-174	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	pdf	conv now=45678.5	79910:310e2f98fd468d231de725c98eca1755
+171	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	html	full	7248:a89886eff79911ced5c2dc401cc93dbe
+172	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	markdown		1195:4df4e80e503ea85cfa405649d6e40de9
+173	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	pdf	now=45678.5 file=426f6f6b312e786c7378 path=433a5c446f63735c	82868:4e4bc63310de8f48f0a0a013111b97e5
+174	core/crates/uo-xlsx/tests/captures/workbooks/export/ex-text.xlsx	pdf	conv now=45678.5	79878:274cc12566cf19cdc76f016f0bc69706
 175	core/crates/uo-xlsx/tests/captures/workbooks/export-tests/02110da9505febc3.xlsx	csv		35:a0867a6dd563e52e867539ed7c9fdb92
 176	core/crates/uo-xlsx/tests/captures/workbooks/export-tests/02110da9505febc3.xlsx	tsv		35:ad9f0f6535e7382628748c45829b2905
 177	core/crates/uo-xlsx/tests/captures/workbooks/export-tests/02110da9505febc3.xlsx	ods		1272:ab3c400a1bb0bab06defe7f832723ec9
