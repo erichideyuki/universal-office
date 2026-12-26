@@ -12,7 +12,7 @@ use uo_jsnum::conv::truthy;
 use uo_jsnum::math::{abs, ceil, floor, log, log10, max, min, pow, round, sign, sqrt, trunc};
 
 use super::daycount::{
-    Bond, CDate, coup_day_bs, coup_days, coup_days_nc, coup_ncd, coup_num, coup_pcd, days_in_year, diff_date, edate, year_frac,
+    Bond, CDate, coup_day_bs, coup_days, coup_days_nc, coup_ncd, coup_num, coup_pcd, days_in_year, diff_date, dim, edate, year_frac,
     year_frac_parts,
 };
 use super::{F64Buf, LOOP_BUDGET, PRICE_BUDGET, Steps, type_error};
@@ -1879,6 +1879,14 @@ fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: b
     while at(n) < m {
         steps.tick()?;
         n += 1.0;
+    }
+    // the maturity has to be a coupon date; at the end of a month the two need not have the same number of days
+    let month_end = |x: f64| {
+        let d = serial_to_ymd(x, d1904);
+        d.d == dim(d.m, d.y)
+    };
+    if at(n) != m && !(at(n) - m <= 3.0 && month_end(first)) {
+        return Err(ErrorCode::Num);
     }
     Ok(OddF { sdc, sa, x: nq + dsc / nl, n })
 }
