@@ -658,14 +658,11 @@ word/tcell	documents=21
 word/tdend	documents=4
 word/tdhalfpx	documents=6
 word/tdsweep	documents=4
-word/tdsweep/tds-arb11	leaders=2
-word/tdsweep/tds-cal11	leaders=2
 word/tdsweep2	documents=4
 word/tdsweep3	documents=4
 word/textrules	documents=46
 word/tightempty	documents=17
 word/tocdots	documents=25 in-part=6
-word/tocdots/tocdots-font-Calibri	leaders=1
 word/tocdots/tocdots-font-Cambria	leaders=1
 word/tocref	documents=22 in-part=9
 word/toptbl	documents=5

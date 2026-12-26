@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === tds-arb11
-@ why engine: one dot more or less in a leader, where the last one fits by a few hundredths of a point
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -1600,7 +1599,6 @@ l 511.27 = = = Itemx............................................................
 l 523.99 = = = Itemx......................................................................................................................7
 
 === tds-cal11
-@ why engine: one dot more or less in a leader, where the last one fits by a few hundredths of a point
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

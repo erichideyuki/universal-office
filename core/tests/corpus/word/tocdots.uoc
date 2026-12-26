@@ -554,7 +554,6 @@ l 326.21 = 509.42 15.96 Secao16negritoHxg.......................................
 l 346.37 = 509.25 18 Secao18negritoHxg...........................................12 b
 
 === tocdots-font-Calibri
-@ why engine: one dot more or less in a leader, where the last one fits by a few hundredths of a point
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

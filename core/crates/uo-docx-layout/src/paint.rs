@@ -808,7 +808,7 @@ fn paint_leader<E: PaintEnv + ?Sized>(
     let ff = jm::floor(fv);
     let fx = if jm::abs(fv - ff - 0.5) < 1e-6 { ff + jm::rem(ff, 2.0) } else { jm::round(fv) };
     let x0 = display_end(env, p, all, i, fx)?;
-    let x1 = fx + jm::round((pg.x + pg.w) / 2.4);
+    let x1 = fx + right_tab_px(env, p, all, i).unwrap_or_else(|| jm::round((pg.x + pg.w) / 2.4));
     let color = env.intern(&st.color)?;
     let mut r = RunBuf::new(g.face, g.size_pt, color, base_y - st.shift);
     if scale != 1.0 {
@@ -840,10 +840,41 @@ fn paint_leader<E: PaintEnv + ?Sized>(
     Ok(())
 }
 
+/// Where the text after a right tab starts (600-DPI px from the frame), when `all[i]` is one: Word rounds the stop and the
+/// width of the text each to the pixel (`tdsweep/tds-*`: the text goes one pixel on at 8001, 8003, 8006, 8008 twips).
+fn right_tab_px<E: PaintEnv + ?Sized>(env: &E, p: &PreparedPara, all: &[PlacedGlyph], i: usize) -> Option<f64> {
+    if !env.settings().word.text {
+        return None;
+    }
+    let tab = all.get(i)?;
+    let text = all.get(i + 1..)?;
+    let n = text.iter().take_while(|q| glyph_of(p, q.g).is_some_and(|g| g.kind != GlyphKind::Tab)).count();
+    let text = text.get(..n)?;
+    let last = text.last()?;
+    let end = last.x + last.w;
+    let stop = p.tabs.iter().find(|t| t.val == crate::output::TabAlign::Right && (t.pos - end).abs() < 0.5)?;
+    (tab.x + tab.w <= end).then(|| jm::round(stop.pos / 2.4) - px_width(text))
+}
+
+/// The width of a text as Word shows it in the PDF (600-DPI px): from the internal unit (1/4096 pt) with the 32-bit
+/// fixed-point multiplier 8534/2²², in pieces (the longest prefix whose width × 8534 + 2²¹ still fits in 2³²), each
+/// rounded on its own.
+fn px_width(text: &[PlacedGlyph]) -> f64 {
+    let seg = |u: f64| jm::floor((u * 8534.0 + 2_097_152.0) / 4_194_304.0);
+    let (mut px, mut u) = (0.0, 0.0);
+    for q in text {
+        let w = jm::round(q.w / WORD_UNIT);
+        if u > 0.0 && (u + w) * 8534.0 + 2_097_152.0 >= 4_294_967_296.0 {
+            px += seg(u);
+            u = 0.0;
+        }
+        u += w;
+    }
+    px + seg(u)
+}
+
 /// `displayEnd(ctx, all, tab, fx)` (paint.ts:140): the end of the text before the tab as Word
-/// SHOWS it in the PDF (600-DPI px): widths converted from the internal unit (1/4096 pt) with the
-/// 32-bit fixed-point multiplier 8534/2²², the text since the previous tab measured in pieces
-/// (the longest prefix whose width × 8534 + 2²¹ still fits in 2³²), each rounded on its own.
+/// SHOWS it in the PDF (600-DPI px): the text since the previous tab by [`px_width`].
 fn display_end<E: PaintEnv + ?Sized>(env: &mut E, p: &PreparedPara, all: &[PlacedGlyph], i: usize, fx: f64) -> LResult<f64> {
     let tab = all.get(i).ok_or(LayoutError::Internal("paint: displayEnd tab"))?;
     let mut s = i;
@@ -859,19 +890,8 @@ fn display_end<E: PaintEnv + ?Sized>(env: &mut E, p: &PreparedPara, all: &[Place
             return Ok(fx + jm::round(tab.x / 2.4));
         }
     }
-    let seg = |u: f64| jm::floor((u * 8534.0 + 2_097_152.0) / 4_194_304.0);
     let start_x = if s < i { all.get(s).map_or(f64::NAN, |q| q.x) } else { tab.x };
-    let mut px = fx + jm::round(start_x / 2.4);
-    let mut u = 0.0;
-    for q in all.iter().take(i).skip(s) {
-        let w = jm::round(q.w / WORD_UNIT);
-        if u > 0.0 && (u + w) * 8534.0 + 2_097_152.0 >= 4_294_967_296.0 {
-            px += seg(u);
-            u = 0.0;
-        }
-        u += w;
-    }
-    Ok(px + seg(u))
+    Ok(fx + jm::round(start_x / 2.4) + px_width(all.get(s..i).unwrap_or(&[])))
 }
 
 /// `paintMath(out, box, frameX, x, baseY, line, lineId)` (paint.ts:160): an equation's fraction —
