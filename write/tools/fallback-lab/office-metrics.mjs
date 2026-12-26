@@ -4,6 +4,8 @@
 // OS/2): no font file is copied anywhere.
 //
 //   node write/tools/fallback-lab/office-metrics.mjs
+//   node write/tools/fallback-lab/office-metrics.mjs --faces   the rows of office_faces.rs: the four faces of the families
+//                                                              that have an open metric twin, with their VDMX
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -66,6 +68,45 @@ function files(family, where) {
   if (where !== 'cloud') return [join(WIN, where)];
   const d = join(CLOUD, family);
   return existsSync(d) ? readdirSync(d).map((f) => join(d, f)) : [];
+}
+/** The four faces of a family with a metric twin: also the lines (post, OS/2), the average width and the VDMX. */
+const TWINS = [
+  ['Calibri', ['calibri.ttf', 'calibrib.ttf', 'calibrii.ttf', 'calibriz.ttf']],
+  ['Cambria', ['cambria.ttc', 'cambriab.ttf', 'cambriai.ttf', 'cambriaz.ttf']],
+  ['Arial', ['arial.ttf', 'arialbd.ttf', 'ariali.ttf', 'arialbi.ttf']],
+  ['Times New Roman', ['times.ttf', 'timesbd.ttf', 'timesi.ttf', 'timesbi.ttf']],
+  ['Courier New', ['cour.ttf', 'courbd.ttf', 'couri.ttf', 'courbi.ttf']],
+];
+/** The yMax and -yMin (px) that the VDMX of a square device gives the sizes 1, 1.5 … 30.5 pt at 600 dpi, each as its
+ *  distance from usWinAscent and usWinDescent at that size, 'm' for 0. */
+function device(b, o, upm, win) {
+  if (o === undefined) return ['', ''];
+  const ratios = b.readUInt16BE(o + 4);
+  for (let i = 0; i < ratios; i++) {
+    const [x, y0, y1] = [1, 2, 3].map((k) => b[o + 6 + i * 4 + k]);
+    if (x !== 0 && !(y0 <= x && x <= y1)) continue;
+    const g = o + b.readUInt16BE(o + 6 + ratios * 4 + i * 2), at = new Map();
+    for (let k = 0; k < b.readUInt16BE(g); k++) at.set(b.readUInt16BE(g + 4 + k * 6), [b.readInt16BE(g + 6 + k * 6), -b.readInt16BE(g + 8 + k * 6)]);
+    return [0, 1].map((side) => Array.from({ length: 60 }, (_, k) => {
+      const ppem = Math.round(((k + 2) * 25) / 6);
+      return String.fromCharCode(109 + at.get(ppem)[side] - Math.round((win[side] * ppem) / upm));
+    }).join(''));
+  }
+  return ['', ''];
+}
+if (process.argv.includes('--faces')) {
+  for (const [family, list] of TWINS) {
+    list.forEach((file, i) => {
+      const b = readFileSync(join(WIN, file));
+      const t = tables(b, b.toString('latin1', 0, 4) === 'ttcf' ? b.readUInt32BE(12) : 0);
+      const os2 = t['OS/2'], i16 = (at) => b.readInt16BE(at), u16 = (at) => b.readUInt16BE(at);
+      const upm = u16(t.head + 18), win = [u16(os2 + 74), u16(os2 + 76)];
+      const [up, down] = device(b, t.VDMX, upm, win);
+      console.log(`    face(\n        row("${family.toLowerCase()}", ${upm}, (${[4, 6, 8].map((k) => i16(t.hhea + k)).join(', ')}), (${[68, 70, 72].map((k) => i16(os2 + k)).join(', ')}), (${win.join(', ')}), 0x${u16(os2 + 62).toString(16).padStart(4, '0')}, 0x${b.readUInt32BE(os2 + 78).toString(16).padStart(8, '0')}),`);
+      console.log(`        ${i},\n        ${i16(os2 + 2)},\n        (${i16(os2 + 28)}, ${i16(os2 + 26)}),\n        (${i16(t.post + 8)}, ${i16(t.post + 10)}),\n        ${i16(os2 + 24)},\n        "${up}",\n        "${down}",\n    ),`);
+    });
+  }
+  process.exit(0);
 }
 const hex = (n, w) => `0x${n.toString(16).padStart(w, '0')}`;
 for (const [family, where] of FAMILIES) {

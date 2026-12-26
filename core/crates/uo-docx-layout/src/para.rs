@@ -29,7 +29,8 @@ use crate::output::{TabAlign, TabStop};
 use crate::word::{self, ColorRef, FontSlot, LevelSrc, NumberMarker};
 use uo_fonts::catalog::office_metrics::OfficeVertical;
 use uo_fonts::catalog::script_fallbacks::{
-    FallbackStyle, OfficeApp, Script, WordChain, panose_serif, script_fallbacks, script_of, word_chain,
+    FallbackStyle, OfficeApp, Script, WordChain, east_asian_panose, panose_serif, script_fallbacks, script_of, word_chain,
+    word_east_asian_style,
 };
 use uo_fonts::symbol::SymbolFont;
 use uo_jsnum::math as jm;
@@ -533,6 +534,11 @@ pub(crate) fn cjk(cp: u32) -> bool {
         || (0x3000..=0x303f).contains(&cp)
 }
 
+/// The ideographs past U+FFFF (extension B and later), which [`cjk`] of the frozen TS leaves out.
+fn supplementary_han(cp: u32) -> bool {
+    (0x20000..=0x3ffff).contains(&cp)
+}
+
 /// Hangul syllables and compatibility jamo: Word does not break a line between them (a Korean line breaks at spaces;
 /// measured in every font tried, with or without a ko-KR language — record "CJK line breaks").
 fn hangul(cp: u32) -> bool {
@@ -897,6 +903,26 @@ impl Drawn {
     }
 }
 
+/// Where Word's font fallback is in the text: the characters a font lacks go on in the font the one before them fell back
+/// to, as far as it has them (record "Han fallback runs").
+#[derive(Clone, Copy, Default)]
+struct Following {
+    /// the font Word drew the character before with, when its own lacked it, and whether that was of the eastAsia slot
+    font: Option<(bool, &'static str)>,
+    /// a character past U+FFFF follows in the run: Word then takes the text before it for East Asian
+    supplementary: bool,
+}
+
+/// How Word goes about a character its font lacks.
+#[derive(Clone, Copy)]
+struct FallbackWay {
+    style: FallbackStyle,
+    /// the character is of an eastAsia slot that names a font
+    slot: bool,
+    /// the font of the slot has no Han: MS Mincho is in its place, before the font of [`Following`]
+    mincho: bool,
+}
+
 /// What [`Prep::script_substitute_face`] found.
 #[derive(Clone, Copy)]
 enum Sub {
@@ -932,6 +958,7 @@ struct Prep<'p, 'c, 'a> {
     /// front C: the ZWJ/ZWNJ the glyphs leave out (`(index of the glyph they precede, code unit)`), shaped with their
     /// neighbours
     joiners: Vec<(u32, u16)>,
+    follow: Following,
 }
 
 impl<'c, 'a> Prep<'_, 'c, 'a> {
@@ -1001,7 +1028,11 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
 
     /// `faceFor(ctx, rpr, cp, style, symFont)` (para.ts:266).
     fn face_for(&mut self, rpr: &RPr, cp: u32, bold0: bool, italic0: bool, sym_font: Option<&str>) -> LResult<FaceId> {
-        Ok(self.face_for_drawn(rpr, cp, bold0, italic0, sym_font)?.face)
+        // (a face asked for its metrics is no character of the text)
+        let follow = std::mem::take(&mut self.follow);
+        let drawn = self.face_for_drawn(rpr, cp, bold0, italic0, sym_font);
+        self.follow = follow;
+        Ok(drawn?.face)
     }
 
     /// [`Self::face_for`] with the Microsoft font the face stands in for, when Word would draw `cp` with a font this host
@@ -1011,9 +1042,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         let rf = rpr.r_fonts.as_deref();
         let (mut bold, mut italic) = (bold0, italic0);
         let ea_all = self.doc_default_east_asian();
+        let following = self.follow.font.take();
         let family: Option<&str> = if str_truthy(sym_font) && ((0xf000..=0xf0ff).contains(&cp) || !cjk(cp)) {
             sym_font
-        } else if cjk(cp) || ea_all {
+        } else if cjk(cp) || ea_all || (!self.cx.opts.ts_script_fallbacks && supplementary_han(cp)) {
             word::font_of_slot(rf, FontSlot::EastAsia, theme).or_else(|| word::font_of_slot(rf, FontSlot::Ascii, theme))
         } else if cs(cp) || rpr.cs == Some(true) || rpr.rtl == Some(true) {
             bold = rpr.b_cs == Some(true);
@@ -1053,7 +1085,8 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             return Ok(Drawn::own(self.cx.face(Some("Calibri"), false, false)?));
         }
         let word_fb = (!self.cx.opts.ts_east_asian_default_lang, !self.cx.opts.ts_thai_fallback);
-        let scripts = if self.cx.opts.ts_script_fallbacks { None } else { Some(self.fallback_style(rpr, cp, face)?) };
+        let way = if self.cx.opts.ts_script_fallbacks { None } else { Some(self.fallback_way(rpr, cp, face, bold, italic)?) };
+        let scripts = way.map(|w| w.style);
         let script = scripts.and_then(|_| script_of(cp));
         // script substitutes (2026-12, record `uo-docx-layout.md` "Script substitutes"): a family Word draws the script
         // with — the run's own (a CJK or Indic Office font named by the document) or one of Word's measured fallbacks —
@@ -1063,6 +1096,34 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         {
             return Ok(Drawn::office(f, Some(fam)));
         }
+        // the font the text before fell back to, as long as it has the characters; MS Mincho in the place of the slot's font
+        // is asked before it
+        if let (Some(way), Some(sc)) = (way, script) {
+            let stay = following.filter(|&(slot, _)| slot == way.slot).map(|(_, f)| f);
+            for fb in way.mincho.then_some("MS Mincho").into_iter().chain(stay) {
+                let f = self.cx.face(Some(fb), bold, italic)?;
+                let drawn = if self.draws_as(f, fb)? {
+                    if self.glyph_id(f, cp)? == 0 {
+                        continue;
+                    }
+                    Drawn::own(f)
+                } else {
+                    // (a symbol in an East Asian font has the substitute of that font's script)
+                    let han = uo_fonts::catalog::script_substitute(&uo_text::case::to_lowercase_str(fb), sc.tag()).is_none();
+                    match self.script_substitute_face(fb, if han { Script::Hani } else { sc }, cp, bold, italic)? {
+                        Sub::Found(s) => Drawn::office(s, Some(fb)),
+                        // not here yet: the loop below asks for it
+                        Sub::Absent if way.mincho && fb == "MS Mincho" => break,
+                        Sub::Lacks | Sub::Absent => continue,
+                    }
+                };
+                if stay == Some(fb) {
+                    self.follow.font = following;
+                }
+                return Ok(drawn);
+            }
+        }
+        let falls = |fb: &'static str| way.map(|w| (w.slot, fb));
         let measured = match (scripts, script) {
             (Some(st), Some(sc)) => script_fallbacks(OfficeApp::Word, sc, st).len(),
             _ => 0,
@@ -1082,8 +1143,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             _ => None,
         };
         // a substitute that may still arrive (absent, or its slice not here yet): the families after it are not asked for
-        // theirs, so a host fetches only what Word's own family would draw
+        // theirs, so a host fetches only what Word's own family would draw. (Without slices the East Asian substitutes are
+        // whole and here from the start, or never: the next one that is here draws the character.)
         let mut pending = false;
+        let whole = matches!(script, Some(Script::Hani | Script::Hang | Script::Bopo)) && self.cx.provider.cjk_slices().is_none();
         for (i, fb) in fallback_order(cp, self.font(face)?, word_fb, scripts).into_iter().enumerate() {
             let f = self.cx.face(Some(fb), bold, italic)?;
             let has = self.glyph_id(f, cp)? != 0;
@@ -1093,15 +1156,19 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
                 // Word's family itself (or its metric stand-in) first; when the host lacks it, its open substitute comes
                 // before whatever the substitution chain put in its place
                 if has && self.draws_as(f, fb)? {
+                    self.follow.font = falls(fb);
                     return Ok(Drawn::own(f));
                 }
                 if !pending {
                     match self.script_substitute_face(fb, sc, cp, bold, italic)? {
-                        Sub::Found(s) => return Ok(Drawn::office(s, Some(fb))),
+                        Sub::Found(s) => {
+                            self.follow.font = falls(fb);
+                            return Ok(Drawn::office(s, Some(fb)));
+                        }
                         // its substitute is here and lacks the character: so does Word's font (Word goes on)
                         Sub::Lacks => {}
                         Sub::Absent => {
-                            pending = true;
+                            pending = !whole;
                             if word_family.is_none() && !self.draws_as(f, fb)? {
                                 word_family = Some(fb);
                             }
@@ -1127,6 +1194,7 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             {
                 match self.script_substitute_face(fb, sc, cp, bold, italic)? {
                     Sub::Found(s) => {
+                        self.follow.font = falls(word_family.unwrap_or(fb));
                         return Ok(match run_line {
                             Some(line) => Drawn { face: s, line },
                             None => Drawn::office(s, word_family.or(Some(fb))),
@@ -1137,6 +1205,7 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
                 }
             }
             if has {
+                self.follow.font = falls(word_family.unwrap_or(fb));
                 // a Microsoft font itself (or its metric stand-in) keeps its own numbers; an open font after a missing
                 // Microsoft one (Noto Sans Symbols 2 after Segoe UI Symbol), or the stand-in of a missing one, takes Word's
                 if let Some(line) = run_line {
@@ -1208,18 +1277,38 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         Ok(out)
     }
 
-    /// Script fallbacks measured in Word (2026-12, record `uo-fonts.md`): what decides among the Word families of `cp`'s
-    /// script (`uo_fonts::catalog::script_fallbacks`) drawn with `face`. A CJK character under an eastAsia slot the run
-    /// names (by name or theme reference, even one resolving to nothing) takes MS Mincho, and Hangul/Bopomofo their serif
-    /// faces only under Times New Roman by name (measured: Georgia → Malgun Gothic); without the slot, and for every other
-    /// script, the class of the face drawing the run (its PANOSE).
-    fn fallback_style(&mut self, rpr: &RPr, cp: u32, face: FaceId) -> LResult<FallbackStyle> {
-        let rf = rpr.r_fonts.as_deref();
-        if cjk(cp) && rf.is_some_and(|r| r.east_asia.is_some() || r.east_asia_theme.as_deref().is_some_and(|t| !t.is_empty())) {
-            let name = word::font_of_slot(rf, FontSlot::EastAsia, &self.fmt.theme);
-            return Ok(FallbackStyle { serif: name.is_some_and(|n| n.eq_ignore_ascii_case("Times New Roman")), slot_named: true });
+    /// Script fallbacks measured in Word (2026-12, record `uo-fonts.md` and "Han fallback runs"): what decides among the Word
+    /// families of `cp`'s script (`uo_fonts::catalog::script_fallbacks`) drawn with `face`. An East Asian character: the
+    /// class of the font its eastAsia slot names; of MS Mincho, which stands in for one without Han (also a theme reference
+    /// that resolves to nothing) and in a run that goes on with a character past U+FFFF; or of the text's own font, when
+    /// the slot names none or Times New Roman. Any other script: the class of the face drawing the run (its PANOSE).
+    fn fallback_way(&mut self, rpr: &RPr, cp: u32, face: FaceId, bold: bool, italic: bool) -> LResult<FallbackWay> {
+        let panose = |p: &Self, f: FaceId| -> LResult<_> { Ok(p.font(f)?.metrics().panose) };
+        let of_text = |style| FallbackWay { style, slot: false, mincho: false };
+        if !(cjk(cp) || supplementary_han(cp)) {
+            let serif = panose_serif(panose(self, face)?.as_ref().map(|p| &p[..]));
+            return Ok(of_text(FallbackStyle { serif, slot_named: false }));
         }
-        Ok(FallbackStyle { serif: panose_serif(self.font(face)?.metrics().panose.as_ref().map(|p| &p[..])), slot_named: false })
+        let mincho = FallbackWay { style: word_east_asian_style(Some(&east_asian_panose("MS Mincho"))), slot: true, mincho: true };
+        let (rf, theme) = (rpr.r_fonts.as_deref(), &self.fmt.theme);
+        let name = word::font_of_slot(rf, FontSlot::EastAsia, theme);
+        let named = rf.is_some_and(|r| r.east_asia.is_some() || r.east_asia_theme.as_deref().is_some_and(|t| !t.is_empty()));
+        if !named || name.is_some_and(|n| n.eq_ignore_ascii_case("Times New Roman")) {
+            if self.follow.supplementary {
+                return Ok(mincho);
+            }
+            let text = self.cx.face(word::font_of_slot(rf, FontSlot::Ascii, theme), bold, italic)?;
+            return Ok(of_text(word_east_asian_style(panose(self, text)?.as_ref().map(|p| &p[..]))));
+        }
+        let Some(name) = name else { return Ok(mincho) };
+        if !cjk_font_name(name) && self.glyph_id(face, 0x4e00)? == 0 {
+            return Ok(mincho);
+        }
+        let style = match panose(self, face)? {
+            Some(p) if self.draws_as(face, name)? => word_east_asian_style(Some(&p[..])),
+            _ => word_east_asian_style(Some(&east_asian_panose(name))),
+        };
+        Ok(FallbackWay { style, slot: true, mincho: false })
     }
 
     /// WordCraft study (fields, C1): `m` with Symbol's or Wingdings' vertical metrics when the run asks for one of them
@@ -1603,8 +1692,10 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
         // `ideographic_breaks`); the frozen TS breaks after every one
         let word_cjk = !self.cx.opts.ts_cjk_break_everywhere;
         let ideo = !word_cjk || !chars.iter().any(|&(_, _, c)| cjk(c)) || self.ideographic_breaks(rpr)?;
+        let last_supplementary = chars.iter().rposition(|&(_, _, c)| c > 0xffff);
         for i in 0..chars.len() {
             let Some(&(start, n, cp)) = chars.get(i) else { break };
+            self.follow.supplementary = last_supplementary.is_some_and(|k| i <= k);
             let ch = t.get(start..start + n).unwrap_or(&[]);
             let n32 = u32::try_from(n).unwrap_or(2);
             // zero-width invisibles (BOM/ZWNBSP, ZWJ/ZWNJ): no glyph, no face; the ZWNBSP glues
@@ -1733,6 +1824,7 @@ impl<'c, 'a> Prep<'_, 'c, 'a> {
             self.glyphs.push(g);
             off = off.wrapping_add(n32);
         }
+        self.follow.supplementary = false;
         Ok(())
     }
 
@@ -2529,6 +2621,7 @@ pub fn para_visibility(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPara
         math: Vec::new(),
         sym_role: None,
         joiners: Vec::new(),
+        follow: Following::default(),
     };
     let hidden = |r: &RPr| r.vanish == Some(true) || r.spec_vanish == Some(true);
     let empty = RPr::default();
@@ -2601,6 +2694,7 @@ pub fn prepare_paragraph(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, para: LPa
         math: Vec::new(),
         sym_role: None,
         joiners: Vec::new(),
+        follow: Following::default(),
     };
     let yen = settings.compat.get("doNotLeaveBackslashAlone") == Some(&true) && p.doc_east_asia_cjk()?;
     let empty = RPr::default();
@@ -3587,6 +3681,7 @@ pub fn is_cjk_font(cx: &mut Cx<'_, '_>, flow: &mut dyn PrepFlow, name: Option<&s
         math: Vec::new(),
         sym_role: None,
         joiners: Vec::new(),
+        follow: Following::default(),
     };
     p.is_cjk_font(name)
 }

@@ -4,6 +4,7 @@
 
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
+use crate::catalog::office_faces::OfficeFace;
 use crate::cmap::{Cmap, CmapScoring};
 use crate::colr::{self, ColorLayer, ColrInfo};
 use crate::error::{FontError, Result};
@@ -46,7 +47,21 @@ pub struct FontMetrics {
 
 /// A parsed font. Clones share the same data.
 #[derive(Clone)]
-pub struct Face(Arc<FaceData>);
+pub struct Face(Arc<FaceData>, Option<Arc<Office>>);
+
+/// The numbers of the Microsoft font an open twin stands in for ([`Face::standing_in_for`]).
+struct Office {
+    face: &'static OfficeFace,
+    /// in the units of the twin
+    metrics: FontMetrics,
+}
+
+impl std::fmt::Debug for Face {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let office = self.office().map(|o| (o.vertical.family, o.style));
+        f.debug_struct("Face").field("glyphs", &self.0.num_glyphs).field("office", &office).finish_non_exhaustive()
+    }
+}
 
 struct FaceData {
     bytes: Arc<[u8]>,
@@ -131,23 +146,26 @@ impl Face {
         }
         let cmap_table = req(Tag::CMAP)?;
         let cmap = Cmap::parse(view, u64::from(cmap_table.offset), CmapScoring::Face, limits)?;
-        Ok(Face(Arc::new(FaceData {
-            bytes,
-            dir,
-            metrics,
-            num_glyphs,
-            number_of_h_metrics,
-            hmtx_offset,
-            cmap,
-            kerning: OnceLock::new(),
-            gsub: OnceLock::new(),
-            vdmx: OnceLock::new(),
-            colr: OnceLock::new(),
-            outlines: Mutex::new(OutlineCache::default()),
-            limits: *limits,
-            #[cfg(feature = "shape")]
-            shaper: OnceLock::new(),
-        })))
+        Ok(Face(
+            Arc::new(FaceData {
+                bytes,
+                dir,
+                metrics,
+                num_glyphs,
+                number_of_h_metrics,
+                hmtx_offset,
+                cmap,
+                kerning: OnceLock::new(),
+                gsub: OnceLock::new(),
+                vdmx: OnceLock::new(),
+                colr: OnceLock::new(),
+                outlines: Mutex::new(OutlineCache::default()),
+                limits: *limits,
+                #[cfg(feature = "shape")]
+                shaper: OnceLock::new(),
+            }),
+            None,
+        ))
     }
 
     pub fn bytes(&self) -> &Arc<[u8]> {
@@ -155,7 +173,43 @@ impl Face {
     }
 
     pub fn metrics(&self) -> &FontMetrics {
-        &self.0.metrics
+        self.1.as_ref().map_or(&self.0.metrics, |o| &o.metrics)
+    }
+
+    /// The same font with the numbers of the Microsoft font it stands in for: its metrics (in this font's units, the PANOSE
+    /// its own) and its VDMX. The glyphs and the advances stay this font's.
+    #[must_use]
+    pub fn standing_in_for(&self, face: &'static OfficeFace) -> Face {
+        let (own, of) = (&self.0.metrics, face.metrics());
+        let (to, from) = (i32::from(own.units_per_em), i32::from(of.units_per_em).max(1));
+        let unit = |v: i16| i16::try_from((2 * i32::from(v) * to + from).div_euclid(2 * from)).unwrap_or(v);
+        let win = |v: u16| u16::try_from((2 * i32::from(v) * to + from) / (2 * from)).unwrap_or(v);
+        let metrics = FontMetrics {
+            units_per_em: own.units_per_em,
+            ascender: unit(of.ascender),
+            descender: unit(of.descender),
+            line_gap: unit(of.line_gap),
+            us_win_ascent: win(of.us_win_ascent),
+            us_win_descent: win(of.us_win_descent),
+            s_typo_ascender: unit(of.s_typo_ascender),
+            s_typo_descender: unit(of.s_typo_descender),
+            s_typo_line_gap: unit(of.s_typo_line_gap),
+            fs_selection: of.fs_selection,
+            code_page_range1: of.code_page_range1,
+            y_superscript_y_offset: of.y_superscript_y_offset.map(unit),
+            x_avg_char_width: of.x_avg_char_width.map(unit),
+            panose: own.panose,
+            strikeout: of.strikeout.map(|(at, size)| (unit(at), unit(size))),
+            underline_position: unit(of.underline_position),
+            underline_thickness: unit(of.underline_thickness),
+        };
+        Face(Arc::clone(&self.0), Some(Arc::new(Office { face, metrics })))
+    }
+
+    /// The Microsoft font whose numbers this face has ([`Face::standing_in_for`]).
+    #[must_use]
+    pub fn office(&self) -> Option<&'static OfficeFace> {
+        self.1.as_ref().map(|o| o.face)
     }
 
     pub fn num_glyphs(&self) -> u16 {
@@ -223,6 +277,9 @@ impl Face {
     /// The VDMX entry of a pixel size (the group of the first ratio that serves a square device,
     /// read once); `None` without a readable VDMX or for a size it does not list.
     pub fn vdmx(&self, ppem: u16) -> Option<VdmxEntry> {
+        if let Some(o) = &self.1 {
+            return o.face.vdmx(ppem);
+        }
         let table = self.0.vdmx.get_or_init(|| {
             let record = self.0.dir.last(Tag::VDMX)?;
             vdmx::parse(View::new(&self.0.bytes), record)

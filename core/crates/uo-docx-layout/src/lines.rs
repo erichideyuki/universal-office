@@ -232,6 +232,67 @@ pub trait LineEnv {
     }
 }
 
+/// `w:textAlignment` of a line whose characters differ in height: how far under the common line of the alignment the
+/// baseline of a character is, for its ascent and descent in 600-dpi pixels (twips). Word aligns the tops or the middles;
+/// at the bottom the baselines differ by half of the descents (measured, no reason known: `textrules/tr-align-*`,
+/// `rc-para/pa-textalign-*`).
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct TextAlign {
+    up: f64,
+    down: f64,
+}
+
+impl TextAlign {
+    pub fn of(p: &PreparedPara) -> Option<TextAlign> {
+        let (up, down) = match p.ppr.text_alignment.as_deref()? {
+            "top" => (1.0, 0.0),
+            "center" => (0.5, 0.5),
+            "bottom" => (0.0, 0.5),
+            _ => return None,
+        };
+        Some(TextAlign { up, down })
+    }
+
+    pub fn place(self, (ascent, descent): (f64, f64)) -> f64 {
+        (self.up * ascent - self.down * descent) * 2.4
+    }
+
+    /// The same of the glyph that gives the line its height: its font as it is, a pixel begun counting whole.
+    pub fn line_place(self, m: &FaceMetrics, size_pt: f64) -> f64 {
+        let em = (size_pt * 600.0) / 72.0;
+        self.place((jm::ceil(m.bare_ascent * em), jm::ceil(m.descent * em)))
+    }
+
+    /// The size a character is aligned by: a superscript or a subscript as the text it belongs to.
+    pub fn size(p: &PreparedPara, g: &Glyph) -> f64 {
+        let rpr = p.styles.get(g.style.0 as usize).map(|s| &s.rpr);
+        match rpr.filter(|r| matches!(r.vert_align.as_deref(), Some("superscript" | "subscript"))) {
+            Some(r) => r.sz.filter(|v| !v.is_null()).map_or(20.0, |v| v.to_number()) / 2.0,
+            None => g.size_pt,
+        }
+    }
+
+    /// The glyph the others are aligned with, the one that gives the line its ascent: its face and size. `None`: the
+    /// characters are all alike, or a picture is among them (not measured).
+    pub fn tallest<'g>(p: &PreparedPara, line: impl Iterator<Item = Cow<'g, Glyph>>) -> Option<(FaceId, f64)> {
+        let mut tallest: Option<(f64, FaceId, f64)> = None;
+        let mut mixed = false;
+        for v in line {
+            if v.kind == GlyphKind::Obj && v.adv > 0.0 {
+                return None;
+            }
+            if matches!(v.kind, GlyphKind::Char | GlyphKind::Nbsp) {
+                let size = TextAlign::size(p, &v);
+                mixed |= tallest.is_some_and(|(_, f, s)| f != v.face || (s - size).abs() > 0.01);
+                if tallest.is_none_or(|(a, ..)| v.asc > a) {
+                    tallest = Some((v.asc, v.face, size));
+                }
+            }
+        }
+        tallest.filter(|_| mixed).map(|(_, face, size)| (face, size))
+    }
+}
+
 /// `FIXED_SPACE(cp)` (lines.ts:9): fixed-width spaces (en, em, thin, ideographic…), outside
 /// justification.
 fn fixed_space(cp: u32) -> bool {
@@ -1470,6 +1531,23 @@ impl LineBreaker {
                     desc = jm::max(desc, om.descent * v.size_pt * 20.0);
                 }
             }
+        }
+        // `w:textAlignment`: the line holds the characters where they are aligned
+        if s.word.text
+            && let Some(align) = TextAlign::of(p)
+            && let Some((face, size)) = TextAlign::tallest(p, content.iter().map(|v| Cow::Borrowed(&**v)))
+        {
+            let line = align.line_place(&env.face_metrics(face)?, size);
+            let (mut top, mut bottom) = (0.0, 0.0);
+            for v in &content {
+                if !matches!(v.kind, GlyphKind::Char | GlyphKind::Nbsp) {
+                    continue;
+                }
+                let drop = align.line_place(&env.face_metrics(v.face)?, TextAlign::size(p, v)) - line;
+                top = jm::max(top, v.asc - drop);
+                bottom = jm::max(bottom, v.desc + drop);
+            }
+            (asc, desc, t_asc, t_desc) = (top, bottom, top, bottom);
         }
         // a line with inline objects only: at least the height of the object RUN's face (the low
         // object sits at its foot) — oracle imgsmall; the tall object sets the line (imgbr)

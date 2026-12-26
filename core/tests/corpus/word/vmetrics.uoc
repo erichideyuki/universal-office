@@ -2970,7 +2970,6 @@ l 139.34 = 333.72 = Hxg727
 l 227.3 = 334.15 = Hxg728
 
 === vm-cambria
-@ why font: Caladea is in 1/1000 em, and its rounded metrics add up to 0.4 pt over a page of Cambria
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

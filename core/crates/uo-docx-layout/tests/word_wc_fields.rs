@@ -870,7 +870,7 @@ fn resolve(name: &str, have: &[&'static str], table_xml: &str, rules: bool) -> (
     let mut ft = FaceTable::new();
     let mut res = uo_render::Resources::new();
     let lr = if rules {
-        LookupRules { postscript: true, charset_suffix: true, symbol_charset: true, thai: true, ui_lcid: 0x416 }
+        LookupRules { postscript: true, charset_suffix: true, symbol_charset: true, thai: true, office_numbers: true, ui_lcid: 0x416 }
     } else {
         LookupRules::default()
     };
@@ -987,7 +987,8 @@ fn full_names_resolve_in_the_viewer_policy() {
         let e = ft.entry(id)?;
         Some((e.answer.family.clone(), e.answer.bold, e.answer.italic))
     };
-    let word = LookupRules { postscript: true, charset_suffix: true, symbol_charset: true, thai: true, ui_lcid: 0x416 };
+    let word =
+        LookupRules { postscript: true, charset_suffix: true, symbol_charset: true, thai: true, office_numbers: true, ui_lcid: 0x416 };
     assert_eq!(resolve("Liberation Sans Bold", word), Some(("Liberation Sans".into(), true, false)));
     assert_eq!(resolve("Liberation Sans Bold Italic", word), Some(("Liberation Sans".into(), true, true)));
     assert_eq!(resolve("Liberation Sans", word), Some(("Liberation Sans".into(), false, false)));

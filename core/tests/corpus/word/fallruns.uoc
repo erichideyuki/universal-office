@@ -1,0 +1,1198 @@
+uo-corpus 1
+
+=== arial
+--- [Content_Types].xml < @[Content_Types].xml-15
+@@ 1 1
+--- _rels/.rels < @.rels-6
+@@ 1 1
+@@ 3 3
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+--- word/_rels/document.xml.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>
+--- word/styles.xml < @styles.xml-23
+@@ 1 2
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+@@ 9 1
+<w:lang w:val="en-US"/>
+@@ 17 1
+</w:docDefaults>
+@@ 20 42
+</w:style>
+--- word/settings.xml < @settings.xml-6
+@@ 1 5
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+--- word/document.xml
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+<w:body>
+<w:p>
+<w:pPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Arial"/>
+</w:rPr>
+<w:t xml:space="preserve">#0 测漢</w:t>
+</w:r>
+</w:p>
+@+ 3 7
+<w:t xml:space="preserve">#1 漢测字</w:t>
+@+ 11 9
+<w:t xml:space="preserve">#2 說文</w:t>
+@+ 21 9
+<w:t xml:space="preserve">#3 㐀本</w:t>
+@+ 31 9
+<w:t xml:space="preserve">#4 门說</w:t>
+@+ 41 9
+<w:t xml:space="preserve">#5 漢说日㐀本說語</w:t>
+@+ 51 9
+<w:t xml:space="preserve">#6 测门說㐀𠀀</w:t>
+@+ 61 9
+<w:t xml:space="preserve">#7 說㐀测𠀀</w:t>
+@+ 71 9
+<w:t xml:space="preserve">#8 漢한日</w:t>
+@+ 81 9
+<w:t xml:space="preserve">#9 한漢测</w:t>
+@+ 91 9
+<w:t xml:space="preserve">#10 ㄅ漢</w:t>
+@+ 101 9
+<w:t xml:space="preserve">#11 测ㄅ한</w:t>
+@+ 111 9
+<w:t xml:space="preserve">#12 漢★日</w:t>
+@+ 121 9
+<w:t xml:space="preserve">#13 ★漢</w:t>
+@+ 131 9
+<w:t xml:space="preserve">#14 漢☐日</w:t>
+@+ 141 9
+<w:t xml:space="preserve">#15 한★</w:t>
+@+ 151 9
+<w:t xml:space="preserve">#16 漢⇒日</w:t>
+@+ 161 9
+<w:t xml:space="preserve">#17 測门𠀀漢测字</w:t>
+@+ 171 9
+<w:t xml:space="preserve">#18 測说 abc 𠀀</w:t>
+@+ 181 9
+<w:t xml:space="preserve">#19 ☐⇒★</w:t>
+@+ 191 9
+<w:t xml:space="preserve">#20 ⇒★</w:t>
+@+ 201 9
+<w:t xml:space="preserve">#21 込畑</w:t>
+@+ 211 9
+<w:t xml:space="preserve">#22 한込</w:t>
+@+ 221 9
+<w:t xml:space="preserve">#23 测 漢</w:t>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !covers
+Angsana New	02020603050405020304	
+Aptos	020B0004020202020204	☐
+Arial	020B0604020202020204	
+Batang	02030600000101010101	⇒★字文日本測漢畑語說한
+Calibri	020F0502020204030204	
+Cambria	02040503050406030204	⇒
+Cambria Math	02040503050406030204	⇒
+Courier New	02070309020205020404	
+Dotum	020B0600000101010101	⇒★字文日本測漢畑語說한
+Ebrima	02000000000000000000	
+Gadugi	020B0502040204020203	
+Georgia	02040502050405020303	
+Leelawadee UI	020B0502040204020203	
+MS Gothic	020B0609070205080204	⇒★☐字文日本測漢畑語込
+MS Mincho	02020609040205080304	⇒★☐字文日本測漢畑語込
+MS PMincho	02020600040205080304	⇒★☐字文日本測漢畑語込
+MV Boli	02000500030200090000	
+Malgun Gothic	020B0503020000020004	⇒★㐀字文日本測漢畑語說한
+Microsoft Himalaya	01010100010101010101	
+Microsoft JhengHei	020B0604030504040204	★ㄅ㐀字文日本测測漢畑語說说込门
+Microsoft YaHei	020B0503020204020204	★ㄅ㐀字文日本测測漢畑語說说込门
+Microsoft Yi Baiti	03000500000000000000	
+MingLiU	02020509000000000000	★ㄅ㐀字文日本测測漢畑語說说込门
+MingLiU-ExtB	02020500000000000000	𠀀
+Mongolian Baiti	03000500000000000000	
+Myanmar Text	020B0502040204020203	
+Nirmala UI	020B0502040204020203	
+PMingLiU	02020500000000000000	★ㄅ㐀字文日本测測漢畑語說说込门
+PMingLiU-ExtB	02020500000000000000	𠀀
+Segoe UI	020B0502040204020203	
+Segoe UI Emoji	020B0502040204020203	⇒☐
+Segoe UI Historic	020B0502040204020203	
+Segoe UI Symbol	020B0502040204020203	⇒★☐
+SimSun	02010600030101010101	★ㄅ㐀字文日本测測漢畑語說说込门
+Sylfaen	010A0502050306030303	
+Tahoma	020B0604030504040204	
+Times New Roman	02020603050405020304	
+Yu Gothic	020B0400000000000000	⇒★字文日本測漢畑語說込门
+--- !faces
+0	Microsoft JhengHei	测
+0	MS Mincho	漢
+1	MS Mincho	漢
+1	Microsoft JhengHei	测
+1	MS Mincho	字
+2	Yu Gothic	說
+2	MS Mincho	文
+3	Malgun Gothic	㐀
+3	MS Mincho	本
+4	Yu Gothic	门說
+5	MS Mincho	漢
+5	Microsoft JhengHei	说
+5	MS Mincho	日
+5	Malgun Gothic	㐀
+5	MS Mincho	本
+5	Yu Gothic	說
+5	MS Mincho	語
+6	Microsoft JhengHei	测门說㐀
+6	MingLiU-ExtB	𠀀
+7	Yu Gothic	說
+7	Malgun Gothic	㐀
+7	Microsoft JhengHei	测
+7	MingLiU-ExtB	𠀀
+8	MS Mincho	漢
+8	Malgun Gothic	한
+8	MS Mincho	日
+9	Malgun Gothic	한
+9	MS Mincho	漢
+9	Microsoft JhengHei	测
+10	Microsoft JhengHei	ㄅ
+10	MS Mincho	漢
+11	Microsoft JhengHei	测ㄅ
+11	Malgun Gothic	한
+12	MS Mincho	漢
+12	Segoe UI Symbol	★
+12	MS Mincho	日
+13	Segoe UI Symbol	★
+13	MS Mincho	漢
+14	MS Mincho	漢
+14	Segoe UI Symbol	☐
+14	MS Mincho	日
+15	Malgun Gothic	한
+15	Segoe UI Symbol	★
+16	MS Mincho	漢
+16	Cambria Math	⇒
+16	MS Mincho	日
+17	MS Mincho	測
+17	Yu Gothic	门
+17	MingLiU-ExtB	𠀀
+17	MS Mincho	漢
+17	Microsoft JhengHei	测
+17	MS Mincho	字
+18	MS Mincho	測
+18	Microsoft JhengHei	说
+18	MingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS Mincho	込畑
+22	Malgun Gothic	한
+22	MS Mincho	込
+23	Microsoft JhengHei	测
+23	MS Mincho	漢
+
+=== batang
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml = arial
+--- word/settings.xml = arial
+--- word/document.xml < arial
+@@ 8 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 18 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 28 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 38 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 48 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 58 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 68 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 78 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 88 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 98 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 108 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 118 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 128 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 138 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 148 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 158 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 168 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 178 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 188 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 198 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 208 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 218 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 228 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+@@ 238 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Batang"/>
+--- !covers = arial
+--- !faces
+0	SimSun	测
+0	Batang	漢
+1	Batang	漢
+1	SimSun	测
+1	Batang	字
+2	Batang	說文
+3	SimSun	㐀
+3	Batang	本
+4	Yu Gothic	门
+4	Batang	說
+5	Batang	漢
+5	SimSun	说
+5	Batang	日
+5	SimSun	㐀
+5	Batang	本說語
+6	SimSun	测门
+6	Batang	說
+6	SimSun	㐀
+6	PMingLiU-ExtB	𠀀
+7	Batang	說
+7	SimSun	㐀测
+7	PMingLiU-ExtB	𠀀
+8	Batang	漢한日
+9	Batang	한漢
+9	SimSun	测
+10	PMingLiU	ㄅ
+10	Batang	漢
+11	SimSun	测ㄅ
+11	Batang	한
+12	Batang	漢
+12	Segoe UI Symbol	★
+12	Batang	日
+13	Segoe UI Symbol	★
+13	Batang	漢
+14	Batang	漢
+14	Segoe UI Symbol	☐
+14	Batang	日
+15	Batang	한
+15	Segoe UI Symbol	★
+16	Batang	漢
+16	Cambria Math	⇒
+16	Batang	日
+17	Batang	測
+17	Yu Gothic	门
+17	PMingLiU-ExtB	𠀀
+17	Batang	漢
+17	SimSun	测
+17	Batang	字
+18	Batang	測
+18	SimSun	说
+18	PMingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS Mincho	込
+21	Batang	畑
+22	Batang	한
+22	MS Mincho	込
+23	SimSun	测
+23	Batang	漢
+
+=== calibri
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml = arial
+--- word/settings.xml = arial
+--- word/document.xml < batang
+@@ 8 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 18 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 28 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 38 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 48 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 58 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 68 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 78 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 88 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 98 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 108 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 118 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 128 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 138 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 148 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 158 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 168 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 178 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 188 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 198 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 208 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 218 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 228 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 238 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+--- !covers = arial
+--- !faces
+0	Microsoft JhengHei	测漢
+1	MS Gothic	漢
+1	Microsoft JhengHei	测字
+2	Yu Gothic	說文
+3	Malgun Gothic	㐀本
+4	Yu Gothic	门說
+5	MS Gothic	漢
+5	Microsoft JhengHei	说日㐀本說語
+6	Microsoft JhengHei	测门說㐀
+6	MingLiU-ExtB	𠀀
+7	Yu Gothic	說
+7	Malgun Gothic	㐀
+7	Microsoft JhengHei	测
+7	MingLiU-ExtB	𠀀
+8	MS Gothic	漢
+8	Malgun Gothic	한日
+9	Malgun Gothic	한漢
+9	Microsoft JhengHei	测
+10	Microsoft JhengHei	ㄅ漢
+11	Microsoft JhengHei	测ㄅ
+11	Malgun Gothic	한
+12	MS Gothic	漢★日
+13	Segoe UI Symbol	★
+13	MS Gothic	漢
+14	MS Gothic	漢☐日
+15	Malgun Gothic	한★
+16	MS Gothic	漢⇒日
+17	MS Mincho	測
+17	Yu Gothic	门
+17	MingLiU-ExtB	𠀀
+17	MS Gothic	漢
+17	Microsoft JhengHei	测字
+18	MS Mincho	測
+18	Microsoft JhengHei	说
+18	MingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS Gothic	込畑
+22	Malgun Gothic	한
+22	MS Gothic	込
+23	Microsoft JhengHei	测
+23	MS Gothic	漢
+
+=== courier
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml < arial
+@@ 5 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+--- word/settings.xml = arial
+--- word/document.xml < calibri
+@@ 8 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 18 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 28 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 38 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 48 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 58 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 68 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 78 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 88 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 98 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 108 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 118 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 128 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 138 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 148 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 158 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 168 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 178 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 188 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 198 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 208 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 218 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 228 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+@@ 238 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+--- !covers = arial
+--- !faces
+0	Microsoft JhengHei	测漢
+1	MS Mincho	漢
+1	Microsoft JhengHei	测字
+2	Yu Gothic	說文
+3	Malgun Gothic	㐀本
+4	Yu Gothic	门說
+5	MS Mincho	漢
+5	Microsoft JhengHei	说日㐀本說語
+6	Microsoft JhengHei	测门說㐀
+6	MingLiU-ExtB	𠀀
+7	Yu Gothic	說
+7	Malgun Gothic	㐀
+7	Microsoft JhengHei	测
+7	MingLiU-ExtB	𠀀
+8	MS Mincho	漢
+8	Malgun Gothic	한日
+9	Malgun Gothic	한漢
+9	Microsoft JhengHei	测
+10	Microsoft JhengHei	ㄅ漢
+11	Microsoft JhengHei	测ㄅ
+11	Malgun Gothic	한
+12	MS Mincho	漢★日
+13	Segoe UI Symbol	★
+13	MS Mincho	漢
+14	MS Mincho	漢☐日
+15	Malgun Gothic	한★
+16	MS Mincho	漢⇒日
+17	MS Mincho	測
+17	Yu Gothic	门
+17	MingLiU-ExtB	𠀀
+17	MS Mincho	漢
+17	Microsoft JhengHei	测字
+18	MS Mincho	測
+18	Microsoft JhengHei	说
+18	MingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS Mincho	込畑
+22	Malgun Gothic	한
+22	MS Mincho	込
+23	Microsoft JhengHei	测
+23	MS Mincho	漢
+
+=== malgun-gothic
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml = arial
+--- word/settings.xml = arial
+--- word/document.xml < courier
+@@ 8 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 18 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 28 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 38 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 48 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 58 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 68 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 78 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 88 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 98 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 108 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 118 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 128 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 138 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 148 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 158 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 168 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 178 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 188 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 198 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 208 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 218 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 228 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+@@ 238 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Malgun Gothic"/>
+--- !covers = arial
+--- !faces
+0	Microsoft JhengHei	测
+0	Malgun Gothic	漢
+1	Malgun Gothic	漢
+1	Microsoft JhengHei	测
+1	Malgun Gothic	字
+2	Malgun Gothic	說文
+3	Malgun Gothic	㐀本
+4	Yu Gothic	门
+4	Malgun Gothic	說
+5	Malgun Gothic	漢
+5	Microsoft JhengHei	说
+5	Malgun Gothic	日㐀本說語
+6	Microsoft JhengHei	测门
+6	Malgun Gothic	說㐀
+6	MingLiU-ExtB	𠀀
+7	Malgun Gothic	說㐀
+7	Microsoft JhengHei	测
+7	MingLiU-ExtB	𠀀
+8	Malgun Gothic	漢한日
+9	Malgun Gothic	한漢
+9	Microsoft JhengHei	测
+10	Microsoft JhengHei	ㄅ
+10	Malgun Gothic	漢
+11	Microsoft JhengHei	测ㄅ
+11	Malgun Gothic	한
+12	Malgun Gothic	漢
+12	Segoe UI Symbol	★
+12	Malgun Gothic	日
+13	Segoe UI Symbol	★
+13	Malgun Gothic	漢
+14	Malgun Gothic	漢
+14	Segoe UI Symbol	☐
+14	Malgun Gothic	日
+15	Malgun Gothic	한
+15	Segoe UI Symbol	★
+16	Malgun Gothic	漢
+16	Cambria Math	⇒
+16	Malgun Gothic	日
+17	Malgun Gothic	測
+17	Yu Gothic	门
+17	MingLiU-ExtB	𠀀
+17	Malgun Gothic	漢
+17	Microsoft JhengHei	测
+17	Malgun Gothic	字
+18	Malgun Gothic	測
+18	Microsoft JhengHei	说
+18	MingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS Gothic	込
+21	Malgun Gothic	畑
+22	Malgun Gothic	한
+22	MS Gothic	込
+23	Microsoft JhengHei	测
+23	Malgun Gothic	漢
+
+=== ms-gothic
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml = arial
+--- word/settings.xml = arial
+--- word/document.xml < malgun-gothic
+@@ 8 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 18 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 28 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 38 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 48 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 58 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 68 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 78 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 88 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 98 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 108 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 118 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 128 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 138 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 148 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 158 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 168 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 178 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 188 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 198 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 208 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 218 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 228 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+@@ 238 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Gothic"/>
+--- !covers = arial
+--- !faces
+0	Microsoft JhengHei	测
+0	MS Gothic	漢
+1	MS Gothic	漢
+1	Microsoft JhengHei	测
+1	MS Gothic	字
+2	Yu Gothic	說
+2	MS Gothic	文
+3	Malgun Gothic	㐀
+3	MS Gothic	本
+4	Yu Gothic	门說
+5	MS Gothic	漢
+5	Microsoft JhengHei	说
+5	MS Gothic	日
+5	Malgun Gothic	㐀
+5	MS Gothic	本
+5	Yu Gothic	說
+5	MS Gothic	語
+6	Microsoft JhengHei	测门說㐀
+6	MingLiU-ExtB	𠀀
+7	Yu Gothic	說
+7	Malgun Gothic	㐀
+7	Microsoft JhengHei	测
+7	MingLiU-ExtB	𠀀
+8	MS Gothic	漢
+8	Malgun Gothic	한
+8	MS Gothic	日
+9	Malgun Gothic	한
+9	MS Gothic	漢
+9	Microsoft JhengHei	测
+10	Microsoft JhengHei	ㄅ
+10	MS Gothic	漢
+11	Microsoft JhengHei	测ㄅ
+11	Malgun Gothic	한
+12	MS Gothic	漢
+12	Segoe UI Symbol	★
+12	MS Gothic	日
+13	Segoe UI Symbol	★
+13	MS Gothic	漢
+14	MS Gothic	漢
+14	Segoe UI Symbol	☐
+14	MS Gothic	日
+15	Malgun Gothic	한
+15	Segoe UI Symbol	★
+16	MS Gothic	漢
+16	Cambria Math	⇒
+16	MS Gothic	日
+17	MS Gothic	測
+17	Yu Gothic	门
+17	MingLiU-ExtB	𠀀
+17	MS Gothic	漢
+17	Microsoft JhengHei	测
+17	MS Gothic	字
+18	MS Gothic	測
+18	Microsoft JhengHei	说
+18	MingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS Gothic	込畑
+22	Malgun Gothic	한
+22	MS Gothic	込
+23	Microsoft JhengHei	测
+23	MS Gothic	漢
+
+=== ms-mincho
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml = arial
+--- word/settings.xml = arial
+--- word/document.xml < ms-gothic
+@@ 8 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 18 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 28 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 38 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 48 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 58 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 68 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 78 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 88 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 98 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 108 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 118 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 128 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 138 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 148 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 158 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 168 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 178 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 188 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 198 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 208 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 218 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 228 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+@@ 238 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS Mincho"/>
+--- !covers = arial
+--- !faces
+0	Microsoft JhengHei	测
+0	MS Mincho	漢
+1	MS Mincho	漢
+1	Microsoft JhengHei	测
+1	MS Mincho	字
+2	Yu Gothic	說
+2	MS Mincho	文
+3	Malgun Gothic	㐀
+3	MS Mincho	本
+4	Yu Gothic	门說
+5	MS Mincho	漢
+5	Microsoft JhengHei	说
+5	MS Mincho	日
+5	Malgun Gothic	㐀
+5	MS Mincho	本
+5	Yu Gothic	說
+5	MS Mincho	語
+6	Microsoft JhengHei	测门說㐀
+6	MingLiU-ExtB	𠀀
+7	Yu Gothic	說
+7	Malgun Gothic	㐀
+7	Microsoft JhengHei	测
+7	MingLiU-ExtB	𠀀
+8	MS Mincho	漢
+8	Malgun Gothic	한
+8	MS Mincho	日
+9	Malgun Gothic	한
+9	MS Mincho	漢
+9	Microsoft JhengHei	测
+10	Microsoft JhengHei	ㄅ
+10	MS Mincho	漢
+11	Microsoft JhengHei	测ㄅ
+11	Malgun Gothic	한
+12	MS Mincho	漢
+12	Segoe UI Symbol	★
+12	MS Mincho	日
+13	Segoe UI Symbol	★
+13	MS Mincho	漢
+14	MS Mincho	漢
+14	Segoe UI Symbol	☐
+14	MS Mincho	日
+15	Malgun Gothic	한
+15	Segoe UI Symbol	★
+16	MS Mincho	漢
+16	Cambria Math	⇒
+16	MS Mincho	日
+17	MS Mincho	測
+17	Yu Gothic	门
+17	MingLiU-ExtB	𠀀
+17	MS Mincho	漢
+17	Microsoft JhengHei	测
+17	MS Mincho	字
+18	MS Mincho	測
+18	Microsoft JhengHei	说
+18	MingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS Mincho	込畑
+22	Malgun Gothic	한
+22	MS Mincho	込
+23	Microsoft JhengHei	测
+23	MS Mincho	漢
+
+=== ms-pmincho
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml = arial
+--- word/settings.xml = arial
+--- word/document.xml < ms-mincho
+@@ 8 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 18 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 28 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 38 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 48 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 58 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 68 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 78 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 88 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 98 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 108 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 118 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 128 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 138 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 148 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 158 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 168 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 178 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 188 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 198 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 208 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 218 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 228 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+@@ 238 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="MS PMincho"/>
+--- !covers = arial
+--- !faces
+0	SimSun	测
+0	MS PMincho	漢
+1	MS PMincho	漢
+1	SimSun	测
+1	MS PMincho	字
+2	Yu Gothic	說
+2	MS PMincho	文
+3	SimSun	㐀
+3	MS PMincho	本
+4	Yu Gothic	门說
+5	MS PMincho	漢
+5	SimSun	说
+5	MS PMincho	日
+5	SimSun	㐀
+5	MS PMincho	本
+5	Yu Gothic	說
+5	MS PMincho	語
+6	SimSun	测门說㐀
+6	PMingLiU-ExtB	𠀀
+7	Yu Gothic	說
+7	SimSun	㐀测
+7	PMingLiU-ExtB	𠀀
+8	MS PMincho	漢
+8	Batang	한
+8	MS PMincho	日
+9	Batang	한
+9	MS PMincho	漢
+9	SimSun	测
+10	PMingLiU	ㄅ
+10	MS PMincho	漢
+11	SimSun	测ㄅ
+11	Batang	한
+12	MS PMincho	漢
+12	Segoe UI Symbol	★
+12	MS PMincho	日
+13	Segoe UI Symbol	★
+13	MS PMincho	漢
+14	MS PMincho	漢
+14	Segoe UI Symbol	☐
+14	MS PMincho	日
+15	Batang	한
+15	Segoe UI Symbol	★
+16	MS PMincho	漢
+16	Cambria Math	⇒
+16	MS PMincho	日
+17	MS PMincho	測
+17	Yu Gothic	门
+17	PMingLiU-ExtB	𠀀
+17	MS PMincho	漢
+17	SimSun	测
+17	MS PMincho	字
+18	MS PMincho	測
+18	SimSun	说
+18	PMingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS PMincho	込畑
+22	Batang	한
+22	MS PMincho	込
+23	SimSun	测
+23	MS PMincho	漢
+
+=== simsun
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml = arial
+--- word/settings.xml = arial
+--- word/document.xml < ms-pmincho
+@@ 8 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 18 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 28 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 38 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 48 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 58 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 68 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 78 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 88 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 98 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 108 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 118 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 128 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 138 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 148 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 158 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 168 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 178 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 188 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 198 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 208 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 218 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 228 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+@@ 238 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="SimSun"/>
+--- !covers = arial
+--- !faces
+0	SimSun	测漢
+1	SimSun	漢测字
+2	SimSun	說文
+3	SimSun	㐀本
+4	SimSun	门說
+5	SimSun	漢说日㐀本說語
+6	SimSun	测门說㐀
+6	PMingLiU-ExtB	𠀀
+7	SimSun	說㐀测
+7	PMingLiU-ExtB	𠀀
+8	SimSun	漢
+8	Batang	한
+8	SimSun	日
+9	Batang	한
+9	SimSun	漢测
+10	SimSun	ㄅ漢
+11	SimSun	测ㄅ
+11	Batang	한
+12	SimSun	漢
+12	Segoe UI Symbol	★
+12	SimSun	日
+13	Segoe UI Symbol	★
+13	SimSun	漢
+14	SimSun	漢
+14	Segoe UI Symbol	☐
+14	SimSun	日
+15	Batang	한
+15	Segoe UI Symbol	★
+16	SimSun	漢
+16	Cambria Math	⇒
+16	SimSun	日
+17	SimSun	測门
+17	PMingLiU-ExtB	𠀀
+17	SimSun	漢测字
+18	SimSun	測说
+18	PMingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	SimSun	込畑
+22	Batang	한
+22	SimSun	込
+23	SimSun	测漢
+
+=== times
+--- [Content_Types].xml = arial
+--- _rels/.rels = arial
+--- word/_rels/document.xml.rels = arial
+--- word/styles.xml < courier
+@@ 5 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- word/settings.xml = arial
+--- word/document.xml < simsun
+@@ 8 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 18 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 28 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 38 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 48 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 58 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 68 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 78 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 88 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 98 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 108 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 118 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 128 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 138 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 148 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 158 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 168 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 178 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 188 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 198 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 208 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 218 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 228 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+@@ 238 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+--- !covers = arial
+--- !faces
+0	SimSun	测漢
+1	MS Mincho	漢
+1	SimSun	测字
+2	Yu Gothic	說文
+3	SimSun	㐀本
+4	Yu Gothic	门說
+5	MS Mincho	漢
+5	SimSun	说日㐀本說語
+6	Microsoft JhengHei	测门說㐀
+6	MingLiU-ExtB	𠀀
+7	Yu Gothic	說
+7	Malgun Gothic	㐀
+7	Microsoft JhengHei	测
+7	MingLiU-ExtB	𠀀
+8	MS Mincho	漢
+8	Batang	한日
+9	Batang	한漢
+9	SimSun	测
+10	PMingLiU	ㄅ漢
+11	SimSun	测ㄅ
+11	Batang	한
+12	MS Mincho	漢★日
+13	Segoe UI Symbol	★
+13	MS Mincho	漢
+14	MS Mincho	漢☐日
+15	Batang	한★
+16	MS Mincho	漢⇒日
+17	MS Mincho	測
+17	Yu Gothic	门
+17	MingLiU-ExtB	𠀀
+17	MS Mincho	漢
+17	SimSun	测字
+18	MS Mincho	測
+18	Microsoft JhengHei	说
+18	MingLiU-ExtB	𠀀
+19	Segoe UI Symbol	☐⇒★
+20	Cambria Math	⇒
+20	Segoe UI Symbol	★
+21	MS Mincho	込畑
+22	Batang	한
+22	MS Mincho	込
+23	SimSun	测
+23	MS Mincho	漢

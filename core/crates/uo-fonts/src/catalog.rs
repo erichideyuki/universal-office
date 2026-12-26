@@ -18,6 +18,7 @@ pub struct BundledFamily {
 
 include!("catalog_tables.rs");
 
+pub mod office_faces;
 pub mod office_metrics;
 pub mod script_fallbacks;
 

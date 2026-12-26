@@ -2313,7 +2313,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 88	Aptos	∑∫≤√
 
 === set-cambria
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -2503,12 +2502,12 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 --- !covers = unset-calibri
 --- !faces < unset-cambria
 @@ 74 6
-73	Gadugi	한국어
-74	Gadugi	한국어
-75	Gadugi	한국어
-76	Gadugi	ㄅㄆㄇ
-77	Gadugi	ㄅㄆㄇ
-78	Gadugi	ㄅㄆㄇ
+73	Malgun Gothic	한국어
+74	Malgun Gothic	한국어
+75	Malgun Gothic	한국어
+76	Microsoft JhengHei	ㄅㄆㄇ
+77	Microsoft JhengHei	ㄅㄆㄇ
+78	Microsoft JhengHei	ㄅㄆㄇ
 
 === set-georgia
 --- [Content_Types].xml = @[Content_Types].xml-1
@@ -2804,7 +2803,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 --- !faces = set-georgia
 
 === han-unset-calibri
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -2931,7 +2929,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 12	MingLiU-ExtB	𠀀𠂇
 
 === han-theme-calibri
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- word/theme/theme1.xml = theme-calibri
 --- [Content_Types].xml = theme-calibri
 --- _rels/.rels = @.rels-1
@@ -2958,7 +2955,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 @@ 30 1
 
 === han-unset-times-new-roman
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -2995,7 +2991,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 --- !faces = han-theme-calibri
 
 === han-theme-times-new-roman
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- word/theme/theme1.xml = theme-calibri
 --- [Content_Types].xml = theme-calibri
 --- _rels/.rels = @.rels-1
@@ -3598,7 +3593,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 --- !faces = h-unset-calibri-single-2
 
 === h-unset-times-new-roman-single-0
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -3850,7 +3844,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 --- !faces = h-unset-calibri-single-2
 
 === h-unset-times-new-roman-m115-0
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -3912,7 +3905,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 --- !faces = h-unset-calibri-single-2
 
 === h-unset-times-new-roman-exact15-0
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
@@ -3946,7 +3938,6 @@ Yu Gothic	020B0400000000000000	 #-0123456789AabcdeflΩέαγμЖзинь←→�
 --- !faces = h-unset-calibri-single-2
 
 === h-unset-times-new-roman-atLeast14-0
-@ why engine: the font Word takes for a character that the font of the text does not have (its rank of the installed fonts)
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

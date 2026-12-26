@@ -15,7 +15,7 @@ use crate::fonts::FaceMetrics;
 use crate::items::{ItemSide, PassItems};
 use crate::keys::{LineSeq, RunKey};
 use crate::ldoc::{LDoc, RunSrc};
-use crate::lines::{BreakSettings, GlyphSrc, Line, LineEnv, PlacedGlyph, glyph_of};
+use crate::lines::{BreakSettings, GlyphSrc, Line, LineEnv, PlacedGlyph, TextAlign, glyph_of};
 use crate::math::MathBox;
 use crate::model::{BorderSpec, ColorRef, FontSlot, PBdr, PageBorders, RPr, Run, font_of_slot, resolve_color_with, shading_fill_with};
 use crate::output::{GlyphMeta, LineBox, TabLeader};
@@ -86,6 +86,13 @@ pub trait PaintEnv {
     /// Front C: the glyph id of `cp` in the face (a mirrored character's glyph); `None` where the env has no fonts.
     fn glyph_id(&mut self, _face: FaceId, _cp: u32) -> LResult<Option<u32>> {
         Ok(None)
+    }
+    /// The ascent and the descent that Windows gives the face at 600 dpi (px): of its VDMX at this size, or its win metrics
+    /// rounded.
+    fn device_heights(&mut self, face: FaceId, size_pt: f64) -> LResult<(f64, f64)> {
+        let m = self.face_metrics(face)?;
+        let em = jm::round((size_pt * 600.0) / 72.0);
+        Ok((jm::round(m.bare_ascent * em), jm::round(m.descent * em)))
     }
     /// The strikeout of the face (OS/2; position of its top above the baseline and thickness, em); `None`: the frozen TS's.
     fn strikeout(&mut self, _face: FaceId) -> LResult<Option<(f64, f64)>> {
@@ -537,38 +544,17 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
     paint_decorations(env, p, out, line, &all, frame_x, base_y)
 }
 
-/// `w:textAlignment` of a line with characters of several sizes: how much lower the glyph stands than the baseline of the
-/// line. Word aligns the tops or the middles of the characters (their ascent and descent, without the line gap); at the
-/// bottom the baselines differ by half of the descents (measured, no reason known: `textrules/tr-align-*`,
-/// `rc-para/pa-textalign-*`). A line with a picture is not aligned here (not measured).
+/// `w:textAlignment` ([`TextAlign`]): how much lower the glyph stands than the baseline of the line. In a line of an exact
+/// height every character is aligned with the baseline itself, also when they are all alike: at the top it hangs under it.
 fn text_align_drop<E: PaintEnv + ?Sized>(env: &mut E, p: &PreparedPara, line: &Line, g: &Glyph) -> LResult<f64> {
-    // (the factors of the ascent and of the descent in the place of the character's reference over its baseline)
-    let (up, down) = match p.ppr.text_alignment.as_deref() {
-        Some("top") => (1.0, 0.0),
-        Some("center") => (0.5, 0.5),
-        Some("bottom") => (0.0, 0.5),
-        _ => return Ok(0.0),
-    };
-    if !env.settings().word.text || g.kind == GlyphKind::Obj {
-        return Ok(0.0);
+    let Some(align) = TextAlign::of(p).filter(|_| env.settings().word.text && g.kind != GlyphKind::Obj) else { return Ok(0.0) };
+    if p.line_rule == crate::para::LineRule::Exact {
+        return Ok(align.place(env.device_heights(g.face, TextAlign::size(p, g))?));
     }
-    let mut place = |g: &Glyph| -> LResult<f64> {
-        let m = env.face_metrics(g.face)?;
-        Ok((up * m.bare_ascent - down * m.descent) * g.size_pt * 20.0)
-    };
-    // the glyph that gives the line its ascent stands on its baseline
-    let mut tallest: Option<(f64, Glyph)> = None;
-    for q in &line.placed {
-        let Some(v) = glyph_of(p, q.g) else { continue };
-        if v.kind == GlyphKind::Obj && v.adv > 0.0 {
-            return Ok(0.0);
-        }
-        if matches!(v.kind, GlyphKind::Char | GlyphKind::Nbsp) && tallest.as_ref().is_none_or(|(a, _)| v.asc > *a) {
-            tallest = Some((v.asc, v.into_owned()));
-        }
-    }
-    let Some((_, t)) = tallest.filter(|(_, t)| t.face != g.face || (t.size_pt - g.size_pt).abs() > 0.01) else { return Ok(0.0) };
-    Ok(place(g)? - place(&t)?)
+    let glyphs = line.placed.iter().filter_map(|q| glyph_of(p, q.g));
+    let Some((face, size)) = TextAlign::tallest(p, glyphs) else { return Ok(0.0) };
+    let own = align.place(env.device_heights(g.face, TextAlign::size(p, g))?);
+    Ok(own - align.line_place(&env.face_metrics(face)?, size))
 }
 
 /// The line of a bar tab stop (`textrules/tr-bar`): 0.28 pt wide right of the stop, over the whole height of the line, on
@@ -1793,11 +1779,11 @@ fn font_of<'c>(cx: &'c Cx<'_, '_>, face: FaceId) -> LResult<&'c uo_fonts::Face> 
 
 /// `font.vdmx(em)`: a `Map` keyed by the pixel size, so a size that is not a 16-bit integer
 /// finds nothing (`-0` finds 0).
-fn vdmx_at(f: &uo_fonts::Face, em: f64) -> Option<f64> {
+fn vdmx_at(f: &uo_fonts::Face, em: f64) -> Option<uo_fonts::vdmx::VdmxEntry> {
     if !(0.0..=65535.0).contains(&em) || !uo_jsnum::conv::is_integer(em) {
         return None;
     }
-    f.vdmx(uo_jsnum::conv::to_uint16(em)).map(|v| f64::from(v.y_min))
+    f.vdmx(uo_jsnum::conv::to_uint16(em))
 }
 
 impl PaintEnv for Cx<'_, '_> {
@@ -1812,7 +1798,7 @@ impl PaintEnv for Cx<'_, '_> {
             units_per_em: f64::from(fm.units_per_em),
             us_win_descent: f64::from(fm.us_win_descent),
             descender: f64::from(fm.descender),
-            vdmx_y_min: vdmx_at(f, em),
+            vdmx_y_min: vdmx_at(f, em).map(|v| f64::from(v.y_min)),
         })
     }
 
@@ -1896,6 +1882,15 @@ impl PaintEnv for Cx<'_, '_> {
 
     fn glyph_id(&mut self, face: FaceId, cp: u32) -> LResult<Option<u32>> {
         Ok(Some(font_of(self, face)?.glyph_id(cp)))
+    }
+
+    fn device_heights(&mut self, face: FaceId, size_pt: f64) -> LResult<(f64, f64)> {
+        let m = face_metrics_of(self, face)?;
+        let em = jm::round((size_pt * 600.0) / 72.0);
+        Ok(match vdmx_at(font_of(self, face)?, em) {
+            Some(v) => (f64::from(v.y_max), -f64::from(v.y_min)),
+            None => (jm::round(m.bare_ascent * em), jm::round(m.descent * em)),
+        })
     }
 
     fn strikeout(&mut self, face: FaceId) -> LResult<Option<(f64, f64)>> {

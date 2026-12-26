@@ -32,33 +32,12 @@ const FILES: [(&str, &str, bool, &str); 15] = [
     (TEXT, "skein", false, "webdings"),
 ];
 
-/// The numbers of the Microsoft fonts that the twins do not share, in the order of the faces: average width, strikeout size
-/// and position (OS/2), underline position and thickness (post), in units of the twin. Word draws the underlines and
-/// compresses the lines by them (numbers only, as `uo_fonts::catalog::office_metrics`).
-const NUMBERS: [(&str, [[i16; 5]; 4]); 5] = [
-    ("calibri", [[1067, 134, 512, -232, 134], [1098, 186, 512, -232, 134], [1067, 134, 512, -232, 134], [1099, 186, 512, -232, 134]]),
-    ("cambria", [[615, 50, 249, -61, 57], [600, 50, 249, -51, 76], [542, 50, 249, -61, 57], [585, 50, 249, -51, 76]]),
-    ("arial", [[904, 102, 530, -217, 150], [980, 102, 530, -217, 215], [904, 102, 530, -217, 150], [980, 102, 530, -217, 215]]),
-    ("times new roman", [[821, 102, 530, -223, 100], [874, 102, 530, -223, 195], [823, 102, 530, -223, 100], [844, 102, 530, -223, 195]]),
-    ("courier new", [[1229, 102, 530, -477, 84], [1229, 102, 530, -477, 205], [1229, 102, 530, -477, 84], [1229, 102, 530, -477, 205]]),
-];
-
-/// Writes [`NUMBERS`] into the font file.
-fn with_numbers(mut font: Vec<u8>, n: &[i16; 5]) -> Vec<u8> {
-    let table = |font: &[u8], tag: &[u8; 4]| {
-        let record = font.get(12..)?.as_chunks::<16>().0.iter().take(64).find(|r| r.starts_with(tag))?;
-        usize::try_from(u32::from_be_bytes(record.get(8..12)?.try_into().ok()?)).ok()
-    };
-    let (os2, post) = (table(&font, b"OS/2").expect("OS/2"), table(&font, b"post").expect("post"));
-    for (at, v) in [(os2 + 2, n[0]), (os2 + 26, n[1]), (os2 + 28, n[2]), (post + 8, n[3]), (post + 10, n[4])] {
-        font[at..at + 2].copy_from_slice(&v.to_be_bytes());
-    }
-    font
-}
+/// The Microsoft fonts of [`FILES`] that are text fonts; the engine has their numbers (`uo_fonts::catalog::office_faces`).
+const FAMILIES: [&str; 5] = ["calibri", "cambria", "arial", "times new roman", "courier new"];
 
 /// `FAMILY<TAB>FACE<TAB>…`: of the characters whose ink ends elsewhere in the twin, the character and the right end of its
 /// ink in the Microsoft font (1/1000 em, more than 1 from the twin's). The end of a line of Word's PDF is the ink of its
-/// last character. Numbers only, as [`NUMBERS`].
+/// last character. Numbers only.
 const INK: &str = include_str!("ink.txt");
 
 /// The right end of the ink of a character in the Microsoft font `family`, in ems (none: the twin's is the same).
@@ -79,7 +58,7 @@ pub fn ink_end(family: &str, bold: bool, italic: bool, cp: u32) -> Option<f64> {
         all
     });
     let name = uo_jsnum::text::to_lowercase(family);
-    let name = NUMBERS.iter().find(|n| n.0 == name)?.0;
+    let name = FAMILIES.into_iter().find(|n| *n == name)?;
     ends.get(&(name, usize::from(bold) + 2 * usize::from(italic), char::from_u32(cp)?)).copied()
 }
 
@@ -101,18 +80,15 @@ pub struct TwinFonts(Vec<Family>);
 impl TwinFonts {
     pub fn at(repo: &Path) -> TwinFonts {
         let cache = FaceCache::new(FontBudget::of(FontProfile::Desktop), FontLimits::default());
-        let load = |dir: &str, stem: &str, name: &str, i: usize| {
+        let load = |dir: &str, stem: &str, i: usize| {
             let path = repo.join(dir).join(format!("{stem}-{}.ttf", ["regular", "bold", "italic", "bolditalic"][i]));
-            let mut bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
-            if let Some((_, faces)) = NUMBERS.iter().find(|n| n.0 == name) {
-                bytes = with_numbers(bytes, &faces[i]);
-            }
+            let bytes = std::fs::read(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
             cache.get_or_parse(Arc::from(bytes)).unwrap_or_else(|e| panic!("{}: {e:?}", path.display()))
         };
         let family = |&(dir, stem, variants, name): &(&str, &str, bool, &'static str)| Family {
             name,
             symbol: !variants,
-            faces: (0..if variants { 4 } else { 1 }).map(|i| load(dir, stem, name, i)).collect(),
+            faces: (0..if variants { 4 } else { 1 }).map(|i| load(dir, stem, i)).collect(),
         };
         TwinFonts(FILES.iter().map(family).collect())
     }
@@ -129,7 +105,7 @@ impl TwinFonts {
             italic,
             synth_bold: bold && f.symbol,
             synth_italic: italic && f.symbol,
-            stand_in: f.symbol,
+            stand_in: f.symbol || FAMILIES.contains(&f.name),
             advances: None,
             ticket: None,
         }))
@@ -163,9 +139,9 @@ struct Provider {
 impl FontProvider for Provider {
     fn full_name_face(&self, name: &str, ui_lcid: u16) -> Option<(String, bool, bool)> {
         let name = uo_jsnum::text::to_lowercase(uo_jsnum::text::trim(name));
-        NUMBERS.iter().find_map(|(family, _)| {
+        FAMILIES.into_iter().find_map(|family| {
             let i = styles(family, ui_lcid).iter().position(|s| name.strip_prefix(family) == Some(s))?;
-            Some(((*family).to_owned(), i & 1 == 1, i & 2 == 2))
+            Some((family.to_owned(), i & 1 == 1, i & 2 == 2))
         })
     }
 

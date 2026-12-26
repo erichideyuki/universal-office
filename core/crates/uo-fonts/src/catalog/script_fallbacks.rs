@@ -220,8 +220,7 @@ pub fn script_of(cp: u32) -> Option<Script> {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub struct FallbackStyle {
     /// The deciding face is a serif ([`panose_serif`]). Word: the face drawing the run's slot (eastAsia or cs, else
-    /// ascii) — for a NAMED eastAsia slot, Hangul and Bopomofo take the serif faces only under Times New Roman by name
-    /// (measured: Georgia → Malgun Gothic, Cambria → Gadugi, not modelled); PowerPoint and Excel: the latin face, and for
+    /// ascii), for the East Asian scripts as [`word_east_asian_style`] says; PowerPoint and Excel: the latin face, and for
     /// Arabic/Hebrew under a named `a:cs` the `a:cs` face.
     pub serif: bool,
     /// The run names a face in the script's slot which lacks the character (Word: an eastAsia slot by name or by theme
@@ -230,12 +229,12 @@ pub struct FallbackStyle {
 }
 
 const MS_GOTHIC: &[&str] = &["MS Gothic"];
-// Word's Han after the Japanese face (2026-12-12, `word-han.json`): the simplified-only ideographs in Microsoft JhengHei
-// (门 too, which Yu Gothic has), 說 in Yu Gothic, extension A in Malgun Gothic, extension B in MingLiU-ExtB — whatever
-// the run's language. Taken as "the first that has the glyph" in this order, the Windows fonts give Word's face for
-// every simplified ideograph and extension B; 說 and extension A go to Microsoft JhengHei (declared).
-const MS_MINCHO_HAN: &[&str] = &["MS Mincho", "Microsoft JhengHei", "Yu Gothic", "Malgun Gothic", "MingLiU-ExtB"];
-const MS_GOTHIC_HAN: &[&str] = &["MS Gothic", "Microsoft JhengHei", "Yu Gothic", "Malgun Gothic", "MingLiU-ExtB"];
+// Word's Han (2026-12-26, `word/fallback/fl-*`): the first of these that has the character. The Japanese face, Yu Gothic (說
+// and 门), then the Korean and the Chinese faces of a sans serif, or SimSun of a serif; the supplementary ideographs in
+// MingLiU-ExtB or PMingLiU-ExtB. The two last of the serif list were not measured: no character needed them.
+const MINCHO_SANS: &[&str] = &["MS Mincho", "Yu Gothic", "Malgun Gothic", "Microsoft JhengHei", "MingLiU-ExtB"];
+const MINCHO_SERIF: &[&str] = &["MS Mincho", "Yu Gothic", "SimSun", "PMingLiU-ExtB", "Microsoft JhengHei", "Malgun Gothic"];
+const GOTHIC_SANS: &[&str] = &["MS Gothic", "Yu Gothic", "Malgun Gothic", "Microsoft JhengHei", "MingLiU-ExtB"];
 const BATANG: &[&str] = &["Batang"];
 const MALGUN: &[&str] = &["Malgun Gothic"];
 const PMINGLIU: &[&str] = &["PMingLiU"];
@@ -274,15 +273,8 @@ const SIMSUN: &[&str] = &["SimSun"];
 pub fn script_fallbacks(app: OfficeApp, script: Script, style: FallbackStyle) -> &'static [&'static str] {
     let s = style.serif;
     match (app, script) {
-        // Word: a named (or theme-referenced) eastAsia slot gives MS Mincho; a missing one follows the ascii face; what
-        // the Japanese face lacks continues in Word's measured Han faces
-        (OfficeApp::Word, Script::Hani) => {
-            if style.slot_named || s {
-                MS_MINCHO_HAN
-            } else {
-                MS_GOTHIC_HAN
-            }
-        }
+        // Word ([`word_east_asian_style`])
+        (OfficeApp::Word, Script::Hani) => pick(s, MINCHO_SERIF, pick(style.slot_named, MINCHO_SANS, GOTHIC_SANS)),
         (OfficeApp::Word, Script::Hang) => pick(s, BATANG, MALGUN),
         (OfficeApp::Word, Script::Bopo) => pick(s, PMINGLIU, JHENGHEI),
         (OfficeApp::PowerPoint | OfficeApp::Excel, Script::Hani) => {
@@ -341,6 +333,34 @@ pub fn script_fallbacks(app: OfficeApp, script: Script, style: FallbackStyle) ->
 
 fn pick(c: bool, yes: &'static [&'static str], no: &'static [&'static str]) -> &'static [&'static str] {
     if c { yes } else { no }
+}
+
+/// The [`FallbackStyle`] of Word's East Asian characters by the PANOSE of the deciding font: the one of the eastAsia slot, or
+/// the one of the text when the slot names none (or Times New Roman, Word's own default). A serif (serif styles 1–10) takes
+/// MS Mincho, SimSun, Batang and PMingLiU; a serif of one width (MS Mincho, NSimSun, MingLiU, Courier New) takes MS Mincho
+/// and then the faces of a sans serif; any other MS Gothic, Malgun Gothic and Microsoft JhengHei.
+#[must_use]
+pub fn word_east_asian_style(panose: Option<&[u8]>) -> FallbackStyle {
+    let serif = panose.is_some_and(|p| p.first() == Some(&2) && p.get(1).is_some_and(|s| (1..=10).contains(s)));
+    let one_width = panose.and_then(|p| p.get(3)) == Some(&9);
+    FallbackStyle { serif: serif && !one_width, slot_named: serif && one_width }
+}
+
+/// The PANOSE (its first four numbers) of the Microsoft East Asian fonts that are serifs, for a machine without them; the
+/// other East Asian fonts are sans serifs to [`word_east_asian_style`].
+#[must_use]
+pub fn east_asian_panose(family: &str) -> [u8; 4] {
+    const PROPORTIONAL: [&str; 9] =
+        ["ms pmincho", "yu mincho", "simsun", "simsun-extb", "dengxian", "batang", "gungsuh", "pmingliu", "pmingliu-extb"];
+    const ONE_WIDTH: [&str; 6] = ["ms mincho", "nsimsun", "mingliu", "mingliu-extb", "batangche", "gungsuhche"];
+    let is = |list: &[&str]| list.iter().any(|f| f.eq_ignore_ascii_case(family));
+    if is(&PROPORTIONAL) {
+        [2, 2, 6, 0]
+    } else if is(&ONE_WIDTH) {
+        [2, 2, 6, 9]
+    } else {
+        [2, 11, 6, 0]
+    }
 }
 
 /// PANOSE serif test: family kind 2 (Latin text) with a serif style 2–10 (11–15 are the sans styles; Aptos writes
@@ -490,9 +510,10 @@ mod tests {
         assert_eq!(first(Word, '漢', SANS), Some("MS Gothic"));
         assert_eq!(first(Word, '漢', SERIF), Some("MS Mincho"));
         assert_eq!(first(Word, '漢', NAMED), Some("MS Mincho"));
-        // what the Japanese face lacks (word-han.json): Microsoft JhengHei, Yu Gothic, Malgun Gothic, MingLiU-ExtB
-        assert_eq!(script_fallbacks(Word, Script::Hani, NAMED)[1..], ["Microsoft JhengHei", "Yu Gothic", "Malgun Gothic", "MingLiU-ExtB"]);
-        assert_eq!(script_fallbacks(Word, Script::Hani, SANS)[1..], script_fallbacks(Word, Script::Hani, SERIF)[1..]);
+        // what the Japanese face lacks
+        assert_eq!(script_fallbacks(Word, Script::Hani, NAMED)[1..], ["Yu Gothic", "Malgun Gothic", "Microsoft JhengHei", "MingLiU-ExtB"]);
+        assert_eq!(script_fallbacks(Word, Script::Hani, SANS)[1..], script_fallbacks(Word, Script::Hani, NAMED)[1..]);
+        assert_eq!(script_fallbacks(Word, Script::Hani, SERIF)[1..4], ["Yu Gothic", "SimSun", "PMingLiU-ExtB"]);
         assert_eq!(first(Word, '한', SANS), Some("Malgun Gothic"));
         assert_eq!(first(Word, '한', SERIF), Some("Batang"));
         assert_eq!(first(Word, 'ㄅ', SERIF), Some("PMingLiU"));
@@ -506,6 +527,17 @@ mod tests {
         assert_eq!(first(Word, '😀', SANS), Some("Segoe UI Emoji"));
         assert_eq!(first(Word, '★', SANS), None);
         assert_eq!(first(Word, '⇒', SANS), None);
+    }
+
+    #[test]
+    fn word_east_asian_classes() {
+        let of = |f: &str| word_east_asian_style(Some(&east_asian_panose(f)));
+        assert_eq!([of("SimSun"), of("Batang"), of("MS PMincho")], [SERIF; 3]);
+        assert_eq!([of("MS Mincho"), of("NSimSun"), of("MingLiU")], [NAMED; 3]);
+        assert_eq!([of("MS Gothic"), of("Microsoft YaHei"), of("Malgun Gothic")], [SANS; 3]);
+        assert_eq!(word_east_asian_style(Some(&[2, 1, 6, 0, 3, 1, 1, 1, 1, 1])), SERIF); // SimSun's own
+        assert_eq!(word_east_asian_style(Some(&[2, 0x11, 0, 4])), SANS); // Aptos
+        assert_eq!(word_east_asian_style(None), SANS);
     }
 
     #[test]

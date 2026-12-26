@@ -29,16 +29,16 @@ the line and the `@ why`.
 - A line in the middle of more embeddings than Unicode allows (130 controls): bidi/ctl-depth-overflow.
 - 'Segoe UI Baltic' and 'Segoe UI CE' are Segoe UI in Word and in ours, but no open font has its widths, so the documents
   differ except with the installed fonts (UO_CONF_INSTALLED=1): wc-fonts_sys/c2x-segoe_ui_baltic, c2y-segoe_ui_ce (3).
-- The font Word takes for a character the text's font does not have: for Chinese it changes from one character to the next
-  within a run, and no rule was found: fallback/set-cambria, han-unset-calibri (9).
+- MS Mincho and PMingLiU are cloud fonts: until a document of the session has loaded them, Word does not know every character
+  they have, and draws 你 of a Times New Roman run with Yu Gothic. Ours takes the font as it is: cjkbreak/def-en, def-ja, f-en
+  (equal in what is compared; 2 to 6 pt a line in height with UO_CONF_INSTALLED=1).
 - Small ones: a line with en spaces in Calibri, which Word breaks with their nominal width and draws narrower
   (enspace/es-calibri), the character grid, whose rounding drifts by up to 1 pt along a line (wc-l-cgrid/cgrid-lc-4096,
   wc-l-charsind/charsind-grid), a word or a leader dot that fits by hundredths of a point (jsweep/js-arial-11,
   wc-l-jdist/m-jdist-carlito, tdsweep/tds-arb11), metafile
   text without its own spacing (wmftext/wt-vml: Windows sets each letter to whole pixels of the picture's size, by the
   hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures),
-  one subscript size of Courier New (supraise/sr-courier-new), w:textAlignment by 0.3 to 0.6 pt with several sizes and
-  fonts (textrules/tr-align-sizes, tr-align-fonts) and in lines of an exact height (textrules/tr-align-spaced).
+  one subscript size of Courier New (supraise/sr-courier-new).
 - A text box without wrapping that fits its text (wrap none, spAutoFit) and is aligned to the left of the page: Word puts its
   right side on the left margin: lab/hdr-ind, lab/hdr-noind.
 - The en spaces of a MERGEFIELD result make the line higher in Word, below its text: lab/A-a9-mergefield-5en. Word does it

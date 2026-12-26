@@ -1558,7 +1558,6 @@ o path 208.63 215.18 227.79 216.65 =
 o path 227.11 213.98 256.83 215.68 =
 
 === ul-wavyDouble
-@ why harness: Word cuts a wave into pieces of 75 pt, and what pdfium adds around each for its stroke is not the same above and at the sides
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

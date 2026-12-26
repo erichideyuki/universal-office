@@ -55,7 +55,7 @@ impl OfficeVertical {
     }
 }
 
-const fn row(
+pub(super) const fn row(
     family: &'static str,
     units_per_em: u16,
     hhea: (i16, i16, i16),

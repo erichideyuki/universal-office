@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === iu-ar-l240-22-double
-@ why font: the VDMX table of Arial, with the descent that limits the underline at this size, is not in Liberation Sans
 --- word/media/image1.png : base64
 iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAGUlEQVR4nGOQkztBNhrVPKp5VPOo5gHWDAA4TZZQUntiywAAAABJRU5ErkJggg==
 --- [Content_Types].xml = @[Content_Types].xml-1
@@ -150,7 +149,6 @@ o path 85.1 204.74 285.04 205.58
 o path = 339.77 = 340.97
 
 === iu-ar-l240-22-thick
-@ why font: the VDMX table of Arial, with the descent that limits the underline at this size, is not in Liberation Sans
 --- word/media/image1.png = iu-ar-l240-22-double
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -259,7 +257,6 @@ o path 85.1 204.74 285.04 206.54
 o path = 342.05 = 344.21
 
 === iu-ar-l259-22-double
-@ why font: the VDMX table of Arial, with the descent that limits the underline at this size, is not in Liberation Sans
 --- word/media/image1.png = iu-ar-l240-22-double
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -309,7 +306,6 @@ o path 85.1 213.74 285.04 214.58
 o path = 366.77 = 367.97
 
 === iu-ar-l259-22-thick
-@ why font: the VDMX table of Arial, with the descent that limits the underline at this size, is not in Liberation Sans
 --- word/media/image1.png = iu-ar-l240-22-double
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1

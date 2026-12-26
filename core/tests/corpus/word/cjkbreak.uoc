@@ -260,7 +260,7 @@ l 99.02 = 408.06 = こんにちは世界。これは日本語のフォントを�
 
 === def-en
 @ needs-font Batang, MS Mincho, Malgun Gothic, Microsoft JhengHei
-@ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
+@ why Word: opened first in a session, it draws the 你 with Yu Gothic, which makes the lines 2 to 6 pt higher; after a document that names MS Mincho, with MS Mincho, as ours (fallruns)
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < d12-Arial
@@ -894,7 +894,7 @@ l 345.53 = 297.76 = 이것은한국어글꼴을테스트하는단락입니다.
 
 === def-ja
 @ needs-font Batang, MS Mincho, Malgun Gothic, Microsoft JhengHei
-@ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
+@ why Word: opened first in a session, it draws the 你 with Yu Gothic, which makes the lines 2 to 6 pt higher; after a document that names MS Mincho, with MS Mincho, as ours (fallruns)
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml = def-en
@@ -1039,7 +1039,7 @@ l 173.3 = 108.06 = 段落です。
 
 === f-en
 @ needs-font Aptos, Arial Narrow, Batang, Book Antiqua, Candara, Century Gothic, Constantia, Garamond, Georgia, MS Mincho, Malgun Gothic, Microsoft JhengHei, Palatino Linotype, Segoe UI, Tahoma, Trebuchet MS, Verdana
-@ why font: where a line ends depends on the widths of the East Asian fonts; with the fonts of a machine the breaks are Word's, and the later paragraphs of a page are 1 to 6 pt off in height
+@ why Word: opened first in a session, it draws the 你 with Yu Gothic, which makes the lines 2 to 6 pt higher; after a document that names MS Mincho, with MS Mincho, as ours (fallruns)
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/document.xml < def-en

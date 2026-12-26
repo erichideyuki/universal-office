@@ -448,15 +448,6 @@ word/endnotes	documents=16
 word/enspace	documents=6 in-part=2
 word/enspace/es-calibri	end=2.07 end-n=2 end-sum=4.13
 word/fallback	documents=70
-word/fallback/h-unset-times-new-roman-atLeast14-0	faces=2 heights=4.74 heights-n=2 heights-sum=9.37
-word/fallback/h-unset-times-new-roman-exact15-0	faces=2
-word/fallback/h-unset-times-new-roman-m115-0	faces=2 heights=5.44 heights-n=2 heights-sum=10.85
-word/fallback/h-unset-times-new-roman-single-0	faces=2 heights=4.74 heights-n=2 heights-sum=9.37
-word/fallback/han-theme-calibri	faces=31
-word/fallback/han-theme-times-new-roman	faces=31
-word/fallback/han-unset-calibri	faces=56
-word/fallback/han-unset-times-new-roman	faces=31
-word/fallback/set-cambria	faces=18
 word/fecompress	documents=39 in-part=14
 word/fehangcomp	documents=1
 word/fejust	documents=15
@@ -529,10 +520,6 @@ word/imgfit	documents=10
 word/imgline	documents=18
 word/imgsmall	documents=2
 word/imgul	documents=32
-word/imgul/iu-ar-l240-22-double	rules=4.13
-word/imgul/iu-ar-l240-22-thick	rules=2.07
-word/imgul/iu-ar-l259-22-double	rules=4.13
-word/imgul/iu-ar-l259-22-thick	rules=2.07
 word/inlinegrp	documents=2
 word/inside	documents=10
 word/invischars	documents=2
@@ -580,7 +567,6 @@ word/looks/table	rules=1.21
 word/marborder	documents=17
 word/markers	documents=18
 word/metrics	documents=72 in-part=52
-word/metrics/wrap-cambria	dy=0.35 dy-n=3 dy-sum=1.01
 word/nbspglue	documents=2
 word/nestsplit	documents=3
 word/nestwidow	documents=3
@@ -642,7 +628,6 @@ word/splitvalign	documents=4
 word/styledup	documents=6
 word/supmark	documents=8
 word/supraise	documents=11 in-part=5
-word/supraise/sr-cambria	dy=0.35 dy-n=3 dy-sum=0.98
 word/supraise/sr-courier-new	extra=2 lines=2
 word/symnotdef	documents=1 in-part=1
 word/symnotdef/sn-arial	lost=36
@@ -686,10 +671,6 @@ word/tdsweep/tds-cal11	leaders=2
 word/tdsweep2	documents=4
 word/tdsweep3	documents=4
 word/textrules	documents=46
-word/textrules/tr-align-fonts	dy=0.55
-word/textrules/tr-align-sizes	dy=0.34
-word/textrules/tr-align-spaced	dy=21.69 dy-n=6 dy-sum=76.01
-word/textrules/tr-align-wrap	dy=0.34
 word/textrules/tr-bdr-wrap	rules=2.07
 word/tightempty	documents=17
 word/tocdots	documents=25 in-part=6
@@ -709,7 +690,6 @@ word/txgeom	documents=19
 word/txrect	documents=5
 word/ulstyles	documents=17
 word/ulstyles/ul-dotted	rules=2.52
-word/ulstyles/ul-wavyDouble	rules=7
 word/ulstyles/ul-wavyHeavy	rules=10.32
 word/vcfloat	documents=57
 word/vertalign	documents=3
@@ -717,7 +697,6 @@ word/views	documents=6
 word/vmdouble	documents=6
 word/vmea	documents=9 in-part=9
 word/vmetrics	documents=18 in-part=13
-word/vmetrics/vm-cambria	dy=0.4 dy-n=9 dy-sum=3.04
 word/vmexact	documents=7
 word/vmlhr	documents=10
 word/vmlpath	documents=13
@@ -746,7 +725,7 @@ word/wc-floatflow	documents=27
 word/wc-fltanchor	documents=7
 word/wc-fonts_sys	documents=113 in-part=60
 word/wc-fonts_sys/c2x-segoe_ui_baltic	dy=3.88 extra=3 lines=3
-word/wc-fonts_sys/c2y-segoe_ui_baltic-notable	dy=5.64 extra=3 lines=3
+word/wc-fonts_sys/c2y-segoe_ui_baltic-notable	dy=5.62 extra=3 lines=3
 word/wc-fonts_sys/c2y-segoe_ui_ce	dy=3.88 extra=3 lines=3
 word/wc-fonts_sys/c5-bahnschrift	lost=18
 word/wc-fonts_sys/c5-bahnschrift_light	lost=18
@@ -795,7 +774,6 @@ word/wc-l-ptab	documents=2
 word/wc-l-shiftret	documents=4
 word/wc-l-spaceh	documents=3 in-part=3
 word/wc-l-supbig	documents=4
-word/wc-l-supbig/supbig-cambria	dy=0.38 dy-n=5 dy-sum=1.74
 word/wc-l-tabs	documents=3
 word/wc-lists	documents=14
 word/wc-lists26	documents=7

@@ -57,6 +57,9 @@ pub struct FaceMetrics {
 #[derive(Clone, Debug)]
 pub struct FaceEntry {
     pub answer: Arc<FontAnswer>,
+    /// the face of the answer, with the numbers of the Microsoft font when it is the metric twin of one that the host does
+    /// not have ([`LookupRules::office_numbers`])
+    pub font: uo_fonts::Face,
     pub id: FaceId,
     pub metrics: FaceMetrics,
     /// `fontInfo(face)` of `math.ts` (`infoCache`, a `WeakMap` keyed by the font object): `None`
@@ -82,7 +85,7 @@ impl FaceTable {
     /// The `FaceId` of an answer: the existing one when this identity is already in the table,
     /// else the next id with a new [`FaceRes`] in `res` and its metrics (K2a: identity, never the
     /// bytes). `Err(Limit(Capacity))` past `u32` faces or symbols.
-    pub fn intern(&mut self, answer: &Arc<FontAnswer>, res: &mut Resources) -> LResult<FaceId> {
+    pub fn intern(&mut self, answer: &Arc<FontAnswer>, res: &mut Resources, office_numbers: bool) -> LResult<FaceId> {
         if let Some(&id) = self.by_answer.get(&answer.id()) {
             return Ok(id);
         }
@@ -107,7 +110,13 @@ impl FaceTable {
         if self.entries.len() <= ix {
             self.entries.resize_with(ix + 1, || None);
         }
-        let entry = FaceEntry { answer: Arc::clone(answer), id, metrics: face_metrics(answer.face()), math: None };
+        let office = (office_numbers && answer.stand_in)
+            .then(|| uo_text::case::to_lowercase_str(uo_jsnum::text::trim(&answer.family)))
+            .and_then(|f| uo_fonts::catalog::office_faces::office_face(&f, answer.bold, answer.italic));
+        let font = office.map_or_else(|| answer.face().clone(), |o| answer.face().standing_in_for(o));
+        // (the heights exactly, not in the units of the twin: Caladea has 1000 of an em)
+        let metrics = office.map_or_else(|| face_metrics(&font), |o| metrics_of(&o.metrics()));
+        let entry = FaceEntry { answer: Arc::clone(answer), font, id, metrics, math: None };
         if let Some(slot) = self.entries.get_mut(ix) {
             *slot = Some(entry);
         }
@@ -124,7 +133,7 @@ impl FaceTable {
     /// The parsed face (`face.font`).
     #[must_use]
     pub fn face(&self, id: FaceId) -> Option<&uo_fonts::Face> {
-        self.entry(id).map(|e| e.answer.face())
+        self.entry(id).map(|e| &e.font)
     }
 
     /// `faceMetrics(face.font)`.
@@ -221,6 +230,9 @@ pub struct LookupRules {
     pub symbol_charset: bool,
     /// C4 (`!ts_thai_fallback`): a missing charset-DE font → Angsana New / Browallia New / Leelawadee UI
     pub thai: bool,
+    /// The metric twin of a Microsoft font takes the numbers of that font (`!ts_text_rules`): its heights, its lines and its
+    /// average width (`uo_fonts::catalog::office_faces`)
+    pub office_numbers: bool,
     /// C5: the Windows LCID of the UI language (pt-BR 0x0416, es 0x0C0A, else en-US 0x0409)
     pub ui_lcid: u16,
 }
@@ -235,6 +247,7 @@ impl LookupRules {
             charset_suffix: !opts.ts_charset_suffix_names,
             symbol_charset: !opts.ts_symbol_charset_fallback,
             thai: !opts.ts_thai_fallback,
+            office_numbers: !opts.ts_text_rules,
             ui_lcid: match l.as_deref() {
                 Some(b"pt") => 0x0416,
                 Some(b"es") => 0x0c0a,
@@ -291,7 +304,7 @@ impl FaceResolverCache {
             return Ok(id);
         }
         let answer = lookup(env.provider, env.font_table, fam, bold, italic, &mut self.misses, self.log.as_mut(), self.rules)?;
-        let id = env.table.intern(&answer, env.res)?;
+        let id = env.table.intern(&answer, env.res, self.rules.office_numbers)?;
         let key = key.into_boxed_str();
         if let Some(t) = self.tap.as_mut() {
             t.insert(key.clone(), id);

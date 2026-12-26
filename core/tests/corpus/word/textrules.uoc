@@ -1,7 +1,6 @@
 uo-corpus 1
 
 === tr-align-fonts
-@ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels < @.rels-5
 @@ 3 1
@@ -82,7 +81,6 @@ l 161.78 = 223.22 20.04 ArialTimesCourier
 l 175.46 = 105.86 11.04 next
 
 === tr-align-sizes
-@ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
@@ -189,7 +187,6 @@ l 254.42 = 240.24 24 smallBigmidsmallagain
 l 269.81 = 105.86 11.04 next
 
 === tr-align-spaced
-@ why engine: w:textAlignment in a line of an exact height: Word lets the text leave the line in another way
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
@@ -271,7 +268,6 @@ l 547.63 = 210.1 24 smallBigsmallagain
 l 561.67 = 105.86 11.04 next
 
 === tr-align-wrap
-@ why engine: w:textAlignment with text of several sizes or fonts on a line: the smaller one is 0.3 to 0.6 pt off
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts
@@ -4672,3 +4668,421 @@ l 80.16 153.5 184.07 9.96 Versão
 l 101.54 122.3 184.02 = #{Version}the
 l 122.9 151.22 184.27 = #{Date}
 l 144.14 140.66 284.27 = #{A}thea#{B}
+
+=== tr-align-exact-12
+--- [Content_Types].xml < @[Content_Types].xml-15
+@@ 1 1
+--- _rels/.rels < tr-align-fonts
+@@ 1 1
+--- word/_rels/document.xml.rels < tr-align-fonts
+@@ 1 1
+--- word/styles.xml < @styles.xml-4
+@@ 1 2
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+@@ 7 3
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="en-US"/>
+@@ 17 1
+</w:docDefaults>
+@@ 20 42
+</w:style>
+--- word/settings.xml < tr-lines-c12
+@@ 1 2
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+--- word/document.xml
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+<w:body>
+<w:p>
+<w:pPr>
+<w:spacing w:line="400" w:lineRule="exact"/>
+<w:textAlignment w:val="top"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+</w:rPr>
+<w:t xml:space="preserve">exact</w:t>
+</w:r>
+</w:p>
+<w:p>
+<w:pPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">next</w:t>
+@+ 13 4
+<w:spacing w:line="240" w:lineRule="exact"/>
+@+ 6 20
+<w:spacing w:line="800" w:lineRule="exact"/>
+@+ 27 20
+<w:spacing w:line="400" w:lineRule="exact"/>
+<w:textAlignment w:val="center"/>
+@+ 7 20
+@+ 69 20
+<w:spacing w:line="800" w:lineRule="exact"/>
+@+ 90 20
+<w:spacing w:line="400" w:lineRule="exact"/>
+<w:textAlignment w:val="bottom"/>
+@+ 70 20
+@+ 132 20
+<w:spacing w:line="800" w:lineRule="exact"/>
+@+ 153 20
+<w:spacing w:line="400" w:lineRule="exact"/>
+<w:textAlignment w:val="baseline"/>
+@+ 133 20
+@+ 195 20
+<w:spacing w:line="800" w:lineRule="exact"/>
+@+ 216 20
+<w:spacing w:line="400" w:lineRule="exact"/>
+<w:textAlignment w:val="auto"/>
+@+ 196 20
+@+ 258 20
+<w:spacing w:line="800" w:lineRule="exact"/>
+@+ 279 20
+<w:spacing w:line="500" w:lineRule="exact"/>
+@+ 48 4
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">Times </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+<w:sz w:val="20"/>
+</w:rPr>
+<w:t xml:space="preserve">Courier </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:vertAlign w:val="superscript"/>
+</w:rPr>
+<w:t xml:space="preserve">sup</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve"> tail</w:t>
+@+ 307 14
+@+ 111 4
+@+ 325 36
+@+ 174 4
+@+ 365 35
+<w:rPr>
+<w:sz w:val="60"/>
+</w:rPr>
+@+ 321 4
+</w:rPr>
+<w:t xml:space="preserve">para mark only small </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:sz w:val="48"/>
+</w:rPr>
+<w:t xml:space="preserve">Big</w:t>
+@+ 427 11
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 96.74 85.1 111.38 11.04 exact
+l 101.18 = 105.86 = next
+l 122.9 = 111.38 = exact
+l 125.78 = 105.86 = next
+l 170.06 = 111.38 = exact
+l 178.46 = 105.86 = next
+l 200.66 = 111.38 = exact
+l 211.1 = 105.86 = next
+l 226.94 = 111.38 = exact
+l 235.82 = 105.86 = next
+l 274.01 = 111.38 = exact
+l 288.41 = 105.86 = next
+l 305.69 = 111.38 = exact
+l 321.17 = 105.86 = next
+l 331.85 = 111.38 = exact
+l 345.77 = 105.86 = next
+l 378.89 = 111.38 = exact
+l 398.45 = 105.86 = next
+l 416.81 = 111.38 = exact
+l 431.09 = 105.86 = next
+l 442.99 = 111.38 = exact
+l 455.71 = 105.86 = next
+l 490.15 = 111.38 = exact
+l 508.39 = 105.86 = next
+l 526.75 = 111.38 = exact
+l 541.03 = 105.86 = next
+l 552.91 = 111.38 = exact
+l 565.63 = 105.86 = next
+l 600.07 = 111.38 = exact
+l 618.34 = 105.86 = next
+l 658.66 = 134.44 20.04 Times
+l 648.46 140.18 215.69 11.04 Couriersuptail
+l 656.02 85.1 105.86 = next
+l 685.06 = 134.44 20.04 Times
+l 680.86 140.18 181.6 9.96 Courier
+l 678.22 188.21 199.12 6.96 sup
+l 682.18 202.49 215.69 11.04 tail
+l 693.7 85.1 105.86 = next
+l 713.74 = 181.6 20.04 TimesCourier
+l 710.74 188.21 199.12 6.96 sup
+l 714.82 202.49 215.69 11.04 tail
+l 731.26 85.1 105.86 = next
+l 744.34 = 185.86 = paramarkonlysmall
+l 755.86 189.77 222.75 24 Big
+page 595.32 841.92
+l 81.12 85.1 105.86 11.04 next
+
+=== tr-align-exact
+--- [Content_Types].xml = tr-align-exact-12
+--- _rels/.rels = tr-align-exact-12
+--- word/_rels/document.xml.rels = tr-align-exact-12
+--- word/styles.xml = tr-align-exact-12
+--- word/settings.xml < tr-align-exact-12
+@@ 3 1
+<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>
+--- word/document.xml = tr-align-exact-12
+--- !office = tr-align-exact-12
+
+=== tr-align-twins
+--- [Content_Types].xml = tr-align-exact-12
+--- _rels/.rels = tr-align-exact-12
+--- word/_rels/document.xml.rels = tr-align-exact-12
+--- word/styles.xml = tr-align-exact-12
+--- word/settings.xml = tr-align-exact
+--- word/document.xml < tr-align-exact-12
+@@ 5 1
+@@ 11 0
+<w:sz w:val="20"/>
+@@ 12 1
+<w:t xml:space="preserve">x </w:t>
+@@ 14 0
+@+ 302 3
+@+ 406 2
+<w:t xml:space="preserve">y</w:t>
+</w:r>
+@@ 26 1
+@@ 31 1
+@+ 412 2
+@@ 33 1
+<w:t xml:space="preserve">x </w:t>
+@@ 35 4
+@@ 41 0
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+<w:sz w:val="40"/>
+@@ 42 1
+<w:t xml:space="preserve">y</w:t>
+@@ 47 2
+@@ 52 1
+@@ 54 1
+<w:t xml:space="preserve">next</w:t>
+@@ 59 0
+<w:textAlignment w:val="top"/>
+@@ 62 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="20"/>
+@@ 63 1
+<w:t xml:space="preserve">x </w:t>
+@@ 65 6
+@@ 73 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="48"/>
+@@ 75 1
+<w:t xml:space="preserve">y</w:t>
+@@ 89 2
+<w:textAlignment w:val="top"/>
+@@ 94 1
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="20"/>
+@@ 96 1
+<w:t xml:space="preserve">x </w:t>
+@@ 98 4
+@@ 104 0
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+<w:sz w:val="40"/>
+@@ 105 1
+<w:t xml:space="preserve">y</w:t>
+@@ 110 2
+@@ 115 1
+@@ 117 1
+<w:t xml:space="preserve">next</w:t>
+@@ 122 0
+<w:textAlignment w:val="top"/>
+@@ 125 0
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+<w:sz w:val="24"/>
+@@ 126 1
+<w:t xml:space="preserve">x </w:t>
+@@ 128 6
+@@ 137 0
+<w:sz w:val="24"/>
+@@ 138 1
+<w:t xml:space="preserve">y</w:t>
+@@ 152 2
+<w:textAlignment w:val="center"/>
+@@ 158 0
+<w:sz w:val="20"/>
+@@ 159 1
+<w:t xml:space="preserve">x </w:t>
+@@ 161 4
+@@ 167 0
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="40"/>
+@@ 168 1
+<w:t xml:space="preserve">y</w:t>
+@@ 173 2
+@@ 178 1
+@@ 180 1
+<w:t xml:space="preserve">next</w:t>
+@@ 185 0
+<w:textAlignment w:val="center"/>
+@@ 188 0
+@+ 412 2
+@@ 189 1
+<w:t xml:space="preserve">x </w:t>
+@@ 191 6
+@@ 199 1
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+<w:sz w:val="40"/>
+@@ 201 1
+<w:t xml:space="preserve">y</w:t>
+@@ 215 2
+<w:textAlignment w:val="center"/>
+@@ 220 1
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="20"/>
+@@ 222 1
+<w:t xml:space="preserve">x </w:t>
+@@ 224 4
+@@ 230 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="48"/>
+@@ 231 1
+<w:t xml:space="preserve">y</w:t>
+@@ 236 2
+@@ 241 1
+@@ 243 1
+<w:t xml:space="preserve">next</w:t>
+@@ 248 0
+<w:textAlignment w:val="center"/>
+@@ 251 0
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+<w:sz w:val="20"/>
+@@ 252 1
+<w:t xml:space="preserve">x </w:t>
+@@ 254 6
+@@ 262 1
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+<w:sz w:val="40"/>
+@@ 264 1
+<w:t xml:space="preserve">y</w:t>
+@@ 278 2
+<w:textAlignment w:val="center"/>
+@@ 283 0
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+<w:sz w:val="24"/>
+</w:rPr>
+<w:t xml:space="preserve">x </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+@@ 284 0
+<w:sz w:val="24"/>
+@@ 285 1
+<w:t xml:space="preserve">y</w:t>
+@@ 299 2
+<w:textAlignment w:val="bottom"/>
+@@ 305 0
+<w:sz w:val="20"/>
+@@ 306 1
+<w:t xml:space="preserve">x </w:t>
+@@ 308 0
+@+ 302 3
+@+ 406 2
+<w:t xml:space="preserve">y</w:t>
+</w:r>
+@@ 320 2
+<w:textAlignment w:val="bottom"/>
+@@ 325 7
+@@ 335 7
+<w:t xml:space="preserve">x </w:t>
+@@ 345 0
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+<w:sz w:val="40"/>
+@@ 346 1
+<w:t xml:space="preserve">y</w:t>
+@@ 360 2
+<w:textAlignment w:val="bottom"/>
+@@ 366 7
+@@ 375 7
+<w:t xml:space="preserve">x </w:t>
+@@ 385 0
+<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+<w:sz w:val="48"/>
+@@ 386 1
+<w:t xml:space="preserve">y</w:t>
+@@ 400 1
+@@ 405 8
+<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>
+@@ 415 7
+<w:t xml:space="preserve">x </w:t>
+@@ 425 0
+<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>
+<w:sz w:val="40"/>
+@@ 426 1
+<w:t xml:space="preserve">y</w:t>
+@@ 440 4
+<w:textAlignment w:val="bottom"/>
+@@ 447 0
+<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+<w:sz w:val="24"/>
+@@ 448 1
+<w:t xml:space="preserve">x </w:t>
+@@ 452 1
+<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+<w:sz w:val="24"/>
+@@ 454 1
+<w:t xml:space="preserve">y</w:t>
+--- !office
+look
+page 595.32 841.92
+l 80.28 85.1 90.01 9.96 x
+l 89.42 92.9 102.74 20.04 y
+l 104.18 85.1 105.86 11.04 next
+l 114.14 = 90.6 9.96 x
+l 122.3 97.1 108.61 20.04 y
+l 139.46 85.1 105.86 11.04 next
+l 151.7 = 89.96 9.96 x
+l 164.42 92.66 104.52 24 y
+l 179.78 85.1 105.86 11.04 next
+l 191.42 = 89.21 9.96 x
+l 201.02 91.7 101.82 20.04 y
+l 215.78 85.1 105.86 11.04 next
+l 228.02 = 105.4 12 xy
+l 242.42 = 105.86 11.04 next
+l 259.94 = 102.74 20.04 xy
+l 278.09 = 105.86 11.04 next
+l 294.41 = 108.61 20.04 xy
+l 313.49 = 105.86 11.04 next
+l 333.29 = 104.52 24 xy
+l 353.69 = 105.86 11.04 next
+l 371.09 = 101.82 20.04 xy
+l 389.81 = 105.86 11.04 next
+l 402.41 = 105.4 12 xy
+l 416.33 = 105.86 11.04 next
+l 438.41 = 102.74 20.04 xy
+l 451.99 = 105.86 11.04 next
+l 472.63 = 108.61 20.04 xy
+l 487.27 = 105.86 11.04 next
+l 513.43 = 104.52 24 xy
+l 527.59 = 105.86 11.04 next
+l 549.79 = 101.82 20.04 xy
+l 563.71 = 105.86 11.04 next
+l 576.91 = 105.4 12 xy
+l 590.59 = 105.86 11.04 next

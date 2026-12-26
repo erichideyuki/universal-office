@@ -5354,7 +5354,6 @@ Left, with what is known:
   word whose points our patterns guess wrong, and only Word's own dictionary has the answer. Not closed by rule.
 - 5 of 446 measured justified first-piece hyphenations: Word moves the whole word though the piece fits ("there-fore",
   "con-trac-tual"); neither the ratio of the spaces nor the rest of the word separates them from the 441.
-- **Han characters without a font**: Word's choice changes from one character to the next within a run; no rule found.
 - `bidi/ctl-depth-overflow`: Word breaks a line inside 130 control characters.
 - `enspace/es-calibri`: Word breaks lines with the nominal U+2004 and U+2006 but draws them as 1/3 and 1/6 of an em dash.
 ## Conformance: drawings and wrapping (2026-12-24)
@@ -5383,3 +5382,41 @@ Left, with what is known:
 **Aptos where the host does not have it (2026-12-25).** A document without a styles part is drawn by Word in Aptos (asked again:
 `word/lab/lab-mention`, the PDF embeds Aptos). A missing family that the font table does not have goes to Cambria, as measured, but
 not Aptos: Word always has it, so it takes the stand-in of a sans serif (Calibri, then Arial), as with a font table (`fonts.rs`).
+
+## Conformance: Han fallback runs, the numbers of the metric twins, textAlignment (2026-12-26)
+
+**Han fallback runs** (`para.rs` `fallback_way`, `Following`; `uo_fonts::catalog::script_fallbacks`; behind
+`ts_script_fallbacks`). Measured in Word 365 over more than 100 strings in some 30 pairs of a text font and an eastAsia font; the groups
+`word/fallruns` and `word/fallback`. It replaces "Han continuation" above:
+
+- A character its font lacks starts a stretch: the characters after it, as long as they are missing too and the font it fell back
+  to has them, stay in that font. `漢测字` in Calibri is MS Gothic for 漢, Microsoft JhengHei for 测 AND 字; `漢★日` is all MS
+  Gothic, `★漢` Segoe UI Symbol and MS Gothic. The stretch ends at a character of the font itself (a space, a tab), not at the
+  end of a run (a run of another colour goes on).
+- The order for the first one: the Japanese face, Yu Gothic, then by class Malgun Gothic, Microsoft JhengHei, MingLiU-ExtB (sans
+  serif) or SimSun, PMingLiU-ExtB (serif); Hangul in Malgun Gothic or Batang, Bopomofo in Microsoft JhengHei or PMingLiU.
+- The class is of the font of the eastAsia slot, or of the text's font when the slot names none or Times New Roman. PANOSE serif
+  styles 1 to 10 are serifs, but one of a single width (MS Mincho, NSimSun, MingLiU, Courier New) is a serif only for the Japanese
+  face: MS Mincho, then the sans serif list.
+- A slot that names a font without Han has MS Mincho in its place, asked for each character before the stretch; so has the text up
+  to the last character past U+FFFF of its run (𠀀, an emoji) when the slot names nothing. Runs with the same formatting are one for
+  Word; ours looks only inside the run.
+- Without slices (natively, or a host that pushes whole families) an East Asian substitute that is not here does not stop the
+  search: the next one that is here draws the character.
+
+**The numbers of the metric twins** (`uo_fonts::catalog::office_faces`, `Face::standing_in_for`, `LookupRules::office_numbers`;
+behind `ts_text_rules`). A host without Calibri, Cambria, Arial, Times New Roman or Courier New draws with their open twins, which
+have the advances and other numbers. The layout now takes the ascent, descent and gap, the lines of the post and OS/2 tables, the
+average width and the VDMX of the font the twin stands in for. Before: 0.4 pt over a page of Cambria (Caladea is in 1/1000 em), and
+underlines, compressed lines and `w:w` by the twin's own numbers. The suite had them written into its fonts; now it runs what a
+server or a browser without the fonts runs.
+
+**`w:textAlignment`** (`lines.rs` `TextAlign`, `paint.rs` `text_align_drop`): the characters are aligned by the heights Windows gives
+their font at 600 dpi, the VDMX for Arial, Times New Roman and Courier New (Courier New 10 pt: 65 px, not 69); a superscript as the
+text it belongs to; the line is as high as the aligned characters (Arial with Courier New aligned at the top: 0.9 pt less than on a
+common baseline). In a line of an exact height every character is aligned with the baseline itself, also when they are all alike: at
+the top the text hangs under it, out of the line (`textrules/tr-align-*`; modes 12, 14 and 15 agree).
+
+**The suite** (`uo-conformance` `word/fonts.rs`): a font that cannot be here is laid out in three widths, and what the three agree on
+is compared. An ideograph took the glyph of an x, so even the "wider" one was narrower than any real font, and the three agreed on a
+break Word does not have (22 documents of `cjkbreak`, all equal with the installed fonts). It takes the em dash now.

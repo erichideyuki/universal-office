@@ -2529,3 +2529,13 @@ for Slides/Sheet, `AdobeSymbol` for Write's Symbol — the two tables still disa
 it to a string; `symbol_area_text` moves kept codes to U+F021–U+F0FF, how Office keeps them (the PDF's ToUnicode then writes
 Office's text). Write's `symbol_stand_in_char` and the Slides layout (`uo-dml-render.md` "Symbol fonts: the font's own codes")
 call it; before, Slides converted always and its PDF lost the symbols on a host without Segoe UI Symbol.
+
+## The numbers of the metric twins; Word's Han order (2026-12-26)
+
+- `catalog::office_faces`: the twenty faces of Calibri, Cambria, Arial, Times New Roman and Courier New (vertical metrics, average
+  width, strikeout, underline, superscript offset, and the VDMX at the 60 sizes of 1 to 30.5 pt at 600 dpi as distances from the win
+  metrics), printed by `write/tools/fallback-lab/office-metrics.mjs --faces`. `Face::standing_in_for` gives an open twin these
+  numbers in its own units (heights that need more than 1/1000 em are taken from the table). Used by the Write layout
+  (`uo-docx-layout.md`, same date).
+- `script_fallbacks`: Word's Han rows in the order measured (`MINCHO_SANS`, `MINCHO_SERIF`, `GOTHIC_SANS`),
+  `word_east_asian_style` (the class by PANOSE) and `east_asian_panose` (for a named font that is not here).

@@ -2739,7 +2739,6 @@ l 126.26 = 475.33 = clienteumaquerelatórioprazoatendimentoinformaçãoasemàper
 l 140.9 = 229.81 = contratoprocedimentoosde.
 
 === wrap-cambria
-@ why font: Caladea is in 1/1000 em, and its rounded metrics add up to 0.4 pt over a page of Cambria
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

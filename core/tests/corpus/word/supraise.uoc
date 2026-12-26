@@ -763,7 +763,6 @@ l 741.94 161.54 277.42 24 meioSUBfim
 --- !raise = sr-calibri-light
 
 === sr-cambria
-@ why font: Caladea is in 1/1000 em, and its rounded metrics add up to 0.4 pt over a page of Cambria
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1
