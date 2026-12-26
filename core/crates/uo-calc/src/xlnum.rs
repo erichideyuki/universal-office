@@ -11,7 +11,7 @@ use uo_jsnum::math::{abs, floor, max, min, sqrt};
 use crate::libm::{cr_log, xl_exp};
 use crate::special::{self, LOOP_CAP, erf_xl, erfc_xl, lgamma, pd_lower_series, pgamma};
 
-const TWO_PI: f64 = core::f64::consts::TAU;
+const TWO_PI: f64 = 2.0 * core::f64::consts::PI;
 /// `1/√(2π)`.
 pub const INV_SQRT_2PI: f64 = 0.398_942_280_401_432_7;
 /// `ln √(2π)`.
