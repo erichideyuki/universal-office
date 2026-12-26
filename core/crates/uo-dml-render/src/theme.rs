@@ -14,6 +14,7 @@ use uo_jsnum::math;
 use uo_opc::xml::{Document, Element, ElementId};
 
 use crate::color::CssColor;
+use crate::model::LineJoint;
 use crate::source::{PartSource, R, int_attr, pint};
 
 /// A JS `Record<string, V>`: insertion order with overwrite in place (`obj[k] = v`). The keys of
@@ -114,6 +115,8 @@ pub struct Theme {
     pub clr_map: Option<JsRecord<Box<str>>>,
     /// `<a:lnStyleLst>` widths in EMU (resolve `lnRef idx`).
     pub line_widths: Option<Vec<f64>>,
+    /// How the lines of `<a:lnStyleLst>` turn.
+    pub line_joints: Vec<LineJoint>,
     pub styles: Option<ThemeStyles>,
     /// The theme part (the `r:embed`s of its image styles resolve through its rels).
     pub part: Option<Box<str>>,
@@ -192,6 +195,7 @@ pub fn read_theme(src: &dyn PartSource, theme_path: &str) -> R<Theme> {
         if !widths.is_empty() {
             theme.line_widths = Some(widths);
         }
+        theme.line_joints = ln_list.children_named("a:ln").map(|ln| line_joint(ln).unwrap_or(LineJoint::Round)).collect();
     }
     let ids = |list: Option<Element<'_>>, name: Option<&str>| -> Option<Vec<ElementId>> {
         let l = list?;
@@ -420,6 +424,16 @@ const SYSTEM_COLORS: [(&str, &str); 30] = [
 #[must_use]
 pub fn system_color(val: &str) -> Option<&'static str> {
     SYSTEM_COLORS.iter().find(|(k, _)| *k == val).map(|(_, v)| *v)
+}
+
+/// How an `a:ln` turns, when it says it.
+pub(crate) fn line_joint(ln: Element<'_>) -> Option<LineJoint> {
+    ln.child_elements().find_map(|c| match c.name() {
+        "a:miter" => Some(LineJoint::Miter),
+        "a:round" => Some(LineJoint::Round),
+        "a:bevel" => Some(LineJoint::Bevel),
+        _ => None,
+    })
 }
 
 /// The `#RRGGBB` base of an `a:sysClr`: the system colour (PowerPoint), or `lastClr` with `ts_sys_clr` (the TS). A

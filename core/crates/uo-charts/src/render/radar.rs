@@ -45,7 +45,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 widest = max(widest, self.measure(l, &t));
             }
         }
-        let (asc, desc) = self.font_ad(&t);
+        let (asc, desc) = if office { self.font_ad(&t) } else { (0.0, 0.0) };
         let first = min(outer.w, outer.h) / 2.0 - lh - 0.3355 * asc - 5.74 * self.s;
         let rad = if office {
             max(4.0, min(first, if widest > 0.0 { outer.w / 2.0 - widest - lh / 4.0 - 8.0 * self.s } else { first }))

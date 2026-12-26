@@ -9,13 +9,13 @@ use uo_jsnum::conv::truthy;
 use uo_jsnum::format::to_fixed;
 use uo_jsnum::math;
 use uo_render::slides::{
-    BevelEffect, Cap, CompositeOp, CtmAxis, CtmOperand, Effect, FillRule, ImageSrc, LayerThen, Paint, PathOp, Rect4, SItem,
+    BevelEffect, Cap, CompositeOp, CtmAxis, CtmOperand, Effect, FillRule, ImageSrc, Join, LayerThen, Paint, PathOp, Rect4, SItem,
 };
 
 use super::anim::{EmitSlot, EmitSlotKind};
 use super::cx::{Abort, CurShape, Cx, E, Img, K, rgba_of, rgba_sliced};
 use super::paint::{self, dash_pattern, inset_rect, is_gradient, make_linear_gradient, preset_pattern, shade_rgb};
-use crate::model::{CamRot, Fill, FillKind, Inset, Shape, Xfrm};
+use crate::model::{CamRot, Fill, FillKind, Inset, LineJoint, Shape, Xfrm};
 
 /// `shadowBlur` per px of the outer shadow's blur radius (`SHADOW_BLUR_K`, render.ts:32).
 pub const SHADOW_BLUR_K: f64 = 0.64;
@@ -713,22 +713,32 @@ struct ArrowLine {
 
 impl ArrowLine {
     /// Width and length of a head.
-    fn size(&self, ty: &str, size: [u8; 2]) -> (f64, f64) {
-        let k = |s: u8| match (s, ty) {
-            (0, "arrow") => 2.5,
-            (0, _) => 2.0,
-            (1, "arrow") => 3.5,
-            (1, _) => 3.0,
+    fn size(&self, size: [u8; 2]) -> (f64, f64) {
+        let k = |s: u8| match s {
+            0 => 2.0,
+            1 => 3.0,
             _ => 5.0,
         };
         (k(size[0]) * self.base, k(size[1]) * self.base)
     }
 
+    /// How far back and to the side the strokes of an open head go, from where they meet (`slides/draw/arrow-sizes`, `arrow-thin`).
+    fn open(base: f64, size: [u8; 2]) -> (f64, f64) {
+        let of = |s: u8, k: [f64; 3]| k.get(usize::from(s)).copied().unwrap_or(k[2]) * base;
+        (of(size[1], [2.0, 3.0, 4.5]), of(size[0], [1.25, 1.75, 2.5]))
+    }
+
+    /// Where the strokes of an open head meet, back from its sharp tip, and their angle to the line.
+    fn open_tip(&self, size: [u8; 2]) -> (f64, f64) {
+        let (a, b) = Self::open(self.base, size);
+        (self.lw / 2.0 * math::hypot(a, b) / b, math::atan2(b, a))
+    }
+
     /// How much of the line the head takes the place of.
-    fn cut(&self, ty: &str, len: f64) -> f64 {
+    fn cut(&self, ty: &str, size: [u8; 2], len: f64) -> f64 {
         match ty {
             "diamond" | "oval" => 0.0,
-            "arrow" => self.lw / 2.0,
+            "arrow" => self.open_tip(size).0,
             "stealth" => len * STEALTH,
             // (the line ends in the triangle, so the two are one shape)
             _ => len * 0.9,
@@ -737,7 +747,7 @@ impl ArrowLine {
 
     /// The head at `tip`, in the direction `(dx, dy)` (of length 1).
     fn head(&self, out: &mut Vec<PathOp>, ty: &str, size: [u8; 2], tip: [f64; 2], (dx, dy): (f64, f64)) {
-        let (w, len) = self.size(ty, size);
+        let (w, len) = self.size(size);
         // `a` back along the line, `b` to its side
         let at = |a: f64, b: f64| [tip[0] - a * dx - b * dy, tip[1] - a * dy + b * dx];
         let hw = w / 2.0;
@@ -761,24 +771,21 @@ impl ArrowLine {
             "diamond" => polygon(out, &[at(-len / 2.0, 0.0), at(0.0, hw), at(len / 2.0, 0.0), at(0.0, -hw)]),
             "stealth" => polygon(out, &[at(0.0, 0.0), at(len, hw), at(len * STEALTH, 0.0), at(len, -hw)]),
             "arrow" => {
-                // two strokes with round ends and a round joint, in one contour (as `a` back, `b` to the side)
+                // two strokes with round ends and a sharp tip, in one contour (as `a` back, `b` to the side)
                 let r = self.lw / 2.0;
-                let (a, b) = (len - r, hw);
-                let l = math::hypot(a, b);
-                let turn = math::atan2(b, a);
-                let mut contour: Vec<[f64; 2]> = Vec::new();
-                let mut arc = |c: [f64; 2], from: f64, to: f64| {
-                    for i in 0..=12 {
+                let (a, b) = Self::open(self.base, size);
+                let (tip, turn) = self.open_tip(size);
+                let arc = |c: [f64; 2], from: f64, to: f64| {
+                    (0..=12).map(move |i| {
                         let t = from + (to - from) * f64::from(i) / 12.0;
-                        contour.push(at(c[0] + r * math::cos(t), c[1] + r * math::sin(t)));
-                    }
+                        [c[0] + r * math::cos(t), c[1] + r * math::sin(t)]
+                    })
                 };
-                // around the end of one side, the tip, the end of the other side
-                arc([len, b], turn - PI / 2.0, turn + PI / 2.0);
-                arc([r, 0.0], turn + PI / 2.0, PI * 1.5 - turn);
-                arc([len, -b], PI * 1.5 - turn, PI * 2.5 - turn);
-                // and the corner inside
-                contour.push(at(r + r * l / b, 0.0));
+                // the tip, around the end of one side, the corner inside, around the end of the other side
+                let one = arc([tip + a, b], turn + PI / 2.0, turn - PI / 2.0);
+                let other = arc([tip + a, -b], PI / 2.0 - turn, -PI / 2.0 - turn);
+                let all = std::iter::once([0.0, 0.0]).chain(one).chain(std::iter::once([2.0 * tip, 0.0])).chain(other);
+                let contour: Vec<[f64; 2]> = all.map(|q| at(q[0], q[1])).collect();
                 polygon(out, &contour);
             }
             _ => polygon(out, &[at(0.0, 0.0), at(len, hw), at(len, -hw)]),
@@ -798,10 +805,10 @@ fn polygon(out: &mut Vec<PathOp>, pts: &[[f64; 2]]) {
     out.push(PathOp::Close);
 }
 
-/// The outline of an open polyline of width `lw`, with flat ends and pointed joints.
-fn outline(out: &mut Vec<PathOp>, pts: &[[f64; 2]], lw: f64) {
-    let mut left = beside(pts, false, lw / 2.0);
-    left.extend(beside(pts, false, -lw / 2.0).into_iter().rev());
+/// The outline of an open polyline of width `lw`, with flat ends.
+fn outline(out: &mut Vec<PathOp>, pts: &[[f64; 2]], lw: f64, join: LineJoint) {
+    let mut left = beside(pts, false, lw / 2.0, join);
+    left.extend(beside(pts, false, -lw / 2.0, join).into_iter().rev());
     polygon(out, &left);
 }
 
@@ -887,11 +894,22 @@ fn lines_of(ops: &[PathOp]) -> Vec<Line> {
         let meets = pts.first().zip(pts.last()).is_some_and(|(a, b)| math::hypot(a[0] - b[0], a[1] - b[1]) < 1e-3);
         if closed && pts.len() > 2 && meets {
             pts.pop();
+            if matches!(part, [PathOp::Ellipse(_)]) {
+                // (the ellipse of the format starts on the left)
+                let half = pts.len() / 2;
+                pts.rotate_left(half);
+            }
+        } else if closed {
+            // PowerPoint begins with the side that closes the line: that is where the dashes start (`slides/draw/lines`)
+            pts.rotate_right(1);
         }
         out.push(Line { pts, closed });
     }
     out
 }
+
+/// The length given to a dash of none.
+const DOT: f64 = 1e-4;
 
 /// The dashes of lines (`pattern`: dash, gap…); `None` when there would be too many to draw one by one.
 fn dashed(lines: &[Line], pattern: &[f64]) -> Option<Vec<Line>> {
@@ -912,7 +930,9 @@ fn dashed(lines: &[Line], pattern: &[f64]) -> Option<Vec<Line>> {
             while l - at > left {
                 at += left;
                 if i % 2 == 0 {
-                    dash.push(point(at));
+                    // (a dot between round caps has no length, but a direction)
+                    let dot = dash.first().is_some_and(|p| dash.len() == 1 && math::hypot(point(at)[0] - p[0], point(at)[1] - p[1]) < DOT);
+                    dash.push(point(if dot { at + DOT } else { at }));
                     out.push(Line { pts: core::mem::take(&mut dash), closed: false });
                 } else {
                     dash = vec![point(at)];
@@ -940,8 +960,9 @@ fn dashed(lines: &[Line], pattern: &[f64]) -> Option<Vec<Line>> {
 }
 
 /// The area lines cover: `stripes` are the parts of the width that have ink, from the outside of a shape drawn clockwise.
-fn line_area(lines: &[Line], stripes: &[(f64, f64)], lw: f64, cap: Option<&str>) -> Vec<PathOp> {
+fn line_area(lines: &[Line], stripes: &[(f64, f64)], lw: f64, (cap, join): (Option<&str>, LineJoint)) -> Vec<PathOp> {
     let mut out = Vec::new();
+    let mut dots = Vec::new();
     let mut ring = |pts: &mut dyn Iterator<Item = [f64; 2]>| {
         for (i, p) in pts.enumerate() {
             let p = pair(p[0], p[1]);
@@ -949,33 +970,65 @@ fn line_area(lines: &[Line], stripes: &[(f64, f64)], lw: f64, cap: Option<&str>)
         }
         out.push(PathOp::Close);
     };
+    let round = |out: &mut Vec<PathOp>, at: [f64; 2]| {
+        out.push(PathOp::MoveTo(pair(at[0] + lw / 2.0, at[1])));
+        out.push(ellipse_op(at[0], at[1], lw / 2.0, lw / 2.0, 0.0, PI * 2.0));
+        out.push(PathOp::Close);
+    };
+    let dot = |line: &Line| matches!(&line.pts[..], [p, q] if cap == Some("rnd") && math::hypot(q[0] - p[0], q[1] - p[1]) <= 2.0 * DOT);
+    // a dash with round ends is one contour
+    let whole = cap == Some("rnd") && matches!(stripes, [(from, to)] if *from == 0.0 && *to == 1.0);
+    let turn = |end: [f64; 2], next: [f64; 2]| {
+        let from = math::atan2(end[1] - next[1], end[0] - next[0]) - PI / 2.0;
+        (1..16).map(move |i| {
+            let t = from + PI * f64::from(i) / 16.0;
+            [end[0] + lw / 2.0 * math::cos(t), end[1] + lw / 2.0 * math::sin(t)]
+        })
+    };
+    // a square end is half of the width more of the line
+    let longer = |line: &Line| {
+        let mut pts = line.pts.clone();
+        let n = pts.len();
+        if n > 1 {
+            let past = |end: [f64; 2], next: [f64; 2]| {
+                let k = lw / 2.0 / math::max(1e-9, math::hypot(end[0] - next[0], end[1] - next[1]));
+                [end[0] + (end[0] - next[0]) * k, end[1] + (end[1] - next[1]) * k]
+            };
+            (pts[0], pts[n - 1]) = (past(line.pts[0], line.pts[1]), past(line.pts[n - 1], line.pts[n - 2]));
+        }
+        Line { pts, closed: false }
+    };
+    let square = cap == Some("sq");
     for line in lines {
+        if dot(line) {
+            round(&mut dots, line.pts[0]);
+            continue;
+        }
+        let long = (square && !line.closed).then(|| longer(line));
+        let line = long.as_ref().unwrap_or(line);
         for (from, to) in stripes {
-            let (a, b) = (beside(&line.pts, line.closed, (from - 0.5) * lw), beside(&line.pts, line.closed, (to - 0.5) * lw));
+            let side = |at: f64| beside(&line.pts, line.closed, (at - 0.5) * lw, join);
+            let (a, b) = (side(*from), side(*to));
+            let n = line.pts.len();
             if line.closed {
                 ring(&mut a.into_iter());
                 ring(&mut b.into_iter().rev());
+            } else if whole && n > 1 {
+                let (end, start) = (turn(line.pts[n - 1], line.pts[n - 2]), turn(line.pts[0], line.pts[1]));
+                ring(&mut a.into_iter().chain(end).chain(b.into_iter().rev()).chain(start));
             } else {
                 ring(&mut a.into_iter().chain(b.into_iter().rev()));
             }
         }
     }
-    if cap.is_some() {
-        for line in lines.iter().filter(|l| !l.closed) {
-            let n = line.pts.len();
-            for (end, next) in [(line.pts[0], line.pts[1]), (line.pts[n - 1], line.pts[n - 2])] {
-                let l = math::max(1e-9, math::hypot(end[0] - next[0], end[1] - next[1]));
-                let to = [end[0] + (end[0] - next[0]) * lw / 2.0 / l, end[1] + (end[1] - next[1]) * lw / 2.0 / l];
-                if cap == Some("rnd") {
-                    out.push(PathOp::MoveTo(pair(end[0] + lw / 2.0, end[1])));
-                    out.push(ellipse_op(end[0], end[1], lw / 2.0, lw / 2.0, 0.0, PI * 2.0));
-                    out.push(PathOp::Close);
-                } else {
-                    outline(&mut out, &[end, to], lw);
-                }
+    if cap == Some("rnd") && !whole {
+        for line in lines.iter().filter(|l| !l.closed && !dot(l)) {
+            for end in [line.pts.first(), line.pts.last()].into_iter().flatten() {
+                round(&mut out, *end);
             }
         }
     }
+    out.extend(dots);
     out
 }
 
@@ -992,7 +1045,7 @@ fn around(lines: &[Line], by: f64) -> Vec<PathOp> {
         } else {
             by
         };
-        for (i, p) in beside(&line.pts, line.closed, d).into_iter().enumerate() {
+        for (i, p) in beside(&line.pts, line.closed, d, LineJoint::Miter).into_iter().enumerate() {
             let p = pair(p[0], p[1]);
             out.push(if i == 0 { PathOp::MoveTo(p) } else { PathOp::LineTo(p) });
         }
@@ -1003,9 +1056,9 @@ fn around(lines: &[Line], by: f64) -> Vec<PathOp> {
     out
 }
 
-/// The points of a line at the distance `d` to the right of it (inside a shape drawn clockwise), with pointed joints; one
-/// that turns back is cut.
-fn beside(pts: &[[f64; 2]], closed: bool, d: f64) -> Vec<[f64; 2]> {
+/// The points of a line at the distance `d` to the right of it (inside a shape drawn clockwise), with the joints `join` on the
+/// outside of a turn; a pointed one that turns back is cut.
+fn beside(pts: &[[f64; 2]], closed: bool, d: f64, join: LineJoint) -> Vec<[f64; 2]> {
     let n = pts.len();
     if n < 2 {
         return Vec::new();
@@ -1015,16 +1068,27 @@ fn beside(pts: &[[f64; 2]], closed: bool, d: f64) -> Vec<[f64; 2]> {
         let l = math::max(1e-9, math::hypot(dx, dy));
         [-dy / l, dx / l]
     };
-    (0..n)
-        .map(|i| {
-            let p = pts[i];
-            let before = if i > 0 || closed { normal((i + n - 1) % n, i) } else { normal(0, 1) };
-            let after = if i + 1 < n || closed { normal(i, (i + 1) % n) } else { before };
-            // (the miter limit of the format: 8 times the line)
-            let k = d / math::max(2.0 / 64.0, 1.0 + before[0] * after[0] + before[1] * after[1]);
-            [p[0] + (before[0] + after[0]) * k, p[1] + (before[1] + after[1]) * k]
-        })
-        .collect()
+    let mut out = Vec::with_capacity(n);
+    for (i, p) in pts.iter().enumerate() {
+        let before = if i > 0 || closed { normal((i + n - 1) % n, i) } else { normal(0, 1) };
+        let after = if i + 1 < n || closed { normal(i, (i + 1) % n) } else { before };
+        let turn = before[0] * after[1] - before[1] * after[0];
+        let same = before[0] * after[0] + before[1] * after[1];
+        if join != LineJoint::Miter && turn * d < 0.0 && same < 0.999 {
+            let (from, by) = (math::atan2(before[1], before[0]), math::atan2(turn, same));
+            // about a step for each 11 degrees, as the round ends have
+            let steps = if join == LineJoint::Bevel { 1 } else { uo_jsnum::conv::to_int32(math::ceil(math::abs(by) * 16.0 / PI)).max(1) };
+            for k in 0..=steps {
+                let t = from + by * f64::from(k) / f64::from(steps);
+                out.push([p[0] + math::cos(t) * d, p[1] + math::sin(t) * d]);
+            }
+            continue;
+        }
+        // (the miter limit of the format: 8 times the line)
+        let k = d / math::max(2.0 / 64.0, 1.0 + same);
+        out.push([p[0] + (before[0] + after[0]) * k, p[1] + (before[1] + after[1]) * k]);
+    }
+    out
 }
 
 /// Takes `by` from the start of a line (its last point always stays); the direction from what is left to the old start.
@@ -1061,6 +1125,7 @@ fn arrow_line(
     min_base: f64,
     ends: [Option<(&str, [u8; 2])>; 2],
     (dash, stripes, cap): (Option<&[f64]>, Option<&[(f64, f64)]>, Option<&str>),
+    join: LineJoint,
 ) -> Vec<PathOp> {
     let line = ArrowLine { lw, base: math::max(lw, min_base) };
     let mut heads = Vec::new();
@@ -1068,19 +1133,19 @@ fn arrow_line(
         // the start, then the end turned to the front
         if let Some((ty, size)) = end {
             let tip = pts[0];
-            let (_, len) = line.size(ty, size);
-            let dir = shorten(&mut pts, line.cut(ty, len));
+            let (_, len) = line.size(size);
+            let dir = shorten(&mut pts, line.cut(ty, size, len));
             line.head(&mut heads, ty, size, tip, dir);
         }
         pts.reverse();
     }
     let mut out = Vec::new();
     if dash.is_none() && stripes.is_none() {
-        outline(&mut out, &pts, lw);
+        outline(&mut out, &pts, lw, join);
     } else {
         let whole = vec![Line { pts, closed: false }];
         let lines = dash.and_then(|d| dashed(&whole, d)).unwrap_or(whole);
-        out.extend(line_area(&lines, stripes.unwrap_or(&[(0.0, 1.0)]), lw, cap.filter(|_| dash.is_some())));
+        out.extend(line_area(&lines, stripes.unwrap_or(&[(0.0, 1.0)]), lw, (cap.filter(|_| dash.is_some()), join)));
     }
     out.extend(heads);
     out
@@ -1750,6 +1815,10 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         if let Some(cap) = cap {
             cx.push(SItem::LineCap(if cap == "rnd" { Cap::Round } else { Cap::Square }));
         }
+        let join = more.map_or(LineJoint::Miter, |m| m.join);
+        if join != LineJoint::Miter {
+            cx.push(SItem::LineJoin(if join == LineJoint::Round { Join::Round } else { Join::Bevel }));
+        }
         let lw = cx.line_px(sh.line_width.unwrap_or(9525.0), fit.scale);
         cx.line_width(lw);
         let mut dash = match (more.and_then(|m| m.dash.as_deref()), sh.x().line_dash.as_deref()) {
@@ -1778,8 +1847,11 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
             let sizes = more.and_then(|m| m.arrow_sizes).unwrap_or(([1; 2], [1; 2]));
             let ends = [head.map(|t| (t, sizes.0)), tail.map(|t| (t, sizes.1))];
             // the heads of a thin line are the ones of a 2 pt line
-            let path = arrow_line(pts, lw, 25_400.0 * fit.scale, ends, (dash.as_deref(), stripes, cap));
+            let path = arrow_line(pts, lw, 25_400.0 * fit.scale, ends, (dash.as_deref(), stripes, cap), join);
             fill_line(cx, path, line_fill, lc, [x, y, w, h], lw, fit);
+            if join != LineJoint::Miter {
+                cx.push(SItem::LineJoin(Join::Miter));
+            }
             if dash.is_some() {
                 cx.line_dash(&[]);
             }
@@ -1796,7 +1868,7 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
                 Some(d) => dashed(&lines, d),
                 None => Some(lines),
             };
-            lines.map(|l| line_area(&l, stripes.unwrap_or(&[(0.0, 1.0)]), lw, cap)).filter(|a| !a.is_empty())
+            lines.map(|l| line_area(&l, stripes.unwrap_or(&[(0.0, 1.0)]), lw, (cap, join))).filter(|a| !a.is_empty())
         });
         if let Some(area) = area.flatten() {
             fill_line(cx, area, line_fill, lc, [x, y, w, h], lw, fit);
@@ -1806,6 +1878,9 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         }
         if cap.is_some() {
             cx.push(SItem::LineCap(Cap::Butt));
+        }
+        if join != LineJoint::Miter {
+            cx.push(SItem::LineJoin(Join::Miter));
         }
         if dash.is_some() {
             cx.line_dash(&[]);

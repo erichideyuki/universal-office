@@ -799,6 +799,16 @@ pub struct LineMore {
     pub arrow_sizes: Option<([u8; 2], [u8; 2])>,
     /// `a:custDash`: dash, gap, dash… in widths of the line.
     pub dash: Option<Box<[f64]>>,
+    pub join: LineJoint,
+}
+
+/// How a line turns: `a:miter`, `a:round`, `a:bevel`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum LineJoint {
+    #[default]
+    Miter,
+    Round,
+    Bevel,
 }
 
 impl ShapeExtras {

@@ -18645,3 +18645,441 @@ f 110 = 150 = bc76ff
 f 160 = 200 = ffcaff
 f 210 = 250 = bc59e1
 f 260 = 300 = ff3fe1
+
+=== joins
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < style-refs
+@@ 1 1
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
+@@ 19 2
+<a:off x="254000" y="254000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 22 1
+<a:prstGeom prst="triangle">
+@@ 25 0
+<a:noFill/>
+<a:ln w="76200">
+<a:solidFill>
+<a:srgbClr val="100000"/>
+</a:solidFill>
+</a:ln>
+@@ 26 12
+@@ 47 2
+<a:off x="2159000" y="254000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 50 1
+<a:prstGeom prst="triangle">
+@@ 53 0
+<a:noFill/>
+<a:ln w="76327">
+<a:solidFill>
+<a:srgbClr val="110000"/>
+</a:solidFill>
+@+ 700 2
+@@ 54 12
+@@ 75 2
+<a:off x="4064000" y="254000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 78 1
+<a:prstGeom prst="triangle">
+@@ 81 0
+<a:noFill/>
+<a:ln w="76454">
+<a:solidFill>
+<a:srgbClr val="120000"/>
+</a:solidFill>
+</a:ln>
+@@ 83 2
+<a:lnRef idx="1">
+<a:schemeClr val="accent1"/>
+@@ 86 1
+<a:fillRef idx="0">
+@@ 103 2
+<a:off x="5969000" y="254000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 106 1
+<a:prstGeom prst="triangle">
+@@ 109 0
+<a:noFill/>
+<a:ln w="76581">
+<a:solidFill>
+<a:srgbClr val="130000"/>
+</a:solidFill>
+@+ 700 2
+@@ 111 2
+<a:lnRef idx="1">
+<a:schemeClr val="accent1"/>
+@@ 114 1
+<a:fillRef idx="0">
+@@ 131 2
+<a:off x="7874000" y="254000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 134 1
+<a:prstGeom prst="triangle">
+@@ 137 0
+<a:noFill/>
+<a:ln w="76708">
+<a:solidFill>
+<a:srgbClr val="140000"/>
+</a:solidFill>
+</a:ln>
+@@ 139 2
+<a:lnRef idx="2">
+<a:schemeClr val="accent1"/>
+@@ 142 1
+<a:fillRef idx="0">
+@@ 159 2
+<a:off x="9779000" y="254000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 162 1
+<a:prstGeom prst="triangle">
+@@ 165 0
+<a:noFill/>
+<a:ln w="76835">
+<a:solidFill>
+<a:srgbClr val="150000"/>
+</a:solidFill>
+@+ 700 2
+@@ 167 2
+<a:lnRef idx="2">
+<a:schemeClr val="accent1"/>
+@@ 170 1
+<a:fillRef idx="0">
+@@ 187 2
+<a:off x="254000" y="1778000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 190 1
+<a:prstGeom prst="triangle">
+@@ 193 0
+<a:noFill/>
+<a:ln w="76962">
+<a:solidFill>
+<a:srgbClr val="160000"/>
+</a:solidFill>
+<a:round/>
+</a:ln>
+@@ 194 12
+@@ 215 2
+<a:off x="2159000" y="1778000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 218 1
+<a:prstGeom prst="triangle">
+@@ 221 0
+<a:noFill/>
+<a:ln w="77089">
+<a:solidFill>
+<a:srgbClr val="170000"/>
+</a:solidFill>
+<a:prstDash val="dash"/>
+<a:round/>
+</a:ln>
+@@ 222 12
+@@ 243 2
+<a:off x="4064000" y="1778000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 246 1
+<a:prstGeom prst="triangle">
+@@ 249 0
+<a:noFill/>
+<a:ln w="77216">
+<a:solidFill>
+<a:srgbClr val="180000"/>
+</a:solidFill>
+<a:round/>
+</a:ln>
+@@ 252 1
+<a:schemeClr val="accent1"/>
+@@ 271 2
+<a:off x="5969000" y="1778000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 274 1
+<a:prstGeom prst="triangle">
+@@ 277 0
+<a:noFill/>
+<a:ln w="77343">
+<a:solidFill>
+<a:srgbClr val="190000"/>
+</a:solidFill>
+<a:prstDash val="dash"/>
+<a:round/>
+</a:ln>
+@@ 279 2
+<a:lnRef idx="1">
+<a:schemeClr val="accent1"/>
+@@ 299 2
+<a:off x="7874000" y="1778000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 302 1
+<a:prstGeom prst="triangle">
+@@ 305 0
+<a:noFill/>
+<a:ln w="77470">
+<a:solidFill>
+<a:srgbClr val="1A0000"/>
+</a:solidFill>
+<a:round/>
+</a:ln>
+@@ 307 2
+<a:lnRef idx="2">
+<a:schemeClr val="accent1"/>
+@@ 327 2
+<a:off x="9779000" y="1778000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 330 1
+<a:prstGeom prst="triangle">
+@@ 333 0
+<a:noFill/>
+<a:ln w="77597">
+<a:solidFill>
+<a:srgbClr val="1B0000"/>
+</a:solidFill>
+<a:prstDash val="dash"/>
+<a:round/>
+</a:ln>
+@@ 335 2
+<a:lnRef idx="2">
+<a:schemeClr val="accent1"/>
+@@ 355 2
+<a:off x="254000" y="3302000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 358 1
+<a:prstGeom prst="triangle">
+@@ 361 0
+<a:noFill/>
+<a:ln w="77724">
+<a:solidFill>
+<a:srgbClr val="1C0000"/>
+</a:solidFill>
+<a:bevel/>
+</a:ln>
+@@ 362 12
+@@ 383 2
+<a:off x="2159000" y="3302000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 386 1
+<a:prstGeom prst="triangle">
+@@ 389 1
+<a:noFill/>
+<a:ln w="77851">
+@@ 391 1
+<a:srgbClr val="1D0000"/>
+@@ 393 0
+<a:prstDash val="dash"/>
+<a:bevel/>
+@@ 395 12
+@@ 416 2
+<a:off x="4064000" y="3302000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 419 1
+<a:prstGeom prst="triangle">
+@@ 422 1
+<a:noFill/>
+<a:ln w="77978">
+@@ 424 1
+<a:srgbClr val="1E0000"/>
+@@ 426 0
+<a:bevel/>
+@@ 430 1
+<a:schemeClr val="accent1"/>
+@@ 449 2
+<a:off x="5969000" y="3302000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 452 1
+<a:prstGeom prst="triangle">
+@@ 455 1
+<a:noFill/>
+<a:ln w="78105">
+@@ 457 1
+<a:srgbClr val="1F0000"/>
+@@ 459 0
+<a:prstDash val="dash"/>
+<a:bevel/>
+@@ 462 2
+<a:lnRef idx="1">
+<a:schemeClr val="accent1"/>
+@@ 482 2
+<a:off x="7874000" y="3302000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 485 1
+<a:prstGeom prst="triangle">
+@@ 488 1
+<a:noFill/>
+<a:ln w="78232">
+@@ 490 1
+<a:srgbClr val="200000"/>
+@@ 492 0
+<a:bevel/>
+@@ 495 2
+<a:lnRef idx="2">
+<a:schemeClr val="accent1"/>
+@@ 515 2
+<a:off x="9779000" y="3302000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 518 1
+<a:prstGeom prst="triangle">
+@@ 521 1
+<a:noFill/>
+<a:ln w="78359">
+<a:solidFill>
+<a:srgbClr val="210000"/>
+</a:solidFill>
+<a:prstDash val="dash"/>
+<a:bevel/>
+</a:ln>
+@@ 524 2
+<a:lnRef idx="2">
+<a:schemeClr val="accent1"/>
+@@ 544 2
+<a:off x="254000" y="4826000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 547 1
+<a:prstGeom prst="triangle">
+@@ 550 1
+<a:noFill/>
+<a:ln w="78486">
+<a:solidFill>
+<a:srgbClr val="220000"/>
+</a:solidFill>
+<a:miter lim="800000"/>
+</a:ln>
+@@ 552 12
+@@ 573 2
+<a:off x="2159000" y="4826000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 576 1
+<a:prstGeom prst="triangle">
+@@ 579 1
+<a:noFill/>
+<a:ln w="78613">
+<a:solidFill>
+<a:srgbClr val="230000"/>
+</a:solidFill>
+<a:prstDash val="dash"/>
+<a:miter lim="800000"/>
+</a:ln>
+@@ 581 12
+@@ 602 2
+<a:off x="4064000" y="4826000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 605 1
+<a:prstGeom prst="triangle">
+@@ 608 1
+<a:noFill/>
+<a:ln w="78740">
+<a:solidFill>
+<a:srgbClr val="240000"/>
+</a:solidFill>
+<a:miter lim="800000"/>
+</a:ln>
+@@ 611 2
+<a:lnRef idx="1">
+<a:schemeClr val="accent1"/>
+@@ 631 2
+<a:off x="5969000" y="4826000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 634 1
+<a:prstGeom prst="triangle">
+@@ 637 1
+<a:noFill/>
+<a:ln w="78867">
+<a:solidFill>
+<a:srgbClr val="250000"/>
+</a:solidFill>
+@@ 639 0
+<a:miter lim="800000"/>
+@@ 643 1
+<a:schemeClr val="accent1"/>
+@@ 662 2
+<a:off x="7874000" y="4826000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 665 1
+<a:prstGeom prst="triangle">
+@@ 668 2
+<a:noFill/>
+<a:ln w="78994">
+<a:solidFill>
+<a:srgbClr val="260000"/>
+</a:solidFill>
+<a:miter lim="800000"/>
+@@ 674 1
+<a:schemeClr val="accent1"/>
+@@ 693 2
+<a:off x="9779000" y="4826000"/>
+<a:ext cx="1143000" cy="889000"/>
+@@ 696 1
+<a:prstGeom prst="triangle">
+@@ 699 1
+<a:noFill/>
+<a:ln w="79121">
+<a:solidFill>
+<a:srgbClr val="270000"/>
+</a:solidFill>
+@@ 701 0
+<a:miter lim="800000"/>
+@@ 704 2
+<a:lnRef idx="2">
+<a:schemeClr val="accent1"/>
+@@ 716 78
+@@ 799 1
+</p:sld>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261226065719
+page 960 540
+s 20 20 110 90 100000 6 80,50,68,0
+s 170 = 260 = 110000 6.01d =
+s 320 = 410 = 120000 6.02 =
+s 470 = 560 = 130000 6.03d =
+s 620 = 710 = 140000 6.04 =
+s 770 = 860 = 150000 6.05d =
+s 20 140 110 210 160000 6.06 =
+s 170 = 260 = 170000 6.07d =
+s 320 = 410 = 180000 6.08 =
+s 470 = 560 = 190000 6.09d =
+s 620 = 710 = 1a0000 6.1 =
+s 770 = 860 = 1b0000 6.11d =
+s 20 260 110 330 1c0000 6.12 =
+s 170 = 260 = 1d0000 6.13d =
+s 320 = 410 = 1e0000 6.14 =
+s 470 = 560 = 1f0000 6.15d =
+s 620 = 710 = 200000 6.16 =
+s 770 = 860 = 210000 6.17d =
+s 20 380 110 450 220000 6.18 =
+s 170 = 260 = 230000 6.19d =
+s 320 = 410 = 240000 6.2 =
+s 470 = 560 = 250000 6.21d =
+s 620 = 710 = 260000 6.22 =
+s 770 = 860 = 270000 6.23d =
