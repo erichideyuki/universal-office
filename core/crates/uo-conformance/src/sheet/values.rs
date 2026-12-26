@@ -95,7 +95,7 @@ pub fn check(case: &Case, out: &mut Outcome) -> Result<bool, String> {
             match after_full_calculation(case, &at) {
                 Some(excel) if excel == ours => {}
                 excel => {
-                    out.in_part = excel.is_none();
+                    out.in_part |= excel.is_none();
                     out.add(format!("{key}:circular"), 1.0);
                     out.note(|| format!("{at} is of a circular reference that moves on: {ours}, Excel {}", excel.unwrap_or("not asked")));
                 }

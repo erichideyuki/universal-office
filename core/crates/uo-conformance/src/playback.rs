@@ -345,8 +345,7 @@ pub fn timeline(bytes: &[u8], seconds: f64) -> Result<String, String> {
                     f + "}"
                 })
                 .collect();
-            let steps: Vec<String> = s.model.steps.iter().map(|x| format!("[{},{}]", x.auto, x.dur_ms)).collect();
-            o + &effects.join(",") + "],\"dbg\":[" + &steps.join(",") + "],\"adv\":" + &tr.and_then(|t| t.adv_tm_ms).map_or("null".into(), |v| v.to_string()) + "}"
+            o + &effects.join(",") + "]}"
         })
         .collect();
     Ok(format!("{{\"durationMs\":{},\"slides\":[\n{}\n]}}\n", tl.duration_ms, slides.join(",\n")))
@@ -467,8 +466,9 @@ fn effects(s: &Slide<'_>, p: &PlaybackSlide, model: &SlideModel, tick: f64, name
     }
 }
 
-/// An effect whose change the film cannot show: one that draws nothing, bold for text that is bold, or the fade of a shape so pale, or a change of the colour of a text so slow, that no frame changes a
-/// point by the 9 levels (of the sum of red, green and blue) that `moves` counts.
+/// An effect whose change the film cannot show: one that draws nothing, bold for text that is bold, or the fade of a shape so
+/// pale, or a change of the colour of a text so slow, that no frame changes a point by the 9 levels (of the sum of red, green
+/// and blue) that `moves` counts.
 fn changes_nothing(p: &PlaybackSlide, model: &SlideModel, e: &PlacedEffect, tick: f64) -> bool {
     // PowerPoint plays it for its time without drawing it
     let Some(target) = &e.fx.target else { return true };
@@ -823,8 +823,8 @@ fn area(outline: &[(f64, f64)]) -> f64 {
     outline.iter().enumerate().map(|(i, a)| a.0 * next(i).1 - next(i).0 * a.1).sum::<f64>().abs() / 2.0
 }
 
-/// What is seen of a box of one colour in a state: its outline, moved as the painter moves it and cut at the edges of the slide. `corner` is the
-/// part of its smaller side that its corners round.
+/// What is seen of a box of one colour in a state: its outline, moved as the painter moves it and cut at the edges of the slide.
+/// `corner` is the part of its smaller side that its corners round.
 fn seen(st: &PartState, base: &AnimBase, corner: f64) -> Seen {
     let hidden = Seen { part: 0.0, edges: None, filtered: false, faint: false };
     let filtered = st.filters.iter().any(|f| {
