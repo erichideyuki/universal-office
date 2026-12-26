@@ -133,6 +133,25 @@ mod tests {
         out + &text[from..]
     }
 
+    /// `src/thai_tables.rs` has the words of `data/thai-words.txt` and no others.
+    #[test]
+    fn the_table_has_the_words_of_the_list() {
+        let list = include_str!("../data/thai-words.txt");
+        let words: std::collections::BTreeSet<Vec<u8>> = list
+            .lines()
+            .filter(|l| !l.starts_with('#'))
+            .flat_map(str::split_whitespace)
+            .map(|w| w.chars().map(|c| (u32::from(c) - 0xE00) as u8).collect())
+            .collect();
+        for w in &words {
+            let mut whole = false;
+            super::words_at(w, |len| whole |= len == w.len());
+            assert!(whole, "{w:?}");
+        }
+        // (each word ends with the high bit; the lengths of what they share have it clear)
+        assert_eq!(super::WORDS.iter().filter(|b| **b & 0x80 != 0).count(), words.len());
+    }
+
     #[test]
     fn a_line_breaks_between_words() {
         for (text, want) in [
