@@ -215,7 +215,14 @@ fn general_body(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, g: &m
         if !sci.is_empty() {
             let es = (read_decimal(sci, &loc.decimal, tmp) - a).abs();
             let ed = (read_decimal(dec, &loc.decimal, tmp) - a).abs();
-            if es < ed * (1.0 - 1e-9) || (a < 1e-4 && ed > a * 1e-12 && es <= ed * (1.0 + 1e-9)) {
+            // of two that are equally far the decimal wins only when it is the number itself in 15 digits (which
+            // 8.99999999999998E-06 is not: `calc/stat-dist/NEGBINOM.DIST`)
+            let mut inexact = || {
+                decimal_digits_into(a, 20, &mut d.int, &mut d.frac);
+                trimmed_len(&d.frac) > frac_len
+            };
+            let equally_far = a < 1e-4 && es <= ed * (1.0 + 1e-9) && (ed > a * 1e-12 || inexact());
+            if es < ed * (1.0 - 1e-9) || equally_far {
                 out.push_str(sci);
                 return;
             }
