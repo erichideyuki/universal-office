@@ -642,8 +642,8 @@ fn replay(cap_path: &Path, big: bool) -> (usize, uo_testkit::Report) {
                 rep.accept(key, facet, &value, XLS_CLASS)
             } else if key.starts_with("wb/xls/") && !key.contains("/biff5-merge.") && !key.contains("/biff5-smoke.") {
                 rep.accept(key, facet, &value, "a .xls read as Excel does (tests/xls_parity.rs, DIVERGENCES)")
-            } else if key == "wb/x1/x1-0007.xlsx" {
-                // it has two cells of 5E-324, `0E-324` in the TS: the exact text of the rest is that of the other workbooks
+            } else if matches!(key, "wb/x1/x1-0007.xlsx" | "traps/ex-text.xlsx") {
+                // they have cells of 5E-324, `0E-324` in the TS; the other workbooks compare the rest
                 rep.accept(key, facet, &value, "a subnormal number shows as 0 (uo-numfmt)")
             } else {
                 rep.check(key, facet, &value)
