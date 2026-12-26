@@ -1933,8 +1933,6 @@ uo-corpus 1
 1122	=CONVERT(3,A1,"cm")	300
 :cells
 1123	=CONVERT(3,A1,"cm")	#N/A
---- !known
-rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp/cos/cosh)	115 211 615
 
 === DELTA
 --- !cases
@@ -2208,7 +2206,8 @@ rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp
 36	=ERFC.PRECISE(#N/A)	#N/A
 37	=ERFC.PRECISE("0,5")	0.4795001221869535	'0,4795
 38	=ERFC.PRECISE("x")	#VALUE!
---- !known = ERFC
+--- !known
+rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp/cos/cosh)	6 21
 
 === BESSELJ
 --- !cases
@@ -3570,8 +3569,6 @@ rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp
 57	=IMSIN({"3+4i","x"})	{"3,85373803791938-27,0168132580039i",#NUM!}
 58	=IMSIN(TRUE)	#VALUE!
 59	=IMSIN(#N/A)	#N/A
---- !known
-cancellation with a small y: the result depends on the last bit of Excel's exp/cos; differs from the 11th to 13th digit	44
 
 === IMCOS
 --- !cases
@@ -3639,7 +3636,6 @@ cancellation with a small y: the result depends on the last bit of Excel's exp/c
 57	=IMCOS({"3+4i","x"})	{"-27,0349456030742-3,85115333481178i",#NUM!}
 58	=IMCOS(TRUE)	#VALUE!
 59	=IMCOS(#N/A)	#N/A
---- !known = IMSIN
 
 === IMTAN
 --- !cases
@@ -3776,8 +3772,8 @@ rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp
 57	=IMCOT({"3+4i","x"})	{"-0,000187587737983659-1,00064439247156i",#NUM!}
 58	=IMCOT(TRUE)	#VALUE!
 59	=IMCOT(#N/A)	#N/A
---- !known < IMSIN
-@@ 1 0
+--- !known
+cancellation with a small y: the result depends on the last bit of Excel's exp/cos; differs from the 11th to 13th digit	44
 rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp/cos/cosh)	42
 
 === IMSEC
@@ -3846,9 +3842,6 @@ rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp
 57	=IMSEC({"3+4i","x"})	{"-0,0362534969158689+0,00516434460775318i",#NUM!}
 58	=IMSEC(TRUE)	#VALUE!
 59	=IMSEC(#N/A)	#N/A
---- !known < IMCOT
-@@ 1 1
-rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp/cos/cosh)	15
 
 === IMCSC
 --- !cases
@@ -3916,9 +3909,9 @@ rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp
 57	=IMCSC({"3+4i","x"})	{"0,0051744731840194+0,036275889628626i",#NUM!}
 58	=IMCSC(TRUE)	#VALUE!
 59	=IMCSC(#N/A)	#N/A
---- !known < IMSEC
-@@ 1 1
-rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp/cos/cosh)	10 11 15
+--- !known
+cancellation with a small y: the result depends on the last bit of Excel's exp/cos; differs from the 11th to 13th digit	44
+rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp/cos/cosh)	10 11
 
 === IMSINH
 --- !cases
@@ -4120,7 +4113,6 @@ rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp
 57	=IMSECH({"3+4i","x"})	{"-0,065294027857947+0,0752249603027732i",#NUM!}
 58	=IMSECH(TRUE)	#VALUE!
 59	=IMSECH(#N/A)	#N/A
---- !known = IMSIN
 
 === IMCSCH
 --- !cases
@@ -4188,10 +4180,8 @@ rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp
 57	=IMCSCH({"3+4i","x"})	{"-0,0648774713706355+0,0754898329158637i",#NUM!}
 58	=IMCSCH(TRUE)	#VALUE!
 59	=IMCSCH(#N/A)	#N/A
---- !known < IMCSC
-@@ 1 1
-rounding of the 15th digit: 1 to 3 ulps (order of the operations, or Excel's exp/cos/cosh)	10 11
-@@ 3 0
+--- !known
+cancellation with a small y: the result depends on the last bit of Excel's exp/cos; differs from the 11th to 13th digit	44
 IMCSCH(700+i): Excel gives the opposite sign, a defect of Excel	48
 
 === IMDIV

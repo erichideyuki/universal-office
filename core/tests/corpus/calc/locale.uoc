@@ -868,8 +868,6 @@ r1c1l-row	r1c1Local	=SOMA(L2)	=SUM($2:$2)	=SOMA($2:$2)	=SUM(R2)	=SOMA(L2)
 r1c1l-ln	r1c1Local	=LN(LC[-1])	=LN(Y312)		=LN(RC[-1])	=LN(LC[-1])
 r1c1l-self-row	r1c1Local	=SOMA(L)	=SUM(313:313)	=SOMA(313:313)	=SUM(R)	=SOMA(L)
 r1c1l-rel-both	r1c1Local	=L[1]C[1]*2	=AA315*2		=R[1]C[1]*2	=L[1]C[1]*2
---- !known
-Excel shows the @ of a legacy formula of the file: a rule of the reader, not of the translation	ref-at:shown fn-single:shown
 
 === values
 --- !cases

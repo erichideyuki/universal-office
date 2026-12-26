@@ -39,8 +39,6 @@ uo-corpus 1
 28	=CONCATENATE(A1)	"1,2345E-15"
 :cells	A1	0.6666666666666666
 29	=CONCATENATE(A1)	"0,666666666666667"
---- !known
-the largest number: Excel writes 9.99999999999999E+307 as 1E+308	27
 
 === CONCAT
 --- !cases < CONCATENATE
@@ -657,8 +655,6 @@ the largest number: Excel writes 9.99999999999999E+307 as 1E+308	27
 603	=MIDB("Olá mundo",1,)	""
 604	=MIDB(#N/A,1,1)	#N/A
 605	=MIDB("abc",#DIV/0!,#N/A)	#DIV/0!
---- !known
-half a surrogate pair: the oracle's JSON replaced it with U+FFFD	534 541
 
 === LEN
 --- !cases
@@ -940,8 +936,6 @@ half a surrogate pair: the oracle's JSON replaced it with U+FFFD	534 541
 854	=REPLACEB("abc",1,,"X")	"Xabc"
 855	=REPLACEB(#N/A,1,1,"X")	#N/A
 856	=REPLACEB("abc",1,1,#VALUE!)	#VALUE!
---- !known
-half a surrogate pair: the oracle's JSON replaced it with U+FFFD	852
 
 === UPPER
 --- !cases

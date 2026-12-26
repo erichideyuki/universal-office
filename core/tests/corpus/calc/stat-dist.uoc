@@ -282,7 +282,8 @@ last digits: Excel computes the series, the continued fraction or the iteration 
 1	=NORMSINV(1)	#NUM!
 n0d1	=NORMSINV(-0.1)	#NUM!
 1d1	=NORMSINV(1.1)	#NUM!
---- !known = NORM.S.INV
+--- !known
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d2 0d8
 
 === NORM.INV
 --- !cases
@@ -451,8 +452,6 @@ bad3-qeqqNAq	=LOGNORM.DIST(1,0,1,#N/A)	#N/A
 bad3-null	=LOGNORM.DIST(1,0,1,)	0.39894228040143265	'0,398942
 bad3-n1	=LOGNORM.DIST(1,0,1,-1)	0.5
 bad3-0	=LOGNORM.DIST(1,0,1,0)	0.39894228040143265	'0,398942
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_0_0d5_false 0d001_0_2_false 0d001_1d2_0d5_false 10_1d2_0d5_false 1000_0_0d5_false 1000_0_2_false 1000_1d2_0d5_false
 
 === LOGNORMDIST
 --- !cases
@@ -597,8 +596,6 @@ bad2-qeqqNAq	=EXPON.DIST(1,1,#N/A)	#N/A
 bad2-null	=EXPON.DIST(1,1,)	0.36787944117144233	'0,367879
 bad2-n1	=EXPON.DIST(1,1,-1)	0.6321205588285577	'0,632121
 bad2-0	=EXPON.DIST(1,1,0)	0.36787944117144233	'0,367879
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1_10_false
 
 === EXPONDIST
 --- !cases
@@ -713,8 +710,6 @@ bad3-qeqqNAq	=WEIBULL.DIST(1,1,1,#N/A)	#N/A
 bad3-null	=WEIBULL.DIST(1,1,1,)	0.36787944117144233	'0,367879
 bad3-n1	=WEIBULL.DIST(1,1,1,-1)	0.6321205588285577	'0,632121
 bad3-0	=WEIBULL.DIST(1,1,1,0)	0.36787944117144233	'0,367879
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_0d5_3d3_false 0d001_1_1_true 3_2d5_1_false 20_1_1_false 20_2d5_3d3_false
 
 === WEIBULL
 --- !cases
@@ -914,7 +909,7 @@ bad3-null	=GAMMA.DIST(1,1,1,)	0.36787944117144233	'0,367879
 bad3-n1	=GAMMA.DIST(1,1,1,-1)	0.6321205588285577	'0,632121
 bad3-0	=GAMMA.DIST(1,1,1,0)	0.36787944117144233	'0,367879
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_1_2_true 0d001_2d5_0d5_true 0d001_10_0d5_true 0d001_10_0d5_false 0d001_10_2_true 0d001_10_2_false 0d5_2d5_2_true 0d5_10_0d5_true 0d5_10_0d5_false 0d5_10_2_true 0d5_10_2_false 0d5_100_0d5_true 0d5_100_0d5_false 0d5_100_2_true 0d5_100_2_false 1_10_0d5_true 1_10_2_true 1_100_0d5_true 1_100_0d5_false 1_100_2_true 1_100_2_false 3_10_0d5_true 3_10_2_true 3_10_2_false 3_100_0d5_false 3_100_2_true 3_100_2_false 10_100_0d5_true 10_100_0d5_false 10_100_2_true 10_100_2_false 50_1_0d5_false 50_2d5_0d5_false 50_10_0d5_false 50_10_2_false 50_100_0d5_false 50_100_2_false 200_2d5_0d5_false 200_2d5_2_false 200_10_0d5_false 200_10_2_false 200_100_0d5_false
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d5_100_0d5_true 1_100_2_true
 
 === GAMMADIST
 --- !cases
@@ -922,8 +917,6 @@ last digits: Excel computes the series, the continued fraction or the iteration 
 0d5_2d5_2_false	=GAMMADIST(0.5,2.5,2,FALSE)	0.03661594078897686	'0,036616
 10_2d5_2_true	=GAMMADIST(10,2.5,2,TRUE)	0.9247647538534878	'0,924765
 10_2d5_2_false	=GAMMADIST(10,2.5,2,FALSE)	0.02833455534173448	'0,028335
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d5_2d5_2_true
 
 === GAMMA.INV
 --- !cases
@@ -1019,7 +1012,7 @@ bad2-null	=GAMMA.INV(0.5,1,)	#NUM!
 bad2-n1	=GAMMA.INV(0.5,1,-1)	#NUM!
 bad2-0	=GAMMA.INV(0.5,1,0)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_0d3_0d5 0d5_0d3_0d5 0d5_2d5_2 0d5_10_0d5
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_0d3_0d5 0d5_0d3_0d5
 
 === GAMMAINV
 --- !cases
@@ -1222,8 +1215,6 @@ bad2-qeqqNAq	=CHISQ.DIST(1,1,#N/A)	#N/A
 bad2-null	=CHISQ.DIST(1,1,)	0.24197072451914334	'0,241971
 bad2-n1	=CHISQ.DIST(1,1,-1)	0.6826894921370861	'0,682689
 bad2-0	=CHISQ.DIST(1,1,0)	0.24197072451914334	'0,241971
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_2_true 0d001_3d7_true 0d001_10_true 0d001_100_true 0d001_100_false 0d5_3d7_true 0d5_100_true 0d5_100_false 1_10_true 1_10_false 1_100_true 1_100_false 3d84_10_true 3d84_100_true 3d84_100_false 10_3d7_false 10_10_false 10_100_true 10_100_false 30_10_false 30_100_true 30_100_false 100_3d7_false 100_10_false 100_100_false 500_3d7_false 500_10_false 500_100_false 1500_100_false
 
 === CHISQ.DIST.RT
 --- !cases
@@ -1291,8 +1282,6 @@ bad1-qeqqNAq	=CHISQ.DIST.RT(1,#N/A)	#N/A
 bad1-null	=CHISQ.DIST.RT(1,)	#NUM!
 bad1-n1	=CHISQ.DIST.RT(1,-1)	#NUM!
 bad1-0	=CHISQ.DIST.RT(1,0)	#NUM!
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	3d84_1 30_10 100_3d7 100_10 500_1 500_3d7 500_10 1500_100
 
 === CHIDIST
 --- !cases
@@ -1304,8 +1293,6 @@ last digits: Excel computes the series, the continued fraction or the iteration 
 30_10	=CHIDIST(30,10)	0.0008566412107753004	'0,000857
 500_1	=CHIDIST(500,1)	9.505397766554093E-111	'9,5E-111
 500_10	=CHIDIST(500,10)	4.414736099913818E-101	'4,4E-101
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	3d84_1 30_10 500_1 500_10
 
 === CHISQ.INV
 --- !cases
@@ -1653,7 +1640,7 @@ bad3-0	=BETA.DIST(0.5,1,1,0)	1
 xbelow	=BETA.DIST(1.5,2,3,TRUE,2,5)	#NUM!
 ab-eq	=BETA.DIST(2,2,3,TRUE,2,2)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_0d5_8_false 0d001_1_8_true 0d001_2d5_0d5_false 0d001_2d5_2_false 0d001_2d5_8_false 0d001_30_0d5_true 0d001_30_0d5_false 0d001_30_2_true 0d001_30_2_false 0d001_30_8_true 0d001_30_8_false 0d2_0d5_8_false 0d2_2d5_2_true 0d2_2d5_8_false 0d2_30_0d5_true 0d2_30_2_true 0d2_30_2_false 0d2_30_8_true 0d2_30_8_false 0d5_1_0d5_true 0d5_1_0d5_false 0d5_30_0d5_true 0d5_30_2_false 0d5_30_8_false 0d8_0d5_2_true 0d8_0d5_8_false 0d8_30_2_true 0d8_30_8_false 0d999_0d5_0d5_true 0d999_1_8_false 0d999_2d5_0d5_true 0d999_2d5_2_false
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d2_30_8_true 0d8_0d5_2_true 0d999_0d5_0d5_true
 
 === BETADIST
 --- !cases
@@ -1666,8 +1653,6 @@ last digits: Excel computes the series, the continued fraction or the iteration 
 0d8_2d5_2_0_qomitqtrue	=BETADIST(0.8,2.5,2,0,)	0.8586501033599193	'0,85865
 0d8_2d5_2_0_1	=BETADIST(0.8,2.5,2,0,1)	0.8586501033599193	'0,85865
 ab-3d5_2_3_2_5	=BETADIST(3.5,2,3,2,5)	0.6875
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d2_2d5_2_qomitqtrue_qomitqtrue 0d2_2d5_2_qomitqtrue_1 0d2_2d5_2_0_qomitqtrue 0d2_2d5_2_0_1
 
 === BETA.INV
 --- !cases
@@ -1778,7 +1763,7 @@ bad2-null	=BETA.INV(0.5,1,)	#NUM!
 bad2-n1	=BETA.INV(0.5,1,-1)	#NUM!
 bad2-0	=BETA.INV(0.5,1,0)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_0d5_0d5 0d001_0d5_2 0d05_0d5_0d5 0d5_1_2 0d95_0d5_8 0d999_2d5_8 0d999_30_2
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d95_0d5_8 0d999_2d5_8 0d999_30_2
 
 === BETAINV
 --- !cases
@@ -1977,7 +1962,7 @@ bad2-null	=T.DIST(1,1,)	0.15915494309189535	'0,159155
 bad2-n1	=T.DIST(1,1,-1)	0.75
 bad2-0	=T.DIST(1,1,0)	0.15915494309189535	'0,159155
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	n40_1_true n40_3d7_true n40_10_true n40_10_false n40_30_true n40_1000_true n40_1000_false n10_2_false n10_10_true n10_30_true n10_1000_true n3_10_true n3_30_true n3_1000_true n1d5_3d7_true n1d5_10_true n1d5_30_true n1d5_1000_true 0_3d7_false 1d96_3d7_false 1d96_1000_true 2d5_30_false 2d5_1000_true 4_10_false 4_1000_false 10_2_false 100_2_false 100000_2_false 100000_3d7_false
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	n10_1000_true n3_10_true n3_30_true n3_1000_true n1d5_3d7_true n1d5_10_true n1d5_30_true n1d5_1000_true 1d96_1000_true 2d5_1000_true
 
 === T.DIST.RT
 --- !cases
@@ -2038,7 +2023,7 @@ n0d5_1000	=T.DIST.RT(-0.5,1000)	0.6914074595830626	'0,691407
 100000_10	=T.DIST.RT(100000,10)	1.2304687443603511E-46	'1,23E-46
 100000_1000	=T.DIST.RT(100000,1000)	0
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1d96_10 1d96_1000 2d5_1000 4_1000 10_10 10_1000 100_2 100_10 100000_1 100000_2 100000_10
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1d96_10 1d96_1000 2d5_1000 4_1000 10_1000 100000_1
 
 === T.DIST.2T
 --- !cases
@@ -2113,7 +2098,7 @@ bad1-null	=T.DIST.2T(1,)	#NUM!
 bad1-n1	=T.DIST.2T(1,-1)	#NUM!
 bad1-0	=T.DIST.2T(1,0)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1d96_10 1d96_1000 2d5_1000 4_2 4_1000 10_2 10_1000 100_2 100_10 100000_2 100000_10
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1d96_10 1d96_1000 2d5_1000 4_1000 10_1000
 
 === TDIST
 --- !cases
@@ -2166,7 +2151,7 @@ n1_10_2	=TDIST(-1,10,2)	#NUM!
 n1_10_3	=TDIST(-1,10,3)	#NUM!
 n1_10_1d5	=TDIST(-1,10,1.5)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1d96_10_1 1d96_10_2 1d96_10_1d5 100_10_1 100_10_2 100_10_1d5
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1d96_10_1 1d96_10_2 1d96_10_1d5
 
 === T.INV
 --- !cases
@@ -2562,7 +2547,7 @@ bad3-null	=F.DIST(1,1,1,)	0.15915494309189543	'0,159155
 bad3-n1	=F.DIST(1,1,1,-1)	0.5000000000000001	'0,5
 bad3-0	=F.DIST(1,1,1,0)	0.15915494309189543	'0,159155
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_1_1_false 0d001_1_4_true 0d001_1_50_false 0d001_3_1_true 0d001_3_50_false 0d001_10d5_1_true 0d001_10d5_4_false 0d001_10d5_50_false 0d5_1_4_true 0d5_1_4_false 0d5_1_50_true 0d5_3_1_false 0d5_3_50_false 0d5_10d5_4_false 0d5_10d5_50_false 1_1_50_false 1_3_50_false 1_10d5_4_false 2d5_1_4_true 2d5_1_50_false 2d5_10d5_1_false 2d5_10d5_50_false 10_1_4_false 10_3_1_false 10_3_4_false 10_3_50_false 10_10d5_1_false 10_10d5_4_false 10_10d5_50_false 100_1_50_false 100_3_4_false 100_3_50_false 100_10d5_1_true 100_10d5_4_false 100_10d5_50_false 10000_1_1_true 10000_1_1_false 10000_1_50_false 10000_3_1_true 10000_3_4_false 10000_3_50_false 10000_10d5_1_true 10000_10d5_4_true 10000_10d5_4_false 10000_10d5_50_false
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d5_1_4_true 100_10d5_1_true 10000_1_1_true 10000_3_1_true 10000_10d5_1_true 10000_10d5_4_true
 
 === F.DIST.RT
 --- !cases
@@ -2660,7 +2645,7 @@ bad2-null	=F.DIST.RT(1,1,)	#NUM!
 bad2-n1	=F.DIST.RT(1,1,-1)	#NUM!
 bad2-0	=F.DIST.RT(1,1,0)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_1_1 0d001_1_4 0d001_1_50 0d001_10d5_4 0d5_1_4 0d5_1_50 2d5_3_50 2d5_10d5_50 10_1_50 10_3_50 10_10d5_50 100_1_50 100_3_1 100_3_50 100_10d5_50 10000_1_50 10000_3_50 10000_10d5_1 10000_10d5_50
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	0d001_1_1 0d001_1_4 0d001_1_50 0d001_10d5_4 0d5_1_4 0d5_1_50 2d5_3_50 2d5_10d5_50 10_1_50 10_3_50 10_10d5_50
 
 === FDIST
 --- !cases
@@ -2671,7 +2656,7 @@ last digits: Excel computes the series, the continued fraction or the iteration 
 100_3_4	=FDIST(100,3,4)	0.00032319181433079227	'0,000323
 100_3_50	=FDIST(100,3,50)	3.9656557492401376E-21	'3,97E-21
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	2d5_3_50 100_3_50
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	2d5_3_50
 
 === F.INV
 --- !cases
@@ -2867,7 +2852,7 @@ bad2-null	=F.INV.RT(0.5,1,)	#NUM!
 bad2-n1	=F.INV.RT(0.5,1,-1)	#NUM!
 bad2-0	=F.INV.RT(0.5,1,0)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1en10_1_1 1en10_1_4 1en10_3_1 1en10_10d5_1 1en10_10d5_50 0d001_1_4 0d001_10d5_1 0d001_10d5_4 0d05_1_1 0d05_1_50 0d05_10d5_4 0d05_10d5_50 0d95_1_1 0d999_3_1 0d999_3_50 0d999_10d5_4
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1en10_1_1 1en10_1_4 1en10_3_1 1en10_10d5_1 1en10_10d5_50 0d05_1_1 0d05_1_50 0d05_10d5_4 0d05_10d5_50 0d999_3_50 0d999_10d5_4
 
 === FINV
 --- !cases
@@ -3086,7 +3071,7 @@ bad3-n1	=BINOM.DIST(3,10,0.5,-1)	0.17187500000000006	'0,171875
 bad3-0	=BINOM.DIST(3,10,0.5,0)	0.11718750000000003	'0,117188
 kgtn	=BINOM.DIST(11,10,0.5,TRUE)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1_10_0d99_true 1_10d9_0d99_true 3_10_0d99_true 3_10d9_0d99_true 5_10_0d01_false 5_10_0d99_true 5_10_0d99_false 5_10d9_0d01_false 5_10d9_0d99_true 5_10d9_0d99_false 2d7_10_0d99_true 2d7_10d9_0d99_true big-0_1000_0d3_true big-0_1000_0d3_false big-10_1000_0d3_true big-10_1000_0d3_false big-10_1000_0d5_true big-150_1000_0d3_true big-150_1000_0d3_false big-150_1000_0d5_true big-900_1000_0d5_false
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	big-10_1000_0d3_true big-10_1000_0d5_true big-150_1000_0d3_true big-150_1000_0d5_true
 
 === BINOMDIST
 --- !cases
@@ -3094,8 +3079,6 @@ last digits: Excel computes the series, the continued fraction or the iteration 
 3_10_0d3_false	=BINOMDIST(3,10,0.3,FALSE)	0.26682793200000005	'0,266828
 7_10_0d3_true	=BINOMDIST(7,10,0.3,TRUE)	0.9984096136	'0,99841
 7_10_0d3_false	=BINOMDIST(7,10,0.3,FALSE)	0.009001691999999999	'0,009002
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	7_10_0d3_false
 
 === BINOM.DIST.RANGE
 --- !cases
@@ -3176,7 +3159,7 @@ bad3-null	=BINOM.DIST.RANGE(10,0.5,3,)	0.11718750000000003	'0,117188
 bad3-n1	=BINOM.DIST.RANGE(10,0.5,3,-1)	#NUM!
 bad3-0	=BINOM.DIST.RANGE(10,0.5,3,0)	#NUM!
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	10_0d3_7_qomitqtrue 10_0d3_7_7 100_0d3_0_5 100_0d3_0_7 100_0d3_0_10 100_0d3_3_5 100_0d3_3_7 100_0d3_3_10 100_0d3_7_10 100_0d5_0_5 100_0d5_0_7 100_0d5_0_10 100_0d5_3_7 100_0d5_3_10 100_0d5_7_10
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	100_0d3_0_5 100_0d3_0_7 100_0d3_0_10 100_0d3_3_5 100_0d3_3_7 100_0d3_3_10 100_0d3_7_10 100_0d5_0_5 100_0d5_0_7 100_0d5_3_7 100_0d5_7_10
 
 === BINOM.INV
 --- !cases
@@ -3490,7 +3473,7 @@ bad3-null	=NEGBINOM.DIST(5,3,0.5,)	0.08203125000000001	'0,082031
 bad3-n1	=NEGBINOM.DIST(5,3,0.5,-1)	0.85546875	'0,855469
 bad3-0	=NEGBINOM.DIST(5,3,0.5,0)	0.08203125000000001	'0,082031
 --- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1_10_0d05_false 5_3_0d05_true 20_3_0d3_false 20_3_0d5_true 20_3_0d9_false 20_10_0d05_true 20_10_0d05_false 100_1_0d3_true 100_1_0d3_false 100_3_0d3_false 100_3_0d9_false 100_10_0d3_false 100_10_0d5_false
+last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	20_10_0d05_true
 
 === NEGBINOMDIST
 --- !cases
@@ -3500,8 +3483,6 @@ last digits: Excel computes the series, the continued fraction or the iteration 
 5_3_0d9	=NEGBINOMDIST(5,3,0.9)	0.00015308999999999988	'0,000153
 20_3_0d3	=NEGBINOMDIST(20,3,0.3)	0.004976643648982058	'0,004977
 20_3_0d9	=NEGBINOMDIST(20,3,0.9)	1.683989999999994E-18	'1,68E-18
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	20_3_0d3 20_3_0d9
 
 === HYPGEOM.DIST
 --- !cases
@@ -3743,8 +3724,6 @@ bad2-qeqqNAq	=POISSON.DIST(2,1,#N/A)	#N/A
 bad2-null	=POISSON.DIST(2,1,)	0.18393972058572114	'0,18394
 bad2-n1	=POISSON.DIST(2,1,-1)	0.9196986029286058	'0,919699
 bad2-0	=POISSON.DIST(2,1,0)	0.18393972058572114	'0,18394
---- !known
-last digits: Excel computes the series, the continued fraction or the iteration in an order that was not identified	1_0d001_false 1_50_true 1_50_false 2d9_50_true 5_0d001_false 20_0d001_false 20_1_false 100_1_false 100_900_true 1000_900_false
 
 === POISSON
 --- !cases

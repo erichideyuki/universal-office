@@ -65,10 +65,12 @@ pub fn last_digits(ours: &str, ts: &str, relative: f64, absolute: f64) -> bool {
     let (b, nb) = value_numbers(ts);
     a == b
         && na.len() == nb.len()
-        && na
-            .iter()
-            .zip(&nb)
-            .all(|(x, y)| x == y || (x.is_nan() && y.is_nan()) || (x - y).abs() <= (relative * x.abs().max(y.abs())).max(absolute))
+        && na.iter().zip(&nb).all(|(x, y)| {
+            x == y || (x.is_nan() && y.is_nan()) || {
+                let d = (x - y).abs();
+                d <= absolute || d <= relative * x.abs() || d <= relative * y.abs()
+            }
+        })
 }
 
 fn value_numbers(t: &str) -> (String, Vec<f64>) {

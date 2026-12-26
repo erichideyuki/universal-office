@@ -777,5 +777,3 @@ m7	=TEXT(3.7501234,"[hh]:,000")	"90:,662"
 m8	=TEXT(3.7501234,"s,0,0")	"10,7,7"
 m9	=TEXT(3.7501234,"-,0")	"-3,8"
 m10	=TEXT(3.7501234,"aaaa:,0")	"1900:,7"
---- !known
-'"de":,0-' with 3.75: Excel shows the literals only, as if the ":" made a time section	756

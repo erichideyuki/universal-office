@@ -443,7 +443,8 @@ fn irr_of(vs: &[f64], guess: f64) -> Num {
     if !vs.iter().any(|&x| x > 0.0) || !vs.iter().any(|&x| x < 0.0) {
         return Err(ErrorCode::Num);
     }
-    if guess <= -1.0 {
+    // no growth for a discount, or one that is lost beside 1: 1E+15 is a guess for Excel and 1E+16 is not
+    if guess <= -1.0 || 1.0 + 1.0 / (1.0 + guess) == 1.0 {
         return Err(ErrorCode::Value);
     }
     let discount = excel_secant(1.0 / (1.0 + guess), false, |v| {

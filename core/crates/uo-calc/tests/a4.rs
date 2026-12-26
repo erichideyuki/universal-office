@@ -105,7 +105,9 @@ impl Tally {
         } else if is_nan_text(&ours) && is_nan_text(ts) {
             self.nan += 1;
             e.1 += 1;
-        } else if DIVERGENCES.iter().any(|(k, _)| key.starts_with(k)) || support::far_exponent_digits(&ours, ts) {
+        } else if DIVERGENCES.iter().any(|(k, _)| k.strip_suffix('$').map_or(key.starts_with(k), |k| key == k))
+            || support::far_exponent_digits(&ours, ts)
+        {
             e.1 += 1;
         } else if LAST_DIGITS
             .iter()
@@ -373,7 +375,8 @@ fn print(t: &Tally, what: &str) {
     }
 }
 
-/// Where the frozen TS was not Excel, measured in the conformance corpus: the calls (by the start of their key) and what
+/// Where the frozen TS was not Excel, measured in the conformance corpus: the calls (by the start of their key, the whole
+/// key before a `$`) and what
 /// Excel does.
 const DIVERGENCES: &[(&str, &str)] = &[
     ("fin-coupdaybs-224", "calc/fin/COUPDAYBS: settlement on day 0"),
@@ -383,6 +386,43 @@ const DIVERGENCES: &[(&str, &str)] = &[
     ("fin-couppcd-224", "calc/fin/COUPPCD: settlement on day 0"),
     ("fin-coupdays-72", "calc/fin/COUPDAYS: the quarter of a settlement on 31 August"),
     ("date-second-390", "calc/date/SECOND: hours, minutes and seconds are cut one after the other"),
+    ("fin-accrint-5", "calc/fin/ACCRINT: the calculation method FALSE"),
+    ("fin-oddfprice-4", "calc/fin/ODDFPRICE: a whole quasi-coupon period counts 1"),
+    ("fin-vdb-57", "calc/fin/VDB: a salvage over the cost"),
+    ("RATE#p0/ptnum", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("RATE#p0@en-US/ennum", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("RATE#p1/rCell", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("RATE#p2/e21", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("RATE#p2/p53p", "calc/fin/RATE: the secant reaches rates that Newton's method did not"),
+    ("fin-rate-2$", "calc/fin/RATE"),
+    ("fin-rate-20", "calc/fin/RATE"),
+    ("fin-rate-50", "calc/fin/RATE"),
+    ("fin-xirr-9", "calc/fin/XIRR: a text in an array"),
+    ("fin-xirr-10", "calc/fin/XIRR: a text in an array"),
+    ("XIRR#p0/aRagged", "calc/fin/XIRR: the number of dates is looked at first"),
+    ("XIRR#p1/aRagged", "calc/fin/XIRR: the number of dates is looked at first"),
+    ("IRR#p1/inf", "calc/fin/IRR: a guess with no discount is an error, any other one converges"),
+    ("IRR#p1/ninf", "calc/fin/IRR: a guess with no discount is an error, any other one converges"),
+    ("IRR#p1/e21", "calc/fin/IRR: a guess with no discount is an error, any other one converges"),
+    ("IRR#p1/p53p", "calc/fin/IRR: a guess with no discount is an error, any other one converges"),
+    ("fin-yield-64", "calc/fin/YIELD: a yield under 0"),
+    ("YIELD#p0", "110 years of coupons: 0.9 gave up after 100 steps, 2E-7 from the root"),
+    ("YIELD#p2/ptnum", "a coupon of 123456%: the steps of Excel do not converge"),
+    ("YIELD#p2@en-US/ennum", "a coupon of 123456%: the steps of Excel do not converge"),
+    ("YIELD#p3/denorm", "calc/fin/YIELD: a price near 0 or over the flows"),
+    ("YIELD#p3/ptnum", "calc/fin/YIELD: a price near 0 or over the flows"),
+    ("YIELD#p3@en-US/ennum", "calc/fin/YIELD: a price near 0 or over the flows"),
+    ("fix-cube-64", "calc/fix-cube/ISERROR: a pending function"),
+    ("fix-cube-65", "calc/fix-cube/ERROR.TYPE: a pending function"),
+    ("eng-imsin-44", "calc/eng/IMSIN"),
+    ("eng-imcos-44", "calc/eng/IMCOS"),
+    ("eng-imsec-15", "calc/eng/IMSEC"),
+    ("eng-imsec-44", "calc/eng/IMSEC"),
+    ("eng-imcsc-15", "calc/eng/IMCSC"),
+    ("eng-imcsc-44", "calc/eng/IMCSC"),
+    ("eng-imsech-44", "calc/eng/IMSECH"),
+    ("eng-imcsch-1", "calc/eng/IMCSCH"),
+    ("eng-imcsch-44", "calc/eng/IMCSCH"),
     // the true value; 0.9 lost it in a cancellation or stopped the search early
     ("CUMPRINC#p0", "calc/fin/CUMPRINC: a rate over 100%"),
     ("BINOM.INV#p0", "BINOM.INV(7,0.5,0.5) is 3: its cumulative probability is 0.5 exactly"),
@@ -445,6 +485,12 @@ const DIVERGENCES: &[(&str, &str)] = &[
 const LAST_DIGITS: &[(&str, f64, f64, &str)] = &[
     ("COMBIN COMBINA MULTINOMIAL EXP", 2.5e-13, 0.0, "calc/math"),
     ("PMT IPMT CUMIPMT CUMPRINC", 1e-13, 0.0, "calc/fin"),
+    // the methods of Excel, bit for bit or nearly, where 0.9 went to the root
+    ("PRICE DURATION MDURATION ODDFPRICE CONVERT ACCRINT VDB", 2.5e-13, 0.0, "calc/fin, calc/eng/CONVERT"),
+    ("RATE", 1e-10, 1e-8, "calc/fin/RATE"),
+    ("IRR", 1e-10, 0.0, "calc/fin/IRR"),
+    ("XIRR", 0.0, 1.3e-8, "calc/rates/XIRR"),
+    ("YIELD ODDFYIELD", 1e-9, 2e-10, "calc/fin/YIELD"),
     // 0.9 subtracted the interest from the payment
     ("PPMT", 1e-13, 1e-9, "calc/fin/PPMT"),
     (

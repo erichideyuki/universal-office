@@ -636,7 +636,7 @@ fn part(circular: f64, hyperbolic: f64) -> f64 {
 /// The reciprocal of `cos t·cosh h ± i·sin t·sinh h` (IMSEC and IMSECH).
 fn sec(t: f64, h: f64, sign: f64) -> Result<Complex, ErrorCode> {
     let (sh, ch) = sinh_cosh(h);
-    div(ONE, cx(c_(t) * ch, sign * part(s_(t), sh)))
+    smith(ONE, cx(c_(t) * ch, sign * part(s_(t), sh)))
 }
 
 fn complex(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {

@@ -426,6 +426,8 @@ fn replay_a1(path: &Path) -> (usize, uo_testkit::Report) {
                 &got,
                 "NaN payload (V8's NaN bits depend on the tier that ran the code; every NaN is the same JS value)",
             );
+        } else if name == "xlExp" && nan_blind(want) == nan_blind("n7ff8000000000000") && got == "n3ff0000000000000" {
+            rep.accept(key, "out", &got, "e to a power under 1E-30 is 1; the TS lost it in the subnormals");
         } else if got != want && support::far_exponent_digits(&got, want) {
             rep.accept(key, "out", &got, "calc/fix-text/TEXT: 14 digits from an exponent of 99");
         } else {

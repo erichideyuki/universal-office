@@ -552,7 +552,7 @@ fn factdouble(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 #[must_use]
 pub fn binomial(n: f64, k: f64) -> f64 {
     let k = if k > n - k { n - k } else { k };
-    if !(k > 0.0) {
+    if k.is_nan() || k <= 0.0 {
         return 1.0;
     }
     // Excel's order, bit for bit on 4,032 pairs: each factor over the next divisor, and n itself at the end
@@ -654,7 +654,7 @@ fn multinomial(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
         *x = trunc(*x);
         total += *x;
         // (a NaN too: the sums below count up to it)
-        if !(total <= 170.0) {
+        if total.is_nan() || total > 170.0 {
             return Ok(err(ErrorCode::Num));
         }
     }

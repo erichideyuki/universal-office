@@ -1046,8 +1046,6 @@ uo-corpus 1
 62 C2	=CEILING.MATH(A1:A3)	{1;1;2}
 63 C2 legacy	=CEILING.MATH(A1:A3)	1	=CEILING.MATH(@A1:A3)
 64 C7 legacy	=CEILING.MATH(A1:A3)	#VALUE!	=CEILING.MATH(@A1:A3)
---- !known
-an omitted argument and an empty cell: Excel uses the default (1) for the first and 0 for the second	27
 
 === FLOOR.MATH
 --- !cases
@@ -1121,7 +1119,6 @@ an omitted argument and an empty cell: Excel uses the default (1) for the first 
 62 C2	=FLOOR.MATH(A1:A3)	{0;0;2}
 63 C2 legacy	=FLOOR.MATH(A1:A3)	0	=FLOOR.MATH(@A1:A3)
 64 C7 legacy	=FLOOR.MATH(A1:A3)	#VALUE!	=FLOOR.MATH(@A1:A3)
---- !known = CEILING.MATH
 
 === CEILING.PRECISE
 --- !cases
@@ -1180,8 +1177,6 @@ an omitted argument and an empty cell: Excel uses the default (1) for the first 
 47 C2	=CEILING.PRECISE(A1:A3)	{1;1;2}
 48 C2 legacy	=CEILING.PRECISE(A1:A3)	1	=CEILING.PRECISE(@A1:A3)
 49 C7 legacy	=CEILING.PRECISE(A1:A3)	#VALUE!	=CEILING.PRECISE(@A1:A3)
---- !known
-an omitted argument and an empty cell: Excel uses the default (1) for the first and 0 for the second	15
 
 === ISO.CEILING
 --- !cases
@@ -1240,7 +1235,6 @@ an omitted argument and an empty cell: Excel uses the default (1) for the first 
 47 C2	=ISO.CEILING(A1:A3)	{1;1;2}
 48 C2 legacy	=ISO.CEILING(A1:A3)	1	=ISO.CEILING(@A1:A3)
 49 C7 legacy	=ISO.CEILING(A1:A3)	#VALUE!	=ISO.CEILING(@A1:A3)
---- !known = CEILING.PRECISE
 
 === FLOOR.PRECISE
 --- !cases
@@ -1299,7 +1293,6 @@ an omitted argument and an empty cell: Excel uses the default (1) for the first 
 47 C2	=FLOOR.PRECISE(A1:A3)	{0;0;2}
 48 C2 legacy	=FLOOR.PRECISE(A1:A3)	0	=FLOOR.PRECISE(@A1:A3)
 49 C7 legacy	=FLOOR.PRECISE(A1:A3)	#VALUE!	=FLOOR.PRECISE(@A1:A3)
---- !known = CEILING.PRECISE
 
 === MROUND
 --- !cases
@@ -2236,8 +2229,6 @@ an omitted argument and an empty cell: Excel uses the default (1) for the first 
 59	=COMBIN({6,12},{2;4})	{15,66;15,495}
 :cells	A1:A2	6;-6
 60 C2 legacy	=COMBIN(A1:A2,2)	#NUM!	=COMBIN(@A1:A2,2)
---- !known
-Excel's COMBIN is not rounded (COMBIN(40,20) = 137846528819.99997); its method was not identified	13
 
 === COMBINA
 --- !cases
@@ -2274,8 +2265,6 @@ Excel's COMBIN is not rounded (COMBIN(40,20) = 137846528819.99997); its method w
 31	=COMBINA({4,8},{3;6})	{20,120;83.99999999999999,1716}
 :cells	A1:A2	4;-4
 32 C2 legacy	=COMBINA(A1:A2,3)	#NUM!	=COMBINA(@A1:A2,3)
---- !known
-Excel's COMBIN is not rounded (COMBIN(40,20) = 137846528819.99997); its method was not identified	11
 
 === MULTINOMIAL
 --- !cases
@@ -2307,8 +2296,6 @@ Excel's COMBIN is not rounded (COMBIN(40,20) = 137846528819.99997); its method w
 24	=MULTINOMIAL(A1:A3)	3.0000000000000004	'3
 :cells+	A3	"3"
 25	=MULTINOMIAL(A1:A3)	59.99999999999993	'60
---- !known
-Excel's MULTINOMIAL is inexact (MULTINOMIAL(10) = 0.99999999999999933); ours is the exact product	9 10 13 25
 
 === GCD
 --- !cases

@@ -79,15 +79,11 @@ uo-corpus 1
 --- !cases
 48	=ISERROR(CUBEMEMBER("x","y"))	TRUE	'#
 64	=ISERROR(STOCKHISTORY("MSFT",DATE(2020,1,2)))	#BUSY!	'#
---- !known
-STOCKHISTORY is pending in Excel and its #BUSY! spreads to the whole formula; the engine does not calculate asynchronously	64
 
 === ERROR.TYPE
 --- !cases
 49	=ERROR.TYPE(CUBEMEMBER("x","y"))	7
 65	=ERROR.TYPE(STOCKHISTORY("MSFT",DATE(2020,1,2)))	#BUSY!	'#
---- !known
-STOCKHISTORY is pending in Excel and its #BUSY! spreads to the whole formula; the engine does not calculate asynchronously	65
 
 === STOCKHISTORY
 --- !cases

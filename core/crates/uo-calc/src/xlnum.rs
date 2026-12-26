@@ -15,7 +15,7 @@ const TWO_PI: f64 = core::f64::consts::TAU;
 /// `1/√(2π)`.
 pub const INV_SQRT_2PI: f64 = 0.398_942_280_401_432_7;
 /// `ln √(2π)`.
-const LN_SQRT_2PI: f64 = 0.918_938_533_204_672_7_4;
+const LN_SQRT_2PI: f64 = 0.918_938_533_204_672_8;
 /// `ln √(4π)`.
 const LN_SQRT_4PI: f64 = 1.265_512_123_484_645_4;
 
@@ -71,7 +71,7 @@ impl LogSum {
 
     /// Adds a term.
     #[must_use]
-    pub fn add(self, x: f64) -> LogSum {
+    pub fn plus(self, x: f64) -> LogSum {
         let sum = self.sum + x;
         let b = sum - self.sum;
         LogSum { sum, lost: self.lost + ((self.sum - (sum - b)) + (x - b)) }
@@ -97,8 +97,8 @@ impl LogSum {
 
 /// `a·ln x − x − ln Γ(a + 1)` to the power of e, each rounding error corrected on its own.
 fn direct_density(a: f64, x: f64) -> f64 {
-    let first = LogSum::new(a * cr_log(x)).add(-x);
-    let all = LogSum { sum: first.sum, lost: 0.0 }.add(-gammaln(a + 1.0));
+    let first = LogSum::new(a * cr_log(x)).plus(-x);
+    let all = LogSum { sum: first.sum, lost: 0.0 }.plus(-gammaln(a + 1.0));
     xl_exp(all.sum) * first.correction() * all.correction()
 }
 
@@ -156,7 +156,7 @@ pub fn gammaln(x: f64) -> f64 {
     if x >= 8.0 && x.is_finite() {
         return (x - 0.5) * cr_log(x) - x + LN_SQRT_2PI + stirling_series(x);
     }
-    if x >= 3.0 && x < 8.0 {
+    if (3.0..8.0).contains(&x) {
         let (mut y, mut prod) = (x, 1.0);
         while y >= 3.0 {
             y -= 1.0;
@@ -198,7 +198,7 @@ pub fn gamma_density(x: f64, a: f64, b: f64) -> f64 {
 pub fn ln_binomial_density(k: f64, n: f64, p: f64, q: f64) -> LogSum {
     let m = n - k;
     let core = stirling_error(n) - stirling_error(k) - deviance(k, n * p) - stirling_error(m) - deviance(m, n * q);
-    LogSum::new(core).add(0.5 * cr_log(n)).add(-0.5 * cr_log(k)).add(-0.5 * cr_log(m)).add(-LN_SQRT_2PI)
+    LogSum::new(core).plus(0.5 * cr_log(n)).plus(-0.5 * cr_log(k)).plus(-0.5 * cr_log(m)).plus(-LN_SQRT_2PI)
 }
 
 /// The binomial density, 0 ≤ k ≤ n integers and 0 < p < 1.
@@ -236,16 +236,16 @@ pub fn beta_density(x: f64, a: f64, b: f64) -> f64 {
         return 1.0;
     }
     if a == 1.0 {
-        return LogSum::new((b - 1.0) * log1p(-x)).add(cr_log(b)).exp();
+        return LogSum::new((b - 1.0) * log1p(-x)).plus(cr_log(b)).exp();
     }
     if b == 1.0 {
-        return LogSum::new((a - 1.0) * cr_log(x)).add(cr_log(a)).exp();
+        return LogSum::new((a - 1.0) * cr_log(x)).plus(cr_log(a)).exp();
     }
     // (with a parameter of 1E+17 the other one is lost in their sum)
     if a > 1.0 && b > 1.0 && a + b - 2.0 > max(a, b) - 1.0 {
-        return ln_binomial_density(a - 1.0, a + b - 2.0, x, 1.0 - x).add(cr_log(a + b - 1.0)).exp();
+        return ln_binomial_density(a - 1.0, a + b - 2.0, x, 1.0 - x).plus(cr_log(a + b - 1.0)).exp();
     }
-    LogSum::new((a - 1.0) * cr_log(x)).add((b - 1.0) * log1p(-x)).add(-ln_beta(a, b)).exp()
+    LogSum::new((a - 1.0) * cr_log(x)).plus((b - 1.0) * log1p(-x)).plus(-ln_beta(a, b)).exp()
 }
 
 /// The density of the negative binomial distribution: `f ≥ 0` failures before the success `s ≥ 1`.
@@ -286,11 +286,11 @@ pub fn f_density(x: f64, m: f64, n: f64) -> f64 {
         a * cr_log(x) - (a + b) * (log1p(m * x / n) - log1p(m / n))
     };
     LogSum::new(stirling_error(a + b))
-        .add(-stirling_error(a))
-        .add(-stirling_error(b))
-        .add(-LN_SQRT_4PI)
-        .add(0.5 * (cr_log(lo) - log1p(lo / hi)))
-        .add(power)
+        .plus(-stirling_error(a))
+        .plus(-stirling_error(b))
+        .plus(-LN_SQRT_4PI)
+        .plus(0.5 * (cr_log(lo) - log1p(lo / hi)))
+        .plus(power)
         .exp_over(x)
 }
 
@@ -300,7 +300,7 @@ pub fn f_density(x: f64, m: f64, n: f64) -> f64 {
 pub fn lognormal_density(x: f64, m: f64, s: f64) -> f64 {
     let l = cr_log(x);
     let d = l - m;
-    let t = LogSum::new(-(d * d) / (2.0 * s * s)).add(-cr_log(s)).add(-LN_SQRT_2PI).add(-l);
+    let t = LogSum::new(-(d * d) / (2.0 * s * s)).plus(-cr_log(s)).plus(-LN_SQRT_2PI).plus(-l);
     xl_exp(t.sum) * (2.0 - t.correction())
 }
 
@@ -322,7 +322,7 @@ const INVERSE_FACTORIAL: [f64; 20] = {
 /// expansion was not identified, the asymptotic one of 0.9.
 #[must_use]
 pub fn gamma_inc(a: f64, x: f64) -> (f64, f64) {
-    if !(x > 0.0) {
+    if x.is_nan() || x <= 0.0 {
         return (0.0, 1.0);
     }
     if a == 1.0 {
@@ -434,7 +434,7 @@ fn beta_steps(x: f64, y: f64, a: f64, b: f64) -> f64 {
     if c == 1.0 {
         return a * y * xl_exp(a * lx) * sum + xl_exp(a * lx);
     }
-    let first = LogSum::new(c * ly).add(a * lx).add(-ln_beta(c, a)).exp() / c;
+    let first = LogSum::new(c * ly).plus(a * lx).plus(-ln_beta(c, a)).exp() / c;
     // the series in x of I_x(a, c) over x^a·y^c, all its terms positive
     let (mut term, mut s, mut i) = (1.0, 1.0, 0.0);
     while i < 100_000.0 {
@@ -446,7 +446,7 @@ fn beta_steps(x: f64, y: f64, a: f64, b: f64) -> f64 {
         }
         s = next;
     }
-    let rest = LogSum::new(a * lx).add(c * ly).add(-ln_beta(a, c)).exp() / a * s;
+    let rest = LogSum::new(a * lx).plus(c * ly).plus(-ln_beta(a, c)).exp() / a * s;
     first * sum + rest
 }
 
@@ -463,6 +463,6 @@ fn beta_series(x: f64, a: f64, b: f64) -> f64 {
             break;
         }
     }
-    let z = LogSum::new(a * cr_log(x)).add(-ln_beta(a, b));
+    let z = LogSum::new(a * cr_log(x)).plus(-ln_beta(a, b));
     xl_exp(z.sum) * (1.0 / a + s) * z.correction()
 }

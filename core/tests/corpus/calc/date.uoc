@@ -506,8 +506,6 @@ m3	=SECOND(5.5/86400)	5
 m4	=SECOND(59.5/86400)	59
 m5	=MINUTE(59.5/86400)	0
 m6	=HOUR(3599.5/86400)	1
---- !known
-exactly half a second: Excel rounds 2.5 to 2, 1.5 to 2 and 5.5 to 5; the rule was not identified	390
 
 === WEEKDAY
 --- !cases
