@@ -855,6 +855,28 @@ impl Translator {
         }
     }
 
+    /// A sheet with the name of a boolean, `'TRUE'!`: between quotes only in the language where the name is one
+    /// (`calc/entry/sheet-booleans`). `false` = another text, nothing written.
+    fn sheet_boolean(&mut self, t: Txt, tgt: &Dialect, out: &mut Vec<u16>) -> bool {
+        let Txt::Span((a, b)) = t else { return false };
+        let Some((&0x21, name)) = self.src.get(a as usize..b as usize).and_then(|t| t.split_last()) else { return false };
+        let name = name.strip_prefix(&[Q]).and_then(|n| n.strip_suffix(&[Q])).unwrap_or(name);
+        // the longest is VERDADEIRO
+        if name.len() > 16 {
+            return false;
+        }
+        upper_utf8_into(JsStr::Utf16(name), &mut self.fold);
+        if !super::super::languages().iter().any(|l| l.bool_texts().contains(&self.fold.as_str())) {
+            return false;
+        }
+        let quoted = tgt.bool_f.contains(&self.fold);
+        out.extend(quoted.then_some(Q));
+        out.extend_from_slice(name);
+        out.extend(quoted.then_some(Q));
+        out.push(u16::from(b'!'));
+        true
+    }
+
     fn span(&self, s: Sp) -> &[u16] {
         &self.src[s.0 as usize..s.1 as usize]
     }
@@ -866,6 +888,7 @@ impl Translator {
         let mut nb = core::mem::take(&mut self.u16b);
         for &t in &toks {
             match t {
+                Tok::Text(x) if self.sheet_boolean(x, tgt, out) => {}
                 Tok::Text(x) => self.push_txt(out, x),
                 Tok::Ws(s) => {
                     let u = self.span(s);

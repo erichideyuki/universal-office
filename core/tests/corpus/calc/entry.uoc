@@ -211,6 +211,17 @@ uo-corpus 1
 14	=SUM(A1:A1048576:B2)	27	=SUM(A:A:B2)	~=SOMA(A:A:B2)
 15	=SUM(B3:A1:INDEX(C:C,2))	45	=SUM(A1:B3:INDEX(C:C,2))	~=SOMA(A1:B3:ÍNDICE(C:C;2))
 
+=== sheet-booleans
+--- !cases
+:sheet	TRUE	A1	7
+:sheet	VERDADEIRO	A1	8
+:sheet	falso	A1	9
+1	='TRUE'!A1	7	~=TRUE!A1
+2	='VERDADEIRO'!A1	8	=VERDADEIRO!A1
+3	=VERDADEIRO!A1	8	~='VERDADEIRO'!A1
+4	='FALSO'!A1	9	=falso!A1	~='falso'!A1
+5	=SUM('TRUE'!A1:A2,falso!A1)	16	~=SOMA(TRUE!A1:A2;'falso'!A1)
+
 === table-spaces
 --- !cases
 :cells	A1:B3	" A","B";1,2;1,2
