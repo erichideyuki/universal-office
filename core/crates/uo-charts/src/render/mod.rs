@@ -246,6 +246,10 @@ pub fn set_wrap_prefetch(on: bool) {
     WRAP_PREFETCH.store(on, Ordering::Relaxed);
 }
 
+/// The lines of a label that is broken inside of its words, and the letters of a line, at most.
+const LABEL_LINES: usize = 32;
+const LINE_LETTERS: usize = 400;
+
 /// One painter of the chart.
 pub(crate) struct Renderer<'a, C: Canvas + ?Sized> {
     pub cv: Cv<'a, C>,
@@ -272,8 +276,13 @@ pub(crate) struct Renderer<'a, C: Canvas + ?Sized> {
     /// ascent and descent (em) of the fonts asked, and whether the plot area is laid out as Office does ([`office`])
     pub metrics: HashMap<(Box<str>, bool, bool), (f64, f64)>,
     pub office: bool,
-    /// the width of the frame without the legend beside it (px)
-    pub rest_w: f64,
+    /// the length a horizontal axis has before the room of the labels is known: the frame without the legend beside it and the
+    /// edges, or the plot area set by hand (px)
+    pub first_w: f64,
+    /// the height of the plot area before the room of the labels is known; 0 when it is set by hand (px)
+    pub first_h: f64,
+    /// what the labels under the plot area take more than one line does (px)
+    pub more_lines: f64,
     /// PowerPoint's automatic title when the chart has no `c:title` (`ChartRules::ts_auto_title` off)
     auto_title: bool,
 }
@@ -299,6 +308,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             font: t.font.clone().or_else(|| cs.minor_font.clone()).unwrap_or_else(|| "Calibri".into()),
             rot: t.rot,
             vert: None,
+            kern: true,
         };
         let mut series_off = Vec::with_capacity(cs.groups.len());
         let mut k = 0;
@@ -326,7 +336,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             font_k_cache: HashMap::new(),
             metrics: HashMap::new(),
             office: false,
-            rest_w: 0.0,
+            first_w: 0.0,
+            first_h: 0.0,
+            more_lines: 0.0,
             auto_title: auto_title_of(cs, p.rules),
         }
     }
@@ -352,7 +364,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             ChartMeasureReq::Width { face, size_px, text } => (face.clone(), size_px.to_bits(), text.clone()),
             ChartMeasureReq::FontBox { face, size_px } => (face.clone(), size_px.to_bits(), "\u{0}Hg".into()),
             ChartMeasureReq::Image { key } => {
-                (ChartFace { family: "".into(), bold: false, italic: false }, u64::from(key.0), "\u{0}img".into())
+                (ChartFace { family: "".into(), bold: false, italic: false, kern: true }, u64::from(key.0), "\u{0}img".into())
             }
         };
         if self.seen.insert(key) {
@@ -382,8 +394,22 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     // ───────────── text ─────────────
     /// `text(...layers)`: the base style under the given layers.
     pub fn text(&self, layers: &[&TextProps]) -> ResolvedText {
+        // (Excel kerns all of a chart: `sheet/print/s-showcase`)
+        self.resolved(layers, self.rules().ts_layout || self.p.profile.excel)
+    }
+
+    /// The same for the rich text of a title or a text box, which Office kerns unless its `kern` is 0 or a larger size.
+    pub fn rich_text(&self, layers: &[&TextProps]) -> ResolvedText {
+        let mut t = self.resolved(layers, true);
+        let from = layers.iter().rev().find_map(|l| l.kern).filter(|_| !self.rules().ts_layout && !self.p.profile.excel);
+        t.kern = from.is_none_or(|k| k > 0.0 && t.sz >= k);
+        t
+    }
+
+    fn resolved(&self, layers: &[&TextProps], kern: bool) -> ResolvedText {
         let mut r = self.base.clone();
         r.rot = None;
+        r.kern = kern;
         for l in layers {
             if let Some(v) = l.sz {
                 r.sz = v;
@@ -500,6 +526,47 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         self.mw(text)
     }
 
+    /// The line gap of the font (px), which Office leaves over a line; 0 as in 0.9.
+    pub fn lead(&self, t: &ResolvedText) -> f64 {
+        if self.rules().ts_layout { 0.0 } else { self.host.line_gap(&t.font) * t.sz * self.s }
+    }
+
+    /// The lines of a label at most `max_w` wide: at its spaces, and inside of a word that is longer than a line.
+    pub fn wrap_letters(&mut self, text: &str, t: &ResolvedText, max_w: f64) -> Vec<String> {
+        let mut out = Vec::new();
+        let mut cur = String::new();
+        for word in text.split(' ') {
+            let cand = if cur.is_empty() { word.to_owned() } else { format!("{cur} {word}") };
+            if self.measure(&cand, t) <= max_w {
+                cur = cand;
+                continue;
+            }
+            if !cur.is_empty() {
+                out.push(std::mem::take(&mut cur));
+            }
+            let mut rest = word;
+            while out.len() < LABEL_LINES && self.measure(rest, t) > max_w {
+                // a letter at least
+                let ends: Vec<usize> = rest.char_indices().map(|(i, _)| i).skip(1).take(LINE_LETTERS).collect();
+                let (mut lo, mut hi) = (0, ends.len());
+                while hi - lo > 1 {
+                    let mid = (lo + hi) / 2;
+                    let head = ends.get(mid).and_then(|e| rest.get(..*e)).unwrap_or_default();
+                    if self.measure(head, t) <= max_w { lo = mid } else { hi = mid }
+                }
+                let Some((head, tail)) = ends.get(lo).and_then(|e| rest.split_at_checked(*e)) else { break };
+                out.push(head.to_owned());
+                rest = tail;
+            }
+            cur = rest.to_owned();
+            if out.len() >= LABEL_LINES {
+                return out;
+            }
+        }
+        out.push(cur);
+        out
+    }
+
     /// `drawLines(lines, t, cx, cy, align, rot)`: lines centred on (cx, cy), rotated by `rot` degrees.
     pub fn draw_lines(&mut self, lines: &[&str], t: &ResolvedText, cx: f64, cy: f64, align: TextAlign, rot: f64) {
         let below = if self.rules().ts_layout { None } else { Some(self.middle(t)) };
@@ -509,7 +576,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
     /// [`Self::draw_lines`] with the baseline `below` the middle of each line (`None`: the canvas's own middle).
     pub fn draw_lines_at(&mut self, lines: &[&str], t: &ResolvedText, at: (f64, f64), align: TextAlign, rot: f64, below: Option<f64>) {
         let ((cx, cy), s) = (at, self.s);
-        let lh = self.line_h(t);
+        // (between two lines Office leaves the line gap of the font: `radar-labels`)
+        let lh = self.line_h(t) + self.lead(t);
         self.cv.save();
         self.cv.font(t, s);
         self.cv.fill_style_css(&rgba(t.color.as_str(), t.alpha));
@@ -942,6 +1010,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let scatter = g.kind == GroupKind::Scatter && !self.rules().ts_layout;
         let size = dp.and_then(|m| m.size).or_else(|| s.marker.as_deref().and_then(|m| m.size)).unwrap_or(if scatter {
             6.0
+        } else if g.kind == GroupKind::Radar && !self.rules().ts_layout {
+            // (`slides/charts/radar`)
+            9.0
         } else if self.style_row() == 0.0 {
             5.0
         } else {

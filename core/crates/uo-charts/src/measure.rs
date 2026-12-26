@@ -27,6 +27,8 @@ pub struct ChartFace {
     pub family: Box<str>,
     pub bold: bool,
     pub italic: bool,
+    /// the pair kerning of the font: Office leaves it out of a chart but in its titles (`slides/charts/kerning`)
+    pub kern: bool,
 }
 
 /// The font box of `'Hg'` (only the two `fontBoundingBox*` fields are read; `None` = the property is

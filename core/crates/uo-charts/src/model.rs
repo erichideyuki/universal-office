@@ -165,12 +165,14 @@ pub struct TextProps {
     pub rot: Option<f64>,
     /// `a:bodyPr vert` other than `horz`
     pub vert: Option<Box<str>>,
+    /// `kern`: the size (pt) the pair kerning starts at, 0 for none (0.9 did not read it)
+    pub kern: Option<f64>,
 }
 
 impl TextProps {
     /// `Object.keys(props).length === 0`.
     pub fn is_empty(&self) -> bool {
-        *self == TextProps::default()
+        TextProps { kern: None, ..self.clone() } == TextProps::default()
     }
 
     /// `{ ...base, ...self }`: this value's fields win, the base fills the absent ones (the TS parser
@@ -186,6 +188,7 @@ impl TextProps {
             font: self.font.or(base.font),
             rot: self.rot.or(base.rot),
             vert: self.vert.or(base.vert),
+            kern: self.kern.or(base.kern),
         }
     }
 }
@@ -490,6 +493,8 @@ pub struct Series {
     pub box_opts: Option<BoxOpts>,
     /// `c:errBars` (Slides wave 5: drawn as PowerPoint draws them unless `ChartRules::ts_err_bars`; the TS ignores them)
     pub err_bars: Vec<ErrBars>,
+    /// the points of a date axis that share their day, month or year with a later one: the category and the value, in order
+    pub before: Vec<(usize, f64)>,
 }
 
 /// `c:errBars`: direction (`c:errDir`, `None` = the value direction), which halves, the amount and the line.

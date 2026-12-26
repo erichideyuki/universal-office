@@ -57,6 +57,12 @@ pub(super) const NO_SCALE: &str = "Cannot read properties of undefined (reading 
 type Plane<'p> = (Option<&'p ShapeProps>, [(f64, f64); 4], f64);
 
 /// A point of a chart in px.
+/// The part of a line that turned labels count with when the steps of the value axis are chosen, before their length is known
+/// (0.8 to 0.9 by the numbers of `cat-cut` and `density-v`).
+const TURNED_LINE: f64 = 0.85;
+/// What ends a label that was cut.
+const ELLIPSIS: &str = "\u{2026}";
+
 #[derive(Clone, Copy, Debug)]
 pub(super) struct P {
     pub x: f64,
@@ -222,6 +228,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             for inf in infos.iter_mut() {
                 self.measure_axis(inf, plot)?;
             }
+        }
+        if self.office {
+            self.thin_values(&mut infos, plot);
         }
         // 3D with right-angle axes (rAngAx, the default): OBLIQUE projection — the depth goes up to the right,
         // D = L·(sin rotY, −sin rotX) (ratio measured in the oracle's 3D charts: 15°/20° → (32, −24) px), and the front
@@ -434,7 +443,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                 continue;
             }
             for s in &g.series {
-                for v in s.values.iter().flatten() {
+                for v in s.values.iter().flatten().chain(s.before.iter().map(|b| &b.1)) {
                     lo = min(lo, *v);
                     hi = max(hi, *v);
                 }
@@ -488,16 +497,14 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let max_div = if xl && (self.rules().ts_layout || inf.dir == AxisDir::V) {
             max(1.0, min(10.0, floor(l / if inf.dir == AxisDir::H { max(33.0 * s, lbl_w + em) } else { lh })))
         } else if inf.dir == AxisDir::H && !is_3d && !self.rules().ts_layout {
-            // Office (`slides/charts/density-h`, `scatter-x3`, `bar-x3`; `sheet/print/dr-chart-scatter`): a horizontal axis
-            // counts with what the frame has beside the legend, not with the plot area, and with the digits of the largest
-            // value, six at least, and a third of one more (`density-label`: the labels as they are written may touch)
-            let digit = self.measure("0", &t2);
-            let n = floor(log10(max(1.0, max(abs(lo), abs(hi)))) + 1e-9) + 1.0;
-            max(1.0, min(10.0, floor((self.rest_w - 28.0 * s) / ((max(6.0, n) + 1.35) * digit))))
+            // Office (`slides/charts/density-h`, `scatter-x3`, `bar-x3`, `density-label`, `density-manual`;
+            // `sheet/print/dr-chart-scatter`): a horizontal axis counts with the length it has before the room of the labels is
+            // known, and with the digits of the largest value, six at least, and a quarter more
+            max(1.0, min(10.0, floor(self.first_w / (1.25 * self.digits(max(abs(lo), abs(hi)), 6.0, &t2)))))
         } else if !is_3d && !self.rules().ts_layout {
             // the ones of a vertical axis a line of their font (0.99 of it, as in a legend), with 10.35 pt left over: the numbers that
             // fit 90 charts of 60 to 180 pt in five fonts (`density-font`) and Aptos from 8 to 18 pt (`density-v`)
-            let line = self.line_h(&t2) + self.host.line_gap(&t2.font) * em;
+            let line = self.line_h(&t2) + self.lead(&t2);
             max(1.0, min(10.0, floor((l - 10.35 * s) / (0.9925 * line))))
         } else if inf.dir == AxisDir::H && !is_3d {
             max(2.0, min(10.0, floor(l / wide)))
@@ -527,6 +534,83 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         };
         inf.fmt = FmtCode(pick_fmt(a.num_fmt.as_ref(), src_f).into());
         Ok(())
+    }
+
+    /// The width of a number as large as `v`: its digits, `least` at least, without the separators and the decimals of its format.
+    fn digits(&mut self, v: f64, least: f64, t: &ResolvedText) -> f64 {
+        max(least, floor(log10(max(1.0, v)) + 1e-9) + 1.0) * self.measure("0", t)
+    }
+
+    /// Where the marks of a horizontal axis with the unit of its scale are, in the end, nearer than the digits of its largest
+    /// value, PowerPoint leaves out every other one and keeps the scale: 0 and 4,000,000 of an axis to 6,000,000
+    /// (`slides/charts/density-label`, `density-few`).
+    fn thin_values(&mut self, infos: &mut [AxisInfo], plot: Rect) {
+        for inf in infos.iter_mut().filter(|i| i.dir == AxisDir::H) {
+            let a = self.ax(inf);
+            let Some(sc) = inf.scale.filter(|sc| a.major_unit.is_none() && !truthy_f(sc.log) && sc.hi > sc.lo) else { continue };
+            let t = self.text(&[&a.tx_pr]);
+            if plot.w * sc.major / (sc.hi - sc.lo) < self.digits(max(abs(sc.lo), abs(sc.hi)), 1.0, &t) {
+                inf.scale = Some(crate::layout::Scale { major: 2.0 * sc.major, ..sc });
+            }
+        }
+    }
+
+    /// The labels of a category axis turned by `rot` degrees, and the width of the longest one that is shown (each `step`). In an
+    /// Office layout a turned line takes a little less than half of the height of the plot area. PowerPoint cuts a longer one after
+    /// a word, or in the first one, and ends it with `…`, a sign it does not count (`cat-cut`).
+    fn turned_labels(&mut self, cats: &[Box<str>], t: &ResolvedText, (rot, step): (f64, f64), max_w: f64) -> (Vec<Vec<Box<str>>>, f64) {
+        let whole = |c: &Box<str>| vec![c.clone()];
+        let rad = abs(rot) * std::f64::consts::PI / 180.0;
+        let most = (self.first_h / 2.0 - 0.05 * self.s - self.line_h(t) * cos(rad)) / max(0.01, sin(rad));
+        if !self.office || !(self.first_h > 0.0) || (max_w <= most && step == 1.0) {
+            return (cats.iter().map(whole).collect(), max_w);
+        }
+        let sign = self.measure(ELLIPSIS, t);
+        let mut longest: f64 = 0.0;
+        let mut out = Vec::with_capacity(cats.len());
+        for (i, c) in cats.iter().enumerate() {
+            let w = self.measure(c, t);
+            if step > 1.0 && uo_jsnum::math::rem(i as f64, step) != 0.0 {
+                out.push(whole(c));
+                continue;
+            }
+            if w <= most {
+                longest = max(longest, w);
+                out.push(whole(c));
+                continue;
+            }
+            // the most letters that leave room for the sign
+            let ends: Vec<usize> = c.char_indices().map(|(i, _)| i).collect();
+            let (mut lo, mut hi) = (0, ends.len());
+            while hi - lo > 1 {
+                let mid = (lo + hi) / 2;
+                let head = ends.get(mid).and_then(|e| c.get(..*e)).unwrap_or_default();
+                if self.measure(head, t) + sign <= most { lo = mid } else { hi = mid }
+            }
+            let (head, rest) = ends.get(lo).and_then(|e| c.split_at_checked(*e)).unwrap_or(("", c));
+            let word = if rest.starts_with(' ') { None } else { head.rfind(' ').and_then(|i| head.get(..i)) };
+            let head = word.unwrap_or(head).trim_end();
+            longest = max(longest, self.measure(head, t));
+            out.push(vec![format!("{head}{ELLIPSIS}").into()]);
+        }
+        (out, longest)
+    }
+
+    /// What the turned labels of a category axis need on the left and on the right of the plot area: the first one (the last, when
+    /// they go down to the right) starts 11 pt inside of the frame, by the width of a category before that room is known.
+    pub(super) fn turned_ends(&mut self, inf: &AxisInfo, rest_w: f64, edge: f64, ends: f64) -> [f64; 2] {
+        let rot = inf.label_rot;
+        if inf.dir != AxisDir::H || inf.scale.is_some() || !inf.show_labels || rot == 0.0 || abs(rot) >= 90.0 {
+            return [0.0; 2];
+        }
+        let t = self.text(&[&self.ax(inf).tx_pr]);
+        let rad = abs(rot) * std::f64::consts::PI / 180.0;
+        let half = if inf.on_ticks == Some(true) { 0.0 } else { (rest_w - ends) / (2.0 * max(1.0, inf.n_cats.unwrap_or(1.0))) };
+        let label = if rot < 0.0 { inf.label_lines.first() } else { inf.label_lines.last() };
+        let label = label.and_then(|l| l.first()).map_or("", |l| l.trim_end_matches(ELLIPSIS)).to_owned();
+        let far = edge + self.measure(&label, &t) * cos(rad) - half;
+        let near = edge + self.line_h(&t) * sin(rad) - half;
+        if rot < 0.0 { [far, near] } else { [near, far] }
     }
 
     /// `prepCatAxis(inf)`.
@@ -786,6 +870,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             let y =
                 if pl.y_mode == Some(LayoutMode::Factor) { outer.y + pl.y.unwrap_or(0.0) * a.h } else { a.y + pl.y.unwrap_or(0.0) * a.h };
             r = Rect { x, y, w: pw * a.w, h: ph * a.h };
+            self.first_w = r.w;
             // layoutTarget absent = "outer" (the schema default; measured in Excel, syn layout1: x=0/w=1 without a target
             // leaves the axis labels inside). "inner" is the plot rectangle, but the labels do not leave the chart area: the
             // side that does not hold the axis touches it (measured: inner x=0 → plot from the width of the labels, right
@@ -925,7 +1010,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let cs = self.cs;
         let a = &cs.axes[inf.ax.0 as usize];
         if a.kind == AxisKind::Val {
-            self.prep_value_axis(inf, Some(if inf.dir == AxisDir::V { plot.h } else { plot.w }))?;
+            // the steps are chosen before Office knows that the categories need more than a line (`cat-cut`)
+            self.prep_value_axis(inf, Some(if inf.dir == AxisDir::V { plot.h + self.more_lines } else { plot.w }))?;
         }
         let s = self.s;
         let t = self.text(&[&a.tx_pr]);
@@ -966,6 +1052,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                 let band = (if inf.dir == AxisDir::H { plot.w } else { plot.h }) / div;
                 let cats: Vec<Box<str>> = inf.cats.clone().unwrap_or_default();
                 let rot = t.rot;
+                // what the labels take without their length
+                let mut one_line = self.line_h(&t);
                 inf.label_skip = a.tick_lbl_skip.unwrap_or(1.0);
                 inf.label_idx = None;
                 if inf.dir == AxisDir::H {
@@ -978,12 +1066,11 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                     if rot.is_some_and(|r| r != 0.0 && abs(r) <= 90.0) {
                         let rot = rot.unwrap_or(0.0);
                         inf.label_rot = rot;
-                        inf.label_lines = cats.iter().map(|c| vec![c.clone()]).collect();
                         let rad = abs(rot) * std::f64::consts::PI / 180.0;
-                        ext = under(max_w * sin(rad) + lh * cos(rad), Self::cat_gap(a));
                         // rotated that do not fit: the Office thins (step by the line height; dates at the period turns)
                         if a.tick_lbl_skip.is_none() {
-                            let need = lh * 1.25 / max(0.2, sin(rad));
+                            // (a line by its height, as steep as it is: `cat-cut2`)
+                            let need = lh * if self.office { 1.0 } else { 1.25 } / max(0.2, sin(rad));
                             if let Some(dates) = inf.dates.clone() {
                                 let fixed = a.major_unit.map(|mu| {
                                     let u = if a.major_time_unit.as_deref() == Some("years") {
@@ -1003,6 +1090,11 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                                 inf.label_skip = max(1.0, ceil(need / max(0.1, band)));
                             }
                         }
+                        let step = if self.office { inf.label_skip } else { 1.0 };
+                        let (lines, max_w) = self.turned_labels(&cats, &t, (rot, step), max_w);
+                        inf.label_lines = lines;
+                        one_line = TURNED_LINE * lh;
+                        ext = under(max_w * sin(rad) + lh * cos(rad), Self::cat_gap(a));
                     } else if max_w <= band * if self.office { 1.0 } else { 0.98 } || rot == Some(0.0) {
                         inf.label_rot = 0.0;
                         let mut lines: Vec<Vec<Box<str>>> = Vec::with_capacity(cats.len());
@@ -1016,7 +1108,7 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                         inf.label_lines = lines;
                         let mut ls = vec![1.0];
                         ls.extend(inf.label_lines.iter().map(|l| l.len() as f64));
-                        ext = under(max_n(&ls) * lh, Self::cat_gap(a));
+                        ext = under(max_n(&ls) * lh + (max_n(&ls) - 1.0) * self.lead(&t), Self::cat_gap(a));
                     } else {
                         // wraps in words if it fits in up to 3 lines with no word larger than the band
                         let mut wrapped: Vec<Vec<String>> = Vec::with_capacity(cats.len());
@@ -1044,13 +1136,14 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                         if ok_wrap {
                             inf.label_rot = 0.0;
                             let rows = max_n(&wrapped.iter().map(|l| l.len() as f64).collect::<Vec<_>>());
-                            ext = under(rows * lh, Self::cat_gap(a));
+                            ext = under(rows * lh + (rows - 1.0) * self.lead(&t), Self::cat_gap(a));
                             inf.label_lines = wrapped.into_iter().map(|l| l.into_iter().map(Into::into).collect()).collect();
                         } else if let Some(gap) = gap_h {
                             // turned by 45 degrees while the lines fit side by side, else upright; then some are left out
                             let steep = band < lh * std::f64::consts::SQRT_2;
                             inf.label_rot = if steep { -90.0 } else { -45.0 };
-                            inf.label_lines = cats.iter().map(|c| vec![c.clone()]).collect();
+                            let (lines, max_w) = self.turned_labels(&cats, &t, (inf.label_rot, 1.0), max_w);
+                            inf.label_lines = lines;
                             if a.tick_lbl_skip.is_none() {
                                 if let Some(dates) = inf.dates.clone() {
                                     let idx = self.date_labels(&dates, band, if steep { lh } else { lh * std::f64::consts::SQRT_2 }, None);
@@ -1059,11 +1152,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                                     inf.label_skip = max(1.0, ceil(lh / band));
                                 }
                             }
+                            one_line = TURNED_LINE * lh;
                             ext = gap + if steep { max_w } else { (max_w + lh) * std::f64::consts::FRAC_1_SQRT_2 };
-                            // longer than this PowerPoint cuts the labels, and the room is less (one chart: `density-v`)
-                            if ext > self.area.h * 0.45 {
-                                ext = self.area.h * 0.39;
-                            }
                         } else {
                             inf.label_rot = -45.0;
                             inf.label_lines = cats.iter().map(|c| vec![c.clone()]).collect();
@@ -1092,6 +1182,9 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                     }
                     ext = room.map_or(max_n(&ws) + off + em * 0.6, |r| max_n(&ws) + r.side);
                 }
+                if self.first_h > 0.0 && inf.dir == AxisDir::H {
+                    self.more_lines = max(0.0, ext - under(one_line, Self::cat_gap(a)));
+                }
                 if let Some(lv) = &inf.cat_levels {
                     ext += lv.len() as f64 * (self.line_h(&t) + em * 0.3);
                 }
@@ -1100,8 +1193,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
             ext = tk.0;
         }
         if let Some(title) = &a.title {
-            let tt = self.text(&[&TextProps { sz: Some(self.base.sz), b: Some(true), ..TextProps::default() }, &title.tx_pr]);
-            let te = self.line_h(&tt) + if self.office { super::office::AXIS_TITLE } else { 5.0 } * s;
+            let tt = self.rich_text(&[&TextProps { sz: Some(self.base.sz), b: Some(true), ..TextProps::default() }, &title.tx_pr]);
+            let te = self.line_h(&tt) + self.lead(&tt) + if self.office { super::office::AXIS_TITLE } else { 5.0 } * s;
             inf.title_extent = Some(te);
             ext += te;
         } else {
@@ -1351,6 +1444,8 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                     minor_pos.push(self.pos(inf, plot, i + 0.5, false));
                     i += 1.0;
                 }
+                // and one at the end, which only shows where it goes the other way (`minorTickMark="cross"` under `out`)
+                minor_pos.push(self.pos(inf, plot, n, false));
             }
             if a.minor_tick != TickMark::None && !minor_pos.is_empty() {
                 // (three quarters of the main one: `c1d/0035`)
@@ -1455,11 +1550,15 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
                     self.cv.rotate(inf.label_rot * std::f64::consts::PI / 180.0);
                     self.cv.text_align(if inf.label_rot < 0.0 { TextAlign::Right } else { TextAlign::Left });
                     let below = middle;
+                    // the sign of a label that was cut goes past the end, towards the axis
+                    let cut = lines.last().is_some_and(|l| l.ends_with(ELLIPSIS)) && lines.first() != Some(&fallback[0].as_str());
+                    let past = if cut && self.first_h > 0.0 && inf.label_rot < 0.0 { self.measure(ELLIPSIS, &t) } else { 0.0 };
                     self.cv.text_baseline(if self.rules().ts_layout { TextBaseline::Middle } else { TextBaseline::Alphabetic });
-                    self.cv.fill_text(&lines.join(" "), 0.0, below);
+                    self.cv.fill_text(&lines.join(" "), past, below);
                     self.cv.restore();
                 } else {
-                    self.draw_lines(&lines, &t, p, y0 + sg * (lines.len() as f64 * lh) / 2.0, TextAlign::Center, 0.0);
+                    let high = lines.len() as f64 * lh + (lines.len() as f64 - 1.0) * self.lead(&t);
+                    self.draw_lines(&lines, &t, p, y0 + sg * high / 2.0, TextAlign::Center, 0.0);
                 }
             } else {
                 let x = base + sg * room.map_or(tk + em * 0.6, |r| r.side);
@@ -1519,12 +1618,13 @@ impl<'a, C: Canvas + ?Sized> Renderer<'a, C> {
         let empty = TextProps::default();
         let p0 = paras.first().map_or(&empty, |p| &p.props);
         let r0 = paras.first().and_then(|p| p.runs.first()).map_or(&empty, |r| &r.props);
-        let t = self.text(&[&base, &at.tx_pr, p0, r0]);
+        let t = self.rich_text(&[&base, &at.tx_pr, p0, r0]);
         let side = self.axis_side(inf);
         if inf.dir == AxisDir::V {
             let rot = at.tx_pr.rot.unwrap_or(-90.0);
-            // (Office: 6 pt of the room of the title lie outside of it)
-            let out = self.line_h(&t) / 2.0 + if self.office { super::office::AXIS_TITLE_OUT * self.s } else { 0.0 };
+            // (Office: 6 pt of the room of the title lie outside of it, and the line gap over its line)
+            let over = if side == 'l' { self.lead(&t) } else { 0.0 };
+            let out = over + self.line_h(&t) / 2.0 + if self.office { super::office::AXIS_TITLE_OUT * self.s } else { 0.0 };
             let x = if side == 'l' { plot.x - inf.extent + out } else { plot.x + plot.w + inf.extent - out };
             let lines: Vec<&str> = text.split('\n').collect();
             self.draw_lines(&lines, &t, x, plot.y + plot.h / 2.0, TextAlign::Center, if rot == 0.0 { 0.0 } else { rot });

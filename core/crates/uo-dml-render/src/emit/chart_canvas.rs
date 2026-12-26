@@ -340,11 +340,11 @@ impl Canvas for SlidesCanvas<'_, '_> {
         self.push(SItem::StrokeRect(Rect4 { x, y, w, h }));
     }
 
-    fn fill_text(&mut self, text: &str, x: f64, y: f64) {
+    fn fill_text(&mut self, text: &str, x: f64, y: f64, kern: bool) {
         self.flush();
         if self.room() {
             let span = self.cx.text_span(text);
-            self.cx.push(SItem::FillText(FillTextItem { text: span, x, y }));
+            self.cx.push(SItem::FillText(FillTextItem { text: span, x, y, kern }));
         }
     }
 

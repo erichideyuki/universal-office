@@ -30,7 +30,7 @@ struct FontState {
 }
 
 fn default_font() -> FontState {
-    FontState { face: ChartFace { family: "".into(), bold: false, italic: false }, size_px: 10.0 }
+    FontState { face: ChartFace { family: "".into(), bold: false, italic: false, kern: true }, size_px: 10.0 }
 }
 
 pub(crate) struct Cv<'c, C: Canvas + ?Sized> {
@@ -90,7 +90,8 @@ impl<'c, C: Canvas + ?Sized> Cv<'c, C> {
             || text.ends_with("Infinity")
             || text.strip_prefix('-').is_some_and(|r| r.starts_with(|c: char| c.is_ascii_digit()));
         if !rejected {
-            self.font = FontState { face: ChartFace { family: t.font.clone(), bold: t.b, italic: t.i }, size_px: to_number(&text) };
+            self.font =
+                FontState { face: ChartFace { family: t.font.clone(), bold: t.b, italic: t.i, kern: t.kern }, size_px: to_number(&text) };
         }
         self.c.font(&CanvasFont { family: &t.font, bold: t.b, italic: t.i, size_px });
     }
@@ -228,7 +229,7 @@ impl<'c, C: Canvas + ?Sized> Cv<'c, C> {
     }
 
     pub fn fill_text(&mut self, text: &str, x: f64, y: f64) {
-        self.c.fill_text(text, x, y);
+        self.c.fill_text(text, x, y, self.font.face.kern);
     }
 
     pub fn draw_image(&mut self, media: u32, x: f64, y: f64, w: f64, h: f64) {

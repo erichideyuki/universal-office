@@ -123,7 +123,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             self.cv.clip();
         }
         // shape text: 10 pt (the chart's size), tx1, smaller font — without the title's bold
-        let base_t = self.text(&[&TextProps { sz: Some(self.base.sz), b: Some(false), ..TextProps::default() }, &t.def]);
+        let base_t = self.rich_text(&[&TextProps { sz: Some(self.base.sz), b: Some(false), ..TextProps::default() }, &t.def]);
         let mut lines: Vec<Line> = Vec::new();
         for p in &t.paras {
             let align = p.align.as_deref().unwrap_or("l").to_owned();
@@ -134,8 +134,12 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 continue;
             }
             for run in &p.runs {
-                let rt =
-                    self.text(&[&TextProps { sz: Some(base_t.sz), b: Some(false), ..TextProps::default() }, &t.def, &p.props, &run.props]);
+                let rt = self.rich_text(&[
+                    &TextProps { sz: Some(base_t.sz), b: Some(false), ..TextProps::default() },
+                    &t.def,
+                    &p.props,
+                    &run.props,
+                ]);
                 if &*run.text == "\n" {
                     self.flush_line(&mut lines, &mut cur, &mut cur_w, true, &align, &base_t, t, &p.props);
                     continue;
@@ -202,7 +206,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
             return;
         }
         let mut v: Vec<f64> =
-            vec![self.line_ts(&self.text(&[&TextProps { sz: Some(base_t.sz), ..TextProps::default() }, &t.def, p_props]))];
+            vec![self.line_ts(&self.rich_text(&[&TextProps { sz: Some(base_t.sz), ..TextProps::default() }, &t.def, p_props]))];
         v.extend(cur.iter().map(|x| self.line_ts(&x.t)));
         let h = max_n(&v);
         while let Some(last) = cur.last() {

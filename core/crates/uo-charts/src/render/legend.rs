@@ -392,7 +392,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 let ln: LineProps = match e.trendline.and_then(|t| ser.trendlines.get(t as usize)) {
                     Some(tl) => self.trend_line(tl),
                     None => {
-                        let w = if matches!(g.kind, GroupKind::Line | GroupKind::Scatter) {
+                        let w = if matches!(g.kind, GroupKind::Line | GroupKind::Scatter) || (g.kind == GroupKind::Radar && !ts) {
                             if cs.theme_ln.is_some() { self.series_line_w() } else { 2.25 }
                         } else {
                             0.75

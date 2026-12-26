@@ -240,8 +240,14 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
     /// The plot area in what the title and the legend leave.
     pub(super) fn plot_rect_office(&mut self, rest: Rect, infos: &mut [AxisInfo]) -> R<Rect> {
         let s = self.s;
-        self.rest_w = rest.w;
         let mut plot = Rect { x: rest.x + EDGE * s, y: rest.y + EDGE * s, w: rest.w - 2.0 * EDGE * s, h: rest.h - 2.0 * EDGE * s };
+        // the labels of a vertical axis reach over its ends; what is below it is not known yet
+        let mut ends = EDGE * s;
+        for inf in infos.iter().filter(|i| i.dir == AxisDir::V && i.show_labels && i.scale.is_some()) {
+            let t = self.text(&[&self.ax(inf).tx_pr]);
+            ends = max(ends, HALF_EDGE * s + self.line_h(&t) / 2.0);
+        }
+        (self.first_w, self.first_h, self.more_lines) = (plot.w, rest.h - 2.0 * ends, 0.0);
         for _ in 0..4 {
             for inf in infos.iter_mut() {
                 self.measure_axis(inf, plot)?;
@@ -294,6 +300,13 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 break;
             }
             plot = next;
+        }
+        for k in 0..infos.len() {
+            let [left, right] = self.turned_ends(&infos[k], rest.w, EDGE * s, 2.0 * HALF_EDGE * s);
+            let (x0, x1) = (max(plot.x, rest.x + left), min(plot.x + plot.w, rest.x + rest.w - right));
+            if x1 - x0 >= 10.0 {
+                (plot.x, plot.w) = (x0, x1 - x0);
+            }
         }
         Ok(plot)
     }

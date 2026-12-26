@@ -18,6 +18,8 @@ pub struct ResolvedText {
     pub font: Box<str>,
     pub rot: Option<f64>,
     pub vert: Option<Box<str>>,
+    /// with the pair kerning of the font
+    pub kern: bool,
 }
 
 /// `Scale` (scale.ts:3).

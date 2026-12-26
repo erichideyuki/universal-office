@@ -340,7 +340,23 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 && self.set_line_d(&line)?
             {
                 self.cv.line_join(LineJoin::Round);
-                self.path_through(&row, smooth, cs.disp_blanks_as == DispBlanksAs::Span);
+                let span = cs.disp_blanks_as == DispBlanksAs::Span;
+                if s.before.is_empty() || stacked {
+                    self.path_through(&row, smooth, span);
+                } else {
+                    // a date axis with more than one point in a month or a year: up and down in its place
+                    let mut all = Vec::with_capacity(row.len() + s.before.len());
+                    let mut early = s.before.iter().peekable();
+                    for (i, p) in row.iter().enumerate() {
+                        while let Some((k, v)) = early.next_if(|(k, _)| *k <= i) {
+                            if *k == i && p.is_some() {
+                                all.push(Some(self.pt(ci, vi, plot, i as f64, *v)?));
+                            }
+                        }
+                        all.push(*p);
+                    }
+                    self.path_through(&all, smooth, span);
+                }
                 self.cv.stroke();
                 self.cv.line_dash(&[]);
             }

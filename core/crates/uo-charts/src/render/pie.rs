@@ -192,7 +192,15 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 let pos: &str = eff.pos.as_deref().unwrap_or(if g.kind == GroupKind::Doughnut { "ctr" } else { "bestFit" });
                 // box with a size (c15:layout): the text wraps in its width
                 let box_w = pd.and_then(|p| p.size).map_or(0.0, |sz| sz.0 * self.area.w - 6.0 * s);
-                let lines: Vec<String> = if box_w > 0.0 {
+                // PowerPoint gives a label a fifth of the width of the chart (`pie-wrap`)
+                let fifth = !self.rules().ts_layout && !self.p.profile.excel && tilt == 1.0 && matches!(pos, "outEnd" | "inEnd" | "ctr");
+                let lines: Vec<String> = if fifth && box_w <= 0.0 {
+                    let mut v = Vec::new();
+                    for l in txt.split('\n') {
+                        v.extend(self.wrap_letters(l, &t, 0.2 * self.area.w - 6.2 * s));
+                    }
+                    v
+                } else if box_w > 0.0 {
                     let mut v = Vec::new();
                     for l in txt.split('\n') {
                         v.extend(self.wrap(l, &t, box_w));
@@ -206,11 +214,11 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                     ws.push(self.measure(l, &t));
                 }
                 let tw = max_n(&ws);
-                let th = lines.len() as f64 * self.line_h(&t);
+                let th = lines.len() as f64 * (self.line_h(&t) + self.lead(&t));
                 let office = !self.rules().ts_layout && tilt == 1.0 && g.kind == GroupKind::Pie;
-                // the text in its box: 3.1 pt at the sides, 1.65 pt above and below, 3.6 pt from the edge of the pie
+                // the text in its box: 3.1 pt at the sides, 1.85 pt above and below, a thirtieth of the radius from the edge of the pie
                 let (dx, dy) = (max(1e-6, abs(cos(mid))), max(1e-6, abs(sin(mid))));
-                let inside = sl.r1 - 3.6 * s - min((tw / 2.0 + 3.1 * s) / dx, (th / 2.0 + 1.65 * s) / dy);
+                let inside = sl.r1 * (1.0 - 1.0 / 30.0) - min((tw / 2.0 + 3.1 * s) / dx, (th / 2.0 + 1.85 * s) / dy);
                 let mut aside = (0.0, 0.0);
                 let mut rr = match pos {
                     "inEnd" if office => inside,
@@ -234,8 +242,12 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                     }
                 };
                 if office && rr > sl.r1 {
-                    // outside the text turns around the pie: beside it at the sides, over it at the top
-                    let out = (min(1.0, 3.4 * dx / dy) * tw / 2.0 + 7.8 * s * dx, min(1.0, dy / dx) * th / 2.0 + 5.25 * s * dy);
+                    // outside the box of the text turns around a circle a twentieth larger: beside it at the sides, over it at the top,
+                    // where it goes from the middle to one side in a third of the way (`pie-angle`, `pie-round`)
+                    let out = (
+                        min(1.0, 3.0 * dx / dy) * (tw / 2.0 + 3.5 * s) + 0.05 * sl.r1 * dx,
+                        min(1.0, dy / dx) * (th / 2.0 + 0.65 * s) + 0.05 * sl.r1 * dy,
+                    );
                     let sign = |v: f64| if v < 0.0 { -1.0 } else { 1.0 };
                     aside = (out.0 * sign(cos(mid)), out.1 * sign(sin(mid)));
                     rr = sl.r1;
@@ -278,7 +290,7 @@ impl<C: Canvas + ?Sized> Renderer<'_, C> {
                 }
                 self.shape_rect(Rect { x: x - tw / 2.0 - 2.0, y: y - th / 2.0 - 1.0, w: tw + 4.0, h: th + 2.0 }, &eff.sp, None, None, 0.0)?;
                 let ls: Vec<&str> = lines.iter().map(String::as_str).collect();
-                self.draw_lines(&ls, &t, x, y, TextAlign::Center, 0.0);
+                self.draw_lines(&ls, &t, x, y + self.lead(&t) / 2.0, TextAlign::Center, 0.0);
             }
         }
         Ok(())

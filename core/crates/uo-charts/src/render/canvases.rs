@@ -44,7 +44,7 @@ impl Canvas for NullCanvas {
     fn clip(&mut self) {}
     fn fill_rect(&mut self, _: f64, _: f64, _: f64, _: f64) {}
     fn stroke_rect(&mut self, _: f64, _: f64, _: f64, _: f64) {}
-    fn fill_text(&mut self, _: &str, _: f64, _: f64) {}
+    fn fill_text(&mut self, _: &str, _: f64, _: f64, _: bool) {}
     fn draw_image(&mut self, _: u32, _: f64, _: f64, _: f64, _: f64) {}
 }
 
@@ -211,6 +211,6 @@ impl Canvas for BoundsCanvas {
         self.add(x, y, pad);
         self.add(x + w, y + h, pad);
     }
-    fn fill_text(&mut self, _: &str, _: f64, _: f64) {}
+    fn fill_text(&mut self, _: &str, _: f64, _: f64, _: bool) {}
     fn draw_image(&mut self, _: u32, _: f64, _: f64, _: f64, _: f64) {}
 }

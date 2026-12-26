@@ -92,7 +92,7 @@ pub fn run(case: &Case) -> Vec<String> {
             "ellipse" => c.ellipse(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7] == 1.0),
             "fillRect" => c.fill_rect(a[0], a[1], a[2], a[3]),
             "strokeRect" => c.stroke_rect(a[0], a[1], a[2], a[3]),
-            "fillText" => c.fill_text(s(0), a[1], a[2]),
+            "fillText" => c.fill_text(s(0), a[1], a[2], true),
             "drawImage" => c.draw_image(a[0] as u32, a[1], a[2], a[3], a[4]),
             "fillCss" => c.fill_style(&CanvasPaint::Css(s(0))),
             "fillLin" | "fillRad" => {
