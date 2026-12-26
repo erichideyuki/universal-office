@@ -145,7 +145,8 @@ What it does not answer, or answers with care:
   Excel writes it back.
 - **Presentations that play** (`playback/`): the answer is read from a film. PowerPoint makes it
   (`slides/tools/ppt-lab/playback/run-playback.mjs`, or `capture-ppt.ps1`), `cargo conformance timeline` says where to look
-  and `playback.py` writes `<name>.office`, which `cargo conformance office playback/<group> <folder>` stores. The live show
+  and `playback.py` writes `<name>.office`, which `cargo conformance office playback/<group> <folder>` stores. Export a deck three times
+  (`ppt-2.mp4`, `ppt-3.mp4`): the export draws a wrong frame now and then, and `playback.py` says what to do when it stops. The live show
   (`!show`) is what `f5-probe.ps1` recorded.
 - **Edits** (`files/revisions`, `files/edits`): the body Word saved after the same commands, from
   `write/tools/revisions-oracle` and `run-experiment.ps1` of the Word lab.

@@ -18,7 +18,9 @@ param(
   [int]$Height = 720,
   [int]$DefaultSlideSec = 3,
   [int]$Quality = 100,
-  [switch]$SkipVideo
+  [switch]$SkipVideo,
+  # only these slides (1,2,...), of the open copy: nothing is saved
+  [string]$Slides = ''
 )
 $ErrorActionPreference = 'Stop'
 $pia = [Reflection.Assembly]::LoadWithPartialName('Microsoft.Office.Interop.PowerPoint')
@@ -66,6 +68,10 @@ function Effect-Info($e) {
   }
 }
 
+# PowerPoint has one instance: an open one is the user's
+# (one that is closing takes some seconds)
+for ($n = 0; $n -lt 40 -and (Get-Process -Name POWERPNT -ErrorAction SilentlyContinue); $n++) { Start-Sleep -Milliseconds 500 }
+if (Get-Process -Name POWERPNT -ErrorAction SilentlyContinue) { throw 'PowerPoint is open: close it first' }
 $ppt = $null
 try {
   $ppt = New-Object -ComObject PowerPoint.Application
@@ -78,9 +84,13 @@ try {
     $dir = Join-Path $OutRoot "$deck\$ext"
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     Write-Host "== $deck.$ext"
-    $pres = $ppt.Presentations.Open($full, $true, $false, $false)
+    try { $pres = $ppt.Presentations.Open($full, $true, $false, $false) } catch { Write-Host "FAILED $deck.$ext"; continue }
     try {
-      $slides = @()
+      if ($Slides) {
+        $keep = $Slides -split ','
+        for ($i = $pres.Slides.Count; $i -ge 1; $i--) { if ($keep -notcontains "$i") { $pres.Slides.Item($i).Delete() } }
+      }
+      $info = @()
       for ($i = 1; $i -le $pres.Slides.Count; $i++) {
         $s = $pres.Slides.Item($i)
         $tr = $s.SlideShowTransition
@@ -97,7 +107,7 @@ try {
         for ($j = 1; $j -le $seq.Count; $j++) { $fx += , (Effect-Info $seq.Item($j)) }
         $inter = 0
         for ($j = 1; $j -le $s.TimeLine.InteractiveSequences.Count; $j++) { $inter += $s.TimeLine.InteractiveSequences.Item($j).Count }
-        $slides += , ([ordered]@{
+        $info += , ([ordered]@{
           index = $i
           hidden = [bool]($tr.Hidden -ne 0)
           title = $title
@@ -149,12 +159,12 @@ try {
         defaultSlideSec = $DefaultSlideSec
         quality = $Quality
         renderSeconds = $renderSec
-        slides = $slides
+        slides = $info
       }) (Join-Path $dir 'ppt-manifest.json')
     } finally {
       $pres.Close()
     }
   }
 } finally {
-  if ($ppt) { $ppt.Quit(); [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($ppt) }
+  if ($ppt) { if ($ppt.Presentations.Count -eq 0) { $ppt.Quit() }; [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($ppt) }
 }

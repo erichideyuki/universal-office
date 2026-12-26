@@ -1,7 +1,7 @@
 //! The values Excel stored in the workbooks it saved, against a full recalculation: every formula and every cell its
 //! array fills gives the stored value again, to the last bit. The distances are `SHEET!CELL`: the digits or characters that
 //! are wrong ([`apart`]). `SHEET!CELL:circular` is a value of a circular reference with iteration, which moves on at every
-//! calculation. A document with a random number, or a time without `@ now`, is compared in part: Excel would not give those
+//! calculation: it is compared with what Excel has after one more (`!recalculated`). A document with a random number, or a time without `@ now`, is compared in part: Excel would not give those
 //! twice.
 
 use uo_calc::engine::EngineOptions;
@@ -49,6 +49,12 @@ fn moving(formula: &Option<uo_calc::strings::JsString>, now: bool) -> bool {
     f.contains("RAND") || (!now && (f.contains("NOW(") || f.contains("TODAY(")))
 }
 
+/// The value Excel gives a cell when it opens the workbook and calculates all of it once: the `!recalculated` record, a line
+/// `SHEET!CELL value` for each cell of a circular reference with iteration.
+pub fn after_full_calculation<'a>(case: &'a Case, at: &str) -> Option<&'a str> {
+    case.record("recalculated")?.lines().find_map(|l| l.strip_prefix(at)?.strip_prefix(' '))
+}
+
 /// False when the workbook has no formula.
 pub fn check(case: &Case, out: &mut Outcome) -> Result<bool, String> {
     let mut book = export::open(&crate::pack::bytes(case)?, ReadLimits::default(), SheetRules::default()).map_err(|e| e.to_string())?;
@@ -85,9 +91,15 @@ pub fn check(case: &Case, out: &mut Outcome) -> Result<bool, String> {
         // a key holds no space and no `=`
         let key = at.replace(|c| uo_jsnum::text::is_js_space(c) || c == '=', "_");
         if turning.contains(&(sheet, r, c)) {
-            out.in_part = true;
-            out.add(format!("{key}:circular"), 1.0);
-            out.note(|| format!("{at} is of a circular reference that moves on"));
+            let ours = engine.value(&book.store, sheet, r, c).map(|v| shown_value(&book, v).to_string()).unwrap_or_default();
+            match after_full_calculation(case, &at) {
+                Some(excel) if excel == ours => {}
+                excel => {
+                    out.in_part = excel.is_none();
+                    out.add(format!("{key}:circular"), 1.0);
+                    out.note(|| format!("{at} is of a circular reference that moves on: {ours}, Excel {}", excel.unwrap_or("not asked")));
+                }
+            }
             continue;
         }
         let v = engine.value(&book.store, sheet, r, c).ok_or("a formula without a value")?;

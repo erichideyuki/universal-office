@@ -176,7 +176,9 @@ test('the masks of the effects', () => {
       if (!m || m[2] === 'fade' || max < 0.9) continue;
       const out = m[1] === 'exit', frames = Number(m[3]) / 33;
       if (frames < 4) continue;
-      const whole = boxes.filter(([k, b]) => b && part[k - first] > 0.97).map((x) => x[1]);
+      // a box stays until the next one
+      const until = (i) => (boxes[i + 1]?.[0] ?? first + part.length) - first;
+      const whole = boxes.filter(([k, b], i) => b && Math.max(...part.slice(k - first, until(i))) > 0.97).map((x) => x[1]);
       if (!whole.length) continue;
       const box = { x: Math.min(...whole.map((b) => b[0])), y: Math.min(...whole.map((b) => b[1])) };
       box.w = Math.max(...whole.map((b) => b[2])) - box.x; box.h = Math.max(...whole.map((b) => b[3])) - box.y;

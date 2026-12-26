@@ -29,6 +29,7 @@ use uo_calc::{RandomSource, SheetIx, StrRef};
 use uo_jsnum::text::trim;
 use uo_opc::Package;
 use uo_opc::xml::{Document, Element, ParseOptions};
+use uo_testkit::corpus::Case;
 use uo_xlsx::book::Book;
 
 use super::deck::{Deck, Place};
@@ -661,14 +662,16 @@ fn formulas(dump: &str) -> impl Iterator<Item = &str> {
 /// (`values`: 1 for each that is another one, and as much again as the numbers are apart). A formula Excel has (`office`, its
 /// description of the file) and the calculation has not, because we read it as a value or not at all, is one of
 /// `values-lost`: its value is then compared with nothing.
-pub fn recalculated(bytes: &[u8], office: &str, out: &mut Outcome) -> Result<(), String> {
+pub fn recalculated(case: &Case, bytes: &[u8], office: &str, out: &mut Outcome) -> Result<(), String> {
     let mut book = Book::open_xls(bytes, Default::default()).map_err(|e| e.to_string())?;
     uo_xlsx::engine::build_engine(&mut book, &EngineOptions::new(ValueLocale::pt_br())).map_err(|e| e.to_string())?;
     let pkg = super::from_xls(bytes)?;
     let sst = shared_strings(&pkg)?;
     let mut cells = Vec::new();
     let mut ours = std::collections::HashSet::new();
-    for (i, (_, _, path)) in sheets(&pkg)?.into_iter().enumerate() {
+    let mut names = Vec::new();
+    for (i, (name, _, path)) in sheets(&pkg)?.into_iter().enumerate() {
+        names.push(name);
         let Some(d) = part(&pkg, &path)? else { continue };
         let area = |a: &str| uo_calc::a1::a1_to_area(JsString::from_str_js(a).as_js(), SheetIx(i as u32));
         let mut arrays: Vec<(uo_calc::Area, String)> = Vec::new();
@@ -700,7 +703,12 @@ pub fn recalculated(bytes: &[u8], office: &str, out: &mut Outcome) -> Result<(),
     let clock = Clock { now_serial: 46_000.0 };
     apply_open_recalc(engine, store, &plan, clock, &mut RandomSource::seeded(1)).map_err(|e| format!("{e:?}"))?;
     let mut off = 0.0;
-    for (c, was) in cells.iter().zip(was) {
+    for (c, mut was) in cells.iter().zip(was) {
+        // a circular reference with iteration goes on from the stored value
+        let sheet = names.get(c.0.0 as usize).map_or("", String::as_str);
+        if let Some(v) = crate::sheet::values::after_full_calculation(case, &format!("{sheet}!{}", c.3)) {
+            was = format!("n:{v}");
+        }
         let now = shown(&mut book, c.0, c.1, c.2)?;
         if !near(&was, &now) {
             off += super::dump::apart(was.strip_prefix("n:").unwrap_or(&was), now.strip_prefix("n:").unwrap_or(&now));

@@ -87,16 +87,12 @@ the line and the `@ why`.
 The times are frames of the export (33 ms). `painter:` is what the canvas painter does (`uo-wasm/js/slides-transition.ts`,
 `slides-reveal.ts`), measured by `core/tests/playback/painter.test.mjs`; the rest is the engine.
 
-- probes/bg-probe: slide 2 lasts 2 frames less and slide 7 about 2 more than the same slides next to them, a hiccup of that film. Before the
-  frame of the first slide was right the two errors hid each other, so this one grew (3 to 4 frames).
-- decks/pb-enfase, pb-midia, showcase_animado: one frame less in all: a slide with repeated or turned effects of emphasis ends
-  one frame later in PowerPoint (slides 3 and 4 of pb-enfase).
-- decks/pb-entrada, pb-saida-2: slide 5 of pb-entrada: the first effect is seen 0.5 s late (the film stops for that time); on slides 6
-  and 8 the record takes another shape of a like colour for the letters that come in.
-- decks/pb-trajetorias, pb-trajetorias-2, pb-saida-2: what is left is of the record: the box of the film joins two shapes of a like colour.
-- decks/pb-texto-2 (slide 7): PowerPoint shows all the text from the start; ours brings it in by paragraphs.
-- ppt/pb-midia-2 (slide 7): PowerPoint does not play the linked film of a `.ppt`.
-- decks/showcase_animado: effects of a hand-made main sequence begin up to 12 frames apart from PowerPoint's.
+- decks/pb-texto, ppt/pb-texto: three frames in which the part of the text that is seen is 0.13 off (0.12 is the tolerance of the
+  estimate). A paragraph that flies in starts 6 to 35 pt lower in PowerPoint, which gives `#ppt_h` of a text a margin that depends on the font
+  (measured in four fonts and sizes, `uo-pptx.md`; the measure of the font was not found).
+- ppt/pb-midia-2 (slide 7): PowerPoint does not play the linked film of a `.ppt`, also with the film in its place; the engine does.
+- The live show waits for a click before a step with a time of its own; the export of the same slide does not (`probes/delays`). What the
+  live show does was not measured.
 - painter: the transitions that take the picture to pieces (honeycomb, shred, vortex, fracture, checkerboard) have pieces of the size and the
   course of PowerPoint's, not the same pieces; origami and airplane are the outline of the folded paper, wind, curtains, drape and the page
   curls a sheet without the light of PowerPoint's. The ones of the content (rotate, orbit, window, fly through, ferris wheel, conveyor,
@@ -124,7 +120,6 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 - sheet/cells/cell-rich: the last line of a wrapped rich text in a smaller font is 0.7 pt too low.
 - sheet/cells/cell-turned-auto, -80: the automatic height of a row of turned text is up to 3 px off, since Excel measures it
   without whole-pixel widths. cell-turned-wrap: Excel breaks a wrapped turned text into lines; ours stays on one.
-- The circular references of files/xls/b-book and sheet/values/b-book move on at every calculation.
 
 ## Formulas (`calc/`)
 
@@ -139,15 +134,14 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 
 ## Other formats and saving (`files/`)
 
-- files/xls/biff5-gaps: the fill of A3 has the index 47 of the workbook's own palette (E3E3E3) and is C0C0C0 in Excel; the font
-  with the same index is E3E3E3 there too.
-- files/xls/xls1-0073: a cell that adds 1 to itself keeps the empty text the file has in Excel; the engine calculates 0.
-- files/ppt/lo-stress-shapes: PowerPoint reads four shapes (a trapezoid, a heart, a donut and a block arc of LibreOffice) as custom
-  geometry; the engine names the preset, which draws the same.
+- files/ppt/lo-stress-shapes: PowerPoint reads a trapezoid, a heart, a donut and a block arc without the data of newer versions as custom
+  geometry; the engine names the preset, which keeps the handles for editing. Every type from 1 to 202 was asked: the ones it turns
+  into custom geometry are 8, 19, 23, 57, 74, 76, 83, 89, 90, 91, 93, 95, 99, 100, 101 and 182. Whether each outline is the same was not compared.
 - Saving a document with tracked changes as `.odt` writes the final text, without the changes (`text:tracked-changes` is read, not
   written).
 - `.odt` of word/numbering2/ovr-after-virtual: a number that overrides the start of an upper level starts the list again.
 - files/revisions/size-font: the record has the size set by a macro (`Font.Size`), which writes `w:sz` alone. The commands of
-  Word's ribbon write `w:sz` and `w:szCs` (measured with Grow Font), and so does the engine.
+  Word's ribbon write `w:sz` and `w:szCs`, and so does the engine: files/edits/font-change has Word's answer to Grow Font. With changes
+  tracked Grow Font leaves another value in `w:szCs` (28 beside 32), so the size box itself, which no macro reaches, was not asked.
 - Deleting a selection from the middle of a paragraph to the middle of the next one: with another format in each, Word leaves two
   paragraphs when nothing is tracked (measured); the engine joins them, with the format of the last.

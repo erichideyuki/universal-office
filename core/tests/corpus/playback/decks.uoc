@@ -22,7 +22,6 @@ moves 66-141
 === pb-config
 @ ext pptx
 @ file slides/samples/playback/pb-config.pptx
-@ why measure: the frame before a push already differs
 --- !office
 clock 33
 frames 127
@@ -40,7 +39,7 @@ at 22 000000ZZYrrqqqpqqpqqpqqpqqpqqpqqppppqqpqqpwwvwwv000000ZZYwwvwwvwwvwwvwwvww
 at 27 aaZqqpqqpqqpqqprrqqqpqqpqqpqqpqqpqqpwwvwwvwwvwwvaaZwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvaaZwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvaaZwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvaaZwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvaaZwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvaaZwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvaaZwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvaaZwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwv
 fx Fade 3 0.5 0 1 -
 fx Fly 3 0.5 0 1 -
-moves 31-63
+moves 33-63
 track 0 31 C0392B F4F4F0 entr:fade/500
 part 0049DHKPTXafjnquy*17;
 box 32 -
@@ -55,7 +54,7 @@ box 56 540 318 816 519
 box 60 540 216 816 420
 slide 2
 enter PushLeft 1 advance 1
-seen 63 94 30
+seen 65 94 30
 paint push 30
 from wwvuutvvuwwvwwvwwvwwuvvuwwvwwvwwvvvuwwvwwvvvuvvuwwvvvuvvuwwvvvuwwvvvtvvuwwvwwvwwvwwvwwvwwvwwvwwvwwvppommlkkjkkjjjjllkjjjmmlllkmmlkkkkkjjjjllkkkjllkjjillkkkjkkjkkjllkssrwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvqdboSPoSPoSPoSPoSPoSPoSPpVTvutwwvwwvwwvwwvckpPdmPdmPdmPdmPdmPdmPdmTgnuvuwwvwwvwwvwwvwwvwwvwwvwwvkEAjDAjDAjDAjDAjDAjDAjDAjDAsigwwvwwvwwvwwvAVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UihnrwwvwwvwwvwwvwwvwwvwwvwwvjDAjDAjDAjDAjDAjDAjDAjDAjDAshfwwvwwvwwvwwv9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UignrwwvwwvwwvwwvwwvwwvwwvwwvjDAjDAjDAlIFmLJmLIjDAjDAjDAshfwwvwwvwwvwwv9Ui9Ui9UiAViJalDXj9Ui9Ui9UignrwwvwwvwwvwwvwwvwwvwwvwwvjDAjDAjDAjDAjDAjDAjDAjDAjDAshfwwvwwvwwvwwv9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UignrwwvwwvwwvwwvwwvwwvwwvwwvjDAjDAjDAjDAjDAjDAjDAjDAjDAshfwwvwwvwwvwwv9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UignrwwvwwvwwvwwvwwvwwvwwvwwvmPMjDAjDAjDAjDAjDAjDAjDAkHDuqowwvwwvwwvwwvMcl9Ui9Ui9Ui9Ui9Ui9Ui9UiDXjpstwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwv
 to wwvuutvvtwwvwwvvvuwwvuutvvuwwvwwvwwvwwvvvuwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvppollkiihllkjjjnnmjjjmmljjijjjllkmmlssrwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwv
@@ -67,7 +66,7 @@ at 18 qqpwwvwwvwwvwwvvvuqqpppoqqpqqpqqprrqwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvww
 at 22 wwvwwvwwvqqpppoqqpqqpqqpqqpwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvtuuwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvtuuwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvuvuwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwv
 at 27 wwvqqpppoqqpqqpqqpqqpwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwv
 fx Zoom 3 0.5 0 1 -
-moves 95-112
+moves 97-112
 track 0 95 27AE60 F4F4F0 entr/500
 part 00012479DHMQWbjpyz*15;
 box 96 -
@@ -79,7 +78,6 @@ box 112 342 159 621 360
 === pb-enfase
 @ ext pptx
 @ file slides/samples/playback/pb-enfase.pptx
-@ why engine: repeated and turned effects of emphasis end one frame early
 --- !office
 clock 33
 frames 1129
@@ -92,12 +90,12 @@ fx Transparency 3 - 0 1 -
 fx ChangeFillColor 3 2 0 1 -
 fx ChangeLineColor 3 2 0 1 -
 fx ChangeFontColor 3 2 0 1 -
-moves 16-143 146-155 158-158 161-163 166-167 170-181 185-193 198-199 210-211 240-241 270-271 274-274 300-301
+moves 18-143 146-149 153-153 158-158 161-163 166-167 170-178 185-193 198-199
 track 0 16 C0392B F4F4F0 emph/2000
 part yyz*304;
 box 17 30 99 306 270
 box 21 27 96 312 273
-box 25 27 96 315 273
+box 25 24 93 321 276
 box 29 18 90 324 279
 box 33 12 87 327 282
 box 37 6 84 330 285
@@ -113,23 +111,23 @@ box 73 0 60 372 309
 box 77 0 57 375 312
 box 81 27 96 315 273
 track 1 16 2980B9 F4F4F0 emph/2000
-part y*63;xwwvvuutts*4;rrs*4;ttuuuvvwwxyxwwvvuuutts*9;ttuuuvvwwxy*184;
+part y*66;xxxwwv*4;u*5;v*4;wwxxy*9;xxwwv*4;u*5;v*4;wwxxy*188;
 box 17 342 99 618 270
-box 81 336 63 624 306
+box 81 330 63 630 306
 box 85 336 36 624 306
 box 89 360 30 600 306
 box 93 396 42 567 306
 box 97 354 30 606 306
-box 101 336 39 624 306
-box 105 336 69 624 303
-box 109 336 87 624 282
-box 113 336 51 624 306
+box 101 330 39 630 306
+box 105 330 69 630 303
+box 109 336 87 627 282
+box 113 330 51 630 306
 box 117 342 33 618 306
 box 121 375 33 588 306
 box 125 378 33 585 306
 box 129 342 30 621 306
-box 133 336 48 624 306
-box 137 336 84 624 285
+box 133 330 48 630 306
+box 137 336 84 627 285
 box 141 342 99 618 270
 track 2 16 27AE60 F4F4F0 emph:image
 part y*123;V*183;
@@ -145,8 +143,9 @@ box 17 30 315 306 486
 tone 143 9345A2
 tone 146 98489B
 tone 150 9E4A93
+box 150 51 321 291 486
 tone 153 A14D8B
-box 153 78 396 240 405
+box 153 114 396 240 405
 box 157 -
 tone 158 A95182
 tone 163 B05477
@@ -180,19 +179,16 @@ fx ChangeFont 3 - 0 1 -
 fx BoldFlash 3 2 0 1 -
 fx Blast 3 2 0 1 -
 fx BoldReveal 3 - 0 1 -
-moves 346-346 353-353 359-360 366-366 373-373 380-380 387-390 393-393 400-400 419-420 430-430 436-436 449-450 461-473 479-480 509-510 519-519
+moves 346-346 353-353 360-360 366-366 373-373 380-380 387-387 393-393 400-400 430-430 436-436 461-473 519-519
 track 0 338 2C3E50 F4F4F0 emph/2000
 part z*35;y*159;
 tone 338 2A3C4C
 box 339 30 99 312 270
 track 1 338 D35400 F4F4F0 emph
-part y*163;z*31;
+part y*194;
 tone 338 D05200
 box 339 342 99 618 270
-box 471 342 99 618 300
 box 475 342 99 618 273
-box 499 315 99 618 309
-box 503 312 99 648 384
 track 2 338 7F8C8D F4F4F0 emph
 part z*194;
 tone 338 7C8B8B
@@ -202,16 +198,17 @@ part z*194;
 tone 338 31465B
 box 339 30 315 312 486
 track 4 338 E74C3C F4F4F0 emph/2000
-part y*123;rhYPF6ETiz*44;2210*15;
+part y*123;rhYPF6EUkz*44;2210*15;
 box 339 342 315 618 486
 box 463 342 351 618 450
 box 467 336 381 624 420
-box 468 336 360 624 441
-box 469 324 339 624 462
+box 468 330 360 630 441
+box 469 330 339 630 462
 box 470 324 318 636 480
 box 471 318 297 642 501
 box 475 312 270 648 528
-box 514 312 270 642 522
+box 514 318 270 528 420
+box 515 318 276 528 420
 box 519 -
 track 5 338 1ABC9C F4F4F0 emph
 part y*194;
@@ -227,27 +224,25 @@ fx ColorBlend 3 0.5 0 1 -
 fx ColorWave 3 1 0 1 -
 fx ComplementaryColor 3 0.5 0 1 -
 fx ComplementaryColor2 3 0.5 0 1 -
-moves 549-549 565-570 598-599 621-636 658-659 666-666 670-670 673-673 676-676 679-679 682-682 685-685 688-691 718-751
+moves 549-549 565-570 621-636 666-666 670-670 673-673 676-676 679-679 682-682 685-685 688-688 691-691 721-751
 track 0 548 C0392B F4F4F0 emph/1200
-part y0*203;
+part y0*204;
 tone 548 BE3728
 tone 549 E66F2F
 box 549 -
 track 1 548 2980B9 F4F4F0 emph/1160
-part y*204;
+part y*205;
 tone 548 267FB7
 box 549 342 99 618 270
 track 2 548 27AE60 F4F4F0 emph/500
-part y*74;x0*129;
+part y*74;x0*130;
 tone 548 28AC5F
 box 549 654 99 930 270
-box 621 648 99 930 270
 tone 622 37A658
 tone 623 43A054
-box 623 648 126 816 243
+box 623 -
 tone 624 519D54
 tone 625 5E9854
-box 625 -
 tone 626 6B964F
 tone 627 779149
 tone 628 848D46
@@ -260,13 +255,13 @@ tone 634 D17537
 tone 635 DE7131
 tone 636 E66F31
 track 3 548 8E44AD F4F4F0 emph/2800
-part y*88;0*116;
+part y*88;0*117;
 tone 548 8B42A9
 box 549 30 315 306 486
 tone 636 E66F2F
 box 636 -
 track 4 548 F39C12 F4F4F0 emph/500
-part y*173;x10*29;
+part y*173;x10*30;
 tone 548 F09A11
 box 549 342 315 618 486
 tone 721 F0A90F
@@ -289,7 +284,7 @@ tone 734 0FF269
 tone 735 0FF086
 tone 736 0FF299
 track 5 548 16A085 F4F4F0 emph/500
-part y*189;0*15;
+part y*189;0*16;
 tone 548 139F83
 box 549 654 315 930 486
 tone 736 139E8D
@@ -313,35 +308,35 @@ tone 751 9D8314
 slide 4
 enter FadeSmoothly 0.5 advance 1
 start 753.1 15
-way fade 15 | 2:0.01 4:0.09 6:0.24 8:0.44 9:0.55 11:0.74 14:0.95
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
 fx ContrastingColor 3 0.5 0 1 -
 fx Darken 3 0.5 0 1 -
 fx Desaturate 3 0.5 0 1 -
 fx FlashBulb 3 0.5 0 1 -
 fx Flicker 3 0.5 0 1 w
 fx GrowWithColor 3 0.5 0 1 -
-moves 768-768 771-802 807-808 816-891
-track 0 768 2C3E50 F4F4F0 emph/500
-part z*8;40*116;
-tone 768 293C4F
-box 769 30 99 312 270
+moves 771-780 783-802 816-891
+track 0 769 2C3E50 F4F4F0 emph/500
+part z*7;40*117;
+tone 769 293C4F
+box 770 30 99 312 270
 tone 771 2A344C
 tone 772 292D4F
 tone 774 342A4F
 tone 775 3B294D
-box 776 30 99 309 270
+box 776 42 99 309 240
 tone 777 4B2A4F
-box 777 108 180 240 189
+box 778 204 180 213 189
 tone 779 4B2C42
 tone 780 4D293B
-box 781 -
 tone 782 4D2A2E
+box 782 -
 tone 784 4F342A
 tone 785 4D3C2A
-track 1 768 D35400 F4F4F0 emph/500
-part y*21;0*104;
-tone 768 D05200
-box 769 342 99 618 270
+track 1 769 D35400 F4F4F0 emph/500
+part y*20;0*105;
+tone 769 D05200
+box 770 342 99 618 270
 tone 786 C95000
 tone 787 C04B00
 tone 788 B54900
@@ -351,66 +346,66 @@ tone 790 A44202
 tone 791 9B3F02
 tone 792 933B02
 tone 793 893802
-box 793 -
 tone 794 7F3602
+box 794 -
 tone 795 773104
 tone 796 6E2E03
 tone 797 672A02
 tone 798 5F2704
 tone 799 562502
 tone 800 4D2002
-track 2 768 7F8C8D F4F4F0 emph/500
+track 2 769 7F8C8D F4F4F0 emph/500
 part z*125;
-tone 768 7C8B8A
-box 769 648 99 930 270
+tone 769 7C8B8A
+box 770 648 99 930 270
 tone 802 848484
-track 3 768 34495E F4F4F0 emph:fade/500
-part z*48;ulcXXY*5;XXakuz*62;
-tone 768 31465B
-box 769 30 315 312 486
+track 3 769 34495E F4F4F0 emph:fade/500
+part z*47;ulcXXY*5;XXakuz*63;
+tone 769 31465B
+box 770 30 315 312 486
 tone 816 43566B
 tone 817 647381
-box 817 27 312 312 486
 tone 818 818F99
+box 818 27 312 312 489
 tone 819 919BA5
-box 821 27 312 315 489
+box 822 27 312 315 489
 tone 828 84929D
 tone 829 647683
-box 829 27 312 312 486
 tone 830 46596C
+box 830 27 315 312 486
 tone 831 31465B
-box 833 30 315 312 486
-track 4 768 E74C3C F4F4F0 emph/500
-part y*63;vneWNF704BKTcksy*47;
-box 769 342 315 618 486
-box 837 -
-box 841 339 315 621 486
-box 845 342 315 618 486
-track 5 768 1ABC9C F4F4F0 emph/1550
-part y*79;w10*44;
-box 769 654 315 930 486
-box 848 648 342 846 456
-box 849 648 339 846 459
-box 853 -
+box 834 30 315 312 486
+track 4 769 E74C3C F4F4F0 emph/500
+part y*62;vneWNF704BKTcksy*48;
+box 770 342 315 618 486
+box 834 342 315 621 486
+box 838 -
+box 842 339 315 621 486
+box 846 342 315 618 486
+track 5 769 1ABC9C F4F4F0 emph/1550
+part y*78;w10*45;
+box 770 654 315 930 486
+box 848 648 342 789 456
+box 850 -
 slide 5
 enter FadeSmoothly 0.5 advance 1
 start 894.1 15
-way fade 15 | 2:0.01 4:0.10 6:0.25 8:0.44 9:0.55 11:0.75 14:0.95
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
 fx Lighten 3 0.5 0 1 -
 fx StyleEmphasis 3 0.5 0 1 -
 fx Teeter 3 1 0 1 -
 fx VerticalGrow 3 3 0 1 w
 fx Wave 3 0.5 0 1 -
 fx FlashOnce 3 1 0 1 -
-moves 909-909 912-927 942-945 948-972 975-995 1016-1017 1040-1060 1063-1098 1106-1107
-track 0 909 C0392B F4F4F0 emph/500
-part yyyzyxvtrpnljifdbZ*202;
-tone 909 BE3728
-box 910 30 99 306 270
+moves 912-927 942-945 948-972 975-995 1040-1060 1063-1098 1128-1128
+track 0 910 C0392B F4F4F0 emph/500
+part yyzyxvtrpnljifdbZ*203;
+tone 910 BE3728
+box 911 30 99 306 270
 tone 912 C63829
 tone 913 CD3A2C
-box 914 30 99 309 270
 tone 915 D34433
+box 915 30 99 309 270
 tone 916 D7493A
 tone 918 DB5445
 tone 919 DD5A4C
@@ -420,52 +415,49 @@ tone 923 E57366
 tone 924 E6776D
 tone 925 E87E73
 tone 926 EB857B
-track 1 909 2980B9 F4F4F0 emph/500
-part y*18;x*15;y*124;x*4;yx*4;y*53;
-tone 909 267FB7
-box 910 342 99 618 270
-track 2 909 27AE60 F4F4F0 emph/1000
-part y*34;z*7;yyz*4;yyyzzzyyz*5;y*159;
-box 910 654 99 930 270
-box 926 648 99 930 270
-box 930 654 99 930 270
-box 942 648 99 933 273
-box 946 648 96 933 273
-box 950 648 99 930 273
-box 954 648 96 933 273
-box 962 648 99 930 273
-box 966 648 96 933 273
-box 970 648 99 933 273
-box 974 648 99 930 270
-box 990 654 99 930 270
-box 1046 648 99 930 270
-box 1050 654 99 930 270
-box 1106 648 99 930 270
-box 1110 654 99 930 270
-track 3 909 8E44AD F4F4F0 emph/3000
-part y*67;z*7;y0*68;z*7;y*69;
-box 910 30 315 306 486
-box 978 30 312 306 489
-box 984 -
-box 1052 30 312 306 489
-box 1058 30 312 306 486
-box 1062 30 315 306 486
-track 4 909 F39C12 F4F4F0 emph/1150
-part y*155;xwvuuvvvuuuwxy*51;
-box 910 342 315 618 486
-box 1066 336 279 624 510
-box 1070 342 279 618 450
-box 1074 336 279 624 510
-box 1078 342 315 618 486
-track 5 909 16A085 F4F4F0 entr/1000
-part 0*189;y*30;
-box 910 -
+track 1 910 2980B9 F4F4F0 emph/500
+part y*17;x*15;y*124;x*4;yx*4;y*54;
+tone 910 267FB7
+box 911 342 99 618 270
+track 2 910 27AE60 F4F4F0 emph/1000
+part y*33;z*7;yyz*4;yyyzzzyyz*5;y*160;
+box 911 654 99 930 270
+box 943 648 96 933 273
+box 947 648 96 933 276
+box 951 648 99 933 273
+box 955 648 96 933 273
+box 963 654 99 930 273
+box 967 648 96 933 273
+box 971 654 99 930 273
+box 975 648 99 930 270
+box 987 654 99 930 270
+track 3 910 8E44AD F4F4F0 emph/3000
+part y*66;z*8;10*66;1z*7;y*70;
+box 911 30 315 306 486
+box 979 30 312 306 489
+box 983 30 309 306 492
+box 984 54 306 288 495
+box 987 -
+box 1052 30 309 306 492
+box 1055 30 312 306 489
+box 1059 30 315 306 486
+track 4 910 F39C12 F4F4F0 emph/1150
+part y*156;xwwxxxwwxy*54;
+box 911 342 315 618 486
+box 1063 336 309 624 492
+box 1067 330 279 630 495
+box 1071 336 279 627 459
+box 1075 330 279 630 510
+box 1079 342 315 618 486
+track 5 910 16A085 F4F4F0 entr/1000
+part 0*188;y*30;0
+box 911 -
 box 1098 654 315 930 486
+box 1128 -
 
 === pb-entrada
 @ ext pptx
 @ file slides/samples/playback/pb-entrada.pptx
-@ why engine: the first effect of slide 5 is half a second late in the film; on slides 6 and 8 the record takes another shape of a like colour for the letters
 --- !office
 clock 33
 frames 2657
@@ -480,9 +472,8 @@ fx Split 3 0.5 0 1 -
 fx Wipe 3 0.5 0 1 -
 moves 17-108
 track 0 16 C0392B F4F4F0 entr/1
-part 000y*35;xxxy*53;
-box 17 -
-box 19 30 99 306 270
+part 0y*37;xxxy*53;
+box 17 30 99 306 270
 track 1 16 2980B9 F4F4F0 entr:fade/500
 part 0009DHKPTWafimqvy*17;xwUahotwy*53;
 box 17 -
@@ -493,15 +484,15 @@ track 2 16 27AE60 F4F4F0 entr/500
 part 0*17;9JTeoy*72;
 box 17 -
 box 33 654 513 930 540
-box 37 648 399 930 540
-box 41 648 282 930 453
-box 45 648 165 930 339
+box 37 654 399 930 540
+box 41 654 282 930 453
+box 45 654 165 930 339
 box 49 648 99 930 270
 box 61 654 99 930 270
 track 3 16 8E44AD F4F4F0 entr:fade/1000
 part 0*33;369EKQWchknqrtvwwxwwv*5;wy*35;
 box 17 -
-box 49 387 72 573 369
+box 49 387 270 567 369
 box 53 216 207 498 456
 box 57 96 243 405 504
 box 61 30 315 324 528
@@ -516,8 +507,6 @@ box 81 342 315 618 486
 track 5 16 16A085 F4F4F0 entr:wipe(down)/500!
 part 0*78;26AFKOTXcglpuxyy
 box 17 -
-box 45 675 336 903 339
-box 49 -
 box 97 648 432 930 486
 box 101 651 381 930 486
 box 105 654 330 930 486
@@ -532,11 +521,11 @@ fx RandomBars 3 0.5 0 1 -
 fx GrowAndTurn 3 1 0 1 -
 fx Zoom 3 0.5 0 1 -
 fx Swivel 3 5 0 1 -
-moves 131-460
+moves 132-460
 track 0 126 2C3E50 F4F4F0 entr:circle(in)/2000!
-part 0*5;10001112345679BDFHKMORTVXZbdegijlmnpqrstuvvwxxyyyz*282;
+part 0*9;1112345679BDFHKMORTVXZbdegijlmnpqrstuvvwxxyyyz*282;
 box 127 -
-box 131 30 99 309 270
+box 135 30 99 309 270
 box 139 30 99 312 270
 track 1 126 D35400 F4F4F0 entr:wheel(1)/2000!
 part 0*65;112345689ABDEFFGHIKLMNPQRSTUVWXYabcdfghijklmnoprstuvwxxy*216;
@@ -571,7 +560,7 @@ box 127 -
 box 295 468 393 492 408
 box 299 432 369 531 432
 box 303 396 348 564 453
-box 307 354 324 606 477
+box 307 360 324 600 477
 box 311 342 315 618 486
 track 5 126 1ABC9C F4F4F0 entr/5000
 part 0*184;469CGIMPRUXZcehilmpqrtuvwxxy*5;xxwvutrqpnljhfcZYURPMJHDA741147AEHKMQSVYadfhkmnprstuvwxy*6;xxwvutrqomlihecZWUROLIFC9630269CEILORUWZcegikmoprtuvwxxy*4;
@@ -624,7 +613,7 @@ fx Box 3 2 0 1 -
 fx Checkerboard 3 0.5 0 1 -
 fx Crawl 3 5 0 1 -
 fx Diamond 3 2 0 1 -
-moves 480-613 616-782 787-841
+moves 480-538 541-613 616-782 787-841
 track 0 478 C0392B F4F4F0 entr:wipe(down)/2000
 part 00013579CFIKNPSVYeiklfhkorsttuvvwwxxy*4;zuvwxy*6;wxyyyxxy*308;
 box 479 -
@@ -662,7 +651,6 @@ box 623 30 315 306 486
 track 4 478 F39C12 F4F4F0 entr/5000
 part 0*154;11223344556677899AABBCCDDEEFFGGHIIJJKKLLMMNNOPPQQRRSSTTUUVVVWWXYYZZaabbccddeeffghhiijjkkllmmnooppqqrrssttuuvwwxxy*100;
 box 479 -
-box 631 366 537 597 540
 box 635 354 531 606 540
 box 639 348 525 612 540
 box 643 342 519 618 540
@@ -720,7 +708,7 @@ fx Peek 3 0.5 0 1 -
 fx Plus 3 2 0 1 -
 fx Spiral 3 1 0 1 -
 fx Stretch 3 0.5 0 1 -
-moves 862-877 907-922 927-982 985-1028
+moves 862-877 907-922 928-982 985-1028
 track 0 860 2C3E50 F4F4F0 entr:dissolve/500!
 part 000126CJRZhotxyz*112;yxwxz*38;
 box 861 -
@@ -753,10 +741,10 @@ part 0*126;112345679BCEGILNQSVYbfilptxy*16;
 box 861 -
 box 985 0 366 6 381
 box 989 198 192 258 228
-box 993 492 177 597 240
-box 997 648 276 786 360
-box 1001 588 378 762 486
-box 1005 432 402 648 534
+box 993 498 177 597 240
+box 997 648 276 780 360
+box 1001 594 378 762 486
+box 1005 438 402 642 534
 box 1009 336 357 582 510
 box 1013 342 315 618 486
 track 5 860 1ABC9C F4F4F0 entr/500
@@ -776,14 +764,18 @@ fx Boomerang 3 1 0 1 -
 fx ColorReveal 3 0.08 0 1 -
 fx Credits 3 15 0 1 -
 fx EaseIn 3 1 0 1 -
-moves 1075-1122 1125-1167 1196-1197 1226-1227 1256-1257 1286-1287 1301-1600 1616-1617 1623-1653
+moves 1047-1122 1125-1167 1301-1600 1623-1653
 track 0 1045 C0392B F4F4F0 entr:strips(downLeft)/500!
-part 0*30;y*579;
+part 000147CIQXflquxy*594;
 box 1046 -
-box 1075 30 99 306 270
+box 1050 153 99 309 195
+box 1054 30 99 306 270
 track 1 1045 2980B9 F4F4F0 entr:wedge/2000!
-part 0*30;BCEFHIJLMNOPQRSTUVVWXYZabcefgijlmnpqrstuvwxxy*296;xwvuutsrrqponnmlkjihgfeedcbaaZYXWVVUTTSRQPONMLKKJIHGGFEDCBA98876544321001123455678AABCDEEFGHIIJKLMNOPQQRSTUUVWXYYZabccdefghijkklmnoopqrsstuvwwxy*96;
+part 0*19;1122345678ABCEFHIJLMNOPQRSTUVVWXYZabcefgijlmnpqrstuvwxxy*296;xwvuutsrrqponnmlkjihgfeedcbaaZYXWVVUTTSRQPONMLKKJIHGGFEDCBA98876544321001123455678AABCDEEFGHIIJKLMNOPQQRSTUUVWXYYZabccdefghijkklmnoopqrsstuvwwxy*96;
 box 1046 -
+box 1066 447 99 513 171
+box 1070 411 99 549 177
+box 1074 366 99 594 183
 box 1078 342 99 618 183
 box 1082 339 99 621 183
 box 1086 342 99 621 183
@@ -864,7 +856,7 @@ box 1155 30 315 306 486
 track 4 1045 F39C12 F4F4F0 entr/15000
 part 0*257;1234556789AABCDEFGGHIJKLMMNOPQRSSTUVVWXYZZabcdeffghijkllmnopqrsstuvwxxy*43;xy*4;xxyyyxxyyxxxyyxxxyyxxyyyxxyyyxxyyxxxyyxxxyyxxyyyxxyyyxxyyxxxyyxxxyxyyyxxyyxxxyyxxxyyxxyyyxxyyyxxyyxxxyyxxxyyxwwvutssrqpoonmlkjihgffedccbaZYYXWVUUTSRQQPONMLKKJIHGFFEDCBA998765433210*55;
 box 1046 -
-box 1302 354 534 606 540
+box 1302 360 534 606 540
 box 1306 348 525 612 540
 box 1310 342 516 618 540
 box 1314 342 507 618 540
@@ -938,8 +930,7 @@ box 1582 342 0 618 42
 box 1586 342 0 618 33
 box 1590 342 0 621 24
 box 1594 348 0 612 15
-box 1598 354 0 603 3
-box 1602 -
+box 1598 -
 track 5 1045 16A085 F4F4F0 entr:wipe(right)/1000
 part 0*579;12468BDFIKMORTVYacehjmoqtvxyyy
 box 1046 -
@@ -960,7 +951,7 @@ fx RiseUp 3 1 0 1 -
 fx Swish 3 1 0 1 s
 fx ThinLine 3 0.5 0 1 s
 fx Unfold 3 1 0 1 -
-moves 1672-1702 1705-1762 1765-1826 1830-1937 1940-1941 1944-2044
+moves 1672-1702 1707-1762 1765-1823 1830-1937 1940-1941 1944-2044
 track 0 1670 2C3E50 F4F4F0 entr/1000
 part 0037BFJMQUXbfjmquyzzwspon*4;oruyz*343;
 box 1671 -
@@ -1007,23 +998,24 @@ box 1787 648 84 930 255
 box 1791 648 87 930 261
 box 1795 648 99 930 270
 track 3 1670 34495E F4F4F0 entr/5000
-part 0*123;2236DPesz*143;yw*8;xxxuuyz*86;
+part 0*122;10125BOdqyz*142;w*9;xxxuuyz*86;
 box 1671 -
-box 1795 96 0 930 270
-box 1799 21 0 930 270
-box 1803 21 75 930 372
-box 1807 21 99 930 516
-box 1811 15 99 930 417
-box 1815 15 99 930 501
-box 1819 21 99 930 480
-box 1823 30 99 930 486
-box 1947 30 315 312 486
+box 1795 96 0 168 27
+box 1798 21 0 267 123
+box 1799 21 0 315 171
+box 1800 21 0 318 222
+box 1803 21 75 318 372
+box 1807 21 222 318 516
+box 1811 15 165 324 417
+box 1815 15 249 324 501
+box 1819 21 270 321 480
+box 1823 30 315 312 486
 track 4 1670 E74C3C F4F4F0 entr/500
 part 0*274;4445*7;69Vnxy*4;xqqqrrssttvvwwxxy*66;
 box 1671 -
 box 1947 0 396 486 405
 box 1951 0 396 570 405
-box 1955 204 393 762 408
+box 1955 204 393 756 408
 box 1956 234 375 729 426
 box 1957 270 354 693 447
 box 1959 342 315 618 486
@@ -1077,12 +1069,13 @@ track 2 2061 27AE60 F4F4F0 entr:fade/1000
 part 0*71;7Rky*10;xqkfbZZbdiotxy*117;x*7;yyy
 box 2062 -
 box 2133 648 267 930 438
-box 2138 654 267 930 438
+box 2134 654 267 930 438
 box 2146 720 255 960 429
 box 2150 798 195 960 366
 box 2154 756 123 960 297
 box 2158 672 99 951 273
-box 2162 648 99 930 270
+box 2162 654 99 930 270
+box 2166 648 99 930 270
 box 2186 654 99 930 270
 box 2214 648 99 930 270
 box 2218 654 99 930 270
@@ -1143,7 +1136,7 @@ fx Zip 3 2 0 1 -
 fx ArcUp 3 1 0 1 -
 fx FadedZoom 3 0.5 0 1 -
 fx Glide 3 0.5 0 1 s
-moves 2303-2370 2373-2409 2421-2469
+moves 2303-2370 2373-2409 2421-2454 2457-2469
 track 0 2301 2C3E50 F4F4F0 entr:fade/500
 part 000148ELTbjpuxyzzzyijlnpqsuvwxyz*25;yxwvuttssr*13;sssttuuvwwxyz*79;
 box 2302 -
@@ -1198,7 +1191,7 @@ box 2402 504 72 876 435
 box 2406 600 90 912 327
 box 2410 648 99 930 270
 track 3 2301 34495E F4F4F0 entr:fade/1000
-part 0*54;12468ABDEFFGH*10;GGGFFEDCBA976420*17;1*12;3BKSaipwxvutuuvwyz*32;
+part 0*54;12468ABDEFFGH*10;GGGFFEDCBA976420*16;10*12;3AJRZipwwuusttuvxz*32;
 box 2302 -
 box 2358 261 312 315 489
 box 2362 222 312 315 489
@@ -1210,13 +1203,11 @@ box 2382 219 312 315 489
 box 2386 246 312 315 489
 box 2390 288 312 315 489
 box 2394 -
-box 2410 648 117 930 270
-box 2422 165 117 930 540
-box 2426 192 120 930 540
-box 2430 120 120 930 513
-box 2434 45 120 930 489
-box 2438 30 120 930 486
-box 2442 30 315 312 486
+box 2422 165 501 609 540
+box 2426 192 387 564 540
+box 2430 120 321 435 513
+box 2434 45 312 330 489
+box 2438 30 315 312 486
 track 4 2301 E74C3C F4F4F0 entr:fade/500
 part 0*141;12358BGLSZjsy*7;wwxy*6;
 box 2302 -
@@ -1240,7 +1231,7 @@ fx Expand 3 1 0 1 -
 fx Flip 3 1 0 1 -
 fx Fold 3 0.5 0 1 s
 fx Shimmer 3 0.5 0 1 -
-moves 2488-2548 2561-2599 2602-2603 2608-2654
+moves 2488-2548 2561-2599 2608-2654
 track 0 2486 C0392B F4F4F0 entr:fade/1000
 part 0003578ABDFGIKMOQSUWYadfhjmortwy*140;
 box 2487 -
@@ -1268,10 +1259,9 @@ track 2 2486 27AE60 F4F4F0 entr:fade/500
 part 0*123;CLVgry*43;
 box 2487 -
 box 2611 561 351 960 456
-box 2615 648 99 930 270
-box 2619 654 99 930 270
+box 2615 654 99 930 270
 track 3 2486 8E44AD F4F4F0 emph/1350
-part y*129;xvtrpomlmoqstvxy*27;
+part y*129;xvusqpnmoprtuwxy*27;
 box 2487 30 315 306 486
 box 2615 36 312 309 486
 box 2619 60 297 315 486
@@ -1285,28 +1275,28 @@ box 2631 30 315 306 486
 --- !office < pb-entrada
 @@ 2 1
 frames 384
-@@ 6 50
-@@ 58 1
+@@ 6 47
+@@ 55 1
 start 48.1 15
-@@ 60 88
-@@ 150 1
+@@ 57 88
+@@ 147 1
 start 96.1 15
-@@ 152 92
-@@ 246 1
+@@ 149 91
+@@ 242 1
 start 144.1 15
-@@ 248 52
-@@ 302 1
+@@ 244 52
+@@ 298 1
 start 192.1 15
-@@ 304 180
-@@ 486 90
+@@ 300 183
+@@ 485 91
 start 240.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.98
 @@ 578 1
 start 288.1 15
-@@ 580 87
-@@ 669 1
+@@ 580 88
+@@ 670 1
 start 336.1 15
-@@ 671 141
+@@ 672 138
 
 === pb-graficos-partes
 @ ext pptx
@@ -1336,7 +1326,7 @@ way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.82 14:0.99
 @+ 15 5
 @+ 26 4
 @+ 30 4
-moves 191-388
+moves 191-387
 slide 4
 enter FadeSmoothly 0.5 advance 1
 start 389.1 15
@@ -1379,7 +1369,6 @@ moves 938-1013
 === pb-midia
 @ ext pptx
 @ file slides/samples/playback/pb-midia.pptx
-@ why engine: a slide with the zoom and turn of a picture ends one frame early
 --- !office
 clock 33
 frames 640
@@ -1387,13 +1376,13 @@ slide 1
 enter FadeSmoothly 0.5 advance 5
 way fade 15 | 2:0.04 4:0.15 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
 fx MediaPlay 1 4 0 1 -
-moves 30-30 33-33 37-153 156-156
+moves 33-33 37-153 156-156
 slide 2
 enter FadeSmoothly 0.5 advance 3
 start 169.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
 fx MediaPlay 1 2 0 1 -
-moves 209-209
+moves\s
 slide 3
 enter FadeSmoothly 0.5 advance 3
 start 277.1 15
@@ -1403,7 +1392,7 @@ enter FadeSmoothly 0.5 advance 1
 start 384.9 15
 way fade 15 | 2:0.06 4:0.18 6:0.35 8:0.55 9:0.65 11:0.83 14:0.99
 fx Wipe 3 0.5 0 1 -
-moves 403-420
+moves 403-417
 slide 5
 enter FadeSmoothly 0.5 advance 1
 start 433.1 15
@@ -1421,14 +1410,13 @@ moves 499-589
 slide 7
 enter FadeSmoothly 0.5 advance 1
 start 591.1 15
-way fade 15 | 2:0.01 4:0.09 6:0.25 8:0.44 9:0.55 11:0.74 14:0.95
+way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
 fx GrowAndTurn 3 1 0 1 -
-moves 610-638
+moves 610-639
 
 === pb-midia-2
 @ ext pptx
 @ file slides/samples/playback/pb-midia-2.pptx
-@ why engine: a film stands still a few frames before its end in the export; the linked film of the .ppt is not played by PowerPoint
 --- !office
 clock 33
 frames 1690
@@ -1437,27 +1425,27 @@ enter FadeSmoothly 0.5 advance 4
 way fade 15 | 2:0.03 4:0.15 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
 fx MediaPlay 1 2 0 1 -
 film 16:29= 50:30+ 109:88=
-moves 30-31 48-108 120-121
+moves 30-30 48-108
 slide 2
 enter FadeSmoothly 0.5 advance 5
 start 139.0 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
 fx MediaPlay 1 4 0 1 -
 film 155:1= 182:? 183:1= 184:? 185:1= 186:? 187:1= 188:? 189:15= 190:? 193:19+ 273:? 274:99= 275:? 276:101= 277:? 278:1= 279:? 280:1= 281:? 282:1= 283:? 284:1=
-moves 172-172 176-294 299-299
+moves 172-172 176-294
 slide 3
 enter FadeSmoothly 0.5 advance 9
 start 308.0 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.99
 fx MediaPlay 1 4 0 1 -
 film 324:1= 405:2+ 502:98+ 525:120=
-moves 329-329 358-359 388-389 401-401 405-524 538-538 568-568
+moves 401-401 405-524
 slide 4
 enter FadeSmoothly 0.5 advance 6
 start 598.0 15
 @+ 12 2
 film 614:1= 650:2+ 661:12= 662:14+ 747:98+ 768:1=
-moves 627-628 646-646 650-769 777-778
+moves 646-646 650-769
 slide 5
 enter FadeSmoothly 0.5 advance 7
 start 797.1 15
@@ -1471,9 +1459,9 @@ start 1027.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.55 9:0.65 11:0.83 14:0.98
 fx MediaPlay 1 4 0 1 -
 film 1043:1= 1064:2+ 1161:98+ 1182:118=
-moves 1045-1046 1060-1060 1064-1181 1195-1195
+moves 1060-1060 1064-1181 1195-1195
 track 1 1043 DC1E1E 141418 entr:fade/500
-part 0*80;7CFJMRVZchkosw*60;
+part 0*80;7CFJNRVZchkosw*60;
 box 1044 -
 box 1124 822 441 939 519
 box 1128 819 441 939 519
@@ -1483,7 +1471,7 @@ enter FadeSmoothly 0.5 advance 5
 start 1196.0 15
 @+ 26 2
 film 1212:1= 1233:2+ 1245:13= 1246:15+ 1330:98+ 1351:118=
-moves 1224-1225 1229-1230 1233-1350
+moves 1229-1230 1233-1350
 slide 8
 enter FadeSmoothly 0.5 advance 5
 start 1365.0 15
@@ -1504,7 +1492,6 @@ way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
 === pb-saida
 @ ext pptx
 @ file slides/samples/playback/pb-saida.pptx
-@ why measure: the last sliver of a shape that leaves the slide
 --- !office
 clock 33
 frames 1685
@@ -1517,7 +1504,7 @@ fx Fly 3 0.5 0 1 x
 fx Float 3 1 0 1 x
 fx Split 3 0.5 0 1 x
 fx Wipe 3 0.5 0 1 x
-moves 16-108
+moves 17-108
 track 0 16 C0392B F4F4F0 exit/1
 part y0*93;
 box 17 -
@@ -1529,10 +1516,10 @@ box 33 -
 track 2 16 27AE60 F4F4F0 exit/500
 part y*18;vlbRG64FKJJKD30*62;
 box 17 648 99 930 270
-box 33 648 123 930 297
-box 37 654 240 930 333
-box 41 648 468 930 528
-box 45 648 480 930 540
+box 33 654 123 930 297
+box 37 654 240 930 330
+box 41 654 468 930 528
+box 45 654 480 930 540
 box 49 -
 track 3 16 8E44AD F4F4F0 exit:fade/1000
 part y*34;xwvuuuvw*5;vtrplgcXURMIEB80*33;
@@ -1569,7 +1556,7 @@ fx RandomBars 3 0.5 0 1 x
 fx GrowAndTurn 3 1 0 1 x
 fx Zoom 3 0.5 0 1 x
 fx Swivel 3 5 0 1 x
-moves 126-126 132-461
+moves 132-461
 track 0 126 2C3E50 F4F4F0 exit:circle(in)/2000!
 part z*10;yyxwvutsqomkigdbZXUSQONLJIGFDCA98765443221*4;0*281;
 box 127 30 99 312 270
@@ -1615,9 +1602,9 @@ box 291 -
 track 4 126 E74C3C F4F4F0 exit/500
 part y*168;z*15;0*153;
 box 127 342 315 618 486
-box 295 300 291 654 510
+box 295 306 291 654 510
 box 299 192 225 768 540
-box 303 78 156 882 540
+box 303 84 156 879 540
 box 307 0 90 960 540
 box 309 -
 track 5 126 1ABC9C F4F4F0 exit/5000
@@ -1671,7 +1658,7 @@ fx Box 3 2 0 1 x
 fx Checkerboard 3 0.5 0 1 x
 fx Crawl 3 5 0 1 x
 fx Diamond 3 2 0 1 x
-moves 479-613 616-782 787-841
+moves 480-613 616-782 787-837 840-841
 track 0 478 C0392B F4F4F0 exit:wipe(down)/2000
 part y*5;wvtsrpnjfbYVROLFELOQQR*4;Q*5;PPPOOMHLLM*7;JL*4;KJC4210*304;
 box 479 30 99 306 270
@@ -1762,9 +1749,9 @@ box 755 342 498 618 540
 box 759 342 504 618 540
 box 763 342 510 618 540
 box 767 342 516 618 540
-box 771 342 522 618 540
+box 771 348 522 618 540
 box 775 345 528 615 540
-box 779 354 534 606 540
+box 779 360 534 606 540
 box 783 -
 track 5 478 16A085 F4F4F0 exit:diamond(in)/2000!
 part y*313;xxxwvutsrqpomljhfecZXVTRPNLJHFECB9876543221110*8;
@@ -1788,7 +1775,7 @@ fx Plus 3 2 0 1 x
 fx Spiral 3 1 0 1 x
 fx Strips 3 0.5 0 1 x
 fx Wedge 3 2 0 1 x
-moves 862-892 897-979 983-1058
+moves 862-892 899-979 983-1058
 track 0 860 2C3E50 F4F4F0 exit:dissolve/500!
 part z*4;xupiaSKD7310*185;
 box 861 30 99 312 270
@@ -1836,7 +1823,7 @@ box 1041 651 402 930 486
 box 1045 675 402 906 486
 box 1049 720 405 861 486
 box 1053 756 405 822 486
-box 1057 789 447 792 471
+box 1057 -
 slide 5
 enter FadeSmoothly 0.5 advance 1
 start 1060.1 15
@@ -1847,7 +1834,7 @@ fx FadedSwivel 3 2 0 1 x
 fx FadedZoom 3 0.5 0 1 x
 fx Expand 3 1 0 1 x
 fx Fold 3 0.5 0 1 xe
-moves 1077-1077 1107-1107 1136-1137 1166-1167 1191-1425 1429-1490 1496-1497 1526-1527 1532-1673
+moves 1077-1077 1191-1425 1429-1490 1532-1673
 track 0 1076 C0392B F4F4F0 exit/15000
 part y0*115;12334567899ABCDEEFGHIJKLLMNOPQQRSTUUVWXYYZabcdeefghijkklmnopqrrstuvwwxy*63;xwvuutsrqqponmlkkiihgfeddcbaZYXXWVUUTSRQQPONMLKJJIHGFEDDCBA98776543211011234567789ABCDDEFGHIJJK*12;J*23;K*9;J*5;IHGGFEDCBAA98765433210*196;
 box 1077 -
@@ -1900,10 +1887,10 @@ box 1373 30 261 306 327
 box 1377 30 270 306 327
 box 1381 30 282 306 327
 box 1385 30 291 306 327
-box 1389 30 300 306 327
+box 1389 36 300 306 324
 box 1393 51 309 297 315
 box 1397 51 483 297 492
-box 1401 30 471 306 501
+box 1401 36 477 306 501
 box 1405 30 471 306 510
 box 1409 30 471 306 519
 box 1413 30 471 306 528
@@ -1916,8 +1903,7 @@ box 1473 30 501 306 540
 box 1477 30 510 306 540
 box 1481 36 519 306 540
 box 1485 36 528 300 540
-box 1489 51 537 288 540
-box 1493 -
+box 1489 -
 track 1 1076 2980B9 F4F4F0 exit:fade/1000
 part y*457;wusqomkigecaYWVSQPMKJGFCB8640*124;
 box 1077 342 99 618 270
@@ -1933,7 +1919,7 @@ track 2 1076 27AE60 F4F4F0 exit:fade/2000
 part y*487;wtrmhcWPJC606CHMQUWZbbcbaYWTPMJFB741258ACDEEFEEDCAA876430*66;
 box 1077 648 99 930 270
 box 1109 654 99 930 270
-box 1565 660 99 918 270
+box 1565 666 99 918 270
 box 1569 705 99 873 270
 box 1573 771 99 807 270
 box 1577 735 99 843 270
@@ -1962,8 +1948,7 @@ track 4 1076 F39C12 F4F4F0 exit:fade/1000
 part y*563;wtqomjgedbYVUSQOMKIGFDBA8640*19;
 box 1077 342 315 618 486
 box 1641 348 315 612 486
-box 1645 348 315 606 486
-box 1649 354 315 606 486
+box 1645 354 315 606 486
 box 1653 360 315 600 486
 box 1657 366 315 594 486
 box 1661 372 315 588 486
@@ -1980,7 +1965,6 @@ box 1673 -
 === pb-saida-2
 @ ext pptx
 @ file slides/samples/playback/pb-saida-2.pptx
-@ why measure: in some frames the box of the film joins two shapes of a like colour
 --- !office
 clock 33
 frames 974
@@ -1993,7 +1977,7 @@ fx ColorReveal 3 0.08 0 1 x
 fx EaseIn 3 1 0 1 x
 fx LightSpeed 3 1 0 1 x
 fx Pinwheel 3 2 0 1 x
-moves 16-131 139-197
+moves 18-131 139-197
 track 0 16 C0392B F4F4F0 exit/500
 part yyuqmieaWSOKGC840*169;
 box 17 30 99 306 270
@@ -2035,9 +2019,9 @@ box 17 342 315 618 486
 box 57 342 315 624 486
 box 61 342 315 618 486
 box 109 354 315 636 486
-box 113 438 315 663 486
-box 117 540 315 954 486
-box 121 915 315 960 480
+box 113 444 315 663 486
+box 117 540 366 663 486
+box 121 915 315 960 474
 box 125 915 318 960 486
 box 129 924 432 960 486
 box 133 -
@@ -2070,15 +2054,15 @@ fx ThinLine 3 0.5 0 1 xe
 fx Unfold 3 1 0 1 x
 fx Whip 3 0.5 0 1 x
 fx CenterRevolve 3 1 0 1 x
-moves 219-247 250-277 284-292 299-306 314-321 329-337 344-352 359-362 375-382 389-391 400-484 500-534 540-557 567-570
+moves 219-247 250-277 284-292 301-306 314-321 331-337 344-352 361-362 375-382 391-391 400-448 451-478 500-534 540-557 567-570
 track 0 217 2C3E50 F4F4F0 exit:fade/1000
 part zzywurqolkhgdcaYVQLGC731454320*165;1110*157;
-box 218 30 99 312 453
-box 222 30 81 312 453
-box 226 30 87 312 453
-box 230 30 111 312 453
-box 234 30 168 312 453
-box 238 30 261 312 453
+box 218 30 99 312 270
+box 222 30 81 312 255
+box 226 30 87 312 261
+box 230 30 111 312 285
+box 234 30 168 312 327
+box 238 30 261 309 336
 box 242 30 465 309 540
 box 246 -
 box 410 249 180 315 189
@@ -2089,21 +2073,20 @@ box 218 342 99 618 270
 box 250 342 99 618 273
 box 254 342 111 621 288
 box 258 336 153 627 321
-box 262 330 222 630 381
-box 266 330 303 630 540
+box 262 342 222 630 333
+box 266 405 483 606 540
 box 270 330 480 630 540
 box 274 366 486 516 540
 box 278 -
 track 2 217 7F8C8D F4F4F0 exit/500
-part z*184;vfN678*8;110*155;
+part z*184;teM56*9;0*157;
 box 218 648 99 930 270
-box 402 30 144 960 486
-box 403 30 165 960 486
-box 404 30 180 960 486
-box 406 30 180 951 486
-box 410 30 180 819 486
-box 414 30 315 312 486
-box 418 -
+box 402 567 144 960 225
+box 403 531 165 960 207
+box 404 495 180 960 189
+box 406 381 180 951 189
+box 410 249 180 819 189
+box 414 -
 track 3 217 34495E F4F4F0 exit:fade/2800
 part z*199;ywtsqnmjhgdbYWTRPNLIHFDB98640*127;
 box 218 30 315 312 486
@@ -2191,7 +2174,7 @@ part y*108;z*51;whTH9410*34;
 box 588 342 315 618 486
 box 692 336 315 618 486
 box 696 324 306 636 540
-box 700 294 288 660 540
+box 700 300 288 660 540
 box 704 270 273 693 540
 box 708 246 258 714 540
 box 712 228 249 732 540
@@ -2201,7 +2184,7 @@ box 724 204 234 756 540
 box 728 198 231 762 540
 box 736 204 237 759 540
 box 740 222 261 738 540
-box 744 258 318 696 540
+box 744 264 318 696 540
 box 747 306 381 657 540
 box 748 324 405 639 540
 box 752 408 522 552 540
@@ -2225,7 +2208,7 @@ fx Glide 3 0.5 0 1 xe
 fx Flip 3 1 0 1 x
 fx Shimmer 3 0.5 0 1 -
 fx FlashOnce 3 1 0 1 x
-moves 805-815 820-850 853-893 897-898 901-942 958-959 973-973
+moves 805-815 820-850 853-866 869-893 902-942 958-958 973-973
 track 0 803 2C3E50 F4F4F0 exit:fade/500
 part zzlZOGA6310*161;
 box 804 30 99 312 270
@@ -2244,14 +2227,14 @@ box 832 402 261 834 534
 box 836 384 279 861 540
 box 840 480 351 711 540
 box 844 468 501 561 540
-box 848 420 498 582 540
+box 848 426 498 582 540
 box 852 -
 track 2 803 7F8C8D F4F4F0 emph/1350
-part z*99;xvtrqommoprtvxz*58;
+part z*99;xwutrponprsuwxz*58;
 box 804 648 99 930 270
 box 904 669 87 933 270
-box 908 693 72 933 267
-box 912 675 84 933 270
+box 908 693 72 939 267
+box 912 675 84 936 270
 box 916 651 99 930 270
 box 920 648 99 930 270
 track 3 803 34495E F4F4F0 exit/1000
@@ -2264,7 +2247,6 @@ box 973 -
 === pb-tempo
 @ ext pptx
 @ file slides/samples/playback/pb-tempo.pptx
-@ why engine: a few frames of the effects that repeat or go back are apart, not explained
 --- !office
 clock 33
 frames 1558
@@ -2338,7 +2320,7 @@ box 151 342 162 600 360
 box 155 339 159 600 360
 box 159 342 159 600 360
 track 2 110 2C3E50 F4F4F0 entr:fade/500
-part 0*86;7BFKNRWathlqtyz
+part 0*86;7BFKNRWaehlqtyz
 box 111 -
 box 199 639 159 900 360
 slide 3
@@ -2349,7 +2331,7 @@ fx Fade 3 0.5 0 1 -
 fx Fade 3 1 0 1 -
 fx Fade 3 2 0 1 -
 fx Fade 3 3 0 1 -
-moves 229-273 283-283 289-290 295-295 298-299 305-305 311-315 319-321 324-324 328-329 332-334 337-337 342-342 350-350 358-359 366-366 388-389 399-399 417-419
+moves 229-273 283-283 289-290 295-295 305-305 311-315 319-321 324-324 334-334 337-337 342-342 350-350 359-359 366-366 399-399 417-417
 track 0 227 2C3E50 F4F4F0 entr:fade/500
 part 0049DHLPTXbfjnrvz*184;
 box 228 -
@@ -2378,13 +2360,13 @@ fx Spin 3 1 0 2 -
 fx FlashBulb 3 0.5 0 3 -
 moves 445-551
 track 0 443 2980B9 F4F4F0 emph/2000
-part yyxw*4;v*4;w*5;yxw*5;vvvw*5;yxw*5;vvvw*5;xxw*5;vwvwwvwwxy*47;
+part y*109;
 box 444 120 150 396 351
 box 448 108 93 414 408
 box 452 150 105 369 396
 box 456 102 99 417 402
-box 460 117 132 405 369
-box 464 117 90 405 411
+box 460 114 132 408 369
+box 464 114 90 405 411
 box 468 138 96 384 405
 box 472 102 108 417 393
 box 476 108 117 414 384
@@ -2393,8 +2375,8 @@ box 484 120 90 396 408
 box 488 108 120 417 381
 box 492 102 105 417 396
 box 496 138 96 378 402
-box 500 117 90 405 411
-box 504 117 135 405 363
+box 500 114 90 411 411
+box 504 114 135 408 363
 box 508 120 150 396 351
 track 1 443 F39C12 F4F4F0 emph:fade/1500
 part y*62;vmdXXXYYYXXXZjsxofXXXYYYX*4;irypfX*4;YYX*4;gpyy
@@ -2441,7 +2423,7 @@ moves 570-691
 track 0 568 27AE60 F4F4F0 emph/2000
 part z*124;
 box 569 120 150 399 351
-box 573 117 147 405 354
+box 573 114 141 411 357
 box 577 99 135 420 366
 box 581 96 129 429 372
 box 585 81 123 438 378
@@ -2453,7 +2435,7 @@ box 609 72 114 447 384
 box 613 84 120 438 378
 box 617 90 129 429 372
 box 621 99 135 420 366
-box 625 108 144 411 357
+box 625 108 141 411 360
 box 629 117 147 402 351
 box 633 120 150 399 351
 track 1 568 8E44AD F4F4F0 entr/2000
@@ -2489,7 +2471,7 @@ box 717 120 150 399 351
 box 733 120 150 396 351
 box 740 -
 track 1 708 2C3E50 F4F4F0 emph/1000
-part z*32;yx*5;wwwx*5;yyx*5;wwwx*5;yz
+part z*63;
 box 709 540 150 822 351
 box 741 522 117 837 384
 box 745 543 93 816 408
@@ -2497,8 +2479,8 @@ box 749 540 90 819 408
 box 753 525 120 837 381
 box 757 519 105 840 396
 box 761 558 96 801 402
-box 765 537 90 825 411
-box 769 537 135 825 363
+box 765 528 90 831 411
+box 769 531 135 828 363
 slide 7
 enter FadeSmoothly 0.5 advance 1
 start 771.1 15
@@ -2567,7 +2549,7 @@ way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
 fx Fade 1 0.5 0 1 -
 fx Fade 1 0.5 0 1 -
 fx Fade 1 0.5 0 1 -
-moves 887-901 922-936 953-970 983-984
+moves 887-901 922-936 956-970
 track 0 866 C0392B F4F4F0 entr:fade/500
 part 0*21;49DHKPTXafinquy*88;
 box 867 -
@@ -2655,11 +2637,10 @@ way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.98
 fx Appear 3 0.001 0 1 -
 fx Fade 3 0.5 0.5 1 x
 fx Zoom 3 1 0.3 1 -
-moves 1271-1272 1279-1281 1287-1301 1312-1341
+moves 1271-1272 1287-1301 1312-1341
 track 0 1270 7F8C8D F4F4F0 entr/1 exit:fade/500 entr/1000
-part 001z*14;xtpkgdZVQMIFB70*13;112345679BCEGILNQSVYbehlptwz
-box 1271 -
-box 1273 339 150 621 351
+part 0z*16;xtpkgdZVQMIFB70*13;112345679BCEGILNQSVYbehlptwz
+box 1271 339 150 621 351
 box 1303 -
 box 1315 459 234 501 267
 box 1319 438 222 522 279
@@ -2670,7 +2651,7 @@ box 1335 366 168 594 333
 box 1339 345 153 615 345
 slide 14
 enter PushLeft 2 advance 2
-seen 1341 1403 60
+seen 1343 1403 60
 paint push 60
 from wwvttsuutwwvwwuwwvvvuwwvwwuwwvvvuwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvqqpoonkkjjjjoonmmmmmmkkjllkllknnmllkqqpwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvkllUYYUXXUXXUXXUXXUXXUXXUYYkllwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvdffUXXUXXUXXUXXUXXUXXUXXUXXdffwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvdffUXXUXXUXXUXXUXXUXXUXXUXXdffwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvdffUXXUXXVZZYbbZccWZZUXXUXXdffwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvdffUXXUXXUXXUXXUXXUXXUXXUXXdffwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvdffUXXUXXUXXUXXUXXUXXUXXUXXdgfwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvqrqdgfdffdffdffdffdffdffdgfqrqwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwvwwv
 to CHMFJODINCHMCHMDHMDINCHMDINCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMIMRLPTPSWNRVNRVNRVORVLPTKOTNQUNRVOSVLPTLPTCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMJOSegihjlRVYCHMCHMCHMCHMCHMBEICHMCHMCHMCHMCHMCHMCHMCHMCHMCHMEJOCHMCHMEINDINCHMCHMCHMCHMCHMCHMJOSwwxzzzzzzzzzXacCHMCHMCHMBFJ777BFJCHMCHMCHMCHMCHMCHMCHMHMQlmoiklCHMDINqrsTWZCHMCHMCHMCHMCHMCHMegizzzzzzzzzzzzuuvCHMCHMCHM8AB7778ABCHMCHMCHMCHMCHMCHMCHMHLQTWZiklCHMcehiklTWZCHMCHMCHMCHMCHMCHMhjlzzzzzzzzzzzzxxxCHMCHMAEI777777777BEICHMCHMCHMCHMCHMCHMCHMMQUiklKOTpqrklnfhjCHMCHMCHMCHMCHMCHMRVYzzzzzzzzzzzzhjlCHMCHM89A777777777889CHMCHMCHMCHMCHMCHMCHMMQUhjlFJONRVegiZbeCHMCHMCHMCHMCHMCHMCHMXaduuvxxxhjlEJOCHMADG777777777777777ADGCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMAJb7ERDJZJNcMNZQOWTOTXPQaPOeQLMKLOMNgaEdXGZTKeYFgaECHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMBJY000CFOMObUTbXTYaTWZPOdQMgQJNKKRPKeYGdXGbVIdXGeYFCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMDKZGMcKNaTSbROVVPSZQReTQfQKjQHOKJaXEZTJcWHgaDbVIZTJCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMFLYJNcNNZVSZUOTXPQbPNhUPiQImRFOKJSQKdXGdXGcWHdXGeXGCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMHLXMNZPOXVRWaUWbRRhWShQJpcBsf8PKIOMNgaEdXGZTKeYFgaECHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMILVONYSOVVOSZPPeSOgQKjRHrd9uh6QKHYWCOMNSQJaXDRPKOMNCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMEIOGJPHJOIJNIJMJJMKJLLKKMKJNKIGIKCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHM
@@ -2698,7 +2679,6 @@ at 54 00000000000000000000000000000000000000000000000000000000000000000000000000
 === pb-tempo-2
 @ ext pptx
 @ file slides/samples/playback/pb-tempo-2.pptx
-@ why engine: the turn of an emphasis is 8 pt off in one frame; when it moves in six others
 --- !office
 clock 33
 frames 633
@@ -2708,12 +2688,12 @@ way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.54 9:0.64 11:0.83 14:0.99
 fx Spin 3 1 0 -2.14748e+09 -
 moves 18-138
 track 0 16 2980B9 F4F4F0 emph
-part yywwvvwv*4;wvvwwyxwvvwv*7;wwyxwvvwv*4;wwvwwxxwvvwv*5;wwvwxywvvwwv*4;wvvwxywwvvwv*4;wvvwwywwvvwv*4;wvvwwywwvvwv*7;wwy
+part y*54;xy*68;
 box 17 342 159 618 360
 box 21 327 102 633 417
 box 25 372 114 591 408
 box 29 324 108 636 411
-box 33 336 141 624 378
+box 33 330 141 630 378
 box 37 336 99 624 420
 box 41 354 105 606 414
 box 45 324 117 636 402
@@ -2723,23 +2703,23 @@ box 57 342 99 621 420
 box 61 324 129 636 390
 box 65 324 114 636 405
 box 69 360 108 600 414
-box 73 336 99 624 420
-box 77 336 147 624 375
+box 73 330 99 630 420
+box 77 336 147 627 375
 box 81 324 105 636 414
 box 85 378 117 585 405
 box 89 324 102 636 417
-box 93 336 156 624 363
-box 97 336 102 624 420
+box 93 336 153 624 366
+box 97 330 102 630 420
 box 101 366 111 594 408
 box 105 324 111 636 411
-box 109 336 135 624 384
+box 109 330 135 630 384
 box 113 336 99 624 420
 box 117 354 102 606 417
 box 121 324 120 636 399
 box 125 324 123 636 399
 box 129 348 102 612 417
 box 133 342 99 621 420
-box 137 336 135 624 387
+box 137 330 135 630 387
 slide 2
 enter FadeSmoothly 0.5 advance 5
 start 138.8 15
@@ -2748,7 +2728,7 @@ fx Flicker 3 0.5 0 -2.14748e+09 w
 fx Fade 1 1 0 1 -
 moves 157-255
 track 0 155 F39C12 F4F4F0 emph
-part yyqiZRJA009HQZhpysjbSKB207GOXfowtlc0LC406FNVemvuldVME505DMVdluwnfWOF603y*82;
+part yyqiZRJA009HQZhpysjbSKB207GOXfowtlcULC406FNVemvuldVME505DMVdluwnfWOF603y*82;
 box 156 120 159 396 360
 box 160 120 159 402 360
 box 164 -
@@ -2758,8 +2738,6 @@ box 176 120 159 402 360
 box 180 204 270 228 276
 box 184 120 159 399 360
 box 188 120 159 396 360
-box 190 -
-box 191 120 159 402 360
 box 192 120 159 399 360
 box 196 120 159 402 360
 box 200 120 159 396 360
@@ -2784,7 +2762,7 @@ start 308.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.33 8:0.55 9:0.65 11:0.83 14:0.99
 fx Zoom 3 2 0 1 -
 fx Fade 3 0.5 3 1 -
-moves 326-359 388-389 418-419 448-449 477-492
+moves 326-356 477-492
 track 0 324 2C3E50 F4F4F0 entr/2000
 part 0*4;1122345789BDFHJMORTWZcgjmquyz*137;
 box 325 -
@@ -2806,12 +2784,12 @@ enter FadeSmoothly 0.5 advance 1
 start 493.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
 fx GrowShrink 3 1 0 2 rs
-moves 512-569 573-630
+moves 513-568 573-629
 track 0 509 7F8C8D F4F4F0 emph/4000
 part z*124;
 box 510 339 159 621 360
 box 514 339 159 621 363
-box 518 336 156 624 363
+box 518 333 156 627 366
 box 522 324 150 636 372
 box 526 312 141 648 381
 box 530 300 132 660 387
@@ -2822,7 +2800,7 @@ box 546 285 120 675 399
 box 550 297 129 663 390
 box 554 312 138 648 381
 box 558 324 147 636 372
-box 562 336 156 624 363
+box 562 333 153 627 366
 box 566 339 159 621 363
 box 570 339 159 621 360
 box 578 336 156 624 363
@@ -2836,14 +2814,14 @@ box 606 285 120 675 399
 box 610 297 129 663 390
 box 614 309 138 651 381
 box 618 321 147 639 375
-box 622 336 156 624 363
+box 622 330 153 630 366
 box 626 336 159 624 363
 box 630 339 159 621 360
 
 === pb-texto
 @ ext pptx
 @ file slides/samples/playback/pb-texto.pptx
-@ why measure: in nine frames the share of the text that is seen is up to 0.2 off
+@ why engine: a paragraph that flies in starts lower in PowerPoint, which gives its height a margin that depends on the font (uo-pptx.md)
 --- !office
 clock 33
 frames 1281
@@ -2855,7 +2833,7 @@ fx Fade 3 0.5 0 1 -
 @+ 6 2
 fx Fade 3 0.5 0 1 -
 moves 18-93
-ink 16 00123456789ABCCDEFGIJKLMNOPQRSTUVWWXXYYZZaabbccdeghijklmnoprsttuvvwwxyyz*7;
+ink 16 001234567789ABCDEEGHIJKLMNOPQRSTUUVVWWXXYYZZaabbdefghijklmnoprrsstuuvvwwxxyyzz
 slide 2
 enter FadeSmoothly 0.5 advance 1
 start 94.1 15
@@ -2865,21 +2843,21 @@ fx Fly 3 0.5 0 1 -
 @+ 17 2
 fx Fly 3 0.5 0 1 -
 moves 112-187
-ink 110 007FE*13;FV*15;c*6;dc*5;uccruuutututuutuutxz*14;
+ink 110 007E*14;FT*15;b*15;pr*14;vz*14;
 slide 3
 enter FadeSmoothly 0.5 advance 1
 start 188.1 15
 @+ 16 2
 moves 207-231
-ink 204 0008DIQUXenz*21;
+ink 204 0007BGNPTZgruvz*18;
 slide 4
 enter FadeSmoothly 0.5 advance 1
 start 236.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
 fx Appear 3 0.001 0 1 -
 fx Fade 3 0.5 0 1 -
-moves 253-253 269-269 284-284 297-299 314-314 327-329 344-344 357-360 375-375 387-390 405-405 417-420 435-435 447-450 466-466 477-478 481-481 496-496 507-508 511-511 526-526 537-538 541-541 557-557 567-568 572-572 587-587 597-598 602-602 617-617 627-628 632-632 647-647 657-658 663-663 678-678 687-688 693-739
-ink 252 03*16;5*15;7*15;9*30;B*15;D*16;F*15;G*15;I*15;K*15;L*15;M*15;O*16;P*15;R*30;S*15;T*15;U*16;W*30;Y*15;a*15;b*15;d*15;e*16;f*15;g*15;h*5;iijjkllmnoopqrrsttuvvwxxyz*18;
+moves 253-253 269-269 284-284 299-299 314-314 329-329 344-344 360-360 375-375 390-390 405-405 420-420 435-435 450-450 466-466 481-481 496-496 511-511 526-526 541-541 557-557 572-572 587-587 602-602 617-617 632-632 647-647 663-663 678-678 693-739
+ink 252 03*16;4*15;6*15;8*30;A*15;C*13;BCCD*15;F*15;G*15;I*15;J*15;K*15;L*16;N*15;O*15;P*30;Q*15;S*16;T*30;V*15;X*15;Y*15;Z*15;a*16;b*15;ccd*7;c*6;d*5;eeffgghiijkklmnnoopqqrrsstuuvvwwxxy*4;z*5;
 slide 5
 enter FadeSmoothly 0.5 advance 1
 start 741.1 15
@@ -2894,7 +2872,7 @@ fx Wipe 3 0.5 0 1 -
 fx Wipe 3 0.5 0 1 -
 @+ 53 2
 fx Wipe 3 0.5 0 1 -
-moves 858-868 873-879 883-883 889-898 904-909 913-913 919-924
+moves 858-864 868-868 873-879 883-883 889-894 898-898 904-909 913-913 919-924
 ink 851 0*8;37BE*6;0*6;37CFG*5;0*6;13578*5;0*6;16BFH*5;0*7;2578*6;
 slide 7
 enter FadeSmoothly 0.5 advance 1
@@ -2905,54 +2883,53 @@ fx Fade 1 0.5 0 1 -
 fx Fade 1 0.5 0 1 -
 @+ 65 2
 moves 947-1022
-ink 945 0011223344556778889BCDEFGHIJLMNOPQQRRSSTTUUVVWWXYZabdefghijklmnopqrstuvwxyz*4;
+ink 945 0001223344556677889ABCDFGHIJKLMNOPPQQRRSSTTUUVVWXYZabcdefghijklmnopqrstuvvwxyz
 slide 8
 enter FadeSmoothly 0.5 advance 1
 start 1023.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.83 14:0.99
 fx Wave 3 0.5 0 1 -
 fx ChangeFontColor 3 2 0 1 -
-moves 1041-1089 1103-1104 1115-1115 1122-1122 1126-1130 1133-1139 1142-1153 1163-1166 1170-1170 1176-1178
+moves 1041-1089 1115-1115 1122-1122 1126-1130 1139-1139 1142-1153 1170-1170 1176-1178
 ink 1039 z*95;yyyx*4;w*5;v*4;u*4;t*5;s*5;r*6;q*10;p*7;
 slide 9
 enter FadeSmoothly 0.5 advance 1
 start 1187.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.64 11:0.82 14:0.99
 @+ 53 5
-moves 1210-1216 1222-1223 1226-1231 1241-1246 1252-1253 1256-1261 1271-1276
-ink 1203 0*8;158AB*11;DGKNO*11;QTXac*11;dgjmop*11;swz*7;
+moves 1210-1216 1226-1231 1241-1246 1256-1261 1271-1276
+ink 1203 0*8;148AB*11;CFJMN*11;OSVYa*7;baaabehkm*11;nptwyz*5;
 
 === pb-texto-2
 @ ext pptx
 @ file slides/samples/playback/pb-texto-2.pptx
-@ why engine: slide 7: PowerPoint shows all the text from the start
 --- !office < pb-texto
 @@ 2 1
 frames 1121
 @@ 11 2
 @+ 46 2
-moves 18-123
-ink 16 0001122334455666778899AABBCCDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTTTUVVWWXXYYZZZaabcdefghijkllmnopqrstuvwxyz*7;
+moves 18-29 32-59 62-89 92-123
+ink 16 00011223344455666778899AABBCCCDDEEFFGGHHIIIJJKKLLMMNNOOOPPQQRRRSTTUUUVVWWXXYYYabccdefghiijklmnoppqrstuvwxxyzz
 @@ 15 9
 start 125.1 15
 @+ 42 6
 @+ 46 2
-moves 143-248
-ink 141 0001122334455666778899AABBCCDDEEFFGIHHIIJJKKLLMMNNOOPPQQRRSSTTTUVVWWXXYYZZZaabcdefghijkllmnopqrstuvwxyz*7;
+moves 143-148 151-178 181-208 211-248
+ink 141 00011223344455666778899AABBCCCDDEEFFGGHHIIIJJKKLLMMNNOOOPPQQRRRSTTUUVVVWWXXYYYabccdefghiijklmnoppqrstuvwwxyzz
 @@ 26 1
 start 250.1 15
 @@ 28 8
 @@ 37 6
 @@ 48 16
 @@ 65 0
-moves 268-373
-ink 266 0001122334455666778899AABBCCDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTTTUVVWWXXYYZZZaabcdefghijkllmnopqrstuvwxyz*7;
+moves 270-297 300-327 330-373
+ink 266 00011223344455666778899AABBCCCDDEEFFGGHHIIIJJKKLLMMNNOOOPPQQRRRSTTUUUVVWWXXYYYabccdefghiijklmnopqqrstuvwwxyzz
 slide 4
 enter FadeSmoothly 0.5 advance 6
 start 375.1 15
 way fade 15 | 2:0.04 4:0.16 6:0.34 8:0.54 9:0.65 11:0.83 14:0.99
 @@ 69 3
-moves 414-428 447-463 477-478 483-498 507-508 519-534 537-538 554-554 567-568
+moves 414-416 419-428 448-463 483-498 519-534 554-554
 ink 391 0*23;12345789ABCDEFG*20;01345689ABCEFGHJ*20;0123456789ABCDEF*21;01234567889ABCDE*20;0*20;
 slide 5
 @@ 73 7
@@ -2960,13 +2937,13 @@ start 574.1 15
 @+ 16 6
 @+ 19 3
 moves 592-713
-ink 590 0036*14;7D*15;K*15;TW*14;af*14;gm*15;svuvuv*6;u*4;xz*14;
+ink 590 0035*14;6D*15;J*4;KKJJKJ*6;RV*14;Yd*14;ek*15;ps*14;uz*14;
 slide 6
 @@ 81 6
 start 714.1 15
 @+ 63 2
-moves 732-773
-ink 730 00011235679ACEHJMOQTVXadfiknpsuxz*13;
+moves 732-744 747-747 750-773
+ink 730 000112345678ACEGIKMOQSUWYacegilmoqrtuvwxyyzzz
 @+ 60 2
 start 775.1 15
 @+ 27 2
@@ -2974,19 +2951,16 @@ fx Zoom 3 0.5 0 1 -
 fx Swivel 3 5 0 1 -
 @@ 88 2
 fx ChangeFontColor 3 2 0 1 -
-moves 804-805 834-835 864-865 894-895 924-925 954-955 984-985 1014-1015 1044-1045
-ink 791 z*260;
 @+ 71 2
 start 1051.1 15
 @+ 63 2
 fx Fade 3 0.5 0 1 -
 moves 1069-1120
-ink 1067 0048CFJNRUYbfjmqtu*5;v*4;wwwxxyyyz*20;
+ink 1067 0038BEILPSVZcgjmqqqr*6;ssstttuuvvvwwwxxxy*5;z*7;
 
 === pb-trajetorias
 @ ext pptx
 @ file slides/samples/playback/pb-trajetorias.pptx
-@ why measure: in some frames the box of the film joins two shapes of a like colour
 --- !office
 clock 33
 frames 316
@@ -2999,7 +2973,7 @@ fx PathRight 2 2 0 1 se
 fx PathDown 2 2 0 1 se
 fx PathDiagonalDownRight 2 2 0 1 se
 fx PathDiagonalUpRight 2 2 0 1 se
-moves 16-17 20-75
+moves 17-17 20-75
 track 0 16 C0392B F4F4F0 path/2000
 part x*5;y*4;xvyxvyvxyxwxxxwwxyyxxyxvspjgdaYURONKIFDC998665543*6;
 box 17 120 150 246 228
@@ -3108,22 +3082,22 @@ fx PathTurnRight 2 2 0 1 se
 fx PathTurnUp 2 2 0 1 se
 moves 98-155
 track 0 95 2C3E50 F4F4F0 path/2000
-part z*5;yz*4;yyxzyxzyyzzxyyzzzxzy*8;zzyyzzy*5;xy*4;xz*4;y*5;
+part z*5;y*5;xxxyxxyxyxyxxyxxzxyyyxyxxxyyyxxyyyxyx*6;yxy*9;
 box 96 120 150 249 228
 box 100 123 150 249 228
-box 104 126 153 252 417
-box 108 129 156 258 420
-box 112 144 159 270 390
-box 116 165 165 291 441
-box 120 177 174 318 468
+box 104 126 153 252 231
+box 108 132 156 258 234
+box 112 144 159 270 237
+box 116 165 165 291 243
+box 120 192 174 318 252
 box 124 222 180 348 258
-box 128 198 180 384 432
-box 132 165 174 414 510
+box 128 258 180 384 258
+box 132 288 174 414 252
 box 136 315 168 441 246
 box 140 336 159 462 237
-box 144 252 156 474 501
-box 148 150 153 483 525
-box 152 123 150 486 540
+box 144 348 156 474 234
+box 148 357 153 483 231
+box 152 360 150 486 228
 box 156 360 150 489 228
 track 1 95 D35400 F4F4F0 path/2000
 part x*5;vvvxxxwxxuxxyxywvuuvxxyuxvyxxxvxxxvvuvxxxwxyx*4;ux*9;
@@ -3143,7 +3117,7 @@ box 144 648 147 774 225
 box 148 660 150 780 228
 box 152 660 150 786 228
 track 2 95 7F8C8D F4F4F0 path/2000
-part z*9;yz*15;yzyzyz*4;yz*12;yzyz*5;yz*7;
+part z*9;yz*15;yz*23;yz*13;
 box 96 720 150 849 228
 box 104 720 153 846 231
 box 108 714 156 843 234
@@ -3154,14 +3128,14 @@ box 124 672 207 798 285
 box 128 669 228 798 306
 box 132 678 246 807 324
 box 136 693 261 822 339
-box 140 213 270 834 510
+box 140 705 270 834 348
 box 144 714 279 840 357
 box 148 720 285 846 363
 box 152 720 285 849 363
 track 3 95 34495E F4F4F0 path/2000
-part xy*5;xxvzyyxwxyyxzxyyyzwyyyxy*5;zxyvzyxzxwsrnnmjkihhfe*4;f*4;
+part xy*5;xxvzyyxwxyyxzxyyyzwyyyxy*5;zxyvzyxyxwsrnnmjjihhfe*4;f*4;
 box 96 120 351 246 429
-box 104 126 195 252 432
+box 104 126 354 252 432
 box 108 129 357 252 435
 box 112 138 366 264 441
 box 116 150 375 276 453
@@ -3171,7 +3145,7 @@ box 128 174 426 300 504
 box 132 165 447 288 522
 box 136 150 459 276 537
 box 140 138 471 264 540
-box 144 132 195 420 540
+box 144 132 480 255 540
 box 148 126 483 252 540
 box 152 123 486 246 540
 box 156 120 486 246 540
@@ -3213,7 +3187,7 @@ fx Path5PointStar 2 2 0 1 se
 fx PathHeart 2 2 0 1 se
 fx PathLoopdeLoop 2 2 0 1 se
 fx PathHorizontalFigure8 2 2 0 1 se
-moves 174-235
+moves 175-235
 track 0 174 C0392B F4F4F0 path/2000
 part x*4;vwxywyyyxxwxywvxyyx*4;yxxvywvvxwyxxxvyxwxyyvywyxyyxxxyx*5;
 box 175 120 150 246 228
@@ -3330,23 +3304,23 @@ fx PathBounceLeft 2 2 0 1 se
 fx PathStairsDown 2 2 0 1 se
 moves 255-315
 track 0 253 2C3E50 F4F4F0 path/2000
-part y*4;zyyzyzyzzzyzyyyzyyyzyyyzyyz*7;yyyzyyzzyzzyyzyzzyzzyyyzzz
+part y*4;zy*18;zy*6;zy*4;zy*4;zyyyzyyzyyzyzy*10;
 box 254 120 150 246 228
 box 258 123 153 249 231
-box 262 69 165 252 420
-box 266 132 192 258 435
+box 262 126 165 252 243
+box 266 132 192 258 270
 box 270 147 168 273 246
 box 274 168 201 294 279
 box 278 192 192 318 270
-box 282 75 192 348 465
-box 286 108 198 381 519
+box 282 222 192 348 270
+box 286 255 198 381 276
 box 290 288 201 414 279
-box 294 174 189 438 540
+box 294 312 189 438 267
 box 298 336 159 462 237
 box 302 348 198 474 276
-box 306 189 168 483 540
+box 306 357 168 483 246
 box 310 360 153 486 231
-box 314 120 150 486 537
+box 314 360 150 486 228
 track 1 253 D35400 F4F4F0 path/2000
 part x*6;vwvwxxxyxxwxxxwwvxxyx*4;yyyvwxyxvxxvyxxvywwxxwxyx*4;yx*4;
 box 254 420 150 546 228
@@ -3365,7 +3339,7 @@ box 306 660 159 786 237
 box 310 660 153 786 231
 box 314 660 150 786 228
 track 2 253 7F8C8D F4F4F0 path/2000
-part z*9;yzzyz*5;vfSF649OhzzyzzydMJVoz*4;nbXcpzyzyuoklnnrrs*4;
+part z*9;yz*8;vfSF75AOhzzyzzydMKVoz*4;obXcpzzzyvolmnorrs*4;
 box 254 720 150 849 228
 box 262 723 138 849 216
 box 266 738 111 867 189
@@ -3381,6 +3355,7 @@ box 286 879 105 960 183
 box 287 915 123 960 201
 box 290 855 186 960 264
 box 294 816 117 945 195
+box 296 882 129 960 207
 box 298 879 162 960 240
 box 299 852 168 960 246
 box 302 816 144 945 222
@@ -3388,7 +3363,7 @@ box 306 861 141 960 219
 box 310 849 150 960 228
 box 314 846 150 960 228
 track 3 253 34495E F4F4F0 path/2000
-part y*6;zvywxxyxzxyywxxxvyxyyxywyvyyXyxyWtwuhFbytifNB03ENSWYaaacc
+part y*7;vywxxyxzxyywxxwvyxyyxywyvyyXyxyWtwuhFbytifNB03ENSWYaaacc
 box 254 120 351 246 429
 box 258 114 351 240 429
 box 262 69 357 192 432
@@ -3396,8 +3371,8 @@ box 266 66 378 189 456
 box 270 192 363 318 441
 box 274 132 396 258 471
 box 278 72 408 198 486
-box 282 72 228 315 501
-box 286 96 231 291 519
+box 282 72 426 198 501
+box 286 96 441 222 519
 box 287 216 435 327 513
 box 288 138 426 264 504
 box 290 102 456 228 534
@@ -3407,10 +3382,10 @@ box 294 54 468 180 540
 box 295 144 471 249 540
 box 296 228 465 348 540
 box 297 165 456 285 534
-box 298 90 201 429 537
+box 298 90 459 216 537
 box 302 150 486 222 540
 box 306 189 471 306 540
-box 310 132 189 390 540
+box 310 132 474 219 540
 box 314 120 474 219 540
 track 4 253 E74C3C F4F4F0 path/2000
 part x*4;yyxyvwxuxxyxxxwxxvwvxxvmxxxywwyxtmxyyxqlvyqlpqlolnlkjml*5;
@@ -3447,7 +3422,6 @@ box 302 -
 === pb-trajetorias-2
 @ ext pptx
 @ file slides/samples/playback/pb-trajetorias-2.pptx
-@ why measure: as pb-trajetorias
 --- !office
 clock 33
 frames 553
@@ -3460,7 +3434,7 @@ fx PathCrescentMoon 2 2 0 1 se
 fx PathSquare 2 2 0 1 se
 fx PathTrapezoid 2 2 0 1 se
 fx PathOctagon 2 2 0 1 se
-moves 16-77
+moves 17-77
 track 0 16 C0392B F4F4F0 path/2000
 part x*10;wwwx*5;wxxwuxxvx*5;uvxxxwx*21;vx*4;
 box 17 120 150 246 228
@@ -3582,23 +3556,23 @@ fx PathPentagon 2 2 0 1 se
 fx Path4PointStar 2 2 0 1 se
 moves 98-157
 track 0 95 2C3E50 F4F4F0 path/2000
-part yyzyzzyyzyzzzyz*9;xz*6;y*8;xyyxz*6;yyzyzyyyzyz*5;
+part y*6;xxxyxyyxyxy*5;xxxyzzxxxyx*11;y*5;xyx*6;yxxy*5;
 box 96 120 150 246 228
-box 100 123 153 249 417
+box 100 123 153 249 231
 box 104 126 156 252 234
-box 108 141 171 267 354
-box 112 174 186 300 354
-box 116 216 195 342 354
-box 120 210 240 411 435
-box 124 153 255 441 396
-box 128 99 264 453 465
+box 108 141 171 267 249
+box 112 174 186 300 264
+box 116 216 195 342 273
+box 120 210 240 339 318
+box 124 153 255 279 333
+box 128 99 264 225 342
 box 132 24 246 150 324
-box 136 36 201 213 453
-box 140 60 186 186 450
+box 136 36 201 162 279
+box 140 60 186 186 264
 box 144 99 174 225 252
-box 148 114 159 240 393
-box 152 120 153 246 414
-box 156 120 150 249 417
+box 148 114 159 240 237
+box 152 120 153 246 231
+box 156 120 150 249 228
 track 1 95 D35400 F4F4F0 path/2000
 part x*5;vvxyxuxvwxxxvxyxxxvxxvxxwvx*4;yxvsqrxyxxvxxxyywxuxxuvvx*4;
 box 96 420 150 546 228
@@ -3618,14 +3592,13 @@ box 148 432 156 552 234
 box 152 426 153 546 231
 box 156 420 150 546 228
 track 2 95 7F8C8D F4F4F0 path/2000
-part z*5;yyzyzyzyyzzyzzyzztgceZnwyyyzyzzyzyzyyyzyzxyzyz*4;yzyz*6;
+part z*6;yzzzyz*8;yzzthceanwyyyzyzzyzyzyz*5;yyzyz*4;yzyz*6;
 box 96 720 150 849 228
 box 100 723 153 849 231
 box 104 726 156 855 234
 box 108 738 168 867 246
 box 112 759 189 888 267
 box 116 789 219 918 297
-box 118 807 237 936 315
 box 120 828 255 957 333
 box 122 822 267 948 345
 box 124 777 267 903 345
@@ -3638,11 +3611,11 @@ box 148 714 156 843 234
 box 152 720 153 849 231
 box 156 720 150 849 228
 track 3 95 34495E F4F4F0 path/2000
-part y*5;xyzzyxyyzy*12;xzyyxusqqnkjjlrtywwwyxzzxzwzzzwywy*4;
+part y*5;xyzzyxyyzy*12;xzyyxusqqnkjjlrtywwwyxzzxzwzyzwywy*4;
 box 96 120 351 246 429
 box 100 126 351 249 429
 box 104 132 351 258 429
-box 108 150 213 276 429
+box 108 150 351 276 429
 box 112 186 351 312 429
 box 116 240 351 366 429
 box 120 300 357 426 435
@@ -3653,7 +3626,7 @@ box 136 186 411 309 489
 box 140 159 387 285 462
 box 144 138 366 264 444
 box 148 126 357 252 435
-box 152 123 195 246 429
+box 152 123 351 246 429
 box 156 120 351 246 429
 track 4 95 E74C3C F4F4F0 path/2000
 part y*4;vvxwyxyxyyywxyxyywwxyvwwmkijiiiryyxwuwywxwvyvwwyxvywwxxyyxx
@@ -3700,7 +3673,7 @@ fx PathPointyStar 2 2 0 1 se
 fx PathCurvedSquare 2 2 0 1 se
 fx PathCurvedX 2 2 0 1 se
 fx PathVerticalFigure8 2 2 0 1 se
-moves 174-235
+moves 175-235
 track 0 174 C0392B F4F4F0 path/2000
 part x*4;vwxxwxyyxwxwxxuxxxyvx*8;wx*4;yxvxxxuvxyux*15;
 box 175 120 150 246 228
@@ -3819,23 +3792,23 @@ fx PathNeutron 2 2 0 1 se
 fx PathSwoosh 2 2 0 1 se
 moves 256-314
 track 0 253 2C3E50 F4F4F0 path/2000
-part y*4;zzyyzy*9;zyyyzyyyxyyzyyyxzyzzyyzy*7;zzy*9;zyzz
+part y*6;xyxyyxyyxxyxyxyxxyxyxxyxyxyxyxyxxyxxxy*4;xzxxy*5;xxy*5;
 box 254 120 150 246 228
-box 258 123 153 249 417
-box 262 138 159 264 393
+box 258 123 153 249 231
+box 262 138 159 264 237
 box 266 162 177 288 255
 box 270 195 213 321 291
-box 274 93 273 324 420
+box 274 198 273 324 351
 box 278 78 255 204 333
-box 282 30 192 219 540
+box 282 30 192 156 270
 box 286 192 186 318 264
-box 290 93 249 309 501
+box 290 183 249 309 327
 box 294 54 279 180 357
-box 298 48 222 174 459
-box 302 78 180 204 429
+box 298 48 222 174 300
+box 302 78 180 204 258
 box 306 105 159 231 237
 box 310 120 153 246 231
-box 314 120 150 246 420
+box 314 120 150 246 228
 track 1 253 D35400 F4F4F0 path/2000
 part x*10;ux*4;uxyx*5;vwxyxvxxxwx*5;yyxvuuxxvxxvvvxxxwxxyyxxx
 box 254 420 150 546 228
@@ -3854,7 +3827,7 @@ box 306 402 153 528 231
 box 310 420 153 546 231
 box 314 420 150 546 228
 track 2 253 7F8C8D F4F4F0 path/2000
-part z*4;yyzy*4;z*4;yz*5;ytoswyyzyzzzyzyzyzzyyzzyzzzyz*6;yzyz*5;
+part z*22;uosxzyzyz*7;yzzzyz*6;yz*14;
 box 254 720 150 849 228
 box 258 723 150 849 228
 box 262 732 153 858 231
@@ -4049,24 +4022,24 @@ fx PathBounceRight 2 2 0 1 se
 fx PathSpiralLeft 2 2 0 1 se
 moves 413-472
 track 0 411 2C3E50 F4F4F0 path/2000
-part y*8;zzy*6;zyzyzyzzzyzwrZOXRjenkWbqnXcmtvvvyyzxzyzyzyzyzzz
+part y*5;xyyyxxy*5;xy*6;xyyywrZOWQjelhWZplXcmsvuvyyyxy*11;
 box 412 120 150 246 228
 box 416 120 153 246 231
-box 420 123 165 249 435
-box 424 129 195 360 390
+box 420 123 165 249 243
+box 424 129 195 255 273
 box 428 150 171 276 249
-box 432 171 207 321 432
+box 432 171 207 297 285
 box 436 189 198 315 276
-box 440 219 198 342 432
+box 440 219 198 342 276
 box 444 252 204 378 282
 box 448 282 207 405 285
-box 450 282 159 426 468
-box 452 306 195 432 513
+box 450 300 159 426 234
+box 452 306 195 432 273
 box 456 333 159 459 237
-box 460 246 204 480 498
-box 464 360 168 486 465
-box 468 216 153 486 540
-box 472 222 150 486 474
+box 460 354 204 480 282
+box 464 360 168 486 246
+box 468 360 153 486 231
+box 472 360 150 486 228
 track 1 411 D35400 F4F4F0 path/2000
 part x*4;vvxxxvx*5;vxxxvvxvvxvxxwx*5;vx*5;vx*6;vx*15;
 box 412 420 150 546 228
@@ -4085,7 +4058,7 @@ box 460 210 180 336 258
 box 464 210 162 336 240
 box 468 210 156 336 234
 track 2 411 7F8C8D F4F4F0 path/2000
-part z*5;yyzyzzzyzzyyzyyyzyyyrkfaUPLGC7420*26;
+part z*16;yz*7;yslfaUPLGC852101101001*10;01*7;
 box 412 720 150 849 228
 box 416 723 150 849 228
 box 420 726 150 855 228
@@ -4097,7 +4070,7 @@ box 440 897 162 960 240
 box 444 936 183 960 261
 box 448 -
 track 3 411 34495E F4F4F0 path/2000
-part y*4;xxywzxyyxzyoxyyxyyyzxywzwwyyxwzxyzy*4;zyyxyvxysuyzxyzxttuuu
+part y*4;xxywzxyyxzyoxyyxyyyzxywzvwyyxwzxyzy*4;zyyxyvxysuyzxyzxttuuu
 box 412 120 351 246 429
 box 416 126 354 249 432
 box 420 159 369 282 447
@@ -4158,9 +4131,9 @@ fx PathSCurve1 2 2 0 1 se
 fx PathDecayingWave 2 2 0 1 se
 fx PathCurvyRight 2 2 0 1 se
 fx PathRight 2 2 0 1 se
-moves 490-490 493-551
+moves 493-551
 track 0 490 C0392B F4F4F0 path/2000
-part x*27;uvvvrtsuwx*6;wx*4;wwvxxwxvx*8;
+part x*27;uvwxvx*10;wx*4;wwvxxwxvx*8;
 box 491 120 150 246 228
 box 499 120 147 246 225
 box 503 120 141 246 219
@@ -4592,7 +4565,7 @@ at 22 CgPFiRFiRChP9eP9We9Ui9Vh9fM9fM9fM9fM9fM9fM9fM9fM9fN9fN9fN9fN9fN9dS9VhBWiPl
 at 27 CgPFiRFiRChP9fM9fM9fN9Yb9fM9fM9fM9fM9fM9fM9fM9fM9fN9fN9fN9fN9fN9fN9fNBbYPlYDhQ9fM9fM9dM9fM9fM9fMCgPVodLkWTnc9fN9fN9fNismzzzqvs9fN8YJ7HB9fM9fM9fMBgOWoeChPUnc9fN9fN9fNltpzzzuxv9fM7EA7778WI9fN9fNFdZUjjJgaEeV9dR9eP9eOEhRXofIiV9bN8OF8OF8SJ9cU9bU9fO9fN9fN9fN9fM9fN9fN6HPHKXSQYXQSdQLMYLeYFcWHPcJ9fN9fN9fM9fM9fM9fM9fNFPaQQaUOSdSPiQHRbIcWHdXGNaK9fN9fN9fN9fN9fN9fN9fNKQXTPVbSRhSLre8QbIXXIYYHLbK9fN9fN9fN9fN9fM9fM9fMBdOCXaDdNEdMFdLAfM9fN9fM9fM
 slide 28
 enter Wedge 1 advance 1
-seen 1748 1774 30
+seen 1748 1773 30
 paint wedge 30
 from 9fMBgOAgN9gNAgNAgN9gN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMJjULkWKjVJjUMkWMkW9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMHiSdqigslPlZ9fM9fM9fM9fM9fM8WI9fM9fM9fM9fM9fM9fM9fM9fM9fMChPBgO9gNDhPDhPCgP9fM9fM9fM9fM9fM9fMHiSwyxzzzzzzzzzVnd9fM9fM9fM9ZK7879ZK9fM9fM9fM9fM9fM9fM9fMKkVnuqpvsKjVismktolto9fM9fM9fM9fM9fM9fMdqizzzzzzzzzzzzuxv9fM9fM9fM7HB7778GB9fM9fM9fM9fM9fM9fM9fMFiREhRismJjU9fMYpfQlZ9fM9fM9fM9fM9fM9fMgslzzzzzzzzzzzzxyx9fM9fM8WI7777777778WI9fM9fM9fM9fM9fM9fM9fNaqhYof9fMChPnuq9gN9fM9fM9fM9fM9fM9fMPlYzzzzzzzzzzzzgsl9fM9fM7D97777777777D99fM9fM9fM9fM9fM9fMVoduxvjtnNlXYpfSma9fM9fM9fM9fM9fM9fM9fM9fMVoduxvxyxgslCgP9fM8SG7777777777777778SG9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9Sb7EREJZJNcNNZQOWUOTXPQaPOeQLKaLMUNgaEdXGZTKeYFgaE9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMARY000CFONObUTbXTYaTVZPOdQMgQJLaLQYKeYGdXGbVIdXGeYF9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMCTZGMcKNaTSbROVVPSZQReTQfQKjRHMaKZfEZTJcWHgaDbVIZTJ9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMETYKNbNNZVTZUOTXPQbPNhUPiQIlRFNbJRYKdXGdXGcWHdXGdXG9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMFTXMNZPOXVRWaUWbSRhWShQJpcBsf8NbJMUNgaEdXGZTKeYFgaE9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMHTVONXSOVVPSZPPeSOgQJjRHrd9uh6ObIWkDNUNSYJZfEQXLNUN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMBcPEbPEbOFbOGbNHbMIbLJbLKbKLcJDeL9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM
 to XGfYHgXGfYGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfbNhdQieSkXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfcNingqpirgUlXGfXGfXGfXGfXGfRDWXGfXGfXGfXGfXGfXGfXGfXGfXGfZJgZIgXGfYHfaKhXGfXGfXGfXGfXGfXGfXGfbNixwxzzzzzzzzzjZnXGfXGfXGfTEZ778TEZXGfXGfXGfXGfXGfXGfXGfdQjtpuuqvbMhsntpirjanXGfXGfXGfXGfXGfXGfngqzzzzzzzzzzzzwuwXGfXGfXGfE9H777E9GXGfXGfXGfXGfXGfXGfXGfbLhaLhqkscPiqltohriYmXGfXGfXGfXGfXGfXGfpirzzzzzzzzzzzzxxxXGfXGfQDW777777777QDVXGfXGfXGfXGfXGfXGfXGfmepkboZJgspugUlpjrXGfXGfXGfXGfXGfXGfgUlzzzzzzzzzzzzpjrXGfXGfB8D777777777B8DXGeXGfXGfXGfXGfXGfjZnwvxqltfTlsourmtkboXGfXGfXGfXGfXGfXGfXGfjZnwuxyxypjrZIgXGfNCS777777777777777NCRXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfYGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfHJh7ERDJZJNcNNZQOWUOTXPQaPOeQLaJXVMTgaEdXGZTKeYFgaEXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfIJf000CFONObUTbXTYaTVZPOdQMgQJbJXZPReYGdXGbVIdXGeYFXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfKKfGMcKNaTSbROVVOSZQReTQfQKjRHcJWhWKZTJcWHgaDbVIZTJXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfMKeKNbNNZVTZUOTXPQbQNhUPiQIlRFdJVaQQdXGdXGcWHdXGdXGXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfOKdMNZPOXVRWaUVbSQhWShQJpcBsf8dKVVMTgaEdXGZTKeYFgaEXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfPLcONXSOVVPSZPPeSOgQJjRHrd9uh6eKUkWNVMTaQPhWJYPRVMTXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfVHeVIdWIcXIbYIaZJZaJZbJYcJXdJWZHcXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGfXGf
@@ -4672,7 +4645,6 @@ at 54 oM3mQBWWUZcchjjfhhceeUXXUXXcSKoK0oK0oK0oK0oK0oK0lL4XVTUXXUXXZbcgiiUXYUXXUX
 === pb-transicoes-dinamicas
 @ ext pptx
 @ file slides/samples/playback/pb-transicoes-dinamicas.pptx
-@ why measure: the frame before Window already differs
 --- !office
 clock 33
 frames 2931
@@ -4768,7 +4740,7 @@ at 45 EJOINRIMQIMRIMRINRDINCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMEINRU
 at 54 EJOINRIMQIMRIMRINRDINCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMEINRUYGKPCHMCHMBGLCHMCHMCHMEJOXacNRVVYbCHMCHMCHMikmzzzqrsCHMBFI8ABCHMCHMCHMNRVYbeLPTVYbCHMCHMCHMmnozzzuuvCHM89A777AEICHMCHMEINVYbJNRGLPCHMCHMCHMHLQZbeKOTBGK9CE9CEADHCHMCHMCHMCHMCHMCHMCHMCHMCHM7DPHKXSQYXQSdQLOMLeYFcWHQQICHMCHMCHMCHMCHMCHMIMQHMaQRZTRUdSPiQHSPIcWHdXGOOKCHMCHMCHMCHMDINRUVUWXUWYWYZMOOgSMre8ROIXTIZUHMNKCHMCHMCHMCHMGKOdffWYZVYYWXXHIIZUIIJLDHLCHMCHMCHM
 slide 8
 enter PeelOffLeft 2 advance 1
-seen 651 703 60
+seen 657 703 60
 paint prstTrans 60 prst=peelOff
 from CHMEJNCHMCHMCHMDINCHMCHMDINCHMDIMDINCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMLPTOSWQUXMQUNRVNRVOSWMQUOSWNRVPSWGLPCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMJOSegihjlRVYCHMCHMCHMCHMCHMAEICHMCHMCHMCHMCHMCHMCHMCHMCHMFJOEJNCHMFKPFKPFJOCHMCHMCHMCHMCHMCHMJOSwwxzzzzzzzzzXacCHMCHMCHMBFJ777BFJCHMCHMCHMCHMCHMCHMCHMLPTpqrpqrKPTikmlmolnoCHMCHMCHMCHMCHMCHMegizzzzzzzzzzzzuuvCHMCHMCHM8AB7778ABCHMCHMCHMCHMCHMCHMCHMZceVYbbegSWZCHMacfSVYCHMCHMCHMCHMCHMCHMhjkzzzzzzzzzzzzxxxCHMCHMAEI777777777AEICHMCHMCHMCHMCHMCHMZbeVYbcehSVYFKOopqCHMCHMCHMCHMCHMCHMCHMRVYzzzzzzzzzzzzhjlCHMCHM89A777777777889CHMCHMCHMCHMCHMCHMJNSpqropqFKOacfTXaCHMCHMCHMCHMCHMCHMCHMCHMXaduuvxxxhjlEJOCHMADG777777777777777ADGCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMAKb7EREKZJNcNNZQOWUOTXPQaPOeQLMKLOMNgaEdXGZTKeYFgaECHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMBJY000CFONObUTbXTYaTVZPOdQMgQJNKKRPKeYGdXGbVIdXGeYFCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMDKZGMcKNaTSbROVVOSZQReTQfQKjRHOKJaXEZTJcWHgaDbVIZTJCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMFLYKNbNNZVSZUOTXPQbQNhUPiQIlRFOKJSQJdXGdXGcWHdXGdXGCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMHLXMNZPOXVRWaUVbSQhWShQJpcBsf8PKIOMNgaEdXGZTKeYFgaECHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMILVONXSOVVPSZPPeSOgQJjRHrd9uh6QKHYWCOMNTQJaXDRPKOMNCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMEIOGJPHJOHJNIJMJJMKJLLKKMKJNKIGIKCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHM
 to tIEtJGtIEtIEtIEtIEtJFtIEtIFtIEtIEtIFtJFtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtPMuSPtSPuSPtQNtURtSPtTQtQNtTQtTQtSPtLHtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEuOLwgfwjiuVTtIEtIEtIEtIEtIEhFCtIEtIEtIEtIEtIEtIEtIEtIEtIEtKHtKGtIEtJFtMItIEtIEtIEtIEtIEtIEtIEuOLywwzyzzzzzyzvaYtIEtIEtIElGD877lGDtIEtIEtIEtIEtIEtIEtIEuQNxqpxqqtMIwonwjivbZtIEtIEtIEtIEtIEtIEwgfzzzzzzzzzzzzxuutIEtIEtIELA9777KA9tIEtIEtIEtIEtIEtIEtIEvcavYWvecuWUwmlwigvZXtIEtIEtIEtIEtIEtIEwjizzzzzzzzyzzzyxxtIEtIEgFC777777777fFCtIEtIEtIEtIEtIEtIEvcavZWvfduZXwpouVSwkjtIEtIEtIEtIEtIEtIEuVTzzzzzzzzzzzzwjitIEsIEF98777777777F98sIEtIEtIEtIEtIEtIEuOLxqpxqptMIxonxmlvcatIEtIEtIEtIEtIEtIEtIEvaYyuuyxxwjitKGtIEaDB777777777777777aDBtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIFtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEOKY7ESEJZJNcNNZQOWTOTXPQaPNeQLpLGcMKgaEdXGZTKeYFgaEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEPJW000CFONObUTbWTYaTVZPOdQMgQJpLFgQHeYGdXGbVIdXGeYFtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIESLWGMcKNaTSbROVVOSZQReTQfQKjRHqLEoXBZTJcWHgaDbVIZTJtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIETLVJNbNNYVTZUOTXPQbQNhUPiQHlRFrLDhRHdXGdXGcWHdXGdXGtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEVLUMNZPOWVRWaUVbSQhWShQJocBsf8sLDcMKgaEdXGZTKeYFgaEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEXLTONXSOVVPSZPPeSOgQJjRHrd9uh6tLCvX8cNKhRGoXBgQIcNKtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEnJIlJJmKInKHoKHpKGqKFrKEsKDtKDtJDtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIE
@@ -4976,7 +4948,7 @@ at 45 FSdFSdFSdLWfKVfLWfKWfIUeFSdFSdFSdFSdFSdFSdFSdFSdFSdFSdFSdFSdFSdFSdFSdFSdFS
 at 54 BTgHXjHXiHYjHXiGXiBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgJZjIYjBTgBTgBTfBTgBTgBTgBTgPdmNblUgoGWiBTgBTgNblyyyxyyJZjBTf8CGBTfBTgBTgBTgMbkRemRemMblBTgBTgRemzzzzzzNbl9JQ7779JQBTgBTgBTgTfnNblUfnGXiBTgBTgBUgUfnSenBTg9JR9IO9KQBUgBUgBTgBTgBTgBTgBTgBTgBTgAOeAEOPPaWQUbQNQSUcWHeYGRWRBTgBTgBTgBTgBTgBTgBTgDRgLNbUQWbRRhQJUTSeXGcWHQVSBTgBTgBTgBTgBTgBTgBTgFReQOXZRSgSNpbBVVQVWOVWOMVWBTgBTgBTgBTgBTgBTgBTgBTgCTgCTfCTfCTfBTgBTgBTgBTg
 slide 24
 enter WindowVertical 2 advance 1
-seen 2138 2200 60
+seen 2140 2200 60
 paint window 60 dir=vert
 from 9UiBWiAViAViAVi9UiAViAViAVi9UiBVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiIakMcmJalMclMcmMclKblLcmMclKbl9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiHZkdmsgotPen9Ui9Ui9Ui9Ui9Ui9OY9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCWjCWj9UiAViEXj9Ui9Ui9Ui9Ui9Ui9Ui9UiHZkwxyzzzzzzzzzVhp9Ui9Ui9Ui9Qc7789Qb9Ui9Ui9Ui9Ui9Ui9Ui9UiLbmnsvptwHZknsvhotakq9Ui9Ui9Ui9Ui9Ui9Uidmrzzzzzzzzzzzzuwx9Ui9Ui9Ui7DH7778DH9Ui9Ui9Ui9Ui9Ui9Ui9UiGYkFYjiptKalDXjdmrXip9Ui9Ui9Ui9Ui9Ui9Uigoszzzzzzzzzzzzxxy9Ui9Ui8OY7777777779OX9Ui9Ui9Ui9Ui9Ui9Ui9UialrYjpBWjJalOdnjpt9Ui9Ui9Ui9Ui9Ui9UiPenzzzzzzzzzzzzgos9Ui9Uh7BD7777777777BD9Uh9Ui9Ui9Ui9Ui9UiVhpuwxjpuPenmrukquakq9Ui9Ui9Ui9Ui9Ui9Ui9UiVhpuwxxxygosCWj9Ui8LT7777777777777778LT9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiAVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Oi7ESDKZJNcNNZQOWUOTXPQaPOeQLKTZNRUgaEdXGZTKeYFgaE9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiANg000CFONObUTbXTYaTVZPOdQMgQJLTZQUReYGdXGbVIdXGeYF9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCPgGMcKNaTSbROVVOSZQReTQfQKjRHMTYZbLZTJcWHgaDbVIZTJ9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiEPfJNcNNZVTZUOTXPQbQNhUPiQIlRFNTXRVRdXGdXGcWHdXGdXG9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiGPeMNZPOXVRWaUWbRRhWShQJpcBsf8NTXNRUgaEdXGZTKeYFgaE9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiHQdONXSOVVPSZPPeSOgQJjRHrd9uh6OTWWeONRUSVQZbKRUSNRU9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCTgETfFTeGTdHTcITbITbJTaKTZLUYDUe9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui
 to 9fMAgN9fM9gNAgN9fM9fNAgNAgNAgNAgN9gN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMJjULkVLkVKjVLkVMkWKjVLkWLkWMkWEhQ9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMHiSdqigslPlZ9fM9fM9fM9fM9fM8XI9fM9fM9fM9fM9fM9fM9fM9fM9fMChPBgO9fM9fMBgOAgO9fM9fM9fM9fM9fM9fMHiSwyxzzzzzzzzzVnd9fM9fM9fM8aK7879ZK9fM9fM9fM9fM9fM9fM9fMKkVnuqpvsGiSAgOqvsRma9fM9fM9fM9fM9fM9fMdqizzzzzzzzzzzzuxv9fM9fM9fM7HB7778GB9fM9fM9fM9fM9fM9fM9fMFiREhRismJjUaqhhsmRma9fM9fM9fM9fM9fM9fMgslzzzzzzzzzzzzxyx9fM9fM8WI7777777778WI9fM9fM9fM9fM9fM9fM9fNaqhYofIjTpvrjtndrj9fM9fM9fM9fM9fM9fMPlYzzzzzzzzzzzzgsl9fM9fM7D97777777777DA9fM9fM9fM9fM9fM9fMVoduxvjtnQmZLkVdqiXoe9fM9fM9fM9fM9fM9fM9fMVodtxvxyxgslCgP9fM8SG7777777777777778SG9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9Sb7ERDJZJNcMNZQOWUOTXPQaPOeQLKaLMUNgaEdXGZTKeYFgaE9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMARY000CFONObUTbWTYZTVZPOdQMgQJLaLQYKeYGdXGbVIdXGeYF9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMCSZGMcKNaTSbROVVPSZRReTQfQKjRHMaKZfEZTJcWHgaEbVIZTJ9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMETYJNbNNZVTZUOTXPQbQNhUPiQIlRFNbJRYJdXGdXGcWHdXGdXG9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMFTXMNaPOXVRWaUVbSRgWSgRJocBsf8NbJMUNgaEdXGZTKeYFgaE9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMHTVONYSOVVPSZPPdSOfQJjRHrd9uh6ObIWkDNUNSYJZfEQXLNUN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMBcPEaPEbOFbOGbNHbMIbLJbLKbKLcJDeL9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM
@@ -5095,7 +5067,6 @@ at 54 AAGDDKBBHDDK88F77E77E77E77E77E77E77E77E77E77E77E77E77E77E77E77E77E77E77E77
 === pb-transicoes-variantes
 @ ext pptx
 @ file slides/samples/playback/pb-transicoes-variantes.pptx
-@ why measure: the frame before Wipe left already differs
 --- !office
 clock 33
 frames 3570
@@ -5308,7 +5279,7 @@ at 45 CKNGKOHLPGMPGLOHNQGLOGMPGMPGNPAGKAGK9HKAHKAFJAGK9HKAEJAFJAGKAFJ9HLAFJCIMPU
 at 54 DHLGKOHLPGKOGKOHLPGKOGKOGKOGKOAEJAEJAFJAEJAEJAEJAEJAEJAEJAFJAEJAFJAEJCGLPTWEIMAEJAEJAEIAEJAEJAEJBGKSVYJNQQTWAEJAFJAEJijlzzzqrsAFJ9DG89AAEJAEJAEJBGKYacYacWYbAEJAFJAEJlmozzzuuuAFJ78A7779CGAFJAEJAEJLOSIMQPTWAEJAEJAEJFJNYacJMQAEI8BD8BD9CFAFJAEJAEJAEJAEJAFJAEJAEJAEJ7DOHKYSQYXQSdQLNLJeYFcWHQPHAEJAEJAEJAFJAEJAEJAEJGLaQQaUOSdSPiQHROGcWHdXGNNIAEJAEJAEJAFJAEJAEJAEJKMXTPVbSRhSLre8QMGXTHYUHLMIAEJAEJAEJAFJAEJAEJAEJCGLDGKEGJFGJGGIBFJAEJAFJAFJ
 slide 17
 enter StripsLeftUp 2 advance 1
-seen 1499 1545 60
+seen 1499 1540 60
 paint strips 60
 from AEJCGLAEJAFJAFJBGKBFJBFJBFKAFJCGLDHLBGKAFJAEJBFKAFJBGKAEJBGKAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJJNRMPTNQUNQUNQTMPTNQTLPSMQTKNRNQTJMQORUMPTNQTKORNQTNQUMPSAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJIMPdfhgikQTWAEJAEJAEJAEJAEJ9CGAEJAEJAEJAEJAEJAEJAEJAEJAEJAFJCHLAEJAFJFJNAEJAEJAEJAEJAEJAEJAEJIMPwwwzzzzzzzzzWYbAEJAEJAEJ9DH7779DHAEJAEJAEJAEJAEJAEJAEJGKOkmnhjkAEJkmnhikaceAEJAEJAEJAEJAEJAEJdfhzzzzzzzzzzzzuuuAEJAEJAEJ89A77789AAEJAEJAEJAEJAEJAEJAEJFJNRUXhjkGKOqqrcegLOSAEJAEJAEJAEJAEJAEJgijzzzzzzzzzzzzxxxAEJAEJ9CG7777777779CFAEJAEJAEJAEJAEJAEJAEJKORhjkGKOopqJNRnopAEJAEJAEJAEJAEJAEJQTWzzzzzzzzzzzzgijAEJAEJ789777777777789AEJAEJAEJAEJAEJAEJAEJKORgikAEJhjllmnZbdAEJAEJAEJAEJAEJAEJAEJWYbuuvxxxgikDHLAEJ9BE7777777777777779BEAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAFJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJ9Ja7ESDKZJNcNNZQOWUOTXPQaPOeQLLIJNLMgaEdXGZTKeYFgaEAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAIX000CFONObUTbXTYaTVZPOdQMgQJMIIRPJeYGdXGbVIdXGeYFAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJDKYGMcKNaTSbROVVOSZQReTQfQKjRHMIHZWDZTJcWHgaDbVIZTJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJEKXKNcNNZVTZUOTXPQbQNhUPiQIlRFNIHSQJdXGdXGcWHdXGdXGAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJGKWMNZPOXVRWaUWbSRhWShQJpcBsf8OJGNLMgaEdXGZTKeYFgaEAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJIKUONXSOVVPSZPPeSOgQJjRHrd9uh6PJFXVBNLMSPIZWCRPJNLMAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJCGMEHNFHMGHLHHKIIJJIJKIILIHMIGEGIAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJ
 to oK0oL2oK1oK1oK1oK1oL2oM4oL3oK1oK0oK0oL1oK1oK1oK1oK1oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0pSCqUEqUFqUFqTDqTEpTEqTEpQApSDqUGqUFpSCqVGpSDpQ9oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0pQ9uhZvkdrXJoK0oK0oK0oK0oK0dG2oK0oK0oK0oK0oK0oK0oK0oK0oK0oK1oM3oK1pN5pN5oM3oK0oK0oK0oK0oK0oK0pQ9ywvzzzzzzzzzsbQoK0oK0oK0hH1877gH1oK0oK0oK0oK0oK0oK0oK0pO7vnhvleoN5vlfvnivnioK0oK0oK0oK0oK0oK0uhZzzzzzzzzzzzzxvtoK0oK0oK0JA5777JA5oK0oK0oK0oK0oK0oK0oK0pO6sYLvleoK0oK0teUrXKoK0oK0oK0oK0oK0oK0ukczzzzzzzzzzzzyxwoK0oK0cG2777777777cG2oK0oK0oK0oK0oK0oK0oK0qSCvleoK0oM4vploK1oK0oK0oK0oK0oK0oK0rXJzzzzzzzzzzzzukdoK0nJ0E96777777777E96nJ0oK0oK0oK0oK0oK0oK0qSCukdoK0teUrYMoK0oK0oK0oK0oK0oK0oK0oK0sbQxvtyxwukdoM3oK0XE3777777777777777XF3oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0NKT7ERDKZJNcNNZQOWUOTXPQaPOeQLlM6aNGgaEdXGZTKeYFgaEoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0OKR000CFONObUTbXTYaTVZPOdQMgQJmM6eQDeYGdXGbVIdXGeYFoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0QLSGMcKNaTSbROVVPSZQReTQfQKjRHnM5nY7ZTJcWHgaDbVIZTJoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0SMQKNcNNYVTZUOTXPQbPNhUPiQIlRFoM4fRCdXGdXGcWHdXGdXGoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0TMPMNaPOXVRWaUWbSRhWShQJpcBsf8oM4aNGgaEdXGZTKeYFgaEoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0VMOONXSOVVPSZPPdSOgQJjRHrd9uh6pM3tY1aNGfRCmY6eQDaNFoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0jK6hL9iL8jL7kL6lL6mL5nM4oM3pM3oK1oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0
@@ -5321,7 +5292,7 @@ at 45 XKCbNEdNEeODgNBhOBiOAkOAkL5lK2lJ1mJ0nK0nK0oK0oK0ZI7bI6dI5fI4gJ4iJ3jJ2lL4pW
 at 54 mM5nP8oP8oP9oO7pP7pP7pP8oL3oK0oK0oK0oK0oK0oK0oK0mJ0nK0oK0oK0oK0oK0oK0oL2rWIoN5oK0oK0lJ1oK0oK0oK0oL2rYMqSDsaOoK0oK0oK0vlfzzzwspoK0eH2JA5oK0oK0oK0oL2tdSoK1saOoK0oK0oK0wojzzzxutnK0GA5777cG2oK0oK0oK0qSDpP8oN5oK0oK0oK0pO7tdSpRBjI1SD3SD3ZF3oK0oK0oK0oK0oK0oK0oK0oK0oK0DDLHKXSQYXQSdQLhNAeYFcWHjR7oK0oK0oK0oK0oK0oK0oK0MMWQQaUOSdSPiQHlQ7cWHdXGhQ9oK0oK0oK0oK0oK0oK0oK0RNTTPVbSRhSLre8mP6eUEfVEiP7oK0oK0oK0oK0oK0oK0oK0lK4lK4mK3nL2oL2oK0oK0oK0oK0
 slide 18
 enter StripsRightUp 2 advance 1
-seen 1591 1634 60
+seen 1591 1633 60
 paint strips 60 dir=ru
 from oK0oL2oK1oK1oK1oK1oL2oM4oL3oK1oK0oK0oL1oK1oK1oK1oK1oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0pSCqUEqUFqUFqTDqTEpTEqTEpQApSDqUGqUFpSCqVGpSDpQ9oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0pQ9uhZvkdrXJoK0oK0oK0oK0oK0dG2oK0oK0oK0oK0oK0oK0oK0oK0oK0oK1oM3oK1pN5pN5oM3oK0oK0oK0oK0oK0oK0pQ9ywvzzzzzzzzzsbQoK0oK0oK0hH1877gH1oK0oK0oK0oK0oK0oK0oK0pO7vnhvleoN5vlfvnivnioK0oK0oK0oK0oK0oK0uhZzzzzzzzzzzzzxvtoK0oK0oK0JA5777JA5oK0oK0oK0oK0oK0oK0oK0pO6sYLvleoK0oK0teUrXKoK0oK0oK0oK0oK0oK0ukczzzzzzzzzzzzyxwoK0oK0cG2777777777cG2oK0oK0oK0oK0oK0oK0oK0qSCvleoK0oM4vploK1oK0oK0oK0oK0oK0oK0rXJzzzzzzzzzzzzukdoK0nJ0E96777777777E96nJ0oK0oK0oK0oK0oK0oK0qSCukdoK0teUrYMoK0oK0oK0oK0oK0oK0oK0oK0sbQxvtyxwukdoM3oK0XE3777777777777777XF3oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0NKT7ERDKZJNcNNZQOWUOTXPQaPOeQLlM6aNGgaEdXGZTKeYFgaEoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0OKR000CFONObUTbXTYaTVZPOdQMgQJmM6eQDeYGdXGbVIdXGeYFoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0QLSGMcKNaTSbROVVPSZQReTQfQKjRHnM5nY7ZTJcWHgaDbVIZTJoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0SMQKNcNNYVTZUOTXPQbPNhUPiQIlRFoM4fRCdXGdXGcWHdXGdXGoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0TMPMNaPOXVRWaUWbSRhWShQJpcBsf8oM4aNGgaEdXGZTKeYFgaEoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0VMOONXSOVVPSZPPdSOgQJjRHrd9uh6pM3tY1aNGfRCmY6eQDaNFoK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0jK6hL9iL8jL7kL6lL6mL5nM4oM3pM3oK1oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0oK0
 to UXXVYYUYYUYYUYYVZZUYYVYYWZZVYYUYYUXXUYYUXXUYYUYYVYYUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXaddbeebeebeecffdffaddceeZccbdebeecefZcccffbddcffUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXYccmnnnppdggUXXUXXUXXUXXUXXOQRUXXUXXUXXUXXUXXUXXUXXUXXUXXUYYVZZUXXUYYXaaUXXUXXUXXUXXUXXUXXUXXYccxxxzzzzzzzzzhjjUXXUXXUXXQTT777QTTUXXUXXUXXUXXUXXUXXUXXXaaqrroppUXXrssnpphjjUXXUXXUXXUXXUXXUXXlnnzzzzzzzzzzzzwwwUXXUXXUXXDEE777DEEUXXUXXUXXUXXUXXUXXUXXXaaehhoppUXXpqrmoogiiUXXUXXUXXUXXUXXUXXnppzzzzzzzzzzzzxxyUXXUXXNQQ777777777NQQUXXUXXUXXUXXUXXUXXUXXaddoppWZZsstdggoppUXXUXXUXXUXXUXXUXXdggzzzzzzzzzzzzoppUXXTXXBBB777777777BBBTXXUXXUXXUXXUXXUXXUXXaddnppVYYrssqrrjkkUXXUXXUXXUXXUXXUXXUXXhjjwwwxxyoppVZZUXXLNN777777777777777LNNUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUYYUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXGPf7EREKZJNcNNZQOWUOTXPQaPOeQLYVSTSRgaEdXGZTKeYFgaEUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXHOc000CFONObUTbXTYaTVZPOdQMgQJZVSXVOeYGdXGbVIdXGeYFUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXJQdGMcKNaTSbROVVOSZQReTQfQKjRHaVRgcIZTJcWHgaDbVIZTJUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXLQbJNbNNZVTZUOTXPQbQNhUPiQIlRFaVQYWNdXGdXGcWHdXGdXGUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXNQaMNZPOXVRWaUVbSQhWShQJpcBsf8bVQTSRgaEdXGZTKeYFgaEUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXOQZONXSOVVPSZPPeSOgQJjRHrd9uh6cVPifJTSQYWNgcHXVOUSQUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXSVXTVXUVWVVVVVVWVUXVTYVSZWSaWRWXVUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXX
@@ -5399,7 +5370,7 @@ at 45 CWjGYkHZkGYkGYkGYkGYkGYkGYkAVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiBViPd
 at 54 CWjGYkHZkGYkGYkGYkGYkGYkGYkAVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiBViPdnDXj9Ui9Ui9Tf9Ui9Ui9UiCWjVhpLbmQen9Ui9Ui9Uiiptzzzqtw9Ui9Pa8DH9Ui9Ui9UiBViWipGYkZkq9Ui9Ui9Uilruzzzuwx9Ui7CF7779OX9Ui9UiFYkUgpNcmPen9Ui9Ui9UiFYkXiqIal9Se8JP8IP8MV9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui7FSHKYSQYXQSdQLNTWeYFcWHPXT9Ui9Ui9Ui9Ui9Ui9Ui9UiFOeQQaUOSdSPiQHRWTcWHdXGOVU9Ui9Ui9Ui9Ui9Ui9Ui9UiKObTPVbSRhSLre8QVUXWLYWLMUW9Ui9Ui9Ui9Ui9Ui9Ui9UiBUhCUgDUfEUeGUdBUgBUhBTgCTf
 slide 24
 enter WipeLeft 2 advance 1
-seen 2138 2198 60
+seen 2148 2194 60
 paint wipe 60
 from 9UiBWiAViAViBWiAViBWi9UiAViCWjCWjAVi9UiAViAViAViAViAViAVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiKalMcmMcmOdmLblMcmMclJalMclMcmJalLbmMcmJalNdmMcmMcmDXj9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiHZkdmsgotPen9Ui9Ui9Ui9Ui9Ui9OY9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCWjCWj9UiAViEXj9Ui9Ui9Ui9Ui9Ui9Ui9UiHZkwxyzzzzzzzzzVhp9Ui9Ui9Ui9Qc7789Qb9Ui9Ui9Ui9Ui9Ui9Ui9UiLbmnsvptwHZknsvhotakq9Ui9Ui9Ui9Ui9Ui9Uidmrzzzzzzzzzzzzuwx9Ui9Ui9Ui7DH7778DH9Ui9Ui9Ui9Ui9Ui9Ui9UiGYkFYjiptKalDXjdmrXip9Ui9Ui9Ui9Ui9Ui9Uigoszzzzzzzzzzzzxxy9Ui9Ui8OY7777777779OX9Ui9Ui9Ui9Ui9Ui9Ui9UialrYjpBWjJalOdnjpt9Ui9Ui9Ui9Ui9Ui9UiPenzzzzzzzzzzzzgos9Ui9Uh7BD7777777777BD9Uh9Ui9Ui9Ui9Ui9UiVhpuwxjpuPenmrukquakq9Ui9Ui9Ui9Ui9Ui9Ui9UiVhpuwxxxygosCWj9Ui8LT7777777777777778LT9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiAVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Oi7ESDKZJNcNNZQOWUOTXPQaPOeQLKTZNRUgaEdXGZTKeYFgaE9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiANg000CFONObUTbXTYaTVZPOdQMgQJLTZQUReYGdXGbVIdXGeYF9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCPgGMcKNaTSbROVVOSZQReTQfQKjRHMTYZbLZTJcWHgaDbVIZTJ9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiEPfJNcNNZVTZUOTXPQbQNhUPiQIlRFNTXRVRdXGdXGcWHdXGdXG9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiGPeMNZPOXVRWaUWbRRhWShQJpcBsf8NTXNRUgaEdXGZTKeYFgaE9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiHQdONXSOVVPSZPPeSOgQJjRHrd9uh6OTWWeONRUSVQZbKRUSNRU9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCTgETfFTeGTdHTcITbITbJTaKTZLUYDUe9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui
 to 9fNBgOAgNAgNAgNBgOBgOBgOAgN9fMAgN9fMAgN9fNAgO9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fNKjULkVLkVNlXJjULjVEhQMkWLkVNkXJjUNkXLkWMkW9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMHiSdqigslPlZ9fM9fM9fM9fM9fM8WI9fM9fM9fM9fM9fM9fM9fM9fN9fMChPBgO9fM9fMBgOAgO9fM9fM9fM9fM9fM9fMHiSwyxzzzzzzzzzVnd9fM9fM9fM9ZK7879ZK9fM9fM9fM9fM9fM9fM9fNKkVnuqpvsGiSAgOqvsRma9fM9fM9fM9fM9fM9fMdqizzzzzzzzzzzzuxv9fM9fM9fM7HB7778GB9fM9fM9fM9fM9fM9fM9fNFiREhRismJjUbqhhsmRma9fM9fM9fM9fM9fM9fMgslzzzzzzzzzzzzxyx9fM9fM8WI7777777778WI9fM9fM9fM9fM9fM9fN9fNaqhYofIjTpvrjtndrj9fM9fM9fM9fM9fM9fMPlYzzzzzzzzzzzzgsl9fM9fM7D97777777777D99fM9fM9fM9fM9fM9fNVoduxvjtnQmZLkVdqiXoe9fM9fM9fM9fM9fM9fM9fMVoduxvxyxgslCgP9fM8SG7777777777777778SG9fM9fM9fM9fM9fN9fM9fM9fM9fM9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9Sb7EREJZJNcNNZQOWUOTXPQaPOeQLKaLMUNgaEdXGZTKeYFgaE9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMARY000CFONObUTbXTYaTVZPOdQMgQJLaLQYKeYGdXGbVIdXGeYF9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMCSZGMcKNaTSbROVVPSZQReTQfQKjRHMaKZfEZTJcWHgaDbVIZTJ9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMETYKNbNNZVTZUOTXPQbPNhUPiQIlRFNbJRYKdXGdXGcWHdXGdXG9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMFTXMNZPOXVRWaUWbSRhWShQJpcBsf8NbJMUNgaEdXGZTKeYFgaE9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMHTVONXSOVVPSZPPeSOgQJjRHrd9uh6ObIWkDNUNSYJZfERXLNUN9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fMBcPEbPEbOFbOGbNHbMIbLJbLKbKLcJDeL9fM9fM9fM9fM9fM9fM9fM9fN9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM9fM
@@ -5480,7 +5451,7 @@ at 45 UXXUXXUXXUXXUXXUXXUXXYbbjlladdUXXUXXQTTUXXUXXUXXWZZikkehhgiiUXXUXXUXXrsszz
 at 54 VZZYbbXaaYbcXaaYbbYbbXaaUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXYbbklladdUXXUXXQTTUXXUXXUXXWZZjkkfhhgiiUXXUXXUXXrsszzzwwwUXXMOOBBCTXXUXXUXXWaajkllmmikkUXXUXXUXXoppzzztttTWXAAA777LNNUXXUXXUYYceeWaaZccUXXUXXUXXRWaZcgUXZSTUPONNOPSSNVXUWYVUXXUXXUXXUXXUXXUXXUXXBGPJLXTQYZRSeQLZWPdXHdXHYXPUXXUXXUXXUXXUXXUXXUXXKOcRQZVPSeSPjRHbXOcWHdXGYWPUXXUXXUXXUXXUXXUXXUXXOPZTPUbSRhSLqeAaXQZWNaXNWXSYUQYUQYUQYUQYUQYUQYUQYUQYUQYUQYUQYUQYUQYUQYUQYUQ
 slide 31
 enter PushRight 2 advance 1
-seen 2731 2791 60
+seen 2732 2790 60
 paint push 60 dir=r
 from UXXVYYUYYVYYUXXUXXVZZWZZUYYUYYUXXUYYUYYUYYUYYUYYUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXZccbeebdebeeZcccefbeeZccceebeebeeaddcefceeZccUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXYccmnnnppdggUXXUXXUXXUXXUXXOQRUXXUXXUXXUXXUXXUXXUXXUXXUXXWZZVZZUXXUYYWaaUXXUXXUXXUXXUXXUXXUXXYccxxxzzzzzzzzzhjjUXXUXXUXXQTT777QTTUXXUXXUXXUXXUXXUXXUXXceersssttZccrssrrrgiiUXXUXXUXXUXXUXXUXXlnnzzzzzzzzzzzzwwwUXXUXXUXXDEE777DEEUXXUXXUXXUXXUXXUXXUXXVYYaddqrrbddrssYbbqrrUXXUXXUXXUXXUXXUXXnppzzzzzzzzzzzzxxyUXXUXXNQQ777777777NQQUXXUXXUXXUXXUXXUXXZccYbbmoogiisstYccqrrUXXUXXUXXUXXUXXUXXdggzzzzzzzzzzzzoppUXXTXXBBB777777777BBBTXXUXXUXXUXXUXXUXXdffrsssttaccpqqstteggUXXUXXUXXUXXUXXUXXUXXhjjwwwxxyoppVZZUXXLNN777777777777777LNNUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUYYUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXGPf7EREKZJNcNNZQOWUOTXPQaPOeQLYVSTSRgaEdXGZTKeYFgaEUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXHOc000CFONObUTbXTYaTVZPOdQMgQJZVSXVOeYGdXGbVIdXGeYFUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXJQdGMcKNaTSbROVVOSZQReTQfQKjRHaVRgcIZTJcWHgaDbVIZTJUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXLQbJNbNNZVTZUOTXPQbQNhUPiQIlRFaVQYWNdXGdXGcWHdXGdXGUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXNQaMNZPOXVRWaUVbSQhWShQJpcBsf8bVQTSRgaEdXGZTKeYFgaEUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXOQZONXSOVVPSZPPeSOgQJjRHrd9uh6cVPifJTSQYWNgcHXVOUSQUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXSVXTVXUVWVVVVVVWVUXVTYVSZWSaWRWXVUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXX
 to CHMEINCHMEJNDINDIMFJOEJOCHMCHMCHMDINCHMDIMDHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMKOTOSVNRURUYMQUOSWOSVLPTMQUOSWOSVNRVOSWNRVIMRCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMJOSegihjlRVYCHMCHMCHMCHMCHMBEICHMCHMCHMCHMCHMCHMCHMCHMCHMFKOEJOCHMCHMFJOCHMCHMCHMCHMCHMCHMCHMJOSwwxzzzzzzzzzXacCHMCHMCHMBFJ777BFJCHMCHMCHMCHMCHMCHMCHMOSWmnpopqKOSZcexxyEJOCHMCHMCHMCHMCHMCHMegizzzzzzzzzzzzuuvCHMCHMCHM8AB7778ABCHMCHMCHMCHMCHMCHMCHMEJOMQUlnoIMROSVqrsEJOCHMCHMCHMCHMCHMCHMhjkzzzzzzzzzzzzxxxCHMCHMAEI777777777AEICHMCHMCHMCHMCHMCHMJOSJNRfhjRUYCHMqrsEJOCHMCHMCHMCHMCHMCHMRVYzzzzzzzzzzzzhjlCHMCHM89A777777777889CHMCHMCHMCHMCHMCHMQTXnopopqLPTCHMpqrEJNCHMCHMCHMCHMCHMCHMCHMXaduuvxxxhjlEJOCHMADG777777777777777ADGCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMAKb7EREJZJNcNNZQOWUOTXPQaPOeQLMKLOMNgaEdXGZTKeYFgaECHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMBJY000CFONObUTbXTYaTVZPOdQMgQJNKKRPKeYGdXGbVIdXGeYFCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMDKZGMcKNaTSbROVVOSZQReTQfQKjRHOKJaXEZTJcWHgaDbVIZTJCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMFLYKNbNNZVSZUOTXPQbQNhUPiQIlRFOKJSQJdXGdXGcWHdXGdXGCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMHLXMNaPOXVRWaUVbSQhWShQJpcBsf8PKIOMNgaEdXGZTKeYFgaECHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMILVONXSOVVPSZPPeSOgQJjRHrd9uh6QKHYWCOMNTQJaXDRPKOMNCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMEIOGJPHJOHJNIJMJJMKJLLKKMKJNKIGIKCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHM
@@ -5612,7 +5583,6 @@ at 54 AAGEDKCCJDDJDDJBBIDDK88F77E77E77E77E77E77E77E77E77E77E77E77E77E77E77E77E77
 === pb-transicoes-variantes-3d
 @ ext pptx
 @ file slides/samples/playback/pb-transicoes-variantes-3d.pptx
-@ why measure: the frame before three of the transitions already differs
 --- !office
 clock 33
 frames 5208
@@ -5721,7 +5691,7 @@ at 45 E9BOCCE66433H98MA9F99MA9I98RB9Q97cCAS98O87aC9cCAP97UA8P97R97XB9UA8J65WCAfL
 at 54 dFClLIqNKpMJrNKrMJnLIsMJoMJrKHsHEtIErHDsHEsIEtIErHEsIEsHEtIErHEsHEsHEtJGvVStLItIEtIEqHEtIEtIEtIEtKGvaYuROuUStIEtIEtIExkjzzzxrrtIEiFCKA9tIEtIEtIEuSPvcavfevdbtIEtIEtIExnmzzzyuutIEI98777fFCtIEtIEtJGvZXuROuVStIEtIEtIEuMJwcauPMoHDVCAVCAcEBtIEtIEtIEtIEtIEtIEtIEtIEtIEEDNHKXSQYXQSeQLjMHeYFcWHmQEtIEtIEtIEtIEtIEtIEtIENMZQQaUOTdSPiQHoPEcWHdXGkPGtIEtIEtIEtIEtIEtIEtIESMWTPVbSRhSLre8pODfUHgVGmNFtIEtIEtIEtIEtIEtIEtIEqIGqJGrJFsJEtJDtIEtIEtIEtIE
 slide 9
 enter GlitterDiamondRight 2 advance 1
-seen 743 803 60
+seen 753 796 60
 paint glitter 60
 from tIEtJGtJGtIEtKGtIEtIEtJFtIFtJGtLHtJFtIFtIEtJFtIEtJFtIEtJFtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtPMtTQtROtSPtSQtSPtSQtTQtQNtROtOLtTQtROtTQtQNtTRtTQtSPtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEuOLwgfwjiuVTtIEtIEtIEtIEtIEhFCtIEtIEtIEtIEtIEtIEtIEtIEtIEtKHtKGtIEtJFtMItIEtIEtIEtIEtIEtIEtIEuOLywwzzzzzzzzzvaYtIEtIEtIElGD877lGDtIEtIEtIEtIEtIEtIEtIEuQNxqpxqqtMIwonwjivbZtIEtIEtIEtIEtIEtIEwgfzzzzzzzzzzzzxuutIEtIEtIELA9777KA9tIEtIEtIEtIEtIEtIEtIEvcavYWveduWUwmlwigvZXtIEtIEtIEtIEtIEtIEwjizzzzzzzzzzzzyxxtIEtIEgFC777777777fFCtIEtIEtIEtIEtIEtIEvcavZWvfduZXwpouVSwkjtIEtIEtIEtIEtIEtIEuVTzzzzzzzzzzzzwjitIEsIEF98777777777F98sIEtIEtIEtIEtIEtIEuOLxqpxqptMIxonxmlvcatIEtIEtIEtIEtIEtIEtIEvaYyuuyxxwjitKGtIEaDB777777777777777aDBtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIFtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEOKY7ERDJZJNcNNZQOWUOTXPQaPOeQLpLFcMKgaEdXGZTKeYFgaEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEPJV000CFONOaUTbXTYaTVZPOdQMgQJqLFgQHeYGdXGbVIdXGeYFtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIESLWGMcKNaTSbROVVOSZQReTQfQKjRHqLEoXBZTJcWHgaDbVIZTJtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIETLVKNbNNZVTZUOTXPQbQNhUPiQIlRFrLDhRHdXGdXGcWHdXGdXGtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEVLUMNZPOXVRWaUVbSQhWShQJpcBsf8sLDcMKgaEdXGZTKeYFgaEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEXLTONYSOVVPSZPPeSOgQJjRHrd9uh6tLCvX8cMKhRGoXBgQIcNKtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEnJIlJJmKInKHoKHpKGqKFrKEsKDtLDtJDtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIEtIE
 to 6jb8jc8jc6jb9kc6jb6jb7jb8jc7jb8jcAkc7jb6jb6jb7jb6jb7jb6jb7jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbFlfLnhHmgJmgKmhJmhKmhLnhKnhGmfHmgElfKnhImgKnhHmfLnhKnhImg6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbElebspftqNoi6jb6jb6jb6jb6jb6ZT6jb6jb6jb6jb6jb6jb6jb6jb6jb9kc8jc6jb7jbAkd6jb6jb6jb6jb6jb6jb6jbElewyxzzzzzzzzzUpl6jb6jb6jb6cW7886cW6jb6jb6jb6jb6jb6jb6jbGmfnvuovuDleovuhtrTpl6jb6jb6jb6jb6jb6jbbspzzzzzzzzzzzztxw6jb6jb6jb7IF7777HF6jb6jb6jb6jb6jb6jb6jbWqmRpkZrnVqmnvtNoimvt6jb6jb6jb6jb6jb6jbetqzzzzzzzzzzzzxyy6jb6jb6YS7777777776YS6jb6jb6jb6jb6jb6jbVqmSpkZroPojQpkUqllut6jb6jb6jb6jb6jb6jbNoizzzzzzzzzzzzftq6jb6ia7DC7777777777DC6ia6jb6jb6jb6jb6jbEleovunvuBkdlvtkusOoj6jb6jb6jb6jb6jb6jb6jbTqltxwxyyftq9kc6jb6UP7777777777777776UP6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb8Tg7ERDKZJNcNNZQOWUOTXPQaPOeQLIdVLVSgaEdXGZTKeYFgaE6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb9Sd000CFONObUTbXTYaTVZPOdQMgQJJdUPZPeYGdXGbVIdXGeYF6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbBUeGMcKNaTSbROVVPSZQReTQfQKjRHKdTYgJZTJcWHgaDbVIZTJ6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbDUdJNcNNZVTZUOTXPQbQNhUPiQIlRFLdTQZOdXGdXGcWHdXGdXG6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbFUbMNZPOXVRWaUWbRQhWShRJpcBsf8LdSLVSgaEdXGZTKeYFgaE6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbGUaONXSOVVPSZPPeSOgQJjRGrd9uh6MdRUmKMVRRZOYgIPYPMVR6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb9faBdZCdZDdYEdXFeWGeVHeVIeUJeTAhY6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb
@@ -5916,7 +5886,7 @@ at 45 FSdFSdFSdFSdGTdXflagmFSdFSdqsuyyyLWfCLTCLTFSdFSdFSdFSdFSdFSdHTeOYhPZiFSdFS
 at 54 BTgCUhGXiHXiIYjHYjGXiHXjHXjEWiBTgBTgBTgBTgBTgBTgBTgBTgHYjEViDVhBTgBTgFWhiotdlrBUgBTgANXBTgBTgBTgBTgEVhckqNblVgoBTgBTgUgnzyzzzzJYj9LT79ABSeBTgBTgBTgFWiYipQdmPcmBTgBTgGXinruhnsBTf7AC7889JPBTgBTgBTgBTgBTgBTgBTgBTgBTgAPdCLXKRcORYRRUJTZRWSOUUGVcBTgBTgBTgBTgBTgBTgBTgCPeLMYUPVbSRhQIQUTdXGcWHIUZBTgBTgBTgBTgBTgBTgBTgGQdROWaRSgSMqcARWScWHdXGHUaBTgBTgBTgBTgBTgBTgBTgCTfETeGTcJTaNTXCUfDUeEUdBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTgBTg
 slide 24
 enter SwitchRight 2 advance 1
-seen 2138 2201 60
+seen 2139 2201 60
 paint switch 60 dir=r
 from 9UiBWi9UiBViBWi9UiCWjBViAViCWjCWjAVi9Ui9UiAViAViAViAViAVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiHZkKalMcmNcmMcmMclPdmLblMcmNdmIakKblNcmMcmKblNcmKblHZk9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiHZkdmsgotPen9Ui9Ui9Ui9Ui9Ui9OY9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCWjCWj9UiAViEXj9Ui9Ui9Ui9Ui9Ui9Ui9UiHZkwxyzzzzzzzzzVhp9Ui9Ui9Ui9Qc7789Qb9Ui9Ui9Ui9Ui9Ui9Ui9UiLbmnsvptwHZknsvhotakq9Ui9Ui9Ui9Ui9Ui9Uidmrzzzzzzzzzzzzuwx9Ui9Ui9Ui7DH7778DH9Ui9Ui9Ui9Ui9Ui9Ui9UiGYkFYjiptKalDXjdmrXip9Ui9Ui9Ui9Ui9Ui9Uigoszzzzzzzzzzzzxxy9Ui9Ui8OY7777777779OX9Ui9Ui9Ui9Ui9Ui9Ui9UialrYjpBWjJalOdnjpt9Ui9Ui9Ui9Ui9Ui9UiPenzzzzzzzzzzzzgos9Ui9Uh7BD7777777777BD9Uh9Ui9Ui9Ui9Ui9UiVhpuwxjpuPenmrukquakq9Ui9Ui9Ui9Ui9Ui9Ui9UiVhpuwxxxygosCWj9Ui8LT7777777777777778LT9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiAVi9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Oi7ESDKZJNcNNZQOWUOTXPQaPOeQLKTZNRUgaEdXGZTKeYFgaE9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiANg000CFONObUTbXTYaTVZPOdQMgQJLTZQUReYGdXGbVIdXGeYF9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCPgGMcKNaTSbROVVOSZQReTQfQKjRHMTYZbLZTJcWHgaDbVIZTJ9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiEPfJNcNNZVTZUOTXPQbQNhUPiQIlRFNTXRVRdXGdXGcWHdXGdXG9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiGPeMNZPOXVRWaUWbRRhWShQJpcBsf8NTXNRUgaEdXGZTKeYFgaE9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiHQdONXSOVVPSZPPeSOgQJjRHrd9uh6OTWWeONRUSVQZbKRUSNRU9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9UiCTgETfFTeGTdHTcITbITbJTaKTZLUYDUe9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui9Ui
 to 8eMAfN9fN9eMAfN9fNBfOBfO9eM8eM9eM9eM9eM9fM9fN9eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eMIiTMjWKiUMjWIiTNkWKiUJiUJiUMjWIiTMjWMjWKjUCgP8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eMGhScpifrkPkY8eM8eM8eM8eM8eM8WI8eM8eM8eM8eM8eM8eM8eM8eM8eMCfOBfO8eM8eMAfNAfN8eM8eM8eM8eM8eM8eMGhSvxwyyyyyyyyyVmc8eM8eM8eM8YJ7778YJ8eM8eM8eM8eM8eM8eM8eMKjUmtpourFhRAfNpurRlZ8eM8eM8eM8eM8eM8eMcpiyyyyyyyyyyyytwu8eM8eM8eM7GB6667GB8eM8eM8eM8eM8eM8eM8eMFhREgQhrlJiTapggrlRlZ8eM8eM8eM8eM8eM8eMfrkyyyyyyyyyyyywxw8eM8eM8VI6666666668VI8eM8eM8eM8eM8eM8eM9eMapgXneHiSourismdqi8eM8eM8eM8eM8eM8eMOkYyyyyyyyyyyyyfrk8eM8eM7C96666666667C98eM8eM8eM8eM8eM8eMVnctwuismQlZKjVcpiWne8eM8eM8eM8eM8eM8eM8eMUnctwuwxwfrkBfO8eM8RG6666666666666678RG8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8Ra7DRDJYJMbMNYQNVTOTWOQaPNdPKKZLMUMgZDdXFYTJdXFgZD8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM9RY000CEOMOaUSaWSXZTVZPOcPLgQIKZKQXKdXFcWGaVHdWGdXF8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eMCSYGLbKMZSSbRNUUOSZQQdSPeQJiQGLaJYeEYTJbVHgZDaVHYTJ8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eMDSXJMbMNYUSZTOSXOQaPNgUPhQHlQEMaJRYJdXFcWGbVHcWGdXF8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eMFSWLNZPNWVQVZTVbRQgVRgQIobBre8NaIMUMfZDdXFYTJdXFgZD8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eMHSVONXRNUVORYPPdROfQJiQGqc9tg6OaHVjCMUMRXJYeDQXKMUM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eMBbODaOEaOFaNGaMHaLIaLJaKKaJLbIDdK8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM8eM
@@ -6007,7 +5977,7 @@ at 45 0001113334441115664552229AA9AA677788788566899344000444IJJNPQ788XaaMOOABBUX
 at 54 FHHKMMJKKNPPRTTTVWSUUOQQUXXUXXPSSUXXPRRQTUNQQIKKIKKMPPLNNRUUSVVUXXQTURUUbddWZZQTTUXXORRPSSPSSJLLHJJSTUPRRZbbSWWUXXQTTkmmyyytuuQTTPSSBCCPRRPTTJLLGHHRTTVWWkklYaaUXXQTToppyyyvwwQTTBCC666KMMQTTJLLFGGSUUPRRZbbTXXTWXORRVZahjjZccORRGIIFGGGIIRUUJLLEFFMPPKNNNPQSVWSVVPSSDIRHKXSQYSNOZNJXVRTOEaVGNMFDEEMPPKNNNQQSVVRVVPSSLQbPPYWPSZOLeOGbWNRNDXSFMMICDDMPPKNNOQRSVVSVVPRSQRYSPTbTRVJDnb8XUNPMEVRERRN788CEEABCEGGIKKKMMFHHIKKMOOLNNQRQSRQORRLNOMOPQTT
 slide 31
 enter ShredRectangleIn 2 advance 1
-seen 2791 2851 60
+seen 2791 2850 60
 paint shred 60 pattern=rectangle
 from UXXVZZUXXVYYUYYUYYVYYUXXVZZVYYUYYUYYUXXUYYUYYUYYUXYUYYUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXaddbddceebeecffbddaddbeeZccZccceebeebeeaddceebeeZccUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXYccmnnnppdggUXXUXXUXXUXXUXXOQRUXXUXXUXXUXXUXXUXXUXXUXXUXXWZZVZZUXXUYYWaaUXXUXXUXXUXXUXXUXXUXXYccxxxzzzzzzzzzhjjUXXUXXUXXQTT777QTTUXXUXXUXXUXXUXXUXXUXXceersssttZccrssrrrgiiUXXUXXUXXUXXUXXUXXlnnzzzzzzzzzzzzwwwUXXUXXUXXDEE777DEEUXXUXXUXXUXXUXXUXXUXXVYYaddqrrbddrssYbbqrrUXXUXXUXXUXXUXXUXXnppzzzzzzzzzzzzxxyUXXUXXNQQ777777777NQQUXXUXXUXXUXXUXXUXXZccYbbmoogiisstYccqrrUXXUXXUXXUXXUXXUXXdggzzzzzzzzzzzzoppUXXTXXBBB777777777BBBTXXUXXUXXUXXUXXUXXdffrsssttaccpqqstteggUXXUXXUXXUXXUXXUXXUXXhjjwwwxxyoppVZZUXXLNN777777777777777LNNUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUYYUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXGPf7EREKZJNcNNZQOWUOTXPQaPOeQLYVSTSRgaEdXGZTKeYFgaEUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXHOc000CFONObUTbXTYaTVZPOdQMgQJZVSXVOeYGdXGbVIdXGeYFUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXJQdGMcKNaTSbROVVOSZQReTQfQKjRHaVRgcIZTJcWHgaDbVIZTJUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXLQbJNbNNZVTZUOTXPQbQNhUPiQIlRFaVQYWNdXGdXGcWHdXGdXGUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXNQaMNZPOXVRWaUVbSQhWShQJpcBsf8bVQTSRgaEdXGZTKeYFgaEUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXOQZONXSOVVPSZPPeSOgQJjRHrd9uh6cVPifJTSQYWNgcHXVOUSQUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXSVXTVXUVWVVVVVVWVUXVTYVSZWSaWRWXVUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXXUXX
 to CHMEJOCHMDINDINCHMCHMCHMCHMEJOEJODINCHMCHMDINCHMDIMCHMDINCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMMQUNQUOSWNRVNRVPTWQTXLPTORVMQUKOSOSVOSWOSVMQUOSVOSVMQUCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMJOSegihjlRVYCHMCHMCHMCHMCHMBEICHMCHMCHMCHMCHMCHMCHMCHMCHMFKOEJOCHMCHMFJOCHMCHMCHMCHMCHMCHMCHMJOSwwxzzzzzzzzzXacCHMCHMCHMBFJ777BFJCHMCHMCHMCHMCHMCHMCHMOSWmnpopqKOSZcexxyEJOCHMCHMCHMCHMCHMCHMegizzzzzzzzzzzzuuvCHMCHMCHM8AB7778ABCHMCHMCHMCHMCHMCHMCHMEJOMQUlnoIMROSVqrsEJOCHMCHMCHMCHMCHMCHMhjkzzzzzzzzzzzzxxxCHMCHMAEI777777777AEICHMCHMCHMCHMCHMCHMJOSJNRfhjRUYCHMqrsEJOCHMCHMCHMCHMCHMCHMRVYzzzzzzzzzzzzhjlCHMCHM89A777777777889CHMCHMCHMCHMCHMCHMQTXnopopqLPTCHMpqrEJNCHMCHMCHMCHMCHMCHMCHMXaduuvxxxhjlEJOCHMADG777777777777777ADGCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMAKb7EREJZJNcNNZQOWUOTXPQaPOeQLMKLOMNgaEdXGZTKeYFgaECHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMBJY000CFONObUTbXTYaTVZPOdQMgQJNKKRPKeYGdXGbVIdXGeYFCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMDKZGMcKNaTSbROVVOSZQReTQfQKjRHOKJaXEZTJcWHgaDbVIZTJCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMFLYKNbNNZVSZUOTXPQbQNhUPiQIlRFOKJSQJdXGdXGcWHdXGdXGCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMHLXMNaPOXVRWaUVbSQhWShQJpcBsf8PKIOMNgaEdXGZTKeYFgaECHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMILVONXSOVVPSZPPeSOgQJjRHrd9uh6QKHYWCOMNTQJaXDRPKOMNCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMEIOGJPHJOHJNIJMJJMKJLLKKMKJNKIGIKCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHMCHM
@@ -6111,7 +6081,7 @@ at 45 sXAsZCsZDsZDsZDsZDsZDsZDsaEsYAsXArXAsXAsXAsXAsXAsXAtcJtdKugQsYBsXAsXAvmazz
 at 54 vb7vdCvdCvdCvdBvdCvdCvdCvb7va6va6va6va6va6va6va6va6va6va6va6va6va6va6vdBwmVveFva6ua5oW6va6va6va6vb7wlUwjPwkRva6va6va6xskzzzywsva6cP6KE7va5va6va6vb8wlUwoaxoava6va6va6xqezzzxtntZ6CA7777fR6va6va6va6wgJvcBvfGva6va6va6mYEmdRnYFlVBdQAdQ8jV7pY9ub5va6va6va6va6va6va6va6GGLJLXTQXZRSfQKnYBcWHdXGmYBva6va6va6va6va6va6va6PPXRQZWPSeSPkRGoYAcWHdXGmYBva6va6va6va6va6va6va6VQRWPReTOjSIte7rZ8jXDkYCpZ9va6va5ua6ua6ua6va5va5sZ7rZ9sZ7sZ6qX6sZ6ua5va6va6
 slide 39
 enter BoxUp 2 advance 1
-seen 3533 3595 60
+seen 3535 3595 60
 paint prism 60 dir=u isInverted=1
 from vb4vc6vb5vb5vc6vb4vb5vc7vc7vb5vb4vb4vb5vb5vb5vb5vb5vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vfFwhIwhJvgHvgIvgGvhJvgFvfEwgHvhJvgHwhIvhIvhJvdAvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4wfDxpbxqewiMvb4vb4vb4vb4vb4jT5vb4vb4vb4vb4vb4vb4vb4vb4vb4wc8wc7vb4vb5wd9vb4vb4vb4vb4vb4vb4vb4wfDyxwzzzzzzzzzwlTvb4vb4vb4nW5887nW5vb4vb4vb4vb4vb4vb4vb4whJyskytmwfExtkxqewlTvb4vb4vb4vb4vb4vb4xpazzzzzzzzzzzzywtvb4vb4vb4LF6777LF6vb4vb4vb4vb4vb4vb4vb4wc7wgGxsjweCxsixpcwkRvb4vb4vb4vb4vb4vb4xqezzzzzzzzzzzzyyxvb4vb4iS5777777777hT5vb4vb4vb4vb4vb4vb4wfDweCxpcwkQxtmwiLxrgvb4vb4vb4vb4vb4vb4wiMzzzzzzzzzzzzxqevb4va4GC6777777777GC7va4vb4vb4vb4vb4vb4wiKytlytmwgHytlysjwmVvb4vb4vb4vb4vb4vb4vb4xlSywtyywxqevc7vb4cP5777777777777777bP6vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4wb5vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4PQV7ESDJZJNcNNZQOWUOTXPQaPOeQLqX9dTHgaEdXGZTKeYFgaEvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4QQS000CFONObUTbXTYaTVZPOdQMgQJrX8gWEeYGdXGbVIdXGeYFvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4SRTGMcKNaTSbROVVOSZQReTQfQKjRHsY8pd8ZTJcWHgaDbVIZTJvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4URSKNbNNZVTZUOTXPQbQNhUPiQIlRFtY7hXDdXGdXGcWHdXGdXGvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4WRQMNZPOXVRWaUWbSRhWShQJpcBsf8uY6dTHgaEdXGZTKeYFgaEvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4XSPONXSOVVPSZPPeSOgQJjRHrd9uh6uY6xh2dTHhXDpd8gWFdTHvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4pYAnXCoXBpYAqY9rY9rY8sY7tY6uY6va4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4
 to 5cV7dW5cW5cW7dX8dX6dW5cW5cV6dW5cV6dW5cV6dW5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVGhcIidJidFgbJhdDfaKidHhcJidGhbJidJidHhc5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVDgabpmeqoMjf5cV5cV5cV5cV5cV5UP5cV5cV5cV5cV5cV5cV5cV5cV5cV8eX8dX5cV6dW9eY5cV5cV5cV5cV5cV5cV5cVDgawxxzzzzzzzzzTmi5cV5cV5cV5XR7875XR5cV5cV5cV5cV5cV5cV5cVJidktrmusHhcnuthrpSlh5cV5cV5cV5cV5cV5cVbpmzzzzzzzzzzzztww5cV5cV5cV6GE7776GE5cV5cV5cV5cV5cV5cV5cV7dXHhcjsrJidnusMjemts5cV5cV5cV5cV5cV5cVeqozzzzzzzzzzzzxyx5cV5cV5TP7777777775TP5cV5cV5cV5cV5cV5cVDgaDfadqnNjfPkgTmiltr5cV5cV5cV5cV5cV5cVMjfzzzzzzzzzzzzfqo5cV5cV6CB7777777777CB5cV5cV5cV5cV5cV5cVLieltsnusHhcltrktrNjf5cV5cV5cV5cV5cV5cV5cVTmitwwwyxfqo8dX5cV5QM7777777777777776QM5cV5cV5cV5cV5cV5cV5cW5cW5cV5cV5cW5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV7Re7ERDJZJNcNNZQOWTOTXPQaPOeQLHYRLTQgaEeXGZTKeYFgaE5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV8Qb000CFONOaUTbXTYaTVZPOdQMhQJIYQPWNeYFdXGbVIdXGeYF5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVBRcGMcKNaTSbROVVOSaQReTQfQKjRHJYQXeHZTJcWHhaEbVIZTJ5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVCSbJNcNNZVSZUOTXPQbQNhUPiQIlRFKYPQXMdXGdXGcWHdXGdXG5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVESaMNaPOXVRWaUWbSRhWShQJpcBsf8LYPLTQgaEdXGZTKeYFgaE5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVGSYONYSOVVPSZPPeSOgQJjRHrd9uh6LZOUiILTQQXMYeGPWOLTQ5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV8ZWAYWBYVCYUDZTEZSFZSGZRHZQIZP9bT5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV
@@ -6202,7 +6172,7 @@ at 45 9ha9haAib9ha9ha9ha9ha8ha8ha8ha8ha8ha8ha8ha8ha8haAibFjdEjcDjcFjdEjdEjd8ha8h
 at 54 9jcDkeEleCkdDkeDkeDle6ib6ib6ib6ib6ib6ib6ib6ib6ib6ib6ib6ib6ib6ib6ib6ib7jbJmg8jc6ib6ib6hZ6ib6ib6ib6ibLnhHmfKnh6ib6ib6ibetqzzznvu6ib6bV7JH6ib6ib6ibDlekusOojTpl6ib6ib6iblvtzzzuxx6ib7HF7776ZU6ib6ib9jcPojLnhOoj6ib6ib6ibEleZroImg6fY6NK6NK6UP6ib6ib6ib6ib6ib6ib6ib6ib6ib6KSGMYQSZVRTbRNKbTbZHaXJMeR6ib6ib6ib6ib6ib6ib6ibEPbPPaUOTcSQiQIOcQdXHdXHMcR6ib6ib6ib6ib6ib6ib6ibJRaTPWbRRhSLre9PdPZXJaYIKcS6ib6ib6ib6ib6ib6ib6ib9faBeZDeYEfWGfV8ia6ib6ib6ib
 slide 46
 enter PanRight 2 advance 1
-seen 4186 4246 60
+seen 4186 4245 60
 paint pan 60 dir=r
 from 6jb8jc6jb7jb8jc9kc7jb6jb6jb7jb6jb7jb6jb7jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbFlfJmgKnhGmfKnhCldKnhImgKnhHmgKnhJnhImg6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbElebspftqNoi6jb6jb6jb6jb6jb6ZT6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbAkc6jb9kcAkc8jb6jb6jb6jb6jb6jb6jbElewyxzzzzzzzzzUpl6jb6jb6jb6cW7886cW6jb6jb6jb6jb6jb6jb6jb6jbJnhxyy6jbovuetqNni6jb6jb6jb6jb6jb6jbbspzzzzzzzzzzzztxw6jb6jb6jb7IF7777HF6jb6jb6jb6jb6jb6jb6jb9kchtrpwu6jbrwvgtqLnh6jb6jb6jb6jb6jb6jbetqzzzzzzzzzzzzxyy6jb6jb6YS7777777776YS6jb6jb6jb6jb6jb6jbarodsptxwKnhMniBkdmvt6jb6jb6jb6jb6jb6jbNoizzzzzzzzzzzzftq6jb6ia7DC7777777777DC6ia6jb6jb6jb6jb6jbEleImgqwvElelvtjusVqm6jb6jb6jb6jb6jb6jb6jbTqltxwxyyftq9kc6jb6UP7777777777777776UP6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb7jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb8Tg7ERDKZJNcNNZQOWUOTXPQaPOeQLIdVLVSgaEdXGZTKeYFgaE6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb9Sd000CFONObUTbXTYaTVZPOdQMgQJJdUPZPeYGdXGbVIdXGeYF6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbBUeGMcKNaTSbROVVPSZQReTQfQKjRHKdTYgJZTJcWHgaDbVIZTJ6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbDUdJNcNNZVTZUOTXPQbQNhUPiQIlRFLdTQZOdXGdXGcWHdXGdXG6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbFUbMNZPOXVRWaUWbRQhWShRJpcBsf8LdSLVSgaEdXGZTKeYFgaE6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jbGUaONXSOVVPSZPPeSOgQJjRGrd9uh6MdRUmKMVRRZOYgIPYPMVR6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb9faBdZCdZDdYEdXFeWGeVHeVIeUJeTAhY6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb6jb
 to jDAkFCjEAkFCkEBkFCkGDkEBkEAjDAkEBkDAkFBjDAkFBjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAmLJmPMnROmQOmMJnPMlKHnQNmOLnPNmNKnQNnPMmOLjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAmLIsfdthgoSQjDAjDAjDAjDAjDAaC9jDAjDAjDAjDAjDAjDAjDAjDAjDAjDAkGDjDAkEAlIFjDAjDAjDAjDAjDAjDAjDAmLIywwzzzzzzzzzpYWjDAjDAjDAdC9877dC9jDAjDAjDAjDAjDAjDAjDAjDAnPMxxxkDAulktihrcajDAjDAjDAjDAjDAjDAsedzzzzzzzzzzzzxuujDAjDAjDAI87777I98jDAjDAjDAjDAjDAjDAjDAkGCtjivqplJGvqqsdbnOLjDAjDAjDAjDAjDAjDAthgzzzzzzzzzzzzyxxjDAjDAZB9777777777ZB9jDAjDAjDAjDAjDAjDAsdcsgfxttoTRvpomMJvonjDAjDAjDAjDAjDAjDAoSQzzzzzzzzzzzztigjDAjDAE87777777777D87jDAjDAjDAjDAjDAjDAmKHnOLwrrlJGtjhumlqbZjDAjDAjDAjDAjDAjDAjDAqYWxuuyxxtigkGCjDAUB8777777777777777UB9jDAjDAjDAjDAjDAjDAjDAjDAjDAjDAkEAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDALIX7ERDJZJNcNNZQOWUOTXPQaPOeQLiIDZLJgaEdXGZTKeYFgaEjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAMIU000CFONObUTbXTYaTVZPOdQMgQJjICdOGeYGdXGbVIdXGeYFjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAOJVGMcKNaTSbROVVPSZQReTQfQKjRHkIBlVAZTJcWHgaDbVIZTJjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAQJUJNcNNYVTZUOTXPQbPOhUPiQIlRFlIBePFdXGdXGcWHdXGdXGjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDASKSMNZPOWVRWaUWbSRhWShQJpcBsf8mIAZLJgaEdXGZTKeYFgaEjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAUKRONYSOVVPSZPPeSOgQJjRHrd9uh6mI9qU6ZLJePFlV9cOGZLJjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAfFEeGGfGFgGEhHDiHDjHCkHBlHAmHAkF9jDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDAjDA
@@ -6267,7 +6237,7 @@ at 45 vc7veCveCveDvdAveCveBvdAvb4vb4vb4vb4vb4vb4VGZYNdvb4vb4vb4vb4vb4vb4vb4wc6wi
 at 54 vc7veCveCveDvdAveCveBvdAvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4wc6wiLwd9vb4vb4sZ4vb4vb4vb4wd8xkQwgGwiLvb4vb4vb4xrgzzzyvpvb4kU5LF6vb4vb4vb4weCxnWxoZwlSvb4vb4vb4yskzzzywtvb4ID6777hS5vb4vb4wd8xkQwgGwiKvb4vb4vb4wdAxmUwfEqY4WM5WM5eQ5vb4vb4vb4vb4vb4vb4vb4vb4vb4FGMHKXSQYXQSdQLlWCeYFcWHna9vb4vb4vb4vb4vb4vb4vb4OPXQQaUOSdSPiQHpZ9cWHdXGlYBvb4vb4vb4vb4vb4vb4vb4SPUTPVbSRhSLre8qZ8fXFgYEnZAvb4vb4vb4vb4vb4vb4vb4sZ7sZ7tZ7uZ6va5vb4vb4vb4vb4
 slide 51
 enter PeelOffRight 2 advance 1
-seen 4650 4702 60
+seen 4658 4702 60
 paint prstTrans 60 prst=peelOff invX=1
 from vb4vc6vb5vc7vb6vb5vc8vc6vb4vb4vb4vb5vb5vb5vb5vb5vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4wgGwgFviKwiLvgGvhIvhJvfEvgHwhJvhIvgFwhJvgHvfDvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4wfDxpbxqewiMvb4vb4vb4vb4vb4jT5vb4vb4vb4vb4vb4vb4vb4vb4vb5wd8wd8vb4vb5wd9vb4vb4vb4vb4vb4vb4vb4wfDyxwzzzzzzzzzwlTvb4vb4vb4nW5887nW5vb4vb4vb4vb4vb4vb4vb4whJytnxqevc8xskyskwkRvb4vb4vb4vb4vb4vb4xoazzzzzzzzzzzzywtvb4vb4vb4LF6777LF6vb4vb4vb4vb4vb4vb4vb4wjOytlxqdvfDytmveCxsjvb4vb4vb4vb4vb4vb4xqezzzzzzzzzzzzyyxvb4vb4iS5777777777hT5vb4vb4vb4vb4vb4vb4wfFweCxmVwmVytmwfDxsivb4vb4vb4vb4vb4vb4wiMzzzzzzzzzzzzxqfvb4va4GC6777777777GC7va4vb4vb4vb4vb4vb4wiKytlytmwfDxrgyunwjNvb4vb4vb4vb4vb4vb4vb4xlSywtyywxqevc7vb4cP5777777777777777bP6vb4vb4vb4vb4vb4vb4vb5vb4vb4vb4vb5vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4PQV7ESDKZJNcNNZQOWUOTXPQaPOeQLqX9dTHgaEdXGZTKeYFgaEvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4QQS000CFONObUTbXTYaTVZPOdQMgQJrX8gWEeYGdXGbVIdXGeYFvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4SRTGMcKNaTSbROVVOSZQReTQfQKjRHsY8pd8ZTJcWHgaDbVIZTJvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4URSKNbNNZVTZUOTXPQbQNhUPiQIlRFtY7hXDdXGdXGcWHdXGdXGvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4WRQMNZPOWVRWaUWbSRhWShQJpcBsf8uY6dTHgaEdXGZTKeYFgaEvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4XSPONXSOVVPSZPPeSOgQJjRHrd9uh6uY6xh2dTHhXDpd8gWFdTHvb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4pYAnXCoXBpYAqY9rY9rY8sY7tY6uY6va4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4vb4
 to 5cV7dX5cW7dX8dX6dW5cW8dX7dX5cW5cV5cV6dW5cW6cW5cW6cW5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVFgbJidIhcIhcMjeHhcIhdJidEgbHhcJidJidHhcKidHhcDfa5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVDgabpmeqoMjf5cV5cV5cV5cV5cV5UP5cV5cV5cV5cV5cV5cV5cV5cV6cW9eY9eY5cW5cV8dX5cV5cV5cV5cV5cV5cV5cVDgawxxzzzzzzzzzTmi5cV5cV5cV5XR7775XR5cV5cV5cV5cV5cV5cV5cVKidnuseqo8dXVnjxyy7dX5cV5cV5cV5cV5cV5cVbpmzzzzzzzzzzzztww5cV5cV5cV6GE7776GE5cV5cV5cV5cV5cV5cV5cVOkgltrdqn9eYIhdpvu7dX5cV5cV5cV5cV5cV5cVeqozzzzzzzzzzzzxyx5cV5cV5TP7777777775TP5cV5cV5cV5cV5cV5cVFgbCfZVnjQlh5cVovu7dX5cV5cV5cV5cV5cV5cVMjfzzzzzzzzzzzzfqo5cV5cV6CB7777777777CB5cV5cV5cV5cV5cV5cVKieltsmusDfa5cVnut7dX5cV5cV5cV5cV5cV5cV5cVTmitwwwyxfqo8dX5cV5QM7777777777777776QM5cV5cV5cV5cV5cV5cV5cW5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV7Re7ERDKZJNcNNZQOWUOTXPQaPOeQLHYRLTQgaEeXGZTKeYFgaE5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV8Qb000CFONObUTbXTYaTVZPOdQMgQJIYQPWNeYFdXGbVIdXGeYF5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVBRcGMcKNaTSbROVVOSZQReTQfQKjRHJYQXeHZTJcWHgaDbVIZTJ5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVCSbJNcNNZVTZUOTXPQbQNhUPiQIlRFKYPQXMdXGdXGcWHdXGdXG5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVESaMNZPOXVRWaUVbSQhWShQJpcBsf8LYPLTQgaEdXGZTKeYFgaE5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVGSYONXSOVVPSZPPeSOgQJjRHrd9uh6LZOUiILTQQXMYeGPWOLTQ5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV8ZWAYWBYVCYUDZTEZTFZSGZRHZQIZP9bT5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV
@@ -6280,7 +6250,7 @@ at 45 8dXCfZDgaCfZBfZBfZCfZCfZ7dX5cV8bTcbVlidnZCWPKRQX5cV5cV5cV5cV5cV5cV5cV7dWMj
 at 54 8dXCfZDgaCfZBfZBfZCfZCfZ7dX5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV7dWMje9eY5cV5cV5aU5cV5cV5cV9eXQlhCfZKid5cV5cV5cVgrpzzzpvu5cV5VQ6GE5cV5cV5cVCfZXnkFgbTmi5cV5cV5cVktrzzztww5cV6EC7775TP5cV5cV9eXQlh7dWGhc5cV5cV5cVBeYVnjEga5ZT6MJ6MJ5RN5cV5cV5cV5cV5cV5cV5cV5cV5cV6HQHKXSQYXQSdQLKWQeYFcWHNaN5cV5cV5cV5cV5cV5cV5cVFPcQQaUOTdSPiQHOZNcWHdXGLZO5cV5cV5cV5cV5cV5cV5cVJQZTPVbSRhSLre8NaNWXJXYJIZP5cV5cV5cV5cV5cV5cV5cV7aW8aV9aUAaTBbT6cV5cV5cV5cV
 slide 52
 enter PageCurlSingleLeft 2 advance 1
-seen 4743 4791 60
+seen 4755 4791 60
 paint prstTrans 60 prst=pageCurlSingle
 from 5cV7dX5cW7dX8dX6dW5cW8dX7dX5cW5cV5cV6dW5cW6cW5cW6cW5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVFgbJidIhcIhcMjeHhcIhdJidEgbHhcJidJidHhcKidHhcDfa5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVDgabpmeqoMjf5cV5cV5cV5cV5cV5UP5cV5cV5cV5cV5cV5cV5cV5cV6cW9eY9eY5cW5cV8dX5cV5cV5cV5cV5cV5cV5cVDgawxxzzzzzzzzzTmi5cV5cV5cV5XR7875XR5cV5cV5cV5cV5cV5cV5cVKidnuseqo8dXVnjxyy7dX5cV5cV5cV5cV5cV5cVbpmzzzzzzzzzzzztww5cV5cV5cV6GE7776GE5cV5cV5cV5cV5cV5cV5cVOkgltrdqn9eYIhdpvu7dX5cV5cV5cV5cV5cV5cVeqozzzzzzzzzzzzxyx5cV5cV5TP7777777775TP5cV5cV5cV5cV5cV5cVFgbCfZVnjQlh5cVovu7dX5cV5cV5cV5cV5cV5cVMjfzzzzzzzzzzzzfqo5cV5cV6CB7777777777CB5cV5cV5cV5cV5cV5cVKieltsmusDfa5cVnut7dX5cV5cV5cV5cV5cV5cV5cVTmitwwwyxfqo8dX5cV5QM7777777777777776QM5cV5cV5cV5cV5cV5cV5cW5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV7Re7ERDKZJNcNNZQOWUOTXPQaPOeQLHYRLTQgaEdXGZTKeYFgaE5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV8Qb000CFONObUTbXTYaTVZPOdQMgQJIYRPWNeYGdXGbVIdXGeYF5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVBRcGMcKNaTSbROVVOSZQReTQfQKjRHJYQXeHZTJcWHgaDbVIZTJ5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVCSbJNcNNZVTZUOTXPQbQNhUPiQIlRFKYPQXMdXGdXGcWHdXGdXG5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVESaMNZPOXVRWaUVbSQhWShQJpcBsf8LYPLTQgaEdXGZTKeYFgaE5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cVGSYONXSOVVPSZPPeSOgQJjRHrd9uh6LZOUiILTQQXMYeHPWOLTQ5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV8ZWAYWBYVCYUDZTEZTFZSGZRHZQIZP9bT5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV5cV
 to AEJCGLAEJCGKAFJCHLAEJBGKBFKBGKCHLCGLAFJAEJAFJAFJAFJBFKBFKAFJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJJMQQTWKORMQTLPSPSVNRULPSKNRNQTNQUJNRLPSNQUKNRORUMPTMQTEIMAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJIMPdfhgikQTWAEJAEJAEJAEJAEJ9CGAEJAEJAEJAEJAEJAEJAEJAEJBFKEIMEIMAFJBFKFJNAEJAEJAEJAEJAEJAEJAEJIMPwwwzzzzzzzzzWYbAEJAEJAEJ9DH7779DHAEJAEJAEJAEJAEJAEJAEJORUopqghjDHMnopkmnYadAEJAEJAEJAEJAEJAEJdfhzzzzzzzzzzzzuuuAEJAEJAEJ89A77789AAEJAEJAEJAEJAEJAEJAEJSVXmnofhjEINLOSPSVdfhAEJAEJAEJAEJAEJAEJgijzzzzzzzzzzzzxxxAEJAEJ9CG7777777779CFAEJAEJAEJAEJAEJAEJKNRHLPYbdUWZLPSkmnDIMAEJAEJAEJAEJAEJAEJQTWzzzzzzzzzzzzgijAEJAEJ789777777777789AEJAEJAEJAEJAEJAEJOSVnopnopNQTvwwlnobdfAEJAEJAEJAEJAEJAEJAEJWYbuuvxxxgikDHLAEJ9BE7777777777777779BEAEJAEJAEJAEJAEJAEJAFJAFJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJ9Ja7ERDKZJNcNNZQOWTOTXPQaPNeQLLIJNLMgaEdXGZTKeYFgaEAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAIX000CFONOaUTbXTYaTVZPOdQMgQJMIIRPJeYGdXGbVIdXGeYFAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJDKYGMcKNaTSbROVVPSZRReTQfQKjRHMIHZWDZTJcWHgaDbVIZTJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJEKXKNcNNZVSZUOTXPQbQNhUPiQIlRFNIHSQJdXGdXGcWHdXGdXGAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJGKWMNaPOXVRWaUVbSQhWShQJocBsf8OJGNLMgaEdXGZTKeYFgaEAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJIKUONYSOVVPSZPPeSOgQJjRHrd9uh6PJFXVBNLMSPIZWCRPJNLMAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJCGMEHNFHMGHLHHKIIJJIJKIILIHMIGEGIAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJAEJ
@@ -6347,14 +6317,13 @@ at 54 tKGtOLtOLtNKtNKtNKtNJtOKtKGtIEtIEtIEtIEtIEtIEmHFtIEtIEtIEtIEtIEtIEtIEtJGvV
 === showcase_animado
 @ ext pptx
 @ file slides/samples/showcase_animado.pptx
-@ why engine: hand-made timing: some effects of the main sequence begin at other times
 --- !office
 clock 33
 frames 2830
 slide 1
 enter FadeSmoothly 0.75 advance -
 way fade 22 | 2:0.00 6:0.12 9:0.31 11:0.45 13:0.60 16:0.79 20:0.97
-moves 25-85 90-92 100-131 134-134 138-138 141-141 144-146
+moves 25-85 92-92 100-119 122-122 126-131 134-134 138-138 141-141 144-146
 slide 2
 enter PushLeft 0.75 advance -
 seen 148 170 22
@@ -6368,7 +6337,7 @@ at 11 09C19C18C18B18B18B17B17AVYZyyyyyyyyyyyyyyyyyyyyyFLN18B18B18B17B17A17A16AUX
 at 13 18B18B18B17B17A9EHyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy18B17B17B17A17A9EGyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy17B17A17A1691699DGxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyFJMJMPILO8CF1699DGxyywyyxyyxyyxyyxyywyyxyywyywyy49C49C1691581589CFwyywyywyywyywyywyywyywyywyywyy1691581581581489CFvxxvxxvxxvxxvxxvxxvxxvxxvxxvxx1581581581481479BEvxxvxxvxxvxxvxxvxxvxxvxxvxxvxx1581481471472379BEuxxuxxuxxuxxuxxuxxuxxuxxuxxuxx1481472372371369ADuwxuwxuwxuwxuwxuwxuwxuwxuwxuwx
 at 16 17B17ADHKyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy17A17ADHKyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy169169DHJxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyxyy8CF169DGJwyywyyxyyxyywyyxyyxyyxyyxyywyyxyywyywyy158158DGIwyywyywyywyywyywyywyywyywyywyywyywyywyy158148DFIvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxx148147DFHvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxx147237DEHuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxuxx236236DEHuwxuwxuwxuwxuwxuwxuwxuwxuwxuwxuwxuwxuwx
 at 20 XabyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyXZbyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyWZaxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyxyyWZawyywyywyywyyxyyxyywyyxyyxyyxyyxyywyyxyywyywyyWYawyywyywyywyywyywyywyywyywyywyywyywyywyywyywyyWYavxxvxyvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxVXZvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxvxxVXZuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxuxxVXYuwxuwxuwxuwxuwxuwxuwxuwxuwxuwxuwxuwxuwxuwxuwx
-moves 170-187 193-193 202-262 269-269 278-338 345-345 353-414 419-421 429-490 497-497 505-565 569-572 581-641
+moves 172-187 193-193 202-262 269-269 278-330 335-338 345-345 353-388 391-414 421-421 429-448 451-478 482-482 485-490 497-497 505-538 541-565 572-572 581-598 601-628 633-641
 slide 3
 enter WipeRight 0.75 advance -
 seen 646 661 22
@@ -6382,7 +6351,7 @@ at 11 zzzyyyyyyyyyyyyxyyxxxwxxwwxxxyyyyyyyyyyyyyyyyyyyzzzyyyyyyyyyyyyxxxxxxwwxww
 at 13 zzzzzzzzzyyyyyyyyyyyyyyyxxxyyyyyyyyyyyyyyyyyyyyyzzzzzzzzzyyyyyyyyyyyyyyyxxxyyyyyyyyyyyyyyyyyyyyyzzzzzzzzzyyyyyyyyyuwxxyyxxyyyyyyynsttvvyyyzzzxyyzzzzzzzzzzzzzzzyyyxyyyyyyyyyyyyyytwwwxxxxyxyyxyyzzzzzzzzzzzzzyzyyyyyyyyyyyyyyyxyyxyyxyyxyyxyywyyzzzzzzzzzzzzzzzyyytwwxxyyyyzzzxyyjqrruvvvwwxxwxyzzzzzzzzzzzzzzzyyyxyyyyyyyyzzzxyyvxxyyyyyyzzzwxxzzzzzzzzzzzzyyyyyyyyyyyyxyyxyywyywxywxxvxxvxxvxxzzzzzzzzzzzzyyyyyyyyyxyyxyywyywyyvxyvxxvxxuxxuxx
 at 16 zzzzzzzzzzzzzzzzzzzzzyyyyyyyyyzzzzzzzzzzzzyyyyyyzzzzzzzzzzzzzzzzzzzzzyyzyyyyyyzzzyyyyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzyyyzyyyyyuwxwxxyyyzzzyyyzzzzzzzzzzzzzzzzzzzzzzzzyyzyyyyyywxyyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyxyyzzzzzzzzzzzzzzzzzzzzzzyyyyyzzzyyytwwvxxxxxxxyxyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyxyyyyyyyyzzzxyyzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyxyyxyywyywxyzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyxyyxyywyywxy
 at 20 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyy
-moves 667-682 709-724 731-745 748-749
+moves 667-682 709-724 731-745
 slide 4
 enter CoverDown 0.75 advance -
 seen 764 781 22
@@ -6396,51 +6365,7 @@ at 11 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 at 13 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxyywxxwxxwxxwxxwxxwxxxxyyyyyyyyyyyyyyyyyyyyyyyyyxyyuwxuwxuwxuwxuwxuwxvxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 at 16 yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
 at 20 yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
-moves 781-872 879-879 888-933 938-940 946-963 970-970 978-1130
-track 1 780 028090 FFFFFF entr:fade/500
-part 0*18;59DGK08CGKNRVZx*319;
-box 781 -
-box 801 60 123 189 216
-box 803 -
-box 805 57 123 186 216
-box 809 60 120 186 216
-track 3 780 00A896 FFFFFF entr:fade/500
-part 0*48;49CGLP48CGKOSWx*289;
-box 781 -
-box 829 210 123 336 216
-box 834 -
-box 837 207 123 339 216
-box 841 210 120 339 216
-box 842 210 120 336 216
-track 5 780 02C39A FFFFFF entr:fade/500
-part 0*78;59DHKO49CHKOSWy*259;
-box 781 -
-box 861 360 123 492 216
-box 864 -
-box 865 360 123 486 216
-box 869 360 123 492 216
-box 872 360 120 486 216
-track 11 780 028090 FFFFFF entr:fade/500
-part 0*169;59DGKO48CHJORVv*168;
-box 781 -
-box 953 816 123 909 216
-box 955 -
-box 957 813 123 906 216
-box 961 816 123 909 216
-box 963 816 123 906 216
-box 965 816 120 906 216
-box 1017 816 123 906 216
-box 1021 816 120 906 216
-box 1077 816 123 906 216
-box 1081 816 120 906 216
-track 17 780 41A0AC FFFFFF entr:fade/500
-part 60*260;7AHLP069HKPTXz*77;
-box 781 -
-box 1041 435 300 861 303
-box 1045 432 300 864 306
-box 1046 -
-box 1049 435 300 861 303
-box 1053 432 300 864 306
+moves 781-872 879-879 888-933 938-940 946-963 970-970 978-1048 1051-1076 1079-1107 1113-1130
 slide 5
 enter SplitHorizontalOut 0.75 advance -
 seen 1135 1148 22
@@ -6454,7 +6379,7 @@ at 11 xxxvvwwwwuvvwwwvwwwwwvvvyyyzzzzzzzzzzzzzzzzzzzzzyyyvvwwwwvvvwwxvvwvvvvwwxy
 at 13 xxxwwwxxxvwwxxxwwwwwwwwwyyyzzzzzzzzzzzzzzzzzzzzzyyywwwwwxwwwxxxwwwwwwwwwyyyzzzzzzzzzzzzzzzzzzzzzyyynstnstrwvmuurwvqwvowuyyyyxuzyyyuuyttvxxuwwyyyyyyxyyxyyyyyxyyyyyxyyxyyyyyyyxzyyyyyzyyyyyxyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyzyyzzzyyyyyyyyyyyyyyyyyyyyyyzyzzzzzzyyyuwuwvryvszxxzzzyyyyyyyyyyyyyyyyyyyyyyyyzzzzzzzzzyxwxulyvqzzzzzzyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 at 16 yyyxxyyyyxxxyyyxxyxyyxxxyyyzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyxxxyyyyyyxxyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyzzzzyyzzzzyyzyyyyzyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyzyzzzzzyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyxvyywzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 at 20 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-moves 1156-1171 1177-1192 1196-1213 1226-1227
+moves 1156-1170 1177-1192 1198-1213
 slide 6
 enter BlindsHorizontal 0.75 advance -
 seen 1248 1264 22
@@ -6468,7 +6393,7 @@ at 11 gggiiijjjiiijjjijjiijlllmmmmmmmmmmmmmmmmmmmmmgggaaaggggggggggggggggggggggg
 at 13 XXXbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbXXXssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzsssxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxxxyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyuuuvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvuuuiiinnnmmnnnnmmnnnnmnnnnnmnnnnnnnnnnnnnnnnnnnniiibbbhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhbbb
 at 16 sssuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuusssyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxqqqttttttttttttttttttttttttttttttttttttttttttqqq
 at 20 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-moves 1271-1286 1292-1307 1313-1328 1345-1346 1349-1349
+moves 1271-1285 1292-1307 1313-1328
 slide 7
 enter CheckerboardAcross 0.75 advance -
 seen 1363 1381 22
@@ -6482,7 +6407,7 @@ at 11 zzzzzzIIIDDDHHHxxxmmmhhhttt444RRRWWWyyyssszzzzzzmmmpppEEEJJJGGGoooaaaiiiff
 at 13 zzzzzzLLLwwwQQQzzzzzzzzzzzzoooyyyQQQZZZ000tttVVVwwwzzzSSSwwwSSSsssppppppsssrrrzzzWWWeee555gggSSSqqqzzzpppzzzXXXgggFFFQQQUUUkkkzzzpppwwwVVV999555uuuyyyssszzziiinnnTTTHHHIIIjjjzzzeeebbbMMMUUUMMMzzzzzzzzzzzzzzzzzzqqq111111gggzzzNNN444888yyyoootttyyyuuuzzzjjjXXXOOObbbaaaTTTnnnIIIUUUHHHVVVOOOooozzzrrrzzzZZZFFF555zzzzzzOOOhhhCCCkkkOOOCCC888vvvzzzxxxzzzcccrrrVVVxxxzzzVVVhhh444DDD999888333zzzzzzzzzzzzbbbuuufffyyyzzzRRRooo666555000888000
 at 16 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzdddnnnWWWIIIHHHzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzggghhhNNNRRRQQQzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzQQQBBBNNNzzzzzzzzzzzzzzzzzzzzzzzzxxxyyyzzzyyyzzzaaaVVVXXXeeebbbzzzzzzzzzzzzzzzzzzuuuzzzzzzxxxzzztttzzzjjjAAA666zzzzzzzzzzzzzzzzzzwwwyyyzzzgggrrrjjjyyyttteeebbbzzzzzzzzzzzzzzzzzzyyyzzzzzzUUUooofffzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyzzzzzzqqqvvvuuuyyyuuuvvvssszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzztttxxxvvvpppuuu
 at 20 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-moves 1386-1401 1404-1422 1429-1442 1464-1465
+moves 1386-1401 1407-1422 1429-1434 1440-1442
 slide 8
 enter CircleOut 0.75 advance -
 seen 1479 1497 22
@@ -6496,16 +6421,7 @@ at 11 xxxuuvwwwvvwostdopQijKfhKghRjkepqswwyyyzzzzzzzzzyyyvvvvvwqttYlmFde4Za1YZ2Y
 at 13 xxxuuvuvwiqqPhiAbd3Ya1XZ1XZ3ZaAcdQjkkssxyyzzzzzzyyyvvvnrsRhj7Zb0XZ0XZ0XZ0XZ0YZ1YZ8ccTllpvvyyyzzzzzznpq3KN2SU0WY0XZ0XY0YZ0YZ0YZ0ZZ0YY2UV3LOprszzzzzzsvwPij6Zb0XZ0XZ0YZ0YZ0ZZ0ZZ0ZZ0ZZ6cbPjktwwzzzzzzuwwVlm6ab0YZ0YZ0YZ0ZZ0ZZ0ZZ0aZ0aZ6cbVnmuxxzzzzzzuwxWmn7bc0YZ0ZZ0ZZ0ZZ0aZ0aZ0aZ0bZ7dcWnnuxxzzzzzzxyygqrFff1ZZ0ZZ0aZ0aZ0aZ0bZ0bZ1bZFhggrrxyyzzzzzzyyzqvvTll8dc1aZ0aZ0bZ0bZ0bZ0bZ8fdTnlqvvyyyzzzzzzzzzxyyktsQkkAee3ca1bZ1cZ3dbAgeQmkkttxyyzzzzzz
 at 16 wxxhpqLfh5Ya0WY0WY0WY0XZ0XZ0XZ0XZ0YZ4abMiikssxyysvwUjk8Zb0WY0WY0XZ0XZ0XZ0XZ0YZ0YZ0YZ0ZZ9ddXnntwwntuKfg0VY0XZ0XZ0XZ0XY0YZ0YZ0YZ0ZZ0ZZ0ZZ0YYKhhnuuirrGef1XZ0XZ0XZ0XZ0YZ0YZ0ZZ0ZZ0ZZ0ZZ0aZ1aZGhgissgqrEdf0XZ0XZ0YZ0YZ0YZ0ZZ0ZZ0ZZ0aZ0aZ0aZ0bZEgfhrrirsGff1YZ0YZ0YZ0ZZ0ZZ0ZZ0aZ0aZ0aZ0bZ0bZ1bZGhgissntuMii3Za0ZZ0ZZ0ZZ0aZ0aZ0aZ0bZ0bZ0bZ0bZ2daMkjnuutwwXnn9dc0ZZ0ZZ0aZ0aZ0bZ0bZ0bZ0bZ0cZ0cZ9fdXontxwxyykssMji5cb0aZ0bZ0bZ0bZ0bZ0bZ0cZ0cZ4ebMljkttxyy
 at 20 Bad1VY0VY0VY0WY0WY0WY0XZ0XZ0XZ0XZ0YZ0YY0YZ0ZZAdd3Xa0VY0WY0WY0WY0XZ0XZ0XZ0XZ0YZ0YZ0YZ0ZZ0ZZ0ZZ3ba1WZ0WY0WY0XZ0XZ0XZ0XY0YZ0YY0YZ0ZZ0ZZ0ZZ0ZZ0aZ1bZ0WY0XY0XZ0XZ0XY0XZ0YZ0YZ0ZZ0ZZ0ZZ0ZZ0aZ0aZ0bZ0bZ0XZ0XZ0XZ0XZ0YZ0YZ0YZ0ZZ0ZZ0ZZ0aZ0aZ0aZ0bZ0bZ0bZ0XZ0XZ0YZ0YY0YZ0ZZ0ZZ0ZZ0aZ0aZ0aZ0bZ0bZ0bZ0bZ0cZ1YZ0YZ0YZ0ZZ0ZZ0ZZ0ZZ0aZ0aZ0bZ0bZ0bZ0bZ0cZ0cZ1da3aa0ZZ0ZZ0ZZ0ZZ0aZ0aZ0bZ0bZ0bZ0bZ0cZ0cZ0cZ0cZ3ebAdd0ZZ0ZZ0aZ0aZ0bZ0bZ0bZ0bZ0bZ0cZ0cZ0cZ0dZ0daAhe
-moves 1499-1652
-track 5 1499 046464 019E94 entr:fade/500
-part L*76;0*4;39FL0028FLRXz*62;
-box 1500 501 117 681 300
-box 1575 -
-box 1580 504 123 633 279
-box 1583 -
-box 1588 504 123 666 288
-box 1591 504 120 678 297
-box 1592 501 117 681 300
+moves 1501-1652
 slide 9
 enter Dissolve 0.75 advance -
 seen 1654 1676 22
@@ -6519,60 +6435,46 @@ at 11 SikanoRikUklUklQikPijbophrrZnoKhhHfgSkkNijRkkcppQijRikXmnQikXlmVlmUklMhiXm
 at 13 YlnbnocnoWlmXlmYmnQjkepqlstfqqUllLhiZnnWmmXnnissSjlUklbnoWlmdopcopaooTklbophrrhrrgqqkssXnnnuufrqUkmhnkiljZllbooaihfljhqqYijbkjennfqpkrqOYWiieWmlKghfkijkimppcooWfedkjeooiqqhonhqpYnngonknmZeZbooYnnYllooorpqYmmammknmeqpbnnottprreqqionjonajigqqPjjXmnaoofqqdppUllbooYonVmmZooqvvfrqbppeqqapoRmlRkkTllWmmkssTlkhrrNjjZooapoerqZpoeqqRlklttVomXonYnnfqqeqqouuYnnbppYondqpWnnXonJihYonYonktsTnlSnlkssissfqqeqqisrWnmapojtsUnmWonissapoWonhsrNljQnk
 at 16 fpqntugpqbnogqqgqqboolstpuvfqqeqqanoksslttgrrissbnpirrmstgqqirrgqqouukssirrlttpuuirsrvveqqqvvlttirroqooqnfoonttekknqotwwemmnrqnssqvvsvvgljlmkmssanowwuqqptvvirrfllmpprvuquumsrnttaooiponppjnldpoirrammrqqtrrfppmtsssrswwmtssvvuwwktspssotthnnirrbopepqlttpuuqvvYnngrrhrrhrrfrqqvvjssmttjsskttbqpWmmfqqksspuujsrlttZoogrrltttwwjsslttZoovxxcqphsrYnnqvvpuuswwissgrqeqqgrreqqcqpSmlktsjtsmutfrqitsouuswwmttmttlttcqphsrktsfrrhsrovukttgsrpvvcrpdrp
 at 20 xyyxyyxyyrvvwxxtwwwyyvxxxyyvxxuwxuxxzzzyyytwwswwuwxyyytwwtwwwxxrvvyyyvxxuwwvxxvxxuxxyyyuxxzzzyzyuwwyyyvwwossvxxqstxyywxymrruwwruuyyyyyysuttuuxxxsvvzzzxyyxyyuwwuvvvwwyyywxxsvuyyyswwvwwvvvwxxvxxwyytwvuwwzyyuxxuxwwwwyyyxyyyyywxxuwwuwvwxxruuvxxswwqvvyyytwwxyyxyywxxwyyxyyrwvyyywyyyyywxxuxxvxxrvvswwwxyvxxyyyvxxswwqvvswwyyywyyvxxyyyzzznuuvxxuxxyyyyyyxyyswwtwwtwwuxwpvvswwuxxzzzyyyvxxuxxswwzzzzzzxyyuxxxyyswwvxxwxxxyyvxxyyyxyytwwwyyqwvtxw
-moves 1676-1693 1699-1699 1708-1753 1760-1760 1768-1814 1821-1823 1829-1869 1873-1874 1881-1883 1890-1965
-track 17 1676 028191 FFFFFF entr:fade/500
-part 0*259;159DHIL69DGIKOPg*16;
-box 1677 -
-box 1937 72 357 108 384
-box 1941 72 354 108 387
-box 1942 -
-box 1945 72 354 108 387
+moves 1678-1693 1699-1699 1708-1753 1760-1760 1768-1791 1794-1814 1821-1821 1829-1869 1873-1874 1881-1881 1890-1966
 slide 10
 enter CombHorizontal 0.75 advance -
 seen 1969 1988 22
 paint comb 22 dir=horz
-from zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzztttqrrsstsstrsstuurssrssqrrssssstzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzuvvtttrrsopqrrstttrrsrrssttsttrrszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyzzzzzzyyyyyyyyyyyyyyyyyyzzzzzzyyyyyyyyyyyyyyyzzzzzzzzzyyyyyyyyyyyyyyyzzzzzzxyyuwxuwxuwwuwvuwxuwxwxyxyyuwxuwxuvsuwvuwxuwxxyywxyuwxuwxnuuqvvuwxuwxxyywxxuwxuwxlstquvuwxuwxxyyxyytwxtwxvshvrbtwxtwxwxxwxytwxtwxuumuuntwxtwxxxywxxtwxtwxSnlZqotwxtwxxyywxxtwxtwxOgjjrstwxtwxxyyxyytwxswwqvvrvvtwwtwxwxxwxytwxswwsvvswwtwxtwxxxywxxtwxswwpuvrvvtwxtwxxyywxxtwxtwxquvtwwtwxtwxxyyxyytwxlstVkmamogqrtwxwxxwxytwxpuvfpqXlnlsttwxxxywxxtwxfpqepqYmnksstwxxyywxxtwxtwxhqrmsttwxtwxxyyxyytwxtwxtwxtwwtwxtwxwxxwxytwxtwxtwxtwwtwxtwxxxywxxtwxtwxtwxtwxtwxtwxxyywxxtwxtwxtwxtwxtwxtwxxyyxyytwxtwxruvqtutwxtwxwxxwxytwxtwwruuqtutwwtwxxxywxxtwxtwxruvsvwtwxtwxxyywxxtwxsvvruvqtutwwtwxxyyyyywxxwxxwxxwxxwxxwxxxyyyyywxxwxxwxxwxxwxxwxxyyyxyywxxwxxwxxwxxwxxwxxyyyxyywxxwxxwxxwxxwxxwxxyyyzzzzzzvxxvxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzdopdopxxxxxxxxxxxxxxxxxxxxxxxxyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzxxxwwxwwwwwwwwxwwwwwwwwxxxxwwxwwwwwxwwxwwwxxxwwwxxxwwwxxxwwwwwxwwwxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+from zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzztttqrrsstsstrsstuurssrssqrrssssstzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzuvvtttrrsopqrrstttrrsrrssttsttrrszzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyzzzzzzyyyyyyyyyyyyyyyyyyzzzzzzyyyyyyyyyyyyyyyzzzzzzzzzyyyyyyyyyyyyyyyzzzzzzxyyuwxuwxuwwuwvuwxuwxwxyxyyuwxuwxuvsuwvuwxuwxxyywxyuwxuwxnuuqvvuwxuwxxyywxxuwxuwxlstquvuwxuwxxyyxyytwxtwxvshvrbtwxtwxwxxwxytwxtwxuumuuntwxtwxxxywxxtwxtwxSnlZqotwxtwxxyywxxtwxtwxOgjjrstwxtwxxyyxyytwxswwqvvrvvtwwtwxwxxwxytwxswwsvvswwtwxtwxxxywxxtwxswwpuvrvvtwxtwxxyywxxtwxtwxquvtwwtwxtwxxyyxyytwxlstVkmamogqrtwxwxxwxytwxpuvfpqXlnlsttwxxxywxxtwxfpqepqYmnksstwxxyywxxtwxtwxhqrmsttwxtwxxyyxyytwxtwxtwxtwwtwxtwxwxxwxytwxtwxtwxtwwtwxtwxxxywxxtwxtwxtwxtwxtwxtwxxyywxxtwxtwxtwxtwxtwxtwxxyyxyytwxtwxruvqtutwxtwxwxxwxytwxtwwruuqtutwwtwxxxywxxtwxtwxruvsvwtwxtwxxyywxxtwxsvvruvqtutwwtwxxyyyyywxxwxxwxxwxxwxxwxxxyyyyywxxwxxwxxwxxwxxwxxyyyxyywxxwxxwxxwxxwxxwxxyyyxyywxxwxxwxxwxxwxxwxxyyyzzzzzzvxxvxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzdopdopxxxxxxwwxxxxxxxxxxxxxxxxxxyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzxxxwwwwwwwwwwwwwwwwwwwwwwwxwwwwwwwwwwwwwwwxxxwwwxxxwwwwwxwwwwwwwwwxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 to zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 2 xxxvvvvvvvwwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxyyvvvuuvvvwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzvxxuvtuvrvxxvxxuvtuwuvxxvxxlutnuuvxxvxxkrsqvvvxxvxxksskstvxxvxxouulstvxxvxxlstlstvxxvxxpuvrvwvxxvxxtwwtwwvxxvxxtwwtvwvxxvxxtwwtwwvxxvxxsvwtvwvxxyyywxxxyyyyyyyyxyyxyyyyyyyyxyyxyyyyyyyyxyyxyyyyyzzzotuxxxwwwwwwwwwxxxwwwwwwwwwwwxwwwwwwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 6 xxxvvvvvvvwwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxyyvvvuuvvvwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzvxxuvtuvrvxxvxxuvtuwuvxxvxxlutnuuvxxvxxkrsqvvvxxvxxkrslstvxxvxxotumstvxxvxxlstlstvxxvxxpuvsvwvxxvxxtwwtwwvxxuxxtvwtwwwxxuxxtwwtwwwxxuxxsvwtwwwxxyyyxxxxxxyyyyyyxyyxyyyyyyyyxyyxyyyyyyyyxyyxyyyyyyyyruusuvwwwwwxwwwwwxwwwwwwwwwwwwwwwxxyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 9 xxyvvvvvwvwwuvvvvvyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvuuvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzwxyuwvuupvxwvxxuwuuvsvxxvxxpvvkttuxxvxxpuulstwxxwxytwwjrsouuuwxtwwmttquvtwwtwwlstpuvvxxtwxpuuuxxsvwtwwwxxtwxsvwtwwwxytwxtvwtwxwxytwwsvwtwwxyyzzzyyyyyyyyywxxxyyxyyyyyxyyxyyxyyyyyxyyxyyxyyyyyyyywwwwwwwxxmrswwwwwwwwxwwwwwwwwwyyyyyyzzzyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 11 zzzwwwvvwvvwvvwvvvwwxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzwxxvvvuvvvvvvvwwwxzzzzzzzzzzzzzzzzzzzzzzzzzzzwxwwxxwxxuwuuuouxxwxxuwwpusuxxwxxpvvjssuxxwxyquvyyyyyyuwxlstlstuxxtwwpuvntuvxxuxxntumttvxxvxxrvwvxxvxxtwwtvwvxxvxxtwwtwwvxxuxxsvwtvwvxxzzzzzzzzzyyyyyyyyyyyyyyywxxxyyxyyyyyxyyxyyxyyyyyyyyyyyyyyxxxwwxwwxwxxwwxmrswwwwwxzzzyyyyyyyyyyyyyyyzzzyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 13 zzzzzzwxxvvvvvwvwwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxxxvvvuvvvvwvvwvvwzzzzzzzzzzzzzzzzzzzzzzzzwxyxyywxxwxvvxxvwttvsrwwvxxvwvrvusvwvxxqwvswwxyywxxxyyyyyyyyswwlstntuvxxuwxpuvotuwxxvxxotuntuwxxsvwtwwwxxtwxtvwtwxwxxtwxsvwtwwxyyzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyxyywxxxyyyyyyyyyyyyyyyyyyyywwxwwxwwxwwwwxxzzzzzzyyypuuyyyzzzyyyyyyzzzyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 16 zzzzzzzzzzzzzzzxxxvvvvvwvwwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxxyvvvuuvvvwvvwvvwzzzzzzzzzzzzzzzwxyxyywxxrwwwxyxyywxxrvvuxxwxvxwsxyyxyyxxwxxvxyyxyyyyyyyyyyyxyyyyyzzzzzzwxxntumstvxxwxxqvvotuvxxtwwuxxvxxtvwsvwvxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzyyywxxyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzotuyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 20 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyuuuvwwvwwvvvzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvuuvvwwvvvrvvwxyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-moves 1992-2309
+at 2 xxxvvvvvvvwwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxyyvvvuuvvvwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzvxxuvtuvrvxxvxxuvtuwuvxxvxxlutnuuvxxvxxkrsqvvvxxvxxksskstvxxvxxouulstvxxvxxlstlstvxxvxxpuvrvwvxxvxxtwwtwwvxxvxxtwwtvwvxxvxxtwwtwwvxxvxxsvwtvwvxxyyywxxxyyyyyyyyxyyxyyyyyyyyxyyxyyyyyyyyxyyxyyyyyzzzotuxxxwwwwwwwwwxxxwwwwwwwwxwwxwwwwwwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 6 xxxvvvvvvvwwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxyyvvvuuvvvwvvvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzwxxuwuuvpvxxvxxuwuuvsvxxvxxnuumutvxxvxxkstpuvvxxvxxlstkrsvxxvxxouumstvxxuxxlstmstvxxvxxqvvrvvvxxtwxsvwtwwwxytwxsvwtwwwxytwxtvwtwxwxytwwsvwtwwxyyyyyxyywxxyyyyyyxyyxyyyyyyyyxyyxyyyyyyyyxyyxyyyyyyyywwwmrswwwxxxwwwwwwwxxwwxwwwwwwxxxyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 9 zzzuuvvvvwwwvvvvvvyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzvvwuuuvwwvvvvvwxyyzzzzzzzzzzzzzzzzzzzzzzzzzzzwxyvxwuwxwvpuwxvwuuwxvwttwxrvvtwxluttwwrvvtwwouuwyyxyypuviqrrvwwxxqvvkrstwwwxyqvvjrstwwwxyuxxpuvtwwvxxuxxtvwtwwwxxuxxtwwtwwwxxuwxsvwtwwwxyzzzzzzyyyyyyyyyyyywxxyyyyyyyyyxyyyyyyyyyyyxyyyyyyyyyyywwwwwxwxxwwxmrswwwwwwwwwwwwyyyyyyyyyyyyzzzyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 11 zzzyyyuuuvwwvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvuuvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzwxxwyyxyyuwvuvrvwtvxxswwsvtvwwvxxqvvlttrwwxyyxyyyyyxyywxyvxxkstlstuwxvxxpuvntuvxxvxxntuotuwxxvxxvxxtwwtwwvxxuxxtwwtwwwxxuxxsvwtwwwxxzzzzzzzzzzzzyyyyyyyyyyyyyyyyyywxxxyyxyyyyyxyyyyyyyyyyyyyyyyywxxwwxwwxwwxwwwwwwruvvxxyyyzzzyyyyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 13 zzzzzzzzzwwwvvwvvwvwwuvvwwwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxxxvvvuvvvvwvvwwwwzzzzzzzzzzzzzzzzzzzzzxyywxxwxwwyyxyytwwrvvvvpvxxsvwrvvvwtxyyxyyuxxpvvyyyyyyxyywxxyyywxyntujrsuwxwxyrvvntuvxxwxypuvmsttwxwxyuwxtvwuwxwxxtwwsvwuwxyyyzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyxxyyyyyyyyyyyyyyyyyyywwxwwwwwwyyyzzzzzzzzzzzzzzzquvxxyyyyzzzyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 16 zzzzzzzzzzzzzzzzzzzzzuuvvvvwwwvvvvvvyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzvvwuuuvwwvvvvvwxyyzzzzzzzzzxyyuxxtwwxyyxyytwwuwxxyyzzzzzzwyyxwqwyxxyywyyxxtyyyyyyxyyyyyzzzzzzzzzzzzzzzzzzuxxjrsquvwyyuxxnttwxxtwwsvwuwxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyywxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzotuzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 20 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyuuvvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvwuuvyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+moves 1992-2030 2035-2120 2127-2150 2153-2180 2187-2271 2277-2310
 slide 11
 enter Newsflash 0.75 advance -
 seen 2315 2333 22
 paint newsflash 22
-from zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzsstqqrsssrssttusstsstrsssttxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzwwwrrsrrssttsstsstrsssstsstxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyNfiHcfHcfHcfHcfVkmyyzlutHjgHjgHjgHjgHjgovuzzzRrlHohHohHohHohQqlyyyyxtxpSxpSxpSxpSxpSyvnzzzzzzyyy9Yc0UY8YcBZd2VZ0UYSilgsr0dZ3eaAhd8gd0dZ5fbovuFng0ka6mdAne3lb0kaMpjxwrxlGwkGpfFoeFxlGxmIyvnzzzyyy9Yc0UY0UY0UY0UY0UYKegfrq0dZ0eZ0eZ0dZ0dZ2eaisrFng1lb0ka0ka1kb0kaEngvvqxlGxlGxlGxlGxlGxlHxtizzzyyyFbe9YcBZdBZdCadLehxyyisr7fcCheBheAhdAhdisrzzzKoi9mdBmeBmeCnfIohvxxywsxmLukLtkLtkLvlLxthyyyzzzzzzyyyyyyxxxeeftttyyyzzzyyyyyyyyyppphhiyyyzzzzzzyyyyyyyyyffgrrryyyzzzyyyyyyyyysssffgyyyzzzzzzzzzzzzzzzzzzccd78BNNPzzzzzzzzzzzzzzzBBE88Cnnozzzzzzzzzzzziij89CGGJzzzzzzzzzzzzzzzJJL669gghzzzzzzzzzzzzzzzzzzrrrKKMiijzzzzzzzzzzzzzzzZZbMNPwwwzzzzzzzzzzzzuuuLLNddezzzzzzzzzzzzzzzffgKKNtttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-to zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzuuvzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzwwxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 2 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvktsdrpdrpwyxfurdtqfuryyxyuiyuiyvozzzZln2VZ3WaCadLki3fb2eaPmk8md4lc1lbcsmxlGtiGxlHywsnttZlnUfiotuhsrXnmVlkuxxbtpVnkarnyywxsfpkYxtkzzzzzzrrrNOQzzzzzzgghZZazzzzzzWWYiijzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 6 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvktsdrpdrpwyxmvtdtqfuryyxyuiyuiyvozzzZln2VZ3WaCadLki3fb2eaUomZtoJpi1lbcsmxlGtiGxlHywsnttZlnUfiotuhsrXnmXmlwyynwucpnarnyywxsfpkYxtkzzzzzzrrrNOQzzzzzzggheefzzzzzzWWYiijzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 9 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvktsdrprwvyyytxwiusfuryyxyuiyuiyvozzzZln2VZ3WaCadLki3fbaqopvvkvtNqj1lbcsmxlGtiGxlHywsnttZlnUfiotuhsrXnmhppxyysxwgrparnyywxsfpkYxtkzzzzzzrrrNOQzzzzzzgghaaczzzzzzkkliijzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 11 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvpvvvxxvxxyyyvyxfurfuryyxyuiyuiyvozzzZln2VZ3WaCadovuovuovuswwpwveuq3lccsmxlGtiGxlHywsnttZlnUfiotujtstwwtwwyyyuyxtxwmvtyywxsfpkYxtkzzzzzzrrrNOQzzzzzziijooozzzzzzuuuwwwzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 13 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvxyywyywyyyyywyywyywyyyyyyvnyuiyvozzzZln2VZ3WaEbeuxxsxwsxwvxxtxwsxwsxwwyxxqYtiGxlHywsnttZlnUfiotuxyywxxvxxyyywyyvxxwyxyyyxukpkYxtkzzzzzzrrrNOQzzzzzzxxxwwwzzzzzzwwwxxxzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 16 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvkttovuyyyyyyyyyyyyyyyzzyzyyyxtyvozzzZln2VZ3WaCadbqpuxxwyyxyyxyywyywyyyyyzywvoVxlHywsnttZlnUgiotuyyyxyyxyyyyyyyyxyyyyyyyyyvqpkYxtkzzzzzzrrrTTVzzzzzzyyyxxyzzzzzzxxxyyyzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-at 20 xxxvvvyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnpwxxzzzzzzzzzzzzyzzyzzyzzyyxyuiyuiyvozzzZln2VZ3WaZmnzzzzzzzzzzzzyzzyzzyzzyxvxlGtiGxlHywsnttZlnUgiotuzzzzzzzzzzzzyzzyzzyzzyyyxsfpkYxtkzzzzzzrrrNNQzzzzzzyyyyyyzzzzzzyyyyyyzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-moves 2333-2351 2357-2357 2360-2361 2366-2366 2373-2373 2381-2548 2555-2555 2563-2593 2600-2601 2608-2639 2646-2646 2654-2684 2690-2691 2699-2713
+from zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzsstqqrsssrssttusstsstrsssttxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzwwwrrsrrssttsstsstrsssstsstxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyNfiHcfHcfHcfHcfVkmyyzlutHjgHjgHjgHjgHjgovuzzzRrlHohHohHohHohQqlyyyyxtxpSxpSxpSxpSxpSyvnzzzzzzyyy9Yc0UY8YcBZd2VZ0UYSilgsr0dZ3eaAhd8gd0dZ5fbovuFng0ka6mdAne3lb0kaMpjxwrxlGwkGpfFoeFxlGxmIyvnzzzyyy9Yc0UY0UY0UY0UY0UYKegfrq0dZ0eZ0eZ0dZ0dZ2eaisrFng1lb0ka0ka1kb0kaEngvvqxlGxlGxlGxlGxlGxlHxtizzzyyyFbe9YcBZdBZdCadLehxyyisr7fcCheBheAhdAhdisrzzzKoi9mdBmeBmeCnfIohvxxywsxmLukLtkLtkLvlLxthyyyzzzzzzyyyyyyxxxeeftttyyyzzzyyyyyyyyyppphhiyyyzzzzzzyyyyyyyyyffgrrryyyzzzyyyyyyyyysssffgyyyzzzzzzzzzzzzzzzzzzccd78BNNPzzzzzzzzzzzzzzzBBE88Cnnozzzzzzzzzzzziij89CGGJzzzzzzzzzzzzzzzJJL66AgghzzzzzzzzzzzzzzzzzzrrrKKMiijzzzzzzzzzzzzzzzZZbMNPwwwzzzzzzzzzzzzuuuLLNddezzzzzzzzzzzzzzzffgKKNtttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+to zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 2 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvktsdrpdrpwyxfurdtqfuryyxyuiyuiyvozzzZln2VZ3WaCadLki3fb2eaPmk8md4lc1lbcsmxlGtiGxlHywsnttZlnUfiotuhsrXnmVlkuxxetqVnkarnyywxsfpkYxtkzzzzzzrrrNOQzzzzzzgghZZazzzzzzWWYiijzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 6 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvktsdrpdrpwyxrxwivsfuryyxyuiyuiyvozzzZln2VZ3WaCadLki3fb2eafsqdtqUrn1lbcsmxlGtiGxlHywsnttZlnUfiotuhsrXnmYmlxyypwvbpmarnyywxsfpkYxtkzzzzzzrrrNOQzzzzzzgghiijzzzzzzWWYiijzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 9 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvktsswwuxxyyyuxxfurfuryyxyuiyuiyvozzzZln2VZ3WaCadLkiQnkmutrwvmwuQql1lbcsmxlGtiGxlHywsnttZlnUfiotuhsraonquuyyytxwpwubspyywxsfpkYxtkzzzzzzrrrNOQzzzzzzggheefzzzzzzsstvvvzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 11 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvtxwvxxvxxyyywyxmwufuryyxyuiyuiyvozzzZln2VZ3WaCadswwqwvqwvuxwrxwqxvZtohtoxlGtiGxlHywsnttZlnUfiotuwyxvxxuxxyyyvyxuxxvxxyyyxtjpkYxtkzzzzzzrrrNOQzzzzzzwwwvvvzzzzzzvvvwwwzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 13 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnpvxxxyyxyyxyyyyyxyyxyyxyyzyyyvoyuiyvozzzZln2VZ3WaiqrvyxuxxuxxwyyuyxuyxuyxxyyxratiGxlHywsnttZlnUfiruvxyywyywyyyyyxyywyxxyyyyyxvppkYxtkzzzzzzrrrNOQzzzzzzxxxxxxzzzzzzwwwxxxzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 16 xxxvvvvvwvvwvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyvvvvwwvvvvvwyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuudnpdnprvvktsrwvyyyyyyyyyyyyyyyzzyywryuiyvozzzZln2VZ3WaCadRnkuxxxyyxyyxyywyywyyyyyxnOtiGxlHywsnttZlnUgiotutxwyyyyyyyyyyyyyyyyyyyyxxsfpkYxtkzzzzzzrrrNOQzzzzzzyyyyyyzzzzzzyyyyyyzzzzzzLMOsttzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+at 20 xxxxxxzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpuuvxxzzzzzzzzzzzzzzzzzzzzzzzzzzzyyxyuiyuiyvozzzZlnFcfxyyzzzzzzzzzzzzzzzzzzzzzzzzzzzxrZtiGxlHywsnttZlnhmozzzzzzzzzzzzzzzzzzzzzzzzzzzyyytpextkzzzzzzrrrNOQzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzxxxvvwzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+moves 2336-2351 2357-2357 2366-2366 2373-2373 2381-2389 2392-2419 2422-2449 2452-2453 2456-2479 2483-2509 2512-2513 2516-2539 2546-2548 2555-2555 2563-2570 2576-2593 2608-2630 2636-2639 2646-2646 2654-2661 2666-2684 2691-2691 2699-2714
 slide 12
 enter Wheel4Spokes 0.75 advance -
 seen 2716 2738 22
 paint wheel 22 spokes=4
-from zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzuuusstrrsssttttsstrrsttuqrrvvwqrrpqqyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzvvwrssopqqqrsssqqrsstrrsssstuuqqrqrryyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyzzzzzzzzzyyyvyyvyyvyyvyyuxxtxxtxxtxxtxxvyyvyyvyyvyywyyywwyvvyvvyvvyvvyuuyuuyuuyuuyvvyvvyvvyvvyvvyyyzzzzzzyyyvyyvyyvyyvyytwxmtunuumtuswwvyyvyyvyyvyywyyywwyvvyvvyvvyvvxrrxrrxqqxrryvvyvvyvvyvvyvvyyyzzzzzzyyyowvivtsvvsvvsvvsvvuwwvyyvyyvyyvyyvyyvyywyyywwxijwttvttvttvttwtuyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyqwwlvttwwtwwsvvtwwuxxvyyvyyvyyvyyvyyvyywyyywwxklxuuwttwtuwtuxuuyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyypwvjvttwwtwwtwwtwwuwxvyyvyyvyyvyyvyyvyywyyywwxkkxuuwuuwuuwuuyvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyqwwkvtsvvsvvsvvsuvsvvvyyvyyvyyvyyvyyvyywyyywwxkkwuuvttvstvttxvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyypwvkvttwwtwwtwwuwxvyyvyyvyyvyyvyyvyyvyywyyywwxllxuuxuuwtuxuuwuuxvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyypwvjvtsvvsvvsvvsvvvyyvyyvyyvyyvyyvyyvyywyyywwxijwttvstussvttvssxuuyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyqwwlvuuxxuxxuxxuxxvyyuxxvyyvyyvyyvyyvyywyyywwxmmxvvyvvyvvyvvxvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyowvivtrtuqturuuruuruusuvvyyvyyvyyvyyvyywyyywwxiiwuuwttwuuwttwttwtuyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyywyyywwyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyywyyywwyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
-to 0CF0CE0BE0BE0BE0BE0BE0BE0BD0BD0AD0AD0AD0AD0AC3CF09C19C19C19C18C08B18B18B18B18B18B17B17A17A17A17A0BE0BE0BE0BE0BE0BE0BD0BD0AD0AD0AD0AD0AC09C09C3BE19C19C18C08B18B18B18B18B18B18B17A17B17A17A17A17A0BE0BE0BE0BE0BD0AD0AD0AD0AD1AD0AC09C09C09C09C3BE19C08B18B18B18B18B18B18B17B17A17A17A17A17A17A1690BE0BE0BD0BD0AD0AD0AD0AD0AD0AC09C09C19C19C19C2AD18B18B18B18B18B18B17A17A17A17A17A17A17A1791691690BD0BD0AD0AD0AD0AD1AD0AC09C19C19C19C19C08B18B29D18B18B18B18B17B17A17A17A17A17A17A17A1691691691690BD0AD0AD1AD1AD0AC09C09C19C19C19C08C08B18B18B29C18B18B17B17A17A17A17A17A17A17A1691691691691691690AD0AD1AD0AC09C09C19C19C19C18C08B18B18B18B18B28C17B17B17A17A17A17A17A17A1691691691691691691691580AD1AD09C09C19C19C19C19C08B18B18B18B18B18B18B18B17A17A17A17A17A17A1691691691691691691691681581580AC09C09C19C19C19C18B18B18B18B18B18B18B17B17A17B17A17A17A17A17A17A27A27A27A27A27A2692693693693692AD2AD2AD19C19C19C19C18C18C28B18B18B18B18A17B17A17A17A17A16916916916916916916815815815815815815819C19C18C08B18B18B18B18B18B17B17A17A17A17A17A17A17A16916916916916916916915815815815815815814814818C08B18B18B18B18B18B17B17A17A17A17A17A17A17A16927A16916916916916916815815815815815814814814814818B18B18B18B18B18B17B17A17A17A17A17A17A16916916927A16916916916815815815815815815814814814814714718B18B18B18B17B17B17A17A17A17A17A16916916916916937A16916815815815815815815814814814814714714723718B18B17B17A17A17A17A17A17A17A16916916916916916937A15815815815815815814814814814714714723723723717B17B17A17A17A17A17A17A16916916916916916916915837A15815815815814814814814714714713723723713613617A17A17A17A17A17A16916916916916916916916815815847A15815814814814814814714713723723723613613623617A17A17A17A16916916916916916916916815815815815847A158148148148147147147237237237136136236226226
-at 2 xxxvvvvwwvvvvvwwwwwwwxyyuuvzzzzzzzzzzzzzzzzzzzzzyyyuuvuvvuvvuvvvvvwwxyyyvvvyyyyyyyyyyyyyyyyyyzzzyyyvyyvyyrwwqvvuxxvyyvxxvttyvvyuuxssyuuyvvyvvyyyyyymwutvwtvwuxxvyyvyyvyywopwttwttxuvyvvyvvyvvyyyvvvltsruuruusvvuxxuxxvxxxqqvttvstwuuwtuvttvstvvvyyymwusvvtwwvyyvyyvyyuwwxqqwtuwttwuuyvvyvvyvvyyyyyynwusvvtwwtwwvyyvyytvvxqqxuuxuuwuuyvvyvvyvvyyyyyyvyyvyyvyyvyyvyyvyysuuxvvyvvyvvyvvyvvyvvyvvyyyzzzyyyyyyyyyyyyyyyyyytuuxxxyyyyyyyyyyyyyyyyyyzzz
-at 6 xxxvvvvwwvvvvvwwwwwwwwww19C4CFkmnyyyzzzzzzzzzzzzyyyuuvuvvuvvuvvvvvwwxxxx18BNRTyxyyyyyyyyyyyyyzzzyyyvyyvyyrwwqvvuxxvyyvxx3ADpooyuuxssyuuyvvyvvyyyELNJSTUZbdhiorsuxxvyyvxxROQwttwttxuvyvvyvvyvvyyySXZOWXRWYRWYSXZXbdgklmpqokkihiYZaUVXUVWUUWTUWTVXyyymwusvvtwwvyyvyyvyyQUWxqqwtuvttpoohghXXZNOREGJyyynwusvvtwwtwwvyynqq48BxpqxuuwuuwuuyvvyvvyvvyyyyyyvyyvyyvyyvyyuxxMQS169wuuyvvyvvyvvyvvyvvyvvyyzzzzyyyyyyyyyyyyklm59C158vvwyyyyyyyyyyyyyyyyyyzzz
-at 9 xxxvvvvwwvvvvvwwwwwwwwww19C19C18B8EHjklyyyzzzzzztuuuuvuvvuvvuvvvvvwwxxxx18B18B7DGlmnyyyyyyyyyzzz7GJLSUdijottqvvuxxvyyvxx18B7DGmklxssyuuyvvyvvyyy0AD0AC19C5DFKQSchisvvvxx8DFmlmwttxuvyvvyvvyvvyyySXZOWXRWYRWYSXZSXZVabeijgefWXZUVWUVXUVWUUWTUWTVXyyymwusvvtwwvyyvyympq7CFxqqtrsdceLNP69C158158148yyynwusvvtwwtwwkno7CF169xpqxuuwuuwuuussgfgNNQ8ADyyyvyyvyyvxxilm7CF169169wuuyvvyvvyvvyvvyvvyvvuuuzzzyyyyyyikk8CF169158158vvwyyyyyyyyyyyyyyyyyyzzz
-at 11 sttvvvvwwvvvvvwwwwwwwwww19C19C18B18B29CMQTpqryyyAILSXZopquvvuvvvvvwwxxxx18B18B18B6CFbdfxxxyyyzzz0AD0AD5EHOVWiopuxxvyyvxx18B18BGJMpllyuuyvvyvvyyy0AD0AC19C19C2ADKQSkoovxx39CVXZussxuvyvvyvvyvvyyySXZOWXRWYRWYSXZSXZTYZYcdZYZUVXUVWUVXUVWUUWTUWTVXyyymwusvvtwwvyyuxxVZb38BxqqlkkLNP37A158158158148yyynwusvvtwwlooFKM169169xpqxuuwuuonnRSU79C248147yyyvyytwwZde6BE169169169wuuyvvyvvyvvyvvsqqWWYBCGyyypqqMPS27A169169158158vvwyyyyyyyyyyyyyyyyyyttu
-at 13 6GJSYZrssvvvvvwwwwwwwwww19C19C18B18B18B17B4ADMQS0BE0BE9HJbfguuvvvvwwxxxx18B18B18B17B29CKOQlmnxxx0AD0AD0AD1ADIPRnrrvyyvxx18B18B18BILNkijxvvyvvyyy0AD0AC19C19C18C4BEWbcuxx17BGKNihixuuyvvyvvyvvyyySXZOWXRWYRWYSXZSXZTXZRVXRRTUVXUVWUVXUVWUUWTUWTVXyyymwusvvtwwuxxilmGLN17AwppXYZ59C169158158158148yyynwusvvgklHMO17A169169xpqxuupooKLO259148147147xxxilmJOQ28B169169169169wuuyvvyvvxuvfefBDG247236MQS49C16A169169169158158vvwyyyyyyyyyyyytttTUW78B
-at 16 0CE0BE0BEAILkmnwwwwwwwww19C19C18B18B18B17B17A17A0BE0BE0AD0AD7FIkmnwwxxxx18B18B18B17B17A17A17A38B0AD0AD0AD09C19C7FImpqvxx18B18B17A17A28BEIKWXZnop0AD0AC19C19C18C18B7EHnqr17B28CHKNZabqppxvvyvvyyySXZOWXRWYRWYSXZSXZPUWHMOHILQSUUVWUVXUVWUUWTUWTVXyyymwusvvmppYcdGLO28B17Apjk8CF169169158158158148nopRYZDJL29C17A17A169169xpqnmm8BE15815814814714739D17B17A17A169169169169wuuyvvnlm9BF14714723723617A17A16A169169169158158vvwyyyyyymmnBCG237236226
-at 20 0CE0BE0BE0BD0AD1ADQWXvww19C19C18B18B18B17B17A17A0BE0BE0AD0AD0AD09C8GItuu18B18B18B17B17A17A17A1690AD0AD0AD09C19C19C19Ceij18B18B17A17A17A1691691690AD0AC19C19C18C18B18BLQS17B17A17A17A48B9DFFIKMPRSXZOWXQWXOUWLRTGMOAGJ7CF7BEAEHHJMNPRRTUTUVTUVTVXMRTDKN8FH3AD18B17A17A17ALOQ16916916915815815814818B18B17B17A17A17A169169fde16915815815814814714717B17B17A17A169169169169srr9CF15814814714723723617A17A16A169169169158158vvvRTV248147237237236226
-moves 2737-2754 2759-2828
-track 3 2737 02867C 081524 entr:fade/500
-part 7*56;0007DGJM08DFJMPSWdhv*17;
-box 2738 -
-box 2798 336 330 621 333
-box 2801 -
-box 2802 339 330 609 333
-box 2806 336 330 621 333
+from zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzuuusstrrsssttttsstrrsttuqrrvvwqrrpqqyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzvvwrssopqqqrsssqqrsstrrsssstuuqqrqrryyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyzzzzzzzzzyyyvyyvyyvyyvyyuxxtxxtxxtxxtxxvyyvyyvyyvyywyyywwyvvyvvyvvyvvyuuyuuyuuyuuyvvyvvyvvyvvyvvyyyzzzzzzyyyvyyvyyvyyvyytwxmtunuumtuswwvyyvyyvyyvyywyyywwyvvyvvyvvyvvxrrxrrxqqxrryvvyvvyvvyvvyvvyyyzzzzzzyyyowvivtsvvsvvsvvsvvuwwvyyvyyvyyvyyvyyvyywyyywwxijwttvttvttvttwtuyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyqwwlvttwwtwwsvvtwwuxxvyyvyyvyyvyyvyyvyywyyywwxklxuuwttwtuwtuxuuyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyypwvjvttwwtwwtwwtwwuwxvyyvyyvyyvyyvyyvyywyyywwxkkxuuwuuwuuwuuyvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyqwwkvtsvvsvvsvvsuvsvvvyyvyyvyyvyyvyyvyywyyywwxkkwuuvttvstvttxvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyypwvkvttwwtwwtwwuwxvyyvyyvyyvyyvyyvyyvyywyyywwxllxuuxuuwtuxuuwuuxvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyypwvjvtsvvsvvsvvsvvvyyvyyvyyvyyvyyvyyvyywyyywwxijwttvstussvttvssxuuyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyqwwlvuuxxuxxuxxuxxvyyuxxvyyvyyvyyvyyvyywyyywwxmmxvvyvvyvvyvvxvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyowvivtrtuqturuuruuruusuvvyyvyyvyyvyyvyywyyywwxiiwuuwttwtuvttvttwttyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyywyyywwyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyyvyywyyywwyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyvvyyyzzzzzzyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+to 0CF0CE0BE0BE0BE0BE0BE0BE0BD0BD0AD0AD0AD0AD0AC09C09C19C19C19C18C08B18B18B18B18B18B17B17A17A17A17A0BE0BE0BE0BE0BE0BE0BD0BD0AD0AD0AD0AD0AC09C09C19C19C19C18C08B18B18B18B18B18B18B17A17B17A17A17A17A0BE0BE0BE0BE0BD0AD0AD0AD0AD1AD0AC09C09C09C09C19C19C08B18B18B18B18B18B18B17B17A17A17A17A17A17A1690BE0BE0BD0BD0AD0AD0AD0AD0AD0AC09C09C19C19C19C08B18B18B18B18B18B18B17A17A17A17A17A17A17A1791691690BD0BD0AD0AD0AD0AD1AD0AC09C19C19C19C19C08B18B18B18B18B18B18B17B17A17A17A17A17A17A17A1691691691690BD0AD0AD1AD1AD0AC09C09C19C19C19C08C08B18B18B18B18B18B17B17A17A17A17A17A17A17A1691691691691691690AD0AD1AD0AC09C09C19C19C19C18C08B18B18B18B18B18B17B17B17A17A17A17A17A17A1691691691691691691691580AD1AD09C09C19C19C19C19C08B18B18B18B18B18B18B17A17A17A17A17A17A17A1691691691691691691691681581580AC09C19C19C19C19C08B18B18B18B18B18B18B17B17A17A17A17A17A17A17916916916916916916916815815815815819C19C19C19C18C08B18B18B18B18B18B17B17A17A17A17A17A17A17A16916916916916916916815815815815815815819C19C18C08B18B18B18B18B18B17B17A17A17A17A17A17A17A16916916916916916916915815815815815815814814818C08B18B18B18B18B18B17B17A17A17A17A17A17A17A16916916916916916916916815815815815815814814814814818B18B18B18B18B18B17B17A17A17A17A17A17A16916916916916916916916815815815815815815814814814814714718B18B18B18B17B17B17A17A17A17A17A16916916916916916916916815815815815815815814814814814714714723718B18B17B17A17A17A17A17A17A17A16916916916916916916815815815815815815814814814814714714723723723717B17B17A17A17A17A17A17A16916916916916916916915815815815815815814814814814714714713723723713613617A17A17A17A17A17A16916916916916916916916815815815815815814814814814814714713723723723613613623617A17A17A17A169169169169169169169168158158158158158158148148148147147147237237237136136236226226
+at 2 xxxvvvvwwvvvvvwwwwwwwwwwWabyyyzzzzzzzzzzzzzzzzzzyyyuuvuvvuvvuvvvvvwwxxxxcfgyyyyyyyyyyyyyyyyyyzzzyyyvyyvyyrwwqvvuxxvyyvxxjjkyvvyuuxssyuuyvvyvvyyyyyymwutvwtvwuxxvyyvyyvxxqjkwttwttxuvyvvyvvyvvyyygjkbjjhlmjnnmpqpstruutwwvoptrrrpppoonlmljkihighiyyymwusvvtwwvyyvyyvyyorrxqqwtuwttwuuyvvyvvyvvyyyyyynwusvvtwwtwwvyyvyyhklxpqxuuxuuwuuyvvyvvyvvyyyyyyvyyvyyvyyvyyvyyvyyaefwuuyvvyvvyvvyvvyvvyvvyyyzzzyyyyyyyyyyyyyyyyyyWYZvvwyyyyyyyyyyyyyyyyyyzzz
+at 6 xxxvvvvwwvvvvvwwwwwwwwww19C19CHNPuvvzzzzzzzzzzzzyyyuuvuvvuvvuvvvvvwwxxxx18B5CFnppyyyyyyyyyyyyzzznpqsvvvxxrwwqvvuxxvyyvxx18Babcyuuxssyuuyvvyvvyyy2BE6FHGNPRXZfjkruuvyyvxxJJLvttwttxuvyvvyvvyvvyyySXZOWXRWYRWYSXZTYacghknomijddfUVXUVXUVWUUWTUWTVXyyymwusvvtwwvyyvyyuxxIMPxqqwturpqgfgUVXIJM8AD359yyynwusvvtwwtwwvyyYcd169xpqxuuwuuwuuyvvyvvvttoopyyyvyyvyyvyyvyyloo6AD169wuuyvvyvvyvvyvvyvvyvvyyzzzzyyyyyyyyyuuuHLN158158vvwyyyyyyyyyyyyyyyyyyzzz
+at 9 xxxvvvvwwvvvvvwwwwwwwwww19C19C18B18BGLOopqyyyzzzYdenppuvvuvvuvvvvvwwxxxx18B18B18BNRTuuuyyyyyyzzz0BD5EHLSTdjkpuuuxxvyyvxx18B28CWWYwrsyuuyvvyvvyyy0AD0AC19C19C9GJUZapssvxx5ADefgwttxuvyvvyvvyvvyyySXZOWXRWYRWYSXZSXZUYabfgdbcVWXUVWUVXUVWUUWTUWTVXyyymwusvvtwwvyyvyyeij4ADxqqqopUVXADG159158158148yyynwusvvtwwsvvVZa27A169xpqxuuwuuvttjhiMNQ68B247yyyvyyvyyqtuMQS26A169169wuuyvvyvvyvvyvvyvvrpqaaczzzyyyoppGKM169169158158vvwyyyyyyyyyyyyyyyyyyyyy
+at 11 Uabqrrvvwvvvvvwwwwwwwwww19C19C18B18B18B4ADOSUopq1BE7GIUZarssuvvvvvwwxxxx18B18B18B18BEJLiklxxxzzz0AD0AD1AD9HJWdeswwvyyvxx18B18B6BEZYZvssyvvyvvyyy0AD0AC19C19C19CBHKeijvxx18BNQSqopxuvyvvyvvyvvyyySXZOWXRWYRWYSXZSXZTXZUYaVUWUVXUVWUVXUVWUUWTUWTVXyyymwusvvtwwvyypttNRT17AxpqeefCFI169158158158148yyynwusvvruuWac5BE169169xpqxuuvttbacACG248147147yyyuxxgjkDIK17A169169169wuuyvvyvvyvvussYYZABE237opqORT49C169169169158158vvwyyyyyyyyyyyyyyysssVWY
+at 13 0CE5FIUZbsttvvwwwwwwwwww19C19C18B18B18B17B17A39C0BE0BE1BDEMOmnovvvwwxxxx18B18B18B17B17A4ADMPRjkl0AD0AD0AD09C6EGbghvxxvxx18B18B17A6BESTVpnoxvvyyy0AD0AC19C19C18C19CNTVtvw17BAFIYZbursyvvyvvyvvyyySXZOWXRWYRWYSXZSXZSXZNRTOOQTVWUVWUVXUVWUUWTUWTVXyyymwusvvtwwruvYcdAFI17AvooOQS269169158158158148yyymvuknoQVW6BE17A169169xpqwuudde7AD158148147147jllKPR4AD17A169169169169wuuyvvyvvpnoIIL24823723639C17A16A169169169158158vvwyyyyyyyyyvvvVWY67B226
+at 16 0CE0BE0BE1BEJQSsttwwwwww19C19C18B18B18B17B17A17A0BE0BE0AD0AD1ADOTVvwwxxx18B18B18B17B17A17A17A1690AD0AD0AD09C19C19CYdfvxx18B18B17A17A17A38BCGIRUW0AD0AC19C19C18C18B3ADimm17B17A9EHOQTdefrpqxuuyyySXZOWXRWYRWYSXZSXZMRTEJMEGJNPRUVWUVXUVWUUWTUWTVXyyylvtmpqaefNSU9EH17A17Akgh38B169169158158158148RVXBHK39C17A17A17A169169xpqaab26915815814814714717B17B17A17A169169169169wuuxvvRSU25814714723723617A17A16A169169169158158vvwyyyvvvKMO247237236226
+at 20 0CE0BE0BE0BD0AD0AD4DGkmn19C19C18B18B18B17B17A17A0BE0BE0AD0AD0AD09C19Cbeg18B18B18B17B17A17A17A1690AD0AD0AD09C19C19C18COTV18B18B17A17A17A1691691690AD0AC19C19C18C18B18BDIL17B17A17A16A16926A38B6ADPUWJSTJPRGMODJMAGJ6CF4AD49C6BEAEHFIKILNMNQOPRPRU5DF3AD18C18B17B17A17A17ADHK16916916915815815814818B18B17B17A17A17A169169PRT16915815815814814714717B17B17A17A169169169169bbd25815814814714723723617A17A16A169169169158158klm58B148147237237236226
+moves 2740-2750 2754-2754 2759-2808 2812-2812 2815-2829

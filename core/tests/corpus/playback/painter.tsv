@@ -8,8 +8,8 @@ pb-config/2 PushLeft	2.13
 pb-enfase.ppt/1 fade	0.95
 pb-enfase.ppt/2 fade	0.38
 pb-enfase.ppt/3 fade	0.64
-pb-enfase.ppt/4 fade	8.07
-pb-enfase.ppt/5 fade	7.64
+pb-enfase.ppt/4 fade	0.38
+pb-enfase.ppt/5 fade	0.38
 pb-entrada.ppt/1 fade	0.81
 pb-entrada.ppt/2 fade	0.52
 pb-entrada.ppt/3 fade	0.52
@@ -19,14 +19,32 @@ pb-entrada.ppt/6 fade	0.64
 pb-entrada.ppt/7 fade	0.52
 pb-entrada.ppt/8 fade	0.52
 pb-entrada.ppt/9 fade	0.38
+pb-entrada/1.5 entr barn(inVertical) box	0
+pb-entrada/1.5 entr barn(inVertical) part	0.62
 pb-entrada/1.6 entr wipe(down) box	3
 pb-entrada/1.6 entr wipe(down) part	0.84
+pb-entrada/2.1 entr circle(in) box	3
+pb-entrada/2.1 entr circle(in) part	3.95
+pb-entrada/2.2 entr wheel(1) box	5.57
+pb-entrada/2.2 entr wheel(1) part	0.65
+pb-entrada/2.3 entr randombar(horizontal) box	9
+pb-entrada/2.3 entr randombar(horizontal) part	1.54
 pb-entrada/3.2 entr blinds(horizontal) box	0
-pb-entrada/3.2 entr blinds(horizontal) part	0.81
-pb-entrada/5.1 entr strips(downLeft) box	36
-pb-entrada/5.1 entr strips(downLeft) part	15.78
-pb-entrada/5.2 entr wedge box	19.13
-pb-entrada/5.2 entr wedge part	6.48
+pb-entrada/3.2 entr blinds(horizontal) part	0.95
+pb-entrada/3.3 entr box(in) box	0
+pb-entrada/3.3 entr box(in) part	0.65
+pb-entrada/3.4 entr checkerboard(across) box	1.5
+pb-entrada/3.4 entr checkerboard(across) part	1.07
+pb-entrada/3.6 entr diamond(in) box	2.5
+pb-entrada/3.6 entr diamond(in) part	3.15
+pb-entrada/4.1 entr dissolve box	1.5
+pb-entrada/4.1 entr dissolve part	0.59
+pb-entrada/4.4 entr plus(in) box	3
+pb-entrada/4.4 entr plus(in) part	8.92
+pb-entrada/5.1 entr strips(downLeft) box	61.5
+pb-entrada/5.1 entr strips(downLeft) part	0.84
+pb-entrada/5.2 entr wedge box	3
+pb-entrada/5.2 entr wedge part	0.81
 pb-graficos-partes.ppt/1 fade	0.81
 pb-graficos-partes.ppt/2 fade	0.52
 pb-graficos-partes.ppt/3 fade	0.52
@@ -60,7 +78,7 @@ pb-midia.ppt/3 fade	0.38
 pb-midia.ppt/4 fade	0.69
 pb-midia.ppt/5 fade	0.66
 pb-midia.ppt/6 fade	0.69
-pb-midia.ppt/7 fade	7.92
+pb-midia.ppt/7 fade	0.38
 pb-saida-2.ppt/1 fade	0.95
 pb-saida-2.ppt/2 fade	0.81
 pb-saida-2.ppt/3 fade	0.66
@@ -93,7 +111,7 @@ pb-saida/4.1 exit dissolve part	0.53
 pb-saida/4.3 exit plus(in) box	3
 pb-saida/4.3 exit plus(in) part	9.13
 pb-saida/4.5 exit strips(downLeft) box	3
-pb-saida/4.5 exit strips(downLeft) part	0.87
+pb-saida/4.5 exit strips(downLeft) part	0.88
 pb-saida/4.6 exit wedge box	6
 pb-saida/4.6 exit wedge part	0.75
 pb-tempo-2.ppt/1 fade	0.81
@@ -118,6 +136,8 @@ pb-tempo/1.4 entr wipe(down) box	1.29
 pb-tempo/1.4 entr wipe(down) part	0.93
 pb-tempo/14 PushLeft	5.59
 pb-tempo/15 CutThroughBlack	0.3
+pb-tempo/9.1 entr wipe(down) box	3
+pb-tempo/9.1 entr wipe(down) part	0.87
 pb-tempo/9.2 entr wipe(down) box	3.5
 pb-tempo/9.2 entr wipe(down) part	0.68
 pb-texto-2.ppt/1 fade	0.81
@@ -198,7 +218,7 @@ pb-transicoes-classicas/23 StripsRightDown	4.08
 pb-transicoes-classicas/24 BlindsHorizontal	13.71
 pb-transicoes-classicas/25 BlindsVertical	13.42
 pb-transicoes-classicas/26 Wheel1Spoke	1.76
-pb-transicoes-classicas/27 Wheel4Spokes	0.96
+pb-transicoes-classicas/27 Wheel4Spokes	0.97
 pb-transicoes-classicas/28 Wedge	2.56
 pb-transicoes-classicas/29 WheelReverse1Spoke	1.6
 pb-transicoes-classicas/3 CutThroughBlack	0.31
@@ -414,7 +434,7 @@ pb-transicoes-variantes.ppt/30 push	0.75
 pb-transicoes-variantes.ppt/31 push	2.89
 pb-transicoes-variantes.ppt/32 wheel	1.47
 pb-transicoes-variantes.ppt/33 wheel	0.71
-pb-transicoes-variantes.ppt/34 wheel	1.01
+pb-transicoes-variantes.ppt/34 wheel	1.02
 pb-transicoes-variantes.ppt/35 fade	0.86
 pb-transicoes-variantes.ppt/36 fade	1.57
 pb-transicoes-variantes.ppt/37 fade	0.81
@@ -451,9 +471,9 @@ pb-transicoes-variantes/29 CombVertical	8.53
 pb-transicoes-variantes/3 CoverLeft	4.34
 pb-transicoes-variantes/30 PushDown	4.06
 pb-transicoes-variantes/31 PushRight	5.34
-pb-transicoes-variantes/32 Wheel2Spokes	1.22
-pb-transicoes-variantes/33 Wheel3Spokes	1.98
-pb-transicoes-variantes/34 Wheel8Spokes	2.1
+pb-transicoes-variantes/32 Wheel2Spokes	1.23
+pb-transicoes-variantes/33 Wheel3Spokes	1.99
+pb-transicoes-variantes/34 Wheel8Spokes	2.13
 pb-transicoes-variantes/35 RevealSmoothRight	7.97
 pb-transicoes-variantes/36 RevealBlackLeft	3.35
 pb-transicoes-variantes/37 FadeSmoothly	1.71
@@ -468,8 +488,8 @@ pb-transicoes-variantes/8 CoverRightDown	2.36
 pb-transicoes-variantes/9 UncoverUp	4.37
 showcase_animado.ppt/1 fade	2.71
 showcase_animado.ppt/10 comb	12.05
-showcase_animado.ppt/11 newsflash	5.59
-showcase_animado.ppt/12 wheel	1.91
+showcase_animado.ppt/11 newsflash	5.58
+showcase_animado.ppt/12 wheel	1.8
 showcase_animado.ppt/2 push	2.38
 showcase_animado.ppt/3 wipe	3.05
 showcase_animado.ppt/4 cover	32.97
@@ -478,9 +498,9 @@ showcase_animado.ppt/6 blinds	15.46
 showcase_animado.ppt/7 checker	221.98
 showcase_animado.ppt/8 circle	2.21
 showcase_animado.ppt/9 dissolve	6.24
-showcase_animado/10 CombHorizontal	3.16
-showcase_animado/11 Newsflash	3.49
-showcase_animado/12 Wheel4Spokes	15.33
+showcase_animado/10 CombHorizontal	2.11
+showcase_animado/11 Newsflash	1.61
+showcase_animado/12 Wheel4Spokes	5.15
 showcase_animado/2 PushLeft	5.36
 showcase_animado/3 WipeRight	1.36
 showcase_animado/4 CoverDown	0.73
@@ -489,4 +509,4 @@ showcase_animado/6 BlindsHorizontal	25.69
 showcase_animado/7 CheckerboardAcross	33.79
 showcase_animado/8 CircleOut	7.24
 showcase_animado/9 Dissolve	18.26
-way fade	0.97
+way fade	0.75

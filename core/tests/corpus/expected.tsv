@@ -136,7 +136,6 @@ calc/text	documents=62 in-part=3
 calc/text/CONCATENATE	27=15
 files/doc	documents=11
 files/edits	documents=10
-files/edits/font-change	paragraphs=1.11
 files/formulas	documents=2
 files/odt	documents=12 in-part=12
 files/ppt	documents=10
@@ -145,45 +144,12 @@ files/revisions	documents=64
 files/revisions/size-font	paragraphs=1.07
 files/sweep	documents=3
 files/xls	documents=14 in-part=3
-files/xls/b-book	values=2
-files/xls/biff5-gaps	c.fill=1.14
-files/xls/xls1-0073	values=4
-playback/decks	documents=21 in-part=6
-playback/decks/pb-config	seen=1
-playback/decks/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=6
-playback/decks/pb-entrada	boxes=40 boxes-by=5519.04 parts=51 parts-by=24.01 still=1
-playback/decks/pb-midia	frames=1 moves=1 starts=1 starts-by=1.1
-playback/decks/pb-midia-2	film=4 film-by=20
-playback/decks/pb-saida	boxes=4 boxes-by=58.84
-playback/decks/pb-saida-2	boxes=16 boxes-by=3088.91 parts=3 parts-by=0.34
-playback/decks/pb-tempo	boxes=2 boxes-by=60 moves=6 parts=4 parts-by=2.38 seen=1
-playback/decks/pb-tempo-2	boxes=1 boxes-by=7.77 moves=6 parts=1 parts-by=0.95
-playback/decks/pb-texto	ink=9 ink-by=1.5
-playback/decks/pb-texto-2	ink=221 ink-by=65.47 moves=9 still=1
-playback/decks/pb-trajetorias	boxes=23 boxes-by=5477.03
-playback/decks/pb-trajetorias-2	boxes=29 boxes-by=4989.81 parts=2 parts-by=0.25
-playback/decks/pb-transicoes-dinamicas	seen=1
-playback/decks/pb-transicoes-variantes	seen=1
-playback/decks/pb-transicoes-variantes-3d	seen=3
-playback/decks/showcase_animado	boxes=16 boxes-by=474.6 frames=1 moves=76 parts=220 parts-by=67.71
-playback/ppt	documents=21 in-part=6
-playback/ppt/pb-config	seen=1
-playback/ppt/pb-enfase	boxes=3 boxes-by=183 frames=1 parts=7 parts-by=2.68 starts=2 starts-by=2.2 still=1 tones=6
-playback/ppt/pb-entrada	boxes=40 boxes-by=5519.04 parts=51 parts-by=24.01 still=1
-playback/ppt/pb-midia	frames=1 moves=2 starts=1 starts-by=1.1
-playback/ppt/pb-midia-2	film=129 film-by=8523
-playback/ppt/pb-saida	boxes=4 boxes-by=58.84
-playback/ppt/pb-saida-2	boxes=16 boxes-by=3088.91 parts=3 parts-by=0.34
-playback/ppt/pb-tempo	boxes=2 boxes-by=60 moves=6 parts=3 parts-by=2.11 seen=1
-playback/ppt/pb-tempo-2	boxes=1 boxes-by=7.77 moves=6 parts=1 parts-by=0.95
-playback/ppt/pb-texto	ink=8 ink-by=1.19
-playback/ppt/pb-texto-2	ink=236 ink-by=72.93 moves=9 still=1
-playback/ppt/pb-trajetorias	boxes=23 boxes-by=5477.03
-playback/ppt/pb-trajetorias-2	boxes=29 boxes-by=4989.81 parts=2 parts-by=0.25
-playback/ppt/pb-transicoes-variantes	seen=1
-playback/probes	documents=6
-playback/probes/bg-probe	boxes=1 boxes-by=30 frames=4 parts=24 parts-by=20.02 starts=5 starts-by=10
-playback/probes/calib	frames=1 moves=3 seen=1
+playback/decks	documents=21 in-part=7
+playback/decks/pb-texto	ink=3 ink-by=0.41
+playback/ppt	documents=21 in-part=7
+playback/ppt/pb-midia-2	film=128 film-by=8421
+playback/ppt/pb-texto	ink=3 ink-by=0.41
+playback/probes	documents=17
 sheet/cells	documents=15 in-part=4
 sheet/cells/cell-borders	p1:edge-look=0.25 p1:edges=1.22
 sheet/cells/cell-borders-grid	p1:edge-look=1.86 p1:edges=1.03
@@ -220,10 +186,8 @@ sheet/print/papers	p1:far=46.08 p1:moved=26.02
 sheet/print/s-demo	p1:far=0.66 p1:moved=0.66
 sheet/print/s-showcase	p11:drawing-far=3.54 p11:drawing-moved=42.84 p11:drawing-parts=63.27 p11:drawing-parts-lost=1 p12:drawing-far=5.91 p12:drawing-moved=43.28 p12:drawing-parts=124.36 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edges=0.01 p2:far=0.74 p2:moved=0.74 p3:far=5.86 p3:moved=22.13 p4:far=2.69 p4:moved=4.74 p5:edges=0.04 p5:far=1.13 p5:moved=1.13
 sheet/text	documents=4
-sheet/values	documents=12 in-part=2
+sheet/values	documents=12 in-part=1
 sheet/values/a-cells	Valores!H11=1
-sheet/values/b-book	D1904!B1:circular=1 D1904!B2:circular=1
-sheet/values/xls1-0073	Plan1!E45=16 Plan1!G44=16
 slides/b1a	documents=38 in-part=36
 slides/b1a/0003	boxes=13 boxes-moved=13 boxes-moved-by=22.38 chars=3 dy=0.74 edits=3 lines=3 links=1 moved=6 moved-by=3.31 pictures=1 pictures-by=89.33 shapes=1 shapes-by=99 width=2 width-by=9.7
 slides/b1a/0010	boxes=382 boxes-extra=325 boxes-far=7600.7 boxes-moved=9 boxes-moved-by=41.67 dx=11.24 dy=0.59 links=10 links-moved=6 links-moved-by=166.46 moved=2 moved-by=11.91 paint=105 paint-by=17655 shapes=48 shapes-by=4559 sizes=1 sizes-by=8 stroke=29 stroke-by=5.69 width=1 width-by=18.02

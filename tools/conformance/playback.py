@@ -3,6 +3,11 @@
 #
 # Usage: python tools/conformance/playback.py <folder with ppt.mp4> <deck.pptx> <out>/<name>.office
 #
+# `ppt-2.mp4` and `ppt-3.mp4` in the folder are the same deck exported two times more: what two of the three show is taken.
+# The export also stops now and then: for up to 30 frames it draws none of the effects of a slide, in the same frames each time it
+# is made of the same slides, and not when a slide before is left out. `ppt-part.txt` (`first last film.mp4 at`) then says which
+# frames are of the film of a part of the deck (`capture-ppt.ps1 -Slides 4,5`), whose other frames have to be the same.
+#
 # The folder is what slides/tools/ppt-lab/playback/capture-ppt.ps1 leaves: ppt.mp4 (Presentation.CreateVideo, 30 frames a
 # second), ppt-manifest.json (the transitions and effects as PowerPoint's object model names them) and ppt-slides/slideN.png
 # (every slide with all its shapes). ours-timeline.json, of capture-ours.mjs next to it, only says WHERE to look: which frames
@@ -44,10 +49,30 @@ def frames(path):
     return out
 
 
+def agreed(films):
+    """Of three films of one deck, each frame of the one that is nearest to the other two: the export draws a frame of another time
+    now and then, and not the same one twice."""
+    if len(films) < 3 or len({len(f) for f in films}) > 1:
+        return films[0]
+    out = []
+    for same in zip(*films):
+        v = [f.astype(np.int16) for f in same]
+        off = [sum(int(np.abs(a - b).sum()) for b in v) for a in v]
+        out.append(same[off.index(min(off))])
+    return out
+
+
 def count(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets',
                           '-of', 'csv=p=0', path], capture_output=True, text=True, check=True).stdout
     return int(re.search(r'\d+', out).group())
+
+
+def key_frames(path):
+    """The frames the film holds whole."""
+    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'packet=pts_time,flags', '-of', 'csv=p=0', path],
+                         capture_output=True, text=True, check=True).stdout.split()
+    return {round(float(p.split(',')[0]) * 1000 / STEP) for p in out if 'K' in p.split(',')[1]}
 
 
 def load(path):
@@ -130,11 +155,20 @@ class Film:
         # a film without what the object model says about its deck: only what is seen
         man = folder + '/ppt-manifest.json'
         self.man = load(man) if os.path.exists(man) else None
-        self.f = frames(folder + '/ppt.mp4')
+        self.f = agreed([frames(p) for p in (folder + n for n in ('/ppt.mp4', '/ppt-2.mp4', '/ppt-3.mp4')) if os.path.exists(p)])
+        parts = folder + '/ppt-part.txt'
+        for line in open(parts).read().splitlines() if os.path.exists(parts) else []:
+            first, last, name, at = line.split()
+            other = frames(f'{folder}/{name}')
+            for k in range(int(first), int(last) + 1):
+                self.f[k] = other[int(at) + k - int(first)]
         self.binary = folder.rstrip('/\\').endswith('ppt')
         if self.binary:
             self.twin_man = load(folder.rstrip('/\\')[:-3] + 'pptx/ppt-manifest.json')
         self.packets = count(folder + '/ppt.mp4')
+        self.keys = key_frames(folder + '/ppt.mp4')
+        self.colours = {}
+        self.solid = {}
         self.boxes = boxes(deck)
         self.name = folder.replace('\\', '/').rstrip('/').split('/')[-2]
 
@@ -197,14 +231,37 @@ class Film:
             cost, at = min((sum((a - ease((k - k0 - s) / length)) ** 2 for a, k in zip(al, ks)), s) for s in [x / 10 for x in range(-30, 61)])
             return [f'start {k0 + at:.1f} {length}'] if cost < 0.02 else []
         lo, hi = max(1, k0 - 6), min(max(ka + 6, k0 + length + 4), k1 - 1)
-        moved = [k for k in range(lo, hi + 1) if self.delta(k, k - 1).mean() > 0.6]
-        if not moved:
-            return []
         if kind in ('none', 'cut') and not attrs.get('thruBlk'):
-            return [f'start {moved[0] - 1} 0']  # as a fade: the frame of the old slide the new one follows
-        # before the last frame of the old slide it is an effect of that slide
+            k = self.switch(lo, hi)
+            return [f'start {k - 1} 0'] if k else []  # as a fade: the frame of the old slide the new one follows
+        moved = [k for k in range(lo, hi + 1) if self.delta(k, k - 1).mean() > 0.6 and not self.recoded(k)]
+        # before the last frame of the old slide it is an effect of that slide, and so is a change after which the picture stands:
+        # a transition does not stop once it has begun
         first = [k for k in moved if k >= k0 - 1]
+        while first and first[0] <= k0 and self.delta(first[0] + 1, first[0]).mean() < 0.1:
+            del first[0]
         return [f'seen {first[0]} {[k for k in moved if k <= max(ka, k0 + length)][-1]} {length}'] if first else []
+
+    def switch(self, lo, hi):
+        """The frame in which one slide gives way to the next at once: the one with the most points that stood still before it and
+        stand still after it. The effects at the end of the old slide and at the start of the new one move their points for longer."""
+        def points(k):
+            still = (self.delta(k - 1, k - 2) < 24) & (self.delta(min(k + 1, len(self.f) - 1), k) < 24)
+            return int((still & (self.delta(k, k - 1) > 60)).sum())
+        n, k = max((points(k), -k) for k in range(max(lo, 3), hi + 1))
+        return -k if n > 7 else None
+
+    def recoded(self, k):
+        """A key frame of the film codes the whole picture again: every point moves by a few levels, and no edge does."""
+        return k in self.keys and self.delta(k, k - 1).max() < 90
+
+    def changed(self, k):
+        """The picture changes in this frame. What a key frame corrects in it and in the next five is not a change: some points of
+        the edges of what stands still, by a few levels."""
+        d = self.delta(k, k - 1)
+        n = (d > 9).sum()
+        noise = lambda i: d.max() < (60 if i < 2 else 30)
+        return n > 11 and not (n < 150 and any(k - i in self.keys and noise(i) for i in range(6)))
 
     def painting(self, kind, attrs, k0, ms, old, new):
         """The picture at seven instants of the transition, in 16 x 9 cells, with the two slides in 32 x 18."""
@@ -239,7 +296,7 @@ class Film:
             o.append('gif ' + film_runs([(k, bars(self.at(k), b)) for k in range(ka - 1, k1)]))
         if not live:
             return o
-        moves = [k for k in range(ka - 1, k1) if (self.delta(k, k - 1) > 9).sum() > 11]
+        moves = [k for k in range(ka, k1) if self.changed(k)]
         o.append('moves ' + runs(moves))
         order = []
         for e in live:
@@ -264,7 +321,7 @@ class Film:
             if box is None or all(e['presetClass'] == 'mediacall' for e in fx) or any(e['target'].get('pRange') or e['target'].get('charRange') for e in fx):
                 continue
             o += self.track(t, n, box, fx, full, bg, ka, k1, m['effects'] if m else [])
-        o += self.ink(live, full, bg, ka, k1)
+        o += self.ink(t, live, full, bg, ka, k1)
         return o
 
     def twin(self, t, n):
@@ -295,18 +352,25 @@ class Film:
         way = fill - bg
         if np.abs(way).sum() < 60 or np.abs(strip - fill).sum(axis=2).mean() > 12:
             return []  # not a box of one colour: only `moves` and `ink`
+        # nor a line, nor a shape before a background of several colours, which would be a part of it while it is hidden
+        if min(w, h) < 4 or fx[0]['presetClass'] == 'entr' and np.abs(self.at(ka - 1)[int(y):int(y + h) + 1, int(x):int(x + w) + 1] - bg).sum(axis=2).mean() > 12:
+            return []
         inside = np.zeros((H, W), bool)
         inside[max(0, int(y) - 1):int(math.ceil(y + h)) + 1, max(0, int(x) - 1):int(math.ceil(x + w)) + 1] = True
         # while an effect moves the shape it is looked for on the whole slide, where the picture differs from the one without it
+        # (what differs by less than the film's own noise is not seen; a pale shape differs less all the way)
+        least = min(24.0, max(10.0, 0.08 * float(np.abs(way).sum())))
         spans = []
         for e in fx:
             at = t['animStartMs'] + e['t0']
             a, b = math.floor(at / STEP), min(k1 - 1, math.ceil((at + (e['durMs'] or 1e9)) / STEP))
-            spans.append((a, b, {'entr': self.at(a), 'exit': self.at(b)}.get(e['presetClass'])))
+            spans.append((a, b, {'entr': self.at(ka - 1 if spans else max(ka - 1, a - 1)), 'exit': self.at(b)}.get(e['presetClass'])))
         # the title and the other shapes where they stand, with the edges the film blurs
         ink = np.abs(full - bg).sum(axis=2) > 24
         for _ in range(3):
             ink[1:-1, 1:-1] |= ink[1:-1, :-2] | ink[1:-1, 2:] | ink[:-2, 1:-1] | ink[2:, 1:-1]
+        # around the shape itself its own edge is not one of the others
+        ink[max(0, int(y) - 5):int(math.ceil(y + h)) + 5, max(0, int(x) - 5):int(math.ceil(x + w)) + 5] = False
         title = ink.copy()
         title[24:] = False
         far = np.ones((H, W), bool)
@@ -320,16 +384,36 @@ class Film:
             a[(off > 14 + 30 * np.clip(a, 0, 1)) | (a < 0.04)] = 0
             return np.clip(a, 0, 1)
 
+        def others(f):
+            """The points that are nearer to a mix of the background with the colour of another shape than with this one's."""
+            v = f.astype(np.float32) - bg
+            def off(to):
+                a = np.clip((v * to).sum(axis=2) / (to * to).sum(), 0, 1)
+                return np.abs(v - a[..., None] * to).sum(axis=2)
+            mine = off(way)
+            out = np.zeros((H, W), bool)
+            for c in self.fills(t['index'], full, bg):
+                if np.abs(c - fill).sum() > 24:
+                    out |= off(c - bg) + 12 < mine
+            return out
+
         emph = any(e['presetClass'] == 'emph' for e in fx)
         # where the strip is read the shape must stay
         still = emph and not any(e.get('motion') for e in fx) and not self.turns(box, named)
         whole = part(full)
         # a path is looked for by its exact colour, without the edges
         moving = any(e['presetClass'] == 'path' for e in fx)
-        exact = lambda f: (np.abs(f - fill).max(axis=2) < 10).astype(np.float32)
+        like = [c for c in self.fills(t['index'], full, bg) if np.abs(c - fill).max() > 4]
+
+        def exact(f):
+            d = np.abs(f - fill).max(axis=2)
+            for c in like:
+                d = np.where(np.abs(f - c).max(axis=2) < d, 99, d)
+            return (d < 10).astype(np.float32)
+
         total = float((exact(full) if moving else whole)[inside].sum())
-        if total < 40:
-            return []
+        if total < 40 or total < 0.6 * w * h * (inside.sum() / max(1.0, (w + 2) * (h + 2))):
+            return []  # a drawing of one colour, but no box
         out, marks = [], []
         prev = None
         colour = None
@@ -340,12 +424,16 @@ class Film:
             if inplace or not now:
                 a = np.where(inside, exact(f) if moving else a, 0)
             elif now[0][2] is not None:
-                a = np.where(np.abs(f - now[0][2]).sum(axis=2) > 24, a, 0)
+                a = np.where(np.abs(f - now[0][2]).sum(axis=2) > least, a, 0)
+                # what stands where it ends, outside of the box of this shape, is another one, and so is what another colour explains better
+                a[(np.abs(f - full).sum(axis=2) < 24) & ~inside] = 0
+                a[others(f)] = 0
+            elif still:
+                a = np.where(inside, a, 0)
             elif emph:
                 a[(ink | far) & ~inside] = 0
             else:
-                a[title & ~inside] = 0
-                a = np.where(a > 0, exact(f), 0)
+                a = exact(f)
             if still:
                 c = f[int(y + h * 0.3):max(int(y + h * 0.7), int(y + h * 0.3) + 1), int(x + w * 0.03) + 1:int(x + w * 0.08) + 2].reshape(-1, 3)
                 c = np.median(c, axis=0).astype(int)
@@ -359,11 +447,13 @@ class Film:
                 # a pixel alone is noise of the film or the edge of another shape
                 near = solid[1:-1, :-2].astype(int) + solid[1:-1, 2:] + solid[:-2, 1:-1] + solid[2:, 1:-1]
                 solid[1:-1, 1:-1] &= near > 1
+                if now and not inplace:
+                    solid = largest(solid)
                 ys, xs = np.nonzero(solid)
-                b = (xs.min() * 3, ys.min() * 3, (xs.max() + 1) * 3, (ys.max() + 1) * 3) if len(xs) > 4 else None
+                b = (xs.min() * 3, ys.min() * 3, (xs.max() + 1) * 3, (ys.max() + 1) * 3) if len(xs) > 4 and xs.max() > xs.min() and ys.max() > ys.min() else None  # one row or column is an edge
                 out.append((k, b))
             prev = marks[-1]
-        if max(marks) - min(marks) < 3 and len({b for x in out if isinstance(x, tuple) for b in [x[1]]}) < 3 and not emph:
+        if not marks or max(marks) - min(marks) < 3 and len({b for x in out if isinstance(x, tuple) for b in [x[1]]}) < 3 and not emph:
             return []
         # `/ms`: how long each one is, and `!`: only a mask, for the painter's test
         kinds = ' '.join(e['presetClass'] + (f":{e['filter']}" if e.get('filter') else '') + (f"/{e['durMs']:g}" if e['durMs'] else '') for e in fx) + ('!' if masked else '')
@@ -378,24 +468,84 @@ class Film:
                 last = x[1]
         return lines
 
+    def fills(self, index, full, bg):
+        """The colours of the boxes of a slide of one colour each."""
+        if index not in self.colours:
+            out, self.solid[index] = [], []
+            for x, y, w, h in self.boxes[index].values():
+                s = full[int(y / 3 + h * 0.1):max(int(y / 3 + h * 0.23), int(y / 3 + h * 0.1) + 1), int(x / 3 + w * 0.01) + 1:int(x / 3 + w * 0.027) + 2]
+                if s.size:
+                    c = np.median(s.reshape(-1, 3), axis=0)
+                    if np.abs(c - bg).sum() >= 60 and np.abs(s - c).sum(axis=2).mean() <= 12:
+                        out.append(c)
+                        self.solid[index].append((x, y, w, h))
+            self.colours[index] = out
+        return self.colours[index]
+
     def turns(self, box, named):
         names = {e['typeName'].removeprefix('msoAnimEffect') for e in named if self.boxes_by_id.get(str(e['shapeId'])) == box}
         return not names or bool(names & {'Spin', 'GrowShrink', 'Teeter', 'Wave', 'GrowWithColor', 'VerticalGrow', 'Shimmer', 'Flicker', 'Blast'})
 
-    def ink(self, live, full, bg, ka, k1):
+    def ink(self, t, live, full, bg, ka, k1):
         """`ink`: how much of the text of the slide is seen in every frame (the slides whose text comes in pieces)."""
         if not any(e['target'].get('pRange') or e['target'].get('charRange') or e.get('iterate') for e in live) and not self.name.startswith('pb-texto'):
             return []
         area = (slice(26, H), slice(0, W))
-        total = np.abs(full[area] - bg).sum(axis=2)
-        total = float(total[total > 24].sum())
+        # the boxes of one colour are not text
+        self.fills(t['index'], full, bg)
+        text = np.ones((H, W), bool)
+        for x, y, w, h in self.solid[t['index']]:
+            text[max(0, int(y / 3) - 1):int((y + h) / 3) + 2, max(0, int(x / 3) - 1):int((x + w) / 3) + 2] = False
+
+        def seen(f):
+            d = np.abs(f[area] - bg).sum(axis=2) * text[area]
+            return float(d[d > 24].sum())
+        # when everything only comes in, the end of the slide has it all, as the film draws it: the edges of the letters are not
+        # those of the picture of the slide (unless it dims or hides the text after its effect)
+        total, end = seen(full), seen(self.at(k1 - 1))
+        if all(e['presetClass'] == 'entr' for e in live) and end > 0.75 * total:
+            total = end
         if total < 1000:
             return []
         marks = []
         for k in range(ka - 1, k1):
-            d = np.abs(self.at(k)[area] - bg).sum(axis=2)
-            marks.append(min(61, round(float(d[d > 24].sum()) / total * 61)))
+            marks.append(min(61, round(seen(self.at(k)) / total * 61)))
         return [f'ink {ka - 1} ' + squeeze(marks)]
+
+
+def largest(mask):
+    """The points of the largest piece, and of the ones of a quarter of it or more: a shape that moves is one, or a few when it
+    passes behind others, and what is far smaller is the edge of another shape."""
+    runs, parent = [], []
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    above = []
+    for y in range(mask.shape[0]):
+        d = np.flatnonzero(np.diff(np.concatenate(([0], mask[y].astype(np.int8), [0]))))
+        row = []
+        for x0, x1 in zip(d[::2], d[1::2]):
+            i = len(runs)
+            runs.append((y, x0, x1))
+            parent.append(i)
+            for j in above:
+                if runs[j][1] < x1 and x0 < runs[j][2]:
+                    parent[root(j)] = root(i)
+            row.append(i)
+        above = row
+    size = {}
+    for i, (_, x0, x1) in enumerate(runs):
+        size[root(i)] = size.get(root(i), 0) + x1 - x0
+    out = np.zeros_like(mask)
+    most = max(size.values(), default=0)
+    for i, (y, x0, x1) in enumerate(runs):
+        if size[root(i)] * 4 >= most:
+            out[y, x0:x1] = True
+    return out
 
 
 def film_runs(seq):

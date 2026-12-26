@@ -678,6 +678,9 @@ sheet 1; dh=15; name=Oculta; state=hidden
 sheet 2; dh=15; name=MuitoOculta; state=veryHidden
 sheet 3; dh=15; name=NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN
 sheet 4; dh=15; name=Visible 5
+--- !recalculated
+D1904!B1 1.99609375
+D1904!B2 0.998046875
 
 === biff5-demo
 @ ext xls

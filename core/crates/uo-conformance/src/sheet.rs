@@ -31,7 +31,7 @@ mod print;
 mod saved;
 mod steps;
 mod text;
-mod values;
+pub mod values;
 
 /// The clock of a document without `@ now` (15 January 2025, noon): the default of the engine's sessions.
 const NOW: f64 = 45672.5;

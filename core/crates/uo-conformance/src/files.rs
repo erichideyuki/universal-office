@@ -60,7 +60,7 @@ impl Files {
                 let pkg = from_xls(&bytes)?;
                 dump::compare(office(case)?, &book::dump(&pkg)?, &mut out);
                 // the values Excel stored in the file against ours, whatever the file has as a twin
-                book::recalculated(&bytes, office(case)?, &mut out)?;
+                book::recalculated(case, &bytes, office(case)?, &mut out)?;
             }
             "odt" => odt(case, &bytes, &mut out)?,
             _ => return Err(format!("a .{ext} without steps has nothing to compare")),

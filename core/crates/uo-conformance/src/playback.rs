@@ -53,7 +53,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use uo_jsnum::math::{cos, hypot, max, min, round, sin};
+use uo_jsnum::math::{cos, max, min, round, sin};
 use uo_jsnum::text::{is_js_space, split_js_space};
 use uo_pptx::Deck;
 use uo_pptx::anim::{AnimBase, PartState, UnitRef};
@@ -266,8 +266,8 @@ impl Playback {
             };
             let name = format!("slide {}", s.index + 1);
             enter(s, p, tick, &name, &mut t);
-            effects(s, p, tick, &name, &mut t);
             let model = deck.slide(p.index).map_err(|e| e.to_string())?;
+            effects(s, p, &model, tick, &name, &mut t);
             let size = deck.presentation().map(|d| (d.slide_w, d.slide_h)).map_err(|e| e.to_string())?;
             let stage = Stage { p, model: &model, size, tick };
             for track in &s.tracks {
@@ -345,7 +345,8 @@ pub fn timeline(bytes: &[u8], seconds: f64) -> Result<String, String> {
                     f + "}"
                 })
                 .collect();
-            o + &effects.join(",") + "]}"
+            let steps: Vec<String> = s.model.steps.iter().map(|x| format!("[{},{}]", x.auto, x.dur_ms)).collect();
+            o + &effects.join(",") + "],\"dbg\":[" + &steps.join(",") + "],\"adv\":" + &tr.and_then(|t| t.adv_tm_ms).map_or("null".into(), |v| v.to_string()) + "}"
         })
         .collect();
     Ok(format!("{{\"durationMs\":{},\"slides\":[\n{}\n]}}\n", tl.duration_ms, slides.join(",\n")))
@@ -401,8 +402,12 @@ fn enter(s: &Slide<'_>, p: &PlaybackSlide, tick: f64, name: &str, t: &mut Tally)
 }
 
 /// The effects as PowerPoint names them, and when anything moves.
-fn effects(s: &Slide<'_>, p: &PlaybackSlide, tick: f64, name: &str, t: &mut Tally) {
-    let placed: Vec<&PlacedEffect> = p.effects.iter().filter(|e| e.step >= 0 && &*e.fx.preset_class != "mediacall").collect();
+fn effects(s: &Slide<'_>, p: &PlaybackSlide, model: &SlideModel, tick: f64, name: &str, t: &mut Tally) {
+    let mut placed: Vec<&PlacedEffect> = p.effects.iter().filter(|e| e.step >= 0 && &*e.fx.preset_class != "mediacall").collect();
+    // one that plays again is one effect
+    placed.reverse();
+    placed.dedup_by_key(|e| e.fx.node);
+    placed.reverse();
     let named: Vec<&Vec<&str>> = s.fx.iter().filter(|f| !f[0].starts_with("Media")).collect();
     // the object model does not name the effects of a hand-made timing
     let short = if named.is_empty() { 0 } else { placed.len().abs_diff(named.len()) };
@@ -435,6 +440,7 @@ fn effects(s: &Slide<'_>, p: &PlaybackSlide, tick: f64, name: &str, t: &mut Tall
         }
     }
     let Some(moves) = &s.moves else { return };
+    let drawn: Vec<usize> = (0..p.effects.len()).filter(|i| p.effects[*i].t0 < STEP_PENDING).collect();
     // the time of each effect, in frames
     let spans: Vec<(f64, f64, f64)> = p
         .effects
@@ -448,13 +454,53 @@ fn effects(s: &Slide<'_>, p: &PlaybackSlide, tick: f64, name: &str, t: &mut Tall
     if p.model.media.is_some() {
         return; // a film moves all the time
     }
-    let outside = |k: f64| !spans.iter().any(|(a, b, _)| k >= a - 1.0 && k <= b + 2.0);
+    // what is dimmed or hidden after its effect
+    let after: Vec<f64> = p.effects.iter().filter_map(|e| Some((p.anim_start_ms + e.after_at?) / tick)).collect();
+    let outside =
+        |k: f64| !spans.iter().any(|(a, b, _)| k >= a - 1.0 && k <= b + 2.0) && !after.iter().any(|a| k >= a - 1.0 && k <= a + 2.0);
     let count = moves.iter().flat_map(|(a, b)| (*a as i64)..=(*b as i64)).filter(|k| outside(*k as f64)).count();
     t.add("moves", count as f64, || format!("{name}: moves in {moves:?}, ours {spans:.0?}"));
     for (i, (a, b, ms)) in spans.iter().enumerate() {
         let any = moves.iter().any(|(x, y)| *x <= b + 2.0 && *y >= a - 1.0);
-        t.add("still", f64::from(u8::from(!any && *ms > 100.0)), || format!("{name}: nothing moves in effect {}, {a:.0} to {b:.0}", i + 1));
+        let still = !any && *ms > 100.0 && !changes_nothing(p, model, &p.effects[drawn[i]], tick);
+        t.add("still", f64::from(u8::from(still)), || format!("{name}: nothing moves in effect {}, {a:.0} to {b:.0}", i + 1));
     }
+}
+
+/// An effect whose change the film cannot show: one that draws nothing, bold for text that is bold, or the fade of a shape so pale, or a change of the colour of a text so slow, that no frame changes a
+/// point by the 9 levels (of the sum of red, green and blue) that `moves` counts.
+fn changes_nothing(p: &PlaybackSlide, model: &SlideModel, e: &PlacedEffect, tick: f64) -> bool {
+    // PowerPoint plays it for its time without drawing it
+    let Some(target) = &e.fx.target else { return true };
+    let Some(shape) = model.shapes.iter().find(|s| s.id == target.spid) else { return false };
+    if target.sub.as_deref() == Some("bg") && shape.fill.as_ref().is_none_or(|f| f.color.is_none()) {
+        return true;
+    }
+    let runs = || shape.tx_body.iter().flat_map(|b| &b.paragraphs).flat_map(|p| &p.runs);
+    let arena = &p.model.nodes;
+    let parts = arena.kids(arena.node(e.fx.node));
+    let bold = |n: &uo_pptx::timing::TimeNode| {
+        n.bhvr().set_to.as_deref() == Some("bold") && n.bhvr().attr_names.iter().flatten().all(|a| &**a == "style.fontWeight")
+    };
+    if !parts.is_empty() && parts.iter().all(|n| bold(arena.node(*n))) {
+        return runs().all(|r| r.bold == Some(true));
+    }
+    let distance = |a: Rgb, b: Rgb| (0..3).map(|i| (a[i] - b[i]).abs()).sum::<f64>();
+    let slow = |far: f64| far * tick / e.fx.dur_ms <= 9.0;
+    let colour = |c: Option<&uo_dml_render::CssColor>| rgb(c?.as_str());
+    if let [part] = parts
+        && let n = arena.node(*part)
+        && &*n.tag == "animClr"
+        && n.bhvr().attr_names.iter().flatten().all(|a| &**a == "style.color")
+    {
+        // no point of a letter is farther from its next colour than the two colours are
+        let from = runs().next().and_then(|r| colour(r.color.as_ref()));
+        return matches!((from, colour(n.bhvr().to_color.as_ref())), (Some(a), Some(b)) if slow(distance(a, b)));
+    }
+    let solid = |f: Option<&uo_dml_render::model::Fill>| f.and_then(|f| colour(f.color.as_ref()));
+    let (Some(fill), None) = (solid(shape.fill.as_deref()), runs().next()) else { return false };
+    let back = solid(model.bg.as_ref()).unwrap_or([255.0; 3]);
+    e.fx.filter.as_deref() == Some("fade") && slow(distance(fill, back))
 }
 
 /// A slide on stage.
@@ -470,6 +516,8 @@ struct Seen {
     part: f64,
     edges: Option<[f64; 4]>,
     filtered: bool,
+    /// So pale that the film may show it or not.
+    faint: bool,
 }
 
 impl<'a> Stage<'a> {
@@ -529,11 +577,28 @@ impl<'a> Stage<'a> {
         let what = format!("{name}, shape {} ({})", track.nth + 1, track.kinds);
         // a frame in which another shape is over this one, or under it, is not compared
         let others: Vec<(&str, AnimBase)> = targets.iter().filter(|o| **o != spid).filter_map(|o| Some((*o, self.base(o)?))).collect();
+        let rest = seen(
+            &PartState {
+                visible: true,
+                opacity: 1.0,
+                sx: 1.0,
+                sy: 1.0,
+                x: base.x,
+                y: base.y,
+                w: base.w,
+                h: base.h,
+                ..PartState::default()
+            },
+            &base,
+            0.0,
+        )
+        .edges;
         let mut clear: BTreeMap<i64, bool> = BTreeMap::new();
         let mut hidden = false;
         let mut state = |k: i64, caches: &mut AnimCaches| {
             let st = self.state(spid, &base, k, caches)?;
-            let mine = seen(&st, &base, 0.0).edges;
+            // a shape that is not seen: in its place
+            let mine = seen(&st, &base, 0.0).edges.or(rest);
             let free = *clear.entry(k).or_insert_with(|| {
                 !others.iter().any(|(o, b)| {
                     let other = self.state(o, b, k, caches).and_then(|s| seen(&s, b, 0.0).edges);
@@ -550,7 +615,8 @@ impl<'a> Stage<'a> {
                 continue; // the part is measured by the colour
             }
             let got = seen(&st, &base, corner);
-            if !got.filtered && (got.part - want).abs() > PART {
+            let unseen = *want == 0.0 && got.faint;
+            if !got.filtered && !unseen && (got.part - want).abs() > PART {
                 t.add("parts", 1.0, || format!("{what}: {want:.2} seen in frame {k}, ours {:.2}", got.part));
                 t.add("parts-by", (got.part - want).abs(), String::new);
             }
@@ -563,10 +629,12 @@ impl<'a> Stage<'a> {
             }
             let off = match (want, got.edges) {
                 (Some(w), Some(g)) => w.iter().zip(g).map(|(a, b)| (a - min(960.0, max(0.0, b))).abs()).fold(0.0, max),
-                // too little to be seen
+                // too little to be seen, or on the point of it
                 (None, Some(_)) if got.part < 0.15 => 0.0,
-                (Some(_), None) => 30.0,
-                (None, Some(_)) => 30.0,
+                (Some(_), None) | (None, Some(_)) if got.faint => 0.0,
+                // a sliver at the edge of the slide is an edge that is off by its width
+                (Some(b), None) => sliver(b).unwrap_or(30.0),
+                (None, Some(b)) => sliver(&b).unwrap_or(30.0),
                 (None, None) => 0.0,
             };
             if off > EDGE {
@@ -722,11 +790,43 @@ fn shown(st: &PartState) -> f64 {
     st.filters.iter().map(|f| if &*f.transition == "out" { 1.0 - f.p } else { f.p }).product()
 }
 
-/// What is seen of a box of one colour in a state: a grid of points of the box, moved as the painter moves it. `corner` is the
+/// How wide a box at an edge of the slide is, off that edge.
+fn sliver([x0, y0, x1, y1]: &[f64; 4]) -> Option<f64> {
+    let to = [(*x0 <= 0.0, x1 - x0), (*x1 >= 960.0, x1 - x0), (*y0 <= 0.0, y1 - y0), (*y1 >= 540.0, y1 - y0)];
+    to.into_iter().filter(|(at, _)| *at).map(|(_, w)| w).reduce(min)
+}
+
+/// The part of a convex outline that is on the slide of 960 x 540 points, less a margin.
+fn on_slide(mut outline: Vec<(f64, f64)>, margin: f64) -> Vec<(f64, f64)> {
+    // how far a point is inside of each side
+    let sides: [fn((f64, f64)) -> f64; 4] = [|p| p.0, |p| 960.0 - p.0, |p| p.1, |p| 540.0 - p.1];
+    for side in sides {
+        let mut cut = Vec::with_capacity(outline.len() + 2);
+        for (i, b) in outline.iter().enumerate() {
+            let a = outline[(i + outline.len() - 1) % outline.len()];
+            let (da, db) = (side(a) - margin, side(*b) - margin);
+            if (da < 0.0) != (db < 0.0) {
+                let t = da / (da - db);
+                cut.push((a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t));
+            }
+            if db >= 0.0 {
+                cut.push(*b);
+            }
+        }
+        outline = cut;
+    }
+    outline
+}
+
+fn area(outline: &[(f64, f64)]) -> f64 {
+    let next = |i: usize| outline[(i + 1) % outline.len()];
+    outline.iter().enumerate().map(|(i, a)| a.0 * next(i).1 - next(i).0 * a.1).sum::<f64>().abs() / 2.0
+}
+
+/// What is seen of a box of one colour in a state: its outline, moved as the painter moves it and cut at the edges of the slide. `corner` is the
 /// part of its smaller side that its corners round.
 fn seen(st: &PartState, base: &AnimBase, corner: f64) -> Seen {
-    const N: usize = 40;
-    let hidden = Seen { part: 0.0, edges: None, filtered: false };
+    let hidden = Seen { part: 0.0, edges: None, filtered: false, faint: false };
     let filtered = st.filters.iter().any(|f| {
         let name = f.filter.split('(').next().unwrap_or_default();
         name != "fade" && f.p > 0.0 && f.p < 1.0
@@ -734,6 +834,8 @@ fn seen(st: &PartState, base: &AnimBase, corner: f64) -> Seen {
     let kx = if base.w > 0.0 { st.w / base.w } else { 1.0 } * st.sx;
     let ky = if base.h > 0.0 { st.h / base.h } else { 1.0 } * st.sy;
     let a = st.opacity * shown(st);
+    let faint = a > 0.0 && a < 0.16;
+    let hidden = Seen { faint, ..hidden };
     if !st.visible || a <= 0.0 || !kx.is_finite() || !ky.is_finite() || kx.abs() < 1e-4 || ky.abs() < 1e-4 {
         return Seen { filtered, ..hidden };
     }
@@ -742,33 +844,36 @@ fn seen(st: &PartState, base: &AnimBase, corner: f64) -> Seen {
     let (cx, cy) = ((st.x + st.mx) * 960.0, (st.y + st.my) * 540.0);
     let turn = st.rot * std::f64::consts::PI / 180.0;
     let (sin, cos) = (sin(turn), cos(turn));
-    let (mut on, mut all) = (0usize, 0usize);
-    let mut e = [f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY];
-    for i in 0..=N {
-        for j in 0..=N {
-            let (u, v) = ((i as f64 / N as f64 - 0.5) * w, (j as f64 / N as f64 - 0.5) * h);
-            let cut = corner * min(base.w * 960.0, base.h * 540.0);
-            let (du, dv) = (u.abs() - w.abs() / 2.0 + cut * kx.abs(), v.abs() - h.abs() / 2.0 + cut * ky.abs());
-            if du > 0.0 && dv > 0.0 && hypot(du / (cut * kx.abs()), dv / (cut * ky.abs())) > 1.0 {
-                continue;
-            }
-            all += 1;
-            let (x, y) = (cx + u * cos - v * sin, cy + u * sin + v * cos);
-            if (0.0..=960.0).contains(&x) && (0.0..=540.0).contains(&y) {
-                on += 1;
-                e = [min(e[0], x), min(e[1], y), max(e[2], x), max(e[3], y)];
-            }
+    // the outline, a corner in steps of 15 degrees, and the part of it that is on the slide
+    let (rx, ry) = (corner * min(base.w * 960.0, base.h * 540.0) * kx.abs(), corner * min(base.w * 960.0, base.h * 540.0) * ky.abs());
+    let steps = if corner > 0.0 { 6 } else { 0 };
+    let mut outline = Vec::with_capacity(28);
+    for (i, (h_side, v_side)) in [(1.0, 1.0), (-1.0, 1.0), (-1.0, -1.0), (1.0, -1.0)].into_iter().enumerate() {
+        for k in 0..=steps {
+            let angle = (i as f64 + if steps > 0 { f64::from(k) / f64::from(steps) } else { 0.0 }) * std::f64::consts::FRAC_PI_2;
+            let (c, s) = if steps > 0 { (uo_jsnum::math::cos(angle), uo_jsnum::math::sin(angle)) } else { (h_side, v_side) };
+            let (u, v) = (h_side * (w.abs() / 2.0 - rx) + rx * c, v_side * (h.abs() / 2.0 - ry) + ry * s);
+            let u = u + st.shear * v;
+            outline.push((cx + u * cos - v * sin, cy + u * sin + v * cos));
         }
     }
-    if on == 0 {
+    let all = area(&outline);
+    // a cell of the film (3 pt) shows what covers half of it, so not the point of a wedge at the edge of the slide
+    let bounds = on_slide(outline.clone(), 1.5);
+    let on = on_slide(outline, 0.0);
+    if bounds.is_empty() || all <= 0.0 {
         return Seen { filtered, ..hidden };
     }
-    let share = on as f64 / all as f64;
+    let mut e = [f64::INFINITY, f64::INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY];
+    for (x, y) in &bounds {
+        e = [min(e[0], *x), min(e[1], *y), max(e[2], *x), max(e[3], *y)];
+    }
+    let share = area(&on) / all;
     // a shape grown past its own size is seen whole
     let part = min(1.0, share * kx.abs() * ky.abs() * a);
     // under an eighth of the colour the film does not show it, nor a sliver of a pixel
     let edges = (a > 0.13 && e[2] - e[0] > 4.0 && e[3] - e[1] > 4.0).then_some(e);
-    Seen { part, edges, filtered }
+    Seen { part, edges, filtered, faint }
 }
 
 /// The timing models of a deck, for the live show.

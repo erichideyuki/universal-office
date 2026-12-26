@@ -147,7 +147,6 @@ NcfmDtCODrABAyAerX9Ey7BRW4qWwqKFm2gJHloUhNbBoGfMaJkCehjPvtySgR5Uomd0qMlDc8ysgiL1
 13aNg7tq+wAJZeJl747rSB5T+AW86/dIiAEqx0iH9dcT9nRceexNt/a7v8+G/p38/87jP8n//wE=
 
 === b-book
-@ why a circular reference with iteration moves on at every calculation: Excel would not give its value twice
 @ saved-by Excel
 @ ext xls
 --- !raw.deflate : base64
@@ -224,6 +223,9 @@ e6j+UEGSEC4ZcsVesvdgUYrRZbM98CSqgxNoWbx5ZW0FYA10gjWCD360DoLAMoLr7lkUHfjGPh1CQPay
 g9QCEKgFILIWwL+mFvJ9/q6F/3wtDPT7uxb+87Wwa8TftfCvrYX/nYP7dwt9cfiy3DhrOW4cLZU76VLgPnCnxH0sToUbma/GjbzW4G5ya3G3p3W4wdS6
 3GBZfe4MdhA3PtqQG/86mPt4E/IfQj/gu/fvv+T5tx5BgIX+oELr+9F+gVT+ow1kCTwsgoR5eP8XhRyT0J9KY0Ekqkes1P6rDogEbHkk1tv/r2tD/x/+
 v/L4Z/j/AQ==
+--- !recalculated
+D1904!B1 1.99609375
+D1904!B2 0.998046875
 
 === d-sheet
 @ saved-by Excel
