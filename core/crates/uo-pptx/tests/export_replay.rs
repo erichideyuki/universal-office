@@ -129,6 +129,8 @@ fn shipped_converter_differences_are_counted() {
 /// The PDF cases of `uo-slides-export.wasm` (`crates/uo-wasm/tests/slides_export.test.mjs` compares the module's PDFs with these
 /// native digests): the tracked `.pptx` samples and the first decks of the generated groups, the open fonts in the order the test
 /// gives them to the module (Liberation Sans first: the fallback), PowerPoint's rules and the TS rules. `UO_BLESS=1` writes the file.
+/// The digests are of the build the module is: with the shaper.
+#[cfg(feature = "shape")]
 #[test]
 fn pdf_digests_of_the_export_module_cases() {
     let fonts = open_fonts::open_fonts();

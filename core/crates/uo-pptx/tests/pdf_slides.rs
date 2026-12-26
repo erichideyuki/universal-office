@@ -224,7 +224,11 @@ fn every_sample_and_generated_deck_gives_a_valid_pdf() {
 /// decimal tabs, signs that hang in Chinese and Korean), and (12088, 9775, 1487, 14) before a link was dropped only where it is all
 /// of the text of a shape without bullets (`slides/text/link-bullet`): the links that end a longer text are written. One of (14115,
 /// 11163, 34, 14), off the page, went when each word of a spread line got the width of its own run.
+#[cfg(not(feature = "shape"))]
 const PP_LINKS: (u64, u64, u64, usize) = (14114, 11162, 34, 14);
+/// With the shaper, which CI and every shipped build have, a few lines of complex scripts break elsewhere.
+#[cfg(feature = "shape")]
+const PP_LINKS: (u64, u64, u64, usize) = (14108, 11159, 34, 14);
 
 /// The text of the PDF is the text of the lists: the multiset of characters the runs draw (those the face has a glyph
 /// for) equals the multiset read back through the ToUnicode maps, over the samples and some generated decks.
