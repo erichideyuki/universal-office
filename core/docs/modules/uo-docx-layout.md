@@ -5433,3 +5433,24 @@ answers were of another file: they name one now and were asked again.
 **The suite, without the font of a document** (`word/boxes.rs` `compare_free`, `word/lines.rs`): a filled box that is as large as its
 text is a box when Word's size is between those of the three layouts (it counted as the shading of a text); the signs of Segoe UI Emoji,
 which are coloured outlines and no text in both PDFs with the font, are not text with its stand-in either.
+
+**The text after a floating table that goes on over several pages** (`engine/tables.rs` `follow_float_carry`; behind
+`ts_table_borders`) begins on the page where the table ends; the pages it goes through have only the table, also when there is room
+beside it (`vmpages/vmf-mid3-*`, `vmf-top3-*`: modes 12 and 15). Before: on the second page.
+
+**`w:cantSplit` in a floating table** counts only in modes ≤ 14: in mode 15 every row goes on between its lines (`table/layout.rs`;
+the same documents).
+
+**Borders around characters** (`lines.rs` `BorderRoom`, `border_side`, `paint.rs` `paint_run_boxes`; `tblbdrs/rb-*`, `run-border`,
+`textrules/tr-bdr-wrap`):
+
+- a run that starts with a space (also U+00A0 and U+2003; not a tab) gives its border no room above and below, nor its highlight: the
+  border is drawn over the top and the foot of the text and the line keeps its height; at the sides it has its room;
+- the room above and below is the width of the border in twips; at the sides, what is painted, in whole pixels of 600 dpi;
+- the box goes from the top to the foot that Windows gives the font (the VDMX: 0.36 pt higher in bold Arial of 11 pt than in regular).
+
+**The suite, how lines are cut** (`word/lines.rs` `SideBySide`): Word's extraction makes one line of what the PDF writes one after the
+other at about one height, so a line of a table and the text beside it are one or two by the ORDER of the PDF, a line number after its
+line is a line of its own, and a superscript as high as the limit of the extraction is cut or not by hundredths of a point. The lines
+without a partner that are the same text at the same height are now compared where they are, piece by piece. And the first pixel of a
+shading that Word paints apart under a border (`word/boxes.rs` `sliver`) is of the shading, no rule.

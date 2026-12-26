@@ -1076,7 +1076,6 @@ l 747.7 239.09 305.67 = SUBfim
 24 6 1.5
 
 === sr-courier-new
-@ why engine: one subscript size of Courier New is 1.5 pt lower than Word's
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-1

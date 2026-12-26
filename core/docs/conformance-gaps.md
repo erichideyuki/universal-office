@@ -12,7 +12,6 @@ the line and the `@ why`.
 ## Word (`word/`)
 
 - Wavy borders (w:val wave, doubleWave) are pictures in Word, and lines of another form in ours: tblbdrs/gaps-other.
-- A box around characters between two others with another border is about 1 pt lower on both sides: tblbdrs/run-border.
 - In mode 12 a table does not go to the right of a text box of its own cell with layoutInCell 0:
   w7c-txbxcell/lc-cell-lic0-c12.
 - Of a SmartArt without a node and with an empty drawing part, Word lays out three empty nodes from the layout
@@ -35,14 +34,10 @@ the line and the `@ why`.
   wc-l-charsind/charsind-grid), a word or a leader dot that fits by hundredths of a point (jsweep/js-arial-11,
   wc-l-jdist/m-jdist-carlito, tdsweep/tds-arb11), metafile
   text without its own spacing (wmftext/wt-vml: Windows sets each letter to whole pixels of the picture's size, by the
-  hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures),
-  one subscript size of Courier New (supraise/sr-courier-new).
+  hinted widths of the font, from 1.4 % narrower to 6 % wider in 6 measured pictures).
 - The en spaces of a MERGEFIELD result make the line higher in Word, below its text: lab/A-a9-mergefield-5en. Word does it
   in this file each time, and in none of 28 others with the same field (textrules/tr-field-en, tr-field-en-cal: one run or
   several, other fields, other fonts), so no rule was found.
-- The line of a paragraph beside a floating table that goes on from the page before is 1 pt lower, the width of the table's
-  border: vmpages/vmf-float-fill, vmf-float-long.
-- A hairline of the shading of the cells under a double border (0.12 pt): vmpages/vmf-nest-double.
 
 ## PowerPoint (`slides/`)
 

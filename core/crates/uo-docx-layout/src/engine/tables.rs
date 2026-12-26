@@ -1279,8 +1279,7 @@ impl Engine {
             // ftvmsplit)
             let cols = self.page_cols()?.len();
             if self.late_split.shift_remove(&b) && !self.float_carry.is_empty() && self.col as usize + 1 == cols {
-                self.break_column(cx)?;
-                self.carry_anchor_gap = true;
+                self.follow_float_carry(cx, 0)?;
             }
             return Ok(());
         }
@@ -1386,10 +1385,29 @@ impl Engine {
         // continuation there (oracle ftsplit)
         let cols = self.page_cols()?.len();
         if self.float_carry.len() > n_carry && self.col as usize + 1 == cols {
-            self.break_column(cx)?;
-            self.carry_anchor_gap = true;
+            self.follow_float_carry(cx, n_carry)?;
         }
         Ok(())
+    }
+
+    /// The anchor paragraph of a floating table that goes on goes to the page where the table ends, over the ones that the
+    /// table goes through (`vmpages/vmf-mid3-*`); the frozen TS went to the next page. `n_carry`: the tables that went on
+    /// before this one.
+    fn follow_float_carry(&mut self, cx: &mut Cx<'_, '_>, n_carry: usize) -> LResult<()> {
+        let left = |e: &Engine| e.float_carry.iter().map(|c| c.rows.len()).sum::<usize>();
+        let mut within = 0;
+        loop {
+            let before = left(self);
+            self.break_column(cx)?;
+            self.carry_anchor_gap = true;
+            let cols = self.page_cols()?.len();
+            // (the text of one row may go through many pages; a limit, for a row that never ends)
+            within = if left(self) < before { 0 } else { within + 1 };
+            let on = self.float_carry.len() > n_carry && within < 100 && self.col as usize + 1 == cols;
+            if cx.opts.ts_table_borders || !on {
+                return Ok(());
+            }
+        }
     }
 
     fn new_table_layout_id(&mut self) -> LResult<TableLayoutId> {

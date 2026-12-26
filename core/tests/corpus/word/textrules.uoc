@@ -1043,7 +1043,6 @@ o path 120.74 194.18 123.74 197.18
 @+ 62 4
 
 === tr-bdr-wrap
-@ why engine: the border around characters broken over two lines is 0.4 pt lower in Word on one of them
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = tr-align-fonts
 --- word/_rels/document.xml.rels = tr-align-fonts

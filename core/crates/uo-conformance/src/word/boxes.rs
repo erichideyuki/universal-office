@@ -659,6 +659,20 @@ fn theirs(page: &office::Page) -> Theirs<'_> {
     theirs
 }
 
+/// Whether `k` is the first or the last pixel of a shading (1/600 in), which Word paints apart where the border over or
+/// under it takes part of a pixel: as long as the shading, with nothing between the two, and of its colour or, with the
+/// border on its other side, of the colour of the cell there. It is no rule.
+fn sliver(theirs: &Theirs<'_>, k: usize) -> bool {
+    let (r, o) = (&theirs.at[k], &theirs.objects[k]);
+    let fill = |o: &office::Object| o.paint.as_ref().filter(|p| p.stroke.is_none()).and_then(|p| p.fill);
+    let Some(colour) = fill(o).filter(|_| o.kind == "path" && r.y1 - r.y0 < 0.13) else { return false };
+    let touches = |f: &Rect| (f.y0 - r.y1).abs() < 0.02 || (r.y0 - f.y1).abs() < 0.02;
+    let along = |f: &Rect| touches(f) && (f.x0 - r.x0).abs() < 0.13 && (f.x1 - r.x1).abs() < 0.13;
+    let of = || theirs.at.iter().zip(theirs.objects).filter(|(f, _)| along(f));
+    let border = of().any(|(f, o)| f.y1 - f.y0 < THIN && f.y1 - f.y0 > 0.13 && fill(o).is_some());
+    of().any(|(f, o)| f.y1 - f.y0 > THIN && fill(o).is_some_and(|c| c == colour || border))
+}
+
 /// `outlined`: our text that is drawn as outlines; the contour of a straight letter of Word's there (an l) is no rule.
 fn rest(theirs: &Theirs<'_>, outlined: &[Rect]) -> Rest {
     let look = |o: &office::Object| {
@@ -672,7 +686,7 @@ fn rest(theirs: &Theirs<'_>, outlined: &[Rect]) -> Rest {
     for (k, o) in theirs.objects.iter().enumerate() {
         let r = theirs.at[k];
         let contour = o.kind == "path" && o.paint.as_ref().is_some_and(|p| p.stroke.is_some() && p.dash.is_empty());
-        if contour && theirs.used[k] && outlined.iter().any(|a| a.holds(&r)) {
+        if sliver(theirs, k) || (contour && theirs.used[k] && outlined.iter().any(|a| a.holds(&r))) {
         } else if o.kind == "path" && r.small() && !stroked(o) && !theirs.used[k] {
             out.squares.push(Piece { at: r, look: look(o), own: true });
         } else if o.kind == "path"

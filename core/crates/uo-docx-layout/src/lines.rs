@@ -475,10 +475,39 @@ pub(crate) fn run_border(s: &crate::para::RunStyle) -> Option<&crate::model::Bor
     s.rpr.bdr.as_deref().filter(|b| crate::paint::border_width(Some(b)) > 0.0)
 }
 
-/// The room a border around characters takes at one side: its width and its distance to the text (`w:space`).
+/// The room a border around characters takes above or below: its width and its distance to the text (`w:space`).
 pub(crate) fn border_edge(b: &crate::model::BorderSpec) -> f64 {
+    crate::paint::border_width(Some(b)) + border_space(b)
+}
+
+/// The room it takes at the left or the right: what is painted, whole pixels of 600 dpi (corpus `tblbdrs/rb-*`: a double
+/// border of 1.5 pt takes 4.32 pt, not 4.5).
+pub(crate) fn border_side(b: &crate::model::BorderSpec) -> f64 {
+    crate::paint::ink_bands(b).1 + border_space(b)
+}
+
+fn border_space(b: &crate::model::BorderSpec) -> f64 {
     let space = b.space.and_then(crate::model::JsNumber::as_f64).unwrap_or(0.0);
-    crate::paint::border_width(Some(b)) + jm::min(jm::max(space, 0.0), 31.0) * 20.0
+    jm::min(jm::max(space, 0.0), 31.0) * 20.0
+}
+
+/// Whether the borders around characters give a line room above and below the text (`border_edge`): not those of a run that
+/// starts with a space, which are drawn over the top and the foot of its text (corpus `tblbdrs/rb-*`). Asked for each
+/// character of a line in order.
+#[derive(Default)]
+pub(crate) struct BorderRoom(Option<(u32, bool)>);
+
+impl BorderRoom {
+    pub fn of(&mut self, p: &PreparedPara, g: &Glyph) -> f64 {
+        let style = |k: u32| p.styles.get(k as usize);
+        let same = |k: u32| k == g.style.0 || style(k).zip(style(g.style.0)).is_some_and(|(a, b)| a.rpr == b.rpr);
+        let room = match self.0 {
+            Some((k, room)) if same(k) => room,
+            _ => !matches!(g.kind, GlyphKind::Space | GlyphKind::Nbsp),
+        };
+        self.0 = Some((g.style.0, room));
+        style(g.style.0).filter(|_| room).and_then(run_border).map_or(0.0, border_edge)
+    }
 }
 
 /// The box around consecutive characters of a line with the same border: `placed[first..=last]`.
@@ -487,8 +516,8 @@ pub(crate) struct RunBox<'p> {
     pub first: usize,
     pub last: usize,
     pub border: &'p crate::model::BorderSpec,
-    /// the border and its distance to the text (`w:space`)
-    pub edge: f64,
+    /// the border at the left or the right and its distance to the text
+    pub side: f64,
 }
 
 /// The boxes of a line. The spaces at the end of the line are outside.
@@ -507,7 +536,7 @@ pub(crate) fn run_boxes<'p>(p: &'p PreparedPara, placed: &[PlacedGlyph]) -> Vec<
         }
         match out.last_mut() {
             Some(b) if b.last + 1 == k && b.border == border => b.last = k,
-            _ => out.push(RunBox { first: k, last: k, border, edge: border_edge(border) }),
+            _ => out.push(RunBox { first: k, last: k, border, side: border_side(border) }),
         }
     }
     out.retain(|b| b.first <= last_text);
@@ -526,7 +555,7 @@ fn make_room(p: &PreparedPara, line: &mut Line) -> LResult<()> {
     let mut open: Option<&RunBox<'_>> = None;
     for (k, q) in line.placed.iter_mut().enumerate() {
         if let Some(b) = next.next_if(|b| b.first == k) {
-            by += b.edge;
+            by += b.side;
             open = Some(b);
         }
         let g = glyph_of(p, q.g).ok_or(LayoutError::Internal("lines: placed glyph out of range"))?;
@@ -540,7 +569,7 @@ fn make_room(p: &PreparedPara, line: &mut Line) -> LResult<()> {
             q.x += by;
         }
         if let Some(b) = open.filter(|b| b.last == k) {
-            by += b.edge;
+            by += b.side;
             open = None;
         }
     }
@@ -820,7 +849,7 @@ impl LineBreaker {
         let mut line = self.next_plain(env, p, frame, ind)?;
         let mut room = 0.0;
         for _ in 0..3 {
-            let edges = run_boxes(p, &line.placed).iter().fold(0.0, |a, b| a + 2.0 * b.edge);
+            let edges = run_boxes(p, &line.placed).iter().fold(0.0, |a, b| a + 2.0 * b.side);
             if edges <= room {
                 break;
             }
@@ -1492,7 +1521,11 @@ impl LineBreaker {
         // height — the image's line keeps its height (oracle imgbr)
         let with_obj = content.iter().any(|v| v.kind == GlyphKind::Obj);
         let boxes = s.word.run_borders && p.bidi.is_none() && p.run_borders;
+        let mut border_room = BorderRoom::default();
         for v in &content {
+            // (a border around the character is part of its height, before the line spacing multiplies it:
+            // `textrules/tr-bdr-lines`)
+            let e = if boxes { border_room.of(p, v) } else { 0.0 };
             if v.kind == GlyphKind::Pb || v.kind == GlyphKind::Cb {
                 continue;
             }
@@ -1508,11 +1541,6 @@ impl LineBreaker {
             {
                 continue;
             }
-            // (a border around the character is part of its height, before the line spacing multiplies it: `textrules/tr-bdr-lines`)
-            let e = match p.styles.get(v.style.0 as usize) {
-                Some(st) if boxes => run_border(st).map_or(0.0, border_edge),
-                _ => 0.0,
-            };
             asc = jm::max(asc, v.asc + e);
             desc = jm::max(desc, v.desc + e);
             // (the check box counts as text — oracle cbline)

@@ -4464,7 +4464,6 @@ o path 312.07 351.05 312.55 399.05
 @+ 46 2
 
 === run-border
-@ why engine: a box around characters between two others with another border is about 1 pt lower on both sides in Word
 --- [Content_Types].xml = @[Content_Types].xml-14
 --- _rels/.rels = @.rels-1
 --- word/_rels/document.xml.rels = @document.xml.rels-13
@@ -11575,3 +11574,1414 @@ o path = 105.53 198.77 111.53
 o path 198.77 = 312.07 =
 o path 312.07 94.13 318.07 105.53
 @+ 70 2
+
+=== rb-neighbours
+--- [Content_Types].xml < @[Content_Types].xml-15
+@@ 1 1
+--- _rels/.rels < @.rels-6
+@@ 1 1
+@@ 3 3
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+--- word/_rels/document.xml.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>
+--- word/styles.xml < @styles.xml-4
+@@ 1 2
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+@@ 7 3
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="en-US"/>
+@@ 17 1
+</w:docDefaults>
+@@ 20 42
+</w:style>
+--- word/settings.xml < auto-colour
+@@ 1 2
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+--- word/document.xml
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+<w:body>
+<w:p>
+<w:pPr>
+<w:pageBreakBefore/>
+<w:spacing w:before="400"/>
+</w:pPr>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">.</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+</w:rPr>
+<w:t xml:space="preserve">one </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="FF0000"/>
+</w:rPr>
+<w:t xml:space="preserve">two</w:t>
+</w:r>
+</w:p>
+@+ 3 20
+<w:t xml:space="preserve">two </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="0000FF"/>
+</w:rPr>
+<w:t xml:space="preserve">three</w:t>
+@+ 24 26
+@+ 67 2
+@+ 52 27
+@+ 50 2
+<w:t xml:space="preserve">three </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="00FF00"/>
+</w:rPr>
+<w:t xml:space="preserve">four</w:t>
+@+ 53 27
+<w:sz w:val="40"/>
+</w:rPr>
+<w:t xml:space="preserve">Big</w:t>
+@+ 117 15
+@+ 144 2
+<w:t xml:space="preserve">Big </w:t>
+@+ 70 34
+@+ 23 2
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve"> plain</w:t>
+@+ 177 14
+</w:rPr>
+<w:t xml:space="preserve">plain </w:t>
+@+ 12 26
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="auto"/>
+@+ 225 5
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@+ 169 5
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="0000FF"/>
+@+ 175 16
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+@+ 248 5
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="FF0000"/>
+@+ 254 5
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="0000FF"/>
+@+ 175 22
+@+ 253 6
+@+ 174 17
+@+ 247 6
+@+ 168 6
+@+ 334 2
+@+ 290 21
+<w:bdr w:val="double" w:sz="8" w:space="0" w:color="FF0000"/>
+@+ 169 28
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+<w:b/>
+@+ 370 23
+@+ 162 2
+@+ 336 5
+@+ 423 2
+@+ 104 5
+@+ 430 2
+@+ 176 22
+@+ 430 6
+@+ 405 17
+<w:bdr w:val="single" w:sz="8" w:space="4" w:color="auto"/>
+@+ 455 5
+<w:bdr w:val="single" w:sz="8" w:space="4" w:color="FF0000"/>
+@+ 462 5
+<w:bdr w:val="single" w:sz="8" w:space="4" w:color="0000FF"/>
+@+ 468 4
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 102.14 85.1 129.22 11.04 .onetwo
+o path 88.22 90.86 89.18 91.82
+o path = = = =
+o path 89.18 = 110.54 =
+o path 110.54 = 111.5 =
+o path = = = =
+o path 88.22 91.82 89.18 104.54
+o path 110.54 = 111.5 =
+o path 88.22 104.54 89.18 105.5
+@+ 5 4
+o path 111.5 90.86 112.46 91.82 FF0000
+o path = = = = =
+o path 112.46 = 129.62 = =
+o path 129.62 = 130.58 = =
+o path = = = = =
+o path 111.5 91.82 112.46 104.54 =
+o path 129.62 = 130.58 = =
+o path 111.5 104.54 112.46 105.5 =
+@+ 17 4
+page 595.32 841.92
+l 82.08 = 159.29 = .onetwothree
+o path 88.22 70.8 89.18 71.76
+@+ 12 4
+o path 88.22 71.76 89.18 84.5
+o path 110.54 = 111.5 =
+o path 88.22 84.5 89.18 85.46
+@+ 31 4
+o path 111.5 70.8 112.46 71.76 FF0000
+o path = = = = =
+o path 112.46 = 132.62 = =
+o path 132.62 = 133.58 = =
+o path = = = = =
+o path 111.5 71.76 112.46 84.5 =
+o path 132.62 = 133.58 = =
+o path 111.5 84.5 112.46 85.46 =
+@+ 43 4
+o path 133.58 70.8 134.54 71.76 0000FF
+o path = = = = =
+o path 134.54 = 159.62 = =
+o path 159.62 = 160.58 = =
+o path = = = = =
+o path 133.58 71.76 134.54 84.5 =
+o path 159.62 = 160.58 = =
+o path 133.58 84.5 134.54 85.46 =
+@+ 55 4
+page 595.32 841.92
+l = = = = .onetwothree
+@+ 30 24
+o path 133.58 70.8 134.54 71.76
+o path = = = =
+o path 134.54 = 159.62 =
+o path 159.62 = 160.58 =
+o path = = = =
+o path 133.58 71.76 134.54 84.5
+o path 159.62 = 160.58 =
+o path 133.58 84.5 134.54 85.46
+@+ 93 4
+page 595.32 841.92
+l = = 183.73 = .onetwothreefour
+@+ 30 26
+o path 134.54 = 162.74 = =
+o path 162.74 = 163.7 = =
+@+ 58 2
+o path 162.74 = 163.7 = =
+@+ 61 2
+@+ 132 3
+o path 163.7 70.8 164.66 71.76 00FF00
+o path = = = = =
+o path 164.66 = 183.5 = =
+o path 183.5 = 184.46 = =
+o path = = = = =
+o path 163.7 71.76 164.66 84.5 =
+o path 183.5 = 184.46 = =
+o path 163.7 84.5 164.66 85.46 =
+@+ 143 4
+page 595.32 841.92
+l 90.62 = 162.28 20.04 .onetwoBig
+o path 88.22 79.32 89.18 80.28
+@+ 114 4
+o path 88.22 80.28 89.18 93.02
+o path 110.54 = 111.5 =
+o path 88.22 93.02 89.18 93.98
+@+ 157 4
+o path 111.5 79.32 112.46 80.28 FF0000
+o path = = = = =
+o path 112.46 = 132.74 = =
+o path 132.74 = 133.7 = =
+o path = = = = =
+o path 111.5 80.28 112.46 93.02 =
+o path 132.74 = 133.7 = =
+o path 111.5 93.02 112.46 93.98 =
+@+ 169 4
+o path 133.7 71.04 134.66 72
+o path = = = =
+o path 134.66 = 163.46 =
+o path 163.46 = 164.42 =
+o path = = = =
+o path 133.7 72 134.66 94.94
+o path 163.46 = 164.42 =
+o path 133.7 94.94 134.66 95.9
+@+ 181 4
+page 595.32 841.92
+l = = 172.37 = .Bigtwothree
+o path 88.22 71.04 89.18 72
+o path = = = =
+o path 89.18 = 123.62 =
+o path 123.62 = 124.58 =
+o path = = = =
+o path 88.22 72 89.18 94.94
+o path 123.62 = 124.58 =
+o path 88.22 94.94 89.18 95.9
+@+ 195 4
+o path 124.58 79.32 125.54 80.28 FF0000
+o path = = = = =
+o path 125.54 = 145.7 = =
+o path 145.7 = 146.66 = =
+o path = = = = =
+o path 124.58 80.28 125.54 93.02 =
+o path 145.7 = 146.66 = =
+o path 124.58 93.02 125.54 93.98 =
+@+ 207 4
+o path 146.66 79.32 147.62 80.28
+o path = = = =
+o path 147.62 = 172.7 =
+o path 172.7 = 173.66 =
+o path = = = =
+o path 146.66 80.28 147.62 93.02
+o path 172.7 = 173.66 =
+o path 146.66 93.02 147.62 93.98
+@+ 219 4
+page 595.32 841.92
+l 82.08 = 156.12 11.04 .onetwoplain
+@+ 106 14
+@+ 25 3
+o path 111.5 71.76 112.46 84.5 =
+o path 129.62 = 130.58 = =
+@+ 125 2
+@+ 25 4
+l = = 155.62 = .plainonetwo
+o path 114.5 70.8 115.46 71.76
+o path = = = =
+o path 115.46 = 136.94 =
+o path 136.94 = 137.9 =
+o path = = = =
+o path 114.5 71.76 115.46 84.5
+o path 136.94 = 137.9 =
+o path 114.5 84.5 115.46 85.46
+@+ 259 4
+o path 137.9 70.8 138.86 71.76 FF0000
+o path = = = = =
+o path 138.86 = 155.9 = =
+o path 155.9 = 156.86 = =
+o path = = = = =
+o path 137.9 71.76 138.86 84.5 =
+o path 155.9 = 156.86 = =
+o path 137.9 84.5 138.86 85.46 =
+@+ 271 4
+page 595.32 841.92
+l 84.26 = 169.49 = .onetwothree
+o path 88.22 70.92 91.22 73.92
+o path = = = =
+o path 91.22 = 112.58 =
+o path 112.58 = 115.58 =
+o path = = = =
+o path 88.22 73.92 91.22 86.54
+o path 112.58 = 115.58 =
+o path 88.22 86.54 91.22 89.54
+@+ 285 4
+o path 115.58 70.92 118.58 73.92 FF0000
+o path = = = = =
+o path 118.58 = 138.74 = =
+o path 138.74 = 141.74 = =
+o path = = = = =
+o path 115.58 73.92 118.58 86.54 =
+o path 138.74 = 141.74 = =
+o path 115.58 86.54 118.58 89.54 =
+@+ 297 4
+o path 141.74 70.92 144.74 73.92 0000FF
+o path = = = = =
+o path 144.74 = 169.82 = =
+o path 169.82 = 172.82 = =
+o path = = = = =
+o path 141.74 73.92 144.74 86.54 =
+o path 169.82 = 172.82 = =
+o path 141.74 86.54 144.74 89.54 =
+@+ 309 4
+page 595.32 841.92
+l 81.6 = 156.89 = .onetwothree
+o path 88.22 70.8 88.7 71.28
+o path = = = =
+o path 88.7 = 110.06 =
+o path 110.06 = 110.54 =
+o path = = = =
+o path 88.22 71.28 88.7 84.02
+o path 110.06 = 110.54 =
+o path 88.22 84.02 88.7 84.5
+@+ 323 4
+o path 110.54 70.8 111.02 71.28 FF0000
+o path = = = = =
+o path 111.02 = 131.18 = =
+o path 131.18 = 131.66 = =
+o path = = = = =
+o path 110.54 71.28 111.02 84.02 =
+o path 131.18 = 131.66 = =
+o path 110.54 84.02 111.02 84.5 =
+@+ 335 4
+o path 131.66 70.8 132.14 71.28 0000FF
+o path = = = = =
+o path 132.14 = 157.22 = =
+o path 157.22 = 157.7 = =
+o path = = = = =
+o path 131.66 71.28 132.14 84.02 =
+o path 157.22 = 157.7 = =
+o path 131.66 84.02 132.14 84.5 =
+@+ 347 4
+page 595.32 841.92
+l 84.26 = 163.37 = .onetwothree
+o path 88.22 72.96 89.18 73.92
+@+ 240 4
+o path 88.22 73.92 89.18 86.66
+o path 110.54 = 111.5 =
+o path 88.22 86.66 89.18 87.62
+@+ 361 4
+o path 111.5 70.92 114.5 73.92 FF0000
+o path = = = = =
+o path 114.5 = 134.66 = =
+o path 134.66 = 137.66 = =
+o path = = = = =
+o path 111.5 73.92 114.5 86.54 =
+o path 134.66 = 137.66 = =
+o path 111.5 86.54 114.5 89.54 =
+@+ 373 4
+o path 137.66 72.96 138.62 73.92
+o path = = = =
+o path 138.62 = 163.7 =
+o path 163.7 = 164.66 =
+o path = = = =
+o path 137.66 73.92 138.62 86.66
+o path 163.7 = 164.66 =
+o path 137.66 86.66 138.62 87.62
+@+ 385 4
+page 595.32 841.92
+l = = 165.41 = .onetwothree
+@+ 284 12
+o path 115.58 72.96 116.54 73.92 FF0000
+o path = = = = =
+o path 116.54 = 136.7 = =
+o path 136.7 = 137.66 = =
+o path = = = = =
+o path 115.58 73.92 116.54 86.66 =
+o path 136.7 = 137.66 = =
+o path 115.58 86.66 116.54 87.62 =
+@+ 411 4
+o path 137.66 70.92 140.66 73.92
+o path = = = =
+o path 140.66 = 165.74 =
+o path 165.74 = 168.74 =
+o path = = = =
+o path 137.66 73.92 140.66 86.54
+o path 165.74 = 168.74 =
+o path 137.66 86.54 140.66 89.54
+@+ 423 4
+page 595.32 841.92
+l = = 163.13 = .onetwothree
+@+ 360 12
+o path 111.5 71.04 112.46 73.92 FF0000
+o path = = 114.38 72 =
+o path 113.42 72.96 = 73.92 =
+o path = = = = =
+o path 114.38 71.04 134.54 72 =
+o path = 72.96 = 73.92 =
+o path 136.46 71.04 137.42 = =
+o path 134.54 = = 72 =
+o path = 72.96 135.5 73.92 =
+o path = = = = =
+o path 111.5 73.92 112.46 86.66 =
+o path 113.42 = 114.38 = =
+o path 136.46 = 137.42 = =
+o path 134.54 = 135.5 = =
+o path 111.5 86.66 112.46 89.54 =
+o path = 88.58 114.38 = =
+o path 113.42 86.66 = 87.62 =
+o path = = = = =
+o path 114.38 88.58 134.54 89.54 =
+o path = 86.66 = 87.62 =
+o path 136.46 = 137.42 89.54 =
+o path 134.54 88.58 = = =
+o path = 86.66 135.5 87.62 =
+o path = = = = =
+o path 137.42 72.96 138.38 73.92
+o path = = = =
+o path 138.38 = 163.46 =
+@+ 190 2
+o path 137.42 73.92 138.38 86.66
+o path 163.46 = 164.42 =
+o path 137.42 86.66 138.38 87.62
+@+ 473 4
+page 595.32 841.92
+l 82.08 = 157.26 = .onetwothree 4,3b
+o path 88.22 70.44 89.18 71.4
+o path = = = =
+o path 89.18 = 157.58 =
+o path 157.58 = 158.54 =
+o path = = = =
+o path 88.22 71.4 89.18 84.5
+o path 157.58 = 158.54 =
+@+ 239 2
+@+ 488 3
+page 595.32 841.92
+l 90.62 = 213.39 20.04 .onetwothree
+@+ 194 2
+o path 89.18 = 128.18 =
+o path 128.18 = 129.14 =
+@+ 198 2
+o path 128.18 = 129.14 =
+@+ 201 2
+@+ 502 3
+o path 129.14 71.04 130.1 72 FF0000
+o path = = = = =
+o path 130.1 = 166.7 = =
+o path 166.7 = 167.66 = =
+o path = = = = =
+o path 129.14 72 130.1 94.94 =
+o path 166.7 = 167.66 = =
+o path 129.14 94.94 130.1 95.9 =
+@+ 513 4
+o path 167.66 71.04 168.62 72 0000FF
+o path = = = = =
+o path 168.62 = 214.24 = =
+o path 214.25 = 215.21 = =
+o path = = = = =
+o path 167.66 72 168.62 94.94 =
+o path 214.25 = 215.21 = =
+o path 167.66 94.94 168.62 95.9 =
+@+ 525 4
+page 595.32 841.92
+l = = 175.85 = .onetwothree
+@+ 156 2
+o path 89.18 = 110.66 =
+o path 110.66 = 111.62 =
+@+ 160 2
+o path 110.66 = 111.62 =
+@+ 163 2
+@+ 540 3
+o path 111.62 71.04 112.58 72 FF0000
+o path = = = = =
+o path 112.58 = 149.18 = =
+o path 149.18 = 150.14 = =
+o path = = = = =
+o path 111.62 72 112.58 94.94 =
+o path 149.18 = 150.14 = =
+o path 111.62 94.94 112.58 95.9 =
+@+ 551 4
+o path 150.14 79.32 151.1 80.28
+o path = = = =
+o path 151.1 = 176.18 =
+o path 176.18 = 177.14 =
+o path = = = =
+o path 150.14 80.28 151.1 93.02
+o path 176.18 = 177.14 =
+o path 150.14 93.02 151.1 93.98
+@+ 563 4
+page 595.32 841.92
+l 86.18 = 179.09 11.04 .onetwothree
+o path 88.22 70.92 89.18 75.84
+o path = = 93.14 71.88
+o path 93.14 = 114.5 =
+o path 118.46 = 119.42 75.84
+o path 114.5 = = 71.88
+o path 88.22 75.84 89.18 88.58
+o path 118.46 = 119.42 =
+o path 88.22 88.58 89.18 93.5
+o path = 92.54 93.14 =
+o path 93.14 = 114.5 =
+o path 118.46 88.58 119.42 =
+o path 114.5 92.54 = =
+o path 119.42 70.92 120.38 75.84 FF0000
+o path = = 124.34 71.88 =
+o path 124.34 = 144.5 = =
+o path 148.46 = 149.42 75.84 =
+o path 144.5 = = 71.88 =
+o path 119.42 75.84 120.38 88.58 =
+o path 148.46 = 149.42 = =
+o path 119.42 88.58 120.38 93.5 =
+o path = 92.54 124.34 = =
+o path 124.34 = 144.5 = =
+o path 148.46 88.58 149.42 = =
+o path 144.5 92.54 = = =
+o path 149.42 70.92 150.38 75.84 0000FF
+o path = = 154.34 71.88 =
+o path 154.34 = 179.42 = =
+o path 183.38 = 184.34 75.84 =
+o path 179.42 = = 71.88 =
+o path 149.42 75.84 150.38 88.58 =
+o path 183.38 = 184.34 = =
+o path 149.42 88.58 150.38 93.5 =
+o path = 92.54 154.34 = =
+o path 154.34 = 179.42 = =
+o path 183.38 88.58 184.34 = =
+o path 179.42 92.54 = = =
+
+=== rb-space
+--- [Content_Types].xml = rb-neighbours
+--- _rels/.rels = rb-neighbours
+--- word/_rels/document.xml.rels = rb-neighbours
+--- word/styles.xml = rb-neighbours
+--- word/settings.xml = rb-neighbours
+--- word/document.xml < rb-neighbours
+@@ 11 1
+<w:t xml:space="preserve">two </w:t>
+@@ 17 18
+<w:t xml:space="preserve">runs </w:t>
+@@ 39 0
+<w:b/>
+@@ 40 1
+<w:t xml:space="preserve">together</w:t>
+@@ 46 1
+<w:t xml:space="preserve"> other </w:t>
+@@ 50 1
+<w:sz w:val="40"/>
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 52 1
+<w:t xml:space="preserve">big</w:t>
+@@ 63 12
+@@ 81 12
+<w:t xml:space="preserve">runs </w:t>
+@@ 97 0
+<w:b/>
+@@ 98 1
+<w:t xml:space="preserve">together</w:t>
+@@ 104 7
+<w:t xml:space="preserve"> other </w:t>
+@@ 114 1
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 116 1
+<w:t xml:space="preserve">big</w:t>
+@@ 127 1
+<w:t xml:space="preserve">two </w:t>
+@@ 133 1
+<w:t xml:space="preserve">runs </w:t>
+@@ 139 1
+<w:t xml:space="preserve"> other </w:t>
+@@ 143 1
+@@ 145 0
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 146 1
+<w:t xml:space="preserve">big</w:t>
+@@ 157 1
+<w:t xml:space="preserve">two </w:t>
+@@ 162 1
+@@ 164 1
+<w:t xml:space="preserve">runs </w:t>
+@@ 170 1
+<w:t xml:space="preserve">other </w:t>
+@@ 174 0
+<w:sz w:val="40"/>
+@@ 176 1
+<w:t xml:space="preserve">big</w:t>
+@@ 187 1
+<w:t xml:space="preserve">two </w:t>
+@@ 193 1
+<w:t xml:space="preserve">runs</w:t>
+@@ 199 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 203 0
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 204 1
+<w:t xml:space="preserve">tail</w:t>
+@@ 215 6
+<w:t xml:space="preserve">two </w:t>
+@@ 226 1
+<w:t xml:space="preserve">runs</w:t>
+@@ 232 24
+<w:t xml:space="preserve"> other </w:t>
+@@ 259 1
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 261 1
+<w:t xml:space="preserve">tail</w:t>
+@@ 272 12
+@@ 288 24
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="FF0000"/>
+@@ 313 1
+<w:t xml:space="preserve"> other </w:t>
+@@ 317 1
+@@ 319 1
+<w:t xml:space="preserve">tail</w:t>
+@@ 330 7
+<w:t xml:space="preserve">two </w:t>
+@@ 342 1
+<w:t xml:space="preserve">other </w:t>
+@@ 346 1
+<w:b/>
+@@ 348 1
+<w:t xml:space="preserve">tail</w:t>
+@@ 358 6
+<w:sz w:val="40"/>
+@@ 365 1
+<w:t xml:space="preserve">two </w:t>
+@@ 369 1
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="FF0000"/>
+@@ 371 1
+<w:t xml:space="preserve"> other </w:t>
+@@ 375 1
+<w:sz w:val="40"/>
+@@ 377 1
+<w:t xml:space="preserve">tail</w:t>
+@@ 387 5
+<w:sz w:val="40"/>
+@@ 394 1
+<w:t xml:space="preserve">two </w:t>
+@@ 398 2
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="FF0000"/>
+@@ 401 1
+<w:t xml:space="preserve"> other </w:t>
+@@ 405 0
+<w:sz w:val="40"/>
+@@ 407 1
+<w:t xml:space="preserve">tail</w:t>
+@@ 417 6
+@@ 424 0
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 425 1
+<w:t xml:space="preserve">two </w:t>
+@@ 430 1
+@@ 432 1
+<w:t xml:space="preserve">other</w:t>
+@@ 436 1
+@@ 438 0
+<w:bdr w:val="single" w:sz="8" w:space="0" w:color="auto"/>
+@@ 439 1
+<w:t xml:space="preserve">tail</w:t>
+@@ 449 5
+@@ 456 1
+<w:t xml:space="preserve">two</w:t>
+@@ 461 1
+@@ 463 1
+<w:t xml:space="preserve">other</w:t>
+@@ 467 0
+<w:sz w:val="40"/>
+@@ 469 30
+<w:t xml:space="preserve">tail</w:t>
+--- !office
+look
+page 595.32 841.92
+l 110.54 85.1 235.2 20.04 tworunstogetherotherbig 7,8b
+o path 105.38 98.9 106.34 99.86
+o path = = = =
+o path 106.34 = 174.74 =
+o path 174.74 = 175.7 =
+o path = = = =
+o path 105.38 99.86 106.34 113.06
+o path 174.74 = 175.7 =
+o path 105.38 113.06 106.34 114.02
+@+ 5 4
+o path 175.7 100.22 176.66 101.18 FF0000
+o path = = = = =
+o path 176.66 = 207.88 = =
+o path 207.89 = 208.85 = =
+o path = = = = =
+o path 175.7 101.18 176.66 111.98 =
+o path 207.89 = 208.85 = =
+o path 175.7 111.98 176.66 112.94 =
+@+ 17 4
+o path 208.85 90.98 209.81 91.94
+o path = = = =
+o path 209.81 = 236.45 =
+o path 236.45 = 237.41 =
+o path = = = =
+o path 208.85 91.94 209.81 114.86
+o path 236.45 = 237.41 =
+o path 208.85 114.86 209.81 115.82
+@+ 29 4
+page 595.32 841.92
+l 82.08 = 223.73 11.04 tworunstogetherotherbig 7,8b
+o path 105.38 70.44 106.34 71.4
+@+ 12 4
+o path 105.38 71.4 106.34 84.5
+o path 174.74 = 175.7 =
+o path 105.38 84.5 106.34 85.46
+@+ 43 4
+o path 175.7 71.76 176.66 72.72 FF0000
+@+ 24 4
+o path 175.7 72.72 176.66 83.54 =
+o path 207.89 = 208.85 = =
+o path 175.7 83.54 176.66 84.5 =
+@+ 55 4
+o path 208.85 70.8 209.81 71.76
+o path = = = =
+o path 209.81 = 224.45 =
+o path 224.45 = 225.41 =
+o path = = = =
+o path 208.85 71.76 209.81 84.5
+o path 224.45 = 225.41 =
+o path 208.85 84.5 209.81 85.46
+@+ 67 4
+page 595.32 841.92
+l 90.62 = 191.13 20.04 tworunsotherbig
+o path 105.38 79.32 106.34 80.28
+o path = = = =
+o path 106.34 = 130.7 =
+o path 130.7 = 131.66 =
+o path = = = =
+o path 105.38 80.28 106.34 93.02
+o path 130.7 = 131.66 =
+o path 105.38 93.02 106.34 93.98
+@+ 81 4
+o path 131.66 80.28 132.62 81.24 FF0000
+o path = = = = =
+o path 132.62 = 163.94 = =
+o path 163.94 = 164.9 = =
+o path = = = = =
+o path 131.66 81.24 132.62 92.06 =
+o path 163.94 = 164.9 = =
+o path 131.66 92.06 132.62 93.02 =
+@+ 93 4
+o path 164.9 71.04 165.86 72
+o path = = = =
+o path 165.86 = 192.4 =
+o path 192.41 = 193.37 =
+o path = = = =
+o path 164.9 72 165.86 94.94
+o path 192.41 = 193.37 =
+o path 164.9 94.94 165.86 95.9
+@+ 105 4
+page 595.32 841.92
+l = = 188.13 = tworunsotherbig
+@+ 80 2
+o path 106.34 = 130.82 =
+o path 130.82 = 131.78 =
+@+ 84 2
+o path 130.82 = 131.78 =
+@+ 87 2
+@+ 120 3
+o path 131.78 79.32 132.74 80.28 FF0000
+o path = = = = =
+o path 132.74 = 160.82 = =
+o path 160.82 = 161.78 = =
+o path = = = = =
+o path 131.78 80.28 132.74 93.02 =
+o path 160.82 = 161.78 = =
+o path 131.78 93.02 132.74 93.98 =
+@+ 131 4
+o path 161.78 71.04 162.74 72
+o path = = = =
+o path 162.74 = 189.4 =
+o path 189.41 = 190.37 =
+o path = = = =
+o path 161.78 72 162.74 94.94
+o path 189.41 = 190.37 =
+o path 161.78 94.94 162.74 95.9
+@+ 143 4
+page 595.32 841.92
+l 82.08 = 172.93 11.04 tworunsothertail
+o path 105.38 70.8 106.34 71.76
+o path = = = =
+o path 106.34 = 127.7 =
+o path 127.7 = 128.66 =
+o path = = = =
+o path 105.38 71.76 106.34 84.5
+o path 127.7 = 128.66 =
+@+ 49 2
+@+ 158 3
+o path 128.66 71.76 129.62 72.72 FF0000
+o path = = = = =
+o path 129.62 = 157.7 = =
+o path 157.7 = 158.66 = =
+o path = = = = =
+o path 128.66 72.72 129.62 83.54 =
+o path 157.7 = 158.66 = =
+o path 128.66 83.54 129.62 84.5 =
+@+ 169 4
+o path 158.66 70.8 159.62 71.76
+o path = = = =
+o path 159.62 = 173.66 =
+o path 173.66 = 174.62 =
+o path = = = =
+o path 158.66 71.76 159.62 84.5
+o path 173.66 = 174.62 =
+o path 158.66 84.5 159.62 85.46
+@+ 181 4
+page 595.32 841.92
+l = = 176.05 = tworunsothertail
+@+ 156 14
+o path 129.62 = 160.82 = =
+@+ 140 2
+o path 128.66 72.72 129.62 83.54 =
+o path 160.82 = 161.78 = =
+@+ 175 2
+@+ 208 3
+o path 161.78 70.8 162.74 71.76
+o path = = = =
+o path 162.74 = 176.78 =
+o path 176.78 = 177.74 =
+o path = = = =
+o path 161.78 71.76 162.74 84.5
+o path 176.78 = 177.74 =
+o path 161.78 84.5 162.74 85.46
+@+ 219 4
+page 595.32 841.92
+l 81.24 = 151.69 = twoothertail
+o path 105.38 70.92 106.34 71.88 FF0000
+o path = = = = =
+o path 106.34 = 137.42 = =
+o path 137.42 = 138.38 = =
+o path = = = = =
+o path 105.38 71.88 106.34 82.56 =
+o path 137.42 = 138.38 = =
+o path 105.38 82.56 106.34 83.54 =
+@+ 233 4
+page 595.32 841.92
+l 82.08 = 150.52 = twoothertail 8,b
+o path 105.38 70.8 106.34 71.76 FF0000
+o path = = = = =
+o path 106.34 = 134.42 = =
+o path 134.42 = 135.38 = =
+o path = = = = =
+o path 105.38 71.76 106.34 84.5 =
+o path 134.42 = 135.38 = =
+o path 105.38 84.5 106.34 85.46 =
+@+ 247 4
+page 595.32 841.92
+l 89.66 = 179.27 20.04 twoothertail
+o path 121.82 79.32 122.78 80.28 FF0000
+o path = = = = =
+o path 122.78 = 154.1 = =
+o path 154.1 = 155.06 = =
+o path = = = = =
+o path 121.82 80.28 122.78 91.1 =
+o path 154.1 = 155.06 = =
+o path 121.82 91.1 122.78 92.06 =
+@+ 261 4
+page 595.32 841.92
+l 90.62 86.06 182.15 = twoothertail
+o path 85.1 71.04 86.06 72
+o path = = = =
+o path 86.06 = 122.78 =
+o path 122.78 = 123.74 =
+o path = = = =
+o path 85.1 72 86.06 94.94
+o path 122.78 = 123.74 =
+o path 85.1 94.94 86.06 95.9
+@+ 275 4
+o path 123.74 80.28 124.7 81.24 FF0000
+o path = = = = =
+o path 124.7 = 156.02 = =
+o path 156.02 = 156.98 = =
+o path = = = = =
+o path 123.74 81.24 124.7 92.06 =
+o path 156.02 = 156.98 = =
+o path 123.74 92.06 124.7 93.02 =
+@+ 287 4
+o path 156.98 71.04 157.94 72
+o path = = = =
+o path 157.94 = 183.38 =
+o path 183.38 = 184.34 =
+o path = = = =
+o path 156.98 72 157.94 94.94
+o path 183.38 = 184.34 =
+o path 156.98 94.94 157.94 95.9
+@+ 299 4
+page 595.32 841.92
+l = = 176.03 = twoothertail
+@+ 274 12
+o path 123.74 79.32 124.7 80.28 FF0000
+o path = = = = =
+o path 124.7 = 149.9 = =
+o path 149.9 = 150.86 = =
+o path = = = = =
+o path 123.74 80.28 124.7 93.02 =
+o path 149.9 = 150.86 = =
+o path 123.74 93.02 124.7 93.98 =
+@+ 325 4
+o path 150.86 71.04 151.82 72
+o path = = = =
+o path 151.82 = 177.26 =
+o path 177.26 = 178.22 =
+o path = = = =
+o path 150.86 72 151.82 94.94
+o path 177.26 = 178.22 =
+o path 150.86 94.94 151.82 95.9
+@+ 337 4
+page 595.32 841.92
+l = = 156.47 = twoothertail
+o path 85.1 79.32 86.06 80.28
+o path = = = =
+o path 86.06 = 103.22 =
+o path 103.22 = 104.18 =
+o path = = = =
+o path 85.1 80.28 86.06 93.02
+o path 103.22 = 104.18 =
+o path 85.1 93.02 86.06 93.98
+@+ 351 4
+o path 104.18 79.32 105.14 80.28 FF0000
+o path = = = = =
+o path 105.14 = 130.34 = =
+o path 130.34 = 131.3 = =
+o path = = = = =
+o path 104.18 80.28 105.14 93.02 =
+o path 130.34 = 131.3 = =
+o path 104.18 93.02 105.14 93.98 =
+@+ 363 4
+o path 131.3 71.04 132.26 72
+o path = = = =
+o path 132.26 = 157.7 =
+o path 157.7 = 158.66 =
+o path = = = =
+o path 131.3 72 132.26 94.94
+o path 157.7 = 158.66 =
+o path 131.3 94.94 132.26 95.9
+@+ 375 4
+
+=== rb-starts
+--- [Content_Types].xml = rb-neighbours
+--- _rels/.rels = rb-neighbours
+--- word/_rels/document.xml.rels = rb-neighbours
+--- word/styles.xml = rb-neighbours
+--- word/settings.xml = rb-neighbours
+--- word/document.xml < rb-space
+@@ 15 1
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="FF0000"/>
+@@ 17 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 21 2
+@@ 24 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 26 0
+</w:p>
+<w:p>
+<w:pPr>
+</w:pPr>
+@@ 28 1
+@@ 30 1
+<w:t xml:space="preserve">next</w:t>
+@@ 32 0
+@+ 314 6
+@@ 34 2
+@@ 37 1
+<w:t xml:space="preserve">two </w:t>
+@@ 39 0
+<w:r>
+<w:rPr>
+<w:bdr w:val="single" w:sz="4" w:space="0" w:color="FF0000"/>
+@+ 329 5
+</w:rPr>
+<w:t xml:space="preserve"> tail</w:t>
+</w:r>
+@@ 42 0
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 313 4
+@@ 52 1
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@@ 54 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 58 2
+@@ 61 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 63 0
+</w:p>
+<w:p>
+<w:pPr>
+</w:pPr>
+@@ 65 1
+@@ 67 1
+<w:t xml:space="preserve">next</w:t>
+@@ 69 0
+@+ 314 6
+@@ 71 1
+@@ 73 1
+<w:t xml:space="preserve">two </w:t>
+@@ 75 0
+<w:r>
+<w:rPr>
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@+ 329 5
+</w:rPr>
+<w:t xml:space="preserve"> tail</w:t>
+</w:r>
+@@ 78 0
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 313 4
+@@ 88 1
+<w:bdr w:val="single" w:sz="8" w:space="4" w:color="FF0000"/>
+@@ 90 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 94 1
+@@ 96 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 98 0
+</w:p>
+<w:p>
+<w:pPr>
+</w:pPr>
+@@ 100 2
+@@ 103 1
+<w:t xml:space="preserve">next</w:t>
+@@ 118 1
+<w:bdr w:val="single" w:sz="8" w:space="4" w:color="FF0000"/>
+@@ 120 1
+<w:t xml:space="preserve">other</w:t>
+@@ 124 1
+@@ 126 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 128 0
+</w:p>
+<w:p>
+<w:pPr>
+</w:pPr>
+@@ 130 2
+@@ 133 1
+<w:t xml:space="preserve">next</w:t>
+@@ 148 1
+<w:bdr w:val="single" w:sz="24" w:space="4" w:color="FF0000"/>
+@@ 150 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 154 1
+@@ 156 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 158 0
+</w:p>
+<w:p>
+<w:pPr>
+</w:pPr>
+@@ 160 1
+@@ 162 1
+<w:t xml:space="preserve">next</w:t>
+@@ 177 1
+<w:bdr w:val="single" w:sz="24" w:space="4" w:color="FF0000"/>
+@@ 179 1
+<w:t xml:space="preserve">other</w:t>
+@@ 183 1
+@@ 185 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 187 0
+</w:p>
+<w:p>
+<w:pPr>
+</w:pPr>
+@@ 189 1
+@@ 191 1
+<w:t xml:space="preserve">next</w:t>
+@@ 206 1
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@@ 208 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 213 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 218 0
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 313 4
+@@ 228 1
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@@ 230 1
+<w:t xml:space="preserve">
+</w:t>
+<w:tab/>
+<w:t xml:space="preserve">other</w:t>
+@@ 234 0
+</w:rPr>
+<w:t xml:space="preserve"> tail</w:t>
+@+ 313 4
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 214 14
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+</w:rPr>
+<w:t xml:space="preserve"> </w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@@ 236 1
+<w:t xml:space="preserve">other</w:t>
+@@ 238 0
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve"> tail</w:t>
+</w:r>
+@@ 241 0
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 313 4
+@@ 246 1
+@@ 252 1
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@@ 254 1
+<w:t xml:space="preserve">   </w:t>
+@@ 258 1
+@@ 265 0
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 313 4
+@@ 270 2
+@@ 277 1
+<w:bdr w:val="double" w:sz="24" w:space="0" w:color="FF0000"/>
+@@ 279 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 283 2
+@@ 286 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 291 0
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 313 4
+@@ 296 2
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@@ 299 0
+@+ 156 4
+</w:rPr>
+<w:t xml:space="preserve"> tail</w:t>
+@+ 313 4
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 214 10
+@@ 303 1
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+<w:highlight w:val="yellow"/>
+@@ 305 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 309 2
+@@ 312 1
+<w:t xml:space="preserve"> tail</w:t>
+@@ 317 0
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 313 4
+@@ 322 1
+@@ 324 1
+<w:t xml:space="preserve">two </w:t>
+@@ 328 1
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@@ 330 1
+<w:t xml:space="preserve"> other</w:t>
+@@ 334 0
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+<w:b/>
+@@ 335 1
+@@ 337 1
+<w:t xml:space="preserve">bold</w:t>
+@+ 209 4
+<w:t xml:space="preserve"> tail</w:t>
+@+ 313 4
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 214 14
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+<w:b/>
+</w:rPr>
+<w:t xml:space="preserve">bold</w:t>
+</w:r>
+<w:r>
+<w:rPr>
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+@+ 155 5
+</w:rPr>
+<w:t xml:space="preserve"> tail</w:t>
+@+ 313 4
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+@+ 214 14
+<w:bdr w:val="single" w:sz="24" w:space="0" w:color="FF0000"/>
+</w:rPr>
+<w:t xml:space="preserve"> other</w:t>
+@+ 209 4
+<w:t xml:space="preserve"> tail</w:t>
+@+ 313 4
+@+ 220 4
+<w:t xml:space="preserve">next</w:t>
+--- !office
+look
+page 595.32 841.92
+l 101.18 85.1 150.73 11.04 twoothertail
+l 113.78 = 105.86 = next
+o path 105.38 90.86 105.86 91.34 FF0000
+o path = = = = =
+o path 105.86 = 133.94 = =
+o path 133.94 = 134.42 = =
+o path = = = = =
+o path 105.38 91.34 105.86 102.98 =
+o path 133.94 = 134.42 = =
+o path 105.38 102.98 105.86 103.46 =
+@+ 6 4
+page 595.32 841.92
+l 81.6 = 147.73 = twoothertail
+l 94.82 = 105.86 = next
+o path 105.38 70.8 105.86 71.28 FF0000
+o path = = = = =
+o path 105.86 = 130.94 = =
+o path 130.94 = 131.42 = =
+o path = = = = =
+o path 105.38 71.28 105.86 84.02 =
+o path 130.94 = 131.42 = =
+o path 105.38 84.02 105.86 84.5 =
+@+ 21 4
+page 595.32 841.92
+l 81.24 = 155.77 = twoothertail
+l 93.86 = 105.86 = next
+o path 105.38 70.92 108.38 73.92 FF0000
+o path = = = = =
+o path 108.38 = 136.46 = =
+o path 136.46 = 139.46 = =
+o path = = = = =
+o path 105.38 73.92 108.38 80.52 =
+o path 136.46 = 139.46 = =
+o path 105.38 80.52 108.38 83.54 =
+@+ 36 4
+page 595.32 841.92
+l 84.26 = 152.77 = twoothertail
+l 99.86 = 105.86 = next
+@+ 35 2
+o path 108.38 = 133.46 = =
+o path 133.46 = 136.46 = =
+o path = = = = =
+o path 105.38 73.92 108.38 86.54 =
+o path 133.46 = 136.46 = =
+o path 105.38 86.54 108.38 89.54 =
+@+ 51 4
+page 595.32 841.92
+l 81.24 = 159.61 = twoothertail
+l 93.86 = 105.86 = next
+o path 105.38 70.92 106.34 75.84 FF0000
+o path = = 110.3 71.88 =
+o path 110.3 = 138.38 = =
+o path 142.34 = 143.3 75.84 =
+o path 138.38 = = 71.88 =
+o path 105.38 75.84 106.34 78.6 =
+o path 142.34 = 143.3 = =
+o path 105.38 78.6 106.34 83.54 =
+o path = 82.56 110.3 = =
+o path 110.3 = 138.38 = =
+o path 142.34 78.6 143.3 = =
+o path 138.38 82.56 = = =
+page 595.32 841.92
+l 86.18 = 156.61 = twoothertail
+l 103.82 = 105.86 = next
+@+ 65 2
+o path 110.3 = 135.38 = =
+o path 139.34 = 140.3 75.84 =
+o path 135.38 = = 71.88 =
+o path 105.38 75.84 106.34 88.58 =
+o path 139.34 = 140.3 = =
+o path 105.38 88.58 106.34 93.5 =
+o path = 92.54 110.3 = =
+o path 110.3 = 135.38 = =
+o path 139.34 88.58 140.3 = =
+o path 135.38 92.54 = = =
+page 595.32 841.92
+l 81.24 = 163.69 = twoothertail
+l 93.86 = 105.86 = next
+o path 105.38 70.92 108.38 77.88 FF0000
+o path = = 112.34 73.92 =
+o path 112.34 = 140.42 = =
+o path 144.38 = 147.38 77.88 =
+o path 140.42 = = 73.92 =
+o path 105.38 76.56 108.38 83.54 =
+o path = 80.52 112.34 = =
+o path 112.34 = 140.42 = =
+o path 144.38 76.56 147.38 = =
+o path 140.42 80.52 = = =
+page 595.32 841.92
+l 88.1 = 160.69 = twoothertail
+l 107.78 = 105.86 = next
+o path 105.38 70.8 108.38 77.76 FF0000
+o path = = 112.34 73.8 =
+o path 112.34 = 137.42 = =
+o path 141.38 = 144.38 77.76 =
+o path 137.42 = = 73.8 =
+o path 105.38 77.76 108.38 90.5 =
+o path 141.38 = 144.38 = =
+o path 105.38 90.5 108.38 97.46 =
+o path = 94.46 112.34 = =
+o path 112.34 = 137.42 = =
+o path 141.38 90.5 144.38 = =
+o path 137.42 94.46 = = =
+@+ 32 16
+l 84.26 = 165.01 = twoothertail
+l 99.86 = 105.86 = next
+o path 105.26 70.92 108.26 73.92 FF0000
+o path = = = = =
+o path 108.26 = 145.58 = =
+o path 145.58 = 148.58 = =
+o path = = = = =
+o path 105.26 73.92 108.26 86.54 =
+o path 145.58 = 148.58 = =
+o path 105.26 86.54 108.26 89.54 =
+@+ 139 4
+page 595.32 841.92
+l 84.26 = 158.29 = twoothertail 3,5b
+l 99.86 = 105.86 = next
+o path 105.38 70.56 108.38 73.56 FF0000
+o path = = = = =
+o path 108.38 = 138.86 = =
+o path 138.86 = 141.86 = =
+o path = = = = =
+o path 105.38 73.56 108.38 86.54 =
+o path 138.86 = 141.86 = =
+@+ 57 2
+@+ 155 3
+page 595.32 841.92
+l 81.24 = 133.81 = twotail
+@+ 122 3
+o path 108.38 = 117.5 = =
+o path 117.5 = 120.5 = =
+@+ 127 2
+o path 117.5 = 120.5 = =
+@+ 130 2
+@+ 170 3
+page 595.32 841.92
+l 81.24 = 167.77 = twoothertail
+l 93.86 = 105.86 = next
+o path 105.38 70.92 108.38 79.92 FF0000
+o path = = 114.38 73.92 =
+o path 111.38 76.92 = 79.92 =
+o path = = = = =
+o path 114.38 70.92 142.46 73.92 =
+o path = 76.92 = 79.92 =
+o path 148.46 70.92 151.46 = =
+o path 142.46 = = 73.92 =
+o path = 76.92 145.46 79.92 =
+o path = = = = =
+o path 105.38 74.52 108.38 83.54 =
+o path = 80.52 114.38 = =
+o path 111.38 74.52 = 77.52 =
+o path = = = = =
+o path 114.38 80.52 142.46 83.54 =
+o path = 74.52 = 77.52 =
+o path 148.46 = 151.46 83.54 =
+o path 142.46 80.52 = = =
+o path = 74.52 145.46 77.52 =
+@+ 179 2
+l 81.24 91.22 135.61 = othertail
+l 93.86 85.1 105.86 = next
+o path 85.1 70.92 88.1 73.92 FF0000
+o path = = = = =
+o path 88.1 = 116.3 = =
+o path 116.3 = 119.3 = =
+o path = = = = =
+o path 85.1 73.92 88.1 80.52 =
+o path 116.3 = 119.3 = =
+o path 85.1 80.52 88.1 83.54 =
+@+ 207 4
+@+ 120 3
+o path 108.38 70.92 136.46 = FFFF00
+o path 105.38 = 108.38 73.92 FF0000
+@+ 124 12
+l 92.66 = 198.01 20.04 twootherboldtail 8,4b
+l 110.18 = 105.86 11.04 next
+@+ 153 2
+o path 108.38 = 178.7 = =
+o path 178.7 = 181.7 = =
+o path = = = = =
+o path 105.38 73.56 108.38 96.86 =
+o path 178.7 = 181.7 = =
+o path 105.38 96.86 108.38 99.86 =
+@+ 238 4
+page 595.32 841.92
+l 84.26 = 179.05 = twoboldothertail 3,4b
+@+ 152 3
+o path 108.38 = 159.62 = =
+o path 159.62 = 162.62 = =
+@+ 157 2
+o path 159.62 = 162.62 = =
+@+ 160 2
+@+ 254 3
+page 595.32 841.92
+l 81.24 = 163.81 = twoothertail
+@+ 167 3
+o path 108.38 = 144.38 = =
+o path 144.38 = 147.38 = =
+@+ 226 2
+o path 144.38 = 147.38 = =
+@+ 229 2
+@+ 269 3

@@ -556,10 +556,8 @@ word/liftref	documents=7
 word/ligwidth	documents=1
 word/lnnum	documents=2
 word/lnnum2	documents=9
-word/lnnum2/ln-objects	extra=1 lines=2
 word/lnnum3	documents=18
 word/looks	documents=7
-word/looks/table	rules=1.21
 word/marborder	documents=17
 word/markers	documents=18
 word/metrics	documents=72 in-part=52
@@ -624,7 +622,6 @@ word/splitvalign	documents=4
 word/styledup	documents=6
 word/supmark	documents=8
 word/supraise	documents=11 in-part=5
-word/supraise/sr-courier-new	extra=2 lines=2
 word/symnotdef	documents=1 in-part=1
 word/symnotdef/sn-arial	lost=36
 word/synthbold	documents=2 in-part=2
@@ -639,7 +636,6 @@ word/tbinset	documents=7
 word/tblbdmin	documents=3
 word/tblbdrs	documents=30
 word/tblbdrs/gaps-other	boxes=21.49 lost=427.98
-word/tblbdrs/run-border	rules=8.56
 word/tblfloat	documents=18
 word/tblfoot	documents=3
 word/tblhdr2	documents=2
@@ -667,7 +663,6 @@ word/tdsweep/tds-cal11	leaders=2
 word/tdsweep2	documents=4
 word/tdsweep3	documents=4
 word/textrules	documents=46
-word/textrules/tr-bdr-wrap	rules=2.07
 word/tightempty	documents=17
 word/tocdots	documents=25 in-part=6
 word/tocdots/tocdots-font-Calibri	leaders=1
@@ -699,9 +694,6 @@ word/vmlpath	documents=13
 word/vmlpath/vp-type-missing	boxes=2.6 fills=6 lost=3.99 paint=2
 word/vmorder	documents=6
 word/vmpages	documents=8
-word/vmpages/vmf-float-fill	extra=2 lines=1
-word/vmpages/vmf-float-long	extra=2 lines=1
-word/vmpages/vmf-nest-double	rules=50.36
 word/vmshd	documents=4
 word/vmsplit	documents=4
 word/w7c-keeptall	documents=64

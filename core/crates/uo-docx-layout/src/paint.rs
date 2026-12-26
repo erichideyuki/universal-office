@@ -345,9 +345,11 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
     let word_rules = env.settings().word;
     let (emph, rules) = (word_rules.emphasis_marks, word_rules.text);
     // backgrounds: run shading and highlight (behind the text)
+    let mut room = crate::lines::BorderRoom::default();
     for pg in &all {
         let g = glyph(pg)?;
         let st = style(&g)?;
+        let edge = if rules && p.run_borders { room.of(p, &g) } else { 0.0 };
         // `st.highlight ?? st.shading`, then `!fill`
         let Some(fill) = st.highlight.as_deref().or(st.shading.as_deref()) else { continue };
         if fill.is_empty() || pg.w <= 0.0 || g.kind == GlyphKind::Lb || g.kind == GlyphKind::Pb {
@@ -355,7 +357,7 @@ pub fn paint_line_in<E: PaintEnv + ?Sized>(
         }
         let m = env.face_metrics(g.face)?;
         // (Word: the highlight of characters in a box goes up to its outer edge)
-        let more = if rules && st.highlight.is_some() { crate::lines::run_border(st).map_or(0.0, crate::lines::border_edge) } else { 0.0 };
+        let more = if st.highlight.is_some() { edge } else { 0.0 };
         let asc = m.ascent * st.size_pt * 20.0 + more;
         let desc = m.descent * st.size_pt * 20.0 + more;
         let fill = env.intern(&fill.encode_utf16().collect::<Vec<u16>>())?;
@@ -596,8 +598,8 @@ fn dutch_line_start(p: &PreparedPara, start: u32, cp: u32) -> u32 {
     if inside && dutch { u32::from(plain) } else { cp }
 }
 
-/// The borders around characters (`w:bdr`) of a line, from the top of the font to its foot plus `w:space`; in a line of an
-/// exact height, as high as the line.
+/// The borders around characters (`w:bdr`) of a line, from the top of the font to its foot plus `w:space`, by the heights
+/// Windows gives the font; in a line of an exact height, as high as the line.
 fn paint_run_boxes(cx: &mut Cx<'_, '_>, p: &PreparedPara, line: &Line, out: &mut PassItems, frame_x: f64, base_y: f64) -> LResult<()> {
     if cx.opts.ts_table_borders || !p.run_borders {
         return Ok(());
@@ -605,17 +607,28 @@ fn paint_run_boxes(cx: &mut Cx<'_, '_>, p: &PreparedPara, line: &Line, out: &mut
     for b in crate::lines::run_boxes(p, &line.placed) {
         let (mut asc, mut desc) = (0.0, 0.0);
         let (mut x0, mut x1) = (f64::INFINITY, f64::NEG_INFINITY);
+        let mut room = crate::lines::BorderRoom::default();
         for q in line.placed.get(b.first..=b.last).unwrap_or(&[]) {
             let g = crate::lines::glyph_of(p, q.g).ok_or(LayoutError::Internal("paint: placed glyph"))?;
-            (asc, desc) = (jm::max(asc, g.asc), jm::max(desc, g.desc));
+            let e = room.of(p, &g);
+            let (mut up, mut down) = (g.asc + e, g.desc + e);
+            if g.kind != GlyphKind::Obj {
+                let size = TextAlign::size(p, &g);
+                let (a, d) = PaintEnv::device_heights(cx, g.face, size)?;
+                let m = face_metrics_of(cx, g.face)?;
+                let gap = jm::round((m.ascent - m.bare_ascent) * size * 600.0 / 72.0);
+                up += (a + gap) * 2.4 - m.ascent * size * 20.0;
+                down += d * 2.4 - m.descent * size * 20.0;
+            }
+            (asc, desc) = (jm::max(asc, up), jm::max(desc, down));
             (x0, x1) = (jm::min(x0, q.x), jm::max(x1, q.x + q.w));
         }
-        let (mut top, mut foot) = (base_y - asc - b.edge, base_y + desc + b.edge);
+        let (mut top, mut foot) = (base_y - asc, base_y + desc);
         if p.line_rule == crate::para::LineRule::Exact {
             (top, foot) = (base_y - line.baseline, base_y - line.baseline + line.height);
         }
         let side = Some(b.border);
-        frame(cx, out, [side, side, side, side], [frame_x + x0 - b.edge, top, frame_x + x1 + b.edge, foot])?;
+        frame_at(cx, out, [side, side, side, side], [frame_x + x0 - b.side, top, frame_x + x1 + b.side, foot], [1.0; 4])?;
     }
     Ok(())
 }
@@ -1502,7 +1515,7 @@ pub fn paint_para_box(
         paint_border(cx, out, Some(bt), x0, yb, x1, yb, None)?;
     }
     if !ts && !uo_jsnum::conv::truthy(sh_t) && !uo_jsnum::conv::truthy(sh_b) && !uo_jsnum::conv::truthy(sh_r) {
-        return frame_at(cx, out, [top_b, bl, bot_b, br], [out_l, top, out_r, bottom], 1.0);
+        return frame_at(cx, out, [top_b, bl, bot_b, br], [out_l, top, out_r, bottom], [1.0; 4]);
     }
     if ends.top {
         let y = top + sh_t + border_width(top_b) / 2.0;
@@ -1538,12 +1551,12 @@ pub fn paint_para_box(
 /// mitred: line `i` from the outside of one side meets line `i` of the next; where the two are not alike, the horizontal
 /// border has the corner.
 pub(crate) fn frame(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec>; 4], outer: [f64; 4]) -> LResult<()> {
-    frame_at(cx, out, sides, outer, 0.5)
+    frame_at(cx, out, sides, outer, [0.5; 4])
 }
 
 /// [`frame`]: `inward` = where a border is in the room it takes, which is up to 0.3 pt wider than what is painted: 0.5 in its
-/// middle, 1 at its inner side (the borders of a paragraph; corpus bdrw).
-fn frame_at(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec>; 4], outer: [f64; 4], inward: f64) -> LResult<()> {
+/// middle, 1 at its inner side (the borders of a paragraph; corpus bdrw); of each side.
+fn frame_at(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec>; 4], outer: [f64; 4], inward: [f64; 4]) -> LResult<()> {
     let sides = sides.map(border_on);
     let bands = sides.map(|b| b.map(ink_bands));
     let widths = sides.map(border_width);
@@ -1553,7 +1566,7 @@ fn frame_at(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec
         let near = side < 2;
         let k = if near { i } else { b.len().checked_sub(1 + i)? };
         let x = b.get(k)?;
-        let slack = (widths.get(side).copied()? - total) * inward;
+        let slack = (widths.get(side).copied()? - total) * inward.get(side).copied()?;
         Some(if near { (slack + x.off, slack + x.off + x.t) } else { (slack + total - x.off - x.t, slack + total - x.off) })
     };
     let alike = |a: usize, b: usize| match (bands.get(a).and_then(Option::as_ref), bands.get(b).and_then(Option::as_ref)) {
@@ -1591,7 +1604,12 @@ fn frame_at(cx: &mut Cx<'_, '_>, out: &mut PassItems, sides: [Option<&BorderSpec
         for i in 0..lines.len() {
             let Some((near, far)) = line(side, i) else { continue };
             let ink = lines.get(if side < 2 { i } else { lines.len() - 1 - i }).map_or(BandInk::Ink, |l| l.ink);
-            let (a, z) = (end(before, i), end(after, i));
+            let (mut a, mut z) = (end(before, i), end(after, i));
+            // (an inner line of a box lower than its borders: the corners of the two level lines, which have crossed)
+            let (thick, long) = (far - near, y1 - y0 - a - z);
+            if !level && long < thick {
+                (a, z) = (a + long - thick, z + long - thick);
+            }
             let at = match side {
                 0 => [x0 + a, y0 + near, x1 - z, y0 + far],
                 1 => [x0 + near, y0 + a, x0 + far, y1 - z],

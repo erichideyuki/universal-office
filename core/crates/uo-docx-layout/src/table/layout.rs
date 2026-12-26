@@ -1717,8 +1717,9 @@ pub fn layout_table(
             }
         }
         row_heights.push(band_top + h + band_bottom);
-        let can_split =
-            !(trp.cant_split == Some(true)) && row.tr_pr.as_ref().and_then(|t| t.tr_height.as_ref()).is_none_or(|h| &*h.h_rule != "exact");
+        // (mode 15: a floating table goes on between the lines of any row, `vmpages/vmf-mid3-15`)
+        let cant_split = trp.cant_split == Some(true) && (tbl.ts_borders || legacy || !floating);
+        let can_split = !cant_split && row.tr_pr.as_ref().and_then(|t| t.tr_height.as_ref()).is_none_or(|h| &*h.h_rule != "exact");
         // a split row: the border closing the upper part (the heaviest of the boundary) sits below
         // the text and must fit on the page too (oracle rowsplit)
         let mut brk_w: f64 = 0.0;
@@ -1765,7 +1766,7 @@ pub fn layout_table(
             th,
             max_mar,
             can_split,
-            cant_split: trp.cant_split == Some(true),
+            cant_split,
             header: trp.tbl_header == Some(true),
             row_keep_next,
             content_h,

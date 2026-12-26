@@ -641,7 +641,7 @@ pub(crate) fn para_content_widths(p: &PreparedPara, default_tab: f64) -> MinMax 
         if boxed {
             let b = p.styles.get(g.style.0 as usize).and_then(crate::lines::run_border);
             if b != border {
-                let edges = [border, b].into_iter().flatten().fold(0.0, |a, b| a + crate::lines::border_edge(b));
+                let edges = [border, b].into_iter().flatten().fold(0.0, |a, b| a + crate::lines::border_side(b));
                 (x, seg, border) = (x + edges, seg + edges, b);
             }
         }

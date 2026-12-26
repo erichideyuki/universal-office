@@ -1,5 +1,6 @@
 //! The lines of text of our pages, read from the display list the way `tools/conformance/word-extract.py` reads them from
-//! Word's PDF, and the comparison of the two.
+//! Word's PDF, and the comparison of the two. What neither cuts into lines in the same way is compared where it is
+//! ([`SideBySide`]).
 
 use uo_docx_layout::Layout;
 use uo_fonts::outline::OutlineCmd;
@@ -21,6 +22,8 @@ pub struct Line {
     pub text: String,
     /// the origin of each character of `text`
     pub xs: Vec<f64>,
+    /// the baseline of each one
+    pub ys: Vec<f64>,
     /// the size of each one (of Word's only the largest of a line is known, `size`)
     pub sizes: Vec<f64>,
     /// the look of each one; none when Word's record does not have them
@@ -217,6 +220,7 @@ fn page(layout: &Layout, page: &uo_render::Page, split: bool, margins: usize) ->
             match out.lines.last_mut() {
                 Some(l) if open && l.margin == margin && (y - l.y).abs() <= tol && (ligature || x >= l.x1 - tol * 2.0) => {
                     l.xs.extend(ch.chars().map(|_| x));
+                    l.ys.extend(ch.chars().map(|_| y));
                     l.sizes.extend(ch.chars().map(|_| seen));
                     l.looks.extend(ch.chars().map(|_| look));
                     l.text.push_str(&ch);
@@ -232,8 +236,8 @@ fn page(layout: &Layout, page: &uo_render::Page, split: bool, margins: usize) ->
                 }
                 _ => {
                     let n = ch.chars().count();
-                    let (xs, sizes, looks) = (vec![x; n], vec![seen; n], vec![look; n]);
-                    out.lines.push(Line { y, x0: x, x1: right, size: seen, text: ch, xs, sizes, looks, margin, hidden });
+                    let (xs, ys, sizes, looks) = (vec![x; n], vec![y; n], vec![seen; n], vec![look; n]);
+                    out.lines.push(Line { y, x0: x, x1: right, size: seen, text: ch, xs, ys, sizes, looks, margin, hidden });
                     inks.push(vec![end; n]);
                     last_cp.push(cp);
                     open = true;
@@ -249,6 +253,7 @@ fn page(layout: &Layout, page: &uo_render::Page, split: bool, margins: usize) ->
         if last_cp[k] == 0x2d && l.text.ends_with('-') && after_letter && next {
             l.text.pop();
             l.xs.pop();
+            l.ys.pop();
             l.sizes.pop();
             l.looks.pop();
             inks[k].pop();
@@ -299,6 +304,7 @@ pub fn words(pages: Vec<office::Page>) -> Vec<Page> {
         text: l.text.replace('⚫', "•"),
         looks: l.looks,
         xs: Vec::new(),
+        ys: Vec::new(),
         sizes: Vec::new(),
         margin: false,
         hidden: false,
@@ -435,6 +441,79 @@ fn flat(pages: &[Page]) -> Vec<Flat<'_>> {
     pages.iter().enumerate().flat_map(|(i, p)| p.lines.iter().map(move |l| Flat(i, l, collapse(&l.text)))).collect()
 }
 
+/// Lines of the two sides that are the same text at the same height, cut in other places. A line of the extraction is what
+/// the PDF writes one after the other, so the text beside a table goes on a line of the table when Word writes it next, and
+/// a line number, or a superscript as high as the limit of the extraction, does not.
+struct SideBySide {
+    word: Vec<usize>,
+    ours: Vec<usize>,
+}
+
+/// The groups of the lines without a partner ([`SideBySide`]), each from left to right.
+fn side_by_side(w: &[Flat<'_>], used_w: &[bool], o: &[Flat<'_>], used_o: &[bool]) -> Vec<SideBySide> {
+    let free = |f: &[Flat<'_>], used: &[bool]| (0..f.len()).filter(|&k| !used[k]).collect::<Vec<_>>();
+    let (free_w, mut free_o) = (free(w, used_w), free(o, used_o));
+    let mut taken = vec![false; w.len()];
+    let mut out = Vec::new();
+    // the tolerance of the extraction for the characters of one line, and a little: what is at it is on one side of it in
+    // Word's and on the other in ours
+    let near = |a: &Flat<'_>, b: &Flat<'_>| a.0 == b.0 && (a.1.y - b.1.y).abs() <= jm::max(1.0, 0.3 * jm::max(a.1.size, b.1.size)) + 0.5;
+    for &a in &free_w {
+        if taken[a] {
+            continue;
+        }
+        let mut g = SideBySide { word: vec![a], ours: Vec::new() };
+        let text = |f: &[Flat<'_>], of: &[usize]| of.iter().map(|&k| f[k].1.text.as_str()).collect::<String>();
+        // the lines at the height of one of the group, until the two sides say the same or there are no more
+        loop {
+            let size = (g.word.len(), g.ours.len());
+            let more = free_o.iter().copied().filter(|&b| !g.ours.contains(&b) && g.word.iter().any(|&k| near(&w[k], &o[b])));
+            let more: Vec<usize> = more.collect();
+            g.ours.extend(more);
+            g.ours.sort_by(|&a, &b| o[a].1.x0.total_cmp(&o[b].1.x0));
+            if text(w, &g.word) == text(o, &g.ours) {
+                g.word.iter().for_each(|&k| taken[k] = true);
+                free_o.retain(|k| !g.ours.contains(k));
+                out.push(g);
+                break;
+            }
+            let more = free_w.iter().copied().filter(|b| !taken[*b] && !g.word.contains(b));
+            let more: Vec<usize> = more.filter(|&b| g.ours.iter().any(|&k| near(&w[b], &o[k]))).collect();
+            g.word.extend(more);
+            g.word.sort_by(|&a, &b| w[a].1.x0.total_cmp(&w[b].1.x0));
+            if size == (g.word.len(), g.ours.len()) {
+                break;
+            }
+        }
+    }
+    out
+}
+
+/// Compares such lines: where each of Word's starts, the end of the last one, the largest size and the looks.
+fn compare_joined(g: &SideBySide, w: &[Flat<'_>], o: &[Flat<'_>], d: &mut Diff) -> Option<String> {
+    // (a letter with its accent is one character of the text and may be two of the places)
+    let ours: Vec<(f64, f64)> = g.ours.iter().flat_map(|&k| o[k].1.xs.iter().copied().zip(o[k].1.ys.iter().copied())).collect();
+    let (mut at, mut note) = (0, None);
+    for &k in &g.word {
+        let l = w[k].1;
+        if let Some(&(x, y)) = ours.get(at) {
+            let (dy, dx) = (r2((l.y - y).abs()), r2((l.x0 - x).abs()));
+            d.dy.take(dy, super::DY);
+            d.dx.take(dx, super::DX);
+            if note.is_none() && (dy > super::DY || dx > super::DX) {
+                note = Some(format!("\"{}\" p{} y {y:.2} x {x:.2} (Word y {:.2} x {:.2})", l.text, w[k].0 + 1, l.y, l.x0));
+            }
+        }
+        at += l.text.chars().count();
+    }
+    let most = |f: &[Flat<'_>], of: &[usize], v: fn(&Line) -> f64| of.iter().map(|&k| v(f[k].1)).fold(0.0, jm::max);
+    d.size.take(r2((most(w, &g.word, |l| l.size) - most(o, &g.ours, |l| l.size)).abs()), super::SIZE);
+    d.end.take(r2((most(w, &g.word, |l| l.x1) - most(o, &g.ours, |l| l.x1)).abs()), super::END);
+    let looks = |f: &[Flat<'_>], of: &[usize]| of.iter().flat_map(|&k| f[k].1.looks.iter().copied()).collect::<Vec<_>>();
+    d.looks(&looks(w, &g.word), &looks(o, &g.ours), "", w[g.word[0]].0);
+    note
+}
+
 /// Compares the lines of text.
 pub fn compare(word: &[Page], ours: &[Page]) -> Diff {
     let (w, o) = (flat(word), flat(ours));
@@ -462,11 +541,20 @@ pub fn compare(word: &[Page], ours: &[Page]) -> Diff {
             found.push((a, b));
         }
     }
+    let mut d = Diff::default();
+    let mut joined = None;
+    for group in side_by_side(&w, &used_w, &o, &used_o) {
+        let note = compare_joined(&group, &w, &o, &mut d);
+        joined = joined.or(note);
+        group.word.iter().for_each(|&a| used_w[a] = true);
+        group.ours.iter().for_each(|&b| used_o[b] = true);
+    }
     // what the clip hides is on neither page
     for (u, l) in used_o.iter_mut().zip(&o) {
         *u |= l.1.hidden;
     }
-    let mut d = Diff { missing: used_w.iter().filter(|u| !**u).count(), extra: used_o.iter().filter(|u| !**u).count(), ..Diff::default() };
+    d.missing = used_w.iter().filter(|u| !**u).count();
+    d.extra = used_o.iter().filter(|u| !**u).count();
     let at = |f: &Flat<'_>| format!("p{} y {:.2} x {:.2}", f.0 + 1, f.1.y, f.1.x0);
     let (mut first, mut end) = (None, None);
     for &(a, b) in &found {
@@ -494,7 +582,7 @@ pub fn compare(word: &[Page], ours: &[Page]) -> Diff {
     }
     let missing = used_w.iter().position(|u| !u).map(|k| format!("Word's \"{}\" {}", w[k].2, at(&w[k])));
     let extra = used_o.iter().position(|u| !u).map(|k| format!("our \"{}\" {}", o[k].2, at(&o[k])));
-    d.note = missing.or(extra).or(first).or(end).or(d.note);
+    d.note = missing.or(extra).or(joined).or(first).or(end).or(d.note);
     d
 }
 
@@ -690,6 +778,7 @@ mod tests {
             size: 10.0,
             text: text.into(),
             xs: (0..text.len()).map(|k| x0 + 5.0 * k as f64).collect(),
+            ys: vec![y; text.len()],
             sizes: vec![10.0; text.len()],
             looks: vec![Look::default(); text.len()],
             margin: false,
@@ -713,6 +802,24 @@ mod tests {
         let mut two = page(&[(10.0, 5.0, "a"), (20.0, 5.0, "b")]);
         two.extend(page(&[(30.0, 5.0, "c.....1")]));
         assert_eq!(of(&two), (0, 0, 1, 0, 0.0, 0.0));
+    }
+
+    #[test]
+    fn text_side_by_side_is_the_same_however_it_is_cut() {
+        let word = page(&[(10.0, 5.0, "abc"), (30.0, 5.0, "d")]);
+        let of = |ours: &[Page]| {
+            let d = compare(&word, ours);
+            (d.missing, d.extra, d.dy.max, d.dx.max)
+        };
+        assert_eq!(of(&page(&[(10.0, 15.0, "c"), (10.0, 5.0, "ab"), (30.0, 5.0, "d")])), (0, 0, 0.0, 0.0));
+        // Word's line starts elsewhere; not at the height of a line; other text
+        assert_eq!(of(&page(&[(10.0, 15.0, "c"), (11.0, 7.0, "ab"), (30.0, 5.0, "d")])), (0, 0, 1.0, 2.0));
+        assert_eq!(of(&page(&[(18.0, 15.0, "c"), (10.0, 5.0, "ab"), (30.0, 5.0, "d")])), (1, 2, 0.0, 0.0));
+        assert_eq!(of(&page(&[(10.0, 15.0, "x"), (10.0, 5.0, "ab"), (30.0, 5.0, "d")])), (1, 2, 0.0, 0.0));
+        // Word's lines are the pieces: each has its place
+        let whole = page(&[(10.0, 5.0, "abc"), (30.0, 5.0, "d")]);
+        let d = compare(&page(&[(10.0, 5.0, "a"), (11.0, 10.0, "bc"), (30.0, 5.0, "d")]), &whole);
+        assert_eq!((d.missing, d.extra, d.dy.max, d.dx.max), (0, 0, 1.0, 0.0));
     }
 
     #[test]

@@ -501,7 +501,6 @@ o path = 146.78 228.76 159.38 7F7FFF
 o path = 159.38 209.92 172.1 404040
 
 === table
-@ why Word: its PDF has a line of 0.12 pt of a cell's shading under the border above it, not seen on the page
 --- [Content_Types].xml = @[Content_Types].xml-15
 --- _rels/.rels = @.rels-2
 --- word/_rels/document.xml.rels = @document.xml.rels-12
