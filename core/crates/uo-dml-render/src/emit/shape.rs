@@ -741,7 +741,7 @@ impl ArrowLine {
             "arrow" => self.open_tip(size).0,
             "stealth" => len * STEALTH,
             // (the line ends in the triangle, so the two are one shape)
-            _ => len * 0.9,
+            _ => len * 5.0 / 6.0,
         }
     }
 
@@ -1118,6 +1118,24 @@ fn shorten(pts: &mut Vec<[f64; 2]>, by: f64) -> (f64, f64) {
     if l > 0.0 { ((tip[0] - from[0]) / l, (tip[1] - from[1]) / l) } else { (1.0, 0.0) }
 }
 
+/// A dash with a square cap is as long as without one: only where the line itself begins and ends does it go half of the width
+/// further (`slides/draw/arrow-caps`). `free`: whether there is no head at the start and at the end.
+fn square_ends(dashes: &mut [Line], whole: &[Line], lw: f64, free: [bool; 2]) {
+    let [Line { pts, closed: false }] = whole else { return };
+    let near = |a: Option<&[f64; 2]>, b: Option<&[f64; 2]>| a.zip(b).is_some_and(|(a, b)| math::hypot(a[0] - b[0], a[1] - b[1]) < 1e-3);
+    let past = |end: [f64; 2], next: [f64; 2]| {
+        let k = lw / 2.0 / math::max(1e-9, math::hypot(end[0] - next[0], end[1] - next[1]));
+        [end[0] + (end[0] - next[0]) * k, end[1] + (end[1] - next[1]) * k]
+    };
+    if let Some(l) = dashes.first_mut().filter(|l| free[0] && l.pts.len() > 1 && near(l.pts.first(), pts.first())) {
+        l.pts[0] = past(l.pts[0], l.pts[1]);
+    }
+    if let Some(l) = dashes.last_mut().filter(|l| free[1] && l.pts.len() > 1 && near(l.pts.last(), pts.last())) {
+        let n = l.pts.len();
+        l.pts[n - 1] = past(l.pts[n - 1], l.pts[n - 2]);
+    }
+}
+
 /// The line `pts` with its arrowheads (type and size at the start and at the end) as one path.
 fn arrow_line(
     mut pts: Vec<[f64; 2]>,
@@ -1144,8 +1162,12 @@ fn arrow_line(
         outline(&mut out, &pts, lw, join);
     } else {
         let whole = vec![Line { pts, closed: false }];
-        let lines = dash.and_then(|d| dashed(&whole, d)).unwrap_or(whole);
-        out.extend(line_area(&lines, stripes.unwrap_or(&[(0.0, 1.0)]), lw, (cap.filter(|_| dash.is_some()), join)));
+        let mut lines = dash.and_then(|d| dashed(&whole, d));
+        if let (Some(l), Some("sq")) = (&mut lines, cap) {
+            square_ends(l, &whole, lw, ends.map(|e| e.is_none()));
+        }
+        let lines = lines.unwrap_or(whole);
+        out.extend(line_area(&lines, stripes.unwrap_or(&[(0.0, 1.0)]), lw, (cap.filter(|c| dash.is_some() && *c != "sq"), join)));
     }
     out.extend(heads);
     out
@@ -1882,7 +1904,8 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
             (None, Some(d)) if !d.is_empty() => dash_pattern(d, lw, cx.env.rules.ts_presets),
             _ => Vec::new(),
         };
-        if cap.is_some() {
+        // (a square cap adds nothing to a dash: PowerPoint writes it with flat ends)
+        if cap == Some("rnd") || (cap.is_some() && cx.env.rules.ts_presets) {
             // the caps are part of the dashes
             for (i, v) in dash.iter_mut().enumerate() {
                 *v = math::max(0.0, *v + if i % 2 == 0 { -lw } else { lw });
@@ -1891,6 +1914,9 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         let dash = (!dash.is_empty()).then_some(dash);
         if let Some(d) = &dash {
             cx.line_dash(d);
+            if cap == Some("sq") && !cx.env.rules.ts_presets {
+                cx.push(SItem::LineCap(Cap::Butt));
+            }
         }
         let head = extras.and_then(|e| e.head_arrow.as_deref()).filter(|a| !a.is_empty());
         let tail = extras.and_then(|e| e.tail_arrow.as_deref()).filter(|a| !a.is_empty());
@@ -1920,10 +1946,17 @@ fn paint_plain_body(cx: &mut Cx<'_>, sh: &Shape, x: f64, y: f64, w: f64, h: f64,
         let area = (line_fill.is_some() || stripes.is_some()).then(|| {
             let (ops, _) = shape_ops(&mut cx.last_preset, sh, x, y, w, h, Some(Mode::Stroke), ts);
             let lines = lines_of(&ops);
+            let square = cap == Some("sq") && dash.is_some();
             let lines = match &dash {
-                Some(d) => dashed(&lines, d),
+                Some(d) => dashed(&lines, d).map(|mut l| {
+                    if square {
+                        square_ends(&mut l, &lines, lw, [true; 2]);
+                    }
+                    l
+                }),
                 None => Some(lines),
             };
+            let cap = cap.filter(|_| !square);
             lines.map(|l| line_area(&l, stripes.unwrap_or(&[(0.0, 1.0)]), lw, (cap, join))).filter(|a| !a.is_empty())
         });
         if let Some(area) = area.flatten() {

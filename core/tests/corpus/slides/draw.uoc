@@ -19777,3 +19777,842 @@ f 880 = 960 540 =
 n 1 LiberationSans
 t 67.01 37.2 94.62 24.02 000000 1 Texto
 t = 317.23 374.65 = = 1 =
+
+=== arrow-caps
+@ ext pptx
+--- [Content_Types].xml = @[Content_Types].xml-10
+--- _rels/.rels = @.rels-4
+--- ppt/presentation.xml = @presentation.xml-2
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-3
+--- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
+--- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
+--- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
+--- ppt/slideLayouts/slideLayout3.xml = @slideLayout3.xml-1
+--- ppt/slideLayouts/slideLayout4.xml = @slideLayout4.xml-1
+--- ppt/slideLayouts/slideLayout5.xml = @slideLayout5.xml-1
+--- ppt/slideLayouts/slideLayout6.xml = @slideLayout6.xml-1
+--- ppt/slideLayouts/slideLayout7.xml = @slideLayout7.xml-1
+--- ppt/slideLayouts/slideLayout8.xml = @slideLayout8.xml-1
+--- ppt/slideLayouts/slideLayout9.xml = @slideLayout9.xml-1
+--- ppt/slideLayouts/slideLayout10.xml = @slideLayout10.xml-1
+--- ppt/slideLayouts/slideLayout11.xml = @slideLayout11.xml-1
+--- ppt/slideMasters/_rels/slideMaster1.xml.rels = @slideMaster1.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout1.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout2.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout3.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout4.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout5.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout6.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout7.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout8.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
+--- ppt/theme/theme1.xml = @theme1.xml-1
+--- ppt/presProps.xml = @presProps.xml-1
+--- ppt/viewProps.xml = @viewProps.xml-1
+--- ppt/tableStyles.xml = color-channels
+--- docProps/core.xml = @core.xml-1
+--- ppt/slides/slide1.xml < arrow-lines
+@@ 10 8
+<p:grpSpPr/>
+@@ 25 3
+<a:xfrm>
+<a:off x="254000" y="254000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 30 2
+<a:avLst/>
+@@ 34 1
+<a:ln w="76200" cap="sq">
+@@ 36 1
+<a:srgbClr val="000000"/>
+@@ 38 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 50 3
+<a:xfrm>
+<a:off x="4191000" y="254000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 55 2
+<a:avLst/>
+@@ 59 1
+<a:ln w="76200" cap="sq">
+@@ 61 1
+<a:srgbClr val="000000"/>
+@@ 63 2
+@+ 923 2
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 75 3
+<a:xfrm>
+<a:off x="8128000" y="254000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 80 2
+<a:avLst/>
+@@ 84 1
+<a:ln w="76200" cap="sq">
+@@ 86 1
+<a:srgbClr val="000000"/>
+@@ 88 2
+<a:prstDash val="lgDashDot"/>
+<a:round/>
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 100 3
+<a:xfrm>
+<a:off x="254000" y="762000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 105 2
+<a:avLst/>
+@@ 109 1
+<a:ln w="76200" cap="rnd">
+@@ 111 1
+<a:srgbClr val="000000"/>
+@@ 113 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 125 3
+<a:xfrm>
+<a:off x="4191000" y="762000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 130 2
+<a:avLst/>
+@@ 134 1
+<a:ln w="76200" cap="rnd">
+@@ 136 1
+<a:srgbClr val="000000"/>
+@@ 138 2
+@+ 923 2
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 150 3
+<a:xfrm>
+<a:off x="8128000" y="762000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 154 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 159 1
+<a:ln w="76200" cap="rnd">
+@@ 163 2
+<a:prstDash val="lgDashDot"/>
+<a:round/>
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 175 3
+<a:xfrm>
+<a:off x="254000" y="1270000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 179 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 184 1
+<a:ln w="76200" cap="flat">
+@@ 188 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 200 3
+<a:xfrm>
+<a:off x="4191000" y="1270000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 204 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 209 1
+<a:ln w="76200" cap="flat">
+@@ 213 3
+@+ 923 2
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 226 3
+<a:xfrm>
+<a:off x="8128000" y="1270000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 231 2
+<a:avLst/>
+@@ 235 1
+<a:ln w="76200" cap="flat">
+@@ 239 1
+<a:prstDash val="lgDashDot"/>
+@@ 241 2
+<a:headEnd type="none"/>
+<a:tailEnd type="triangle"/>
+@@ 253 3
+<a:xfrm>
+<a:off x="254000" y="1778000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 258 2
+<a:avLst/>
+@@ 262 1
+<a:ln w="76200" cap="sq">
+@@ 264 1
+<a:srgbClr val="000000"/>
+@@ 266 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 278 3
+<a:xfrm>
+<a:off x="4191000" y="1778000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 283 2
+<a:avLst/>
+@@ 287 1
+<a:ln w="76200" cap="sq">
+@@ 289 1
+<a:srgbClr val="000000"/>
+@@ 291 2
+@+ 923 2
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 303 3
+<a:xfrm>
+<a:off x="8128000" y="1778000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 308 2
+<a:avLst/>
+@@ 312 1
+<a:ln w="76200" cap="sq">
+@@ 314 1
+<a:srgbClr val="000000"/>
+@@ 316 2
+<a:prstDash val="lgDashDot"/>
+<a:round/>
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 328 3
+<a:xfrm>
+<a:off x="254000" y="2286000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 333 2
+<a:avLst/>
+@@ 337 1
+<a:ln w="76200" cap="rnd">
+@@ 339 1
+<a:srgbClr val="000000"/>
+@@ 341 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 353 3
+<a:xfrm>
+<a:off x="4191000" y="2286000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 358 2
+<a:avLst/>
+@@ 362 1
+<a:ln w="76200" cap="rnd">
+@@ 364 1
+<a:srgbClr val="000000"/>
+@@ 366 2
+@+ 923 2
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 378 3
+<a:xfrm>
+<a:off x="8128000" y="2286000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 382 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 387 1
+<a:ln w="76200" cap="rnd">
+@@ 391 2
+<a:prstDash val="lgDashDot"/>
+<a:round/>
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 403 3
+<a:xfrm>
+<a:off x="254000" y="2794000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 407 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 412 1
+<a:ln w="76200" cap="flat">
+@@ 416 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 428 3
+<a:xfrm>
+<a:off x="4191000" y="2794000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 432 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 437 1
+<a:ln w="76200" cap="flat">
+@@ 441 3
+@+ 923 2
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 454 3
+<a:xfrm>
+<a:off x="8128000" y="2794000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 459 2
+<a:avLst/>
+@@ 463 1
+<a:ln w="76200" cap="flat">
+@@ 467 1
+<a:prstDash val="lgDashDot"/>
+@@ 469 2
+<a:headEnd type="arrow"/>
+<a:tailEnd type="triangle"/>
+@@ 481 3
+<a:xfrm>
+<a:off x="254000" y="3302000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 486 2
+<a:avLst/>
+@@ 490 1
+<a:ln w="76200" cap="sq">
+@@ 492 1
+<a:srgbClr val="000000"/>
+@@ 494 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 506 3
+<a:xfrm>
+<a:off x="4191000" y="3302000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 511 2
+<a:avLst/>
+@@ 515 1
+<a:ln w="76200" cap="sq">
+@@ 517 1
+<a:srgbClr val="000000"/>
+@@ 519 2
+@+ 923 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 531 3
+<a:xfrm>
+<a:off x="8128000" y="3302000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 536 2
+<a:avLst/>
+@@ 540 1
+<a:ln w="76200" cap="sq">
+@@ 542 1
+<a:srgbClr val="000000"/>
+@@ 544 2
+<a:prstDash val="lgDashDot"/>
+<a:round/>
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 556 3
+<a:xfrm>
+<a:off x="254000" y="3810000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 561 2
+<a:avLst/>
+@@ 565 1
+<a:ln w="76200" cap="rnd">
+@@ 567 1
+<a:srgbClr val="000000"/>
+@@ 569 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 581 3
+<a:xfrm>
+<a:off x="4191000" y="3810000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 586 2
+<a:avLst/>
+@@ 590 1
+<a:ln w="76200" cap="rnd">
+@@ 592 1
+<a:srgbClr val="000000"/>
+@@ 594 2
+@+ 923 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 606 3
+<a:xfrm>
+<a:off x="8128000" y="3810000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 610 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 615 1
+<a:ln w="76200" cap="rnd">
+@@ 619 2
+<a:prstDash val="lgDashDot"/>
+<a:round/>
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 631 3
+<a:xfrm>
+<a:off x="254000" y="4318000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 635 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 640 1
+<a:ln w="76200" cap="flat">
+@@ 644 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 656 3
+<a:xfrm>
+<a:off x="4191000" y="4318000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 660 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 665 1
+<a:ln w="76200" cap="flat">
+@@ 669 3
+@+ 923 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 682 3
+<a:xfrm>
+<a:off x="8128000" y="4318000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 687 2
+<a:avLst/>
+@@ 691 1
+<a:ln w="76200" cap="flat">
+@@ 695 1
+<a:prstDash val="lgDashDot"/>
+@@ 697 2
+<a:headEnd type="triangle"/>
+<a:tailEnd type="triangle"/>
+@@ 709 3
+<a:xfrm>
+<a:off x="254000" y="4826000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 714 2
+<a:avLst/>
+@@ 718 1
+<a:ln w="76200" cap="sq">
+@@ 720 1
+<a:srgbClr val="000000"/>
+@@ 722 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 734 3
+<a:xfrm>
+<a:off x="4191000" y="4826000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 739 2
+<a:avLst/>
+@@ 743 1
+<a:ln w="76200" cap="sq">
+@@ 745 1
+<a:srgbClr val="000000"/>
+@@ 747 2
+@+ 923 2
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 759 3
+<a:xfrm>
+<a:off x="8128000" y="4826000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 764 2
+<a:avLst/>
+@@ 768 1
+<a:ln w="76200" cap="sq">
+@@ 770 1
+<a:srgbClr val="000000"/>
+@@ 772 2
+<a:prstDash val="lgDashDot"/>
+<a:round/>
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 784 3
+<a:xfrm>
+<a:off x="254000" y="5334000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 789 2
+<a:avLst/>
+@@ 793 1
+<a:ln w="76200" cap="rnd">
+@@ 795 1
+<a:srgbClr val="000000"/>
+@@ 797 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 809 3
+<a:xfrm>
+<a:off x="4191000" y="5334000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 814 2
+<a:avLst/>
+@@ 818 1
+<a:ln w="76200" cap="rnd">
+@@ 820 1
+<a:srgbClr val="000000"/>
+@@ 822 2
+@+ 923 2
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 834 3
+<a:xfrm>
+<a:off x="8128000" y="5334000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 838 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 843 1
+<a:ln w="76200" cap="rnd">
+@@ 847 2
+<a:prstDash val="lgDashDot"/>
+<a:round/>
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 859 3
+<a:xfrm>
+<a:off x="254000" y="5842000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 863 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 868 1
+<a:ln w="76200" cap="flat">
+@@ 872 2
+<a:prstDash val="dash"/>
+<a:round/>
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 884 3
+<a:xfrm>
+<a:off x="4191000" y="5842000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 888 3
+<a:prstGeom prst="line">
+<a:avLst/>
+@@ 893 1
+<a:ln w="76200" cap="flat">
+@@ 897 3
+@+ 923 2
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 910 3
+<a:xfrm>
+<a:off x="8128000" y="5842000"/>
+<a:ext cx="3556000" cy="0"/>
+@@ 915 2
+<a:avLst/>
+@@ 919 1
+<a:ln w="76200" cap="flat">
+@@ 923 1
+<a:prstDash val="lgDashDot"/>
+@@ 925 2
+<a:headEnd type="oval"/>
+<a:tailEnd type="triangle"/>
+@@ 932 0
+<p:clrMapOvr>
+<a:masterClrMapping/>
+</p:clrMapOvr>
+--- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
+--- !office
+clock 20261226072456
+page 960 540
+f 17 17 44 23 000000
+f 62 = 86 = =
+f 104 = 128 = =
+f 146 = 170 = =
+f 188 = 212 = =
+f 230 = 254 = =
+f 272 11 300 29 = 43,47,50,0
+f 327 17 336 23 =
+f 342 = 348 = =
+f 354 = 360 = =
+f 366 = 372 = =
+f 378 = 384 = =
+f 390 = 396 = =
+f 402 = 408 = =
+f 414 = 420 = =
+f 426 = 432 = =
+f 438 = 444 = =
+f 450 = 456 = =
+f 462 = 468 = =
+f 474 = 480 = =
+f 486 = 492 = =
+f 498 = 504 = =
+f 510 = 516 = =
+f 522 = 528 = =
+f 534 = 540 = =
+f 546 = 552 = =
+f 558 = 564 = =
+f 570 = 576 = =
+f 582 = 588 = =
+f 592 11 610 29 = 50,33,50,0
+f 637 17 688 23 =
+f 706 = 712 = =
+f 730 = 778 = =
+f 796 = 802 = =
+f 820 = 868 = =
+f 886 = 892 = =
+f 902 11 920 29 = =
+f 17 57 41 63 = 95,50,50,0
+f 59 = 83 = = =
+f 101 = 125 = = =
+f 143 = 167 = = =
+f 185 = 209 = = =
+f 227 = 251 = = =
+f 269 51 300 69 = 42,49,50,0
+f 327 57 333.01 63 = 78,50,50,0
+f 339.01 = 345.01 = = =
+f 351.01 = 357.02 = = =
+f 363.02 = 369.02 = = =
+f 375.02 = 381.03 = = =
+f 387.03 = 393.04 = = =
+f 399.04 = 405.04 = = =
+f 411.04 = 417.05 = = =
+f 423.05 = 429.05 = = =
+f 435.05 = 441.06 = = =
+f 447.06 = 453.07 = = =
+f 459.07 = 465.07 = = =
+f 471.07 = 477.08 = = =
+f 483.08 = 489.08 = = =
+f 495.08 = 501.09 = = =
+f 507.09 = 513.1 = = =
+f 519.1 = 525.1 = = =
+f 531.1 = 537.11 = = =
+f 543.11 = 549.11 = = =
+f 555.11 = 561.12 = = =
+f 567.12 = 573.13 = = =
+f 579.13 = 585.13 = = =
+f 591.13 51 610 69 = 48,36,50,0
+f 637 57 685 63 = 97,50,50,0
+f 703 = 709.01 = = 78,50,50,0
+f 727.01 = 775.01 = = 97,50,50,0
+f 793.01 = 799.01 = = 78,50,50,0
+f 817.01 = 865.01 = = 97,50,50,0
+f 883.01 = 889.02 = = 78,50,50,0
+f 902 51 920 69 = 50,33,50,0
+f 20 97 44 103 =
+@+ 4 5
+f 272 91 300 109 = 43,47,50,0
+f 330 97 336 103 =
+@+ 11 21
+f 592 91 610 109 = 50,33,50,0
+f 640 97 688 103 =
+@+ 34 5
+f 902 91 920 109 = =
+f 67.94 137 91.94 143 =
+f 109.94 = 133.94 = =
+f 151.94 = 175.94 = =
+f 193.94 = 217.94 = =
+f 235.94 = 259.94 = =
+f 19.99 126.5 49.94 153.5 = 47,58,50,0
+f 277.94 131 300 149 = 47,41,50,0
+f 359.94 137 365.94 143 =
+f 371.94 = 377.94 = =
+f 383.94 = 389.94 = =
+f 395.94 = 401.94 = =
+f 407.94 = 413.94 = =
+f 419.94 = 425.94 = =
+f 431.94 = 437.94 = =
+f 443.94 = 449.94 = =
+f 455.94 = 461.94 = =
+f 467.94 = 473.94 = =
+f 479.94 = 485.94 = =
+f 491.94 = 497.94 = =
+f 503.94 = 509.94 = =
+f 515.94 = 521.94 = =
+f 527.94 = 533.94 = =
+f 539.94 = 545.94 = =
+f 551.94 = 557.94 = =
+f 563.94 = 569.94 = =
+f 575.94 = 581.94 = =
+f 329.99 126.5 356.94 153.5 = 44,61,50,0
+f 587.94 131 610 149 = 47,41,50,0
+f 711.94 137 717.94 143 =
+f 735.94 = 783.94 = =
+f 801.94 = 807.94 = =
+f 825.94 = 873.94 = =
+f 891.94 = 897.94 = =
+f 639.99 126.5 693.94 153.5 = 37,46,50,0
+f 902 131 920 149 = 50,33,50,0
+f 64.94 177 88.94 183 = 95,50,50,0
+f 106.94 = 130.94 = = =
+f 148.94 = 172.94 = = =
+f 190.94 = 214.94 = = =
+f 232.94 = 256.94 = = =
+f 19.99 166.5 46.94 193.5 = 49,62,50,0
+f 274.94 171 300 189 = 44,45,50,0
+f 356.95 177 362.96 183 = 78,50,50,0
+f 368.96 = 374.96 = = =
+f 380.96 = 386.97 = = =
+f 392.97 = 398.98 = = =
+f 404.98 = 410.98 = = =
+f 416.98 = 422.99 = = =
+f 428.99 = 434.99 = = =
+f 440.99 = 447 = = =
+f 453 = 459.01 = = =
+f 465.01 = 471.01 = = =
+f 477.01 = 483.02 = = =
+f 489.02 = 495.02 = = =
+f 501.02 = 507.03 = = =
+f 513.03 = 519.04 = = =
+f 525.04 = 531.04 = = =
+f 537.04 = 543.05 = = =
+f 549.05 = 555.05 = = =
+f 561.05 = 567.06 = = =
+f 573.06 = 579.07 = = =
+f 585.07 = 591.07 = = =
+f 329.99 166.5 356.94 193.5 = 42,59,50,0
+f 592 171 610 189 = 50,33,50,0
+f 708.94 177 714.95 183 = 78,50,50,0
+f 732.95 = 780.95 = = 97,50,50,0
+f 798.95 = 804.95 = = 78,50,50,0
+f 822.95 = 870.95 = = 97,50,50,0
+f 888.95 = 894.96 = = 78,50,50,0
+f 639.99 166.5 690.94 193.5 = 38,46,50,0
+f 902 171 920 189 = 50,33,50,0
+f 67.94 217 91.94 223 =
+@+ 115 4
+f 19.99 206.5 49.94 233.5 = 47,58,50,0
+f 277.94 211 300 229 = 47,41,50,0
+f 359.94 217 365.94 223 =
+@+ 122 18
+f 329.99 206.5 356.94 233.5 = 44,61,50,0
+f 587.94 211 610 229 = 47,41,50,0
+f 711.94 217 717.94 223 =
+@+ 143 4
+f 639.99 206.5 693.94 233.5 = 37,46,50,0
+f 902 211 920 229 = 50,33,50,0
+f 77 257 101 263 =
+f 119 = 143 = =
+f 161 = 185 = =
+f 203 = 227 = =
+f 245 = 269 = =
+f 20 251 59 269 = 40,49,50,0
+f 282 = 300 = = 50,33,50,0
+f 357 257 363 263 =
+f 369 = 375 = =
+f 381 = 387 = =
+f 393 = 399 = =
+f 405 = 411 = =
+f 417 = 423 = =
+f 429 = 435 = =
+f 441 = 447 = =
+f 453 = 459 = =
+f 465 = 471 = =
+f 477 = 483 = =
+f 489 = 495 = =
+f 501 = 507 = =
+f 513 = 519 = =
+f 525 = 531 = =
+f 537 = 543 = =
+f 549 = 555 = =
+f 561 = 567 = =
+f 573 = 579 = =
+f 585 = 591 = =
+f 330 251 351 269 = 47,61,50,0
+f 592 = 610 = = 50,33,50,0
+f 721 257 727 263 =
+f 745 = 793 = =
+f 811 = 817 = =
+f 835 = 883 = =
+f 640 251 703 269 = 37,47,50,0
+f 901 = 920 = = 49,36,50,0
+f 74 297 98 303 = 95,50,50,0
+f 116 = 140 = = =
+f 158 = 182 = = =
+f 200 = 224 = = =
+f 242 = 266 = = =
+f 20 291 56 309 = 40,49,50,0
+f 282 = 300 = = 50,33,50,0
+f 354.01 297 360.01 303 = 78,50,50,0
+f 366.01 = 372.02 = = =
+f 378.02 = 384.02 = = =
+f 390.02 = 396.03 = = =
+f 402.03 = 408.04 = = =
+f 414.04 = 420.04 = = =
+f 426.04 = 432.05 = = =
+f 438.05 = 444.05 = = =
+f 450.05 = 456.06 = = =
+f 462.06 = 468.07 = = =
+f 474.07 = 480.07 = = =
+f 486.07 = 492.08 = = =
+f 498.08 = 504.08 = = =
+f 510.08 = 516.09 = = =
+f 522.09 = 528.1 = = =
+f 534.1 = 540.1 = = =
+f 546.1 = 552.11 = = =
+f 558.11 = 564.11 = = =
+f 570.11 = 576.12 = = =
+f 582.12 = 588.13 = = =
+f 330 291 348.01 309 = 50,67,50,0
+f 592 = 610 = = 50,33,50,0
+f 718 297 724.01 303 = 78,50,50,0
+f 742.01 = 790.01 = = 97,50,50,0
+f 808.01 = 814.01 = = 78,50,50,0
+f 832.01 = 880.01 = = 97,50,50,0
+f 640 291 700 309 = 37,46,50,0
+f 898.01 = 920 = = 46,42,50,0
+f 77 337 101 343 =
+@+ 221 4
+f 20 331 59 349 = 40,49,50,0
+f 282 = 300 = = 50,33,50,0
+f 357 337 363 343 =
+@+ 228 19
+f 330 331 351 349 = 47,61,50,0
+f 592 = 610 = = 50,33,50,0
+f 721 337 727 343 =
+@+ 250 3
+f 640 331 703 349 = 37,47,50,0
+f 901 = 920 = = 49,36,50,0
+f 62 377 86 383 =
+@+ 79 4
+f 11 371 44 389 = 57,40,50,0
+f 272 = 300 = = 43,47,50,0
+f 342 377 348 383 =
+@+ 86 20
+f 321 371 339 389 = 78,50,50,0
+f 592 = 610 = = 50,33,50,0
+f 706 377 712 383 =
+@+ 109 4
+f 631 371 688 389 = 46,39,50,0
+f 902 = 920 = = 50,33,50,0
+f 59 417 83 423 = 95,50,50,0
+@+ 42 4
+f 11 411 41 429 = 59,40,50,0
+f 269 = 300 = = 42,49,50,0
+f 339.01 417 345.01 423 = 78,50,50,0
+@+ 49 20
+f 321 411 339 429 = =
+f 591.13 = 610 = = 48,36,50,0
+f 703 417 709.01 423 = 78,50,50,0
+@+ 72 4
+f 631 411 685 429 = 47,38,50,0
+f 902 = 920 = = 50,33,50,0
+f 62 457 86 463 =
+@+ 326 4
+f 11 451 44 469 = 57,40,50,0
+f 272 = 300 = = 43,47,50,0
+f 342 457 348 463 =
+@+ 333 20
+f 321 451 339 469 = 78,50,50,0
+f 592 = 610 = = 50,33,50,0
+f 706 457 712 463 =
+@+ 356 4
+f 631 451 688 469 = 46,39,50,0
+f 902 = 920 = = 50,33,50,0
