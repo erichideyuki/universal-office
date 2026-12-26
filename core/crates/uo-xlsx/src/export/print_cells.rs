@@ -14,7 +14,7 @@ use super::{PT, PageItems, Placed, SheetPlan};
 use crate::book::Book;
 use crate::grid::cf::{BarFill, CanvasOp, CfClock, CfEngine, CfLimits, bar_rects, icon_ops, prepare_book};
 use crate::grid::paint_rules::fill::{PATH_GRADIENT_MAX_PIXELS, path_gradient_rgba};
-use crate::grid::paint_rules::{BStyle, Color, Edge, FillPaint, Palette, winning_edge};
+use crate::grid::paint_rules::{BStyle, Color, Edge, FillPaint, Palette, rank, winning_edge};
 use crate::grid::{
     CellCtx, CellPaint, CfPaint, FitEnv, FormulaLang, IdentityEnv, MeasureTable, MergeIndex, MergeRect, PaintBook, PaintFrame, PaintInputs,
     RowFit, SheetGrid, SheetPaint, StyleTable, fit_row_heights,
@@ -130,6 +130,8 @@ pub(super) fn dashed(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, l: &[f64; 4], w
     let c = rgb(color).map(|v| f64::from(v) / 255.0);
     let period: f64 = dash.iter().sum();
     let from = if l[0] == l[2] { l[1] } else { l[0] };
+    // those of the thin dashed style begin where its lines do
+    let from = if width < 16.0 && dash.len() == 2 { from + period - DASHED_FROM } else { from };
     let phase = if period > 0.0 { math::rem(from, period) * PT } else { 0.0 };
     let dash = dash.iter().map(|d| format!("{:.2}", d * PT)).collect::<Vec<_>>().join(" ");
     let [x0, y0, x1, y1] = l.map(|v| v * PT);
@@ -237,6 +239,11 @@ pub(crate) enum Paint {
     },
     /// A dotted border: 4 dots on and 4 off along it.
     Dots {
+        color: String,
+        down: bool,
+    },
+    /// The slanted dashes of a border: its first side is that much further along than the other as the line is wide.
+    Slant {
         color: String,
         down: bool,
     },
@@ -356,6 +363,128 @@ fn stroke(style: BStyle) -> (f64, &'static [f64], bool) {
         BStyle::Thick => (24.0, &[], false),
         BStyle::Double => (8.0, &[], true),
         _ => (8.0, &[], false),
+    }
+}
+
+/// Where the dashes of [`BStyle::Dashed`] begin (dots).
+const DASHED_FROM: f64 = 4.0;
+
+/// The borders of a page by position: those that go down by the column on their right, then the row; those that go across by
+/// the row under them, then the column.
+#[derive(Default)]
+struct Borders {
+    down: Vec<Edge>,
+    across: Vec<Edge>,
+    cols: usize,
+    rows: usize,
+}
+
+impl Borders {
+    /// The border along the `j`th cell of the `i`th edge.
+    fn at(&self, down: bool, i: usize, j: usize) -> Edge {
+        let (v, n) = if down { (&self.down, self.rows) } else { (&self.across, self.cols) };
+        if j < n { v.get(i * n + j).copied().unwrap_or(Edge::NONE) } else { Edge::NONE }
+    }
+
+    /// What meets where the `j`th cell of the `i`th edge begins.
+    fn meet(&self, down: bool, i: usize, j: usize) -> Meet {
+        let before = |k: usize, f: &dyn Fn(usize) -> Edge| k.checked_sub(1).map_or(Edge::NONE, f);
+        Meet {
+            along: [before(j, &|j| self.at(down, i, j)), self.at(down, i, j)],
+            across: [before(i, &|i| self.at(!down, j, i)), self.at(!down, j, i)],
+        }
+    }
+}
+
+/// The four borders that meet in a corner of the cells: the ones before and after it along a line, and the ones on the two
+/// sides of that line. One of them has the corner, and the others end at it.
+struct Meet {
+    along: [Edge; 2],
+    across: [Edge; 2],
+}
+
+/// Which of two borders has a corner: the one that wins an edge of two cells, and a double one before all others when it goes
+/// on over the corner, after all others when it ends there.
+fn strength(e: Edge, goes_on: Edge) -> u8 {
+    match (e.style, goes_on.style) {
+        (BStyle::None, _) => 0,
+        (BStyle::Double, BStyle::Double) => u8::MAX,
+        (BStyle::Double, _) => 1,
+        (s, _) => rank(s) + 1,
+    }
+}
+
+/// How far a border reaches before and after the first dot of the corner.
+fn reach(e: Edge) -> (f64, f64) {
+    let (width, _, double) = stroke(e.style);
+    let width = if double { 24.0 } else { width };
+    (math::floor(width / 2.0), math::ceil(width / 2.0))
+}
+
+impl Meet {
+    /// The stronger of the borders across, and what it reaches.
+    fn crossing(&self) -> (u8, (f64, f64)) {
+        let [a, b] = self.across;
+        let (p, q) = (strength(a, b), strength(b, a));
+        let (s, e) = if p > q { (p, a) } else { (q, b) };
+        (s, if s == 0 { (0.0, 1.0) } else { reach(e) })
+    }
+
+    fn doubles(&self) -> [bool; 2] {
+        self.across.map(|e| e.style == BStyle::Double)
+    }
+
+    /// Whether the line of `e`, on both sides of the corner, has a gap at it.
+    fn breaks(&self, e: Edge) -> bool {
+        self.crossing().0 > strength(e, e) || e.style == BStyle::Double && self.doubles() != [false; 2]
+    }
+
+    /// Where the border `e` that comes before the corner ends, from the corner's first dot; for a double one, each line.
+    fn end(&self, e: Edge) -> [f64; 2] {
+        let next = self.along[1];
+        if e.style == BStyle::Double && self.doubles() != [false; 2] {
+            return self.double_ends();
+        }
+        let (own, other) = (strength(e, next), strength(next, e));
+        let (across, (near, far)) = self.crossing();
+        let stops = across > own || other > own;
+        [if stops { -near } else { far }; 2]
+    }
+
+    /// Where the border `e` that comes after the corner begins.
+    fn start(&self, e: Edge, down: bool) -> [f64; 2] {
+        let before = self.along[0];
+        if e.style == BStyle::Double && self.doubles() != [false; 2] {
+            return self.double_ends().map(|v| -v);
+        }
+        let (own, other) = (strength(e, before), strength(before, e));
+        let (across, (near, far)) = self.crossing();
+        // of two alike the one that goes across has the corner, unless it begins there too
+        let beaten = across == own && (!down || self.across[0].is_some());
+        let stops = across > own || other > own || (beaten && other < own);
+        [if stops { far } else { -near }; 2]
+    }
+
+    /// The two lines of a double border at another one: the inner line stops at the first line of it, the outer one goes
+    /// around the corner.
+    fn double_ends(&self) -> [f64; 2] {
+        let one = |own: bool, other: bool| match (own, other) {
+            (true, _) => -4.0,
+            (false, true) => 12.0,
+            _ => 0.0,
+        };
+        let [a, b] = self.doubles();
+        [one(a, b), one(b, a)]
+    }
+
+    /// Where a gridline before the corner ends and one after it begins.
+    fn grid(&self) -> (f64, f64) {
+        if self.across.iter().any(|e| e.is_some()) {
+            let (near, far) = self.crossing().1;
+            (-near, far)
+        } else {
+            (0.5, 0.5)
+        }
     }
 }
 
@@ -485,50 +614,47 @@ impl Page<'_> {
         if of(&st.border).is_some() { of(&st.border) } else { of(&st.table_border) }
     }
 
-    /// The border along `k0..=k1` at `at`, between the cells `prev` and `next` across it. The two lines of a double one meet
-    /// those of the borders at its ends: the outer one goes 12 dots over the corner and the inner one begins 4 after it.
-    fn border_line(
-        &self,
-        items: &mut PageItems,
-        down: bool,
-        at: f64,
-        (prev, next): (u32, u32),
-        (a, b, e, k0, k1): (f64, f64, Edge, u32, u32),
-    ) {
-        if !e.is_some() {
-            return;
-        }
+    /// Where the borders of a page with gridlines are drawn: from the inner side of the frame at the left and at the top to
+    /// its outer side at the right and at the bottom.
+    fn inside_frame(&self) -> Option<[f64; 4]> {
+        let (c, r) = (self.cols.first()?, self.rows.first()?);
+        let (right, bottom) = (self.cols.last()?, self.rows.last()?);
+        let end = |x: &(u32, f64, f64)| x.1 + x.2 + 2.0 * INSET;
+        self.plan.setup.gridlines.then(|| [c.1 + 2.0 * INSET, r.1 + 2.0 * INSET, end(right), end(bottom)])
+    }
+
+    /// The border from `a` to `b` (its ends without what crosses it) at `at`. `ends` moves them, for each of
+    /// the two lines of a double border.
+    fn border_line(&self, items: &mut PageItems, down: bool, at: f64, e: Edge, (a, b): (f64, f64), ends: [(f64, f64); 2]) {
         let (width, dash, double) = stroke(e.style);
         let color = if self.plan.setup.black_and_white { "#000000".to_owned() } else { self.styles.book.palette().text(e.color) };
-        let mut line = |at: f64, a: f64, b: f64| {
-            let (at, a, b) = (at + INSET, a + INSET, b + INSET);
+        // the dashes of this style, and with them its ends, are half a line further along
+        let late = if e.style == BStyle::Dashed { DASHED_FROM } else { 0.0 };
+        // a hairline is the dot at the edge, a wider line has it in its middle
+        let at = at + INSET + if e.style == BStyle::Hair { 0.5 } else { 0.0 };
+        let lines: &[(f64, usize)] = if double { &[(-8.0, 0), (8.0, 1)] } else { &[(0.0, 0)] };
+        for &(o, i) in lines {
+            let (from, to) = ends.get(i).copied().unwrap_or_default();
+            let (mut at, mut a, mut b, mut width) = (at + o, a + INSET + from + late, b + INSET + to + late, width);
+            if let Some([x0, y0, x1, y1]) = self.inside_frame() {
+                let ((from, to), (first, last)) = if down { ((y0, y1), (x0, x1)) } else { ((x0, x1), (y0, y1)) };
+                (a, b) = (math::max(a, from), math::min(b, to));
+                // of a line that stands out only the part inside is drawn, which is thinner
+                let (p, q) = (math::max(at - width / 2.0, first), math::min(at + width / 2.0, last));
+                (at, width) = ((p + q) / 2.0, q - p);
+            }
+            if b <= a || width <= 0.0 {
+                continue;
+            }
             if e.style == BStyle::Dotted {
                 let r = if down { [at - width / 2.0, a, width, b - a] } else { [a, at - width / 2.0, b - a, width] };
                 items.fills.push((r, Paint::Dots { color: color.clone(), down }));
-                return;
+            } else if e.style == BStyle::SlantDashDot {
+                let r = if down { [at - width / 2.0, a, width, b - a] } else { [a, at - width / 2.0, b - a, width] };
+                items.fills.push((r, Paint::Slant { color: color.clone(), down }));
+            } else {
+                items.lines.push((if down { [at, a, at, b] } else { [a, at, b, at] }, width, color.clone(), dash));
             }
-            items.lines.push((if down { [at, a, at, b] } else { [a, at, b, at] }, width, color.clone(), dash));
-        };
-        if !double {
-            line(at, a, b);
-            return;
-        }
-        // the double borders that go across at an end, on the two sides of this one
-        let across = |before: u32, after: u32| {
-            let is = |k: u32| k != 0 && self.edge(!down, before, after, k).style == BStyle::Double;
-            (is(prev), is(next))
-        };
-        let ends = [across(k0.saturating_sub(1), k0), across(k1, k1.saturating_add(1))];
-        for (o, near) in [(-8.0, 0), (8.0, 1)] {
-            let over = |(p, n): (bool, bool)| {
-                let (own, other) = if near == 0 { (p, n) } else { (n, p) };
-                match (own, other) {
-                    (false, true) => 12.0,
-                    (true, _) => -4.0,
-                    _ => 0.0,
-                }
-            };
-            line(at + o, a - over(ends[0]), b + over(ends[1]));
         }
     }
 
@@ -544,12 +670,32 @@ impl Page<'_> {
         self.cells.get(first.0, first.1)
     }
 
+    /// The borders of the page's cells, without the ones a text goes over.
+    fn border_grid(&self) -> Borders {
+        let (rows, cols) = (self.rows, self.cols);
+        let id = |p: &Placed, i: usize| p.get(i).map_or(0, |x| x.0);
+        let of = |down: bool, over: &Placed, along: &Placed| {
+            let mut v = Vec::with_capacity((over.len() + 1) * along.len());
+            for i in 0..=over.len() {
+                let (prev, next) = (i.checked_sub(1).map_or(0, |k| id(over, k)), id(over, i));
+                for &(k, ..) in along {
+                    // a text that goes on past the page is cut at its last edge
+                    let crossed = down && over.get(i).is_some_and(|x| self.crossed.at(k, x.1));
+                    v.push(if crossed { Edge::NONE } else { self.edge(down, prev, next, k) });
+                }
+            }
+            v
+        };
+        Borders { down: of(true, cols, rows), across: of(false, rows, cols), cols: cols.len(), rows: rows.len() }
+    }
+
     /// The borders and the gridlines: along each row's and column's edges, the pieces that go on joined.
     fn edges(&self, items: &mut PageItems) {
         let grid = self.plan.setup.gridlines;
         if !grid && !self.cells.borders {
             return;
         }
+        let all = if self.cells.borders { self.border_grid() } else { Borders::default() };
         let id = |p: &Placed, i: usize| p.get(i).map(|x| x.0);
         for down in [true, false] {
             // `along` is the line's direction, `over` the cells on its two sides
@@ -562,33 +708,38 @@ impl Page<'_> {
                 let next = id(over, i).or(before.and_then(|x| x.0.checked_add(1)));
                 let prev = before.map(|x| x.0).or(next.and_then(|n| n.checked_sub(1)));
                 let (Some(prev), Some(next)) = (prev, next) else { continue };
-                // from, to, the border and the first and the last cell along it
-                let mut last: Option<(f64, f64, Edge, u32, u32)> = None;
-                for &(k, from, size) in along {
+                // the border, where it began and with which ends, and where it is so far
+                let mut last: Option<(Edge, f64, [f64; 2], f64)> = None;
+                for (j, &(k, from, size)) in along.iter().enumerate() {
                     let cell = |o: u32| if down { (o, k) } else { (k, o) };
-                    let of_page = |o: u32, there: bool| if there { o } else { 0 };
-                    let e = self.edge(down, of_page(prev, i > 0), of_page(next, i < over.len()), k);
-                    // Excel draws the last one under the frame, and not the first
-                    let inner = i > 0;
-                    if !e.is_some() {
-                        // a text that goes on past the page is cut at its last edge
-                        let crossed = down && i < over.len() && self.crossed.at(k, at);
-                        if grid && inner && !crossed && self.has_grid(cell(prev), cell(next)) {
-                            push_line(&mut items.grid, down, at + INSET + 0.5, from + INSET + 0.5, from + size + INSET + 0.5);
+                    let e = all.at(down, i, j);
+                    let start = all.meet(down, i, j);
+                    if let Some((was, a, first, to)) = last.take() {
+                        if was == e && to == from && !start.breaks(e) {
+                            last = Some((was, a, first, to));
+                        } else {
+                            let end = start.end(was);
+                            self.border_line(items, down, at, was, (a, to), [(first[0], end[0]), (first[1], end[1])]);
                         }
                     }
-                    match &mut last {
-                        Some((_, to, was, _, end)) if *was == e && *to == from => (*to, *end) = (from + size, k),
-                        _ => {
-                            if let Some(run) = last.take() {
-                                self.border_line(items, down, at, (prev, next), run);
-                            }
-                            last = Some((from, from + size, e, k, k));
+                    last = match last {
+                        Some((was, a, first, _)) => Some((was, a, first, from + size)),
+                        None => e.is_some().then(|| (e, from, start.start(e, down), from + size)),
+                    };
+                    // Excel draws the last one under the frame, and not the first
+                    if grid && i > 0 && !e.is_some() {
+                        // a text that goes on past the page is cut at its last edge
+                        let crossed = down && i < over.len() && self.crossed.at(k, at);
+                        if !crossed && self.has_grid(cell(prev), cell(next)) {
+                            // up to the borders that cross it
+                            let (a, b) = (start.grid().1, all.meet(down, i, j + 1).grid().0);
+                            push_line(&mut items.grid, down, at + INSET + 0.5, from + INSET + a, from + size + INSET + b);
                         }
                     }
                 }
-                if let Some(run) = last {
-                    self.border_line(items, down, at, (prev, next), run);
+                if let Some((was, a, first, to)) = last {
+                    let end = all.meet(down, i, along.len()).end(was);
+                    self.border_line(items, down, at, was, (a, to), [(first[0], end[0]), (first[1], end[1])]);
                 }
             }
         }
@@ -690,6 +841,7 @@ pub(super) enum Made {
     Shading(uo_pdf::PdfShading),
     Tile(u32),
     Image(uo_pdf::PdfImage),
+    Slant(uo_pdf::PdfColor, bool),
 }
 
 pub(super) fn make(
@@ -709,6 +861,7 @@ pub(super) fn make(
                 Made::Shading(doc.add_shading_shared(&uo_pdf::ShadingGeom::Axial { x0, y0, x1, y1 }, samples, page_h * PT)?)
             }
             Paint::Image { w, h, rgba } => Made::Image(doc.embed_rgba(rgba, *w, *h)?),
+            Paint::Slant { color, down } => Made::Slant(uo_pdf::hex_color(color), *down),
             Paint::Dots { color, down } => {
                 let rows = if *down { [0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0] } else { [0xf0; 8] };
                 let known = tiles.iter().find(|t| t.0 == rows && t.1 == color && t.2.is_empty()).map(|t| t.3);
@@ -808,9 +961,55 @@ fn paint_fill(page: &mut uo_pdf::PageWriter<'_, Vec<u8>>, r: &[f64; 4], made: &M
             let path = [M { x, y }, L { x: x + w, y }, L { x: x + w, y: y + h }, L { x, y: y + h }, Z];
             page.fill_shaded(&path, *s, false);
         }
+        Made::Slant(color, down) => page.path(&slanted(r, *down), Some(color), None, false),
         Made::Solid(_) | Made::Tile(_) => {}
         Made::Image(i) => page.draw_image(*i, x, y, w, h),
     }
+}
+
+/// The slanted dashes in the strip `r` (dots), cut at its ends.
+fn slanted(r: &[f64; 4], down: bool) -> Vec<uo_pdf::PathCmd> {
+    use uo_pdf::PathCmd::{L, M, Z};
+    let [x, y, w, h] = *r;
+    let (from, to, wide) = if down { (y, y + h, w) } else { (x, x + w, h) };
+    let point = |along: f64, far: f64| if down { ((x + far) * PT, along * PT) } else { (along * PT, (y + far) * PT) };
+    let mut out = Vec::new();
+    let dash = stroke(BStyle::SlantDashDot).1;
+    let period: f64 = dash.iter().sum();
+    let mut at = math::floor((from - wide) / period) * period;
+    for (i, d) in dash.iter().cycle().enumerate() {
+        if at >= to {
+            break;
+        }
+        let (a, b) = (at, at + d);
+        at = b;
+        if i % 2 == 1 || b + wide <= from {
+            continue;
+        }
+        // from the near side, which is `wide` further along, to the far one, without what is over an end
+        let mut path: Vec<(f64, f64)> = Vec::new();
+        let corners = [(a + wide, 0.0), (b + wide, 0.0), (b, wide), (a, wide)];
+        for (p, q) in corners.into_iter().zip(corners.into_iter().cycle().skip(1)) {
+            let on = |v: f64| (v, p.1 + (q.1 - p.1) * if q.0 == p.0 { 0.0 } else { (v - p.0) / (q.0 - p.0) });
+            let mut cuts = [from, to].map(|v| (v > math::min(p.0, q.0) && v < math::max(p.0, q.0)).then(|| on(v)));
+            if p.0 > q.0 {
+                cuts.reverse();
+            }
+            path.extend(std::iter::once(p).filter(|p| p.0 >= from && p.0 <= to).chain(cuts.into_iter().flatten()));
+        }
+        // Excel takes the height of the piece that the end leaves of a slanted beginning from the other side
+        if a < to && a + wide > to {
+            path.iter_mut().filter(|p| p.0 == to && p.1 < wide).for_each(|p| p.1 = wide - p.1);
+        }
+        for (k, &(along, far)) in path.iter().enumerate() {
+            let (x, y) = point(along, far);
+            out.push(if k == 0 { M { x, y } } else { L { x, y } });
+        }
+        if !path.is_empty() {
+            out.push(Z);
+        }
+    }
+    out
 }
 
 /// An icon at (`x`, `y`), `k` dots a pixel.

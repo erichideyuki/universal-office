@@ -49,6 +49,8 @@ pub struct Part {
     pub width: Option<f64>,
     /// the lengths of the dashes and gaps of a stroke; empty for a whole line
     pub dash: Vec<f64>,
+    /// how far into them the line begins, at its left or its top
+    pub phase: f64,
 }
 
 /// What is on a page: the cells, their edges, the headers; and, painted over them, the drawings.
@@ -290,6 +292,7 @@ struct State {
     alpha: (f64, f64),
     width: f64,
     dash: Vec<f64>,
+    phase: f64,
     font: Rc<Font>,
     size: f64,
     spacing: f64,
@@ -322,7 +325,10 @@ impl Reader<'_, '_> {
         }
         let h = self.page.h;
         let dash = pen.map_or(Vec::new(), |k| s.dash.iter().map(|d| d * k).collect());
-        let part = Part { b: [b[0], h - b[3], b[2], h - b[1]], color, width: pen.map(|k| s.width * k), dash };
+        // what the clip leaves out of a line that goes across or down
+        let cut = max(b[0] - whole[0], whole[3] - b[3]);
+        let phase = pen.map_or(0.0, |k| s.phase * k) + cut;
+        let part = Part { b: [b[0], h - b[3], b[2], h - b[1]], color, width: pen.map(|k| s.width * k), dash, phase };
         if self.drawing { &mut self.page.drawn_parts } else { &mut self.page.parts }.push(part);
     }
 
@@ -418,7 +424,10 @@ impl Reader<'_, '_> {
                     self.part(&s, &[(c[0], c[1]), (c[2], c[3])], None, None);
                 }
                 "w" => s.width = n(0),
-                "d" => s.dash = a.first().map_or(&[][..], Obj::arr).iter().map(Obj::num).collect(),
+                "d" => {
+                    s.dash = a.first().map_or(&[][..], Obj::arr).iter().map(Obj::num).collect();
+                    s.phase = n(1);
+                }
                 "g" | "rg" => s.fill = rgb(&a),
                 "G" | "RG" => s.stroke = rgb(&a),
                 "scn" => s.fill = None,
@@ -489,6 +498,7 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Page>, String> {
             alpha: (1.0, 1.0),
             width: 1.0,
             dash: Vec::new(),
+            phase: 0.0,
             font: Rc::default(),
             size: 1.0,
             spacing: 0.0,

@@ -129,8 +129,6 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 - sheet/print/papers: a Letter page on an A4 printer (the driver scales it). hf-codes: a header in 14 pt Arial is 0.7 pt lower
   in Excel. hf-styles: Excel prints `a&&b` after other codes as `a&B`. s-demo, cal-calibri16: single texts 0.7 pt apart.
 - sheet/cells/cell-gradient: Excel prints oblique and path gradients as pictures of the screen's pixels; ours are shadings.
-- sheet/cells/cell-borders, -borders-grid, -bw, cell-edges, sheet/print/fonts-cal: where borders or gridlines of different
-  cells meet in a corner, up to 2 pt of a line.
 - sheet/cells/cell-cf: Excel prints the icons of a conditional format as pictures of 24 pixels; ours are vectors.
 - sheet/cells/cell-rich: the last line of a wrapped rich text in a smaller font is 0.7 pt too low.
 - sheet/cells/cell-turned-auto, -80: the automatic height of a row of turned text is up to 3 px off, since Excel measures it

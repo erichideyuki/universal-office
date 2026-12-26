@@ -4427,10 +4427,20 @@ format), so `Ctx`'s `GridCell` only gives the displayed value. Measured with Exc
   the last line of each direction is drawn under it (not the first). The lines of the **headings** are 8 dots.
 - **Black and white**: no fill, black texts and lines, the gridlines go through the filled cells. **Draft**: no fill, border,
   gridline or drawing; the texts keep their colours.
-- **Borders** (dots): hair 1; thin 8; medium 16; thick 24; double two lines of 8 with 8 between, the outer one 12 past the
-  corner and the inner one from 4 after it. Dashes: dashed 24 8; dash-dot 72 24 24 24; dash-dot-dot 72 24 24 24 24 24; medium
-  dashed 72 24; all counted from the corner of the page. Dotted is a tile of 4 on and 4 off. At the edge of a page only the
-  page's own cells have a say.
+- **Borders** (dots): hair 1; thin 8; medium 16; thick 24; double two lines of 8 with 8 between. Dashes: dashed 24 8; dash-dot
+  72 24 24 24; dash-dot-dot 72 24 24 24 24 24; medium dashed 72 24; all counted from the corner of the page, but "dashed", whose
+  dashes and ends are 4 dots further along. Dotted is a tile of 4 on and 4 off. Slanted dash-dot has parallelograms whose upper
+  (or left) side is 16 dots further along than the other one. At the edge of a page only the page's own cells have a say. An
+  overflowing text hides the borders it crosses, as it does the gridlines; with gridlines the frame cuts the borders at its
+  outer side (at the left and the top at its inner side).
+- **Corners** (`Meet` in `print_cells.rs`; `sheet/cells/edge-*`: 7 x 7 pairs of styles in a crossing, the four T joints, a box,
+  and a change of style along a line). One border has the corner: hair < dash-dot-dot < dash-dot < dotted < dashed < thin <
+  medium-dash-dot-dot < slanted < medium-dash-dot < medium-dashed < medium < thick, the order of the edge of two cells. A
+  double border is before all when it goes on over the corner and after all when it ends there. The owner covers the whole
+  width of the strongest one across, the others end at its side; so a gridline does too. Of two alike the horizontal one has
+  the corner, but the one at the top left of a box is the vertical one's. A line that nothing crosses goes to the dot of the
+  corner. Of two double ones the inner line stops 4 dots from the corner, on the side of the other, and the outer one goes 12
+  past it.
 - **Automatic rows** are the fit of the screen (`grid/fit.rs`) x the printer's row / screen row; the fit now also wraps justified
   and distributed texts, takes the indent off the width and measures each run of a rich text with its font.
 - **The printed range** without a print area takes in the columns an overflowing text covers. A column wider than the page is

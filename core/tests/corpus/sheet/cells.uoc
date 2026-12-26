@@ -565,7 +565,6 @@ page 595.32 841.92
 543.07 11.04	= linha dois
 
 === cell-borders-grid
-@ why the corners where borders of different styles meet: up to 2 pt of a line
 @ ext xlsx
 --- docProps/app.xml = cell-align
 --- docProps/core.xml = cell-align
@@ -921,7 +920,6 @@ h 1	54 313	72.5 275.8
 v 1	72 276.3	54.5 312.6
 
 === cell-borders
-@ why the corners where borders of different styles meet: up to 2 pt of a line
 @ ext xlsx
 --- docProps/app.xml = cell-align
 --- docProps/core.xml = cell-align
@@ -965,7 +963,6 @@ h 2.9 3366cc	210.8 262.4	203.2 217.7
 h 1.9	107.1 158.7	261.3 275.8
 
 === cell-bw
-@ why the corners where borders of different styles meet: up to 2 pt of a line; a dashed line
 @ ext xlsx
 --- docProps/app.xml = cell-align
 --- docProps/core.xml = cell-align
@@ -3971,3 +3968,4327 @@ page 595.32 841.92
 page 595.32 841.92
 98.18 11.04 r270	87.74 Duas 	102.26 part	116.78 es	252.17 1234
 95.66 11.04	124.1 Item 1
+
+=== edge-box
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml < cell-turned-auto-80
+@@ 3 2
+<dcterms:created xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-26T10:57:08Z</dcterms:created>
+<dcterms:modified xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-26T10:57:08Z</dcterms:modified>
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < cell-draft
+@@ 6 1
+<dimension ref="B2:G26"/>
+@@ 17 1
+<t>b</t>
+@@ 20 1
+<c r="D2" s="1" t="inlineStr">
+@@ 22 1
+<t>b</t>
+@@ 25 1
+<c r="G2" s="2" t="inlineStr">
+@@ 27 1
+<t>x</t>
+@@ 32 1
+<c r="B4" s="3" t="inlineStr">
+@@ 34 1
+<t>b</t>
+@@ 37 5
+<c r="D4" s="3" t="inlineStr">
+@@ 43 1
+<t>b</t>
+@@ 48 1
+<c r="B6" s="4" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+@@ 50 0
+<c r="D6" s="4" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+</c>
+@@ 52 1
+<c r="B8" s="5" t="inlineStr">
+@@ 54 1
+<t>b</t>
+@@ 57 0
+<c r="D8" s="5" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+</c>
+@@ 59 1
+<c r="B10" s="6" t="inlineStr">
+@@ 61 1
+<t>b</t>
+@@ 64 3
+<c r="D10" s="6" t="inlineStr">
+@@ 68 1
+<t>b</t>
+@@ 73 1
+<c r="B12" s="7" t="inlineStr">
+@@ 75 1
+<t>b</t>
+@@ 78 0
+<c r="D12" s="7" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+</c>
+@@ 80 1
+<c r="B14" s="8" t="inlineStr">
+@@ 82 1
+<t>b</t>
+@@ 85 1
+<c r="D14" s="8" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+@@ 88 2
+@@ 91 3
+<c r="B16" s="9" t="inlineStr">
+@@ 95 1
+<t>b</t>
+@@ 98 1
+<c r="D16" s="9" t="inlineStr">
+@@ 100 1
+<t>b</t>
+@@ 104 2
+<row r="18">
+<c r="B18" s="10" t="inlineStr">
+@@ 107 1
+<t>b</t>
+@@ 110 2
+<c r="D18" s="10" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+@@ 115 1
+<c r="B20" s="11" t="inlineStr">
+@@ 117 1
+<t>b</t>
+@@ 120 0
+<c r="D20" s="11" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+</c>
+@@ 124 1
+<t>b</t>
+@@ 127 0
+<c r="D22" s="12" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+</c>
+@@ 131 1
+<t>b</t>
+@@ 134 0
+<c r="D24" s="13" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+</c>
+@@ 138 1
+<t>b</t>
+@@ 141 0
+<c r="D26" s="14" t="inlineStr">
+<is>
+<t>b</t>
+</is>
+</c>
+@@ 143 5
+<printOptions gridLines="0"/>
+@@ 149 1
+<pageSetup paperSize="9"/>
+--- xl/styles.xml < cell-borders-grid
+@@ 3 8
+<fonts count="2">
+@@ 13 1
+@@ 29 1
+<borders count="15">
+@@ 53 1
+<color rgb="FF000000"/>
+@@ 56 1
+<color rgb="FF000000"/>
+@@ 59 1
+<color rgb="FF000000"/>
+@@ 62 1
+<color rgb="FF000000"/>
+@@ 81 1
+<color rgb="FF000000"/>
+@@ 84 1
+<color rgb="FF000000"/>
+@@ 87 1
+<color rgb="FF000000"/>
+@@ 90 1
+<color rgb="FF000000"/>
+@@ 109 1
+<color rgb="FF000000"/>
+@@ 112 1
+<color rgb="FF000000"/>
+@@ 115 1
+<color rgb="FF000000"/>
+@@ 118 1
+<color rgb="FF000000"/>
+@@ 122 0
+@+ 206 13
+<border>
+@@ 137 1
+<color rgb="FF000000"/>
+@@ 140 1
+<color rgb="FF000000"/>
+@@ 143 1
+<color rgb="FF000000"/>
+@@ 146 1
+<color rgb="FF000000"/>
+@@ 165 1
+<color rgb="FF000000"/>
+@@ 168 1
+<color rgb="FF000000"/>
+@@ 171 1
+<color rgb="FF000000"/>
+@@ 174 1
+<color rgb="FF000000"/>
+@@ 193 1
+<color rgb="FF000000"/>
+@@ 196 1
+<color rgb="FF000000"/>
+@@ 199 1
+<color rgb="FF000000"/>
+@@ 202 1
+<color rgb="FF000000"/>
+@@ 206 12
+@+ 31 4
+@@ 221 1
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+@@ 223 1
+<cellXfs count="15">
+@@ 225 13
+<xf numFmtId="0" fontId="1" fillId="0" borderId="1" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="14" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="2" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="3" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="4" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="5" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="6" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="7" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="8" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="9" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="10" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="11" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="12" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="13" pivotButton="0" quotePrefix="0" xfId="0"/>
+--- _rels/.rels = cell-align
+--- xl/workbook.xml < cell-align
+@@ 8 1
+<sheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" name="Sheet" sheetId="1" state="visible" r:id="rId1"/>
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+97.94 11.04	108.02 b	211.25 b	366.07 x
+126.98 11.04	= b	= b
+156.02 11.04	= b	= b
+185.06 11.04	= b	= b
+214.1 11.04	= b	= b
+243.14 11.04	= b	= b
+272.21 11.04	= b	= b
+301.25 11.04	= b	= b
+330.29 11.04	= b	= b
+359.33 11.04	= b	= b
+388.37 11.04	= b	= b
+417.41 11.04	= b	= b
+446.47 11.04	= b	= b
+h 0.1	106.2 157.8	87.1 101.6
+h 0.1	209.4 261.1	87.1 101.6
+v 0.1	87 101.7	106.2 209.4
+v 0.1	87.1 101.7	157.8 261
+h 1 g	106.6 158.2	116.1 130.6
+h 1 g	209.8 261.4	116.1 130.6
+v 1 g	115.6 131.1	106.1 209.3
+v 1 g	116.5 131.1	157.7 260.9
+h 1 dashed	108 157	145.1 159.6
+h 1 dashed	211.7 260.7	145.1 159.6
+v 0.7	144.6 145.6	158.3
+v 0.7	159.1 160.1	158.3
+h 0.4	105.6 106.6	145.3
+h 0.4	208.8 209.8	145.3
+v 1 dashed	146.4 160.6	106.1 157.7 209.3 260.9
+v 1	173.7 189.1	106.1 209.3
+v 1	202.7 216	106.1 209.3
+v 1	231.7 244.8	106.1 209.3
+v 1	174.6 189.1	157.7 260.9
+v 1	207.4 216	157.7 260.9
+v 1	232.7 244.8	157.7 260.9
+h 1	106.6 158.2	174.1 188.7
+h 1	209.8 261.4	174.1 188.7
+h 1 dashed	106.6 158.2	203.2 217.7
+h 1 dashed	209.8 261.4	203.2 217.7 232.2 246.7
+h 0.8	157.2 158.2	204.1
+h 0.8	260.4 261.4	204.1
+h 1 dashed	109.5 158.2	232.2 246.7
+h 1	104.7 159.1	260.3 276.8
+h 1	207.9 262.4	260.3 276.8
+h 1	106.6 157.2	262.3 274.9
+h 1	209.8 260.4	262.3 274.9
+v 1	259.8 277.2	105.1 158.7 208.4 261.9
+v 1	262.7 274.4	107.1 156.7 210.3 260
+h 1.9	107.1 158.7	290.3 304.8
+h 1.9	210.3 261.9	290.3 304.8 319.4 333.9
+v 1.9	289.4 305.8	106.1 209.3
+v 1.9	322.6 331.2	106.1 157.7 209.3 260.9
+v 1.9	347.4 360	106.1 209.3
+v 1.9	380.2 388.8	106.1 157.7 209.3 260.9
+v 1.9	291.3 305.8	157.7 260.9
+v 1.9	349.4 360	157.7 260.9
+h 1.9	107.1 158.4	319.4 333.9
+h 1.3	105.1 107.1	319.1
+h 1.3	208.4 210.3	319.1
+h 0.7	105.1 107.1	334.5
+h 0.7	156.7 158.7	334.5
+h 0.7	208.4 210.3	334.5
+h 0.7	260 261.9	334.5
+h 1.9 dashed	107.1 158.7	348.4 362.9
+h 1.9 dashed	210.3 261.9	348.4 362.9 377.4 392
+h 1	105.1 107.1	363.4
+h 1	156.7 158.7	363.4
+h 1	208.4 210.3	363.4
+h 1	260 261.9	363.4
+h 1.9 dashed	109.5 158.4	377.4 392
+h 0.8	105.1 107.1	376.9
+h 0.8	208.4 210.3	376.9
+h 1.2	105.1 107.1	392.3
+h 1.2	156.7 158.7	392.3
+h 1.2	208.4 210.3	392.3
+h 1.2	260 261.9	392.3
+h 1.8 dashed	107.1 158.6	406.5 421
+h 1.8 dashed	210.3 261.8	406.5 421
+v 1.8 dashed	405.6 421.9	106.1 209.3
+h 2.9	107.5 159.1	435.5 450.1
+h 2.9	210.8 262.4	435.5 450.1
+h 0.6	156.8 157.4	407.8
+h 0.6	260 260.6	407.8
+v 1.8	409.1 421.9	157.7 260.9
+v 2.9	434.1 451.5	106.1 209.3
+v 2.9	437 451.5	157.7 260.9
+v 0.5	144.6 145.6	210.5
+v 0.5	159.1 160.1	210.5
+v 0.2	144.6 145.6	261.8
+v 0.2	159.1 160.1	261.8
+
+=== edge-change-across
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml < edge-box
+@@ 3 2
+<dcterms:created xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-26T10:54:22Z</dcterms:created>
+<dcterms:modified xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="dcterms:W3CDTF">2026-12-26T10:54:22Z</dcterms:modified>
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetPr>
+<outlinePr summaryBelow="1" summaryRight="1"/>
+<pageSetUpPr/>
+</sheetPr>
+<dimension ref="B2:U20"/>
+<sheetViews>
+<sheetView workbookViewId="0">
+<selection activeCell="A1" sqref="A1"/>
+</sheetView>
+</sheetViews>
+<sheetFormatPr baseColWidth="8" defaultRowHeight="15"/>
+<cols>
+<col width="4" customWidth="1" min="1" max="1"/>
+<col width="4" customWidth="1" min="2" max="2"/>
+<col width="4" customWidth="1" min="3" max="3"/>
+<col width="4" customWidth="1" min="4" max="4"/>
+<col width="4" customWidth="1" min="5" max="5"/>
+<col width="4" customWidth="1" min="6" max="6"/>
+<col width="4" customWidth="1" min="7" max="7"/>
+<col width="4" customWidth="1" min="8" max="8"/>
+<col width="4" customWidth="1" min="9" max="9"/>
+<col width="4" customWidth="1" min="10" max="10"/>
+<col width="4" customWidth="1" min="11" max="11"/>
+<col width="4" customWidth="1" min="12" max="12"/>
+<col width="4" customWidth="1" min="13" max="13"/>
+<col width="4" customWidth="1" min="14" max="14"/>
+<col width="4" customWidth="1" min="15" max="15"/>
+<col width="4" customWidth="1" min="16" max="16"/>
+<col width="4" customWidth="1" min="17" max="17"/>
+<col width="4" customWidth="1" min="18" max="18"/>
+<col width="4" customWidth="1" min="19" max="19"/>
+<col width="4" customWidth="1" min="20" max="20"/>
+<col width="4" customWidth="1" min="21" max="21"/>
+<col width="4" customWidth="1" min="22" max="22"/>
+<col width="4" customWidth="1" min="23" max="23"/>
+<col width="4" customWidth="1" min="24" max="24"/>
+</cols>
+<sheetData>
+<row r="2">
+<c r="B2" s="1" t="n">
+</c>
+<c r="C2" s="1" t="n">
+</c>
+<c r="E2" s="1" t="n">
+</c>
+<c r="F2" s="2" t="n">
+</c>
+<c r="H2" s="1" t="n">
+</c>
+<c r="I2" s="3" t="n">
+</c>
+<c r="K2" s="1" t="n">
+</c>
+<c r="L2" s="4" t="n">
+</c>
+<c r="N2" s="1" t="n">
+</c>
+<c r="O2" s="5" t="n">
+</c>
+<c r="Q2" s="1" t="n">
+</c>
+<c r="R2" s="6" t="n">
+</c>
+<c r="T2" s="1" t="n">
+</c>
+<c r="U2" s="7" t="n">
+</c>
+</row>
+<row r="5">
+<c r="B5" s="2" t="n">
+</c>
+<c r="C5" s="1" t="n">
+</c>
+<c r="E5" s="2" t="n">
+</c>
+<c r="F5" s="2" t="n">
+</c>
+<c r="H5" s="2" t="n">
+</c>
+<c r="I5" s="3" t="n">
+</c>
+<c r="K5" s="2" t="n">
+</c>
+<c r="L5" s="4" t="n">
+</c>
+<c r="N5" s="2" t="n">
+</c>
+<c r="O5" s="5" t="n">
+</c>
+<c r="Q5" s="2" t="n">
+</c>
+<c r="R5" s="6" t="n">
+</c>
+<c r="T5" s="2" t="n">
+</c>
+<c r="U5" s="7" t="n">
+</c>
+</row>
+<row r="8">
+<c r="B8" s="3" t="n">
+</c>
+<c r="C8" s="1" t="n">
+</c>
+<c r="E8" s="3" t="n">
+</c>
+<c r="F8" s="2" t="n">
+</c>
+<c r="H8" s="3" t="n">
+</c>
+<c r="I8" s="3" t="n">
+</c>
+<c r="K8" s="3" t="n">
+</c>
+<c r="L8" s="4" t="n">
+</c>
+<c r="N8" s="3" t="n">
+</c>
+<c r="O8" s="5" t="n">
+</c>
+<c r="Q8" s="3" t="n">
+</c>
+<c r="R8" s="6" t="n">
+</c>
+<c r="T8" s="3" t="n">
+</c>
+<c r="U8" s="7" t="n">
+</c>
+</row>
+<row r="11">
+<c r="B11" s="4" t="n">
+</c>
+<c r="C11" s="1" t="n">
+</c>
+<c r="E11" s="4" t="n">
+</c>
+<c r="F11" s="2" t="n">
+</c>
+<c r="H11" s="4" t="n">
+</c>
+<c r="I11" s="3" t="n">
+</c>
+<c r="K11" s="4" t="n">
+</c>
+<c r="L11" s="4" t="n">
+</c>
+<c r="N11" s="4" t="n">
+</c>
+<c r="O11" s="5" t="n">
+</c>
+<c r="Q11" s="4" t="n">
+</c>
+<c r="R11" s="6" t="n">
+</c>
+<c r="T11" s="4" t="n">
+</c>
+<c r="U11" s="7" t="n">
+</c>
+</row>
+<row r="14">
+<c r="B14" s="5" t="n">
+</c>
+<c r="C14" s="1" t="n">
+</c>
+<c r="E14" s="5" t="n">
+</c>
+<c r="F14" s="2" t="n">
+</c>
+<c r="H14" s="5" t="n">
+</c>
+<c r="I14" s="3" t="n">
+</c>
+<c r="K14" s="5" t="n">
+</c>
+<c r="L14" s="4" t="n">
+</c>
+<c r="N14" s="5" t="n">
+</c>
+<c r="O14" s="5" t="n">
+</c>
+<c r="Q14" s="5" t="n">
+</c>
+<c r="R14" s="6" t="n">
+</c>
+<c r="T14" s="5" t="n">
+</c>
+<c r="U14" s="7" t="n">
+</c>
+</row>
+<row r="17">
+<c r="B17" s="6" t="n">
+</c>
+<c r="C17" s="1" t="n">
+</c>
+<c r="E17" s="6" t="n">
+</c>
+<c r="F17" s="2" t="n">
+</c>
+<c r="H17" s="6" t="n">
+</c>
+<c r="I17" s="3" t="n">
+</c>
+<c r="K17" s="6" t="n">
+</c>
+<c r="L17" s="4" t="n">
+</c>
+<c r="N17" s="6" t="n">
+</c>
+<c r="O17" s="5" t="n">
+</c>
+<c r="Q17" s="6" t="n">
+</c>
+<c r="R17" s="6" t="n">
+</c>
+<c r="T17" s="6" t="n">
+</c>
+<c r="U17" s="7" t="n">
+</c>
+</row>
+<row r="20">
+<c r="B20" s="7" t="n">
+</c>
+<c r="C20" s="1" t="n">
+</c>
+<c r="E20" s="7" t="n">
+</c>
+<c r="F20" s="2" t="n">
+</c>
+<c r="H20" s="7" t="n">
+</c>
+<c r="I20" s="3" t="n">
+</c>
+<c r="K20" s="7" t="n">
+</c>
+<c r="L20" s="4" t="n">
+</c>
+<c r="N20" s="7" t="n">
+</c>
+<c r="O20" s="5" t="n">
+</c>
+<c r="Q20" s="7" t="n">
+</c>
+<c r="R20" s="6" t="n">
+</c>
+<c r="T20" s="7" t="n">
+</c>
+<c r="U20" s="7" t="n">
+</c>
+</row>
+</sheetData>
+<printOptions gridLines="0"/>
+<pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/>
+<pageSetup paperSize="9"/>
+</worksheet>
+--- xl/styles.xml < edge-box
+@@ 21 1
+<borders count="8">
+@@ 30 9
+<left/>
+<right/>
+<top/>
+@@ 44 37
+<left/>
+<right/>
+<top/>
+@@ 86 24
+<left/>
+<right/>
+<top/>
+<bottom style="dashed">
+@@ 114 9
+<left/>
+<right/>
+<top/>
+@@ 128 9
+<left/>
+<right/>
+<top/>
+@@ 142 9
+<left/>
+<right/>
+<top/>
+@@ 156 56
+@@ 215 1
+@+ 207 3
+@@ 221 1
+<cellXfs count="8">
+@@ 224 1
+@@ 231 6
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+h 0.1	77.1 122.3	101.6
+h 0.1	144.7 167.3	101.6
+h 0.1	212.4 235	101.6
+h 0.1	280.1 302.8	101.6
+h 0.1	347.8 370.4	101.6
+h 0.1	415.5 438.1	101.6
+h 0.1	483.2 505.8	101.6
+h 1	167.3 190	101.5 232.2
+h 1 dashed	235.5 256.9	101.5 232.2
+v 0.4	101.1 102	258
+v 0.4	144.6 145.6	258
+v 0.4	188.2 189.1	258
+v 0.4	231.7 232.7	258
+v 0.4	275.3 276.3	258
+v 0.4	318.9 319.8	258
+v 0.4	362.5 363.4	258
+h 1	302.8 325.4	100.6 102.5 144.1 146.1 187.7 189.6 274.9 276.8 318.4 320.3 362 363.9
+h 1.9	370.4 393.1	101.5 145.1 188.7 232.2 319.4
+h 1.9	438.1 458	101.5 145.1 188.7 232.2
+h 1	77.1 99.7	145.1
+h 1	144.7 190	145.1
+h 1 dashed	212.4 256.9	145.1
+h 1	280.1 302.8	145.1
+h 1	347.8 370.4	145.1 231.3 233.2
+h 1	415.5 438.1	145.1 231.3 233.2
+h 1	483.2 505.8	145.1 231.3 233.2
+h 0.1	99.7 122.3	145.2 188.7 275.9 319.4 363
+h 1 dashed	77.5 99.4	188.7
+h 1 dashed	146.4 190	188.7
+h 1 dashed	212.9 256.9	188.7
+h 1 dashed	280.9 302.9	188.7
+h 1 dashed	350 370.9	188.7
+h 1 dashed	416 437.4	188.7
+h 1 dashed	484.4 506.3	188.7
+v 0.2	188.2 189.1	145.3 438.5
+v 0.7	188.2 189.1	348.7
+h 1	77.1 99.6	231.3 233.2
+h 1	144.7 167.3	231.3 233.2
+h 1	212.4 235	231.3 233.2
+h 1	280.1 325.4	231.3 233.2
+h 0.1	99.6 122.3	232.3
+h 1.9	77.1 99.7	275.8
+h 1.9	144.7 167.4	275.8
+h 1.9	212.4 235.1	275.8
+h 1.9	280.1 302.8	275.8
+h 1.9	347.8 393.1	275.8
+h 1.9	415.5 458	275.8 319.4
+h 1.9	483.2 505.8	275.8
+h 1	167.4 190	275.8 319.4 362.9
+h 1 dashed	235.6 256.9	275.8 319.4 362.9
+v 0.7	318.4 320.3	77.4
+h 1.9	80.7 99.7	319.4
+h 1.9 dashed	144.7 167.4	319.4
+h 1.9 dashed	212.4 235.1	319.4
+h 1.9 dashed	280.1 302.8	319.4
+h 1.9	347.8 365.8	319.4
+h 1.9	483.9 504.1	319.4
+v 1.7	318.4 320.3	369.5
+h 2.9	77.1 99.7	362.9
+h 2.9	144.7 167.4	362.9
+h 2.9	212.4 235.1	362.9
+h 2.9	280.1 302.8	362.9
+h 2.9	347.8 370.5	362.9
+h 2.9	415.5 438.2	362.9
+h 2.9	483.2 528.5	362.9
+h 1.9	370.5 393.1	362.9
+h 1.9	438.2 458	362.9
+h 2.9	505.8 528.5	101.5 145.1 188.7 232.2 275.8 319.4
+
+=== edge-change-down
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-change-across
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < edge-change-across
+@@ 6 1
+<dimension ref="B2:T21"/>
+@@ 43 2
+@@ 47 2
+@@ 51 2
+@@ 55 2
+@@ 59 2
+@@ 63 2
+@@ 67 1
+</row>
+<row r="3">
+<c r="B3" s="1" t="n">
+@@ 69 0
+<c r="E3" s="2" t="n">
+</c>
+<c r="H3" s="3" t="n">
+</c>
+<c r="K3" s="4" t="n">
+</c>
+<c r="N3" s="5" t="n">
+</c>
+<c r="Q3" s="6" t="n">
+</c>
+<c r="T3" s="7" t="n">
+</c>
+@@ 73 2
+@@ 77 2
+@@ 81 2
+@@ 85 2
+@@ 89 2
+@@ 93 2
+@@ 97 1
+</row>
+<row r="6">
+<c r="B6" s="1" t="n">
+@@ 99 0
+<c r="E6" s="2" t="n">
+</c>
+<c r="H6" s="3" t="n">
+</c>
+<c r="K6" s="4" t="n">
+</c>
+<c r="N6" s="5" t="n">
+</c>
+<c r="Q6" s="6" t="n">
+</c>
+<c r="T6" s="7" t="n">
+</c>
+@@ 103 2
+@@ 107 2
+@@ 111 2
+@@ 115 2
+@@ 119 2
+@@ 123 2
+@@ 127 1
+</row>
+<row r="9">
+<c r="B9" s="1" t="n">
+@@ 129 0
+<c r="E9" s="2" t="n">
+</c>
+<c r="H9" s="3" t="n">
+</c>
+<c r="K9" s="4" t="n">
+</c>
+<c r="N9" s="5" t="n">
+</c>
+<c r="Q9" s="6" t="n">
+</c>
+<c r="T9" s="7" t="n">
+</c>
+@@ 133 2
+@@ 137 2
+@@ 141 2
+@@ 145 2
+@@ 149 2
+@@ 153 2
+@@ 157 1
+</row>
+<row r="12">
+<c r="B12" s="1" t="n">
+@@ 159 0
+<c r="E12" s="2" t="n">
+</c>
+<c r="H12" s="3" t="n">
+</c>
+<c r="K12" s="4" t="n">
+</c>
+<c r="N12" s="5" t="n">
+</c>
+<c r="Q12" s="6" t="n">
+</c>
+<c r="T12" s="7" t="n">
+</c>
+@@ 163 2
+@@ 167 2
+@@ 171 2
+@@ 175 2
+@@ 179 2
+@@ 183 2
+@@ 187 1
+</row>
+<row r="15">
+<c r="B15" s="1" t="n">
+@@ 189 0
+<c r="E15" s="2" t="n">
+</c>
+<c r="H15" s="3" t="n">
+</c>
+<c r="K15" s="4" t="n">
+</c>
+<c r="N15" s="5" t="n">
+</c>
+<c r="Q15" s="6" t="n">
+</c>
+<c r="T15" s="7" t="n">
+</c>
+@@ 193 2
+@@ 197 2
+@@ 201 2
+@@ 205 2
+@@ 209 2
+@@ 213 2
+@@ 217 1
+</row>
+<row r="18">
+<c r="B18" s="1" t="n">
+@@ 219 0
+<c r="E18" s="2" t="n">
+</c>
+<c r="H18" s="3" t="n">
+</c>
+<c r="K18" s="4" t="n">
+</c>
+<c r="N18" s="5" t="n">
+</c>
+<c r="Q18" s="6" t="n">
+</c>
+<c r="T18" s="7" t="n">
+</c>
+@@ 223 2
+@@ 227 2
+@@ 231 2
+@@ 235 2
+@@ 239 2
+@@ 243 2
+@@ 247 1
+</row>
+<row r="21">
+<c r="B21" s="1" t="n">
+</c>
+<c r="E21" s="2" t="n">
+</c>
+<c r="H21" s="3" t="n">
+</c>
+<c r="K21" s="4" t="n">
+</c>
+<c r="N21" s="5" t="n">
+</c>
+<c r="Q21" s="6" t="n">
+</c>
+<c r="T21" s="7" t="n">
+--- xl/styles.xml < edge-box
+@@ 21 1
+<borders count="8">
+@@ 30 3
+<left/>
+@@ 36 34
+<top/>
+<bottom/>
+@@ 72 3
+<left/>
+@@ 78 20
+<top/>
+<bottom/>
+@@ 100 4
+<left/>
+<right style="dashed">
+@@ 106 6
+<top/>
+<bottom/>
+@@ 114 3
+<left/>
+@@ 120 6
+<top/>
+<bottom/>
+@@ 128 3
+<left/>
+@@ 134 6
+<top/>
+<bottom/>
+@@ 142 3
+<left/>
+@@ 148 48
+<top/>
+<bottom/>
+@@ 198 3
+<left/>
+@@ 204 10
+@@ 221 1
+<cellXfs count="8">
+@@ 224 1
+@@ 231 6
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+v 0.1	87 101.5	167.4 235.1 370.4 438.2 505.8
+v 0.1	87 101.7	302.8
+v 0.1	87 116.2	99.7
+v 0.1	145.2 159.7	99.7
+v 0.1	188.8 203.3	99.7
+v 0.1	232.2 246.9	99.7
+v 0.1	275.9 290.4	99.7
+v 0.1	319.5 334	99.7
+v 0.1	363 377.6	99.7
+v 1	101.5 116.2	167.3
+v 1	130.6 159.7	167.3
+v 1 dashed	174.6 203.3	167.3
+v 1	232.2 246.9	167.3
+v 1	275.9 290.4	167.3 301.7 303.6
+v 1	319.5 334	167.3 301.7 303.6
+v 1	363 377.6	167.3 301.7 303.6
+v 1 dashed	102 114.7	235
+v 1 dashed	130.6 160.2	235
+v 1 dashed	174.6 203.1	235
+v 1 dashed	232.7 247.3	235
+v 1 dashed	277 290.9	235
+v 1 dashed	320 333.6	235
+v 1 dashed	365.3 378	235
+h 1	234.5 235.5	116.2
+v 1	101.7 116.2	301.7 303.6
+v 1	145.2 159.7	301.7 303.6
+v 1	188.8 203.3	301.7 303.6
+v 1	217.7 246.9	301.7 303.6
+v 1.9	101.5 116.2	370.4
+v 1.9	145.1 159.7	370.4
+v 1.9	188.7 203.3	370.4 438.1
+v 1.9	232.2 246.9	370.4 438.1
+v 1.9	261.3 290.4	370.4 438.1
+v 1.9	304.8 334	370.4
+v 1.9	363 377.6	370.4
+v 1.9	103.7 112.3	438.1
+v 1.9	149.8 158.4	438.1
+v 1.9	304.8 331.2	438.1
+v 1.9	363 377.3	438.1
+h 1	437.1 439.1	115.7
+v 2.9	101.5 116.2	505.8
+v 2.9	145.1 159.7	505.8
+v 2.9	188.7 203.3	505.8
+v 2.9	232.2 246.9	505.8
+v 2.9	275.8 290.4	505.8
+v 2.9	319.4 334	505.8
+v 2.9	348.4 377.6	505.8
+v 1	130.6 145.2	99.6 302.7
+v 1 dashed	174.6 187.7	99.6 302.7 370.4 438.1 505.8
+v 1	130.6 145.1	370.4 438.1 505.8
+h 1.8	437.1 439.1	146
+h 0.6	99.1 100.1	189
+h 0.6	302.2 303.2	189
+h 0.5	166.8 167.8	188.9
+h 0.5	369.9 370.9	188.9
+h 0.5	437.6 438.6	188.9
+h 0.5	505.3 506.3	188.9
+v 1	217.7 232.2	98.7 100.6 166.3 168.3 234 236 369.4 371.3 437.1 439.1 504.8 506.7
+v 1.9	261.3 275.9	99.6 167.3 235 302.7
+v 1.9	304.8 319.5	99.6 167.3 235 302.7
+v 1.9	261.3 275.8	505.8
+v 1.9	304.8 319.4	505.8
+v 2.9	348.4 363	99.6 167.3 235 302.7 370.4 438.1
+h 0.8	234.5 235.5	363.9
+
+=== edge-cross
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-box
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetPr>
+<outlinePr summaryBelow="1" summaryRight="1"/>
+<pageSetUpPr/>
+</sheetPr>
+<dimension ref="B2:U21"/>
+<sheetViews>
+<sheetView workbookViewId="0">
+<selection activeCell="A1" sqref="A1"/>
+</sheetView>
+</sheetViews>
+<sheetFormatPr baseColWidth="8" defaultRowHeight="15"/>
+<cols>
+<col width="4" customWidth="1" min="1" max="1"/>
+<col width="4" customWidth="1" min="2" max="2"/>
+<col width="4" customWidth="1" min="3" max="3"/>
+<col width="4" customWidth="1" min="4" max="4"/>
+<col width="4" customWidth="1" min="5" max="5"/>
+<col width="4" customWidth="1" min="6" max="6"/>
+<col width="4" customWidth="1" min="7" max="7"/>
+<col width="4" customWidth="1" min="8" max="8"/>
+<col width="4" customWidth="1" min="9" max="9"/>
+<col width="4" customWidth="1" min="10" max="10"/>
+<col width="4" customWidth="1" min="11" max="11"/>
+<col width="4" customWidth="1" min="12" max="12"/>
+<col width="4" customWidth="1" min="13" max="13"/>
+<col width="4" customWidth="1" min="14" max="14"/>
+<col width="4" customWidth="1" min="15" max="15"/>
+<col width="4" customWidth="1" min="16" max="16"/>
+<col width="4" customWidth="1" min="17" max="17"/>
+<col width="4" customWidth="1" min="18" max="18"/>
+<col width="4" customWidth="1" min="19" max="19"/>
+<col width="4" customWidth="1" min="20" max="20"/>
+<col width="4" customWidth="1" min="21" max="21"/>
+<col width="4" customWidth="1" min="22" max="22"/>
+<col width="4" customWidth="1" min="23" max="23"/>
+<col width="4" customWidth="1" min="24" max="24"/>
+</cols>
+<sheetData>
+<row r="2">
+<c r="B2" s="1" t="n">
+</c>
+<c r="C2" s="2" t="n">
+</c>
+<c r="E2" s="3" t="n">
+</c>
+<c r="F2" s="2" t="n">
+</c>
+<c r="H2" s="4" t="n">
+</c>
+<c r="I2" s="2" t="n">
+</c>
+<c r="K2" s="5" t="n">
+</c>
+<c r="L2" s="2" t="n">
+</c>
+<c r="N2" s="6" t="n">
+</c>
+<c r="O2" s="2" t="n">
+</c>
+<c r="Q2" s="7" t="n">
+</c>
+<c r="R2" s="2" t="n">
+</c>
+<c r="T2" s="8" t="n">
+</c>
+<c r="U2" s="2" t="n">
+</c>
+</row>
+<row r="3">
+<c r="B3" s="9" t="n">
+</c>
+<c r="E3" s="10" t="n">
+</c>
+<c r="H3" s="11" t="n">
+</c>
+<c r="K3" s="12" t="n">
+</c>
+<c r="N3" s="13" t="n">
+</c>
+<c r="Q3" s="14" t="n">
+</c>
+<c r="T3" s="15" t="n">
+</c>
+</row>
+<row r="5">
+<c r="B5" s="16" t="n">
+</c>
+<c r="C5" s="17" t="n">
+</c>
+<c r="E5" s="18" t="n">
+</c>
+<c r="F5" s="17" t="n">
+</c>
+<c r="H5" s="19" t="n">
+</c>
+<c r="I5" s="17" t="n">
+</c>
+<c r="K5" s="20" t="n">
+</c>
+<c r="L5" s="17" t="n">
+</c>
+<c r="N5" s="21" t="n">
+</c>
+<c r="O5" s="17" t="n">
+</c>
+<c r="Q5" s="22" t="n">
+</c>
+<c r="R5" s="17" t="n">
+</c>
+<c r="T5" s="23" t="n">
+</c>
+<c r="U5" s="17" t="n">
+</c>
+</row>
+<row r="6">
+<c r="B6" s="9" t="n">
+</c>
+<c r="E6" s="10" t="n">
+</c>
+<c r="H6" s="11" t="n">
+</c>
+<c r="K6" s="12" t="n">
+</c>
+<c r="N6" s="13" t="n">
+</c>
+<c r="Q6" s="14" t="n">
+</c>
+<c r="T6" s="15" t="n">
+</c>
+</row>
+<row r="8">
+<c r="B8" s="24" t="n">
+</c>
+<c r="C8" s="25" t="n">
+</c>
+<c r="E8" s="26" t="n">
+</c>
+<c r="F8" s="25" t="n">
+</c>
+<c r="H8" s="27" t="n">
+</c>
+<c r="I8" s="25" t="n">
+</c>
+<c r="K8" s="28" t="n">
+</c>
+<c r="L8" s="25" t="n">
+</c>
+<c r="N8" s="29" t="n">
+</c>
+<c r="O8" s="25" t="n">
+</c>
+<c r="Q8" s="30" t="n">
+</c>
+<c r="R8" s="25" t="n">
+</c>
+<c r="T8" s="31" t="n">
+</c>
+<c r="U8" s="25" t="n">
+</c>
+</row>
+<row r="9">
+<c r="B9" s="9" t="n">
+</c>
+<c r="E9" s="10" t="n">
+</c>
+<c r="H9" s="11" t="n">
+</c>
+<c r="K9" s="12" t="n">
+</c>
+<c r="N9" s="13" t="n">
+</c>
+<c r="Q9" s="14" t="n">
+</c>
+<c r="T9" s="15" t="n">
+</c>
+</row>
+<row r="11">
+<c r="B11" s="32" t="n">
+</c>
+<c r="C11" s="33" t="n">
+</c>
+<c r="E11" s="34" t="n">
+</c>
+<c r="F11" s="33" t="n">
+</c>
+<c r="H11" s="35" t="n">
+</c>
+<c r="I11" s="33" t="n">
+</c>
+<c r="K11" s="36" t="n">
+</c>
+<c r="L11" s="33" t="n">
+</c>
+<c r="N11" s="37" t="n">
+</c>
+<c r="O11" s="33" t="n">
+</c>
+<c r="Q11" s="38" t="n">
+</c>
+<c r="R11" s="33" t="n">
+</c>
+<c r="T11" s="39" t="n">
+</c>
+<c r="U11" s="33" t="n">
+</c>
+</row>
+<row r="12">
+<c r="B12" s="9" t="n">
+</c>
+<c r="E12" s="10" t="n">
+</c>
+<c r="H12" s="11" t="n">
+</c>
+<c r="K12" s="12" t="n">
+</c>
+<c r="N12" s="13" t="n">
+</c>
+<c r="Q12" s="14" t="n">
+</c>
+<c r="T12" s="15" t="n">
+</c>
+</row>
+<row r="14">
+<c r="B14" s="40" t="n">
+</c>
+<c r="C14" s="41" t="n">
+</c>
+<c r="E14" s="42" t="n">
+</c>
+<c r="F14" s="41" t="n">
+</c>
+<c r="H14" s="43" t="n">
+</c>
+<c r="I14" s="41" t="n">
+</c>
+<c r="K14" s="44" t="n">
+</c>
+<c r="L14" s="41" t="n">
+</c>
+<c r="N14" s="45" t="n">
+</c>
+<c r="O14" s="41" t="n">
+</c>
+<c r="Q14" s="46" t="n">
+</c>
+<c r="R14" s="41" t="n">
+</c>
+<c r="T14" s="47" t="n">
+</c>
+<c r="U14" s="41" t="n">
+</c>
+</row>
+<row r="15">
+<c r="B15" s="9" t="n">
+</c>
+<c r="E15" s="10" t="n">
+</c>
+<c r="H15" s="11" t="n">
+</c>
+<c r="K15" s="12" t="n">
+</c>
+<c r="N15" s="13" t="n">
+</c>
+<c r="Q15" s="14" t="n">
+</c>
+<c r="T15" s="15" t="n">
+</c>
+</row>
+<row r="17">
+<c r="B17" s="48" t="n">
+</c>
+<c r="C17" s="49" t="n">
+</c>
+<c r="E17" s="50" t="n">
+</c>
+<c r="F17" s="49" t="n">
+</c>
+<c r="H17" s="51" t="n">
+</c>
+<c r="I17" s="49" t="n">
+</c>
+<c r="K17" s="52" t="n">
+</c>
+<c r="L17" s="49" t="n">
+</c>
+<c r="N17" s="53" t="n">
+</c>
+<c r="O17" s="49" t="n">
+</c>
+<c r="Q17" s="54" t="n">
+</c>
+<c r="R17" s="49" t="n">
+</c>
+<c r="T17" s="55" t="n">
+</c>
+<c r="U17" s="49" t="n">
+</c>
+</row>
+<row r="18">
+<c r="B18" s="9" t="n">
+</c>
+<c r="E18" s="10" t="n">
+</c>
+<c r="H18" s="11" t="n">
+</c>
+<c r="K18" s="12" t="n">
+</c>
+<c r="N18" s="13" t="n">
+</c>
+<c r="Q18" s="14" t="n">
+</c>
+<c r="T18" s="15" t="n">
+</c>
+</row>
+<row r="20">
+<c r="B20" s="56" t="n">
+</c>
+<c r="C20" s="57" t="n">
+</c>
+<c r="E20" s="58" t="n">
+</c>
+<c r="F20" s="57" t="n">
+</c>
+<c r="H20" s="59" t="n">
+</c>
+<c r="I20" s="57" t="n">
+</c>
+<c r="K20" s="60" t="n">
+</c>
+<c r="L20" s="57" t="n">
+</c>
+<c r="N20" s="61" t="n">
+</c>
+<c r="O20" s="57" t="n">
+</c>
+<c r="Q20" s="62" t="n">
+</c>
+<c r="R20" s="57" t="n">
+</c>
+<c r="T20" s="63" t="n">
+</c>
+<c r="U20" s="57" t="n">
+</c>
+</row>
+<row r="21">
+<c r="B21" s="9" t="n">
+</c>
+<c r="E21" s="10" t="n">
+</c>
+<c r="H21" s="11" t="n">
+</c>
+<c r="K21" s="12" t="n">
+</c>
+<c r="N21" s="13" t="n">
+</c>
+<c r="Q21" s="14" t="n">
+</c>
+<c r="T21" s="15" t="n">
+</c>
+</row>
+</sheetData>
+<printOptions gridLines="0"/>
+<pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/>
+<pageSetup paperSize="9"/>
+</worksheet>
+--- xl/styles.xml < edge-box
+@@ 21 1
+<borders count="64">
+@@ 30 1
+<left/>
+<right style="hair">
+@@ 32 1
+</right>
+<top/>
+@+ 39 5
+<left/>
+<right/>
+<top/>
+@+ 39 5
+<left/>
+@@ 36 1
+@+ 214 3
+<border>
+<left/>
+<right style="thin">
+@@ 38 1
+</right>
+<top/>
+@@ 44 1
+<left/>
+<right style="thin">
+@@ 46 2
+</right>
+@+ 214 3
+<border>
+<left/>
+<right style="dashed">
+@@ 50 1
+<top/>
+<bottom style="hair">
+@@ 52 2
+@+ 209 4
+<right style="dashed">
+@@ 55 0
+</right>
+@+ 214 3
+<border>
+<left/>
+@+ 117 3
+<top/>
+@+ 39 2
+@@ 58 1
+<left/>
+<right style="double">
+@@ 60 2
+</right>
+@+ 214 3
+<border>
+<left/>
+<right style="medium">
+@@ 64 1
+<top/>
+<bottom style="hair">
+@@ 66 2
+@+ 209 4
+<right style="medium">
+@@ 69 0
+</right>
+@+ 214 3
+<border>
+<left/>
+@+ 145 3
+<top/>
+@+ 39 2
+@@ 72 1
+<left/>
+<right style="mediumDashed">
+@@ 74 1
+</right>
+@+ 214 3
+<border>
+<left/>
+@+ 201 3
+<top/>
+@+ 39 5
+<left/>
+@+ 201 3
+@+ 214 3
+<border>
+<left/>
+@+ 33 3
+<top/>
+@+ 81 5
+<left/>
+<right/>
+<top/>
+@+ 81 5
+<left/>
+@@ 78 1
+<top/>
+<bottom style="thin">
+@@ 80 1
+@+ 209 4
+@+ 61 3
+<top/>
+@@ 86 1
+<left/>
+<right style="double">
+@@ 88 2
+</right>
+<top/>
+<bottom style="thin">
+@@ 91 0
+@+ 209 4
+@+ 131 2
+@@ 92 1
+<top/>
+<bottom style="thin">
+@@ 94 2
+@+ 209 4
+<right style="mediumDashed">
+@@ 97 0
+</right>
+<top/>
+@+ 81 2
+@@ 100 1
+<left/>
+<right style="thick">
+@@ 102 2
+</right>
+<top/>
+<bottom style="thin">
+@@ 105 0
+@+ 209 4
+@+ 33 2
+@@ 106 1
+<top/>
+<bottom style="dashed">
+@@ 108 2
+@+ 209 6
+<bottom style="dashed">
+@@ 114 1
+<left/>
+<right style="thin">
+@@ 116 1
+</right>
+<top/>
+@+ 67 5
+<left/>
+@+ 61 3
+<top/>
+@+ 67 5
+<left/>
+@@ 120 1
+<top/>
+<bottom style="dashed">
+@@ 122 1
+@+ 209 4
+@+ 131 3
+<top/>
+@+ 67 5
+<left/>
+@+ 145 3
+<top/>
+@+ 67 5
+<left/>
+@+ 201 3
+<top/>
+@+ 67 5
+<left/>
+@+ 33 3
+<top/>
+@@ 128 1
+<left/>
+<right/>
+<top/>
+<bottom style="double">
+@@ 130 1
+@+ 209 4
+@+ 75 3
+<top/>
+@+ 123 5
+<left/>
+@+ 61 3
+<top/>
+@+ 123 5
+<left/>
+@+ 117 3
+<top/>
+@+ 123 5
+<left/>
+@@ 134 1
+<top/>
+<bottom style="double">
+@@ 136 1
+@+ 209 4
+@+ 145 3
+<top/>
+@+ 123 5
+<left/>
+@+ 201 3
+<top/>
+@+ 123 5
+<left/>
+@+ 33 3
+<top/>
+@@ 142 1
+<left/>
+<right/>
+<top/>
+<bottom style="medium">
+@@ 144 2
+@+ 209 4
+<right style="thin">
+@@ 148 1
+<top/>
+<bottom style="medium">
+@@ 150 2
+@+ 209 4
+<right style="dashed">
+@@ 153 0
+</right>
+<top/>
+@+ 137 2
+@@ 156 1
+<left/>
+<right style="double">
+@@ 158 2
+</right>
+<top/>
+<bottom style="medium">
+@@ 161 0
+@+ 209 4
+@+ 131 2
+@@ 162 1
+<top/>
+<bottom style="medium">
+@@ 164 2
+@+ 209 4
+<right style="mediumDashed">
+@@ 167 0
+</right>
+<top/>
+@+ 137 2
+@@ 170 1
+<left/>
+<right style="thick">
+@@ 172 2
+</right>
+<top/>
+<bottom style="medium">
+@@ 175 0
+@+ 209 4
+@+ 33 2
+@@ 176 1
+<top/>
+<bottom style="mediumDashed">
+@@ 178 2
+@+ 209 6
+<bottom style="mediumDashed">
+@@ 184 1
+<left/>
+<right style="thin">
+@@ 186 2
+</right>
+<top/>
+<bottom style="mediumDashed">
+@@ 189 0
+@+ 209 4
+@+ 61 2
+@@ 190 1
+<top/>
+<bottom style="mediumDashed">
+@@ 192 2
+@+ 209 4
+<right style="double">
+@@ 195 0
+</right>
+<top/>
+@+ 151 2
+@@ 198 1
+<left/>
+<right style="medium">
+@@ 200 1
+</right>
+<top/>
+@+ 151 5
+<left/>
+@+ 145 3
+<top/>
+@+ 151 5
+<left/>
+@@ 204 1
+<top/>
+<bottom style="mediumDashed">
+@@ 206 1
+@+ 209 4
+@+ 33 3
+<top/>
+@@ 215 1
+@+ 207 3
+@@ 217 0
+<border>
+<left/>
+@+ 75 3
+<top/>
+@+ 207 6
+@+ 61 3
+<top/>
+@+ 207 6
+@+ 117 3
+<top/>
+@+ 207 6
+@+ 131 3
+<top/>
+@+ 207 6
+@+ 145 3
+<top/>
+@+ 207 6
+@+ 201 3
+<top/>
+@+ 207 4
+@@ 221 1
+<cellXfs count="64">
+@@ 224 1
+@@ 226 1
+@@ 228 1
+@@ 230 1
+@@ 232 1
+@@ 234 1
+@@ 236 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="14" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="3" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="5" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="7" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="9" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="11" pivotButton="0" quotePrefix="0" xfId="0"/>
+@@ 237 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="15" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="16" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="17" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="18" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="19" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="20" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="21" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="22" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="23" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="24" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="25" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="26" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="27" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="28" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="29" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="30" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="31" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="32" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="33" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="34" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="35" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="36" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="37" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="38" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="39" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="40" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="41" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="42" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="43" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="44" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="45" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="46" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="47" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="48" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="49" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="50" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="51" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="52" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="53" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="54" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="55" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="56" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="57" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="58" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="59" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="60" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="61" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="62" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="63" pivotButton="0" quotePrefix="0" xfId="0"/>
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+h 0.1	77.1 122.3	101.6
+h 0.1	144.7 190	101.6
+h 0.1	212.4 257.7	101.6
+h 0.1	280.1 325.4	101.6
+h 0.1	347.8 393.1	101.6
+h 0.1	415.5 460.8	101.6
+h 0.1	483.2 528.5	101.6
+v 0.1	87 116.2	99.7
+v 0.1	130.6 159.7	99.7
+v 0.1	174.1 203.3	99.7
+v 0.1	217.7 246.9	99.7
+v 0.1	261.3 290.4	99.7
+v 0.1	304.9 334	99.7
+v 0.1	348.4 377.6	99.7
+v 1	87 116.2	167.3 301.7 303.6
+v 1	130.6 159.7	167.3 301.7 303.6
+v 1	174.1 203.3	167.3 301.7 303.6
+v 1	217.7 246.9	167.3 301.7 303.6
+v 1	261.3 290.4	167.3 301.7 303.6
+v 1	304.9 334	167.3
+v 1	348.4 377.6	167.3 301.7 303.6
+h 0.4	234.5 235.5	87.7 231.1
+v 1 dashed	88.8 114.7	235
+v 1 dashed	131.1 160.2	235
+v 1 dashed	174.6 203.1	235
+v 1 dashed	219.4 229.9	235
+v 1 dashed	234.7 247.3	235
+v 1 dashed	261.8 290.9	235
+v 1 dashed	305.3 333.6	235
+v 1 dashed	350 360.5	235
+v 1 dashed	365.3 378	235
+h 1	234.5 235.5	116.2
+v 1	304.8 334	301.7 303.6
+v 1.9	87 116.2	370.4
+v 1.9	130.6 159.7	370.4
+v 1.9	174.1 203.3	370.4 438.1
+v 1.9	217.7 246.9	370.4
+v 1.9	261.3 290.4	370.4
+v 1.9	304.8 334	370.4
+v 1.9	348.4 377.6	370.4
+v 1.9	87 112.3	438.1
+v 1.9	130.6 158.4	438.1
+v 1.9	218.9 227.5	438.1
+v 1.9	233.7 246.9	438.1
+v 1.9	265 290.4	438.1
+v 1.9	304.8 331.2	438.1
+v 1.9	348.4 361.5	438.1
+v 1.9	368.7 377.3	438.1
+h 1	437.1 439.1	115.7
+v 2.9	87 116.2	505.8
+v 2.9	130.6 159.7	505.8
+v 2.9	174.1 203.3	505.8
+v 2.9	217.7 246.9	505.8
+v 2.9	261.3 290.4	505.8
+v 2.9	304.8 334	505.8
+v 2.9	348.4 377.6	505.8
+h 1	77.1 122.3	145.1 231.3 233.2
+h 1	144.7 190	145.1 231.3 233.2
+h 1	212.4 257.7	145.1 231.3 233.2
+h 1	280.1 325.4	145.1 231.3 233.2
+h 1	347.8 393.1	145.1 231.3 233.2
+h 1	415.5 460.8	145.1 231.3 233.2
+h 1	483.2 528.5	145.1 231.3 233.2
+h 1 dashed	77.5 122.4	188.7
+h 1 dashed	146.4 190.5	188.7
+h 1 dashed	212.9 256.9	188.7
+h 1 dashed	280.9 325.9	188.7
+h 1 dashed	350 368.2	188.7
+h 1 dashed	373 393.6	188.7
+h 1 dashed	416 460.4	188.7
+h 1 dashed	484.4 528.9	188.7
+v 0.2	188.2 189.1	145.3 168.4 371.9
+v 0.4	188.2 189.1	258
+v 0.7	188.2 189.1	348.7 369.6
+h 0.2	234.5 235.5	218.3
+h 0.4	437.1 439.1	230.6
+h 1.9	77.1 122.3	275.8
+h 1.9	144.7 190	275.8
+h 1.9	212.4 257.7	275.8
+h 1.9	280.1 325.4	275.8
+h 1.9	347.8 393.1	275.8
+h 1.9	415.5 460.8	275.8
+h 1.9	483.2 528.5	275.8
+h 0.9	437.1 439.1	261.7
+v 0.7	318.4 320.3	77.4 369.1
+h 1.9	80.7 122.3	319.4
+h 1.9 dashed	144.7 190	319.4
+h 1.9 dashed	212.4 257.7	319.4
+h 1.9	280.1 296.7	319.4
+h 1.9 dashed	304.1 325.4	319.4
+h 1.9	347.8 365.8	319.4
+h 1.9	371.4 388.9	319.4
+h 1.9	415.5 458	319.4
+h 1.9	483.9 527.1	319.4
+v 1.7	318.4 320.3	300.4
+v 1.3	318.4 320.3	392.4
+h 2.9	77.1 122.3	362.9
+h 2.9	144.7 190	362.9
+h 2.9	212.4 257.7	362.9
+h 2.9	280.1 325.4	362.9
+h 2.9	347.8 393.1	362.9
+h 2.9	415.5 460.8	362.9
+h 2.9	483.2 528.5	362.9
+h 0.1	234.5 235.5	348.9
+h 0.5	234.5 235.5	361.7
+h 1.4	437.1 439.1	365.1
+
+=== edge-mix
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-box
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < edge-cross
+@@ 6 1
+<dimension ref="B2:N14"/>
+@@ 43 3
+<c r="D2" s="2" t="n">
+@@ 47 1
+<c r="F2" s="3" t="n">
+@@ 51 29
+<c r="J2" s="5" t="n">
+@@ 81 1
+<c r="L2" s="6" t="n">
+@@ 83 1
+<c r="N2" s="7" t="n">
+@@ 86 16
+<row r="4">
+<c r="B4" s="8" t="n">
+@@ 103 1
+<c r="D4" s="9" t="n">
+@@ 105 1
+<c r="F4" s="10" t="n">
+@@ 107 1
+<c r="H4" s="11" t="n">
+@@ 109 1
+<c r="J4" s="12" t="n">
+@@ 111 1
+<c r="L4" s="13" t="n">
+@@ 113 1
+<c r="N4" s="14" t="n">
+@@ 117 1
+<c r="B6" s="15" t="n">
+@@ 119 1
+<c r="D6" s="16" t="n">
+@@ 121 1
+<c r="F6" s="17" t="n">
+@@ 123 1
+<c r="H6" s="18" t="n">
+@@ 125 1
+<c r="J6" s="19" t="n">
+@@ 127 1
+<c r="L6" s="20" t="n">
+@@ 129 1
+<c r="N6" s="21" t="n">
+@@ 133 31
+<c r="B8" s="22" t="n">
+@@ 165 1
+<c r="D8" s="23" t="n">
+@@ 167 1
+<c r="F8" s="24" t="n">
+@@ 169 1
+<c r="H8" s="25" t="n">
+@@ 171 1
+<c r="J8" s="26" t="n">
+@@ 173 1
+<c r="L8" s="27" t="n">
+@@ 175 1
+<c r="N8" s="28" t="n">
+@@ 178 16
+<row r="10">
+<c r="B10" s="29" t="n">
+@@ 195 1
+<c r="D10" s="30" t="n">
+@@ 197 1
+<c r="F10" s="31" t="n">
+@@ 199 1
+<c r="H10" s="32" t="n">
+@@ 201 1
+<c r="J10" s="33" t="n">
+@@ 203 1
+<c r="L10" s="34" t="n">
+@@ 205 1
+<c r="N10" s="35" t="n">
+@@ 209 1
+<c r="B12" s="36" t="n">
+@@ 211 1
+<c r="D12" s="37" t="n">
+@@ 213 1
+<c r="F12" s="38" t="n">
+@@ 215 1
+<c r="H12" s="39" t="n">
+@@ 217 1
+<c r="J12" s="40" t="n">
+@@ 219 1
+<c r="L12" s="41" t="n">
+@@ 221 1
+<c r="N12" s="42" t="n">
+@@ 225 123
+<c r="B14" s="43" t="n">
+@@ 349 1
+<c r="D14" s="44" t="n">
+@@ 351 1
+<c r="F14" s="45" t="n">
+@@ 353 1
+<c r="H14" s="46" t="n">
+@@ 355 1
+<c r="J14" s="47" t="n">
+@@ 357 1
+<c r="L14" s="48" t="n">
+@@ 359 1
+<c r="N14" s="49" t="n">
+--- xl/styles.xml < edge-box
+@@ 21 1
+<borders count="50">
+@@ 44 1
+<left style="thin">
+@@ 47 1
+<right style="thin">
+@@ 50 1
+<top style="hair">
+@@ 53 1
+<bottom style="hair">
+@@ 64 1
+<top style="hair">
+@@ 67 1
+<bottom style="hair">
+@@ 72 0
+@+ 114 6
+@+ 36 8
+@+ 128 6
+@+ 36 8
+@+ 142 6
+@+ 36 8
+@+ 198 6
+@+ 36 8
+@+ 30 6
+@+ 78 8
+@@ 86 1
+<left style="dashed">
+@@ 89 1
+<right style="dashed">
+@@ 92 1
+<top style="thin">
+@@ 95 1
+<bottom style="thin">
+@@ 100 1
+<left style="double">
+@@ 103 1
+<right style="double">
+@@ 106 1
+<top style="thin">
+@@ 109 1
+<bottom style="thin">
+@@ 114 0
+@+ 128 6
+@+ 78 8
+@+ 142 6
+@+ 78 8
+@+ 198 6
+@+ 78 8
+@+ 30 6
+@+ 64 14
+@+ 64 8
+@+ 58 14
+@@ 120 0
+@+ 64 8
+@+ 128 6
+@+ 64 8
+@+ 142 6
+@+ 64 8
+@+ 198 6
+@+ 64 8
+@+ 30 6
+@@ 128 0
+@+ 72 6
+@+ 120 8
+@+ 58 6
+@+ 120 8
+@+ 114 14
+@@ 134 0
+@+ 120 8
+@+ 142 6
+@+ 120 8
+@+ 198 6
+@+ 120 8
+@+ 30 6
+@@ 142 0
+@+ 72 6
+@+ 134 8
+@+ 58 6
+@+ 134 8
+@+ 114 6
+@+ 134 8
+@+ 128 14
+@@ 148 0
+@+ 134 8
+@+ 198 6
+@+ 134 8
+@+ 30 6
+@@ 156 1
+<left style="thin">
+@@ 159 1
+<right style="thin">
+@@ 162 1
+<top style="mediumDashed">
+@@ 165 1
+<bottom style="mediumDashed">
+@@ 170 1
+<left style="dashed">
+@@ 173 1
+<right style="dashed">
+@@ 176 1
+<top style="mediumDashed">
+@@ 179 1
+<bottom style="mediumDashed">
+@@ 184 1
+<left style="double">
+@@ 187 1
+<right style="double">
+@@ 190 1
+<top style="mediumDashed">
+@@ 193 1
+<bottom style="mediumDashed">
+@@ 198 0
+@+ 128 6
+@+ 148 8
+@+ 142 14
+@@ 204 0
+@+ 148 8
+@+ 30 6
+@@ 212 4
+@+ 72 6
+@+ 204 6
+@@ 217 0
+@+ 57 7
+@+ 204 8
+@+ 114 6
+@+ 204 8
+@+ 128 6
+@+ 204 8
+@+ 142 6
+@+ 204 8
+@+ 198 13
+@@ 221 1
+<cellXfs count="50">
+@@ 224 1
+@@ 237 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="14" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="15" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="16" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="17" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="18" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="19" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="20" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="21" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="22" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="23" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="24" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="25" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="26" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="27" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="28" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="29" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="30" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="31" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="32" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="33" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="34" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="35" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="36" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="37" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="38" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="39" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="40" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="41" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="42" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="43" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="44" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="45" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="46" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="47" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="48" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="49" pivotButton="0" quotePrefix="0" xfId="0"/>
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+h 0.1	77.2 99.7	87.1 101.6
+h 0.1	122.7 144.3	87.1 101.6
+h 0.1	167.8 189.4	87.1 101.6
+h 0.1	211 236.4	87.1 101.6
+h 0.1	258.5 279.2	87.1 101.6
+h 0.1	303.6 324.3	87.1 101.6
+h 0.1	349.3 368.9	87.1 101.6
+v 0.1	87 101.7	77.1
+v 0.1	116.5 130.1	77.1 99.7
+v 0.1	145.6 159.1	77.1 99.7
+v 0.1	172.7 190.1	77.1 99.7
+v 0.1	204.1 216.7	77.1 99.7
+v 0.1	233.2 245.8	77.1 99.7
+v 0.1	262.7 274.4	77.1 99.7
+v 0.1	87.1 101.7	99.7
+h 1	77.1 99.7	116.1 130.6
+h 1	122.7 145.2	116.1 130.6
+h 1	166.8 190.4	116.1 130.6
+h 1	211 236.4	116.1 130.6 173.2 189.6
+h 1	258.5 279.2	116.1 130.6 173.2 175.1 187.7 189.6
+h 1	303.6 324.3	116.1 130.6 173.2 175.1 187.7 189.6
+h 1	349.3 368.9	116.1 130.6 173.2 175.1 187.7 189.6
+v 1	87 101.7	122.2 144.7
+v 1	115.6 131.1	122.2
+v 1	144.6 160.1	122.2 144.7
+v 1	172.7 190.1	122.2 144.7 211.5 236
+v 1	204.1 216.7	122.2 144.7 211.5 213.4 234 236
+v 1	233.2 245.8	122.2 144.7 211.5 213.4 234 236
+v 1	262.7 274.4	122.2 144.7 211.5 213.4 234 236
+v 1	116.5 131.1	144.7
+h 0.4	166.8 167.8	87.7 145.3
+h 0.4	189.4 190.4	87.7
+v 1 dashed	88.8 102.1	167.3 189.9
+v 1 dashed	117 130.1	167.3 189.9
+v 1 dashed	146.4 160.6	167.3 189.9
+v 1 dashed	173.3 190.6	167.3 189.9
+v 1 dashed	204.6 217.2	167.3 189.9
+v 1 dashed	234.7 245.3	167.3 189.9
+v 1 dashed	263.2 274.8	167.3 189.9
+v 1	87.1 101.5	211.5 213.4 234 236
+v 1	116.5 130.1	211.5 213.4 234 236
+v 1	145.6 159.1	211.5 213.4 234 236
+v 1	175.6 187.2	213.4 234
+v 1.9	87 101.7	257.6 280.1
+v 1.9	115.6 131.1	257.6 280.1 302.7 325.3
+v 1.9	144.6 160.1	257.6 280.1
+v 1.9	172.7 190.1	257.6 280.1
+v 1.9	202.2 218.7	257.6
+v 1.9	231.3 247.7	257.6 280.1 302.7
+v 1.9	262.7 274.4	257.6 280.1
+v 1.9	204.1 218.7	280.1
+v 1.9	87 100.8	302.7 325.3
+v 1.9	144.6 158.4	302.7 325.3
+v 1.9	172.8 190.1	302.7 325.3
+v 1.9	207.4 216	302.7 325.3
+v 1.9	265 273.6	302.7 325.3
+v 1.9	233.2 247.7	325.3
+v 2.9	87 101.7	347.8 370.4
+v 2.9	115.6 131.1	347.8 370.4
+v 2.9	144.6 160.1	347.8 370.4
+v 2.9	172.7 190.1	347.8 370.4
+v 2.9	202.2 218.7	347.8 370.4
+v 2.9	231.3 247.7	347.8 370.4
+v 2.9	259.8 277.2	347.8
+v 2.9	262.7 277.2	370.4
+h 1 dashed	77.5 99.4	145.1 159.6
+h 1 dashed	123.4 144.7	145.1 159.6
+h 1 dashed	169.5 190.8	145.1 159.6
+h 1 dashed	211.7 236.9	145.1 159.6
+h 1 dashed	259 279.6	145.1 159.6
+h 1 dashed	304.1 324.8	145.1 159.6
+h 1 dashed	350 368.2	145.1 159.6
+v 0.2	144.6 145.6	168.4 369.3
+v 0.2	159.1 160.1	168.4 369.3
+h 1	77.2 99.6	173.2 175.1 187.7 189.6
+h 1	122.7 144.3	173.2 175.1 187.7 189.6
+h 1	167.8 189.4	173.2 175.1 187.7 189.6
+h 1	212.9 234.5	175.1 187.7
+h 1.9	77.1 99.7	203.2 217.7
+h 1.9	121.7 145.2	203.2 217.7
+h 1.9	166.8 190.4	203.2 217.7
+h 1.9	211 236.4	203.2 217.7 232.2 246.7
+h 1.9	258.5 281.1	203.2 217.7
+h 1.9	301.7 326.2	203.2 217.7
+h 1.9	349.3 368.9	203.2 217.7
+v 0.7	231.3 233.2	77.4
+v 0.7	245.8 247.7	77.4
+h 1.9	80.7 99.7	232.2 246.7
+h 1.9 dashed	121.7 145.2	232.2 246.7
+h 1.9 dashed	166.8 190.4	232.2 246.7
+h 1.9 dashed	258.5 279.2	232.2 246.7
+h 1.9 dashed	303.6 326.2	232.2 246.7
+h 1.9	349.3 365.8	232.2 246.7
+h 0.4	301.7 303.7	204.3
+h 0.4	324.3 326.2	204.3
+h 2.9	77.1 99.7	261.3 275.8
+h 2.9	121.7 145.2	261.3 275.8
+h 2.9	166.8 190.4	261.3 275.8
+h 2.9	211 236.4	261.3 275.8
+h 2.9	256.6 281.1	261.3 275.8
+h 2.9	301.7 326.2	261.3 275.8
+h 2.9	349.3 371.8	261.3 275.8
+h 0.1	166.8 167.8	233.7
+h 0.1	189.4 190.4	233.7
+v 0.2	231.3 233.2	368.8
+v 0.2	245.8 247.7	368.8
+
+=== edge-one
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-box
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetPr>
+<outlinePr summaryBelow="1" summaryRight="1"/>
+<pageSetUpPr/>
+</sheetPr>
+<dimension ref="B2:J26"/>
+<sheetViews>
+<sheetView workbookViewId="0">
+<selection activeCell="A1" sqref="A1"/>
+</sheetView>
+</sheetViews>
+<sheetFormatPr baseColWidth="8" defaultRowHeight="15"/>
+<cols>
+<col width="6" customWidth="1" min="1" max="1"/>
+<col width="6" customWidth="1" min="2" max="2"/>
+<col width="6" customWidth="1" min="3" max="3"/>
+<col width="6" customWidth="1" min="4" max="4"/>
+<col width="6" customWidth="1" min="5" max="5"/>
+<col width="6" customWidth="1" min="6" max="6"/>
+<col width="6" customWidth="1" min="7" max="7"/>
+<col width="6" customWidth="1" min="8" max="8"/>
+<col width="6" customWidth="1" min="9" max="9"/>
+</cols>
+<sheetData>
+<row r="2">
+<c r="B2" s="1" t="n">
+</c>
+<c r="D2" s="2" t="n">
+</c>
+<c r="F2" s="3" t="n">
+</c>
+<c r="H2" s="4" t="n">
+</c>
+<c r="J2" s="5" t="inlineStr">
+<is>
+<t>x</t>
+</is>
+</c>
+</row>
+<row r="4">
+<c r="B4" s="6" t="n">
+</c>
+<c r="D4" s="7" t="n">
+</c>
+<c r="F4" s="8" t="n">
+</c>
+<c r="H4" s="9" t="n">
+</c>
+</row>
+<row r="6">
+<c r="B6" s="10" t="n">
+</c>
+<c r="D6" s="11" t="n">
+</c>
+<c r="F6" s="12" t="n">
+</c>
+<c r="H6" s="13" t="n">
+</c>
+</row>
+<row r="8">
+<c r="B8" s="14" t="n">
+</c>
+<c r="D8" s="15" t="n">
+</c>
+<c r="F8" s="16" t="n">
+</c>
+<c r="H8" s="17" t="n">
+</c>
+</row>
+<row r="10">
+<c r="B10" s="18" t="n">
+</c>
+<c r="D10" s="19" t="n">
+</c>
+<c r="F10" s="20" t="n">
+</c>
+<c r="H10" s="21" t="n">
+</c>
+</row>
+<row r="12">
+<c r="B12" s="22" t="n">
+</c>
+<c r="D12" s="23" t="n">
+</c>
+<c r="F12" s="24" t="n">
+</c>
+<c r="H12" s="25" t="n">
+</c>
+</row>
+<row r="14">
+<c r="B14" s="26" t="n">
+</c>
+<c r="D14" s="27" t="n">
+</c>
+<c r="F14" s="28" t="n">
+</c>
+<c r="H14" s="29" t="n">
+</c>
+</row>
+<row r="16">
+<c r="B16" s="30" t="n">
+</c>
+<c r="D16" s="31" t="n">
+</c>
+<c r="F16" s="32" t="n">
+</c>
+<c r="H16" s="33" t="n">
+</c>
+</row>
+<row r="18">
+<c r="B18" s="34" t="n">
+</c>
+<c r="D18" s="35" t="n">
+</c>
+<c r="F18" s="36" t="n">
+</c>
+<c r="H18" s="37" t="n">
+</c>
+</row>
+<row r="20">
+<c r="B20" s="38" t="n">
+</c>
+<c r="D20" s="39" t="n">
+</c>
+<c r="F20" s="40" t="n">
+</c>
+<c r="H20" s="41" t="n">
+</c>
+</row>
+<row r="22">
+<c r="B22" s="42" t="n">
+</c>
+<c r="D22" s="43" t="n">
+</c>
+<c r="F22" s="44" t="n">
+</c>
+<c r="H22" s="45" t="n">
+</c>
+</row>
+<row r="24">
+<c r="B24" s="46" t="n">
+</c>
+<c r="D24" s="47" t="n">
+</c>
+<c r="F24" s="48" t="n">
+</c>
+<c r="H24" s="49" t="n">
+</c>
+</row>
+<row r="26">
+<c r="B26" s="50" t="n">
+</c>
+<c r="D26" s="51" t="n">
+</c>
+<c r="F26" s="52" t="n">
+</c>
+<c r="H26" s="53" t="n">
+</c>
+</row>
+</sheetData>
+<printOptions gridLines="0"/>
+<pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/>
+<pageSetup paperSize="9"/>
+</worksheet>
+--- xl/styles.xml < edge-mix
+@@ 21 1
+<borders count="54">
+@@ 33 9
+@+ 24 3
+@@ 44 4
+<left/>
+<right style="hair">
+@@ 50 6
+<top/>
+<bottom/>
+@@ 58 6
+<left/>
+<right/>
+@@ 67 3
+<bottom/>
+@@ 72 9
+<left/>
+<right/>
+<top/>
+@@ 86 1
+<left style="dotted">
+@@ 89 9
+@+ 24 3
+@@ 100 4
+<left/>
+<right style="dotted">
+@@ 106 6
+<top/>
+<bottom/>
+@@ 114 7
+<left/>
+<right/>
+<top style="dotted">
+@@ 123 3
+<bottom/>
+@@ 128 10
+<left/>
+<right/>
+<top/>
+<bottom style="dotted">
+@@ 142 1
+<left style="dashed">
+@@ 145 9
+@+ 24 3
+@@ 156 3
+<left/>
+@@ 162 6
+<top/>
+<bottom/>
+@@ 170 7
+<left/>
+<right/>
+<top style="dashed">
+@@ 179 3
+<bottom/>
+@@ 184 10
+<left/>
+<right/>
+<top/>
+<bottom style="dashed">
+@@ 198 1
+<left style="thin">
+@@ 201 9
+@+ 24 3
+@@ 212 4
+<left/>
+<right style="thin">
+@@ 218 6
+<top/>
+<bottom/>
+@@ 226 7
+<left/>
+<right/>
+<top style="thin">
+@@ 235 3
+<bottom/>
+@@ 240 10
+<left/>
+<right/>
+<top/>
+<bottom style="thin">
+@@ 254 1
+<left style="dashDot">
+@@ 257 9
+@+ 24 3
+@@ 268 4
+<left/>
+<right style="dashDot">
+@@ 274 6
+<top/>
+<bottom/>
+@@ 282 7
+<left/>
+<right/>
+<top style="dashDot">
+@@ 291 3
+<bottom/>
+@@ 296 10
+<left/>
+<right/>
+<top/>
+<bottom style="dashDot">
+@@ 310 1
+<left style="dashDotDot">
+@@ 313 9
+@+ 24 3
+@@ 324 4
+<left/>
+<right style="dashDotDot">
+@@ 330 6
+<top/>
+<bottom/>
+@@ 338 7
+<left/>
+<right/>
+<top style="dashDotDot">
+@@ 347 3
+<bottom/>
+@@ 352 10
+<left/>
+<right/>
+<top/>
+<bottom style="dashDotDot">
+@@ 369 9
+@+ 24 3
+@@ 380 4
+<left/>
+<right style="double">
+@@ 386 6
+<top/>
+<bottom/>
+@@ 394 6
+<left/>
+<right/>
+@@ 403 3
+<bottom/>
+@@ 408 9
+<left/>
+<right/>
+<top/>
+@@ 422 1
+<left style="medium">
+@@ 425 9
+@+ 24 3
+@@ 436 4
+<left/>
+<right style="medium">
+@@ 442 6
+<top/>
+<bottom/>
+@@ 450 6
+<left/>
+<right/>
+@@ 459 3
+<bottom/>
+@@ 464 9
+<left/>
+<right/>
+<top/>
+@@ 478 1
+<left style="mediumDashed">
+@@ 481 9
+@+ 24 3
+@@ 492 3
+<left/>
+@@ 498 6
+<top/>
+<bottom/>
+@@ 506 7
+<left/>
+<right/>
+<top style="mediumDashed">
+@@ 515 3
+<bottom/>
+@@ 520 9
+<left/>
+<right/>
+<top/>
+@@ 534 1
+<left style="mediumDashDot">
+@@ 537 9
+@+ 24 3
+@@ 548 4
+<left/>
+<right style="mediumDashDot">
+@@ 554 6
+<top/>
+<bottom/>
+@@ 562 7
+<left/>
+<right/>
+<top style="mediumDashDot">
+@@ 571 3
+<bottom/>
+@@ 576 10
+<left/>
+<right/>
+<top/>
+<bottom style="mediumDashDot">
+@@ 590 1
+<left style="mediumDashDotDot">
+@@ 593 9
+@+ 24 3
+@@ 604 4
+<left/>
+<right style="mediumDashDotDot">
+@@ 610 6
+<top/>
+<bottom/>
+@@ 618 7
+<left/>
+<right/>
+<top style="mediumDashDotDot">
+@@ 627 3
+<bottom/>
+@@ 632 10
+<left/>
+<right/>
+<top/>
+<bottom style="mediumDashDotDot">
+@@ 646 1
+<left style="slantDashDot">
+@@ 649 9
+@+ 24 3
+@@ 660 4
+<left/>
+<right style="slantDashDot">
+@@ 666 6
+<top/>
+<bottom/>
+@@ 674 7
+<left/>
+<right/>
+<top style="slantDashDot">
+@@ 683 3
+<bottom/>
+@@ 688 10
+<left/>
+<right/>
+<top/>
+<bottom style="slantDashDot">
+@@ 705 0
+@+ 24 3
+</border>
+<border>
+<left/>
+@@ 708 0
+<top/>
+<bottom/>
+</border>
+@+ 22 3
+@@ 711 0
+<bottom/>
+</border>
+@+ 22 4
+@@ 715 0
+@+ 22 5
+</border>
+@@ 719 1
+<cellXfs count="54">
+@@ 725 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="53" pivotButton="0" quotePrefix="0" xfId="0"/>
+@@ 770 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="50" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="51" pivotButton="0" quotePrefix="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="52" pivotButton="0" quotePrefix="0" xfId="0"/>
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+97.94 11.04	361.03 x
+v 0.1	87 101.7	88.4 189.9
+v 1 g	116.1 130.7	88.3 189.9
+v 1 dashed	146.4 160.2	88.3 189.9
+v 1	174.1 188.8	88.3 189.9
+v 1	203.2 216	88.3 189.9
+v 1	232.2 244.8	88.3 189.9
+v 1	261.3 275.9	87.4 89.3 188.9 190.9
+v 1.9	290.3 305	88.3 189.9
+v 1.9	322.6 331.2	88.3 189.9
+v 1.9	348.4 360	88.3 189.9
+v 1.9	380.2 388.8	88.3 189.9
+h 0.4	87.4 89.3	319.6 391.9
+h 0.4	188.9 190.8	319.6 391.9
+h 0.1	87.4 89.3	363
+h 0.1	188.9 190.8	363
+h 1.6	87.4 89	407.3
+h 1.6	189 190.6	407.3
+v 1.8	409.1 421.1	88.3 189.9
+v 2.9	435.5 450.2	88.3 189.9
+h 0.1	223.7 257.7	87.1
+h 0.1	291.4 325.4	101.6
+h 1 g	223.7 257.7	116.1
+h 1 g	291.4 325.4	130.6
+h 1 dashed	224.2 256.9	145.1
+v 0.4	144.6 145.6	258
+h 1 dashed	292.4 325.9	159.6
+h 1	223.7 257.7	174.1 260.3 262.3
+h 1	291.4 325.4	188.7 274.9 276.8
+h 1 dashed	224.7 256.4	203.2
+h 1 dashed	293.8 325.4	217.7 246.7
+h 1 dashed	224.7 257.7	232.2
+h 1.9	223.7 257.7	290.3
+h 1.9	291.4 325.4	304.8
+h 1.9 dashed	223.7 257.7	319.4
+h 1.9 dashed	291.4 325.4	333.9
+h 1.9 dashed	224.7 256.4	348.4
+h 1.9 dashed	293.8 325.4	362.9 392
+h 1.9 dashed	224.7 257.7	377.4
+h 1.8 dashed	224.8 257.6	406.5
+h 1.8 dashed	293.9 325.3	421
+h 1.4	291.5 292.9	420.8
+h 2.9	223.7 257.7	435.5
+h 2.9	291.4 325.4	450.1
+
+=== edge-overflow
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-box
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < edge-box
+@@ 6 1
+<dimension ref="B2:E18"/>
+@@ 17 11
+<t>a text that goes over cells</t>
+@@ 32 1
+<c r="B4" t="inlineStr">
+@@ 34 1
+<t>a text that goes over cells</t>
+@@ 37 4
+<c r="C4" s="2" t="n">
+@@ 44 1
+<c r="B6" s="3" t="inlineStr">
+@@ 46 1
+<t>a text that goes over cells</t>
+@@ 49 4
+<c r="C6" s="1" t="n">
+@@ 56 1
+<c r="B8" s="3" t="inlineStr">
+@@ 58 1
+<t>a text that goes over cells</t>
+@@ 61 4
+<c r="D8" s="4" t="n">
+@@ 68 6
+<c r="B10" s="5" t="inlineStr">
+@@ 75 1
+<t>a text that goes over cells</t>
+@@ 80 1
+<c r="B12" s="3" t="inlineStr">
+@@ 82 1
+<t>a text that goes over cells</t>
+@@ 85 4
+<c r="C12" s="5" t="n">
+@@ 92 6
+<c r="B14" s="6" t="inlineStr">
+@@ 99 1
+<t>a text that goes over cells</t>
+@@ 104 6
+<c r="E16" s="7" t="inlineStr">
+@@ 111 1
+<t>a text that goes over cells</t>
+@@ 116 54
+<c r="E18" s="5" t="inlineStr">
+@@ 171 1
+<t>merged</t>
+--- xl/styles.xml < edge-mix
+@@ 21 1
+<borders count="7">
+@@ 30 17
+<left/>
+@@ 50 6
+<top/>
+<bottom/>
+@@ 58 1
+<left style="thin">
+@@ 61 9
+@+ 24 3
+@@ 72 12
+@+ 23 4
+@@ 89 51
+@+ 24 3
+@@ 156 14
+@@ 176 154
+@@ 337 378
+@@ 719 1
+<cellXfs count="8">
+@@ 727 43
+<xf numFmtId="0" fontId="1" fillId="0" borderId="5" applyAlignment="1" pivotButton="0" quotePrefix="0" xfId="0">
+<alignment horizontal="right"/>
+</xf>
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+97.94 11.04	108.02 a text that goes over cells
+126.98 11.04	= a text that goes over cells
+156.02 11.04	= a text that goes over cells
+185.06 11.04	= a text that goes over cells
+214.1 11.04	= a text that goes over cells
+243.14 11.04	= a text that goes over cells
+272.21 11.04	= a text that goes over cells
+301.25 11.04	195.77 a text that goes over cells
+330.29 11.04	262.85 merged
+v 1	202.7 218.2	106.1
+v 1	259.8 277.2	105.1
+h 1	106.6 157.8	203.2 217.7 262.3 274.9
+v 1	290.8 305.3	312.6
+v 1	319.8 334.4	312.6
+v 1	262.7 274.4	107.1
+v 1	318.9 334.4	260.9
+h 1	157.7 209.4	232.2 246.7
+h 1	104.7 157.8	260.3 276.8
+h 1	260.9 313	290.3 304.9
+h 1	261.4 313	319.4 333.9
+
+=== edge-tee-down
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-change-across
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetPr>
+<outlinePr summaryBelow="1" summaryRight="1"/>
+<pageSetUpPr/>
+</sheetPr>
+<dimension ref="B2:U21"/>
+<sheetViews>
+<sheetView workbookViewId="0">
+<selection activeCell="A1" sqref="A1"/>
+</sheetView>
+</sheetViews>
+<sheetFormatPr baseColWidth="8" defaultRowHeight="15"/>
+<cols>
+<col width="4" customWidth="1" min="1" max="1"/>
+<col width="4" customWidth="1" min="2" max="2"/>
+<col width="4" customWidth="1" min="3" max="3"/>
+<col width="4" customWidth="1" min="4" max="4"/>
+<col width="4" customWidth="1" min="5" max="5"/>
+<col width="4" customWidth="1" min="6" max="6"/>
+<col width="4" customWidth="1" min="7" max="7"/>
+<col width="4" customWidth="1" min="8" max="8"/>
+<col width="4" customWidth="1" min="9" max="9"/>
+<col width="4" customWidth="1" min="10" max="10"/>
+<col width="4" customWidth="1" min="11" max="11"/>
+<col width="4" customWidth="1" min="12" max="12"/>
+<col width="4" customWidth="1" min="13" max="13"/>
+<col width="4" customWidth="1" min="14" max="14"/>
+<col width="4" customWidth="1" min="15" max="15"/>
+<col width="4" customWidth="1" min="16" max="16"/>
+<col width="4" customWidth="1" min="17" max="17"/>
+<col width="4" customWidth="1" min="18" max="18"/>
+<col width="4" customWidth="1" min="19" max="19"/>
+<col width="4" customWidth="1" min="20" max="20"/>
+<col width="4" customWidth="1" min="21" max="21"/>
+<col width="4" customWidth="1" min="22" max="22"/>
+<col width="4" customWidth="1" min="23" max="23"/>
+<col width="4" customWidth="1" min="24" max="24"/>
+</cols>
+<sheetData>
+<row r="2">
+<c r="B2" s="1" t="n">
+</c>
+<c r="C2" s="1" t="n">
+</c>
+<c r="E2" s="1" t="n">
+</c>
+<c r="F2" s="1" t="n">
+</c>
+<c r="H2" s="1" t="n">
+</c>
+<c r="I2" s="1" t="n">
+</c>
+<c r="K2" s="1" t="n">
+</c>
+<c r="L2" s="1" t="n">
+</c>
+<c r="N2" s="1" t="n">
+</c>
+<c r="O2" s="1" t="n">
+</c>
+<c r="Q2" s="1" t="n">
+</c>
+<c r="R2" s="1" t="n">
+</c>
+<c r="T2" s="1" t="n">
+</c>
+<c r="U2" s="1" t="n">
+</c>
+</row>
+<row r="3">
+<c r="B3" s="2" t="n">
+</c>
+<c r="E3" s="3" t="n">
+</c>
+<c r="H3" s="4" t="n">
+</c>
+<c r="K3" s="5" t="n">
+</c>
+<c r="N3" s="6" t="n">
+</c>
+<c r="Q3" s="7" t="n">
+</c>
+<c r="T3" s="8" t="n">
+</c>
+</row>
+<row r="5">
+<c r="B5" s="9" t="n">
+</c>
+<c r="C5" s="9" t="n">
+</c>
+<c r="E5" s="9" t="n">
+</c>
+<c r="F5" s="9" t="n">
+</c>
+<c r="H5" s="9" t="n">
+</c>
+<c r="I5" s="9" t="n">
+</c>
+<c r="K5" s="9" t="n">
+</c>
+<c r="L5" s="9" t="n">
+</c>
+<c r="N5" s="9" t="n">
+</c>
+<c r="O5" s="9" t="n">
+</c>
+<c r="Q5" s="9" t="n">
+</c>
+<c r="R5" s="9" t="n">
+</c>
+<c r="T5" s="9" t="n">
+</c>
+<c r="U5" s="9" t="n">
+</c>
+</row>
+<row r="6">
+<c r="B6" s="2" t="n">
+</c>
+<c r="E6" s="3" t="n">
+</c>
+<c r="H6" s="4" t="n">
+</c>
+<c r="K6" s="5" t="n">
+</c>
+<c r="N6" s="6" t="n">
+</c>
+<c r="Q6" s="7" t="n">
+</c>
+<c r="T6" s="8" t="n">
+</c>
+</row>
+<row r="8">
+<c r="B8" s="10" t="n">
+</c>
+<c r="C8" s="10" t="n">
+</c>
+<c r="E8" s="10" t="n">
+</c>
+<c r="F8" s="10" t="n">
+</c>
+<c r="H8" s="10" t="n">
+</c>
+<c r="I8" s="10" t="n">
+</c>
+<c r="K8" s="10" t="n">
+</c>
+<c r="L8" s="10" t="n">
+</c>
+<c r="N8" s="10" t="n">
+</c>
+<c r="O8" s="10" t="n">
+</c>
+<c r="Q8" s="10" t="n">
+</c>
+<c r="R8" s="10" t="n">
+</c>
+<c r="T8" s="10" t="n">
+</c>
+<c r="U8" s="10" t="n">
+</c>
+</row>
+<row r="9">
+<c r="B9" s="2" t="n">
+</c>
+<c r="E9" s="3" t="n">
+</c>
+<c r="H9" s="4" t="n">
+</c>
+<c r="K9" s="5" t="n">
+</c>
+<c r="N9" s="6" t="n">
+</c>
+<c r="Q9" s="7" t="n">
+</c>
+<c r="T9" s="8" t="n">
+</c>
+</row>
+<row r="11">
+<c r="B11" s="11" t="n">
+</c>
+<c r="C11" s="11" t="n">
+</c>
+<c r="E11" s="11" t="n">
+</c>
+<c r="F11" s="11" t="n">
+</c>
+<c r="H11" s="11" t="n">
+</c>
+<c r="I11" s="11" t="n">
+</c>
+<c r="K11" s="11" t="n">
+</c>
+<c r="L11" s="11" t="n">
+</c>
+<c r="N11" s="11" t="n">
+</c>
+<c r="O11" s="11" t="n">
+</c>
+<c r="Q11" s="11" t="n">
+</c>
+<c r="R11" s="11" t="n">
+</c>
+<c r="T11" s="11" t="n">
+</c>
+<c r="U11" s="11" t="n">
+</c>
+</row>
+<row r="12">
+<c r="B12" s="2" t="n">
+</c>
+<c r="E12" s="3" t="n">
+</c>
+<c r="H12" s="4" t="n">
+</c>
+<c r="K12" s="5" t="n">
+</c>
+<c r="N12" s="6" t="n">
+</c>
+<c r="Q12" s="7" t="n">
+</c>
+<c r="T12" s="8" t="n">
+</c>
+</row>
+<row r="14">
+<c r="B14" s="12" t="n">
+</c>
+<c r="C14" s="12" t="n">
+</c>
+<c r="E14" s="12" t="n">
+</c>
+<c r="F14" s="12" t="n">
+</c>
+<c r="H14" s="12" t="n">
+</c>
+<c r="I14" s="12" t="n">
+</c>
+<c r="K14" s="12" t="n">
+</c>
+<c r="L14" s="12" t="n">
+</c>
+<c r="N14" s="12" t="n">
+</c>
+<c r="O14" s="12" t="n">
+</c>
+<c r="Q14" s="12" t="n">
+</c>
+<c r="R14" s="12" t="n">
+</c>
+<c r="T14" s="12" t="n">
+</c>
+<c r="U14" s="12" t="n">
+</c>
+</row>
+<row r="15">
+<c r="B15" s="2" t="n">
+</c>
+<c r="E15" s="3" t="n">
+</c>
+<c r="H15" s="4" t="n">
+</c>
+<c r="K15" s="5" t="n">
+</c>
+<c r="N15" s="6" t="n">
+</c>
+<c r="Q15" s="7" t="n">
+</c>
+<c r="T15" s="8" t="n">
+</c>
+</row>
+<row r="17">
+<c r="B17" s="13" t="n">
+</c>
+<c r="C17" s="13" t="n">
+</c>
+<c r="E17" s="13" t="n">
+</c>
+<c r="F17" s="13" t="n">
+</c>
+<c r="H17" s="13" t="n">
+</c>
+<c r="I17" s="13" t="n">
+</c>
+<c r="K17" s="13" t="n">
+</c>
+<c r="L17" s="13" t="n">
+</c>
+<c r="N17" s="13" t="n">
+</c>
+<c r="O17" s="13" t="n">
+</c>
+<c r="Q17" s="13" t="n">
+</c>
+<c r="R17" s="13" t="n">
+</c>
+<c r="T17" s="13" t="n">
+</c>
+<c r="U17" s="13" t="n">
+</c>
+</row>
+<row r="18">
+<c r="B18" s="2" t="n">
+</c>
+<c r="E18" s="3" t="n">
+</c>
+<c r="H18" s="4" t="n">
+</c>
+<c r="K18" s="5" t="n">
+</c>
+<c r="N18" s="6" t="n">
+</c>
+<c r="Q18" s="7" t="n">
+</c>
+<c r="T18" s="8" t="n">
+</c>
+</row>
+<row r="20">
+<c r="B20" s="14" t="n">
+</c>
+<c r="C20" s="14" t="n">
+</c>
+<c r="E20" s="14" t="n">
+</c>
+<c r="F20" s="14" t="n">
+</c>
+<c r="H20" s="14" t="n">
+</c>
+<c r="I20" s="14" t="n">
+</c>
+<c r="K20" s="14" t="n">
+</c>
+<c r="L20" s="14" t="n">
+</c>
+<c r="N20" s="14" t="n">
+</c>
+<c r="O20" s="14" t="n">
+</c>
+<c r="Q20" s="14" t="n">
+</c>
+<c r="R20" s="14" t="n">
+</c>
+<c r="T20" s="14" t="n">
+</c>
+<c r="U20" s="14" t="n">
+</c>
+</row>
+<row r="21">
+<c r="B21" s="2" t="n">
+</c>
+<c r="E21" s="3" t="n">
+</c>
+<c r="H21" s="4" t="n">
+</c>
+<c r="K21" s="5" t="n">
+</c>
+<c r="N21" s="6" t="n">
+</c>
+<c r="Q21" s="7" t="n">
+</c>
+<c r="T21" s="8" t="n">
+</c>
+</row>
+</sheetData>
+<printOptions gridLines="0"/>
+<pageMargins left="0.75" right="0.75" top="1" bottom="1" header="0.5" footer="0.5"/>
+<pageSetup paperSize="9"/>
+</worksheet>
+--- xl/styles.xml < edge-one
+@@ 21 1
+<borders count="15">
+@@ 30 8
+@@ 39 8
+@@ 48 8
+@@ 62 8
+@@ 71 1
+<right style="hair">
+@@ 79 16
+<right style="thin">
+@@ 96 2
+</right>
+@@ 111 16
+<right style="double">
+@@ 128 2
+</right>
+@@ 135 1
+<right style="medium">
+@@ 143 16
+<right style="mediumDashed">
+@@ 160 2
+</right>
+@@ 167 1
+<right style="thick">
+@@ 176 8
+@@ 185 1
+<bottom style="thin">
+@@ 190 8
+@@ 199 8
+@@ 208 8
+@@ 217 1
+<bottom style="dashed">
+@@ 222 8
+@@ 231 8
+@@ 240 8
+@@ 254 8
+@@ 263 8
+@@ 272 8
+@@ 286 8
+@@ 295 8
+@@ 304 8
+@@ 318 8
+@@ 327 8
+@@ 336 8
+@@ 345 96
+@@ 445 6
+@@ 455 1
+<cellXfs count="15">
+@@ 461 1
+@@ 472 38
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print < edge-cross
+@@ 9 49
+v 0.1	101.7 116.2	99.7
+v 0.1	145.6 159.7	99.7
+v 0.1	189.1 203.3	99.7
+v 0.1	233.7 246.9	99.7
+v 0.1	276.8 290.4	99.7
+v 0.1	320.3 334	99.7
+v 0.1	364.4 377.6	99.7
+@@ 65 0
+v 1	101.5 116.2	167.3
+v 1	145.6 159.7	167.3 301.7 303.6
+v 1	188.2 203.3	167.3
+v 1	233.7 246.9	167.3 301.7 303.6
+v 1	276.8 290.4	167.3 301.7 303.6
+v 1	320.3 334	167.3 301.7 303.6
+v 1	364.4 377.6	167.3 301.7 303.6
+v 1 dashed	102 114.7	235
+v 1 dashed	146.4 160.2	235
+v 1 dashed	189.6 203.1	235
+v 1 dashed	234.7 247.3	235
+v 1 dashed	277.2 290.9	235
+v 1 dashed	320.8 333.6	235
+@+ 32 2
+v 1	101.7 116.2	301.7 303.6
+v 1	189.1 203.3	301.7 303.6
+v 1.9	101.5 116.2	370.4
+v 1.9	144.6 159.7	370.4
+v 1.9	188.2 203.3	370.4 438.1
+v 1.9	233.7 246.9	370.4 438.1
+v 1.9	276.8 290.4	370.4 438.1
+v 1.9	318.4 334	370.4
+v 1.9	364.4 377.6	370.4
+v 1.9	103.7 112.3	438.1
+v 1.9	144.6 158.4	438.1
+v 1.9	322.6 331.2	438.1
+@+ 49 2
+v 2.9	101.5 116.2	505.8
+v 2.9	144.6 159.7	505.8
+v 2.9	188.2 203.3	505.8
+v 2.9	233.7 246.9	505.8
+v 2.9	274.8 290.4	505.8
+v 2.9	318.4 334	505.8
+v 2.9	364.4 377.6	505.8
+@@ 76 2
+@@ 85 1
+@@ 90 2
+h 1.9 dashed	280.1 325.4	319.4
+@@ 96 1
+@@ 105 2
+
+=== edge-tee-left
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-change-across
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < edge-mix
+@@ 6 1
+<dimension ref="B2:T21"/>
+@@ 43 1
+<c r="E2" s="2" t="n">
+@@ 45 1
+<c r="H2" s="3" t="n">
+@@ 47 1
+<c r="K2" s="4" t="n">
+@@ 49 1
+<c r="N2" s="5" t="n">
+@@ 51 1
+<c r="Q2" s="6" t="n">
+@@ 53 1
+<c r="T2" s="7" t="n">
+@@ 56 2
+<row r="3">
+<c r="B3" s="8" t="n">
+@@ 59 1
+<c r="E3" s="9" t="n">
+@@ 61 1
+<c r="H3" s="10" t="n">
+@@ 63 1
+<c r="K3" s="11" t="n">
+@@ 65 1
+<c r="N3" s="12" t="n">
+@@ 67 1
+<c r="Q3" s="13" t="n">
+@@ 69 1
+<c r="T3" s="14" t="n">
+@@ 72 0
+<row r="5">
+<c r="B5" s="15" t="n">
+</c>
+<c r="E5" s="16" t="n">
+</c>
+<c r="H5" s="17" t="n">
+</c>
+<c r="K5" s="18" t="n">
+</c>
+<c r="N5" s="19" t="n">
+</c>
+<c r="Q5" s="20" t="n">
+</c>
+<c r="T5" s="21" t="n">
+</c>
+</row>
+@@ 73 1
+<c r="B6" s="8" t="n">
+@@ 75 1
+<c r="E6" s="9" t="n">
+@@ 77 1
+<c r="H6" s="10" t="n">
+@@ 79 1
+<c r="K6" s="11" t="n">
+@@ 81 1
+<c r="N6" s="12" t="n">
+@@ 83 1
+<c r="Q6" s="13" t="n">
+@@ 85 1
+<c r="T6" s="14" t="n">
+@@ 91 1
+<c r="E8" s="23" t="n">
+@@ 93 1
+<c r="H8" s="24" t="n">
+@@ 95 1
+<c r="K8" s="25" t="n">
+@@ 97 1
+<c r="N8" s="26" t="n">
+@@ 99 1
+<c r="Q8" s="27" t="n">
+@@ 101 1
+<c r="T8" s="28" t="n">
+@@ 104 2
+<row r="9">
+<c r="B9" s="8" t="n">
+@@ 107 1
+<c r="E9" s="9" t="n">
+@@ 109 1
+<c r="H9" s="10" t="n">
+@@ 111 1
+<c r="K9" s="11" t="n">
+@@ 113 1
+<c r="N9" s="12" t="n">
+@@ 115 1
+<c r="Q9" s="13" t="n">
+@@ 117 1
+<c r="T9" s="14" t="n">
+@@ 120 0
+<row r="11">
+<c r="B11" s="29" t="n">
+</c>
+<c r="E11" s="30" t="n">
+</c>
+<c r="H11" s="31" t="n">
+</c>
+<c r="K11" s="32" t="n">
+</c>
+<c r="N11" s="33" t="n">
+</c>
+<c r="Q11" s="34" t="n">
+</c>
+<c r="T11" s="35" t="n">
+</c>
+</row>
+@@ 121 1
+<c r="B12" s="8" t="n">
+@@ 123 1
+<c r="E12" s="9" t="n">
+@@ 125 1
+<c r="H12" s="10" t="n">
+@@ 127 1
+<c r="K12" s="11" t="n">
+@@ 129 1
+<c r="N12" s="12" t="n">
+@@ 131 1
+<c r="Q12" s="13" t="n">
+@@ 133 1
+<c r="T12" s="14" t="n">
+@@ 137 1
+<c r="B14" s="36" t="n">
+@@ 139 1
+<c r="E14" s="37" t="n">
+@@ 141 1
+<c r="H14" s="38" t="n">
+@@ 143 1
+<c r="K14" s="39" t="n">
+@@ 145 1
+<c r="N14" s="40" t="n">
+@@ 147 1
+<c r="Q14" s="41" t="n">
+@@ 149 1
+<c r="T14" s="42" t="n">
+</c>
+</row>
+<row r="15">
+<c r="B15" s="8" t="n">
+</c>
+<c r="E15" s="9" t="n">
+</c>
+<c r="H15" s="10" t="n">
+</c>
+<c r="K15" s="11" t="n">
+</c>
+<c r="N15" s="12" t="n">
+</c>
+<c r="Q15" s="13" t="n">
+</c>
+<c r="T15" s="14" t="n">
+</c>
+</row>
+<row r="17">
+<c r="B17" s="43" t="n">
+</c>
+<c r="E17" s="44" t="n">
+</c>
+<c r="H17" s="45" t="n">
+</c>
+<c r="K17" s="46" t="n">
+</c>
+<c r="N17" s="47" t="n">
+</c>
+<c r="Q17" s="48" t="n">
+</c>
+<c r="T17" s="49" t="n">
+</c>
+</row>
+<row r="18">
+<c r="B18" s="8" t="n">
+</c>
+<c r="E18" s="9" t="n">
+</c>
+<c r="H18" s="10" t="n">
+</c>
+<c r="K18" s="11" t="n">
+</c>
+<c r="N18" s="12" t="n">
+</c>
+<c r="Q18" s="13" t="n">
+</c>
+<c r="T18" s="14" t="n">
+</c>
+</row>
+<row r="20">
+<c r="B20" s="50" t="n">
+</c>
+<c r="E20" s="51" t="n">
+</c>
+<c r="H20" s="52" t="n">
+</c>
+<c r="K20" s="53" t="n">
+</c>
+<c r="N20" s="54" t="n">
+</c>
+<c r="Q20" s="55" t="n">
+</c>
+<c r="T20" s="56" t="n">
+</c>
+</row>
+<row r="21">
+<c r="B21" s="8" t="n">
+</c>
+<c r="E21" s="9" t="n">
+</c>
+<c r="H21" s="10" t="n">
+</c>
+<c r="K21" s="11" t="n">
+</c>
+<c r="N21" s="12" t="n">
+</c>
+<c r="Q21" s="13" t="n">
+</c>
+<c r="T21" s="14" t="n">
+--- xl/styles.xml < edge-cross
+@@ 21 1
+<borders count="57">
+@@ 41 8
+@@ 175 8
+@@ 253 8
+@@ 331 8
+@@ 409 8
+@@ 487 8
+@@ 565 8
+@@ 635 1
+<cellXfs count="57">
+@@ 638 0
+@+ 645 6
+@@ 645 6
+@@ 693 7
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print < edge-cross
+@@ 2 7
+h 0.1	77.1 99.7	101.6
+h 0.1	144.7 166.8	101.6
+h 0.1	212.4 234.5	101.6
+h 0.1	280.1 301.2	101.6
+h 0.1	347.8 369.4	101.6
+h 0.1	415.5 437.1	101.6
+h 0.1	483.2 504.3	101.6
+@@ 23 1
+h 0.4	234.5 235.5	87.7
+@@ 27 2
+v 1 dashed	219.4 247.3	235
+@@ 44 2
+v 1.9	218.9 246.9	438.1
+@@ 58 11
+h 1	77.1 99.7	145.1
+h 1	144.7 167.8	145.1
+h 1	212.4 235.5	145.1
+h 1	280.1 301.2	145.1
+h 1	347.8 369.4	145.1 231.3 233.2
+h 1	415.5 437.1	145.1 231.3 233.2
+h 1	483.2 504.3	145.1 231.3 233.2
+h 1 dashed	77.5 99.4	188.7
+h 1 dashed	146.4 167.3	188.7
+h 1 dashed	212.9 236	188.7
+h 1 dashed	280.9 301.7	188.7
+@@ 70 5
+h 1 dashed	416 437.4	188.7
+h 1 dashed	484.4 504.8	188.7
+v 0.2	188.2 189.1	145.3
+@@ 76 0
+h 1	77.1 99.6	231.3 233.2
+h 1	144.7 166.8	231.3 233.2
+h 1	212.4 234.5	231.3 233.2
+h 1	280.1 302.2	231.3 233.2
+@@ 77 8
+h 1.9	77.1 99.7	275.8
+h 1.9	144.7 167.8	275.8
+h 1.9	212.4 235.5	275.8
+h 1.9	280.1 301.2	275.8
+h 1.9	347.8 371.3	275.8
+h 1.9	415.5 439.1	275.8
+h 1.9	483.2 504.3	275.8
+@@ 87 3
+h 1.9	80.7 99.7	319.4
+h 1.9 dashed	144.7 167.8	319.4
+h 1.9 dashed	212.4 235.5	319.4
+@@ 91 1
+@@ 93 3
+h 1.9	415.5 434.9	319.4
+h 1.9	483.9 504.1	319.4
+@@ 97 8
+v 1.2	318.4 320.3	438.5
+h 2.9	77.1 99.7	362.9
+h 2.9	144.7 167.8	362.9
+h 2.9	212.4 235.5	362.9
+h 2.9	280.1 301.2	362.9
+h 2.9	347.8 371.3	362.9
+h 2.9	415.5 439.1	362.9
+h 2.9	483.2 507.2	362.9
+
+=== edge-tee-right
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-change-across
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < edge-tee-down
+@@ 43 1
+<c r="C2" s="2" t="n">
+@@ 45 1
+<c r="E2" s="3" t="n">
+@@ 47 1
+<c r="F2" s="2" t="n">
+@@ 49 1
+<c r="H2" s="4" t="n">
+@@ 51 1
+<c r="I2" s="2" t="n">
+@@ 53 1
+<c r="K2" s="5" t="n">
+@@ 55 1
+<c r="L2" s="2" t="n">
+@@ 57 1
+<c r="N2" s="6" t="n">
+@@ 59 1
+<c r="O2" s="2" t="n">
+@@ 61 1
+<c r="Q2" s="7" t="n">
+@@ 63 1
+<c r="R2" s="2" t="n">
+@@ 65 1
+<c r="T2" s="8" t="n">
+@@ 67 1
+<c r="U2" s="2" t="n">
+@@ 71 1
+<c r="B3" s="1" t="n">
+@@ 87 1
+<c r="B5" s="1" t="n">
+@@ 91 1
+<c r="E5" s="3" t="n">
+@@ 95 1
+<c r="H5" s="4" t="n">
+@@ 99 1
+<c r="K5" s="5" t="n">
+@@ 103 1
+<c r="N5" s="6" t="n">
+@@ 107 1
+<c r="Q5" s="7" t="n">
+@@ 111 1
+<c r="T5" s="8" t="n">
+@@ 117 1
+<c r="B6" s="1" t="n">
+@@ 133 1
+<c r="B8" s="1" t="n">
+@@ 137 1
+<c r="E8" s="3" t="n">
+@@ 141 1
+<c r="H8" s="4" t="n">
+@@ 145 1
+<c r="K8" s="5" t="n">
+@@ 149 1
+<c r="N8" s="6" t="n">
+@@ 153 1
+<c r="Q8" s="7" t="n">
+@@ 157 1
+<c r="T8" s="8" t="n">
+@@ 163 1
+<c r="B9" s="1" t="n">
+@@ 179 1
+<c r="B11" s="1" t="n">
+@@ 183 1
+<c r="E11" s="3" t="n">
+@@ 187 1
+<c r="H11" s="4" t="n">
+@@ 191 1
+<c r="K11" s="5" t="n">
+@@ 195 1
+<c r="N11" s="6" t="n">
+@@ 199 1
+<c r="Q11" s="7" t="n">
+@@ 203 1
+<c r="T11" s="8" t="n">
+@@ 209 1
+<c r="B12" s="1" t="n">
+@@ 225 1
+<c r="B14" s="1" t="n">
+@@ 229 1
+<c r="E14" s="3" t="n">
+@@ 233 1
+<c r="H14" s="4" t="n">
+@@ 237 1
+<c r="K14" s="5" t="n">
+@@ 241 1
+<c r="N14" s="6" t="n">
+@@ 245 1
+<c r="Q14" s="7" t="n">
+@@ 249 1
+<c r="T14" s="8" t="n">
+@@ 255 1
+<c r="B15" s="1" t="n">
+@@ 271 1
+<c r="B17" s="1" t="n">
+@@ 275 1
+<c r="E17" s="3" t="n">
+@@ 279 1
+<c r="H17" s="4" t="n">
+@@ 283 1
+<c r="K17" s="5" t="n">
+@@ 287 1
+<c r="N17" s="6" t="n">
+@@ 291 1
+<c r="Q17" s="7" t="n">
+@@ 295 1
+<c r="T17" s="8" t="n">
+@@ 301 1
+<c r="B18" s="1" t="n">
+@@ 317 1
+<c r="B20" s="1" t="n">
+@@ 321 1
+<c r="E20" s="3" t="n">
+@@ 325 1
+<c r="H20" s="4" t="n">
+@@ 329 1
+<c r="K20" s="5" t="n">
+@@ 333 1
+<c r="N20" s="6" t="n">
+@@ 337 1
+<c r="Q20" s="7" t="n">
+@@ 341 1
+<c r="T20" s="8" t="n">
+@@ 347 1
+<c r="B21" s="1" t="n">
+--- xl/styles.xml < edge-tee-down
+@@ 31 8
+@@ 44 0
+@+ 28 8
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print < edge-tee-left
+@@ 2 7
+h 0.1	99.7 122.3	101.6
+h 0.1	167.8 190	101.6
+h 0.1	235.5 257.7	101.6
+h 0.1	304.1 325.4	101.6
+h 0.1	371.4 393.1	101.6
+h 0.1	439.1 460.8	101.6
+h 0.1	507.2 528.5	101.6
+@@ 56 20
+h 1	99.6 122.3	145.1
+h 1	167.8 190	145.1 231.3 233.2
+h 1	234.5 257.7	145.1
+h 1	304.1 325.4	145.1
+h 1	371.4 393.1	145.1 231.3 233.2
+h 1	439.1 460.8	145.1 231.3 233.2
+h 1	507.2 528.5	145.1 231.3 233.2
+h 1 dashed	100.3 122.4	188.7
+h 1 dashed	169.5 190.5	188.7
+h 1 dashed	236 256.9	188.7
+h 1 dashed	304.6 325.9	188.7
+h 1 dashed	373 393.6	188.7
+h 1 dashed	439.5 460.4	188.7
+h 1 dashed	507.7 528.9	188.7
+v 0.2	188.2 189.1	168.4 371.9
+v 0.4	188.2 189.1	258
+h 1	99.7 122.3	231.3 233.2
+h 1	235.5 257.7	231.3 233.2
+h 1	303.2 325.4	231.3 233.2
+@@ 77 7
+h 1.9	99.6 122.3	275.8
+h 1.9	166.8 190	275.8
+h 1.9	234.5 257.7	275.8
+h 1.9	304.1 325.4	275.8
+h 1.9	371.4 393.1	275.8
+h 1.9	437.1 460.8	275.8
+h 1.9	507.2 528.5	275.8
+@@ 85 17
+v 1.2	318.4 320.3	100.2
+h 1.9	103.7 122.3	319.4
+h 1.9 dashed	166.8 190	319.4
+h 1.9 dashed	234.5 257.7	319.4
+h 1.9 dashed	304.1 325.4	319.4
+h 1.9	371.4 388.9	319.4
+h 1.9	439.1 458	319.4
+h 1.9	507.2 527.1	319.4
+v 1.3	318.4 320.3	392.4
+h 2.9	99.6 122.3	362.9
+h 2.9	166.8 190	362.9
+h 2.9	234.5 257.7	362.9
+h 2.9	304.1 325.4	362.9
+h 2.9	369.4 393.1	362.9
+h 2.9	437.1 460.8	362.9
+h 2.9	507.2 528.5	362.9
+
+=== edge-tee-up
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-change-across
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml < edge-tee-right
+@@ 6 1
+<dimension ref="B2:U20"/>
+@@ 70 16
+@@ 87 15
+<c r="B5" s="9" t="n">
+@@ 103 1
+<c r="C5" s="10" t="n">
+@@ 105 1
+<c r="E5" s="11" t="n">
+@@ 107 1
+<c r="F5" s="10" t="n">
+@@ 109 1
+<c r="H5" s="12" t="n">
+@@ 111 1
+<c r="I5" s="10" t="n">
+@@ 113 1
+<c r="K5" s="13" t="n">
+@@ 115 3
+<c r="L5" s="10" t="n">
+@@ 119 1
+<c r="N5" s="14" t="n">
+@@ 121 1
+<c r="O5" s="10" t="n">
+@@ 123 1
+<c r="Q5" s="15" t="n">
+@@ 125 1
+<c r="R5" s="10" t="n">
+@@ 127 1
+<c r="T5" s="16" t="n">
+@@ 129 1
+<c r="U5" s="10" t="n">
+@@ 133 15
+<c r="B8" s="17" t="n">
+@@ 149 1
+<c r="C8" s="18" t="n">
+@@ 151 1
+<c r="E8" s="19" t="n">
+@@ 153 1
+<c r="F8" s="18" t="n">
+@@ 155 1
+<c r="H8" s="20" t="n">
+@@ 157 1
+<c r="I8" s="18" t="n">
+@@ 159 1
+<c r="K8" s="21" t="n">
+@@ 161 3
+<c r="L8" s="18" t="n">
+@@ 165 1
+<c r="N8" s="22" t="n">
+@@ 167 1
+<c r="O8" s="18" t="n">
+@@ 169 1
+<c r="Q8" s="23" t="n">
+@@ 171 1
+<c r="R8" s="18" t="n">
+@@ 173 1
+<c r="T8" s="24" t="n">
+@@ 175 1
+<c r="U8" s="18" t="n">
+@@ 179 15
+<c r="B11" s="25" t="n">
+@@ 195 1
+<c r="C11" s="26" t="n">
+@@ 197 1
+<c r="E11" s="27" t="n">
+@@ 199 1
+<c r="F11" s="26" t="n">
+@@ 201 1
+<c r="H11" s="28" t="n">
+@@ 203 1
+<c r="I11" s="26" t="n">
+@@ 205 1
+<c r="K11" s="29" t="n">
+@@ 207 3
+<c r="L11" s="26" t="n">
+@@ 211 1
+<c r="N11" s="30" t="n">
+@@ 213 1
+<c r="O11" s="26" t="n">
+@@ 215 1
+<c r="Q11" s="31" t="n">
+@@ 217 1
+<c r="R11" s="26" t="n">
+@@ 219 1
+<c r="T11" s="32" t="n">
+@@ 221 1
+<c r="U11" s="26" t="n">
+@@ 225 15
+<c r="B14" s="33" t="n">
+@@ 241 1
+<c r="C14" s="34" t="n">
+@@ 243 1
+<c r="E14" s="35" t="n">
+@@ 245 1
+<c r="F14" s="34" t="n">
+@@ 247 1
+<c r="H14" s="36" t="n">
+@@ 249 1
+<c r="I14" s="34" t="n">
+@@ 251 1
+<c r="K14" s="37" t="n">
+@@ 253 3
+<c r="L14" s="34" t="n">
+@@ 257 1
+<c r="N14" s="38" t="n">
+@@ 259 1
+<c r="O14" s="34" t="n">
+@@ 261 1
+<c r="Q14" s="39" t="n">
+@@ 263 1
+<c r="R14" s="34" t="n">
+@@ 265 1
+<c r="T14" s="40" t="n">
+@@ 267 1
+<c r="U14" s="34" t="n">
+@@ 271 15
+<c r="B17" s="41" t="n">
+@@ 287 1
+<c r="C17" s="42" t="n">
+@@ 289 1
+<c r="E17" s="43" t="n">
+@@ 291 1
+<c r="F17" s="42" t="n">
+@@ 293 1
+<c r="H17" s="44" t="n">
+@@ 295 1
+<c r="I17" s="42" t="n">
+@@ 297 1
+<c r="K17" s="45" t="n">
+@@ 299 3
+<c r="L17" s="42" t="n">
+@@ 303 1
+<c r="N17" s="46" t="n">
+@@ 305 1
+<c r="O17" s="42" t="n">
+@@ 307 1
+<c r="Q17" s="47" t="n">
+@@ 309 1
+<c r="R17" s="42" t="n">
+@@ 311 1
+<c r="T17" s="48" t="n">
+@@ 313 1
+<c r="U17" s="42" t="n">
+@@ 317 15
+<c r="B20" s="49" t="n">
+@@ 333 1
+<c r="C20" s="50" t="n">
+@@ 335 1
+<c r="E20" s="51" t="n">
+@@ 337 1
+<c r="F20" s="50" t="n">
+@@ 339 1
+<c r="H20" s="52" t="n">
+@@ 341 1
+<c r="I20" s="50" t="n">
+@@ 343 1
+<c r="K20" s="53" t="n">
+@@ 345 3
+<c r="L20" s="50" t="n">
+@@ 349 1
+<c r="N20" s="54" t="n">
+@@ 351 1
+<c r="O20" s="50" t="n">
+@@ 353 1
+<c r="Q20" s="55" t="n">
+@@ 355 1
+<c r="R20" s="50" t="n">
+@@ 357 1
+<c r="T20" s="56" t="n">
+@@ 359 1
+<c r="U20" s="50" t="n">
+--- xl/styles.xml < edge-cross
+@@ 21 1
+<borders count="57">
+@@ 49 8
+@@ 67 8
+@@ 85 8
+@@ 103 8
+@@ 121 8
+@@ 139 8
+@@ 157 8
+@@ 635 1
+<cellXfs count="57">
+@@ 639 6
+@@ 646 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="4" pivotButton="0" quotePrefix="0" xfId="0"/>
+@@ 647 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="6" pivotButton="0" quotePrefix="0" xfId="0"/>
+@@ 648 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="8" pivotButton="0" quotePrefix="0" xfId="0"/>
+@@ 649 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="10" pivotButton="0" quotePrefix="0" xfId="0"/>
+@@ 650 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="12" pivotButton="0" quotePrefix="0" xfId="0"/>
+@@ 651 0
+<xf numFmtId="0" fontId="1" fillId="0" borderId="14" pivotButton="0" quotePrefix="0" xfId="0"/>
+@@ 693 7
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print < edge-cross
+@@ 9 14
+v 0.1	87 101.7	99.7
+v 0.1	130.6 144.6	99.7
+v 0.1	174.1 188.2	99.7
+v 0.1	217.7 230.8	99.7
+v 0.1	261.3 274.8	99.7
+v 0.1	304.9 318.4	99.7
+v 0.1	348.4 361.5	99.7
+v 1	87 101.7	167.3
+v 1	130.6 145.6	167.3
+v 1	174.1 189.1	167.3
+v 1	217.7 230.8	167.3 301.7 303.6
+v 1	261.3 274.8	167.3 301.7 303.6
+v 1	304.9 318.4	167.3 301.7 303.6
+v 1	348.4 361.5	167.3 301.7 303.6
+@@ 24 3
+v 1 dashed	88.8 102.1	235
+v 1 dashed	131.1 145.1	235
+v 1 dashed	174.6 187.7	235
+@@ 28 3
+v 1 dashed	261.8 275.3	235
+v 1 dashed	305.3 318.3	235
+@@ 32 12
+v 1	87 101.5	301.7 303.6
+v 1	130.6 144.6	301.7 303.6
+v 1	174.1 188.2	301.7 303.6
+v 1.9	87 101.7	370.4
+v 1.9	130.6 145.6	370.4 438.1
+v 1.9	174.1 189.1	370.4 438.1
+v 1.9	217.7 230.8	370.4
+v 1.9	261.3 276.8	370.4
+v 1.9	304.8 320.3	370.4
+v 1.9	348.4 361.5	370.4 438.1
+v 1.9	87 100.8	438.1
+@@ 45 13
+v 1.9	265 273.6	438.1
+v 1.9	304.8 319.7	438.1
+v 2.9	87 101.7	505.8
+v 2.9	130.6 145.6	505.8
+v 2.9	174.1 189.1	505.8
+v 2.9	217.7 230.8	505.8
+v 2.9	261.3 276.8	505.8
+v 2.9	304.8 320.3	505.8
+v 2.9	348.4 364.4	505.8
+@@ 76 0
+h 1	234.5 235.5	189.1
+@@ 90 2
+h 1.9 dashed	280.1 325.4	319.4
+@@ 96 1
+@@ 107 1
+
+=== edge-two
+@ ext xlsx
+--- docProps/app.xml = cell-align
+--- docProps/core.xml = edge-box
+--- xl/theme/theme1.xml = cell-align
+--- xl/worksheets/sheet1.xml = edge-one
+--- xl/styles.xml < edge-one
+@@ 34 1
+@+ 48 3
+@@ 42 1
+@+ 48 3
+@@ 46 1
+@+ 30 3
+@@ 48 1
+@+ 56 2
+@@ 50 2
+</bottom>
+@@ 55 1
+@+ 39 3
+@@ 66 1
+@+ 80 3
+@@ 74 1
+@+ 80 3
+@@ 78 1
+@+ 62 3
+@@ 80 1
+@+ 88 2
+@@ 82 2
+</bottom>
+@@ 87 1
+@+ 71 3
+@@ 98 1
+@+ 112 3
+@@ 106 1
+@+ 112 3
+@@ 110 1
+@+ 94 3
+@@ 112 1
+@+ 120 2
+@@ 114 2
+</bottom>
+@@ 119 1
+@+ 103 3
+@@ 130 1
+@+ 144 3
+@@ 138 1
+@+ 144 3
+@@ 142 1
+@+ 126 3
+@@ 144 1
+@+ 152 2
+@@ 146 2
+</bottom>
+@@ 151 1
+@+ 135 3
+@@ 162 1
+@+ 176 3
+@@ 170 1
+@+ 176 3
+@@ 174 1
+@+ 158 3
+@@ 176 1
+@+ 184 2
+@@ 178 2
+</bottom>
+@@ 183 1
+@+ 167 3
+@@ 194 1
+@+ 208 3
+@@ 202 1
+@+ 208 3
+@@ 206 1
+@+ 190 3
+@@ 208 1
+@+ 216 2
+@@ 210 2
+</bottom>
+@@ 215 1
+@+ 199 3
+@@ 226 1
+@+ 240 3
+@@ 234 1
+@+ 240 3
+@@ 238 1
+@+ 222 3
+@@ 240 1
+@+ 248 2
+@@ 242 2
+</bottom>
+@@ 247 1
+@+ 231 3
+@@ 258 1
+@+ 272 3
+@@ 266 1
+@+ 272 3
+@@ 270 1
+@+ 254 3
+@@ 272 1
+@+ 280 2
+@@ 274 2
+</bottom>
+@@ 279 1
+@+ 263 3
+@@ 290 1
+@+ 304 3
+@@ 298 1
+@+ 304 3
+@@ 302 1
+@+ 286 3
+@@ 304 1
+@+ 312 2
+@@ 306 2
+</bottom>
+@@ 311 1
+@+ 295 3
+@@ 322 1
+@+ 336 3
+@@ 330 1
+@+ 336 3
+@@ 334 1
+@+ 318 3
+@@ 336 1
+@+ 344 2
+@@ 338 2
+</bottom>
+@@ 343 1
+@+ 327 3
+@@ 354 1
+@+ 368 3
+@@ 362 1
+@+ 368 3
+@@ 366 1
+@+ 350 3
+@@ 368 1
+@+ 376 2
+@@ 370 2
+</bottom>
+@@ 375 1
+@+ 359 3
+@@ 386 1
+@+ 400 3
+@@ 394 1
+@+ 400 3
+@@ 398 1
+@+ 382 3
+@@ 400 1
+@+ 408 2
+@@ 402 2
+</bottom>
+@@ 407 1
+@+ 391 3
+@@ 418 1
+@+ 432 3
+@@ 426 1
+@+ 432 3
+@@ 430 1
+@+ 414 3
+@@ 432 1
+@+ 440 2
+@@ 434 2
+</bottom>
+@@ 439 1
+@+ 423 3
+--- _rels/.rels = cell-align
+--- xl/workbook.xml = edge-box
+--- xl/_rels/workbook.xml.rels = cell-align
+--- [Content_Types].xml = cell-align
+--- !print
+page 595.32 841.92
+97.94 11.04	361.03 x
+h 0.1	88.5 122.3	87.1
+h 0.1	156 190	87.1
+h 0.1	223.8 257.7	101.6
+h 0.1	291.4 325.4	101.6
+v 0.1	87 101.7	88.4 223.8 325.3
+h 1 g	88.8 122.3	116.1
+h 1 g	156 190.4	116.1
+v 0.1	87.1 101.7	189.9
+h 1 g	224.2 257.7	130.6
+h 1 g	291.4 325.8	130.6
+v 1 g	115.6 130.7	88.3
+h 1 dashed	89.3 122.4	145.1
+h 1 dashed	157.9 190.8	145.1
+v 1 g	116.5 130.7	189.9
+v 1 g	116.1 131.1	223.7 325.3
+h 1 dashed	224.7 256.9	159.6
+h 1 dashed	292.4 326	159.6
+v 0.4	159.1 160.1	258
+h 0.4	87.9 88.8	145.3
+v 1 dashed	146.4 160.2	88.3 189.9
+v 1	173.7 188.8	88.3
+v 1	202.7 216	88.3
+v 1	231.7 244.8	88.3
+h 1	88.8 122.3	174.1 262.3
+h 1	156 190.4	174.1
+v 1	174.6 188.8	189.9
+v 1	207.4 216	189.9
+v 1	232.7 244.8	189.9
+v 1 dashed	146.4 160.6	223.7 325.3
+v 1	174.1 189.1	223.7 325.3
+v 1	203.2 216	223.7 325.3
+v 1	232.2 244.8	223.7 325.3
+h 1	224.2 257.7	188.7 274.9
+h 1	291.4 325.8	188.7
+h 1 dashed	88.8 122.3	203.2
+h 1 dashed	156 187.2	203.2
+h 1 dashed	224.7 256.4	217.7
+h 1 dashed	293.8 325.5	217.7
+h 1 dashed	92.2 122.3	232.2
+h 1 dashed	156 190.4	232.2
+v 0.5	231.7 232.7	89.1
+h 0.8	189.4 190.4	204.1
+h 1 dashed	224.7 257.7	246.7
+h 1 dashed	293.8 325.8	246.7
+h 1	86.9 122.3	260.3
+h 1	156 191.3	260.3
+h 1	156 189.4	262.3
+h 1	291.4 324.8	274.9
+h 1	222.3 257.7	276.8
+h 1	291.4 326.7	276.8
+v 1	259.8 275.9	87.4 190.9
+v 1	262.7 275.9	89.3 188.9
+h 1.9	89.3 122.3	290.3
+h 1.9	156 190.8	290.3
+v 1	261.3 277.2	222.8 326.2
+v 1	261.3 274.4	224.7 324.3
+h 1.9	224.7 257.7	304.8
+h 1.9	291.4 326.2	304.8
+v 1.9	289.4 305	88.3
+v 1.9	322.6 331.2	88.3 189.9 223.7 325.3
+v 1.9	347.4 360	88.3
+v 1.9	380.2 388.8	88.3 189.9 223.7 325.3
+h 1.9	92.2 122.3	319.4
+h 1.9 dashed	156 190.8	319.4 377.4
+v 1.9	291.3 305	189.9
+v 1.9	349.4 360	189.9
+v 1.9	290.3 305.8	223.7 325.3
+v 1.9	348.4 360	223.7 325.3
+h 1.9 dashed	224.7 257.7	333.9 392
+h 1.9 dashed	291.4 326.2	333.9
+h 1.3	87.4 89.3	319.1
+h 1.9 dashed	89.3 118.1	348.4
+h 1.9 dashed	156 187.2	348.4
+v 1.3	347.4 349.4	121.6
+h 0.4	222.8 224.7	319.6
+h 0.4	324.3 326.2	319.6
+h 0.7	222.8 224.7	334.5
+h 0.7	324.3 326.2	334.5
+h 1.9 dashed	224.7 256.4	362.9
+h 1.9 dashed	293.8 325.5	362.9
+h 0.1	87.4 89.3	363
+h 0.1	188.9 190.8	363
+h 1.9 dashed	92.2 122.3	377.4
+h 1	222.8 224.7	363.4
+h 1	324.3 326.2	363.4
+h 1.9 dashed	293.8 326.2	392
+h 0.8	87.4 89.3	376.9
+h 0.4	87.4 89.3	391.9
+h 0.4	188.9 190.8	391.9
+h 1.8 dashed	89.4 120.1	406.5
+h 1.8 dashed	156.1 189.2	406.5
+h 0.6	121 122.2	407.1
+h 1.2	222.8 224.7	392.3
+h 1.2	324.3 326.2	392.3
+h 1.8 dashed	224.8 257.6	421
+h 1.8 dashed	293.9 326.2	421
+v 1.8 dashed	405.6 421.1	88.3
+h 2.9	89.8 122.3	435.5
+h 2.9	156 191.3	435.5
+h 1.6	222.8 224.4	407.3
+h 1.6	324.4 325.9	407.3
+v 1.8	409.1 421.9	223.7 325.3
+h 0.6	189 189.6	407.8
+v 1.8	409.1 421.1	189.9
+h 2.9	225.2 257.7	450.1
+h 2.9	291.4 326.7	450.1
+v 2.9	434.1 450.2	88.3
+v 2.9	437 450.2	189.9
+v 2.9	435.5 451.5	223.7 325.3
+v 0.5	144.6 145.6	156.7
+v 0.2	202.7 203.7	190.2
+v 0.7	347.4 349.4	190.5
+v 0.6	406.2 407.4	190.5
+h 1.4	291.5 292.9	420.8

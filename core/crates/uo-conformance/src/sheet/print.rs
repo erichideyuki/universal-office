@@ -64,6 +64,8 @@ const FORM_TOL: f64 = 2.0;
 /// An edge up to this wide is a line, as in the extractor; the pieces of one this near are one line.
 const EDGE: f64 = 3.1;
 const GAP: f64 = 3.6;
+/// A piece of an edge as long as it is wide goes across, whatever a rounding makes of it.
+const SQUARE: f64 = 0.02;
 /// The end of an edge: half a line that crosses it.
 const EDGE_END: f64 = 1.5;
 /// The width of an edge.
@@ -218,7 +220,7 @@ fn read(line: &str, pages: &mut Vec<Page>, above: &mut Vec<f64>) -> Result<(), S
             };
             let dash = words.map(num).collect::<Result<Vec<_>, _>>()?;
             for b in boxes() {
-                page.parts.push(Part { b: b?, color, width, dash: dash.clone() });
+                page.parts.push(Part { b: b?, color, width, dash: dash.clone(), phase: 0.0 });
             }
         }
         "i" => {
@@ -386,33 +388,85 @@ impl Strip {
     }
 }
 
-/// The edges among the painted parts, the pieces of a line put together.
+/// The boxes a stroke of an edge paints: each dash of its own, as Excel's PDF has them.
+fn pieces(p: &Part, across: bool, width: f64) -> Vec<Box4> {
+    let (from, to) = if across { (p.b[0], p.b[2]) } else { (p.b[1], p.b[3]) };
+    let mid = if across { (p.b[1] + p.b[3]) / 2.0 } else { (p.b[0] + p.b[2]) / 2.0 };
+    let of = |a: f64, b: f64| {
+        if across { [a, mid - width / 2.0, b, mid + width / 2.0] } else { [mid - width / 2.0, a, mid + width / 2.0, b] }
+    };
+    let period: f64 = p.dash.iter().sum();
+    if period < 0.03 {
+        return vec![of(from, to)];
+    }
+    let mut out = Vec::new();
+    let mut at = from - uo_jsnum::math::rem(p.phase, period);
+    for (i, d) in p.dash.iter().cycle().enumerate() {
+        if at >= to {
+            break;
+        }
+        // Excel draws whole dots of its printer (0.12 pt): less than half of one is of the rounding
+        if i % 2 == 0 && min(at + d, to) - max(at, from) >= 0.06 {
+            out.push(of(max(at, from), min(at + d, to)));
+        }
+        at += d;
+    }
+    out
+}
+
+/// The edges among the painted parts, the pieces of a line put together, by the rules of the extractor (`paints` and `merge`
+/// in `excel-pages.py`): the rest of a dash that is shorter than its line is wide is a piece across, on both sides.
 fn strips(parts: &[Part]) -> Vec<Strip> {
-    let mut out: Vec<Strip> = Vec::new();
+    let mut out: Vec<(Strip, u32)> = Vec::new();
     for p in parts {
         let (dx, dy) = (p.b[2] - p.b[0], p.b[3] - p.b[1]);
-        let across = dy <= dx;
         let width = p.width.unwrap_or(min(dx, dy));
         if min(dx, dy) > EDGE || width < 0.03 {
             continue;
         }
-        let (at, a, b) = if across { ((p.b[1] + p.b[3]) / 2.0, p.b[0], p.b[2]) } else { ((p.b[0] + p.b[2]) / 2.0, p.b[1], p.b[3]) };
-        // dashed as the extractor tells it of Excel's, which draws each dash: more gaps than one, and than one for each 12 pt
-        let gaps = p.dash.len() as f64 / 2.0 * (b - a) / p.dash.iter().sum::<f64>();
-        let dashed = !p.dash.is_empty() && gaps >= 2.0 && uo_jsnum::math::floor(gaps) * 12.0 > b - a;
-        out.push(Strip { across, at, a, b, width, dashed, color: p.color });
+        for q in if p.width.is_some() { pieces(p, dy <= dx, width) } else { vec![p.b] } {
+            let (dx, dy) = (q[2] - q[0], q[3] - q[1]);
+            let across = dy <= dx + SQUARE;
+            let (at, a, b) = if across { ((q[1] + q[3]) / 2.0, q[0], q[2]) } else { ((q[0] + q[2]) / 2.0, q[1], q[3]) };
+            out.push((Strip { across, at, a, b, width: min(dx, dy), dashed: false, color: p.color }, 0));
+        }
     }
-    out.sort_by(|a, b| (a.across, round(a.at * 50.0)).partial_cmp(&(b.across, round(b.at * 50.0))).unwrap().then(a.a.total_cmp(&b.a)));
-    out.dedup_by(|b, a| {
+    out.sort_by(|(a, _), (b, _)| {
+        (a.across, round(a.at * 50.0)).partial_cmp(&(b.across, round(b.at * 50.0))).unwrap().then(a.a.total_cmp(&b.a))
+    });
+    out.dedup_by(|(b, _), (a, gaps)| {
         let one =
             a.across == b.across && abs(a.at - b.at) < 0.05 && b.a - a.b <= GAP && a.color == b.color && abs(a.width - b.width) < 0.05;
         if one {
-            a.dashed |= b.dashed;
+            *gaps += u32::from(b.a - a.b > 0.3);
             a.b = max(a.b, b.b);
         }
         one
     });
-    out
+    // more gaps than one, and than one for each 12 pt: Excel draws an edge cell by cell
+    let dashed = |s: &Strip, gaps: u32| gaps > 1 && f64::from(gaps) * 12.0 > s.b - s.a;
+    out.into_iter().map(|(s, gaps)| Strip { dashed: dashed(&s, gaps), ..s }).collect()
+}
+
+/// Takes out the strips that lie whole under another one of their colour: the gridlines of the next page reach the frame.
+fn uncovered(mut strips: Vec<Strip>) -> Vec<Strip> {
+    let half = |s: &Strip| s.width / 2.0;
+    // the record has one decimal
+    const ROUND: f64 = 0.11;
+    let under = |s: &Strip, by: &Strip| {
+        let (a, b) = (by.at - half(by) - ROUND, by.at + half(by) + ROUND);
+        s.across != by.across
+            && !by.dashed
+            && s.color == by.color
+            && s.a >= a
+            && s.b <= b
+            && s.at - half(s) >= by.a - ROUND
+            && s.at + half(s) <= by.b + ROUND
+    };
+    let short: Vec<bool> = strips.iter().map(|s| s.b - s.a <= EDGE && strips.iter().any(|by| under(s, by))).collect();
+    let mut short = short.into_iter();
+    strips.retain(|_| !short.next().unwrap_or(false));
+    strips
 }
 
 /// How much of `s` no strip of `by` covers, but for its ends; only the ones that are `alike`.
@@ -526,14 +580,15 @@ impl Diff<'_> {
     }
 
     fn edges(&mut self, want: &[Edges], got: &[Part]) {
-        let got = strips(got);
-        let want: Vec<Strip> = want
+        let got = uncovered(strips(got));
+        let want = want
             .iter()
             .flat_map(|e| {
                 let one = |&at: &f64| Strip { across: e.across, at, a: e.a, b: e.b, width: e.width, dashed: e.dashed, color: e.color };
                 e.at.iter().map(one)
             })
             .collect();
+        let want = uncovered(want);
         let (mut only, mut look) = (0.0, 0.0);
         let (mut first, mut first_look) = (String::new(), String::new());
         let place = |s: &Strip| {
