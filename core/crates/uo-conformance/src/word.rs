@@ -57,7 +57,7 @@ use uo_testkit::corpus::Case;
 use crate::{Outcome, office};
 
 mod boxes;
-mod fonts;
+pub(crate) mod fonts;
 mod lines;
 mod records;
 
@@ -197,7 +197,7 @@ fn hyphens() -> Arc<HyphenationRegistry> {
 }
 
 /// A developer's check with the fonts of this machine; its distances are not those of `expected.tsv`.
-fn installed() -> bool {
+pub(crate) fn installed() -> bool {
     std::env::var_os("UO_CONF_INSTALLED").is_some()
 }
 

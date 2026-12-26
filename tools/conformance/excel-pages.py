@@ -136,6 +136,8 @@ class Interpreter(PDFPageInterpreter):
         super().init_state(ctm)
         self.clips, self.clipping = [], False
         self.device.clip = None
+        # a line is 1 wide until the page says otherwise; pdfminer begins with 0
+        self.graphicstate.linewidth = 1
 
     def do_BT(self):
         self.device.bt += 1

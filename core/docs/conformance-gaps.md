@@ -117,11 +117,10 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 ## Excel: printing, values and editing (`sheet/`)
 
 - sheet/print/dr-chart-pie, dr-chartsheet, dr-chartsheet-p: labels in the slices of a pie are up to 1.5 pt off, along the edge.
-- sheet/print/s-showcase: the charts are in Aptos Narrow, which the open fonts of the suite do not have: other widths and lines.
+- sheet/print/s-showcase: the charts are in Aptos Narrow, which the open fonts of the suite do not have: other widths and lines. With
+  the font (UO_CONF_INSTALLED=1) only the pie of page 12 differs: its legend, 1 pt of a slice, and its sixth colour.
 - sheet/print/dr-shapes: Excel rasterizes the shadow of a shape and of its text as pictures; the engine has no such
   pictures.
-- sheet/print/overflow, fonts, s-showcase: right-aligned and centred texts in Aptos Narrow (a workbook without a theme, whose
-  font the suite does not have) are up to 10 pt from Excel's: the stand-in has other widths.
 - sheet/print/dr-crop-rot: Excel embeds only the cropped pixels; the engine embeds the whole picture and clips it.
 - sheet/print/dr-pic-offsets: Excel prints a sliver of a picture whose offset is past its cell, and resamples a low
   picture; the engine does neither.

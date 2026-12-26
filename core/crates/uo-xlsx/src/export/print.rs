@@ -587,7 +587,9 @@ impl SheetGeom {
             let id = uo_jsnum::conv::js_index(x.font_id, styles.fonts.len())?;
             Some(self.descent_of(styles, &[id], std::iter::empty()))
         });
-        own.map_or(px, |own| math::max(px, own))
+        // a thick border under the row takes a pixel
+        let thick = meta.is_some_and(|m| m.1.flags & uo_calc::store::RowMeta::THICK_BOT != 0);
+        own.map_or(px, |own| math::max(px, own)) + f64::from(u8::from(thick))
     }
 
     /// The largest descent of fonts and of runs (px on the screen). The Normal font always counts.
@@ -1428,7 +1430,8 @@ fn layout_page(
     {
         let rs = draw::segs(&prows, &plan.title_rows, with_tr, &|r| e.row_edge(r));
         let cs = draw::segs(&pcols, &plan.title_cols, with_tc, &|c| e.col_edge(c));
-        items.draws = plan.draws.place(&rs, &cs);
+        // the frame of the gridlines is where they end
+        items.draws = plan.draws.place(&rs, &cs, if plan.setup.gridlines { 0.0 } else { DEV });
     }
     if plan.rtl {
         mirror_cells(&mut items, fonts, m[0], plan.page_w - m[1]);

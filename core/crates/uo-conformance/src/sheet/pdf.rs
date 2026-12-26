@@ -29,6 +29,20 @@ pub struct Run {
     pub end: (f64, f64),
     /// a part of it is inside the clip
     pub seen: bool,
+    /// how far its start and its baseline go with the widths of a font no one has: the least and the most of each
+    pub moves: [(f64, f64); 2],
+}
+
+impl Run {
+    /// How far the start and the baseline of `w` are from this one.
+    pub fn away(&self, w: &Run) -> (f64, f64) {
+        (outside(w.x - self.x, self.moves[0]), outside(w.base - self.base, self.moves[1]))
+    }
+}
+
+/// How far `d` is outside of a stretch.
+pub fn outside(d: f64, (least, most): (f64, f64)) -> f64 {
+    max(0.0, max(least - d, d - most))
 }
 
 /// How a text looks, besides its size.
@@ -51,6 +65,8 @@ pub struct Part {
     pub dash: Vec<f64>,
     /// how far into them the line begins, at its left or its top
     pub phase: f64,
+    /// as [`Run::moves`], of each side of the box
+    pub moves: [(f64, f64); 4],
 }
 
 /// What is on a page: the cells, their edges, the headers; and, painted over them, the drawings.
@@ -328,7 +344,8 @@ impl Reader<'_, '_> {
         // what the clip leaves out of a line that goes across or down
         let cut = max(b[0] - whole[0], whole[3] - b[3]);
         let phase = pen.map_or(0.0, |k| s.phase * k) + cut;
-        let part = Part { b: [b[0], h - b[3], b[2], h - b[1]], color, width: pen.map(|k| s.width * k), dash, phase };
+        let part =
+            Part { b: [b[0], h - b[3], b[2], h - b[1]], color, width: pen.map(|k| s.width * k), dash, phase, moves: Default::default() };
         if self.drawing { &mut self.page.drawn_parts } else { &mut self.page.parts }.push(part);
     }
 
@@ -340,6 +357,9 @@ impl Reader<'_, '_> {
             *tm = mul([1.0, 0.0, 0.0, 1.0, w * s.size + s.spacing, 0.0], *tm);
             let ((x, y), (ex, ey)) = (at(m, 0.0, 0.0), at(m, w, 0.0));
             let inside = max(x, ex) > s.clip[0] && min(x, ex) < s.clip[2];
+            // (the clip of a drawing is its pane: a line over or under it is not seen either)
+            let high = abs(m[3] * 0.8);
+            let inside = inside && (!self.drawing || y + high > s.clip[1] && y < s.clip[3]);
             if s.mode == 3 || s.alpha.0 < 0.005 {
                 continue;
             }
@@ -356,7 +376,7 @@ impl Reader<'_, '_> {
                 l.end = end;
                 l.seen |= inside;
             } else {
-                runs.push(Run { text: text.to_owned(), x, base, size, look, end, seen: inside });
+                runs.push(Run { text: text.to_owned(), x, base, size, look, end, seen: inside, moves: Default::default() });
             }
             self.fresh = false;
         }

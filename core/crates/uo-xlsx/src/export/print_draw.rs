@@ -464,12 +464,13 @@ pub(super) fn segs(placed: &Placed, title_ids: &[(u32, f64)], with_titles: bool,
 
 impl SheetDraws {
     /// The objects of a page: each pane (row stretch × column stretch) draws the objects that reach it, at the pane's
-    /// offset and clipped to it. Points from the page's top left.
-    pub(super) fn place(&self, rows: &[Seg], cols: &[Seg]) -> Vec<PrintPlaced> {
+    /// offset and clipped to it; the last one goes on `past` dots at the right and at the bottom. Points from the page's top left.
+    pub(super) fn place(&self, rows: &[Seg], cols: &[Seg], past: f64) -> Vec<PrintPlaced> {
         let mut out = Vec::new();
-        for rs in rows {
-            for cs in cols {
+        for (i, rs) in rows.iter().enumerate() {
+            for (j, cs) in cols.iter().enumerate() {
                 let (aw, ah) = (cs.abs1 - cs.abs0, rs.abs1 - rs.abs0);
+                let after = |k: usize, n: usize| if k + 1 == n { past } else { 0.0 };
                 if aw <= 0.0 || ah <= 0.0 {
                     continue;
                 }
@@ -486,7 +487,12 @@ impl SheetDraws {
                         w: (b[2] - b[0]) * PT,
                         h: (b[3] - b[1]) * PT,
                     };
-                    let clip = DRect { x: cs.page0 * PT, y: rs.page0 * PT, w: aw * PT, h: ah * PT };
+                    let clip = DRect {
+                        x: cs.page0 * PT,
+                        y: rs.page0 * PT,
+                        w: (aw + after(j, cols.len())) * PT,
+                        h: (ah + after(i, rows.len())) * PT,
+                    };
                     out.push(PrintPlaced { kind: *kind, r, clip });
                 }
             }

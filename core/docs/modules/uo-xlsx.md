@@ -4467,6 +4467,8 @@ format), so `Ctx`'s `GridCell` only gives the displayed value. Measured with Exc
   floor(w / 28))`. Straight up or down a text that **wraps** has as many lines as fit side by side in the column, `floor((column -
   2 pad - 1) / line)`, and the row is as low as they allow (`turned_wrap_px`); on paper the lines are as long as the row less 24
   dots. The screen draws these lines too, and turned numbers (`TextArgs::turned_as_text` off).
+- **The pane of the drawings** goes on 8 dots at the right and at the bottom of the page without gridlines; with them it ends at
+  their frame. A row with a thick border under it (`thickBot`) has a pixel more under its line.
 - **Headers**: Excel makes the letter after each `&` a capital when it reads the file, also after the second one of `&&`:
   `a&&b` prints `a&B` (all code letters; `sheet/print/hf-escape-*`).
 - **Rich text**: a run with properties has only those (no colour = black, whatever the cell's font); a run without any is as the

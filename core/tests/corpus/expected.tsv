@@ -149,8 +149,6 @@ sheet/find	documents=12
 sheet/open	documents=31
 sheet/print	documents=141 in-part=28
 sheet/print/cal-calibri16	p1:far=0.71 p1:moved=0.71
-sheet/print/dr-break-col	p2:drawing-lost=1
-sheet/print/dr-break-row	p1:drawing-extra=3 p2:drawing-extra=2
 sheet/print/dr-chart-pie	p1:drawing-far=2.59 p1:drawing-moved=6.26
 sheet/print/dr-chartsheet	p2:drawing-far=0.64 p2:drawing-moved=0.64
 sheet/print/dr-chartsheet-default	p2:drawing-far=1.31 p2:drawing-moved=1.31
@@ -159,12 +157,9 @@ sheet/print/dr-crop-rot	p1:pictures=2 p1:pictures-by=16
 sheet/print/dr-pic-offsets	p1:pictures=4 p1:pictures-by=38.18
 sheet/print/dr-scale150	p4:drawing-far=0.65 p4:drawing-font=0.71 p4:drawing-moved=0.65 p7:drawing-font=0.17
 sheet/print/dr-shapes	p1:pictures=2 p1:pictures-lost=2 p2:pictures=1 p2:pictures-lost=1
-sheet/print/fonts	p1:far=1.75 p1:moved=1.75 p2:far=1.34 p2:moved=1.34
-sheet/print/hf-styles	p1:far=0.83 p1:moved=0.83
-sheet/print/overflow	p1:far=9.72 p1:moved=13.46 p2:far=9.31 p2:moved=12.77
 sheet/print/papers	p1:far=46.08 p1:moved=26.02
 sheet/print/s-demo	p1:far=0.58 p1:moved=0.58
-sheet/print/s-showcase	p11:drawing-far=3.54 p11:drawing-moved=42.84 p11:drawing-parts=63.27 p11:drawing-parts-lost=1 p12:drawing-far=5.91 p12:drawing-moved=43.28 p12:drawing-parts=124.36 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edges=0.01 p2:far=0.66 p2:moved=0.66 p3:far=5.78 p3:moved=21.65 p4:far=2.61 p4:moved=3.88 p5:far=1.01 p5:moved=1.01
+sheet/print/s-showcase	p11:drawing-far=3.54 p11:drawing-moved=42.84 p11:drawing-parts=64.5 p12:drawing-far=5.91 p12:drawing-moved=43.28 p12:drawing-parts=124.36 p12:drawing-parts-look=0.49 p12:drawing-parts-lost=2 p1:edges=0.01 p2:far=0.66 p2:moved=0.66 p3:far=5.78 p3:moved=21.65 p4:far=2.61 p4:moved=3.88
 sheet/text	documents=4
 sheet/values	documents=12 in-part=2
 sheet/values/b-book	D1904!B1:circular=1 D1904!B2:circular=1
