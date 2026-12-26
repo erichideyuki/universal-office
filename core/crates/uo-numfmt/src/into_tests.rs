@@ -245,6 +245,32 @@ fn same_parts(a: &FormatParts, b: &FormatParts) -> bool {
         })
 }
 
+/// A number whose exponent may be 99 or −99: the reference is from before the rule that it takes the room of three digits
+/// (`general_with_an_exponent_of_99`).
+fn far(x: f64) -> bool {
+    let a = x.abs();
+    (1e98..1e101).contains(&a) || (1e-101..1e-97).contains(&a)
+}
+
+/// Excel 365: `TEXT(x;"Geral")`, 11 characters, and a column of 8.
+#[test]
+fn general_with_an_exponent_of_99() {
+    let pt = pt_br();
+    for (x, budget, want) in [
+        (7.285_972_090_643e98, 11, "7,28597E+98"),
+        (7.285_972_090_643e99, 11, "7,286E+99"),
+        (7.285_972_090_643e-99, 11, "7,286E-99"),
+        (7.285_972_090_643e-100, 11, "7,286E-100"),
+        (9.999_999_96e-99, 11, "1E-98"),
+        (9.8e-99, 8, "9,8E-99"),
+        (9.8e-99, 7, "1E-98"),
+        (9.96e-99, 8, "1E-98"),
+        (3.36e99, 7, "3E+99"),
+    ] {
+        assert_eq!(crate::format_general(x, pt, budget), want, "{x:e} {budget}");
+    }
+}
+
 #[test]
 fn into_paths_equal_the_reference_engine() {
     let locs = [english(), odd(), empty_names(), pt_br().clone()];
@@ -267,6 +293,9 @@ fn into_paths_equal_the_reference_engine() {
         let opts = FormatOptions { locale, col_width_chars: *r.pick(&widths), date1904: r.below(5) == 0, show_zeros: r.below(4) != 0 };
         // the reference is from before the rule that a subnormal number shows as 0
         let vr = if let Value::Num(x) = v { Value::Num(crate::shown(x)) } else { v };
+        if matches!(v, Value::Num(x) if far(x)) {
+            continue;
+        }
         let want = reference::format_value_parts(vr, code_opt, &opts);
         // fresh-buffer wrapper, reused buffer, pre-parsed code
         let got = crate::format_value_parts(v, code_opt, &opts);
@@ -307,8 +336,10 @@ fn general_and_digits_into_equal_the_reference() {
         s.truncate(case % 3);
         let pre = s.len();
         format_general_into(x, loc, budget, &mut buf, &mut s);
-        assert_eq!(&s[pre..], reference::digits::format_general(crate::shown(x), loc, budget), "case {case}: {x:e} {budget}");
-        assert_eq!(crate::format_general(x, loc, budget), reference::digits::format_general(crate::shown(x), loc, budget));
+        if !far(x) {
+            assert_eq!(&s[pre..], reference::digits::format_general(crate::shown(x), loc, budget), "case {case}: {x:e} {budget}");
+            assert_eq!(crate::format_general(x, loc, budget), reference::digits::format_general(crate::shown(x), loc, budget));
+        }
         let nf = r.below(40);
         decimal_digits_into(x, nf, &mut int, &mut frac);
         let (wi, wf) = reference::digits::decimal_digits(x, nf);

@@ -249,6 +249,7 @@ fn read_decimal(s: &str, pat: &str, tmp: &mut String) -> f64 {
 /// The scientific General form appended to `out` (nothing when it does not fit).
 fn sci_general(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, d: &mut Digits) {
     let mut e = math::floor(math::log10(a));
+    let mut most = i64::MAX;
     for _pass in 0..2 {
         // `E±dd`: the exponent text on the stack
         let mut exp = [0u8; 40];
@@ -270,11 +271,15 @@ fn sci_general(a: f64, loc: &FormatLocale, budget: i32, out: &mut String, d: &mu
             }
         });
         let exp_str = ascii_str(slice(&exp, 0, exp_len));
-        let room = i64::from(budget) - i64::try_from(exp_str.len()).unwrap_or(i64::MAX); // mantissa digits + ","
+        // Excel counts an exponent of 99 as one of three digits (`calc/math/EXP`, `calc/text/far-exponents`)
+        let wide = i64::from(e.abs() == 99.0);
+        let room = i64::from(budget) - i64::try_from(exp_str.len()).unwrap_or(i64::MAX) - wide; // mantissa digits + ","
         if room < 1 {
             return;
         }
-        let dec = if room >= 3 { room - 2 } else { 0 };
+        // (a number rounded up to the next power has no more decimals than it was rounded to)
+        let dec = most.min(if room >= 3 { room - 2 } else { 0 });
+        most = dec;
         decimal_digits_into(a / math::pow(10.0, e), usize::try_from(dec).unwrap_or(0), &mut d.int, &mut d.frac);
         if d.int.len() > 1 {
             e += 1.0;

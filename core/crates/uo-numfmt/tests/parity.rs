@@ -19,6 +19,9 @@ use uo_testkit::Replay;
 /// corpus and the other `text` columns).
 const ROUNDS_UP: &[&str] = &["g1734", "g2323", "g3033", "g3196", "g3791", "g4422", "g4446", "g4859", "k8893"];
 
+/// `m*xss`: over a fill (and over a `/`) the seconds still make the minutes (`calc/random/TEXT`); 0.9 had the month.
+const MINUTES: &str = "k328";
+
 /// Excel has no subnormal numbers: they show as 0 (`calc/math/EXP`); 0.9 wrote `0E-324`.
 const SUBNORMAL: &str = "a subnormal number shows as 0";
 
@@ -65,6 +68,8 @@ fn replay_codes(cap: &uo_testkit::Capture) -> (u64, u64) {
             let p = format_value_parts(val.value(), code.as_deref(), &opts);
             let reason = if ROUNDS_UP.contains(&k) {
                 Some("General rounds up")
+            } else if k == MINUTES {
+                Some("minutes before a fill and the seconds")
             } else if far_subseconds(code.as_deref().unwrap_or(&[])) {
                 Some("the fraction of a second after another part")
             } else if matches!(val.value(), Value::Num(x) if x.is_subnormal()) {

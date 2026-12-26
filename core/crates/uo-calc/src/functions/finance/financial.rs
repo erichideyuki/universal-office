@@ -12,8 +12,8 @@ use uo_jsnum::conv::truthy;
 use uo_jsnum::math::{abs, ceil, floor, log, log10, max, min, pow, round, sign, sqrt, trunc};
 
 use super::daycount::{
-    Bond, CDate, coup_day_bs, coup_days, coup_days_nc, coup_ncd, coup_num, coup_pcd, days_in_year, diff_date, dim, edate, year_frac,
-    year_frac_parts,
+    Bond, CDate, coup_day_bs, coup_days, coup_days_nc, coup_ncd, coup_num, coup_pcd, coupon_period, days_in_year, diff_date, dim, edate,
+    year_frac, year_frac_parts,
 };
 use super::{F64Buf, LOOP_BUDGET, PRICE_BUDGET, Steps, type_error};
 use crate::dates::serial_to_ymd;
@@ -416,8 +416,9 @@ fn array_flows(v: Option<&Value>, ctx: &mut dyn FnContext, out: &mut F64Buf) -> 
     }
 }
 /// The secant of RATE and IRR: from `start` and 0.001 beside it, against the sign of `f` when `falls` (the side where `f`
-/// goes down) and with it otherwise. It ends when the last step and `f` are both under 1E−7 — or when `f` stops changing,
-/// with amounts whose rounding alone is over that. 198 steps are enough for Excel and 201 are not.
+/// goes down) and with it otherwise. It ends when the last step and `f` are both under 1E−7. With large amounts the rounding of `f` alone
+/// is over that: where it stops changing, 1E−4 is enough (of 70 flows of 1E+9 to 1E+13 the ones left at 8.0E−5 have a rate, and
+/// the ones at 1.1E−4 are `#NUM!`). 198 steps are enough for Excel and 201 are not.
 fn excel_secant(start: f64, falls: bool, f: impl Fn(f64) -> f64) -> Num {
     let (mut a, mut fa) = (start, f(start));
     let mut b = if (fa > 0.0) == falls { a - 0.001 } else { a + 0.001 };
@@ -426,7 +427,7 @@ fn excel_secant(start: f64, falls: bool, f: impl Fn(f64) -> f64) -> Num {
         if !fb.is_finite() {
             return Err(ErrorCode::Num);
         }
-        if abs(b - a) < 1e-7 && (abs(fb) < 1e-7 || fb == fa) {
+        if abs(b - a) < 1e-7 && (abs(fb) < 1e-7 || (fb == fa && abs(fb) < 1e-4)) {
             return Ok(b);
         }
         let next = b - fb * (b - a) / (fb - fa);
@@ -1203,7 +1204,7 @@ fn couppcd(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
     coup_fn(a, ctx, |b| Some(max(0.0, coup_pcd(b)?)))
 }
 
-/// The coupon data of `priceOf`/`durationOf`: E (`coupDays`), N (`coupNum`), A (`coupDayBs`), computed once per call
+/// The coupon data of `priceOf`/`durationOf`: E (`couponPeriod`), N (`coupNum`), A (`coupDayBs`), computed once per call
 /// (they do not depend on the yield; the TS recomputes the same values at each price).
 #[derive(Clone, Copy)]
 struct Coupons {
@@ -1214,16 +1215,16 @@ struct Coupons {
 
 impl Coupons {
     fn of(b: &Bond) -> Option<Self> {
-        Some(Self { e: coup_days(b)?, n: coup_num(b)?, a: coup_day_bs(b)? })
+        Some(Self { e: coupon_period(b)?, n: coup_num(b)?, a: coup_day_bs(b)? })
     }
 }
 
-/// `priceOf(b, rate, yld, red)` (Excel's help; measured by the TS: DSC = E − A). `pws` counts the powers computed.
 /// The power of the bond functions: always through the logarithm, unlike POWER (249 of 250 zero-coupon prices).
 fn log_pow(x: f64, y: f64) -> f64 {
     xl_exp(y * cr_log(x))
 }
 
+/// `priceOf(b, rate, yld, red)` (Excel's help; measured by the TS: DSC = E − A). `pws` counts the powers computed.
 fn price_of(f: f64, c: &Coupons, rate: f64, yld: f64, red: f64, pws: &mut f64) -> f64 {
     let (e, n, a) = (c.e, c.n, c.a);
     let dsc = e - a;
@@ -1309,7 +1310,7 @@ fn yield_of(b: &Bond, rate: f64, pr: f64, red: f64) -> Num {
     let f = b.freq;
     let n = coup_num(b).ok_or(ErrorCode::Num)?;
     if n <= 1.0 {
-        let e = coup_days(b).ok_or(ErrorCode::Num)?;
+        let e = coupon_period(b).ok_or(ErrorCode::Num)?;
         let a = coup_day_bs(b).ok_or(ErrorCode::Num)?;
         let dsr = e - a;
         let t = (rate / f) * (a / e);
@@ -1827,6 +1828,8 @@ struct OddF {
     sa: f64,
     x: f64,
     n: f64,
+    /// The time to the first coupon and the coupons from the settlement on, as the slope of ODDFYIELD has them.
+    slope: (f64, f64),
 }
 
 fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: bool) -> Result<OddF, ErrorCode> {
@@ -1853,13 +1856,16 @@ fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: b
             break;
         }
         let from = max(st, iss);
-        // a whole period is 1, also where its real days are not those of the nominal one (measured on 570 prices)
-        sdc += if st >= iss { 1.0 } else { dc(from, en) / len };
+        // a whole period is 1, also where its real days are not those of the nominal one (measured on 570 prices), but not the
+        // one that begins with the issue on bases 2 and 3
+        sdc += if st > iss || (st == iss && !actual) { 1.0 } else { dc(from, en) / len };
         if s > from && !actual {
             sa += if st >= iss && s >= en { 1.0 } else { dc(from, min(en, s)) / len };
         }
         if s >= st && s < en {
-            dsc = dc(s, en);
+            // of a long first coupon in 30/360 days what is left of the period, as COUPDAYSNC has it, and of a short one the days:
+            // they differ when the settlement is at the end of a month (46 prices and yields)
+            dsc = if basis == 0.0 && at(-1.0) > iss { len - dc(st, s) } else { dc(s, en) };
             nl = len;
             nq = -k;
         }
@@ -1872,6 +1878,10 @@ fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: b
         }
         k -= 1.0;
         en = st;
+    }
+    // a first coupon of one whole period is not odd (18 of 18, on the five bases)
+    if sdc == 1.0 {
+        return Err(ErrorCode::Num);
     }
     if actual {
         sa = (s - iss) / nominal;
@@ -1889,7 +1899,7 @@ fn oddf_setup(s: f64, m: f64, iss: f64, first: f64, f: f64, basis: f64, d1904: b
     if at(n) != m && !(at(n) - m <= 3.0 && month_end(first)) {
         return Err(ErrorCode::Num);
     }
-    Ok(OddF { sdc, sa, x: nq + dsc / nl, n })
+    Ok(OddF { sdc, sa, x: nq + dsc / nl, n, slope: (dc(s, first) / nl, nq + n) })
 }
 
 /// `oddfPrice(…)` over a prepared [`OddF`]; `pws` counts the powers computed.
@@ -1954,8 +1964,10 @@ fn oddfyield(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
             }
             Ok(oddf_price(&o, r, y, red, f, &mut pws))
         };
-        // Excel's slope has a whole first coupon, whatever its length: the steps end a little before the root
-        let slope = |y: f64| price_slope(f, y, t, red, 0.0, o.n, |k| o.x + k);
+        // Excel's slope has a whole first coupon, whatever its length, and goes on for as many periods after it as there are
+        // from the settlement to the maturity (also the ones before it): the steps end a little before the root
+        let (x, n) = o.slope;
+        let slope = |y: f64| price_slope(f, y, t, red, 0.0, n, |k| x + k);
         val(newton_yield(&mut Quote {
             rate: r,
             price: pr,

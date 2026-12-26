@@ -134,7 +134,7 @@ The times are frames of the export (33 ms). `painter:` is what the canvas painte
 
 ## Formulas (`calc/`)
 
-Outside the ETS models, IMCSC and IMCOT near 0 and the statistics of LINEST and LOGEST with collinear columns, every value agrees
+Outside the ETS models, IMCSC and IMCOT near 0, random/left and the statistics of LINEST and LOGEST with collinear columns, every value agrees
 to 11 digits or more. What is left is the last digits, of an algorithm that was not identified (`docs/modules/uo-calc.md`,
 "Excel's numeric helpers", says what was measured):
 
@@ -148,8 +148,11 @@ to 11 digits or more. What is left is the last digits, of an algorithm that was 
 - stat-ets: the initial states and the optimiser of FORECAST.ETS are not documented; exact series agree, noisy ones do not.
 - fix-elapsed: with less than 1E-6 s to half a second, `s [h]` rounds up in Excel, and `ss,00 [h]` only from 1E-10 s.
 - entry/table-brackets-lost: `Tbl[ [#All] ]` comes back as `Tbl [#All] `, a defect of Excel that is not copied.
-- XIRR answers 2.98E-09 when the first flow is 0, and ODDFPRICE loses a coupon when the first one is at the end of some
-  months: defects of Excel that are not copied (no document has them).
+- XIRR answers 2.98E-09 when the first flow is 0 (no document has it), and ODDFPRICE and ODDFYIELD lose a coupon or refuse the dates
+  when the first coupon or the maturity is at the end of some months (random/left): defects of Excel that are not copied.
+- random/left: the rows of the blind sample that differ, some 50 of them in the last digits; ODDFYIELD settled on the last day of
+  February has 10 to 12 digits; IRR and RATE of amounts from 5E+11 on have a rate in one and `#NUM!` in the other when the rounding
+  that is left is near 1E-4; T.DIST and F.DIST with more than 10,000 degrees of freedom have 10 to 14 digits.
 
 ## Other formats and saving (`files/`)
 

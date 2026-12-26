@@ -322,9 +322,17 @@ pub fn coup_day_bs(b: &Bond) -> Option<f64> {
     Some(CDate::diff(&couppcd_date(&s, &b.m(), b.freq)?, &s))
 }
 
-/// `coupDays(b)`. On basis 1 Excel does not take the days between the two coupons, but those of `12/f` months from a start
+/// The days of the coupon period in the prices, yields and durations: on basis 1 the real ones between the two coupons, which
+/// COUPDAYS does not always give ([`coup_days`]). Exact in 37 prices of bonds without a coupon, 34 of them due at the end of a
+/// month.
+#[must_use]
+pub fn coupon_period(b: &Bond) -> Option<f64> {
+    if b.basis == 1.0 { Some(coup_ncd(b)? - coup_pcd(b)?) } else { coup_days(b) }
+}
+
+/// `coupDays(b)`. On basis 1 COUPDAYS does not take the days between the two coupons, but those of `12/f` months from a start
 /// of its own: the next coupon less `12/f` months, at the end of that month when the coupon is at the end of its month
-/// (except 29 February, and 30 November with four coupons a year). Measured on 700 pairs of dates.
+/// (except 29 February, and 30 November with four coupons a year). Measured on 760 pairs of dates.
 #[must_use]
 pub fn coup_days(b: &Bond) -> Option<f64> {
     if b.basis == 1.0 {

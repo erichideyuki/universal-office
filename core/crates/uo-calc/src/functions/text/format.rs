@@ -408,6 +408,9 @@ fn translate_section(raw: &[u16], date: bool, locale: &ValueLocale, k: &Letters)
             continue;
         }
         if ch == c(b'@') {
+            if date {
+                return None;
+            }
             has_at = true;
             s.push(ch);
             i += 1;

@@ -655,6 +655,10 @@ fn t_inv_2t(a: &CallArgs<'_>, ctx: &mut dyn FnContext) -> R<Value> {
 // ---------------------------------------------------------------- Snedecor's F
 
 fn f_cdf(x: f64, d1: f64, d2: f64, lower: bool) -> f64 {
+    if !lower && x > 0.0 && d1 * x < d2 {
+        // from the smaller argument: the other one is 1 less digits that are lost
+        return beta_inc(d1 * x / (d1 * x + d2), d1 / 2.0, d2 / 2.0).1;
+    }
     f_cdf_by(beta_inc, x, d1, d2, lower)
 }
 

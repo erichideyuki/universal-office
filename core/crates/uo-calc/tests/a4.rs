@@ -432,6 +432,9 @@ const DIVERGENCES: &[(&str, &str)] = &[
     ("LOGNORM.DIST#p0/denorm", "LOGNORM.DIST(5E-324,...): the density is 0, not an error"),
     ("fix-text-756", "calc/fix-text/TEXT: a time with only fractions of a second"),
     ("text-concatenate-27", "calc/text/CONCATENATE: 14 digits from an exponent of 99"),
+    ("F.DIST.RT#p0/em7", "F.DIST.RT(1E-7,1,50) is 0.999748945086016: 0.9 lost it in 1 - x"),
+    ("F.DIST.RT#p2/ptnum", "F.DIST.RT(0.001,1,1234) is 0.974777993099702: 0.9 lost it in 1 - x"),
+    ("F.DIST.RT#p2@en-US/ennum", "F.DIST.RT(0.001,1,1234) is 0.974777993099702: 0.9 lost it in 1 - x"),
     // e to a power under 1E-308 is 1; 0.9 had an error
     ("EXP#p0/denorm", "EXP(5E-324) is 1"),
     ("COSH#p0/denorm", "COSH(5E-324) is 1"),

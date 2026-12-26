@@ -298,6 +298,30 @@ enum Cat {
 
 use Cat::*;
 
+/// The definitions, in base units, that `1 / u` of [`UNITS`] misses by the last bit: Excel multiplies by the definition (552 of
+/// 556 conversions to 15 digits, and all but one of these units in both directions).
+const DEFINITIONS: &[(&str, f64)] = &[
+    ("yr", 31_557_600.0),
+    ("lbf", 4.448_221_615_260_5),
+    ("eV", 1.602_176_487e-19),
+    ("ev", 1.602_176_487e-19),
+    ("PS", 735.498_75),
+    ("tbs", 0.014_786_764_781_25),
+    ("oz", 0.029_573_529_562_5),
+    ("cup", 0.236_588_236_5),
+    ("pt", 0.473_176_473),
+    ("us_pt", 0.473_176_473),
+    ("qt", 0.946_352_946),
+    ("gal", 3.785_411_784),
+    ("ft3", 28.316_846_592),
+    ("ft^3", 28.316_846_592),
+    ("yd3", 764.554_857_984),
+    ("yd^3", 764.554_857_984),
+    ("yd2", 0.836_127_36),
+    ("yd^2", 0.836_127_36),
+    ("mph", 0.447_04),
+];
+
 /// Units per one base unit of the category (g, m, sec, Pa, N, J, W, T, l, m2, bit, m/s), read from Excel with
 /// `CONVERT(1;base;u)` (exact bits).
 const UNITS: &[(&str, Cat, f64)] = &[
@@ -704,7 +728,7 @@ fn convert_units(x: f64, from: &[u16], to: &[u16]) -> Result<f64, ErrorCode> {
         return Ok(x);
     }
     // through the base unit, as Excel does: the base units in one `a`, then the `b` in one base unit
-    let base = |u: &Unit| if eq(u.name, "mph") { 0.447_04 } else { 1.0 / u.u };
+    let base = |u: &Unit| DEFINITIONS.iter().find(|d| eq(u.name, d.0)).map_or(1.0 / u.u, |d| d.1);
     fin(x * base(&a) * b.u * a.pf / b.pf)
 }
 

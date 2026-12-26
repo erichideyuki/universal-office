@@ -407,13 +407,22 @@ fn beta_tail(x: f64, y: f64, a: f64, b: f64, steep: bool) -> (f64, f64) {
         let q = beta_series(y, b, a);
         return (1.0 - q, q);
     }
-    if !steep && b < 40.0 && x > 0.7 {
+    // (when `b` is not whole the series after the steps needs some 40/y terms: too many beside a parameter of thousands)
+    if !steep && b < 40.0 && x > 0.7 && (y >= SERIES_FROM || b == floor(b)) {
         let p = beta_steps(x, y, a, b);
         return (p, 1.0 - p);
     }
-    // Excel's own expansions here were not identified: the continued fraction of 0.9
-    special::beta_inc(x, a, b)
+    // Excel's own expansions here were not identified: the continued fraction of 0.9. It gets the smaller of the two arguments,
+    // whose digits 1 − x would lose (F.DIST with thousands of degrees of freedom)
+    if x <= y {
+        return special::beta_inc(x, a, b);
+    }
+    let (q, p) = special::beta_inc(y, b, a);
+    (p, q)
 }
+
+/// The smallest `1 − x` of [`beta_steps`] for a `b` that is not whole: its series ends in 10,000 terms.
+const SERIES_FROM: f64 = 0.004;
 
 /// `I_x(a, b)` by steps of `b` down to a value in (0, 1], x > 0.7 and 1 < b < 40.
 fn beta_steps(x: f64, y: f64, a: f64, b: f64) -> f64 {
@@ -437,7 +446,7 @@ fn beta_steps(x: f64, y: f64, a: f64, b: f64) -> f64 {
     let first = LogSum::new(c * ly).plus(a * lx).plus(-ln_beta(c, a)).exp() / c;
     // the series in x of I_x(a, c) over x^a·y^c, all its terms positive
     let (mut term, mut s, mut i) = (1.0, 1.0, 0.0);
-    while i < 100_000.0 {
+    while i < 11_000.0 {
         term *= (a + c + i) / (a + 1.0 + i) * x;
         i += 1.0;
         let next = s + term;

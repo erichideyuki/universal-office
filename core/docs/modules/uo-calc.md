@@ -1984,7 +1984,9 @@ one form that gives all of them; the numbers below are "bit for bit of asked". 0
   LOGNORM.DIST enters the correction with the wrong sign (1,000/1,000).
 - P of the incomplete gamma function: the series up to the mean; for a whole `a` and x < 31 the finite sum with a table of `1/k!`.
   The incomplete beta function: the power series where ACM algorithm 708 uses it. The binomial distributions come from it:
-  BINOM.DIST.RANGE is a difference of lower tails, of upper ones when the first is over 0.9 (576/576).
+  BINOM.DIST.RANGE is a difference of lower tails, of upper ones when the first is over 0.9 (576/576). With a parameter that is
+  not whole and `1 − x` under 0.004 the steps are followed by a series that is too long: the continued fraction of 0.9, from the
+  smaller of `x` and `1 − x`. It has 10 to 14 digits where the degrees of freedom are thousands.
 - Tried for the rest and not Excel: Cody, fdlibm, Cephes and Boost for ERF/ERFC; Temme's expansion, `bup`, `bgrat` and `bfrac` of
   ACM 708 with the usual constants; AS 241 and Acklam with one to three steps of Newton or Halley for NORM.S.INV.
 
@@ -1993,23 +1995,39 @@ one form that gives all of them; the numbers below are "bit for bit of asked". 0
 - PMT, IPMT, PPMT: parts of `(pv + fv)/((1 + r)^−n − 1)` from `expm1(−n·log1p(r))` (`Loan`); CUMIPMT is the payments less
   CUMPRINC. The bond functions take every power through the logarithm (`log_pow`), RATE by squaring.
 - RATE and IRR (`excel_secant`): a secant from the guess and 0.001 beside it, on the side where the function falls, until the last
-  step and the function are both under 1E−7, 200 steps. RATE's unknown is the rate and its function the balance at the end (457/467
+  step and the function are both under 1E−7, 200 steps; with large amounts, where the rounding alone is over that, a function
+  that no longer changes is enough when it is under 1E−4 (flows of 1E+9 to 1E+13). RATE's unknown is the rate and its function the balance at the end (457/467
   bit for bit); IRR's is the discount `1/(1 + r)` and the value of the flows (745/745 to 14 digits).
 - XIRR (`xirr_of`): halves an interval; the sign of the sum of the flows says on which side of 0. `0..guess`, then doubled; or
   `−guess..0`, then half of the way to −1. It ends when half the interval is under `1E−8(|r| + 0.5)`, under 0 only if the value
   is also under 1E−8 of the size of the flows (4,500 rates).
 - YIELD and ODDFYIELD (`newton_yield`): Newton from the approximate yield weighed by the years to the maturity (`years_to`),
-  answering the last value before a step under 1E−10. ODDFYIELD's slope has a whole first coupon, so it ends up to 1E−10 away.
+  answering the last value before a step under 1E−10. ODDFYIELD's slope has a whole first coupon, `days(settlement, first)/period`
+  away, and as many whole ones after it as there are periods from the settlement to the maturity, the ones before the first
+  coupon too: so it ends up to 1E−10 away. Measured with prices for which Excel stops after exactly one step.
 - ACCRINT (`accrued_periods`): the period of the issue has its real days, the whole ones count 1, the rest is measured against the
   period before the first coupon; `calc_method` FALSE leaves out the whole periods in between (1,700 calls).
 - VDB (`declining_to_linear`): the book period by period, a start inside a period shifting all of them (650/650). ODDFPRICE: a whole
-  quasi-coupon period counts 1; accrued interest on bases 2 and 3 in real days; the maturity has to be a coupon date.
-- COUPDAYS on basis 1 settled at the end of a month (700/700). SECOND, MINUTE and HOUR cut `x + ½ s` one after the other (96/96).
+  quasi-coupon period counts 1, unless it begins with the issue on bases 2 and 3; accrued interest on those in real days; a first
+  coupon that comes to exactly one period is `#NUM!`; in 30/360 days a long first coupon has `E − A` left of the period, a short one
+  the days; the maturity has to be a coupon date.
+- COUPDAYS on basis 1 settled at the end of a month (760/760) has a period of its own. PRICE, YIELD and DURATION do not use it:
+  their period is the days between the two coupons (`coupon_period`, 231 of 231 with the end of a month in most). SECOND, MINUTE and HOUR cut `x + ½ s` one after the other (96/96).
+
+## The blind sample (`calc/random`)
+
+2,900 formulas, most with random arguments, asked in Excel after the rules above were written, to see whether they hold outside of
+the values they were found with (some 1,900 at first, the others where the first ones differed). They did for most; ODDFYIELD and ODDFPRICE with a long first coupon, PRICE at the end of a month,
+F.DIST with many degrees of freedom, IRR of large amounts, texts of exponents over 98 and `m,0` in TEXT did not, and were
+corrected with them. The rows that still differ are together in `calc/random/left`. The distribution functions are not in it, but
+for a few with large parameters: of 530 random values, near half of T.DIST, a third of BINOM.DIST.RANGE, a fifth of F.DIST and one
+in twenty of the others differ in the last digit or two.
 
 ## Other rules of the same pass
 
-- A number is written with 14 digits from an exponent of 99 on, so 9.99999999999999E+307 is `1E+308`.
-- CONVERT goes through the base unit. IMSIN and IMCOS take `e^−y` as `1/e^y`; IMSEC, IMCSC, IMSECH and IMCSCH have sinh and cosh
+- A number is written with 14 digits from an exponent of 99 on, so 9.99999999999999E+307 is `1E+308`. They are the 15 digits
+  rounded again, a last 5 up.
+- CONVERT goes through the base unit, with the exact definition of the unit (`DEFINITIONS`: 552 of 556). IMSIN and IMCOS take `e^−y` as `1/e^y`; IMSEC, IMCSC, IMSECH and IMCSCH have sinh and cosh
   to the last digit.
 - A function that waits for a service (STOCKHISTORY) stops the whole formula with `#BUSY!`, ISERROR included (`Throw::Pending`).
 - CELL("address") of another sheet names a workbook that was never saved without an extension; CELL("filename") is then empty.
