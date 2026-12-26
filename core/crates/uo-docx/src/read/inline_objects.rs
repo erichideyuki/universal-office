@@ -1680,9 +1680,13 @@ fn vml_style_of(el: Element<'_>, (w, h): (f64, f64), host: &mut dyn ObjectHost) 
     }
     if strip_vml_prefix(el.name()) == "shape" && geom == "rect" {
         let id = ty.strip_prefix('#').unwrap_or(ty);
-        let ty = host.vml_type(id);
-        if let Some(ty) = &ty {
-            ty.bare(el, &mut style);
+        // (the built-in arc is a quarter as large as the shape, the preset of DrawingML a quarter of an ellipse in it)
+        let arc = id == "_x0000_t19" && el.attr("path").is_none();
+        let ty = host.vml_type(id).or_else(|| arc.then(|| Arc::new(ShapeType::arc())));
+        match &ty {
+            Some(ty) => ty.bare(el, &mut style),
+            None if el.attr("path").is_none() => built_in_geometry(el, id, (w, h), &mut style),
+            None => {}
         }
         let on_page = OnPage { w, h, line: style.line.as_ref().map_or(0.0, |l| l.width_pt.to_number() * 20.0) };
         let geometry = super::vml_path::vml_geometry(el, ty.as_deref(), on_page);
@@ -1692,6 +1696,30 @@ fn vml_style_of(el: Element<'_>, (w, h): (f64, f64), host: &mut dyn ObjectHost) 
         }
     }
     (style, text)
+}
+
+/// The geometry of a shape whose type the document does not have: Word knows the built-in ones by the number in the name
+/// (`_x0000_t13`) or in `o:spt`.
+fn built_in_geometry(el: Element<'_>, ty: &str, (w, h): (f64, f64), style: &mut ShapeStyle) {
+    use uo_drawingml::msospt::{PresetVariant, preset_for};
+    let number = ty.strip_prefix("_x0000_t").or_else(|| el.attr("o:spt")).and_then(|t| t.parse::<u16>().ok());
+    // `adj`: the values of the shape, an empty one is that of the type
+    let adj: Vec<Option<f64>> =
+        el.attr("adj").unwrap_or("").split(',').take(10).map(|v| Some(parse_float(v)).filter(|v| v.is_finite())).collect();
+    let size = |v: f64| if v > 0.0 { v } else { 1.0 };
+    let Some(preset) = number.and_then(|n| preset_for(n, &adj, size(w), size(h), PresetVariant::WordSlides)) else { return };
+    if preset.prst == "rect" || preset.flip_v {
+        return;
+    }
+    style.geom = preset.prst.into();
+    // (the brackets and the braces have no fill unless the shape says so)
+    if matches!(number, Some(85..=88 | 185 | 186)) {
+        super::vml_path::ShapeType::without_fill().bare(el, style);
+    }
+    for a in preset.av() {
+        style.adj.get_or_insert_with(crate::js::JsRecord::new).insert(a.name, n(a.val));
+        style.mark("adj");
+    }
 }
 
 /// The part of `shapeOf` before a text box's content: the whole object when it is not a text box.

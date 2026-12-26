@@ -17,11 +17,11 @@
 
 mod bstore;
 mod fopt;
-pub mod msospt;
 mod record;
 mod shape;
 mod word;
 
+pub use crate::msospt;
 pub use bstore::{Blip, BlipBudget, BlipKind, Bse, decode_blip, read_bstore, read_fbse};
 pub use fopt::{Prop, PropTable, is_boolean_prop, merge_booleans, read_fopt};
 pub use record::{Rec, Recs, read_rec, recs_in, rt};

@@ -129,9 +129,7 @@ const GROUPS: &[Group] = &[
             "lc-cell-tiny-c12",
         ],
         sources: false,
-        // mode 12, layoutInCell="0": Word lays the whole TABLE out beside the out-of-cell boxes (its left border at
-        // 196.4 pt, the boxes at 89–193 pt); both engines keep the table at the margin
-        open: &["lc-cell-lic0-c12"],
+        open: &[],
     },
     Group {
         name: "nosettings",

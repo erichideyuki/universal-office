@@ -688,7 +688,6 @@ word/vmetrics	documents=18 in-part=13
 word/vmexact	documents=7
 word/vmlhr	documents=10
 word/vmlpath	documents=13
-word/vmlpath/vp-type-missing	boxes=2.6 fills=6 lost=3.99 paint=2
 word/vmorder	documents=6
 word/vmpages	documents=8
 word/vmshd	documents=4

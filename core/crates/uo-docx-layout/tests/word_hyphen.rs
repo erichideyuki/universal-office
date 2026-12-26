@@ -282,9 +282,9 @@ fn hyphenation_words_1k_equal_word() {
 // (2026-12: the end of a page, the limit per page and the one-letter pieces of the conformance corpus; record "Conformance
 // — text and paragraphs")
 const HYPHPARA: &Expect = &[
-    ("de", (288, 277, 286), (183, 276)),
-    ("en", (288, 287, 288), (168, 274)),
-    ("es", (288, 286, 287), (248, 284)),
+    ("de", (288, 278, 286), (183, 276)),
+    ("en", (288, 288, 288), (168, 274)),
+    ("es", (288, 287, 287), (248, 284)),
     ("fr", (288, 286, 288), (167, 280)),
     ("it", (288, 288, 288), (252, 286)),
     ("nl", (288, 285, 288), (221, 281)),

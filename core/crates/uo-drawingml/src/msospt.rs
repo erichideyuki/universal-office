@@ -13,7 +13,8 @@
 use uo_jsnum::conv::truthy;
 use uo_jsnum::math::{min, round};
 
-use super::fopt::PropTable;
+#[cfg(feature = "legacy")]
+use crate::odraw::PropTable;
 
 /// Where the copies of the map differ.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -337,6 +338,7 @@ pub fn has_preset(spt: u16) -> bool {
 
 /// The ten binary adjusts of a shape (`adjustValue` .. `adjust10Value`, ids 0x147..0x150) as
 /// the callers build them (`v | 0`: the value as a signed 32-bit integer).
+#[cfg(feature = "legacy")]
 pub fn raw_adjust(props: &PropTable<'_>) -> [Option<f64>; 10] {
     let mut out = [None; 10];
     for (i, slot) in (0u16..).zip(out.iter_mut()) {

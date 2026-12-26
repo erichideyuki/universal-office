@@ -26,6 +26,7 @@ mod effects;
 mod error;
 mod light3d;
 mod limits;
+pub mod msospt;
 mod num;
 #[cfg(feature = "legacy")]
 pub mod odraw;

@@ -270,7 +270,6 @@ o path 245.05 116.15 365.05 196.15 8EAADB
 o path 244.3 115.1 365.99 198.4 /1F3864
 
 === vp-type-missing
-@ why engine: Word knows the built-in VML shapes by their number, also without the v:shapetype
 --- word/media/image1.png = vp-adjust
 --- [Content_Types].xml = @[Content_Types].xml-1
 --- _rels/.rels = @.rels-1
@@ -512,3 +511,195 @@ o path 383.55 222.45 506.55 304.25 /000000
 @@ 4 0
 o path 104.57 103.02 225.41 183.86 FFFFFF
 o path 103.82 102.27 226.16 184.61 /000000
+
+=== vp-types-missing
+--- [Content_Types].xml < @[Content_Types].xml-15
+@@ 1 1
+--- _rels/.rels < @.rels-6
+@@ 1 1
+@@ 3 3
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+--- word/_rels/document.xml.rels
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+<Relationship Id="r2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
+</Relationships>
+--- word/styles.xml < @styles.xml-4
+@@ 1 2
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+@@ 7 3
+<w:sz w:val="22"/>
+<w:szCs w:val="22"/>
+<w:lang w:val="en-US"/>
+@@ 17 1
+</w:docDefaults>
+@@ 20 8
+</w:style>
+@@ 30 3
+@@ 42 20
+</w:style>
+--- word/settings.xml < @settings.xml-6
+@@ 1 5
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+--- word/document.xml
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w10="urn:schemas-microsoft-com:office:word">
+<w:body>
+<w:p>
+<w:pPr>
+</w:pPr>
+<w:r>
+<w:rPr>
+</w:rPr>
+<w:t xml:space="preserve">Antes</w:t>
+</w:r>
+</w:p>
+@+ 3 4
+<w:pict>
+<v:shape id="_x0000_s1100" type="#_x0000_t2" style="position:absolute;margin-left:10pt;margin-top:15pt;width:90pt;height:60pt;z-index:1" fillcolor="#8eaadb" strokecolor="#1f3864" />
+</w:pict>
+</w:r>
+<w:r>
+<w:pict>
+<v:shape id="_x0000_s1101" type="#_x0000_t3" style="position:absolute;margin-left:120pt;margin-top:15pt;width:90pt;height:60pt;z-index:2" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 18 4
+<v:shape id="_x0000_s1102" type="#_x0000_t4" style="position:absolute;margin-left:230pt;margin-top:15pt;width:90pt;height:60pt;z-index:3" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 23 4
+<v:shape id="_x0000_s1103" type="#_x0000_t5" style="position:absolute;margin-left:340pt;margin-top:15pt;width:90pt;height:60pt;z-index:4" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 28 4
+<v:shape id="_x0000_s1104" type="#_x0000_t5" style="position:absolute;margin-left:10pt;margin-top:95pt;width:90pt;height:60pt;z-index:5" fillcolor="#8eaadb" strokecolor="#1f3864" adj="5400" />
+@+ 33 4
+<v:shape id="_x0000_s1105" type="#_x0000_t6" style="position:absolute;margin-left:120pt;margin-top:95pt;width:90pt;height:60pt;z-index:6" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 38 4
+<v:shape id="_x0000_s1106" type="#_x0000_t7" style="position:absolute;margin-left:230pt;margin-top:95pt;width:90pt;height:60pt;z-index:7" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 43 4
+<v:shape id="_x0000_s1107" type="#_x0000_t9" style="position:absolute;margin-left:340pt;margin-top:95pt;width:90pt;height:60pt;z-index:8" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 48 4
+<v:shape id="_x0000_s1108" type="#_x0000_t10" style="position:absolute;margin-left:10pt;margin-top:175pt;width:90pt;height:60pt;z-index:9" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 53 4
+<v:shape id="_x0000_s1109" type="#_x0000_t11" style="position:absolute;margin-left:120pt;margin-top:175pt;width:90pt;height:60pt;z-index:10" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 58 4
+<v:shape id="_x0000_s1110" type="#_x0000_t12" style="position:absolute;margin-left:230pt;margin-top:175pt;width:90pt;height:60pt;z-index:11" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 63 4
+<v:shape id="_x0000_s1111" type="#_x0000_t13" style="position:absolute;margin-left:340pt;margin-top:175pt;width:90pt;height:60pt;z-index:12" fillcolor="#8eaadb" strokecolor="#1f3864" adj="10800,2700" />
+@+ 68 4
+<v:shape id="_x0000_s1112" type="#_x0000_t15" style="position:absolute;margin-left:10pt;margin-top:255pt;width:90pt;height:60pt;z-index:13" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 73 4
+<v:shape id="_x0000_s1113" type="#_x0000_t55" style="position:absolute;margin-left:120pt;margin-top:255pt;width:90pt;height:60pt;z-index:14" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 78 4
+<v:shape id="_x0000_s1114" type="#_x0000_t56" style="position:absolute;margin-left:230pt;margin-top:255pt;width:90pt;height:60pt;z-index:15" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 83 4
+<v:shape id="_x0000_s1115" type="#_x0000_t61" style="position:absolute;margin-left:340pt;margin-top:255pt;width:90pt;height:60pt;z-index:16" fillcolor="#8eaadb" strokecolor="#1f3864" adj="20000,-4000" />
+@+ 88 4
+<v:shape id="_x0000_s1116" type="#_x0000_t62" style="position:absolute;margin-left:10pt;margin-top:335pt;width:90pt;height:60pt;z-index:17" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 93 4
+<v:shape id="_x0000_s1117" type="#_x0000_t65" style="position:absolute;margin-left:120pt;margin-top:335pt;width:90pt;height:60pt;z-index:18" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 98 4
+<v:shape id="_x0000_s1118" type="#_x0000_t66" style="position:absolute;margin-left:230pt;margin-top:335pt;width:90pt;height:60pt;z-index:19" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 103 4
+<v:shape id="_x0000_s1119" type="#_x0000_t67" style="position:absolute;margin-left:340pt;margin-top:335pt;width:90pt;height:60pt;z-index:20" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 108 4
+<v:shape id="_x0000_s1120" type="#_x0000_t68" style="position:absolute;margin-left:10pt;margin-top:415pt;width:90pt;height:60pt;z-index:21" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 113 4
+<v:shape id="_x0000_s1121" type="#_x0000_t69" style="position:absolute;margin-left:120pt;margin-top:415pt;width:90pt;height:60pt;z-index:22" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 118 4
+<v:shape id="_x0000_s1122" type="#_x0000_t85" style="position:absolute;margin-left:230pt;margin-top:415pt;width:90pt;height:60pt;z-index:23" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 123 4
+<v:shape id="_x0000_s1123" type="#_x0000_t87" style="position:absolute;margin-left:340pt;margin-top:415pt;width:90pt;height:60pt;z-index:24" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 128 4
+<v:shape id="_x0000_s1124" type="#_x0000_t109" style="position:absolute;margin-left:10pt;margin-top:495pt;width:90pt;height:60pt;z-index:25" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 133 4
+<v:shape id="_x0000_s1125" type="#_x0000_t110" style="position:absolute;margin-left:120pt;margin-top:495pt;width:90pt;height:60pt;z-index:26" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 138 4
+<v:shape id="_x0000_s1126" type="#_x0000_t120" style="position:absolute;margin-left:230pt;margin-top:495pt;width:90pt;height:60pt;z-index:27" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 143 4
+<v:shape id="_x0000_s1127" type="#_x0000_t176" style="position:absolute;margin-left:340pt;margin-top:495pt;width:90pt;height:60pt;z-index:28" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 148 4
+<v:shape id="_x0000_s1128" type="#_x0000_t86" style="position:absolute;margin-left:10pt;margin-top:575pt;width:90pt;height:60pt;z-index:29" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 153 4
+<v:shape id="_x0000_s1129" type="#_x0000_t88" style="position:absolute;margin-left:120pt;margin-top:575pt;width:90pt;height:60pt;z-index:30" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 158 4
+<v:shape id="_x0000_s1130" type="#_x0000_t185" style="position:absolute;margin-left:230pt;margin-top:575pt;width:90pt;height:60pt;z-index:31" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 163 4
+<v:shape id="_x0000_s1131" type="#_x0000_t186" style="position:absolute;margin-left:340pt;margin-top:575pt;width:90pt;height:60pt;z-index:32" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 168 4
+<v:shape id="_x0000_s1132" type="#_x0000_t19" style="position:absolute;margin-left:10pt;margin-top:655pt;width:90pt;height:60pt;z-index:33" fillcolor="#8eaadb" strokecolor="#1f3864" />
+@+ 173 4
+<v:shape id="_x0000_s1133" type="#_x0000_t87" style="position:absolute;margin-left:120pt;margin-top:655pt;width:90pt;height:60pt;z-index:34" fillcolor="#8eaadb" strokecolor="#1f3864" filled="t" />
+</w:pict>
+</w:r>
+</w:p>
+<w:sectPr>
+<w:pgSz w:w="11906" w:h="16838"/>
+<w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>
+--- !office
+look
+page 595.32 841.92
+l 81.12 85.1 112.86 11.04 Antes
+o path 95.05 98.5 185.05 158.5 8EAADB
+o path 94.3 97.75 185.8 159.25 /1F3864
+o path 205.05 98.5 295.05 158.5 8EAADB
+o path 204.3 97.75 295.8 159.25 /1F3864
+o path 315.05 98.5 405.05 158.5 8EAADB
+o path 313.7 97.46 406.4 159.4 /1F3864
+o path 425.05 98.5 515.05 158.5 8EAADB
+o path 423.55 97.45 516.55 159.25 /1F3864
+o path 95.05 178.5 185.05 238.5 8EAADB
+o path 93.97 177.44 187.02 239.25 /1F3864
+o path 205.05 178.5 295.05 238.5 8EAADB
+o path 204.01 177.46 297.53 239.25 /1F3864
+o path 315.05 178.5 405.05 238.5 8EAADB
+o path 313.97 177.53 406.13 239.25 /1F3864
+o path 425.05 178.5 515.05 238.5 8EAADB
+o path 424.11 177.45 515.99 239.25 /1F3864
+o path 95.05 258.5 185.05 318.5 8EAADB
+o path 94.3 257.44 185.8 319.25 /1F3864
+o path 205.05 258.5 295.05 318.5 8EAADB
+o path 204.3 257.75 295.8 319.25 /1F3864
+o path 315.05 258.5 405.05 318.5 8EAADB
+o path 311.93 257.51 408.17 320.14 /1F3864
+o path 425.05 258.5 515.05 318.5 8EAADB
+o path 424.3 257.46 516.4 319.9 /1F3864
+o path 95.05 338.5 185.05 398.5 8EAADB
+o path 94.3 337.45 185.99 399.25 /1F3864
+o path 205.05 338.5 295.05 398.5 8EAADB
+o path 203.55 337.45 295.99 399.25 /1F3864
+o path 315.05 338.5 405.05 398.5 8EAADB
+o path 314.06 337.49 406.04 399.25 /1F3864
+o path 425.05 327.39 515.05 398.5 8EAADB
+o path 424.3 325.83 515.8 399.25 /1F3864
+o path 95.05 418.5 185.05 490.5 8EAADB
+o path 94.3 417.75 185.8 492.14 /1F3864
+o path 205.05 418.5 295.05 478.5 8EAADB
+o path 283.8 471 = = 7289B0
+o path 204.3 417.75 295.8 479.25 /1F3864
+o path 282.82 469.92 296 479.48 =
+o path 315.05 418.5 405.05 478.5 8EAADB
+o path 314.11 417.45 405.8 480.75 /1F3864
+o path 425.05 418.5 515.05 478.5 8EAADB
+o path 424.1 417.75 519.67 479.29 /1F3864
+o path 95.05 498.5 185.05 558.5 8EAADB
+o path 94.1 497.71 189.67 559.25 /1F3864
+o path 205.05 498.5 295.05 558.5 8EAADB
+o path 204.02 495.79 295.92 561.21 /1F3864
+o path 314.3 497.75 405.8 559.25 =
+o path 424.3 = 515.8 = =
+o path 95.05 578.5 185.05 638.5 8EAADB
+o path 94.3 577.75 185.8 639.25 /1F3864
+o path 205.05 578.5 295.05 638.5 8EAADB
+o path 203.7 577.46 296.4 639.4 /1F3864
+o path 315.05 578.5 405.05 638.5 8EAADB
+o path 314.3 577.75 405.8 639.25 /1F3864
+o path 425.05 578.5 515.05 638.5 8EAADB
+o path 424.3 577.75 515.8 639.25 /1F3864
+o path 94.3 657.75 185.8 719.25 =
+o path 204.3 = 295.8 = =
+o path 314.3 = 325.8 = =
+o path 394.3 = 405.8 = =
+o path 424.3 = 435.8 = =
+o path 504.3 = 515.8 = =
+o path 94.3 737.75 185.8 799.25 =
+o path 205.05 738.5 295.05 798.5 8EAADB
+o path 204.3 737.75 295.8 799.25 /1F3864

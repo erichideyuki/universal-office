@@ -56,6 +56,19 @@ impl ShapeType {
         self.formulas.iter().fold(self.path.len() + self.adj.len(), |n, f| n + f.len())
     }
 
+    /// A type that says no more than `filled="f"`.
+    #[must_use]
+    pub fn without_fill() -> ShapeType {
+        ShapeType { unfilled: true, ..ShapeType::default() }
+    }
+
+    /// The built-in arc: from the top to the right side.
+    #[must_use]
+    pub fn arc() -> ShapeType {
+        let path = "wr-21600,,21600,43200,,,21600,21600nfewr-21600,,21600,43200,,,21600,21600l,21600nsxe";
+        ShapeType { path: path.into(), size: "21600,21600".into(), ..ShapeType::without_fill() }
+    }
+
     /// Takes from the look of the shape `el` what the type says it does not have.
     pub fn bare(&self, el: Element<'_>, style: &mut crate::model::drawing::ShapeStyle) {
         let says = |k: &str, child: &str| el.attr(k).is_some() || el.first_child(child).is_some_and(|c| c.attr("on").is_some());
