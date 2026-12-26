@@ -285,7 +285,7 @@ slides/b3a/0085	boxes=22 boxes-extra=25 boxes-far=461.72 boxes-moved=15 boxes-mo
 slides/b3a/0090	boxes=283 boxes-extra=244 boxes-far=5731.22 boxes-moved=83 boxes-moved-by=396.1 chars=250 colours=2 colours-by=304 dx=482.54 dy=275.59 edits=706 emoji=15 extra=132 lines=121 links=110 links-moved=24 links-moved-by=750.71 moved=120 moved-by=2138.64 paint=75 paint-by=15290 shapes=158 shapes-by=8426 sizes=17 sizes-by=171.23 style=2 width=30 width-by=199.49
 slides/b3a/0095	boxes=411 boxes-extra=368 boxes-far=10901.16 boxes-moved=6 boxes-moved-by=53.73 chars=205 colours=80 colours-by=14559 dx=779.7 dy=320.3 edits=1161 emoji=11 extra=228 lines=282 links=232 links-moved=70 links-moved-by=1852.25 moved=272 moved-by=8392.27 paint=217 paint-by=32587 shapes=1 shapes-by=73 sizes=99 sizes-by=337.65 style=76 width=52 width-by=313.26
 slides/b3a/0100	boxes=163 boxes-extra=125 boxes-far=3100.29 boxes-moved=54 boxes-moved-by=365.11 chars=205 colours=12 colours-by=2730 dx=235.8 dy=292.67 edits=1141 emoji=23 extra=132 lines=146 links=86 links-moved=111 links-moved-by=2188.87 moved=213 moved-by=3060.65 paint=9 paint-by=2172 shapes=1 shapes-by=173 sizes=16 sizes-by=188.71 style=3 width=44 width-by=453.73
-slides/b3a/0105	boxes=809 boxes-extra=463 boxes-far=8501.95 boxes-moved=137 boxes-moved-by=415.47 chars=279 colours=7 colours-by=1504 dx=597.54 dy=474.45 edits=849 emoji=13 extra=96 lines=126 links=460 links-moved=48 links-moved-by=2559.73 moved=146 moved-by=2084.42 paint=56 paint-by=10727 shapes=90 shapes-by=5347 sizes=28 sizes-by=326.92 style=3 width=29 width-by=219.25
+slides/b3a/0105	boxes=809 boxes-extra=463 boxes-far=8501.95 boxes-moved=137 boxes-moved-by=415.47 chars=279 colours=7 colours-by=1504 dx=597.54 dy=474.45 edits=849 emoji=13 extra=96 lines=126 links=460 links-moved=48 links-moved-by=2559.72 moved=146 moved-by=2084.42 paint=56 paint-by=10727 shapes=90 shapes-by=5347 sizes=28 sizes-by=326.92 style=3 width=29 width-by=219.25
 slides/b3a/0110	boxes=119 boxes-extra=3 boxes-far=104.99 boxes-moved=6 boxes-moved-by=30.27 chars=16 dx=160.05 dy=25.94 edits=80 extra=17 lines=14 links=47 links-moved=11 links-moved-by=355.99 moved=30 moved-by=505.52 shapes=2 shapes-by=224 sizes=7 sizes-by=144.26 width=6 width-by=37.93
 slides/b3a/0115	boxes=32 boxes-moved=7 boxes-moved-by=49.88 chars=317 colours=2 colours-by=484 dx=293.01 dy=217.45 edits=439 emoji=2 extra=44 lines=55 links=21 links-moved=2 links-moved-by=66.7 moved=32 moved-by=582.06 sizes=15 sizes-by=221.95 width=12 width-by=109.87
 slides/b5b	documents=4 in-part=3
@@ -333,7 +333,7 @@ slides/draw/shadow-lab2	boxes=2 boxes-extra=1 boxes-far=27.47 pictures=1 picture
 slides/draw/shadow-line	boxes-moved=1 boxes-moved-by=2.16 pictures=1 pictures-by=4.33 shapes=1 shapes-by=10
 slides/draw/table-merged	boxes-moved=2 boxes-moved-by=5
 slides/fallback	documents=13 in-part=13
-slides/holdout	documents=11 in-part=2
+slides/holdout	documents=12 in-part=2
 slides/holdout/cut-hold	boxes=3 boxes-extra=5 boxes-far=15.5 boxes-moved=3 boxes-moved-by=15.32 chars=6 dy=6.72 edits=6 extra=3 lines=1 moved=2 moved-by=10.2
 slides/holdout/cut-hold2	boxes=40 boxes-extra=50 boxes-far=442.13 boxes-moved=13 boxes-moved-by=64.53 chars=24 dx=6.51 dy=74.17 edits=24 extra=13 lines=3 moved=25 moved-by=179.51
 slides/holdout/density-hold	chars=1 edits=1 extra=1 lines=1
