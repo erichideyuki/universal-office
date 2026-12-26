@@ -4471,3 +4471,6 @@ cells cost -40 to +8 % in CPU cycles; before this, +48 to +82 % in CPU time):
 value whose result is 0 stays empty; Excel shows 0), `ts_fill_retypes` (Fill Down enters the text of a number again, 15 digits;
 Excel copies the value), `ts_last_clr` (a theme's `sysClr` is its `lastClr`; Excel takes the system's window and text colours),
 `ts_fit_wrap_only` (the row fit wraps only `wrapText`, with the cell's font).
+
+**BIFF5/7 fills**: Excel reads the colour 47 of a fill as 22, the silver, whatever the palette has at 47; a font takes the palette's
+(measured with the indexes 8 to 63 as the first colour, 22 and 46 to 48 as the second: `files/xls/biff5-gaps`).

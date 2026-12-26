@@ -278,6 +278,12 @@ fn read_xf8(r: &Rd<'_>) -> XlsXf {
     }
 }
 
+/// A colour of a fill of BIFF5/7: Excel reads the 47 of the palette as 22, the silver (measured with every index from 8 to 63, as
+/// the first and as the second colour, and with other colours at 47; the font takes the one of the palette).
+fn fill_color5(icv: u32) -> u32 {
+    if icv == 47 { 22 } else { icv }
+}
+
 /// XF of BIFF5/7 (16 bytes).
 fn read_xf5(r: &Rd<'_>) -> XlsXf {
     let al = r.u8(6);
@@ -298,8 +304,8 @@ fn read_xf5(r: &Rd<'_>) -> XlsXf {
         },
         indent: 0,
         shrink: false,
-        fore: a & 0x7f,
-        back: (a >> 7) & 0x7f,
+        fore: fill_color5(a & 0x7f),
+        back: fill_color5((a >> 7) & 0x7f),
         pattern: (a >> 16) & 0x3f,
         b_bottom: (a >> 22) & 7,
         c_bottom: (a >> 25) & 0x7f,
