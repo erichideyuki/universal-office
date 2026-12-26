@@ -864,7 +864,12 @@ impl Run<'_> {
             let freeze = self.g.excel_circular && self.g.iterate.is_none() && !self.g.frozen.is_empty();
             let before = if freeze {
                 self.g.taint.set(false);
-                self.cell_value(f)
+                // (one the file has no value for: Excel shows an empty text)
+                if self.of_file(f) && !self.g.recs[f as usize].has(fl::COMPUTED) && self.has_no_value(f) {
+                    Scalar::Str(StrRef::Pooled(crate::strings::StrPool::EMPTY))
+                } else {
+                    self.cell_value(f)
+                }
             } else {
                 Scalar::Empty
             };
@@ -934,7 +939,7 @@ impl Run<'_> {
                                 if self.g.view(self.store, SheetIx(r.sheet), r.row, c).is_some() {
                                     self.store_write(r.sheet, r.row, c, v);
                                 }
-                            } else if excel_off && !self.has_file_value(m) {
+                            } else if excel_off && !self.keeps_file_value(m) {
                                 // Excel: a formula entered into a circular reference shows 0
                                 self.put(m, Scalar::Num(0.0));
                             }
@@ -1039,14 +1044,21 @@ impl Run<'_> {
         self.g.frozen.insert(f);
     }
 
+    /// The cell of the formula has no value, neither of the file nor calculated.
+    fn has_no_value(&self, f: u32) -> bool {
+        let r = self.g.recs[f as usize];
+        self.store.get(SheetIx(r.sheet), r.row, u32::from(r.col)).is_some_and(|x| !x.kind.has(CellKind::HAS_VALUE))
+    }
+
     /// A formula of the file whose cell still has what the file says, as long as nothing calculated it.
     fn of_file(&self, f: u32) -> bool {
         !self.g.ignore_cache && self.g.recs[f as usize].seq < self.g.file_end
     }
 
-    /// Excel leaves a circular reference the value of the file, also an empty text (measured with a full calculation).
-    fn has_file_value(&self, f: u32) -> bool {
-        self.of_file(f) && !matches!(self.cell_value(f), Scalar::Empty)
+    /// Excel leaves a circular reference the value of the file, also an empty text, which is what it shows for one without a
+    /// value (measured with a full calculation).
+    fn keeps_file_value(&self, f: u32) -> bool {
+        self.of_file(f) && (self.has_no_value(f) || !matches!(self.cell_value(f), Scalar::Empty))
     }
 
     /// Excel's iterative calculation (measured, `EngineOptions::excel_circular`): the cycles found by the pass AND every

@@ -800,6 +800,30 @@ fn cycles_recalculate_on_every_calculation_as_excel() {
     assert_eq!(steps, 21 + 21 + 8 + 8 + 9 + 9 + 10 + 17);
 }
 
+/// Iteration off, the formulas of the FILE (asked in Excel, on opening and after `CalculateFull`, the same with a new, an old
+/// and no `calcId`): a circular one and one that reads it keep the value of the file, and have an empty text without one.
+#[test]
+fn circular_formulas_of_the_file_keep_its_values_as_excel() {
+    use uo_opc::package::{OpenOptions, SaveOptions};
+    let mut pkg = uo_opc::Package::open(&input("cy-noiter"), &uo_opc::Limits::DEFAULT, &OpenOptions::default()).unwrap();
+    pkg.set_part_text(
+        "xl/worksheets/sheet1.xml",
+        "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData><row r=\"1\"><c r=\"A1\"><f>A1+1</f></c>\
+         <c r=\"B1\"><f>A1+1</f></c><c r=\"C1\"><f>C1+1</f><v>5</v></c><c r=\"D1\" t=\"str\"><f>D1+1</f><v></v></c>\
+         <c r=\"E1\"><f>C1+1</f><v>9</v></c></row></sheetData></worksheet>",
+    );
+    let bytes = pkg.save(&SaveOptions::default()).unwrap();
+    let mut s = Session::open(&bytes, SessionOpts::default(), RandomSource::seeded(7)).unwrap();
+    for calculation in ["opened", "calculated"] {
+        let shown = [1, 2, 3, 4, 5].map(|c| String::from_utf16(&s.display_text_at(c, 1)).unwrap());
+        assert_eq!(shown, ["", "", "5", "", "9"], "{calculation}");
+        s.recalculate();
+    }
+    // one that is entered shows 0
+    assert!(s.set_cell_value(7, 1, &u16s("=G1+1")).ok());
+    assert_eq!(value_of(&s, "G1"), Some(0.0));
+}
+
 #[test]
 fn cycles_ts_rules_recalculate_only_what_changed() {
     // the TS: a cycle nothing touched keeps its value (A1 `=A1+1` stays at 1 while Excel counts the entries)

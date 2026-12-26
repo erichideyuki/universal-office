@@ -709,8 +709,9 @@ uniform_kind`; `EvalState::set_bodies` (A4a-10); `load::SheetLoader::strings`; `
 `Ast::new()` (A4a-11).
 
 With iteration off a formula of the FILE in a cycle, or that reads one, keeps the value of the file also through a full calculation, an empty
-text too (measured on `files/xls/xls1-0073`, `CalculateFull` twice and `CalculateFullRebuild`); only one that is entered shows 0
-(`Graph::file_end`). With iteration on, one full calculation of `b-book` gives Excel's value (`!recalculated` of the corpus).
+text too (measured on `files/xls/xls1-0073`, `CalculateFull` twice and `CalculateFullRebuild`); and one the file has no value for shows an empty text (measured
+on opening and after `CalculateFull`: `uo-xlsx` `tests/excel_m3.rs`); only one that is entered shows 0 (`Graph::file_end`). Not done: a formula
+without a value that reads a circular one WITH a value is calculated when the file is opened, and in Excel stays empty. With iteration on, one full calculation of `b-book` gives Excel's value (`!recalculated` of the corpus).
 
 ### The family contract
 
