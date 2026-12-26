@@ -311,6 +311,9 @@ struct SBody {
     this_row: bool,
     /// Items in [`Translator::items`].
     items: (u32, u32),
+    /// A space at the ends of the brackets, and one after each separator.
+    ends: bool,
+    comma: bool,
 }
 
 #[derive(Clone, Copy, Debug)]

@@ -1374,6 +1374,17 @@ impl<'a> Parser<'a> {
             && matches!(kind, Node::Cell { .. } | Node::Name { .. } | Node::Area { .. } | Node::Fn { .. } | Node::Paren(_))
         {
             self.i += 1;
+            // the # of A1:B2# is of the area, not of its last corner (`calc/entry/spill-corner`)
+            let (mut n, mut d) = (n, d);
+            if let (Node::Cell { .. }, [.., Frame::BinRight { op: PeekOp::Tok(Op::Colon), left, ldepth, min, inp }, Frame::Expr { .. }]) =
+                (kind, self.frames.as_slice())
+                && matches!(self.ast.node(*left), Node::Cell { .. })
+            {
+                let (left, ldepth, outer) = (*left, *ldepth, Frame::Expr { min: *min, inp: *inp });
+                (n, d) = self.make_bin(BinOp::Range, left, n, ldepth, d);
+                self.frames.truncate(self.frames.len() - 2);
+                self.frames.push(outer);
+            }
             let a = self.fn_node("ANCHORARRAY", Some("_xlfn."), &[n], None);
             self.check_depth(d + 1)?;
             return Ok(Step::Postfix(a, d + 1));

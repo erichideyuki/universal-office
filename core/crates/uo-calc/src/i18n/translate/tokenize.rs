@@ -22,22 +22,51 @@ impl Translator {
 
     /// `parseStructured(inner, src)` of the span `[a, b)`.
     fn parse_structured(&mut self, a: u32, b: u32, d: &Dialect) -> SBody {
+        // the spaces at the ends of the brackets and after the separators, which Excel keeps
+        let t = &self.src[a as usize..b as usize];
+        let space = u16::from(b' ');
+        let lead = t.iter().take_while(|&&u| u == space).count();
+        let trail = t.iter().rev().take_while(|&&u| u == space).count();
+        let inner = matches!(t.get(lead), Some(&(0x5B | 0x40)));
+        let ends = inner && lead + trail > 0;
+        let (a, b) = if ends { (a + lead as u32, b - trail as u32) } else { (a, b) };
+        let mut body = self.parse_unspaced(a, b, d);
+        body.ends = ends;
+        body.comma = body.form == Form::Groups && self.spaced_list(a as usize, b as usize, d);
+        body
+    }
+
+    /// Whether a space follows a separator of the items between `a` and `b`.
+    fn spaced_list(&self, a: usize, b: usize, d: &Dialect) -> bool {
+        let t = &self.src[a..b];
+        let mut i = usize::from(t.first() == Some(&0x40));
+        while let Some(e) = t.iter().skip(i).position(|&u| u == 0x5B).and_then(|k| match_bracket(t, i + k)) {
+            i = e + 1;
+            let next = t.iter().skip(i).position(|&u| u != u16::from(b' ')).map_or(t.len(), |k| i + k);
+            if starts(t, next, &d.list) && t.get(next + d.list.len()) == Some(&u16::from(b' ')) {
+                return true;
+            }
+        }
+        false
+    }
+
+    fn parse_unspaced(&mut self, a: u32, b: u32, d: &Dialect) -> SBody {
         let t = &self.src[a as usize..b as usize];
         if uo_text::space::trim(t).is_empty() {
-            return SBody { form: Form::Empty, this_row: false, items: (self.items.len() as u32, 0) };
+            return SBody { form: Form::Empty, this_row: false, items: (self.items.len() as u32, 0), ends: false, comma: false };
         }
         if t[0] == u16::from(b'@') {
             let rest = (a + 1, b);
             if rest.0 == rest.1 {
-                return SBody { form: Form::Simple, this_row: true, items: (self.items.len() as u32, 0) };
+                return SBody { form: Form::Simple, this_row: true, items: (self.items.len() as u32, 0), ends: false, comma: false };
             }
             if self.src[rest.0 as usize] == u16::from(b'[')
                 && let Some(g) = self.groups(rest.0, rest.1, d)
             {
-                return SBody { form: Form::Groups, this_row: true, items: g };
+                return SBody { form: Form::Groups, this_row: true, items: g, ends: false, comma: false };
             }
             let it = self.push_items(&[SItem::Col(rest)]);
-            return SBody { form: Form::Simple, this_row: true, items: it };
+            return SBody { form: Form::Simple, this_row: true, items: it, ends: false, comma: false };
         }
         if t[0] == u16::from(b'[') {
             if let Some((gs, gn)) = self.groups(a, b, d) {
@@ -53,23 +82,23 @@ impl Translator {
                         }
                     }
                     self.items.truncate(w);
-                    return SBody { form: Form::Groups, this_row: true, items: (gs, w as u32 - gs) };
+                    return SBody { form: Form::Groups, this_row: true, items: (gs, w as u32 - gs), ends: false, comma: false };
                 }
-                return SBody { form: Form::Groups, this_row: false, items: (gs, gn) };
+                return SBody { form: Form::Groups, this_row: false, items: (gs, gn), ends: false, comma: false };
             }
             let it = self.push_items(&[SItem::Raw((a, b))]);
-            return SBody { form: Form::Simple, this_row: false, items: it };
+            return SBody { form: Form::Simple, this_row: false, items: it, ends: false, comma: false };
         }
         if t[0] == u16::from(b'#') {
             let k = self.kw(d, (a, b));
             if k == Some(Kw::ThisRow) {
-                return SBody { form: Form::Simple, this_row: true, items: (self.items.len() as u32, 0) };
+                return SBody { form: Form::Simple, this_row: true, items: (self.items.len() as u32, 0), ends: false, comma: false };
             }
             let it = self.push_items(&[k.map_or(SItem::Raw((a, b)), SItem::Kw)]);
-            return SBody { form: Form::Simple, this_row: false, items: it };
+            return SBody { form: Form::Simple, this_row: false, items: it, ends: false, comma: false };
         }
         let it = self.push_items(&[SItem::Col((a, b))]);
-        SBody { form: Form::Simple, this_row: false, items: it }
+        SBody { form: Form::Simple, this_row: false, items: it, ends: false, comma: false }
     }
 
     /// `groups(s)` of `parseStructured`: `[a]`, `[a]:[b]` items separated by the list separator; `None` = not that
@@ -992,6 +1021,7 @@ impl Translator {
         let mut tname: Option<&[u16]> = Some(self.span(table));
         let same_table = |t: &[u16], it: &[u16]| uo_text::case::to_uppercase(t) == uo_text::case::to_uppercase(it);
         let fp = file_prefixes && tgt.canonical;
+        let (close, gap) = (if b.ends { " ]" } else { "]" }, if b.comma { " " } else { "" });
         if b.this_row {
             if fp {
                 if tname.is_some_and(<[u16]>::is_empty)
@@ -1035,19 +1065,20 @@ impl Translator {
             if let [SItem::Col(c)] = items
                 && simple_col(self.span(*c))
             {
-                push_str(out, "[@");
+                push_str(out, if b.ends { "[ @" } else { "[@" });
                 out.extend_from_slice(self.span(*c));
-                out.push(u16::from(b']'));
+                push_str(out, close);
                 return;
             }
-            push_str(out, "[@");
+            push_str(out, if b.ends { "[ @" } else { "[@" });
             for (k, &x) in items.iter().enumerate() {
                 if k > 0 {
                     out.extend_from_slice(&tgt.list);
+                    push_str(out, gap);
                 }
                 self.render_item(out, x, tgt);
             }
-            out.push(u16::from(b']'));
+            push_str(out, close);
             return;
         }
         let t = tname.unwrap_or_default();
@@ -1084,13 +1115,14 @@ impl Translator {
             out.push(u16::from(b']'));
             return;
         }
-        out.push(u16::from(b'['));
+        push_str(out, if b.ends { "[ " } else { "[" });
         for (k, &x) in items.iter().enumerate() {
             if k > 0 {
                 out.extend_from_slice(&tgt.list);
+                push_str(out, gap);
             }
             self.render_item(out, x, tgt);
         }
-        out.push(u16::from(b']'));
+        push_str(out, close);
     }
 }
