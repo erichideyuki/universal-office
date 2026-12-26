@@ -1811,7 +1811,7 @@ pub(crate) fn face_metrics_of(cx: &Cx<'_, '_>, face: FaceId) -> LResult<FaceMetr
     cx.fonts.metrics(face).ok_or(LayoutError::Internal("paint: face not in the layout"))
 }
 
-fn font_of<'c>(cx: &'c Cx<'_, '_>, face: FaceId) -> LResult<&'c uo_fonts::Face> {
+pub(crate) fn font_of<'c>(cx: &'c Cx<'_, '_>, face: FaceId) -> LResult<&'c uo_fonts::Face> {
     cx.fonts.face(face).ok_or(LayoutError::Internal("paint: face not in the layout"))
 }
 

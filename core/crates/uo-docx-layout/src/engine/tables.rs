@@ -646,8 +646,15 @@ impl Engine {
         if beside {
             let top = self.y;
             let out: Vec<(u32, FloatBox)> = std::mem::take(&mut self.out_cell.boxes).into_values().collect();
+            // (they come in the order of the rows; a row that is laid out again starts the sum again)
+            let (mut above, mut upto) = (0.0, 0_usize);
             for (row, mut fb) in out.iter().cloned() {
-                let above = t.rows.iter().take(row as usize).fold(0.0, |a, r| a + r.height);
+                let row = row as usize;
+                if row < upto {
+                    (above, upto) = (0.0, 0);
+                }
+                above = t.rows.get(upto..row).unwrap_or(&[]).iter().fold(above, |a, r| a + r.height);
+                upto = row;
                 fb.y += top + above;
                 self.cur_ps_mut()?.floats.push(fb);
             }

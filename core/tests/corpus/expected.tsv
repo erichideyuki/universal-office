@@ -532,6 +532,11 @@ word/nestwidow	documents=3
 word/notefmt	documents=18
 word/notes	documents=4
 word/nowrap	documents=4
+word/nowrapbox	documents=26
+word/nowrapbox/nw-inline	boxes=6 fills=6 lost=6
+word/nowrapbox/nw-inline-12	boxes=6 fills=6 lost=6
+word/nowrapbox/nw-inline-fit	boxes=6 extra=2 fills=6 lines=1 lost=6
+word/nowrapbox/nw-inline-text	boxes=6 end=150.76 fills=6 lost=6
 word/numbering2	documents=14
 word/numbering3	documents=16 in-part=6
 word/numpgbr	documents=6

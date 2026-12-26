@@ -966,6 +966,24 @@ impl Engine {
         }
     }
 
+    /// The width of the widest of the empty paragraphs: Word gives one the width of its mark, the glyph of ¶ in its font
+    /// (`nowrapbox/nw-empty*`: Arial, Calibri and Times New Roman).
+    fn widest_mark(&mut self, cx: &mut Cx<'_, '_>, blocks: &[SBlock<'_>], env: &ParaEnv) -> LResult<f64> {
+        let mut widest = 0.0;
+        for b in blocks {
+            let SBlock::Para(k) = b else { continue };
+            let p = self.prepare(cx, &super::flow::PSrc::Doc(*k), env)?;
+            if !p.empty {
+                continue;
+            }
+            let size = p.styles.get(p.mark_style.0 as usize).ok_or(LayoutError::Internal("widestMark: style"))?.size_pt;
+            let font = crate::paint::font_of(cx, p.mark_face)?;
+            let mark = crate::para::glyph_adv_twips(font, font.glyph_id(0xb6), size);
+            widest = jm::max(widest, mark + jm::max(0.0, p.ind_left + p.first_line) + jm::max(0.0, p.ind_right));
+        }
+        Ok(widest)
+    }
+
     /// A static flow with `fieldValue(ps)` for its fields (`field_page`, F7c).
     #[expect(clippy::too_many_arguments, reason = "layoutStatic's signature")]
     fn static_at<'a>(
@@ -1139,13 +1157,13 @@ impl Engine {
                 inner = w;
             }
             if tb.no_wrap == Some(true) {
-                // text without wrapping: the longest line. The box takes its width, with auto fit or without, which is about
-                // the height (`position/pg-nofit`)
+                // text without wrapping: the longest line. The box is as long as it, with auto fit or without, which is about the
+                // other side (`position/pg-nofit`, `nowrapbox/*`)
                 let probe = self.pure_static(cx, |e, cx| e.static_at(cx, &blocks, 31680.0, &env, &txbx, None, Some(ps), 0.0))?;
                 // the paragraph's indents count: Word never wraps such text, also when the paragraph has a right
                 // indent (corpus: a classification label "Interna" whose Normal style indents 243 tw on the right
                 // broke as "Inte|rna"; Word keeps it whole)
-                let natural = probe.lines.iter().fold(0.0, |m, l| {
+                let mut natural = probe.lines.iter().fold(0.0, |m, l| {
                     let need = match l.pfmt.as_deref() {
                         Some(pf) => {
                             let left = if l.x < 2880.0 { l.x } else { jm::max(0.0, pf.left) };
@@ -1158,7 +1176,15 @@ impl Engine {
                     };
                     jm::max(m, need)
                 });
-                if tb.auto_fit == Some(true) || !cx.opts.ts_drawings {
+                if !cx.opts.ts_drawings {
+                    if probe.lines.iter().any(|l| l.width <= 0.0) {
+                        natural = jm::max(natural, self.pure_static(cx, |e, cx| e.widest_mark(cx, &blocks, &env))?);
+                    }
+                    // (vertical text runs along the height)
+                    let long = if fr.rot == TbRot::None { &mut w } else { &mut h };
+                    *long = natural + ins.l + ins.r;
+                    inner = natural;
+                } else if tb.auto_fit == Some(true) {
                     w = natural + ins.l + ins.r;
                     inner = natural;
                 } else {

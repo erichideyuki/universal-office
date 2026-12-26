@@ -5425,7 +5425,9 @@ body and in a header, whatever its wrapping; a `w:framePr` in every mode. A wide
 edge (`position/pg-*`, `lab/hdr-ind`).
 
 **A text box without wrapping** (`wrap="none"`) is as wide as its text with and without auto fit; auto fit is only about its height
-(`position/pg-nofit*`). `lab/hdr-aptos` and `lab/hdr-arial` named two kinds of auto fit at once, which Word refuses to open, and their
+(`position/pg-nofit*`; `word/nowrapbox`: also an ellipse, an arrow, a rounded rectangle and VML `mso-wrap-style:none`, modes 12 and 15).
+Vertical text runs along the height, so there the HEIGHT is that of the text and the width stays. An empty paragraph is as wide as the
+glyph of ¶ in its font (three fonts), so an empty box does not close. A box in the line of text is still as wide as the file says. `lab/hdr-aptos` and `lab/hdr-arial` named two kinds of auto fit at once, which Word refuses to open, and their
 answers were of another file: they name one now and were asked again.
 
 **The suite, without the font of a document** (`word/boxes.rs` `compare_free`, `word/lines.rs`): a filled box that is as large as its
