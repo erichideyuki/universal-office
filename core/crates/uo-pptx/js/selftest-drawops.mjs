@@ -166,7 +166,7 @@ test('slots: hidden, state with the reveal mask, shape opacity and the soft-reve
     { op: 'slotEnd' },
   ];
   const { list, tables } = roundtrip(mkList({ items, slots }));
-  const part = (o) => ({ t: 'state', visible: true, opacity: 1, x: 60 / 1280, y: 60 / 720, w: 0.2, h: 0.2, rot: 0, sx: 1, sy: 1, mx: 0, my: 0, filters: [], ...o });
+  const part = (o) => ({ t: 'state', visible: true, opacity: 1, x: 60 / 1280, y: 60 / 720, w: 0.2, h: 0.2, rot: 0, sx: 1, sy: 1, mx: 0, my: 0, shear: 0, filters: [], ...o });
   const frameOf = (values) => {
     const st = newFrameState(1, newFrameTables());
     return decodeSlotFrame(encodeSlotFrame({ frame: 1, values, replacements: [] }, st), newFrameTables());
@@ -184,6 +184,10 @@ test('slots: hidden, state with the reveal mask, shape opacity and the soft-reve
   r = paint(list, tables, { frame: frameOf([part({ filters: [{ filter: 'wipe(down)', out: false, p: 0.5 }] }), { t: 'static' }]) });
   d = draw(r);
   assert.ok(d.some((x) => x.startsWith('rect 10 60 110 60 110 110 10 110')), d.join('\n')); // wipe(down), q 0.5: the lower half
+  // xshear -1: the top leans to the right and the foot to the left by half of the height, around the centre
+  r = paint(list, tables, { frame: frameOf([part({ shear: -1 }), { t: 'shape', op: 0 }]) });
+  d = draw(r);
+  assert.ok(d.some((x) => x.startsWith('fillRect 60 0 61 0 60 1 59 1')), d.join('\n'));
   // a soft wipe on the shape slot takes the layer (composite applies destination-in with a gradient on the layer)
   r = paint(list, tables, { frame: frameOf([{ t: 'static' }, { t: 'shape', op: 1, all: part({ filters: [{ filter: 'wipe(down)', out: false, p: 0.5 }] }) }]) });
   d = draw(r);
