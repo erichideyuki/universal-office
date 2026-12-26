@@ -98,6 +98,19 @@ fn ea_script(lang: &str) -> Option<&'static str> {
     }
 }
 
+/// The theme script of the languages whose whole text, Latin letters too, is in the font the theme has for them (measured in 100
+/// languages, `slides/text/decimal-tab*`).
+pub(crate) fn latin_slot_script(lang: &str) -> Option<&'static str> {
+    let l = lang_prefix(Some(lang));
+    match l.split('-').next().unwrap_or("") {
+        "ka" => Some("Geor"),
+        "hy" => Some("Armn"),
+        "am" | "ti" => Some("Ethi"),
+        "vi" => Some("Viet"),
+        _ => None,
+    }
+}
+
 /// The theme script of a complex-script language (`None` for the rest).
 fn cs_script(lang: &str) -> Option<&'static str> {
     let p = lang.split('-').next().unwrap_or("");
@@ -121,9 +134,153 @@ fn cs_script(lang: &str) -> Option<&'static str> {
     })
 }
 
-/// A language written right to left.
-pub(super) fn rtl_lang(lang: &str) -> bool {
-    matches!(cs_script(&lang_prefix(Some(lang))), Some("Arab" | "Hebr"))
+/// What the language of a run makes of its text besides the fonts (measured with the same texts in 14 languages:
+/// `slides/text/lang-order`, `lang-digits` and `lang-breaks`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum LangKind {
+    /// A language written from the left, in letters of its own or without a language.
+    Plain,
+    /// Chinese and Japanese: everything runs from the left, Hebrew and Arabic too, letter by letter.
+    EastAsian,
+    /// Korean: the same, and a line breaks at spaces only.
+    Korean,
+    /// Hindi, Thai and the others with a complex-script font: the digits are drawn with it.
+    Complex,
+    /// Hebrew: every letter but the Latin ones runs from the right, the digits are drawn with the complex-script font.
+    Hebrew,
+    /// Arabic and the languages written with its letters: as Hebrew, and the digits are Arabic numbers for the order.
+    Arabic,
+}
+
+impl LangKind {
+    #[must_use]
+    pub fn of(lang: &str) -> LangKind {
+        if lang.is_empty() {
+            return LangKind::Plain;
+        }
+        let l = lang_prefix(Some(lang));
+        match (ea_script(&l), cs_script(&l)) {
+            (Some("Hang"), _) => LangKind::Korean,
+            (Some(_), _) => LangKind::EastAsian,
+            (_, Some("Hebr")) => LangKind::Hebrew,
+            (_, Some("Arab")) => LangKind::Arabic,
+            (_, Some(_)) => LangKind::Complex,
+            _ => LangKind::Plain,
+        }
+    }
+
+    /// Chinese, Japanese or Korean.
+    #[must_use]
+    pub fn east_asian(self) -> bool {
+        matches!(self, LangKind::EastAsian | LangKind::Korean)
+    }
+
+    /// Written from the right.
+    #[must_use]
+    pub fn rtl(self) -> bool {
+        matches!(self, LangKind::Hebrew | LangKind::Arabic)
+    }
+
+    /// Its digits are drawn with the complex-script font.
+    #[must_use]
+    pub fn complex(self) -> bool {
+        matches!(self, LangKind::Complex | LangKind::Hebrew | LangKind::Arabic)
+    }
+}
+
+/// A letter of the scripts that keep their own direction and font whatever the language says.
+pub(super) fn latin_letter(c: char) -> bool {
+    c.is_ascii_alphabetic() || (matches!(u32::from(c), 0xAA..=0x24F | 0x1E00..=0x1EFF | 0xFB00..=0xFB06) && c.is_alphabetic())
+}
+
+/// The text of a run of a [`LangKind::complex`] language in the stretches PowerPoint draws with its complex-script font (`true`) and
+/// with its Latin one, in order. The letters of a complex script and the digits take the first. A sign is Latin when a Latin letter is
+/// the next letter after it, and goes with the character before it when none is; a space and a sign outside ASCII always go
+/// with the character before them. From the right the signs also look for the next letter of the other script, stay with the
+/// digits they stand between, and are of the language at the end of the run. A period or a comma that is Latin takes the
+/// digits after it along: `12` of `12.5 abc` is in the font of the language and `.5` is not.
+pub(super) fn font_stretches(text: &str, kind: LangKind) -> Vec<(&str, bool)> {
+    let chars: Vec<(usize, char)> = text.char_indices().collect();
+    // the next letter from each place on: Latin, or of a complex script; and whether a digit is there
+    let mut ahead: Vec<(Option<bool>, bool)> = vec![(None, false); chars.len() + 1];
+    for (i, (_, c)) in chars.iter().enumerate().rev() {
+        let (letter, digit) = ahead.get(i + 1).copied().unwrap_or_default();
+        let own = if complex(u32::from(*c)) {
+            Some(true)
+        } else if c.is_alphabetic() {
+            Some(false)
+        } else {
+            None
+        };
+        if let Some(a) = ahead.get_mut(i) {
+            *a = (own.or(letter), digit || c.is_ascii_digit());
+        }
+    }
+    let mut of: Vec<bool> = Vec::with_capacity(chars.len());
+    let at = |i: usize| chars.get(i).map(|c| c.1);
+    // where the digits being read start
+    let mut from = 0;
+    for (i, (_, c)) in chars.iter().enumerate() {
+        let before = i.checked_sub(1).and_then(at);
+        let last = of.last().copied().unwrap_or(true);
+        let (letter, digit) = ahead.get(i + 1).copied().unwrap_or_default();
+        of.push(if complex(u32::from(*c)) {
+            true
+        } else if c.is_alphabetic() {
+            false
+        } else if c.is_ascii_digit() {
+            // the part of a number behind a Latin separator
+            if !before.is_some_and(|c| c.is_ascii_digit()) {
+                from = i;
+            }
+            let part = from >= 2 && matches!(at(from - 1), Some('.' | ',')) && at(from - 2).is_some_and(|c| c.is_ascii_digit());
+            !(part && of.get(from - 1) == Some(&false))
+        } else if uo_jsnum::text::is_js_space(*c) {
+            last
+        } else if kind.rtl() {
+            let between = before.is_some_and(|c| c.is_ascii_digit()) && at(i + 1).is_some_and(|c| c.is_ascii_digit());
+            between || letter.unwrap_or(!(digit && c.is_ascii() && before.is_some_and(latin_letter)))
+        } else {
+            !(c.is_ascii() && letter == Some(false)) && last
+        });
+    }
+    let mut out: Vec<(&str, bool)> = Vec::new();
+    let mut from = 0;
+    for i in 1..=chars.len() {
+        if of.get(i) != of.get(i - 1) || i == chars.len() {
+            let end = chars.get(i).map_or(text.len(), |c| c.0);
+            if let (Some(t), Some(own)) = (text.get(from..end), of.get(i - 1)) {
+                out.push((t, *own));
+            }
+            from = end;
+        }
+    }
+    out
+}
+
+/// The families of the complex-script font of a language, in order: the one of the run or of the theme, then the defaults of its script.
+///
+/// `slot_serif`: whether the font the run names for it has serifs, where that is known.
+pub(super) fn language_faces<'a>(ctx: &FallbackCtx<'a>, serif: bool, slot_serif: Option<bool>) -> Vec<&'a str> {
+    let sample = match cs_script(&lang_prefix(ctx.lang)) {
+        Some("Thai") => 'ก',
+        Some("Arab") => 'ا',
+        Some("Hebr") => 'א',
+        Some("Deva") => 'क',
+        Some("Beng") => 'ক',
+        Some("Taml") => 'க',
+        Some("Telu") => 'క',
+        Some("Gujr") => 'ક',
+        Some("Guru") => 'ਕ',
+        Some("Knda") => 'ಕ',
+        Some("Mlym") => 'ക',
+        Some("Orya") => 'କ',
+        Some("Sinh") => 'ක',
+        Some("Laoo") => 'ກ',
+        Some("Khmr") => 'ក',
+        _ => return Vec::new(),
+    };
+    complex_faces_with(u32::from(sample), ctx, serif, slot_serif)
 }
 
 fn hangul(cp: u32) -> bool {
@@ -144,9 +301,12 @@ fn east_asian(cp: u32) -> bool {
 }
 
 /// Symbols PowerPoint draws with the East Asian face when the run is East Asian (measured: U+2605, U+2713, U+260E; the
-/// neighbouring symbol blocks are taken alike, declared). Arrows and mathematical operators stay latin (measured).
-fn ambiguous(cp: u32) -> bool {
-    matches!(cp, 0x2460..=0x24ff | 0x2500..=0x257f | 0x25a0..=0x25ff | 0x2600..=0x26ff | 0x2700..=0x27bf)
+/// neighbouring symbol blocks are taken alike, declared), and the signs its Asian character sets have next to them: the quotes,
+/// `§`, `¨`, `°`, `±`, `´`, `×` and `÷`. Arrows, dashes, `…` and mathematical operators stay latin (measured, 900 characters in
+/// four languages).
+#[must_use]
+pub fn asian_sign(cp: u32) -> bool {
+    matches!(cp, 0xA7 | 0xA8 | 0xB0 | 0xB1 | 0xB4 | 0xD7 | 0xF7 | 0x2018..=0x201E | 0x2460..=0x24ff | 0x25a0..=0x25ff | 0x2600..=0x26ff | 0x2700..=0x27bf)
 }
 
 /// Thai, Arabic, Hebrew, the Indic scripts, and (2026-12 measurement) Lao and Khmer: a `lo-LA`/`km-KH` run draws them
@@ -154,6 +314,11 @@ fn ambiguous(cp: u32) -> bool {
 fn complex(cp: u32) -> bool {
     matches!(cp, 0x0590..=0x05ff | 0x0600..=0x06ff | 0x0750..=0x077f | 0x08a0..=0x08ff | 0x0900..=0x0dff | 0x0e00..=0x0e7f
         | 0x0e80..=0x0eff | 0x1780..=0x17ff | 0x19e0..=0x19ff | 0xfb1d..=0xfb4f | 0xfb50..=0xfdff | 0xfe70..=0xfeff)
+}
+
+/// [`complex`] of a character.
+pub(super) fn complex_script(c: char) -> bool {
+    complex(u32::from(c))
 }
 
 /// The class of `cp` for a run of `ctx`.
@@ -165,10 +330,17 @@ pub fn char_class(cp: u32, ctx: &FallbackCtx<'_>) -> CharClass {
     if complex(cp) {
         return CharClass::Complex;
     }
-    if ambiguous(cp) && (ctx.ea_explicit || ea_script(&lang_prefix(ctx.lang)).is_some()) {
+    if asian_sign(cp) && asian_run(ctx) {
         return CharClass::EastAsian;
     }
     CharClass::Latin
+}
+
+/// Whether the signs of [`asian_sign`] are East Asian in a run: PowerPoint then takes them from the East Asian font although the Latin
+/// one has them.
+#[must_use]
+pub fn asian_run(ctx: &FallbackCtx<'_>) -> bool {
+    ctx.ea_explicit || ea_script(&lang_prefix(ctx.lang)).is_some()
 }
 
 fn theme_script<'a>(ctx: &FallbackCtx<'a>, script: &str) -> Option<&'a str> {
@@ -209,6 +381,22 @@ pub fn slot_face<'a>(cp: u32, ctx: &FallbackCtx<'a>) -> Option<&'a str> {
 /// with an explicit `a:cs` only; a theme slot keeps Angsana New, the wave-5 `th-TH` line).
 #[must_use]
 pub fn script_defaults(cp: u32, serif: bool, slot: Option<Option<bool>>, explicit: bool) -> &'static [&'static str] {
+    // the numbers in brackets and with a period, the Roman ones, the two dots, the mark ※ and the heavy box lines
+    if matches!(cp, 0x2024 | 0x2025 | 0x2027 | 0x2035..=0x2037 | 0x203B | 0x2160..=0x2182 | 0x2474..=0x24B5 | 0x24D0..=0x24E9
+        | 0x2501 | 0x2503..=0x250B | 0x250D..=0x254B)
+    {
+        return &["MS Gothic", "Segoe UI Symbol"];
+    }
+    if matches!(cp, 0x25AC | 0x25BA | 0x25C4 | 0x25CA | 0x25CC | 0x25D8 | 0x25D9 | 0x25E6) {
+        return &["Arial", "Cambria Math", "Segoe UI Symbol"];
+    }
+    if math_sign(cp) {
+        return &["Cambria Math", "Segoe UI Symbol"];
+    }
+    // the letters in a square are signs of the text, not pictures (U+1F170)
+    if matches!(cp, 0x1F100..=0x1F2FF) && char::from_u32(cp).is_some_and(|c| !super::emoji::is_picture(c)) {
+        return &["Segoe UI Symbol"];
+    }
     let Some(script) = table::script_of(cp) else { return &[] };
     let (serif, slot_named) = match (script, slot) {
         (table::Script::Arab | table::Script::Hebr, Some(slot_serif)) => (slot_serif.unwrap_or(true), true),
@@ -216,6 +404,14 @@ pub fn script_defaults(cp: u32, serif: bool, slot: Option<Option<bool>>, explici
         (_, slot) => (serif, slot.is_some()),
     };
     table::script_fallbacks(OfficeApp::PowerPoint, script, FallbackStyle { serif, slot_named })
+}
+
+/// The letterlike and technical signs, the circled numbers and the geometric shapes that Cambria Math has: PowerPoint takes them there, and the
+/// symbols it lacks from Segoe UI Symbol, as the suits of the cards (`slides/text/emoji`: U+2328, U+2460, U+25B6, U+25C6 and
+/// U+2776 against U+2605, U+2610, U+2666, U+2713, U+2714, U+2717, U+2794 and U+279C).
+fn math_sign(cp: u32) -> bool {
+    matches!(cp, 0x2045 | 0x2046 | 0x2057 | 0x2100..=0x214F | 0x2155..=0x215F | 0x2581 | 0x2300..=0x232A | 0x2330..=0x23CF | 0x23DC..=0x23E0 | 0x2460..=0x2473 | 0x24EA..=0x24F4 | 0x24FF | 0x25A0..=0x25FF
+        | 0x2776..=0x277F | 0x2B04 | 0x2B06 | 0x2B07 | 0x2B0C | 0x2B0D | 0x2B1A)
 }
 
 /// The first of [`script_defaults`] (the face Office draws when it has every font of the table); `slot_missed`: an
@@ -326,6 +522,34 @@ mod tests {
         assert_eq!(fams('⇒', &c, false)[0], "Cambria Math");
         assert_eq!(fams('ܐ', &c, false)[0], "Segoe UI Historic");
         assert_eq!(fams('ދ', &c, false)[0], "MV Boli");
+    }
+
+    /// The digits of a language with a complex-script font are drawn with it, a sign goes with the letter after it
+    /// (`slides/text/lang-digits`).
+    #[test]
+    fn the_stretches_of_a_run_by_its_language() {
+        let cut = |text, kind| font_stretches(text, kind).into_iter().map(|(t, own)| format!("{t}{}", u8::from(own))).collect::<Vec<_>>();
+        assert_eq!(cut("abc 12 def", LangKind::Complex), ["abc 0", "12 1", "def0"]);
+        assert_eq!(cut("12.5 abc", LangKind::Complex), ["121", ".5 abc0"]);
+        assert_eq!(cut("", LangKind::Hebrew), Vec::<String>::new());
+        assert_eq!(cut("שלום 7", LangKind::Hebrew), ["שלום 71"]);
+    }
+
+    #[test]
+    fn the_kinds_of_languages() {
+        for (lang, kind) in [
+            ("", LangKind::Plain),
+            ("pt-BR", LangKind::Plain),
+            ("ja-JP", LangKind::EastAsian),
+            ("zh-TW", LangKind::EastAsian),
+            ("ko-KR", LangKind::Korean),
+            ("th-TH", LangKind::Complex),
+            ("hi-IN", LangKind::Complex),
+            ("he-IL", LangKind::Hebrew),
+            ("fa-IR", LangKind::Arabic),
+        ] {
+            assert_eq!(LangKind::of(lang), kind, "{lang}");
+        }
     }
 
     #[test]

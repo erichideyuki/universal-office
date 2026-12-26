@@ -829,6 +829,14 @@ pub(crate) fn link_rects(marks: &[links::Mark], runs: &[RunLink], list: &SlidesL
     };
     for m in marks {
         let Some(l) = runs.get(m.link) else { continue };
+        if l.bullet {
+            // by itself, and it is none of the characters of the deck's runs
+            if let Some(o) = open.take() {
+                close(o, &mut out);
+            }
+            out.extend(m.ink.map(|rect| LinkRect { link: m.link, rect, dropped: false }));
+            continue;
+        }
         let n = piece_chars(m.run);
         let pr = match cursors.get_mut(&(l.shape, &*l.url)) {
             Some((entries, idx, taken)) if !entries.is_empty() => {

@@ -14,7 +14,7 @@ use std::sync::Arc;
 
 use uo_fonts::Face;
 use uo_fonts::read::Tag;
-use uo_fonts::shape::{ClusterLevel, Dir, FeatureSetting, ShapeItem, ShapeRequest, ShapeScratch, ShapedGlyph, itemize};
+use uo_fonts::shape::{ClusterLevel, Dir, FeatureSetting, Script, ShapeItem, ShapeRequest, ShapeScratch, ShapedGlyph, itemize};
 use uo_text::bidi::{BaseDirection, BidiParagraph, BidiRules, BidiScratch, Level, VisualRun, line_levels, line_visual_runs, resolve_utf16};
 
 use super::measure::{FaceChooser, Placed, Shaped};
@@ -47,6 +47,13 @@ pub(crate) fn place_shaped(
     spacing_px: f64,
     text: &str,
 ) -> Option<(Vec<Placed>, f64)> {
+    // the layout has chosen the direction of the whole text and says it with an override before it
+    let forced = match text.chars().next() {
+        Some('\u{202e}') => Some(Level::RTL),
+        Some('\u{202d}') => Some(Level::LTR),
+        _ => None,
+    };
+    let text = text.trim_start_matches(['\u{202d}', '\u{202e}']);
     let t16: Vec<u16> = text.encode_utf16().collect();
     let n = u32::try_from(t16.len()).ok()?;
     let mut para = BidiParagraph::default();
@@ -55,10 +62,18 @@ pub(crate) fn place_shaped(
     resolve_utf16(&t16, base, &[], &[], &BidiRules::UAX9, &mut bs, &mut para);
     let mut lv: Vec<Level> = Vec::new();
     line_levels(&para, 0..n, &mut bs, &mut lv);
-    let levels: Vec<u8> = lv.iter().map(|l| l.number()).collect();
+    let mut levels: Vec<u8> = lv.iter().map(|l| l.number()).collect();
     let mut vruns: Vec<VisualRun> = Vec::new();
-    line_visual_runs(&para, 0..n, &mut bs, &mut vruns);
+    match forced {
+        Some(level) => {
+            levels.fill(level.number());
+            vruns.push(VisualRun { range: 0..n, level });
+        }
+        None => line_visual_runs(&para, 0..n, &mut bs, &mut vruns),
+    }
 
+    // a space before the text: a mark at its start is drawn without the dotted circle a shaper gives one at the beginning
+    let spaced: Vec<u16> = std::iter::once(0x20).chain(t16.iter().copied()).collect();
     let mut out: Vec<Placed> = Vec::with_capacity(t16.len());
     let mut pen = 0.0f64;
     let mut scratch = ShapeScratch::new();
@@ -117,8 +132,8 @@ pub(crate) fn place_shaped(
                 let r = (range.start + it.range.start as usize)..(range.start + it.range.end as usize);
                 glyphs.clear();
                 let req = ShapeRequest {
-                    text: &t16,
-                    range: u32::try_from(r.start).ok()?..u32::try_from(r.end).ok()?,
+                    text: &spaced,
+                    range: u32::try_from(r.start + 1).ok()?..u32::try_from(r.end + 1).ok()?,
                     script: it.script,
                     direction: Dir::of_level(it.level),
                     language: None,
@@ -126,6 +141,14 @@ pub(crate) fn place_shaped(
                     cluster_level: ClusterLevel::MonotoneCharacters,
                 };
                 face.shape(&req, &mut scratch, &mut glyphs).ok()?;
+                for g in &mut glyphs {
+                    g.cluster = g.cluster.saturating_sub(1);
+                    // PowerPoint draws the marks of an isolate where the font has a glyph for them; a shaper hides them
+                    let cp = cp_at(&t16, g.cluster as usize).0;
+                    if g.x_advance == 0 && matches!(cp, 0x2066..=0x2069) {
+                        g.x_advance = i32::from(face.advance_width(face.glyph_id(cp)));
+                    }
+                }
                 // the cluster starts of the item, for each glyph's cluster text
                 let mut starts: Vec<u32> = glyphs.iter().map(|g| g.cluster).collect();
                 starts.sort_unstable();
@@ -173,6 +196,26 @@ pub(crate) fn place_shaped(
         }
     }
     Some((out, pen))
+}
+
+/// The advance (em) of the one glyph the font makes of a sequence of emoji (`👨‍👩‍👧‍👦`, an emoji with a skin tone).
+pub(crate) fn sequence_advance(face: &Face, sequence: &str) -> Option<f64> {
+    let text: Vec<u16> = sequence.encode_utf16().collect();
+    let req = ShapeRequest {
+        text: &text,
+        range: 0..u32::try_from(text.len()).ok()?,
+        script: Script::COMMON,
+        direction: Dir::Ltr,
+        language: None,
+        features: &[],
+        cluster_level: ClusterLevel::MonotoneCharacters,
+    };
+    let mut glyphs: Vec<ShapedGlyph> = Vec::new();
+    face.shape(&req, &mut ShapeScratch::new(), &mut glyphs).ok()?;
+    match &glyphs[..] {
+        [one] => Some(f64::from(one.x_advance) / f64::from(face.metrics().units_per_em)),
+        _ => None,
+    }
 }
 
 fn same_face(a: Option<&Arc<Face>>, b: Option<&Arc<Face>>) -> bool {

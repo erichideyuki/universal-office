@@ -871,10 +871,23 @@ fn apply_paragraph(p: &mut Paragraph, lvl: &TextStyleLevel, theme: &Theme) {
                 ex.spc = lvl.r().spc;
             }
         }
+        if r.lang.is_none() && !theme.rules.ts_text {
+            r.lang = lvl.r().lang.clone();
+        }
         if !theme.rules.ts_fallback_fonts {
             // the raw latin face (alias or not) picks the theme collection of the fallback context
             let raw_latin = r.font.as_deref().or(lvl.r().font.as_deref()).map(str::to_owned);
             resolve_run_fallback(r, lvl.r(), raw_latin.as_deref(), theme);
+            // Georgian, Armenian, Amharic and Vietnamese take the theme's font of their script for all of their text
+            if raw_latin.is_none_or(|f| f.starts_with('+'))
+                && let Some(script) = r.lang.as_deref().and_then(crate::text::fallback::latin_slot_script)
+                && let Some(faces) = theme.script_fonts.as_deref()
+            {
+                let major = r.font.as_deref().or(lvl.r().font.as_deref()).is_some_and(|f| f.starts_with("+mj"));
+                if let Some(f) = (if major { &faces.major } else { &faces.minor }).script(script).filter(|f| !f.is_empty()) {
+                    r.font = Some(f.into());
+                }
+            }
         }
         if r.font.is_none() && lvl.r().font.is_some() {
             if let Some(f) = lvl.r().font.as_deref().and_then(|f| resolve_font_alias(f, theme)) {

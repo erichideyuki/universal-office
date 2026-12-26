@@ -293,7 +293,9 @@ fn powerpoint_right_to_left_paragraphs() {
             let mut ws = Vec::new();
             for r in &pl.runs {
                 let (le, re) = (bx_x + r.x / EMU, bx_x + (r.x + r.w) / EMU);
-                words(&fonts, r.font.bold, &r.text, r.rtl, le, re, r.font.size_pt, &mut ws);
+                // the override that keeps the direction of the piece where it is painted is no letter
+                let text = r.text.trim_start_matches(['\u{202d}', '\u{202e}']);
+                words(&fonts, r.font.bold, text, r.rtl, le, re, r.font.size_pt, &mut ws);
             }
             if let Some(b) = &pl.bullet {
                 let bl = bx_x + b.x / EMU;

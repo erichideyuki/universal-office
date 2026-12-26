@@ -373,16 +373,51 @@ fn draw_body(cx: &mut Cx<'_>, sh: &Shape, tb: &TextBody, x: f64, y: f64, w: f64,
                 _ => false,
             };
             let img = b.image.as_ref().and_then(|i| cx.image_plain(i));
+            let linked = |cx: &mut Cx<'_>, left: f64, size_px: f64| {
+                if let Some(url) = &b.link {
+                    let run = u32::try_from(cx.list.runs.len()).unwrap_or(u32::MAX);
+                    let rect = [left, by - size_px * 0.9, size_px, size_px * 1.2];
+                    cx.links.push(super::RunLink { run, shape: cx.shape_index, url: url.clone(), rect, bullet: true });
+                }
+            };
             if b.image.is_some() {
                 if let Some(im) = img {
                     let h_px = b.font.size_pt * px_per_pt * if ppt { crate::text::layout::IMAGE_BULLET } else { 0.8 };
                     let wpx = if im.h > 0.0 { (h_px * im.w) / im.h } else { h_px };
                     cx.draw_image(im.src, None, [x + b.x * scale, by - h_px, wpx, h_px]);
                 }
+            } else if !b.parts.is_empty() {
+                // PowerPoint sets no pair kerning in a number
+                for part in &b.parts {
+                    let font = cx.font_ref(&b.font.family, b.font.bold, b.font.italic, part.size_pt * px_per_pt);
+                    let fill = cx.css(b.color.as_str());
+                    let span = cx.text_span(&part.text);
+                    linked(cx, x + (b.x + part.x) * scale, part.size_pt * px_per_pt);
+                    cx.text_run(TextRun {
+                        text: span,
+                        font,
+                        x: x + (b.x + part.x) * scale,
+                        y: by,
+                        laid_w: None,
+                        fit_allowed: false,
+                        letter_spacing_px: 0.0,
+                        kern: false,
+                        fill,
+                        bullet: false,
+                        alpha_mul: None,
+                        shadow: None,
+                        fill_text: true,
+                        outline: None,
+                        underline: None,
+                        strike: None,
+                        rtl: part.rtl,
+                    });
+                }
             } else {
                 let font = cx.font_ref(&b.font.family, b.font.bold, b.font.italic, size_px);
                 let fill = cx.css(b.color.as_str());
                 let span = cx.text_span(&b.text);
+                linked(cx, x + b.x * scale, size_px);
                 cx.text_run(TextRun {
                     text: span,
                     font,
@@ -684,20 +719,20 @@ fn paint_mark(cx: &mut Cx<'_>, k: &Mark, x: f64, by: f64, scale: f64) {
                 outlined(cx);
             }
         }
-        Pen::Wave(period, thick) if period * scale * MOST > x1 - x0 && period > 0.0 => {
-            let (half, t) = (period * scale / 2.0, thick * scale);
-            // the upper edge there and the lower one back
-            let mut edge = Vec::new();
-            let (mut at, mut up) = (x0, false);
-            // whole periods (far from the origin a step may be less than the numbers can tell apart)
-            while (at < x1 + half || up) && at + half > at {
-                edge.push((at, if up { y0 } else { y1 - t }));
-                (at, up) = (at + half, !up);
+        Pen::Wave(half, thick) if half * scale * MOST > x1 - x0 && half > 0.0 => {
+            let (half, t) = (half * scale, thick * scale);
+            // the lower edge there, from the top of the wave, and the upper one back
+            let mut edge = vec![(x0, y0 + t)];
+            let mut at = x0;
+            // whole waves (far from the origin a step may be less than the numbers can tell apart)
+            while at < x1 - 1e-6 * half && at + half > at {
+                edge.extend([(at + half, y0 + t + half), (at + 2.0 * half, y0 + t)]);
+                at += 2.0 * half;
             }
-            let back: Vec<(f64, f64)> = edge.iter().rev().map(|(x, y)| (*x, y + t)).collect();
+            let back: Vec<(f64, f64)> = edge.iter().rev().map(|(x, y)| (*x, y - t)).collect();
             let mut ops: Vec<PathOp> = edge.into_iter().chain(back).map(|(x, y)| PathOp::LineTo(Pair { x, y })).collect();
             if let Some(first @ PathOp::LineTo(_)) = ops.first_mut() {
-                *first = PathOp::MoveTo(Pair { x: x0, y: y1 - t });
+                *first = PathOp::MoveTo(Pair { x: x0, y: y0 + t });
             }
             ops.push(PathOp::Close);
             cx.fill_css(k.color.as_str());
@@ -845,6 +880,7 @@ fn draw_run(
             shape: cx.shape_index,
             url: url.clone(),
             rect: [tx, by - size_px * 0.9, link_w, size_px * 1.2],
+            bullet: false,
         });
     }
     // front D: the fit's letter spacing would pull a joining script's letters apart (the browser and the PDF space every

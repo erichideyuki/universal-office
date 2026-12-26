@@ -148,7 +148,12 @@ const KNOWN_LINE_BOX: [(&str, u16, u16); 30] = [
 #[must_use]
 pub fn known_line_box(family: &str) -> Option<(f64, f64)> {
     let fam = split_face(family).0.trim_matches(|c: char| c == '"' || c == '\'' || uo_jsnum::text::is_js_space(c));
-    KNOWN_LINE_BOX.iter().find(|(k, _, _)| k.eq_ignore_ascii_case(fam)).map(|&(_, a, d)| (f64::from(a), f64::from(d)))
+    KNOWN_LINE_BOX.iter().find(|(k, _, _)| k.eq_ignore_ascii_case(fam)).map(|&(_, a, d)| (f64::from(a), f64::from(d))).or_else(|| {
+        // the fonts of the other scripts, which the digits of their languages are drawn with
+        let v = uo_fonts::catalog::office_metrics::office_vertical(&fam.to_lowercase())?;
+        let typo = v.fs_selection & 0x80 != 0;
+        Some(ppt_line_box(v.win.0, v.win.1, v.typo.0, v.typo.1, v.typo.2, typo))
+    })
 }
 
 /// The f64 bits of a size in px or a letter spacing in px (the request carries exactly the value the Rust side
@@ -574,11 +579,6 @@ fn per_char_unit(u: u32) -> bool {
         | 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xAC00..=0xD7AF | 0xF900..=0xFAFF | 0xFF00..=0xFFEF)
 }
 
-/// `PER_CHAR.test(text)`.
-fn per_char(text: &str) -> bool {
-    text.chars().all(|c| u32::from(c) <= 0xFFFF && per_char_unit(u32::from(c)))
-}
-
 /// The measurer of one layout pass: answers from the table; a missing answer is recorded and counts as 0 so the
 /// pass can go on collecting the other misses (its result is discarded).
 pub(crate) struct Meter<'t> {
@@ -589,6 +589,8 @@ pub(crate) struct Meter<'t> {
     has_char_miss: bool,
     /// every question asked, answered or not (parity harnesses)
     trace: Option<FxHashSet<MeasureReq>>,
+    /// the Hebrew letters are rounded one by one as the others (`!SlidesRules::ts_text`)
+    pub(crate) hebrew: bool,
 }
 
 impl<'t> Meter<'t> {
@@ -600,6 +602,7 @@ impl<'t> Meter<'t> {
             missing_order: Vec::new(),
             has_char_miss: false,
             trace: trace.then(FxHashSet::default),
+            hebrew: false,
         }
     }
 
@@ -651,6 +654,13 @@ impl<'t> Meter<'t> {
         got.unwrap_or(false)
     }
 
+    /// A8: the host has the font `family` (an unanswered question counts as no for this pass).
+    pub(crate) fn font_available(&mut self, family: &str) -> bool {
+        let got = self.table.font_available(family);
+        self.ask(|| MeasureReq::FontAvailable { family: family.into() }, got.is_some());
+        got.unwrap_or(false)
+    }
+
     /// A12: the natural size of a picture (a picture bullet).
     pub(crate) fn image_size(&mut self, media: MediaId) -> Option<(f64, f64)> {
         let got = self.table.image_size(media);
@@ -673,7 +683,8 @@ impl<'t> Meter<'t> {
     /// (same answers), so it is not reproduced.
     fn ppt(&mut self, text: &str, f: &MFont<'_>) -> f64 {
         let fk = self.table.caps.font_kerning;
-        if !per_char(text) {
+        let hebrew = |c: char| self.hebrew && matches!(u32::from(c), 0x0590..=0x05FF);
+        if !text.chars().all(|c| u32::from(c) <= 0xFFFF && (per_char_unit(u32::from(c)) || hebrew(c))) {
             let kerning = if !fk {
                 Kerning::Current
             } else if f.kern {

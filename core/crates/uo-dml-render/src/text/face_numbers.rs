@@ -110,7 +110,7 @@ pub fn no_kern_table(family: &str) -> bool {
 }
 
 /// The name a font of the theme's script list has in the tables.
-fn english(name: &str) -> &str {
+pub(super) fn english(name: &str) -> &str {
     match name {
         "游ゴシック" | "游ゴシック Light" => "yu gothic",
         "游明朝" => "yu mincho",

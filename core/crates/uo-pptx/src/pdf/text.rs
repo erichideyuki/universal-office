@@ -322,7 +322,7 @@ impl Interp<'_, '_> {
             return;
         }
         // the run's link: the layout box at once (the TS rule), or, PowerPoint's rule, the ink of its glyphs once they are placed
-        let ink_mark = !r.bullet && !self.w.opts.ts_link_rects && self.links.is_linked(index);
+        let ink_mark = !self.w.opts.ts_link_rects && self.links.is_linked(index);
         if !r.bullet && !ink_mark {
             self.links.mark(index, self.t.cur.ctm, self.t.cur.align);
         }
@@ -345,6 +345,10 @@ impl Interp<'_, '_> {
         }
         let fill = self.t.cur.fill.clone();
         if r.bullet {
+            if ink_mark {
+                let (placed, _) = place_glyphs(&mut self.chooser(&f), size, true, 0.0, &text);
+                self.links.mark_ink(index, self.t.cur.ctm, self.t.cur.align, super::links::ink_box(&placed, size, x0, y), Vec::new());
+            }
             self.fill_glyphs(&f, size, x0, y, &text, true, 0.0, &fill, 1.0, natural);
             return;
         }
