@@ -11,6 +11,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use uo_pptx::export::{ExportError, HtmlOptions, Images, MarkdownOptions, base64, html, markdown};
+#[cfg(feature = "shape")]
 use uo_pptx::pdf::PdfOptions;
 use uo_pptx::{Deck, Limits};
 
