@@ -64,6 +64,8 @@ pub struct AnimCtx<'c> {
     pub spids: &'c HashSet<u32>,
     /// the ORIGINAL OOXML id (round-trip, keyed by the bits of the number) → the emitted spid
     pub ooxml_ids: &'c HashMap<u64, f64>,
+    /// `ConvertOptions::ts_text_targets`
+    pub ts_text_targets: bool,
 }
 
 impl AnimCtx<'_> {
@@ -144,7 +146,7 @@ fn target_xml(cve: Option<&Rec<'_>>, w: &mut Writer<'_>) -> Option<String> {
                 text_range_xml(text, f64::from(d1), f64::from(d2), w)
             }
             // all the text, as PowerPoint writes it (its own conversion of pb-texto-2)
-            8 => r#"<p:txEl><p:charRg st="4294967295" end="4294967295"/></p:txEl>"#.to_owned(),
+            8 if !w.ctx.ts_text_targets => r#"<p:txEl><p:charRg st="4294967295" end="4294967295"/></p:txEl>"#.to_owned(),
             6 => "<p:bg/>".to_owned(),
             5 => {
                 let t = usize::try_from(d1)

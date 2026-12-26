@@ -266,6 +266,7 @@ pub fn ppt_to_pptx_parts<'a>(
         charts: 0,
         ts_ppt_charts: opts.ts_ppt_charts,
         ts_master_subtitle: opts.ts_master_subtitle,
+        ts_text_targets: opts.ts_text_targets,
         text_budget: TEXT_BUDGET,
         complex_media: OMap::new(),
         recolor_media: OMap::new(),
@@ -464,7 +465,7 @@ pub fn ppt_to_pptx_parts<'a>(
         let bg = if own_bg.is_some() { background_xml(own_bg, &mut pc) } else { String::new() };
         let mut rtc = std::mem::take(&mut pc.conv.rt);
         let timing = {
-            let actx = AnimCtx { texts: &pc.texts, spids: &pc.spids, ooxml_ids: &pc.ooxml_ids };
+            let actx = AnimCtx { texts: &pc.texts, spids: &pc.spids, ooxml_ids: &pc.ooxml_ids, ts_text_targets: pc.conv.ts_text_targets };
             build_timing_xml(sl, &actx, &mut rtc)
         };
         pc.conv.rt = rtc;
