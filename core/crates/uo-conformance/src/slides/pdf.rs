@@ -197,11 +197,13 @@ fn add(path: &mut [Vec<(f64, f64)>], points: &[(f64, f64)]) {
 
 /// The boxes of a filled path: one per part that lies apart from the others (the bars of a series in one path).
 fn apart(path: &[Vec<(f64, f64)>], whole: Box4) -> Vec<Box4> {
-    if path.len() > MANY {
+    // (a move with nothing after it, which our writer leaves before a circle, is no part)
+    let parts = || path.iter().filter(|p| p.len() > 1);
+    if parts().count() > MANY {
         return vec![whole];
     }
     let mut out: Vec<Box4> = Vec::new();
-    for part in path.iter().filter(|p| !p.is_empty()) {
+    for part in parts() {
         let mut b = hull(part);
         while let Some(i) = out.iter().position(|o| b[0] < o[2] && o[0] < b[2] && b[1] < o[3] && o[1] < b[3]) {
             let o = out.remove(i);

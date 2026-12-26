@@ -35,7 +35,7 @@ const TONE: f64 = 6.0;
 /// A filled path at most this thick (pt) is a line (an underline is a rectangle on one side and a stroke on the other).
 const THIN: f64 = 3.0;
 /// A stroke that goes up or down by less than this (pt) is level: PowerPoint's points are on a grid as coarse.
-const LEVEL: f64 = 0.13;
+const LEVEL: f64 = 0.14;
 /// A fill smaller than this (pt) on both sides is a speck.
 const SPECK: f64 = 1.5;
 /// A distance counts whole up to this; more than this counts by its logarithm, so that one term does not hide the others.
@@ -731,10 +731,18 @@ impl Plain {
         if self.kind == Kind::Image { tones(&self.paint, &o.paint).iter().all(|d| *d <= TONE) } else { same_paint(&self.paint, &o.paint) }
     }
 
-    /// How far the numbers of the shapes are from each other: 0 within [`FORM`].
+    /// How far the numbers of the shapes are from each other: 0 within [`FORM`]. Of less ink than one of the rows a shape is read along,
+    /// only the amount is compared: a hairline is on one of them or between two, so where its ink is is chance.
     fn form(&self, o: &Plain) -> f64 {
         let small = |p: &Plain| p.thin || min(p.b[2] - p.b[0], p.b[3] - p.b[1]) < NARROW;
-        if small(self) || small(o) || edges(&self.shape, &o.shape) <= FORM { 0.0 } else { total(&self.shape, &o.shape) }
+        if small(self) || small(o) || edges(&self.shape, &o.shape) <= FORM {
+            return 0.0;
+        }
+        let hair = |p: &Plain| p.kind != Kind::Image && p.shape[0] * (super::shape::ROWS as f64) < 100.0;
+        if hair(self) && hair(o) && abs(self.shape[0] - o.shape[0]) <= FORM {
+            return 0.0;
+        }
+        total(&self.shape, &o.shape)
     }
 }
 
