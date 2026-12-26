@@ -18,7 +18,7 @@ uo-corpus 1
 --- ppt/tableStyles.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
 <a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>
---- ppt/theme/theme1.xml < @theme1.xml-2
+--- ppt/theme/theme1.xml < @theme1.xml-3
 @@ 1 2
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
 <a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="GenTheme">
@@ -781,7 +781,7 @@ FBaBMYgNEmMIV1rwP1Jl7v8otVn/o9RnQrDaLLAYQ7T6jP+xWlP+x+tM/B+vOwGCdSaCxRhAnCSDnv/J
 iA0SY0g3b/qfZVPzP9e+/H+eYykYg9ggMQYQARIodM3/X+yeA8YgNkiMAaQKxCn1yvhf7pcMxiA2SIwBpAKkGiRYExwNxiA2SAy/JF5j8ToIr1fwBgLe
 4MMb8HijDG9k40smAMrqNuDAh0mbAAAAAElFTkSuQmCC
 --- !office
-clock 20261214143959
+clock 20261226012004
 page 960 540
 f 0 525.83 960 540 69a3a7
 f 110.62 175.11 434.03 363.11 g:9f7978-9f7978-0efb10-9f7978-9f7978 57,50,52,0
@@ -2125,7 +2125,7 @@ a = 1864.99 543.43 1912.99 =
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="https://example.org/763" TargetMode="External"/>
 </Relationships>
 --- !office
-clock 20261214144000
+clock 20261226012006
 page 540 720 g:c8679b-c8679b-1b2f42-19b348-19b348
 i 290.52 473.4 433.8 712.8 6d00fe-6c00fe-6d00fe-6c00fe
 i 286.32 661.08 390.12 708.73 f800ff-f800ff-fa00ff-fa00ff
@@ -2180,10 +2180,12 @@ S 478.9 121 488.27 126.45 = = 102,58,36,50
 S 475.92 84.52 = 92.98 = = 97,53,39,28
 S 478.77 93.76 490.87 99.88 = = 104,50,51,-18
 n 8 LiberationSans
-r = 466.42 6.22 50.76 11.04 0b132b 8*10,6*6 14/12/2026يبيرجت
+r = 466.42 6.22 50.76 11.04 0b132b 8*10,6*6 26/12/2026يبيرجت
+r = 460.42 6.1 2.59 5.04 = 2 I.
+r = 458.98 8.62 15.68 3.36 = 2 elitullamco
 n 9 LiberationMono
-r = 460.42 6.1 86.06 5.04 = 2*13,9*27 I.elitullamcolaborumirureexercitationЖЩЮ
-r = 449.38 = 103.17 11.04 = 2 CILLUMIRUREINAUTE
+r = 460.42 24.36 67.8 5.04 = 9 laborumirureexercitationЖЩЮ
+r = 449.38 6.1 103.17 11.04 = 2 CILLUMIRUREINAUTE
 r = 438.82 = 39.38 = = 2 1.234,56
 n 10 Carlito-Italic
 r = 440.38 45.48 80.06 3.36 5e6166 10 eiusmoddoaffluentoccaecatcommodoaffluent12,345.67
@@ -2215,7 +2217,7 @@ f 124.39 609.76 462.17 706.42 = 1,57,44,-23
 f 52.46 593.94 400.7 706.24 = 1,63,52,-42
 f 178.3 245.84 397.91 333.41 30be4a
 t 450.84 2.6 450.53 75.14 0b132b 1 tsed1.234,56
-t 501.38 18.91 451.17 35.76 -*14,0b132b*9 2 odnisi1.234,562:39:59PM
+t 501.38 18.91 452.36 35.76 -*14,0b132b*9 2 odnisi1.234,561:20:05AM
 F 0 476.47 358.51 505.87 g:9bb3a7-9bb3a7-8cdab6-7df6c2-7df6c2 14,52,49,-5
 t 631.37 -0.79 46.26 18 0b132b 2 a+b)/c
 t 125.64 321.17 507.17 12 d9dce5*1,e7202e*33 2 •officenonculpatemporsitincididunt
@@ -2793,7 +2795,7 @@ TI9yNI2jlrXhNIHE+yHk7QDyuo/wZU/BWjlq8xaczI4hk4YZnncRpjWEaTVHzTg2ThpwahzXTRhVECYx
 VEtrcLoNu2mk4WEL0f2mgXW/aA2jCpymJrElUrzbQNQrGFiT4w5JTHNVz6epTOsVsHa7rtAGckwflr3NPsfwuqDPp/N6FL/n9hkkrxH1G36P3+oX+ord
 T0Xu3s8AAAAASUVORK5CYII=
 --- !office
-clock 20261214144003
+clock 20261226012007
 page 960 540 000000
 i 387.48 332.76 546.36 479.28 c600c6-be00be-ab00ab-d600d6
 f 392.11 335.88 542.07 473.44 f10ef1 43,46,51,-15
@@ -2873,8 +2875,9 @@ f 14.21 402.02 221.64 453.88 f26419 4,49,52,-122
 n 1 LiberationSans
 t 58.39 387.24 474.01 8.04 000000 1 dolorsed2025-11-17fjo
 n 2 MS-Gothic
-t 90.19 = 470.22 20.06 000000*6,ffffff*4 1*2,2*2,1*6 rd文本ea14/1
-t 121.3 = 442.13 18 ffffff 1 2/2026
+t 90.19 = 412.82 8.06 = 1*2,2*2 rd文本
+t 86.71 412.92 470.22 20.06 000000*2,ffffff*4 1 ea26/1
+t 121.3 387.24 442.13 18 ffffff 1 2/2026
 w 2 文本 1000,1000
 
 === 0026
@@ -3146,7 +3149,7 @@ nDX2qKGWM5wlg6wfOF9Sl+BZYtxLA9dS90N0eaQR9jTEjpaxbcGcNfb69gBnOEuGmnsP/3QtOHPNTxxJ
 zE1XMnYxHqSBG3Pdkwr2NfRO17WEFS1iWQs+mLPGHjU9c89ZMsa2Gg9/dwleZlYylKrfKZ11NMCqFrGUFrCQ5n0wZ61j7qkdzqyGLDJ/wfnr8xKONcKu
 lrGpgXe6mOYxn875YM4ae9RQO7DL+RP+784z3Xmm15LpnWf1D/0G3uA/Bp0jwdQAAAAASUVORK5CYII=
 --- !office
-clock 20261214144004
+clock 20261226012008
 page 960 540 fafafa
 i 353.46 124.66 718.58 351.04 cfe84e-c9e84c-d3e84e-cde84d
 f 115.24 44.92 122.36 53.95 976a4a 48,57,52,-15
@@ -3585,7 +3588,7 @@ S 206.4 = 210.68 215.6 = = 107,47,54,18
 <p:bldP spid="4" grpId="0"/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-2
 --- !office
-clock 20261214144004
+clock 20261226012027
 page 720 540 e7e6e6
 f 613.79 251.05 692.03 301.09 44546a
 f = 292.45 614.99 293.65 1f1f1f
@@ -3932,7 +3935,7 @@ iVBORw0KGgoAAAANSUhEUgAAAA0AAAALCAYAAACksgdhAAAAhklEQVR42pXLTwvBABzH4e8rR/6ExSyj
 Udb/8ex9SYMPt+6bSycj8V8c2w/2XkrcurNxr0TNM2EjYeGckDVM6wdkDZPaDlnDuBojaxhVtsgahuU1soZBKULWEBRXyBr8whJZg5ufI2twcjP+Usi5
 ZRud6r4AAAAASUVORK5CYII=
 --- !office
-clock 20261214144005
+clock 20261226012029
 page 960 540 fafafa
 f 0 525.83 960 540 9bc989@30
 s 348.95 198.51 714.12 214.16 39fb04 0.5
@@ -3958,7 +3961,7 @@ t 267.94 356.18 657.57 = = 3 officia1.234,56mollitsitinsunt1.234,56
 n 4 ArialMT
 n 5 Carlito
 t 303.82 360.14 665.93 24 a7d436*22,fafafa*8 4*6,5*16,2*8 ملاسلاtemporfficommodoDecember
-t 323.86 356.18 471.3 24.02 fafafa 2 14,2026
+t 323.86 356.18 471.3 24.02 fafafa 2 26,2026
 n 6 LiberationSerif
 r 270 29.3 224.04 9.31 27.96 - 6 r
 F 16.11 214.93 29.29 223.44 262626 38,46,59,31
@@ -6570,7 +6573,7 @@ UOHbUULF6xghVLydMKHi44YIFV8vSKj43QL8A+wEMaRMe1UtAAAAAElFTkSuQmCC
 --- ppt/media/image5.png : base64
 iVBORw0KGgoAAAANSUhEUgAAAAkAAAARCAYAAAAPFIbmAAAAHUlEQVR42mNoFu34D8K3Uj+CMTY+w6iiUUVUVAQAjrmM15tQMZQAAAAASUVORK5CYII=
 --- !office
-clock 20261214144137
+clock 20261226012032
 page 540 720 000000
 f 0 705.83 540 720 000000
 f 325.48 69.64 452.91 115.45 77b51a 78,58,58,-25
@@ -6922,8 +6925,8 @@ S 118.7 58.11 120.17 59.74 = =
 r = = 33.74 5.36 = - 2 s
 F 116.08 33.65 120.69 40.4 = 50,51,50,3
 S 116.08 33.65 120.69 40.4 = = 154,52,50,-6
-t 358.68 205.34 215.92 20.04 000000 2 1
-t 382.68 = = = = 2 4
+t 358.68 205.34 215.92 20.04 000000 2 2
+t 382.68 = = = = 2 6
 t 406.68 = 215.85 20.06 = 2 d
 t 430.7 200.4 214.5 20.04 = 2 1e
 t 454.7 = 215.84 = = 2 1d
@@ -7353,7 +7356,7 @@ w 3 ○ 604
 --- ppt/media/image1.png : base64
 iVBORw0KGgoAAAANSUhEUgAAAAYAAAAYCAYAAADZEIyjAAAAHElEQVR42mP4aP7gPwgLKf4CYxifYVRiVIJ8CQBdWorw4hbUggAAAABJRU5ErkJggg==
 --- !office
-clock 20261214144138
+clock 20261226012042
 page 864 540 eeece1
 f 0 525.83 864 540 282629
 i 342 0 549 130.68 fe00fe-fe00fe-fe00fe-ff00ff
@@ -8240,7 +8243,7 @@ TZtW7v018hxmNhOtvIsXDu/HOefeueMN/HNl8eRX9HxwoWFQVRzUDNRwaFm/lyUwjoKaXsMrTQ6vNU1A
 vH+a0B3xLXdjgcXRnT6jey0TUMOh4cGbbuSld8CaTMH0ETW1KrT0ddzW98mDgRoODQ9eMmS9dAvOy7pMw0xwXXzUz2nHQA2HhgcvGbLWhJufJFuwNlMJ
 /Z51tSn1DNRwaHjwkiFrTeLkKFwg52ci0wlvy30DNRwaHrxkyLpr4uQ4Ti7WySd28ticPft9fsAdMTneYTnPYCYAAAAASUVORK5CYII=
 --- !office
-clock 20261214144140
+clock 20261226012123
 page 960 540 f4f4f9
 i 410.76 44.16 811.98 540 fd01fd-fe01fe-ff00ff-fe00ff
 s 413.92 43.16 592.73 58.53 0e6399 1.5

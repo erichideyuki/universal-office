@@ -7,14 +7,8 @@ uo-corpus 1
 <Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
 <Override PartName="/ppt/slides/slide3.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml < @presentation.xml-2
-@@ 8 0
-<p:sldId id="257" r:id="rS2"/>
-<p:sldId id="258" r:id="rS3"/>
---- ppt/_rels/presentation.xml.rels < @presentation.xml.rels-3
-@@ 9 0
-<Relationship Id="rS2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
-<Relationship Id="rS3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide3.xml"/>
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -899,8 +893,8 @@ x pt-BR 𝐀𝑥𝔸 Cambria_Math
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -1307,8 +1301,8 @@ x ja-JP ★✓ Segoe_UI_Symbol
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -1711,8 +1705,8 @@ x ja-JP ★✓ Segoe_UI_Symbol
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -2143,8 +2137,8 @@ x ja-JP ＡＢＣ Yu_Gothic
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -2552,8 +2546,8 @@ x pt-BR ⇒ Cambria_Math
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -2958,8 +2952,8 @@ x pt-BR ⇒ Cambria_Math
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -3140,8 +3134,8 @@ x ja-JP ★✓ Yu_Gothic
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -3277,8 +3271,8 @@ x pt-BR ★✓ Segoe_UI_Symbol
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -3413,8 +3407,8 @@ x pt-BR ★✓ Segoe_UI_Symbol
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -3561,8 +3555,8 @@ x pt-BR ★✓ Segoe_UI_Symbol
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -3700,8 +3694,8 @@ x pt-BR ⇒ Cambria_Math
 @ ext pptx
 --- [Content_Types].xml = set-aptos
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml = set-aptos
---- ppt/_rels/presentation.xml.rels = set-aptos
+--- ppt/presentation.xml = @presentation.xml-9
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-6
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2

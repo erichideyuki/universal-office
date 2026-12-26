@@ -73,25 +73,25 @@ the line and the `@ why`.
 - samples/pb-midia: a picture on page 1 is slightly off in tone (about 2.6 of 255).
 - b5b/0009: 'Hello', 'ABCxyz' and 'Thequickbrownfox' are regular in ours and bold in PowerPoint.
 - b1a/0193: '•aute' is italic in ours and regular in PowerPoint; b1a/0151 has a bold line PowerPoint has regular.
-  Bullets in several b1a and b3a decks take the weight or slant of the text.
-- b1a, b3a, b5b, b6a, c1d (the 86 synthetic stress decks): about 3,300 PowerPoint lines without an equal one. Known causes:
-  Thai is broken by a dictionary in PowerPoint and by letter here, and one other break moves every line after it (most
-  text of b3a); text on a path or a wave (`textArchUp`, `textCircle`, `textWave1`: b1a/0146, 0151, 0197, b3a/0070, 0095,
+- b1a, b3a, b5b, b6a, c1d (the 86 synthetic stress decks): about 2,700 PowerPoint lines without an equal one. Known causes:
+  they are decks of every feature at once, and one other break moves every line after it (most text of b3a); text on a path or a wave (`textArchUp`, `textCircle`, `textWave1`: b1a/0146, 0151, 0197, b3a/0070, 0095,
   0100, 0105, ppt/lo-wordart-test) is outlines here and turned letters in PowerPoint's PDF, and its place on an ellipse is not
   explained (`uo-dml-render.md`); some stacked letters (`wordArtVert`) and columns of `eaVert` are 1 to 25 pt away.
 - links/pp-jumps: the areas are up to 1.5 pt off. The deck is in Aptos, which is not in the repository and whose widths were not measured.
-- bidi/digits-persian: PowerPoint draws the word rial as one ligature, 6 pt narrower; and 1.2 pt of the digits with their separators
-  are not explained.
-- text/vertical, text/breaks, text/decoration: upright and turned letters mixed in one column, Thai, and the ends of
-  some underlines.
-- slides/text: digits of a Hindi, Bengali, Tamil or Thai run are drawn in the font of the script in PowerPoint, up to 5 % wider or
-  narrower (decimal-tab*, draw/arrow-thin); Hebrew in a run marked as Chinese is laid left to right there (bidi-language, hanging4).
+- bidi/digits-persian, bidi-pages/digits-persian: PowerPoint draws the word rial as one ligature, 0.9 pt narrower than the open font's letters.
+- text/vertical, text/decoration2: upright and turned letters mixed in one column; the pitch of the dashes under a text of two sizes.
+- text/breaks, hanging3: a simplified Chinese sign that MS Gothic or Malgun Gothic lacks comes from another font, whose line is 0.5 to
+  0.9 pt lower: the layout does not know the signs of a font.
+- text/lang-hebrew, lang-order, lang-digits: PowerPoint turns the Latin letters of some pieces of a Hebrew or an Arabic run around (beside a
+  tab, a quote or a bracket that closes); some widths of Hebrew and Arabic letters there. text/lang-signs: breaks beside `¥`.
+- text/thai-words, thai-mix: a line filled to a tenth of a point ends elsewhere. A word missing from `uo-text/data/thai-words.txt` is not broken.
+- samples/stress-advanced: Aptos has other widths in PowerPoint's layout than in its file.
+- text/waves: one wave more under a text; ppt/lo-footer-test: a bold line of 28 pt is one space longer, not explained.
 - slides/text: vertical2, stacked: insets and spaces of stacked letters, up to 1 pt a line; a turned shape with vertical text is
-  outlines in PowerPoint. bullet2: bullets of 400 % are told apart by the reader of the suite, not by their place.
+  outlines in PowerPoint.
 - slides/charts/mixed2: the steps of a radar axis; a long label of a pie or a bar is broken by PowerPoint.
 - slides/draw/lines, arrow-lines: dashes of compound lines on closed shapes start elsewhere; round dots with an arrowhead are one shape
   here and one each there.
-- bidi-pages: the decks of `bidi` exported whole: a mark over a sign beside a bracket is 14 pt off, the word rial is one ligature.
 
 ## PowerPoint: a presentation that plays (`playback/`)
 

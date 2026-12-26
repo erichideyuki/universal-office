@@ -751,7 +751,7 @@ uo-corpus 1
 </p:sld>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131806
+clock 20261226013111
 page 960 540
 f 10 10 50 34 004020
 f 54 = 94 = 3c4020
@@ -1712,7 +1712,7 @@ f 758 = 798 = e0f096
 <a:prstClr val="yellowGreen"/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131808
+clock 20261226013112
 page 960 540
 f 10 10 50 34 f0f8ff
 f 54 = 94 = faebd7
@@ -2342,7 +2342,7 @@ f 406 = 446 = 9acd32
 </a:hslClr>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131809
+clock 20261226013113
 page 960 540
 f 10 10 50 34 000000
 f 54 = 94 = =
@@ -3190,7 +3190,7 @@ f 494 = 534 = 4d4d4d
 <a:alphaOff val="20000"/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131810
+clock 20261226013113
 page 960 540
 f 10 10 60 34 402010
 f 64 = 114 = c06030
@@ -4301,7 +4301,7 @@ f 334 = 384 = f0e8d0@70
 @+ 2824 2
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131811
+clock 20261226013127
 page 960 540
 s 10 10 60 40 203040 0.75
 s = 60 = 60 = =
@@ -5448,7 +5448,7 @@ s 610 = 670 = = 6
 <a:tailEnd type="oval" w="lg" len="lg"/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131812
+clock 20261226013128
 page 960 540
 f 12 10 52 14 203040 25,50,50,0
 f 75 9 115 15 = 19,52,50,0
@@ -6237,7 +6237,7 @@ f 882.75 = 945.25 = = 62,50,50,0
 <a:tailEnd type="triangle"/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131813
+clock 20261226013129
 page 960 540
 f 17 27 80 70 203040 3,46,47,151
 f 112 = 175 = = 3,54,47,-151
@@ -6889,7 +6889,7 @@ f 854.97 441.63 901.38 505.01 = 8,54,47,-104
 @+ 3377 4
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131814
+clock 20261226013130
 page 960 540
 f 12 8 112 68 5b9bd5
 s 12 8 112 68 203040 1
@@ -7318,7 +7318,7 @@ s 602 = 702 = = 1 145,52,45,3
 <a:prstGeom prst="heart">
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131921
+clock 20261226013144
 page 960 540
 f 38.25 8 71.65 86.01 5b9bd5 43,45,49,-33
 f 12 8 45.75 86 497dab 44,34,50,40
@@ -7572,7 +7572,7 @@ s 601.78 448.97 662.22 = = 1 86,50,41,0
 <a:prstGeom prst="rightBracket">
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131922
+clock 20261226013145
 page 960 540
 f 12 8 112 68 5b9bd5 74,50,53,0
 s 12 8 112 68 203040 1 80,50,53,0
@@ -7813,7 +7813,7 @@ s 602 = 702 = = 1 78,60,50,0
 <a:prstGeom prst="wedgeRoundRectCallout">
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131923
+clock 20261226013145
 page 960 540
 f 12 8 72 86 5b9bd5 100,50,50,1
 s 12 8 72 86 203040 1 98,49,51,5
@@ -9004,7 +9004,7 @@ s 484 = 544 = = 1 91,49,47,-5
 </a:gradFill>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131924
+clock 20261226013146
 page 960 540
 f 10 10 110 60 g:dd3135-383fcd-a53898-dd3135-383fcd
 f 128 = 228 = =
@@ -9205,7 +9205,7 @@ f 868 = 936 = = =
 <a:lin ang="2700000" scaled="0"/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131925
+clock 20261226013200
 page 960 540
 f 30 30 150 90 g:dd3135-823cb3-a53898-c13577-383fcd
 f 206.36 0 333.64 123.64 g:dd3135-dd3135-a43899-383fcd-383fcd 46,50,49,34
@@ -9274,7 +9274,7 @@ f 750 = 870 = g:c13577-383fcd-a53898-dd3135-823cb3
 </a:solidFill>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131927
+clock 20261226013201
 page 960 540
 f 100 100 200 150 2040d0
 
@@ -9317,9 +9317,7 @@ f 100 100 200 150 2040d0
 @@ 6 1
 <a:grpFill/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
---- !office < bg-none
-@@ 1 1
-clock 20261224131928
+--- !office = bg-none
 
 === bg-gradient
 @ ext pptx
@@ -9372,7 +9370,7 @@ clock 20261224131928
 </a:gradFill>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224131929
+clock 20261226013202
 page 960 540 g:dd3135-dd3135-a53898-383fcd-383fcd
 f 100 100 200 150 2040d0
 
@@ -9421,7 +9419,7 @@ f 100 100 200 150 2040d0
 <a:lin ang="2700000" scaled="1"/>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224132115
+clock 20261226013218
 page 960 540 g:e45820-cdb83d-cdb83d-cdb83d-4358b3
 f 100 100 200 150 2040d0
 
@@ -9467,7 +9465,7 @@ f 100 100 200 150 2040d0
 </a:path>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224132116
+clock 20261226013219
 page 960 540 g:523fc7-523fc7-e03020-523fc7-523fc7
 f 100 100 200 150 2040d0
 
@@ -9512,7 +9510,7 @@ f 100 100 200 150 2040d0
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < bg-gradient
 @@ 1 1
-clock 20261224132117
+clock 20261226013220
 
 === bg-alpha
 @ ext pptx
@@ -9558,7 +9556,7 @@ clock 20261224132117
 </a:solidFill>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224132118
+clock 20261226013221
 page 960 540 e03020@40
 f 100 100 200 150 2040d0
 
@@ -9603,9 +9601,9 @@ f 100 100 200 150 2040d0
 @@ 11 10
 </p:bgRef>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
---- !office < bg-grpfill
+--- !office < bg-none
 @@ 1 1
-clock 20261224132119
+clock 20261226013334
 
 === bg-ref1
 @ ext pptx
@@ -9647,7 +9645,7 @@ clock 20261224132119
 <p:bgRef idx="1">
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224132120
+clock 20261226013336
 page 960 540 e03020
 f 100 100 200 150 2040d0
 
@@ -9691,7 +9689,7 @@ f 100 100 200 150 2040d0
 <p:bgRef idx="2">
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224132121
+clock 20261226013337
 page 960 540 g:efa09d-efa09d-ec9592-ee8481-ee8481
 f 100 100 200 150 2040d0
 
@@ -9734,10 +9732,9 @@ f 100 100 200 150 2040d0
 @@ 5 1
 <p:bgRef idx="3">
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
---- !office
-clock 20261224132122
+--- !office < bg-ref2
+@@ 2 1
 page 960 540 g:e64c42-e64c42-ea2816-dc1e0c-dc1e0c
-f 100 100 200 150 2040d0
 
 === bg-ref1000
 @ ext pptx
@@ -9780,7 +9777,7 @@ f 100 100 200 150 2040d0
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < bg-ref0
 @@ 1 1
-clock 20261224132227
+clock 20261226013358
 
 === bg-ref1001
 @ ext pptx
@@ -9823,7 +9820,7 @@ clock 20261224132227
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office < bg-ref1
 @@ 1 1
-clock 20261224132228
+clock 20261226013359
 
 === bg-ref1002
 @ ext pptx
@@ -9864,10 +9861,9 @@ clock 20261224132228
 @@ 5 1
 <p:bgRef idx="1002">
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
---- !office
-clock 20261224132229
+--- !office < bg-ref1001
+@@ 2 1
 page 960 540 ff1e11
-f 100 100 200 150 2040d0
 
 === bg-ref1003
 @ ext pptx
@@ -9909,7 +9905,7 @@ f 100 100 200 150 2040d0
 <p:bgRef idx="1003">
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
-clock 20261224132230
+clock 20261226013400
 page 960 540 g:fa392f-fa392f-f02c20-ce1c0d-ce1c0d
 f 100 100 200 150 2040d0
 
@@ -10721,11 +10717,7 @@ s 450 = 510 = 203040@40 3
 --- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
---- ppt/theme/theme1.xml < @theme1.xml-1
-@@ 44 1
-<a:latin typeface="Liberation Sans" panose="02110004020202020204"/>
-@@ 96 1
-<a:latin typeface="Liberation Sans" panose="02110004020202020204"/>
+--- ppt/theme/theme1.xml = @theme1.xml-3
 --- ppt/presProps.xml = @presProps.xml-1
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = color-channels
@@ -11001,7 +10993,7 @@ s 799.99 360 857.85 510.02 = 1 81,46,51,18
 --- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
---- ppt/theme/theme1.xml = arcs
+--- ppt/theme/theme1.xml = @theme1.xml-3
 --- ppt/presProps.xml = @presProps.xml-1
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = color-channels
@@ -11746,7 +11738,7 @@ f 876 458 900 482 = 50,33,50,0
 --- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
---- ppt/theme/theme1.xml = arcs
+--- ppt/theme/theme1.xml = @theme1.xml-3
 --- ppt/presProps.xml = @presProps.xml-1
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = color-channels
@@ -12258,7 +12250,7 @@ w 6 34தமழ␣ 500,500,836,965,960,578
 --- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
---- ppt/theme/theme1.xml = arcs
+--- ppt/theme/theme1.xml = @theme1.xml-3
 --- ppt/presProps.xml = @presProps.xml-1
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = color-channels
@@ -15136,7 +15128,7 @@ f 870 = 915 = 486e86
 --- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
---- ppt/theme/theme1.xml = arcs
+--- ppt/theme/theme1.xml = @theme1.xml-3
 --- ppt/presProps.xml = @presProps.xml-1
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = color-channels
@@ -15980,7 +15972,7 @@ f 310 = 355 = 6666cc
 --- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
---- ppt/theme/theme1.xml = arcs
+--- ppt/theme/theme1.xml = @theme1.xml-3
 --- ppt/presProps.xml = @presProps.xml-1
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = color-channels
@@ -16411,9 +16403,7 @@ f = 400 = 520 = =
 @@ 25 0
 <Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
 --- _rels/.rels = @.rels-4
---- ppt/_rels/presentation.xml.rels < @presentation.xml.rels-3
-@@ 9 0
-<Relationship Id="rS2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-5
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -16438,14 +16428,12 @@ f = 400 = 520 = =
 --- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
---- ppt/theme/theme1.xml = arcs
+--- ppt/theme/theme1.xml = @theme1.xml-3
 --- ppt/presProps.xml = @presProps.xml-1
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = color-channels
 --- docProps/core.xml = @core.xml-1
---- ppt/presentation.xml < @presentation.xml-2
-@@ 8 0
-<p:sldId id="257" r:id="rS2"/>
+--- ppt/presentation.xml = @presentation.xml-8
 --- ppt/slides/slide1.xml < arcs
 @@ 26 2
 <a:off x="254000" y="190500"/>
@@ -17398,7 +17386,7 @@ f 831 427 937 493 g:3434cb-c9c936-fff300-65659a-ff9200 28,50,50,0
 --- ppt/slideLayouts/_rels/slideLayout9.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout10.xml.rels = @slideLayout11.xml.rels-1
 --- ppt/slideLayouts/_rels/slideLayout11.xml.rels = @slideLayout11.xml.rels-1
---- ppt/theme/theme1.xml = arcs
+--- ppt/theme/theme1.xml = @theme1.xml-3
 --- ppt/presProps.xml = @presProps.xml-1
 --- ppt/viewProps.xml = @viewProps.xml-1
 --- ppt/tableStyles.xml = color-channels

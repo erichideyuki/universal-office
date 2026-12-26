@@ -205,16 +205,10 @@ a 3.96 399.82 240.02 525.84 uri:https://example.com/sc
 <Override PartName="/ppt/slides/slide3.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
 <Override PartName="/ppt/slides/slide4.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml < @presentation.xml-2
-@@ 8 0
-<p:sldId id="257" r:id="rS2"/>
-<p:sldId id="258" r:id="rS3"/>
-<p:sldId id="259" r:id="rS4"/>
---- ppt/_rels/presentation.xml.rels < @presentation.xml.rels-3
-@@ 9 0
-<Relationship Id="rS2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>
-<Relationship Id="rS3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide3.xml"/>
-<Relationship Id="rS4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide4.xml"/>
+--- ppt/presentation.xml < @presentation.xml-10
+@@ 11 1
+--- ppt/_rels/presentation.xml.rels < @presentation.xml.rels-7
+@@ 12 1
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2
@@ -596,12 +590,8 @@ a 40.2 45.24 72.84 58.7 page:0
 @@ 28 0
 <Override PartName="/ppt/slides/slide5.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>
 --- _rels/.rels = @.rels-4
---- ppt/presentation.xml < pp-jumps
-@@ 11 0
-<p:sldId id="260" r:id="rS5"/>
---- ppt/_rels/presentation.xml.rels < pp-jumps
-@@ 12 0
-<Relationship Id="rS5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide5.xml"/>
+--- ppt/presentation.xml = @presentation.xml-10
+--- ppt/_rels/presentation.xml.rels = @presentation.xml.rels-7
 --- ppt/slideMasters/slideMaster1.xml = @slideMaster1.xml-1
 --- ppt/slideLayouts/slideLayout1.xml = @slideLayout1.xml-2
 --- ppt/slideLayouts/slideLayout2.xml = @slideLayout2.xml-2

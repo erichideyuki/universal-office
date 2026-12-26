@@ -23,7 +23,7 @@ uo-corpus 1
 --- ppt/tableStyles.xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
 <a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>
---- ppt/theme/theme1.xml < @theme1.xml-2
+--- ppt/theme/theme1.xml < @theme1.xml-3
 @@ 1 2
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n
 <a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="GenTheme">
@@ -630,7 +630,7 @@ uo-corpus 1
 </c:chart>
 </c:chartSpace>
 --- !office
-clock 20261214144141
+clock 20261226013802
 page 960 540 f4f4f9
 f 0 525.83 960 540 6fffe9@67
 f 419.34 299.39 457.82 363.26 5bc0be 57,35,40,-24
@@ -953,7 +953,7 @@ t 423.65 = 812.73 = = 2 Lima
 </a:p>
 </c:txPr>
 --- !office
-clock 20261214144142
+clock 20261226013803
 page 540 720
 f 0 705.83 540 720 6b1eb2
 f 18.56 154.09 437.79 692.65 g:7688d9-7688d9-c797a0-fca42e-fca42e
@@ -2112,7 +2112,7 @@ l1xKriW3knvJo+RZ8ip5l3xKviW/ElP+f9xQMfwZqoaaoW5oGJqGlqFt6Bi6BmnoGfqGgWFoGBnGholh
 <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image4.png"/>
 </Relationships>
 --- !office
-clock 20261214144145
+clock 20261226013804
 page 720 540 000000
 f 0 525.83 720 540 a7a4b6
 i 5.59 67.9 717.17 470.2 463b80-c33b80-46c380-c3c380
@@ -2951,7 +2951,7 @@ w 2 日本語 1000,1000,1000
 <Relationship Id="rId90" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/themeOverride" Target="../theme/themeOverride1.xml"/>
 </Relationships>
 --- !office
-clock 20261214144145
+clock 20261226013805
 page 864 540 eeece1
 i 19.79 304.14 849.96 531.8 455a89-42588a-455a89-42588a
 s 803.02 315.14 803.02 488.32 6f867b 0.75
@@ -3645,7 +3645,7 @@ A5uRzcRmZrOwMWy+bL5tfmw2Nr82exvTxrI52Jxs/myuNnebp41t8w+iF8xkft1UBQAAAABJRU5ErkJg
 @@ 4 2
 <Relationship Id="rId90" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/themeOverride" Target="../theme/themeOverride2.xml"/>
 --- !office
-clock 20261214144201
+clock 20261226013834
 page 720 540
 f 82.96 77.84 718.4 451.3 7c7e7e
 s 458.96 296.38 651.67 296.38 000000 0.5
@@ -3974,7 +3974,7 @@ t 531.91 = 460.61 52.46 = 4 n
 @@ 689 1
 @@ 691 23
 --- !office
-clock 20261214144202
+clock 20261226013835
 page 720 540 f4f4f9
 f 0 525.83 720 540 df638a
 i 496.32 251.04 694.38 370.14 d504d2-dd02dc-d701d6-d702d6
@@ -4555,7 +4555,7 @@ t = 320.81 366.89 = = 1 fev/20
 <Relationship Id="rId90" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/themeOverride" Target="../theme/themeOverride3.xml"/>
 </Relationships>
 --- !office
-clock 20261214144204
+clock 20261226013836
 page 960 540 0b132b
 f 0 525.83 960 540 b057dc
 page 960 540 0b132b
@@ -4846,7 +4846,7 @@ t = 416.57 446.55 = = 2 43862
 <a:bevel/>
 </a:ln>
 --- !office
-clock 20261214144204
+clock 20261226013837
 page 720 540 e7e6e6
 f 42.02 55.69 584.79 429.48 ffffff
 s 562.72 66.7 562.72 381.33 1f1f1f 0.5
@@ -4918,7 +4918,7 @@ s = 381.36 89.69 383.76 = 3
 s 562.72 = 562.72 = = 3
 s 89.69 378.16 89.69 384.49 = 3
 s 562.72 = 562.72 = = 3
-i 162.48 411.24 169.26 418.02 9435ce-8125b4-8526b5-731d9f
+i 162.48 411.24 169.26 418.02 9435ce-8125b4-8526b5-731e9f
 i 435.36 = 442.14 = a52aac-962f9c-9e3da1-87358c
 s 42.02 55.69 584.79 429.48 da3de8 0.25
 n 1 Caladea-Regular
@@ -5132,7 +5132,7 @@ t = 443.74 467.19 = = 1 A&B
 @@ 282 0
 <c:dispBlanksAs val="zero"/>
 --- !office
-clock 20261214144205
+clock 20261226013849
 page 960 540
 f 0 525.83 960 540 fdfdff
 
@@ -5570,7 +5570,7 @@ aM7gDtLT09/gD8rKygRrrou26AtnZ+exmAt/f/+12IuYmJizuIuMjIy3+Ivy8nKhmv8BgBzPBo75s4UA
 @@ 6 0
 <Relationship Id="rId90" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/themeOverride" Target="../theme/themeOverride2.xml"/>
 --- !office
-clock 20261214144206
+clock 20261226013850
 page 540 720 000000
 f 0 0 16.2 720 3a6b3e
 i 28.56 228.36 483.3 641.22 ff00ff-ff00ff-fd01fd-fe01fe
@@ -5586,7 +5586,7 @@ s = 249.88 = 249.88 = =
 s 30.59 636.45 30.59 639.42 = =
 s 455.75 = 455.75 = = =
 f 464.79 413.3 469.77 418.28 0d1df6@93
-i 10.6 71.61 495.68 699.92 493e80-c33e80-49c080-c3c080
+i 10.6 71.61 495.68 699.92 473d80-c13d80-47bf80-c1bf80
 i 253.08 63.84 432.54 699.78 ff03ff-e617e9-ff03ff-e80eea
 i 158.95 670.66 171.61 683.32 629280-6c9280-62d780-6cd780
 s 266.77 670.66 279.43 683.32 ffffff 3
@@ -6106,7 +6106,7 @@ y two lines</c:v>
 @@ 515 5
 <a:defRPr sz="1800"/>
 --- !office
-clock 20261214144207
+clock 20261226013851
 page 960 540
 f 0 525.83 960 540 9c5ae6
 f 0 0 28.8 = db6b5b

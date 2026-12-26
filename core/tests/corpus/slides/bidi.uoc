@@ -667,7 +667,6 @@ e 11 4 ? 912.74
 
 === ctl-lri
 @ ext pptx
-@ why suite: the room of the isolate control is inside the first word in ours and before it in the measurement
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -709,13 +708,13 @@ e 11 4 ? 912.74
 @@ 46 1
 <a:t>abc, def⁩ </a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
---- !office < ctl-lre
-@@ 3 1
+--- !office
+clock 20261226024741
+page 960 540
+n 1 TimesNewRomanPSMT
+t 86.78 868.92 912.72 24 000000 1 םולש
+t = 692.88 808.99 = = 1 םלועabc,def
 w 1 ולםעש⁦⁩ 279,432,507,454,610,1000,1000
-@@ 5 3
-e 0 4 ? 732.94
-e 4 4 733.08 ?
-e 8 3 802.34 ?
 
 === ctl-lrm
 @ ext pptx
@@ -867,7 +866,7 @@ e 12 5 ? 912.79
 
 === digits-persian
 @ ext pptx
-@ why not known, engine or suite: the line is 0.9 to 1.1 pt to the left
+@ why suite: the word rial is one ligature in the font of PowerPoint, 0.9 pt narrower than its letters in the open font of the suite
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
@@ -908,13 +907,12 @@ e 12 5 ? 912.79
 <a:t>قیمت ۱,۲۳۴.۵۶ ریال</a:t>
 --- ppt/slides/_rels/slide1.xml.rels = @slide1.xml.rels-1
 --- !office
+clock 20261226024644
 page 960 540
 n 1 TimesNewRomanPSMT
-w 1 اترقلمی۱۲۳۴۵۶ﯼﯽﯾﯿﺍﺎﺕﺖﺗﺘﺭﺮﻕﻖﻗﻘﻝﻞﻟﻠﻡﻢﻣﻤﻻﻼ 207,713,489,582,506,338,638,526,526,526,526,526,526,638,588,244,244,207,229,713,713,244,244,489,489,582,582,268,263,506,506,207,207,338,338,394,394,544,601
-t 86.8 ? ? 24 000000 1 لایر۱,۲۳۴.۵۶تمیق
-e 0 4 ? 775.1
-e 4 8 781.34 ?
-e 12 4 ? 912.7
+t 86.78 745.8 912.67 24 000000 1 ریال۱,۲۳۴.۵۶تمیق
+w 1 تقمی۱۲۳۴۵۶ﺖﻕﻣ 713,268,394,244,526,526,526,526,526,526,713,268,394
+c 1 ریال 1221
 
 === en-in-heb-rtl
 @ ext pptx
@@ -1122,7 +1120,6 @@ e 14 8 ? 912.74
 
 === nsm-after-bracket-rtl
 @ ext pptx
-@ why suite, in part: our PDF draws the mark without a letter on a dotted circle that has no text, and the line is read 6.9 pt too far to the left
 --- [Content_Types].xml = @[Content_Types].xml-10
 --- _rels/.rels = @.rels-4
 --- ppt/presentation.xml = @presentation.xml-2
